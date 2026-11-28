@@ -141,6 +141,20 @@ and Theorem 17.9(a), printed p.354 (PDF 370).
   Conclusion: a Borel subgroup exists, and for Borel subgroups `i`, `i'` there are
   `g ∈ G(k)` and `φ : B ≅ B'` with `i ≫ int(g) = φ ≫ i'`.
 - Status P: `borelConjugacy` (`Absolute/BorelConjugacyProof`).
+- For a connected reductive group \(G\) over any field \(k\), the split
+  pinning of `GaloisPinningData.ofSeparableClosure` gives a Borel pair in
+  \(G_{k_s}\). `SplitPinning.isBorelPair_negativeBorelHom` uses the
+  pinning's split maximal torus, and
+  `SplitPinning.isGeometricBorelSubgroup_negativeBorelHom` identifies
+  the Borel as geometric. If two geometric Borel subgroups are defined
+  over \(k\), `IsGeometricBorelSubgroup.isMinimalParabolicSubgroup`
+  makes both minimal rational parabolics. `minimalParabolicConjugacy`
+  then supplies \(g\in G(k)\) and the isomorphism of subgroup schemes
+  commuting with conjugation by \(g\).
+  [Absolute Galois pinning](../../Langlands/GroupScheme/Reductive/AbsoluteStarAction.md)
+  [Borel of a split pinning](../../Langlands/GroupScheme/Reductive/PinnedGeometricBorel.md)
+  [Minimality](../../Langlands/GroupScheme/Rational/GeometricBorelMinimalParabolic.md)
+  [Conjugacy](../../Langlands/GroupScheme/Rational/MinimalParabolicConjugacyProof.md)
 
 **A6. Normalizer theorem, rational-point form.** Source: Milne 2017, Theorem 17.48, printed
 p.367 (PDF 383).
