@@ -629,9 +629,11 @@ of Borel–Tits 5.15, printed pp.100–101 (PDF pp.47–48).
 
 - `RationalBruhatFlagCellStatement` uses the field, group, torus and
   generic cocharacter of D1. It takes a smooth, surjective,
-  quasi-compact \(q:G\to Q\) with exact right-\(P\)-coset fibres
-  on every scheme test, where \(P=P(\chi)\). For the affine
-  representatives of \(U=U(\chi)\) and \(V=U(\chi^{-1})\), the map
+  quasi-compact \(q:G\to Q\). On every test scheme \(X\),
+  \(q(g)=q(h)\) if and only if \(g^{-1}h\in P(X)\), where
+  \(P(X)\) is the image of the represented dynamic parabolic in \(G(X)\).
+  The fibre through \(g\) is \(gP(X)\), its orbit under right multiplication.
+  For the affine representatives of \(U=U(\chi)\) and \(V=U(\chi^{-1})\), the map
   \(a\mapsto q(an)\) from the scheme pullback \(U\cap nVn^{-1}\) is a
   locally closed immersion for every \(n\in N(k)\).
   Its \(k\)-point image is \(\{q(pn)\mid p\in P(k)\}\). These images
