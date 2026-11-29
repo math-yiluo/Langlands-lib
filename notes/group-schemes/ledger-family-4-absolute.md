@@ -648,12 +648,29 @@ errata are `milne-2017-algebraic-groups-errata-2026-11-02`, SHA-256
   \(W_w\times B\to G\) form a family of locally closed immersions. Their
   images partition both underlying scheme points and points on each
   field-valued test.
-- Given a smooth, surjective, quasi-compact \(q:G\to Q\) with the exact
-  right-\(B\)-coset fibre relation on every test scheme, the proposition
-  asserts the same two partitions for the flag immersions
+- Given a smooth, surjective, quasi-compact \(q:G\to Q\) with
+  \(q(g)=q(h)\) on each test scheme \(X\) exactly when \(g^{-1}h\) is in
+  the image of \(B(X)\), the fibre through \(g\) is \(gB(X)\) under
+  right multiplication. The proposition asserts the same two partitions
+  for the flag immersions
   \(W_w\to Q\), \(a\mapsto q(an_w)\). It uses the representatives \(n_w\)
   of the group cells for the flag cells.
   [Statement](../../Langlands/GroupScheme/Absolute/SplitBruhatDecompositionStatement.md)
+- `splitBruhatDecomposition` proves the exact proposition (P). The
+  pullback comparisons transport the cell images to each field extension,
+  where the connected-test Weyl comparison and rational Bruhat bijection
+  give the group partition. Rational lifting along the quotient gives
+  flag coverage. Right multiplication by Borel points preserves each
+  group-cell image and gives uniqueness of the flag index. Applying both
+  partitions to residue fields gives the underlying-point partitions.
+  For the given smooth closed Borel, `smoothSubgroupQuotientExistence`
+  supplies the map \(q\). The dynamic presentation identifies the Borel
+  as parabolic, and `parabolicSubgroupQuotientProper` gives properness of
+  \(Q\).
+  [Geometric Bruhat proof](../../Langlands/GroupScheme/Absolute/SplitBruhatDecompositionProof.md)
+  [Dynamic parabolic comparison](../../Langlands/GroupScheme/Absolute/DynamicParabolicRecognition.md)
+  [Quotient existence](../../Langlands/GroupScheme/HomogeneousQuotientProof.md)
+  [Properness](../../Langlands/GroupScheme/ParabolicQuotientProperProof.md)
 
 ## E. The determinant of `Ad` on `Lie U(χ)`
 
