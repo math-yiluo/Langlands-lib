@@ -535,6 +535,29 @@ over `1` of the limit morphism.
   The base-change source is Conrad 2014, the paragraph after
   Example 4.1.9, p.114.
   [Block comparisons](../../Langlands/GroupScheme/Dynamic/GeneralLinearDecompositionBaseChange.md)
+- D. `Dynamic.semidirectProductBaseChangeIso` compares the semidirect
+  product of the pulled-back factors with the pullback of the original
+  group scheme. It applies to an arbitrary base morphism \(S'\to S\)
+  and the separated group and representatives above. Its underlying map
+  is the canonical pullback product comparison. The limit, centralizer
+  section, unipotent inclusion and group-scheme multiplication commute with
+  these comparisons. For an affine locally finitely presented ambient
+  group over any \(S\), `dynamicBaseRepresentability` supplies the
+  three original representatives.
+  [Semidirect base change](../../Langlands/GroupScheme/Dynamic/SemidirectBaseChange.md)
+- D. For the same diagonal cocharacter,
+  `GeneralLinear.blockSemidirectMultiplicationIso` is the isomorphism
+  \(U_R\rtimes Z_R\simeq P_R\) in `Grp (Over (Spec R))` for the
+  conjugation action of the block Levi on the block unipotent group. Its
+  underlying map is block multiplication \((u,z)\mapsto uz\).
+  `GeneralLinear.blockSemidirectBaseChangeIso` is the group-scheme
+  isomorphism from the pullback of \(U_R\rtimes Z_R\) along an arbitrary
+  \(\operatorname{Spec}R'\to\operatorname{Spec}R\) to
+  \(U_{R'}\rtimes Z_{R'}\). Its underlying map is the inverse of the
+  canonical product comparison for pullback followed by the product of
+  the unipotent and Levi comparisons. The two multiplication isomorphisms
+  intertwine it with `GeneralLinear.blockParabolicBaseChangeIso`.
+  [Block semidirect base change](../../Langlands/GroupScheme/Dynamic/GeneralLinearSemidirectBaseChange.md)
 
 **F3. Relative Levi subgroups.** Conrad 2014, Definition 5.4.2, p.174,
 defines a Levi subgroup as a smooth closed subgroup whose multiplication
