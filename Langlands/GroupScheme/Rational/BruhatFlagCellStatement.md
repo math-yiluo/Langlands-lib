@@ -5,8 +5,9 @@ reductive group \(G\) over an arbitrary field \(k\), a maximal split torus
 \(T\subseteq G\), and a generic cocharacter \(\chi\) of \(T\). Let
 \(P=P_G(\chi)\), \(U=U_G(\chi)\), and \(V=U_G(\chi^{-1})\). The input
 \(q:G\to Q\) is a smooth, surjective, quasi-compact morphism of
-\(k\)-schemes with the exact right-\(P\)-coset fibre relation on every
-test scheme.
+\(k\)-schemes. On every scheme test \(X\), \(q(g)=q(h)\) exactly when
+\(g^{-1}h\) belongs to the image of \(P(X)\) in \(G(X)\).
+These fibres are the orbits \(gP(X)\) for right multiplication by \(P(X)\).
 
 For each \(n\in N_G(T)(k)\), the morphism `BruhatFlagCell.parametrization`
 from \(W_n=nVn^{-1}\cap U\) to \(Q\) is a locally closed immersion. The

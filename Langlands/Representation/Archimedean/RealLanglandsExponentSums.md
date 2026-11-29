@@ -1,0 +1,5 @@
+# Position and block exponent sums for real standards
+
+The repeated real block exponent list is the list of values of `realPositionBlockExponent` in position order. `sum_take_realLanglandsExponentList` expresses each prefix as the sum over positions before its endpoint. The full sum agrees with the sum of the real parts of the position exponents, since the rank-two positions have opposite corrections to their common block exponent. A permutation of the position exponents therefore preserves the full repeated real exponent sum.
+
+The correction cancellation also holds with position weights that agree on each rank-two pair, by induction over the rank-one and rank-two blocks. `realLeviPositionExponentSum` applies this fact to the class-index weights of an admissible positive Levi scaling. `RealLeviLimit.slots_cls_eq` puts the two positions of every rank-two slot into the same Levi class. This supplies the exponent comparison between the parabolic coefficient normalization and the spherical majorant.

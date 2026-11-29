@@ -153,3 +153,5 @@ The `localAbsoluteUpperRamificationGroup_*` elementary lemmas and
 norm adapter. The p-adic field-packaging helpers and abelianized image
 remain in the existing module; their types and meanings are unchanged.
 All published statement files retain their text.
+
+`localAbsoluteUpperRamificationGroup_le_localWildInertia` puts each positive-index upper ramification subgroup inside wild inertia.

@@ -26,9 +26,10 @@ of `t` is irreducible and the base map is local.
 `FixedUniformizer.algebraMap_surjective` shows that every local flat
 essentially finite type formally unramified DVR algebra `T` over `S` has
 a surjective base map. The helper `EtaleDvrRootExtensions` embeds `T` in
-`Ω` over `S`: pass to fraction fields, use finite type and unramifiedness
-to obtain an algebraic field extension, and embed it in the algebraically
-closed field. The image of `T` is an `R`-subalgebra containing `S`. The
+`Ω` over `S` by passing to fraction fields and using essential finite type
+and unramifiedness to obtain a separable field extension. The embedding
+requires only that `Ω` be separably closed. The image of `T` is an
+`R`-subalgebra containing `S`. The
 image of the chosen uniformizer remains irreducible, so transfer its
 power-unit factorizations through the isomorphism to this image.
 Maximality forces the image to be `S`. Injectivity of the embedding then

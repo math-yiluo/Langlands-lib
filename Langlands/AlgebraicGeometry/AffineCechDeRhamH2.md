@@ -81,7 +81,8 @@ sides and \(g_*(da)=d(g(a))\).
 
 `threeForms` takes an open \(V\) to the three-forms of the section ring
 \(\Gamma(X,V)\) as an \(R\)-module, with restrictions given by `mapThree` of
-the restriction maps. `exteriorD2` is the map of presheaves
+the restriction maps. `Langlands.Algebra.restrictScalarsAlongAlgHom` gives
+these maps their \(R\)-linear type. `exteriorD2` is the map of presheaves
 `twoForms f ⟶ threeForms f` given by `dTwo` on each open; its naturality is
 `dTwo_natural`.
 

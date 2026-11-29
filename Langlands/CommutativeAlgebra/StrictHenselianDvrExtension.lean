@@ -16,7 +16,7 @@ namespace Langlands.CommutativeAlgebra
 namespace FixedUniformizer
 
 variable {R : Type u} [CommRing R] [IsDomain R]
-  {Ω : Type v} [Field Ω] [IsAlgClosed Ω] [Algebra R Ω] [FaithfulSMul R Ω]
+  {Ω : Type v} [Field Ω] [IsSepClosed Ω] [Algebra R Ω] [FaithfulSMul R Ω]
   {t : R} {S : Subalgebra R Ω}
   (hmax : Maximal (FixedUniformizer t) S) [IsDiscreteValuationRing S]
 

@@ -115,11 +115,9 @@ theorem exists_map_p_eq (F : Sheaf J (ModuleCat.{w'} R)) (x : F.obj.obj (op V'))
 
 section Representation
 
-variable {R : Type w} [CommRing R]
-
 /-- The left action of `Γ` on sections over `V'`: `γ` acts by restriction along the deck
 transformation of `γ⁻¹`. -/
-def representation (F : Sheaf J (ModuleCat.{w} R)) : Representation R Γ (F.obj.obj (op V')) where
+def representation (F : Sheaf J (ModuleCat.{w'} R)) : Representation R Γ (F.obj.obj (op V')) where
   toFun γ := (F.obj.map (G.deck γ⁻¹).op).hom
   map_one' := by
     rw [inv_one, G.deck_one, op_id, F.obj.map_id]
@@ -129,14 +127,14 @@ def representation (F : Sheaf J (ModuleCat.{w} R)) : Representation R Γ (F.obj.
     rfl
 
 @[simp]
-theorem representation_apply (F : Sheaf J (ModuleCat.{w} R)) (γ : Γ) (x : F.obj.obj (op V')) :
+theorem representation_apply (F : Sheaf J (ModuleCat.{w'} R)) (γ : Γ) (x : F.obj.obj (op V')) :
     G.representation F γ x = F.obj.map (G.deck γ⁻¹).op x := rfl
 
 /-- Sections over `V'` as a representation of `Γ`. -/
-abbrev rep (F : Sheaf J (ModuleCat.{w} R)) : Rep.{w} R Γ := Rep.of (G.representation F)
+abbrev rep (F : Sheaf J (ModuleCat.{w'} R)) : Rep.{w'} R Γ := Rep.of (G.representation F)
 
 /-- Invariance under the representation is invariance under all deck restrictions. -/
-theorem representation_invariant_iff (F : Sheaf J (ModuleCat.{w} R)) (x : F.obj.obj (op V')) :
+theorem representation_invariant_iff (F : Sheaf J (ModuleCat.{w'} R)) (x : F.obj.obj (op V')) :
     (∀ γ : Γ, G.representation F γ x = x) ↔ ∀ γ : Γ, F.obj.map (G.deck γ).op x = x := by
   constructor
   · intro h γ

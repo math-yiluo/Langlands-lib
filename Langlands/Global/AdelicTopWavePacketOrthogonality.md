@@ -5,16 +5,21 @@ standard parabolic case of `WavePacketWeakConstantTermOrthogonalityStatement`
 from `WeakConstantTermComponentPairingIntegrableStatement`. The compact can
 be any maximal compact satisfying the minimal-parabolic Iwasawa condition.
 The conclusion includes convergence and zero at every point of the actual
-positive split component.
+positive split component. The theorem
+`wavePacketWeakConstantTermTopSingleFormOrthogonalityReduction` gives the same
+conclusion under orthogonality to the single-form packets of the given
+standard family, using the same component integrability input.
 
 At the full standard index the parabolic and Levi maps are isomorphisms
 onto \(G\). The one coset term in the Eisenstein series is entire in its
 parameter. Pullback along the parabolic isomorphism identifies the parameter
 with an ambient character and identifies its Iwasawa height evaluation
 with ambient character evaluation. The theorem
-`StandardParabolicFamily.isWavePacket_top_ambientProfile_mul`
-therefore realizes the product of an inducing form and a split-centre
-Fourier profile as a wave packet for the original compact.
+`StandardParabolicFamily.isSingleFormWavePacket_top_ambientProfile_mul`
+therefore presents the product of an inducing form and a split-centre
+Fourier profile as a packet with one inducing form at the full standard
+index. `StandardParabolicFamily.isWavePacket_top_ambientProfile_mul` uses
+the same construction in the full wave packet space.
 
 The full inducing form is invariant under the positive split centre because
 the half-modulus is one. Its rational invariance comes from the full Levi

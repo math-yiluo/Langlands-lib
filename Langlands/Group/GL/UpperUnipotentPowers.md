@@ -22,6 +22,13 @@ matrices and an invertible \(M\). In particular, an upper-unipotent group and
 any of its conjugates have \(e\)-divisible intersection when \(e\) is nonzero
 in the field.
 
+`upperUnipotentPowerRootContinuous` gives the same map as a continuous
+map over a topological field. The finite recursions are continuous by
+induction on the matrix operations. The resulting determinant-one matrix
+map is continuous into the special linear group by its subspace topology.
+The continuous inclusion into the general linear group then proves
+continuity for the upper-unipotent subgroup.
+
 ## Source
 
 The power construction supplies the divisibility used in a finite-exponent
@@ -31,3 +38,8 @@ pp. 141–142, PDF pp. 11–12. The article proves the identity using root
 generators. Literature ID `banks-levy-sepanski-1999-block-compatible`,
 SHA-256 `328a218c96be42f879ab31b299e260cff3932ca5cef330ab0eb7046905a5f35e`.
 [DOI](https://doi.org/10.1515/crll.1999.507.131)
+
+The continuity of the root supplies local power neighborhoods for the
+continuity of the unipotent splitting in Kazhdan and Patterson,
+*Metaplectic forms*, §0.1, printed p. 43, PDF p. 10.
+[DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)

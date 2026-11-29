@@ -69,9 +69,11 @@ irreducible inertia restriction and prescribed rank and conductor conditions.
 `ι.toAlgebra` for the chosen coefficient embedding `ι : E →+* ℂ`. The action
 on `ℂ ⊗[E] A` sends `z ⊗ a` to `z ⊗ A.representation g a` for each group
 element `g`. Mathlib provides the action on endomorphisms and the finite
-base-change instance. `LinearEquiv.baseChange` transports an invertible
-intertwiner, and `LinearMap.baseChange_comp` transports its intertwining
-equation. `ladicScalarExtensionClass ℓ ι` is the resulting quotient map.
+base-change instance. `ladicScalarExtensionEquiv` applies `LinearEquiv.baseChange`
+to an invertible intertwiner between carriers in independent universes.
+`LinearMap.baseChange_comp` transports its intertwining equation.
+`ladicScalarExtensionClass ℓ ι` takes the induced map on classes within a
+single carrier universe.
 
 `ladicWeilTransport K Ω ℓ ι` first applies `FiniteRepresentation.restrictClass`
 along `Weil.Local.SepClosed.localProjection K Ω`, and then
@@ -130,3 +132,5 @@ example (ι : PadicAlgCl ℓ →+* ℂ) :
   (2.1.1), p. 151, (2.1.2), p. 152, and (2.1.5), p. 154.
 - Guy Henniart, *La conjecture de Langlands locale numérique pour GL(n)*
   (1988), `henniart-1988-numerical`, §4.1, pp. 509–510, and §4.2, p. 510.
+
+`IrreducibleLadicClassesByRank` is the disjoint union of the irreducible ℓ-adic classes over all positive ranks.

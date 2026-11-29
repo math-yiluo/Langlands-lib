@@ -8,13 +8,13 @@ extension is algebraic.
 ## Declarations
 
 - `GeometricSemiabelianDescent.commBaseChangeCompIso`,
-  `GeometricSemiabelianDescent.Langlands.GroupScheme.CommGroupScheme.baseChangeIdIso` and
+  `Langlands.GroupScheme.CommGroupScheme.baseChangeIdIso` and
   `GeometricSemiabelianDescent.commBaseChangeEqIso` are the comparison
-  isomorphisms for pullbacks of commutative group schemes: pullback along a
-  composite is pullback in two steps, pullback along the identity is the
-  identity, and pullbacks along equal morphisms agree. The first two wrap
-  `GroupScheme.baseChangeCompIso` and `GroupScheme.baseChangeIdIso`, as
-  `AbelianScheme.baseChangeCompIso` does for abelian schemes.
+  isomorphisms for pullbacks of commutative group schemes. They identify
+  pullback along a composite with successive pullback, pullback along the
+  identity with the original group scheme, and pullbacks along equal morphisms
+  with each other. The composition comparison uses `GroupScheme.baseChangeCompIso`.
+  The identity comparison is defined in `Langlands.GroupScheme.Torus.Lattice`.
 - `GeometricSemiabelianDescent.groupIso` is the isomorphism of underlying group
   schemes of an isomorphism of commutative group schemes.
 - `SplitSemiabelianPresentation.baseChange` pulls a split semiabelian

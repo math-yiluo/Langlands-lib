@@ -64,7 +64,7 @@ Descent uses `locally_transitive` and the covering condition only, not `locally_
 
 ## The representation on sections
 
-Here `R` lies in the universe of `Γ`.
+Here `R` and the section modules share a universe, independent of the universe of `Γ`.
 
 - `representation G F : Representation R Γ (F.obj.obj (op V'))` lets `γ` act by
   restriction along `deck γ⁻¹`. This is a left action by `deck_one` and `deck_mul`, and

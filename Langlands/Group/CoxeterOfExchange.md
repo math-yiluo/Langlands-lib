@@ -1,10 +1,10 @@
 # Coxeter systems from a length function with the exchange property
 
-Module `Langlands.Group.CoxeterOfExchange`. It is a supporting module for the proof of
-`Langlands.Group.RootPairingWeylCoxeterStatement` and contains one public theorem. All other
-declarations are private.
+Module `Langlands.Group.CoxeterOfExchange`. It constructs a Coxeter system from
+exchange and proves that braid relations suffice to evaluate reduced words
+in a monoid.
 
-## Public theorem
+## Exchange hypotheses
 
 `Langlands.Group.exists_coxeterSystem_of_exchange`. Let `W` be a group, `B` a type,
 `s : B → W` and `N : W → ℕ`. For a word `x : List B` write `π x = (x.map s).prod`. Assume:
@@ -25,17 +25,32 @@ Then there are a Coxeter matrix `Mx : CoxeterMatrix B` and a Coxeter system
 - `cs.simple b = s b` for every `b`;
 - `cs.length w = N w` for every `w`.
 
-Unlike the textbook statement, the exchange hypothesis is not limited to reduced words. In the
-application, the root-pairing proof establishes it for all words.
+The exchange hypothesis applies to all words. The root-pairing proof
+establishes it in this form.
+
+## Evaluation in a monoid
+
+Let \(M\) be a monoid and \(t:B\to M\) a family of elements. The predicate
+`Langlands.Group.SatisfiesBraidRelations s t` equates the two alternating
+products in \(t(a),t(b)\) of length \(\operatorname{ord}(s(a)s(b))\) for
+each \(a,b\). The individual squares \(t(a)^2\) can be arbitrary.
+
+Assume the exchange hypotheses above and `SatisfiesBraidRelations s t`.
+`Langlands.Group.wordProd_eq_of_exchange_of_braid` shows that any two
+words of length \(N(w)\) with product \(w\) in \(W\) have equal products
+in \(M\) under \(t\).
 
 ## Provenance
 
-This is internal supporting content. It is a form of the classical characterization of Coxeter
-systems by the exchange condition, proved with Matsumoto's argument; see Bourbaki, *Groupes et
-algèbres de Lie*, Ch. IV §1. Neither Bourbaki nor any other Coxeter-group text is in the project
-literature, so no numbered locator is claimed. The formulation was chosen to fit the
-root-pairing application: a given function `N` replaces the word length, and the hypotheses
-are those listed above.
+The exchange characterization uses a given length function \(N\), as in the
+root-pairing application. The monoid formulation is the reduced-word assertion
+in Matsumoto, *Sur les sous-groupes arithmétiques des groupes semi-simples
+déployés*, Lemma 6.2(d), printed p. 34 (PDF p. 35), expressed using the
+orders of products of simple involutions. Banks, Levy and Sepanski
+use it for the Weyl lifts in §2, Lemma 2, printed p. 141 (PDF p. 11), of
+*Block-compatible metaplectic cocycles*.
+[Matsumoto](https://doi.org/10.24033/asens.1174),
+[Banks–Levy–Sepanski](https://doi.org/10.1515/crll.1999.507.131)
 
 ## Proof as implemented
 
@@ -50,26 +65,28 @@ The hypotheses are bundled in the private structure `Hyp s N`, and `wp s x` deno
 2. **The Coxeter matrix.** `cmat` is the matrix `orderOf (s a * s b)`. It is symmetric because
    `(s a * s b)⁻¹ = s b * s a`. Its diagonal is `1` by `mul_self`, and off the diagonal it is
    `≠ 1` because `s` is injective.
-3. **Matsumoto's lemma** (`good`). Let `πG` be the word product in the Coxeter group
-   `(cmat h).Group`. Two reduced words of the same length `q` with the same product in `W` have
-   the same product `πG`. The proof is by strong induction on `q`. A counterexample of length
+3. **Matsumoto's lemma** (`good`). Let `πM` be the word product in the target monoid.
+   Two reduced words of the same length `q` with the same product in `W` have
+   the same product `πM`. The proof is by strong induction on `q`. A counterexample of length
    `q` is a pair `Bad q u v`. By the induction hypothesis, its two words cannot share their
    first or their last letter (`not_bad_cons`, `not_bad_append`).
    - `bad_tail` is the key step. From `Bad q u (v ++ [t])` it produces
      `Bad q (u.tail ++ [t]) u`. Since `π u * s t = π v` is shorter, exchange deletes a letter
      `k` of `u`. The word `u.eraseIdx k ++ [t]` is reduced, has product `π u`, and has a
-     different `πG`-product from `u`. If `k ≠ 0` it would share its first letter with `u`, so
+     different `πM`-product from `u`. If `k ≠ 0` it would share its first letter with `u`, so
      `k = 0`.
    - `bad_iter` iterates `bad_tail`, starting from a counterexample `(x0 ++ [b], y0 ++ [a])`.
      After `q` steps both words are alternating words `altFrom a b q` and `altFrom b a q`.
    - `not_bad_alt` rules this out. Equal products give `(s a * s b) ^ q = 1`, so the order `m`
      of `s a * s b` divides `q`. If `q ≥ 2m`, the alternating word of length `q` would have the
      same product as a shorter one, contradicting reducedness. So `q = m = cmat a b`, and the
-     two alternating words are the two sides of the braid relation
-     (`CoxeterSystem.wordProd_braidWord_eq`, using `altFrom_eq_alternatingWord`).
+     two alternating words are the two sides of the supplied braid relation, using
+     `altFrom_eq_alternatingWord`.
 4. **Every element of the Coxeter group has a reduced representative** (`exists_red`). The
-   proof is by induction on a word. When `N` drops, exchange together with Matsumoto's lemma
-   shows that the shorter word has the same `πG`-product.
+   proof is by induction on a word. Here the target monoid is the Coxeter group
+   `(cmat h).Group` and `CoxeterSystem.wordProd_braidWord_eq` supplies its braid
+   relations. When `N` drops, exchange together with Matsumoto's lemma shows that
+   the shorter word has the same product in this group.
 5. **Assembly.** The lift `φ : (cmat h).Group →* W` with `φ (simple b) = s b` exists because
    `(s a * s b) ^ orderOf (s a * s b) = 1`. It is injective: if `φ g = 1`, write
    `g = πG z` with `z` reduced, so `z.length = N 1 = 0`. It is surjective by `generates`.

@@ -100,3 +100,5 @@ The module imports `Langlands.Correspondence.Laumon.SlopeIntegrality` and
 `absoluteInertia`, `Langlands.fixedVectors`, `IsLadicContinuous` and
 `IsLadicDefinedOverFiniteExtension`. It uses no declaration of weil-conjectures. Every
 declaration of this module depends at most on `propext`, `Classical.choice` and `Quot.sound`.
+
+The character line has dimension one and acts by its defining scalar. For real indices `u < v`, `localAbsoluteUpperRamificationGroup_le_upperPlus` places the upper group at `v` in the right limit at `u`.

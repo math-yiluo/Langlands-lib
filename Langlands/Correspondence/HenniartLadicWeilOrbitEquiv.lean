@@ -23,9 +23,6 @@ variable (K : Type uK) [Field K] [ValuativeRel K] [TopologicalSpace K]
 local notation "W" => localWeilGroup K Ω
 local notation "d" => localDegree K Ω
 
-private abbrev LadicRankClasses :=
-  Σ k : ℕ, IrreducibleLadicClass.{uK, uΩ, uW} K Ω ℓ k.succPNat
-
 omit [IsSepClosed Ω] in
 private theorem weilClassForget_inj {k : ℕ}
     {σ σ' : IrreducibleWeilClass.{uK, uΩ, uW} K Ω k.succPNat}
@@ -74,7 +71,7 @@ variable (hT : ∀ (k : ℕ) (ρ : IrreducibleLadicClass.{uK, uΩ, uW} K Ω ℓ 
     ∃ σ : IrreducibleWeilClass.{uK, uΩ, uW} K Ω k.succPNat,
       weilClassForget K Ω σ = ladicWeilTransport K Ω ℓ ι (ladicClassForget K Ω ℓ ρ))
 
-private def transportBasis (a : LadicRankClasses.{uK, uΩ, uW} K Ω ℓ) :
+private def transportBasis (a : IrreducibleLadicClassesByRank.{uK, uΩ, uW} K Ω ℓ) :
     Weil.IrreducibleBasis.{uΩ, uW} W :=
   ⟨a.1.succPNat, (hT a.1 a.2).choose⟩
 
@@ -88,7 +85,7 @@ private theorem transportBasis_eq {k : ℕ}
 private def ladicWeilOrbitMap :
     LadicUnramifiedOrbitClasses.{uK, uΩ, uW} K Ω ℓ → Weil.UnramifiedOrbitClasses.{uΩ, uW} d := by
   let := ladicUnramifiedTwistAction.{uK, uΩ, uW} K Ω ℓ
-  refine Quotient.lift (fun a : LadicRankClasses.{uK, uΩ, uW} K Ω ℓ =>
+  refine Quotient.lift (fun a : IrreducibleLadicClassesByRank.{uK, uΩ, uW} K Ω ℓ =>
     Weil.unramifiedOrbitClass d (transportBasis K Ω ℓ ι hT a))
     (fun a b h => ?_)
   obtain ⟨χ, hχ⟩ := MulAction.mem_orbit_iff.mp h

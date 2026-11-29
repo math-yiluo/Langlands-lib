@@ -101,16 +101,10 @@ private theorem measurableSet_shellLift (T₀ Tp S : V T) :
     (fam.isIwasawaCompact_standardBot hK) fam.bijective_restrictToTorus_bot C J T₀ Tp S
 
 set_option maxHeartbeats 1000000 in
-/-- The product measure maps to the restricted rational parabolic quotient. -/
-theorem characteristicRelativeProductMeasure_preserving_lift
-    (hKM : IsMaximalCompactSubgroup F M KM) (hcov : IsRationalCovering C)
+private theorem exists_characteristicShellCoordinates_measurePreserving
     (dn : Measure N) [dn.IsHaarMeasure] :
     ∃ da : Measure B, da.IsHaarMeasure ∧ SigmaFinite da ∧
-      ∀ T₀ Tp S : V T, (∀ α ∈ Δ, 0 ≤ eval T α (Tp - T₀)) →
-        (∀ α ∈ J.val, 0 ≤ eval T α S) →
-        MeasurePreserving ψ
-          (fam.characteristicRelativeProductMeasure J hK dn da T₀ Tp S)
-          ((dP).restrict (fam.presentedCharacteristicShellLift J hK C T₀ Tp S)) := by
+      MeasurePreserving ψ (fam.characteristicShellCoordinateMeasure J hK dn da) dP := by
   obtain ⟨⟨ζ, hζ⟩, hcompare⟩ := standardCocharacter F G fam.connectedReductive T fam.i
     fam.maximalSplit fam.ν fam.generic J.val J.property
   let χ := CommGroupScheme.groupHom ζ ≫ fam.i
@@ -122,10 +116,19 @@ theorem characteristicRelativeProductMeasure_preserving_lift
     exact (IsClosedSubgroup.isRepresentedBy_range (fam.closedU J))
   obtain ⟨da, hda, hsf, hmap⟩ := relativeParabolicQuotientMeasure p u l hU a hM ha
     fam.connectedReductive hP hR (fam.isIwasawaCompact_index hK J) dn
-  refine ⟨da, hda, hsf, fun T₀ Tp S hcut hS => ?_⟩
-  have hψ : MeasurePreserving ψ (fam.characteristicShellCoordinateMeasure J hK dn da) dP :=
-    ⟨measurable_normOneRelativeParabolicQuotientCoordinates p u l hU a hM ha hK.isCompact,
-      hmap.symm⟩
+  exact ⟨da, hda, hsf, ⟨measurable_normOneRelativeParabolicQuotientCoordinates p u l hU a hM ha
+    hK.isCompact, hmap.symm⟩⟩
+
+/-- Compatible relative Iwasawa measures restrict to the characteristic shell. -/
+theorem characteristicRelativeProductMeasure_preserving_lift_of_measure
+    (hKM : IsMaximalCompactSubgroup F M KM) (hcov : IsRationalCovering C)
+    (dn : Measure N) (da : Measure B) [SFinite dn] [SFinite da]
+    (hψ : MeasurePreserving ψ (fam.characteristicShellCoordinateMeasure J hK dn da) dP)
+    (T₀ Tp S : V T) (hcut : ∀ α ∈ Δ, 0 ≤ eval T α (Tp - T₀))
+    (hS : ∀ α ∈ J.val, 0 ≤ eval T α S) :
+    MeasurePreserving ψ
+      (fam.characteristicRelativeProductMeasure J hK dn da T₀ Tp S)
+      ((dP).restrict (fam.presentedCharacteristicShellLift J hK C T₀ Tp S)) := by
   have hm := hψ.restrict_preimage (fam.measurableSet_shellLift J hK C T₀ Tp S)
   have hpre : ψ ⁻¹' fam.presentedCharacteristicShellLift J hK C T₀ Tp S =
       (Set.univ ×ˢ (fam.characteristicSplitHeightRegion J hK Tp S ×ˢ
@@ -136,6 +139,21 @@ theorem characteristicRelativeProductMeasure_preserving_lift
   rw [hpre, characteristicShellCoordinateMeasure, ← Measure.prod_restrict, ← Measure.prod_restrict,
     ← Measure.prod_restrict, Measure.restrict_univ, Measure.restrict_univ] at hm
   exact hm
+
+/-- Choose relative Iwasawa measures and restrict them to the characteristic shell. -/
+theorem characteristicRelativeProductMeasure_preserving_lift
+    (hKM : IsMaximalCompactSubgroup F M KM) (hcov : IsRationalCovering C)
+    (dn : Measure N) [dn.IsHaarMeasure] :
+    ∃ da : Measure B, da.IsHaarMeasure ∧ SigmaFinite da ∧
+      ∀ T₀ Tp S : V T, (∀ α ∈ Δ, 0 ≤ eval T α (Tp - T₀)) →
+        (∀ α ∈ J.val, 0 ≤ eval T α S) →
+        MeasurePreserving ψ
+          (fam.characteristicRelativeProductMeasure J hK dn da T₀ Tp S)
+          ((dP).restrict (fam.presentedCharacteristicShellLift J hK C T₀ Tp S)) := by
+  obtain ⟨da, hda, hsf, hψ⟩ := fam.exists_characteristicShellCoordinates_measurePreserving J hK dn
+  let : SigmaFinite da := hsf
+  exact ⟨da, hda, hsf,
+    fam.characteristicRelativeProductMeasure_preserving_lift_of_measure J hK C hKM hcov dn da hψ⟩
 
 private theorem continuous_leviHeightFunctional (g : V T →ₗ[ℝ] ℝ) :
     Continuous (fun m : M₁ => g (H₀ (map F M G (j) m.val))) := by
@@ -262,17 +280,28 @@ def CharacteristicShellIntegralStatement : Prop :=
               ∫ m in fam.characteristicLeviHeightRegion J hK T₀ Tp,
                 fam.normalizedCharacteristicShellLeviFunction J hK f b k m ∂dM ∂da ∂dk
 
+/-- The normalized shell integral for any prescribed split measure that gives the rational
+parabolic quotient formula with a radical fundamental domain of mass one. -/
+def CharacteristicShellFixedMeasureStatement : Prop :=
+  ∀ (dn : Measure N) (da : Measure B), dn.IsHaarMeasure → SigmaFinite da → dn DN = 1 →
+    MeasurePreserving ψ (fam.characteristicShellCoordinateMeasure J hK dn da) dP →
+    IsMaximalCompactSubgroup F M KM → IsRationalCovering C →
+    ∀ T₀ Tp S : V T, (∀ α ∈ Δ, 0 ≤ eval T α (Tp - T₀)) →
+      (∀ α ∈ J.val, 0 ≤ eval T α S) →
+      ∀ f : Q → ℂ, Measurable f →
+        IntegrableOn f (fam.presentedCharacteristicShellLift J hK C T₀ Tp S) dP →
+        (∀ (n : N) (b : B) (m : M₁) (k : K),
+          f (ψ ((n, (b, m)), k)) = f (ψ ((1, (b, m)), k))) →
+        (∫ q in fam.presentedCharacteristicShellLift J hK C T₀ Tp S, f q ∂dP) =
+          ∫ k, ∫ b in fam.characteristicSplitHeightRegion J hK Tp S,
+            ∫ m in fam.characteristicLeviHeightRegion J hK T₀ Tp,
+              fam.normalizedCharacteristicShellLeviFunction J hK f b k m ∂dM ∂da ∂dk
+
 set_option maxHeartbeats 1400000 in
-/-- Fubini on the exact product coordinates gives the Levi slices. The radical
-fundamental domain has mass one and the square of the half-modulus cancels the split density. -/
-theorem characteristicShellIntegral : fam.CharacteristicShellIntegralStatement J hK C := by
-  intro hKM hcov
-  obtain ⟨dn, hdn, hm₁⟩ := fam.exists_normalized_shell_radicalHaar J
+theorem characteristicShellIntegral_fixedMeasure : fam.CharacteristicShellFixedMeasureStatement J hK C := by
+  intro dn da hdn hsf hm₁ hμ hKM hcov T₀ Tp S hcut hS f hf hI hinv
   let : dn.IsHaarMeasure := hdn
-  obtain ⟨da, hda, hsf, h⟩ :=
-    fam.characteristicRelativeProductMeasure_preserving_lift J hK C hKM hcov dn
   let : SigmaFinite da := hsf
-  refine ⟨da, hda, hsf, fun T₀ Tp S hcut hS f hf hI hinv => ?_⟩
   let L := fam.characteristicLeviHeightRegion J hK T₀ Tp
   let X := fam.characteristicSplitHeightRegion J hK Tp S
   let dn' := dn.restrict DN
@@ -283,7 +312,8 @@ theorem characteristicShellIntegral : fam.CharacteristicShellIntegralStatement J
   have hquot : MeasurePreserving qM dm' ((dM).restrict L) :=
     (LeftCosetSpace.measurePreserving_mk ΓM Measure.haar DM).restrict_preimage
       (fam.measurableSet_characteristicLeviHeightRegion J hK T₀ Tp)
-  have hψ := h T₀ Tp S hcut hS
+  have hψ := fam.characteristicRelativeProductMeasure_preserving_lift_of_measure J hK C
+    hKM hcov dn da hμ T₀ Tp S hcut hS
   have hI' : Integrable (f ∘ ψ) ((dn'.prod (da'.prod dm')).prod dk) :=
     hψ.integrable_comp_of_integrable hI
   change Integrable f ((dP).restrict (fam.presentedCharacteristicShellLift J hK C T₀ Tp S)) at hI
@@ -319,5 +349,14 @@ theorem characteristicShellIntegral : fam.CharacteristicShellIntegralStatement J
     have hs : sq b ≠ 0 := pow_ne_zero _ (parameterPower_ne_zero _ _)
     simp only [normalizedCharacteristicShellLeviFunction, integral_const_mul, ← mul_assoc,
       mul_inv_cancel₀ hs, one_mul]
+
+/-- Choose the radical normalization and a compatible split measure for the normalized
+Fubini formula. -/
+theorem characteristicShellIntegral : fam.CharacteristicShellIntegralStatement J hK C := by
+  intro hKM hcov
+  obtain ⟨dn, hdn, hm₁⟩ := fam.exists_normalized_shell_radicalHaar J
+  let : dn.IsHaarMeasure := hdn
+  obtain ⟨da, hda, hsf, hμ⟩ := fam.exists_characteristicShellCoordinates_measurePreserving J hK dn
+  exact ⟨da, hda, hsf, fam.characteristicShellIntegral_fixedMeasure J hK C dn da hdn hsf hm₁ hμ hKM hcov⟩
 
 end Langlands.Global.StandardParabolicFamily

@@ -127,10 +127,31 @@ def NumberFieldQuasiSplitTypeE6CyclotomicReductionStatement : Prop :=
 
 open GaloisCocycle in
 set_option synthInstance.maxHeartbeats 120000 in
-theorem numberFieldQuasiSplitTypeE6CyclotomicReduction :
-    NumberFieldQuasiSplitTypeE6CyclotomicReductionStatement.{u} := by
+/-- The cyclotomic reduction retains an additional condition on the group
+and ground field when it is preserved by finite scalar extension. -/
+theorem numberFieldQuasiSplitTypeE6CyclotomicReduction_of_baseChange
+    (P : ∀ (F : Type u) [Field F] [NumberField F], GroupScheme (Spec (CommRingCat.of F)) → Prop)
+    (hP : ∀ (F E : Type u) [Field F] [NumberField F] [Field E] [NumberField E]
+      [Algebra F E] [FiniteDimensional F E] (G : GroupScheme (Spec (CommRingCat.of F)))
+      [IsAffineHom G.X.hom] [Smooth G.X.hom],
+      P F G → P E ((GroupScheme.baseChange (algebraBaseMap F E)).obj G))
+    (hOrder : TypeE6MaximalTorusCocycleOrderStatement.{u})
+    (hCyclo : NumberFieldTorusCocycleCyclotomicSplittingStatement.{u})
+    (hPrime : ∀ (F : Type u) [Field F] [NumberField F], IsTotallyComplex F →
+      ∀ (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom]
+        (d : TitsIndexData G) (e : d.Vertex ≃ Fin 6), IsSimplyConnected G → IsAbsolutelyAlmostSimple G →
+        (∀ a b, d.cartan a b = CartanMatrix.E 6 (e a) (e b)) → IsQuasiSplit G → P F G →
+        ∀ (L : Type u) [Field L] [Algebra F L] [FiniteDimensional F L] [IsGalois F L],
+          Module.finrank F L ∈ ({2, 3} : Set ℕ) →
+          ∀ ξ : Cocycle G (GaloisCocycle.cover F L), ξ.IsTrivial) :
+    ∀ (F : Type u) [Field F] [NumberField F], IsTotallyComplex F →
+      ∀ (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom]
+        (d : TitsIndexData G) (e : d.Vertex ≃ Fin 6), IsSimplyConnected G → IsAbsolutelyAlmostSimple G →
+        (∀ a b, d.cartan a b = CartanMatrix.E 6 (e a) (e b)) → IsQuasiSplit G → P F G →
+        ∀ (L : Type u) [Field L] [Algebra F L] [FiniteDimensional F L] [IsGalois F L]
+          (ξ : Cocycle G (GaloisCocycle.cover F L)), ξ.IsTrivial := by
   classical
-  intro hOrder hCyclo hPrime F _ _ hF G _ _ d e hsc habs hcart hqs L _ _ _ _ ξ
+  intro F _ _ hF G _ _ d e hsc habs hcart hqs hPG L _ _ _ _ ξ
   let hred := hsc.isSemisimple.isConnectedReductive
   let : Smooth G.X.hom := hred.smooth
   obtain ⟨R⟩ := quasiSplitCocycleTorusReduction F G hsc.isSemisimple hqs L ξ
@@ -185,14 +206,30 @@ theorem numberFieldQuasiSplitTypeE6CyclotomicReduction :
   apply Cocycle.isTrivial_of_baseChange_isTrivial_of_kernel M ξ'
     (ξ'.locallyTrivial_of_totallyComplex hF hsc) hE
   intro θ _
-  apply numberFieldAbelianCoverVanishing eligible ({2, 3} : Set ℕ) eligible_baseChange ?_ ?_
-    F G ⟨hF, hqs, habs, hsc, d, e, hcart⟩ E hdiv θ
+  let eligibleWith (K : Type u) [Field K] [NumberField K]
+      (H : GroupScheme (Spec (CommRingCat.of K))) : Prop := eligible K H ∧ P K H
+  apply numberFieldAbelianCoverVanishing eligibleWith ({2, 3} : Set ℕ) ?_ ?_ ?_
+    F G ⟨⟨hF, hqs, habs, hsc, d, e, hcart⟩, hPG⟩ E hdiv θ
+  · intro K K' _ _ _ _ _ _ H _ hH
+    let : Smooth H.X.hom := hH.1.2.1.isConnectedReductive.smooth
+    exact ⟨eligible_baseChange K K' H hH.1, hP K K' H hH.2⟩
   · intro K _ _ H _ hH K' _ _ _ _ z
-    obtain ⟨ht, _, _, hs, _⟩ := hH
+    obtain ⟨ht, _, _, hs, _⟩ := hH.1
     exact z.locallyTrivial_of_totallyComplex ht hs
   · intro K _ _ H _ hH K' _ _ _ _ _ hs z
-    obtain ⟨ht, hq, ha, hc, dH, eH, hcartH⟩ := hH
+    obtain ⟨ht, hq, ha, hc, dH, eH, hcartH⟩ := hH.1
     let : Smooth H.X.hom := hc.isSemisimple.isConnectedReductive.smooth
-    exact hPrime K ht H dH eH hc ha hcartH hq K' hs z
+    exact hPrime K ht H dH eH hc ha hcartH hq hH.2 K' hs z
+
+theorem numberFieldQuasiSplitTypeE6CyclotomicReduction :
+    NumberFieldQuasiSplitTypeE6CyclotomicReductionStatement.{u} := by
+  intro hOrder hCyclo hPrime F _ _ hF G _ _ d e hsc habs hcart hqs L _ _ _ _ ξ
+  exact numberFieldQuasiSplitTypeE6CyclotomicReduction_of_baseChange
+    (fun _ _ _ _ => True) (by intros; trivial) hOrder hCyclo
+    (by
+      intro K _ _ hK H _ _ dH eH hc ha hcartH hq _ K' _ _ _ _ hs z
+      simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
+      exact hPrime K hK H dH eH hc ha hcartH hq K' hs z)
+    F hF G d e hsc habs hcart hqs trivial L ξ
 
 end Langlands.GroupScheme

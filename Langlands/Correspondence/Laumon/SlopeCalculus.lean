@@ -125,4 +125,33 @@ def SwanOneTensorStatement.{u₁, u₂, u₃, u₄} : Prop :=
             slopeSummand f A 1 ⊓ fixedVectors B.representation
               ((localAbsoluteUpperRamificationGroup K Ω (1 - ε)).comap f) = ⊥))
 
+section CharacterLine
+
+variable {H : Type*} [Group H] {ℓ : ℕ} [Fact ℓ.Prime] (χ : H →* (PadicAlgCl ℓ)ˣ)
+
+/-- On the character line, `h` acts by multiplication by `χ h`. -/
+theorem ladicCharacterLine_representation_apply (h : H) (v : ladicCharacterLine χ) :
+    (ladicCharacterLine χ).representation h v = (χ h : PadicAlgCl ℓ) • v :=
+  rfl
+
+/-- The character line is one-dimensional. -/
+theorem finrank_ladicCharacterLine :
+    Module.finrank (PadicAlgCl ℓ) (ladicCharacterLine χ) = 1 :=
+  Module.finrank_self (PadicAlgCl ℓ)
+
+end CharacterLine
+
+section UpperGroups
+
+variable (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+  (Ω : Type*) [Field Ω] [Algebra K Ω] [IsSepClosure K Ω]
+
+/-- `G^v ⊆ G^{u+}` for `u < v`. -/
+theorem localAbsoluteUpperRamificationGroup_le_upperPlus {u v : ℝ} (h : u < v) :
+    localAbsoluteUpperRamificationGroup K Ω v ≤ upperPlusRamificationGroup K Ω u :=
+  (le_iSup₂_of_le (f := fun (w : ℝ) (_ : u < w) => localAbsoluteUpperRamificationGroup K Ω w)
+    v h le_rfl).trans (Subgroup.le_topologicalClosure _)
+
+end UpperGroups
+
 end Langlands.Henniart.Laumon

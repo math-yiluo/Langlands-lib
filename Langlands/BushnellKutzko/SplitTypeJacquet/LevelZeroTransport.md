@@ -4,7 +4,8 @@ Module `Langlands.BushnellKutzko.SplitTypeJacquet.LevelZeroTransport`. Let `F` b
 nonarchimedean local field, `L` an `𝔬_F`-lattice chain in `F^(m+1)` and `a` cuspidal layer data
 for `L` (the Library's `LatticeChain.CuspidalLayerData`: bases of the layers and irreducible
 cuspidal representations of the corresponding general linear groups over `k_F`). `unif F` is a
-chosen uniformizer.
+chosen uniformizer from `LayerTransport`. The coordinate, finite datum and tensor
+constructions specialize `LayerTransport` using `Module.finrank_fin_fun`.
 
 - `layerShape a` is the block shape whose blocks are the layer ranks in reversed order
   (`size i = a.rank (Fin.revPerm i)`); the ranks are positive because the layers are nonzero

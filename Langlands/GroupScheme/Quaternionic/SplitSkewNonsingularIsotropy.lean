@@ -43,9 +43,10 @@ private theorem HyperbolicPair.exists_isotropic_map_ne_zero
 
 variable [FiniteDimensional K V]
 
-/-- A nondegenerate symmetric space of dimension at least eight over a field
-with quadratic anisotropic dimension at most four has a totally isotropic
-plane mapping isomorphically to any prescribed two-dimensional quotient. -/
+/-- Over a field of characteristic different from two with quadratic
+anisotropic dimension at most four, a nondegenerate symmetric space of
+dimension at least eight has a totally isotropic plane mapping isomorphically
+to any prescribed two-dimensional quotient. -/
 theorem exists_isotropic_pair_of_surjective_projection
     (h2 : (2 : K) ≠ 0) (hs : B.IsSymm) (hB : B.Nondegenerate) (hn : 8 ≤ finrank K V)
     (his : ∀ (U : Type v) [AddCommGroup U] [Module K U] [FiniteDimensional K U]
@@ -146,9 +147,10 @@ variable {R : Type u} {A : Type v} [Field R] [Ring A] [Algebra R A]
     FirstKindInvolution.gramTwo R * (e a)ᵀ)
 
 include hτ in
-/-- A nonsingular skew-hermitian row form of rank at least four over a split
-quaternion algebra has an isotropic row with a unit at any chosen coordinate
-when quadratic forms of dimension greater than four are isotropic. -/
+/-- Over a field of characteristic different from two, a nonsingular
+skew-hermitian row form of rank at least four in the given symplectic split
+chart has an isotropic row with a unit at any chosen coordinate when every
+quadratic form of dimension greater than four is isotropic. -/
 theorem exists_isotropic_row_unit_of_splitSkew (h2 : (2 : R) ≠ 0)
     (his : ∀ (V : Type u) [AddCommGroup V] [Module R V] [FiniteDimensional R V]
       (Q : QuadraticForm R V), 4 < finrank R V → ∃ z, z ≠ 0 ∧ Q z = 0)

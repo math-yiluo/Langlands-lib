@@ -32,7 +32,8 @@ section Maximality
 variable {k : Type u} [Field k]
   {G P M Q : GroupScheme (Spec (CommRingCat.of k))} [IsAffineHom G.X.hom]
 
-private theorem maximal_of_commonLevi
+/-- A parabolic with the same Levi as a maximal proper parabolic is maximal proper. -/
+theorem maximal_of_commonLevi
     (hG : IsConnectedReductive G)
     {p : P ⟶ G} {l : M ⟶ P} {q : Q ⟶ G} {lQ : M ⟶ Q}
     (hp : IsParabolicSubgroup p) (hl : IsRationalLeviSubgroup l)
@@ -111,7 +112,8 @@ local instance maximalOppositeLeviTopology : TopologicalSpace (rationalPoints M)
 local instance maximalOppositeLeviTopologicalGroup : IsTopologicalGroup (rationalPoints M) :=
   rationalPoint_isTopologicalGroup k M
 
-private theorem inertiaRelated_iff_twistIntertwiner
+/-- Express inertia equivalence by a linear equivalence intertwining an unramified twist. -/
+theorem inertiaRelated_iff_twistIntertwiner
     (ρ σ : SmoothRep.{0, u, v} ℂ (rationalPoints M)) :
     IsRationalInertiaRelated M ρ σ ↔
       ∃ ψ : unramifiedCharacters

@@ -9,28 +9,29 @@ property: if `N (s b₁ ⋯ s bₙ * s b) < N (s b₁ ⋯ s bₙ)` then `s b₁ 
 of the word with one letter deleted. Then `W` is a Coxeter group on the `s b`, with Coxeter
 matrix `M a b = orderOf (s a * s b)` and length function `N`.
 
-The proof follows Matsumoto's argument: two words of minimal length with the same product in
-`W` have the same product in the Coxeter group of `M`. A minimal counterexample pair is
-rewritten, using the exchange property, until both words alternate between two letters; then
-their common length is `M a b` and the braid relation identifies them.
+The proof follows Matsumoto's argument: any family in a monoid satisfying the braid
+relations evaluates two reduced words with the same product in `W` equally. A minimal
+counterexample pair is rewritten using exchange until both words alternate between two
+letters. Their common length is `M a b`, so the braid relation identifies them. The Coxeter
+system construction applies this argument in the Coxeter group of `M`.
 -/
 
 namespace Langlands.Group
 
-variable {B W : Type*} [Group W]
+variable {B W M : Type*} [Group W] [Monoid M]
 
 /-- The product `s b₁ * ⋯ * s bₙ` of the images of the letters of a word. -/
-private def wp (s : B → W) (x : List B) : W := (x.map s).prod
+private def wp (s : B → M) (x : List B) : M := (x.map s).prod
 
-@[simp] private lemma wp_nil (s : B → W) : wp s [] = 1 := by simp [wp]
+@[simp] private lemma wp_nil (s : B → M) : wp s [] = 1 := by simp [wp]
 
-@[simp] private lemma wp_cons (s : B → W) (b : B) (x : List B) :
+@[simp] private lemma wp_cons (s : B → M) (b : B) (x : List B) :
     wp s (b :: x) = s b * wp s x := by simp [wp]
 
-@[simp] private lemma wp_append (s : B → W) (x y : List B) :
+@[simp] private lemma wp_append (s : B → M) (x y : List B) :
     wp s (x ++ y) = wp s x * wp s y := by simp [wp]
 
-@[simp] private lemma wp_singleton (s : B → W) (b : B) : wp s [b] = s b := by simp [wp]
+@[simp] private lemma wp_singleton (s : B → M) (b : B) : wp s [b] = s b := by simp [wp]
 
 /-- The hypotheses of `exists_coxeterSystem_of_exchange`, bundled. -/
 private structure Hyp (s : B → W) (N : W → ℕ) : Prop where
@@ -176,40 +177,55 @@ private noncomputable def cmat : CoxeterMatrix B where
 
 private lemma cmat_apply (a b : B) : cmat h a b = orderOf (s a * s b) := rfl
 
-/-- Two reduced words of length `q` with the same product in `W` have the same product in the
-Coxeter group. -/
-private def Good (q : ℕ) : Prop :=
+end Hyp
+
+/-- The images of the two alternating words of length `orderOf (s a * s b)` agree for
+all `a` and `b`. The target generators may have arbitrary squares. -/
+def SatisfiesBraidRelations (s : B → W) (target : B → M) : Prop :=
+  ∀ a b, ((CoxeterSystem.alternatingWord a b (orderOf (s a * s b))).map target).prod =
+    ((CoxeterSystem.alternatingWord b a (orderOf (s a * s b))).map target).prod
+
+section Hyp
+
+variable {s : B → W} {N : W → ℕ}
+
+/-- Two reduced words of length `q` with the same product in `W` have the same product under a
+family satisfying the braid relations. -/
+private def Good (s : B → W) (N : W → ℕ) (target : B → M) (q : ℕ) : Prop :=
   ∀ x y : List B, x.length = q → y.length = q → Red s N x → Red s N y → wp s x = wp s y →
-    (cmat h).toCoxeterSystem.wordProd x = (cmat h).toCoxeterSystem.wordProd y
+    wp target x = wp target y
 
 /-- A counterexample pair of length `q`. -/
-private def Bad (q : ℕ) (u v : List B) : Prop :=
+private def Bad (s : B → W) (N : W → ℕ) (target : B → M) (q : ℕ) (u v : List B) : Prop :=
   u.length = q ∧ v.length = q ∧ Red s N u ∧ Red s N v ∧ wp s u = wp s v ∧
-    (cmat h).toCoxeterSystem.wordProd u ≠ (cmat h).toCoxeterSystem.wordProd v
+    wp target u ≠ wp target v
 
-private lemma not_bad_append {q : ℕ} (ih : ∀ m < q, Good h m) {u v : List B} {t : B} :
-    ¬ Bad h q (u ++ [t]) (v ++ [t]) := by
+variable (h : Hyp s N) {target : B → M}
+include h
+
+private lemma not_bad_append {q : ℕ} (ih : ∀ m < q, Good s N target m) {u v : List B} {t : B} :
+    ¬ Bad s N target q (u ++ [t]) (v ++ [t]) := by
   rintro ⟨h1, h2, h3, h4, h5, h6⟩
   simp only [List.length_append, List.length_singleton] at h1 h2
   have hw : wp s u = wp s v := by simpa using h5
   apply h6
-  rw [CoxeterSystem.wordProd_append, CoxeterSystem.wordProd_append,
+  rw [wp_append, wp_append,
     ih (q - 1) (by omega) u v (by omega) (by omega) (red_append h h3).1 (red_append h h4).1 hw]
 
-private lemma not_bad_cons {q : ℕ} (ih : ∀ m < q, Good h m) {u v : List B} {t : B} :
-    ¬ Bad h q (t :: u) (t :: v) := by
+private lemma not_bad_cons {q : ℕ} (ih : ∀ m < q, Good s N target m) {u v : List B} {t : B} :
+    ¬ Bad s N target q (t :: u) (t :: v) := by
   rintro ⟨h1, h2, h3, h4, h5, h6⟩
   simp only [List.length_cons] at h1 h2
   have hw : wp s u = wp s v := by simpa using h5
   apply h6
-  rw [CoxeterSystem.wordProd_cons, CoxeterSystem.wordProd_cons,
+  rw [wp_cons, wp_cons,
     ih (q - 1) (by omega) u v (by omega) (by omega) (red_append h (x := [t]) h3).2
       (red_append h (x := [t]) h4).2 hw]
 
 /-- The key rewriting step: from a counterexample `(u, v ++ [t])` one gets the counterexample
 `(u.tail ++ [t], u)`. -/
-private lemma bad_tail {q : ℕ} (ih : ∀ m < q, Good h m) {u v : List B} {t : B}
-    (hb : Bad h q u (v ++ [t])) : Bad h q (u.tail ++ [t]) u := by
+private lemma bad_tail {q : ℕ} (ih : ∀ m < q, Good s N target m) {u v : List B} {t : B}
+    (hb : Bad s N target q u (v ++ [t])) : Bad s N target q (u.tail ++ [t]) u := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hb
   simp only [List.length_append, List.length_singleton] at h2
   have hv : N (wp s v) = v.length := (red_append h h4).1
@@ -228,8 +244,7 @@ private lemma bad_tail {q : ℕ} (ih : ∀ m < q, Good h m) {u v : List B} {t : 
     unfold Red
     rw [he, hv, hlen]
     omega
-  have hG : (cmat h).toCoxeterSystem.wordProd (u.eraseIdx k) =
-      (cmat h).toCoxeterSystem.wordProd v :=
+  have hG : wp target (u.eraseIdx k) = wp target v :=
     ih (q - 1) (by omega) _ _ hlen (by omega) hred (red_append h h4).1 he
   have hz1 : wp s (u.eraseIdx k ++ [t]) = wp s u := by
     rw [wp_append, wp_singleton, ← hk', mul_assoc, h.mul_self, mul_one]
@@ -239,9 +254,8 @@ private lemma bad_tail {q : ℕ} (ih : ∀ m < q, Good h m) {u v : List B} {t : 
   have hz3 : Red s N (u.eraseIdx k ++ [t]) := by
     unfold Red
     rw [hz1, hz2, hu, h1]
-  have hz4 : (cmat h).toCoxeterSystem.wordProd (u.eraseIdx k ++ [t]) ≠
-      (cmat h).toCoxeterSystem.wordProd u := by
-    rw [CoxeterSystem.wordProd_append, hG, ← CoxeterSystem.wordProd_append]
+  have hz4 : wp target (u.eraseIdx k ++ [t]) ≠ wp target u := by
+    rw [wp_append, hG, ← wp_append]
     exact Ne.symm h6
   cases k with
   | zero =>
@@ -255,10 +269,10 @@ private lemma bad_tail {q : ℕ} (ih : ∀ m < q, Good h m) {u v : List B} {t : 
       exact not_bad_cons h ih ⟨hz2, h1, hz3, h3, hz1, hz4⟩
 
 /-- Iterating `bad_tail` from a counterexample `(x0 ++ [b], y0 ++ [a])`. -/
-private lemma bad_iter {q : ℕ} (ih : ∀ m < q, Good h m) {x0 y0 : List B} {a b : B}
-    (hb : Bad h q (x0 ++ [b]) (y0 ++ [a])) :
+private lemma bad_iter {q : ℕ} (ih : ∀ m < q, Good s N target m) {x0 y0 : List B} {a b : B}
+    (hb : Bad s N target q (x0 ++ [b]) (y0 ++ [a])) :
     ∀ n, n + 1 ≤ q →
-      ∃ V, Bad h q (x0.drop n ++ altFrom b a (n + 1)) (V ++ [if Even n then a else b]) := by
+      ∃ V, Bad s N target q (x0.drop n ++ altFrom b a (n + 1)) (V ++ [if Even n then a else b]) := by
   have hx0 : x0.length + 1 = q := by simpa using hb.1
   intro n
   induction n with
@@ -287,7 +301,8 @@ private lemma bad_iter {q : ℕ} (ih : ∀ m < q, Good h m) {x0 y0 : List B} {a 
     exact ⟨_, h'⟩
 
 /-- Two alternating words never form a counterexample. -/
-private lemma not_bad_alt {q : ℕ} (a b : B) : ¬ Bad h q (altFrom a b q) (altFrom b a q) := by
+private lemma not_bad_alt (braid : SatisfiesBraidRelations s target) {q : ℕ} (a b : B) :
+    ¬ Bad s N target q (altFrom a b q) (altFrom b a q) := by
   rintro ⟨-, -, h3, -, h5, h6⟩
   rcases Nat.eq_zero_or_pos q with rfl | hq
   · exact h6 rfl
@@ -320,23 +335,21 @@ private lemma not_bad_alt {q : ℕ} (a b : B) : ¬ Bad h q (altFrom a b q) (altF
     have hm : 0 < orderOf (s a * s b) := Nat.pos_of_dvd_of_pos ⟨c, hc⟩ hq
     omega
   apply h6
-  have hab : cmat h a b = q := hqm.symm
-  have hba : cmat h b a = q := by rw [(cmat h).symmetric]; exact hab
-  have hbraid := (cmat h).toCoxeterSystem.wordProd_braidWord_eq a b
-  simp only [CoxeterSystem.braidWord, hab, hba] at hbraid
+  have hbraid := braid a b
+  rw [← hqm] at hbraid
   rw [altFrom_eq_alternatingWord, altFrom_eq_alternatingWord]
   by_cases hq2 : Even q
-  · simpa [hq2] using hbraid
-  · simpa [hq2] using hbraid.symm
+  · simpa [wp, hq2] using hbraid
+  · simpa [wp, hq2] using hbraid.symm
 
-/-- Matsumoto's lemma: reduced words with the same product in `W` have the same product in the
-Coxeter group. -/
-private lemma good (q : ℕ) : Good h q := by
+/-- Matsumoto's lemma: reduced words with the same product in `W` have the same product under a
+family satisfying the braid relations. -/
+private lemma good (braid : SatisfiesBraidRelations s target) (q : ℕ) : Good s N target q := by
   induction q using Nat.strong_induction_on with
   | _ q ih =>
   intro x y hx hy hrx hry hxy
   by_contra hne
-  have hb : Bad h q x y := ⟨hx, hy, hrx, hry, hxy, hne⟩
+  have hb : Bad s N target q x y := ⟨hx, hy, hrx, hry, hxy, hne⟩
   rcases List.eq_nil_or_concat' x with rfl | ⟨x0, b, rfl⟩
   · simp only [List.length_nil] at hx
     subst hx
@@ -354,7 +367,14 @@ private lemma good (q : ℕ) : Good h q := by
     obtain ⟨p, rfl⟩ : ∃ p, q = p + 1 := ⟨q - 1, by omega⟩
     rw [altFrom_succ, List.tail_cons, Nat.add_sub_cancel, altFrom_succ_right]
   rw [e] at h'
-  exact not_bad_alt h a b h'
+  exact not_bad_alt h braid a b h'
+
+end Hyp
+
+section Hyp
+
+variable {s : B → W} {N : W → ℕ} (h : Hyp s N)
+include h
 
 /-- Every element of the Coxeter group is the product of a reduced word. -/
 private lemma exists_red (g : (cmat h).Group) :
@@ -379,7 +399,13 @@ private lemma exists_red (g : (cmat h).Group) :
       refine ⟨z.eraseIdx k, hzk, ?_⟩
       have hwz : wp s (z.eraseIdx k ++ [b]) = wp s z := by
         rw [wp_append, wp_singleton, ← hk', mul_assoc, h.mul_self, mul_one]
-      have hG := good h z.length (z.eraseIdx k ++ [b]) z
+      have hbraid : SatisfiesBraidRelations s (cmat h).toCoxeterSystem.simple := by
+        intro a b
+        have hrel := (cmat h).toCoxeterSystem.wordProd_braidWord_eq a b
+        simp only [CoxeterSystem.braidWord] at hrel
+        rw [(cmat h).symmetric b a] at hrel
+        exact hrel
+      have hG := good h hbraid z.length (z.eraseIdx k ++ [b]) z
         (by simp only [List.length_append, List.length_singleton, hlen]; omega) rfl
         (by
           unfold Red
@@ -387,11 +413,28 @@ private lemma exists_red (g : (cmat h).Group) :
           simp only [List.length_append, List.length_singleton, hlen]
           omega)
         hz hwz
+      change (cmat h).toCoxeterSystem.wordProd (z.eraseIdx k ++ [b]) =
+        (cmat h).toCoxeterSystem.wordProd z at hG
       rw [CoxeterSystem.wordProd_append] at hG
       rw [← hG, mul_assoc, CoxeterSystem.wordProd_singleton,
         CoxeterSystem.simple_mul_simple_self, mul_one]
 
 end Hyp
+
+/-- Reduced expressions with the same product evaluate equally in any monoid whose
+chosen generators satisfy their braid relations. -/
+theorem wordProd_eq_of_exchange_of_braid (s : B → W) (N : W → ℕ)
+    (mul_self : ∀ b, s b * s b = 1) (injective : Function.Injective s) (one : N 1 = 0)
+    (mul_simple : ∀ w b, N (w * s b) = N w + 1 ∨ N (w * s b) + 1 = N w)
+    (exchange : ∀ (x : List B) (b : B), N ((x.map s).prod * s b) < N (x.map s).prod →
+      ∃ k < x.length, (x.map s).prod * s b = ((x.eraseIdx k).map s).prod)
+    (generates : ∀ w, ∃ x : List B, (x.map s).prod = w)
+    {target : B → M} (braid : SatisfiesBraidRelations s target) {x y : List B}
+    (hx : N (x.map s).prod = x.length) (hy : N (y.map s).prod = y.length)
+    (hxy : (x.map s).prod = (y.map s).prod) : (x.map target).prod = (y.map target).prod := by
+  have h : Hyp s N := ⟨mul_self, injective, one, mul_simple, exchange, generates⟩
+  have hlen : y.length = x.length := hy.symm.trans ((congrArg N hxy.symm).trans hx)
+  exact good h braid x.length x y rfl hlen hx hy hxy
 
 /-- **Coxeter systems from the exchange property.** Let `s : B → W` be an injective family of
 involutions generating the group `W`, and let `N : W → ℕ` satisfy `N 1 = 0`,

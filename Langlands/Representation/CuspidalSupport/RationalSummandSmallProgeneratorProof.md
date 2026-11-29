@@ -31,11 +31,7 @@ epimorphism of the block, `preadditiveCoyonedaInt` of it is faithful, the block
 has all coproducts indexed by `Type (max uF uV)`, and that Hom functor
 preserves them.
 
-The theorem has no hypotheses of its own. The statement's Lean/Markdown pair
-and its imports are unchanged. No admissibility, compactness,
-finite-dimensionality, splitness, characteristic, finite-length or abelianness
-premise is added. The axioms used are `propext`, `Classical.choice` and
-`Quot.sound`.
+Lean checks this proof with `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Proof
 

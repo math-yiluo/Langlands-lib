@@ -9,9 +9,11 @@ inclusion of \(B\) represents \(P_G(\chi)\). Write \(U=U_G(\chi)\) and
 For each element \(w\) of \(N_G(T)(k)/C_G(T)(k)\), the statement chooses a
 representative \(n_w\) over \(k\) and uses the scheme-theoretic intersection
 \(W_w=U\cap n_w Vn_w^{-1}\). The group cell is the multiplication map
-\(W_w\times B\to G\), \((a,b)\mapsto a n_w b\). Given a smooth, surjective,
-quasi-compact \(q:G\to Q\) whose fibres on scheme tests are exactly the right
-\(B\)-cosets, the flag cell is \(W_w\to Q\), \(a\mapsto q(a n_w)\).
+\(W_w\times B\to G\), \((a,b)\mapsto a n_w b\). Let \(q:G\to Q\) be smooth,
+surjective and quasi-compact, with \(q(g)=q(h)\) on every scheme test \(X\)
+exactly when \(g^{-1}h\) belongs to the image of \(B(X)\) in \(G(X)\).
+These fibres are the orbits \(gB(X)\) for right multiplication by \(B(X)\).
+The flag cell is \(W_w\to Q\), \(a\mapsto q(a n_w)\).
 Each family consists of locally closed immersions. Every underlying scheme
 point and every point on a field-valued test belongs to exactly one of the
 corresponding images.

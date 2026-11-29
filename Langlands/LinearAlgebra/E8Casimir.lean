@@ -132,6 +132,11 @@ private theorem sum_coeff_mul_pairing (k j : Fin 8) :
   revert k j
   decide +kernel
 
+set_option maxHeartbeats 1600000 in
+private theorem card_negative_coeff_endpoint :
+    Fintype.card {a : Fin 240 // coeff a 7 < 0} = 57 := by
+  decide +kernel
+
 section RootDatum
 
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootDatum ι M N)
@@ -226,10 +231,10 @@ private theorem injective_of_cartan : Function.Injective s := by
   have := CartanMatrix.E_off_diag_nonpos 8 i j hne
   omega
 
-end RootDatum
-
-theorem sum_toLinearMap_coroot_smul_root : IdentityStatement.{u, v, w} := by
-  intro ι M N _ _ P _ _ s hA b hs hsupp hspan x
+private theorem exists_rootEquiv [Finite ι] [P.IsReduced] (b : P.Base)
+    (hs : ∀ k, s k ∈ b.support) (hsupp : ∀ i ∈ b.support, ∃ k, s k = i) :
+    ∃ e : Fin 240 ≃ ι, ∀ a,
+      P.root (e a) = combination P s (coeff a) ∧ P.coroot (e a) = cocomb P s (coeff a) := by
   classical
   choose f hf₁ hf₂ using exists_index (P := P) (s := s) hA
   have hlin : LinearIndependent ℤ fun k => P.root (s k) :=
@@ -246,9 +251,41 @@ theorem sum_toLinearMap_coroot_smul_root : IdentityStatement.{u, v, w} := by
     intro r
     obtain ⟨a, hr, -⟩ := exists_coeff hA b hsupp r
     exact ⟨a, P.root.injective (by rw [hf₁, hr])⟩
+  exact ⟨Equiv.ofBijective f ⟨hinj, hsurj⟩, fun a => ⟨hf₁ a, hf₂ a⟩⟩
+
+/-- A reduced `E₈` root datum has 240 roots. For a cocharacter pairing to one with the
+long-arm endpoint (vertex seven) and to zero with the other simple roots, 57 roots
+pair negatively. -/
+theorem card_and_card_negative_endpoint [Finite ι] [P.IsReduced] (b : P.Base)
+    (hs : ∀ k, s k ∈ b.support) (hsupp : ∀ i ∈ b.support, ∃ k, s k = i) :
+    Nat.card ι = 240 ∧
+      ∀ ν : N, (∀ k, P.root' (s k) ν = if k = 7 then 1 else 0) →
+        Nat.card {i : ι // P.root' i ν < 0} = 57 := by
+  classical
+  obtain ⟨e, he⟩ := exists_rootEquiv hA b hs hsupp
+  refine ⟨(Nat.card_congr e).symm.trans (by simp), ?_⟩
+  intro ν hν
+  have hval (a : Fin 240) : P.root' (e a) ν = coeff a 7 := by
+    change P.toLinearMap (P.root (e a)) ν = _
+    rw [(he a).1]
+    simp only [combination, map_sum, map_zsmul, LinearMap.sum_apply, LinearMap.smul_apply,
+      smul_eq_mul]
+    change (∑ k, coeff a k * P.root' (s k) ν) = _
+    simp [hν]
+  let e' : {a : Fin 240 // coeff a 7 < 0} ≃ {i : ι // P.root' i ν < 0} :=
+    e.subtypeEquiv (fun a => by rw [hval])
+  rw [← Nat.card_congr e', Nat.card_eq_fintype_card]
+  exact card_negative_coeff_endpoint
+
+end RootDatum
+
+theorem sum_toLinearMap_coroot_smul_root : IdentityStatement.{u, v, w} := by
+  intro ι M N _ _ P _ _ s hA b hs hsupp hspan x
+  classical
+  obtain ⟨f, hf⟩ := exists_rootEquiv hA b hs hsupp
   have hsum : ∑ i, P.toLinearMap x (P.coroot i) • P.root i =
       ∑ a, P.toLinearMap x (cocomb P s (coeff a)) • combination P s (coeff a) :=
-    (Fintype.sum_bijective f ⟨hinj, hsurj⟩ _ _ (fun a => by rw [hf₁, hf₂])).symm
+    (Fintype.sum_bijective f f.bijective _ _ (fun a => by rw [(hf a).1, (hf a).2])).symm
   rw [hsum]
   apply (LinearMap.IsPerfPair.bijective_left P.toLinearMap).1
   have hspan' : Submodule.span ℤ (P.coroot '' b.support) = ⊤ := by

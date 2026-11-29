@@ -11,7 +11,7 @@ import Mathlib.RingTheory.TensorProduct.Finite
 
 noncomputable section
 
-universe uK uΩ uG uW
+universe uK uΩ uG uW uV
 
 namespace Langlands.Henniart.LocalNumerical
 
@@ -40,18 +40,26 @@ def ladicScalarExtension (ι : E →+* ℂ) (A : FiniteRepresentation.{0, uG, uW
   letI : Algebra E ℂ := ι.toAlgebra
   of ((Module.End.baseChangeHom E ℂ A).toMonoidHom.comp A.representation)
 
-/-- Tensoring an invertible intertwiner gives an invertible intertwiner after extending scalars. -/
-theorem ladicScalarExtension_isIsomorphic (ι : E →+* ℂ)
-    {A B : FiniteRepresentation.{0, uG, uW} E G} (h : IsIsomorphic A B) :
-    IsIsomorphic (ladicScalarExtension ℓ ι A) (ladicScalarExtension ℓ ι B) := by
-  obtain ⟨e⟩ := h
+/-- Extending scalars along `ι` carries an invertible intertwiner to one on the
+tensor products, with independent carrier universes. -/
+def ladicScalarExtensionEquiv (ι : E →+* ℂ)
+    {A : FiniteRepresentation.{0, uG, uW} E G} {B : FiniteRepresentation.{0, uG, uV} E G}
+    (e : FiniteRepresentation.Equiv A B) :
+    FiniteRepresentation.Equiv (ladicScalarExtension ℓ ι A) (ladicScalarExtension ℓ ι B) := by
   let : Algebra E ℂ := ι.toAlgebra
-  refine ⟨Representation.Equiv.mk (e.toLinearEquiv.baseChange E ℂ) ?_⟩
+  refine Representation.Equiv.mk (e.toLinearEquiv.baseChange E ℂ) ?_
   intro g
   change e.toLinearEquiv.toLinearMap.baseChange ℂ ∘ₗ (A.representation g).baseChange ℂ =
     (B.representation g).baseChange ℂ ∘ₗ e.toLinearEquiv.toLinearMap.baseChange ℂ
   rw [← LinearMap.baseChange_comp, ← LinearMap.baseChange_comp]
   exact congrArg (LinearMap.baseChange ℂ) (e.toIntertwiningMap.isIntertwining' g)
+
+/-- Scalar extension preserves genuine isomorphism of representations. -/
+theorem ladicScalarExtension_isIsomorphic (ι : E →+* ℂ)
+    {A B : FiniteRepresentation.{0, uG, uW} E G} (h : IsIsomorphic A B) :
+    IsIsomorphic (ladicScalarExtension ℓ ι A) (ladicScalarExtension ℓ ι B) := by
+  obtain ⟨e⟩ := h
+  exact ⟨ladicScalarExtensionEquiv ℓ ι e⟩
 
 /-- Extend scalars on genuine isomorphism classes. -/
 def ladicScalarExtensionClass (ι : E →+* ℂ) :
@@ -81,8 +89,8 @@ private theorem isLadicDefinedOverFiniteExtension_twist (χ : G →* Eˣ)
   intro g i j
   change b.repr ((χ g : E) • A.representation g (b j)) i ∈ L ⊔ M
   rw [map_smul]
-  exact mul_mem (SetLike.le_def.mp le_sup_right (hχ g))
-    (SetLike.le_def.mp le_sup_left (hb g i j))
+  exact mul_mem (IsConcreteLE.le_iff.mp le_sup_right (hχ g))
+    (IsConcreteLE.le_iff.mp le_sup_left (hb g i j))
 
 private abbrev IsIrreducibleLadic [TopologicalSpace G]
     (A : FiniteRepresentation.{0, uG, uW} E G) : Prop :=
@@ -114,8 +122,8 @@ def ladicUnramifiedCharacters : Subgroup (GalK →ₜ* Eˣ) where
     · change χ i * η i = 1
       rw [hχ i, hη i, mul_one]
     · change (χ g : E) * (η g : E) ∈ L ⊔ M
-      exact mul_mem (SetLike.le_def.mp le_sup_left (hχL g))
-        (SetLike.le_def.mp le_sup_right (hηM g))
+      exact mul_mem (IsConcreteLE.le_iff.mp le_sup_left (hχL g))
+        (IsConcreteLE.le_iff.mp le_sup_right (hηM g))
   inv_mem' := by
     rintro χ ⟨hχ, L, hL, hχL⟩
     refine ⟨fun i => ?_, L, hL, fun g => ?_⟩
@@ -132,6 +140,10 @@ def IrreducibleLadicClass
     (Ω : Type uΩ) [Field Ω] [Algebra K Ω] [IsSepClosure K Ω]
     (ℓ : ℕ) [Fact ℓ.Prime] (n : ℕ+) :=
   IsomorphismClassesOfRankWith (G := Ω ≃ₐ[K] Ω) (IsIrreducibleLadic.{uΩ, uW} ℓ) (n : ℕ)
+
+/-- The disjoint union of the irreducible ℓ-adic class spaces over all positive ranks. -/
+abbrev IrreducibleLadicClassesByRank :=
+  Σ k : ℕ, IrreducibleLadicClass.{uK, uΩ, uW} K Ω ℓ k.succPNat
 
 /-- The underlying genuine Galois representation class. -/
 def ladicClassForget {n : ℕ+} (ρ : IrreducibleLadicClass.{uK, uΩ, uW} K Ω ℓ n) :

@@ -1,5 +1,6 @@
 import Langlands.Group.GL.UpperUnipotentFactorizationProof
 import Mathlib.Algebra.Ring.Semiconj
+import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Tactic.NoncommRing
 
 /-! # Roots of upper-unipotent matrices -/
@@ -180,5 +181,50 @@ theorem upperUnipotentPowerRoot_mul_eq_mul (e : ℕ) (a b : upperUnipotent n F)
     (upperUnipotentPowerRoot e a).val * m = m * (upperUnipotentPowerRoot e b).val := by
   apply Units.ext
   exact (semiconjBy_rootMatrix e (congrArg Units.val h).symm).eq.symm
+
+section Topology
+
+variable [TopologicalSpace F] [IsTopologicalRing F]
+
+private theorem continuous_powerRemainder (k : ℕ) :
+    Continuous (fun X : Mat => powerRemainder X k) := by
+  induction k with
+  | zero => exact continuous_const
+  | succ k ih =>
+    change Continuous (fun X : Mat =>
+      powerRemainder X k + ((k : F) • X + powerRemainder X k) * X)
+    exact ih.add (((continuous_id.const_smul (k : F)).add ih).mul continuous_id)
+
+private theorem continuous_rootMatrix (e : ℕ) : Continuous (rootMatrix (n := n) (F := F) e) := by
+  have hiter (k : ℕ) : Continuous (fun U : Mat => (rootStep e (U - 1))^[k] 0) := by
+    induction k with
+    | zero => exact continuous_const
+    | succ k ih =>
+      simp only [Function.iterate_succ_apply', rootStep]
+      exact ((continuous_id.sub continuous_const).sub
+        ((continuous_powerRemainder e).comp ih)).const_smul ((e : F)⁻¹)
+  exact continuous_const.add (hiter n)
+
+/-- The upper-unipotent power root as a continuous map for the matrix topology. -/
+noncomputable def upperUnipotentPowerRootContinuous (e : ℕ) :
+    C(upperUnipotent n F, upperUnipotent n F) where
+  toFun := upperUnipotentPowerRoot e
+  continuous_toFun := by
+    apply Topology.IsInducing.subtypeVal.continuous_iff.mpr
+    let f (u : upperUnipotent n F) : Matrix.SpecialLinearGroup (Fin n) F :=
+      let v := upperUnipotentPowerRoot e u
+      ⟨v.val.val, by
+        rw [Matrix.det_of_isUpperTriangular v.property.1]
+        simp only [v.property.2, Finset.prod_const_one]⟩
+    have hf : Continuous f := by
+      apply Continuous.subtype_mk
+      exact (continuous_rootMatrix e).comp
+        (Units.continuous_val.comp continuous_subtype_val)
+    convert Matrix.SpecialLinearGroup.continuous_toGL.comp hf using 1
+    funext u
+    apply Units.ext
+    rfl
+
+end Topology
 
 end Langlands.GeneralLinear

@@ -1,0 +1,7 @@
+# Isotropy from the two-chain E₆ Levi over a quadratic extension
+
+Let \(F\) be a totally complex number field, \(K/F\) a quadratic Galois extension, and \(G\) a simply connected affine locally finite-type group over \(F\). Suppose \(G_K\) has an actual numbered E₆ index with trivial star action, in which vertices 1 and 3 are distinguished. `NumberFieldTotallyComplexTypeE6QuadraticLeviIsotropyStatement` gives positive split rank of \(G\) over \(F\).
+
+The marked face omitting vertices 1 and 3 supplies a \(K\)-parabolic of dimension 48 in the dimension-78 group and a Levi of dimension 18. Under anisotropy over \(F\), equality in the quadratic intersection dimension bound gives a reductive subgroup over \(F\) whose extension is conjugate to the Levi. Trivial star action allows the two singleton faces to supply separate rational cocharacters over \(K\). The complementary subgroup construction then gives a closed simply connected subgroup over \(F\) with a split A₂ pinning over \(K\). It inherits anisotropy from \(G\), so it has a scalar Hermitian presentation of dimension three over the quadratic extension. The associated quadratic form is isotropic over the totally complex field, contradicting anisotropy of the subgroup.
+
+The argument implements the marked parabolic and complementary subgroup step of Platonov and Rapinchuk, *Algebraic Groups and Number Theory*, §6.6, Theorem 6.26, printed pp. 355–356. [Chapter 6](https://www.sciencedirect.com/science/article/pii/S0079816908620711)

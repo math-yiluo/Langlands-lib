@@ -1,6 +1,6 @@
 # Isotropic rows in a split quaternion algebra
 
-`SplitSkewNonsingularIsotropyStatement` concerns a nonsingular skew-hermitian Gram matrix of rank at least four in a split quaternion chart. If every quadratic form of dimension greater than four over the field is isotropic, the skew form has an isotropic row with an invertible entry at any prescribed coordinate.
+`SplitSkewNonsingularIsotropyStatement` concerns a nonsingular skew-hermitian Gram matrix of rank at least four over a field of characteristic different from two. The split quaternion chart carries the involution to \(X \mapsto J X^{\mathsf T} J^{-1}\) for the standard alternating matrix \(J\). If every quadratic form of dimension greater than four over the field is isotropic, the skew form has an isotropic row with an invertible entry at any prescribed coordinate.
 
 The scalar Gram matrix is symmetric, nonsingular and of dimension twice the quaternionic rank. Projection to a prescribed two-dimensional coordinate is surjective. A hyperbolic pair shows that the isotropic vectors span the scalar space. The proof uses this fact to choose an isotropic vector with nonzero projection and nonzero pairing against a vector in the kernel of the projection. Adjusting a second vector by that kernel vector produces an orthogonal vector whose projection is independent of the first.
 

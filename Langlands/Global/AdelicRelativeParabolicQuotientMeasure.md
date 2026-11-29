@@ -1,4 +1,20 @@
-# Relative split Iwasawa measure on the rational parabolic quotient
+# Compatible relative split Iwasawa measures
+
+For a dynamically represented parabolic and radical, with an
+Iwasawa compact and a split component of the Levi, the theorem
+`relativeParabolicMeasure` chooses one sigma-finite split Haar
+measure for both the norm-one group and its rational parabolic
+quotient. Haar on the radical is prescribed, the intrinsic
+norm-one Levi uses its canonical Haar, and the compact uses Haar
+probability. The split measure carries the inverse parabolic
+modulus.
+
+The map `normOneRelativeParabolicGroupCoordinates` continuously
+multiplies these four coordinates in \(G(\mathbb A)^1\). The
+proof composes the radical-first parabolic Haar formula, the
+weighted Levi decomposition on the whole Levi, and the
+parabolic-times-compact pushforward. This gives the group formula
+with the same split measure used in the quotient formula below.
 
 The map `normOneRelativeParabolicQuotientCoordinates` multiplies
 a radical point, a relative positive split point, an intrinsic
@@ -17,12 +33,9 @@ projection determines the rational Levi translation, and its
 kernel on rational points is the rational radical. This proves
 uniqueness of the parabolic translation.
 
-The proof chooses Haar on the norm-one parabolic compatibly with
-ambient Haar and compact Haar probability. The radical Haar
-measure is prescribed. The inverse modulus is a density only in
-the relative split coordinate, and the intrinsic norm-one Haar
-measure is prescribed. Restrict both parabolic factors to the
-strict transversals and compose the measure pushforwards.
+Restrict the radical and intrinsic Levi factors to the strict
+transversals and compose the measure pushforwards. The inverse
+modulus remains a density only in the relative split coordinate.
 
 This is the radical, relative split, intrinsic Levi and compact
 measure used in (7.7), prior to restriction to the height region.

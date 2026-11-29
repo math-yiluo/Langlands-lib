@@ -1,0 +1,9 @@
+# Relative section trace for Galois coverings of a site
+
+Let \(Y\to X\) be a Galois covering with group \(\Gamma\) on a site. Suppose \(Y\to V\) is a Galois covering with group \(H\subseteq\Gamma\), with the deck transformations coming from those of \(Y\to X\). Assume the left coset space \(\Gamma/H\) has a finite enumeration. The commutative coefficient ring and the modules of sections share a universe independent of the group.
+
+For a module sheaf \(F\), `sectionsEquivInvariants` identifies \(F(X)\) with the \(\Gamma\)-invariants in \(F(Y)\) by restriction. The action sends \(\gamma\) to restriction along the inverse deck transformation. The proof uses injectivity and descent for invariant sections. The restriction \(F(V)\to F(Y)\) lands in the \(H\)-invariants by the deck condition on the second covering.
+
+`subgroupTraceSections` restricts a section over \(V\) to these \(H\)-invariants, applies the coset norm, and descends the resulting \(\Gamma\)-invariant section to \(X\). Its restriction to \(Y\) is the sum over left cosets of the actions of their representatives. The summand is defined on the coset space by \(H\)-invariance. If \(p\colon V\to X\) gives the stated factorization, trace after restriction along \(p\) is multiplication by \([\Gamma:H]\). The trace commutes with morphisms of module sheaves and with restriction in a deck-equivariant map of the two coverings. These identities are proved after the injective restriction to the common cover, where they follow from the coset formula.
+
+This construction uses Galois descent as in Milne, *Étale Cohomology* (1980), III §2, Example 2.6, pp. 99–100. Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), Theorem 5.4.1, p. 107, gives the corresponding coset formula in the finite separable field case and the degree law in part (d). The site construction derives the trace on sections directly from descent and the invariant-module coset norm.

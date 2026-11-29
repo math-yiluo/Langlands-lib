@@ -42,18 +42,16 @@ private theorem chain_simple {n : ℕ} (i : Fin n) : chain (simpleChain i) = Pi.
   simp only [chain, simpleChain, Fin.val_castSucc, Fin.val_succ, h, h', ite_false, sub_zero,
     Pi.single_apply]
 
-private def ReflectionClosed (n : ℕ) : Prop :=
-  ∀ (i : Fin n) (p : ChainIndex n), ∃ q : ChainIndex n,
-    reflect (CartanMatrix.A n) i (chain p) = chain q
-
-private instance (n : ℕ) : Decidable (ReflectionClosed n) :=
-  inferInstanceAs (Decidable (∀ (i : Fin n) (p : ChainIndex n), ∃ q : ChainIndex n,
-    reflect (CartanMatrix.A n) i (chain p) = chain q))
+private def swapEndpoints {n : ℕ} (i : Fin n) (p : ChainIndex n) : ChainIndex n :=
+  let σ := Equiv.swap i.castSucc i.succ
+  ⟨(σ p.val.1, σ p.val.2), σ.injective.ne p.property⟩
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 2000000 in
-private theorem reflectionClosed_of_le_four (n : ℕ) (hn : n ≤ 4) : ReflectionClosed n := by
-  interval_cases n <;> decide
+private theorem reflect_chain_of_le_seven (n : ℕ) (hn : n ≤ 7) :
+    ∀ (i : Fin n) (p : ChainIndex n),
+      reflect (CartanMatrix.A n) i (chain p) = chain (swapEndpoints i p) := by
+  interval_cases n <;> decide +kernel
 
 private theorem card_chainIndex (n : ℕ) : Fintype.card (ChainIndex n) = n * (n + 1) := by
   let e : ChainIndex n ≃ (Σ a : Fin (n + 1), {b : Fin (n + 1) // b ≠ a}) :=
@@ -100,17 +98,13 @@ section RootCount
 variable {J X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
   (P : RootPairing J ℤ X Y) [Finite J] [P.IsReduced] (b : P.Base)
 
-/-- If each Cartan component of a reduced based datum is type A of rank at
-most four, the total rank bound five gives at most twenty-two roots. -/
-theorem card_root_le_22_of_small_typeA_components
-    (hrank : Nat.card b.support ≤ 5)
-    (hA : ∀ c : Component b, ∃ (n : ℕ) (_ : n ≤ 4)
-      (e : {j : b.support // component b j = c} ≃ Fin n),
-        ∀ i j, P.pairing (e.symm i).val.val (e.symm j).val.val = CartanMatrix.A n i j) :
-    Nat.card J ≤ 22 := by
+private theorem card_root_le_sum_of_typeA_components [Fintype (Component b)]
+    (n : Component b → ℕ) (hn : ∀ c, n c ≤ 7)
+    (e : ∀ c, {j : b.support // component b j = c} ≃ Fin (n c))
+    (he : ∀ c i j, P.pairing ((e c).symm i).val.val ((e c).symm j).val.val =
+      CartanMatrix.A (n c) i j) :
+    Nat.card J ≤ ∑ c, n c * (n c + 1) := by
   classical
-  choose n hn e he using hA
-  let : Fintype (Component b) := Fintype.ofFinite _
   let a (c : Component b) (i : Fin (n c)) : b.support := (e c).symm i
   have ha (c : Component b) (i : Fin (n c)) : component b (a c i) = c := ((e c).symm i).property
   let V := Σ c : Component b, ChainIndex (n c)
@@ -134,7 +128,9 @@ theorem card_root_le_22_of_small_typeA_components
       by_cases hs : component b v = c
       · let l := e c ⟨v, hs⟩
         have hl : (a c l).val = j := congrArg (fun x => x.val.val) ((e c).symm_apply_apply ⟨v, hs⟩)
-        obtain ⟨q, hq⟩ := reflectionClosed_of_le_four (n c) (hn c) l p
+        let q := swapEndpoints l p
+        have hq : reflect (CartanMatrix.A (n c)) l (chain p) = chain q :=
+          reflect_chain_of_le_seven (n c) (hn c) l p
         refine ⟨⟨c, q⟩, ?_⟩
         change P.reflection j (combination P (fun k => (a c k).val) (chain p)) =
           combination P (fun k => (a c k).val) (chain q)
@@ -157,15 +153,53 @@ theorem card_root_le_22_of_small_typeA_components
   choose f hf using hex
   have hfin : Nat.card J ≤ Nat.card V := Nat.card_le_card_of_injective f (fun _ _ h =>
     P.root.injective ((hf _).trans (h ▸ (hf _).symm)))
-  have hrank' : ∑ c, n c ≤ 5 := by
-    have hh := Nat.card_congr ((Equiv.sigmaFiberEquiv (component b)).symm.trans
-      (Equiv.sigmaCongrRight e))
-    rw [hh, Nat.card_eq_fintype_card, Fintype.card_sigma] at hrank
-    simpa only [Fintype.card_fin] using hrank
   apply hfin.trans
   rw [Nat.card_eq_fintype_card, Fintype.card_sigma]
-  simp only [card_chainIndex]
-  exact sum_rank_mul_succ_le_22 n hn hrank'
+  simp only [card_chainIndex, le_refl]
+
+omit [Finite J] [P.IsReduced] in
+private theorem sum_component_ranks [Fintype (Component b)] (n : Component b → ℕ)
+    (e : ∀ c, {j : b.support // component b j = c} ≃ Fin (n c)) :
+    (∑ c, n c) = Nat.card b.support := by
+  have h := Nat.card_congr ((Equiv.sigmaFiberEquiv (component b)).symm.trans
+    (Equiv.sigmaCongrRight e))
+  simpa only [Nat.card_eq_fintype_card, Fintype.card_sigma, Fintype.card_fin] using h.symm
+
+/-- If each Cartan component of a reduced based datum is type A of rank at
+most four, the total rank bound five gives at most twenty-two roots. -/
+theorem card_root_le_22_of_small_typeA_components
+    (hrank : Nat.card b.support ≤ 5)
+    (hA : ∀ c : Component b, ∃ (n : ℕ) (_ : n ≤ 4)
+      (e : {j : b.support // component b j = c} ≃ Fin n),
+        ∀ i j, P.pairing (e.symm i).val.val (e.symm j).val.val = CartanMatrix.A n i j) :
+    Nat.card J ≤ 22 := by
+  classical
+  choose n hn e he using hA
+  let : Fintype (Component b) := Fintype.ofFinite _
+  refine (card_root_le_sum_of_typeA_components P b n (fun c => (hn c).trans (by decide)) e he).trans ?_
+  exact sum_rank_mul_succ_le_22 n hn ((sum_component_ranks P b n e).le.trans hrank)
+
+/-- A reduced based datum of rank at most seven with only type A Cartan components
+has at most `t * (t + 1)` roots, where `t` is the number of simple roots. -/
+theorem card_root_le_of_typeA_components
+    (hrank : Nat.card b.support ≤ 7)
+    (hA : ∀ c : Component b, ∃ (n : ℕ)
+      (e : {j : b.support // component b j = c} ≃ Fin n),
+        ∀ i j, P.pairing (e.symm i).val.val (e.symm j).val.val = CartanMatrix.A n i j) :
+    Nat.card J ≤ Nat.card b.support * (Nat.card b.support + 1) := by
+  classical
+  choose n e he using hA
+  let : Fintype (Component b) := Fintype.ofFinite _
+  have hsum := sum_component_ranks P b n e
+  have hn (c : Component b) : n c ≤ Nat.card b.support := by
+    rw [← hsum]
+    exact Finset.single_le_sum (fun d _ => Nat.zero_le (n d)) (Finset.mem_univ c)
+  calc
+    Nat.card J ≤ ∑ c, n c * (n c + 1) :=
+      card_root_le_sum_of_typeA_components P b n (fun c => (hn c).trans hrank) e he
+    _ ≤ ∑ c, n c * (Nat.card b.support + 1) :=
+      Finset.sum_le_sum fun c _ => Nat.mul_le_mul_left _ (Nat.add_le_add_right (hn c) 1)
+    _ = _ := by rw [← Finset.sum_mul, hsum]
 
 end RootCount
 
@@ -181,5 +215,18 @@ def SmallTypeAComponentRootBoundStatement : Prop :=
 theorem smallTypeAComponentRootBound : SmallTypeAComponentRootBoundStatement := by
   intro J X Y _ _ P _ _ b hrank hA
   exact card_root_le_22_of_small_typeA_components P b hrank hA
+
+/-- The type A root-count bound for total rank at most seven. -/
+def TypeAComponentRootBoundStatement : Prop :=
+  ∀ (J X Y : Type*) [AddCommGroup X] [AddCommGroup Y]
+    (P : RootPairing J ℤ X Y) [Finite J] [P.IsReduced] (b : P.Base),
+    Nat.card b.support ≤ 7 →
+    (∀ c : Component b, ∃ (n : ℕ) (e : {j : b.support // component b j = c} ≃ Fin n),
+      ∀ i j, P.pairing (e.symm i).val.val (e.symm j).val.val = CartanMatrix.A n i j) →
+    Nat.card J ≤ Nat.card b.support * (Nat.card b.support + 1)
+
+theorem typeAComponentRootBound : TypeAComponentRootBoundStatement := by
+  intro J X Y _ _ P _ _ b hrank hA
+  exact card_root_le_of_typeA_components P b hrank hA
 
 end Langlands.LinearAlgebra

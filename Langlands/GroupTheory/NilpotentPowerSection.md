@@ -30,3 +30,7 @@ homomorphism `nilpotentPowerSection`.
 
 Every homomorphic section sends an \(e\)-th power to the \(e\)-th power of
 a lift of its root. This proves `nilpotentPowerSection_unique`.
+
+`pow_eq_of_map_eq_of_central_kernel` exposes the equality of powers
+used here. Elements with the same projection differ by an element of
+the central kernel. The power therefore discards this difference.

@@ -1,17 +1,21 @@
 # The Galois last break of an ℓ-adic representation
 
 For any prime \(\ell\) and finite-dimensional algebraic action over `PadicAlgCl ℓ`,
-`ladicGaloisLastBreak` takes the real `sInf` of the nonnegative indices
-at which the actual upper ramification group acts trivially. A
-nonempty threshold set is bounded below by zero and its infimum is
+`ladicGaloisTrivialityThresholds` is the set of nonnegative real indices
+at which the absolute upper ramification group lies in the action
+kernel. `ladicGaloisLastBreak` takes the real `sInf` of this set.
+A nonempty threshold set is bounded below by zero and its infimum is
 the usual last upper break. An empty threshold set gives zero by
-`Real.sInf_empty`.
+`Real.sInf_empty`. `ladicGaloisLastBreak_nonneg` proves nonnegativity in
+both cases.
 
-At nonnegative indices the upper group lies in absolute inertia. Its
-elements lift through the inclusion of inertia in the local Weil
-group. Extension of scalars to \(\mathbb C\) is injective on
-endomorphisms. The restricted, extended action therefore has the
-same threshold set. When the extended Weil action is continuous,
+At nonnegative indices the upper group lies in absolute inertia, so
+its elements lift through the inclusion of inertia in the local Weil
+group. Injectivity of scalar extension on endomorphisms gives
+`isTrivialAt_ladicScalarExtension_restrict_iff`. Its pointwise equivalence
+gives the set equality `trivialityThresholds_ladicScalarExtension_restrict`
+and the infimum equality `lastBreak_ladicScalarExtension_restrict`.
+When the extended Weil action is continuous,
 `weilTrivialityThresholdsNonempty` gives a threshold for both actions.
 
 `hasWeilSwan_iff_ladicGaloisLastBreak` takes a continuous irreducible

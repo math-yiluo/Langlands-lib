@@ -1,7 +1,7 @@
 import Langlands.Global.AdelicNormOneParabolicQuotientMeasure
 import Langlands.Global.AdelicRelativeParabolicDensity
 
-/-! # Relative split Iwasawa measure on the rational parabolic quotient -/
+/-! # Compatible relative split Iwasawa measures -/
 
 noncomputable section
 
@@ -177,6 +177,35 @@ private theorem relativeLeviProduct_unique (m : L) :
 
 variable {K : Subgroup (AdelicGroupPoints F G)}
 
+/-- Multiply the four relative Iwasawa coordinates in the actual norm-one group. -/
+def normOneRelativeParabolicGroupCoordinates (hKc : IsCompact (K : Set (AdelicGroupPoints F G)))
+    (x : (N × (B × M₁)) × K) : G₁ :=
+  (normOneParabolicImageEquiv p (E (x.1.1, EL x.1.2))).val * compactToNormOne K hKc x.2
+
+theorem normOneRelativeParabolicGroupCoordinates_val (hKc : IsCompact (K : Set (AdelicGroupPoints F G)))
+    (x : (N × (B × M₁)) × K) :
+    (normOneRelativeParabolicGroupCoordinates p iU l hU a hM ha hKc x).val =
+      x.1.1.val * (map F M G (l ≫ p) (positivePointMap F M A a x.1.2.1.val) *
+        map F M G (l ≫ p) x.1.2.2.val) * x.2.val := by
+  change map F P G p (E (x.1.1, EL x.1.2)).val * x.2.val = _
+  have hn := map_radicalInclusion p iU x.1.1
+  change map F P G p (radicalInclusion p iU x.1.1) = x.1.1.val at hn
+  rw [normOneParabolicCoordinates_apply, map_mul]
+  dsimp only [Prod.fst, Prod.snd]
+  rw [hn, ← map_comp_apply_of_hom, relativeLeviDecomposition_apply, map_mul]
+
+theorem continuous_normOneRelativeParabolicGroupCoordinates (hKc : IsCompact (K : Set (AdelicGroupPoints F G))) :
+    Continuous (normOneRelativeParabolicGroupCoordinates p iU l hU a hM ha hKc) := by
+  apply IsEmbedding.subtypeVal.continuous_iff.mpr
+  simp only [Function.comp_def, normOneRelativeParabolicGroupCoordinates_val]
+  have hp := (positivePointMap F M A a).continuous
+  exact ((continuous_subtype_val.comp (continuous_fst.comp continuous_fst)).mul
+    (((map F M G (l ≫ p)).continuous.comp (hp.comp
+      (continuous_subtype_val.comp (continuous_fst.comp (continuous_snd.comp continuous_fst))))).mul
+      ((map F M G (l ≫ p)).continuous.comp
+        (continuous_subtype_val.comp (continuous_snd.comp (continuous_snd.comp continuous_fst)))))).mul
+    (continuous_subtype_val.comp continuous_snd)
+
 /-- Multiply the radical, relative split component, intrinsic norm-one Levi, and compact
 coordinates before passing to the rational parabolic quotient. -/
 def normOneRelativeParabolicQuotientCoordinates (hKc : IsCompact (K : Set (AdelicGroupPoints F G))) :
@@ -209,15 +238,28 @@ def RelativeParabolicQuotientMeasureStatement (hK : IsIwasawaCompact p K) (dn : 
           ((Measure.haar : Measure M₁).restrict DM))).prod
             (compactHaarProbability F G K hK.isCompact))
 
-set_option maxHeartbeats 1200000 in
-/-- Choose the compatible parabolic Haar, use the strict product transversals and transport
-the weighted Levi factor to split and intrinsic coordinates. -/
-theorem relativeParabolicQuotientMeasure
+/-- The norm-one group and its rational parabolic quotient use the same split Haar measure.
+The quotient formula restricts the radical and the intrinsic Levi to principal fundamental
+domains. -/
+def RelativeParabolicMeasureStatement (hK : IsIwasawaCompact p K) (dn : Measure N) : Prop :=
+  ∃ μA : Measure B, μA.IsHaarMeasure ∧ SigmaFinite μA ∧
+    MeasurePreserving (normOneRelativeParabolicGroupCoordinates p iU l hU a hM ha hK.isCompact)
+      ((dn.prod ((μA.withDensity (relativePositiveDensity p l a)).prod (Measure.haar : Measure M₁))).prod
+        (compactHaarProbability F G K hK.isCompact)) (Measure.haar : Measure G₁) ∧
+    haarQuotientMeasure ΓG (isDiscrete_parabolicRationalNormOneSubgroup p) =
+      Measure.map (normOneRelativeParabolicQuotientCoordinates p iU l hU a hM ha hK.isCompact)
+        (((dn.restrict DN).prod ((μA.withDensity (relativePositiveDensity p l a)).prod
+          ((Measure.haar : Measure M₁).restrict DM))).prod
+            (compactHaarProbability F G K hK.isCompact))
+
+set_option maxHeartbeats 1800000 in
+/-- Use a common weighted parabolic Haar product in the group and quotient formulas. -/
+theorem relativeParabolicMeasure
     (hG : IsConnectedReductive G) {χ : (Gm (Spec (CommRingCat.of F))).toGrp ⟶ G}
     (hP : (Dynamic.parabolic χ).IsRepresentedBy p)
     (hN : (Dynamic.unipotent χ).IsRepresentedBy (iU ≫ p))
     (hK : IsIwasawaCompact p K) (dn : Measure N) [dn.IsHaarMeasure] :
-    RelativeParabolicQuotientMeasureStatement p iU l hU a hM ha hK dn := by
+    RelativeParabolicMeasureStatement p iU l hU a hM ha hK dn := by
   let e := normOneParabolicImageEquiv p
   let j := (Q).subtype.comp e.toMonoidHom
   let kIncl := compactToNormOne K hK.isCompact
@@ -250,7 +292,16 @@ theorem relativeParabolicQuotientMeasure
   obtain ⟨dm, hdm, hm⟩ := exists_normOneParabolicHaarProduct p iU l hU dn dp
   let : dm.IsHaarMeasure := hdm
   obtain ⟨μA, hμA, hsf, hL⟩ := relativeParabolicDensity p iU l hU a hM ha hG hP hN dm
-  refine ⟨μA, hμA, hsf, ?_⟩
+  let : SigmaFinite μA := hsf
+  have hLgroup := hL Set.univ
+  rw [Set.univ_prod_univ, Set.image_univ, Set.range_eq_univ.mpr (EL).surjective,
+    Measure.restrict_univ, Measure.restrict_univ] at hLgroup
+  let : SFinite (dm.withDensity (normOneParabolicDensity p iU l hU)) := inferInstance
+  have hmult : MeasurePreserving (fun x : H × K => j x.1 * kIncl x.2) (dp.prod dk)
+      (Measure.haar : Measure G₁) := ⟨(hj.comp measurable_fst).mul (hk.comp measurable_snd), hpush⟩
+  have hgroup := hmult.comp ((hm.comp ((MeasurePreserving.id dn).prod hLgroup)).prod
+    (MeasurePreserving.id dk))
+  refine ⟨μA, hμA, hsf, hgroup, ?_⟩
   let S := EL '' (Set.univ ×ˢ DM)
   let D := E '' (DN ×ˢ S)
   have hS : MeasurableSet S := (EL).toHomeomorph.toMeasurableEquiv.measurableEmbedding.measurableSet_image'
@@ -289,5 +340,15 @@ theorem relativeParabolicQuotientMeasure
   rw [hh, Measure.map_map (hf.comp ((E).continuous.measurable.prodMap measurable_id))
     ((measurable_id.prodMap heL).prodMap measurable_id)] at hu
   exact hu
+
+/-- The quotient formula of `relativeParabolicMeasure`. -/
+theorem relativeParabolicQuotientMeasure
+    (hG : IsConnectedReductive G) {χ : (Gm (Spec (CommRingCat.of F))).toGrp ⟶ G}
+    (hP : (Dynamic.parabolic χ).IsRepresentedBy p)
+    (hN : (Dynamic.unipotent χ).IsRepresentedBy (iU ≫ p))
+    (hK : IsIwasawaCompact p K) (dn : Measure N) [dn.IsHaarMeasure] :
+    RelativeParabolicQuotientMeasureStatement p iU l hU a hM ha hK dn := by
+  obtain ⟨da, hd, hs, _, hquotient⟩ := relativeParabolicMeasure p iU l hU a hM ha hG hP hN hK dn
+  exact ⟨da, hd, hs, hquotient⟩
 
 end Langlands.Global.AdelicGroupPoints.ParabolicIwasawaMeasure

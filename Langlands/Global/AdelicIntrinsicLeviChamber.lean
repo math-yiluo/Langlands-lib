@@ -59,7 +59,9 @@ theorem sameTorus_realCoroot_eq (β : relativeRoots iL) (α : relativeRoots i)
   exact DL.coroot_mul_form iL B hBL β x
 
 include hG hi hL hiL hνL hc in
-private theorem intrinsicCorootSpan_eq (he : ΔL = J.val) :
+/-- In the common maximal split torus, the intrinsic coroot span is the span of the
+ambient coroots of the Levi simple roots. -/
+theorem intrinsicCorootSpan_eq (he : ΔL = J.val) :
     DL.realCorootSpan = corootSubspace D J.val := by
   obtain ⟨B, hB⟩ := exists_isWeylInvariantInnerProduct hL hiL
   have hspan : corootSubspace DL ΔL = DL.realCorootSpan :=

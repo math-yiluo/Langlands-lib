@@ -1,0 +1,5 @@
+# The Brauer representative of a cubic norm-one central defect
+
+A finite Galois lift through a central isogeny has a degree-two central defect. If the kernel is a norm-one torsion group of a Weil multiplicative group, the tensor-unit defect takes values in units killed by that torsion exponent. `nsmul_kernelTensorObstruction_normOne_eq_zero` passes this pointwise equation to relative degree-two cohomology.
+
+`exists_BrauerRepresentative_normOneTwoTorsion` realizes the Shapiro image of the tensor-unit obstruction by a central simple algebra with a matrix splitting chart over the supplied Galois coefficient field. The relative class of the chart is the specified Shapiro image. Its double vanishes, so the absolute Brauer comparison makes the double of the Brauer class vanish as well. In the trialitarian application the Weil coefficient field is the cubic field of a leaf. This is the comparison with Brauer two-torsion in Platonov and Rapinchuk, *Algebraic Groups and Number Theory* (1994), §6.5, printed pp. 332–333.

@@ -1,0 +1,7 @@
+# Properness of group generation detected by a tangent Lie subalgebra
+
+`Langlands.GroupScheme.Lie.ProperGeneratedSubgroupStatement` says that a family of smooth connected affine groups mapping to a semisimple algebraic group in characteristic zero generates a proper smooth connected closed subgroup whenever all the differential images lie in a proper Lie subalgebra. A closed generated subgroup is characterized by containing every image and by minimality among closed subgroup schemes with that property.
+
+The result supplies the properness step of Theorem 6.30 in Platonov and Rapinchuk, *Algebraic Groups and Number Theory*, §6.8, printed p. 387. Its proof finds a proper closed subgroup whose tangent image contains the given Lie subalgebra `W`. When `W` fails to be an ideal, the stabilizer of `W` in the adjoint representation works. The proof writes this stabilizer as an inverse image of a block parabolic and computes its tangent submodule in a basis adapted to `W`. When `W` is an ideal, nondegeneracy of the Killing form gives a nonzero vector in its orthogonal complement. Invariance shows that the vector commutes with `W`. Its centralizer is proper because the ambient semisimple Lie algebra has zero center.
+
+In either case the inverse image of the proper closed subgroup in each generator has the full tangent space. Cartier smoothness and connectedness then show that the generator factors through that subgroup. Applying minimality of the smooth connected generated subgroup proves properness.

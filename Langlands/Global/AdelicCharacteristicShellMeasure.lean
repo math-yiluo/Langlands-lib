@@ -77,6 +77,38 @@ private theorem measurableSet_presentedCharacteristicShellLift (T₀ Tp S : V fa
   exact measurableSet_characteristicShellLift fam.connectedReductive fam.maximalSplit fam.coroots
     (fam.isIwasawaCompact_standardBot hK) fam.bijective_restrictToTorus_bot C J T₀ Tp S
 
+/-- Use the same ambient Haar measure for the presented parabolic and full quotient shells.
+The simple-root threshold is uniform over the standard indices. -/
+theorem measurePreserving_presentedCharacteristicShellProjection
+    (hC : C.compactSubgroup = K) (hcov : IsRationalCovering C) (T₀ : V fam.T) :
+    ∃ R > 0, ∀ Tp S : V fam.T, (∀ α ∈ Δ, R ≤ eval fam.T α Tp) →
+      ∀ I : StandardIndex F G fam.i fam.ν,
+        MeasurePreserving (LeftCosetSpace.projectionOfLE (fam.parabolicRationalNormOneSubgroup_le I))
+          ((LeftCosetSpace.haarQuotientMeasure (parabolicRationalNormOneSubgroup (fam.p I))
+            (isDiscrete_parabolicRationalNormOneSubgroup (fam.p I))).restrict
+              (fam.presentedCharacteristicShellLift I hK C T₀ Tp S))
+          ((normOneRationalQuotientHaarMeasure F G).restrict
+            (characteristicShellRegion fam.connectedReductive fam.maximalSplit fam.coroots
+              (fam.isIwasawaCompact_standardBot hK) fam.bijective_restrictToTorus_bot C I T₀ Tp S)) := by
+  obtain ⟨R, hR, hp⟩ := characteristicShellUnfolding fam.connectedReductive fam.maximalSplit
+    fam.generic fam.coroots (fam.isIwasawaCompact_standardBot hK) fam.bijective_restrictToTorus_bot
+    C (Measure.haar : Measure (normOneSubgroup F G)) hC hcov T₀
+  refine ⟨R, hR, fun Tp S hTp I => ?_⟩
+  let Dest := characteristicShellRegion fam.connectedReductive fam.maximalSplit fam.coroots
+    (fam.isIwasawaCompact_standardBot hK) fam.bijective_restrictToTorus_bot C I T₀ Tp S
+  have transfer (Λ : Subgroup (normOneSubgroup F G)) (hle : Λ ≤ Γ)
+      (hl : IsDiscrete (Λ : Set (normOneSubgroup F G)))
+      (he : Λ = parabolicRationalNormOneSubgroup (F := F) (Standard.parabolicHom fam.i fam.ν I.val)) :
+      MeasurePreserving (LeftCosetSpace.projectionOfLE hle)
+        ((LeftCosetSpace.haarQuotientMeasure Λ hl).restrict
+          (LeftCosetSpace.mk Λ '' fam.characteristicShellPoints I hK C T₀ Tp S))
+        ((normOneRationalQuotientHaarMeasure F G).restrict Dest) := by
+    subst Λ
+    exact hp Tp S hTp I
+  exact transfer _ (fam.parabolicRationalNormOneSubgroup_le I)
+    (isDiscrete_parabolicRationalNormOneSubgroup (fam.p I))
+    (fam.eq_standardParabolicRationalNormOneSubgroup I)
+
 local instance : IsClosedImmersion (fam.p J).hom.hom.left := fam.isClosedImmersion_p J
 local instance : IsAffineHom (fam.M J).X.hom :=
   (fam.isCompatible J).levi.isConnectedReductive.isAffineHom
@@ -122,9 +154,7 @@ shell pullback, and use injective unfolding to its ambient quotient image. -/
 theorem characteristicShellCoordinateMeasure_preserving (dn : Measure N) [dn.IsHaarMeasure]
     (hC : C.compactSubgroup = K) (hcov : IsRationalCovering C) (T₀ : V fam.T) :
     CharacteristicShellCoordinateMeasureStatement fam J hK C dn T₀ := by
-  obtain ⟨R, hR, hproj⟩ := characteristicShellUnfolding fam.connectedReductive fam.maximalSplit
-    fam.generic fam.coroots (fam.isIwasawaCompact_standardBot hK) fam.bijective_restrictToTorus_bot
-    C (Measure.haar : Measure (normOneSubgroup F G)) hC hcov T₀
+  obtain ⟨R, hR, hproj⟩ := fam.measurePreserving_presentedCharacteristicShellProjection hK C hC hcov T₀
   obtain ⟨⟨ζ, hζ⟩, hcompare⟩ := standardCocharacter F G fam.connectedReductive fam.T fam.i
     fam.maximalSplit fam.ν fam.generic J.val J.property
   let χ := CommGroupScheme.groupHom ζ ≫ fam.i
@@ -148,21 +178,6 @@ theorem characteristicShellCoordinateMeasure_preserving (dn : Measure N) [dn.IsH
     measurable_normOneRelativeParabolicQuotientCoordinates (fam.p J) (fam.iU J) (fam.l J)
       (fam.isUnipotentRadical J) (fam.a J) (fam.isCompatible J).levi.isConnectedReductive
         (fam.isCompatible J).splitComponent hK.isCompact, hmap.symm⟩
-  let Dest := characteristicShellRegion fam.connectedReductive fam.maximalSplit fam.coroots
-    (fam.isIwasawaCompact_standardBot hK) fam.bijective_restrictToTorus_bot C J T₀ Tp S
-  have transfer (Λ : Subgroup (normOneSubgroup F G)) (hle : Λ ≤ Γ)
-      (hl : IsDiscrete (Λ : Set (normOneSubgroup F G))) (he : Λ = ΓS) :
-      MeasurePreserving (LeftCosetSpace.projectionOfLE hle)
-        ((LeftCosetSpace.haarQuotientMeasure Λ hl).restrict
-          (LeftCosetSpace.mk Λ '' fam.characteristicShellPoints J hK C T₀ Tp S))
-        ((normOneRationalQuotientHaarMeasure F G).restrict Dest) := by
-    subst Λ
-    exact hproj Tp S hTp J
-  have hg : MeasurePreserving g (dg.restrict D)
-      ((normOneRationalQuotientHaarMeasure F G).restrict Dest) :=
-    transfer ΓJ (fam.parabolicRationalNormOneSubgroup_le J)
-      (isDiscrete_parabolicRationalNormOneSubgroup (fam.p J))
-      (fam.eq_standardParabolicRationalNormOneSubgroup J)
-  exact hg.comp (hf.restrict_preimage hD)
+  exact (hproj Tp S hTp J).comp (hf.restrict_preimage hD)
 
 end Langlands.Global.StandardParabolicFamily

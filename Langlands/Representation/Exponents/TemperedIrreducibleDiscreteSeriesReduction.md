@@ -89,8 +89,11 @@ kept. Parabolics are arbitrary actual rational parabolics. Square-integrability
 is quantified over all Haar measures, as in the target. No standardness,
 admissibility, finite-length, central-character, presentation-existence,
 Jacquet-admissibility or Iwahori-contraction hypothesis is added beyond the
-six listed propositions. Their proofs are separate:
+six listed propositions. Their proofs are in separate modules:
 `SquareIntegrableNormalizedTemperedProof` (VII.2.1 Remark 2),
-`LeviInductionNormalizedTemperedProof` (VII.2.2) and
-`ArbitraryParabolicQuotientCompactProof` (quotient compactness); the
-VII.2.4 Lemma is not proved in the Library.
+`LeviInductionNormalizedTemperedProof` (VII.2.2),
+`ArbitraryParabolicQuotientCompactProof` (quotient compactness),
+`TemperedSquareIntegrableUnitaryPartProof` (VII.2.4 Lemma),
+`Langlands.Representation.Aubert.General.RationalReductiveUnimodularityProof`
+(unimodularity) and `Langlands.GroupScheme.Rational.StandardCocharacterProof`
+(standard cocharacters).

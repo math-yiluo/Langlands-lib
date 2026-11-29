@@ -1,4 +1,6 @@
 import Langlands.Representation.CuspidalSupport.SupercuspidalInductionLengthStatement
+import Langlands.Representation.CuspidalSupport.AdmissibleOppositeJacquetHom
+import Langlands.Representation.Aubert.General.IrreducibleAdmissibleStatement
 import Langlands.Representation.CuspidalSupport.RationalSummandInductionMembership
 import Langlands.Representation.CuspidalSupport.BernsteinCuspFunctorProperties
 import Langlands.Representation.CuspidalSupport.BernsteinInducedProgeneratorReduction
@@ -230,7 +232,37 @@ variable {k : Type u} [Field k] [ValuativeRel k] [TopologicalSpace k]
 local instance : TopologicalSpace (rationalPoints G) := RationalPointFamily.pointTopology
 
 variable [LocallyCompactSpace (rationalPoints G)] [NonarchimedeanGroup (rationalPoints G)]
-  (p : P ⟶ G) (l : M ⟶ P) (hl : IsRationalLeviSubgroup l) (hp : IsParabolicSubgroup p)
+
+private def HasOppositeJacquetHomOnIrreducibles
+    (G : GroupScheme (Spec (CommRingCat.of k))) [IsAffineHom G.X.hom]
+    [LocallyCompactSpace (rationalPoints G)] [NonarchimedeanGroup (rationalPoints G)] : Prop :=
+  ∀ {P M N : GroupScheme (Spec (CommRingCat.of k))}
+    (p : P ⟶ G) (l : M ⟶ P) (r : N ⟶ P)
+    (hp : IsParabolicSubgroup p) (hl : IsRationalLeviSubgroup l)
+    (hr : LeviSubgroup.IsGeometricUnipotentRadical r)
+    (hmul : IsIso (subgroupMultiplication l r))
+    (O : OppositeLeviParabolicData p l)
+    (A : SmoothRep.{0, u, max u v} ℂ (rationalPoints G)), A.IsIrreducible →
+      letI := leviPointTopology l hl
+      ∀ B : SmoothRep.{0, u, max u v} ℂ (rationalPoints M),
+      Nonempty (((leviInductionFunctor O.inclusion O.levi O.unipotent O.isParabolic
+        O.isRadical O.isLevi O.multiplication).obj B ⟶ A) ≃+
+        (B ⟶ (leviJacquetFunctor p l r hp hr hl hmul).obj A))
+
+private theorem oppositeJacquetHom_onIrreducibles_of_secondAdjointness
+    (hG : IsConnectedReductive G) (hAdj : LeviSecondAdjointnessStatement.{u, v}) :
+    HasOppositeJacquetHomOnIrreducibles.{u, v} G := by
+  intro P M N p l r hp hl hr hmul O A _ B
+  have hO : pointImage O.inclusion ⊓ pointImage p = pointImage (O.levi ≫ O.inclusion) := by
+    rw [inf_comm, O.intersection, O.levi_comp]
+  obtain ⟨adj⟩ := hAdj k G hG O.parabolic P M O.radical N
+    O.inclusion O.levi O.unipotent O.isParabolic O.isLevi O.isRadical O.multiplication
+    p l r hp hl hr hmul O.levi_comp.symm hO
+  let := leviInductionFunctor_additive.{u, max u v} O.inclusion O.levi O.unipotent
+    O.isParabolic O.isRadical O.isLevi O.multiplication
+  exact ⟨adj.homAddEquiv B A⟩
+
+variable (p : P ⟶ G) (l : M ⟶ P) (hl : IsRationalLeviSubgroup l) (hp : IsParabolicSubgroup p)
 
 variable (hG : IsConnectedReductive G) (r : N ⟶ P)
   (hr : LeviSubgroup.IsGeometricUnipotentRadical r) (hmul : IsIso (subgroupMultiplication l r))
@@ -327,13 +359,10 @@ theorem leviJacquetInduction_coyoneda_length_le
 
 include hG in
 set_option maxHeartbeats 1200000 in
-/-- The Jacquet Hom functor from the norm-kernel summand induction detects every
-irreducible subquotient of `i_P^G ρ`, given VI.5.3 (ii), second adjointness and
-independence of the induced progenerator. -/
-theorem nontrivial_leviJacquetCoyoneda_of_isSubquotient
+private theorem nontrivial_leviJacquetCoyoneda_of_oppositeJacquetHom
     (hns : LeviJacquetInductionNoSupercuspidalStatement.{u, v})
     (hIndep : InducedProgeneratorIndependenceStatement.{u, v})
-    (hAdj : LeviSecondAdjointnessStatement.{u, v}) :
+    (hHom : HasOppositeJacquetHomOnIrreducibles.{u, v} G) :
     haveI := hl.isConnectedReductive.isAffineHom
     haveI : IsAffine M.X.left := isAffine_of_isAffineHom M.X.hom
     haveI := hl.isConnectedReductive.smooth
@@ -406,42 +435,59 @@ theorem nontrivial_leviJacquetCoyoneda_of_isSubquotient
     pop.inclusion pop.levi pop.unipotent pop.isParabolic pop.isLevi pop.isRadical pop.multiplication
     qop.inclusion qop.levi qop.unipotent qop.isParabolic qop.isLevi qop.isRadical qop.multiplication
     (z i)⁻¹ (φ i).symm hOpp (e i) (he i) ρ hρ hsc ρ₀ hρ₀ j hj
-  have hP : pointImage pop.inclusion ⊓ pointImage p = pointImage (pop.levi ≫ pop.inclusion) := by
-    rw [inf_comm, pop.intersection, pop.levi_comp]
-  have hQ : pointImage qop.inclusion ⊓ pointImage q = pointImage (qop.levi ≫ qop.inclusion) := by
-    rw [inf_comm, qop.intersection, qop.levi_comp]
-  obtain ⟨adjP⟩ := hAdj k G hG pop.parabolic P M pop.radical N
-    pop.inclusion pop.levi pop.unipotent pop.isParabolic pop.isLevi pop.isRadical pop.multiplication
-    p l r hp hl hr hmul pop.levi_comp.symm hP
-  obtain ⟨adjQ⟩ := hAdj k G hG qop.parabolic Q L qop.radical U
-    qop.inclusion qop.levi qop.unipotent qop.isParabolic qop.isLevi qop.isRadical qop.multiplication
-    q lQ rQ hq hlQ hrQ hmulQ qop.levi_comp.symm hQ
-  let := leviInductionFunctor_additive.{u, max u v} pop.inclusion pop.levi pop.unipotent
-    pop.isParabolic pop.isRadical pop.isLevi pop.multiplication
-  let := leviInductionFunctor_additive.{u, max u v} qop.inclusion qop.levi qop.unipotent
-    qop.isParabolic qop.isRadical qop.isLevi qop.multiplication
-  let g := (adjQ.homAddEquiv (T.obj B) A).symm lift
+  obtain ⟨adjP⟩ := hHom p l r hp hl hr hmul pop A hA B
+  obtain ⟨adjQ⟩ := hHom q lQ rQ hq hlQ hrQ hmulQ qop A hA (T.obj B)
+  let g := adjQ.symm lift
   have hg : g ≠ 0 := by
     intro h
     apply hlift
-    exact (adjQ.homAddEquiv (T.obj B) A).symm.injective
-      (h.trans (map_zero _).symm)
-  let a := adjP.homAddEquiv B A (independence.hom ≫ g)
+    exact adjQ.symm.injective (h.trans (map_zero _).symm)
+  let a := adjP (independence.hom ≫ g)
   refine ⟨⟨a, 0, ?_⟩⟩
   intro ha
   apply hg
   have hcomp : independence.hom ≫ g = 0 :=
-    (adjP.homAddEquiv B A).injective (ha.trans (map_zero _).symm)
+    adjP.injective (ha.trans (map_zero _).symm)
   exact (@Preadditive.IsIso.comp_left_eq_zero _ _ _ _ _ _ independence.hom g
     independence.isIso_hom).mp hcomp
 
-set_option maxHeartbeats 1200000 in
-/-- Renard VI.10.3, Corollary, given independence of the induced progenerator,
-second adjointness and the VI.5.2 lemma on proper parabolic induction. -/
-theorem supercuspidalInductionLength_of_structuralInputs
+include hG in
+/-- The Jacquet Hom functor from the norm-kernel summand induction detects every
+irreducible subquotient of `i_P^G ρ`, given VI.5.3 (ii), second adjointness and
+independence of the induced progenerator. -/
+theorem nontrivial_leviJacquetCoyoneda_of_isSubquotient
+    (hns : LeviJacquetInductionNoSupercuspidalStatement.{u, v})
     (hIndep : InducedProgeneratorIndependenceStatement.{u, v})
-    (hAdj : LeviSecondAdjointnessStatement.{u, v})
-    (hproper : LeviInductionNoSupercuspidalSubquotientStatement.{u, v}) :
+    (hAdj : LeviSecondAdjointnessStatement.{u, v}) :
+    haveI := hl.isConnectedReductive.isAffineHom
+    haveI : IsAffine M.X.left := isAffine_of_isAffineHom M.X.hom
+    haveI := hl.isConnectedReductive.smooth
+    letI := leviPointTopology l hl
+    haveI := leviPoints_locallyCompactSpace p l hp hl
+    haveI := leviPoints_nonarchimedeanGroup p l hp hl
+    ∀ (ρ : SmoothRep.{0, u, v} ℂ (rationalPoints M)), ρ.IsIrreducible → IsSupercuspidal ρ →
+    ∀ (ρ₀ : SmoothRep.{0, u, v} ℂ (rationalCommonNormKernel M)), ρ₀.IsIrreducible →
+    ∀ (j : ρ₀ ⟶ SmoothRep.restrictSubgroup (rationalCommonNormKernel M) ρ),
+      Function.Injective (SmoothRep.hom j) →
+      Projective (rationalNormKernelSummandInduction M ρ₀) →
+    ∀ (A : SmoothRep.{0, u, max u v} ℂ (rationalPoints G)), A.IsIrreducible →
+      SmoothRep.IsSubquotient A ((leviInductionFunctor p l r hp hr hl hmul).obj ρ) →
+      Nontrivial ((leviJacquetCoyoneda p l hl hp r hr hmul
+        (rationalNormKernelSummandInduction M ρ₀)).obj A) :=
+  nontrivial_leviJacquetCoyoneda_of_oppositeJacquetHom p l hl hp hG r hr hmul hns hIndep
+    (oppositeJacquetHom_onIrreducibles_of_secondAdjointness hG hAdj)
+
+set_option maxHeartbeats 1200000 in
+private theorem supercuspidalInductionLength_of_oppositeJacquetHom
+    (hIndep : InducedProgeneratorIndependenceStatement.{u, v})
+    (hproper : LeviInductionNoSupercuspidalSubquotientStatement.{u, v})
+    (hHom : ∀ (k : Type u) [Field k] [ValuativeRel k] [TopologicalSpace k]
+      [IsNonarchimedeanLocalField k] [T2Space k]
+      (G : GroupScheme (Spec (CommRingCat.of k))) (hG : IsConnectedReductive G),
+      haveI := hG.isAffineHom
+      letI : TopologicalSpace (rationalPoints G) := RationalPointFamily.pointTopology
+      ∀ [LocallyCompactSpace (rationalPoints G)] [NonarchimedeanGroup (rationalPoints G)],
+      HasOppositeJacquetHomOnIrreducibles.{u, v} G) :
     SupercuspidalInductionLengthStatement.{u, v} := by
   intro k _ _ _ _ _ G hG
   have := hG.isAffineHom
@@ -487,8 +533,8 @@ theorem supercuspidalInductionLength_of_structuralInputs
     representedGeometricLemma hproper
   have hle : repLength π.representation ≤ W.encard :=
     (repLength_le_of_exactModuleFunctor F π
-      (nontrivial_leviJacquetCoyoneda_of_isSubquotient p l hl hp hG r hr hmul hns hIndep hAdj
-        ρ hρ hsc ρ₀ hS j hj ‹Projective B›)).trans
+      (nontrivial_leviJacquetCoyoneda_of_oppositeJacquetHom p l hl hp hG r hr hmul hns hIndep
+        (hHom k G hG) ρ hρ hsc ρ₀ hS j hj ‹Projective B›)).trans
       (leviJacquetInduction_coyoneda_length_le p l hl hp hG r hr hmul ρ hρ hsc B hB)
   change repLength π.representation ≤ W.encard ∧ (W.encard ≤ 1 → π.IsIrreducible)
   refine ⟨hle, fun hW => repLength_eq_one_iff.mp (le_antisymm (hle.trans hW) ?_)⟩
@@ -496,5 +542,34 @@ theorem supercuspidalInductionLength_of_structuralInputs
     ρ.representation.asModule
   exact Order.one_le_iff_pos.mpr (repLength_pos_iff.mpr
     (leviInduction_nontrivial p l r hp hl hr hmul ρ))
+
+/-- Renard VI.10.3, Corollary, given independence of the induced progenerator,
+second adjointness and the VI.5.2 lemma on proper parabolic induction. -/
+theorem supercuspidalInductionLength_of_structuralInputs
+    (hIndep : InducedProgeneratorIndependenceStatement.{u, v})
+    (hAdj : LeviSecondAdjointnessStatement.{u, v})
+    (hproper : LeviInductionNoSupercuspidalSubquotientStatement.{u, v}) :
+    SupercuspidalInductionLengthStatement.{u, v} := by
+  apply supercuspidalInductionLength_of_oppositeJacquetHom hIndep hproper
+  intro k _ _ _ _ _ G hG
+  have := hG.isAffineHom
+  let : TopologicalSpace (rationalPoints G) := RationalPointFamily.pointTopology
+  intro _ _
+  exact oppositeJacquetHom_onIrreducibles_of_secondAdjointness hG hAdj
+
+/-- Renard VI.10.3, Corollary, using admissibility of the irreducible
+ambient representations for the two opposite Jacquet Hom comparisons. -/
+theorem supercuspidalInductionLength_of_admissibility
+    (hIndep : InducedProgeneratorIndependenceStatement.{u, v})
+    (hAdm : RationalPointsIrreducibleAdmissibleStatement.{u, max u v})
+    (hproper : LeviInductionNoSupercuspidalSubquotientStatement.{u, v}) :
+    SupercuspidalInductionLengthStatement.{u, v} := by
+  apply supercuspidalInductionLength_of_oppositeJacquetHom hIndep hproper
+  intro k _ _ _ _ _ G hG
+  have := hG.isAffineHom
+  let : TopologicalSpace (rationalPoints G) := RationalPointFamily.pointTopology
+  intro _ _ P M N p l r hp hl hr hmul O A hA B
+  exact ⟨oppositeLeviInductionHomEquivJacquetOfAdmissible.{u, v} hG p l r hp hl hr hmul O A
+    (hAdm k G hG A hA) B⟩
 
 end Langlands.Aubert.General.RepresentedParabolic

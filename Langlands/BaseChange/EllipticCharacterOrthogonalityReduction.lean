@@ -35,10 +35,44 @@ def EllipticCharacterOrthogonalityReductionStatement.{u, uV} : Prop :=
   EllipticOrbitalCoefficientStatement.{u, uV} → EllipticWeylIntegrationStatement.{u} →
     EllipticCoefficientTraceStatement.{u, uV} → EllipticCharacterOrthogonalityStatement.{u, uV}
 
-theorem ellipticCharacterOrthogonalityReduction.{u, uV} :
-    EllipticCharacterOrthogonalityReductionStatement.{u, uV} := by
+/-- The disintegrated elliptic Weyl identity for a specified pair of quotient measures. -/
+def EllipticWeylIntegrationFor {F : Type u} [Field F] {n : ℕ}
+    [MeasurableSpace (GeneralLinear n F ⧸ Subgroup.center (GeneralLinear n F))]
+    (μ ν : Measure (GeneralLinear n F ⧸ Subgroup.center (GeneralLinear n F))) : Prop :=
+  let G := GeneralLinear n F
+  let Q := G ⧸ Subgroup.center G
+  let E : Set Q := QuotientGroup.mk '' {g : G | IsRegularElliptic g}
+  ∀ (Φ : Q → ℂ), IntegrableOn Φ E μ →
+    (∀ᵐ x ∂ν, Integrable (fun g => Φ (g * x * g⁻¹)) μ) ∧
+    Integrable (fun x => ∫ g, Φ (g * x * g⁻¹) ∂μ) ν ∧
+    (∫ q in E, Φ q ∂μ) = ∫ x, (∫ g, Φ (g * x * g⁻¹) ∂μ) ∂ν
+
+open scoped Classical in
+/-- The elliptic character product is orthogonal for the specified elliptic measure in
+    the Weyl identity, given the two coefficient formulas. -/
+theorem ellipticCharacterProduct_orthogonality_of_weyl.{u, uV}
+    (hE : EllipticOrbitalCoefficientStatement.{u, uV}) (hS : EllipticCoefficientTraceStatement.{u, uV})
+    (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    [CharZero F] (n : ℕ) (hn : 0 < n) :
+    haveI := LocalFieldTopology.generalLinear_t2Space F n
+    haveI := LocalFieldTopology.generalLinear_locallyCompactSpace F n
+    haveI := LocalFieldTopology.generalLinear_totallyDisconnectedSpace F n
+    let G := GeneralLinear n F
+    let Z := Subgroup.center G
+    letI := centralQuotientMeasurableSpace F n
+    ∀ (μ : Measure (G ⧸ Z)) [μ.IsHaarMeasure] (ν : Measure (G ⧸ Z)),
+      EllipticWeylIntegrationFor μ ν →
+      ∀ {V W : Type uV} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
+        (ρ : Representation ℂ G V) (π : Representation ℂ G W)
+        (hρ : IsSquareIntegrable ρ) (hπ : IsSquareIntegrable π),
+        ρ.IsIrreducible → π.IsIrreducible →
+        ∀ (cρ : UnitaryCentralCharacter ρ) (cπ : UnitaryCentralCharacter π)
+          (hc : cρ.character = cπ.character) (Θρ Θπ : {g : G // IsRegularElliptic g} → ℂ)
+          (hΘρ : ∀ g, HasCharacterValue ρ hρ.isAdmissible g.val (Θρ g))
+          (hΘπ : ∀ g, HasCharacterValue π hπ.isAdmissible g.val (Θπ g)),
+          let p := ellipticCharacterProduct cρ cπ hc Θρ Θπ hΘρ hΘπ
+          Integrable p ν ∧ (∫ q, p q ∂ν) = if Nonempty (ρ.Equiv π) then 1 else 0 := by
   classical
-  intro hE hW hS F _ _ _ _ _ n hn
   have := LocalFieldTopology.generalLinear_t2Space F n
   have := LocalFieldTopology.generalLinear_locallyCompactSpace F n
   have := LocalFieldTopology.generalLinear_totallyDisconnectedSpace F n
@@ -47,10 +81,8 @@ theorem ellipticCharacterOrthogonalityReduction.{u, uV} :
   let : MeasurableSpace (G ⧸ Z) := centralQuotientMeasurableSpace F n
   have : BorelSpace (G ⧸ Z) := centralQuotientBorelSpace F n
   let E : Set (G ⧸ Z) := QuotientGroup.mk '' {g : G | IsRegularElliptic g}
-  obtain ⟨ν, -, hν⟩ := hW F n hn
-  refine ⟨ν, ?_⟩
-  intro V W _ _ _ _ ρ π hρ hπ hirρ hirπ cρ cπ hc Θρ Θπ hΘρ hΘπ
-  let μ : Measure (G ⧸ Z) := Measure.haar
+  dsimp only
+  intro μ _ ν hν V W _ _ _ _ ρ π hρ hπ hirρ hirπ cρ cπ hc Θρ Θπ hΘρ hΘπ
   obtain ⟨d, hd⟩ := exists_isCentralFormalDegree F n μ π hπ hirπ
   have hdpos : 0 < d := hd.1
   have hd0 : (d : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hdpos.ne'
@@ -111,11 +143,11 @@ theorem ellipticCharacterOrthogonalityReduction.{u, uV} :
     | H g =>
       have hg : ¬ IsRegularElliptic g := fun h => hq ⟨g, h, rfl⟩
       rw [hΦ, dite_eq_right hg]
-  obtain ⟨-, -, hIval⟩ := hν μ Φ hΦint.integrableOn
+  obtain ⟨-, -, hIval⟩ := hν Φ hΦint.integrableOn
   -- Integrability of `p` from the Weyl formula applied to `‖Φ‖`.
   let Ψ : G ⧸ Z → ℂ := fun q => ((‖Φ q‖ : ℝ) : ℂ)
   have hΨint : Integrable Ψ μ := hΦint.norm.ofReal
-  obtain ⟨-, hBint, -⟩ := hν μ Ψ hΨint.integrableOn
+  obtain ⟨-, hBint, -⟩ := hν Ψ hΨint.integrableOn
   have hbound : ∀ x : G ⧸ Z, ‖p x‖ ≤ d * ‖∫ g, Ψ (g * x * g⁻¹) ∂μ‖ := by
     intro x
     induction x using QuotientGroup.induction_on with
@@ -144,10 +176,31 @@ theorem ellipticCharacterOrthogonalityReduction.{u, uV} :
   have hpint : Integrable p ν :=
     (hBint.norm.const_mul d).mono' hpmeas.aestronglyMeasurable
       (Filter.Eventually.of_forall hbound)
-  refine ⟨p, hpmk, hpint, ?_⟩
+  refine ⟨hpint, ?_⟩
   have hpfun : p = fun x => (d : ℂ) * ∫ g, Φ (g * x * g⁻¹) ∂μ := funext hpoint
+  change (∫ q, p q ∂ν) = _
   rw [hpfun, integral_const_mul, ← hIval,
     setIntegral_eq_integral_of_forall_compl_eq_zero hΦE, hΦval, hℓ]
   split_ifs <;> simp [hd0]
+
+theorem ellipticCharacterOrthogonalityReduction.{u, uV} :
+    EllipticCharacterOrthogonalityReductionStatement.{u, uV} := by
+  classical
+  intro hE hW hS F _ _ _ _ _ n hn
+  have := LocalFieldTopology.generalLinear_t2Space F n
+  have := LocalFieldTopology.generalLinear_locallyCompactSpace F n
+  have := LocalFieldTopology.generalLinear_totallyDisconnectedSpace F n
+  let G := GeneralLinear n F
+  let Z := Subgroup.center G
+  let : MeasurableSpace (G ⧸ Z) := centralQuotientMeasurableSpace F n
+  have : BorelSpace (G ⧸ Z) := centralQuotientBorelSpace F n
+  obtain ⟨ν, -, hν⟩ := hW F n hn
+  refine ⟨ν, ?_⟩
+  intro V W _ _ _ _ ρ π hρ hπ hirρ hirπ cρ cπ hc Θρ Θπ hΘρ hΘπ
+  let μ : Measure (G ⧸ Z) := Measure.haar
+  exact ⟨ellipticCharacterProduct cρ cπ hc Θρ Θπ hΘρ hΘπ,
+    ellipticCharacterProduct_mk cρ cπ hc Θρ Θπ hΘρ hΘπ,
+    ellipticCharacterProduct_orthogonality_of_weyl hE hS F n hn μ ν (hν μ)
+      ρ π hρ hπ hirρ hirπ cρ cπ hc Θρ Θπ hΘρ hΘπ⟩
 
 end Langlands.BaseChange

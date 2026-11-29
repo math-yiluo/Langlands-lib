@@ -1,0 +1,7 @@
+# Algebraic base change of the affine opens used in scheme analytification
+
+The inverse image of an affine open under a field base-change projection is affine. `baseChangedChart` uses the affine morphism property of the projection to construct that open. `isPullback_chartProjection` expresses its structure map as the pullback of the original affine open over the new field. The proof pastes the open restriction square with the original scheme pullback.
+
+`baseChangedChartIso` identifies the ordinary pullback of the affine open with this inverse image in the base-changed scheme. Its maps to the original open and the new field are the two projections. Its composite with the open immersion into the base-changed scheme is the actual base change of the original open inclusion. The resulting isomorphisms commute with inclusions between affine opens, as checked by composing with the corresponding open immersion. These inverse images cover the base-changed scheme by applying the affine basis property at each projected point.
+
+The cover is the algebraic input to the gluing by affine opens in Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields* (1990), Theorem 3.4.1, pp. 63–64, in the setting of the ground-field compatibility in Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), Proposition 2.6.1, p. 51. The Lean construction uses the actual Mathlib scheme pullbacks and open restrictions.

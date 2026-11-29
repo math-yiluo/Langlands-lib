@@ -1,0 +1,9 @@
+# Algebraic base change of schemes and affine presentations for analytification
+
+The functor `separatedOverBaseChange` applies the actual over-category pullback along the spectrum map of an algebra structure between the two fields. Stability under pullback preserves separatedness and local finite type, so the result is again an object of the source category for localized analytification. Its maps are the over-category pullbacks of the original morphisms.
+
+For a scheme already presented by an isomorphism to the spectrum of a polynomially presented algebra $A$, `AffineSchemeAnalytification.Presentation.baseChange` gives a presentation of its actual pullback. It uses the base-changed polynomial presentation of $L\otimes_K A$ over the normed algebra extension. The scheme isomorphism comes from pulling back the original over-category isomorphism, exchanging the two factors, and applying `pullbackSpecIso`. The projection to the new field is induced by the scalar embedding, and the projection to the original scheme is induced by $a\mapsto 1\otimes a$ followed by the original presentation. The fields, scheme and coordinate algebra share one universe.
+
+A scheme map given in the two chosen affine presentations by an algebra homomorphism base changes to the spectrum of the tensor-product homomorphism. Extensionality of the scheme pullback reduces the square to the two projection formulas. The tensor homomorphism preserves the new scalars and sends $1\otimes a$ to $1\otimes f(a)$.
+
+The construction serves the compatibility of analytification with ground-field extension in Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), Proposition 2.6.1, p. 51. It uses the affine presentations from the construction of analytification in Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields* (1990), Theorem 3.4.1, pp. 63–64.

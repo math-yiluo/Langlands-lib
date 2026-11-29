@@ -56,3 +56,8 @@ arithmetic slice reduction of Borel–Jacquet §4.3. The retained originals are
 `borel-jacquet-1979-automorphic`, SHA-256
 `3b9fe0145da81d870ef8967be83635cd440a2581fe043e64e63324e22dec4db5`, printed
 p. 195, PDF p. 190.
+
+The point-map identities `map_pair` and `map_finite_inclusion` apply to any
+homomorphism of group schemes with affine source and target. The lemma
+`moderateGrowth_leviPullback` transfers moderate growth under a fixed right
+translation and pullback to the source with the restricted representation.

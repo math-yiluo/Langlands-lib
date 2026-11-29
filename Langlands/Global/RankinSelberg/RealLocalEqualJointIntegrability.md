@@ -17,7 +17,7 @@ where `h = quotientRepresentative t q` is the continuous real section of `Q`. He
 - `equalUnfoldedKernel d Ψ W V s` is integrable for `D.measure.prod D'.groupHaar`, and
 - `∫ ‖equalUnfoldedKernel d Ψ W V s‖ ≤ C · sup_{(i, j) ≤ (k, 0)} SchwartzMap.seminorm ℝ i j Ψ`.
 
-The theorem `realLocalEqualJointIntegrability` proves the statement. It is a direct application of the public theorem `exists_equalUnfoldedKernel_bound`. The module also exports `continuous_equalUnfoldedKernel`: for continuous `W` and `V` the kernel is continuous on `Q × H`. All other declarations are private helpers.
+The theorem `realLocalEqualJointIntegrability` proves the statement by applying `exists_equalUnfoldedKernel_bound`. For continuous `W` and `V`, `continuous_equalUnfoldedKernel` proves continuity of the kernel on `Q × H`. The uniform estimate is stated as `RealLocalEqualUniformJointIntegrabilityStatement` and proved by `realLocalEqualUniformJointIntegrability`.
 
 The test `Ψ` is an arbitrary square Schwartz function. It need not be the product test `equalSquareTest Φ φ` of `RealLocalEqualUnfoldingStatement`, so the result applies there with `Ψ = equalSquareSchwartz Φ φ` from `RealLocalEqualSquareFourier`. The seminorm bound is uniform in `Ψ`, `d` and `s` on the two vertical lines.
 
@@ -39,7 +39,8 @@ This module proves only joint absolute convergence, with a seminorm bound, for e
 
 ## Uniform abscissas
 
-`RealLocalEqualUniformJointIntegrabilityStatement` fixes the growth
+`realLocalEqualUniformJointIntegrability` proves
+`RealLocalEqualUniformJointIntegrabilityStatement`, which fixes the growth
 exponents in the smaller toral bound and the larger simple-root gauge
 before choosing the leading and spectral abscissas. For those exponents,
 the same abscissas apply to all continuous functions with the indicated
@@ -48,5 +49,6 @@ upper unipotent group. The smaller function needs only its toral growth
 bound. The seminorm order and integral bound may depend on the functions
 and the two real parts. In the proof the abscissas use the two exponents
 and the toral densities. The constants of the two function bounds enter
-after that choice. This is a uniform form of the estimates for the
-unfolded kernel of Jacquet, §8.1, equation (8.1).
+after that choice. This gives uniform abscissas in the dominant region
+for the unfolded kernel in Jacquet, §8.2, equation (8.1) on p. 55
+and the convergence estimates on pp. 55–56.

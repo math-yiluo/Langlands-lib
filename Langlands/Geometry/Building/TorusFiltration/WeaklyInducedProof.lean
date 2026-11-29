@@ -73,7 +73,7 @@ private theorem inducedEmbedding
     exact hx ψ
 
 set_option maxHeartbeats 1100000 in
-private theorem points_eq_standard_of_induced
+theorem minimalCongruentPoints_eq_localTorusFiltration_of_induced
     (S : CommGroupScheme (Spec (CommRingCat.of K))) [IsAffine S.X.left] (hS : IsInducedTorus S)
     (r : ℝ≥0) : minimalCongruentPoints F S hS.isTorus r = localTorusFiltration F S hS.isTorus r := by
   let hT := hS.isTorus
@@ -158,7 +158,7 @@ private theorem standard_le_minimal_of_weaklyInduced
   apply minimalCongruentPoints_mem_of_coprime_pow F T hT h₀ r hm
   have hi : rationalPoints.map (CommGroupScheme.groupHom i) x ∈ localTorusFiltration F S hS.isTorus r :=
     map_localTorusFiltration_le F T hT hS.isTorus i r ⟨x, hx, rfl⟩
-  rw [← points_eq_standard_of_induced F S hS] at hi
+  rw [← minimalCongruentPoints_eq_localTorusFiltration_of_induced F S hS] at hi
   have hj := minimalCongruentFunctoriality F S T hS.isTorus hT j r
     ⟨rationalPoints.map (CommGroupScheme.groupHom i) x, hi, rfl⟩
   change (x ≫ (CommGroupScheme.groupHom i).hom.hom) ≫
@@ -180,7 +180,7 @@ theorem minimalCongruentWeaklyInduced : MinimalCongruentWeaklyInducedStatement.{
     obtain ⟨S, hS, hA, i, hi⟩ := inducedEmbedding F T hT
     let : IsAffine S.X.left := hA
     have hmap := minimalCongruentFunctoriality F T S hT hS.isTorus i r
-    rw [points_eq_standard_of_induced F S hS] at hmap
+    rw [minimalCongruentPoints_eq_localTorusFiltration_of_induced F S hS] at hmap
     have hgeo := Subgroup.map_le_iff_le_comap.mp hmap
     rw [← hi r hpos] at hgeo
     rw [localTorusFiltration_eq_of_splitting F L.L T hT L.splits,

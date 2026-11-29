@@ -12,9 +12,11 @@ For affine group schemes `H`, `G` over a number field `F` and a homomorphism `f 
   `G(F_∞)` to the completion `G(F_v)` at an archimedean place `v` commutes with `f`. Proof:
   injectivity of regular-function evaluation (`affinePointEvaluation_injective`) with
   `atPlace_evaluation` and `affinePointEvaluation_postcomp`.
-- `inAdelicGroupPoints.finite_map` and `AdelicGroupPoints.finite_map`: the infinite and finite parts of `G(𝔸)` commute with the
-  adelic map `map F H G f` (naturality of `affinePointsTarget` for the projections of
-  `𝔸 = F_∞ × 𝔸_f`).
+- The infinite and finite projections on adelic points commute with the maps induced by `f`.
+  Both identities follow from naturality of `affinePointsTarget` for the projections of
+  `𝔸 = F_∞ × 𝔸_f`. The infinite-part identity is `Langlands.Global.infinite_map'`.
+  The finite-part identity is `AdelicGroupPoints.finite_map` in
+  `Langlands.Global.AdelicOpenIwasawaCompact`.
 - `AdelicGroupPoints.map_ofInfinite`: `map F H G f (ofInfinite F H y) = ofInfinite F G (f(y))` for `y ∈ H(F_∞)`,
   checked on both components of `AdelicGroupPoints.split`.
 

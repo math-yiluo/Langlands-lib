@@ -1,5 +1,6 @@
 import Langlands.Global.AdelicLeadingExponentDirectness
 import Langlands.Global.AdelicTemperedVanishingReduction
+import Langlands.Global.AdelicWeakConstantTermEigenReduction
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.LinearAlgebra.Quotient.Basic
 
@@ -121,6 +122,50 @@ private theorem norm_eigenvalue_le_of_rayGrowth (a : B) (r : ℝ)
   simp only [hnorm, norm_zero] at ht
   exact hg (norm_eq_zero.mp (tendsto_nhds_unique ht tendsto_const_nhds).symm)
 
+private theorem norm_parameterPower_le_one_of_mem_rayGrowth (a : B) (lam : Parameter)
+    {f : A → ℂ} (hf : f ∈ fam.rayGrowth J a ‖fam.halfModulus J a.val‖)
+    (hf0 : f ≠ 0) (hExp : fam.HasExponent J lam f) :
+    ‖parameterPower F P lam a.val‖ ≤ 1 := by
+  let r := ‖fam.halfModulus J a.val‖
+  let T := fam.splitComponentRepresentation J
+  let z := parameterPower F P (lam + halfModulusParameter F P) a.val
+  have hgen := fam.mem_jointGenEigenspace_of_hasUnnormalizedExponent J
+    ((fam.hasExponent_iff J lam f).mp hExp)
+  obtain ⟨k, hk⟩ := (mem_jointGenEigenspace.mp hgen) a
+  obtain ⟨m, hm0, hm⟩ := exists_pow_apply_eigen (T a) z hf0 hk
+  have hmBound (n : ℕ) : ((T a - z • 1) ^ n) f ∈ fam.rayGrowth J a r := by
+    induction n with
+    | zero => simpa using hf
+    | succ n ih =>
+      rw [pow_succ', Module.End.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply]
+      exact (fam.rayGrowth J a r).sub_mem (fam.rayGrowth_invariant J a r a ih)
+        ((fam.rayGrowth J a r).smul_mem _ ih)
+  have hle := fam.norm_eigenvalue_le_of_rayGrowth J a r (hmBound m) hm0
+    (show z ≠ 0 from Complex.exp_ne_zero _) hm
+  change ‖parameterPower F P (lam + halfModulusParameter F P) a.val‖ ≤ r at hle
+  rw [parameterPower_add, norm_mul] at hle
+  have hr : 0 < r := norm_pos_iff.mpr (Complex.exp_ne_zero _)
+  exact le_of_mul_le_mul_right (show ‖parameterPower F P lam a.val‖ * r ≤ 1 * r by
+    simpa only [r, halfModulus, one_mul] using hle) hr
+
+/-- A generalized exponent in the split translate span inherits the normalized
+modulus bound from a polynomial ray bound on the generating function. -/
+theorem norm_parameterPower_le_one_of_orbitSpan_ray_bound
+    {ψ f : A → ℂ} (a : B) (lam : Parameter)
+    (hf : f ∈ fam.splitComponentOrbitSpan J ψ) (hf0 : f ≠ 0) (hExp : fam.HasExponent J lam f)
+    (hGrow : ∀ g, ∃ (C : ℝ) (degree : ℕ), ∀ n : ℕ,
+      ‖ψ ((map F P G (fam.p J) a.val) ^ n * g)‖ ≤
+        C * ‖fam.halfModulus J a.val‖ ^ n * (1 + (n : ℝ)) ^ degree) :
+    ‖parameterPower F P lam a.val‖ ≤ 1 := by
+  let r := ‖fam.halfModulus J a.val‖
+  have hr : 0 < r := norm_pos_iff.mpr (Complex.exp_ne_zero _)
+  have hψ := fam.rayGrowth_of_polynomial_bound J a hr hGrow
+  have hSpan : fam.splitComponentOrbitSpan J ψ ≤ fam.rayGrowth J a r := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨b, rfl⟩
+    exact fam.rayGrowth_invariant J a r b hψ
+  exact fam.norm_parameterPower_le_one_of_mem_rayGrowth J a lam (hSpan hf) hf0 hExp
+
 /-- Every nonzero component of an exponent decomposition inherits the normalized
 modulus bound along any positive split-component ray on which the sum, divided by
 the half-modulus, has polynomial growth from every starting point. -/
@@ -186,20 +231,7 @@ theorem norm_parameterPower_le_one_of_ray_bound
   have hp : c lam ∈ bound := (Submodule.Quotient.mk_eq_zero _).mp
     ((iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero _).mp
       ((iSupIndep_jointGenEigenspace R).comp hχ) s _ hQ hsum lam hlam)
-  obtain ⟨k, hk⟩ := (mem_jointGenEigenspace.mp (hg lam hlam)) a
-  obtain ⟨m, hm0, hm⟩ := exists_pow_apply_eigen (T a) (χ lam a) hc hk
-  have hmBound (n : ℕ) : ((T a - χ lam a • 1) ^ n) (c lam) ∈ bound := by
-    induction n with
-    | zero => simpa using hp
-    | succ n ih =>
-      rw [pow_succ', Module.End.mul_apply, LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply]
-      exact bound.sub_mem (fam.rayGrowth_invariant J a r a ih) (bound.smul_mem _ ih)
-  have hχne : χ lam a ≠ 0 := Complex.exp_ne_zero _
-  have hle := fam.norm_eigenvalue_le_of_rayGrowth J a r (hmBound m) hm0 hχne hm
-  change ‖parameterPower F P (lam + halfModulusParameter F P) a.val‖ ≤ r at hle
-  rw [parameterPower_add, norm_mul] at hle
-  exact le_of_mul_le_mul_right (show ‖parameterPower F P lam a.val‖ * r ≤ 1 * r by
-    simpa only [r, halfModulus, one_mul] using hle) hr
+  exact fam.norm_parameterPower_le_one_of_mem_rayGrowth J a lam hp hc (hψ.exponent lam hlam)
 
 end Langlands.Global.StandardParabolicFamily
 

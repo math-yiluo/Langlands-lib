@@ -1,0 +1,7 @@
+# Adjointness of actual archimedean derivatives on the norm-one quotient
+
+`Langlands.Global.AdelicGroupPoints.normOneDirectionalPairing` moves an actual archimedean invariant derivative from the first argument of the norm-one sesquilinear pairing to the second with a minus sign. The tangent direction must lie in the common kernel of the rational logarithmic character differentials. The statement holds at each fixed central shift when the undifferentiated product and both differentiated products are integrable.
+
+`normOnePairingSlice` evaluates a finite-level smooth rational-invariant adelic function on the actual norm-one rational quotient, followed by the chosen shift in the full quotient. The flow from `normOneTangentFlow` supplies right translations of the norm-one group. For a quotient representative \(y\) and central shift \(a\), the point \(y c(t) a\) equals \(y a c(t)\). This point has the finite component of \(y a\) and infinite component \((y a)_\infty c(t)\). The derivative along the smooth infinite slice is consequently the evaluation of `finitePlotSmoothDifferentialAction`. Its descent to the quotient gives the two orbit derivative identities needed by `normOnePairingIntegrationByParts`.
+
+This is the first-order adjoint identity used to transpose enveloping operators in the proof of Delorme's orthogonality formula. [Delorme, *On the spectral theorem of Langlands*, §4, (4.6)](https://doi.org/10.1016/j.aim.2023.109107).

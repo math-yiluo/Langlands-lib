@@ -4,6 +4,7 @@ import Langlands.Global.AdelicInducedInnerProductIntegrable
 import Langlands.Global.AdelicIntertwiningNormalizedLevi
 import Langlands.Global.AdelicNormOneQuotientIso
 import Langlands.Global.AdelicSpectralBump
+import Langlands.Global.AdelicSingleFormRelativeWavePacketTest
 import Langlands.Global.AdelicSquareIntegrableHeightExpansion
 import Langlands.Global.AdelicWavePacketUnitaryCentrePairing
 import Langlands.Global.AdelicWeakConstantTermDirectness
@@ -60,14 +61,14 @@ variable {K : Subgroup (AdelicGroupPoints F G)} {N d : ℕ}
   {hcalc : AdelicDifferentialCommutator F G hsmooth}
 
 /-- An inducing form for the full standard parabolic times a split-centre Fourier profile
-is a wave packet for the given compact. The continuation is the entire one-term series. -/
-theorem isWavePacket_top_ambientProfile_mul
+is a single-form standard packet. The continuation is the entire one-term series. -/
+theorem isSingleFormWavePacket_top_ambientProfile_mul
     (hK : IsIwasawaCompact (fam.p fam.bot) K) {φ : AdelicGroupPoints F G → ℂ}
     (hφ : IsSquareIntegrableInducedForm K hK.isCompact rho hsmooth hcalc
       (fam.p fam.top) (fam.iU fam.top) (fam.l fam.top) φ)
     {m : ℕ} (e : (Fin m → ℝ) ≃ₗ[ℝ] RealCharacterParameter F G) {b : (Fin m → ℝ) → ℂ}
     (hb : ContDiff ℝ (⊤ : ℕ∞) b) (hbc : HasCompactSupport b) :
-    IsWavePacket F G K rho hsmooth hcalc (fun g => ambientWavePacketProfile e b g * φ g) := by
+    fam.IsSingleFormWavePacket K rho hsmooth hcalc (fun g => ambientWavePacketProfile e b g * φ g) := by
   let J := fam.top
   let p := fam.p J
   let l := fam.l J
@@ -100,11 +101,9 @@ theorem isWavePacket_top_ambientProfile_mul
   let ep := e.trans (fullParameterEquiv p)
   let E : ComplexCharacterParameter F (fam.P J) → AdelicGroupPoints F G → ℂ :=
     hKJ.eisensteinSeries φ
-  refine ⟨fam.P J, fam.M J, fam.U J, fam.A J, fam.affineP J, fam.affineM J, fam.finiteTypeM J,
-    fam.affineU J, p, hp, iU, l, fam.closedU J, a, r, hi, hW, hf, hA, hT, fam.isUnipotentRadical J,
-    hKJ, m, ep, 1, fun _ => φ, fun _ => b, fun _ => E, Set.univ,
-    fun _ => hφ, fun _ => ⟨hb, hbc⟩, Set.subset_univ _, ?_, fun _ => ⟨0, fun _ _ => rfl⟩, ?_⟩
-  · intro j g
+  refine ⟨J, hp, hKJ, r, hi, hW, hf, hA, hT, φ, m, ep, b, E, Set.univ, hφ, hb, hbc,
+    Set.subset_univ _, ?_, ⟨0, fun _ _ => rfl⟩, ?_⟩
+  · intro g
     exact hKJ.isMeromorphicInCoordinatesOn_eisensteinSeries_of_isIso hφ.1.1
       r.isCompatible.levi (fam.isUnipotentRadical J) g
   · funext g
@@ -128,10 +127,21 @@ theorem isWavePacket_top_ambientProfile_mul
       change φ g * parameterPower F (fam.P J) (parameterRestrict p
         (imaginaryParameter F G (e x))) y = _
       rw [parameterPower_pullback, hy]
-    simp only [Fin.sum_univ_one, heis, ambientWavePacketProfile]
+    simp only [heis, ambientWavePacketProfile]
     rw [← integral_mul_const]
     apply integral_congr_ae
     exact Filter.Eventually.of_forall fun x => by ring
+
+/-- An inducing form for the full standard parabolic times a split-centre Fourier profile
+is a wave packet for the given compact. The continuation is the entire one-term series. -/
+theorem isWavePacket_top_ambientProfile_mul
+    (hK : IsIwasawaCompact (fam.p fam.bot) K) {φ : AdelicGroupPoints F G → ℂ}
+    (hφ : IsSquareIntegrableInducedForm K hK.isCompact rho hsmooth hcalc
+      (fam.p fam.top) (fam.iU fam.top) (fam.l fam.top) φ)
+    {m : ℕ} (e : (Fin m → ℝ) ≃ₗ[ℝ] RealCharacterParameter F G) {b : (Fin m → ℝ) → ℂ}
+    (hb : ContDiff ℝ (⊤ : ℕ∞) b) (hbc : HasCompactSupport b) :
+    IsWavePacket F G K rho hsmooth hcalc (fun g => ambientWavePacketProfile e b g * φ g) :=
+  (fam.isSingleFormWavePacket_top_ambientProfile_mul hK hφ e hb hbc).isWavePacket
 
 open RestrictionSplitCentre (canonicalSubgroup canonicalRationalSubgroup map_mem_canonicalSubgroup
   positiveCentreHaarMeasure)
@@ -194,7 +204,7 @@ private theorem normOnePairing_top_eq_zero
     (ν : RealCharacterParameter F G)
     (hν : ∀ x ∈ canonicalSubgroup F G, ∀ g,
       Φ (x * g) = parameterPower F G (imaginaryParameter F G ν) x * Φ g)
-    (horth : ∀ Θ, IsWavePacket F G K rho hsmooth hcalc Θ →
+    (horth : ∀ Θ, fam.IsSingleFormWavePacket K rho hsmooth hcalc Θ →
       ∫ q : RationalQuotient F G, Φ q.out * starRingEnd ℂ (Θ q.out)
         ∂(rationalQuotientHaarMeasure F G) = 0) :
     (∫ q : NormOneRationalQuotient F G,
@@ -222,8 +232,8 @@ private theorem normOnePairing_top_eq_zero
   have hφinv : IsLeftInvariantUnder F G (canonicalRationalSubgroup F G) φ :=
     LeftCosetSpace.invariant_sup _ φ hφcentre hφrat
   let Θ : AdelicGroupPoints F G → ℂ := fun g => ambientWavePacketProfile e b g * φ g
-  have hΘ : IsWavePacket F G K rho hsmooth hcalc Θ :=
-    fam.isWavePacket_top_ambientProfile_mul hK hφ e hb hbc
+  have hΘ : fam.IsSingleFormWavePacket K rho hsmooth hcalc Θ :=
+    fam.isSingleFormWavePacket_top_ambientProfile_mul hK hφ e hb hbc
   have hzero : (∫ q : RationalQuotient F G, Θ q.out * starRingEnd ℂ (Φ q.out)
       ∂(rationalQuotientHaarMeasure F G)) = 0 := by
     have hconj := congrArg (starRingEnd ℂ) (horth Θ hΘ)
@@ -335,8 +345,28 @@ def WavePacketWeakConstantTermTopOrthogonalityReductionStatement : Prop :=
     ∀ ψ, fam.IsWeakConstantTerm hsmooth (K.comap (ofInfinite F G).toMonoidHom) rho fam.top Φ ψ →
       fam.IsSquareIntegrableOrthogonal K hK.isCompact rho hsmooth hcalc fam.top ψ
 
-theorem wavePacketWeakConstantTermTopOrthogonalityReduction :
-    WavePacketWeakConstantTermTopOrthogonalityReductionStatement := by
+/-- For the full standard parabolic, it suffices to test the single-form packets
+of the given standard family. -/
+def WavePacketWeakConstantTermTopSingleFormOrthogonalityReductionStatement : Prop :=
+  WeakConstantTermComponentPairingIntegrableStatement →
+  ∀ (F : Type) [Field F] [NumberField F] (G : GroupScheme (Spec (CommRingCat.of F)))
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom],
+    IsConnectedReductive G →
+    ∀ (K : Subgroup (AdelicGroupPoints F G)) {N d : ℕ}
+      (rho : MatrixRepresentation G (Fin N)) (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+      (hcalc : AdelicDifferentialCommutator F G hsmooth),
+    IsMaximalCompactSubgroup F G K → IsClosedSubgroup rho →
+    ∀ (fam : StandardParabolicFamily F G) (hK : IsIwasawaCompact (fam.p fam.bot) K)
+      (Φ : AdelicGroupPoints F G → ℂ),
+    IsLogSquareIntegrableAutomorphicForm F G K rho hsmooth hcalc Φ →
+    (∀ Θ, fam.IsSingleFormWavePacket K rho hsmooth hcalc Θ →
+      ∫ q : RationalQuotient F G, Φ q.out * starRingEnd ℂ (Θ q.out)
+        ∂(rationalQuotientHaarMeasure F G) = 0) →
+    ∀ ψ, fam.IsWeakConstantTerm hsmooth (K.comap (ofInfinite F G).toMonoidHom) rho fam.top Φ ψ →
+      fam.IsSquareIntegrableOrthogonal K hK.isCompact rho hsmooth hcalc fam.top ψ
+
+theorem wavePacketWeakConstantTermTopSingleFormOrthogonalityReduction :
+    WavePacketWeakConstantTermTopSingleFormOrthogonalityReductionStatement := by
   classical
   intro hconv F _ _ G _ _ _ hG K N d rho hsmooth hcalc hKmax hrho fam hK Φ hΦ horth ψ hψ
     φ hφ x hx
@@ -358,5 +388,11 @@ theorem wavePacketWeakConstantTermTopOrthogonalityReduction :
   obtain ⟨ν, hν⟩ := hΦ.2.1
   have hzero := fam.normOnePairing_top_eq_zero hK hφ hΦ.1.1 ν hν horth
   exact fam.topPairingIntegral_eq_zero_of_normOne hK hφ hΦ.1.1 ν hν x hx hInt hzero
+
+theorem wavePacketWeakConstantTermTopOrthogonalityReduction :
+    WavePacketWeakConstantTermTopOrthogonalityReductionStatement := by
+  intro hconv F _ _ G _ _ _ hG K N d rho hsmooth hcalc hKmax hrho fam hK Φ hΦ horth
+  exact wavePacketWeakConstantTermTopSingleFormOrthogonalityReduction hconv F G hG K rho
+    hsmooth hcalc hKmax hrho fam hK Φ hΦ (fun Θ hΘ => horth Θ hΘ.isWavePacket)
 
 end Langlands.Global

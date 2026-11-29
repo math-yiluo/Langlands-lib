@@ -1,4 +1,5 @@
 import Langlands.Cohomology.AnalyticGaloisSiteCover
+import Langlands.Cohomology.GaloisCoveringTrace
 import Langlands.Geometry.Analytic.EtaleCoverGluing
 import Langlands.Sheaf.Equivariant.TwistedGlobalSections
 import Mathlib.RepresentationTheory.Invariants
@@ -29,7 +30,8 @@ abbrev coverTest : EtaleSite X := MorphismProperty.Over.mk ⊤ p c.etale_map
 def coverToSelf : c.coverTest ⟶ etaleSiteTop X :=
   MorphismProperty.Over.homMk p (Category.comp_id _)
 
-private def siteCover : GaloisCovering (etaleTopology X) G c.coverTest (etaleSiteTop X) :=
+/-- The given analytic cover as a Galois covering of the ordinary étale site. -/
+def siteCover : GaloisCovering (etaleTopology X) G c.coverTest (etaleSiteTop X) :=
   c.toEtaleSiteCover c.coverToSelf
 
 /-- A deck automorphism acts on the covering test over the base. -/
@@ -91,43 +93,26 @@ variable [Fintype G]
 deck norm along the original surjective étale cover. -/
 def traceSections :
     F.obj.obj (op c.coverTest) →ₗ[R] F.obj.obj (op (etaleSiteTop X)) :=
-  (c.deckInvariantSectionsEquiv F).symm.toLinearMap.comp <|
-    (c.deckSectionRepresentation F).norm.codRestrict _
-      (fun s g => (c.deckSectionRepresentation F).self_norm_apply g s)
+  c.siteCover.traceSections F
 
 /-- Restriction of a trace is the finite deck sum. -/
 theorem restrict_traceSections (s : F.obj.obj (op c.coverTest)) :
     F.obj.map c.coverToSelf.op (c.traceSections F s) =
-      ∑ g : G, F.obj.map (c.deckTest g).op s := by
-  have h : F.obj.map c.coverToSelf.op (c.traceSections F s) =
-      (c.deckSectionRepresentation F).norm s :=
-    congrArg Subtype.val ((c.deckInvariantSectionsEquiv F).apply_symm_apply
-      ⟨_, fun g => (c.deckSectionRepresentation F).self_norm_apply g s⟩)
-  rw [h, Representation.norm, LinearMap.sum_apply]
-  exact Equiv.sum_comp (Equiv.inv G) (fun g => F.obj.map (c.deckTest g).op s)
+      ∑ g : G, F.obj.map (c.deckTest g).op s :=
+  c.siteCover.restrict_traceSections F s
 
 /-- Trace of a restriction multiplies the original section by the order of the deck group. -/
 theorem traceSections_restrict (a : F.obj.obj (op (etaleSiteTop X))) :
-    c.traceSections F (F.obj.map c.coverToSelf.op a) = Fintype.card G • a := by
-  apply c.coverRestriction_injective F
-  rw [c.restrict_traceSections, map_nsmul]
-  have h (g : G) : F.obj.map (c.deckTest g).op (F.obj.map c.coverToSelf.op a) =
-      F.obj.map c.coverToSelf.op a :=
-    (invariant_iff c F _).mp ((c.deckInvariantSectionsEquiv F) a).property g
-  simp only [h, Finset.sum_const, Finset.card_univ]
+    c.traceSections F (F.obj.map c.coverToSelf.op a) = Fintype.card G • a :=
+  c.siteCover.traceSections_restrict F a
 
 /-- Trace on sections is natural in the sheaf on the base. -/
 theorem traceSections_naturality
     {F' : Sheaf (etaleTopology X) (ModuleCat.{max u (v + 1) w} R)} (f : F ⟶ F')
     (s : F.obj.obj (op c.coverTest)) :
     f.hom.app (op (etaleSiteTop X)) (c.traceSections F s) =
-      c.traceSections F' (f.hom.app (op c.coverTest) s) := by
-  apply c.coverRestriction_injective F'
-  rw [← ModuleCat.comp_apply, ← f.hom.naturality, ModuleCat.comp_apply,
-    c.restrict_traceSections, c.restrict_traceSections, map_sum]
-  apply Finset.sum_congr rfl
-  intro g _
-  exact ConcreteCategory.congr_hom (f.hom.naturality (c.deckTest g).op) s
+      c.traceSections F' (f.hom.app (op c.coverTest) s) :=
+  c.siteCover.traceSections_naturality F f s
 
 /-- The trace as a natural transformation of evaluation functors on the base site. -/
 def traceSectionsNatTrans :

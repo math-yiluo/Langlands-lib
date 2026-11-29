@@ -1,10 +1,11 @@
-# Actual equivariant line bundles on étale equivalence relations
+# Actual equivariant line bundles on scheme equivalence relations
 
 This internal interface records the actual sheaf data needed for polarized
 scheme descent, independently of any presheaf of families. It builds only on
-`EtaleEquivalenceRelation` and `LineBundle`.
+`SchemeEquivalenceRelation` and `LineBundle`. An étale relation supplies
+its underlying scheme equivalence relation.
 
-`EtaleEquivalenceRelation.Related a b` means that the two morphisms from the
+`SchemeEquivalenceRelation.Related a b` means that the two morphisms from the
 same scheme to the chart are the projections of a morphism to the relation
 scheme. This is a proposition about all scheme-valued points, using the
 actual relation scheme.

@@ -1,0 +1,5 @@
+# Characteristic Howe data for the local semisimple algebras
+
+`localAlgebraCharacteristicHoweData` proves `LocalAlgebraCharacteristicHoweDataStatement` over a nonarchimedean local field of characteristic zero for a finite-dimensional semisimple algebra with an ultrametric norm. If the characteristic size of an element is at most one, the monic characteristic polynomial of its left multiplication operator has integral coefficients. Cayley–Hamilton makes the element a root in the algebra. `ConjugationDomain.exists_isCompact_conj_of_integral` then gives a compact set whose unit-conjugation saturation contains the full unit characteristic sublevel.
+
+For conic finiteness, `semisimpleIdempotentOrder` supplies a compact open order that contains idempotent generators of all left ideals. Applying `characteristicConicFinitenessFromOrder` gives a positive cone parameter and finite-dimensional restriction spaces on sufficiently large frequency lattices. Both arguments use the finite-dimensional semisimple algebra itself, including products and nonsplit simple factors.

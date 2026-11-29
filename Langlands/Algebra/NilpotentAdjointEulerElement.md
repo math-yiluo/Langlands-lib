@@ -1,4 +1,4 @@
-# Eigenvalue one for an adjoint-nilpotent element
+# A bracket equation for an adjoint-nilpotent element
 
 In a finite-dimensional Lie algebra with nondegenerate Killing form, let \(e\) have nilpotent adjoint operator. `exists_lie_eq_of_isNilpotent_ad` gives an element \(h\) with \([h,e]=e\).
 

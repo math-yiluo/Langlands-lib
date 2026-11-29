@@ -1,7 +1,7 @@
-# Mackey vanishing along a lower corner
+# Harish–Chandra intertwining for separated cuspidal factors
 
 Module `Langlands.BushnellKutzko.SplitTypeJacquet.FiniteMackey`. Finite-group input for the
-Jacquet nonvanishing of inhomogeneous level-zero types.
+Jacquet nonvanishing of split types.
 
 ## Coarse blocks and lower corners
 
@@ -19,22 +19,33 @@ to zero (`cornerMatrix_mul`). `lowerUnip X = 1 + cornerMatrix X` is invertible w
 `eq_zero_of_blockTriangular_lowerUnip`: a lower corner unipotent that is coarse upper triangular
 is the identity.
 
-## Mackey vanishing
+## Finite intertwining bound
 
 For a finite field `k` and a Harish–Chandra datum `E` (a block shape with an irreducible
 cuspidal class in each block), `parabolicRep E` is the Levi tensor `E.leviRep` inflated to the
 standard parabolic `P`.
 
-`mackey_lowerCorner_eq_zero`: suppose no block among the first `j` carries the label of a block
-after them. If `X ≠ 0` and `T : E.leviRep → E.leviRep` satisfies
-`T ∘ λ(q) = λ(x q x⁻¹) ∘ T` for every `q ∈ P` with `x q x⁻¹ ∈ P`, where `x = lowerUnip X`, then
-`T = 0`. Proof: write `x⁻¹ = p₁ w' p₂` with `w'` the inverse permutation matrix of the minimal
-representative `w` of the double coset `P x⁻¹ P` (`parabolicDoubleCoset_bijective`). The map
-`T' = λ(p₂) ∘ T ∘ λ(p₁)` is a nonzero element of the Mackey intertwining space at `w'`, so the
+Suppose no block among the first `j` carries the label of a block after them.
+`blockTriangular_inv_of_intertwines` takes an element `x ∈ GL_n(k)` and a nonzero linear map
+`T : E.leviRep → E.leviRep` with `T ∘ λ(q) = λ(x q x⁻¹) ∘ T` for every `q ∈ P` with
+`x q x⁻¹ ∈ P`. It proves that the matrix of `x⁻¹` is block upper triangular for
+`coarseBlock E.shape j`.
+
+Write `x⁻¹ = p₁ w' p₂` with `w'` the inverse permutation matrix of the minimal
+representative `w` of `P x⁻¹ P` (`parabolicDoubleCoset_bijective`). The map
+`T' = λ(p₂) ∘ T ∘ λ(p₁)` is a nonzero Mackey intertwiner at `w'`, so the
 Harish–Chandra Mackey term at `w` is nonzero. By `conjugatesLevi_of_mackeyTerm_ne_zero` and
-`harishChandraMackeyTerm_eq_ite`, `w` conjugates the Levi onto itself matching every block label;
-by the label hypothesis it preserves the first `j` blocks. Then `x⁻¹ = p₁ w' p₂` is coarse upper
-triangular, which forces `X = 0`.
+`harishChandraMackeyTerm_eq_ite`, `w` matches the blocks and their labels. The separation
+hypothesis forces it to preserve the first `j` blocks. The matrices of `p₁`, `w'` and `p₂`
+are each block upper triangular for the cut, hence so is their product.
+
+`mackey_lowerCorner_eq_zero` applies this bound to `x = lowerUnip X`. With the same
+label hypothesis and `X ≠ 0`, every linear map satisfying the displayed intertwining
+condition is zero. A nonzero map would make `lowerUnip (-X)` block upper triangular
+for the cut, forcing `X = 0` by the lower-corner calculation.
+
+The bound gives the finite part of the intertwining restriction used in the proof
+of Bushnell and Kutzko (1993), (8.3.10), printed pp. 294–295 (PDF pp. 306–307).
 
 ## Retractions
 

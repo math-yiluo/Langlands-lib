@@ -1,0 +1,9 @@
+# Archimedean tangent flows in the actual norm-one subgroup
+
+`Langlands.Global.AdelicGroupPoints.normOneTangentFlow` gives a smooth one-parameter subgroup of the actual archimedean points with a prescribed initial tangent. If that tangent lies in the common kernel of the rational character logarithm differentials, every point of the flow lies in the infinite norm-one subgroup.
+
+A closed matrix realization identifies the archimedean group with a closed subgroup of the units of a finite-dimensional real normed algebra. In the exponential chart on that subgroup, the curve is \(t\mapsto\exp(tY)\), where \(Y\) is the image of the given tangent under the differential of the realization. The differential of the inverse identity chart is the identity. The chain rule for the realization and its inverse therefore gives the prescribed initial tangent in the original archimedean atlas.
+
+The logarithm of each rational character is smooth because its regular-function values in the completions are nonzero. Along the curve the logarithm is continuous and additive, so it is real-linear in \(t\). The derivative at zero is the character logarithm differential on the given tangent. When it vanishes, that logarithm is identically zero along the curve. The kernel characterization of the norm-one subgroup finishes the proof.
+
+`infiniteCharacterLogDifferential_lie` shows that every such differential kills Lie brackets. The invariant derivative of the complex-valued version of a logarithmic character is constant, by additivity under multiplication. The commutator of two invariant derivatives therefore vanishes on it. This supplies norm-one directions for the quotient integration by parts in the orthogonality argument. [Delorme, *On the spectral theorem of Langlands*, §4, (4.6)](https://doi.org/10.1016/j.aim.2023.109107).

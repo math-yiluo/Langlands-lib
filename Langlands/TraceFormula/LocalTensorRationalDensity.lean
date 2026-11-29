@@ -39,7 +39,7 @@ private theorem aboveCompletion_isModuleTopology (q : Places) :
     continuousSMul_of_algebraMap _ _ (FiniteExtension.continuous_completionMap v q.1)
   exact isModuleTopologyOfFiniteDimensional (𝕜 := Kᵥ) (E := q.1.adicCompletion L)
 
-private def finiteTensorGLCoordinates (n : ℕ) :
+def finiteTensorGLCoordinates (n : ℕ) :
     GeneralLinear n Eᵥ ≃ₜ* (∀ q : Places, GeneralLinear n (q.1.adicCompletion L)) :=
   let e : Eᵥ ≃ₐ[Kᵥ] (∀ q : Places, q.1.adicCompletion L) :=
     AlgEquiv.ofBijective (finiteTensorMap (L := L) v) ((completedTensorComparison K L).1 v)

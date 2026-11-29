@@ -4,20 +4,29 @@ import Mathlib.GroupTheory.Index
 
 noncomputable section
 
-universe u
+universe u v w
 
 open CategoryTheory
 
 namespace Langlands.Tate
 
+section Pairing
+
 variable {R G : Type u} [CommRing R] [Group G]
-variable (H : Subgroup G) (A : Rep R G)
+variable (H : Subgroup G)
 
 /-- Restrict the actual coefficient pairing to a subgroup. -/
 def Pairing.restrict {A B C : Rep R G} (φ : Pairing A B C) :
     Pairing (Rep.res H.subtype A) (Rep.res H.subtype B) (Rep.res H.subtype C) where
   bilinear := φ.bilinear
   equivariant h a b := φ.equivariant h a b
+
+end Pairing
+
+section CosetNorm
+
+variable {R : Type u} {G : Type v} [CommRing R] [Group G]
+variable (H : Subgroup G) (A : Rep.{w} R G)
 
 /-- The value of an invariant vector acted on by a left coset. -/
 def cosetAction (a : (Rep.res H.subtype A).ρ.invariants) : G ⧸ H → A :=
@@ -101,6 +110,12 @@ lemma sum_right_cosets {M : Type*} [AddCommMonoid M] (f : G → M) :
       apply Finset.sum_congr rfl
       intro q _
       simpa using Equiv.sum_comp (Equiv.inv H) (fun h : H => f (h * q.out⁻¹))
+
+end CosetNorm
+
+variable {R G : Type u} [CommRing R] [Group G]
+variable (H : Subgroup G) (A : Rep R G)
+variable [Fintype G] [Fintype H] [Fintype (G ⧸ H)]
 
 /-- The inclusion of group invariants into subgroup invariants. -/
 def invariantRestriction : A.ρ.invariants →ₗ[R] (Rep.res H.subtype A).ρ.invariants :=

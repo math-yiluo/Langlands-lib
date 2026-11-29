@@ -27,19 +27,29 @@ local notation "π" =>
 local notation "iI" =>
   (@localInertiaInclusion K _ _ _ _ Ω _ _ _ (IsSepClosure.sep_closed K))
 
+/-- The nonnegative upper indices at which the Galois ramification group
+acts trivially, for a finite-dimensional algebraic ℓ-adic action. -/
+def ladicGaloisTrivialityThresholds (A : FiniteRepresentation.{0, uΩ, uW} E Γ) : Set ℝ :=
+  {r | 0 ≤ r ∧ localAbsoluteUpperRamificationGroup K Ω r ≤ A.representation.ker}
+
 /-- The real `sInf` of the nonnegative upper indices at which the Galois
 ramification subgroup acts trivially on this finite-dimensional algebraic
 action. It is the usual last upper break for a nonempty threshold set and
 is zero for an empty threshold set by `Real.sInf_empty`. -/
 def ladicGaloisLastBreak (A : FiniteRepresentation.{0, uΩ, uW} E Γ) : ℝ :=
-  sInf {r : ℝ | 0 ≤ r ∧
-    ∀ g ∈ localAbsoluteUpperRamificationGroup K Ω r, A.representation g = 1}
+  sInf (ladicGaloisTrivialityThresholds K Ω ℓ A)
 
-private theorem scalarExtension_restrict_isTrivialAt_iff
+theorem ladicGaloisLastBreak_nonneg (A : FiniteRepresentation.{0, uΩ, uW} E Γ) :
+    0 ≤ ladicGaloisLastBreak K Ω ℓ A :=
+  Real.sInf_nonneg (fun _ hr => hr.1)
+
+/-- The Galois upper group and its Weil pullback act trivially at the same
+nonnegative indices under restriction and extension of coefficients. -/
+theorem isTrivialAt_ladicScalarExtension_restrict_iff
     (A : FiniteRepresentation.{0, uΩ, uW} E Γ) (ι : E →+* ℂ)
     {r : ℝ} (hr : 0 ≤ r) :
     IsTrivialAt K Ω (ladicScalarExtension ℓ ι (restrict (π).toMonoidHom A)) r ↔
-      ∀ g ∈ localAbsoluteUpperRamificationGroup K Ω r, A.representation g = 1 := by
+      localAbsoluteUpperRamificationGroup K Ω r ≤ A.representation.ker := by
   let : IsSepClosed Ω := IsSepClosure.sep_closed K
   let : Algebra E ℂ := ι.toAlgebra
   have hI : localAbsoluteUpperRamificationGroup K Ω r ≤
@@ -57,18 +67,27 @@ private theorem scalarExtension_restrict_isTrivialAt_iff
     exact h w hw
   · intro h w hw
     change Module.End.baseChangeHom E ℂ A (A.representation (π w)) = 1
-    rw [h (π w) ((mem_upperGroup K Ω r w).mp hw), map_one]
+    have hπ : A.representation (π w) = 1 :=
+      h ((mem_upperGroup K Ω r w).mp hw)
+    rw [hπ, map_one]
+
+/-- Restriction to Weil followed by scalar extension preserves the set of
+nonnegative triviality thresholds. -/
+theorem trivialityThresholds_ladicScalarExtension_restrict
+    (A : FiniteRepresentation.{0, uΩ, uW} E Γ) (ι : E →+* ℂ) :
+    trivialityThresholds K Ω (ladicScalarExtension ℓ ι (restrict (π).toMonoidHom A)) =
+      ladicGaloisTrivialityThresholds K Ω ℓ A := by
+  ext r
+  exact and_congr_right fun hr =>
+    isTrivialAt_ladicScalarExtension_restrict_iff K Ω ℓ A ι hr
 
 /-- Restriction to the local Weil group and extension of coefficients preserve
 the threshold set and hence its `sInf`, including the empty-set value. -/
 theorem lastBreak_ladicScalarExtension_restrict
     (A : FiniteRepresentation.{0, uΩ, uW} E Γ) (ι : E →+* ℂ) :
     lastBreak K Ω (ladicScalarExtension ℓ ι (restrict (π).toMonoidHom A)) =
-      ladicGaloisLastBreak K Ω ℓ A := by
-  apply congrArg sInf
-  ext r
-  exact and_congr_right fun hr =>
-    scalarExtension_restrict_isTrivialAt_iff K Ω ℓ A ι hr
+      ladicGaloisLastBreak K Ω ℓ A :=
+  congrArg sInf (trivialityThresholds_ladicScalarExtension_restrict K Ω ℓ A ι)
 
 /-- For a continuous irreducible Weil class identified with the transported
 action, the natural Swan predicate is equality in `ℝ` with the rank times

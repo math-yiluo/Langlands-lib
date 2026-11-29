@@ -45,6 +45,22 @@ def StandardParabolicFamily.IsSingleFormWavePacket (fam : StandardParabolicFamil
     (∃ R : ℝ, ∀ lam, r.IsRegularParameter hA hT R lam → E lam = hKJ.eisensteinSeries φ lam) ∧
     Θ = fun g => ∫ z, c z * E (imaginaryParameter F (fam.P J) (e z)) g ∂(spectralMeasure n)
 
+/-- A single-form standard packet is a wave packet with a one-element family of
+inducing vectors and coefficients. -/
+theorem StandardParabolicFamily.IsSingleFormWavePacket.isWavePacket
+    {fam : StandardParabolicFamily F G} {K : Subgroup (AdelicGroupPoints F G)} {N d : ℕ}
+    {rho : MatrixRepresentation G (Fin N)} {hsmooth : SmoothOfRelativeDimension d G.X.hom}
+    {hcalc : AdelicDifferentialCommutator F G hsmooth} {Θ : AdelicGroupPoints F G → ℂ}
+    (hΘ : fam.IsSingleFormWavePacket K rho hsmooth hcalc Θ) :
+    IsWavePacket F G K rho hsmooth hcalc Θ := by
+  obtain ⟨J, hp, hKJ, r, hi, hw, hf, hA, hT, φ, n, e, c, E, D,
+    hφ, hc, hcpt, hD, hE, hreg, hΘ⟩ := hΘ
+  refine isWavePacket_of_isParabolicWavePacket (l := fam.l J) (r := r)
+    (hA := hA) (hT := hT) (fam.isUnipotentRadical J) hKJ ?_
+  refine ⟨n, e, 1, fun _ => φ, fun _ => c, fun _ => E, D, fun _ => hφ,
+    fun _ => ⟨hc, hcpt⟩, hD, fun _ => hE, fun _ => hreg, ?_⟩
+  simpa only [Fin.sum_univ_one] using hΘ
+
 end SingleForm
 
 /-- For one inducing form, orthogonality to the one-form full packets of the standard family
@@ -125,11 +141,6 @@ theorem relativeWavePacketSingleFormTest : RelativeWavePacketSingleFormTestState
       (fun g => ambientWavePacketProfile eG b g * Θ g) :=
     ⟨J, hp, hKJ, r, hi, hw, hf, hA, hT, φ, n + m, e', c', E, D,
       hφ, hc', hcpt', hD, hE, hreg, heq'⟩
-  refine ⟨?_, horth _ hsingle⟩
-  refine isWavePacket_of_isParabolicWavePacket (l := fam.l J) (r := r)
-    (hA := hA) (hT := hT) hU hKJ ?_
-  refine ⟨n + m, e', 1, fun _ => φ, fun _ => c', fun _ => E, D, fun _ => hφ,
-    fun _ => ⟨hc', hcpt'⟩, hD, fun _ => hE, fun _ => hreg, ?_⟩
-  simpa only [Fin.sum_univ_one] using heq'
+  exact ⟨hsingle.isWavePacket, horth _ hsingle⟩
 
 end Langlands.Global

@@ -11,29 +11,11 @@ points, with poles exactly for an equal-rank contragredient pair.
 
 ## Proof
 
-At a totally complex field the type of real places is empty. The unequal-rank
-argument uses `infiniteWhittakerSliceModelAt_of_isTotallyComplex` for the two
-cuspidal presentations, with the adelic character and its inverse.
-`complexUnequalPlaceTests_of_ordinary` combines the complex ordinary tests with
-the complex local functional equation to obtain ordinary and dual integrals
-that are holomorphic and not identically zero on a right half-plane.
-`unequalInfiniteWhittakerTest_of_placeData` assembles these
-complex-place tests into a product test for the two slices. The finite
-separation step `unequalPointwiseOfInfiniteTestsAt` then gives the pointwise
-factorization at the same field.
-
-`unequalArchimedeanFactorizationAtReduction` integrates the pointwise
-factorization. `UnequalSemilocalArchimedeanReduction.factorization_of_at`
-combines it with the local functional equations and the central sign to supply
-the factorization premise of `unequalSemilocalEquationTC_of_factorizationTC`.
-For equal ranks, `equalSemilocalEquationTC_of_ordinaryGeneration` supplies the
-semi-local equation from `complexOrdinaryNormalizedGeneration`.
-
-The two semi-local equations and the global analytic, unfolding, and ordinary
-and dual Euler factorization theorems give the partial functional equation by
-`cuspidalPairPartialGammaGlobalTCReduction`. The reduction
-`cuspidalPairPartialGammaTCReduction` restores the missing finite factors and
-gives the completed equation.
+`cuspidalPairPartialGammaEquationTC` gives the partial equation from the two
+complex-place semilocal comparisons and the global analytic, unfolding and Euler
+factorization results. `cuspidalPairPartialGammaTCReduction` then restores the
+omitted finite factors and gives the completed equation.
+[Partial functional equation](CuspidalPairPartialGammaEquationTCProof.md)
 
 `cuspidalPairPoleTCRemainingInputs` uses this equation, complex ordinary
 generation, the slice model at each totally complex field, and complex

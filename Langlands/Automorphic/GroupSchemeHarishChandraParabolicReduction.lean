@@ -27,7 +27,8 @@ section Pullback
 variable {F : Type u} [Field F] [NumberField F]
   {G M : GroupScheme (Spec (CommRingCat.of F))} [IsAffine G.X.left] [IsAffine M.X.left]
 
-private theorem map_pair (j : M ⟶ G) (a : InfiniteAdelicGroupPoints F M)
+/-- The adelic point map acts separately on the infinite and finite factors. -/
+theorem map_pair (j : M ⟶ G) (a : InfiniteAdelicGroupPoints F M)
     (b : FiniteAdelicGroupPoints F M) :
     map F M G j (pair F M a b) =
       pair F G (M.affinePointsTarget j (CommAlgCat.of F (InfiniteAdeleRing F)) a)
@@ -39,7 +40,8 @@ private theorem map_pair (j : M ⟶ G) (a : InfiniteAdelicGroupPoints F M)
   apply (split F G).injective
   simp only [split_apply, hi, finite_map, infinite_pair, finite_pair]
 
-private theorem map_finite_inclusion (j : M ⟶ G) (b : FiniteAdelicGroupPoints F M) :
+/-- The adelic point map sends a finite inclusion to the induced finite inclusion. -/
+theorem map_finite_inclusion (j : M ⟶ G) (b : FiniteAdelicGroupPoints F M) :
     map F M G j (ofFinite F M b) = ofFinite F G
       (M.affinePointsTarget j (CommAlgCat.of F (FiniteAdeleRing (𝓞 F) F)) b) := by
   simp only [ofFinite_eq_pair, map_pair, map_one]
@@ -51,7 +53,9 @@ section ModerateGrowth
 variable {F : Type u} [Field F] [NumberField F]
   {G M : GroupScheme (Spec (CommRingCat.of F))}
 
-private theorem moderateGrowth_leviPullback (j : M ⟶ G) {N : ℕ}
+/-- A fixed right translate pulled back along a group-scheme homomorphism has moderate
+growth for the restricted representation. -/
+theorem moderateGrowth_leviPullback (j : M ⟶ G) {N : ℕ}
     {ρ : MatrixRepresentation G (Fin N)} {f : AdelicGroupPoints F G → ℂ}
     (hf : HasModerateGrowthFunction F G ρ f) (a : AdelicGroupPoints F G) :
     HasModerateGrowthFunction F M (ρ.restrict j) (fun m => f (map F M G j m * a)) := by

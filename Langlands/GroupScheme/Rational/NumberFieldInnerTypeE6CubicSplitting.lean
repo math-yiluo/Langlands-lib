@@ -1,4 +1,5 @@
 import Langlands.GroupScheme.Rational.CentralCubicSplittingLift
+import Langlands.GroupScheme.Rational.NumberFieldQuasiSplitTypeE6OuterReduction
 import Langlands.GroupScheme.Rational.NumberFieldTotallyComplexQuasiSplitTypeE6
 import Langlands.GroupScheme.Rational.NumberFieldTypeE7QuadraticSplittingReduction
 import Langlands.GroupScheme.Reductive.InnerFormStarForward
@@ -31,14 +32,16 @@ def NumberFieldInnerTypeE6CubicSplittingStatement : Prop :=
         IsGalois F E ∧ Module.finrank F E = 3 ∧
           HasSplitMaximalTorus ((GroupScheme.baseChange (algebraBaseMap F E)).obj G)
 
-/-- The cyclic cubic splitting assertion follows from vanishing of first
-cohomology of the quasi-split simply connected forms over totally complex
-number fields. -/
-theorem numberFieldInnerTypeE6CubicSplitting_of_quasiSplitVanishing
-    (hvan : NumberFieldTotallyComplexQuasiSplitTypeE6VanishingStatement.{u}) :
-    NumberFieldInnerTypeE6CubicSplittingStatement.{u} := by
+/-- Vanishing of first cohomology for inner quasi-split forms suffices for cyclic cubic
+splitting of inner E6 over totally complex number fields. -/
+def NumberFieldInnerTypeE6CubicSplittingReductionStatement : Prop :=
+  NumberFieldTotallyComplexQuasiSplitInnerTypeE6VanishingStatement.{u} →
+    NumberFieldInnerTypeE6CubicSplittingStatement.{u}
+
+theorem numberFieldInnerTypeE6CubicSplitting_of_innerQuasiSplitVanishing :
+    NumberFieldInnerTypeE6CubicSplittingReductionStatement.{u} := by
   classical
-  intro F _ _ hF G _ _ d e hsc habs hcart hinner
+  intro hvan F _ _ hF G _ _ d e hsc habs hcart hinner
   let : IsTotallyComplex F := hF
   obtain ⟨qf⟩ := quasiSplitInnerFormExistence F G hsc.isSemisimple.isConnectedReductive
   let hred := qf.isQuasiSplit.isConnectedReductive
@@ -114,7 +117,11 @@ theorem numberFieldInnerTypeE6CubicSplitting_of_quasiSplitVanishing
     have h := X.cartan_eq (X.vertices.symm a) (X.vertices.symm b)
     simp only [Equiv.apply_symm_apply] at h
     exact h.trans (hcartH (X.vertices.symm a) (X.vertices.symm b))
-  have hζtriv := hvan E inferInstance HE X.index eE hscHE habsHE hcartE hqsHE N ζ
+  have hinnerE (τ : SeparableClosure E ≃ₐ[E] SeparableClosure E) (a : X.index.Vertex) :
+      X.index.star τ a = a := by
+    obtain ⟨a, rfl⟩ := X.vertices.surjective a
+    simpa only [hinnerH] using (X.star_eq τ a).symm
+  have hζtriv := hvan E inferInstance HE X.index eE hscHE habsHE hcartE hqsHE hinnerE N ζ
   have hξtriv : (GaloisCocycle.scalarExtension (K := E) (M := N) qf'.cocycle).IsTrivial :=
     hζ ▸ (hζtriv.map _)
   have hbc := GaloisCocycle.isTrivial_baseChange_of_scalarExtension qf'.cocycle hξtriv
@@ -124,5 +131,14 @@ theorem numberFieldInnerTypeE6CubicSplitting_of_quasiSplitVanishing
   let tE : TE.toGrp ⟶ HE := (GroupScheme.baseChange (algebraBaseMap F E)).map t
   have hm : IsMaximalTorus tE := (maximalTorusBaseChange F E qf.model T t hmax.1 hmax.2.1).mp hmax
   exact ⟨E, hE, hGalE, hdeg, _, tE ≫ ε.hom, ht.baseChange _, hm.comp_iso ε⟩
+
+/-- Vanishing on all quasi-split forms supplies the inner case used for cyclic cubic
+splitting. -/
+theorem numberFieldInnerTypeE6CubicSplitting_of_quasiSplitVanishing
+    (hvan : NumberFieldTotallyComplexQuasiSplitTypeE6VanishingStatement.{u}) :
+    NumberFieldInnerTypeE6CubicSplittingStatement.{u} := by
+  apply numberFieldInnerTypeE6CubicSplitting_of_innerQuasiSplitVanishing
+  intro F _ _ hF G _ _ d e hsc habs hcart hqs _ L _ _ _ _ ζ
+  exact hvan F hF G d e hsc habs hcart hqs L ζ
 
 end Langlands.GroupScheme

@@ -1,0 +1,5 @@
+# Compact polynomial reproduction at the archimedean identity
+
+The restrictions of polynomials of total degree at most `m` form a finite-dimensional subspace. They are a linear image of the corresponding polynomial submodule, whose dimension is bounded by the number of monomials with each exponent at most `m`. Such a monomial records a choice from `0` through `m` at each coordinate. The bound is therefore `(m + 1)` to the power of the real dimension of the mixed matrix space.
+
+Left and right multiplication act linearly on the mixed matrix coordinates. Inversion on the standard compact group is the real-linear matrix adjoint. Substituting any of these coordinate linear forms preserves the total degree bound. Complex conjugation of the restriction acts only on the coefficients because the coordinate values are real. Left translation and complex conjugation give the two invariances of the finite-dimensional reproducing-weight lemma. Applying that lemma with Haar probability measure gives a polynomial of degree at most `m` whose integral reproduces identity evaluation on the polynomial space and whose `L¹` norm has a common polynomial bound.

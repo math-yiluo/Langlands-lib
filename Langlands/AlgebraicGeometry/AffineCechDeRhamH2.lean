@@ -1,3 +1,4 @@
+import Langlands.Algebra.SemilinearRestrictScalars
 import Langlands.AlgebraicGeometry.AffineCechDeRham
 import Mathlib.LinearAlgebra.Alternating.Curry
 
@@ -412,7 +413,8 @@ variable (R : Type u) [CommRing R]
 
 private def threeFormModules : CommAlgCat.{u} R ⥤ ModuleCat.{u} R where
   obj A := ModuleCat.of R (RelativeForms.Three R A)
-  map g := ModuleCat.ofHom (restrictBase R g.hom (RelativeForms.mapThree g.hom))
+  map g := ModuleCat.ofHom
+    (Langlands.Algebra.restrictScalarsAlongAlgHom g.hom (RelativeForms.mapThree g.hom))
   map_id _ := ModuleCat.hom_ext (LinearMap.ext fun ω => RelativeForms.mapThree_id ω)
   map_comp g h :=
     ModuleCat.hom_ext (LinearMap.ext fun ω => RelativeForms.mapThree_comp g.hom h.hom ω)

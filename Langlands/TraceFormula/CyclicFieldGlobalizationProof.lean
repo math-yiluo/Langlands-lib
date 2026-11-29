@@ -96,12 +96,14 @@ section NumberFields
 
 variable {K L : Type} [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
 
-private theorem cyclicShiftSplit_infinite [IsTotallyReal L]
+/-- If every upper infinite place is unramified, evaluation at any upper
+completion gives cyclic shift coordinates at the lower infinite place. -/
+theorem cyclicShiftSplit_infinite (hunramified : ∀ z : InfinitePlace L, z.IsUnramified K)
     (w : InfinitePlace K) (σ : L ≃ₐ[K] L) (l : ℕ) (hcyc : IsCyclicAlgebra σ l) :
     IsCyclicShiftSplit K L w.Completion σ l := by
   obtain ⟨z, hz⟩ := InfinitePlace.comap_surjective (K := L) w
   have : z.LiesOver w := ⟨congrArg Subtype.val hz⟩
-  have hone := ((IsTotallyReal.isReal z).isUnramified (k := K)).finrank_eq_one w
+  have hone := (hunramified z).finrank_eq_one w
   let e : w.Completion ≃ₐ[w.Completion] z.Completion :=
     AlgEquiv.ofBijective (Algebra.ofId _ _)
       (Algebra.finrank_eq_one_iff_bijective_algebraMap.mp hone)
@@ -160,6 +162,17 @@ private theorem cyclicShiftSplit_finite (p : HeightOneSpectrum (𝓞 K))
   exact cyclicShiftSplit_of_embedding
     ((f.restrictScalars K).comp Algebra.TensorProduct.includeRight) σ l hcyc
 
+/-- There is a finite place with cyclic shift coordinates outside any finite
+set and above any prescribed lower bound on the residue cardinality. -/
+theorem exists_cyclicShiftSplit_finite [IsGalois K L]
+    (σ : L ≃ₐ[K] L) (l : ℕ) (hcyc : IsCyclicAlgebra σ l)
+    (S : Finset (HeightOneSpectrum (𝓞 K))) (N : ℕ) :
+    ∃ p : HeightOneSpectrum (𝓞 K), p ∉ S ∧ N ≤ p.asIdeal.absNorm ∧
+      IsCyclicShiftSplit K L (p.adicCompletion K) σ l := by
+  obtain ⟨p, hp, hnorm, q, hqo, hqu, hf⟩ :=
+    exists_bounded_away_frobenius (1 : L ≃ₐ[K] L) S N
+  exact ⟨p, hp, hnorm, cyclicShiftSplit_finite p q hf σ l hcyc⟩
+
 open UniqueFactorizationMonoid in
 private theorem prime_map_of_generator_frobenius [IsGalois K L]
     (p : HeightOneSpectrum (𝓞 K)) (q : HeightOneSpectrum (𝓞 L))
@@ -204,7 +217,9 @@ variable {F : Type u} [Field F] [TopologicalSpace F] [IsTopologicalRing F]
 variable {E : Type v} [Field E] [Algebra F E] [TopologicalSpace E] [IsTopologicalRing E]
   [IsModuleTopology F E]
 
-private theorem equivariant_tensor_comparison
+/-- At a unique upper place, compatible completion isomorphisms induce an
+equivariant bicontinuous identification of the lower completion tensor product. -/
+theorem equivariant_tensor_comparison
     (p : HeightOneSpectrum (𝓞 K)) (q : HeightOneSpectrum (𝓞 L)) [hq : q.asIdeal.LiesOver p.asIdeal]
     (hunique : ∀ r : HeightOneSpectrum (𝓞 L), r.asIdeal.LiesOver p.asIdeal → r = q)
     (φ : p.adicCompletion K ≃+* F) (η : q.adicCompletion L ≃+* E)
@@ -342,14 +357,12 @@ theorem cyclicFieldGlobalization : CyclicFieldGlobalizationStatement.{u, v} := b
   obtain ⟨ψ, hψbase, hψaction, hψcont⟩ :=
     equivariant_tensor_comparison p₀ q₀ hunique φ η hφ' hη' hηinv' hbase σK σ hσ
   refine ⟨K, L, instK, instL, nfK, nfL, algKL, σK, hcycK,
-    fun w => cyclicShiftSplit_infinite w σK l hcycK,
-    ⟨p₀, φ, ψ, hφ', hφinv', hψbase, hψaction, hψcont⟩, ?_, ?_⟩
-  · intro S N
-    obtain ⟨w, hw, hnorm, z, hzo, hzu, hf⟩ :=
-      exists_bounded_away_frobenius (1 : L ≃ₐ[K] L) S N
-    exact ⟨w, hw, hnorm, cyclicShiftSplit_finite w z hf σK l hcycK⟩
-  · intro S N
-    obtain ⟨w, hw, hnorm, z, hzo, hzu, hf⟩ := exists_bounded_away_frobenius σK S N
-    exact ⟨w, hw, hnorm, prime_map_of_generator_frobenius w z σK hgen hf⟩
+    fun w => cyclicShiftSplit_infinite
+      (fun z => (IsTotallyReal.isReal z).isUnramified (k := K)) w σK l hcycK,
+    ⟨p₀, φ, ψ, hφ', hφinv', hψbase, hψaction, hψcont⟩,
+    exists_cyclicShiftSplit_finite σK l hcycK, ?_⟩
+  intro S N
+  obtain ⟨w, hw, hnorm, z, hzo, hzu, hf⟩ := exists_bounded_away_frobenius σK S N
+  exact ⟨w, hw, hnorm, prime_map_of_generator_frobenius w z σK hgen hf⟩
 
 end Langlands.TraceFormula

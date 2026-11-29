@@ -145,7 +145,7 @@ namespace Langlands.AlgebraicGeometry.Picard
 
 open Langlands.Scheme.Modules
 
-variable {E : EtaleEquivalenceRelation.{u}}
+variable {E : SchemeEquivalenceRelation.{u}}
 
 namespace EquivariantLineBundle
 

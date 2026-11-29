@@ -1,0 +1,7 @@
+# The unramified coefficient action in the varying-field analytic category
+
+At a finite place of a number field, use the norm on its completion from the unramified completion construction. The completion of the maximal unramified extension is a complete ultrametric field with an isometric embedding of the base. `unramifiedAnalyticFieldInclusion` is that actual embedding in the category of analytic fields. Its induced normed algebra is equal to the original one, by equality of the structural ring maps.
+
+`unramifiedIsometricGaloisAction` sends an element of the Krull Galois group of the maximal unramified extension to the isometric algebra automorphism obtained by extending it to the completed field. It has continuous coefficient orbits. `unramifiedAnalyticScalarAction` applies the semilinear scalar extension lift to any localized compatible analytic space over the base field, in the small universes of the number-field construction. On the field factor of the homomorphism the chosen left-action convention gives the inverse field map.
+
+The unramified extension is the one on the Shimura side of Harris, *Galois properties of cohomological automorphic forms on GL(n)* (1999), §4, (4.3), with completion for the analytic ground field. The varying-field convention and Galois scalar action follow Berkovich, *Étale equivariant sheaves on p-adic analytic spaces* (1996), §1.1, pp. 1–2 and Example 1.1.1(i), p. 2.

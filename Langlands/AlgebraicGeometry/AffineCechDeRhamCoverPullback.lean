@@ -1,3 +1,4 @@
+import Langlands.Algebra.SemilinearRestrictScalars
 import Langlands.AlgebraicGeometry.AffineCechDeRham
 import Langlands.AlgebraicGeometry.CechPullback
 
@@ -76,7 +77,7 @@ def pullOneForms (p : ℕ) : Cochains V (oneForms g) p →ₗ[R] Cochains U (one
     change Ω[((sectionAlgebras g).obj (op (inter (coverOpens V) (α ∘ σ))))⁄R] →ₗ[R]
       Ω[((sectionAlgebras f).obj (op (inter (coverOpens U) σ)))⁄R]
     let r := tupleAlgHomOver a ha α hα σ
-    exact restrictBase R r (RelativeForms.mapOne r)
+    exact Langlands.Algebra.restrictScalarsAlongAlgHom r (RelativeForms.mapOne r)
 
 /-- Pullback of Čech two-form cochains. -/
 def pullTwoForms (p : ℕ) : Cochains V (twoForms g) p →ₗ[R] Cochains U (twoForms f) p :=
@@ -84,7 +85,7 @@ def pullTwoForms (p : ℕ) : Cochains V (twoForms g) p →ₗ[R] Cochains U (two
     change RelativeForms.Two R ((sectionAlgebras g).obj (op (inter (coverOpens V) (α ∘ σ)))) →ₗ[R]
       RelativeForms.Two R ((sectionAlgebras f).obj (op (inter (coverOpens U) σ)))
     let r := tupleAlgHomOver a ha α hα σ
-    exact restrictBase R r (RelativeForms.mapTwo r)
+    exact Langlands.Algebra.restrictScalarsAlongAlgHom r (RelativeForms.mapTwo r)
 
 lemma pullFunctions_apply (p : ℕ) (c : Cochains V (functions g) p) (σ) :
     pullFunctions a ha α hα p c σ = tupleAlgHomOver a ha α hα σ (c (α ∘ σ)) := rfl

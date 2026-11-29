@@ -1,0 +1,5 @@
+# Scalar coefficient points of division units
+
+The scalar inclusion into the actual coefficient points is natural under extension of coefficients. Its image commutes with every coefficient point. Conversely, commutation with the images of the original division units forces a scalar point in a central division algebra. The proof extends a linear projection onto the span of one using two-sided multiplication. On an element commuting with the original units, each such operator acts by multiplication by its value at one.
+
+Evaluating each regular function at the universal Laurent scalar unit gives a Laurent polynomial. Evaluating those polynomials in the coefficient ring proves continuity of the scalar map. A linear coordinate taking the value one on the algebra unit recovers both a scalar and its inverse from the coordinates of a point and its inverse. This gives the induced units topology. The centre is closed in the Hausdorff point group by the closed equalizer conditions for commutation.

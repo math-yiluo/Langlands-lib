@@ -6,4 +6,6 @@ Steinberg torus reduction gives a torus cocycle after a finite Galois refinement
 
 Finite field extension preserves total complexity, quasi-splitness, simple connectedness and absolute almost-simplicity. A common separable closure compares the two actual Cartan numberings. Local vanishing then holds for every group in this class. `numberFieldAbelianCoverVanishing` applies to the cyclotomic extension using the prime-degree input. Inflation and restriction descend triviality of the refined original cocycle, which implies triviality on the starting cover.
 
+`numberFieldQuasiSplitTypeE6CyclotomicReduction_of_baseChange` also applies with a predicate on the ground field and the group that is preserved under finite field extension. The prime-degree input then needs to hold for groups satisfying that predicate. The unrestricted theorem uses the everywhere-true predicate.
+
 This is the finite-cover form of the quasi-split E₆ argument in Platonov and Rapinchuk, *Algebraic Groups and Number Theory* (1994), §6.8, printed pp. 375–382, especially the abelian extension and prime tower on printed pp. 377–378.

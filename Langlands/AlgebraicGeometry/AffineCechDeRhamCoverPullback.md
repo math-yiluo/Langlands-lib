@@ -3,8 +3,9 @@
 A morphism over the affine base and a compatible index map give an algebra
 homomorphism on each tuple intersection. Pullback of functions is the
 actual map on sections. For one-forms and two-forms it is the induced map
-of Kähler differentials or of their second exterior powers. Each map is
-linear over the base.
+of Kähler differentials or of their second exterior powers.
+`Langlands.Algebra.restrictScalarsAlongAlgHom` views these semilinear
+maps as linear over the base.
 
 The two ways around a coface restriction square are the same algebra
 homomorphism by functoriality of section restriction. Their maps on

@@ -14,8 +14,10 @@ the actual norm images. Their quotient maps are then transported along
 `zeroEquiv` to actual Tate cohomology. No norm-factorization identity is
 supplied as an assumption.
 
-The subgroup need not be normal. The ring, group, and coefficient module
-have arbitrary carrier universe `u`. The chosen finite enumerations of the
+The subgroup can be arbitrary. The coset action, coset norm, and group-sum
+decompositions allow independent universes for the group, ring, and coefficient
+module. The maps on Tate cohomology share a universe `u` for these carriers.
+The chosen finite enumerations of the
 group, subgroup, and coset space make the finite sums available; finiteness
 of the latter two follows from finiteness of the group. The quotient formula
 for corestriction does not depend on a choice of coset representatives.

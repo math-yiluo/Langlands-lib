@@ -1,0 +1,5 @@
+# Scalar extension of the Weil tensor-unit defect
+
+This module restricts the Galois automorphisms of a central defect to an enlarged base and transports the tensor-unit coefficients to the compositum. The transport is equivariant and preserves multiplication, so the transported cochain satisfies the degree-two cocycle identity.
+
+`shapiro_transferNormOneDefectCocycle` computes its Shapiro image. The Shapiro isomorphism restricts the cochain to the automorphisms over the compositum and evaluates at the inclusion embedding. Evaluating after transfer agrees with evaluation at the original inclusion followed by extending coefficients. The tensor calculation uses compatibility of the field model of the scalar-extended algebra with the original cubic field. Thus the resulting ordinary relative class is inflation followed by restriction of the original Brauer obstruction. This is the compatibility used to kill the obstruction by the quadratic extension in Platonov and Rapinchuk, *Algebraic Groups and Number Theory* (1994), Proposition 6.14, printed pp. 332–333.

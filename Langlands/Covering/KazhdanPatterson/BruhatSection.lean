@@ -70,6 +70,10 @@ private theorem exists_bruhatFactors (g : SpecialLinearGroup (Fin n) F) :
   apply toGL_injective
   simpa only [map_mul, ha', hb', hm'] using hg
 
+/-- A choice of Bruhat factors of a special linear matrix. -/
+def bruhatFactors (g : SpecialLinearGroup (Fin n) F) : BruhatFactors g :=
+  Classical.choice (exists_bruhatFactors g)
+
 private theorem monomial_eq_of_mul_unipotent {m m' : SpecialLinearGroup (Fin n) F}
     (hm : IsSpecialLinearMonomial m) (hm' : IsSpecialLinearMonomial m')
     (x y : GeneralLinear.upperUnipotent n F)
@@ -163,6 +167,26 @@ def sectionMap : GroupExtensionPushout.Section q where
 theorem sectionMap_eq {g : SpecialLinearGroup (Fin n) F} (a : BruhatFactors g) :
     L.sectionMap g = L.unipotent a.left * L.monomial a.middle * L.unipotent a.right :=
   L.lift_eq _ a
+
+theorem sectionMap_mul_unipotent_left (a : slUpperUnipotent n F)
+    (g : SpecialLinearGroup (Fin n) F) :
+    L.sectionMap (a.val * g) = L.unipotent a * L.sectionMap g := by
+  let b := bruhatFactors g
+  let d : BruhatFactors (a.val * g) :=
+    ⟨a * b.left, b.middle, b.right,
+      (congrArg (a.val * ·) b.factorization).trans (by simp only [Subgroup.coe_mul, mul_assoc])⟩
+  rw [L.sectionMap_eq d, L.sectionMap_eq b]
+  simp only [d, map_mul, mul_assoc]
+
+theorem sectionMap_mul_unipotent_right (g : SpecialLinearGroup (Fin n) F)
+    (a : slUpperUnipotent n F) :
+    L.sectionMap (g * a.val) = L.sectionMap g * L.unipotent a := by
+  let b := bruhatFactors g
+  let d : BruhatFactors (g * a.val) :=
+    ⟨b.left, b.middle, b.right * a,
+      (congrArg (· * a.val) b.factorization).trans (by simp only [Subgroup.coe_mul, mul_assoc])⟩
+  rw [L.sectionMap_eq d, L.sectionMap_eq b]
+  simp only [d, map_mul, mul_assoc]
 
 end BruhatLiftData
 end

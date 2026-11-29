@@ -38,6 +38,11 @@ coinvariant quotient equivalence to transport supercuspidality to the universe
 lift of \(\pi\) and `inertiaRelated_iff_twistIntertwiner` to express membership
 in the Levi block of VII.1.3.
 
+The common-Levi maximality argument is `maximal_of_commonLevi`. The
+equivalence `inertiaRelated_iff_twistIntertwiner` identifies an inertia
+relation with a complex linear equivalence that intertwines an unramified
+twist.
+
 ## Comparison by first adjointness
 
 For an irreducible subquotient \(\tau\) of \(i_P A\), VII.1.3 gives a twist

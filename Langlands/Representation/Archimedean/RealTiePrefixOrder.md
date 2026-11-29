@@ -1,0 +1,5 @@
+# Testing prefix dominance by increasing Levi gap weights
+
+For two real vectors of equal total, `RealTiePrefixOrder.prefix_le_of_gaps` proves the prefix inequality at a chosen cut from the weighted inequalities that add an arbitrary nonnegative integer to the weights on its suffix. The weighted sum is affine in that integer. An incorrect prefix inequality would give a strictly positive suffix difference and hence make the weighted sum positive for a sufficiently large integer gap.
+
+`RealTiePrefixOrder.realTiePrefixOrder` extends inequalities at Levi class starts to every prefix when the vector on the left is constant within each class and the vector on the right is decreasing. Within a class, compare the two entries at the tested position. If the left entry is at most the right entry, all earlier differences in the class are nonpositive and the left endpoint controls the prefix difference. If the left entry is larger, all later differences in the class are nonnegative and the right endpoint controls it. The last endpoint is covered by equality of the totals. Equal successive prefixes recover the original entries by `prefixSum_succ`.

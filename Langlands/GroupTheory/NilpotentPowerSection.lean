@@ -13,7 +13,8 @@ universe u v
 
 variable {G : Type u} {E : Type v} [Group G] [Group E]
 
-private theorem same_power_of_same_image (e : ℕ) (q : E →* G)
+/-- Equal-projection lifts have equal powers at an exponent killing the central kernel. -/
+theorem pow_eq_of_map_eq_of_central_kernel (e : ℕ) (q : E →* G)
     (hc : q.ker ≤ center E) (hk : ∀ z ∈ q.ker, z ^ e = 1)
     {x y : E} (h : q x = q y) : x ^ e = y ^ e := by
   have hker : x / y ∈ q.ker := by simp [h]
@@ -71,7 +72,7 @@ private theorem powerLift_eq_pow (e : ℕ) (q : E →* G) (hq : Function.Surject
     (hp : Function.Bijective (fun a : G => a ^ e)) (hc : q.ker ≤ center E)
     (hk : ∀ z ∈ q.ker, z ^ e = 1) {a : G} (x : E) (hx : q x ^ e = a) :
     powerLift e q hq hp a = x ^ e := by
-  apply same_power_of_same_image e q hc hk
+  apply pow_eq_of_map_eq_of_central_kernel e q hc hk
   rw [(hq (hp.2 a).choose).choose_spec]
   exact hp.1 ((hp.2 a).choose_spec.trans hx.symm)
 
@@ -92,7 +93,7 @@ private theorem comap_center_le_center (e : ℕ) (q : E →* G) (hq : Function.S
     have h : q (g * y * g⁻¹) = q y := by
       rw [map_mul, map_mul, map_inv, mem_center_iff.mp hya (q g), mul_assoc,
         mul_inv_cancel, mul_one]
-    have hconj := same_power_of_same_image e q hc hk h
+    have hconj := pow_eq_of_map_eq_of_central_kernel e q hc hk h
     rw [conj_pow] at hconj
     calc
       g * y ^ e = (g * y ^ e * g⁻¹) * g := by group
@@ -171,7 +172,7 @@ private theorem powerLift_mul [Group.IsNilpotent G] (e : ℕ)
       obtain ⟨x, rfl⟩ := QuotientGroup.mk'_surjective Z x
       let c : center G := ⟨q x, hkernel hx⟩
       have hqz : q x = q (z c) := (hzq c).symm
-      have hpow := same_power_of_same_image e q hc hk hqz
+      have hpow := pow_eq_of_map_eq_of_central_kernel e q hc hk hqz
       rw [← map_pow, hpow]
       exact (QuotientGroup.eq_one_iff _).mpr (Z.pow_mem ⟨c, rfl⟩ e)
     have hJoint {x y : E} (heq : q x = q y) (hquot : mk' Z x = mk' Z y) : x = y := by

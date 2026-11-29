@@ -1,0 +1,3 @@
+# Real Harish-Chandra submodules
+
+`RealGKSubmoduleStatement` gives the Harish-Chandra module axioms and compact admissibility for an invariant complex subspace with its restricted actions. The compact inclusion preserves and reflects finite orbit spans. Algebraic functionals on the smaller space extend through a linear left inverse, which transfers the scalar continuity and derivative equations to it. Injectivity transfers compatibility between compact conjugation and differentiation. Compact intertwiners into the subspace inject into the corresponding finite-dimensional intertwiner spaces of the ambient module, giving admissibility.

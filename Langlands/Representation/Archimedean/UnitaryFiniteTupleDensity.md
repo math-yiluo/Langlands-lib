@@ -1,0 +1,5 @@
+# Finite-tuple approximation for irreducible unitary actions
+
+Equip the finite tuple space with its Hilbert product structure and let the original group act diagonally. The closed orbit span of a tuple is invariant. Since the action is unitary, its orthogonal projection commutes with the diagonal action. Each block of the projection is therefore a bounded operator commuting with the original irreducible action. The unitary commutant theorem makes every block scalar.
+
+The projection commutes with the diagonal action of any bounded operator. Applying that operator to the original tuple stays in the same closed orbit span. The algebraic orbit span is the image of the complex span of the group operators evaluated on the tuple. Approximation in Hilbert product norm gives approximation on each coordinate. This is the finite-tuple form of strong density used in Knapp, *Representation Theory of Semisimple Groups*, Chapter VIII §2, Lemma 8.3, printed p. 206 (PDF p. 220), literature ID `knapp-1986-representation-theory-semisimple-groups`, SHA-256 `a8ae5776789005035f477f7ea79ee4a268ad43b2d84a607d55b4bedf763dbe75`.

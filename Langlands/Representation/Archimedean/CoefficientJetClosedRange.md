@@ -1,0 +1,7 @@
+# Closed coefficient-jet images from a finite inverse pole
+
+`CoefficientJetClosedRangeStatement` concerns complex vector spaces \(E\) and \(F\) with continuous addition, with \(E\) Hausdorff. The sequences \(T_d:E\to F\) and \(U_d:F\to E\) consist of continuous complex-linear maps whose coefficient convolutions in both orders are multiplication by the parameter to the power \(k\). On the corresponding coefficient jet spaces of length \(m\) with the product topologies, the forward jet map has closed range whenever \(m\geq k\).
+
+The composition theorem for coefficient jets gives both scaled inverse identities at length \(m+k\). Since \(m+k\geq 2k\), `higherJetClosedRange` proves closedness at that length. The longer image contains the entire range of the order-\(k\) shift. The kernel of truncation to length \(m\) is contained in this shift range. Consequently adding the truncation kernel to the longer image leaves it equal to the same closed subspace. Truncation has a continuous zero-padding section and commutes with the coefficient maps. The split projection criterion therefore gives the closed range at length \(m\).
+
+Under the same topological hypotheses, when \(k\leq 1\) the case \(m=1\) is the constant coefficient map \(T_0\), so `isClosed_range_constant_of_simplePole` gives closed range there. The proof uses the higher-jet argument of Casselman, *Canonical extensions of Harish-Chandra modules to representations of G*, Proposition 9.3. The shorter length here follows by the explicit coefficient truncation and containment of its kernel.

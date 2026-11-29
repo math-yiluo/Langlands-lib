@@ -6,6 +6,7 @@ import Langlands.GroupScheme.Rational.QuadraticSplitMaximalTorus
 import Langlands.GroupScheme.Rational.TypeE6ParabolicDimensions
 import Langlands.GroupScheme.Reductive.GeometricSimplyConnected
 import Langlands.GroupScheme.Reductive.SemisimpleFieldReflectionProof
+import Langlands.GroupScheme.Reductive.SplitBorelCell
 import Langlands.GroupScheme.Reductive.StandardLeviDerivedPinning
 import Langlands.GroupScheme.Reductive.TitsIndexFieldExtensionCartan
 
@@ -39,15 +40,15 @@ private theorem typeA2Face_cartan (a b : Fin 2) :
       CartanMatrix.A 2 a b := by
   fin_cases a <;> fin_cases b <;> decide
 
-/-- An anisotropic simply connected E6 form split by a quadratic Galois
-extension has a simply connected closed subgroup whose base change to
-that extension is split of type A2. -/
-theorem IsAnisotropic.exists_quadraticSplit_typeA2_subgroup
+/-- For an anisotropic simply connected group split by a quadratic Galois
+extension, a pair of simple roots with Cartan matrix A2 gives a simply
+connected closed subgroup split as type A2 over the same extension. -/
+theorem IsAnisotropic.exists_quadraticSplit_typeA2_subgroup_of_cartanFace
     {k K : Type u} [Field k] [Infinite k] [Field K] [Algebra k K] [FiniteDimensional k K]
     [IsGalois k K] {G : GroupScheme (Spec (CommRingCat.of k))} [IsAffineHom G.X.hom]
     [LocallyOfFiniteType G.X.hom] (hG : IsAnisotropic G)
-    (d : TitsIndexData G) (e : d.Vertex ≃ Fin 6) (hsc : IsSimplyConnected G)
-    (hcart : ∀ a b, d.cartan a b = CartanMatrix.E 6 (e a) (e b))
+    (d : TitsIndexData G) (a : Fin 2 ↪ d.Vertex) (hsc : IsSimplyConnected G)
+    (hcart : ∀ i j, d.cartan (a i) (a j) = CartanMatrix.A 2 i j)
     (hK : Module.finrank k K = 2)
     (hsplit : HasSplitMaximalTorus ((GroupScheme.baseChange (algebraBaseMap k K)).obj G)) :
     ∃ (D : GroupScheme (Spec (CommRingCat.of k))) (u : D ⟶ G) (hu : IsClosedSubgroup u),
@@ -56,6 +57,7 @@ theorem IsAnisotropic.exists_quadraticSplit_typeA2_subgroup
         ∃ (q : SplitPinning ((GroupScheme.baseChange (algebraBaseMap k K)).obj D))
           (f : q.base.support ≃ Fin 2),
           ∀ a b, q.rootDatum.pairing a.val b.val = CartanMatrix.A 2 (f a) (f b) := by
+  classical
   let b := algebraBaseMap k K
   let BC := GroupScheme.baseChange b
   let GK := BC.obj G
@@ -88,21 +90,20 @@ theorem IsAnisotropic.exists_quadraticSplit_typeA2_subgroup
       base := base
       pinning := RootPinning.ofSplitMaximalTorus hGK hT tK htK P hP base }
   let η := d.splitMaximalTorusBaseEquiv hT htK hP
-  let eK : p.base.support ≃ Fin 6 := η.symm.trans e
-  have hcartK (x y : p.base.support) :
-      p.rootDatum.pairing x.val y.val = CartanMatrix.E 6 (eK x) (eK y) := by
-    obtain ⟨x, rfl⟩ := η.surjective x
-    obtain ⟨y, rfl⟩ := η.surjective y
-    have h := d.cartanMatrix_splitMaximalTorusBaseEquiv hT htK hP x y
-    change base.cartanMatrix (η x) (η y) = d.cartan x y at h
-    have h' : P.pairing (η x).val (η y).val = d.cartan x y :=
-      (P.algebraMap_pairingIn ℤ (η x).val (η y).val).symm.trans h
-    change P.pairing (η x).val (η y).val =
-      CartanMatrix.E 6 (e (η.symm (η x))) (e (η.symm (η y)))
-    rw [η.symm_apply_apply, η.symm_apply_apply]
-    exact h'.trans (hcart x y)
-  obtain ⟨_, hparabolic⟩ := typeE6ParabolicDimensions K GK p hscK eK hcartK
-  obtain ⟨ν, hν, _⟩ := hparabolic omittedVertices
+  let r : Fin 2 ↪ p.base.support := a.trans η.toEmbedding
+  have hcartK (x y : Fin 2) :
+      p.rootDatum.pairing (r x).val (r y).val = CartanMatrix.A 2 x y := by
+    have h := d.cartanMatrix_splitMaximalTorusBaseEquiv hT htK hP (a x) (a y)
+    change base.cartanMatrix (η (a x)) (η (a y)) = d.cartan (a x) (a y) at h
+    exact (P.algebraMap_pairingIn ℤ (r x).val (r y).val).symm.trans (h.trans (hcart x y))
+  let J₀ := Set.range r
+  let w : p.base.support → ℤ := fun v => if v ∈ J₀ then 0 else 1
+  obtain ⟨n, hn, ν, hν⟩ := p.isSplitTorus.exists_scaled_pairings
+    (fun v : p.base.support => p.rootDatum.root v.val) p.linearIndependent_toRat_simpleRoot w
+  have hν' (v : p.base.support) : p.rootDatum.root' v.val ν = if v ∈ J₀ then 0 else n := by
+    change p.rootDatum.toLinearMap (p.rootDatum.root v.val) ν = _
+    rw [p.isRootDatum.1, hν]
+    by_cases hv : v ∈ J₀ <;> simp [w, hv]
   let χ := CommGroupScheme.groupHom ν ≫ tK
   let M := Dynamic.Affine.centralizerScheme χ
   let m := Dynamic.Affine.centralizerHom χ
@@ -123,21 +124,50 @@ theorem IsAnisotropic.exists_quadraticSplit_typeA2_subgroup
     rw [SubgroupFunctor.range_comp_iso, hjK.2]
     exact derivedSubgroup_comap_iso z.symm
   have hνnonneg (a : p.base.support) : 0 ≤ p.rootDatum.root' a.val ν := by
-    rw [hν]
-    split <;> decide
+    rw [hν']
+    split
+    · exact le_rfl
+    · exact hn.le
   let : LocallyOfFiniteType (BC.obj D).X.hom :=
     inferInstanceAs (LocallyOfFiniteType (CategoryTheory.Limits.pullback.snd D.X.hom b))
   obtain ⟨⟨Q⟩, hscD_K⟩ := p.standardLeviDerivedPinning ν hνnonneg m hm jK hD_K
   have hscD := (isSimplyConnected_fieldExtension_iff (K := K) D).mp (hscD_K hscK)
-  let E : Q.pinning.base.support ≃ {a : Fin 6 // a ∉ omittedVertices} :=
-    Q.vertices.trans (eK.subtypeEquiv (fun a => by
-      rw [hν]
-      by_cases ha : eK a ∈ omittedVertices <;> simp [ha]))
-  let f : Q.pinning.base.support ≃ Fin 2 := E.trans typeA2FaceEquiv.symm
-  refine ⟨D, j ≫ h, hj.1.comp hh, hscD, Q.pinning, f, fun a c => ?_⟩
-  have hf (a : Q.pinning.base.support) : (typeA2FaceEquiv (f a)).val = eK (Q.vertices a).val :=
-    congrArg Subtype.val (typeA2FaceEquiv.apply_symm_apply (E a))
-  rw [Q.cartan_eq, hcartK, ← hf a, ← hf c, typeA2Face_cartan]
+  let E₀ : {v : p.base.support // p.rootDatum.root' v.val ν = 0} ≃ J₀ :=
+    Equiv.subtypeEquivRight (fun v => by
+      rw [hν']
+      by_cases hv : v ∈ J₀ <;> simp [hv, hn.ne'])
+  let E := Equiv.ofInjective r r.injective
+  let f := Q.vertices.trans (E₀.trans E.symm)
+  have hf (v : Q.pinning.base.support) : r (f v) = (Q.vertices v).val :=
+    congrArg Subtype.val (E.apply_symm_apply (E₀ (Q.vertices v)))
+  refine ⟨D, j ≫ h, hj.1.comp hh, hscD, Q.pinning, f, fun x y => ?_⟩
+  rw [Q.cartan_eq, ← hf x, ← hf y, hcartK]
+
+/-- An anisotropic simply connected E6 form split by a quadratic Galois
+extension has a simply connected closed subgroup whose base change to
+that extension is split of type A2. -/
+theorem IsAnisotropic.exists_quadraticSplit_typeA2_subgroup
+    {k K : Type u} [Field k] [Infinite k] [Field K] [Algebra k K] [FiniteDimensional k K]
+    [IsGalois k K] {G : GroupScheme (Spec (CommRingCat.of k))} [IsAffineHom G.X.hom]
+    [LocallyOfFiniteType G.X.hom] (hG : IsAnisotropic G)
+    (d : TitsIndexData G) (e : d.Vertex ≃ Fin 6) (hsc : IsSimplyConnected G)
+    (hcart : ∀ a b, d.cartan a b = CartanMatrix.E 6 (e a) (e b))
+    (hK : Module.finrank k K = 2)
+    (hsplit : HasSplitMaximalTorus ((GroupScheme.baseChange (algebraBaseMap k K)).obj G)) :
+    ∃ (D : GroupScheme (Spec (CommRingCat.of k))) (u : D ⟶ G) (hu : IsClosedSubgroup u),
+      haveI := hu.isAffineHom
+      IsSimplyConnected D ∧
+        ∃ (q : SplitPinning ((GroupScheme.baseChange (algebraBaseMap k K)).obj D))
+          (f : q.base.support ≃ Fin 2),
+          ∀ a b, q.rootDatum.pairing a.val b.val = CartanMatrix.A 2 (f a) (f b) := by
+  let a : Fin 2 ↪ d.Vertex :=
+    (typeA2FaceEquiv.toEmbedding.trans (Function.Embedding.subtype _)).trans e.symm.toEmbedding
+  refine hG.exists_quadraticSplit_typeA2_subgroup_of_cartanFace d a hsc ?_ hK hsplit
+  intro x y
+  rw [hcart]
+  change CartanMatrix.E 6 (e (e.symm (typeA2FaceEquiv x).val))
+    (e (e.symm (typeA2FaceEquiv y).val)) = _
+  rw [e.apply_symm_apply, e.apply_symm_apply, typeA2Face_cartan]
 
 /-- An actual type A2 subgroup split over the same quadratic extension. -/
 def TypeE6QuadraticSplitTypeA2Statement : Prop :=

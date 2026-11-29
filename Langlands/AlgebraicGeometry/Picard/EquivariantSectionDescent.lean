@@ -10,7 +10,7 @@ import Langlands.AlgebraicGeometry.Picard.AmpleIsoProof
 import Langlands.AlgebraicGeometry.Picard.FiniteSectionAvoidanceProof
 import Langlands.AlgebraicGeometry.Picard.LineBundleSectionVanishingProof
 
-/-! # Invariant sections of equivariant line bundles on cartesian étale relations -/
+/-! # Invariant sections of equivariant line bundles on cartesian scheme relations -/
 
 universe u
 
@@ -98,9 +98,9 @@ namespace Langlands.AlgebraicGeometry.Picard
 
 open Langlands.Scheme.Modules
 
-/-- A module sheaf on the chart of an étale equivalence relation, with coherent identifications
+/-- A module sheaf on the chart of a scheme equivalence relation, with coherent identifications
 of its pullbacks along all related pairs of scheme-valued points. -/
-structure EquivariantModule (E : EtaleEquivalenceRelation.{u}) (F : E.U.Modules) where
+structure EquivariantModule (E : SchemeEquivalenceRelation.{u}) (F : E.U.Modules) where
   transport {T : Scheme.{u}} (a b : T ⟶ E.U) (h : E.Related a b) :
     (Scheme.Modules.pullback a).obj F ≅ (Scheme.Modules.pullback b).obj F
   transport_self {T : Scheme.{u}} (a : T ⟶ E.U) (h : E.Related a a) :
@@ -115,7 +115,7 @@ structure EquivariantModule (E : EtaleEquivalenceRelation.{u}) (F : E.U.Modules)
         (Scheme.Modules.pullback k).mapIso (transport a b h) ≪≫
           (Scheme.Modules.pullbackComp k b).app F
 
-variable {E : EtaleEquivalenceRelation.{u}}
+variable {E : SchemeEquivalenceRelation.{u}}
 
 /-- The tensor powers of an actual equivariant line bundle, as equivariant modules. -/
 def EquivariantLineBundle.tensorPowModule (B : EquivariantLineBundle E) (n : ℕ) :
@@ -248,17 +248,17 @@ lemma baseChange_one_tmul (hcart : IsPullback E.t (E.s ≫ f) (f ≫ p) p) (F : 
 
 
 /-- A diagonal point of the relation. -/
-def diag (E : EtaleEquivalenceRelation.{u}) : E.U ⟶ E.R := (E.refl E.U (𝟙 _)).choose
+def diag (E : SchemeEquivalenceRelation.{u}) : E.U ⟶ E.R := (E.refl E.U (𝟙 _)).choose
 
 @[reassoc (attr := simp)]
-lemma diag_t (E : EtaleEquivalenceRelation.{u}) : diag E ≫ E.t = 𝟙 _ :=
+lemma diag_t (E : SchemeEquivalenceRelation.{u}) : diag E ≫ E.t = 𝟙 _ :=
   (E.refl E.U (𝟙 _)).choose_spec.1
 
 @[reassoc (attr := simp)]
-lemma diag_s (E : EtaleEquivalenceRelation.{u}) : diag E ≫ E.s = 𝟙 _ :=
+lemma diag_s (E : SchemeEquivalenceRelation.{u}) : diag E ≫ E.s = 𝟙 _ :=
   (E.refl E.U (𝟙 _)).choose_spec.2
 
-lemma related_t_s (E : EtaleEquivalenceRelation.{u}) : E.Related E.t E.s :=
+lemma related_t_s (E : SchemeEquivalenceRelation.{u}) : E.Related E.t E.s :=
   ⟨𝟙 _, Category.id_comp _, Category.id_comp _⟩
 
 /-- Transported pullback of sections from the chart to the relation. -/

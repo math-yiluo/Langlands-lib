@@ -11,11 +11,10 @@ root maps to the prescribed field element.
 
 The embedding lemma passes to fraction fields. Formal unramifiedness and
 essential finite type persist under localization and enlargement of the base
-to its fraction field. The resulting extension of fields is finite by
-Mathlib's unramified free-algebra theorem. An algebraic extension of a field
-embeds in any algebraically closed overfield; restricting this embedding gives
-an injective algebra map from the original domain extension.
+to its fraction field. Mathlib gives separability of the resulting field
+extension. It embeds in a separably closed overfield, and restriction of the
+embedding gives an injective algebra map from the original domain extension.
 
 These are internal constructions from Mathlib's standard etale, localization,
-and algebraically closed field APIs and the companion local DVR lemmas.
+and separable field extension APIs and the companion local DVR lemmas.
 They do not assert the strict Henselization universal property.

@@ -27,11 +27,12 @@ def coordinates (x : E) (i : ι) : ℂ := (⟪x, u i⟫_ℝ : ℂ)
 /-- The Gaussian of scale `b` on a real inner product space, viewed as a complex function. -/
 def gaussian (b : ℝ) (x : E) : ℂ := (Real.exp (-(b * ‖x‖ ^ 2)) : ℂ)
 
-private def gaussianSchwartz (b : ℝ) (hb : 0 < b) : 𝓢(E, ℂ) :=
+/-- The positive-scale radial Gaussian as a complex Schwartz function. -/
+def gaussianSchwartz (b : ℝ) (hb : 0 < b) : 𝓢(E, ℂ) :=
   let e := (LinearEquiv.smulOfNeZero ℝ E (Real.sqrt b) (Real.sqrt_pos.2 hb).ne').toContinuousLinearEquiv
   SchwartzMap.compCLMOfContinuousLinearEquiv ℂ e (radialGaussian.postcompCLM Complex.ofRealCLM)
 
-private theorem gaussianSchwartz_apply (b : ℝ) (hb : 0 < b) (x : E) :
+theorem gaussianSchwartz_apply (b : ℝ) (hb : 0 < b) (x : E) :
     gaussianSchwartz b hb x = gaussian b x := by
   change (Real.exp (-‖Real.sqrt b • x‖ ^ 2) : ℂ) = _
   rw [gaussian, norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _), mul_pow, Real.sq_sqrt hb.le]

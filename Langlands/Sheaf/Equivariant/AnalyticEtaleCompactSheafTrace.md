@@ -1,0 +1,9 @@
+# Direct image and trace of compactly supported analytic étale sections
+
+For a map of analytic spaces over a complete ultrametric field, `etaleDirectImageSections` sends a global section on the source to a global section of its ordinary étale direct image. The identity test on the target pulls back to a test canonically mapping to the identity on the source.
+
+Suppose the source and target are Hausdorff and their field-valued point families have the étale point axioms and surject onto the underlying spaces. If an open domain on the source avoids the support of a section, the section vanishes on that domain. This follows by comparing the ordinary-open and analytic étale supports and applying sheaf separation on the ordinary-open site. If a closed subset of the target contains the image of the section's support, the inverse image of its open complement avoids the support. Restriction of the direct-image section to that complement therefore vanishes. In particular, the image of a compact support bound is a compact support bound for the new section.
+
+The resulting map `etaleDirectImageCompactSections` is natural in the source sheaf. For an étale map, `etaleCompactSectionsSheafTrace` applies it to the restriction and then applies the given sheaf trace to compactly supported sections. For a proper étale map, a degree identity for the sheaf trace gives the corresponding identity after compact pullback. The composite on underlying sections is evaluation at the identity test of the sheaf adjunction unit followed by the sheaf trace.
+
+The support and trace conventions follow Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), §4.1, p. 82, §5.1, pp. 96–98, and §5.4, Theorem 5.4.1(d), p. 107 and its application to cohomological trace on p. 109. The construction uses direct image of global sections with compact support bounds.

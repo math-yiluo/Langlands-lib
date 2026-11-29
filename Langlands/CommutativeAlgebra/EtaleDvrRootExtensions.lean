@@ -1,7 +1,7 @@
 import Langlands.CommutativeAlgebra.EtaleDvrExtensions
 import Mathlib.RingTheory.Etale.StandardEtale
 import Mathlib.RingTheory.Unramified.Field
-import Mathlib.FieldTheory.IsAlgClosed.Basic
+import Mathlib.FieldTheory.IsSepClosed
 
 /-! # Local etale DVR extensions with a prescribed residue root -/
 
@@ -66,10 +66,11 @@ section Embedding
 variable {R}
 variable (T : Type*) [CommRing T] [IsDomain T] [Algebra R T]
   [Algebra.EssFiniteType R T] [Algebra.FormallyUnramified R T] [Module.Flat R T]
-  (Ω : Type*) [Field Ω] [IsAlgClosed Ω] [Algebra R Ω] [IsTorsionFree R Ω]
+  (Ω : Type*) [Field Ω] [IsSepClosed Ω] [Algebra R Ω] [IsTorsionFree R Ω]
 
-/-- An essentially finite type unramified domain extension embeds in an algebraically
-closed overfield of its DVR base. -/
+omit [IsDiscreteValuationRing R] in
+/-- An essentially finite type unramified domain extension embeds in a separably
+closed overfield of its domain base. -/
 theorem exists_injective_algHom :
     ∃ e : T →ₐ[R] Ω, Function.Injective e := by
   let K := FractionRing R
@@ -84,8 +85,8 @@ theorem exists_injective_algHom :
     Algebra.FormallyUnramified.of_restrictScalars R K L
   have : Algebra.EssFiniteType R L := Algebra.EssFiniteType.comp R T L
   have : Algebra.EssFiniteType K L := Algebra.EssFiniteType.of_comp R K L
-  have : Module.Finite K L := Algebra.FormallyUnramified.finite_of_free K L
-  let e : L →ₐ[K] Ω := IsAlgClosed.lift
+  have : Algebra.IsSeparable K L := Algebra.FormallyUnramified.isSeparable K L
+  let e : L →ₐ[K] Ω := IsSepClosed.lift
   let j : T →ₐ[R] Ω :=
     (e.restrictScalars R).comp ((Algebra.ofId T L).restrictScalars R)
   exact ⟨j, e.injective.comp (IsFractionRing.injective T L)⟩

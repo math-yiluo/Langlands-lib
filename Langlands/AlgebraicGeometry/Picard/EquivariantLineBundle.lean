@@ -1,7 +1,7 @@
-import Langlands.AlgebraicGeometry.EtaleEquivalenceRelation
+import Langlands.AlgebraicGeometry.SchemeEquivalenceRelation
 import Langlands.AlgebraicGeometry.Picard.LineBundlePullback
 
-/-! # Actual equivariant line bundles on étale equivalence relations -/
+/-! # Actual equivariant line bundles on scheme equivalence relations -/
 
 universe u
 
@@ -23,7 +23,7 @@ namespace Picard
 /-- An actual line bundle on a chart, with coherent identifications on every
 related pair of scheme-valued points. Naturality is expressed with the
 canonical composition comparisons for actual line-bundle pullback. -/
-structure EquivariantLineBundle (E : EtaleEquivalenceRelation.{u}) where
+structure EquivariantLineBundle (E : SchemeEquivalenceRelation.{u}) where
   bundle : LineBundle E.U
   transport {T : Scheme.{u}} (a b : T ⟶ E.U) (h : E.Related a b) :
     (LineBundle.pullback a).obj bundle ≅ (LineBundle.pullback b).obj bundle

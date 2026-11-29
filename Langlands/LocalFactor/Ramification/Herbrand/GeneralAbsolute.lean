@@ -160,6 +160,12 @@ def localAbsoluteUpperRamificationGroup (v : ℝ) : Subgroup (Ω ≃ₐ[K] Ω) :
 def localWildInertia : Subgroup (Ω ≃ₐ[K] Ω) :=
   wildInertia K K Ω (localBaseNorm_compatible K)
 
+/-- The absolute upper ramification groups of positive index lie in wild inertia. -/
+theorem localAbsoluteUpperRamificationGroup_le_localWildInertia {u : ℝ} (hu : 0 < u) :
+    localAbsoluteUpperRamificationGroup K Ω u ≤ localWildInertia K Ω :=
+  (le_iSup₂ (f := fun (v : ℝ) (_ : 0 < v) => localAbsoluteUpperRamificationGroup K Ω v) u hu).trans
+    (Subgroup.le_topologicalClosure _)
+
 instance localAbsoluteUpperRamificationGroup_normal (v : ℝ) :
     (localAbsoluteUpperRamificationGroup K Ω v).Normal :=
   absoluteUpperRamificationGroup_normal K K Ω (localBaseNorm_compatible K) v

@@ -1,0 +1,5 @@
+# Split matching in the actual infinite completion coordinates
+
+At an infinite base place of a cyclic extension unramified at infinity, identify each actual upper completion with the lower one by the completion inclusion. Put the same local test in each of the upper components. The resulting tensor and the ordered convolution of the copies of the test downstairs are the split matching pair. Their smoothing powers remain concordant for the same pair of Haar measures.
+
+The proof compares the actual completion coordinates and the cyclic shift coordinates. An algebra homomorphism from a finite product of copies of a field to that field sends exactly one coordinate idempotent to one, so it is evaluation at that coordinate. Applying this to an algebra isomorphism and its inverse gives a permutation of the factors. Under this permutation the product with the same test in each factor is unchanged. `infiniteSplitSmoothingPowers` gives the compact support, continuity and concordance in cyclic shift coordinates, which therefore hold for the actual completion tensor.

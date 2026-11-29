@@ -1,6 +1,6 @@
 import Langlands.Representation.FiniteGeneralLinear.HarishChandraMackeyMatching
 
-/-! # Vanishing of Harish-Chandra Mackey terms along a lower corner -/
+/-! # Harish–Chandra intertwining for separated cuspidal factors -/
 
 noncomputable section
 
@@ -147,26 +147,26 @@ abbrev parabolicRep (E : HarishChandraDatum n k) :
     Representation ℂ (E.shape.parabolic k) E.leviRep :=
   E.leviRep.ρ.comp (E.shape.leviProjection k)
 
-/-- **Mackey vanishing along a lower corner.** Suppose that no block among the first `j`
-carries the cuspidal label of a block after them. For a nontrivial lower corner unipotent
-`x`, every linear map `T` with `T ∘ λ(q) = λ(x q x⁻¹) ∘ T` for all `q ∈ P ∩ x⁻¹ P x` is
-zero. -/
-theorem mackey_lowerCorner_eq_zero (E : HarishChandraDatum n k) (j : ℕ)
+/-- **Intertwining of an inflated cuspidal datum with separated labels.** Suppose that no block
+among the first `j` carries the cuspidal label of a block after them. If `x ∈ GL_n(k)` and a
+nonzero linear map `T` satisfies `T ∘ λ(q) = λ(x q x⁻¹) ∘ T` for all `q ∈ P ∩ x⁻¹ P x`, then
+`x⁻¹` is block upper triangular for the coarse decomposition at `j`. -/
+theorem blockTriangular_inv_of_intertwines (E : HarishChandraDatum n k) (j : ℕ)
     (hdisj : ∀ i i' : Fin E.shape.length, (i : ℕ) < j → j ≤ (i' : ℕ) →
       E.blockLabel i ≠ E.blockLabel i')
-    (X : Corner E.shape j k) (hX : X ≠ 0) (T : E.leviRep →ₗ[ℂ] E.leviRep)
+    (x : GeneralLinear n k) (T : E.leviRep →ₗ[ℂ] E.leviRep) (hT0 : T ≠ 0)
     (hT : ∀ (q : E.shape.parabolic k)
-      (hq : lowerUnip X * (q : GeneralLinear n k) * (lowerUnip X)⁻¹ ∈ E.shape.parabolic k)
+      (hq : x * (q : GeneralLinear n k) * x⁻¹ ∈ E.shape.parabolic k)
       (v : E.leviRep), T (parabolicRep E q v) = parabolicRep E ⟨_, hq⟩ (T v)) :
-    T = 0 := by
+    Matrix.BlockTriangular ((x⁻¹ : GeneralLinear n k) : Matrix (Fin n) (Fin n) k)
+      (coarseBlock E.shape j) := by
   classical
-  by_contra hT0
   obtain ⟨w, hw⟩ := (parabolicDoubleCoset_bijective (k := k) E.shape E.shape).2
-    (DoubleCoset.mk (E.shape.parabolic k) (E.shape.parabolic k) (lowerUnip X)⁻¹)
+    (DoubleCoset.mk (E.shape.parabolic k) (E.shape.parabolic k) x⁻¹)
   obtain ⟨p₁, hp₁, p₂, hp₂, hx⟩ := DoubleCoset.eq.mp hw
-  -- `hx : (lowerUnip X)⁻¹ = p₁ * w' * p₂` with `w' = (permutation w)⁻¹`
-  have hxe : lowerUnip X = p₂⁻¹ * (permutation n k w.val) * p₁⁻¹ := by
-    rw [← inv_inv (lowerUnip X), hx]
+  -- `hx : x⁻¹ = p₁ * w' * p₂` with `w' = (permutation w)⁻¹`
+  have hxe : x = p₂⁻¹ * (permutation n k w.val) * p₁⁻¹ := by
+    rw [← inv_inv (x), hx]
     group
   let ρ := parabolicRep E
   let P₁ : E.shape.parabolic k := ⟨p₁, hp₁⟩
@@ -199,9 +199,9 @@ theorem mackey_lowerCorner_eq_zero (E : HarishChandraDatum n k) (j : ℕ)
       change (MulAut.conj ((permutation n k w.val)⁻¹)⁻¹) (q.val : GeneralLinear n k) ∈
         E.shape.parabolic k at this
       rwa [MulAut.conj_apply, inv_inv] at this
-    have hq₀ : lowerUnip X * (p₁ * (q.val : GeneralLinear n k) * p₁⁻¹) * (lowerUnip X)⁻¹ ∈
+    have hq₀ : x * (p₁ * (q.val : GeneralLinear n k) * p₁⁻¹) * x⁻¹ ∈
         E.shape.parabolic k := by
-      have e : lowerUnip X * (p₁ * (q.val : GeneralLinear n k) * p₁⁻¹) * (lowerUnip X)⁻¹ =
+      have e : x * (p₁ * (q.val : GeneralLinear n k) * p₁⁻¹) * x⁻¹ =
           p₂⁻¹ * ((permutation n k w.val) * (q.val : GeneralLinear n k) *
             (permutation n k w.val)⁻¹) * p₂ := by
         rw [hxe]; group
@@ -274,13 +274,25 @@ theorem mackey_lowerCorner_eq_zero (E : HarishChandraDatum n k) (j : ℕ)
       (coarseBlock E.shape j) := by
     rw [permutation_inv]
     exact blockTriangular_permutation E.shape j _ hpres'
-  have hxtri : Matrix.BlockTriangular
-      (((lowerUnip X)⁻¹ : GeneralLinear n k) : Matrix (Fin n) (Fin n) k)
-      (coarseBlock E.shape j) := by
-    rw [hx]
-    simp only [Units.val_mul]
-    exact ((blockTriangular_of_mem_parabolic E.shape j hp₁).mul hw'tri).mul
-      (blockTriangular_of_mem_parabolic E.shape j hp₂)
+  rw [hx]
+  simp only [Units.val_mul]
+  exact ((blockTriangular_of_mem_parabolic E.shape j hp₁).mul hw'tri).mul
+    (blockTriangular_of_mem_parabolic E.shape j hp₂)
+
+/-- **Mackey vanishing along a lower corner.** Suppose that no block among the first `j`
+carries the cuspidal label of a block after them. For a nontrivial lower corner unipotent
+`x`, every linear map `T` with `T ∘ λ(q) = λ(x q x⁻¹) ∘ T` for all `q ∈ P ∩ x⁻¹ P x` is
+zero. -/
+theorem mackey_lowerCorner_eq_zero (E : HarishChandraDatum n k) (j : ℕ)
+    (hdisj : ∀ i i' : Fin E.shape.length, (i : ℕ) < j → j ≤ (i' : ℕ) →
+      E.blockLabel i ≠ E.blockLabel i')
+    (X : Corner E.shape j k) (hX : X ≠ 0) (T : E.leviRep →ₗ[ℂ] E.leviRep)
+    (hT : ∀ (q : E.shape.parabolic k)
+      (hq : lowerUnip X * (q : GeneralLinear n k) * (lowerUnip X)⁻¹ ∈ E.shape.parabolic k)
+      (v : E.leviRep), T (parabolicRep E q v) = parabolicRep E ⟨_, hq⟩ (T v)) :
+    T = 0 := by
+  by_contra hT0
+  have hxtri := blockTriangular_inv_of_intertwines E j hdisj (lowerUnip X) T hT0 hT
   rw [lowerUnip_inv] at hxtri
   exact hX (neg_eq_zero.mp (eq_zero_of_blockTriangular_lowerUnip (-X) hxtri))
 

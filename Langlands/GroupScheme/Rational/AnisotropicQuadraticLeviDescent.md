@@ -1,0 +1,7 @@
+# Levi descent from a quadratic parabolic orbit
+
+Let \(F\) be a field of characteristic zero, let \(K/F\) be a quadratic Galois extension, and let \(G\) be an affine, locally finite-type, anisotropic semisimple group over \(F\). Take a \(K\)-cocharacter of \(G_K\) whose dynamic parabolic has codimension at most \(c\) and whose dynamic Levi has dimension at most \(\dim G_K-2c\), for a natural number \(c\). `AnisotropicQuadraticLeviDescentStatement` gives a closed connected reductive subgroup \(H\) over \(F\) and a \(K\)-point of \(G_K\) whose inverse conjugation carries the embedding of \(H_K\) onto that of the dynamic Levi.
+
+The subgroup \(H\) is the identity component of the descent of the intersection of the parabolic with its Galois conjugate. The limit map restricts to a closed immersion from \(H_K\) into the dynamic Levi. The intersection dimension bound and invariance of Lie dimension under field extension make the source and target have equal dimension. Smoothness and connectedness then give an isomorphism. Its inverse composed with the limit map is a retraction from the parabolic to \(H_K\). The kernel is the dynamic unipotent group, so unipotent conjugacy of cocharacters identifies the two embeddings.
+
+This is the quadratic intersection argument in Platonov and Rapinchuk, *Algebraic Groups and Number Theory*, §6.6, Theorem 6.26, printed pp. 355–356. [Chapter 6](https://www.sciencedirect.com/science/article/pii/S0079816908620711)

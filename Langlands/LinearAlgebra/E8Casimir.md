@@ -40,3 +40,9 @@ this matrix calculation evaluates the root-coroot sum against each
 simple coroot. The simple coroots span the cocharacter lattice by the
 coroot span hypothesis, and the pairing is perfect. These facts give
 the identity on the full character lattice.
+
+`card_and_card_negative_endpoint` uses the same bijection to count the roots
+and to count the roots pairing negatively with a cocharacter whose simple-root
+pairings are zero except for a one at vertex seven. The pairing of each root
+with that cocharacter is its coefficient at vertex seven. The kernel checks
+that this coefficient is negative for 57 of the 240 vectors.

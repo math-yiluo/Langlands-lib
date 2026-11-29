@@ -1,3 +1,4 @@
+import Langlands.Geometry.Analytic.SchemeAnalytificationAffineOpenBaseChange
 import Langlands.Geometry.Analytic.AffineAnalytificationParametricEvaluation
 import Langlands.Geometry.Analytic.SchemeAnalytificationSemilinearPoints
 import Langlands.Geometry.Analytic.SchemeAnalytificationOpenGluing
@@ -29,28 +30,6 @@ section Algebraic
 
 variable {K : Type u} [Field K] [Algebra k K]
   {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k))
-
-private abbrev baseProjection : baseChange k K f ⟶ X := pullback.fst f (Spec.algebraMap k K)
-
-/-- The structure map on the actual scheme base change. -/
-abbrev baseChangedStructure : baseChange k K f ⟶ Spec (CommRingCat.of K) :=
-  pullback.snd f (Spec.algebraMap k K)
-
-private abbrev baseChangedChart (U : X.affineOpens) : (baseChange k K f).affineOpens := by
-  let : IsAffineHom (baseProjection (K := K) f) := MorphismProperty.pullback_fst _ _
-    (show IsAffineHom (Spec.algebraMap k K) from inferInstance)
-  exact ⟨baseProjection (K := K) f ⁻¹ᵁ (U : X.Opens), U.2.preimage (baseProjection (K := K) f)⟩
-
-private abbrev chartProjection (U : X.affineOpens) :
-    (baseChangedChart (K := K) f U : Scheme.{u}) ⟶ (U : Scheme.{u}) :=
-  morphismRestrict (baseProjection (K := K) f) (U : X.Opens)
-
-private theorem isPullback_chartProjection (U : X.affineOpens) :
-    IsPullback (chartProjection (K := K) f U)
-      (structureMap (baseChangedStructure (K := K) f) (baseChangedChart f U))
-      (structureMap f U) (Spec.algebraMap k K) :=
-  (isPullback_morphismRestrict (baseProjection (K := K) f) (U : X.Opens)).paste_vert
-    (IsPullback.of_hasPullback f (Spec.algebraMap k K))
 
 private def chartScalar (U : X.affineOpens) (c : K) :
     Γ((baseChangedChart (K := K) f U : Scheme.{u}), ⊤) :=

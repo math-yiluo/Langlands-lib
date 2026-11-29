@@ -1,4 +1,4 @@
-# Invariant sections of equivariant line bundles on cartesian étale relations
+# Invariant sections of equivariant line bundles on cartesian scheme relations
 
 Module `Langlands.AlgebraicGeometry.Picard.EquivariantSectionDescent`.
 Internal, derived construction used by the proof `polarizedEtaleRelationEffectivity`.
@@ -6,7 +6,7 @@ Internal, derived construction used by the proof `polarizedEtaleRelationEffectiv
 ## Main result
 
 `EquivariantModule.exists_invariant_section` works in one universe `u`. Let `S` and `U` be
-affine, and let `p : U ⟶ S` be flat and surjective. Let `E` be an actual étale equivalence
+affine, and let `p : U ⟶ S` be flat and surjective. Let `E` be a scheme equivalence
 relation and `f : E.U ⟶ U` a morphism with
 `hcart : IsPullback E.t (E.s ≫ f) (f ≫ p) p`. Assume the chart `E.U` is compact and
 quasi-separated. Let `F` be a module sheaf on `E.U` that is locally free of rank one, with an

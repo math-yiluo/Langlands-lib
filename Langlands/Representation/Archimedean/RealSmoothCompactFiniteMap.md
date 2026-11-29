@@ -1,0 +1,5 @@
+# Compact-finite restriction of a real smooth equivariant map
+
+A continuous complex-linear map between genuine smooth real representations, with their word-derivative topologies, restricts to a linear map on compact-finite vectors when it commutes with the orthogonal actions. The compact orbit span of the image is an image of the original finite orbit span. Injectivity of the smooth map also reflects compact finiteness, and the kernel of the restricted map is the intersection of the smooth kernel with the compact-finite subspace.
+
+For jointly continuous actions of the full real general linear group, full-group equivariance gives the genuine Lie derivative equation for each real matrix direction by differentiation at the identity. `RealSmoothCompactFiniteMapStatement` is the implication from surjectivity of the smooth map to surjectivity of its compact-finite restriction. The theorem `realSmoothCompactFiniteMap` proves this implication for jointly continuous actions on complex Banach spaces by applying `realSmoothCompactFiniteLifting` to replace a smooth lift by a compact-finite lift with the same image.

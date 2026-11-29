@@ -1,0 +1,5 @@
+# Quadratic quasi-splitting of a trialitarian group
+
+`NumberFieldTrialitarianQuadraticQuasiSplitStatement` is the quadratic quasi-splitting assertion of Platonov and Rapinchuk, *Algebraic Groups and Number Theory* (1994), Lemma 6.29, printed pp. 373–374. The group is affine, locally finite-type, simply connected and absolutely almost-simple. Its actual Tits index identifies the Cartan matrix with the numbered matrix for D₄, with each of the three leaves moved by some element of the full star action.
+
+The field is an intermediate field of the separable closure. The degree is two and the extension is Galois, as is automatic for quadratic extensions in characteristic zero. `NumberField.IsTotallyComplex` requires that every infinite place is complex. The other field in the disjointness condition is the fixed field of the kernel of the full star action. Quasi-splitness refers to the actual scalar extension of the given group and asserts the existence of a Borel defined over the quadratic field.

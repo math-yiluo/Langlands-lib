@@ -13,6 +13,8 @@ the finite decomposition.
 
 The functions that decay after division by every exponential of rate above the
 given bound form a submodule stable under all positive split-component shifts.
+`norm_parameterPower_le_one_of_orbitSpan_ray_bound` uses this stability to
+pass the bound on one function to a generalized exponent in its translate span.
 The quotient by this submodule inherits the shift representation. Directness
 of its joint generalized eigenspaces puts each component of a bounded sum in
 the submodule. A nonzero generalized eigencomponent gives an ordinary

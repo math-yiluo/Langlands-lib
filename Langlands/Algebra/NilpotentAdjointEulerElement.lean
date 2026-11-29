@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Lie.CartanCriterion
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 
-/-! # A nonzero adjoint eigenvalue for an adjoint-nilpotent element -/
+/-! # A bracket equation for an adjoint-nilpotent element -/
 
 universe u v
 
@@ -12,8 +12,7 @@ open LieAlgebra
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 /-- If `ad e` is nilpotent in a finite-dimensional Lie algebra with
-nondegenerate Killing form, then `e` is an eigenvector of some `ad h`
-with eigenvalue one. -/
+nondegenerate Killing form, there is an element `h` with `⁅h, e⁆ = e`. -/
 theorem exists_lie_eq_of_isNilpotent_ad {k : Type u} [Field k] {L : Type v}
     [LieRing L] [LieAlgebra k L] [FiniteDimensional k L] [LieAlgebra.IsKilling k L]
     (e : L) (he : IsNilpotent (LieAlgebra.ad k L e)) : ∃ h : L, ⁅h, e⁆ = e := by
