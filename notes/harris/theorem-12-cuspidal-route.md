@@ -94,7 +94,7 @@ is proved in the Library (`finiteAbelianClassFieldExistence`).
    second real place in rank two. Clozel's printed rank bound in §5 comes from
    his reflex calculation, while the even-real-degree case has that second
    place. The exact one-place arithmetic existence result
-   (`ClozelOnePlaceExistenceStatement`) is open (the Library derives it from `UnitaryLocalProfileRealizationStatement`: `clozelOnePlaceExistence_of_localProfile`).
+   (`ClozelOnePlaceExistenceStatement`) is proved: `Langlands.Shimura.FiniteUnitary.clozelOnePlaceExistence` applies the reduction `clozelOnePlaceExistence_of_localProfile` to `unitaryLocalProfileRealization`, the proof of `UnitaryLocalProfileRealizationStatement`.
 2. Clozel 1991, pp. 129–130 Proposition 4.11 and §5.2–5.3, gives the route from
    Jacquet–Langlands transfer to cohomological stable unitary descent and the
    similitude extension. The proof needs actual occurrence in the middle-degree
@@ -236,7 +236,7 @@ geometry is an open input.
 | `HarrisRankOneHeckeSpectrumStatement` | Actual spectrum of the supplied regular algebraic conjugate self-dual GL(1) class. Open. |
 | `AlgebraicUnitaryHeckeCharacterRealizationStatement` | Uniform weight-zero λ-adic realization of the algebraic unitary character. Open; it is part of the avatar and finite reciprocity inputs described above. |
 | `HarrisEvenGeometricPowerStatement` | Transfer, middle-degree occurrence, uniform arithmetic power, and regular labelled cohomology on the same family. Open; the missing comparisons are described above. |
-| `Langlands.Shimura.FiniteUnitary.ClozelOnePlaceExistenceStatement` | Exact one-place algebra and involution. Open (the Library has the conditional `clozelOnePlaceExistence_of_localProfile`, from `UnitaryLocalProfileRealizationStatement`). |
+| `Langlands.Shimura.FiniteUnitary.ClozelOnePlaceExistenceStatement` | Exact one-place algebra and involution. Proved: `Langlands.Shimura.FiniteUnitary.clozelOnePlaceExistence`. |
 | `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.CMHarrisKottwitzLambdaAdicStatement` | Exact Kottwitz multiplicity space. Open (the Library has the conditional `cmHarrisKottwitzLambdaAdic_of_traceComparison`, from `CMHarrisKottwitzTraceComparisonStatement`). |
 | `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.CMHarrisLambdaCohomologyHodgeTateStatement` and the labelled graded comparison | The underlying comparison statement is in the Library and its proof is open; the reduction to the actual cohomology comparison and the missing labelled interface belong to the geometric comparisons described above. |
 | `HodgeTate.TateTwistInvariantsStatement` | Degree-zero fixed field and nonzero twist vanishing of the completed algebraic closure. Open. |
