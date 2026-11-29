@@ -4,7 +4,8 @@ This note maps compatible Galois-family existence and multiplicity removal from
 unitary Shimura cohomology to Lean declarations. Sections 1.1–1.4
 describe Library commit `ed924aef420de137b4cbaa3b063a3618afcd73fd`. Section 1.5
 describes the statements on Shimura cohomology, built on Library commit
-`c0debd6f4dd02fdd68d70811cf610906b945a962`. The checks used Lean 4.34.0 and
+`c0debd6f4dd02fdd68d70811cf610906b945a962`. Section 1.6 describes Library commit
+`5da8fa2984c6bcb7d6bdc80a40652234e670a7b8`. The checks of sections 1.1–1.5 used Lean 4.34.0 and
 Mathlib `5ed2965256430c3649e86755f9576b54eca72435`. Modules are given relative to
 `Langlands/`. Use the declarations by their Lean names from the current
 Library. The SHA256 values in section 4 identify the versions described here.
@@ -13,21 +14,30 @@ Library. The SHA256 values in section 4 identify the versions described here.
 A statement in the Library fixes the formulation and its agreement with the
 original source; it does not prove the proposition. At Library commit
 `320321b3cd4b5100d54cf785192677d59479e65f`, no Library theorem proves any
-statement in section 1, and no Library theorem takes one as a hypothesis. So
-every statement is an unproved obligation. A search by name in the present
-Library finds no proof of any statement of section 1 either. Outside the modules of section 1,
-the only Lean files that use one of the statement names are three Prop-valued
-reduction statements for Harris's Proposition 4.8, in namespace
-`Langlands.Global.Harris`. Each of them takes
+statement in section 1, and no Library theorem takes one as a hypothesis.
+A search by name at Library commit
+`5da8fa2984c6bcb7d6bdc80a40652234e670a7b8` finds no theorem that proves a
+statement of section 1 without assuming another unproved statement, so every
+statement is an unproved obligation. Three theorems at that commit are
+conditional implications involving the Kottwitz statements; the start of
+section 2 lists them. The other Lean files outside the modules of section 1
+that use one of the statement names contain `Prop`-valued definitions and
+docstrings, and no theorem with such a statement as a hypothesis or a
+conclusion. Among them are three reduction statements for Harris's
+Proposition 4.8, in namespace `Langlands.Global.Harris`. Each of them takes
 `Harris1998Theorem12CuspidalStatement` (section 1.3) as a premise:
 `Proposition48PrimeBranchStatement` and `Proposition48SingletonBranchStatement`
 as an implication premise, and `Proposition48ReductionStatement` as a conjunct
 of its antecedent (modules
 `Global/Arithmetic/HarrisProposition48PrimeBranchStatement`,
 `Global/Arithmetic/HarrisProposition48SingletonBranchStatement`,
-`Global/Arithmetic/HarrisProposition48ReductionStatement`). These are
-conditional consumers: they are themselves unproved statements, and they do
-not prove `Harris1998Theorem12CuspidalStatement`. None of the statements of
+`Global/Arithmetic/HarrisProposition48ReductionStatement`). Six further
+modules `Global/Arithmetic/HarrisProposition48*` name the same statement, and
+`Harris1998Theorem12CuspidalReductionStatement`
+(`Galois/Harris1998CuspidalReductionStatement`) is an implication with that
+statement as its conclusion. These are conditional consumers and reductions:
+they are themselves unproved statements, and they do not prove
+`Harris1998Theorem12CuspidalStatement`. None of the statements of
 section 1 is an axiom or a structure field. Each pair's Markdown gives the exact quantifiers,
 normalizations, page locators, registered fingerprints and source gaps. This
 note summarizes them and does not replace them.
@@ -185,10 +195,81 @@ to occur in `H^{n−1}`. (i) The characteristic polynomials of
 `unitaryEulerPolynomial` of its Euler polynomial is that of the unramified
 base-change eigenvalues `UnramifiedChart.baseChangeEigenvalues`.
 
+### 1.6 The ordinary Hecke convention (`RightFrame`)
+
+At Library commit `5da8fa2984c6bcb7d6bdc80a40652234e670a7b8`, the namespace
+`Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.RightFrame` holds a second
+formulation of Kottwitz's Theorem 1 and of its trace and middle-degree
+companions. The declarations have the names of their counterparts in
+`Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel` and the same parameters.
+
+| Module | Declarations | Original source | Status |
+| --- | --- | --- | --- |
+| `Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzStatement` | `RightFrame.CMHarrisKottwitzLambdaAdicStatement` | Kottwitz 1992 (Invent. 108) §1, pp.654–657, Thm 1, p.657; §5, p.661; Kottwitz 1992 (JAMS 5) §6, pp.392–393; Harris–Taylor III.2, pp.94–99 | `Prop`-valued definition |
+| `Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceComparison` | `RightFrame.CMHarrisKottwitzTraceComparisonStatement` | Kottwitz 1992 (Invent. 108) §5, pp.661–663 | `Prop`-valued definition |
+| `Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceAssembly` | `RightFrame.CMHarrisKottwitzPowerTraceInputs`; theorem `RightFrame.cmHarrisKottwitzTraceComparison_of_powerTraces` | Kottwitz 1992 (Invent. 108) §5, (5.1)–(5.6), pp.661–663 | Definition, and a proved implication from it to the trace comparison |
+| `Shimura/PEL/RightFrame/HarrisKottwitzMiddleDegreeStatement` | `RightFrame.HarrisKottwitzGoodPrime`, `RightFrame.HarrisKottwitzMiddleDegreeStatement` | Kottwitz 1992 (Invent. 108) Thm 1, p.657; Clozel 1991 §5.3, pp.142–144 | `Prop`-valued definitions |
+| `Shimura/Unitary/KottwitzFramePolynomial` | `Langlands.Shimura.KottwitzDual.kottwitzFrameCharpoly`, `Langlands.Shimura.KottwitzDual.IsKottwitzFramePolynomial` | Kottwitz 1984 (Math. Ann. 269) §§2.1–2.2, pp.294–295; Kottwitz 1992 (Invent. 108) §§1 and 5 | Definitions |
+| `Shimura/Unitary/KottwitzFrameHarrisComparison` | `Langlands.Shimura.KottwitzDual.harrisFrameFrobeniusRoot`; theorem `Langlands.Shimura.KottwitzDual.kottwitzFramePolynomialOf_harrisCharts` | Kottwitz 1984 §§2.1–2.2; Kottwitz 1992 (Invent. 108) §§1 and 5; Harris 1999 Thm 5.7(i)–(ii), pp.313–314 | Definition and proved formula |
+
+The two formulations differ in two places. In section 1.5 the central scalars
+`t ∈ K^×` act on the coefficient representation by `t^{−w}` and the local
+polynomial is `IsKottwitzPolynomial`. In `RightFrame` the scalars act on the
+ordinary coefficient representation `ρ` by `t^w`, and the local polynomial is
+`IsKottwitzFramePolynomial` of the ordinary component `π_p`. The reason is
+that the local system is formed with the right action on frames
+(Harris–Taylor III.2, pp.94–96: `f(ηg) = ξ(g)⁻¹ f(η)`), so Kottwitz's `ξ` is
+`g ↦ ρ((unop g)⁻¹)`. An ordinary scalar exponent `w` is therefore exponent
+`−w` for `ξ`, which makes `w` Kottwitz's `w(ξ)`, and the roots of the
+polynomial have weight `i + w` in degree `i`. The same inverse-opposite map
+carries the frame cocharacter to its negative, and `IsKottwitzFramePolynomial`
+evaluates that cocharacter on the ordinary Satake parameter while keeping the
+normalization `(√p)^{f · dim S_U}` of geometric Frobenius. The Markdown of
+`Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzStatement` checks the sign
+against the geometric construction of Harris–Taylor III.2, pp.97–99: with
+degree shift `m` and Tate twist `t`, `2t − m = −w`.
+
+For Harris's signature with `n ≥ 3`, under the Frobenius orbit and period
+hypotheses of `kottwitzPolynomialOf_harrisCharts`,
+`kottwitzFramePolynomialOf_harrisCharts` gives the frame polynomial of a
+normalized lift as `∏_j (X − s^{fd} (κ β_j^{f/f_v})^{−1})`. Here `s² = p`,
+`f` is the least positive power of Frobenius preserving the Hodge function,
+`d` is the Shimura dimension, `κ` is the pairing of the lift with the
+Frobenius norm of the common weight, and `β_j` are the ordinary normalized
+base-change parameters at the place of the distinguished embedding, of
+inertia degree `f_v`. `f` is the degree of the reflex completion when that
+completion is unramified. The scalar `α` of
+`kottwitzPolynomialOf_harrisCharts` is `s^{fd} κ`, so the frame roots are
+`p^{fd} / (α β_j^{f/f_v})`. The formula does not determine `α`. Section 3.2
+describes the comparison that remains for Harris 1999 Theorem 5.7(ii).
+
 ## 2. Dependencies between the statements
 
-No Lean theorem connects the statements; the following is the proof route of
-the sources, recorded for their proofs.
+The list below is the proof route of the sources, recorded for their proofs.
+At Library commit `5da8fa2984c6bcb7d6bdc80a40652234e670a7b8`, three Lean
+theorems are conditional implications on this route. Each has an unproved
+statement as its premise.
+
+- `RightFrame.cmHarrisKottwitzTraceComparison_of_powerTraces`
+  (`Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceAssembly`, section 1.6)
+  proves `RightFrame.CMHarrisKottwitzTraceComparisonStatement` from
+  `RightFrame.CMHarrisKottwitzPowerTraceInputs`. The assembly module does not
+  prove the power-trace premise.
+- In the convention of section 1.5,
+  `cmHarrisKottwitzTraceComparison_of_powerTraces`
+  (`Shimura/PEL/HarrisTaylorCMKottwitzTraceAssembly`) proves
+  `CMHarrisKottwitzTraceComparisonStatement`
+  (`Shimura/PEL/HarrisTaylorCMKottwitzTraceComparison`) from
+  `CMHarrisKottwitzPowerTraceInputs` of that namespace.
+- `cmHarrisKottwitzLambdaAdic_of_traceComparison`
+  (`Shimura/PEL/HarrisTaylorCMKottwitzDeduction`) proves
+  `CMHarrisKottwitzLambdaAdicStatement` of section 1.5 from that trace
+  comparison. The directory `Shimura/PEL/RightFrame` contains no module with
+  the corresponding deduction for `RightFrame.CMHarrisKottwitzLambdaAdicStatement`.
+
+A search by statement name at that commit finds no other Lean theorem with a
+statement of section 1 as a hypothesis or a conclusion. The route of the
+sources is as follows.
 
 - Harris 1998 Thm 1.2 and Harris 1999 Thm 5.9(i) are deduced from Clozel's
   theorems (`Clozel1991Theorem57Statement` in the good-parity case,
@@ -224,8 +305,10 @@ the sources, recorded for their proofs.
   (ii) is Kottwitz's and Clozel's unramified identity, expressed through
   quadratic base change. For Harris's signature, the published
   `kottwitzPolynomialOf_harrisCharts` (`Shimura/Unitary/KottwitzHarrisComparison`)
-  relates `P(π_p, E_v)` to the base-change parameter, up to a scalar `α` that is
-  not yet identified (section 3.2).
+  relates `P(π_p, E_v)` to the base-change parameter, up to a scalar `α` that
+  the theorem does not identify (section 3.2). In the ordinary Hecke
+  convention the corresponding formula is
+  `kottwitzFramePolynomialOf_harrisCharts` (section 1.6).
 
 ## 3. Remaining source and proof boundaries
 
@@ -271,9 +354,29 @@ Each is documented in the Markdown of the statement concerned.
   Library's Shimura datum (Harris 1998 Erratum, (E.2)) is not formalized.
 - Automorphy of `π` is replaced by the occurrence of `JL(π_f)` in
   `H^{n−1}(S_U, W)_λ`.
-- For a proof of (ii) through `kottwitzPolynomialOf_harrisCharts`, the scalar
-  `α` there must be identified with Clozel's `q_w^{(n−1)/2} α_{E,w}(ϖ_w)`; its
-  independence of the lift is not proved.
+- For a proof of (ii), the statement compares `unitaryEulerPolynomial` of the
+  Euler polynomial of `ρ(π)` with the Euler polynomial of the base-change
+  eigenvalues. `unitaryRoot` (`Galois/UnitaryNormalization`) divides each
+  eigenvalue by its absolute value, so the normalized multiset is unchanged
+  when the eigenvalues are multiplied by a positive real number.
+  `kottwitzPolynomialOf_harrisCharts` gives the roots of the Kottwitz
+  polynomial with a scalar `α`, whose independence of the lift is not proved.
+  In the ordinary Hecke convention, `kottwitzFramePolynomialOf_harrisCharts`
+  (section 1.6) gives the frame roots `p^{fd} / (α β_j^{f/f_v})`. Part (i)
+  takes the dual of the twisted cohomology (Harris 1999, (5.6) and
+  Thm 5.7(i)–(ii), p.313), which the Lean statement expresses by the inverse
+  action multiplied by the value of the character at the inverse. If the
+  frame roots are the Frobenius roots on the isotypic cohomology and `c` is
+  the value of the twisting character at the corresponding geometric
+  Frobenius, then the dual of the twisted representation has the roots
+  `α β_j^{f/f_v} / (c p^{fd})`. What remains for (ii) is that the normalized
+  multiset of these roots is the multiset of ordinary base-change eigenvalues,
+  after matching the places above `p` and the restriction powers `f/f_v`.
+  This involves `α` only through `α/c` up to a positive real factor. An exact
+  identification of `α` with Clozel's `q_w^{(n−1)/2} α_{E,w}(ϖ_w)` (Clozel
+  1991, (5.31), p.141, an unnormalized Frobenius identity in his own
+  convention) is a stronger comparison and requires transporting his
+  conventions.
 - For a proof of (i), Taylor's hypothesis needs a `K_λ`-linear Hodge–Tate
   decomposition of the isotypic part with `n` distinct twists of equal
   multiplicity. The Hodge–Tate statement of section 1.5 does not supply it.
@@ -406,6 +509,24 @@ SHA256 at that commit of the conditional consumers of
 | `Langlands/Global/Arithmetic/HarrisProposition48SingletonBranchStatement.md` | `ff09290e0e34cca27ffd4ab397a88034478c7bbe0fce4f50d387abb039e8233a` |
 | `Langlands/Global/Arithmetic/HarrisProposition48ReductionStatement.lean` | `233f6c5b217400289af714f67efdb5ebd9feaf87c9686d0e06936be592b22ca1` |
 | `Langlands/Global/Arithmetic/HarrisProposition48ReductionStatement.md` | `9a9cc4f7fe76913c0f477c71ca38f0725fb0e339d4cf4f1dc5aaa7dd7816a9c0` |
+
+SHA256 of the files of section 1.6 at Library commit
+`5da8fa2984c6bcb7d6bdc80a40652234e670a7b8`:
+
+| File | SHA256 |
+| --- | --- |
+| `Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzStatement.lean` | `ce953b12d20a0bec4c4f4d4977b1209c1be41962e59da5c19ff7e7b187e4795a` |
+| `Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzStatement.md` | `09ca65b13423d0dfb51cf9e3f6543df4c8de4bf3c42357b74b6c0c19f0282262` |
+| `Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceComparison.lean` | `ff0b1613deedc6b1ed16b3e52e398ccfc322b33b685d975e81686fc77103037a` |
+| `Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceComparison.md` | `5f0f9e18f88baea56b43fc9e7b330d915bf4e67181ebe968a26a4594edf29968` |
+| `Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceAssembly.lean` | `4951dc25cd93a9586e0e982646305d6819efff921e4f392a258116d5f532de16` |
+| `Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceAssembly.md` | `1d96f58b5d30ffa0c4082c7f4b6652c0191bbe4dff4471f549dbc202af214a9b` |
+| `Langlands/Shimura/PEL/RightFrame/HarrisKottwitzMiddleDegreeStatement.lean` | `ea9c29a37e92f00f42bfc3f9a0b9ee2591db40857edcf3745ff035197b6838ab` |
+| `Langlands/Shimura/PEL/RightFrame/HarrisKottwitzMiddleDegreeStatement.md` | `1a5d6c37d6a9dacf9bdfacf50c2d750dd7ee3b02a48443ea8fb495641068ad53` |
+| `Langlands/Shimura/Unitary/KottwitzFramePolynomial.lean` | `18ee66709df0977b974a4c5c5beb0bc298f695c7dd1c4be195089ed07dd2913e` |
+| `Langlands/Shimura/Unitary/KottwitzFramePolynomial.md` | `a0d85d8ccb178858bc3a14aeaa5531bffeef8a091d700abbff0689e950b5495c` |
+| `Langlands/Shimura/Unitary/KottwitzFrameHarrisComparison.lean` | `65790bde246a4050aec4db3dc22ddc9ee4239e40f94ce3a9b2284acb8de76d29` |
+| `Langlands/Shimura/Unitary/KottwitzFrameHarrisComparison.md` | `71ee6287fa73030112b02f14e5ddf8bde2ca74ff19532bb372fc22d06e32b490` |
 
 Registered originals cited: `clozel-1991-selfdual-galois` (SHA256
 `9de7c13c9ae108e481de170327a06e44845cf87a6aabc1d5600176ee695e91ac`),
