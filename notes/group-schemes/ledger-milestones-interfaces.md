@@ -128,6 +128,24 @@ determined by `e`.
 | Rational structure and standard parabolics of `GL_n` | `GeneralLinearRationalStatement` (`Rational/GeneralLinearStatement`), `GeneralLinearStandardParabolicStatement` (`Rational/GeneralLinearStandardParabolicStatement`) | P: `generalLinearRationalStatement` (`Rational/GeneralLinearProof`), `generalLinearStandardParabolic` (`Rational/GeneralLinearStandardParabolicProof`). fam5 E5 |
 | Rational characters of `GL_n` | `GeneralLinearCharactersStatement` (`Rational/CharactersStatement`) | P: `generalLinearCharacters` (`Rational/CharactersProof`). fam5 E5 |
 
+The block comparisons are isomorphisms in `Grp (Over (Spec R'))`.
+`blockParabolicBaseChangeIso`, `blockLeviBaseChangeIso` and
+`blockUnipotentBaseChangeIso` commute with the ambient maps, the block
+diagonal limit, the Levi section and the unipotent inclusion through
+the kernel. `blockSemidirectMultiplicationIso` equips block multiplication
+with the semidirect group law for Levi conjugation.
+`blockSemidirectBaseChangeIso` carries the pulled-back product group
+to the corresponding group over \(R'\). It preserves multiplication
+via the block parabolic comparison and applies the two factor comparisons
+on the underlying product coordinates. All comparisons keep the same
+diagonal weights along an arbitrary morphism \(\operatorname{Spec}R'\to
+\operatorname{Spec}R\) and apply on nonreduced tests.
+The source is CGP 2015, Example 2.1.1, printed pp.45–47 (PDF pp.71–73),
+and Conrad 2014, Theorem 4.1.7(3) and the paragraph after Example 4.1.9,
+printed and PDF pp.113–114.
+[Block subgroup base change](../../Langlands/GroupScheme/Dynamic/GeneralLinearDecompositionBaseChange.md)
+[Semidirect base change](../../Langlands/GroupScheme/Dynamic/GeneralLinearSemidirectBaseChange.md)
+
 ## Milestone 1(b): the non-split torus `Res_{ℂ/ℝ} 𝔾_m` and finite separable Weil restriction
 
 The Deligne torus `𝕊` is `Langlands.Shimura.DeligneTorus.groupScheme` (`Langlands/Shimura/Unitary/DeligneGroupScheme`), in universe `0`. In the
@@ -363,7 +381,8 @@ proposition types at arbitrary universe `u`.
   [factorization proof](../../Langlands/GroupScheme/Rational/BruhatFactorizationProof.md)
 - `rationalBruhatFlagCell` uses the same group, torus and cocharacter with
   a smooth, surjective and quasi-compact quotient \(q:G\to Q\). On every
-  scheme test \(X\), \(q(g)=q(h)\) exactly when \(g^{-1}h\in P(X)\).
+  scheme test \(X\), \(q(g)=q(h)\) exactly when \(g^{-1}h\) is in the
+  image of \(P(X)\) in \(G(X)\).
   The maps \(a\mapsto q(an)\) from \(U\cap nVn^{-1}\) are locally closed
   immersions. Their images on \(k\)-points are the sets \(q(P(k)n)\)
   and partition \(Q(k)\) by relative Weyl classes. The composition of
@@ -373,7 +392,8 @@ proposition types at arbitrary universe `u`.
   erratum, printed pp. 546 and 551 (PDF pp. 562 and 567).
   [Flag cell statement](../../Langlands/GroupScheme/Rational/BruhatFlagCellStatement.md),
   [flag cell proof](../../Langlands/GroupScheme/Rational/BruhatFlagCellProof.md),
-  [dynamic flag quotient](../../Langlands/GroupScheme/Dynamic/FlagQuotientProof.md)
+  [dynamic flag quotient](../../Langlands/GroupScheme/Dynamic/FlagQuotientProof.md),
+  [family 5 D14](ledger-family-5-rational.md#d-rational-bruhat-decomposition-tits-system-and-standard-parabolics)
 - `infiniteFieldCenterComparison` (fam5 E7) identifies the rational
   points of the full scheme centre with the centre of the group of
   rational points for a connected reductive group over an infinite
@@ -433,7 +453,8 @@ proposition types at arbitrary universe `u`.
   restrict to zero on that torus and are constant on star orbits. Tits
   1966, §2.5.1, equations (1), printed p. 40 (PDF p. 45).
   [Statement](../../Langlands/GroupScheme/Reductive/TitsIndexSplitCocharactersStatement.md),
-  [proof](../../Langlands/GroupScheme/Reductive/TitsIndexSplitCocharactersProof.md)
+  [proof](../../Langlands/GroupScheme/Reductive/TitsIndexSplitCocharactersProof.md),
+  [family 6 A12](ledger-family-6-galois-central.md#a-galois-actions-and-the-star-action)
 - `torusAbsoluteCharacterEquivalence` (fam2 D7) identifies the opposite
   category of tori over any field with finite free integral modules with
   continuous absolute Galois action for the discrete topology. The
@@ -443,9 +464,80 @@ proposition types at arbitrary universe `u`.
   [Statement](../../Langlands/GroupScheme/Torus/AbsoluteCharacterEquivalenceStatement.md),
   [proof](../../Langlands/GroupScheme/Torus/AbsoluteCharacterEquivalenceProof.md)
 
+- For a connected reductive group over any field \(k\),
+  `GaloisPinningData.ofSeparableClosure` uses a maximal torus of the
+  group and a pinning of its pullback to the separable closure. The split
+  pinning gives an actual geometric Borel inclusion whose group contains
+  the split torus by the factorization in `SplitPinning.isBorelPair_negativeBorelHom`.
+  `starActionContinuity` applied to this pinning gives a finite intermediate
+  extension whose pointwise fixer acts trivially on the torus lattice
+  and on the full based root datum through the star action.
+  [Absolute star action](../../Langlands/GroupScheme/Reductive/AbsoluteStarAction.md),
+  [Borel pair](../../Langlands/GroupScheme/Reductive/PinnedGeometricBorel.md),
+  [continuity](../../Langlands/GroupScheme/Reductive/StarActionContinuityProof.md),
+  [family 4 A5](ledger-family-4-absolute.md#a-maximal-tori-and-borel-subgroups)
+
+### Scheme geometry and the central split factors
+
+- `splitRootSubgroup` (fam4 B7) constructs a closed additive line for each
+  root of a split maximal torus in a connected reductive group over any
+  field. Its image is the intrinsic root subgroup on all tests and its
+  differential gives the root weight space. The theorem also gives the
+  containment criterion by Lie image for smooth closed torus-stable
+  subgroups. Milne 2017, Definition 21.10, Theorem 21.11(c) and §21.19,
+  printed pp.428–429 and 431 (PDF pp.444–445 and 447).
+  [Root subgroup proof](../../Langlands/GroupScheme/Absolute/SplitRootSubgroupProof.md)
+- `splitBruhatDecomposition` (fam4 D10) gives the geometric group and flag
+  partitions for a Borel pair with split maximal torus. It uses the same
+  ground-field Weyl representatives for all field tests. Each group cell
+  and each flag cell is a locally closed immersion. For the given Borel
+  the quotient existence and properness theorems supply a proper flag
+  quotient with the required smooth surjective presentation. Milne 2017,
+  Theorem 21.73(a), Remark 21.74 and Proposition 21.79(b), printed
+  pp.447–449 (PDF pp.463–465).
+  [Split Bruhat proof](../../Langlands/GroupScheme/Absolute/SplitBruhatDecompositionProof.md)
+- `rationalBruhatCellAffineSpace` and `rationalBruhatCellDimension`
+  (fam5 D15) give the geometry of the same unipotent intersection for a
+  rational normalizer point and a generic cocharacter of a maximal split
+  torus. A split series gives the affine-space isomorphism. The Lie
+  dimension of the same smooth affine group identifies the series
+  length with the sum of the Lie weight dimensions for positive
+  relative roots that the inverse Weyl element sends negative. The
+  formula includes each occurring root multiple. Borel–Tits 1965,
+  §§5.12–5.15, printed
+  pp.99–101 (PDF pp.46–48), and Milne 2017, §§14.66 and 25.13, printed
+  pp.299 and 548 (PDF pp.315 and 564).
+  [Affine-space proof](../../Langlands/GroupScheme/Rational/BruhatCellAffineSpaceProof.md),
+  [dimension proof](../../Langlands/GroupScheme/Rational/BruhatCellDimensionProof.md),
+  [family 5 D15](ledger-family-5-rational.md#d-rational-bruhat-decomposition-tits-system-and-standard-parabolics)
+- `derivedCentralSplitTorusProduct` (fam6 D7) gives the central isogeny
+  to a chosen maximal split torus by multiplying the split torus in the
+  derived group and the central split component. The derived subgroup,
+  its compatible maximal split torus and the central split component
+  with its factorization into the chosen torus are supplied by the field
+  theorems listed in D7. The isogeny includes the full scheme-theoretic
+  kernel. CGP 2015, Theorem C.2.15 and its proof, printed pp.603–605
+  (PDF pp.629–631).
+  [Product isogeny](../../Langlands/GroupScheme/Derived/CentralSplitTorusProductProof.md),
+  [factor construction](field-tori-central-progress.md#derived-and-central-split-torus-product),
+  [family 6 D7](ledger-family-6-galois-central.md#d-derived-groups-and-cocentres)
+
+For the general-base dynamic group law,
+`Dynamic.semidirectProductIso` uses the represented kernel and the actual
+section of the limit. `Dynamic.semidirectProductBaseChangeIso` identifies the
+semidirect product of the new representatives with the pullback of the old
+one. Its underlying map is the canonical pullback product comparison, and
+the limit and both inclusions have corresponding base-change equations.
+These constructions use a separated ambient group and supplied
+representatives. `dynamicBaseRepresentability` supplies those
+representatives for an affine locally finitely presented group over
+an arbitrary base scheme.
+[Dynamic semidirect product](../../Langlands/GroupScheme/Dynamic/SemidirectDecomposition.md),
+[arbitrary base change](../../Langlands/GroupScheme/Dynamic/SemidirectBaseChange.md),
+[family 8 F2](ledger-family-8-relative.md#f-general-base-dynamic-subgroups-and-relative-levi-subgroups)
+
 ## Remaining limitations
 
-- The two I rows of Milestone 1(a) remain applications of published theorems.
 - The stronger relative split-group assertions concern rank-one root spaces
   over the base, integral pinnings and integral isomorphism classification.
   [Integral statement](../../Langlands/GroupScheme/Reductive/ChevalleyIntegralExistenceStatement.md),
