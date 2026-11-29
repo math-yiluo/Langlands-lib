@@ -1,0 +1,5 @@
+# Closed sums from a reciprocal smooth quotient
+
+`RealSmoothReciprocalQuotientStatement` proves closedness of the sum of a forward smooth image and a compatible shift range. The forward image is assumed closed. The shift is nilpotent and descends to the actual Banach smooth quotient by the forward image.
+
+The linear boundary embeds the kernel of the descended shift into the leading smooth carrier. Its formula on lifts gives compact and real Lie equivariance. A stable subspace of the compact-finite kernel embeds in the specified algebraic submodule of the leading carrier. Admissibility and comparison follow from the ambient module's finite length and comparison on the irreducible subquotients of the specified submodule. The nilpotent induction proves admissibility for the whole algebraic quotient and comparison on the algebraic range of the descended shift. Smooth comparison then gives closed range for that shift. The desired sum is the preimage of this range under the smooth quotient map.

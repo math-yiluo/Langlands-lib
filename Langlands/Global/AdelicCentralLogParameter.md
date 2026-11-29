@@ -24,3 +24,5 @@ The decomposition is the one used in Borel–Jacquet, *Automorphic forms and aut
 representations* (1979), §1.6(1), and Mœglin–Waldspurger, *Spectral Decomposition and
 Eisenstein Series* (1995), I.2.1. The smoothness and coordinate height bound are derived
 from that construction and the adelic heights of the Library.
+
+`logarithmicPoint_zero` and `logarithmicPoint_add` give the identity and multiplication formulas in the chosen real coordinates.

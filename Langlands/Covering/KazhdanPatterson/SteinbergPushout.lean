@@ -1,7 +1,7 @@
 import Langlands.Covering.KazhdanPatterson.CorootConjugation
 import Langlands.Covering.KazhdanPatterson.TypeASteinberg
 
-/-! # The finite-coefficient pushout in the standard type A coordinates -/
+/-! # The central pushout in standard type A coordinates -/
 
 namespace Langlands.CentralTwoCocycle
 
@@ -83,7 +83,8 @@ private theorem typeASteinberg_map_root_eq_powerLift (α : TypeARoot (r + 1)) (t
   exact (transvectionPowerLift_eq_of_hom e hp hc hk he α.property s hs t).symm
 
 include hc hk he hf in
-private theorem typeASteinberg_map_weyl_eq_powerLift (α : TypeARoot (r + 1)) (x : Fˣ) :
+/-- The image of any Steinberg Weyl word is the canonical Weyl power lift. -/
+theorem typeASteinberg_map_weyl_eq_powerLift (α : TypeARoot (r + 1)) (x : Fˣ) :
     f (SteinbergGroup.weylWord (typeASteinbergData r) α x) =
       rootWeylPowerLift e hp α.val.1 α.val.2 α.property x := by
   simp only [SteinbergPresentationData.weylWord, map_mul,

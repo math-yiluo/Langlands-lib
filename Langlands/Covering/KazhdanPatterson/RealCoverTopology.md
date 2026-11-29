@@ -1,0 +1,5 @@
+# The covering topology of a real determinant pullback
+
+Given a special-linear quadratic cocycle with a covering topology on its extension, `realKPTopology` gives the Kazhdan–Patterson determinant pullback the topology of the fibre product along \(g\mapsto\operatorname{diag}(g,\det(g)^{-1})\). The determinant sign twist is continuous for each integer parameter. The projection is a surjective covering map with two points in every fibre and central kernel \(\mu_2(\mathbb R)\). The separation property of a covering map and the Hausdorff base give a Hausdorff total space. Open covering charts transfer local compactness from the real general linear group.
+
+The construction takes the special-linear covering topology as input. Continuity of its group operations gives continuity of the twisted group operations, using the discreteness of the coefficients. This is the topology transfer in the real degree-two case of Kazhdan and Patterson, *Metaplectic forms*, §0.1, printed pp. 41–42 (PDF pp. 8–9). [DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)

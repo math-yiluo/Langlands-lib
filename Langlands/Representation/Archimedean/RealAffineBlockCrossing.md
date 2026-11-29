@@ -1,0 +1,7 @@
+# Affine crossings on real standard blocks
+
+An inclusion of real compact-finite standard modules that preserves the functions at both the base and the unit shift also intertwines the affine Lie actions. The two ways to include and then transfer a vector agree on the orthogonal group. The real Lie actions at both exponents are genuine right derivatives on the functions, so they commute with the corresponding inclusions. Transport and subtraction give the affine identity.
+
+`IsWordRestriction` describes a pair of standard block models inside the character words of their expanded lists. It requires inclusions for the exponent shifts and landing of the forward and opposite words on one neighborhood of zero. The restricted maps agree with the two words after their output inclusions on that neighborhood. Injectivity of the inclusions transfers compact and affine Lie equivariance and both scalar composition identities. The exponent is the sum of the scalar reciprocal orders of the original word.
+
+`RealAffineAdjacentBlockCrossingStatement` supplies the restriction data for any adjacent pair with distinct slopes. For two characters the inclusions are identities. For a mixed pair the character-first word and its reverse use the two landings in `RealAffineCrossingWindows`. For two induced blocks the reverse uses the other ordering of the middle crossings on the exchanged pair. The shifted inclusions follow because each position character of an induced block inherits its exponent increment.

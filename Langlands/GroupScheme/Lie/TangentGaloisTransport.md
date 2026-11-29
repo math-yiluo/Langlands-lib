@@ -1,0 +1,5 @@
+# Galois transport of tangent submodules
+
+Let `K/k` be a field extension and `G` an affine group scheme over `k`. For each `k`-automorphism of `K`, `Langlands.GroupScheme.Lie.TangentGaloisTransportStatement` identifies the tangent submodule of the translated all-test subgroup functor of `G_K` with the semilinear translate of the original tangent submodule. It applies to the root subgroups and their Lie lines in the proof of Theorem 6.30 of Platonov and Rapinchuk, *Algebraic Groups and Number Theory*, §6.8, printed p. 387.
+
+The comparison uses the test algebra of dual numbers. The coefficient automorphism on both coefficients defines a `K`-algebra isomorphism from the ordinary test algebra to the one with the twisted scalar structure. Transporting a tangent vector and then using the twisted-test point agrees with restricting its original point along that isomorphism. Membership in the subgroup functor is equivalent over the two isomorphic tests. When `G` is locally of finite type over `k`, `baseChangeGaloisEquiv_lie` shows that the same semilinear equivalence preserves the Lie bracket.

@@ -1,4 +1,5 @@
 import Mathlib.LinearAlgebra.RootSystem.Base
+import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 import Langlands.LinearAlgebra.RootReflectionCoefficients
 
 /-! # The Casimir identity for root data of type `E₈` -/
@@ -137,6 +138,42 @@ private theorem card_negative_coeff_endpoint :
     Fintype.card {a : Fin 240 // coeff a 7 < 0} = 57 := by
   decide +kernel
 
+/-- Integral coefficients of the highest root in the Mathlib `E₈` numbering. -/
+def highestRootCoefficients : Fin 8 → ℤ := ![2, 3, 4, 6, 5, 4, 3, 2]
+
+private def highestIndex : Fin 240 := 239
+
+private def negativeEndpointIndex : Fin 240 := (simpleIndex 7).rev
+
+private def risingVertex (a : Fin 240) : Fin 8 :=
+  ((List.finRange 8).find? fun m => decide (code a < reflectedCode a m)).getD 0
+
+private def risingFaceVertex (a : Fin 240) : Fin 8 :=
+  ((List.finRange 7).map Fin.castSucc |>.find? fun m =>
+    decide (code a < reflectedCode a m)).getD 0
+
+private theorem coeff_highestIndex : coeff highestIndex = highestRootCoefficients := by
+  decide +kernel
+
+private theorem pairing_highestIndex (m : Fin 8) :
+    pairing highestIndex m = if m = 7 then 1 else 0 := by
+  revert m
+  decide +kernel
+
+set_option maxHeartbeats 1600000 in
+private theorem risingVertex_spec (a : Fin 240) :
+    a = highestIndex ∨ a.val < (reflIndex a (risingVertex a)).val := by
+  revert a
+  decide +kernel
+
+set_option maxHeartbeats 1600000 in
+private theorem risingFaceVertex_spec (a : Fin 240) (ha : coeff a 7 = -1) :
+    a = negativeEndpointIndex ∨
+      risingFaceVertex a ≠ 7 ∧ coeff (reflIndex a (risingFaceVertex a)) 7 = -1 ∧
+        a.val < (reflIndex a (risingFaceVertex a)).val := by
+  revert a
+  decide +kernel
+
 section RootDatum
 
 variable {ι M N : Type*} [AddCommGroup M] [AddCommGroup N] (P : RootDatum ι M N)
@@ -252,6 +289,100 @@ private theorem exists_rootEquiv [Finite ι] [P.IsReduced] (b : P.Base)
     obtain ⟨a, hr, -⟩ := exists_coeff hA b hsupp r
     exact ⟨a, P.root.injective (by rw [hf₁, hr])⟩
   exact ⟨Equiv.ofBijective f ⟨hinj, hsurj⟩, fun a => ⟨hf₁ a, hf₂ a⟩⟩
+
+private theorem rootEquiv_reflIndex (e : Fin 240 ≃ ι)
+    (he : ∀ a, P.root (e a) = combination P s (coeff a) ∧ P.coroot (e a) = cocomb P s (coeff a))
+    (a : Fin 240) (m : Fin 8) : e (reflIndex a m) = P.reflectionPerm (s m) (e a) := by
+  apply P.root.injective
+  rw [(he _).1, coeff_reflIndex, (reflectionPerm_spec hA (he a).1 (he a).2 m).1]
+
+omit hA in
+private theorem exists_aut_to_index_of_increase (e : Fin 240 ≃ ι)
+    (hrefl : ∀ a m, e (reflIndex a m) = P.reflectionPerm (s m) (e a))
+    (W : Subgroup P.Aut) (A : Fin 240 → Prop) (last : Fin 240)
+    (hstep : ∀ a, A a → a ≠ last → ∃ m,
+      RootPairing.Equiv.reflection P (s m) ∈ W ∧
+        A (reflIndex a m) ∧ a.val < (reflIndex a m).val)
+    (a : Fin 240) (ha : A a) : ∃ w ∈ W, w.indexEquiv (e a) = e last := by
+  classical
+  induction hn : 239 - a.val using Nat.strong_induction_on generalizing a with
+  | h n ih =>
+    by_cases hlast : a = last
+    · subst a
+      exact ⟨1, W.one_mem, rfl⟩
+    obtain ⟨m, hm, hA', hlt⟩ := hstep a ha hlast
+    have hab := (reflIndex a m).isLt
+    obtain ⟨w, hw, he⟩ := ih _ (by omega) _ hA' rfl
+    let r := RootPairing.Equiv.reflection P (s m)
+    have hmul : (w * r).indexEquiv = w.indexEquiv * r.indexEquiv :=
+      (RootPairing.Equiv.indexHom P).map_mul w r
+    refine ⟨w * r, W.mul_mem hw hm, ?_⟩
+    rw [hmul, Equiv.Perm.mul_apply]
+    change w.indexEquiv (P.reflectionPerm (s m) (e a)) = _
+    rwa [← hrefl]
+
+/-- In a reduced `E₈` datum, every root can be moved to the highest root.
+If a second root pairs to minus one with the first, the same element can
+move the second to the negative long-arm endpoint. -/
+theorem exists_weyl_highest_and_negativeEndpoint [Finite ι] [P.IsReduced] (b : P.Base)
+    (hs : ∀ k, s k ∈ b.support) (hsupp : ∀ i ∈ b.support, ∃ k, s k = i) (x : ι) :
+    (∃ w ∈ P.weylGroup,
+      P.root (w.indexEquiv x) = combination P s highestRootCoefficients) ∧
+    ∀ y : ι, P.pairing y x = -1 → ∃ w ∈ P.weylGroup,
+      P.root (w.indexEquiv x) = combination P s highestRootCoefficients ∧
+      P.root (w.indexEquiv y) = -P.root (s 7) := by
+  classical
+  obtain ⟨e, he⟩ := exists_rootEquiv hA b hs hsupp
+  have hreflect := rootEquiv_reflIndex hA e he
+  have htheta : P.root (e highestIndex) = combination P s highestRootCoefficients := by
+    rw [(he highestIndex).1, coeff_highestIndex]
+  have hendpoint : P.root (e negativeEndpointIndex) = -P.root (s 7) := by
+    rw [(he negativeEndpointIndex).1, negativeEndpointIndex, coeff_neg, coeff_simpleIndex,
+      combination_neg, combination_single]
+  obtain ⟨w, hw, hwx⟩ := exists_aut_to_index_of_increase e hreflect P.weylGroup
+    (fun _ => True) highestIndex (fun a _ ha => ⟨risingVertex a, P.reflection_mem_weylGroup _,
+      trivial, (risingVertex_spec a).resolve_left ha⟩) (e.symm x) trivial
+  rw [Equiv.apply_symm_apply] at hwx
+  refine ⟨⟨w, hw, hwx ▸ htheta⟩, ?_⟩
+  intro y hy
+  have hy' : P.pairing (w.indexEquiv y) (e highestIndex) = -1 := by
+    rw [← hwx, RootPairing.Hom.pairing w.toHom]
+    exact hy
+  have hpair (a : Fin 240) : P.pairing (e a) (e highestIndex) = coeff a 7 := by
+    rw [← RootPairing.root_coroot_eq_pairing, (he a).1, (he highestIndex).2]
+    simp only [combination, map_sum, map_zsmul, LinearMap.sum_apply,
+      LinearMap.smul_apply, smul_eq_mul, toLinearMap_root_cocomb hA]
+    change (∑ k, coeff a k * pairing highestIndex k) = coeff a 7
+    simp [pairing_highestIndex]
+  let W := P.weylGroup ⊓ (MulAction.stabilizer (Equiv.Perm ι) (e highestIndex)).comap
+    (RootPairing.Equiv.indexHom P)
+  have hfix (m : Fin 8) (hm : m ≠ 7) : RootPairing.Equiv.reflection P (s m) ∈ W := by
+    refine ⟨P.reflection_mem_weylGroup _, ?_⟩
+    change P.reflectionPerm (s m) (e highestIndex) = e highestIndex
+    have hzero : P.pairing (e highestIndex) (s m) = 0 := by
+      rw [← RootPairing.root_coroot_eq_pairing, (he highestIndex).1,
+        toLinearMap_combination_coroot hA]
+      change pairing highestIndex m = 0
+      simp [pairing_highestIndex, hm]
+    apply P.root.injective
+    rw [P.root_reflectionPerm, P.reflection_apply_root, hzero, zero_smul, sub_zero]
+  let a := e.symm (w.indexEquiv y)
+  have ha : coeff a 7 = -1 := by
+    rw [← hpair, show e a = w.indexEquiv y from e.apply_symm_apply _]
+    exact hy'
+  obtain ⟨v, hv, hvy⟩ := exists_aut_to_index_of_increase e hreflect W
+    (fun a => coeff a 7 = -1) negativeEndpointIndex (fun r hr hlast => by
+      obtain ⟨hm, hr', hlt⟩ := (risingFaceVertex_spec r hr).resolve_left hlast
+      exact ⟨risingFaceVertex r, hfix _ hm, hr', hlt⟩) a ha
+  change v ∈ P.weylGroup ∧ v.indexEquiv (e highestIndex) = e highestIndex at hv
+  have hmul : (v * w).indexEquiv = v.indexEquiv * w.indexEquiv :=
+    (RootPairing.Equiv.indexHom P).map_mul v w
+  rw [show e a = w.indexEquiv y from e.apply_symm_apply _] at hvy
+  refine ⟨v * w, P.weylGroup.mul_mem hv.1 hw, ?_, ?_⟩
+  · rw [hmul, Equiv.Perm.mul_apply, hwx, hv.2]
+    exact htheta
+  · rw [hmul, Equiv.Perm.mul_apply, hvy]
+    exact hendpoint
 
 /-- A reduced `E₈` root datum has 240 roots. For a cocharacter pairing to one with the
 long-arm endpoint (vertex seven) and to zero with the other simple roots, 57 roots

@@ -41,7 +41,7 @@ private theorem expUnit_add (x y : ℝ) : expUnit (x + y) = expUnit x * expUnit 
   simp only [coe_expUnit, Units.val_mul, NNReal.coe_mul, Real.exp_add]
 
 omit [IsAffine G.X.left] in
-private theorem logarithmicPoint_add (x y : (ULift.{u} (Fin r) → ℝ)) :
+theorem logarithmicPoint_add (x y : (ULift.{u} (Fin r) → ℝ)) :
     logarithmicPoint F G T i e (x + y) =
       logarithmicPoint F G T i e x * logarithmicPoint F G T i e y := by
   simp only [logarithmicPoint_apply, Pi.add_apply, expUnit_add]
@@ -49,7 +49,7 @@ private theorem logarithmicPoint_add (x y : (ULift.{u} (Fin r) → ℝ)) :
     (fun j => expUnit (x j)) * (fun j => expUnit (y j)) from rfl, map_mul, map_mul]
 
 omit [IsAffine G.X.left] in
-private theorem logarithmicPoint_zero : logarithmicPoint F G T i e 0 = 1 := by
+theorem logarithmicPoint_zero : logarithmicPoint F G T i e 0 = 1 := by
   have he : (fun _ : ULift.{u} (Fin r) => expUnit 0) = 1 := by
     funext j
     apply Units.ext

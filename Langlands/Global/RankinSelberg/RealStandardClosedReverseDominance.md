@@ -1,0 +1,5 @@
+# Closed reverse operators by strict Langlands dominance
+
+`RealStandardClosedReverseDominanceStatement` derives the existence of closed real standard reverse operators from strict dominance for proper irreducible subquotients in universe zero. This follows the induction on Langlands constituents in Casselman's *Canonical extensions of Harish-Chandra modules to representations of G*, Theorem 10.4.
+
+Fix the unordered position exponent support. An irreducible subquotient of a proper stable subspace has an ordered standard presentation by the Langlands quotient theorem. The shared subquotient identifies the two position exponent supports. Strict dominance then places the new presentation below the original list in the well-founded order at that support. The induction hypothesis supplies its closed reverse operator. The Langlands quotient factorization and the passage to scalar series give smooth comparison for this irreducible module. The reciprocal jet argument closes the reverse operator for the original list. The final theorem combines this result with compact Dirac approximation to derive the word-seminorm bound in its three carrier universes.

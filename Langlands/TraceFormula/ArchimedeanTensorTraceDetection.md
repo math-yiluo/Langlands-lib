@@ -1,0 +1,7 @@
+# A smooth archimedean convolution tensor with nonzero twisted trace
+
+`ArchimedeanTensorTraceDetectionStatement` concerns a topologically irreducible unitary representation of the infinite adelic matrix group and a surjective bounded operator \(A\) on its Hilbert space. It assumes that smooth compactly supported tests act by trace-class operators. With any product Haar measure, some pure smooth tensor has nonzero trace after composing its operator with \(A\). Each local factor of the tensor is a single convolution of two smooth compactly supported tests.
+
+Choose normalized smooth weights in the real or complex completion charts and multiply them to give a tensor \(\kappa\) with integral and absolute integral one. The local supports lie in a product neighborhood on which the action moves a fixed nonzero vector \(v\) by less than \(\|v\|/3\). For \(T=\sigma(\kappa)\), the integrated norm bound gives \(\|T\|\le 1\) and the support estimate gives \(\|Tv-v\|\le\|v\|/3\). Thus \(T^2v\ne 0\). Surjectivity of \(A\) gives \(T^2A\ne 0\), and trace class of \(T\) gives trace class of \(T^2A\).
+
+Trace detection supplies \(g\) with \(\operatorname{tr}(\sigma(g)T^2A)\ne 0\). The left translate of \(\kappa*\kappa\) by \(g\) has integrated action \(\sigma(g)T^2\). Product Haar integration identifies it with the tensor of the left-translated local squares. Each translated square is the convolution of the translated local seed with the original local seed. Smoothness and compact support hold in the same local charts.

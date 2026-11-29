@@ -1,0 +1,9 @@
+# Continuous smooth extension of a real principal-series embedding
+
+`RealPrincipalSeriesReverseWordBoundStatement` assumes the quantitative scalar compact Dirac estimate and the forward scalar principal-series word bound. Let an admissible real Harish-Chandra module be realized as the full compact-finite part of a genuinely smooth Banach representation. For a compact and Lie equivariant map \(B\) from that module into a rank-matched scalar principal series, the supremum norm of its compact profile is bounded by a constant times the sum of finitely many genuine word seminorms in the given Banach realization. The map extends to a continuous full-group intertwiner of the genuine smooth carriers. If the algebraic \(B\) is injective, the continuous extension is injective.
+
+The underlying vector of the given realization supplies a norm on the algebraic module. Its image in the Banach carrier is dense by smooth-vector density and compact-finite density. The reverse degree estimate bounds the compact profile on the filtration cut out by its matrix-entry degree. These layers are exhaustive because the profiles are compact-finite. `realBanachProfileApproximation` gives the polynomial approximants in the original norm.
+
+`polynomialFiltrationWordBound` sums the iterated approximation errors along dyadic scales. The Lie equivariance of the given realization identifies each resulting operator word norm with the genuine word seminorm. The compact-finite comparison for the scalar series identifies the output norm with its compact profile's sup norm, so `realSmoothIntertwinerWordExtension` applies. Finally a closed compact-invariant kernel has dense compact-finite vectors. Its compact-finite part vanishes when \(B\) is injective, which proves smooth injectivity.
+
+This is the reverse norm comparison for an algebraic Casselman embedding. It uses the Haar transpose and the scalar compact Dirac estimate to control the topology on the source of that embedding.

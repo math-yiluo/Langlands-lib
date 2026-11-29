@@ -11,7 +11,9 @@ imports are unchanged.
 The proposition is an implication. Assuming
 `RationalCuspidalJacquetFactorExtractionStatement.{u, v}`, it concludes
 `RationalMaximalCuspidalJacquetDetectionStatement.{u, v}`. This proof does not
-prove the extraction proposition, which the Library does not prove.
+prove the extraction proposition; `rationalCuspidalJacquetFactorExtraction`
+([RationalCuspidalJacquetFactorProof](RationalCuspidalJacquetFactorProof.md))
+proves it.
 
 ## The argument
 

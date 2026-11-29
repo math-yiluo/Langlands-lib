@@ -59,7 +59,8 @@ variable {m r : ℕ} {F : Type*} [Field F]
 def typeARootPoint (α : TypeARoot m) (t : F) : SpecialLinearGroup (Fin m) F :=
   transvection α.property t
 
-private theorem transvection_commutator_consecutive (i j k : Fin m)
+/-- The matrix commutator of two consecutive root transvections. -/
+theorem transvection_commutator_consecutive (i j k : Fin m)
     (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (t u : F) :
     ⁅transvection hij t, transvection hjk u⁆ = transvection hik (t * u) := by
   have hm : transvection hij t * transvection hjk u =
@@ -73,7 +74,8 @@ private theorem transvection_commutator_consecutive (i j k : Fin m)
   rw [commutatorElement_def, hm]
   group
 
-private theorem transvection_commutator_disjoint (i j k l : Fin m)
+/-- Roots with no concatenated pair of endpoints give commuting transvections. -/
+theorem transvection_commutator_disjoint (i j k l : Fin m)
     (hij : i ≠ j) (hkl : k ≠ l) (hjk : j ≠ k) (hli : l ≠ i) (t u : F) :
     ⁅transvection hij t, transvection hkl u⁆ = 1 := by
   apply commutatorElement_eq_one_iff_mul_comm.mpr

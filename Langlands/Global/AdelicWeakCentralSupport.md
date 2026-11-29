@@ -1,0 +1,9 @@
+# Central restriction of weak constant-term exponents
+
+`weakCentralSupport` applies to an automorphic function that equals its own full-group weak constant term. Every nonzero component of an exponent decomposition of its constant term along a standard parabolic has a normalized character of absolute value one on the lifted ambient positive split centre.
+
+Fix a positive central point and its lift to the parabolic. Each full-group unitary generalized exponent gives a power of a shift difference that kills its component. The ordered shift identity for the actual constant term carries this equation to the induced shift at the lift. The top half modulus is one, so the eigenvalues of these shifts have absolute value one. By linearity the constant term belongs to the span of generalized eigenspaces with eigenvalues of absolute value one. Its parabolic exponent components with other eigenvalue moduli sum to zero by disjointness of the two eigenspace spans. Directness of the normalized parabolic exponents makes each of those components zero. The nested half-modulus identity gives half modulus one at the lift, so the same conclusion holds for the normalized characters.
+
+`normOneWeakComparisonOfTopUnitary` compares two such functions that agree on norm-one points. Discarding zero components leaves finite label sets to which the central restriction result applies. The positive norm-one separation lemma gives one shift for their union. The norm-one comparison of weak constant terms then gives equality on the norm-one subgroup for the supplied weak terms along the given parabolic.
+
+These results use Delorme's weak exponent convention in Definition 3.7 and the nested weak-term comparison of Lemma 3.8 in the lower-Levi argument following (7.23). [Patrick Delorme, *On the spectral theorem of Langlands*, Advances in Mathematics 426 (2023), 109107](https://doi.org/10.1016/j.aim.2023.109107).

@@ -75,15 +75,17 @@ and the budget statement, at the same universes, together imply
 
 `RationalMaximalCuspidalJacquetDetectionFromExtractionStatement.{u, v}`. The
 published proposition `RationalCuspidalJacquetFactorExtractionStatement.{u, v}`
-implies the detection statement at the same universes. The Library does not
-prove that proposition. Let `π` be a subquotient of the
+implies the detection statement at the same universes. That proposition is
+proved by `rationalCuspidalJacquetFactorExtraction` in the module
+`RationalCuspidalJacquetFactorProof`. Let `π` be a subquotient of the
 induction of an irreducible cuspidal representation, and let `τ` be an actual
 irreducible cuspidal factor of a standard Jacquet module of `π`. The
 proposition then supplies one rational point `n` with an actual root
 association and an actual isomorphism of `τ` with the conjugate of the
 inducing representation by `n`. Its point normalizer and centralizer premises
-`hN` and `hZ` are not premises of the implication. The intended proof
-discharges them with the published proof `rationalWeylComparison`.
+`hN` and `hZ` are not premises of the implication. Its proof
+`rationalMaximalCuspidalJacquetDetectionFromExtraction` discharges them with
+the published proof `rationalWeylComparison`.
 
 ## Intended use and provenance
 
@@ -131,16 +133,19 @@ The represented-parabolic analogue of the combined inputs is the published
 It concerns arbitrary represented maximal parabolics, not the actual standard
 families of this target, and it is not used here.
 
-## What remains open
+## Where the propositions are proved
 
 This module proves nothing. The two implications are proved in separate
 modules: `rationalRankOneLengthTwoFromInputs` in
 `RationalRankOneLengthInputsProof` and
 `rationalMaximalCuspidalJacquetDetectionFromExtraction` in
 `RationalMaximalCuspidalDetectionProof`. Of the two input statements, the
-budget statement is proved (`rationalMaximalCuspidalJacquetBudget`); the
-detection statement is not proved in the Library. The budget
-statement needs the geometric lemma for the actual standard families and the
-coatom count. The extraction statement used by the last implication needs
-the same geometric lemma. These are representation-theoretic obligations.
-They are not part of the external Chapter V structural boundary.
+budget statement is proved (`rationalMaximalCuspidalJacquetBudget`). The
+detection statement follows by applying
+`rationalMaximalCuspidalJacquetDetectionFromExtraction` to the extraction
+proof `rationalCuspidalJacquetFactorExtraction` (module
+`RationalCuspidalJacquetFactorProof`); this module does not prove it. The
+budget proof uses the geometric lemma for the actual standard families and
+the coatom count. The extraction proof uses the same geometric lemma. These
+are representation-theoretic results proved in the Library. They are not
+part of the external Chapter V structural boundary.

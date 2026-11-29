@@ -39,7 +39,8 @@ private theorem regular_of_eq_dynamicParabolic
   rw [map_neg, LinearMap.neg_apply] at hq
   exact hν α hα (le_antisymm (neg_nonneg.mp hq) hp)
 
-private theorem isGeometricBorel_of_regular_of_isSplitTorus
+/-- A Borel defined by a regular cocharacter of a split maximal torus is geometric. -/
+theorem isGeometricBorel_of_regular_of_isSplitTorus
     (hG : IsConnectedReductive G) (hT : IsSplitTorus T.toGrp) (ht : IsMaximalTorus t)
     (ν : cocharacterLattice T) (hν : IsRegularCocharacter t ν) {j : B ⟶ G}
     (hj : IsClosedSubgroup j)

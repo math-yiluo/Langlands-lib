@@ -1,5 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.LocalSplitTopology
 import Langlands.Covering.KazhdanPatterson.PowerNeighborhoods
+import Langlands.GroupTheory.NilpotentPowerSection
 import Mathlib.Algebra.Group.Conj
 
 /-! # Local agreement of splittings in a finite-exponent central extension -/
@@ -12,12 +13,6 @@ open scoped Topology
 variable {E G : Type*} [Group E] [Group G]
 variable {e : ℕ} {π : E →* G}
 
-private theorem lift_pow_eq (hc : π.ker ≤ Subgroup.center E)
-    (hk : ∀ z ∈ π.ker, z ^ e = 1) {x y : E} (hxy : π x = π y) : x ^ e = y ^ e := by
-  have hker : x / y ∈ π.ker := by simp [hxy]
-  have hcomm : Commute (x / y) y := (Subgroup.mem_center_iff.mp (hc hker) y).symm
-  simpa only [div_mul_cancel, hk _ hker, one_mul] using hcomm.mul_pow e
-
 /-- Two homomorphisms with the same projection agree near the identity whenever
 small elements in the domain have arbitrarily small roots. -/
 theorem eventually_eq_lifts_of_powerMapOpenAtOne {A : Type*} [Group A] [TopologicalSpace A]
@@ -29,7 +24,7 @@ theorem eventually_eq_lifts_of_powerMapOpenAtOne {A : Type*} [Group A] [Topologi
   change ∀ᶠ a in 𝓝 (1 : A), s (a ^ e) = t (a ^ e)
   exact Eventually.of_forall fun a => by
     rw [map_pow, map_pow]
-    exact lift_pow_eq hc hk (DFunLike.congr_fun hp a)
+    exact pow_eq_of_map_eq_of_central_kernel e π hc hk (DFunLike.congr_fun hp a)
 
 /-- The agreement subgroup of two such homomorphisms is open. -/
 theorem isOpen_eqLocus_of_powerMapOpenAtOne {A : Type*} [Group A] [TopologicalSpace A]

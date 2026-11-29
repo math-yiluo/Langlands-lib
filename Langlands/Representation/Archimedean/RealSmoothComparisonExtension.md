@@ -1,0 +1,5 @@
+# Extension of smooth comparison across real Harish-Chandra submodules
+
+`RealSmoothComparison` asks for surjectivity of every continuous equivariant injection of genuine smooth Banach carriers from a realization of the given algebraic module, when the injection is onto on compact-finite vectors. `RealSmoothComparisonExtensionStatement` proves that this property is preserved by an extension of real admissible Harish-Chandra modules.
+
+Realize the stable algebraic submodule by its norm closure in each Banach model. The restriction of the comparison is injective and onto on compact-finite vectors, so the comparison property of the submodule makes it surjective. The original comparison therefore descends to the genuine smooth carriers of the two Banach quotients. Compact-finite exactness identifies the source quotient with the algebraic quotient by the stated submodule. Its comparison property makes the quotient map between the two realizations surjective. The original map is surjective by lifting first in the quotient and then in the invariant subspace.

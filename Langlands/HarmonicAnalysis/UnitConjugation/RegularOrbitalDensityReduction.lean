@@ -231,11 +231,12 @@ theorem comp_extendTest_mem_centerOrthogonalNilpotentInvariant
   rw [show X = ((⟨X, hXV⟩ : centerOrthogonal F A) : A) from rfl, extendTest_apply_coe,
     hβ _ hXN, mul_zero]
 
-/-- **The final step of Harish-Chandra's proof (Lemma 3.15 and the homogeneity argument),
-on `V`.** When `A` is not commutative, every nilpotent invariant distribution on `V` annihilates
-the `D₀` of `V`. -/
-theorem centerOrthogonalNilpotentInvariant_apply_eq_zero_of_ne_top
-    (hP1 : LieAlgebraRegularOrbitalFourierStabilityStatement.{u, v})
+/-- The homogeneity argument on `V` uses Fourier stability on this space. -/
+theorem centerOrthogonalNilpotentInvariant_apply_eq_zero_of_fourier_stable
+    (hStable : ∀ [MeasurableSpace (centerOrthogonal F A)] [BorelSpace (centerOrthogonal F A)]
+      (ψ : UnitaryAdditiveCharacter F) (μV : AdditiveHaarMeasure (centerOrthogonal F A))
+      {γ : SchwartzBruhat (centerOrthogonal F A)}, CenterOrthogonalVanishing F A γ →
+        CenterOrthogonalVanishing F A (centerOrthogonalFourier ψ μV γ))
     (hP2a : LieAlgebraNilpotentInvariantSpanStatement.{u, v})
     (hP2b : LieAlgebraNilpotentOrbitalHomogeneityStatement.{u, v})
     (hP3 : LieAlgebraCentralNilpotentDensityStatement.{u, v})
@@ -246,20 +247,15 @@ theorem centerOrthogonalNilpotentInvariant_apply_eq_zero_of_ne_top
     {β : SchwartzBruhat (centerOrthogonal F A)} (hβ : CenterOrthogonalVanishing F A β) :
     R β = 0 := by
   classical
-  borelize A
-  let : MeasurableSpace (centerSubmodule F A) := borel _
-  have : BorelSpace (centerSubmodule F A) := ⟨rfl⟩
   let : MeasurableSpace (centerOrthogonal F A) := borel _
   have : BorelSpace (centerOrthogonal F A) := ⟨rfl⟩
-  have : IsFiniteDimensionalOverLocalField F A := ⟨inferInstance, inferInstance⟩
-  obtain ⟨α, hα1, hαint⟩ := exists_centerBump (F := F) (A := A)
+  obtain ⟨α, hα1, _⟩ := exists_centerBump (F := F) (A := A)
   obtain ⟨ψ⟩ := nonempty_unitaryAdditiveCharacter F
-  let μz : Measure (centerSubmodule F A) := Measure.addHaar
   let μV : AdditiveHaarMeasure (centerOrthogonal F A) :=
     ⟨Measure.addHaar, inferInstance, inferInstance⟩
   let Fv := centerOrthogonalFourier ψ μV
   have hFst : ∀ γ, CenterOrthogonalVanishing F A γ → CenterOrthogonalVanishing F A (Fv γ) :=
-    fun γ hγ => hγ.fourier hP1 ψ μz μV (hαint μz)
+    fun _ hγ => hStable ψ μV hγ
   obtain ⟨C, hC, hinv⟩ : ∃ C : ℝ, 0 < C ∧
       ∀ (γ : SchwartzBruhat (centerOrthogonal F A)) (Y : centerOrthogonal F A),
         Fv (Fv γ) Y = (C : ℂ) * γ (-Y) := by
@@ -356,6 +352,29 @@ theorem centerOrthogonalNilpotentInvariant_apply_eq_zero_of_ne_top
   | zero => rfl
   | add x y _ _ hx hy => rw [LinearMap.add_apply, hx, hy, add_zero]
   | smul a x _ hx => rw [LinearMap.smul_apply, hx, smul_zero]
+
+/-- With the full Fourier stability premise, the homogeneity argument gives nilpotent
+annihilation on the trace-orthogonal complement for a noncommutative algebra. -/
+theorem centerOrthogonalNilpotentInvariant_apply_eq_zero_of_ne_top
+    (hP1 : LieAlgebraRegularOrbitalFourierStabilityStatement.{u, v})
+    (hP2a : LieAlgebraNilpotentInvariantSpanStatement.{u, v})
+    (hP2b : LieAlgebraNilpotentOrbitalHomogeneityStatement.{u, v})
+    (hP3 : LieAlgebraCentralNilpotentDensityStatement.{u, v})
+    (hIH : ∀ (B : Type v) [Ring B] [Algebra F B] [FiniteDimensional F B] [IsSemisimpleRing B],
+      finrank F B < finrank F A → RegularOrbitalDensityFor F B)
+    (hA : Subalgebra.center F A ≠ ⊤)
+    {R : Distribution (centerOrthogonal F A)} (hR : R ∈ centerOrthogonalNilpotentInvariant F A)
+    {β : SchwartzBruhat (centerOrthogonal F A)} (hβ : CenterOrthogonalVanishing F A β) :
+    R β = 0 := by
+  refine centerOrthogonalNilpotentInvariant_apply_eq_zero_of_fourier_stable ?_ hP2a hP2b hP3
+    hIH hA hR hβ
+  intro _ _ ψ μV γ hγ
+  borelize A
+  let : MeasurableSpace (centerSubmodule F A) := borel _
+  let : BorelSpace (centerSubmodule F A) := ⟨rfl⟩
+  obtain ⟨α, _, hαint⟩ := exists_centerBump (F := F) (A := A)
+  let μz : Measure (centerSubmodule F A) := Measure.addHaar
+  exact hγ.fourier hP1 ψ μz μV (hαint μz)
 
 end Noncommutative
 
@@ -475,6 +494,32 @@ theorem centerOrthogonalNilpotentInvariant_apply_eq_zero
 
 end Final
 
+/-- Central translate reduction upgrades nilpotent annihilation on `V` to regular orbital
+density on `A`, given the smaller-algebra hypothesis. -/
+theorem regularOrbitalDensityFor_of_centerOrthogonalDensity {F : Type u} [Field F] [ValuativeRel F]
+    [TopologicalSpace F] [IsNonarchimedeanLocalField F] [CharZero F]
+    (hP3 : LieAlgebraCentralNilpotentDensityStatement.{u, v})
+    (A : Type v) [Ring A] [Algebra F A] [FiniteDimensional F A] [IsSemisimpleRing A]
+    (hIH : ∀ (B : Type v) [Ring B] [Algebra F B] [FiniteDimensional F B] [IsSemisimpleRing B],
+      finrank F B < finrank F A → RegularOrbitalDensityFor F B)
+    (hV : ∀ [TopologicalSpace A] [IsModuleTopology F A] [MeasurableSpace Aˣ] [BorelSpace Aˣ],
+      haveI := IsModuleTopology.isTopologicalRing F A
+      ∀ R ∈ centerOrthogonalNilpotentInvariant F A,
+        ∀ β, CenterOrthogonalVanishing F A β → R β = 0) :
+    RegularOrbitalDensityFor F A := by
+  intro _ _ _ _
+  have : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
+  have : T2Space A := t2Space_of_finiteDimensional F A
+  intro f hf T hT
+  obtain ⟨α, hα, -⟩ := exists_centerBump (F := F) (A := A)
+  refine hP3 F A hIH f hf ?_ T hT
+  intro Z hZ S hS
+  obtain ⟨S₂, hS₂, hS₂eq⟩ := exists_centerOrthogonalNilpotentInvariant_of_translate hα hZ hS
+  rw [hS₂eq]
+  exact hV S₂ hS₂ _
+    (RegularOrbitalVanishing.centerOrthogonalVanishing_restrict
+      (hf.translate_central fun Y => (Subalgebra.mem_center_iff (R := F)).1 hZ Y))
+
 /-- **The inductive step.** If Theorem 3.1 holds for all semisimple algebras of smaller
 dimension, it holds for `A`: by Lemma 3.12 with central translates it suffices that every
 invariant distribution supported on `Z + N` annihilates `D₀`, and such a distribution is a
@@ -489,18 +534,12 @@ theorem regularOrbitalDensityFor_of_inputs {F : Type u} [Field F] [ValuativeRel 
     (hIH : ∀ (B : Type v) [Ring B] [Algebra F B] [FiniteDimensional F B] [IsSemisimpleRing B],
       finrank F B < finrank F A → RegularOrbitalDensityFor F B) :
     RegularOrbitalDensityFor F A := by
+  apply regularOrbitalDensityFor_of_centerOrthogonalDensity hP3 A hIH
   intro _ _ _ _
-  have : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
-  have : T2Space A := t2Space_of_finiteDimensional F A
-  intro f hf T hT
-  obtain ⟨α, hα, -⟩ := exists_centerBump (F := F) (A := A)
-  refine hP3 F A hIH f hf ?_ T hT
-  intro Z hZ S hS
-  obtain ⟨S₂, hS₂, hS₂eq⟩ := exists_centerOrthogonalNilpotentInvariant_of_translate hα hZ hS
-  rw [hS₂eq]
-  exact centerOrthogonalNilpotentInvariant_apply_eq_zero hP1 hP2a hP2b hP3 hIH hS₂
-    (RegularOrbitalVanishing.centerOrthogonalVanishing_restrict
-      (hf.translate_central fun Y => (Subalgebra.mem_center_iff (R := F)).1 hZ Y))
+  let : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
+  let : T2Space A := t2Space_of_finiteDimensional F A
+  intro R hR β hβ
+  exact centerOrthogonalNilpotentInvariant_apply_eq_zero hP1 hP2a hP2b hP3 hIH hR hβ
 
 /-- Theorem 3.1 for every algebra, by strong induction on the dimension. -/
 theorem regularOrbitalDensityFor_of_finrank_eq {F : Type u} [Field F] [ValuativeRel F]

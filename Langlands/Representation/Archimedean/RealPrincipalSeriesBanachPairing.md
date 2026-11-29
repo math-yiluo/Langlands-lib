@@ -1,0 +1,9 @@
+# Compact Haar evaluation of an extended principal-series transpose
+
+`RealPrincipalSeriesBanachPairingStatement` concerns real scalar principal series at positive rank. Suppose an admissible real Harish-Chandra module has a dense, injective smooth realization in a jointly continuous complex Banach representation and a compact and Lie equivariant map into a scalar principal series. Assume the word estimate for scalar principal series with the relevant target universe. The transpose extends to a continuous full-group intertwiner from genuine smooth vectors of the inverse-character series to genuine smooth vectors of the norm-continuous Banach contragredient.
+
+On each realized algebraic vector, the underlying functional of this extended transpose takes its value by integrating the product of the two compact profiles against Haar probability on the orthogonal group.
+
+The proof composes the algebraic Haar transpose with the identification of the two compact-finite duals. The supplied word estimate extends this composite by `realPrincipalSeriesSmoothExtension_of_wordBound`. Integration against the fixed compact profile is continuous in the compact sup norm. Evaluation on the fixed Banach vector is continuous in the norm of the dual. The two scalar functions of a smooth inverse-series vector agree on its dense compact-finite subspace by the algebraic evaluation identity, so they agree throughout the smooth space.
+
+The algebraic transpose uses the compact pairing in Casselman's subrepresentation theorem in quotient form. The extension and its scalar evaluation are the steps needed to test a translated principal-series vector against the original embedding. The underlying compact pairing and its algebraic covariance are developed in `RealPrincipalSeriesQuotientReduction`, `RealPrincipalSeriesDualityProof`, and `RealPrincipalSeriesTranspose`.

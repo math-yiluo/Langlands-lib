@@ -56,15 +56,17 @@ the invariant distributions on `V` and `J^V(N)` for the nilpotent invariant ones
    `S β = T f = 0`.
 
 2. **Fourier transform of a generator** (in
-   `centerOrthogonalNilpotentInvariant_apply_eq_zero_of_ne_top`, for `A` not commutative).
-   Fix Borel σ-algebras, Haar measures on `z` and `V`, a character `ψ`
-   (`nonempty_unitaryAdditiveCharacter`) and the Fourier transform `F_V` of `V`. By the
-   Lemma 3.16 premise, `F_V` maps `D₀(V)` into itself (`CenterOrthogonalVanishing.fourier`); by
+   `centerOrthogonalNilpotentInvariant_apply_eq_zero_of_fourier_stable`, for noncommutative `A`).
+   Fix a Borel σ-algebra, Haar measure on `V`, and a character `ψ`
+   (`nonempty_unitaryAdditiveCharacter`) and the Fourier transform `F_V` of `V`. Fourier
+   stability on `V` gives that `F_V` maps `D₀(V)` into itself. By
    Fourier inversion (`exists_pos_bicharacterFourier_bicharacterFourier`) and the dilation
    `β ↦ β(-·)` it maps `D₀(V)` onto itself. For `μ ∈ nilpotentOrbitals A`, put
    `R = μ ∘ extendTest α`, a nilpotent invariant distribution on `V`
    (`comp_extendTest_mem_centerOrthogonalNilpotentInvariant`), and `R̂ = R ∘ F_V`, invariant by
-   `fourier_pullback_centerOrthogonalConj`.
+   `fourier_pullback_centerOrthogonalConj`. The theorem
+   `centerOrthogonalNilpotentInvariant_apply_eq_zero_of_ne_top` obtains stability on `V`
+   from the Lemma 3.16 premise using `CenterOrthogonalVanishing.fourier`.
 
 3. **Lemma 3.15.** Let `W` be the span of the restrictions to `D₀(V)` of the generators
    `μ' ∘ extendTest α`; it is finite-dimensional, being contained in the image of the
@@ -95,13 +97,15 @@ the invariant distributions on `V` and `J^V(N)` for the nilpotent invariant ones
    `extendTest α β` at `0`, `ν(pt) β(0)`, vanishes and `β = 0`. Thus in both cases `J^V(N)`
    annihilates `D₀(V)` (`centerOrthogonalNilpotentInvariant_apply_eq_zero`).
 
-6. **Theorem 3.1 for `A`** (`regularOrbitalDensityFor_of_inputs`), given Theorem 3.1 for all
-   semisimple algebras of smaller dimension. For `T` invariant and `f ∈ D₀`, apply the
+6. **Theorem 3.1 for `A`**, given Theorem 3.1 for all semisimple algebras of smaller dimension.
+   The theorem `regularOrbitalDensityFor_of_centerOrthogonalDensity` uses nilpotent
+   annihilation on `V`. For `T` invariant and `f ∈ D₀`, apply the
    Lemma 3.12 premise: for central `Z` and `S` supported on `Z + N`,
    `S f = S₂((f(· + Z))|_V)` with `S₂ ∈ J^V(N)` as in step 1, and `(f(· + Z))|_V ∈ D₀(V)`
    (`RegularOrbitalVanishing.translate_central`,
-   `RegularOrbitalVanishing.centerOrthogonalVanishing_restrict`), so `S f = 0` by step 5. Hence
-   `T f = 0`.
+   `RegularOrbitalVanishing.centerOrthogonalVanishing_restrict`). Nilpotent annihilation
+   on `V` gives `S f = 0`, hence `T f = 0`. The theorem `regularOrbitalDensityFor_of_inputs`
+   supplies nilpotent annihilation by step 5.
 
 7. **Induction** (`regularOrbitalDensityFor_of_finrank_eq`): strong induction on
    `finrank F A`, over all semisimple algebras in the universe of `A`, gives Theorem 3.1 for

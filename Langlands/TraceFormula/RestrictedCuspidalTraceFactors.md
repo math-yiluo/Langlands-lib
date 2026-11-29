@@ -1,0 +1,5 @@
+# Fixed local factors of cuspidal traces
+
+`restrictedCuspidalTraceFactors` applies the restricted trace factorization to an irreducible closed cuspidal summand. Its ordinary witness fixes the local representations, their realization and uniqueness in the summand, the archimedean Hilbert representation, and the ordinary trace formula. For each compatible adelic automorphism preserving the summand, the same witness supplies twisted data on these local representations.
+
+Local uniqueness is expressed by an equivalence of representations. The proof equips the supplied linear equivalences with equivariance and turns the bijective local twisting maps into linear equivalences as well. Both records retain the original factorization equalities, with the test written as the restricted product of its archimedean factor and its finite factors. Outside the exceptional set the local integral subgroup has measure one and a one-dimensional fixed space. The twisted record enlarges that set so the local intertwiners fix those lines.

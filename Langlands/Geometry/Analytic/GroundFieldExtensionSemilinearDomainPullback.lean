@@ -168,7 +168,9 @@ variable {U : letI := e.normedAlgebra; Domain L (chartAlgebra K L A.presentation
   (c : Domain.FiniteRationalCover U)
 variable (σ : letI := e.normedAlgebra; ↥(domainCoverSectionSubgroup K L (A.presentation.atlas.algebra i) c))
 
-private theorem coefficientLocalDomain_admissible :
+/-- An automorphism in the finite-cover section subgroup makes the represented
+domain admissible for restriction of the tower comparison. -/
+theorem coefficientLocalDomain_admissible :
     letI := e.normedAlgebra
     letI := (coefficientFieldMap (e := e) (Subtype.val σ)).normedAlgebra
     letI := scalarTower_of_comp_eq e (coefficientFieldMap (Subtype.val σ)) e (comp_coefficientFieldMap (Subtype.val σ))

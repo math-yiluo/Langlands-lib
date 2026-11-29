@@ -18,8 +18,10 @@ propositions. The module proves the published reduction proposition
 implication `RationalSupportCategoryZeroDetectionStatement.{u, v} →
 RationalSupportCategoryExactnessDetectionStatement.{u, v}`. It proves neither
 the premise nor `RationalSupportCategoryExactnessDetectionStatement.{u, v}`
-unconditionally, and the Library proves neither. An unconditional exactness
-theorem by this route needs a proof of rational zero detection.
+unconditionally. An unconditional exactness theorem by this route needs a
+proof of rational zero detection, such as `rationalSupportCategoryZeroDetection`
+in the module
+[`RationalSupportCategoryZeroDetection`](RationalSupportCategoryZeroDetection.md).
 
 Remark, not formalized here: the premise cannot simply be dropped, because
 exactness detection implies zero detection. Take `f : 0 ⟶ E` and `g : E ⟶ 0`.
@@ -130,8 +132,7 @@ The subobject and quotient witnesses and the image, kernel and quotient
 constructions are listed in the generic reduction's Markdown.
 
 None of these declarations uses the Langlands classification, independence
-of characters, a geometric lemma or adjointness. The zero-detection premise
-is not proved in the Library. This reduction
+of characters, a geometric lemma or adjointness. This reduction
 uses nothing from Aubert's Proposition 3.2.
 
 ## Sources

@@ -1,0 +1,7 @@
+# Characteristic pairing increments from simple-root decay
+
+`characteristicPairingRootDecay` concerns the actual unshifted characteristic pairing of two continuous rational-invariant functions. It assumes that their full norm-one pairing is integrable. The first function has Siegel decay in each designated simple-root logarithm, with polynomial growth in a common upper bound for the other logarithms. The second function has logarithmic Siegel chamber growth. Both estimates carry the square root of the Siegel modulus.
+
+Each proper shell has an omitted simple root. Its presenting points admit rational translates in a common norm-one Siegel set, where a positive torus point precedes a uniformly compact right factor. The omitted root logarithm exceeds the sector margin times the starting cutoff norm. All simple-root logarithms have a common upper bound linear in that norm. The logarithmic height of the torus point is consequently bounded linearly in the same norm. Rational invariance lets the proof evaluate both functions at these translates.
+
+The product estimate has the squared minimal half modulus as its weight. The omitted root gives a positive exponential rate and half that rate absorbs the polynomial growth. The proper-shell increment theorem integrates this bound and produces the comparable characteristic increment. This is the shell argument in Delorme, *On the spectral theorem of Langlands* (2023), (7.14)–(7.22), with simple-root decay of the first function as the analytic input. [Delorme 2023](https://doi.org/10.1016/j.aim.2023.109107)

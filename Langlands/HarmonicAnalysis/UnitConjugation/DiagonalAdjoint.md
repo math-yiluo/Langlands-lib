@@ -3,7 +3,7 @@
 Let \(a_i\) be pairwise distinct elements of a field \(F\)
 indexed by a finite type, and let \(D=\operatorname{diag}(a_i)\).
 The field and the index type have independent universes.
-`DiagonalAdjointStatement` proves that the multiplicity of zero
+`DiagonalAdjointStatement` states, and `diagonalAdjoint` proves, that the multiplicity of zero
 in the commutator characteristic polynomial on the full matrix
 algebra equals the number of indices, that the commutator image
 complements the centralizer of \(D\), and that the centralizer

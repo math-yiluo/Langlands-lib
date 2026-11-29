@@ -37,6 +37,16 @@ private theorem norm_eval₂_le_evalBoxBound (R : ℝ) (y : ι → E) (hy : ∀ 
 /-- A finite set of base-field samples controls all values of all polynomials of
 bounded degree on a fixed norm box over a normed extension. The same finite set
 and comparison constant work for every compatible normed extension. -/
+def PolynomialFiniteEvaluationFiniteIndexStatement (F : Type u) [NormedField F] [Infinite F]
+    (ι : Type w) [Finite ι] : Prop :=
+  ∀ (d : ℕ) (R : ℝ), 0 ≤ R →
+    ∃ (S : Finset (ι → F)) (C : ℝ), 0 < C ∧ ∀ p : MvPolynomial ι F, p.totalDegree ≤ d →
+      ∀ (E : Type v) [NormedField E] [NormedAlgebra F E] (y : ι → E), (∀ j, ‖y j‖ ≤ R) →
+        ∃ x ∈ S, ‖eval₂ (algebraMap F E) y p‖ ≤ C * ‖eval x p‖
+
+/-- A finite set of base-field samples controls all values of all polynomials of
+bounded degree on a fixed norm box over a normed extension. The same finite set
+and comparison constant work for every compatible normed extension. -/
 def PolynomialFiniteEvaluationStatement (F : Type u) [NormedField F] (ι : Type w) : Prop :=
   ∀ (d : ℕ) (R : ℝ), 0 ≤ R →
     ∃ (S : Finset (ι → F)) (C : ℝ), 0 < C ∧ ∀ p : MvPolynomial ι F, p.totalDegree ≤ d →

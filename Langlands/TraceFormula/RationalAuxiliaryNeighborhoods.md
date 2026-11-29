@@ -1,0 +1,5 @@
+# Auxiliary open conditions for rational norm pairs
+
+The construction uses three distinct finite places of the base number field. It keeps the supplied norm pair at the distinguished place. At the first split auxiliary place it chooses an ordinary center in a prescribed nonempty open set of regular elliptic matrices. At the second split auxiliary place it chooses a regular elliptic center. Both centers admit associated upper elements because the completed tensor algebra splits with the cyclic shift. `isNorm_localGalois_of_cyclicShiftSplit` transports split norm association back to the actual completed tensor algebra.
+
+The upper neighborhoods are the full local groups. The ordinary neighborhoods are the prescribed open set at the first split place and the regular elliptic loci at the distinguished and second split places. These choices furnish the centers and open conditions for weak approximation of associated pairs. The prescribed open set can come from the cuspidal selection test, giving the split cusp and elliptic support conditions used in Henniart–Lemaire, *Changement de base et induction automorphe pour GLₙ en caractéristique non nulle*, I.6.7–I.6.8.

@@ -1,4 +1,6 @@
 import Langlands.Global.AdelicEisensteinConstantTermExponentLabelsStatement
+import Langlands.Global.AdelicConstantTermEvaluation
+import Langlands.Global.AdelicEisensteinContinuationLocalFrechet
 import Langlands.Global.AdelicEisensteinImaginaryJointContinuityReduction
 import Langlands.Global.AdelicWavePacketRationalInvariance
 import Langlands.Analysis.SeveralComplex.ParametricIntegral
@@ -6,9 +8,9 @@ import Langlands.Analysis.Meromorphic.IdentityTheorem
 
 /-! # Subunitary exponents at unitary parameters from the regular exponent labels
 
-`EisensteinUnitaryExponentStatement` follows from the root-hyperplane form of the continued
-Eisenstein series (`EisensteinJointRootHyperplaneStatement`) and the exponent labels of the
-constant terms at regular parameters (`EisensteinConstantTermExponentLabelsStatement`). -/
+`EisensteinUnitaryExponentStatement` follows from the exponent labels of the constant terms
+at regular parameters and meromorphy of the continued constant terms. The latter can be
+obtained from the joint root-hyperplane form or from Fréchet-valued meromorphic continuation. -/
 
 noncomputable section
 
@@ -383,18 +385,89 @@ theorem isMeromorphicInCoordinatesOn_subgroupConstantTerm
   unfold subgroupConstantTerm
   rw [integral_const_mul]
 
+/-- **Meromorphy from Fréchet continuation.** Evaluation of the constant term is continuous
+linear on each local uniform-growth space. It carries the local meromorphic representations of
+the continued series to scalar meromorphic representations. On the given holomorphy domain,
+joint continuity and compactness give holomorphy of the constant term itself. -/
+theorem isMeromorphicInCoordinatesOn_subgroupConstantTerm_of_frechet
+    (hMero : EisensteinMeromorphicContinuationStatement.{0})
+    (hG : IsConnectedReductive G) (hU : LeviSubgroup.IsGeometricUnipotentRadical iU)
+    {K : Subgroup (AdelicGroupPoints F G)} (hK : IsIwasawaCompact p K) {N d : ℕ}
+    (rho : MatrixRepresentation G (Fin N)) (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (hcalc : AdelicDifferentialCommutator F G hsmooth) {φ : AdelicGroupPoints F G → ℂ}
+    (hKmax : IsMaximalCompactSubgroup F G K) (hrho : IsClosedSubgroup rho)
+    (hφ : IsAutomorphicFunctionOn F G hsmooth hcalc (parabolicQuotientSubgroup F p iU l)
+      (K.comap (ofInfinite F G).toMonoidHom) rho φ)
+    {E : ComplexCharacterParameter F P → AdelicGroupPoints F G → ℂ}
+    {D : Set (ComplexCharacterParameter F P)}
+    (hmero : ∀ g, IsMeromorphicInCoordinatesOn (fun lam => E lam g) D)
+    (hreg : ∃ R : ℝ, ∀ lam, r.IsRegularParameter hA hT R lam →
+      E lam = hK.eisensteinSeries φ lam)
+    {H : GroupScheme (Spec (CommRingCat.of F))} [IsAffine H.X.left] (j : H ⟶ G)
+    [IsClosedImmersion j.hom.hom.left]
+    [CompactSpace (AdelicSubgroupPoints.RationalQuotient F G (SubgroupFunctor.range j))]
+    (g₀ : AdelicGroupPoints F G) :
+    IsMeromorphicInCoordinatesOn (fun lam => subgroupConstantTerm F j (E lam) g₀) D := by
+  rcases Nat.eq_zero_or_pos N with rfl | hN
+  · have := subsingleton_adelicGroupPoints_of_rank_zero rho hrho
+    let := AdelicSubgroupPoints.isClosed_adelicPoints_range F G j
+    let := AdelicSubgroupPoints.normalizedRationalQuotientHaarMeasure_isProbabilityMeasure
+      F G (SubgroupFunctor.range j)
+    refine (hmero g₀).congr_mono (hmero g₀).isOpenDenseInCoordinates subset_rfl fun lam _ => ?_
+    unfold subgroupConstantTerm
+    simp only [Subsingleton.elim (_ * g₀) g₀, integral_const, probReal_univ, one_smul]
+  refine ⟨(hmero g₀).1, fun n e => ?_⟩
+  have hDo : IsOpen (e ⁻¹' D) := ((hmero g₀).2 n e).1
+  have hDd : Dense (e ⁻¹' D) := ((hmero g₀).2 n e).2.1
+  have hdiffE : ∀ g, DifferentiableOn ℂ (fun s => E (e s) g) (e ⁻¹' D) := fun g =>
+    differentiableOn_of_isHolomorphicOn ((hmero g).2 n e).2.2.1
+  have hinv : ∀ s ∈ e ⁻¹' D, ∀ c ∈ rationalSubgroup F G, ∀ g, E (e s) (c * g) = E (e s) g :=
+    fun s hs c hc g =>
+      eisensteinContinuation_leftRationalInvariant hK hφ.1 hU r hA hT hG hmero hreg hs c hc g
+  have hloc := exists_local_frechet_of_eisensteinContinuation r hA hT hK hMero hG hU
+    rho hN hrho hsmooth hcalc hKmax hφ hmero hreg e
+  have hjc : ContinuousOn (fun q : (Fin n → ℂ) × AdelicGroupPoints F G => E (e q.1) q.2)
+      ((e ⁻¹' D) ×ˢ univ) := by
+    rintro ⟨s, g⟩ ⟨hs, -⟩
+    obtain ⟨W, hsW, R, L, f, Df, hf, hfD⟩ := hloc s
+    obtain ⟨T, hTo, hsT, -, hTc⟩ := continuousOn_of_local_frechet hf hfD hDo hdiffE hsW hs
+    exact (hTc.continuousAt ((hTo.prod isOpen_univ).mem_nhds
+      ⟨hsT, mem_univ g⟩)).continuousWithinAt
+  let Ψ : (Fin n → ℂ) → ℂ := fun s => subgroupConstantTerm F j (E (e s)) g₀
+  have hΨ : DifferentiableOn ℂ Ψ (e ⁻¹' D) :=
+    differentiableOn_subgroupConstantTerm j (fun s g => E (e s) g) hDo hjc hdiffE hinv g₀
+  rw [isMeromorphicOn_iff]
+  refine ⟨hDo, hDd, hΨ, fun s₀ => ?_⟩
+  obtain ⟨W, hsW, R, L, f, Df, hf, hfD⟩ := hloc s₀
+  have hdata : HasLocalMeromorphicData (fun _ : Unit => Ψ) s₀ :=
+    hasLocalMeromorphicData_of_isMeromorphicOn hf
+      (fun _ => subgroupConstantTermEvalCLM F G rho hN hrho hsmooth hcalc R L j g₀)
+      (fun t ht _ => by rw [subgroupConstantTermEvalCLM_apply, hfD t ht]) hsW
+  obtain ⟨D', V, hD'o, -, hVo, hVc, hsV, hVD', q, hq, hqne, hh⟩ := hdata
+  obtain ⟨h, hhd, hqh⟩ := hh ()
+  have hVcl : V ⊆ closure (D' ∩ V) := fun s hs => by
+    rw [inter_comm]
+    exact hVo.inter_closure ⟨hs, hVD' hs⟩
+  have hcl : (e ⁻¹' D) ∩ V ⊆ closure ((D' ∩ V) ∩ e ⁻¹' D) :=
+    inter_subset_right.trans <| hVcl.trans <|
+      closure_minimal (hDd.open_subset_closure_inter (hD'o.inter hVo)) isClosed_closure
+  refine ⟨V, hVo, hVc, hsV, q, h, hq, hqne, hhd, ?_⟩
+  exact EqOn.of_subset_closure (s := (D' ∩ V) ∩ e ⁻¹' D)
+    (fun s hs => hqh s hs.1)
+    ((hq.mono inter_subset_right).continuousOn.mul (hΨ.mono inter_subset_left).continuousOn)
+    (hhd.continuousOn.mono inter_subset_right) (fun _ hs => ⟨hs.2, hs.1.2⟩) hcl
+
 end Continued
 
 end UnitaryExponent
 
 open UnitaryExponent in
-/-- **Subunitary exponents at unitary parameters from the regular exponent labels.** The
-root-hyperplane form of continued Eisenstein series and the exponent labels of their constant
-terms at regular parameters imply `EisensteinUnitaryExponentStatement`. With `b` labels of degree
-at most `n` the order is `m = b (n + 1)`: the label `ν_j(λ) = L_j λ + c_j` contributes the root
-`a^{ν_j(λ)}` with multiplicity `n + 1`, and the remaining roots are `0`. -/
-theorem eisensteinUnitaryExponent_of_exponentLabels
-    (hJ : EisensteinJointRootHyperplaneStatement.{0})
+/-- With `b` regular labels of degree at most `n`, take order `m = b (n + 1)`. The label
+`ν_j(λ) = L_j λ + c_j` contributes `a^{ν_j(λ)}` with multiplicity `n + 1`, and the remaining
+roots are `0`. Meromorphy of the constant term continues the difference equation. -/
+private theorem eisensteinUnitaryExponent_of_continuation_and_exponentLabels
+    (hContinue : EisensteinJointRootHyperplaneStatement.{0} ∨
+      EisensteinMeromorphicContinuationStatement.{0})
     (hL : EisensteinConstantTermExponentLabelsStatement) :
     EisensteinUnitaryExponentStatement := by
   intro F _ _ G P M U A _ _ _ _ _ _ p _ iU l a r _ _ _ hA hT hG hU K hK N d rho hsmooth hcalc
@@ -437,9 +510,13 @@ theorem eisensteinUnitaryExponent_of_exponentLabels
         (SubgroupFunctor.range (𝓕.iU J ≫ 𝓕.p J))) :=
       AdelicSubgroupPoints.compactSpace_rationalQuotient_range_unipotent F (𝓕.iU J ≫ 𝓕.p J)
         hVr.smooth hVr.connectedSpace hVr.isUnipotent
-    have hΨ : ∀ g, IsMeromorphicInCoordinatesOn (fun lam => 𝓕.constantTerm J (E lam) g) D :=
-      fun g => isMeromorphicInCoordinatesOn_subgroupConstantTerm r hA hT hJ hG hU hK rho hsmooth
-        hcalc hKmax hrho hφ.1 hmero ⟨R₀, hR₀⟩ (𝓕.iU J ≫ 𝓕.p J) g
+    have hΨ (g : AdelicGroupPoints F G) :
+        IsMeromorphicInCoordinatesOn (fun lam => 𝓕.constantTerm J (E lam) g) D := by
+      rcases hContinue with hJ | hMero
+      · exact isMeromorphicInCoordinatesOn_subgroupConstantTerm r hA hT hJ hG hU hK rho hsmooth
+          hcalc hKmax hrho hφ.1 hmero ⟨R₀, hR₀⟩ (𝓕.iU J ≫ 𝓕.p J) g
+      · exact isMeromorphicInCoordinatesOn_subgroupConstantTerm_of_frechet r hA hT hMero hG hU
+          hK rho hsmooth hcalc hKmax hrho hφ.1 hmero ⟨R₀, hR₀⟩ (𝓕.iU J ≫ 𝓕.p J) g
     have hρ : ∀ q (n' : ℕ) (e' : (Fin n' → ℂ) ≃ₗ[ℂ] ComplexCharacterParameter F P),
         Differentiable ℂ (ρ q ∘ e') := by
       intro q n' e'
@@ -467,6 +544,15 @@ theorem eisensteinUnitaryExponent_of_exponentLabels
     exact isTranslationPolynomialSolution_sum_prod Finset.univ _ _ f fun j _ =>
       𝓕.isTranslationPolynomialSolution_pow_of_polynomialOrbit J (hf j) ⟨aP, haA⟩
 
+/-- The joint root-hyperplane form of continued Eisenstein series and the exponent labels of
+their constant terms at regular parameters imply subunitary shift equations at unitary
+parameters. -/
+theorem eisensteinUnitaryExponent_of_exponentLabels
+    (hJ : EisensteinJointRootHyperplaneStatement.{0})
+    (hL : EisensteinConstantTermExponentLabelsStatement) :
+    EisensteinUnitaryExponentStatement :=
+  eisensteinUnitaryExponent_of_continuation_and_exponentLabels (Or.inl hJ) hL
+
 /-- **Reduction of the subunitary exponents at unitary parameters**: the root-hyperplane form of
 continued Eisenstein series (`EisensteinJointRootHyperplaneStatement`, at universe `0`) and the
 exponent labels of their constant terms at regular parameters
@@ -477,5 +563,14 @@ def EisensteinUnitaryExponentReductionStatement : Prop :=
 
 theorem eisensteinUnitaryExponentReduction : EisensteinUnitaryExponentReductionStatement :=
   eisensteinUnitaryExponent_of_exponentLabels
+
+/-- Fréchet-valued meromorphic continuation and the regular exponent labels imply subunitary
+shift equations for the constant terms at unitary parameters. -/
+def EisensteinUnitaryExponentFrechetReductionStatement : Prop :=
+  EisensteinMeromorphicContinuationStatement.{0} → EisensteinConstantTermExponentLabelsStatement →
+    EisensteinUnitaryExponentStatement
+
+theorem eisensteinUnitaryExponentFrechetReduction : EisensteinUnitaryExponentFrechetReductionStatement :=
+  fun hMero hL => eisensteinUnitaryExponent_of_continuation_and_exponentLabels (Or.inr hMero) hL
 
 end Langlands.Global

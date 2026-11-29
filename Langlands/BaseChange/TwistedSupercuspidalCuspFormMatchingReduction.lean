@@ -1,20 +1,21 @@
 import Langlands.BaseChange.TwistedSupercuspidalCuspFormMatchingStatement
-import Langlands.BaseChange.CuspFormOrbitalVanishingStatement
+import Langlands.BaseChange.CuspFormOrbitalVanishing
+import Langlands.BaseChange.CuspFormSigmaOrbitalVanishing
 import Langlands.BaseChange.SigmaStableSupercuspidalDescentStatement
 import Langlands.BaseChange.SupercuspidalCoefficientEllipticMatchingStatement
-import Langlands.BaseChange.SigmaLiftCharacterIdentityStatement
+import Langlands.BaseChange.SigmaLiftCharacterIdentity.Reduction
+import Langlands.BaseChange.SigmaDiscreteEllipticNonvanishingReduction
+import Langlands.BaseChange.TwistedCharacterRegularValues
 import Langlands.BaseChange.LeviClassSystem
 import Langlands.BaseChange.EllipticLocusClopen
 
 /-!
 # Matching cusp forms for a σ-stable supercuspidal: a reduction
 
-`twistedSupercuspidalCuspFormMatchingReduction` proves
-`TwistedSupercuspidalCuspFormMatchingReductionStatement`: the implication to
-`TwistedSupercuspidalCuspFormMatchingStatement` from the vanishing of orbital integrals of cusp
-forms off the elliptic set, the descent of σ-stable supercuspidal representations, the character
-identity of σ-lifts and the elliptic matching of supercuspidal matrix coefficients. See the
-paired Markdown.
+`twistedSupercuspidalCuspFormMatchingFromDescentAndEllipticMatching` proves
+`TwistedSupercuspidalCuspFormMatchingStatement` from the descent of σ-stable supercuspidal
+representations and the elliptic matching of supercuspidal matrix coefficients. The module
+also gives the implication with the orbital vanishing and character equivalence hypotheses.
 -/
 
 namespace Langlands.BaseChange
@@ -173,17 +174,11 @@ theorem IsNorm.of_conj {σ : E ≃ₐ[F] E} {l : ℕ} {x γ : GeneralLinear n F}
 
 end Field
 
-
-/-- `TwistedSupercuspidalCuspFormMatchingStatement` follows from the vanishing of orbital and
-σ-orbital integrals of cusp forms off the elliptic sets, the descent of σ-stable supercuspidal
-representations, the character identity of σ-lifts and the elliptic matching of supercuspidal
-matrix coefficients. The representation of `GL_n(F)` produced by the descent lies in
-`Type uV`, for an arbitrary universe `uV`. -/
-def TwistedSupercuspidalCuspFormMatchingReductionStatement : Prop :=
-  CuspFormOrbitalVanishingStatement.{u} →
-    CuspFormSigmaOrbitalVanishingStatement.{u, v} →
-    SigmaStableSupercuspidalDescentStatement.{u, v, uV, uW} →
-    SigmaLiftCharacterIdentityStatement.{u, v, uV, uW} →
+/-- The descent of σ-stable supercuspidal representations and the elliptic matching of their
+matrix coefficients imply `TwistedSupercuspidalCuspFormMatchingStatement`. The descended
+representation of `GL_n(F)` lies in `Type uV`, for an arbitrary universe `uV`. -/
+def TwistedSupercuspidalCuspFormMatchingFromDescentAndEllipticMatchingStatement : Prop :=
+  SigmaStableSupercuspidalDescentStatement.{u, v, uV, uW} →
     SupercuspidalCoefficientEllipticMatchingStatement.{u, v, uV, uW} →
     TwistedSupercuspidalCuspFormMatchingStatement.{u, v, uW}
 
@@ -191,10 +186,9 @@ def TwistedSupercuspidalCuspFormMatchingReductionStatement : Prop :=
 intertwiner `A⁻¹`; the elliptic matching supplies the cusp forms, and the vanishing of
 non-elliptic (σ-)orbital integrals and the pointwise vanishing at elliptic non-norms give the
 remaining clauses of concordance. -/
-theorem twistedSupercuspidalCuspFormMatchingReduction :
-    TwistedSupercuspidalCuspFormMatchingReductionStatement.{u, v, uV, uW} := by
-  intro hvan hσvan hdesc hchar hmatch F _ _ _ _ _ E _ _ _ _ _ σ l n hE hn W _ _ τ hτ hirr A
-    μF _ μE _
+theorem twistedSupercuspidalCuspFormMatchingFromDescentAndEllipticMatching :
+    TwistedSupercuspidalCuspFormMatchingFromDescentAndEllipticMatchingStatement.{u, v, uV, uW} := by
+  intro hdesc hmatch F _ _ _ _ _ E _ _ _ _ _ σ l n hE hn W _ _ τ hτ hirr A μF _ μE _
   have hσl : σ ^ l = 1 := hE.pow_eq_one
   have : Module.Finite F E := hE.1
   have := LocalFieldTopology.generalLinear_t2Space F n
@@ -203,7 +197,6 @@ theorem twistedSupercuspidalCuspFormMatchingReduction :
   have := generalLinear_t2Space_of_finite F E n
   have := generalLinear_locallyCompactSpace_of_finite F E n
   have := generalLinear_totallyDisconnectedSpace_of_finite F E n
-  -- the inverse intertwiner, for the inverse generator
   have hg : ∀ g : GeneralLinear n E, entrywiseAut σ n (entrywiseAut σ.symm n g) = g := by
     intro g
     rw [← entrywiseAut_mul_apply, ← AlgEquiv.aut_inv, mul_inv_cancel, entrywiseAut_one_apply]
@@ -220,7 +213,11 @@ theorem twistedSupercuspidalCuspFormMatchingReduction :
       (fun g => A.toLinearEquiv.isIntertwining_symm_isIntertwining he g)
   obtain ⟨V, _, _, π, hπ, c, hπirr, hlift⟩ := hdesc F E σ.symm l n hE.symm hn τ hτ hirr A'
   obtain ⟨hc, hval⟩ :=
-    (hchar F E σ.symm l n hE.symm π hπ.1 τ hτ.1 hπirr hirr A' c).mp hlift
+    sigmaLiftCharacterIdentityForward.{u, v, uV, uW}
+      twistedCharacterRegularValues twistedCharacterRegularValues regularTransfer
+      (concordantIntegralEquality_of_integrable concordantIntegrableIntegralEquality)
+      (SigmaLiftCharacterIdentity.sigmaRegularOpen_of_cyclicNormLemma cyclicNormLemma)
+      F E σ.symm l n hE.symm π hπ.1 τ hτ.1 hπirr hirr A' c hlift
   have hconj : ∀ (δ : GeneralLinear n E) (γ : GeneralLinear n F), IsNormAssociated σ l δ γ →
       IsRegularElliptic γ → ∃ a : ℂ, HasCharacterValue π hπ.1 γ⁻¹ a ∧
         HasTwistedCharacterValue τ hτ.1 A.symm.toLinearMap δ⁻¹ (c * a) :=
@@ -241,14 +238,29 @@ theorem twistedSupercuspidalCuspFormMatchingReduction :
       change ∫ q, twistedOrbitFunction (MonoidHom.id (GeneralLinear n F)) γ
         (f : GeneralLinear n F → ℂ) q ∂νγ = 0
       rw [h0, integral_zero]
-    · exact hvan F n hn μF f hf γ hγ hell μγ νγ hν
+    · exact cuspFormOrbitalVanishing F n hn μF f hf γ hγ hell μγ νγ hν
   · intro δ γ hδγ hγ
     by_cases hell : IsRegularElliptic γ
     · exact hconc δ γ hδγ hell
     · intro μδ _ _ μγ _ _ νδ νγ hνδ hνγ _
       have hnotell : ¬ IsSigmaElliptic σ l δ := fun ⟨γ', h', hell'⟩ =>
         hell ((hδγ.isRegularElliptic_iff h').mpr hell')
-      rw [hσvan F E σ l n hE hn μE φ hφ δ ⟨γ, hδγ, hγ⟩ hnotell μδ νδ hνδ,
-        hvan F n hn μF f hf γ hγ hell μγ νγ hνγ]
+      rw [cuspFormSigmaOrbitalVanishing F E σ l n hE hn μE φ hφ δ
+          ⟨γ, hδγ, hγ⟩ hnotell μδ νδ hνδ,
+        cuspFormOrbitalVanishing F n hn μF f hf γ hγ hell μγ νγ hνγ]
+
+/-- The implication with the orbital vanishing and character equivalence premises. -/
+def TwistedSupercuspidalCuspFormMatchingReductionStatement : Prop :=
+  CuspFormOrbitalVanishingStatement.{u} →
+    CuspFormSigmaOrbitalVanishingStatement.{u, v} →
+    SigmaStableSupercuspidalDescentStatement.{u, v, uV, uW} →
+    SigmaLiftCharacterIdentityStatement.{u, v, uV, uW} →
+    SupercuspidalCoefficientEllipticMatchingStatement.{u, v, uV, uW} →
+    TwistedSupercuspidalCuspFormMatchingStatement.{u, v, uW}
+
+theorem twistedSupercuspidalCuspFormMatchingReduction :
+    TwistedSupercuspidalCuspFormMatchingReductionStatement.{u, v, uV, uW} :=
+  fun _ _ hdesc _ hmatch =>
+    twistedSupercuspidalCuspFormMatchingFromDescentAndEllipticMatching.{u, v, uV, uW} hdesc hmatch
 
 end Langlands.BaseChange

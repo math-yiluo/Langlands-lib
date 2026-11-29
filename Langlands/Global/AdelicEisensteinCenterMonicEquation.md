@@ -1,0 +1,5 @@
+# The monic differential equation in the regular Eisenstein series
+
+`regularEisensteinCenterMonicEquation` gives a common monic equation on every infinite slice of the actual Eisenstein series in its region of absolute convergence. The parameter in the equation is the evaluation of `λ + ρ_P` on the logarithmic direction of a positive split-central Levi ray. The coefficients are ambient enveloping centre elements and work for every parameter in one sufficiently regular chamber.
+
+The monic operator is the sum of its scalar leading term times the identity and the lower powers times their central coefficients. Evaluating its action converts this expression into the corresponding finite combination of central derivatives. `parameterTwistCenterMonicEquation` shows that it annihilates each infinite slice of the normalized inducing twist. `exists_regular_eisensteinSeries_slices` transfers every actual enveloping annihilator of the twist to the regular series. Its derivative bounds justify the passage through the rational sum. This supplies the regular-region differential equation used to compare central actions in Delorme (2023), §4.2, proof of (4.6).

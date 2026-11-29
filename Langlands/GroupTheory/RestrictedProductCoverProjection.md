@@ -2,6 +2,9 @@
 
 Componentwise embeddings on sets \(U_i\) give a homeomorphism from
 the restricted product box on the \(U_i\) to the box on their images.
+This requires \(U_i\subseteq A_i\) outside a finite set and
+\(\varphi_i(U_i)\subseteq B_i\) outside a finite set, where \(A_i\)
+and \(B_i\) are the source and target levels.
 This is the product of the local homeomorphisms onto the images,
 expressed in the coordinate box charts.
 

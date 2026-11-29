@@ -1,0 +1,11 @@
+# Torus parameters of the actual Weyl conjugation of semistandard orbits
+
+The module `RationalSemistandardWeylOrbits` conjugates source orbit representatives by `conjugateRepresentative`. It pulls back along `leviPullback`, the inverse conjugation of literal Levi points, and moves unitary unramified characters by `conjugateCharacter`. This module supplies the parameter data that compare the two orbits in their torus coordinates. All of it is derived from these two definitions; no further source is followed.
+
+`pointHomeomorph_parameterIso_hom` reads the forward canonical map between the two represented Levi models as literal conjugation of Levi points. It is the forward analogue of `pointHomeomorph_parameterIso_inv`. `conjugateCharacterInv` restricts unitary characters along that forward map. By `conjugateCharacterInv_apply` it is pullback along `(leviPullback hP K n).symm`. The two transports are mutually inverse (`conjugateCharacter_conjugateCharacterInv`, `conjugateCharacterInv_conjugateCharacter`).
+
+`parameterChange` sends a target torus coordinate to the source coordinate of its inverse transport. `exists_unitaryCoordinatePoint` reads each canonical coordinate as the value at a lift of a valuation basis vector. With the Laurent property of the target coordinates, `parameterChange_eq_monomial` shows that the parameter change is an integer torus monomial. So `comp_parameterChange_mem` holds: it preserves finite smooth families.
+
+`conjugateCharacter_parameterChange` states that the conjugate character of the changed parameter is the given target character. `parameterChangeEquiv` is therefore an identity of carriers. It goes from the conjugate of the source representative at the changed parameter to the target representative at the given parameter.
+
+`conjugateRepresentative_cover` reaches every target orbit representative, up to an actual inducing equivalence, by a conjugated source representative. It applies `parameterChangeEquiv` at the coordinates of the target's unitary character, and then the isomorphism that the equality of smooth dual classes provides. `pullbackReflectEquiv` turns an intertwining equivalence of pullbacks along a topological group isomorphism into one of the original representations, so `conjugateRepresentative_reflect` shows that conjugation reflects inducing equivalences.

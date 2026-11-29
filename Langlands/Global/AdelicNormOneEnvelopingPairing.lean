@@ -51,11 +51,19 @@ def NormOneEnvelopingPairingStatement : Prop :=
       ∫ q, p f q * star (p (act (envelopingFormalAdjoint u) g) q) ∂nu
 
 set_option maxHeartbeats 1600000 in
-theorem normOneEnvelopingPairing : NormOneEnvelopingPairingStatement (F := F) (G := G) := by
-  intro hG N d rho hsmooth hcalc hρ _ _ _ _ L _ _ j hj a f g p act hint
-  let U := UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] L)
+/-- Adjunction on the real generators and all paired translates gives adjunction for
+arbitrary complex enveloping elements. -/
+theorem normOneEnvelopingPairing_of_generators {L : Type} [LieRing L] [LieAlgebra ℝ L]
+    (act : UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] L) →ₐ[ℂ] Module.End ℂ S)
+    (a : A) (f g : S) :
+    let p := normOnePairingSlice a
+    let U := UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] L)
+    let B (u v : U) := ∫ q, p (act u f) q * star (p (act v g) q) ∂nu
+    (∀ u v, Integrable (fun q => p (act u f) q * star (p (act v g) q)) nu) →
+    (∀ (X : L) u v, B (realGenerator X * u) v = -B u (realGenerator X * v)) →
+    ∀ z, B z 1 = B 1 (envelopingFormalAdjoint z) := by
+  intro p U B hint hAdj
   let adj := envelopingFormalAdjoint (L := L)
-  let B (u v : U) := ∫ q, p (act u f) q * star (p (act v g) q) ∂nu
   have hAddLeft (u v w : U) : B (u + v) w = B u w + B v w := by
     unfold B
     rw [← integral_add (hint u w) (hint v w)]
@@ -100,23 +108,10 @@ theorem normOneEnvelopingPairing : NormOneEnvelopingPairingStatement (F := F) (G
       simp only [← Algebra.smul_def, hSmulLeft, hSmulRight, star_star] }
   have hGen (X : L) : realGenerator X ∈ C := by
     intro u v
-    let D := finitePlotSmoothDifferentialAction F G hsmooth (j X)
-    have hAct : act (realGenerator X) = D :=
-      ComplexLieExtension.enveloping_real_generator _ _
-    have hdu : D (act u f) = act (realGenerator X * u) f := by
-      rw [map_mul, Module.End.mul_apply, hAct]
-    have hdv : D (act v g) = act (realGenerator X * v) g := by
-      rw [map_mul, Module.End.mul_apply, hAct]
-    have hpair := normOneDirectionalPairing hG rho hsmooth hρ (j X) (hj X)
-      a (act u f) (act v g) (hint u v)
-      (by simpa only [← hdu] using hint (realGenerator X * u) v)
-      (by simpa only [← hdv] using hint u (realGenerator X * v))
     change B (realGenerator X * u) v = B u (envelopingFormalAdjoint (realGenerator X) * v)
     rw [envelopingFormalAdjoint_realGenerator, neg_mul, ← neg_one_smul ℂ, hSmulRight,
       star_neg, star_one, neg_one_mul]
-    change (∫ q, p (D (act u f)) q * star (p (act v g) q) ∂nu) =
-      -(∫ q, p (act u f) q * star (p (D (act v g)) q) ∂nu) at hpair
-    simpa only [hdu, hdv] using hpair
+    exact hAdj X u v
   have hLe : Algebra.adjoin ℂ (Set.range (UniversalEnvelopingAlgebra.ι ℂ : ℂ ⊗[ℝ] L → U)) ≤ C := by
     apply Algebra.adjoin_le_iff.mpr
     rintro _ ⟨Z, rfl⟩
@@ -132,7 +127,30 @@ theorem normOneEnvelopingPairing : NormOneEnvelopingPairingStatement (F := F) (G
   intro u
   have hu : u ∈ C := hLe (show u ∈ (⊤ : Subalgebra ℂ U) from trivial)
   change ∀ v w, B (u * v) w = B v (adj u * w) at hu
-  have h := hu 1 1
-  simpa only [B, mul_one, map_one, Module.End.one_apply] using h
+  simpa only [mul_one] using hu 1 1
+
+set_option maxHeartbeats 1600000 in
+theorem normOneEnvelopingPairing : NormOneEnvelopingPairingStatement (F := F) (G := G) := by
+  intro hG N d rho hsmooth hcalc hρ _ _ _ _ L _ _ j hj a f g p act hint
+  let U := UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] L)
+  let B (u v : U) := ∫ q, p (act u f) q * star (p (act v g) q) ∂nu
+  have hAdj (X : L) (u v : U) : B (realGenerator X * u) v = -B u (realGenerator X * v) := by
+    let D := finitePlotSmoothDifferentialAction F G hsmooth (j X)
+    have hAct : act (realGenerator X) = D :=
+      ComplexLieExtension.enveloping_real_generator _ _
+    have hdu : D (act u f) = act (realGenerator X * u) f := by
+      rw [map_mul, Module.End.mul_apply, hAct]
+    have hdv : D (act v g) = act (realGenerator X * v) g := by
+      rw [map_mul, Module.End.mul_apply, hAct]
+    have hpair := normOneDirectionalPairing hG rho hsmooth hρ (j X) (hj X)
+      a (act u f) (act v g) (hint u v)
+      (by simpa only [← hdu] using hint (realGenerator X * u) v)
+      (by simpa only [← hdv] using hint u (realGenerator X * v))
+    change (∫ q, p (D (act u f)) q * star (p (act v g) q) ∂nu) =
+      -(∫ q, p (act u f) q * star (p (D (act v g)) q) ∂nu) at hpair
+    simpa only [hdu, hdv] using hpair
+  intro u
+  have h := normOneEnvelopingPairing_of_generators act a.val f g hint hAdj u
+  simpa only [map_one, Module.End.one_apply] using h
 
 end Langlands.Global.AdelicGroupPoints

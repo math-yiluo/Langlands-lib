@@ -78,3 +78,6 @@ forms used in `hodgeF1`. The retained PDF is registered as
 `lan-2008-pel-thesis-revision-2021` with SHA-256
 `a7a454f5d0735f4bf11f00a8afc14c361c5fc2cefd691d7466f7620ab4c3a079`.
 [Revised dissertation](https://www.kwlan.org/articles/cpt-PEL-type-thesis-revision.pdf)
+
+The relative wedge product exposes its additive and scalar identities in both
+variables and its sign under interchange, for use in the total cup product.

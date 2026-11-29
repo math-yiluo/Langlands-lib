@@ -106,3 +106,9 @@ printed pp. 133–135 (PDF pp. 161–163). The comparison of signs with that
 proof is explained in `AffineCechDeRhamInfinitesimalMorphism.md`. The
 retained source is `lan-2008-pel-thesis-revision-2021`, SHA-256
 `a7a454f5d0735f4bf11f00a8afc14c361c5fc2cefd691d7466f7620ab4c3a079`.
+
+The tuple-restriction composition and the degree-zero and degree-one alternating
+Čech differential formulas also apply to products of cochains.
+
+Restriction commutes with the local pullback and with the homotopy contraction.
+Restriction from a vertex through a subtuple agrees with direct restriction.

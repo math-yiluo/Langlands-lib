@@ -1,4 +1,4 @@
-# The finite-coefficient pushout in the standard type A coordinates
+# The central pushout in standard type A coordinates
 
 For the Steinberg projection onto \(\operatorname{SL}_{r+1}(F)\),
 `steinbergPushoutCocycle` applies a coefficient map \(\rho\) to the
@@ -9,7 +9,8 @@ coefficient inclusion given by `CentralTwoCocycle.kernelCoefficient`.
 Suppose \(A\) is killed by \(n\) and \(n\) is nonzero in \(F\).
 The images of the additive root homomorphisms in the pushout are
 the canonical root lifts by their power characterization.
-Their Weyl words therefore agree with the canonical Weyl lifts.
+`typeASteinberg_map_weyl_eq_powerLift` identifies their Weyl words
+with the canonical Weyl lifts.
 The additive identity on each root homomorphism makes the Weyl word
 at \(-1\) the inverse of the word at \(1\). It follows that the
 canonical coroot defect has coefficient exactly \(\rho\) of the

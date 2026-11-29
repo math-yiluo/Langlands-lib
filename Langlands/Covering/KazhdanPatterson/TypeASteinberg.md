@@ -9,6 +9,9 @@ one term at \((i,l)\) with parameter \(tu\) if \(j=k\), one term at
 otherwise. The rank-one branch uses the conjugation of a root by its
 own signed Weyl word, which reverses the pair and multiplies the
 parameter by \(-a^{-2}\).
+`transvection_commutator_consecutive` and
+`transvection_commutator_disjoint` give the matrix identities used in
+the nonopposite commutator calculation.
 
 `typeASteinbergProjection` sends the generators to their transvection
 matrices in \(\operatorname{SL}_{r+1}(F)\). The two-position diagonal

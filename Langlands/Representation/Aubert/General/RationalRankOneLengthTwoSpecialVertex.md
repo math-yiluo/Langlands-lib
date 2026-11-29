@@ -2,8 +2,8 @@
 
 This internal composition derives the unchanged
 `Langlands.Aubert.General.RationalPointFamily.RationalRankOneLengthTwoStatement.{u, v}`
-from special-vertex compact inputs. It does **not** prove that unconditional
-target: its one additional hypothesis remains explicit and unproved. The
+from special-vertex compact inputs. Its theorems do **not** prove that
+unconditional target: each keeps its one additional hypothesis explicit. The
 target and all imported Lean/Markdown pairs are preserved.
 
 ## Declarations and scope
@@ -94,7 +94,7 @@ topological group; no GL support-existence or classification assertion from
 that module is used. The checked axioms of the entry definition are
 `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Provenance and remaining prerequisite
+## Provenance and inputs
 
 This is an internal derived composition of the published implications named
 above. It makes no new claim of original-source verification. Their paired
@@ -102,12 +102,17 @@ Markdown records the source correspondence to the length-two step of
 Aubert's Corollary 1.10(b), Casselman section 7.1, and Renard's geometric lemma
 and proper-induction exclusion.
 
-The special-vertex compact inputs are not proved in the Library, nor is the
+This module proves neither the special-vertex compact inputs nor the
 stronger joint existence statement
-`JointSpecialCompactBasisExistenceStatement`. Unconditional cuspidal
-Jacquet-factor extraction (`RationalCuspidalJacquetFactorExtractionStatement`,
-also not proved in the Library) would also suffice directly through the
+`JointSpecialCompactBasisExistenceStatement`. The latter is proved by
+`Langlands.BruhatTits.SpecialCompact.jointSpecialCompactBasisExistence`, and
+`rationalSpecialVertexCompactInputs_of_jointBasis` derives the special-vertex
+inputs from it. Unconditional cuspidal Jacquet-factor extraction
+(`RationalCuspidalJacquetFactorExtractionStatement`, proved by
+`rationalCuspidalJacquetFactorExtraction`) also suffices directly through the
 existing reduction.
 The whole-category cuspidal splitting of Renard VI.3.5 and fixed-level
-cuspidal finiteness are not additional hypotheses of this route. The Library
-has no unconditional proof of `RationalRankOneLengthTwoStatement`.
+cuspidal finiteness are not additional hypotheses of this route. The module
+[RationalRankOneLengthTwoProof](RationalRankOneLengthTwoProof.md) proves
+`RationalRankOneLengthTwoStatement` unconditionally as
+`rationalRankOneLengthTwo`, through extraction.

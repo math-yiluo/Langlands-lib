@@ -1,0 +1,5 @@
+# Comparing the smooth closures of an algebraic submodule
+
+`RealSmoothRestrictionComparisonStatement` compares the Banach realizations of an admissible real Harish-Chandra module embedded in two genuine smooth carriers. The two embeddings are related by a continuous group-equivariant injection. The restriction to their smooth closures is again a continuous equivariant injection and is onto on compact-finite vectors. If that restriction is surjective, the original map takes the first closed smooth subspace onto the second.
+
+The algebraic image in each smooth carrier has an invariant norm closure with the original compact-finite vectors. The second closed smooth inclusion contains the image under the comparison of the algebraic vectors in the first. Continuity and closedness extend the inclusion of images to the entire smooth subspace. The topology induced by the closed embedding gives continuity of the restricted comparison. The precise compact-finite images identify its algebraic comparison and give compact-finite surjectivity.

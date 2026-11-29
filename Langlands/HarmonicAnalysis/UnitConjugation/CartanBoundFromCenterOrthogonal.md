@@ -1,0 +1,7 @@
+# Extending normalized Cartan bounds across the center
+
+Fix a regular Cartan in a finite-dimensional semisimple algebra with its module topology over a characteristic-zero nonarchimedean local field. Use a Borel measure finite on compact subsets of the stabilizer quotient. Assume that for every test the normalized orbital integral is bounded on every compact part of the Cartan intersected with the trace-form orthogonal of the center. The module extends this bound to the whole regular locus of the Cartan.
+
+For a given test, compact Cartan parameter control bounds the parameters whose orbit can meet the support. Decompose each such parameter as the sum of its central and center-orthogonal parts. Both parts still lie in the Cartan, and their ranges lie in compact sets. Central translation preserves the discriminant and shifts each value of the orbit map by the central part.
+
+A compact-open enlargement of the differences of points in the test support and the compact set of central parts supports a single positive majorant test. Its constant value there bounds the norm of the original test. The orbital integral of this majorant on the center-orthogonal part converges absolutely. The assumed compact bound on that part controls the normalized original orbital integral. This is a central translation reduction for the fixed Cartan bound in Harish-Chandra, *Harmonic analysis on reductive \(p\)-adic groups*, Part VI §1, Theorem 13.

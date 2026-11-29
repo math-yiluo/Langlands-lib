@@ -1,8 +1,9 @@
 # Local agreement of splittings in a finite-exponent central extension
 
 Let \(\pi\) have central kernel killed by \(e\). Two elements with the
-same projection differ by a commuting kernel element, so their
-\(e\)-th powers coincide. It follows that two homomorphisms with equal
+same projection have equal \(e\)-th powers; this is the Library lemma
+`Langlands.pow_eq_of_map_eq_of_central_kernel`, which this file uses
+and does not reprove. It follows that two homomorphisms with equal
 projection agree on \(e\)-th powers. If the power map sends the identity
 neighborhood filter of their domain to itself, they agree on an identity
 neighborhood. This makes the equalizer subgroup open. The power-map

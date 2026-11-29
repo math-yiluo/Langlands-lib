@@ -3,7 +3,7 @@
 Module `Langlands.Global.AdelicEisensteinUnitaryExponentReduction`, namespace
 `Langlands.Global` (helper lemmas in `Langlands.Global.UnitaryExponent`).
 
-The main theorem is
+The reduction from the joint root-hyperplane form is
 
 ```text
 eisensteinUnitaryExponent_of_exponentLabels
@@ -16,9 +16,13 @@ The module also states this implication as the proposition
 `EisensteinUnitaryExponentReductionStatement` and proves it as
 `eisensteinUnitaryExponentReduction`.
 
-It derives the subunitary difference equations of the constant terms of a continued Eisenstein
-series at unitary parameters (Lapid 2011, Proposition 4, (13) and Lemma 6; Delorme 2023,
-(4.2)–(4.4)) from two statements of the Library:
+`EisensteinUnitaryExponentFrechetReductionStatement`, proved by
+`eisensteinUnitaryExponentFrechetReduction`, gives the implication from
+`EisensteinMeromorphicContinuationStatement.{0}` and
+`EisensteinConstantTermExponentLabelsStatement`. The two reductions use the same
+difference-equation argument.
+
+For the joint root-hyperplane reduction, the hypotheses are as follows.
 
 - `EisensteinJointRootHyperplaneStatement` (module
   `Langlands.Global.AdelicEisensteinJointRootHyperplaneStatement`; Bernstein–Lapid 2024,
@@ -33,9 +37,10 @@ series at unitary parameters (Lapid 2011, Proposition 4, (13) and Lemma 6; Delor
   satisfy `|a^{L_j(i x) + c_j}| ≤ δ_{P_J}(a)^{1/2}` on dominant points at every unitary
   parameter `i x`.
 
-This file does not prove either of them. The proof is the route of items 3–5 of "Why it is true"
-in `AdelicEisensteinUnitaryExponentStatement.md`; items 1–2 and the algebraic content of items
-3 and 5 are the content of `EisensteinConstantTermExponentLabelsStatement`.
+The reductions implement the continuation of the difference equations in Lapid 2011,
+Proposition 4, (13) and Lemma 6, and Delorme 2023, (4.2)–(4.4). The regular-label
+hypothesis contains the expansion, the uniform bounds, and the estimate on the labels at
+unitary parameters.
 
 ## The proof
 
@@ -91,6 +96,28 @@ Eisenstein series at `R₀`-regular `λ`.
    meromorphic uniqueness from the convergence chamber (`ParabolicRootPresentation.eqOn_of_regularParameter`)
    it vanishes on `D`. Since `i e(x) ∈ D`, the difference equation holds at `i e(x)`.
 
+## Meromorphy of the constant term from Fréchet continuation
+
+In the Fréchet reduction, `UnitaryExponent.isMeromorphicInCoordinatesOn_subgroupConstantTerm_of_frechet`
+supplies the meromorphy in step 3. The hypothesis is the local uniform-growth formulation of
+Bernstein and Lapid, *On the meromorphic continuation of Eisenstein series* (2024), Theorem
+2.3 (1) and the corollary at the end of §8.6, journal pp. 191 and 226 (PDF pp. 5 and 40).
+
+For positive matrix rank, `exists_local_frechet_of_eisensteinContinuation` compares the
+given continuation with the local Fréchet representations by uniqueness from the regular
+region. On the holomorphy domain `D`, these representations give joint continuity through
+`continuousOn_of_local_frechet`. Rational invariance and holomorphy of each evaluation
+then give holomorphy of the compact radical averages by
+`differentiableOn_subgroupConstantTerm`.
+
+At an arbitrary parameter, `subgroupConstantTermEvalCLM` applies to the local Fréchet
+representation. This continuous linear form gives local scalar data for the constant
+term, with a holomorphic denominator and numerator. The local product identity extends to
+the intersection of its neighbourhood with `D` by density and continuity of the constant
+term there. Thus the constant term is meromorphic with the given holomorphy domain `D`.
+In matrix rank zero the adelic group is trivial and the constant term equals evaluation
+at the sole point, since the measure has total mass one.
+
 ## Helper lemmas
 
 In namespace `Langlands.Global.UnitaryExponent`:
@@ -114,9 +141,4 @@ In namespace `Langlands.Global.UnitaryExponent`:
   normalized quotient measure, a probability measure.
 - `isMeromorphicInCoordinatesOn_subgroupConstantTerm`: step 3 above.
 
-## Scope
-
-The theorem is conditional on `EisensteinJointRootHyperplaneStatement` (at universe `0`) and
-`EisensteinConstantTermExponentLabelsStatement`; with proofs of both it proves
-`EisensteinUnitaryExponentStatement` with the same order `m = b (n + 1)` for every compact set
-`C`. The analytic continuation of the difference equations is proved here in full.
+Both reductions give order `m = b (n + 1)` for every compact set `C`.

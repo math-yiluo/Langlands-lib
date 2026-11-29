@@ -1,0 +1,7 @@
+# Scalar extension of localized pullbacks along quasi-étale maps
+
+A localized quasi-étale leg has a strong representative on saturated atlases. Represent the other leg by a right fraction over the same target. The local factorizations of the quasi-étale leg through actual affinoid domains and étale charts give the size bound for the recognized fibre-product quotient. The small fibre product is therefore a pullback before and after scalar extension.
+
+The recognition comparisons and the fraction denominator identify the recognized cospan with the original localized cospan by actual isomorphisms. Functoriality carries all the comparison squares to the extension field. Every other pullback of the same cospan is identified with the recognized one by its limit property, hence also extends to a pullback. The étale case follows since an étale map is quasi-étale.
+
+This is the compatibility of the analytic fibre product and scalar extension from Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), §1.4, printed pp. 29–30 (PDF pp. 26–27), for the local-domain and étale factorizations of *Vanishing cycles for formal schemes* (1994), §3, printed pp. 543–544 (PDF pp. 5–6). Literature IDs `berkovich-1993-etale-cohomology`, SHA-256 `06b42aca1c8f237e607d2cf1f15a41fdc9718324a4dc9fd5bce66574254bb91c`, and `berkovich-1994-vanishing-cycles-formal-schemes`, SHA-256 `f4f7bc00cc46a0a5f72a69d7bbb220bce1d3ed9fd465aeda629f37dfc054bed1`.

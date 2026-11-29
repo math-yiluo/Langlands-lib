@@ -18,6 +18,11 @@ inverse have entries in a subring, their determinants lie in the
 subring by the determinant expansion. The determinant is then a unit
 of the subring, so all appended powers are integral as well.
 
+The same block matrix defines `partialDeterminantPadding` with any
+retained tuple of exponents, viewed in the general linear group. Its
+determinant is the original determinant raised to one plus the sum of
+that tuple.
+
 `exists_paddingExponent_modEq` proves the arithmetic assertion about
 \(c\). Start with the single exponent \(-1\). Appending \(1,-1\)
 preserves the sum and subtracts one from the pairwise sum. The resulting

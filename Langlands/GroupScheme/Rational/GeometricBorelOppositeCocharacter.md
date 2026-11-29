@@ -15,3 +15,8 @@ Borel over the original field.
 The construction supplies the opposite open cell used in Platonov and
 Rapinchuk, *Algebraic Groups and Number Theory* (1994), Lemma 6.28,
 printed pp. 369–370.
+
+`isGeometricBorel_of_regular_of_isSplitTorus` gives geometric Borelicity
+for the parabolic of a regular cocharacter of a split maximal torus.
+The split torus, its roots and the nonzero pairings persist over the
+algebraic closure, where the regular cocharacter Borel theorem applies.

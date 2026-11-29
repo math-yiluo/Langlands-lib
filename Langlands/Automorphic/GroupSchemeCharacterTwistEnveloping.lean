@@ -1,6 +1,7 @@
 import Langlands.Global.InfiniteAdelicRestrictionSmooth
 import Langlands.Algebra.EnvelopingCharacterShift
 import Langlands.Automorphic.GroupSchemeEnvelopingAction
+import Langlands.Automorphic.GroupSchemeParabolicTangentStatement
 import Langlands.Automorphic.GroupSchemeForms
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
@@ -101,19 +102,9 @@ theorem plotSmoothMultiplication_apply (χ : InfiniteAdelicGroupPoints F G → �
     (plotSmoothMultiplication F G χ hχ f).val x = χ x * f.val x :=
   rfl
 
-/-- Multiplication by a smooth character intertwines the center of the enveloping algebra
-with itself: for a plot-smooth `χ` on `G(F_∞)` with `χ(xy) = χ(x)χ(y)` and `χ(1) = 1`, there
-is an algebra endomorphism `θ` of the center with `z (χ u) = χ (θ(z) u)` for every central
-`z` and every plot-smooth `u`. -/
-theorem exists_centerShift_plotSmoothMultiplication
-    (hsmooth : SmoothOfRelativeDimension d G.X.hom)
-    (hcalc : AdelicDifferentialCommutator F G hsmooth)
-    (χ : InfiniteAdelicGroupPoints F G → ℂ) (hχ : χ ∈ InfinitePlotSmoothFunctions F G)
-    (hmul : ∀ x y, χ (x * y) = χ x * χ y) (hone : χ 1 = 1) :
-    ∃ θ : AdelicEnvelopingCenter F G hsmooth →ₐ[ℂ] AdelicEnvelopingCenter F G hsmooth,
-      ∀ (z : AdelicEnvelopingCenter F G hsmooth) (f : InfinitePlotSmoothFunctions F G),
-        plotSmoothCenterAction F G hsmooth hcalc z (plotSmoothMultiplication F G χ hχ f) =
-          plotSmoothMultiplication F G χ hχ (plotSmoothCenterAction F G hsmooth hcalc (θ z) f) := by
+/-- The complex-linear extension of the derivative of a smooth character at the identity. -/
+def plotSmoothCharacterDifferential (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (χ : InfiniteAdelicGroupPoints F G → ℂ) : AdelicComplexLieAlgebra F G hsmooth →ₗ[ℂ] ℂ := by
   let := fun v : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v
   let := smoothChartedSpace F G hsmooth
   let := smoothLieGroup F G hsmooth
@@ -121,15 +112,50 @@ theorem exists_centerShift_plotSmoothMultiplication
     (InfiniteAdelicGroupPoints F G) := LieGroup.of_le (n := ∞) (by simp)
   let I := 𝓘(ℝ, smoothModel F d)
   let L := GroupLieAlgebra I (InfiniteAdelicGroupPoints F G)
+  let c : L →ₗ[ℝ] ℂ :=
+    { toFun := fun X => groupDirectionalValue I X χ 1
+      map_add' := fun X Y => groupDirectionalValue_add_direction I X Y χ 1
+      map_smul' := fun r X => groupDirectionalValue_smul_direction I r X χ 1 }
+  exact Algebra.ComplexLieExtension.linear c
+
+/-- The character differential on a pure tensor is the identity directional derivative
+multiplied by the complex coefficient. -/
+theorem plotSmoothCharacterDifferential_tmul (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (χ : InfiniteAdelicGroupPoints F G → ℂ) :
+    let := fun v : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v
+    let := smoothChartedSpace F G hsmooth
+    ∀ (w : ℂ) (X : GroupLieAlgebra 𝓘(ℝ, smoothModel F d) (InfiniteAdelicGroupPoints F G)),
+      plotSmoothCharacterDifferential F G hsmooth χ (w ⊗ₜ[ℝ] X) =
+        w * groupDirectionalValue 𝓘(ℝ, smoothModel F d) X χ 1 := by
+  intros
+  rfl
+
+/-- The change of the enveloping centre action under multiplication by a smooth character
+is exactly the algebra shift by its identity differential. -/
+theorem plotSmoothCharacterShift
+    (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (hcalc : AdelicDifferentialCommutator F G hsmooth)
+    (χ : InfiniteAdelicGroupPoints F G → ℂ) (hχ : χ ∈ InfinitePlotSmoothFunctions F G)
+    (hmul : ∀ x y, χ (x * y) = χ x * χ y) (hone : χ 1 = 1) :
+    let := fun v : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v
+    let := smoothChartedSpace F G hsmooth
+    let := smoothLieGroup F G hsmooth
+    let : LieGroup 𝓘(ℝ, smoothModel F d) (minSmoothness ℝ 3)
+      (InfiniteAdelicGroupPoints F G) := LieGroup.of_le (n := ∞) (by simp)
+    let dχ := plotSmoothCharacterDifferential F G hsmooth χ
+    ∃ (hbr : ∀ U V : AdelicComplexLieAlgebra F G hsmooth, dχ ⁅U, V⁆ = 0),
+      ∀ (z : AdelicEnvelopingCenter F G hsmooth) (f : InfinitePlotSmoothFunctions F G),
+        plotSmoothCenterAction F G hsmooth hcalc z (plotSmoothMultiplication F G χ hχ f) =
+          plotSmoothMultiplication F G χ hχ
+            (plotSmoothCenterAction F G hsmooth hcalc
+              (Algebra.EnvelopingCharacterShift.centerShift dχ hbr z) f) := by
+  intro _ _ _ _ mu
+  let I := 𝓘(ℝ, smoothModel F d)
+  let L := GroupLieAlgebra I (InfiniteAdelicGroupPoints F G)
   let ρℝ := realPlotSmoothLieAction F G hsmooth hcalc
   let ρ := Algebra.ComplexLieExtension.lie ρℝ
   let T := plotSmoothMultiplication F G χ hχ
   have hχs : ContMDiff I 𝓘(ℝ, ℂ) ∞ χ := (isPlotSmooth_iff_contMDiff F G hsmooth χ).mp hχ
-  let c0 : L →ₗ[ℝ] ℂ :=
-    { toFun := fun X => groupDirectionalValue I X χ 1
-      map_add' := fun X Y => groupDirectionalValue_add_direction I X Y χ 1
-      map_smul' := fun r X => groupDirectionalValue_smul_direction I r X χ 1 }
-  let mu : ℂ ⊗[ℝ] L →ₗ[ℂ] ℂ := Algebra.ComplexLieExtension.linear c0
   have hT : ∀ Z : ℂ ⊗[ℝ] L,
       ρ Z * T = T * (ρ Z + algebraMap ℂ (Module.End ℂ (InfinitePlotSmoothFunctions F G)) (mu Z)) := by
     intro Z
@@ -156,9 +182,30 @@ theorem exists_centerShift_plotSmoothMultiplication
     change χ 1 * 1 = 0 at h1
     rw [hone, one_mul] at h1
     exact one_ne_zero h1
-  obtain ⟨θ, hθ⟩ :=
-    Algebra.EnvelopingCharacterShift.exists_centerShift_intertwining ρ T hT0 mu hT
-  refine ⟨θ, fun z f => ?_⟩
-  exact LinearMap.congr_fun (hθ z) f
+  have hbr := Algebra.EnvelopingCharacterShift.lie_eq_zero_of_intertwining ρ T hT0 mu hT
+  refine ⟨hbr, fun z f => ?_⟩
+  exact LinearMap.congr_fun
+    (Algebra.EnvelopingCharacterShift.lift_mul_eq_mul_lift_shift ρ T mu hbr hT z.val) f
+
+/-- Multiplication by a smooth character intertwines the center of the enveloping algebra
+with itself: for a plot-smooth `χ` on `G(F_∞)` with `χ(xy) = χ(x)χ(y)` and `χ(1) = 1`, there
+is an algebra endomorphism `θ` of the center with `z (χ u) = χ (θ(z) u)` for every central
+`z` and every plot-smooth `u`. -/
+theorem exists_centerShift_plotSmoothMultiplication
+    (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (hcalc : AdelicDifferentialCommutator F G hsmooth)
+    (χ : InfiniteAdelicGroupPoints F G → ℂ) (hχ : χ ∈ InfinitePlotSmoothFunctions F G)
+    (hmul : ∀ x y, χ (x * y) = χ x * χ y) (hone : χ 1 = 1) :
+    ∃ θ : AdelicEnvelopingCenter F G hsmooth →ₐ[ℂ] AdelicEnvelopingCenter F G hsmooth,
+      ∀ (z : AdelicEnvelopingCenter F G hsmooth) (f : InfinitePlotSmoothFunctions F G),
+        plotSmoothCenterAction F G hsmooth hcalc z (plotSmoothMultiplication F G χ hχ f) =
+          plotSmoothMultiplication F G χ hχ (plotSmoothCenterAction F G hsmooth hcalc (θ z) f) := by
+  let := fun v : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v
+  let := smoothChartedSpace F G hsmooth
+  let := smoothLieGroup F G hsmooth
+  let : LieGroup 𝓘(ℝ, smoothModel F d) (minSmoothness ℝ 3)
+    (InfiniteAdelicGroupPoints F G) := LieGroup.of_le (n := ∞) (by simp)
+  obtain ⟨hbr, hshift⟩ := plotSmoothCharacterShift F G hsmooth hcalc χ hχ hmul hone
+  exact ⟨Algebra.EnvelopingCharacterShift.centerShift _ hbr, hshift⟩
 
 end Langlands.Global.InfiniteAdelicGroupPoints

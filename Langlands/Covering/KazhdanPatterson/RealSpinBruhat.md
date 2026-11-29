@@ -1,0 +1,9 @@
+# The normalized real spin pullback
+
+`realSpinBruhatKPCocycle` uses the normalized Bruhat section of the actual double cover of real \(SL_{r+1}\). Its simple coroot defects have the quadratic Hilbert values proved in `RealSpinRootComparison`. The inverse pairing has the same values because every coefficient has square one. The construction therefore gives the Banks–Levy–Sepanski representative with the Kazhdan–Patterson twist for every rank and every integer \(c\).
+
+`realSpinBruhatMapData` computes the change of section using the quotient of the two lifts of the determinant embedding. Its equivalence fixes the linear projection and the scalar signs. The induced topology makes the equivalence a homeomorphism and gives a covering map in the Bruhat coordinates.
+
+The torus formula follows from the simple-coroot values. The separated-block formula specializes the mixed Bruhat calculation to the real spin extension. The earlier block followed by the later block contributes the Hilbert value of the two determinants to the power \(c+1\). The reverse order contributes the reversed Hilbert value to the power \(c\).
+
+The section is the one in Banks, Levy and Sepanski, *Block-compatible metaplectic cocycles*: §2, printed pp. 140–142 (PDF pp. 10–12), gives the corrected torus lifts, the reduced Weyl lifts and the normalized Bruhat section, and §§2–3, printed pp. 143–147 (PDF pp. 13–17), give its properties, the type A specialization and the torus formula. The mixed formula is Theorem 11, printed p. 156 (PDF p. 26). The determinant embedding and twist are from Kazhdan and Patterson, *Metaplectic forms*, §0.1, printed pp. 38 and 41–43 (PDF pp. 5 and 8–10). [Banks, Levy and Sepanski](https://doi.org/10.1515/crll.1999.507.131) · [Kazhdan and Patterson](https://doi.org/10.1007/BF02698770)

@@ -14,7 +14,7 @@ universe u v w t
 variable {F : Type u} [Field F] {I : Type v} [Fintype I]
   {A : I → Type w} [∀ i, Field (A i)] [∀ i, Algebra F (A i)]
 
-private theorem exists_algEquiv_factor_of_surjective {B : Type t} [Field B] [Algebra F B]
+theorem exists_algEquiv_factor_of_surjective {B : Type t} [Field B] [Algebra F B]
     (f : (∀ i, A i) →ₐ[F] B) (hf : Function.Surjective f) :
     ∃ (i : I) (e : A i ≃ₐ[F] B), ∀ x, f x = e (x i) := by
   classical

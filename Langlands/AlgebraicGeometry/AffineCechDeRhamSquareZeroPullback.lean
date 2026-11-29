@@ -35,9 +35,9 @@ abbrev restrictCochain (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R) {p q : ℕ}
     P.obj (op (inter (coverOpens U) τ)) :=
   P.map (homOfLE (inter_le_comp τ θ)).op (a (τ ∘ θ))
 
-private abbrev vertex {n : ℕ} (i : Fin n) : Fin (0 + 1) → Fin n := fun _ => i
+abbrev vertex {n : ℕ} (i : Fin n) : Fin (0 + 1) → Fin n := fun _ => i
 
-private lemma restrictCochain_restrict {p q r : ℕ}
+lemma restrictCochain_restrict {p q r : ℕ}
     (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R) (a : Cochains U P p)
     (τ : Fin (r + 1) → U.I₀) (θ : Fin (q + 1) → Fin (r + 1))
     (ψ : Fin (p + 1) → Fin (q + 1)) :
@@ -47,7 +47,7 @@ private lemma restrictCochain_restrict {p q r : ℕ}
   rw [← ConcreteCategory.comp_apply, ← P.map_comp]
   rfl
 
-private lemma cechD_zero_apply (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)
+lemma cechD_zero_apply (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)
     (a : Cochains U P 0) (τ : Fin (1 + 1) → U.I₀) :
     cechD U P 0 a τ = restrictCochain P a τ (vertex 1) - restrictCochain P a τ (vertex 0) := by
   have h0 : (0 : Fin (0 + 2)).succAbove = vertex 1 := funext fun i => by fin_cases i; rfl
@@ -57,7 +57,7 @@ private lemma cechD_zero_apply (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)
     (-1 : ℤ) • restrictCochain P a τ (1 : Fin 2).succAbove = _
   rw [h0, h1, one_smul, neg_one_smul, sub_eq_add_neg]
 
-private lemma cechD_one_apply (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)
+lemma cechD_one_apply (P : (Opens X)ᵒᵖ ⥤ ModuleCat.{u} R)
     (a : Cochains U P 1) (τ : Fin (2 + 1) → U.I₀) :
     cechD U P 1 a τ = restrictCochain P a τ (0 : Fin 3).succAbove -
       restrictCochain P a τ (1 : Fin 3).succAbove +
@@ -88,14 +88,14 @@ open RelativeForms
 variable {I : Ideal R} {β : U.I₀ → V.I₀}
   (L : LocalPullbacks (f := f) (g := g) (U := U) (V := V) I β) (hI : I * I = ⊥)
 
-private lemma restrictSections_apply {p q : ℕ} (τ : Fin (q + 1) → U.I₀)
+lemma restrictSections_apply {p q : ℕ} (τ : Fin (q + 1) → U.I₀)
     (θ : Fin (p + 1) → Fin (q + 1)) (i : Fin (p + 1))
     (a : tupleSections g V ((β ∘ τ) ∘ θ)) :
     restrictSections f U τ θ (L.sections (τ ∘ θ) i a) =
       L.sections τ (θ i) (restrictSections g V (β ∘ τ) θ a) :=
   DFunLike.congr_fun (L.restrict_sections τ θ i) a
 
-private lemma restrictOne_apply {p q : ℕ} (τ : Fin (q + 1) → U.I₀)
+lemma restrictOne_apply {p q : ℕ} (τ : Fin (q + 1) → U.I₀)
     (θ : Fin (p + 1) → Fin (q + 1)) (i : Fin (p + 1))
     (a : Ω[(tupleSections g V ((β ∘ τ) ∘ θ))⁄R]) :
     mapOne (restrictSections f U τ θ) (mapOne (L.sections (τ ∘ θ) i) a) =
@@ -134,7 +134,7 @@ private lemma restrictSections_contract (M : LocalPullbacks (f := f) (g := g) I 
     (L.restrict_sections τ θ i) (M.restrict_sections τ θ j) _).trans ?_
   exact contractDifferenceOne_precomp _ _ hI (hLM τ (θ i) (θ j)) resY _ _
 
-private lemma restrictSections_contraction {p q : ℕ} (τ : Fin (q + 1) → U.I₀)
+lemma restrictSections_contraction {p q : ℕ} (τ : Fin (q + 1) → U.I₀)
     (θ : Fin (p + 1) → Fin (q + 1)) (i j : Fin (p + 1))
     (ω : Ω[(tupleSections g V ((β ∘ τ) ∘ θ))⁄R]) :
     restrictSections f U τ θ (L.contraction hI (τ ∘ θ) i j ω) =
@@ -252,7 +252,7 @@ private lemma cochainOne_dZero_eq_cechD (a : cocycles g V) (τ : Fin (1 + 1) →
   rw [map_sub]
   abel
 
-private lemma restrictOne_vertex {p q : ℕ} (a : Cochains V (oneForms g) 0)
+lemma restrictOne_vertex {p q : ℕ} (a : Cochains V (oneForms g) 0)
     (τ : Fin (q + 1) → V.I₀) (θ : Fin (p + 1) → Fin (q + 1)) (i : Fin (p + 1)) :
     mapOne (restrictSections g V τ θ) (restrictCochain (oneForms g) a (τ ∘ θ) (vertex i)) =
       restrictCochain (oneForms g) a τ (vertex (θ i)) :=

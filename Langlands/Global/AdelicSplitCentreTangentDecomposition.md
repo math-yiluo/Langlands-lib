@@ -1,0 +1,12 @@
+# Splitting off a positive central direction from an archimedean tangent
+
+`exists_smooth_canonicalCentreRay` gives a smooth one-parameter subgroup through any
+specified positive split central point at time one. It takes the ordinary real line
+through that point's logarithmic torus coordinates and uses the additive laws of
+`logarithmicPoint` to verify the subgroup identity.
+
+Let \(G\) be an affine connected reductive group of finite type over a number field, with a smooth atlas of its relative dimension on the archimedean points and a closed matrix representation. `Langlands.Global.AdelicGroupPoints.splitCentreTangentDecomposition` writes every real tangent vector at the identity of the archimedean points as a sum of two vectors. The first lies in the common kernel of the differentials at the identity of the logarithms of the rational characters; this is the meaning of a norm-one direction here. The second is the initial tangent of a smooth one-parameter subgroup of the archimedean points whose adelic inclusion lies in the canonical positive split centre at every time. Connected reductivity is used through `positiveCentreLogEquiv`; without it the positive split centre can be too small for the decomposition to hold.
+
+A closed matrix realization gives a smooth one-parameter subgroup with the prescribed tangent. The logarithms of its rational characters are linear in the real parameter. At parameter one, `positiveCentreLogEquiv` gives the unique point of the canonical positive centre with those logarithmic values. Use the positive torus coordinates to take the ray through that point. The resulting one-parameter subgroup is smooth in the original archimedean atlas by `contMDiff_infinite_logarithmicPoint`. Its character logarithms agree with those of the original one-parameter subgroup at parameter one, so their differentials agree at zero. Subtracting its initial tangent gives the required common kernel direction.
+
+For a function invariant under the positive split centre, the central direction can be removed before applying quotient integration by parts in Delorme's orthogonality argument. The positive central section and the norm-one kernel are those of P. Delorme, *On the spectral theorem of Langlands*, Advances in Mathematics 426 (2023), 109107, pp. 5–6, and the argument is the proof of (4.6), §4.2, pp. 17–18. [Delorme 2023](https://doi.org/10.1016/j.aim.2023.109107)

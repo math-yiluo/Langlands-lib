@@ -1,0 +1,7 @@
+# The central product over the determinant-power Levi
+
+The determinant-power subgroup of a block consists of the matrices whose determinant has an \(e\)-th root in the field. The product Levi with this condition on every block is the base of `blockPowerLeviCocycle`. If the coefficient group is killed by \(e\), bilinearity makes each Hilbert factor on these determinants one. The restriction of the block cocycle is therefore the product of the restrictions of the separate block cocycles, for every twist parameter.
+
+`blockPowerProductHom` multiplies the coefficient coordinates and retains the tuple of block matrices. It is surjective when at least one block is present. Its kernel consists of the scalar tuples whose coordinates multiply to one in the coefficient group. The quotient gives the algebraic central product over the determinant-power Levi.
+
+This is the determinant-power restriction in Kaplan, Lapid and Zou, *Classification of irreducible representations of metaplectic covers of the general linear group over a non-archimedean local field*, §4.2, printed pp. 1064–1065 (PDF pp. 24–25). In the covering application \(e=n\), and the individual blocks carry the same determinant twist as the ambient cover. The product computation uses their block cocycle formula in Lemma 4.1, printed p. 1062 (PDF p. 22). The quotient presentation is Mezo, *Metaplectic tensor products for irreducible representations*, §4, equation (3), printed p. 88 (PDF p. 5). [Kaplan, Lapid and Zou](https://doi.org/10.1090/ert/659) · [Mezo](https://doi.org/10.2140/pjm.2004.215.85)

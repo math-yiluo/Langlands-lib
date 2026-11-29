@@ -1,0 +1,7 @@
+# The adjoint discriminant and eigenvalue gaps in split coordinates
+
+In a product of square matrix algebras, the commutator by a tuple of diagonal matrices acts on the `(j,k)` entry of each factor by the difference between diagonal entries `j` and `k`. `charpoly_adjoint_splitDiagonal` writes the resulting adjoint characteristic polynomial as the product of the coordinate linear factors.
+
+At a regular point, the number of zero factors gives the Lie rank. Extracting the coefficient of this degree leaves the product of the negatives of the nonzero differences, as stated by `splitAdjointDiscriminant`. When each diagonal entry is bounded by `R ≥ 1` over an ultrametric field, each gap has norm at most `R`. Removing any one nonzero factor gives `splitAdjointDiscriminant_div_le_gap`, a common lower bound on the nonzero gaps in terms of the discriminant.
+
+The coefficient is the one defined in Harish-Chandra, *Admissible Invariant Distributions on Reductive p-adic Groups*, Introduction, printed p. 2: the coefficient of the power of the indeterminate given by the rank in the characteristic polynomial of the adjoint map. The split product formula computes it, and the ultrametric gap bound is a consequence of that formula. A related estimate for groups is *Harmonic Analysis on Reductive p-adic Groups*, Part VIII §2, Theorem 18, printed p. 96, which bounds the size of representatives of a conjugating coset in terms of the group discriminant; it is not the statement proved here.

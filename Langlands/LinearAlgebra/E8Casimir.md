@@ -46,3 +46,14 @@ and to count the roots pairing negatively with a cocharacter whose simple-root
 pairings are zero except for a one at vertex seven. The pairing of each root
 with that cocharacter is its coefficient at vertex seven. The kernel checks
 that this coefficient is negative for 57 of the 240 vectors.
+
+`exists_weyl_highest_and_negativeEndpoint` uses the same enumeration
+for the Weyl normalization in Platonov and Rapinchuk, §6.8, Proposition
+6.24, printed pp. 391–392. Simple reflections give increasing paths in
+the ordered codes from every root to the highest root, whose coefficient
+vector is \((2,3,4,6,5,4,3,2)\). The kernel checks that roots pairing to
+minus one with the highest root have coefficient \(-1\) at vertex 7.
+The other seven simple reflections fix the highest root. Within the set
+of codes with coefficient \(-1\) at vertex 7, those reflections give
+increasing paths to the negative simple root at that vertex. Composing
+the two paths sends the ordered pair to the prescribed pair.

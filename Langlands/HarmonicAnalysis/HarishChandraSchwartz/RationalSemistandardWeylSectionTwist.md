@@ -1,0 +1,9 @@
+# The twist relation of actual semistandard Weyl fiber comparisons
+
+The module compares the actual comparison at a twisted orbit representative with the one at the base representative. Waldspurger, [*La formule de Plancherel pour les groupes p-adiques*](https://doi.org/10.1017/S1474748003000082), V.3.1–2, p. 295, gives the normalized tensor comparison. Twisting the inducing representation by an unramified character moves it along the unramified parameter. The module proves the corresponding identity for the actual comparisons in the dynamic presentation.
+
+`dynamicParameter m r z` is the dynamic unitary parameter of a torus coordinate `z` of the intrinsic Levi model, obtained by `characterRestrict`. `dynamicParameter_apply` computes its literal Levi character as the intrinsic torus character read through the identity of points. `dynamicParameter_mul_apply` does the same for products. `baseRepresentative m π` is the inducing object itself, as an orbit representative with trivial character.
+
+`sourceTwistEquiv` and `targetTwistEquiv` identify the carriers of the twisted source and conjugated target objects with those of the base objects at the shifted parameter. Both are identity maps of carriers. `sourceTwist_chartValue_const` and `targetTwist_chartValue_const` show that their transports have constant compact-chart values.
+
+The comparison families are read with the point of the compact lift in the presentation of the ambient points used by the dynamic comparison theory (`dynamicFamily`). In that presentation, `dynamic_twist_relation` is the instance of `actualComparison_representative_transport`. It states that the twisted family at a parameter is the transport of the base family at the shifted parameter. `certifiedUnitaryFamily_apply_eq` reads a certified family in both presentations of the point. `comparisonAtOne_twist` expresses the comparison at one of a twisted representative through the base comparison at the shifted dynamic parameter.

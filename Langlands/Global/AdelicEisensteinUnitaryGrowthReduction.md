@@ -26,6 +26,12 @@ Proposition 6) is not used as a premise: the conclusion assumes that each `λ �
 holomorphic on `D ⊇ i𝔞_P^*`, and the proof shows that this scalar holomorphy and the Fréchet
 continuation give the uniform bounds.
 
+The local construction is exposed as
+`exists_local_weaklyHolomorphic_eisensteinContinuation`. At a point of the scalar
+holomorphy domain it gives a weakly holomorphic representative at one open finite level.
+`exists_local_uniformGrowth_bound` applies continuity of the seminorms to this representative
+on a smaller ball with compact closure.
+
 ## Sources and provenance
 
 J. Bernstein and E. Lapid, *On the meromorphic continuation of Eisenstein series*, J. Amer.

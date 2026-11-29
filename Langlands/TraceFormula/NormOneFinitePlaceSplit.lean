@@ -140,7 +140,7 @@ theorem finitePlacePointInclusion_map
 
 end Insertion
 
-private def splitProjectionMulHomeomorph
+def splitProjectionMulHomeomorph
     {H M : Type u} [Group H] [Group M] [TopologicalSpace H] [TopologicalSpace M]
     [IsTopologicalGroup H]
     (p : H →ₜ* M) (s : M →ₜ* H) (hps : ∀ x, p (s x) = x)

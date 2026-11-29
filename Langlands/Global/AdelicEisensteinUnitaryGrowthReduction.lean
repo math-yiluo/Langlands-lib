@@ -151,13 +151,9 @@ theorem exists_local_frechet_open_of_eisensteinContinuation
     rw [(hfD t htD).1]
     exact (heq g htU).symm
 
-/-- **Local uniform bounds.** Given the meromorphic continuation of Eisenstein series, let `E`
-be a pointwise continuation of the Eisenstein series of an automorphic form on
-`U(𝔸) M(F) \ G(𝔸)`, meromorphic in coordinates with domain of holomorphy `D`. Near every point
-`s₀` of `D`, read in a linear chart `e₀`, there are a ball, an exponent `R`, an open level `L`
-and vectors `v s ∈ 𝔉^R_L` with underlying functions `E (e₀ s)` on the ball, bounded in every
-seminorm of `𝔉^R_L` on the ball. -/
-theorem exists_local_uniformGrowth_bound
+/-- Where the pointwise Eisenstein continuation is holomorphic, it is locally the
+underlying function of a weakly holomorphic family at one open finite level. -/
+theorem exists_local_weaklyHolomorphic_eisensteinContinuation
     (hMero : EisensteinMeromorphicContinuationStatement.{0}) (hG : IsConnectedReductive G)
     (hUR : LeviSubgroup.IsGeometricUnipotentRadical iU) {N d : ℕ}
     (rho : MatrixRepresentation G (Fin N)) (hN : 0 < N) (hrho : IsClosedSubgroup rho)
@@ -172,13 +168,14 @@ theorem exists_local_uniformGrowth_bound
     (hreg : ∃ R : ℝ, ∀ lam, r.IsRegularParameter hA hT R lam → E lam = hK.eisensteinSeries φ lam)
     {m : ℕ} (e₀ : (Fin m → ℂ) ≃ₗ[ℂ] ComplexCharacterParameter F P) {s₀ : Fin m → ℂ}
     (hs₀ : e₀ s₀ ∈ D) :
-    ∃ ε : ℝ, 0 < ε ∧ ∃ (R : ℝ) (L : Subgroup (FiniteAdelicGroupPoints F G)),
-      IsOpen (L : Set (FiniteAdelicGroupPoints F G)) ∧
-      ∃ v : (Fin m → ℂ) → UniformGrowthFrechetSpace F G rho hsmooth hcalc hN hrho R L,
-        (∀ s ∈ ball s₀ ε,
-          UniformGrowthFrechetSpace.toFun F G rho hsmooth hcalc hN hrho R L (v s) = E (e₀ s)) ∧
-        ∀ u : AdelicEnvelopingAlgebra F G hsmooth, ∃ B : ℝ, ∀ s ∈ ball s₀ ε,
-          ‖weightedDerivativeCLM F G rho hsmooth hcalc hN hrho R L u (v s)‖ ≤ B := by
+    ∃ (V : Set (Fin m → ℂ)), IsOpen V ∧ s₀ ∈ V ∧
+      ∃ (R : ℝ) (L : Subgroup (FiniteAdelicGroupPoints F G)),
+        IsOpen (L : Set (FiniteAdelicGroupPoints F G)) ∧
+        ∃ v : (Fin m → ℂ) → UniformGrowthFrechetSpace F G rho hsmooth hcalc hN hrho R L,
+          (∀ test : UniformGrowthFrechetSpace F G rho hsmooth hcalc hN hrho R L →L[ℂ] ℂ,
+            DifferentiableOn ℂ (fun s => test (v s)) V) ∧
+          ∀ s ∈ V, UniformGrowthFrechetSpace.toFun F G rho hsmooth hcalc hN hrho R L (v s) =
+            E (e₀ s) := by
   classical
   obtain ⟨W, hs₀W, R, L, hL, f, Df, hf, hfD⟩ :=
     exists_local_frechet_open_of_eisensteinContinuation r hA hT hK hMero hG hUR rho hN hrho
@@ -221,6 +218,39 @@ theorem exists_local_uniformGrowth_bound
       hrho R L hL hU₀o hs₀U₀ (hden.mono inter_subset_left)
       hdne (fun test => (hH test).mono inter_subset_left)
       (fun y => (hΦ y).mono inter_subset_right) heq
+  exact ⟨V, hVo, hs₀V, R, L, hL, v, hv, hvE⟩
+
+/-- **Local uniform bounds.** Given the meromorphic continuation of Eisenstein series, let `E`
+be a pointwise continuation of the Eisenstein series of an automorphic form on
+`U(𝔸) M(F) \ G(𝔸)`, meromorphic in coordinates with domain of holomorphy `D`. Near every point
+`s₀` of `D`, read in a linear chart `e₀`, there are a ball, an exponent `R`, an open level `L`
+and vectors `v s ∈ 𝔉^R_L` with underlying functions `E (e₀ s)` on the ball, bounded in every
+seminorm of `𝔉^R_L` on the ball. -/
+theorem exists_local_uniformGrowth_bound
+    (hMero : EisensteinMeromorphicContinuationStatement.{0}) (hG : IsConnectedReductive G)
+    (hUR : LeviSubgroup.IsGeometricUnipotentRadical iU) {N d : ℕ}
+    (rho : MatrixRepresentation G (Fin N)) (hN : 0 < N) (hrho : IsClosedSubgroup rho)
+    (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (hcalc : AdelicDifferentialCommutator F G hsmooth) (hKmax : IsMaximalCompactSubgroup F G K)
+    {φ : AdelicGroupPoints F G → ℂ}
+    (hφ : IsAutomorphicFunctionOn F G hsmooth hcalc (parabolicQuotientSubgroup F p iU l)
+      (K.comap (ofInfinite F G).toMonoidHom) rho φ)
+    {E : ComplexCharacterParameter F P → AdelicGroupPoints F G → ℂ}
+    {D : Set (ComplexCharacterParameter F P)}
+    (hE : ∀ g, IsMeromorphicInCoordinatesOn (fun lam => E lam g) D)
+    (hreg : ∃ R : ℝ, ∀ lam, r.IsRegularParameter hA hT R lam → E lam = hK.eisensteinSeries φ lam)
+    {m : ℕ} (e₀ : (Fin m → ℂ) ≃ₗ[ℂ] ComplexCharacterParameter F P) {s₀ : Fin m → ℂ}
+    (hs₀ : e₀ s₀ ∈ D) :
+    ∃ ε : ℝ, 0 < ε ∧ ∃ (R : ℝ) (L : Subgroup (FiniteAdelicGroupPoints F G)),
+      IsOpen (L : Set (FiniteAdelicGroupPoints F G)) ∧
+      ∃ v : (Fin m → ℂ) → UniformGrowthFrechetSpace F G rho hsmooth hcalc hN hrho R L,
+        (∀ s ∈ ball s₀ ε,
+          UniformGrowthFrechetSpace.toFun F G rho hsmooth hcalc hN hrho R L (v s) = E (e₀ s)) ∧
+        ∀ u : AdelicEnvelopingAlgebra F G hsmooth, ∃ B : ℝ, ∀ s ∈ ball s₀ ε,
+          ‖weightedDerivativeCLM F G rho hsmooth hcalc hN hrho R L u (v s)‖ ≤ B := by
+  obtain ⟨V, hVo, hs₀V, R, L, hL, v, hv, hvE⟩ :=
+    exists_local_weaklyHolomorphic_eisensteinContinuation r hA hT hK hMero hG hUR rho hN hrho
+      hsmooth hcalc hKmax hφ hE hreg e₀ hs₀
   have hvc : ContinuousOn v V :=
     UniformGrowthFrechetSpace.continuousOn_of_differentiableOn_dual F G rho hsmooth hcalc hN hrho
       R L hVo hv

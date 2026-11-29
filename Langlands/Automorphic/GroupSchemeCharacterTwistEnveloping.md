@@ -25,11 +25,13 @@ points with the smooth structure given by `hsmooth`.
 - `plotSmoothMultiplication F G χ hχ` is multiplication by a fixed plot-smooth function `χ`, as
   a complex-linear endomorphism of `InfinitePlotSmoothFunctions F G`
   (`plotSmoothMultiplication_apply`).
-- `exists_centerShift_plotSmoothMultiplication`: if `χ` is plot-smooth, `χ(xy) = χ(x)χ(y)` and
-  `χ(1) = 1`, there is an algebra endomorphism `θ` of the center
-  `AdelicEnvelopingCenter F G hsmooth` of the complex enveloping algebra such that
-  `z · (χ u) = χ · (θ(z) · u)` for every central `z` and every plot-smooth `u`, the action being
-  `plotSmoothCenterAction F G hsmooth hcalc`.
+- `plotSmoothCharacterDifferential` extends the derivative of `χ` at the identity complex
+  linearly. On `w ⊗ X` it takes the value `w (Xχ)(1)`.
+- `plotSmoothCharacterShift`: if `χ` is plot-smooth, `χ(xy) = χ(x)χ(y)` and `χ(1) = 1`,
+  then `dχ` vanishes on brackets. The shift `θ = centerShift dχ hbr` acts on the center
+  `AdelicEnvelopingCenter F G hsmooth`. For the action `plotSmoothCenterAction F G hsmooth hcalc`,
+  it satisfies `z · (χ u) = χ · (θ(z) · u)` for every central `z` and every plot-smooth `u`.
+  `exists_centerShift_plotSmoothMultiplication` records the resulting existence assertion.
 
 Proof of the last statement. The Library's enveloping action is the extension to `U(𝔤_ℂ)` of the
 complexification `ρ` of the real Lie action `X ↦ D_X` (`realPlotSmoothLieAction`). Let `T` be
@@ -40,9 +42,9 @@ multiplication by `χ` and `μ` the complex-linear extension of `X ↦ (Xχ)(1)`
 
 that is, `ρ(Z) T = T (ρ(Z) + μ(Z))` for every `Z ∈ 𝔤_ℂ`. This extends to all `Z` by additivity.
 Moreover `T ≠ 0`, because `T` sends the constant function `1` to `χ` and `χ(1) = 1`.
-`Langlands.Algebra.EnvelopingCharacterShift.exists_centerShift_intertwining` then provides `θ`.
-In particular `μ` vanishes on brackets, so the derivative of a smooth character is a Lie algebra
-character; no separate computation is needed.
+`lie_eq_zero_of_intertwining` gives that `μ` vanishes on brackets.
+`lift_mul_eq_mul_lift_shift` extends the relation from generators to the full enveloping algebra.
+Restricting to its center gives the asserted identity with `θ = centerShift μ hbr`.
 
 ## Provenance
 

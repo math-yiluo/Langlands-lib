@@ -1,0 +1,7 @@
+# Controlled conjugators of split diagonal tuples
+
+Throughout, the field `F` is a normed field with ultrametric distance; both the gap estimate and the conjugator estimate use this hypothesis, and the conjugator bound fails over the real numbers. For a regular diagonal tuple in a split product whose diagonal entries are distinct in each factor, `splitAdjointDiscriminant_div_le_gap` bounds every off-diagonal eigenvalue gap from below in terms of the adjoint discriminant. Suppose the tuple and its conjugate have entries bounded by `R ≥ 1`. The common lower gap bound is the norm of the discriminant divided by `R` to the total number of matrix entries.
+
+`splitProductConjugatorHeight` proves `SplitProductConjugatorHeightStatement F ι`. It applies the split Cartan conjugator estimate in each factor with this common gap bound. Taking the largest factor size in the exponent gives one bound on the entries of the conjugating tuple and of its inverse, namely `(max 1 (R^(N+1) / ‖adjointEta F D‖))^m`, where `D` is the diagonal tuple, `N` is the total number of matrix entries and `m` is the largest factor size. The proof assembles the individual units through the unit group of the product. This is the split product step for Lie algebra representatives with controlled height, of the form used for Harish-Chandra, *Harmonic Analysis on Reductive p-adic Groups*, Part VIII §2, Theorem 18.
+
+`SplitProductConjugatorHeightProperty` gives the underlying proposition before the additional typeclass hypotheses of `SplitProductConjugatorHeightStatement` are imposed.

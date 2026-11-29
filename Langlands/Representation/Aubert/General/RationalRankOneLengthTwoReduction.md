@@ -6,7 +6,7 @@ namespace `Langlands.Aubert.General.RationalPointFamily`.
 This module reduces the published length-two target
 `RationalRankOneLengthTwoStatement.{u, v}` (module
 [RationalCorollaryTargets](RationalCorollaryTargets.md)) to a single
-unproved proposition. It does **not** prove the target. Each theorem keeps
+proposition. This module does **not** prove the target. Each theorem keeps
 its input as an explicit hypothesis:
 
 - `RationalCuspidalJacquetFactorExtractionStatement.{u, v}` (module
@@ -16,7 +16,12 @@ its input as an explicit hypothesis:
   Renard VI.3.5 (module
   [RationalWholeCuspidalDecompositionStatement](../../CuspidalSupport/RationalWholeCuspidalDecompositionStatement.md)).
 
-Neither proposition is proved in the Library.
+This module proves neither proposition. The extraction proposition is
+proved by `rationalCuspidalJacquetFactorExtraction`
+([RationalCuspidalJacquetFactorProof](RationalCuspidalJacquetFactorProof.md)).
+The module [RationalRankOneLengthTwoProof](RationalRankOneLengthTwoProof.md)
+applies `rationalRankOneLengthTwo_of_extraction` to it and proves the target
+as `rationalRankOneLengthTwo`.
 
 The coatom Jacquet-length budget, the other input of the length-two reduction,
 is proved (`rationalMaximalCuspidalJacquetBudget`). So it is not a hypothesis here.

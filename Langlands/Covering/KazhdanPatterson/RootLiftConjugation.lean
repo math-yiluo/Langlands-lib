@@ -66,7 +66,9 @@ private theorem sl_transvection_pow {i j : Fin m} (hij : i ≠ j) (a : F) (e : �
 variable {W : Type*} [Group W] {q : W →* SpecialLinearGroup (Fin m) F}
   (e : ℕ) (hq : Function.Surjective q)
 
-/-- A lift of a root element obtained by taking the power of a lift of the divided parameter. -/
+/-- The `e`-th power of a chosen lift of the root element with parameter `e⁻¹ a`. When
+`(e : F) ≠ 0` it projects to the root element with parameter `a`
+(`transvectionPowerLift_projects`); when `e` vanishes in `F` it projects to the identity. -/
 noncomputable def transvectionPowerLift {i j : Fin m} (hij : i ≠ j) (a : F) : W :=
   (hq (transvection hij ((e : F)⁻¹ * a))).choose ^ e
 
@@ -147,7 +149,8 @@ noncomputable def transvectionPowerHom (he : (e : F) ≠ 0) {i j : Fin m} (hij :
       ← transvectionPowerLift_eq_pow e hq hc hk hij a.toAdd x hx,
       ← transvectionPowerLift_eq_pow e hq hc hk hij b.toAdd y hy]
 
-/-- The three transvection lifts forming the chosen Weyl lift. -/
+/-- The product of three values of `transvectionPowerLift`. When `(e : F) ≠ 0` it is a lift of
+the signed Weyl matrix (`rootWeylPowerLift_projects`). -/
 noncomputable def rootWeylPowerLift (i j : Fin m) (hij : i ≠ j) (a : Fˣ) : W :=
   transvectionPowerLift e hq hij (a : F) *
     (transvectionPowerLift e hq hij.symm (-(↑(a⁻¹) : F)) * transvectionPowerLift e hq hij (a : F))

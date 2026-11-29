@@ -1,0 +1,7 @@
+# Extending tested truncation convergence from a dense open set
+
+`denseTestedTruncationLimit` permits the tested limit in the regular-sector argument to start with a dense open subset of the generic imaginary parameter region. It uses the actual relative coroot truncation sector, regular root cutoff, and polynomial weight in the central variable. The spectral measure is finite on compact sets and positive on nonempty open sets. The discrepancy is eventually continuous on the generic region and satisfies the comparable-increment estimate there on bounded spectral sets.
+
+For a smooth compactly supported test on the generic region, take an open ball containing its support. The regular-sector argument supplies an exponential pointwise bound on the intersection of that ball with the dense open testing region. At large regular truncation parameters, continuity passes the bound to the rest of the ball within the generic region. The norm of the tested integral is bounded by the exponential factor times the central weight and a constant proportional to the integral of the absolute value of the test. This bound tends to zero along the sector filter.
+
+This carries out the density step for the tested limits of Delorme's Lemmas 7.5–7.7. The initial testing region can exclude the support of the spectral distribution as well as the affine denominator hyperplanes, provided the remaining set is dense and open. [Patrick Delorme, *On the spectral theorem of Langlands*, Advances in Mathematics 426 (2023), 109107, §7](https://doi.org/10.1016/j.aim.2023.109107).

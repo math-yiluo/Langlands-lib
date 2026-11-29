@@ -3,9 +3,10 @@
 For a homomorphism \(f:\mathrm{GL}_r(F)\to\mathrm{SL}_m(F)\), suppose a
 subgroup of the special linear group has a homomorphic lift. On a
 subgroup of the general linear group mapping into it, the coefficient
-coordinate of the composed lift supplies the lift in the twisted
-pullback whenever the determinant pairing is trivial there. This gives
-`determinantTwistedPullbackSplitting`. For the integral subgroup, the
+coordinate of the composed lift supplies the lift whenever the
+cocycles agree on that subgroup. This transfer gives
+`determinantTwistedPullbackSplitting` when the determinant pairing is
+trivial there. For the integral subgroup, the
 determinant is an integral unit, so the tame unit–unit identity is
 sufficient for `integralTwistedPullbackSplitting`.
 

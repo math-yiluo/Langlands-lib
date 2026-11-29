@@ -1,0 +1,3 @@
+# Reindexing actual orbit representatives by a compact Weyl lift
+
+The isomorphism of representing Levi schemes induces an equivalence of their unitary character groups. Its underlying map is `conjugateCharacter`, which pulls back each character along inverse conjugation of Levi points. To invert the transport on actual inducing representatives, the proof pulls back along the inverse group isomorphism and transports orbit membership using the inverse character equivalence. Both double pullbacks give the original bundled representation. They preserve the carrier and its module structure, and their action agrees with the original action by cancellation of the inverse group isomorphisms.

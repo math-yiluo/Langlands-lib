@@ -481,4 +481,75 @@ theorem characteristicShellErrorIntegral {n : ℕ} (eT : V T ≃ₗ[ℝ] (Fin n 
   exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top hInt').trans_eq
     (ENNReal.toReal_ofReal (mul_nonneg (mul_nonneg hA.le (pow_nonneg hP _)) hE))
 
+/-- The half-modulus evaluated at the actual minimal Iwasawa height. -/
+def minimalShellHalfModulus (g : AdelicGroupPoints F G) : ℂ :=
+  hK.heightPower (halfModulusParameter F (fam.P fam.bot)) g
+
+set_option maxHeartbeats 1400000 in
+private theorem minimalShellHalfModulus_characteristicShellRepresentative (x : X) :
+    fam.minimalShellHalfModulus hK (fam.characteristicShellRepresentative fam.bot hK x).val =
+      fam.halfModulus fam.bot (fam.relativeParabolicSplitPoint fam.bot x.1.2.1) := by
+  let b := fam.relativeParabolicSplitPoint fam.bot x.1.2.1
+  let n := radicalInclusion p u x.1.1
+  let m := map F M (fam.P fam.bot) l x.1.2.2.val
+  let pA := map F (fam.P fam.bot) G p
+  have hn' : pA n = x.1.1.val := map_radicalInclusion p u x.1.1
+  have hb' : pA b = fam.relativeSplitPoint fam.bot x.1.2.1 :=
+    (map_comp_apply_of_hom l _).symm
+  have hm' : pA m = map F M G (l ≫ p) x.1.2.2.val := (map_comp_apply_of_hom l _).symm
+  have hrep : (fam.characteristicShellRepresentative fam.bot hK x).val =
+      pA (n * (b * m)) * x.2.val := by
+    rw [fam.characteristicShellRepresentative_val, map_mul pA, map_mul pA, hn', hb', hm']
+  have hn : characterLog F (fam.P fam.bot) n = 0 := by
+    change characterLog F (fam.P fam.bot) (map F (fam.U fam.bot) (fam.P fam.bot) u _) = 0
+    rw [characterLog_map, characterLog_eq_zero_of_isUnipotent
+      (fam.isUnipotentRadical fam.bot).1.isUnipotent, map_zero]
+  have hm : characterLog F (fam.P fam.bot) m = 0 :=
+    InducedInnerProductIntegrable.characterLog_map_of_mem_normOne l x.1.2.2.property
+  unfold minimalShellHalfModulus IsIwasawaCompact.heightPower halfModulus parameterPower
+  rw [hK.height_eq x.2.property hrep.symm, characterLog_mul, characterLog_mul, hm, hn, add_zero, zero_add]
+
+set_option maxHeartbeats 2000000 in
+/-- It suffices to check the minimal half-modulus bound on the characteristic shell points
+used to present the shell. The same integral bound holds on the rational parabolic quotient. -/
+theorem characteristicShellErrorIntegral_of_onPoints {n : ℕ} (eT : V T ≃ₗ[ℝ] (Fin n → ℝ))
+    (hcov : IsRationalCovering C) (T₀ : V T) :
+    ∃ T₁ : V T, ∃ A > (0 : ℝ), ∀ Tp S : V T, ∀ f : Q[J] → ℂ, Measurable f →
+      ∀ E : ℝ, 0 ≤ E →
+      (∀ g ∈ fam.characteristicShellPoints J hK C T₀ Tp S,
+        ‖f (LeftCosetSpace.mk (Γ[J]) g)‖ ≤ ‖fam.minimalShellHalfModulus hK g.val‖ ^ 2 * E) →
+      let L := fam.presentedCharacteristicShellLift J hK C T₀ Tp S
+      IntegrableOn f L (dQ[J]) ∧
+        ‖∫ q in L, f q ∂(dQ[J])‖ ≤
+          A * (1 + ‖eT (Tp + S - T₁)‖) ^ Fintype.card (fam.relativeSimpleRoots fam.bot) * E := by
+  obtain ⟨T₁, A, hA, h⟩ := fam.characteristicShellErrorIntegral J hK C eT hcov T₀
+  refine ⟨T₁, A, hA, fun Tp S f hf E hE hp => h Tp S f hf E hE fun x hx => ?_⟩
+  let g := fam.characteristicShellRepresentative fam.bot hK x
+  have hg : H₀ g.val ∈ Sh T₀ Tp S := by
+    change H₀ (fam.characteristicShellRepresentative fam.bot hK x).val ∈ Sh T₀ Tp S
+    rwa [fam.minimalHeight_shellRepresentative hK]
+  have he := fam.characteristicHeightLift hK fam.bot C hcov (Sh T₀ Tp S)
+  have hmem : LeftCosetSpace.mk (Γ[fam.bot]) g ∈ L₀[T₀,Tp,S] := ⟨g, hg, rfl⟩
+  rw [← he] at hmem
+  obtain ⟨y, hy, hq⟩ := hmem
+  have hquot : LeftCosetSpace.mk (Γ[J]) y = pJ (ψ x) := by
+    have eq := congrArg (pJ) hq
+    rw [LeftCosetSpace.projectionOfLE_mk] at eq
+    exact eq
+  have hd := (LeftCosetSpace.mk_eq_mk_iff (Γ[fam.bot]) g y).mp hq.symm
+  obtain ⟨r, ⟨s, rfl⟩, hr⟩ := hd
+  have hd' : y.val = map F (fam.P fam.bot) G p (rational F (fam.P fam.bot) s) * g.val := by
+    let z := mapNormOne F (fam.P fam.bot) G p (rationalNormOne F (fam.P fam.bot) s)
+    have hz : z * g = y := by
+      change (mapNormOne F (fam.P fam.bot) G p).toMonoidHom (rationalNormOne F (fam.P fam.bot) s) * g = y
+      rw [hr, inv_mul_cancel_right]
+    calc
+      y.val = (z * g).val := congrArg Subtype.val hz.symm
+      _ = _ := rfl
+  have hweight : fam.minimalShellHalfModulus hK y.val = fam.minimalShellHalfModulus hK g.val := by
+    simp only [hd', minimalShellHalfModulus, IsIwasawaCompact.heightPower, hK.height_rational_mul]
+  have hbound := hp y hy
+  rw [hquot, hweight, fam.minimalShellHalfModulus_characteristicShellRepresentative hK, ← norm_pow] at hbound
+  exact hbound
+
 end Langlands.Global.StandardParabolicFamily

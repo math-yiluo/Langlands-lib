@@ -1,0 +1,5 @@
+# The Euclidean Clifford spin extension of the special orthogonal group
+
+The quadratic form is the sum of squares on the real coordinate space. A Clifford spin lift has an even Clifford unit of reversion norm one, together with its determinant-one action on vectors. In the standard basis, the action is a special orthogonal matrix. Conversely, the action of each special orthogonal matrix is an even product of reflections. Its reflection word has positive spinor norm, which is a square over the reals, so it has a Clifford spin lift.
+
+The kernel consists exactly of scalar square roots of unity, using the orthogonal coordinate basis. It is central because scalar Clifford elements commute with each Clifford unit. When the vector action is a nonidentity involution with moved subspace of dimension at most two, the Clifford lift squares to the nontrivial scalar sign. These constructions give the algebraic projection and kernel used to build the real double spin cover in Kazhdan and Patterson, *Metaplectic forms*, §0.1, p. 42 (PDF p. 9). [DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)

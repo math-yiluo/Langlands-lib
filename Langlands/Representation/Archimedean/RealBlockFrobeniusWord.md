@@ -1,0 +1,9 @@
+# Compositions of real block Frobenius maps through a fixed slice
+
+`FrobeniusWord` is a finite sequence of composable block Frobenius maps on compact-finite standard modules of a fixed rank. Its `toLinearMap` composes the maps in order. Its `inStages` extends the Frobenius data of every factor through the same prefix and suffix. `sliceK_inStages` proves by induction that the slice of the ambient composite is the local composite applied to the input slice, using the single-factor slice identity in `RealAmbientCanonicalCharacterBraid`.
+
+`RealBlockFrobeniusWordInStagesStatement` concerns a local composite that restricts to a complex-linear, compact-equivariant map between two specified standard subspaces. Given the function inclusions at both the local and ambient ranks, the ambient composite on the smaller source is the induced restricted map followed by the target inclusion. A function inclusion commutes with taking slices. Evaluating the slice identity at the identity gives equality at each orthogonal matrix, and injectivity of compact restriction gives equality everywhere. This allows a local Fourier window landing of a composite to be used in the presence of surrounding blocks.
+
+`restrict` forms the compact-equivariant local map when the local landing is given pointwise. `mem_inStages` then gives membership in the smaller ambient target. The same compact evaluation proves `inStages_congr` when two words have equal local composites.
+
+`eqOn_of_symbols` compares words whose corresponding factors have the same rotation positions and mode multipliers. It applies the single-factor compact profile identity at each step, so equal input profiles give equal output profiles even when the position exponents differ. `symbols_inStages` adds the prefix rank to each rotation position and keeps every multiplier.

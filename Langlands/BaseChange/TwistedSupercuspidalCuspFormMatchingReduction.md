@@ -1,40 +1,25 @@
-# Matching cusp forms for a σ-stable supercuspidal: a reduction
+# Matching cusp forms from supercuspidal descent and elliptic matching
 
-The module `Langlands.BaseChange.TwistedSupercuspidalCuspFormMatchingReduction` states and proves
+`TwistedSupercuspidalCuspFormMatchingFromDescentAndEllipticMatchingStatement` in
+`Langlands.BaseChange.TwistedSupercuspidalCuspFormMatchingReduction` is the implication
 
-- `TwistedSupercuspidalCuspFormMatchingReductionStatement.{u, v, uV, uW}`: the implication
+```lean
+SigmaStableSupercuspidalDescentStatement.{u, v, uV, uW} →
+  SupercuspidalCoefficientEllipticMatchingStatement.{u, v, uV, uW} →
+  TwistedSupercuspidalCuspFormMatchingStatement.{u, v, uW}
+```
 
-  ```
-  CuspFormOrbitalVanishingStatement.{u} →
-    CuspFormSigmaOrbitalVanishingStatement.{u, v} →
-    SigmaStableSupercuspidalDescentStatement.{u, v, uV, uW} →
-    SigmaLiftCharacterIdentityStatement.{u, v, uV, uW} →
-    SupercuspidalCoefficientEllipticMatchingStatement.{u, v, uV, uW} →
-    TwistedSupercuspidalCuspFormMatchingStatement.{u, v, uW}
-  ```
+The declaration `twistedSupercuspidalCuspFormMatchingFromDescentAndEllipticMatching` proves it
+at all four universe parameters. Here `uV` is the universe of the space of the descended
+representation of `GL_n(F)`. The two premises come from their namesake modules.
 
-  for every universe `uV` (the space of the representation of `GL_n(F)` produced by the
-  descent);
-- `twistedSupercuspidalCuspFormMatchingReduction`, its proof.
-
-The premises are, in words (each module states its proposition; this module proves none of
-them):
-
-1. `CuspFormOrbitalVanishingStatement` and `CuspFormSigmaOrbitalVanishingStatement` (module
-   `Langlands.BaseChange.CuspFormOrbitalVanishingStatement`): for `0 < n`, a Schwartz–Bruhat
-   function with vanishing constant terms has vanishing orbital integrals at the regular
-   semisimple elements of `GL_n(F)` that are not regular elliptic, resp. vanishing σ-orbital
-   integrals at the σ-regular elements of `GL_n(E)` that are not σ-elliptic.
-2. `SigmaStableSupercuspidalDescentStatement` (module of the same name): a σ-stable
-   irreducible supercuspidal `τ` of `GL_n(E)`, with any σ-intertwiner, is a σ-lift
-   (`IsSigmaLift`) of an irreducible supercuspidal `π` of `GL_n(F)`.
-3. `SigmaLiftCharacterIdentityStatement` (module of the same name, Henniart–Lemaire 2011,
-   II.2.9): for irreducible admissible `π` and `τ`, `IsSigmaLift` is equivalent to the identity
-   of character values at associated regular pairs (`IsShintaniLift`).
-4. `SupercuspidalCoefficientEllipticMatchingStatement` (module of the same name): given the
-   identity `Θ_τ^{A⁻¹}(δ⁻¹) = c Θ_π(γ⁻¹)`, `c ≠ 0`, at the associated pairs `(δ, γ)` with `γ`
-   regular elliptic, there are cusp forms `φ`, `f` with `f = 0` at the regular elliptic
-   non-norms, concordant at those pairs, and with `tr(τ(φ) ∘ A) ≠ 0`.
+1. `SigmaStableSupercuspidalDescentStatement` gives an irreducible supercuspidal `π` of
+   `GL_n(F)` whose σ-lift is the given σ-stable irreducible supercuspidal `τ` of `GL_n(E)`,
+   with the given intertwiner and a scalar in the distributional identity `IsSigmaLift`.
+2. `SupercuspidalCoefficientEllipticMatchingStatement` assumes
+   `Θ_τ^{A⁻¹}(δ⁻¹) = c Θ_π(γ⁻¹)` with `c ≠ 0` at the associated pairs `(δ, γ)` with `γ`
+   regular elliptic. It gives cusp forms `φ` and `f` that concord at those pairs, with `f`
+   pointwise zero at regular elliptic non-norms and `tr(τ(φ) ∘ A) ≠ 0`.
 
 ## Auxiliary lemmas
 
@@ -57,7 +42,7 @@ them):
   injectivity of `F[X] → E[X]`), and are regular elliptic together.
 - `IsNorm.of_conj`: being a norm is invariant under conjugation.
 
-## Proof of `twistedSupercuspidalCuspFormMatchingReduction`
+## Proof
 
 Let `F`, `E`, `σ`, `l`, `n`, `τ`, `A`, `μF`, `μE` be as in
 `TwistedSupercuspidalCuspFormMatchingStatement`.
@@ -65,11 +50,25 @@ Let `F`, `E`, `σ`, `l`, `n`, `τ`, `A`, `μF`, `μE` be as in
 1. *Inverse generator and inverse intertwiner.* `A⁻¹` satisfies
    `A⁻¹ τ(g) = τ(g^{σ⁻¹}) A⁻¹`, since `A τ(g^{σ⁻¹}) = τ(g) A`; it is packaged as
    `A' : SigmaIntertwiner σ⁻¹ n τ` (`LinearEquiv.isIntertwining_symm_isIntertwining`).
-2. *Descent and character identity.* The descent for `σ⁻¹` (`IsCyclicAlgebra.symm`) and `A'`
-   gives `π` and `c` with `IsSigmaLift σ⁻¹ l π _ τ _ A' c`; the character identity turns this into
-   `c ≠ 0` and, at every pair `(δ', γ')` associated for `σ⁻¹` with `γ'` regular semisimple, a
-   value `a` of the character of `π` at `γ'` with `c a` the value at `δ'` of
-   `φ ↦ tr(τ(φ) ∘ A⁻¹)`.
+2. *Descent and character identity.* Descent for `σ⁻¹` (`IsCyclicAlgebra.symm`) with `A'`
+   gives `π` and `c` with `IsSigmaLift σ⁻¹ l π _ τ _ A' c`. The forward implication
+   `sigmaLiftCharacterIdentityForward` gives `c ≠ 0` and, at every pair `(δ', γ')` associated
+   for `σ⁻¹` with `γ'` regular semisimple, a value `a` of the character of `π` at `γ'` such
+   that `c * a` is the value at `δ'` of `φ ↦ tr(τ(φ) ∘ A⁻¹)`.
+   The forward implication uses the following Library results.
+
+   - `twistedCharacterRegularValues` in degree one for `π` and in degree `l` for `τ`
+     ([TwistedCharacterRegularValues](TwistedCharacterRegularValues.md)).
+   - `regularTransfer` ([RegularTransfer](RegularTransfer.md)).
+   - `concordantIntegralEquality_of_integrable concordantIntegrableIntegralEquality` for
+     equality of the integrals of concordant Schwartz–Bruhat functions. The first theorem
+     uses integrability of Schwartz–Bruhat functions to specialize the comparison. The
+     second supplies the comparison from the ordinary and twisted Weyl formulas.
+     ([Reduction](SigmaLiftCharacterIdentity/Reduction.md),
+     [SigmaDiscreteEllipticNonvanishingReduction](SigmaDiscreteEllipticNonvanishingReduction.md)).
+   - `SigmaLiftCharacterIdentity.sigmaRegularOpen_of_cyclicNormLemma cyclicNormLemma` for
+     openness of the σ-regular locus.
+     ([RegularOpen](SigmaLiftCharacterIdentity/RegularOpen.md), [CyclicNormLemma](CyclicNormLemma.md)).
 3. *The hypothesis of the elliptic matching.* For `(δ, γ)` associated for `σ` with `γ` regular
    elliptic, `(δ⁻¹, γ⁻¹)` is associated for `σ⁻¹` (`IsNormAssociated.symm_inv`) and `γ⁻¹` is
    regular semisimple (`isRegularSemisimple_inv`); step 2 at `(δ⁻¹, γ⁻¹)` is the required
@@ -81,24 +80,54 @@ Let `F`, `E`, `σ`, `l`, `n`, `τ`, `A`, `μF`, `μE` be as in
      is regular elliptic then so is every conjugate `x⁻¹ γ x` (`isRegularElliptic_conj_iff`,
      module `Langlands.BaseChange.EllipticLocusClopen`), and no conjugate is a norm
      (`IsNorm.of_conj`), so the integrand `x ↦ f(x⁻¹ γ x)` of the orbital integral is identically
-     `0`; if `γ` is not regular elliptic, `CuspFormOrbitalVanishingStatement` applies.
-   - *Concordance at associated regular pairs*: if `γ` is regular elliptic this is step 3;
-     otherwise `δ` is not σ-elliptic (any regular elliptic `γ'` associated with `δ` would make
-     `γ` regular elliptic by `IsNormAssociated.isRegularElliptic_iff`), and both orbital
-     integrals vanish by the two vanishing statements.
+     `0`. The non-elliptic case follows from `cuspFormOrbitalVanishing`.
+   - *Concordance at associated regular pairs* follows from step 3 on the elliptic locus.
+     Off that locus `δ` is σ-regular by its association with `γ`. Any regular elliptic `γ'`
+     associated with `δ` would make `γ` regular elliptic by `IsNormAssociated.isRegularElliptic_iff`.
+     Thus `cuspFormSigmaOrbitalVanishing` applies to `δ` and `cuspFormOrbitalVanishing`
+     applies to `γ`, giving equality of the two zero orbital integrals for the supplied
+     compatible quotient measures.
+     ([CuspFormSigmaOrbitalVanishing](CuspFormSigmaOrbitalVanishing.md),
+     [CuspFormOrbitalVanishing](CuspFormOrbitalVanishing.md)).
+
+`TwistedSupercuspidalCuspFormMatchingReductionStatement` also gives the implication with
+the additional premises `CuspFormOrbitalVanishingStatement`,
+`CuspFormSigmaOrbitalVanishingStatement` and `SigmaLiftCharacterIdentityStatement`.
+Its proof `twistedSupercuspidalCuspFormMatchingReduction` applies the two-premise theorem.
 
 ## Sources
 
 - Henniart–Lemaire, *Changement de base et induction automorphe pour `GL_n` en
   caractéristique non nulle*, Mém. SMF 124 (2011), file
   `/home/taskhub/central-library/Henniart-Lemaire--Changement de base et induction automorphe pour GLn en caracteristique non nulle--2011.pdf`
-  (PDF page = printed page + 8): I.2.5, printed pp. 17–18 (association, concordance); II.2.7–II.2.9,
-  printed pp. 66–70 (σ-lifts and the character identity); II.6.3–II.6.4, printed pp. 119–121
-  (cusp forms at an auxiliary place).
+  (PDF page = printed page + 8). I.2.2, printed p. 12, defines association of elements.
+  I.2.5, printed pp. 17–18, defines associated measures and concordance. II.2.7–II.2.9,
+  printed pp. 66–70, gives the σ-lift and the character identity, whose forward direction
+  is used above.
+  ([Forward](SigmaLiftCharacterIdentity/Forward.md)).
+- In the same work, II.4.5 (1), printed pp. 86–88, gives the descent formula underlying
+  vanishing of the orbital integrals of cusp forms off the elliptic set. II.4.6 (2) and
+  the remark of II.4.12, printed pp. 88 and 97, give the descent and the cuspidality
+  criterion used in the first premise. II.4.10, Lemme 2, printed p. 94 (PDF p. 102),
+  gives the ordinary spectral expansion for an elliptic test function with the prescribed
+  central-character transformation law. Each term pairs the trace of the test function
+  with the character of the contragredient.
 
 ## Derived content
 
-The implication is formulated for this Library. It isolates the analytic input (premises 1
-and 4) from the representation-theoretic input (premises 2 and 3) of the matching of cusp
-forms at the auxiliary place of the comparison of the simple trace formula with its twisted
-form.
+This implication combines the descent and elliptic matching with the forward character
+identity and orbital vanishing off the elliptic set. It yields local cusp forms with
+concordant orbital integrals and nonzero twisted trace.
+
+The auxiliary-place conditions of II.6.3–II.6.4, printed pp. 119–121, motivate the local
+construction. The ordinary auxiliary factor must vanish outside the regular elliptic
+locus and be a linear combination of coefficients of smooth irreducible cuspidal
+representations. The twisted auxiliary factor must vanish outside the σ-regular
+σ-elliptic locus and be a linear combination of coefficients of smooth irreducible
+σ-stable cuspidal representations.
+
+II.6.6, printed pp. 122–123, compares concordant product functions satisfying all the
+conditions of II.6.3–II.6.4, including the central-character transformation laws and
+the prescribed local factors at almost all unramified places. It uses associated Haar
+measures on the centralizers that give the maximal compact subgroups volume one at
+almost all places. The ordinary and twisted auxiliary places may differ.

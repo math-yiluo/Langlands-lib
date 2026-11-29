@@ -1,0 +1,16 @@
+# Continuity and absolute convergence of norm-one pairings
+
+`normOneSiegelPairing` proves `NormOneSiegelPairingStatement`. Let \(G\) be a connected reductive group over a number field \(F\) (`IsConnectedReductive G`) and let `rho` be a matrix representation of \(G\) which is a closed embedding (`IsClosedSubgroup rho`); the logarithmic height \(\sigma\) is `adelicLogHeight` of `rho`. Let \(X\) be a proper metric space, let \(u\mapsto f_u\) be a family, indexed by \(X\), of elements of `FinitePlotSmoothRationalFunctions F G` (finite-level smooth functions on \(G(\mathbb A)\), left invariant under \(G(F)\)), and let \(g\) be one such function. The hypotheses are:
+
+- for each adelic point \(y\), the value \(f_u(y)\) is continuous in \(u\);
+- for every compact subset \(C_0\) of \(X\), every Siegel algebraic setup (`IsSiegelAlgebraicSetup`), every choice of compact factors, every Siegel parameter, every compact set and every natural number \(d\), there is \(B\ge 0\) such that \(|f_u(y)\overline{g(y)}|\le B\,\delta(a)\,\sigma(y)^{-d}\) for all \(u\in C_0\) and all points \(y\) of the resulting Siegel set, with torus coordinate \(a\), which lie in \(G(\mathbb A)^1\). Here \(\delta\) is the minimal-parabolic modulus `siegelModulus`.
+
+The conclusions are that for every \(u\) the product of the restrictions of \(f_u\) and \(\bar g\) to the norm-one rational quotient \(G(F)\backslash G(\mathbb A)^1\) (`normOnePairingSlice` at the identity) is integrable for the quotient Haar measure `normOneRationalQuotientHaarMeasure`, and that its integral is a continuous function of \(u\).
+
+The proof uses the Siegel data and decay exponent supplied by `normOneSiegelDecayIntegrability` for the chosen closed matrix embedding. On each compact parameter set it divides the absolute values of the paired products by a common positive bound constant and takes their pointwise supremum in the extended nonnegative reals. The supremum of the continuous sections is lower semicontinuous and rational-invariant. Its lower Lebesgue integral on the norm-one quotient is finite by the norm-one Siegel integration estimate. The real value of this supremum, scaled back by the bound constant, is an integrable majorant. The parameter-wise integrands on the quotient are continuous in the quotient variable because they descend from continuous functions.
+
+A singleton gives absolute convergence at every parameter. A compact closed ball about a parameter supplies a common majorant near that point. Pointwise continuity in the parameter and dominated convergence prove continuity of the scalar pairing.
+
+## Source
+
+Patrick Delorme, *On the spectral theorem of Langlands*, Advances in Mathematics 426 (2023), 109107, [doi:10.1016/j.aim.2023.109107](https://doi.org/10.1016/j.aim.2023.109107). In the proof of (4.6) (§4.2, journal pp. 17–18) the pairing \(I(\lambda)\) on \([G]^1\) of an Eisenstein series with a square-integrable form is said to be continuous in \(\lambda\) by uniform temperedness. The theorem is the integration and continuity step of that argument for an abstract family, under the stated bounds on the products; it does not prove those bounds for Eisenstein series. The logarithmic height and the Siegel-set integration conventions are those of §2: (2.5), journal p. 7, and (2.6)–(2.8), Lemma 2.1 and (2.10), p. 8.

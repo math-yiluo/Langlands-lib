@@ -1,0 +1,7 @@
+# Smoothness of the adelic norm-one projection
+
+`InfiniteNormOneProjectionSmoothStatement` uses a split torus in the ambient centre, injective rational character restriction with finite-index image, and a chosen smooth relative dimension for the ambient group. The continuous norm-one projection restricts to a smooth endomorphism of the infinite adelic Lie group, viewed with its original ambient manifold structure.
+
+Finite index provides one positive integer and an ambient rational character for each torus coordinate. On the positive factor the character norm is that coordinate raised to a fixed power. The norm-one factor contributes one to every character norm. It follows that the positive factor is the smooth logarithmic point evaluated at the original character logarithms divided by a fixed nonzero integer. Inverting this infinite positive factor and multiplying by the original infinite point proves smoothness of the infinite norm-one projection.
+
+The finite component is unchanged because the positive factor has finite component one. On a fixed finite fibre the infinite part of the projection acts as the smooth infinite endomorphism followed by right multiplication by a fixed point. This follows from the adelic product decomposition and multiplicativity of the projection. These identities apply to the positive-centre and norm-one factorization used by Delorme in §2, journal p. 6. [Patrick Delorme, *On the spectral theorem of Langlands*, Advances in Mathematics 426 (2023), 109107](https://doi.org/10.1016/j.aim.2023.109107).

@@ -19,7 +19,10 @@ the zero-detection target. The unconditional theorem would apply the first
 theorem to a proof of
 `RationalSupportCategoryIrreducibleJacquetDetectionStatement.{u, v}`, or the
 second to a proof of `RationalCuspidalJacquetFactorExtractionStatement.{u, v}`.
-The Library proves neither input.
+This module proves neither input. The module
+[`RationalSupportCategoryZeroDetection`](RationalSupportCategoryZeroDetection.md)
+applies the second theorem to `rationalCuspidalJacquetFactorExtraction`
+(module `RationalCuspidalJacquetFactorProof`).
 
 ## Statements proved
 

@@ -12,7 +12,8 @@ variable {ι : Type*} {X Y : ι → Type*} [∀ i, TopologicalSpace (X i)]
   [∀ i, TopologicalSpace (Y i)] {A : ∀ i, Set (X i)} {B : ∀ i, Set (Y i)}
   (φ : ∀ i, X i → Y i)
 
-/-- Componentwise embeddings on coordinate sets give a homeomorphism onto their image box. -/
+/-- Componentwise embeddings give a homeomorphism onto the image box when the source and
+image coordinate sets lie in their respective levels outside finite sets. -/
 noncomputable def coordinateBoxImageHomeomorph (U : ∀ i, Set (X i))
     (hφ : ∀ i, IsEmbedding ((U i).domRestrict (φ i)))
     (hUA : ∀ᶠ i in cofinite, U i ⊆ A i) (hUB : ∀ᶠ i in cofinite, φ i '' U i ⊆ B i) :

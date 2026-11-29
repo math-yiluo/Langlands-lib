@@ -1,0 +1,7 @@
+# Change of Iwasawa height for the weak approximation
+
+`weakApproximationHeightChange` takes a finite sum whose basis functions obey an imaginary parameter shift law for one Iwasawa height. After right translation, suppose that height differs from a second Iwasawa height by a function with finite range. The theorem writes the translated sum using the second height and the same parameter subspaces and linear maps.
+
+On each fibre of the height difference, extend the shift map linearly to all real parameter coordinates. Multiply the translated basis function by the unitary phase of the negative height difference and the coefficient by the inverse phase. The two phases cancel in the sum. Each new function vanishes off its fibre and has the same norm as the translated function on its fibre. The coefficients stay smooth and the functions stay continuous in the parameter.
+
+This transport is derived from the shift law for the relative Eisenstein summands of Delorme, *On the spectral theorem of Langlands*, Advances in Mathematics 426 (2023), 109107. The Eisenstein twist on p. 2, the Iwasawa heights and nested character spaces in §2 (pp. 5–6), and the relative series (4.1) give the shift. A parameter pulled back from the outer parabolic contributes one common factor to all relative rational coset terms by the product formula. Formula (4.3) uses these series in the weak constant term. The finite-fibre phase calculation transports that law to a second height.

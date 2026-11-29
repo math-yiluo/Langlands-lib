@@ -1,0 +1,5 @@
+# Norm cutoffs in relative central quotient fibers
+
+In the unit group \(G\) of a normed ring, let \(Z\) be the center and \(H\) any subgroup. Let a measure on the relative left quotient \((Z\cap H)\backslash H\) be invariant under right translation by \(H\). For each \(g\in G\), pull back an ambient quotient norm cutoff of radius \(r\geq 1\) along the map \(h\mapsto Zh g\). This set has relative measure at most the relative cutoff mass at \(r^2\). When \(Z\subseteq H\), these maps parametrize the fibers of \(Z\backslash G\to H\backslash G\).
+
+For a nonempty fiber subset, choose one of its elements as a reference. The quotient of two elements of the subset has a representative given by the product of one cutoff unit and the inverse of the reference cutoff unit. Submultiplicativity of the unit size bounds this representative by \(r^2\). Right translation by the inverse of the reference stabilizer element preserves the measure and puts the whole subset in the relative cutoff. This is a fiberwise estimate for the quotient truncations used in Harish-Chandra, *Harmonic analysis on reductive \(p\)-adic groups*, Part VIII §8.

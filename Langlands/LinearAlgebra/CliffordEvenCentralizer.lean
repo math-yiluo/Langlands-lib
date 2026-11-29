@@ -167,4 +167,131 @@ theorem exists_scalar_of_involute_eq_of_commutes_vectors
     simp
   · simp [hs s hse, hse]
 
+/-! ## Scalar part of the reversion pairing -/
+
+/-- The empty-subset coordinate in the Clifford basis of an orthogonal frame. -/
+def cliffordScalarCoordinate : CliffordAlgebra Q →ₗ[R] R :=
+  (cliffordOrthogonalBasis Q b).coord ∅
+
+@[simp]
+theorem cliffordScalarCoordinate_one
+    (h : ∀ i j, i ≠ j → polar Q (b i) (b j) = 0) : cliffordScalarCoordinate Q b 1 = 1 := by
+  have hb : cliffordOrthogonalBasis Q b ∅ = 1 := by
+    simp [cliffordOrthogonalBasis_apply Q b h]
+  rw [← hb]
+  simp [cliffordScalarCoordinate]
+
+private theorem scalarCoordinate_twistedConjugation
+    (h : ∀ i j, i ≠ j → polar Q (b i) (b j) = 0)
+    (i : I) (u : (CliffordAlgebra Q)ˣ) (hu : ↑u = ι Q (b i)) (x : CliffordAlgebra Q) :
+    cliffordScalarCoordinate Q b (twistedConjugation Q u x) = cliffordScalarCoordinate Q b x := by
+  let E := cliffordOrthogonalBasis Q b
+  let p := cliffordScalarCoordinate Q b
+  let f := twistedConjugation Q u
+  have he : p.comp f.toLinearMap = p := by
+    apply E.ext
+    intro s
+    change p (f (E s)) = p (E s)
+    have hfs : f (E s) = ((-1 : R) ^ s.sort.count i) • E s := by
+      simp only [E, cliffordOrthogonalBasis_apply Q b h, f]
+      exact twistedConjugation_prod Q b h i u hu s.sort
+    rw [hfs, map_smul]
+    by_cases hs : s = ∅
+    · subst s
+      simp
+    · have hz : p (E s) = 0 := by simp [p, E, cliffordScalarCoordinate, hs]
+      rw [hz, smul_zero]
+  exact DFunLike.congr_fun he x
+
+private theorem reversion_pair_diagonal
+    (h : ∀ i j, i ≠ j → polar Q (b i) (b j) = 0)
+    (hq : ∀ i, Q (b i) = 1) (s : Finset I) :
+    reverse (cliffordOrthogonalBasis Q b s) * cliffordOrthogonalBasis Q b s = 1 := by
+  rw [cliffordOrthogonalBasis_apply Q b h]
+  generalize s.sort = l
+  induction l with
+  | nil => simp
+  | cons i l ih =>
+    let x := (l.map (fun j => ι Q (b j))).prod
+    change reverse (ι Q (b i) * x) * (ι Q (b i) * x) = 1
+    rw [reverse.map_mul, reverse_ι]
+    calc
+      _ = reverse x * (ι Q (b i) * ι Q (b i)) * x := by simp only [mul_assoc]
+      _ = 1 := by rw [ι_sq_scalar, hq, map_one, mul_one, ih]
+
+set_option maxHeartbeats 600000 in
+private theorem reversion_pair_offDiagonal
+    (h : ∀ i j, i ≠ j → polar Q (b i) (b j) = 0)
+    (hq : ∀ i, Q (b i) = 1) (s t : Finset I) (hst : s ≠ t) :
+    cliffordScalarCoordinate Q b (reverse (cliffordOrthogonalBasis Q b s) * cliffordOrthogonalBasis Q b t) = 0 := by
+  classical
+  obtain ⟨i, he⟩ : ∃ i, ¬ (i ∈ s ↔ i ∈ t) := by
+    by_contra! hst'
+    exact hst (Finset.ext hst')
+  let u := (isUnit_ι_of_isUnit Q (show IsUnit (Q (b i)) by rw [hq]; exact isUnit_one)).unit
+  have hu : (u : CliffordAlgebra Q) = ι Q (b i) := IsUnit.unit_spec _
+  let E := cliffordOrthogonalBasis Q b
+  let f := twistedConjugation Q u
+  let p := cliffordScalarCoordinate Q b
+  have hfS : f (reverse (E s)) = ((-1 : R) ^ s.sort.count i) • reverse (E s) := by
+    let l := s.sort.reverse
+    let a := (l.map (fun j => ι Q (b j))).prod
+    have hrev : reverse (E s) = a := by
+      change reverse (cliffordOrthogonalBasis Q b s) = _
+      rw [cliffordOrthogonalBasis_apply Q b h]
+      simpa only [a, l, List.map_reverse, List.map_map, Function.comp_def] using
+        (reverse_prod_map_ι (Q := Q) (s.sort.map b))
+    rw [hrev]
+    have hs : f a = ((-1 : R) ^ l.count i) • a := twistedConjugation_prod Q b h i u hu l
+    have hc : l.count i = s.sort.count i := List.count_reverse
+    rwa [hc] at hs
+  have hfT : f (E t) = ((-1 : R) ^ t.sort.count i) • E t := by
+    simp only [E, cliffordOrthogonalBasis_apply Q b h, f]
+    exact twistedConjugation_prod Q b h i u hu t.sort
+  have hcount (a : Finset I) : a.sort.count i = if i ∈ a then 1 else 0 := by
+    by_cases hi : i ∈ a
+    · rw [ite_eq_left hi]
+      exact List.count_eq_one_of_mem (Finset.sort_nodup a (· ≤ ·)) ((Finset.mem_sort (· ≤ ·)).mpr hi)
+    · rw [ite_eq_right hi]
+      exact List.count_eq_zero_of_not_mem (fun hh => hi ((Finset.mem_sort (· ≤ ·)).mp hh))
+  have hsign : ((-1 : R) ^ s.sort.count i) * (-1) ^ t.sort.count i = -1 := by
+    rw [hcount, hcount]
+    by_cases hs : i ∈ s <;> by_cases ht : i ∈ t <;> simp [hs, ht] at he ⊢
+  let z := reverse (E s) * E t
+  have hneg : f z = -z := by
+    change f (reverse (E s) * E t) = _
+    rw [map_mul, hfS, hfT, smul_mul_smul_comm, hsign, neg_one_smul]
+  have hp : p z = -p z := by
+    have := scalarCoordinate_twistedConjugation Q b h i u hu z
+    change p (f z) = p z at this
+    rwa [hneg, map_neg, eq_comm] at this
+  apply (isUnit_of_invertible (2 : R)).mul_left_cancel
+  rw [mul_zero, two_mul]
+  exact (congrArg (· + p z) hp).trans (neg_add_cancel _)
+
+/-- For a finite orthogonal basis whose vectors have quadratic value one, the scalar reversion
+    pairing is the sum over all basis subsets of the products of the Clifford basis coordinates. -/
+theorem cliffordScalarCoordinate_reverse_mul [Fintype I]
+    (h : ∀ i j, i ≠ j → polar Q (b i) (b j) = 0) (hq : ∀ i, Q (b i) = 1)
+    (x y : CliffordAlgebra Q) :
+    cliffordScalarCoordinate Q b (reverse x * y) =
+      ∑ s, (cliffordOrthogonalBasis Q b).repr x s * (cliffordOrthogonalBasis Q b).repr y s := by
+  classical
+  let E := cliffordOrthogonalBasis Q b
+  let p := cliffordScalarCoordinate Q b
+  have hpair (s t : Finset I) : p (reverse (E s) * E t) = if s = t then 1 else 0 := by
+    by_cases he : s = t
+    · subst t
+      rw [ite_eq_left rfl, reversion_pair_diagonal Q b h hq s, cliffordScalarCoordinate_one Q b h]
+    · rw [ite_eq_right he]
+      exact reversion_pair_offDiagonal Q b h hq s t he
+  change p (reverse x * y) = ∑ s, E.repr x s * E.repr y s
+  calc
+    _ = p (reverse (∑ s, E.repr x s • E s) * (∑ t, E.repr y t • E t)) := by
+      rw [E.sum_repr, E.sum_repr]
+    _ = ∑ s, ∑ t, (E.repr x s * E.repr y t) * p (reverse (E s) * E t) := by
+      simp only [map_sum, Finset.sum_mul, Finset.mul_sum, map_smul, smul_mul_smul_comm, smul_eq_mul]
+      exact Finset.sum_comm
+    _ = _ := by simp [hpair]
+
 end Langlands.QuadraticForm

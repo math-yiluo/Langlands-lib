@@ -36,34 +36,34 @@ abbrev Two (R A : Type u) [CommRing R] [CommRing A] [Algebra R A] :=
 /-- The wedge product of two relative one-forms. -/
 def wedge (x y : Ω[A⁄R]) : Two R A := exteriorPower.ιMulti A 2 ![x, y]
 
-private lemma wedge_add_left (x y z : Ω[A⁄R]) :
+lemma wedge_add_left (x y z : Ω[A⁄R]) :
     wedge (x + y) z = wedge x z + wedge y z :=
   (exteriorPower.ιMulti A 2).map_vecCons_add ![z] x y
 
-private lemma wedge_smul_left (a : A) (x y : Ω[A⁄R]) :
+lemma wedge_smul_left (a : A) (x y : Ω[A⁄R]) :
     wedge (a • x) y = a • wedge x y :=
   (exteriorPower.ιMulti A 2).map_vecCons_smul ![y] a x
 
-private lemma wedge_swap (x y : Ω[A⁄R]) : wedge y x = -wedge x y := by
+lemma wedge_swap (x y : Ω[A⁄R]) : wedge y x = -wedge x y := by
   have h : (![x, y] : Fin 2 → Ω[A⁄R]) ∘ Equiv.swap 0 1 = ![y, x] := by
     funext i
     fin_cases i <;> rfl
   simpa only [wedge, h] using
     (exteriorPower.ιMulti A 2).map_swap ![x, y] (by decide : (0 : Fin 2) ≠ 1)
 
-private lemma wedge_add_right (x y z : Ω[A⁄R]) :
+lemma wedge_add_right (x y z : Ω[A⁄R]) :
     wedge x (y + z) = wedge x y + wedge x z := by
   rw [wedge_swap (y + z) x, wedge_add_left, wedge_swap x y, wedge_swap x z,
     neg_add, neg_neg, neg_neg]
 
-private lemma wedge_smul_right (a : A) (x y : Ω[A⁄R]) :
+lemma wedge_smul_right (a : A) (x y : Ω[A⁄R]) :
     wedge x (a • y) = a • wedge x y := by
   rw [wedge_swap (a • y) x, wedge_smul_left, wedge_swap x y, smul_neg, neg_neg]
 
-@[simp] private lemma wedge_zero_left (x : Ω[A⁄R]) : wedge 0 x = 0 := by
+@[simp] lemma wedge_zero_left (x : Ω[A⁄R]) : wedge 0 x = 0 := by
   simpa only [zero_smul] using wedge_smul_left (0 : A) x x
 
-@[simp] private lemma wedge_zero_right (x : Ω[A⁄R]) : wedge x 0 = 0 := by
+@[simp] lemma wedge_zero_right (x : Ω[A⁄R]) : wedge x 0 = 0 := by
   rw [wedge_swap 0 x, wedge_zero_left, neg_zero]
 
 /-- The universal derivation on functions, viewed as a base-linear map. -/
@@ -269,7 +269,7 @@ private abbrev forgetToModules : CommAlgCat.{u} R ⥤ ModuleCat.{u} R :=
   forget₂ (CommAlgCat R) (AlgCat R) ⋙ forget₂ (AlgCat R) (ModuleCat R)
 
 /-- A map semilinear over an `R`-algebra homomorphism is linear over `R`. -/
-private def restrictBase {A B M N : Type u} [CommRing A] [CommRing B] [Algebra R A]
+def restrictBase {A B M N : Type u} [CommRing A] [CommRing B] [Algebra R A]
     [Algebra R B] [AddCommGroup M] [AddCommGroup N] [Module A M] [Module B N]
     [Module R M] [Module R N] [IsScalarTower R A M] [IsScalarTower R B N]
     (f : A →ₐ[R] B) (g : M →ₛₗ[f.toRingHom] N) : M →ₗ[R] N where

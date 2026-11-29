@@ -1,0 +1,5 @@
+# Comparing real smooth quotients along an equivariant injection
+
+`RealSmoothQuotientComparisonStatement` starts with a continuous equivariant injection between actual smooth carriers that is onto on compact-finite vectors. It assumes that the map takes one closed invariant subspace onto the other. It constructs the induced map of the genuine smooth carriers of the Banach quotients. The induced map is continuous, group equivariant, injective, and onto on compact-finite vectors. Its surjectivity is equivalent to surjectivity of the original map.
+
+The smooth quotient realization gives open, surjective equivariant maps with the given kernels. Algebraic descent along the source quotient defines the comparison map, and openness gives continuity. Injectivity follows because the original injection identifies the inverse image of the target subspace with the source subspace. Compact-finite lifting through the target quotient and through the original map gives compact-finite surjectivity of the comparison. A quotient lift together with a lift inside the invariant subspaces gives a lift for every original target vector.

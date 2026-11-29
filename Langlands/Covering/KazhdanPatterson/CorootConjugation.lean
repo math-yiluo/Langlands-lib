@@ -92,10 +92,21 @@ theorem powerCorootSymbolRelations (ρ : q.ker →* A) (b : Fˣ →* Fˣ →* A)
       exact eq_inv_of_mul_eq_one_left (skew y x)
     · rw [map_one, inv_one]
 
-/-- The Kazhdan–Patterson cocycle constructed using the type A normalized Bruhat section. -/
+/-- The Banks–Levy–Sepanski Bruhat representative with the Kazhdan–Patterson
+determinant parameter. The arithmetic specialization uses the special-linear
+Hilbert pushout, with inverse Hilbert values on the coroot defects. -/
 noncomputable def powerBruhatKPCocycle (ρ : q.ker →* A) (H : Fˣ →* Fˣ →* A) (c : ℤ) :
     CentralTwoCocycle (GeneralLinear r F) A :=
   twistedSectionCocycle (powerBruhatLiftData e hq he hc hk).sectionMap ρ hc H (c + 1)
+
+/-- In Bruhat section coordinates the BLS representative uses the inverse Hilbert
+symbol, and the additional Kazhdan–Patterson twist has exponent `c`. -/
+theorem powerBruhatKPCocycle_apply (ρ : q.ker →* A) (H : Fˣ →* Fˣ →* A) (c : ℤ)
+    (g h : GeneralLinear r F) :
+    powerBruhatKPCocycle e hq he hc hk ρ H c (g, h) =
+      blsPullbackCocycle ((powerBruhatLiftData e hq he hc hk).sectionMap.centralCocycle ρ hc)
+        H⁻¹ (g, h) * determinantTwist H c (g, h) :=
+  kpPullbackCocycle_apply _ H c g h
 
 /-- The torus formula for the constructed section reduces to the simple-coroot
 evaluation by the inverse Hilbert symbol. -/

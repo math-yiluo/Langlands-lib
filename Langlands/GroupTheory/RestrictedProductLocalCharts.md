@@ -11,9 +11,12 @@ on the \(U_i\), via `coordinateBoxHomeomorph`.
 Cofinitely equal levels yield a homeomorphism by the componentwise
 identity maps. For restricted products of topological groups one
 can replace the finitely many nonopen levels by full groups and
-then apply the topological-group and local-compactness results for
-open levels. This allows finitely many archimedean or ramified places
-to have their usual topology with unconstrained coordinates.
+then apply the topological-group result for open levels.
+If each coordinate group is locally compact and the levels are
+both compact and open outside a finite set, the restricted product
+is also locally compact. This allows finitely many archimedean or
+ramified places to have their usual topology with unconstrained
+coordinates.
 
 These constructions implement the restricted product of local
 groups in Kazhdan and Patterson, *Metaplectic forms*, §0.2,

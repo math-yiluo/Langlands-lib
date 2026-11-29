@@ -13,6 +13,35 @@ open scoped Topology
 
 attribute [local instance] trivialCoefficientAction
 
+section Subgroups
+
+variable {G H A : Type*} [Group G] [Group H] [CommGroup A]
+  (σ : CentralTwoCocycle G A) (τ : CentralTwoCocycle H A) (f : H →* G)
+  {K : Subgroup H} {S : Subgroup G}
+
+/-- Pull a splitting back when the two cocycles agree on the relevant subgroup. -/
+def subgroupCocycleSplitting (hf : K ≤ S.comap f) (s : S →* σ.Extension)
+    (hs : ∀ u : S, (s u).right = u.val) (hτ : ∀ g h : K, τ (g.val, h.val) = σ (f g.val, f h.val)) :
+    {t : K →* τ.Extension // ∀ u : K, (t u).right = u.val} := by
+  let fK : K →* S := (f.comp K.subtype).codRestrict S fun g => hf g.property
+  refine ⟨{ toFun := fun g => ⟨(s (fK g)).left, g.val⟩, map_one' := ?_, map_mul' := ?_ },
+    fun _ => rfl⟩
+  · apply NormalizedTwoCocycle.Extension.ext
+    · change (s (fK 1)).left = 1
+      rw [map_one, map_one]
+      rfl
+    · rfl
+  · intro g h
+    apply NormalizedTwoCocycle.Extension.ext
+    · change (s (fK (g * h))).left = (s (fK g)).left * (s (fK h)).left * τ (g.val, h.val)
+      rw [map_mul fK, map_mul s, hτ]
+      change (s (fK g)).left * (s (fK h)).left * σ ((s (fK g)).right, (s (fK h)).right) = _
+      rw [hs, hs]
+      rfl
+    · rfl
+
+end Subgroups
+
 section Pullback
 
 variable {R A : Type*} [CommRing R] [CommGroup A] {r m : ℕ}
@@ -26,25 +55,10 @@ def determinantTwistedPullbackSplitting
     (hf : K ≤ S.comap f) (s : S →* σ.Extension) (hs : ∀ u : S, (s u).right = u.val)
     (hb : ∀ g h : K, b (GeneralLinear.determinant g.val) (GeneralLinear.determinant h.val) = 1) :
     {t : K →* ((σ.pullback f).pointwiseMul (determinantTwist b c)).Extension //
-      ∀ u : K, (t u).right = u.val} := by
-  let fK : K →* S := (f.comp K.subtype).codRestrict S fun g => hf g.property
-  refine ⟨{ toFun := fun g => ⟨(s (fK g)).left, g.val⟩, map_one' := ?_, map_mul' := ?_ },
-    fun _ => rfl⟩
-  · apply NormalizedTwoCocycle.Extension.ext
-    · change (s (fK 1)).left = 1
-      rw [map_one, map_one]
-      rfl
-    · rfl
-  · intro g h
-    apply NormalizedTwoCocycle.Extension.ext
-    · change (s (fK (g * h))).left = (s (fK g)).left * (s (fK h)).left *
-        ((σ.pullback f).pointwiseMul (determinantTwist b c)) (g.val, h.val)
-      rw [map_mul fK, map_mul s, CentralTwoCocycle.pointwiseMul_apply,
-        CentralTwoCocycle.pullback_apply, determinantTwist_apply, hb, one_zpow, mul_one]
-      change (s (fK g)).left * (s (fK h)).left * σ ((s (fK g)).right, (s (fK h)).right) = _
-      rw [hs, hs]
-      rfl
-    · rfl
+      ∀ u : K, (t u).right = u.val} :=
+  subgroupCocycleSplitting σ _ f hf s hs fun g h => by
+    simp only [CentralTwoCocycle.pointwiseMul_apply, CentralTwoCocycle.pullback_apply,
+      determinantTwist_apply, hb g h, one_zpow, mul_one]
 
 /-- On integral matrices the tame unit–unit identity removes the determinant twist. -/
 def integralTwistedPullbackSplitting (O : Subring R)

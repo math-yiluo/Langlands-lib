@@ -14,14 +14,31 @@ defect at \((y,d)\). For \(i<j\), the ratio \(d\) is \(x^{-1}\) when
 
 `powerCorootSymbolRelations` uses bimultiplicativity and skew symmetry
 of the symbol to deduce the increasing-pair law from the same-coroot
-kernel evaluation. `powerBruhatKPCocycle` takes the factor cocycle of the
-constructed Bruhat section, pushes out the kernel, pulls back along the
-determinant embedding, and applies the twist. Its diagonal formula is
-`powerBruhatKPCocycle_diagonal`. That formula takes the same-coroot
-kernel evaluation by the inverse Hilbert symbol as an input.
+kernel evaluation. The section in `powerBruhatKPCocycle` is the
+Banks–Levy–Sepanski normalized Bruhat section. The construction applies
+the kernel map to its factor cocycle, pulls back along the determinant
+embedding, and applies the twist. In the arithmetic specialization the
+kernel map sends same-coroot defects to the inverse Hilbert symbol.
+`powerBruhatKPCocycle_apply` writes the result as the BLS determinant
+pullback with the inverse Hilbert symbol times the twist of exponent \(c\).
+`powerBruhatKPCocycle_diagonal` gives the corresponding Kazhdan–Patterson
+torus formula under that kernel evaluation.
 
-The conjugation and kernel relations are those of Banks, Levy, and
-Sepanski, *Block-compatible metaplectic cocycles*, §1, printed
-pp. 134–138 (PDF pp. 4–8). The diagonal formula is the twisted version
-of §3, Lemma 1, printed pp. 146–147 (PDF pp. 16–17).
-[DOI 10.1515/crll.1999.507.131](https://doi.org/10.1515/crll.1999.507.131)
+For the real quadratic symbol at \(c=0\), let \(P\) be the two-by-two
+transposition matrix, \(g=\operatorname{diag}(P,I_2)\), and
+\(h=\operatorname{diag}(I_2,P)\). The BLS block formula gives values
+\(-1\) and \(1\) on \((g,h)\) and \((h,g)\), respectively. The
+permutation rule printed on p. 39 of *Metaplectic forms* gives one in
+both orders. A coboundary has equal values in both orders for a
+commuting pair, so these values give different commutators. The
+comparison with the Kazhdan–Patterson construction uses the
+Hilbert-symbol pushout and determinant twist.
+
+The normalization and formulas are in Banks, Levy, and Sepanski,
+*Block-compatible metaplectic cocycles*, §§1–2 and §3, Lemma 1 and
+Theorem 11, printed pp. 134–147 and 156 (PDF pp. 4–17 and 26).
+Kazhdan and Patterson, *Metaplectic forms*, §0.1, printed pp. 38–43
+(PDF pp. 5–10), specify the special-linear restriction, torus formula,
+permutation rule, and twists.
+[DOI 10.1515/crll.1999.507.131](https://doi.org/10.1515/crll.1999.507.131),
+[DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)
