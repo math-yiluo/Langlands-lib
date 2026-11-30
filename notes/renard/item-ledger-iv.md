@@ -27,6 +27,8 @@ On 20 November 2026, positive-form uniqueness was checked against Library
 unnormalized induction was added.
 On 21 November 2026, the opening of IV.3.1 was checked against Library
 `a11d1e75f52192f694c9901f4b7fd7098b0f8ff9` and the central-quotient Haar measure recorded.
+The proof-status update of 29 November 2026 checks the IV.2.1 counterexample row against
+Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4`, where its statement has an exact proof.
 
 The source is David Renard, *Représentations des groupes réductifs p-adiques*,
 French version dated 9 July 2026, registered as
@@ -78,7 +80,7 @@ another namespace is written, statements are in
 | IV.2.1 `V̄`, `π^h` and Definition: hermitian representations | 96 / 102 | hermitian forms in [HermitianRepresentationStatements](../../Langlands/Representation/Unitary/HermitianRepresentationStatements.md) | D |
 | IV.2.1 Remark 1: `π^h ≅ π` implies hermitian; converse for admissible `π` | 97 / 103 | `CR.HermitianOfSelfDualStatement`, `CR.SelfDualOfHermitianStatement` | P (`hermitianOfSelfDual`, `selfDualOfHermitian`). The printed one-line argument for the first assertion is incomplete; see clarification C2 |
 | IV.2.1 Remark 2: uniqueness of the form up to a scalar | 97 / 103 | `CR.HermitianFormUniquenessStatement` | P: `hermitianFormUniqueness` |
-| IV.2.1 unnormalized induction can fail to preserve hermitian representations even when `H \ G` is compact | 97 / 103 | [`UnnormalizedInductionHermitianCounterexampleStatement`](../../Langlands/Representation/Unitary/UnnormalizedInductionHermitianCounterexampleStatement.md); the Library does not prove it | Open. The candidate witness is the trivial representation of the upper Borel of `GL₂(ℚ₂)`. |
+| IV.2.1 unnormalized induction can fail to preserve hermitian representations even when `H \ G` is compact | 97 / 103 | [`UnnormalizedInductionHermitianCounterexampleStatement`](../../Langlands/Representation/Unitary/UnnormalizedInductionHermitianCounterexampleStatement.md) | P (29 November 2026 update): [`unnormalizedInductionHermitianCounterexample`](../../Langlands/Representation/Unitary/UnnormalizedInductionHermitianCounterexampleProof.md). The witness is the trivial representation of the upper Borel subgroup of `GL₂(ℚ₂)`, whose relative modulus is nontrivial. |
 | IV.2.1 (IV.2.1.1)–(IV.2.1.2): normalized induction `i_H^G` and its compatibility with `~` and `h` | 97 / 103 | `CR.CompactQuotientNormalizedInductionDualityStatement` | P: [`compactQuotientNormalizedInductionDuality`](../../Langlands/Representation/Unitary/CompactQuotientNormalizedInductionDualityProof.md), carried Library theorem |
 | IV.2.2 definition of a unitary representation | 97 / 103 | `Langlands.InvariantPositiveForm` and `Langlands.IsUnitarizable` | D. The first carries a chosen invariant positive form, and the second asserts its existence. |
 | IV.2.2 uniqueness of the invariant positive form up to a positive real scalar | 97 / 103 | [`Langlands.InvariantPositiveForm.exists_pos_rescale_eq`](../../Langlands/Representation/Unitary/AdmissibleFormUniqueness.md) | P (checked Library reuse at the source hypotheses). |
@@ -433,7 +435,8 @@ invariance by the normal-subgroup formula for conjugation moduli. A separate che
 compiled this application with an arbitrary group
 universe and no countability hypothesis.
 The unnumbered IV.2.1 counterexample is stated as
-`UnnormalizedInductionHermitianCounterexampleStatement`; the Library does not prove it.
+`UnnormalizedInductionHermitianCounterexampleStatement` and proved by
+`unnormalizedInductionHermitianCounterexample` (29 November 2026 update).
 C1 and C2 remain relevant: the
 IV.1.3 Lemma needs a nonzero representation, and the printed argument of IV.2.1 Remark 1 is
 incomplete. C3 is resolved: the IV.3.2 Remark without admissibility is proved in Lean

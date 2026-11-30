@@ -29,6 +29,9 @@ The four statement publications below were checked
 on 21 November 2026 at Library `a11d1e75f52192f694c9901f4b7fd7098b0f8ff9`.
 The VII.1 and VII.2 proofs and applications listed below, and the proof of
 (VII.4.1.3), were checked at Library `2f86a99eb5616254ac5b9c399603c9bbbea15f7a`.
+The proof-status update of 29 November 2026, for the VII.1.3 opening paragraph and
+Corollary, the VII.3.3 Lemma and gap 2, was checked at Library
+`20200b7e8cbaed9d5318c8f709fc813e536a81d4`.
 All declarations below are in `Langlands.Aubert.General.RepresentedParabolic`
 (abbreviated `RP`) unless another namespace is written. The focused source maps
 [root-exponent-tempered-progress](root-exponent-tempered-progress.md) and
@@ -126,10 +129,10 @@ embedding. The one-group premise is proved by
 | VII.1.2 ambient Haar weights in the series preceding (VII.1.2.2) | 221–222 / 227–228 | `Langlands.HarishChandraSchwartz.CentralUniformizerCellVolumeStatement` | P by `centralUniformizerCellVolume`. Each compact-open double coset embeds in the central uniformizer quotient and keeps its ambient Haar mass for the quotient measure compatible with counting measure on the lattice |
 | VII.1.2 partition by the \(S_M(n)\) after (VII.1.2.2) | 222–223 / 228–229 | `Langlands.GroupScheme.CocharacterCone.ThresholdPartitionStatement` | P by `Langlands.GroupScheme.CocharacterCone.thresholdPartition`. A finite residue set and exponents along diagonal cocharacter rays parameterize the integral cone modulo its annihilator. Bounded and unbounded exponents give the disjoint threshold pieces (I7) |
 | VII.1.2 double-coset volume following (VII.1.2.2) | 222–223 / 228–229 | `Langlands.Aubert.General.standardBasisMember_rayIndex`, `Langlands.Aubert.General.RationalPointFamily.rationalLatticeQuotientVolume`, `Langlands.HarishChandraSchwartz.IwahoriLeviDoubleCosetVolumeStatement` | P for the finite-translate upper bound on the full central quotient, checked at Library `24390f9f6d7a3b7df9e5b9dd4d6e79e178c8ac85`. `iwahoriLeviDoubleCosetVolume` proves the exact formula including the Levi index under Iwahori factorization, ambient injectivity and the two radical contractions (I4) |
-| VII.1.3 opening paragraph, standard Levi transporters | 224 / 230 | `Langlands.GroupScheme.StandardLeviTransporterCosetsStatement` and `Langlands.GroupScheme.MaximalStandardLeviPointCosetsStatement` | `standardLeviTransporterCosets` proves the comparison of left coset sets. The second proposition (S) uses the comparison and the Weyl-side V.4.8 result for the two-coset characterization of maximal proper standard parabolics and the conjugate parabolic for a representative of the second coset (I5) |
+| VII.1.3 opening paragraph, standard Levi transporters | 224 / 230 | `Langlands.GroupScheme.StandardLeviTransporterCosetsStatement` and `Langlands.GroupScheme.MaximalStandardLeviPointCosetsStatement` | `standardLeviTransporterCosets` proves the comparison of left coset sets. The second proposition gives the two-coset characterization of maximal proper standard parabolics. When `P_I(F)` is maximal among the proper standard parabolic point subgroups, for `g` outside `M_I(F)` with `g M_I g⁻¹ = M_J` it gives `g P_I g⁻¹ = \bar P_J`, the parabolic opposite to `P_J`: the dynamic parabolic of `−ζ` for every standard cocharacter `ζ` of `J` (I5). It is P (29 November 2026 update): [`maximalStandardLeviPointCosets`](../../Langlands/GroupScheme/Rational/MaximalStandardLeviPointCosetsProof.md) derives it from the comparison and the Weyl-side V.4.8 result |
 | VII.1.3 Theorem | 224 / 230 | `RP.MaximalLeviSupercuspidalReducibilityStatement` and the reduction `RP.MaximalLeviSupercuspidalReducibilityFromInputsStatement` | A for the criterion and P for the reduction. The represented criterion uses arbitrary maximal rational parabolics and expresses the inducing-twist condition through an element of \(G(F)\) that normalizes the Levi |
 | VII.1.3 Theorem with a joint compact basis | 224–226 / 230–232 | `RP.MaximalLeviReducibilityFromJointBasisStatement` | P by `maximalLeviReducibilityFromJointBasis`. The joint special-compact basis gives admissibility, compact support and fixed-level VI.3.4 finiteness at the induced carrier universe |
-| VII.1.3 Corollary (i)–(iii) | 226–227 / 232–233 | `RP.MaximalLeviBlockStatements`; `RP.MaximalLeviBlockProjectionEquivalenceStatement` | S. The first statement expresses (ii) as Jacquet nonvanishing and (iii) as full faithfulness and essential surjectivity of induction. The second statement names `r_D` using a left adjoint to the block inclusion. It asserts projection existence, faithfulness of `r_D`, invertibility of `π → i_P^G r_D(π)` and the equivalence with inverse `i_P^G`. It first appeared at Library commit `c40a0134` |
+| VII.1.3 Corollary (i)–(iii) | 226–227 / 232–233 | `RP.MaximalLeviBlockStatements`; `RP.MaximalLeviBlockProjectionEquivalenceStatement` | S. The first statement expresses (ii) as Jacquet nonvanishing and (iii) as full faithfulness and essential surjectivity of induction. The second statement names `r_D` using a left adjoint to the block inclusion. It asserts projection existence, faithfulness of `r_D`, invertibility of `π → i_P^G r_D(π)` and the equivalence with inverse `i_P^G`. It first appeared at Library commit `c40a0134`. The Library proves `CuspidalSupport.RationalCuspidalInertiaDecompositionStatement` by `CuspidalSupport.rationalCuspidalInertiaDecomposition`. That statement is VI.3.3.1 on the standard family of a maximal split torus and generic cocharacter, for an irreducible representation cuspidal along every proper standard parabolic, with the standard-cocharacter, relative-root-system and closed-unipotent hypotheses displayed. Applying the published `RP.maximalLeviBlockProjectionEquivalence_of_decomposition_of_blocks` to it gives `RP.MaximalLeviBlockProjectionEquivalenceStatement` under `RP.MaximalLeviBlockStatements` (gap 2; 29 November 2026 update) |
 
 These four statement pairs first entered the Library at
 `95d37e11bd46972d484c6fc9e6b864ff7625cf9e`. The Lean and Markdown files at
@@ -140,7 +143,7 @@ the checked commit match the files as first checked.
 | [Casselman criterion with building availability](../../Langlands/Representation/Exponents/CasselmanFromBuildingStatement.md) | [`casselmanFromBuilding`](../../Langlands/Representation/Exponents/CasselmanFromBuildingProof.md) |
 | [Central uniformizer lattice](../../Langlands/Representation/Exponents/CentralUniformizerSquareIntegrabilityStatement.md) | [`centralUniformizerSquareIntegrability`](../../Langlands/Representation/Exponents/CentralUniformizerSquareIntegrabilityProof.md) |
 | [Standard Levi transporter cosets](../../Langlands/GroupScheme/Rational/StandardLeviTransporterCosetsStatement.md) | [`Langlands.GroupScheme.standardLeviTransporterCosets`](../../Langlands/GroupScheme/Rational/StandardLeviTransporterCosetsProof.md) |
-| [Maximal standard Levi point cosets](../../Langlands/GroupScheme/Rational/MaximalStandardLeviPointCosetsStatement.md) | S |
+| [Maximal standard Levi point cosets](../../Langlands/GroupScheme/Rational/MaximalStandardLeviPointCosetsStatement.md) | [`Langlands.GroupScheme.maximalStandardLeviPointCosets`](../../Langlands/GroupScheme/Rational/MaximalStandardLeviPointCosetsProof.md) (29 November 2026 update) |
 
 The following five statements first entered the Library at
 `6e9e589baa721ce995563f73f648b6f4e45718a1`. Their Lean and Markdown files
@@ -182,7 +185,7 @@ match the files as first checked.
 | VII.3.1 Definition (Bruhat order `≤_{PQ}`) | 232 / 238 | `Langlands.Geometric.BruhatLE` (on actual double cosets), `IsBruhatRefinement` | D |
 | VII.3.1: `1̄` is the least element when `P = Q` and the greatest when `Q = P̄` | 232–233 / 238–239 | `RP.BruhatIdentityExtremesStatement` | P: `bruhatIdentityExtremes` (`Exponents/BruhatIdentityExtremesProof`) |
 | VII.3.2 filtrations and their comparisons | 233–234 / 239–240 | `RP.PQSupportGradedStatement`; support subfunctors in `Intertwining/PQRegularity` | P: `pqSupportGraded` |
-| VII.3.3 Lemma (`PQ`-regularity) | 234 / 240 | `RP.PQRegularityLemmaStatement`; `IsPQRegular` | S |
+| VII.3.3 Lemma (`PQ`-regularity) | 234 / 240 | `RP.PQRegularityLemmaStatement`; `IsPQRegular` | S. The statement is the represented result for two parabolics with a common Levi factor, with supplied double-coset representatives and intersection data at them. Its ideal and exponent tests use the full induced graded pieces `i^M_{M∩w⁻¹·P} ∘ w ∘ r^M_{M∩w·Q}(σ)` rather than Renard's `w ∘ r^M_{M∩w·Q}(σ)`; see the [source comparison](../../Langlands/Representation/Intertwining/PQRegularityLemmaStatement.md). It follows by one application of the published `RP.pqRegularity_finiteLength_reduction` to `RP.LeviJacquetFiniteLengthStatement` and `RP.LeviInductionFiniteLengthStatement`. Each of these follows by one application of a published reduction to exported theorems (Chapter VI ledger, proof-status update of 29 November 2026). The composite was compiled at independent field and representation universes against Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4` |
 | VII.3.4 Proposition and preceding integral identification | 235–236 / 241–242 | `RP.PQIntertwiningOperatorStatement` (derived: the integral replaced by an arbitrary identification); explicit integral form `RP.PQIntegralIntertwiningOperatorStatement` | Derived form P: `pqIntertwiningOperator`; integral form P: [`pqIntegralIntertwiningOperator`](../../Langlands/Representation/Intertwining/PQIntegralIntertwiningOperatorProof.md) |
 | VII.3.5 Proposition (i) | 237 / 243 | `RP.PQIntertwiningCompositionStatement` | P: [`pqIntertwiningComposition`](../../Langlands/Representation/Intertwining/PQIntertwiningCompositionProof.md) |
 | VII.3.5 Proposition (ii) | 237 / 243 | `RP.PQIntertwiningInnerLeviStatement` | P: [`pqIntertwiningInnerLevi`](../../Langlands/Representation/Intertwining/PQIntertwiningInnerLeviProof.md) |
@@ -486,17 +489,25 @@ as recorded.
 
 ## Genuine gaps of Chapter VII
 
-1. VII.1.3, opening paragraph. `Langlands.GroupScheme.MaximalStandardLeviPointCosetsStatement`
-   asks for the maximality characterization by the number of rational point
-   cosets and the opposite-parabolic conclusion for the second coset.
+The list keeps its earlier numbering. The former gap 1, the coset
+characterization of the VII.1.3 opening paragraph, is proved (VII.1.3 opening
+paragraph row) and is no longer a gap.
+
 2. VII.1.3 Corollary: projection existence, faithfulness, the adjunction unit
    isomorphism and equivalence in `RP.MaximalLeviBlockProjectionEquivalenceStatement`
    have no unconditional proof in the Library.
-   The published `RP.maximalLeviBlockProjectionEquivalenceOfDecompositionOfBlocks`
-   derives the exact proposition from the VI.3.3.1 inertia decomposition
-   `CuspidalSupport.RationalCuspidalInertiaDecompositionStatement` and
-   `RP.MaximalLeviBlockStatements`; the Library proves neither (it derives the
-   first from further hypotheses). The source's last step applies the
+   The published `RP.maximalLeviBlockProjectionEquivalence_of_decomposition_of_blocks`
+   derives the exact proposition from `CuspidalSupport.RationalCuspidalInertiaDecompositionStatement`
+   and `RP.MaximalLeviBlockStatements`. The first is the VI.3.3.1 inertia decomposition
+   on the standard family of a maximal split torus and generic cocharacter. It
+   concerns an irreducible representation cuspidal along every proper standard
+   parabolic and displays the standard-cocharacter, relative-root-system and
+   closed-unipotent hypotheses. At Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4`
+   (29 November 2026 update), `CuspidalSupport.rationalCuspidalInertiaDecomposition`
+   proves the first, and the second has no proof. Applying the reduction to
+   `CuspidalSupport.rationalCuspidalInertiaDecomposition` gives
+   `RP.MaximalLeviBlockProjectionEquivalenceStatement` under `RP.MaximalLeviBlockStatements`;
+   a separate check compiled this application without errors or warnings. The source's last step applies the
    adjunction triangle to the isomorphic counit, then reflects the resulting
    unit isomorphism through the exact faithful `r_D`.
    [Published conditional reduction](../../Langlands/Representation/Exponents/MaximalLeviBlockProjectionReduction.md)
