@@ -290,6 +290,7 @@ results are its Lean declarations.
 - [Waldspurger on actual rational points: published modules and structural ledger](../notes/plancherel/actual-point-ledger.md) — Actual-point structural inputs, unitary scalar and common-Levi comparison proofs, relative-rank induction and cuspidal separation, and the remaining synthesis and inversion obligations.
 
 - [Milne 16.27 and 16.29: sections of trigonalizable groups need smoothness](../notes/errata/milne-2017-trigonalizable-section-conjugacy.md) — Paper counterexamples in characteristic p: α_p ⋊ μ_p (Raynaud's SGA 3 XVII 5.9(d) example, made explicit) and α_p ⋊ G_m, to section conjugacy and to the maximal-diagonalizable-subgroup description, the failing step (15.3 needs smooth groups), the SGA 3 XVII 5.1.1 ii) scope, why 16.26 is unaffected, the falsity of `TrigonalizableSectionConjugacyStatement` and its corrected replacement `TrigonalizableSectionConjugacySmoothStatement`.
+- [Brylinski–Deligne covers of split groups: source-to-declaration ledger](../notes/covering/brylinski-deligne-ledger.md) — Rows from the source statements on K₂ and symbols, Steinberg's presentation and Matsumoto's theorem, covers of split tori and groups, local and global covers, the modified root datum and the L-group to the Library's declarations, with status and recorded hypotheses.
 
 The links above are relative to this directory, `wiki/`; the notes themselves are
 in `notes/`.
