@@ -1,6 +1,7 @@
 import Langlands.GroupScheme.Rational.PolynomialGaloisDescent
 import Mathlib.GroupTheory.Subgroup.Center
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Langlands.Group.Center.CommGroup
 
 /-! # Finite-Galois descent and norms of actual polynomial points -/
 
@@ -154,9 +155,9 @@ def fixedEquiv :
 
 end Descent
 
-local instance centerCommGroup (A : Type*) [Group A] : CommGroup (Subgroup.center A) where
-  __ := (inferInstance : Group (Subgroup.center A))
-  mul_comm := mul_comm'
+export Langlands.Group.Center (centerCommGroup)
+
+attribute [local instance] Langlands.Group.Center.centerCommGroup
 
 /-- Coefficient automorphisms preserve the center of the actual polynomial-point group. -/
 def centerConjugate (σ : L ≃ₐ[k] L) :

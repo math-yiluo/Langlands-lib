@@ -1,10 +1,13 @@
 # Clozel's prescribed one-split-place division existence statement
 
-This is an unproved Prop-valued statement of the one-place
+This is a Prop-valued statement of the one-place
 case of Laurent Clozel, Représentations galoisiennes associées aux
 représentations automorphes autoduales de GL(n), Publications mathématiques
-de l'IHÉS 73 (1991), 97–145, Section 2, Proposition 2.3(i),(ii), its proof and
-following choice-of-places remark, printed pp.105–106 (one-based PDF pp.10–11).
+de l'IHÉS 73 (1991), 97–145, Section 2, Proposition 2.3(i),(ii), stated on
+printed p.105 (one-based PDF p.10). The choice-of-places remark ("Les places
+v0 (v1 s'il y a lieu) peuvent être choisies arbitrairement") stands on the
+same page between the statement of Proposition 2.3 and its proof; the proof
+runs from printed p.105 to p.106 (one-based PDF pp.10–11).
 The construction uses the preceding Lemmas 2.1–2.2 and notation, printed
 pp.101–105. Registered source clozel-1991-selfdual-galois, SHA256
 9de7c13c9ae108e481de170327a06e44845cf87a6aabc1d5600176ee695e91ac.
@@ -43,14 +46,20 @@ Langlands.Shimura.FiniteUnitary.ClozelOnePlaceExistenceStatement.
 The explicit tensor and matrix models are in FiniteScalarExtension and
 FiniteModels. The former's isDivision_of_isDivisionAt proves the elementary
 reflection from division of an actual completed algebra, with injective
-scalar extension and finite dimensionality retained. The Library has no
-unconditional proof of this proposition:
-`clozelOnePlaceExistence_of_localProfile` in
-Langlands.Shimura.Unitary.ClozelOnePlaceExistenceReduction derives it from
-`UnitaryLocalProfileRealizationStatement`.
+scalar extension and finite dimensionality retained. This module states the
+proposition and does not prove it. The theorem
+`Langlands.Shimura.FiniteUnitary.clozelOnePlaceExistence`, in the module
+Langlands.Shimura.Unitary.ClozelOnePlaceExistence, proves
+`ClozelOnePlaceExistenceStatement E K n v₀` for all E, K, n and v0 with the
+field structures above. It applies `clozelOnePlaceExistence_of_localProfile`
+in Langlands.Shimura.Unitary.ClozelOnePlaceExistenceReduction, which derives
+the proposition from `UnitaryLocalProfileRealizationStatement`, to
+`unitaryLocalProfileRealization` in
+Langlands.Shimura.Unitary.UnitaryLocalProfileRealization, which proves that
+statement.
 
-If this existence proposition is proved and its conclusion chosen,
-it supplies the actual CentralSimpleUnitaryData and the D.IsDivision
+Under the hypotheses of this existence proposition, a chosen witness of its
+conclusion supplies the actual CentralSimpleUnitaryData and the D.IsDivision
 premise used by
 Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.DivisionCMRepresentabilityStatement
 (the latter calls K by the name F). Applying that representability statement

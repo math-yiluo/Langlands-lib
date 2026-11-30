@@ -85,7 +85,8 @@ local notation "packet" => componentPacket hG a ha mu d rs hindex Q
 set_option hygiene false in
 local notation "smoothRep" => rationalSemistandardThetaSmoothRepresentation.{u, uV} a ha mu d
 
-private theorem componentPacket_translate (t : Theta)
+/-- Product translation of a section acts pointwise on its normalized packet integral. -/
+theorem componentPacket_translate (t : Theta)
     (x : rationalPoints G × rationalPoints G) (v : component t) (g : rationalPoints G) :
     packet t (SourceForm.smoothAction (model(t)) (d t.1) (rep(t)) x v) g =
       packet t v (x.2⁻¹ * g * x.1) := by

@@ -149,7 +149,11 @@ private theorem transportedChamberEmbedding (lam : XG) :
   exact h
 
 set_option maxHeartbeats 4600000 in
-private theorem transferRegularity (R : ℝ) :
+/-- For every intrinsic threshold `R` there is a source threshold `S` such that the restricted
+Weyl transform of every `S`-regular source parameter, for the standard presentation of the
+source parabolic, is `R`-regular for the intrinsic presentation of the target intersection in
+the outer Levi. -/
+theorem transferRegularity (R : ℝ) :
     ∃ S : ℝ, ∀ lam : XG, (rG).IsRegularParameter hAG hT S lam →
       (rL).IsRegularParameter hAL hT R (transParam lam) := by
   classical

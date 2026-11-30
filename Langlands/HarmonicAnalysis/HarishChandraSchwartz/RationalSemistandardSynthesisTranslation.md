@@ -6,7 +6,7 @@ smooth spectral carrier. The action on functions has pointwise formula
 `f(x₂⁻¹ * g * x₁)`. On the spectral side the action is the published
 normalized product-induced action at each representation.
 
-The proof applies the actual orbit coefficient translation law under
+`componentPacket_translate` applies the orbit coefficient translation law under
 the normalized packet integral. The action preserves the literal support
 of the input family, so both source-weighted sums use the same indices
 and coefficients. The calculation uses the existing scalar and measure

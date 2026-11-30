@@ -25,26 +25,31 @@ open AdelicGroupAutomorphism WeilGeneralLinearCuspidalTransport
 open AdelicGLTransport AdelicWeilRestriction
 open Langlands.Automorphic.GroupSchemeFunctions.WeilCuspidalTransport
 
-private local instance (K : Type u) [Field K] (n : ℕ) :
+local instance weilFixedSummandIsAffine (K : Type u) [Field K] (n : ℕ) :
     IsAffine (GeneralLinear.groupScheme (Fin n) (CommRingCat.of K)).X.left :=
   GeneralLinear.isAffine_groupScheme (Fin n) (CommRingCat.of K)
 
-private local instance (K : Type u) [Field K] (n : ℕ) :
+local instance weilFixedSummandSmooth (K : Type u) [Field K] (n : ℕ) :
     Smooth (GeneralLinear.groupScheme (Fin n) (CommRingCat.of K)).X.hom :=
   GeneralLinear.smoothStatement (Fin n) (CommRingCat.of K)
 
-private local instance (F : Type u) [Field F] [NumberField F] (n : ℕ) :
+local instance weilFixedSummandRationalAddCommGroup
+    (F : Type u) [Field F] [NumberField F] (n : ℕ) :
     AddCommGroup (Automorphic.RationalInvariantFunctions F n) := Submodule.addCommGroup _
-private local instance (F : Type u) [Field F] [NumberField F] (n : ℕ) :
+local instance weilFixedSummandContinuousAddCommGroup
+    (F : Type u) [Field F] [NumberField F] (n : ℕ) :
     AddCommGroup (Automorphic.ContinuousRationalFunctions F n) := Submodule.addCommGroup _
-private local instance (F : Type u) [Field F] [NumberField F] (n : ℕ) :
+local instance weilFixedSummandSmoothAddCommGroup
+    (F : Type u) [Field F] [NumberField F] (n : ℕ) :
     AddCommGroup (Automorphic.FiniteSmoothRationalFunctions F n) := Submodule.addCommGroup _
-private local instance (F : Type u) [Field F] [NumberField F] (n : ℕ) :
+local instance weilFixedSummandFormsAddCommGroup
+    (F : Type u) [Field F] [NumberField F] (n : ℕ) :
     AddCommGroup (Automorphic.AutomorphicForms F n) := Submodule.addCommGroup _
-private local instance (F : Type u) [Field F] [NumberField F] (n : ℕ) :
+local instance weilFixedSummandStableAddCommGroup
+    (F : Type u) [Field F] [NumberField F] (n : ℕ) :
     AddCommGroup (Automorphic.StableAutomorphicFunctions F n) := Submodule.addCommGroup _
-private local instance {F : Type u} [Field F] [NumberField F] {n : ℕ}
-    (R : OperatorRealization F n) : AddCommGroup R.Space :=
+local instance weilFixedSummandRealizationAddCommGroup
+    {F : Type u} [Field F] [NumberField F] {n : ℕ} (R : OperatorRealization F n) : AddCommGroup R.Space :=
   Submodule.addCommGroup _
 
 local notation "GLᵣ(" K ", " r ")" =>

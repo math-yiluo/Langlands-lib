@@ -8,7 +8,7 @@ extension-field coefficients. The equivalence preserves the actual group
 law because extension does and extension is injective.
 
 Coefficient automorphisms preserve the center of the extension polynomial-point
-group. Their full product is taken inside that commutative center. Left
+group. Their full product is taken inside that commutative center, with its inherited operations from `Langlands.Group.Center.centerCommGroup`. Left
 multiplication permutes the automorphism group, so the product is fixed.
 The equivalence descends the product to the base polynomial-point group.
 Injectivity of extension shows that its descent is central there as well.

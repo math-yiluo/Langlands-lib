@@ -98,14 +98,20 @@ There \(\widetilde Z\) is the centre of the covering group,
 \(\omega\) is a genuine character of \(\widetilde Z\), and
 \(\widetilde M^{n}\) is the subgroup of the covered Levi subgroup whose
 block determinants are \(n\)-th powers. In Step 2, printed p. 89, the
-tensor product \(\rho'\) of the irreducible constituents \(\rho'_i\)
-from Step 1 agrees with \(\omega\) on
-\(\widetilde Z\cap\widetilde M^{n}\) by the compatibility condition
-(4), and \(\rho'\) is extended to \(\widetilde Z\widetilde M^{n}\) as
-the tensor product of \(\omega\) with \(\rho'\) over the group ring of
-\(\widetilde Z\cap\widetilde M^{n}\). The identification of that
-tensor product with the space of \(\rho'\), on which \(zh\) acts by
-\(\omega(z)\rho'(h)\), is derived here: it holds because
+tensor product \(\otimes\rho'_i\) of the irreducible constituents
+\(\rho'_i\) from Step 1, a representation of \(\widetilde M^{n}\),
+agrees with \(\omega\) on \(\widetilde Z\cap\widetilde M^{n}\) by the
+compatibility condition (4). Mezo then defines \(\rho'\) as the
+representation of \(\widetilde Z\widetilde M^{n}\) given by the tensor
+product of \(\omega\) with \(\otimes\rho'_i\) over the group ring of
+\(\widetilde Z\cap\widetilde M^{n}\). The group
+\(\widetilde Z\widetilde M^{n}\) can be strictly larger than
+\(\widetilde M^{n}\), as the rank-two example on the same page shows.
+Here \(H\) plays the role of \(\widetilde M^{n}\), \(\rho\) that of
+\(\otimes\rho'_i\), and `centralCharacterExtension` that of
+\(\rho'\). The identification of Mezo's tensor product with the space
+of \(\otimes\rho'_i\), on which \(zh\) acts by
+\(\omega(z)(\otimes\rho'_i)(h)\), is derived here: it holds because
 \(\widetilde Z\cap\widetilde M^{n}\) acts on that space by \(\omega\).
 The Lean definition builds this action directly.
 

@@ -15,11 +15,15 @@ including rank two over a field of even real degree.
 
 This is Laurent Clozel, *Représentations galoisiennes associées aux
 représentations automorphes autoduales de GL(n)*, Publications mathématiques
-de l'IHÉS 73 (1991), 97–145, Proposition 2.3(i),(ii), printed p. 105, the
-remark between its statement and its proof, which allows the split place to be
-prescribed, and its proof, printed pp. 105–106. The local invariants and their
-compatibility are the displays (2.1)–(2.3) and Lemmas 2.1–2.2 of §2, printed
-pp. 101–105.
+de l'IHÉS 73 (1991), 97–145, Section 2 ("Certains groupes unitaires"),
+Proposition 2.3(i),(ii), stated on printed p. 105 (one-based PDF p. 10). The
+*Remarque* allowing the split place to be prescribed ("Les places v₀ (v₁ s'il
+y a lieu) peuvent être choisies arbitrairement") stands on the same page,
+between the statement of the proposition and its *Démonstration*, which runs
+from printed p. 105 to p. 106 (PDF pp. 10–11). That proof draws on the
+preceding material of Section 2, printed pp. 101–105 (PDF pp. 6–10), whose
+numbered items are the displayed formulas (2.1)–(2.4), Lemme 2.1 (printed
+p. 103, PDF p. 8) and Lemme 2.2 (printed p. 104, PDF p. 9).
 
 ## Proof
 

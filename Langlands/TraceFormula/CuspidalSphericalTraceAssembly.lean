@@ -45,7 +45,8 @@ def productSphericalCharacter {Q : Type*} [Fintype Q] {H : Q → Type*}
   map_one' := by simp
   map_mul' h k := by simp only [Pi.mul_apply, map_mul, Finset.prod_mul_distrib]
 
-private theorem productSphericalCharacter_injective {Q : Type*} [Fintype Q] {H : Q → Type*}
+/-- The product character determines all its coordinate characters. -/
+theorem productSphericalCharacter_injective {Q : Type*} [Fintype Q] {H : Q → Type*}
     [∀ q, Semiring (H q)] [∀ q, Algebra ℂ (H q)] :
     Function.Injective (productSphericalCharacter (H := H)) := by
   classical
