@@ -7,11 +7,15 @@ is the Prop-valued statement
 
 The module proves it as `unequalSemilocalEquationReduction`, by the theorem
 `unequalSemilocalEquation_of_factorization`. The premise
-`UnequalSemilocalFactorizationStatement`, defined in the module of the same name, remains
-open. It covers the factorization of the partial integrals into local integrals at `S`
-and an archimedean factor, together with the archimedean functional equation and the
-sign cancellation. This is therefore a conditional result. It does not prove
-`UnequalSemilocalEquationStatement`. The proofs use only the axioms `propext`,
+`UnequalSemilocalFactorizationStatement` is defined in the module of the same name and is
+not proved in this module. It covers the factorization of the partial integrals into local
+integrals at `S` and an archimedean factor, together with the archimedean functional
+equation and the sign cancellation. This is therefore a conditional result: by itself it
+does not prove `UnequalSemilocalEquationStatement`. The module
+`UnequalSemilocalArchimedeanReduction` derives the premise from
+`ArchimedeanSemilocalTheoryStatement` (`unequalSemilocalFactorization_of_archimedean`), and
+the module `UnequalSemilocalEquationProof` proves `UnequalSemilocalEquationStatement`
+(`unequalSemilocalEquation`). The proofs use only the axioms `propext`,
 `Classical.choice` and `Quot.sound`.
 
 ## Source

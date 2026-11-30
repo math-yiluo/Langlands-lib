@@ -130,7 +130,7 @@ private theorem isEssentiallySquareIntegrable_twist_unitary
   intro μ _
   exact isSquareIntegrableModCenter_unitaryTwist χ hχ hunit μ (hs μ)
 
-private theorem sum_distribution_twists
+theorem sum_distribution_twists
     {Q : Type*} [CommGroup Q] [Fintype Q]
     (d : G →* Q) (hc : IsClopen {g | d g = 1})
     (hloc : ∀ χ : Q →* ℂˣ, IsLocallyConstant fun g => (χ (d g) : ℂ))

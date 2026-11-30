@@ -31,4 +31,6 @@ theorem, this gives `algebraicClosure K (UniformSpace.Completion K) = ⊥`
 (`eq_bot_iff`).
 
 Conrad gives no argument for the remark; this is the standard one. The excellent
-valuation-ring case of the remark is not stated in the Library and is not proved here.
+valuation-ring case of the remark is stated as
+`HenselianGRingAlgebraicallyClosedInCompletionStatement` in
+`HenselianGRingCompletionStatement.lean` and is not proved here.

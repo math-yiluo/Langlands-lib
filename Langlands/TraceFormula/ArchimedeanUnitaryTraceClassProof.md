@@ -1,0 +1,9 @@
+# Trace class for irreducible unitary representations at the archimedean places
+
+Let `G = GL_n(F ⊗ ℝ)` with the given Haar measure and let `π` be an irreducible unitary representation on a complete complex Hilbert space. The proof constructs the bounded operator obtained by integrating each smooth compactly supported test against `π`. It verifies the prescribed vectorwise Bochner integral and proves that this operator is trace class. The field and representation space have independent universes, and the proof applies to every natural rank.
+
+Use Haar probability measure on the standard compact subgroup. Rapid polynomial approximation on a box in real matrix coordinates and polynomial reproduction at the compact identity give rapid operator-norm approximants to the integrated operator. Each approximant factors through a compact polynomial average, whose rank has a common polynomial bound in the degree. Telescoping the approximants gives a series of finite-rank operators. The sum of each term's operator norm times the square root of its rank is finite, so the Hilbert–Schmidt series criterion applies.
+
+The mixed archimedean Dixmier–Malliavin theorem expresses the test as a finite sum of convolutions of smooth compactly supported tests. Integration turns each convolution into the product of two Hilbert–Schmidt operators. Each product is trace class, and so is their finite sum.
+
+The compact rank proof uses the polynomial identity argument in Knapp, *Representation Theory of Semisimple Groups: An Overview Based on Examples*, Chapter VIII §2, Theorem 8.1 and its proof, printed pp. 205–207 (PDF pp. 219–221). The trace-class result is Theorem 10.2, printed p. 334 (PDF p. 348). Literature ID `knapp-1986-representation-theory-semisimple-groups`, SHA-256 `a8ae5776789005035f477f7ea79ee4a268ad43b2d84a607d55b4bedf763dbe75`. The proof here uses smooth approximation on mixed matrix coordinates followed by convolution factorization.

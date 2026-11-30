@@ -6,8 +6,9 @@ classes of \(\mathcal O_F\)-lattices in \(F^2\), with \([L]\) and \([L']\)
 adjacent when \(\mathfrak m L\subsetneq L'\subsetneq L\), form a tree in which
 every vertex has \(q+1\) neighbours (\(q\) the order of the residue field).
 It also proves the facts about the action of \(\mathrm{GL}_2(F)\) on lattices
-that are needed to compare this tree with the building: a lattice class is
-determined by its stabilizer, the stabilizer of \(\mathcal O_F^2\) is
+that are needed to compare this tree with the building: two lattices have the
+same homothety class exactly when they have the same stabilizer in
+\(\mathrm{GL}_2(F)\), the stabilizer of \(\mathcal O_F^2\) is
 \(\mathrm{GL}_2(\mathcal O_F)\), and \(\mathrm{GL}_2(F)\) is transitive on
 lattices and on adjacent pairs. The module
 [`GeneralLinearTreeStatement`](GeneralLinearTreeStatement.md) states the
@@ -134,7 +135,10 @@ lattice is \(L=g\mathcal O_F^2\) for some \(g\in\mathrm{GL}_2(F)\)
 (\(k=0,1,\dots\)) start at \(\mathcal O_F^2\) and equal \(M\) for large \(k\).
 Each satisfies \(\mathfrak m(M+\varpi^k\mathcal O_F^2)\subseteq
 M+\varpi^{k+1}\mathcal O_F^2\subseteq M+\varpi^k\mathcal O_F^2\), so
-consecutive classes are equal or adjacent (`cls_eq_or_adj`, from length two).
+consecutive classes are equal or adjacent (`cls_eq_or_adj`): if
+\(\mathfrak m L\subseteq L'\subseteq L\) and \(L'\) is one of the endpoints
+\(L\) or \(\mathfrak m L\), then \([L']=[L]\); otherwise both inclusions are
+strict and \([L]\), \([L']\) are adjacent.
 Every class has a representative inside \(\mathcal O_F^2\).
 
 **Acyclicity** (`latticeGraph_isAcyclic`). By Mathlib's

@@ -32,7 +32,15 @@ variable (D : RestrictedProductCocycleData J A)
   (H : ∀ i, (R i)ˣ →* (R i)ˣ →* A) (c : ℤ)
   (hH : ∀ i (g h : K i), H i (GeneralLinear.determinant g.val) (GeneralLinear.determinant h.val) = 1)
 
-/-- The adelic cocycle from level-normalized local SL cocycles and the determinant twist. -/
+/-- The adelic determinant pullback with twist exponent `c + 1`: the product of the direct
+determinant pullbacks of the supplied level-normalized local SL cocycles, each multiplied by the
+determinant symbol `H i` to the power `c + 1`. No relation between the supplied SL cocycles and
+the pairings `H i` is assumed. When the pairings are the Hilbert symbols and the local SL cocycles
+represent the corresponding Hilbert-symbol extensions, each local cocycle represents the local
+extension with Kazhdan–Patterson parameter `c`. Identifying the assembled extension with the global
+one of Kazhdan–Patterson §0.2 further needs the fields to be the completions of one global field
+and the levels and their lifts to be the integral levels and canonical lifts at almost every
+place. -/
 def adelicKPCocycleData : RestrictedProductCocycleData K A where
   localCocycle i := kpPullbackCocycle (D.localCocycle i) (H i) c
   trivialOn i g h := by

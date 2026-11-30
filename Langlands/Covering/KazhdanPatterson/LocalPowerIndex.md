@@ -1,0 +1,9 @@
+# Open finite-index determinant-power subgroups
+
+Let \(F\) be a nonarchimedean local field and let \(e\) be a natural number whose image in \(F\) is nonzero. The \(e\)-th powers form an open subgroup of finite index in \(F^\times\). Both facts are the Library theorems `Langlands.GaloisCohomology.Local.isOpen_range_powMonoidHom` and `Langlands.GaloisCohomology.Local.finiteIndex_range_powMonoidHom`, which this file uses and does not reprove. `localFieldUnitPowers` packages the subgroup of \(e\)-th powers with its openness as an open subgroup of \(F^\times\).
+
+`localFieldPowerMapOpenAtOne_generalLinear` shows that the \(e\)-th power map preserves the identity neighborhood filter on the general linear group in its valued-field topology. Its proof applies `powerMapOpenAtOne_generalLinear` with the Library norm `Langlands.GaloisCohomology.Local.nontriviallyNormedField`, which induces the given topology, and the completeness theorem `Langlands.GaloisCohomology.Local.completeSpace_nontriviallyNormedField`; the power map is open at one because its derivative there is multiplication by \(e\), which is invertible.
+
+The determinant pulls the open finite-index subgroup of \(e\)-th powers back to each general linear block. `determinantPowerOpenSubgroup` is this inverse image as an open subgroup, with underlying subgroup `determinantPowerSubgroup`, and `determinantPowerSubgroup_finiteIndex` is its finiteness of index. Both hold in either local-field characteristic under the condition on \(e\).
+
+This is the power quotient used in Kaplan, Lapid and Zou, *Classification of irreducible representations of metaplectic covers of the general linear group over a non-archimedean local field*, §4, printed p. 1061 (PDF p. 21), and the determinant-power groups of §4.2, printed p. 1064 (PDF p. 24). [Kaplan, Lapid and Zou](https://doi.org/10.1090/ert/659)

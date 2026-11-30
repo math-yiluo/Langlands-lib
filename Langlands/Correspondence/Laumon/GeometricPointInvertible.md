@@ -8,9 +8,12 @@ condensed ring `ℚ̄_ℓ` on the pro-étale site of `Spec K`.
 
 ## Origin
 
-In SGA 4½, *Sommes trig.*, (4.3), the cohomology `H_c^*(𝔾_m ⊗ k̄, K_χ ⊗ Lψ)` of a nontrivial
-Kummer line twisted by an Artin–Schreier line is shown to have rank one, in a single degree.
-One route to this is to exhibit a second complex whose tensor product with the first is a line;
+In SGA 4½, *Sommes trig.*, Proposition 4.3(i), pp. 196–197, the cohomology
+`H_c^*(𝔾_m ⊗ k̄, K_χ ⊗ Lψ)` of a nontrivial Kummer line twisted by an Artin–Schreier line is
+shown to have rank one, in a single degree: the vanishing outside degree one comes from the
+ramification of the sheaf, and the dimension from the Euler–Poincaré characteristic `-1`,
+computed with the Swan conductors. A different route to the same conclusion, which is not the
+one of that proof, is to exhibit a second complex whose tensor product with the first is a line;
 the conclusion is then linear algebra over `ℚ̄_ℓ`: if two bounded complexes of
 finite-dimensional vector spaces have a tensor product of total dimension one, each has total
 dimension one. This module proves that linear algebra statement in the form in which the Library

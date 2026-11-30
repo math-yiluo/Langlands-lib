@@ -31,7 +31,7 @@ rational lift to the determinant-twisted adelic cover of
   with levels \(J_i\), that is, local cocycles trivial on the levels;
 - local symbol triviality: bimultiplicative symbols \(H_i\) with
   \(H_i(\det g,\det h)=1\) for \(g,h\in K_i\), which makes the
-  determinant twist of exponent \(c\) trivial on the levels;
+  determinant twist of exponent \(c+1\) trivial on the levels;
 - a rational splitting of the special-linear adelic cover whose base
   component at each place is the scalar extension of the matrix;
 - the product formula \(\prod_i H_i(a,b)=1\) on rational units.

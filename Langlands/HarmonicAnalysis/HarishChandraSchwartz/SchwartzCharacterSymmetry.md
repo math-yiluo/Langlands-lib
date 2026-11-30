@@ -7,9 +7,11 @@ The module proves general identities for the character
 `schwartzCharacter hw hρ hT f = trace π(f)` of `SchwartzAction` (Waldspurger III.7). Here `G` is
 a topological group with a compact open subgroup, `μ` a left invariant measure, `Ξ` and `σ`
 weights with `hw : L2Weights μ Ξ σ`, and `ρ` an admissible representation with tempered
-coefficients (`IsAdmissible ρ`, `HasTemperedCoefficients Ξ σ ρ`). Every identity takes the
-transformed test function `f'` as an argument, together with a pointwise description of it,
-so the module needs no particular translation or inversion operators on `C(G)`.
+coefficients (`IsAdmissible ρ`, `HasTemperedCoefficients Ξ σ ρ`). The twist, complex
+conjugation and smooth contragredient identities take the transformed test function `f'` as an
+argument, together with a pointwise description of it, so they need no particular
+multiplication, conjugation or inversion operators on `C(G)`. The invariance under conjugation
+of the test function is stated with the two-sided translation `Space.translate`.
 
 ## Traces of finite-rank endomorphisms
 
@@ -54,8 +56,10 @@ so the module needs no particular translation or inversion operators on `C(G)`.
   `e : (smoothContragredient ρ).Equiv ρ'` and `f'(x) = f(x⁻¹)`, `θ_{π'}(f) = θ_π(f')`. The
   smooth contragredient is admissible
   (`isAdmissible_smoothContragredient_of_compact_cofinal`), so the left side is
-  `θ_{π^∨}(f)`. Take a compact open `K` with `f` left `K`-invariant, so `f'` is right
-  `K`-invariant, and a basis `b` of `V^K`. Its dual basis transported by the bijection
+  `θ_{π^∨}(f)`. Take a compact open `K` under which `f` is bi-invariant. Then `f` and `f'`
+  are both left `K`-invariant, the second by the right invariance of `f`, so `π^∨(f)` has
+  image in `(V^∨)^K` and `π(f')` has image in `V^K` (`schwartzAction_mem_fixedVectors`). Take
+  a basis `b` of `V^K`. Its dual basis transported by the bijection
   `smoothDualFixedRestriction` gives a basis `B` of `(V^∨)^K`. Both traces are sums of the
   same pairings by `trace_eq_sum_of_basis`: on the contragredient side the pairing with `b_i`
   is evaluation through `smoothBidual`. The terms agree after the change of variables

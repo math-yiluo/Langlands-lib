@@ -54,7 +54,9 @@ noncomputable def transvectionPowerContinuousLift (hcov : IsCoveringMap q) {i j 
       (hcov.isLocalHomeomorph.apply_localInverseAt_of_mem ht)
 
 include hc hk in
-/-- The three-root lift of a Weyl element varies continuously with its unit parameter. -/
+/-- The three-root power expression varies continuously with its unit parameter. No condition on
+the image of `e` in the field is assumed; the expression is a lift of the signed Weyl matrix when
+`(e : F) ≠ 0` (`rootWeylPowerLift_projects`), and projects to the identity when `(e : F) = 0`. -/
 theorem continuous_rootWeylPowerLift (hcov : IsCoveringMap q) (i j : Fin m) (hij : i ≠ j) :
     Continuous (rootWeylPowerLift e hq i j hij) := by
   let hx := (transvectionPowerContinuousLift e hq hc hk hcov hij).continuous.comp Units.continuous_val

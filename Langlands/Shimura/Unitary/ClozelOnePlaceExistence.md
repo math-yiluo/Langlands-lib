@@ -15,9 +15,11 @@ including rank two over a field of even real degree.
 
 This is Laurent Clozel, *Représentations galoisiennes associées aux
 représentations automorphes autoduales de GL(n)*, Publications mathématiques
-de l'IHÉS 73 (1991), 97–145, Proposition 2.3(i),(ii) and the remark after its
-proof allowing the split place to be prescribed, printed pp. 105–106, with the
-local constructions of §§2.1–2.3, printed pp. 101–105.
+de l'IHÉS 73 (1991), 97–145, Proposition 2.3(i),(ii), printed p. 105, the
+remark between its statement and its proof, which allows the split place to be
+prescribed, and its proof, printed pp. 105–106. The local invariants and their
+compatibility are the displays (2.1)–(2.3) and Lemmas 2.1–2.2 of §2, printed
+pp. 101–105.
 
 ## Proof
 
@@ -55,5 +57,10 @@ The two imported theorems do the mathematical work.
 
 The companion theorem
 `realReflexField_eq_distinguishedImage_of_onePlaceParity` in the reduction
-module identifies the real reflex field of such an algebra with Harris
-signature charts, under the same parity hypothesis, also in rank two.
+module takes an imaginary quadratic field `F`, a ring map `j : F →+* K`, an
+embedding `τF : F →+* ℂ` and Harris signature charts
+`C : HarrisSignatureCharts D.toSecondKindInvolution n (harrisCMSection E j τF)`
+for the Harris CM section `harrisCMSection E j τF`. Under the same parity
+hypothesis it proves `D.realReflexField C = C.distinguishedImage`, also in
+rank two. The existence theorem does not supply `F`, `j`, `τF` or the charts
+`C`: they are inputs of the companion theorem.

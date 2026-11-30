@@ -1,0 +1,196 @@
+import Langlands.BushnellKutzko.SimpleTypesOverCharacterGroups
+import Langlands.BushnellKutzko.SimpleTypesOverCharacterResidue
+import Langlands.BushnellKutzko.LatticeChainOrderIndex
+import Langlands.BushnellKutzko.SimpleCharacterCentralizer
+import Langlands.BushnellKutzko.LatticeChainLayerIntertwining
+
+/-! # Transport of residue scalars by the character normalizer -/
+
+noncomputable section
+
+open ValuativeRel IsLocalRing
+open scoped Pointwise
+
+namespace Langlands.BushnellKutzko
+
+universe uF uV
+
+variable {F : Type uF} [Field F] [ValuativeRel F] [TopologicalSpace F]
+  [IsNonarchimedeanLocalField F] {V : Type uV} [AddCommGroup V] [Module F V]
+
+local notation "A" => Module.End F V
+local notation "G" => (Module.End F V)ˣ
+local notation "H[" S "," q "]" => simpleHGroup (Stratum.chain S) (Stratum.n S) (Stratum.b S)
+  (Stratum.DefiningSequenceChoice.tail q) 1
+local notation "J₁[" S "," q "]" => simpleJGroup (Stratum.chain S) (Stratum.n S) (Stratum.b S)
+  (Stratum.DefiningSequenceChoice.tail q) 1
+local notation "C[" ψ "," S "," q "]" => simpleCharacters ψ (Stratum.chain S) (Stratum.n S)
+  (Stratum.b S) (Stratum.DefiningSequenceChoice.tail q) 0
+
+omit [TopologicalSpace F] [IsNonarchimedeanLocalField F] in
+/-- An order unit maps each lattice of the chain onto itself. -/
+theorem LatticeChain.map_lattice_of_mem_unitFiltration_zero (L : LatticeChain 𝒪[F] F V)
+    {g : G} (hg : g ∈ L.unitFiltration 0) (i : ℤ) :
+    (L.lattice i).map ((g : A).restrictScalars 𝒪[F]) = L.lattice i := by
+  apply le_antisymm
+  · exact Submodule.map_le_iff_le_comap.mpr (fun v hv => L.mem_order.mp hg.1 i v hv)
+  · intro v hv
+    refine ⟨(↑g⁻¹ : A) v, L.mem_order.mp ((L.unitFiltration 0).inv_mem hg).1 i v hv, ?_⟩
+    change (g : A) ((↑g⁻¹ : A) v) = v
+    rw [← Module.End.mul_apply, Units.mul_inv, Module.End.one_apply]
+
+omit [TopologicalSpace F] [IsNonarchimedeanLocalField F] in
+/-- A first congruence unit acts trivially on each successive quotient. -/
+theorem LatticeChain.unitFiltration_one_sub_mem (L : LatticeChain 𝒪[F] F V)
+    {g : G} (hg : g ∈ L.unitFiltration 1) {i : ℤ} {v : V} (hv : v ∈ L.lattice i) :
+    (g : A) v - v ∈ L.lattice (i + 1) :=
+  L.mem_endFiltration.mp hg.2.2 i v hv
+
+private theorem isPrincipal_of_isPrincipalOrder (L : LatticeChain 𝒪[F] F V)
+    (hL : IsPrincipalOrder L.order) : L.IsPrincipal := by
+  obtain ⟨M, hM, hP⟩ := hL
+  obtain ⟨d, hd⟩ := LatticeChain.exists_indexShift_of_order_eq hM
+  intro i j
+  have h := hP (i + d) (j + d)
+  simpa only [hd, add_right_comm i d 1, add_right_comm j d 1] using h
+
+variable [FiniteDimensional F V]
+
+set_option maxHeartbeats 600000 in
+/-- The relative order normalizer for a pure stratum on a principal chain contains
+an automorphism that advances every lattice by one. -/
+theorem exists_relativeOrderNormalizer_shift_one (S : Stratum 𝒪[F] F V) (hs : S.IsPure)
+    (hP : IsPrincipalOrder S.chain.order) :
+    ∃ g : relativeOrderNormalizer S.chain S.b,
+      S.chain.stabilizerValuation ⟨g, g.property.2⟩ = 1 := by
+  let L := S.chain
+  let E := elementAlgebra S.b
+  let : Field E := hs.1.fst.toField
+  let : FiniteDimensional F E := L.finiteDimensional_subfield E
+  let : FiniteDimensional E V := Module.Finite.of_restrictScalars_finite F E V
+  let := LocalField.FiniteExtension.normedField F E
+  let := LocalField.FiniteExtension.valuativeRel F E
+  let := LocalField.FiniteExtension.isLocalField F E
+  let C := L.relativeLatticeChain hs.1.snd (isIntegral_iff_mem_spectralInteger F E)
+  have hC : C.IsPrincipal := isPrincipal_of_isPrincipalOrder L hP
+  have hCs : (C.shiftIndex 1).IsPrincipal := fun i j => by
+    change (C.lattice (i + 1 + 1)).toAddSubgroup.relIndex (C.lattice (i + 1)).toAddSubgroup =
+      (C.lattice (j + 1 + 1)).toAddSubgroup.relIndex (C.lattice (j + 1)).toAddSubgroup
+    exact hC (i + 1) (j + 1)
+  have he : C.period = (C.shiftIndex 1).period := (C.shiftIndex 1).period_unique fun i => by
+    change C.lattice (i + C.period + 1) = Ring.jacobson 𝒪[E] • C.lattice (i + 1)
+    rw [add_right_comm i (C.period : ℤ) 1, C.lattice_add_period]
+  obtain ⟨f, hf⟩ := LatticeChain.exists_linearEquiv_corresponds_of_isPrincipal hC hCs he
+  let u := relativeEndUnitEquiv S.b hs.1.fst (LinearMap.GeneralLinearGroup.ofLinearEquiv f)
+  have hu (i : ℤ) : (L.lattice i).map (((u : G) : A).restrictScalars 𝒪[F]) = L.lattice (i + 1) := by
+    ext v
+    change (∃ w ∈ L.lattice i, f w = v) ↔ v ∈ L.lattice (i + 1)
+    constructor
+    · rintro ⟨w, hw, rfl⟩
+      exact (hf i w).mp hw
+    · intro hv
+      refine ⟨f.symm v, (hf i (f.symm v)).mpr ?_, f.apply_symm_apply v⟩
+      change f (f.symm v) ∈ L.lattice (i + 1)
+      simpa only [f.apply_symm_apply] using hv
+  have hN : (u : G) ∈ relativeOrderNormalizer L S.b :=
+    ⟨u.property, L.mem_stabilizer.mpr fun i => ⟨i + 1, hu i⟩⟩
+  exact ⟨⟨u, hN⟩, (L.stabilizerValuation_unique ⟨u, hN.2⟩ 0 (hu 0)).symm⟩
+
+omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [FiniteDimensional F V] in
+/-- Centralizer units commute with the action of the field generated by the stratum element. -/
+theorem centralizerUnit_apply_smul {b : A} (hb : IsField (elementAlgebra b))
+    {g : G} (hg : g ∈ centralizerUnitGroup b) (a : elementAlgebra b) (v : V) :
+    (g : A) (a • v) = a • (g : A) v := by
+  let := hb.toField
+  let e := relativeEndUnitEquiv b hb
+  let x := e.symm ⟨g, hg⟩
+  have h := congrArg (fun y : centralizerUnitGroup b => (y : G)) (e.apply_symm_apply ⟨g, hg⟩)
+  change (e x : G) = g at h
+  rw [← h]
+  exact (x : Module.End (elementAlgebra b) V).map_smul a v
+
+set_option maxHeartbeats 900000 in
+/-- For a common simple character on a principal order, a single residue field comparison
+identifies the integral scalar actions on all the successive quotients. -/
+theorem commonCharacter_residueEquiv_on_layers
+    (ψF : AddChar F ℂ) (hψ : IsBKAdditiveCharacter ψF)
+    (S T : Stratum 𝒪[F] F V) (q : S.DefiningSequenceChoice) (q' : T.DefiningSequenceChoice)
+    (hr : S.r = 0) (hr' : T.r = 0) (hs : S.IsSimple) (ht : T.IsSimple)
+    (ho : S.chain.order = T.chain.order) (hn : S.n = T.n) (hP : IsPrincipalOrder S.chain.order)
+    {θ : H[S,q] →* ℂˣ} {θ' : H[T,q'] →* ℂˣ} (hθ : θ ∈ C[ψF,S,q])
+    (hθ' : θ' ∈ C[ψF,T,q']) (hp : (⟨_, θ⟩ : CharacterPair G) = ⟨_, θ'⟩) :
+    let := hs.1.1.fst.toField
+    let := ht.1.1.fst.toField
+    let := S.chain.finiteDimensional_subfield (elementAlgebra S.b)
+    let := T.chain.finiteDimensional_subfield (elementAlgebra T.b)
+    let := subfieldIntegers_isDiscreteValuationRing F (elementAlgebra S.b)
+    let := subfieldIntegers_isDiscreteValuationRing F (elementAlgebra T.b)
+    (S.chain.subfieldChain (elementAlgebra S.b) hs.1.1.snd).period =
+      (T.chain.subfieldChain (elementAlgebra T.b) ht.1.1.snd).period ∧
+    ∃ γ : ResidueField (subfieldIntegers F (elementAlgebra S.b)) ≃+*
+        ResidueField (subfieldIntegers F (elementAlgebra T.b)),
+      ∀ (a : subfieldIntegers F (elementAlgebra S.b)) (b : subfieldIntegers F (elementAlgebra T.b)),
+        residue _ b = γ (residue _ a) →
+        ∀ i v, v ∈ S.chain.lattice i →
+          (a : elementAlgebra S.b) • v - (b : elementAlgebra T.b) • v ∈ S.chain.lattice (i + 1) := by
+  let E := elementAlgebra S.b
+  let E' := elementAlgebra T.b
+  let : Field E := hs.1.1.fst.toField
+  let : Field E' := ht.1.1.fst.toField
+  obtain ⟨he, γ, hγ⟩ := commonCharacter_relativePeriod_and_residueEquiv
+    ψF hψ S T q q' hr hr' hs ht ho hn hθ hθ' hp
+  refine ⟨he, γ, fun a b hab i v hv => ?_⟩
+  let L := S.chain
+  obtain ⟨g, hg⟩ := exists_relativeOrderNormalizer_shift_one S hs.1 hP
+  let u : L.stabilizer := ⟨g, g.property.2⟩
+  have hui : L.stabilizerValuation (u ^ i) = i := by rw [L.stabilizerValuation_zpow, hg, mul_one]
+  let x : G := (u ^ i).val
+  have hx : x ∈ relativeOrderNormalizer L S.b := (relativeOrderNormalizer L S.b).zpow_mem g.2 i
+  have hxN : x ∈ characterNormalizer θ := by
+    rw [characterNormalizer_eq_simpleJOne_mul ψF hψ S hr hs q hθ]
+    exact ⟨1, one_mem _, x, hx, one_mul _⟩
+  rw [congrArg (fun P : CharacterPair G => characterNormalizer P.2) hp,
+    characterNormalizer_eq_simpleJOne_mul ψF hψ T hr' ht q' hθ'] at hxN
+  obtain ⟨y, hy, k, hk, hyk⟩ := hxN
+  have hy1 : y ∈ L.unitFiltration 1 := by
+    rw [LatticeChain.unitFiltration_eq_of_order_eq ho]
+    exact simpleJGroup_le_unitFiltration _ _ _ _ _ hy
+  have hy0 : y ∈ L.unitFiltration 0 := L.unitFiltration_antitone (Nat.zero_le _) hy1
+  have hys : y ∈ L.stabilizer :=
+    L.mem_stabilizer.mpr fun j => ⟨j, L.map_lattice_of_mem_unitFiltration_zero hy0 j⟩
+  have hks : k ∈ L.stabilizer := (LatticeChain.stabilizer_eq_of_order_eq ho).symm ▸ hk.2
+  let ys : L.stabilizer := ⟨y, hys⟩
+  let ks : L.stabilizer := ⟨k, hks⟩
+  have hyval : L.stabilizerValuation ys = 0 :=
+    (L.stabilizerValuation_unique ys 0 (by simpa only [add_zero] using
+      L.map_lattice_of_mem_unitFiltration_zero hy0 0)).symm
+  have hxy : ys * ks = u ^ i := Subtype.ext hyk
+  have hkval : L.stabilizerValuation ks = i := by
+    rw [← hxy, L.stabilizerValuation_mul, hyval, zero_add] at hui
+    exact hui
+  have hclose (w : V) (hw : w ∈ L.lattice 0) : (x : A) w - (k : A) w ∈ L.lattice (i + 1) := by
+    have hw' := (L.mem_lattice_stabilizer_iff ks 0 w).mpr hw
+    rw [hkval, zero_add] at hw'
+    rw [← hyk, Units.val_mul, Module.End.mul_apply]
+    exact L.unitFiltration_one_sub_mem hy1 hw'
+  obtain ⟨w, hwv⟩ := (LinearMap.GeneralLinearGroup.toLinearEquiv x).surjective v
+  change (x : A) w = v at hwv
+  have hw : w ∈ L.lattice 0 := by
+    apply (L.mem_lattice_stabilizer_iff (u ^ i) 0 w).mp
+    rwa [hui, zero_add, show (((u ^ i).val : G) : A) w = v from hwv]
+  have hdiff := (L.mem_lattice_stabilizer_iff (u ^ i) 1 _).mpr (hγ a b hab w hw)
+  rw [hui, add_comm (1 : ℤ) i] at hdiff
+  have hEt : ∀ c : E'ˣ, subfieldUnits F E' V c ∈ L.stabilizer :=
+    fun c => (LatticeChain.stabilizer_eq_of_order_eq ho).symm ▸ ht.1.1.snd c
+  have h₁ := hclose ((b : E') • w) (L.subfieldInteger_smul_mem E' hEt 0 b hw)
+  have h₂ := L.subfieldInteger_smul_mem E' hEt (i + 1) b (hclose w hw)
+  have hmem := (L.lattice (i + 1)).sub_mem ((L.lattice (i + 1)).add_mem hdiff h₁) h₂
+  convert hmem using 1
+  change (a : E) • v - (b : E') • v =
+    (x : A) ((a : E) • w - (b : E') • w) + ((x : A) ((b : E') • w) - (k : A) ((b : E') • w)) -
+    (b : E') • ((x : A) w - (k : A) w)
+  rw [← hwv, map_sub, smul_sub, centralizerUnit_apply_smul hs.1.1.fst hx.1,
+    centralizerUnit_apply_smul ht.1.1.fst hk.1]
+  abel
+
+end Langlands.BushnellKutzko

@@ -48,12 +48,16 @@ tube.
   preconnected open set `W` and equal on a nonempty open subset to a function meromorphic with
   domain `D` equals it on `W ∩ D` (`eq_of_hasLocalDenominators`).
 
-## Proof of `intertwiningInvertedRootTubeReduction`
+## Tested expansion on an open convex convergence region
 
-1. The first premise gives `Φ₀ i` automorphic along `P_J`, coefficients `coeff₀ i` meromorphic
+`exists_invertedRootCuspidalTestExpansion_on` takes a region \(T\) that is open and convex in
+every linear chart, lies in the domain of absolute convergence for every \(g\), and contains
+the source-regular region for some threshold \(R_1\). It gives meromorphic coefficients with
+inverted-root poles on a domain containing \(T\) and the tested expansion on \(T\).
+
+1. The inverted-root expansion gives `Φ₀ i` automorphic along `P_J`, coefficients `coeff₀ i` meromorphic
    with inverted-root poles on `D`, and `R₀` with `M(n, μ) φ' = ∑ coeff₀ i μ · Φ₀ i` on the
-   `R₀`-regular region; the second gives `R₁` with absolute convergence on the
-   `R₁`-tube `T` of the inverted roots. A chart `e : ℂ^m ≃ X^*(P_{I'}) ⊗ ℂ` exists
+   `R₀`-regular region. A chart `e : ℂ^m ≃ X^*(P_{I'}) ⊗ ℂ` exists
    (`exists_complexParameterEquiv`).
 2. A linearly independent subfamily `Φ t = Φ₀ (σ t)` spans the `Φ₀ i`
    (`exists_fin_linearIndependent_subfamily`); the expansion is rewritten in it with the
@@ -63,21 +67,20 @@ tube.
 3. By linear independence each coefficient is read off at finitely many points:
    `c t = ∑ j, (∑ t', c t' · Φ t' (q t j)) · b t j` (`exists_points_coeff_eq`). Put
    `ct t μ = ∑ j, M(n, μ) φ' (q t j) · b t j`; on the regular region `coeff t = ct t`.
-4. In every chart the tube is open and convex, and the operator at every `g`, hence every
-   `ct t`, is holomorphic on it (`differentiableOn_intertwiningOperator_of_integrable` with the
-   second premise). The regular region `O` for the bound `max R₀ R₁` is open, nonempty
-   (`nonempty_regularParameter_inCoordinates`) and contained in the tube.
-5. Identity theorem on the convex tube (`eqOn_of_isPreconnected_of_eventuallyEq`):
-   `M(n, μ) φ' (g) = ∑ t, ct t μ · Φ t g` for every `μ` in the tube and every `g`, since both
+4. In every chart the operator at every `g`, hence every `ct t`, is holomorphic on `T`
+   by `differentiableOn_intertwiningOperator_of_integrable`. The regular region `O` for
+   the bound `max R₀ R₁` is open, nonempty (`nonempty_regularParameter_inCoordinates`)
+   and contained in `T`.
+5. The identity theorem `eqOn_of_isPreconnected_of_eventuallyEq` gives
+   `M(n, μ) φ' (g) = ∑ t, ct t μ · Φ t g` for every `μ` in `T` and every `g`, since both
    sides are holomorphic there and agree on `O`. Likewise `ct t = coeff t` on `T ∩ D`
    (`eqOn_of_meromorphic_of_isPreconnected_inCoordinates`).
 6. The new coefficient is `ct t` on `T` and `coeff t` elsewhere, with domain `D ∪ T`. In every
    chart it is the piecewise function of step 5, so it is meromorphic
    (`isMeromorphicOn_piecewise_of_eqOn`); it equals `coeff t` on the dense set `D`, so it has
    inverted-root poles on `D ∪ T`
-   (`HasRootHyperplanePoles.of_eqOn_of_isMeromorphicInCoordinatesOn`). The tube lies in
-   `D ∪ T`, and the bound of the conclusion is `R₁`.
-7. For `μ` in the tube, the intertwining integral is `m_{P_J}^{nμ}` times the operator, so by
+   (`HasRootHyperplanePoles.of_eqOn_of_isMeromorphicInCoordinatesOn`).
+7. For `μ` in `T`, the intertwining integral is `m_{P_J}^{nμ}` times the operator, so by
    step 5 it is the twist `[∑ t, ct t μ · Φ t]_{nμ}`. The constant term along `P_J` fixes the
    intertwining integral (`constantTerm_intertwiningIntegral`) and the automorphic `Φ t`
    (`constantTerm_eq_self_of_automorphicOn`); the twist leaves the norm-one Levi pairing as the
@@ -86,8 +89,14 @@ tube.
    on the `Φ t`, which lie in its pairing domain because cusp forms have integrable weighted
    majorants (`leviCuspFormPairingMajorant`,
    `mem_leviPairingDomain_of_isAutomorphicOn_of_majorant`, `leviPairing_finsetSum`). This gives
-   the tested identity with the coefficients `ct t μ`, which are the new coefficients on the
-   tube.
+   the tested identity with the coefficients `ct t μ`, which are the new coefficients on `T`.
+
+## Proof of `intertwiningInvertedRootTubeReduction`
+
+The second premise gives absolute convergence on the `R₁`-regular tube of the inverted roots.
+This tube is open and convex in coordinates and contains the `R₁`-regular source region.
+Applying `exists_invertedRootCuspidalTestExpansion_on` to the tube gives the tested expansion
+there with bound `R₁`.
 
 ## Sources
 

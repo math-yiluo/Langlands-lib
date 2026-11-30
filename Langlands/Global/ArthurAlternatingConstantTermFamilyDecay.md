@@ -12,10 +12,12 @@ pair `R ⊆ S` is supported. All declarations are in `Langlands.Global.ArthurTru
 
 ## Statement
 
-`alternatingConstantTerm_familyDecay`: let `N > 0`, `R ⊆ S ⊆ Δ₀`, `T₁, T`, compact sets
+`alternatingConstantTerm_familyDecay_on`: let `N > 0`, `R ⊆ S ⊆ Δ₀`, a lower parameter `T₁`, compact sets
 `Ω ⊆ P₀(𝔸)` and `K' ⊆ G(𝔸)¹`, an open compact subgroup `K₀` of `G(𝔸_f)` and exponents `n₀`, `m`.
-Write `H = adelicHeight F G rho`. There are a word length `nw` and a constant `C ≥ 0` with the
-following property. Let `p ∈ Ω`, `a ∈ sigmaTorusRegion R S T₁ T` and `k ∈ K'` with
+Write `H = adelicHeight F G rho`. Let `U` be a set of truncation parameters on which every
+absolute simple-root evaluation is bounded above. There are a word length `nw` and a
+constant `C ≥ 0` with the following property for every `T ∈ U`.
+Let `p ∈ Ω`, `a ∈ sigmaTorusRegion R S T₁ T` and `k ∈ K'` with
 `p a k ∈ G(𝔸)¹`. Let `(Ω', m)` be any measure space and `φ o` (`o ∈ Ω'`) functions on `G(𝔸)¹`
 satisfying `IsNormOneCr At r K₀` for some `r ≥ nw`, jointly measurable in `(o, y)`. If for some
 `M ∈ [0, ∞]` and every word `w` of length at most `nw`
@@ -26,7 +28,8 @@ then
 
 `(∫_{Ω'} ‖alternatingConstantTerm R S (normOneExtension hG (φ o)) (p a k)‖ dm) · H(p a k)^m ≤ C M`.
 
-The word length `nw` and `C` depend on the data, `n₀` and `m`, but not on the family.
+The word length `nw` and `C` are common to all `T ∈ U` and all input families of the indicated
+class. `alternatingConstantTerm_familyDecay` specializes to the singleton `{T}`.
 
 ## Proof
 
@@ -35,9 +38,9 @@ absolute values. Let `g o w` be `alternatingWordSystem` with word length `nw`; t
 alternating constant term of the extension of `φ o`, and the word system satisfies the hypotheses of
 `normOneFamilyDecayModulo` (module `Langlands.Global.ArthurAlternatingWordSystem`).
 
-`sigmaTorusRegion_bounds` gives `B`, `C₀` and `t₀` such that on the region every root of `S` is
-`≥ −B` in logarithmic size, and `H(a) ≤ C₀ exp(t₀ L)` whenever every root of `S \ R` is at most
-`L ≥ 0`. Choose `nw > d_F t₀ (n₀ + m)`, where `d_F = [F : ℚ]`.
+`sigmaTorusRegion_bounds_on` gives common `B`, `C₀` and `t₀` for `T ∈ U`. On each region every
+root of `S` is `≥ −B` in logarithmic size, and `H(a) ≤ C₀ exp(t₀ L)` whenever every root of
+`S \ R` is at most `L ≥ 0`. Choose `nw > d_F t₀ (n₀ + m)`, where `d_F = [F : ℚ]`.
 
 For each `α ∈ S \ R`, `exists_standardLeviContractionModulo_normOne` gives a smooth map `Ψ` into
 `G(F∞)` with values in `G(F∞)¹`, `Ψ(0) = 1`, satisfying the contraction hypothesis for the radical of

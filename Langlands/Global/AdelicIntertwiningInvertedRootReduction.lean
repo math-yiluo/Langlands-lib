@@ -227,29 +227,29 @@ theorem isInvertedRootRegular_parameterRestrict {I I' : StandardIndex F G 𝓕.i
   exact hlam _ (𝓕.restrict_mem_unipotentRoots_of_notMem_span hχ
     (𝓕.one_tmul_notMem_span_of_inverted hpos hχ hwχ))
 
-end Regularity
-
-end StandardParabolicFamily
-
-/-- The reduction of the restricted continuation of the tested intertwining terms to their
-continuation with poles along the inverted roots. -/
-def IntertwiningRestrictedCuspidalTestContinuationReductionStatement : Prop :=
-  IntertwiningInvertedRootCuspidalTestContinuationStatement.{u} →
-    IntertwiningRestrictedCuspidalTestContinuationStatement.{u}
-
-/-- **The inverted-root continuation restricts to parameters of `P_I`.** The coefficients of
-the inverted-root continuation, composed with the restriction `λ ↦ λ|` and regularized off their
-domain, are meromorphic on `X^*(P_I) ⊗ ℂ` with poles along the pulled-back forms of the inverted
-roots (`exists_comp_linearMap_of_hasRootHyperplanePoles`); these are the root forms of roots of
-`A_I` in `U_I` (`rootFunctional_comp_parameterRestrict`), and restricted regular parameters are
-regular for the inverted roots (`isInvertedRootRegular_parameterRestrict`). -/
-theorem intertwiningRestrictedCuspidalTestContinuationReduction :
-    IntertwiningRestrictedCuspidalTestContinuationReductionStatement.{u} := by
+/-- Restriction carries a finite family of meromorphic coefficients with inverted-root poles
+onto a common domain with poles along the unipotent roots of `P_I`. The restricted coefficients
+agree with the pullbacks wherever the image parameter belongs to the original domain. -/
+theorem exists_restrict_invertedRootCoefficients {I I' : StandardIndex F G 𝓕.i 𝓕.ν}
+    (f : 𝓕.P I' ⟶ 𝓕.P I) (hf : f ≫ 𝓕.p I = 𝓕.p I') {n : normalizerPoints 𝓕.i}
+    (hpos : ∀ α ∈ I.val, schemeWeylCharacterAction 𝓕.i (QuotientGroup.mk n) α ∈
+      positiveRelativeRoots 𝓕.i 𝓕.ν)
+    {k : ℕ} (coeff : Fin k → ComplexCharacterParameter F (𝓕.P I') → ℂ)
+    (D : Set (ComplexCharacterParameter F (𝓕.P I')))
+    (hmer : ∀ i, IsMeromorphicInCoordinatesOn (coeff i) D)
+    (hpoles : ∀ i, HasRootHyperplanePoles
+      ((𝓕.rootPresentation I').rootFunctional
+        (𝓕.isCompatible I').splitComponent.isCentralSplitTorus.1.1
+        𝓕.maximalSplit.isSplitSubtorus.1) (𝓕.invertedRoots I' n) (coeff i) D) :
+    ∃ (coeff' : Fin k → ComplexCharacterParameter F (𝓕.P I) → ℂ)
+      (D' : Set (ComplexCharacterParameter F (𝓕.P I))),
+      (∀ i, IsMeromorphicInCoordinatesOn (coeff' i) D') ∧
+      (∀ i, HasRootHyperplanePoles
+        ((𝓕.rootPresentation I).rootFunctional
+          (𝓕.isCompatible I).splitComponent.isCentralSplitTorus.1.1
+          𝓕.maximalSplit.isSplitSubtorus.1) (𝓕.rootPresentation I).unipotentRoots (coeff' i) D') ∧
+      ∀ i lam, parameterRestrict f lam ∈ D → coeff' i lam = coeff i (parameterRestrict f lam) := by
   classical
-  intro hinv F _ _ G _ _ _ 𝓕 _ _ K h₀ hKmax hLevi N d rho hsmooth hrho I I' J f n c π hf hW hπ
-    hpos φ' hφ'
-  obtain ⟨k, Φ, coeff, D, hmer, hpoles, R, hRD, hagree⟩ :=
-    hinv F G 𝓕 K h₀ hKmax hLevi rho hsmooth hrho I' J n c π hW hπ φ' hφ'
   set hA := (𝓕.isCompatible I).splitComponent.isCentralSplitTorus.1.1
   set hA' := (𝓕.isCompatible I').splitComponent.isCentralSplitTorus.1.1
   set hT := 𝓕.maximalSplit.isSplitSubtorus.1
@@ -294,14 +294,39 @@ theorem intertwiningRestrictedCuspidalTestContinuationReduction :
   choose coeff' D' hmer' hpoles' heq' using hres
   have hDc : IsOpenDenseInCoordinates (⋂ i, D' i) :=
     isOpenDenseInCoordinates_iInter_of_finite fun i => (hmer' i).isOpenDenseInCoordinates
-  refine ⟨k, Φ, coeff', ⋂ i, D' i, fun i => ?_, fun i => ?_, R, fun lam hlam ψ hψ g => ?_⟩
+  refine ⟨coeff', ⋂ i, D' i, fun i => ?_, fun i => ?_, heq'⟩
   · exact (hmer' i).congr_mono hDc (iInter_subset _ i) fun _ _ => rfl
   · exact ((hpoles' i).of_proportional σ (fun _ => 1) hσ (fun _ _ => one_ne_zero) hL).mono
       (iInter_subset _ i)
-  · have hreg : 𝓕.IsInvertedRootRegular I' n R (τ lam) :=
-      𝓕.isInvertedRootRegular_parameterRestrict f hf hpos hlam
-    have hD : τ lam ∈ D := hRD _ hreg
-    rw [hagree (τ lam) hreg ψ hψ g]
-    exact Finset.sum_congr rfl fun i _ => by rw [heq' i lam hD]
+
+end Regularity
+
+end StandardParabolicFamily
+
+/-- The reduction of the restricted continuation of the tested intertwining terms to their
+continuation with poles along the inverted roots. -/
+def IntertwiningRestrictedCuspidalTestContinuationReductionStatement : Prop :=
+  IntertwiningInvertedRootCuspidalTestContinuationStatement.{u} →
+    IntertwiningRestrictedCuspidalTestContinuationStatement.{u}
+
+/-- **The inverted-root continuation restricts to parameters of `P_I`.** The coefficients of
+the inverted-root continuation, composed with the restriction `λ ↦ λ|` and regularized off their
+domain, are meromorphic on `X^*(P_I) ⊗ ℂ` with poles along the pulled-back forms of the inverted
+roots (`exists_comp_linearMap_of_hasRootHyperplanePoles`); these are the root forms of roots of
+`A_I` in `U_I` (`rootFunctional_comp_parameterRestrict`), and restricted regular parameters are
+regular for the inverted roots (`isInvertedRootRegular_parameterRestrict`). -/
+theorem intertwiningRestrictedCuspidalTestContinuationReduction :
+    IntertwiningRestrictedCuspidalTestContinuationReductionStatement.{u} := by
+  classical
+  intro hinv F _ _ G _ _ _ 𝓕 _ _ K h₀ hKmax hLevi N d rho hsmooth hrho I I' J f n c π hf hW hπ
+    hpos φ' hφ'
+  obtain ⟨k, Φ, coeff, D, hmer, hpoles, R, hRD, hagree⟩ :=
+    hinv F G 𝓕 K h₀ hKmax hLevi rho hsmooth hrho I' J n c π hW hπ φ' hφ'
+  obtain ⟨coeff', D', hmer', hpoles', heq'⟩ :=
+    𝓕.exists_restrict_invertedRootCoefficients f hf hpos coeff D hmer hpoles
+  refine ⟨k, Φ, coeff', D', hmer', hpoles', R, fun lam hlam ψ hψ g => ?_⟩
+  have hreg := 𝓕.isInvertedRootRegular_parameterRestrict f hf hpos hlam
+  rw [hagree _ hreg ψ hψ g]
+  exact Finset.sum_congr rfl fun i _ => by rw [heq' i lam (hRD _ hreg)]
 
 end Langlands.Global

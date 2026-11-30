@@ -59,12 +59,13 @@ family `𝓕` with maximal split torus `T` and generic cocharacter `ν`.
   `U_{I'}` inverted by `n`: for an inverted root `β = χ ∘ f_{I'}`, the value
   `B(Re λ|_{A_{I'}}, β)` equals `B(Re λ|_{A_I}, χ ∘ f_I)`, and `χ ∘ f_I` is a root of `A_I` in `U_I`.
 
-## The proof of the reduction
+## Pullback of the coefficients
 
-Given the premise and the data of the conclusion (`I`, `I'`, `J`, `f`, `n`, `c`, `π`, the
-positivity hypothesis and `φ'`), the premise applied to `I'`, `J`, `n`, `c`, `π`, `φ'` gives `k`,
-`Φ`, coefficients `coeff i` on `X^*(P_{I'}) ⊗ ℂ` with domain `D`, poles along the inverted roots, and
-`R` with agreement on the parameters `R`-regular for the inverted roots, all of which lie in `D`.
+`StandardParabolicFamily.exists_restrict_invertedRootCoefficients`
+takes a finite family `coeff i` on `X^*(P_{I'}) ⊗ ℂ` with a common
+meromorphic domain `D` and poles along the inverted roots. It uses the
+inclusion `f : P_{I'} → P_I` over the ambient group and the Weyl
+positivity condition on the simple roots of `I`.
 
 1. For every inverted root `β` choose a positive lift `χ_β` with non-positive transport, and put
    `σ β = χ_β ∘ f_I`. By the lemmas above, `σ β` is a root of `A_I` in `U_I`, and with
@@ -75,13 +76,20 @@ positivity hypothesis and `φ'`), the premise applied to `I'`, `J`, `n`, `c`, `�
    (`X^*(P_I) ⊗ ℂ` is finite-dimensional by `rationalCharacters_free_finite`), gives `coeff' i` on
    `X^*(P_I) ⊗ ℂ`, meromorphic in coordinates with a domain `D' i`, with poles along the forms
    `rootFunctional_{I'} β ∘ τ`, and with `coeff' i λ = coeff i (τ λ)` whenever `τ λ ∈ D`.
-3. The witnesses are `k`, `Φ`, `coeff'`, the domain `⋂ i, D' i` (open and dense in coordinates,
+3. The witnesses are `coeff'` and the domain `⋂ i, D' i` (open and dense in coordinates,
    `isOpenDenseInCoordinates_iInter_of_finite`; meromorphy by
-   `IsMeromorphicInCoordinatesOn.congr_mono`), and the bound `R`. The pole condition for the root
+   `IsMeromorphicInCoordinatesOn.congr_mono`). The pole condition for the root
    forms of `P_I` and the roots of `A_I` in `U_I` follows from step 1 by
    `HasRootHyperplanePoles.of_proportional` (with factor `1`) and `HasRootHyperplanePoles.mono`.
-4. For `λ` `R`-regular for `P_I`, `τ λ` is `R`-regular for the inverted roots
-   (`isInvertedRootRegular_parameterRestrict`), hence lies in `D`; the premise rewrites the test of
-   the intertwining term at `τ λ` as `∑ i, coeff i (τ λ) * (test of [Φ i])`, and
-   `coeff i (τ λ) = coeff' i λ`. The parameter of the twist is
-   `weylParameter (𝓕.l I') c π (parameterRestrict f λ)` on both sides.
+
+## The proof of the reduction
+
+The inverted-root continuation gives the finite family of functions `Φ`
+and coefficients `coeff i`, a domain `D`, and `R` with the tested identity
+on the parameters `R`-regular for the inverted roots, all of which lie in
+`D`. For `λ` `R`-regular for `P_I`, `τ λ` also satisfies the inverted-root
+condition by `isInvertedRootRegular_parameterRestrict`. The test at `τ λ`
+is therefore `∑ i, coeff i (τ λ) * (test of [Φ i])`. The coefficient
+pullback replaces `coeff i (τ λ)` by `coeff' i λ`. The parameter of the
+twist is `weylParameter (𝓕.l I') c π (parameterRestrict f λ)` on both
+sides.

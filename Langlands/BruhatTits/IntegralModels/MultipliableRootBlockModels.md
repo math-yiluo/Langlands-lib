@@ -8,7 +8,12 @@ are at an arbitrary universe `u`.
 `F` is a nonarchimedean local field, `K = inertiaFixedField F` its maximal unramified field
 with valuation ring `O`, `G` an affine group over `K` with building data `B`, and `a` a
 relative root with `2a` again a relative root. `P : ValuedUnitaryRootGroupCoordinates B a`
-are valued unitary coordinates `R_{E/K} U_{L/E} → U_a ⊆ G` with
+are valued unitary coordinates `P.inclusion : R_{E/K} U_{L/E} → U_a ⊆ G`, for fields
+`K ⊆ E ⊆ L` (`E = P.base`, `L = P.extension`) with `E/K` finite separable and `L/E` separable
+quadratic. Write `X = U_{L/E}`, a group over `E`, and `Z = U^0_{L/E}` for its central subgroup
+`u = 0`. A `K`-point `g` of the Weil restriction `R_{E/K} X` (`P.weilGroup`) is an `E`-point of
+`X`, that is, a parameter `P.pointsEquiv g = (u, v) ∈ X(E)`; the coordinate point of `(u, v)`
+is the image of `g` in `G(K)` under `P.inclusion`. The coordinates are assumed to satisfy
 `P.IsDoubleRootCentral` (module `MultipliableRootGroupDoubleCoordinates`): the coordinate
 point of `(u, v)` lies in `U_{2a}(K)` exactly when `u = 0`. `ω = P.normalizedValuation`,
 `μ = mu P.base P.extension ω`, and `P.latticeDepth y t = c (t - a(y - origin)) - μ/2` are as
@@ -57,8 +62,17 @@ root `a` the group `U_{a,x,r} U_{2a,x,s}` is schematic and connected, with smoot
 model `𝒰_{a,x,r,s}`, and when `ω(K^×) = ℤ` and `s ≤ 2r` its `n`-th congruence group scheme is
 `𝒰_{a,x,r+n,s+n}`. This module treats the constant case `s = r` (for `r ≥ 0`, so that
 `s ≤ 2r`), whose group is the block `U_{a,x,r} U_{2a,x,r}` of KP Definition 7.3.3(1). In the
-proof of Proposition C.5.1 these models are restrictions of the unitary lattice models of
-KP §C.4, whose integral points are `X(K)_r · Z(K)_s` (KP Lemma C.4.2). Here the depths of the
+proof of Proposition C.5.1 (printed pp. 703–704) the root group is a restriction of scalars
+of a unitary group of a separable quadratic extension, and these models are the restrictions
+of scalars of the unitary lattice models of KP §C.4 (printed pp. 699–701). KP §C.4 writes `K`
+for the base field of the quadratic extension. In the present module that base field is
+`E = P.base`, not the field `K = inertiaFixedField F` over which `G` is defined: the groups of
+§C.4 are `X = U_{L/E}` and `Z = U^0_{L/E}`, and the lattice model `𝒳_{r',s}` over the integers
+`O_E` of `E` has integral points `X(E)_{r'} · Z(E)_s` (KP Lemma C.4.2 and Corollary C.4.3,
+printed pp. 700–701), where `X(E)_{r'} = {(u, v) ∈ X(E) : ω(v) ≥ 2r' + μ}` and
+`Z(E)_s = {(0, v) ∈ Z(E) : ω(v) ≥ s + μ}`. The block model is its restriction of scalars
+`R_{O_E/O} 𝒳_{r',s}`, a model of `R_{E/K} X` whose integral points are the `K`-points of
+`R_{E/K} X` with parameter in `X(E)_{r'} · Z(E)_s`. Here the depths of the
 lattice model are computed from the valued coordinates: with `ω` normalized on `E`, the
 condition defining `U_{a,y,r}` is `ω(v) ≥ 2r' + μ`, and by axiom V 4 (`φ_{2a} = 2 φ_a` on
 `U_{2a}(K)`) the condition defining `U_{2a,y,r}` is `ω(v) ≥ 2 latticeDepth y (r/2) + μ = s + μ`

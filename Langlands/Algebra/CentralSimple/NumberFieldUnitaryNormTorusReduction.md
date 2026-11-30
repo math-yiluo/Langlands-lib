@@ -1,27 +1,29 @@
 # Locally embeddable unitary tori from local and approximation statements
 
-Module: `Langlands.Algebra.CentralSimple.NumberFieldUnitaryNormTorusReduction`.
+The module `Langlands.Algebra.CentralSimple.NumberFieldUnitaryNormTorusReduction` proves
+`Langlands.CentralSimple.NumberFieldUnitaryNormTorusReductionStatement.{u}` via
+`Langlands.CentralSimple.numberFieldUnitaryNormTorusReduction`.
 
-`Langlands.CentralSimple.NumberFieldUnitaryNormTorusReductionStatement.{u}` is the implication
+The proposition is the implication
 
 `NumberFieldUnitaryAlmostAllEmbeddingStatement → NumberFieldUnitaryRegularLocalStatement →
 NumberFieldUnitaryLocalRootNeighborhoodStatement → Global.ConjugateReciprocalIrreduciblePlaceStatement →
-NumberFieldUnitaryNormTorusStatement`,
+NumberFieldUnitaryNormTorusStatement`.
 
-and `Langlands.CentralSimple.numberFieldUnitaryNormTorusReduction` proves it. The four
-hypotheses are the steps of the proof of Theorem 6.28 of Platonov and Rapinchuk, *Algebraic
-Groups and Number Theory* (1994), printed pp. 363–366 (PDF pp. 373–376), source
-`platonov-rapinchuk-1994-algebraic-groups-number-theory`: Lemma 6.26 (local embeddings at almost
-all places), regular local solutions, the unitary version of Krasner's lemma, and auxiliary
-places making `P` a field (here one place, `Langlands.Global.ConjugateReciprocalIrreduciblePlaceStatement`).
+The four hypotheses express local embeddings at almost all places (Lemma 6.26), regular
+local solutions, the unitary version of Krasner's lemma, and an auxiliary place forcing
+irreducibility. These steps come from the proof of Theorem 6.28 of Platonov and Rapinchuk,
+*Algebraic Groups and Number Theory* (1994), printed pp. 363–366 (PDF pp. 373–376),
+`platonov-rapinchuk-1994-algebraic-groups-number-theory`.
 
 ## Helper lemmas (namespace `Langlands.CentralSimple.NormTorus`)
 
-* `placeCompletion_nontrivial`: every completion `Global.placeCompletion F v` is nontrivial.
-* `one_tmul_injective`: `e ↦ 1 ⊗ e` from `E` to `K ⊗[F] E` is injective for a nontrivial
-  commutative `F`-algebra `K` (compare coordinates, `coord_one_tmul`).
-* `conjRecip_map`: the image of a conjugate-reciprocal polynomial over `E` in
-  `(K ⊗[F] E)[X]` is conjugate-reciprocal for `1 ⊗ z`.
+* `placeCompletion_nontrivial` shows that every completion `Global.placeCompletion F v` is
+  nontrivial.
+* `one_tmul_injective` proves that `e ↦ 1 ⊗ e` from `E` to `K ⊗[F] E` is injective for a
+  nontrivial commutative `F`-algebra `K`, by comparing coordinates using `coord_one_tmul`.
+* `conjRecip_map` sends a conjugate-reciprocal polynomial over `E` for `z` to one over
+  `K ⊗[F] E` for `1 ⊗ z`.
 
 ## The proof
 
@@ -42,9 +44,10 @@ Let `F, E, B, τ, z` be as in `NumberFieldUnitaryNormTorusStatement`, `n` the re
    conjugate-reciprocal `g` (`conjRecip_map`) has a unitary root `y_v` with independent powers.
 5. `exists_conjRecip_of_local` (approximation at the places `S₀ ∪ {v₁}`) gives one monic
    conjugate-reciprocal `g ∈ E[X]` of natural degree `n` meeting all these conditions. It is
-   irreducible, so `P = AdjoinRoot g` is a field of degree `n` over E.
+   irreducible, so `P = AdjoinRoot g` is a field of degree `n` over `E`.
 6. `P` with `involution` (conjugation on `E`, `t ↦ t⁻¹`), the element `t` (`t σ(t) = 1`,
    `Algebra.norm E t = z`, `norm_root`) and `finrank E B = (finrank E P)²` give the global part of
    the conclusion. At `v ∈ S₀` the embedding is `embedding y_v` (injective by
    `embedding_injective`, the identity on `E`, compatible with the involutions by
-   `embedding_involution`); at `v ∉ S₀` it is supplied by Lemma 6.26 applied to `(P, σ)`.
+   `embedding_involution`). At `v ∉ S₀` the embedding is supplied by Lemma 6.26 applied to
+   `(P, σ)`.

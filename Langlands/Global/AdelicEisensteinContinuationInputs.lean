@@ -13,8 +13,7 @@ import Langlands.Global.AdelicEisensteinStandardizationProof
 import Langlands.Global.AdelicEisensteinUniformCuspidalExpansionReduction
 import Langlands.Global.AdelicLeviCuspFormMajorantProof
 import Langlands.Global.AdelicParabolicReproducingKernelProof
-import Langlands.Global.AdelicParameterTwistAutomorphyReduction
-import Langlands.Global.AdelicParameterTwistCenterFiniteReduction
+import Langlands.Global.AdelicParameterTwistAutomorphy
 
 universe u
 
@@ -26,10 +25,6 @@ private theorem parabolicFiniteness : ParabolicHarishChandraFinitenessStatement.
   parabolicHarishChandraFiniteness_of_arithmetic_and_center
     (arithmeticHarishChandraFiniteness_of_leviCenterRestriction parabolicLeviCenterRestriction)
     parabolicLeviCenterRestriction
-
-private theorem twistAutomorphy : ParameterTwistAutomorphyStatement.{u} :=
-  parameterTwistAutomorphy_of_centerFinite
-    (parameterTwistCenterFiniteReduction parabolicLeviCenterRestriction)
 
 /-- The induced Harish-Chandra equations and continuous cuspidal projections imply Eisenstein
 continuation in the uniform-growth Fréchet spaces. -/
@@ -54,9 +49,9 @@ theorem eisensteinCuspidalTestSystem_of_continuousCuspidalProjection
     (cuspidalExponentAscent_of_boundedness cuspidalExponentBoundedness
       parabolicCuspidalVanishing constantTermAutomorphy)
   exact eisensteinCuspidalTestSystem_of eisensteinStandardization hExpansion
-    (eisensteinRegularUniqueness_of hLeading hProjection hExpansion twistAutomorphy
-      (eisensteinRegularAutomorphyReduction twistAutomorphy))
-    hProjection leviCuspFormPairingMajorant twistAutomorphy
+    (eisensteinRegularUniqueness_of hLeading hProjection hExpansion parameterTwistAutomorphy
+      (eisensteinRegularAutomorphyReduction parameterTwistAutomorphy))
+    hProjection leviCuspFormPairingMajorant parameterTwistAutomorphy
 
 /-- Induced Harish-Chandra equations and continuous cuspidal projections suffice for Eisenstein
 continuation in the uniform-growth Fréchet spaces. -/

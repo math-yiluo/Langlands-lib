@@ -23,7 +23,8 @@ internal to the Library.
 ## Statements
 
 - `one_comp_orderedMultiplication`: the ordered product of the identity sections is the
-  identity section of `M` (no hypothesis on `R`).
+  identity section of `M`. For this statement `R` need not be local; it is still a domain
+  with fraction field `K`.
 - `exists_congruenceFactors_of_isOpenImmersion`: if the ordered multiplication of the
   `φ i` is an open immersion, then every `g ∈ M.congruenceSubgroupAt k` equals
   `∏ᵢ incl i (zᵢ)` (ordered as in `List.ofFn`) for integral sections `zᵢ` of the `N i`

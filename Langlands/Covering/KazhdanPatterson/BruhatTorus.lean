@@ -63,7 +63,8 @@ namespace MonomialLiftData
 
 variable (L : MonomialLiftData q)
 
-/-- The commutator of lifts of two simple coroots is a point of the central kernel. -/
+/-- The commutator of lifts of two simple coroots is a point of the kernel of `q`, because the
+projected coroots commute. No centrality of the kernel is assumed in this definition. -/
 def simpleCorootCommutator (i j : Fin r) (x y : Fˣ) : q.ker :=
   ⟨⁅L.simpleCoroot i x, L.simpleCoroot j y⁆, by
     apply MonoidHom.mem_ker.mpr

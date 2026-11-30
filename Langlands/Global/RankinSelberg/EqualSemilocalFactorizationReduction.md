@@ -22,11 +22,11 @@ semi-local functional equation. This module contains, in the namespace
 * two local instances (`IsAffine` and `Smooth` for the `GL_n` scheme) that the statements
   need in order to elaborate, as in the module `EqualSemilocalReduction`.
 
-The theorem is a **conditional reduction**. It does not prove (P): its four premises are
-statements of the archimedean theory collected in `ArchimedeanSemilocalTheoryStatement`.
-Three of them are proved nowhere in the Library; the fourth, `ArchimedeanCentralSignStatement`,
-is proved by `archimedeanCentralSign` (module `ArchimedeanCentralSignProof`). It is an
-intermediate result towards (P), whose unconditional proof stays open.
+The theorem is a **conditional reduction**. It does not prove (P) by itself: its four premises
+are statements of the archimedean theory collected in `ArchimedeanSemilocalTheoryStatement`.
+Each premise is proved in the Library (Section 5), and the module
+[`EqualSemilocalFactorizationProof`](EqualSemilocalFactorizationProof.md) applies this
+reduction to those proofs: its theorem `equalSemilocalFactorization` proves (P).
 
 ## 2. The statement
 
@@ -153,5 +153,18 @@ Jacquet and Shalika in the Library's normalizations, the factorization of global
 functions and of the partial integrals into local ones, and the global triviality of the
 central character at `−1`; see the Markdown of the three statement modules
 `ArchimedeanFunctionalEquationStatement`, `ArchimedeanFactorizationStatement` and
-`ArchimedeanCentralSignStatement`. The last premise is proved in the Library
-(`archimedeanCentralSign`, module `ArchimedeanCentralSignProof`).
+`ArchimedeanCentralSignStatement`. All four are proved in the Library:
+
+* `ComplexEqualFunctionalEquationStatement` is the second conjunct of
+  `complexPlaceFunctionalEquation : ComplexPlaceFunctionalEquationStatement.{u}` (module
+  `ComplexPlaceFunctionalEquationProof`);
+* `RealEqualFunctionalEquationStatement` is the second conjunct of
+  `realPlaceFunctionalEquation : RealPlaceFunctionalEquationStatement.{u}` (module
+  `RealPlaceFunctionalEquationProof`);
+* `EqualArchimedeanFactorizationStatement` is the second conjunct of
+  `archimedeanFactorization : ArchimedeanFactorizationStatement.{u, uQ}` (module
+  `ArchimedeanFactorizationProof`);
+* `ArchimedeanCentralSignStatement` is proved by `archimedeanCentralSign` (module
+  `ArchimedeanCentralSignProof`).
+
+The module `EqualSemilocalFactorizationProof` combines them with this reduction.

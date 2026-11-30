@@ -1,7 +1,7 @@
 import Langlands.Covering.KazhdanPatterson.AdelicCocycle
 import Langlands.GroupTheory.CocycleMap
 
-/-! # Cocycle coordinates adapted to a homomorphic splitting -/
+/-! # Cocycle coordinates adapted to a homomorphism from a subgroup to the extension -/
 
 namespace Langlands.CentralTwoCocycle
 
@@ -23,7 +23,8 @@ def cochainCoboundary (b : G → A) (hb : b 1 = 1) : CentralTwoCocycle G A where
 
 variable (σ : CentralTwoCocycle G A) {K : Subgroup G} (s : K →* σ.Extension)
 
-/-- Extend the splitting's coefficient coordinate to a normalized cochain by one outside `K`. -/
+/-- Extend the coefficient coordinate of the homomorphism `s` to a normalized cochain by one
+outside `K`. No condition on the projection of `s` is assumed here. -/
 noncomputable def levelCochain (g : G) : A := by
   classical
   exact if hg : g ∈ K then (s ⟨g, hg⟩).left else 1
@@ -38,7 +39,9 @@ theorem levelCochain_one : levelCochain σ s 1 = 1 := by
   change levelCochain σ s (↑(1 : K)) = (1 : σ.Extension).left
   rw [levelCochain_of_mem, map_one]
 
-/-- The cocycle of the section that agrees with the given splitting on the level. -/
+/-- The change of coordinates of `σ` by the normalized cochain read from `s`. When `s` projects to
+the inclusion of `K`, it is the cocycle of the section agreeing with `s` on `K` and is trivial
+on `K` (`levelNormalizedCocycle_one_of_mem`). -/
 noncomputable def levelNormalizedCocycle : CentralTwoCocycle G A :=
   (cochainCoboundary (levelCochain σ s) (levelCochain_one σ s)).pointwiseMul σ
 
@@ -95,7 +98,8 @@ namespace Langlands.KazhdanPatterson
 
 attribute [local instance] trivialCoefficientAction
 
-/-- A family of local splittings supplies adapted cocycles for the restricted product. -/
+/-- A family of homomorphisms from the levels that project to the level inclusions supplies
+adapted cocycles for the restricted product. -/
 noncomputable def RestrictedProductCocycleData.ofLevelSplittings {ι A : Type*} [CommGroup A]
     {G : ι → Type*} [∀ i, Group (G i)] {K : ∀ i, Subgroup (G i)}
     (σ : ∀ i, CentralTwoCocycle (G i) A) (s : ∀ i, K i →* (σ i).Extension)

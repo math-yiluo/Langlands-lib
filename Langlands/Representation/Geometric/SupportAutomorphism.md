@@ -1,0 +1,7 @@
+# Automorphisms of Bruhat support and orbit restriction
+
+A continuous group automorphism preserving two subgroups \(P\) and \(Q\) acts on the left quotient \(P\backslash G\). If \(w\) is fixed, the automorphism preserves the \(Q\)-orbit of \(Pw^{-1}\). It sends the orbit coordinate \(q\) to the restricted automorphism of \(Q\). The same formula preserves the stabilizer \(Q\cap w P w^{-1}\) and commutes with its conjugation map into \(P\).
+
+`OrderedDoubleCosets.support_of_eval_transport` uses this invariance to preserve each support step of smooth induction for sections related by the pointwise transport formula. A nonzero transported value at \(x\) requires a nonzero original value at \(\alpha^{-1}x\), whose orbit also contains \(x\). `OrderedDoubleCosets.support_transportSmoothFunction` applies this to the actual transport map. `smoothOrbitRestriction_transportSmoothFunction` proves compatibility with restriction to a single orbit by evaluating at \(w^{-1}q\). The two evaluations agree since \(\alpha^{-1}(w^{-1}q)=w^{-1}\alpha^{-1}(q)\).
+
+These formulas implement the support and restriction part of the compatibility of the geometric lemma with the twisting automorphism used in Rogawski, *Trace Paley–Wiener theorem in the twisted case*, Trans. Amer. Math. Soc. 309 (1988), §8, printed pp. 222–223. Literature ID `rogawski-1988-twisted-trace-paley-wiener`, SHA-256 `86fbe930fc1db80a3a0f279db5d83af85b7e37dc7e041d813ebc9f5fdcb7c274`.

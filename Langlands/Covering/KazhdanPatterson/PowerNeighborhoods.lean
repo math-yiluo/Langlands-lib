@@ -1,5 +1,5 @@
 import Langlands.Group.GL.Basic
-import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Ring.Units
@@ -18,25 +18,15 @@ def PowerMapOpenAtOne (G : Type*) [Monoid G] [TopologicalSpace G] (e : ℕ) : Pr
 variable {F R : Type*} [NontriviallyNormedField F]
   [NormedRing R] [NormedAlgebra F R]
 
+/-- Mathlib's `hasStrictFDerivAt_pow'` at the identity: the derivative is multiplication
+by the exponent. -/
 private theorem hasStrictFDerivAt_pow_one (e : ℕ) :
     HasStrictFDerivAt (fun x : R => x ^ e) ((e : F) • ContinuousLinearMap.id F R) (1 : R) := by
-  induction e with
-  | zero =>
-    have hz : ((0 : ℕ) : F) • ContinuousLinearMap.id F R = 0 := by
-      apply ContinuousLinearMap.ext
-      intro x
-      change ((0 : ℕ) : F) • x = 0
-      rw [Nat.cast_zero, zero_smul]
-    simpa only [pow_zero, hz] using hasStrictFDerivAt_const (𝕜 := F) (1 : R) (1 : R)
-  | succ e ih =>
-    have hs : (↑(e + 1) : F) • ContinuousLinearMap.id F R =
-        ContinuousLinearMap.id F R + (e : F) • ContinuousLinearMap.id F R := by
-      apply ContinuousLinearMap.ext
-      intro x
-      change (↑(e + 1) : F) • x = x + (e : F) • x
-      rw [Nat.cast_succ, add_smul, one_smul, add_comm]
-    have h := ih.mul' (hasStrictFDerivAt_id (𝕜 := F) (1 : R))
-    simpa only [Pi.mul_def, id_eq, pow_succ, one_pow, MulOpposite.op_one, one_smul, hs] using h
+  have h := hasStrictFDerivAt_pow' (𝕜 := F) (𝔸 := R) e (x := 1)
+  simp only [one_pow, one_smul, Finset.sum_const, Finset.card_range] at h
+  convert h using 1
+  ext x
+  simp [Nat.cast_smul_eq_nsmul]
 
 /-- Powers with nonzero exponent in the scalar field are locally open at the unit. -/
 theorem powerMapOpenAtOne_units [CompleteSpace R] (e : ℕ) (he : (e : F) ≠ 0) :

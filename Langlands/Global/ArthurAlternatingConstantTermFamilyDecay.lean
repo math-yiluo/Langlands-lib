@@ -97,14 +97,16 @@ private theorem ofReal_mul_mul_ofReal {a : ℝ} (b : ℝ) (ha : 0 ≤ a) (M : �
   ring
 
 include hν in
-/-- **Family decay of the alternating constant terms on the sigma region.** -/
-theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ S) (hS : S ⊆ Δ)
-    (T₁ Tp : V T) (Ω K' : Set A) (hΩ : IsCompact Ω) (hK' : IsCompact K') (hK'₁ : K' ⊆ G¹)
+/-- Family decay on the sigma region with common constants for bounded simple-root
+evaluations of the truncation parameter. -/
+theorem alternatingConstantTerm_familyDecay_on (hN : 0 < N) {R S : J} (hRS : R ⊆ S) (hS : S ⊆ Δ)
+    (T₁ : V T) (U : Set (V T)) (hU : ∀ α ∈ Δ, BddAbove ((fun Tp => |eval T α Tp|) '' U))
+    (Ω K' : Set A) (hΩ : IsCompact Ω) (hK' : IsCompact K') (hK'₁ : K' ⊆ G¹)
     (hΩP : Ω ⊆ P₀) {K₀ : Subgroup (FiniteAdelicGroupPoints F G)}
     (hK₀ : IsCompact (K₀ : Set (FiniteAdelicGroupPoints F G)))
     (hK₀o : IsOpen (K₀ : Set (FiniteAdelicGroupPoints F G))) (n₀ m : ℕ) :
-    ∃ (nw : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ p ∈ Ω, ∀ a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp,
-      ∀ k ∈ K', p * aG a * k ∈ G¹ →
+    ∃ (nw : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ Tp ∈ U,
+      ∀ p ∈ Ω, ∀ a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp, ∀ k ∈ K', p * aG a * k ∈ G¹ →
       ∀ {Ω' : Type w} [MeasurableSpace Ω'] (mΩ : Measure Ω') (φ : Ω' → G¹ → ℂ) (r : ℕ),
       nw ≤ r → (∀ o, IsNormOneCr At r K₀ hK₀ (φ o)) →
       Measurable (fun q : Ω' × G¹ => φ q.1 q.2) →
@@ -117,7 +119,7 @@ theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ 
   let := fun v : InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v
   let := smoothChartedSpace F G hsmooth
   obtain ⟨B, C₀, t₀, hB, hC₀, ht₀, hTorus⟩ :=
-    sigmaTorusRegion_bounds hG hi hν D hK hρ ρ hN R S hRS hS T₁ Tp
+    sigmaTorusRegion_bounds_on hG hi hν D hK hρ ρ hN R S hRS hS T₁ U hU
   let A₀ := simpleRelativeRoots i ν
   have hS₀ : (S : Set (characterLattice T)) ⊆ A₀ := fun α hα =>
     (mem_simpleFinset hG hi).mp (hS hα)
@@ -126,16 +128,6 @@ theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ 
   let b : ℝ≥0ˣ := Units.mk0 b₀ hb₀.ne'
   let Ch := standardLeviWeakChamber F T (S : Set (characterLattice T)) b
   have hbLog : Real.log ((b : ℝ≥0) : ℝ) = -B := Real.log_exp _
-  have hch (a : Pts) (ha : a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp) : a ∈ Ch := by
-    intro α hα
-    rw [Category.id_comp]
-    apply Units.val_le_val.mp
-    apply NNReal.coe_le_coe.mp
-    have ha0 : 0 < ((normCharacter F T α a : ℝ≥0) : ℝ) := by
-      exact_mod_cast (normCharacter F T α a).ne_zero.bot_lt
-    change Real.exp (-B) ≤ _
-    rw [← Real.exp_log ha0]
-    exact Real.exp_le_exp.mpr ((hTorus a ha).1 α hα)
   let Yf := (finite F G '' Ω) * (finite F G '' K')
   have hYf : IsCompact Yf :=
     (hΩ.image (finite F G).continuous).mul (hK'.image (finite F G).continuous)
@@ -227,7 +219,17 @@ theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ 
   have hTail (α : (S \ R : Finset (characterLattice T))) : 0 ≤ Tail α :=
     mul_nonneg (mul_nonneg (hCα α) hCg) (Real.rpow_nonneg (hDα α).le _)
   refine ⟨nw, Base + ∑ α, Tail α, add_nonneg hBase (Finset.sum_nonneg fun α _ => hTail α), ?_⟩
-  intro p hp a ha k hk hx Ω' _ mΩ φ r hr hφ hm M hgrowth
+  intro Tp hTp p hp a ha k hk hx Ω' _ mΩ φ r hr hφ hm M hgrowth
+  have hch : a ∈ Ch := by
+    intro α hα
+    rw [Category.id_comp]
+    apply Units.val_le_val.mp
+    apply NNReal.coe_le_coe.mp
+    have ha0 : 0 < ((normCharacter F T α a : ℝ≥0) : ℝ) := by
+      exact_mod_cast (normCharacter F T α a).ne_zero.bot_lt
+    change Real.exp (-B) ≤ _
+    rw [← Real.exp_log ha0]
+    exact Real.exp_le_exp.mpr ((hTorus Tp hTp a ha).1 α hα)
   have hg0 (o : Ω') : alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o)) =
       alternatingWordSystem (ν := ν) hG hi At R S nw (φ o) [] := by
     simp only [alternatingWordSystem, List.length_nil, zero_le, ite_true,
@@ -247,7 +249,7 @@ theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ 
   have hmax₀ : 0 ≤ Lmax s := hs none (Finset.mem_univ _)
   have hmax : ∀ α ∈ S \ R, logRoot α ≤ Lmax s := fun α hα =>
     hs (some ⟨α, hα⟩) (Finset.mem_univ _)
-  have hha := (hTorus a ha).2 (Lmax s) hmax₀ hmax
+  have hha := (hTorus Tp hTp a ha).2 (Lmax s) hmax₀ hmax
   let x := p * aG a * k
   have hxH : 0 < Hρ x := zero_lt_one.trans_le (one_le_adelicHeight F G ρ hN x)
   have hHnn (y : A) : 0 ≤ Hρ y := zero_le_one.trans (one_le_adelicHeight F G ρ hN y)
@@ -280,7 +282,7 @@ theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ 
       exact ((hE α p hp _ k₁ hk₁).trans
         (mul_le_mul_of_nonneg_left hha (zero_le_one.trans (hEα α)))).trans_eq
           (mul_assoc (Eα α) C₀ (Real.exp (t₀ * t))).symm
-    have hfdec := hiter α p hp ⟨a, hch a ha⟩ hpa k hk mΩ φ r hr hφ hm
+    have hfdec := hiter α p hp ⟨a, hch⟩ hpa k hk mΩ φ r hr hφ hm
     have hsup : (⨆ (k' ∈ Kα α) (_ : finite F G k' = finite F G k) (w : List (Fin e))
         (_ : w.length = nw), ∫⁻ o, ‖alternatingWordSystem (ν := ν) hG hi At R S nw (φ o) w
           (p * aG a * k')‖ₑ ∂mΩ) ≤ ENNReal.ofReal (Cg * Hmax ^ n₀) * M := by
@@ -323,5 +325,28 @@ theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ 
         refine mul_le_mul' (ENNReal.ofReal_le_ofReal ?_) le_rfl
         exact (Finset.single_le_sum (f := Tail) (fun α _ => hTail α) (Finset.mem_univ α)).trans
           (le_add_of_nonneg_left hBase)
+
+include hν in
+/-- Family decay of the alternating constant terms with fixed truncation parameter. -/
+theorem alternatingConstantTerm_familyDecay (hN : 0 < N) {R S : J} (hRS : R ⊆ S) (hS : S ⊆ Δ)
+    (T₁ Tp : V T) (Ω K' : Set A) (hΩ : IsCompact Ω) (hK' : IsCompact K') (hK'₁ : K' ⊆ G¹)
+    (hΩP : Ω ⊆ P₀) {K₀ : Subgroup (FiniteAdelicGroupPoints F G)}
+    (hK₀ : IsCompact (K₀ : Set (FiniteAdelicGroupPoints F G)))
+    (hK₀o : IsOpen (K₀ : Set (FiniteAdelicGroupPoints F G))) (n₀ m : ℕ) :
+    ∃ (nw : ℕ) (C : ℝ), 0 ≤ C ∧ ∀ p ∈ Ω, ∀ a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp,
+      ∀ k ∈ K', p * aG a * k ∈ G¹ →
+      ∀ {Ω' : Type w} [MeasurableSpace Ω'] (mΩ : Measure Ω') (φ : Ω' → G¹ → ℂ) (r : ℕ),
+      nw ≤ r → (∀ o, IsNormOneCr At r K₀ hK₀ (φ o)) →
+      Measurable (fun q : Ω' × G¹ => φ q.1 q.2) →
+      ∀ M : ℝ≥0∞, (∀ w : List (Fin e), w.length ≤ nw → ∀ y : G¹,
+          ∫⁻ o, ‖normOneWordDerivative At w (φ o) y‖ₑ ∂mΩ ≤ ENNReal.ofReal (Hρ y ^ n₀) * M) →
+      (∫⁻ o, ‖alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o))
+          (p * aG a * k)‖ₑ ∂mΩ) * ENNReal.ofReal (Hρ (p * aG a * k) ^ m) ≤
+        ENNReal.ofReal C * M := by
+  obtain ⟨nw, C, hC, h⟩ :=
+    alternatingConstantTerm_familyDecay_on hG hi hν D hK hρ At ρ hN hRS hS T₁ {Tp}
+      (fun α _ => by rw [Set.image_singleton]; exact bddAbove_singleton)
+      Ω K' hΩ hK' hK'₁ hΩP hK₀ hK₀o n₀ m
+  exact ⟨nw, C, hC, h Tp (Set.mem_singleton _)⟩
 
 end Langlands.Global.ArthurTruncation

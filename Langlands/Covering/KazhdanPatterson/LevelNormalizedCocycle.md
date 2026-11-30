@@ -1,19 +1,24 @@
 # Cocycle coordinates adapted to a homomorphic splitting
 
-Given a normalized central cocycle \(\sigma\) and a homomorphic lift of
-\(K\), take the coefficient of the lift as a cochain \(b\) on \(K\) and
+Given a normalized central cocycle \(\sigma\) and a homomorphism \(s\)
+from a subgroup \(K\) to the extension, take the coefficient of the lift as a cochain \(b\) on \(K\) and
 extend it by one. The corrected cocycle is
 \(\sigma(g,h)b(g)b(h)/b(gh)\). Its extra factor satisfies the cocycle
-identity by cancellation. On \(K\) the correction makes the cocycle
-identically one because the lift is a homomorphism.
+identity by cancellation. The definitions use only the cochain read
+from \(s\). When \(s\) projects to the inclusion of \(K\), so that it is
+a homomorphic lift of \(K\), the correction makes the cocycle
+identically one on \(K\) (`levelNormalizedCocycle_one_of_mem`), because
+the lift is a homomorphism.
 
 `levelNormalizationEquiv` multiplies the coefficient of each element
 in the adapted coordinates by the cochain value at its base point.
 It fixes the base and central coefficients and sends the distinguished
-section on \(K\) to the prescribed lift.
+section on \(K\) to the prescribed lift, again when \(s\) projects to
+the inclusion.
 `RestrictedProductCocycleData.ofLevelSplittings` uses these adapted
 coordinates to construct the restricted-product cocycle data from a
-family of local splittings.
+family of local splittings, each assumed to project to the inclusion
+of its level.
 
 Kazhdan and Patterson, *Metaplectic forms*, §0.1, Proposition 0.1.2
 and the subsequent splitting cochain, printed pp. 42–43 (PDF pp. 9–10),

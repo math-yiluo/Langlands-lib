@@ -87,19 +87,24 @@ semisimple, which it is not asked to be.
 The endpoint is to be obtained by the geometric construction of Clozel 1991, §5, with
 Kottwitz's theorem in the middle degree in place of purity. Its inputs are:
 
-- the one-place division algebra: the published `ClozelOnePlaceExistenceStatement`
-  (namespace `Langlands.Shimura.FiniteUnitary`, module
-  `Langlands/Shimura/Unitary/ClozelOnePlaceExistenceStatement`), available for even
-  `[E₀ : ℚ]` with one split place carrying a discrete series component (Clozel 1991,
-  Théorème 5.7);
-- Clozel's transfer of `Π` to the unitary group of that division algebra, with the
-  occurrence of the transferred representation in the middle-degree cohomology of the
-  associated Shimura varieties;
-- Kottwitz's theorem without purity: `CMHarrisKottwitzTraceIdentityStatement` and
-  `CMHarrisKottwitzRegularMiddleDegreeStatement` (module
-  `Langlands/Shimura/PEL/HarrisTaylorCMKottwitzRegularStatement`). The vanishing outside
-  the middle degree comes from the theorems of Vogan and Zuckerman for a regular highest
-  weight, not from purity.
+- `Langlands.Shimura.FiniteUnitary.ClozelOnePlaceExistenceStatement` supplies the
+  division algebra. Even `[E₀ : ℚ]` gives the parity condition for prescribing one
+  split finite place (Clozel 1991, Proposition 2.3 and Théorème 5.7).
+  [ClozelOnePlaceExistenceStatement](../Shimura/Unitary/ClozelOnePlaceExistenceStatement.md)
+- `RightFrame.ClozelSimilitudeTransferStatement` (namespace
+  `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`) gives the transfer to the similitude
+  group of that division algebra with its unramified matching for the right-frame
+  Kottwitz polynomial. `RightFrame.ClozelMiddleDegreeOccurrenceStatement` gives the
+  transfer with nonzero middle-degree multiplicity for the same finite part,
+  coefficient system and small level, given the fixed-vector comparison.
+  [RightFrame/HarrisClozelSimilitudeTransferStatement](../Shimura/PEL/RightFrame/HarrisClozelSimilitudeTransferStatement.md)
+- `RightFrame.cmHarrisKottwitzRegularMiddleDegree_of_traceIdentity` derives
+  `RightFrame.CMHarrisKottwitzRegularMiddleDegreeStatement` from
+  `RightFrame.CMHarrisKottwitzTraceIdentityStatement` and
+  `CMHarrisKottwitzRegularVanishingStatement`, for the same right-frame polynomial.
+  The vanishing premise comes from the theorems of Vogan and Zuckerman for a regular
+  highest weight.
+  [RightFrame/HarrisTaylorCMKottwitzRegularStatement](../Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzRegularStatement.md)
 
 In the rest of this section the notation is Clozel's: `F` is his totally real base
 field, `F_c` his CM field, `E = R F_c` his reflex field, `r^T` the unramified parameter normalized by
@@ -107,28 +112,33 @@ his (5.3), printed p. 131, `r^T_v(Φ_v) = q_v^{(1−n)/2} t_{π,v}` with `Φ_v` 
 Frobenius and `t_{π,v}` the Hecke matrix, and `τ_p` the local component at `p` of the
 representation of the similitude group (Kottwitz writes `π_p`).
 
-Clozel identifies the reflex field of the Shimura varieties with the compositum
-`F_c R` of his CM field and the reflex field of the CM type; his argument uses `n > 2`
-(§5.2, printed p. 134). For the CM type induced from `K₀`, the published
-`Langlands.Global.CMType.clozelReflexField_inducedFromImaginaryQuadratic` computes
-this compositum: it is the image of the CM field. The field of the actual Kottwitz
-cocharacter class is computed separately by the published
+Clozel describes the reflex field as the compositum `F_c R` when `n > 2`
+(§5.2, printed p. 134). For the Harris charts the field of the cocharacter class
+is computed by
 `Langlands.Shimura.CentralSimpleUnitaryData.kottwitzCocharacterReflexField_eq_distinguishedImage`
-(module `Langlands/Shimura/Unitary/CocharacterReflexField`): under
-`3 ≤ n ∨ ∃ τ, τ ≠ CH.distinguished` it is the image of the CM field under the
-distinguished embedding, a copy of the base field of the endpoint. That hypothesis also
+(module `Langlands/Shimura/Unitary/CocharacterReflexField`). Under
+`3 ≤ n ∨ ∃ τ, τ ≠ CH.distinguished` the field is the image of the CM field under the
+distinguished embedding, a copy of the base field of the endpoint. Negating the
+cocharacter preserves the stabilizer of its conjugacy class. The hypothesis also
 covers `n = 2` here: `[E₀ : ℚ]` is even and positive, so `E₀` (Clozel's `F`) has a
 second real embedding, as in the published
 `Langlands.Shimura.FiniteUnitary.realReflexField_eq_distinguishedImage_of_onePlaceParity`
 (module `Langlands/Shimura/Unitary/ClozelOnePlaceExistenceReduction`).
 
-Kottwitz's polynomial `P(τ_p, E_w)` is the characteristic polynomial of
-`[(r ∘ φ_w(τ_p))(Φ_w)] · q_w^{(n−1)/2}` (Clozel's (5.10), printed p. 136). This is
-Kottwitz's definition, printed p. 656: `V(π_p, E_v) = (r ∘ φ_{E_v}(π_p)) ⊗ Z`, where `Z`
-takes the value `(√p)^{[E_v : ℚ_p] dim S_K}` at geometric Frobenius, and `dim S_K = n − 1`
-in the signature `(n − 1, 1)` used here. By Kottwitz's theorem and the concentration in
-the middle degree, `Φ_w` has characteristic polynomial `P(τ_p, E_w)^a` on `W^{n−1}`
-(Clozel's (5.12), printed p. 136, and printed p. 142).
+In Clozel's coordinates, `P(τ_p, E_w)` is the characteristic polynomial of
+`[(r ∘ φ_w(τ_p))(Φ_w)] · q_w^{(n−1)/2}` ((5.10), printed p. 136). Kottwitz's twist
+`Z` takes the value `(√p)^{[E_w : ℚ_p] dim S_K}` at geometric Frobenius, and
+`dim S_K = n − 1` for the Harris signature (Kottwitz 1992, printed p. 656). In the
+Library's ordinary chart the finite component is transported through
+`g ↦ op(g⁻¹)`. The same source polynomial is expressed by `IsKottwitzFramePolynomial`
+on the transported component. The two `RightFrame` modules above use this polynomial
+at the same place. With the fixed-vector comparisons in all degrees, middle-degree
+occurrence makes the signed trace coefficient nonzero. At a good place, the
+middle-degree statement gives geometric Frobenius characteristic polynomial
+`P(τ_p, E_w)^a` on `W^{n−1}`, with `a` the absolute value of that coefficient, given
+continuity and finite dimensionality in degree `n − 1` (Clozel's (5.12), printed
+p. 136, and printed p. 142).
+[KottwitzFramePolynomial](../Shimura/Unitary/KottwitzFramePolynomial.md)
 
 Over a totally real base field (Clozel's §5.2, Théorème 5.3), (5.31), printed p. 141,
 computes the parameter action alone: `(r ∘ φ_w(τ_p))(Φ_w) = r^T(Φ_w) q_w^{(n−1)/2}
@@ -152,15 +162,19 @@ coefficient system trivially, or by `z ↦ z^{−1}`. For `P` odd, `χ` is not a
 character, and the coefficient system has weight `1` instead of `0`. This translates the
 weights in (5.11)–(5.12) (printed pp. 143–144). So in the CM case the abelian character
 that corrects `W^{n−1}` in the place of `α_E` need not be an Artin character, and the
-weights are translated by the weight of the coefficient system. The hypotheses of the endpoint do not fix the parity of `P`; even `[E₀ : ℚ]` concerns the
-one-place division algebra. Théorème 5.7 has the conclusion of Théorème 5.3, with `r^T`
-attached to `π_c` as in §5.1. One input of the endpoint, beside Clozel's transfer and the
-occurrence in the middle degree, is the following good-place Frobenius comparison: the twist of
-`W^{n−1}` by the `λ`-adic Galois character attached to this correcting character has, at almost every
-place, the eigenvalues `q_w^{(n−1)/2} tᵢ` of `IsClozelAssociatedAt`, each with
-multiplicity `a`. There is no rank-one case. This module states the endpoint with these
-inputs as the specification of the geometric construction and proves none of them; its
-proved results are the reduction above and its two lemmas.
+weights are translated by the weight of the coefficient system. Even `[E₀ : ℚ]` is
+the hypothesis for the one-place division algebra. Théorème 5.7 has the conclusion of
+Théorème 5.3, with `r^T` attached to `π_c` as in §5.1.
+
+In `RightFrame.IsClozelSimilitudeTransfer`, the roots of the right-frame polynomial at a good
+place are `q_w^{(n−1)/2} μ_w(ϖ_w) tᵢ` for one algebraic Hecke character `μ` of the CM
+field. The theorem `algebraicHeckeCharacterAvatar` supplies its Galois avatar with
+value `μ_w(ϖ_w)` at geometric Frobenius, read through the corresponding coefficient
+embeddings. Extending scalars to `ℚ̄_ℓ` and twisting `W^{n−1}` by the inverse avatar
+cancels `μ_w(ϖ_w)`. At almost every place the resulting geometric Frobenius has the
+eigenvalues `q_w^{(n−1)/2} tᵢ`, each with multiplicity `a`, as in
+`IsClozelAssociatedAt`. The geometric endpoint states this conclusion for `n ≥ 2`.
+[AlgebraicHeckeCharacterAvatarProof](AlgebraicHeckeCharacterAvatarProof.md)
 
 ## Sources
 

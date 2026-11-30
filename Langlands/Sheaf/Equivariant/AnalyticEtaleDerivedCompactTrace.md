@@ -1,0 +1,9 @@
+# Derived compact trace along an analytic étale map
+
+Let \(p\colon Y\to X\) be an étale map of Hausdorff analytic spaces over a complete ultrametric normed field. The coefficients are ordinary analytic étale sheaves of modules over a fixed commutative ring. The chosen field-valued geometric point families on \(Y\) and \(X\) satisfy the étale point axioms. A supplied natural transformation from compactly supported sections of the restricted sheaf to compactly supported sections on the base defines `etaleCompactComplexTrace` and `etaleCompactCohomologyTrace`.
+
+Ordinary étale restriction is exact and has exact left adjoint, so it preserves injectives. The bounded-below right-derived functor of compact support composed with restriction therefore identifies with restriction followed by the right-derived compact-support functor. Under this identification, right derivation applies to the natural transformation on sections. Evaluation on complexes concentrated in degree zero gives the compact complex trace. The homology comparison gives the cohomology trace.
+
+Assume \(p\) is proper on underlying spaces and the two point families project surjectively onto their respective spaces. Under these hypotheses there is a proper pullback of compact sections and complexes. If trace after pullback on compact sections is the \(n\)-fold sum of the identity for \(n\in\mathbb N\), the comparison with derived pullback and the additivity of right derivation give the same composite on compact complexes. Applying additive homology gives the degree law on cohomology.
+
+This is the derived construction from a compact section trace. It uses the compact-support and cohomological trace conventions in Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), §5.1, pp. 96–98 and §5.4, pp. 107 and 109.

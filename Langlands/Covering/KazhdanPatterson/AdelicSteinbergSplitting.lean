@@ -44,7 +44,8 @@ theorem steinbergFieldPushoutMap_kernel (k : (typeASteinbergProjection r F).ker)
 
 variable {K : Subgroup (SpecialLinearGroup (Fin (r + 1)) E)}
 
-/-- The scalar-extension map expressed in coordinates adapted to a local level splitting. -/
+/-- The scalar-extension map expressed in the coordinates changed by the normalized cochain read
+from `s`. These are adapted to `s` as a level splitting when `s` projects to the inclusion. -/
 noncomputable def steinbergFieldPushoutLevelMap
     (s : K →* (steinbergPushoutCocycle (r := r) (F := E) (A := A) hc ρ).Extension) :=
   let σ := steinbergPushoutCocycle (r := r) (F := E) (A := A) hc ρ

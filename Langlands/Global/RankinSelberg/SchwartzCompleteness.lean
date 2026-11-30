@@ -40,10 +40,15 @@ theorem tendsto_schwartz_sum (f : ℕ → 𝓢(E, F))
   exact ((tendsto_sum_nat_add (f := fun j => p (f j))).eventually (gt_mem_nhds hε)).mono
     (fun N hN => (hp N).trans_lt hN)
 
-/-- Schwartz functions valued in a complete real normed space are complete for the
-Schwartz seminorm topology. -/
+/-- The Schwartz space `𝓢(E, F)` is complete for the Schwartz seminorm topology.
+The proposition has no completeness hypothesis on `F` among its binders:
+`schwartzCompleteSpace` proves it for complete `F`, and
+`SchwartzCompleteSpaceCodomainCompleteStatement` is the same assertion with that
+hypothesis as a binder. -/
 def SchwartzCompleteSpaceStatement : Prop := CompleteSpace 𝓢(E, F)
 
+/-- For a real normed space `E` and a complete real normed space `F`, the Schwartz
+space `𝓢(E, F)` is complete for the Schwartz seminorm topology. -/
 theorem schwartzCompleteSpace : SchwartzCompleteSpaceStatement E F := by
   let : (𝓤 (𝓢(E, F))).IsCountablyGenerated := by
     rw [uniformity_eq_comap_nhds_zero]
@@ -84,10 +89,14 @@ namespace Langlands.Global.RankinSelbergGlobal.SchwartzMajorant
 variable (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The completeness assertion for a complete codomain. -/
+/-- For a real normed space `E` and a complete real normed space `F`, the Schwartz
+space `𝓢(E, F)` is complete for the Schwartz seminorm topology. The hypothesis
+`[CompleteSpace F]` is a binder of this proposition. -/
 def SchwartzCompleteSpaceCodomainCompleteStatement [CompleteSpace F] : Prop :=
   SchwartzCompleteSpaceStatement E F
 
+/-- The proof of `SchwartzCompleteSpaceCodomainCompleteStatement`, by
+`schwartzCompleteSpace`. -/
 theorem schwartzCompleteSpaceCodomainComplete [CompleteSpace F] : SchwartzCompleteSpaceCodomainCompleteStatement E F :=
   schwartzCompleteSpace E F
 

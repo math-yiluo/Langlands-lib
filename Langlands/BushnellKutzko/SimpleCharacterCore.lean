@@ -85,12 +85,13 @@ local notation "Hc(" S "," q "," m ")" => simpleHGroup (Stratum.chain S) (Stratu
 local notation "Cc(" ψ "," S "," q "," m ")" => simpleCharacters ψ (Stratum.chain S) (Stratum.n S)
   (Stratum.b S) (Stratum.DefiningSequenceChoice.tail q) m
 
-namespace Stratum
-
-private theorem stabilizer_eq_of_order_eq {L M : LatticeChain 𝒪[F] F V} (h : L.order = M.order) :
+/-- Equality of lattice-chain orders gives equality of the stabilizers. -/
+theorem LatticeChain.stabilizer_eq_of_order_eq {L M : LatticeChain 𝒪[F] F V} (h : L.order = M.order) :
     L.stabilizer = M.stabilizer := by
   rw [← (normalizer F V L).2.2.1 0, ← (normalizer F V M).2.2.1 0,
     LatticeChain.unitFiltration_eq_of_order_eq h]
+
+namespace Stratum
 
 /-- Represent a stratum using a chain with the same hereditary order. -/
 def withChainAndLevel (S : Stratum 𝒪[F] F V) (L : LatticeChain 𝒪[F] F V) (n : ℤ)
@@ -111,7 +112,7 @@ private theorem isPure_withChainAndLevel (S : Stratum 𝒪[F] F V) (L : LatticeC
   · obtain ⟨hE, hnormalize⟩ := hS.1
     refine ⟨hE, fun a => ?_⟩
     change _ ∈ L.stabilizer
-    rw [stabilizer_eq_of_order_eq hL]
+    rw [LatticeChain.stabilizer_eq_of_order_eq hL]
     exact hnormalize a
   · change L.valuation S.b = (-n : WithTop ℤ)
     rw [hn, LatticeChain.valuation, LatticeChain.endFiltration_eq_of_order_eq hL]

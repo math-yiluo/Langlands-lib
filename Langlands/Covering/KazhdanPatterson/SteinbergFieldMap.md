@@ -17,9 +17,13 @@ map on the kernels. Its torus-defect formula uses the
 actual elements of these kernels.
 
 The presentation is that of Steinberg, *Lectures on Chevalley
-Groups*, Chapter 6, Theorem 8, printed pp. 43–45 (PDF pp. 56–58).
-The field maps are used for the global-to-local maps of Kazhdan
-and Patterson, *Metaplectic forms*, §0.2, printed pp. 49–50
-(PDF pp. 16–17).
+Groups*, Chapter 6, Theorem 8, printed pp. 43–45 (PDF pp. 56–58):
+relations (A) and (B) in rank at least two, (A) and (B′) in rank one.
+The homomorphisms on root parameters constructed here are derived;
+they do not appear in the sources. Their intended application is to
+the embedding of a global field in its completions, with which
+Kazhdan and Patterson, *Metaplectic forms*, §0.2, printed pp. 49–50
+(PDF pp. 16–17), begin their construction of the restricted
+extension from the local covers.
 [DOI 10.1090/ulect/066](https://doi.org/10.1090/ulect/066),
 [DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)

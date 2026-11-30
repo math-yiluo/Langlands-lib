@@ -258,22 +258,60 @@ theorem eqOn_of_meromorphic_of_isPreconnected_inCoordinates
 
 end Gluing
 
-/-- **The tested continuation on the inverted-root tube.** The inverted-root expansion and the
-convergence on the inverted-root tube give the continuation of the tested intertwining terms
-with poles along the inverted roots and agreement with the integral on the whole tube. The
-expansion is passed to a linearly independent subfamily `Φ`; on the tube the new coefficients
-are the combinations `∑ j, M(n, μ) φ' (q j) * b j` of values of the operator, holomorphic there,
-and they agree with the meromorphic coefficients on the tube by the identity theorem; the glued
-coefficients have domain `D ∪ tube`. The tests are linear because the `Φ t` are automorphic and
-cusp forms have integrable weighted majorants. -/
-theorem intertwiningInvertedRootTubeReduction :
-    IntertwiningInvertedRootTubeReductionStatement.{u} := by
+/-- An open convex region of absolute convergence containing a sufficiently regular source
+region admits the tested expansion. The meromorphic coefficients are glued to holomorphic
+coefficients read off from evaluations of the integral on the region. -/
+theorem exists_invertedRootCuspidalTestExpansion_on
+    (hexp : IntertwiningInvertedRootExpansionStatement.{u})
+    {F : Type u} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    (𝓕 : StandardParabolicFamily F G) [Fintype (relativeWeylGroup 𝓕.i)]
+    [∀ L, Mono (CommGroupScheme.groupHom (𝓕.f L)).hom.hom.left]
+    {K : Subgroup (AdelicGroupPoints F G)}
+    (h₀ : IsIwasawaCompact (𝓕.p ⟨∅, Set.empty_subset _⟩) K)
+    (hKmax : IsMaximalCompactSubgroup F G K)
+    (hLevi : ∀ J : StandardIndex F G 𝓕.i 𝓕.ν, IsMaximalCompactSubgroup F (𝓕.M J)
+      (K.comap (AdelicGroupPoints.map F (𝓕.M J) G (𝓕.l J ≫ 𝓕.p J)).toMonoidHom))
+    {N d : ℕ} (rho : MatrixRepresentation G (Fin N))
+    (hsmooth : SmoothOfRelativeDimension d G.X.hom) (hrho : IsClosedSubgroup rho)
+    {I' J : StandardIndex F G 𝓕.i 𝓕.ν} (n : normalizerPoints 𝓕.i)
+    (c : 𝓕.M J ⟶ 𝓕.M I') (π : 𝓕.P J ⟶ 𝓕.M J)
+    (hW : IsWeylConjugation (𝓕.p I') (𝓕.l I') (𝓕.p J) (𝓕.l J) n.val c)
+    (hπ : 𝓕.l J ≫ π = 𝟙 (𝓕.M J))
+    (φ' : AdelicGroupPoints F G → ℂ)
+    (hφ' : 𝓕.IsAutomorphicOn hsmooth (K.comap (ofInfinite F G).toMonoidHom) rho I' φ')
+    (Tset : Set (ComplexCharacterParameter F (𝓕.P I'))) (R₁ : ℝ)
+    (hTo : ∀ (m : ℕ) (e : (Fin m → ℂ) ≃ₗ[ℂ] ComplexCharacterParameter F (𝓕.P I')),
+      IsOpen (e ⁻¹' Tset))
+    (hTconv : ∀ (m : ℕ) (e : (Fin m → ℂ) ≃ₗ[ℂ] ComplexCharacterParameter F (𝓕.P I')),
+      Convex ℝ (e ⁻¹' Tset))
+    (hsource : ∀ mu, (𝓕.rootPresentation I').IsRegularParameter
+      (𝓕.isCompatible I').splitComponent.isCentralSplitTorus.1.1
+      𝓕.maximalSplit.isSplitSubtorus.1 R₁ mu → mu ∈ Tset)
+    (hR₁ : ∀ mu ∈ Tset, ∀ g, Integrable
+      ((𝓕.isIwasawaCompact_of_minimal h₀ I').intertwiningIntegrand
+        (𝓕.iU I') (𝓕.iU J ≫ 𝓕.p J) n.val φ' mu g)
+      (intertwiningMeasure F (𝓕.p I') (𝓕.iU I') (𝓕.iU J ≫ 𝓕.p J)
+        (innerAdelicPoint F G n.val))) :
+    ∃ (k : ℕ) (Φ : Fin k → AdelicGroupPoints F G → ℂ)
+      (coeff : Fin k → ComplexCharacterParameter F (𝓕.P I') → ℂ)
+      (D : Set (ComplexCharacterParameter F (𝓕.P I'))),
+      (∀ i, IsMeromorphicInCoordinatesOn (coeff i) D) ∧
+      (∀ i, HasRootHyperplanePoles
+        ((𝓕.rootPresentation I').rootFunctional
+          (𝓕.isCompatible I').splitComponent.isCentralSplitTorus.1.1
+          𝓕.maximalSplit.isSplitSubtorus.1) (𝓕.invertedRoots I' n) (coeff i) D) ∧
+      Tset ⊆ D ∧
+      ∀ mu ∈ Tset, ∀ ψ, 𝓕.IsLeviCuspForm (K.comap (ofInfinite F G).toMonoidHom) rho J ψ → ∀ g,
+        𝓕.leviPairing J (𝓕.constantTerm J
+          ((𝓕.isIwasawaCompact_of_minimal h₀ I').intertwiningIntegral
+            (𝓕.iU I') (𝓕.iU J ≫ 𝓕.p J) n.val φ' mu)) g ψ =
+        ∑ i, coeff i mu * 𝓕.leviPairing J (𝓕.constantTerm J
+          ((𝓕.isIwasawaCompact_of_minimal h₀ J).parameterTwist (Φ i)
+            (weylParameter (𝓕.l I') c π mu))) g ψ := by
   classical
-  intro hexp hint F _ _ G _ _ _ 𝓕 _ _ K h₀ hKmax hLevi N d rho hsmooth hrho I' J n c π hW hπ
-    φ' hφ'
   obtain ⟨k₀, Φ₀, coeff₀, D, hΦ₀, hmer₀, hpoles₀, R₀, hR₀⟩ :=
     hexp F G 𝓕 K h₀ hKmax hLevi rho hsmooth hrho I' J n c π hW hπ φ' hφ'
-  obtain ⟨R₁, hR₁⟩ := hint F G 𝓕 K h₀ hKmax hLevi rho hsmooth hrho I' J n c hW φ' hφ'
   set hK := 𝓕.isIwasawaCompact_of_minimal h₀ I' with hKdef
   set hK' := 𝓕.isIwasawaCompact_of_minimal h₀ J with hK'def
   set hA' := (𝓕.isCompatible I').splitComponent.isCentralSplitTorus.1.1 with hA'def
@@ -297,14 +335,9 @@ theorem intertwiningInvertedRootTubeReduction :
   -- the coefficients through finitely many evaluation points
   choose r' q b hqb using fun t => exists_points_coeff_eq hli t
   let ct : Fin k → X → ℂ := fun t mu => ∑ j, Op mu (q t j) * b t j
-  let Tset : Set X := {mu | 𝓕.IsInvertedRootRegular I' n R₁ mu}
   let newc : Fin k → X → ℂ := fun t mu => if mu ∈ Tset then ct t mu else coeff t mu
-  -- the inverted-root tube in coordinates
-  have hTo : ∀ (m' : ℕ) (e' : (Fin m' → ℂ) ≃ₗ[ℂ] X), IsOpen (e' ⁻¹' Tset) := fun m' e' =>
-    𝓕.isOpen_isInvertedRootRegular_inCoordinates I' n R₁ e'.toLinearMap
-  have hTc : Convex ℝ (e ⁻¹' Tset) :=
-    𝓕.convex_isInvertedRootRegular_inCoordinates I' n R₁ e.toLinearMap
-  -- holomorphy of the operator and of the evaluated coefficients on the tube
+  have hTc := hTconv m e
+  -- Holomorphy of the operator and the evaluated coefficients on the convergence region.
   have hinv : IsLeftInvariantUnder F G (parabolicUnipotentImage F (𝓕.p I') (𝓕.iU I')) φ' :=
     fun x hx g => hφ'.1 x (Subgroup.mem_sup_left hx) g
   have hOpd : ∀ (m' : ℕ) (e' : (Fin m' → ℂ) ≃ₗ[ℂ] X) (g : AdelicGroupPoints F G),
@@ -315,20 +348,19 @@ theorem intertwiningInvertedRootTubeReduction :
   have hctd : ∀ (m' : ℕ) (e' : (Fin m' → ℂ) ≃ₗ[ℂ] X) (t : Fin k),
       DifferentiableOn ℂ (fun s => ct t (e' s)) (e' ⁻¹' Tset) := fun m' e' t =>
     DifferentiableOn.fun_sum fun j _ => (hOpd m' e' (q t j)).mul_const (b t j)
-  -- the regular region inside the tube
+  -- The common source region for the expansion and the integral.
   let O : Set (Fin m → ℂ) := {s | r.IsRegularParameter hA' hT (max R₀ R₁) (e s)}
   have hOo : IsOpen O := r.isOpen_regularParameter_inCoordinates hA' hT _ e
   have hOne : O.Nonempty := r.nonempty_regularParameter_inCoordinates hA' hT _ e
   have hreg₀ : ∀ s ∈ O, r.IsRegularParameter hA' hT R₀ (e s) := fun s hs α hα =>
     (le_max_left R₀ R₁).trans_lt (hs α hα)
   have hOT : O ⊆ e ⁻¹' Tset := fun s hs =>
-    𝓕.isInvertedRootRegular_of_isRegularParameter n fun α hα =>
-      (le_max_right R₀ R₁).trans_lt (hs α hα)
+    hsource (e s) fun α hα => (le_max_right R₀ R₁).trans_lt (hs α hα)
   have hcO : ∀ t, ∀ s ∈ O, coeff t (e s) = ct t (e s) := fun t s hs => by
     rw [hqb t fun t' => coeff t' (e s)]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [hexpand (e s) (hreg₀ s hs) (q t j)]
-  -- the expansion on the whole tube, by the identity theorem
+  -- Extend the expansion by the identity theorem.
   have hTexp : ∀ mu ∈ Tset, ∀ g, Op mu g = ∑ t, ct t mu * Φ t g := by
     intro mu hmu g
     obtain ⟨s₀, hs₀⟩ := hOne
@@ -372,8 +404,8 @@ theorem intertwiningInvertedRootTubeReduction :
         · simp only [newc, ite_eq_left hxT]
           exact (hcTD t x ⟨hxT, hx⟩).symm
         · simp only [newc, ite_eq_right hxT]
-  refine ⟨k, Φ, newc, D ∪ Tset, hnewmer, hnewpoles, R₁, fun mu hmu => Or.inr hmu, ?_⟩
-  -- the tested identity on the tube
+  refine ⟨k, Φ, newc, D ∪ Tset, hnewmer, hnewpoles, subset_union_right, ?_⟩
+  -- The tested identity on the convergence region.
   intro mu hmu ψ hψ g
   set lam := weylParameter (𝓕.l I') c π mu with hlam
   have hII : hK.intertwiningIntegral (𝓕.iU I') (𝓕.iU J ≫ 𝓕.p J) n.val φ' mu =
@@ -410,5 +442,21 @@ theorem intertwiningInvertedRootTubeReduction :
           𝓕.leviPairing_constantTerm_parameterTwist J J hK' le_rfl,
           𝓕.constantTerm_eq_self_of_automorphicOn J (f := Φ t) (hΦ₀ (σ t))]
         ring
+
+/-- Apply the tested expansion on an open convex convergence region to the tube of
+parameters regular for the inverted roots. -/
+theorem intertwiningInvertedRootTubeReduction :
+    IntertwiningInvertedRootTubeReductionStatement.{u} := by
+  intro hexp hint F _ _ G _ _ _ 𝓕 _ _ K h₀ hKmax hLevi N d rho hsmooth hrho I' J n c π hW hπ
+    φ' hφ'
+  obtain ⟨R₁, hR₁⟩ := hint F G 𝓕 K h₀ hKmax hLevi rho hsmooth hrho I' J n c hW φ' hφ'
+  let Tset := {mu | 𝓕.IsInvertedRootRegular I' n R₁ mu}
+  obtain ⟨k, Φ, coeff, D, hmer, hpoles, hD, hagree⟩ :=
+    exists_invertedRootCuspidalTestExpansion_on hexp 𝓕 h₀ hKmax hLevi rho hsmooth hrho n c π
+      hW hπ φ' hφ' Tset R₁
+      (fun _ e => 𝓕.isOpen_isInvertedRootRegular_inCoordinates I' n R₁ e.toLinearMap)
+      (fun _ e => 𝓕.convex_isInvertedRootRegular_inCoordinates I' n R₁ e.toLinearMap)
+      (fun _ h => 𝓕.isInvertedRootRegular_of_isRegularParameter n h) hR₁
+  exact ⟨k, Φ, coeff, D, hmer, hpoles, R₁, fun _ h => hD h, hagree⟩
 
 end Langlands.Global

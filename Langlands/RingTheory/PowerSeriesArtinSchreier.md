@@ -68,6 +68,6 @@ and stop at the first index of this chain that `p` does not divide.
 ## Dependencies
 
 The module imports only `Mathlib.RingTheory.PowerSeries.Expand` and `Mathlib.Algebra.CharP.Basic`.
-The module `Langlands.Correspondence.Laumon.ArtinSchreierComparisonProof` uses
+The module `Langlands.Correspondence.Laumon.ArtinSchreierLaurentPolynomialProof` uses
 `exists_pow_sub_eq` for the surjectivity in Katz's comparison of Artin–Schreier quotients of
-`R[T]` and `R((T⁻¹))`. [The comparison](../Correspondence/Laumon/ArtinSchreierComparisonProof.md)
+`R[T]` and `R((T⁻¹))`. [The comparison](../Correspondence/Laumon/ArtinSchreierLaurentPolynomialProof.md)

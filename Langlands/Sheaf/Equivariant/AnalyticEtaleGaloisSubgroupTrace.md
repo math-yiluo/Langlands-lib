@@ -1,0 +1,7 @@
+# Sheaf trace for an intermediate analytic étale map
+
+Consider étale maps $Y\to V\to X$ of analytic spaces over a complete ultrametric field. Suppose $Y\to X$ is a Galois cover with group $\Gamma$ and $Y\to V$ is a Galois cover with group $H\subseteq\Gamma$, acting by the restrictions of the original deck transformations. The coset space $\Gamma/H$ has a finite enumeration. The two Galois covers use the analytic deck graph presentation.
+
+For a commutative ring $R$ and a sheaf of $R$-modules $F$ on the ordinary analytic étale site of $X$, `subgroupSheafTrace` maps the direct image of the restriction to $V$ to $F$. On an étale test $U\to X$, pull back both coverings to the common source $Y\times_X U$. The intermediate object is $V\times_X U$. The pullback universal property shows that the induced map between them pulls back $Y\to V$. Both resulting deck actions have the required compatibility by their projections. The relative section trace on the site is the descent of the coset norm on the common cover. Its naturality for maps of towers and for sheaf morphisms gives the trace as a natural transformation. Composition with the restriction unit multiplies by $[\Gamma:H]$.
+
+This construction derives the trace for a tower of analytic étale covers from the site-theoretic relative section trace. Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), §5.4, Theorem 5.4.1, p. 107, gives the broader analytic trace, with its degree formula in part (d) and the coset formula for finite separable extensions in the first step of the proof.

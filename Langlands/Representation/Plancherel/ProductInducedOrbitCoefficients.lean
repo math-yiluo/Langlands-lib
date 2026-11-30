@@ -1,3 +1,4 @@
+import Langlands.Representation.Plancherel.CompactProductChartCoefficient
 import Langlands.Representation.Plancherel.ProductInducedOrbitFullAction
 import Langlands.Representation.Plancherel.CompactProductFormTransport
 
@@ -19,12 +20,6 @@ universe uG uI uV uJ
 
 variable {G : Type uG} [Group G] [TopologicalSpace G] {P M U : Subgroup G}
 
-private theorem compactCoefficientFactorization (K : OpenSubgroup G)
-    (hPK : ∀ g : G, ∃ p : P, ∃ k : K, g = (p : G) * (k : G)) (g : G) :
-    ∃ p ∈ P, ∃ k ∈ K, g = p * k := by
-  obtain ⟨p, k, hg⟩ := hPK g
-  exact ⟨p, p.property, k, k.property, hg⟩
-
 variable [LocallyCompactSpace G] [NonarchimedeanGroup G]
   [SecondCountableTopology G] [T2Space G] [MeasurableSpace G] [BorelSpace G]
   [LocallyCompactSpace P]
@@ -42,7 +37,7 @@ variable [LocallyCompactSpace G] [NonarchimedeanGroup G]
 def unitaryOrbitRepresentativeCoefficientMap (A : UnitaryOrbitRepresentative ν π) :
     productInducedCoefficientObject h hU A.val.obj →ₗ[ℂ] LocallyConstant G ℂ :=
   CompactInduction.coefficientMap h hU A.val.obj K hK hP hr
-    (compactCoefficientFactorization K hPK) hG hδ A.val.property.2
+    (compactFactorization_mem K hPK) hG hδ A.val.property.2
 
 /-- Every actual inducing equivalence preserves the coefficient function. -/
 theorem unitaryOrbitRepresentativeCoefficientMap_transport
@@ -53,7 +48,7 @@ theorem unitaryOrbitRepresentativeCoefficientMap_transport
         (productInducedCoefficientTransport h hU a F) =
       unitaryOrbitRepresentativeCoefficientMap h hU hP K hK hPK hG hδ ν π hr A F :=
   CompactInduction.coefficientMap_transport h hU hP K hK
-    (compactCoefficientFactorization K hPK) hG hδ hr A.val.property.2 B.val.property.2 a F
+    (compactFactorization_mem K hPK) hG hδ hr A.val.property.2 B.val.property.2 a F
 
 variable (C : Subgroup M) [C.Normal] (hC : C ≤ Subgroup.center M)
   [MeasurableSpace (M ⧸ C)]
@@ -130,7 +125,7 @@ theorem unitaryOrbitCoefficientMap_integral_representative
         ∂CompactInduction.measure K hK := by
   rw [unitaryOrbitCoefficientMap_representative]
   exact CompactInduction.coefficientMap_integral h hU A.val.obj K hK hP hr
-    (compactCoefficientFactorization K hPK) hG hδ A.val.property.2 (q.val A) g
+    (compactFactorization_mem K hPK) hG hδ A.val.property.2 (q.val A) g
 
 /-- Pullback along actual character parameters recovers the actual fiber coefficient. -/
 theorem unitaryOrbitCoefficientMap_parameter
@@ -157,7 +152,7 @@ theorem unitaryOrbitCoefficientMap_action
     unitaryOrbitRepresentativeDiscreteSeriesOrbit_surjective ν π C hC μ hsq ω
   rw [unitaryOrbitCoefficientMap_representative, unitaryOrbitCoefficientMap_representative]
   exact CompactInduction.coefficientMap_action h hU A.val.obj K hK hP hr
-    (compactCoefficientFactorization K hPK) hG hδ A.val.property.2 x (q.val A) g
+    (compactFactorization_mem K hPK) hG hδ A.val.property.2 x (q.val A) g
 
 /-- One compact open subgroup fixes both translations of all coefficients of
 the entire section, simultaneously at every actual orbit class. -/
@@ -180,7 +175,7 @@ theorem unitaryOrbitCoefficientMap_biInvariant
   have hfix : (productInducedCoefficientObject h hU A.val.obj).representation x (q.val A) = q.val A :=
     congrFun (hH x) A
   have ht := CompactInduction.coefficientMap_action h hU A.val.obj K hK hP hr
-    (compactCoefficientFactorization K hPK) hG hδ A.val.property.2 x (q.val A) g
+    (compactFactorization_mem K hPK) hG hδ A.val.property.2 x (q.val A) g
   have hc := congrArg (fun F => unitaryOrbitRepresentativeCoefficientMap
     h hU hP K hK hPK hG hδ ν π hr A F g) hfix
   simpa only [x, inv_inv, unitaryOrbitRepresentativeCoefficientMap] using ht.symm.trans hc

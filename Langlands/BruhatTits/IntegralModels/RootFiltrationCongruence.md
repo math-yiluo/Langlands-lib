@@ -12,11 +12,18 @@ real `r`, `C.apartment.filtration x a r` is the root-depth subgroup `U_{a,x,r}`.
 `RelativeRoot.HasNoHigherRoots C.i a` says that no multiple `n • a` with `n ≥ 2` is a
 relative root: `a` is not multipliable (it may be divisible).
 
-For a nonmultipliable root `a`, Kaletha–Prasad, *Bruhat–Tits theory: a new approach* (2023),
-Proposition C.5.1 constructs a smooth model `𝒰_{a,x,r}` of the root group with
-`𝒰_{a,x,r}(𝒪) = U_{a,x,r}` and `𝒰_{a,x,r}(𝔪^n) = U_{a,x,r+n}`; the latter is the input to
-Proposition 8.5.16. (For a multipliable root the same proposition models the block
-`U_{a,x,r} U_{2a,x,r}` instead.) This module proves both for roots without higher multiples. The models are the root-field depth models
+Kaletha–Prasad, *Bruhat–Tits theory: a new approach* (2023), Proposition C.5.1 (printed
+pp. 703–704) constructs, for every relative root `a`, a smooth connected model `𝒰_{a,x,r}` of
+the root group with `𝒰_{a,x,r}(𝒪) = U_{a,x,r}`. For the valuation normalized by
+`ω(K^×) = ℤ` and a nonmultipliable root `a`, it says that the `n`-th congruence group scheme
+of `𝒰_{a,x,r}` is `𝒰_{a,x,r+n}`, so that the `n`-th congruence subgroup of `𝒰_{a,x,r}(𝒪)` is
+`U_{a,x,r+n}`; this is the input to Proposition 8.5.16. For a multipliable root `a` the
+proposition also constructs a smooth
+connected model `𝒰_{a,x,r,s}` of the block `U_{a,x,r} U_{2a,x,s}`, and for the normalized
+valuation and `s ≤ 2r` its `n`-th congruence group scheme is `𝒰_{a,x,r+n,s+n}`; the source
+warns that the formula `(𝒰_{a,x,r})_n = 𝒰_{a,x,r+n}` fails for multipliable `a`. This module
+proves the existence of the model and the congruence formula for roots without higher
+multiples. The models are the root-field depth models
 `rootFieldDepthModelOfOrbit` (module `RootFieldDepthOfOrbit`), used in the same way as in the
 proof of KP Lemma C.5.3 in the module `RootDepthKernelNoHigher`.
 

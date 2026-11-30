@@ -72,13 +72,6 @@ section Twisting
 
 variable {S : Scheme.{u}} {U : Over S}
 
-/-- A cocycle with the same values as a trivial cocycle is trivial. -/
-theorem Cocycle.IsTrivial.of_toFun_eq {G : GroupScheme S} {ξ ξ' : Cocycle G U}
-    (h : ∀ {Z : Over S} (a b : Z ⟶ U), ξ'.toFun a b = ξ.toFun a b) (hξ : ξ.IsTrivial) :
-    ξ'.IsTrivial := by
-  obtain ⟨g, hg⟩ := hξ
-  exact ⟨g, fun a b => (h a b).trans (hg a b)⟩
-
 /-- A cocycle with the same values as a twist of a trivial cocycle is trivial. -/
 theorem Cocycle.IsTrivial.of_toFun_eq_twist {G : GroupScheme S} {ξ ξ' : Cocycle G U}
     (f : U ⟶ G.X) (h : ∀ {Z : Over S} (a b : Z ⟶ U), ξ'.toFun a b = (ξ.twist f).toFun a b)

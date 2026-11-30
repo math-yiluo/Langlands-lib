@@ -298,7 +298,12 @@ private theorem exists_odd_gram_congruence (hc : ∃ x : L, c x ≠ x) (hn : Odd
     subst j
     simp [δ]
 
-private theorem exists_even_gram_congruence (hc : ∃ x : L, c x ≠ x) (hn : Even n)
+/-- Let `L` be a quadratic extension of a nonarchimedean local field `F`, of characteristic
+zero, with nontrivial conjugation `c`, and let `θ` be conjugate transposition of `n × n`
+matrices over `L`. If `n` is even and the invertible Hermitian matrix `H` (`θ H = H`) has
+signed determinant `(-1) ^ (n / 2) * det H` of the form `c b * b`, then `H` is congruent to the
+antidiagonal Gram matrix: `θ P * H * P = maxWittGram L n` for an invertible matrix `P`. -/
+theorem exists_even_gram_congruence (hc : ∃ x : L, c x ≠ x) (hn : Even n)
     (H : Mˣ) (hH : θ (H : M) = H) {b : L}
     (hb : c b * b = (-1) ^ (n / 2) * (H : M).det) :
     ∃ P : Mˣ, θ (P : M) * (H : M) * (P : M) = maxWittGram L n := by

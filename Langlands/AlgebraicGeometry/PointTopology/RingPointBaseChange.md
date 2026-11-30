@@ -34,3 +34,5 @@ naturality properties. It does not prove a comparison of point-space
 topologies, construct global-field completions or adele rings, or instantiate
 the local rings and model base changes of (3.6.1). Those remain obligations of
 the parent program.
+
+`ringPointBaseChangeEquiv_changeRing` gives the pointwise compatibility with a map of value algebras after restricting scalars.

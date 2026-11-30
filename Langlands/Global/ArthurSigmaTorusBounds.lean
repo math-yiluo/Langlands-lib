@@ -112,23 +112,31 @@ def sigmaTorusRegion (R S : Finset (characterLattice T)) (T₁ Tp : V T) :
     positiveTorusMap F i a ∈ normOneSubgroup F G}
 
 include hν in
-/-- A uniform lower bound for the simple roots in the upper Levi, and an
-exponential height bound in any nonnegative upper bound for the active roots. -/
-theorem sigmaTorusRegion_bounds {N : ℕ} (ρ : MatrixRepresentation G (Fin N)) (hN : 0 < N)
-    (R S : Finset (characterLattice T)) (hRS : R ⊆ S) (hS : S ⊆ Δ) (T₁ Tp : V T) :
+/-- The lower root bound and the exponential height bound hold with common
+constants when the absolute simple-root evaluations of `Tp` are bounded on `U`. -/
+theorem sigmaTorusRegion_bounds_on {N : ℕ} (ρ : MatrixRepresentation G (Fin N)) (hN : 0 < N)
+    (R S : Finset (characterLattice T)) (hRS : R ⊆ S) (hS : S ⊆ Δ) (T₁ : V T)
+    (U : Set (V T)) (hU : ∀ α ∈ Δ, BddAbove ((fun Tp => |eval T α Tp|) '' U)) :
     ∃ B C r : ℝ, 0 ≤ B ∧ 1 ≤ C ∧ 0 ≤ r ∧
-      ∀ a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp,
+      ∀ Tp ∈ U, ∀ a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp,
         (∀ α ∈ S, -B ≤ logNormHom F T a.val α) ∧
         ∀ Q : ℝ, 0 ≤ Q → (∀ α ∈ S \ R, logNormHom F T a.val α ≤ Q) →
           adelicHeight F G ρ (positiveTorusMap F i a) ≤ C * Real.exp (r * Q) := by
   classical
   obtain ⟨c, hc, hcoord⟩ := relativeSigmaRootBounds hG hi hν D R S hRS hS
-  let B := ∑ α ∈ Δ, (|eval T α T₁| + |eval T α Tp|)
-  have hB : 0 ≤ B := Finset.sum_nonneg fun _ _ => by positivity
-  have hT (α : characterLattice T) (hα : α ∈ Δ) :
-      |eval T α T₁| + |eval T α Tp| ≤ B :=
-    Finset.single_le_sum (f := fun α => |eval T α T₁| + |eval T α Tp|)
-      (fun _ _ => add_nonneg (abs_nonneg _) (abs_nonneg _)) hα
+  choose M hM using hU
+  let bound (α : Δ) : ℝ := |eval T α.val T₁| + |M α.val α.property|
+  let B := ∑ α : Δ, bound α
+  have hbound (α : Δ) : 0 ≤ bound α := add_nonneg (abs_nonneg _) (abs_nonneg _)
+  have hB : 0 ≤ B := Finset.sum_nonneg fun α _ => hbound α
+  have hT (Tp : V T) (hTp : Tp ∈ U) (α : characterLattice T) (hα : α ∈ Δ) :
+      |eval T α T₁| + |eval T α Tp| ≤ B := by
+    have hMα : |eval T α Tp| ≤ M α hα := hM α hα ⟨Tp, hTp, rfl⟩
+    calc
+      |eval T α T₁| + |eval T α Tp| ≤ bound ⟨α, hα⟩ :=
+        add_le_add_right (hMα.trans (le_abs_self _)) _
+      _ ≤ B := Finset.single_le_sum (f := bound) (fun β _ => hbound β)
+        (Finset.mem_univ (⟨α, hα⟩ : Δ))
   have hspan := simpleRelativeRoots_restrictedCharacters_ratSpan_eq_top F G T i ν hG hi hν
   obtain ⟨C₀, r₀, hC₀, hr₀, hheight⟩ := adelicPositiveTorusLogHeightBound i ρ _
     hi.isSplitSubtorus.1 hspan hN
@@ -138,19 +146,19 @@ theorem sigmaTorusRegion_bounds {N : ℕ} (ρ : MatrixRepresentation G (Fin N)) 
   have hC : 1 ≤ C := one_le_mul_of_one_le_of_one_le hC₀
     (Real.one_le_exp (mul_nonneg hr₀ hB₀))
   refine ⟨B, C, r₀ * c, hB, hC, mul_nonneg hr₀ hc, ?_⟩
-  intro a ha
+  intro Tp hTp a ha
   obtain ⟨hach, hawt, hasig, hanorm⟩ := ha
   have hlog (α : characterLattice T) : eval T α (H₀(a)) = logNormHom F T a.val α :=
     eval_height_positiveTorusMap hi hK hρ α a
   have hi₁ (α : characterLattice T) (hα : α ∈ R) : -B ≤ eval T α (H₀(a) - Tp) := by
     have h := hach α hα
     rw [map_sub] at h ⊢
-    have ht := hT α (hS (hRS hα))
+    have ht := hT Tp hTp α (hS (hRS hα))
     linarith [neg_le_abs (eval T α T₁), le_abs_self (eval T α Tp)]
   have hi₂ {Q : ℝ} (hQ : ∀ α ∈ S \ R, logNormHom F T a.val α ≤ Q)
       (α : characterLattice T) (hα : α ∈ S \ R) : eval T α (H₀(a) - Tp) ≤ Q + B := by
     rw [map_sub, hlog]
-    have ht := hT α (hS (Finset.mem_sdiff.mp hα).1)
+    have ht := hT Tp hTp α (hS (Finset.mem_sdiff.mp hα).1)
     linarith [hQ α hα, abs_nonneg (eval T α T₁), neg_le_abs (eval T α Tp)]
   let Q₀ := ∑ α ∈ S \ R, |logNormHom F T a.val α|
   have hQ₀ : 0 ≤ Q₀ := Finset.sum_nonneg fun _ _ => abs_nonneg _
@@ -161,7 +169,7 @@ theorem sigmaTorusRegion_bounds {N : ℕ} (ρ : MatrixRepresentation G (Fin N)) 
   refine ⟨?_, fun Q hQ hmax => ?_⟩
   · intro α hα
     rw [← hlog]
-    have ht := hT α (hS hα)
+    have ht := hT Tp hTp α (hS hα)
     by_cases hαR : α ∈ R
     · have h := hach α hαR
       rw [map_sub] at h
@@ -179,7 +187,7 @@ theorem sigmaTorusRegion_bounds {N : ℕ} (ρ : MatrixRepresentation G (Fin N)) 
       intro α hα
       rcases hα with hα | ⟨χ, rfl⟩
       · have hα' := (mem_simpleFinset hG hi).mpr hα
-        have ht := hT α hα'
+        have ht := hT Tp hTp α hα'
         have he : eval T α (H₀(a) - Tp) + eval T α Tp = eval T α (H₀(a)) := by
           rw [map_sub, sub_add_cancel]
         calc
@@ -195,6 +203,21 @@ theorem sigmaTorusRegion_bounds {N : ℕ} (ρ : MatrixRepresentation G (Fin N)) 
     calc
       _ ≤ C₀ * Real.exp (r₀ * (B₀ + c * Q)) := hheight a _ (add_nonneg hB₀ (mul_nonneg hc hQ)) htbound
       _ = C * Real.exp ((r₀ * c) * Q) := by rw [mul_add, Real.exp_add, mul_assoc r₀ c, ← mul_assoc]
+
+include hν in
+/-- A uniform lower bound for the simple roots in the upper Levi, and an
+exponential height bound in any nonnegative upper bound for the active roots. -/
+theorem sigmaTorusRegion_bounds {N : ℕ} (ρ : MatrixRepresentation G (Fin N)) (hN : 0 < N)
+    (R S : Finset (characterLattice T)) (hRS : R ⊆ S) (hS : S ⊆ Δ) (T₁ Tp : V T) :
+    ∃ B C r : ℝ, 0 ≤ B ∧ 1 ≤ C ∧ 0 ≤ r ∧
+      ∀ a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp,
+        (∀ α ∈ S, -B ≤ logNormHom F T a.val α) ∧
+        ∀ Q : ℝ, 0 ≤ Q → (∀ α ∈ S \ R, logNormHom F T a.val α ≤ Q) →
+          adelicHeight F G ρ (positiveTorusMap F i a) ≤ C * Real.exp (r * Q) := by
+  obtain ⟨B, C, r, hB, hC, hr, h⟩ :=
+    sigmaTorusRegion_bounds_on hG hi hν D hK hρ ρ hN R S hRS hS T₁ {Tp}
+      (fun α _ => by rw [Set.image_singleton]; exact bddAbove_singleton)
+  exact ⟨B, C, r, hB, hC, hr, h Tp (Set.mem_singleton _)⟩
 
 end Torus
 

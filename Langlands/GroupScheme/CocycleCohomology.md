@@ -44,3 +44,5 @@ The implementation imports `CocycleRelativeTrivialization`, which imports
 `isTrivial_of_section` gives a trivialization of a cocycle when its cover has a section.
 
 `IsTrivial.cohomologous` identifies the cohomology classes of two trivial cocycles on a fixed cover.
+
+`IsTrivial.of_toFun_eq` transports a trivialization along pointwise equality of cocycles on the same cover.

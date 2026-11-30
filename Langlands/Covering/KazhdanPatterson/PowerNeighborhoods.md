@@ -6,9 +6,9 @@ every sufficiently small element has an \(e\)-th root in any prescribed
 identity neighborhood.
 
 In a normed algebra the strict derivative at one of \(x\mapsto x^e\)
-is multiplication by \(e\). The product rule proves this by induction,
-using the fact that left and right multiplication by the identity are
-identity maps. If \(e\) is nonzero in the base field the derivative is
+is multiplication by \(e\). This is the specialization at the
+identity of Mathlib's `hasStrictFDerivAt_pow'`, whose sum of \(e\) terms
+\(x^{e-1-i}\,h\,x^{i}\) collapses to \(e\,h\) at \(x=1\). If \(e\) is nonzero in the base field the derivative is
 surjective, and the inverse function theorem gives the neighborhood
 identity in the algebra. The open embedding of the units transfers it
 to the unit group. Finite matrices with the row-sum operator norm give

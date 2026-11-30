@@ -69,16 +69,23 @@ Fix `I` and `T`. `Vertex D` is the type `{y // D.base.IsVertex y}`.
   applied to `𝔪 std ⊊ δ std ⊊ std`.
 - `latticeClassOf I T v` is the class of `chartLattice I T h n` for a chosen presentation
   `v = h · z`, `coord z = n` (`exists_presentation`). `latticeClassOf_eq`: any presentation gives
-  the same class, because both classes have as stabilizer the parahoric of `{v}`
-  (`comap_toMatrixGL_injective`) and a class is determined by its stabilizer.
+  the same class. For both presentations, the representative lattice `chartLattice I T h n` has a
+  stabilizer whose pullback along `toMatrixGL` is the parahoric of `{v}`
+  (`parahoric_vertexFacet_eq`). The pullback is injective (`comap_toMatrixGL_injective`), so the
+  two representative lattices have equal stabilizers in `GL_2(F)`, and lattices with equal
+  stabilizers have equal homothety classes (`mk_eq_of_stabilizer_eq`). The relevant subgroup is
+  the stabilizer of a representative lattice, not of its homothety class: the scalar matrix
+  `ϖ I₂` fixes every class but sends `L` to the proper sublattice `ϖ L`.
 - `latticeClassOf_smul`: if `w = g · v` then `latticeClassOf w = g · latticeClassOf v`
   (present `w` as `(g h) · z`).
 - `parahoric_eq_stabilizer`: the parahoric of `{v}` is the pulled-back stabilizer of every
   lattice `L` in the class of `v` (`stabilizer_eq_of_homothetic`).
-- `latticeClassOf_injective`: equal classes give equal parahorics, hence equal vertices by
-  `TreeChart.eq_of_parahoric_eq`. `latticeClassOf_surjective`: the class `[s · std]` is that of
-  the vertex `chartVertex T (s' g₀) hz` with `coord z = 0`, where `s'` is the point of `G(F)`
-  with matrix `s`. `latticeClassEquiv` is the resulting bijection `Vertex D ≃ LatticeClass F (Fin 2)`.
+- `latticeClassOf_injective`: equal homothety classes give equal stabilizers of the
+  representative lattices (`stabilizer_eq_of_homothetic`), hence equal vertex parahorics, hence
+  equal vertices by `TreeChart.eq_of_parahoric_eq`. `latticeClassOf_surjective`: the class
+  `[s · std]` is that of the vertex `chartVertex T (s' g₀) hz` with `coord z = 0`, where `s'`
+  is the point of `G(F)` with matrix `s`. `latticeClassEquiv` is the resulting bijection
+  `Vertex D ≃ LatticeClass F (Fin 2)`.
 - `chamberVertexGraph_adj_iff`: `v`, `w` are adjacent in `chamberVertexGraph` iff their classes
   are adjacent in `I.graph`. Forward: a chamber has vertex set `{h · a, h · b}` with
   `coord a = n`, `coord b = n + 1` (`TreeChart.exists_buildingFacetVertices_eq_of_isChamber`),

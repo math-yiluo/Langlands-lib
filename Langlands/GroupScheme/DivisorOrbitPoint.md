@@ -2,14 +2,18 @@
 
 ## Setting
 
-Let `k` be an algebraically closed field and `S = Spec k`. Let `G` be a
-group scheme over `S` with smooth structure morphism and connected
+Let `k` be a field, with no further hypothesis, and `S = Spec k`. Let
+`G` be a group scheme over `S` with smooth structure morphism and connected
 underlying space. Let `Z` be an integral separated scheme over `S` and
 `B : GroupTranslationChart G Z` a common nonempty open chart of `G` and
 `Z`. As in `Langlands.GroupScheme.GroupTranslationChart`, the maximal
 translation `G ×ₖ Z ⇢ Z` extending left multiplication on the chart has
 domain `B.domainOver B`, with open immersion `B.domainInclusion B` into
 `G.X ⊗ Z` and morphism `B.actionHom B` to `Z`.
+
+The proposition `DivisorOrbitPointStatement B` is defined in this
+generality. Algebraic closedness of `k` is a hypothesis of the theorem
+`exists_divisorOrbitPoint` only.
 
 ## `DivisorOrbitPointStatement`
 
@@ -33,7 +37,8 @@ translate of `x` stays in that closed set.
 
 ## `exists_divisorOrbitPoint`
 
-Assume in addition that `Z` is locally of finite type over `k`, and that
+Assume in addition that the field `k` is algebraically closed, that `Z`
+is locally of finite type over `k`, and that
 `TranslationDivisorInvariant B` holds (module
 `Langlands.GroupScheme.DivisorialTranslationInvariance`): there are a
 point `z` of `Z` with local ring of Krull dimension one and a point `u`
@@ -58,9 +63,9 @@ finite type over `k`. Hence the domain is a Jacobson space, and the
 nonempty locally closed set `L` contains a point `q` that is closed in
 the domain. A closed point of a scheme locally of finite type over the
 algebraically closed field `k` has residue field `k`, so `q` is the
-image of a `k`-point `t` of the domain (`pointOfClosedPoint`). Both
-hypotheses are needed: without local finite type a closed point need not
-be rational.
+image of a `k`-point `t` of the domain (`pointOfClosedPoint`). This is
+where local finite type and algebraic closedness are used: without
+either of them a closed point need not be rational.
 
 Write `t = (g, x)` with `g` a `k`-point of `G` and `x` a `k`-point of
 `Z`. Translation of `(g, x)` is defined, and translation of
@@ -87,6 +92,8 @@ restricts. He uses the birational involution `(g, x) ↦ (g⁻¹, g · x)` of
 `G × D` to find a pair `(g₀, P)` with `g₀ · P` and `g₀⁻¹ · (g₀ · P)`
 both defined, and concludes that `e · P` is defined and equals `P`.
 
-The statement here is derived from that selection for a charted model
-locally of finite type, with the invariant divisor given by the
-generic-point condition `TranslationDivisorInvariant`.
+The proposition `DivisorOrbitPointStatement` is stated for a charted
+model over an arbitrary field. The theorem `exists_divisorOrbitPoint` is
+derived from Milne's selection for a charted model locally of finite
+type over an algebraically closed field, with the invariant divisor
+given by the generic-point condition `TranslationDivisorInvariant`.

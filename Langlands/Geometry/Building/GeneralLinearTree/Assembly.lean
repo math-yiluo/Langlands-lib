@@ -16,13 +16,15 @@ and Proposition 15.1.31).
   (`stabilizer_eq_of_homothetic`); for the standard lattice `N = 𝒪[F]²` and `δ = diag(1, ϖ)`,
   `𝔪 N ⊊ δ N ⊊ N` (`maximalIdeal_smul_lt_glImage_diagPow_lt`).
 * `LatticeTreeInput F` bundles a standard lattice `std` with: `GL_2(F)` is transitive on
-  lattices, the stabilizer of `std` is `GL_2(𝒪_F)`, the class of a lattice is determined by its
-  stabilizer, the relation `𝔪 L ⊊ L' ⊊ L` is the `GL_2(F)`-orbit of `(std, δ std)`, and a graph
-  on lattice classes, adjacent exactly for `𝔪 L ⊊ L' ⊊ L`, which is a tree with all vertex
-  degrees `q + 1`, `q = #𝓀[F]`.
+  lattices, the stabilizer of `std` is `GL_2(𝒪_F)`, lattices with equal stabilizers in `GL_2(F)`
+  have equal homothety classes, the relation `𝔪 L ⊊ L' ⊊ L` is the `GL_2(F)`-orbit of
+  `(std, δ std)`, and a graph on lattice classes, adjacent exactly for `𝔪 L ⊊ L' ⊊ L`, which is
+  a tree with all vertex degrees `q + 1`, `q = #𝓀[F]`.
 * `latticeClassOf I T v`: writing a vertex as `v = h · z` with `coord z = n`, its class is
-  `[h g₀⁻¹ diag(1, ϖ^n) · std]`; it does not depend on the presentation because the class is
-  determined by its stabilizer, which is the parahoric of `{v}` (`latticeClassOf_eq`).
+  `[h g₀⁻¹ diag(1, ϖ^n) · std]`; it does not depend on the presentation because for every
+  presentation the stabilizer of the representative lattice, pulled back along `toMatrixGL`,
+  is the parahoric of `{v}`, and lattices with equal stabilizers have equal classes
+  (`latticeClassOf_eq`).
   `latticeClassEquiv` is a bijection, equivariant for `G(F) ≅ GL_2(F)` (`latticeClassOf_smul`),
   and two vertices are adjacent iff their classes are (`chamberVertexGraph_adj_iff`).
 * `treeStatement_of_input` and `latticeClassStatement_of_input` are the bodies of the
@@ -366,8 +368,9 @@ theorem parahoric_eq_stabilizer (v : Vertex D) (x : BuildingFacet D.base.toValua
   rw [latticeClassOf_eq I v hz hv, LatticeClass.mk_eq_mk_iff] at hL
   rw [parahoric_eq_chartLattice I T hz h x (by rw [hx, hv]), stabilizer_eq_of_homothetic hL]
 
-/-- Distinct vertices have distinct lattice classes: by `TreeChart.eq_of_parahoric_eq` a vertex
-is determined by its parahoric, which is the stabilizer of its class. -/
+/-- Distinct vertices have distinct lattice classes. Equal homothety classes give equal
+representative-lattice stabilizers, hence equal vertex parahorics, and
+`TreeChart.eq_of_parahoric_eq` then gives equality of the vertices. -/
 theorem latticeClassOf_injective (hD : D.SatisfiesGroupAxioms) :
     Function.Injective (latticeClassOf I T) := by
   intro v w h

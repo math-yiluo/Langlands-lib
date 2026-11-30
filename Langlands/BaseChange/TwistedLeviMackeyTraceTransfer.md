@@ -1,0 +1,7 @@
+# Trace transfers on finite-length relative inductions
+
+`relInduced_twistedDistribution_mem_span` extends the generators of a fixed proper induction piece to all admissible finite-length inducing pairs. The induction test transfer writes the induced distribution as precomposition of the fine Levi distribution with the test map. An admissible realization in the carrier universe of the generators preserves the twisting operator by conjugation and transports finite length. Dévissage on the fine Levi then applies to the inverse image of the generator span under precomposition. Every stable irreducible contribution belongs to that inverse image by the induction trace identity.
+
+`twistedDistribution_comp_leviTransfers` computes the action of a Jacquet transfer followed by an induction transfer on the distribution of any admissible finite-length pair. The two transfers apply at the carrier universes of the ambient representation and its Jacquet coinvariants. The Jacquet trace identity identifies the first precomposition with the distribution of the relative Jacquet module. The induction trace identity then computes the second precomposition.
+
+These are trace-level consequences of the relative forms of Rogawski's Jacquet lift and twisted induction trace formula. They use the unnormalized functors to compute the action of \(i_C r_C\) in Lemma 8.2 of *Trace Paley–Wiener theorem in the twisted case*.

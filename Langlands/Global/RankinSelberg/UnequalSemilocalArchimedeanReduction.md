@@ -25,10 +25,13 @@ The hypotheses are the published statements of the module
 * `ComplexSemilocalTheoryStatement` is the same conjunction with result 1 at the complex
   places only.
 
-Neither hypothesis is proved in the Library, so both results are conditional. They do not
-prove `UnequalSemilocalEquationStatement` or `UnequalSemilocalEquationTCStatement`. They
-reduce these targets to the archimedean statements, through the published premises
-`UnequalSemilocalFactorizationStatement` and `UnequalSemilocalFactorizationTCStatement`.
+This module does not prove either hypothesis, so both results are conditional: by
+themselves they do not prove `UnequalSemilocalEquationStatement` or
+`UnequalSemilocalEquationTCStatement`. They reduce these targets to the archimedean
+statements, through the published premises `UnequalSemilocalFactorizationStatement` and
+`UnequalSemilocalFactorizationTCStatement`. The module `UnequalSemilocalEquationProof` proves
+the first hypothesis (`archimedeanSemilocalTheory`) from the Library's archimedean theorems
+and applies `unequalSemilocalArchimedeanReduction` to it (`unequalSemilocalEquation`).
 The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 Only the unequal-rank parts of the hypotheses are used:

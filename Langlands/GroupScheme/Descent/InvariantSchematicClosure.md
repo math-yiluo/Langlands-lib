@@ -1,17 +1,39 @@
 # Invariant ideals from schematic closure
 
-Let an invariant quasi-compact open of a group scheme with Čech descent
-data have a cartesian quotient along a flat cover. A closed subscheme of
-the quotient pulls back to a closed subscheme of the open. The ideal of
-its schematic closure in the group is invariant.
+Let `p : S → B` be flat, `G` a group scheme over `S`, and `D` a Čech datum
+on `G` for `p`, with source and target arrows from its relation scheme to
+`G`. Let `W` be an open of `G` whose inclusion is quasi-compact. For an
+ideal sheaf `I` on `W`, `I.map W.ι` is the ideal of the schematic closure
+of the closed subscheme `V(I)` in `G`.
 
-In the cartesian square of a flat base change, paste the square for the
-closed subscheme associated to a pulled-back ideal. Flat base change of
-kernel ideals compares the pushforward and pullback of the ideal along
-this square. In particular, applying this to the two restrictions of the
-Čech projections compares their pullbacks of the schematic closure.
-The two restricted projections have equal composites with the quotient
-map, so their pullbacks of the initial ideal agree.
+## Closure of an invariant ideal
+
+`Datum.ideal_map_open_invariant` assumes that `W` is invariant, meaning
+that its inverse images under the source and target arrows agree. It
+also assumes that the pullbacks of `I` along the restrictions of the two
+arrows over `W` agree. Then the closure ideal `I.map W.ι` has the same
+pullback along the source and target arrows.
+
+The source and target arrows are flat, as base changes of `p`. The
+inclusion of the inverse image of `W` under each arrow is the base
+change of the inclusion of `W` along that arrow. Paste this cartesian
+square with the square of the closed subscheme of the pulled-back
+ideal. Flat base change of kernel ideals then identifies the pullback
+of the closure along each arrow with the closure, in the relation
+scheme, of the pullback of `I` along the restricted arrow. These agree
+by hypothesis.
+
+## Closure of an ideal from the quotient
+
+`InvariantOpenQuotient.closureIdeal` takes a cartesian quotient of the
+invariant open `W` along `p`, as in `FpqcInvariantOpenQuotient`, and an
+ideal `I` on the quotient. It pulls `I` back to `W` along the quotient
+projection and takes the closure ideal in `G`.
+`InvariantOpenQuotient.closureIdeal_invariant` states that the result
+has the same pullback along the source and target arrows. The two
+restricted arrows have equal composites with the quotient projection,
+so their pullbacks of the ideal agree, and the previous theorem
+applies.
 
 This implements the schematic closure compatibility used for the
 divisor in Bosch, Lütkebohmert and Raynaud, *Néron Models* (1990), §6.5,

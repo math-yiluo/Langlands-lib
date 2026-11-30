@@ -28,8 +28,9 @@ The proof combines three modules.
 1. **Lattices** (`Langlands.Geometry.Building.LatticeTree`). With `std = 𝒪[F]²`
    (`LatticeTree.stdLattice F`), it proves that `GL_2(F)` is transitive on lattices
    (`exists_smul_stdLattice`), that the stabilizer of `std` is the image of `GL_2(𝒪[F])`
-   (`smul_stdLattice_eq_iff`), that a class is determined by its stabilizer
-   (`mk_eq_mk_iff_stabilizer_eq`), that every pair `𝔪 L ⊊ L' ⊊ L` is a translate of
+   (`smul_stdLattice_eq_iff`), that two lattices have the same homothety class exactly when
+   they have the same stabilizer in `GL_2(F)` (`mk_eq_mk_iff_stabilizer_eq`), that every pair
+   `𝔪 L ⊊ L' ⊊ L` is a translate of
    `(std, δ std)` with `δ = diag(1, ϖ)` (`exists_smul_eq_of_lt`), and that the graph
    `latticeGraph F` on lattice classes, with adjacency `𝔪 L ⊊ L' ⊊ L`, is a tree
    (`latticeGraph_isTree`) with `q + 1` neighbours at every class (`encard_neighborSet`).

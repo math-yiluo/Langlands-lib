@@ -74,7 +74,7 @@ The structure clauses for finite `k` come from
 
 ## Heartbeat limits
 
-Four proofs carry explicit finite `maxHeartbeats` limits: `strictResidueGalois_mul`,
+Three proofs carry explicit finite `maxHeartbeats` limits:
 `mem_fixingSubgroup_iff_strictResidueGalois_eq_id`, `exists_strictResidueGalois_eq` and
 `exists_strictResidueRing_closureEquiv`.
 At weil-conjectures commit `a25955cde4f85f67bef3149a6efc3efe20c22132` with this module,

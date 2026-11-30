@@ -8,10 +8,12 @@ decomposition then give the projection decomposition for nested constant terms.
 
 Levi center restriction gives arithmetic Harish-Chandra finiteness and its parabolic
 form. The latter supplies the finite exponent decomposition and the uniform cuspidal
-expansion of the convergent series. Levi center restriction also gives center finiteness
-of parameter twists, which yields automorphy of twists and of the regular Eisenstein
-series. The boundedness criterion for cuspidal exponents supplies the ascent step used
-for leading cuspidal injectivity. Together these results give regular uniqueness and the
+expansion of the convergent series. The proof uses `parameterTwistAutomorphy` for
+automorphy of parameter twists and applies it to deduce automorphy of the regular
+Eisenstein series. [Automorphy of twists](AdelicParameterTwistAutomorphy.md)
+
+The boundedness criterion for cuspidal exponents supplies the ascent step used for
+leading cuspidal injectivity. Together these results give regular uniqueness and the
 cuspidal test system for the parabolic and compact of the continuation statement.
 
 `EisensteinMeromorphicContinuationFromProjectionsStatement` states that the induced

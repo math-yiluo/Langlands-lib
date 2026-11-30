@@ -6,6 +6,7 @@ import Langlands.Global.ArthurSiegelReductionProof
 import Langlands.Global.ArthurSiegelCosetSum
 import Langlands.Global.AdelicRationalHeightSummability
 import Langlands.Global.ArthurTruncationRapidDecayReduction
+import Langlands.Global.ArthurNormOneFamilyEstimateOnStatement
 
 /-! # The family estimate (13.5)–(13.6) for every compact Iwasawa subgroup
 
@@ -13,14 +14,17 @@ The family inequality comes from Arthur 2005, Proposition 13.2(b) and (13.5)–(
 1980, Lemma 1.4. Given an embedded Lie atlas on `G(F∞)¹`, a compact subgroup `K` with
 `P₀(𝔸) K = G(𝔸)`, reflection data, the real character comparison and a closed matrix realization in
 `GL_N` with `N > 0`, the proof gives a threshold `c` such that the fixed-level family estimate
-`IsNormOneFamilyEstimate` holds whenever `β(T) > c` for all simple relative roots `β`.
+`IsNormOneFamilyEstimate` holds whenever `β(T) > c` for all simple relative roots `β`
+(`exists_isNormOneFamilyEstimate`). On a set `U` of truncation parameters on which every simple
+root has bounded absolute value, the differentiability order, the operators and the constant are
+common to all `T ∈ U` beyond the threshold (`exists_isNormOneFamilyEstimate_on`).
 
 For each fixed norm-one point `x` in the Siegel set, the truncation of `φ o` equals the truncation
 of its continuous rational extension. The sigma expansion at `x` is a finite sum of weighted
 alternating constant terms at rational translates of `x`. The finite index set and weights are
 independent of `o`, and measurability of the terms in `o` gives measurability of the truncation in
 `o` at this fixed `x`. Each translate with nonzero coefficient is moved into the sigma region,
-where `alternatingConstantTerm_familyDecay` bounds the integral over the family. Coset-sum decay
+where `alternatingConstantTerm_familyDecay_on` bounds the integral over the family. Coset-sum decay
 and norm minimality on the Siegel set combine these bounds. -/
 
 noncomputable section
@@ -101,7 +105,7 @@ variable (C : CompactFactors F G (Standard.unipotentScheme i ν ∅) (Standard.l
   (T₁ Tp : V T)
 
 local notation "Ω" => compactPrefix F G T i ν (canonicalStandardFactors F G T i ν) C
-local notation "coeff" => siegelSigmaCoefficient hG hi D hK hρ C T₁ Tp
+local notation "coeff(" s ")" => siegelSigmaCoefficient hG hi D hK hρ C T₁ s
 
 include hν in
 private theorem sigma_height_mul_left' {R S : J} (hRS : R ⊆ S) (hS : S ⊆ Δ)
@@ -176,41 +180,39 @@ private theorem exists_sigmaTorusRegion_of_mem' {R S : J} (hC : C.compactSubgrou
     exact hσ
 
 include hν in
-/-- **Family bound for the sigma summands.** For a pair `R ⊆ S` there is a word length `nw` and a
-constant `B` such that for every norm-one point `x` one can choose distinct rational
-representatives `emb c` of the cosets `c`, independent of the family, for which the integral over
-the family of the `c`-th summand of the sigma expansion, times `H(emb c · x)^m`, is at most
-`B M`, whenever the integrals of the word derivatives of length at most `nw` are bounded by
-`M H^{n₀}` on `G(𝔸)¹`. -/
-theorem exists_sigmaCoset_representatives_familyBound (hN : 0 < N) (hC : C.compactSubgroup = K)
+/-- The word length and bound for the sigma summands are uniform in the truncation
+parameter over a set with bounded simple-root evaluations. -/
+theorem exists_sigmaCoset_representatives_familyBound_on
+    (U : Set (V T)) (hU : ∀ α ∈ Δ, BddAbove ((fun Tp => |eval T α Tp|) '' U))
+    (hN : 0 < N) (hC : C.compactSubgroup = K)
     {R S : J} (hRS : R ⊆ S) (hS : S ⊆ Δ) {K₀ : Subgroup (FiniteAdelicGroupPoints F G)}
     (hK₀ : IsCompact (K₀ : Set (FiniteAdelicGroupPoints F G)))
     (hK₀o : IsOpen (K₀ : Set (FiniteAdelicGroupPoints F G))) (n₀ m : ℕ) :
-    ∃ (nw : ℕ) (B : ℝ), 0 ≤ B ∧ ∀ x ∈ G¹, ∃ emb : PQuot(R) ↪ RationalGroupPoints F G,
+    ∃ (nw : ℕ) (B : ℝ), 0 ≤ B ∧ ∀ Tp ∈ U, ∀ x ∈ G¹, ∃ emb : PQuot(R) ↪ RationalGroupPoints F G,
       ∀ c : PQuot(R), ∀ {Ω' : Type w} [MeasurableSpace Ω'] (mΩ : Measure Ω')
         (φ : Ω' → G¹ → ℂ) (r : ℕ), nw ≤ r → (∀ o, IsNormOneCr At r K₀ hK₀ (φ o)) →
         Measurable (fun q : Ω' × G¹ => φ q.1 q.2) →
         ∀ M : ℝ≥0∞, (∀ w : List (Fin e), w.length ≤ nw → ∀ y : G¹,
           ∫⁻ o, ‖normOneWordDerivative At w (φ o) y‖ₑ ∂mΩ ≤ ENNReal.ofReal (Hρ y ^ n₀) * M) →
-        (∫⁻ o, ‖(coeff R S (((Quotient.out c : Γ) : A) * x) : ℂ) *
+        (∫⁻ o, ‖(coeff(Tp) R S (((Quotient.out c : Γ) : A) * x) : ℂ) *
             alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o))
               (((Quotient.out c : Γ) : A) * x)‖ₑ ∂mΩ) *
           ENNReal.ofReal (Hρ (rational F G (emb c) * x) ^ m) ≤ ENNReal.ofReal B * M := by
-  obtain ⟨nw, B, hB, hDecay⟩ := alternatingConstantTerm_familyDecay.{u, w} hG hi hν D hK hρ At ρ hN
-    hRS hS T₁ Tp Ω (C.compactSubgroup : Set A)
+  obtain ⟨nw, B, hB, hDecay⟩ := alternatingConstantTerm_familyDecay_on.{u, w} hG hi hν D hK hρ At ρ hN
+    hRS hS T₁ U hU Ω (C.compactSubgroup : Set A)
     (isCompact_compactPrefix F G T i ν (canonicalStandardFactors F G T i ν) C)
     C.compact_compactSubgroup
     (compactSubgroup_le_normOneSubgroup F G C.compactSubgroup C.compact_compactSubgroup)
     (compactPrefix_subset_minimalParabolic' C) hK₀ hK₀o n₀ m
-  refine ⟨nw, B, hB, fun x hx => ?_⟩
+  refine ⟨nw, B, hB, fun Tp hTp x hx => ?_⟩
   have hrep (c : PQuot(R)) : ∃ δ : Γ, Quotient.mk _ δ = c ∧
-      (coeff R S (((Quotient.out c : Γ) : A) * x) = 0 ∨
-        (coeff R S (((Quotient.out c : Γ) : A) * x) = 1 ∧ ∃ z ∈ PImage(R),
+      (coeff(Tp) R S (((Quotient.out c : Γ) : A) * x) = 0 ∨
+        (coeff(Tp) R S (((Quotient.out c : Γ) : A) * x) = 1 ∧ ∃ z ∈ PImage(R),
           δ.val * x = z * (((Quotient.out c : Γ) : A) * x) ∧
           ∃ p ∈ Ω, ∃ a ∈ sigmaTorusRegion hG hi D hK hρ R S T₁ Tp, ∃ k ∈ C.compactSubgroup,
             p * positiveTorusMap F i a * k = δ.val * x)) := by
     let y := ((Quotient.out c : Γ) : A) * x
-    by_cases hzero : coeff R S y = 0
+    by_cases hzero : coeff(Tp) R S y = 0
     · exact ⟨Quotient.out c, Quotient.out_eq c, Or.inl hzero⟩
     · have hF₁ : siegelIndicator hG hi D hK hρ C R T₁ Tp y = 1 := by
         rcases siegelIndicator_eq_zero_or_one hG hi D hK hρ C T₁ Tp R y with hz | hz
@@ -220,7 +222,7 @@ theorem exists_sigmaCoset_representatives_familyBound (hN : 0 < N) (hC : C.compa
         rcases arthurRelative_sigma_eq_zero_or_one hG hi hν D R S hRS (H₀(y) - Tp) with hz | hz
         · exact (hzero (by simp only [siegelSigmaCoefficient, hz, mul_zero])).elim
         · exact hz
-      have hcoeff : coeff R S y = 1 := by
+      have hcoeff : coeff(Tp) R S y = 1 := by
         simp only [siegelSigmaCoefficient, hF₁, hσ₁, mul_one]
       have he : ∃ z ∈ PImage(R), z * y ∈ truncatedSiegelSet hG hi D hK hρ C R T₁ Tp := by
         by_contra hn
@@ -257,7 +259,7 @@ theorem exists_sigmaCoset_representatives_familyBound (hN : 0 < N) (hC : C.compa
   rw [hq]
   rcases hcase c with h0 | ⟨h1, z, hz, hδz, p, hp, a, ha, k, hk, hpak⟩
   · simp only [h0, Int.cast_zero, zero_mul, enorm_zero, lintegral_zero, zero_le]
-  · have hb (o : Ω') : (coeff R S (((Quotient.out c : Γ) : A) * x) : ℂ) *
+  · have hb (o : Ω') : (coeff(Tp) R S (((Quotient.out c : Γ) : A) * x) : ℂ) *
         alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o))
           (((Quotient.out c : Γ) : A) * x) =
         alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o))
@@ -271,40 +273,61 @@ theorem exists_sigmaCoset_representatives_familyBound (hN : 0 < N) (hC : C.compa
     have hN₁ : (δ c).val * x ∈ normOneSubgroup F G := (normOneSubgroup F G).mul_mem
       (rationalSubgroup_le_normOneSubgroup F G (δ c).2) hx
     rw [← hpak] at hN₁ ⊢
-    exact hDecay p hp a ha k hk hN₁ mΩ φ r hr hφ hm M hgrowth
+    exact hDecay Tp hTp p hp a ha k hk hN₁ mΩ φ r hr hφ hm M hgrowth
+
+include hν in
+/-- The family bound for the sigma summands with fixed truncation parameter. -/
+theorem exists_sigmaCoset_representatives_familyBound (hN : 0 < N) (hC : C.compactSubgroup = K)
+    {R S : J} (hRS : R ⊆ S) (hS : S ⊆ Δ) {K₀ : Subgroup (FiniteAdelicGroupPoints F G)}
+    (hK₀ : IsCompact (K₀ : Set (FiniteAdelicGroupPoints F G)))
+    (hK₀o : IsOpen (K₀ : Set (FiniteAdelicGroupPoints F G))) (n₀ m : ℕ) :
+    ∃ (nw : ℕ) (B : ℝ), 0 ≤ B ∧ ∀ x ∈ G¹, ∃ emb : PQuot(R) ↪ RationalGroupPoints F G,
+      ∀ c : PQuot(R), ∀ {Ω' : Type w} [MeasurableSpace Ω'] (mΩ : Measure Ω')
+        (φ : Ω' → G¹ → ℂ) (r : ℕ), nw ≤ r → (∀ o, IsNormOneCr At r K₀ hK₀ (φ o)) →
+        Measurable (fun q : Ω' × G¹ => φ q.1 q.2) →
+        ∀ M : ℝ≥0∞, (∀ w : List (Fin e), w.length ≤ nw → ∀ y : G¹,
+          ∫⁻ o, ‖normOneWordDerivative At w (φ o) y‖ₑ ∂mΩ ≤ ENNReal.ofReal (Hρ y ^ n₀) * M) →
+        (∫⁻ o, ‖(coeff(Tp) R S (((Quotient.out c : Γ) : A) * x) : ℂ) *
+            alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o))
+              (((Quotient.out c : Γ) : A) * x)‖ₑ ∂mΩ) *
+          ENNReal.ofReal (Hρ (rational F G (emb c) * x) ^ m) ≤ ENNReal.ofReal B * M := by
+  obtain ⟨nw, B, hB, h⟩ := exists_sigmaCoset_representatives_familyBound_on.{u, w}
+    hG hi hν D hK hρ At ρ C T₁ {Tp}
+    (fun α _ => by rw [Set.image_singleton]; exact bddAbove_singleton)
+    hN hC hRS hS hK₀ hK₀o n₀ m
+  exact ⟨nw, B, hB, h Tp (Set.mem_singleton _)⟩
 
 end Representatives
 
 include hν in
-/-- **The family estimate (13.5)–(13.6) for a compact Iwasawa subgroup.** For every closed matrix
-realization there is a threshold `c` such that the fixed-level family estimate holds for every
-truncation parameter `T` with `β(T) > c` for all simple relative roots `β`. -/
-theorem exists_isNormOneFamilyEstimate (hN : 0 < N) (hClosed : IsClosedSubgroup ρ) :
-    ∃ c : ℝ, ∀ Tp : V T, (∀ β ∈ simpleRelativeRoots i ν, c < eval T β Tp) →
-      IsNormOneFamilyEstimate.{u, w} At hG hi D hK hρ ρ Tp := by
+/-- Arthur's family estimate with common differential operators and bound on any
+set of truncation parameters with bounded simple-root evaluations. -/
+theorem exists_isNormOneFamilyEstimate_on (hN : 0 < N) (hClosed : IsClosedSubgroup ρ) :
+    ∃ c : ℝ, ∀ U : Set (V T), (∀ α ∈ Δ, BddAbove ((fun Tp => |eval T α Tp|) '' U)) →
+      IsNormOneFamilyEstimateOn.{u, w} At hG hi D hK hρ ρ U c := by
   obtain ⟨C₀, T₀, hC₀, hcover⟩ := iwasawaSiegelCovering F G T i ν hG hi hν K hK hρ
   have hred := iwasawaSiegelReduction F G T i ν hG hi hν K hK hρ
   obtain ⟨c, hRegroup⟩ := arthurTruncationSigmaExpansion hG hi hν D hK hρ C₀ T₀ hC₀ hcover hred
-  refine ⟨c, fun Tp hTp => ?_⟩
+  refine ⟨c, fun U hU => ?_⟩
   intro C hC T₁ n n₀ _ _ K₀ hK₀ hK₀o
-  let W := siegelSigmaCoefficient hG hi D hK hρ C₀ T₀ Tp
+  let W (Tp : V T) := siegelSigmaCoefficient hG hi D hK hρ C₀ T₀ Tp
   obtain ⟨Cmin, hCmin, hmin⟩ := arthurSiegelNormMinimality F G T i ν hG hi hν K hK hρ ρ hN C T₁
   obtain ⟨a₀, ha₀⟩ := rationalAdelicHeightSummability F G ρ hN hClosed
   obtain ⟨m, Csum, hCsum, hsum⟩ := siegelCosetSumDecay.{u, u} F G ρ hN a₀ ha₀ Cmin hCmin n
-  have hPair (R S : J) : ∃ (nw : ℕ) (B : ℝ), 0 ≤ B ∧ (R ⊆ S → S ⊆ Δ → ∀ x ∈ G¹,
+  have hPair (R S : J) : ∃ (nw : ℕ) (B : ℝ), 0 ≤ B ∧ (R ⊆ S → S ⊆ Δ → ∀ Tp ∈ U, ∀ x ∈ G¹,
       ∃ emb : PQuot(R) ↪ RationalGroupPoints F G, ∀ c : PQuot(R),
       ∀ {Ω' : Type w} [MeasurableSpace Ω'] (mΩ : Measure Ω') (φ : Ω' → G¹ → ℂ) (r : ℕ),
       nw ≤ r → (∀ o, IsNormOneCr At r K₀ hK₀ (φ o)) →
       Measurable (fun q : Ω' × G¹ => φ q.1 q.2) →
       ∀ M : ℝ≥0∞, (∀ w : List (Fin e), w.length ≤ nw → ∀ y : G¹,
           ∫⁻ o, ‖normOneWordDerivative At w (φ o) y‖ₑ ∂mΩ ≤ ENNReal.ofReal (Hρ y ^ n₀) * M) →
-      (∫⁻ o, ‖(W R S (((Quotient.out c : Γ) : A) * x) : ℂ) *
+      (∫⁻ o, ‖(W Tp R S (((Quotient.out c : Γ) : A) * x) : ℂ) *
           alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o))
             (((Quotient.out c : Γ) : A) * x)‖ₑ ∂mΩ) *
         ENNReal.ofReal (Hρ (rational F G (emb c) * x) ^ m) ≤ ENNReal.ofReal B * M) := by
     by_cases h : R ⊆ S ∧ S ⊆ Δ
-    · obtain ⟨nw, B, hB, h'⟩ := exists_sigmaCoset_representatives_familyBound.{u, w} hG hi hν D hK
-        hρ At ρ C₀ T₀ Tp hN hC₀ h.1 h.2 hK₀ hK₀o n₀ m
+    · obtain ⟨nw, B, hB, h'⟩ := exists_sigmaCoset_representatives_familyBound_on.{u, w} hG hi hν D hK
+        hρ At ρ C₀ T₀ U hU hN hC₀ h.1 h.2 hK₀ hK₀o n₀ m
       exact ⟨nw, B, hB, fun _ _ => h'⟩
     · exact ⟨0, 0, le_rfl, fun hRS hS => (h ⟨hRS, hS⟩).elim⟩
   choose nw B hB hBound using hPair
@@ -324,18 +347,18 @@ theorem exists_isNormOneFamilyEstimate (hN : 0 < N) (hClosed : IsClosedSubgroup 
   · intro X hX
     obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hX
     exact fun v hv => (normOneWord_orderLE w v hv).trans (mem_normOneWordsUpTo.mp hw)
-  intro Ω' _ mΩ φ hφ hm x hx
+  intro Tp hTpU hTp Ω' _ mΩ φ hφ hm x hx
   have hcont (o : Ω') : Continuous (φ o) := continuous_of_isNormOneCr At hK₀o (hφ o)
   let Hs := adelicSourceNorm F G ρ
   let t (R S : J) (dc : PQuot(R)) (o : Ω') : ℂ :=
-    (W R S (((Quotient.out dc : Γ) : A) * x) : ℂ) *
+    (W Tp R S (((Quotient.out dc : Γ) : A) * x) : ℂ) *
       alternatingConstantTerm (ν := ν) hG hi R S (normOneExtension hG (φ o))
         (((Quotient.out dc : Γ) : A) * x)
   let Fs (R S : J) : Finset (PQuot(R)) := if h : S ⊆ Δ ∧ R ⊆ S then
       ((hRegroup Tp hTp 0 x).1 S h.1 R h.2).toFinset else ∅
   have hFs (R S : J) (hS : S ⊆ Δ) (hR : R ⊆ S) (dc : PQuot(R)) (hd : dc ∉ Fs R S) (o : Ω') :
       t R S dc o = 0 := by
-    have hW : W R S (((Quotient.out dc : Γ) : A) * x) = 0 := by
+    have hW : W Tp R S (((Quotient.out dc : Γ) : A) * x) = 0 := by
       simp only [Fs, dite_eq_left (show S ⊆ Δ ∧ R ⊆ S from ⟨hS, hR⟩), Set.Finite.mem_toFinset,
         Function.mem_support, not_not] at hd
       exact hd
@@ -409,7 +432,7 @@ theorem exists_isNormOneFamilyEstimate (hN : 0 < N) (hClosed : IsClosedSubgroup 
         ENNReal.ofReal (Csum * B R S) * Mt := by
     obtain ⟨hSΔ', hRS⟩ := Finset.mem_filter.mp hS
     have hSΔ := Finset.mem_powerset.mp hSΔ'
-    obtain ⟨emb, hemb⟩ := hBound R S hRS hSΔ x x.2
+    obtain ⟨emb, hemb⟩ := hBound R S hRS hSΔ Tp hTpU x x.2
     have hfinite (dc : PQuot(R)) : I R S dc ≠ ⊤ ∧
         (I R S dc).toReal * Hρ (rational F G (emb dc) * x) ^ m ≤ B R S * Mt.toReal :=
       toReal_bound_of_le (one_le_pow₀ (one_le_adelicHeight F G ρ hN _)) (hB R S) htop
@@ -477,5 +500,20 @@ theorem exists_isNormOneFamilyEstimate (hN : 0 < N) (hClosed : IsClosedSubgroup 
           (ENNReal.ofReal_sum_of_nonneg fun S _ => mul_nonneg hCsum (hB R S)).symm
     _ ≤ ENNReal.ofReal (Bsum + 1) * Mt :=
         mul_le_mul' (ENNReal.ofReal_le_ofReal (by linarith)) le_rfl
+
+include hν in
+/-- **The family estimate (13.5)–(13.6) for a compact Iwasawa subgroup.** There is a threshold
+`c` such that the fixed-level family estimate holds for every truncation parameter `T` with
+`β(T) > c` for all simple relative roots `β`; this is the case `U = {T}` of
+`exists_isNormOneFamilyEstimate_on`. -/
+theorem exists_isNormOneFamilyEstimate (hN : 0 < N) (hClosed : IsClosedSubgroup ρ) :
+    ∃ c : ℝ, ∀ Tp : V T, (∀ β ∈ simpleRelativeRoots i ν, c < eval T β Tp) →
+      IsNormOneFamilyEstimate.{u, w} At hG hi D hK hρ ρ Tp := by
+  obtain ⟨c, h⟩ := exists_isNormOneFamilyEstimate_on.{u, w} hG hi hν D hK hρ At ρ hN hClosed
+  refine ⟨c, fun Tp hTp C hC T₁ n n₀ hn hn₀ K₀ hK₀ hK₀o => ?_⟩
+  obtain ⟨r, ops, B, hr, hops, hbound⟩ :=
+    h {Tp} (fun α _ => by rw [Set.image_singleton]; exact bddAbove_singleton)
+      C hC T₁ n n₀ hn hn₀ K₀ hK₀ hK₀o
+  exact ⟨r, ops, B, hr, hops, hbound Tp (Set.mem_singleton _) hTp⟩
 
 end Langlands.Global.ArthurTruncation

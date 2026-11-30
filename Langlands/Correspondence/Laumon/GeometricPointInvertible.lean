@@ -16,9 +16,11 @@ This file shows that the invertible ones are the single shifts `𝟙⟦m⟧` of 
 `P` and `P'` vanishes in negative degrees, both are the regular module placed in degree `0`
 (`nonempty_iso_singleFunctor_regular_of_tensor_iso_tensorUnit`).
 
-This is the linear algebra behind the computation of the Gauss line in SGA 4½, *Sommes trig.*,
-(4.3): two complexes of finite-dimensional vector spaces whose tensor product has total
-dimension one each have total dimension one.
+This linear algebra (two complexes of finite-dimensional vector spaces whose tensor product has
+total dimension one each have total dimension one) supports a tensor-product proof that the Gauss
+line has rank one. That is not the proof of SGA 4½, *Sommes trig.*, Proposition 4.3(i),
+pp. 196–197, which obtains the vanishing outside degree one from the ramification of the sheaf
+and the dimension from the Euler–Poincaré characteristic `-1`, computed with the Swan conductors.
 
 The first part is categorical (`CategoryTheory.ShiftDecomposition.exists_iso_shift_of_tensor_iso`).
 If `P = ⨁ᵢ E⟦aᵢ⟧`, `P' = ⨁ⱼ E⟦bⱼ⟧` and `P ⊗ P' ≅ L`, the summands `E⟦aᵢ⟧ ⊗ E⟦bⱼ⟧` give pairwise

@@ -1,16 +1,28 @@
 # The commutator of distinct blocks in the ambient cover
 
-Let \(g\) and \(h\) be in distinct standard Levi blocks. Suppose a
-central cocycle on the ambient general linear group has the
-Kazhdan–Patterson diagonal formula with symbol \(H\) and parameter
-\(c\). The commutator of any lifts of these block elements is
-the central coefficient
+Let \(g\) and \(h\) be in distinct standard Levi blocks, and let
+\(\sigma\) be a central cocycle on the ambient general linear group
+with values in an abelian group \(A\). The formula below has three
+hypotheses, all of which are used:
+
+- on pairs of diagonal matrices \(\sigma\) is the Kazhdan–Patterson
+  torus pairing with bimultiplicative symbol \(H\) and parameter \(c\);
+- \(H\) is skew-symmetric, \(H(b,a)=H(a,b)^{-1}\);
+- there is a natural number \(e\) with \(a^e=1\) for every \(a\in A\)
+  whose image in the field \(F\) is nonzero.
+
+Under these hypotheses the commutator of any lifts of the two block
+elements is the central coefficient
 \[
-H(\det g,\det h)^{2c+1}.
+H(\det g,\det h)^{2c+1}
 \]
-`ambientCrossBlockCommute_iff` expresses commutation by the triviality
-of this coefficient. In particular it is trivial when either determinant
-is an \(e\)-th power and \(A\) is killed by \(e\).
+(`ambientCrossBlockCommutator`), and `ambientCrossBlockCommute_iff`
+expresses commutation of the lifts by the triviality of this
+coefficient. In particular, under the same hypotheses, the lifts commute
+when either determinant is an \(e\)-th power. The diagonal law alone
+does not suffice: the exponent condition is what makes the ratio
+character trivial on transvections, and it fails for instance over a
+field of characteristic \(2\) with \(A=\{\pm1\}\).
 
 For diagonal matrices in the two blocks, the concatenated diagonal
 tuples have disjoint supports. The coordinatewise factor in the torus

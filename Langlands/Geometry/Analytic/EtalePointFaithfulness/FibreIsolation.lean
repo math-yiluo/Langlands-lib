@@ -14,7 +14,7 @@ open scoped Topology
 
 variable {K : Type u} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-private theorem t1Space_of_locallyHausdorff {Y : Type v} [TopologicalSpace Y]
+theorem t1Space_of_locallyHausdorff {Y : Type v} [TopologicalSpace Y]
     (h : ∀ y : Y, ∃ H : Set Y, H ∈ 𝓝 y ∧ T2Space H) : T1Space Y := by
   apply t1Space_iff_specializes_imp_eq.2
   intro x y hxy

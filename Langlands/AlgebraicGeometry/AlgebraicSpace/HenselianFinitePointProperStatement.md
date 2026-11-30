@@ -101,8 +101,9 @@ element is separable. Also derived here: the names of the two statements.
 ## Not stated here
 
 - The second case of Conrad's remark, for non-archimedean `K` with an excellent
-  valuation ring, is not stated: neither Mathlib nor the Library defines excellent
-  rings.
+  valuation ring, is not stated in this module. It is stated, under the G-ring part of
+  excellence, as `HenselianGRingAlgebraicallyClosedInCompletionStatement` in
+  `HenselianGRingCompletionStatement.lean`.
 - Conrad's proof first reduces to complete `k`: the square formed by `X(k) → X(k̂)`
   and `Y(k) → Y(k̂)` is topologically cartesian, using Proposition 5.11(2) (published
   as `HenselianCompletionPointEmbeddingStatement`) and the hypothesis that `k` is

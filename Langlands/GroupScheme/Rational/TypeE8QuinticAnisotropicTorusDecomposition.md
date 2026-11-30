@@ -107,7 +107,7 @@ family of `F`-homomorphisms `s k : T → T(α_k)` with `∑ k, θ k ∘ s k = �
 
 The section `Twisting` works over an arbitrary base scheme `S` and cover `U`.
 
-- `Cocycle.IsTrivial.of_toFun_eq`: a cocycle with the same values as a trivial cocycle is
+- `Cocycle.IsTrivial.of_toFun_eq` from `CocycleCohomology`: a cocycle with the same values as a trivial cocycle is
   trivial.
 - `Cocycle.IsTrivial.of_toFun_eq_twist`: a cocycle with the same values as a twist
   `ξ.twist f` of a trivial cocycle `ξ` is trivial.

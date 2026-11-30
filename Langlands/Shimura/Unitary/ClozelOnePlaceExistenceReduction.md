@@ -32,6 +32,11 @@ The companion reflex-field theorem applies the Library's `RealReflex`
 comparison to supplied Harris signature charts and a Harris CM section.
 Rank at least three is an immediate case of that comparison. In rank two
 the parity branch forces even real degree. The degree is positive and
-counts the real embeddings, so there is a second real embedding. The
-global realization proposition is the remaining premise for the one-place
-existence reduction.
+counts the real embeddings, so there is a second real embedding.
+
+The global realization proposition is the only premise of the one-place
+existence reduction. `unitaryLocalProfileRealization` (module
+`Langlands.Shimura.Unitary.UnitaryLocalProfileRealization`) proves it, and
+`clozelOnePlaceExistence` (module
+`Langlands.Shimura.Unitary.ClozelOnePlaceExistence`) applies the reduction to
+that proof.

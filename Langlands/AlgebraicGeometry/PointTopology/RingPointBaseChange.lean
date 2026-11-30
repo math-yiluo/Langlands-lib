@@ -103,4 +103,23 @@ theorem ringPointBaseChangeEquiv_natural
   simp only [Category.comp_id, ← Category.assoc]
   exact (Over.mapPullbackAdj (Spec.algebraMap C D)).homEquiv_naturality_right _ f
 
+set_option backward.isDefEq.respectTransparency false in
+/-- The original pullback-adjunction point equivalence commutes with a literal
+map of value algebras, with the lower scalar action restricted. -/
+theorem ringPointBaseChangeEquiv_changeRing
+    (A B S T : Type u) [CommRing A] [CommRing B] [CommRing S] [CommRing T]
+    [Algebra A B] [Algebra A S] [Algebra A T] [Algebra B S] [Algebra B T]
+    [IsScalarTower A B S] [IsScalarTower A B T]
+    (X : Over (Spec (CommRingCat.of A))) (f : S →ₐ[B] T) (p : RingPoint A X S) :
+    ringPointBaseChangeEquiv A B T X (p.changeRing (f.restrictScalars A)) =
+      (ringPointBaseChangeEquiv A B S X p).changeRing f := by
+  apply (ringPointBaseChangeEquiv A B T X).symm.injective
+  apply RingPoint.ext
+  rw [Equiv.symm_apply_apply, ringPointBaseChangeEquiv_symm_left]
+  change (p.changeRing (f.restrictScalars A)).left =
+    (Spec.map (CommRingCat.ofHom f.toRingHom) ≫
+      (ringPointBaseChangeEquiv A B S X p).left) ≫ _
+  rw [Category.assoc, ringPointBaseChangeEquiv_left_fst]
+  rfl
+
 end Langlands.AlgebraicGeometry.PointTopology
