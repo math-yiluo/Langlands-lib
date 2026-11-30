@@ -7,9 +7,11 @@ import Langlands.Automorphic.CuspidalOperatorUnitaryMultiplicityOneReduction
 import Langlands.Automorphic.DeterminantMultipleSpectrum
 import Langlands.Automorphic.HeckeTwist.LocalSphericalSpectrum
 import Langlands.Global.Factors.CuspidalPairFiniteLayer
+import Langlands.Global.Factors.CuspidalPairBoundaryNonvanishingTCStatement
+import Langlands.Global.Factors.CuspidalPairPoleFieldwise
 import Langlands.Global.Factors.CuspidalNormPowerTwist
 import Langlands.Global.Factors.CuspidalPartialPairOrderOneComparison
-import Langlands.Global.Factors.CuspidalPartialPairOrderOneStatement
+import Langlands.Global.Factors.CuspidalPartialPairOrderOneTCStatement
 import Langlands.Global.RankinSelberg.EqualEulerLocalSum
 
 /-! # Order at one of the partial cuspidal pair L-function from the completed poles
@@ -363,20 +365,15 @@ end CuspidalPartialPairOrderOne
 
 open CuspidalPartialPairOrderOne
 
-/-- The order at `1` of the partial cuspidal pair L-function follows from the
-completed pair pole theorem (for presentations with factors in the field universe)
-and from boundary nonvanishing of the partial pair L-functions. -/
-def CuspidalPartialPairOrderOneFromPairPole : Prop :=
-  CuspidalPairPoleStatement.{u, u} → CuspidalPairBoundaryNonvanishingStatement.{u, uQ} →
-    CuspidalPartialPairOrderOneStatement.{u, uQ}
-
-/-- **`CuspidalPartialPairOrderOneFromPairPole`.** The completed pole profile and
-boundary nonvanishing give the exact order at `1` of each supplied partial pair
-L-function; archimedean regularity is `Automorphic.cuspidalArchimedeanPairRegularity`. -/
-theorem cuspidalPartialPairOrderOne_of_pairPole :
-    CuspidalPartialPairOrderOneFromPairPole.{u, uQ} := by
+/-- A completed pole profile at one field and boundary nonvanishing at that field
+suffice for the exact order-one comparison. -/
+theorem cuspidalPartialPairOrderOneAt_of_pairPole
+    (F : Type u) [Field F] [NumberField F] [CompactSpace (AdeleQuotient F)]
+    (hPole : CuspidalPairPoleAt.{u, u} F)
+    (hBoundary : CuspidalPairBoundaryNonvanishingAt.{u, uQ} F) :
+    CuspidalPartialPairOrderOneAt.{u, uQ} F := by
   classical
-  intro hPole hBoundary F _ _ _ r t T T' hT hT' P P' S hP hP' L hL
+  intro r t T T' hT hT' P P' S hP hP' L hL
   obtain ⟨a, hU, ha, _⟩ := NormPowerTwist.exists_normPower_twist T
   obtain ⟨b, hU', hb, _⟩ := NormPowerTwist.exists_normPower_twist T'
   have hare : a.re = 0 := by
@@ -396,7 +393,7 @@ theorem cuspidalPartialPairOrderOne_of_pairPole :
   let Q₀' := Q'.heckeDeterminantTwist χ'
   have hQ₀ := Q.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents χ hQ
   have hQ₀' := Q'.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents χ' hQ'
-  obtain ⟨⟨⟨c⟩, hR, hC⟩, hΛexists⟩ := hPole F r t U U' ha hb Q₀ Q₀' hQ₀ hQ₀'
+  obtain ⟨⟨⟨c⟩, hR, hC⟩, hΛexists⟩ := hPole r t U U' ha hb Q₀ Q₀' hQ₀ hQ₀'
   choose dR hdR using fun v => (hR v).1
   choose dR' hdR' using fun v => (hR v).2
   choose dC hdC using fun v => (hC v).1
@@ -421,7 +418,7 @@ theorem cuspidalPartialPairOrderOne_of_pairPole :
       ((hprofile.2 1 hOne).2.2.mpr hnormalized)
   · intro hn
     have hUpper : meromorphicOrderAt L 1 ≤ 0 := by
-      simpa using (hBoundary F r t T T' hT hT' P P' S hP hP').2 L hL 0
+      simpa using (hBoundary r t T T' hT hT' P P' S hP hP').2 L hL 0
     apply le_antisymm hUpper
     rw [horder]
     by_cases h1 : 1 + (a + b) = 1
@@ -434,5 +431,22 @@ theorem cuspidalPartialPairOrderOne_of_pairPole :
         have hre := congrArg Complex.re heq
         simp [Complex.add_re, hd] at hre
       exact (hAnalytic _ (by simp [h0, h1])).meromorphicOrderAt_nonneg
+
+
+/-- The order at `1` of the partial cuspidal pair L-function follows from the
+completed pair pole theorem (for presentations with factors in the field universe)
+and from boundary nonvanishing of the partial pair L-functions. -/
+def CuspidalPartialPairOrderOneFromPairPole : Prop :=
+  CuspidalPairPoleStatement.{u, u} → CuspidalPairBoundaryNonvanishingStatement.{u, uQ} →
+    CuspidalPartialPairOrderOneStatement.{u, uQ}
+
+/-- **`CuspidalPartialPairOrderOneFromPairPole`.** The completed pole profile and
+boundary nonvanishing give the exact order at `1` of each supplied partial pair
+L-function; archimedean regularity is `Automorphic.cuspidalArchimedeanPairRegularity`. -/
+theorem cuspidalPartialPairOrderOne_of_pairPole :
+    CuspidalPartialPairOrderOneFromPairPole.{u, uQ} := by
+  intro hPole hBoundary F _ _ _
+  exact cuspidalPartialPairOrderOneAt_of_pairPole F
+    (cuspidalPairPoleAt_of_statement hPole F) (hBoundary F)
 
 end Langlands.Global

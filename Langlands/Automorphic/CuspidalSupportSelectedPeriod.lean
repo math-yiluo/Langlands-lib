@@ -84,11 +84,30 @@ def HasCuspidalSupportSelectedPeriod {r : ℕ} (Q : IrreducibleOperatorSubquotie
       ∀ (w : S.Space) (t : Finset (Fin r)), B.cuts ⊂ t →
         finiteSmoothBlockConstantTerm F (standardBlockWeight (n := r + 1) t) (S.ambient w) = 0
 
+/-- The selected period of `HasCuspidalSupportSelectedPeriod` whose block shape also carries a
+selected vector of the numerator of `Q`, in the sense of `HasSelectedBlockVector`. -/
+def HasSelectedCuspidalSupportPeriod {r : ℕ} (Q : IrreducibleOperatorSubquotient F r) : Prop :=
+  ∃ (k : ℕ) (m : Fin k → ℕ) (hm : ∑ i, (m i + 1) = r + 1)
+      (S : OperatorRealization F (r + 1)),
+    let B : BlockShape (r + 1) := ⟨k, fun i => m i + 1, fun _ => Nat.succ_pos _, hm⟩
+    let A := translatedBlockTermOperatorAction F B S
+    HasSelectedBlockVector F Q B.cuts ∧
+    ∃ (v : Representation.asModule (AlgHom.toMonoidHom' A)) (χ : (Fin k → Ideles F) →ₜ* ℂˣ)
+      (q : IntertwiningMap (AlgHom.toMonoidHom' (cyclicAlgebraAction A v)) Q.representation),
+      Function.Surjective q ∧
+      (∀ z : Fin k → Ideles F, translatedFunctionAction (blockConstantTermScalarAction F B)
+        (realizedBlockConstantTerm F B S) z v = (χ z : ℂ) • v) ∧
+      (∀ a : Fin k → Fˣ, χ (fun i => diagonalUnits F (a i)) = 1) ∧
+      ∀ (w : S.Space) (t : Finset (Fin r)), B.cuts ⊂ t →
+        finiteSmoothBlockConstantTerm F (standardBlockWeight (n := r + 1) t) (S.ambient w) = 0
+
 /-- Minimal constant-term selection followed by the central character argument
-keeps the original irreducible quotient on one actual cyclic translated period. -/
-theorem exists_cuspidalSupportSelectedPeriod {r : ℕ} (Q : IrreducibleOperatorSubquotient F r) :
-    HasCuspidalSupportSelectedPeriod F Q := by
-  obtain ⟨B, S, p, hp, hker, href⟩ := exists_cuspidalBlockTermSource F Q
+keeps the original irreducible quotient on one actual cyclic translated period, and the block
+shape of that period carries a selected vector of the numerator of `Q`. -/
+theorem exists_cuspidalSupportSelectedPeriod_selectedVector {r : ℕ}
+    (Q : IrreducibleOperatorSubquotient F r) :
+    HasSelectedCuspidalSupportPeriod F Q := by
+  obtain ⟨B, S, p, hp, hker, href, hsel⟩ := exists_cuspidalBlockTermSource_selectedVector F Q
   obtain ⟨k, m, hm, rfl⟩ := exists_succBlockShape B
   let B : BlockShape (r + 1) := ⟨k, fun i => m i + 1, fun _ => Nat.succ_pos _, hm⟩
   let A := translatedBlockTermOperatorAction F B S
@@ -102,7 +121,14 @@ theorem exists_cuspidalSupportSelectedPeriod {r : ℕ} (Q : IrreducibleOperatorS
   let χ₀ : (Fin k → Ideles F) →ₜ* ℂˣ := ⟨χ, hcont⟩
   let q := cyclicAlgebraIntertwiner A Q.representation v p'
   have hq := cyclicAlgebraIntertwiner_surjective A Q.representation v p' hp'
-  exact ⟨k, m, hm, S, v, χ₀, q, hq, hχ, hprincipal,
+  exact ⟨k, m, hm, S, hsel, v, χ₀, q, hq, hχ, hprincipal,
     finiteSmooth_refinement_eq_zero F B S href⟩
+
+/-- Minimal constant-term selection followed by the central character argument
+keeps the original irreducible quotient on one actual cyclic translated period. -/
+theorem exists_cuspidalSupportSelectedPeriod {r : ℕ} (Q : IrreducibleOperatorSubquotient F r) :
+    HasCuspidalSupportSelectedPeriod F Q := by
+  obtain ⟨k, m, hm, S, -, h⟩ := exists_cuspidalSupportSelectedPeriod_selectedVector F Q
+  exact ⟨k, m, hm, S, h⟩
 
 end Langlands.Automorphic

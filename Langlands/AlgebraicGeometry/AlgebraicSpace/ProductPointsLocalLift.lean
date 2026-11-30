@@ -1,4 +1,5 @@
 import Langlands.AlgebraicGeometry.AlgebraicSpace.EtaleChartFibreCount
+import Langlands.AlgebraicGeometry.AlgebraicSpace.ProductPointsFiniteEtale
 import Langlands.AlgebraicGeometry.AlgebraicSpace.UnramifiedHenselExtension
 import Langlands.AlgebraicGeometry.AlgebraicSpace.HenselianIntegralPointsOpenProof
 import Langlands.CommutativeAlgebra.HenselianSections
@@ -14,6 +15,10 @@ Let `X` be a quasi-separated algebraic space over `Spec C` with an étale surjec
 a finite free henselian extension `O → O_e = O[X]/(m)` of rank at most a bound `D` depending on the
 chart, and an `O_e`-point of `U` mapping to the image of `x`. This is the local step of Conrad's
 proof of Proposition 5.2.
+
+The extension `O_e` is étale over `O`, and so is the power `O_e^k` of rank `D!` that makes the
+rank uniform: `exists_unramified_etale` and `exists_local_lift_etale` carry this conclusion, and
+`exists_unramified` and `exists_local_lift` are the same constructions with it dropped.
 -/
 
 noncomputable section
@@ -173,15 +178,17 @@ section Unramified
 
 variable {O : Type u} [CommRing O] [IsLocalRing O] [IsAdicComplete (IsLocalRing.maximalIdeal O) O]
 
-/-- **The unramified extension with a given residue field.** For a complete local ring `O` and a
-finite separable extension `L` of its residue field, there is a henselian local `O`-algebra,
-free of rank `[L : κ]` over `O`, with a surjection onto `L` compatible with `O → κ → L`. -/
-theorem exists_unramified (L : Type u) [Field L] [Algebra (IsLocalRing.ResidueField O) L]
+/-- **The finite étale extension with a given residue field.** For a complete local ring `O` and
+a finite separable extension `L` of its residue field, there is a henselian local `O`-algebra,
+étale and free of rank `[L : κ]` over `O`, with a surjection onto `L` compatible with
+`O → κ → L`. The algebra is `O[X]/(m)` for a monic lift `m` of the minimal polynomial of a
+primitive element of `L`. -/
+theorem exists_unramified_etale (L : Type u) [Field L] [Algebra (IsLocalRing.ResidueField O) L]
     [FiniteDimensional (IsLocalRing.ResidueField O) L]
     [Algebra.IsSeparable (IsLocalRing.ResidueField O) L] :
     ∃ (E : Type u) (_ : CommRing E) (_ : Algebra O E) (_ : HenselianLocalRing E)
       (_ : Basis (Fin (Module.finrank (IsLocalRing.ResidueField O) L)) O E) (ρ : E →+* L),
-      Function.Surjective ρ ∧
+      Algebra.Etale O E ∧ Function.Surjective ρ ∧
         ρ.comp (algebraMap O E) =
           (algebraMap (IsLocalRing.ResidueField O) L).comp (IsLocalRing.residue O) := by
   let κ := IsLocalRing.ResidueField O
@@ -206,7 +213,14 @@ theorem exists_unramified (L : Type u) [Field L] [Algebra (IsLocalRing.ResidueFi
     rw [← Polynomial.map_map, hmap, Polynomial.eval_map, ← Polynomial.aeval_def, minpoly.aeval]
   let ρ : AdjoinRoot m →+* L := AdjoinRoot.lift ((algebraMap κ L).comp (IsLocalRing.residue O)) α
     (by rw [Polynomial.eval_map] at heval; exact heval)
-  refine ⟨AdjoinRoot m, inferInstance, inferInstance, hhen, b, ρ, ?_, ?_⟩
+  have hsep : (UnramifiedHensel.reduction m).Separable := by
+    change (m.map (IsLocalRing.residue O)).Separable
+    rw [hmap]
+    exact Algebra.IsSeparable.isSeparable κ α
+  have het : Algebra.Etale O (AdjoinRoot m) :=
+    ProductPointsFiniteEtale.etale_adjoinRoot m hmon
+      (ProductPointsFiniteEtale.separable_of_reduction m hmon hsep)
+  refine ⟨AdjoinRoot m, inferInstance, inferInstance, hhen, b, ρ, het, ?_, ?_⟩
   · intro y
     have hy : y ∈ (κ⟮α⟯ : IntermediateField κ L) := by rw [hα]; trivial
     rw [← IntermediateField.mem_toSubalgebra, IntermediateField.adjoin_simple_toSubalgebra_of_isAlgebraic hint.isAlgebraic,
@@ -220,6 +234,21 @@ theorem exists_unramified (L : Type u) [Field L] [Algebra (IsLocalRing.ResidueFi
   · ext r
     simp [ρ]
     rfl
+
+/-- **The unramified extension with a given residue field.** For a complete local ring `O` and a
+finite separable extension `L` of its residue field, there is a henselian local `O`-algebra,
+free of rank `[L : κ]` over `O`, with a surjection onto `L` compatible with `O → κ → L`. This is
+`exists_unramified_etale` without the étaleness conclusion. -/
+theorem exists_unramified (L : Type u) [Field L] [Algebra (IsLocalRing.ResidueField O) L]
+    [FiniteDimensional (IsLocalRing.ResidueField O) L]
+    [Algebra.IsSeparable (IsLocalRing.ResidueField O) L] :
+    ∃ (E : Type u) (_ : CommRing E) (_ : Algebra O E) (_ : HenselianLocalRing E)
+      (_ : Basis (Fin (Module.finrank (IsLocalRing.ResidueField O) L)) O E) (ρ : E →+* L),
+      Function.Surjective ρ ∧
+        ρ.comp (algebraMap O E) =
+          (algebraMap (IsLocalRing.ResidueField O) L).comp (IsLocalRing.residue O) := by
+  obtain ⟨E, instR, instA, hE, b, ρ, -, hρs, hρ⟩ := exists_unramified_etale (O := O) L
+  exact ⟨E, instR, instA, hE, b, ρ, hρs, hρ⟩
 
 end Unramified
 
@@ -235,25 +264,27 @@ theorem uliftYonedaEquiv_symm_changeRing {A B : Type u} [CommRing A] [CommRing B
       (schemeYoneda _).map (ringTestMap C φ) ≫ uliftYonedaEquiv.symm x :=
   uliftYonedaEquiv_symm_map (ringTestMap C φ).op x
 
-/-- **The local lifting step of Proposition 5.2.** For an étale surjective chart `a : h_U → X`
-of a quasi-separated space from an affine scheme, there is `d > 0` such that every point of `X`
-with values in a complete local `C`-algebra `O` lifts to `U` over some finite free `O`-algebra of
-rank `d`. -/
-theorem exists_local_lift (hX : IsQuasiSeparated X) (ha : IsEtale a) (hs : IsSurjective a)
+/-- **The local lifting step of Proposition 5.2, with its finite étale extension.** For an étale
+surjective chart `a : h_U → X` of a quasi-separated space from an affine scheme, there is `d > 0`
+such that every point of `X` with values in a complete local `C`-algebra `O` lifts to `U` over
+some `O`-algebra that is étale and free of rank `d`. The algebra is a finite power of the
+extension of `exists_unramified_etale`. -/
+theorem exists_local_lift_etale (hX : IsQuasiSeparated X) (ha : IsEtale a) (hs : IsSurjective a)
     [IsAffine U.left] :
     ∃ d : ℕ, 0 < d ∧ ∀ (O : Type u) [CommRing O] [IsLocalRing O]
       [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [Algebra C O] (x : RingPoints C X O),
       ∃ (O' : Type u) (_ : CommRing O') (_ : Algebra O O') (_ : Algebra C O')
         (_ : IsScalarTower C O O') (_ : Basis (Fin d) O O') (u' : ringTest C O' ⟶ U),
-        (schemeYoneda _).map u' ≫ a =
-          (schemeYoneda _).map (ringTestMap C (IsScalarTower.toAlgHom C O O')) ≫
-            uliftYonedaEquiv.symm x := by
+        Algebra.Etale O O' ∧
+          (schemeYoneda _).map u' ≫ a =
+            (schemeYoneda _).map (ringTestMap C (IsScalarTower.toAlgHom C O O')) ≫
+              uliftYonedaEquiv.symm x := by
   obtain ⟨D, hD⟩ := exists_fibre_point a hX ha hs
   refine ⟨D.factorial, Nat.factorial_pos D, fun O _ _ _ _ x => ?_⟩
   let κ := IsLocalRing.ResidueField O
   obtain ⟨L, _, _, _, _, hL, hLs, hdeg, ū, hū⟩ :=
     hD κ (RingPoints.changeRing (IsScalarTower.toAlgHom C O κ) x)
-  obtain ⟨E, _, _, hE, b, ρ, hρs, hρ⟩ := exists_unramified (O := O) L
+  obtain ⟨E, _, _, hE, b, ρ, hEet, hρs, hρ⟩ := exists_unramified_etale (O := O) L
   let _ : Algebra C E := ((algebraMap O E).comp (algebraMap C O)).toAlgebra
   have : IsScalarTower C O E := IsScalarTower.of_algebraMap_eq fun _ => rfl
   let _ : Algebra E L := ρ.toAlgebra
@@ -285,12 +316,31 @@ theorem exists_local_lift (hX : IsQuasiSeparated X) (ha : IsEtale a) (hs : IsSur
   let bO : Basis (Fin D.factorial) O O' :=
     ((b.smulTower (Pi.basisFun E (Fin k))).reindex finProdFinEquiv).reindex (finCongr hk.symm)
   let diag : E →ₐ[C] O' := IsScalarTower.toAlgHom C E O'
+  have hO' : Algebra.Etale O O' := inferInstanceAs (Algebra.Etale O (Fin k → E))
   refine ⟨O', inferInstance, inferInstance, inferInstance, inferInstance, bO,
-    ringTestMap C diag ≫ uE, ?_⟩
+    ringTestMap C diag ≫ uE, hO', ?_⟩
   have hdiag : diag.comp (IsScalarTower.toAlgHom C O E) = IsScalarTower.toAlgHom C O O' := by
     ext r
     rfl
   rw [Functor.map_comp_assoc, huE, ← Functor.map_comp_assoc, ← ringTestMap_comp, hdiag]
+
+/-- **The local lifting step of Proposition 5.2.** For an étale surjective chart `a : h_U → X`
+of a quasi-separated space from an affine scheme, there is `d > 0` such that every point of `X`
+with values in a complete local `C`-algebra `O` lifts to `U` over some finite free `O`-algebra of
+rank `d`. This is `exists_local_lift_etale` without the étaleness conclusion. -/
+theorem exists_local_lift (hX : IsQuasiSeparated X) (ha : IsEtale a) (hs : IsSurjective a)
+    [IsAffine U.left] :
+    ∃ d : ℕ, 0 < d ∧ ∀ (O : Type u) [CommRing O] [IsLocalRing O]
+      [IsAdicComplete (IsLocalRing.maximalIdeal O) O] [Algebra C O] (x : RingPoints C X O),
+      ∃ (O' : Type u) (_ : CommRing O') (_ : Algebra O O') (_ : Algebra C O')
+        (_ : IsScalarTower C O O') (_ : Basis (Fin d) O O') (u' : ringTest C O' ⟶ U),
+        (schemeYoneda _).map u' ≫ a =
+          (schemeYoneda _).map (ringTestMap C (IsScalarTower.toAlgHom C O O')) ≫
+            uliftYonedaEquiv.symm x := by
+  obtain ⟨d, hd, h⟩ := exists_local_lift_etale a hX ha hs
+  refine ⟨d, hd, fun O _ _ _ _ x => ?_⟩
+  obtain ⟨O', instR, instA, instC, instT, b, u', -, hu'⟩ := h O x
+  exact ⟨O', instR, instA, instC, instT, b, u', hu'⟩
 
 end Lift
 

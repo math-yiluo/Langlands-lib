@@ -26,7 +26,7 @@ holds on representatives by definition (the private lemma
 
 ## The mass of the image of `K`
 
-The private lemma `compactOpenQuotientOrbit_measureReal` computes, for any closed
+The lemma `Langlands.Plancherel.measureReal_compactOpenQuotientOrbit` computes, for any closed
 subgroup `H` of `G`, compatible measures `μ`, `μH`, `ν` and compact open subgroup `K`,
 
 ```text

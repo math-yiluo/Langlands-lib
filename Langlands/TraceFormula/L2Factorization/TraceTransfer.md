@@ -35,7 +35,7 @@ type), `R` the right regular representation of `G(𝔸_F)` on the canonical `L²
 
 ### The operator splitting
 
-`exists_restrictedTest_split` assumes:
+`exists_restrictedTest_split_box` assumes:
 
 * every `U v` is compact (`hU`), the family `U` is uniformly integral (`IsUniformlyIntegral` of
   `extendFinite U`, `hUint`), and every adelic point has `v`-component in `U v` for all but
@@ -44,28 +44,29 @@ type), `R` the right regular representation of `G(𝔸_F)` on the canonical `L²
   `G(F_∞)`;
 * `Ebad` is a finite set of finite places with `μp p (U p) = 1` for every `p ∉ Ebad` (`hμU`).
 
-It concludes: there is a real `κ > 0` such that for every finite set `S ⊇ Ebad`, every
-`μinf`-integrable `finf`, all Schwartz–Bruhat `fs`, and `f = restrictedTest U finf fs S`
-integrable for `Measure.haar`,
+It concludes: there is a real `κ > 0` such that, first, for every set `C ⊆ G(F_∞)`,
+
+`haar{g | g_∞ ∈ C, g_v ∈ U v for all v} = μinf(C) · ∏_{p ∈ Ebad} μp p (U p) · κ`
+
+(the box identity, an equality in `[0, ∞]` with `κ` read as `ENNReal.ofReal κ`), and second, for
+every finite set `S ⊇ Ebad`, every `μinf`-integrable `finf`, all Schwartz–Bruhat `fs`, and
+`f = restrictedTest U finf fs S` integrable for `Measure.haar`,
 
 `R(f) = (∏_{q ∈ S} R_q(fs q)) ∘ R_∞(finf) ∘ κ · E_S`,
 
 where `R_q(fs q) = ∫ fs q (y) αq q y dμp q (y)` (`RestrictedTensor.heckeOperator`),
 `R_∞(finf) = ∫ finf(g) αinf g dμinf(g)`, the product runs over `S.toList`, and `E_S` is the
-orthogonal projection onto `tailFixed U S`. This is the Library's
-`RestrictedTensor.exists_uniformTailSplit` for `ν = Measure.haar` and the representation `R`,
-after rewriting `f` in the form used there.
+orthogonal projection onto `tailFixed U S`. This is `RestrictedTensor.exists_uniformTailSplit_box`
+for `ν = Measure.haar` and the representation `R`, after rewriting `f` in the form used there.
 
-The constant `κ` is determined by the identity: for the trivial one-dimensional representation,
-`finf = 1_C` with `C ⊆ G(F_∞)` compact and `fs p = 1_{U p}`, the identity reads
-`haar{g | g_∞ ∈ C, g_v ∈ U v for all v} = μinf(C) · ∏_{p ∈ S} μp p (U p) · κ`, and the product
-does not depend on `S ⊇ Ebad`. So `κ` is the volume of `∏_v U v` for `Measure.haar` relative to
-the product of `μinf` and the local measures `μp`, normalized by `μp p (U p) = 1` outside
-`Ebad`; the box identity is the one of `RestrictedTensor.exists_tailSplit`.
+So `κ` is the volume of `∏_v U v` for `Measure.haar` relative to the product of `μinf` and the
+local measures `μp`, normalized by `μp p (U p) = 1` outside `Ebad`: by the box identity for a
+compact neighbourhood `C` of `1` in `G(F_∞)`, where `0 < μinf(C) < ∞`, `κ` is determined by the
+measures. The box identity is the one of `RestrictedTensor.exists_tailSplit` for `Ebad`.
 
 ### The trace on an irreducible summand
 
-`exists_trace_restrictedTest` assumes, besides the hypotheses of `exists_restrictedTest_split`
+`exists_trace_restrictedTest_box` assumes, besides the hypotheses of `exists_restrictedTest_split_box`
 and that every `G(F_v)` at a finite place is totally disconnected (needed to form the
 distribution characters):
 
@@ -86,8 +87,9 @@ distribution characters):
   `U p y₀ U p` (`Hecke.HeckeAlgebra.Corner.doubleCoset`) acts on every `U p`-fixed vector
   `x ∈ P` by `∫ h(y) • αq p y x dμp p (y) = c • x` (`hHecke`).
 
-It concludes: with the constant `κ > 0` of `exists_restrictedTest_split`, for every finite
-`S ⊇ Ebad`, every `μinf`-integrable `finf`, all Schwartz–Bruhat `fs` with
+It concludes: there is a real `κ > 0` with the box identity of `exists_restrictedTest_split_box`
+(it is the constant of that theorem) such that for every finite `S ⊇ Ebad`, every
+`μinf`-integrable `finf`, all Schwartz–Bruhat `fs` with
 `f = restrictedTest U finf fs S` integrable for `Measure.haar`, if the compression of `R(f)` to
 `P` is trace class, then
 
@@ -112,3 +114,6 @@ subspace `E_S` contains `x₀` (because `compactTail U S ≤ compactTail U E₀`
 `G(F_q)`, `q ∈ S`, and its only closed subspaces invariant under them are `0` and `E_S`
 (`spherical_irreducible`, applied with `hHecke` at the places outside `S`). The trace induction
 `trace_compression_list` computes the `operatorTrace` of the compression to `E_S`.
+
+`exists_restrictedTest_split` and `exists_trace_restrictedTest` give the splitting and trace
+identities with a positive scalar `κ`. Their `_box` versions also compute its Haar normalization.

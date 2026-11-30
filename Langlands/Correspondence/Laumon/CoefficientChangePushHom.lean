@@ -12,9 +12,10 @@ condensed rings, weil-conjectures's `derivedUpperStarExtendScalarsPushHom a h` i
 
 For `a ≫ b = c` and the transitivity isomorphisms `T_c ≅ T_a ⋙ T_b`
 (`Mod.derivedExtendScalarsCompIso`), the (Pull) isomorphisms compose
-(`derivedUpperStarExtendScalarsIso_hom_app_of_coefficient_comp`). Pasting mates along
-`Lh^* ⊣ Rh_*` turns this into the composition law of the push comparisons
-(`derivedUpperStarExtendScalarsPushHom_app_of_coefficient_comp`): no flatness is assumed.
+(`derivedUpperStarExtendScalarsIso_hom_app_of_coefficient_comp`; restated with
+`coefficientChangeCompIso` as `derivedUpperStarExtendScalarsIso_hom_app_coefficientChangeCompIso`).
+Pasting mates along `Lh^* ⊣ Rh_*` turns this into the composition law of the push comparisons
+(`derivedUpperStarExtendScalarsPushHom_app_coefficientChangeCompIso`): no flatness is assumed.
 -/
 
 noncomputable section

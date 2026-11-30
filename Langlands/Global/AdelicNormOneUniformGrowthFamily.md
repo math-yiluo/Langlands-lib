@@ -11,6 +11,20 @@ norm-one differential words are bounded by powers of the same
 matrix height with one exponent. Each word has one constant for the
 whole compact family.
 
+`exists_norm_normOneDifferential_le_weightedDerivative` is the
+underlying pointwise comparison for a single function. For every
+linear combination \(D\) of norm-one differential words there is an
+element \(a\) of the adelic enveloping algebra such that, for every
+\(f\) in the space and every \(x \in G(\mathbb A)^1\),
+\[
+  |D f(x)| \le \bigl\| (a f)\,\|\cdot\|^{-R} \bigr\|_\infty \, \|x\|^R ,
+\]
+where \(\|\cdot\|\) is the matrix height, \(R\) the growth exponent of
+the space, and the supremum norm is that of the continuous linear map
+`weightedDerivativeCLM` for \(a\). Because `weightedDerivativeCLM` is a
+continuous linear map, the factor in front of \(\|x\|^R\) is a
+continuous seminorm of \(f\).
+
 ## Provenance
 
 Bernstein–Lapid, *On the meromorphic continuation of Eisenstein
@@ -57,3 +71,10 @@ with the supremum norm. Its image of the given compact set has
 bounded norm. The word comparison gives the resulting bound after
 restriction. The height has a uniform positive lower bound, which
 allows increasing the common exponent \(R\) to \(\max(R,0)\).
+
+`exists_norm_normOneDifferential_le_weightedDerivative` takes for
+\(a\) the same ambient combination of words. The word comparison
+identifies \(D f(x)\) with the value at \(x\) of \(a f\). That value,
+divided by \(\|x\|^R\), is one coordinate of the bounded function
+\((a f)\,\|\cdot\|^{-R}\), so it is at most its supremum norm. The
+height is positive, so multiplying by \(\|x\|^R\) gives the bound.

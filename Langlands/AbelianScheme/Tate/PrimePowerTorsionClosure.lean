@@ -130,7 +130,11 @@ section Connectedness
 variable {K : Type u} [Field K]
   (A : AbelianScheme (Spec (CommRingCat.of K))) (p : ℕ)
 
-private theorem connectedSpace_of_dense_eventually_fixed
+/-- A continuous surjective self-map of a noetherian space that fixes a point `e` and sends
+every point of a dense set to `e` after finitely many iterations forces the space to be
+connected: it permutes the finitely many connected components and every point of the dense
+set lies in the component of `e`. -/
+theorem connectedSpace_of_dense_iterate_fixed
     {X : Type*} [TopologicalSpace X] [NoetherianSpace X]
     (f : X → X) (hf : Continuous f) (hsurj : Function.Surjective f)
     (e : X) (he : f e = e) (T : Set X) (hT : Dense T)
@@ -227,7 +231,7 @@ theorem isConnected_closure_locus :
         exact ⟨⟨x, subset_closure hx⟩, hx, rfl⟩
     rw [himg]
   have : ConnectedSpace C :=
-    connectedSpace_of_dense_eventually_fixed F hF hFsurj E hFE _ hTdense (by
+    connectedSpace_of_dense_iterate_fixed F hF hFsurj E hFE _ hTdense (by
       rintro x ⟨n, t, ht, htx⟩
       refine ⟨n, Subtype.ext ?_⟩
       rw [hiter, ← htx, multiplication_prime_iterate_section, ht])

@@ -1,3 +1,4 @@
+import Langlands.Correspondence.Laumon.CohomologySheafConstructible
 import Langlands.Correspondence.Laumon.LocalTermsSwan
 import WeilConjectures.WeilSheaf.LisseLocusDimension
 
@@ -83,15 +84,6 @@ theorem exists_isZero_curveCohomologySheaf (K : Dᵇc(X)⟦Profinite.padicAlgClR
     ∃ a b : ℤ, ∀ i : ℤ, (i < a ∨ b < i) → IsZero (curveCohomologySheaf ℓ X K i) := by
   obtain ⟨⟨a, b, h⟩, -⟩ := (ProEtale.mem_boundedConstructible_iff _ _).1 K.property
   exact ⟨a, b, fun i hi ↦ Functor.map_isZero _ (h i hi)⟩
-
-/-- The cohomology sheaves of a bounded constructible complex on a Noetherian scheme are
-constructible. -/
-theorem isAdicConstructibleSheaf_curveCohomologySheaf [TopologicalSpace.NoetherianSpace X]
-    (K : Dᵇc(X)⟦Profinite.padicAlgClRingObj ℓ⟧) (i : ℤ) :
-    ProEtale.IsAdicConstructibleSheaf (curveCohomologySheaf ℓ X K i) := by
-  obtain ⟨-, h⟩ := (ProEtale.mem_boundedConstructible_iff _ _).1 K.property
-  refine ProEtale.isAdicConstructibleSheaf_of_isConstructibleModuleObject ?_
-  exact (h i).of_iso ((ProEtale.adicSheafEquivCondensedMod ℓ X).counitIso.app _).symm
 
 variable [IsIntegral X]
 

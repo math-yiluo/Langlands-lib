@@ -29,7 +29,7 @@ Let `K` be a bounded constructible `ℓ`-adic complex on a scheme `X`.
 
 - `exists_isZero_curveCohomologySheaf`: there are integers `a` and `b` such that `𝓗^i K = 0` for `i < a` and
   `i > b`, by the definition of bounded constructible complexes.
-- `isAdicConstructibleSheaf_curveCohomologySheaf`: on a Noetherian scheme each `𝓗^i K` is a
+- `isAdicConstructibleSheaf_curveCohomologySheaf` in `CohomologySheafConstructible`: on a Noetherian scheme each `𝓗^i K` is a
   constructible `ℓ`-adic sheaf (weil-conjectures'
   `isAdicConstructibleSheaf_of_isConstructibleModuleObject`).
 

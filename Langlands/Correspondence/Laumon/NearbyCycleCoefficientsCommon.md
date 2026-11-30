@@ -11,7 +11,7 @@ a coefficient change `a : Λ ⟶ Λ'` the derived extension of scalars `T_a`.
 
 ## Statements
 
-- `isAffineHom_traitNearbyModel_j` (instance). The generic inclusion `j` of
+- `isAffineHom_traitNearbyModel_j` (instance in `TraitNearbyModelAffine`). The generic inclusion `j` of
   `traitNearbyModel ι f` is an affine morphism.
 - `quasiSeparated_traitNearbyModel_j` (instance). `j` is quasi-separated. With the previous
   instance, `j` is quasi-compact and quasi-separated, as the rational invertibility theorems of

@@ -1,5 +1,15 @@
 # Order at one of the partial cuspidal pair L-function from the completed poles
 
+`Langlands.Global.cuspidalPartialPairOrderOneAt_of_pairPole` proves the
+fieldwise assertion `CuspidalPartialPairOrderOneAt.{u, uQ} F` for one number field `F`
+with compact adelic quotient from two hypotheses at that same field: the completed pole
+profile `CuspidalPairPoleAt.{u, u} F` and boundary nonvanishing
+`CuspidalPairBoundaryNonvanishingAt.{u, uQ} F`. The proof below is carried out at a fixed
+field and uses nothing about other fields, so the same argument serves a single class of
+fields, such as the totally complex ones. The unrestricted implication
+`cuspidalPartialPairOrderOne_of_pairPole` applies the fieldwise theorem at each number
+field, specializing the global premises with `cuspidalPairPoleAt_of_statement`.
+
 `Langlands.Global.CuspidalPartialPairOrderOneFromPairPole` is the implication
 
 ```

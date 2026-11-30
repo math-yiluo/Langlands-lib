@@ -44,3 +44,5 @@ version, Chapter V, §3, Theorem (5.30), printed p.84 / PDF p.88, registered as
 application specializes to algebraically closed characteristic-zero fields.
 The finite connected-component argument is the implemented route, rather
 than a claim to reproduce the literature proof verbatim.
+
+`connectedSpace_of_dense_iterate_fixed` proves connectedness of a Noetherian space when a continuous surjection fixes a point and every element of a dense set eventually maps to that point. The induced permutation of the finite set of connected components puts the dense set in the component of the fixed point.

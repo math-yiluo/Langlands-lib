@@ -31,7 +31,8 @@ attribute [local instance]
   DynamicOppositeStandardIntertwining.centralizerAffine
   DynamicOppositeStandardIntertwining.dynamicOppositeStandardIntertwiningTopologicalSpace2
 
-private theorem continuous_projection_of_eq
+/-- Continuity of a Levi projection depends only on the three subgroups. -/
+theorem continuous_projection_of_eq
     {H : Type u} [Group H] [TopologicalSpace H]
     {P M U P' M' U' : Subgroup H}
     (eP : P = P') (eM : M = M') (eU : U = U')

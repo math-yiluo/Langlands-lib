@@ -1,29 +1,8 @@
 import Langlands.Covering.KazhdanPatterson.HilbertPushoutCovers
 import Langlands.Covering.KazhdanPatterson.RealKPSpinPullback
+import Langlands.KTheory.MilnorK2Laws
 
 /-! # Comparing the real spin cover with the arithmetic type A pushouts -/
-
-namespace Langlands.KTheory.MilnorK2
-
-variable {F A : Type*} [Field F] [CommGroup A]
-
-/-- The symbols determine a homomorphism on Milnor `K₂`. -/
-theorem hom_ext {f g : MilnorK2 F →* A}
-    (h : ∀ a b : Fˣ, f (symbol F a b) = g (symbol F a b)) : f = g := by
-  apply MonoidHom.ext
-  intro k
-  obtain ⟨t, rfl⟩ := ofTensor_surjective (F := F) k
-  let x := Multiplicative.toAdd t
-  change f (ofTensor F (Multiplicative.ofAdd x)) = g (ofTensor F (Multiplicative.ofAdd x))
-  clear_value x
-  induction x using TensorProduct.inductionOn with
-  | tmul a b => exact h a.toMul b.toMul
-  | add x y hx hy =>
-    change f (ofTensor F (Multiplicative.ofAdd x * Multiplicative.ofAdd y)) =
-      g (ofTensor F (Multiplicative.ofAdd x * Multiplicative.ofAdd y))
-    simp only [map_mul, hx, hy]
-
-end Langlands.KTheory.MilnorK2
 
 namespace Langlands.KazhdanPatterson
 

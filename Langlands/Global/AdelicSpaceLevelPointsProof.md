@@ -24,8 +24,10 @@ coefficients along the isomorphism, which is bijective, and the product map of
 In the general product theorem, the local lifts have finite free algebras of one positive
 rank. The tensor-square comparison and separatedness identify the descent datum, and the
 fppf sheaf condition descends the assembled point. Conrad instead uses cyclic unramified
-extensions over the local integer rings and étale descent; no cyclic action or étaleness of
-the product cover is asserted or needed by this implementation. Completeness of a factor
+extensions over the local integer rings and étale descent; the descent here needs no cyclic
+action and no étaleness: its cover is finite free of positive rank. That the lifting
+algebras and their product can also be chosen finite étale is proved separately, in
+`productPointsFiniteEtaleLift`. Completeness of a factor
 here means completeness for its maximal ideal, so fields use the zero ideal.
 
 ## Declarations

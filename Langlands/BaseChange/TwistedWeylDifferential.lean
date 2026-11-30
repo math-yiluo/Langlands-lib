@@ -21,11 +21,6 @@ local notation "MF" => Matrix (Fin n) (Fin n) F
 local notation "ME" => Matrix (Fin n) (Fin n) E
 local notation "MK" => Matrix (Fin n) (Fin n) K
 
-private theorem linearAdjoint_apply {B : Type*} [Field B]
-    (g : GeneralLinear n B) (x : Matrix (Fin n) (Fin n) B) :
-    linearAdjoint g x = g.val * x * g⁻¹.val := by
-  simp [linearAdjoint, mul_assoc]
-
 private def linearAdjointHom (K : Type*) [Field K] (n : ℕ) :
     GeneralLinear n K →* Module.End K (Matrix (Fin n) (Fin n) K) where
   toFun := linearAdjoint

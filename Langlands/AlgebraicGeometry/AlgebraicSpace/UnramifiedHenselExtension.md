@@ -6,7 +6,10 @@ literature. Conrad uses unramified extensions of the local integer rings (printe
 module supplies their henselianity for any complete local ring. Its general lemmas require
 only irreducible reduction and assert locality, completeness and henselianity; they do not
 assert étaleness. The application in `ProductPointsLocalLift` lifts a separable residue
-extension, but uses only the finite free basis, henselianity and residue-field surjection.
+extension, so there the monic polynomial has irreducible separable reduction and the
+extension is étale, by
+`ProductPointsFiniteEtale.separable_of_reduction` and
+`ProductPointsFiniteEtale.etale_adjoinRoot`.
 
 ## Declarations
 

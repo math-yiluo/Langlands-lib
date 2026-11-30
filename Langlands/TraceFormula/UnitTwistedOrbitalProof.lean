@@ -1,3 +1,4 @@
+import Langlands.Representation.Plancherel.CompactOpenQuotientOrbitVolume
 import Langlands.TraceFormula.UnitTwistedOrbitalStatement
 import Langlands.Analysis.Local.QuotientCompactOpenOrbitProof
 import Langlands.Analysis.Local.QuotientMass
@@ -48,46 +49,6 @@ private theorem compactOpenQuotientOrbit_subset_twistedSupport
 
 variable [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
 
-/-- For a closed subgroup `H`, the image of a compact open subgroup `K` in the quotient has
-mass `μ(K) / μH(H ∩ K)` for compatible measures. -/
-private theorem compactOpenQuotientOrbit_measureReal {H : Subgroup G}
-    (hH : IsClosed (H : Set G)) (K : OpenSubgroup G) (hK : IsCompact (K : Set G))
-    (μ : Measure G) (μH : Measure H)
-    [μH.IsMulRightInvariant] [IsFiniteMeasureOnCompacts μH] [μH.IsOpenPosMeasure]
-    [MeasurableSpace (LeftQuotient H)] [BorelSpace (LeftQuotient H)]
-    (ν : Measure (LeftQuotient H)) (hν : IsCompatible H μ μH ν) :
-    (ν (compactOpenQuotientOrbit H K)).toReal =
-      (μ (K : Set G)).toReal / (μH (Subtype.val ⁻¹' (K : Set G))).toReal := by
-  let Ω := compactOpenQuotientOrbit H K
-  let c := (μH (Subtype.val ⁻¹' (K : Set G))).toReal
-  let A := (K : Set G).indicator (fun _ => (1 : ℂ))
-  have hcOpen : IsOpen (Subtype.val ⁻¹' (K : Set G) : Set H) :=
-    K.isOpen.preimage continuous_subtype_val
-  have hcCompact : IsCompact (Subtype.val ⁻¹' (K : Set G) : Set H) :=
-    hH.isClosedEmbedding_subtypeVal.isCompact_preimage hK
-  have hcpos : 0 < c :=
-    ENNReal.toReal_pos (hcOpen.measure_pos μH ⟨1, K.one_mem⟩).ne' hcCompact.measure_lt_top.ne
-  have hAclopen : IsClopen (K : Set G) := ⟨K.isClosed, K.isOpen⟩
-  have hACont : Continuous A := hAclopen.continuous_indicator continuous_const
-  have hASupp : HasCompactSupport A :=
-    HasCompactSupport.of_support_subset_isCompact hK Set.support_indicator_subset
-  have hav : quotientAverage H μH A = fun z => (c : ℂ) * Ω.indicator (fun _ => 1) z := by
-    funext z
-    have hz := quotientAverage_compactOpen_leftCoset_indicator H μH K (1 : G) z
-    simp only [inv_one, one_mul, mul_one] at hz
-    change quotientAverage H μH A z = Ω.indicator (fun _ => (c : ℂ)) z at hz
-    rw [hz]
-    by_cases h : z ∈ Ω <;> simp [h]
-  have hintegral := hν.integral_formula A hACont hASupp
-  rw [hav, integral_const_mul,
-    integral_indicator_const _ (isOpen_compactOpenQuotientOrbit H K).measurableSet,
-    measureReal_def, Complex.real_smul, mul_one] at hintegral
-  change (c : ℂ) * ((ν Ω).toReal : ℂ) =
-    ∫ g, (K : Set G).indicator (fun _ => (1 : ℂ)) g ∂μ at hintegral
-  rw [integral_indicator_const _ K.isOpen.measurableSet, measureReal_def,
-    Complex.real_smul, mul_one, ← Complex.ofReal_mul] at hintegral
-  exact (eq_div_iff hcpos.ne').mpr ((mul_comm _ _).trans (Complex.ofReal_injective hintegral))
-
 /-- The coset property makes the twisted orbital integral of the subgroup
 indicator the ratio of the group and stabilizer masses. -/
 theorem unitTwistedOrbitalIntegral : UnitTwistedOrbitalIntegralStatement.{u} := by
@@ -108,7 +69,7 @@ theorem unitTwistedOrbitalIntegral : UnitTwistedOrbitalIntegralStatement.{u} := 
   simp only [twistedOrbitalIntegral, unitOrbitFunction_eq_indicator, horbit]
   refine ⟨(integrable_indicator_iff hΩopen.measurableSet).mpr (integrableOn_const hΩfin), ?_⟩
   rw [integral_indicator_const _ hΩopen.measurableSet, measureReal_def, Complex.real_smul,
-    mul_one, compactOpenQuotientOrbit_measureReal (isClosed_twistedCentralizer θ hθ δ) J
+    mul_one, Langlands.Plancherel.measureReal_compactOpenQuotientOrbit (isClosed_twistedCentralizer θ hθ δ) J
       hKc μ μC ν hν]
   rfl
 
@@ -148,7 +109,7 @@ theorem twistedCoset_of_unitTwistedOrbitalIntegral
   have hSub : Ω ⊆ S := compactOpenQuotientOrbit_subset_twistedSupport θ δ J hδ hθK
   have hMass : (ν Ω).toReal =
       (μ (K : Set G)).toReal / (μC (Subtype.val ⁻¹' (K : Set G))).toReal :=
-    compactOpenQuotientOrbit_measureReal hC J hKc μ μC ν hν
+    Langlands.Plancherel.measureReal_compactOpenQuotientOrbit hC J hKc μ μC ν hν
   obtain ⟨hΩpos, hΩfin⟩ := hν.compactOpenQuotientOrbit_mass J hKc
   rw [twistedOrbitalIntegral, unitOrbitFunction_eq_indicator] at hIntegral
   change (∫ z, S.indicator (fun _ => (1 : ℂ)) z ∂ν) =

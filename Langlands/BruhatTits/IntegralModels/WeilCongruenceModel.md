@@ -35,3 +35,5 @@ multiplication of the units in the second coordinate.
 
 - Literature ID `kaletha-prasad-2023-bruhat-tits-new-approach`
 - SHA-256 `05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732`
+
+`integralPoint_val` computes the generic value of an integral section from its second coordinate.

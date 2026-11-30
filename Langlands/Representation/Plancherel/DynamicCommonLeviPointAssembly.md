@@ -45,3 +45,5 @@ The source-level analytic target comes from J.-L. Waldspurger,
 2003, IV.1.1, printed pp. 276–278, registered as
 `waldspurger-2003-plancherel`. This module adds no independent claim about that
 theorem: both analytic propositions remain premises here.
+
+`continuous_projection_of_eq` transports continuity of a Levi projection across equalities of the parabolic, Levi and unipotent subgroups.

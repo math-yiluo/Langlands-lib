@@ -1,0 +1,9 @@
+# Comparing the scalar extension of the selected affine atlas
+
+The affine atlas retains the least radius index for each distinct chart range. Analytic scalar extension retains these selected indices and extends their actual bounded quotient algebras. Over complete nontrivially normed ultrametric fields $K\to L$, `selectedExtendedGluingHomeomorph` identifies the point space of this extended atlas with the scalar extension of the entire cofinal chart gluing. The map inserts each selected chart at its original index. Two retained charts lie inside a common retained chart, which gives injectivity by injectivity of the inclusion into the gluing.
+
+For any original radius the equal-range bounded equivalence identifies its quotient algebra with that of its selected representative. Extend this equivalence to $L$. Its map on spectra lifts the original-radius chart to the selected gluing, and agreement of the bounded restrictions from a common larger radius proves the lift identity. These continuous chart lifts prove surjectivity and continuity of the inverse.
+
+`extendedAtlasBaseChangeHomeomorph` composes the selection comparison with the affine base-change homeomorphism. On points its projection to the original atlas is the restriction of multiplicative seminorms along $a\mapsto 1\otimes a$, and the image of each retained chart is exactly the original radius bound on the base-changed coordinates. These are statements about the actual quotient topologies and their charts.
+
+Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields* (1990), Theorem 3.4.1 and Remark 3.4.2, pp. 63–64, constructs the affine spaces and their seminorm descriptions using bounded charts. Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), §1.4, p. 30 and Proposition 2.6.1, p. 51, constructs the ground-field extension and states the analytification compatibility in its relative setting.

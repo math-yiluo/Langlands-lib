@@ -1,3 +1,4 @@
+import Langlands.AbelianScheme.Tate.PrimePowerTorsionClosure
 import Langlands.AbelianScheme.Tate.TwoPowerTorsionClosure
 import Langlands.AbelianScheme.Tate.TwoPowerTorsionClosureConnectedStatement
 import Langlands.AlgebraicGeometry.LocallyNoetherianConnectedComponentOpenProof
@@ -14,40 +15,6 @@ open scoped CategoryTheory.MonObj
 namespace Langlands.AbelianScheme.Tate
 
 universe u
-
-private theorem connectedSpace_of_dense_eventually_fixed
-    {X : Type*} [TopologicalSpace X] [NoetherianSpace X]
-    (f : X → X) (hf : Continuous f) (hsurj : Function.Surjective f)
-    (e : X) (he : f e = e) (T : Set X) (hT : Dense T)
-    (hkill : ∀ x ∈ T, ∃ n : ℕ, f^[n] x = e) : ConnectedSpace X := by
-  classical
-  let : DiscreteTopology (ConnectedComponents X) :=
-    ConnectedComponents.discreteTopology_iff.mpr fun x =>
-      Langlands.AlgebraicGeometry.isOpen_connectedComponent_of_noetherianSpace x
-  let : Finite (ConnectedComponents X) := finite_of_compact_of_discrete
-  let g := hf.connectedComponentsMap
-  have hginj : Function.Injective g :=
-    Finite.injective_iff_surjective.mpr (hf.connectedComponentsMap_surjective hsurj)
-  have hiter (n : ℕ) (x : X) :
-      g^[n] (ConnectedComponents.mk x) = ConnectedComponents.mk (f^[n] x) := by
-    induction n with
-    | zero => rfl
-    | succ n ih =>
-      rw [Function.iterate_succ_apply', ih, Function.iterate_succ_apply']
-      exact hf.connectedComponentsMap_mk _
-  have hfixed (n : ℕ) : f^[n] e = e := by
-    induction n with
-    | zero => rfl
-    | succ n ih => rw [Function.iterate_succ_apply', ih, he]
-  have hsub : T ⊆ connectedComponent e := by
-    intro x hx
-    obtain ⟨n, hn⟩ := hkill x hx
-    apply ConnectedComponents.coe_eq_coe'.mp
-    apply hginj.iterate n
-    rw [hiter, hiter, hn, hfixed]
-  apply connectedSpace_iff_connectedComponent.mpr
-  refine ⟨e, Set.eq_univ_of_forall fun x => ?_⟩
-  exact (closure_minimal hsub isClosed_connectedComponent) (hT x)
 
 variable {K : Type u} [Field K]
   (A : AbelianScheme (Spec (CommRingCat.of K)))
@@ -115,7 +82,7 @@ theorem isConnected_closure_twoPowerTorsionLocus :
         exact ⟨⟨x, subset_closure hx⟩, hx, rfl⟩
     rw [himg]
   have : ConnectedSpace C :=
-    connectedSpace_of_dense_eventually_fixed F hF hFsurj E hFE _ hTdense (by
+    PrimePowerTorsion.connectedSpace_of_dense_iterate_fixed F hF hFsurj E hFE _ hTdense (by
       rintro x ⟨n, t, ht, htx⟩
       refine ⟨n, Subtype.ext ?_⟩
       rw [hiter, ← htx, multiplication_two_iterate_section, ht])

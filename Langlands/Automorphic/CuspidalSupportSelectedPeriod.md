@@ -15,6 +15,13 @@ operator algebra. The vanishing of strict refinements transfers to the
 actual finite-smooth constant terms using the equivalence of the adelic
 matrix models.
 
+`exists_cuspidalSupportSelectedPeriod_selectedVector` proves the stronger
+`HasSelectedCuspidalSupportPeriod`, which adds `HasSelectedBlockVector F Q B.cuts`
+for the block shape `B` of the period. This is the vector of
+`exists_cuspidalBlockTermSource_selectedVector`, unchanged when the block
+sizes are rewritten as successors. `exists_cuspidalSupportSelectedPeriod`
+follows by forgetting the vector.
+
 The construction combines the minimal parabolic step and the application
 of Lemma 6 in Langlands, *On the notion of an automorphic representation*,
 Corvallis Part I (1979), printed pp. 204–205 (PDF pp. 199–200), proof of

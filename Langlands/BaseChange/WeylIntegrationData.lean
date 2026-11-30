@@ -23,6 +23,11 @@ def linearAdjoint (γ : GeneralLinear n F) : Module.End F (Matrix (Fin n) (Fin n
   (LinearMap.mulLeft F (γ : Matrix (Fin n) (Fin n) F)).comp
     (LinearMap.mulRight F ((γ⁻¹ : GeneralLinear n F) : Matrix (Fin n) (Fin n) F))
 
+/-- The matrix adjoint action is conjugation. -/
+theorem linearAdjoint_apply (x : GeneralLinear n F) (a : Matrix (Fin n) (Fin n) F) :
+    linearAdjoint x a = x.val * a * x⁻¹.val := by
+  simp [linearAdjoint, mul_assoc]
+
 /-- The coefficient of `X^n` in the characteristic polynomial of `Ad(γ) - 1`.
 This is `D_G(γ)` of Henniart–Lemaire, II.2.10. -/
 noncomputable def weylDiscriminant (γ : GeneralLinear n F) : F :=

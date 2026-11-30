@@ -61,3 +61,5 @@ and \(J=\mathfrak m_\ell^{er}\) gives \(e(1\otimes\mathfrak m_\ell^{er})\).
 
 - Literature ID `kaletha-prasad-2023-bruhat-tits-new-approach`
 - SHA-256 `05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732`
+
+`first_lieCoefficient_inclusion` computes the first coefficient of a tangent vector in the kernel as zero.

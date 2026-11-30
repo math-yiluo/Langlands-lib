@@ -419,7 +419,8 @@ def toAmbient : (integralModel A K J B e a ha hJ).Hom (WeilGm.integralModel A K 
     rw [← Category.assoc (GroupScheme.kernelBaseChangeIso (p) (quotient A J)).hom,
       GroupScheme.kernelBaseChangeIso_hom_ι]
 
-private theorem integralPoint_val (x : (integralModel A K J B e a ha hJ).integralSections) :
+/-- The generic coefficient of an integral section is the image of its second coordinate. -/
+theorem integralPoint_val (x : (integralModel A K J B e a ha hJ).integralSections) :
     (WeilGm.rationalUnitsEquiv K B ((integralModel A K J B e a ha hJ).integralPointMap x) : B) =
       e (1 ⊗ₜ second A J ((WeilGm.sectionUnitsEquiv (CommRingCat.of A) D
         (rationalPoints.map (GroupScheme.kernelι (quotient A J)) x) : D))) := by

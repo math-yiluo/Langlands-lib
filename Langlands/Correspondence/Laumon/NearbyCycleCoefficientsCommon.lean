@@ -1,3 +1,4 @@
+import Langlands.Correspondence.Laumon.TraitNearbyModelAffine
 import Langlands.Correspondence.Laumon.NearbyCycleCoefficients
 import Langlands.Correspondence.Laumon.ExtendScalarsPushComparison
 import WeilConjectures.SixFunctors.ProEtale.ModuleObject.BaseChangeTheorems.CoefficientChangeIntegralRational
@@ -29,22 +30,6 @@ open AlgebraicGeometry.ProEtale AlgebraicGeometry.ProEtale.CondensedRing
 
 variable {k : Type u} [Field k] {A : Type u} [CommRing A] {ι : A →+* endStrictRing k}
   {X : Scheme.{u}} (f : X ⟶ Spec (.of A))
-
-/-- The generic inclusion `j` of the nearby-cycles model of the chart is affine: it is the
-composite of two base changes of morphisms of affine schemes. -/
-instance isAffineHom_traitNearbyModel_j : IsAffineHom (traitNearbyModel ι f).j := by
-  have h₁ : IsAffineHom (pullback.fst (strictChartGenericPoint ι f)
-      (Spec.map (CommRingCat.ofHom
-        (algebraMap (endUnramifiedField k) (endGenericClosure k))))) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
-      (IsPullback.of_hasPullback _ _).flip (isAffineHom_of_isAffine _)
-  have h₂ : IsAffineHom (pullback.fst (strictChartStructure ι f) (strictTraitGenericPoint k)) :=
-    MorphismProperty.IsStableUnderBaseChange.of_isPullback (P := @IsAffineHom)
-      (IsPullback.of_hasPullback _ _).flip (isAffineHom_of_isAffine _)
-  exact inferInstanceAs (IsAffineHom (pullback.fst (strictChartGenericPoint ι f)
-      (Spec.map (CommRingCat.ofHom
-        (algebraMap (endUnramifiedField k) (endGenericClosure k)))) ≫
-    pullback.fst (strictChartStructure ι f) (strictTraitGenericPoint k)))
 
 /-- The generic inclusion `j` of the nearby-cycles model of the chart is quasi-separated, being
 affine. -/

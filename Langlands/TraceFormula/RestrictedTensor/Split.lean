@@ -24,8 +24,9 @@ factor of `G(F_∞) × ∏_{p ∈ Σ} G(F_p)`) such that
 * the box `{g | g_∞ ∈ C, g_v ∈ U v for all v}` has measure `μ∞(C) · ∏_{p ∈ Σ} μ_p(U p) · κ`.
 
 `exists_uniformTailSplit`: if `μ_p (U p) = 1` for `p` outside a finite set `Ebad`, one `κ > 0`
-satisfies the operator identity for all finite `Σ ⊇ Ebad`. The general splitting identity is
-`integrate_split`.
+satisfies the operator identity for all finite `Σ ⊇ Ebad`; by `exists_uniformTailSplit_box`,
+this `κ` can be chosen to satisfy the box identity for `Ebad` as well. The general splitting
+identity is `integrate_split`.
 -/
 
 noncomputable section
@@ -510,10 +511,73 @@ theorem exists_tailSplit
     rfl
 
 open scoped Classical in
+/-- **A uniform splitting constant with its box identity.** Under the hypotheses of
+`exists_tailSplit`, if `μp p (U p) = 1` for all `p ∉ Ebad`, one constant `κ > 0` satisfies the
+box identity of `exists_tailSplit` for `Ebad`,
+`ν {g | g_∞ ∈ C, g_v ∈ U v for all v} = μinf C · ∏_{p ∈ Ebad} μp p (U p) · κ` for every set
+`C`, and the operator identity of `exists_tailSplit` for all finite sets `places ⊇ Ebad`. The
+constant is that of `exists_tailSplit` for `Ebad`; the proof compares the box identities for
+`places` and for `Ebad` on a compact neighbourhood of `1` in `G(F_∞)`. -/
+theorem exists_uniformTailSplit_box
+    (hUc : ∀ v, IsCompact (U v : Set (PlaceGroupPoints F G (.inr v))))
+    (hint : IsUniformlyIntegral F G (extendFinite F G fun v => (U v).toSubgroup))
+    (hev : ∀ g : Adeles, ∀ᶠ v : Langlands.Global.FinitePlace F in Filter.cofinite,
+      atPlace F G (.inr v) g ∈ U v)
+    (μp : ∀ v : Langlands.Global.FinitePlace F, Measure (PlaceGroupPoints F G (.inr v)))
+    [∀ v, (μp v).IsHaarMeasure]
+    (μinf : Measure (InfiniteAdelicGroupPoints F G)) [μinf.IsHaarMeasure]
+    (ν : Measure Adeles) [ν.IsHaarMeasure] (Ebad : Finset (Langlands.Global.FinitePlace F))
+    (hμU : ∀ p ∉ Ebad, μp p (U p) = 1) :
+    ∃ κ : ℝ, 0 < κ ∧
+      (∀ C : Set (InfiniteAdelicGroupPoints F G),
+        ν {g | infinite F G g ∈ C ∧ ∀ v, atPlace F G (.inr v) g ∈ U v} =
+          μinf C * (∏ p ∈ Ebad, μp p (U p)) * ENNReal.ofReal κ) ∧
+      ∀ places : Finset (Langlands.Global.FinitePlace F), Ebad ⊆ places →
+      ∀ (E : Type uE) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+        (π : Adeles →* (E →L[ℂ] E)) (hπn : ∀ a x, ‖π a x‖ = ‖x‖)
+        (hπc : ∀ x, Continuous fun a => π a x)
+        (finf : InfiniteAdelicGroupPoints F G → ℂ) (hfinf : Integrable finf μinf)
+        (w : ∀ p : Langlands.Global.FinitePlace F, SchwartzBruhat (PlaceGroupPoints F G (.inr p)))
+        (hf : Integrable (fun g => finf (infinite F G g) *
+            (∏ p : places, w p.1 (atPlace F G (.inr p.1) g)) *
+            Set.indicator {g' : Adeles | ∀ v, v ∉ places → atPlace F G (.inr v) g' ∈ U v}
+              (fun _ => (1 : ℂ)) g) ν),
+        Analysis.integratedIsometricAction ν π hπn (fun x => (hπc x).aestronglyMeasurable) _
+            hf =
+          (places.toList.map fun p => heckeOperator (μp p) π (ofPlace F G (.inr p)) hπn
+              (fun x => (hπc x).comp (continuous_ofPlace F G _)) (w p)).prod ∘L
+            (Analysis.integratedIsometricAction μinf (π.comp (ofInfinite F G).toMonoidHom)
+                (fun _ x => hπn _ x)
+                (fun x => ((hπc x).comp (ofInfinite F G).continuous).aestronglyMeasurable)
+                finf hfinf ∘L
+              ((κ : ℂ) • tailProjection U π places)) := by
+  obtain ⟨κ₀, hκ₀, hbox₀, -⟩ := exists_tailSplit.{u, uE} U hUc hint hev μp μinf ν Ebad
+  refine ⟨κ₀, hκ₀, hbox₀, fun places hsub => ?_⟩
+  obtain ⟨κ, hκ, hbox, hop⟩ := exists_tailSplit U hUc hint hev μp μinf ν places
+  obtain ⟨C, hCc, hC1⟩ := exists_compact_mem_nhds (1 : InfiniteAdelicGroupPoints F G)
+  have hprod : (∏ p ∈ places, μp p (U p)) = ∏ p ∈ Ebad, μp p (U p) :=
+    (Finset.prod_subset hsub fun p _ hp => hμU p hp).symm
+  have hpos : ∀ p, μp p (U p) ≠ 0 := fun p =>
+    ((U p).isOpen.measure_pos (μp p) ⟨1, (U p).one_mem⟩).ne'
+  have hfin : ∀ p, μp p (U p) ≠ ⊤ := fun p => ((hUc p).measure_lt_top).ne
+  have hX0 : μinf C * (∏ p ∈ Ebad, μp p (U p)) ≠ 0 :=
+    mul_ne_zero (MeasureTheory.Measure.measure_pos_of_mem_nhds μinf hC1).ne'
+      (Finset.prod_ne_zero_iff.mpr fun p _ => hpos p)
+  have hXt : μinf C * (∏ p ∈ Ebad, μp p (U p)) ≠ ⊤ :=
+    ENNReal.mul_ne_top hCc.measure_lt_top.ne (ENNReal.prod_ne_top fun p _ => hfin p)
+  have heq : ENNReal.ofReal κ = ENNReal.ofReal κ₀ := by
+    have h1 := hbox C
+    rw [hbox₀ C, hprod] at h1
+    exact ((ENNReal.mul_right_inj hX0 hXt).mp h1).symm
+  have hκeq : κ = κ₀ := (ENNReal.ofReal_eq_ofReal_iff hκ.le hκ₀.le).mp heq
+  subst hκeq
+  exact hop
+
+open scoped Classical in
 /-- **A uniform splitting constant.** Under the hypotheses of `exists_tailSplit`, if
 `μp p (U p) = 1` for all `p ∉ Ebad`, one constant `κ > 0` satisfies the operator identity of
-`exists_tailSplit` for all finite sets `places ⊇ Ebad`. The proof compares the box identities
-for `places` and for `Ebad` on a compact neighbourhood of `1` in `G(F_∞)`. -/
+`exists_tailSplit` for all finite sets `places ⊇ Ebad` (the operator part of
+`exists_uniformTailSplit_box`). -/
 theorem exists_uniformTailSplit
     (hUc : ∀ v, IsCompact (U v : Set (PlaceGroupPoints F G (.inr v))))
     (hint : IsUniformlyIntegral F G (extendFinite F G fun v => (U v).toSubgroup))
@@ -543,27 +607,8 @@ theorem exists_uniformTailSplit
                 (fun x => ((hπc x).comp (ofInfinite F G).continuous).aestronglyMeasurable)
                 finf hfinf ∘L
               ((κ : ℂ) • tailProjection U π places)) := by
-  obtain ⟨κ₀, hκ₀, hbox₀, -⟩ := exists_tailSplit.{u, uE} U hUc hint hev μp μinf ν Ebad
-  refine ⟨κ₀, hκ₀, fun places hsub => ?_⟩
-  obtain ⟨κ, hκ, hbox, hop⟩ := exists_tailSplit U hUc hint hev μp μinf ν places
-  obtain ⟨C, hCc, hC1⟩ := exists_compact_mem_nhds (1 : InfiniteAdelicGroupPoints F G)
-  have hprod : (∏ p ∈ places, μp p (U p)) = ∏ p ∈ Ebad, μp p (U p) :=
-    (Finset.prod_subset hsub fun p _ hp => hμU p hp).symm
-  have hpos : ∀ p, μp p (U p) ≠ 0 := fun p =>
-    ((U p).isOpen.measure_pos (μp p) ⟨1, (U p).one_mem⟩).ne'
-  have hfin : ∀ p, μp p (U p) ≠ ⊤ := fun p => ((hUc p).measure_lt_top).ne
-  have hX0 : μinf C * (∏ p ∈ Ebad, μp p (U p)) ≠ 0 :=
-    mul_ne_zero (MeasureTheory.Measure.measure_pos_of_mem_nhds μinf hC1).ne'
-      (Finset.prod_ne_zero_iff.mpr fun p _ => hpos p)
-  have hXt : μinf C * (∏ p ∈ Ebad, μp p (U p)) ≠ ⊤ :=
-    ENNReal.mul_ne_top hCc.measure_lt_top.ne (ENNReal.prod_ne_top fun p _ => hfin p)
-  have heq : ENNReal.ofReal κ = ENNReal.ofReal κ₀ := by
-    have h1 := hbox C
-    rw [hbox₀ C, hprod] at h1
-    exact ((ENNReal.mul_right_inj hX0 hXt).mp h1).symm
-  have hκeq : κ = κ₀ := (ENNReal.ofReal_eq_ofReal_iff hκ.le hκ₀.le).mp heq
-  subst hκeq
-  exact hop
+  obtain ⟨κ, hκ, -, hop⟩ := exists_uniformTailSplit_box.{u, uE} U hUc hint hev μp μinf ν Ebad hμU
+  exact ⟨κ, hκ, hop⟩
 
 end Adelic
 

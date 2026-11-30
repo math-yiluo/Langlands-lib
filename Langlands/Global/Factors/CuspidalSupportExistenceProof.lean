@@ -185,11 +185,27 @@ private theorem cyclicInclusion_eigen {I R V : Type*} [Monoid I] [Ring R] [Algeb
     _ = (χ i : ℂ) • D a v := (D a).map_smul _ _
     _ = _ := congrArg ((χ i : ℂ) • ·) h
 
+/-- Cuspidal support data of `Q`, as in `CuspidalSupportExistenceStatement`, whose block shape
+also carries a selected vector of the numerator of `Q`, in the sense of
+`HasSelectedBlockVector`. -/
+def HasSelectedCuspidalSupport {F : Type u} [Field F] [NumberField F]
+    [CompactSpace (AdeleQuotient F)] {r : ℕ} (Q : IrreducibleOperatorSubquotient F r) : Prop :=
+  ∃ (k : ℕ) (m : Fin k → ℕ) (hm : ∑ i, (m i + 1) = r + 1)
+    (T : ∀ i, CuspidalOperatorRealization F (m i))
+    (P : ∀ i, CuspidalSpectralPresentation.{u, u} (T i))
+    (h : ∀ i, CuspidalPairFunctionalEquation.HasIrreducibleAdmissibleComponents (P i)),
+    IsFiniteInducedConstituent hm P h Q ∧
+      HasSelectedBlockVector F Q
+        (⟨k, fun i => m i + 1, fun _ => Nat.succ_pos _, hm⟩ : BlockShape (r + 1)).cuts
+
 set_option maxHeartbeats 700000 in
-/-- The existence direction of Langlands's cuspidal support theorem at the finite places. -/
-theorem cuspidalSupportExistence : CuspidalSupportExistenceStatement.{u} := by
-  intro F _ _ _ r Q
-  obtain ⟨k, m, hm, S, v, χ, q, hq, hχ, hprincipal, href⟩ := exists_cuspidalSupportSelectedPeriod F Q
+/-- The existence direction of Langlands's cuspidal support theorem at the finite places, with
+a selected vector of the numerator of `Q` for the block shape of the support. -/
+theorem cuspidalSupportExistence_selectedVector (F : Type u) [Field F] [NumberField F]
+    [CompactSpace (AdeleQuotient F)] (r : ℕ) (Q : IrreducibleOperatorSubquotient F r) :
+    HasSelectedCuspidalSupport Q := by
+  obtain ⟨k, m, hm, S, hsel, v, χ, q, hq, hχ, hprincipal, href⟩ :=
+    exists_cuspidalSupportSelectedPeriod_selectedVector F Q
   let B : BlockShape (r + 1) := ⟨k, fun i => m i + 1, fun _ => Nat.succ_pos _, hm⟩
   let U := automorphicOperatorAlgebra F (r + 1)
   let : Ring U := Subalgebra.toRing U
@@ -212,6 +228,12 @@ theorem cuspidalSupportExistence : CuspidalSupportExistenceStatement.{u} := by
   obtain ⟨T₀, hT⟩ := finiteInduction_of_unitaryCoefficients hm S A j.toLinearMap ha hj Q q hq
     w₀ hw₀ hκ hρ hderiv χ hη hprincipal href
   obtain ⟨P, hP, hQ⟩ := exists_finiteInducedConstituent_of_parametrizedInduction hm Q hT
-  exact ⟨k, m, hm, T₀, P, hP, hQ⟩
+  exact ⟨k, m, hm, T₀, P, hP, hQ, hsel⟩
+
+/-- The existence direction of Langlands's cuspidal support theorem at the finite places. -/
+theorem cuspidalSupportExistence : CuspidalSupportExistenceStatement.{u} := by
+  intro F _ _ _ r Q
+  obtain ⟨k, m, hm, T, P, h, hQ, -⟩ := cuspidalSupportExistence_selectedVector F r Q
+  exact ⟨k, m, hm, T, P, h, hQ⟩
 
 end Langlands.Global

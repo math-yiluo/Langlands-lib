@@ -1,3 +1,4 @@
+import Langlands.GroupScheme.RelativeIdentityComponentMap
 import Langlands.BruhatTits.IntegralModels.RelativeComponent
 import Langlands.GroupScheme.RelativeIdentityComponent.BaseChange
 import Langlands.GroupScheme.RelativeIdentityComponentProperties
@@ -42,18 +43,6 @@ theorem mapsTo_identitySet {A B : GroupScheme (Spec (CommRingCat.of k))} (f : A 
 end IdentityComponent
 
 variable {S : Scheme.{u}}
-
-/-- Composing with a group homomorphism preserves the relative identity-component
-criterion. -/
-theorem InRelativeIdentityComponent.comp {G G' : GroupScheme S} {T : Over S} {x : T ⟶ G.X}
-    (hx : InRelativeIdentityComponent G x) (f : G ⟶ G') :
-    InRelativeIdentityComponent G' (x ≫ f.hom.hom) := by
-  intro s y hy
-  rcases hy with ⟨z, rfl⟩
-  change ((Over.pullback (S.fromSpecResidueField s)).map (x ≫ f.hom.hom)).left z ∈ _
-  rw [Functor.map_comp, Over.comp_left, Scheme.Hom.comp_apply]
-  exact IdentityComponent.mapsTo_identitySet
-    ((GroupScheme.baseChange (S.fromSpecResidueField s)).map f) (hx s ⟨z, rfl⟩)
 
 namespace IsRelativeIdentityComponent
 

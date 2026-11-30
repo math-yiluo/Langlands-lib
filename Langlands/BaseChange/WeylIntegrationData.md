@@ -71,3 +71,5 @@ polynomial on the zero-dimensional matrix space is `1`.
 
 The Jacobian comparison, rational Weyl group finiteness, torus norm geometry,
 and measure identities are subsequent mathematical targets.
+
+`linearAdjoint_apply` gives the value of the endomorphism at `a` as the matrix product `γ.val * a * γ⁻¹.val`.

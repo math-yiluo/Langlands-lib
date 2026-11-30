@@ -29,7 +29,8 @@ local notation "ι" => GroupScheme.kernelι (quotient A J)
 local notation "TG" => Additive (lieKernel (group A J) A)
 local notation "TD" => Additive (lieKernel (W D) A)
 
-private theorem first_lieCoefficient_inclusion (x : TG) :
+/-- The first coefficient of a tangent vector in the congruence kernel vanishes. -/
+theorem first_lieCoefficient_inclusion (x : TG) :
     first A J (WeilGm.lieCoefficientEquiv A D (Lie.targetMapLinear ι A x)) = 0 := by
   let y := Lie.targetMapLinear ι A x
   rw [← WeilGm.lieCoefficientEquiv_coefficientMap A D (first A J) y]

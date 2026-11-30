@@ -234,6 +234,33 @@ theorem compactGrowthFamilyNormOne (C : Set V) :
         (mul_le_mul_of_nonneg_left
           (Real.rpow_le_rpow_of_nonpos hc₀ (hc₀le x) hRp) hB₀) (Real.rpow_nonneg hxpos.le _)
 
+omit [LocallyOfFiniteType G.X.hom] in
+/-- Each norm-one differential operator is dominated by one ambient weighted derivative: for
+every linear combination `D` of norm-one words there is an element `a` of the adelic enveloping
+algebra such that, for every `f` of the fixed-level uniform-growth space, the norm-one derivative
+`D f` at `x` is at most the supremum norm of the weighted derivative `(a f) ‖·‖^{-R}` times
+`‖x‖^R`. -/
+theorem exists_norm_normOneDifferential_le_weightedDerivative (D : NormOneDifferentialWord e) :
+    ∃ a : AdelicEnvelopingAlgebra F G hsmooth, ∀ (f : V) (x : A₁),
+      ‖normOneDifferential atlas D (fun y => value f y) x‖ ≤
+        ‖weightedDerivativeCLM F G rho hsmooth hcalc hN hClosed R L a f‖ * height x ^ R := by
+  refine ⟨ambientEnvelopingOfWordSum atlas D, fun f x => ?_⟩
+  obtain ⟨c₀, hc₀, hc₀le⟩ :=
+    ArthurTruncation.exists_pos_le_adelicSourceNorm (F := F) (G := G) rho hN
+  let raw : S := (f : uniformGrowthLevelSubmodule F G rho hsmooth hcalc R L).val
+  let W := weightedDerivativeCLM F G rho hsmooth hcalc hN hClosed R L
+    (ambientEnvelopingOfWordSum atlas D)
+  have hxpos : 0 < height x := hc₀.trans_le (hc₀le x)
+  have hwpos : 0 < height x ^ R := Real.rpow_pos_of_pos hxpos _
+  have he := lp.norm_apply_le_norm ENNReal.top_ne_zero (W f) x.val
+  simp only [W, weightedDerivativeCLM_apply, weightedDerivative_apply, ← div_eq_mul_inv, norm_div,
+    Complex.norm_real, Real.norm_eq_abs, abs_of_pos hwpos] at he
+  calc
+    _ = ‖evaluate F G (adelicEnvelopingAction F G hsmooth hcalc
+        (ambientEnvelopingOfWordSum atlas D) raw).val x‖ :=
+      congrArg norm (normOneDifferential_evaluate atlas hcalc D raw x)
+    _ ≤ _ := (div_le_iff₀ hwpos).mp (by simpa only [raw, W, weightedDerivativeCLM_apply] using he)
+
 end CompactFamilies
 
 end Langlands.Automorphic.GroupSchemeFunctions

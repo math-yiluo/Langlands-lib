@@ -126,6 +126,25 @@ def HasCuspidalBlockTermSource {r : ℕ} (Q : IrreducibleOperatorSubquotient F r
     ∀ T : BlockShape (r + 1), B.cuts ⊂ T.cuts →
       ∀ v : S.representation.asModule, realizedBlockConstantTerm F T S v = 0
 
+/-- A vector of the numerator of `Q` with nonzero image in `Q` whose standard block constant
+terms vanish for every strict refinement of the cut set `s`. -/
+def HasSelectedBlockVector {r : ℕ} (Q : IrreducibleOperatorSubquotient F r)
+    (s : Finset (Fin r)) : Prop :=
+  ∃ x : Q.subquotient.upper.representation.asModule, Q.subquotient.projection x ≠ 0 ∧
+    ∀ t : Finset (Fin r), s ⊂ t →
+      x ∈ realizedBlockConstantTermKernel F Q.subquotient.upper (standardBlockWeight t)
+
+/-- A cyclic source as in `HasCuspidalBlockTermSource` whose block shape also carries a selected
+vector of the numerator of `Q`. -/
+def HasSelectedCuspidalBlockTermSource {r : ℕ} (Q : IrreducibleOperatorSubquotient F r) : Prop :=
+  ∃ (B : BlockShape (r + 1)) (S : OperatorRealization F (r + 1))
+    (q : S.representation.asModule →ₗ[𝓡(r + 1)] Q.representation.asModule),
+    Function.Surjective q ∧
+    (∀ v : S.representation.asModule, realizedBlockConstantTerm F B S v = 0 → q v = 0) ∧
+    (∀ T : BlockShape (r + 1), B.cuts ⊂ T.cuts →
+      ∀ v : S.representation.asModule, realizedBlockConstantTerm F T S v = 0) ∧
+    HasSelectedBlockVector F Q B.cuts
+
 set_option maxHeartbeats 450000 in
 private theorem realizedBlockConstantTerm_eq_zero_iff (B : BlockShape n) (S : OperatorRealization F n)
     (v : S.representation.asModule) :
@@ -142,12 +161,15 @@ private theorem realizedBlockConstantTerm_eq_zero_iff (B : BlockShape n) (S : Op
     exact h (e.symm g)
 
 set_option maxHeartbeats 700000 in
-/-- Minimal constant-term selection gives an actual cyclic source for each original simple quotient. -/
-theorem exists_cuspidalBlockTermSource {r : ℕ} (Q : IrreducibleOperatorSubquotient F r) :
-    HasCuspidalBlockTermSource F Q := by
+/-- Minimal constant-term selection gives an actual cyclic source for each original simple
+quotient. The selected block shape also carries a vector of the numerator of `Q`, with nonzero
+image in `Q`, whose constant terms vanish along every strict refinement of the shape. -/
+theorem exists_cuspidalBlockTermSource_selectedVector {r : ℕ}
+    (Q : IrreducibleOperatorSubquotient F r) :
+    HasSelectedCuspidalBlockTermSource F Q := by
   classical
   let S := Q.subquotient.upper
-  obtain ⟨s, x, p, hcuts, hp, -, -⟩ := exists_cyclicBlockConstantTermQuotient F Q
+  obtain ⟨s, x, p, hcuts, hp, -, hx⟩ := exists_cyclicBlockConstantTermQuotient F Q
   let D := cyclicOperatorRealization F S x
   let e := cyclicOperatorRealizationEquiv F S x
   let B := (BlockShape.cutEquiv (r + 1)).symm s
@@ -156,7 +178,10 @@ theorem exists_cuspidalBlockTermSource {r : ℕ} (Q : IrreducibleOperatorSubquot
   let P : Submodule (𝓡(r + 1)) S.representation.asModule := 𝓡(r + 1) ∙ x
   obtain ⟨q₀, hq₀, hq₀ker⟩ := exists_cyclicRestriction_surjection K x p hp
   let q := q₀.comp e.symm.toLinearMap
-  refine ⟨B, D, q, hq₀.comp e.symm.surjective, ?_, ?_⟩
+  have hsel : HasSelectedBlockVector F Q B.cuts := by
+    rw [hB]
+    exact ⟨x, hx, fun t ht => hcuts t ht (Submodule.mem_span_singleton_self x)⟩
+  refine ⟨B, D, q, hq₀.comp e.symm.surjective, ?_, ?_, hsel⟩
   · intro v hv
     let y : P := e.symm v
     have he : D.ambient v = S.ambient y.val := by
@@ -180,5 +205,11 @@ theorem exists_cuspidalBlockTermSource {r : ℕ} (Q : IrreducibleOperatorSubquot
     apply (mem_realizedBlockConstantTermKernel F D _ v).mpr
     rw [he]
     exact (mem_realizedBlockConstantTermKernel F S _ y.val).mp (hcuts T.cuts hT y.property)
+
+/-- Minimal constant-term selection gives an actual cyclic source for each original simple quotient. -/
+theorem exists_cuspidalBlockTermSource {r : ℕ} (Q : IrreducibleOperatorSubquotient F r) :
+    HasCuspidalBlockTermSource F Q := by
+  obtain ⟨B, S, q, hq, hker, href, -⟩ := exists_cuspidalBlockTermSource_selectedVector F Q
+  exact ⟨B, S, q, hq, hker, href⟩
 
 end Langlands.Automorphic

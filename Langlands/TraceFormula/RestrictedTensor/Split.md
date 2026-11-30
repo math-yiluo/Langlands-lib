@@ -71,12 +71,19 @@ last factor is `κ` times the projection onto the fixed vectors of the compact t
 
 ## A uniform constant
 
-`exists_uniformTailSplit`: under the hypotheses of `exists_tailSplit` (including that `G` is
-affine and locally of finite type over `F`), if `Ebad` is a finite set of finite places and
-`μ_p(U p) = 1` for all `p ∉ Ebad`, one constant `κ > 0` satisfies the operator identity of
-`exists_tailSplit` for all finite sets `Σ ⊇ Ebad`. Indeed, let `C` be a compact neighbourhood of `1` in
-`G(F_∞)`, so `0 < μ_∞(C) < ∞`, and let `κ_Σ` be the constant of `exists_tailSplit` for `Σ`.
-The box identities for `Σ` and for `Ebad` give
+`exists_uniformTailSplit_box`: under the hypotheses of `exists_tailSplit` (including that `G`
+is affine and locally of finite type over `F`), if `Ebad` is a finite set of finite places and
+`μ_p(U p) = 1` for all `p ∉ Ebad`, one constant `κ > 0` satisfies the box identity of
+`exists_tailSplit` for `Ebad`,
+`ν {g | g_∞ ∈ C, g_v ∈ U v for all v} = μ_∞(C) · ∏_{p ∈ Ebad} μ_p(U p) · κ` for every set `C`
+of archimedean points, and the operator identity of `exists_tailSplit` for all finite sets
+`Σ ⊇ Ebad`. The constant is `κ_{Ebad}`, the constant of `exists_tailSplit` for `Ebad`, which
+satisfies the box identity by construction. For the operator identity, let `C` be a compact
+neighbourhood of `1` in `G(F_∞)`, so `0 < μ_∞(C) < ∞`, and let `κ_Σ` be the constant of
+`exists_tailSplit` for `Σ`. The box identities for `Σ` and for `Ebad` give
 `μ_∞(C) · ∏_{p ∈ Σ} μ_p(U p) · κ_Σ = μ_∞(C) · ∏_{p ∈ Ebad} μ_p(U p) · κ_{Ebad}`, the two
 products agree because the extra factors are `1`, and they are positive and finite because
 each `U p` is open and compact. Hence `κ_Σ = κ_{Ebad}`.
+
+`exists_uniformTailSplit` is the operator part of `exists_uniformTailSplit_box`: one constant
+`κ > 0` satisfies the operator identity for all finite sets `Σ ⊇ Ebad`.

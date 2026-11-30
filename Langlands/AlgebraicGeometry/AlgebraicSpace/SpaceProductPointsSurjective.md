@@ -25,7 +25,11 @@ Namespace `Langlands.AlgebraicGeometry.AlgebraicSpace.SpaceProductPoints`.
   pp.13–14.
   1. Choose an affine étale surjective chart `U → X` (`exists_affine_atlas`).
   2. `ProductPointsLocalLift.exists_local_lift` gives a rank `d > 0` and, for each `i`, a finite
-     free `O i`-algebra `B i` of rank `d` with a point of `U` over the image of `x i`.
+     free `O i`-algebra `B i` of rank `d` with a point of `U` over the image of `x i`. The
+     cover `Spec ∏ B i → Spec ∏ O i` used for descent in steps 4 and 5 is finite free of
+     rank `d > 0`, and nothing more is used about it. That the algebras `B i` can also be
+     chosen finite étale, with `∏ B i` finite étale over `∏ O i`, is proved separately in
+     `productPointsFiniteEtaleLift` (module `ProductPointsFiniteEtaleLiftProof`).
   3. These assemble to a point of `U` with values in `∏ B i` (`exists_pi_point`). Its image
      `x'` in `X(∏ B i)` restricts on each factor to the image of `x i`.
   4. For each `i`, the two images of `x'` in `X(B i ⊗ B i)` are the two images of `x i`. These
