@@ -56,8 +56,10 @@ corrected statement of (V.3.21.1).
 The 20 November follow-up records the proof of the corrected
 (V.3.21.1) and the V.5.3 Markdown correction in the Library. The
 proof-status update of 29 November 2026 checks the V.2.1–V.2.2 radical, torus and
-character rows against Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4`; it is
-described at the end of this note. Other rows
+character rows against Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4`, and the
+proof-status update of 30 November 2026 checks the V.2.1–V.2.2 rows still marked S
+against Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`; both are described at the
+end of this note. Other rows
 retain their earlier audit status.
 
 The V.1 uniformizer, metric and ideal-power rows, the V.2.1 linear-topology
@@ -709,7 +711,7 @@ Status codes, as in the Chapter VI ledger:
 | V.2.1 split component and its uniqueness | `GS.IsSplitComponent`; `GS.SplitComponentStatement` (existence, uniqueness up to isomorphism over `G`) | D; P: `splitComponentStatement` |
 | V.2.1 topology independent of the embedding (104 / 110) | `rationalPointTopology` and `GS.LocalFieldLinearTopologyStatement` for finite-type affine groups over a nonarchimedean local field | Rec (S04). D for the canonical topology. P by `localFieldLinearTopology`, which gives a closed linear embedding, identifies the topology for every such embedding and proves the topological group properties. The unimodularity assertion is in V.5.4 below. [Proof](../../Langlands/GroupScheme/Rational/LocalFieldLinearTopologyProof.md) |
 | V.2.2 `X^*(G)`, triviality on `𝒟G`, finite-rank lattice, duals | `GroupScheme.rationalCharacters`; `GS.RationalCharacterLatticeStatement` | D; P: `rationalCharacterLattice` |
-| V.2.2 displayed abelianization formula and character identification (105 / 111) | `GS.ReductiveCocenterRadicalQuotientStatement` uses the original cocenter map restricted to the radical, with the full radical-derived intersection as its fppf kernel. Pullback along the cocenter map identifies the character groups | S (D01). [Statement](../../Langlands/GroupScheme/Rational/ReductiveCocenterRadicalQuotientStatement.md) |
+| V.2.2 displayed abelianization formula and character identification (105 / 111) | `GS.ReductiveCocenterRadicalQuotientStatement` uses the original cocenter map restricted to the radical, with the full radical-derived intersection as its fppf kernel. Pullback along the cocenter map identifies the character groups | P (D01; 30 November 2026 update): [`reductiveCocenterRadicalQuotient`](../../Langlands/GroupScheme/Rational/ReductiveCocenterRadicalQuotientProof.md). [Statement](../../Langlands/GroupScheme/Rational/ReductiveCocenterRadicalQuotientStatement.md) |
 | V.2.2 rational and geometric character inclusions and the full-rank image (105 / 111) | `GS.GeometricRadicalCharacterRestrictionStatement` asserts injectivity of the base-change map on rational characters and injectivity with finite-index image of geometric restriction to the radical | P (D01; 29 November 2026 update): [`geometricRadicalCharacterRestriction`](../../Langlands/GroupScheme/Rational/GeometricRadicalCharacterRestrictionProof.md). [Statement](../../Langlands/GroupScheme/Rational/GeometricRadicalCharacterRestrictionStatement.md) |
 | V.2.2 Remarks (tori): cocharacter pairing `χ(φ(t)) = t^{⟨χ,φ⟩}`, geometric coordinate algebra, anisotropic and split tori, maximal split and anisotropic subtori, almost direct product | `latticePairing`, `rationalCharacterEval_cocharacterPoints`; `IsSplitTorus` (isomorphic to `splitTorus S I`); largest split subtorus (`Rational.TorusSplitPart`); `GS.TorusAnisotropicPartStatement` ([statement](../../Langlands/GroupScheme/Rational/TorusAnisotropicPartStatement.md)) | Rec (S05). D for the listed constructions; P for the named pairing laws and largest split subtorus; P for the maximal anisotropic subtorus and finite surjective multiplication `A × T_an → T`: `torusAnisotropicPart` |
 | V.2.2 Remark 1, basis of characters in the geometric coordinate algebra (105 / 111) | `GS.GeometricTorusCoordinateAlgebraStatement` uses the character lattice of `T` over the algebraic closure and specifies the image of each monomial as the actual character function | Rec (S05); S at Library `7a774d17c4fc5bddf71c088815a369b4ac0ec52f`. P (29 November 2026 update): [`geometricTorusCoordinateAlgebra`](../../Langlands/GroupScheme/Torus/GeometricTorusCoordinateAlgebraProof.md). [Statement](../../Langlands/GroupScheme/Torus/GeometricTorusCoordinateAlgebraStatement.md) |
@@ -1542,3 +1544,15 @@ without errors or warnings. Proof modules are under `Langlands/GroupScheme/`.
 The general maximal-torus statement `GS.MaximalTorusRationalConjugacyFinitenessStatement`
 and the abelianization statement `GS.ReductiveCocenterRadicalQuotientStatement` have no
 proof at that commit; their rows stay S.
+
+## Proof-status update, 30 November 2026
+
+At Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`, the abelianization statement
+`GS.ReductiveCocenterRadicalQuotientStatement` (V.2.2 abelianization row) has an exact
+proof: the theorem `GS.reductiveCocenterRadicalQuotient` in
+[`Rational/ReductiveCocenterRadicalQuotientProof`](../../Langlands/GroupScheme/Rational/ReductiveCocenterRadicalQuotientProof.md).
+A separate check restated the statement as the type of a theorem whose body is this
+theorem; it compiled by a Lake build without errors or warnings and depends only on
+the axioms `propext`, `Classical.choice` and `Quot.sound`. The row changes from S to
+P. The maximal-torus statement `GS.MaximalTorusRationalConjugacyFinitenessStatement`
+has no exported theorem of exactly its type at that commit; its row stays S.

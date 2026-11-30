@@ -31,7 +31,9 @@ The VII.1 and VII.2 proofs and applications listed below, and the proof of
 (VII.4.1.3), were checked at Library `2f86a99eb5616254ac5b9c399603c9bbbea15f7a`.
 The proof-status update of 29 November 2026, for the VII.1.3 opening paragraph and
 Corollary, the VII.3.3 Lemma and gap 2, was checked at Library
-`20200b7e8cbaed9d5318c8f709fc813e536a81d4`.
+`20200b7e8cbaed9d5318c8f709fc813e536a81d4`. The proof-status update of 30 November
+2026, for the VII.1.3 Corollary, the VII.3.3 Lemma, the VII.4.2 rows and gaps 2–3,
+was checked at Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`.
 All declarations below are in `Langlands.Aubert.General.RepresentedParabolic`
 (abbreviated `RP`) unless another namespace is written. The focused source maps
 [root-exponent-tempered-progress](root-exponent-tempered-progress.md) and
@@ -132,7 +134,7 @@ embedding. The one-group premise is proved by
 | VII.1.3 opening paragraph, standard Levi transporters | 224 / 230 | `Langlands.GroupScheme.StandardLeviTransporterCosetsStatement` and `Langlands.GroupScheme.MaximalStandardLeviPointCosetsStatement` | `standardLeviTransporterCosets` proves the comparison of left coset sets. The second proposition gives the two-coset characterization of maximal proper standard parabolics. When `P_I(F)` is maximal among the proper standard parabolic point subgroups, for `g` outside `M_I(F)` with `g M_I g⁻¹ = M_J` it gives `g P_I g⁻¹ = \bar P_J`, the parabolic opposite to `P_J`: the dynamic parabolic of `−ζ` for every standard cocharacter `ζ` of `J` (I5). It is P (29 November 2026 update): [`maximalStandardLeviPointCosets`](../../Langlands/GroupScheme/Rational/MaximalStandardLeviPointCosetsProof.md) derives it from the comparison and the Weyl-side V.4.8 result |
 | VII.1.3 Theorem | 224 / 230 | `RP.MaximalLeviSupercuspidalReducibilityStatement` and the reduction `RP.MaximalLeviSupercuspidalReducibilityFromInputsStatement` | A for the criterion and P for the reduction. The represented criterion uses arbitrary maximal rational parabolics and expresses the inducing-twist condition through an element of \(G(F)\) that normalizes the Levi |
 | VII.1.3 Theorem with a joint compact basis | 224–226 / 230–232 | `RP.MaximalLeviReducibilityFromJointBasisStatement` | P by `maximalLeviReducibilityFromJointBasis`. The joint special-compact basis gives admissibility, compact support and fixed-level VI.3.4 finiteness at the induced carrier universe |
-| VII.1.3 Corollary (i)–(iii) | 226–227 / 232–233 | `RP.MaximalLeviBlockStatements`; `RP.MaximalLeviBlockProjectionEquivalenceStatement` | S. The first statement expresses (ii) as Jacquet nonvanishing and (iii) as full faithfulness and essential surjectivity of induction. The second statement names `r_D` using a left adjoint to the block inclusion. It asserts projection existence, faithfulness of `r_D`, invertibility of `π → i_P^G r_D(π)` and the equivalence with inverse `i_P^G`. It first appeared at Library commit `c40a0134`. The Library proves `CuspidalSupport.RationalCuspidalInertiaDecompositionStatement` by `CuspidalSupport.rationalCuspidalInertiaDecomposition`. That statement is VI.3.3.1 on the standard family of a maximal split torus and generic cocharacter, for an irreducible representation cuspidal along every proper standard parabolic, with the standard-cocharacter, relative-root-system and closed-unipotent hypotheses displayed. Applying the published `RP.maximalLeviBlockProjectionEquivalence_of_decomposition_of_blocks` to it gives `RP.MaximalLeviBlockProjectionEquivalenceStatement` under `RP.MaximalLeviBlockStatements` (gap 2; 29 November 2026 update) |
+| VII.1.3 Corollary (i)–(iii) | 226–227 / 232–233 | `RP.MaximalLeviBlockStatements`; `RP.MaximalLeviBlockProjectionEquivalenceStatement` | P for both: `maximalLeviBlockStatements` (`Exponents/MaximalLeviBlockStatementsProof`) and `maximalLeviBlockProjectionEquivalence` (`Exponents/MaximalLeviBlockProjectionProof`); proof-status update of 30 November 2026. The first statement expresses (ii) as Jacquet nonvanishing and (iii) as full faithfulness and essential surjectivity of induction. The second statement names `r_D` using a left adjoint to the block inclusion. It asserts projection existence, faithfulness of `r_D`, invertibility of `π → i_P^G r_D(π)` and the equivalence with inverse `i_P^G`. It first appeared at Library commit `c40a0134`. The Library proves `CuspidalSupport.RationalCuspidalInertiaDecompositionStatement` by `CuspidalSupport.rationalCuspidalInertiaDecomposition`. That statement is VI.3.3.1 on the standard family of a maximal split torus and generic cocharacter, for an irreducible representation cuspidal along every proper standard parabolic, with the standard-cocharacter, relative-root-system and closed-unipotent hypotheses displayed. Applying the published `RP.maximalLeviBlockProjectionEquivalence_of_decomposition_of_blocks` to it gives `RP.MaximalLeviBlockProjectionEquivalenceStatement` under `RP.MaximalLeviBlockStatements` (gap 2; 29 November 2026 update) |
 
 These four statement pairs first entered the Library at
 `95d37e11bd46972d484c6fc9e6b864ff7625cf9e`. The Lean and Markdown files at
@@ -185,7 +187,7 @@ match the files as first checked.
 | VII.3.1 Definition (Bruhat order `≤_{PQ}`) | 232 / 238 | `Langlands.Geometric.BruhatLE` (on actual double cosets), `IsBruhatRefinement` | D |
 | VII.3.1: `1̄` is the least element when `P = Q` and the greatest when `Q = P̄` | 232–233 / 238–239 | `RP.BruhatIdentityExtremesStatement` | P: `bruhatIdentityExtremes` (`Exponents/BruhatIdentityExtremesProof`) |
 | VII.3.2 filtrations and their comparisons | 233–234 / 239–240 | `RP.PQSupportGradedStatement`; support subfunctors in `Intertwining/PQRegularity` | P: `pqSupportGraded` |
-| VII.3.3 Lemma (`PQ`-regularity) | 234 / 240 | `RP.PQRegularityLemmaStatement`; `IsPQRegular` | S. The statement is the represented result for two parabolics with a common Levi factor, with supplied double-coset representatives and intersection data at them. Its ideal and exponent tests use the full induced graded pieces `i^M_{M∩w⁻¹·P} ∘ w ∘ r^M_{M∩w·Q}(σ)` rather than Renard's `w ∘ r^M_{M∩w·Q}(σ)`; see the [source comparison](../../Langlands/Representation/Intertwining/PQRegularityLemmaStatement.md). It follows by one application of the published `RP.pqRegularity_finiteLength_reduction` to `RP.LeviJacquetFiniteLengthStatement` and `RP.LeviInductionFiniteLengthStatement`. Each of these follows by one application of a published reduction to exported theorems (Chapter VI ledger, proof-status update of 29 November 2026). The composite was compiled at independent field and representation universes against Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4` |
+| VII.3.3 Lemma (`PQ`-regularity) | 234 / 240 | `RP.PQRegularityLemmaStatement`; `IsPQRegular` | P: `pqRegularityLemma` (`Intertwining/PQRegularityLemmaProof`; proof-status update of 30 November 2026). The statement is the represented result for two parabolics with a common Levi factor, with supplied double-coset representatives and intersection data at them. Its ideal and exponent tests use the full induced graded pieces `i^M_{M∩w⁻¹·P} ∘ w ∘ r^M_{M∩w·Q}(σ)` rather than Renard's `w ∘ r^M_{M∩w·Q}(σ)`; see the [source comparison](../../Langlands/Representation/Intertwining/PQRegularityLemmaStatement.md). At the 29 November 2026 update it followed by one application of the published `RP.pqRegularity_finiteLength_reduction` to `RP.LeviJacquetFiniteLengthStatement` and `RP.LeviInductionFiniteLengthStatement`, each derived by published reductions; the composite was compiled at independent field and representation universes against Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4` |
 | VII.3.4 Proposition and preceding integral identification | 235–236 / 241–242 | `RP.PQIntertwiningOperatorStatement` (derived: the integral replaced by an arbitrary identification); explicit integral form `RP.PQIntegralIntertwiningOperatorStatement` | Derived form P: `pqIntertwiningOperator`; integral form P: [`pqIntegralIntertwiningOperator`](../../Langlands/Representation/Intertwining/PQIntegralIntertwiningOperatorProof.md) |
 | VII.3.5 Proposition (i) | 237 / 243 | `RP.PQIntertwiningCompositionStatement` | P: [`pqIntertwiningComposition`](../../Langlands/Representation/Intertwining/PQIntertwiningCompositionProof.md) |
 | VII.3.5 Proposition (ii) | 237 / 243 | `RP.PQIntertwiningInnerLeviStatement` | P: [`pqIntertwiningInnerLevi`](../../Langlands/Representation/Intertwining/PQIntertwiningInnerLeviProof.md) |
@@ -201,8 +203,8 @@ match the files as first checked.
 | (VII.4.1.1), cone for the tempered exponent contribution | 241 / 247 | `RP.GeometricLemmaIntersectionDatum.normalizedRealPart_sub_unramifiedPieceRealPart_mem_nonnegCone`, `Langlands.GroupScheme.ParabolicRootPresentation.neg_mem_nonnegCone_of_opposite` | P as the `hxQ` and `hxP` steps of `langlandsTripletOppositePieceSeparation`. The bound is on the full geometric-lemma piece's exponent after subtracting its unramified contribution |
 | (VII.4.1.2), nonzero negative-cone shift for the unramified contribution | 241–242 / 247–248 | `RP.GeometricLemmaIntersectionDatum.unramifiedPieceDisplacement_mem_nonnegCone_and_ne_zero` | P as the `hδ` step of `langlandsTripletOppositePieceSeparation`. Lean uses the original inducing real part minus the piece parameter, so the displacement lies in the nonnegative cone of \(P\) |
 | (VII.4.1.3), ambient Weyl displacement | 241–242 / 247–248 | `Langlands.GroupScheme.DominantWeylDisplacementStatement` | P by `dominantWeylDisplacement`. Over any field, a point of the closed coroot chamber minus its inverse Weyl translate lies in the nonnegative simple-root cone in the full real character space (I8) |
-| VII.4.2 Theorem (i)–(iii) | 243–246 / 249–252 | `RP.LanglandsQuotientUniqueStatement`, `RP.LanglandsQuotientInjectiveStatement`, `RP.LanglandsQuotientExhaustiveStatement`, conjunction `RP.LanglandsClassificationStatement` | S. P for `RP.LanglandsClassificationFromInputsStatement`, with four Chapter VI premises. See the proofs of the implications below and source issue I9 |
-| VII.4.2 sentence after the proof of (i), exponent characterization of `J(P, σ, ψ)` | 243 / 249 | `RP.LanglandsQuotientExponentCharacterizationStatement` | S. P for `RP.LanglandsQuotientExponentCharacterizationFromSecondAdjointnessStatement`, with second adjointness as its sole premise |
+| VII.4.2 Theorem (i)–(iii) | 243–246 / 249–252 | `RP.LanglandsQuotientUniqueStatement`, `RP.LanglandsQuotientInjectiveStatement`, `RP.LanglandsQuotientExhaustiveStatement`, conjunction `RP.LanglandsClassificationStatement` | S. Each of the four statements follows from proved statements by published reductions (proof-status update of 30 November 2026). P for `RP.LanglandsClassificationFromInputsStatement`, with four Chapter VI premises. See the proofs of the implications below and source issue I9 |
+| VII.4.2 sentence after the proof of (i), exponent characterization of `J(P, σ, ψ)` | 243 / 249 | `RP.LanglandsQuotientExponentCharacterizationStatement` | S; follows by the reduction `RP.langlandsQuotientExponentCharacterization_of_secondAdjointness` from second adjointness, which follows by published reductions (proof-status update of 30 November 2026). P for `RP.LanglandsQuotientExponentCharacterizationFromSecondAdjointnessStatement`, with second adjointness as its sole premise |
 
 In (VII.4.1.1)–(VII.4.1.2), the compatible presentation of \(P\) comes from the
 Langlands triplet. The proof obtains an opposite presentation on the same split
@@ -251,6 +253,61 @@ exact target, with the statement and its inputs unchanged.
 | Item | Pages | Status |
 | --- | --- | --- |
 | VII.5 notes | 246 / 252 | X: attributions ([2], [20], [22], [23], [45], [40]). The notes also say that VII.1.3 is the point that makes the small progenerators of VI.10.1 generators; that use is in the proofs of the VI.10.1 statements. |
+
+## Proof-status update, 30 November 2026
+
+This update checks the rows with status S against Library
+`eab853d077ce9b9ee1b398332f8ddb9f461f2e47`, by the method of the proof-status
+update of 30 November 2026 in the Chapter VI ledger. The three statements below
+have an exported theorem of exactly their type at the checked commit; their S
+cells change to P. Each was restated, with its theorem as proof, in a Lean module
+compiled by a Lake build against the checked commit with no errors or warnings;
+the restatements depend only on the axioms `propext`, `Classical.choice` and
+`Quot.sound`.
+
+| Row | Statement | Theorem | Proof module |
+| --- | --- | --- | --- |
+| VII.1.3 Corollary (i)–(iii) | `RP.MaximalLeviBlockStatements` | `RP.maximalLeviBlockStatements` | [Exponents/MaximalLeviBlockStatementsProof](../../Langlands/Representation/Exponents/MaximalLeviBlockStatementsProof.md) |
+| VII.1.3 Corollary (i)–(iii) | `RP.MaximalLeviBlockProjectionEquivalenceStatement` | `RP.maximalLeviBlockProjectionEquivalence` | [Exponents/MaximalLeviBlockProjectionProof](../../Langlands/Representation/Exponents/MaximalLeviBlockProjectionProof.md) |
+| VII.3.3 Lemma, represented form with supplied intersection data and full induced graded pieces (VII.3.3 row) | `RP.PQRegularityLemmaStatement` | `RP.pqRegularityLemma` | [Intertwining/PQRegularityLemmaProof](../../Langlands/Representation/Intertwining/PQRegularityLemmaProof.md) |
+
+The four Chapter VI premises of `langlandsClassificationFromInputs` stand as
+follows at the checked commit. `RP.LeviInductionFiniteLengthStatement` and
+`RP.LeviJacquetFiniteLengthStatement` are P (`RP.leviInductionFiniteLength`,
+`RP.leviJacquetFiniteLength`), and
+`Langlands.Aubert.General.RationalPointsIrreducibleAdmissibleStatement` is P
+(`Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible`). Second
+adjointness, `RP.LeviSecondAdjointnessStatement`, has no exported theorem of
+exactly its type; it follows from proved statements by published reductions (VI.9.6
+first Theorem row and the list of the 30 November 2026 update in the Chapter VI
+ledger). The VII.4.2 statements below have no exported theorem of exactly their type
+and keep status S. Each follows by one application of a published reduction to
+exported theorems, to the second adjointness derivation and to statements derived
+earlier in this list. They were checked in the module of the Chapter VI update, with
+the same result and axioms.
+
+- `RP.LanglandsQuotientExponentCharacterizationStatement` (sentence after the proof
+  of (i)) and `RP.LanglandsQuotientInjectiveStatement` ((ii)):
+  `RP.langlandsQuotientExponentCharacterization_of_secondAdjointness` and
+  `RP.langlandsQuotientInjective_of_secondAdjointness`, each applied to second
+  adjointness.
+- `RP.OppositeJacquetUntwistSelectionStatement` (the selection step of the proof
+  of (iii), not a row): `RP.oppositeJacquetUntwistSelection_of_inputs` applied to
+  `Langlands.GroupScheme.langlandsCombinatorialDecomposition`,
+  `Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible`,
+  `RP.leviJacquetFiniteLength`, `RP.oppositeStandardExponentRestriction` and
+  `RP.oppositeUntwistTemperedCriterion`.
+- `RP.LanglandsQuotientExhaustiveStatement` ((iii)):
+  `RP.langlandsQuotientExhaustive_of_selectedUnitaryUntwist` applied to the
+  previous statement and second adjointness.
+- `RP.LanglandsQuotientUniqueStatement` ((i)): `RP.langlandsQuotientUnique_of_inputs`
+  applied to second adjointness, `RP.leviInductionFiniteLength`,
+  `RP.oppositeIdentitySupport` and `RP.langlandsTripletOppositeKernel`.
+- `RP.LanglandsClassificationStatement` (the conjunction):
+  `RP.langlandsClassificationFromInputs` applied to second adjointness,
+  `RP.leviInductionFiniteLength`,
+  `Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible` and
+  `RP.leviJacquetFiniteLength`.
 
 ## Proof-publication update, 14 November 2026
 
@@ -491,11 +548,13 @@ as recorded.
 
 The list keeps its earlier numbering. The former gap 1, the coset
 characterization of the VII.1.3 opening paragraph, is proved (VII.1.3 opening
-paragraph row) and is no longer a gap.
+paragraph row) and is no longer a gap. Gap 2 is closed by the proof-status update
+of 30 November 2026; its entry keeps the earlier account.
 
-2. VII.1.3 Corollary: projection existence, faithfulness, the adjunction unit
-   isomorphism and equivalence in `RP.MaximalLeviBlockProjectionEquivalenceStatement`
-   have no unconditional proof in the Library.
+2. VII.1.3 Corollary: at the 29 November 2026 update, projection existence,
+   faithfulness, the adjunction unit isomorphism and equivalence in
+   `RP.MaximalLeviBlockProjectionEquivalenceStatement` had no unconditional proof in
+   the Library.
    The published `RP.maximalLeviBlockProjectionEquivalence_of_decomposition_of_blocks`
    derives the exact proposition from `CuspidalSupport.RationalCuspidalInertiaDecompositionStatement`
    and `RP.MaximalLeviBlockStatements`. The first is the VI.3.3.1 inertia decomposition
@@ -511,9 +570,15 @@ paragraph row) and is no longer a gap.
    adjunction triangle to the isomorphic counit, then reflects the resulting
    unit isomorphism through the exact faithful `r_D`.
    [Published conditional reduction](../../Langlands/Representation/Exponents/MaximalLeviBlockProjectionReduction.md)
+   At the proof-status update of 30 November 2026 both statements are P:
+   `RP.maximalLeviBlockStatements` and `RP.maximalLeviBlockProjectionEquivalence`.
+   This gap is closed.
 3. VII.4.2: the unconditional classification and its exponent characterization
-   await the Chapter VI premises named above. Second adjointness suffices for
-   the characterization and for the injectivity part of the classification.
+   need the Chapter VI premises named above. Second adjointness suffices for
+   the characterization and for the injectivity part of the classification. At the
+   proof-status update of 30 November 2026 the other three premises are P and second
+   adjointness follows from proved statements by published reductions; the VII.4.2
+   statements have no exported theorem of exactly their type.
 
 Update at Library `9951a27f`: the VII.3.5 gap on the minimal-`M` form of the
 opening assertion is stated by the published `MinimalParabolicDistanceLengthStatement`,
