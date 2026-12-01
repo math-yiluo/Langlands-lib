@@ -3,7 +3,7 @@ import Langlands.BaseChange.SplitSupercuspidalAuxiliaryTests
 import Langlands.BaseChange.ConcordanceRingEquiv
 import Langlands.BaseChange.SplitMatchingHaar
 import Langlands.VirtualRepresentation.Supercuspidal.FieldTransport
-import Langlands.Automorphic.Unramified.CyclicInductionSupercuspidalReduction
+import Langlands.Automorphic.SupercuspidalComponentRepresentation
 import Langlands.Representation.RankinSelberg.FieldTransport.Padic
 import Langlands.Global.AdelicFunctoriality.CompletedRamification
 

@@ -1,7 +1,9 @@
 import Langlands.AbelianScheme.ArtinianHodgeSignedFunctions
 import Langlands.AbelianScheme.RationalBaseChange
 import Langlands.Algebra.ArtinianComplexResidue
+import Langlands.Algebra.SplitCycleBaseChange
 import Langlands.AlgebraicGeometry.AffineCechFunctionBaseChange
+import Langlands.AlgebraicGeometry.AffineCechDeRhamScalarStructure
 
 /-! # Freeness of first function cohomology over an Artinian abelian scheme -/
 
@@ -11,6 +13,8 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
+set_option synthInstance.maxHeartbeats 180000
+set_option maxHeartbeats 1300000
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace TensorProduct
 open scoped CategoryTheory.MonObj
@@ -166,36 +170,20 @@ lemma exists_odd_function_cocycle (z : structureH1 B.X.hom U) :
       (Submodule.Quotient.mk_eq_zero p).mpr ⟨y.val, rfl⟩
     rw [← hx', map_add, h0, add_zero]
 
+private abbrev signedFunctionBoundary (s : R) :=
+  (signedFunctionD B U β hβ s 0).codRestrict (signedFunctionD B U β hβ s 1).ker
+    (fun x => LinearMap.congr_fun (signedFunctionD_comp B U β hβ s 0) x)
+
+private abbrev signedFunctionH1 (s : R) : Type u :=
+  @HasQuotient.Quotient _ _
+    (Submodule.hasQuotient (R := R) (M := ((signedFunctionD B U β hβ s 1).ker : Type u)))
+    (signedFunctionBoundary B U β hβ s).range
+
 include hβ hInv in
-/-- When using an inversion-compatible cover, the function cohomology is free
-by the negative sign complex of the residue fibre. -/
-theorem structureH1_free_of_inversion_cover : Module.Free R (structureH1 B.X.hom U) := by
-  have (p : ℕ) : Module.Flat R (signedFunctions B U β hβ (-1) p) :=
-    signedFunctions_flat B U β hβ hInv (-1) (by simp) p
-  let d₀ := signedFunctionD B U β hβ (-1) 0
+private def oddFunctionH1Equiv :
+    signedFunctionH1 B U β hβ (-1) ≃ₗ[R] structureH1 B.X.hom U := by
   let d₁ := signedFunctionD B U β hβ (-1) 1
-  let d₂ := signedFunctionD B U β hβ (-1) 2
-  let j : signedFunctions B U β hβ (-1) 0 →ₗ[R] d₁.ker := d₀.codRestrict d₁.ker (fun x =>
-    LinearMap.congr_fun (signedFunctionD_comp B U β hβ (-1) 0) x)
-  have hx : Function.Injective (d₀.baseChange k) := by
-    let e := residueSignEquiv B U β hβ hInv (-1) (by simp) 0
-    intro x y hxy
-    apply e.injective
-    have h : Function.Injective (signedFunctionD (residueAbelian B) (residueCover B U) β
-        (residueCover_le_inversion B U β hβ) (algebraMap R k (-1)) 0) := by
-      rw [map_neg, map_one]
-      exact signedFunctionD_neg_zero_injective (residueAbelian B)
-        (residueCover B U) β (residueCover_le_inversion B U β hβ)
-    apply h
-    rw [← residueSignEquiv_d, ← residueSignEquiv_d]
-    exact congrArg (residueSignEquiv B U β hβ hInv (-1) (by simp) 1) hxy
-  have he : Function.Exact (d₁.baseChange k) (d₂.baseChange k) := by
-    refine exact_residueSign B U β hβ hInv (-1) (by simp) 1 ?_
-    rw [map_neg, map_one]
-    exact signedFunction_odd_exact_two (residueAbelian B) (residueCover B U)
-      β (residueCover_le_inversion B U β hβ) hInv
-  have := free_h1_of_residue d₀ d₁ d₂ (signedFunctionD_comp B U β hβ (-1) 0)
-    (signedFunctionD_comp B U β hβ (-1) 1) hx he
+  let j := signedFunctionBoundary B U β hβ (-1)
   let Z := structureCocycles B.X.hom U
   let I : d₁.ker →ₗ[R] Z := ((signedFunctions B U β hβ (-1) 1).subtype.comp d₁.ker.subtype).codRestrict Z
     (fun z => congrArg Subtype.val z.property)
@@ -226,7 +214,42 @@ theorem structureH1_free_of_inversion_cover : Module.Free R (structureH1 B.X.hom
     exact ⟨w, hclass⟩
   let e := LinearMap.quotKerEquivOfSurjective (R := R) (M := ↥d₁.ker)
     (M₂ := structureH1 B.X.hom U) c hc
-  exact Module.Free.of_equiv ((Submodule.quotEquivOfEq _ _ hker).trans e)
+  exact (Submodule.quotEquivOfEq _ _ hker).trans e
+
+omit [IsArtinianRing R] in
+include hβ hInv in
+private lemma oddFunctionD_residue_exact :
+    Function.Exact ((signedFunctionD B U β hβ (-1) 1).baseChange k)
+      ((signedFunctionD B U β hβ (-1) 2).baseChange k) := by
+  refine exact_residueSign B U β hβ hInv (-1) (by simp) 1 ?_
+  rw [map_neg, map_one]
+  exact signedFunction_odd_exact_two (residueAbelian B) (residueCover B U)
+    β (residueCover_le_inversion B U β hβ) hInv
+
+include hβ hInv in
+/-- When using an inversion-compatible cover, the function cohomology is free
+by the negative sign complex of the residue fibre. -/
+theorem structureH1_free_of_inversion_cover : Module.Free R (structureH1 B.X.hom U) := by
+  have (p : ℕ) : Module.Flat R (signedFunctions B U β hβ (-1) p) :=
+    signedFunctions_flat B U β hβ hInv (-1) (by simp) p
+  let d₀ := signedFunctionD B U β hβ (-1) 0
+  let d₁ := signedFunctionD B U β hβ (-1) 1
+  let d₂ := signedFunctionD B U β hβ (-1) 2
+  have hx : Function.Injective (d₀.baseChange k) := by
+    let e := residueSignEquiv B U β hβ hInv (-1) (by simp) 0
+    intro x y hxy
+    apply e.injective
+    have h : Function.Injective (signedFunctionD (residueAbelian B) (residueCover B U) β
+        (residueCover_le_inversion B U β hβ) (algebraMap R k (-1)) 0) := by
+      rw [map_neg, map_one]
+      exact signedFunctionD_neg_zero_injective (residueAbelian B)
+        (residueCover B U) β (residueCover_le_inversion B U β hβ)
+    apply h
+    rw [← residueSignEquiv_d, ← residueSignEquiv_d]
+    exact congrArg (residueSignEquiv B U β hβ hInv (-1) (by simp) 1) hxy
+  have := free_h1_of_residue d₀ d₁ d₂ (signedFunctionD_comp B U β hβ (-1) 0)
+    (signedFunctionD_comp B U β hβ (-1) 1) hx (oddFunctionD_residue_exact B U β hβ hInv)
+  exact Module.Free.of_equiv (oddFunctionH1Equiv B U β hβ hInv)
 
 /-- The function term of the Hodge sequence on every supplied finite affine cover is free. -/
 theorem structureH1_free_artinian : Module.Free R (structureH1 B.X.hom U) := by
@@ -236,5 +259,254 @@ theorem structureH1_free_artinian : Module.Free R (structureH1 B.X.hom U) := by
     (doubledCover_le_preimage U ι[B.X].left (inversion_left_sq B))
     (swapChart_swapChart U ι[B.X].left)
   exact Module.Free.of_equiv ((structureH1Equiv B.X.hom V).trans (structureH1Equiv B.X.hom U).symm)
+
+include hβ hInv in
+private def structureH1ResidueEquivOnInversionCover :
+    k ⊗[R] structureH1 B.X.hom U ≃ₗ[k] structureH1 (residueAbelian B).X.hom (residueCover B U) := by
+  let : Algebra ℚ k := ((algebraMap R k).comp (algebraMap ℚ R)).toAlgebra
+  let d := signedFunctionD B U β hβ (-1)
+  have (p : ℕ) : Module.Flat R (signedFunctions B U β hβ (-1) p) :=
+    signedFunctions_flat B U β hβ hInv (-1) (by simp) p
+  let h01 : (d 1).comp (d 0) = 0 := signedFunctionD_comp B U β hβ (-1) 0
+  let h12 : (d 2).comp (d 1) = 0 := signedFunctionD_comp B U β hβ (-1) 1
+  have hsplit := exists_rangeRetraction_of_residue_exact (d 1) (d 2) h12
+    (oddFunctionD_residue_exact B U β hβ hInv)
+  let r := hsplit.choose
+  have hr := hsplit.choose_spec
+  let s := algebraMap R k (-1 : R)
+  let B' := residueAbelian B
+  let U' := residueCover B U
+  let hβ' := residueCover_le_inversion B U β hβ
+  let m := signedFunctionD B' U' β hβ' s
+  let h01' : (m 1).comp (m 0) = 0 := signedFunctionD_comp B' U' β hβ' s 0
+  have h01K : ((d 1).baseChange k).comp ((d 0).baseChange k) = 0 := by
+    rw [← LinearMap.baseChange_comp, h01, LinearMap.baseChange_zero]
+  let e := residueSignEquiv B U β hβ hInv (-1) (by simp)
+  have he (p : ℕ) : (e (p + 1)).toLinearMap.comp ((d p).baseChange k) =
+      (m p).comp (e p).toLinearMap := LinearMap.ext fun x =>
+    residueSignEquiv_d B U β hβ hInv (-1) (by simp) p x
+  let e₀ := (oddFunctionH1Equiv B U β hβ hInv).symm.baseChange R k _ _
+  let e₁ := splitCohomologyBaseChange k (d 1) r hr (d 0) h01
+  let e₂ := cohomologyEquivOfIsos ((d 1).baseChange k) ((d 0).baseChange k) h01K
+    (m 0) (m 1) h01' (e 0) (e 1) (e 2) (he 0) (he 1)
+  let signEquiv (t : k) (ht : t = -1) :
+      signedFunctionH1 B' U' β hβ' t ≃ₗ[k] signedFunctionH1 B' U' β hβ' (-1) := by
+    subst t
+    exact LinearEquiv.refl _ _
+  let e₃ := signEquiv s (by simp [s])
+  exact e₀.trans (e₁.trans (e₂.trans (e₃.trans (oddFunctionH1Equiv B' U' β hβ' hInv))))
+
+/-- Extending the structure cohomology to the residue field gives the
+degree-one structure cohomology of the actual residue abelian scheme. -/
+def structureH1ResidueEquiv
+    (W : Scheme.AffineOpenCover.{u} (residueAbelian B).X.left) [Finite W.I₀] :
+    k ⊗[R] structureH1 B.X.hom U ≃ₗ[k] structureH1 (residueAbelian B).X.hom W := by
+  let V := inversionCover B U
+  let δ := swapChart U ι[B.X].left
+  let e := (structureH1Equiv B.X.hom U).trans (structureH1Equiv B.X.hom V).symm
+  let d := structureH1ResidueEquivOnInversionCover B V δ
+    (doubledCover_le_preimage U ι[B.X].left (inversion_left_sq B))
+    (swapChart_swapChart U ι[B.X].left)
+  let w := (structureH1Equiv (residueAbelian B).X.hom (residueCover B V)).trans
+    (structureH1Equiv (residueAbelian B).X.hom W).symm
+  exact (e.baseChange R k _ _).trans (d.trans w)
+
+private abbrev oddCycleToStructure
+    (z : (signedFunctionD B U β hβ (-1) 1).ker) : structureCocycles B.X.hom U :=
+  ⟨z.val.val, congrArg Subtype.val z.property⟩
+
+include hβ hInv in
+private lemma oddFunctionH1Equiv_class (z : (signedFunctionD B U β hβ (-1) 1).ker) :
+    oddFunctionH1Equiv B U β hβ hInv
+      (Submodule.Quotient.mk z : signedFunctionH1 B U β hβ (-1)) =
+        (structureBoundaries B.X.hom U).mkQ (oddCycleToStructure B U β hβ z) := by
+  simp only [oddFunctionH1Equiv, LinearEquiv.trans_apply,
+    Submodule.quotEquivOfEq_mk, LinearMap.quotKerEquivOfSurjective_apply_mk]
+  rfl
+
+include hβ hInv in
+private lemma oddCycleToStructure_class_surjective : Function.Surjective
+    (fun z : (signedFunctionD B U β hβ (-1) 1).ker =>
+      (structureBoundaries B.X.hom U).mkQ (oddCycleToStructure B U β hβ z)) := by
+  intro u
+  obtain ⟨x, hx, hu⟩ := exists_odd_function_cocycle B U β hβ hInv u
+  have hneg : x.val ∈ signedFunctions B U β hβ (-1) 1 :=
+    mem_involutionPart.mpr (by simpa only [neg_one_smul] using hx)
+  let z : (signedFunctionD B U β hβ (-1) 1).ker := ⟨⟨x.val, hneg⟩, Subtype.ext x.property⟩
+  exact ⟨z, hu⟩
+
+section Scalar
+
+variable (T : Type u) [CommRing T] [Algebra R T]
+
+private abbrev scalarAbelian := (baseChange (scalarBaseMap (R := R) T)).obj B
+private abbrev scalarCover := scalarAffineCover B.X.hom T U
+
+omit [IsArtinianRing R] [IsLocalRing R] [Algebra ℚ R] in
+private lemma scalar_inversion_fst : ι[(scalarAbelian B T).X].left ≫ scalarProjection B.X.hom T =
+    scalarProjection B.X.hom T ≫ ι[B.X].left := by
+  let b := scalarBaseMap (R := R) T
+  have eq : (baseChange b).map (-(𝟙 B)) = -(𝟙 (scalarAbelian B T)) := by
+    rw [Functor.map_neg]
+    exact congrArg Neg.neg ((baseChange b).map_id B)
+  change hom (-(𝟙 (scalarAbelian B T))) ≫ scalarProjection B.X.hom T =
+    scalarProjection B.X.hom T ≫ hom (-(𝟙 B))
+  rw [← eq]
+  change ((Over.pullback b).map (groupHom (-(𝟙 B))).hom.hom).left ≫ pullback.fst B.X.hom b = _
+  exact pullback.lift_fst _ _ _
+
+omit [Finite U.I₀] [IsArtinianRing R] [IsLocalRing R] [Algebra ℚ R] in
+include hβ in
+private lemma scalarCover_le_inversion (i : U.I₀) : coverOpens (scalarCover B U T) i ≤
+    ι[(scalarAbelian B T).X].left ⁻¹ᵁ coverOpens (scalarCover B U T) (β i) :=
+  scalarCover_le_preimage B.X.hom T U ι[B.X].left ι[(scalarAbelian B T).X].left
+    (scalar_inversion_fst B T) β hβ i
+
+include hInv in
+private def scalarSignEquiv (s : R) (hs : s * s = 1) (t : T) (ht : algebraMap R T s = t) (p : ℕ) :
+    T ⊗[R] signedFunctions B U β hβ s p ≃ₗ[T]
+      signedFunctions (scalarAbelian B T) (scalarCover B U T) β (scalarCover_le_inversion B U β hβ T) t p := by
+  subst t
+  exact involutionPartBaseChange (K := T) _ (functionInversion_involutive B U β hβ hInv p)
+    (functionInversion (scalarAbelian B T) (scalarCover B U T) β (scalarCover_le_inversion B U β hβ T) p)
+    (functionInversion_involutive (scalarAbelian B T) (scalarCover B U T) β
+      (scalarCover_le_inversion B U β hβ T) hInv p) (scalarFunctionCochainEquiv B.X.hom T U p)
+    (scalarFunctionCochainEquiv_pullFunctions B.X.hom T U ι[B.X].left (Over.w ι[B.X])
+      ι[(scalarAbelian B T).X].left (Over.w ι[(scalarAbelian B T).X]) (scalar_inversion_fst B T) β hβ p)
+    s (half R) hs (half_add_half R)
+
+omit [IsLocalRing R] [IsArtinianRing R] in
+include hInv in
+private lemma scalarSignEquiv_val (s : R) (hs : s * s = 1) (t : T) (ht : algebraMap R T s = t) (p : ℕ)
+    (z : T ⊗[R] signedFunctions B U β hβ s p) :
+    (scalarSignEquiv B U β hβ hInv T s hs t ht p z).val =
+      scalarFunctionCochainEquiv B.X.hom T U p ((signedFunctions B U β hβ s p).subtype.baseChange T z) := by
+  subst t
+  apply involutionPartBaseChange_val
+  · exact scalarFunctionCochainEquiv_pullFunctions B.X.hom T U ι[B.X].left (Over.w ι[B.X])
+      ι[(scalarAbelian B T).X].left (Over.w ι[(scalarAbelian B T).X]) (scalar_inversion_fst B T) β hβ p
+  · exact half_add_half R
+
+omit [IsLocalRing R] [IsArtinianRing R] in
+include hInv in
+private lemma scalarSignEquiv_d (s : R) (hs : s * s = 1) (t : T) (ht : algebraMap R T s = t) (p : ℕ)
+    (z : T ⊗[R] signedFunctions B U β hβ s p) :
+    scalarSignEquiv B U β hβ hInv T s hs t ht (p + 1) ((signedFunctionD B U β hβ s p).baseChange T z) =
+      signedFunctionD (scalarAbelian B T) (scalarCover B U T) β (scalarCover_le_inversion B U β hβ T) t p
+        (scalarSignEquiv B U β hβ hInv T s hs t ht p z) := by
+  apply Subtype.ext
+  rw [scalarSignEquiv_val, involutionPartMap_val, scalarSignEquiv_val]
+  refine .trans ?_ (scalarFunctionCochainEquiv_cechD B.X.hom T U p
+    ((signedFunctions B U β hβ s p).subtype.baseChange T z))
+  congr 1
+  rw [← LinearMap.comp_apply, ← LinearMap.comp_apply, ← LinearMap.baseChange_comp, ← LinearMap.baseChange_comp]
+  rfl
+
+variable [IsLocalRing T] [IsArtinianRing T]
+
+omit [IsLocalRing T] [IsArtinianRing T] in
+include hβ hInv in
+private lemma scalarStructureH1_ext_on_odd
+    {P Q : T ⊗[R] structureH1 B.X.hom U →ₗ[T]
+      structureH1 (scalarAbelian B T).X.hom (scalarCover B U T)}
+    (he : ∀ (t : T) (z : (signedFunctionD B U β hβ (-1) 1).ker),
+      P (t ⊗ₜ[R] (structureBoundaries B.X.hom U).mkQ (oddCycleToStructure B U β hβ z)) =
+      Q (t ⊗ₜ[R] (structureBoundaries B.X.hom U).mkQ (oddCycleToStructure B U β hβ z))) : P = Q := by
+  let V := structureH1 (scalarAbelian B T).X.hom (scalarCover B U T)
+  let : Module R V := Module.restrictScalars R T _
+  let : IsScalarTower R T V := IsScalarTower.restrictScalars R T _
+  apply TensorProduct.AlgebraTensorModule.ext
+  intro t u
+  obtain ⟨z, heq⟩ := oddCycleToStructure_class_surjective B U β hβ hInv u
+  simpa only [heq] using he t z
+
+set_option maxHeartbeats 2600000 in
+include hβ hInv in
+private def structureH1ScalarComparison :
+    {E : T ⊗[R] structureH1 B.X.hom U ≃ₗ[T] structureH1 (scalarAbelian B T).X.hom (scalarCover B U T) //
+      E.toLinearMap = scalarStructureH1Map B.X.hom T U} := by
+  let : Algebra ℚ T := ((algebraMap R T).comp (algebraMap ℚ R)).toAlgebra
+  let d := signedFunctionD B U β hβ (-1)
+  let B' := scalarAbelian B T
+  let U' := scalarCover B U T
+  let hβ' := scalarCover_le_inversion B U β hβ T
+  let m := signedFunctionD B' U' β hβ' (-1)
+  have (p : ℕ) : Module.Flat R (signedFunctions B U β hβ (-1) p) :=
+    signedFunctions_flat B U β hβ hInv (-1) (by simp) p
+  let h01 : (d 1).comp (d 0) = 0 := signedFunctionD_comp B U β hβ (-1) 0
+  let h12 : (d 2).comp (d 1) = 0 := signedFunctionD_comp B U β hβ (-1) 1
+  obtain hsplit := exists_rangeRetraction_of_residue_exact (d 1) (d 2) h12
+    (oddFunctionD_residue_exact B U β hβ hInv)
+  let r := hsplit.choose
+  have hr := hsplit.choose_spec
+  let h01' : (m 1).comp (m 0) = 0 := signedFunctionD_comp B' U' β hβ' (-1) 0
+  have h01T : ((d 1).baseChange T).comp ((d 0).baseChange T) = 0 := by
+    rw [← LinearMap.baseChange_comp, h01, LinearMap.baseChange_zero]
+  let e := scalarSignEquiv B U β hβ hInv T (-1) (by simp) (-1) (by simp)
+  have he (p : ℕ) : (e (p + 1)).toLinearMap.comp ((d p).baseChange T) =
+      (m p).comp (e p).toLinearMap := LinearMap.ext fun x =>
+    scalarSignEquiv_d B U β hβ hInv T (-1) (by simp) (-1) (by simp) p x
+  let E₀ := oddFunctionH1Equiv B U β hβ hInv
+  let E₁ := splitCohomologyBaseChange T (d 1) r hr (d 0) h01
+  let E₂ := cohomologyEquivOfIsos ((d 1).baseChange T) ((d 0).baseChange T) h01T
+    (m 0) (m 1) h01' (e 0) (e 1) (e 2) (he 0) (he 1)
+  let E₃ := oddFunctionH1Equiv B' U' β hβ' hInv
+  let E := (E₀.symm.baseChange R T _ _).trans (E₁.trans (E₂.trans E₃))
+  refine ⟨E, ?_⟩
+  apply (scalarStructureH1_ext_on_odd (B := B) (U := U) (T := T)
+    (β := β) (hβ := hβ) (hInv := hInv))
+  intro t z
+  let x := splitCyclesBaseChange T (d 1) r hr (t ⊗ₜ[R] z)
+  have hm : m 1 (e 1 x.val) = 0 := by
+    have hx : (d 1).baseChange T x.val = 0 := x.property
+    have h := LinearMap.congr_fun (he 1) x.val
+    change e 2 ((d 1).baseChange T x.val) = m 1 (e 1 x.val) at h
+    rw [hx, map_zero] at h
+    exact h.symm
+  let y : (m 1).ker := ⟨e 1 x.val, hm⟩
+  have hval : y.val.val = t • scalarPullFunctions B.X.hom T U 1 z.val.val := by
+    change (e 1 (splitCyclesBaseChange T (d 1) r hr (t ⊗ₜ[R] z)).val).val = _
+    rw [splitCyclesBaseChange_tmul]
+    change (scalarSignEquiv B U β hβ hInv T (-1) (by simp) (-1) (by simp) 1
+      (t ⊗ₜ[R] z.val)).val = _
+    rw [scalarSignEquiv_val, LinearMap.baseChange_tmul, scalarFunctionCochainEquiv_tmul]
+    rfl
+  have hz : E₀ (Submodule.Quotient.mk z) =
+      (structureBoundaries B.X.hom U).mkQ (oddCycleToStructure B U β hβ z) :=
+    oddFunctionH1Equiv_class B U β hβ hInv z
+  rw [← hz]
+  change E₃ (E₂ (E₁ ((E₀.symm.baseChange R T _ _) (t ⊗ₜ[R] E₀ (Submodule.Quotient.mk z))))) = _
+  rw [LinearEquiv.baseChange_tmul, LinearEquiv.symm_apply_apply]
+  have e₁ := splitCohomologyBaseChange_tmul_class T (d 1) r hr (d 0) h01 t z
+  have e₂ := cohomologyEquivOfIsos_class ((d 1).baseChange T) ((d 0).baseChange T) h01T
+    (m 0) (m 1) h01' (e 0) (e 1) (e 2) (he 0) (he 1) x y rfl
+  calc
+    _ = E₃ (Submodule.Quotient.mk y) := (congrArg (fun w => E₃ (E₂ w)) e₁).trans (congrArg E₃ e₂)
+    _ = _ := by
+      change oddFunctionH1Equiv B' U' β hβ' hInv (Submodule.Quotient.mk y) =
+        scalarStructureH1Map B.X.hom T U
+          (t ⊗ₜ[R] oddFunctionH1Equiv B U β hβ hInv (Submodule.Quotient.mk z))
+      rw [scalarStructureH1Map_tmul, oddFunctionH1Equiv_class, oddFunctionH1Equiv_class,
+        scalarPullStructureH1_class, ← map_smul]
+      apply congrArg ((structureBoundaries B'.X.hom U').mkQ)
+      exact Subtype.ext hval
+
+include hβ hInv in
+/-- On an inversion-compatible cover, the actual degree-one function
+cohomology map commutes with scalar extension to an Artinian local algebra. -/
+def structureH1ScalarEquivOnInversionCover :
+    T ⊗[R] structureH1 B.X.hom U ≃ₗ[T] structureH1 (scalarAbelian B T).X.hom (scalarCover B U T) :=
+  (structureH1ScalarComparison (B := B) (U := U) (T := T)
+    (β := β) (hβ := hβ) (hInv := hInv)).val
+
+include hβ hInv in
+theorem structureH1ScalarEquivOnInversionCover_toLinearMap :
+    (structureH1ScalarEquivOnInversionCover (B := B) (U := U) (T := T)
+      (β := β) (hβ := hβ) (hInv := hInv)).toLinearMap =
+      scalarStructureH1Map B.X.hom T U :=
+  (structureH1ScalarComparison (B := B) (U := U) (T := T)
+    (β := β) (hβ := hβ) (hInv := hInv)).property
+
+end Scalar
 
 end Langlands.AbelianScheme

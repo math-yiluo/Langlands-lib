@@ -1,7 +1,7 @@
 import Langlands.Automorphic.AssociatedPresentationComparison
 import Langlands.Automorphic.FiniteOrderDeterminantTwist
 import Langlands.Automorphic.LocalDeterminantCharacter
-import Langlands.Automorphic.Unramified.CyclicTransferStatement
+import Langlands.Global.Arithmetic.HeckeCharacterNormKernel
 import Langlands.Global.Arithmetic.ArtinNormStatement
 import Langlands.Representation.Twist.SubquotientProof
 

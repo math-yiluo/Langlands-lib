@@ -7,7 +7,7 @@ Clozel, *Invariant harmonic analysis on the Schwartz space of a reductive p-adic
 group* (1991), printed p. 106 (PDF p. 117), for the determinant window of `GL_n`
 over a characteristic-zero nonarchimedean local field.
 
-Write `σ` for the logarithmic matrix height. Evaluation of the identity matrix
+Write `σ` for the logarithmic matrix height. The comparison is `rationalHeight_id_eq_matrixHeight` in `GeneralLinearRationalMatrixHeight`. Evaluation of the identity matrix
 representation on a rational point gives its matrix under the rational-point
 equivalence. The two entry norms take the maximum of the same
 residue-normalized absolute values, so `rationalHeight` for the identity

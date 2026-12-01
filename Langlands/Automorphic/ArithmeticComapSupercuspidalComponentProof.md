@@ -47,7 +47,7 @@ factor at the given place. It does not use the numerical spectral system, so
 
 **Reduction to the local actions.**
 `LocalRealization.isSupercuspidal_iff_representation`
-(`Langlands/Automorphic/Unramified/CyclicInductionSupercuspidalReduction.lean`)
+(`Langlands/Automorphic/SupercuspidalComponentRepresentation.lean`)
 rewrites `IsSupercuspidal` of a local component. The definition asks for
 irreducibility, admissibility and a supercuspidal `p`-adic class. The rewritten
 form asks for irreducibility and `GeneralLinear.IsSupercuspidal` of the

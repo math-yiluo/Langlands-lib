@@ -1,8 +1,7 @@
 # Formal degrees in the actual semistandard Weyl comparison
 
 The inverse-formal-degree factors in Waldspurger V.2 and V.3.1 use the
-split-central quotient Haar normalization of I.1. The two lemmas in this
-module identify those factors in the dynamic comparison with the ones in
+split-central quotient Haar normalization of I.1. The source and target fiber lemmas identify those factors in the dynamic comparison with the ones in
 the intrinsic semistandard Fourier fibers at each actual inducing
 representative.
 
@@ -16,6 +15,7 @@ source degree.
 For `targetFiberFormalDegree_eq`, unitary twisting again preserves the
 degree. The compatibility of the dynamic Haar data identifies the degree
 of the conjugate with the dynamic source degree. On the intrinsic side,
+`intrinsicWeylFormalDegree_eq` identifies the two degrees because
 `SourceMeasure.weylQuotientHaar_map` transports Haar along the inverse
 Levi conjugation that defines the target representative. Applying the same
 Schur identity gives equality with the intrinsic source degree.

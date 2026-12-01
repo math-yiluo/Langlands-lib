@@ -3,9 +3,7 @@
 This module belongs to the Library's Kaletha–Prasad Bruhat–Tits development.
 It supplies the torus hypothesis of
 condition (1) in KP §13.5, the hypothesis under which KP prove the
-Moy–Prasad isomorphism (Theorem 13.5.1) for every `s ≤ 2r`. The module
-contains three `Prop`-valued definitions and no theorems. The remarks below
-explain where the definitions come from. They are not proved results.
+Moy–Prasad isomorphism (Theorem 13.5.1) for every `s ≤ 2r`. The three definitions specify the extension, the torus, and the torus clause for the group.
 
 Throughout, `F` is a nonarchimedean local field
 (`[Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]`).
@@ -48,6 +46,8 @@ that
 
 So the base change `T_L` is an induced torus in the sense of
 `Langlands.GroupScheme.IsInducedTorus` (KP Definition 2.5.1).
+
+`IsWeaklyInducedTorus.of_iso` transports weak inducedness along a torus isomorphism. The same finite tame extension works for both tori, and `IsInducedTorus.of_iso` applies to their base changes.
 
 ### `HasWeaklyInducedMaximallySplitTorus F G`
 

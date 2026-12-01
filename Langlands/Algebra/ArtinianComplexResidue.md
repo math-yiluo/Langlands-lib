@@ -18,3 +18,5 @@ residue injectivity of the first differential also splits its map into
 that kernel. The cohomology quotient is then a direct summand of a flat
 module and is free by the basis argument. The constructions use
 `residueTensorNilpotentInjectivity` and `surjective_of_nilpotent_baseChange`.
+
+The same splitting argument gives `exists_rangeRetraction_of_residue_exact`. If two consecutive maps of flat modules compose to zero and their residue complex is exact at the middle module, the image of the first map is a direct summand of the middle module.

@@ -60,7 +60,8 @@ private lemma basis_restrict {p q : ℕ} (τ : Fin (q + 1) → U.I₀)
   rw [← ConcreteCategory.comp_apply, ← P.map_comp]
   rfl
 
-private lemma basis_chart (σ : Fin 1 → U.I₀) (k : κ) : e.basis σ k = (e.forms k).val σ := by
+/-- On a single chart the frame is given by the section of the corresponding closed form. -/
+lemma basis_chart (σ : Fin 1 → U.I₀) (k : κ) : e.basis σ k = (e.forms k).val σ := by
   rw [e.basis_apply σ (0 : Fin 1)]
   let P := (oneForms f) ⋙ forget₂ (ModuleCat.{u} R) AddCommGrpCat.{u}
   let γ : Fin 1 → Fin 1 := fun _ => 0

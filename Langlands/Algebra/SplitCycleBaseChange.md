@@ -14,3 +14,7 @@ and transporting it along the cycle comparison gives
 `splitCohomologyBaseChange`. The comparison `cohomologyEquivOfIsos`
 uses the same kernel and image descriptions for linear equivalences
 intertwining consecutive differentials.
+
+The class formulas express the scalar equivalence on a pure tensor of a
+cycle class, and the structural equivalence on the class of a cycle whose
+value has been transported by the middle linear equivalence.

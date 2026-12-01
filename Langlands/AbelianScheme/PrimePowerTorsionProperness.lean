@@ -99,18 +99,6 @@ private theorem natCard_level_le_mul_of_kernel_lifts
   rw [← Subgroup.card_ker_mul_card_range p, Nat.mul_comm (Nat.card p.ker)]
   exact Nat.mul_le_mul hq hker
 
-private theorem isClosedImmersion_fieldIdentity {k : Type u} [Field k]
-    {G H : GroupScheme (Spec (.of k))} {i : H ⟶ G}
-    (hi : IsRelativeIdentityComponent G i) : IsClosedImmersion i.hom.hom.left := by
-  let : IsOpenImmersion i.hom.hom.left := hi.isOpenImmersion
-  apply IsClosedImmersion.of_isPreimmersion
-  let s : Spec (.of k) := IsLocalRing.closedPoint k
-  have hs : ({s} : Set (Spec (.of k))) = Set.univ := Set.eq_univ_of_forall fun x =>
-    Set.mem_singleton_iff.mpr (Subsingleton.elim x s)
-  have hc := RelativeIdentityComponent.isClosed_inter_fiber_range_inclusion G i hi s
-    (by rw [hs]; exact isClosed_univ)
-  simpa only [hs, Set.preimage_univ, Set.inter_univ] using hc
-
 private theorem gap_forces_zero {ℓ d a c C : ℕ} (hℓ : 1 < ℓ) (hd : d = c + a)
     (h : ∀ ν : ℕ, (ℓ ^ ν) ^ (2 * d) ≤ C * (ℓ ^ ν) ^ (2 * a + c)) : c = 0 := by
   by_contra hc
@@ -139,7 +127,7 @@ theorem exists_proper_identity_of_primePowerTorsion
   let : Smooth G.X.hom := hd.smooth
   obtain ⟨H, i, hi, hH, hgeom⟩ := RelativeIdentityComponent.smoothExistence S G.toGrp hd.smooth
   let : IsOpenImmersion i.hom.hom.left := hi.isOpenImmersion
-  let : IsClosedImmersion i.hom.hom.left := isClosedImmersion_fieldIdentity hi
+  let : IsClosedImmersion i.hom.hom.left := hi.isClosedImmersion_of_field
   let : Mono i.hom.hom := Over.mono_of_mono_left _
   let : GeometricallyConnected H.X.hom := hgeom
   let : ConnectedSpace H.X.left := GeometricallyConnected.connectedSpace_of_subsingleton

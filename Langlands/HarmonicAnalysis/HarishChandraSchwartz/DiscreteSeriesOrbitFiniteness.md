@@ -81,7 +81,7 @@ homomorphisms `χ : A →* ℂˣ`; "continuous unitary character of `A`" means `
 
 **Section `Characters`.** `A` is a group.
 
-- `characterAnnihilator K` (definition) and `mem_characterAnnihilator`: `K : Subgroup A`.
+- `characterAnnihilator K` and `mem_characterAnnihilator` in `Langlands.Group.CharacterAnnihilator` apply to any subgroup `K : Subgroup A`.
 - `finite_image_mk_of_finite_image_restrict K hS`: `K : Subgroup A`, `S` a set of characters
   `A →* ℂˣ`, `hS`: the restrictions to `K` of the elements of `S` form a finite set.
 

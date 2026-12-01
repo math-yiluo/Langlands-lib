@@ -139,7 +139,8 @@ local notation "tq" => C.target t q n
 set_option hygiene false in
 local notation "Aq" A:max => C.representative t q n A
 
-private theorem intrinsicWeylFormalDegree_eq (hn : SourceMeasure.IntrinsicQuotientNormalization a mu d)
+/-- A compact Weyl lift preserves the formal degree for the normalized quotient measures. -/
+theorem intrinsicWeylFormalDegree_eq (hn : SourceMeasure.IntrinsicQuotientNormalization a mu d)
     (A : Representatives a ha mu t) :
     representationFormalDegree (Center q) (central q) (mu q) (compactOpenCofinal q (d q))
       (rationalSemistandardFourierRepresentative_isSquareIntegrable a ha mu (tq) (Aq A))

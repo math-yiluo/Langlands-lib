@@ -1,3 +1,4 @@
+import Langlands.Group.CharacterAnnihilator
 import Langlands.HarmonicAnalysis.HarishChandraSchwartz.CoefficientIndependence
 import Langlands.Representation.Plancherel.DiscreteSeriesOrbits
 import Langlands.Representation.Category.ClassInvariants
@@ -45,19 +46,6 @@ universe uG uV uI
 section Characters
 
 variable {A : Type*} [Group A]
-
-/-- The subgroup of characters `A → ℂˣ` trivial on the subgroup `K`. -/
-def characterAnnihilator (K : Subgroup A) : Subgroup (A →* ℂˣ) where
-  carrier := {χ | ∀ k ∈ K, χ k = 1}
-  one_mem' := fun _ _ => rfl
-  mul_mem' := fun {χ η} hχ hη k hk => by
-    rw [MonoidHom.mul_apply, hχ k hk, hη k hk, mul_one]
-  inv_mem' := fun {χ} hχ k hk => by
-    rw [MonoidHom.inv_apply, hχ k hk, inv_one]
-
-theorem mem_characterAnnihilator {K : Subgroup A} {χ : A →* ℂˣ} :
-    χ ∈ characterAnnihilator K ↔ ∀ k ∈ K, χ k = 1 :=
-  Iff.rfl
 
 /-- If the restrictions to `K` of the elements of `S` form a finite set, then `S` has finitely
 many classes modulo the characters trivial on `K`. -/

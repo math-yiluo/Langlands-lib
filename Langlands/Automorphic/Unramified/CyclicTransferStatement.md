@@ -38,7 +38,8 @@ representations only. The objects are the project's actual ones:
 - `[CompactSpace (AdeleQuotient F)]` and `[CompactSpace (AdeleQuotient E)]` are
   the explicit compactness parameters of the published cuspidal classes. They
   hold for every number field.
-- `η.HasNormKernel E`, defined here in namespace `Langlands.Global.HeckeCharacter`,
+- `η.HasNormKernel E`, defined in namespace `Langlands.Global.HeckeCharacter` of
+  `Langlands.Global.Arithmetic.HeckeCharacterNormKernel` (imported here),
   says that the Hecke character `η` of `F` equals `1` exactly on the image of the
   idele-class norm `AdelicFunctoriality.ideleClassNorm` from `E`. This is the
   source's "character `η` of `𝔸^×` vanishing exactly on `F^× N(𝔸_E^×)`" (p.202),

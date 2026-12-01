@@ -13,13 +13,13 @@ namespace Langlands.AlgebraicGeometry.AffineCechDeRham.RelativeForms
 variable {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R B] {I : Ideal R}
 
-private lemma extendedIdeal_mul_eq_zero (hI : I * I = ⊥)
+lemma extendedIdeal_mul_eq_zero (hI : I * I = ⊥)
     {x y : B} (hx : x ∈ I.map (algebraMap R B)) (hy : y ∈ I.map (algebraMap R B)) :
     x * y = 0 := by
   have hxy := Ideal.mul_mem_mul hx hy
   rwa [← Ideal.map_mul, hI, Ideal.map_bot, Ideal.mem_bot] at hxy
 
-private lemma smul_dZero_eq_zero (hI : I * I = ⊥)
+lemma smul_dZero_eq_zero (hI : I * I = ⊥)
     {x y : B} (hx : x ∈ I.map (algebraMap R B)) (hy : y ∈ I.map (algebraMap R B)) :
     x • dZero R B y = 0 := by
   change x • KaehlerDifferential.D R B y = 0

@@ -1,4 +1,4 @@
-import Langlands.Automorphic.Unramified.CyclicTransferStatement
+import Langlands.Global.Arithmetic.HeckeCharacterNormKernel
 
 /-! # Hecke characters with norm kernel for cyclic extensions
 

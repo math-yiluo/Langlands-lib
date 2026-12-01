@@ -105,6 +105,12 @@ def splitCohomologyBaseChange [Module.Flat R P] :
   exact (AlgebraTensorModule.tensorQuotientEquiv S R S u.range).trans
     (Submodule.Quotient.equiv _ _ e hq)
 
+@[simp]
+lemma splitCohomologyBaseChange_tmul_class [Module.Flat R P] (s : S) (x : g.ker) :
+    splitCohomologyBaseChange S g r hr f hfg (s ⊗ₜ[R] (boundariesMap g f hfg).range.mkQ x) =
+      (afterBaseChangeBoundariesMap S g f hfg).range.mkQ
+        (splitCyclesBaseChange S g r hr (s ⊗ₜ[R] x)) := rfl
+
 section Transport
 
 variable {M' N' P' : Type u} [AddCommGroup M'] [Module R M'] [AddCommGroup N'] [Module R N']
@@ -137,6 +143,14 @@ def cohomologyEquivOfIsos :
   have he : u.range.map e.toLinearMap = v.range := by
     rw [← LinearMap.range_comp, h, LinearMap.range_comp_of_range_eq_top _ a.range]
   exact Submodule.Quotient.equiv _ _ e he
+
+@[simp]
+lemma cohomologyEquivOfIsos_class (x : g.ker) (y : g'.ker) (hy : y.val = b x.val) :
+    cohomologyEquivOfIsos g f hfg f' g' hfg' a b c hab hbc ((boundariesMap g f hfg).range.mkQ x) =
+      (boundariesMap g' f' hfg').range.mkQ y := by
+  change (boundariesMap g' f' hfg').range.mkQ (cyclesEquivOfIsos g g' b c hbc x) = _
+  apply congrArg ((boundariesMap g' f' hfg').range.mkQ)
+  exact Subtype.ext hy.symm
 
 end Transport
 

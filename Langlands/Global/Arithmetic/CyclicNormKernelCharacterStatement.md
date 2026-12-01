@@ -36,7 +36,7 @@ The definition uses the existing
 the actual norm `C_E → C_F`.
 
 The existing predicate `η.HasNormKernel E` in
-`Langlands/Automorphic/Unramified/CyclicTransferStatement.lean` means
+`Langlands/Global/Arithmetic/HeckeCharacterNormKernel.lean` means
 
 `∀ x : IdeleClasses F, η x = 1 ↔ x ∈ Set.range ideleClassNorm`.
 

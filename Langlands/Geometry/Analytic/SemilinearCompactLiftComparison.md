@@ -90,12 +90,31 @@ on the points of `C`.
 Berkovich, *Vanishing cycles for formal schemes*, §3, printed p. 544, works
 over one fixed field `k`. A family `f_i : U_i → U` covers when each point
 of `U` has a neighbourhood `f_{i_1}(V_1) ∪ … ∪ f_{i_n}(V_n)` for affinoid
-domains `V_j ⊂ U_{i_j}`. The Library relates the two rules only on the
-fixed-field site, by `compactProbeQuasiEtaleHausdorffComparison` for
-Hausdorff objects. There, for every point `x`, a finite family of chart
-images along arrows of the sieve has a union that is a neighbourhood of
-`x`. This module uses no comparison of the varying-field topology with the
-source topology.
+domains `V_j ⊂ U_{i_j}`.
+
+The Library relates the two rules through normalization and saturation of
+the ordinary sites. On a Hausdorff object of the saturated fixed-field
+`QuasiEtaleSite`, `compactProbeQuasiEtaleHausdorffComparison` shows that a
+sieve satisfies the compact-probe test of `compactProbeQuasiEtaleTopology`
+exactly when, for every point `x`, there is a finite family of chart images
+along arrows of the sieve whose union is a neighbourhood of `x`. The charts
+are those of the chosen presentations. The topology
+`fixedFieldCompactProbeTopology` on the compatible fixed-field quasi-étale
+tests is induced from that topology along saturation, an equivalence, and
+`fixedFieldSaturationQuasiEtale_isDenseSubsite` shows that saturation
+preserves and reflects covering sieves. Given
+`GroundFieldExtensionEtaleStatement`, proved in the Library as
+`SaturatedAtlasPresentation.groundFieldExtensionEtale`,
+`fixedFieldQuasiEtaleInclusion_isDenseSubsite` does the same for the
+inclusion of the fixed-field tests into `varyingFieldQuasiEtaleTopology`.
+That inclusion is an equivalence. Both equivalences keep the underlying
+topological spaces, so every Hausdorff object of the varying-field site is
+isomorphic to the image of a Hausdorff fixed-field test, and the
+chart-neighbourhood comparison applies to the transported sieve on its
+saturation. The Library does not state this composite as a single theorem.
+`varyingFieldQuasiEtaleCompactRefinements`, used in step 2 above, is proved
+by transporting finite compact refinements along the same two equivalences.
+This module does not use the chart-neighbourhood comparison.
 
 ## Sources
 

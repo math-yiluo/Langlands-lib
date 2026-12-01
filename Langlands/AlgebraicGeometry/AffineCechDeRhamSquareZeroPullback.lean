@@ -201,7 +201,7 @@ lemma cochainOne_D0 (a : C0 g V) :
   · simp only [cochainOne_snd, D0_apply, cochainMap_apply]
     exact mapOne_d (L.sections τ 0) (a (β ∘ τ))
 
-private lemma cocycle_conditions (a : cocycles g V) :
+lemma cocycle_conditions (a : cocycles g V) :
     cechD V (functions g) 1 a.val.1 = 0 ∧
       cechD V (oneForms g) 0 a.val.2 = cochainMap V (exteriorD0 g) 1 a.val.1 ∧
       cochainMap V (exteriorD1 g) 0 a.val.2 = 0 := by

@@ -87,7 +87,8 @@ theorem splitInjection_of_residue [Module.Flat R N] (f : M →ₗ[R] N)
 private theorem exact_of_split_residue [Module.Flat R M] [Module.Flat R N] [Module.Flat R P]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hfg : g.comp f = 0)
     (h : Function.Exact (f.baseChange k) (g.baseChange k)) :
-    Function.Exact f g ∧ Module.Flat R f.ker := by
+    Function.Exact f g ∧ Module.Flat R f.ker ∧
+      ∃ r : N →ₗ[R] f.range, r.comp f.range.subtype = .id := by
   let π := f.range.mkQ
   let j := f.range.liftQ g (by
     rintro _ ⟨x, rfl⟩
@@ -127,13 +128,22 @@ private theorem exact_of_split_residue [Module.Flat R M] [Module.Flat R N] [Modu
     rw [LinearMap.exact_iff, LinearMap.ker_rangeRestrict, Submodule.range_subtype]
   obtain ⟨u, hu⟩ := ((Function.Exact.split_tfae hseq (Submodule.injective_subtype _)
     f.surjective_rangeRestrict).out 1 2 rfl rfl).mp ⟨v, hv⟩
-  exact ⟨Hex, Module.Flat.of_retract f.ker.subtype u hu⟩
+  exact ⟨Hex, Module.Flat.of_retract f.ker.subtype u hu, t, ht⟩
 
 /-- Exactness of a flat complex in a degree can be checked on its residue complex. -/
 theorem exact_of_residue_exact [Module.Flat R M] [Module.Flat R N] [Module.Flat R P]
     (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hfg : g.comp f = 0)
     (h : Function.Exact (f.baseChange k) (g.baseChange k)) : Function.Exact f g :=
   (exact_of_split_residue f g hfg h).1
+
+/-- The image is a direct summand when the residue complex is exact
+at the target of the first arrow. -/
+theorem exists_rangeRetraction_of_residue_exact
+    [Module.Flat R M] [Module.Flat R N] [Module.Flat R P]
+    (f : M →ₗ[R] N) (g : N →ₗ[R] P) (hfg : g.comp f = 0)
+    (h : Function.Exact (f.baseChange k) (g.baseChange k)) :
+    ∃ r : N →ₗ[R] f.range, r.comp f.range.subtype = .id :=
+  (exact_of_split_residue f g hfg h).2.2
 
 /-- The first cohomology of a four-term flat complex is free if the residue
 complex is exact in degree two and its first arrow is injective. -/
@@ -143,7 +153,7 @@ theorem free_h1_of_residue [Module.Flat R N] [Module.Flat R P] [Module.Flat R Q]
     (hf : Function.Injective (f.baseChange k))
     (hg : Function.Exact (g.baseChange k) (h.baseChange k)) :
     Module.Free R (g.ker ⧸ (f.codRestrict g.ker (fun x => LinearMap.congr_fun hfg x)).range) := by
-  have : Module.Flat R g.ker := (exact_of_split_residue g h hgh hg).2
+  have : Module.Flat R g.ker := (exact_of_split_residue g h hgh hg).2.1
   let u := f.codRestrict g.ker (fun x => LinearMap.congr_fun hfg x)
   have hu : Function.Injective (u.baseChange k) := by
     intro x y hxy

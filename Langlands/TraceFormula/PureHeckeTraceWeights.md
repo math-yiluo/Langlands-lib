@@ -14,3 +14,12 @@ the coefficient supports. Take the same finite linear combination of the
 original trace equalities. Both sides retain their `HasSum` identities and
 the given comparison constant. Thus decomposable tests suffice for the
 algebra-valued Hecke variation used by bounded-character separation.
+
+`productSphericalCharacter` is the character of a pure tensor over a finite
+family of complex algebras: given an algebra character of each factor, it
+sends an array to the product of the values of the characters at its
+coordinates. It is multiplicative on arrays.
+`productSphericalCharacter_injective` shows that it determines the family of
+characters: the array with one coordinate \(h\) and the unit elsewhere has
+product character equal to the value of the corresponding coordinate
+character at \(h\).

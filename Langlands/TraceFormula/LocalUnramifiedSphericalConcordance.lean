@@ -3,7 +3,7 @@ import Langlands.BaseChange.SphericalHeckeFieldPullback
 import Langlands.Global.AdelicFunctoriality.UnramifiedUnitNorm
 import Langlands.Global.AdelicFunctoriality.LocalDegree
 import Langlands.Global.Factors.RelativeWeilLocalEulerBridge
-import Langlands.TraceFormula.CyclicBaseChangeEllipticTraceIdentityUniverse
+import Langlands.TraceFormula.TensorComponentMap
 import Langlands.TraceFormula.LocalCyclicProductCompletionCoordinates
 
 /-! # Spherical concordance on the actual unramified finite-place algebra -/

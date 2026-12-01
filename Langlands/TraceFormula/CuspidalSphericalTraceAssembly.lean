@@ -37,32 +37,6 @@ local instance sphericalTraceLocalGroup {F : Type*} [Field F] [NumberField F]
     {n : ℕ} {v : FinitePlace F} (D : LocalRealization F n v) : AddCommGroup D.Space :=
   Submodule.addCommGroup _
 
-/-- The character of a pure tensor multiplies the individual character values. -/
-def productSphericalCharacter {Q : Type*} [Fintype Q] {H : Q → Type*}
-    [∀ q, Semiring (H q)] [∀ q, Algebra ℂ (H q)]
-    (χ : ∀ q, H q →ₐ[ℂ] ℂ) : ((q : Q) → H q) →* ℂ where
-  toFun h := ∏ q, χ q (h q)
-  map_one' := by simp
-  map_mul' h k := by simp only [Pi.mul_apply, map_mul, Finset.prod_mul_distrib]
-
-/-- The product character determines all its coordinate characters. -/
-theorem productSphericalCharacter_injective {Q : Type*} [Fintype Q] {H : Q → Type*}
-    [∀ q, Semiring (H q)] [∀ q, Algebra ℂ (H q)] :
-    Function.Injective (productSphericalCharacter (H := H)) := by
-  classical
-  intro χ η heq
-  funext q
-  apply AlgHom.ext
-  intro h
-  have hvalue (ν : ∀ q, H q →ₐ[ℂ] ℂ) :
-      productSphericalCharacter ν (Pi.mulSingle q h) = ν q h := by
-    change (∏ j, ν j (Pi.mulSingle q h j)) = _
-    rw [Finset.prod_eq_single_of_mem q (Finset.mem_univ q)]
-    · rw [Pi.mulSingle_eq_same]
-    · intro j _ hj
-      rw [Pi.mulSingle_eq_of_ne hj, map_one]
-  exact (hvalue χ).symm.trans ((DFunLike.congr_fun heq _).trans (hvalue η))
-
 section Assembly
 
 variable {F E : Type u} [Field F] [NumberField F] [Field E] [NumberField E]

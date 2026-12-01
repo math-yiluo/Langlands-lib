@@ -38,3 +38,12 @@ closed in the total space.
 
 These lemmas are internal proof infrastructure for the published
 `SmoothDvrAffinenessStatement`; this file does not yet prove that target.
+
+### `Langlands.GroupScheme.IsRelativeIdentityComponent.isClosedImmersion_of_field`
+
+Over `Spec k` for a field `k`, if `i : H ⟶ G` is a relative identity component of the group
+scheme `G`, then `i` is a closed immersion. It is an open immersion
+(`IsRelativeIdentityComponent.isOpenImmersion`), and its image is closed: `Spec k` has one
+point, whose fibre is all of `G`, and the image meets a closed fibre in a closed set
+(`RelativeIdentityComponent.isClosed_inter_fiber_range_inclusion`). An open immersion with
+closed image is a closed immersion (`IsClosedImmersion.of_isPreimmersion`).

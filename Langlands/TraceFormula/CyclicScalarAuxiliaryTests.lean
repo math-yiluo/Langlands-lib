@@ -1,6 +1,6 @@
 import Langlands.TraceFormula.CyclicScalarPresentationFactors
 import Langlands.TraceFormula.MatchedFiniteTestInsertion
-import Langlands.Automorphic.Unramified.CyclicInductionSupercuspidalReduction
+import Langlands.Automorphic.SupercuspidalComponentRepresentation
 
 /-! # The auxiliary detecting tests of a fixed Weil cuspidal summand -/
 

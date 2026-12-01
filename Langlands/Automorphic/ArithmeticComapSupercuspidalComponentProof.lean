@@ -1,6 +1,6 @@
 import Langlands.Automorphic.CuspidalArithmeticTransportStatement
 import Langlands.Automorphic.CuspidalArithmeticSpectralTransportProof
-import Langlands.Automorphic.Unramified.CyclicInductionSupercuspidalReduction
+import Langlands.Automorphic.SupercuspidalComponentRepresentation
 import Langlands.VirtualRepresentation.Supercuspidal.FieldTransport
 
 /-!

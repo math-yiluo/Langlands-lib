@@ -133,3 +133,22 @@ theorem isClosed_inter_fiber_range_inclusion {H : GroupScheme S} (i : H ⟶ G)
   rwa [Set.image_preimage_eq_inter_range, Scheme.Hom.range_fiberι] at h
 
 end Langlands.GroupScheme.RelativeIdentityComponent
+
+namespace Langlands.GroupScheme
+
+/-- Over a field, the inclusion of a relative identity component is a closed immersion. It is
+an open immersion, and its image is closed in the fibre over the unique point of the base, which
+is the entire ambient group scheme. -/
+theorem IsRelativeIdentityComponent.isClosedImmersion_of_field {k : Type u} [Field k]
+    {G H : GroupScheme (Spec (CommRingCat.of k))} {i : H ⟶ G}
+    (hi : IsRelativeIdentityComponent G i) : IsClosedImmersion i.hom.hom.left := by
+  let : IsOpenImmersion i.hom.hom.left := hi.isOpenImmersion
+  apply IsClosedImmersion.of_isPreimmersion
+  let s : Spec (CommRingCat.of k) := IsLocalRing.closedPoint k
+  have hs : ({s} : Set (Spec (CommRingCat.of k))) = Set.univ := Set.eq_univ_of_forall fun x =>
+    Set.mem_singleton_iff.mpr (Subsingleton.elim x s)
+  have hc := RelativeIdentityComponent.isClosed_inter_fiber_range_inclusion G i hi s
+    (by rw [hs]; exact isClosed_univ)
+  simpa only [hs, Set.preimage_univ, Set.inter_univ] using hc
+
+end Langlands.GroupScheme

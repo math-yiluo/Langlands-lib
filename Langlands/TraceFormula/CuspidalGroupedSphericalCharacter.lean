@@ -3,7 +3,7 @@ import Langlands.BaseChange.ExternalTensorTwistedCharacter
 import Langlands.TraceFormula.LocalUnramifiedSphericalTests
 import Langlands.TraceFormula.WeilCuspidalGroupedFactorIdentification
 import Langlands.TraceFormula.LocalIntegralProduct
-import Langlands.TraceFormula.CyclicBaseChangeEllipticTraceIdentityUniverse
+import Langlands.TraceFormula.TensorComponentMap
 import Langlands.Global.FiniteCompletionLocalField
 import Langlands.Automorphic.CuspidalSlicePresentation
 import Langlands.Representation.Smooth.Transfer.PullbackProof

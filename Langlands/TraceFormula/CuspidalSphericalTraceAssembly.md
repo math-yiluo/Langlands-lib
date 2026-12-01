@@ -68,7 +68,8 @@ bounds on the individual characters bound their products. The lower
 product respects adjoints because spherical base change commutes with the
 adjoint (`unramifiedBaseChangeAdjoint`). Testing one upper coordinate with
 the other factors set to the unit recovers its individual character
-(`productSphericalCharacter_injective`). For each ordinary index \(j\)
+(`productSphericalCharacter_injective`, in
+`Langlands.TraceFormula.PureHeckeTraceWeights`). For each ordinary index \(j\)
 whose combined character equals that of \(i_0\), the supplied characters
 therefore agree under base change at every upper place above a base place
 outside \(B\): the character of \(i_0\) at such an upper place is the

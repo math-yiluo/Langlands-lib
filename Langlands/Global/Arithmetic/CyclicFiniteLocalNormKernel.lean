@@ -1,4 +1,4 @@
-import Langlands.Automorphic.Unramified.CyclicTransferStatement
+import Langlands.Global.Arithmetic.HeckeCharacterNormKernel
 import Langlands.ClassFieldTheory.Global.FundamentalClassProof
 import Langlands.ClassFieldTheory.Global.IdeleClassBaseImage
 import Langlands.ClassFieldTheory.Global.LocalRelativeWeilMapExistenceProof

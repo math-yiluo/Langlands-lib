@@ -4,6 +4,7 @@ import Langlands.Automorphic.Unramified.IsobaricWeakBaseChangeEquivarianceProof
 import Langlands.Global.AdeleQuotientCompactProof
 import Langlands.Global.Arithmetic.CyclicNormKernelUnramifiedOrderProof
 import Langlands.BaseChange.EllipticTraceIdentityTransport
+import Langlands.TraceFormula.TensorComponentMap
 
 /-!
 # The elliptic twisted trace identity for extensions in an arbitrary universe
@@ -93,15 +94,6 @@ open Langlands.Global.HeckeCharacter
 open scoped TensorProduct Langlands.Global.AdelicFunctoriality.FiniteExtension
 
 universe uF uE uE' uW
-
-/-- The matrix group map induced by the `w`-component of the completion tensor map. -/
-def tensorComponentMap {F : Type uF} {E : Type uE} [Field F] [NumberField F]
-    [Field E] [NumberField E] [Algebra F E] (n : ℕ)
-    (v : Langlands.Global.FinitePlace F) (w : FinitePlacesAbove E v) :
-    GeneralLinear n (v.adicCompletion F ⊗[F] E) →* FiniteLocalGL E n w.1 :=
-  Matrix.GeneralLinearGroup.map
-    ((Pi.evalRingHom (fun q : FinitePlacesAbove E v => q.1.adicCompletion E) w).comp
-      (finiteTensorMap v).toRingHom)
 
 /-- The conclusion of `CyclicBaseChangeEllipticTraceIdentityStatement` for given data, written
 exactly as there. -/

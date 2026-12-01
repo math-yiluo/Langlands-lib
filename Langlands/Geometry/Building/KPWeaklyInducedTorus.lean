@@ -1,5 +1,5 @@
 import Langlands.Geometry.Building.KPZeroSubgroups
-import Langlands.GroupScheme.Torus.Induced
+import Langlands.GroupScheme.Torus.InducedProducts
 
 /-!
 # Weakly induced tori over the maximal unramified extension (KP Definition B.6.2)
@@ -40,6 +40,16 @@ def IsWeaklyInducedTorus
     FiniteDimensional (UnramifiedClosure F) L ∧ IsTamelyRamifiedOverUnramifiedClosure F L ∧
       IsInducedTorus
         ((CommGroupScheme.baseChange (algebraBaseMap (UnramifiedClosure F) L)).obj T)
+
+/-- Weak inducedness (KP Definition B.6.2) is invariant under isomorphism of tori. -/
+theorem IsWeaklyInducedTorus.of_iso
+    {T U : CommGroupScheme (Spec (CommRingCat.of (UnramifiedClosure F)))}
+    (e : T.toGrp ≅ U.toGrp) (hU : IsWeaklyInducedTorus F U) : IsWeaklyInducedTorus F T := by
+  obtain ⟨L, hfin, htame, hind⟩ := hU
+  exact ⟨L, hfin, htame, IsInducedTorus.of_iso
+    (T := (CommGroupScheme.baseChange (algebraBaseMap (UnramifiedClosure F) L)).obj T)
+    (U := (CommGroupScheme.baseChange (algebraBaseMap (UnramifiedClosure F) L)).obj U)
+    ((GroupScheme.baseChange (algebraBaseMap (UnramifiedClosure F) L)).mapIso e) hind⟩
 
 /-- The torus clause of condition (1) of KP §13.5: a maximally split maximal torus of
 `G_K`, `K = F^ur`, is weakly induced. -/
