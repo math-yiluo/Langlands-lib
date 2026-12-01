@@ -36,7 +36,55 @@ Lie-lattice quotient. Their companion propositions state the kernel,
 Henselian surjectivity, model functoriality, adjoint equivariance and
 maximal-unramified compatibility, and the Lie-lattice formula for the
 actual congruence models. Theorem 13.5.1 has separate centralizer, root
-block and torus comparisons with the real-depth filtrations.
+block and torus comparisons with the real-depth filtrations. The theorem
+`moyPrasadIsomorphismStatement` proves the base-field quotient
+isomorphism of its part (1) under the supplied-data hypotheses, which
+include the centralizer and root-block comparisons. For the constructed
+groups and lattices, the theorem
+`minimalCongruentMoyPrasadIsomorphismReduction` concludes the base-field
+statement `MinimalCongruentMoyPrasadIsomorphismStatement` from nine
+hypotheses: `MoyPrasadIsomorphismStatement`; the filtration axioms
+`MinimalCongruentCentralizerAxiomsStatement` and the double-root
+condition `MinimalCongruentCentralizerDoubleRootStatement` of the
+minimal congruent centralizer filtration; the Lie-span description
+`MoyPrasadLieSpanStatement`; the centralizer comparison
+`MinimalCongruentCentralizerIsomorphismStatement`; the root-block
+comparison `MoyPrasadRootBlockIsomorphismStatement`; the model
+statements `CentralizerModelStatement` and
+`AffineRootGroupModelStatement`; and the order statement
+`MinimalCongruentOrderStatement`. At Library commit
+`2e0527582fc96225ec444421dd86ca7f88f300cc`, five of these hypotheses are
+proved. The theorem `moyPrasadIsomorphismStatement` proves the first.
+The theorems `minimalCongruentCentralizerAxioms` and
+`minimalCongruentCentralizerDoubleRoot` prove the filtration axioms and
+the double-root condition: they identify the minimal congruent
+centralizer filtration with the centralizer filtration of the minimal
+congruent rational Moy–Prasad family. The theorem
+`minimalCongruentOrder` proves the order statement. The theorem
+`moyPrasadRootBlockIsomorphism` proves the root-block comparison by
+cases: it applies `rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem`
+to `unramifiedRootFiberOneStabilizer` when 2a is not a relative root,
+and uses `multipliableRootBlockIsomorphism` when it is. At that commit
+the other four hypotheses, namely the centralizer comparison,
+`MoyPrasadLieSpanStatement`, `CentralizerModelStatement` and
+`AffineRootGroupModelStatement`, have no recorded proof. Neither has
+`MoyPrasadModelStatement`, over whose proofs
+`MinimalCongruentMoyPrasadIsomorphismStatement` quantifies. The
+constructed-data statement is therefore not proved. The centralizer
+comparison has two further forms there. For a torus centralizer, the
+theorem `minimalCongruentCentralizerTorusIsomorphism_of_base` derives it
+from the torus statement over the base field,
+`MinimalCongruentBaseMoyPrasadStatement`, which has no recorded proof,
+and from descent of Lie lattices, which
+`IntegralModel.lieLatticeDescent` proves. Over the maximal unramified
+extension, it follows from an integer-shift case and a double-depth case
+by `minimalCongruentCentralizerUnramifiedIsomorphism_of_cases`; at that
+commit neither case is proved, and no Library theorem derives the
+base-field centralizer comparison from that form. The compatibility of
+part (1) with the maximal unramified extension is the separate statement
+`MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement`, which has no
+recorded proof at that commit; compatibility with finite unramified
+extensions is not stated.
 
 ## Refresh of 8 November 2026
 
@@ -1247,6 +1295,96 @@ empty-root obstruction, not existence of optimizers or Lemma 13.4.4. The
 `Classical.choice`, `Quot.sound`) from Lean service checks; their module
 sources match the published files checked at Library commit `b47a2385`.
 The source and correction fields of the existing rows are unchanged.
+
+The theorem `moyPrasadIsomorphismStatement` (module
+`KPMoyPrasadIsomorphismProof`, first published in Library commit
+`bd9522d2`) proves the base-field quotient isomorphism of Theorem
+13.5.1(1) under the supplied-data hypotheses, which include the
+centralizer and root-block comparisons, so the Theorem 13.5.1 row is
+`conditional`. The module `KPMinimalCongruentMoyPrasadIsomorphism`
+(first published `bd9522d2`) states the base-field isomorphism,
+`MinimalCongruentMoyPrasadIsomorphismStatement`, for the Moy–Prasad
+groups of the minimal congruent centralizer filtration of Section 9.8
+and the Lie lattices of the chosen models. It states the compatibility
+with unramified extensions separately, as
+`MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement`, which
+compares F with its maximal unramified extension K; its paired Markdown
+records that compatibility with finite unramified extensions is not
+stated. The module also states the centralizer and root-block
+components. The theorem `minimalCongruentMoyPrasadIsomorphismReduction`
+(first published `b4e2516f`) concludes
+`MinimalCongruentMoyPrasadIsomorphismStatement` from its hypothesis
+`MoyPrasadIsomorphismStatement`, the two components and statements on
+the constructed filtrations and models; the theorem
+`moyPrasadIsomorphismStatement` proves that hypothesis separately. The
+theorem `moyPrasadRootBlockIsomorphism` (module
+`MoyPrasadRootBlockIsomorphismProof`, first published `c662b6f2`)
+proves the root-block component `MoyPrasadRootBlockIsomorphismStatement`
+by cases. When 2a is not a relative root it applies
+`rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem` (module
+`RootModelUnramifiedLattice`, first published `3f8c35b4`) to
+`unramifiedRootFiberOneStabilizer` (module
+`KPUnramifiedRootFiberOneStabilizerProof`, first published `e85e36c7`).
+When 2a is a relative root it uses `multipliableRootBlockIsomorphism`
+(first published `3f8c35b4`). The centralizer component is also stated
+for a torus centralizer and over the maximal unramified extension with
+Galois equivariance (both first published `3f8c35b4`). The theorem
+`minimalCongruentCentralizerUnramifiedIsomorphism_of_cases` (module
+`KPMinimalCongruentCentralizerUnramifiedOfCases`, first published
+`c662b6f2`) derives the form over the maximal unramified extension from
+an integer-shift case for alternative (2) and a double-depth case for
+alternatives (1) and (3), both stated in the module
+`KPMinimalCongruentCentralizerUnramifiedCases` (first published
+`c662b6f2`). At Library commit `09731a53` no proof is recorded of either
+case, of any form of the centralizer component, of the model
+statements, of the filtration axioms and double-root condition of the
+minimal congruent centralizer filtration, of `MoyPrasadLieSpanStatement`
+or of the unramified compatibility statement, and no Library theorem
+derives the base-field centralizer component from its form over the
+maximal unramified extension; the constructed-data statement is
+therefore not proved. The theorem `minimalCongruentQuotientIso` (module
+`TorusFiltration.QuotientIsoProof`, first published `c662b6f2`) proves
+the Library's version of Proposition B.10.17, the torus comparison that
+the source proof uses under alternative (3). Nineteen declarations were
+inspected on 30 November and 1 December 2026 at Library commit
+`e551dd1e`, and six more on 1 December 2026 at Library commit
+`09731a53`; every reported axiom set is `propext`, `Classical.choice`,
+`Quot.sound`. Each inspected module is byte-identical between the
+commit that first published it and Library commit `09731a53`. The
+row's `external_code` field records the code from other projects on
+which these declarations depend. The proof of
+`minimalCongruentQuotientIso` normalizes the valuation of the base field
+by `LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom` of
+the unchanged NYLL file
+`Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean`
+(commit `fe40c03df1b2b195053fdd63305571d97c73ce48`, Apache License 2.0,
+licence and notice under `licenses/NYLL/`), through
+`Plancherel.fieldOrderUnits`. A computation of the transitive constant
+closure of each declaration of the row at Library commit `09731a53`
+finds, besides this NYLL module, modules of the Library's port of the
+Anthropic FLT formalization (commit
+`6e837e75355538c7f80bab5b956861e86c4eacc2`), twenty-two Library modules
+adapted from it, and fourteen modules of the Stacks extract
+`StacksFrontier/` (AxiomMath/Stacks, commit
+`c496df0d9beea9deaeabcea8492605f9a0a2313b`). A search of the Library
+modules in these closures for notices and statements of copying or
+adaptation also finds
+`Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing`, adapted
+from a file of Naganori Yamaguchi's class field theory library (commit
+`fbd320cd8b1b06487c58227e92eb135794267709`) that descends from Anthropic
+FLT (commit `aa2d8b34692b16c70f699536de0d8e75b9a3e9ef`) and Mathlib;
+`Langlands.LocalFactor.FML.Valuation`, adapted from Fukuhiro Ueda's
+epsilon_FML (commit `0b4159be50e1bd45ddff1de4280399576a3e2024`); and
+twenty Library modules whose pages record Lean text, arguments or a
+proof route taken from Mathlib, among them a verbatim copy of a private
+Mathlib lemma.
+All are under the Apache License 2.0, with licence files under
+`licenses/NYLL/`, `licenses/Anthropic-FLT/`, `licenses/Stacks/` and
+`licenses/Mathlib/`; the Library holds no copy of the epsilon_FML
+licence, which is in the registered source snapshot. The supplied-data
+definitions
+`HasMoyPrasadQuotientIso`, `MoyPrasadAlternative` and
+`HasWeaklyInducedMaximallySplitTorus` depend on none of them.
 
 The normative sources are Kaletha–Prasad, *Bruhat–Tits Theory: A New
 Approach* (2023), registered as
@@ -6852,7 +6990,8 @@ the end records the status at an earlier Library snapshot.
         "(1) A maximally split maximal torus of G_K becomes induced after a tame base change (weakly induced, B.6.2), and s<=2r.",
         "(2) r=r0+n with 0<=r0<1, n a positive integer and s<=r0+2n.",
         "(3) 0<r<=s<=2r<=r+1.",
-        "Recorded Lean scope (part (1) without the compatibility with unramified extensions, on supplied data): MoyPrasadIsomorphismStatement (module Langlands.Geometry.Building.KPMoyPrasadIsomorphismStatement) quantifies over every nonarchimedean local field F, every G over Spec F with [IsAffineHom G.X.hom], every ParahoricBuildingData P of G satisfying the apartment axioms, every CentralizerFiltration Zf of Z(F) satisfying the filtration axioms and IsDoubleRootCommutatorFriendly, every LieFiltrationData L (supplied lattices z_r in Lie(Z) and u_psi in the root spaces, module Langlands.Geometry.Building.KPLieFiltration), every point x of the apartment and every r, s in NNReal with 0 < r <= s and MoyPrasadAlternative F G r s. MoyPrasadAlternative states the three alternatives above, the torus clause of (1) as HasWeaklyInducedMaximallySplitTorus F G (module Langlands.Geometry.Building.KPWeaklyInducedTorus: a maximally split maximal torus of G over the maximal unramified extension K becomes induced over a finite tamely ramified extension of K inside a separable closure, KP Definition B.6.2). Assuming Z(F)_r/Z(F)_s = z_r/z_s and, for every non-divisible relative root a, U_{a,x,r}U_{2a,x,r}/U_{a,x,s}U_{2a,x,s} = (u_{a,x,r}+u_{2a,x,r})/(u_{a,x,s}+u_{2a,x,s}) (rootBlockLie), it asserts P_{x,r}/P_{x,s} = g_{x,r}/g_{x,s} for Zf.moyPrasad and L.lieFiltration. Each = is HasMoyPrasadQuotientIso: a surjective homomorphism from the larger group onto the additive quotient, whose kernel is the smaller group, so an isomorphism of abstract groups. The component isomorphisms are hypotheses because the Library has neither the minimal congruent torus filtration nor the Lie algebras of KP's integral models; Zf and L are supplied and nothing else ties them together. Automorphism equivariance, agreement of alternatives (1) and (2), and parts (2) and (3) are not stated."
+        "Recorded Lean scope (part (1) without the compatibility with unramified extensions, on supplied data): MoyPrasadIsomorphismStatement (module Langlands.Geometry.Building.KPMoyPrasadIsomorphismStatement) quantifies over every nonarchimedean local field F, every G over Spec F with [IsAffineHom G.X.hom], every ParahoricBuildingData P of G satisfying the apartment axioms, every CentralizerFiltration Zf of Z(F) satisfying the filtration axioms and IsDoubleRootCommutatorFriendly, every LieFiltrationData L (supplied lattices z_r in Lie(Z) and u_psi in the root spaces, module Langlands.Geometry.Building.KPLieFiltration), every point x of the apartment and every r, s in NNReal with 0 < r <= s and MoyPrasadAlternative F G r s. MoyPrasadAlternative states the three alternatives above, the torus clause of (1) as HasWeaklyInducedMaximallySplitTorus F G (module Langlands.Geometry.Building.KPWeaklyInducedTorus: a maximally split maximal torus of G over the maximal unramified extension K becomes induced over a finite tamely ramified extension of K inside a separable closure, KP Definition B.6.2). Assuming Z(F)_r/Z(F)_s = z_r/z_s and, for every non-divisible relative root a, U_{a,x,r}U_{2a,x,r}/U_{a,x,s}U_{2a,x,s} = (u_{a,x,r}+u_{2a,x,r})/(u_{a,x,s}+u_{2a,x,s}) (rootBlockLie), it asserts P_{x,r}/P_{x,s} = g_{x,r}/g_{x,s} for Zf.moyPrasad and L.lieFiltration. Each = is HasMoyPrasadQuotientIso: a surjective homomorphism from the larger group onto the additive quotient, whose kernel is the smaller group, so an isomorphism of abstract groups. The component isomorphisms are hypotheses: Zf and L are supplied and nothing else ties them together. The theorem moyPrasadIsomorphismStatement (module Langlands.Geometry.Building.KPMoyPrasadIsomorphismProof) proves this statement; it builds the ordered product of the root blocks and Z(F)_r and the sum of the component isomorphisms, and uses the alternatives only through s <= 2r. Automorphism equivariance, agreement of alternatives (1) and (2), and parts (2) and (3) are not stated.",
+        "Recorded Lean scope for the minimal-congruent filtration and chosen model lattices: MinimalCongruentMoyPrasadIsomorphismStatement (module Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadIsomorphism) quantifies over every nonarchimedean local field F, every G over Spec F with [IsAffineHom G.X.hom], every ParahoricBuildingData P of G satisfying the apartment axioms, every proof hG of MoyPrasadModelStatement (module Langlands.Geometry.Building.KPMoyPrasadModelStatements: smooth affine models G_{x,r} over o with geometrically connected fibres, descended from KP Theorem 8.5.2 for G_K, whose integral points over O are G(K)_{x,r} and over o are P_{x,r}), every h : P.MinimalCongruentCentralizerOrder, every apartment point x and every r, s in NNReal with 0 < r <= s and MoyPrasadAlternative F G r s. It asserts HasMoyPrasadQuotientIso for P.minimalCongruentMoyPrasad h x r and P.minimalCongruentMoyPrasad h x s, the Moy-Prasad groups generated by the minimal congruent centralizer subgroups Z(F)_r of KP Section 9.8 and the root blocks, and the Lie lattices g_{x,r} = P.moyPrasadLie hG hP h x r = Lie(G_{x,r}). MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement states the compatibility with unramified extensions only as a comparison of F with its maximal unramified extension K: g -> g_K maps P_{x,t} into G(K)_{x,t}, the base change of Lie algebras maps g_{x,t} into the Lie lattice of the base change of G_{x,t} for every t >= 0, and there are surjective homomorphisms over k and over K with kernels P_{x,s} and G(K)_{x,s} such that whenever g has image the class of X, g_K has image the class of the base change of X. Compatibility with finite unramified extensions F'/F, which needs building data over F', is not stated (paired Markdown Langlands/Geometry/Building/KPMinimalCongruentMoyPrasadIsomorphism.md, section on compatibility with the maximal unramified extension). The component statements are MinimalCongruentCentralizerIsomorphismStatement (Z(F)_r/Z(F)_s = z_r/z_s for the Lie lattices z_r = Lie(Z_r) of the centralizer models chosen from hZ : CentralizerModelStatement), its case MinimalCongruentCentralizerTorusIsomorphismStatement for Z a torus (module Langlands.Geometry.Building.KPMinimalCongruentCentralizerTorusStatement), its form over K with Aut(K/k)-equivariance MinimalCongruentCentralizerUnramifiedIsomorphismStatement (module Langlands.Geometry.Building.KPMinimalCongruentCentralizerUnramifiedStatement), and MoyPrasadRootBlockIsomorphismStatement: for a relative root a that is not twice a relative root, if 2a is not a relative root or s <= 2r, then U_{a,x,r}U_{2a,x,r}/U_{a,x,s}U_{2a,x,s} = (u_{a,x,r}+u_{2a,x,r})/(u_{a,x,s}+u_{2a,x,s}) for the lattices of P.lieFiltrationData hZ hU hOrder hP, built from CentralizerModelStatement, AffineRootGroupModelStatement and MinimalCongruentOrderStatement. Its case with 2a a relative root and s <= 2r is MultipliableRootBlockIsomorphismStatement (module Langlands.Geometry.Building.KPMultipliableRootBlockIsomorphism). The theorem minimalCongruentMoyPrasadIsomorphismReduction proves MinimalCongruentMoyPrasadIsomorphismReductionStatement: MoyPrasadIsomorphismStatement, MinimalCongruentCentralizerAxiomsStatement, MinimalCongruentCentralizerDoubleRootStatement, MoyPrasadLieSpanStatement (g_{x,r} is the intrinsic span of KP 13.3.3 of z_r and the u_psi with psi(x) >= r), MinimalCongruentCentralizerIsomorphismStatement, MoyPrasadRootBlockIsomorphismStatement, CentralizerModelStatement, AffineRootGroupModelStatement and MinimalCongruentOrderStatement together imply MinimalCongruentMoyPrasadIsomorphismStatement. The reduction applies its hypothesis hIso : MoyPrasadIsomorphismStatement to the minimal congruent centralizer filtration and the constructed LieFiltrationData. The theorem moyPrasadIsomorphismStatement proves that antecedent separately. At Library commit 09731a53 the following are proved: MoyPrasadIsomorphismStatement (moyPrasadIsomorphismStatement), MinimalCongruentOrderStatement (minimalCongruentOrder), P.MinimalCongruentCentralizerOrder for every P (minimalCongruentCentralizerOrder proves MinimalCongruentCentralizerOrderStatement), MultipliableRootBlockIsomorphismStatement (multipliableRootBlockIsomorphism) and MoyPrasadRootBlockIsomorphismStatement (moyPrasadRootBlockIsomorphism, module Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismProof). The proof of the root-block statement splits on whether 2a is a relative root. If it is not, ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem (module Langlands.Geometry.Building.RootModelUnramifiedLattice) gives the isomorphism for all r, s in NNReal under the model and order hypotheses hZ, hU, hOrder and hP from the hypothesis UnramifiedRootFiberOneStabilizerStatement (the depth-zero fixer of a lifted apartment point in a relative root group over K), which unramifiedRootFiberOneStabilizer (module Langlands.Geometry.Building.KPUnramifiedRootFiberOneStabilizerProof) proves. If it is, the hypothesis of the statement gives s <= 2r and multipliableRootBlockIsomorphism applies. For the centralizer over K, the module Langlands.Geometry.Building.KPMinimalCongruentCentralizerUnramifiedCases states the Aut(K/k)-equivariant isomorphism Z(K)_{x0,r}/Z(K)_{x0,s} = z(K)_r/z(K)_s of MinimalCongruentCentralizerUnramifiedIsomorphismStatement in two cases: MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement under alternative (2), and MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement under alternative (1) or s <= 2r <= r + 1. The theorem minimalCongruentCentralizerUnramifiedIsomorphism_of_cases (module Langlands.Geometry.Building.KPMinimalCongruentCentralizerUnramifiedOfCases) derives MinimalCongruentCentralizerUnramifiedIsomorphismStatement from the two cases. No proof is recorded there of MinimalCongruentCentralizerAxiomsStatement, MinimalCongruentCentralizerDoubleRootStatement, MoyPrasadLieSpanStatement, CentralizerModelStatement, AffineRootGroupModelStatement, MoyPrasadModelStatement, the three centralizer isomorphism statements, the two centralizer case statements or the unramified statement, and no Library theorem derives MinimalCongruentCentralizerIsomorphismStatement from the form over K, so MinimalCongruentMoyPrasadIsomorphismStatement is not proved. Automorphism equivariance, agreement of alternatives (1) and (2), and parts (2) and (3) are not stated for the constructed data either."
       ],
       "conclusion": "There exists an isomorphism of abstract abelian groups MP_{x,r,s}:P_{x,r}/P_{x,s} to g_{x,r}/g_{x,s}, compatible with unramified algebraic extensions of k. Under alternative (1) or (2), it can be chosen so that, for every k-rational automorphism theta of G, dtheta composed with MP_{x,r,s} composed with theta^-1 equals MP_{theta(x),r,s}. The theorem does not assert this general automorphism equivariance under (3) alone. When (1) and (2) both hold, their constructions coincide. This is not an unconditional exponential map or a k-linear group map.",
       "lean_declarations": [
@@ -6860,11 +6999,55 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.HasMoyPrasadQuotientIso",
         "Langlands.Geometry.Building.MoyPrasadAlternative",
         "Langlands.Geometry.Building.ParahoricBuildingData.LieFiltrationData.rootBlockLie",
-        "Langlands.Geometry.Building.HasWeaklyInducedMaximallySplitTorus"
+        "Langlands.Geometry.Building.HasWeaklyInducedMaximallySplitTorus",
+        "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+        "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+        "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+        "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+        "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+        "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+        "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+        "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+        "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+        "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+        "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+        "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+        "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+        "Langlands.Geometry.Building.minimalCongruentOrder",
+        "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+        "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+        "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+        "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+        "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+        "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+        "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+        "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+        "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases",
+        "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+        "Langlands.Geometry.Building.minimalCongruentQuotientIso"
       ],
       "modules": [
         "Langlands.Geometry.Building.KPMoyPrasadIsomorphismStatement",
-        "Langlands.Geometry.Building.KPWeaklyInducedTorus"
+        "Langlands.Geometry.Building.KPWeaklyInducedTorus",
+        "Langlands.Geometry.Building.KPMoyPrasadIsomorphismProof",
+        "Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadIsomorphism",
+        "Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadIsomorphismReductionProof",
+        "Langlands.Geometry.Building.KPMultipliableRootBlockIsomorphism",
+        "Langlands.Geometry.Building.KPMultipliableRootBlockIsomorphismProof",
+        "Langlands.Geometry.Building.KPMinimalCongruentCentralizerTorusStatement",
+        "Langlands.Geometry.Building.KPMinimalCongruentCentralizerUnramifiedStatement",
+        "Langlands.Geometry.Building.KPMoyPrasadLieLatticeStatements",
+        "Langlands.Geometry.Building.TorusFiltration.OrderProof",
+        "Langlands.Geometry.Building.KPMinimalCongruentCentralizerOrderProof",
+        "Langlands.Geometry.Building.TorusFiltration.MoyPrasadBijectiveProof",
+        "Langlands.Geometry.Building.TorusFiltration.MoyPrasadFunctorialityProof",
+        "Langlands.Geometry.Building.RootModelUnramifiedLattice",
+        "Langlands.Geometry.Building.KPUnramifiedRootFiberOneStabilizerProof",
+        "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismProof",
+        "Langlands.Geometry.Building.KPMinimalCongruentCentralizerUnramifiedCases",
+        "Langlands.Geometry.Building.KPMinimalCongruentCentralizerUnramifiedOfCases",
+        "Langlands.Geometry.Building.TorusFiltration.MoyPrasadStatements",
+        "Langlands.Geometry.Building.TorusFiltration.QuotientIsoProof"
       ],
       "dependencies": [
         "Alternative (2): Proposition A.5.19 on the actual congruence models and its functoriality for their morphisms",
@@ -6873,13 +7056,21 @@ the end records the status at an earlier Library snapshot.
         "Agreement under (1)/(2): A.5.19 functoriality and B.10.16 compatibility of the torus comparisons",
         "Corrected B.10.8 and added B.10.15 establish the minimal congruent torus filtration over k, Gamma-stability and smooth model descent. Functoriality of the filtration does not imply unrestricted functoriality of its Moy-Prasad isomorphisms at every positive depth",
         "Release 1 constructions, the corrected Theorem 9.2.7 certificate and the inflation/compact-induction consumer remain prerequisites for positive-depth implementation. A source row supplies no release or formal acceptance.",
-        "Recorded statement (thirty-fourth update, Library commit ba9d1e9a): MoyPrasadIsomorphismStatement (a statement), first in Library commit b86269dd36757fdbea2e51976499d645ca61a625; the torus clause HasWeaklyInducedMaximallySplitTorus with IsWeaklyInducedTorus (a definition), first in Library commit fd643ecec6997ef17c8356ddbc924138631307d9. The premise Zf.IsDoubleRootCommutatorFriendly is the one under which the Library proves [P_{x,r}, P_{x,s}] in P_{x,r+s} (moyPrasadDoubleRootCommutator, Proposition 13.2.5 row); a statement without it fails for the ramified quasi-split SU(3) over Q_2 example of the Library note notes/bruhat-tits/moy-prasad-supplied-filtration-counterexample.md, in which P_{x,1/2}/P_{x,1} is not abelian. With the component isomorphisms and that premise assumed, the expected proof assembles the ordered products of MoyPrasadProductStatement (proved on supplied data by moyPrasadProduct, Proposition 13.2.5 row) at depths r and s and uses only the consequence s <= 2r of the alternatives. The statement has no proof."
+        "Supplied-data statement at Library commit ba9d1e9a: MoyPrasadIsomorphismStatement (a statement), first in Library commit b86269dd36757fdbea2e51976499d645ca61a625; the torus clause HasWeaklyInducedMaximallySplitTorus with IsWeaklyInducedTorus (a definition), first in Library commit fd643ecec6997ef17c8356ddbc924138631307d9. The premise Zf.IsDoubleRootCommutatorFriendly is the one under which the Library proves [P_{x,r}, P_{x,s}] in P_{x,r+s} (moyPrasadDoubleRootCommutator, Proposition 13.2.5 row); a statement without it fails for the ramified quasi-split SU(3) over Q_2 example of the Library note notes/bruhat-tits/moy-prasad-supplied-filtration-counterexample.md, in which P_{x,1/2}/P_{x,1} is not abelian. With the component isomorphisms and that premise assumed, the expected proof assembles the ordered products of MoyPrasadProductStatement (proved on supplied data by moyPrasadProduct, Proposition 13.2.5 row) at depths r and s and uses only the consequence s <= 2r of the alternatives. At Library commit ba9d1e9a no proof of the statement is recorded.",
+        "Statements and proofs at Library commit 09731a53: moyPrasadIsomorphismStatement proves MoyPrasadIsomorphismStatement, first in Library commit bd9522d2c8fd786f09007fc50b82450918903293, along the route described in the entry above. The constructed-data statements MinimalCongruentMoyPrasadIsomorphismStatement, MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement, MinimalCongruentCentralizerIsomorphismStatement, MoyPrasadRootBlockIsomorphismStatement and MinimalCongruentMoyPrasadIsomorphismReductionStatement, as well as MinimalCongruentQuotientIsoStatement, are first in Library commit bd9522d2; minimalCongruentMoyPrasadIsomorphismReduction and MultipliableRootBlockIsomorphismStatement with multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement are first in Library commit b4e2516f96d46ced1810da2f31532583a8baf87a; multipliableRootBlockIsomorphism, MinimalCongruentCentralizerTorusIsomorphismStatement, MinimalCongruentCentralizerUnramifiedIsomorphismStatement and minimalCongruentCentralizerOrder are first in Library commit 3f8c35b4f970f3e1d3260f12b6338c96a9a2d1cd; MoyPrasadLieSpanStatement and the model statements are first in Library commit 7a774d17c4fc5bddf71c088815a369b4ac0ec52f; minimalCongruentOrder is first in Library commit db940683e1d682d84831e8365720f1c79b5c9b0c; moyPrasadRootBlockIsomorphism, minimalCongruentQuotientIso, MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement, MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement and minimalCongruentCentralizerUnramifiedIsomorphism_of_cases are first in Library commit c662b6f2b9b4a4a946b9f046f7082e265c4c5bd3. The reduction applies its hypothesis hIso : MoyPrasadIsomorphismStatement, which moyPrasadIsomorphismStatement proves separately, and uses MoyPrasadRootBlockIsomorphismStatement only through its disjunct s <= 2r (MoyPrasadAlternative.le_two_mul). moyPrasadRootBlockIsomorphism proves the root-block statement by cases: for roots a with 2a not a relative root it applies ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem (first in Library commit 3f8c35b4) to unramifiedRootFiberOneStabilizer (first in Library commit e85e36c7b9615ffc5c2bbf2c69bb6db093b34fd3), the depth-zero fixer of a lifted apartment point in a relative root group over K; for multipliable a it uses multipliableRootBlockIsomorphism, which applies the same fixer theorem. For the torus comparisons over K, minimalCongruentMoyPrasadBijective and minimalCongruentMoyPrasadFunctoriality (first in Library commit 3f8c35b4) prove the bijectivity and functoriality of the Proposition B.10.16 homomorphism T(K)_r/T(K)_s -> t(K)_r/t(K)_s for 1 <= r <= s <= r + floor(r), and its two integral-model premises are proved (IntegralModel.congruenceModelLieLattice, IntegralModel.congruenceLieFunctoriality). MinimalCongruentQuotientIsoStatement (module Langlands.Geometry.Building.TorusFiltration.MoyPrasadStatements, lines 66-76 at Library commit 09731a53) is the Library's version of Proposition B.10.17: an isomorphism of abstract groups T(K)_r/T(K)_s = t(K)_r/t(K)_s for 0 < r < s <= r + 1 and s <= 2r. KP 2023 state B.10.17 for 0 < r < s <= r + 1; the author corrections of PDF p.50 concern B.10.8 and B.10.14 and add Remark B.10.15, and do not change B.10.17. The bound s <= 2r is added in the Library: its paired Markdown (Section 4) shows that the printed range fails for the induced torus R_{L/K} G_m with L = K(i) over K = Q_2^ur at r = 1/2, s = 3/2, and that no weaker uniform condition on (r, s) suffices. Alternative (3) of Theorem 13.5.1 implies s <= 2r. minimalCongruentQuotientIso (module Langlands.Geometry.Building.TorusFiltration.QuotientIsoProof) proves MinimalCongruentQuotientIsoStatement. The centralizer over K is split into MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement for alternative (2) and MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement for alternatives (1) and (3), from which minimalCongruentCentralizerUnramifiedIsomorphism_of_cases derives MinimalCongruentCentralizerUnramifiedIsomorphismStatement. At Library commit 09731a53 no proof is recorded of the Galois compatibility of the torus comparisons (MinimalCongruentMoyPrasadGaloisStatement), of the two centralizer case statements, of the centralizer isomorphism statements, of MoyPrasadLieSpanStatement, MinimalCongruentCentralizerAxiomsStatement, MinimalCongruentCentralizerDoubleRootStatement, or of the model statements MoyPrasadModelStatement, CentralizerModelStatement and AffineRootGroupModelStatement."
       ],
       "consumer_or_regression": "Positive-depth acceptance requires actual finite abelian graded quotients over local fields, character transport through this proved map and a nontrivial calculation. Test each applicable alternative separately and the (1)/(2) overlap; do not impose a global tame or large-residue-characteristic hypothesis.",
-      "formal_status": "statement",
+      "formal_status": "conditional",
       "publication_commits": [
         "b86269dd36757fdbea2e51976499d645ca61a625",
-        "fd643ecec6997ef17c8356ddbc924138631307d9"
+        "fd643ecec6997ef17c8356ddbc924138631307d9",
+        "bd9522d2c8fd786f09007fc50b82450918903293",
+        "b4e2516f96d46ced1810da2f31532583a8baf87a",
+        "3f8c35b4f970f3e1d3260f12b6338c96a9a2d1cd",
+        "7a774d17c4fc5bddf71c088815a369b4ac0ec52f",
+        "db940683e1d682d84831e8365720f1c79b5c9b0c",
+        "e85e36c7b9615ffc5c2bbf2c69bb6db093b34fd3",
+        "c662b6f2b9b4a4a946b9f046f7082e265c4c5bd3"
       ],
       "axiom_reports": [
         {
@@ -6906,9 +7097,745 @@ the end records the status at an earlier Library snapshot.
           "declaration": "Langlands.Geometry.Building.HasWeaklyInducedMaximallySplitTorus",
           "axioms": ["propext", "Classical.choice", "Quot.sound"],
           "scope": "Successful local declaration inspection on 2026-11-18 at Library commit ba9d1e9a; kind definition, at universe level u, statement_returns_prop true; the module was first published in Library commit fd643ece and is byte-identical between that commit and Library commit ba9d1e9a."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, proving MoyPrasadIsomorphismStatement at universe level u; the module KPMoyPrasadIsomorphismProof was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentMoyPrasadIsomorphism was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentMoyPrasadIsomorphism was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentMoyPrasadIsomorphism was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentMoyPrasadIsomorphism was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentMoyPrasadIsomorphism was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, proving MinimalCongruentMoyPrasadIsomorphismReductionStatement at universe level u; the module KPMinimalCongruentMoyPrasadIsomorphismReductionProof was first published in Library commit b4e2516f and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMultipliableRootBlockIsomorphism was first published in Library commit b4e2516f and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, at universe level u, deriving MultipliableRootBlockIsomorphismStatement from MoyPrasadRootBlockIsomorphismStatement; the module KPMultipliableRootBlockIsomorphism was first published in Library commit b4e2516f and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, proving MultipliableRootBlockIsomorphismStatement at universe level u; the module KPMultipliableRootBlockIsomorphismProof was first published in Library commit 3f8c35b4 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentCentralizerTorusStatement was first published in Library commit 3f8c35b4 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentCentralizerUnramifiedStatement was first published in Library commit 3f8c35b4 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind definition, at universe level u, a Prop-valued statement; the module KPMoyPrasadLieLatticeStatements was first published in Library commit 7a774d17 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentOrder",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, proving MinimalCongruentOrderStatement at universe level u; the module TorusFiltration.OrderProof was first published in Library commit db940683 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, proving MinimalCongruentCentralizerOrderStatement at universe level u; the module KPMinimalCongruentCentralizerOrderProof was first published in Library commit 3f8c35b4 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, proving MinimalCongruentMoyPrasadBijectiveStatement at universe level u; the module TorusFiltration.MoyPrasadBijectiveProof was first published in Library commit 3f8c35b4 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-11-30 at Library commit e551dd1e; kind theorem, proving MinimalCongruentMoyPrasadFunctorialStatement at universe level u; the module TorusFiltration.MoyPrasadFunctorialityProof was first published in Library commit 3f8c35b4 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit e551dd1e; kind theorem, at universe level u, the root-block quotient isomorphism for roots a with 2a not a relative root from UnramifiedRootFiberOneStabilizerStatement, CentralizerModelStatement, AffineRootGroupModelStatement, MinimalCongruentOrderStatement and the apartment axioms; the module RootModelUnramifiedLattice was first published in Library commit 3f8c35b4 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit e551dd1e; kind theorem, proving UnramifiedRootFiberOneStabilizerStatement at universe level u; the module KPUnramifiedRootFiberOneStabilizerProof was first published in Library commit e85e36c7 and is byte-identical between that commit and Library commit e551dd1e."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit 09731a53; kind theorem, proving MoyPrasadRootBlockIsomorphismStatement at universe level u; the module MoyPrasadRootBlockIsomorphismProof was first published in Library commit c662b6f2 and is byte-identical between that commit and Library commit 09731a53."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit 09731a53; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentCentralizerUnramifiedCases was first published in Library commit c662b6f2 and is byte-identical between that commit and Library commit 09731a53."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit 09731a53; kind definition, at universe level u, a Prop-valued statement; the module KPMinimalCongruentCentralizerUnramifiedCases was first published in Library commit c662b6f2 and is byte-identical between that commit and Library commit 09731a53."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit 09731a53; kind theorem, at universe level u, deriving MinimalCongruentCentralizerUnramifiedIsomorphismStatement from MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement and MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement; the module KPMinimalCongruentCentralizerUnramifiedOfCases was first published in Library commit c662b6f2 and is byte-identical between that commit and Library commit 09731a53."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit 09731a53; kind definition, at universe level u, a Prop-valued statement; the module TorusFiltration.MoyPrasadStatements was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit 09731a53."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentQuotientIso",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful local declaration inspection on 2026-12-01 at Library commit 09731a53; kind theorem, proving MinimalCongruentQuotientIsoStatement at universe level u; the module TorusFiltration.QuotientIsoProof was first published in Library commit c662b6f2 and is byte-identical between that commit and Library commit 09731a53."
         }
       ],
-      "external_code": []
+      "external_code": [
+        {
+          "local_module": "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence",
+          "local_files": [
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.MoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.ParahoricBuildingData.LieFiltrationData.rootBlockLie",
+            "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+            "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+            "Langlands.Geometry.Building.minimalCongruentOrder",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+            "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+            "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+            "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases",
+            "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+            "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+          ],
+          "checked_at_library_commit": "09731a5366f773f43e74e478d121c2bff98ee058",
+          "project": "NYLL (https://github.com/n-yamaguchi-0729/NYLL), the class field theory library copied in the Library as the root Nyll/",
+          "upstream_file": "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+          "upstream_commit": "fe40c03df1b2b195053fdd63305571d97c73ce48",
+          "upstream_sha256": "f61250f1612fab345fc98341c1de737e9be4cf763f31e374f6d21ad433695a4e",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE"
+          ],
+          "adaptation": "None. The Lean file is the upstream file byte for byte: its SHA-256 at Library commit 09731a53 is the upstream SHA-256 recorded under 'Origin of the file' on its paired Markdown. The module lies in Nyll/ValuedFieldTheory/LocalField/, a directory that notes/library/roots-and-import-rule.md ('The open zone of Nyll/') lets any Library file import.",
+          "use": "Implemented dependency of the proof of minimalCongruentQuotientIso (module Langlands.Geometry.Building.TorusFiltration.QuotientIsoProof): it applies Langlands.Geometry.Building.minimalCongruentResiduePower, whose shallow-depth case uses Langlands.Geometry.Building.one_le_algebraicExtensionAddValuation_residueChar (both in TorusFiltration.ResiduePowerProof); that lemma is proved with Langlands.LocalField.algebraicExtensionAddValuation_base_of_ord_eq (module Langlands.LocalField.AlgebraicExtensionValuation), which normalizes the valuation through Langlands.Plancherel.fieldOrderUnits (module Langlands.Representation.Plancherel.LocalFieldUnits), defined as the inverse of LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom of this module, the normalized valuation on field units. The constant closures of the other declarations listed in used_by also contain constants of this module; this is the only module of Nyll/ that occurs in any closure of the row.",
+          "scope": "Method: a Lean program run in the Library's Lean service against Library commit 09731a53 computes, for each declaration of the row, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations the row's declarations depend on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 30 closures has 4979 modules: 203 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, one module of Nyll and 4761 other modules of Langlands; no module of StacksCore, FontaineWintenberger or the weil-conjectures package occurs. The same program was also run against Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae for a longer list of modules; it gives the same union and the same reach for every module examined at both commits, and the .lean and .md files of the 4979 modules agree at the two commits except Langlands.Geometry.Building.KPWeaklyInducedTorus (one added theorem and a changed import) and Langlands.GroupScheme.RelativeIdentityComponentFiberComparison (one added theorem). Code from other projects inside those 4761 Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those of the adapted-module entries of this field. The three supplied-data definitions HasMoyPrasadQuotientIso, MoyPrasadAlternative and HasWeaklyInducedMaximallySplitTorus reach none of the code recorded in this field."
+        },
+        {
+          "local_modules": "203 modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution: 17 under Definitions, 90 under Theorems and 96 under P2M.Sol. The paired Markdown of each of the 203 modules cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+            "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+            "Langlands.Geometry.Building.minimalCongruentOrder",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+            "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+            "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+            "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases",
+            "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+            "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+          ],
+          "modules_reached_per_declaration": {
+            "203": [
+              "Langlands.Geometry.Building.minimalCongruentCentralizerOrder"
+            ],
+            "202": [
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+              "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+              "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+              "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+              "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+              "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+              "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+              "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases"
+            ],
+            "161": [
+              "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+            ],
+            "140": [
+              "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+              "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer"
+            ],
+            "112": [
+              "Langlands.Geometry.Building.minimalCongruentOrder",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+              "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement"
+            ]
+          },
+          "checked_at_library_commit": "09731a5366f773f43e74e478d121c2bff98ee058",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 203 modules, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. Every declaration listed in used_by except moyPrasadIsomorphismStatement and unramifiedRootFiberOneStabilizer reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 09731a53 computes, for each declaration of the row, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations the row's declarations depend on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 30 closures has 4979 modules: 203 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, one module of Nyll and 4761 other modules of Langlands; no module of StacksCore, FontaineWintenberger or the weil-conjectures package occurs. The same program was also run against Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae for a longer list of modules; it gives the same union and the same reach for every module examined at both commits, and the .lean and .md files of the 4979 modules agree at the two commits except Langlands.Geometry.Building.KPWeaklyInducedTorus (one added theorem and a changed import) and Langlands.GroupScheme.RelativeIdentityComponentFiberComparison (one added theorem). Code from other projects inside those 4761 Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those of the adapted-module entries of this field. The three supplied-data definitions HasMoyPrasadQuotientIso, MoyPrasadAlternative and HasWeaklyInducedMaximallySplitTorus reach none of the code recorded in this field."
+        },
+        {
+          "local_modules": [
+            "Langlands.Algebra.GenericIrreducibilityHypersurface",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+            "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+            "Langlands.Geometry.Building.minimalCongruentOrder",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+            "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+            "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+            "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases",
+            "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+            "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+          ],
+          "modules_reached_per_declaration": {
+            "all 22": [
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+              "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+              "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+              "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+              "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+              "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+              "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+              "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+              "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases"
+            ],
+            "all except Langlands.Algebra.GenericIrreducibilityHypersurface, Langlands.AlgebraicGeometry.SectionComponentNoetherianModel, Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction and Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf (18)": [
+              "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+              "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer"
+            ],
+            "only Langlands.Algebra.GenericIrreducibilityHypersurface, Langlands.AlgebraicGeometry.SectionComponentNoetherianModel and Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction": [
+              "Langlands.Geometry.Building.minimalCongruentOrder",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+              "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+              "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+            ]
+          },
+          "checked_at_library_commit": "09731a5366f773f43e74e478d121c2bff98ee058",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.Algebra.GenericIrreducibilityHypersurface": [
+              "P2M/Sol/S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.lean, theorem P2mHypModel.main and the constructions it uses (the page names it through the Library port, P2MW.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.P2mHypModel.main)"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel": [
+              "P2M/Sol/S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation.lean (the page names this proof through its Library port and cites no file or commit)"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction": [
+              "P2M/Sol/S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf": [
+              "P2M/Sol/S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed.lean, section TakK"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Twenty-one pages cite distribution commit 6e837e75; the page of Langlands.AlgebraicGeometry.SectionComponentNoetherianModel cites no commit and states that its composition, Cartesian-factorization and restriction-of-scalars helpers adapt the implementation of the Library's port of the FLT proof S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe. Langlands.Algebra.GenericIrreducibilityHypersurface adapts the hypersurface-model proof P2mHypModel.main of its FLT file, whose statement (lines 123-135) assumes a ground field k. The port's statements differ in two ways. First, they assume directly that the fraction field of the base is separably closed in the fraction field of the algebra; the page states that the ground field and its finite-type hypothesis served only to derive this premise and calls this the only mathematical change. Second, the port's main theorem exists_hypersurfaceModel_uniform_of_separablyClosed_range (module lines 27-39) gives one exponent for all elements: there are q and e, with q an exponential characteristic of the base, such that for every element c of the algebra some m gives (g(z)^m c)^(q^e) in the subalgebra generated by z and w. The FLT theorem states only a positive exponent depending on c, but its proof already constructs the single exponent q^e (lines 557-591 of the FLT file). The port keeps the FLT form of the conclusion as the corollary exists_hypersurfaceModel_of_separablyClosed_range (module lines 495-514). The module's Lean header refers to licenses/Anthropic-FLT/{LICENSE,NOTICE,ATTRIBUTION.md}. Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf is the module recorded in the external_code field of the Theorem 8.3.2 row.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (among them Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower, Langlands.AlgebraicGeometry.ProjectiveSpace.Charts, Langlands.Algebra.GenericIrreducibilityAffineModel and Langlands.AlgebraicGeometry.NoetherianDvrSpecialization); Langlands.AlgebraicGeometry.GeometricIrreducibilityProof, which has no attribution header and whose page says that the hypersurface model it uses adapts the FLT construction as documented on the model's own page (the listed GenericIrreducibilityHypersurface, reached through its imports); Langlands.AlgebraicGeometry.SmoothPointedGeometricConnectedness, whose page states that one comparison generalizes a calculation of a module of the port; and nine modules whose pages name an FLT file only as an implementation lead or as the model of a derived statement. The pages of seven of these state that no FLT code or proof text was extracted, copied or adapted: Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof; the page of Langlands.AbelianScheme.SubalgebraDescentStatements calls its FLT source an implementation lead, not a proof source; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method: a Lean program run in the Library's Lean service against Library commit 09731a53 computes, for each declaration of the row, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations the row's declarations depend on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 30 closures has 4979 modules: 203 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, one module of Nyll and 4761 other modules of Langlands; no module of StacksCore, FontaineWintenberger or the weil-conjectures package occurs. The same program was also run against Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae for a longer list of modules; it gives the same union and the same reach for every module examined at both commits, and the .lean and .md files of the 4979 modules agree at the two commits except Langlands.Geometry.Building.KPWeaklyInducedTorus (one added theorem and a changed import) and Langlands.GroupScheme.RelativeIdentityComponentFiberComparison (one added theorem). Code from other projects inside those 4761 Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those of the adapted-module entries of this field. The three supplied-data definitions HasMoyPrasadQuotientIso, MoyPrasadAlternative and HasWeaklyInducedMaximallySplitTorus reach none of the code recorded in this field."
+        },
+        {
+          "local_modules": [
+            "StacksFrontier.RingTheory.CohenMacaulay.Defs",
+            "StacksFrontier.RingTheory.CohenMacaulay.RegularSequence.DimensionCriterion",
+            "StacksFrontier.RingTheory.Depth.Criteria",
+            "StacksFrontier.RingTheory.Depth.Defs.Defs",
+            "StacksFrontier.RingTheory.Depth.Dimension",
+            "StacksFrontier.RingTheory.Depth.Nakayama",
+            "StacksFrontier.RingTheory.Depth.ShortExact",
+            "StacksFrontier.RingTheory.Equidimensional.FlatLocal",
+            "StacksFrontier.RingTheory.Ideal.AssociatedPrime.MinimalPrimes",
+            "StacksFrontier.RingTheory.Ideal.AssociatedPrime.Support",
+            "StacksFrontier.RingTheory.Localization.AtPrimeQuotient",
+            "StacksFrontier.RingTheory.RegularLocalRing.Basic",
+            "StacksFrontier.RingTheory.RegularLocalRing.MaximalCohenMacaulay",
+            "StacksFrontier.RingTheory.Sequence.QuasiRegular.Basic.RegularIsQuasiRegular"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module under StacksFrontier/, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.minimalCongruentOrder",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+            "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+            "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+          ],
+          "checked_at_library_commit": "09731a5366f773f43e74e478d121c2bff98ee058",
+          "project": "AxiomMath/Stacks (https://github.com/AxiomMath/Stacks), extracted in the Library as the roots StacksCore/ and StacksFrontier/",
+          "upstream_commit": "c496df0d9beea9deaeabcea8492605f9a0a2313b",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Stacks/LICENSE",
+            "licenses/Stacks/STX-MANIFEST.tsv.md",
+            "licenses/Stacks/STX-RENAMES.tsv.md"
+          ],
+          "adaptation": "Extract cut by declaration: each file keeps the declarations that STX-MANIFEST.tsv marks as kept, with the import lines the kept text needs and the source library's non-default Lean options; renamed declarations are listed in STX-RENAMES.tsv. The page of each file gives the repository, the commit, the source file and what the extract leaves out.",
+          "use": "Transitive dependency only: each listed declaration's constant closure contains constants of all 14 modules, which hold commutative algebra on depth, Cohen-Macaulay and regular local rings, associated primes, flat local homomorphisms and quasi-regular sequences. The other declarations of the row reach no Stacks module.",
+          "scope": "Method: a Lean program run in the Library's Lean service against Library commit 09731a53 computes, for each declaration of the row, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations the row's declarations depend on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 30 closures has 4979 modules: 203 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, one module of Nyll and 4761 other modules of Langlands; no module of StacksCore, FontaineWintenberger or the weil-conjectures package occurs. The same program was also run against Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae for a longer list of modules; it gives the same union and the same reach for every module examined at both commits, and the .lean and .md files of the 4979 modules agree at the two commits except Langlands.Geometry.Building.KPWeaklyInducedTorus (one added theorem and a changed import) and Langlands.GroupScheme.RelativeIdentityComponentFiberComparison (one added theorem). Code from other projects inside those 4761 Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those of the adapted-module entries of this field. The three supplied-data definitions HasMoyPrasadQuotientIso, MoyPrasadAlternative and HasWeaklyInducedMaximallySplitTorus reach none of the code recorded in this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+            "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+            "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+            "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+            "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases"
+          ],
+          "checked_at_library_commit": "09731a5366f773f43e74e478d121c2bff98ee058",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only. Within the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import it through OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; both modules occur in the closures of the same declarations.",
+          "scope": "Method: a Lean program run in the Library's Lean service against Library commit 09731a53 computes, for each declaration of the row, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations the row's declarations depend on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 30 closures has 4979 modules: 203 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, one module of Nyll and 4761 other modules of Langlands; no module of StacksCore, FontaineWintenberger or the weil-conjectures package occurs. The same program was also run against Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae for a longer list of modules; it gives the same union and the same reach for every module examined at both commits, and the .lean and .md files of the 4979 modules agree at the two commits except Langlands.Geometry.Building.KPWeaklyInducedTorus (one added theorem and a changed import) and Langlands.GroupScheme.RelativeIdentityComponentFiberComparison (one added theorem). Code from other projects inside those 4761 Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those of the adapted-module entries of this field. The three supplied-data definitions HasMoyPrasadQuotientIso, MoyPrasadAlternative and HasWeaklyInducedMaximallySplitTorus reach none of the code recorded in this field."
+        },
+        {
+          "local_module": "Langlands.LocalFactor.FML.Valuation",
+          "local_files": [
+            "Langlands/LocalFactor/FML/Valuation.lean",
+            "Langlands/LocalFactor/FML/Valuation.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.MoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.ParahoricBuildingData.LieFiltrationData.rootBlockLie",
+            "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+            "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+            "Langlands.Geometry.Building.minimalCongruentOrder",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+            "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+            "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+            "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases",
+            "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+            "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+          ],
+          "checked_at_library_commit": "09731a5366f773f43e74e478d121c2bff98ee058",
+          "project": "epsilon_FML of Fukuhiro Ueda (https://github.com/fukubillueda-web/epsilon_FML), a Lean formalization of Langlands's First Main Lemma for local epsilon factors",
+          "upstream_commit": "0b4159be50e1bd45ddff1de4280399576a3e2024",
+          "upstream_files": [
+            "LanglandsFirstMainLemma/LocalField/Valuation.lean, lines 20-55, 71-142, 183-209 and 328-335 (SHA-256 d1d40703fde462c5e1023e8aff759ab1956b8111ce1272e8f5c994511a857522)",
+            "LanglandsFirstMainLemma/LocalField/Lattices.lean, lines 67-88 (SHA-256 ff37ebdfbdf904bbcf7d1b0fc0156abe7ca53bc14a63234f23052baf4e063e70)",
+            "LanglandsFirstMainLemma/LocalField/UnitFiltration.lean, lines 19-24 and 67-94 (SHA-256 9421870db84fc04026fa9e90fbdb4c3c94385c14f78c25b9e655ed2ebc79f019)"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "fukubillueda-web--epsilon_FML/source/LICENSE in the registered source external-lean-reuse-snapshots-2026-10-21"
+          ],
+          "adaptation": "The Lean header and page cite the commit and the Apache License 2.0. The port changes the namespace, makes the universe explicit, exposes the normalized multiplicative valuation, combines the needed definitions of the three upstream files, replaces the umbrella Mathlib import by three targeted imports, updates deprecated names and gives new direct proofs of the subgroup constructors. The page links a LICENSE file in its own directory, but Langlands/LocalFactor/FML/ holds no LICENSE file at Library commit 09731a53; the upstream licence text is the LICENSE of the registered snapshot, and the snapshot has no NOTICE file.",
+          "use": "Transitive dependency only: within the closures only Langlands.LocalField.ResidueNormalization imports it. Every declaration of the row except the three supplied-data definitions reaches it.",
+          "scope": "Method: a Lean program run in the Library's Lean service against Library commit 09731a53 computes, for each declaration of the row, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations the row's declarations depend on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 30 closures has 4979 modules: 203 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, one module of Nyll and 4761 other modules of Langlands; no module of StacksCore, FontaineWintenberger or the weil-conjectures package occurs. The same program was also run against Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae for a longer list of modules; it gives the same union and the same reach for every module examined at both commits, and the .lean and .md files of the 4979 modules agree at the two commits except Langlands.Geometry.Building.KPWeaklyInducedTorus (one added theorem and a changed import) and Langlands.GroupScheme.RelativeIdentityComponentFiberComparison (one added theorem). Code from other projects inside those 4761 Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those of the adapted-module entries of this field. The three supplied-data definitions HasMoyPrasadQuotientIso, MoyPrasadAlternative and HasWeaklyInducedMaximallySplitTorus reach none of the code recorded in this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeFlatPropertyDescent": {
+              "page": "Its page states that affineAnd_descendsAlong_fpqc adapts Mathlib's affine-and-ring descent argument, and that a generic helper of the module 'carries out the same fpqc-to-fppf refinement argument as Mathlib'.",
+              "mathlib_source": "AlgebraicGeometry.HasAffineProperty.descendsAlong_of_affineAnd, Mathlib/AlgebraicGeometry/Morphisms/Descent.lean, lines 180-211 at Mathlib commit 56a00585, whose steps affineAnd_descendsAlong_fpqc repeats (the page names the argument, not the declaration, and names no declaration for the refinement argument)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.GroupScheme.Reductive.DominantMultipleExterior": {
+              "page": "Its page states that the off-diagonal case of Chevalley.exteriorGL_diagonal, where an element of one index set outside the other gives a zero column of the minor, 'follows the pattern of Mathlib's ιMultiDual_apply_nondiag'.",
+              "mathlib_source": "exteriorPower.ιMultiDual_apply_nondiag, Mathlib/LinearAlgebra/ExteriorPower/Basis.lean, lines 69-81 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.AbelianScheme.RelativeHomNeronExtension": {
+              "page": "Its page calls the proof of isMonHom_of_map 'the argument of Mathlib's Functor.FullyFaithful.isMonHom_preimage': the images under the monoidal functor of both sides of each monoid-morphism equation agree, and injectivity of the functor on the relevant morphisms concludes.",
+              "mathlib_source": "CategoryTheory.Functor.FullyFaithful.isMonHom_preimage, Mathlib/CategoryTheory/Monoidal/Mon.lean, lines 955-961 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged": {
+              "page": "Its page states that the proof of ev_inv_ofConv 'repeats Mathlib's argument that convolution inverses are given by the antipode'.",
+              "mathlib_source": "the field inv_mul_cancel of the instance AlgHom.convGroup, Mathlib/RingTheory/HopfAlgebra/Convolution.lean, lines 169-183 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": {
+              "page": "Its page states that each bialgebra axiom of instBialgebra, after composition with the inclusion, reduces to the corresponding axiom of the ambient Hopf algebra 'through the coassoc_simps simp set, as in Mathlib's Mathlib/RingTheory/Bialgebra/Quotient.lean'.",
+              "mathlib_source": "the Bialgebra instance on A ⧸ I, Mathlib/RingTheory/Bialgebra/Quotient.lean, lines 58-64 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+            "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+            "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+            "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+            "Langlands.Geometry.Building.minimalCongruentOrder",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+            "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+            "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+            "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer",
+            "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+            "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+            "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases",
+            "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement",
+            "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+          ],
+          "modules_reached_per_declaration": {
+            "all 20": [
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerIsomorphismStatement",
+              "Langlands.Geometry.Building.MoyPrasadRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentMoyPrasadIsomorphismReductionStatement",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadIsomorphismReduction",
+              "Langlands.Geometry.Building.MultipliableRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.multipliableRootBlockIsomorphism",
+              "Langlands.Geometry.Building.multipliableRootBlockIsomorphismStatement_of_moyPrasadRootBlockIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerTorusIsomorphismStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIsomorphismStatement",
+              "Langlands.Geometry.Building.MoyPrasadLieSpanStatement",
+              "Langlands.Geometry.Building.minimalCongruentCentralizerOrder",
+              "Langlands.Geometry.Building.ParahoricBuildingData.rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem",
+              "Langlands.Geometry.Building.moyPrasadRootBlockIsomorphism",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedIntegerShiftCaseStatement",
+              "Langlands.Geometry.Building.MinimalCongruentCentralizerUnramifiedDoubleDepthCaseStatement",
+              "Langlands.Geometry.Building.minimalCongruentCentralizerUnramifiedIsomorphism_of_cases"
+            ],
+            "all except Langlands.AlgebraicGeometry.SchemeFlatPropertyDescent, Langlands.GroupScheme.SplitExistence.IntegralBase, Langlands.GroupScheme.Reductive.DominantMultipleExterior, Langlands.AbelianScheme.RelativeHomNeronExtension, Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged and Langlands.GroupScheme.IntegralModel.Smoothening.Hopf (14)": [
+              "Langlands.Geometry.Building.moyPrasadIsomorphismStatement",
+              "Langlands.Geometry.Building.unramifiedRootFiberOneStabilizer"
+            ],
+            "only Langlands.GroupScheme.Absolute.RationalPointClosureProof, Langlands.GroupScheme.Rational.CharacterLatticeAlgebra, Langlands.Algebra.TensorRetractionKernelFGProof, Langlands.AbelianScheme.RelativeHomNeronExtension and Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": [
+              "Langlands.Geometry.Building.minimalCongruentQuotientIso"
+            ],
+            "only Langlands.GroupScheme.Absolute.RationalPointClosureProof, Langlands.GroupScheme.Rational.CharacterLatticeAlgebra, Langlands.AbelianScheme.RelativeHomNeronExtension and Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": [
+              "Langlands.Geometry.Building.minimalCongruentOrder",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadBijective",
+              "Langlands.Geometry.Building.minimalCongruentMoyPrasadFunctoriality",
+              "Langlands.Geometry.Building.MinimalCongruentQuotientIsoStatement"
+            ]
+          },
+          "checked_at_library_commit": "09731a5366f773f43e74e478d121c2bff98ee058",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and its statement module Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, and the page of Langlands.GroupScheme.SplitExistence.IntegralBase cites the BaseExists file at commit 5ed29652, an abbreviation of the same hash; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 09731a53 pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other seventeen, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation or outlined route; the Lean files of these seventeen modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. Mathlib's own constants lie outside the closures computed here, since Mathlib is the pinned dependency of the Library; this entry records Mathlib-derived text inside Library modules.",
+          "scope": "Not listed: Langlands.GroupScheme.IntegralModel.Smoothening.Smoothness, which applies the copy in RationalPointClosureProof; Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma; and Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof; these two modules state propositions and contain no proof. Also not listed: Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; Langlands.GroupScheme.Rational.StandardRelativeWeylGenerationReduction, whose page compares its shear argument with the similar argument of Mathlib's Module.Dual.eq_of_preReflection_mapsTo without claiming an adaptation; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method: a Lean program run in the Library's Lean service against Library commit 09731a53 computes, for each declaration of the row, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations the row's declarations depend on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 30 closures has 4979 modules: 203 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, one module of Nyll and 4761 other modules of Langlands; no module of StacksCore, FontaineWintenberger or the weil-conjectures package occurs. The same program was also run against Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae for a longer list of modules; it gives the same union and the same reach for every module examined at both commits, and the .lean and .md files of the 4979 modules agree at the two commits except Langlands.Geometry.Building.KPWeaklyInducedTorus (one added theorem and a changed import) and Langlands.GroupScheme.RelativeIdentityComponentFiberComparison (one added theorem). Code from other projects inside those 4761 Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those of the adapted-module entries of this field. The three supplied-data definitions HasMoyPrasadQuotientIso, MoyPrasadAlternative and HasWeaklyInducedMaximallySplitTorus reach none of the code recorded in this field."
+        }
+      ]
     },
     {
       "source_item": "Proposition 13.5.2",
@@ -7715,7 +8642,13 @@ The thirty-sixth update records a partial published statement of part
 (1) of Proposition 13.7.4 on supplied Lie lattices, so that row is
 `statement`. The thirty-seventh update expands the scope of Sections
 13.3.1, 13.3.3 and 13.3.4 on supplied data and adds the two
-optimal-point definition rows. Proposition 13.6.7 remains source-only.
+optimal-point definition rows. Theorem 13.5.1 is `conditional`: the
+base-field quotient isomorphism of its part (1) is proved under the
+supplied-data hypotheses, which include the centralizer and root-block
+comparisons. For the constructed groups and lattices the base-field
+isomorphism is stated with a proved reduction to component statements,
+and its compatibility with the maximal unramified extension is stated
+separately; neither is proved. Proposition 13.6.7 remains source-only.
 The two instability targets remain behind the separate positive-depth
 acceptance test.
 
@@ -7992,11 +8925,46 @@ states the abstract quotient isomorphism in part (1) over the base
 field. It assumes `MoyPrasadAlternative`, a supplied centralizer
 filtration and Lie lattices, and the isomorphisms for the centralizer
 and each nondivisible root block. It retains the filtration axioms and
-double-root commutator premise. At the Library pin,
-`minimalCongruentPoints` defines the torus point filtration at finite
-nonnegative depths, and `minimalCongruentCongruence` proves its
-congruence shift. Specializing the supplied-data statement requires
-the corresponding component isomorphisms on the chosen filtrations.
+double-root commutator premise. The theorem
+`moyPrasadIsomorphismStatement` proves it and uses the alternatives only
+through `s<=2r`. `minimalCongruentPoints` defines the torus point
+filtration at finite nonnegative depths, and `minimalCongruentCongruence`
+proves its congruence shift. For the constructed data,
+`MinimalCongruentMoyPrasadIsomorphismStatement` takes the Moy–Prasad
+groups of the minimal congruent centralizer filtration of Section 9.8
+and the Lie lattices of the models chosen from `MoyPrasadModelStatement`
+and asserts the base-field isomorphism; the compatibility with the
+maximal unramified extension K is the separate
+`MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement`. The theorem
+`minimalCongruentMoyPrasadIsomorphismReduction` concludes the base-field
+statement from its hypothesis `MoyPrasadIsomorphismStatement` (proved
+separately by `moyPrasadIsomorphismStatement`), the centralizer and
+root-block component statements and statements on the constructed
+filtrations and models. At Library commit `09731a53` the theorem
+`moyPrasadRootBlockIsomorphism` proves the root-block component by
+cases: when 2a is not a relative root it applies
+`rootBlock_hasMoyPrasadQuotientIso_of_double_not_mem` to
+`unramifiedRootFiberOneStabilizer`, and when 2a is a relative root it
+uses `multipliableRootBlockIsomorphism`. The centralizer component has
+no recorded proof there. Its form over K follows from an integer-shift
+case for alternative (2) and a double-depth case for alternatives (1)
+and (3) (`minimalCongruentCentralizerUnramifiedIsomorphism_of_cases`),
+neither of which is proved. Over K, the torus comparison of
+Proposition B.10.16 for `1<=r<=s<=r+floor(r)` is proved there with its
+functoriality (`minimalCongruentMoyPrasadBijective`,
+`minimalCongruentMoyPrasadFunctoriality`). The Library's version of
+Proposition B.10.17, `MinimalCongruentQuotientIsoStatement`
+(`TorusFiltration/MoyPrasadStatements.lean`, lines 66-76 at Library
+commit `09731a53`), asserts an isomorphism of abstract groups for
+`0<r<s<=r+1` and `s<=2r`. KP 2023 state the proposition for
+`0<r<s<=r+1`; the corrections of PDF p.50 do not change it, and the
+paired Markdown of that module shows that the printed range fails for an
+induced torus split by a wildly ramified quadratic extension of
+`Q_2^ur`. Alternative (3) implies `s<=2r`. The theorem
+`minimalCongruentQuotientIso` proves this statement. The Galois
+compatibility of the torus comparisons
+(`MinimalCongruentMoyPrasadGaloisStatement`) has no recorded proof
+there.
 
 ### The ambient group in corrected Proposition 13.5.2
 

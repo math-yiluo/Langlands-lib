@@ -24,7 +24,9 @@ proof-status update of 29 November 2026 below checks every row against Library
 `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`. The checks of 1 December 2026 cover
 the VI.7.2 Theorem and first Lemma at Library `c662b6f2b9b4a4a946b9f046f7082e265c4c5bd3`
 and the Chapter VI rows at Library `09731a5366f773f43e74e478d121c2bff98ee058`.
-Each affected row cites its dated update.
+The second chapter-wide check of 1 December 2026 uses Library
+`2e0527582fc96225ec444421dd86ca7f88f300cc`. Each affected row cites its dated
+update.
 
 The F3 update of 14 November 2026 checks the VI.6.1 Proposition, VI.6.3 Corollary
 and VI.9.4 rows against Library `757a67934ac7327ca3de64f9c869f76ea240ec44`.
@@ -191,6 +193,50 @@ both at universes `u` and `max u v`, it gives `RP.LeviSecondAdjointnessStatement
 a second derivation; the VI.9.7 Theorem statement itself has status S. The same
 Lean module states every derivation of this update and proves it by the
 applications described, and restates the implication with its theorem as proof.
+
+The second chapter-wide check of 1 December 2026 uses Library
+`2e0527582fc96225ec444421dd86ca7f88f300cc`. It compares each statement still
+marked S after the chapter-wide check above with the exported Library theorems
+whose type is exactly that statement. The three statements in the table below
+have such a theorem at the checked commit and therefore have status P. Each was
+restated, with its theorem as proof, in a Lean module compiled by a Lake build
+against the checked commit with no errors or warnings. The three theorems depend
+only on the axioms `propext`, `Classical.choice` and `Quot.sound`. Proof modules
+are under `Langlands/Representation/`. No other statement in an S cell has an
+exported theorem of exactly its type at the checked commit.
+
+| Row | Statement | Theorem | Proof module |
+| --- | --- | --- | --- |
+| VI.7.3 Proposition | `RPF.RationalSupportCategoryInductionJacquetStatement` | `RPF.rationalSupportCategoryInductionJacquet` | [Aubert/General/RationalSupportCategoryInductionJacquetProof](../../Langlands/Representation/Aubert/General/RationalSupportCategoryInductionJacquetProof.md) |
+| VI.10.7 Lemma and Proposition | `CS.FiniteTypeComponentCharacterizationStatement` | `CS.finiteTypeComponentCharacterization` | [CuspidalSupport/FiniteTypeComponentCharacterizationProof](../../Langlands/Representation/CuspidalSupport/FiniteTypeComponentCharacterizationProof.md) |
+| VI.10.8 Theorem | `RP.CenterFiniteHoweStatement` | `RP.centerFiniteHowe` | [CuspidalSupport/CenterFiniteHoweProof](../../Langlands/Representation/CuspidalSupport/CenterFiniteHoweProof.md) |
+
+`RPF.rationalSupportCategoryInductionJacquet` applies the reduction
+`RPF.rationalSupportCategoryInductionJacquetReduction` to the three exported
+theorems named for this statement in the derivation list of 30 November 2026
+below. The other two proofs first obtain the VI.7.2 decomposition at carrier
+universe `max uF uV` by applying `CS.bernsteinDecompositionStatement_of_inputs`
+to the same exported theorems as `CS.bernsteinDecomposition` (VI.7.2 check
+above). From it and the VI.10.1 theorem `CS.bernsteinInducedProgeneratorTheorem`
+they obtain the VI.10.7 Theorem by `CS.finiteTypeCenterAdmissible_of_inputs`.
+`CS.finiteTypeComponentCharacterization` applies
+`CS.finiteTypeComponentCharacterization_of_inputs` to the VI.10.7 Theorem and
+the decomposition. `RP.centerFiniteHowe` applies `RP.centerFiniteHowe_of_inputs`
+to Howe's theorem
+`Langlands.SmoothRep.rationalPointsFinitelyGeneratedAdmissibleFiniteLength`
+(VI.6.3 Theorem), the VI.10.7 Theorem, the VI.10.7 Proposition and the central
+idempotents of VI.7.4, the last obtained from the decomposition by
+`CS.bernsteinCentralIdempotent_of_decomposition`.
+
+The statement `RP.HeckeAlgebraCenterFiniteStatement` of the VI.10.7 Corollary
+keeps status S. It follows by one application of the published reduction
+`RP.heckeAlgebraCenterFinite_of_finiteTypeCenterAdmissible`
+([CuspidalSupport/HeckeCenterReduction](../../Langlands/Representation/CuspidalSupport/HeckeCenterReduction.md)),
+whose premise is the VI.10.7 Theorem statement at universes `u` and `u`, to the
+exported theorem `RP.finiteTypeCenterAdmissible`. That theorem was already
+exported at the chapter-wide check above. The Lean module of this check states
+this derivation and proves it by the application described; the derivation
+depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The proof-status update of 30 November 2026 checks the rows against Library
 `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`. Each statement named in a row
@@ -812,7 +858,7 @@ Status codes:
 | VI.7.2 first Lemma | 182 / 188 | `CS.BernsteinSplitSubrepresentationStatement` | P: `CS.bernsteinSplitSubrepresentation` (`CuspidalSupport/BernsteinDecompositionProof`; proof-status update of 1 December 2026) |
 | VI.7.2 second Lemma | 182–183 / 188–189 | `CS.BernsteinCuspAdjunctionStatement` | P: `bernsteinCuspAdjunction` (`CuspidalSupport/BernsteinCuspAdjunctionProof`; proof-status update of 30 November 2026) |
 | VI.7.2 Proposition | 184 / 190 | `CS.BernsteinBlockCharacterizationStatement` | P: `bernsteinBlockCharacterization` (`CuspidalSupport/BernsteinBlockCharacterizationProof`; proof-status update of 30 November 2026) |
-| VI.7.3 Proposition | 185 / 191 | `CS.BernsteinInductionRestrictionStatement`, `RPF.RationalSupportCategoryInductionJacquetStatement` | S for both; they follow by the reductions `CS.bernsteinInductionRestriction_of_decomposition_and_characterization` and `RPF.rationalSupportCategoryInductionJacquetReduction` (proof-status update of 30 November 2026), applied to exported theorems only (proof-status update of 1 December 2026) |
+| VI.7.3 Proposition | 185 / 191 | `CS.BernsteinInductionRestrictionStatement`, `RPF.RationalSupportCategoryInductionJacquetStatement` | `RPF.RationalSupportCategoryInductionJacquetStatement` P: `RPF.rationalSupportCategoryInductionJacquet` (`Aubert/General/RationalSupportCategoryInductionJacquetProof`; second chapter-wide check of 1 December 2026). `CS.BernsteinInductionRestrictionStatement` S; it follows by the reduction `CS.bernsteinInductionRestriction_of_decomposition_and_characterization` (proof-status update of 30 November 2026), applied to exported theorems only (proof-status update of 1 December 2026) |
 | VI.7.4 idempotents and Hecke ideals | 185–186 / 191–192 | `CS.BernsteinCentralIdempotentStatements`, `CS.BernsteinHeckeIdealDecompositionStatement` | S for both; they follow by the reductions `CS.bernsteinCentralIdempotentStatements_of_decomposition` and `CS.bernsteinHeckeIdealDecomposition_of_decomposition` (proof-status update of 30 November 2026), applied to `CS.bernsteinDecomposition` (proof-status update of 1 December 2026) |
 | VI.7.4 Remark | 186 / 192 | none | X: false as printed in general; recorded as a source issue in `coverage-update-2026-11-11.md` |
 | VI.7.5 Proposition | 186 / 192 | `RP.SmoothRepNoetherianCategoryStatement` | P: `smoothRepNoetherianCategory` (`Exponents/SmoothRepNoetherianCategoryProof`; proof-status update of 30 November 2026) |
@@ -882,11 +928,11 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 | VI.10.6 Proposition (i), the decomposition `M(G)_K = ∏_{s ∈ B(G)_K} M(G)_s`, and (iii)–(iv) for the source's class of `K` | 214 / 220 | `J.StandardIwahoriFixedVectorBlockDecompositionStatement` (a smooth representation is generated by its `K`-fixed vectors iff it is a coproduct of its components in the Bernstein blocks indexed by `B(G)_K`), `J.StandardIwahoriFixedVectorCategoryStatement` ((iii)–(iv) with only the ordered Iwahori decompositions on `K`), and the proved implication `J.fixedVectorCategoryStatements_of_standardIwahori` to the earlier basis-member conclusion (`Jacquet/StandardIwahoriFixedVectorCategoryStatements`) | S for both statements; they follow by the reductions `J.standardIwahoriFixedVectorBlockDecomposition_of_inputs` and `J.standardIwahoriFixedVectorCategory_of_inputs`, the second after the Iwahori visibility step `J.standardIwahoriBernsteinFixedVectorVisibility_of_inputs` (proof-status update of 30 November 2026); the first reduction and the visibility step apply to exported theorems only (proof-status update of 1 December 2026) |
 | VI.10.6 Proposition (ii) (inverse `M ↦ H(G) ⊗_{H(G,K)} M`) | 214 / 220 | `J.StandardIwahoriCornerInductionEquivalenceStatement` (`Jacquet/StandardIwahoriCornerInductionStatement`; the Haar Hecke algebra `H(G)`, its corner `H(G, K) = e_K H(G) e_K`, the III.1.4 functor, the I.3.1 corner functor and the I.3.2 induction functor) | P: `J.standardIwahoriCornerInductionEquivalence` (`Jacquet/StandardIwahoriCornerInductionProof`; proof-status update of 29 November 2026) |
 | VI.10.6 Corollary (`B(M)_{K_M} = i_{MG}^{-1}(B(G)_K)`) | 215 / 221 | `CS.StandardLeviCompactInheritanceStatement` (the hypotheses on `K` pass to `K ∩ M`), `CS.StandardRepresentativeFixedVectorCriterionStatement`, `CS.StandardLeviFixedVectorSupportStatement` (`CuspidalSupport/StandardLeviFixedVectorSupportStatements`; standard Levi subgroups `M_J`; `B(M)` and `i_{MG}` through representatives, as in `CS.BernsteinInductionRestrictionStatement`) | P: `standardLeviCompactInheritance` (`CuspidalSupport/StandardLeviCompactInheritanceProof`; 17 November proof-status update), `standardRepresentativeFixedVectorCriterion` (`CuspidalSupport/StandardRepresentativeFixedVectorCriterionProof`; 19 November proof-status update) and `standardLeviFixedVectorSupport` (`CuspidalSupport/StandardLeviFixedVectorSupportProof`; 20 November follow-up). The last proves the support equivalence through representatives, without defining `B(M)` as a type or `i_{MG}` as a function |
-| VI.10.7 Lemma, Theorem | 215 / 221 | `CS.FiniteTypeComponentCharacterizationStatement`, `RP.FiniteTypeCenterAdmissibleStatement` | `CS.FiniteTypeComponentCharacterizationStatement` S. The Theorem `RP.FiniteTypeCenterAdmissibleStatement` P: `RP.finiteTypeCenterAdmissible` (`CuspidalSupport/FiniteTypeCenterAdmissibleProof`; proof-status update of 1 December 2026) |
-| VI.10.7 Corollary | 216 / 222 | `RP.HeckeAlgebraCenterFiniteStatement` | S |
-| VI.10.7 Proposition | 216 / 222 | `CS.FiniteTypeComponentCharacterizationStatement` | S |
+| VI.10.7 Lemma, Theorem | 215 / 221 | `CS.FiniteTypeComponentCharacterizationStatement`, `RP.FiniteTypeCenterAdmissibleStatement` | `CS.FiniteTypeComponentCharacterizationStatement` P: `CS.finiteTypeComponentCharacterization` (`CuspidalSupport/FiniteTypeComponentCharacterizationProof`; second chapter-wide check of 1 December 2026). The Theorem `RP.FiniteTypeCenterAdmissibleStatement` P: `RP.finiteTypeCenterAdmissible` (`CuspidalSupport/FiniteTypeCenterAdmissibleProof`; proof-status update of 1 December 2026) |
+| VI.10.7 Corollary | 216 / 222 | `RP.HeckeAlgebraCenterFiniteStatement` | S; it follows by one application of the reduction `RP.heckeAlgebraCenterFinite_of_finiteTypeCenterAdmissible` (`CuspidalSupport/HeckeCenterReduction`) to `RP.finiteTypeCenterAdmissible` (second chapter-wide check of 1 December 2026) |
+| VI.10.7 Proposition | 216 / 222 | `CS.FiniteTypeComponentCharacterizationStatement` | P: `CS.finiteTypeComponentCharacterization` (`CuspidalSupport/FiniteTypeComponentCharacterizationProof`; second chapter-wide check of 1 December 2026) |
 | VI.10.7 Variant (`(G, B)`-modules) | 217 / 223 | `AF.FamilyFiniteTypeCenterAdmissibleStatement`, `AF.FamilyFiniteTypeComponentCharacterizationStatement`, `AF.FamilyLeviInductionFiniteTypeStatement` (`Families/RenardFamilyFiniteTypeStatements`; `ℨ(G)` is the published categorical centre acting on the underlying smooth complex representation; components enter through irreducible subquotients) | S for the first two statements. `AF.FamilyLeviInductionFiniteTypeStatement` P: `familyLeviInductionFiniteType` (`Families/RenardFamilyLeviInductionFiniteTypeProof`; proof-status update of 30 November 2026). The components `E_𝔰` and the algebra `B ⊗_ℂ ℨ(G)` are not constructed |
-| VI.10.8 Theorem | 217 / 223 | `RP.CenterFiniteHoweStatement` | S |
+| VI.10.8 Theorem | 217 / 223 | `RP.CenterFiniteHoweStatement` | P: `RP.centerFiniteHowe` (`CuspidalSupport/CenterFiniteHoweProof`; second chapter-wide check of 1 December 2026) |
 
 ## VI.11 Notes on Chapter VI
 
