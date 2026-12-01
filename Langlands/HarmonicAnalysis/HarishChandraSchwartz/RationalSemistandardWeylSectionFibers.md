@@ -64,3 +64,5 @@ These are internal constructions. The square-integrability, irreducibility and
 measure transfers are the Library results `isSquareIntegrableModCentralSubgroup_pullback`,
 `isIrreducible_comp_continuousMulEquiv_iff`, `centralSubgroupPullbackMeasure_map`
 and `isSquareIntegrableModCentralSubgroup_unitaryTwist`.
+
+The [semistandard character measure module](RationalSemistandardCharacterMeasure.md) supplies `isInvInvariant_map_continuousMulEquiv` for the quotient Haar comparison.

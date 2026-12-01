@@ -1,0 +1,9 @@
+# Reduction of the archimedean numerator to the Jacquet integral
+
+`Langlands.Global.cuspidalPairEisensteinArchimedeanJacquetReduction.{u}` proves the implication from `CuspidalPairEisensteinArchimedeanJacquetStatement.{u}` to `CuspidalPairEisensteinArchimedeanNumeratorStatement.{u}`.
+
+First choose a cusp vector of nonzero Whittaker coefficient at finite identity for each of the two inducing realizations. The union of their finite exceptional sets for sphericity supplies \(S_1\). Both archimedean Whittaker spaces for \(S_1\) are nonzero. This choice precedes the prescribed parameter \(s_0\).
+
+Apply the Jacquet premise at \(s_0\) and expand all compact slices of its section using one finite family of cusp-vector products. The common finite stabilizers of the two families contain the local integral groups outside \(S_1\). The Weyl-coset level construction gives a single open subgroup for the finite cut-off. Summing the resulting scalar sections gives a section of the cuspidal pair spherical outside \(S_1\), with slices in the required span. The pointwise equality of integrands from `archimedeanOpenCellIntegrand_cutoff_sum` transfers integrability and the integral value with the original Haar measure. The same function \(c\) and threshold \(\sigma\) furnished by the premise satisfy the numerator conclusion.
+
+The compact Levi averaging and finite Weyl-coset lift are a construction of the Library, derived from the normalized section and Levi Whittaker laws. They take the place of the factorization of the Fourier coefficient into local Whittaker functions in Shahidi, *On certain L-functions* (1981), proof of Theorem 5.1, pp. 351–352 (PDF pp. 56–57), where the archimedean local factors are studied. The analytic input is the Jacquet premise associated with Proposition 3.2, p. 333 (PDF p. 38), and the general linear example after Theorem 4.1, p. 344 (PDF p. 49).

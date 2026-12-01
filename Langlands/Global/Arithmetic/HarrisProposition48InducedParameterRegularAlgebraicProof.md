@@ -127,3 +127,5 @@ paired Markdown of the statement module:
 - relative regularity, read through the orientation of `complexPlaceParameterTransport`, makes
   the transported weights distinct;
 - the bridge converts Clozel regularity of the lists into regular algebraicity.
+
+The singleton parameter calculation uses `List.flatten_ofFn_singleton` from [lists of singletons](../../Combinatorics/SingletonLists.md).

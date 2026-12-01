@@ -1,0 +1,7 @@
+# Simultaneous expansion of normalized archimedean slices
+
+`IsInducedSection.exists_sliceExpansion` expands all compact slices of one smooth compact-finite section using a single finite family of cusp vectors and one family of scalar coefficient functions. Take a basis of the finite-dimensional span of the right compact translates of the section. The normalized slice at the identity is a linear map, and each basis vector maps into the Levi Whittaker product span because the orbit generators have slices in that span. Expand the images of the basis vectors into products of Whittaker coefficients of cusp vectors spherical outside the specified set.
+
+The coordinate of the right translate at a compact argument is a linear functional of that translate. Finitely many point evaluations express each such functional. The resulting scalar coordinate extends as a finite sum of smooth left translates of the section and belongs to a finite-dimensional smooth space stable under right compact translation. Composing with the finite expansions of the basis slices gives the required simultaneous expansion.
+
+This derived expansion prepares the Library's adelic lift of smooth compact-finite archimedean data. The lift takes the place of the factorization into local Whittaker functions in Shahidi, *On certain L-functions* (1981), proof of Theorem 5.1, pp. 351–352 (PDF pp. 56–57). Its inputs are the scalar compact picture and the actual finite-identity Whittaker coefficient images.

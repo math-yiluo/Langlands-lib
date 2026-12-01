@@ -135,3 +135,5 @@ The module imports `Langlands.Correspondence.Laumon.InfinityMonodromyProperties`
 `FourierLocalRankStatement`, `SwanOneTensorStatement` or the three statements of
 `InfinityMonodromyProperties`, and so does not prove `FourierLissityAtFinitePointsStatement`
 itself.
+
+The [affine-line geometry module](FourierLineFinitePointsProof.md) supplies the finite-residue-field lemma for rational points.

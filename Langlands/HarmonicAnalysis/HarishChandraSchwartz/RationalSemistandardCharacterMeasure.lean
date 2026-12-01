@@ -270,3 +270,20 @@ theorem isFiniteMeasure_literalOrbitMeasure :
   infer_instance
 
 end Langlands.HarishChandraSchwartz.RationalSemistandard.SourceMeasure
+
+namespace Langlands.HarishChandraSchwartz.RationalSemistandard.WeylSections
+
+/-- A topological group isomorphism carries an inversion-invariant measure
+to an inversion-invariant measure. -/
+theorem isInvInvariant_map_continuousMulEquiv {X Y : Type*} [Group X] [Group Y]
+    [TopologicalSpace X] [TopologicalSpace Y] [IsTopologicalGroup X] [IsTopologicalGroup Y]
+    [MeasurableSpace X] [MeasurableSpace Y] [BorelSpace X] [BorelSpace Y]
+    (φ : X ≃ₜ* Y) (mu : Measure X) [mu.IsInvInvariant] : (mu.map φ).IsInvInvariant := by
+  refine ⟨?_⟩
+  change Measure.map Inv.inv (mu.map φ) = mu.map φ
+  rw [Measure.map_map continuous_inv.measurable (map_continuous φ).measurable]
+  have h : (Inv.inv ∘ φ : X → Y) = φ ∘ Inv.inv := funext fun x => (map_inv φ x).symm
+  rw [h, ← Measure.map_map (map_continuous φ).measurable continuous_inv.measurable,
+    Measure.map_inv_eq_self]
+
+end Langlands.HarishChandraSchwartz.RationalSemistandard.WeylSections

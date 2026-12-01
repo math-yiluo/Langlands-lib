@@ -1,4 +1,5 @@
 import Langlands.Correspondence.Laumon.InfinityMonodromyProperties
+import Langlands.Correspondence.Laumon.FourierLineFinitePointsProof
 import Langlands.Correspondence.Laumon.InfinityMonodromyLadic
 import Langlands.Correspondence.Laumon.TensorCharacterLine
 import Langlands.Correspondence.Laumon.SlopesProof
@@ -40,12 +41,6 @@ attribute [local instance] Langlands.LocalField.Laurent.valuativeRel
 section Points
 
 variable (k : Type u) [Field k]
-
-/-- The rational point `a` of the line has a finite residue field when `k` is finite. -/
-theorem fourierPoint_mem_finitePoints [Finite k] (a : k) :
-    fourierPoint k a ∈ (fourierLine k).left.finitePoints :=
-  Scheme.Hom.mem_finitePoints_of_comp_eq_id (affineLine k ↘ Spec (.of k)) (rationalPointHom k a)
-    (AffineSpace.homOfVector_over _ _) _
 
 /-- The point of `A` under a rational point of `A_{k₁}`, for a finite field `k₁`, has a finite
 residue field. -/

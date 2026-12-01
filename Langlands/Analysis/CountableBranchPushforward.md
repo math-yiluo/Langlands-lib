@@ -21,3 +21,12 @@ conditions. A countable subcover supplies the sequence of patches.
 This derived measure lemma isolates the passage from local change of variables
 to the finite multiplicity factor of the Weyl integration formulas in
 Henniart–Lemaire (2011), II.2.10.
+
+`BoundedBranchPushforwardStatement`, proved by `boundedBranchPushforward`,
+allows the measure pushed forward from each patch to be dominated by `c`
+times the target measure restricted to the patch image. It assumes that
+every fiber has cardinality at most the natural number `b`. The full
+pushforward is then dominated by `c * b` times the target measure.
+Restriction preserves the inequalities on the disjoint pieces. The sum
+of the target measures restricted to the piece images still has the fiber
+cardinality as its density, which is bounded by `b`.

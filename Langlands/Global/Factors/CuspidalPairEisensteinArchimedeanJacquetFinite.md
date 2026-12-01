@@ -1,0 +1,7 @@
+# Compact finiteness and smoothness for the lift
+
+Integral finite right translations preserve sphericity outside a finite set because conjugation preserves the local integral subgroup. Compact archimedean right translations commute with the finite operators, so the vectors in a compact orbit expansion of a vector spherical outside that set are also spherical there. `finiteDimensional_span_compact_of_infinite` upgrades finite-dimensional archimedean compact orbit span to finite-dimensional full compact orbit span in the presence of a right open finite level. The intersection of the level with the finite standard compact has finite index there by compactness, so finitely many finite translates of the archimedean orbit span suffice.
+
+`smoothFunctions_mul_left` uses the actual archimedean matrix coordinate extension to transport smoothness across left translation. `IsFiniteCompactDatum.exists_smooth_compactAverage` works on a finite right compact stable space of smooth functions containing the datum. Integration against a fixed continuous weight is a linear functional on this space. Its expression by finitely many evaluations gives the desired smooth extension as a sum of left translates.
+
+These facts are derived for the Library's adelic lift of archimedean data. The lift takes the place of the factorization into local Whittaker functions in Shahidi, *On certain L-functions* (1981), proof of Theorem 5.1, pp. 351–352 (PDF pp. 56–57). They let compact Levi averaging proceed in the actual smooth compact-finite spaces.

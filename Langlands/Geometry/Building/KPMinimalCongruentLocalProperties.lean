@@ -14,9 +14,10 @@ standard filtration `Z(K)_r` of KP §B.5 at every depth (the inclusion half of K
 Corollary B.10.13, which uses only KP Lemma B.10.4), and that it satisfies the remaining
 inputs of the module `KPLocalMoyPrasadWithNormality`: root compatibility, the doubled-root
 bound and stability under `N(K)`. Hence the groups `G(K)ᵐᶜ_{x,r}` are normalized by
-`G(K)ᵐᶜ_{x,0}`, are permuted by `H(K)` along its action on the reduced building, and
-satisfy `[G(K)ᵐᶜ_{x,r}, G(K)ᵐᶜ_{x,s}] ⊆ G(K)ᵐᶜ_{x,r+s}` (KP Proposition 7.3.17 and
-Proposition 13.2.5(4) for this choice of torus term).
+`G(K)ᵐᶜ_{x,0}` (KP Proposition 7.3.17), are permuted by `H(K)` along its action on the
+reduced building (the formula of KP Proposition 13.2.5(2)), and satisfy
+`[G(K)ᵐᶜ_{x,r}, G(K)ᵐᶜ_{x,s}] ⊆ G(K)ᵐᶜ_{x,r+s}` (KP Proposition 13.2.5(4)), for this choice
+of torus term.
 -/
 
 noncomputable section
@@ -241,8 +242,9 @@ theorem minimalCongruentMoyPrasad_normality (x : B.Apartment) (r : ℝ≥0) :
     (B.minimalCongruentTorusFiltration_torusDoubleRootCommutatorFriendlyWith hT)
     (B.minimalCongruentTorusFiltration_torusRootCompatibleWith hT) x r
 
-/-- **Equivariance** (KP Proposition 7.3.17): if `g · [x] = [x']` in the reduced building,
-conjugation by `g` maps `G(K)ᵐᶜ_{x,r}` onto `G(K)ᵐᶜ_{x',r}`. -/
+/-- **Equivariance** (the formula of KP Proposition 13.2.5(2) over `K`): if `g · [x] = [x']`
+in the reduced building, conjugation by `g` maps `G(K)ᵐᶜ_{x,r}` onto `G(K)ᵐᶜ_{x',r}`. The
+proof combines normality with covariance under the normalizer `N(K)`. -/
 theorem minimalCongruentMoyPrasad_map_conj (g : rationalPoints H) (x x' : B.Apartment)
     (hx : B.apartmentMap x' = g • B.apartmentMap x) (r : ℝ≥0) :
     (B.minimalCongruentMoyPrasad hT x r).map (MulAut.conj g).toMonoidHom =

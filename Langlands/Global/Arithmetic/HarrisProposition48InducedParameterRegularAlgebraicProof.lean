@@ -1,4 +1,5 @@
 import Langlands.Global.Arithmetic.HarrisProposition48MackeyTransportStatement
+import Langlands.Combinatorics.SingletonLists
 import Langlands.Automorphic.Unramified.ComplexPlaceParameterNorm
 
 /-!
@@ -302,12 +303,7 @@ theorem card_infinitePlacesAbove_eq_finrank (v : InfinitePlace K) (hv : v.IsComp
     Finset.sum_const, smul_eq_mul, mul_one, Finset.card_univ] at hsum
   exact hsum
 
-/-- Concatenating the singletons of a finite family gives the list of the family. -/
-theorem flatten_ofFn_singleton {α : Type*} {d : ℕ} (f : Fin d → α) :
-    (List.ofFn fun i => [f i]).flatten = List.ofFn f := by
-  induction d with
-  | zero => simp
-  | succ d ih => simp [List.ofFn_succ, ih]
+export List (flatten_ofFn_singleton)
 
 /-- The Langlands sum of singletons is the list of the transported parameters. -/
 theorem complexPlaceLanglandsSum_singleton (v : {v : InfinitePlace K // v.IsComplex}) {d : ℕ}
@@ -322,7 +318,7 @@ theorem complexPlaceLanglandsSum_singleton (v : {v : InfinitePlace K // v.IsComp
     unfold complexPlaceParameterTransport normParameter
     split_ifs <;> rfl
   simp only [complexPlaceLanglandsSum, h]
-  exact flatten_ofFn_singleton _
+  exact List.flatten_ofFn_singleton _
 
 end Place
 

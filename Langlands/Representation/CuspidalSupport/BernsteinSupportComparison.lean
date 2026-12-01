@@ -51,9 +51,21 @@ def AreBernsteinCuspidalDataAssociated
     (Standard.leviHom i ν (rootSet i ν b.roots)),
     Nonempty (a.representation ≅ rationalIsoPullback c.iso b.representation)
 
+/-! The next three statements list their binders explicitly. Their bodies use neither
+`ValuativeRel F` nor `IsNonarchimedeanLocalField F`, and a definition takes only the section
+variables its body uses; the explicit lists keep both local-field hypotheses, in the order of
+the section variables, without `LocallyOfFiniteType G.X.hom`. -/
+
 /-- Every irreducible has an actual cuspidal induction-subquotient presentation.
 This is a target, not an assumption on the data, quotient or blocks. -/
-def BernsteinCuspidalSupportExistenceStatement : Prop :=
+def BernsteinCuspidalSupportExistenceStatement
+    {F : Type uF} [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
+    {T : CommGroupScheme (Spec (CommRingCat.of F))}
+    (i : T.toGrp ⟶ G) (ν : cocharacterLattice T)
+    [LocallyCompactSpace (rationalPoints G)] [NonarchimedeanGroup (rationalPoints G)]
+    (family : BernsteinStandardFamily i ν) : Prop :=
   ∀ π : SmoothRep.{0, uF, max uF uV} ℂ (rationalPoints G),
     π.IsIrreducible →
       ∃ a : BernsteinCuspidalDatum.{uF, max uF uV} i ν family,
@@ -61,7 +73,14 @@ def BernsteinCuspidalSupportExistenceStatement : Prop :=
 
 /-- A common irreducible constituent of two actual cuspidal inductions implies
 actual untwisted association of their data (Renard VI.5.4). -/
-def BernsteinCuspidalSupportAssociationStatement : Prop :=
+def BernsteinCuspidalSupportAssociationStatement
+    {F : Type uF} [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
+    {T : CommGroupScheme (Spec (CommRingCat.of F))}
+    (i : T.toGrp ⟶ G) (ν : cocharacterLattice T)
+    [LocallyCompactSpace (rationalPoints G)] [NonarchimedeanGroup (rationalPoints G)]
+    (family : BernsteinStandardFamily i ν) : Prop :=
   ∀ (a b : BernsteinCuspidalDatum.{uF, max uF uV} i ν family)
     (π : SmoothRep.{0, uF, max uF uV} ℂ (rationalPoints G)),
     IsBernsteinCuspidalSupport i ν family a π →
@@ -71,7 +90,14 @@ def BernsteinCuspidalSupportAssociationStatement : Prop :=
 /-- Actual untwisted association preserves the irreducible constituents of the
 two normalized inductions (Renard VI.5.4). This says nothing about arbitrary
 unramified twists of a fixed inducing datum. -/
-def BernsteinAssociatedSupportInvarianceStatement : Prop :=
+def BernsteinAssociatedSupportInvarianceStatement
+    {F : Type uF} [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
+    {T : CommGroupScheme (Spec (CommRingCat.of F))}
+    (i : T.toGrp ⟶ G) (ν : cocharacterLattice T)
+    [LocallyCompactSpace (rationalPoints G)] [NonarchimedeanGroup (rationalPoints G)]
+    (family : BernsteinStandardFamily i ν) : Prop :=
   ∀ (a b : BernsteinCuspidalDatum.{uF, max uF uV} i ν family),
     AreBernsteinCuspidalDataAssociated i ν family a b →
       ∀ π : SmoothRep.{0, uF, max uF uV} ℂ (rationalPoints G),

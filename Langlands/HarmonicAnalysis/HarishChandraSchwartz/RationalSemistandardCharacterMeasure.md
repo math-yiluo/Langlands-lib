@@ -103,3 +103,5 @@ Levi models, or transport inter-parabolic normalized comparisons. It does
 not construct density, source constants, wave packets, global synthesis,
 a global form or Schwartz membership. Those additional
 constructions and exact targets are separate.
+
+`WeylSections.isInvInvariant_map_continuousMulEquiv` transports inversion invariance of a measure along a topological group isomorphism. It follows by commuting inversion with the isomorphism inside the pushforward.

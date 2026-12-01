@@ -21,10 +21,8 @@ characteristic.
 
 ## The intermediate results
 
-The torsion-specific intermediate results below assume that `K` is
-algebraically closed and `(p : K) ≠ 0`. The topological lemma
-`connectedSpace_of_dense_iterate_fixed` involves no field or prime; its
-hypotheses are stated in its own item.
+The intermediate results below assume that `K` is algebraically closed and
+`(p : K) ≠ 0`.
 
 - `image_locus_multiplication_of_ne_zero`: multiplication by `p` maps the
   torsion locus onto itself. One inclusion is
@@ -42,14 +40,6 @@ hypotheses are stated in its own item.
   is the closure. Multiplication by `p` is finite
   (`multiplication_isFinite_of_ne_zero`), hence closed, so the image of the
   closure is the closure of the image of the locus, which is the locus.
-- `connectedSpace_of_dense_iterate_fixed`: a purely topological lemma. If a
-  noetherian space `X` has a continuous surjective self-map `f` fixing a
-  point `e`, and every point of a dense set `T` reaches `e` under some
-  iterate of `f`, then `X` is connected. The connected components of a
-  noetherian space are open and finite in number; `f` induces a surjective,
-  hence injective, map on them that fixes the component of `e`. Injectivity
-  of its iterates puts every point of `T` in the component of `e`, which is
-  closed, so density of `T` makes it all of `X`.
 - `isConnected_closure_locus_of_ne_zero`: the closure of the locus is
   connected. The underlying space of `A` is noetherian (quasi-compact and
   locally noetherian), so the closure is a noetherian space. Multiplication
@@ -57,7 +47,11 @@ hypotheses are stated in its own item.
   (`image_closure_locus_multiplication_of_ne_zero`) fixing the identity
   point, and a point of a section killed by `p ^ n` goes to the identity
   point under the `n`-th iterate (`multiplication_prime_iterate_section`).
-  The previous lemma applies to the dense subset given by the locus.
+  The topological lemma `connectedSpace_of_dense_iterate_fixed` of the
+  module `PrimePowerTorsionClosure`, which involves no field or prime,
+  applies to the dense subset given by the locus: a noetherian space with a
+  continuous surjective self-map fixing a point `e`, such that every point
+  of a dense set reaches `e` under some iterate, is connected.
 - `closureAbelianScheme_exists_of_ne_zero`: there are an abelian scheme `B`
   over `Spec K` and a homomorphism `f : B ⟶ A` whose underlying morphism is
   a closed immersion with image the closure of the locus. The commutative

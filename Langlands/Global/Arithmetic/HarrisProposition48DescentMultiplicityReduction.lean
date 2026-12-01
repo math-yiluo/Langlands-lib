@@ -175,13 +175,20 @@ def HenniartTwistingCharacterStatement : Prop :=
 /-- Named input, Harris 1998, proof of Lemma 1.6, and Henniart 2001, §§5.9 and 5.11: given a
 twisting character `φ` of `E` (§5.12), a cyclic descent `S₀` over `E` of a stable Mackey
 constituent `S`, all of whose descents have regular highest weight and a supercuspidal
-component at the auxiliary place, has a determinant twist `T₀ = S₀ ⊗ (ψ ∘ det)` that is
-conjugate self-dual, of regular highest weight and supercuspidal at the auxiliary place.
-In Henniart's argument `ψ` is the inverse of the finite-order character `μ` of Harris's
-Lemma 1.6 (§5.9), multiplied by `φ` composed with the norm when the descent is not
-algebraic (§5.11, even rank in Henniart's normalization). Here the descents are assumed
-to have regular highest weight, and the finite-order twist suffices. The statement is not
-proved here. -/
+component at the auxiliary place, has the following twist. There are a Hecke character `ψ`
+of `E` of finite order and a determinant twist `T₀ = S₀ ⊗ (ψ ∘ det)`. The representation
+`T₀` is conjugate self-dual, has regular highest weight and is supercuspidal at the
+auxiliary place. The character `ψ` is the finite Hecke character `α` of Harris 1998, proof
+of Lemma 1.6 (printed pp. 188–189). Harris chooses `α` of finite order with
+`α · αᶜ = γ₀ ∘ N`, where `γ₀` is a finite Hecke character of the maximal totally real
+subfield, so that `π₁ = π ⊗ (α ∘ det)` is conjugate self-dual; the twist keeps regularity
+and condition (i) of Theorem 1.2, and Harris also uses that `C(n, E)` is invariant under
+twists by finite Hecke characters. In Henniart's §5.9 the character `ψ` is
+the inverse of the finite-order character `μ` with `Π = Π' ⊗ μ`.
+Henniart's §5.11 multiplies it by `φ` composed with the norm when the descent is not
+algebraic (even rank in Henniart's normalization). Here the descents are assumed to have
+regular highest weight, and the finite-order twist suffices. The statement is not proved
+here. -/
 def Proposition48DescentTheorem12TwistStatement : Prop :=
   ∀ (Q : Proposition48Problem.{uF}) (D : IntermediateField Q.E Q.L),
     Q.IsAuxiliaryValid → Q.IsSpaced → Q.IsPrimeCyclicStep D → Nat.card (Q.MackeyIndex D) = 1 →
@@ -199,22 +206,26 @@ def Proposition48DescentTheorem12TwistStatement : Prop :=
         CuspidalOperatorRealization.IsoClass.IsWeakBaseChangeOf.{0, 0, uV, uV}
           S.isoClass S₀.isoClass →
         ∃ (ψ : HeckeCharacter Q.E) (T₀ : CuspidalOperatorRealization Q.E r),
+          ψ.HasFiniteOrder ∧
           OperatorRealization.IsDeterminantMultiple ψ S₀.realization T₀.realization ∧
           T₀.isoClass.IsConjugateSelfDual ∧ T₀.isoClass.HasRegularHighestWeight ∧
           T₀.isoClass.HasSupercuspidalComponent.{0, uV} Q.Ps.v
 
 /-- Named input, Henniart 2001, §5.10, first part (the restriction to the `a` characters).
 Let `η` be a character of `E` with norm kernel `D`, `S₀` a cyclic descent of the stable
-Mackey constituent `S`, and `T₀ = S₀ ⊗ (ψ ∘ det)` conjugate self-dual of regular highest
-weight. Suppose that for every prime `ℓ` and `ℂ ≅ ℚ̄_ℓ`, `T₀` has a semisimple `ℓ`-adic
-representation with `L(R_v, s) = L(T₀_v, s + (n − 1)/2)^a` (the conclusion of
-`Harris1998Theorem12CuspidalMultiplicityStatement`). Then there are `a ≥ 1` and exponents
-`i₁, …, i_a < [D : E]` such that, at almost every place, the Euler polynomial of `T₀` to the
-power `a` is the product over `k` of the Euler polynomials weakly induced from
-`ξ · ((ψ η^{i_k}) ∘ N_{E'/E})`. Henniart's argument restricts the representation to
-`Gal(Ē/D)`, compares it with `a` copies of the induced representation by Chebotarev's density
-theorem, and reads the characters `η^{i_k}` off Frobenius reciprocity. The statement is not
-proved here. -/
+Mackey constituent `S`, `ψ` a character of `E` of finite order (the finite Hecke character
+of Harris 1998, proof of Lemma 1.6, printed pp. 188–189, as supplied by
+`Proposition48DescentTheorem12TwistStatement`), and `T₀ = S₀ ⊗ (ψ ∘ det)` conjugate
+self-dual of regular highest weight. Suppose that for every prime `ℓ` and `ℂ ≅ ℚ̄_ℓ`,
+`T₀` has a semisimple `ℓ`-adic representation with `L(R_v, s) = L(T₀_v, s + (n − 1)/2)^a`
+(the conclusion of `Harris1998Theorem12CuspidalMultiplicityStatement`). Then there are
+`a ≥ 1` and exponents `i₁, …, i_a < [D : E]` such that, at almost every place, the Euler
+polynomial of `T₀` to the power `a` is the product over `k` of the Euler polynomials weakly
+induced from `ξ · ((ψ η^{i_k}) ∘ N_{E'/E})`. Henniart's argument restricts the
+representation to `Gal(Ē/D)`, compares it with `a` copies of the twist by `ψ` of the
+induced representation by Chebotarev's density theorem, and reads the characters `η^{i_k}`
+off Frobenius reciprocity; the twist by `ψ` is an `ℓ`-adic character because `ψ` has
+finite order. The statement is not proved here. -/
 def Proposition48DescentRestrictionCharactersStatement : Prop :=
   ∀ (Q : Proposition48Problem.{uF}) (D : IntermediateField Q.E Q.L),
     Q.IsAuxiliaryValid → Q.IsSpaced → Q.IsPrimeCyclicStep D → Nat.card (Q.MackeyIndex D) = 1 →
@@ -228,6 +239,7 @@ def Proposition48DescentRestrictionCharactersStatement : Prop :=
       ∀ (S₀ T₀ : CuspidalOperatorRealization Q.E r) (ψ : HeckeCharacter Q.E),
         CuspidalOperatorRealization.IsoClass.IsWeakBaseChangeOf.{0, 0, uV, uV}
           S.isoClass S₀.isoClass →
+        ψ.HasFiniteOrder →
         OperatorRealization.IsDeterminantMultiple ψ S₀.realization T₀.realization →
         T₀.isoClass.IsConjugateSelfDual → T₀.isoClass.HasRegularHighestWeight →
         (∀ (ℓ : ℕ) [Fact ℓ.Prime] (ιℓ : ℂ ≃+* PadicAlgCl ℓ),
@@ -320,10 +332,10 @@ def Proposition48DescentMultiplicityReductionStatement : Prop :=
   Proposition48MultiplicitySingletonDescentSelectionTCStatement.{uF, uV}
 
 /-- Proof of `Proposition48DescentMultiplicityReductionStatement`, following Henniart 2001,
-§§5.9–5.12: descend `S` (published cyclic stable descent), twist the descent to the
-hypotheses of the theorem, apply the theorem with multiplicity, read off the `a` twists,
-make them equal by the pole of the pair, take the `a`-th root of the Euler polynomials,
-and untwist. -/
+§§5.9–5.12: descend `S` (published cyclic stable descent), twist the descent by a character
+of finite order to the hypotheses of the theorem, apply the theorem with multiplicity, read
+off the `a` twists, make them equal by the pole of the pair, take the `a`-th root of the
+Euler polynomials, and untwist. -/
 theorem proposition48DescentMultiplicityReduction :
     Proposition48DescentMultiplicityReductionStatement.{uF, uV} := by
   intro hφ hA hB hC hD hThm _hRig hDesc Q D hvalid hspaced hprime hsingle
@@ -337,9 +349,9 @@ theorem proposition48DescentMultiplicityReduction :
   -- A cyclic descent of `S` (Arthur–Clozel, Lemma III.6.3).
   obtain ⟨c₀, hc₀, -⟩ := hDesc Q.E D σ hσ η hη r S hunit (hstable σ)
   obtain ⟨S₀, rfl⟩ := Quotient.exists_rep c₀
-  -- The twist to the hypotheses of Theorem 1.2.
+  -- The finite-order twist to the hypotheses of Theorem 1.2.
   obtain ⟨φ, hφφ⟩ := hφ Q.E
-  obtain ⟨ψ, T₀, hdet, hcsd₀, hreg₀, hsc₀⟩ :=
+  obtain ⟨ψ, T₀, hfin, hdet, hcsd₀, hreg₀, hsc₀⟩ :=
     hA Q D hvalid hspaced hprime hsingle r S hr hunit hcsd hmack hstable hprops φ hφφ S₀ hc₀
   -- Theorem 1.2 with multiplicity for the twist.
   have hK₀ := hvalid.2.1
@@ -358,8 +370,8 @@ theorem proposition48DescentMultiplicityReduction :
       hsplit ℓ ιℓ
   -- Restriction to the `a` characters, and their equality by the pole of order `a²`.
   obtain ⟨a, i, s, t, ha, hi, hs, ht, hid⟩ :=
-    hB Q D hvalid hspaced hprime hsingle r S hr hunit hcsd hmack hstable η hη S₀ T₀ ψ hc₀ hdet
-      hcsd₀ hreg₀ hthm
+    hB Q D hvalid hspaced hprime hsingle r S hr hunit hcsd hmack hstable η hη S₀ T₀ ψ hc₀ hfin
+      hdet hcsd₀ hreg₀ hthm
   have hall := hC Q D hvalid hspaced hprime hsingle r S hr hunit hcsd hmack hstable η hη S₀ T₀ ψ
     hc₀ hdet hcsd₀ a i s t hi hs ht hid
   let k₀ : Fin a := ⟨0, ha⟩

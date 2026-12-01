@@ -21,7 +21,8 @@ namespace Langlands.Global.FiniteAdelicGL
 
 variable (F : Type u) [Field F] [NumberField F] (n : ℕ)
 
-private theorem localIntegral_openSubgroup_basis (v : FinitePlace F)
+/-- Every neighbourhood of the identity in the local integral matrix group contains an open subgroup. -/
+theorem localIntegral_openSubgroup_basis (v : FinitePlace F)
     {V : Set (localIntegral F n v)} (hV : V ∈ 𝓝 (1 : localIntegral F n v)) :
     ∃ L : OpenSubgroup (localIntegral F n v), (L : Set (localIntegral F n v)) ⊆ V := by
   let : NonarchimedeanGroup (FiniteLocalGL F n v) := by

@@ -55,9 +55,11 @@ The module defines three more conditions:
 - `moyPrasadWith_normality` (KP Proposition 7.3.17, normality): from `hZ`, `hZa`, `hZk`,
   `hZcomm`, the doubled-root bound and root compatibility, `G(K)_{x,0}` normalizes
   `G(K)_{x,r}` for all `x` and `r`.
-- `moyPrasadWith_map_conj` (KP Proposition 7.3.17, equivariance): from these hypotheses and
-  normalizer stability, if `B.apartmentMap x' = g • B.apartmentMap x` in the reduced building
-  then conjugation by `g ∈ H(K)` maps `G(K)_{x,r}` onto `G(K)_{x',r}`.
+- `moyPrasadWith_map_conj` (equivariance, the formula `g G(K)_{x,r} g⁻¹ = G(K)_{gx,r}` of
+  KP Proposition 13.2.5(2) over `K`): from these hypotheses and normalizer stability, if
+  `B.apartmentMap x' = g • B.apartmentMap x` in the reduced building then conjugation by
+  `g ∈ H(K)` maps `G(K)_{x,r}` onto `G(K)_{x',r}`. The proof combines normality with
+  covariance under the normalizer `N(K)`.
 - `moyPrasadWith_commutator_le` (KP Proposition 13.2.5(4) over `K`): from the hypotheses of
   normality, `⁅G(K)_{x,r}, G(K)_{x,s}⁆ ≤ G(K)_{x,r+s}` for all `r, s ≥ 0`.
 

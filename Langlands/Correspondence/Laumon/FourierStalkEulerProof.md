@@ -28,6 +28,8 @@ higher degree to rational points by base change to `k₁`. That reduction uses t
 
 ## Invariance under isomorphism
 
+The [Weil realization and Euler characteristic module](WeilRealizationEulerCharacteristic.md) supplies the following invariance results.
+
 `compactCohomologyDimension_congr` and `compactEulerCharacteristic_congr`: isomorphic complexes
 have the same compactly supported cohomology dimensions and Euler characteristic. The Weil
 realization carries the isomorphism to an isomorphism of Weil complexes, and weil-conjectures'

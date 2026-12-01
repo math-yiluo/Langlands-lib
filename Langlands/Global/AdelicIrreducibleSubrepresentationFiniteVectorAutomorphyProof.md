@@ -85,3 +85,5 @@ actual enveloping centre, and moderate growth for the adelic norm of `rho`.
   C. Mœglin and J.-L. Waldspurger,
   *Spectral decomposition and Eisenstein series* (1995), I.2.4–5, pp. 25–27.
   [Growth of quotient convolutions](AdelicQuotientConvolutionGrowth.md)
+
+`irreducible_invariantSubmodule` gives topological irreducibility of the representation on the invariant subspace.

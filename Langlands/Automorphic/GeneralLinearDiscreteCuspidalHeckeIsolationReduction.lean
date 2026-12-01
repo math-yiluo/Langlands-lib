@@ -124,9 +124,11 @@ local notation "hG" => isConnectedReductive_generalLinear F (Fin n)
 local notation "J" => canonicalL2Equiv F G
 local notation "Cusp" => canonicalFullAEL2CuspidalSubmodule F G centralSplitTorusCharacter parabolicDynamic hG
 
-private abbrev CanonicalL2 := Lp ℂ 2 (canonicalMeasure F G)
+/-- The canonical `L²` space of `[GL_{r+1}]` over `F`. -/
+abbrev CanonicalL2 := Lp ℂ 2 (canonicalMeasure F G)
 
-private abbrev canonicalAction := canonicalL2RightAction F G centralSplitTorusCharacter hG
+/-- The right regular action of the adelic points of `GL_{r+1}` on `CanonicalL2 F r`. -/
+abbrev canonicalAction := canonicalL2RightAction F G centralSplitTorusCharacter hG
 
 local instance : AddCommGroup (RationalInvariantFunctions F n) := Submodule.addCommGroup _
 local instance : AddCommGroup (ContinuousRationalFunctions F n) := Submodule.addCommGroup _
@@ -145,18 +147,25 @@ variable (S : CuspidalOperatorRealization F r)
       @HasSphericalHeckeCharacterOn F _ _ p r S.Space _ _
         (S.realization.localRepresentation p) ⊤ χ)
 
-private theorem exists_presentation (R : CuspidalOperatorRealization F r) :
+/-- Every cuspidal operator realization has a cuspidal spectral presentation in the factor
+universe `uV`. -/
+theorem exists_cuspidalSpectralPresentation (R : CuspidalOperatorRealization F r) :
     Nonempty (CuspidalSpectralPresentation.{0, uV} R) := by
   obtain ⟨s, hs⟩ := Automorphic.Unramified.cuspidalSpectralAttachmentExistence.{0, uV} F r R
   obtain ⟨A, _⟩ := (CuspidalOperatorRealization.IsoClass.hasSpectralSystem_iff R s).mp hs
   exact ⟨A⟩
 
-private theorem attached (A : CuspidalSpectralPresentation.{0, uV} S) :
+/-- The spectral system of a presentation of `S` is attached to the full cuspidal class
+of `S`. -/
+theorem hasSpectralSystem_ofFixedRank (A : CuspidalSpectralPresentation.{0, uV} S) :
     PositiveRankCuspidalClass.HasSpectralSystem.{0, uV}
       (PositiveRankCuspidalClass.ofFixedRank S.isoClass) A.spectralSystem :=
   ⟨S, A, rfl, rfl⟩
 
-private theorem standardHeckeScalar_of_realization_character
+/-- At a place outside the exceptional set of a presentation `A` of `S`, a spherical Hecke
+character on all of `S` takes the standard Hecke scalars of `A` on the standard
+double cosets. -/
+theorem standardHeckeScalar_of_realization_character
     (A : CuspidalSpectralPresentation.{0, uV} S) (p : Global.FinitePlace F) (hp : p ∉ A.exceptional)
     {χ : SphericalHeckeAlgebra (CompletionPadic.padicField p) r →ₐ[ℂ] ℂ}
     (hχ : @HasSphericalHeckeCharacterOn F _ _ p r S.Space _ _
@@ -186,18 +195,21 @@ private theorem le_cusp_of_residual_isobaric_data
     apply eq_of_standardHeckeScalar_eq (CompletionPadic.padicField p)
     intro i
     rw [standardHeckeScalar_of_realization_character F r S A p ha hχS, heq, hψ]
-  apply not_sameEulerPolynomials_of_card_ne_one hRecovery (attached F r S A) c t ht _ s hts hEq
+  apply not_sameEulerPolynomials_of_card_ne_one hRecovery (hasSpectralSystem_ofFixedRank F r S A) c t ht _ s hts hEq
   simpa using (Nat.ne_of_gt hm)
 
 include hirr hHecke in
 set_option maxHeartbeats 1400000 in
-private theorem eq_closure_of_le_cusp
+/-- Given constituent recovery over `F`, an irreducible summand of the canonical cuspidal
+subspace sharing spherical Hecke characters with `S` outside a finite set is the canonical
+closure of the classes of the forms of `S`. -/
+theorem eq_cuspidalRealizationClosure_of_le_cusp
     (hRecovery : Automorphic.Unramified.CuspidalEulerConstituentRecoveryAt.{0, uV} F)
     (A : CuspidalSpectralPresentation.{0, uV} S) (hP : P ≤ Cusp) :
     P = cuspidalRealizationClosure F r S := by
   obtain ⟨R, j, hj, hclass, hclosure, hintertwine⟩ :=
     generalLinearCanonicalCuspidalSummandRealization F r P hirr hP
-  obtain ⟨B⟩ := exists_presentation.{uV} F r R
+  obtain ⟨B⟩ := exists_cuspidalSpectralPresentation.{uV} F r R
   have hEq : A.spectralSystem.SameEulerPolynomials B.spectralSystem := by
     filter_upwards [E.finite_toSet.eventually_cofinite_notMem] with p hp ha hb
     obtain ⟨χ, hχP, hχS⟩ := hHecke p hp
@@ -213,7 +225,7 @@ private theorem eq_closure_of_le_cusp
     intro i
     exact (standardHeckeScalar_of_realization_character F r S A p ha hχS i).trans
       (standardHeckeScalar_of_intertwiner (F := F) (p := p) (r := r) B hb j₀ hj hj₀ hχP i).symm
-  have hiso := eq_of_sameEulerPolynomials hRecovery (attached F r S A) (attached F r R B) hEq
+  have hiso := eq_of_sameEulerPolynomials hRecovery (hasSpectralSystem_ofFixedRank F r S A) (hasSpectralSystem_ofFixedRank F r R B) hEq
   have hreal := cuspidalOperatorMultiplicityOne F r S R
     ((PositiveRankCuspidalClass.ofFixedRank_isoClass_eq_iff S R).mp hiso)
   have hSR : S = R := by
@@ -242,8 +254,8 @@ theorem generalLinearDiscreteCuspidalHeckeIsolation_of_residual_isobaric_data :
     GeneralLinearDiscreteCuspidalHeckeIsolationReductionStatement.{uV} := by
   intro hResidual hRecovery F _ _ _ r S hS P hirr E hHecke
   refine ⟨generalLinearCanonicalCuspidalFormClass F r S hS, ?_⟩
-  obtain ⟨A⟩ := exists_presentation.{uV} F r S
+  obtain ⟨A⟩ := exists_cuspidalSpectralPresentation.{uV} F r S
   have hP := le_cusp_of_residual_isobaric_data F r S P hirr E hHecke hResidual (hRecovery F) A
-  exact eq_closure_of_le_cusp F r S P hirr E hHecke (hRecovery F) A hP
+  exact eq_cuspidalRealizationClosure_of_le_cusp F r S P hirr E hHecke (hRecovery F) A hP
 
 end Langlands.Automorphic.DiscreteHeckeIsolation

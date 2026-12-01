@@ -1,4 +1,5 @@
 import Langlands.MathlibBase
+import Langlands.Correspondence.Laumon.WeilRealizationEulerCharacteristic
 import Langlands.Correspondence.Laumon.FourierRanks
 import Langlands.Correspondence.Laumon.FourierWeilComparisonProof
 import Langlands.Correspondence.Laumon.FourierFibreProof
@@ -43,31 +44,6 @@ attribute [-instance] CategoryTheory.sfbRegularAbMonoidal
 attribute [-instance] WeilConjectures.CompletedCoefficientPushforward.hasDerived
 
 namespace Langlands.Henniart.Laumon
-
-section Invariance
-
-variable (k : Type u) [Field k] [Fintype k] (ℓ : ℕ) [Fact ℓ.Prime] [Fact (ringChar k ≠ ℓ)]
-  (X : Over (Spec (.of k))) [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] [IsSeparated X.hom]
-
-/-- Isomorphic complexes have the same compactly supported cohomology dimensions. -/
-theorem compactCohomologyDimension_congr {K K' : Dᵇc(X.left)⟦Profinite.padicAlgClRingObj ℓ⟧}
-    (e : K ≅ K') (n : ℤ) :
-    compactCohomologyDimension k ℓ X K n = compactCohomologyDimension k ℓ X K' n := by
-  let : X.left.Over (Spec (.of k)) := ⟨X.hom⟩
-  have : IsSeparated (X.left ↘ Spec (.of k)) := inferInstanceAs (IsSeparated X.hom)
-  have : LocallyOfFiniteType (X.left ↘ Spec (.of k)) :=
-    inferInstanceAs (LocallyOfFiniteType X.hom)
-  have : QuasiCompact (X.left ↘ Spec (.of k)) := inferInstanceAs (QuasiCompact X.hom)
-  exact LinearEquiv.finrank_eq (WeilComplex.compactlySupportedCohomologyEquivOfIso
-    ((weilRealization k ℓ X).mapIso e) n).toLinearEquiv
-
-/-- Isomorphic complexes have the same compact-support Euler characteristic. -/
-theorem compactEulerCharacteristic_congr {K K' : Dᵇc(X.left)⟦Profinite.padicAlgClRingObj ℓ⟧}
-    (e : K ≅ K') :
-    compactEulerCharacteristic k ℓ X K = compactEulerCharacteristic k ℓ X K' := by
-  simp only [compactEulerCharacteristic, compactCohomologyDimension_congr k ℓ X e]
-
-end Invariance
 
 section RationalPoint
 

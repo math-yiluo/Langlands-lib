@@ -25,7 +25,8 @@ namespace Langlands.Global
 open Langlands.GroupScheme Langlands.Automorphic.GroupSchemeFunctions Langlands.Archimedean
 open AdelicGroupPoints InfiniteAdelicGroupPoints RestrictionSplitCentre PositiveRealTorus
 
-private theorem irreducible_invariantSubmodule {A H : Type*} [Group A] [NormedAddCommGroup H]
+/-- The subrepresentation on an irreducible closed invariant subspace is topologically irreducible. -/
+theorem irreducible_invariantSubmodule {A H : Type*} [Group A] [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] (R : A →* (H →L[ℂ] H)) (V : Submodule ℂ H)
     (hV : Langlands.Analysis.IsIrreducibleSubrepresentation
       (ContinuousLinearMap.toLinearMapRingHom.toMonoidHom.comp R) V) :

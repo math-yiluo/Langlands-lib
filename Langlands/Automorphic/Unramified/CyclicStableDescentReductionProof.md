@@ -176,3 +176,5 @@ The Lean proof instead descends at the bottom prime step `K/F` and uses the
 induction for `E/K`. The stability of the descendant over `K` comes from the
 fibre theorem, the character restriction, the self-pair count over `E/K` and
 the prime case of Theorem 1 for `K/F`.
+
+The [degree-one place comparison](DegreeOnePlaceComparison.md) supplies the equal-place and ramification lemmas used in the degree-one case.

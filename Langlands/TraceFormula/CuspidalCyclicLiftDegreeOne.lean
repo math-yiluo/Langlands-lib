@@ -1,5 +1,5 @@
-import Langlands.Automorphic.Unramified.CyclicStableDescentReductionProof
 import Langlands.BaseChange.DegreeOneAlgebraSigmaLift
+import Langlands.Automorphic.Unramified.DegreeOnePlaceComparison
 import Langlands.BaseChange.DistinguishedTensorLiftTransport
 import Langlands.BaseChange.CyclicGlobalizationPlaceComparison
 import Langlands.Representation.Clifford.Twist

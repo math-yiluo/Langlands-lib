@@ -1,0 +1,7 @@
+# Naturality of the strong affine scalar extension comparison
+
+Given a homomorphism $A\to B$ of commutative algebras over the original field with chosen finite polynomial presentations, extend its algebra map to $L\otimes_K A\to L\otimes_K B$. The strong comparison commutes with the induced compatible maps of affine atlases. Both possible composites pull back the image of $1\otimes a$ to the image of $f(a)$ under the scalar embedding of the original quotient algebra. This follows from the original affine pullback formula, functoriality of bounded scalar extension, and the normalization of the strong comparison on the original algebra leg.
+
+Each composite can be evaluated on an admissible chain of charts. Applying the formula to the original polynomial generators gives equality of bounded maps by coordinate extensionality. The affine extensionality theorem then gives equality of the full compatible strong maps. For ground fields in universe zero, the reverse saturation comparison also commutes with the affine maps. Mapping these two equations by saturation and localization gives `localizedScalarExtensionBaseChangeIso_naturality` for the actual localized scalar-extension functor and all induced affine morphisms.
+
+The functorial comparison is part of compatibility of analytification with ground-field extension in Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), Proposition 2.6.1, p. 51. The Lean proof establishes the affine comparison using the actual bounded charts and their admissible pullbacks.

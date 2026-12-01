@@ -50,9 +50,10 @@ torus centralizer:
   `KPMinimalCongruentMoyPrasadProduct`).
 - `minimalCongruentMoyPrasad_normality` (KP Proposition 7.3.17): `G(K)ᵐᶜ_{x,0}` normalizes
   `G(K)ᵐᶜ_{x,r}`.
-- `minimalCongruentMoyPrasad_map_conj` (KP Proposition 7.3.17): if
-  `B.apartmentMap x' = g • B.apartmentMap x` in the reduced building, conjugation by
-  `g ∈ H(K)` maps `G(K)ᵐᶜ_{x,r}` onto `G(K)ᵐᶜ_{x',r}`.
+- `minimalCongruentMoyPrasad_map_conj` (equivariance, the formula of KP Proposition
+  13.2.5(2) over `K`): if `B.apartmentMap x' = g • B.apartmentMap x` in the reduced building,
+  conjugation by `g ∈ H(K)` maps `G(K)ᵐᶜ_{x,r}` onto `G(K)ᵐᶜ_{x',r}`. The proof combines
+  normality with covariance under the normalizer `N(K)`.
 - `minimalCongruentMoyPrasad_commutator_le` (KP Proposition 13.2.5(4) over `K`):
   `⁅G(K)ᵐᶜ_{x,r}, G(K)ᵐᶜ_{x,s}⁆ ≤ G(K)ᵐᶜ_{x,r+s}`.
 

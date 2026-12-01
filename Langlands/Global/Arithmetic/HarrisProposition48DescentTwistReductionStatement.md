@@ -28,9 +28,13 @@ CyclicStableDescentTCStatement.{0, 0, uV, uV} →
   `Q.E ⊆ D` with one Mackey class, and a stable, conjugate self-dual Mackey
   constituent `S` over `D` with unitary central character, all of whose weak
   descents have regular highest weight and a supercuspidal component at the
-  auxiliary place `Q.Ps.v`, every weak descent `S₀` of `S` has a twist
-  `T₀ = S₀ ⊗ (ψ ∘ det)` (`OperatorRealization.IsDeterminantMultiple ψ`) that is
-  conjugate self-dual, of regular highest weight and supercuspidal at `Q.Ps.v`.
+  auxiliary place `Q.Ps.v`, every weak descent `S₀` of `S` has the following
+  twist. There are a Hecke character `ψ` of `Q.E` of finite order
+  (`ψ.HasFiniteOrder`) and a determinant twist `T₀ = S₀ ⊗ (ψ ∘ det)`
+  (`OperatorRealization.IsDeterminantMultiple ψ`). The representation `T₀` is
+  conjugate self-dual, has regular highest weight and is supercuspidal at
+  `Q.Ps.v`. The character `ψ` is the finite Hecke character `α` of Harris
+  (1998), proof of Lemma 1.6.
   The target also takes, as a hypothesis, a supplied Hecke character `φ` of
   `Q.E` with `IsHenniartTwistingCharacter φ` (Henniart 2001, §5.12); its
   existential witnesses are only `ψ` and `T₀`. The argument below constructs
@@ -73,6 +77,8 @@ generator `σ` of its Galois group.
    that is `α · αᶜ = η^k`.
 4. **The twist.** Put `ψ = α` and `T₀ = S₀ ⊗ (α ∘ det)`
    (`CuspidalOperatorRealization.determinantTwist`).
+   - `α` has finite order by step 3, which is the clause `ψ.HasFiniteOrder`
+     of the conclusion.
    - `IsDeterminantMultiple α S₀ T₀` is `isDeterminantMultiple_determinantTwist`
      (`Langlands/Automorphic/HeckeDeterminantTwistStatement.lean`).
    - Conjugate self-duality: `Sdual.complexConj ≅ S₀ ⊗ ((α · αᶜ) ∘ det)`, so

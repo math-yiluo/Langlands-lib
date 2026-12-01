@@ -6,6 +6,22 @@ residual-isobaric Hecke data and cuspidal Euler constituent recovery at the same
 factor universe. `generalLinearCanonicalCuspidalFormClass` provides the classes of all forms
 of the specified realization `S`.
 
+The module also exports the steps of the proof that do not use the residual hypothesis, for
+reuse with other descriptions of the noncuspidal summands:
+
+- `CanonicalL2 F r` and `canonicalAction F r` abbreviate the canonical `L²([GL_{r+1}])` and its
+  right regular action.
+- `exists_cuspidalSpectralPresentation`: every cuspidal operator realization has a cuspidal
+  spectral presentation, at any factor universe (`cuspidalSpectralAttachmentExistence`).
+- `hasSpectralSystem_ofFixedRank`: the system of a presentation of `S` is attached to the full
+  cuspidal class of `S`.
+- `standardHeckeScalar_of_realization_character`: outside the exceptional set of a presentation
+  `A` of `S`, a spherical Hecke character carried by all of `S` takes the standard Hecke scalars
+  of `A` on the standard double cosets.
+- `eq_cuspidalRealizationClosure_of_le_cusp`: given constituent recovery over `F`, a summand `P`
+  in the canonical cuspidal subspace that shares spherical Hecke characters with `S` outside a
+  finite set is `cuspidalRealizationClosure F r S` (the last paragraph of the argument below).
+
 The local comparison composes the injection from an actual local component of a cuspidal
 spectral presentation with an injection into a representation carrying a given Hecke
 character. The composite lifts to the smooth part. Its map on spherical fixed vectors

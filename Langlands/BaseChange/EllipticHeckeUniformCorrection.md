@@ -1,0 +1,5 @@
+# Uniform bounds for elliptic conjugation corrections
+
+The ultrametric inequality bounds a matrix product entry by the maximum of the summands in that entry. A column of maximal supremum norm in the inverse conjugator can be written as a nonzero scalar times a unit vector. Conjugation of the rank-one discrepancy from `EllipticRankOneConjugation` multiplies its column factor by the conjugator and its row factor by the inverse conjugator. The norm of the scalar cancels between these two factors, so the resulting discrepancy in each entry is bounded by the norm of the original row.
+
+The unit sphere is compact over a nonarchimedean local field. The tube lemma applied to the continuous correcting matrix and error row gives a neighborhood of the original elliptic matrix on which the error is uniformly small over this sphere. On the same neighborhood every correcting matrix belongs to one compact open subgroup with integral entries. This subgroup acts isometrically on the column space because its elements and their inverses have entries in the closed unit ball. The construction uses only the rank-one identity, the field topology and the given open subgroup.

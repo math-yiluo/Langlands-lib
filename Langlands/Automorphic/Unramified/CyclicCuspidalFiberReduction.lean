@@ -10,6 +10,8 @@ import Langlands.Automorphic.HeckeDeterminantTwistStatement
 import Langlands.Automorphic.OperatorDeterminantUnitary
 import Langlands.Automorphic.Unramified.CyclicCuspidalCommonNormalization
 import Langlands.Automorphic.Unramified.CyclicCuspidalPairProduct
+import Langlands.Automorphic.Unramified.CyclicCuspidalFiberTCStatement
+import Langlands.Global.Factors.CuspidalPairBoundaryNonvanishingTCStatement
 
 /-! # The cyclic cuspidal fibre from the local norm order and partial pair pole orders -/
 
@@ -113,10 +115,25 @@ def CyclicCuspidalFiberReductionStatement : Prop :=
         (¬ T.realization.IsContragredientOf V.realization → meromorphicOrderAt L 1 = 0)) →
   CyclicCuspidalFiberStatement.{uF, uE, uS, uT}
 
-/-- The norm-character and pole-order reduction of Arthur–Clozel III.3.1. -/
-theorem cyclicCuspidalFiberReduction : CyclicCuspidalFiberReductionStatement.{uF, uE, uS, uT} := by
+/-- The cyclic norm-character and pole-order reduction at one extension. -/
+theorem cyclicCuspidalFiberAtReduction
+    (F : Type uF) (E : Type uE) [Field F] [NumberField F] [Field E] [NumberField E]
+    [Algebra F E] [IsGalois F E] [IsCyclic (E ≃ₐ[F] E)] [CompactSpace (AdeleQuotient F)]
+    (hexists : CuspidalPairBoundaryNonvanishingAt.{uF, max uS uT} F)
+    (hnorm : ∃ η : HeckeCharacter F, η.IsTrivialOnNorm E ∧
+      ∀ᶠ v in Filter.cofinite, ∀ w : FinitePlacesAbove E v,
+        orderOf (η.finiteUniformizerValue v) = w.1.asIdeal.inertiaDeg (𝓞 F))
+    (horder : ∀ (r : ℕ) (T V : CuspidalOperatorRealization F r),
+      HasUnitaryCentralCharacter T → HasUnitaryCentralCharacter V →
+      ∀ (P : CuspidalSpectralPresentation.{uF, max uS uT} T)
+        (R : CuspidalSpectralPresentation.{uF, max uS uT} V)
+        (S : Finset (FinitePlace F)) (hP : P.exceptional ⊆ S) (hR : R.exceptional ⊆ S)
+        (L : ℂ → ℂ), IsPartialPairLFunction P R hP hR L →
+        (T.realization.IsContragredientOf V.realization → meromorphicOrderAt L 1 = -1) ∧
+          (¬ T.realization.IsContragredientOf V.realization → meromorphicOrderAt L 1 = 0)) :
+    CyclicCuspidalFiberAt.{uF, uE, uS, uT} F E := by
   classical
-  intro hexists hnorm horder F E _ _ _ _ _ _ _ _ r c c' s t hs ht hst
+  intro r c c' s t hs ht hst
   obtain ⟨T, P, rfl, rfl⟩ := hs
   obtain ⟨U, Q, rfl, rfl⟩ := ht
   obtain ⟨μ, hT, hU, hpowers⟩ := cyclicCuspidalCommonNormalization F E r T U P Q hst
@@ -128,7 +145,7 @@ theorem cyclicCuspidalFiberReduction : CyclicCuspidalFiberReductionStatement.{uF
   have hUdual : U₀.realization.IsContragredientOf V.realization := CuspidalOperatorRealization.isContragredientOf_symm hVdual
   obtain ⟨R, -⟩ := cuspidalContragredientPresentationExistence.{uF, max uS uT, max uS uT}
     F r U₀ V hU hVdual Q₀
-  obtain ⟨η, hη, hlocal⟩ := hnorm F E
+  obtain ⟨η, hη, hlocal⟩ := hnorm
   let d := Module.finrank F E
   have hpow : η ^ d = 1 := hη.pow_finrank_eq_one E
   have hlocalProduct : ∀ᶠ v in Filter.cofinite,
@@ -162,9 +179,9 @@ theorem cyclicCuspidalFiberReduction : CyclicCuspidalFiberReductionStatement.{uF
     unitaryCentralCharacter_heckeDeterminantTwist hT ((hn i).hasFiniteOrder E).isUnitary
   have hUQ (i : Fin d) : HasUnitaryCentralCharacter (U₀.heckeDeterminantTwist (χ i)) :=
     unitaryCentralCharacter_heckeDeterminantTwist hU ((hn i).hasFiniteOrder E).isUnitary
-  choose L hL using fun i => (hexists F r r (T₀.heckeDeterminantTwist (χ i)) V
+  choose L hL using fun i => (hexists r r (T₀.heckeDeterminantTwist (χ i)) V
     (hTP i) hV (P₀.heckeDeterminantTwist (χ i)) R S (hP₀ i) hR).1
-  choose M hM using fun i => (hexists F r r (U₀.heckeDeterminantTwist (χ i)) V
+  choose M hM using fun i => (hexists r r (U₀.heckeDeterminantTwist (χ i)) V
     (hUQ i) hV (Q₀.heckeDeterminantTwist (χ i)) R S (hQ₀ i) hR).1
   have hsum := hcomparison L M hL hM
   let j : Fin d := ⟨0, Module.finrank_pos⟩
@@ -175,9 +192,9 @@ theorem cyclicCuspidalFiberReduction : CyclicCuspidalFiberReductionStatement.{uF
       (OperatorRealization.isDeterminantMultiple_heckeDeterminantTwist U₀.realization 1)).symm]
     exact hUdual
   have hMj : meromorphicOrderAt (M j) 1 = -1 :=
-    (horder F r _ V (hUQ j) hV (Q₀.heckeDeterminantTwist (χ j)) R S (hQ₀ j) hR (M j) (hM j)).1 hj
+    (horder r _ V (hUQ j) hV (Q₀.heckeDeterminantTwist (χ j)) R S (hQ₀ j) hR (M j) (hM j)).1 hj
   have hMnonpos (i : Fin d) : meromorphicOrderAt (M i) 1 ≤ 0 := by
-    simpa using (hexists F r r _ V (hUQ i) hV (Q₀.heckeDeterminantTwist (χ i)) R
+    simpa using (hexists r r _ V (hUQ i) hV (Q₀.heckeDeterminantTwist (χ i)) R
       S (hQ₀ i) hR).2 (M i) (hM i) 0
   have hMsum : (∑ i, meromorphicOrderAt (M i) 1) ≤ -1 := by
     calc
@@ -193,12 +210,17 @@ theorem cyclicCuspidalFiberReduction : CyclicCuspidalFiberReductionStatement.{uF
       (T₀.heckeDeterminantTwist (χ i)).realization.IsContragredientOf V.realization := by
     by_contra! hno
     have hLzero (i : Fin d) : meromorphicOrderAt (L i) 1 = 0 :=
-      (horder F r _ V (hTP i) hV (P₀.heckeDeterminantTwist (χ i)) R S
+      (horder r _ V (hTP i) hV (P₀.heckeDeterminantTwist (χ i)) R S
         (hP₀ i) hR (L i) (hL i)).2 (hno i)
     simp only [hLzero, Finset.sum_const_zero] at hsum
     exact (by decide : ¬ ((0 : WithTop ℤ) ≤ -1)) (hsum.trans_le hMsum)
   obtain ⟨i, hi⟩ := hpole
   obtain ⟨e⟩ := hi.nonempty_equivalence hUdual
   exact ⟨χ i, hn i, finiteOrderDeterminantTwist_of_commonTwist μ (χ i) ((hn i).hasFiniteOrder E) e⟩
+
+/-- The norm-character and pole-order reduction of Arthur–Clozel III.3.1. -/
+theorem cyclicCuspidalFiberReduction : CyclicCuspidalFiberReductionStatement.{uF, uE, uS, uT} := by
+  intro hexists hnorm horder F E _ _ _ _ _ _ _ _
+  exact cyclicCuspidalFiberAtReduction F E (hexists F) (hnorm F E) (horder F)
 
 end Langlands.Automorphic.Unramified

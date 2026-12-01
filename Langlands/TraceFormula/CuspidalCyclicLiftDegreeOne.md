@@ -11,13 +11,15 @@ namespace `Langlands.TraceFormula.DegreeOne`. Like the statement modules, the mo
 five `AddCommGroup` instances of
 `Langlands.TraceFormula.CuspidalCyclicLiftSpectralComparisonStatement` local instances.
 
+The [degree-one place comparison](../Automorphic/Unramified/DegreeOnePlaceComparison.md) identifies spectra at equal places and gives ramification index one at each finite place in a degree-one extension. Both lemmas use only place and spectral data.
+
 ## The case split
 
 The proof introduces both premises and all hypotheses of the positive-rank statement. From the
 first premise it obtains `CharacterLocalIntegrabilityStatement.{u, u}` by
 `characterLocalIntegrability_of_twisted` (module
-`Langlands.BaseChange.SigmaLiftCharacterIdentity.Reduction`). It then splits on `l = 1`. If `l ≠ 1`, the
-higher-degree premise applied to the same data is the goal.
+`Langlands.BaseChange.SigmaLiftCharacterIdentity.Reduction`). It then splits on `l = 1`. If
+`l ≠ 1`, the higher-degree premise applied to the same data is the goal.
 The rest of this page describes the case `l = 1`. It uses the local integrability premise, and
 not the two supercuspidal places.
 
@@ -56,13 +58,13 @@ The global clause then holds as follows:
 - places outside the exceptional set: for `v` outside the exceptional set of `D`, every `w`
   above `v` is outside the exceptional set of `Q`. The spectrum of `Q` at `w` equals that of the
   transported presentation (`CuspidalSpectralPresentation.spectralSystem_eigenvalues_eq`),
-  hence that of `D` at `v`; `Langlands.Automorphic.Unramified.CyclicStableDescentReduction.eigenvalues_congr_place` reads the spectrum of `D` at
+  hence that of `D` at `v`; `CyclicStableDescentReduction.eigenvalues_congr_place` reads the spectrum of `D` at
   the equal places `finitePlaceEquiv e w` and `v`. The residue degree is one
   (`inertiaDeg_eq_one_of_finrank_eq_one`), so this is the power required by the statement
   (`Eigenvalues.power_one`);
 - arithmetic weak base change: the same facts hold at every place outside the finite
   exceptional set of `D`, and every ramification index is one
-  (`Langlands.Automorphic.Unramified.CyclicStableDescentReduction.ramificationIdx_eq_one_of_finrank_eq_one`, from the sum formula
+  (`CyclicStableDescentReduction.ramificationIdx_eq_one_of_finrank_eq_one`, from the sum formula
   `finitePlacesAbove_sum_ramification_inertia` and the residue degree one);
 - the local components of `Q` are irreducible and admissible.
 

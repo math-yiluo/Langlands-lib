@@ -1,9 +1,11 @@
 # The Bernstein decomposition statements from their named inputs
 
 This module proves two conditional theorems. They reduce Renard VI.7.2 to
-four published statements, none of which is proved here or has an
-unconditional proof in the Library. They prove
-no conjunct of `BernsteinDecompositionStatements` unconditionally.
+four published statements, none of which is proved in this module. They prove
+no conjunct of `BernsteinDecompositionStatements` unconditionally. The module
+`BernsteinDecompositionProof` applies `bernsteinDecompositionStatement_of_inputs`
+to the Library's proofs of the four input statements and proves the three
+conjuncts without hypotheses ([proof](BernsteinDecompositionProof.md)).
 
 ## Statements
 
