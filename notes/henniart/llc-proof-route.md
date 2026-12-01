@@ -21,10 +21,19 @@ and tower lemma now have published statements, and integrality of the Weil
 Artin conductor is proved. Neither of the two main premises is discharged.
 
 Statements of this note about what the Library proves are of the Library
-commit named with them, the latest being
-`d6b462beebdb629f6b6746bdf0698a800d84104f`. The closing section "Present
-status of the statements named in this note" gives, for every statement
-that the note names, its status in the Library as it is now.
+commit named with them. The global class-field discussion (section "Global
+class field theory (interface F)") is keyed to Library commit
+`09731a5366f773f43e74e478d121c2bff98ee058`. Earlier sections describe the
+commits named there. At `09731a53` the Library proves some statements that
+they describe as unproved, for example
+`Automorphic.Unramified.cuspidalSpectralRigidity :
+CuspidalSpectralRigidityStatement` (module
+`Automorphic/Unramified/CuspidalSpectralRigidityProof`) and
+`BaseChange.fundamentalLemma : FundamentalLemmaStatement` (module
+`BaseChange/FundamentalLemma`). The closing section "Status of selected
+statements named in this note" records the status of selected statements
+at two snapshots: the 20 November 2026 Library snapshot, and Library
+commit `09731a53` for statements from the global class-field discussion.
 
 For the totally complex completed equation (A2), two Lean-checked
 compositions below show that the two complex local functional equations
@@ -2483,8 +2492,9 @@ recommendations of the operator's plan note are guidance, not decisions.
    `ChebotarevRigidityStatement` are to be derived from it. How the five
    clauses of `FiniteAbelianClassFieldStatement` are to be obtained was to
    be decided by listing their consumers and auditing NYLL's global class
-   field theory. The operator's decision on that audit, of 17 November
-   2026, defers this statement; see item 2 of the next section.
+   field theory. `Langlands.Global.finiteAbelianClassField` proves the
+   five global class-field clauses; see the section "Global class field
+   theory (interface F)" below.
    `FiniteGaloisFrobeniusRigidityStatement` is to be derived from
    `ChebotarevPrimeRealizationStatement` and the finite character theorem.
    By the plan note (Section 2.6), the route uses Chebotarev's theorem to
@@ -2519,45 +2529,95 @@ Harris's Prop. 4.8 and are recorded under input 1 of premise 1.
    proof program of its own within the route of this note. Its target, its
    three statements and the statements it takes as given are described under premise
    2 above ("Input (I4): the proof program").
-2. Interface F of the plan note (global class field theory). The operator
-   deferred it. The Library's audit note
-   `notes/reuse/nyll-global-cft-audit.md` (Section 7.1) records the
-   decision in full. For this route it means the following.
-   - Nothing from NYLL's global class field theory is imported now, and
-     `Langlands.Global.FiniteAbelianClassFieldStatement` (module
-     `Global/Arithmetic/ClassFieldStatement`) stays unproved; it and
-     `Langlands.Global.ArtinNormComparisonStatement` (module
-     `Global/Arithmetic/ArtinNormStatement`) are off the route. Neither
-     statement is a hypothesis of a theorem of the composite below.
-   - What reopens F: a statement on the route that needs the
-     Frobenius-normalized idelic Artin map itself. In particular, F
-     reopens if a proof of
-     `ClassFieldTheory.Global.RelativeWeilGroup.WeakEquivalenceRigidityStatement`
-     (module `Automorphic/AssociatedUniquenessStatement`; Henniart 2000,
-     Section 2.2) enters the route. Then the lemmas U and R of the audit
-     note (Section 6.2), which need no NYLL, come first, and after them
-     only the clauses of F that this proof uses. The published
-     `ClassFieldTheory.Global.cyclicHasseNorm` (module
-     `ClassFieldTheory/Global/CyclicHasseNormProof`, at `7ae0d83b`) shows
-     that, in a cyclic extension, a base-field unit whose principal idele
-     is an idelic norm is already a field-unit norm. It does not construct
-     the idelic Artin map, so its publication does not itself reopen F.
-   - For the day F is wanted, the operator chose NYLL's head commit
-     `b9a2dddb` as a package dependency pinned by commit and content hash,
-     once the Library has moved to the Mathlib commit that this head uses;
-     a trial of that move is under way. Until then there is to be no
-     adapted copy of NYLL and no light port.
-   - The cyclic transfer statements B1–B3 assume a Hecke character `η`
-     with `η.HasNormKernel E`. When the operator answered (17 November
-     2026), the Library had no theorem that produced one. At the
-     operator's instruction, the statement
-     `Global.HeckeCharacter.CyclicNormKernelCharacterStatement` was added
-     for it; see premise 2 above. At commit `f050c0b1` the Library proves
-     it (`Global.HeckeCharacter.cyclicNormKernelCharacter`, module
-     `Global/Arithmetic/CyclicNormKernelCharacterProof`). The openness of
-     the idele-class norm image, which the operator also asked for, is
-     already proved in the Library
-     (`Global.AdelicFunctoriality.isOpenMap_ideleClassNorm`).
+2. Interface F of the plan note (global class field theory). The cyclic
+   transfer statements B1–B3 assume a Hecke character `η` with
+   `η.HasNormKernel E`. For cyclic `E/F`,
+   `Global.HeckeCharacter.cyclicNormKernelCharacter` (module
+   `Global/Arithmetic/CyclicNormKernelCharacterProof`) supplies this
+   character; `Global.HeckeCharacter.CyclicNormKernelCharacterStatement` is
+   described under premise 2 above.
+   `Global.AdelicFunctoriality.isOpenMap_ideleClassNorm` proves that the
+   idèle-class norm is open. The next section describes the role of global
+   class field theory in the route.
+
+## Global class field theory (interface F)
+
+Interface F comprises finite abelian class field theory for number
+fields. The following declarations describe its role in the
+correspondence at Library commit
+`09731a5366f773f43e74e478d121c2bff98ee058`. The mathematical route is
+that of the Library's audit note `notes/reuse/nyll-global-cft-audit.md`:
+Section 1.4 for the anticipated inputs of the rigidity below, Section 6 for
+the proof routes of the class-field clauses, and Section 7.1 for the
+class-field results that the Library implements.
+
+- `Langlands.Global.finiteAbelianClassField :
+  FiniteAbelianClassFieldStatement` (module
+  `Global/Arithmetic/ClassFieldProof`) proves the statement of module
+  `Global/Arithmetic/ClassFieldStatement` and each of its five clauses,
+  through the bridge modules under `ClassFieldTheory/Global/Artin/` onto
+  `Nyll/`, the Library's copy of NYLL's global class field theory. Among
+  these bridges, `ArtinUniqueness` concerns the uniqueness of the
+  normalized reciprocity map.
+- `Langlands.Global.chebotarevRigidityStatement :
+  ChebotarevRigidityStatement` (module
+  `Global/Arithmetic/ChebotarevRigidityProof`) proves Chebotarev prime
+  realization (every automorphism of a finite Galois extension of number
+  fields is an arithmetic Frobenius above an unramified prime outside any
+  given finite set) and Frobenius-trace rigidity (finite-dimensional
+  complex representations of its Galois group are determined by their
+  unramified Frobenius traces outside a finite set). It is the pair of the
+  conjunct proofs `Langlands.Global.chebotarevPrimeRealizationStatement`
+  (module `Global/Arithmetic/ChebotarevPrimeRealizationProof`) and
+  `Langlands.Global.finiteGaloisFrobeniusRigidityStatement` (module
+  `Global/Arithmetic/FiniteGaloisFrobeniusRigidityProof`).
+- `Langlands.Global.ArtinNormComparisonStatement` (module
+  `Global/Arithmetic/ArtinNormStatement`) has no proof in the Library,
+  and no Lean statement of the Library takes it as a hypothesis.
+- `ClassFieldTheory.Global.RelativeWeilGroup.WeakEquivalenceRigidityStatement`
+  (module `Automorphic/AssociatedUniquenessStatement`) is the relative
+  Weil-group input for the Weil-side uniqueness in Henniart (2000),
+  Section 2.2, p. 444. For a relative Weil group attached to an
+  arithmetic fundamental class, it asserts equivalence of continuous
+  finite-dimensional semisimple complex representations with matching
+  unramified Euler polynomials at cofinitely many finite places. It has no
+  proof in the Library. The case `E = F` reduces to
+  `HeckeEulerProductRigidityStatement` (module
+  `Automorphic/Unramified/HeckeCharacterRigidityStatement`), which has no
+  proof in the Library either. By the audit note (Section 1.4), a proof of
+  the rigidity is expected to use clauses 1, 3 and 5 of interface F and
+  Chebotarev's theorem.
+- The Weil-side uniqueness of Henniart (2000), Section 2.2, for a fixed
+  cuspidal class is `RelativeWeilGroup.AssociatedRepresentationUniquenessStatement`
+  (module `Automorphic/AssociatedUniquenessStatement`): for the relative
+  Weil group `W_{E/F}` of an arithmetic class family, `E/F` a Galois
+  extension of number fields, and with the compactness instance on the
+  adele quotient of `F` under which actual cuspidal classes are defined,
+  two semisimple representations of `W_{E/F}` weakly associated with the
+  same actual cuspidal class of `GL_{r+1}` over `F` are equivalent. It has
+  no proof in the Library. It
+  follows from `WeakEquivalenceRigidityStatement`: weak association
+  includes continuity, both associations can be read on one presentation
+  of the class (`IsWeaklyAssociatedClass.presentation`, module
+  `Automorphic/AssociatedPresentationSpectrum`), and two representations
+  weakly associated with one spectral system are weakly equivalent
+  (`IsWeaklyEquivalent.of_isWeaklyAssociated`, module
+  `Automorphic/AssociatedUniquenessStatement`). The uniqueness is a
+  hypothesis of
+  `Global.HenniartMonomialCyclicTransferExactStabilizerReductionStatement`
+  (module
+  `Global/Arithmetic/HenniartMonomialCyclicTransferExactStabilizerReductionStatement`),
+  whose conclusion, the cyclic transfer of Henniart's monomial
+  associations, is a hypothesis of
+  `Henniart.CandidateFiniteImageBaseChangeSpacedReductionStatement`
+  (module
+  `Correspondence/HenniartCandidateFiniteImageBaseChangeSpacedReductionStatement`).
+  Neither reduction statement has a proof in the Library.
+- The published `ClassFieldTheory.Global.cyclicHasseNorm` (module
+  `ClassFieldTheory/Global/CyclicHasseNormProof`, at `7ae0d83b`) shows
+  that, in a cyclic extension, a base-field unit whose principal idele is
+  an idelic norm is already a field-unit norm. It does not construct the
+  idelic Artin map.
 
 ## Statements that left the route
 
@@ -2886,9 +2946,9 @@ described in
 "How the names were checked". The composite above compiles without private
 renamed copies.
 
-## Present status of the statements named in this note
+## Status of selected statements named in this note
 
-The sections above describe the Library at the commits they name. This section gives, for every statement (a Prop-valued `…Statement` declaration) that the note names, its status in the Library as it is now. A statement counts as proved when a theorem of the Library has the statement itself as its type; it counts as derived from further statements when the Library only has theorems that assume other statements (reductions, `…_of_…` theorems, equivalences). Statements declared in two files were checked against the namespace that the note names. Of the 214 statements, 102 are proved, 30 are derived only from further statements and 82 have no proof.
+The sections above describe the Library at the commits they name. The first table records 214 statements (Prop-valued `…Statement` declarations) from the 20 November 2026 Library snapshot; it does not describe later commits. A statement counts as proved when a theorem of the Library has the statement itself as its type; it counts as derived from further statements when the Library only has theorems that assume other statements (reductions, `…_of_…` theorems, equivalences). Statements declared in two files were checked against the namespace that the note names. Of these 214 statements, 102 are proved, 30 are derived only from further statements and 82 have no proof.
 
 | Statement | Status in the Library |
 | --- | --- |
@@ -3106,5 +3166,14 @@ The sections above describe the Library at the commits they name. This section g
 | `ClassFieldTheory.Global.RelativeWeilGroup.WeakEquivalenceRigidityStatement` | no proof in the Library |
 | `WeilTameReductionStatement` | no proof in the Library |
 | `WeilTruncatedConductorCountStatement` | no proof in the Library |
+
+Statements from the global class-field discussion at Library commit `09731a5366f773f43e74e478d121c2bff98ee058`. None of them has a proof in the Library at that commit, and no theorem of the Library derives any of them from further statements:
+
+| Statement | Status at `09731a53` |
+| --- | --- |
+| `ClassFieldTheory.Global.RelativeWeilGroup.AssociatedRepresentationUniquenessStatement` | no proof in the Library |
+| `Henniart.CandidateFiniteImageBaseChangeSpacedReductionStatement` | no proof in the Library |
+| `Automorphic.Unramified.HeckeEulerProductRigidityStatement` | no proof in the Library |
+| `Global.HenniartMonomialCyclicTransferExactStabilizerReductionStatement` | no proof in the Library |
 
 The following names in backquotes in the note end in `Statement` but are not declarations of the Library: they are module names, parts of module names, or names of statements that the Library does not contain: `Henniart.CandidateBaseChangeCompatibilityStatement`, `Henniart.CandidateCompatibleNumericalInjectionsReductionStatement`, `HarrisProposition48SingletonBranchStatement`, `HenniartGLUpperBoundStatement`, `HenniartLaumonDeligneStatement`, `HenniartNumericalBaseCaseStatement`, `HenniartNumericalDescentStatement`, `HenniartTwistSwanStatement`, `SemilocalEquationTCStatement`, `TCStatement`.

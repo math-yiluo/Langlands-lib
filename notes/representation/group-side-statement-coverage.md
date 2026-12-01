@@ -83,7 +83,11 @@ rechecked against the Library files at the pinned commit.
   (`Classification/SquareIntegrableEqualExponentGroupingProof`) and
   `GLSemistandardLanglandsConjugacyStatement`
   (`Classification/SemistandardLanglandsProof`); for the others that search
-  finds no proof.
+  finds no proof. A later check, against Library
+  `c662b6f2b9b4a4a946b9f046f7082e265c4c5bd3` and for this aggregate only,
+  finds `CuspidalSupport.BernsteinDecompositionStatements` proved by
+  `Langlands.CuspidalSupport.bernsteinDecompositionStatements`
+  (`CuspidalSupport/BernsteinDecompositionProof`).
 - **Sources.** Each paired Markdown records the source edition, its
   fingerprint and the exact pages read. Below, BZ77 is Bernstein–Zelevinsky,
   *Induced representations of reductive p-adic groups I* (1977); Ze80 is
@@ -333,7 +337,7 @@ These are constructions and theorems, not new statements.
 | `Langlands.GLSupercuspidalSupportStatement` (`Classification.SupercuspidalSupportStatement`) | Every irreducible representation of `GL_n(F)` embeds in a product of supercuspidals, and its supercuspidal support multiset is unique. | Ze80 Prop. 1.10, via BZ77 §§2.5, 2.7, 2.9(a) | open |
 | `Langlands.Aubert.General.RepresentedParabolic.LeviCuspidalSupportAssociationStatement` and `LeviCuspidalSupportSurjectiveStatement` (`Exponents.*`) | For general reductive groups: cuspidal data occurring in Jacquet modules of one irreducible representation are associated (Lemma), and a partial form of the Proposition (surjection onto a given supercuspidal and finiteness of representatives). | Re26 VI.7.1, p.180 | open |
 | `Langlands.Aubert.General.RepresentedParabolic.LeviCuspidalEmbeddingStatement` (`Exponents.LeviCuspidalEmbeddingStatement`) | For general reductive groups: every irreducible smooth representation embeds in a representation induced from a supercuspidal representation of the Levi of some rational parabolic. | Re26 VI.2.1, Corollary, p.139 | `leviCuspidalEmbedding` |
-| `Langlands.CuspidalSupport.BernsteinDecompositionStatements` (`CuspidalSupport.BernsteinDecompositionStatements`) | For general reductive groups: the Bernstein decomposition of every smooth representation over the inertial classes, the splitting lemma, and abelianness of each block. | Re26 VI.7.2, pp.181–184 | open |
+| `Langlands.CuspidalSupport.BernsteinDecompositionStatements` (`CuspidalSupport.BernsteinDecompositionStatements`) | For general reductive groups: the Bernstein decomposition of every smooth representation over the inertial classes, the splitting lemma, and abelianness of each block. | Re26 VI.7.2, pp.181–184 | open at the pin; now proved (`bernsteinDecompositionStatements`) |
 
 The `U = V = 1` Mackey statement and the `GL_n` statement do not cover
 BZ77 §5.2 with general unipotent subgroups and characters. No statement
