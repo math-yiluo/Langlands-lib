@@ -1,0 +1,54 @@
+import Langlands.Automorphic.DivisionMemberGammaFactor
+import Langlands.Representation.GodementJacquet.Zeta
+import Langlands.Representation.Smooth.Definitions
+import Mathlib.RepresentationTheory.Irreducible
+
+/-! # Gamma factors of the irreducible admissible representations of a simple algebra
+
+Let `F` be a finite extension of `ℚ_p`, given with a local-field topology (`PadicField` with
+`PadicField.TopologicalData`), and let `B` be a central simple `F`-algebra of dimension `n²`,
+with its module topology over `F`. The proposition `SimpleAlgebraGammaExistsStatement` asserts
+that every irreducible admissible representation `π` of `Bˣ` has, for every nontrivial unitary
+additive character `ψ` of `F`, a nonzero rational function `gam` of `q^(-s)` which is a
+Godement–Jacquet gamma factor (`IsSimpleGammaFactor`) for the coefficients of `π`, extended by
+`0` to `B`, and for some additive Haar measure on `B`.
+
+This is the local functional equation of Godement–Jacquet 1972, Theorem 3.3 (printed pp. 30–31),
+for local fields of characteristic `0`. The module states the proposition and contains no
+proof. -/
+
+noncomputable section
+
+open MeasureTheory
+
+set_option autoImplicit false
+
+namespace Langlands.Automorphic.DivisionHeckeClass
+
+open Langlands.HarmonicAnalysis Langlands.GodementJacquet
+
+/-- **Gamma factors of a central simple algebra over a `p`-adic field** (Godement–Jacquet 1972,
+Theorem 3.3). Let `F` be a finite extension of `ℚ_p` with a local-field topology `TF`, residue
+cardinality `q` and normalized absolute value `|·|`, let `B` be a central simple `F`-algebra of
+dimension `n²` with its module topology over `F` and its Borel σ-algebra, and let `ψ` be a
+nontrivial unitary additive character of `F`. Let `π` be an irreducible admissible representation
+of `Bˣ`. Then there are a nonzero rational function `gam` of `q^(-s)` and an additive Haar
+measure on `B` for which `gam` is a gamma factor (`IsSimpleGammaFactor`) for the set of
+functions on `B` that vanish off `Bˣ` and whose restriction to `Bˣ` lies in the span of the
+coefficients of `π` (`biSmoothMatrixCoefficients`). -/
+def SimpleAlgebraGammaExistsStatement : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (F : PadicField.{0} p) (TF : F.TopologicalData),
+    letI : TopologicalSpace F.Carrier := TF.topology
+    ∀ (n : ℕ) (B : Type) [Ring B] [Algebra F.Carrier B] [FiniteDimensional F.Carrier B],
+      Algebra.IsCentral F.Carrier B → IsSimpleRing B → Module.finrank F.Carrier B = n ^ 2 →
+      letI : TopologicalSpace B := moduleTopology F.Carrier B
+      letI : MeasurableSpace B := borel B
+      ∀ (ψ : UnitaryAdditiveCharacter F.Carrier)
+        (V : Type) [AddCommGroup V] [Module ℂ V] (π : Representation ℂ Bˣ V),
+        Langlands.IsAdmissible π → π.IsIrreducible →
+        ∃ gam : RatFunc ℂ, gam ≠ 0 ∧ ∃ meas : Measure B, meas.IsAddHaarMeasure ∧
+          IsSimpleGammaFactor TF.residueCardinality TF.normalizedAbs n ψ meas
+            {f : B → ℂ | (fun u : Bˣ => f u) ∈ biSmoothMatrixCoefficients π ∧
+              ∀ x : B, ¬ IsUnit x → f x = 0} gam
+
+end Langlands.Automorphic.DivisionHeckeClass

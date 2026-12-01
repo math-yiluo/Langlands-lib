@@ -64,6 +64,7 @@ def AbelianFirstEtaleCohomologyStatement
     [∀ A : Langlands.AbelianScheme (Spec (CommRingCat.of K)),
       HasDerivedCategory.{wS} (EtaleDerivedSections.ModuleSheaf A.X.left ℤ_[p])]
     [HasDerivedCategory.{wR} (ModuleCat ℤ_[p])] : Prop :=
+  have := ‹IsAlgClosed K›;
   (p : K) ≠ 0 →
   ∃ Φ : ∀ A : Langlands.AbelianScheme S, firstAdicCohomology p A.X.left ≃ₗ[ℤ_[p]]
       Module.Dual ℤ_[p] (Integral A (Over.mk (𝟙 S)) p),

@@ -10,13 +10,31 @@ IntertwiningImaginaryIsometryStatement`
 
 (theorems `intertwiningImaginaryIsometry_of_inputs` and
 `intertwiningImaginaryIsometryReduction`). Its target is
-`IntertwiningImaginaryIsometryStatement`. It is a conditional
-result: none of the three premises is proved in the Library. The cocycle
-relation is stated in `Langlands.Global.AdelicIntertwiningCocycleStatement` and
+`IntertwiningImaginaryIsometryStatement`. The theorems of this module are
+conditional on the three premises; the module proves none of them. The
+cocycle relation is stated in `Langlands.Global.AdelicIntertwiningCocycleStatement` and
 the meromorphic continuation in
 `Langlands.Global.AdelicIntertwiningContinuationStatement`; the adjunction statement is stated in
 `Langlands.Global.AdelicIntertwiningAdjunctionStatement`. The universe `0`
 matches the number fields `F : Type` of the target.
+
+Other modules of the Library prove the three premises:
+
+- `Langlands.Global.intertwiningContinuedAdjunction` (module
+  `Langlands.Global.AdelicIntertwiningImaginaryIsometryProof`) proves
+  `IntertwiningContinuedAdjunctionStatement`;
+- `Langlands.Global.intertwiningCocycle` (module
+  `Langlands.Global.AdelicIntertwiningCocycleProof`) proves
+  `IntertwiningCocycleStatement.{u}` at every universe `u`;
+- `Langlands.Global.intertwiningMeromorphicContinuation` (module
+  `Langlands.Global.AdelicIntertwiningContinuationProof`) proves
+  `IntertwiningMeromorphicContinuationStatement.{u}` at every universe `u`.
+
+The theorem `Langlands.Global.intertwiningImaginaryIsometry` of
+`Langlands.Global.AdelicIntertwiningImaginaryIsometryProof` applies
+`intertwiningImaginaryIsometry_of_inputs` to these three theorems, the last two
+at universe `0`, and so proves `IntertwiningImaginaryIsometryStatement` without
+hypotheses. [Isometry proof](AdelicIntertwiningImaginaryIsometryProof.md)
 
 ## Source
 

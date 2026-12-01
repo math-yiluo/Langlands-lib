@@ -6,7 +6,7 @@ universes `uF`, `uE`, `uE'`, and `uL`. It adapts the Library's
 `HarrisDatumAuxiliary` and `HarrisDatumCharacterRealizationProof` to the
 exact-stabilizer datum.
 
-The auxiliary construction applies `auxiliaryCharacterFirstOrder` to the
+`exists_exactWeilStabilizer_of_unitAgreement` applies `auxiliaryCharacterFirstOrder` to the
 copy of `F'` in its Galois closure. It takes `χs₀` to be the pullback along
 the continuous isomorphism on units. Field norms from the closure to that
 copy preserve the norm-one condition, since they are products of conjugates

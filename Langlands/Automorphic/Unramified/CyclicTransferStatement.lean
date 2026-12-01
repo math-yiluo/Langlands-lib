@@ -3,7 +3,7 @@ import Langlands.Automorphic.Unramified.WeakTransfer
 import Langlands.Automorphic.FiniteOrderDeterminantTwist
 import Langlands.Automorphic.AssociatedFactorStatement
 import Langlands.Global.HeckeCharacterFiniteOrder
-import Langlands.Global.Arithmetic.HeckeCharacterNormKernel
+import Langlands.Global.HeckeCharacterNormKernel
 
 /-! # Arthur--Clozel cyclic base change and automorphic induction for cuspidal classes
 
@@ -116,3 +116,4 @@ def CyclicTransferStatement : Prop :=
     CyclicRegularInductionStatement.{uF, uE, uV, uW}
 
 end Langlands.Automorphic.Unramified
+

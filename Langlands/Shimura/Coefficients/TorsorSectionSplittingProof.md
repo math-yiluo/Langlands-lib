@@ -27,7 +27,7 @@ The implemented proof has four steps.
    property through `Scheme.Etale.forget`, which preserves finite limits.
    Consequently, scheme maps into the underlying product agree whenever
    their two projections agree.
-2. The private `torsor_graphs_cover` constructs a geometric point above each
+2. `torsor_graphs_cover` constructs a geometric point above each
    point of the product using the separable closure of its residue field.
    Projecting to `U` and then to `Y`, and separately projecting directly to
    `Y`, gives two geometric points over the same point of `X`. Existence in

@@ -27,13 +27,24 @@ induction.
   of index `[K' : K]`.
 * Raynaud, Séminaire Bourbaki 286 (`raynaud-1965-bourbaki-286-euler-poincare`), §4, Lemme 1 and
   its proof, printed pp. 133–134 (PDF pp. 6–7, the cover counted as page 1). For a finite
-  separable extension `K' / K` of function fields and the normalization `f : C' → C` of `C` in
-  `K'`, the lemma compares a sheaf `A'` on `C'` with `f_* A'`. Its proof compares the generic
-  terms with the factor `[K' : K]` and uses, through Proposition 1(c) (printed p. 131), the
-  Galois group `Gal(L/K')` as a subgroup of `Gal(L/K)` for a finite Galois extension `L / K`
-  containing `K'`. For absolute Galois groups, `galoisTransportHom` gives the corresponding
-  inclusion `Gal(K'^sep/K') → Gal(K^sep/K)` for a chosen isomorphism `τ` of separable closures
-  over `K`.
+  separable extension `K' / K` of the function fields of the curves and the normalization
+  `f : C' → C` of `C` in `K'`, the lemma compares a sheaf `A'` on `C'` with `f_* A'`. Its proof
+  compares the generic terms, which differ by the factor `[K' : K]`, and compares the local
+  terms through Proposition 1(c). The local terms are defined by pulling back to the completion
+  `K_x` of `K` at a closed point `x` (§2, printed p. 131), and Proposition 1 is set up over the
+  fraction field of a complete discrete valuation ring with algebraically closed residue field
+  (§1, printed p. 130). So the local step concerns the completed fields: at a point `x'` of `C'`
+  above `x`, Proposition 1(c) (printed p. 131) uses the subgroup `Gal(M/K'_{x'})` of
+  `Gal(M/K_x)` for a finite Galois extension `M / K_x` containing `K'_{x'}`. With `KX = K_x`,
+  `KY = K'_{x'}`, `ΩX = ΩY = M` and `τ` the identity, this is the range of
+  `galoisTransportHom`, as in Serre's case above.
+
+  The comparison of the generic terms through `[K' : K]` concerns the function fields
+  themselves. The corresponding construction for absolute Galois groups is derived here and not
+  stated in the source: for separable closures `K^sep` of `K` and `K'^sep` of `K'` and a chosen
+  isomorphism `τ : K'^sep ≃ K^sep` over `K`, `galoisTransportHom` is an injective
+  homomorphism `Gal(K'^sep/K') → Gal(K^sep/K)` whose range, the fixing subgroup of `τ(K')`, has
+  index `[K' : K]` (`index_range_galoisTransportHom`).
 
 ## Definitions
 
@@ -61,3 +72,4 @@ fixes `τ(b)` for `b ∈ KY`, because `σ` fixes `b`. Conversely, if `g` fixes `
 for the Galois extension `ΩX / KX`, applied to `τ(KY)`. The `KX`-isomorphism
 `AlgEquiv.ofInjectiveField` transports the degree of `τ(KY)` to that of `KY`. A finite
 extension has positive degree, so the index is nonzero.
+

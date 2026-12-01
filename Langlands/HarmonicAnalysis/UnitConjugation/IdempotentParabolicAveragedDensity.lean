@@ -70,6 +70,8 @@ def IdempotentParabolicAveragedDensityStatement (he : IsIdempotentElem e)
     (μK : Measure K) [IsFiniteMeasureOnCompacts μK]
     (μ : AdditiveHaarMeasure A) (μM : AdditiveHaarMeasure Levi)
     (ν : Measure Upper) [IsFiniteMeasureOnCompacts ν] (θ : Levi → ℂ) : Prop :=
+  have := ‹FiniteDimensional F A›;
+  have := ‹ProperSpace F›;
   ∃ r : A → ℂ, LocallyIntegrable r μ.measure ∧ ∀ f : SchwartzBruhat A,
     (∫ x, r x * f x ∂μ.measure) =
       ∫ y, θ y * parabolicConstantTerm F he ν

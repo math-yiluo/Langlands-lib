@@ -174,7 +174,9 @@ theorem splittingChartIndex_prescribedDefect_isCoboundary_of_split
   exact h
 
 /-- The precise proposition implemented by `splittingChart_scalarDefect_cube_isCoboundary_of_tensorCube_split`. -/
-def TensorCubeScalarDefectCoboundaryStatement : Prop :=
+def TensorCubeScalarDefectCoboundaryStatement
+    {k L A : Type u} [Field k] [Field L] [Algebra k L] [Ring A] [Algebra k A]
+    {I : Type v} [Fintype I] [DecidableEq I] [Nonempty I] : Prop :=
   ∀ (e : L ⊗[k] A ≃ₐ[L] Matrix I I L)
     (_f : (A ⊗[k] A) ⊗[k] A ≃ₐ[k] Matrix ((I × I) × I) ((I × I) × I) k),
     Langlands.ScalarTwoCocycle.IsCoboundary

@@ -1,3 +1,4 @@
+import Langlands.Automorphic.HeckeUniformizerValueProduct
 import Langlands.Global.Arithmetic.HarrisProposition48DescentMultiplicityReduction
 import Langlands.Automorphic.HeckeDeterminantTwistWeakInductionProof
 import Langlands.Automorphic.DeterminantMultipleSpectrum
@@ -57,13 +58,6 @@ theorem inv_mul_mul_self_eq_inv {K : Type*} [Field K] [NumberField K]
   intro x
   change (ψ x * φ x)⁻¹ * ψ x = (φ x)⁻¹
   rw [mul_inv_rev, inv_mul_cancel_right]
-
-/-- The canonical uniformizer value of a product of Hecke characters is the product of the
-values. -/
-theorem finiteUniformizerValue_mul {K : Type*} [Field K] [NumberField K]
-    (χ ψ : HeckeCharacter K) (v : FinitePlace K) :
-    (χ * ψ).finiteUniformizerValue v = χ.finiteUniformizerValue v * ψ.finiteUniformizerValue v :=
-  rfl
 
 variable {F E : Type u} [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
 

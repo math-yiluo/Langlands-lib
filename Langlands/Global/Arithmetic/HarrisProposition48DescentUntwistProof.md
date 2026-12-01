@@ -103,7 +103,7 @@ chain of comparisons is:
   `a v ^ f(w|v) = 1` for almost every `v` and every `w` above `v` of ramification index one.
 - `HeckeCharacter.inv_apply`: `χ⁻¹ x = (χ x)⁻¹`.
 - `HeckeCharacter.inv_mul_mul_self_eq_inv`: `(ψ φ)⁻¹ ψ = φ⁻¹`.
-- `HeckeCharacter.finiteUniformizerValue_mul`: the canonical uniformizer value of a product is
+- `HeckeCharacter.finiteUniformizerValue_mul` in `Langlands.Automorphic.HeckeUniformizerValueProduct` shows that the canonical uniformizer value of a product is
   the product of the values.
 - `HeckeCharacter.eventually_finiteUniformizerValue_pow_inertiaDeg_eq_one`: if the norm
   pullback of `μ` to `E` is trivial, then `μ(ϖ_v)^{f(w|v)} = 1` for almost every `v` and every

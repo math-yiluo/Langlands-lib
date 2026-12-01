@@ -277,7 +277,7 @@ open scoped NumberField
 variable {E : Type u} [Field E] [NumberField E] [Algebra F E]
   [CompactSpace (AdeleQuotient E)]
 
-private theorem rankOne_eigenvalues_eq (S : CuspidalOperatorRealization F 0)
+theorem rankOne_eigenvalues_eq (S : CuspidalOperatorRealization F 0)
     (D : CuspidalSpectralPresentation.{u, uV} S) (χ : HeckeCharacter F)
     (hχ : S.HasCentralCharacter χ) (v : FinitePlace F)
     (hv : v ∉ D.spectralSystem.exceptional) :

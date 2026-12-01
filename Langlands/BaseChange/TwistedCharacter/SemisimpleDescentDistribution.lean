@@ -86,6 +86,8 @@ private theorem adjointSliceHomeomorph_measurePreserving (ν : Measure S) (u : S
 unit group tensored with an invariant distribution on the slice. -/
 def SemisimpleDescentDistributionStatement (μ : Measure Rˣ) [IsFiniteMeasureOnCompacts μ] (ν : Measure S)
     (D : Distribution Rˣ) : Prop :=
+  have := ‹BorelSpace (adjointFixedAlgebra α)›;
+  have := ‹CompleteSpace R›;
   ∀ P : SchwartzBruhat (Rˣ × U) →ₗ[ℂ] SchwartzBruhat Rˣ,
     SchwartzBruhat.IsTestPushforward (μ.prod (ν.comap Subtype.val)) μ
       (adjointConjugationOnUnits α) P →

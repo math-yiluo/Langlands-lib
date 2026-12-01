@@ -1,4 +1,4 @@
-import Langlands.Global.Arithmetic.HeckeCharacterNormKernel
+import Langlands.Global.HeckeCharacterNormKernel
 
 /-! # Hecke characters with norm kernel for cyclic extensions
 
@@ -32,3 +32,4 @@ def CyclicNormKernelCharacterStatement : Prop :=
         χ.IsTrivialOnNorm E ↔ ∃ i < Module.finrank F E, χ = η ^ i
 
 end Langlands.Global.HeckeCharacter
+

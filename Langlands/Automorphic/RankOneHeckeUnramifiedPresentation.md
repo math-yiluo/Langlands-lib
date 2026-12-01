@@ -29,3 +29,5 @@ uniformizer value is the residue-degree power of the lower value, by
 presentation proves `unramifiedPresentation_normComp_satake` at every allowed place.
 Cofinite unramifiedness of the extension then gives
 `unramifiedPresentation_normComp_isArithmeticWeakBaseChangeOf`.
+
+`RankOneHecke.rankOne_eigenvalues_eq` identifies the singleton spectrum with the value of the central character at a uniformizer.

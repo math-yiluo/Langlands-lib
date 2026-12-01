@@ -124,6 +124,7 @@ transitivity of normalized induction and normalized Jacquet restriction used in
 Aubert's proof of Theorem 1.7(3). This definition states the identity and
 proves no instance of it. -/
 def TermTransitivityStatement : Prop :=
+  have := ‹Fintype ι›;
   ∀ (J : Finset ι) (I : Finset J),
     letI := (hM J).locallyCompactSpace
     (inductionK0 (h J) (hU J) (hfl J).1 (hfl J).2.1).comp

@@ -71,7 +71,9 @@ private def specTopCoordinateEquiv (A : Type u) [CommRing A] [Algebra K A] :
       _ = _ := by rw [Category.assoc, ← Scheme.Hom.comp_appTop]
   exact congrArg (fun g : CommRingCat.of K ⟶ CommRingCat.of (specTopRing K A) => g c) w
 
-private def localizedIsoOfAlgEquiv {A B : Type u} [CommRing A] [Algebra K A] [CommRing B]
+/-- An equivalence of the presented coordinate algebras gives the
+ contravariant isomorphism of their localized affine analytic spaces. -/
+def localizedIsoOfAlgEquiv {A B : Type u} [CommRing A] [Algebra K A] [CommRing B]
     [Algebra K B] (P : FinitePolynomialPresentation K A) (Q : FinitePolynomialPresentation K B)
     (e : A ≃ₐ[K] B) : localized K Q ≅ localized K P where
   hom := localizedHom K P Q e.toAlgHom

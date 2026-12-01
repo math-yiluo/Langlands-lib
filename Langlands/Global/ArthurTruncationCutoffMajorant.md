@@ -1,0 +1,7 @@
+# A summable majorant for the hatted truncation sums
+
+`ArthurTruncation.exists_chamberCutoff_cosetMajorant` bounds the absolute values of the summands over `P(F) \ G(F)` at any adelic argument. The bound is a summable family indexed by the rational cosets times a fixed nonnegative power of the argument's matrix height. The inducing function has moderate growth and is left invariant by the adelic radical and rational Levi of `P`.
+
+The proof uses the real parameter whose restriction to the maximal split torus is a positive common multiple of the sum of the fundamental weights for the simple roots outside the Levi. The parabolic character-space comparison places that sum in the image of the character space of `P`. Pairing with the simple coroots gives the prescribed common multiple outside the Levi and zero on the Levi. Thus the parameter can be chosen in the regular region for `eisensteinGlobalMajorant`. On the shifted hatted chamber the pairing of the weight sum with the shifted height is nonnegative. Off the chamber the cutoff vanishes. The exponential of the real parameter therefore dominates the cutoff up to the positive scalar from the shift. Multiplying the Eisenstein majorant by that scalar gives the claimed family.
+
+The majorant serves the same convergence step as Corollary 5.2 of J. Arthur, *The trace formula for reductive groups I. Terms associated to classes in G(Q)*, Duke Math. J. 45 (1978), pp. 936–937. The Lean proof derives it using the regular Eisenstein bound and the character-space comparison for a compact Iwasawa subgroup.

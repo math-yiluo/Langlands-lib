@@ -28,7 +28,7 @@ statement modules do. The auxiliary declarations are in the namespace
 Throughout, `S : CuspidalOperatorRealization F r` over a number field `F` with compact adele
 quotient, and `P : CuspidalSpectralPresentation.{u, uW} S`.
 
-- `hasSpectrum_of_local_equiv`: an equivalence `A.representation.Equiv B.representation` of
+- `hasSpectrum_of_local_equiv` in `Langlands.Automorphic.LocalSphericalSpectrumTransport` shows that an equivalence `A.representation.Equiv B.representation` of
   local realizations of `GL_{r+1}(F_v)`, with `A` irreducible and admissible, carries
   `A.HasSphericalHeckeSpectrum s` to `B.HasSphericalHeckeSpectrum s`. It is
   `hasSphericalHeckeSpectrum_iff_of_equiv` (module

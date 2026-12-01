@@ -33,7 +33,7 @@ theorem finiteComponent_comp_ideleClassNorm (χ : HeckeCharacter F) (v : FiniteP
   rw [ideleClassNorm_ofAdicCompletion]
   rfl
 
-private theorem comp_ideleClassNorm_finiteUniformizerValue
+theorem comp_ideleClassNorm_finiteUniformizerValue
     (χ : HeckeCharacter F) (v : FinitePlace F) (w : FinitePlacesAbove E v)
     (he : w.1.asIdeal.ramificationIdx (𝓞 F) = 1) (hχ : χ.IsUnramifiedAt v) :
     HeckeCharacter.finiteUniformizerValue (χ.comp (ideleClassNorm (K := F) (L := E))) w.1 =

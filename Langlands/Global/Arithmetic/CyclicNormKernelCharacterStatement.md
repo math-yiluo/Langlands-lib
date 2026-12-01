@@ -36,7 +36,7 @@ The definition uses the existing
 the actual norm `C_E → C_F`.
 
 The existing predicate `η.HasNormKernel E` in
-`Langlands/Global/Arithmetic/HeckeCharacterNormKernel.lean` means
+`Langlands/Global/HeckeCharacterNormKernel.lean` means
 
 `∀ x : IdeleClasses F, η x = 1 ↔ x ∈ Set.range ideleClassNorm`.
 
@@ -150,3 +150,4 @@ relative-Weil-group ingredients:
 The class-formation and relative-Weil results use fields in one universe.
 A proof at independent `uF, uE` must also justify universe transport.
 This file claims no completed Lean implementation of that composite route.
+

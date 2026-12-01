@@ -8,9 +8,15 @@ let `τ : ΩY ≃+* ΩX` be a ring isomorphism that restricts to the identity of
 `τ (a) = a` for `a ∈ KX ⊆ KY ⊆ ΩY`. Conjugation by `τ` carries a `KY`-automorphism `σ` of `ΩY`
 to the `KX`-automorphism `τ σ τ⁻¹` of `ΩX` (`galoisTransportHom`). When `KY / KX` is finite
 separable and `ΩY` and `ΩX` are separable closures of `KY` and `KX` respectively, conjugation
-identifies `Gal(ΩY/KY)` with the open subgroup `Gal(ΩX/τ(KY))` of `Gal(ΩX/KX)`. This is the
-inclusion of Galois groups along which representations are induced in Serre, *Local Fields*,
-VI §2, Proposition 4 and its corollary, and in Raynaud, Séminaire Bourbaki 286, §4, Lemme 1.
+identifies `Gal(ΩY/KY)` with the open subgroup `Gal(ΩX/τ(KY))` of `Gal(ΩX/KX)`.
+
+With `ΩX = ΩY` and `τ` the identity, the range is the fixing subgroup of `KY`. Two inclusions
+along which representations are induced are applications of this subgroup construction:
+`Gal(L/K') ⊆ Gal(L/K)` for a finite Galois extension `L / K` containing `K'`, in Serre,
+*Local Fields*, VI §2, Proposition 4 and its corollary; and, in the local step of Raynaud,
+Séminaire Bourbaki 286, §4, Lemme 1 (through Proposition 1(c)), `Gal(M/K'_{x'}) ⊆ Gal(M/K_x)`
+for the completed fields `K_x` and `K'_{x'}` at a point `x'` above `x` and a finite Galois
+extension `M / K_x` containing `K'_{x'}`.
 
 ## Main results
 
@@ -113,3 +119,4 @@ instance finiteIndex_range_galoisTransportHom [IsGalois KX ΩX]
   ⟨by rw [index_range_galoisTransportHom]; exact Module.finrank_pos.ne'⟩
 
 end Langlands.Henniart.Laumon
+

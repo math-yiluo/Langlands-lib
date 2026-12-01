@@ -102,6 +102,11 @@ at every actual index. The topological normal-refinement theorem alone does
 not provide the final compatibility clause. The forward-only finiteness
 adapters below do not consume this stronger target. -/
 def RationalSemistandardAdaptedNormalRefinementStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))}
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
+    [LocallyOfFiniteType G.X.hom] {i : S.toGrp ⟶ G}
     (K : OpenSubgroup (rationalPoints G)) : Prop :=
   ∀ H : Subgroup (rationalPoints G), IsOpen (H : Set (rationalPoints G)) →
     IsCompact (H : Set (rationalPoints G)) →

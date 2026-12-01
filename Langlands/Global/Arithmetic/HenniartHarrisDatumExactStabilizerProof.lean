@@ -16,7 +16,7 @@ open AdelicFunctoriality HarrisDatum Weil.Local
 set_option maxHeartbeats 1000000 in
 /-- An auxiliary character `χs₀` of `F'ˣ` such that every character agreeing with it on the
 norm-one units has exact Weil stabilizer for every normalized reciprocity family. -/
-private theorem exists_exactWeilStabilizer_of_unitAgreement
+theorem exists_exactWeilStabilizer_of_unitAgreement
     {p : ℕ} [Fact p.Prime] (F : PadicField.{uF} p) (F' : Extension F) :
     ∃ χs₀ : FieldCharacter F F', ∀ (e : ReciprocityFamily F), NormalizedReciprocity F e →
       ∀ χs : FieldCharacter F F',

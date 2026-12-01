@@ -38,15 +38,16 @@ representations only. The objects are the project's actual ones:
 - `[CompactSpace (AdeleQuotient F)]` and `[CompactSpace (AdeleQuotient E)]` are
   the explicit compactness parameters of the published cuspidal classes. They
   hold for every number field.
-- `η.HasNormKernel E`, defined in namespace `Langlands.Global.HeckeCharacter` of
-  `Langlands.Global.Arithmetic.HeckeCharacterNormKernel` (imported here),
-  says that the Hecke character `η` of `F` equals `1` exactly on the image of the
-  idele-class norm `AdelicFunctoriality.ideleClassNorm` from `E`. This is the
-  source's "character `η` of `𝔸^×` vanishing exactly on `F^× N(𝔸_E^×)`" (p.202),
-  on idele classes. In Lemma 6.3 the source calls it a "generating character"
-  of `F^× N 𝔸_E^× \ 𝔸_F^×`. The two agree because the quotient is cyclic. The
+- `η.HasNormKernel E`, defined in `Langlands.Global.HeckeCharacterNormKernel` in
+  namespace `Langlands.Global.HeckeCharacter`, says that the Hecke character `η`
+  of `F` equals `1` exactly on the image of the idele-class norm
+  `AdelicFunctoriality.ideleClassNorm` from `E`. This is the source's "character
+  `η` of `𝔸^×` vanishing exactly on `F^× N(𝔸_E^×)`" (p.202), on idele classes.
+  In Lemma 6.3 the source calls it a "generating character" of
+  `F^× N 𝔸_E^× \ 𝔸_F^×`. The two agree because the quotient is cyclic. The
   lemmas `HasNormKernel.isTrivialOnNorm` and `HasNormKernel.hasFiniteOrder` are
-  proved. The second supplies the finite-order condition of the twist relation.
+  proved in the same module. The second supplies the finite-order condition of
+  the twist relation.
 - The source works with representations "induced from cuspidal" (Definition
   4.1), which requires *unitary* cuspidal data. Here unitarity of each
   cuspidal input is `RelativeWeilGroup.HasUnitaryCentralCharacter`: its central
@@ -180,3 +181,4 @@ universe parameters `uF uE uV uW`.
   involved.
 - These are proposition definitions. No proof is claimed. Proofs are separate
   obligations.
+

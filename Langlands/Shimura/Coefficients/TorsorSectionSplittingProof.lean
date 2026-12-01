@@ -28,7 +28,7 @@ private lemma etale_prod_hom_ext {X T : Scheme.{u}} {A B : X.Etale}
     · exact Over.OverMorphism.ext h₂
   exact congrArg (fun f => f.left) h
 
-private lemma torsor_graphs_cover {X : Scheme.{u}} {G : Type u} [Group G]
+lemma torsor_graphs_cover {X : Scheme.{u}} {G : Type u} [Group G]
     (Y : Action X.Etale G) (hY : IsFiniteGeometricTorsor X Y) (U : Over Y.V) :
     Sieve.ofArrows (fun _ : G => U.left)
       (fun g => prod.lift (U.hom ≫ (Y.ρ g).asHom) (𝟙 U.left)) ∈

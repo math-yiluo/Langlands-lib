@@ -131,7 +131,7 @@ private theorem isAutomorphicOn_halfModulusTwist
 
 /-- Ordinary restrictions after translation by a maximal compact point are automorphic
 for one infinite maximal compact of the Levi. -/
-private theorem exists_leviCompact_isAutomorphicOn_slices
+theorem exists_leviCompact_isAutomorphicOn_slices
     {K : Subgroup (AdelicGroupPoints F G)} {φ : AdelicGroupPoints F G → ℂ}
     (hmax : IsMaximalCompactSubgroup F G K)
     (hφ : IsAutomorphicFunctionOn F G hsmooth hcalc (parabolicQuotientSubgroup F pG iU l) K∞[K] ρ φ) :

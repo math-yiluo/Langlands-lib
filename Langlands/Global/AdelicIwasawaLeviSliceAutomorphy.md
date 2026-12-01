@@ -20,7 +20,10 @@ argument has height zero. The modulus uses the adjoint determinant of
 \(P\) restricted to \(M\). The determinant on \(\operatorname{Lie}M\) is
 trivial, so this agrees with the determinant on \(\operatorname{Lie}U\).
 
-On the ordinary Levi restrictions of the twisted function, left rational
+`StandardParabolicFamily.exists_leviCompact_isAutomorphicOn_slices` gives
+automorphy of the ordinary Levi restrictions \(m\mapsto\phi(mk)\) for one
+maximal infinite Levi compact, with no twist in the input. This also applies
+to the twisted input in the proof of the normalized result. Left rational
 invariance comes from \(M(F)\)-invariance upstairs. The conjugated
 pullback of the open finite stabilizer is open, and each archimedean
 slice is a smooth pullback after translation. The finite Levi restriction

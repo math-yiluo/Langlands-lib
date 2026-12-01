@@ -1,7 +1,7 @@
 # Hecke characters whose kernel is the norm image
 
-Module `Langlands.Global.Arithmetic.HeckeCharacterNormKernel`, namespace
-`Langlands.Global.HeckeCharacter`.
+This module imports `Langlands.Global.HeckeCharacterNormKernel`. Its predicate and lemmas
+belong to the namespace `Langlands.Global.HeckeCharacter`.
 
 ## Definition
 

@@ -59,7 +59,10 @@ def equivariantCompactProbeCohomology (q : ℕ) :
 
 /-- Theorem 1.6.1(iii), first comparison, expressed by a natural
 isomorphism between the actual derived functors. -/
-def EquivariantEtaleQuasiEtaleCohomologyStatement : Prop :=
+def EquivariantEtaleQuasiEtaleCohomologyStatement
+    {K : Type u} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    {G : Type z} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    (X : GSpace.{u, v, v} K G) (R : Type (max u (v + 1) z uR)) [CommRing R] : Prop :=
   OpenQuotientsSmall.{v, z} (G := G) →
     ∀ q : ℕ, Nonempty (equivariantEtaleCohomology.{u, v, z, uR} X R q ≅
       equivariantEtaleToCompactProbeInverseImage.{u, v, z, uR} X R ⋙
