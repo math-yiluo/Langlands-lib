@@ -309,6 +309,86 @@ equivalences, is described in the section at Library `e85e36c7`.
 | `SemilinearQuasiEtaleInverseImageDiscrete`, `semilinearQuasiEtaleDiscreteInverseImage`, `semilinearQuasiEtaleDiscreteInverseImageAdjunction` and `SemilinearQuasiEtaleGSheafToposComparisonStatement`. *Equish*, §§1.1–1.2, pp. 1–3, Definition 1.4.1 and Theorem 1.4.2 (quasi-étale case), pp. 7–9. Berkovich 1994, §3, p. 544. | For a group with a topology and \(Y\) in `SemilinearGSpace G`, `SemilinearQuasiEtaleInverseImageDiscrete` requires every module sheaf's inverse image to be discrete on every compact Hausdorff test for every admissible lift. The left adjoint factors the inverse image through `SemilinearQuasiEtaleGSheaf`. The right adjoint takes invariant sections, given `Langlands.Sheaf.HasImagePullbacks` for the quasi-étale forgetful functor. With the same pullback premise, `IsTopologicalGroup G` and `Langlands.Sheaf.Equivariant.Analytic.OpenQuotientsSmall`, the proposition asserts a smoothness witness and invertible unit and counit for that witness. The twisted site has all ordinary varying-field test objects. Relating this smoothness condition to Definition 1.4.1 uses admissibility of the canonical lift after restriction and agreement after open restriction, as formulated for lifts in `SemilinearCompactQuasiEtaleActionLiftStatement`. The comparison is stated on module sheaves. [Smooth quasi-étale comparison](../../Langlands/Sheaf/Equivariant/SemilinearQuasiEtaleToposComparison/Statement.md). |
 | `varyingFieldTwistedEtaleToQuasiEtaleSite`, `varyingFieldTwistedEtaleToQuasiEtaleSite_isContinuous`, `varyingFieldTwistedEtaleToQuasiEtaleSite_isContinuous_of_comp`, `semilinearEtaleToCompactProbeInverseImage`, `semilinearCompactProbeRestriction` and `semilinearEtaleToCompactProbeAdjunction`. *Equish*, §§1.1–1.2, pp. 1–3, and Definition 1.4.1, pp. 7–8. Berkovich 1994, §3 and Lemma 3.1(i), p. 544. | For an action of a group by automorphisms of a varying-field analytic space, the inclusion sends each twisted étale test to its twisted quasi-étale test and keeps the twist and underlying arrow. Its continuity follows from `VaryingFieldEtaleToCompactProbeContinuityStatement` by restriction along the untwisted inclusion. `varyingFieldTwistedEtaleToQuasiEtaleSite_isContinuous_of_comp` obtains ordinary continuity from `Langlands.Analytic.SaturatedAtlasPresentation.GroundFieldExtensionEtaleStatement` and `Langlands.Analytic.SaturatedAtlasPresentation.QuasiEtaleCompStatement` over the base field, using both the étale and quasi-étale dense-subsite equivalences. The inverse image takes the underlying presheaf of modules, left Kan extends along the opposite of the twisted inclusion and sheafifies. Ordinary continuity makes restriction a sheaf functor and right adjoint to that inverse image. The constructions and continuity reductions use only the group structure. [Twisted change of site](../../Langlands/Sheaf/Equivariant/SemilinearEtaleToCompactProbe.md). |
 
+## Smooth semilinear étale sheaves at Library `ed928d2c`
+
+The étale comparison below and its imports are pinned to Library
+`ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`. The unqualified semilinear
+and ordinary site declarations below use the namespace
+`Langlands.Analytic.SpaceOverField`.
+
+For a group \(G\) with a topology acting by automorphisms \(\rho\) of
+\(Y\) in `Langlands.Analytic.SpaceOverField`, `SemilinearEtaleGSheaf ρ R`
+is a full subcategory of module sheaves on `varyingFieldTwistedEtaleTopology ρ`.
+The commutative ring \(R\) and its modules use
+`max (u + 1) (v + 1) z uR`, where `u` and `v` are the field and
+analytic universes and `z` is the group universe. The property
+`semilinearEtaleSmoothSheafProperty` applies
+`semilinearEtaleToCompactProbeInverseImage` and tests the resulting sheaf
+with `Langlands.Sheaf.Equivariant.LocalActionSystem.discreteSheafProperty`.
+On each compact Hausdorff quasi-étale test, for every admissible local
+lift and every section, an open subgroup of the acting subgroup fixes
+the section. The ordinary tests underlying the two twisted sites are
+`VaryingFieldEtaleSite Y` and `VaryingFieldQuasiEtaleSite Y`. Both allow
+non-Hausdorff ordinary test domains. The quasi-étale topology uses the
+compact Hausdorff probe covering rule described above.
+
+`SemilinearEtaleGSheafToposComparisonStatement` takes
+`IsTopologicalGroup G`, \(X\) in `SemilinearGSpace G`, \(R\), and
+`Langlands.Sheaf.HasImagePullbacks` for the equivariant étale forgetful
+functor. The domains of the equivariant tests and \(X\) are Hausdorff,
+with `IsContinuousSemilinearAction` in the affinoid-test sense. Given
+`VaryingFieldEtaleToCompactProbeContinuityStatement X.obj.V` and
+`Langlands.Sheaf.Equivariant.Analytic.OpenQuotientsSmall` for the left
+cosets of open subgroups, it asserts a `SemilinearEtaleInverseImageSmooth`
+witness. With that witness, the unit and counit of
+`semilinearEtaleSmoothInverseImageAdjunction` must be isomorphisms.
+The left adjoint factors the equivariant-to-twisted inverse image
+through `SemilinearEtaleGSheaf`. The right adjoint includes the full
+subcategory and takes invariant sections.
+
+The source is *Equish*, §1.2, p. 3, Definition 1.4.1, pp. 7–8, and the
+étale case of Theorem 1.4.2, pp. 8–10 (proof B.1–B.3).
+The manuscript assumes Hausdorff analytic spaces (§1.1, p. 1), and
+Theorem 1.4.2 compares topoi of sheaves of sets. At this Library pin the
+smooth comparison is formulated for module sheaves. The continuity
+tests on the equivariant side concern full affinoid domains of charts
+and their functions. Section 1.1 defines continuity using compact
+analytic domains and their functions.
+
+The Library's all-lifts section test agrees with the canonical-action
+test of Definition 1.4.1 when the canonical action is admissible after
+open restriction and each admissible lift agrees with it on some open
+subgroup of both acting groups. `SemilinearCompactQuasiEtaleActionLiftStatement` formulates
+existence and agreement for the Library lifts, and
+`SemilinearActionLift.isDiscreteSection_of_agreeOn` transfers the section
+condition along this agreement.
+
+For ordinary quasi-étale sieves with Hausdorff targets in the saturated
+fixed-field site,
+`Langlands.Analytic.SaturatedAtlasPresentation.compactProbeQuasiEtaleHausdorffComparison`
+identifies the compact-probe rule with the finite chart-image
+neighbourhood rule of Berkovich 1994, §3, p. 544. The ordinary-site
+equivalences identify these tests with the Hausdorff ordinary tests in
+the varying-field model. [Ordinary-site covering comparisons](#fixed-field-coverings-compact-probe-sheaves-and-probe-normalization-at-library-e85e36c7)
+
+Given the smooth comparison proposition and the coset size hypothesis,
+`semilinearEtaleGSheafToposComparison_of_comp` supplies the ordinary
+continuity premise through `varyingFieldEtaleToCompactProbeContinuity_of_comp`.
+`Langlands.Analytic.SaturatedAtlasPresentation.compactProbeEtaleContinuity_of_comp`
+first gives continuity on the saturated fixed-field site from
+`Langlands.Analytic.SaturatedAtlasPresentation.QuasiEtaleCompStatement`
+over the field of \(X\), the composition clause of Berkovich 1994,
+Lemma 3.1(i), p. 544. Continuity then transports along the equivalences
+`fixedFieldSaturationEtale_isDenseSubsite`,
+`fixedFieldSaturationQuasiEtale_isDenseSubsite`,
+`fixedFieldEtaleInclusion_isDenseSubsite`, and
+`fixedFieldQuasiEtaleInclusion_isDenseSubsite`.
+The fixed-field inclusions use
+`Langlands.Analytic.SaturatedAtlasPresentation.GroundFieldExtensionEtaleStatement`,
+proved as `Langlands.Analytic.SaturatedAtlasPresentation.groundFieldExtensionEtale`.
+Stability under composition and the smooth equivalence are separate
+propositions. [Smooth étale comparison](../../Langlands/Sheaf/Equivariant/SemilinearEtaleToposComparison/Statement.md), [ordinary continuity](../../Langlands/Geometry/Analytic/VaryingFieldEtaleToCompactProbe.md), [twisted change of site](../../Langlands/Sheaf/Equivariant/SemilinearEtaleToCompactProbe.md), [fixed-field étale comparison](../../Langlands/Sheaf/Equivariant/AnalyticEtaleToposComparison/Statement.md).
+
 ## Published modules
 
 | Module | Declarations | Content |
@@ -630,7 +710,7 @@ and `compactDerived`. `SmoothCompactCohomology`, `SmoothCompactComparison` and
 | Berkovich Cor. 1.5.2(i), pp.11–12: `H^p(G, H^q_c(X, b^*F)) ⇒ H^{p+q}_c(X(G), F)` | `CompactGroupCompactCompositeStatement` (ordinary topology, smooth sheaves, compact `G`, composite-functor form with `H^q_c` derived in the smooth category; false for noncompact `G`); with the two statements of the previous row, the spectral sequence in derived form for compact `G` |
 | Berkovich Thm 1.6.1(ii), p.13: `H^q(X{G}, F) ⥲ H^q(X, b^*F)` for compact `X` and quasi-étale (resp. étale) abelian sheaves `F` on `X(G)` | `AnalyticQuasiEtaleGlobalComparisonStatement` (quasi-étale case, the quasi-étale `G`-sheaves of `R`-modules); `AnalyticEtaleGlobalComparisonStatement` (étale case, the étale `G`-sheaves of `R`-modules). The spectral sequence `H^p(G, H^q(X, b^*F)) ⇒ H^{p+q}(X(G), F)` is stated in its two Library-model versions, `AnalyticEtaleCompactBaseSpectralSequenceStatement` and `AnalyticQuasiEtaleCompactBaseSpectralSequenceStatement` (module `Langlands.Cohomology.AnalyticGlobalSpectralSequence.CompactBaseStatement`) |
 | Berkovich Thm 1.6.1(i), pp.13–14: for paracompact `X`, `R^q(Γ(X, -) ∘ b^*) ⥲ H^q(X, b^*(-))` on quasi-étale (resp. étale) sheaves on `X(G)` | `AnalyticQuasiEtaleParacompactComparisonStatement` and `AnalyticEtaleParacompactComparisonStatement` (Hausdorff paracompact underlying space, continuous action; the comparison is `ExactBaseChange.compComparisonNatTrans` along `b^*` on the `G`-sheaves of `R`-modules). For part (iii), see the [étale change of site at `db940683`](#étale-change-of-site-and-coefficient-geometry-at-library-db940683). |
-| Berkovich Thm 1.4.2, pp.8–10: `b^*` and `(b_*-)^G` are inverse equivalences between sheaves on `X(G)` and `G`-sheaves on `X` | `EtaleGSheafToposComparisonStatement` (étale case, sheaves of `R`-modules, assuming `HasImagePullbacks` for the étale site and `OpenQuotientsSmall`). For the quasi-étale case with module coefficients on Hausdorff analytic spaces, see the [compact-probe comparison at `7a774d17`](#compact-probe-and-geometric-coefficient-comparisons-at-library-7a774d17). The set-valued topos equivalence remains to be stated. |
+| Berkovich Thm 1.4.2, pp.8–10: `b^*` and `(b_*-)^G` are inverse equivalences between sheaves on `X(G)` and `G`-sheaves on `X` | `EtaleGSheafToposComparisonStatement` (fixed-field étale case, sheaves of `R`-modules, assuming `HasImagePullbacks` for the étale site and `OpenQuotientsSmall`). The fixed-field quasi-étale module version is in the [compact-probe comparison at `7a774d17`](#compact-probe-and-geometric-coefficient-comparisons-at-library-7a774d17). The set-valued smooth comparison of *Equish* lies outside the module-coefficient scope of these declarations. The semilinear module versions are in the [quasi-étale comparison at `a27c7e2a`](#completed-galois-sites-and-semilinear-sheaf-comparisons-at-library-a27c7e2a) and the [étale comparison at `ed928d2c`](#smooth-semilinear-étale-sheaves-at-library-ed928d2c). |
 | Berkovich §1.2, pp.4–5: `Γ_{X(G)} = (-)^G ∘ Γ_{X{G}}` and the spectral sequence `H^p(G, H^q(X{G}, F)) ⇒ H^{p+q}(X(G), F)` | `AnalyticEtaleGlobalCompositeStatement` and `AnalyticQuasiEtaleGlobalCompositeStatement` (composite-functor form on the étale and quasi-étale `G`-sheaves, any topological group, no compactness or continuity). The spectral sequence itself, for a continuous action: `AnalyticEtaleGlobalSpectralSequenceStatement` and `AnalyticQuasiEtaleGlobalSpectralSequenceStatement` (page 2 as `Ext` in smooth representations, first quadrant, finite filtration, stable pages and abutment) |
 | Berkovich Cor. 1.5.2(i), pp.11–12, first assertion: `H^q_c(X{G}, F) ⥲ H^q_c(X, b^*F)` for a continuous action on a Hausdorff `X` | `AnalyticEtaleCompactComparisonStatement` (étale case; compact supports in `L`-valued points, and every point of `X` underlies an `L`-valued point). The second assertion, smoothness of the action on `H^q_c(X, b^*F)`, follows from it by the conditional theorems in `AnalyticEtaleCompactSmoothness`. The source has no quasi-étale clause here. The analytic étale spectral sequence is not stated in general. Its compact-base case is stated as `AnalyticEtaleCompactSupportSpectralSequenceOnCompactBaseStatement` (module `Langlands.Cohomology.AnalyticGlobalSpectralSequence.CompactSupportStatement`). On a compact base, `AnalyticEtaleEquivariantCompactGlobal` identifies the compactly supported equivariant sections, their derived functors and complexes with the ordinary ones |
 | Harris 1999 (5.1), p.312: `H^i(S_K(N), W)[π] = 0` for `i ≠ n − 1`, with `π_v` supercuspidal; Harris 1997 §1, p.79, hypothesis (R); Harris 1997 Lemma 4, pp.82–83 (truth argument) | `CMHarrisVanishingStatement` (for the Library's CM Shimura varieties, the `λ`-adic cohomology with `W` coefficients and the `U`-fixed vectors of the `τ`-isotypic part, `τ` a model of `JL(π_f)` over a field extending `K_λ`) |
