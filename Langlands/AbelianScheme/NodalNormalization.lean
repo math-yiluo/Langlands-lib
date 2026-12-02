@@ -74,6 +74,12 @@ def baseChange (i : Fin D.numComponents) (T : Over (Spec (.of k))) :
   pullback.map (D.c i) T.hom p T.hom (D.ν i) (𝟙 _) (𝟙 _)
     (by rw [Category.comp_id, D.ν_comp]) (by simp)
 
+/-- The base-changed normalization preserves the projection to the test scheme. -/
+@[reassoc]
+theorem baseChange_snd (j : Fin D.numComponents) (T : Over (Spec (.of k))) :
+    D.baseChange j T ≫ pullback.snd p T.hom = pullback.snd (D.c j) T.hom := by
+  simp [baseChange]
+
 end NodalNormalization
 
 end Langlands.AbelianScheme

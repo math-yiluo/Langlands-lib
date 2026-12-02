@@ -48,7 +48,6 @@ theorem exists_rationalValueAt_of_eq {f : rationalUnramifiedFunctionField S hp h
   subst h
   exact ⟨hz, rfl⟩
 
-set_option maxHeartbeats 1600000 in
 /-- A rational function fixed by translation by `τ` and regular at `τ z` is regular at `z`, with
 the same value. -/
 theorem exists_rationalValueAt_eq_of_translation_eq
@@ -64,9 +63,10 @@ theorem exists_rationalValueAt_eq_of_translation_eq
   have hf' : f = algebraMap _ (rationalUnramifiedFunctionField S hp hS)
         (unramifiedRegularTranslation _ τ m) /
       algebraMap _ (rationalUnramifiedFunctionField S hp hS) (unramifiedRegularTranslation _ τ d) := by
-    conv_lhs => rw [← hfix, hf]
-    rw [map_div₀, rationalUnramifiedFunctionFieldTranslation_algebraMap,
-      rationalUnramifiedFunctionFieldTranslation_algebraMap]
+    let T := rationalUnramifiedFunctionFieldTranslation S hp hS τ
+    exact hfix.symm.trans ((congrArg T hf).trans ((map_div₀ T _ _).trans
+      (congrArg₂ (· / ·) (rationalUnramifiedFunctionFieldTranslation_algebraMap S hp hS τ m)
+        (rationalUnramifiedFunctionFieldTranslation_algebraMap S hp hS τ d))))
   have hz' : RationalFunctionRegularAt S hp hS f z := ⟨_, _, hd', hf'⟩
   have hz₁ : RationalFunctionRegularAt S hp hS f (τ * z) := ⟨m, d, hd, hf⟩
   exact ⟨hz', (rationalValueAt_eq hz' hd' hf').trans (rationalValueAt_eq hz₁ hd hf).symm⟩
@@ -284,10 +284,7 @@ theorem lowerDensityParameter_mul (z w : unramifiedCharacters νM) :
     lowerDensityParameter hG hi hν I I' hζ n hn (z * w) =
       lowerDensityParameter hG hi hν I I' hζ n hn z *
         lowerDensityParameter hG hi hν I I' hζ n hn w := by
-  unfold lowerDensityParameter
-  exact (congrArg (parameterTransport χs).symm
-    (map_mul (lowerUnramifiedCharacterConjugation hG hi hν I I' hζ n hn) z w)).trans
-    (map_mul (parameterTransport χs).symm _ _)
+  exact Subtype.ext (ContinuousMonoidHom.ext fun _ => rfl)
 
 /-- A self-twist of `π` gives a self-twist of the inducing representation `sπ` of the lower
 density, read on the centralizer scheme of `χ_s`. -/
@@ -382,7 +379,6 @@ local notation "Pup" => productCompactSelfTwistEquiv νM
 set_option hygiene false in
 local notation "Plow" => productCompactSelfTwistEquiv (leviNormCharacters χs)
 
-set_option maxHeartbeats 1600000 in
 set_option maxRecDepth 8192 in
 /-- **Covariance of the c-family under self-twists** on the fixed compact pictures. -/
 theorem cCompactFamily_selfTwist [LocallyCompactSpace (standardParabolicPoints i ν (rootSet i ν I))]
@@ -422,7 +418,6 @@ theorem cCompactFamily_selfTwist [LocallyCompactSpace (standardParabolicPoints i
         (cCompactFamily hG hi hν I I' hζ hζ' n hn K hK hCST hPK hK' hPK' A ⟨z, hz⟩ Y))
         (Representation.Equiv.apply_symm_apply (Rup z A) Fc)))
 
-set_option maxHeartbeats 1600000 in
 set_option maxRecDepth 8192 in
 /-- `cWeightedCompactFamily` unfolded. -/
 theorem cWeightedCompactFamily_apply
@@ -435,8 +430,8 @@ theorem cWeightedCompactFamily_apply
         ⟨z, hz⟩ Fc =
       (rationalValueAt (packageDensity PG) hz.2.1 *
           (rationalValueAt (packageDensity PM) hz.2.2.fst)⁻¹) •
-        cCompactFamily hG hi hν I I' hζ hζ' n hn K hK hCST hPK hK' hPK' π.obj ⟨z, hz.1⟩ Fc :=
-  rfl
+        cCompactFamily hG hi hν I I' hζ hζ' n hn K hK hCST hPK hK' hPK' π.obj ⟨z, hz.1⟩ Fc := by
+  dsimp only [cWeightedCompactFamily, LinearMap.smul_apply]
 
 /-- The density `µ^G` along a self-twist: regular at `zτ` with the value at `z`. -/
 theorem exists_upperDensity_value_mul_eq (z τ : unramifiedCharacters νM)
@@ -480,30 +475,32 @@ theorem exists_lowerDensity_value_mul_eq (z τ : unramifiedCharacters νM)
       lowerDensityParameter hG hi hν I I' hζ n hn z =
         lowerDensityParameter hG hi hν I I' hζ n hn (z * τ) := by
     rw [lowerDensityParameter_mul, mul_comm]
-  exact exists_packageDensity_value_eq_of_mul_eq PM hmem hrz hz
+  have hv := exists_packageDensity_value_eq_of_mul_eq
+    (j := Standard.leviTorusHom i ν (rootSet i ν I')) (ξ := conjugatedCocharacter i ζ n)
+    PM hmem hrz hz
+  exact hv
 
-set_option maxHeartbeats 1600000 in
 /-- The domain of the weighted c-family is stable under translation by a self-twist. -/
 theorem mul_mem_cWeightedDomain_selfTwist (z τ : unramifiedCharacters νM)
     (a : π.obj.representation.Equiv
       (π.obj.twist τ.val.toMonoidHom (unramifiedCharacter_isOpen_ker νM τ)).representation)
     (hz : z ∈ cWeightedDomain hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM) :
     z * τ ∈ cWeightedDomain hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM := by
-  have hzc := hz.1
-  have hzG := hz.2.1
-  have hzM := hz.2.2.fst
-  have hne := hz.2.2.snd
-  have hG' := (exists_upperDensity_value_mul_eq hG hi hν I hζ hRefl hCST π PG z τ a hzG).fst
-  obtain ⟨hM', heqM⟩ := exists_lowerDensity_value_mul_eq hG hi hν I I' hζ n hn hRefl hCST π PM
-    z τ a hzM
-  have hne' : rationalValueAt (packageDensity PM) hM' ≠ 0 := by
-    rw [heqM]
-    exact hne
-  have hzc' := mul_mem_cDomain_of_selfTwist hG hi hν I I' hζ hζ' n hn K hK π.obj a hzc
-  exact ⟨hzc', hG', hM', hne'⟩
+  have hu := exists_upperDensity_value_mul_eq hG hi hν I hζ hRefl hCST π PG z τ a hz.2.1
+  have hl := exists_lowerDensity_value_mul_eq hG hi hν I I' hζ n hn hRefl hCST π PM
+    z τ a hz.2.2.fst
+  exact ⟨mul_mem_cDomain_of_selfTwist hG hi hν I I' hζ hζ' n hn K hK π.obj a hz.1,
+    hu.fst, hl.fst, ne_of_eq_of_ne hl.snd hz.2.2.snd⟩
 
 
-set_option maxHeartbeats 1600000 in
+private theorem weighted_smul_equiv {G V W : Type*} [Monoid G] [AddCommMonoid V] [Module ℂ V]
+    [AddCommMonoid W] [Module ℂ W] {ρ : Representation ℂ G V} {σ : Representation ℂ G W}
+    (e : ρ.Equiv σ) {x x' y y' : ℂ} {v : V} {w : W}
+    (hx : x' = x) (hy : y' = y) (hw : w = e v) :
+    (x' * y'⁻¹) • w = e ((x * y⁻¹) • v) := by
+  subst x' y' w
+  exact representationEquiv_smul_apply e _ _
+
 set_option maxRecDepth 8192 in
 /-- **Covariance of the weighted c-family under self-twists.** For a self-twist
 `a : π ≃ π ⊗ τ` and `z`, `zτ` in the domain of `c̃` (both densities are invariant under
@@ -534,10 +531,6 @@ theorem cWeightedCompactFamily_selfTwist (z τ : unramifiedCharacters νM)
   have hG₁ := exists_upperDensity_value_mul_eq hG hi hν I hζ hRefl hCST π PG z τ a hz.2.1
   have hM₁ := exists_lowerDensity_value_mul_eq hG hi hν I I' hζ n hn hRefl hCST π PM
     z τ a hz.2.2.fst
-  have hvG : rationalValueAt (packageDensity PG) hzτ.2.1 =
-      rationalValueAt (packageDensity PG) hz.2.1 := hG₁.snd
-  have hvM : rationalValueAt (packageDensity PM) hzτ.2.2.fst =
-      rationalValueAt (packageDensity PM) hz.2.2.fst := hM₁.snd
   have hc := cCompactFamily_selfTwist hG hi hν I I' hζ hζ' n hn K hK hCST hPK hK' hPK' π.obj z τ a
     hz.1 hzτ.1 Fc
   have e1 := cWeightedCompactFamily_apply hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK hK' hPK' π
@@ -548,30 +541,13 @@ theorem cWeightedCompactFamily_selfTwist (z τ : unramifiedCharacters νM)
       (continuous_projection_standard hG hi hν (rootSet_subset i ν I) _) τ a Fc)
   have e2 := cWeightedCompactFamily_apply hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK hK' hPK' π
     PG PM hN z hz Fc
-  have e3 := representationEquiv_smul_apply ((Plow) (SmoothRep.pullback (eₛ).symm π.obj)
-      (decomposition χs) K' (DynamicOppositeCanonicalScalar.parabolic_isClosed χs) hK'
-      (DynamicInducedOrbit.leviNormCharacters_continuous χs)
-      (DynamicOppositeCanonicalScalar.projection_continuous χs)
-      (lowerUnramifiedCharacterConjugation hG hi hν I I' hζ n hn τ)
-      (lowerSelfTwist hG hi hν I I' hζ n hn π.obj τ a))
-    (rationalValueAt (packageDensity PG) hz.2.1 *
-      (rationalValueAt (packageDensity PM) hz.2.2.fst)⁻¹)
-    (cCompactFamily hG hi hν I I' hζ hζ' n hn K hK hCST hPK hK' hPK' π.obj ⟨z, hz.1⟩ Fc)
-  have hs : rationalValueAt (packageDensity PG) hzτ.2.1 *
-        (rationalValueAt (packageDensity PM) hzτ.2.2.fst)⁻¹ =
-      rationalValueAt (packageDensity PG) hz.2.1 *
-        (rationalValueAt (packageDensity PM) hz.2.2.fst)⁻¹ :=
-    congrArg₂ (fun x y : ℂ => x * y⁻¹) hvG hvM
-  have e4 := congrArg (fun Y => (Plow) (SmoothRep.pullback (eₛ).symm π.obj)
-      (decomposition χs) K' (DynamicOppositeCanonicalScalar.parabolic_isClosed χs) hK'
-      (DynamicInducedOrbit.leviNormCharacters_continuous χs)
-      (DynamicOppositeCanonicalScalar.projection_continuous χs)
-      (lowerUnramifiedCharacterConjugation hG hi hν I I' hζ n hn τ)
-      (lowerSelfTwist hG hi hν I I' hζ n hn π.obj τ a) Y) e2.symm
-  have e5 := congrArg₂ (fun (c : ℂ) (Y : ProductInducedCompactPicture (decomposition χs) K'
-      (SmoothRep.pullback (eₛ).symm π.obj)) => c • Y) hs hc
-  have e6 := e1.trans (e5.trans (e3.trans e4))
-  exact e6
+  let e := (Plow) (SmoothRep.pullback (eₛ).symm π.obj)
+    (decomposition χs) K' (DynamicOppositeCanonicalScalar.parabolic_isClosed χs) hK'
+    (DynamicInducedOrbit.leviNormCharacters_continuous χs)
+    (DynamicOppositeCanonicalScalar.projection_continuous χs)
+    (lowerUnramifiedCharacterConjugation hG hi hν I I' hζ n hn τ)
+    (lowerSelfTwist hG hi hν I I' hζ n hn π.obj τ a)
+  exact e1.trans ((weighted_smul_equiv e hG₁.snd hM₁.snd hc).trans (congrArg e e2.symm))
 
 end Weighted
 

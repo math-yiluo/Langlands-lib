@@ -68,9 +68,9 @@ unchanged integral splitting and proves
 \]
 
 `harrisLatticeInclusion` is the resulting `R`-linear submodule inclusion
-`j_VU : Λ_V → Λ_U`. Its `coe` theorem identifies its value with the same
-vector of the original tensor coefficient module. The `injective` theorem
-proves injectivity by equality of the underlying ambient vectors.
+`j_VU : Λ_V → Λ_U`. The `coe` and `injective` theorems specialize
+`Submodule.coe_inclusion` and `Submodule.inclusion_injective`. The first identifies
+the underlying ambient vector, and the second gives injectivity.
 
 For a third compact open level `T ≤ V`, the `comp` theorem proves the
 exact equality of linear maps
@@ -79,9 +79,9 @@ exact equality of linear maps
 j_{VU}\circ j_{TV}=j_{TU}.
 \]
 
-All three maps retain the same ambient vector; linear-map and subtype
-extensionality prove the equality. No comparison isomorphism or lattice
-containment is supplied as an additional premise.
+For any chain of three submodules the composite inclusion and the direct
+inclusion are definitionally equal. Applying this identity to the three
+lattices gives the displayed formula.
 
 ## Original action compatibility
 
@@ -96,8 +96,10 @@ A_V\longrightarrow\operatorname{res}_\iota A_U.
 \]
 
 Its underlying module map is exactly `j_VU`, as the `hom` theorem records.
-Its commutation field is proved from the identical ambient coefficient
-operators. The separate `harrisLatticeInclusion_action` theorem gives the
+For nested submodules stable under nested subgroups of a common representation,
+both composites in the equivariance square act on each element by the
+same ambient operator. Applying this comparison to the Harris lattices
+gives the commutation field. Evaluating that field at `x` gives the
 pointwise equality
 
 \[
@@ -158,5 +160,4 @@ lattices, injectivity or invertibility of their torsion comparison maps,
 commensurability for arbitrary independently supplied lattices, or
 independence of the resulting rational adic sheaves. Factoring these maps
 through compatible finite residual groups and descending them on actual
-CM covers are further steps. The containing task's representability,
-arithmetic existence, and canonical-model obligations are unchanged.
+CM covers are further steps.

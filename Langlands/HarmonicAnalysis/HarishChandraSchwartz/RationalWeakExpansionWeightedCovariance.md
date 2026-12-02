@@ -48,7 +48,8 @@ stabilizer of `A` fixes `packageDensity P`. This is `plancherelDensity_stabilize
 
 - `cCompactFamily_selfTwist` restates `cCompactFamily_selfTwist_aux` for an arbitrary vector `Fc`
   of the upper compact picture.
-- `cWeightedCompactFamily_apply` unfolds `cWeightedCompactFamily` (by definition).
+- `cWeightedCompactFamily_apply` evaluates the scalar multiple of the unweighted linear map
+  on a compact-picture vector.
 - `exists_upperDensity_value_mul_eq` and `exists_lowerDensity_value_mul_eq`: for a self-twist
   `π ≃ π ⊗ τ`, the density `µ^G` is regular at `zτ` whenever it is regular at `z`, with the same
   value, and likewise `µ^{M'}` at `s(zτ)` and `sz`.
@@ -57,7 +58,9 @@ stabilizer of `A` fixes `packageDensity P`. This is `plancherelDensity_stabilize
 - `cWeightedCompactFamily_selfTwist`: for `z` and `zτ` in `cWeightedDomain`,
   `c̃(s, π ⊗ zτ)(a · Fc) = (sa) · c̃(s, π ⊗ z)(Fc)` on the fixed compact pictures. The two scalars
   agree by the previous item, and `cCompactFamily_selfTwist` applies to the unweighted family.
-  `representationEquiv_smul_apply` moves the scalar through the lower self-twist operator.
+  For a representation equivalence, equality of both scalar factors and equivariance of the
+  unweighted vectors imply equality of the weighted vectors by `representationEquiv_smul_apply`.
+  Applying this identity to the lower self-twist gives the result.
 
 ## Source
 

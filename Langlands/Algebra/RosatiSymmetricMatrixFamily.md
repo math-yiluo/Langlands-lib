@@ -1,0 +1,10 @@
+# The cotangent dimension for a finite family of exchanged factors
+
+The module for the split action is a finite product of column modules for exchanged matrix pairs. The involution acts within each pair by exchange and transpose. `familyFormsEquiv` restricts a balanced symmetric form to each pair. A central projector supported on one pair is fixed by the involution. Applying the balance identity with that projector shows that inputs supported on distinct pairs give value zero. Hence the sum of the restricted forms recovers the original form. The inverse check evaluates the sum on inputs supported on a single pair.
+
+`finrank_cotangent_exchangedFamily` uses `exchangedFormsEquiv` on every pair and counts the resulting independent scalar coordinates. The dimension is the sum of the products of the paired multiplicities. `finrank_cotangent_distinguishedFamily` specializes this formula to a distinguished pair of multiplicities `(n - 1, 1)` and all other pairs of multiplicities `(n, 0)`. The sum then has value `n - 1`.
+
+The formula evaluates the split symmetric quotient in Lan’s rank calculation, and the specialization uses the Harris signatures. The action in this module is the split column model. Applying the formula to a Lie module over an arbitrary field also requires identifying its scalar extension with this model.
+
+- K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Harvard PhD thesis, 2008 edition revised 14 March 2021, Corollary 2.2.4.12, printed pp. 159–160 (PDF pp. 187–188). Literature ID `lan-2008-pel-thesis-revision-2021`, SHA-256 `a7a454f5d0735f4bf11f00a8afc14c361c5fc2cefd691d7466f7620ab4c3a079`.
+- M. Harris and R. Taylor, *The Geometry and Cohomology of Some Simple Shimura Varieties*, Annals of Mathematics Studies 151, 2001, §I.7, printed p. 53 (PDF p. 61), for the signatures up to the ordering of each pair. Literature ID `harris-taylor-2001-geometry-cohomology-simple-shimura`, SHA-256 `5be28164b61d6f6cc28dd9e6b990d669504f3470860b230ebbc97e3da10af56b`.

@@ -9,7 +9,7 @@ import Langlands.BruhatTits.IntegralModels.UnramifiedFacetPositiveRadicalStateme
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -148,7 +148,9 @@ def UnramifiedFacetKernelCriterion : Prop :=
     ∀ φ : RelativeComponentModelHom D' D,
       φ.HasSmoothConnectedUnipotentKernel
 
-set_option maxHeartbeats 2400000 in
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
+
 /-- The unchanged full target follows from upstairs generation, the full
 positive-radical statement, and an explicit kernel criterion for the same
 characterized incident facet models. -/
@@ -157,28 +159,30 @@ theorem unramifiedFacetParabolicImage_of_generation_positive_kernelCriterion
     (hpositive : UnramifiedFacetPositiveRadicalStatement.{u})
     (hkernel : UnramifiedFacetKernelCriterion.{u}) :
     UnramifiedFacetParabolicImageStatement.{u} := by
-  intro F _ _ _ _ G _ P R T hbuilding hbounded hsplit hreflect
+  intro F instField instVal instTop instLocal G instAffine P R T hbuilding hbounded hsplit hreflect
     hapartments hcompatible htits C A e a hinj hequiv hap hfixed hsurj
     hspecial hfac htorus E Fc Fc' hFC D D' hD hD' hN hN' φ
-  constructor
-  · exact unramifiedFacetImage_isParabolic_of_upstairs_rootGeneration hgen
-      P.toValuationBuildingData C e a hequiv hap hfac E Fc Fc' hFC D D' hN hN' φ
-  · let : HenselianLocalRing ↥𝒪[F] := henselianLocalRing_integer
-    apply φ.hasParabolicReductionPreimage_of_unipotentKernel_of_reductivePositivePoints_le
-    · exact hkernel F G P.toValuationBuildingData C e a hequiv hap hfac E
-        Fc Fc' hFC D D' hN hN' φ
-    · exact hpositive F G P R T hbuilding hbounded hsplit hreflect
-        hapartments hcompatible htits C A e a hinj hequiv hap hfixed hsurj
-        hspecial hfac htorus E Fc Fc' hFC D D' hD hD' hN hN'
+  unfold UnramifiedFacetKernelCriterion at hkernel
+  unfold UnramifiedFacetPositiveRadicalStatement at hpositive
+  with_reducible
+    exact @unramifiedFacetParabolicImage_of_generation_kernel_positive
+      F instField instVal instTop instLocal G instAffine hgen P.toValuationBuildingData C e a
+      hequiv hap hfac E Fc Fc' hFC D D' hN hN' φ
+      (@hkernel F instField instVal instTop instLocal G instAffine P.toValuationBuildingData C e a
+        hequiv hap hfac E Fc Fc' hFC D D' hN hN' φ)
+      (@hpositive F instField instVal instTop instLocal G instAffine P R T hbuilding hbounded
+        hsplit hreflect hapartments hcompatible htits C A e a hinj hequiv hap hfixed hsurj
+        hspecial hfac htorus E Fc Fc' hFC D D' hD hD' hN hN')
 
 /-- The full model-kernel statement supplies the facet-kernel criterion via
 the actual common facet chart and residue-field kernel reflection. -/
 theorem unramifiedFacetKernelCriterion_of_modelKernel
     (hkernel : UnramifiedModelKernelStatement.{u}) :
     UnramifiedFacetKernelCriterion.{u} := by
-  intro F _ _ _ _ G _ B C e a hequiv hap hfac E Fc Fc' hFC D D' hN hN' φ
-  exact unramifiedFacetKernel_of_modelKernel B C e a hequiv hap hfac hkernel
-    E Fc Fc' hFC D D' hN hN' φ
+  intro F instField instVal instTop instLocal G instAffine B C e a hequiv hap hfac E Fc Fc' hFC D D' hN hN' φ
+  with_reducible
+    exact @unramifiedFacetKernel_of_modelKernel F instField instVal instTop instLocal G instAffine
+      B C e a hequiv hap hfac hkernel E Fc Fc' hFC D D' hN hN' φ
 
 /-- The unchanged full target is reduced to the three full global statements:
 upstairs radical generation, positive-radical monotonicity and model kernels. -/

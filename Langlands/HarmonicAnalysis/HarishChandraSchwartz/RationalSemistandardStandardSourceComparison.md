@@ -41,11 +41,13 @@ All declarations are in
   canonical rational scalars. The inverse-regularity proof transports the
   original `OrbitPacketData.inverseRegular`; it does not assume an
   additional regularity assertion.
-* `standardDensity` is exactly `standardLeviPlancherelWeight` at these
-  primitive data. It uses the original central subgroup, central quotient
-  measurable space, Haar measure and square-integrability witness. Explicit
-  instance arguments retain those same inputs across the definitionally
-  equal literal group presentations.
+* `standardDensity` applies `standardOrbitWeight` to the common Plancherel
+  weight and transports its stabilizer invariance to the standard pullback
+  along `literalHomeomorph_eq`. This body is definitionally equal to
+  `standardLeviPlancherelWeight` at the same primitive data. Explicit
+  instance arguments retain the central subgroup, central quotient
+  measurable space, Haar measure and square-integrability witness across
+  the definitionally equal literal group presentations.
 * `density_eq_standard` proves equality with
   `SourceForm.orbitDensity` at `standardLeviModel`. It is equality on the
   actual discrete-series orbit, rather than a free scalar comparison or an
@@ -65,10 +67,13 @@ quotient measure is Haar. No scalar positivity is needed here.
 The literal homeomorphisms and actual canonical scalars agree by reduction
 and proof irrelevance. Character equality is proved by extensionality on
 characters and rational points, using the two existing restriction value
-formulas. Generic irreducibility is rewritten along literal-homeomorphism
-equality, and regularity along scalar equality. Density equality uses
-surjectivity of the actual unitary twist orbit map, the two density value
-formulas, and character-restriction equality.
+formulas. Congruence of the irreducibility predicate along the
+literal-homeomorphism equality gives generic irreducibility for the
+standard pullback. The original inverse-regularity proof has the standard
+type by definitional equality. Composing the common Plancherel weight with
+the equal character restrictions gives equal functions on unitary
+characters. Congruence of `discreteSeriesOrbitDescend` then gives equality
+on the orbit.
 
 This focused module proves the standard density comparison. Source formal
 degree, Haar and packet comparisons, the standard orbit product-core

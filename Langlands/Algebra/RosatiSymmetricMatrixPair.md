@@ -1,0 +1,9 @@
+# The cotangent dimension for an exchanged pair of matrix factors
+
+Over a field `K`, take two full matrix algebras with the same nonempty row index `r`. The involution exchanges the factors and transposes each matrix. They act by left matrix multiplication on `p` and `q` copies of the column module, respectively. The types `p` and `q` are finite and may be empty.
+
+`exchangedFormsEquiv` identifies the scalar-valued Rosati-balanced symmetric forms in this model with `p → q → K`. Balancing by the projector onto either factor makes both same-side restrictions zero. Symmetry identifies the two cross restrictions by transposition. On a given pair of column copies, balancing by a matrix unit that sends the chosen reference row to row `i` makes the cross restriction a scalar multiple of the dot product. The coefficients are the values on the same reference row in the two column copies. Conversely, summing the dot products weighted by these coefficients and adding the transposed cross restriction gives a symmetric balanced form. This construction is inverse to evaluation and linear in the coefficients.
+
+`finrank_cotangent_exchangedMatrices` applies `homEquivForms` with coefficients in `K`, uses equality of the finite dimensions of a vector space and its dual, and counts the `p × q` coefficients. It gives the contribution of one conjugate pair to the rank calculation of the PEL cotangent quotient after splitting the acting algebra.
+
+Source: K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*, Harvard PhD thesis, 2008 edition revised 14 March 2021, Corollary 2.2.4.12, printed pp. 159–160 (PDF pp. 187–188). Literature ID `lan-2008-pel-thesis-revision-2021`, SHA-256 `a7a454f5d0735f4bf11f00a8afc14c361c5fc2cefd691d7466f7620ab4c3a079`. The matrix-unit calculation evaluates the symmetric quotient in that corollary on one exchanged pair.

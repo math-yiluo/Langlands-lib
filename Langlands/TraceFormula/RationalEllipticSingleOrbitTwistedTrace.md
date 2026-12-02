@@ -54,10 +54,12 @@ part of the support hypothesis is the hypothesis of
 `generalLinearRationalEllipticTwistedTraceFormula`. That theorem gives finitely
 many distinct contributing classes \(r_j\), each rationally σ-elliptic, and the
 geometric expansion of the trace. The commutativity theorem gives commutative
-twisted centralizers at the \(r_j\). Then
-`nonempty_twistedGeometricMeasures_of_commutative` supplies measure data, and
-`bundledGeometricTraceSum` rewrites the expansion. Finally
-`singleOrbitGeometricTrace` reduces the sum to the single class of \(r_0\),
-using the second part of the support hypothesis. The argument is that of
-`generalLinearSingleOrbitTwistedTrace`. Its support hypothesis on regular
-ellipticity at a finite place of \(L\) is replaced by rational σ-ellipticity.
+twisted centralizers at the \(r_j\). The remaining argument applies to a discrete
+subgroup of a locally compact group. For each representative,
+`nonempty_twistedGeometricMeasures_of_commutative` supplies compatible measure
+data. The geometric expansion evaluates on every such family by
+`bundledGeometricTraceSum`. The isolation hypothesis then lets
+`singleOrbitGeometricTrace` identify the trace with the term of \(r_0\) for the
+supplied measures \(d_0\). This is the single-class argument of
+`generalLinearSingleOrbitTwistedTrace`, with rational σ-ellipticity supplying
+centralizer commutativity.

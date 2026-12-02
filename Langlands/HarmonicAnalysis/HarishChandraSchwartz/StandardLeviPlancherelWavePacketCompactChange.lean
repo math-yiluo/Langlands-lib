@@ -7,7 +7,6 @@ import Langlands.HarmonicAnalysis.HarishChandraSchwartz.StandardLeviPlancherelWa
 noncomputable section
 
 set_option maxRecDepth 10000
-set_option maxHeartbeats 1600000
 set_option backward.isDefEq.respectTransparency false
 
 universe u uV
@@ -197,6 +196,21 @@ local notation "properEstimates[" hc ", " hp "]" => StandardLeviPacketProperRegi
   s hs hindex π mu hsq hRefl hCST Ks hKs hPKs hOppKs p qrev hDForward hneForward hDForwardΩ
   hDReverse hneReverse hDReverseΩ hD hne hirr hreg hc hp ρ
 
+private theorem norm_le_of_packet_comparisons {x y : ℂ} {a p q ξ ξK w : ℝ}
+    {d e b : ℝ≥0} (ha : 0 ≤ a) (hxy : x = (a : ℂ) * y)
+    (hy : ‖y‖ ≤ (d : ℝ) * p * (ξ * w)) (hp : p ≤ (e : ℝ) * q)
+    (hξ : ξ ≤ (b : ℝ) * ξK) (hq : 0 ≤ q) (hξ₀ : 0 ≤ ξ) (hw : 0 ≤ w) :
+    ‖x‖ ≤ (a * (d : ℝ) * (e : ℝ) * (b : ℝ)) * q * (ξK * w) := by
+  rw [hxy, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg ha]
+  calc
+    a * ‖y‖ ≤ a * ((d : ℝ) * p * (ξ * w)) := mul_le_mul_of_nonneg_left hy ha
+    _ ≤ a * ((d : ℝ) * ((e : ℝ) * q) * (((b : ℝ) * ξK) * w)) := by
+      apply mul_le_mul_of_nonneg_left _ ha
+      exact mul_le_mul (mul_le_mul_of_nonneg_left hp d.coe_nonneg)
+        (mul_le_mul_of_nonneg_right hξ hw) (mul_nonneg hξ₀ hw)
+        (mul_nonneg d.coe_nonneg (mul_nonneg e.coe_nonneg hq))
+    _ = _ := by ring
+
 /-- Establish the proper-region bounds with any compact open Iwasawa factor,
 and transfer them to the exact normalization of the original packet. -/
 theorem standardLeviPacketProperRegionDerivativeEstimates_of_compactChange
@@ -211,42 +225,23 @@ theorem standardLeviPacketProperRegionDerivativeEstimates_of_compactChange
       (Real.toNNReal b : ℝ) * rationalXi hKc hPK g :=
     (hb g).trans (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal b) (rationalXi_nonneg hKc hPK g))
   intro J hJ δ hδ H _ r
-  obtain ⟨t, ht, support, d, hbound⟩ := hproper J hJ δ hδ (H ⊓ L) inf_le_right r
-  obtain ⟨support', d', hlevel⟩ := exists_orbitSectionLevelChangeCompact_finsetSup_bound
+  refine (hproper J hJ δ hδ (H ⊓ L) inf_le_right r).elim fun t ht => ?_
+  refine ht.2.elim fun support hsupp => ?_
+  refine hsupp.elim fun d hbound => ?_
+  refine (exists_orbitSectionLevelChangeCompact_finsetSup_bound
     decomp closedU closedP K L hKc hLc factorization[hPK] factorization[hPL] νM π
     normContinuous projectionContinuous coordinates (leviRationalUnitaryCoordinates_hasLaurent hG hi hν I)
-    H support
+    H support).elim fun support' hsupp' => ?_
+  refine hsupp'.elim fun d' hlevel => ?_
   let c : ℝ≥0 := ⟨a, ha.le⟩ * d * d' * Real.toNNReal b
-  refine ⟨t, ht, support', c, fun q m hm hregion => ?_⟩
+  refine ⟨t, ht.1, support', c, fun q m hm hregion => ?_⟩
   let q' := changeLevel H q
-  have hnorm : ‖packetAt[hKc, hPK] (includeLevel[K, hKc, hPK] H q) m‖ =
-      a * ‖packetAt[hLc, hPL] (includeLevel[L, hLc, hPL] (H ⊓ L) q') m‖ := by
-    have he := hpacket rhoX W (includeLevel[K, hKc, hPK] H q)
-      (includeLevel[L, hLc, hPL] (H ⊓ L) q') rfl (m : rationalPoints G)
-    calc
-      _ = ‖(a : ℂ) * packetAt[hLc, hPL] (includeLevel[L, hLc, hPL] (H ⊓ L) q') m‖ :=
-        congrArg norm he
-      _ = _ := by rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos ha]
-  let w := (1 + rationalHeight (F := F) ρ (m : rationalPoints G)) ^ (-r)
-  have hw : 0 ≤ w := Real.rpow_nonneg (by linarith [rationalHeight_nonneg ρ (m : rationalPoints G)]) _
-  let pL := (support.sup (inputSeminorms[L, hLc, hPL] (H ⊓ L))) q'
-  let pK := (support'.sup (inputSeminorms[K, hKc, hPK] H)) q
-  have hpK : 0 ≤ pK := apply_nonneg _ _
-  rw [hnorm]
-  calc
-    _ ≤ a * ((d : ℝ) * pL * (rationalXi hLc hPL m * w)) :=
-      mul_le_mul_of_nonneg_left (hbound q' m hm hregion) ha.le
-    _ ≤ a * ((d : ℝ) * ((d' : ℝ) * pK) * (rationalXi hLc hPL m * w)) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-        (mul_le_mul_of_nonneg_left (hlevel q) d.coe_nonneg)
-        (mul_nonneg (rationalXi_nonneg hLc hPL m) hw)) ha.le
-    _ ≤ a * ((d : ℝ) * ((d' : ℝ) * pK) * (((Real.toNNReal b : ℝ) * rationalXi hKc hPK m) * w)) :=
-      mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-        (mul_le_mul_of_nonneg_right (hb' m) hw)
-        (mul_nonneg d.coe_nonneg (mul_nonneg d'.coe_nonneg hpK))) ha.le
-    _ = _ := by
-      change _ = (a * (d : ℝ) * (d' : ℝ) * (Real.toNNReal b : ℝ)) * pK *
-        (rationalXi hKc hPK m * w)
-      ring
+  refine norm_le_of_packet_comparisons ha.le ?_ (hbound q' m hm hregion) (hlevel q)
+    (hb' m) (apply_nonneg _ _) (rationalXi_nonneg hLc hPL m)
+    (Real.rpow_nonneg (add_nonneg zero_le_one (rationalHeight_nonneg ρ (m : rationalPoints G))) _)
+  exact hpacket _ _ _ _ (orbitSectionLevelChangeCompact_toSections_val
+    decomp closedU closedP K L hKc hLc factorization[hPK] factorization[hPL] νM π
+    normContinuous projectionContinuous coordinates
+    (leviRationalUnitaryCoordinates_hasLaurent hG hi hν I) H q).symm _
 
 end Langlands.HarishChandraSchwartz

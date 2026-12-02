@@ -1,0 +1,19 @@
+# Character twists of a cyclic cover preserve the compact-support Euler characteristic
+
+`Langlands.Henniart.Laumon.cyclicGaloisCoverLisseTwist` proves `CyclicGaloisCoverLisseTwistStatement`. Let `U` be a nonempty open in a proper smooth integral curve over a finite field `k`. For a connected finite étale Galois cover of `U` with cyclic group `Q`, a character `θ` of `Q` and an automorphism `α` of `Q`, the proof constructs two lisse lines. In the specified generic Galois representations their matrices have entries `θ(ψ(γ))` and `θ(α(ψ(γ)))`. The lines have equal Euler characteristics on `U` over the algebraic closure of `k`, with compact supports. The argument applies to every prime `ℓ` different from the characteristic of `k`.
+
+## The generic character lines
+
+Write `n = |Q|` and choose a generator `g`. If `α(g) = gᵗ`, then `α` acts by the `t`th power on every element of `Q`. Preservation of the order of `g` gives `n / gcd(n,t) = n`, so `t` is coprime to `n`.
+
+Extend the given lift over the separable closure of the function field to the geometric generic point used for lisse monodromy. `cyclicCoverDeckHom` identifies the inverse fundamental-group action on this lift with a deck transformation. The supplied relation `Spec γ⁻¹ ≫ x = x ≫ c.smul (ULift.up (ψ γ))` identifies its restriction along `genericPathHom` with `ψ`. The lisse monodromy equivalence realizes the resulting scalar character as a lisse line `L`. Its arithmetic `t`th tensor power realizes the twisted character, since its monodromy scalar is the `t`th power of that of `L`. Transporting a basis of each stalk to the generic representation gives the stated one-entry matrices. Since `qⁿ = 1` for each `q ∈ Q`, the `n`th tensor power of `L` has trivial scalar monodromy. The monodromy equivalence identifies it with the unit sheaf.
+
+## The local polynomials
+
+Let `F` be the Weil sheaf associated with `L`. The comparisons in `LisseTensorPowerDescent` identify its Weil tensor powers with the descents of the arithmetic ones, including their Frobenius structures. In particular `F` has `n`th tensor power isomorphic to the constant Weil sheaf. At a closed point the tensor comparison gives dimension `rʲ` for the `j`th tensor power, where `r` is the stalk dimension of `F`. Thus `rⁿ = 1`, and `n > 0` gives `r = 1`. If `a` is the local Frobenius eigenvalue on this line, `aⁿ` is an eigenvalue on the unit stalk, so `aⁿ = 1`. The `t`th tensor power is also a line and has eigenvalue `aᵗ`.
+
+There is one coefficient-field endomorphism `σ` that sends every `n`th root `a` to `aᵗ`. Indeed, choose a primitive `n`th root `ζ` and a field isomorphism `ι` from the coefficient field to `ℂ`. Both `ζ` and `ι(ζᵗ)` are primitive, so the latter is a root of the minimal polynomial of `ζ` over `ℚ`, the `n`th cyclotomic polynomial. `PadicAlgCl.exists_ringEquiv_complex_apply_eq` gives a second isomorphism `κ` to `ℂ` taking `ζ` to `ι(ζᵗ)`. The composite `ι⁻¹ ∘ κ` has the required effect on all powers of `ζ`. On each one-dimensional stalk the characteristic polynomial is `X − a`. Mapping its coefficients by `σ` also commutes with polynomial reversal, so it carries the local Frobenius polynomial of `F` to that of the `t`th tensor power.
+
+## The global comparison
+
+`frobeniusPolynomialEuler` applies the arithmetic trace formula to these local polynomials. The finite products that compute each coefficient of the Euler series agree after coefficient conjugation. Cross-multiplying the even- and odd-degree cohomological determinant products gives equal differences of polynomial degrees for the two sheaves. Invertibility of Frobenius identifies those differences with the compact-support Euler characteristics. Finally `lisseWeilSheafComplexIso` identifies the two degree-zero Weil complexes with the Weil realizations used in `compactEulerCharacteristic`.

@@ -5,7 +5,7 @@ import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalSemistandardWeyl
 noncomputable section
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 650000
+set_option maxHeartbeats 400000
 set_option backward.isDefEq.respectTransparency.types true
 
 universe u uV
@@ -125,7 +125,6 @@ set_option hygiene false in
 local notation "ucD₀" s:max =>
   unitaryChart χgD hG (conjugateRepresentation χ gD (B (A₀))) K d.isCompact P₁ (zgD s)
 
-set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The chain of `targetChartEquivAt_one_eq_chain`, written with the dynamic
 presentation of the compact lift point, is the base target chart. -/
@@ -138,7 +137,6 @@ theorem targetChartEquivBase_eq_chain (z : Fin (rationalImageRank m'.scheme) →
   unfold targetChartEquivBase
   with_reducible_and_instances exact targetChartEquivAt_one_eq_chain m m' d d' hP n π r r' hK z
 
-set_option maxHeartbeats 1000000 in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The target compact restriction of the transported library target fiber
 identification of the twist transport is the target chart of the dynamic
@@ -151,12 +149,16 @@ theorem targetCompactAt_comparison (z : Fin (rationalImageRank m'.scheme) → Ci
           ((TrTD (zs z) 1) Y))) =
       targetChartEquiv m m' d d' hP n π r r' hK
         (unitaryChart χgD hG (conjugateRepresentation χ gD (dynamicInducing r π.obj)) K
-          d.isCompact P₁ (zgD (1 * c (zs z))) Y) :=
-  (congrArg (fun w => parameterFiberCompactEquiv m' d' (conjugateBase hP K n π) z
-      ((transportAt z) (targetFiberEquiv r r' d d' hP n (Az (zs z)).val.obj
-        ((TrTD (zs z) 1) w))))
-      (LinearEquiv.symm_apply_apply (ucD₀ (1 * c (zs z))) Y).symm).trans
-    (DFunLike.congr_fun (targetChartEquivBase_eq_chain m m' d d' hP n π r r' hK z)
-      ((ucD₀ (1 * c (zs z))) Y))
+          d.isCompact P₁ (zgD (1 * c (zs z))) Y) := by
+  have hChart :=
+    (congrArg (fun w => parameterFiberCompactEquiv m' d' (conjugateBase hP K n π) z
+        ((transportAt z) (targetFiberEquiv r r' d d' hP n (Az (zs z)).val.obj
+          ((TrTD (zs z) 1) w))))
+        (LinearEquiv.symm_apply_apply (ucD₀ (1 * c (zs z))) Y).symm).trans
+      (DFunLike.congr_fun (targetChartEquivBase_eq_chain m m' d d' hP n π r r' hK z)
+        ((ucD₀ (1 * c (zs z))) Y))
+  unfold targetChartEquiv
+  dsimp (config := { instances := true }) only [baseRepresentative] at hChart ⊢
+  with_reducible_and_instances exact hChart
 
 end Langlands.HarishChandraSchwartz.RationalSemistandard.WeylSections

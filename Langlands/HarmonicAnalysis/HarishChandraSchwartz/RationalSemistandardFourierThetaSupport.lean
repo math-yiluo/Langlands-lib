@@ -427,7 +427,6 @@ variable [hStdInv : ∀ I, (eta I).IsInvInvariant]
   (hsmc : ModelSmoothComparisonStatement.{u, uV} (F := F) (G := G) (i := i))
 
 set_option maxRecDepth 2048 in
-set_option maxHeartbeats 1000000 in
 /-- The standard restriction of the finite-support family is the existing
 standard family `rationalFourierThetaFamily f`, under the standard comparison target
 `RationalSemistandardFourierStandardComparisonStatement` and its normalization. -/
@@ -445,8 +444,11 @@ theorem rationalStandardFullSmoothRestrict_fourierThetaSmoothFamily_val
     (rationalStandardFullSmoothRestrict.{u, uV} a ha muM hG hi hnu b hb eta hds d hsmc hKc hPK
       (rationalSemistandardFourierThetaSmoothFamily hG hi hnu hKc hPK rho hsw a ha muM d hdelta hT
         hsm hfs f)).val =
-      rationalFourierThetaFamily hG hi hnu hKc hPK b hb eta rho hrho hKrho hM hsw hTA f :=
-  hcmp hnorm f
+      rationalFourierThetaFamily hG hi hnu hKc hPK b hb eta rho hrho hKrho hM hsw hTA f := by
+  have h := hcmp hnorm f
+  simp only [rationalStandardFullSmoothRestrict, LinearMap.coe_mk, AddHom.coe_mk,
+    rationalSemistandardFourierThetaSmoothFamily_val]
+  with_reducible_and_instances exact h
 
 end Standard
 

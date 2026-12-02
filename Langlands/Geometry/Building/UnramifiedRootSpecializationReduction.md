@@ -26,7 +26,7 @@ published `UnramifiedRootSpecializationStatement.{u}` exactly, at the same
 arbitrary universe. No premise is added.
 
 The proof introduces all binders of the target and the same local Henselian
-instance on `𝒪[F]`. For a fixed upper point `x`, the hypothesis supplies
+instance on `𝒪[F]`. The proof applies the hypothesis at a fixed upper point `x` and opens the resulting existential to obtain
 `D₀`, `T₀`, `hT₀` and `Q₀` with the following properties:
 
 - closedness of the torus inclusion;
@@ -55,8 +55,8 @@ It consists of:
 
 `RootModelReductionCompatible` for `φ x` follows from
 `IntegralRootSpecializationData.reductionCompatible_of_neutral`. Its two
-hypotheses are the forward implications of the two root-point identities for
-`a`, namely
+hypotheses use the forward direction of the integral-point identity and the
+reverse direction of the positive-point identity for `a`
 
 ```
 g ∈ D₀.neutral.integralPoints → 0 ≤ φ x a g,
@@ -72,13 +72,7 @@ The same hypothesis also implies the published
 Henselian instance and applies the hypothesis at the fixed point. It returns
 `D₀`, `T₀` and `Q₀`, with `T₀.IsClosedSplit` assembled from `hT₀` and the
 closedness clause, `Q₀.IsReductiveQuotient`, and the two root-point
-identities. The additional torus and root clauses are discarded.
-
-Both proofs unfold the large published statements and match their `let`
-bodies by definitional unfolding. They therefore run under the finite raised
-limit `maxHeartbeats 5000000`, with transparency-respecting definitional
-equality enabled as in the published
-`unramifiedRootJumpDescent_of_rootSpecialization`.
+identities from the supplied model.
 
 ## Provenance
 

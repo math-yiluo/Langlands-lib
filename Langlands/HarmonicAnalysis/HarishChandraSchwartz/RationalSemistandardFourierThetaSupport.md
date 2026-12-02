@@ -175,7 +175,10 @@ semistandard quotient data.
   result is conditional on the standard comparison target of
   `RationalSemistandardFourierFamily` and its normalization, which are explicit premises. The standard hypotheses `hrho`,
   `hKrho`, `hM` and `hTA` are those of the existing standard family and are not
-  strengthened.
+  strengthened. The proof specializes the comparison to `hnorm` and `f`.
+  Projecting the smooth restriction to its value and applying
+  `rationalSemistandardFourierThetaSmoothFamily_val` identifies its left side
+  with the restriction of the raw Fourier family.
 
 ## Provenance
 

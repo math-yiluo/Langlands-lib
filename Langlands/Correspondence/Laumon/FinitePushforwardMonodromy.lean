@@ -12,8 +12,14 @@ separable extension of function fields `K(Y) / K(X)`. For a constructible `ℓ`-
 on `Y`, `f_! = f_*` is exact, so the cohomology sheaves of `f_! K` are the direct images
 `f_* 𝓗^i(K)`, and the direct image along the generic fibre `Spec K(Y) → Spec K(X)` turns a
 representation of `Gal(K(Y)^sep / K(Y))` into the representation of `Gal(K(X)^sep / K(X))`
-induced along the embedding `K(Y) ⊆ K(X)^sep` (Raynaud 1965, §4, proof of Lemme 1, p. 134, for
-`A = f_* A'`).
+induced along the embedding `K(Y) ⊆ K(X)^sep`.
+
+In Raynaud, Séminaire Bourbaki 286, §4, printed p. 134 (PDF p. 7), the proof of Lemme 1
+uses the vanishing of `R^q f_* A'` for `q > 0` under the finite normalization map. In the
+proof of Lemme 2, the extension is finite Galois with group `G` and `A'` is a finite constant
+sheaf killed by `ℓ` with an `𝔽_ℓ[G]`-action. The geometric generic stalk of `f_* A'` is the
+induced module `Hom(G, M')`, where `M'` is the geometric generic stalk of `A'` and `G` acts
+by right translation.
 
 `FinitePushforwardGenericMonodromyStatement` states this for the generic monodromies: on any
 nonempty opens `U ⊆ X` and `V ⊆ Y` on which `𝓗^i(f_! K)` and `𝓗^i(K)` are lisse,

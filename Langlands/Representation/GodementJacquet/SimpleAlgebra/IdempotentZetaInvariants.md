@@ -1,0 +1,7 @@
+# Reduced norms, reduced traces and Jacobians in idempotent parabolic coordinates
+
+`reducedNormOf` specializes the reduced norm to elements of the original algebra. The determinant of the left regular representation is its reduced-degree power. The common adapted splitting chart carries the two diagonal corner elements and an upper corner element to the three blocks of a block upper triangular matrix. The determinant multiplies across the two diagonal blocks. The trace adds across them. To identify the normalized regular trace with the matrix trace, the proof writes left multiplication on the full matrix algebra as one copy of the matrix action per column. The trace of left multiplication is the matrix trace times the degree, so division by the degree over the characteristic-zero field recovers the matrix trace. Injectivity of the scalar extension descends both identities.
+
+`upperCornerMulEquiv` restricts the map \(z\mapsto azd\) for two Levi units to the upper corner. In the adapted chart this action is left multiplication by the first diagonal block of \(a\) and right multiplication by the second diagonal block of \(d\). `det_upperCornerMul` uses the determinant of left and right multiplication on rectangular matrices and scalar extension of the determinant. Each reduced norm enters with the opposite block size as exponent.
+
+These computations implement the reduced norm and reduced trace in Godement and Jacquet, *Zeta Functions of Simple Algebras* (1972), §3, particularly the block computations on printed pp. 36–40.

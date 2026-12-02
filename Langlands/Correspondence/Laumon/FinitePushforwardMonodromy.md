@@ -41,9 +41,16 @@ A finite morphism has an exact direct image `f_! = f_*`, so `𝓗^i(f_! K) = f_*
 Direct image along a finite morphism commutes with restriction to the generic point. Since `f`
 is finite and `Y` is integral, the generic fibre of `f` is `Spec K(Y)`. The direct image along
 `Spec K(Y) → Spec K(X)` of a sheaf with monodromy `M` has monodromy the representation induced
-from `M` along `Gal(K(X)^sep/τ K(Y)) ⊆ Gal(K(X)^sep/K(X))`. Raynaud uses the same comparison
-of generic fibres for `A = f_* A'` (Séminaire Bourbaki 286,
-`raynaud-1965-bourbaki-286-euler-poincare`, §4, proof of Lemme 1, printed p. 134). The generic
-monodromy depends only on the restriction of a sheaf to the generic point, so the statement
-holds for every choice of the lisse opens `U` and `V`. Different `τ` give conjugate embeddings
-and isomorphic induced representations.
+from `M` along `Gal(K(X)^sep/τ K(Y)) ⊆ Gal(K(X)^sep/K(X))`. The generic monodromy depends only
+on the restriction of a sheaf to the generic point, so the statement holds for every choice of
+the lisse opens `U` and `V`. Different `τ` give conjugate embeddings and isomorphic induced
+representations.
+
+In Raynaud, Séminaire Bourbaki 286 (`raynaud-1965-bourbaki-286-euler-poincare`), §4,
+printed p. 134 (PDF p. 7), the proof of Lemme 1 uses the vanishing of `R^q f_* A'` for `q > 0`
+under the finite normalization map `f : C' → C`, with `A'` a constructible `ℓ`-torsion sheaf.
+In the proof of Lemme 2, the extension of function fields is finite Galois with group `G`
+and `A'` is a finite constant sheaf killed by `ℓ` with an action of `R = 𝔽_ℓ[G]`.
+The geometric generic stalk of `A = f_* A'` is the induced `(G, R)`-bimodule `Hom(G, M')`,
+where `M'` is the geometric generic stalk of `A'`. The action of `G` is by right translation
+and commutes with the auxiliary `R`-action.

@@ -166,28 +166,62 @@ factor, these are the essential vector and the exponent of the theorem.
 The conjunction of the three statements above, with universe parameters
 `uF uV`.
 
+## Over p-adic fields and the general case
+
+`Langlands.Conductor.padicEssentialConductor` proves the p-adic forms of the
+four propositions. The p-adic statement uses the carrier of a p-adic field
+with its canonical topology, valuation and local-field structure. The proof
+applies Jacquet's corrected existence argument with
+`Langlands.Conductor.padicSphericalLFactorGeneration` and then applies the
+conductor reductions over that field. See the [p-adic statement](PadicEssentialStatement.md)
+and [proof](PadicEssentialConductorProof.md).
+
+Over arbitrary nonarchimedean local fields the four propositions remain open
+in the Library. The theorem
+`Langlands.Conductor.essentialConductorStatement_of_sphericalLFactorGeneration`
+proves the conjunction from `Langlands.Conductor.SphericalLFactorGenerationStatement`.
+The general case of spherical L-factor generation needs the generic standard-module
+classification of JPSS 1983 (9.4), the tempered pole bound (8.4) and tail divisibility
+(9.3). See
+[“Over p-adic fields, and the general case”](SphericalLFactorGenerationStatement.md#over-p-adic-fields-and-the-general-case).
+
 ## Interpretation and gaps
 
 - **The L-factor in the essential identity.** Jacquet's `P` is the
-  Godement-Jacquet polynomial of `L(s, π)`. The published `IsEssentialVector`
+  Godement–Jacquet polynomial of `L(s, π)`. The published `IsEssentialVector`
   uses the JPSS factor `L(s, π × 1)` of `π` against the trivial character of
-  `GL_1`, with the published rank-one quotient measure. The two factors agree
-  by a theorem that is not in the Library. `Essential.md` records this choice.
-  JPSS 1983 does not state the comparison. Bushnell, Henniart and Kutzko,
-  Ann. Sci. ENS 31 (1998), section 1.3, printed page 538, recall the JPSS 1983
-  (and Shahidi) pair factors and then state, without proof or a specific
-  reference, that `L(χ × π) = L(χπ)` and `ε(χ × π, ψ) = ε(χπ, ψ)` for a
-  quasicharacter `χ`. Taking `χ = 1` gives the comparison used here. Since it
-  has no proof in a source read here and none in Lean, it remains a gap.
-- **The epsilon factor.** JPSS 1981 uses the Godement-Jacquet
+  `GL_1`, with the published rank-one quotient measure. JPSS 1983 (5.2),
+  pp. 420–421, identifies the normalized generators. For every nonarchimedean
+  local field, `Langlands.AllField.GodementJacquet.Padic.isMatrixNormalizedGenerator_model_of_character`
+  transports the pair polynomial through the ideal comparisons to the matrix
+  integrals of the Whittaker model. For irreducible `π`,
+  `Langlands.Whittaker.modelEquiv` identifies `π` with that model.
+- **The epsilon factor.** JPSS 1981 uses the Godement–Jacquet
   `ε(s, π, ψ)`. Here the factor is the JPSS 1983 pair factor
-  `ε(s, π × 1, ψ)` of the published `IsPairEpsilonFactor`, with `π` as the
-  candidate and the trivial character as the test. That the two epsilon
-  factors agree is likewise a theorem not in the Library. In rank one the
-  relation is the equal-rank relation. Its zeta integrals are Tate's integrals
-  of the character `π`, so `ε` is Tate's epsilon factor and `m` is the
-  conductor exponent of `π`, as in JPSS (1.1); this reading is not proved in
-  Lean.
+  `ε(s, π × 1, ψ)` of `IsPairEpsilonFactor`. The gamma comparison is
+  JPSS 1983 (5.4), p. 422. Over any nonarchimedean local field,
+  `Langlands.AllField.GodementJacquet.genericMatrixFunctionalEquation`
+  supplies normalized matrix data for the irreducible Whittaker model, and
+  `Langlands.AllField.RankinSelberg.rankOneAmbientMatrixFunctionalEquationComparison`
+  identifies the resulting matrix gamma expression as the JPSS gamma factor
+  for `π × 1` with the same `ψ` and self-dual measure. The pair epsilon data give
+  the JPSS expression through
+  `Langlands.AllField.RankinSelberg.IsPadicPairEpsilonFactor.gammaFactor_of_constructionInput`.
+  Gamma uniqueness equates the two expressions. They have the same original
+  polynomial, and both dual polynomials have constant term `1`, so
+  `Langlands.RankinSelberg.rationalGammaExpression_cancel` identifies the
+  epsilon coefficients and exponents. The resulting L- and epsilon-factor
+  comparisons are the trivial-character case of the character-twist equalities
+  stated by Bushnell, Henniart and Kutzko, Ann. Sci. ENS 31 (1998), §1.3, p. 538.
+  See the [comparison over p-adic fields](PadicEssentialConductorProof.md#godementjacquet-factors-and-jpss-pair-factors).
+- **The rank-one conductor.** The equal-rank JPSS zeta integrals in rank one
+  are Tate's integrals of the character `π`. The theorem
+  `Langlands.GodementJacquet.localTateConductor` proves Tate's functional
+  equation with epsilon exponent the least level at which the character is
+  trivial. `Langlands.GodementJacquet.tateIsPairEpsilonFactor_of_scalar`
+  transports the coefficient and exponent to `IsPairEpsilonFactor`, and
+  `Langlands.Conductor.conductorExponent_rankOne_of_localTate` gives the
+  rank-one conductor conclusion of JPSS 1981 (1.1).
 - **The additive measure.** `ν` enters the epsilon relation, which defines the
   JPSS factor only for `ν` self-dual for `ψ`, the measure JPSS 1983 use
   (`EpsilonFactor.md`). In rank one `ν` scales the Fourier transform. At rank

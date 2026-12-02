@@ -48,12 +48,12 @@ restricted-facet equality, and asks for the smooth connected unipotent kernel
 condition for every supplied model morphism. The unit defines this requirement
 without asserting it.
 
-The proof introduces every binder of the original target, retaining all seven
-building hypotheses, all eight apartment-descent hypotheses and the supplied
-model smoothness hypotheses. It specializes the positive-radical statement with
-all those inputs, specializes the kernel criterion with the required subset of
-them, and proves the two conjuncts by the preceding parabolicity and lifting
-results.
+The proof applies `unramifiedFacetParabolicImage_of_generation_kernel_positive`
+to the two given facets and their model morphism. The kernel criterion supplies
+the smooth connected unipotent kernel for that morphism. The positive-radical
+statement supplies the subgroup containment for every pair of reductive
+quotients, using the seven building hypotheses, the eight apartment-descent
+hypotheses and the smoothness of both neutral models.
 
 `unramifiedFacetKernelCriterion_of_modelKernel` specializes the imported
 `unramifiedFacetKernel_of_modelKernel` to all the criterion's binders. That
@@ -67,6 +67,4 @@ Consequently,
 exact original target from precisely three explicit full statement premises:
 `UnramifiedUpstairsRadicalRootGenerationStatement`,
 `UnramifiedFacetPositiveRadicalStatement`, and
-`UnramifiedModelKernelStatement`. It composes the two preceding deductions. No
-target or imported statement is modified. The unconditional target remains open
-until these three inputs have been proved.
+`UnramifiedModelKernelStatement`. It composes the two preceding deductions.

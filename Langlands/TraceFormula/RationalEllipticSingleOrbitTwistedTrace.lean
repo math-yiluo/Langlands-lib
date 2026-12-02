@@ -97,6 +97,46 @@ private theorem ellipticGeometricExpansion_toMonoidHom {H : Type*} [Group H]
     SimpleTraceGeometricExpansion R θ.toMonoidHom μH f t r :=
   @h
 
+/-- A geometric expansion supported on one rational class has one orbital term
+when the twisted centralizers of its representatives are commutative. -/
+private theorem ellipticSingleOrbitTerm {H : Type*} [Group H] [TopologicalSpace H]
+    [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H] [T2Space H]
+    [LocallyCompactSpace H] [SecondCountableTopology H] (R : Subgroup H)
+    (θ : H ≃ₜ* H) (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
+    (hR : IsDiscrete (R : Set H)) (r₀ : R)
+    (d₀ : TwistedGeometricMeasures R θ.toMonoidHom (r₀ : H) μH) (f : H → ℂ) (t : ℂ)
+    {m : ℕ} (r : Fin m → R)
+    (hComm : ∀ j, ∀ x y : twistedCentralizer θ (r j : H), x * y = y * x)
+    (hDistinct : ∀ j k, IsTwistedConjugate R θ (r j : H) (r k : H) → j = k)
+    (hCover : ∀ q ∈ R, (∃ x : H, f (x⁻¹ * q * θ x) ≠ 0) →
+      ∃ j, IsTwistedConjugate R θ (r j : H) q)
+    (hIso : ∀ q : R, (∃ x : H, f (x⁻¹ * (q : H) * θ x) ≠ 0) →
+      IsTwistedConjugate R θ (q : H) (r₀ : H))
+    (h :
+      let C (j : Fin m) := twistedCentralizer θ (r j : H)
+      let D (j : Fin m) := R.subgroupOf (C j)
+      ∀ [∀ j, MeasurableSpace (LeftQuotient (C j))]
+        [∀ j, BorelSpace (LeftQuotient (C j))]
+        [∀ j, MeasurableSpace (LeftQuotient (D j))]
+        [∀ j, BorelSpace (LeftQuotient (D j))]
+        (μC : ∀ j, Measure (C j)) [∀ j, (μC j).IsMulRightInvariant]
+        [∀ j, IsFiniteMeasureOnCompacts (μC j)] [∀ j, (μC j).IsOpenPosMeasure]
+        (νC : ∀ j, Measure (LeftQuotient (C j))) (νD : ∀ j, Measure (LeftQuotient (D j))),
+        (∀ j, IsCompatible (C j) μH (μC j) (νC j)) →
+        (∀ j, IsCompatible (D j) (μC j) Measure.count (νD j)) →
+        (∀ j, νD j Set.univ ≠ ⊤) ∧
+        (∀ j, Integrable (twistedOrbitFunction θ (r j : H) f) (νC j)) ∧
+        t = ∑ j, ((νD j Set.univ).toReal : ℂ) * twistedOrbitalIntegral θ (r j : H) (νC j) f) :
+    (d₀.orbitalValue f ≠ 0 → d₀.rational Set.univ ≠ ⊤) ∧ t = d₀.term f := by
+  apply singleOrbitGeometricTrace r₀ d₀ f t r
+  · exact hDistinct
+  · exact fun q => hCover q q.property
+  · exact hIso
+  · exact fun j => nonempty_twistedGeometricMeasures_of_commutative hR θ.continuous
+      (ellipticCommutative_toMonoidHom θ (r j : H) (hComm j))
+  · exact bundledGeometricTraceSum R θ.toMonoidHom μH f t r
+      (ellipticGeometricExpansion_toMonoidHom R θ μH f t r (@h))
+
 private local instance (K : Type u) [Field K] (n : ℕ) :
     IsAffine (GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingCat.of K)).X.left :=
   GroupScheme.GeneralLinear.isAffine_groupScheme (Fin n) (CommRingCat.of K)
@@ -112,7 +152,7 @@ set_option hygiene false in
 local notation "Wₙ" => weilGroup K L GLₙ
 
 set_option maxRecDepth 3200 in
-set_option maxHeartbeats 4300000 in
+set_option maxHeartbeats 400000 in
 /-- A rational norm-one point whose image under the adelic comparison is a rational σ-elliptic
 matrix has commutative twisted centralizer in the norm-one subgroup. -/
 theorem twistedCentralizer_commutative_of_isSigmaElliptic
@@ -248,55 +288,36 @@ def GeneralLinearRationalEllipticSingleOrbitTwistedTraceStatement : Prop :=
         (d₀.orbitalValue fOne ≠ 0 → d₀.rational Set.univ ≠ ⊤) ∧
         operatorTrace (X.comp S) = d₀.term fOne
 
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme in
 set_option maxRecDepth 3700 in
-set_option maxHeartbeats 4500000 in
+set_option maxHeartbeats 400000 in
 theorem generalLinearRationalEllipticSingleOrbitTwistedTrace :
     GeneralLinearRationalEllipticSingleOrbitTwistedTraceStatement.{u} := by
-  intro K _ _ L _ _ _ _ σ l hσ n hPD hG T i hi _ I _ e hc _ hFix
-    H R μG Θ θ Φ f₁ f₂ h₁ h₂ hP f fOne r₀ d₀ hIso
-  have hTF₀ := generalLinearRationalEllipticTwistedTraceFormula.{u} K L σ l hσ n
-  have hTF₁ := hTF₀ hPD hG T i hi I e hc hFix
-  have hTFTests := hTF₁ f₁ f₂
-  dsimp only [μG] at h₁ h₂
-  have hTFHS₁ := hTFTests (by with_reducible exact h₁)
-  have hTFHS₂ := hTFHS₁ (by with_reducible exact h₂)
-  have hTF₂ := hTFHS₂ (by
-    intro P x y
-    exact hP P x y)
-  have hTF₃ := hTF₂ (by
-    intro q hq hcontr
-    exact (hIso ⟨q, hq⟩ (by with_reducible exact hcontr)).1)
-  obtain ⟨hΘ, hΘμ, h, hClass, m, r, hDistinct, hReg, hCover, hSum⟩ := hTF₃
-  let X := haarQuotientL2IntegratedAction K Wₙ T i hi I e hc μG f (by with_reducible exact h)
-  let S := twistOperator (positiveRationalSubgroup K Wₙ T i) Θ hΘ
-    (positiveRationalQuotientHaarMeasure K Wₙ T i) (by with_reducible exact hΘμ)
-  let μH : Measure H := Measure.haar
-  have hCommAll := twistedCentralizer_commutative_of_isSigmaElliptic.{u} K L σ l hσ n
-  have hAvail (j : Fin m) : Nonempty
-      (@TwistedGeometricMeasures H _ _ _ _ _ R θ.toMonoidHom (r j).val μH) := by
+  intro K kF kN L lF lN alg fin σ l hσ n hPD hG T i hi hIndex I hI e hc hRight hFix
+  dsimp only
+  intro f₁ f₂ h₁ h₂ hP r₀ d₀ hIso
+  have hFormula := @generalLinearRationalEllipticTwistedTraceFormula.{u}
+    K kF kN L lF lN alg fin σ l hσ n hPD hG T i hi hIndex I hI e hc hRight hFix
+  dsimp only at hFormula
+  have hExpansion := hFormula f₁ f₂ h₁ h₂ hP (fun q hq h => (hIso ⟨q, hq⟩ h).1)
+  obtain ⟨hΘ, hΘμ, h, hClass, m, r, hDistinct, hReg, hCover, hSum⟩ := hExpansion
+  refine ⟨hΘ, hΘμ, h, hClass, ?_⟩
+  let : IsAffineHom (Wₙ).X.hom := hG.isAffineHom
+  let : IsAffine (Wₙ).X.left := isAffine_of_isAffineHom (Wₙ).X.hom
+  let : Smooth (Wₙ).X.hom := hG.smooth
+  let : LocallyOfFiniteType (Wₙ).X.hom := inferInstance
+  refine ellipticSingleOrbitTerm (rationalNormOneSubgroup K Wₙ)
+    (normOneAut K (unitGaloisAut K L GLₙ σ)) Measure.haar
+    (isDiscrete_rationalNormOneSubgroup K Wₙ) r₀ d₀ _ _ r ?_ ?_ ?_ ?_ ?_
+  · intro j
     obtain ⟨δ, hδ, hell⟩ := (hReg j).2
-    have hComm := hCommAll (by with_reducible exact r j) δ (by with_reducible exact hδ) hell
-    exact nonempty_twistedGeometricMeasures_of_commutative (Γ := R) (θ := θ.toMonoidHom)
-      (δ := (r j).val) (μG := μH) (isDiscrete_rationalNormOneSubgroup K Wₙ)
-      θ.continuous
-      (ellipticCommutative_toMonoidHom θ (r j).val (by with_reducible exact hComm))
-  have hBlock := @ellipticGeometricExpansion_toMonoidHom _ _ _ _ _ _ _ _ _ _ _ m r (@hSum)
-  have hTrace := bundledGeometricTraceSum R θ.toMonoidHom μH fOne (operatorTrace (X.comp S)) r (by
-    dsimp only [R, θ, μH, fOne, X, S, μG, f, Θ]
-    with_reducible exact @hBlock)
-  have hSingle := singleOrbitGeometricTrace r₀ d₀ fOne (operatorTrace (X.comp S)) r
-    (fun j k hjk => hDistinct j k
-      ((ellipticTwistedConjugate_toMonoidHom_iff R θ (r j).val (r k).val).mp hjk))
-    (by
-      intro q hq
-      have hq' := (ellipticNonzeroOrbit_toMonoidHom_iff θ q.val fOne).mp hq
-      dsimp only [fOne] at hq'
-      obtain ⟨j, hj⟩ := hCover q q.property (by with_reducible exact hq')
-      exact ⟨j, (ellipticTwistedConjugate_toMonoidHom_iff R θ (r j).val q.val).mpr hj⟩)
-    (fun q hq => (hIso q hq).2) hAvail hTrace
-  refine ⟨hΘ, hΘμ, h, hClass, ?_, ?_⟩
-  · unfold TwistedGeometricMeasures.orbitalValue
-    exact hSingle.1
-  · with_reducible exact hSingle.2
+    exact twistedCentralizer_commutative_of_isSigmaElliptic K L σ l hσ n (r j) δ hδ hell
+  · with_reducible exact hDistinct
+  · with_reducible exact hCover
+  · intro q hq
+    with_reducible exact (hIso q hq).2
+  · dsimp only
+    with_reducible exact @hSum
 
 end Langlands.TraceFormula

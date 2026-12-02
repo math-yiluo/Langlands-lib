@@ -10,10 +10,10 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite Filter Topo
 open scoped CategoryTheory.MonObj TensorProduct
 
 set_option autoImplicit false
-set_option maxHeartbeats 2500000
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option backward.defeqAttrib.useBackward true
+set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
+set_option backward.defeqAttrib.useBackward false
 set_option quotPrecheck false
 
 namespace Langlands.Shimura.PEL.HarrisPolarizedWeilLevel.PrincipalFiniteActionChart
@@ -93,6 +93,33 @@ variable (eM : M ≅ a.cubicBundle.obj)
     (hD : D.IsDivision) (hd : 0 < d)
     (hdUniform : HarrisPrimitiveOrdinaryDegreeUniform D C P compatibility h d)
 
+include eM hD hd hdUniform in
+private theorem geometricGraphSectionRank_eventually_eq {K : Type} [Field K] [IsAlgClosed K]
+    (s : Spec (.of K) ⟶ S) (f : Over.mk s ⟶ Z)
+    (hv : GeometricMarkingCompatible D C P compatibility h p m a E₀ eE s f)
+    (pol : O → Polynomial ℚ)
+    (hpol : HarrisPrimitiveCubicGraphPolynomialUniform D C P compatibility h
+      (Module.finrank ℚ E * n ^ 2) pol)
+    (i : Fin (Module.finrank ℤ O)) :
+    ∀ᶠ l : ℕ in atTop,
+      (ProjectiveEndomorphismGraphPieces.fibreGraphSectionRank (L := M) s
+        ((GraphBoundedCMAction.actionOf D C P R p a.abelian G W lam (fieldTest s) f)
+          (basisO i)).asHom K (RingHom.id K) l : ℚ) = (pol (basisO i)).eval (l : ℚ) := by
+  let α := classifiedAction D C P p m a G s f
+  let φ : F →+* K := ((Scheme.ΓSpecIso (.of F)).inv ≫
+    (s ≫ p).appTop ≫ (Scheme.ΓSpecIso (.of K)).hom).hom
+  let : CharZero K := charZero_of_injective_ringHom φ.injective
+  have hz : ((basisO i : O) : A) ≠ 0 := by
+    intro hz
+    exact (basisO).ne_zero i (Subtype.ext hz)
+  dsimp only [GeometricMarkingCompatible, harrisOrdinaryJointMarkingCompatible] at hv
+  dsimp only [GraphBoundedCMAction.actionOf]
+  refine (eventually_gt_atTop (0 : ℕ)).mono ?_
+  intro l hl
+  have heq := harrisOrdinaryJointAction_fibreGraphSectionRank_eq D C P compatibility h p m a
+    eM s α.val α.property hD hd hdUniform hv pol hpol (basisO i) hz l hl
+  with_reducible_and_instances exact heq
+
 include eM htor hD hd hdUniform in
 /-- A clopen of the joint action scheme whose geometric points have compatible
 markings is finite over the ordinary affine chart. -/
@@ -108,23 +135,9 @@ theorem isFinite_clopenChart (U : Clopens (Z).left)
   obtain ⟨k, hk⟩ := GraphBoundedCMAction.factors_of_geometric_graphPolynomials D C P R p
     a.abelian G W lam polys (chart U) j₀ (by
       intro K _ _ j i
-      let s := j ≫ (chart U).hom
-      let f : Over.mk s ⟶ Z := geomLift j ≫ j₀
-      let α := classifiedAction D C P p m a G s f
-      let φ : F →+* K := ((Scheme.ΓSpecIso (.of F)).inv ≫
-        (s ≫ p).appTop ≫ (Scheme.ΓSpecIso (.of K)).hom).hom
-      let : CharZero K := charZero_of_injective_ringHom φ.injective
-      have hv := hU K j
-      have hz : ((basisO i : O) : A) ≠ 0 := by
-        intro hz
-        exact (basisO).ne_zero i (Subtype.ext hz)
-      change ∀ᶠ l : ℕ in atTop,
-        (ProjectiveEndomorphismGraphPieces.fibreGraphSectionRank
-          (L := M) s (α.val (basisO i)).asHom K (RingHom.id K) l : ℚ) =
-          (pol (basisO i)).eval (l : ℚ)
-      filter_upwards [eventually_ge_atTop 1] with l hl
-      exact harrisOrdinaryJointAction_fibreGraphSectionRank_eq D C P compatibility h p m a
-        eM s α.val α.property hD hd hdUniform hv pol hpol (basisO i) hz l hl)
+      have heq := geometricGraphSectionRank_eventually_eq D C P compatibility h p m a G
+        eM hD hd hdUniform (j ≫ (chart U).hom) (geomLift j ≫ j₀) (hU K j) pol hpol i
+      exact heq)
   let q := GraphBoundedCMAction.inclusion D C P R p a.abelian G W lam polys
   have : IsClosedImmersion j₀.left := by
     change IsClosedImmersion (openOf U).ι
@@ -146,7 +159,6 @@ variable (dualityNaturality : DualAbelianBaseChangeNaturalityStatement.{0})
     (hU : U.toSubgroup = harrisIntegralAdeleCongruence D C m.val)
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 4800000 in
 include dualityNaturality htor hU in
 /-- In the division case the scheme of compatible marked actions on the
 ordinary affine chart is finite over that chart. -/

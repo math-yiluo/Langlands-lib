@@ -11,7 +11,12 @@ compares the packet values by the positive compact probability ratio from
 `RationalOrbitPacketCompactChange`, compares the two `rationalXi` functions
 by `exists_rationalXi_le_mul`, and replaces the finite supremum of new
 seminorms by a finite supremum of original ones using
-`exists_orbitSectionLevelChangeCompact_finsetSup_bound`. The full matrix
+`exists_orbitSectionLevelChangeCompact_finsetSup_bound`. A scalar inequality combines
+these comparisons. Taking the norm multiplies the packet bound by the positive
+packet ratio. Monotonicity then supplies the seminorm and spherical-function
+factors, whose product with the packet ratio and the bound at `L` gives the
+constant at `K`. The two included sections have the same underlying function
+by `orbitSectionLevelChangeCompact_toSections_val`. The full matrix
 height, proper-Levi regions and thresholds are the same. The Plancherel
 weight, its continuation compact `Ks`, and the source-normalized measures
 are shared by the two packets.

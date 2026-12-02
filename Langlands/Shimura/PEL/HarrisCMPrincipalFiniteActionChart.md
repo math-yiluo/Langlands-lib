@@ -12,13 +12,16 @@ of the joint action scheme. If every geometric point of this clopen
 has compatible marking, `isFinite_clopenChart` proves its structure map
 to the ordinary affine chart is finite in the division case.
 The proof chooses the uniform graph polynomial of every order basis
-element. The calculation on compatible fields, together with the
-nonvanishing of each basis element, gives the geometric section ranks
-at all positive exponents. The graph-piece criterion factors the clopen
-inclusion through the finite joint scheme with those labels. Because the
-original clopen inclusion is also a closed immersion and the bounded
-inclusion is a monomorphism, the factorizing map is a closed immersion.
-Finiteness follows by composition.
+element. The calculation at a field-valued test first obtains characteristic
+zero from its map to the base CM field. The geometric marking condition
+supplies the full level premise of the section-rank formula for the
+classified action. Each basis element is nonzero, so the formula gives its
+rank at every positive exponent and hence eventually at `atTop`. The
+graph-piece criterion applies these eventual equalities to factor the
+clopen inclusion through the finite joint scheme with the chosen labels.
+Because the original clopen inclusion is also a closed immersion and the
+bounded inclusion is a monomorphism, the factorizing map is a closed
+immersion. Finiteness follows by composition.
 
 The finiteness calculation uses finite étale torsion, the uniform
 positive square index of the quadrupled primitive polarization and an
