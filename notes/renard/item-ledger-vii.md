@@ -36,6 +36,8 @@ Corollary, the VII.3.3 Lemma and gap 2, was checked at Library
 was checked at Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`.
 The proof-status update of 1 December 2026 checks the VII.4.2 derivations and
 gap 3 at Library `a27c7e2a79a9b964feef30114b944589a914794b`.
+The proof-status update of 2 December 2026 checks the VII.4.2 Theorem row at Library
+`b38d80bc3da449c909229409b3e2f71b80e01fe2`.
 All declarations below are in `Langlands.Aubert.General.RepresentedParabolic`
 (abbreviated `RP`) unless another namespace is written. The focused source maps
 [root-exponent-tempered-progress](root-exponent-tempered-progress.md) and
@@ -205,7 +207,7 @@ match the files as first checked.
 | (VII.4.1.1), cone for the tempered exponent contribution | 241 / 247 | `RP.GeometricLemmaIntersectionDatum.normalizedRealPart_sub_unramifiedPieceRealPart_mem_nonnegCone`, `Langlands.GroupScheme.ParabolicRootPresentation.neg_mem_nonnegCone_of_opposite` | P as the `hxQ` and `hxP` steps of `langlandsTripletOppositePieceSeparation`. The bound is on the full geometric-lemma piece's exponent after subtracting its unramified contribution |
 | (VII.4.1.2), nonzero negative-cone shift for the unramified contribution | 241–242 / 247–248 | `RP.GeometricLemmaIntersectionDatum.unramifiedPieceDisplacement_mem_nonnegCone_and_ne_zero` | P as the `hδ` step of `langlandsTripletOppositePieceSeparation`. Lean uses the original inducing real part minus the piece parameter, so the displacement lies in the nonnegative cone of \(P\) |
 | (VII.4.1.3), ambient Weyl displacement | 241–242 / 247–248 | `Langlands.GroupScheme.DominantWeylDisplacementStatement` | P by `dominantWeylDisplacement`. Over any field, a point of the closed coroot chamber minus its inverse Weyl translate lies in the nonnegative simple-root cone in the full real character space (I8) |
-| VII.4.2 Theorem (i)–(iii) | 243–246 / 249–252 | `RP.LanglandsQuotientUniqueStatement`, `RP.LanglandsQuotientInjectiveStatement`, `RP.LanglandsQuotientExhaustiveStatement`, conjunction `RP.LanglandsClassificationStatement` | S for all four. Parts (i), (ii) and the conjunction each follow by one application of a published reduction to exported theorems. The derivation of part (iii) uses the selection statement (proof-status update of 1 December 2026). P for `RP.LanglandsClassificationFromInputsStatement`, with four Chapter VI premises. See source issue I9 |
+| VII.4.2 Theorem (i)–(iii) | 243–246 / 249–252 | `RP.LanglandsQuotientUniqueStatement`, `RP.LanglandsQuotientInjectiveStatement`, `RP.LanglandsQuotientExhaustiveStatement`, conjunction `RP.LanglandsClassificationStatement` | P for the conjunction: `RP.langlandsClassification` ([LanglandsClassification/LanglandsClassificationProof](../../Langlands/Representation/LanglandsClassification/LanglandsClassificationProof.md); proof-status update of 2 December 2026). S for the three parts, each of which is a component of the conjunction. P for `RP.LanglandsClassificationFromInputsStatement`, with four Chapter VI premises. See source issue I9 |
 | VII.4.2 sentence after the proof of (i), exponent characterization of `J(P, σ, ψ)` | 243 / 249 | `RP.LanglandsQuotientExponentCharacterizationStatement` | S. The reduction `RP.langlandsQuotientExponentCharacterization_of_secondAdjointness` applied to `RP.leviSecondAdjointness` gives the statement (proof-status update of 1 December 2026). P for `RP.LanglandsQuotientExponentCharacterizationFromSecondAdjointnessStatement`, with second adjointness as its sole premise |
 
 In (VII.4.1.1)–(VII.4.1.2), the compatible presentation of \(P\) comes from the
@@ -255,6 +257,26 @@ exact target, with the statement and its inputs unchanged.
 | Item | Pages | Status |
 | --- | --- | --- |
 | VII.5 notes | 246 / 252 | X: attributions ([2], [20], [22], [23], [45], [40]). The notes also say that VII.1.3 is the point that makes the small progenerators of VI.10.1 generators; that use is in the proofs of the VI.10.1 statements. |
+
+## Proof-status update, 2 December 2026
+
+At Library `b38d80bc3da449c909229409b3e2f71b80e01fe2`, the theorem
+`RP.langlandsClassification : RP.LanglandsClassificationStatement.{u, v}` (module
+`Langlands.Representation.LanglandsClassification.LanglandsClassificationProof`) has
+exactly the VII.4.2 conjunction as its type. It has no hypotheses, and its field universe
+`u` and carrier universe `v` are independent. Its proof is the application of
+`RP.langlandsClassificationFromInputs` listed in the update of 1 December 2026 below. The
+theorem line was read, and the file has no `sorry` or `admit`. The conjunction
+`RP.LanglandsClassificationStatement` changes from S to P.
+[Proof of the classification](../../Langlands/Representation/LanglandsClassification/LanglandsClassificationProof.md)
+
+The three parts `RP.LanglandsQuotientUniqueStatement`,
+`RP.LanglandsQuotientInjectiveStatement` and `RP.LanglandsQuotientExhaustiveStatement`
+have no exported theorem of exactly their type at this commit, so by the method of this
+ledger they keep status S. Each is a component of the conjunction, obtained as
+`RP.langlandsClassification.1`, `RP.langlandsClassification.2.1` and
+`RP.langlandsClassification.2.2`. These three terms, at the universes `u, v` of the
+parts, compiled against this commit with no errors or warnings.
 
 ## Proof-status update, 1 December 2026
 
