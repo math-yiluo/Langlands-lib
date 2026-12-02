@@ -1498,10 +1498,16 @@ dependency was checked at book PDF pages 38–40 and corrections PDF
 pages 1–3, including visual inspection of corrections page 2.
 The proof repairs below are independently derived, separate from the authors'
 corrections, and are implemented in the verified Proposition 1.1.20 proof.
-The five Bundle F rows retain
-null formal status and empty formal-evidence arrays. The later verification of
-Theorem 1.1.15 and the two later metric results below leaves the release order
-and construction gates open.
+
+The scalar-extension supplement records ten further source items for the
+Chevalley origins and adjusted jumps, finite separable scalar extension
+and absolute specialness. The corresponding 14.8.4 entry compares
+the source hypothesis with the two specialness premises over
+the maximal unramified field and a finite Galois splitting field.
+The §7.9.2 row records the cocharacter direction and the predicate
+on a supplied scalar-extension map. The Proposition 14.8.4 row records
+the statement of adapted-pair existence over the maximal unramified
+field with supplied building data.
 
 ## Structured ledger
 
@@ -8225,6 +8231,284 @@ the end records the status at an earlier Library snapshot.
       "external_code": []
     },
     {
+      "source_item": "Construction 6.1.17",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed pp.205–206 / PDF pp.236–237"
+      },
+      "erratum": {
+        "literature_id": "kaletha-prasad-2024-corrections",
+        "content_sha256": "23293f51e58d5ceecb91f834743f68058b98431797d2531142415d013fdf61ed",
+        "locator": "PDF p.32, Section 6.1(c) and Definition 6.1.27",
+        "change": "For the general reductive apartment, construct the valuation class for (G_ad, S_ad) and induce the valuations on the root datum of (G, S)."
+      },
+      "hypotheses": [
+        "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
+        "Choose a weak Chevalley–Steinberg system for T over the splitting field. Use the root-field coordinates of 2.9.16, transported from the simply connected cover when needed."
+      ],
+      "conclusion": "For a root a of type R1, the unadjusted function on U_a(k) is omega of its coordinate in the field of definition of an absolute lift. For a root a of type R2, the trace–norm coordinate (u,v) gives phi_a(u,v)=omega(v)/2 and phi_{2a}(0,v)=omega(v). The functions depend only on the weak system.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "Use the Galois-compatible simple-root vectors of a k-pinning and the weak system and sign refinement of 2.9.12–2.9.15. Galois conjugacy compares root lifts and signs preserve omega.",
+        "Use (2.9.2), (2.9.3) and §3.2 for the R1 and R2 coordinate formulas. In the split case the formula is the split Chevalley valuation."
+      ],
+      "consumer_or_regression": "Construct the unadjusted Chevalley origin used for scalar extension in §7.9.2.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Construction 6.1.18",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed p.206 / PDF p.237"
+      },
+      "erratum": null,
+      "hypotheses": [
+        "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
+        "Choose a k-Borel containing S and hence a basis of relative simple roots. For a simple root a of type R2 choose absolute lifts a_tilde, a'_tilde with b_tilde=a_tilde+a'_tilde an absolute root."
+      ],
+      "conclusion": "Specify a translation v in V(S) by a(v)=0 for simple roots of type R1 and a(v)=mu_a/2 for those of type R2, where mu_a is the maximal omega-value of a trace-one coefficient for the quadratic extension k_{a_tilde}/k_{b_tilde}. Subtract v from the unadjusted valuation to obtain the adjusted origin.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "Use (2.8.1) and Lemma 2.8.1 for the trace-one maximum. Compute it using omega extended from k to the root field. With integer-normalized omega on k, divide the value computed in the root field's integer normalization by that root field's ramification index over k.",
+        "For every relative root b use phi'_b=phi_b-b(v). For an R2 simple root a this subtracts mu_a/2 at a and mu_a at 2a, and adds those amounts at -a and -2a, respectively."
+      ],
+      "consumer_or_regression": "Compute adjusted root jumps, including the nonzero shift for wild quadratic root fields.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Proposition 6.1.19",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed pp.206–207 / PDF pp.237–238"
+      },
+      "erratum": null,
+      "hypotheses": [
+        "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
+        "Use the two root-function families of Constructions 6.1.17–6.1.18."
+      ],
+      "conclusion": "The unadjusted and adjusted families are omega-compatible valuations of the relative root datum of (G,S).",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "Use Definition 6.1.2 and shift invariance in Lemma 6.1.6. The Chevalley commutation relations of §2.9(d) prove V 3.",
+        "Use the restriction of scalars of SL_2 or SU_3 for the rank-one tests after passage to the simply connected cover, together with the torus valuation for omega-compatibility."
+      ],
+      "consumer_or_regression": "Place both origins in the compatible apartment class and recover the valued split and multipliable root-group computations.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Definition 6.1.20",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed p.207 / PDF p.238"
+      },
+      "erratum": null,
+      "hypotheses": [
+        "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
+        "Use phi and the shift v of Constructions 6.1.17–6.1.18."
+      ],
+      "conclusion": "Call phi a Chevalley valuation and phi-v an adjusted Chevalley valuation.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "Proposition 6.1.19 verifies the valuation condition for both families."
+      ],
+      "consumer_or_regression": "Use Chevalley valuations for §§7.9.2 and 7.11 and adjusted valuations for the uniform jump calculation.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Construction 6.1.21",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed pp.207–208 / PDF pp.238–239"
+      },
+      "erratum": {
+        "literature_id": "kaletha-prasad-2024-corrections",
+        "content_sha256": "23293f51e58d5ceecb91f834743f68058b98431797d2531142415d013fdf61ed",
+        "locator": "PDF p.32, Section 6.1(c) and Definition 6.1.27",
+        "change": "For the general reductive apartment, construct the valuation class for (G_ad, S_ad) and induce the valuations on the root datum of (G, S)."
+      },
+      "hypotheses": [
+        "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
+        "Take a finite Galois splitting extension ell/k of G, as for the minimal splitting extension in §2.6.10. Use the extended valuation and the same weak Chevalley–Steinberg system for the relative and split constructions."
+      ],
+      "conclusion": "The split Chevalley valuation is Galois fixed. For a nondivisible relative root a, U_{a,phi,r} is the intersection of U_a(k) with the ordered product of split root-group factors U_{b,phi_ell,r} for b restricting to a and U_{b,phi_ell,2r} for b restricting to 2a. This doubled threshold for type R2 corrects the depth-r threshold on those factors in printed (6.1.2). There is a unique V(S)-equivariant affine injection matching the Chevalley valuations that identifies A(S) with the fixed split apartment A(T_ell)^{Gal(ell/k)}.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "Use the factorization in (2.6.1) for R1 and the ordered triples in (2.6.2) for R2. In the minimum formula on p.208 the split sum-root value is halved, so membership at depth r requires that split value to be at least 2r. The listed authors’ corrections concern the adjoint convention. The threshold correction follows directly from the minimum.",
+        "The Galois action on the valuations transports both the root label and the root-group point. Its fixed translation space is V(S), from the invariant cocharacters of T."
+      ],
+      "consumer_or_regression": "Compare the pinning-induced origin with the fixed split apartment and its restriction of root functions. For quasi-split SU_3 over Q_3 with ell=Q_3(i) and i^2=-1, the trace-zero element (0,3i) of the root group in (2.7.2) has only the split sum-root factor, of value 1. Its relative value at a is 1/2 by Construction 6.1.17, so at r=1 it satisfies the printed factor thresholds and fails the corrected one.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Proposition 6.1.22",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed p.208 / PDF p.239"
+      },
+      "erratum": {
+        "literature_id": "kaletha-prasad-2024-corrections",
+        "content_sha256": "23293f51e58d5ceecb91f834743f68058b98431797d2531142415d013fdf61ed",
+        "locator": "PDF p.32, Section 6.1(c) and Definition 6.1.27",
+        "change": "For the general reductive apartment, construct the valuation class for (G_ad, S_ad) and induce the valuations on the root datum of (G, S)."
+      },
+      "hypotheses": [
+        "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
+        "Fix a Chevalley valuation phi for T. Let phi' be any valuation of the same relative root datum."
+      ],
+      "conclusion": "The valuation phi' is Chevalley exactly when phi'=phi+v for some v in omega_{T_ad}(T_ad(k)). The translation v is unique and equals -omega_{T_ad}(t) when phi'=t·phi. In particular any two Chevalley valuations are equipollent.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "For a common k-Borel, adjoint torus conjugacy of its k-pinnings gives t. The adjoint torus action translates the apartment by -omega_{T_ad}(t).",
+        "Transport the torus valuation under base change to compare the changes of origin in §7.9.2. Lemma 6.4.10 computes its image lattice."
+      ],
+      "consumer_or_regression": "Prove independence of the chosen pinning for the scalar-extension map and the orbit criterion of Proposition 7.11.4.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Fact 6.5.1",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed pp.229–230 / PDF pp.260–261, with Fact 6.5.1 on p.230"
+      },
+      "erratum": null,
+      "hypotheses": [
+        "k is discretely valued and Henselian, with an arbitrary real-valued normalization of its discrete valuation omega. Use the same extension of omega on the root fields. G is quasi-split connected reductive with maximally split maximal torus T.",
+        "For a root a of type R1 or R2, let v_a>0 generate the value group of the field of definition of any absolute lift of a. For R2 let e_{a/b} be the ramification index of the associated quadratic root-field extension."
+      ],
+      "conclusion": "In the adjusted convention, R1 gives J_a=J_{a/2a}=v_a Z. For R2 one has J_a=(v_a/2) Z and J_{a/2a}=v_a Z. The double-root set is J_{2a}=v_a Z for e_{a/b}=1 and J_{2a}=v_a(2Z+1) for e_{a/b}=2.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "Use §§2.8 and 3.2, Construction 6.1.18 and the quasi-split jump calculation of §6.4, with rescaling as in §6.5. J_{a/2a} indexes jumps on the quotient by U_{2a}, with trivial denominator in type R1.",
+        "In the ramification-index-one case prove the value-lattice calculation even with inseparable residue extension. This case is specified by the ramification index."
+      ],
+      "consumer_or_regression": "Check the two quadratic ramification indices and the rescaling of the lattice used in Propositions 6.4.11 and 7.11.4.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Section 7.9.2",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed p.275 / PDF p.306, including Remark 7.9.3"
+      },
+      "erratum": {
+        "literature_id": "kaletha-prasad-2024-corrections",
+        "content_sha256": "23293f51e58d5ceecb91f834743f68058b98431797d2531142415d013fdf61ed",
+        "locator": "PDF p.32, Section 6.1(c) and Definition 6.1.27",
+        "change": "For the general reductive apartment, construct the valuation class for (G_ad, S_ad) and induce the valuations on the root datum of (G, S)."
+      },
+      "hypotheses": [
+        "k is discretely valued and Henselian. G is quasi-split connected reductive over k. The source takes a finite extension ell/k. Definition 7.11.1(2) uses the finite separable cases, including the identity.",
+        "T is a maximally split maximal torus of G and S is its maximal k-split subtorus. The target apartment is for the maximal ell-split subtorus of T_ell. The source uses the unique extension of the valuation, with the same values on k."
+      ],
+      "conclusion": "The pinning over k and its base change give unadjusted origins o and o_ell. The injection of reduced translation spaces iota gives o+w ↦ o_ell+iota(w) in the common valuation normalization. With integer normalizations on each field the linear part is e(ell/k) times iota. The map extends to an injective G(k)-equivariant map of buildings, independent of pinning and the chart, and gives the identity for ell=k. For Galois ell/k the image apartment is the fixed apartment. The image of the whole building lies in the fixed building, with possible strict containment in the wild case.",
+      "lean_declarations": [
+        "Langlands.Geometry.Building.scalarExtensionDirection",
+        "Langlands.Geometry.Building.IsGaloisScalarExtension"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.Admissible.ScalarExtension"
+      ],
+      "dependencies": [
+        "Use Construction 6.1.17 and Proposition 6.1.22 to choose and compare origins. Factor cocharacter base change through the maximal ell-split subtorus of T_ell and pass to the reduced translation spaces. Use Proposition 7.6.3 and conjugacy of maximal split tori for the map of buildings.",
+        "For a finite Galois extension, use the fixed pinning origin and the fixed cocharacter directions, with the reduced quotient comparison. Over K=F^ur and a finite Galois extension splitting T, compare with the finite Galois construction by identifying the normalized apartment values, including the origin, and using equivariance. For the identity extension the origin and linear part recover the original apartment map, so equivariance gives the identity on the same building.",
+        "The Library defines scalarExtensionDirection by postcomposition with S → T followed by cocharacter base change. IsGaloisScalarExtension takes a field algebra ell/k, integer-valued valuations, a natural number e and supplied building and apartment data. It requires factorization of the inclusion of S, equivariance and an affine chart map on the reduced apartments with e-scaled direction and pointwise fixedness under every k-algebra automorphism of ell. Its intended comparison uses the normalized valuations in the finite Galois splitting case."
+      ],
+      "consumer_or_regression": "Test a split case, a non-Galois finite separable extension and the Galois splitting comparison used in Proposition 14.8.4. Remark 7.9.3 separates the fixed apartment claim from the wild whole-building case.",
+      "formal_status": "definition",
+      "publication_commits": [
+        "99e72b4dfc232ebdcd0a238abde573ed941e80e7"
+      ],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Definition 7.11.1(2)",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed p.278 / PDF p.309, including the opening descent in §7.11"
+      },
+      "erratum": null,
+      "hypotheses": [
+        "k is discretely valued and Henselian with perfect residue field, with building descent as in Axiom 4.1.27. G is connected reductive over k.",
+        "Take x in the reduced building B(G). For an enlarged point use its reduced projection."
+      ],
+      "conclusion": "The point x is absolutely special when its image is special over every finite separable extension ell/k. The identity extension is included, so absolute specialness implies ordinary specialness over k.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "Use the quasi-split map of §7.9.2 over compatible maximal unramified extensions K=k^ur and L=ell^ur with K⊂L. Restriction identifies Gal(L/ell) with a subgroup of Gal(K/k). Descend the map by equivariance on the fixed buildings and compare with the direct map when G is quasi-split, including the identity extension.",
+        "Over local fields use the descended buildings in the Theorem 9.2.7 row. Ordinary specialness is the test of Proposition 6.4.11 in the quasi-split apartment. Parts (1) and (3) define superspecial and hyperspecial points, respectively."
+      ],
+      "consumer_or_regression": "Supply both ordinary specialness premises in the finite Galois splitting case of Proposition 14.8.4.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
+      "source_item": "Proposition 7.11.4",
+      "source": {
+        "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
+        "content_sha256": "05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732",
+        "locator": "printed pp.279–280 / PDF pp.310–311"
+      },
+      "erratum": null,
+      "hypotheses": [
+        "k is discretely valued and Henselian with perfect residue field, with building descent as in Axiom 4.1.27. G is connected reductive over k.",
+        "G is quasi-split with maximally split maximal torus T. Fix an unadjusted Chevalley valuation o in its apartment. Take x=o+v in that apartment."
+      ],
+      "conclusion": "The following are equivalent. (1) x is absolutely special. (2) a(v) belongs to v_a Z for every nondivisible relative root a, with v_a from Fact 6.5.1. (3) x=t·o for some t in T_ad(k). (4) x is a Chevalley valuation. In particular an absolutely special point exists.",
+      "lean_declarations": [],
+      "modules": [],
+      "dependencies": [
+        "For (1)⇒(2), extend to the field of definition of an absolute lift of a, where the lift gives a relative root of type R1. Use Proposition 6.4.11 and its jump lattice v_a Z over that field.",
+        "For (2)⇒(3), use the adjoint torus coordinates indexed by Galois orbits of simple absolute roots to realize v as the translation -omega_{T_ad}(t). Use Proposition 6.1.22 for (3)⇒(4).",
+        "For (4)⇒(1), the §7.9.2 map matches the Chevalley points of the pinning and its scalar extension, and Proposition 6.4.11 gives ordinary specialness at each image."
+      ],
+      "consumer_or_regression": "Choose an absolutely special source point for adapted-pair existence over a strictly Henselian field. Test the lattice against the ordinary-specialness lattices for SU_3 in Example 7.11.6.",
+      "formal_status": null,
+      "publication_commits": [],
+      "axiom_reports": [],
+      "external_code": []
+    },
+    {
       "source_item": "Proposition 14.6.1",
       "source": {
         "literature_id": "kaletha-prasad-2023-bruhat-tits-new-approach",
@@ -8276,24 +8560,30 @@ the end records the status at an earlier Library snapshot.
       "hypotheses": [
         "The section assumes strictly Henselian k. Retain the Chapter 14 discretely valued perfect-residue context and the actual enlarged buildings.",
         "G is a connected reductive k-subgroup of the connected reductive k-group H. For a maximal split torus S of G, A_G is the maximal split central torus of G and M=Z_H(A_G). Enlarged and reduced buildings, full point stabilizers, G(k)^1 and parahorics remain distinct.",
-        "l/k is a finite Galois extension splitting G and H; no tame hypothesis is imposed. x_tilde in enlargedB(G) is absolutely special. Choose y1_tilde in enlargedB(H_l) with the full stabilizer inclusion G(l)_{x_tilde} contained in H(l)_{y1_tilde}. Let y_tilde be its unique closest point in the embedded enlargedB(H).",
+        "In the source form, l/k is a finite Galois extension splitting G and H and x_tilde in enlargedB(G) is absolutely special. The extension may be wild. Choose y1_tilde in enlargedB(H_l) with the full stabilizer of the image of x_tilde contained in the full stabilizer of y1_tilde. Let y_tilde be its unique closest point in the embedded enlargedB(H).",
+        "The two-specialness form over K=F^ur takes F nonarchimedean local and assumes ordinary specialness of the reduced source point x in B(G) over K and of its image in B(G_l) over the given finite Galois extension l/K splitting the chosen maximally split maximal tori of G and H. This form uses §7.9.2 only for that finite Galois splitting extension.",
         "Admissible means equivariant on k-points and affine on apartments with the induced cocharacter translation map (14.0.1). For a closed immersion, the metric is induced from H on the cocharacter spaces before claiming isometry (14.2.2). No isometry between unrelated simple-factor metric normalizations is asserted."
       ],
       "conclusion": "The pair (x_tilde,y_tilde) is adapted in the full sense of 14.5.1/14.5.2. In particular adapted pairs exist under the section hypotheses. The target of the closest-point projection is the enlarged base building, confirmed visually at PDF p.539; it is not identified with the entire Galois fixed locus for an arbitrary ramified splitting extension. General-k existence uses the separate 14.7 descent step.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.HenselianAdaptedExistenceStatement"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.Admissible.HenselianAdaptedExistenceStatement"
+      ],
       "dependencies": [
         "Adapted data are Definition 14.5.1 and Remark 14.5.2, not just a single-point stabilizer inclusion: retain the normalizer-fixed orbit, the apartment map taking x to y, and the stabilizer inclusion at every translate. In reduced coordinates this is G(k)^1_{x+v} contained in M(k)^1_{y+v} for every v in V(S/A_G); in enlarged coordinates use the equivalent full-stabilizer condition for every v in V(S).",
-        "7.11.4 supplies an absolutely special point staying special over l. Existence of y1 uses boundedness of the full stabilizer and the building fixed-point theorem; it must be proved, not supplied as the entire existence argument",
-        "14.8.2 proves the split case using root-group lattices and homogeneous polynomial coordinate maps. Strict Henselianity makes G quasi-split (2.3.8), so Z_G(S) is a maximal torus. 14.8.3 projects the split adapted point using 1.1.20; projection equivariance for group actions and translations gives the all-translate condition",
+        "Absolute specialness in Definition 7.11.1(2) supplies the base specialness by the identity extension and the split specialness by the given extension l/K, after identifying the §7.9.2 map with its finite Galois form. Applying the two-specialness result with these premises gives the source form over K.",
+        "For existence with absolutely special source, first choose x by Proposition 7.11.4. Then use boundedness of its full stabilizer over l and the building fixed-point theorem to obtain y1, and apply the closest-point assertion at that x.",
+        "Lemma 14.8.2 uses ordinary specialness over the splitting field, root-group lattices and homogeneous polynomial coordinate maps. Strict Henselianity makes G quasi-split by Corollary 2.3.8, so Z_G(S) is a maximal torus. Lemma 14.8.3 uses ordinary specialness over the base field and projects the split adapted point by Proposition 1.1.20. Equivariance for group actions and translations gives the all-translate condition.",
         "Proposition 1.1.20 needs a complete NPC geodesic space and a nonempty closed convex base building. Its projection is unique, continuous and equivariant for isometries preserving that subset setwise. Corrections PDF p.2 prints the insufficient minimizing-sequence estimate d(y1,y2)^2<=2 epsilon(2r+epsilon), contradicted already by X=Y=R, x=0, r=0, epsilon=1 and y1,y2=+-3/4. Independently derive the sufficient bound with coefficient4 from the midpoint inequality. The added continuity proof needs the zero-distance case separately; the division-free bound d(pi(x_n),pi(x))^2<=2(q_n^2-r^2), with q_n=d(x,pi(x_n))->r=d(x,pi(x)), covers that case. These independently derived repairs are implemented in the published nearestPointProjection proof recorded in the Proposition 1.1.20 row. They are not authors' errata and do not construct the required building instance.",
         "For general k, 14.5.6 proves closedness and segment containment of the adapted-y locus. 14.7.1 makes the space of embeddings complete and NPC with evaluation-independent metric; 14.7.2 obtains an equivariant embedding assuming nonemptiness; 14.7.3 applies this to the maximal unramified extension and Chapter 9 descent. Neither convexity alone nor an assumed fixed point proves the needed nonemptiness",
         "Passing from a subgroup to a general homomorphism requires the 14.0 simple-factor lift condition: on every relevant simple factor the lift from G_sc to the simply connected cover of the image is trivial or an isomorphism onto its image. Use the faithfully flat quotient step of 14.1.1 and then the subgroup embedding. This does not give an injective or canonical map for every homomorphism.",
-        "Release 1 constructions and its representation consumer, then positive-depth acceptance, precede Bundle F implementation. A source-only row is no formal or release acceptance."
+        "The verified Prop-valued HenselianAdaptedExistenceStatement quantifies over a nonarchimedean local field F, affine connected reductive groups with supplied K-building data, their closed inclusion over K, and the split component of G. It states existence of an adapted pair in the enlarged buildings. Existence with an absolutely special first point and the closest-point implications are separate targets."
       ],
       "consumer_or_regression": "Test all-translate full stabilizers after projection and after unramified descent, the induced metric choice and central-translation nonuniqueness. No arbitrary positive-depth filtration compatibility or canonical functor on all homomorphisms is claimed.",
-      "formal_status": null,
-      "publication_commits": [],
+      "formal_status": "statement",
+      "publication_commits": ["99e72b4dfc232ebdcd0a238abde573ed941e80e7"],
       "axiom_reports": [],
       "external_code": []
     }
@@ -9232,12 +9522,10 @@ nontrivial filtration calculation required for positive-depth acceptance.
 
 ## Bundle F: tame descent and embeddings from adapted data
 
-The five added source rows cover corrected Proposition 12.4.1, Theorem
-12.9.2, Proposition 12.9.4 and Propositions 14.6.1 and 14.8.4. These
-source targets retain the general connected-reductive program. Their
-implementation follows the depth-zero release with its representation
-consumer, and then positive-depth acceptance. No construction, formal
-statement or proof of these targets is recorded by this extension.
+The source rows cover corrected Proposition 12.4.1, Theorem 12.9.2,
+Proposition 12.9.4, Propositions 14.6.1 and 14.8.4 and the supporting
+scalar-extension and specialness results. These source targets retain
+the general connected-reductive scope.
 
 ### The corrected finite-action fixed locus
 
@@ -9371,6 +9659,47 @@ These propositions supply equivariance, apartment derivatives and
 stabilizer compatibility. Positive-depth Moy–Prasad comparisons
 or morphisms of integral models require separate sources and proofs.
 
+### Chevalley origins, scalar extension and specialness
+
+The scalar-extension map of §7.9.2 matches the unadjusted Chevalley
+origins from a common pinning. With the common extended valuation
+its affine direction is the cocharacter inclusion on the reduced spaces.
+Integer normalization over the extension multiplies that direction
+by the ramification index. Construction 6.1.18 and Fact 6.5.1
+give the adjusted jump formulas. Proposition 7.11.4 uses the
+root-field lattice \(v_a\mathbb Z\) at the unadjusted origin.
+
+For Construction 6.1.21 take a finite Galois splitting extension and
+order the split factors as in (2.6.1) and (2.6.2). The minimum
+on printed p.208 halves the value of the split factor over \(2a\).
+Thus (6.1.2) requires depth \(2r\) on such factors and depth \(r\)
+on the factors over \(a\), in the common valuation normalization.
+The row gives a trace-zero test in quasi-split \(\mathrm{SU}_3\).
+
+`Langlands.Geometry.Building.scalarExtensionDirection` gives the
+cocharacter direction. `Langlands.Geometry.Building.IsGaloisScalarExtension`
+specifies the scaled affine comparison of reduced apartments, equivariance
+and pointwise fixedness on the image apartment for a supplied map.
+The finite Galois splitting construction and the comparison with the
+finite separable pinning construction are separate results in the
+§7.9.2 source scope.
+[Scalar extension definitions](../../Langlands/Geometry/Building/Admissible/ScalarExtension.md)
+
+For \(K=F^{\mathrm{ur}}\), the two-specialness form of Proposition
+14.8.4 uses ordinary specialness over \(K\) and over the given
+finite Galois field \(\ell\) splitting the chosen maximally split
+maximal tori of \(G\) and \(H\). Lemmas 14.8.3 and 14.8.2 use these
+premises, respectively. This proof uses scalar extension only for
+the given Galois splitting field. Definition 7.11.1(2) tests every
+finite separable extension. Its identity case and its case for
+\(\ell\), via the comparison with the finite Galois map, supply the
+two premises and give the source-form assertion over \(K\).
+
+The companion supplement details the pinning, adjusted jumps,
+scalar-extension comparison and unramified descent used in the
+adapted-pair construction.
+[Bundle F scalar extension and absolutely special points](kp-bundle-f-scalar-extension.md)
+
 ### Strict-Henselian existence and the separate general-k descent
 
 Section 14.8 explicitly assumes strictly Henselian k. Proposition
@@ -9383,12 +9712,22 @@ proposition confirms the enlarged notation and full stabilizers.
 This base building is not identified with the full Galois fixed
 locus for an arbitrary ramified splitting extension.
 
-Existence requires the absolutely special point from 7.11.4,
-boundedness of its full stabilizer and the building fixed-point
-theorem to obtain y1_tilde. The split construction in 14.8.2 uses
-root lattices and homogeneous polynomial coordinates. Projection
-in 14.8.3 then uses equivariance under group actions and translations
-to establish the stabilizer condition at every translate.
+For existence with an absolutely special source, choose that
+point using Proposition 7.11.4. Apply the building fixed-point
+theorem to the image of its bounded full stabilizer over the
+splitting field to obtain y1_tilde. The split construction in
+Lemma 14.8.2 uses root lattices and homogeneous polynomial
+coordinates. Projection in Lemma 14.8.3 gives an adapted pair
+at the chosen source point by equivariance under group actions
+and translations.
+
+`Langlands.Geometry.Building.HenselianAdaptedExistenceStatement`
+states the existence of an adapted pair over \(K=F^{\mathrm{ur}}\)
+for a closed inclusion, supplied building data and a supplied split
+component of \(G\). Its conclusion is the existential clause of
+Proposition 14.8.4. The closest-point implication and existence
+with an absolutely special first point are separate targets.
+[Adapted-pair existence statement](../../Langlands/Geometry/Building/Admissible/HenselianAdaptedExistenceStatement.md)
 
 For general k, 14.5.6 gives closedness and segment containment of
 the adapted-y locus. Proposition 14.7.1 gives the space of embeddings

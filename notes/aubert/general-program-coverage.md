@@ -1,226 +1,55 @@
-# General Aubert duality: five-family coverage and remaining proofs
+# Coverage of general Aubert duality
 
-Historical snapshot: the declaration and pending-target inventory below is
-pinned to 2 November 2026 and commit `0ebc0efd383ff160084af3b33ab2b7806f7a1dde`.
-Use the [3 November declaration and dependency matrix](general-program-dependency-matrix.md)
-for the later rational targets, verified proof evidence and retained premises.
-The body below preserves the earlier state.
+This guide indexes the Lean results at Library commit
+`ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`. The [declaration and dependency matrix](general-program-dependency-matrix.md)
+names the exact propositions, proof terms and inputs. The
+[corrected source map](general-program-source-map.md) records the source
+locators and the repairs to the arguments.
 
-This is an intermediate coverage snapshot for the general Aubert duality
-program. The declarations below refer to Library commit
-`0ebc0efd383ff160084af3b33ab2b7806f7a1dde`.
+## General scope
 
-The [corrected source map](general-program-source-map.md) supplies the original
-reading record, exact source locators and conventions. The
-[Chapter V ledger](../renard/chapter-v-structural-inputs.md) supplies the finite
-S01–S23 external structural boundary and retained D01–D08 obligations. This
-note reuses those source accounts; it makes no new original-literature
-audit claim. It supplies no new Lean theorem and does not complete any of the
-five families.
+The general constructions and propositions use actual rational points of
+connected reductive groups, complex smooth representations and an arbitrary
+nonarchimedean local field. They include either characteristic, nonsplit and
+non-quasisplit groups, and relative rank zero. For the actual maximal split
+torus `T₀`, the relative Weyl group and its standard-Levi subgroups have the
+full centralizer in the denominator. The empty standard Levi is that
+centralizer. The rational statements display their structural and functor
+premises. The canonical statements use the Library's canonical geometry and
+topology. Where the canonical operator takes proof arguments for induction
+and Jacquet finite length, both propositions have published witnesses.
+[Chapter V structural boundary](../renard/chapter-v-structural-inputs.md),
+[rational formal targets](rational-formal-target-map.md).
 
-“No final target recorded” below means that no public final declaration at the
-required general scope has been supplied to this assembly. It does not deny
-the existence of generic helpers or GL-specific results. A proposition
-definition is a target, and a conditional constructor does not prove its input
-predicates. Work that was then outside the Library is summarized separately.
+## The five result families
 
-## Scope and hypothesis boundary
-
-The general results concern actual rational points of a connected reductive
-group over an arbitrary nonarchimedean local field, including the permitted
-positive-characteristic, nonsplit, nonquasisplit and empty-relative-root cases,
-with complex coefficients. The same actual standard family must be used
-throughout, with
-
-`W = N_G(T0)/Z_G(T0)`, `W_I = N_(L_I)(T0)/Z_G(T0)`,
-and `L_empty = Z_G(T0)`.
-
-Only the external S rows actually consumed by a final theorem may remain
-visible structural hypotheses. The D rows and all representation theory remain
-proof obligations. In particular exactness, admissibility, finite-length
-preservation, adjunctions, the geometric lemma, cuspidal support, induced-class
-Weyl invariance and classification are not additional external structural
-fields. Prospective S/D needs below are source-level routing information;
-they are not a list of hypotheses of final Lean theorems that do not yet exist.
-
-Two required D04 comparisons for the shared actual family are
-`|J| = dim(A0) - dim(A_LJ)` and
-`|S| - |J| = dim(A_LJ) - dim(A_G)`.
-The full character lattice retains central directions. D07 includes the
-quotient-modulus orientation
-`delta_(P\G) = delta_G/delta_P = delta_P^-1`
-and the possibly nonreduced exponent `m_alpha + 2*m_(2alpha)`.
-Actual positive induction and inverse Jacquet half-twists must be compared
-with this character.
-
-## Public declarations by result family
-
-### 1. Actual exact group and unadjusted operator
-
-Source: Aubert pp.2180–2181, identities (1.1)–(1.4), Definition 1.5.
-All names in the first three rows have prefix
-`Langlands.SmoothRep.FiniteLengthGrothendieckGroup`.
-
-| Available declaration | Exact scope and remaining general obligation |
+| Source family | Library coverage |
 | --- | --- |
-| [`FiniteLengthGrothendieck`](../../Langlands/Representation/Smooth/FiniteLengthGrothendieck.md): the actual group, `ofRepresentation`, `ofRepresentation_shortExact` | Quotient of actual smooth finite-length representations by all actual short-exact relations, including nonsplit ones; independent coefficient, group and carrier universes. Apply it to the shared actual group. |
-| [`FiniteLengthGrothendieckFunctor`](../../Langlands/Representation/Smooth/FiniteLengthGrothendieckFunctor.md): `map`, `map_id`, `map_comp`, `map_eq_of_iso` | Descent requires `PreservesFiniteLength` and `PreservesFiniteLengthShortExact`. The last comparison requires an actual natural isomorphism. Prove those conditions for the general normalized functors. |
-| [`FiniteLengthGrothendieckTransport`](../../Langlands/Representation/Smooth/FiniteLengthGrothendieckTransport.md): `pullbackEquiv` | Proved generic K0 transport along an actual continuous group equivalence. Construct the actual conjugations and compare their normalized functors, including distinct normalizer lifts. |
-| [`RootSubsetExpansion`](../../Langlands/Representation/Aubert/RootSubsetExpansion.md): `Langlands.Aubert.alternatingOperator_eq_rootSubset_sum` | Reindexes the existing GL operator. It does not define the general reductive operator or identify it with GL. |
+| **1. Actual exact group and operator.** Aubert, Definition 1.5, p. 2181. | The exact group has the relations from every short exact sequence of actual smooth finite-length modules. The ambient and standard-Levi constructions use the actual normalized induction, Jacquet, conjugation and smooth-dual maps. The operator is `∑ J, (-1)^\|J\| i_J r_J`. Exact proofs of the ambient and Levi admissibility and contragredient-length propositions support the dual map. [Rational operator](../../Langlands/Representation/Aubert/General/RationalAlternatingOperator.md), [canonical operator](../../Langlands/Representation/Aubert/General/CanonicalRationalOperator.md). |
+| **2. Formal identities.** Theorem 1.7 and Corollary 1.10, pp. 2181–2183. | The rational and canonical Jacquet compatibility and cuspidal eigenvalue have exact proofs. Jacquet compatibility uses Aubert's longest representative, the associated standard Levi and actual conjugation. The rank-one length and Jacquet patterns have exact proofs. The general self-association bridge composes with the proof of Renard VII.1.3. The remaining Theorem 1.7 identities and both parts of Corollary 1.10 have reductions using general induced exact-K0 Weyl conjugacy. [Jacquet identity](../../Langlands/Representation/Aubert/General/RationalJacquetCompatibilityProof.md), [self-association bridge](../../Langlands/Representation/Aubert/General/RationalRankOneMaximalLeviBridge.md). |
+| **3. Corrected module complex.** Aubert, pp. 2186–2187, erratum pp. 4687–4690, and Ban–Jantzen §4, pp. 160–162. | The Library constructs the actual terms, exterior-line signs, quotient-induced maps and terminal cokernel. It proves corrected Theorem 3.6 at full smooth `Alg({I})` scope, and the fixed- and associated-Levi terminal Jacquet comparisons, in rational and canonical forms. Degree counts removed roots. Exactness stops before the terminal degree `\|S\| - \|I\|`, where the quotient `E#` survives. The proof uses both-sided Bruhat supports, the length-prefix order and the actual induced transition maps on consecutive grades. [Corrected exactness](../../Langlands/Representation/Aubert/General/RationalCorrectedTheorem36Proof.md), [associated-Levi comparison](../../Langlands/Representation/Aubert/General/RationalAssociatedLeviComparisonProof.md). |
+| **4. Finite-length and irreducible consequences.** Corollary 3.9, p. 2189, and erratum p. 4690. | The rational and canonical proofs give finite length of the actual `E#` for finite-length `E`, the identity `D_G[E] = (-1)^\|I\| [E#]` in the support category and full-smooth support retention. The class-formula propositions take witnesses for the exact class maps and the finite length of both objects. The reductions of nonzero irreducibility, irreducible cuspidal-series retention and actual double-Sharp isomorphism still use induced exact-K0 Weyl conjugacy on the available route. [Signed class formula](../../Langlands/Representation/Aubert/General/RationalSharpClassFormulaProof.md), [support retention](../../Langlands/Representation/Aubert/General/RationalSharpSupportRetentionProof.md). |
+| **5. GL and the Zelevinsky comparison.** Definition 2.1, Remark 2.2 and Theorem 2.3, pp. 2184–2185. | The all-field rational-point operator realization proves the normalized functor and exact-K0 comparison at every rank, including zero, using matrix preservation. The p-adic `rationalTheorem23` proves the comparison with the earlier matrix operator and the segment formula with sign `(-1)^(n-k)`. Its whole-ring conclusion takes binary exactness, ring-law and polynomial-comparison witnesses. `rationalWholeGradedTheorem23Canonical` supplies all three witnesses for the whole-ring conclusion. Over arbitrary local fields the actual graded ring, support adjustment, unital multiplication and adjusted involutivity have proofs. The all-field segment exchange, integral span of segment monomials and whole-graded identification have exact proposition declarations. [Operator realization](../../Langlands/Representation/Aubert/General/LocalFieldGLRationalOperatorRealizationProof.md), [p-adic comparisons](../../Langlands/Representation/Aubert/General/GeneralLinearRationalTheorem23Proof.md), [all-field whole comparison statement](../../Langlands/Representation/Aubert/LocalFieldZelevinskyComparisonStatement.md). |
 
-No public final general induction/Jacquet/operator or smooth-contragredient
-adapter target is recorded here. The full general preservation, exactness and
-duality comparisons remain open. Actual group, character and topology work
-uses the relevant S01–S16 and S19–S23 inputs; D01/D04/D06/D07 and the
-representation-theoretic deductions remain proofs.
+## Dependencies of the remaining proofs
 
-### 2. Formal identities and Corollary 1.10
+For general reductive groups, the unresolved representation assertion on
+these routes is `RationalInducedK0WeylConjugacyStatement`. Its published
+reduction uses character independence to recover exact-K0 equality from
+distribution characters. It takes ambient and Levi admissibility, both
+proved, and generic same-Levi induction isomorphism. The latter reduces to
+the generic irreducibility of the two inducing families. A proof of the Weyl proposition
+provides the remaining input for the reductions of induction compatibility,
+contragredient commutation, involutivity on exact K0, Corollary 1.10, Sharp
+irreducibility, cuspidal-series retention and actual double-Sharp
+involution. [Generic-isomorphism reduction](../../Langlands/Representation/Aubert/General/RationalInducedWeylGenericIsoReduction.md),
+[declaration and dependency matrix](general-program-dependency-matrix.md).
 
-Source: Theorem 1.7, pp.2181–2183; Corollary 1.10, p.2183.
-Names in this table have prefix `Langlands.Group.RelativeWeylIndexing` and
-are in [`RelativeWeylIndexingTargets`](../../Langlands/Group/RelativeWeylIndexingTargets.md),
-with constructions in
-[`RelativeWeylIndexing`](../../Langlands/Group/RelativeWeylIndexing.md).
-
-| Public intermediate target or construction | Remaining obligation |
-| --- | --- |
-| `minimalityLengthCriterion`, `minimalRepresentativeUnique`, `standardIntersection` | Intrinsic Coxeter propositions, with arbitrary Coxeter-system parameters and finite subsets. Their existence as targets proves none of these assertions. |
-| `intersectionMultiplicity`, `solomonCancellation`, `jacquetCancellation` | The first constructs a finite count. The latter two are signed-cancellation targets. Actual Levi equality and actual induced classes still require separate comparisons. |
-| `longestRep`, `longestRepresentativeUnique`, `longestSurvivor`, `associatedSubsetLaws` | The construction gives membership and maximality in `D(J,empty)`; the named targets retain uniqueness, survivor and associated-subset proof work. Positivity must recover `J' = w_J^-1(J)`, not just reflection images. |
-| `ActualCoxeterSystem`, `actualLeviWeylIdentification`, `actualLeviIntersection`, `actualAssociatedLeviConjugation` | The last three are realization targets with an explicit arbitrary subgroup family `L`. They do not prove the required identifications for every `L`. Instantiate the one actual standard family and prove its laws. |
-
-No final general induction identity, associated-Levi Jacquet identity,
-smooth-dual commutation, involutivity, cuspidal sign, Corollary 1.10 eigenvalue
-or rank-one constituent-exchange target is recorded here. The rank-one branch
-needs its actual length-two and constituent-Jacquet assertions.
-
-S08–S18 locate the structural Weyl/root/Bruhat inputs. D06 retains actual
-Levi-quotient images, faithful subset indexing, scheme-normalizer versus
-point-group-normalizer comparisons, every-lift conjugation, positive-root
-recovery and pointwise intersection comparisons. Solomon cancellation is
-separate proof work: Aubert's Carter 2.7.7 citation is not S18's Carter 2.7.3.
-The geometric lemma and induced-class Weyl-conjugacy theorem remain
-representation proofs. The Ban–Jantzen route's use of Langlands classification
-is permitted, but its actual general inputs must be proved.
-
-### 3. Corrected actual complex and terminal module
-
-Source: Aubert pp.2186–2187; erratum pp.4687–4690; Ban–Jantzen §4,
-pp.160–162, with the corrections in the source map.
-
-| Public construction or theorem | Exact scope and remaining obligation |
-| --- | --- |
-| [`LocalizationTransition`](../../Langlands/Representation/Jacquet/LocalizationTransition.md) and [`SubgroupTransition`](../../Langlands/Representation/Aubert/SubgroupTransition.md): `Langlands.Aubert.SubgroupTransition.term`, `map`, `map_eval`, `map_refl`, `map_comp`, `augmentation` | Actual subgroup quotients and canonical maps, without finite length. The subgroup terms use trivial-character unnormalized coefficients. Identify them naturally with the shared normalized `i_J r_J`, including cancellation of half-moduli and compatibility of actual transition maps. |
-| [`SubgroupComplex`](../../Langlands/Representation/Aubert/SubgroupComplex.md): `Langlands.Aubert.SubgroupComplex.diagram`, `differential`, `differential_square`, `degreeObject` | Signed smooth complex for a finite linearly ordered root index and an actual subgroup family with `P` antitone, `U` monotone and normalization. Instantiate these hypotheses for the shared actual family. |
-| Same module: `Terminal`, `terminalRepresentation`, `terminalProjection`, `terminalProjection_surjective`, `terminalProjection_ker`, `terminalObject` | Actual canonical terminal cokernel in an explicit degree; the degree-zero boundary is zero. Choose degree `|S|-|I|` and prove the actual `E#` comparison. These construction laws do not assert exactness or vanishing of this quotient. |
-| [`BooleanIntervalComplex`](../../Langlands/Representation/Aubert/BooleanIntervalComplex.md): `Langlands.Aubert.CutComplex.BooleanInterval.exact_of_free_coordinate`, `singletonDegreeEquiv`, `exact_below_allowed` | Generic complex over any complex coefficient module, with no representation-length premise. Identify the actual graded maps and signs before applying contraction, retain the singleton coefficient, and lift through the finite filtration. |
-
-No public final general corrected-exactness or erratum p.4690
-associated-Levi Jacquet target is recorded here. Required scope is every smooth
-`E` in `Alg({I})`, defined through all irreducible subquotients and their
-cuspidal supports. Finite length is not an extra premise.
-
-The actual removed-root family is `P s = P_(S\s)`, `U s = U_(S\s)`,
-with `P_S=G` and `U_S=1`. The terminal degree is `|S|-|I|`; when `I=S`
-the surviving module must be `E`. No terminal zero may annihilate it.
-
-The repair requires both-sided support
-`theta^(J,I) = {x in theta | W_J x W_I ⊆ theta}`,
-comparison of consecutive modified supports, and the remaining-length
-inequality `length(other) ≥ length(w)` to prove minimality before the
-geometric lemma. The actual surviving transition maps must become coefficient
-identities up to exterior signs. Isomorphic graded objects alone do not give
-this. S16's finite orbit bijection also does not supply an order compatible
-with orbit closure. These comparisons, support vanishing and filtration
-lifting remain proof obligations; Proposition 3.2 and the original Theorem
-3.6 proof cannot discharge them.
-
-### 4. Finite-length and irreducible consequences
-
-Source: corrected complex, erratum p.4690, Corollary 3.9 p.2189.
-
-| Public reuse lead | Remaining general obligation |
-| --- | --- |
-| [`IrreducibleGrothendieckProof`](../../Langlands/Representation/Smooth/IrreducibleGrothendieckProof.md): `Langlands.SmoothRep.irreducibleGrothendieckStatement` | Generic actual irreducible-realization comparison. It can recover an isomorphism from equal irreducible classes only after both actual modules are proved irreducible. |
-| [`JordanHolderGrothendieck`](../../Langlands/Representation/Smooth/JordanHolderGrothendieck.md): `Langlands.SmoothRep.FiniteLengthGrothendieckGroup.ofRepresentation_eq_of_haveSameJordanHolderFactors` | Equality in actual exact K0 from matching actual factors. It does not identify arbitrary modules with equal K0 classes. |
-| [`IrreducibleImageProof`](../../Langlands/Representation/Aubert/IrreducibleImageProof.md): `Langlands.Aubert.irreducibleImage` | Existing GL exact-class theorem, over `PadicField`. It does not construct general reductive terminal modules or establish their properties. |
-
-No final general target is recorded for termwise finite length, extension
-across support types, `D_G[E] = (-1)^|I| [E#]`, nonzero irreducibility of
-`E#`, support retention or actual biduality `(E#)# ≃ E`. These require the
-general complex, actual length and nonvanishing arguments and involutivity.
-They inherit the structural inputs actually used by families 1–3; their
-representation assertions are not external S rows.
-
-### 5. GL specialization and whole Zelevinsky comparison
-
-Source: Definition 2.1, Remark 2.2 and Theorem 2.3, pp.2184–2185.
-The following Aubert names have prefix `Langlands.Aubert`.
-
-| Public construction or target | Exact scope and remaining obligation |
-| --- | --- |
-| [`ParabolicQuotient`](../../Langlands/Group/GL/ParabolicQuotient.md): `Langlands.GeneralLinear.BlockShape.parabolicQuotientLevi`; [`RootSubsetExpansion`](../../Langlands/Representation/Aubert/RootSubsetExpansion.md) | Actual GL quotient-Levi and root-subset constructions. The common general datum has not been specialized: algebraic points, topology, actual subgroups/roots, Haar/block half-modulus and functor/operator equalities remain. Existing representation declarations use `PadicField`, so arbitrary-local-field transport is separate. |
-| [`GradedGrothendieck`](../../Langlands/Representation/Aubert/GradedGrothendieck.md): `GradedGrothendieckGroup`, `gradedMultiplication`, `gradedUnit`, `BinaryProductExactnessStatement`, `GradedInductionRingLawsStatement`, `gradedInductionRing` | Actual graded exact K0 over all natural ranks. Binary separate exactness is a target; ring laws take arbitrary explicit `hx`. Associativity, commutativity and both unit laws remain targets, not conclusions of the conditional ring constructor. The zero branches use genuine GL0 tensor/unit constructions. |
-| [`ProductLeviGrothendieck`](../../Langlands/Representation/Aubert/ProductLeviGrothendieck.md): `binaryProductLeviTensorFunctor`, `ProductLeviTensorPrerequisitesStatement`, `productLeviTensorMap`, `ProductLeviTensorBijectiveStatement`, `productLeviInductionTensorMap_eq` | Positive block ranks, supplied topology and independent field/carrier universes. Prove finite-length preservation, both separate exactness properties and bijectivity for this specific tensor map. Its output is product-Levi K0; induction to GL of rank `a+b` is subsequent. |
-| [`SupportSign`](../../Langlands/Representation/Aubert/SupportSign.md): `supportSign`, `supportSign_of_support`, `adjustedOperator`, `adjustedOperator_irreducible`, `adjustedOperator_rankZero` | Actual support adjustment, using existing GL effectivity/support/Jordan–Holder results, including identity on degree zero. Product compatibility is additional proof work. |
-| [`SegmentSocleHeadProof`](../../Langlands/Representation/Aubert/SegmentSocleHeadProof.md): `segmentSocleHead`; [`SegmentGrothendieck`](../../Langlands/Representation/Aubert/SegmentGrothendieck.md): `alternatingOperator_segmentSocleClass` | Existing actual segment formula with unadjusted exponent `degree-length`, matching `n-k`. The supplied-constituent theorem and chosen-constituent construction have different input scopes. Neither proves the whole-ring comparison. |
-
-Whole-ring equality needs actual adjusted product/unit/segment identities and
-a proved polynomial bijection or spanning by all segment monomials, including
-the empty unit. Individual segment variables do not form the additive basis.
-Zelevinsky involutivity remains a separate proof obligation. The source's
-classification/triangularity and subdivision routes require their exact proved
-versions, not merely citation or the existence of polynomial constructors.
-
-## Work outside the Library at the snapshot
-
-At the snapshot the following work was not in the Library and is not used as
-a dependency here. A general-A design (generic normalized full-smooth
-functors in `General.Parabolic`, an objectwise term comparison and
-conditional K0/operator constructions in `General.AlternatingOperator`) left
-the finite-length/exactness predicates, actual reductive realization,
-naturality and actual-transition comparisons as obligations; unimodularity
-belongs to D07. The actual multiplicity targets
-`actualIntersectionEqualityCriterion`, `actualMultiplicityComparison` and
-`actualSolomonCancellation` are now in the Library
-(`Langlands/Group/RelativeWeylMultiplicityTargets.lean`) as targets; the
-helper `actualMultiplicityComparison_of_equalityCriterion` proves only the
-conditional finite-count implication. Proofs of binary exactness and of a
-minimum, and of `ProductLeviTensorPrerequisitesStatement` (not tensor
-bijectivity or induction equivalence; the Library now proves it as
-`productLeviTensorPrerequisites`), were then outside the Library. The ring
-laws and positive tensor bijectivity remained to be proved, preserving
-arbitrary explicit `hx`/`hp`, all-ranks ring scope and independent universes.
-The GL polynomial, monomial, adjusted multiplicativity, involutivity and
-final comparison targets (`ZelevinskyPolynomial`, `GradedOperatorComparison`,
-`ZelevinskyComparison`) were not yet final targets of the Library; the
-[dependency matrix](general-program-dependency-matrix.md) gives their later
-state.
-
-The shared actual-group route still requires standard parabolics and Levis,
-characters/split components, actual relative Coxeter realization, rational-point
-topology, and one common S19–S23 adapter. The last must retain both opposite
-radicals, one simultaneous compact-open basis, uniform containment and
-cofinality, continuity transports and a chamber witness including empty roots.
-Its localization consumer is
-`Langlands.Jacquet.Localization.IsLimitOfCompactSubgroups U`:
-every compact subset of the actual subtype `U` is contained in a compact
-subgroup of `U`. Exhaustion alone is insufficient. This condition does not
-prove induction exactness or first adjunction.
-
-## Dependency accounting still required
-
-For every final theorem in all five families, transitive use of Langlands
-classification is **undetermined** until its actual proof root exists and is
-audited. The generic K0 results, finite combinatorial targets, actual complex
-constructions and existing GL proofs must be distinguished in that audit.
-Classification-origin module names or constant counts alone are not a verdict:
-such modules also contain elementary definitions and module proofs.
-
-The final matrix must name the exact theorem and proof declarations, list only
-the S hypotheses actually consumed, identify all representation and D-row
-proofs, record corrected grade-map/filtration inputs and give the precise
-classification versions reached through proof types and bodies. The standalone
-program permits classification; upstream consumer eligibility is a separate
-decision. This intermediate note leaves every final proof and hypothesis
-discharge open.
+In the all-field GL comparison, the segment exchange and segment-monomial
+spanning propositions supply the remaining mathematical inputs to the
+specified whole-ring identification. Spanning involves every finite product
+of segment socle classes, including the empty product. The canonical
+p-adic proof supplies the polynomial comparison through Zelevinsky's
+multisegment socle exhaustion. The dependency account for the whole
+all-field comparison follows its own proof. [GL source map](gl-specialization-source-map.md),
+[all-field whole comparison statement](../../Langlands/Representation/Aubert/LocalFieldZelevinskyComparisonStatement.md).
