@@ -1506,8 +1506,8 @@ the source hypothesis with the two specialness premises over
 the maximal unramified field and a finite Galois splitting field.
 The §7.9.2 row records the cocharacter direction and the predicate
 on a supplied scalar-extension map. The Proposition 14.8.4 row records
-the statement of adapted-pair existence over the maximal unramified
-field with supplied building data.
+the statements of adapted-pair existence and the closest-point implication
+over the maximal unramified field with supplied building data.
 
 ## Structured ledger
 
@@ -8587,29 +8587,34 @@ the end records the status at an earlier Library snapshot.
         "The section assumes strictly Henselian k. Retain the Chapter 14 discretely valued perfect-residue context and the actual enlarged buildings.",
         "G is a connected reductive k-subgroup of the connected reductive k-group H. For a maximal split torus S of G, A_G is the maximal split central torus of G and M=Z_H(A_G). Enlarged and reduced buildings, full point stabilizers, G(k)^1 and parahorics remain distinct.",
         "In the source form, l/k is a finite Galois extension splitting G and H and x_tilde in enlargedB(G) is absolutely special. The extension may be wild. Choose y1_tilde in enlargedB(H_l) with the full stabilizer of the image of x_tilde contained in the full stabilizer of y1_tilde. Let y_tilde be its unique closest point in the embedded enlargedB(H).",
-        "The two-specialness form over K=F^ur takes F nonarchimedean local and assumes ordinary specialness of the reduced source point x in B(G) over K and of its image in B(G_l) over the given finite Galois extension l/K splitting the chosen maximally split maximal tori of G and H. This form uses §7.9.2 only for that finite Galois splitting extension.",
+        "The Library form of the closest-point implication over K=F^ur takes F nonarchimedean local. It assumes that the reduced source point x is special in B(G) over K and that its image is special in B(G_l) over the given finite Galois extension l/K splitting the chosen maximally split maximal tori of G and H. It uses §7.9.2 in the form IsGaloisScalarExtension for that extension, with v_l(a) = v_K(a)^e for a in K and ramification index e.",
         "Admissible means equivariant on k-points and affine on apartments with the induced cocharacter translation map (14.0.1). For a closed immersion, the metric is induced from H on the cocharacter spaces before claiming isometry (14.2.2). No isometry between unrelated simple-factor metric normalizations is asserted."
       ],
       "conclusion": "The pair (x_tilde,y_tilde) is adapted in the full sense of 14.5.1/14.5.2. In particular adapted pairs exist under the section hypotheses. The target of the closest-point projection is the enlarged base building, confirmed visually at PDF p.539; it is not identified with the entire Galois fixed locus for an arbitrary ramified splitting extension. General-k existence uses the separate 14.7 descent step.",
       "lean_declarations": [
-        "Langlands.Geometry.Building.HenselianAdaptedExistenceStatement"
+        "Langlands.Geometry.Building.HenselianAdaptedExistenceStatement",
+        "Langlands.Geometry.Building.HenselianAdaptedStatement"
       ],
       "modules": [
-        "Langlands.Geometry.Building.Admissible.HenselianAdaptedExistenceStatement"
+        "Langlands.Geometry.Building.Admissible.HenselianAdaptedExistenceStatement",
+        "Langlands.Geometry.Building.Admissible.HenselianAdaptedStatement"
       ],
       "dependencies": [
         "Adapted data are Definition 14.5.1 and Remark 14.5.2, not just a single-point stabilizer inclusion: retain the normalizer-fixed orbit, the apartment map taking x to y, and the stabilizer inclusion at every translate. In reduced coordinates this is G(k)^1_{x+v} contained in M(k)^1_{y+v} for every v in V(S/A_G); in enlarged coordinates use the equivalent full-stabilizer condition for every v in V(S).",
-        "Absolute specialness in Definition 7.11.1(2) supplies the base specialness by the identity extension and the split specialness by the given extension l/K, after identifying the §7.9.2 map with its finite Galois form. Applying the two-specialness result with these premises gives the source form over K.",
+        "Definition 7.11.1(2) supplies the two hypotheses of HenselianAdaptedStatement for an absolutely special point. The identity extension gives the specialness used by Lemma 14.8.3, and the given finite Galois extension l/K gives the specialness used by Lemma 14.8.2 over l. The Library statement therefore implies the source closest-point assertion over K.",
         "For existence with absolutely special source, first choose x by Proposition 7.11.4. Then use boundedness of its full stabilizer over l and the building fixed-point theorem to obtain y1, and apply the closest-point assertion at that x.",
         "Lemma 14.8.2 uses ordinary specialness over the splitting field, root-group lattices and homogeneous polynomial coordinate maps. Strict Henselianity makes G quasi-split by Corollary 2.3.8, so Z_G(S) is a maximal torus. Lemma 14.8.3 uses ordinary specialness over the base field and projects the split adapted point by Proposition 1.1.20. Equivariance for group actions and translations gives the all-translate condition.",
         "Proposition 1.1.20 needs a complete NPC geodesic space and a nonempty closed convex base building. Its projection is unique, continuous and equivariant for isometries preserving that subset setwise. Corrections PDF p.2 prints the insufficient minimizing-sequence estimate d(y1,y2)^2<=2 epsilon(2r+epsilon), contradicted already by X=Y=R, x=0, r=0, epsilon=1 and y1,y2=+-3/4. Independently derive the sufficient bound with coefficient4 from the midpoint inequality. The added continuity proof needs the zero-distance case separately; the division-free bound d(pi(x_n),pi(x))^2<=2(q_n^2-r^2), with q_n=d(x,pi(x_n))->r=d(x,pi(x)), covers that case. These independently derived repairs are implemented in the published nearestPointProjection proof recorded in the Proposition 1.1.20 row. They are not authors' errata and do not construct the required building instance.",
         "For general k, 14.5.6 proves closedness and segment containment of the adapted-y locus. 14.7.1 makes the space of embeddings complete and NPC with evaluation-independent metric; 14.7.2 obtains an equivariant embedding assuming nonemptiness; 14.7.3 applies this to the maximal unramified extension and Chapter 9 descent. Neither convexity alone nor an assumed fixed point proves the needed nonemptiness",
         "Passing from a subgroup to a general homomorphism requires the 14.0 simple-factor lift condition: on every relevant simple factor the lift from G_sc to the simply connected cover of the image is trivial or an isomorphism onto its image. Use the faithfully flat quotient step of 14.1.1 and then the subgroup embedding. This does not give an injective or canonical map for every homomorphism.",
-        "The verified Prop-valued HenselianAdaptedExistenceStatement quantifies over a nonarchimedean local field F, affine connected reductive groups with supplied K-building data, their closed inclusion over K, and the split component of G. It states existence of an adapted pair in the enlarged buildings. Existence with an absolutely special first point and the closest-point implications are separate targets."
+        "HenselianAdaptedExistenceStatement states existence of an adapted pair in the enlarged buildings for a closed inclusion over K with supplied building data and source split component. HenselianAdaptedStatement gives the unique minimizer in the reduced base building of H measured after §7.9.2 scalar extension. In the enlarged product the reduced coordinate of the closest point is this minimizer. The conclusion gives adaptedness for all central coordinates of the source point and the minimizer."
       ],
       "consumer_or_regression": "Test all-translate full stabilizers after projection and after unramified descent, the induced metric choice and central-translation nonuniqueness. No arbitrary positive-depth filtration compatibility or canonical functor on all homomorphisms is claimed.",
       "formal_status": "statement",
-      "publication_commits": ["99e72b4dfc232ebdcd0a238abde573ed941e80e7"],
+      "publication_commits": [
+        "99e72b4dfc232ebdcd0a238abde573ed941e80e7",
+        "cb8f47443a20d5efeb06662c54b05c78204d9941"
+      ],
       "axiom_reports": [],
       "external_code": []
     }
@@ -9773,10 +9778,22 @@ and translations.
 `Langlands.Geometry.Building.HenselianAdaptedExistenceStatement`
 states the existence of an adapted pair over \(K=F^{\mathrm{ur}}\)
 for a closed inclusion, supplied building data and a supplied split
-component of \(G\). Its conclusion is the existential clause of
-Proposition 14.8.4. The closest-point implication and existence
-with an absolutely special first point are separate targets.
+component of \(G\). This is the existential clause of Proposition 14.8.4.
 [Adapted-pair existence statement](../../Langlands/Geometry/Building/Admissible/HenselianAdaptedExistenceStatement.md)
+
+`Langlands.Geometry.Building.HenselianAdaptedStatement` gives the
+closest-point implication over \(K\). It assumes that the source point
+is special in \(B(G)\) and that its image is special in \(B(G_l)\) for
+the given finite Galois splitting extension \(l/K\). The identity
+extension in Definition 7.11.1(2) supplies the first hypothesis for an
+absolutely special point, and the extension \(l/K\) supplies the second.
+These are the specialness hypotheses used by Lemmas 14.8.3 and 14.8.2,
+respectively, so the Library statement implies the source implication
+over \(K\). Its use of the §7.9.2 embedding is confined to this
+finite Galois extension through `IsGaloisScalarExtension`. The unique
+reduced minimizer is the reduced coordinate of the closest point in
+the enlarged product. The conclusion gives adaptedness for every
+choice of central coordinates. [Closest-point statement](../../Langlands/Geometry/Building/Admissible/HenselianAdaptedStatement.md)
 
 For general k, 14.5.6 gives closedness and segment containment of
 the adapted-y locus. Proposition 14.7.1 gives the space of embeddings
