@@ -2067,3 +2067,213 @@ with the discrete spectrum are separate inputs of the reduction of
 Getz–Hahn Theorem 10.5.1.
 [Relative orthogonality transfer](../../Langlands/Global/AdelicRelativeWavePacketOrthogonalityReduction.md),
 [spectral decomposition reduction](../../Langlands/Global/AdelicSpectralDecompositionReduction.md).
+
+## Cuspidal rapid decay and the canonical Hilbert sum
+
+The results in this section and the sections below were checked in Library
+commit `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`.
+
+The positive rational quotient uses \(A_iG(F)\) for a central split torus
+presentation \(i\) whose rational character restriction is injective with
+finite-index image. With right-invariant norm-one Haar, the quotient measure is
+the transport of the norm-one rational quotient measure. The canonical
+specialization uses `canonicalTorus` and `canonicalComponent`. The cuspidal
+spaces use the represented proper parabolics from `ParabolicDynamicStatement`.
+
+| Library theorem | Source and scope |
+| --- | --- |
+| `groupSchemeFullAEL2CuspidalConvolutionRapidDecay` and `groupSchemeFullAEL2SmoothCuspidalRapidDecay` | Getz–Hahn Theorem 9.6.4 and Corollary 9.6.5 (printed p. 264, PDF p. 276). For a closed matrix realization of positive size, one set \(\Omega\subset G(\mathbb A_F)^1\) meets every rational left coset in the norm-one group. On \(\Omega\), every archimedean derivative word of the continuous representative has a bound after multiplication by any nonnegative integer power of `RepresentationGrowth.adelicHeight`. The second theorem uses finite Dixmier–Malliavin factorization for archimedean-smooth, finite-level Hilbert vectors. It supplies smooth slices at a common open finite level and vanishing mass-one proper periods. [Convolution decay](../../Langlands/Automorphic/GroupSchemeFullAEL2CuspidalConvolutionRapidDecayProof.md), [smooth vector decay](../../Langlands/Automorphic/GroupSchemeFullAEL2SmoothCuspidalRapidDecayProof.md) |
+| `groupSchemeFullAEL2CuspidalUniformConvolutionBound` | Getz–Hahn Lemma 9.3.3, (9.13) (printed pp. 247–248, PDF pp. 259–260). For each smooth compactly supported adelic test \(f\), the continuous representative satisfies \(\lvert R(f)\phi(q)\rvert \le C_f\lVert\phi\rVert_2\) at every quotient point. Decay with exponent zero gives boundedness for each \(\phi\). Uniform boundedness applied to the kernel evaluations gives \(C_f\). [Uniform convolution bound](../../Langlands/Automorphic/GroupSchemeFullAEL2CuspidalUniformConvolutionBoundProof.md) |
+| `groupSchemeFullAEL2CuspidalTraceClassFromUniformBound`, `groupSchemeFullAEL2CuspidalCompactness` and `groupSchemeFullAEL2CuspidalSpectral` | Uniform evaluation and finite quotient measure give Hilbert–Schmidt operators. Factorization of smooth tests gives trace class. Approximation by smooth convolutions in \(L^1\) gives compactness of the integrated action for continuous compactly supported weights. The spectral theorem gives closedness of the full almost-everywhere cuspidal subspace, trace class for the smooth tests on \(G(\mathbb A_F)\) and an internal Hilbert sum of irreducibles with finite multiplicities. This is the positive-torus version of Getz–Hahn Theorem 9.1.2 and Corollary 9.1.3 (printed p. 241, PDF p. 253). [Trace class](../../Langlands/Automorphic/GroupSchemeFullAEL2CuspidalTraceClassFromUniformBoundProof.md), [compactness](../../Langlands/Automorphic/GroupSchemeFullAEL2CuspidalCompactnessProof.md), [cuspidal spectral theorem](../../Langlands/Automorphic/GroupSchemeFullAEL2CuspidalSpectralProof.md) |
+
+`groupSchemeCanonicalCuspidalIsotypicDecomposition` transports the compact
+operators through the isometric equivalence of the two quotient actions. It
+gives the irreducible Hilbert sum inside the canonical cuspidal subspace and
+regroups it by unitary equivalence, with finitely many summands per class.
+A split presentation from
+`isSplitComponent_canonicalComponent`, the instances
+`canonical_finiteIndex` and `normOneHaar_isMulRightInvariant_of_connectedReductive`,
+and `groupSchemeFullAEL2CuspidalCompactness` at that torus supply its compactness
+premise. [Canonical isotypic decomposition](../../Langlands/Automorphic/GroupSchemeCanonicalCuspidalIsotypicDecompositionProof.md)
+
+The comparison with classical cusp forms uses Borel–Jacquet §§4.1–4.3
+(printed pp. 194–195, PDF pp. 189–190) for the function space and Getz–Hahn
+Theorem 9.7.3 (printed pp. 265–267, PDF pp. 277–279) for the Hilbert and
+algebraic sum arguments.
+
+- `groupSchemeCanonicalClassicalCuspidalDensity` identifies the closure of
+  the square-integrable classical cuspidal image with the full canonical
+  cuspidal subspace, for the supplied archimedean maximal compact and
+  positive-size closed matrix realization. [Density](../../Langlands/Automorphic/GroupSchemeCanonicalClassicalCuspidalDensityProof.md)
+- `groupSchemeCanonicalCuspidalFiniteVectorComparison` applies to a finite
+  orthogonal family of irreducible invariant subspaces in the canonical
+  cuspidal space. In their sum, the classes from the classical image are
+  exactly the archimedean compact-finite vectors fixed by an open finite
+  adelic subgroup. This is the finite-sum comparison in (9.40) and (9.42).
+  [Finite vectors](../../Langlands/Automorphic/GroupSchemeCanonicalCuspidalFiniteVectorComparisonProof.md)
+- `groupSchemeCanonicalCuspidalAlgebraicDecomposition` applies to any
+  supplied invariant Hilbert sum of the canonical cuspidal subspace.
+  Fixing the open level, cofinite central ideal and finite-dimensional
+  compact profile bounds each classical vector and its projections in
+  one finite-dimensional space. Each classical vector is the finite sum
+  of its projections, all again classical. The pulled-back summands
+  give an internal algebraic direct sum. This is the argument after
+  (9.43). [Algebraic decomposition](../../Langlands/Automorphic/GroupSchemeCanonicalCuspidalAlgebraicDecompositionProof.md)
+
+## Fréchet continuation and truncated \(L^2\) families
+
+`eisensteinMeromorphicContinuation` proves Bernstein–Lapid Theorem 2.3(1)
+in the local Fréchet form of the corollary at the end of §8.6
+(journal p. 226, PDF p. 40). In linear coordinates near each parameter,
+the meromorphic map takes values in a single `UniformGrowthFrechetSpace`,
+with one growth exponent and open finite level and local common
+denominators in that topology. Its underlying continuation agrees with
+the convergent series on the regular region. `eisensteinJointRootHyperplane`
+supplies the separate root-product denominator with a jointly continuous
+numerator holomorphic in the parameter, as used in Lapid's regularity argument.
+[Fréchet continuation](../../Langlands/Global/AdelicEisensteinContinuationProof.md),
+[joint root regularization](../../Langlands/Global/AdelicEisensteinJointRootHyperplaneProof.md)
+
+`eisensteinConstantTerm` gives the convergent formula of Bernstein–Lapid
+Lemma 6.10, (6.17), with the geometric-lemma parabolics.
+`intertwiningMeromorphicContinuation` gives the finite expansions of
+Theorem 2.3(3). `eisensteinFunctionalEquation` and `intertwiningCocycle`
+prove clauses (4) and (5) on the common holomorphy domains of the
+expansions that agree on their convergence regions.
+[Constant terms](../../Langlands/Global/AdelicEisensteinConstantTermProof.md),
+[intertwining continuation](../../Langlands/Global/AdelicIntertwiningContinuationProof.md),
+[functional equation](../../Langlands/Global/AdelicEisensteinFunctionalEquationProof.md),
+[cocycle](../../Langlands/Global/AdelicIntertwiningCocycleProof.md)
+
+`localTruncatedEisensteinFamilyLocallyUniformL2` applies Fréchet continuation
+and the uniform form of the truncation estimate of Arthur 1980, Lemma 1.4.
+For a finite combination of standard Eisenstein series holomorphic on a
+compact set of imaginary parameters, it bounds the norm-one truncated
+\(L^2\) norms uniformly when the truncation parameters range over a compact
+set beyond a common simple-root threshold. For each sufficiently regular
+fixed \(T\), `localTruncatedEisensteinFamilyL2Continuity` gives \(L^2\)
+continuity along the compact imaginary set. The orthogonal \(L^2\) extension
+of sufficiently regular truncation on the norm-one and full quotients is
+`exists_isOrthogonalL2Extension_of_isIwasawaCompact`.
+[Uniform \(L^2\) bound](../../Langlands/Global/AdelicTruncatedEisensteinFamilyLocallyUniformL2Proof.md),
+[continuity](../../Langlands/Global/AdelicTruncatedEisensteinFamilyL2ContinuityProof.md),
+[projection](../../Langlands/Global/AdelicTruncatedEisensteinUniformAsymptoticsReduction.md)
+
+## Lapid's pairing and the spectral decomposition
+
+Lapid 2011 Proposition 1 (printed p. 313, PDF p. 322) gives the uniform
+asymptotics of the truncated pairing on compact sets of relative imaginary
+parameter pairs. `LocalTruncatedEisensteinFamilyUniformAsymptoticsStatement`
+asks for one maximal compact subgroup that satisfies the Iwasawa condition
+for every standard parabolic and the positive-torus compatibility for every
+Siegel setup. Its first property concerns an admissible compact set of pairs
+of full imaginary parameters with equal central components. The parameters
+lie in the respective holomorphy domains for the Eisenstein families and
+intertwining expansions. On the cone of nonnegative combinations of the
+specified strictly positive generators, once the sum of the coefficients
+reaches a common threshold, both truncated families belong to
+\(L^2(G(F)\backslash G(\mathbb A_F)^1,\mu_Q)\) at every pair in the set.
+This includes pairs where a main-term denominator vanishes. At pairs where
+all the denominators are nonzero, the difference between the truncated
+pairing and the main term has a compact-uniform exponential bound in the
+sum of the coefficients.
+
+The second property concerns one family and a compact set \(C\) of
+imaginary coordinates in its holomorphy domain. For each fixed truncation
+parameter beyond a common simple-root threshold, the truncated family is
+jointly almost everywhere strongly measurable for
+\((\mathrm{volume}\!\restriction_C)\times\mu_Q\), with \(\mu_Q\) the
+quotient measure of the supplied norm-one Haar measure. For every coordinate
+in \(C\) the truncation belongs to \(L^2(\mu_Q)\), and the integral of its
+squared absolute value has one bound for all coordinates in \(C\). The
+Library proves these conclusions for a compact subgroup with the specified
+compatibilities via `localTruncatedEisensteinFamilyJointMeasurability`
+and `localTruncatedEisensteinFamilyLocallyUniformL2`. The latter uses
+Arthur 1980, Lemma 1.4 (printed pp. 95–96, PDF pp. 10–11) and gives the
+bound also uniformly over compact sets of sufficiently regular
+truncation parameters in linear coordinates.
+[Joint measurability](../../Langlands/Global/AdelicTruncatedEisensteinFamilyJointMeasurabilityProof.md),
+[uniform square integrability](../../Langlands/Global/AdelicTruncatedEisensteinFamilyLocallyUniformL2Proof.md)
+
+`localTruncatedEisensteinFamilyUniformInnerProduct_of_asymptotics` adds the
+proved orthogonal projection property to this full proposition.
+
+The general-position remainder has its own proposition
+`LocalTruncatedEisensteinFamilyRemainderGeneralPositionStatement`. It
+specifies one common compact subgroup and uniform control of the
+polynomial-exponential remainder on the compact parameter set. The
+reduction `localTruncatedEisensteinFamilyRemainderPolyExpReductionStatement`
+uses that premise, `polynomialExponentialLimit` and truncated \(L^2\)
+continuity to extend the remainder description to all pairs in the
+admissible compact set where every main-term denominator is nonzero.
+The displayed main-term quotients are continuous there. In Lapid's
+second limit in §7 (printed pp. 324–325, PDF pp. 333–334), smoothness of the
+summed main term gives the extension to arbitrary imaginary pairs in his
+relative parameter spaces.
+[General-position remainder](../../Langlands/Global/AdelicTruncatedEisensteinFamilyRemainderGeneralPositionStatement.md),
+[extension](../../Langlands/Global/AdelicTruncatedEisensteinFamilyRemainderPolyExpReduction.md),
+[uniform asymptotics statement](../../Langlands/Global/AdelicTruncatedEisensteinFamilyUniformAsymptoticsStatement.md)
+
+`wavePacketMainTermLimit` gives the limit along a deep truncation ray
+of Lapid's integrated main terms (§8, printed p. 328, PDF p. 337).
+The same module proves `intertwiningSquareIntegrableExpansion` and
+`intertwiningImaginaryUnitarity`. The latter is the Gram identity for
+holomorphically continued finite expansions on square-integrable inducing
+forms, with compatible Iwasawa Haar measures and transported coordinates,
+as in Mœglin–Waldspurger IV.3.12.
+[Main-term limit and intertwining theorems](../../Langlands/Global/LocalWavePacketMainTermLimitProof.md)
+
+Given the uniform truncated pairing, `localWavePacketInnerProduct_of_standardInputs`
+uses the main-term limit, standardization, continuation and the finite
+intertwining expansions to obtain Lapid's Proposition 2 for packets
+regular near their support. This local pairing feeds both of the following
+arguments.
+
+- `wavePacketInnerProduct_of_local` yields the full pairing of Proposition 2
+  for globally regular packet data. With `inducedInnerProductIntegrable`,
+  `wavePacketIsometry_of_innerProduct` gives the weighted isometry of
+  Theorem 2 for the finite Weyl-compatible families and the specified
+  measure-preserving coordinate changes. The full pairing also gives
+  relative non-associate orthogonality through `eisensteinRegularParameter`,
+  `LeftCosetSpace.productQuotientMeasure` and `relativeWavePacketDescent`.
+  [Local pairing](../../Langlands/Global/LocalWavePacketStandardLimitProof.md),
+  [weighted isometry](../../Langlands/Global/AdelicWavePacketIsometryReduction.md),
+  [relative orthogonality](../../Langlands/Global/AdelicRelativeWavePacketOrthogonalityReduction.md)
+- `localWavePacketNormBoundReduction` uses the local pairing and the
+  intertwining and Gram theorems to obtain the smooth packet bound.
+  `boundedWavePacket_of_local` gives the corresponding bound for bounded
+  measurable coefficients supported in the regular set of Lapid's Lemma 10.
+  With the joint root regularization and the Iwasawa measure existence
+  theorem, `eisensteinImaginaryAxisHolomorphyReduction` uses that bound
+  to give Proposition 6. The holomorphy feeds `eisensteinImaginaryContinuationBridge`.
+  This continuation, the functional equation and the finite intertwining
+  expansions give relative association through `relativeWavePacketAssociation_of_inputs`.
+  [Packet norm](../../Langlands/Global/LocalWavePacketNormBoundReduction.md),
+  [bounded packets](../../Langlands/Global/BoundedWavePacketReduction.md),
+  [imaginary-axis holomorphy](../../Langlands/Global/AdelicEisensteinImaginaryHolomorphyReduction.md),
+  [association](../../Langlands/Global/AdelicRelativeWavePacketAssociationReduction.md)
+
+For completeness, `wavePacketCompleteness_of_reduction` uses
+`spectralWitness` (Delorme 2023 Lemma 7.10) and the propositions
+`WavePacketRapidDecayStatement`, `WavePacketOrthogonalTranslationStatement`
+and `TemperedWavePacketVanishingStatement`. They express the remaining
+Schwartz estimate, invariance of the orthogonal complement and
+tempered vanishing parts of the proof of Delorme's Theorem 7.9.
+`relativeWavePacketCompleteness_of_full` composes full completeness and
+the rapid decay estimate to give relative completeness.
+[Completeness reduction](../../Langlands/Global/AdelicWavePacketCompletenessReduction.md),
+[relative completeness](../../Langlands/Global/AdelicRelativeWavePacketCompletenessComposition.md)
+
+`groupParabolicSpectrum` proves that the whole-group parabolic packet
+space is the discrete spectrum of \(L^2([G])\). Here the relative
+parameter space is zero. From the full
+`LocalTruncatedEisensteinFamilyUniformAsymptoticsStatement` and the three
+completeness inputs just listed, the arguments above give relative
+orthogonality, association and completeness.
+`spectralDecomposition_of_reduction` applies these three conclusions and
+`groupParabolicSpectrum` to obtain `SpectralDecompositionStatement`
+(Getz–Hahn Theorem 10.5.1). `SpectralTransformStatement` has its own
+reduction for the extension from smooth families to the Hilbert parameter
+space and the closed packet span. [Whole-group spectrum](../../Langlands/Global/AdelicGroupParabolicSpectrumProof.md),
+[spectral decomposition](../../Langlands/Global/AdelicSpectralDecompositionReduction.md),
+[spectral transform](../../Langlands/Global/AdelicSpectralTransformReduction.md)
