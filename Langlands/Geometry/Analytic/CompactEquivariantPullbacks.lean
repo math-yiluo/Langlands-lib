@@ -60,6 +60,7 @@ structure CompactContinuousPullbackData where
 and the explicit pullback-continuity prerequisite. -/
 def compactContinuousPullback
     (hgeom : CompactQuasiEtalePullbacksStatement.{u, v} (K := K))
+    [UnivLE.{u, v}]
     (hcont : CompactPullbackActionContinuityStatement.{u, v, z} (K := K) (G := G))
     (hB : IsCompactSpace B.left) (hU : IsCompactSpace U.left)
     (hV : IsCompactSpace V.left) (σB : G →* Aut B.left)

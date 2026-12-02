@@ -99,6 +99,8 @@ variable [FiniteDimensional ℝ A] [CompleteSpace E]
 /-- The genuine smooth restriction to a closed invariant Banach subspace is
 a closed embedding onto the smooth vectors with values in the subspace. -/
 def SmoothBanachRestrictionStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
   IsContinuousRepresentation R → IsClosed (U : Set E) →
     IsContinuousRepresentation S ∧
     ∃ T : DerivativeSmoothVectors I S →L[ℂ] DerivativeSmoothVectors I R,

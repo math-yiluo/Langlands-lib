@@ -20,12 +20,15 @@ variable {X U X' U' Y Z : Type*} [TopologicalSpace X] [TopologicalSpace U]
 /-- Restrict a descent pushforward on both source factors and extend its target,
 transporting its distribution tensor identity on product tests. -/
 def RestrictedDescentPushforwardStatement
-    {a : X' → X} (_ha : IsOpenEmbedding a) {b : U' → U} (hb : IsOpenEmbedding b)
-    {j : Y → Z} (hj : IsOpenEmbedding j) (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
-    (ω : Measure U) (ν : Measure Z) (p : X × U → Y)
+    {X U X' U' Y Z : Type*} [TopologicalSpace X] [TopologicalSpace U] [TopologicalSpace X']
+    [TopologicalSpace U'] [TopologicalSpace Y] [TopologicalSpace Z] [T2Space X] [T2Space U]
+    [T2Space Z] [MeasurableSpace X] [MeasurableSpace U] [MeasurableSpace X'] [MeasurableSpace U']
+    [MeasurableSpace Y] [MeasurableSpace Z] [BorelSpace X] [BorelSpace U] [BorelSpace X']
+    [BorelSpace U'] [BorelSpace Y] [BorelSpace Z] {a : X' → X} (_ha : IsOpenEmbedding a)
+    {b : U' → U} (hb : IsOpenEmbedding b) {j : Y → Z} (hj : IsOpenEmbedding j) (μ : Measure X)
+    [IsFiniteMeasureOnCompacts μ] (ω : Measure U) (ν : Measure Z) (p : X × U → Y)
     (P : SchwartzBruhat (X × U) →ₗ[ℂ] SchwartzBruhat Y) (D : Distribution Z) (T : Distribution U)
-    [BorelSpace (X × U)] [BorelSpace (X' × U')]
-    [SFinite μ] [SFinite ω] [SFinite (ω.comap b)] : Prop :=
+    [BorelSpace (X × U)] [BorelSpace (X' × U')] [SFinite μ] [SFinite ω] [SFinite (ω.comap b)] : Prop :=
   IsClosed (range j) → SchwartzBruhat.IsTestPushforward (μ.prod ω) (ν.comap j) p P →
   (D.comp (openEmbeddingTestExtension hj)).comp P = Distribution.tensor (Distribution.ofMeasure μ) T →
   ∃ Q : SchwartzBruhat (X' × U') →ₗ[ℂ] SchwartzBruhat Z,

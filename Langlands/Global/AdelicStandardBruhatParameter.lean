@@ -56,7 +56,12 @@ variable (n : normalizerPoints fam.i) (c : fam.M J ⟶ fam.M I₁) (π : fam.P J
 
 /-- The affine exponent of a surviving Bruhat term has linear part given
 by the actual Weyl transport of restriction of the original parameter. -/
-def StandardBruhatParameterStatement : Prop :=
+def StandardBruhatParameterStatement
+    {F : Type u} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    (fam : StandardParabolicFamily F G) (I I₁ J : StandardIndex F G fam.i fam.ν)
+    (f : fam.P I₁ ⟶ fam.P I) (n : normalizerPoints fam.i) (c : fam.M J ⟶ fam.M I₁)
+    (π : fam.P J ⟶ fam.M J) : Prop :=
   f ≫ fam.p I = fam.p I₁ → fam.l J ≫ π = 𝟙 (fam.M J) →
   IsWeylConjugation (fam.p I₁) (fam.l I₁) (fam.p J) (fam.l J) n.val c →
   ∀ lam : ComplexCharacterParameter F (fam.P I),

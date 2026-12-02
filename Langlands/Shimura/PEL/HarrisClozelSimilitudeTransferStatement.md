@@ -1,8 +1,28 @@
 # Clozel's transfer to the similitude group and the occurrence in the middle degree
 
-This module states two inputs of the geometric endpoint
+> **Superseded.** `IsClozelSimilitudeTransfer` takes the ordinary Kottwitz polynomial
+> `IsKottwitzPolynomial` in its matching clause at the chart places, and so do
+> `ClozelSimilitudeTransferStatement` and `ClozelMiddleDegreeOccurrenceStatement`, which
+> are built from it. The ordinary action on the Harris cohomology tower uses
+> `g ↦ op(g⁻¹)` on right frame transporters, and for this action Kottwitz's polynomial
+> is `IsKottwitzFramePolynomial`
+> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The declarations
+> to use are `RightFrame.IsClozelSimilitudeTransfer`,
+> `RightFrame.ClozelSimilitudeTransferStatement` and
+> `RightFrame.ClozelMiddleDegreeOccurrenceStatement`
+> ([RightFrame/HarrisClozelSimilitudeTransferStatement](RightFrame/HarrisClozelSimilitudeTransferStatement.md)).
+> The three are kept as published. `IsClozelSimilitudeTransfer` is a predicate defined in
+> this module, which the two statements assert in their conclusions; the module contains
+> no proof that it is satisfied for the required data. The two statements are not proved.
+> None of the three is a step of the route to Harris's Theorem 1.2;
+> `clozelSimilitudeTransfer_of_middleDegreeOccurrence` below relates the old-frame
+> statements. The notice does not concern `CMHarrisMiddleDegreeOccurs`, which involves
+> no Kottwitz polynomial; the right-frame module uses it as it is.
+
+This module states the old-frame forms of two inputs of the geometric endpoint
 `Langlands.GaloisRepresentation.HarrisEvenGeometricMultiplicityStatement` of Harris's
-Theorem 1.2 with multiplicity: Clozel's transfer of a conjugate self-dual cuspidal class
+Theorem 1.2 with multiplicity (the route to the endpoint uses the right-frame forms; see
+the notice above): Clozel's transfer of a conjugate self-dual cuspidal class
 to the similitude group of a division algebra with involution, with the unramified
 matching at the good places, and the occurrence of the transferred finite part in the
 middle degree of the cohomology of the CM Shimura tower. It proves that the second
@@ -40,10 +60,11 @@ by `θ : ℂ → ℚ̄_{p₀}` through it.
     every prime `p₀ ∉ S₁` at which `F` is unramified, for every unramified chart at `p₀`
     whose level is the `p₀`-component of `U`, every local component `π_{p₀}` of `πf`
     (`πf ≅ π_{p₀} ⊗ π^{p₀}`), every `θ` and the place `w = v_θ` outside the exceptional set
-    of `s`: `π_{p₀}` is spherical for the chart (`IsSphericalIrreducible` over `K̄`); a
-    Kottwitz polynomial `P(π_{p₀}, F_w)` exists (`IsKottwitzPolynomial` for Kottwitz's
-    function `C.hodgeFunction` of the charts, for some square root of `p₀` in `K̄`); and
-    every Kottwitz polynomial `P ∈ K[X]` satisfies, for every uniformizer `ϖ_w` of `F_w`,
+    of `s`: `π_{p₀}` is spherical for the chart (`IsSphericalIrreducible` over `K̄`); an
+    ordinary Kottwitz polynomial exists (`IsKottwitzPolynomial` for Kottwitz's
+    function `C.hodgeFunction` of the charts, for some square root of `p₀` in `K̄`; see
+    the notice above); and every ordinary Kottwitz polynomial `P ∈ K[X]` satisfies, for
+    every uniformizer `ϖ_w` of `F_w`,
 
     ```
     roots of j(P) = { q_w^{(n−1)/2} · μ_w(ϖ_w) · tᵢ },

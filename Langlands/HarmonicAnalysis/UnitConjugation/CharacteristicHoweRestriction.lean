@@ -87,8 +87,9 @@ def CharacteristicConicFiniteness (F : Type*) [NontriviallyNormedField F] [Norme
 
 /-- A distribution with large-center vanishing outside the characteristic cone
 agrees on the enlarged lattice with a compact-conjugacy-supported distribution. -/
-def CharacteristicHoweRestrictionStatement (F : Type*) [NontriviallyNormedField F] [NormedAlgebra F A]
-    [FiniteDimensional F A] (d : F) : Prop :=
+def CharacteristicHoweRestrictionStatement (F : Type*) {A : Type*} [NontriviallyNormedField F]
+    [NormedRing A] [NormedAlgebra F A] [FiniteDimensional F A] [CompleteSpace F]
+    [IsUltrametricDist F] [ProperSpace A] [IsUltrametricDist A] (d : F) : Prop :=
   (∃ ω : Set A, IsCompact ω ∧ {x | characteristicSize F x ≤ 1} ⊆ conjugationSaturation ω) →
   CharacteristicConicFiniteness (A := A) F → 1 < ‖d‖ →
   ∃ δ > (0 : ℝ), ∀ (L : AddSubgroup A) (hLo : IsOpen (L : Set A)) (hLc : IsCompact (L : Set A)),

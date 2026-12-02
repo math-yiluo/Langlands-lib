@@ -43,6 +43,9 @@ variable (r) in
 Whittaker intertwiner, gives paired finite Whittaker and compact-pairing expansions. The
 compact group `K` maps onto the orthogonal group. -/
 def RealLocalCompactProjectionReductionStatement : Prop :=
+  have := ‹IsTopologicalGroup K›;
+  have := ‹CompactSpace K›;
+  have := ‹BorelSpace K›;
   ∀ (iK : K →* G), Continuous iK → (∀ k, iK k ∈ unitaryCompact ℝ (r + 1)) →
     (∀ g ∈ unitaryCompact ℝ (r + 1), ∃ k, iK k = g) →
   ∀ (ds : List RealBlock) (a : ℝˣ) (μ : Measure K), μ.IsHaarMeasure →

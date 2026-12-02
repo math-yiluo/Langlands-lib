@@ -81,7 +81,9 @@ omit [Fintype ι] [DecidableEq ι] in
 /-- The coordinate form of Delorme (7.26). A dominant increment cuts out a
 translated negative cone. Its points have a unique lower-rank negative face
 and complementary closed chamber satisfying the upper cutoff. -/
-def TruncatedBasisConePartitionStatement : Prop :=
+def TruncatedBasisConePartitionStatement
+    {E : Type*} [AddCommGroup E] [Module ℝ E] {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (b : Module.Basis ι ℝ E) (B : LinearMap.BilinForm ℝ E) : Prop :=
   (∀ x y, B x y = B y x) → (∀ x, x ≠ 0 → 0 < B x x) →
   (∀ i j, i ≠ j → B (b i) (b j) ≤ 0) →
   ∀ (I : Set ι) (s : E), (∀ j, 0 ≤ B s (b j)) → ∀ x : E,

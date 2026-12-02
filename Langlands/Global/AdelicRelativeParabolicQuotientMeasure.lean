@@ -230,7 +230,8 @@ theorem measurable_normOneRelativeParabolicQuotientCoordinates
 
 /-- The relative split Iwasawa measure before restriction to a particular shell. The radical
 and intrinsic Levi measures are restricted to strict principal fundamental domains. -/
-def RelativeParabolicQuotientMeasureStatement (hK : IsIwasawaCompact p K) (dn : Measure N) : Prop :=
+def RelativeParabolicQuotientMeasureStatement (hK : IsIwasawaCompact p K) (dn : Measure N)
+    [dn.IsHaarMeasure] : Prop :=
   ∃ μA : Measure B, μA.IsHaarMeasure ∧ SigmaFinite μA ∧
     haarQuotientMeasure ΓG (isDiscrete_parabolicRationalNormOneSubgroup p) =
       Measure.map (normOneRelativeParabolicQuotientCoordinates p iU l hU a hM ha hK.isCompact)
@@ -241,7 +242,8 @@ def RelativeParabolicQuotientMeasureStatement (hK : IsIwasawaCompact p K) (dn : 
 /-- The norm-one group and its rational parabolic quotient use the same split Haar measure.
 The quotient formula restricts the radical and the intrinsic Levi to principal fundamental
 domains. -/
-def RelativeParabolicMeasureStatement (hK : IsIwasawaCompact p K) (dn : Measure N) : Prop :=
+def RelativeParabolicMeasureStatement (hK : IsIwasawaCompact p K) (dn : Measure N)
+    [dn.IsHaarMeasure] : Prop :=
   ∃ μA : Measure B, μA.IsHaarMeasure ∧ SigmaFinite μA ∧
     MeasurePreserving (normOneRelativeParabolicGroupCoordinates p iU l hU a hM ha hK.isCompact)
       ((dn.prod ((μA.withDensity (relativePositiveDensity p l a)).prod (Measure.haar : Measure M₁))).prod

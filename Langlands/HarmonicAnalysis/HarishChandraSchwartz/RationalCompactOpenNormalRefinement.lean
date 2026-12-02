@@ -23,6 +23,7 @@ variable {X : Type uX} [Group X] [TopologicalSpace X] [IsTopologicalGroup X]
 open `H` admits a compact open subgroup below both `H` and `K`, normal in `K`.
 This is a conclusion, not part of the data of a chosen compact subgroup. -/
 def CompactOpenNormalRefinementStatement (K : OpenSubgroup X) : Prop :=
+  have := ‹IsTopologicalGroup X›;
   ∀ (H : Subgroup X), IsOpen (H : Set X) → IsCompact (H : Set X) →
     ∃ L : CompactOpenSubgroup X,
       L.toSubgroup ≤ H ∧ L.toSubgroup ≤ K.toSubgroup ∧
@@ -54,7 +55,6 @@ theorem compactOpenNormalRefinement (K : OpenSubgroup X)
   rw [hLN]
   exact N.isNormal'
 
-omit [IsTopologicalGroup X] in
 /-- An antitone support-index family is finite at arbitrary compact open
 levels if it is finite at compact open levels contained and normal in `K`. -/
 theorem finite_of_compactOpenNormalRefinement {A : Type uA}

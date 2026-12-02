@@ -111,6 +111,7 @@ variable (C : CompactFactors F G (Standard.unipotentScheme fam.i fam.ν ∅)
 imaginary axis to tend to zero along a strictly dominant nonzero coroot ray. The input
 is the exponential comparison at the identity central translate. -/
 def RelativeRegularizedPacketLimitStatement : Prop :=
+  have := ‹IsClosedImmersion (fam.p J).hom.hom.left›;
   EisensteinMeromorphicContinuationStatement.{0} → WavePacketRapidDecayStatement →
   C.compactSubgroup = K → ArthurTruncation.IsRationalCovering C →
   (∀ y : Y, ∃ T, y ∈ fam.truncationRegion hK C T₀ T) →

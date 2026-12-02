@@ -70,6 +70,8 @@ private theorem compact_forward_conjugator_support (h : SchwartzBruhat A)
 locally constant on compact parameter sets and agrees there with all sufficiently
 large compact-exhaustion truncations. -/
 def EllipticTruncationStabilizationStatement : Prop :=
+  have := ‹CharZero F›;
+  have := ‹IsSemisimpleRing A›;
   ∀ [MeasurableSpace Q] [BorelSpace Q] (ν : Measure Q) [IsFiniteMeasureOnCompacts ν]
     (h : SchwartzBruhat A) (C : CompactExhaustion Q) (K : Set A), IsCompact K →
     K ⊆ {y | y ∈ regularSet F A ∧ IsEllipticElement y} →

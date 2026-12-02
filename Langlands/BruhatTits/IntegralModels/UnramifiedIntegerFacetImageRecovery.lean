@@ -131,7 +131,14 @@ theorem unramifiedIncidentParabolicImage_injective
 
 /-- Explicit inputs for faithful actual quotient-image order and parabolicity
 on the full incident facets of the maximal-unramified integer building. -/
-def UnramifiedIntegerFacetImageRecoveryStatement : Prop :=
+def UnramifiedIntegerFacetImageRecoveryStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {H : GroupScheme (Spec (CommRingCat.of (UnramifiedClosure F)))} [IsAffineHom H.X.hom]
+    (E : UnramifiedZeroDatum F H) (C : MaximalUnramified.BuildingData F H) {R : Type u} [CommRing R]
+    [IsDomain R] [Algebra R (UnramifiedClosure F)] [IsFractionRing R (UnramifiedClosure F)]
+    (M : IntegerFacetModelData C R) [HenselianLocalRing R]
+    [IsAlgClosed (IsLocalRing.ResidueField R)] (Fc : C.BuildingFacet)
+    (Q : SpecialFibreQuotientData (M.model Fc)) : Prop :=
   (∀ J : C.BuildingFacet,
     (M.model J).neutral.integralPoints = E.zeroPoints ⊓ C.pointwiseFixer J.val) →
   Q.IsReductiveQuotient →

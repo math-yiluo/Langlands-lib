@@ -27,6 +27,9 @@ local notation:max "D" R:max => DerivativeSmoothVectors I R
 kernel quotient and image closure. The middle map is injective with dense image.
 Its surjectivity is equivalent to the closedness of the original image. -/
 def SmoothRangeFactorizationStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
+  have := ‹CompleteSpace F›;
   IsContinuousRepresentation R → IsContinuousRepresentation S →
     ∀ (T : D R →L[ℂ] D S),
       (∀ g v, T (representation I R g v) = representation I S g (T v)) →

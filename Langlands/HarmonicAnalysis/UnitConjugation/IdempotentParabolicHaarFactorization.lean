@@ -22,8 +22,12 @@ variable [TopologicalSpace A] [MeasurableSpace A] [MeasurableSpace Aˣ]
   [MeasurableSpace (Subalgebra.centralizer F ({e} : Set A))ˣ]
 
 /-- Haar factorization in Levi, upper-corner and compact-group coordinates. -/
-def IdempotentParabolicHaarFactorizationStatement (he : IsIdempotentElem e) (K : OpenSubgroup Aˣ)
-    (μG : Measure Aˣ) (μM : Measure Leviˣ) (μU : Measure Upper) : Prop :=
+def IdempotentParabolicHaarFactorizationStatement [FiniteDimensional F A] [IsTopologicalRing A]
+    [T2Space A] [LocallyCompactSpace A] [SecondCountableTopology A] [BorelSpace A]
+    [BorelSpace Aˣ] [BorelSpace (Subalgebra.centralizer F ({e} : Set A))ˣ]
+    (he : IsIdempotentElem e) (K : OpenSubgroup Aˣ)
+    (μG : Measure Aˣ) [μG.IsHaarMeasure] (μM : Measure Leviˣ) [μM.IsHaarMeasure] [SFinite μM]
+    (μU : Measure Upper) [μU.IsAddHaarMeasure] [SFinite μU] : Prop :=
   ∃ c : ℝ≥0∞, c ≠ 0 ∧ c ≠ ∞ ∧
     (μM.prod (μU.prod (μG.comap (K.toSubgroup.subtype : K →* Aˣ)))).map
       (fun p : Leviˣ × (Upper × K) =>

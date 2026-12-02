@@ -71,6 +71,7 @@ def paddedPairCoefficient (m : ℕ) (h : ∀ i, m ≤ n i) (L : D →L[ℂ] ℂ)
 /-- A smooth real Whittaker pair raises the common quotient rank by one. The compact bottom-row
 weights can be absorbed if one of the ambient ranks is still strictly larger. -/
 def RealPairedRankRaisingStepStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   ∀ (r : ℕ) (D₀ : RealQuotientMeasureData r) (D₁ : RealQuotientMeasureData (r + 1))
     (_ν : AdditiveHaarMeasure ℝ) (ρ : Measure Tail) [SigmaFinite ρ] [ρ.IsHaarMeasure] [ρ.IsMulRightInvariant],
     ρ ≠ 0 → ∃ c : ℝ, 0 < c ∧

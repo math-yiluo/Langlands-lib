@@ -103,6 +103,20 @@ The finite-adelic representation \(\pi_f\) is admissible and absolutely
 irreducible over \(K\). [Kottwitz hypotheses](../../Langlands/Shimura/PEL/HarrisTaylorCMKottwitzStatement.md),
 [labelled hypotheses](../../Langlands/Shimura/PEL/HarrisCMLabelledMultiplicityStatement.md)
 
+The pinned Kottwitz statement and middle-degree bridge take the ordinary
+polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on
+the cohomology tower uses \(g\mapsto\mathrm{op}(g^{-1})\) on right frame
+transporters, and for this action Kottwitz's polynomial is
+`IsKottwitzFramePolynomial`. Library commit
+`2e0527582fc96225ec444421dd86ca7f88f300cc`, later than the pin above, holds the
+statements with this polynomial, `RightFrame.CMHarrisKottwitzLambdaAdicStatement`
+and `RightFrame.HarrisKottwitzMiddleDegreeStatement` in namespace
+`Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`; in them the central scalars
+act by \(t^{w}\). These are the forms to use for the action of the tower.
+[Frame polynomial](../../Langlands/Shimura/Unitary/KottwitzFramePolynomial.md),
+[right-frame Kottwitz comparison](../../Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzStatement.md),
+[right-frame middle degree](../../Langlands/Shimura/PEL/RightFrame/HarrisKottwitzMiddleDegreeStatement.md)
+
 For the geometric input to labelled multiplicity, Harris–Taylor III.2,
 p. 98, writes an irreducible algebraic representation \(\xi\) over the
 algebraic coefficient field as a summand of

@@ -100,6 +100,8 @@ variable {K : Subgroup (AdelicGroupPoints F G)} {KM : Subgroup (AdelicGroupPoint
 /-- At a point of the target Levi followed by an ambient compact element, a relative series
 of twisted sections is the actual Eisenstein series of the restriction to that Levi. -/
 def RelativeEisensteinLeviRestrictionStatement : Prop :=
+  have := ‹IsAffine t.P.X.left›;
+  have := ‹IsClosedImmersion t.p.hom.hom.left›;
   j ≫ fam.p L = t.p ≫ fam.l J ≫ fam.p J →
   KM ≤ K.comap (ι).toMonoidHom →
   ∀ (f : Fun), IsLeftInvariantUnder F G

@@ -72,6 +72,7 @@ private theorem quotient_endomorphism (Q : D R →L[ℂ] D S) (s : D R →L[ℂ]
 subspaces of its compact-finite kernel have admissibility and smooth comparison. -/
 def RealSmoothNilpotentClosedRangeStatement (d : D S →L[ℂ] D S) (hS : IsContinuousRepresentation S)
     (hDG : equivariant d) : Prop :=
+  have := ‹CompleteSpace F›;
   let s := compactFiniteMap d (fun k x => hDG (Unitary.toUnits k) x)
   let ψ := RealSmoothGK.lieAction n S hS
   IsNilpotent d.toLinearMap →
@@ -208,6 +209,7 @@ private theorem nilpotentClosedRange_of_boundary
 with the shift range is closed when the boundary takes values in an algebraic
 submodule all of whose irreducible subquotients have smooth comparison. -/
 def RealSmoothReciprocalQuotientStatement : Prop :=
+  have := ‹CompleteSpace F›;
   IsContinuousRepresentation R → IsContinuousRepresentation S → IsContinuousRepresentation A →
   IsAdmissibleGKModule ρ → WellFoundedLT (GKStableSubspaces ρ π) → WellFoundedGT (GKStableSubspaces ρ π) →
   ∀ (e : V ≃ₗ[ℂ] KF A), IsSmoothGKIntertwiner ℝ n A ρ π ((KF A).subtype.comp e.toLinearMap) →

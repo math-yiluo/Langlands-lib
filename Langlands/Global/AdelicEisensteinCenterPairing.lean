@@ -143,6 +143,7 @@ local notation "pair(" t "," w ")" => (fun x => test w x * starRingEnd ℂ (E t 
 carries the transposed central action `D`. The integrated adjoint identity supplies a varying
 polynomial eigenvalue of the functional along the imaginary line. -/
 def EisensteinCenterPairingStatement : Prop :=
+  have := ‹FiniteDimensional ℂ V›;
   0 < p.natDegree →
   (∀ (t : ℝ) (w : V), Integrable pair(t, w) dX) →
   (∀ᶠ t : ℝ in 𝓝 0, ∀ w : V,

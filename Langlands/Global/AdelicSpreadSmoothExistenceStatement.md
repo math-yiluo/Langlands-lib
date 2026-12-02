@@ -12,8 +12,9 @@ This module states propositions and supplies no proofs.
 ## Exact objects and conclusions
 
 The two `SpreadMorphismPropertyExistenceStatement` definitions are proposition
-templates, parameterized by a property `P` of actual scheme morphisms. They
-make no assertion that every property can be spread.
+templates, parameterized by a property `P` of actual scheme morphisms that
+respects isomorphisms (the instance argument `[P.RespectsIso]`). They make no
+assertion that every property can be spread.
 
 Each template quantifies over two separated finite-type schemes `Y`, `W`
 over the original field, a morphism `g : Y ⟶ W` over that field, an initial
@@ -38,7 +39,8 @@ may be nonaffine; no model is an input.
 For each arithmetic branch, `SpreadSmoothExistenceStatement` asserts this
 existence template for smoothness, and, for every fixed natural number
 `d`, for the conjunction of smoothness and
-`NonemptyGeometricallyConnectedPureDimensionFibers d`. In the second
+`NonemptyGeometricallyConnectedPureDimensionFibers d`; each clause is stated
+for every instance that the property respects isomorphisms. In the second
 clause a single pair of models and a single model morphism satisfy both
 properties. No single finite level is required to work for every morphism
 or every dimension.

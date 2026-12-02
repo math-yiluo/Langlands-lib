@@ -33,7 +33,14 @@ variable {A : Type w} [Group A] [TopologicalSpace A] [IsTopologicalGroup A]
 
 /-- With product Haar measure, a convolution power of a finite tensor is the tensor
 of the local powers with the same exponent. -/
-def FiniteProductSmoothingPowersStatement : Prop :=
+def FiniteProductSmoothingPowersStatement
+    {ι : Type u} [Fintype ι] {G : ι → Type v} [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)]
+    [∀ i, IsTopologicalGroup (G i)] [∀ i, MeasurableSpace (G i)] [∀ i, BorelSpace (G i)]
+    [∀ i, T2Space (G i)] [∀ i, LocallyCompactSpace (G i)] [∀ i, SecondCountableTopology (G i)]
+    (μ : (i : ι) → Measure (G i)) [∀ i, (μ i).IsHaarMeasure] {A : Type w} [Group A]
+    [TopologicalSpace A] [IsTopologicalGroup A] [MeasurableSpace A] [BorelSpace A] [T2Space A]
+    [LocallyCompactSpace A] [SecondCountableTopology A] (m : Measure A) [m.IsHaarMeasure]
+    (e : A ≃ₜ* (∀ i, G i)) (f : (i : ι) → G i → ℂ) : Prop :=
   m.map e = Measure.pi μ →
   (∀ i, Continuous (f i)) → (∀ i, HasCompactSupport (f i)) →
   ∀ k : ℕ, positiveConvolutionPower m (fun x => ∏ i, f i (e x i)) k =

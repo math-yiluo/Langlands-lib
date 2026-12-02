@@ -111,7 +111,8 @@ variable [TopologicalSpace D] (O : Subring D) (v : AbsoluteValue D ℝ)
 
 /-- A compact open unit ball gives compact Iwasawa factorization for every idempotent
 parabolic of a matrix algebra over a division ring. -/
-def DivisionMatrixParabolicIwasawaStatement : Prop :=
+def DivisionMatrixParabolicIwasawaStatement {D : Type u} [DivisionRing D] [TopologicalSpace D]
+    (O : Subring D) (v : AbsoluteValue D ℝ) [IsTopologicalRing D] [T2Space D] : Prop :=
   IsCompact (O : Set D) → IsOpen (O : Set D) → (∀ a : D, a ∈ O ↔ v a ≤ 1) →
     ∀ (n : ℕ) (e : squareMatrix (D := D) n), IsIdempotentElem e →
       ∃ K : OpenSubgroup (squareMatrix (D := D) n)ˣ,

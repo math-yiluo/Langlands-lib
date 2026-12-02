@@ -236,6 +236,8 @@ theorem exists_conj_twist_character {E : Type*} [Field E] [Algebra F E] [Module 
 
 /-- The twisting-character normalization for a fixed simple stratum and defining sequence. -/
 def TwistNormalizationStatement (S : Stratum 𝒪[F] F V) (q : S.DefiningSequenceChoice) : Prop :=
+  have := ‹IsNonarchimedeanLocalField F›;
+  have := ‹TopologicalSpace F›;
   S.IsSimple → S.r = 0 →
     ∀ (i : ℕ), (i : ℤ) + 1 < S.n →
       (((i + 1 : ℕ) : ℤ) : WithTop ℤ) < simpleCriticalDepth S.chain S.b →

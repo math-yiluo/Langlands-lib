@@ -235,6 +235,8 @@ variable (mF : Measure (GeneralLinear n F∞)) [mF.IsHaarMeasure]
 /-- Any pure smooth tensor on the actual upper completions has a matching smooth
 single convolution on the lower completion when the cyclic degree is at least two. -/
 def SplitInfiniteConvolutionMatchingStatement : Prop :=
+  have := ‹IsUnramifiedAtInfinitePlaces K L›;
+  have := ‹mF.IsHaarMeasure›;
   IsCyclicAlgebra σ (k + 2) →
     ∀ (b : ∀ q : Q, C_c(GeneralLinear n q.1.Completion, ℂ)),
     (∀ q, IsSmoothInfiniteLocalTest q.1 (b q)) →

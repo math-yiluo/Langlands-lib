@@ -28,3 +28,11 @@ purely inseparable over the separable closures. Functoriality of restriction
 and compatibility with `upperStarComp` give the square on global sections.
 Applying `WeilCoefficients.toModuleCat` gives the claimed identity on stalk
 vectors.
+
+`fieldMonodromyBaseChange_naturality` proves that the identification is
+natural in the lisse sheaf: for a morphism \(a\colon G\to H\) of lisse sheaves
+on \(\operatorname{Spec}K\), it carries the stalk map of \(a\) to the stalk map
+of the inverse image of \(a\) on \(\operatorname{Spec}L\). Both pieces of the
+identification are natural transformations of functors of sheaves: the
+restriction of sections `resOver` along the map of spectra, and
+`upperStarStalkIso` (`upperStarStalkIso_hom_naturality`).

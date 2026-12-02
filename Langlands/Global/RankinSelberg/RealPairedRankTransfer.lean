@@ -83,6 +83,7 @@ def HasPairedRankTransfer (top : ℕ) (hTop : ∀ i, top ≤ n i)
 
 /-- Iterating rank raising gives the ordinary terminal rank, with a Schwartz row in the equal-rank case. -/
 def RealPairedRankTransferStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (top : ℕ) (hTop : ∀ i, top ≤ n i) (μ : (m : ℕ) → RealQuotientMeasureData m)
     (_ν : AdditiveHaarMeasure ℝ) (ρ : Measure Tail) [SigmaFinite ρ] [ρ.IsHaarMeasure] [ρ.IsMulRightInvariant],

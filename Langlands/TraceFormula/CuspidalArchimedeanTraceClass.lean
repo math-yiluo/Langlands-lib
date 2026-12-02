@@ -77,6 +77,7 @@ def EmbeddedArchimedeanTraceClassStatement (e : A ≃ₜ* AdelicGL F n)
     (mInf : Measure G∞) [mInf.IsHaarMeasure]
     (σ : G∞ →* (H →L[ℂ] H)) (hσn : ∀ g x, ‖σ g x‖ = ‖x‖)
     (hσm : ∀ x, AEStronglyMeasurable (fun g => σ g x) mInf) : Prop :=
+  have := ‹IsTopologicalGroup A›;
   IsTopologicallyIrreducible σ →
     (∃ j : H →L[ℂ] S, j ≠ 0 ∧
       ∀ g x, j (σ g x) = π (e.symm (AdelicGL.ofInfinite F n g)) (j x)) →

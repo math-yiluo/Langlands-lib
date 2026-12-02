@@ -31,6 +31,8 @@ variable (R : Langlands.GeneralLinear n ℝ →* (E →L[ℂ] E))
 the induced injection of genuine smooth quotients is surjective exactly when
 the original map is surjective. Compact-finite surjectivity also descends. -/
 def RealSmoothQuotientComparisonStatement : Prop :=
+  have := ‹CompleteSpace E›;
+  have := ‹CompleteSpace F›;
   IsContinuousRepresentation R → IsContinuousRepresentation S →
     ∀ (T : D R →L[ℂ] D S), Function.Injective T →
       (∀ (g : G) x, T (representation I R g x) = representation I S g (T x)) →

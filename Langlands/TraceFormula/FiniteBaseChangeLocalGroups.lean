@@ -29,6 +29,7 @@ private local instance : Algebra A B := LocalBaseChangeAlgebra.algebra K L (.inr
 /-- The two actual matrix groups at a finite base place are Hausdorff,
 locally compact and totally disconnected. -/
 def FiniteBaseChangeLocalGroupsStatement : Prop :=
+  have := ‹FiniteDimensional K L›;
   T2Space (GeneralLinear n A) ∧ LocallyCompactSpace (GeneralLinear n A) ∧
     TotallyDisconnectedSpace (GeneralLinear n A) ∧
   T2Space (GeneralLinear n B) ∧ LocallyCompactSpace (GeneralLinear n B) ∧

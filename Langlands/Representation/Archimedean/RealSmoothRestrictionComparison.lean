@@ -34,6 +34,8 @@ variable (R : Langlands.GeneralLinear n ℝ →* (E →L[ℂ] E))
 /-- An injective continuous smooth comparison restricts to the Banach realizations
 of an embedded Harish-Chandra module on both sides. -/
 def RealSmoothRestrictionComparisonStatement : Prop :=
+  have := ‹CompleteSpace E›;
+  have := ‹CompleteSpace F›;
   IsContinuousRepresentation R → IsContinuousRepresentation S →
     ∀ (ρ : Representation ℂ K V)
       (π : (ℂ ⊗[ℝ] Matrix (Fin n) (Fin n) ℝ) →ₗ⁅ℂ⁆ Module.End ℂ V),

@@ -60,6 +60,10 @@ private theorem centralInducingFamily
 /-- Restrict a continued Eisenstein family to a real chart of its imaginary support and obtain
 its covariance under the rational subgroup and a split centre that factors through the Levi. -/
 def EisensteinFamilyImaginarySupportStatement
+    {F : Type} [Field F] [NumberField F] {G P M : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom] [IsAffine P.X.left]
+    [LocallyOfFiniteType P.X.hom] [IsAffine M.X.left] [LocallyOfFiniteType M.X.hom]
+    {A Z : CommGroupScheme (Spec (CommRingCat.of F))} {p : P ⟶ G} {l : M ⟶ P} {a : A.toGrp ⟶ M}
     [IsAffineHom G.X.hom] [IsClosedImmersion p.hom.hom.left] : Prop :=
   EisensteinPointwiseContinuationStatement.{0} → EisensteinJointRootHyperplaneStatement.{0} →
   ∀ {U : GroupScheme (Spec (CommRingCat.of F))} (iU : U ⟶ P)

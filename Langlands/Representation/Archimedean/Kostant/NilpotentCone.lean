@@ -38,7 +38,8 @@ def charpolyIdeal : Ideal (MvPolynomial (Coord n) ℂ) :=
 
 /-- Kostant: a polynomial vanishing on all tuples of nilpotent matrices lies in
 `charpolyIdeal`. -/
-def NilpotentConeIdealStatement : Prop :=
+def NilpotentConeIdealStatement
+    {ι : Type} [Fintype ι] (n : ι → ℕ) : Prop :=
   ∀ f : MvPolynomial (Coord n) ℂ,
     (∀ M : ∀ i, Matrix (Fin (n i)) (Fin (n i)) ℂ, (∀ i, IsNilpotent (M i)) →
       eval (fun c : Coord n => M c.1 c.2.1 c.2.2) f = 0) →

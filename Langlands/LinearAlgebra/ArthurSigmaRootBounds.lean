@@ -17,7 +17,10 @@ variable {I M N : Type*} [DecidableEq I] [Finite I] [AddCommGroup M] [Module ℝ
 and the coefficients on the `R`-coroots are nonpositive. The active roots
 in `S \ R` are then positive. An upper bound on them gives an absolute bound
 on every simple root, linear in the two supplied bounds. -/
-def ArthurSigmaRootBoundsStatement (R S : Finset I) : Prop :=
+def ArthurSigmaRootBoundsStatement
+    {I M N : Type*} [DecidableEq I] [Finite I] [AddCommGroup M] [Module ℝ M] [AddCommGroup N]
+    [Module ℝ N] {P : RootPairing I ℝ M N} [P.IsRootSystem] [P.IsCrystallographic] (b : P.Base)
+    (R S : Finset I) : Prop :=
   R ⊆ S → S ⊆ b.support → ∃ C : ℝ, 0 ≤ C ∧ ∀ Z : N, ∀ B₁ B₂ : ℝ, 0 ≤ B₁ → 0 ≤ B₂ →
     (∀ j ∈ R, -B₁ ≤ P.root' j Z) →
     (∀ j ∈ R, weightCoordinate P R j Z ≤ 0) →

@@ -51,7 +51,12 @@ variable [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
 
 /-- Conjugation preserving a nondegenerate pairing preserves additive Haar
 measure, with any normalization. -/
-def PairingHaarPreservationStatement (B : LinearMap.BilinForm F A) (μ : Measure A) : Prop :=
+def PairingHaarPreservationStatement (B : LinearMap.BilinForm F A) (μ : Measure A)
+    [μ.IsAddHaarMeasure] : Prop :=
+  have := ‹FiniteDimensional F A›;
+  have := ‹IsNonarchimedeanLocalField F›;
+  have := ‹IsModuleTopology F A›;
+  have := ‹BorelSpace A›;
   IsInvariantPairing B → ∀ u : Aˣ, MeasurePreserving (conjugationHomeomorph u) μ μ
 
 theorem pairingHaarPreservation (B : LinearMap.BilinForm F A) (μ : Measure A) [μ.IsAddHaarMeasure] :
@@ -84,7 +89,11 @@ variable [ValuativeRel F] [TopologicalSpace F] [localF : IsNonarchimedeanLocalFi
 include finiteA localF moduleTopology borelA in
 /-- Conjugation preserves additive Haar measure of any normalization when the
 bilinear pairing is symmetric, nondegenerate and invariant under unit conjugation. -/
-def LocalFieldPairingHaarPreservationStatement (B : LinearMap.BilinForm F A) (μ : Measure A)
+def LocalFieldPairingHaarPreservationStatement
+    {F : Type*} {A : Type*} [Field F] [Ring A] [Algebra F A] [finiteA : FiniteDimensional F A]
+    [ValuativeRel F] [TopologicalSpace F] [localF : IsNonarchimedeanLocalField F]
+    [TopologicalSpace A] [IsTopologicalRing A] [moduleTopology : IsModuleTopology F A]
+    [MeasurableSpace A] [borelA : BorelSpace A] (B : LinearMap.BilinForm F A) (μ : Measure A)
     [μ.IsAddHaarMeasure] : Prop :=
   PairingHaarPreservationStatement B μ
 

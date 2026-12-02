@@ -26,6 +26,8 @@ local notation:max "ε" R:max => derivativeCLM I R []
 smooth subspace, the value-preserving identification is a continuous linear
 equivalence for their genuine word topologies. -/
 def SmoothCommonValueTopologyStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
   IsContinuousRepresentation R → IsContinuousRepresentation S →
     smoothVectors I R = smoothVectors I S →
     ∃ e : D R ≃L[ℂ] D S, ∀ x, ε S (e x) = ε R x

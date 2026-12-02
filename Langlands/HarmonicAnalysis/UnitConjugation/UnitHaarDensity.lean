@@ -31,7 +31,10 @@ variable {A : Type*} [Ring A] [TopologicalSpace A] [IsTopologicalRing A]
 
 /-- On the open unit locus the inverse left-multiplication modulus is a locally
 constant weight converting additive Haar in unit coordinates to group Haar. -/
-def UnitHaarDensityStatement (μ : Measure A) : Prop :=
+def UnitHaarDensityStatement {A : Type*} [Ring A] [TopologicalSpace A] [IsTopologicalRing A]
+    [T2Space A] [LocallyCompactSpace A] [SecondCountableTopology A]
+    [TotallyDisconnectedSpace Aˣ] [MeasurableSpace A] [BorelSpace A]
+    [MeasurableSpace Aˣ] [BorelSpace Aˣ] (μ : Measure A) [μ.IsAddHaarMeasure] : Prop :=
   ∃ w : LocallyConstant Aˣ ℝ≥0, (∀ g, 0 < w g) ∧
     (∀ g, (w g : ℝ≥0∞) = (distribHaarChar A g : ℝ≥0∞)⁻¹) ∧
     ((μ.comap Units.val).withDensity (fun g => (w g : ℝ≥0∞))).IsHaarMeasure

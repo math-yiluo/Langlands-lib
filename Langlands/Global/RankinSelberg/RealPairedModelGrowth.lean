@@ -50,6 +50,7 @@ local notation "pad" => fun (hm : ∀ i, t ≤ n i) => padProductGL (fun i => n 
 /-- Dense pure sources with coefficients in the prescribed real models give entire normalized
 ordinary and reflected integral families on the genuine product-group smooth space. -/
 def RealPairedUnequalModelGrowthStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   RealOrdinaryNormalizedContinuationStatement → (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (h : t < r) (hm : ∀ i, t ≤ n i) (a : ℝˣ) (μ : RealQuotientMeasureData t)
     (L : ∀ i, D₀ i →L[ℂ] ℂ) (T : D →L[ℂ] ℂ),
@@ -118,6 +119,7 @@ local notation "pad" => fun (hm : ∀ i, r ≤ n i) => padProductGL (fun i => n 
 /-- The same dense model comparison in equal ranks keeps the Schwartz row and its Fourier
 transform as the ordinary and reflected row tests. -/
 def RealPairedEqualModelGrowthStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   RealOrdinaryNormalizedContinuationStatement → (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (hm : ∀ i, r ≤ n i) (a : ℝˣ) (μ : RealQuotientMeasureData r)
     (L : ∀ i, D₀ i →L[ℂ] ℂ) (T : D →L[ℂ] ℂ),

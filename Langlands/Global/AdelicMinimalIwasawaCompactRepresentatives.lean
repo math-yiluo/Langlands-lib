@@ -43,6 +43,8 @@ private instance : IsAffine (P).X.left := isAffine_of_isAffineHom (p).hom.hom.le
 section of minimal-parabolic height, and a fixed compact set of norm-one left
 factors suffices modulo rational minimal-parabolic translation. -/
 def MinimalIwasawaCompactRepresentativesStatement : Prop :=
+  have := ‹IsAffine G.X.left›;
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsSiegelAlgebraicSetup F G T i ν T₀ j →
   ∀ (K : Subgroup Gₐ) (hK : IsIwasawaCompact p K),
     ∃ (a : RealCharacterDual F P → A) (Ω : Set (normOneSubgroup F P)),

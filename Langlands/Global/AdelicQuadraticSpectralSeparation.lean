@@ -72,6 +72,8 @@ local notation "P" => V →ₗ[ℝ] T →ₗ[ℝ] ℂ
 coefficient cannot intertwine a fixed action on another finite-dimensional space except at
 finitely many parameters. Continuity of a pairing at the line's origin extends the vanishing. -/
 def QuadraticSpectralSeparationStatement : Prop :=
+  have := ‹FiniteDimensional ℝ V›;
+  have := ‹FiniteDimensional ℝ T›;
   ∀ (D₀ D₁ : Module.End ℝ V) (A : Module.End ℝ T) (c : ℝ), c ≠ 0 →
     ∀ L : ℝ → P,
       (∀ᶠ t : ℝ in 𝓝[≠] (0 : ℝ), ∀ (v : V) (w : T),

@@ -253,6 +253,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 finite-dimensional complex parameter space, for families with uniform gauge estimates and for
 any self-dual normalization `b` of the rectangular measure. -/
 def RealUnequalDualFamilyStatement : Prop :=
+  have := ‹FiniteDimensional ℂ E›;
   ∀ (D : RealQuotientMeasureData t) (b : ℝˣ) (S : Set E) (W : E → GR → ℂ) (V : E → GT → ℂ)
     (s : E → ℂ), IsOpen S → Differentiable ℂ s →
     (∀ p, HasLeftCharacter a (W p)) → (∀ p, HasLeftCharacter (-a) (V p)) →

@@ -38,7 +38,8 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 /-- With a monic relation on a finite test space, complex parameters for a nonzero
 pairing lie in the finite spectrum of a fixed companion operator. Along an injective
 parameter line, continuity gives vanishing at its centre. -/
-def MonicCenterPairingSeparationStatement : Prop :=
+def MonicCenterPairingSeparationStatement
+    {V : Type*} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] : Prop :=
   ∀ (n : ℕ) (A : Fin n → Module.End ℂ V) (κ : ℝ → ℂ) (L : ℝ → Module.Dual ℂ V),
     Function.Injective κ →
     (∀ᶠ t : ℝ in 𝓝[≠] (0 : ℝ), ∀ w : V,

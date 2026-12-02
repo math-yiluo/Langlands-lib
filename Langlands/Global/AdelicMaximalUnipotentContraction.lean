@@ -152,6 +152,7 @@ private theorem exists_relativeCharacterDecay_le (b : ℝ≥0ˣ) {α χ : charac
 /-- For the maximal standard radical omitting `α`, on any weak simple-root chamber the
 archimedean coordinates of conjugates of a compact set shrink by the inverse scalar of `α`. -/
 def AdelicMaximalUnipotentContractionStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsConnectedReductive G → IsMaximalSplitTorus i → IsGenericCocharacter i ν →
   ∀ α ∈ simpleRelativeRoots i ν,
   IsClosedImmersion j.hom.hom.left →

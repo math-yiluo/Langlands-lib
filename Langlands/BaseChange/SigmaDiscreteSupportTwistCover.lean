@@ -21,7 +21,10 @@ variable {F : Type u} [Field F] [TopologicalSpace F] [ValuativeRel F]
 /-- Fixed levels in the fine blocks give a finite determinant-twist cover of
 their exact support tuples whenever the support admits an essentially
 σ-discrete representative. -/
-def SigmaDiscreteSupportTwistCoverStatement : Prop :=
+def SigmaDiscreteSupportTwistCoverStatement
+    {F : Type u} [Field F] [TopologicalSpace F] [ValuativeRel F] [IsNonarchimedeanLocalField F]
+    [CharZero F] {p : ℕ} [Fact p.Prime] {E : PadicField.{v} p} (T : E.TopologicalData)
+    [Algebra F E.Carrier] (σ : E.Carrier ≃ₐ[F] E.Carrier) {n : ℕ} (S : BlockShape n) : Prop :=
   letI := T.topology
   letI := T.valuativeRel
   letI := T.localField

@@ -29,6 +29,9 @@ local notation "Coordinates" => A × (Levi × Upper)
 under parabolic conjugation of a locally integrable Levi weight has a locally integrable
 density. -/
 def IdempotentParabolicDensityStatement [IsUltrametricDist A] : Prop :=
+  have := ‹ProperSpace F›;
+  have := ‹FiniteDimensional F A›;
+  have := ‹BorelSpace A›;
   IsIdempotentElem e →
     ∀ (C : Set A), IsCompact C → IsOpen C → (∀ a ∈ C, IsUnit a) →
       ∀ (μA : Measure A) [μA.IsAddHaarMeasure]

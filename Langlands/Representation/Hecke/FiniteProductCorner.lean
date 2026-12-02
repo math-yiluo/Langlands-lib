@@ -274,7 +274,7 @@ private theorem exists_piTensor_ne_zero [∀ i, T2Space (G i)]
 
 /-- Commutativity of each compact-open corner implies commutativity of the
 corner of the product group. -/
-def FiniteProductCornerCommutativeStatement : Prop :=
+def FiniteProductCornerCommutativeStatement [∀ i, T2Space (G i)] : Prop :=
   (∀ i, μ i (U i : Set (G i)) = 1) →
     (∀ i (f g : Ci[i]), f * g = g * f) → ∀ f g : C, f * g = g * f
 

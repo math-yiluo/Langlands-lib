@@ -64,6 +64,8 @@ theorem continuous_pureSmooth (hR : ∀ i, IsContinuousRepresentation (R i)) :
 /-- Applying the pure map to any dense source in each factor gives a dense span in the
 product smooth carrier. -/
 def SmoothProjectiveProductSourcesStatement : Prop :=
+  have := ‹∀ i, FiniteDimensional ℝ (A i)›;
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (F : ι → Type uF) (f : ∀ i, F i → D₀ i), (∀ i, DenseRange (f i)) →
     Dense (Submodule.span ℂ (range (fun x : ∀ i, F i => pureSmooth A R (fun i => f i (x i)))) : Set D)

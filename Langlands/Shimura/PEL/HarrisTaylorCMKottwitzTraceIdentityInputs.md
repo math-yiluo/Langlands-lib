@@ -1,5 +1,22 @@
 # Kottwitz's trace identity without purity from three named inputs
 
+> **Superseded.** `CMHarrisKottwitzPowerTraceIdentityStatement` takes the ordinary
+> Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on
+> the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for
+> this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
+> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The form to use
+> is the right-frame form of this input, which takes `IsKottwitzFramePolynomial` at the
+> chart places and serves `RightFrame.CMHarrisKottwitzTraceIdentityStatement`
+> ([RightFrame/HarrisTaylorCMKottwitzRegularStatement](RightFrame/HarrisTaylorCMKottwitzRegularStatement.md));
+> this file does not contain it. This statement is kept as published, is not proved,
+> and is not a step of the route to Harris's Theorem 1.2;
+> `cmHarrisKottwitzTraceIdentity_of_inputs` below relates old-frame statements. The
+> notice does not concern `CMHarrisKottwitzGoodReductionUnramifiedStatement`,
+> `CMHarrisKottwitzCohomologyDegreeBoundStatement`, `CMHarrisKottwitzAtPlaceTrace`,
+> `cmHarrisKottwitz_traceIdentity_atPlace` and
+> `subsingleton_cmHarrisHeckeMultiplicity_of_level`, which involve no Kottwitz
+> polynomial.
+
 The declarations are in `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`. This module
 states three propositions about the Harris CM tower at a fixed small level `U`:
 
@@ -114,8 +131,8 @@ primes such that:
   (`F` unramified at `p₀`, an unramified chart `c` whose level is the `p₀`-component
   of `U`, and a decomposition `π_f ≅ π_{p₀} ⊗ π^{p₀}`), three clauses hold:
   - if `a ≠ 0` then `π_{p₀}` is spherical (`c.IsSphericalIrreducible`);
-  - for every `θ`, `√p₀` and `P` with `IsKottwitzPolynomial` (Kottwitz's
-    `P(π_p, E_v)` at `v = vθ`) and every coefficient place `ℓ ≠ p₀`, the identity
+  - for every `θ`, `√p₀` and `P` with `IsKottwitzPolynomial` (the ordinary
+    polynomial at `v = vθ`; see the notice above) and every coefficient place `ℓ ≠ p₀`, the identity
     `CMHarrisKottwitzAtPlaceTrace` holds at `vθ` with `a` and `P`;
   - if `π_{p₀}` is not spherical, the same holds with `P = 1`: the alternating
     power traces vanish eventually.
@@ -197,7 +214,8 @@ not accessible.
 - Trace input: the Lefschetz–Kottwitz point count (5.1), the stable trace formula
   and the base-change fundamental lemma ((5.2)–(5.3)), pseudo-coefficients at
   infinity and Lemma 4.2 (p. 660) for (5.4)–(5.5), and the normalization identifying
-  `P(π_p, E_v)` with `IsKottwitzPolynomial`.
+  `P(π_p, E_v)` with `IsKottwitzPolynomial` (for the action of the tower, Kottwitz's
+  polynomial is `IsKottwitzFramePolynomial`; see the notice above).
 
 ## Sources
 

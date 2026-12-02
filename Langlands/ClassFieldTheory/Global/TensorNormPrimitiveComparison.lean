@@ -44,7 +44,10 @@ variable [Algebra B L] [IsScalarTower F B L] [FiniteDimensional F B] [Algebra.Is
 
 /-- If a torsion cochain with scalar norm radical has the same differential as a norm-one
   torsion cochain, its scalar radicand is a norm modulo powers. -/
-def TensorNormPrimitiveComparisonStatement : Prop :=
+def TensorNormPrimitiveComparisonStatement {F B L : Type u} [Field F] [Field B] [Field L]
+    [Algebra F B] [Algebra F L] [FiniteDimensional F L] [IsGalois F L] [Algebra B L]
+    [IsScalarTower F B L] [FiniteDimensional F B] [Algebra.IsSeparable F B] [CharZero F] :
+    Prop :=
   ∀ (n : ℕ) (a b : Gal(L/F) → (B ⊗[F] L)ˣ),
     (∀ σ, a σ ^ n = 1) → (∀ σ, b σ ^ n = 1) →
     (∀ σ, tensorNormUnits F B L (b σ) = 1) →

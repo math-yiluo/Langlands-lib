@@ -17,7 +17,11 @@ variable {R : Type uR} [Field R] {A : Type uA} [Group A] [TopologicalSpace A]
 
 /-- Spanning and finite generation suffice for finite exponent support.
 No admissibility or algebraic closure is required. -/
-def GeneralizedWeightFiniteSupportStatement : Prop :=
+def GeneralizedWeightFiniteSupportStatement
+    {R : Type uR} [Field R] {A : Type uA} [Group A] [TopologicalSpace A] {M : Type uM} [Group M]
+    [TopologicalSpace M] [NonarchimedeanGroup M] [WeaklyLocallyCompactSpace M] {V : Type uV}
+    [AddCommGroup V] [Module R V] (π : Representation R M V) (centralMap : A →* M)
+    (hcentralMap : ∀ t : A, centralMap t ∈ Subgroup.center M) : Prop :=
   IsSmooth π →
     (⨆ χ : A →* Rˣ, (generalizedWeightSpace π centralMap χ hcentralMap).toSubmodule) = ⊤ →
       Module.Finite (MonoidAlgebra R M) π.asModule →

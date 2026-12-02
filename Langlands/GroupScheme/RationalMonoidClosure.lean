@@ -116,7 +116,8 @@ private theorem rationalMonoidClosure_inv [NoetherianSpace G.X.left]
 
 /-- The reduced closure of a submonoid of rational points in a finite-type
 group over an algebraically closed field is a smooth closed subgroup. -/
-def RationalMonoidClosureStatement : Prop :=
+def RationalMonoidClosureStatement
+    {k : Type u} [Field k] [IsAlgClosed k] : Prop :=
   ∀ (G : GroupScheme (Spec (CommRingCat.of k))) [LocallyOfFiniteType G.X.hom]
     [QuasiCompact G.X.hom] (M : Submonoid (rationalMonoidPoints G)),
     ∃ (H : GroupScheme (Spec (CommRingCat.of k))) (j : H ⟶ G),

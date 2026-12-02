@@ -222,6 +222,7 @@ variable {I J : StandardIndex F G fam.i fam.ν} [IsClosedImmersion (fam.p I).hom
 /-- The standard Weyl-indexed expansion, including the absolute convergence of its
 individual sums and the absolute integrability of each intertwining integral. -/
 def StandardBruhatConstantTermStatement (φ : Fun) : Prop :=
+  have := ‹IsClosedImmersion (fam.p I).hom.hom.left›;
   ∃ R : ℝ, ∀ lam : ComplexCharacterParameter F (fam.P I), r.IsRegularParameter hA hT R lam →
     (∀ (w : b.Index) (g : AdelicGroupPoints F G), b.IntegrableIntertwining hKmin w φ lam g) ∧
     (∀ (w : b.Index) (g : AdelicGroupPoints F G),

@@ -81,7 +81,13 @@ variable [hE : CompleteSpace E] [hF : CompleteSpace F]
 
 /-- Surjectivity of the smooth map gives surjectivity on compact-finite vectors
 by compact averaging. -/
-def RealSmoothCompactFiniteMapStatement : Prop :=
+def RealSmoothCompactFiniteMapStatement
+    {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℂ E] {F : Type uF}
+    [NormedAddCommGroup F] [NormedSpace ℂ F] {R : Langlands.GeneralLinear n ℝ →* (E →L[ℂ] E)}
+    {S : Langlands.GeneralLinear n ℝ →* (F →L[ℂ] F)}
+    (T : DerivativeSmoothVectors (matrixModel ℝ n) R →L[ℂ] DerivativeSmoothVectors (matrixModel ℝ n) S)
+    (hT : ∀ (k : Matrix.unitaryGroup (Fin n) ℝ) (x : DerivativeSmoothVectors (matrixModel ℝ n) R), T (DerivativeSmoothVectors.representation (matrixModel ℝ n) R (Unitary.toUnits k) x) = DerivativeSmoothVectors.representation (matrixModel ℝ n) S (Unitary.toUnits k) (T x))
+    [hE : CompleteSpace E] [hF : CompleteSpace F] : Prop :=
   Function.Surjective T → Function.Surjective (compactFiniteMap T hT)
 
 include hE hF hR hS in

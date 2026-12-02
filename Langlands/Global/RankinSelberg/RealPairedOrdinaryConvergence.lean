@@ -91,6 +91,7 @@ local notation "Terms" => fun m => D × Option (Rows m)
 /-- The paired quotient integrals converge absolutely and are holomorphic on a common right
 half-plane whenever a Schwartz row is supplied or one of the two paddings is strict. -/
 def RealPairedOrdinaryConvergenceStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (a : ℝˣ) (T : D →L[ℂ] ℂ) (m : ℕ) (hm : ∀ i, m ≤ n i) (μ : RealQuotientMeasureData m),
     (∀ (i : Fin 2) (u : N (n i)) (v : D), T (act (slot n i u.val) v) =

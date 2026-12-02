@@ -23,7 +23,17 @@ variable {F : Type u} [Field F] {A : Type v} [Ring A] [Algebra F A]
 pairs of orbit maps on the fixed quotients. Each pair is required to give conjugation of
 the slice point on representatives. Integrability of slice orbital tests implies ambient
 integrability and equality with the descended orbital integral. -/
-def FixedQuotientSliceTransferStatement
+def FixedQuotientSliceTransferStatement {F : Type u} [Field F] {A : Type v} [Ring A]
+    [Algebra F A] [TopologicalSpace A] [IsTopologicalRing A]
+    (B : Subalgebra F A) [IsTopologicalRing B] (U : Set B)
+    (S : Subgroup Aˣ) (T : Subgroup Bˣ)
+    [MeasurableSpace (LeftQuotient S)] [MeasurableSpace (LeftQuotient T)]
+    [T2Space A] [LocallyCompactSpace Aˣ] [SecondCountableTopology Aˣ]
+    [MeasurableSpace Aˣ] [BorelSpace Aˣ]
+    [LocallyCompactSpace Bˣ] [SecondCountableTopology Bˣ]
+    [MeasurableSpace Bˣ] [BorelSpace Bˣ]
+    [MeasurableSpace S] [BorelSpace S] [MeasurableSpace T] [BorelSpace T]
+    [BorelSpace (LeftQuotient S)] [BorelSpace (LeftQuotient T)]
     (νG : Measure (LeftQuotient S)) (νB : Measure (LeftQuotient T)) : Prop :=
   ∀ f : SchwartzBruhat A, ∃ b : SchwartzBruhat B,
     ∀ (y : U) (p : LeftQuotient S → A) (q : LeftQuotient T → B),

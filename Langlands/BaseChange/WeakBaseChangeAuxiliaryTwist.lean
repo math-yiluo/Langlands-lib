@@ -96,7 +96,15 @@ variable (v₀ : FinitePlace K)
 chosen place. At every other finite place, the original spherical power data
 or the highly ramified standard factor formulas are available. The ramified
 formulas include the inverse twists of the supplied dual presentations. -/
-def WeakBaseChangeAuxiliaryTwistStatement : Prop :=
+def WeakBaseChangeAuxiliaryTwistStatement
+    {K L : Type u} [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
+    [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)] {r : ℕ}
+    {T Td : CuspidalOperatorRealization K r} {U Ud : CuspidalOperatorRealization L r}
+    (D : CuspidalSpectralPresentation.{u, uQ} T) (Dd : CuspidalSpectralPresentation.{u, uQ} Td)
+    (Q : CuspidalSpectralPresentation.{u, uQ} U) (Qd : CuspidalSpectralPresentation.{u, uQ} Ud)
+    (hD : HasIrreducibleAdmissibleComponents D) (hDd : HasIrreducibleAdmissibleComponents Dd)
+    (hQ : HasIrreducibleAdmissibleComponents Q) (hQd : HasIrreducibleAdmissibleComponents Qd)
+    [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] (v₀ : FinitePlace K) : Prop :=
   Q.spectralSystem.IsArithmeticWeakBaseChangeOf D.spectralSystem →
   ∃ ν : HeckeCharacter K, ν.HasFiniteOrder ∧ ν.finiteComponent v₀ = 1 ∧
     (∀ w : FinitePlacesAbove L v₀, (ν.normComp (L := L)).finiteComponent w.1 = 1) ∧

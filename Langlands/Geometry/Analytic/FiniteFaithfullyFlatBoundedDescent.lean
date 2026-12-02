@@ -37,7 +37,8 @@ private theorem mem_range_algebraMap_of_tensor_eq
 variable (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 /-- The two actual completed self-pushout maps detect unique bounded descent. -/
-def FiniteFaithfullyFlatBoundedDescentStatement : Prop :=
+def FiniteFaithfullyFlatBoundedDescentStatement
+    (K : Type u) [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] : Prop :=
   ∀ {A B C : PresentedAffinoidAlgebra K}
     (f : BoundedAlgHom K A B) (g : BoundedAlgHom K C B),
     f.IsFiniteBanach → f.toAlgHom.toRingHom.FaithfullyFlat →

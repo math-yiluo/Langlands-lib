@@ -21,6 +21,7 @@ local notation "cutoff" => (unitQuotientNormExhaustion Z)
 /-- Compact right averaging can be inserted in each central quotient norm
 truncation. A bounded support for the average stabilizes the truncations. -/
 def UnitQuotientAverageCutoffStatement : Prop :=
+  have := ‹IsUltrametricDist A›;
   ∀ [MeasurableSpace Q] [BorelSpace Q] (ν : Measure Q) [ν.IsHaarMeasure],
   ∀ (K : OpenSubgroup Aˣ), IsCompact (K : Set Aˣ) →
     (∀ u : Aˣ, u ∈ K → ‖(u : A) - 1‖ ≤ 1) →

@@ -158,6 +158,7 @@ private theorem relativeFaceIntegral_zero_of_ne_top {I Q : Idx}
 Each face retains the Haar factor of the starting parabolic before the sum over nested
 parabolics is interchanged. -/
 def RegularizedPairingIncrementStatement : Prop :=
+  have := ‹NumberField F›;
   ∀ (vol : Idx → ℝ) (data : ∀ I : Idx, fam.UnitaryPairingExpansion I) (Tp S : V T),
     Tp ∈ Vg → S ∈ Vg → (∀ α ∈ Δ, 0 ≤ eval T α S) →
     (∀ I, (data I).IsRegular) →

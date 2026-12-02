@@ -76,6 +76,13 @@ local notation "δ" => HaarModulus.closedRestrictCharacter U hU M h.levi_le_norm
 normalized Iwasawa integration, the constant-term estimate and tempered
 Levi coefficients. -/
 def ConstantTermFourierDoubleIntegrabilityStatement : Prop :=
+  have := ‹SecondCountableTopology G›;
+  have := ‹SFinite mu›;
+  have := ‹mu.IsMulLeftInvariant›;
+  have := ‹SFinite muM›;
+  have := ‹muM.IsMulLeftInvariant›;
+  have := ‹SFinite muU›;
+  have := ‹muU.IsMulLeftInvariant›;
   IsUnimodularModulus U hU →
   (∀ g : G, ∃ q ∈ P, ∃ k ∈ K, g = q * k) →
   (∀ (m : M) (u : U), (m : G) * u ∈ K ↔ (m : G) ∈ K ∧ (u : G) ∈ K) →

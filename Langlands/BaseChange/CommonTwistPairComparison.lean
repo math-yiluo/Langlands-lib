@@ -114,7 +114,23 @@ variable {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Alg
 /-- Compare the forward and dual finite factors of actual Hecke-twisted
 cuspidal presentations, using the original spherical power relation or the
 highly ramified formulas at the specified place. -/
-def CommonTwistPairComparisonStatement : Prop :=
+def CommonTwistPairComparisonStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+    [IsCyclic (L ≃ₐ[K] L)] [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)] {r : ℕ}
+    {T Td Td' : CuspidalOperatorRealization K r} {U Ud Ud' : CuspidalOperatorRealization L r}
+    {T₁ : CuspidalOperatorRealization K 0} {U₁ : CuspidalOperatorRealization L 0}
+    (D : CuspidalSpectralPresentation.{u, uQ} T) (Dd : CuspidalSpectralPresentation.{u, uQ} Td)
+    (Dd' : CuspidalSpectralPresentation.{u, uQ} Td') (Q : CuspidalSpectralPresentation.{u, uQ} U)
+    (Qd : CuspidalSpectralPresentation.{u, uQ} Ud) (Qd' : CuspidalSpectralPresentation.{u, uQ} Ud')
+    (C : CuspidalSpectralPresentation.{u, uQ} T₁) (B : CuspidalSpectralPresentation.{u, uQ} U₁)
+    (hD : HasIrreducibleAdmissibleComponents D) (hDd : HasIrreducibleAdmissibleComponents Dd)
+    (hDd' : HasIrreducibleAdmissibleComponents Dd') (hQ : HasIrreducibleAdmissibleComponents Q)
+    (hQd : HasIrreducibleAdmissibleComponents Qd) (hQd' : HasIrreducibleAdmissibleComponents Qd')
+    (hC : HasIrreducibleAdmissibleComponents C) (hB : HasIrreducibleAdmissibleComponents B)
+    (ν : HeckeCharacter K) (I : Type uI) [Fintype I] (χ : I → HeckeCharacter K)
+    (cF : ∀ i, FinitePairFactorChoice (standardGlobalAdditiveCharacter K) ((D.heckeDeterminantTwist ν).heckeDeterminantTwist (χ i)) C (Dd'.heckeDeterminantTwist (χ i)⁻¹) C ((D.heckeDeterminantTwist ν).heckeDeterminantTwist_hasIrreducibleAdmissibleComponents (χ i) (D.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents ν hD)) hC (Dd'.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents (χ i)⁻¹ hDd') hC)
+    (cE : FinitePairFactorChoice (standardGlobalAdditiveCharacter L) (Q.heckeDeterminantTwist (ν.normComp (L := L))) B Qd' B (Q.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents (ν.normComp (L := L)) hQ) hB hQd' hB)
+    (v : FinitePlace K) : Prop :=
   Td.realization.IsContragredientOf T.realization →
   Ud.realization.IsContragredientOf U.realization →
   Td'.realization.IsContragredientOf (T.heckeDeterminantTwist ν).realization →

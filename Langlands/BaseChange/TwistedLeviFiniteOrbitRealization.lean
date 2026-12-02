@@ -92,7 +92,13 @@ theorem exists_laurent_characterTwist
 
 /-- Regularity on the relative inducing families realizes the form on all
 invariant unramified twists of a finite list of irreducible Levi pairs. -/
-def LeviFiniteOrbitRealizationStatement : Prop :=
+def LeviFiniteOrbitRealizationStatement
+    {F : Type u} [CommRing F] [TopologicalSpace F] {E : Type v} [Field E] [ValuativeRel E]
+    [TopologicalSpace E] [IsNonarchimedeanLocalField E] [IsTopologicalRing E] [Algebra F E]
+    [IsModuleTopology F E] {n : ℕ} (σ : E ≃ₐ[F] E) (B : BlockShape n) [T2Space (B.Levi E)]
+    [LocallyCompactSpace (B.Levi E)] [TotallyDisconnectedSpace (B.Levi E)]
+    [MeasurableSpace (B.Levi E)] [BorelSpace (B.Levi E)] (μ : Measure (B.Levi E))
+    [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant] : Prop :=
   ∀ (I : Type uI) [Finite I] (W : I → Type z) [∀ i, AddCommGroup (W i)] [∀ i, Module ℂ (W i)]
     (π : ∀ i, Representation ℂ (B.Levi E) (W i)),
     (∀ i, IsAdmissible (π i)) → (∀ i, (π i).IsIrreducible) →

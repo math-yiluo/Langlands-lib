@@ -18,7 +18,7 @@ open Langlands.AlgebraicGeometry.SchemeFiberGeometry
 /-- An actual compatible arithmetic-model existence template for a specified
 property of a function-field morphism. No claim for arbitrary properties is made. -/
 def CurvePlaceSpreadMorphismPropertyExistenceStatement
-    (P : MorphismProperty Scheme.{u}) : Prop :=
+    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] : Prop :=
   ∀ (k F : Type u) [Field k] [Field F] [Algebra k F] [PerfectField k]
     [Algebra (RatFunc k) F] [IsScalarTower k (RatFunc k) F] [FunctionField k F]
     (S : Finset (AlgebraicCurve.Place k F))
@@ -38,7 +38,7 @@ def CurvePlaceSpreadMorphismPropertyExistenceStatement
 
 /-- The corresponding template for the original number-field integer rings. -/
 def NumberFieldSpreadMorphismPropertyExistenceStatement
-    (P : MorphismProperty Scheme.{u}) : Prop :=
+    (P : MorphismProperty Scheme.{u}) [P.RespectsIso] : Prop :=
   ∀ (K : Type u) [Field K] [NumberField K]
     (S : Finset (FinitePlace K))
     (Y W : Over (Spec (CommRingCat.of K)))
@@ -59,15 +59,23 @@ def NumberFieldSpreadMorphismPropertyExistenceStatement
 /-- Compatible function-field models for smoothness alone, and for
 smoothness together with a prescribed full fibre geometry. -/
 def CurvePlaceSpreadSmoothExistenceStatement : Prop :=
-  CurvePlaceSpreadMorphismPropertyExistenceStatement.{u} @Smooth ∧
-    ∀ d : ℕ, CurvePlaceSpreadMorphismPropertyExistenceStatement.{u}
-      (@Smooth ⊓ NonemptyGeometricallyConnectedPureDimensionFibers d)
+  (∀ [MorphismProperty.RespectsIso (@Smooth : MorphismProperty Scheme.{u})],
+    CurvePlaceSpreadMorphismPropertyExistenceStatement.{u} @Smooth) ∧
+    ∀ d : ℕ, ∀ [MorphismProperty.RespectsIso
+        (@Smooth ⊓ NonemptyGeometricallyConnectedPureDimensionFibers d :
+          MorphismProperty Scheme.{u})],
+      CurvePlaceSpreadMorphismPropertyExistenceStatement.{u}
+        (@Smooth ⊓ NonemptyGeometricallyConnectedPureDimensionFibers d)
 
 /-- Compatible number-field models with the same two conclusions. -/
 def NumberFieldSpreadSmoothExistenceStatement : Prop :=
-  NumberFieldSpreadMorphismPropertyExistenceStatement.{u} @Smooth ∧
-    ∀ d : ℕ, NumberFieldSpreadMorphismPropertyExistenceStatement.{u}
-      (@Smooth ⊓ NonemptyGeometricallyConnectedPureDimensionFibers d)
+  (∀ [MorphismProperty.RespectsIso (@Smooth : MorphismProperty Scheme.{u})],
+    NumberFieldSpreadMorphismPropertyExistenceStatement.{u} @Smooth) ∧
+    ∀ d : ℕ, ∀ [MorphismProperty.RespectsIso
+        (@Smooth ⊓ NonemptyGeometricallyConnectedPureDimensionFibers d :
+          MorphismProperty Scheme.{u})],
+      NumberFieldSpreadMorphismPropertyExistenceStatement.{u}
+        (@Smooth ⊓ NonemptyGeometricallyConnectedPureDimensionFibers d)
 
 /-- Actual compatible smooth arithmetic models in both characteristics. -/
 def AdelicSpreadSmoothExistenceStatement : Prop :=

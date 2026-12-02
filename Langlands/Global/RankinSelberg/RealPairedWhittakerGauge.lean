@@ -172,6 +172,7 @@ private theorem iteratedRightDerivative_coefficient (hR : IsContinuousRepresenta
 /-- A smooth Whittaker pair has simple-root decay along either factor uniformly after allowing
 fixed polynomial growth in the other group. The two factors have the indicated opposite scales. -/
 def RealPairedWhittakerGaugeStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) → ∀ (a : ℝˣ) (L : D →L[ℂ] ℂ),
     (∀ (i : Fin 2) (u : N (n i)) (v : D),
       L (act (slot n i u.val) v) = realWhittakerCharacter (oppositeScale a i) u.val * L v) →

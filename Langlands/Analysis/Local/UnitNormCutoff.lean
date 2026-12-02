@@ -63,7 +63,7 @@ def unitQuotientNormExhaustion [ProperSpace A] (H : Subgroup Aˣ) :
     exact mem_iUnion.mpr ⟨n, g, hn.le, rfl⟩
 
 /-- Each compact set of cosets lies in the image of a single unit norm cutoff. -/
-def UnitQuotientNormCutoffStatement (A : Type u) [NormedRing A] : Prop :=
+def UnitQuotientNormCutoffStatement (A : Type u) [NormedRing A] [ProperSpace A] : Prop :=
   ∀ (H : Subgroup Aˣ) (K : Set (Aˣ ⧸ H)), IsCompact K →
     ∃ (n : ℕ), K ⊆ QuotientGroup.mk '' unitNormCutoff n
 

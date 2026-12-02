@@ -63,7 +63,10 @@ private theorem exists_measure_set_pow_le {D : Set G} (hD : IsCompact D) (hD₁ 
 both sides of a continuous multiplicative section of a finite-dimensional
 real height coordinate, some decaying exponential of the coordinate norm is
 integrable against the quotient measure. -/
-def LeftCosetExponentialHeightMomentStatement : Prop :=
+def LeftCosetExponentialHeightMomentStatement
+    {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G] {ν : Measure G}
+    [ν.IsMulLeftInvariant] : Prop :=
   ∀ (Γ : Subgroup G) (hΓ : IsDiscrete (Γ : Set G)) [SecondCountableTopology G]
     (V : Type v) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     (a : Multiplicative V →ₜ* G) (h : LeftCosetSpace Γ → V),

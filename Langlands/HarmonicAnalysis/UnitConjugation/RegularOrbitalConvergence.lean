@@ -46,7 +46,10 @@ theorem isClosedEmbedding_orbitalPoint_of_regular (x : A) (hx : x ∈ regularSet
 
 /-- Regular orbital integrals converge absolutely for measures finite on compact
 sets of the stabilizer quotient. -/
-def RegularOrbitalConvergenceStatement : Prop :=
+def RegularOrbitalConvergenceStatement
+    {F : Type u} [Field F] [CharZero F] [TopologicalSpace F] [IsTopologicalDivisionRing F]
+    [T2Space F] {A : Type v} [Ring A] [Algebra F A] [FiniteDimensional F A] [IsSemisimpleRing A]
+    [TopologicalSpace A] [IsModuleTopology F A] : Prop :=
   ∀ (x : A), x ∈ regularSet F A →
     let Q := LeftQuotient (conjugationCentralizer x)
     ∀ [MeasurableSpace Q] [BorelSpace Q] (ν : Measure Q) [IsFiniteMeasureOnCompacts ν],

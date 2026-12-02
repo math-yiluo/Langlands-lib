@@ -142,6 +142,7 @@ private theorem div_pow_le_of_product_bounds {u B X₀ Y₀ S₀ C : ℝ} {m d r
 /-- A polynomial bound in the positive centre with a logarithmically weighted square-integrable
 norm-one majorant gives logarithmically weighted square integrability on the full quotient. -/
 def CentralProductLogSquareIntegrabilityStatement : Prop :=
+  have := ‹IsAffineHom G.X.hom›;
   0 < N → IsClosedSubgroup rho →
   ∀ (f : AdelicGroupPoints F G → ℂ), Continuous f → IsLeftInvariantUnder F G Γ f →
     ∀ (d m : ℕ) (b : Q₁ → ℝ),

@@ -60,7 +60,8 @@ variable (F : Type u) [NontriviallyNormedField F] [NormedAlgebra F A]
 
 /-- Any open identity neighborhood contains all sufficiently small affine unit
 balls. These balls are compact open subgroups and preserve the unit norm cutoffs. -/
-def AffineUnitNormCutoffStatement : Prop :=
+def AffineUnitNormCutoffStatement {A : Type v} [NormedRing A] [IsUltrametricDist A]
+    [CompleteSpace A] [ProperSpace A] : Prop :=
   ∀ U : Set Aˣ, IsOpen U → (1 : Aˣ) ∈ U →
     ∃ ρ : ℝ, 0 < ρ ∧ ρ ≤ 1 ∧
       ∀ r : ℝ, 0 < r → r ≤ ρ → ∃ K : OpenSubgroup Aˣ, IsCompact (K : Set Aˣ) ∧ (K : Set Aˣ) ⊆ U ∧

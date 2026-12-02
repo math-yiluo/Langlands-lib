@@ -22,6 +22,10 @@ local notation "L" y => max 1 ‖adjointEta F y‖⁻¹
 /-- Support of a compact average is bounded polynomially in the reciprocal
 discriminant and the size of an initial conjugating unit. -/
 def CartanAverageSupportStatement : Prop :=
+  have := ‹ProperSpace F›;
+  have := ‹IsModuleTopology F A›;
+  have := ‹IsUltrametricDist A›;
+  have := ‹BorelSpace A›;
   ∀ (π : Fˣ), 1 < ‖(π : F)‖ →
   ∀ (Y : Set A), IsCompact Y → ∀ (f : SchwartzBruhat A),
   ∀ (C₀ : ℝ) (n₀ : ℕ), 1 ≤ C₀ →

@@ -22,8 +22,10 @@ variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [T2Space M] [LocallyCompactSpace M] [TotallyDisconnectedSpace M]
 
 /-- A uniform inducing-group level suffices for detecting ambient fixed vectors. -/
-def SmoothInducedFixedVanishingStatement (P : Subgroup G) (p : P →* M)
-    (K : OpenSubgroup G) : Prop :=
+def SmoothInducedFixedVanishingStatement {G : Type uG} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] {M : Type uM} [Group M] [TopologicalSpace M] [IsTopologicalGroup M]
+    [T2Space M] [LocallyCompactSpace M] [TotallyDisconnectedSpace M] (P : Subgroup G)
+    [CompactSpace (LeftQuotient P)] (p : P →* M) (K : OpenSubgroup G) : Prop :=
   ∃ J : OpenSubgroup M, IsCompact (J : Set M) ∧
     ∀ (X : Type uX) [AddCommGroup X] [Module ℂ X] (Ξ : Representation ℂ M X),
       fixedVectors Ξ J.toSubgroup = ⊥ →

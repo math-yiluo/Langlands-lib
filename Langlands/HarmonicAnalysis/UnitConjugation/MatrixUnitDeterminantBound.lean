@@ -43,7 +43,7 @@ def UltrametricMatrixUnitDeterminantBoundStatement (F : Type u) [NormedField F] 
 /-- The unit inverse admits an entry-norm bound in terms of entries of the
 matrix and a lower bound for the determinant. The unit's inverse norm supplies
 such a lower bound for the original determinant. -/
-def MatrixUnitDeterminantBoundStatement (F : Type u) [NormedField F]
+def MatrixUnitDeterminantBoundStatement (F : Type u) [NormedField F] [IsUltrametricDist F]
     (ι : Type v) [Fintype ι] [DecidableEq ι] [Nonempty ι] : Prop :=
   ∀ (g : (Matrix ι ι F)ˣ) (R : ℝ), 1 ≤ R →
     (entryNorm (g : Matrix ι ι F) ≤ R →

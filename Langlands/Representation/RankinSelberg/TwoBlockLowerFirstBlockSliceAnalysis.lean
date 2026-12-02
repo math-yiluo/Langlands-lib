@@ -110,9 +110,10 @@ theorem firstBlockAverage_eq_integral_firstBlockKernel
 
 /-- The complete first-block conclusions on one small determinant slice and
 the zero outer slice. -/
-abbrev FirstBlockSliceIntegrationStatement
-    (νA : Measure (LeftUnipotentQuotient (m 0) F.Carrier))
-    (hνA : NormOneRightInvariant F (m 0) νA)
+abbrev FirstBlockSliceIntegrationStatement {p : ℕ} [Fact p.Prime] (F : PadicField.{uF} p)
+    {t : ℕ} {m : Fin 2 → ℕ} (h : ∑ i, (m i + 1) = t + 1)
+    (νA : Measure (LeftUnipotentQuotient (m 0) F.Carrier)) [SFinite νA]
+    [IsFiniteMeasureOnCompacts νA] (hνA : NormOneRightInvariant F (m 0) νA)
     (νL : Measure (LowerMixedQuotient F h))
     (νMinus : Measure (LowerQuotient h F.Carrier)) (k : ℤ) : Prop :=
   let T := F.canonicalTopologicalData

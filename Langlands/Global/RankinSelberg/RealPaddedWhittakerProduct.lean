@@ -62,6 +62,7 @@ def oppositeScale (a : ℝˣ) (i : Fin 2) : ℝˣ := if i = 0 then a else -a
 /-- Opposite-character Whittaker forms extend to a product-group smooth form. Its character on
 independent upper unipotents is the product character, which cancels after leading padding. -/
 def RealPaddedWhittakerProductStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (a : ℝˣ) (L : ∀ i, D₀ i →L[ℂ] ℂ),
     (∀ (i : Fin 2) (u : N (n i)) (v : D₀ i),

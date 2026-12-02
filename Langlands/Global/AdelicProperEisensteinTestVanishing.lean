@@ -84,6 +84,8 @@ against a test with zero radical constant term, its norm-one quotient
 integral vanishes. A uniform bound at one representative of each ambient
 rational coset suffices for absolute integrability. -/
 def ProperEisensteinTestVanishingStatement : Prop :=
+  have := ‹LocallyOfFiniteType U.X.hom›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   LeviSubgroup.IsGeometricUnipotentRadical iU →
   IsIso (subgroupMultiplication l iU) →
   IsFiniteMeasure (normOneRationalQuotientHaarMeasure F G) →

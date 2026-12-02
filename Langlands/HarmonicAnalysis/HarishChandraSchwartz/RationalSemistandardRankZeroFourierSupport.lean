@@ -105,7 +105,27 @@ variable {K : OpenSubgroup (rationalPoints G)} (hKc : IsCompact (K : Set (ration
 
 /-- The rank-zero VIII.1.2 result suffices for finite support of the actual
 rank-zero Fourier family. -/
-def RankZeroFourierFiniteSupportStatement : Prop :=
+def RankZeroFourierFiniteSupportStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))} {i : S.toGrp ⟶ G} {ν : cocharacterLattice S}
+    [Fintype (RationalPointFamily.SimpleRoot i ν)] (hG : IsConnectedReductive G)
+    (hi : IsMaximalSplitTorus i) (hν : IsGenericCocharacter i ν)
+    {K : OpenSubgroup (rationalPoints G)} (hKc : IsCompact (K : Set (rationalPoints G)))
+    (hPK : IsIwasawaPair (standardParabolicPoints i ν ∅) K.toSubgroup) {N : ℕ} [Nonempty (Fin N)]
+    (ρ : MatrixRepresentation G (Fin N)) {muG : Measure (rationalPoints G)} [muG.IsMulLeftInvariant]
+    [muG.IsMulRightInvariant]
+    (hsw : SquareIntegrableWeight muG (rationalXi hKc hPK) (rationalHeight (F := F) ρ))
+    {T : SemistandardSpectralIndex i → CommGroupScheme (Spec (CommRingCat.of F))}
+    (a : ∀ p, (T p).toGrp ⟶ (chosenLeviModel p).scheme) (ha : ∀ p, IsSplitComponent (a p))
+    [∀ p, ((chosenLeviModel p).splitCenter (a p)).Normal]
+    [∀ p, MeasurableSpace (levi p ⧸ (chosenLeviModel p).splitCenter (a p))]
+    [∀ p, BorelSpace (levi p ⧸ (chosenLeviModel p).splitCenter (a p))]
+    (muM : ∀ p, Measure (levi p ⧸ (chosenLeviModel p).splitCenter (a p)))
+    [∀ p, (muM p).IsHaarMeasure] [∀ p, (muM p).IsInvInvariant]
+    (d : ∀ p : SemistandardSpectralIndex i, CompactData p)
+    (hdelta : ∀ p : SemistandardSpectralIndex i, ModularNormalization p)
+    (hT : ∀ (p : SemistandardSpectralIndex i) (A : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := levi p)), IsSquareIntegrableModCentralSubgroup ((chosenLeviModel p).splitCenter (a p)) ((chosenLeviModel p).splitCenter_le_center (a p) (ha p)) A.obj.representation (muM p) → HasTemperedCoefficients (rationalXi hKc hPK) (rationalHeight (F := F) ρ) ((normalizedInductionFunctor (decomposition p) (isClosed_radical p)).obj A.obj).representation) : Prop :=
   RationalRankZeroDiscreteSeriesOrbitFinitenessStatement.{u, uV} →
     relativeRootRank i = 0 →
     RationalSemistandardFourierFiniteSupportStatement hG hi hν hKc hPK ρ hsw a ha muM d hdelta hT

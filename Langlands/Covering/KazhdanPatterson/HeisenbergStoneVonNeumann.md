@@ -44,9 +44,14 @@ module `Langlands.Representation.Finite.CharacterCoinduction`). Under
   \(\operatorname{Ind}_L^N\tau[\theta]\) for its Lagrangian
   restriction \(\tau\) (`heisenbergInductionRestrictionEquiv`).
 
-Induction is Mathlib's coinduction `Representation.coind`: \(N\) acts
-by right translation on the functions \(f\colon N\to\mathbb C\) with
-\(f(ly)=\theta(l)f(y)\) for \(l\in L\). Local \(\theta\)-ness
+Induction is Mathlib's coinduction `Representation.coind`: for a
+representation \(\rho\) of a subgroup \(K\) on a space \(V\),
+\(\operatorname{Ind}_K^N\rho\) is the space of functions
+\(f\colon N\to V\) with \(f(ky)=\rho(k)f(y)\) for \(k\in K\),
+on which \(N\) acts by right translation. For the one-dimensional
+representation `characterRepresentation θ` of \(L\) on
+\(\mathbb C\), these are the functions \(f\colon N\to\mathbb C\)
+with \(f(ly)=\theta(l)f(y)\) for \(l\in L\). Local \(\theta\)-ness
 is the notion of the module
 `Langlands.Covering.KazhdanPatterson.LocallyCharacterExtension`: every
 vector is killed by a power of all the operators
@@ -109,11 +114,6 @@ Here \(N\) is a group, \(A\) a subgroup and \(L\) a subgroup of
   pair is induction from \(L\).
 - `IsHeisenbergType.le_of_isLagrangian` (`hN`, `hLag`):
   \(A\le Z(N)\le L\).
-- `IsHeisenbergType.normal_of_isLagrangian` (`hN`, `hLag`): \(L\) is
-  normal, since it contains \(A\), which contains every commutator
-  (the Library's `normal_of_commutator_mem_le`).
-- `IsHeisenbergType.finiteIndex_of_isLagrangian` (`hN`, `hLag`): \(L\)
-  has finite index, since it contains \(Z(N)\), which has finite index.
 
 ## Part (6) of Lemma 3.6 on objects
 
@@ -156,7 +156,12 @@ through \(A\le L\), is injective):
 - `isIrreducible_stoneVonNeumannRepresentation` (`hN`, `hLag`, `hθ`):
   irreducibility, by Mackey's criterion for a normal subgroup of
   finite index (`isIrreducible_coind_of_conjugatesDisjoint`, module
-  `Langlands.Covering.KazhdanPatterson.CoinductionIrreducible`). The
+  `Langlands.Covering.KazhdanPatterson.CoinductionIrreducible`). \(L\)
+  is normal by the Library's `IsSpecialPair.normal_of_le` for the
+  special pair \((Z(N),N)\), since \(A\le L\) (module
+  `Langlands.Covering.KazhdanPatterson.LocallyCharacterDecomposition`),
+  and has finite index because it contains \(Z(N)\), whose index is
+  finite (`IsSpecialPair.finiteIndex`). The
   one-dimensional representation of \(\theta\) is irreducible
   (`isIrreducible_of_complex_finrank_eq_one`). A nonzero intertwining
   map from the conjugate \(\theta^x\) to \(\theta\) forces
@@ -167,7 +172,11 @@ through \(A\le L\), is injective):
 - `nonempty_equiv_stoneVonNeumannRepresentation` (`hN`, `hLag`, `hθ`;
   `hπi : π.IsIrreducible`; `hπ`: \(\pi(z)v=\theta(z)v\) for
   \(z\in Z(N)\) and all \(v\)): \(\pi\cong\operatorname{Ind}_L^N\theta\).
-  Proof: \(\pi\) is locally-\(\theta\) on \(Z(N)\) with exponent one,
+  Proof: \(V\) is nontrivial because \(\pi\) is irreducible (the
+  Library's `Langlands.CuspidalSupport.nontrivial_of_isIrreducible`,
+  module
+  `Langlands.Representation.CuspidalSupport.CuspidalTensorAssociationProof`).
+  \(\pi\) is locally-\(\theta\) on \(Z(N)\) with exponent one,
   so `heisenbergInductionRestrictionEquiv` gives an isomorphism \(e\)
   from \(\pi\) to \(\operatorname{Ind}_L^N\tau[\theta]\) with
   \(\tau\) the Lagrangian restriction of \(\pi\). As a subspace of
@@ -195,12 +204,51 @@ through \(A\le L\), is injective):
   map between irreducible representations is an isomorphism
   (`Langlands.FiniteRepresentation.SplitDegree.nonempty_equiv_of_ne_zero`,
   module `Langlands.Representation.Clifford.IrreduciblePullback`).
+- `locallyCharacterCompatible_characterRepresentation_center` (only
+  `hLag`): the one-dimensional representation of \(Z(N)\) afforded by
+  the restriction of \(\theta\) is locally-\(\theta\) on
+  \(L\cap Z(N)=Z(N)\), with exponent one.
+- `lagrangianInductionEquivStoneVonNeumann` (`hN`, `hLag`; a
+  representation \(\tau\) of \(Z(N)\) on \(\mathbb C\) that is
+  locally-\(\theta\) on \(Z(N)\), `hτ`, and on which \(Z(N)\) acts
+  through \(\theta\), `hc : CentralCharacterCompatible L (center N) θ τ`):
+  an isomorphism from the Lagrangian induction
+  \(\operatorname{Ind}_{LZ(N)}^N\tau[\theta]\) of the special pair
+  \((Z(N),N)\) to \(\operatorname{Ind}_L^N\theta\). Since
+  \(LZ(N)=L\) (`IsLagrangian.sup_center_eq`), the Library's
+  `coindEquivOfEq` (module
+  `Langlands.Covering.KazhdanPatterson.SpecialPairCompatibility`) moves
+  the induction to \(L\); there \(\tau[\theta]\) is
+  `characterRepresentation θ` because \(L\) acts on it through
+  \(\theta\)
+  (`lagrangianExtension_inclusion_left_of_centralCharacterCompatible`),
+  and the Library's `coindEquivOfEquiv` (module
+  `Langlands.Representation.Clifford.Coinduction`) induces the resulting
+  equality of representations.
 - `nonempty_equiv_stoneVonNeumannRepresentation_of_isLagrangian`
-  (`hN`, `hLag`, `hθ`, `hLag'`, `hθθ'`): \(\theta'\) is injective on
-  \(A\) because it agrees with \(\theta\) on \(A\le Z(N)\), so
-  \(\operatorname{Ind}_{L'}^N\theta'\) is irreducible, and \(Z(N)\)
-  acts on it through \(\theta'\), which is \(\theta\) on \(Z(N)\); the
-  previous theorem applies.
+  (`hN`, `hLag`, `hθ`; a second Lagrangian subgroup \(L'\), `hLag'`,
+  and a character \(\theta'\) of \(L'\) with
+  \(\theta'(z)=\theta(z)\) for \(z\in Z(N)\), `hθθ'`):
+  \(\operatorname{Ind}_{L'}^N\theta'\cong\operatorname{Ind}_L^N\theta\).
+  Proof: let \(\tau\) be the one-dimensional representation of
+  \(Z(N)\) afforded by \(\theta\); since \(\theta'\) agrees with
+  \(\theta\) on \(Z(N)\), \(Z(N)\) also acts on \(\tau\) through
+  \(\theta'\). The Library's `lagrangianInductionEquivOfIsLagrangian`
+  (module
+  `Langlands.Covering.KazhdanPatterson.LagrangianSubgroupIndependence`),
+  for the special pair \((Z(N),N)\) with kernel \(A\) (central,
+  finite and cyclic by `hN`), gives
+  \(\operatorname{Ind}_{LZ(N)}^N\tau[\theta]\cong
+  \operatorname{Ind}_{L'Z(N)}^N\tau[\theta']\); its agreement
+  hypothesis on \(L\cap L'\cap Z_N(N)\) is `hθθ'`, as the
+  centralizer of \(\top\) is \(Z(N)\), and its local
+  compatibility of \(\tau\) with \(\theta'\) is the Library's
+  `IsSpecialPair.locallyCharacterCompatible_of_isLagrangian`.
+  `lagrangianInductionEquivStoneVonNeumann`, for \((L,\theta)\) and
+  for \((L',\theta')\), identifies the two sides with
+  \(\operatorname{Ind}_L^N\theta\) and
+  \(\operatorname{Ind}_{L'}^N\theta'\), and the inverse of the
+  composite has the stated orientation.
 
 ## Sources
 
@@ -234,6 +282,18 @@ non-archimedean local field*, Representation Theory 27 (2023),
   is a version of the classical Stone–von-Neumann theorem. Note that
   the functor depends on the choice of \(L\) and \(\chi\) although its
   domain and codomain do not."
+- Proposition 3.10 (1), printed p. 1051 (PDF p. 11): "There is an
+  equivalence of categories (“Lagrangian induction”)
+  \(LI^{G,\chi}_{H,\psi}\colon M_\psi(H)\to M_\chi(G)\). Up to
+  natural equivalence, this functor does not depend on additional
+  choices." Its proof, printed pp. 1052–1053 (PDF pp. 12–13): "To show
+  independence of \(L\), suppose that \(L'\) is another Lagrangian
+  subgroup of \(N\) and \(\theta'\) is a character of \(L'\)
+  extending \(\chi\psi\). […] Thus, up to natural equivalence,
+  \(LI^{G,\chi}_{H,\psi}\) is independent of the choice of \(L\)."
+  Its formalization in the Library,
+  `lagrangianInductionEquivOfIsLagrangian`, is used here for the
+  independence theorem.
 
 Correspondence and differences:
 
@@ -260,10 +320,12 @@ Correspondence and differences:
   form of the Stone–von Neumann theorem to which Remark 3.7 refers. The
   irreducibility is proved from part (4) and Mackey's criterion, the
   classification from part (6) and Frobenius reciprocity, as described
-  above. The
-  independence of the isomorphism class of \(L\) and \(\theta\) is
-  compatible with Remark 3.7, which concerns the functor, not the
-  image of one object.
+  above. The independence of the isomorphism class of \(L\) and
+  \(\theta\) is the Library's formalization of the proof of
+  Proposition 3.10 (1) (`lagrangianInductionEquivOfIsLagrangian`)
+  applied to one-dimensional \(\tau\); it is compatible with
+  Remark 3.7, which concerns the functor, not the image of one
+  object.
 - The irreducible representations \(\pi\) in the classification are
   not assumed finite-dimensional; their central character is the
   scalar condition \(\pi(z)=\theta(z)\) on \(Z(N)\).

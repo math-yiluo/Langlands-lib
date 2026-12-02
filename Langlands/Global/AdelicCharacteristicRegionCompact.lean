@@ -164,6 +164,7 @@ private theorem isCompact_heightPositivePreimage (hν : IsGenericCocharacter i �
 /-- For fixed compact Siegel factors satisfying the rational coverings of (7.1),
 the characteristic region on the norm-one quotient is compact. -/
 def CharacteristicRegionCompactStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsGenericCocharacter i ν →
   ∀ (C : CompactFactors F G N₀ M₀), C.compactSubgroup = K → IsRationalCovering C →
     ∀ T₀ Tp : V T, IsCompact (characteristicRegion hG hi D hK hρ C T₀ Tp)

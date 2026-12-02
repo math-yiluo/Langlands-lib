@@ -134,6 +134,8 @@ variable [mInf.IsHaarMeasure]
 /-- The restricted trace factorization supplies reusable witness data on the
 given summand, including the twist factors for any compatible twist. -/
 def RestrictedCuspidalTraceFactorsStatement : Prop :=
+  have := ‹ν.IsHaarMeasure›;
+  have := ‹mInf.IsHaarMeasure›;
   GroupSchemeCuspidalRestrictedTraceFactorizationStatement.{u} →
   (∀ p, IsCompact (U p : Set (PlaceGroupPoints F G (.inr p)))) →
   IsUniformlyIntegral F G (extendFinite F G fun p => (U p).toSubgroup) →

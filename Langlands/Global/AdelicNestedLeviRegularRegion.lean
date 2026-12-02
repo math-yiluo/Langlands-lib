@@ -161,6 +161,7 @@ local notation "innerRoot(" hLJ ", " hj ", " hl ", " hlR ")" =>
 /-- For the intrinsic root presentation of a Bruhat summand, any prescribed regularity
 threshold is reached after transporting sufficiently regular ambient source parameters. -/
 def NestedLeviRegularRegionStatement : Prop :=
+  have := ‹NumberField F›;
   ∀ (hLJ : L ≤ J) (hj : j ≫ fam.p L = t.p ≫ fam.l J ≫ fam.p J) (hl : l₀ ≫ j = fam.l L)
     (hlR : IsRationalLeviSubgroup l₀),
     fam.l L ≫ π = 𝟙 (fam.M L) →

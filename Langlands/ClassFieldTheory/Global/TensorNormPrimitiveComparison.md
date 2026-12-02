@@ -1,7 +1,7 @@
 # Norm factorizations from compatible torsion primitives
 
-Take a finite separable extension `B/F` embedded over `F` in a finite
-Galois extension `L/F`. For two cochains on `Gal(L/F)` with values in
+Take a finite separable extension `B/F` of fields of characteristic zero,
+embedded over `F` in a finite Galois extension `L/F`. For two cochains on `Gal(L/F)` with values in
 `(B ⊗[F] L)ˣ` of `n`-th power one, assume their degree-two differentials
 agree. Assume the second cochain has determinant norm one. If the norm
 of the first is the scalar Kummer cocycle of a radical `z` with

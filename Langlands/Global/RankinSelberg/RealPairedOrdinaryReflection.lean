@@ -178,6 +178,7 @@ variable [∀ i, CompleteSpace (E i)]
 /-- Genuine smooth normalized reflection at unequal ranks from the pair equation on dense pure
 sources of the two individual smooth spaces. -/
 def RealPairedUnequalOrdinaryReflectionStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (h : t < r) (hm : ∀ i, t ≤ n i) (a : ℝˣ) (μ : RealQuotientMeasureData t) (T : D →L[ℂ] ℂ),
     (∀ (i : Fin 2) (u : N (n i)) (v : D), T (act (slot n i u.val) v) =
@@ -249,6 +250,7 @@ variable [∀ i, CompleteSpace (E i)]
 
 /-- Genuine smooth normalized reflection at equal ranks from dense pure sources, with a Schwartz row. -/
 def RealPairedEqualOrdinaryReflectionStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (hm : ∀ i, r ≤ n i) (a : ℝˣ) (μ : RealQuotientMeasureData r) (T : D →L[ℂ] ℂ),
     (∀ (i : Fin 2) (u : N (n i)) (v : D), T (act (slot n i u.val) v) =

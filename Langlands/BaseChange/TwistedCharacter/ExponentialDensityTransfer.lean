@@ -98,7 +98,11 @@ variable {A K : Type*} [TopologicalSpace A] [T2Space A] [MeasurableSpace A] [Bor
 
 /-- A density on the additive source of a measured exponential chart gives a
 locally integrable density in the target coordinates. -/
-def ExponentialDensityTransferStatement (D T : Distribution A) : Prop :=
+def ExponentialDensityTransferStatement
+    {A K : Type*} [TopologicalSpace A] [T2Space A] [MeasurableSpace A] [BorelSpace A]
+    [TopologicalSpace K] [MeasurableSpace K] [BorelSpace K] [CompactSpace K] {C : Set A}
+    (hC : IsOpen C) (E : C ≃ₜ K) {j : K → A} (hj : IsOpenEmbedding j) (μ : Measure A)
+    (D T : Distribution A) : Prop :=
   MeasurePreserving E (μ.comap (Subtype.val : C → A)) (μ.comap j) →
   ExponentialTraceChartAgreement hC E hj D T →
   (∃ θ : A → ℂ, LocallyIntegrable θ μ ∧ ∀ f : SchwartzBruhat A,

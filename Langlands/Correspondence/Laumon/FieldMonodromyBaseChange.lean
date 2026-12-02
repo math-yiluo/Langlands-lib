@@ -264,6 +264,43 @@ theorem fieldMonodromyBaseChange_commutes (ι : Ω →ₐ[K] ΩL) (G : LisseShea
   simp only [Functor.map_comp] at e
   exact congrArg (fun m ↦ ModuleCat.Hom.hom m v) e
 
+omit [IsSepClosure K Ω] [IsSepClosure L ΩL] in
+private theorem fieldStalkBaseChangeIso_naturality (ι : Ω →ₐ[K] ΩL)
+    {G H : LisseSheaf l (Spec (.of K))} (a : G ⟶ H) :
+    (lisseStalk l s_K).map a ≫ (fieldStalkBaseChangeIso ι H).hom =
+      (fieldStalkBaseChangeIso ι G).hom ≫
+        (lisseStalk l s_L).map (ObjectProperty.homMk ((f)^*ᵃ[l].map a.hom) :
+          G.upperStar l f ⟶ H.upperStar l f) := by
+  have h₁ : (stalkFunctor l s_K).map a.hom.hom ≫ (resOver (WeilCoefficients.{u} l)
+        (specEmbedding ι) (specEmbedding_point (L := L) ι)).app H.obj.X =
+      (resOver (WeilCoefficients.{u} l) (specEmbedding ι)
+        (specEmbedding_point (L := L) ι)).app G.obj.X ≫
+        (stalkFunctor l (s_L ≫ f)).map a.hom.hom :=
+    (resOver (WeilCoefficients.{u} l) (specEmbedding ι)
+      (specEmbedding_point (L := L) ι)).naturality a.hom.hom
+  have h₂ := upperStarStalkIso_hom_naturality l f s_L a.hom.hom
+  have key : (stalkFunctor l s_K).map a.hom.hom ≫
+      ((resOver (WeilCoefficients.{u} l) (specEmbedding ι)
+        (specEmbedding_point (L := L) ι)).app H.obj.X ≫ (upperStarStalkIso l f s_L H.obj.X).hom) =
+    ((resOver (WeilCoefficients.{u} l) (specEmbedding ι)
+        (specEmbedding_point (L := L) ι)).app G.obj.X ≫ (upperStarStalkIso l f s_L G.obj.X).hom) ≫
+      (stalkFunctor l s_L).map ((f)^*[WeilCoefficients.{u} l].map a.hom.hom) := by
+    rw [← Category.assoc, h₁, Category.assoc, h₂]
+    exact (Category.assoc _ _ _).symm
+  exact key
+
+omit [IsSepClosure K Ω] [IsSepClosure L ΩL] in
+/-- The stalk comparison is natural in the lisse sheaf. -/
+theorem fieldMonodromyBaseChange_naturality (ι : Ω →ₐ[K] ΩL)
+    {G H : LisseSheaf l (Spec (.of K))} (a : G ⟶ H) (v : LisseMonodromy.StalkSpace s_K G) :
+    fieldMonodromyBaseChange (L := L) ι H (lisseStalkMap l K Ω a v) =
+      lisseStalkMap l L ΩL (ObjectProperty.homMk ((f)^*ᵃ[l].map a.hom) :
+          G.upperStar l f ⟶ H.upperStar l f) (fieldMonodromyBaseChange (L := L) ι G v) := by
+  have e := congrArg (fun m ↦ ((WeilCoefficients.toModuleCat l).map m).hom v)
+    (fieldStalkBaseChangeIso_naturality (L := L) ι a)
+  simp only [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply] at e
+  exact e
+
 end Field
 
 end Langlands.Henniart.Laumon

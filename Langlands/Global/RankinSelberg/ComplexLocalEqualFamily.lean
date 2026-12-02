@@ -184,6 +184,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 /-- On a common spectral right half-plane, uniform bounds for two Whittaker
 families imply integrability and joint holomorphy of the exact equal-rank integral. -/
 def ComplexLocalEqualFamilyStatement : Prop :=
+  have := ‹FiniteDimensional ℂ E›;
   ∀ (a : ℂˣ) (D : ComplexQuotientMeasureData r) (S : Set E) (W V : E → G → ℂ)
     (s : E → ℂ) (φ : 𝓢(Row, ℂ)), IsOpen S → Differentiable ℂ s →
     (∀ p, HasLeftCharacter a (W p)) → (∀ p, HasLeftCharacter (-a) (V p)) →

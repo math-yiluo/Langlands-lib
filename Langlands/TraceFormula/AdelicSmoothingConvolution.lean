@@ -58,6 +58,7 @@ variable [mFin.IsHaarMeasure] (m : Measure (AdelicGroupPoints F G))
 one-factor level kernel and the weight with `k + 1` infinite factors and finite test `g`.
 The finite test is fixed by left averaging at the chosen level. -/
 def AdelicSmoothingConvolutionStatement : Prop :=
+  have := ‹mFin.IsHaarMeasure›;
   MeasurePreserving (AdelicGroupPoints.split F G).symm (mInf.prod mFin) m →
   (∀ a : K, ∀ x, g ((a : Af) * x) = g x) →
   convolutionIntegral m

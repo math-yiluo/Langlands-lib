@@ -126,6 +126,8 @@ private theorem row_step (hR : IsContinuousRepresentation R) (hρ : Continuous �
 slot acts through the supplied map. The lower row directions must lift to commuting
 exponentials, and the upper columns must have moderate growth. -/
 def RealRectangularSmoothTransferStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
   IsContinuousRepresentation R → Continuous ρ →
   ∀ (a : ℝˣ) (μ : RealQuotientMeasureData t) (ν : AdditiveHaarMeasure ℝ)
     (L : Q t → D →L[ℂ] ℂ) (wt : ℂ → Q t → ℂ),

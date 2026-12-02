@@ -125,7 +125,14 @@ variable [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] (v₀ : FinitePlace K)
 
 /-- A common finite-order twist, trivial at the distinguished places, matches
 both products of finite Euler factors at all other finite places. -/
-def CuspidalPairAwayEulerComparisonStatement : Prop :=
+def CuspidalPairAwayEulerComparisonStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)]
+    {ψ : HarmonicAnalysis.UnitaryAdditiveCharacter (Adeles K)}
+    {ψ' : HarmonicAnalysis.UnitaryAdditiveCharacter (Adeles L)} {r t : ℕ}
+    (D : AutomorphicTwistSetup.{u,uQ} ψ r t) (U : AutomorphicTwistSetup.{u,uQ} ψ' r t) (I : Type uI)
+    [Fintype I] (χ : I → HeckeCharacter K) [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)]
+    (v₀ : FinitePlace K) : Prop :=
   U.P.spectralSystem.IsArithmeticWeakBaseChangeOf D.P.spectralSystem →
   U.P'.spectralSystem.IsArithmeticWeakBaseChangeOf D.P'.spectralSystem →
   (∀ (v : FinitePlace K) (w : FinitePlacesAbove L v) (κ : (v.adicCompletion K)ˣ →* ℂˣ),

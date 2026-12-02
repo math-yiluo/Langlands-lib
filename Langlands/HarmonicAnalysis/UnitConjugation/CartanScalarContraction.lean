@@ -127,7 +127,10 @@ variable (F : Type u) [NontriviallyNormedField F] {A : Type v} [NormedRing A]
 
 /-- An upper bound on cross-cut scalar ratios gives inverse contraction on
 the upper corner and forward contraction on the lower corner. -/
-def CartanScalarContractionStatement : Prop :=
+def CartanScalarContractionStatement
+    (F : Type u) [NontriviallyNormedField F] {A : Type v} [NormedRing A] [NormedAlgebra F A]
+    [IsUltrametricDist A] {I : Type w} [Fintype I] [DecidableEq I] {p : I → A}
+    (hp : CompleteOrthogonalIdempotents p) : Prop :=
   ∃ C : ℝ, 1 ≤ C ∧ ∀ (s : Finset I) (t : I → Fˣ) (δ : ℝ), 0 ≤ δ →
     (∀ i ∈ s, ∀ j ∉ s, ‖((((t i)⁻¹ * t j : Fˣ) : F))‖ ≤ δ) →
     let e := ∑ i ∈ s, p i

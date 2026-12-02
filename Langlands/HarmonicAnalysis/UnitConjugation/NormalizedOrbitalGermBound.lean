@@ -36,8 +36,8 @@ private theorem exists_pow_smul_from_annulus {E : Type*} [NormedAddCommGroup E] 
 
 /-- Every test has a bound for its weighted distribution values on a punctured neighborhood
 of zero within the parameter set. -/
-def NearZeroNormalizedOrbitalBoundStatement (S : Set A) (R : A → Distribution A)
-    (weight : A → ℝ) : Prop :=
+def NearZeroNormalizedOrbitalBoundStatement {A : Type*} [NormedRing A] [MeasurableSpace Aˣ]
+    [BorelSpace Aˣ] (S : Set A) (R : A → Distribution A) (weight : A → ℝ) : Prop :=
   ∀ f : SchwartzBruhat A, ∃ r b : ℝ, 0 < r ∧ 0 ≤ b ∧
     ∀ x ∈ S, x ≠ 0 → ‖x‖ ≤ r → weight x * ‖R x f‖ ≤ b
 

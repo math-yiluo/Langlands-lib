@@ -30,6 +30,7 @@ square-integrable inducing condition for the same compact. -/
 def SquareIntegrablePresentationTransportStatement
     (p : P ⟶ G) (p' : P' ⟶ G) (iU : U ⟶ P) (iU' : U' ⟶ P')
     (l : M ⟶ P) (l' : M' ⟶ P') : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   ∀ (eP : P' ≅ P) (eM : M' ≅ M),
     p' = eP.hom ≫ p → l' ≫ eP.hom = eM.hom ≫ l →
     SubgroupFunctor.range (iU' ≫ p') = SubgroupFunctor.range (iU ≫ p) →

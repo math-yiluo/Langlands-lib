@@ -66,6 +66,11 @@ original stabilizer integral implies absolute convergence of the actual
 smaller intertwiner. Their values agree and the smaller absolute integral
 is bounded by the original absolute integral. -/
 def BruhatIntertwiningIdentificationStatement : Prop :=
+  have := ‹IsAffineHom G.X.hom›;
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsAffine P'.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsClosedImmersion (f ≫ p).hom.hom.left›;
   GeometricLemmaUnfoldingStatement.{u} →
   IsConnectedReductive G → IsParabolicSubgroup p →
   LeviSubgroup.IsGeometricUnipotentRadical iU →

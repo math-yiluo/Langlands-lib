@@ -77,6 +77,7 @@ private def purePairAt {F : Fin 2 → Type*} {i j : Fin 2} (hij : i ≠ j) (v : 
 /-- When the leading cut lies below both ranks, the ordinary lower integral normalized by the
 terminal factor belongs to any subspace containing the normalized terminal tests. -/
 def RealPairedStrictPrimalAtStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   ∀ (i j : Fin 2) (_ : i ≠ j) (a : ℝˣ) (L : ∀ i, D₀ i →L[ℂ] ℂ) (T : D →L[ℂ] ℂ),
     (∀ v : ∀ i, D₀ i, T (pureSmooth A R v) = ∏ i, L i (v i)) →
     IsContinuousRepresentation (R j) →
@@ -172,6 +173,7 @@ theorem realPairedStrictPrimalAt : RealPairedStrictPrimalAtStatement n E R := by
 
 /-- The strict lower comparison for the cut in the first slot. -/
 def RealPairedStrictPrimalStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   ∀ (a : ℝˣ) (L : ∀ i, D₀ i →L[ℂ] ℂ) (T : D →L[ℂ] ℂ),
     (∀ v : ∀ i, D₀ i, T (pureSmooth A R v) = ∏ i, L i (v i)) →
     IsContinuousRepresentation (R 1) →

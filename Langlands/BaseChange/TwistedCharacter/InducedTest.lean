@@ -32,7 +32,7 @@ def TwistedInducedTestStatement
     (μ : Measure G) [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
     (ν : Measure M) [ν.IsHaarMeasure] [ν.IsMulRightInvariant]
     (θ : MulAut G) (hθ : Continuous θ) (hθ' : Continuous θ.symm)
-    (P : Subgroup G) (hP : ∀ g, θ g ∈ P ↔ g ∈ P)
+    (P : Subgroup G) [CompactSpace (LeftQuotient P)] (hP : ∀ g, θ g ∈ P ↔ g ∈ P)
     (p : P →* M) (θM : MulAut M)
     (hp : ∀ x : P, p ⟨θ x, (hP x).2 x.2⟩ = θM (p x)) : Prop :=
   ∀ f : SchwartzBruhat G, ∃ fM : SchwartzBruhat M,
@@ -206,7 +206,7 @@ theorem TwistedInducedTestStatement.exists_traceTransfer
     {μ : Measure G} [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
     {ν : Measure M} [ν.IsHaarMeasure] [ν.IsMulRightInvariant]
     {θ : MulAut G} {hθ : Continuous θ} {hθ' : Continuous θ.symm}
-    {P : Subgroup G} {hP : ∀ g, θ g ∈ P ↔ g ∈ P}
+    {P : Subgroup G} {hPc : CompactSpace (LeftQuotient P)} {hP : ∀ g, θ g ∈ P ↔ g ∈ P}
     {p : P →* M} {θM : MulAut M} {hp : ∀ x : P, p ⟨θ x, (hP x).2 x.2⟩ = θM (p x)}
     (h : TwistedInducedTestStatement.{uG,uM,uX} μ ν θ hθ hθ' P hP p θM hp) :
     ∃ T : Distribution M →ₗ[ℂ] Distribution G,

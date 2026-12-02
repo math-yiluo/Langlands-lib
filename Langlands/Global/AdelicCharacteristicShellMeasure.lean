@@ -136,7 +136,8 @@ def characteristicShellCoordinateMeasure (dn : Measure N) (da : Measure B) :
 
 /-- For sufficiently regular `T`, the weighted coordinate measure restricted to the
 pullback of the characteristic shell maps to its actual ambient quotient measure. -/
-def CharacteristicShellCoordinateMeasureStatement (dn : Measure N) (T₀ : V fam.T) : Prop :=
+def CharacteristicShellCoordinateMeasureStatement (dn : Measure N) [dn.IsHaarMeasure]
+    (T₀ : V fam.T) : Prop :=
   ∃ R > 0, ∃ da : Measure B, da.IsHaarMeasure ∧ SigmaFinite da ∧
     ∀ Tp S : V fam.T, (∀ α ∈ Δ, R ≤ eval fam.T α Tp) →
       let f := fam.characteristicShellCoordinates J hK

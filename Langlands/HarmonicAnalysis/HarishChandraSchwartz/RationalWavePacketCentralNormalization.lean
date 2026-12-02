@@ -83,8 +83,9 @@ theorem rationalNormKernelPart_eq_inf_maximalCompact
 /-- The exact central-mass assertion needed by the published `M = G` packet formulas.
 The measure is on `A`; the subset is the preimage of the actual rational norm kernel. -/
 def RationalWavePacketCentralMassNormalizationStatement
-    (A : Subgroup (GroupScheme.rationalPoints G)) [MeasurableSpace A]
-    (μA : Measure A) : Prop :=
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    (A : Subgroup (GroupScheme.rationalPoints G)) [MeasurableSpace A] (μA : Measure A) : Prop :=
   μA (Subtype.val ⁻¹' (rationalCommonNormKernel G :
     Set (GroupScheme.rationalPoints G))) = 1
 
@@ -132,9 +133,21 @@ variable {T : CommGroupScheme (Spec (CommRingCat.of F))} [IsAffine T.X.left]
 subgroup and I.1 central mass convention are explicit alongside every hypothesis of
 `coefficientFourierTransform_rationalOrbitWavePacket`. -/
 def RationalSourceNormalizedOrbitPacketFourierStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    {T : CommGroupScheme (Spec (CommRingCat.of F))} [IsAffine T.X.left] (s : T.toGrp ⟶ G)
+    (hs : GroupScheme.IsCentral s)
+    [MeasurableSpace (GroupScheme.rationalPoints G ⧸ (GroupScheme.rationalPoints.map s).range)]
+    (mu : Measure (GroupScheme.rationalPoints G ⧸ (GroupScheme.rationalPoints.map s).range))
+    (hindex : (RenardCartan.splitValuationImage s).FiniteIndex)
+    [MeasurableSpace (GroupScheme.rationalPoints G)] [BorelSpace (GroupScheme.rationalPoints G)]
+    [MeasurableSpace (GroupScheme.rationalPoints.map s).range]
+    [BorelSpace (GroupScheme.rationalPoints.map s).range]
+    [MeasurableSpace (LeftQuotient (GroupScheme.rationalPoints.map s).range)]
+    [BorelSpace (LeftQuotient (GroupScheme.rationalPoints.map s).range)]
+    [BorelSpace (GroupScheme.rationalPoints G ⧸ (GroupScheme.rationalPoints.map s).range)]
     (_hG : GroupScheme.IsConnectedReductive G)
-    (_hAc : IsClosed ((GroupScheme.rationalPoints.map s).range :
-      Set (GroupScheme.rationalPoints G))) : Prop :=
+    (_hAc : IsClosed ((GroupScheme.rationalPoints.map s).range : Set (GroupScheme.rationalPoints G))) : Prop :=
     letI := (GroupScheme.rationalPoints.map s).range.normal_of_le_center hs.range_le_center
     ∀ [Measure.IsHaarMeasure mu] [mu.IsInvInvariant]
       (K : Subgroup (GroupScheme.rationalPoints G))

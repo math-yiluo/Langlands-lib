@@ -15,7 +15,9 @@ Hausdorff point, continuous action, and equivariance of both full analytic
 projections for specified source actions. `compactContinuousPullback` constructs
 these data from `CompactQuasiEtalePullbacksStatement` and
 `CompactPullbackActionContinuityStatement`, compactness of the cospan, continuous
-source actions, and a compatible action on the base. The first prerequisite
+source actions, and a compatible action on the base; like the second
+prerequisite, it assumes `UnivLE.{u, v}` (the field universe is at most the space
+universe). The first prerequisite
 supplies a cone whose underlying localized square is a pullback. The elementary
 `pullbackAction` construction gives its action and projection equations. The
 second prerequisite gives Berkovich continuity of this constructed action.

@@ -175,6 +175,7 @@ private theorem closedBase_compact (Tp S : V T) : IsCompact (fam.relativeSplitCl
 /-- A nonstrict split base is compact. Requiring the root bounds to be strict removes only
 null walls in the relative split coordinates. -/
 def RelativeSplitBaseChartStatement : Prop :=
+  have := ‹NumberField F›;
   ∀ Tp S : V T, Tp ∈ (D).realCorootSpan →
     IsCompact (fam.relativeSplitClosedBase Q Tp S) ∧
     (fam.relativeSplitVector Q ⁻¹' characteristicSplitShell fam.connectedReductive

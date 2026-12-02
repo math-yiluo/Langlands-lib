@@ -232,6 +232,7 @@ variable {P M U : GroupScheme (Spec (CommRingCat.of F))}
 /-- Absolute convergence and parameter continuity for the continued Eisenstein pairing
 of Delorme (4.6), using uniform temperedness and the weighted `L²` bounds on the test. -/
 def NormOneEisensteinPairingBoundsStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   EisensteinUniformTemperednessStatement → EisensteinImaginaryJointContinuityStatement →
     IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →
     ∀ {d : ℕ} (hsmooth : SmoothOfRelativeDimension d G.X.hom)

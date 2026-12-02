@@ -198,6 +198,8 @@ local notation "cmp" => rationalQuotientDecomposition F G T i hi (ULift (Fin r))
 /-- On a positive-centre and norm-one coordinate chart, the full quotient logarithmic height
 simultaneously controls the central coordinate norm and the norm-one quotient height. -/
 def CentralProductLogHeightStatement : Prop :=
+  have := ‹IsAffineHom G.X.hom›;
+  have := ‹LocallyOfFiniteType G.X.hom›;
   0 < N → IsClosedSubgroup rho → ∃ C : ℝ, 1 ≤ C ∧ ∀ (a : A) (q : Q₁),
     1 + ‖(logA a).toAdd‖ ≤ C * σQ (cmp (a, q)) ∧
       σQ (normOneQuotientInclusion F G q) ≤ C * σQ (cmp (a, q))

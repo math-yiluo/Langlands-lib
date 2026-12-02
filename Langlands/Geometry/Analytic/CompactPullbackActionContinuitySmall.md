@@ -41,8 +41,9 @@ deliberately not `UnivLE.{u, v}` itself, which would ask for more.
 
 ## Why the old statement is replaced
 
-`CompactPullbackActionContinuityStatement` has the same body without the
-smallness hypothesis, so it covers independent universes `u` and `v`. The proof
+`CompactPullbackActionContinuityStatement` has the same body with the instance
+hypothesis `[UnivLE.{u, v}]` in place of the smallness hypothesis, so it does not
+cover independent universes `u` and `v`. The proof
 route (`CompactPullbackContinuityOfSmall`) works with pair charts. Take a chart algebra `A` of `U` and a
 chart algebra `B` of `V` over a common chart algebra `C` of the base. The completed
 affinoid pushout `A ⊗̂_C B` gives a pair-chart object (the Library's
@@ -73,12 +74,11 @@ points as `K`. The Library's own pullback theorem `smallFibreProduct_isPullback`
 (`FibreProductLocalizedLimit`) likewise takes smallness as an explicit instance
 hypothesis, there for the point space of the glued fibre product.
 
-The old proposition is neither proved nor refuted at independent universes;
-`CompactPullbackContinuityOfSmall` derives it under `UnivLE.{u, v}`. Its Lean text
-remains in the Library unchanged. Its Markdown marks it as not to be used as a
-target or as a premise. The conditional construction `compactContinuousPullback`
-(module `CompactEquivariantPullbacks`) still takes the old statement as a
-hypothesis.
+The old proposition assumes `UnivLE.{u, v}`, and
+`CompactPullbackContinuityOfSmall` proves it
+(`compactPullbackActionContinuityStatement_of_univLE`). The conditional
+construction `compactContinuousPullback` (module `CompactEquivariantPullbacks`)
+takes the old statement as a hypothesis, together with `UnivLE.{u, v}`.
 
 ## Provenance
 

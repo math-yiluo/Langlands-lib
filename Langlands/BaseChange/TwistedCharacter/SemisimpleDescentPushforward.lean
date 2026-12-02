@@ -53,7 +53,15 @@ variable [IsUltrametricDist R] [SecondCountableTopology R] [LocallyCompactSpace 
 
 /-- The conjugation submersion has a Schwartz–Bruhat test pushforward for actual
 Haar measure on each of its unit-group factors and additive Haar on its slice. -/
-def SemisimpleDescentPushforwardStatement (ν : Measure S) : Prop :=
+def SemisimpleDescentPushforwardStatement (ν : Measure S) [ν.IsAddHaarMeasure] : Prop :=
+  have := ‹CompleteSpace R›;
+  have := ‹IsUltrametricDist R›;
+  have := ‹SecondCountableTopology R›;
+  have := ‹LocallyCompactSpace R›;
+  have := ‹TotallyDisconnectedSpace R›;
+  have := ‹BorelSpace R›;
+  have := ‹BorelSpace Rˣ›;
+  have := ‹BorelSpace (adjointFixedAlgebra α)›;
   ∀ (μ : Measure Rˣ) [μ.IsHaarMeasure],
     ∃ P : SchwartzBruhat (Rˣ × U) →ₗ[ℂ] SchwartzBruhat Rˣ,
       SchwartzBruhat.IsTestPushforward (μ.prod (ν.comap Subtype.val)) μ

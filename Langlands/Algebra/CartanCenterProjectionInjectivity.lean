@@ -16,8 +16,9 @@ variable {k L : Type*} [Field k] [CharZero k] [LieRing L] [LieAlgebra k L] {r : 
 /-- A central element with all Cartan PBW coordinates zero vanishes when the
 root directions have transverse Cartan brackets. The function `w` is zero
 on Cartan directions and one on root directions. -/
-def CartanCenterProjectionInjectivityStatement (b : Module.Basis (Fin r) k L)
-    (w : Fin r → ℕ) : Prop :=
+def CartanCenterProjectionInjectivityStatement
+    {k L : Type*} [Field k] [CharZero k] [LieRing L] [LieAlgebra k L] {r : ℕ}
+    (b : Module.Basis (Fin r) k L) (w : Fin r → ℕ) : Prop :=
   (∀ i, w i ≤ 1) →
     (∀ i, w i = 1 → ∃ x : L,
       weightedHomogeneousComponent w 0 (pbwLinearPolynomial b ⁅x, b i⁆) ≠ 0 ∧

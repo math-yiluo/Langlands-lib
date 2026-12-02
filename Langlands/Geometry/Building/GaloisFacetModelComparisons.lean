@@ -199,6 +199,10 @@ theorem neutralResidueGaloisIso_naturality
 /-- Actual models with full fixer-point descriptions admit actual full and
 neutral coefficient comparisons, without supplied comparison isomorphisms. -/
 def GaloisFacetModelComparisonsStatement : Prop :=
+  have := ‹IsDiscreteValuationRing R›;
+  have := ‹HenselianLocalRing R›;
+  have := ‹IsSepClosed (IsLocalRing.ResidueField R)›;
+  have := ‹IsIso a›;
   ∀ F : (integerBuildingData D hG hi C h6).BuildingFacet,
     Nonempty (((M.model F).full.twist a (galoisBaseMap k K σ) hσ).Iso
       (M.model (act σ F)).full (galoisDescentIso k K G σ)) ∧

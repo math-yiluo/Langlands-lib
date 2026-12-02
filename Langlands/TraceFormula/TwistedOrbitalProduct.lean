@@ -218,6 +218,7 @@ theorem twistedOrbitProductMeasure_isCompatible
 /-- Compatible factor measures give both the transported compatible measure
 and the product orbital-integral identity for every pair of factor functions. -/
 def TwistedOrbitalProductStatement : Prop :=
+  have := ‹SigmaFinite μC₁›;
   ∀ [SecondCountableTopology G₁] [T2Space G₂]
     [LocallyCompactSpace G₁] [LocallyCompactSpace G₂]
     [IsFiniteMeasureOnCompacts μ₁] [IsFiniteMeasureOnCompacts μ₂]

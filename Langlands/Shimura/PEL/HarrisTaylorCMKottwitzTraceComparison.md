@@ -1,5 +1,18 @@
 # Frobenius comparison for the Harris CM tower
 
+> **Superseded.** `CMHarrisKottwitzTraceComparisonStatement` takes the ordinary
+> Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on
+> the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for
+> this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
+> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statement
+> to use is `RightFrame.CMHarrisKottwitzTraceComparisonStatement`
+> ([RightFrame/HarrisTaylorCMKottwitzTraceComparison](RightFrame/HarrisTaylorCMKottwitzTraceComparison.md)),
+> which takes the frame polynomial and lets the central scalars act on `W` by `t^w`
+> instead of `t^{−w}`. This statement is kept as published, is not proved, and is not
+> a step of the route to Harris's Theorem 1.2. The notice does not concern
+> `CMHarrisKottwitzFrobeniusComparison` and `CMHarrisKottwitzVirtualIdentity`, which
+> involve no Kottwitz polynomial; the right-frame statement uses them as they are.
+
 `CMHarrisKottwitzTraceComparisonStatement` isolates the comparison needed at
 Kottwitz (1992), §5. It uses the hypotheses of
 `CMHarrisKottwitzLambdaAdicStatement`, including the division hypothesis, the
@@ -74,7 +87,8 @@ abelian scheme, after passing to the Library's `λ`-adic cohomology. The
 specialization and purity arguments then apply to the action used in
 `CMHarrisKottwitzFrobeniusComparison`. The trace comparison at chart places
 must also identify the local parameter normalization in §5 with
-`IsKottwitzPolynomial`. The virtual identity is stated before degree
+`IsKottwitzPolynomial`; for the action of the tower that normalization is the one of
+`IsKottwitzFramePolynomial` (see the notice above). The virtual identity is stated before degree
 separation, so the occurrence criterion, pure factors over `K` and the
 individual `|a|`-power identities remain to be deduced.
 

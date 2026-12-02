@@ -33,6 +33,8 @@ local notation "μG" => (Measure.haar : Measure (AdelicGroupPoints F G))
 /-- The whole enveloping algebra of the right convolution has one weighted growth exponent
 on compact finite slices, uniform over all compact kernel supports. -/
 def AdelicWeightedConvolutionDerivativeEstimateStatement : Prop :=
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   0 < n → GroupScheme.IsClosedSubgroup rho →
   ∀ (ell : RealCharacterDual F P → ℝ), Continuous ell →
   ∀ (A r : ℝ), 0 < A → 0 ≤ r →

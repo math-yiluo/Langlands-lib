@@ -1,5 +1,18 @@
 # Kottwitz's power-trace identity from the case of nonzero fixed vectors
 
+> **Superseded.** `CMHarrisKottwitzFixedVectorPowerTraceStatement` takes the ordinary
+> Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on
+> the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for
+> this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
+> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The form to use
+> is the right-frame form of this proposition, which takes `IsKottwitzFramePolynomial`
+> at the chart places; this file does not contain it. This statement is kept as
+> published, is not proved, and is not a step of the route to Harris's Theorem 1.2;
+> `cmHarrisKottwitzPowerTraceIdentity_of_fixedVectorPowerTrace` below relates
+> old-frame statements. The notice does not concern the lemmas of the sections on
+> tensor products, the local map, spherical support and representations without
+> fixed vectors, which involve no Kottwitz polynomial.
+
 The declarations are in `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`. This module
 states the proposition `CMHarrisKottwitzFixedVectorPowerTraceStatement` and proves the
 theorem `cmHarrisKottwitzPowerTraceIdentity_of_fixedVectorPowerTrace`. The theorem derives
@@ -121,7 +134,7 @@ that:
 - (chart places) at every prime `p₀ ∉ S` satisfying the published chart hypotheses (`F`
   unramified at `p₀`, an unramified chart `c` whose level is the `p₀`-component of `U`,
   and `π_f ≅ π_{p₀} ⊗ π^{p₀}`), for every `θ`, `√p₀` and `P` with
-  `IsKottwitzPolynomial` (Kottwitz's `P(π_p, E_v)` at `v = vθ`) and every coefficient
+  `IsKottwitzPolynomial` (the ordinary polynomial at `v = vθ`; see the notice above) and every coefficient
   place `ℓ ≠ p₀`, the identity `CMHarrisKottwitzAtPlaceTrace` holds at `vθ` with `a`
   and `P`. This clause is verbatim the published one.
 
@@ -129,7 +142,8 @@ The proposition asks only for an integer `a` that works for every place, coeffic
 place and derived-category instance at once. In the source, this role is played by the
 signed coefficient `a(π_f)` of (5.5), defined on printed p. 657. The proposition is
 Kottwitz's (5.5) (p. 663) for `π_f` with `π_f^K ≠ 0`, at the places of the unramified
-charts, without the weight statement. The published clauses "`a ≠ 0` implies `π_{p₀}` spherical" and "if
+charts, without the weight statement, with the ordinary polynomial `IsKottwitzPolynomial`
+in place of Kottwitz's polynomial for the action of the tower (see the notice above). The published clauses "`a ≠ 0` implies `π_{p₀}` spherical" and "if
 `π_{p₀}` is not spherical the identity holds with `P = 1`" are left out, because the
 reduction proves them.
 
@@ -175,7 +189,8 @@ Kottwitz's proof of (5.5) for `π_f` with `π_f^K ≠ 0` uses:
 - pseudo-coefficients at infinity, the definition of `a(π_f)` and Lemma 4.2 (p. 660),
   giving (5.4)–(5.5) (p. 663);
 - the normalization identifying Kottwitz's `P(π_p, E_v)` (pp. 656–657) with
-  `IsKottwitzPolynomial`.
+  `IsKottwitzPolynomial` (for the action of the tower, Kottwitz's polynomial is
+  `IsKottwitzFramePolynomial`; see the notice above).
 
 For the auxiliary clause, (5.5) holds at every place above all but finitely many primes,
 so the auxiliary place can be taken outside any finite set `T`.
@@ -199,5 +214,5 @@ moduli scheme as `|ker¹(ℚ, G)|` copies of the canonical model) and §§16–1
 (19.5)–(19.6) on p. 442 (the point count used for (5.1)).
 
 The proposition transcribes Kottwitz's (5.5) onto the Library's objects, for `π_f` with
-nonzero fixed vectors at the level. The lemmas and the reduction are internal derivations
+nonzero fixed vectors at the level, with the ordinary polynomial at the chart places. The lemmas and the reduction are internal derivations
 and add no mathematical claim beyond them.

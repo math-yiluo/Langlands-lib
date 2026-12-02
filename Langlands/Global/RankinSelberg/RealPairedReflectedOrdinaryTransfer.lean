@@ -194,6 +194,7 @@ variable [∀ i, CompleteSpace (E i)]
 /-- Each reflected ordinary integral is a finite sum of the actual reflected rectangular
 integrals with the same spectral parameter and prescribed compatible quotient measure. -/
 def RealPairedReflectedOrdinaryTransferStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
     ∀ (h : t < r) (a : ℝˣ) (μ : RealQuotientMeasureData t) (T : D →L[ℂ] ℂ),
       (∀ (i : Fin 2) (u : N (n i)) (v : D), T (act (slot n i u.val) v) =

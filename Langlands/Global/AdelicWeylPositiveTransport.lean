@@ -82,7 +82,13 @@ theorem weylParameter_power (l : M ⟶ P) (c : M' ⟶ M) (π' : Q ⟶ M')
 
 /-- The actual Weyl conjugacy identifies the target positive left translates
 with source positive left translates and transports their parameter powers. -/
-def WeylPositiveTransportStatement (_ha : IsSplitComponent a) (_ha' : IsSplitComponent a')
+def WeylPositiveTransportStatement {F : Type u} [Field F] [NumberField F]
+    {G P M Q M' : GroupScheme (Spec (CommRingCat.of F))}
+    {p : P ⟶ G} {q : Q ⟶ G} {l : M ⟶ P} {l' : M' ⟶ Q} {π' : Q ⟶ M'}
+    {w : Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X} {c : M' ⟶ M}
+    {A A' : CommGroupScheme (Spec (CommRingCat.of F))}
+    {a : A.toGrp ⟶ M} {a' : A'.toGrp ⟶ M'} [IsAffineHom M.X.hom]
+    (_ha : IsSplitComponent a) (_ha' : IsSplitComponent a')
     (_hw : IsWeylConjugation p l q l' w c) (_hπ' : l' ≫ π' = 𝟙 M') : Prop :=
   ∀ x : intrinsicSubgroup F A',
     let xQ := positivePointMap F Q A' (a' ≫ l') x

@@ -114,7 +114,11 @@ theorem IsIwasawaCompact.exists_norm_heightPower_le_adelicHeight
 /-- A polynomial right-translation bound for the same fixed parameter,
 uniform in the initial adelic argument. -/
 def IwasawaHeightPowerPolynomialBoundStatement
-    (rho : MatrixRepresentation G (Fin N)) (lam : ComplexCharacterParameter F P) : Prop :=
+    {F : Type u} [Field F] [NumberField F] {P : GroupScheme (Spec (CommRingCat.of F))} {N : ℕ}
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffine G.X.left] [IsAffine P.X.left] {p : P ⟶ G}
+    [IsClosedImmersion p.hom.hom.left] {K : Subgroup (AdelicGroupPoints F G)}
+    (hK : IsIwasawaCompact p K) (rho : MatrixRepresentation G (Fin N))
+    (lam : ComplexCharacterParameter F P) : Prop :=
   ∃ C d : ℝ, 0 < C ∧ 0 ≤ d ∧ ∀ x g : AdelicGroupPoints F G,
     ‖hK.heightPower lam (x * g)‖ ≤
       C * adelicHeight F G rho g ^ d * ‖hK.heightPower lam x‖

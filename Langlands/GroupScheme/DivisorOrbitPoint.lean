@@ -26,7 +26,10 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 
 /-- A rational point on a divisor where unit translation is defined and
 where the values of all defined translations lie on the divisor. -/
-def DivisorOrbitPointStatement : Prop :=
+def DivisorOrbitPointStatement {k : Type u} [Field k] [IsAlgClosed k]
+    {G : GroupScheme (Spec (CommRingCat.of k))} [Smooth G.X.hom] [ConnectedSpace G.X.left]
+    {Z : Over (Spec (CommRingCat.of k))} [IsIntegral Z.left] [Z.left.IsSeparated]
+    (B : GroupTranslationChart G Z) [LocallyOfFiniteType Z.hom] : Prop :=
   ∃ (z : Z.left) (x : 𝟙_ (Over (Spec (CommRingCat.of k))) ⟶ Z)
     (w : 𝟙_ (Over (Spec (CommRingCat.of k))) ⟶ B.domainOver B),
     ringKrullDim (Z.left.presheaf.stalk z) = 1 ∧

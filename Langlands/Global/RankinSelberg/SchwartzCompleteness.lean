@@ -40,12 +40,13 @@ theorem tendsto_schwartz_sum (f : ℕ → 𝓢(E, F))
   exact ((tendsto_sum_nat_add (f := fun j => p (f j))).eventually (gt_mem_nhds hε)).mono
     (fun N hN => (hp N).trans_lt hN)
 
-/-- The Schwartz space `𝓢(E, F)` is complete for the Schwartz seminorm topology.
-The proposition has no completeness hypothesis on `F` among its binders:
-`schwartzCompleteSpace` proves it for complete `F`, and
-`SchwartzCompleteSpaceCodomainCompleteStatement` is the same assertion with that
-hypothesis as a binder. -/
-def SchwartzCompleteSpaceStatement : Prop := CompleteSpace 𝓢(E, F)
+/-- The Schwartz space `𝓢(E, F)` is complete for the Schwartz seminorm topology
+when `F` is complete. The completeness hypothesis on `F` is a binder of the
+proposition, as in `SchwartzCompleteSpaceCodomainCompleteStatement`;
+`schwartzCompleteSpace` proves it. -/
+def SchwartzCompleteSpaceStatement
+    (E F : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [CompleteSpace F] : Prop := CompleteSpace 𝓢(E, F)
 
 /-- For a real normed space `E` and a complete real normed space `F`, the Schwartz
 space `𝓢(E, F)` is complete for the Schwartz seminorm topology. -/

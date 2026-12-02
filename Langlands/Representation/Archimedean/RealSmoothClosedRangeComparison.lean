@@ -127,6 +127,8 @@ theorem realSmoothCompactFiniteOnto_of_denseRange
 /-- The range of a continuous equivariant smooth map is closed if the algebraic
 quotient by its compact-finite kernel has smooth comparison. -/
 def RealSmoothClosedRangeComparisonStatement : Prop :=
+  have := ‹CompleteSpace E›;
+  have := ‹CompleteSpace F›;
   IsRealGKModule n ρ π → IsAdmissibleGKModule ρ →
   IsContinuousRepresentation R → IsContinuousRepresentation S →
   ∀ (e : V →ₗ[ℂ] D R), e.range = KF R → IsSmoothGKIntertwiner ℝ n R ρ π e →

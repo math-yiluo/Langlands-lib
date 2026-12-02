@@ -103,6 +103,7 @@ variable [∀ i, CompleteSpace (E i)]
 the genuine smooth vectors for a fixed permitted row. For a fixed paired vector these
 normalizations form a continuous linear family in the Schwartz row when it is supplied. -/
 def RealPairedNormalizedEvaluationStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (a : ℝˣ) (T : D →L[ℂ] ℂ) (m : ℕ) (hm : ∀ i, m ≤ n i) (μ : RealQuotientMeasureData m),
     (∀ (i : Fin 2) (u : U (n i)) (v : D), T (act (slot n i u.val) v) =

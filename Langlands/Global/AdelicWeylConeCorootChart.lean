@@ -113,6 +113,7 @@ Along the displaced plane its real slopes come from the ambient Weyl action, and
 translations are the coroot evaluations of the tested exponent. -/
 def WeylConeCorootChartStatement (a : normalizerPoints fam.i) (c : fam.M Q ⟶ fam.M P)
     (π : fam.P Q ⟶ fam.M Q) : Prop :=
+  have := ‹Fintype Coord›;
   fam.l Q ≫ π = 𝟙 (fam.M Q) →
   IsWeylConjugation (fam.p P) (fam.l P) (fam.p Q) (fam.l Q) a.val c →
   ∃ e : (Coord → ℝ) ≃L[ℝ] (fam.relativeSimpleRoots Q → ℝ),

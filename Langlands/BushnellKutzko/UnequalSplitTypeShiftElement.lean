@@ -70,6 +70,8 @@ be mutually inverse on the first block, commuting with `β`, such that a tame co
 kills `ζ c₁₁ ζ' − c₁₁` for `c₁₁ = e₁ c e₁`. Then `z = ζ + e₂` is a unit, and a corrected shift `y` satisfies `y M_{j−1} y⁻¹ ⊆ M_j`, conjugates into `H` exactly when `z` does,
 satisfies `ϑ(y κ y⁻¹) = θ(z κ z⁻¹) ψ_c(κ)`, and preserves `ϑ` on `H ∩ z⁻¹ H z`. -/
 abbrev SplitTypeShiftStatement : Prop :=
+  have := ‹IsNonarchimedeanLocalField F›;
+  have := ‹TopologicalSpace F›;
   ∀ {E : Type*} [Field E] [Algebra F E] [Module E V]
     [IsScalarTower F E V] (S : Stratum 𝒪[F] F V) (_h0 : S.r = 0) (_hs : S.IsSimple)
     (q : S.DefiningSequenceChoice) (i : ℕ) (_hin : (i : ℤ) + 1 < S.n)

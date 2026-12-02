@@ -79,7 +79,9 @@ private theorem compactConvolution_mem_rangeSpan (μ : Measure K) [IsFiniteMeasu
 
 /-- A compact-finite function uniformly approximable by continuous compact-finite
 vectors in a right-translation-invariant space already belongs to that space. -/
-def CompactFiniteUniformSpanStatement : Prop :=
+def CompactFiniteUniformSpanStatement
+    {K : Type*} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K]
+    [MeasurableSpace K] [BorelSpace K] : Prop :=
   ∀ (μ : Measure K) [IsFiniteMeasure μ] [μ.IsHaarMeasure]
     (S : Submodule ℂ (K → ℂ)),
     (∀ g ∈ S, Continuous g) →

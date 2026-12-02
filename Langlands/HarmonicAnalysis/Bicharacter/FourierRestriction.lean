@@ -33,7 +33,11 @@ variable [LocallyCompactSpace X] [SecondCountableTopology X] [CompactOpenExhaust
 /-- If the Fourier transforms of two distributions agree on tests invariant under the
 annihilator of a subgroup, the original distributions agree on tests supported in that
 subgroup. The same Haar measure is used for both transforms. -/
-def FourierRestrictionAgreementStatement (L : AddSubgroup X) (D D' : Distribution X) : Prop :=
+def FourierRestrictionAgreementStatement
+    {X : Type u} [AddCommGroup X] [TopologicalSpace X] [IsTopologicalAddGroup X] [MeasurableSpace X]
+    [BorelSpace X] (μ : Measure X) [μ.IsAddHaarMeasure] {e : X → X → ℂ}
+    (he : IsSelfDualBicharacter e) [LocallyCompactSpace X] [SecondCountableTopology X]
+    [CompactOpenExhaustion X] (L : AddSubgroup X) (D D' : Distribution X) : Prop :=
   (∀ g : SchwartzBruhat X, (∀ t ∈ he.annihilator (L : Set X), ∀ x, g (x + t) = g x) →
     D (bicharacterFourierSB μ he g) = D' (bicharacterFourierSB μ he g)) →
   ∀ f : SchwartzBruhat X, support (f : X → ℂ) ⊆ L → D f = D' f

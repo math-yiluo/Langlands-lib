@@ -1,5 +1,16 @@
 # Kottwitz's theorem on the λ-adic cohomology of the CM Shimura varieties
 
+> **Superseded.** `CMHarrisKottwitzLambdaAdicStatement` takes the ordinary Kottwitz
+> polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the
+> Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this
+> action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
+> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statement
+> to use is `RightFrame.CMHarrisKottwitzLambdaAdicStatement`
+> ([RightFrame/HarrisTaylorCMKottwitzStatement](RightFrame/HarrisTaylorCMKottwitzStatement.md)),
+> which takes the frame polynomial and lets the central scalars act on `W` by `t^w`
+> instead of `t^{−w}`. This statement is kept as published, is not proved, and is not
+> a step of the route to Harris's Theorem 1.2.
+
 This module states, as an unproved proposition, Theorem 1 of Kottwitz (1992),
 *On the λ-adic representations associated to some simple Shimura varieties*,
 printed p. 657. It is stated for the Library's CM Shimura varieties `S_U` of
@@ -151,8 +162,9 @@ Then:
    which follows from that of `π_f`.
 2. For every `θ : ℂ →+* PadicAlgCl p₀`, every square root
    `s : SqrtPrime (rationalPrimePlace p₀) K̄` of `p₀`, and every `P : K[X]`
-   with `IsKottwitzPolynomial c θ hΦ C.hodgeFunction _ πp s P` (that is, `P` is
-   Kottwitz's `P(π_{p₀}, E_v)` for the place `v = vθ`), write
+   with `IsKottwitzPolynomial c θ hΦ C.hodgeFunction _ πp s P` (the ordinary
+   Kottwitz polynomial at the place `v = vθ`; for the action of the tower,
+   Kottwitz's `P(π_{p₀}, E_v)` is the frame polynomial, see the notice above), write
    `q_v = Ideal.absNorm vθ.asIdeal`. Then:
    * (roots) for every embedding `ι : K →+* ℂ` and every complex root `z` of
      `P^ι`, there is `i ≤ 2(n − 1)` with `i` even if and only if `0 < a`, such
@@ -225,7 +237,7 @@ of the statement's provenance, not a formalized comparison.
   asserts only the existence of some finite set `S` outside of which the
   conclusions hold. It does not say that `S` can be taken to be the set where
   condition (c) fails.
-* **Charts.** The Library's `P(π_p, E_v)` (`IsKottwitzPolynomial`) is defined
+* **Charts.** The ordinary polynomial `IsKottwitzPolynomial` is defined
   using a standard unramified chart `c`. Kottwitz's polynomial depends only on
   the hyperspecial subgroup `K_p`. The statement therefore quantifies over
   every chart whose level is the `p₀`-component of the level.

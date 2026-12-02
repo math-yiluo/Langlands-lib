@@ -19,6 +19,8 @@ local notation "S" => adjointFixedAlgebra α
 /-- At a semisimple automorphism, the submersion domain contains a fixed-unit
 invariant clopen neighborhood of zero. -/
 def SemisimpleClopenDomainStatement : Prop :=
+  have := ‹IsUltrametricDist F›;
+  have := ‹CompleteSpace R›;
   Module.End.IsSemisimple α.toLinearMap →
     ∃ C : Set S, IsClopen C ∧ 0 ∈ C ∧ C ⊆ adjointConjugationDomain α ∧
       ∀ u : Sˣ, ∀ y ∈ C, conjugationHomeomorph u y ∈ C

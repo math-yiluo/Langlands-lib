@@ -129,6 +129,8 @@ private theorem compact_conjugator_support_near (x : A) (hx : x ∈ regularSet F
 /-- On a compact set of regular elliptic points, a compactly supported test evaluated
 on inverse conjugates has support in a fixed compact set of conjugating classes. -/
 def EllipticConjugatorSupportStatement : Prop :=
+  have := ‹CharZero F›;
+  have := ‹IsSemisimpleRing A›;
   ∀ (K : Set A), IsCompact K → K ⊆ {x | x ∈ regularSet F A ∧ IsEllipticElement x} →
     ∀ f : SchwartzBruhat A, ∃ S : Set QZ, IsCompact S ∧
       ∀ y ∈ K, ∀ q : QZ, f (γ q⁻¹ y) ≠ 0 → q ∈ S

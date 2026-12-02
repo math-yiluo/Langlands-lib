@@ -85,7 +85,9 @@ variable [IsModuleTopology F A] [MeasurableSpace A] [BorelSpace A]
 
 /-- Uniformly on compact regular Levi sets, the upper-corner orbital integral of a
 cuspidal test vanishes on any truncation containing one fixed ball. -/
-def RegularParabolicCuspCancellationStatement (e : A) : Prop :=
+def RegularParabolicCuspCancellationStatement (F : Type u) [NontriviallyNormedField F]
+    [ProperSpace F] {A : Type v} [NormedRing A] [NormedAlgebra F A] [FiniteDimensional F A]
+    (e : A) [IsModuleTopology F A] [MeasurableSpace A] [BorelSpace A] : Prop :=
   ∀ (he : IsIdempotentElem e) (μ : Measure (offDiagonalCorner F e)) [μ.IsAddHaarMeasure]
     (h : SchwartzBruhat A), parabolicConstantTerm F he μ h = 0 →
     ∀ K : Set (Subalgebra.centralizer F ({e} : Set A)), IsCompact K →

@@ -234,6 +234,7 @@ private theorem unequalDualPairCoefficient_toralBound (h : t < r) (T : D →L[�
 /-- The reflected rectangular integrals are absolutely convergent and holomorphic on one
 right half-plane for all genuine smooth vectors of an opposite-character pair. -/
 def RealPairedUnequalDualConvergenceStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (h : t < r) (a : ℝˣ) (T : D →L[ℂ] ℂ),
     (∀ (i : Fin 2) (u : N (n i)) (v : D), T (act (slot n i u.val) v) =
@@ -307,6 +308,7 @@ variable [∀ i, CompleteSpace (F i)]
 
 /-- A common initial half-plane for the reflected equal-rank integrals on genuine smooth pairs. -/
 def RealPairedEqualDualConvergenceStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (F i)›;
   (∀ i, IsContinuousRepresentation (S i)) →
   ∀ (a b : ℝˣ) (T : Joint →L[ℂ] ℂ),
     (∀ (i : Fin 2) (u : N (ranks i)) (v : Joint), T (SmoothAct (slot ranks i u.val) v) =

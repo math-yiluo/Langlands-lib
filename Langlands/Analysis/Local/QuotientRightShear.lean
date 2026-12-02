@@ -44,7 +44,9 @@ variable [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
 
 /-- Right invariance of the quotient measure gives preservation of the product measure by
 the shear. The group factor is arbitrary and s-finite. -/
-def QuotientRightShearStatement : Prop :=
+def QuotientRightShearStatement
+    {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [SecondCountableTopology G]
+    [MeasurableSpace G] [BorelSpace G] : Prop :=
   ∀ (H : Subgroup G) [MeasurableSpace (LeftQuotient H)] [BorelSpace (LeftQuotient H)]
     (μ : Measure G) (ν : Measure (LeftQuotient H)) [SFinite μ] [SFinite ν],
     (∀ g : G, MeasurePreserving (rightTranslate H g) ν ν) →

@@ -183,6 +183,8 @@ corestricted stratum is split on the `(2,1)`-block (hypothesis `hinj`). Let `M` 
 of `1 + e₁ A e₂`. A vector outside `rel(M)` on which the elements of `H` with `(2,1)`-block in
 `𝔓^{m+1}` act through `ϑ` gives a vector outside `rel(M)` on which `H` acts through `ϑ`. -/
 abbrev LowerBlockIsotypicTransferStatement : Prop :=
+  have := ‹IsNonarchimedeanLocalField F›;
+  have := ‹TopologicalSpace F›;
   ∀ {E : Type*} [Field E] [Algebra F E] [Module E V]
     [IsScalarTower F E V] (S : Stratum 𝒪[F] F V) (_h0 : S.r = 0) (_hs : S.IsSimple)
     (q : S.DefiningSequenceChoice) {βE : E}

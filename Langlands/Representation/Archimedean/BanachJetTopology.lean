@@ -97,6 +97,8 @@ local notation "R₀" => constantRepresentation ρ hρ
 /-- Genuine smooth finite Banach jets carry the product of the base word topologies,
 with the original coefficients as the underlying Banach values. -/
 def BanachJetTopologyStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
   (∀ d : ℕ, Continuous (fun p : Aˣ × E => ρ p.1 d p.2)) →
     (∀ d x, IsSmoothVector I R₀ x → ContMDiff I 𝓘(ℝ, E) ∞ (fun g => ρ g d x)) →
     ∀ m : ℕ, ∃ e : D (jetRepresentation ρ m hρ) ≃L[ℂ] (Fin m → D R₀),

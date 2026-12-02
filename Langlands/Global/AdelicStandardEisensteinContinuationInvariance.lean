@@ -111,6 +111,7 @@ standard Eisenstein family. The rational invariance of the inducing functions
 and agreement with the Eisenstein sums on the regular chamber suffice. -/
 def StandardEisensteinFamilyRationalInvarianceStatement (v : Fin q → A → ℂ)
     (b : Fin q → Λ → ℂ) (E : Λ → A → ℂ) (DE : Set Λ) (R : ℝ) : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   (∀ j, IsLeftInvariantUnder F G (parabolicQuotientSubgroup F p r l) (v j)) →
   (∀ g, IsMeromorphicInCoordinatesOn (fun lam => E lam g) DE) →
   (∀ lam, IsStandardRegularParameter D J R lam → ∀ g,

@@ -25,7 +25,9 @@ variable {V X : Type*} [AddCommGroup V] [Module ℂ V] [UniformSpace V]
 /-- A family of continuous linear kernels with common right-half-plane absolute convergence
 and holomorphy has continuous entire normalized evaluations when each integral has an entire
 normalization by the reciprocal of an entire denominator that is nonzero on a right half-plane. -/
-def OrdinaryNormalizationContinuousStatement : Prop :=
+def OrdinaryNormalizationContinuousStatement
+    {V X : Type*} [AddCommGroup V] [Module ℂ V] [UniformSpace V] [IsUniformAddGroup V]
+    [ContinuousSMul ℂ V] [SequentialSpace V] [BarrelledSpace ℂ V] [MeasurableSpace X] : Prop :=
   ∀ (μ : Measure X) (K : ℂ → X → V →L[ℂ] ℂ) (L : ReciprocalEntire) (σ : ℝ),
     (∃ b : ℝ, ∀ s : ℂ, b < s.re → L.denominator s ≠ 0) →
     (∀ v s, σ < s.re → Integrable (fun x => K s x v) μ) →

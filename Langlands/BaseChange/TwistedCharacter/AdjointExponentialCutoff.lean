@@ -108,6 +108,7 @@ local notation "U" => adjointConjugationDomain α
 /-- The invariant cutoff of the descended distribution gives an invariant additive
 distribution in exponential coordinates with both small-chart evaluation identities. -/
 def AdjointExponentialCutoffStatement (C : Set S) (T₀ : Distribution S) (T : Distribution U) : Prop :=
+  have := ‹CharZero F›;
   IsClopen C → (0 : S) ∈ C → C ⊆ U → IsConjugationInvariant T₀ →
   (∀ f : SchwartzBruhat U, support (f : U → ℂ) ⊆ Subtype.val ⁻¹' C →
     T₀ (SchwartzBruhat.extendZero (isOpen_adjointConjugationDomain α) f) = T f) →

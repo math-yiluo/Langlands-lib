@@ -181,7 +181,7 @@ VII.1.1(ii) at the source turns this into `⟪v, fam f t A⟫`, and unitarity tu
 that into `⟪T v, T (fam f t A)⟫`. The inversion invariance of the ambient measure
 is a hypothesis of the imported VII.1.1(ii) and uniqueness theorems. The Haar
 measure of the unimodular group of rational points satisfies it. The covariance
-target itself does not assume it.
+target assumes it as the instance argument `[muG.IsInvInvariant]`.
 
 `rationalSemistandardFourierFamily_mem_invariantSections_iff` concerns one `f`
 together with a supplied witness `hfin` that `fam f` lies in

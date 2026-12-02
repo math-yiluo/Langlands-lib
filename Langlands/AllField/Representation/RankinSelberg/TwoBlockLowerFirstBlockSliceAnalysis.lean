@@ -116,7 +116,9 @@ theorem firstBlockAverage_eq_integral_firstBlockKernel
 /-- The complete first-block conclusions on one small determinant slice and
 the zero outer slice. -/
 abbrev FirstBlockSliceIntegrationStatement
-    (νA : Measure (LeftUnipotentQuotient (m 0) F))
+    (F : Type uF) [Field F] [TopologicalSpace F] [ValuativeRel F] [IsNonarchimedeanLocalField F]
+    {t : ℕ} {m : Fin 2 → ℕ} (h : ∑ i, (m i + 1) = t + 1)
+    (νA : Measure (LeftUnipotentQuotient (m 0) F)) [SFinite νA] [IsFiniteMeasureOnCompacts νA]
     (hνA : NormOneRightInvariant F (m 0) νA)
     (νL : Measure (LowerMixedQuotient F h))
     (νMinus : Measure (LowerQuotient h F)) (k : ℤ) : Prop :=

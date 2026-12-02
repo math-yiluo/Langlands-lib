@@ -72,7 +72,23 @@ variable (hT : ∀ (π : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := le
 all ambient discrete-series Schwartz actions to vanish. The central subgroups
 correspond under the full-Levi equivalence and both quotient Haar scales are
 arbitrary. -/
-def RationalFullLeviFourierActionVanishingStatement : Prop :=
+def RationalFullLeviFourierActionVanishingStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))} {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] {i : S.toGrp ⟶ G} {ν : cocharacterLattice S}
+    (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i) (hν : IsGenericCocharacter i ν)
+    {K : OpenSubgroup (rationalPoints G)} (hKc : IsCompact (K : Set (rationalPoints G)))
+    (hPK : IsIwasawaPair (standardParabolicPoints i ν ∅) K.toSubgroup) {N : ℕ} [Nonempty (Fin N)]
+    (ρ : MatrixRepresentation G (Fin N)) {muG : Measure (rationalPoints G)} [muG.IsMulLeftInvariant]
+    [muG.IsMulRightInvariant]
+    (hsw : SquareIntegrableWeight muG (rationalXi hKc hPK) (rationalHeight (F := F) ρ))
+    (p : SemistandardSpectralIndex i) (d : CompactData p) (hdelta : ModularNormalization p)
+    (A : Subgroup (rationalPoints G)) [A.Normal] (hA : A ≤ Subgroup.center (rationalPoints G))
+    [MeasurableSpace (rationalPoints G ⧸ A)] [BorelSpace (rationalPoints G ⧸ A)]
+    (mu : Measure (rationalPoints G ⧸ A)) [mu.IsHaarMeasure] (C : Subgroup (levi p)) [C.Normal]
+    (hC : C ≤ Subgroup.center (levi p)) [MeasurableSpace (levi p ⧸ C)] [BorelSpace (levi p ⧸ C)]
+    (muM : Measure (levi p ⧸ C)) [muM.IsHaarMeasure] [muM.IsInvInvariant]
+    (hT : ∀ (π : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := levi p)), IsSquareIntegrableModCentralSubgroup C hC π.obj.representation muM → HasTemperedCoefficients (rationalXi hKc hPK) (rationalHeight (F := F) ρ) ((normalizedInductionFunctor (decomposition p) (isClosed_radical p)).obj π.obj).representation) : Prop :=
   parabolic p = ⊤ → ∀ hM : levi p = ⊤, radical p = ⊥ →
     C.map (fullLeviGroupEquiv (levi p) hM).symm.toMonoidHom = A →
       ∀ f : RationalSchwartzSpace hKc hPK ρ,

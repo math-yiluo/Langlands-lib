@@ -86,7 +86,8 @@ def FiniteGaloisSplitProductDescentStatement (F : Type u) [Field F] (A : Type v)
 /-- A split product chart over a Galois extension is defined over a finite
 Galois intermediate field, with the same matrix coordinates on the base algebra. -/
 def FiniteSplitProductDescentStatement (F : Type u) [Field F] (A : Type v) [Ring A] [Algebra F A]
-    (E : Type w) [Field E] [Algebra F E] (ι : Type j) [Fintype ι] (d : ι → ℕ) : Prop :=
+    (E : Type w) [Field E] [Algebra F E] (ι : Type j) (d : ι → ℕ) [Fintype ι]
+    [FiniteDimensional F A] [IsGalois F E] : Prop :=
   ∀ e : E ⊗[F] A ≃ₐ[E] SplitMatrixProduct E d,
     ∃ L : FiniteGaloisIntermediateField F E,
     ∃ f : L.toIntermediateField ⊗[F] A ≃ₐ[L.toIntermediateField]

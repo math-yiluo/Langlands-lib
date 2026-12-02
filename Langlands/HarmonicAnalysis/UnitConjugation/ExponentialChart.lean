@@ -59,7 +59,9 @@ variable (A : Type*) [NormedRing A] [NormedAlgebra F A]
 
 /-- The exponential power series has positive radius in characteristic zero over an
 ultrametric field, with no restriction on its residue characteristic. -/
-def ExponentialPositiveRadiusStatement : Prop := 0 < (NormedSpace.expSeries F A).radius
+def ExponentialPositiveRadiusStatement
+    (F : Type*) [NontriviallyNormedField F] [IsUltrametricDist F] [CharZero F] (A : Type*)
+    [NormedRing A] [NormedAlgebra F A] : Prop := 0 < (NormedSpace.expSeries F A).radius
 
 theorem exponentialPositiveRadius : ExponentialPositiveRadiusStatement F A := by
   obtain ⟨r, hr, hb⟩ := exists_norm_factorial_bound F
@@ -104,7 +106,9 @@ variable [CompleteSpace A]
 
 /-- Exponential coordinates `X ↦ exp(X) - 1` around zero can be restricted to have
 image in any prescribed open neighborhood of zero. -/
-def ExponentialChartStatement : Prop :=
+def ExponentialChartStatement
+    {F : Type*} [NontriviallyNormedField F] [IsUltrametricDist F] [CharZero F] {A : Type*}
+    [NormedRing A] [NormedAlgebra F A] [CompleteSpace A] : Prop :=
   ∀ W : Set A, IsOpen W → 0 ∈ W → ∃ e : OpenPartialHomeomorph A A,
     0 ∈ e.source ∧ 0 ∈ e.target ∧ e.target ⊆ W ∧
     e.source ⊆ Metric.eball 0 (NormedSpace.expSeries F A).radius ∧

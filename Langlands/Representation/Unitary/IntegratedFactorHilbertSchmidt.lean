@@ -106,7 +106,16 @@ private theorem exists_leftInverse_of_irreducible (τ : G →* (S →L[ℂ] S))
 give Hilbert–Schmidt operators in the irreducible first-factor representation
 embedded in the original action. -/
 def IntegratedFactorHilbertSchmidtStatement
-    (hσm : ∀ x, AEStronglyMeasurable (fun g => σ g x) μ)
+    {G : Type uG} {D : Type uD} {A : Type uA} [Group G] [Group D] [Group A] [TopologicalSpace G]
+    [TopologicalSpace D] [TopologicalSpace A] [IsTopologicalGroup D] [T2Space D]
+    [LocallyCompactSpace D] [TotallyDisconnectedSpace D] [SecondCountableTopology D]
+    [SecondCountableTopology A] [MeasurableSpace G] [BorelSpace G] [MeasurableSpace D]
+    [BorelSpace D] [MeasurableSpace A] [BorelSpace A] {E : Type uE} [NormedAddCommGroup E]
+    [InnerProductSpace ℂ E] [CompleteSpace E] {S : Type uS} [NormedAddCommGroup S]
+    [InnerProductSpace ℂ S] [CompleteSpace S] (e : A ≃ₜ* G × D) (π : A →* (S →L[ℂ] S))
+    (hπn : ∀ a x, ‖π a x‖ = ‖x‖) (hπc : ∀ x, Continuous fun a => π a x) (σ : G →* (E →L[ℂ] E))
+    (hσn : ∀ g x, ‖σ g x‖ = ‖x‖) (j : E →L[ℂ] S) (μ : Measure G) [SigmaFinite μ] (η : Measure D)
+    [η.IsHaarMeasure] (ν : Measure A) (hσm : ∀ x, AEStronglyMeasurable (fun g => σ g x) μ)
     (f : G → ℂ) (hf : Integrable f μ) : Prop :=
   IsTopologicallyIrreducible σ → j ≠ 0 →
     (∀ g x, j (σ g x) = π (e.symm (g, 1)) (j x)) →

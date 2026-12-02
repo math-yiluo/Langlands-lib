@@ -168,7 +168,11 @@ an inert coefficient prime).
 irreducibility over `K̄` of `ρ` and `π_f`, and the weight `w = w(ξ)` given by
 the action `t^{−w}` of the central scalars (the sign comes from Kottwitz's
 purity paragraph, p.661). Kottwitz's `W^i(π_f)_λ` is the Library's Hecke
-multiplicity space, and `P(π_p, E_v)` is the Library's `IsKottwitzPolynomial`.
+multiplicity space, and `P(π_p, E_v)` is read as the ordinary polynomial
+`IsKottwitzPolynomial`. For the action of the tower through `g ↦ op(g⁻¹)`,
+Kottwitz's polynomial is `IsKottwitzFramePolynomial`, and the statement to use is
+`RightFrame.CMHarrisKottwitzLambdaAdicStatement`, which section 1.6 describes at
+Library commit `5da8fa2984c6bcb7d6bdc80a40652234e670a7b8`.
 Weights use `Cohomology.Weights.{IsWeilNumber, IsPurePolynomial}`. The
 conclusion is the existence of an integer `a` and a finite set `S` of primes
 with two properties. (a) `a ≠ 0` iff some `W^i(π_f)_λ ≠ 0`. (b) Assume
@@ -288,8 +292,10 @@ sources is as follows.
   not replace that input, because it needs supercuspidal components.
 - `TaylorMultiplicityRemovalStatement` needs two hypotheses: the
   Frobenius-polynomial identities `P_v^m` from Kottwitz and Clozel
-  (`CMHarrisKottwitzLambdaAdicStatement`), and the Hodge–Tate decomposition
-  `HasHodgeTateDecompositionAt` with `n` distinct twists of multiplicity `m`.
+  (`RightFrame.CMHarrisKottwitzLambdaAdicStatement` for the action of the tower,
+  section 1.6; `CMHarrisKottwitzLambdaAdicStatement` is its old-frame form), and the
+  Hodge–Tate decomposition `HasHodgeTateDecompositionAt` with `n` distinct twists of
+  multiplicity `m`.
   Harris 1999 (proof of Thm 5.7, pp.313–314) obtains the second from the
   geometric origin of the coefficient systems `W`: they come from tensor
   powers of the cohomology of the universal abelian scheme, so Faltings'

@@ -63,6 +63,8 @@ local notation "Λ" => ComplexCharacterParameter F P
 /-- The ambient central equation of a normalized inducing twist transfers to
 all smooth slices of its Eisenstein series in a sufficiently regular chamber. -/
 def RegularEisensteinCenterMonicEquationStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →
   IsIso (subgroupMultiplication l iU) → 0 < N → IsClosedSubgroup rho → IsMaximalCompactSubgroup F G K →
   ∀ (φ : H → ℂ), IsSquareIntegrableInducedForm K hK.isCompact rho hsmooth hcalc p iU l φ →

@@ -28,9 +28,11 @@ variable {p : ℕ} [Fact p.Prime] (P : PadicField.{u} p) (r : ℕ)
 /-- A corner of `GL_(r+1)` over a `p`-adic field, formed with a topology equal to the
 canonical one, the spherical subgroup and a Haar measure giving it mass one, is the
 spherical Hecke algebra: the two have the same functions, products, stars and integrals. -/
-def SphericalCornerCompletionCoordinatesStatement
-    [τ : TopologicalSpace (GeneralLinear (r + 1) P.Carrier)]
+def SphericalCornerCompletionCoordinatesStatement {p : ℕ} [Fact p.Prime] (P : PadicField.{u} p)
+    (r : ℕ) [τ : TopologicalSpace (GeneralLinear (r + 1) P.Carrier)]
     [IsTopologicalGroup (GeneralLinear (r + 1) P.Carrier)]
+    [LocallyCompactSpace (GeneralLinear (r + 1) P.Carrier)]
+    [SecondCountableTopology (GeneralLinear (r + 1) P.Carrier)]
     [MeasurableSpace (GeneralLinear (r + 1) P.Carrier)]
     [BorelSpace (GeneralLinear (r + 1) P.Carrier)]
     (μ : Measure (GeneralLinear (r + 1) P.Carrier)) [μ.IsHaarMeasure]

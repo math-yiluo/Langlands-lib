@@ -1,5 +1,8 @@
 import Langlands.Covering.KazhdanPatterson.CoinductionIrreducible
 import Langlands.Covering.KazhdanPatterson.LagrangianInductionSymmetries
+import Langlands.Covering.KazhdanPatterson.LagrangianSubgroupIndependence
+import Langlands.Covering.KazhdanPatterson.SpecialPairCompatibility
+import Langlands.Representation.CuspidalSupport.CuspidalTensorAssociationProof
 import Langlands.Representation.Clifford.IrreduciblePullback
 import Langlands.Representation.Finite.CharacterCoinduction
 import Langlands.Representation.IrreducibleLine
@@ -89,16 +92,6 @@ include hN hLag
 theorem IsHeisenbergType.le_of_isLagrangian : A ≤ L :=
   hN.le_center.trans hLag.center_le
 
-/-- A Lagrangian subgroup is normal: it contains `A`, which contains every commutator. -/
-theorem IsHeisenbergType.normal_of_isLagrangian : L.Normal :=
-  normal_of_commutator_mem_le (fun x y _ => hN.commutator_mem x y) (hN.le_of_isLagrangian hLag)
-
-/-- A Lagrangian subgroup has finite index: it contains `Z(N)`, which has finite index. -/
-theorem IsHeisenbergType.finiteIndex_of_isLagrangian : L.FiniteIndex := by
-  have := hN.finite_quotient
-  have : (center N).FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
-  exact Subgroup.finiteIndex_of_le hLag.center_le
-
 variable (θ : L →* ℂˣ)
   (hθ : Function.Injective (θ.comp (Subgroup.inclusion (hN.le_of_isLagrangian hLag))))
   {V : Type uV} [AddCommGroup V] [Module ℂ V]
@@ -169,8 +162,9 @@ Neumann representation `Ind_L^N θ` is irreducible (Mackey's criterion: the conj
 `x ∉ L` differs from `θ`, since `N_θ = Z_N(L) = L` by Kaplan–Lapid–Zou, Lemma 3.6 (4)). -/
 theorem isIrreducible_stoneVonNeumannRepresentation :
     (stoneVonNeumannRepresentation L θ).IsIrreducible := by
-  have := hN.normal_of_isLagrangian hLag
-  have := hN.finiteIndex_of_isLagrangian hLag
+  have := hN.isSpecialPair.normal_of_le le_top (hN.le_of_isLagrangian hLag)
+  have := hN.isSpecialPair.finiteIndex
+  have : L.FiniteIndex := Subgroup.finiteIndex_of_le hLag.center_le
   refine isIrreducible_coind_of_conjugatesDisjoint
     ((characterRepresentation θ).isIrreducible_of_complex_finrank_eq_one
       (Module.finrank_self ℂ)) ?_
@@ -217,13 +211,7 @@ theorem nonempty_equiv_stoneVonNeumannRepresentation (π : Representation ℂ N 
     Subtype.ext (hπ z hz v)
   have hσ := lagrangianExtension_inclusion_left_of_centralCharacterCompatible
     hN.isSpecialPair le_top hLag.subgroupOf_top θ τ hτ hc
-  -- `V` is nontrivial
-  have := hπi
-  have hV : Nontrivial V := by
-    by_contra hV
-    rw [not_nontrivial_iff_subsingleton] at hV
-    exact (bot_ne_top : (⊥ : Subrepresentation π) ≠ ⊤)
-      (Subrepresentation.toSubmodule_injective (Submodule.eq_bot_of_subsingleton (p := ⊤)).symm)
+  have hV : Nontrivial V := Langlands.CuspidalSupport.nontrivial_of_isIrreducible π (hρ := hπi)
   obtain ⟨v, hv⟩ := exists_ne (0 : V)
   have hev : e v ≠ 0 := fun h0 => hv (by rw [← e.symm_apply_apply v, h0, map_zero])
   obtain ⟨y, hy⟩ : ∃ y : N, (e v).1 y ≠ 0 := by
@@ -256,24 +244,60 @@ theorem nonempty_equiv_stoneVonNeumannRepresentation (π : Representation ℂ N 
     (isIrreducible_stoneVonNeumannRepresentation hN hLag θ hθ) (coindLift L π P)
     (coindLift_ne_zero L hP)
 
+omit hN hθ in
+/-- The one-dimensional representation of `Z(N)` afforded by the restriction of `θ` is
+locally-`θ` on `L ∩ Z(N) = Z(N)`, with exponent one. -/
+theorem locallyCharacterCompatible_characterRepresentation_center :
+    LocallyCharacterCompatible L (center N) θ
+      (characterRepresentation (θ.comp (Subgroup.inclusion hLag.center_le))) := fun v =>
+  ⟨1, fun z hz => by
+    rw [pow_one, LinearMap.sub_apply, Module.algebraMap_end_apply, sub_eq_zero]
+    rfl⟩
+
+omit hθ in
+/-- The Stone–von Neumann representation as a Lagrangian induction: for a one-dimensional
+representation `τ` of `Z(N)` on which `Z(N)` acts through `θ`, `Ind_{L Z(N)}^N τ[θ] ≅ Ind_L^N θ`,
+because `L Z(N) = L` (`IsLagrangian.sup_center_eq`) and `L` acts on `τ[θ]` through `θ`
+(`lagrangianExtension_inclusion_left_of_centralCharacterCompatible`). -/
+def lagrangianInductionEquivStoneVonNeumann (τ : Representation ℂ (center N) ℂ)
+    (hτ : LocallyCharacterCompatible L (center N) θ τ)
+    (hc : CentralCharacterCompatible L (center N) θ τ) :
+    (lagrangianInduction hN.isSpecialPair le_top hLag.subgroupOf_top θ τ hτ).Equiv
+      (stoneVonNeumannRepresentation L θ) :=
+  (coindEquivOfEq hLag.sup_center_eq _).trans
+    (Clifford.coindEquivOfEquiv _ (equivOfRepresentationEq (MonoidHom.ext fun l =>
+      LinearMap.ext fun v =>
+        lagrangianExtension_inclusion_left_of_centralCharacterCompatible hN.isSpecialPair le_top
+          hLag.subgroupOf_top θ τ hτ hc l v)))
+
 /-- The Stone–von Neumann representation depends, up to isomorphism, only on the restriction of
 the character to `Z(N)`: for `(N, A)` of Heisenberg type, Lagrangian subgroups `L`, `L'` and
 characters `θ`, `θ'` of them agreeing on `Z(N)`, with `θ` injective on `A`,
-`Ind_{L'}^N θ' ≅ Ind_L^N θ`. -/
+`Ind_{L'}^N θ' ≅ Ind_L^N θ`. Both are Lagrangian inductions of the one-dimensional representation
+of `Z(N)` afforded by `θ` (`lagrangianInductionEquivStoneVonNeumann`), which the Library's
+`lagrangianInductionEquivOfIsLagrangian` identifies. -/
 theorem nonempty_equiv_stoneVonNeumannRepresentation_of_isLagrangian {L' : Subgroup N}
     (hLag' : IsLagrangian L') (θ' : L' →* ℂˣ)
     (hθθ' : ∀ (z : N) (hz : z ∈ center N),
       θ' ⟨z, hLag'.center_le hz⟩ = θ ⟨z, hLag.center_le hz⟩) :
     Nonempty ((stoneVonNeumannRepresentation L' θ').Equiv (stoneVonNeumannRepresentation L θ)) := by
-  have hθ' : Function.Injective (θ'.comp (Subgroup.inclusion (hN.le_of_isLagrangian hLag'))) := by
-    intro a b hab
-    apply hθ
-    change θ' ⟨a, _⟩ = θ' ⟨b, _⟩ at hab
-    change θ ⟨a, _⟩ = θ ⟨b, _⟩
-    rwa [← hθθ' a (hN.le_center a.2), ← hθθ' b (hN.le_center b.2)]
-  refine nonempty_equiv_stoneVonNeumannRepresentation hN hLag θ hθ _
-    (isIrreducible_stoneVonNeumannRepresentation hN hLag' θ' hθ') fun z hz f => ?_
-  rw [stoneVonNeumannRepresentation_apply_of_mem_center θ' hz (hLag'.center_le hz), hθθ' z hz]
+  have := hN.isCyclic
+  have := hN.finite
+  have hθθ'' : ∀ (x : N) (hx : x ∈ L) (hx' : x ∈ L'),
+      x ∈ centralizer ((⊤ : Subgroup N) : Set N) → θ' ⟨x, hx'⟩ = θ ⟨x, hx⟩ :=
+    fun x _ _ hx => hθθ' x (mem_center_iff.mpr fun g => hx g (mem_top g))
+  let τ := characterRepresentation (θ.comp (Subgroup.inclusion hLag.center_le))
+  have hτ := locallyCharacterCompatible_characterRepresentation_center hLag θ
+  have hτ' := hN.isSpecialPair.locallyCharacterCompatible_of_isLagrangian hLag.subgroupOf_top
+    le_top θ θ' hθθ'' hτ
+  have hc : CentralCharacterCompatible L (center N) θ τ := fun _ _ _ => rfl
+  have hc' : CentralCharacterCompatible L' (center N) θ' τ := fun z hz v => by
+    change (θ ⟨(z : N), hLag.center_le hz⟩ : ℂ) • v = (θ' z : ℂ) • v
+    rw [← hθθ' z hz]
+  let e := lagrangianInductionEquivOfIsLagrangian hN.isSpecialPair le_top hLag.subgroupOf_top
+    le_top hLag'.subgroupOf_top θ θ' hN.le_center (hN.le_of_isLagrangian hLag) hθ hθθ'' τ hτ
+  exact ⟨(lagrangianInductionEquivStoneVonNeumann hN hLag' θ' τ hτ' hc').symm.trans
+    (e.symm.trans (lagrangianInductionEquivStoneVonNeumann hN hLag θ τ hτ hc))⟩
 
 end Heisenberg
 

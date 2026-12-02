@@ -188,6 +188,9 @@ variable [NumberField F]
 /-- The defining cocharacter of a proper parabolic gives a smooth split-central Levi
 one-parameter group. Its logarithmic direction evaluates positively on the modulus. -/
 def ProperParabolicPositiveModulusRayStatement : Prop :=
+  have := ‹IsAffineHom G.X.hom›;
+  have := ‹IsAffine G.X.left›;
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsConnectedReductive G → SubgroupFunctor.range p ≠ ⊤ →
   ∀ {d : ℕ} (hsM : SmoothOfRelativeDimension d M.X.hom),
     letI := fun v : InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v

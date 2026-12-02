@@ -87,6 +87,8 @@ private theorem derivative_rationalSmoothRightConvolution {h f : A → ℂ}
 of the input on the enlarged region, right convolution defines a continuous linear map into
 all sufficiently large uniform-growth spaces at a fixed permitted finite level. -/
 def AdelicWeightedSmoothingOperatorStatement : Prop :=
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   ∀ (hn : 0 < n) (hrho : GroupScheme.IsClosedSubgroup rho)
     (ell : RealCharacterDual F P → ℝ), Continuous ell →
   ∀ (W r : ℝ), 0 < W → 0 ≤ r →

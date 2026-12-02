@@ -59,7 +59,11 @@ variable [TopologicalSpace A]
 
 /-- The nonzero smooth generalized weights form an internal direct sum
 spanning the representation. -/
-def GeneralizedWeightDecompositionStatement : Prop :=
+def GeneralizedWeightDecompositionStatement {R : Type uR} [Field R] {A : Type uA} [Group A]
+    {M : Type uM} [Group M] [TopologicalSpace M] [NonarchimedeanGroup M]
+    [WeaklyLocallyCompactSpace M] {V : Type uV} [AddCommGroup V] [Module R V]
+    (π : Representation R M V) (ι : A →* M)
+    (hι : ∀ t : A, ι t ∈ Subgroup.center M) [TopologicalSpace A] [IsAlgClosed R] : Prop :=
   iSupIndep (fun χ : {χ : A →* Rˣ | IsGeneralizedWeight π ι χ hι} =>
     (generalizedWeightSpace π ι χ hι).toSubmodule) ∧
     (⨆ χ : {χ : A →* Rˣ | IsGeneralizedWeight π ι χ hι},

@@ -59,6 +59,7 @@ theorem height_mem_realCorootSpan_of_normOne {x : Gₐ} (hx : x ∈ normOneSubgr
 /-- For any compact Iwasawa subgroup there are compact factors satisfying the
 rational coverings (7.1) and a fixed lower parameter with exhaustive characteristic regions. -/
 def CharacteristicRegionCoveringStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsGenericCocharacter i ν →
   ∃ (C : CompactFactors F G N₀ M₀) (T₀ : V T),
     C.compactSubgroup = K ∧ IsRationalCovering C ∧

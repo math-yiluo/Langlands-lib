@@ -183,7 +183,21 @@ variable {F : Type uF} [Field F] [TopologicalSpace F] [ValuativeRel F]
 
 /-- At a finite component that realizes an unramified twist of a transported
 supercuspidal orbit product, the forward and reflected dual roots are separated. -/
-def DistinguishedEulerRootSeparationOfUnramifiedOrbitStatement : Prop :=
+def DistinguishedEulerRootSeparationOfUnramifiedOrbitStatement
+    {L : Type u} [Field L] [NumberField L] [CompactSpace (AdeleQuotient L)] {r : ℕ}
+    {U Ud : CuspidalOperatorRealization L r} (Q : CuspidalSpectralPresentation.{u, uQ} U)
+    (Qd : CuspidalSpectralPresentation.{u, uQ} Ud) (hQ : HasIrreducibleAdmissibleComponents Q)
+    (hQd : HasIrreducibleAdmissibleComponents Qd) {Ψ : UnitaryAdditiveCharacter (Adeles L)}
+    (cE : FinitePairFactorChoice Ψ Q (rankOneSpectralPresentation.{u, uQ} L) Qd (rankOneSpectralPresentation.{u, uQ} L) hQ (rankOneSpectralPresentation_hasIrreducibleAdmissibleComponents.{u, uQ} L) hQd (rankOneSpectralPresentation_hasIrreducibleAdmissibleComponents.{u, uQ} L))
+    (w : FinitePlace L) {E : Type uE} [Field E] [TopologicalSpace E] [ValuativeRel E]
+    [IsNonarchimedeanLocalField E] (b : E ≃+* (padicField w).Carrier) {W : Type uW} [AddCommGroup W]
+    [Module ℂ W] (P : Representation ℂ (GeneralLinear (r + 1) E) W) {F : Type uF} [Field F]
+    [TopologicalSpace F] [ValuativeRel F] [IsNonarchimedeanLocalField F] [CharZero F] [Algebra F E]
+    [FiniteDimensional F E] [IsModuleTopology F E] (σ : E ≃ₐ[F] E) {s k : ℕ}
+    (h : s * (k + 1) = r + 1) {W₁ : Type uW} [AddCommGroup W₁] [Module ℂ W₁]
+    (P₁ : Representation ℂ (GeneralLinear (k + 1) E) W₁)
+    (S : Representation ℂ (GeneralLinear (r + 1) (padicField w).Carrier) W)
+    (η : (padicField w).Carrierˣ →* ℂˣ) : Prop :=
   (@Continuous E (padicField w).Carrier ‹TopologicalSpace E›
     (padicField w).canonicalTopologicalData.topology b) →
   (@Continuous (padicField w).Carrier E (padicField w).canonicalTopologicalData.topology

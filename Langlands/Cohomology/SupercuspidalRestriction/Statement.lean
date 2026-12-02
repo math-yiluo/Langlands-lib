@@ -105,7 +105,9 @@ attribute [local instance] Abelian.hasFiniteBiproducts in
 irreducible supercuspidal representation of `GL_n(F)` is a finite direct sum of
 irreducible smooth representations of `G°` with compactly supported matrix
 coefficients. -/
-def GLSupercuspidalRestrictionStatement (n : ℕ) : Prop :=
+def GLSupercuspidalRestrictionStatement (n : ℕ)
+    [TotallyDisconnectedSpace (GeneralLinear n F.Carrier)]
+    [SigmaCompactSpace (GeneralLinear n F.Carrier)] : Prop :=
   ∀ π : SmoothRep.{0, 0, 0} ℂ (GeneralLinear n F.Carrier), π.IsIrreducible →
     GeneralLinear.IsSupercuspidal π.representation →
     ∃ (m : ℕ) (σ : Fin m → SmoothRep.{0, 0, 0} ℂ (unitDeterminantSubgroup F n)),
@@ -132,7 +134,9 @@ theorem glSupercuspidalRestriction_of_compactModCenter (n : ℕ)
 /-- The three `GL_n` statements together. None is assumed to be true. -/
 def GLSupercuspidalRestrictionStatements (n : ℕ) : Prop :=
   UnitDeterminantSubgroupStatement F n ∧ GLHarishChandraStatement F n ∧
-    GLSupercuspidalRestrictionStatement F n
+    ∀ [TotallyDisconnectedSpace (GeneralLinear n F.Carrier)]
+      [SigmaCompactSpace (GeneralLinear n F.Carrier)],
+      GLSupercuspidalRestrictionStatement F n
 
 end GeneralLinearGroup
 

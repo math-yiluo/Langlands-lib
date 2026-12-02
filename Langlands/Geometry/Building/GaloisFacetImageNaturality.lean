@@ -199,7 +199,23 @@ theorem hasGaloisResidueImageCompatibility_of_coefficientComparisons
 
 /-- Coefficient isomorphisms and actual commutative morphism squares suffice
 for Galois compatibility of the actual facet residue images. -/
-def GaloisFacetImageNaturalityStatement : Prop :=
+def GaloisFacetImageNaturalityStatement
+    (k K : Type u) [Field k] [Field K] [Algebra k K] {T : CommGroupScheme (Spec (CommRingCat.of k))}
+    {G : GroupScheme (Spec (CommRingCat.of k))} [IsAffineHom G.X.hom] (i : T.toGrp ⟶ G)
+    [Mono (CategoryTheory.Functor.map (GroupScheme.baseChange (algebraBaseMap k K)) i).hom.hom.left]
+    {v : Valuation K (WithZero (Multiplicative ℤ))}
+    (D : KPApartmentData (S := CategoryTheory.Functor.obj (CommGroupScheme.baseChange (algebraBaseMap k K)) T) (CategoryTheory.Functor.map (GroupScheme.baseChange (algebraBaseMap k K)) i) (IntegerValuation.order v))
+    (hD : GaloisStable k K i D) (hG : IsConnectedReductive (baseChanged k K G))
+    (hi : IsMaximalSplitTorus (T := CategoryTheory.Functor.obj (CommGroupScheme.baseChange (algebraBaseMap k K)) T) (CategoryTheory.Functor.map (GroupScheme.baseChange (algebraBaseMap k K)) i))
+    (C : CentralizerDatum (S := CategoryTheory.Functor.obj (CommGroupScheme.baseChange (algebraBaseMap k K)) T) (CategoryTheory.Functor.map (GroupScheme.baseChange (algebraBaseMap k K)) i))
+    (h6 : IntegerValuation.IsOmegaCompatible v D C) (R : Type u) [CommRing R] [IsDomain R]
+    [Algebra R K] [IsFractionRing R K] [IsLocalRing R] (E : GaloisFacet k K i D hD hG hi C h6)
+    (M : IntegerFacetModelData (K := K) (G := baseChanged k K G) (v := v) (integerBuildingData D hG hi C h6) R)
+    (Q : SpecialFibreQuotientData (R := R) (K := K) (G := baseChanged k K G) (M.model (K := K) (G := baseChanged k K G) (v := v) E.val))
+    (f : Type u) [Field f] [Algebra f (IsLocalRing.ResidueField R)]
+    (H : GroupScheme (Spec (CommRingCat.of f))) [IsAffineHom H.X.hom]
+    (e : Q.quotient ≅ baseChanged f (IsLocalRing.ResidueField R) H)
+    (residueAction : (K ≃ₐ[k] K) →* (IsLocalRing.ResidueField R ≃ₐ[f] IsLocalRing.ResidueField R)) : Prop :=
   Nonempty (ResidueCoefficientComparisonData k K i D hD hG hi C h6 R E M Q f H e
     residueAction) →
       HasGaloisResidueImageCompatibility k K i D hD hG hi C h6 R E M Q f H e residueAction

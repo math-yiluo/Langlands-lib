@@ -130,6 +130,9 @@ def parabolicConjugation (p : A × (Levi × Upper)) : A :=
 /-- The parabolic conjugation map is a strict submersion at a unit and a Levi coordinate
 whose adjoint action on the off-diagonal summand is surjective. -/
 def IdempotentParabolicSubmersionStatement : Prop :=
+  have := ‹CompleteSpace F›;
+  have := ‹FiniteDimensional F A›;
+  have := ‹CompleteSpace A›;
   IsIdempotentElem e → ∀ (g : Aˣ) (y : Levi) (z : Upper),
     Function.Surjective (offDiagonalAdjoint F e y) →
       ∃ L : A × (Levi × Upper) →L[F] A,

@@ -71,6 +71,7 @@ place and compact archimedean bounds give a common cutoff pair. The shifted
 ordinary factor matches the actual upper factor and is positive at the
 rational norm. Both variants isolate the selected rational classes. -/
 def RationalCutoffTestSelectionStatement : Prop :=
+  have := ‹NumberField L›;
   GeneralLinearWeilAdelicTwistStatement.{u} →
   ∀ (σ : L ≃ₐ[K] L), IsCyclicAlgebra σ (m + 1) →
     ∀ (split : B place ≃ₐ[A place] (Fin (m + 1) → A place)),

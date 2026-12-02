@@ -32,7 +32,15 @@ variable {G : Type uG} [Group G] [TopologicalSpace G]
 /-- The VII.1.2 double integral is absolutely convergent for tempered
 inducing coefficients when the Levi height is controlled in the ambient
 Iwasawa decomposition and left translation by K is bounded in height. -/
-def TemperedFourierDoubleIntegrabilityStatement : Prop :=
+def TemperedFourierDoubleIntegrabilityStatement
+    {G : Type uG} [Group G] [TopologicalSpace G] [LocallyCompactSpace G] [NonarchimedeanGroup G]
+    [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] {P M U : Subgroup G}
+    (h : IsSemidirectDecomposition P M U) (hU : IsClosed (U : Set G))
+    (A : SmoothRep.{0, uG, uV} ℂ M) (K : OpenSubgroup G) (hK : IsCompact (K : Set G))
+    [CompactSpace (K : Subgroup G)] [CompactSpace ((K : Subgroup G).subgroupOf M)] {P₀ : Subgroup G}
+    {δ₀ : P₀ →* ℝ≥0ˣ} {δ₀M : P₀.subgroupOf M →* ℝ≥0ˣ} (hP₀K : IsIwasawaPair P₀ (K : Subgroup G))
+    (hMK : IsIwasawaPair (P₀.subgroupOf M) ((K : Subgroup G).subgroupOf M)) {μ : Measure G}
+    {σ : G → ℝ} {σM : M → ℝ} : Prop :=
   IsUnimodularModulus U hU →
   LeviData (K : Subgroup G) P₀ P M δ₀
     (HaarModulus.closedRestrictCharacter U hU M h.levi_le_normalizer) δ₀M h.projection →

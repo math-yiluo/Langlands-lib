@@ -85,6 +85,7 @@ theorem positiveConcordance_atRationalNorm (σ : L ≃ₐ[K] L) (degree r : ℕ)
 concordance holds outside it. At the additional places the retained factors can
 be chosen with nonnegative ordinary values and value one at the rational norm. -/
 def RationalFinitePlaceTestsStatement : Prop :=
+  have := ‹NumberField L›;
   ∀ (σ : L ≃ₐ[K] L) (degree r : ℕ), IsCyclicAlgebra σ degree →
     ∀ (delta : Langlands.GeneralLinear (r + 1) L) (gamma : Langlands.GeneralLinear (r + 1) K),
     IsNormAssociated σ degree delta gamma → IsRegularSemisimple gamma →

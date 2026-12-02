@@ -1,5 +1,20 @@
 # The middle-degree family supplied by Kottwitz's theorem
 
+> **Superseded.** `HarrisKottwitzGoodPrime` and `HarrisKottwitzMiddleDegreeStatement`
+> take the ordinary Kottwitz polynomial `IsKottwitzPolynomial` at the chart places. The
+> ordinary action on the Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame
+> transporters, and for this action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
+> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statements to
+> use are `RightFrame.HarrisKottwitzGoodPrime` and
+> `RightFrame.HarrisKottwitzMiddleDegreeStatement`
+> ([RightFrame/HarrisKottwitzMiddleDegreeStatement](RightFrame/HarrisKottwitzMiddleDegreeStatement.md)),
+> which take the frame polynomial; the second also lets the central scalars act on `W`
+> by `t^w` instead of `t^{−w}`. Both are kept as published. `HarrisKottwitzGoodPrime`
+> is a predicate defined in this module, which `HarrisKottwitzMiddleDegreeStatement`
+> uses as a hypothesis; the module contains no proof that it is satisfied for the
+> required tower data. `HarrisKottwitzMiddleDegreeStatement` is not proved. Neither is a
+> step of the route to Harris's Theorem 1.2.
+
 `HarrisKottwitzMiddleDegreeStatement` is a reduction to the published
 `CMHarrisKottwitzLambdaAdicStatement` (Kottwitz 1992, Theorem 1, p. 657). It is
 stated at the same actual arguments: the CM datum `D`, Harris signature charts
@@ -7,7 +22,8 @@ stated at the same actual arguments: the CM datum `D`, Harris signature charts
 representation `ρ` over the number field `K`, the dual-scheme inputs, rigidity
 and one small level `U`. It turns Kottwitz's conclusion into the form needed by
 `HarrisPowerSystem`: one exponent, one finite set of places and one family of
-`K`-rational polynomials.
+`K`-rational polynomials. For the action of the tower, the form to use is the
+right-frame one (see the notice above).
 
 ## Premises
 
@@ -32,8 +48,9 @@ objects that appear in Kottwitz's statement.
    unramified chart `c` has the `p₀`-component of `U` as its level, in exactly
    the product form of Kottwitz's statement. Also, `πf` is the actual tensor
    product of a `p₀`-component `πp` and a prime-to-`p₀` representation. For
-   every `θ : ℂ → Q̄_{p₀}`, `πp` has a Kottwitz polynomial `P(πp, F_v)` with
-   coefficients in `K` (`IsKottwitzPolynomial`, with Harris's Hodge function).
+   every `θ : ℂ → Q̄_{p₀}`, `πp` has an ordinary Kottwitz polynomial with
+   coefficients in `K` (`IsKottwitzPolynomial`, with Harris's Hodge function; see the
+   notice above).
 
 ## Conclusion
 
@@ -44,8 +61,8 @@ polynomials `Q v ∈ K[X]` with the following properties.
   `q = N(v)` (`IsPurePolynomial`).
 - For `v ∉ S` there are a prime `p₀`, a chart `c`, a component `πp` of `πf`, an
   embedding `θ` with `vθ = v` and a square root `s` of `p₀`. For these,
-  `πp` is spherical irreducible for `c`, and `Q v` is its Kottwitz polynomial.
-  This is the hook for the later spherical comparison with the source.
+  `πp` is spherical irreducible for `c`, and `Q v` is its ordinary Kottwitz
+  polynomial. This is the hook for the later spherical comparison with the source.
 - At every coefficient place `λ` take the actual fixed-vector comparisons and
   continuity in all degrees, and finite-dimensionality of the degree-`n - 1`
   Hecke multiplicity space. Then `cmHarrisLambdaHeckeMultiplicityObjects` in
@@ -81,7 +98,8 @@ powers of one degree-`n` polynomial.
 This statement does not prove Kottwitz's theorem, concentration, occurrence
 with continuity at `λ₀`,
 the existence of good charts with the given level, the tensor factorization of
-`πf`, or `K`-rationality of `P(πp, F_v)`. These are its named premises. The
+`πf`, or `K`-rationality of the polynomial of premise 3. These are its named premises. The
 comparison of `Q v` with the source Satake parameters and the scalar correction
-are later steps (`HarrisKottwitzPowerNormalizationStatement`). The output is
+are later steps (`HarrisKottwitzPowerNormalizationStatement`); for them the
+middle-degree family is the one of the right-frame statement (see the notice above). The output is
 stated at the native PEL universe `Type 0`.

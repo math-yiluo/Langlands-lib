@@ -105,7 +105,10 @@ variable (F : Type u) [NontriviallyNormedField F] [ProperSpace F]
 
 /-- A small product ball of additive unit coordinates and a transverse linear slice
 pushes Haar measure to a positive multiple of Haar on a compact open subset of its image. -/
-def ConjugationSliceMeasureStatement : Prop :=
+def ConjugationSliceMeasureStatement
+    (F : Type u) [NontriviallyNormedField F] [ProperSpace F] (A : Type v) [NormedRing A]
+    [NormedAlgebra F A] [FiniteDimensional F A] [IsUltrametricDist A] [MeasurableSpace A]
+    [BorelSpace A] : Prop :=
   ∀ (C : Submodule F A) (x : C) (U : Set C), U ∈ 𝓝 x →
     LinearMap.range (adjointEndomorphism F (x : A)) ⊔ C = ⊤ →
     ∀ (μ : Measure A) [μ.IsAddHaarMeasure] (νC : Measure C) [νC.IsAddHaarMeasure],

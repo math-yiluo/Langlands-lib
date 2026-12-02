@@ -36,7 +36,19 @@ variable {k : Type u} [Field k] [TopologicalSpace k]
 
 /-- An intrinsic coatom bound applies to all actual surviving indices when
 their target and representative labels distinguish those indices. -/
-def CoatomGeometricBudgetStatement : Prop :=
+def CoatomGeometricBudgetStatement
+    {k : Type u} [Field k] [TopologicalSpace k] {G P M N : GroupScheme (Spec (CommRingCat.of k))}
+    {p : P ⟶ G} {l : M ⟶ P} {r : N ⟶ P} {hp : IsParabolicSubgroup p} {hl : IsRationalLeviSubgroup l}
+    {hr : LeviSubgroup.IsGeometricUnipotentRadical r} {hmul : IsIso (subgroupMultiplication l r)}
+    {n : ℕ} {Q L U : Fin n → GroupScheme (Spec (CommRingCat.of k))} {q : ∀ a, Q a ⟶ G}
+    {lQ : ∀ a, L a ⟶ Q a} {rQ : ∀ a, U a ⟶ Q a} {hq : ∀ a, IsParabolicSubgroup (q a)}
+    {hlQ : ∀ a, IsRationalLeviSubgroup (lQ a)}
+    {hrQ : ∀ a, LeviSubgroup.IsGeometricUnipotentRadical (rQ a)}
+    {hmulQ : ∀ a, IsIso (subgroupMultiplication (lQ a) (rQ a))} {m : Fin n → ℕ}
+    {z : ∀ a, Fin (m a) → rationalPoints G}
+    (D : ∀ a j, GeometricLemmaIntersectionDatum p l r hp hr hl hmul (q a) (lQ a) (rQ a) (hq a) (hrQ a) (hlQ a) (hmulQ a) (z a j))
+    {B : Type uB} {W : Type uW} [Group W] [Fintype B] [Fintype W] {C : CoxeterMatrix B}
+    (cs : CoxeterSystem C W) (b : B) (I : Fin n → Finset B) (w : ∀ a, Fin (m a) → W) : Prop :=
   Function.Injective I →
   (∀ a, Function.Injective (w a)) →
   (∀ a, (I a).card = (Finset.univ.erase b).card) →

@@ -33,6 +33,8 @@ that this subspace is not contained in the relations of `1 + e₁ A e₂`. Then 
 nonzero Jacquet module for a conjugate of the unipotent radical of a proper standard
 parabolic subgroup. -/
 abbrev CharacterTypeJacquetTransportStatement : Prop :=
+  have := ‹IsNonarchimedeanLocalField F›;
+  have := ‹ValuativeRel F›;
   ∀ (π : SmoothRep.{0, uF, uπ} ℂ GLn) (_hadm : IsAdmissible π.representation)
     {K : Subgroup GLn} (ρ : SmoothRep.{0, uF, uρ} ℂ K) {K' : Subgroup Aut} (χ : K' →* ℂˣ)
     (_hiso : IsPairIsomorphic (glRepresentationToAut ρ) (characterRepresentation χ))

@@ -7,6 +7,11 @@ proposition at the same two derived-category universes.
 The premise supplies the geometric Frobenius and virtual polynomial
 comparison used below.
 
+Premise and conclusion are the old-frame statements, with the ordinary polynomial
+`IsKottwitzPolynomial` at the chart places; for the action of the tower the statements
+to use are their right-frame forms (see the notice on
+[HarrisTaylorCMKottwitzStatement](HarrisTaylorCMKottwitzStatement.md)).
+
 For each coefficient place, apply weight separation at the auxiliary place.
 The separated occurrence test is equivalent to a positive characteristic
 polynomial degree in some cohomological degree. This degree is the dimension

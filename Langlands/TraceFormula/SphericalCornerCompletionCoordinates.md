@@ -16,8 +16,8 @@ which a trace is computed, and conversely.
 ## General statement
 
 `SphericalCornerCompletionCoordinatesStatement P r μ U hU` concerns an arbitrary group
-topology `τ` on `GL_(r+1)(P)`, a Borel σ-algebra for it, a Haar measure `μ` and a compact
-open subgroup `U`. It states: if `τ` equals the canonical matrix topology, `U` (as a
+topology `τ` on `GL_(r+1)(P)` for which the group is locally compact and second countable,
+a Borel σ-algebra for it, a Haar measure `μ` and a compact open subgroup `U`. It states: if `τ` equals the canonical matrix topology, `U` (as a
 subgroup) is the spherical subgroup `Correspondence.sphericalSubgroup P r`, and `μ U = 1`,
 then there is an equivalence of complex algebras
 `e : SphericalHeckeAlgebra P r ≃ₐ[ℂ] HeckeAlgebra.Corner μ U hU` with
@@ -27,8 +27,7 @@ then there is an equivalence of complex algebras
   `(star f) x = conj (f x⁻¹)`,
 - `∫ ‖e f x‖ dμ = ∫ ‖f y‖ d(sphericalHaar P r)`.
 
-`sphericalCornerCompletionCoordinates` proves it when the group is moreover locally
-compact and second countable for `τ`. After substituting the topology, the Borel
+`sphericalCornerCompletionCoordinates` proves it. After substituting the topology, the Borel
 σ-algebra is the canonical one (`BorelSpace.measurable_eq`) and `U` is
 `sphericalOpenSubgroup P r` (an open subgroup is determined by its underlying subgroup).
 The identity map is then a topological group equivalence carrying the spherical subgroup

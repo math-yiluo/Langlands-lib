@@ -19,8 +19,11 @@ def CurvePlaceSpreadSmoothOpenAssemblyStatement : Prop :=
     CurvePlaceLevelComponentSurjectivityStatement.{u} →
     CurvePlaceSmoothLocalPointOpenStatement.{u} →
     CurvePlaceFixedModelAdeleOpenOfLocalStatement.{u} →
-    CurvePlaceSpreadMorphismPropertyExistenceStatement.{u}
-      (@_root_.AlgebraicGeometry.Smooth ⊓ @_root_.AlgebraicGeometry.GeometricallyConnected) →
+    (∀ [_root_.CategoryTheory.MorphismProperty.RespectsIso
+        (@_root_.AlgebraicGeometry.Smooth ⊓ @_root_.AlgebraicGeometry.GeometricallyConnected :
+          _root_.CategoryTheory.MorphismProperty _root_.AlgebraicGeometry.Scheme.{u})],
+      CurvePlaceSpreadMorphismPropertyExistenceStatement.{u}
+        (@_root_.AlgebraicGeometry.Smooth ⊓ @_root_.AlgebraicGeometry.GeometricallyConnected)) →
     CurvePlaceSpreadSmoothOpenStatement.{u}
 
 /-- Number fields: the same inputs for the original integer rings, with every
@@ -30,8 +33,11 @@ def NumberFieldSpreadSmoothOpenAssemblyStatement : Prop :=
     NumberFieldLevelComponentSurjectivityStatement.{u} →
     NumberFieldSmoothLocalPointOpenStatement.{u} →
     NumberFieldFixedModelAdeleOpenOfLocalStatement.{u} →
-    NumberFieldSpreadMorphismPropertyExistenceStatement.{u}
-      (@_root_.AlgebraicGeometry.Smooth ⊓ @_root_.AlgebraicGeometry.GeometricallyConnected) →
+    (∀ [_root_.CategoryTheory.MorphismProperty.RespectsIso
+        (@_root_.AlgebraicGeometry.Smooth ⊓ @_root_.AlgebraicGeometry.GeometricallyConnected :
+          _root_.CategoryTheory.MorphismProperty _root_.AlgebraicGeometry.Scheme.{u})],
+      NumberFieldSpreadMorphismPropertyExistenceStatement.{u}
+        (@_root_.AlgebraicGeometry.Smooth ⊓ @_root_.AlgebraicGeometry.GeometricallyConnected)) →
     NumberFieldSpreadSmoothOpenStatement.{u}
 
 /-- The assembly of Conrad's Theorem 4.5 in both characteristics from its

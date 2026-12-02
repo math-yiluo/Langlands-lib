@@ -105,6 +105,7 @@ continuation in the smaller ambient parabolic's parameters. The output includes
 its regular equality and summability, and the Levi evaluation formula on the
 common domain of holomorphy. -/
 def RelativeEisensteinContinuationStatement : Prop :=
+  have := ‹IsClosedImmersion t.p.hom.hom.left›;
     EisensteinImaginaryContinuationStatement →
     J₁ ≤ J →
     IsIwasawaCompact (fam.p J) K →

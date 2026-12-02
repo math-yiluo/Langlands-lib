@@ -24,7 +24,10 @@ variable [T2Space G] [LocallyCompactSpace G] [TotallyDisconnectedSpace G]
 
 /-- A distribution invariant under left translation in the first factor is Haar
 integration there, tensored with a unique distribution in the second factor. -/
-def HaarTensorFactorizationStatement (D : Distribution (G × Y)) : Prop :=
+def HaarTensorFactorizationStatement
+    {G Y : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace Y]
+    [T2Space G] [LocallyCompactSpace G] [TotallyDisconnectedSpace G] [MeasurableSpace G]
+    [BorelSpace G] [T2Space Y] (μ : Measure G) [μ.IsHaarMeasure] (D : Distribution (G × Y)) : Prop :=
   IsLeftInvariantInFirstFactor D → ∃! S : Distribution Y, D = tensor (ofMeasure μ) S
 
 omit [IsTopologicalGroup G] in

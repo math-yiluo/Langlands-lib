@@ -95,7 +95,10 @@ private theorem exists_eigenCoordinates_of_dynamic [Smooth G.X.hom]
 
 /-- The polynomial coordinate weights of a standard radical are positive roots outside the
 additive monoid of the Levi's simple roots. -/
-def StandardUnipotentEigenCoordinatesStatement : Prop :=
+def StandardUnipotentEigenCoordinatesStatement
+    {k : Type u} [Field k] {G U : GroupScheme (Spec (CommRingCat.of k))} [IsAffineHom G.X.hom]
+    [LocallyOfFiniteType G.X.hom] [IsAffine U.X.left]
+    {T : CommGroupScheme (Spec (CommRingCat.of k))} (i : T.toGrp ⟶ G) (j : U ⟶ G) : Prop :=
   IsConnectedReductive G → IsMaximalSplitTorus i → ∀ (ν : cocharacterLattice T),
   IsGenericCocharacter i ν → ∀ J ⊆ simpleRelativeRoots i ν,
     IsClosedImmersion j.hom.hom.left → SubgroupFunctor.range j = standardUnipotent i ν J →

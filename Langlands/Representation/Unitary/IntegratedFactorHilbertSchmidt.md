@@ -20,7 +20,7 @@ For these data, `IntegratedFactorHilbertSchmidtStatement` is the implication wit
 
 The conclusion is that \(\sigma(f)\) is Hilbert–Schmidt.
 
-The theorem `integratedFactorHilbertSchmidt` proves this implication under additional hypotheses, which are not part of the proposition: \(D\) is Hausdorff, locally compact, totally disconnected and second countable; the measurable structures of \(G\) and \(D\) are their Borel σ-algebras; \(\mu\) is σ-finite; and \(\eta\) is a Haar measure on \(D\).
+Besides these data, the proposition assumes the following instance hypotheses: \(D\) is Hausdorff, locally compact, totally disconnected and second countable; the measurable structures of \(G\) and \(D\) are their Borel σ-algebras; \(\mu\) is σ-finite; and \(\eta\) is a Haar measure on \(D\). The theorem `integratedFactorHilbertSchmidt` proves this implication.
 
 The helper `exists_second_factor_haar` supplies the measure compatibility in a separate setting. It assumes that \(G\) and \(D\) are locally compact second-countable topological groups and that \(A\) is a topological group, all with Borel σ-algebras. For Haar measures \(\mu\) on \(G\) and \(\nu\) on \(A\) it gives a Haar measure \(\eta\) on \(D\) such that \(e^{-1}\) carries \(\mu\times\eta\) to \(\nu\).
 

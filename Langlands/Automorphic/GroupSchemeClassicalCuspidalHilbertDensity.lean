@@ -56,6 +56,7 @@ private local instance : AddCommGroup W := Module.addCommMonoidToAddCommGroup �
 /-- Classical cusp representatives with one common derivative exponent are dense
 in the full cuspidal Hilbert space under center conjugation invariance. -/
 def GroupSchemeClassicalCuspidalHilbertDensityStatement : Prop :=
+  have := ‹(Measure.haar : Measure (normOneSubgroup F G)).IsMulRightInvariant›;
   AdelicEnvelopingCenterConjugationStatement.{u} → 0 < N → IsClosedSubgroup rho →
   IsCompact (K : Set (InfiniteAdelicGroupPoints F G)) →
   ∀ (v : S) (ε : ℝ), 0 < ε → ∃ w : S, ∃ φ : C(Q, ℂ),

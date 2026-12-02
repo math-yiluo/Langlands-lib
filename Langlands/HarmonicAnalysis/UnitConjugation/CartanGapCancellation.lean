@@ -18,7 +18,11 @@ variable (F : Type u) [NontriviallyNormedField F] [ProperSpace F]
 
 /-- Nonvanishing of a cuspidal compact average forces bounded Cartan
 exponents modulo the center once the exponent gap threshold is large enough. -/
-def CartanGapCancellationStatement : Prop :=
+def CartanGapCancellationStatement
+    (F : Type u) [NontriviallyNormedField F] [ProperSpace F] {A : Type v} [NormedRing A]
+    [NormedAlgebra F A] [FiniteDimensional F A] [IsModuleTopology F A] [IsUltrametricDist A]
+    [MeasurableSpace A] [BorelSpace A] {I : Type w} [Fintype I] {p : I → A}
+    (hp : CompleteOrthogonalIdempotents p) : Prop :=
   ∀ (Y : Set A), IsCompact Y → ∀ (f : SchwartzBruhat A),
   ∃ U : Set Aˣ, IsOpen U ∧ (1 : Aˣ) ∈ U ∧
     ∀ K : Set Aˣ, IsCompact K → K ⊆ U →

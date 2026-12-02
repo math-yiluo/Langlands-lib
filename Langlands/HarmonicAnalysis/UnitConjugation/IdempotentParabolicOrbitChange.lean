@@ -138,6 +138,8 @@ local notation "Upper" => offDiagonalCorner F e
 /-- Along the Levi conjugacy class of an ambient-regular element, one additive Haar
 measure on the upper corner gives the affine change of variables for conjugation by `1+Z`. -/
 def IdempotentParabolicOrbitChangeStatement : Prop :=
+  have := ‹ProperSpace F›;
+  have := ‹BorelSpace A›;
   ∀ (he : IsIdempotentElem e) (x : Levi), (x : A) ∈ regularSet F A →
     ∀ (μ : Measure Upper) [μ.IsAddHaarMeasure],
       ∃ ν : Measure Upper, ν.IsAddHaarMeasure ∧ ∀ m : Leviˣ,

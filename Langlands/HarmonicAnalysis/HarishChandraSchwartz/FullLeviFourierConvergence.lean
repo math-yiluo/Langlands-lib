@@ -25,7 +25,11 @@ variable {Γ : Type uG} [Group Γ] [TopologicalSpace Γ] [LocallyCompactSpace Γ
 /-- At the full-group endpoint, the compact coefficient pairing is
 integrable on the product with `K` for an integrable ambient function
 and an admissible unitarizable inducing representation. -/
-def FullLeviDoubleIntegrabilityStatement : Prop :=
+def FullLeviDoubleIntegrabilityStatement
+    {Γ : Type uG} [Group Γ] [TopologicalSpace Γ] [LocallyCompactSpace Γ] [NonarchimedeanGroup Γ]
+    [SecondCountableTopology Γ] [MeasurableSpace Γ] [BorelSpace Γ] {P M U : Subgroup Γ}
+    (h : IsSemidirectDecomposition P M U) (hU : IsClosed (U : Set Γ)) (K : OpenSubgroup Γ)
+    (hK : IsCompact (K : Set Γ)) (A : SmoothRep.{0, uG, uV} ℂ M) (μ : Measure Γ) : Prop :=
   P = ⊤ → M = ⊤ → U = ⊥ → CompactOpenCofinal M →
     IsAdmissible A.representation → IsUnitarizable A.representation →
       ∀ f : Γ → ℂ, Integrable f μ →

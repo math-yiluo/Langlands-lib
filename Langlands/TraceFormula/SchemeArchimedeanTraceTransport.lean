@@ -119,6 +119,7 @@ local notation "σ" => τ.comp dInf.symm.toMonoidHom
 /-- For an embedded infinite factor of the cuspidal space, every smooth compact
 matrix kernel gives a trace-class integrated operator in the scheme coordinates. -/
 def SchemeArchimedeanTraceTransportStatement : Prop :=
+  have := ‹m.IsHaarMeasure›;
   (∀ g, d (ofInfinite F G g) = AdelicGL.ofInfinite L n (dInf g)) →
     HasCuspidalArchimedeanTraceClass.{u, w} F G hPD hG T i hi I e hc L n d →
     IsTopologicallyIrreducible τ →

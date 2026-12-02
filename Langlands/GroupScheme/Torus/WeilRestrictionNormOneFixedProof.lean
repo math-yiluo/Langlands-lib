@@ -25,7 +25,7 @@ theorem embeddingActionTransitive [Normal k Ω] :
   change e.liftNormal Ω (τ x) = υ x
   simpa [e] using e.liftNormal_commutes Ω (τ.equivFieldRange x)
 
-private theorem embedding_fixed_coordinates_eq
+private theorem embedding_fixed_coordinates_eq [Normal k Ω]
     (htrans : embeddingActionTransitiveStatement k K Ω)
     (m : (K →ₐ[k] Ω) → ℤ)
     (hm : ∀ σ : Ω ≃ₐ[k] Ω, embeddingPermutationRepresentation k K Ω σ m = m)
@@ -48,7 +48,7 @@ private theorem embedding_constant_eq_zero [Nonempty (K →ₐ[k] Ω)]
   exact (mul_eq_zero.mp hmul).resolve_left hcard
 
 /-- A transitive action on a nonempty embedding set has no fixed sum-zero vector. -/
-theorem embeddingSumZeroFixed [Nonempty (K →ₐ[k] Ω)]
+theorem embeddingSumZeroFixed [Nonempty (K →ₐ[k] Ω)] [Normal k Ω]
     (htrans : embeddingActionTransitiveStatement k K Ω) :
     embeddingSumZeroFixedStatement k K Ω := by
   intro m
@@ -73,7 +73,7 @@ theorem embeddingSumZeroFixed [Nonempty (K →ₐ[k] Ω)]
 
 /-- Class invariance forces representative invariance, because the constant
 difference has zero coordinate sum. Transitivity then makes the class zero. -/
-theorem embeddingQuotientFixed [Nonempty (K →ₐ[k] Ω)]
+theorem embeddingQuotientFixed [Nonempty (K →ₐ[k] Ω)] [Normal k Ω]
     (htrans : embeddingActionTransitiveStatement k K Ω) :
     embeddingQuotientFixedStatement k K Ω := by
   intro m
@@ -109,7 +109,7 @@ variable [Algebra.IsSeparable k K]
 
 include hsplit in
 /-- The published ordinary equivariance transfers the sum-zero fixed-vector result. -/
-theorem normOneCocharacterFixed
+theorem normOneCocharacterFixed [Nonempty (K →ₐ[k] Ω)]
     (hfixed : embeddingSumZeroFixedStatement k K Ω) :
     normOneCocharacterFixedStatement k K Ω := by
   intro ν
@@ -126,7 +126,7 @@ theorem normOneCocharacterFixed
 
 include hsplit in
 /-- The published ordinary equivariance transfers the quotient fixed-class result. -/
-theorem normOneCharacterFixed
+theorem normOneCharacterFixed [Nonempty (K →ₐ[k] Ω)]
     (hfixed : embeddingQuotientFixedStatement k K Ω) :
     normOneCharacterFixedStatement k K Ω := by
   intro χ

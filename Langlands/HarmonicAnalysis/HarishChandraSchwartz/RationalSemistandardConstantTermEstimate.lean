@@ -60,7 +60,19 @@ variable {ν ξ : cocharacterLattice S}
 
 /-- The actual constant-term estimate after changing the ambient minimal
 parabolic to a chamber in which the indexed triple is standard. -/
-def SemistandardConstantTermEstimateStatement : Prop :=
+def SemistandardConstantTermEstimateStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))} {i : S.toGrp ⟶ G} (hG : IsConnectedReductive G)
+    (hi : IsMaximalSplitTorus i) (p : SemistandardSpectralIndex i) {ν ξ : cocharacterLattice S}
+    (hξ : IsGenericCocharacter i ξ) {J : Set (characterLattice S)}
+    (hJ : J ⊆ simpleRelativeRoots i ξ)
+    (hp : p = SemistandardSpectralIndex.ofStandard hG hi ξ hξ J hJ)
+    {K : OpenSubgroup (rationalPoints G)} (hKc : IsCompact (K : Set (rationalPoints G)))
+    (hPK : IsIwasawaPair (standardParabolicPoints i ν ∅) K.toSubgroup)
+    (hMK : IsIwasawaPair ((standardParabolicPoints i ξ ∅).subgroupOf (standardLeviPoints i ξ J)) (K.toSubgroup.subgroupOf (standardLeviPoints i ξ J)))
+    {N : ℕ} [Nonempty (Fin N)] (ρ : MatrixRepresentation G (Fin N)) (muU : Measure (radical p))
+    [muU.IsHaarMeasure] : Prop :=
   IsGenericCocharacter i ν →
     RationalConstantTermEstimateStatement.{u} → JointSpecialCompactBasisExistenceStatement.{u} →
     IsClosedSubgroup ρ →

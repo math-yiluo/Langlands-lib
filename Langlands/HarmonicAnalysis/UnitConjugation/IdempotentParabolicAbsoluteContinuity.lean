@@ -98,6 +98,9 @@ private theorem ultrametric_prod (X Y : Type*) [PseudoMetricSpace X] [PseudoMetr
 the product of additive Haar measures forward to a measure absolutely continuous with
 respect to ambient additive Haar measure. -/
 def IdempotentParabolicAbsoluteContinuityStatement [IsUltrametricDist A] : Prop :=
+  have := ‹ProperSpace F›;
+  have := ‹FiniteDimensional F A›;
+  have := ‹BorelSpace A›;
   IsIdempotentElem e →
     ∀ (C : Set A), IsClopen C → (∀ a ∈ C, IsUnit a) →
       ∀ (μA : Measure A) [μA.IsAddHaarMeasure]

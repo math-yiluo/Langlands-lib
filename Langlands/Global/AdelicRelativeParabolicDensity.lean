@@ -68,7 +68,7 @@ private theorem measurePreserving_withDensity_comp {X Y : Type*}
 
 /-- Fix a split Haar normalization before choosing any intrinsic norm-one Levi restriction.
 The weight is entirely in the split coordinate and the intrinsic Haar factor is prescribed. -/
-def RelativeParabolicDensityStatement (dm : Measure L) : Prop :=
+def RelativeParabolicDensityStatement (dm : Measure L) [dm.IsHaarMeasure] : Prop :=
   ∃ μA : Measure B, μA.IsHaarMeasure ∧ SigmaFinite μA ∧
     ∀ D : Set M₁,
       MeasurePreserving (relativeLeviDecomposition (l ≫ p) a hM ha)

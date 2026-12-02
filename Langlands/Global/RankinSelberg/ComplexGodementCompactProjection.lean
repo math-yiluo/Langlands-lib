@@ -191,6 +191,10 @@ private theorem pairing_projection {v : K → ℂ} (hv : Continuous v)
 /-- A compact-finite function with nonzero value at one and the given torus covariance at one
 admits a compact-finite coefficient of the same left torus weight that separates it. -/
 def ComplexGodementCompactProjectionStatement : Prop :=
+  have := ‹IsTopologicalGroup T›;
+  have := ‹BorelSpace T›;
+  have := ‹CompactSpace T›;
+  have := ‹BorelSpace (Matrix.unitaryGroup (Fin n) ℂ)›;
   ∀ (η : Measure T) [IsProbabilityMeasure η] [η.IsMulLeftInvariant]
     (e : T →* K) (χ : T →* ℂ), Continuous e → Continuous χ → (∀ t, ‖χ t‖ = 1) →
     ∀ (μ : Measure K) [μ.IsHaarMeasure] [μ.IsMulRightInvariant] (v : K → ℂ),

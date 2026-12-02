@@ -92,6 +92,8 @@ theorem smoothNormClosure_invariant (W : Submodule ℂ D)
 Banach quotient by the norm closure of its vectors. The quotient map is equivariant
 and open and has precisely the prescribed smooth kernel. -/
 def SmoothInvariantQuotientStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
   IsContinuousRepresentation R →
     ∀ W : Submodule ℂ D, IsClosed (W : Set D) →
       ∀ (hWG : ∀ (g : Aˣ) (v : D), v ∈ W → representation I R g v ∈ W),

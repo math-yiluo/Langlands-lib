@@ -41,7 +41,10 @@ variable (F : Type u) [NontriviallyNormedField F]
   {I : Type w} [Fintype I] {p : I → A} (hp : CompleteOrthogonalIdempotents p)
 
 /-- Bounded nonnegative coordinate exponents bound the size of a scalar unit. -/
-def CartanScalarUnitSizeStatement : Prop :=
+def CartanScalarUnitSizeStatement
+    (F : Type u) [NontriviallyNormedField F] {A : Type v} [NormedRing A] [NormedAlgebra F A]
+    [IsUltrametricDist A] {I : Type w} [Fintype I] {p : I → A}
+    (hp : CompleteOrthogonalIdempotents p) : Prop :=
   ∃ C : ℝ, 1 ≤ C ∧ ∀ (π : Fˣ), 1 ≤ ‖(π : F)‖ →
     ∀ (n : I → ℤ) (D : ℕ), (∀ i, 0 ≤ n i ∧ n i ≤ D) →
       Langlands.Archimedean.unitHeight (idempotentScalarUnits F hp (fun i => π ^ n i)) ≤ C * ‖(π : F)‖ ^ D

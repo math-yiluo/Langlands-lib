@@ -22,7 +22,10 @@ local notation "Upper" => offDiagonalCorner F e
 /-- For a finite-dimensional algebra with its module topology over a topological field
 whose points are closed, multiplication in lower-unipotent, Levi, upper-unipotent order
 gives continuous coordinates for units near the identity. -/
-def IdempotentLocalGaussFactorizationStatement (e : A) : Prop :=
+def IdempotentLocalGaussFactorizationStatement
+    (F : Type u) [Field F] [TopologicalSpace F] [IsTopologicalDivisionRing F] [T1Space F]
+    {A : Type v} [Ring A] [Algebra F A] [FiniteDimensional F A] [TopologicalSpace A]
+    [IsModuleTopology F A] [IsTopologicalRing A] (e : A) : Prop :=
   ∀ he : IsIdempotentElem e, ∃ U : Set Aˣ, IsOpen U ∧ (1 : Aˣ) ∈ U ∧
     ∃ (l : U → offDiagonalCorner F (1 - e))
       (m : U → (Subalgebra.centralizer F (Set.singleton e))ˣ)

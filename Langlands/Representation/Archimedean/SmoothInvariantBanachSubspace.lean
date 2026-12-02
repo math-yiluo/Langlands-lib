@@ -26,6 +26,8 @@ local notation "ε₀" => derivativeCLM I R []
 /-- The norm closure of a closed invariant smooth subspace recovers that subspace
 as its genuine smooth carrier via the bounded inclusion. -/
 def SmoothInvariantBanachSubspaceStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
   IsContinuousRepresentation R →
     ∀ W : Submodule ℂ D, IsClosed (W : Set D) →
       ∀ (hWG : ∀ (g : Aˣ) (v : D), v ∈ W → representation I R g v ∈ W),

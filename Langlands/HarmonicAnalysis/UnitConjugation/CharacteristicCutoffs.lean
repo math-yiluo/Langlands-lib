@@ -93,8 +93,9 @@ variable [ProperSpace A] [IsUltrametricDist A]
 
 /-- Outside a characteristic cone, every sufficiently large center and its
 translates by a bounded lattice have the same norm and characteristic size. -/
-def LargeCharacteristicCosetStatement (F : Type*) [NontriviallyNormedField F] [NormedAlgebra F A]
-    [FiniteDimensional F A] (d : F) (δ : ℝ) : Prop :=
+def LargeCharacteristicCosetStatement (F : Type*) {A : Type*} [NontriviallyNormedField F]
+    [NormedRing A] [NormedAlgebra F A] [FiniteDimensional F A] [CompleteSpace F]
+    [IsUltrametricDist F] [ProperSpace A] [IsUltrametricDist A] (d : F) (δ : ℝ) : Prop :=
   1 < ‖d‖ → 0 < δ → ∀ L : AddSubgroup A, IsCompact (L : Set A) →
     ∃ b > (0 : ℝ), ∀ x : A, b < ‖x‖ → x ∉ characteristicCone F δ →
       ∀ l ∈ L, ‖x + l‖ = ‖x‖ ∧ characteristicSize F (x + l) = characteristicSize F x

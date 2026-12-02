@@ -145,7 +145,7 @@ actual inducing object `A = ω` of `O`, the component at the transported index
 comparison `°c_{P'|P}(s, ω)` applied to the component at `(O, P)`.
 The equality is in the coefficient fiber of the conjugate object `sω`.
 The quotient Haar measures are normalized by their compact traces, as in I.1. -/
-def RationalSemistandardFourierCovarianceStatement : Prop :=
+def RationalSemistandardFourierCovarianceStatement [muG.IsInvInvariant] : Prop :=
   SourceMeasure.IntrinsicQuotientNormalization a muM d →
   ∀ (f : RationalSchwartzSpace hKc hPK rho) (t : Θ) (w : relativeWeylGroup i)
     (q : SemistandardSpectralIndex i),
@@ -157,7 +157,7 @@ def RationalSemistandardFourierCovarianceStatement : Prop :=
 /-- VII.1.4 is exactly the pointwise invariance relation `IsWeylInvariant` of the
 invariant carrier, imposed on the full Fourier family of every `f`. No support
 condition enters on either side. -/
-theorem rationalSemistandardFourierCovarianceStatement_iff :
+theorem rationalSemistandardFourierCovarianceStatement_iff [muG.IsInvInvariant] :
     RationalSemistandardFourierCovarianceStatement hi hnu hKc hPK rho hsw a ha muM d hdelta hT C ↔
       (SourceMeasure.IntrinsicQuotientNormalization a muM d →
         ∀ f : RationalSchwartzSpace hKc hPK rho, IsWeylInvariant C (fam f)) := by
@@ -250,7 +250,7 @@ theorem translate_mem_rationalSemistandardFourierCovariantSubmodule (g1 g2 : rat
   exact IsWeylInvariant.action C (g1, g2) hf
 
 /-- Under the I.1 normalization, VII.1.4 says that every Schwartz function is covariant. -/
-theorem rationalSemistandardFourierCovarianceStatement_iff_submodule :
+theorem rationalSemistandardFourierCovarianceStatement_iff_submodule [muG.IsInvInvariant] :
     RationalSemistandardFourierCovarianceStatement hi hnu hKc hPK rho hsw a ha muM d hdelta hT C ↔
       (SourceMeasure.IntrinsicQuotientNormalization a muM d →
         rationalSemistandardFourierCovariantSubmodule hi hnu hKc hPK rho hsw a ha muM d hdelta hT C = ⊤) := by

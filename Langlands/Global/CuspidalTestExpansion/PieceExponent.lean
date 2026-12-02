@@ -48,6 +48,12 @@ of the integral, the offset is the target half modulus minus the Weyl pullback o
 half modulus. The label before adding the target half modulus is therefore the Weyl pullback
 of the source exponent after subtracting the source half modulus and adding the twist. -/
 def IntertwiningPolynomialOrbitTransportStatement
+    {F : Type u} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    (fam : StandardParabolicFamily F G) {I₁ J : StandardIndex F G fam.i fam.ν}
+    {n : Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X} {c : fam.M J ⟶ fam.M I₁}
+    {π : fam.P J ⟶ fam.M J} {K : Subgroup (AdelicGroupPoints F G)}
+    [IsClosedImmersion (fam.p I₁).hom.hom.left]
     (_hW : IsWeylConjugation (fam.p I₁) (fam.l I₁) (fam.p J) (fam.l J) n c)
     (_hπ : fam.l J ≫ π = 𝟙 (fam.M J)) (hK : IsIwasawaCompact (fam.p I₁) K) : Prop :=
   ∀ (h : AdelicGroupPoints F G → ℂ), Continuous h →

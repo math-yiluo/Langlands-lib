@@ -254,6 +254,7 @@ private theorem exists_localMass_derivative_bound (D : List (smoothModel F d))
 locally uniformly over compact right translates of each norm-one class. The norm
 of the test is invariant under the canonical split centre. -/
 def NormOneWeightedDerivativeMajorantStatement : Prop :=
+  have := ‹IsAffineHom G.X.hom›;
   ∀ (f : A → ℂ),
     IsAutomorphicFunctionOn F G hsmooth hcalc ΓG (K.comap (ofInfinite F G).toMonoidHom) rho f →
     (∀ z : RestrictionSplitCentre.canonicalSubgroup F G, ∀ g : A, ‖f (z.val * g)‖ = ‖f g‖) →

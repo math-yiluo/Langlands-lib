@@ -74,7 +74,10 @@ Library after `58ad0f79` and are in `320321b3`; and that of the quasi-étale com
 note listed as open are proved: `SetInducedSpace.continuityStatement` (at `03296177`),
 `sigmaDesc_quasiEtale_etale` (at `95d37e11`) and `etalePointwiseLifting` (at `03296177`); they
 are recorded where they are used below. Kottwitz 1992 Theorem 1 is the statement
-`CMHarrisKottwitzLambdaAdicStatement` (see the row on compatible Galois families). At
+`CMHarrisKottwitzLambdaAdicStatement` (see the row on compatible Galois families), with
+the ordinary polynomial `IsKottwitzPolynomial`; for the action of the tower through
+`g ↦ op(g⁻¹)` the form to use is `RightFrame.CMHarrisKottwitzLambdaAdicStatement`, with
+`IsKottwitzFramePolynomial` (see its row below). At
 `b47a2385` two further statements were in preparation and not in the Library: the compact-base
 spectral sequence of Theorem 1.6.1(ii) on the étale and on the quasi-étale model, and the
 compact-base étale compact-support spectral sequence of Corollary 1.5.2(i).

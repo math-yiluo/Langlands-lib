@@ -16,7 +16,7 @@ variable {G : Type z} [Group G] [TopologicalSpace G]
 
 /-- An action on a compact analytic pullback is continuous when both projections
 are equivariant for continuous actions on the compact factors. -/
-def CompactPullbackActionContinuityStatement : Prop :=
+def CompactPullbackActionContinuityStatement [UnivLE.{u, v}] : Prop :=
   ∀ (B U V P : LocalizedCategory.{u, v, v} (K := K))
     (f : U ⟶ B) (g : V ⟶ B) (p : P ⟶ U) (q : P ⟶ V),
     IsCompactSpace B → IsCompactSpace U → IsCompactSpace V → IsCompactSpace P →

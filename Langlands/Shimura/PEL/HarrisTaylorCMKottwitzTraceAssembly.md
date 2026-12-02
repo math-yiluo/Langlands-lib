@@ -1,5 +1,21 @@
 # Reducing the Harris Frobenius comparison to Frobenius power traces
 
+> **Superseded.** `CMHarrisKottwitzPowerTraceInputs` takes the ordinary Kottwitz
+> polynomial `IsKottwitzPolynomial` at the chart places. The ordinary action on the
+> Harris cohomology tower uses `g ↦ op(g⁻¹)` on right frame transporters, and for this
+> action Kottwitz's polynomial is `IsKottwitzFramePolynomial`
+> ([KottwitzFramePolynomial](../Unitary/KottwitzFramePolynomial.md)). The statement
+> to use is `RightFrame.CMHarrisKottwitzPowerTraceInputs`
+> ([RightFrame/HarrisTaylorCMKottwitzTraceAssembly](RightFrame/HarrisTaylorCMKottwitzTraceAssembly.md)),
+> which takes the frame polynomial and lets the central scalars act on `W` by `t^w`
+> instead of `t^{−w}`; `RightFrame.cmHarrisKottwitzTraceComparison_of_powerTraces`
+> derives the right-frame trace comparison from it. This statement is kept as
+> published, is not proved, and is not a step of the route to Harris's Theorem 1.2;
+> `cmHarrisKottwitzTraceComparison_of_powerTraces` below relates the two old-frame
+> statements. The notice does not concern `CMHarrisKottwitzAtPlacePowerTrace` and
+> `cmHarrisKottwitz_atPlace_of_powerTrace`, which involve no Kottwitz polynomial; the
+> right-frame module uses them as they are.
+
 The declarations are in
 `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel`. This module does not prove
 `CMHarrisKottwitzTraceComparisonStatement`. It proves that statement from
@@ -81,8 +97,10 @@ witness is then supplied from the standard-instance clause of the premise.
 
 ## What remains
 
-The premise is the content of Kottwitz's §5 on the actual Harris tower. It is
-not proved here and must not be cited as proved. Its proof needs:
+The premise to use is the right-frame one (see the notice above); its page lists
+the same requirements with `IsKottwitzFramePolynomial` as the source polynomial.
+The premise of this module is not proved here and must not be cited as proved. Its
+proof would need:
 
 - smooth projective good-reduction models of the actual tame Harris tower at
   the auxiliary and chart places, with the Hecke and generic-fibre
@@ -98,7 +116,8 @@ not proved here and must not be cited as proved. Its proof needs:
   automorphic side (5.2)–(5.5) by the stable trace formula, the fundamental
   lemma for unramified base change, pseudo-coefficients at infinity and
   Lemma 4.2, together with the normalization identifying Kottwitz's
-  `P(π_p, E_v)` with `IsKottwitzPolynomial`;
+  `P(π_p, E_v)` with `IsKottwitzPolynomial` (for the action of the tower,
+  Kottwitz's polynomial is `IsKottwitzFramePolynomial`);
 - the comparison between the whole Harris moduli space (a union of
   `|ker¹(ℚ, G)|` copies of the canonical model, Kottwitz JAMS §8 p. 400 and
   (19.5)–(19.6) p. 442) and the trace computation.

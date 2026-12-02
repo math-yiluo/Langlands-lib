@@ -279,7 +279,14 @@ variable (I : Type uI) [Fintype I] (κ : I → QuasiCharacter (padicField v))
 /-- For actual finite standard choices after a common norm twist, compare
 Euler products and positive epsilon bases by the spherical or highly ramified
 formula. Each local norm character occurs with the upper-place multiplicity. -/
-def CommonNormTwistAuxiliaryFactorsStatement : Prop :=
+def CommonNormTwistAuxiliaryFactorsStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+    [IsCyclic (L ≃ₐ[K] L)] (v : FinitePlace K) {r : ℕ} (I : Type uI) [Fintype I]
+    (κ : I → QuasiCharacter (padicField v)) (ν : HeckeCharacter K)
+    (A₀ : AutomorphicObject.{u, u} (padicField v) r.succPNat)
+    (B₀ : ∀ w : FinitePlacesAbove L v, AutomorphicObject.{u, u} (padicField w.1) r.succPNat)
+    (cF : ∀ i, StandardTwistFactorChoice (padicField v) (standardFiniteAdditiveComponent K v) A₀ (κ i * quasicharacterBase v (ν.finiteComponent v)))
+    (cE : ∀ w : FinitePlacesAbove L v, StandardTwistFactorChoice (padicField w.1) (standardFiniteAdditiveComponent L w.1) (B₀ w) (quasicharacterBase w.1 ((ν.normComp (L := L)).finiteComponent w.1))) : Prop :=
     (∀ (w : FinitePlacesAbove L v) (θ : (padicField v).Carrierˣ →* ℂˣ),
       (IsNormTrivial (w.1.adicCompletion L) θ ↔ ∃ i, (κ i).toMonoidHom = θ) ∧
       (IsNormTrivial (w.1.adicCompletion L) θ →

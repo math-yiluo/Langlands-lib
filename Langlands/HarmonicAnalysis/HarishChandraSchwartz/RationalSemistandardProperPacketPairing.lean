@@ -204,6 +204,8 @@ private theorem componentPacket_pairing (t : Theta) (v : component t) (f : C)
 /-- Formula VII.2(1) in the conjugate-first order required by both
 convolution tests in VIII.2.3. The component Fourier lift uses VII.1.3. -/
 def ProperPacketConvolutionPairingStatement : Prop :=
+  have := ‹muG.IsInvInvariant›;
+  have := ‹SFinite muG›;
   pairingIntegrability → ∀ f : C, f ∈ rationalCuspidalSubmodule hKc hPK rho →
     ∀ (t : Theta), t.1.IsProper → ∀ (v : component t) (g : rationalPoints G),
       convolution muG f (packet t v) g = form t (smoothFourier (testRight f g) t) v ∧

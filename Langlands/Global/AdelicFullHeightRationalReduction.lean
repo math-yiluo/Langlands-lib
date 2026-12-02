@@ -27,6 +27,7 @@ local notation "H" => adelicHeight F G rho
 finite components whose full adelic height grows at most polynomially in
 that of the given point. -/
 def AdelicFullHeightRationalReductionStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsConnectedReductive G → IsClosedSubgroup rho → 0 < N →
   ∃ (K : Set (FiniteAdelicGroupPoints F G)) (B : ℝ) (m : ℕ), IsCompact K ∧ 1 ≤ B ∧
     ∀ g : A, ∃ q : RationalGroupPoints F G,

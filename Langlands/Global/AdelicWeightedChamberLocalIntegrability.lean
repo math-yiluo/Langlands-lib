@@ -28,6 +28,8 @@ local notation "μG" => (Measure.haar : Measure A)
 /-- A finite weighted chamber integral gives local Haar integrability of an automorphic
 representative when the open chamber covers the rational quotient. -/
 def WeightedChamberLocalIntegrabilityStatement : Prop :=
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   ∀ (ell : RealCharacterDual F P → ℝ), Continuous ell →
   ∀ (S : Set (RealCharacterDual F P)), IsOpen S →
   (∀ x : A, ∃ r : rationalSubgroup F G, hK.height ((r : A) * x) ∈ S) →

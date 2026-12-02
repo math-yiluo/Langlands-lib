@@ -126,6 +126,8 @@ variable [LocallyOfFiniteType P.X.hom] [IsAffine M.X.left] [LocallyOfFiniteType 
 /-- The same monic central differential equation holds in all smooth infinite slices of the
 Eisenstein continuation on its pointwise holomorphy domain. -/
 def ContinuedEisensteinCenterMonicEquationStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   EisensteinMeromorphicContinuationStatement.{0} → IsConnectedReductive G →
   LeviSubgroup.IsGeometricUnipotentRadical iU → IsIso (subgroupMultiplication l iU) →
   0 < N → IsClosedSubgroup rho → IsMaximalCompactSubgroup F G K →

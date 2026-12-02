@@ -247,7 +247,8 @@ theorem unquotientedReconstruction_of_synthesisSurjectivity
 
 section Covariance
 
-variable (hcov : RationalSemistandardFourierCovarianceStatement hi hnu hK hPK rho hsw a ha mu d hdelta
+variable [(RationalDynamicSource.ambientHaar K hK).IsInvInvariant]
+  (hcov : RationalSemistandardFourierCovarianceStatement hi hnu hK hPK rho hsw a ha mu d hdelta
   hT C)
 
 omit [∀ t, IsAffine (T t).X.left] [∀ t, (rationalPoints.map (a t)).range.Normal] in

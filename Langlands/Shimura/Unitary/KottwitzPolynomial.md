@@ -30,6 +30,11 @@ Kottwitz's descent of `P` to `L[X]`. They are listed under "What is not claimed"
 below. Independence of the lift, over an algebraically closed field and under
 two hypotheses on the Frobenius action, is proved in `KottwitzLiftIndependence`.
 
+For the ordinary action on the Harris cohomology tower, which uses `g ↦ op(g⁻¹)` on
+right frame transporters, Kottwitz's polynomial is `IsKottwitzFramePolynomial`, which
+evaluates the negated cocharacter on the ordinary normalized Satake lift
+([KottwitzFramePolynomial](KottwitzFramePolynomial.md)).
+
 It builds on:
 
 - `KottwitzDualGroup`: the dual group, the unramified L-group, and the

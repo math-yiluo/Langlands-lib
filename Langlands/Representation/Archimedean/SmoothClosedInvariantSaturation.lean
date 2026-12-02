@@ -25,6 +25,8 @@ local notation "ε₀" => derivativeCLM I R []
 /-- A closed invariant subspace of the genuine smooth carrier consists of all smooth
 vectors whose underlying Banach vectors lie in its norm closure. -/
 def SmoothClosedInvariantSaturationStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
   IsContinuousRepresentation R →
     ∀ W : Submodule ℂ D, IsClosed (W : Set D) →
       (∀ (g : Aˣ) (v : D), v ∈ W → representation I R g v ∈ W) →

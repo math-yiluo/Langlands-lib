@@ -17,7 +17,10 @@ variable {O F V : Type*} [CommRing O] [IsDomain O] [IsPrincipalIdealRing O]
 
 /-- An endomorphism with characteristic coefficients in a principal domain has a
 basis over its fraction field in which all matrix entries belong to the domain. -/
-def IntegralEndomorphismBasisStatement (T : Module.End F V) : Prop :=
+def IntegralEndomorphismBasisStatement
+    {O F V : Type*} [CommRing O] [IsDomain O] [IsPrincipalIdealRing O] [Field F] [Algebra O F]
+    [IsFractionRing O F] [AddCommGroup V] [Module F V] [Module O V] [IsScalarTower O F V]
+    [FiniteDimensional F V] (T : Module.End F V) : Prop :=
   (∀ i : ℕ, T.charpoly.coeff i ∈ range (algebraMap O F)) →
   ∃ b : Basis (Fin (finrank F V)) F V,
     ∀ i j, LinearMap.toMatrix b b T i j ∈ range (algebraMap O F)

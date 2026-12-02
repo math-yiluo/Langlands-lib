@@ -135,6 +135,7 @@ private theorem moderateGrowth_normOneProjection (hN : 0 < N) (hrho : IsClosedSu
 /-- Restricting an automorphic function to the norm-one subgroup and extending it
 constantly across the positive centre preserves the automorphic conditions. -/
 def NormOneAutomorphicExtensionStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   0 < N → IsClosedSubgroup rho → IsCompact (K : Set A) →
   ∀ φ : A → ℂ, Aut φ → Aut (fun g => φ (π g).val)
 
@@ -215,6 +216,7 @@ theorem normOneAutomorphicExtension :
 /-- Weighted norm-one data of an automorphic form extend to an actual logarithmically
 square-integrable automorphic test with trivial positive central character. -/
 def NormOneLogSquareIntegrableExtensionStatement : Prop :=
+  have := ‹IsAffineHom G.X.hom›;
   IsConnectedReductive G → IsSplitComponent i → 0 < N → IsClosedSubgroup rho → IsCompact (K : Set A) →
   ∀ φ : A → ℂ, Aut φ →
     (∃ m : ℕ, MemLp (fun q : Q => φ (q.out : normOneSubgroup F G).val /

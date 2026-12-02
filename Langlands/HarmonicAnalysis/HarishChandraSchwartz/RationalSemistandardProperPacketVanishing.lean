@@ -155,6 +155,8 @@ local notation "pairingIntegrability" =>
 
 /-- The VII.1.2 route to both proper-packet zeros of VIII.2.3. -/
 def ProperPacketConvolutionFromFourierStatement : Prop :=
+  have := ‹muG.IsInvInvariant›;
+  have := ‹SFinite muG›;
   RationalCuspidalSemistandardComparisonStatement.{u} → IsClosedSubgroup rho →
     (∀ (t : Theta), t.1.IsProper →
       ∃ (muL : Measure (levi t.1)) (muU : Measure (radical t.1)) (XiM sigmaM : levi t.1 → ℝ),

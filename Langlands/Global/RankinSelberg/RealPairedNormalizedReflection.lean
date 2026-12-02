@@ -106,6 +106,7 @@ theorem reflectedOrdinaryKernel_pure (h : t < r) (T : D →L[ℂ] ℂ) (L : ∀ 
 factor, gives a finite sum of primal paired normalized values after spectral reflection and
 multiplication by the common epsilon factor and sign. -/
 def RealPairedUnequalNormalizedReflectionStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) →
   ∀ (h : t < r) (hm : ∀ i, t ≤ n i) (a : ℝˣ) (μ : RealQuotientMeasureData t) (T : D →L[ℂ] ℂ),
     (∀ (i : Fin 2) (u : N (n i)) (v : D), T (act (slot n i u.val) v) =

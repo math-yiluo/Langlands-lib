@@ -57,6 +57,9 @@ local notation "σM" => fun x : levi p => rationalHeight (F := F) ρ (x : ration
 /-- Levi versions of II.1.5 and III.1.2 with the actual Xi and restricted matrix
 height, from the Cartan cover and simultaneous basis on the Levi scheme. -/
 def SemistandardLeviXiEstimatesStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
+  have := ‹muL.IsHaarMeasure›;
+  have := ‹BorelSpace (levi p ⧸ C)›;
   IsMaximalSplitTorus iM → IsGenericCocharacter iM νM → IsSplitComponent s →
     IsClosedSubgroup ρ → SimultaneousStandardBasisAt iM νM K₀M.toSubgroup →
     RationalPointFamily.FiniteCartanCovering F iM νM K₀M.toSubgroup →

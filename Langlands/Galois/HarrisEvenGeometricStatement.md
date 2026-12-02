@@ -35,9 +35,13 @@ multiplicity representations.
    with the central character correction. The actual automorphic transfer,
    occurrence, and compatibility of the selected local factors with
    the Library's PEL tower are obligations of this branch.
-2. **Multiplicity and arithmetic polynomials.** Apply
-   `CMHarrisKottwitzLambdaAdicStatement` to the actual
-   `cmHarrisLambdaHeckeMultiplicityObjects`. The comparison needs occurrence
+2. **Multiplicity and arithmetic polynomials.** Apply Kottwitz's theorem to the actual
+   `cmHarrisLambdaHeckeMultiplicityObjects`, in the form
+   `RightFrame.CMHarrisKottwitzLambdaAdicStatement`, which takes Kottwitz's
+   polynomial `IsKottwitzFramePolynomial` for the action of the tower
+   ([RightFrame/HarrisTaylorCMKottwitzStatement](../Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzStatement.md));
+   `CMHarrisKottwitzLambdaAdicStatement` takes the ordinary polynomial
+   `IsKottwitzPolynomial` instead. The comparison needs occurrence
    and concentration in middle degree, so the multiplicity used here is
    the common positive absolute value of Kottwitz's integer. The pure
    polynomial of that degree, its rationality over a common field and

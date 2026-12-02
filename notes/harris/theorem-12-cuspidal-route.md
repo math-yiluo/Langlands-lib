@@ -105,15 +105,28 @@ is proved in the Library (`finiteAbelianClassFieldExistence`).
    the degree terms and the CM central twist gives weight `n−1`. The monic
    root of an actual polynomial power descends over a characteristic-zero
    coefficient field by successive coefficients at the top of the polynomial.
-   `CMHarrisKottwitzLambdaAdicStatement` expresses Kottwitz's proposition on
-   `cmHarrisLambdaHeckeMultiplicityObjects`; its exact proof is open. The published
-   `cmHarrisKottwitzLambdaAdic_of_traceComparison` derives this theorem from
-   `CMHarrisKottwitzTraceComparisonStatement`. The virtual Frobenius trace
-   identity and the comparisons with actual cohomology in that premise remain
-   open. The Library's λ-adic cohomology of Harris's CM Shimura tower with
+   `RightFrame.CMHarrisKottwitzLambdaAdicStatement`, a `Prop`-valued definition
+   in `RightFrame/HarrisTaylorCMKottwitzStatement`, states Kottwitz's
+   proposition on `cmHarrisLambdaHeckeMultiplicityObjects`, with Kottwitz's
+   polynomial `IsKottwitzFramePolynomial` for the action of the tower through
+   `g ↦ op(g⁻¹)`. `RightFrame.CMHarrisKottwitzTraceComparisonStatement`, in
+   `RightFrame/HarrisTaylorCMKottwitzTraceComparison`, states the virtual
+   characteristic-polynomial identity for a family of polynomials `H i` in
+   degrees `0` through `2(n − 1)`. Given the fixed-vector comparison in degree
+   `i`, the actual Hecke multiplicity space in that degree is
+   finite-dimensional and `H i` is the characteristic polynomial of geometric
+   Frobenius on it. The old-frame
+   `CMHarrisKottwitzLambdaAdicStatement` takes the ordinary polynomial
+   `IsKottwitzPolynomial` instead. The published
+   `cmHarrisKottwitzLambdaAdic_of_traceComparison` derives it from the old-frame
+   `CMHarrisKottwitzTraceComparisonStatement`; its hypothesis and its conclusion
+   are both old-frame statements. The Library's λ-adic cohomology of Harris's
+   CM Shimura tower with
    coefficient systems (level and finite-adelic actions, isotypic parts and
    their Galois representations) and its unramified parameters and
    Kottwitz polynomials `P(π_p, E_v)` are reused.
+   [Right-frame Kottwitz statement](../../Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzStatement.md),
+   [right-frame trace comparison](../../Langlands/Shimura/PEL/RightFrame/HarrisTaylorCMKottwitzTraceComparison.md),
    [Kottwitz trace deduction](../../Langlands/Shimura/PEL/HarrisTaylorCMKottwitzDeduction.md)
 3. `CMHarrisLambdaCohomologyHodgeTateStatement` gives the published underlying
    `ℚ_ℓ`-linear finite-level comparison. The labels, the multiplicity projector,
@@ -237,7 +250,7 @@ geometry is an open input.
 | `AlgebraicUnitaryHeckeCharacterRealizationStatement` | Uniform weight-zero λ-adic realization of the algebraic unitary character. Open; it is part of the avatar and finite reciprocity inputs described above. |
 | `HarrisEvenGeometricPowerStatement` | Transfer, middle-degree occurrence, uniform arithmetic power, and regular labelled cohomology on the same family. Open; the missing comparisons are described above. |
 | `Langlands.Shimura.FiniteUnitary.ClozelOnePlaceExistenceStatement` | Exact one-place algebra and involution. Proved: `Langlands.Shimura.FiniteUnitary.clozelOnePlaceExistence`. |
-| `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.CMHarrisKottwitzLambdaAdicStatement` | Exact Kottwitz multiplicity space. Open (the Library has the conditional `cmHarrisKottwitzLambdaAdic_of_traceComparison`, from `CMHarrisKottwitzTraceComparisonStatement`). |
+| `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.RightFrame.CMHarrisKottwitzLambdaAdicStatement` | Exact Kottwitz multiplicity space, with Kottwitz's polynomial `IsKottwitzFramePolynomial` for the action of the tower; a `Prop`-valued definition in `RightFrame/HarrisTaylorCMKottwitzStatement`. `RightFrame.CMHarrisKottwitzTraceComparisonStatement` states the virtual and degreewise cohomological Frobenius comparisons. The old-frame `CMHarrisKottwitzLambdaAdicStatement`, with the ordinary polynomial `IsKottwitzPolynomial`, is not the input; the Library's conditional `cmHarrisKottwitzLambdaAdic_of_traceComparison` derives it from the old-frame `CMHarrisKottwitzTraceComparisonStatement`. |
 | `Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel.CMHarrisLambdaCohomologyHodgeTateStatement` and the labelled graded comparison | The underlying comparison statement is in the Library and its proof is open; the reduction to the actual cohomology comparison and the missing labelled interface belong to the geometric comparisons described above. |
 | `HodgeTate.TateTwistInvariantsStatement` | Degree-zero fixed field and nonzero twist vanishing of the completed algebraic closure. Open. |
 | `TaylorLabelledMultiplicityRemovalStatement` | Local multiplicity extraction with one label and actual finite coefficient extension. Open. |

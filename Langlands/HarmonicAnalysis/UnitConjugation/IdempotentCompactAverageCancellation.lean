@@ -36,7 +36,9 @@ variable [MeasurableSpace A] [BorelSpace A]
 
 /-- A contracting Levi unit forces cancellation once the complete upper-fiber
 support fits inside the ball of right translations of a compact group. -/
-def IdempotentCompactAverageCancellationStatement (e : A) : Prop :=
+def IdempotentCompactAverageCancellationStatement (F : Type u) [NontriviallyNormedField F]
+    [ProperSpace F] {A : Type v} [NormedRing A] [NormedAlgebra F A] [FiniteDimensional F A]
+    [IsUltrametricDist A] (e : A) [MeasurableSpace A] [BorelSpace A] : Prop :=
   ∀ (he : IsIdempotentElem e) (Y : Set (Subalgebra.centralizer F (Set.singleton e))),
     IsCompact Y → ∀ (f : SchwartzBruhat A),
     ∃ C : ℝ, 1 ≤ C ∧

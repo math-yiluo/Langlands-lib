@@ -80,7 +80,8 @@ variable (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDi
 
 /-- A nonzero positive operator has nonzero trace on every positive tensor power
 after the cyclic shift of the factors. -/
-def CyclicPositiveTensorTraceStatement : Prop :=
+def CyclicPositiveTensorTraceStatement
+    (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] : Prop :=
   ∀ (T : Module.End ℂ V) (m : ℕ), T.IsPositive → T ≠ 0 →
     0 < (LinearMap.trace ℂ _ (cyclicTensorOperator m T)).re
 

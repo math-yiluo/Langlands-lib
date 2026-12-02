@@ -162,6 +162,7 @@ theorem eisensteinBruhatAbsoluteBoundAt (w : I → RationalPoint) (pieces : I �
 integrals has a fixed polynomial weight in the external argument. -/
 def EisensteinBruhatAbsoluteBoundStatement (w : I → RationalPoint) (pieces : I → Subgroup Points)
     {N : ℕ} (rho : MatrixRepresentation G (Fin N)) : Prop :=
+  have := ‹Fintype I›;
   0 < N → IsDoubleCosetRepresentatives F q p w →
   (∀ i, pieces i = (rationalImage F q ⊓ (rationalImage F p).map
     (MulAut.conj (innerAdelicPoint F G (w i))).toMonoidHom) ⊔ rationalImage F j) →

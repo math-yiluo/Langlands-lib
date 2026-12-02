@@ -124,7 +124,10 @@ private theorem determinant_order_conj (γ x : GeneralLinear (r + 1) F.Carrier) 
 
 /-- If the two tests are supported at associated determinant orders, concordance
 of their central averages at a norm pair implies concordance of the tests. -/
-def SphericalCentralAverageReductionStatement : Prop :=
+def SphericalCentralAverageReductionStatement
+    {p : ℕ} [Fact p.Prime] (F : PadicField.{u} p) (E : PadicField.{v} p)
+    [Algebra F.Carrier E.Carrier] [IsScalarTower (Padic p) F.Carrier E.Carrier]
+    (σ : E.Carrier ≃ₐ[F.Carrier] E.Carrier) {l r : ℕ} : Prop :=
   ∀ {δ : GeneralLinear (r + 1) E.Carrier} {γ : GeneralLinear (r + 1) F.Carrier},
     IsNormAssociated σ l δ γ → IsCyclicAlgebra σ l →
     E.canonicalTopologicalData.ramificationIndex = F.canonicalTopologicalData.ramificationIndex →

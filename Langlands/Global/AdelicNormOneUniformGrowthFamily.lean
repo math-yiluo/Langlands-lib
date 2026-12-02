@@ -168,6 +168,7 @@ local notation "height" => RepresentationGrowth.adelicSourceNorm F G rho
 /-- A compact subset of one fixed-level uniform-growth space gives a common
 finite level and uniform norm-one derivative bounds after restriction. -/
 def CompactGrowthFamilyNormOneStatement (C : Set V) : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsOpen (L : Set (FiniteAdelicGroupPoints F G)) → IsCompact C →
   (∃ (K₀ : Subgroup (FiniteAdelicGroupPoints F G)) (hc : IsCompact (K₀ : Set (FiniteAdelicGroupPoints F G))),
     IsOpen (K₀ : Set (FiniteAdelicGroupPoints F G)) ∧

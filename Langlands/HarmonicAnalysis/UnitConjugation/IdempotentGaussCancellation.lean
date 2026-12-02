@@ -22,7 +22,10 @@ local notation "Lower" => offDiagonalCorner F (1 - e)
 
 /-- The Gauss factor bounds can be chosen uniformly for all compact subgroups
 of one compact subset of a Gauss neighborhood. -/
-def IdempotentGaussCancellationStatement (e : A) : Prop :=
+def IdempotentGaussCancellationStatement
+    (F : Type u) [NontriviallyNormedField F] [ProperSpace F] {A : Type v} [NormedRing A]
+    [NormedAlgebra F A] [FiniteDimensional F A] [IsModuleTopology F A] [IsUltrametricDist A]
+    [MeasurableSpace A] [BorelSpace A] (e : A) : Prop :=
   ∀ he : IsIdempotentElem e, ∃ U : Set Aˣ, IsOpen U ∧ (1 : Aˣ) ∈ U ∧
     ∀ K : Set Aˣ, IsCompact K → K ⊆ U →
     ∀ Y : Set (Subalgebra.centralizer F (Set.singleton e)), IsCompact Y →

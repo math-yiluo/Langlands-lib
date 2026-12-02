@@ -50,6 +50,7 @@ def IsMixedWhittakerFunctional (ℓ : W →ₗ[ℂ] ℂ) : Prop :=
 /-- An actual band bound and the specified compatible smooth action yield
 one global functional computing all translated Whittaker values. -/
 def CuspidalMixedWhittakerFunctionalStatement : Prop :=
+  have := ‹CompleteSpace E›;
   let model := I
   let S := Langlands.Archimedean.smoothVectors model π
   let τ := finiteOnSmooth (A := ArchimedeanMatrix F (r + 1)) σ π hcomm

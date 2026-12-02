@@ -151,4 +151,13 @@ the `λ`-adic cohomology `H^i(S_U ×_F F̄, W)_λ` of the level `U`, an action o
 With the published reduction `cmHarrisKottwitzRegularMiddleDegree_of_traceIdentity`,
 proofs of `SpecialUnitaryRegularVanishingStatement`,
 `CMHarrisLambdaCohomologyMatsushimaStatement` and `CMHarrisKottwitzTraceIdentityStatement`
-give `CMHarrisKottwitzRegularMiddleDegreeStatement`.
+give `CMHarrisKottwitzRegularMiddleDegreeStatement`. The trace identity and the
+middle-degree statement named here take the ordinary Kottwitz polynomial
+`IsKottwitzPolynomial` at the chart places; the forms to use are their right-frame
+forms, with Kottwitz's polynomial `IsKottwitzFramePolynomial` for the action of the
+tower, and
+`RightFrame.cmHarrisKottwitzRegularMiddleDegree_of_traceIdentity` gives
+`RightFrame.CMHarrisKottwitzRegularMiddleDegreeStatement` from
+`RightFrame.CMHarrisKottwitzTraceIdentityStatement` and the same
+`CMHarrisKottwitzRegularVanishingStatement`
+([RightFrame/HarrisTaylorCMKottwitzRegularStatement](RightFrame/HarrisTaylorCMKottwitzRegularStatement.md)).

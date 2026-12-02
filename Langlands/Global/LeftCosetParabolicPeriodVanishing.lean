@@ -28,12 +28,13 @@ private local instance : SecondCountableTopology H := secondCountableTopology_in
 
 /-- If every right translate has zero period on the discrete quotient inside
 a closed subgroup, its integrable ambient period also vanishes. -/
-def ClosedSubgroupPeriodVanishingStatement [T2Space G] [LocallyCompactSpace G]
-    (_hle : Γ ≤ H) (hΓ : IsDiscrete (Γ : Set G)) (_hH : IsClosed (H : Set G))
-    (μG : Measure G) [IsFiniteMeasureOnCompacts μG]
-    (μH : Measure H) [SFinite μH] [IsFiniteMeasureOnCompacts μH]
-    [μH.IsMulLeftInvariant] [μH.IsMulRightInvariant]
-    (ν : Measure (LeftCosetSpace H)) : Prop :=
+def ClosedSubgroupPeriodVanishingStatement
+    {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [SecondCountableTopology G]
+    [MeasurableSpace G] [BorelSpace G] {Γ H : Subgroup G} [BorelSpace H]
+    [BorelSpace (LeftCosetSpace H)] [T2Space G] [LocallyCompactSpace G] (_hle : Γ ≤ H)
+    (hΓ : IsDiscrete (Γ : Set G)) (_hH : IsClosed (H : Set G)) (μG : Measure G)
+    [IsFiniteMeasureOnCompacts μG] (μH : Measure H) [SFinite μH] [IsFiniteMeasureOnCompacts μH]
+    [μH.IsMulLeftInvariant] [μH.IsMulRightInvariant] (ν : Measure (LeftCosetSpace H)) : Prop :=
   IsCompatible H μG μH ν →
     ∀ f : G → ℂ, Measurable f → (∀ γ : Γ, ∀ g, f (γ.val * g) = f g) →
       IntegrableOn f (fundamentalDomain Γ hΓ) μG →

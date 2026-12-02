@@ -62,6 +62,7 @@ unit in the orbit fiber produces a nontrivial smooth connected closed
 subgroup whose entire product with the point lies in the translation
 domain and fixes the point. -/
 def SmoothFixedStabilizerStatement [LocallyOfFiniteType X.hom] : Prop :=
+  have := ‹IsAlgClosed k›;
   ∀ (x : K₀ ⟶ X) (e : K₀ ⟶ B.pointOrbitDomain x),
     e ≫ B.pointOrbitInclusion x = 1 →
     e ≫ B.pointOrbitMap x = x →

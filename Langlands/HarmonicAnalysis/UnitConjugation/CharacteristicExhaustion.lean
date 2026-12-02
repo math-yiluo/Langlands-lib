@@ -70,8 +70,9 @@ variable [ProperSpace A] [IsUltrametricDist A]
 
 /-- The characteristic sublevels give the cutoff argument once finite dimensionality
 of the vanishing restrictions and compact saturation of the unit sublevel are supplied. -/
-def CharacteristicExhaustionStatement (F : Type*) [NontriviallyNormedField F] [NormedAlgebra F A]
-    [FiniteDimensional F A] (d : F) (δ : ℝ) : Prop :=
+def CharacteristicExhaustionStatement (F : Type*) {A : Type*} [NontriviallyNormedField F]
+    [NormedRing A] [NormedAlgebra F A] [FiniteDimensional F A] [CompleteSpace F]
+    [IsUltrametricDist F] [ProperSpace A] [IsUltrametricDist A] (d : F) (δ : ℝ) : Prop :=
   (∃ ω : Set A, IsCompact ω ∧ {x | characteristicSize F x ≤ 1} ⊆ conjugationSaturation ω) →
   1 < ‖d‖ → 0 < δ → ∀ (L : AddSubgroup A) (hLo : IsOpen (L : Set A)) (hLc : IsCompact (L : Set A)),
     ∃ b > (0 : ℝ), ∀ (t : ℝ), b ≤ t →

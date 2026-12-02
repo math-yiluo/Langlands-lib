@@ -94,9 +94,10 @@ used outside their modules. The public theorem
 topology, valuative relation and local-field structure of
 `F.canonicalTopologicalData`, gives total disconnectedness for the canonical
 topology; `Langlands.BaseChange.SigmaLiftOnSupercuspidals` uses it in this way.
-Because the
-theorem has these extra arguments, the `GL_n` restriction statement is also
-stated separately.
+The `GL_n` restriction statement
+`GLSupercuspidalRestrictionStatement F n` takes the same two instance
+arguments, and the conjunction `GLSupercuspidalRestrictionStatements F n`
+asserts it for all such instances.
 
 Together with openness of `G°` and the published complex
 `CompactInductionSupercuspidalExtVanishingStatement` at `G = GL_n(F)`, it

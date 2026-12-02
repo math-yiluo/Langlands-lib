@@ -31,9 +31,20 @@ The conclusion is the conjunction of five named propositions:
 5. `normOneCharacterFixedStatement` gives the corresponding assertion for
    actual characters.
 
-The five component definitions merely name their conclusions. When used on
-their own they do not carry the aggregate target's separability, normality and
-splitting premises. The coordinate sum and its kernel use finite
+The five component definitions name their conclusions. Besides the three
+fields and the two algebra structures, they take the following instance
+arguments:
+`embeddingActionTransitiveStatement` takes `[Normal k Ω]`;
+`embeddingSumZeroFixedStatement` and `embeddingQuotientFixedStatement` take
+`[FiniteDimensional k K]` and `[Nonempty (K →ₐ[k] Ω)]`; and
+`normOneCocharacterFixedStatement` and `normOneCharacterFixedStatement` take
+`[FiniteDimensional k K]` and `[Algebra.IsSeparable k K]`. None of them carries
+the splitting premise. In the aggregate target, finite dimensionality is the
+aggregate's own typeclass argument and supplies that instance to the last four
+conjuncts. The normality premise is bound as an instance for the first
+conjunct, and the other four conjuncts are stated for every instance of the
+nonemptiness or separability hypothesis that their component takes. The
+coordinate sum of the sum-zero component and its kernel use finite
 dimensionality to obtain the finite embedding set.
 
 The coordinate actions are the published inverse-pullback permutation action,

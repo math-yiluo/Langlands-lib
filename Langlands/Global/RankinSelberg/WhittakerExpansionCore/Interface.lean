@@ -76,7 +76,8 @@ structure WhittakerDecayClass (r : ℕ) (V : Submodule ℂ (Points F (r + 1) →
 variable [CompactSpace (AdeleQuotient F)]
 
 /-- Half (S): every function of a decay class has locally uniform majorants. -/
-def WhittakerMajorantsStatement : Prop :=
+def WhittakerMajorantsStatement
+    (F : Type u) [Field F] [NumberField F] [CompactSpace (AdeleQuotient F)] : Prop :=
   ∀ (r : ℕ) (V : Submodule ℂ (Points F (r + 1) → ℂ))
     (R : ArchimedeanMatrix F (r + 1) →ₗ[ℝ] V →ₗ[ℂ] V), WhittakerDecayClass F r V R →
     ∀ (ψ : AddChar (Adeles F) ℂ), IsStandardAdditiveCharacter F ψ →

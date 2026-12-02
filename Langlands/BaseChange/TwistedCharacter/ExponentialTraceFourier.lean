@@ -44,6 +44,8 @@ orbit vanishes exactly when the Fourier test centered at its representative vani
 def ExponentialTraceFourierStatement (E : C ≃ₜ K) {j : K → Y} (hj : IsOpenEmbedding j)
     (D : Distribution A) (T : Distribution Y) (B : Subgroup Aˣ) (Z : A)
     (O : Finset (AddChar L ℂ)) (τ : Representation ℂ K X) (hτ : IsSmooth τ) : Prop :=
+  have := ‹SecondCountableTopology A›;
+  have := ‹CompactOpenExhaustion A›;
   (∀ x : C, ((E x).val : A) = NormedSpace.exp (x : A)) →
   ExponentialTraceChartAgreement hLo E hj D T → IsConjugationInvariant D →
   (∀ b ∈ B, ∀ x ∈ L, conjugationHomeomorph b x ∈ L) →

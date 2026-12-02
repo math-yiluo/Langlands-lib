@@ -19,7 +19,9 @@ variable (F : Type u) [NontriviallyNormedField F] [IsUltrametricDist F] [ProperS
 
 /-- The adjoint coefficient has a locally integrable small negative power on
 any linear slice that contains an ambient-regular point. -/
-def CartanDiscriminantNegativePowerStatement : Prop :=
+def CartanDiscriminantNegativePowerStatement
+    (F : Type u) [NontriviallyNormedField F] [IsUltrametricDist F] [ProperSpace F] (A : Type v)
+    [NormedRing A] [NormedAlgebra F A] [FiniteDimensional F A] : Prop :=
   ∀ (C : Submodule F A) (x : C), (x : A) ∈ regularSet F A →
     ∃ δ : ℝ, 0 < δ ∧ ∀ [MeasurableSpace C] [BorelSpace C] (μ : Measure C) [μ.IsAddHaarMeasure],
       LocallyIntegrable (fun y : C => ‖adjointEta F (y : A)‖ ^ (-δ)) μ

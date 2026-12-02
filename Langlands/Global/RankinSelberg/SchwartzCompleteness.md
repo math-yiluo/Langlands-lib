@@ -6,7 +6,7 @@ Throughout, \(E\) and \(F\) are real normed spaces and \(\mathcal S(E,F)\) is Ma
 
 `SchwartzCompleteSpaceCodomainCompleteStatement E F` is the proposition: for a real normed space \(E\) and a complete real normed space \(F\), the uniform space \(\mathcal S(E,F)\) is complete. The hypothesis `[CompleteSpace F]` is a binder of this definition. The theorem `schwartzCompleteSpaceCodomainComplete` proves it.
 
-`SchwartzCompleteSpaceStatement E F` is the bare assertion `CompleteSpace 𝓢(E, F)`. Its definition takes only the two real normed space structures, with no completeness hypothesis on \(F\). The theorem `schwartzCompleteSpace` proves `SchwartzCompleteSpaceStatement E F` under the hypothesis that \(F\) is complete. This file proves nothing about the bare assertion for an incomplete \(F\). The proposition with the binder unfolds to the bare assertion, and its proof is `schwartzCompleteSpace`.
+`SchwartzCompleteSpaceStatement E F` is the assertion `CompleteSpace 𝓢(E, F)` for a complete real normed space \(F\). Like `SchwartzCompleteSpaceCodomainCompleteStatement`, its definition takes the hypothesis `[CompleteSpace F]` as a binder. The theorem `schwartzCompleteSpace` proves `SchwartzCompleteSpaceStatement E F`. This file proves nothing about `CompleteSpace 𝓢(E, F)` for an incomplete \(F\). The two propositions unfold to the same assertion, and the proof of `SchwartzCompleteSpaceCodomainCompleteStatement` is `schwartzCompleteSpace`.
 
 ## Origin
 

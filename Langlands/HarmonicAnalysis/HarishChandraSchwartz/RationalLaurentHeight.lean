@@ -62,7 +62,10 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
 
 /-- Laurent coordinates of the actual rational valuation image grow at
 most linearly in the height of any closed matrix realization. -/
-def RationalValuationCoordinateHeightStatement : Prop :=
+def RationalValuationCoordinateHeightStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom] {N : ℕ} [Nonempty (Fin N)]
+    (ρ : MatrixRepresentation G (Fin N)) : Prop :=
   ∀ hG : IsConnectedReductive G, IsClosedSubgroup ρ →
     ∃ C : ℝ, 0 < C ∧ ∀ g : rationalPoints G,
       ‖rationalValuationCoordinates G hG g‖ ≤ C * (1 + rationalHeight (F := F) ρ g)

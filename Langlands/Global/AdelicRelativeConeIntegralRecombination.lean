@@ -419,6 +419,7 @@ private theorem regularizedAffineFaceIntegral_strict (e : Fin n ≃ C[I]) {Q : I
 fixed starting parabolic `I`, each nested `Q` contributes the regularized integral along its
 Levi face over the complementary strict split shell. -/
 def RelativeConeIntegralRecombinationStatement (e : Fin n ≃ C[I]) : Prop :=
+  have := ‹NumberField F›;
   ∀ {m : ℕ} (q : Fin m ≃ {Q : Idx // I ≤ Q}) (Tp S : V T),
     Tp ∈ Vg → S ∈ Vg → (∀ α ∈ Δ, 0 ≤ eval T α S) →
     ∀ (p : MvPolynomial (Fin n) ℂ) (z : Fin n → ℂ), (∀ a, z a ≠ 0) →

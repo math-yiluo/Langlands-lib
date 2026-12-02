@@ -154,7 +154,13 @@ variable {F : Type u} [Field F] [NumberField F]
 
 /-- The log weight in given linear parabolic coordinates has a polynomial
 exponential bound and bounded log displacement under compact right shifts. -/
-def AdelicLocalFinitenessChamberWeightStatement {n : ℕ} (rho : GroupScheme.MatrixRepresentation G (Fin n))
+def AdelicLocalFinitenessChamberWeightStatement
+    {Δ : Type v} {J : Type w} [Fintype Δ] [Fintype J] {F : Type u} [Field F] [NumberField F]
+    {G P : GroupScheme (Spec (CommRingCat.of F))} [IsAffine G.X.left] [IsAffine P.X.left]
+    {p : P ⟶ G} [IsClosedImmersion p.hom.hom.left] {K : Subgroup (AdelicGroupPoints F G)}
+    (hK : IsIwasawaCompact p K) [Module.Free ℤ (GroupScheme.rationalCharacters P)]
+    [Module.Finite ℤ (GroupScheme.rationalCharacters P)] {n : ℕ}
+    (rho : GroupScheme.MatrixRepresentation G (Fin n))
     (e : RealCharacterDual F P ≃L[ℝ] ((Δ → ℝ) × (J → ℝ))) (A : Δ → ℝ) (B : J → ℝ) : Prop :=
   (∀ j, 0 ≤ B j) →
   let ell := localFinitenessLogWeight A B ∘ e

@@ -62,10 +62,17 @@ def NestedQuotientFiberBoundProperty (hle : L ≤ H)
 
 /-- Pointwise bounds on relative fiber integrals give the corresponding
 global bound for measures with compatible Weil normalizations. -/
-def NestedQuotientFiberBoundStatement (hle : L ≤ H)
-    (μG : Measure G) [IsFiniteMeasureOnCompacts μG]
-    (μH : Measure H) [IsFiniteMeasureOnCompacts μH] [μH.IsMulRightInvariant]
-    (μL : Measure L) [IsFiniteMeasureOnCompacts μL] [μL.IsMulRightInvariant] [μL.IsOpenPosMeasure]
+def NestedQuotientFiberBoundStatement
+    {G : Type u} [Group G] {H L : Subgroup G} [TopologicalSpace G] [IsTopologicalGroup G]
+    [LocallyCompactSpace G] [T2Space G] [SecondCountableTopology G] [MeasurableSpace G]
+    [BorelSpace G] [MeasurableSpace H] [BorelSpace H] [MeasurableSpace L] [BorelSpace L]
+    [MeasurableSpace (L.subgroupOf H)] [BorelSpace (L.subgroupOf H)]
+    [MeasurableSpace (LeftQuotient H)] [BorelSpace (LeftQuotient H)]
+    [MeasurableSpace (LeftQuotient L)] [BorelSpace (LeftQuotient L)]
+    [MeasurableSpace (LeftQuotient (L.subgroupOf H))] [BorelSpace (LeftQuotient (L.subgroupOf H))]
+    (hle : L ≤ H) (μG : Measure G) [IsFiniteMeasureOnCompacts μG] (μH : Measure H)
+    [IsFiniteMeasureOnCompacts μH] [μH.IsMulRightInvariant] (μL : Measure L)
+    [IsFiniteMeasureOnCompacts μL] [μL.IsMulRightInvariant] [μL.IsOpenPosMeasure]
     (μLH : Measure (L.subgroupOf H)) [IsFiniteMeasureOnCompacts μLH] [μLH.IsMulRightInvariant]
     (νH : Measure (LeftQuotient H)) (νL : Measure (LeftQuotient L))
     (νLH : Measure (LeftQuotient (L.subgroupOf H))) : Prop :=

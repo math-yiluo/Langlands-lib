@@ -100,7 +100,12 @@ variable {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Alg
 /-- The distinguished upper pair denominator equals the product of lower
 norm-twisted denominators in the common residue variable, given completed
 cuspidal equations, weak base change, and distinguished root bounds. -/
-def CuspidalPairDistinguishedNormEulerStatement : Prop :=
+def CuspidalPairDistinguishedNormEulerStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+    [IsCyclic (L ≃ₐ[K] L)] [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)]
+    {r t : ℕ} (D : AutomorphicTwistSetup.{u,uQ} (standardGlobalAdditiveCharacter K) r t)
+    (U : AutomorphicTwistSetup.{u,uQ} (standardGlobalAdditiveCharacter L) r t) (I : Type uI)
+    [Fintype I] (χ : I → HeckeCharacter K) (v₀ : FinitePlace K) (w₀ : FinitePlacesAbove L v₀) : Prop :=
   CuspidalPairGlobalFunctionalEquationStatement.{u,uQ} →
   U.P.spectralSystem.IsArithmeticWeakBaseChangeOf D.P.spectralSystem →
   U.P'.spectralSystem.IsArithmeticWeakBaseChangeOf D.P'.spectralSystem →

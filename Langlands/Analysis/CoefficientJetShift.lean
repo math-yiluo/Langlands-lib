@@ -32,7 +32,9 @@ private theorem jetMap_monomial_id (m k : ℕ) [ContinuousAdd E] :
 variable [ContinuousAdd E] [ContinuousAdd F]
 
 /-- Parameter multiplication commutes with every truncated coefficient operator. -/
-def CoefficientJetShiftStatement (T : ℕ → E →L[ℂ] F) : Prop :=
+def CoefficientJetShiftStatement
+    {E : Type u} [AddCommGroup E] [Module ℂ E] [TopologicalSpace E] {F : Type v} [AddCommGroup F]
+    [Module ℂ F] [TopologicalSpace F] [ContinuousAdd E] [ContinuousAdd F] (T : ℕ → E →L[ℂ] F) : Prop :=
   ∀ m k, (jetMap m T).comp (shift m k) = (shift m k).comp (jetMap m T)
 
 set_option maxHeartbeats 450000 in

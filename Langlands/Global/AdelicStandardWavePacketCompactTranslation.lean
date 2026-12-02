@@ -31,6 +31,7 @@ local notation "P" => fam.P J
 /-- A translated standard-parabolic packet integrand has a one-form presentation at the
 conjugate compact, with the original spectral coordinates and continuation domain. -/
 def StandardWavePacketCompactTranslationStatement : Prop :=
+  have := ‹IsClosedImmersion (fam.p J).hom.hom.left›;
   ∀ {K : Subgroup Gₐ} (hK : IsIwasawaCompact (fam.p J) K)
     (a : InfiniteAdelicGroupPoints F G),
   let t := ofInfinite F G a

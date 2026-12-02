@@ -112,6 +112,9 @@ theorem heightPower_levi_mul_compact
 normalized slice at `k`, multiplied by the outer half modulus of `m`. Absolute
 summability of the inner terms gives absolute summability of the relative terms. -/
 def RelativeEisensteinLeviComparisonStatement : Prop :=
+  have := ‹IsAffine t.P.X.left›;
+  have := ‹IsClosedImmersion t.p.hom.hom.left›;
+  have := ‹IsClosedImmersion (t.inclusion ≫ fam.p J).hom.hom.left›;
   (∀ m : AdelicGroupPoints F (fam.M J), m ∈ KM → mG m ∈ K) →
   ∀ (ψ : AdelicGroupPoints F G → ℂ),
     IsLeftInvariantUnder F G (rationalImage F PG) ψ →

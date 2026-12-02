@@ -19,7 +19,11 @@ variable {X : Type*} [AddCommGroup X] [TopologicalSpace X] [IsTopologicalAddGrou
 /-- Agreement of the Fourier transform of `D` with `S` on annihilator-invariant
  tests transfers any locally integrable Fourier density of `S` to a density for `D`
  on tests supported in the original subgroup. -/
-def FourierRestrictionDensityStatement (L : AddSubgroup X) (D S : Distribution X) : Prop :=
+def FourierRestrictionDensityStatement {X : Type*} [AddCommGroup X] [TopologicalSpace X]
+    [IsTopologicalAddGroup X] [MeasurableSpace X] [BorelSpace X]
+    (μ : Measure X) [μ.IsAddHaarMeasure] {e : X → X → ℂ} (he : IsSelfDualBicharacter e)
+    [LocallyCompactSpace X] [SecondCountableTopology X] [CompactOpenExhaustion X]
+    (L : AddSubgroup X) (D S : Distribution X) : Prop :=
   (∀ g : SchwartzBruhat X, (∀ t ∈ he.annihilator (L : Set X), ∀ x, g (x + t) = g x) →
     D (bicharacterFourierSB μ he g) = S g) →
   (∃ θ : X → ℂ, LocallyIntegrable θ μ ∧ ∀ g : SchwartzBruhat X,

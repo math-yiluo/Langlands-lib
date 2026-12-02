@@ -203,6 +203,11 @@ omit hR in
 /-- A compactly weighted smooth orbit integral commutes with the genuine word
 coordinates and every continuous linear scalar evaluation. -/
 def SmoothCompactOrbitIntegralStatement : Prop :=
+  have := ‹FiniteDimensional ℝ A›;
+  have := ‹CompleteSpace E›;
+  have := ‹CompactSpace X›;
+  have := ‹BorelSpace X›;
+  have := ‹IsFiniteMeasure μ›;
   IsContinuousRepresentation R →
     ∀ v : D, ∃ y : D,
       (∀ s : List A, derivativeCLM I R s y =

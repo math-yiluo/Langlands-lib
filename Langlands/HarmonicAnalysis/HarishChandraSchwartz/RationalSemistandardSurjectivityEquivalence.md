@@ -120,7 +120,8 @@ invariance, and reconstruction (or injectivity) is a separate condition.
 ## The VII.1.4 adapter and the source form
 
 These theorems also take `hcov : RationalSemistandardFourierCovarianceStatement …`,
-the VII.1.4 target for the same data. Its premise
+the VII.1.4 target for the same data, together with the instance
+`[(RationalDynamicSource.ambientHaar K hK).IsInvInvariant]` that this target assumes. Its premise
 `SourceMeasure.IntrinsicQuotientNormalization a mu d` follows from `hd` and `hhaar`.
 
 - `isWeylInvariant_fourierFamily_of_covariance`: every `psi_f` is Weyl invariant

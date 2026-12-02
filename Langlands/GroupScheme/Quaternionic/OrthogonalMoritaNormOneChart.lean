@@ -199,6 +199,7 @@ def NormOneChartOrthogonalStatement
     (r : (Fin n ⊕ Fin n) ≃ Fin (reducedDegree K A))
     (j : G ⟶ σ.isometryGroup q) (f : G ⟶ CentralSimpleUnits.normOne K A)
     : Prop :=
+  have := ‹IsAffineHom G.X.hom›;
     f ≫ CentralSimpleUnits.normOneι K A = j ≫ σ.isometryGroupι q →
     (representation K A ((conjugatedChart e P P' hPP' hP'P).trans
       (Matrix.reindexAlgEquiv L L r))).restrict ((GroupScheme.baseChange b).map f) =

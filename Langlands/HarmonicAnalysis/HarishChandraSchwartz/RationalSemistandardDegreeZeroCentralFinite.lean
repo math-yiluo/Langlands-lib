@@ -214,6 +214,7 @@ has the degree-zero laws for `muG`, and for every split component `s` of `G`, Ha
 `muA` on `A_G(F)`, continuous unitary character `χ` and compact open subgroup `H`, the actual
 central level span equals the raw central-integral level image and is finite dimensional. -/
 def RationalSemistandardDegreeZeroCentralFiniteStatement : Prop :=
+  have := ‹SFinite muG›;
   RationalSemistandardDegreeZeroInverseInput a ha muM d hG C hi hnu hKc hPK rho hsw hdelta hT
       rs hindex Q K0 hK0 hfiber hmem hspecial hd hQ →
     RationalCuspidalSemistandardComparisonStatement.{u} → IsClosedSubgroup rho →

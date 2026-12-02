@@ -74,7 +74,11 @@ variable {F : Type u} [Field F] [TopologicalSpace F] [ValuativeRel F]
 this refinement with a product whose block supports admit essentially
 σ-discrete representatives lie in finitely many invariant unramified twist
 orbits. -/
-def RelativeDiscreteSupportFixedLevelStatement : Prop :=
+def RelativeDiscreteSupportFixedLevelStatement
+    {p : ℕ} [Fact p.Prime] {E : PadicField.{v} p} (T : E.TopologicalData) {n : ℕ} (B : BlockShape n)
+    (S : BlockRefinement B) {F : Type u} [Field F] [TopologicalSpace F] [ValuativeRel F]
+    [IsNonarchimedeanLocalField F] [CharZero F] [Algebra F E.Carrier]
+    (σ : E.Carrier ≃ₐ[F] E.Carrier) : Prop :=
   letI := T.topology
   letI := T.valuativeRel
   letI := T.localField

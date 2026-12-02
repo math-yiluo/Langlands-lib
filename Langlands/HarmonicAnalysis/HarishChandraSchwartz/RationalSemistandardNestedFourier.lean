@@ -251,7 +251,50 @@ private abbrev liftedModulusFactor (x : rationalPoints m.scheme × rationalPoint
 
 /-- The nested VIII.2.1 comparison at individual members of the two actual
 unitary orbits, with the Levi model, Haar and III.6 comparisons explicit. -/
-def RationalSemistandardNestedFourierStatement : Prop :=
+def RationalSemistandardNestedFourierStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))} {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] {i : S.toGrp ⟶ G}
+    {nu : cocharacterLattice S} (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
+    (hnu : IsGenericCocharacter i nu) {K : OpenSubgroup (rationalPoints G)}
+    (hKc : IsCompact (K : Set (rationalPoints G)))
+    (hPK : IsIwasawaPair (standardParabolicPoints i nu ∅) (K : Subgroup (rationalPoints G))) {N : ℕ}
+    [Nonempty (Fin N)] (rho : MatrixRepresentation G (Fin N)) {muG : Measure (rationalPoints G)}
+    [muG.IsMulLeftInvariant] [muG.IsMulRightInvariant]
+    (hsw : SquareIntegrableWeight muG (rationalXi hKc hPK) (rationalHeight (F := F) rho))
+    (p : SemistandardSpectralIndex i) (m : LeviModel p)
+    {SM : CommGroupScheme (Spec (CommRingCat.of F))} {iM : SM.toGrp ⟶ m.scheme}
+    {nuM : cocharacterLattice SM} (hiM : IsMaximalSplitTorus iM)
+    (hnuM : IsGenericCocharacter iM nuM) {KM : OpenSubgroup (rationalPoints m.scheme)}
+    (hKMc : IsCompact (KM : Set (rationalPoints m.scheme)))
+    (hPMK : IsIwasawaPair (standardParabolicPoints iM nuM ∅) (KM : Subgroup (rationalPoints m.scheme)))
+    {muM : Measure (rationalPoints m.scheme)} [muM.IsMulLeftInvariant] [muM.IsMulRightInvariant]
+    (hswM : SquareIntegrableWeight muM (rationalXi hKMc hPMK) (rationalHeight (F := F) (rho.restrict m.inclusion)))
+    {XiM sigmaM : levi p → ℝ} (hXiM : ∀ x, rationalXi hKMc hPMK x = XiM (m.pointHomeomorph x))
+    (hSigmaM : ∀ x, rationalHeight (F := F) (rho.restrict m.inclusion) x = sigmaM (m.pointHomeomorph x))
+    (muU : Measure (radical p)) [SFinite muU]
+    (hD : ConstantTermData muU (semistandardUnipotentModulus p))
+    (hE : ConstantTermEstimate muU (semistandardUnipotentModulus p) (rationalXi hKc hPK) (rationalHeight (F := F) rho) XiM sigmaM)
+    (htM : TranslationWeights XiM sigmaM) (q : SemistandardSpectralIndex iM) (mq : LeviModel q)
+    (dq : CompactData q) (r : SemistandardSpectralIndex i) (mr : LeviModel r) (dr : CompactData r)
+    (hlift : RationalSemistandardParabolicLift p m q r) (hdeltaQ : ModularNormalization q)
+    (hdeltaR : ModularNormalization r)
+    (piQ : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := levi q))
+    (piR : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := levi r)) (CQ : Subgroup (levi q))
+    [CQ.Normal] (hCQ : CQ ≤ Subgroup.center (levi q)) (CR : Subgroup (levi r)) [CR.Normal]
+    (hCR : CR ≤ Subgroup.center (levi r)) [MeasurableSpace (levi q ⧸ CQ)] [BorelSpace (levi q ⧸ CQ)]
+    [MeasurableSpace (levi r ⧸ CR)] [BorelSpace (levi r ⧸ CR)] (muCQ : Measure (levi q ⧸ CQ))
+    [muCQ.IsHaarMeasure] [muCQ.IsInvInvariant] (muCR : Measure (levi r ⧸ CR)) [muCR.IsHaarMeasure]
+    [muCR.IsInvInvariant]
+    (hsqQ : IsSquareIntegrableModCentralSubgroup CQ hCQ piQ.obj.representation muCQ)
+    (hsqR : IsSquareIntegrableModCentralSubgroup CR hCR piR.obj.representation muCR)
+    (hTQ : ∀ B : UnitaryOrbitRepresentative mq.normCharacters piQ, HasTemperedCoefficients (rationalXi hKMc hPMK) (rationalHeight (F := F) (rho.restrict m.inclusion)) ((normalizedInductionFunctor (decomposition q) (isClosed_radical q)).obj B.val.obj).representation)
+    (hTR : ∀ A : UnitaryOrbitRepresentative mr.normCharacters piR, HasTemperedCoefficients (rationalXi hKc hPK) (rationalHeight (F := F) rho) ((normalizedInductionFunctor (decomposition r) (isClosed_radical r)).obj A.val.obj).representation)
+    (muLQ : Measure (levi q)) (muLR : Measure (levi r)) (muQ : Measure (radical q))
+    (muR : Measure (radical r)) (XiQ sigmaQ : levi q → ℝ) (XiR sigmaR : levi r → ℝ)
+    (muI : Measure ((radical r).subgroupOf (levi p))) [SFinite muI]
+    (deltaI : (levi r).subgroupOf (levi p) →* ℝ≥0ˣ) (eL : levi q ≃ₜ* (levi r).subgroupOf (levi p))
+    (eU : radical q ≃ₜ* (radical r).subgroupOf (levi p)) : Prop :=
   RationalSemistandardFourierAnalyticInputs (muG := muM) hKMc hPMK (rho.restrict m.inclusion)
     q mq dq piQ muLQ muQ XiQ sigmaQ →
   RationalSemistandardFourierAnalyticInputs (muG := muG) hKc hPK rho

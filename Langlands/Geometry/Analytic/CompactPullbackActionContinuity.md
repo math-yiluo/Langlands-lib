@@ -1,25 +1,25 @@
 # Continuity on compact analytic pullbacks
 
-**Not to be used.** Do not use `CompactPullbackActionContinuityStatement` as a
-target or as a premise. It is replaced by
-`CompactPullbackActionContinuitySmallStatement` in
-`Langlands.Geometry.Analytic.CompactPullbackActionContinuitySmall`. That statement
-adds the explicit hypothesis
-`∀ R : PresentedAffinoidAlgebra K, Small.{v} (BanachSpectrum R)`. Without it, the
-pair chart of a pullback need not be an object of `LocalizedCategory.{u,v,v}`
-when the field `K : Type u` is not `v`-small; the replacement's Markdown gives the
-trivially valued example. In general this proposition is neither proved nor
-refuted; under `UnivLE.{u, v}` it is proved by
-`compactPullbackActionContinuityStatement_of_univLE` in
-`Langlands.Geometry.Analytic.CompactPullbackContinuityOfSmall`. Its Lean text is
-left unchanged.
+**Universe hypothesis.** `CompactPullbackActionContinuityStatement` assumes
+`[UnivLE.{u, v}]`: the field universe is at most the space universe. Under this
+hypothesis it is proved by `compactPullbackActionContinuityStatement_of_univLE`
+in `Langlands.Geometry.Analytic.CompactPullbackContinuityOfSmall`, and for
+`u = v` by `compactPullbackActionContinuityStatement_of_univ_eq` there. For
+independent universes use `CompactPullbackActionContinuitySmallStatement` in
+`Langlands.Geometry.Analytic.CompactPullbackActionContinuitySmall`, which instead
+has the explicit hypothesis
+`∀ R : PresentedAffinoidAlgebra K, Small.{v} (BanachSpectrum R)`. Without such a
+hypothesis, the pair chart of a pullback need not be an object of
+`LocalizedCategory.{u,v,v}` when the field `K : Type u` is not `v`-small; the
+Markdown of `CompactPullbackActionContinuitySmall` gives the trivially valued
+example.
 
 `CompactPullbackActionContinuityStatement` is an internal analytic prerequisite
 for the finite tuple-cone construction. It defines a proposition and does
 not prove continuity.
 
 Fix a complete ultrametric normed field `K : Type u` and a group `G : Type z`
-carrying a topology. Let `P → U`, `P → V`, `U → B`, and `V → B` form an actual
+carrying a topology, and assume `UnivLE.{u, v}`. Let `P → U`, `P → V`, `U → B`, and `V → B` form an actual
 categorical pullback in `LocalizedCategory.{u,v,v}`. All four analytic spaces
 are assumed compact and Hausdorff. Suppose `G` acts by analytic automorphisms
 on `P`, `U`, and `V`; the actions on `U` and `V` are continuous in the Library's

@@ -24,7 +24,10 @@ variable {F : Type u} [Field F] [NumberField F]
 
 /-- Finitely many continuous linear coordinates of the Iwasawa height have one uniform
 bound on their displacement under right translations by a compact set. -/
-def IwasawaHeightCoordinateRightShiftStatement (s : Finset J)
+def IwasawaHeightCoordinateRightShiftStatement
+    {F : Type u} [Field F] [NumberField F] {G P : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffine G.X.left] [IsAffine P.X.left] {p : P ⟶ G} [IsClosedImmersion p.hom.hom.left]
+    {K : Subgroup (AdelicGroupPoints F G)} (hK : IsIwasawaCompact p K) {J : Type v} (s : Finset J)
     (ell : J → RealCharacterDual F P →ₗ[ℝ] ℝ) : Prop :=
   (∀ j ∈ s, Continuous (ell j)) →
     ∀ (C : Set (AdelicGroupPoints F G)), IsCompact C →
@@ -70,8 +73,12 @@ private theorem continuous_parameterPairing (lam : RealCharacterParameter F P) :
 
 /-- Finite maximum weights are continuous, have polynomial exponential growth, and have
 uniformly bounded log displacement for compact right translations. -/
-def IwasawaFiniteMaximumWeightStatement {n : ℕ} (rho : GroupScheme.MatrixRepresentation G (Fin n))
-    (s : Finset J) (hs : s.Nonempty) (lam : J → RealCharacterParameter F P) : Prop :=
+def IwasawaFiniteMaximumWeightStatement
+    {F : Type u} [Field F] [NumberField F] {G P : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffine G.X.left] [IsAffine P.X.left] {p : P ⟶ G} [IsClosedImmersion p.hom.hom.left]
+    {K : Subgroup (AdelicGroupPoints F G)} (hK : IsIwasawaCompact p K) {J : Type v} {n : ℕ}
+    (rho : GroupScheme.MatrixRepresentation G (Fin n)) (s : Finset J) (hs : s.Nonempty)
+    (lam : J → RealCharacterParameter F P) : Prop :=
   let ell := finiteMaximumLogWeight F P s hs lam
   Continuous ell ∧
     (0 < n → GroupScheme.IsClosedSubgroup rho →

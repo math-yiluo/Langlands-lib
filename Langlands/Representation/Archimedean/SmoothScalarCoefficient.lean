@@ -61,6 +61,7 @@ theorem hasDerivAt_smoothScalarCoefficient_exp (hR : IsContinuousRepresentation 
 /-- Continuous forms on genuine smooth vectors give smooth scalar coefficients whose right
 exponential derivatives are the genuine derived action. -/
 def SmoothScalarCoefficientStatement : Prop :=
+  have := ‹FiniteDimensional ℝ B›;
   IsContinuousRepresentation R → ∀ (L : D →L[ℂ] ℂ) (v : D),
     ContMDiff I 𝓘(ℝ, ℂ) ∞ (fun g => L (act g v)) ∧
     ∀ (g : Bˣ) (X : B),

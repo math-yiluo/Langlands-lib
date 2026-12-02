@@ -40,11 +40,12 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [BorelSpace G]
 /-- A unit-covolume discrete quotient in the closed subgroup gives the
 compatible quotient measure under the natural projection. -/
 def ClosedQuotientProjectionMeasureStatement
-    (hle : Γ ≤ H) (hΓ : IsDiscrete (Γ : Set G))
-    (μG : Measure G) [IsFiniteMeasureOnCompacts μG]
-    (μH : Measure H) [SFinite μH] [IsFiniteMeasureOnCompacts μH]
-    [μH.IsMulLeftInvariant] [μH.IsMulRightInvariant]
-    (ν : Measure (Langlands.Global.LeftCosetSpace H)) : Prop :=
+    {G : Type u} [Group G] {Γ H : Subgroup G} [MeasurableSpace G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [BorelSpace G] [T2Space G] [LocallyCompactSpace G]
+    [SecondCountableTopology G] [BorelSpace H] [BorelSpace (Langlands.Global.LeftCosetSpace H)]
+    (hle : Γ ≤ H) (hΓ : IsDiscrete (Γ : Set G)) (μG : Measure G) [IsFiniteMeasureOnCompacts μG]
+    (μH : Measure H) [SFinite μH] [IsFiniteMeasureOnCompacts μH] [μH.IsMulLeftInvariant]
+    [μH.IsMulRightInvariant] (ν : Measure (Langlands.Global.LeftCosetSpace H)) : Prop :=
   IsClosed (H : Set G) → IsCompatible H μG μH ν →
     ∀ t : Set H, IsFundamentalDomain (Γ.comap H.subtype) t μH → μH t = 1 →
       MeasurePreserving (projectionOfLE hle) (discreteQuotientMeasure Γ hΓ μG) ν

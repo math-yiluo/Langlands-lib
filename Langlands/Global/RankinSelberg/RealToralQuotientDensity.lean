@@ -118,7 +118,12 @@ variable [MeasurableSpace (Langlands.GeneralLinear n ℝ)] [BorelSpace (Langland
 
 /-- For compatible measures, the pushforward from the real quotient to its logarithmic
 diagonal is a constant times Lebesgue measure with the inverse upper-unipotent modulus. -/
-def RealToralQuotientDensityStatement : Prop :=
+def RealToralQuotientDensityStatement
+    {n : ℕ} [MeasurableSpace (Langlands.GeneralLinear.upperUnipotent n ℝ)]
+    [BorelSpace (Langlands.GeneralLinear.upperUnipotent n ℝ)]
+    [MeasurableSpace (Langlands.GeneralLinear n ℝ)] [BorelSpace (Langlands.GeneralLinear n ℝ)]
+    [MeasurableSpace (LeftQuotient (Langlands.GeneralLinear.upperUnipotent n ℝ))]
+    [BorelSpace (LeftQuotient (Langlands.GeneralLinear.upperUnipotent n ℝ))] : Prop :=
   ∀ (μG : Measure (Langlands.GeneralLinear n ℝ))
     (μN : Measure (Langlands.GeneralLinear.upperUnipotent n ℝ))
     [IsMulLeftInvariant μG] [IsMulRightInvariant μN] [IsHaarMeasure μN]

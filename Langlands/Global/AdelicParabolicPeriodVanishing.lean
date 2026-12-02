@@ -155,7 +155,12 @@ theorem isDiscrete_parabolicRationalNormOneSubgroup :
 
 /-- An absolutely integrable period on `P(F) \ G(𝔸)¹` vanishes if the
 actual normalized constant term along the radical of `P` vanishes. -/
-def AdelicParabolicPeriodVanishingStatement : Prop :=
+def AdelicParabolicPeriodVanishingStatement
+    {F : Type u} [Field F] [NumberField F] {G P L U : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom] [IsAffine U.X.left]
+    [LocallyOfFiniteType U.X.hom] [IsAffine P.X.left] [LocallyOfFiniteType P.X.hom]
+    [IsAffine L.X.left] [LocallyOfFiniteType L.X.hom] (p : P ⟶ G) (l : L ⟶ P) (iU : U ⟶ P)
+    [IsClosedImmersion p.hom.hom.left] [IsClosedImmersion (iU ≫ p).hom.hom.left] : Prop :=
   LeviSubgroup.IsGeometricUnipotentRadical iU →
   IsIso (subgroupMultiplication l iU) →
   IsFiniteMeasure (normOneRationalQuotientHaarMeasure F G) →

@@ -260,6 +260,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 /-- Holomorphy and integrability of the exact ordinary unequal-rank integral, jointly in a
 finite-dimensional complex parameter space. -/
 def ComplexUnequalOrdinaryFamilyStatement : Prop :=
+  have := ‹FiniteDimensional ℂ E›;
   ∀ (D : ComplexQuotientMeasureData t) (S : Set E) (W : E → GR → ℂ) (V : E → GT → ℂ)
     (s : E → ℂ), IsOpen S → Differentiable ℂ s →
     (∀ p, HasLeftCharacter a (W p)) → (∀ p, HasLeftCharacter (-a) (V p)) →

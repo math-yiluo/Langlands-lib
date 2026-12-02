@@ -216,6 +216,7 @@ def unramifiedResidueCoefficientComparisons
 /-- Canonical coefficient specialization leaves just the quotient square
 before the actual all-test residue image covariance follows. -/
 def UnramifiedFacetResidueComparisonsStatement : Prop :=
+  have := ‹IsAffineHom H.X.hom›;
   UnramifiedFixedFacetResidueQuotientSquare F i D hD hG hi C h6 M hpoints E Q H e →
     Nonempty (ResidueCoefficientComparisonData F 𝕂 i D hD hG hi C h6 𝓡 E M Q 𝓀[F]
       H e (fixedResidueAction F)) ∧

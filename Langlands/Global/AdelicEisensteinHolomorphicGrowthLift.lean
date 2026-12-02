@@ -39,6 +39,9 @@ local notation "Wg" => UniformGrowthFrechetSpace F G rho hsmooth hcalc
 there is locally a weakly holomorphic lift to an actual uniform-growth space. The lift realizes
 the whole family on that neighbourhood and can be tested by differential evaluations. -/
 def EisensteinWeaklyHolomorphicGrowthLiftStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   EisensteinMeromorphicContinuationStatement.{0} → IsConnectedReductive G →
   LeviSubgroup.IsGeometricUnipotentRadical iU → IsMaximalCompactSubgroup F G K →
   ∀ (hN : 0 < N) (hρ : IsClosedSubgroup rho) (φ : H → ℂ),
@@ -99,6 +102,9 @@ theorem eisensteinWeaklyHolomorphicGrowthLift :
 /-- Every holomorphic value of a pointwise Eisenstein continuation is an actual automorphic
 form when the local Fréchet-valued continuation is available. -/
 def EisensteinHolomorphyAutomorphyStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   EisensteinMeromorphicContinuationStatement.{0} → IsConnectedReductive G →
   LeviSubgroup.IsGeometricUnipotentRadical iU → IsMaximalCompactSubgroup F G K →
   ∀ (_hN : 0 < N) (_hρ : IsClosedSubgroup rho) (φ : H → ℂ),

@@ -71,7 +71,13 @@ theorem map_mem_generalizedWeightSpace_of_comp
 
 /-- If the source central weights span, an onto central intertwiner reflects
 every target generalized character. -/
-def GeneralizedWeightReflectionStatement : Prop :=
+def GeneralizedWeightReflectionStatement
+    {R : Type uR} [Field R] {A : Type uA} [Group A] {M : Type uM} [Group M] [TopologicalSpace M]
+    [NonarchimedeanGroup M] [WeaklyLocallyCompactSpace M] {V : Type uV} [AddCommGroup V]
+    [Module R V] (π : Representation R M V) (ι : A →* M) (hι : ∀ t : A, ι t ∈ Subgroup.center M)
+    {N : Type uN} [Group N] [TopologicalSpace N] [NonarchimedeanGroup N]
+    [WeaklyLocallyCompactSpace N] {W : Type uW} [AddCommGroup W] [Module R W]
+    (σ : Representation R N W) (κ : A →* N) (hκ : ∀ t : A, κ t ∈ Subgroup.center N) : Prop :=
   ∀ χ : A →* Rˣ, generalizedWeightSpace σ κ χ hκ ≠ ⊥ →
     generalizedWeightSpace π ι χ hι ≠ ⊥
 

@@ -45,8 +45,10 @@ private theorem ae_eq_of_setIntegral_compactClopen {μ : Measure X} {f g : X →
 
 /-- A locally integrable density can be chosen to equal the local distribution values on an
 open set, for the whole family of measures for which the original density and values hold. -/
-def RegularValuesDensityStatement {ι : Type*} (μ : ι → Measure X) (D : ι → Distribution X)
-    (R : Set X) : Prop :=
+def RegularValuesDensityStatement
+    {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
+    [TotallyDisconnectedSpace X] [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]
+    {ι : Type*} (μ : ι → Measure X) (D : ι → Distribution X) (R : Set X) : Prop :=
   Nonempty ι → (∀ j, IsFiniteMeasureOnCompacts (μ j)) → (∀ j, (μ j).IsOpenPosMeasure) →
   IsOpen R →
   (∃ θ : X → ℂ, ∀ j, LocallyIntegrable θ (μ j) ∧

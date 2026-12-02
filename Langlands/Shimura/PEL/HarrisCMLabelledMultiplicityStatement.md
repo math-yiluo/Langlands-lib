@@ -18,7 +18,11 @@ admissible representation `πf` over `K` that is irreducible over `K̄`, plus
 comparisons `CMHarrisLambdaTowerFixedVectorComparison` hold in all degrees, the
 Hecke multiplicity space `cmHarrisLambdaTowerHeckeMultiplicity` of `πf ⊗_K K_λ`
 at level `U` is zero in every degree `i ≠ n − 1`. This is verbatim a premise of
-`HarrisKottwitzMiddleDegreeStatement`.
+`HarrisKottwitzMiddleDegreeStatement` and of
+`RightFrame.HarrisKottwitzMiddleDegreeStatement`. The second, which takes the frame
+polynomial `IsKottwitzFramePolynomial` at the chart places, is the form of the bridge to
+use for the action of the tower
+([RightFrame/HarrisKottwitzMiddleDegreeStatement](RightFrame/HarrisKottwitzMiddleDegreeStatement.md)).
 
 ## Conclusion
 

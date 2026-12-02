@@ -18,7 +18,9 @@ variable (F A : Type*) [NontriviallyNormedField F] [CompleteSpace F] [NormedRing
 /-- There are finitely many nilpotent orbital distributions and tests dual to them. For each
 additional test, its value on an invariant distribution with sufficiently small characteristic
 coefficients is a sum of its nilpotent orbital values times that distribution's dual-test values. -/
-def NilpotentGermExpansionStatement : Prop :=
+def NilpotentGermExpansionStatement
+    (F A : Type*) [NontriviallyNormedField F] [CompleteSpace F] [NormedRing A] [NormedAlgebra F A]
+    [FiniteDimensional F A] [MeasurableSpace Aˣ] [BorelSpace Aˣ] : Prop :=
   ∃ (n : ℕ) (L : Fin n → Distribution A) (e : Fin n → SchwartzBruhat A),
     (∀ i, L i ∈ nilpotentOrbitals A) ∧
     (∀ i j, L j (e i) = if j = i then 1 else 0) ∧

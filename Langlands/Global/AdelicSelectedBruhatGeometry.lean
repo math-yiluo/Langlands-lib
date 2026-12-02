@@ -41,6 +41,8 @@ minimal for tests inside the target. For any test where it is minimal, its targe
 intersection equals the tested index precisely for such nested tests. Its source
 intersection for the full target is the original source. -/
 def SelectedBruhatGeometryStatement : Prop :=
+  have := ‹Finite (relativeWeylGroup i)›;
+  have := ‹Fintype (SimpleRoot i ν)›;
   IsSplitTorus T.toGrp → IsRelativeWeylCoxeterRealization i ν cs →
     ∀ (I Q : Finset (SimpleRoot i ν)) (w : relativeWeylGroup i),
       (∀ a ∈ rootSet i ν I, act w a ∈ rootSet i ν Q) →

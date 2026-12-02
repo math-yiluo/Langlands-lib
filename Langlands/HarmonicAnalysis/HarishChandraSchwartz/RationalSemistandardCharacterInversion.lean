@@ -261,6 +261,7 @@ orbit integrand is integrable, only finitely many association classes contribute
 `f(g)` is the sum over `R` of `c(G|M)^-2 gamma(G|M)^-1 |Stab(O,M)|^-1` times
 `∫_O μ(ω) d(ω) θ_ω^G(λ(g) ˇf) dω`. -/
 def CharacterInversionStatement : Prop :=
+  have := ‹muG.IsMulRightInvariant›;
   ∀ (f : RationalSchwartzSpace hKc hPK rho) (g : rationalPoints G)
     (R : Association.Representatives.{u, uV} a ha mu) (s : ∀ t : Θ, OrbitSelection a ha mu t),
     (∀ t : Θ, Integrable (characterIntegrand hG hi hnu hKc hPK rho hsw a ha mu d hT C Q t (s t) f g)

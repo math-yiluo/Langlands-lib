@@ -222,7 +222,52 @@ def RationalSemistandardNestedFourierCoverage : Prop :=
 
 /-- Transfer from the actual proper cutoff on `G` to the full Fourier family
 of the induced constant-term Schwartz function on `M`. -/
-def RationalSemistandardLeviFourierVanishingStatement : Prop :=
+def RationalSemistandardLeviFourierVanishingStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))} {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] {i : S.toGrp ⟶ G}
+    {nu : cocharacterLattice S} (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
+    (hnu : IsGenericCocharacter i nu) {K : OpenSubgroup (rationalPoints G)}
+    (hKc : IsCompact (K : Set (rationalPoints G)))
+    (hPK : IsIwasawaPair (standardParabolicPoints i nu ∅) (K : Subgroup (rationalPoints G))) {N : ℕ}
+    [Nonempty (Fin N)] (rho : MatrixRepresentation G (Fin N)) {muG : Measure (rationalPoints G)}
+    [muG.IsMulLeftInvariant] [muG.IsMulRightInvariant]
+    (hsw : SquareIntegrableWeight muG (rationalXi hKc hPK) (rationalHeight (F := F) rho))
+    (p : SemistandardSpectralIndex i) (m : LeviModel p)
+    {SM : CommGroupScheme (Spec (CommRingCat.of F))} {iM : SM.toGrp ⟶ m.scheme}
+    {nuM : cocharacterLattice SM} (hiM : IsMaximalSplitTorus iM)
+    (hnuM : IsGenericCocharacter iM nuM) {KM : OpenSubgroup (rationalPoints m.scheme)}
+    (hKMc : IsCompact (KM : Set (rationalPoints m.scheme)))
+    (hPMK : IsIwasawaPair (standardParabolicPoints iM nuM ∅) (KM : Subgroup (rationalPoints m.scheme)))
+    {muLevi : Measure (rationalPoints m.scheme)} [muLevi.IsMulLeftInvariant]
+    [muLevi.IsMulRightInvariant]
+    (hswM : SquareIntegrableWeight muLevi (rationalXi hKMc hPMK) (rationalHeight (F := F) (rho.restrict m.inclusion)))
+    {XiM sigmaM : levi p → ℝ} (hXiM : ∀ x, rationalXi hKMc hPMK x = XiM (m.pointHomeomorph x))
+    (hSigmaM : ∀ x, rationalHeight (F := F) (rho.restrict m.inclusion) x = sigmaM (m.pointHomeomorph x))
+    (muU : Measure (radical p)) [SFinite muU]
+    (hD : ConstantTermData muU (semistandardUnipotentModulus p))
+    (hE : ConstantTermEstimate muU (semistandardUnipotentModulus p) (rationalXi hKc hPK) (rationalHeight (F := F) rho) XiM sigmaM)
+    (htM : TranslationWeights XiM sigmaM)
+    {T : SemistandardSpectralIndex i → CommGroupScheme (Spec (CommRingCat.of F))}
+    (a : ∀ r, (T r).toGrp ⟶ (chosenLeviModel r).scheme) (ha : ∀ r, IsSplitComponent (a r))
+    [∀ r, ((chosenLeviModel r).splitCenter (a r)).Normal]
+    [∀ r, MeasurableSpace (levi r ⧸ (chosenLeviModel r).splitCenter (a r))]
+    [∀ r, BorelSpace (levi r ⧸ (chosenLeviModel r).splitCenter (a r))]
+    (muR : ∀ r, Measure (levi r ⧸ (chosenLeviModel r).splitCenter (a r)))
+    [∀ r, (muR r).IsHaarMeasure] [∀ r, (muR r).IsInvInvariant]
+    (d : ∀ r : SemistandardSpectralIndex i, CompactData r)
+    (hdelta : ∀ r : SemistandardSpectralIndex i, ModularNormalization r)
+    (hT : ∀ (r : SemistandardSpectralIndex i) (A : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := levi r)), IsSquareIntegrableModCentralSubgroup ((chosenLeviModel r).splitCenter (a r)) ((chosenLeviModel r).splitCenter_le_center (a r) (ha r)) A.obj.representation (muR r) → HasTemperedCoefficients (rationalXi hKc hPK) (rationalHeight (F := F) rho) ((normalizedInductionFunctor (decomposition r) (isClosed_radical r)).obj A.obj).representation)
+    {TM : SemistandardSpectralIndex iM → CommGroupScheme (Spec (CommRingCat.of F))}
+    (aM : ∀ q, (TM q).toGrp ⟶ (chosenLeviModel q).scheme) (haM : ∀ q, IsSplitComponent (aM q))
+    [∀ q, ((chosenLeviModel q).splitCenter (aM q)).Normal]
+    [∀ q, MeasurableSpace (levi q ⧸ (chosenLeviModel q).splitCenter (aM q))]
+    [∀ q, BorelSpace (levi q ⧸ (chosenLeviModel q).splitCenter (aM q))]
+    (muQ : ∀ q, Measure (levi q ⧸ (chosenLeviModel q).splitCenter (aM q)))
+    [∀ q, (muQ q).IsHaarMeasure] [∀ q, (muQ q).IsInvInvariant]
+    (dM : ∀ q : SemistandardSpectralIndex iM, CompactData q)
+    (hdeltaM : ∀ q : SemistandardSpectralIndex iM, ModularNormalization q)
+    (hTM : ∀ (q : SemistandardSpectralIndex iM) (B : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := levi q)), IsSquareIntegrableModCentralSubgroup ((chosenLeviModel q).splitCenter (aM q)) ((chosenLeviModel q).splitCenter_le_center (aM q) (haM q)) B.obj.representation (muQ q) → HasTemperedCoefficients (rationalXi hKMc hPMK) (rationalHeight (F := F) (rho.restrict m.inclusion)) ((normalizedInductionFunctor (decomposition q) (isClosed_radical q)).obj B.obj).representation) : Prop :=
   p.IsProper →
   RationalSemistandardNestedFourierCoverage.{u, uV} (muG := muG) (muLevi := muLevi) hKc hPK rho p m
     hKMc hPMK muU a ha muR d aM haM muQ dM →

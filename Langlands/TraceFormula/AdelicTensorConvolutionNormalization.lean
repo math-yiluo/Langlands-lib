@@ -32,6 +32,8 @@ is the adelic convolution of two smooth tensors. The right finite factor stays t
 test. The left finite factor is a compact-open indicator, with a scalar absorbed by the
 left archimedean kernel. -/
 def AdelicTensorConvolutionNormalizationStatement : Prop :=
+  have := ‹BorelSpace G›;
+  have := ‹BorelSpace G∞›;
   ∀ (μ : Measure G) [μ.IsHaarMeasure] (ν : Measure G∞) [ν.IsHaarMeasure]
     (a a' : A) (b : CompactFiniteGLTest F n),
     ∃ (U : OpenSubgroup Gf) (hU : IsCompact (U : Set Gf)) (c : ℝ≥0),

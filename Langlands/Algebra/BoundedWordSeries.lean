@@ -173,7 +173,9 @@ theorem invOfUnit (hf : WordSeriesControl 1 f) : WordSeriesControl 1 (PowerSerie
 differs from one by a series with that bound. Degree `n` uses powers `0` through `n`
 for any input constant coefficient. This is the usual formal exponential over a
 characteristic-zero field when the exponent has zero constant coefficient. -/
-def ExponentialControlStatement (f : PowerSeries (WordPolynomial F)) (c : ℝ) : Prop :=
+def ExponentialControlStatement
+    {F : Type*} [NontriviallyNormedField F] [IsUltrametricDist F]
+    (f : PowerSeries (WordPolynomial F)) (c : ℝ) : Prop :=
   WordSeriesControl c f → (∀ k : ℕ, 0 < k → ‖((k.factorial : F)⁻¹)‖ * c ^ k ≤ c) →
   WordSeriesControl c (formalExponential F f - 1)
 

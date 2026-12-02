@@ -90,9 +90,9 @@ synthesis `κ : C^∞(Θ)_inv → C(G)` is surjective. The only construction inp
 those of `κ`, including the VI.3.1 Schwartz membership witness `hsynth`; no
 surjectivity, reconstruction or Fourier finiteness is an input. -/
 def SynthesisSurjectivityStatement : Prop :=
+  have := ‹∀ t, (mu t).IsInvInvariant›;
   Function.Surjective κ
 
-omit [∀ t, (mu t).IsInvInvariant] in
 theorem synthesisSurjectivityStatement_iff_range :
     SynthesisSurjectivityStatement hG hi hnu hKc hPK rho a ha mu d C hindex Q K0 hK0 hsynth hspecial
         hd hQ ↔

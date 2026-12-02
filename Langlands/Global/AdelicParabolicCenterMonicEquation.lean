@@ -158,6 +158,7 @@ local notation "cToP" => fun m : M∞ => map F M P l (ofInfinite F M m)
 twist. Its scalar parameter is the logarithmic value of `λ + ρ_P` on the
 chosen split-central ray in the Levi. -/
 def ParameterTwistCenterMonicEquationStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   IsConnectedReductive G → IsConnectedReductive M → IsParabolicSubgroup p →
   LeviSubgroup.IsGeometricUnipotentRadical iU → IsRationalLeviSubgroup l → IsIso (subgroupMultiplication l iU) →
   letI := fun v : InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v

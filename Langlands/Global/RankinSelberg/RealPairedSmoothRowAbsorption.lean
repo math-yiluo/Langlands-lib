@@ -137,6 +137,7 @@ theorem exists_productNorm_bound (hR : ∀ i, IsContinuousRepresentation (R i)) 
 /-- Any Schwartz test of the row of a common leading block can be absorbed in the smooth pair
 when one factor has a further column. -/
 def RealPairedSmoothRowAbsorptionStatement : Prop :=
+  have := ‹∀ i, CompleteSpace (E i)›;
   (∀ i, IsContinuousRepresentation (R i)) → ∀ (a : ℝˣ) (L : D →L[ℂ] ℂ),
     (∀ (g : U) (_h : ∀ j, unitProjection A j g ∈ N (n j)) (w : D),
       L (act g w) = (∏ j, realWhittakerCharacter (oppositeScale a j) (unitProjection A j g)) * L w) →

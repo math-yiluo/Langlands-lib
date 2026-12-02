@@ -100,6 +100,7 @@ variable (r E) in
 families with opposite characters imply integrability and joint holomorphy of the real
 equal-rank integral in the family parameter. -/
 def RealLocalEqualFamilyStatement : Prop :=
+  have := ‹FiniteDimensional ℂ E›;
   ∀ (a : ℝˣ) (D : RealQuotientMeasureData r) (S : Set E) (W V : E → G → ℂ)
     (s : E → ℂ) (Φ : 𝓢(Row, ℂ)), IsOpen S → Differentiable ℂ s →
     (∀ p, HasLeftCharacter a (W p)) → (∀ p, HasLeftCharacter (-a) (V p)) →

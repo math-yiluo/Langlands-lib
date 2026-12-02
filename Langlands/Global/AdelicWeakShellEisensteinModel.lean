@@ -128,8 +128,10 @@ local notation "root[" sfam "," L "]" =>
 
 /-- Conditional construction of the Levi-level model of the shell of `P_J` for the Eisenstein
 series `E` of a square-integrable inducing form `φ` of `P_P`, at the imaginary parameters
-`i (eI x)`, and a logarithmically square-integrable automorphic form `Φ`. Under the three listed
-open statements, closedness of `rho`, maximal compactness of `K` and of its preimages in the
+`i (eI x)`, and a logarithmically square-integrable automorphic form `Φ`. Under the three stated
+hypotheses `IntertwiningSquareIntegrableExpansionStatement`,
+`EisensteinWeakBruhatConstantTermStatement` and `EisensteinImaginaryContinuationStatement`,
+closedness of `rho`, maximal compactness of `K` and of its preimages in the
 standard Levi subgroups, nonemptiness of `J`, the truncation estimate for `M_J` at the cutoff
 `fam.intrinsicLeviTruncationParameter J T₀` and the Haar scales `sc`, there are weak constant
 terms `ψ x` of `E (i (eI x))` along `P_J`, an open dense set `Good` of parameters and a threshold

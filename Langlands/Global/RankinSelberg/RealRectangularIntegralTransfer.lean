@@ -70,6 +70,8 @@ private theorem integral_eq_append (j : ℕ) (F : Q × X (j + 1) t → ℂ)
 /-- A finite prefix-to-next-prefix kernel comparison extends to a finite integral comparison
 with any terminal rectangle. Absolute convergence descends from the terminal kernels. -/
 def RealRectangularIntegralTransferStatement : Prop :=
+  have := ‹SFinite μ›;
+  have := ‹SigmaFinite ν.measure›;
   ∀ (k : ℕ) (K : ∀ j : ℕ, V → ℂ → Q × X j t → ℂ),
     (∀ j < k, ∀ v : V, ∃ (n : ℕ) (w : Fin n → V), ∀ (s : ℂ) (p : Q × X j t),
       K j v s p = ∑ i, ∫ y, K (j + 1) (w i) s (p.1, Fin.lastCases y p.2) ∂(rowMeasure ν (t + 1))) →

@@ -67,13 +67,15 @@ private theorem eval_conj_compactTraceCoset [FiniteDimensional ℂ X]
 /-- A nonzero evaluation on the conjugation pushforward smoothed by a compact
 trace detects the compact interaction and a nonzero translated trace on the slice. -/
 def CompactTraceDescentWitnessStatement
-    [IsTopologicalGroup M] [CompactSpace M] [T2Space M] [SecondCountableTopology M]
-    [MeasurableSpace M] [BorelSpace M] [FiniteDimensional ℂ X] [FiniteDimensional ℂ Y]
-    (ν : Measure G) [ν.IsHaarMeasure]
+    {G M X Y : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] [TotallyDisconnectedSpace G] [MeasurableSpace G] [BorelSpace G]
+    [Group M] [TopologicalSpace M] [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
+    (K : OpenSubgroup G) (hK : IsCompact (K : Set G)) [IsTopologicalGroup M] [CompactSpace M]
+    [T2Space M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
+    [FiniteDimensional ℂ X] [FiniteDimensional ℂ Y] (ν : Measure G) [ν.IsHaarMeasure]
     (μ : Measure M) [μ.IsHaarMeasure] (i : M →* G) (hi : Continuous i) (y : G)
-    (P : SchwartzBruhat (K × M) →ₗ[ℂ] SchwartzBruhat G)
-    (D : Distribution G) (τ : Representation ℂ K X) (hτ : IsSmooth τ)
-    (σ : Representation ℂ M Y) (hσ : IsSmooth σ) : Prop :=
+    (P : SchwartzBruhat (K × M) →ₗ[ℂ] SchwartzBruhat G) (D : Distribution G)
+    (τ : Representation ℂ K X) (hτ : IsSmooth τ) (σ : Representation ℂ M Y) (hσ : IsSmooth σ) : Prop :=
   SchwartzBruhat.IsTestPushforward ((ν.comap K.toSubgroup.subtype).prod μ) ν
     (compactSliceConjugation K i y) P →
   Distribution.IsConjugationInvariant D →

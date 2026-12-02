@@ -43,6 +43,9 @@ def ClosedSubgroupFubiniStatement
     (μG : Measure G) [IsFiniteMeasureOnCompacts μG]
     (μH : Measure H) [SFinite μH] [IsFiniteMeasureOnCompacts μH]
     [μH.IsMulLeftInvariant] [μH.IsMulRightInvariant] (ν : Measure (LeftCosetSpace H)) : Prop :=
+  have := ‹T2Space G›;
+  have := ‹LocallyCompactSpace G›;
+  have := ‹BorelSpace (LeftCosetSpace H)›;
   Γ ≤ H → IsClosed (H : Set G) → IsCompatible H μG μH ν →
     (∀ f : G → ℂ, Measurable f → (∀ γ : Γ, ∀ g, f (γ.val * g) = f g) →
       IntegrableOn f dG μG →

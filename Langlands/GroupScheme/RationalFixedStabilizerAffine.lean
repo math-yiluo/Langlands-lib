@@ -25,7 +25,10 @@ variable {k : Type u} [Field k] [IsAlgClosed k]
 /-- For a model locally of finite type, a smooth connected closed
 subgroup with a universal fixed lift at a rational point of the model
 is affine. -/
-def RationalFixedStabilizerAffineStatement [LocallyOfFiniteType X.hom] : Prop :=
+def RationalFixedStabilizerAffineStatement {k : Type u} [Field k] [IsAlgClosed k]
+    {G : GroupScheme (Spec (CommRingCat.of k))} [Smooth G.X.hom] [ConnectedSpace G.X.left]
+    {X : Over (Spec (CommRingCat.of k))} [IsIntegral X.left] [X.left.IsSeparated]
+    (B : GroupTranslationChart G X) [LocallyOfFiniteType X.hom] : Prop :=
   ∀ (H : GroupScheme (Spec (CommRingCat.of k))) [Smooth H.X.hom] [ConnectedSpace H.X.left]
     (i : H ⟶ G) (x : 𝟙_ (Over (Spec (CommRingCat.of k))) ⟶ X)
     (b : H.X ⟶ B.domainOver B),

@@ -78,6 +78,8 @@ private theorem opNorm_le_of_basisValues_le (A : W →L[ℝ] ℂ) {M : ℝ} (hM 
 right-orbit derivatives bound the oscillation from the coordinate origin by a constant times
 the coordinate distance. The constant is independent of the left factor and the function. -/
 def SmoothGroupCompactCoordinateEstimateStatement (ψ : E → G) : Prop :=
+  have := ‹FiniteDimensional ℝ E›;
+  have := ‹LieGroup 𝓘(ℝ, W) ∞ G›;
   ContMDiff IE IG ∞ ψ →
   ∀ (K : Set G), IsCompact K → ∀ B : ℝ, 0 ≤ B →
   ∃ C : ℝ, 0 ≤ C ∧ ∀ k ∈ K, ∀ v ∈ closedBall (0 : E) B, ∀ x : G,

@@ -158,6 +158,9 @@ private theorem truncationRayRegular {R : ℝ} {v : V fam.T}
 An exponential comparison on bounded spectral sets gives the same limit for
 the regularized pairing on the imaginary axis. -/
 def CharacteristicSpectralTestLimitStatement : Prop :=
+  have := ‹Fintype σ›;
+  have := ‹IsFiniteMeasureOnCompacts spectral›;
+  have := ‹SFinite spectral›;
   C.compactSubgroup = K → ArthurTruncation.IsRationalCovering C →
   (∀ y : Y, ∃ Tp, y ∈ fam.truncationRegion hK C T₀ Tp) →
   Continuous u →

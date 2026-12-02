@@ -68,6 +68,7 @@ local notation "Z₀" => RestrictionSplitCentre.canonicalSubgroup F G
 /-- Along the imaginary line in the parabolic modulus direction, the Eisenstein family's
 unitary ambient split-centre character is fixed and extends to an ambient imaginary parameter. -/
 def EisensteinModulusLineCovarianceStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   IsConnectedReductive G →
   ∀ φ : H → ℂ, IsSplitComponentEquivariant p l φ →
   ∀ (E : Λ → H → ℂ) (D : Set Λ), range (imaginaryParameter F P) ⊆ D →

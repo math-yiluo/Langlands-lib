@@ -46,6 +46,8 @@ variable [T2Space (GeneralLinear n E)] [LocallyCompactSpace (GeneralLinear n E)]
 
 /-- The common test property in the actual unnormalized model. -/
 theorem sigmaInducedTest {d : ℕ} (hd : 0 < d) (hσ : σ ^ d = 1) :
+    haveI : CompactSpace (Induction.LeftQuotient (B.parabolic E)) :=
+      AllField.Parabolic.parabolicQuotientCompact E (LocalFieldData.ofInstances E) B
     TwistedInducedTestStatement.{v,v,z} μ ν (entrywiseAut σ n)
       (continuous_entrywiseAut_of_isModuleTopology σ n)
       (TwistedPaleyWiener.continuous_entrywiseAut_symm σ n)
@@ -67,6 +69,7 @@ theorem sigmaInducedTest {d : ℕ} (hd : 0 < d) (hσ : σ ^ d = 1) :
 
 /-- A linear transfer for normalized induction of actual twisted distributions of a Levi. -/
 def SigmaNormalizedTraceTransferStatement : Prop :=
+  have := ‹ν.IsMulRightInvariant›;
   ∃ T : Distribution M →ₗ[ℂ] Distribution G,
     ∀ (X : Type z) [AddCommGroup X] [Module ℂ X] (Ξ : Representation ℂ M X)
       (hΞ : IsAdmissible Ξ) (A : Ξ.Equiv (Ξ.comp (leviAut σ B).toMonoidHom))
