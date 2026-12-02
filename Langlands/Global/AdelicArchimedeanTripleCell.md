@@ -54,3 +54,5 @@ product structures `AdelicGroupPoints.split` and `InfiniteAdelicGroupPoints.comp
 is the archimedean open cell of `Langlands.Global.AdelicSiegelArchimedeanCell`.
 
 The module uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+The point maps commute with the infinite and finite adelic projections and their pairing. [Naturality of adelic factors](AdelicGroupProductNaturality.md)

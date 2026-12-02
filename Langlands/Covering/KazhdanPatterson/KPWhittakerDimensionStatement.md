@@ -86,14 +86,27 @@ Kazhdan and Patterson state the lemma for their covers
 \(\widetilde G^{(c)}\) of \(\mathrm{GL}_r(F)\), for a local field
 \(F\) with \(\mathrm{Card}(\mu_n(F))=n\) (§0.1, printed p. 38,
 PDF p. 5). In the Library the Kazhdan–Patterson cover of
-\(\mathrm{GL}_{r+1}(F)\) is the instance
-`σ := kpPullbackCocycle σ₀ H c`, for a cocycle `σ₀` on
-\(\mathrm{SL}_{r+2}(F)\), a bimultiplicative symbol `H` and an integer
-`c`, with `D := nonarchimedeanKPSplitData hζ σ₀ H c S s hs`, where
-`hζ` gives a primitive \(n\)-th root of unity in \(F\) and `s` is a
-splitting of `σ₀` over an open subgroup `S` of
-\(\mathrm{SL}_{r+2}(F)\) (module
-`Langlands.Covering.KazhdanPatterson.NonarchimedeanCoverTopology`).
+\(\mathrm{GL}_{r+1}(F)\) with parameter \(c\) is the instance
+`σ := kpPullbackCocycle σ₀ H c` with
+`D := nonarchimedeanKPSplitData hζ σ₀ H c S s hs` (modules
+`Langlands.Covering.KazhdanPatterson.Pullback` and
+`Langlands.Covering.KazhdanPatterson.NonarchimedeanCoverTopology`)
+for the following inputs: `hζ` gives a primitive \(n\)-th root of
+unity in \(F\); `H` is the \(n\)-th order Hilbert symbol of \(F\) in
+the convention of Kazhdan and Patterson (§0.1, printed p. 38, PDF
+p. 5); `σ₀` is a cocycle on \(\mathrm{SL}_{r+2}(F)\) representing
+the extension attached to that symbol (§0.1, printed pp. 38–41,
+PDF pp. 5–8; Steinberg symbol the inverse of `H` in the convention of
+the Library's `Pullback` page); and `s` is a homomorphic splitting of
+`σ₀` over an open subgroup `S` of \(\mathrm{SL}_{r+2}(F)\) lifting the
+inclusion (`hs`). The direct pullback along
+\(g\mapsto\operatorname{diag}(g,\det(g)^{-1})\) has parameter \(-1\)
+by the padding formula of printed p. 43 (PDF p. 10), so the twist
+\(H(\det g,\det h)^{c+1}\) built into `kpPullbackCocycle` gives
+parameter \(c\); this compares extension classes. If `σ₀` and `H`
+are not related in this way, `kpPullbackCocycle σ₀ H c` need not
+represent a Kazhdan–Patterson cover; the page of
+`GenuinePrincipalSeries` gives an example.
 
 The statement is made for every central cocycle with a local
 splitting because the following argument uses only that the cover is
@@ -115,6 +128,7 @@ does not prove it.
 ## Sources
 
 Kazhdan and Patterson, *Metaplectic forms*, Publ. Math. IHÉS 59
-(1984), §I.1, printed pp. 57–58 (PDF pp. 24–25), and §I.3, printed
+(1984), §0.1, printed pp. 38–43 (PDF pp. 5–10), §I.1, printed
+pp. 57–58 (PDF pp. 24–25), and §I.3, printed
 pp. 73–75 (PDF pp. 40–42).
 [DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)

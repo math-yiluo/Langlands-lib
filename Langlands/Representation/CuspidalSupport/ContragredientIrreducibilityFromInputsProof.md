@@ -8,11 +8,9 @@ namespace `Langlands.CuspidalSupport`.
 
 David Renard, *Représentations des groupes réductifs p-adiques*, French edition dated
 9 July 2026, registered as `renard-2026-representations-groupes-reductifs-padiques`,
-SHA256 `7b539996793b7c3620e72e1e389588eb42d1a8e91d6f68b2eead5c2e2ffc182c`: VI.2.2,
-Corollary (printed p.140 / PDF p.146), proved there by "Ceci découle du théorème et du
-corollaire III.1.7". The supercuspidal half here goes through VI.9.6, second Theorem
-(printed p.201 / PDF p.207), instead of the coefficient characterization of VI.2.1; see
-"Route" below.
+SHA256 `7b539996793b7c3620e72e1e389588eb42d1a8e91d6f68b2eead5c2e2ffc182c`.
+The proof of VI.2.2, Corollary (printed p.140 / PDF p.146), cites the preceding Theorem
+and Corollary III.1.7.
 
 ## Main declaration
 
@@ -105,12 +103,21 @@ Proof. Fix `k`, `G`, `hG`, the point topology `RationalPointFamily.pointTopology
 
 ## Route
 
-Renard proves the supercuspidal half from the Theorem and III.1.7 together with the
-VI.2.1 characterization by coefficients compactly supported modulo the centre. The
-Library's published VI.2.1 statements use the standard-parabolic cuspidality predicate
-and further structural premises, not the represented predicate `IsSupercuspidal` of the
-target. This proof uses Casselman's pairing in the form of VI.9.6 (second Theorem)
-instead, together with the unconditional opposite parabolic `oppositeLeviParabolic`.
+`Langlands.Aubert.General.RepresentedParabolic.supercuspidalCoefficientCriterion` proves
+`SupercuspidalCoefficientCriterionStatement`, the equivalence in Renard VI.2.1, Theorem
+(a)–(b) (printed pp.137–138 / PDF pp.143–144). It has the same ambient binders and
+represented `IsSupercuspidal` predicate as the corollary. It says that a smooth complex
+representation is supercuspidal exactly when every matrix coefficient against a smooth
+dual vector has support contained in `C · Z` for some compact `C`, where `Z` is the centre
+of `G(F)`. [Criterion statement](SupercuspidalCoefficientCriterionStatement.md) ·
+[Proof](SupercuspidalCoefficientCriterionProof.md)
+
+The Lean proof transfers supercuspidality to the contragredient using the isomorphism of
+normalized Jacquet modules in VI.9.6.2 (printed p.201 / PDF p.207). For each proper `P`,
+it constructs the opposite `P̄` with `oppositeLeviParabolic` and shows that `P̄` is proper.
+For supercuspidal `π`, `hCas` identifies `r_P^G(π̃)` with the smooth dual of the vanishing
+module `r_{P̄}^G π`. The reverse direction applies this argument to `π̃` and uses the
+admissible bidual isomorphism. [Jacquet isomorphism](../Exponents/LeviJacquetContragredientStatement.md)
 
 ## Imports
 

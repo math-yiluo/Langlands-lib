@@ -62,8 +62,9 @@ The proof proceeds in the following steps.
    `RelativeWeilGroup.mem_completionWeilMap_range_iff` (again using
    \(e(w/z)=1\)) turns that into divisibility of \(\deg(y^k)=k\) by the local
    residue degree of \(E_w/F_z\).
-   `extensionResidueDegree_completionPadicAlgHom` identifies that local degree
-   with `w.asIdeal.inertiaDeg (𝓞 F)`.
+   `extensionResidueDegree_completionPadicAlgHom` (module
+   `Langlands.Global.Factors.CompletionPadicResidueDegree`) identifies that local
+   degree with `w.asIdeal.inertiaDeg (𝓞 F)`.
 
 ## Same universe: the order
 

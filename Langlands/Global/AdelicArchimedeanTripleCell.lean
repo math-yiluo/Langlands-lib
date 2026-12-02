@@ -1,4 +1,5 @@
 import Langlands.Global.AdelicGroupLocalPoints
+import Langlands.Global.AdelicGroupProductNaturality
 import Langlands.Global.AdelicGroupProduct
 import Langlands.Global.InfiniteAdelicGroupProduct
 import Langlands.Global.AdelicGroupNormOneFunctorial
@@ -49,13 +50,6 @@ theorem atPlace_affinePointsTarget (v : InfinitePlace F) (y : InfiniteAdelicGrou
       (InfiniteAdelicGroupPoints.atPlace F H v y ≫ f.hom.hom) a
   rw [InfiniteAdelicGroupPoints.atPlace_evaluation, affinePointEvaluation_postcomp,
     affinePointEvaluation_postcomp, InfiniteAdelicGroupPoints.atPlace_evaluation]
-
-/-- The infinite part commutes with the adelic map of a homomorphism. -/
-theorem infinite_map' (g : AdelicGroupPoints F H) :
-    infinite F G (map F H G f g) =
-      H.affinePointsTarget f (CommAlgCat.of F (InfiniteAdeleRing F)) (infinite F H g) :=
-  DFunLike.congr_fun (H.affinePointsTarget_naturality f
-    (CommAlgCat.ofHom (AlgHom.fst F (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F)))) g
 
 end Naturality
 

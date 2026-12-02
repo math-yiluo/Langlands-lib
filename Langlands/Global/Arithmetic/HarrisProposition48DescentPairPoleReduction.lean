@@ -1,4 +1,5 @@
 import Langlands.Global.Factors.SpectralPairLogLimitStatement
+import Langlands.Automorphic.CuspidalTwistIdentities
 import Langlands.Representation.Unramified.EigenvalueScaling
 import Langlands.Global.Arithmetic.HarrisProposition48DescentMultiplicityReduction
 import Langlands.Global.Arithmetic.CyclicNormKernelUnramifiedOrderProof
@@ -110,13 +111,6 @@ theorem sum_range_mod_add {M : Type*} [AddCommMonoid M] {p : ℕ} (hp : 0 < p) (
     _ = ∑ e : Fin p, f (e : ℕ) := Equiv.sum_comp (Equiv.addRight d') (fun e : Fin p => f e)
 
 /-! ### Hecke characters -/
-
-/-- The uniformizer value of `χ^n` is the `n`-th power of that of `χ`. -/
-theorem finiteUniformizerValue_pow {F : Type*} [Field F] [NumberField F] (χ : HeckeCharacter F)
-    (n : ℕ) (v : FinitePlace F) :
-    (χ ^ n).finiteUniformizerValue v = χ.finiteUniformizerValue v ^ n := by
-  change (χ ^ n) _ = (χ _) ^ n
-  rw [ContinuousMonoidHom.pow_apply]
 
 /-- The twist by `χ^n` is the `n`-th power of the twist by `χ`. -/
 theorem heckeTwist_pow {F : Type*} [Field F] [NumberField F] (χ : HeckeCharacter F) (n : ℕ)

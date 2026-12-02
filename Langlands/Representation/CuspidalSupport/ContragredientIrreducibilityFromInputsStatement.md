@@ -1,4 +1,4 @@
-# Irreducibility and supercuspidality of contragredients from their remaining inputs
+# Irreducibility and supercuspidality of contragredients
 
 Module
 `Langlands.Representation.CuspidalSupport.ContragredientIrreducibilityFromInputsStatement`,
@@ -37,51 +37,60 @@ is, and `A` is irreducible and supercuspidal (the represented predicate
 `Aubert.General.RepresentedParabolic.IsSupercuspidal`: every normalized Jacquet module
 along a proper actual rational parabolic vanishes) if and only if `A.contragredient` is.
 
-The two premises, in this order:
+The implication takes two premises.
 
-1. `Aubert.General.RationalPointsIrreducibleAdmissibleStatement.{u, v}` (Jacquet's
-   theorem, Renard VI.2.2, Theorem, printed p.140): for every nonarchimedean local field
-   `F : Type u` and every connected reductive `G` over `F`, every irreducible smooth
-   complex representation of `RationalPoint F G.X` (with the pinned topology
-   `rationalPointTopology F G.X`) with carrier in `Type v` is admissible: smooth, with
-   finite-dimensional fixed vectors for every open subgroup. See
-   [`IrreducibleAdmissibleStatement`](../Aubert/General/IrreducibleAdmissibleStatement.md).
-   It is used at carrier universe `v`, the carrier universe of the conclusion.
-2. `Aubert.General.RepresentedParabolic.LeviJacquetContragredientStatement.{u, v}` (Renard
-   VI.9.6, second Theorem (VI.9.6.2), printed p.201 / PDF p.207): for nonarchimedean local
-   fields `k : Type u` with `T2Space k`, connected reductive `G` with `G(F)` locally
-   compact and nonarchimedean, every actual rational parabolic `P = MN` and every actual
-   rational parabolic `P̄ = M N̄` with the same Levi (`mbar ≫ pbar = m ≫ p`) and
+1. Jacquet's theorem (Renard VI.2.2, Theorem, printed p.140 / PDF p.146) is
+   `Aubert.General.RationalPointsIrreducibleAdmissibleStatement.{u, v}`. For every
+   nonarchimedean local field `F : Type u` and every connected reductive `G` over `F`,
+   every irreducible smooth complex representation of `RationalPoint F G.X` (with the
+   pinned topology `rationalPointTopology F G.X`) with carrier in `Type v` is admissible,
+   with finite-dimensional fixed vectors under every open subgroup.
+   `Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible` proves this premise
+   at `u, v`. [Statement](../Aubert/General/IrreducibleAdmissibleStatement.md) ·
+   [Proof](UniformAdmissibilityProof.md)
+2. The statement of the opposite-parabolic Jacquet isomorphism of Renard VI.9.6.2
+   (printed p.201 / PDF p.207) is
+   `Aubert.General.RepresentedParabolic.LeviJacquetContragredientStatement.{u, v}`.
+   It applies over nonarchimedean local fields `k : Type u` with `T2Space k` to connected
+   reductive groups `G` with `G(F)` locally compact and nonarchimedean. For every actual
+   rational parabolic `P = MN` and every actual rational parabolic `P̄ = M N̄` with the
+   same Levi (`mbar ≫ pbar = m ≫ p`) and
    `pointImage p ⊓ pointImage pbar = pointImage (m ≫ p)`, the functors
    `π ↦ r_{P̄}^G(π̃)` and `π ↦ (r_P^G π)~` on smooth representations of `G(F)` with
    carriers in `Type v` are naturally isomorphic (`leviJacquetFunctor` and
-   `SmoothRep.contragredientFunctor`). See
-   [`LeviJacquetContragredientStatement`](../Exponents/LeviJacquetContragredientStatement.md).
-   It is used at the same universes `u, v`.
+   `SmoothRep.contragredientFunctor`).
+   `Langlands.Aubert.General.RepresentedParabolic.leviJacquetContragredient` proves
+   this premise at `u, v`. [Statement](../Exponents/LeviJacquetContragredientStatement.md) ·
+   [Proof](../Exponents/LeviJacquetContragredientProof.md)
 
 ## Why these premises
 
-They are the published results the proof uses that the Library does not yet prove.
-
 - **Irreducibility.** Renard derives it from the Theorem (irreducible implies admissible)
   and Corollary III.1.7 (for admissible representations, irreducibility passes to and
-  from the contragredient). Premise 1 supplies admissibility; the irreducibility
-  equivalence for admissible representations is the proved Library theorem
-  `SmoothRep.isIrreducible_contragredient_iff`. For the topology, `rationalPoints G` and
+  from the contragredient). The Lean proof uses premise 1 for the forward direction
+  via `SmoothRep.isIrreducible_contragredient_iff` and uses separation by smooth linear
+  forms for the reverse direction. For the topology, `rationalPoints G` and
   `RationalPoint k G.X` are definitionally the same type (the sections of `G` over
   `Spec k`), and `RationalPointFamily.pointTopology` is defined as
   `rationalPointTopology k G.X`, so premise 1 applies to the representations of the
   conclusion as they stand.
-- **Supercuspidality.** Renard's printed proof cites only the Theorem and III.1.7; the
-  surrounding text (VI.2.1) characterizes supercuspidality by coefficients compactly
-  supported modulo the centre. The Library's published VI.2.1 statements use the
-  standard-parabolic cuspidality predicate and further structural data, not the
-  represented predicate `IsSupercuspidal` of the conclusion. The proof recorded with this
-  statement instead uses Casselman's description of the Jacquet module of a
-  contragredient (premise 2): for a proper parabolic `P`, `r_P(π̃) ≅ (r_{P̄} π)~` for the
-  opposite parabolic `P̄`, which is proper as well, so `r_P(π̃)` vanishes when
-  `r_{P̄}(π)` does. The opposite parabolic itself is supplied unconditionally by the
-  Library (`oppositeLeviParabolic`); it is not a premise.
+- **Supercuspidality.** The Library formalizes Renard's VI.2.1 Theorem (a)–(b)
+  (printed pp.137–138 / PDF pp.143–144) as `SupercuspidalCoefficientCriterionStatement`,
+  proved by `Langlands.Aubert.General.RepresentedParabolic.supercuspidalCoefficientCriterion`.
+  It uses the same represented `IsSupercuspidal` predicate and the same field, group,
+  topology and representation binders as the corollary. For every smooth complex
+  representation in that setting, it characterizes supercuspidality by requiring that
+  each matrix coefficient against a smooth dual vector have support contained in
+  `C · Z` for some compact `C`, where `Z` is the centre of `G(F)`.
+  [Criterion statement](SupercuspidalCoefficientCriterionStatement.md) ·
+  [Proof](SupercuspidalCoefficientCriterionProof.md)
+
+  The Lean reduction uses the opposite-parabolic Jacquet isomorphism of VI.9.6.2
+  (premise 2). For each proper parabolic `P`, the proof forms the opposite `P̄` with
+  `oppositeLeviParabolic` and shows that `P̄` is proper. Applying the isomorphism with
+  the parabolics interchanged gives `r_P^G(π̃) ≅ (r_{P̄}^G π)~`, so `r_P^G(π̃)` vanishes
+  when `r_{P̄}^G π` does. For the converse, the proof applies the same argument to `π̃`
+  and transfers supercuspidality along the admissible bidual isomorphism.
 
 ## Faithfulness notes
 
@@ -97,12 +106,10 @@ They are the published results the proof uses that the Library does not yet prov
 
 ## Provenance
 
-Derived. The statement records which published inputs the proof of Renard VI.2.2,
-Corollary, needs in the represented-parabolic interface; it is an intermediate
-conditional result, proved in
-[`ContragredientIrreducibilityFromInputsProof`](ContragredientIrreducibilityFromInputsProof.md).
-The premises are Jacquet's theorem and VI.9.6. Combining a proof of this statement with
-proofs of the two premises gives the target.
+Derived. This intermediate implication records the premises of the Lean proof of
+Renard VI.2.2, Corollary, in the represented-parabolic interface. Applying the
+implication to the two published proofs gives `ContragredientIrreducibilityStatement`.
+[Proof of the implication](ContragredientIrreducibilityFromInputsProof.md)
 
 ## Imports
 

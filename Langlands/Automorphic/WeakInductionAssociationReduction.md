@@ -98,13 +98,6 @@ All are proved; none is assumed.
   completion valuation `1` by the previous lemma. Such a unit and its inverse lie
   in the completed integers, so it lies in the unit group to which `IsUnramifiedAt`
   refers.
-- `CompletionPadic.extensionResidueDegree_completionPadicAlgHom v w`: the residue
-  degree of the completion embedding `F_v → K_w` is the inertia degree of `w`
-  over `v`. The published `extensionResidueCardinality` gives
-  `N(w) = N(v)^f`, using `residueCardinality_padicFieldAt` and
-  `HeckeEulerProduct.residueCardinality_eq`. Mathlib's
-  `Ideal.absNorm_pow_inertiaDeg` gives `N(w) = N(v)^{f(w|v)}`, and `N(v) > 1`
-  (`one_lt_absNorm`) makes the exponent unique.
 - `RelativeWeilGroup.natDegree_one_sub_C_mul_X`: `1 - z X` has degree one when
   `z ≠ 0`.
 - `RelativeWeilGroup.characterEulerPolynomial_reciprocityCharacter_comp hrec ξ u hξ φ hφ`:
@@ -169,7 +162,8 @@ Write `S = inducedReciprocityRepresentation c F E' L h ξ`.
    property of `ιᵤ`, `P_u = 1 - ξ_u(ϖ_u) X`. Here `ϖ_u` is the canonical
    uniformizer of `towerPadicField v u`, and these uniformizers form a uniformizer
    family by `valued_uniformizerUnit_padicFieldAt`. With
-   `f_u = f(u|v)` (`extensionResidueDegree_completionPadicAlgHom`) the product is
+   `f_u = f(u|v)` (`extensionResidueDegree_completionPadicAlgHom`, imported from
+   `Langlands.Global.Factors.CompletionPadicResidueDegree`) the product is
    `inducedEulerPolynomial ξ v ϖ`, hence the Euler polynomial of `s` at `v`.
 6. **Unramifiedness by degree.** Each factor `expand f_u (1 - ξ_u(ϖ_u) X)` is
    nonzero, since `f_u > 0` by the published `extensionResidueDegree_pos`, and

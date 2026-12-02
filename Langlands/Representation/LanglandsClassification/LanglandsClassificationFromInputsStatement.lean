@@ -4,15 +4,14 @@ import Langlands.Representation.Exponents.LeviInductionFiniteLengthStatement
 import Langlands.Representation.Exponents.LeviJacquetFiniteLengthStatement
 import Langlands.Representation.Aubert.General.IrreducibleAdmissibleStatement
 
-/-! # The Langlands classification from its remaining inputs
+/-! # The Langlands classification from four representation-theoretic inputs
 
 Renard 2026, VII.4.2, Theorem (printed p.243 / PDF p.249, proof to printed p.246 / PDF
 p.252). This module states that the published `LanglandsClassificationStatement` follows
-from four published statements that the proof uses and the Library does not yet prove:
-second adjointness (VI.9.6), finite length of normalized induction (VI.6.2) and of
+from second adjointness (VI.9.6), finite length of normalized induction (VI.6.2) and of
 normalized Jacquet modules (VI.6.4), and Jacquet's theorem that irreducible smooth
-representations are admissible (VI.2.2). The implication is neither assumed nor proved
-here.
+representations are admissible (VI.2.2). `LanglandsClassificationFromInputsProof` proves
+the implication, and `LanglandsClassificationProof` supplies its four premises.
 -/
 
 noncomputable section

@@ -19,7 +19,7 @@ from its space to `S` sending each vector to the `L²` class of the function it 
 * `weilCuspidalRealization_hasUnitaryCentralCharacter`: if `R` and `Ψ` are as above, then `R`
   has a unitary central character (`HasUnitaryCentralCharacter`).
 * `cuspidalOperatorRealization_eq_of_realization_eq`: two cuspidal operator realizations with
-  the same underlying operator realization are equal.
+  the same underlying operator realization are equal. [Cuspidal twist identities](../Automorphic/CuspidalTwistIdentities.md)
 * `WeilFixedSummandGaloisStableStatement`, proved by `weilFixedSummandGaloisStable`: let `P`
   be an irreducible closed summand of `S` (`IsIrreducibleClosedSummand π P`) such that `IΘ`
   carries every vector of `P` to a vector of `P`. If `R` and `Ψ` are as above and `Ψ` takes

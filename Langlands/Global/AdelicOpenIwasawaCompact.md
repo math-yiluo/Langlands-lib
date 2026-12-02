@@ -98,3 +98,5 @@ compact norm-one parabolic cover. All three are already in the Library.
    - For any `g`, write `g = y z` with `y ∈ P(𝔸_F)` and `z ∈ Ω₀`. Then `z = h w` with
      `h ∈ H₁` and `w ∈ W`, and `h = y' k` with `y' ∈ P(𝔸_F)` and `k ∈ K` by property 4.
      So `g = (y y') (k w) ∈ P(𝔸_F) (K W)`.
+
+The point maps commute with the infinite and finite adelic projections and their pairing. [Naturality of adelic factors](AdelicGroupProductNaturality.md)

@@ -1,4 +1,11 @@
-import Langlands.Automorphic.WeakInductionAssociationReduction
+import Langlands.Global.Factors.CompletionPadicResidueDegree
+import Langlands.ClassFieldTheory.Global.LocalRelativeWeilMapStatement
+import Langlands.Global.Factors.RelativeWeilLocalHecke
+import Langlands.Global.Factors.HeckeEulerProduct
+import Langlands.Global.AdelicFunctoriality.UnramifiedUnitNorm
+import Langlands.Global.AdelicFunctoriality.FiniteComparisonReduction
+import Langlands.LocalFactor.UnramifiedDegree
+import Langlands.VirtualRepresentation.ExactInertiaDegree
 import Langlands.ClassFieldTheory.Global.FundamentalClassProof
 import Langlands.ClassFieldTheory.Global.IdeleClassNormGaloisProductProof
 import Langlands.ClassFieldTheory.Global.LocalRelativeWeilMapExistenceProof

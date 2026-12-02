@@ -14,9 +14,10 @@ RationalPointsIrreducibleAdmissibleStatement.{u, v} → LeviJacquetFiniteLengthS
 LanglandsClassificationStatement.{u, v}`. See `LanglandsClassificationFromInputsStatement.md`
 for the premises and the source (Renard, VII.4.2, printed pp.243–246 / PDF pp.249–252).
 
-This is a conditional result. It does not prove `LanglandsClassificationStatement` itself:
-the four premises (second adjointness, both finite-length statements, and irreducible
-implies admissible) are not proved in the Library.
+This is a conditional result. It does not prove `LanglandsClassificationStatement` itself.
+The theorem `langlandsClassification` (module `LanglandsClassificationProof`) applies it to
+proofs of the four premises (second adjointness, both finite-length statements, and
+irreducible implies admissible).
 
 ## The proof
 

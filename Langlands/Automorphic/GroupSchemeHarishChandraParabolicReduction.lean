@@ -1,4 +1,5 @@
 import Langlands.Automorphic.GroupSchemeActualDifferential
+import Langlands.Global.AdelicGroupProductNaturality
 import Langlands.Automorphic.GroupSchemeArchimedeanHarishChandraFiniteness
 import Langlands.Automorphic.GroupSchemeHarishChandraFinitenessStatement
 import Langlands.Automorphic.GroupSchemeHarishChandraLeviCompact
@@ -26,19 +27,6 @@ section Pullback
 
 variable {F : Type u} [Field F] [NumberField F]
   {G M : GroupScheme (Spec (CommRingCat.of F))} [IsAffine G.X.left] [IsAffine M.X.left]
-
-/-- The adelic point map acts separately on the infinite and finite factors. -/
-theorem map_pair (j : M ⟶ G) (a : InfiniteAdelicGroupPoints F M)
-    (b : FiniteAdelicGroupPoints F M) :
-    map F M G j (pair F M a b) =
-      pair F G (M.affinePointsTarget j (CommAlgCat.of F (InfiniteAdeleRing F)) a)
-        (M.affinePointsTarget j (CommAlgCat.of F (FiniteAdeleRing (𝓞 F) F)) b) := by
-  have hi (x : AdelicGroupPoints F M) : infinite F G (map F M G j x) =
-      M.affinePointsTarget j (CommAlgCat.of F (InfiniteAdeleRing F)) (infinite F M x) :=
-    DFunLike.congr_fun (M.affinePointsTarget_naturality j (CommAlgCat.ofHom
-      (AlgHom.fst F (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F)))) x
-  apply (split F G).injective
-  simp only [split_apply, hi, finite_map, infinite_pair, finite_pair]
 
 /-- The adelic point map sends a finite inclusion to the induced finite inclusion. -/
 theorem map_finite_inclusion (j : M ⟶ G) (b : FiniteAdelicGroupPoints F M) :

@@ -1,4 +1,5 @@
 import Langlands.Global.AdelicGroupProduct
+import Langlands.Global.AdelicGroupProductNaturality
 import Langlands.Global.InfiniteAdelicGroupProduct
 import Langlands.Global.FiniteAdelicGroupCompactOpen
 import Langlands.Global.AdelicPositiveTorusCompatibility
@@ -49,14 +50,6 @@ theorem atInfinitePlace_eq_atPlace_infinite (w : InfinitePlace F) (g : AdelicGro
       (AlgHom.fst F (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F))) g) a w
   rw [G.affinePointEvaluation_map]
   rfl
-
-/-- The finite adelic part commutes with the adelic map of a group-scheme homomorphism. -/
-theorem finite_map {H : GroupScheme (Spec (CommRingCat.of F))} [IsAffine H.X.left]
-    (f : G ⟶ H) (g : AdelicGroupPoints F G) :
-    finite F H (map F G H f g) =
-      G.affinePointsTarget f (CommAlgCat.of F (FiniteAdeleRing (𝓞 F) F)) (finite F G g) :=
-  DFunLike.congr_fun (G.affinePointsTarget_naturality f
-    (CommAlgCat.ofHom (AlgHom.snd F (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F)))) g
 
 end AdelicGroupPoints
 

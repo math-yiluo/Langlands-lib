@@ -87,7 +87,7 @@ irreducibility of the induced representation on restriction to `D` in Henniart's
   (`Eigenvalues.finiteSum`) is the sum of its sums.
 - `powerTrace_eq_sum_map`, `powerTrace_inv_eq_sum_map`: power traces of a spectrum and of its
   inverse as sums over the underlying multiset.
-- `finiteComponent_pow`, `finiteUniformizerValue_pow`, `heckeTwist_pow`: local components and
+- `finiteComponent_pow`, `finiteUniformizerValue_pow` (from `CuspidalTwistIdentities`), `heckeTwist_pow`: local components and
   uniformizer values of `χ^n` are `n`-th powers.
 - the results named in the proof above.
 

@@ -1,4 +1,5 @@
 import Langlands.TraceFormula.WeilGeneralLinearCuspidalSummandRealizationProof
+import Langlands.Automorphic.CuspidalTwistIdentities
 import Langlands.TraceFormula.WeilCuspidalRealizationTwistInvariant
 import Langlands.Automorphic.GeneralLinearSummandFormsIrreducibleProof
 import Langlands.TraceFormula.GlobalizationLocalIdentification
@@ -134,15 +135,6 @@ theorem weilCuspidalRealization_hasUnitaryCentralCharacter
     PUnit ez hc' R Φ hΦ
 
 end Unitary
-
-/-- Two cuspidal operator realizations with the same underlying realization are equal. -/
-theorem cuspidalOperatorRealization_eq_of_realization_eq (L : Type u) [Field L] [NumberField L]
-    [CompactSpace (AdeleQuotient L)] {r : ℕ} {X Y : CuspidalOperatorRealization L r}
-    (h : X.realization = Y.realization) : X = Y := by
-  cases X
-  cases Y
-  cases h
-  rfl
 
 set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 4096 in

@@ -119,9 +119,13 @@ Eisenstein series to the imaginary axis (`EisensteinImaginaryContinuationStateme
 matrix embedding `rho`, a maximal compact subgroup `K` with Iwasawa coverage for the minimal
 standard parabolic whose preimages in all standard Levi factors are maximal compact, Iwasawa
 coverage `hKM` of `K_M = K ∩ M_J(𝔸)` for the minimal parabolic of the intrinsic family of `M_J`, a
-square-integrable inducing form `φ` of `P_I`, a root presentation `r` of `P_I`, a family `E`
-meromorphic in coordinates on a domain containing the imaginary axis that equals `E(φ, λ)` for
-`r`-regular `λ`, and coordinates `eI`, `eL`, `ecL` matching the imaginary charts.
+square-integrable inducing form `φ` of `P_I`, a root presentation `r` of `P_I`, a family `E` and
+a set `DE` of parameters containing every imaginary parameter such that for each `g` the scalar
+evaluation `λ ↦ E λ g` is meromorphic on the entire parameter space in linear coordinates with
+domain of holomorphy `DE` (`IsMeromorphicInCoordinatesOn`, so it is holomorphic on `DE`, in
+particular at every imaginary parameter), and `E` equals the Eisenstein series `E(φ, λ)` at the
+`r`-regular parameters beyond some threshold `R`; and coordinates `eI`, `eL`, `ecL` matching the
+imaginary charts.
 
 The conclusion is that of `WeakShellEisensteinSliceStatement` together with the surjectivity of
 every real-linear map `yL j`, stated as its first clause. -/

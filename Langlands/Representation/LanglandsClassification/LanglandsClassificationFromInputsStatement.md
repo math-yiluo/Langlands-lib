@@ -1,4 +1,4 @@
-# The Langlands classification from its remaining inputs
+# The Langlands classification from four representation-theoretic inputs
 
 Module
 `Langlands.Representation.LanglandsClassification.LanglandsClassificationFromInputsStatement`,
@@ -67,8 +67,11 @@ other input of this proof is a published theorem:
   proved by `oppositeUntwistTemperedCriterion` (module `OppositeUntwistTemperedCriterion`).
 
 The proof of this statement is `langlandsClassificationFromInputs` (module
-`LanglandsClassificationFromInputsProof`), so the four premises are exactly the inputs that
-remain open.
+`LanglandsClassificationFromInputsProof`), so the four premises are exactly the inputs the
+proof does not itself supply. The theorem `langlandsClassification` (module
+`LanglandsClassificationProof`) applies it to the proofs `leviSecondAdjointness`,
+`leviInductionFiniteLength`, `Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible`
+and `leviJacquetFiniteLength` of the four premises.
 
 The four premises enter the proof as follows.
 
@@ -102,13 +105,10 @@ The four premises enter the proof as follows.
 - **Universes.** Premise 1 is used at carrier universe `max u v`, the carrier universe of
   `i_P^G(σ ⊗ ψ)`. Premises 2, 3 and 4 are used at carrier universe `v`.
 - **Strength.** All premises are theorems of the literature with published statements and
-  their own provenance. None of them is the target or contains it. None of them is proved in
-  the Library.
+  their own provenance. The proof of `langlandsClassification` supplies all four.
 
 ## Provenance
 
-Derived. The statement records which published inputs of Renard's proof of VII.4.2 remain
-unproved in the represented-parabolic interface. It is a conditional reduction, an
-intermediate result towards a proof of `LanglandsClassificationStatement`. The statement
-separates the reduction from the proofs of its premises. Combining it with proofs of the four premises gives the
-target.
+The statement records the four inputs to Renard’s proof of VII.4.2 in the
+represented-parabolic setting. Applying the reduction to their proofs gives
+`langlandsClassification`. [Proof of the classification](LanglandsClassificationProof.md)

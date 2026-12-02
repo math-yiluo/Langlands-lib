@@ -30,6 +30,8 @@ three propositions.
 | `DivisionOutsideComponentsPlaceLevelReductionStatement` | proposition | the reduction, as a proposition |
 | `divisionOutsideComponentsPlaceLevelReduction` | theorem | the proposition holds |
 
+The factorization at zero and the spectral limit are proved in [Orders at zero](DivisionGammaOrderAtZero.md).
+
 ## Library notation
 
 `L²([G'])`, `R'`, `IsIrreducibleSubrepresentation`, `PlaceGroupPoints E G' (.inr v)` and

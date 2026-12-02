@@ -61,3 +61,5 @@ The point-map identities `map_pair` and `map_finite_inclusion` apply to any
 homomorphism of group schemes with affine source and target. The lemma
 `moderateGrowth_leviPullback` transfers moderate growth under a fixed right
 translation and pullback to the source with the restricted representation.
+
+The point maps commute with the infinite and finite adelic projections and their pairing. [Naturality of adelic factors](../Global/AdelicGroupProductNaturality.md)

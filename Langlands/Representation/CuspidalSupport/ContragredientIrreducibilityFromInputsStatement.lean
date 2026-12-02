@@ -2,14 +2,15 @@ import Langlands.Representation.CuspidalSupport.ContragredientIrreducibilityStat
 import Langlands.Representation.Aubert.General.IrreducibleAdmissibleStatement
 import Langlands.Representation.Exponents.LeviJacquetContragredientStatement
 
-/-! # Irreducibility and supercuspidality of contragredients from their remaining inputs
+/-! # Irreducibility and supercuspidality of contragredients
 
 Renard 2026, VI.2.2, Corollary (printed p.140 / PDF p.146), states that a smooth
 representation of `G(F)` is irreducible (resp. irreducible supercuspidal) if and only if
-its smooth contragredient is. This module states that the published
-`ContragredientIrreducibilityStatement` follows from two published statements that remain
-unproved and are used in its proof: Jacquet's theorem (VI.2.2, Theorem) and the second
-Theorem of VI.9.6. The implication is neither assumed nor proved here.
+its smooth contragredient is. This module states the implication from Jacquet's
+admissibility theorem (VI.2.2, Theorem) and the opposite-parabolic Jacquet isomorphism
+(VI.9.6.2) to `ContragredientIrreducibilityStatement`. The Library proves the two
+premises as `Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible` and
+`Langlands.Aubert.General.RepresentedParabolic.leviJacquetContragredient`, respectively.
 -/
 
 universe u v
