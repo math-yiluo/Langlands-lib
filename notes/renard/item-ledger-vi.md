@@ -25,7 +25,8 @@ proof-status update of 29 November 2026 below checks every row against Library
 the VI.7.2 Theorem and first Lemma at Library `c662b6f2b9b4a4a946b9f046f7082e265c4c5bd3`
 and the Chapter VI rows at Library `09731a5366f773f43e74e478d121c2bff98ee058`.
 The second chapter-wide check of 1 December 2026 uses Library
-`2e0527582fc96225ec444421dd86ca7f88f300cc`. Each affected row cites its dated
+`2e0527582fc96225ec444421dd86ca7f88f300cc`. The third uses Library
+`a27c7e2a79a9b964feef30114b944589a914794b`. Each affected row cites its dated
 update.
 
 The F3 update of 14 November 2026 checks the VI.6.1 Proposition, VI.6.3 Corollary
@@ -190,8 +191,8 @@ second adjointness theorem of VI.9.6. It is proved by
 ([Exponents/LeviCompletionSecondAdjointnessProof](../../Langlands/Representation/Exponents/LeviCompletionSecondAdjointnessProof.md)).
 Applied to `RP.leviCompletionEquivariance` and to the VI.9.7 Theorem statement,
 both at universes `u` and `max u v`, it gives `RP.LeviSecondAdjointnessStatement.{u, v}`
-a second derivation; the VI.9.7 Theorem statement itself has status S. The same
-Lean module states every derivation of this update and proves it by the
+a second derivation. The VI.9.7 Theorem statement itself had status S at that
+check. The same Lean module states every derivation of this update and proves it by the
 applications described, and restates the implication with its theorem as proof.
 
 The second chapter-wide check of 1 December 2026 uses Library
@@ -237,6 +238,84 @@ exported theorem `RP.finiteTypeCenterAdmissible`. That theorem was already
 exported at the chapter-wide check above. The Lean module of this check states
 this derivation and proves it by the application described; the derivation
 depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+The third chapter-wide check of 1 December 2026 uses Library
+`a27c7e2a79a9b964feef30114b944589a914794b`. It compares each statement still
+marked S after the second chapter-wide check with the exported Library theorems
+whose type is exactly that statement. The eleven statements in the table below
+have such a theorem at the checked commit and therefore have status P. Each was
+restated, with its theorem as proof, in a Lean module compiled by a Lake build
+against the checked commit with no errors or warnings. The eleven theorems depend
+only on the axioms `propext`, `Classical.choice` and `Quot.sound`. Proof modules
+are under `Langlands/Representation/`. No other statement in an S cell has an
+exported theorem of exactly its type at the checked commit.
+
+| Row | Statement | Theorem | Proof module |
+| --- | --- | --- | --- |
+| VI.9.1 Theorem, dynamic form | `RPF.GeneralizedJacquetLemmaStatement` | `RPF.generalizedJacquetLemma` | [Exponents/GeneralizedJacquetLemma](../../Langlands/Representation/Exponents/GeneralizedJacquetLemma.md) |
+| VI.9.1 Proposition, arbitrary parabolics | `RP.RepresentedUniformCompressionStabilizationStatement` | `RP.representedUniformCompressionStabilization` | [Exponents/RepresentedUniformCompressionStabilizationProof](../../Langlands/Representation/Exponents/RepresentedUniformCompressionStabilizationProof.md) |
+| VI.9.1 exponent bound, Remark 1 independence and Remark 2 averaging, dynamic form | `RPF.GeneralizedJacquetRemarksStatement` | `RPF.generalizedJacquetRemarks` | [Exponents/GeneralizedJacquetRemarksProof](../../Langlands/Representation/Exponents/GeneralizedJacquetRemarksProof.md) |
+| VI.9.1 exponent bound, Remark 1 independence and Remark 2 averaging, arbitrary parabolics | `RP.RepresentedGeneralizedJacquetRemarksStatement` | `RP.representedGeneralizedJacquetRemarks` | [Exponents/RepresentedGeneralizedJacquetRemarksProof](../../Langlands/Representation/Exponents/RepresentedGeneralizedJacquetRemarksProof.md) |
+| VI.9.1 Remark 3, with supplied root presentation | `RP.GeneralizedJacquetContractingRangeStatement` | `RP.generalizedJacquetContractingRange` | [Exponents/GeneralizedJacquetContractingRangeProof](../../Langlands/Representation/Exponents/GeneralizedJacquetContractingRangeProof.md) |
+| VI.9.5 | `AF.JacquetAdmissibleStatement` | `AF.jacquetAdmissible` | [Families/RenardFamilyJacquetAdmissibilityProof](../../Langlands/Representation/Families/RenardFamilyJacquetAdmissibilityProof.md) |
+| VI.9.6 first Theorem | `RP.LeviSecondAdjointnessStatement` | `RP.leviSecondAdjointness` | [Exponents/LeviSecondAdjointnessProof](../../Langlands/Representation/Exponents/LeviSecondAdjointnessProof.md) |
+| VI.9.6 second Theorem | `RP.LeviJacquetContragredientStatement` | `RP.leviJacquetContragredient` | [Exponents/LeviJacquetContragredientProof](../../Langlands/Representation/Exponents/LeviJacquetContragredientProof.md) |
+| VI.9.6 Proposition | `RP.LeviJacquetOppositePairingStatement` | `RP.leviJacquetOppositePairing` | [Exponents/LeviJacquetOppositePairingProof](../../Langlands/Representation/Exponents/LeviJacquetOppositePairingProof.md) |
+| VI.9.7 Theorem | `RP.LeviCompletionOppositeJacquetStatement` | `RP.leviCompletionOppositeJacquet` | [Exponents/LeviCompletionOppositeJacquetProof](../../Langlands/Representation/Exponents/LeviCompletionOppositeJacquetProof.md) |
+| VI.10.7 Variant | `AF.FamilyFiniteTypeCenterAdmissibleStatement` | `AF.familyFiniteTypeCenterAdmissible` | [Families/RenardFamilyFiniteTypeCenterAdmissibleProof](../../Langlands/Representation/Families/RenardFamilyFiniteTypeCenterAdmissibleProof.md) |
+
+The proofs of the dynamic VI.9.1 Theorem and of the dynamic bound, independence
+and averaging clauses, together with the proofs of Remark 3, VI.9.5, the three
+VI.9.6 results and VI.9.7, apply the reductions named in the derivation list of
+30 November 2026 below to exported theorems. The two VI.9.6 Theorems use
+the reductions through the wrappers
+`RP.leviSecondAdjointnessFromInputs` and `RP.leviJacquetContragredientFromInputs`.
+These applications use `RPF.uniformCompressionStabilization` for the dynamic
+VI.9.1 Proposition premise. The proof of second adjointness takes it at universes
+`u` and `max u v` and uses `RP.arbitraryParabolicQuotientCompact` for compactness.
+`RP.representedUniformCompressionStabilization` realizes the actual parabolic `P`
+and its Levi `M` as the dynamic parabolic and centralizer of a cocharacter and
+applies `RPF.uniformCompressionStabilization` to that cocharacter. It obtains the
+kernel and bijectivity clauses from `J.powerKernelSup_eq_ker_of_iwahoriContraction`
+and `J.stableImageJacquetMap_bijective_of_splits`.
+`RP.representedGeneralizedJacquetRemarks` derives the bound from that theorem and
+the separation of fixed-vector endomorphisms by irreducible representations
+(`J.stabilization_bound_of_separation`,
+`J.fixedVectorsSeparatedByIrreducibles`). It derives the independence of the
+central Iwahori contraction in Remark 1 and the averaging descriptions of
+Remark 2 by `J.remarks_of_uniformStabilization`. The admissible-case recovery in
+Remark 1 uses the VI.6.1 Proposition, as explained in F2.
+`AF.familyFiniteTypeCenterAdmissible`
+applies the coefficient reduction `AF.centerAdmissible_of_complexCenterAdmissible`
+to the rational points of `G` and closes its hypothesis with
+`RP.finiteTypeCenterAdmissible`.
+
+With `RP.leviSecondAdjointness` and `RP.leviJacquetContragredient` as the VI.9.6
+inputs in the derivation list of 30 November 2026 below, each of
+`CS.ContragredientIrreducibilityStatement` (VI.2.2 Corollary) and
+`AF.InducedTwistsUniformDetectionStatement` (the uniform detection step of VI.8.4)
+follows by one application of the reduction named there to exported theorems.
+Both keep status S at this commit. `J.StandardIwahoriFixedVectorCategoryStatement`,
+`AF.InducedIrreducibilityOpenStatement` and
+`AF.GenericInducedIrreducibilityStatement` still take, respectively, the
+fixed-vector visibility step, the uniform detection step and the VI.8.4
+Proposition statement derived in that list. The VI.10.7 Corollary keeps the
+derivation of the second chapter-wide check above. The Lean module of this check
+states these derivations and proves each by the application described. Applied
+to `RP.leviCompletionEquivariance` and `RP.leviCompletionOppositeJacquet`, the
+theorem `RP.leviCompletionSecondAdjointness` gives a second proof of
+`RP.LeviSecondAdjointnessStatement`, which the module also checks. The derivations
+depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+The F1 comparisons for an arbitrary standard family are checked by restating
+`CS.BernsteinCuspidalSupportAssociationStatement i ν family` and
+`CS.BernsteinAssociatedSupportInvarianceStatement i ν family`. The proofs
+`CS.bernsteinCuspidalSupportAssociation` and `CS.bernsteinAssociatedSupportInvariance`
+apply `CS.bernsteinCuspidalSupportAssociation_of_represented` and
+`CS.bernsteinAssociatedSupportInvariance_of_represented`, respectively, to
+`RP.leviSupercuspidalInductionAssociation`.
+[Association proof](../../Langlands/Representation/CuspidalSupport/BernsteinCuspidalSupportAssociationProof.md)
+and [invariance proof](../../Langlands/Representation/CuspidalSupport/BernsteinAssociatedSupportInvarianceProof.md).
 
 The proof-status update of 30 November 2026 checks the rows against Library
 `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`. Each statement named in a row
@@ -776,7 +855,7 @@ Status codes:
 | VI.2.1 Remarks, second block (compact centre; `f_{K,v}` criterion) | 139 / 145 | `RP.SupercuspidalRemarksStatements` | P: `supercuspidalRemarks` (`CuspidalSupport/SupercuspidalRemarksProof`; proof-status update of 29 November 2026) |
 | VI.2.1 Corollary | 139 / 145 | `RPF.RationalCuspidalEmbeddingStatement`, `RP.LeviCuspidalEmbeddingStatement`, `RPF.RationalCuspidalSeriesExistenceStatement` | P: `rationalCuspidalEmbedding`, `leviCuspidalEmbedding`, `rationalCuspidalSeriesExistence` |
 | VI.2.2 Theorem | 140 / 146 | `AG.RationalPointsIrreducibleAdmissibleStatement` | P: `CS.rationalPointsIrreducibleAdmissible` (`CuspidalSupport/UniformAdmissibilityProof`; proof-status update of 29 November 2026) |
-| VI.2.2 Corollary | 140 / 146 | `CS.ContragredientIrreducibilityStatement` | S; follows by the reduction `CS.contragredientIrreducibilityFromInputs` (proof-status update of 30 November 2026) |
+| VI.2.2 Corollary | 140 / 146 | `CS.ContragredientIrreducibilityStatement` | S. `CS.contragredientIrreducibilityFromInputs` derives the statement from `CS.rationalPointsIrreducibleAdmissible` and `RP.leviJacquetContragredient` (third chapter-wide check of 1 December 2026) |
 | VI.2.3 Theorem and Remark | 140–141 / 146–147 | `CS.RationalPointsUniformAdmissibilityStatement`, `CS.RationalNormKernelUniformAdmissibilityStatement` (in `CS.UniformAdmissibilityStatements`) | C: both are projections of `CS.UniformAdmissibilityStatements`, which is P: `CS.uniformAdmissibilityStatements` (`CuspidalSupport/UniformAdmissibilityProof`; proof-status update of 29 November 2026) |
 | VI.2.4 Proposition | 141 / 147 | `CS.SupercuspidalUniformCoefficientSupportStatement` (in `CS.UniformAdmissibilityStatements`) | C: a projection of `CS.UniformAdmissibilityStatements`, which is P: `CS.uniformAdmissibilityStatements` (`CuspidalSupport/UniformAdmissibilityProof`; proof-status update of 29 November 2026) |
 
@@ -836,7 +915,7 @@ Status codes:
 
 | Item | Pages | Lean | Status |
 | --- | --- | --- | --- |
-| VI.6.1 Theorem (Jacquet lemma, admissible `V`) | 176 / 182 | Source scope: `RP.RepresentedJacquetLemmaStatement` (`Exponents/RepresentedIwahoriDecompositionStatements`): actual rational parabolics `P = MN`, `P̄ = MN̄` with the same Levi and `P(F) ∩ P̄(F) = M(F)`, every compact open `K = (K ∩ N̄(F))(K ∩ M(F))(K ∩ N(F))`, every admissible `V`; with the derived `RP.RepresentedIwahoriContractionStatement` (large powers of an element of `A^{++}` satisfy `IsIwahoriContraction`). Earlier forms: `RPF.GeneralizedJacquetLemmaStatement` (all smooth `V`, dynamic parabolics, `K` admitting an `M`-central `g` with `IsIwahoriContraction`) and `Langlands.Jacquet.fixedJacquetMap_surjective_of_iwahoriContraction` (`Jacquet/IwahoriContractionAdmissibility`, given one explicit contraction) | P for both represented statements: `representedJacquetLemma` and `representedIwahoriContraction` (`Exponents/RepresentedJacquetLemmaProof`, `Exponents/RepresentedIwahoriContractionProof`; proof-status update of 17 November 2026). The dynamic statement is S; it follows from proved statements by published reductions (proof-status update of 30 November 2026). The earlier admissible form is P under its explicit contraction hypothesis |
+| VI.6.1 Theorem (Jacquet lemma, admissible `V`) | 176 / 182 | Source scope: `RP.RepresentedJacquetLemmaStatement` (`Exponents/RepresentedIwahoriDecompositionStatements`): actual rational parabolics `P = MN`, `P̄ = MN̄` with the same Levi and `P(F) ∩ P̄(F) = M(F)`, every compact open `K = (K ∩ N̄(F))(K ∩ M(F))(K ∩ N(F))`, every admissible `V`. With a supplied compatible split-component root presentation, the derived `RP.RepresentedIwahoriContractionStatement` gives large powers of an element of `A^{++}` satisfying `IsIwahoriContraction`. Related forms are `RPF.GeneralizedJacquetLemmaStatement` (all smooth `V`, dynamic parabolics, `K` admitting an `M`-central `g` with `IsIwahoriContraction`) and `Langlands.Jacquet.fixedJacquetMap_surjective_of_iwahoriContraction` (`Jacquet/IwahoriContractionAdmissibility`, given one explicit contraction) | P for both represented statements by `representedJacquetLemma` and `representedIwahoriContraction` (`Exponents/RepresentedJacquetLemmaProof` and `Exponents/RepresentedIwahoriContractionProof`, proof-status update of 17 November 2026). The dynamic statement is P by `RPF.generalizedJacquetLemma` (`Exponents/GeneralizedJacquetLemma`, third chapter-wide check of 1 December 2026). The earlier admissible form is P under its explicit contraction hypothesis |
 | VI.6.1 Corollary | 176 / 182 | `RP.ArbitraryParabolicJacquetAdmissibilityStatement` | P: `arbitraryParabolicJacquetAdmissibility` |
 | VI.6.1 Proposition and (VI.6.1.2) | 177 / 183 | Arbitrary parabolics: `RP.RepresentedCanonicalSectionStatement` (`Exponents/RepresentedCanonicalSectionStatements`; the setting of the VI.6.1 Theorem row, admissible `V`, one `ε ≤ 1` and one section `s` for all `t ∈ A^+(ε)`), with the derived `RP.RepresentedChamberIwahoriContractionStatement` (every `t ∈ A^+(ε)` satisfies `IsIwahoriContraction`). Standard parabolics: `J.StandardIwahoriCanonicalSectionStatement` (every compact open `K` with the ordered Iwahori decomposition); earlier `J.StandardCanonicalSectionStatement` | P for the two represented statements: `representedCanonicalSection` and `representedChamberIwahoriContraction` (`Exponents/RepresentedCanonicalSectionProof`, `Exponents/RepresentedChamberIwahoriContractionProof`). P for the standard Iwahori-only statement: `standardIwahoriCanonicalSection` (`Jacquet/StandardIwahoriCanonicalSectionProof`). Both from the proof-status update of 17 November 2026. The earlier basis-member special case is P: `standardCanonicalSection` |
 | VI.6.2 Lemma | 178 / 184 | `AG.DynamicInductionIrreducibleFiniteLengthStatement`; main assertion `RP.LeviInductionFiniteLengthStatement`, `AG.DynamicInductionFiniteLengthStatement` | `AG.DynamicInductionIrreducibleFiniteLengthStatement` and `AG.DynamicInductionFiniteLengthStatement` P: `dynamicInductionIrreducibleFiniteLength` (`Aubert/General/DynamicInductionIrreducibleFiniteLengthProof`) and `dynamicInductionFiniteLength` (`Aubert/General/DynamicInductionFiniteLength`); proof-status update of 29 November 2026. `RP.LeviInductionFiniteLengthStatement` P: `leviInductionFiniteLength` (`Exponents/LeviInductionFiniteLengthProof`; proof-status update of 30 November 2026) |
@@ -881,7 +960,7 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 | VI.8.2 Corollary | 191 / 197 | special case `E = ℂ_χ` of `AF.InductionBaseChangeStatement`; universal family `PN.RationalNormalizedInducedSpecializationStatement` | C; universal family P |
 | VI.8.3 Proposition | 191 / 197 | `AF.JacquetFlatStatement`, `AF.ParabolicStatements` | P |
 | VI.8.4 Theorem | 191 / 197 | `AF.LocalFreeCoverStatement` | P |
-| VI.8.4 Proposition | 192 / 198 | `AF.InducedIrreducibilityOpenStatement` | S; follows by the reduction `AF.InducedIrreducibilityOpenAssembly.inducedIrreducibilityOpen_of_statements` (proof-status update of 30 November 2026) |
+| VI.8.4 Proposition | 192 / 198 | `AF.InducedIrreducibilityOpenStatement` | S. The reduction `AF.InducedIrreducibilityOpenAssembly.inducedIrreducibilityOpen_of_statements` uses the uniform detection step `AF.InducedTwistsUniformDetectionStatement`. That step keeps status S and follows by one application of `AF.inducedTwistsUniformDetection_of_inputs` to exported theorems (third chapter-wide check of 1 December 2026) |
 | VI.8.5 Theorem | 193 / 199 | `AF.GenericInducedIrreducibilityStatement` | S; follows by the reduction `AF.genericInducedIrreducibility_of_remainingStatements` (proof-status update of 30 November 2026) |
 | VI.8.5 Lemma | 194 / 200 | `AF.CentralCharacterSplittingStatement` | P |
 | VI.8.6 Proposition | 195 / 201 | `AF.EndomorphismScalarStatement` | P |
@@ -891,21 +970,23 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 
 | Item | Pages | Lean | Status |
 | --- | --- | --- | --- |
-| VI.9.1 Theorem (generalized Jacquet lemma) | 195 / 201 | Source scope: `RP.RepresentedGeneralizedJacquetLemmaStatement` (`Exponents/RepresentedIwahoriDecompositionStatements`; the setting of the VI.6.1 Theorem row, every smooth `V`). Dynamic form: `RPF.GeneralizedJacquetLemmaStatement` (dynamic parabolics; `K` admitting an `M`-central `g` with `IsIwahoriContraction`) | S; dynamic form S, follows by the reduction `RPF.generalizedJacquetLemma_of_uniformCompressionStabilization` (proof-status update of 30 November 2026) applied to `RPF.uniformCompressionStabilization` (proof-status update of 1 December 2026) |
+| VI.9.1 Theorem (generalized Jacquet lemma) | 195 / 201 | Source scope: `RP.RepresentedGeneralizedJacquetLemmaStatement` (`Exponents/RepresentedIwahoriDecompositionStatements`; the setting of the VI.6.1 Theorem row, every smooth `V`). Dynamic form: `RPF.GeneralizedJacquetLemmaStatement` (dynamic parabolics; `K` admitting an `M`-central `g` with `IsIwahoriContraction`) | S for the source scope. Dynamic form P by `RPF.generalizedJacquetLemma` (`Exponents/GeneralizedJacquetLemma`, third chapter-wide check of 1 December 2026) |
 | VI.9.1 first Lemma (`V(N) ∩ V^K = ⋃ ker A^i`) | 196 / 202 | `powerKernelSup_eq_ker_of_iwahoriContraction` (`Jacquet/IwahoriContractionAdmissibility`), `fixedJacquetMap_kernel_locally_nilpotent` (`Jacquet/CompressionLocalization`) | P |
 | VI.9.1 second Lemma (localization) | 196 / 202 | `compressionJacquetLocalizationEquiv`, `localizationEquivOfKernelExhaustion` | D / P (proved construction) |
-| VI.9.1 Proposition (uniform stabilization) | 197 / 203 | Arbitrary parabolics: `RP.RepresentedUniformCompressionStabilizationStatement` (`Exponents/RepresentedCanonicalSectionStatements`; every compact open `K` and every `M(F)`-central `g` with `IsIwahoriContraction`; `b` chosen after `K` and `g`, for all smooth `V`; it adds the conclusions `ker j = V_0^K` and `j` bijective on `V_*^K` drawn at the end of the proof of the Theorem). Dynamic form: `RPF.UniformCompressionStabilizationStatement` (`b` chosen after `χ`, `K` and `g`) | S; dynamic form P: `RPF.uniformCompressionStabilization` (`Exponents/UniformCompressionStabilization`; proof-status update of 1 December 2026), which applies the reduction `RPF.uniformCompressionStabilization_of_representationStatements`. C for the source's class of `K`: by `RP.RepresentedIwahoriContractionStatement`, proved by `representedIwahoriContraction` (VI.6.1 Theorem row), every `K` with an Iwahori decomposition admits such a `g`. The source's `b = b(G, K)` follows from the bound clauses of the next row together with VI.2.3, whose statements follow from the proved `CS.uniformAdmissibilityStatements` (VI.2.3 row, proof-status update of 29 November 2026) |
+| VI.9.1 Proposition (uniform stabilization) | 197 / 203 | Arbitrary parabolics: `RP.RepresentedUniformCompressionStabilizationStatement` (`Exponents/RepresentedCanonicalSectionStatements`). It takes a compact open `K` and an `M(F)`-central `g` with `IsIwahoriContraction`, and gives a single `b` for all smooth `V`. It also gives `ker j = V_0^K` and bijectivity of `j` on `V_*^K`, drawn at the end of the proof of the Theorem. Dynamic form: `RPF.UniformCompressionStabilizationStatement` (`b` chosen after `χ`, `K` and `g`) | Arbitrary-parabolic form P by `RP.representedUniformCompressionStabilization` (`Exponents/RepresentedUniformCompressionStabilizationProof`, third chapter-wide check of 1 December 2026). Dynamic form P by `RPF.uniformCompressionStabilization` (`Exponents/UniformCompressionStabilization`, proof-status update of 1 December 2026), which applies `RPF.uniformCompressionStabilization_of_representationStatements`. C for the source's class of `K`. `Langlands.GroupScheme.splitComponentStatement` and `Langlands.GroupScheme.parabolicRootPresentationExistence` supply the split component of `M` and the compatible root presentation of `P`. For every `K` with the ordered Iwahori decomposition, `RP.representedIwahoriContraction` gives a contracting power in that split component, whose image in `M(F)` is central by `RP.splitComponent_point_comm` (F2). The bound and Remarks row and VI.2.3 give an exponent `b` depending only on `G` and `K`. |
 | VI.9.1 Proposition, localization at `A` is `(V^K_*, A)` | 197 / 203 | `J.CompressionStableImageLocalizationStatement` (`Jacquet/CompressionStableImageLocalizationStatement`): the unique equivalence for the actual compressed action intertwines the endomorphisms and identifies the localization map with projection along the power-kernel supremum | P for the specialization with a stationary compression and complementary kernel: `J.compressionStableImageLocalization` (`Jacquet/CompressionStableImageLocalizationProof`; proof-status update of 29 November 2026); the general stable-power localization result `Langlands.Renard.EndomorphismLocalization.stablePowerImageStatement` (C.II) is proved |
-| VI.9.1 Proposition, `b ≤ c(G, K)`; Remarks 1–3 | 197–198 / 203–204 | `RPF.GeneralizedJacquetRemarksStatement` (bound, Remarks 1–2, dynamic parabolics), `RP.GeneralizedJacquetContractingRangeStatement` (Remark 3) (`Exponents/GeneralizedJacquetRemarksStatements`, published); bound and Remarks 1–2 along actual rational parabolics: `RP.RepresentedGeneralizedJacquetRemarksStatement` (`Exponents/RepresentedCanonicalSectionStatements`) | S for the two published statements, which follow by the reductions `RPF.generalizedJacquetRemarks_of_uniformStabilization` and `RP.generalizedJacquetContractingRange_of_stabilization` (proof-status update of 30 November 2026) applied to `RPF.uniformCompressionStabilization` (proof-status update of 1 December 2026), and for the represented statement |
+| VI.9.1 Proposition, `b ≤ c(G, K)`; Remark 1 (independence), Remark 2 (averaging) | 197 / 203 | `RPF.GeneralizedJacquetRemarksStatement` for dynamic parabolics and `RP.RepresentedGeneralizedJacquetRemarksStatement` for actual rational parabolics. Both take central Iwahori contractions and give the exponent bound, independence of the stable image and kernel supremum from the contracting element, and the two averaging descriptions | P by `RPF.generalizedJacquetRemarks` and `RP.representedGeneralizedJacquetRemarks` (third chapter-wide check of 1 December 2026) |
+| VI.9.1 Remark 1 (recovery of VI.6.1 for admissible representations) | 197 / 203 | `RP.RepresentedCanonicalSectionStatement` for admissible `V`, a compatible split component and root presentation, and `t` in a sufficiently small chamber `A^+(ε)`. It identifies the range of the VI.6.1 compression with the stable image and its kernel with the kernel supremum, via `ker j` | P by `RP.representedCanonicalSection` (VI.6.1 Proposition row) |
+| VI.9.1 Remark 3 (single compression on a small chamber) | 197–198 / 203–204 | `RP.GeneralizedJacquetContractingRangeStatement` with a supplied central Iwahori contraction and a compatible split component and root presentation (`Exponents/GeneralizedJacquetRemarksStatements`) | P by `RP.generalizedJacquetContractingRange` (third chapter-wide check of 1 December 2026) |
 | VI.9.2 (VI.9.2.2) stability for the universal induced family | 198–199 / 204–205 | `Langlands.Plancherel.RationalSupercuspidalJacquetFamilyFiniteStatement` and the VI.9.1–VI.9.3 map (`uniform-compression-progress.md`) | St: step of the VI.9.1 Proposition; Jacquet-family finiteness P |
 | VI.9.3 extension to all smooth representations | 200 / 206 | conditional helpers in the VI.9.1–VI.9.3 map | St |
 | VI.9.4 Corollary | 201 / 207 | `J.StandardIwahoriFixedVectorSubquotientGenerationStatement`; earlier `J.StandardFixedVectorSubquotientGenerationStatement` | P for the Iwahori-only statement, which uses the source's conditions on `K`: `J.standardIwahoriFixedVectorSubquotientGeneration` (`Jacquet/StandardIwahoriSubquotientGenerationProof`); the earlier basis-member version P: `J.standardFixedVectorSubquotientGeneration` (`Jacquet/StandardFixedVectorSubquotientGenerationProof`); proof-status update of 29 November 2026. The conditional reduction of 17 November 2026 above, `J.standardIwahoriFixedVectorSubquotientGeneration_of_specialVertexInputs`, gives the Iwahori-only statement from `CS.RationalSpecialVertexCompactInputsStatement`. |
 | VI.9.4 Proposition | 201 / 207 | Over the measure-free algebra: `J.StandardIwahoriFixedVectorHeckeEquivalenceStatement`; earlier `J.StandardFixedVectorHeckeEquivalenceStatement` (modules over the measure-free `LevelHeckeAlgebra ℂ K`). Comparison of algebras: `Langlands.Hecke.LevelHeckeCornerComparisonStatement` (`Hecke/LevelHeckeCornerComparisonStatement`: a product-preserving linear bijection `LevelHeckeAlgebra ℂ K ≃ Corner μ K hK` with `e(a)(x) = μ(K)⁻¹ a(xK)`, compatible with the two actions on `V^K`). Over the Haar-measure `H(G, K)` with the inverse functor: `J.StandardIwahoriCornerInductionEquivalenceStatement` (`Jacquet/StandardIwahoriCornerInductionStatement`; see the VI.10.6 Proposition (ii) row) | Comparison P: `Langlands.Hecke.levelHeckeCornerComparison` (`Hecke/LevelHeckeCornerComparisonProof`; verified 17 November 2026 above). Categorical statements P: the Iwahori-only statement by `J.standardIwahoriFixedVectorHeckeEquivalence` (`Jacquet/StandardIwahoriFixedVectorHeckeEquivalenceProof`), the earlier basis-member version by `J.standardFixedVectorHeckeEquivalence` (`Jacquet/StandardFixedVectorHeckeEquivalenceProof`) and the corner-induction statement by `J.standardIwahoriCornerInductionEquivalence` (`Jacquet/StandardIwahoriCornerInductionProof`); proof-status update of 29 November 2026 |
-| VI.9.5 (`r_P^G` preserves `B`-admissibility) | 201 / 207 | `AF.JacquetAdmissibleStatement`; reduction `AF.JacquetAdmissibleReductionStatement` | S; follows by the reduction `AF.jacquetAdmissible_of_uniformCompressionStabilization` (proof-status update of 30 November 2026) applied to `RPF.uniformCompressionStabilization` (proof-status update of 1 December 2026); `AF.JacquetAdmissibleReductionStatement` P |
-| VI.9.6 first Theorem (second adjointness) | 201 / 207 | `RP.LeviSecondAdjointnessStatement` | S; follows by the reduction `RP.leviSecondAdjointness_of_structure` (proof-status update of 30 November 2026). At the proof-status update of 1 December 2026 the arguments of that reduction are exported theorems, and the statement also follows from `RP.leviCompletionEquivariance` and the VI.9.7 Theorem statement by `RP.leviCompletionSecondAdjointness`, the proof of the implication `RP.LeviCompletionSecondAdjointnessStatement` |
-| VI.9.6 second Theorem (`r_{P̄}^G π̃ ≅ (r_P^G π)~`) and the equivalence of the two | 201–202 / 207–208 | `RP.LeviJacquetContragredientStatement`, `RP.LeviSecondAdjointnessContragredientEquivalenceStatement` | `RP.LeviJacquetContragredientStatement` S; follows by the reduction `RP.leviJacquetContragredient_of_structure` (proof-status update of 30 November 2026), applied to exported theorems only (proof-status update of 1 December 2026). The equivalence P: `leviSecondAdjointnessContragredientEquivalence` (`Exponents/LeviSecondAdjointnessContragredientEquivalenceProof`) |
-| VI.9.6 Proposition (pairing) | 202 / 208 | `RP.LeviJacquetOppositePairingStatement` | S; follows by the reduction `RP.leviJacquetOppositePairing_of_structure` (proof-status update of 30 November 2026), applied to exported theorems only (proof-status update of 1 December 2026) |
-| VI.9.7 Theorem | 205 / 211 | `RP.LeviCompletionOppositeJacquetStatement` | S; follows by the reduction `RP.leviCompletionOppositeJacquet_of_structure` (proof-status update of 30 November 2026) applied to `GS.parabolicDynamic` and `RPF.uniformCompressionStabilization` (proof-status update of 1 December 2026) |
+| VI.9.5 (`r_P^G` preserves `B`-admissibility) | 201 / 207 | `AF.JacquetAdmissibleStatement`; reduction `AF.JacquetAdmissibleReductionStatement` | P by `AF.jacquetAdmissible` (`Families/RenardFamilyJacquetAdmissibilityProof`, third chapter-wide check of 1 December 2026). `AF.JacquetAdmissibleReductionStatement` is also P |
+| VI.9.6 first Theorem (second adjointness) | 201 / 207 | `RP.LeviSecondAdjointnessStatement` | P by `RP.leviSecondAdjointness` (`Exponents/LeviSecondAdjointnessProof`, third chapter-wide check of 1 December 2026). It also follows by `RP.leviCompletionSecondAdjointness` applied to `RP.leviCompletionEquivariance` and `RP.leviCompletionOppositeJacquet` |
+| VI.9.6 second Theorem (`r_{P̄}^G π̃ ≅ (r_P^G π)~`) and the equivalence of the two | 201–202 / 207–208 | `RP.LeviJacquetContragredientStatement`, `RP.LeviSecondAdjointnessContragredientEquivalenceStatement` | P by `RP.leviJacquetContragredient` (`Exponents/LeviJacquetContragredientProof`, third chapter-wide check of 1 December 2026). The equivalence is P by `RP.leviSecondAdjointnessContragredientEquivalence` (`Exponents/LeviSecondAdjointnessContragredientEquivalenceProof`) |
+| VI.9.6 Proposition (pairing) | 202 / 208 | `RP.LeviJacquetOppositePairingStatement` | P by `RP.leviJacquetOppositePairing` (`Exponents/LeviJacquetOppositePairingProof`, third chapter-wide check of 1 December 2026) |
+| VI.9.7 Theorem | 205 / 211 | `RP.LeviCompletionOppositeJacquetStatement` | P by `RP.leviCompletionOppositeJacquet` (`Exponents/LeviCompletionOppositeJacquetProof`, third chapter-wide check of 1 December 2026) |
 | VI.9.7, equivariance and all Iwahori component indices | 205–206 / 211–212 | `RP.LeviCompletionEquivarianceStatement` gives the unique natural Levi-equivariant unnormalized comparison from the linear theorem; `RP.LeviCompletionIwahoriFormulaStatement` extends the component formula from contraction indices to every compact open Iwahori factorization index | P for both implications: `leviCompletionEquivariance` (`Exponents/LeviCompletionEquivarianceProof`) and `leviCompletionIwahoriFormula` (`Exponents/LeviCompletionIwahoriFormulaProof`); proof-status update of 29 November 2026 |
 
 ## VI.10 The Bernstein centre
@@ -931,7 +1012,7 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 | VI.10.7 Lemma, Theorem | 215 / 221 | `CS.FiniteTypeComponentCharacterizationStatement`, `RP.FiniteTypeCenterAdmissibleStatement` | `CS.FiniteTypeComponentCharacterizationStatement` P: `CS.finiteTypeComponentCharacterization` (`CuspidalSupport/FiniteTypeComponentCharacterizationProof`; second chapter-wide check of 1 December 2026). The Theorem `RP.FiniteTypeCenterAdmissibleStatement` P: `RP.finiteTypeCenterAdmissible` (`CuspidalSupport/FiniteTypeCenterAdmissibleProof`; proof-status update of 1 December 2026) |
 | VI.10.7 Corollary | 216 / 222 | `RP.HeckeAlgebraCenterFiniteStatement` | S; it follows by one application of the reduction `RP.heckeAlgebraCenterFinite_of_finiteTypeCenterAdmissible` (`CuspidalSupport/HeckeCenterReduction`) to `RP.finiteTypeCenterAdmissible` (second chapter-wide check of 1 December 2026) |
 | VI.10.7 Proposition | 216 / 222 | `CS.FiniteTypeComponentCharacterizationStatement` | P: `CS.finiteTypeComponentCharacterization` (`CuspidalSupport/FiniteTypeComponentCharacterizationProof`; second chapter-wide check of 1 December 2026) |
-| VI.10.7 Variant (`(G, B)`-modules) | 217 / 223 | `AF.FamilyFiniteTypeCenterAdmissibleStatement`, `AF.FamilyFiniteTypeComponentCharacterizationStatement`, `AF.FamilyLeviInductionFiniteTypeStatement` (`Families/RenardFamilyFiniteTypeStatements`; `ℨ(G)` is the published categorical centre acting on the underlying smooth complex representation; components enter through irreducible subquotients) | S for the first two statements. `AF.FamilyLeviInductionFiniteTypeStatement` P: `familyLeviInductionFiniteType` (`Families/RenardFamilyLeviInductionFiniteTypeProof`; proof-status update of 30 November 2026). The components `E_𝔰` and the algebra `B ⊗_ℂ ℨ(G)` are not constructed |
+| VI.10.7 Variant (`(G, B)`-modules) | 217 / 223 | `AF.FamilyFiniteTypeCenterAdmissibleStatement`, `AF.FamilyFiniteTypeComponentCharacterizationStatement`, `AF.FamilyLeviInductionFiniteTypeStatement` (`Families/RenardFamilyFiniteTypeStatements`; `ℨ(G)` is the published categorical centre acting on the underlying smooth complex representation; components enter through irreducible subquotients) | The first statement is P by `AF.familyFiniteTypeCenterAdmissible` (`Families/RenardFamilyFiniteTypeCenterAdmissibleProof`, third chapter-wide check of 1 December 2026). The second keeps status S. The third is P by `AF.familyLeviInductionFiniteType` (`Families/RenardFamilyLeviInductionFiniteTypeProof`, proof-status update of 30 November 2026). Construction of the components `E_𝔰` and the algebra `B ⊗_ℂ ℨ(G)` remains outside these statements |
 | VI.10.8 Theorem | 217 / 223 | `RP.CenterFiniteHoweStatement` | P: `RP.centerFiniteHowe` (`CuspidalSupport/CenterFiniteHoweProof`; second chapter-wide check of 1 December 2026) |
 
 ## VI.11 Notes on Chapter VI
@@ -976,21 +1057,40 @@ Jacquet-defined inertial support relations for every standard family (F1).
   for every standard family. For each inertial class `s` in that family and each
   smooth representation `π`, `CS.bernsteinInductionJacquetSupportComparison` proves
   `CS.IsBernsteinInertialSupport i ν family s π ↔ CS.IsBernsteinJacquetInertialSupport i ν family s π`.
+  The third chapter-wide check of 1 December 2026 records the proofs
+  `CS.bernsteinCuspidalSupportAssociation` and `CS.bernsteinAssociatedSupportInvariance`
+  for every standard family.
   The rows of VI.7 and VI.10 that use the published blocks depend on these comparisons.
-- **F2. Iwahori decompositions and contracting elements: statement gap closed.**
-  The earlier VI.9.1 statements and VI.6.1 Theorem coverage use dynamic parabolics
-  and a compact open `K` with an `M`-central contracting `g` (`IsIwahoriContraction`).
-  The source allows every `K` with an Iwahori decomposition along an arbitrary
-  parabolic. The represented statements of
-  `Exponents/RepresentedIwahoriDecompositionStatements` and
-  `Exponents/RepresentedCanonicalSectionStatements` (module table above) are stated along every actual rational parabolic for such `K`.
-  `RP.RepresentedIwahoriContractionStatement` and
-  `RP.RepresentedChamberIwahoriContractionStatement` assert that such `K` admit
-  contracting elements. Both are proved: `representedIwahoriContraction`
-  and `representedChamberIwahoriContraction`, with the VI.6.1 represented
-  statements `representedJacquetLemma` and `representedCanonicalSection`
-  (proof-status update of 17 November 2026). At the proof-status update of 29 November 2026
-  the represented VI.9.1 statements have no proofs in the Library.
+- **F2. Iwahori decompositions and contracting elements.**
+  The dynamic forms of the VI.9.1 Theorem and Proposition take dynamic parabolics
+  and a compact open `K` with an `M(F)`-central contracting `g`
+  (`IsIwahoriContraction`). `Exponents/RepresentedIwahoriDecompositionStatements`
+  states the generalized Jacquet lemma for every `K` with an Iwahori decomposition
+  along an actual rational parabolic, as in the source.
+  The represented stabilization, the bound on its exponent, the independence
+  assertion of Remark 1 and the averaging descriptions of Remark 2 in
+  `Exponents/RepresentedCanonicalSectionStatements` take an `M(F)`-central
+  Iwahori contraction. `Langlands.GroupScheme.splitComponentStatement` supplies a split
+  component `A` of `M`, and `Langlands.GroupScheme.parabolicRootPresentationExistence`
+  supplies a compatible root presentation of `P`. With these inputs,
+  `RP.representedIwahoriContraction` gives a sufficiently large power of an element
+  of `A^{++}` whose image is an Iwahori contraction for `K`. The image commutes
+  with `M(F)` by `RP.splitComponent_point_comm`. The proof of the represented
+  VI.6.1 Theorem uses this choice of split component, presentation and power.
+  [Represented Jacquet lemma proof](../../Langlands/Representation/Exponents/RepresentedJacquetLemmaProof.md)
+  and [contraction proof](../../Langlands/Representation/Exponents/RepresentedIwahoriContractionProof.md).
+  For the same split component and presentation, `RP.representedChamberIwahoriContraction`
+  supplies a nonempty chamber consisting of contracting elements (VI.6.1 Proposition row).
+  At the third chapter-wide check of 1 December 2026,
+  `RP.representedUniformCompressionStabilization` proves the
+  represented VI.9.1 Proposition and `RP.representedGeneralizedJacquetRemarks`
+  proves the bound, independence and averaging clauses just described.
+  For admissible `V`, `RP.representedCanonicalSection` identifies the kernel and
+  range of the VI.6.1 compression with the kernel supremum and stable image for
+  `t` in a sufficiently small chamber. Together with independence this gives the
+  recovery assertion of Remark 1.
+  [Canonical section proof](../../Langlands/Representation/Exponents/RepresentedCanonicalSectionProof.md).
+  The represented Theorem statement has status S at that check.
 - **F3. V.5.2 basis members: statement gap closed for standard parabolics.**
   The published `J.StandardIwahoriCanonicalSectionStatement`,
   `J.StandardIwahoriFixedVectorSubquotientGenerationStatement` and
@@ -1045,7 +1145,9 @@ claim that Chapter VI has no other gaps. The individual rows remain authoritativ
    `AF.FamilyFiniteTypeComponentCharacterizationStatement` and
    `AF.FamilyLeviInductionFiniteTypeStatement`. The third is P:
    `AF.familyLeviInductionFiniteType` (proof-status update of 30 November 2026). At
-   that update the first two have no theorem of exactly their type.
+   that update the first two had no theorem of exactly their type. At the third
+   chapter-wide check of 1 December 2026 the first is P by
+   `AF.familyFiniteTypeCenterAdmissible`, and the second keeps status S.
 6. VI.9.4 Proposition: the normalized algebra, product and action comparison
    `Langlands.Hecke.LevelHeckeCornerComparisonStatement` is now P:
    `Langlands.Hecke.levelHeckeCornerComparison` (17 November 2026
@@ -1066,7 +1168,11 @@ claim that Chapter VI has no other gaps. The individual rows remain authoritativ
    statements and the Jacquet-support comparison of F1 have no proofs in the Library.
    At the proof-status update of 30 November 2026 the Jacquet-support comparison is
    proved (F1 above); the represented VI.9.1 statements have no theorems of exactly
-   their type, nor at the proof-status update of 1 December 2026.
+   their type, nor at the first chapter-wide check of 1 December 2026. At the
+   third chapter-wide check of 1 December 2026 the represented Proposition and
+   the remarks statement for the bound, independence and averaging is P (F2),
+   the represented Theorem is S, and
+   association and invariance for every standard family are P (F1).
 
 The update also states VI.10.6 Proposition (i), the decomposition
 `M(G)_K = ∏_{s ∈ B(G)_K} M(G)_s`, which the earlier statement
@@ -1089,5 +1195,6 @@ gap found by this audit, are now stated in the published module
 reductions listed in that update give them from the dynamic VI.9.1 Proposition
 statement derived there. At the proof-status update of 1 December 2026 that
 statement is proved by `RPF.uniformCompressionStabilization`, and the two keep
-status S. The represented statement
-`RP.RepresentedGeneralizedJacquetRemarksStatement` has no theorem of exactly its type.
+status S at that check, as does `RP.RepresentedGeneralizedJacquetRemarksStatement`.
+At the third chapter-wide check of 1 December 2026 all three are P (VI.9.1
+bound and Remarks row).

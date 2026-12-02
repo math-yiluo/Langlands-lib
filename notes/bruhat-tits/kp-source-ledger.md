@@ -6,8 +6,9 @@ authors' corrections of 1 November 2024. Its dated sections record earlier
 Library snapshots. The structured rows for Theorem 9.2.7, Section 13.2.6
 and Proposition 13.5.2 include the results checked at Library commit
 `2f86a99eb5616254ac5b9c399603c9bbbea15f7a`. The rows for Proposition
-A.5.19 and Lemma A.5.13(4) describe the congruence–Lie map and its exact
-proposition targets at that same commit.
+A.5.19 and Lemma A.5.13(4) record the congruence–Lie map and the proofs
+of its propositions checked at Library commit
+`a27c7e2a79a9b964feef30114b944589a914794b`.
 
 `bruhatTitsCompletionCertificate` constructs one assignment for connected
 reductive groups over nonarchimedean local fields of either characteristic
@@ -32,10 +33,30 @@ corrected Proposition 13.5.2, with maximality and normalizers taken in
 The integral-model modules construct `congruenceLieHom` and
 `congruenceLieQuotientHom` for \(0<n\le m\le 2n\) by reducing to a
 square-zero kernel and identifying that kernel with the corresponding
-Lie-lattice quotient. Their companion propositions state the kernel,
-Henselian surjectivity, model functoriality, adjoint equivariance and
-maximal-unramified compatibility, and the Lie-lattice formula for the
-actual congruence models. Theorem 13.5.1 has separate centralizer, root
+Lie-lattice quotient. In the case of Proposition A.5.19(3) with the
+original valuation ring as coefficient ring, the Library proves the
+kernel and quotient injectivity (`congruenceLieInjectivity`), Henselian
+surjectivity (`congruenceLieSurjectivity`), model functoriality
+(`congruenceLieFunctoriality`) and adjoint equivariance
+(`congruenceLieAdjointEquivariance`). The book's part (3) allows arbitrary
+flat test algebras and has distinct coefficient hypotheses for
+surjectivity. Parts (1) and (2) are separate assertions. The theorem
+`IntegralModel.congruenceModelLieLattice` proves the Lie-lattice formula
+of Lemma A.5.13(4). The theorem `congruenceLieProperties` proves
+`CongruenceLiePropertiesStatement`, the conjunction of that formula and
+the four base-coefficient statements. The separate theorem
+`congruenceLieUnramifiedCompatibility` proves the coefficient-extension
+square for the integers of the maximal unramified extension.
+
+At Library commit
+`a27c7e2a79a9b964feef30114b944589a914794b`, the transitive constant
+dependencies of the declarations in the rows for Proposition A.5.19 and
+Lemma A.5.13(4) lie, apart from Lean, Mathlib and Mathlib's own
+dependencies, in 75 Library modules, all under `Langlands`. None of these
+modules adapts code from another project, Mathlib included, so the two
+rows record no external code.
+
+Theorem 13.5.1 has separate centralizer, root
 block and torus comparisons with the real-depth filtrations. The theorem
 `moyPrasadIsomorphismStatement` proves the base-field quotient
 isomorphism of its part (1) under the supplied-data hypotheses, which
@@ -1495,7 +1516,7 @@ the end records the status at an earlier Library snapshot.
 ```json
 {
   "schema_version": 1,
-  "coverage": "Named targets from Bundles A–F cover metric geometry, availability and unramified descent, decompositions and components, parahoric models and depth-zero reduction, congruence–Lie maps and filtrations, and tame descent and embeddings. The rows for Theorem 9.2.7, Section 13.2.6 and Proposition 13.5.2 record the completion certificate and its facet consequences over nonarchimedean local fields. Rows for Proposition A.5.19 and Lemma A.5.13(4) record the integral-model construction and proposition targets at the same Library pin. The other rows record the scopes and Library commits specified in their evidence fields.",
+  "coverage": "Named targets from Bundles A–F cover metric geometry, availability and unramified descent, decompositions and components, parahoric models and depth-zero reduction, congruence–Lie maps and filtrations, and tame descent and embeddings. The rows for Theorem 9.2.7, Section 13.2.6 and Proposition 13.5.2 record the completion certificate and its facet consequences over nonarchimedean local fields. The entries for Proposition A.5.19(3) and Lemma A.5.13(4) record the integral-model construction and the proofs of the listed instances at Library commit a27c7e2a. The other rows record the scopes and Library commits specified in their evidence fields.",
   "status_convention": "A null formal_status means no verified Lean declaration of this target is recorded. Non-null values are definition, statement, proved or conditional.",
   "rows": [
     {
@@ -6912,23 +6933,51 @@ the end records the status at an earlier Library snapshot.
       "hypotheses": [
         "The source uses an affine integral model over the discretely valued base o. In Lean the base R is a discrete valuation ring with fraction field K, M is an integral model of an affine group scheme over K, ϖ is an irreducible element of R and n is a natural number."
       ],
-      "conclusion": "The Lie lattice of the actual congruence group scheme M.congruenceModel hϖ n is 𝔪ⁿ times M.lieLattice in the generic Lie module. The statement includes level zero.",
+      "conclusion": "The Lie lattice of the actual congruence group scheme M.congruenceModel hϖ n is 𝔪ⁿ times M.lieLattice in the generic Lie module. The statement includes level zero. The theorem IntegralModel.congruenceModelLieLattice proves CongruenceModelLieLatticeStatement; it uses no smoothness hypothesis on M. The theorem congruenceLieProperties proves CongruenceLiePropertiesStatement, the conjunction of this formula with the four Proposition A.5.19 statements on the kernel, Henselian surjectivity, model functoriality and adjoint equivariance.",
       "lean_declarations": [
         "Langlands.GroupScheme.IntegralModel.CongruenceModelLieLatticeStatement",
-        "Langlands.GroupScheme.IntegralModel.CongruenceLiePropertiesStatement"
+        "Langlands.GroupScheme.IntegralModel.CongruenceLiePropertiesStatement",
+        "Langlands.GroupScheme.IntegralModel.congruenceModelLieLattice",
+        "Langlands.GroupScheme.IntegralModel.congruenceLieProperties"
       ],
       "modules": [
-        "Langlands.GroupScheme.IntegralModel.CongruenceLieStatements"
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieStatements",
+        "Langlands.GroupScheme.IntegralModel.CongruenceModelLieLatticeProof",
+        "Langlands.GroupScheme.IntegralModel.CongruenceLiePropertiesProof"
       ],
       "dependencies": [
-        "The dilatation construction supplies the actual congruence model. On dual numbers the source calculates the Lie functor as the kernel of reduction modulo 𝔪ⁿ and identifies it with the corresponding scaled lattice."
+        "The dilatation construction supplies the actual congruence model. On dual numbers the source calculates the Lie functor as the kernel of reduction modulo 𝔪ⁿ and identifies it with the corresponding scaled lattice.",
+        "Proofs at Library commit a27c7e2a: IntegralModel.congruenceModelLieLattice (module Langlands.GroupScheme.IntegralModel.CongruenceModelLieLatticeProof, first in Library commit b4e2516f96d46ced1810da2f31532583a8baf87a) tests points on the dual numbers R[ε], which are flat over R. By the dilatation property such a point of M.group lifts to the congruence model exactly when its reduction modulo 𝔪ⁿ is trivial. For an identity derivation δ this means that δ takes values in (ϖⁿ), and since R is a domain δ is then ϖⁿ times a derivation. congruenceLieProperties (module Langlands.GroupScheme.IntegralModel.CongruenceLiePropertiesProof, first in Library commit e85e36c7b9615ffc5c2bbf2c69bb6db093b34fd3) combines the five proved conjuncts."
       ],
       "consumer_or_regression": "This formula identifies the target Lie lattices when the group filtration comes from the congruence models, including the base lattice at level zero.",
-      "formal_status": "statement",
+      "formal_status": "proved",
       "publication_commits": [
-        "db940683e1d682d84831e8365720f1c79b5c9b0c"
+        "db940683e1d682d84831e8365720f1c79b5c9b0c",
+        "b4e2516f96d46ced1810da2f31532583a8baf87a",
+        "e85e36c7b9615ffc5c2bbf2c69bb6db093b34fd3"
       ],
-      "axiom_reports": [],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.CongruenceModelLieLatticeStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, at universe level u, a Prop-valued statement; the module CongruenceLieStatements was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.CongruenceLiePropertiesStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, at universe level u, a Prop-valued statement; the module CongruenceLieStatements was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceModelLieLattice",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind theorem, proving CongruenceModelLieLatticeStatement at universe level u; the module CongruenceModelLieLatticeProof was first published in Library commit b4e2516f and is byte-identical between that commit and Library commit a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieProperties",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind theorem, proving CongruenceLiePropertiesStatement at universe level u; the module CongruenceLiePropertiesProof was first published in Library commit e85e36c7."
+        }
+      ],
       "external_code": []
     },
     {
@@ -6943,7 +6992,7 @@ the end records the status at an earlier Library snapshot.
         "In part (3), G is a smooth affine group scheme over the valuation ring o, R is a flat o-algebra and 0 < n ≤ m ≤ 2n. Surjectivity uses the local Henselian hypothesis with maximal ideal 𝔪R.",
         "The Lean construction takes a commutative local domain R with fraction field K and a smooth affine integral model M of an affine group scheme over K. It uses powers of the maximal ideal of R at positive levels n ≤ m ≤ 2n. The surjectivity statement takes a Henselian local R. The unramified comparison uses the integers of a nonarchimedean local field and those of the separable inertia fixed field."
       ],
-      "conclusion": "The homomorphism on the level-n congruence subgroup takes values in the additive group of 𝔪ⁿL/𝔪ᵐL, where L is the integral Lie lattice. The construction induces a map on the quotient by level m. The companion propositions state injectivity, Henselian surjectivity, model functoriality, integral conjugation equivariance and compatibility with maximal unramified extension. The scheme isomorphism and Weil restriction comparison of parts (1) and (2) have their own scope.",
+      "conclusion": "The homomorphism on the level-n congruence subgroup takes values in the additive group of 𝔪ⁿL/𝔪ᵐL, where L is the integral Lie lattice. The construction induces a map on the quotient by level m. The companion propositions are proved. The kernel is the level-m subgroup and the induced map is injective (congruenceLieInjectivity). Over a Henselian base the map is surjective and the induced map is bijective (congruenceLieSurjectivity). The map commutes with homomorphisms of smooth integral models (congruenceLieFunctoriality) and carries conjugation by an integral point to the adjoint action on the Lie-lattice quotient (congruenceLieAdjointEquivariance). Over the integers of a nonarchimedean local field it commutes with extension to the integers of the maximal unramified extension (congruenceLieUnramifiedCompatibility). The scheme isomorphism and Weil restriction comparison of parts (1) and (2) have their own scope.",
       "lean_declarations": [
         "Langlands.GroupScheme.IntegralModel.congruenceLieHom",
         "Langlands.GroupScheme.IntegralModel.congruenceLieQuotientHom",
@@ -6951,24 +7000,97 @@ the end records the status at an earlier Library snapshot.
         "Langlands.GroupScheme.IntegralModel.CongruenceLieSurjectivityStatement",
         "Langlands.GroupScheme.IntegralModel.CongruenceLieFunctorialityStatement",
         "Langlands.GroupScheme.IntegralModel.CongruenceLieAdjointEquivarianceStatement",
-        "Langlands.GroupScheme.IntegralModel.CongruenceLieUnramifiedCompatibilityStatement"
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieUnramifiedCompatibilityStatement",
+        "Langlands.GroupScheme.IntegralModel.congruenceLieInjectivity",
+        "Langlands.GroupScheme.IntegralModel.congruenceLieSurjectivity",
+        "Langlands.GroupScheme.IntegralModel.congruenceLieFunctoriality",
+        "Langlands.GroupScheme.IntegralModel.congruenceLieAdjointEquivariance",
+        "Langlands.GroupScheme.IntegralModel.congruenceLieUnramifiedCompatibility"
       ],
       "modules": [
         "Langlands.GroupScheme.IntegralModel.LieLatticeBaseChange",
         "Langlands.GroupScheme.IntegralModel.CongruenceLie",
         "Langlands.GroupScheme.IntegralModel.CongruenceLieStatements",
-        "Langlands.GroupScheme.IntegralModel.CongruenceLieUnramified"
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieUnramified",
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieInjectivityProof",
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieSurjectivityProof",
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieFunctorialityProof",
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieAdjointEquivarianceProof",
+        "Langlands.GroupScheme.IntegralModel.CongruenceLieUnramifiedProof"
       ],
       "dependencies": [
         "The coefficient ideal 𝔪ⁿ/𝔪ᵐ in R/𝔪ᵐ is square-zero by m ≤ 2n. Reduction takes the level-n subgroup to the square-zero kernel, where the augmentation derivation lands in the tensor of this ideal with the integral Lie module. Smoothness gives flatness of the Lie module for the comparison with the Lie-lattice quotient. Remark A.5.20 explains this direct construction.",
-        "The surjectivity target uses Henselian lifting of residue-ring points. For the maximal unramified comparison, GenericLie.baseChange extends tangent points and IntegralModel.baseChange_mem_lieLattice proves preservation of the lattice. The coefficient map preserves powers of the maximal ideals."
+        "The surjectivity target uses Henselian lifting of residue-ring points. For the maximal unramified comparison, GenericLie.baseChange extends tangent points and IntegralModel.baseChange_mem_lieLattice proves preservation of the lattice. The coefficient map preserves powers of the maximal ideals.",
+        "Proofs at Library commit a27c7e2a, all in modules first published in Library commit bd9522d2c8fd786f09007fc50b82450918903293. congruenceLieHom is the composite of the reduction modulo 𝔪ᵐ into the square-zero kernel and an identification of that kernel with the Lie-lattice quotient. Only the reduction can contribute to the kernel, which gives congruenceLieInjectivity. congruenceLieSurjectivity lifts points of the square-zero kernel by henselianCongruenceLifting for the smooth group scheme of the model. congruenceLieFunctoriality checks each factor of the composite against a homomorphism of smooth models. congruenceLieAdjointEquivariance does the same for conjugation by an integral point, which acts on the ideal–Lie tensor through the adjoint action of its coefficient point. congruenceLieUnramifiedCompatibility first proves the commuting square for a local homomorphism of local domains compatible with a map of their fraction fields. It then specializes it to the integers of the separable inertia fixed field."
       ],
       "consumer_or_regression": "The congruence–Lie map provides the integral-model comparison for the torus and parahoric maps in Appendix B and Theorem 13.5.1. Comparison there also requires identifying the particular models and their depths.",
-      "formal_status": "statement",
+      "formal_status": "proved",
       "publication_commits": [
-        "db940683e1d682d84831e8365720f1c79b5c9b0c"
+        "db940683e1d682d84831e8365720f1c79b5c9b0c",
+        "bd9522d2c8fd786f09007fc50b82450918903293"
       ],
-      "axiom_reports": [],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieHom",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, the group homomorphism from the level-n congruence subgroup; the module CongruenceLie was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieQuotientHom",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, the induced homomorphism on the quotient by the level-m subgroup; the module CongruenceLie was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.CongruenceLieInjectivityStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, at universe level u, a Prop-valued statement; the module CongruenceLieStatements was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.CongruenceLieSurjectivityStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, at universe level u, a Prop-valued statement; the module CongruenceLieStatements was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.CongruenceLieFunctorialityStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, at universe level u, a Prop-valued statement; the module CongruenceLieStatements was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.CongruenceLieAdjointEquivarianceStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, at universe level u, a Prop-valued statement; the module CongruenceLieStatements was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.CongruenceLieUnramifiedCompatibilityStatement",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind definition, at universe level u, a Prop-valued statement; the module CongruenceLieUnramified was first published in Library commit db940683 and is byte-identical between Library commits bd9522d2 and a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieInjectivity",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind theorem, proving CongruenceLieInjectivityStatement at universe level u; the module CongruenceLieInjectivityProof was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieSurjectivity",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind theorem, proving CongruenceLieSurjectivityStatement at universe level u; the module CongruenceLieSurjectivityProof was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieFunctoriality",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind theorem, proving CongruenceLieFunctorialityStatement at universe level u; the module CongruenceLieFunctorialityProof was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieAdjointEquivariance",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind theorem, proving CongruenceLieAdjointEquivarianceStatement at universe level u; the module CongruenceLieAdjointEquivarianceProof was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit a27c7e2a."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.IntegralModel.congruenceLieUnramifiedCompatibility",
+          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "scope": "Successful #print axioms check on 2026-12-01 at Library commit a27c7e2a; kind theorem, proving CongruenceLieUnramifiedCompatibilityStatement at universe level u; the module CongruenceLieUnramifiedProof was first published in Library commit bd9522d2 and is byte-identical between that commit and Library commit a27c7e2a."
+        }
+      ],
       "external_code": []
     },
     {

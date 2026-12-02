@@ -34,6 +34,8 @@ Corollary, the VII.3.3 Lemma and gap 2, was checked at Library
 `20200b7e8cbaed9d5318c8f709fc813e536a81d4`. The proof-status update of 30 November
 2026, for the VII.1.3 Corollary, the VII.3.3 Lemma, the VII.4.2 rows and gaps 2–3,
 was checked at Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`.
+The proof-status update of 1 December 2026 checks the VII.4.2 derivations and
+gap 3 at Library `a27c7e2a79a9b964feef30114b944589a914794b`.
 All declarations below are in `Langlands.Aubert.General.RepresentedParabolic`
 (abbreviated `RP`) unless another namespace is written. The focused source maps
 [root-exponent-tempered-progress](root-exponent-tempered-progress.md) and
@@ -203,8 +205,8 @@ match the files as first checked.
 | (VII.4.1.1), cone for the tempered exponent contribution | 241 / 247 | `RP.GeometricLemmaIntersectionDatum.normalizedRealPart_sub_unramifiedPieceRealPart_mem_nonnegCone`, `Langlands.GroupScheme.ParabolicRootPresentation.neg_mem_nonnegCone_of_opposite` | P as the `hxQ` and `hxP` steps of `langlandsTripletOppositePieceSeparation`. The bound is on the full geometric-lemma piece's exponent after subtracting its unramified contribution |
 | (VII.4.1.2), nonzero negative-cone shift for the unramified contribution | 241–242 / 247–248 | `RP.GeometricLemmaIntersectionDatum.unramifiedPieceDisplacement_mem_nonnegCone_and_ne_zero` | P as the `hδ` step of `langlandsTripletOppositePieceSeparation`. Lean uses the original inducing real part minus the piece parameter, so the displacement lies in the nonnegative cone of \(P\) |
 | (VII.4.1.3), ambient Weyl displacement | 241–242 / 247–248 | `Langlands.GroupScheme.DominantWeylDisplacementStatement` | P by `dominantWeylDisplacement`. Over any field, a point of the closed coroot chamber minus its inverse Weyl translate lies in the nonnegative simple-root cone in the full real character space (I8) |
-| VII.4.2 Theorem (i)–(iii) | 243–246 / 249–252 | `RP.LanglandsQuotientUniqueStatement`, `RP.LanglandsQuotientInjectiveStatement`, `RP.LanglandsQuotientExhaustiveStatement`, conjunction `RP.LanglandsClassificationStatement` | S. Each of the four statements follows from proved statements by published reductions (proof-status update of 30 November 2026). P for `RP.LanglandsClassificationFromInputsStatement`, with four Chapter VI premises. See the proofs of the implications below and source issue I9 |
-| VII.4.2 sentence after the proof of (i), exponent characterization of `J(P, σ, ψ)` | 243 / 249 | `RP.LanglandsQuotientExponentCharacterizationStatement` | S; follows by the reduction `RP.langlandsQuotientExponentCharacterization_of_secondAdjointness` from second adjointness, which follows by published reductions (proof-status update of 30 November 2026). P for `RP.LanglandsQuotientExponentCharacterizationFromSecondAdjointnessStatement`, with second adjointness as its sole premise |
+| VII.4.2 Theorem (i)–(iii) | 243–246 / 249–252 | `RP.LanglandsQuotientUniqueStatement`, `RP.LanglandsQuotientInjectiveStatement`, `RP.LanglandsQuotientExhaustiveStatement`, conjunction `RP.LanglandsClassificationStatement` | S for all four. Parts (i), (ii) and the conjunction each follow by one application of a published reduction to exported theorems. The derivation of part (iii) uses the selection statement (proof-status update of 1 December 2026). P for `RP.LanglandsClassificationFromInputsStatement`, with four Chapter VI premises. See source issue I9 |
+| VII.4.2 sentence after the proof of (i), exponent characterization of `J(P, σ, ψ)` | 243 / 249 | `RP.LanglandsQuotientExponentCharacterizationStatement` | S. The reduction `RP.langlandsQuotientExponentCharacterization_of_secondAdjointness` applied to `RP.leviSecondAdjointness` gives the statement (proof-status update of 1 December 2026). P for `RP.LanglandsQuotientExponentCharacterizationFromSecondAdjointnessStatement`, with second adjointness as its sole premise |
 
 In (VII.4.1.1)–(VII.4.1.2), the compatible presentation of \(P\) comes from the
 Langlands triplet. The proof obtains an opposite presentation on the same split
@@ -253,6 +255,37 @@ exact target, with the statement and its inputs unchanged.
 | Item | Pages | Status |
 | --- | --- | --- |
 | VII.5 notes | 246 / 252 | X: attributions ([2], [20], [22], [23], [45], [40]). The notes also say that VII.1.3 is the point that makes the small progenerators of VI.10.1 generators; that use is in the proofs of the VI.10.1 statements. |
+
+## Proof-status update, 1 December 2026
+
+At Library `a27c7e2a79a9b964feef30114b944589a914794b`,
+`RP.leviSecondAdjointness` proves the VI.9.6 first Theorem for represented
+parabolics. All four Chapter VI premises of `RP.langlandsClassificationFromInputs`
+have status P at this commit. The remaining three proofs are
+`RP.leviInductionFiniteLength`,
+`Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible` and
+`RP.leviJacquetFiniteLength`.
+[Second adjointness proof](../../Langlands/Representation/Exponents/LeviSecondAdjointnessProof.md)
+
+The following statements each follow by one application of a published reduction
+to the listed exported theorems, in argument order.
+
+| Statement | Reduction | Arguments |
+| --- | --- | --- |
+| `RP.LanglandsQuotientExponentCharacterizationStatement` | `RP.langlandsQuotientExponentCharacterization_of_secondAdjointness` | `RP.leviSecondAdjointness` |
+| `RP.LanglandsQuotientInjectiveStatement` | `RP.langlandsQuotientInjective_of_secondAdjointness` | `RP.leviSecondAdjointness` |
+| `RP.LanglandsQuotientUniqueStatement` | `RP.langlandsQuotientUnique_of_inputs` | `RP.leviSecondAdjointness`, `RP.leviInductionFiniteLength`, `RP.oppositeIdentitySupport`, `RP.langlandsTripletOppositeKernel` |
+| `RP.LanglandsClassificationStatement` | `RP.langlandsClassificationFromInputs` | `RP.leviSecondAdjointness`, `RP.leviInductionFiniteLength`, `Langlands.CuspidalSupport.rationalPointsIrreducibleAdmissible`, `RP.leviJacquetFiniteLength` |
+
+For `RP.LanglandsQuotientExhaustiveStatement` on its own,
+`RP.langlandsQuotientExhaustive_of_selectedUnitaryUntwist` takes
+`RP.OppositeJacquetUntwistSelectionStatement` and `RP.leviSecondAdjointness`.
+The selection statement follows by the application listed in the 30 November
+2026 update below. All five VII.4.2 statements keep status S at this commit.
+The Lean module of the third chapter-wide check in the Chapter VI ledger
+checks these applications, including the selection step. It compiled by a Lake
+build with no errors or warnings and depends only on `propext`,
+`Classical.choice` and `Quot.sound`.
 
 ## Proof-status update, 30 November 2026
 
@@ -579,6 +612,10 @@ of 30 November 2026; its entry keeps the earlier account.
    proof-status update of 30 November 2026 the other three premises are P and second
    adjointness follows from proved statements by published reductions; the VII.4.2
    statements have no exported theorem of exactly their type.
+   At the proof-status update of 1 December 2026 all four Chapter VI premises
+   are P, including second adjointness by `RP.leviSecondAdjointness`. The
+   classification and exponent characterization keep status S with the
+   checked derivations above.
 
 Update at Library `9951a27f`: the VII.3.5 gap on the minimal-`M` form of the
 opening assertion is stated by the published `MinimalParabolicDistanceLengthStatement`,
