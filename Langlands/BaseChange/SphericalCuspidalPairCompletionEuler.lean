@@ -8,6 +8,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option maxRecDepth 3500
+set_option maxHeartbeats 400000
 set_option backward.isDefEq.respectTransparency false
 
 universe u uQ uI
@@ -51,7 +52,6 @@ local notation "F" => padicField v
 local notation "E" => CompletionPadic.towerPadicField v (Subtype.val w)
 local notation "f" => Ideal.inertiaDeg (IsDedekindDomain.HeightOneSpectrum.asIdeal (Subtype.val w)) (𝓞 K)
 
-set_option maxHeartbeats 800000 in
 private theorem sphericalPairEuler_atCompletion {r t : ℕ}
     (a : Eigenvalues (r + 1)) (b : Eigenvalues (t + 1))
     (A : AutomorphicObject.{u,u} F r.succPNat) (B : AutomorphicObject.{u,u} F t.succPNat)
@@ -93,6 +93,76 @@ private theorem sphericalPairEuler_atCompletion {r t : ℕ}
   rw [Finset.prod_inv_distrib, ← Polynomial.eval_prod, hpoly, Polynomial.eval_comp,
     Polynomial.eval_pow, Polynomial.eval_X, hs]
 
+private theorem sphericalPairEuler_of_localData {r t : ℕ}
+    (a : Eigenvalues (r + 1)) (b : Eigenvalues (t + 1))
+    (A : AutomorphicObject.{u,u} F r.succPNat) (B : AutomorphicObject.{u,u} F t.succPNat)
+    (ha : HasSphericalSpectrum F A a) (hb : HasSphericalSpectrum F B b)
+    (ψ : NontrivialAdditiveCharacter F) (ν : LocalAdditiveHaarMeasure F) (hν : IsSelfDualMeasure F ψ ν)
+    {I : Type uI} [Fintype I] (κ : I → QuasiCharacter F) (μ : HeckeCharacter K)
+    (C : I → AutomorphicObject.{u,u} F r.succPNat)
+    (htw : letI := (F).canonicalTopologicalData.topology; ∀ i,
+      IsCharacterTwist F (κ i * quasicharacterBase v (μ.finiteComponent v))
+        (automorphicClassOf F A) (automorphicClassOf F (C i)))
+    (hres : letI := (F).canonicalTopologicalData.topology
+      ∀ (w : FinitePlacesAbove L v) (η : (F).Carrierˣ →* ℂˣ),
+      (IsNormTrivial (w.1.adicCompletion L) η ↔ ∃ i, (κ i).toMonoidHom = η) ∧
+      (IsNormTrivial (w.1.adicCompletion L) η →
+        Nat.card {i // (κ i).toMonoidHom = η} = Nat.card (FinitePlacesAbove L v)))
+    (PF : I → Polynomial ℂ) (PE : FinitePlacesAbove L v → Polynomial ℂ)
+    (hPF : ∀ i, IsAutomorphicPairLPolynomial F ψ ν
+      (automorphicClassOf F (C i)) (automorphicClassOf F B) (PF i))
+    (d : ∀ w : FinitePlacesAbove L v,
+      SphericalPairTwistAt (padicField w.1) (a.power (w.1.asIdeal.inertiaDeg (𝓞 K)))
+        (b.power (w.1.asIdeal.inertiaDeg (𝓞 K)))
+        (quasicharacterBase w.1 ((μ.normComp (L := L)).finiteComponent w.1)) (PE w))
+    (z : ℂ) :
+    (∏ i, ((PF i).eval (spectralPoint (residueCardinality v) z))⁻¹) =
+      ∏ w, ((PE w).eval (spectralPoint (residueCardinality w.1) z))⁻¹ := by
+  classical
+  let := (F).canonicalTopologicalData.topology
+  let raw (i : I) := (κ i).toMonoidHom
+  let X := Finset.univ.image raw
+  let res (i : I) : X := ⟨raw i, Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩⟩
+  have hsurj : Function.Surjective res := by
+    intro κ
+    obtain ⟨i, -, hi⟩ := Finset.mem_image.mp κ.property
+    exact ⟨i, Subtype.ext hi⟩
+  choose pick hpick using hsurj
+  have hmem (w : FinitePlacesAbove L v) (κ : (F).Carrierˣ →* ℂˣ) :
+      κ ∈ X ↔ IsNormTrivial (w.1.adicCompletion L) κ := by
+    rw [(hres w κ).1]
+    simp [X, raw]
+  let ω (η : X) := κ (pick η)
+  have hω (κ : X) : (ω κ).toMonoidHom = κ.1 := congrArg Subtype.val (hpick κ)
+  have hrep (i : I) : PF i = PF (pick (res i)) := by
+    have hωi : ω (res i) = κ i :=
+      ContinuousMonoidHom.toMonoidHom_injective (hω (res i))
+    have hclass := (htw i).unique ((congrArg (fun x : QuasiCharacter F =>
+      x * quasicharacterBase v (μ.finiteComponent v)) hωi) ▸ htw (pick (res i)))
+    have hi : IsAutomorphicPairLPolynomial F ψ ν (automorphicClassOf F (C i))
+        (automorphicClassOf F B) (PF i) := hPF i
+    rw [hclass] at hi
+    exact hi.unique (hPF (pick (res i)))
+  let w₀ := placeAbove L v
+  have hcount (κ : X) : Fintype.card {i // res i = κ} = Fintype.card (FinitePlacesAbove L v) := by
+    have he (i : I) : res i = κ ↔ raw i = κ.1 := ⟨congrArg Subtype.val, fun hx => Subtype.ext hx⟩
+    rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card, Nat.card_congr (Equiv.subtypeEquivRight he)]
+    exact (hres w₀ κ.1).2 ((hmem w₀ κ.1).mp κ.property)
+  have hu (w : FinitePlacesAbove L v) :
+      (∏ κ : X, ((PF (pick κ)).eval (spectralPoint (residueCardinality v) z))⁻¹) =
+        ((PE w).eval (spectralPoint (residueCardinality w.1) z))⁻¹ := by
+    exact sphericalPairEuler_atCompletion v w a b A B ha hb ψ ν hν X (hmem w) μ ω hω
+      (C ∘ pick) (fun κ => htw (pick κ)) (PF ∘ pick) (PE w) (fun κ => hPF (pick κ)) (d w) z
+  let g (κ : X) := ((PF (pick κ)).eval (spectralPoint (residueCardinality v) z))⁻¹
+  calc
+    (∏ i, ((PF i).eval (spectralPoint (residueCardinality v) z))⁻¹) = ∏ i, g (res i) :=
+      Finset.prod_congr rfl fun i _ => congrArg (fun p : Polynomial ℂ =>
+        (p.eval (spectralPoint (residueCardinality v) z))⁻¹) (hrep i)
+    _ = (∏ κ : X, g κ) ^ Fintype.card (FinitePlacesAbove L v) := by
+      rw [← Fintype.prod_fiberwise' res g, ← Finset.prod_pow]
+      exact Finset.prod_congr rfl fun κ _ => by simp [hcount κ]
+    _ = _ := by simp_rw [← hu, Finset.prod_const, Finset.card_univ, g]
+
 end Fields
 
 section Presentations
@@ -109,6 +179,43 @@ private local instance formAddCommGroup (n : ℕ) :
     AddCommGroup (AutomorphicForms k n) := Submodule.addCommGroup _
 private local instance localComponentAddCommGroup {n : ℕ} {v : FinitePlace k}
     (A : LocalRealization k n v) : AddCommGroup A.Space := Submodule.addCommGroup _
+
+private def localAutomorphicObject [CompactSpace (AdeleQuotient k)] {r : ℕ}
+    {U : CuspidalOperatorRealization k r} (Q : CuspidalSpectralPresentation.{u,uQ} U)
+    (hQ : HasIrreducibleAdmissibleComponents Q) (w : FinitePlace k) :
+    AutomorphicObject.{u,u} (padicField w) r.succPNat :=
+  LocalRealization.padicObject (r := r) (Q.localComponent w) (hQ w).1 (hQ w).2
+
+set_option backward.isDefEq.respectTransparency true in
+private def SphericalPairTwistAt.ofPresentation
+    [CompactSpace (AdeleQuotient k)] {r t : ℕ}
+    {U : CuspidalOperatorRealization k r} {U' : CuspidalOperatorRealization k t}
+    (Q : CuspidalSpectralPresentation.{u,uQ} U) (Q' : CuspidalSpectralPresentation.{u,uQ} U')
+    (hQ : HasIrreducibleAdmissibleComponents Q) (hQ' : HasIrreducibleAdmissibleComponents Q')
+    (w : FinitePlace k) (N : HeckeCharacter k)
+    (a : Eigenvalues (r + 1)) (b : Eigenvalues (t + 1))
+    (ha : HasSphericalSpectrum (padicField w) ((Q.localComponent w).padicObject (hQ w).1 (hQ w).2) a)
+    (hb : HasSphericalSpectrum (padicField w) ((Q'.localComponent w).padicObject (hQ' w).1 (hQ' w).2) b)
+    (ψ : NontrivialAdditiveCharacter (padicField w)) (ν : LocalAdditiveHaarMeasure (padicField w))
+    (hν : IsSelfDualMeasure (padicField w) ψ ν) (PE : Polynomial ℂ)
+    (hPE : IsAutomorphicPairLPolynomial (padicField w) ψ ν
+      (localClass (Q.heckeDeterminantTwist N)
+        (Q.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents N hQ) w)
+      (localClass Q' hQ' w) PE) :
+    SphericalPairTwistAt (padicField w) a b (quasicharacterBase w (N.finiteComponent w)) PE :=
+  let Qχ := Q.heckeDeterminantTwist N
+  let hQχ := Q.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents N hQ
+  { first := localAutomorphicObject Q hQ w
+    twisted := localAutomorphicObject Qχ hQχ w
+    second := localAutomorphicObject Q' hQ' w
+    hfirst := ha
+    hsecond := hb
+    htwist := Q.isCharacterTwist_heckeDeterminantTwist_padicClass N w
+      (hQ w).1 (hQ w).2 (hQχ w).1 (hQχ w).2
+    additive := ψ
+    measure := ν
+    hmeasure := hν
+    hpoly := hPE }
 
 variable {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)]
@@ -154,84 +261,28 @@ def SphericalCuspidalPairCompletionEulerStatement : Prop :=
     ∀ z : ℂ, (∏ i, ((PF i).eval (spectralPoint (residueCardinality v) z))⁻¹) =
       ∏ w, ((PE w).eval (spectralPoint (residueCardinality w.1) z))⁻¹
 
-set_option maxHeartbeats 9500000 in
+set_option backward.isDefEq.respectTransparency true in
 /-- Restrict the global characters once at the lower place. Each local
 character occurs once per upper place in the resulting Euler product. -/
 theorem sphericalCuspidalPairCompletionEuler :
-    SphericalCuspidalPairCompletionEulerStatement P P' Q Q' hP hP' hQ hQ' v I χ μ := by
-  classical
-  intro a b ha hb hspec hres ψ ν hν ψ' ν' hν' PF PE hPF hPE z
-  let raw (i : I) := ((χ i).finiteComponent v).toMonoidHom
-  let := (F).canonicalTopologicalData.topology
-  let X := Finset.univ.image raw
-  let res (i : I) : X := ⟨raw i, Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩⟩
-  have hsurj : Function.Surjective res := by
-    intro κ
-    obtain ⟨i, -, hi⟩ := Finset.mem_image.mp κ.property
-    exact ⟨i, Subtype.ext hi⟩
-  choose pick hpick using hsurj
-  have hmem (w : FinitePlacesAbove L v) (κ : (F).Carrierˣ →* ℂˣ) :
-      κ ∈ X ↔ IsNormTrivial (w.1.adicCompletion L) κ := by
-    rw [(hres w κ).1]
-    simp [X, raw]
-  let ω (κ : X) := quasicharacterBase v ((χ (pick κ)).finiteComponent v)
-  have hω (κ : X) : (ω κ).toMonoidHom = κ.1 := congrArg Subtype.val (hpick κ)
-  let Pχ (i : I) := P.heckeDeterminantTwist (χ i * μ)
-  let hPχ (i : I) := P.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents (χ i * μ) hP
-  let A := (P.localComponent v).padicObject (hP v).1 (hP v).2
-  let B := (P'.localComponent v).padicObject (hP' v).1 (hP' v).2
-  let C (i : I) := ((Pχ i).localComponent v).padicObject (hPχ i v).1 (hPχ i v).2
-  have htw (i : I) : IsCharacterTwist F (quasicharacterBase v ((χ i).finiteComponent v) *
-      quasicharacterBase v (μ.finiteComponent v)) (automorphicClassOf F A) (automorphicClassOf F (C i)) := by
-    exact P.isCharacterTwist_heckeDeterminantTwist_padicClass (χ i * μ) v
-      (hP v).1 (hP v).2 (hPχ i v).1 (hPχ i v).2
-  have hrep (i : I) : PF i = PF (pick (res i)) := by
-    have hωi : ω (res i) = quasicharacterBase v ((χ i).finiteComponent v) :=
-      ContinuousMonoidHom.toMonoidHom_injective (hω (res i))
-    have hclass := (htw i).unique ((congrArg (fun x : QuasiCharacter F =>
-      x * quasicharacterBase v (μ.finiteComponent v)) hωi) ▸ htw (pick (res i)))
-    have hi : IsAutomorphicPairLPolynomial F ψ ν (automorphicClassOf F (C i))
-        (automorphicClassOf F B) (PF i) := hPF i
-    rw [hclass] at hi
-    exact hi.unique (hPF (pick (res i)))
-  let w₀ := placeAbove L v
-  have hcount (κ : X) : Fintype.card {i // res i = κ} = Fintype.card (FinitePlacesAbove L v) := by
-    have he (i : I) : res i = κ ↔ raw i = κ.1 := ⟨congrArg Subtype.val, fun hx => Subtype.ext hx⟩
-    rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card, Nat.card_congr (Equiv.subtypeEquivRight he)]
-    exact (hres w₀ κ.1).2 ((hmem w₀ κ.1).mp κ.property)
-  let N : HeckeCharacter L := μ.normComp (L := L)
-  let Qχ : CuspidalSpectralPresentation.{u,uQ} (U.heckeDeterminantTwist N) := Q.heckeDeterminantTwist N
-  let hQχ : HasIrreducibleAdmissibleComponents Qχ :=
-    Q.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents N hQ
-  let C' (w : FinitePlacesAbove L v) : AutomorphicObject.{u,u} (padicField w.1) r.succPNat :=
-    (Qχ.localComponent w.1).padicObject (hQχ w.1).1 (hQχ w.1).2
-  have hu (w : FinitePlacesAbove L v) :
-      (∏ κ : X, ((PF (pick κ)).eval (spectralPoint (residueCardinality v) z))⁻¹) =
-        ((PE w).eval (spectralPoint (residueCardinality w.1) z))⁻¹ := by
-    let d : SphericalPairTwistAt (padicField w.1) (a.power (w.1.asIdeal.inertiaDeg (𝓞 K)))
-        (b.power (w.1.asIdeal.inertiaDeg (𝓞 K))) (quasicharacterBase w.1 (N.finiteComponent w.1)) (PE w) :=
-      { first := (Q.localComponent w.1).padicObject (hQ w.1).1 (hQ w.1).2
-        twisted := C' w
-        second := (Q'.localComponent w.1).padicObject (hQ' w.1).1 (hQ' w.1).2
-        hfirst := (hspec w).1
-        hsecond := (hspec w).2
-        htwist := Q.isCharacterTwist_heckeDeterminantTwist_padicClass N w.1
-          (hQ w.1).1 (hQ w.1).2 (hQχ w.1).1 (hQχ w.1).2
-        additive := ψ' w
-        measure := ν' w
-        hmeasure := hν' w
-        hpoly := hPE w }
-    exact sphericalPairEuler_atCompletion v w a b A B ha hb ψ ν hν X (hmem w) μ ω hω
-      (C ∘ pick) (fun κ => htw (pick κ)) (PF ∘ pick) (PE w) (fun κ => hPF (pick κ)) d z
-  let g (κ : X) := ((PF (pick κ)).eval (spectralPoint (residueCardinality v) z))⁻¹
-  calc
-    (∏ i, ((PF i).eval (spectralPoint (residueCardinality v) z))⁻¹) = ∏ i, g (res i) :=
-      Finset.prod_congr rfl fun i _ => congrArg (fun p : Polynomial ℂ =>
-        (p.eval (spectralPoint (residueCardinality v) z))⁻¹) (hrep i)
-    _ = (∏ κ : X, g κ) ^ Fintype.card (FinitePlacesAbove L v) := by
-      rw [← Fintype.prod_fiberwise' res g, ← Finset.prod_pow]
-      exact Finset.prod_congr rfl fun κ _ => by simp [hcount κ]
-    _ = _ := by simp_rw [← hu, Finset.prod_const, Finset.card_univ, g]
+    SphericalCuspidalPairCompletionEulerStatement P P' Q Q' hP hP' hQ hQ' v I χ μ :=
+  fun a b ha hb hspec hres ψ ν hν ψ' ν' hν' PF PE hPF hPE z => by
+    let := (F).canonicalTopologicalData.topology
+    let κ (i : I) := quasicharacterBase v ((χ i).finiteComponent v)
+    let Pχ (i : I) := P.heckeDeterminantTwist (χ i * μ)
+    let hPχ (i : I) := P.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents (χ i * μ) hP
+    let A := localAutomorphicObject P hP v
+    let B := localAutomorphicObject P' hP' v
+    let C (i : I) := localAutomorphicObject (Pχ i) (hPχ i) v
+    have htw (i : I) : IsCharacterTwist F (κ i *
+        quasicharacterBase v (μ.finiteComponent v)) (automorphicClassOf F A) (automorphicClassOf F (C i)) := by
+      exact P.isCharacterTwist_heckeDeterminantTwist_padicClass (χ i * μ) v
+        (hP v).1 (hP v).2 (hPχ i v).1 (hPχ i v).2
+    let N : HeckeCharacter L := μ.normComp (L := L)
+    exact sphericalPairEuler_of_localData v (L := L) a b A B ha hb ψ ν hν κ μ C htw hres PF PE hPF
+      (fun w => SphericalPairTwistAt.ofPresentation Q Q' hQ hQ' w.1 N
+        (a.power (w.1.asIdeal.inertiaDeg (𝓞 K))) (b.power (w.1.asIdeal.inertiaDeg (𝓞 K)))
+        (hspec w).1 (hspec w).2 (ψ' w) (ν' w) (hν' w) (PE w) (hPE w)) z
 
 end Presentations
 

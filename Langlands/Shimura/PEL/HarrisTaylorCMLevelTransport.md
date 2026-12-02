@@ -80,8 +80,10 @@ representations of `U / U'` and `V / V'`. Its fields are:
 
 The equivariance of the source map follows from two facts. First, the tower maps
 of `T ⟶ U'` with elements `v⁻¹ a` and `a (a⁻¹ v a)⁻¹` coincide, since the elements
-are equal. Second, deck transformations of `X_T` lie over `X_V`. The equivariance
-of the target map follows from equality of transporters.
+are equal. The lemma `etaleObjectPullback_square` lifts this first-projection
+equation to the square of maps over `X_V`, where the second projections agree
+because the maps lie over the base. The equivariance of the target map follows
+from equality of transporters.
 
 ## Harris's coefficient systems
 
@@ -137,9 +139,11 @@ For a morphism `f : X ⟶ Y` of scaled levels (`CMScaledLevel D ρ p`) and stage
   level `cmScaledCompositeLevel`. It then applies `sheafMap_comp` of
   `EtaleAssociatedTransport`. The map of common covers into the base change of
   the cover of `fa` is `cmNormalTransportToSource` for `fb`. The map to the cover
-  of `fb` is the tower map of the inclusion. The source-map condition is
-  `cmNormalTransportToSource_comp`, and the coefficient condition is
-  `cmHarrisTorsionTransport_comp`.
+  of `fb` is the tower map of the inclusion. The square from the common cover
+  to the base change of the intermediate coefficient torsor follows from
+  `etaleObjectPullback_square` and the equality of the restricted transporters.
+  The source-map condition is `cmNormalTransportToSource_comp`, and the
+  coefficient condition is `cmHarrisTorsionTransport_comp`.
 
 ## The coefficient diagram
 
@@ -153,14 +157,11 @@ For a morphism `f : X ⟶ Y` of scaled levels (`CMScaledLevel D ρ p`) and stage
   `(cmHarrisCoefficientSystem ... X.level ρ p ℓ hℓ existence geometry (hRigid _)).obj k`.
   Its transition for a morphism `(f, k' ≤ k)` is `cmHarrisTransportSheafMap`. Its
   identity and composition laws are `cmHarrisTransportSheafMap_id` and
-  `cmHarrisTransportSheafMap_comp`, matched with `diagramRestrictionId` and
-  `diagramRestrictionComp`. Restricted to the identity transporters of a level
-  and varying stages, the transitions are transport maps whose coefficient maps
-  are the transitions of the torsion system.
-
-Three declarations raise the heartbeat limit to a finite value:
-`cmNormalTransportToSource_comp` (1,600,000), `cmHarrisTransportSheafMap_comp` and
-`cmHarrisScaledCoefficientDiagram` (3,200,000 each).
+  `cmHarrisTransportSheafMap_comp`. The composition proof uses
+  `diagramRestrictionComp_app_comp` to reassociate the composite restriction
+  comparison with the coefficient map. Restricted to the identity transporters
+  of a level and varying stages, the transitions are transport maps whose
+  coefficient maps are the transitions of the torsion system.
 
 ## Scope
 

@@ -199,3 +199,8 @@ form invariant under the finite adelic group
 positive definite form on the local component
 (`CuspidalSpectralPresentation.localUnitaryForm`); so the component is unitarizable and the
 bound and the adjoint property of `sphericalCharacterPackage` apply.
+
+`localSphericalCharacter` and `localTowerSphericalCharacter` take a specified
+actual spherical spectrum with irreducibility and admissibility of the local
+component. These forms give the same character and operator identities for the
+specified spectrum. Their bounds and star identities apply given unitarizability.

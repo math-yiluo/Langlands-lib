@@ -14,9 +14,9 @@ open scoped CategoryTheory.MonObj ValuativeRel
 open Langlands.GroupScheme Langlands.GroupScheme.GaloisPointComparison
 open Langlands.Geometry.Building Langlands.LocalGalois.Separable
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1600000
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
+set_option maxHeartbeats 400000
 
 namespace Langlands.Geometry.Building.UnramifiedZeroDatum
 
@@ -151,14 +151,10 @@ theorem exists_incidentFacet_quotientImage_eq_descendedCocharacter
             ((CommGroupScheme.groupHom (T.cocharacterSpecialization cup) ≫
               T.specialFibreInclusion) ≫
                 (Q.baseChange (fixedFieldIntegers F) (inertiaFixedField F)).projection) := by
-  dsimp only
+  intro D T cup
   let Fc := B.buildingFacetAt (B.apartmentMap x)
-  let D := (M.model Fc).baseChange (fixedFieldIntegers F) (inertiaFixedField F)
   have hN := M.unramified_apartmentPointCharacterization
     B C E e a hD hcommon hequiv hap hfac hmodel x
-  let T := unramifiedZeroFixerIntegralSplitTorusData C E D.neutral {a x} hN
-  let cup := cocharacterLattice.baseChange
-    (algebraBaseMap F (inertiaFixedField F)) B.S c ≫ descendedTorusHom B C f
   let Qup := Q.baseChange (fixedFieldIntegers F) (inertiaFixedField F)
   obtain ⟨ε, hε, hface, himage⟩ :=
     exists_pos_incidentFacet_quotientImage_eq_parabolic
@@ -204,6 +200,7 @@ theorem exists_incidentFacet_quotientImage_eq_descendedCocharacter
     exact h
   exact ⟨ε, hε, Fd, rfl, himage N.neutral hsource φ.neutral⟩
 
+set_option cleanup.letToHave false in
 /-- Actual supplied facet-model attainment for every cocharacter of the
 downstairs apartment torus with its generic upstairs factorization. -/
 def HasDescendedCocharacterQuotientAttainment : Prop :=
@@ -236,7 +233,9 @@ theorem hasDescendedCocharacterQuotientAttainment :
     HasDescendedCocharacterQuotientAttainment
       B C E e a hD hcommon hequiv hap hfac M hmodel := by
   intro f hf x Q hQ c
-  exact M.exists_incidentFacet_quotientImage_eq_descendedCocharacter
-    B C E e a hD hcommon hequiv hap hfac hmodel f hf x Q hQ c
+  with_reducible
+    exact @exists_incidentFacet_quotientImage_eq_descendedCocharacter
+      F inferInstance inferInstance inferInstance inferInstance G inferInstance
+      B C E e a hD hcommon hequiv hap hfac M hmodel f hf x Q hQ c
 
 end Langlands.BruhatTits.IntegralModels.FacetModelData

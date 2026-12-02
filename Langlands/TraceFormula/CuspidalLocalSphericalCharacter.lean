@@ -255,7 +255,7 @@ private theorem packageAt_of_eq {w : FinitePlace K} {r : ℕ}
 
 /-- The spherical character of a local realization at a place `w`, for the canonical
 packaging of the completion at `w`. -/
-private theorem exists_character_field {w : FinitePlace K} {r : ℕ}
+theorem localSphericalCharacter {w : FinitePlace K} {r : ℕ}
     (S : LocalRealization K (r + 1) w) (hI : S.IsIrreducible) (hA : S.IsAdmissible)
     (s : Eigenvalues (r + 1)) (hs : S.HasSphericalHeckeSpectrum s)
     (unitary : Prop) (hu : unitary → IsUnitarizable S.representation) :
@@ -275,7 +275,7 @@ private theorem exists_character_field {w : FinitePlace K} {r : ℕ}
 
 /-- The spherical character of a local realization at a place `q` of `L` above a place `v`
 of `K`, for the packaging of the completion at `q` through the completion at `v`. -/
-private theorem exists_character_tower {L : Type u} [Field L] [NumberField L] [Algebra K L]
+theorem localTowerSphericalCharacter {L : Type u} [Field L] [NumberField L] [Algebra K L]
     (v : FinitePlace K) (q : FinitePlace L) [q.asIdeal.LiesOver v.asIdeal] {r : ℕ}
     (S : LocalRealization L (r + 1) q) (hI : S.IsIrreducible) (hA : S.IsAdmissible)
     (s : Eigenvalues (r + 1)) (hs : S.HasSphericalHeckeSpectrum s)
@@ -343,7 +343,7 @@ central character gives an invariant positive definite form on the component. -/
 theorem cuspidalLocalSphericalCharacter :
     CuspidalLocalSphericalCharacterStatement.{u, uW} := by
   intro K _ _ _ r R D w hw
-  exact exists_character_field (D.localComponent w)
+  exact localSphericalCharacter (D.localComponent w)
     ((D.presentation.localComponent_isIrreducible_iff D.finiteSlice.nonzero w).mpr
       (D.unramified.irreducible w hw))
     ((D.presentation.localComponent_isAdmissible_iff D.finiteSlice.nonzero w).mpr
@@ -396,7 +396,7 @@ theorem cuspidalTowerSphericalCharacter :
     CuspidalTowerSphericalCharacterStatement.{u, uW} := by
   intro K L _ _ _ _ _ _ r R D v q hq
   have : q.1.asIdeal.LiesOver v.asIdeal := q.2
-  exact exists_character_tower v q.1 (D.localComponent q.1)
+  exact localTowerSphericalCharacter v q.1 (D.localComponent q.1)
     ((D.presentation.localComponent_isIrreducible_iff D.finiteSlice.nonzero q.1).mpr
       (D.unramified.irreducible q.1 hq))
     ((D.presentation.localComponent_isAdmissible_iff D.finiteSlice.nonzero q.1).mpr

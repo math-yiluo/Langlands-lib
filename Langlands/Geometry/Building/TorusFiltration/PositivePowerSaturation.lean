@@ -27,7 +27,9 @@ local notation "p" => ringChar κ
 local notation "P" => minimalCongruentPoints F T hT
 
 set_option maxHeartbeats 1300000 in
-private theorem exists_pPower_mem_of_mem_plus {x : rationalPoints T.toGrp}
+/-- A point in the positive union has a power of residue-characteristic exponent
+in any specified finite-depth term. -/
+theorem exists_pPower_mem_minimalCongruentPoints_of_mem_plus {x : rationalPoints T.toGrp}
     (hx : x ∈ minimalCongruentPlus F T hT 0) (r : ℝ≥0) :
     ∃ n : ℕ, x ^ (p ^ n) ∈ P r := by
   obtain ⟨s, hs⟩ := Set.mem_iUnion.mp hx
@@ -67,7 +69,7 @@ can be checked after raising to an exponent prime to the residue characteristic.
 theorem minimalCongruentPoints_mem_of_coprime_pow {x : rationalPoints T.toGrp}
     (hx : x ∈ minimalCongruentPlus F T hT 0) (r : ℝ≥0)
     {m : ℕ} (hm : m.Coprime p) (hxm : x ^ m ∈ P r) : x ∈ P r := by
-  obtain ⟨n, hxn⟩ := exists_pPower_mem_of_mem_plus F T hT hx r
+  obtain ⟨n, hxn⟩ := exists_pPower_mem_minimalCongruentPoints_of_mem_plus F T hT hx r
   have hc : IsCoprime (m : ℤ) ((p ^ n : ℕ) : ℤ) :=
     Int.isCoprime_iff_nat_coprime.mpr (by simpa using hm.pow_right n)
   obtain ⟨a, b, hab⟩ := hc

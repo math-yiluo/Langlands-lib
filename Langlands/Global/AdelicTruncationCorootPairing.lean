@@ -22,7 +22,7 @@ variable {F : Type} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCa
   (fam : StandardParabolicFamily F G) (Q : StandardIndex F G fam.i fam.ν)
 
 omit [NumberField F] in
-private theorem chamberEmbedding_eq_torusRestrictReal
+theorem chamberEmbedding_apply_eq_torusRestrictReal
     (x : RealCharacterParameter F (fam.P Q)) :
     fam.chamberEmbedding Q x = fam.torusRestrictReal Q x := by
   induction x using TensorProduct.inductionOn with
@@ -67,7 +67,7 @@ theorem relativeCorootDuality : fam.RelativeCorootDualityStatement Q := by
   obtain ⟨_, _, r, _, _, hr, _⟩ := (fam.isCompatible Q).levi.exists_unipotentRadical_retraction
   let x := rationalCharacterRestrictReal r m
   have hx : fam.chamberEmbedding Q x = w := by
-    rw [chamberEmbedding_eq_torusRestrictReal]
+    rw [chamberEmbedding_apply_eq_torusRestrictReal]
     change rationalCharacterRestrictReal (fam.torus Q ≫ fam.l Q)
       (rationalCharacterRestrictReal r m) = _
     rw [rationalCharacterRestrictReal_comp_apply, Category.assoc, hr, Category.comp_id, hm]

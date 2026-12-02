@@ -13,7 +13,7 @@ open Langlands.Scheme.Modules
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -42,28 +42,50 @@ lemma realization_modHom_mapComp'_inv {X Y Z : Scheme.{u}} (g : X ⟶ Y) (u : Y 
   rw [← cancel_mono (UnitCocycleDescentUniqueness.compIso g u u' h (mod M)).inv, ← h1]
   simp
 
-set_option maxHeartbeats 4000000 in
+private lemma realization_modHom_mapComp'_hom {X Y Z : Scheme.{u}} (g : X ⟶ Y) (u : Y ⟶ Z)
+    (u' : X ⟶ Z) (h : g ≫ u = u') (hp : u.op.toLoc ≫ g.op.toLoc = u'.op.toLoc)
+    (M : pseudofunctor.{u}.obj (.mk (op Z))) :
+    moduleRealization.modHom ((pseudofunctor.{u}.mapComp' u.op.toLoc g.op.toLoc u'.op.toLoc
+      hp).hom.toNatTrans.app M) = (UnitCocycleDescentUniqueness.compIso g u u' h (mod M)).inv :=
+  modHom_mapComp'_hom g u u' h hp M
+
+/-- Compare the two isomorphisms on underlying modules through a chosen diagonal. -/
+private lemma squareIso_eq_of_modHom
+    {F : Pseudofunctor (LocallyDiscrete Scheme.{u}ᵒᵖ) Cat.{u, u + 1}} (R : ModuleRealization F)
+    {Y₀ Y₁ Y₂ Y : Scheme.{u}} {i₁ : Y₀ ⟶ Y₁} {i₂ : Y₀ ⟶ Y₂}
+    {j₁ : Y₁ ⟶ Y} {j₂ : Y₂ ⟶ Y} (w : i₁ ≫ j₁ = i₂ ≫ j₂) (Z : F.obj (.mk (op Y)))
+    (d : Y₀ ⟶ Y) (h₁ : i₁ ≫ j₁ = d) (h₂ : i₂ ≫ j₂ = d)
+    (e : (F.map i₁.op.toLoc).toFunctor.obj ((F.map j₁.op.toLoc).toFunctor.obj Z) ≅
+      (F.map i₂.op.toLoc).toFunctor.obj ((F.map j₂.op.toLoc).toFunctor.obj Z))
+    (l : R.mod ((F.map i₁.op.toLoc).toFunctor.obj ((F.map j₁.op.toLoc).toFunctor.obj Z)) ⟶
+      R.mod ((F.map d.op.toLoc).toFunctor.obj Z))
+    (r : R.mod ((F.map d.op.toLoc).toFunctor.obj Z) ⟶
+      R.mod ((F.map i₂.op.toLoc).toFunctor.obj ((F.map j₂.op.toLoc).toFunctor.obj Z)))
+    (hl : R.modHom ((F.mapComp' j₁.op.toLoc i₁.op.toLoc d.op.toLoc
+      (toLoc_comp h₁)).inv.toNatTrans.app Z) = l)
+    (hr : R.modHom ((F.mapComp' j₂.op.toLoc i₂.op.toLoc d.op.toLoc
+      (toLoc_comp h₂)).hom.toNatTrans.app Z) = r)
+    (he : R.modHom e.hom = l ≫ r) : squareIso F w Z = e := by
+  rw [squareIso_eq F w d h₁ h₂ Z]
+  apply Iso.ext
+  apply R.hom_ext
+  simpa only [Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Iso.app_hom,
+    Cat.Hom.toNatIso_inv, Cat.Hom.toNatIso_hom, R.modHom_comp, hl, hr] using he.symm
+
 /-- The overlap isomorphism of the line-bundle pseudofunctor on a commuting square of
 schemes is the published `squarePullbackIso`. -/
 lemma squareIso_pseudofunctor {Y₀ Y₁ Y₂ Y : Scheme.{u}} {i₁ : Y₀ ⟶ Y₁} {i₂ : Y₀ ⟶ Y₂}
     {j₁ : Y₁ ⟶ Y} {j₂ : Y₂ ⟶ Y} (w : i₁ ≫ j₁ = i₂ ≫ j₂) (Z : PicardGroupoid Y) :
     squareIso pseudofunctor.{u} w Z = (squarePullbackIso i₁ i₂ j₁ j₂ w).app Z := by
-  have hcomp (hp : j₂.op.toLoc ≫ i₂.op.toLoc = (i₁ ≫ j₁).op.toLoc) :
-      moduleRealization.modHom
-        ((pseudofunctor.{u}.mapComp' j₂.op.toLoc i₂.op.toLoc (i₁ ≫ j₁).op.toLoc
-          hp).hom.toNatTrans.app Z) =
-        (UnitCocycleDescentUniqueness.compIso i₂ j₂ (i₁ ≫ j₁) w.symm (mod Z)).inv :=
-    modHom_mapComp'_hom i₂ j₂ (i₁ ≫ j₁) w.symm hp Z
-  apply Iso.ext
-  apply moduleRealization.hom_ext
-  simp only [squareIso, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Iso.app_hom,
-    Cat.Hom.toNatIso_inv, Cat.Hom.toNatIso_hom, moduleRealization.modHom_comp]
-  rw [realization_modHom_mapComp'_inv i₁ j₁ (i₁ ≫ j₁) rfl]
-  rw [hcomp]
-  change _ = ((PicardGroupoid.squarePullbackIso i₁ i₂ j₁ j₂ w).hom.app Z).iso.hom.hom
-  rw [SquareGluingFullyFaithful.squarePullbackIso_app,
-    UnitCocycleDescentUniqueness.squarePullbackIso_hom_eq_compIso j₂ i₁ i₂ j₁ w (i₁ ≫ j₁) rfl
-      w.symm]
+  refine squareIso_eq_of_modHom moduleRealization w Z (i₁ ≫ j₁) rfl w.symm
+    ((squarePullbackIso i₁ i₂ j₁ j₂ w).app Z)
+    (UnitCocycleDescentUniqueness.compIso i₁ j₁ (i₁ ≫ j₁) rfl (mod Z)).hom
+    (UnitCocycleDescentUniqueness.compIso i₂ j₂ (i₁ ≫ j₁) w.symm (mod Z)).inv
+    (realization_modHom_mapComp'_inv i₁ j₁ (i₁ ≫ j₁) rfl (toLoc_comp rfl) Z)
+    (realization_modHom_mapComp'_hom i₂ j₂ (i₁ ≫ j₁) w.symm (toLoc_comp w.symm) Z) ?_
+  exact (SquareGluingFullyFaithful.squarePullbackIso_app i₁ i₂ j₁ j₂ w Z).trans
+    (UnitCocycleDescentUniqueness.squarePullbackIso_hom_eq_compIso j₂ i₁ i₂ j₁ w (i₁ ≫ j₁) rfl
+      w.symm (mod Z))
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) {T₀ T₁ T₂ T : Over S}
   {i₁ : T₀ ⟶ T₁} {i₂ : T₀ ⟶ T₂} {j₁ : T₁ ⟶ T} {j₂ : T₂ ⟶ T}
@@ -77,7 +99,6 @@ lemma squareIso_relative (w : i₁ ≫ j₁ = i₂ ≫ j₂) (Z : PicardGroupoid
         (relativeSquare_comm f i₁ i₂ j₁ j₂ w)).app Z :=
   (squareIso_comp (relativeSpace f) pseudofunctor.{u} w Z).trans (squareIso_pseudofunctor _ Z)
 
-set_option maxHeartbeats 4000000 in
 /-- If the published comparison functor of a square of test objects is an equivalence,
 morphisms of the relative Picard pseudofunctor glue uniquely along the square. -/
 theorem isSquareHomGluing_of_isEquivalence (w : i₁ ≫ j₁ = i₂ ≫ j₂)
@@ -97,7 +118,6 @@ theorem isSquareHomGluing_of_isEquivalence (w : i₁ ≫ j₁ = i₂ ≫ j₂)
   · exact h₁
   · exact h₂
 
-set_option maxHeartbeats 4000000 in
 /-- If the published comparison functor of a square of test objects is an equivalence,
 objects of the relative Picard pseudofunctor glue along the square. -/
 theorem isSquareEffective_of_isEquivalence (w : i₁ ≫ j₁ = i₂ ≫ j₂)

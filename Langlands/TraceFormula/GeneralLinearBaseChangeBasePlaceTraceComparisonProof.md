@@ -54,9 +54,10 @@ is the one of `generalLinearBaseChangeTraceComparison` (module
   `Langlands.TraceFormula.GeneralLinearBaseChangeNormPairing`), the centralizer isomorphism
   `exists_baseChangeCentralizerEquiv`, `isRegularSemisimple_of_localProjection_rational` and
   `centralizer_commutative_of_isRegularSemisimple` (module
-  `Langlands.TraceFormula.GeneralLinearBaseChangeCentralizerEquiv`), `orbitalMatch_toMonoidHom`
-  and `baseChange_orbitalIntegral_eq_zero` (module
-  `Langlands.TraceFormula.GeneralLinearBaseChangeTermMatching`), and the pairing theorem
+  `Langlands.TraceFormula.GeneralLinearBaseChangeCentralizerEquiv`),
+  `termMatches_of_centralizerEquiv` (module `Langlands.TraceFormula.CentralizerTermMatching`),
+  `baseChange_orbitalIntegral_eq_zero` (module `Langlands.TraceFormula.GeneralLinearBaseChangeTermMatching`),
+  and the pairing theorem
   `geometricExpansion_eq_mul_of_termPairing_continuousMulEquiv` (module
   `Langlands.TraceFormula.BaseChangeTermPairing`).
 
@@ -127,9 +128,9 @@ is computed entrywise.
 - `baseChange_termMatch_basePlace`: under `BaseChangeBasePlaceOrbitalMatching`, at a related
   pair `(r, q)` with `q` regular elliptic at `v`, the twisted and ordinary terms match in both
   directions (`TwistedTermMatchesOrdinaryTerm` and `OrdinaryTermMatchesTwistedTerm`). The
-  argument is that of `baseChange_termMatch`. Measure data are transported along `e` and its
-  inverse (`exists_twistedGeometricMeasures_map`), and `orbitalMatch_toMonoidHom` turns the
-  hypothesis into equality of orbital integrals.
+  lemma `termMatches_of_centralizerEquiv` transports the measure data along `e` and its
+  inverse. It applies the matching hypothesis to the related choices of measures and gives
+  equality of orbital integrals with the factor `c`.
 
 ## Proof of `generalLinearBaseChangeBasePlaceTraceComparison`
 
@@ -142,8 +143,9 @@ equal.
    `φ¹(x⁻¹ r θ(x)) ≠ 0` for some `x`, the component of `r` at `v` is σ_v-elliptic
    (`isSigmaElliptic_atPlace_of_positiveAverage_ne_zero`, from the statement's support
    hypothesis on `φ`).
-2. **The two trace formulas.** `generalLinearRationalEllipticTwistedTraceFormula` is applied to
-   the `Wₙ` data and `φ₁`, `φ₂`. Its support hypothesis asks that every rational point
+2. **The two trace formulas.** The proof uses the affineness of the structural morphism and
+   smoothness from `hW` to obtain affineness and local finite type for `Wₙ`. It applies
+   `generalLinearRationalEllipticTwistedTraceFormula` to the `Wₙ` data and `φ₁`, `φ₂`. Its support hypothesis asks that every rational point
    contributing to the twisted side be rationally σ-elliptic. That follows from step 1 and
    `weilGeneralLinearRationalSigmaEllipticity`. The theorem gives `hΘ`, `hΘμ`, integrability
    `hφ`, trace class, and a family `r : Fin m → rationalNormOneSubgroup K Wₙ` of pairwise
@@ -182,11 +184,6 @@ equal.
    `isConjugate_of_baseChangeNormRelated` (module
    `Langlands.TraceFormula.GeneralLinearBaseChangeNormPairing`). Its conclusion is
    `tr (R(φ) ∘ I_θ) = c · tr R(f)`.
-
-The main theorem is elaborated with `maxHeartbeats 24000000` and `maxRecDepth 4000`. It also
-sets `backward.isDefEq.respectTransparency.types false`, the option under which the Library
-proves `bundledGeometricTraceSum`. The centralizer and matching lemmas use finite raised
-heartbeat limits.
 
 ## Sources
 

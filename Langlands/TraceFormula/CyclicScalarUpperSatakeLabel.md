@@ -117,3 +117,8 @@ function acts on `P.localComponent q` as a spherical scalar. Then
 The proof is elaborated with `AffineWeil.groupScheme` locally irreducible, which keeps the
 unification of the Weil group scheme in the identification above short; the statement is a
 separate definition elaborated without that attribute.
+
+`cyclicScalarUpperExternalEquiv` gives the local factor equivalence at any finite
+place where the presented factors are irreducible and admissible. It applies the
+occurrence and uniqueness argument described above, prior to the use of spherical
+characters.

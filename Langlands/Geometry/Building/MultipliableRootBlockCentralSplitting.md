@@ -16,17 +16,26 @@ The formulation and proofs are internal to the Library.
 
 ## Contents
 
-- `hasMoyPrasadQuotientIso_of_centralProduct`: an abstract group-theoretic criterion. The data
+- `HasMoyPrasadQuotientIsoOnProducts` asks for a surjective homomorphism from the
+  depth-`r` subgroup to the additive lattice quotient, written multiplicatively, with kernel
+  the depth-`s` subgroup restricted to the domain. Its representative equation gives the
+  value on each factorization `a b` whenever the sum of its two coordinates lies in the
+  numerator lattice.
+- `hasMoyPrasadQuotientIsoOnProducts_of_centralProduct` proves this formula by an abstract
+  group-theoretic criterion. The data
   are subgroups `W ≤ U` of a group with `W` commuting with `U`, and `H₁ = A₁B₁ ⊇ H₂ = A₂B₂` with
   `A₂ ≤ A₁ ≤ U` and `B₂ ≤ B₁ ≤ W`. Let `θV` be additive on `U` with kernel `W` there, `θW`
   additive and injective on `W`, and `θV(U) ∩ θW(W) = 0` (in the form `hdisj`). If
-  `A₁ ∩ W ⊆ B₂` and `gᵢ = θV(Aᵢ) + θW(Bᵢ)`, then `HasMoyPrasadQuotientIso H₁ H₂ g₁ g₂`. The map
+  `A₁ ∩ W ⊆ B₂` and `gᵢ = θV(Aᵢ) + θW(Bᵢ)`, the criterion gives
+  `HasMoyPrasadQuotientIsoOnProducts`. The map
   `a b ↦ θV(a) + θW(b) mod g₂` is well defined: if `a b = a' b'`, then `a'⁻¹ a ∈ A₁ ∩ W ⊆ B₂`,
   and the difference of the two values lies in `θW(B₂)`. It is a surjective homomorphism, by
   centrality of `W` and additivity. Its kernel is `H₂`. Suppose `θV(a₀) + θW(b₀) = θV(a) + θW(b)`
   with `a ∈ A₂`, `b ∈ B₂`. Then `θV(a⁻¹a₀) + θW(b⁻¹b₀) = 0`. Disjointness and injectivity give
   `b₀ = b` and `θV(a⁻¹a₀) = 0`, so `a⁻¹a₀ ∈ A₁ ∩ W ⊆ B₂`. Hence
   `a₀b₀ = a · (a⁻¹a₀ b₀) ∈ A₂B₂`.
+- `hasMoyPrasadQuotientIso_of_centralProduct` uses the homomorphism, surjectivity and kernel
+  from the criterion to give `HasMoyPrasadQuotientIso`.
 - `ParahoricBuildingData.rootGroupPoints_two_nsmul_le`: `U_{2a}(F) ⊆ U_a(F)`.
 - `ParahoricBuildingData.mem_filtration_two_nsmul_iff`: for `g ∈ U_{2a}(F)`,
   `g ∈ U_{a,x,r} ↔ g ∈ U_{2a,x,2r}`. This is axiom V 4 (`IsRootDatumValuation.double`,

@@ -99,8 +99,10 @@ points `E.zeroPoints ⊓ C.pointwiseFixer (e '' F)`. Each field of
   `henselianLocalRing_integer` (module `DepthZeroInduction`). The inclusion of
   positive subgroups is `UnramifiedFacetPositiveRadicalStatement`.
 
-Elaborating the applications of the six statements, with their long
-preambles, needs a heartbeat budget of 4,000,000, set locally on the theorem.
+The proof specializes the five facet statements to the common building and
+descent data before assembling the facets record. Each field uses the relevant
+specialized statement with the two models of the supplied facets, the chosen
+quotients and the torus of the given translated chart where applicable.
 
 ## Provenance
 

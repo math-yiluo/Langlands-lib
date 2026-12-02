@@ -19,7 +19,7 @@ set_option maxHeartbeats 1200000 in
 satisfying the one-group axioms. -/
 theorem depthZeroConsumer : DepthZeroConsumerStatement.{u} := by
   intro F _ _ _ _ G _ hG D hD
-  dsimp only
+  dsimp only [KPBuildingDatum.DepthZeroConclusions]
   let : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
   let : Smooth G.X.hom := hG.smooth
   let : TopologicalSpace (rationalPoints G) := rationalPointTopology F G.X

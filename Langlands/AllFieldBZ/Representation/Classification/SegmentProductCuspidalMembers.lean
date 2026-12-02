@@ -1,0 +1,125 @@
+import Langlands.Algebra.MultisetOfFn
+import Langlands.AllFieldBZ.Representation.Classification.SegmentProductDatum
+import Langlands.AllFieldBZ.Representation.Classification.SegmentCuspidalContent
+import Langlands.AllFieldBZ.Representation.Classification.SupercuspidalSupport
+import Langlands.AllFieldBZ.Representation.Parabolic.OrderedProductRegroupingProof
+
+/-! # The ordered cuspidal members of a segment product -/
+
+noncomputable section
+
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace Langlands.AllFieldBZ.Classification.SegmentProductCuspidalEmbedding
+
+open CategoryTheory Langlands.GeneralLinear Langlands.Geometric LocalFieldPackage.TopologicalData
+open Langlands.Classification.SegmentProductCuspidalEmbedding (ofFn_multiset_eq_sum)
+
+universe uF uV
+
+variable {F : LocalFieldPackage.{uF}} (T : F.TopologicalData)
+
+/-! ## The members of a segment product -/
+
+variable {T}
+
+/-- Each segment block is refined into its members. -/
+def memberRefinement {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n) :
+    BlockRefinement d.shape :=
+  fun j => BlockShape.uniform (d.segments j).length (d.segments j).rank
+    (d.segments j).rank_pos
+
+/-- All members of all segments, in order. -/
+def memberFamily {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n) :
+    Fin (d.shape.flatten (memberRefinement d)).length → CuspidalDatum.{uV, uF} T :=
+  fun k =>
+    let q := (d.shape.flattenBlockEquiv (memberRefinement d)).symm k
+    (d.segments q.1).member q.2.val
+
+theorem memberFamily_sum {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n) :
+    ∑ k, (memberFamily d k).rank = n :=
+  (d.shape.flatten (memberRefinement d)).sum_eq
+
+/-- Twists of supplied representatives of the bases. -/
+def memberRepresentatives {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n)
+    (A : letI := T.topology
+      ∀ j, SupercuspidalRep.{uF, uV} (F := F.Carrier) (n := (d.segments j).rank)) :
+    letI := T.topology
+    ∀ k, SupercuspidalRep.{uF, uV} (F := F.Carrier) (n := (memberFamily d k).rank) :=
+  letI := T.topology
+  fun k =>
+    let q := (d.shape.flattenBlockEquiv (memberRefinement d)).symm k
+    T.segmentFactor (d.segments q.1) (A q.1) q.2
+
+theorem memberRepresentatives_represent {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n)
+    (A : letI := T.topology
+      ∀ j, SupercuspidalRep.{uF, uV} (F := F.Carrier) (n := (d.segments j).rank))
+    (hA : ∀ j, (d.segments j).base.IsRepresentedBy (A j)) :
+    ∀ k, (memberFamily d k).IsRepresentedBy (memberRepresentatives d A k) := by
+  let := T.topology
+  intro k
+  let q := (d.shape.flattenBlockEquiv (memberRefinement d)).symm k
+  exact T.segmentFactor_isRepresentedBy (d.segments q.1) (hA q.1) q.2
+
+variable (T) in
+private def memberRankIso {ι : Type} (r : ι → ℕ)
+    (σ : letI := T.topology
+      ∀ i, SmoothRep.{0, uF, uV} ℂ (GeneralLinear (r i) F.Carrier))
+    {i j : ι} (h : i = j) :
+    letI := T.topology
+    (congrArg r h ▸ σ i) ≅ σ j := by
+  subst j
+  exact Iso.refl _
+
+/-- The supercuspidal product of all members is the product of the segment
+inductions. -/
+theorem memberInducedIso {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n)
+    (A : letI := T.topology
+      ∀ j, SupercuspidalRep.{uF, uV} (F := F.Carrier) (n := (d.segments j).rank)) :
+    letI := T.topology
+    Nonempty (T.cuspidalProductInduced (memberFamily d) (memberFamily_sum d)
+      (memberRepresentatives d A) ≅
+      (T.normalizedProductInductionFunctor d.shape).obj
+        (fun j => T.segmentInduced (d.segments j) (A j))) := by
+  let := T.topology
+  let S := memberRefinement d
+  let B := d.shape.flatten S
+  let e := d.shape.flattenBlockEquiv S
+  let σ : ∀ k, SmoothRep.{0, uF, uV} ℂ (GeneralLinear (B.size k) F.Carrier) :=
+    fun k => (memberRepresentatives d A k).obj
+  let h (q : (j : Fin d.shape.length) × Fin (S j).length) :
+      (S q.1).size q.2 = B.size (e q) :=
+    (d.shape.flatten_size_flattenBlockEquiv S q).symm
+  obtain ⟨ereg⟩ := Parabolic.orderedProductRegrouping.{uF, uV} F T
+    n B d.shape S e h (fun j k x => d.shape.index_index_eq_flatten S ⟨j, k⟩ x) σ
+  refine ⟨ereg ≪≫ (T.normalizedProductInductionFunctor d.shape).mapIso
+    (Pi.isoMk fun j => ?_)⟩
+  apply (T.normalizedProductInductionFunctor (S j)).mapIso
+  apply Pi.isoMk
+  intro k
+  exact memberRankIso T
+    (fun q : (j : Fin d.shape.length) × Fin (S j).length => (S q.1).size q.2)
+    (fun q => (T.segmentFactor (d.segments q.1) (A q.1) q.2).obj)
+    (e.symm_apply_apply ⟨j, k⟩)
+
+theorem memberFamily_content {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n) :
+    (List.ofFn (memberFamily d) : Multiset _) = d.multisegment.cuspidalContent := by
+  let S := memberRefinement d
+  let e := d.shape.flattenBlockEquiv S
+  calc
+    (List.ofFn (memberFamily d) : Multiset _) =
+        ∑ k, ({memberFamily d k} : Multiset _) := ofFn_multiset_eq_sum _
+    _ = ∑ q : (j : Fin d.shape.length) × Fin (S j).length,
+        ({(d.segments q.1).member q.2.val} : Multiset _) :=
+      Fintype.sum_equiv e.symm _ _ (fun _ => rfl)
+    _ = ∑ j, ∑ k : Fin (S j).length,
+        ({(d.segments j).member k.val} : Multiset _) :=
+      Fintype.sum_sigma' (fun j (k : Fin (S j).length) =>
+        ({(d.segments j).member k.val} : Multiset _))
+    _ = ∑ j, (d.segments j).cuspidalContent :=
+      Finset.sum_congr rfl (fun j _ => (ofFn_multiset_eq_sum _).symm)
+    _ = d.multisegment.cuspidalContent := by
+      simp only [SegmentProductDatum.multisegment, Multisegment.cuspidalContent,
+        Multiset.map_coe, List.map_ofFn, Multiset.sum_coe, List.sum_ofFn, Function.comp_apply]
+
+end Langlands.AllFieldBZ.Classification.SegmentProductCuspidalEmbedding

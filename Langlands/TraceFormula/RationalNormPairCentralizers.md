@@ -76,8 +76,9 @@ places are treated in the same way with
 `cyclicWeilAdelicMap_finiteProjection` and `finiteTensorMap_one_tmul`.
 The two projection formulas are in the module `WeilAdelicLocalCoordinates`.
 
-`rationalNormPairCentralizers` proves the statement. Item 1 is the lemma
-above applied to `qW`, and item 2 is
+`rationalNormPairCentralizers` uses affineness and local finite type for the
+Weil restriction to compare its norm-one points and their centralizers.
+Item 1 uses the lemma above at `qW`, and item 2 uses
 `GeneralLinearGroupPoints.adelicHomeomorph_rational` applied to `qG`. With
 these two coordinate identities, `baseChangeNormRelated_iff` turns the
 association of `delta` and `gamma` into item 3. By item 2 and
@@ -87,8 +88,9 @@ image of `gamma` in `GL_n(K_v)`, which is regular elliptic, so
 `exists_baseChangeCentralizerEquiv`, applied with the cyclicity hypothesis,
 the two coordinate identities, the conjugating matrix of item 3 and the
 regular semisimplicity of `gamma`, gives an isomorphism of topological groups from
-the twisted centralizer of `rW` to the centralizer of `rG`; an injective
-multiplicative map into a commutative group has commutative source.
+the twisted centralizer of `rW` to the centralizer of `rG`. The lemma
+`centralizer_mul_comm_of_equiv` uses multiplicativity to compare the two
+products after mapping, and uses injectivity to conclude commutativity.
 
 ## Sources
 

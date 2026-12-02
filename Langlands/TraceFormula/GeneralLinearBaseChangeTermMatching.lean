@@ -1,4 +1,5 @@
 import Langlands.TraceFormula.GeneralLinearBaseChangeCentralizerEquiv
+import Langlands.TraceFormula.CentralizerTermMatching
 
 /-!
 # Matching geometric terms of `Res_{L/K} GL_n` and `GL_n`
@@ -183,8 +184,23 @@ theorem orbitalMatch_toMonoidHom {H G : Type*} [Group H] [Group G]
           twistedOrbitalIntegral θ.toMonoidHom δ νr φ = c * orbitalIntegral δ' νq f :=
   @h
 
+omit [NumberField K] [NumberField L] in
+private theorem termMatchingWeilAffine : IsAffine (Wₙ).X.left := inferInstance
+
+omit [NumberField K] [NumberField L] in
+private theorem termMatchingWeilFiniteType : LocallyOfFiniteType (Wₙ).X.hom := inferInstance
+
+attribute [local irreducible] normOneSubgroup rationalNormOneSubgroup normOneAut unitGaloisAut
+  twistedCentralizer AffineWeil.corepresentableBy AffineWeil.tensorFunctor
+  Global.AdelicGroupPoints.topologicalSpace
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme
+
+attribute [local instance] termMatchingWeilAffine termMatchingWeilFiniteType
+
 set_option maxRecDepth 4000 in
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 400000 in
 /-- For rational norm-one points `r` of `Res_{L/K} GL_n` and `q` of `GL_n` with
 `Φ(N(r)) y = y ι(q)` and either regularity condition, there is a topological group isomorphism
 of the `θ`-centralizer of `r` onto the centralizer of `q` given by `x ↦ y⁻¹ x y` in adelic
@@ -224,18 +240,18 @@ theorem exists_baseChangeCentralizerEquiv_of_related (hcyc : IsCyclicAlgebra σ 
         x * x' = x' * x) ∧
       (∀ x x' : twistedCentralizer (MonoidHom.id (normOneSubgroup K GLₙ))
         (q : normOneSubgroup K GLₙ), x * x' = x' * x) := by
-  obtain ⟨a, ha⟩ := (mem_rationalNormOneSubgroup_weil_iff (r : normOneSubgroup K Wₙ)).mp r.2
-  obtain ⟨b, hb⟩ := (mem_rationalNormOneSubgroup_gl_iff (q : normOneSubgroup K GLₙ)).mp q.2
-  have hbreg := isRegularSemisimple_of_baseChangeNormRelated σ l _ _ ha.symm hb.symm hy w v hreg
-  obtain ⟨e, hcoord, hrat⟩ := exists_baseChangeCentralizerEquiv hcyc _ _ ha.symm hb.symm hy hbreg
-  have hq := centralizer_commutative_of_isRegularSemisimple (q : normOneSubgroup K GLₙ)
+  refine Exists.elim ((mem_rationalNormOneSubgroup_weil_iff (K := K) (L := L) (n := n) r.val).mp r.2) fun a ha => ?_
+  refine Exists.elim ((mem_rationalNormOneSubgroup_gl_iff (K := K) (n := n) q.val).mp q.2) fun b hb => ?_
+  have hbreg := isRegularSemisimple_of_baseChangeNormRelated (n := n) σ l r.val q.val
+    (a := a) (b := b) (y := y) ha.symm hb.symm hy w v hreg
+  refine Exists.elim (exists_baseChangeCentralizerEquiv (n := n) hcyc r.val q.val
+    (a := a) (b := b) (y := y) ha.symm hb.symm hy hbreg) fun e he => ?_
+  have hq := centralizer_commutative_of_isRegularSemisimple (K := K) (n := n) q.val (b := b)
     hb.symm hbreg
-  refine ⟨e, fun x => ?_, hrat, mul_comm_of_mulEquiv' e.toMulEquiv hq, hq⟩
-  rw [← adelicCoefficientExtension_apply]
-  exact hcoord x
+  exact ⟨e, he.1, he.2, mul_comm_of_mulEquiv' e.toMulEquiv hq, hq⟩
 
 set_option maxRecDepth 4000 in
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 400000 in
 /-- A rational norm-one point of `Res_{L/K} GL_n` whose norm is regular elliptic at a finite
 place of `L` admits measures for its geometric term. -/
 theorem nonempty_twistedGeometricMeasures_baseChange (hcyc : IsCyclicAlgebra σ l)
@@ -255,7 +271,7 @@ theorem nonempty_twistedGeometricMeasures_baseChange (hcyc : IsCyclicAlgebra σ 
     (isDiscrete_rationalNormOneSubgroup K Wₙ) (Θₙ).continuous hcr
 
 set_option maxRecDepth 4000 in
-set_option maxHeartbeats 10000000 in
+set_option maxHeartbeats 400000 in
 /-- Matching of the geometric terms at related rational points. Assume that the twisted
 orbital integral of `φ¹` at `r` equals `c` times the orbital integral of `f¹` at `q` whenever
 the centralizer measures correspond under an isomorphism of the form `x ↦ y⁻¹ x y`. Then
@@ -283,55 +299,18 @@ theorem baseChange_termMatch (hcyc : IsCyclicAlgebra σ l)
       OrdinaryTermMatchesTwistedTerm (rationalNormOneSubgroup K Wₙ)
         (rationalNormOneSubgroup K GLₙ) (Θₙ).toMonoidHom Measure.haar Measure.haar φOne fOne c
         (r : normOneSubgroup K Wₙ) (q : normOneSubgroup K GLₙ) := by
-  obtain ⟨y, hy⟩ := hA
-  obtain ⟨e, hcoord, hrat, hcr, hcq⟩ :=
-    exists_baseChangeCentralizerEquiv_of_related hcyc r q y hy w v hreg
-  have hM0 := hM (r : normOneSubgroup K Wₙ) r.2 (q : normOneSubgroup K GLₙ) q.2 y hy hreg
-  have hM' := orbitalMatch_toMonoidHom (Θₙ) (r : normOneSubgroup K Wₙ)
-      (q : normOneSubgroup K GLₙ) Measure.haar Measure.haar φOne fOne c
-      (fun g x => Matrix.GeneralLinearGroup.map (adeleInclusion (K := K) (L := L))
-          (GeneralLinearGroupPoints.adelicHomeomorph K n (g : AdelicGroupPoints K GLₙ)) =
-        (AdelicGL.rational L n y)⁻¹ * cyclicWeilAdelicMap K L n (x : AdelicGroupPoints K Wₙ) *
-          AdelicGL.rational L n y)
-      hM0 e.toMulEquiv hcoord
-  constructor
-  · intro d
-    obtain ⟨d', hd'c, hd'r⟩ := exists_twistedGeometricMeasures_map
-      (Measure.haar : Measure (normOneSubgroup K GLₙ)) continuous_id e hrat hcq d
-    refine ⟨d', hd'r.symm, ?_⟩
-    have := d.rightInvariant
-    have := d.finiteOnCompacts
-    have := d.openPos
-    have := d'.rightInvariant
-    exact hM' d.centralizer d.orbital d.orbital_compatible d'.centralizer d'.orbital hd'c.symm
-      d'.orbital_compatible
-  · intro d'
-    have hrat' (z : twistedCentralizer (MonoidHom.id (normOneSubgroup K GLₙ))
-        (q : normOneSubgroup K GLₙ)) :
-        (e.symm z : normOneSubgroup K Wₙ) ∈ rationalNormOneSubgroup K Wₙ ↔
-          (z : normOneSubgroup K GLₙ) ∈ rationalNormOneSubgroup K GLₙ := by
-      rw [← hrat (e.symm z), e.apply_symm_apply]
-    obtain ⟨d, hdc, -⟩ := exists_twistedGeometricMeasures_map
-      (Measure.haar : Measure (normOneSubgroup K Wₙ)) (Θₙ).continuous e.symm hrat' hcr d'
-    refine ⟨d, ?_⟩
-    have := d.rightInvariant
-    have := d.finiteOnCompacts
-    have := d.openPos
-    have := d'.rightInvariant
-    have hmap : d.centralizer.map e.toMulEquiv = d'.centralizer := by
-      change d.centralizer.map e = d'.centralizer
-      have hm1 : Measurable ⇑e := e.continuous.measurable
-      have hm2 : Measurable ⇑e.symm := e.symm.continuous.measurable
-      ext s hs
-      rw [hdc, Measure.map_apply hm1 hs, Measure.map_apply hm2 (hm1 hs)]
-      congr 1
-      ext z
-      simp only [Set.mem_preimage, ContinuousMulEquiv.apply_symm_apply]
-    exact hM' d.centralizer d.orbital d.orbital_compatible d'.centralizer d'.orbital hmap
-      d'.orbital_compatible
+  refine Exists.elim hA fun y hy => ?_
+  exact termMatches_of_centralizerEquiv (rationalNormOneSubgroup K Wₙ)
+    (rationalNormOneSubgroup K GLₙ) (Θₙ) r.val q.val Measure.haar Measure.haar φOne fOne c
+    (fun g x => Matrix.GeneralLinearGroup.map (adeleInclusion (K := K) (L := L))
+        (GeneralLinearGroupPoints.adelicHomeomorph K n (g : AdelicGroupPoints K GLₙ)) =
+      (AdelicGL.rational L n y)⁻¹ * cyclicWeilAdelicMap K L n (x : AdelicGroupPoints K Wₙ) *
+        AdelicGL.rational L n y)
+    (hM r.val r.2 q.val q.2 y hy hreg)
+    (exists_baseChangeCentralizerEquiv_of_related hcyc r q y hy w v hreg)
 
 set_option maxRecDepth 4000 in
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 400000 in
 /-- Vanishing of the geometric terms at rational points of `GL_n` related to no rational
 point of `Res_{L/K} GL_n`, from the vanishing of their orbital integrals for all measures. -/
 theorem baseChange_orbitalIntegral_eq_zero (σ : L ≃ₐ[K] L) (l : ℕ)

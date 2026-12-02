@@ -72,9 +72,16 @@ local notation "Θₙ" => normOneAut K (unitGaloisAut K L GLₙ σ)
 attribute [local instance high] leftQuotientMeasurableSpace
 attribute [local instance] leftQuotient_borelSpace
 
+attribute [local irreducible] normOneSubgroup rationalNormOneSubgroup normOneAut unitGaloisAut
+  twistedCentralizer AffineWeil.corepresentableBy AffineWeil.tensorFunctor
+  Global.AdelicGroupPoints.topologicalSpace haarQuotientL2IntegratedAction
+  fullAEL2CuspidalIntegratedAction twistOperator
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme
+
 set_option maxRecDepth 4000 in
-set_option maxHeartbeats 24000000 in
-set_option backward.isDefEq.respectTransparency.types false in
+set_option maxHeartbeats 400000 in
 /-- The comparison of the simple twisted trace formula for `Res_{L/K} GL_n` with the simple
 trace formula for `GL_n`: `tr (R(φ) ∘ I_θ) = c · tr R(f)`. -/
 theorem generalLinearBaseChangeTraceComparison :
@@ -82,6 +89,12 @@ theorem generalLinearBaseChangeTraceComparison :
   intro K _ _ L _ _ _ _ σ l hσ n hPD hW TW iW hiW _ IW _ eW hcW _ hFix
     hG TG iG hiG _ IG _ eG hcG _ μW μG Θ θ Φ N incl ΦG
     φ₁ φ₂ hφ₁ hφ₂ hφP φ w hφEll f₁ f₂ hf₁ hf₂ hfP f v hfEll φOne fOne c hMatch hOff
+  let : IsAffine (Wₙ).X.left := by
+    let := hW.isAffineHom
+    exact isAffine_of_isAffineHom (Wₙ).X.hom
+  let : LocallyOfFiniteType (Wₙ).X.hom := by
+    let := hW.smooth
+    infer_instance
   dsimp only [μW] at hφ₁ hφ₂
   dsimp only [μG] at hf₁ hf₂
   have hTW := generalLinearSimpleTwistedTraceFormula K L σ l hσ n hPD hW TW iW hiW IW eW hcW

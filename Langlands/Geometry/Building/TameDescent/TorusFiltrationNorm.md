@@ -1,0 +1,5 @@
+# Positive minimal congruent terms under a closed map with a norm
+
+`minimalCongruentPoints_comap_eq_of_norm` gives the positive-depth torus comparison used in Kaletha and Prasad, *Bruhat–Tits Theory: A New Approach* (2023), Proposition 12.9.4 (printed pp. 464–465). The input is a closed map of tori with a reverse homomorphism such that their composite is a power prime to the residue characteristic.
+
+Functoriality (Proposition B.10.10) gives forward containment. In the reverse direction, applying the norm places the degree power of the original point in the required term. That term is open by the existence of its smooth integral model. The closed torus map induces a topological embedding on rational points, so an identity neighborhood in the larger torus pulls back inside the required term. Positive integer depths of the larger torus are cofinal at the identity by the congruence topology of its connected Néron model. A power of the residue characteristic puts the image point into one of these depths, and hence puts the same power of the original point into the required term. Bézout's identity for the two exponents gives the reverse containment.

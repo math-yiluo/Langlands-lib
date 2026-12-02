@@ -22,13 +22,15 @@ The local field and the complex smooth representation carriers have
 independent universes. The rational-point construction applies to connected
 reductive groups over nonarchimedean local fields of arbitrary characteristic.
 
-The two convolution-to-pairing identities are the published identities in
-`CuspidalConvolution`. In the pairing, Fubini exchanges integration over
-the group and the orbit. The pointwise VII.1.1(ii) coefficient pairing gives
-the inverse-degree product form, using the actual Fourier orbit formula.
-Hermitian symmetry gives the conjugate-first order. The density and orbit
-measure agree definitionally with the ones in the packet integral and in
-the weighted component form.
+The convolution-to-pairing identities in `CuspidalConvolution` and the
+pointwise evaluations of the two test functions express each convolution as
+a pairing with the test in the first argument. At a representative of an
+orbit point, VII.1.1(ii) identifies the pairing of the coefficient with the
+test through the actual Fourier tensor and the inverse-degree product form.
+Hermitian symmetry gives the conjugate-first order. The packet and component
+form both use the same density and normalized orbit measure. A Fubini identity
+for an integral of coefficient functions exchanges the group and orbit
+integrations and factors the density out of the inner group integral.
 
 J.-L. Waldspurger, *La formule de Plancherel pour les groupes
 p-adiques (d’après Harish-Chandra)*, Journal of the Institute of Mathematics

@@ -1,3 +1,4 @@
+import Langlands.Shimura.PEL.CoefficientDiagramRestriction
 import Langlands.Shimura.PEL.HarrisTaylorCMAnalyticCoefficientCohomology
 import Langlands.Shimura.PEL.HarrisTaylorCMAnalyticCoefficientRestriction
 import Langlands.Geometry.Analytic.SchemeAnalytificationFiniteProperness
@@ -11,7 +12,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped CategoryTheory.MonObj TensorProduct
 
 set_option autoImplicit false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -154,7 +155,6 @@ local notation "liftedRestriction" => cmFieldAnalyticLiftedCoefficientRestrictio
 
 open Langlands.Geometry.EtalePullback (restrictionCongr restrictionId restrictionComp)
 
-set_option maxHeartbeats 1800000 in
 set_option maxRecDepth 1600 in
 /-- The lifted coefficient comparison agrees with the canonical identity restrictions
 on the scheme and analytic sides. -/
@@ -182,7 +182,6 @@ theorem cmFieldAnalyticLiftedCoefficientRestrictionIso_id
   exact EtaleSite.restrictionSheafComposeIso_id (scalarLift) hAn ((anTower).map_id U)
     ((anCoefficients U hSmall R).obj P)
 
-set_option maxHeartbeats 2600000 in
 set_option maxRecDepth 2000 in
 /-- The lifted coefficient comparisons on two étale transporters compose under
 the canonical restrictions of their composite. -/
@@ -294,11 +293,13 @@ private def compactPullback (hk : Etale ((original).map k)) (hf : IsFinite ((ori
     (cmChosenPointProjection_surjective (space V)) (cmChosenPointProjection_surjective (space U))
     (levelProper k hf)
 
-local notation "levelPullback" => compactPullback D C preservation composition unitCoherence
-  associativity comparison symmetry stability square universality dualityNaturality
-  polarizationStability compatibility h htor q kLocal
+set_option quotPrecheck false in
+local notation "properRestriction" a:max src:max tgt:max he:max hf:max =>
+  etaleCompactComplexRestriction.{0, 0, 1, _} (anEtale a hSmall he) liftedRing
+    (pointField src).carrier (pointField tgt).carrier (pointAxioms src) (pointAxioms tgt)
+    (cmChosenPointProjection_surjective (space src)) (cmChosenPointProjection_surjective (space tgt))
+    (levelProper a hf)
 
-set_option maxHeartbeats 3600000 in
 /-- An original étale and finite transporter acts on compactly supported analytic
 complexes with any specified compatible map of the algebraic coefficient systems. -/
 def cmFieldAnalyticCompactComplexRestriction (hk : Etale ((original).map k))
@@ -309,10 +310,12 @@ def cmFieldAnalyticCompactComplexRestriction (hk : Etale ((original).map k))
       M ⋙ restriction ((original).map k) (ModuleCat.{0} R) ⟶ N) :
     (compactComplex U) M ⟶ (compactComplex V) N := by
   let : Etale ((original).map k) := hk
-  exact Functor.whiskerLeft (M ⋙ liftedCoefficients U) (levelPullback k hSmall R hk hf) ≫
-    Functor.whiskerRight
-      (Functor.whiskerLeft M (liftedRestriction k hSmall R hk).hom ≫
-        Functor.whiskerRight α (liftedCoefficients V)) (compactOn V)
+  let : T2Space (localizedSpaceFunctor.obj (space V)) := levelHausdorff V
+  let : T2Space (localizedSpaceFunctor.obj (space U)) := levelHausdorff U
+  exact CoefficientDiagramRestriction.map
+    (anCoefficients U hSmall R) (liftAt U) (compactOn U)
+    (anCoefficients V hSmall R) (liftAt V) (compactOn V)
+    (properRestriction k V U hk hf) (liftedRestriction k hSmall R hk).hom α
 
 local notation "compactRestriction" => cmFieldAnalyticCompactComplexRestriction D C preservation
   composition unitCoherence associativity comparison symmetry stability square universality
@@ -330,7 +333,6 @@ local notation "schemeComp" a:max b:max =>
   restrictionComp ((original).map a) (ModuleCat.{0} R) ((original).map b) ≪≫
     restrictionCongr R ((original).map_comp b a).symm
 
-set_option maxHeartbeats 2600000 in
 set_option maxRecDepth 2000 in
 /-- The identity transporter, with its canonical coefficient identification, acts
 as the identity on the whole inverse system of compactly supported complexes. -/
@@ -342,21 +344,18 @@ theorem cmFieldAnalyticCompactComplexRestriction_id (hk : Etale ((original).map 
   let : Etale ((original).map (𝟙 U)) := hk
   let : T2Space (localizedSpaceFunctor.obj (space U)) := levelHausdorff U
   let hAn := anEtale (𝟙 U) hSmall hk
-  let Δ := levelPullback (𝟙 U) hSmall R hk hf
+  let Δ := properRestriction (𝟙 U) U U hk hf
   have hD := etaleCompactComplexRestriction_id_of_eq.{0, 0, 1, w} liftedRing (pointField U).carrier
     (pointAxioms U) (cmChosenPointProjection_surjective (space U)) hAn ((anTower).map_id U)
     (levelProper (𝟙 U) hf)
-  apply NatTrans.ext
-  funext i
-  let P := M.obj i
-  let Q := (liftedCoefficients U).obj P
-  have hL := cmFieldAnalyticLiftedCoefficientRestrictionIso_id D C preservation composition
-    unitCoherence associativity comparison symmetry stability square universality dualityNaturality
-    polarizationStability compatibility h htor q kLocal hSmall R hk P
-  exact (congrArg (fun t => Δ.app Q ≫ (compactOn U).map t) hL).trans
-    (congrArg (fun t => NatTrans.app t Q) hD)
+  exact CoefficientDiagramRestriction.map_id
+    (anCoefficients U hSmall R) (liftAt U) (compactOn U) Δ
+    (liftedRestriction (𝟙 U) hSmall R hk).hom (schemeId U).hom
+    (EtaleSite.restrictionId (ModuleCat.{1} liftedRing) hAn ((anTower).map_id U)).hom hD
+    (cmFieldAnalyticLiftedCoefficientRestrictionIso_id D C preservation composition
+      unitCoherence associativity comparison symmetry stability square universality dualityNaturality
+      polarizationStability compatibility h htor q kLocal hSmall R hk) M
 
-set_option maxHeartbeats 4200000 in
 set_option maxRecDepth 2400 in
 /-- The action of a composite transporter on compactly supported complexes agrees
 with successive pullbacks whenever the algebraic coefficient maps compose. -/
@@ -389,71 +388,25 @@ theorem cmFieldAnalyticCompactComplexRestriction_comp {W : SmallCMLevel D}
   let ha := anEtale k hSmall hk
   let hb := anEtale l hSmall hl
   let hab := anEtale (l ≫ k) hSmall hkl
-  let T := etaleRestriction.{0, 0, 1} ha liftedRing
-  let S := etaleRestriction.{0, 0, 1} hb liftedRing
   let c := (EtaleSite.restrictionComp (ModuleCat.{1} liftedRing) hb ha hab
     ((anTower).map_comp l k)).hom
-  let Δ := levelPullback k hSmall R hk fk
-  let Δ' := levelPullback l hSmall R hl fl
-  let Δ₀ := levelPullback (l ≫ k) hSmall R hkl fkl
+  let Δ := properRestriction k V U hk fk
+  let Δ' := properRestriction l W V hl fl
+  let Δ₀ := properRestriction (l ≫ k) W U hkl fkl
   have hD := etaleCompactComplexRestriction_comp_of_eq.{0, 0, 1, w} hb ha liftedRing
     (pointField W).carrier (pointAxioms W) (cmChosenPointProjection_surjective (space W))
     (pointField V).carrier (pointField U).carrier (pointAxioms V) (pointAxioms U)
     (cmChosenPointProjection_surjective (space V)) (cmChosenPointProjection_surjective (space U))
     hab ((anTower).map_comp l k) (levelProper l fl) (levelProper k fk) (levelProper (l ≫ k) fkl)
-  apply NatTrans.ext
-  funext i
-  let P := M.obj i
-  let Q := (liftedCoefficients U).obj P
-  let r₁ := (liftedRestriction k hSmall R hk).hom.app P
-  let r₂ := (liftedRestriction l hSmall R hl).hom.app (N.obj i)
-  let r₂' := (liftedRestriction l hSmall R hl).hom.app ((schemeRes k).obj P)
-  let r₀ := (liftedRestriction (l ≫ k) hSmall R hkl).hom.app P
-  let m₁ := (liftedCoefficients V).map (α.app i)
-  let m₂ := (liftedCoefficients W).map (β.app i)
-  let m₀ := (liftedCoefficients W).map (coeffComposite.app i)
-  let m₂' := (liftedCoefficients W).map ((schemeRes l).map (α.app i))
-  let d := (schemeComp k l).hom.app P
-  let m := (liftedCoefficients W).map d
-  have hL : (S.map r₁ ≫ r₂') ≫ m = c.app Q ≫ r₀ :=
-    cmFieldAnalyticLiftedCoefficientRestrictionIso_comp D C preservation composition
+  exact CoefficientDiagramRestriction.map_comp
+    (anCoefficients U hSmall R) (liftAt U) (compactOn U)
+    (anCoefficients V hSmall R) (liftAt V) (compactOn V)
+    (anCoefficients W hSmall R) (liftAt W) (compactOn W)
+    Δ Δ' Δ₀ (liftedRestriction k hSmall R hk).hom (liftedRestriction l hSmall R hl).hom
+    (liftedRestriction (l ≫ k) hSmall R hkl).hom (schemeComp k l).hom c hD
+    (cmFieldAnalyticLiftedCoefficientRestrictionIso_comp D C preservation composition
       unitCoherence associativity comparison symmetry stability square universality dualityNaturality
-      polarizationStability compatibility h htor q kLocal k hSmall R l hk hl hkl P
-  have hCoeffNat : S.map m₁ ≫ r₂ = r₂' ≫ m₂' :=
-    (liftedRestriction l hSmall R hl).hom.naturality (α.app i)
-  have hi : d ≫ coeffComposite.app i = (schemeRes l).map (α.app i) ≫ β.app i :=
-    congrArg (fun t => NatTrans.app t i) hc
-  have hMap : m₂' ≫ m₂ = m ≫ m₀ := by
-    simpa only [Functor.map_comp] using congrArg (liftedCoefficients W).map hi.symm
-  let α' := r₁ ≫ m₁
-  let β' := r₂ ≫ m₂
-  let γ' := r₀ ≫ m₀
-  have hCoe : S.map α' ≫ β' = c.app Q ≫ γ' := calc
-    _ = S.map r₁ ≫ (S.map m₁ ≫ r₂) ≫ m₂ := by
-      simp only [α', β', S.map_comp, Category.assoc]
-    _ = (S.map r₁ ≫ r₂') ≫ (m₂' ≫ m₂) := by
-      rw [hCoeffNat]
-      simp only [Category.assoc]
-    _ = _ := by
-      rw [hMap, ← Category.assoc, hL, Category.assoc]
-  let G := compactOn V
-  let H := compactOn W
-  let Q' := (liftedCoefficients V).obj (N.obj i)
-  change (Δ.app Q ≫ G.map α') ≫ (Δ'.app Q' ≫ H.map β') =
-    Δ₀.app Q ≫ H.map γ'
-  have hNat : G.map α' ≫ Δ'.app Q' = Δ'.app (T.obj Q) ≫ H.map (S.map α') :=
-    Δ'.naturality α'
-  have hQ : Δ.app Q ≫ Δ'.app (T.obj Q) ≫ H.map (c.app Q) = Δ₀.app Q :=
-    congrArg (fun t => NatTrans.app t Q) hD
-  calc
-    _ = Δ.app Q ≫ (G.map α' ≫ Δ'.app Q') ≫ H.map β' := by
-      simp only [Category.assoc]
-    _ = Δ.app Q ≫ Δ'.app (T.obj Q) ≫ H.map (S.map α' ≫ β') := by
-      rw [hNat, H.map_comp (S.map α') β']
-      simp only [Category.assoc]
-    _ = (Δ.app Q ≫ Δ'.app (T.obj Q) ≫ H.map (c.app Q)) ≫ H.map γ' := by
-      rw [hCoe, H.map_comp (c.app Q) γ']
-      simp only [Category.assoc]
-    _ = _ := by rw [hQ]
+      polarizationStability compatibility h htor q kLocal k hSmall R l hk hl hkl)
+    α β coeffComposite hc
 
 end Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel

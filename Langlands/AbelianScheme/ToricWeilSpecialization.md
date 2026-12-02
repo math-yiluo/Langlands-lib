@@ -1,0 +1,7 @@
+# Specializing the finite Weil pairing on a smooth trait model
+
+The specialization step in SGA 7 I, Exposé IX, 2.4 a) passes from integral torsion sections to the special fibre. Here `finiteWeilLevel_eq_zero_of_toric_specialization` carries out this step for a smooth separated quasi-compact commutative group over a discrete valuation ring, with geometrically connected fibres and a generic identification with the abelian scheme. The pairing uses the Poincaré line bundle along a homomorphism to the dual.
+
+The proof extends the bundle on the square, obtains frames on the two unit axes, and obtains an isomorphism between the two multiplication pullbacks. Evaluating it at a pair of torsion sections defines a unit on the trait. On the generic fibre this unit is the finite Weil value. Injectivity of the fraction-field map shows that the integral unit is an \(n\)-th root of unity and that the unit obtained with the parameter section equal to the identity is \(1\).
+
+On the geometric special fibre, the split-torus comparison gives equal scalars for the parameter section and the identity section. The integral \(n\)-th root of unity therefore has residue \(1\). If its value is \(w\), the sum \(1+w+\cdots+w^{n-1}\) reduces to the nonzero image of \(n\) and its product with \(w-1\) vanishes. This forces \(w=1\) in the discrete valuation ring, giving the required zero in the additive torsion level on the generic fibre.

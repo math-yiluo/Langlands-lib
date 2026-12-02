@@ -20,7 +20,9 @@ composite and unfolding the published coherence constructions.
 `modHom_pullHom` consequently identifies categorical transport with geometric
 transport `tr`. `modHom_toDescentData_obj_hom` expresses the transition of a
 pulled-back object as the composite of the first `compIso` hom and the second
-`compIso` inverse.
+`compIso` inverse. The two transport identities first compute the image of the
+categorical composite under a functor. Specializing to `Core.inclusion` and
+applying the module comparison formulas gives the underlying module identities.
 
 ## From categorical data to geometric data
 
@@ -41,9 +43,12 @@ Its component is `S.γ` at the identity of `X`, followed by the ordinary
 pullback identity isomorphism. Naturality of `S` expresses every pullback of
 this component through `compIso` and the corresponding test comparison.
 The ordinary pullback unit law and cancellation reduce compatibility with
-`D.hom` to the cocycle compatibility of `S`. `Core.isoMk` and
-`Pseudofunctor.DescentData.isoMk` package this component and its verified
-compatibility into the actual categorical isomorphism.
+`D.hom` to the cocycle compatibility of `S` in `str_component_compat`.
+The lemma `descent_component_compat` lifts this module equation using
+`Core.hom_ext` and the transition formula for a pulled-back object.
+`descentIsoOfComponent` applies `Core.isoMk` and `singletonIsoMk` to the
+component. The singleton constructor applies `Pseudofunctor.DescentData.isoMk`
+with that component at the unique cover member.
 
 `exists_effective` assumes that `p` is affine, flat and surjective and that
 the cover module `mod (D.obj ())` is quasi-coherent. Published geometric

@@ -1,3 +1,4 @@
+import Langlands.Correspondence.Laumon.LadicSwanInduction
 import Langlands.MathlibBase
 import Langlands.Correspondence.Laumon.LadicSwanInductionProof
 import Langlands.Correspondence.Laumon.TorsionCompletionSwanAdditivity
@@ -467,5 +468,114 @@ theorem cardinalSwanInduction : CardinalSwanInductionStatement.{uK, uΩ, uV} := 
   ring
 
 end Induction
+
+end Langlands.Henniart.Laumon
+
+end
+
+/-!
+# The cardinality Swan conductor of a coinduced module over a local field
+
+For a nonarchimedean local field `K` with separable closure `Ω`, an action `M` of a group `Γ` on
+an abelian group and a homomorphism `φ : Gal(Ω/K) →* Γ`, the cardinality Swan conductor is
+
+`∫_0^∞ log (|M| / |M^{φ(G^t)}|) dt`,
+
+where `G^t` are the upper ramification groups of `Gal(Ω/K)` (`localCardinalSwan`).
+If `M` is a finite-dimensional vector space over a finite field `Λ` and the Galois action
+through `φ` is `Λ`-linear, the fixed groups are `Λ`-subspaces. The integral is then `log |Λ|`
+times the Swan conductor `∫_0^∞ codim_Λ M^{φ(G^t)} dt`. The cardinality formula applies to
+finite discrete additive modules of any order.
+`cardinalSwan M κ φ`, the conductor used for the completions of a function field over a finite
+field, is the case `K = κ((t))` (`cardinalSwan_eq_localCardinalSwan`).
+
+`UniformCardinalSwanInductionStatement` is the induction formula for this conductor: for a finite
+extension `E ⊆ Ω` of `K` with ramification index `e`, residue degree `f` and different exponent
+`δ`, and a finite discrete module `N` of `Gal(Ω/E)`,
+
+`sw_K(CoInd N) = f (sw_E(N) + (δ + 1 − e) log |N|)`,
+
+where `CoInd N` is the module coinduced along `Gal(Ω/E) ⊆ Gal(Ω/K)` (`coinducedAction`). It is
+the form with cardinalities of Serre, *Local Fields*, VI §2, Proposition 4 and its corollary
+(printed pp. 101–102), the induction formula `a(Ind V) = f (a(V) + δ dim V)` for the Artin
+conductor, after removing each module's tame term from its Artin conductor.
+
+## Main definitions and results
+
+* `localCardinalSwan K Ω M φ`: the cardinality Swan conductor.
+* `cardinalSwan_eq_localCardinalSwan`: `cardinalSwan M κ φ` is
+  `localCardinalSwan (LaurentSeries κ) (SeparableClosure (LaurentSeries κ)) M φ`.
+* `UniformCardinalSwanInductionStatement`: the induction formula above. This module states it and
+  does not prove it.
+-/
+
+noncomputable section
+
+universe u v w uK uΩ uV
+
+open CategoryTheory IsLocalRing ValuativeRel
+open scoped Langlands.ClassFieldTheory.Local
+
+namespace Langlands.Henniart.Laumon
+
+section LocalCardinalSwan
+
+variable (K : Type uK) [Field K] [ValuativeRel K] [TopologicalSpace K]
+  [IsNonarchimedeanLocalField K] (Ω : Type uΩ) [Field Ω] [Algebra K Ω] [IsSepClosure K Ω]
+  {Γ : Type w} [Group Γ]
+
+/-- The cardinality Swan conductor of an action `M` of a group `Γ` on an abelian group, computed
+through a homomorphism `φ` from the absolute Galois group `Gal(Ω/K)` of a nonarchimedean local
+field `K` to `Γ`: `∫_0^∞ log (|M| / |M^{φ(G^t)}|) dt`, where `G^t` is the upper ramification
+group of `Gal(Ω/K)` (`localAbsoluteUpperRamificationGroup`). -/
+def localCardinalSwan (M : Action AddCommGrpCat.{v} Γ) (φ : (Ω ≃ₐ[K] Ω) →* Γ) : ℝ :=
+  ∫ t in Set.Ioi (0 : ℝ), Real.log ((Nat.card M.V : ℝ) /
+    Nat.card {m : M.V // ∀ g ∈ Langlands.Ramification.Local.localAbsoluteUpperRamificationGroup
+        K Ω t, (M.ρ (φ g)).asHom.hom m = m})
+
+end LocalCardinalSwan
+
+section Laurent
+
+attribute [local instance] Langlands.LocalField.Laurent.valuativeRel
+
+/-- The cardinality Swan conductor `cardinalSwan M κ φ` of the completions of a function field is
+the local cardinality Swan conductor of `κ((t))` with its separable closure
+`SeparableClosure κ((t))`. -/
+theorem cardinalSwan_eq_localCardinalSwan {Γ : Type w} [Group Γ] (M : Action AddCommGrpCat.{v} Γ)
+    (κ : Type u) [Field κ] [Finite κ]
+    (φ : Gal(SeparableClosure (LaurentSeries κ)/LaurentSeries κ) →* Γ) :
+    cardinalSwan M κ φ =
+      localCardinalSwan (LaurentSeries κ) (SeparableClosure (LaurentSeries κ)) M φ :=
+  rfl
+
+end Laurent
+
+/-- **The cardinality Swan conductor of a coinduced module.** Let `K` be a nonarchimedean local
+field of characteristic `p`, `Ω` a separable closure of `K`, `E ⊆ Ω` a finite extension of `K`
+with local-field realization `S`, and `e` and `f` the ramification index and residue degree of
+`E/K`. Some `δ : ℕ` is the exponent of the different of `𝒪[K] → S.Integers`, and for every finite
+discrete module `N` of `Gal(Ω/E)`, the module coinduced along `Gal(Ω/E) ⊆ Gal(Ω/K)` satisfies
+`sw_K(CoInd N) = f (sw_E(N) + (δ + 1 − e) log |N|)`, both conductors being the cardinality Swan
+conductors `localCardinalSwan` for the identities of `Gal(Ω/K)` and `Gal(Ω/E)`. This is the form
+with cardinalities of Serre, *Local Fields*, VI §2, Proposition 4 and its corollary (printed
+pp. 101–102). -/
+def UniformCardinalSwanInductionStatement : Prop :=
+  ∀ (p : ℕ) [Fact p.Prime] (K : Type uK) [Field K] [CharP K p]
+    [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]
+    (Ω : Type uΩ) [Field Ω] [Algebra K Ω] [IsSepClosure K Ω]
+    (E : IntermediateField K Ω) [FiniteDimensional K E] (S : LocalField.TopologicalData K E),
+    letI := S.topology
+    letI := S.valuativeRel
+    letI := S.valuativeExtension
+    letI := S.localField
+    let e := ClassFieldTheory.Local.localRamificationFactor K E
+    let f := ClassFieldTheory.Local.localResidueDegree K E
+    ∃ δ : ℕ, differentIdeal 𝒪[K] S.Integers = maximalIdeal S.Integers ^ δ ∧
+      ∀ N : Action AddCommGrpCat.{uV} (Ω ≃ₐ[E] Ω), Finite N.V → Action.IsDiscreteModule N →
+        localCardinalSwan K Ω (coinducedAction (AlgEquiv.restrictScalarsHom K) N)
+            (MonoidHom.id (Ω ≃ₐ[K] Ω)) =
+          (f : ℝ) * (localCardinalSwan E Ω N (MonoidHom.id (Ω ≃ₐ[E] Ω)) +
+            ((δ : ℝ) + 1 - e) * Real.log (Nat.card N.V))
 
 end Langlands.Henniart.Laumon

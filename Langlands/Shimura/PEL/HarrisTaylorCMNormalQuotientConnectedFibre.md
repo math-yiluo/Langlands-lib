@@ -34,8 +34,8 @@ translates `c₁` to `c₂` by the inverse right translation
    fixed point `a`. The values of the presheaf tower at `T` are the values of
    `disconnectedClassTower … T` at the levels, and its transitions are the
    tower maps at the underlying transporters, by definition.
-3. Transport of the hypothesis. Naturality of this isomorphism at the inclusion
-   transporter carries the equality of the coarse classes of `c₁` and `c₂` to
+3. The lemma `exists_translate_of_iso` transports fibre transitivity between
+   type-valued functors. Naturality at the inclusion transporter carries the equality of the coarse classes of `c₁` and `c₂` to
    the equality of the coarse classes of their images `x₁ x₂` in the pointed
    tower.
 4. Transitivity at the point. The Library theorem
@@ -47,9 +47,6 @@ translates `c₁` to `c₂` by the inverse right translation
    positive pair additivity, and the finite fibres of `a`.
 5. Return. Naturality at the inverse right translation and injectivity of the
    isomorphism at level `U'` give the required equality in the presheaf at `T`.
-
-The elaboration of the definitional identifications in steps 2–5 is heavy, so
-the theorem is checked with `maxHeartbeats` raised to 2000000.
 
 ## Sources
 

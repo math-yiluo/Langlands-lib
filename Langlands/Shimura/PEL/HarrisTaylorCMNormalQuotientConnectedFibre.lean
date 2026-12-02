@@ -46,7 +46,18 @@ variable {E F A : Type}
   (h : Global.RationalProfiniteIntegerAdeleComparison)
   (htor : TorsionFiniteEtaleStatement.{0})
 
-set_option maxHeartbeats 2000000 in
+universe v
+
+/-- Naturality transports transitivity on the fibres of an arrow through a tower isomorphism. -/
+private theorem exists_translate_of_iso {I : Type*} [Category I] {F G : I ⥤ Type v}
+    (e : F ≅ G) {i j : I} (π : i ⟶ j) {Γ : Type*} (t : Γ → (i ⟶ i))
+    (transitive : ∀ x y : G.obj i, G.map π x = G.map π y → ∃ g, G.map (t g) x = y)
+    (x y : F.obj i) (hxy : F.map π x = F.map π y) : ∃ g, F.map (t g) x = y := by
+  have h := (NatTrans.naturality_apply e.hom π x).symm.trans
+    ((congrArg (e.hom.app j) hxy).trans (NatTrans.naturality_apply e.hom π y))
+  obtain ⟨g, hg⟩ := transitive _ _ h
+  exact ⟨g, (e.app i).toEquiv.injective ((NatTrans.naturality_apply e.hom (t g) x).trans hg)⟩
+
 /-- On a connected admissible test, two fine classes with the same coarse class
 differ by inverse right translation by an element of the coarse level. -/
 theorem cmNormalSublevelConnectedFibre :
@@ -75,27 +86,10 @@ theorem cmNormalSublevelConnectedFibre :
   let : ∀ k : GroupScheme.Tate.Index (fun _ => True),
       Etale (mu T.obj.left k.val).X.hom := hp.muEtale
   let : QuasiSeparatedSpace T.obj.left := hp.quasiSeparated
-  have hx : (geometricClassTower D C preservation composition unitCoherence associativity
-        comparison symmetry stability square universality T.obj.hom compatibility h htor
-        hp.torsionUnits hp.pairAdditivity a).map (CompactOpenLevel.inclusion hle)
-        (e.hom.app U'.obj c₁) =
-      (geometricClassTower D C preservation composition unitCoherence associativity
-        comparison symmetry stability square universality T.obj.hom compatibility h htor
-        hp.torsionUnits hp.pairAdditivity a).map (CompactOpenLevel.inclusion hle)
-        (e.hom.app U'.obj c₂) :=
-    (NatTrans.naturality_apply e.hom (CompactOpenLevel.inclusion hle) c₁).symm.trans
-      ((congrArg (e.hom.app U.obj) hc).trans
-        (NatTrans.naturality_apply e.hom (CompactOpenLevel.inclusion hle) c₂))
-  obtain ⟨g, hg⟩ := classMap_exists_normalTranslate D C preservation composition
-    unitCoherence associativity comparison symmetry stability square universality
-    T.obj.hom compatibility h a.hom a.finiteFibers htor hp.torsionUnits hp.pairAdditivity
-    U.obj U'.obj hle _ _ hx
-  refine ⟨g, (e.app U'.obj).toEquiv.injective ?_⟩
-  change e.hom.app U'.obj ((disconnectedClassTower D C preservation composition
-      unitCoherence associativity comparison symmetry stability square universality
-      compatibility h htor T).map (CompactOpenLevel.normalInverseArrow U.obj U'.obj hle g) c₁) =
-    e.hom.app U'.obj c₂
-  exact (NatTrans.naturality_apply e.hom
-    (CompactOpenLevel.normalInverseArrow U.obj U'.obj hle g) c₁).trans hg
+  exact exists_translate_of_iso e (CompactOpenLevel.inclusion hle)
+    (CompactOpenLevel.normalInverseArrow U.obj U'.obj hle)
+    (classMap_exists_normalTranslate D C preservation composition unitCoherence associativity
+      comparison symmetry stability square universality T.obj.hom compatibility h a.hom
+      a.finiteFibers htor hp.torsionUnits hp.pairAdditivity U.obj U'.obj hle) c₁ c₂ hc
 
 end Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel

@@ -12,7 +12,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -208,7 +208,9 @@ def trans (i j : ι) :
 lemma cocycle :
     OpenCoverModuleGluing.CocycleCondition (coverT c hcov) (fun i ↦ (N i).of.obj)
       (trans c cart hcov hff ρ) :=
-  fun i j k ↦ OpenCoverModuleGluing.CompEq4.of_eq (cocycle_mod c cart hff ρ i j k)
+  fun i j k ↦ by
+    have h := OpenCoverModuleGluing.CompEq4.of_eq (cocycle_mod c cart hff ρ i j k)
+    exact h
 
 end Transitions
 
@@ -227,14 +229,20 @@ def glued : PicardGroupoid S.X := Core.mk (gd c cart hcov hff ρ).glue
 def sig (i : ι) : (P (c i).t).obj (glued c cart hcov hff ρ) ⟶ N i :=
   pic ((gd c cart hcov hff ρ).moduleIso i)
 
+private lemma compEq_of_modules {X : Scheme.{u}} {A B C E : PicardGroupoid X}
+    {f : A ⟶ B} {g : B ⟶ E} {f' : A ⟶ C} {g' : C ⟶ E}
+    (h : OpenCoverModuleGluing.CompEq2 (mh f) (mh g) (mh f') (mh g')) :
+    f ≫ g = f' ≫ g' :=
+  mh_injective (OpenCoverModuleGluing.CompEq2.eq h)
+
 lemma sig_compat (i j : ι) :
     (P (fstC (c i) (c j)).t).map (sig c cart hcov hff ρ i) ≫ tau c cart hff ρ i j =
       sqH (fstC (c i) (c j)).t (sndC (c i) (c j)).t (c i).t (c j).t
           (comp_eq_t (fstC_comp _ _)) (glued c cart hcov hff ρ) ≫
         (P (sndC (c i) (c j)).t).map (sig c cart hcov hff ρ j) := by
-  apply mh_injective
-  simp only [mh_comp, mh_map, mh_sqH]
-  exact (gd c cart hcov hff ρ).moduleIso_compatible i j
+  apply compEq_of_modules
+  simp only [mh_map, mh_sqH, sig, mh_pic]
+  exact OpenCoverModuleGluing.pieceIso_compat (gd c cart hcov hff ρ).cocycle i j
 
 /-- The local arrow of restricted data induced by the glued bundle. -/
 def Psi (i : ι) : (c i).R.obj (S.C.obj (glued c cart hcov hff ρ)) ⟶ (c i).R.obj D :=
@@ -249,25 +257,51 @@ lemma Psi_compat (i j : ι) :
   legs_compat (c i) (c j) (ρ i) (ρ j) (sig c cart hcov hff ρ i) (sig c cart hcov hff ρ j)
     (tau c cart hff ρ i j) (resp_tau c cart hff ρ i j) (sig_compat c cart hcov hff ρ i j)
 
+private lemma module_leg_compat {X Y Z W : Scheme.{u}} (f : Y ⟶ X) (g : Z ⟶ X)
+    (a : W ⟶ Y) (b : W ⟶ Z) (w : a ≫ f = b ≫ g) {M N : PicardGroupoid X}
+    (p : (P f).obj M ⟶ (P f).obj N) (q : (P g).obj M ⟶ (P g).obj N)
+    (h : (P a).map p ≫ sqH a b f g w N = sqH a b f g w M ≫ (P b).map q) :
+    OpenCoverModuleGluing.CompEq2
+      ((Scheme.Modules.pullback a).map (mi p).hom) (squarePullbackIso g a b f w N.of.obj).hom
+      (squarePullbackIso g a b f w M.of.obj).hom ((Scheme.Modules.pullback b).map (mi q).hom) := by
+  apply OpenCoverModuleGluing.CompEq2.of_eq
+  simpa only [mi_hom, ← mh_map, ← mh_sqH, ← mh_comp] using congrArg mh h
+
+private lemma glue_leg {X : Scheme.{u}} {J : Type u} {Y : J → Scheme.{u}}
+    (f : ∀ i, Y i ⟶ X) (hf : ∀ x : X, ∃ i y, f i y = x) (hi : ∀ i, IsOpenImmersion (f i))
+    (M N : PicardGroupoid X) (ψ : ∀ i, (P (f i)).obj M ⟶ (P (f i)).obj N)
+    (h : ∀ i j, OpenCoverModuleGluing.CompEq2
+      ((Scheme.Modules.pullback (pullback.fst (f i) (f j))).map (mi (ψ i)).hom)
+      (squarePullbackIso (f j) (pullback.fst (f i) (f j))
+        (pullback.snd (f i) (f j)) (f i) pullback.condition N.of.obj).hom
+      (squarePullbackIso (f j) (pullback.fst (f i) (f j))
+        (pullback.snd (f i) (f j)) (f i) pullback.condition M.of.obj).hom
+      ((Scheme.Modules.pullback (pullback.snd (f i) (f j))).map (mi (ψ j)).hom)) :
+    ∃ l : M ≅ N, ∀ i, (P (f i)).map l.hom = ψ i := by
+  let 𝒰 : X.OpenCover := Scheme.Cover.mkOfCovers (P := @IsOpenImmersion) J Y f hf hi
+  obtain ⟨E, hE, -⟩ := openCoverIsoGluing_of_homGluing OpenCoverHomGluing.openCoverHomGluing
+    X 𝒰 M.of.obj N.of.obj (fun i ↦ mi (ψ i)) (fun i j ↦ by
+      refine OpenCoverModuleGluing.CompEq2.eq ?_
+      exact h i j)
+  exact ⟨Core.isoMk (ObjectProperty.isoMk _ E), fun i ↦ mh_injective (hE i)⟩
+
 lemma exists_left : ∃ l : (S.C.obj (glued c cart hcov hff ρ)).left ≅ D.left,
     ∀ i, (P (c i).g₁).map l.hom = (Psi c cart hcov hff ρ i).left := by
-  obtain ⟨E, hE, -⟩ := openCoverIsoGluing_of_homGluing OpenCoverHomGluing.openCoverHomGluing
-    S.X₁ (cover₁ c cart hcov) (S.C.obj (glued c cart hcov hff ρ)).left.of.obj D.left.of.obj
-    (fun i ↦ mi (Psi c cart hcov hff ρ i).left) (fun i j ↦ by
-      have h := congrArg mh (leg_left _ _ (Psi_compat c cart hcov hff ρ i j))
-      simp only [mh_comp, mh_map, mh_sqH] at h
-      exact h)
-  exact ⟨Core.isoMk (ObjectProperty.isoMk _ E), fun i ↦ mh_injective (hE i)⟩
+  refine glue_leg (fun i ↦ (c i).g₁) (covers₁ c cart hcov)
+    (fun i ↦ (cart i).isOpenImmersion_g₁) _ _ (fun i ↦ (Psi c cart hcov hff ρ i).left) ?_
+  intro i j
+  have h := module_leg_compat (c i).g₁ (c j).g₁ (fstC (c i) (c j)).g₁ (sndC (c i) (c j)).g₁
+    (comp_eq_g₁ (fstC_comp (c i) (c j))) _ _ (leg_left _ _ (Psi_compat c cart hcov hff ρ i j))
+  exact h
 
 lemma exists_right : ∃ r : (S.C.obj (glued c cart hcov hff ρ)).right ≅ D.right,
     ∀ i, (P (c i).g₂).map r.hom = (Psi c cart hcov hff ρ i).right := by
-  obtain ⟨E, hE, -⟩ := openCoverIsoGluing_of_homGluing OpenCoverHomGluing.openCoverHomGluing
-    S.X₂ (cover₂ c cart hcov) (S.C.obj (glued c cart hcov hff ρ)).right.of.obj D.right.of.obj
-    (fun i ↦ mi (Psi c cart hcov hff ρ i).right) (fun i j ↦ by
-      have h := congrArg mh (leg_right _ _ (Psi_compat c cart hcov hff ρ i j))
-      simp only [mh_comp, mh_map, mh_sqH] at h
-      exact h)
-  exact ⟨Core.isoMk (ObjectProperty.isoMk _ E), fun i ↦ mh_injective (hE i)⟩
+  refine glue_leg (fun i ↦ (c i).g₂) (covers₂ c cart hcov)
+    (fun i ↦ (cart i).isOpenImmersion_g₂) _ _ (fun i ↦ (Psi c cart hcov hff ρ i).right) ?_
+  intro i j
+  have h := module_leg_compat (c i).g₂ (c j).g₂ (fstC (c i) (c j)).g₂ (sndC (c i) (c j)).g₂
+    (comp_eq_g₂ (fstC_comp (c i) (c j))) _ _ (leg_right _ _ (Psi_compat c cart hcov hff ρ i j))
+  exact h
 
 include cart hcov hff ρ in
 /-- Local realizations on a cover by cartesian open cubes glue to a global

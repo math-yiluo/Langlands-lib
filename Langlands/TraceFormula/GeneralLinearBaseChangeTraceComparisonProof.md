@@ -43,9 +43,10 @@ the simple twisted trace formula, written with a topological group automorphism 
 `SimpleTraceGeometricExpansion R θ.toMonoidHom μH f t r`. The two forms are definitionally
 equal.
 
-1. **The two trace formulas.** After introducing the data and hypotheses, the theorem
+1. **The two trace formulas.** The proof uses the affineness of the structural morphism and
+   smoothness from `hW` to obtain affineness and local finite type for `Wₙ`. It then applies
    `generalLinearSimpleTwistedTraceFormula` (module
-   `Langlands.TraceFormula.GeneralLinearSimpleTwistedTraceFormulaProof`) is applied to the
+   `Langlands.TraceFormula.GeneralLinearSimpleTwistedTraceFormulaProof`) to the
    `Wₙ` data, `φ₁`, `φ₂` and the place `w`. It gives `hΘ`, `hΘμ`, integrability `hφ`, trace
    class, and a family `r : Fin m → rationalNormOneSubgroup K Wₙ` with four properties:
    pairwise non-twisted-conjugate under the rational subgroup, regular elliptic norms at `w`,
@@ -89,7 +90,3 @@ equal.
      uniqueness of classes.
 
    The conclusion is `tr (R(φ) ∘ I_θ) = c · tr R(f)`, for every `c`, including `c = 0`.
-
-The main theorem is elaborated with `maxHeartbeats 24000000` and `maxRecDepth 4000`. It also
-sets `backward.isDefEq.respectTransparency.types false`, the option under which the Library
-proves `bundledGeometricTraceSum`.

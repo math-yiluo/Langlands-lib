@@ -25,6 +25,11 @@ derived extension of scalars along a coefficient change `a : Λ ⟶ Λ'`.
 
 ## Results
 
+`VanishingCyclesGenericFibreTriangle` provides the triangle comparison and its invertibility.
+`VanishingCyclesGenericFibreMaps`, `VanishingCyclesGenericFibreAction` and
+`VanishingCyclesGenericFibreCoefficients` provide the functoriality, arithmetic and coefficient
+compatibilities. The reduction imports these results and assembles the system.
+
 General facts about triangles:
 
 - `exists_triangle_hom_of_comm`: in a pretriangulated category, a commutative square between the
@@ -100,22 +105,23 @@ first two components are checked:
 
 - Third clause (maps `Φ(g)`): conjugate the morphism of triangles of the first clause of
   `IsFunctorial` (over `Li^* g` and `Ψ(g)`) by `θ_{Λ,K}` and `θ_{Λ,K'}`. The first components
-  agree because both `θ` are identities there. The second components agree by
+  agree because both comparisons are identities there. The second components agree by
   `nearbyGenericFibreComparison_naturality`. The special fibre inclusion of
   `M_a = algebraicTraitNearbyModel ι f` is by definition that of `M`, so `Li^*` is the same
-  functor for both.
+  functor for both. The proof uses `exists_chosenCoconeTriangle_hom_conj`.
 - Fourth clause (action): conjugate the morphism of the action clause of `IsEquivariant` at `σ`
   by `L(s_σ)^*` of `θ` and by `θ`. The first components agree because `L(s_σ)^*` preserves
   identities. The second components agree by the Galois clause of
-  `NearbyGenericFibreComparisonStatement`, for the given lift `τ` of `σ`.
+  `NearbyGenericFibreComparisonStatement`, for the given lift `τ` of `σ`. The proof uses
+  `exists_chosenCoconeTriangle_hom_mapTriangle_conj`.
 - Fifth clause (coefficients): conjugate the morphism of the first clause of
   `IsCoefficientCompatible` by `T_a` of `θ_{Λ,K}` and by `θ_{Λ',T_a K}`. The second
   components agree by the coefficient clause of `NearbyGenericFibreComparisonStatement`. For the
   first components, the pullback isomorphisms `derivedUpperStarExtendScalarsIso a i` of the
   special fibre inclusions of `M_a` and `M` are equal by definition, since the two inclusions
   are. The equality of their components at `K` is obtained with `app_heq_of_heq` from the
-  equality of the isomorphisms of functors. Stating it directly at the level of components
-  makes the kernel's definitional unfolding very slow.
+  equality of the isomorphisms of functors. The conjugation is proved in
+  `VanishingCyclesCoefficientTriangleConjugation`.
 
 In each case the third clause of the conjugation is the required relation between the
 generic-fibre comparisons and the maps of `S'`.

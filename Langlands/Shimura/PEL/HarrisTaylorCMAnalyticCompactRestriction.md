@@ -29,12 +29,25 @@ Assume that `ModuleCat.{1} (ULift R)` has a derived category in some universe $w
 2. the image under the compactly supported complex at $V$ of `cmFieldAnalyticLiftedCoefficientRestrictionIso`;
 3. the image of $\alpha$ under the lifted analytic pullback at $V$ and the compactly supported complex at $V$.
 
+The definition supplies `etaleCompactComplexRestriction` and the lifted
+coefficient comparison directly to `CoefficientDiagramRestriction.map`.
+The helper takes `cmFieldAnalyticCoefficientPullback`,
+`etaleCoefficientULift`, and `etaleCompactComplex` as the three functors at
+each level and forms the composite by whiskering.
+
 ## Identity and composition laws
 
 - `cmFieldAnalyticCompactComplexRestriction_id`: for the identity transporter of $U$ and the coefficient map given by the canonical identity restriction isomorphism (`restrictionCongr` with `restrictionId`), the map is the identity of the inverse diagram of complexes of $M$.
 - `cmFieldAnalyticCompactComplexRestriction_comp`: for étale and finite transporters along $W\to V\to U$, coefficient maps $\alpha$ for $V\to U$ and $\beta$ for $W\to V$, and a coefficient map $\gamma$ for the composite such that the canonical composition isomorphism of restriction (`restrictionComp` with `restrictionCongr`) followed by $\gamma$ equals the restriction of $\alpha$ followed by $\beta$, the map for $(V\to U,\alpha)$ followed by the map for $(W\to V,\beta)$ equals the map for $(W\to U,\gamma)$.
 
-At each index the proofs move the coefficient maps across the restriction comparison and the proper restriction by naturality. They then apply `etaleCompactComplexRestriction_id_of_eq` and `etaleCompactComplexRestriction_comp_of_eq` of the module `AnalyticEtaleDerivedProperRestrictionLaws`, together with the laws of the lifted coefficient comparison above.
+The proofs specialize `CoefficientDiagramRestriction.map_id` and
+`CoefficientDiagramRestriction.map_comp` to the canonical restriction
+comparisons on the scheme and analytic sides. The output comparison laws
+are `etaleCompactComplexRestriction_id_of_eq` and
+`etaleCompactComplexRestriction_comp_of_eq` of the module
+`AnalyticEtaleDerivedProperRestrictionLaws`. The coefficient comparison
+laws are `cmFieldAnalyticLiftedCoefficientRestrictionIso_id` and
+`cmFieldAnalyticLiftedCoefficientRestrictionIso_comp`.
 
 ## Sources
 

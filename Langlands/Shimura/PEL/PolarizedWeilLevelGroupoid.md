@@ -1,0 +1,7 @@
+# The groupoid of rational isogeny witnesses with polarized Weil levels
+
+`LevelGroupoid` retains an actual polarized rational action with its monodromy-invariant Weil level orbit. A morphism in `LevelWitness` is an equivariant rational isomorphism for which there exists a rational multiplier carrying the polarization and taking the prescribed orbit to the prescribed orbit at the target. The multiplier condition is a property of the isomorphism. The groupoid uses the existing composition and inversion of witnesses in `PolarizedWeilLevelWitness`. The groupoid laws follow from the corresponding laws for the underlying isomorphisms.
+
+`levelGroupoidClassEquiv` identifies the isomorphism-class quotient of this groupoid with `PolarizedWeilLevel.IsoClass` at the given level. The map sends an object to the existing class of its representative. It is surjective because every class has a representative. It is injective because the equality criterion for those classes is the existence of a witness, hence an isomorphism in the groupoid.
+
+The groupoid presents the polarized Weil level quotient before imposing the Harris determinant and dimension conditions. Source: M. Harris and R. Taylor, *The Geometry and Cohomology of Some Simple Shimura Varieties*, Annals of Mathematics Studies 151, 2001, §III.1, printed p. 91 (PDF p. 99), for the invariant level orbits and the polarized isogeny relation. Literature ID `harris-taylor-2001-geometry-cohomology-simple-shimura`, SHA-256 `5be28164b61d6f6cc28dd9e6b990d669504f3470860b230ebbc97e3da10af56b`.

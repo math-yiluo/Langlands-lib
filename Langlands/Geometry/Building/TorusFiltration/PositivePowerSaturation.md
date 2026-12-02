@@ -15,7 +15,8 @@ arbitrarily deep congruence kernels by
 `IntegralModel.pow_pow_mem_congruenceKernelAt`. The formula
 `minimalCongruentPoints_add_pnat` identifies these kernels with the
 integer shifts of the shallow depth. In particular a power of the
-residue characteristic puts the point in the specified term.
+residue characteristic puts the point in the specified term, as stated
+by `exists_pPower_mem_minimalCongruentPoints_of_mem_plus`.
 Bézout's identity for the two coprime powers gives membership of the
 original point.
 

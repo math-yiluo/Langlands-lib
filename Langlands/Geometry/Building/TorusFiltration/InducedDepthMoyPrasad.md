@@ -52,10 +52,14 @@ points of `depthModel F E r`. `depthModelPointEquiv_coordinate` states that the
 coefficients of the point attached to \(w\) are the coordinates of \(w\).
 
 Similarly, sending \(j\in J_r\) to the generic tangent vector with Lie
-coordinates \((j_i)_i\) is \(O\)-linear and injective. By the Lie lattice
-criterion it maps \(J_r\) onto the Lie lattice of `depthModel F E r`. This gives
-the \(O\)-linear equivalence `depthModelLieEquiv r`, with coordinate formula
-`depthModelLieEquiv_coordinate`.
+coordinates \((j_i)_i\) is \(O\)-linear and injective. The scalar law for this
+map follows from \(1\otimes(cj)=(\operatorname{algebraMap}(c))\cdot
+(1\otimes j)\) and the \(K\)-linearity of the two coordinate maps. The proof
+uses the canonical module structures for \(K\) over \(O\), \(K\otimes_O C\)
+over \(K\), and the generic Lie algebra over \(K\). By the Lie lattice
+criterion the map sends \(J_r\) onto the Lie lattice of `depthModel F E r`.
+This gives the \(O\)-linear equivalence `depthModelLieEquiv r`, with coordinate
+formula `depthModelLieEquiv_coordinate`.
 
 ## The quotient isomorphism
 
@@ -70,7 +74,9 @@ depth-\(r\) Lie lattice. Applying the two coefficient criteria at depth \(s\),
 `depthModelPointEquiv r` matches the first with
 \(U_{J_s}\cap U_{J_r}\), as a subgroup of \(U_{J_r}\), and
 `depthModelLieEquiv r` matches the second with the comap of \(J_s\) along
-\(J_r\hookrightarrow C\).
+\(J_r\hookrightarrow C\). The latter equality uses the fact that a linear
+equivalence carries a submodule onto another submodule when membership in
+the second is equivalent to membership of its inverse image in the first.
 
 For \(0<r\) and \(s\le 2r\), `depthModelMoyPrasadEquiv` is the composite of
 the following isomorphisms:
@@ -89,8 +95,11 @@ as a group, as in `depthPrincipalUnitEquiv`.
 
 `depthModelDifference r x` is the element of the depth-\(r\) Lie lattice that
 `depthModelLieEquiv r` attaches to \(w-1\), where \(w\in U_{J_r}\) corresponds
-to the integral point \(x\). `depthModelDifference_coordinate` states that its
-Lie coordinates are the coefficients of \(x\) minus one. `depthModelMoyPrasadEquiv_mk`
+to the integral point \(x\). `depthModelDifference_coordinate` identifies
+each Lie coordinate with the corresponding coordinate of \(w-1\).
+Applying `depthModelPointEquiv_coordinate` to \(w\) and using the inverse
+law of `depthModelPointEquiv r` identifies this coordinate with the
+coefficient of \(x\) minus one. `depthModelMoyPrasadEquiv_mk`
 states that the class of \(x\) maps to the class of `depthModelDifference r x`.
 It holds by `rfl`.
 

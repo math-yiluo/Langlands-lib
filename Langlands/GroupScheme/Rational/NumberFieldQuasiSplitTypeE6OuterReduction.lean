@@ -21,8 +21,7 @@ namespace Langlands.GroupScheme
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 2500000
-set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 400000
 
 private local instance affineBaseChange {S T : Scheme.{u}} (b : T ⟶ S) (G : GroupScheme S)
     [IsAffineHom G.X.hom] : IsAffineHom ((GroupScheme.baseChange b).obj G).X.hom :=
@@ -107,16 +106,22 @@ def NumberFieldQuasiSplitTypeE6OuterReductionStatement : Prop :=
   NumberFieldTotallyComplexQuasiSplitInnerTypeE6VanishingStatement.{u} →
     NumberFieldOuterTypeAHasseStatement.{u} → NumberFieldTotallyComplexQuasiSplitTypeE6VanishingStatement.{u}
 
-theorem numberFieldQuasiSplitTypeE6OuterReduction : NumberFieldQuasiSplitTypeE6OuterReductionStatement.{u} := by
-  intro hInner hOuter F _ _ hF G _ _ d e hsc habs hE hqs L _ _ _ _ ξ
-  by_cases hin : ∀ (σ : SeparableClosure F ≃ₐ[F] SeparableClosure F) (a : d.Vertex), d.star σ a = a
-  · exact hInner F hF G d e hsc habs hE hqs hin L ξ
-  let E := d.starField
-  obtain ⟨hquad, hgal, p, f, hcart, hInnerE⟩ := typeE6OuterQuadraticStarField F G d e hE hin
-  let : IsGalois F E := hgal
-  let : Algebra.IsQuadraticExtension F E := hquad
-  have hdeg : Module.finrank F E = 2 := Algebra.IsQuadraticExtension.finrank_eq_two F E
-  let : FiniteDimensional F E := .of_finrank_pos (by rw [hdeg]; decide)
+/-- Inner type E6 vanishing over a finite Galois extension reduces the cocycle
+to the kernel on that extension's cover. -/
+private theorem isTrivial_of_innerStarExtension
+    (hInner : NumberFieldTotallyComplexQuasiSplitInnerTypeE6VanishingStatement.{u})
+    {F L : Type u} [Field F] [NumberField F] [Field L] [Algebra F L]
+    [FiniteDimensional F L] [IsGalois F L]
+    (E : Type u) [Field E] [Algebra F E] [FiniteDimensional F E] [IsGalois F E]
+    {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom]
+    [LocallyOfFiniteType G.X.hom]
+    (hF : IsTotallyComplex F) (hsc : IsSimplyConnected G) (habs : IsAbsolutelyAlmostSimple G)
+    (hqs : IsQuasiSplit G) (p : TitsIndexData ((GroupScheme.baseChange (algebraBaseMap F E)).obj G))
+    (f : p.Vertex ≃ Fin 6) (hcart : ∀ a b, p.cartan a b = CartanMatrix.E 6 (f a) (f b))
+    (hInnerE : ∀ (τ : SeparableClosure E ≃ₐ[E] SeparableClosure E) (a : p.Vertex), p.star τ a = a)
+    (ξ : Cocycle G (GaloisCocycle.cover F L))
+    (hker : HasSplitMaximalTorus ((GroupScheme.baseChange (algebraBaseMap F E)).obj G) →
+      ∀ τ : Cocycle G (GaloisCocycle.cover F E), τ.LocallyTrivial → τ.IsTrivial) : ξ.IsTrivial := by
   let : NumberField E := NumberField.of_module_finite F E
   let : IsTotallyComplex F := hF
   have hEc : IsTotallyComplex E := isTotallyComplex_of_algebra F E
@@ -129,12 +134,13 @@ theorem numberFieldQuasiSplitTypeE6OuterReduction : NumberFieldQuasiSplitTypeE6O
     apply Subtype.ext
     apply StarActionIndependence.equiv_ext_of_weightMap
     exact p.pinning.starAction_weight_of_inner hscE (fun τ a => congrArg Subtype.val (hInnerE τ a)) σ
-  have hspl := (quasiSplitStarCriterion E GE hqsE p.pinning).mpr hstar
+  have hspl : HasSplitMaximalTorus GE := (quasiSplitStarCriterion E GE hqsE p.pinning).mpr hstar
   obtain ⟨M, φL, φE, hMfin, hMgal⟩ := TypeE6HasseReduction.exists_common_galois F L E
   let : Algebra L M := φL.toRingHom.toAlgebra
   let : Algebra E M := φE.toRingHom.toAlgebra
   let : IsScalarTower F L M := IsScalarTower.of_algebraMap_eq fun x => (φL.commutes x).symm
   let : IsScalarTower F E M := IsScalarTower.of_algebraMap_eq fun x => (φE.commutes x).symm
+  let : Module E M := Algebra.toModule
   let : FiniteDimensional E M := Module.Finite.of_restrictScalars_finite F E M
   let : IsGalois E M := IsGalois.tower_top_of_isGalois F E M
   have hext : (ξ.baseChangePullback (Spec.algebraMap F E)).IsTrivial :=
@@ -142,6 +148,20 @@ theorem numberFieldQuasiSplitTypeE6OuterReduction : NumberFieldQuasiSplitTypeE6O
       (hInner E hEc GE p f hscE habsE hcart hqsE hInnerE M _)
   let : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
   exact ξ.isTrivial_of_baseChange_isTrivial_of_kernel M (ξ.locallyTrivial_of_totallyComplex hF hsc) hext
-    (fun τ _ => τ.isTrivial_of_quasiSplitE6_quadraticSplittingCover hOuter d e hF hsc hqs hE hdeg hspl)
+    (hker hspl)
+
+theorem numberFieldQuasiSplitTypeE6OuterReduction : NumberFieldQuasiSplitTypeE6OuterReductionStatement.{u} := by
+  intro hInner hOuter F _ _ hF G _ _ d e hsc habs hE hqs L _ _ _ _ ξ
+  by_cases hin : ∀ (σ : SeparableClosure F ≃ₐ[F] SeparableClosure F) (a : d.Vertex), d.star σ a = a
+  · exact hInner F hF G d e hsc habs hE hqs hin L ξ
+  let E := d.starField
+  obtain ⟨hquad, hgal, p, f, hcart, hInnerE⟩ := typeE6OuterQuadraticStarField F G d e hE hin
+  let : IsGalois F E := hgal
+  let : Algebra.IsQuadraticExtension F E := hquad
+  have hdeg : Module.finrank F E = 2 := Algebra.IsQuadraticExtension.finrank_eq_two F E
+  let : FiniteDimensional F E := .of_finrank_pos (by rw [hdeg]; decide)
+  exact isTrivial_of_innerStarExtension hInner E hF hsc habs hqs p f hcart hInnerE ξ
+    (fun hspl τ _ =>
+      τ.isTrivial_of_quasiSplitE6_quadraticSplittingCover hOuter d e hF hsc hqs hE hdeg hspl)
 
 end Langlands.GroupScheme

@@ -9,7 +9,7 @@ import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalSemistandardThet
 noncomputable section
 
 set_option maxRecDepth 2048
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 400000
 
 universe u uV
 
@@ -163,6 +163,38 @@ set_option hygiene false in
 local notation "pairingIntegrability" =>
   ProperPacketConvolutionIntegrabilityStatement hG hi hnu hKc hPK rho a ha muM d rs hindex Q muG
 
+private theorem pairing_weightedIntegral {X Ω : Type*} [MeasurableSpace X] [MeasurableSpace Ω]
+    (m : Measure X) (ν : Measure Ω) [SFinite m] [SFinite ν]
+    (f synthesis : X → ℂ) (weight : Ω → ℂ) (coeff : Ω → X → ℂ) (b : Ω → ℂ)
+    (hpacket : ∀ g, synthesis g = ∫ omega, weight omega * coeff omega g ∂ν)
+    (hpair : ∀ omega, pairing m f (coeff omega) = b omega)
+    (hint : Integrable (fun x : X × Ω => conj (f x.1) * (weight x.2 * coeff x.2 x.1))
+      (m.prod ν)) :
+    pairing m f synthesis = ∫ omega, weight omega * b omega ∂ν := by
+  calc
+    pairing m f synthesis = ∫ g, ∫ omega, conj (f g) * (weight omega * coeff omega g) ∂ν ∂m := by
+      rw [pairing_apply]
+      refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
+      dsimp only
+      rw [hpacket, integral_const_mul]
+    _ = ∫ omega, ∫ g, conj (f g) * (weight omega * coeff omega g) ∂m ∂ν :=
+      integral_integral_swap hint
+    _ = _ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun omega => ?_)
+      dsimp only
+      rw [← hpair, pairing_apply, ← integral_const_mul]
+      exact integral_congr_ae (Filter.Eventually.of_forall fun g =>
+        mul_left_comm (conj (f g)) (weight omega) (coeff omega g))
+
+omit [∀ t, (muM t).IsInvInvariant] in
+private theorem componentPacket_integral (t : Theta) (v : component t) (g : rationalPoints G) :
+    packet t v g = ∫ omega, density t omega * coefficient(t) v omega g ∂orbitMeasure(t) :=
+  rfl
+
+private theorem componentForm_integral (t : Theta) (w v : component t) :
+    form t w v = ∫ omega, density t omega * orbitPairing(t) w v omega ∂orbitMeasure(t) :=
+  rfl
+
 private theorem componentPacket_pairing (t : Theta) (v : component t) (f : C)
     (hint : Integrable (fun x : rationalPoints G × GlobalForm.OrbitPoint a ha muM t =>
       conj (f x.1) * (density t x.2 * coefficient(t) v x.2 x.1)) (muG.prod (orbitMeasure(t)))) :
@@ -180,26 +212,32 @@ private theorem componentPacket_pairing (t : Theta) (v : component t) (f : C)
     exact rationalSemistandardFourier_pairing hG hi hnu hKc hPK rho hsw t.1 (d t.1) (hdelta t.1)
       A.val.obj (center(t)) (central(t)) (muM t.1) hsqA A.val.property.1 (hT t.1 A.val hsqA)
       (v.val A) f
-  change (∫ g, conj (f g) * (∫ omega, density t omega * coefficient(t) v omega g
-    ∂orbitMeasure(t)) ∂muG) =
-    ∫ omega, density t omega * orbitPairing(t) (smoothFourier f t) v omega ∂orbitMeasure(t)
-  have hmul : ∀ g, conj (f g) * (∫ omega, density t omega * coefficient(t) v omega g
-      ∂orbitMeasure(t)) =
-      ∫ omega, conj (f g) * (density t omega * coefficient(t) v omega g) ∂orbitMeasure(t) :=
-    fun g => (integral_const_mul _ _).symm
-  rw [integral_congr_ae (Filter.Eventually.of_forall hmul), integral_integral_swap hint]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun omega => ?_)
-  calc
-    (∫ g, conj (f g) * (density t omega * coefficient(t) v omega g) ∂muG) =
-        density t omega * pairing muG f (coefficient(t) v omega) := by
-      rw [pairing, ← integral_const_mul]
-      exact integral_congr_ae (Filter.Eventually.of_forall fun g =>
-        (mul_left_comm (conj (f g)) (density t omega) _))
-    _ = density t omega * orbitPairing(t) (smoothFourier f t) v omega := by
-      rw [pairing_conj_symm, hpoint]
-      exact congrArg (density t omega * ·)
-        (SourceForm.pairing_conj_symm hG (model(t)) (rs t.1) (d t.1)
-          (rep(t)) (center(t)) (central(t)) (muM t.1) (sq(t)) (smoothFourier f t) v omega)
+  let coeff : GlobalForm.OrbitPoint a ha muM t → rationalPoints G → ℂ :=
+    fun omega g => coefficient(t) v omega g
+  let b : GlobalForm.OrbitPoint a ha muM t → ℂ := orbitPairing(t) (smoothFourier f t) v
+  have hpair (omega : GlobalForm.OrbitPoint a ha muM t) : pairing muG f (coeff omega) = b omega := by
+    have hsymm := pairing_conj_symm muG (coeff omega) (f : rationalPoints G → ℂ)
+    have hconj := congrArg (starRingEnd ℂ) (hpoint omega)
+    have horbit := SourceForm.pairing_conj_symm hG (model(t)) (rs t.1) (d t.1)
+      (rep(t)) (center(t)) (central(t)) (muM t.1) (sq(t)) (smoothFourier f t) v omega
+    exact hsymm.trans (hconj.trans horbit)
+  have hpacket := componentPacket_integral hG a ha muM d rs hindex Q t v
+  have hform := componentForm_integral hG a ha muM d rs hindex Q t (smoothFourier f t) v
+  let eta := orbitMeasure(t)
+  let source : rationalPoints G → ℂ := packet t v
+  let w : GlobalForm.OrbitPoint a ha muM t → ℂ := density t
+  let : SFinite eta := inferInstanceAs (SFinite (orbitMeasure(t)))
+  with_reducible
+    have h := pairing_weightedIntegral muG eta (f : rationalPoints G → ℂ) source w coeff b
+    have heq := h (fun g => hpacket g) (fun omega => hpair omega) hint
+    exact heq.trans hform.symm
+
+private theorem conjugate_pairing_test {X : Type*} [MeasurableSpace X]
+    (m : Measure X) {p q test : X → ℂ} {z : ℂ}
+    (hz : z = conj (pairing m p q)) (htest : test = q) :
+    z = pairing m test p := by
+  rw [htest, pairing_conj_symm m p q]
+  exact hz
 
 /-- Formula VII.2(1) in the conjugate-first order required by both
 convolution tests in VIII.2.3. The component Fourier lift uses VII.1.3. -/
@@ -211,7 +249,6 @@ def ProperPacketConvolutionPairingStatement : Prop :=
       convolution muG f (packet t v) g = form t (smoothFourier (testRight f g) t) v ∧
       convolution muG (packet t v) f g = form t (smoothFourier (testLeft f g) t) v
 
-set_option maxHeartbeats 2000000 in
 theorem properPacketConvolutionPairing :
     ProperPacketConvolutionPairingStatement hG hi hnu hKc hPK rho a ha muM d rs hindex Q
       hsw hdelta hT hsm := by
@@ -221,14 +258,17 @@ theorem properPacketConvolutionPairing :
     funext (properPacketRightTest_apply hG hi hnu hKc hPK rho f g)
   have hLeftTest : (testLeft f g : rationalPoints G → ℂ) = fun x => conj (f (x⁻¹ * g)) :=
     funext (properPacketLeftTest_apply hG hi hnu hKc hPK rho f g)
-  constructor
-  · rw [convolution_eq_conj_pairing muG f (packet t v) g, ← hRightTest,
-      ← pairing_conj_symm muG (packet t v) (testRight f g)]
-    exact componentPacket_pairing hG hi hnu hKc hPK rho a ha muM d rs hindex Q hsw hdelta hT hsm
-      t v (testRight f g) hRight
-  · rw [convolution_eq_conj_pairing_right muG (packet t v) f g, ← hLeftTest,
-      ← pairing_conj_symm muG (packet t v) (testLeft f g)]
-    exact componentPacket_pairing hG hi hnu hKc hPK rho a ha muM d rs hindex Q hsw hdelta hT hsm
-      t v (testLeft f g) hLeft
+  have hRightConv := convolution_eq_conj_pairing muG f (packet t v) g
+  have hLeftConv := convolution_eq_conj_pairing_right muG (packet t v) f g
+  have hRightPairing := conjugate_pairing_test muG hRightConv hRightTest
+  have hLeftPairing := conjugate_pairing_test muG hLeftConv hLeftTest
+  with_reducible
+    have hRightForm := componentPacket_pairing hG hi hnu hKc hPK rho a ha muM d rs hindex Q
+      hsw hdelta hT hsm t v (testRight f g)
+    have hLeftForm := componentPacket_pairing hG hi hnu hKc hPK rho a ha muM d rs hindex Q
+      hsw hdelta hT hsm t v (testLeft f g)
+    refine ⟨hRightPairing.trans (hRightForm ?_), hLeftPairing.trans (hLeftForm ?_)⟩
+    · exact hRight
+    · exact hLeft
 
 end Langlands.HarishChandraSchwartz.RationalSemistandard.GlobalSynthesis

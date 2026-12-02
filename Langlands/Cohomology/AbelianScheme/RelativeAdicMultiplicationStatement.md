@@ -15,6 +15,15 @@ geometric direct image. `relativeAdicCohomologyPullback` uses the relative
 pullback defined by the geometric derived unit, its composition
 comparison, and the constant-sheaf inverse-image isomorphism. Naturality
 of those maps in the coefficient module gives a morphism of the diagrams.
+`pullbackOfAdjunctions` composes the adjunction unit, the uniqueness
+isomorphism of right adjoints and the comparison of the two degree-zero
+constant sheaves in arbitrary categories. The relative derived pullback
+specializes this composite to bounded-below derived categories on the
+three small étale sites. `cohomologyPullbackOfDerived` then passes to
+homology using the two higher direct-image isomorphisms. Both
+specializations give the same natural transformations by definitional
+equality as the corresponding composites written directly in the
+geometric categories.
 The asserted equality is in the functor category on the opposite of the
 natural-number ordering, so it uses the same scalar at every exponent.
 

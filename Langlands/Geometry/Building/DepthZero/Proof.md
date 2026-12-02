@@ -1,8 +1,9 @@
 # Depth-zero reduction and compact induction on KP building data
 
 `Langlands.Geometry.Building.depthZeroConsumer` proves
-`DepthZeroConsumerStatement` in an arbitrary universe.
-Fix a facet \(x\) of a datum satisfying `KPBuildingDatum.SatisfiesGroupAxioms`.
+`DepthZeroConsumerStatement` in an arbitrary universe. After unfolding
+`KPBuildingDatum.DepthZeroConclusions`, fix a facet \(x\) of a datum
+satisfying `KPBuildingDatum.SatisfiesGroupAxioms`.
 The proof uses the neutral facet model and its specified special-fibre
 quotient, with the canonical topology on \(G(F)\).
 

@@ -1,5 +1,7 @@
 import Langlands.Correspondence.Laumon.VanishingCyclesAdicProperExchangeComponents
 import Langlands.Correspondence.Laumon.VanishingCyclesAdicProperExchangeReductionStatement
+import Langlands.Correspondence.Laumon.VanishingCyclesProperExchangeCoefficientChange
+import Mathlib.Util.TermReduce
 
 /-!
 # Proper exchange of vanishing cycles with `ℓ`-adic coefficients, from arbitrary coefficients
@@ -25,10 +27,9 @@ proper `a` with cartesian special-fibre and generic squares):
    bounded constructible `𝒪_L`-complex `K` has proper exchanges at the reductions `K ⊗ᴸ 𝒪_L ⧸ ℓⁿ`,
    at `L ⊗ K` and at `ℚ̄_ℓ ⊗ (L ⊗ K)` with corresponding third components, the last with all three
    components invertible. These come from the fourth part of the general statement
-   (`exists_vanishingTriangle_properExchange_coefficientChange`,
-   `exists_vanishingTriangle_properExchange_coefficientChange₂`); its hypotheses, the
-   invertibility of the direct-image comparisons `ρ_a` and `ρ_j` for the coefficient changes,
-   hold for every complex for the reductions modulo `ℓⁿ`
+   through `hasProperExchangeCoefficientChange_of_isIso` and
+   `hasProperExchangeCoefficientChange₂_of_isIso_app`. The direct-image comparisons
+   `ρ_a` and `ρ_j` are invertible at every complex for reductions modulo `ℓⁿ`
    (`isIso_derivedUpperStarExtendScalarsPushHom_integersModPow`) and for bounded below complexes
    for `𝒪_L ⟶ L` and `L ⟶ ℚ̄_ℓ`
    (`isIso_derivedUpperStarExtendScalarsPushHom_app_padicIntegers_of_isGE`,
@@ -74,8 +75,7 @@ variable {k : Type u} [Field k] [IsDiscreteValuationRing (endStrictRing k)]
   {a' : strictChartSpecial ι₁ f₁ ⟶ strictChartSpecial ι₂ f₂}
   {φ : (traitNearbyModel ι₁ f₁).Hom (traitNearbyModel ι₂ f₂) a a'}
 
-set_option maxHeartbeats 3200000 in
--- the derived categories of module objects are slow to elaborate
+set_option maxHeartbeats 400000 in
 /-- **Integral proper exchange of vanishing cycles**: for a proper morphism of strict charts of
 finite type over the strict target with cartesian special and generic squares, every bounded
 constructible `𝒪_L`-complex `K` has a proper exchange of triangles all of whose components are
@@ -101,14 +101,13 @@ theorem exists_vanishingTriangle_properExchange_padicIntegers
               ∧
         θ.hom₂ = (φ.pushforwardExchange (Profinite.padicIntegersRingObj ℓ L.1)).app K ∧
         IsIso θ.hom₁ ∧ IsIso θ.hom₂ ∧ IsIso θ.hom₃ := by
-  obtain ⟨h₁, h₂⟩ := isIso_properExchange_components_padicIntegers ℓ hφ hi hε L K hK
+  have components := isIso_properExchange_components_padicIntegers ℓ hφ hi hε L K hK
   have H := exists_vanishingTriangle_properExchange_of_isIso
-    (Profinite.padicIntegersRingObj ℓ L.1) h φ hφ hi.toCommSq K (by cast_proofs h₁)
-    (by cast_proofs h₂)
+    (Profinite.padicIntegersRingObj ℓ L.1) h φ hφ hi.toCommSq K (by cast_proofs components.1)
+    (by cast_proofs components.2)
   cast_proofs H
 
-set_option maxHeartbeats 800000 in
--- the derived categories of module objects are slow to elaborate
+set_option maxHeartbeats 400000 in
 /-- **Rational proper exchange of vanishing cycles**: under the hypotheses of
 `exists_vanishingTriangle_properExchange_padicIntegers`, every bounded constructible
 `ℚ̄_ℓ`-complex `K` has a proper exchange of triangles all of whose components are invertible. -/
@@ -130,14 +129,13 @@ theorem exists_vanishingTriangle_properExchange_padicAlgCl
           (pullbackSquareComparison (Profinite.padicAlgClRingObj ℓ) hi.toCommSq).hom).app K ∧
         θ.hom₂ = (φ.pushforwardExchange (Profinite.padicAlgClRingObj ℓ)).app K ∧
         IsIso θ.hom₁ ∧ IsIso θ.hom₂ ∧ IsIso θ.hom₃ := by
-  obtain ⟨h₁, h₂⟩ := isIso_properExchange_components_padicAlgCl ℓ hφ hi hε K hK
+  have components := isIso_properExchange_components_padicAlgCl ℓ hφ hi hε K hK
   have H := exists_vanishingTriangle_properExchange_of_isIso
-    (Profinite.padicAlgClRingObj ℓ) h φ hφ hi.toCommSq K (by cast_proofs h₁)
-    (by cast_proofs h₂)
+    (Profinite.padicAlgClRingObj ℓ) h φ hφ hi.toCommSq K (by cast_proofs components.1)
+    (by cast_proofs components.2)
   cast_proofs H
 
-set_option maxHeartbeats 1600000 in
--- the derived categories of module objects are slow to elaborate
+set_option maxHeartbeats 400000 in
 /-- **Changes of coefficients of the integral proper exchange**: under the hypotheses of
 `exists_vanishingTriangle_properExchange_padicIntegers`, every proper exchange of triangles `θ`
 of a bounded constructible `𝒪_L`-complex `K` has, for the coefficient comparisons of two systems
@@ -161,92 +159,40 @@ theorem exists_vanishingTriangle_properExchange_ladicCoefficientChange
             (Profinite.padicIntegersRingObj ℓ L.1) f₁ K))
     (hθ : IsVanishingCyclesProperExchange (Profinite.padicIntegersRingObj ℓ L.1) φ hi.toCommSq K
       θ) :
-    (∀ n : ℕ, ∃ θₙ : chartVanishingTriangle (Profinite.integersModPowRingObj ℓ L.1 n) f₂
-          (R((a)_*⟦Profinite.integersModPowRingObj ℓ L.1 n⟧).obj
-            ((L(Mod.extendScalars (coefficientMap
-              (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n)
-              (strictChart ι₁ f₁)))).obj K)) ⟶
-        (R((a')_*⟦Profinite.integersModPowRingObj ℓ L.1 n⟧)).mapTriangle.obj
-          (chartVanishingTriangle (Profinite.integersModPowRingObj ℓ L.1 n) f₁
-            ((L(Mod.extendScalars (coefficientMap
-              (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n)
-              (strictChart ι₁ f₁)))).obj K)),
-      IsVanishingCyclesProperExchange (Profinite.integersModPowRingObj ℓ L.1 n) φ
-          hi.toCommSq _ θₙ ∧
-        IsProperExchangeCoefficientCompatible
-          (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n) S₁ S₂ a a' K
-          θ.hom₃ θₙ.hom₃) ∧
-    ∃ θL : chartVanishingTriangle (Profinite.continuousMapRingObj L.1) f₂
-          (R((a)_*⟦Profinite.continuousMapRingObj L.1⟧).obj
-            ((L(Mod.extendScalars (coefficientMap
-              (padicIntegersRingObjToContinuousMapRingObj ℓ L)
-              (strictChart ι₁ f₁)))).obj K)) ⟶
-        (R((a')_*⟦Profinite.continuousMapRingObj L.1⟧)).mapTriangle.obj
-          (chartVanishingTriangle (Profinite.continuousMapRingObj L.1) f₁
-            ((L(Mod.extendScalars (coefficientMap
-              (padicIntegersRingObjToContinuousMapRingObj ℓ L)
-              (strictChart ι₁ f₁)))).obj K)),
-      IsVanishingCyclesProperExchange (Profinite.continuousMapRingObj L.1) φ hi.toCommSq _ θL ∧
-        IsProperExchangeCoefficientCompatible
-          (padicIntegersRingObjToContinuousMapRingObj ℓ L) S₁ S₂ a a' K θ.hom₃ θL.hom₃ ∧
-        ∃ θE : chartVanishingTriangle (Profinite.padicAlgClRingObj ℓ) f₂
-              (R((a)_*⟦Profinite.padicAlgClRingObj ℓ⟧).obj
-                ((ladicRationalization ℓ L (strictChart ι₁ f₁)).obj K)) ⟶
-            (R((a')_*⟦Profinite.padicAlgClRingObj ℓ⟧)).mapTriangle.obj
-              (chartVanishingTriangle (Profinite.padicAlgClRingObj ℓ) f₁
-                ((ladicRationalization ℓ L (strictChart ι₁ f₁)).obj K)),
-          IsVanishingCyclesProperExchange (Profinite.padicAlgClRingObj ℓ) φ hi.toCommSq _ θE ∧
-            IsProperExchangeCoefficientCompatible
-              (Profinite.padicSubfieldRingObjToPadicAlgCl ℓ L) S₁ S₂ a a'
-              ((L(Mod.extendScalars (coefficientMap
-                (padicIntegersRingObjToContinuousMapRingObj ℓ L)
-                (strictChart ι₁ f₁)))).obj K) θL.hom₃ θE.hom₃ ∧
-            IsIso θE.hom₁ ∧ IsIso θE.hom₂ ∧ IsIso θE.hom₃ := by
-  obtain ⟨n₀, hn₀⟩ := hK.1.1
-  have : K.IsGE n₀ := hn₀
-  have : ((R((a)_*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj K).IsGE n₀ :=
-    ((a)_*⟦Profinite.padicIntegersRingObj ℓ L.1⟧).isGE_rightDerivedFunctor_obj K n₀
-  have : ((L(((traitNearbyModel ι₂ f₂).ε)^*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj
-      ((R((a)_*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj K)).IsGE n₀ :=
-    isGE_leftDerivedUpperStar_obj _ _ _ n₀
-  refine ⟨fun n ↦ ?_, ?_⟩
-  · have := isIso_derivedUpperStarExtendScalarsPushHom_integersModPow ℓ L.1 n a
-    have := isIso_derivedUpperStarExtendScalarsPushHom_integersModPow ℓ L.1 n
+    (∀ n : ℕ, delta% HasProperExchangeCoefficientChange
+      (Λ := Profinite.padicIntegersRingObj ℓ L.1)
+      (Λ' := Profinite.integersModPowRingObj ℓ L.1 n)
+      (a := a) (a' := a') (K := K) φ hi.toCommSq S₁ S₂ θ
+      (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n)) ∧
+    delta% HasProperExchangeCoefficientChange₂
+      (Λ := Profinite.padicIntegersRingObj ℓ L.1)
+      (Λ' := Profinite.continuousMapRingObj L.1) (Λ'' := Profinite.padicAlgClRingObj ℓ)
+      (a := a) (a' := a') (K := K) φ hi.toCommSq S₁ S₂ θ
+      (padicIntegersRingObjToContinuousMapRingObj ℓ L)
+      (Profinite.padicSubfieldRingObjToPadicAlgCl ℓ L) := by
+  let n₀ := hK.1.1.choose
+  have : K.IsGE n₀ := hK.1.1.choose_spec
+  constructor
+  · intro n
+    have ha := isIso_derivedUpperStarExtendScalarsPushHom_integersModPow ℓ L.1 n a
+    have hj := isIso_derivedUpperStarExtendScalarsPushHom_integersModPow ℓ L.1 n
       (traitNearbyModel ι₂ f₂).j
-    have hp : IsIso ((derivedUpperStarExtendScalarsPushHom
-        (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n) a).app K) := inferInstance
-    have hj : IsIso ((derivedUpperStarExtendScalarsPushHom
-        (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n) (traitNearbyModel ι₂ f₂).j).app
-          ((L(((traitNearbyModel ι₂ f₂).ε)^*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj
-            ((R((a)_*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj K))) := inferInstance
-    have hc := isIso_chartNearbyCyclesCoefficientMap_of_isIso
-      (Profinite.padicIntegersRingObj ℓ L.1)
-      (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n) f₂
-      ((R((a)_*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj K) (by cast_proofs hj)
-    have H := exists_vanishingTriangle_properExchange_coefficientChange
-      (Profinite.padicIntegersRingObj ℓ L.1) h
+    have H := hasProperExchangeCoefficientChange_of_isIso (Profinite.padicIntegersRingObj ℓ L.1) h
       (Profinite.padicIntegersRingObjToIntegersModPow ℓ L.1 n) φ hφ hi.toCommSq S₁ S₂ hS₁ hS₂ K θ
-      (by cast_proofs hθ) (by cast_proofs hp) (by cast_proofs hc)
+      (by cast_proofs hθ) (by cast_proofs ha) (by cast_proofs hj)
+    unfold HasProperExchangeCoefficientChange at H
     cast_proofs H
-  · have := isGE_leftDerivedFunctor_extendScalars_obj
+  · have := isGE_genericPullPush (Profinite.padicIntegersRingObj ℓ L.1) a K n₀
+    have := isGE_leftDerivedFunctor_extendScalars_obj
       (padicIntegersRingObjToContinuousMapRingObj ℓ L) K n₀
-    have : ((R((a)_*⟦Profinite.continuousMapRingObj L.1⟧)).obj
-        ((L(Mod.extendScalars (coefficientMap (padicIntegersRingObjToContinuousMapRingObj ℓ L)
-          (strictChart ι₁ f₁)))).obj K)).IsGE n₀ :=
-      ((a)_*⟦Profinite.continuousMapRingObj L.1⟧).isGE_rightDerivedFunctor_obj _ n₀
-    have : ((L(((traitNearbyModel ι₂ f₂).ε)^*⟦Profinite.continuousMapRingObj L.1⟧)).obj
-        ((R((a)_*⟦Profinite.continuousMapRingObj L.1⟧)).obj
-          ((L(Mod.extendScalars (coefficientMap (padicIntegersRingObjToContinuousMapRingObj ℓ L)
-            (strictChart ι₁ f₁)))).obj K))).IsGE n₀ :=
-      isGE_leftDerivedUpperStar_obj _ _ _ n₀
+    have := isGE_genericPullPush (Profinite.continuousMapRingObj L.1) a
+      ((L(Mod.extendScalars (coefficientMap (padicIntegersRingObjToContinuousMapRingObj ℓ L)
+        (strictChart ι₁ f₁)))).obj K) n₀
     have hα₁ := isIso_derivedUpperStarExtendScalarsPushHom_app_padicIntegers_of_isGE ℓ L a K n₀
     have hαj := isIso_derivedUpperStarExtendScalarsPushHom_app_padicIntegers_of_isGE ℓ L
       (traitNearbyModel ι₂ f₂).j
       ((L(((traitNearbyModel ι₂ f₂).ε)^*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj
         ((R((a)_*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj K)) n₀
-    have hα₂ := isIso_chartNearbyCyclesCoefficientMap_of_isIso
-      (Profinite.padicIntegersRingObj ℓ L.1) (padicIntegersRingObjToContinuousMapRingObj ℓ L) f₂
-      ((R((a)_*⟦Profinite.padicIntegersRingObj ℓ L.1⟧)).obj K) (by cast_proofs hαj)
     have hβ₁ := isIso_derivedUpperStarExtendScalarsPushHom_app_padicSubfieldRingObjToPadicAlgCl_of_isGE
       ℓ L a ((L(Mod.extendScalars (coefficientMap (padicIntegersRingObjToContinuousMapRingObj ℓ L)
         (strictChart ι₁ f₁)))).obj K) n₀
@@ -256,24 +202,19 @@ theorem exists_vanishingTriangle_properExchange_ladicCoefficientChange
         ((R((a)_*⟦Profinite.continuousMapRingObj L.1⟧)).obj
           ((L(Mod.extendScalars (coefficientMap (padicIntegersRingObjToContinuousMapRingObj ℓ L)
             (strictChart ι₁ f₁)))).obj K))) n₀
-    have hβ₂ := isIso_chartNearbyCyclesCoefficientMap_of_isIso
-      (Profinite.continuousMapRingObj L.1) (Profinite.padicSubfieldRingObjToPadicAlgCl ℓ L) f₂
-      ((R((a)_*⟦Profinite.continuousMapRingObj L.1⟧)).obj
-        ((L(Mod.extendScalars (coefficientMap (padicIntegersRingObjToContinuousMapRingObj ℓ L)
-          (strictChart ι₁ f₁)))).obj K)) (by cast_proofs hβj)
     have hiso := isIso_properExchange_components_padicAlgCl_rationalization ℓ hφ hi hε L K hK
       (Iso.refl _)
-    have H := exists_vanishingTriangle_properExchange_coefficientChange₂
+    have H := hasProperExchangeCoefficientChange₂_of_isIso_app
       (Profinite.padicIntegersRingObj ℓ L.1) h (padicIntegersRingObjToContinuousMapRingObj ℓ L)
       (Profinite.padicSubfieldRingObjToPadicAlgCl ℓ L) φ hφ hi.toCommSq S₁ S₂ hS₁ hS₂ K θ
-      (by cast_proofs hθ) (by cast_proofs hα₁) (by cast_proofs hα₂) (by cast_proofs hβ₁)
-      (by cast_proofs hβ₂) (by cast_proofs hiso)
+      (by cast_proofs hθ) (by cast_proofs hα₁) (by cast_proofs hαj) (by cast_proofs hβ₁)
+      (by cast_proofs hβj) (by cast_proofs hiso)
+    unfold HasProperExchangeCoefficientChange₂ at H
     cast_proofs H
 
 end Adic
 
-set_option maxHeartbeats 1600000 in
--- the derived categories of module objects are slow to elaborate
+set_option maxHeartbeats 400000 in
 /-- **Proper exchange of vanishing cycles with integral and rational `ℓ`-adic coefficients**
 (`VanishingCyclesAdicProperExchangeStatement`), from the proper exchange of vanishing cycles with
 arbitrary coefficients (`VanishingCyclesProperExchangeStatement`):
@@ -294,8 +235,9 @@ theorem vanishingCyclesAdicProperExchange_of_vanishingCyclesProperExchange
   · have H := exists_vanishingTriangle_properExchange_ladicCoefficientChange ℓ h hφ hi hε
       S₁ S₂ hS₁ hS₂ L K (by cast_proofs hK) θ (by cast_proofs hθ)
     -- the reductions modulo `ℓⁿ` one `n` at a time, so that the differing proofs are closed
-    refine ⟨fun n ↦ ?_, ?_⟩
-    · have Hn := H.1 n
+    constructor
+    · intro n
+      have Hn := H.1 n
       cast_proofs Hn
     · have H₂ := H.2
       cast_proofs H₂

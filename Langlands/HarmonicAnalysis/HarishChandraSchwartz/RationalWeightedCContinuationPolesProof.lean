@@ -272,7 +272,7 @@ private theorem lowerCompact_mapsTo_ambient (α : cocharacterLattice T)
   rw [hN.lower] at hk
   exact hk
 
-set_option maxHeartbeats 480000 in
+set_option maxHeartbeats 400000 in
 private theorem weightedCompactFamily_scalar (z : D₀) :
     A₀ z = ρ z • C₀ ⟨z.val, z.property.1⟩ := by
   simp only [weightedCompactFamily, cWeightedCompactFamily, cWeightedScalarAt]
@@ -343,7 +343,8 @@ private theorem weightedCContinuation_of_tensor
     intro z
     have ht := congrArg (fun op : C →ₗ[ℂ] Wₛ => (a.val z.val / b.val z.val) • op) (htensor z)
     have hr := congrArg (fun x : ℂ => x • C₀ (cZ z)) (hratio z).symm
-    exact ht.trans (hr.trans (hscalar z).symm)
+    have he := ht.trans (hr.trans (hscalar z).symm)
+    with_reducible_and_instances exact he
   · exact emptyDomain_continuationWithPoles M₀ A hne
 
 set_option maxHeartbeats 120000 in
@@ -362,9 +363,7 @@ theorem weightedCContinuationPoles :
   · intro z
     have ht := cCompactFamily_eq_tensor hG hi hν I I' hζ hζ' n hn K hK hCST hPK π.obj K' hK' hPK'
       z.val (cZ z).property
-    refine Eq.trans (α := C →ₗ[ℂ] Wₛ) ?_ (Eq.trans ht.symm ?_)
-    · rfl
-    · rfl
+    with_reducible_and_instances exact ht.symm
 
 end Assembly
 end Weighted

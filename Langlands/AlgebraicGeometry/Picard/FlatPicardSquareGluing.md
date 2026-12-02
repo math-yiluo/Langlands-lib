@@ -26,12 +26,14 @@ All declarations are in the namespace
   `squareIso pseudofunctor w Z = (squarePullbackIso i₁ i₂ j₁ j₂ w).app Z`.
   The right side is the published overlap isomorphism used by
   `squareGluingComparison`. The proof compares underlying module maps
-  (`moduleRealization.hom_ext`). The left side is a forward comparison followed
-  by an inverse one. The published `SquareGluingFullyFaithful.squarePullbackIso_app`
-  and `UnitCocycleDescentUniqueness.squarePullbackIso_hom_eq_compIso` give the
-  right side in the same form. This lemma is checked with a raised heartbeat
-  limit, because comparing the two forms of the pulled-back objects is
-  expensive for the kernel.
+  (`moduleRealization.hom_ext`). The lemma `squareIso_eq_of_modHom` uses
+  `squareIso_eq` to factor the overlap isomorphism through a chosen diagonal.
+  The first map is the inverse pseudofunctor comparison and the second is the
+  forward comparison. For diagonal `i₁ ≫ j₁`, their module maps are supplied by
+  `realization_modHom_mapComp'_inv` and `modHom_mapComp'_hom`. The lemmas
+  `SquareGluingFullyFaithful.squarePullbackIso_app` and
+  `UnitCocycleDescentUniqueness.squarePullbackIso_hom_eq_compIso` express the
+  module map of the square comparison as the same composite.
 - `squareIso_relative`: for `f : X ⟶ S` and a commuting square
   `w : i₁ ≫ j₁ = i₂ ≫ j₂` in `Over S`, `squareIso (relative f) w Z` is the
   published `squarePullbackIso` of the base-changed square. The proof combines

@@ -7,7 +7,7 @@ import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 noncomputable section
 
 set_option maxRecDepth 2048
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 400000
 
 universe u uV
 
@@ -148,32 +148,72 @@ set_option hygiene false in
 local notation "properSynthesis" =>
   properFourierSynthesis hG hi hnu hKc hPK rho a ha muM d rs hindex Q K0 hK0 hsw hdelta hT hsm hfs
 
-omit [∀ t, IsAffine (T t).X.left] [∀ t, (rationalPoints.map (a t)).range.Normal] in
+section FourierCoefficients
+
+omit [∀ t, IsAffine (T t).X.left] [∀ t, (rationalPoints.map (a t)).range.Normal]
+
+set_option hygiene false in
+local notation "representativeCoefficient(" t "," A ")" =>
+  unitaryOrbitRepresentativeCoefficientMap (decomposition (t : Theta).1)
+    (isClosed_radical (t : Theta).1) (isClosed_parabolic (t : Theta).1)
+    (d (t : Theta).1).compact (d (t : Theta).1).isCompact (d (t : Theta).1).factorization
+    (ambient_modularCharacter hG) (parabolic_modularCharacter hG (model(t)) (rs (t : Theta).1)
+      (d (t : Theta).1)) (model(t)).normCharacters (rep(t)) (d (t : Theta).1).projection_continuous (A)
+
+set_option hygiene false in
+local notation "fourierCoefficient(" t "," A ")" =>
+  rationalSemistandardFourierCoefficientMap hG (t : Theta).1 (d (t : Theta).1) (hdelta (t : Theta).1)
+    (A).val.obj (center(t)) (central(t)) (muM (t : Theta).1) (sqAt(t,A))
+
+omit [∀ t, BorelSpace (levi t ⧸ (chosenLeviModel t).splitCenter (a t))]
+  [∀ t, (muM t).IsInvInvariant] in
+private theorem representativeCoefficient_eq (t : Theta) (A : ComponentOrbitRepresentative a ha muM t) :
+    representativeCoefficient(t,A) = fourierCoefficient(t,A) :=
+  rfl
+
+private theorem fullFourierCoefficient_trace (t : Theta)
+    (A : ComponentOrbitRepresentative a ha muM t) (f : C) (g : rationalPoints G) :
+    representativeCoefficient(t,A) (fourier f t A) g =
+      (degreeAt t A : ℂ) * character t.1 A.val (sqAt(t,A)) (leftTranslate g (checkC f)) := by
+  have h := rationalSemistandardFourier_trace hG hi hnu hKc hPK rho hsw t.1 (d t.1) (hdelta t.1)
+    A.val.obj (center(t)) (central(t)) (muM t.1) (sqAt(t,A)) A.val.property.1
+    (hT t.1 A.val (sqAt(t,A))) f g
+  rw [representativeCoefficient_eq hG a ha muM d rs hdelta t A, rationalSemistandardFourierFamily_apply]
+  exact h
+
 private theorem properFourierCoefficient_trace (t : Theta) (ht : t.1.IsProper)
     (A : ComponentOrbitRepresentative a ha muM t) (f : C) (g : rationalPoints G) :
     coefficient(t) (sectionAt t (properLift f)) (pointAt t A) g =
       (degreeAt t A : ℂ) * character t.1 A.val (sqAt(t,A)) (leftTranslate g (checkC f)) := by
-  erw [SourcePacket.coefficientMap_representative hG (model(t)) (rs t.1) (d t.1)
-    (rep(t)) (center(t)) (central(t)) (muM t.1) (sq(t)) (sectionAt t (properLift f)) A]
-  have hval : (sectionAt t (properLift f)).val A = fourier f t A :=
-    congrFun (rationalSemistandardThetaProperPart_apply_of_mem ht (fourier f)) A
-  rw [hval]
-  exact rationalSemistandardFourier_trace hG hi hnu hKc hPK rho hsw t.1 (d t.1) (hdelta t.1)
-    A.val.obj (center(t)) (central(t)) (muM t.1) (sqAt(t,A)) A.val.property.1
-    (hT t.1 A.val (sqAt(t,A))) f g
+  have hcoeff := congrArg (fun c : LocallyConstant (rationalPoints G) ℂ => c g)
+    (SourcePacket.coefficientMap_representative hG (model(t)) (rs t.1) (d t.1)
+      (rep(t)) (center(t)) (central(t)) (muM t.1) (sq(t)) (sectionAt t (properLift f)) A)
+  have hval := congrFun (rationalSemistandardThetaProperPart_apply_of_mem ht (fourier f)) A
+  have htrace := fullFourierCoefficient_trace hG hi hnu hKc hPK rho a ha muM d rs hsw hdelta hT t A f g
+  refine hcoeff.trans ?_
+  rw [show (sectionAt t (properLift f)).val A = fourier f t A from hval]
+  exact htrace
 
-omit [∀ t, IsAffine (T t).X.left] [∀ t, (rationalPoints.map (a t)).range.Normal] in
 private theorem properFourierComponent_zero (t : Theta) (ht : ¬ t.1.IsProper) (f : C) :
-    sectionAt t (properLift f) = 0 :=
-  Subtype.ext (rationalSemistandardThetaProperPart_apply_of_not_mem ht (fourier f))
+    sectionAt t (properLift f) = 0 := by
+  have hcomponent := rationalSemistandardThetaComponent_val a ha muM d t (properLift f)
+  have hlift := congrFun (rationalSemistandardFourierThetaProperSmoothFamily_val
+    hG hi hnu hKc hPK rho hsw a ha muM d hdelta hT hsm hfs f) t
+  have hzero := rationalSemistandardThetaProperPart_apply_of_not_mem
+    (show t ∉ rationalSemistandardThetaProper a ha muM from ht) (fourier f)
+  exact Subtype.ext (hcomponent.trans (hlift.trans hzero))
 
-omit [∀ t, (muM t).IsInvInvariant] in
+end FourierCoefficients
+
+section OrbitIntegral
+
+omit [∀ t, (muM t).IsInvInvariant]
+
 private theorem componentPacket_eq_orbitIntegral (t : Theta) (v : component t)
     (g : rationalPoints G) :
     packet t v g = ∫ omega, density t omega * coefficient(t) v omega g ∂measureAt t :=
   rfl
 
-omit [∀ t, (muM t).IsInvInvariant] in
 private theorem componentOrbitIntegrable (t : Theta) (v : component t) (g : rationalPoints G) :
     Integrable (fun omega => density t omega * coefficient(t) v omega g) (measureAt t) := by
   let : CompactSpace (GlobalForm.OrbitPoint a ha muM t) :=
@@ -185,13 +225,56 @@ private theorem componentOrbitIntegrable (t : Theta) (v : component t) (g : rati
     (rep(t)) (center(t)) (central(t)) (muM t.1) (sq(t)) v g
   exact (BoundedContinuousFunction.mkOfCompact ⟨_, hd.mul hc⟩).integrable (measureAt t)
 
+end OrbitIntegral
+
 variable {e : ∀ p : SemistandardSpectralIndex i, Orb(p) ≃ Orb(p)}
   {rel : ∀ p : SemistandardSpectralIndex i, Rep(p) → Rep(p) → Prop}
 
 set_option hygiene false in
 local notation "orbitComparison" => ProperOrbitSymmetry a ha muM d hindex hG rs Q e rel
 
-set_option maxHeartbeats 2500000 in
+private theorem map_real_mul (L : ℂ →L[ℝ] ℂ) (d : ℝ) (z : ℂ) :
+    L ((d : ℂ) * z) = (d : ℂ) * L z := by
+  simpa only [Complex.real_smul] using L.map_smul d z
+
+private theorem map_orbit_integrand (L : ℂ →L[ℝ] ℂ)
+    {w w' c c' z z' : ℂ} {d d' : ℝ}
+    (hw : L (w * c) = w * L c) (hw' : w' = w)
+    (hc : c = d * z) (hc' : c' = d' * z') (hd : d = d') (hz : L z = z') :
+    L (w * c) = w' * c' := by
+  rw [hw, hc, hc', map_real_mul, hw', hd, hz]
+
+private theorem map_integral_transport {Ω Ω' R : Type*} [MeasurableSpace Ω]
+    [MeasurableSpace Ω'] {m : Measure Ω} {m' : Measure Ω'} (T : Ω → Ω')
+    (L : ℂ →L[ℝ] ℂ) (u : Ω → ℂ) (v : Ω' → ℂ) {a b : ℂ}
+    (ha : a = ∫ s, u s ∂m) (hb : b = ∫ s, v s ∂m') (hu : Integrable u m)
+    (hT : MeasurePreserving T m m') (hemb : MeasurableEmbedding T) (point : R → Ω)
+    (hs : Function.Surjective point) (heq : ∀ r, L (u (point r)) = v (T (point r))) :
+    L a = b := by
+  have h : ∀ s, L (u s) = v (T s) := by
+    intro s
+    obtain ⟨r, rfl⟩ := hs s
+    exact heq r
+  exact (congrArg L ha).trans <| (L.integral_comp_comm hu).symm.trans <|
+    (integral_congr_ae (Filter.Eventually.of_forall h)).trans <|
+      (hT.integral_comp hemb v).trans hb.symm
+
+set_option hygiene false in
+local notation "liftedComponent(" t "," f ")" => sectionAt (t) (properLift (f))
+set_option hygiene false in
+local notation "liftedPacket(" t "," f "," g ")" => packet (t) (liftedComponent(t,f)) (g)
+set_option hygiene false in
+local notation "liftedCoefficient(" t "," f "," g ")" =>
+  fun omega => coefficient(t) (liftedComponent(t,f)) omega (g)
+set_option hygiene false in
+local notation "liftedIntegrand(" t "," f "," g ")" =>
+  fun omega => density (t) omega * liftedCoefficient(t,f,g) omega
+
+set_option hygiene false in
+local notation "sourceIndex" => (⟨p, O⟩ : Theta)
+set_option hygiene false in
+local notation "targetIndex" => (⟨p, e p O⟩ : Theta)
+
 private theorem componentPacket_compare (orbit : orbitComparison)
     (p : SemistandardSpectralIndex i) (hp : p.IsProper) (O : Orb(p))
     (f f' : C) (x y : rationalPoints G) (L : ℂ →L[ℝ] ℂ)
@@ -202,41 +285,32 @@ private theorem componentPacket_compare (orbit : orbitComparison)
         character p B hB (leftTranslate y (checkC f'))) :
     L (packet ⟨p, O⟩ (sectionAt ⟨p, O⟩ (properLift f)) x) =
       packet ⟨p, e p O⟩ (sectionAt ⟨p, e p O⟩ (properLift f')) y := by
-  let t : Theta := ⟨p, O⟩
-  let t' : Theta := ⟨p, e p O⟩
-  let transport := orbit.pointEquiv p hp O
-  let v := sectionAt t (properLift f)
-  let v' := sectionAt t' (properLift f')
-  let F₁ := fun omega => density t omega * coefficient(t) v omega x
-  let F₂ := fun omega => density t' omega * coefficient(t') v' omega y
-  change L (packet t v x) = packet t' v' y
-  calc
-    _ = L (∫ omega, F₁ omega ∂measureAt t) :=
-      congrArg L (componentPacket_eq_orbitIntegral hG a ha muM d rs hindex Q t v x)
-    _ = ∫ omega, L (F₁ omega) ∂measureAt t :=
-      (L.integral_comp_comm (componentOrbitIntegrable hG a ha muM d rs hindex Q t v x)).symm
-    _ = ∫ omega, F₂ (transport omega) ∂measureAt t := ?_
-    _ = ∫ omega, F₂ omega ∂measureAt t' :=
-      (orbit.measurePreserving p hp O).integral_comp transport.measurableEmbedding F₂
-    _ = _ := (componentPacket_eq_orbitIntegral hG a ha muM d rs hindex Q t' v' y).symm
-  refine integral_congr_ae (Filter.Eventually.of_forall fun omega => ?_)
-  obtain ⟨A, rfl⟩ := componentOrbitPoint_surjective a ha muM t omega
-  obtain ⟨B, hB, hR, hD⟩ := orbit.representative p hp O A
-  change L (density t (pointAt t A) * coefficient(t) v (pointAt t A) x) =
-    density t' (transport (pointAt t A)) * coefficient(t') v' (transport (pointAt t A)) y
-  rw [hMul, orbit.density_eq p hp O, hB]
-  change density t (pointAt t A) * L (coefficient(t) (sectionAt t (properLift f)) (pointAt t A) x) =
-    density t (pointAt t A) * coefficient(t') (sectionAt t' (properLift f')) (pointAt t' B) y
-  rw [properFourierCoefficient_trace hG hi hnu hKc hPK rho a ha muM d rs hsw hdelta hT hsm hfs
-      t hp A f x,
-    properFourierCoefficient_trace hG hi hnu hKc hPK rho a ha muM d rs hsw hdelta hT hsm hfs
-      t' hp B f' y]
-  congr 1
-  calc
-    _ = (degreeAt t A : ℂ) * L (character p A.val (sqAt(t,A)) (leftTranslate x (checkC f))) := by
-      simpa only [Complex.real_smul] using L.map_smul (degreeAt t A)
-        (character p A.val (sqAt(t,A)) (leftTranslate x (checkC f)))
-    _ = _ := by rw [hD, hChar A.val B.val (sqAt(t,A)) (sqAt(t',B)) hR]
+  have hpoint (A : ComponentOrbitRepresentative a ha muM sourceIndex) :
+      L (liftedIntegrand(sourceIndex,f,x) (pointAt sourceIndex A)) =
+        liftedIntegrand(targetIndex,f',y) (orbit.pointEquiv p hp O (pointAt sourceIndex A)) := by
+    obtain ⟨B, hB, hR, hD⟩ := orbit.representative p hp O A
+    have hc := properFourierCoefficient_trace hG hi hnu hKc hPK rho a ha muM d rs hsw hdelta hT
+      hsm hfs sourceIndex hp A f x
+    have hc' := properFourierCoefficient_trace hG hi hnu hKc hPK rho a ha muM d rs hsw hdelta hT
+      hsm hfs targetIndex hp B f' y
+    have htransport := congrArg liftedCoefficient(targetIndex,f',y) hB
+    have hm := hMul (pointAt sourceIndex A) (liftedCoefficient(sourceIndex,f,x) (pointAt sourceIndex A))
+    have hw := orbit.density_eq p hp O (pointAt sourceIndex A)
+    have hz := hChar A.val B.val (sqAt(sourceIndex,A)) (sqAt(targetIndex,B)) hR
+    have h := map_orbit_integrand L hm hw hc (htransport.trans hc') hD hz
+    exact h
+  have hsource := componentPacket_eq_orbitIntegral hG a ha muM d rs hindex Q
+    sourceIndex (liftedComponent(sourceIndex,f)) x
+  have htarget := componentPacket_eq_orbitIntegral hG a ha muM d rs hindex Q
+    targetIndex (liftedComponent(targetIndex,f')) y
+  have hint := componentOrbitIntegrable hG a ha muM d rs hindex Q
+    sourceIndex (liftedComponent(sourceIndex,f)) x
+  have h := map_integral_transport (orbit.pointEquiv p hp O) L
+    liftedIntegrand(sourceIndex,f,x) liftedIntegrand(targetIndex,f',y)
+    hsource htarget hint (orbit.measurePreserving p hp O)
+    (orbit.pointEquiv p hp O).measurableEmbedding (pointAt sourceIndex)
+    (componentOrbitPoint_surjective a ha muM sourceIndex) hpoint
+  exact h
 
 set_option hygiene false in
 local notation "summand(" v "," g ")" => fun t : Theta =>
@@ -261,7 +335,25 @@ private theorem properSynthesis_apply_finsum (f : C) (g : rationalPoints G) :
   exact (properLift f).property.2.mem_toFinset.mpr
     (weightedPacket_support_subset hG a ha muM d rs hindex Q K0 hK0 (properLift f) g ht)
 
-set_option maxHeartbeats 2500000 in
+private theorem map_sigma_weighted_finsum {P : Type*} {O : P → Type*}
+    (L : ℂ →L[ℝ] ℂ) (e : ∀ p, O p ≃ O p) (w : P → ℝ) (u v : (Σ p, O p) → ℂ)
+    {a b : ℂ} (ha : a = ∑ᶠ t, (w t.1 : ℂ) * u t) (hb : b = ∑ᶠ t, (w t.1 : ℂ) * v t)
+    (hfin : (Function.support (fun t => (w t.1 : ℂ) * u t)).Finite)
+    (heq : ∀ p (o : O p), L (u ⟨p, o⟩) = v ⟨p, e p o⟩) :
+    L a = b := by
+  refine (congrArg L ha).trans <| (L.toLinearMap.toAddMonoidHom.map_finsum hfin).trans <|
+    Eq.trans ?_ hb.symm
+  apply finsum_eq_of_bijective (Equiv.sigmaCongrRight e) (Equiv.sigmaCongrRight e).bijective
+  rintro ⟨p, o⟩
+  change L ((w p : ℂ) * u ⟨p, o⟩) = (w p : ℂ) * v ⟨p, e p o⟩
+  rw [map_real_mul, heq]
+
+private theorem liftedPacket_eq_zero (t : Theta) (ht : ¬ t.1.IsProper) (f : C)
+    (g : rationalPoints G) : liftedPacket(t,f,g) = 0 := by
+  have hz := properFourierComponent_zero hG hi hnu hKc hPK rho a ha muM d hsw hdelta hT hsm hfs
+    t ht f
+  exact (congrArg (fun v => packet t v g) hz).trans (congrFun (map_zero (packet t)) g)
+
 private theorem properSynthesis_compare (orbit : orbitComparison)
     (f f' : C) (x y : rationalPoints G) (L : ℂ →L[ℝ] ℂ)
     (hMul : ∀ (t : Theta), t.1.IsProper →
@@ -272,28 +364,35 @@ private theorem properSynthesis_compare (orbit : orbitComparison)
       rel p A B → L (character p A hA (leftTranslate x (checkC f))) =
         character p B hB (leftTranslate y (checkC f'))) :
     L (properSynthesis f x) = properSynthesis f' y := by
-  simp only [properSynthesis_apply_finsum]
-  have hfinite := (properLift f).property.2.subset
-    (weightedPacket_support_subset hG a ha muM d rs hindex Q K0 hK0 (properLift f) x)
-  change L.toLinearMap.toAddMonoidHom (∑ᶠ t, summand(properLift f,x) t) = _
-  rw [L.toLinearMap.toAddMonoidHom.map_finsum hfinite]
-  apply finsum_eq_of_bijective (Equiv.sigmaCongrRight e) (Equiv.sigmaCongrRight e).bijective
-  rintro ⟨p, O⟩
-  change L ((weight p : ℂ) * packet ⟨p, O⟩ (sectionAt ⟨p, O⟩ (properLift f)) x) =
-    (weight p : ℂ) * packet ⟨p, e p O⟩ (sectionAt ⟨p, e p O⟩ (properLift f')) y
-  by_cases hp : p.IsProper
-  · calc
-      _ = (weight p : ℂ) * L (packet ⟨p, O⟩ (sectionAt ⟨p, O⟩ (properLift f)) x) := by
-        simpa only [Complex.real_smul] using L.map_smul (weight p)
-          (packet ⟨p, O⟩ (sectionAt ⟨p, O⟩ (properLift f)) x)
-      _ = _ := congrArg ((weight p : ℂ) * ·)
-        (componentPacket_compare hG hi hnu hKc hPK rho a ha muM d rs hindex Q hsw hdelta hT hsm hfs
-          orbit p hp O f f' x y L (hMul ⟨p, O⟩ hp) (hChar p))
-  · have hz := properFourierComponent_zero hG hi hnu hKc hPK rho a ha muM d hsw hdelta hT hsm hfs
-      ⟨p, O⟩ hp f
-    have hz' := properFourierComponent_zero hG hi hnu hKc hPK rho a ha muM d hsw hdelta hT hsm hfs
-      ⟨p, e p O⟩ hp f'
-    simp only [hz, hz', map_zero, Pi.zero_apply, mul_zero]
+  let w : SemistandardSpectralIndex i → ℝ := weight
+  let u : Theta → ℂ := fun t => liftedPacket(t,f,x)
+  let v : Theta → ℂ := fun t => liftedPacket(t,f',y)
+  have hcomponent (p : SemistandardSpectralIndex i) (O : Orb(p)) :
+      L (u sourceIndex) = v targetIndex := by
+    by_cases hp : p.IsProper
+    · have h := componentPacket_compare hG hi hnu hKc hPK rho a ha muM d rs hindex Q hsw hdelta hT
+        hsm hfs orbit p hp O f f' x y L (hMul sourceIndex hp) (hChar p)
+      exact h
+    · have hz := liftedPacket_eq_zero hG hi hnu hKc hPK rho a ha muM d rs hindex Q hsw hdelta hT
+        hsm hfs sourceIndex hp f x
+      have hz' := liftedPacket_eq_zero hG hi hnu hKc hPK rho a ha muM d rs hindex Q hsw hdelta hT
+        hsm hfs targetIndex hp f' y
+      exact (congrArg L hz).trans ((map_zero L).trans hz'.symm)
+  have hsource : properSynthesis f x = ∑ᶠ t, (w t.1 : ℂ) * u t :=
+    properSynthesis_apply_finsum hG hi hnu hKc hPK rho a ha muM d rs hindex Q
+      K0 hK0 hsw hdelta hT hsm hfs f x
+  have htarget : properSynthesis f' y = ∑ᶠ t, (w t.1 : ℂ) * v t :=
+    properSynthesis_apply_finsum hG hi hnu hKc hPK rho a ha muM d rs hindex Q
+      K0 hK0 hsw hdelta hT hsm hfs f' y
+  have hsupport : (Function.support (fun t => (w t.1 : ℂ) * u t)).Finite :=
+    (properLift f).property.2.subset
+      (weightedPacket_support_subset hG a ha muM d rs hindex Q K0 hK0 (properLift f) x)
+  with_reducible
+    have hsum := @map_sigma_weighted_finsum (SemistandardSpectralIndex i) (fun p => Orb(p))
+      L e w u v (properSynthesis f x) (properSynthesis f' y)
+    refine hsum hsource htarget hsupport ?_
+    intro p o
+    exact hcomponent p o
 
 /-- The three VIII.2.2 comparisons on the actual subtracted synthesis term. -/
 def ProperFourierSynthesisSymmetryStatement : Prop :=

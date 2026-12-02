@@ -23,7 +23,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 open scoped TensorProduct
 
 set_option autoImplicit false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -100,6 +100,20 @@ theorem etaleObjectPullback_hom_ext {X Z : Scheme.{0}} (φ : Z ⟶ X) {P : Z.Eta
   have hf : f.left ≫ pullback.snd B.hom φ = P.hom := Over.w f.toCommaMorphism
   have hg : g.left ≫ pullback.snd B.hom φ = P.hom := Over.w g.toCommaMorphism
   rw [hf, hg]
+
+/-- A square with a pulled-back étale object commutes when the square of
+its first projections commutes. -/
+private theorem etaleObjectPullback_square {X Z : Scheme.{0}} (φ : Z ⟶ X)
+    {A B : Z.Etale} {P Q : X.Etale}
+    (i : A ⟶ B) (f : B ⟶ (etaleObjectPullback φ).obj Q)
+    (g : A ⟶ (etaleObjectPullback φ).obj P) (h : P ⟶ Q)
+    (comm : i.left ≫ (f.left ≫ pullback.fst Q.hom φ) =
+      (g.left ≫ pullback.fst P.hom φ) ≫ h.left) :
+    i ≫ f = g ≫ (etaleObjectPullback φ).map h := by
+  apply etaleObjectPullback_hom_ext φ
+  change (i.left ≫ f.left) ≫ pullback.fst Q.hom φ =
+    (g.left ≫ ((etaleObjectPullback φ).map h).left) ≫ pullback.fst Q.hom φ
+  simpa only [Category.assoc, etaleObjectPullback_map_fst] using comm
 
 /-- The underlying morphism of the comparison of base change along a composite is the comparison
 of the base changes of the underlying etale object. -/
@@ -231,7 +245,6 @@ def cmNormalTransportToSource {V U : SmallCMLevel D} (b : V ⟶ U)
       (schemes).map (smallCMInclusion D hT) :=
   pullback.lift_snd _ _ _
 
-set_option maxHeartbeats 1600000 in
 /-- The source maps of composable transporters compose: the source map of `bb` followed by the
 base change of the source map of `ba` is the source map of `bb ≫ ba` followed by the comparison
 of iterated base change. -/
@@ -325,27 +338,19 @@ def cmNormalTransportDatum {V U : SmallCMLevel D} (b : V ⟶ U)
     intro g
     induction g using QuotientGroup.induction_on with
     | H v =>
-      apply MorphismProperty.Over.Hom.ext
-      rw [MorphismProperty.Comma.comp_left, MorphismProperty.Comma.comp_left]
-      apply pullback.hom_ext
-      · rw [Category.assoc, cmNormalTransportToSource_fst, Category.assoc]
-        erw [etaleObjectPullback_map_fst]
-        rw [cmNormalTransportToSource_fst_assoc]
-        change (schemes).map (smallCMNormalInverseArrow D V T hT v) ≫
-            (schemes).map (smallCMTransporterRestrict D b T U' hTU') =
-          (schemes).map (smallCMTransporterRestrict D b T U' hTU') ≫
-            (schemes).map (smallCMNormalInverseArrow D U U' hU' (smallCMTransporterConj D b v))
-        rw [← Functor.map_comp, ← Functor.map_comp]
-        congr 1
-        apply ObjectProperty.hom_ext
-        apply CompactOpenLevel.Arrow.ext
-        change (v : D.rationalInvolution.FiniteAdelicPointsᵐᵒᵖ)⁻¹ * b.hom.element =
-          b.hom.element * (b.hom.element⁻¹ * v * b.hom.element)⁻¹
-        group
-      · rw [Category.assoc, cmNormalTransportToSource_snd, Category.assoc]
-        erw [etaleObjectPullback_map_snd]
-        rw [cmNormalTransportToSource_snd]
-        exact ((normalTorsor V T hT).val.ρ (QuotientGroup.mk v)).asHom.w
+      apply etaleObjectPullback_square φ
+      rw [cmNormalTransportToSource_fst]
+      change (schemes).map (smallCMNormalInverseArrow D V T hT v) ≫
+          (schemes).map (smallCMTransporterRestrict D b T U' hTU') =
+        (schemes).map (smallCMTransporterRestrict D b T U' hTU') ≫
+          (schemes).map (smallCMNormalInverseArrow D U U' hU' (smallCMTransporterConj D b v))
+      rw [← Functor.map_comp, ← Functor.map_comp]
+      congr 1
+      apply ObjectProperty.hom_ext
+      apply CompactOpenLevel.Arrow.ext
+      change (v : D.rationalInvolution.FiniteAdelicPointsᵐᵒᵖ)⁻¹ * b.hom.element =
+        b.hom.element * (b.hom.element⁻¹ * v * b.hom.element)⁻¹
+      group
   toTarget := MorphismProperty.Over.homMk ((schemes).map (smallCMInclusion D hTV')) (by
     change (schemes).map (smallCMInclusion D hTV') ≫ (schemes).map (smallCMInclusion D hV') =
       (schemes).map (smallCMInclusion D hT)
@@ -736,7 +741,6 @@ local notation "toSourceMap" => cmNormalTransportToSource D C preservation compo
   unitCoherence associativity comparison symmetry stability square universality
   dualityNaturality polarizationStability compatibility h htor q existence geometry hRigid
 
-set_option maxHeartbeats 3200000 in
 /-- Composition law: for composable morphisms `fb : X ⟶ Y` and `fa : Y ⟶ Z` of scaled levels and
 stages `k'' ≤ k' ≤ k`, the transport map of the composite, after the identification of iterated
 restriction, is the restriction of the transport map of `fa` followed by the transport map of
@@ -794,19 +798,17 @@ theorem cmHarrisTransportSheafMap_comp {X Y Z : CMScaledLevel D ρ p} (fb : X �
   · -- the two maps to the base change of the cover of `fa`'s target agree
     dsimp only [cmHarrisTransportDatum, cmHarrisTransportDatumAt, cmNormalTransportDatum,
       etaleCoverMapPullback]
-    apply etaleObjectPullback_hom_ext
-    · rw [MorphismProperty.Comma.comp_left, MorphismProperty.Comma.comp_left]
-      rw [Category.assoc, Category.assoc]
-      erw [etaleObjectPullback_map_fst]
-      rw [cmNormalTransportToSource_fst_assoc, cmNormalTransportToSource_fst]
-      change (schemes).map _ ≫ (schemes).map (smallCMInclusion D _) =
-        (schemes).map (smallCMInclusion D _) ≫ (schemes).map _
-      rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
-      congr 1
-      apply ObjectProperty.hom_ext
-      apply CompactOpenLevel.Arrow.ext
-      change (CMScaledLevel.Hom.hom fb).hom.element * 1 = 1 * (CMScaledLevel.Hom.hom fb).hom.element
-      simp
+    symm
+    apply etaleObjectPullback_square φb
+    rw [cmNormalTransportToSource_fst, cmNormalTransportToSource_fst]
+    change (schemes).map (smallCMInclusion D _) ≫ (schemes).map _ =
+      (schemes).map _ ≫ (schemes).map (smallCMInclusion D _)
+    rw [← CategoryTheory.Functor.map_comp, ← CategoryTheory.Functor.map_comp]
+    congr 1
+    apply ObjectProperty.hom_ext
+    apply CompactOpenLevel.Arrow.ext
+    change 1 * (CMScaledLevel.Hom.hom fb).hom.element = (CMScaledLevel.Hom.hom fb).hom.element * 1
+    simp
   · dsimp only [cmHarrisTransportDatum, cmHarrisTransportDatumAt, cmNormalTransportDatum]
     apply MorphismProperty.Over.Hom.ext
     change (schemes).map (smallCMInclusion D _) ≫ (schemes).map (smallCMInclusion D _) =
@@ -847,7 +849,21 @@ theorem cmScaledSchemeDiagram_etale {i j : (CMScaledLevel D ρ p)ᵒᵖ × ℕ�
       compatibility h htor q) existence geometry hRigid
     DominantUnramifiedEtaleProof.dominantUnramifiedEtale (CMScaledLevel.Hom.hom a.1.unop)
 
-set_option maxHeartbeats 3200000 in
+/-- The composite restriction comparison acting before a coefficient map. -/
+private theorem diagramRestrictionComp_app_comp {R : Type} [CommRing R]
+    {J : Type} [Category J] (S : J ⥤ Scheme.{0}ᵒᵖ)
+    [∀ {i j : J} (a : i ⟶ j), Etale (S.map a).unop]
+    {i j k : J} (a : i ⟶ j) (b : j ⟶ k)
+    (M : EtaleDerivedSections.ModuleSheaf (S.obj i).unop R)
+    {N : EtaleDerivedSections.ModuleSheaf (S.obj k).unop R}
+    (f : (EtalePullback.diagramRestriction R S (a ≫ b)).obj M ⟶ N) :
+    (EtalePullback.diagramRestrictionComp R S a b).hom.app M ≫ f =
+      (EtalePullback.restrictionComp (S.map a).unop (ModuleCat.{0} R) (S.map b).unop).hom.app M ≫
+        (EtalePullback.restrictionCongr R
+          (show (S.map b).unop ≫ (S.map a).unop = (S.map (a ≫ b)).unop from
+            (congrArg Quiver.Hom.unop (S.map_comp a b)).symm)).hom.app M ≫ f :=
+  Category.assoc _ _ _
+
 /-- Harris's coefficient systems over the scaled levels and stages, as a coefficient diagram for
 etale restriction: the vertex `(X, k)` is the stage-`k` coefficient sheaf
 `cmHarrisCoefficientSystem` of the level of `X`, and the transition of a morphism is its transport
@@ -874,12 +890,14 @@ def cmHarrisScaledCoefficientDiagram :
         polarizationStability compatibility h htor q existence geometry hRigid p ρ i.1.unop
         i.2.unop ((scaledSchemes).map (𝟙 i)).unop rfl
         (congrArg Quiver.Hom.unop ((scaledSchemes).map_id i))
-      map_comp := fun {i j k} a b => cmHarrisTransportSheafMap_comp D C preservation composition
-        unitCoherence associativity comparison symmetry stability square universality
-        dualityNaturality polarizationStability compatibility h htor q existence geometry hRigid
-        p ρ b.1.unop a.1.unop (leOfHom b.2.unop) (leOfHom a.2.unop)
-        ((scaledSchemes).map a).unop rfl ((scaledSchemes).map b).unop rfl
-        ((scaledSchemes).map (a ≫ b)).unop rfl
-        (congrArg Quiver.Hom.unop ((scaledSchemes).map_comp a b)).symm }
+      map_comp := fun {i j k} a b =>
+        (diagramRestrictionComp_app_comp (scaledSchemes) a b _ _).trans
+          (cmHarrisTransportSheafMap_comp D C preservation composition
+            unitCoherence associativity comparison symmetry stability square universality
+            dualityNaturality polarizationStability compatibility h htor q existence geometry hRigid
+            p ρ b.1.unop a.1.unop (leOfHom b.2.unop) (leOfHom a.2.unop)
+            ((scaledSchemes).map a).unop rfl ((scaledSchemes).map b).unop rfl
+            ((scaledSchemes).map (a ≫ b)).unop rfl
+            (congrArg Quiver.Hom.unop ((scaledSchemes).map_comp a b)).symm) }
 
 end Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel

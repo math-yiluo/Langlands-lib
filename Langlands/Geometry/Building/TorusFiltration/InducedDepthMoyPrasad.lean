@@ -25,8 +25,7 @@ open scoped NNReal TensorProduct CategoryTheory.MonObj
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 200000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4000
 set_option quotPrecheck false
 
@@ -43,6 +42,8 @@ local notation "π" => baseUniformizer F
 
 private local instance moyPrasadIntegersDVR : IsDiscreteValuationRing O :=
   fixedFieldIntegersIsDVR_of_valuesFromBase F (fixedFieldValuesFromBase F)
+private local instance moyPrasadIntegersModule : Module O K :=
+  @Algebra.toModule O K _ _ inferInstance
 
 variable {I : Type u} [Fintype I]
   (E : I → IntermediateField (inertiaFixedField F) (SeparableClosure F))
@@ -65,8 +66,13 @@ private local instance moyPrasadSMul : SMul K B := (moyPrasadAlgebra F E).toSMul
 private local instance moyPrasadFinite : Module.Finite K B := Module.Finite.pi
 private local instance moyPrasadProjective : Module.Projective K B :=
   Module.Projective.of_basis (Module.Basis.ofVectorSpace K B)
+private local instance moyPrasadTensorModule : Module K (K ⊗[O] C) :=
+  TensorProduct.leftModule
 
 local notation "W" => WeilGm.commGroupScheme (CommRingCat.of K) B
+
+private local instance moyPrasadGenericLieModule : Module K (GenericLie O (W).toGrp) :=
+  GenericLie.instModule O (W).toGrp
 
 /-! ### Coefficients -/
 
@@ -214,19 +220,21 @@ theorem depthModelPointEquiv_coordinate (r : ℝ≥0) (w : WeilCongruence.princi
 
 /-! ### Lie lattices -/
 
+private theorem map_one_tmul_smul {R k A V Y : Type*} [CommRing R] [Field k] [Algebra R k]
+    [AddCommGroup A] [Module R A] [AddCommGroup V] [Module k V] [AddCommGroup Y] [Module k Y]
+    (p : k ⊗[R] A →ₗ[k] V) (q : V →ₗ[k] Y) (c : R) (a : A) :
+    q (p ((1 : k) ⊗ₜ[R] (c • a))) = (algebraMap R k c) • q (p ((1 : k) ⊗ₜ[R] a)) := by
+  rw [← TensorProduct.smul_tmul, Algebra.smul_def, mul_one, ← q.map_smul, ← p.map_smul,
+    TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+
 /-- The generic tangent vector whose coordinates are those of an element of the
 depth ideal. -/
 private def idealLie (r : ℝ≥0) : J r →ₗ[O] GenericLie O (W).toGrp where
   toFun j := (depthLieCoordinates F E).symm (productTensorEquiv F E (1 ⊗ₜ (j : C)))
   map_add' j j' := by
     rw [Submodule.coe_add, TensorProduct.tmul_add, map_add, map_add]
-  map_smul' c j := by
-    change (depthLieCoordinates F E).symm (productTensorEquiv F E (1 ⊗ₜ (c • (j : C)))) =
-      algebraMap O K c • (depthLieCoordinates F E).symm (productTensorEquiv F E (1 ⊗ₜ (j : C)))
-    rw [← TensorProduct.smul_tmul, Algebra.smul_def, mul_one,
-      show (algebraMap O K c) ⊗ₜ[O] (j : C) = algebraMap O K c • ((1 : K) ⊗ₜ[O] (j : C)) by
-        rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one],
-      map_smul, map_smul]
+  map_smul' c j := map_one_tmul_smul (productTensorEquiv F E).toAlgHom.toLinearMap
+    (depthLieCoordinates F E).symm.toLinearMap c (j : C)
 
 private theorem depthLieCoordinates_idealLie (r : ℝ≥0) (j : J r) :
     depthLieCoordinates F E (idealLie F E r j) = productTensorEquiv F E (1 ⊗ₜ (j : C)) :=
@@ -276,12 +284,14 @@ point minus one. -/
 theorem depthModelDifference_coordinate (r : ℝ≥0) (x : (depthModel F E r).integralPoints) :
     depthLieCoordinates F E (depthModelDifference F E r x : GenericLie O (W).toGrp) =
       (WeilGm.rationalUnitsEquiv K B (x : rationalPoints (W).toGrp) : B) - 1 := by
-  obtain ⟨w, rfl⟩ := (depthModelPointEquiv F E r).surjective x
+  let w := (depthModelPointEquiv F E r).symm x
+  let j : J r := ⟨((w : Cˣ) : C) - 1, (WeilCongruence.mem_principalUnits _ _).mp w.property⟩
   funext i
-  rw [depthModelDifference, depthModelLieEquiv_coordinate, Pi.sub_apply,
-    depthModelPointEquiv_coordinate]
-  simp only [MulEquiv.symm_apply_apply, Pi.sub_apply, Pi.one_apply]
-  rfl
+  refine (depthModelLieEquiv_coordinate F E r j i).trans ?_
+  exact congrArg (fun z : E i => z - 1) ((depthModelPointEquiv_coordinate F E r w i).symm.trans
+    (congrArg (fun y : (depthModel F E r).integralPoints =>
+      (WeilGm.rationalUnitsEquiv K B (y : rationalPoints (W).toGrp) : B) i)
+      ((depthModelPointEquiv F E r).apply_symm_apply x)))
 
 private theorem rationalPoints_mul_comm (x y : rationalPoints (W).toGrp) : x * y = y * x :=
   (WeilGm.rationalUnitsEquiv K B).injective (by rw [map_mul, map_mul, mul_comm])
@@ -300,8 +310,7 @@ instance depthModel_integralPoints_subgroupOf_normal (r s : ℝ≥0) :
 
 private theorem pointDenominator (r s : ℝ≥0) :
     ((depthModel F E s).integralPoints.subgroupOf (depthModel F E r).integralPoints).map
-        ((depthModelPointEquiv F E r).symm :
-          (depthModel F E r).integralPoints →* WeilCongruence.principalUnits (J r)) =
+        (depthModelPointEquiv F E r).symm.toMonoidHom =
       (WeilCongruence.principalUnits (J s)).subgroupOf (WeilCongruence.principalUnits (J r)) := by
   ext w
   refine (Subgroup.mem_map_equiv (f := (depthModelPointEquiv F E r).symm)).trans ?_
@@ -309,15 +318,19 @@ private theorem pointDenominator (r s : ℝ≥0) :
     WeilCongruence.mem_principalUnits]
   exact unitPoint_mem F E s w.val
 
+private theorem map_eq_of_mem_equiv {R X Y : Type*} [Ring R] [AddCommGroup X] [Module R X]
+    [AddCommGroup Y] [Module R Y] (e : X ≃ₗ[R] Y) (P : Submodule R X) (Q : Submodule R Y)
+    (h : ∀ x, x ∈ P ↔ e x ∈ Q) : P.map e.toLinearMap = Q := by
+  ext y
+  obtain ⟨x, rfl⟩ := e.surjective y
+  rw [Submodule.mem_map_equiv, LinearEquiv.symm_apply_apply]
+  exact h x
+
 private theorem lieDenominator (r s : ℝ≥0) :
     ((Submodule.comap (Submodule.subtype (J r)) (J s)).restrictScalars O).map
         (depthModelLieEquiv F E r : J r →ₗ[O] (depthModel F E r).lieLattice) =
       (depthModel F E s).lieLattice.comap (depthModel F E r).lieLattice.subtype := by
-  ext Y
-  obtain ⟨j, rfl⟩ := (depthModelLieEquiv F E r).surjective Y
-  rw [Submodule.mem_map_equiv, LinearEquiv.symm_apply_apply, Submodule.restrictScalars_mem,
-    Submodule.mem_comap, Submodule.mem_comap, Submodule.subtype_apply, Submodule.subtype_apply]
-  exact (idealLie_mem F E r s j).symm
+  exact map_eq_of_mem_equiv (depthModelLieEquiv F E r) _ _ fun j => (idealLie_mem F E r s j).symm
 
 /-- The Moy–Prasad isomorphism of the induced depth models for `0 < r` and
 `s ≤ 2r`: the quotient of the integral points of the depth-`r` model by their

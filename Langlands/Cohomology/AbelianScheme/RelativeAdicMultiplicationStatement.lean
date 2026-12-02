@@ -25,6 +25,31 @@ universe u wS wX wY
 
 namespace Langlands.Cohomology.AbelianRelativeEtale
 
+private def pullbackOfAdjunctions
+    {C X Y DX DY DS : Type*} [Category C] [Category X] [Category Y]
+    [Category DX] [Category DY] [Category DS]
+    (cx : C ⥤ X) (cy : C ⥤ Y) (sx : X ⥤ DX) (sy : Y ⥤ DY)
+    {Pf : DS ⥤ DX} {Pg : DS ⥤ DY} {Pa : DX ⥤ DY}
+    {Rf : DX ⥤ DS} {Rg : DY ⥤ DS} {Ra : DY ⥤ DX}
+    (aAdj : Pa ⊣ Ra) (fAdj : Pf ⊣ Rf) (gAdj : Pg ⊣ Rg)
+    {k : X ⥤ Y} (singleIso : sx ⋙ Pa ≅ k ⋙ sy) (constantIso : cx ⋙ k ≅ cy)
+    (compPullback : Pf ⋙ Pa ≅ Pg) :
+    cx ⋙ sx ⋙ Rf ⟶ cy ⋙ sy ⋙ Rg :=
+  let pull : cx ⋙ sx ⋙ Pa ⟶ cy ⋙ sy :=
+    Functor.whiskerLeft cx singleIso.hom ≫ Functor.whiskerRight constantIso.hom sy
+  let compPushforward : Ra ⋙ Rf ≅ Rg :=
+    (fAdj.comp aAdj).rightAdjointUniq (gAdj.ofNatIsoLeft compPullback.symm)
+  Functor.whiskerLeft (cx ⋙ sx) (Functor.whiskerRight aAdj.unit Rf) ≫
+    Functor.whiskerLeft (cx ⋙ sx ⋙ Pa) compPushforward.hom ≫
+    Functor.whiskerRight pull Rg
+
+private def cohomologyPullbackOfDerived
+    {C X Y DS S : Type*} [Category C] [Category X] [Category Y] [Category DS] [Category S]
+    {cx : C ⥤ X} {cy : C ⥤ Y} {df : X ⥤ DS} {dg : Y ⥤ DS}
+    {hf : X ⥤ S} {hg : Y ⥤ S} (H : DS ⥤ S) (ix : df ⋙ H ≅ hf) (iy : dg ⋙ H ≅ hg)
+    (pull : cx ⋙ df ⟶ cy ⋙ dg) : cx ⋙ hf ⟶ cy ⋙ hg :=
+  Functor.whiskerLeft cx ix.inv ≫ Functor.whiskerRight pull H ≫ Functor.whiskerLeft cy iy.hom
+
 section NaturalPullback
 
 variable {S X Y : Scheme.{u}} (R : Type u) [CommRing R]
@@ -47,23 +72,16 @@ def relativeConstantDerivedPullbackNat :
   let gAdj := EtaleDerivedAdjunction.adjunction g R
   let compPullback : plusFunctor f R ⋙ plusFunctor a R ≅ plusFunctor g R :=
     plusFunctorComp R f a ≪≫ eqToIso (congrArg (fun h => plusFunctor h R) over)
-  let compPushforward := (fAdj.comp aAdj).rightAdjointUniq (gAdj.ofNatIsoLeft compPullback.symm)
-  let pull : cx ⋙ sx ⋙ plusFunctor a R ⟶ cy ⋙ sy :=
-    Functor.whiskerLeft cx (plusSingleIso a R 0).hom ≫
-      Functor.whiskerRight (EtaleInverseImage.inverseImageConstantIso a R).hom sy
-  Functor.whiskerLeft (cx ⋙ sx) (Functor.whiskerRight aAdj.unit (rightDerivedFunctor f R)) ≫
-    Functor.whiskerLeft (cx ⋙ sx ⋙ plusFunctor a R) compPushforward.hom ≫
-    Functor.whiskerRight pull (rightDerivedFunctor g R)
+  pullbackOfAdjunctions cx cy sx sy aAdj fAdj gAdj
+    (plusSingleIso a R 0) (EtaleInverseImage.inverseImageConstantIso a R) compPullback
 
 /-- The finite-degree pullback on the actual higher direct images is
 natural in the constant coefficient module. -/
 def relativeConstantCohomologyPullbackNat (q : ℕ) :
     constantSheaf X.smallEtaleTopology (ModuleCat.{u} R) ⋙ higherDirectImage f R q ⟶
       constantSheaf Y.smallEtaleTopology (ModuleCat.{u} R) ⋙ higherDirectImage g R q :=
-  Functor.whiskerLeft _ (homologyNatIso f R q).inv ≫
-    Functor.whiskerRight (relativeConstantDerivedPullbackNat R a over)
-      (DerivedCategory.Plus.homologyFunctor (ModuleSheaf S R) q) ≫
-    Functor.whiskerLeft _ (homologyNatIso g R q).hom
+  cohomologyPullbackOfDerived (DerivedCategory.Plus.homologyFunctor (ModuleSheaf S R) q)
+    (homologyNatIso f R q) (homologyNatIso g R q) (relativeConstantDerivedPullbackNat R a over)
 
 end NaturalPullback
 

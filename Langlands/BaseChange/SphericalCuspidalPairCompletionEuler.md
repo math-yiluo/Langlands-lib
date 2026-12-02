@@ -14,7 +14,12 @@ characters are exactly the local norm-trivial characters, each occurring
 with multiplicity equal to the number of upper places. It identifies the
 product of the lower finite Euler values with the product of the upper values.
 
-The proof forms the finite set of distinct restrictions of the global norm
+`localAutomorphicObject` packages the actual irreducible admissible
+local component of a presentation. At each upper place,
+`SphericalPairTwistAt.ofPresentation` collects the three local objects,
+their spectral and twisting data, and the certified pair polynomial.
+The resulting local data are the inputs to `sphericalPairEuler_of_localData`.
+It forms the finite set of distinct restrictions of the global norm
 characters and selects a representative index for each local restriction.
 Two indices with the same restriction give the same twisted local class and
 the same certified polynomial. At each upper place, the bundle for the

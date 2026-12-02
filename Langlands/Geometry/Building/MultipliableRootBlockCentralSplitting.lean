@@ -26,12 +26,21 @@ open Langlands.GroupScheme
 
 namespace Langlands.Geometry.Building
 
+/-- A root-block quotient homomorphism with its value on every two-factor representative. -/
+def HasMoyPrasadQuotientIsoOnProducts {Γ M : Type*} [Group Γ] [AddCommGroup M]
+    (A B H₁ H₂ : Subgroup Γ) (g₁ g₂ : AddSubgroup M) (θV θW : Γ → M) : Prop :=
+  ∃ φ : H₁ →* Multiplicative (g₁ ⧸ g₂.addSubgroupOf g₁),
+    Function.Surjective φ ∧ φ.ker = H₂.subgroupOf H₁ ∧
+    ∀ (h : H₁) (a : Γ) (_ : a ∈ A) (b : Γ) (_ : b ∈ B) (_ : a * b = (h : Γ))
+      (hX : θV a + θW b ∈ g₁),
+      φ h = Multiplicative.ofAdd (QuotientAddGroup.mk ⟨θV a + θW b, hX⟩)
+
 /-- **Moy–Prasad quotients of central products.** Let `W ≤ U` be subgroups of a group with `W`
 commuting with `U`, and let `H₁ = A₁B₁ ⊇ H₂ = A₂B₂` with `A₂ ≤ A₁ ≤ U` and `B₂ ≤ B₁ ≤ W`. Let
 `θV` be additive on `U` with kernel `W` there, and `θW` additive and injective on `W`, with
 `θV(U) ∩ θW(W) = 0`. If `A₁ ∩ W ⊆ B₂` and `gᵢ = θV(Aᵢ) + θW(Bᵢ)`, then `H₁/H₂ ≅ g₁/g₂`. The
 isomorphism sends `a b` to the class of `θV(a) + θW(b)`. -/
-theorem hasMoyPrasadQuotientIso_of_centralProduct {Γ M : Type*} [Group Γ] [AddCommGroup M]
+theorem hasMoyPrasadQuotientIsoOnProducts_of_centralProduct {Γ M : Type*} [Group Γ] [AddCommGroup M]
     {U W A₁ A₂ B₁ B₂ H₁ H₂ : Subgroup Γ} {g₁ g₂ : AddSubgroup M} (θV θW : Γ → M)
     (hA₁ : A₁ ≤ U) (hA₂ : A₂ ≤ A₁) (hB₁ : B₁ ≤ W) (hB₂ : B₂ ≤ B₁)
     (hcomm : ∀ w ∈ W, ∀ u ∈ U, Commute w u)
@@ -45,7 +54,7 @@ theorem hasMoyPrasadQuotientIso_of_centralProduct {Γ M : Type*} [Group Γ] [Add
     (hH₂ : ∀ g, g ∈ H₂ ↔ ∃ a ∈ A₂, ∃ b ∈ B₂, a * b = g)
     (hg₁ : ∀ X, X ∈ g₁ ↔ ∃ a ∈ A₁, ∃ b ∈ B₁, θV a + θW b = X)
     (hg₂ : ∀ X, X ∈ g₂ ↔ ∃ a ∈ A₂, ∃ b ∈ B₂, θV a + θW b = X) :
-    HasMoyPrasadQuotientIso H₁ H₂ g₁ g₂ := by
+    HasMoyPrasadQuotientIsoOnProducts A₁ B₁ H₁ H₂ g₁ g₂ θV θW := by
   -- elementary facts on the two coordinates
   have hV1 : θV 1 = 0 := by
     have h := hV 1 U.one_mem 1 U.one_mem
@@ -132,7 +141,7 @@ theorem hasMoyPrasadQuotientIso_of_centralProduct {Γ M : Type*} [Group Γ] [Add
     exact add_left_cancel this
   refine ⟨{ toFun := fun h => Multiplicative.ofAdd (q h)
             map_one' := by simp only [hq_one, ofAdd_zero]
-            map_mul' := fun g h => by simp only [hq_mul, ofAdd_add] }, ?_, ?_⟩
+            map_mul' := fun g h => by simp only [hq_mul, ofAdd_add] }, ?_, ?_, ?_⟩
   · -- surjectivity
     intro z
     obtain ⟨⟨X, hX⟩, hz⟩ := QuotientAddGroup.mk_surjective (Multiplicative.toAdd z)
@@ -179,6 +188,28 @@ theorem hasMoyPrasadQuotientIso_of_centralProduct {Γ M : Type*} [Group Γ] [Add
       have hmem₂ : θV a + θW b ∈ g₂ := (hg₂ _).2 ⟨a, ha, b, hb, rfl⟩
       have := g₂.add_mem this hmem₂
       simpa only [sub_add_cancel] using this
+  · intro h a ha b hb hab hX
+    exact congrArg Multiplicative.ofAdd (hq h a ha b hb hab)
+
+/-- The quotient isomorphism furnished by the central-product calculation. -/
+theorem hasMoyPrasadQuotientIso_of_centralProduct {Γ M : Type*} [Group Γ] [AddCommGroup M]
+    {U W A₁ A₂ B₁ B₂ H₁ H₂ : Subgroup Γ} {g₁ g₂ : AddSubgroup M} (θV θW : Γ → M)
+    (hA₁ : A₁ ≤ U) (hA₂ : A₂ ≤ A₁) (hB₁ : B₁ ≤ W) (hB₂ : B₂ ≤ B₁)
+    (hcomm : ∀ w ∈ W, ∀ u ∈ U, Commute w u)
+    (hint : ∀ g ∈ A₁, g ∈ W → g ∈ B₂)
+    (hV : ∀ g ∈ U, ∀ h ∈ U, θV (g * h) = θV g + θV h)
+    (hVker : ∀ g ∈ U, θV g = 0 ↔ g ∈ W)
+    (hW : ∀ g ∈ W, ∀ h ∈ W, θW (g * h) = θW g + θW h)
+    (hWinj : ∀ g ∈ W, θW g = 0 → g = 1)
+    (hdisj : ∀ g ∈ U, ∀ w ∈ W, θV g + θW w = 0 → θW w = 0)
+    (hH₁ : ∀ g, g ∈ H₁ ↔ ∃ a ∈ A₁, ∃ b ∈ B₁, a * b = g)
+    (hH₂ : ∀ g, g ∈ H₂ ↔ ∃ a ∈ A₂, ∃ b ∈ B₂, a * b = g)
+    (hg₁ : ∀ X, X ∈ g₁ ↔ ∃ a ∈ A₁, ∃ b ∈ B₁, θV a + θW b = X)
+    (hg₂ : ∀ X, X ∈ g₂ ↔ ∃ a ∈ A₂, ∃ b ∈ B₂, θV a + θW b = X) :
+    HasMoyPrasadQuotientIso H₁ H₂ g₁ g₂ := by
+  obtain ⟨φ, hφ, hker, _⟩ := hasMoyPrasadQuotientIsoOnProducts_of_centralProduct θV θW
+    hA₁ hA₂ hB₁ hB₂ hcomm hint hV hVker hW hWinj hdisj hH₁ hH₂ hg₁ hg₂
+  exact ⟨φ, hφ, hker⟩
 
 namespace ParahoricBuildingData
 

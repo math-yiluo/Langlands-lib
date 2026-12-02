@@ -170,7 +170,7 @@ local notation "Fun" => (AdelicGroupPoints F G → ℂ)
 
 /-- A difference of two functions meromorphic in coordinates with one domain is meromorphic in
 coordinates with that domain. -/
-private theorem isMeromorphicInCoordinatesOn_sub {X : Type*} [AddCommGroup X] [Module ℂ X]
+theorem isMeromorphicInCoordinatesOn_sub {X : Type*} [AddCommGroup X] [Module ℂ X]
     {f g : X → ℂ} {U : Set X} (hf : IsMeromorphicInCoordinatesOn f U)
     (hg : IsMeromorphicInCoordinatesOn g U) :
     IsMeromorphicInCoordinatesOn (fun x => f x - g x) U := by

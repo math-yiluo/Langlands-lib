@@ -31,9 +31,12 @@ its incidence. The source model and morphism used in the quotient-image theorem
 are the actual ones in the supplied family at this downstairs facet.
 
 `FacetModelData.HasDescendedCocharacterQuotientAttainment` is the Prop-valued
-statement, proved by `FacetModelData.hasDescendedCocharacterQuotientAttainment`.
-The main explicit theorem is
-`FacetModelData.exists_incidentFacet_quotientImage_eq_descendedCocharacter`.
+statement. It binds the upper model, integral torus and lifted cocharacter as
+local definitions before stating the existence of the short ray.
+`FacetModelData.hasDescendedCocharacterQuotientAttainment` applies
+`FacetModelData.exists_incidentFacet_quotientImage_eq_descendedCocharacter`
+to the supplied data. That theorem applies the upstairs ray theorem to the
+upper model, integral torus and lifted cocharacter specified in its conclusion.
 Its chosen facet is the facet at the downstairs point obtained by translating
 the base point by the class of `ε ⊗ c` in the apartment translation space,
 for some `ε > 0`. The equality uses the reductive image inclusion of the

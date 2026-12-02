@@ -21,7 +21,7 @@ internal; it follows no literature source. The notation is that of
   `cart : ∀ i, (c i).Cart`, and `hcov : ∀ x, ∃ i y, (c i).t y = x`.
 - The local realizations are actual line bundles `N i` on `(T i).X` with
   isomorphisms `ρ i : (T i).C.obj (N i) ≅ (c i).R.obj D` in `(T i).GD`. They
-  are passed as separate families, not as fields of a structure.
+  are passed as separate families.
 
 The instances `isOpenImmersion_fstC`, `isOpenImmersion_sndC` and
 `isOpenImmersion_comp` say that the overlap and composite cubes again have
@@ -62,7 +62,9 @@ come from the overlaps `ij` and `ik`. The cube `Q3` from the overlap `jk` is
 - `cocycle_mod` is the same identity for the underlying modules, via `mh_sqH`.
 - `trans` gives the transitions as module isomorphisms on the overlaps of
   `coverT`. `cocycle` states the published
-  `OpenCoverModuleGluing.CocycleCondition` for them.
+  `OpenCoverModuleGluing.CocycleCondition` for them. It packages `cocycle_mod`
+  with `CompEq4.of_eq`, identifying the overlaps of the cubes with those of
+  the cover.
 
 ## Gluing
 
@@ -70,7 +72,9 @@ come from the overlaps `ij` and `ik`. The cube `Q3` from the overlap `jk` is
   `(N i).of` and transitions `trans`. `glued` is its glued actual line bundle.
 - `sig i` identifies the pullback of `glued` along `(c i).t` with `N i`, from the
   published `moduleIso`. `sig_compat` says that `sig` is compatible with `tau`
-  through the square comparison, from the published `moduleIso_compatible`.
+  through the square comparison. The proof uses `pieceIso_compat` for the
+  underlying modules and lifts that equation to the Picard groupoid by
+  injectivity of `mh`.
 - `Psi i` is the local arrow `(c i).R.obj (S.C.obj glued) ⟶ (c i).R.obj D`
   given by `(cIi (c i) glued).inv ≫ (T i).C.map (sig i) ≫ (ρ i).hom`.
   `Psi_compat` says that the local arrows agree on pairwise overlaps (from
@@ -78,10 +82,12 @@ come from the overlaps `ij` and `ik`. The cube `Q3` from the overlap `jk` is
 - `exists_left` and `exists_right` glue the first legs and the second legs of
   the `Psi i` over `cover₁` and `cover₂`. They give actual isomorphisms
   `l : (S.C.obj glued).left ≅ D.left` and `r : (S.C.obj glued).right ≅ D.right`
-  restricting to the legs of `Psi i`. The tools are the published
-  `openCoverIsoGluing_of_homGluing` and
-  `OpenCoverHomGluing.openCoverHomGluing`, with compatibility from `leg_left`
-  and `leg_right`.
+  restricting to the legs of `Psi i`. The proof translates `leg_left` and
+  `leg_right` to module equations using `mh_map` and `mh_sqH`. The shared
+  `glue_leg` lemma applies `openCoverIsoGluing_of_homGluing` with
+  `OpenCoverHomGluing.openCoverHomGluing` to the corresponding family of leg
+  maps. It lifts the resulting module isomorphism by `Core.isoMk` and
+  `ObjectProperty.isoMk` and recovers its restrictions by injectivity of `mh`.
 - `exists_iso`: `∃ L : PicardGroupoid S.X, Nonempty (S.C.obj L ≅ D)`, with
   `L = glued`. The isomorphism is `Comma.isoMk l r`. Its corner square is checked
   on `cover₀` by the published `LineBundleIsoDescent.hom_ext_of_openCover`. On

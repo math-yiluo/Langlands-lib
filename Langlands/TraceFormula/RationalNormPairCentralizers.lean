@@ -21,11 +21,8 @@ open AdelicGroupAutomorphism
 open scoped FiniteExtension InfiniteExtension NumberField.LiesOver
 
 set_option autoImplicit false
-set_option maxHeartbeats 3400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4200
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 private local instance (K : Type u) [Field K] (n : ℕ) : IsAffine (cyclicBaseGroup K n).X.left :=
   GeneralLinear.isAffine_groupScheme (Fin n) (CommRingCat.of K)
@@ -39,6 +36,8 @@ local notation "G" => cyclicBaseGroup K n
 local notation "W" => cyclicWeilGroup K L n
 local notation "Φ" => cyclicWeilAdelicMap K L n
 
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The two rational point comparisons are compatible with the adelic Weil
 comparison in the same coordinates used by the local tensor factors. -/
 theorem cyclicWeilAdelicMap_rationalPoint (q : RationalGroupPoints K W) :
@@ -92,7 +91,25 @@ def RationalNormPairCentralizersStatement : Prop :=
       x * y = y * x) ∧
     ∀ x y : twistedCentralizer θ (rW : normOneSubgroup K W), x * y = y * x
 
-set_option maxHeartbeats 7000000 in
+private theorem centralizer_mul_comm_of_equiv {A B : Type*} [Mul A] [Mul B] (e : A ≃* B)
+    (h : ∀ b b' : B, b * b' = b' * b) (x x' : A) : x * x' = x' * x :=
+  e.injective ((e.map_mul x x').trans ((h (e x) (e x')).trans (e.map_mul x' x).symm))
+
+omit [NumberField K] [NumberField L] in
+private theorem rationalPairWeilAffine : IsAffine (W).X.left := inferInstance
+
+omit [NumberField K] [NumberField L] in
+private theorem rationalPairWeilFiniteType : LocallyOfFiniteType (W).X.hom := inferInstance
+
+attribute [local irreducible] normOneSubgroup rationalNormOneSubgroup normOneAut unitGaloisAut
+  twistedCentralizer AffineWeil.corepresentableBy AffineWeil.tensorFunctor
+  Global.AdelicGroupPoints.topologicalSpace
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme
+
+attribute [local instance] rationalPairWeilAffine rationalPairWeilFiniteType
+
 theorem rationalNormPairCentralizers : RationalNormPairCentralizersStatement K L n := by
   intro sigma degree hCyclic delta gamma hAssoc hRegular v hElliptic qG qW rG rW θ
   have hCoordW : Φ ((rW : normOneSubgroup K W) : AdelicGroupPoints K W) = AdelicGL.rational L n delta := by
@@ -113,11 +130,9 @@ theorem rationalNormPairCentralizers : RationalNormPairCentralizersStatement K L
     exact hElliptic
   have hCommG := generalLinearRegularCentralizerCommutative K n v rG hEllG
   refine ⟨hCoordW, hCoordG, hNorm, hCommG, ?_⟩
-  obtain ⟨y, hy⟩ := hNorm
-  obtain ⟨e, _, _⟩ := exists_baseChangeCentralizerEquiv (σ := sigma) (l := degree) (n := n) hCyclic
-    (rW : normOneSubgroup K W) (rG : normOneSubgroup K G) hCoordW hCoordG hy hRegular
-  intro x z
-  apply e.injective
-  rw [map_mul, map_mul, hCommG]
+  refine Exists.elim hNorm fun y hy => ?_
+  refine Exists.elim (exists_baseChangeCentralizerEquiv (n := n) hCyclic
+    rW.val rG.val (a := delta) (b := gamma) (y := y) hCoordW hCoordG hy hRegular) fun e _ => ?_
+  exact centralizer_mul_comm_of_equiv e.toMulEquiv hCommG
 
 end Langlands.TraceFormula

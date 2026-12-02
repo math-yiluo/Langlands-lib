@@ -32,7 +32,10 @@ fibres follows from component-model functoriality. In particular its
 actual residue fibre is connected. The maximal-unramified integer ring is
 Henselian and its residue map is surjective.
 
-It then applies
+The definition retains the neutral model, its component data, the building
+data, the reference torus data, and the two base-changed torus maps as local
+`let` bindings. The two commuting equations after base change follow by
+functoriality from the original equations. The definition then applies
 `KPApartmentData.centralizingConjOfResidueMaximalIntegralTorus` with these
 data. That construction derives generic maximality and integral conjugacy
 from the residue-maximal torus and the generic-maximal reference torus.

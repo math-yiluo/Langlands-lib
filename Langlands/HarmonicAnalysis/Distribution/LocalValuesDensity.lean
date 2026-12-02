@@ -15,7 +15,9 @@ open scoped _root_.Topology
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
   [TotallyDisconnectedSpace X] [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]
 
-private theorem ae_eq_of_setIntegral_compactClopen {μ : Measure X} {f g : X → ℂ}
+/-- Integrable densities agreeing on compact clopen sets and on the whole space agree almost
+everywhere. -/
+theorem ae_eq_of_setIntegral_compactClopen {μ : Measure X} {f g : X → ℂ}
     (hf : Integrable f μ) (hg : Integrable g μ) (h₀ : (∫ x, f x ∂μ) = ∫ x, g x ∂μ)
     (h : ∀ C : Set X, IsCompact C → IsClopen C → (∫ x in C, f x ∂μ) = ∫ x in C, g x ∂μ) :
     f =ᵐ[μ] g := by

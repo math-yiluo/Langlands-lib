@@ -58,8 +58,11 @@ theorem needs two further inputs.
    - the inner compact pictures and source-normalized quotient Haars of
      the data, which hold by `rfl`.
 
-   The resulting `FourierInjectivityStatement` gives a zero kernel.
-   `injective_iff_map_eq_zero` turns this into injectivity.
+   `fourierInjectivityStatement_iff` gives injectivity of the Fourier family
+   from the resulting `FourierInjectivityStatement`. The proof unfolds
+   `RationalSemistandardLeviFourierData.fourier` and reduces the projections
+   of the unpacked data, including the instances on the source and target,
+   to identify the Levi transform with that family.
 
 Inside the detection theorem, the forward direction works as follows. If
 the proper Fourier family of `f` vanishes, the Levi Fourier transform of

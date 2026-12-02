@@ -2,8 +2,9 @@
 
 Module `Langlands.Correspondence.Laumon.VanishingCyclesAdicProperExchangeReduction`, namespace
 `Langlands.Henniart.Laumon`. It imports
-`Langlands.Correspondence.Laumon.VanishingCyclesAdicProperExchangeComponents` and the statement
-module `Langlands.Correspondence.Laumon.VanishingCyclesAdicProperExchangeReductionStatement`.
+`Langlands.Correspondence.Laumon.VanishingCyclesAdicProperExchangeComponents`, the statement
+module `Langlands.Correspondence.Laumon.VanishingCyclesAdicProperExchangeReductionStatement`,
+and `Langlands.Correspondence.Laumon.VanishingCyclesProperExchangeCoefficientChange`.
 
 ## Main theorem
 
@@ -15,12 +16,12 @@ theorem vanishingCyclesAdicProperExchange_of_vanishingCyclesProperExchange
 ```
 The theorem `vanishingCyclesAdicProperExchangeReduction` restates it as a proof of the Library
 statement `VanishingCyclesAdicProperExchangeReductionStatement.{u}`, which is this implication.
-Both statements are Library definitions in `Langlands.Correspondence.Laumon.VanishingCycles`,
+The two proper-exchange propositions are Library definitions in
+`Langlands.Correspondence.Laumon.VanishingCycles`,
 described in `Langlands/Correspondence/Laumon/VanishingCycles.md`. The first is the proper
 exchange of vanishing cycles on strict charts for an arbitrary commutative condensed coefficient
 ring. The second is the proper exchange with integral and rational `ℓ`-adic coefficients. This
-module proves the implication. It does not prove `VanishingCyclesProperExchangeStatement`. Of
-that statement, only parts 1 and 4 are used.
+proof uses parts 1 and 4 of `VanishingCyclesProperExchangeStatement`.
 
 The second statement has a hypothesis `ringChar k ≠ ℓ`, which the proof does not use. Its first
 part has a hypothesis that the `𝒪_L`-complex `K` is derived complete
@@ -70,29 +71,29 @@ of `h`, gives `θ`.
 
 Part 2. The same, with `isIso_properExchange_components_padicAlgCl`.
 
-Part 3. Let `K` be bounded below in degrees `≥ n₀` (first clause of `boundedConstructible`). Then
-`Ra_* K` and `Lε₂^* Ra_* K` are bounded below in degrees `≥ n₀`
-(`Functor.isGE_rightDerivedFunctor_obj`, `isGE_leftDerivedUpperStar_obj`). So are
-`L ⊗ K` (`isGE_leftDerivedFunctor_extendScalars_obj`), `Ra_*` of it, and `Lε₂^*` of that.
+Part 3 uses the coefficient-change criteria of `VanishingCyclesProperExchangeCoefficientChange`.
 
-- Reductions modulo `ℓⁿ`. Apply part 4 of `h`, through
-  `exists_vanishingTriangle_properExchange_coefficientChange`, to `α = 𝒪_L ⟶ 𝒪_L ⧸ ℓⁿ`. Its two
-  hypotheses: the direct-image comparison `ρ_a` of `α` is invertible at every complex, and so is
-  the one along the generic inclusion `j₂` of the second chart
-  (`isIso_derivedUpperStarExtendScalarsPushHom_integersModPow`,
-  `Langlands.Correspondence.Laumon.ExtendScalarsPushComparison`). The coefficient comparison of
-  the nearby cycles of `Ra_* K` is then invertible by
-  `isIso_chartNearbyCyclesCoefficientMap_of_isIso`.
-- Rationalization. Apply `exists_vanishingTriangle_properExchange_coefficientChange₂` to
-  `α = 𝒪_L ⟶ L` and `β = L ⟶ ℚ̄_ℓ`. The comparisons `ρ_a` and `ρ_{j₂}` are invertible at the
-  bounded below complexes above, for `α` by
-  `isIso_derivedUpperStarExtendScalarsPushHom_app_padicIntegers_of_isGE` and for `β` by
+- For reductions modulo `ℓⁿ`, the natural transformations `ρ_a` and `ρ_{j₂}` for direct image
+  with `α = 𝒪_L ⟶ 𝒪_L ⧸ ℓⁿ` are invertible by
+  `isIso_derivedUpperStarExtendScalarsPushHom_integersModPow`.
+  `hasProperExchangeCoefficientChange_of_isIso` applies part 4 of `h`.
+- For rationalization, a lower cohomological bound for `K` comes from `boundedConstructible`.
+  The bound is preserved by extension of scalars to `L`
+  (`isGE_leftDerivedFunctor_extendScalars_obj`) and by `Lε₂^* Ra_*` at each ring
+  (`isGE_genericPullPush`). The comparisons `ρ_a` and `ρ_{j₂}` are invertible at these bounded
+  below complexes. The lemma for `α = 𝒪_L ⟶ L` is
+  `isIso_derivedUpperStarExtendScalarsPushHom_app_padicIntegers_of_isGE`. The lemma for
+  `β = L ⟶ ℚ̄_ℓ` is
   `isIso_derivedUpperStarExtendScalarsPushHom_app_padicSubfieldRingObjToPadicAlgCl_of_isGE`
-  (same module, for quasi-compact quasi-separated `a` and `j₂`). The coefficient comparisons of
-  nearby cycles follow by `isIso_chartNearbyCyclesCoefficientMap_of_isIso`. `β` and `χ` with
-  coefficients `ℚ̄_ℓ` at `T_β T_α K = ladicRationalization ℓ L K` are invertible by
-  `isIso_properExchange_components_padicAlgCl_rationalization`, applied with `K₀ = K` and the
-  identity isomorphism.
+  (for quasi-compact quasi-separated `a` and `j₂`). The first and second components of the
+  exchange at the rationalized complex are invertible by
+  `isIso_properExchange_components_padicAlgCl_rationalization`, applied to the identity
+  isomorphism of that complex. `hasProperExchangeCoefficientChange₂_of_isIso_app` combines the
+  comparisons to give the successive compatible exchanges and componentwise invertibility at
+  `ℚ̄_ℓ`.
+
+The conclusion of part 3 expands the two coefficient-change propositions. The proof uses proof
+irrelevance to identify the resulting comparisons when instance proofs differ.
 
 The Library description of `VanishingCyclesAdicProperExchangeStatement` sketches a route through
 `VanishingCyclesFiniteProperExchangeStatement` and the nearby-cycles coefficient statements
@@ -102,23 +103,6 @@ The Library description of `VanishingCyclesAdicProperExchangeStatement` sketches
 coefficients (`Langlands.Correspondence.Laumon.NoetherianProperBaseChange`). The coefficient
 comparisons come from the comparisons of direct images proved in
 `Langlands.Correspondence.Laumon.ExtendScalarsPushComparison`.
-
-## Elaboration
-
-The instance settings are those of
-`Langlands.Correspondence.Laumon.VanishingCyclesProperExchangeConsequences`, with the four
-noetherianity theorems of `Langlands.Correspondence.Laumon.StrictChartNoetherian` as local
-instances. Each input passed to a lemma stated elsewhere is converted with `(by cast_proofs _)`,
-and each output with `cast_proofs`. This applies to the lemmas for general `Λ`, to
-`VanishingCyclesProperExchangeStatement`, and to `VanishingCyclesAdicProperExchangeStatement`
-itself. The reason is the one explained in
-`Langlands/Correspondence/Laumon/VanishingCyclesProperExchangeConsequences.md`: these terms
-differ from the local ones in many instance proofs, and the kernel does not finish comparing them
-otherwise. `cast_proofs` only handles differing proofs that are closed terms. So in the main
-theorem the statement for the reductions, `∀ n, …`, is converted one `n` at a time, after
-introducing `n`, because its instance proofs mention `n`. The integral part needs `maxHeartbeats
-3200000`, the coefficient-change part and the main theorem `1600000`. A full check of the module
-takes about fifteen minutes.
 
 ## Provenance
 

@@ -54,7 +54,14 @@ variable (P : ParahoricBuildingData G) (R : P.toValuationBuildingData.Polysimpli
   (h5 : P.SatisfiesApartmentAxioms) (h6 : P.HasCompatibleApartmentFacets)
   (h7 : P.HasTitsSystem)
 
-set_option maxHeartbeats 4000000 in
+set_option allowUnsafeReducibility true in
+attribute [local reducible] UnramifiedFacetParabolicImageStatement
+  UnramifiedFacetParabolicOrderStatement UnramifiedFacetCommonTorusStatement
+  UnramifiedFacetRootDatumStatement UnramifiedFacetPositiveRadicalStatement
+
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
+set_option maxHeartbeats 400000 in
 include h1 h2 h3 h4 h5 h6 h7 in
 /-- **KP Axiom 4.1.22 from the unramified statements.** Let `P`, `R`, `T` satisfy the
 seven predicates of the target statement, and let `C`, `A`, `e`, `a` satisfy the eight
@@ -118,17 +125,29 @@ theorem BuildingModelFamily.exists_satisfiesMorphismAxioms_of_unramified
   obtain ⟨ρ, -⟩ := relativeRootReflectionExistence F G
     P.toValuationBuildingData.isConnectedReductive P.toValuationBuildingData.S
     P.toValuationBuildingData.i P.toValuationBuildingData.isMaximalSplitTorus
-  have hO : HenselianLocalRing ↥𝒪[F] := henselianLocalRing_integer
+  let : HenselianLocalRing ↥𝒪[F] := henselianLocalRing_integer
   refine ⟨QF, ρ, satisfiesGeneralMorphismAxioms_of_unramified_of_axioms P R T
     h1 h2 h3 h4 h5 h6 h7 hker M C E e a he_smul he_apt hpoints, ?_⟩
-  have hS1' := hS1 F G P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
-    hA_surj hspecial hfacet hkernel E
-  have hS3' := hS3 F G P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
-    hA_surj hspecial hfacet hkernel E
-  have hS4' := hS4 F G P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
-    hA_surj hspecial hfacet hkernel E
-  have hS5' := hS5 F G P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
-    hA_surj hspecial hfacet hkernel E
+  with_reducible
+    have hS1' := @hS1 F inferInstance inferInstance inferInstance inferInstance G inferInstance
+      P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
+      hA_surj hspecial hfacet hkernel E
+  with_reducible
+    have hS2' := @hS2 F inferInstance inferInstance inferInstance inferInstance G inferInstance
+      P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
+      hA_surj hspecial hfacet hkernel E
+  with_reducible
+    have hS3' := @hS3 F inferInstance inferInstance inferInstance inferInstance G inferInstance
+      P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
+      hA_surj hspecial hfacet hkernel E
+  with_reducible
+    have hS4' := @hS4 F inferInstance inferInstance inferInstance inferInstance G inferInstance
+      P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
+      hA_surj hspecial hfacet hkernel E
+  with_reducible
+    have hS5' := @hS5 F inferInstance inferInstance inferInstance inferInstance G inferInstance
+      P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
+      hA_surj hspecial hfacet hkernel E
   have hsm : ∀ Fc : BuildingFacet P.toValuationBuildingData,
       (M.facetModels.model Fc).neutral.IsSmooth := fun Fc =>
     (M.facetModels.model Fc).neutral_smooth
@@ -136,37 +155,56 @@ theorem BuildingModelFamily.exists_satisfiesMorphismAxioms_of_unramified
       (M.facetModels.model Fc).neutral.baseChangeUnramified.integralPoints =
         E.zeroPoints ⊓ C.pointwiseFixer (e '' Fc.val) := fun Fc =>
     hpoints (BuildingModelIndex.ofFacet Fc)
-  refine
-    { reductive_quotients := hQF
-      parabolic_images := fun Fc Fc' h =>
-        (hS1' Fc Fc' h _ _ (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc')
-          (M.facetModels.morphism Fc Fc' h)).1
-      common_tori := fun Fc Fc' h g Fa Fa' hface hF hF' => ?_
-      lie_weight_signs := fun Fc Fc' h g Fa Fa' hface hF hF' hT =>
-        ((hS3' Fc Fc' g Fa Fa' hface hF hF' _ _ (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc')
-          (M.facetModels.morphism Fc Fc' h) (QF.quotient Fc)
-          (M.torus (BuildingModelIndex.ofFacet Fc') g Fa' hF') (hQF Fc)
-          (htorus _ g Fa' hF')).2.2 hT)
-      reduction_preimages := fun Fc Fc' h =>
-        (hS1' Fc Fc' h _ _ (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc')
-          (M.facetModels.morphism Fc Fc' h)).2
-      parabolic_order := fun Fc =>
-        hS2 F G P R T h1 h2 h3 h4 h5 h6 h7 C A e a he_inj he_smul he_apt hA_fix
-          hA_surj hspecial hfacet hkernel E M.facetModels (fun Fc => ⟨hsm Fc, hpt Fc⟩)
-          Fc (QF.quotient Fc) (hQF Fc)
-      derivative_root_data := fun Fc g Fa hFa hF hT =>
-        hS4' Fc g Fa hFa hF _ (hsm Fc) (hpt Fc) (QF.quotient Fc)
-          (M.torus (BuildingModelIndex.ofFacet Fc) g Fa hF) ρ (hQF Fc)
-          (htorus _ g Fa hF) hT
-      positive_radicals := fun Fc Fc' h =>
-        ⟨IntegralModel.reduction_surjective _ (hsm Fc),
-          IntegralModel.reduction_surjective _ (hsm Fc'),
-          hS5' Fc Fc' h _ _ (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc')
-            (QF.quotient Fc) (QF.quotient Fc') (hQF Fc) (hQF Fc')⟩ }
-  have hT := htorus (BuildingModelIndex.ofFacet Fc') g Fa' hF'
-  have key := hS3' Fc Fc' g Fa Fa' hface hF hF' _ _ (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc')
-    (M.facetModels.morphism Fc Fc' h) (QF.quotient Fc)
-    (M.torus (BuildingModelIndex.ofFacet Fc') g Fa' hF') (hQF Fc) hT
-  exact ⟨hT.1, hT.2, key.1, key.2.1⟩
+  change QF.FacetAxiomClauses ρ
+  refine ⟨hQF, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro Fc Fc' h
+    with_reducible
+      exact (hS1' Fc Fc' h (M.facetModels.model Fc) (M.facetModels.model Fc')
+        (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc') (M.facetModels.morphism Fc Fc' h)).1
+  · intro Fc Fc' h g Fa Fa' hface hF hF'
+    let 𝒯 : IntegralTorusData (M.facetModels.model Fc') _ _ :=
+      M.torus (BuildingModelIndex.ofFacet Fc') g Fa' hF'
+    have hT : 𝒯.SatisfiesTorusClause := htorus (BuildingModelIndex.ofFacet Fc') g Fa' hF'
+    with_reducible
+      have key := hS3' Fc Fc' g Fa Fa' hface hF hF' (M.facetModels.model Fc)
+        (M.facetModels.model Fc') (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc')
+        (M.facetModels.morphism Fc Fc' h) (QF.quotient Fc)
+        𝒯 (hQF Fc) hT
+    exact ⟨hT.1, hT.2, key.1, key.2.1⟩
+  · intro Fc Fc' h g Fa Fa' hface hF hF' torus hT
+    let 𝒯 : IntegralTorusData (M.facetModels.model Fc') _ _ :=
+      torus
+    have hclause : 𝒯.SatisfiesTorusClause := htorus (BuildingModelIndex.ofFacet Fc') g Fa' hF'
+    change IsSplitTorus 𝒯.torus.toGrp at hT
+    change (M.facetModels.morphism Fc Fc' h).HasApartmentLieWeightSignFormula
+      P.toValuationBuildingData (QF.quotient Fc) 𝒯 hT Fa Fa'
+    with_reducible
+      exact (hS3' Fc Fc' g Fa Fa' hface hF hF' (M.facetModels.model Fc)
+        (M.facetModels.model Fc') (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc')
+        (M.facetModels.morphism Fc Fc' h) (QF.quotient Fc) 𝒯 (hQF Fc) hclause).2.2 hT
+  · intro Fc Fc' h
+    with_reducible
+      exact (hS1' Fc Fc' h (M.facetModels.model Fc) (M.facetModels.model Fc')
+        (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc') (M.facetModels.morphism Fc Fc' h)).2
+  · intro Fc
+    with_reducible
+      exact hS2' M.facetModels (fun Fc => ⟨hsm Fc, hpt Fc⟩) Fc (QF.quotient Fc) (hQF Fc)
+  · intro Fc g Fa hFa hF torus hT
+    let 𝒯 : IntegralTorusData (M.facetModels.model Fc) _ _ :=
+      torus
+    have hclause : 𝒯.SatisfiesTorusClause := htorus (BuildingModelIndex.ofFacet Fc) g Fa hF
+    change IsSplitTorus 𝒯.torus.toGrp at hT
+    change HasApartmentDerivativeRootDatum P.toValuationBuildingData
+      (QF.quotient Fc) 𝒯 ρ hT Fa
+    with_reducible
+      exact hS4' Fc g Fa hFa hF (M.facetModels.model Fc) (hsm Fc) (hpt Fc) (QF.quotient Fc)
+        𝒯 ρ (hQF Fc) hclause hT
+  · intro Fc Fc' h
+    refine ⟨IntegralModel.reduction_surjective _ (hsm Fc),
+      IntegralModel.reduction_surjective _ (hsm Fc'), ?_⟩
+    with_reducible
+      exact hS5' Fc Fc' h (M.facetModels.model Fc) (M.facetModels.model Fc')
+        (hsm Fc) (hsm Fc') (hpt Fc) (hpt Fc') (QF.quotient Fc) (QF.quotient Fc')
+        (hQF Fc) (hQF Fc')
 
 end Langlands.BruhatTits.IntegralModels

@@ -65,17 +65,14 @@ the statement are written out.
 
 ## Proof of `baseChange_termMatch`
 
-Unpack the relation to `y` and take `e` from `exists_baseChangeCentralizerEquiv_of_related`.
-Specialize `BaseChangeOrbitalMatching` to `r`, `q`, `y` and the regularity hypothesis. Pass
-it to `Θₙ.toMonoidHom` with `orbitalMatch_toMonoidHom`, and apply the result to `e`.
-
-- Twisted to ordinary: given `d` at `r`, `exists_twistedGeometricMeasures_map` (module
-  `Langlands.TraceFormula.BaseChangeTermPairing`) along `e` gives `d'` at `q` with
-  `d'.centralizer = d.centralizer.map e` and the same rational covolume. The specialized
-  matching hypothesis compares the orbital integrals.
-- Ordinary to twisted: given `d'` at `q`, the same lemma along `e.symm` gives `d` at `r` with
-  `d.centralizer = d'.centralizer.map e.symm`. Then `d.centralizer.map e = d'.centralizer`
-  (checked on measurable sets), and the matching hypothesis applies again.
+The norm relation supplies a conjugating matrix `y`. The lemma
+`exists_baseChangeCentralizerEquiv_of_related` gives an isomorphism of commutative
+centralizers that identifies their rational points. Apply `termMatches_of_centralizerEquiv`
+from `Langlands.TraceFormula.CentralizerTermMatching`, taking its predicate `P` to be
+conjugation by the rational image of `y` in adelic matrix coordinates. The orbital matching
+hypothesis at `r`, `q` and `y` supplies the integral equality. The lemma transports the
+measures along the isomorphism in both directions and preserves the rational covolume
+in the twisted-to-ordinary direction.
 
 `baseChange_orbitalIntegral_eq_zero` applies `BaseChangeOrbitalVanishing` to the measure data
 of `d'`.

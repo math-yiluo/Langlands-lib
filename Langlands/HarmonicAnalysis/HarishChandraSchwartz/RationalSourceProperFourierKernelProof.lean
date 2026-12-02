@@ -47,7 +47,7 @@ attribute [local instance] RationalSemistandardLeviFourierData.centerNormal
   RationalSemistandardLeviFourierData.ambientHaar_haar RationalSemistandardLeviFourierData.ambientHaar_right
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 3000000 in
+set_option maxHeartbeats 400000 in
 private theorem leviFourier_injective_atSource
     [∀ r, BorelSpace (levi r ⧸ (chosenLeviModel r).splitCenter (a r))]
     (p : SemistandardSpectralIndex i)
@@ -82,12 +82,13 @@ private theorem leviFourier_injective_atSource
   have hLowerM := hLower F m.scheme m.reductive SM iM hiM hlt
   have hz := hLowerM m.reductive SM iM hiM v hv KM hKM hI hVertex N (ρ.restrict m.inclusion)
     hρM hweight ZM aM haM μQ dM hdM hμM hT
-  unfold FourierInjectivityStatement at hz
-  dsimp only [RationalSemistandardLeviFourierData.fourier]
-  exact (injective_iff_map_eq_zero _).mpr hz
+  dsimp (config := { instances := true }) only [RationalSemistandardLeviFourierData.fourier]
+  have hinj := (fourierInjectivityStatement_iff m.reductive hiM hv hKM hI (ρ.restrict m.inclusion)
+    hweight aM haM μQ dM (rationalSemistandardModularNormalization m.reductive hiM) hT).mp hz
+  with_reducible_and_instances exact hinj
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 2500000 in
+set_option maxHeartbeats 400000 in
 set_option backward.isDefEq.respectTransparency false in
 /-- Apply nested Fourier comparison and the smaller-rank zero case on
 the actual Levi with its inherited vertex and source-normalized Haar. -/

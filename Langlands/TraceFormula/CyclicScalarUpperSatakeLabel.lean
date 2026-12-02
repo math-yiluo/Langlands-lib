@@ -344,6 +344,45 @@ variable (C : CyclicScalarFactoredSpectra K L r σ mF mL D)
   [CompactSpace (AdeleQuotient L)] (Q : Fixed) (R : CuspidalOperatorRealization L r)
   (P : CuspidalSpectralPresentation.{u, uV} R) (v : Vf)
 
+set_option maxHeartbeats 11500000 in
+/-- The factor of the fixed summand at `v` is the external tensor product of the
+presented components, read through the Weil completion coordinates. -/
+theorem cyclicScalarUpperExternalEquiv
+    (Φ : R.Space →ₗ[ℂ] SE)
+    (hΦ : ∀ f : R.Space, IsWeilFormClass K L r Z zE (Φ f).val (R.realization.toContinuous f))
+    (hQ : LinearMap.range Φ ≤ Q.1.val)
+    (hρI : ∀ q : FinitePlacesAbove L v, (P.localComponent q.1).IsIrreducible)
+    (hρA : ∀ q : FinitePlacesAbove L v, (P.localComponent q.1).IsAdmissible) :
+    Nonempty (Representation.Equiv
+      ((FiniteTensor.external (fun q : FinitePlacesAbove L v =>
+        (P.localComponent q.1).representation)).comp
+        (weilSpectralProductCoordinates K L r v).toMonoidHom) ((C.upper Q).ρ v)) := by
+  let : IsAffine (W).X.left := upperLabelWeilAffine K L r
+  let : LocallyOfFiniteType (W).X.hom := upperLabelWeilFiniteType K L r
+  let : (characterRestrict zE).range.FiniteIndex := upperLabelWeilCharacterIndex K L r
+  let : (Measure.haar : Measure (normOneSubgroup K W)).IsMulRightInvariant :=
+    upperLabelWeilUnimodular K L r
+  let : ∀ Q : D.twisted, CompleteSpace Q.val := D.twisted_complete
+  let : ∀ v : Vf, LocallyCompactSpace (PlaceGroupPoints K W (.inr v)) := upperLabelWeilLC K L r
+  let : ∀ v : Vf, TotallyDisconnectedSpace (PlaceGroupPoints K W (.inr v)) :=
+    upperLabelWeilTD K L r
+  let : ∀ v : Vf, T2Space (PlaceGroupPoints K W (.inr v)) := upperLabelWeilT2 K L r
+  let : ∀ p : Vf, (μW p).IsHaarMeasure := upperLabelWeilFiniteHaar K L r
+  have hClosed : IsClosed (Q.1.val : Set SE) := (D.twisted_irreducible Q.1.val Q.1.2).2.1
+  have hCl : (LinearMap.range Φ).topologicalClosure ≤ Q.1.val :=
+    Submodule.topologicalClosure_minimal _ hQ hClosed
+  have hIso : ∀ (V' : Type u) [AddCommGroup V'] [Module ℂ V']
+      (ρ' : Representation ℂ (PlaceGroupPoints K W (.inr v)) V'),
+      IsSmooth ρ' → ρ'.IsIrreducible →
+      ∀ j : V' →ₗ[ℂ] SE, j ≠ 0 → LinearMap.range j ≤ (LinearMap.range Φ).topologicalClosure →
+        (∀ y x, j (ρ' y x) = πE (ofPlace K W (.inr v) y) (j x)) →
+        ∃ E : V' ≃ₗ[ℂ] (C.upper Q).V v, ∀ y x, E (ρ' y x) = (C.upper Q).ρ v y (E x) := by
+    intro V' _ _ ρ' hS hI j hj hjP hjCov
+    obtain ⟨E⟩ := (C.upper Q).localUniqueness v V' ρ' hS hI j hj (hjP.trans hCl) hjCov
+    exact ⟨E.toLinearEquiv, fun y x => E.toIntertwiningMap.isIntertwining _ _ y x⟩
+  exact weilCuspidalGroupedFactorEquiv.{u, uV, u} K L r v parabolicDynamic hGE Z zE
+    hiE PUnit zIso hcE R Φ hΦ _ rfl P hρA hρI _ ((C.upper Q).ρ v) hIso
+
 /-- **Satake labels of a fixed Weil summand.** Let `Q` be a twist-fixed summand of the
 cuspidal spectrum of the Weil restriction `Res_{L/K} GL_(r+1)` containing the `L²` classes
 `Φ f` of the vectors `f` of a cuspidal realization `R` of `GL_(r+1)` over `L`, and let `P` be a
@@ -392,20 +431,7 @@ theorem cyclicScalarUpperSatakeLabel :
   have hρA : ∀ w : FinitePlacesAbove L v, (P.localComponent w.1).IsAdmissible := fun w =>
     (P.presentation.localComponent_isAdmissible_iff P.finiteSlice.nonzero w.1).mpr
       (P.unramified.admissible w.1 (hv w))
-  have hClosed : IsClosed (Q.1.val : Set SE) := (D.twisted_irreducible Q.1.val Q.1.2).2.1
-  have hCl : (LinearMap.range Φ).topologicalClosure ≤ Q.1.val :=
-    Submodule.topologicalClosure_minimal _ hQ hClosed
-  have hIso : ∀ (V' : Type u) [AddCommGroup V'] [Module ℂ V']
-      (ρ' : Representation ℂ (PlaceGroupPoints K W (.inr v)) V'),
-      IsSmooth ρ' → ρ'.IsIrreducible →
-      ∀ j : V' →ₗ[ℂ] SE, j ≠ 0 → LinearMap.range j ≤ (LinearMap.range Φ).topologicalClosure →
-        (∀ y x, j (ρ' y x) = πE (ofPlace K W (.inr v) y) (j x)) →
-        ∃ E : V' ≃ₗ[ℂ] (C.upper Q).V v, ∀ y x, E (ρ' y x) = (C.upper Q).ρ v y (E x) := by
-    intro V' _ _ ρ' hS hI j hj hjP hjCov
-    obtain ⟨E⟩ := (C.upper Q).localUniqueness v V' ρ' hS hI j hj (hjP.trans hCl) hjCov
-    exact ⟨E.toLinearEquiv, fun y x => E.toIntertwiningMap.isIntertwining _ _ y x⟩
-  obtain ⟨E⟩ := weilCuspidalGroupedFactorEquiv.{u, uV, u} K L r v parabolicDynamic hGE Z zE
-    hiE PUnit zIso hcE R Φ hΦ _ rfl P hρA hρI _ ((C.upper Q).ρ v) hIso
+  obtain ⟨E⟩ := cyclicScalarUpperExternalEquiv K L r σ mF mL D C Q R P v Φ hΦ hQ hρI hρA
   choose χ' hχ'S _ hχ'H using fun q : FinitePlacesAbove L v =>
     cuspidalTowerSphericalCharacter.{u, uV} R P v q (hv q)
   have heq := eq_of_external_hasSphericalScalar K L r v

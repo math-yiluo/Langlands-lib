@@ -15,7 +15,7 @@ open Langlands.LocalGalois.Separable Langlands.BruhatTits.IntegralModels
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 400000
 
 namespace Langlands.Geometry.Building
 
@@ -48,6 +48,7 @@ local instance centralizingPairIntegerTower :
   Valuation.HasExtension.instIsScalarTowerInteger
     (vR := ValuativeRel.valuation F) (vA := fixedFieldValuation F)
 
+set_option cleanup.letToHave false in
 /-- An actual residue-maximal integral torus for a descended generic torus
 containing the original split source gives the centralizing pair chart. -/
 def centralizingPairApartmentOfNeutralTorus

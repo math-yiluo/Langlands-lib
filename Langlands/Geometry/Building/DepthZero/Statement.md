@@ -1,9 +1,10 @@
 # The depth-zero consumer for valid KP building data
 
-`Langlands.Geometry.Building.DepthZeroConsumerStatement` is a proposition
-about every nonarchimedean local field \(F\) of either characteristic, every
-connected reductive \(F\)-group \(G\), every `D : KPBuildingDatum G` satisfying
-`D.SatisfiesGroupAxioms`, and every facet \(x\) of its reduced building.
+`Langlands.Geometry.Building.KPBuildingDatum.DepthZeroConclusions D hG`
+packages the following conclusions for each facet \(x\) of the reduced
+building of `D : KPBuildingDatum G`. Here \(G\) is a connected reductive
+group over a nonarchimedean local field \(F\) of either characteristic,
+and `hG` witnesses connected reductivity.
 The ambient group is the original \(G(F)\) with its canonical topology
 `rationalPointTopology F G.X`. All objects come from the facet interface in
 [`Definitions`](Definitions.md).
@@ -41,8 +42,9 @@ The ambient group is the original \(G(F)\) with its canonical topology
   kernel \(\Phi(g)(v)=T(i_v)(g)\), where \(i_v\) is the unit function
   supported on \(P_x\) with value \(v\) at the identity.
 
-The proposition is conditional on validity of the supplied datum and
-asserts these conclusions for each of its facets. Combined with
+`Langlands.Geometry.Building.DepthZeroConsumerStatement` quantifies over
+all such fields, groups and data and asserts `D.DepthZeroConclusions hG`
+under `D.SatisfiesGroupAxioms`. Combined with
 `GroupAxiomsExistenceStatement`, it gives the depth-zero conclusions for
 data on every connected reductive group in the stated scope.
 
