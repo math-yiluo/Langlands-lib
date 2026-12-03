@@ -26,8 +26,8 @@ the VI.7.2 Theorem and first Lemma at Library `c662b6f2b9b4a4a946b9f046f7082e265
 and the Chapter VI rows at Library `09731a5366f773f43e74e478d121c2bff98ee058`.
 The second chapter-wide check of 1 December 2026 uses Library
 `2e0527582fc96225ec444421dd86ca7f88f300cc`. The third uses Library
-`a27c7e2a79a9b964feef30114b944589a914794b`. Each affected row cites its dated
-update.
+`a27c7e2a79a9b964feef30114b944589a914794b`. The update of 2 December 2026 records
+the proof checks at Library `911c8eee61011816004121fb52339f48b6ee85c6`.
 
 The F3 update of 14 November 2026 checks the VI.6.1 Proposition, VI.6.3 Corollary
 and VI.9.4 rows against Library `757a67934ac7327ca3de64f9c869f76ea240ec44`.
@@ -855,7 +855,7 @@ Status codes:
 | VI.2.1 Remarks, second block (compact centre; `f_{K,v}` criterion) | 139 / 145 | `RP.SupercuspidalRemarksStatements` | P: `supercuspidalRemarks` (`CuspidalSupport/SupercuspidalRemarksProof`; proof-status update of 29 November 2026) |
 | VI.2.1 Corollary | 139 / 145 | `RPF.RationalCuspidalEmbeddingStatement`, `RP.LeviCuspidalEmbeddingStatement`, `RPF.RationalCuspidalSeriesExistenceStatement` | P: `rationalCuspidalEmbedding`, `leviCuspidalEmbedding`, `rationalCuspidalSeriesExistence` |
 | VI.2.2 Theorem | 140 / 146 | `AG.RationalPointsIrreducibleAdmissibleStatement` | P: `CS.rationalPointsIrreducibleAdmissible` (`CuspidalSupport/UniformAdmissibilityProof`; proof-status update of 29 November 2026) |
-| VI.2.2 Corollary | 140 / 146 | `CS.ContragredientIrreducibilityStatement` | S. `CS.contragredientIrreducibilityFromInputs` derives the statement from `CS.rationalPointsIrreducibleAdmissible` and `RP.leviJacquetContragredient` (third chapter-wide check of 1 December 2026) |
+| VI.2.2 Corollary | 140 / 146 | `CS.ContragredientIrreducibilityStatement` | P by `CS.contragredientIrreducibility` (`CuspidalSupport/ContragredientIrreducibilityProof`). The proof combines admissibility of irreducibles with contragredient duality for opposite Jacquet modules. |
 | VI.2.3 Theorem and Remark | 140–141 / 146–147 | `CS.RationalPointsUniformAdmissibilityStatement`, `CS.RationalNormKernelUniformAdmissibilityStatement` (in `CS.UniformAdmissibilityStatements`) | C: both are projections of `CS.UniformAdmissibilityStatements`, which is P: `CS.uniformAdmissibilityStatements` (`CuspidalSupport/UniformAdmissibilityProof`; proof-status update of 29 November 2026) |
 | VI.2.4 Proposition | 141 / 147 | `CS.SupercuspidalUniformCoefficientSupportStatement` (in `CS.UniformAdmissibilityStatements`) | C: a projection of `CS.UniformAdmissibilityStatements`, which is P: `CS.uniformAdmissibilityStatements` (`CuspidalSupport/UniformAdmissibilityProof`; proof-status update of 29 November 2026) |
 
@@ -937,8 +937,8 @@ Status codes:
 | VI.7.2 first Lemma | 182 / 188 | `CS.BernsteinSplitSubrepresentationStatement` | P: `CS.bernsteinSplitSubrepresentation` (`CuspidalSupport/BernsteinDecompositionProof`; proof-status update of 1 December 2026) |
 | VI.7.2 second Lemma | 182–183 / 188–189 | `CS.BernsteinCuspAdjunctionStatement` | P: `bernsteinCuspAdjunction` (`CuspidalSupport/BernsteinCuspAdjunctionProof`; proof-status update of 30 November 2026) |
 | VI.7.2 Proposition | 184 / 190 | `CS.BernsteinBlockCharacterizationStatement` | P: `bernsteinBlockCharacterization` (`CuspidalSupport/BernsteinBlockCharacterizationProof`; proof-status update of 30 November 2026) |
-| VI.7.3 Proposition | 185 / 191 | `CS.BernsteinInductionRestrictionStatement`, `RPF.RationalSupportCategoryInductionJacquetStatement` | `RPF.RationalSupportCategoryInductionJacquetStatement` P: `RPF.rationalSupportCategoryInductionJacquet` (`Aubert/General/RationalSupportCategoryInductionJacquetProof`; second chapter-wide check of 1 December 2026). `CS.BernsteinInductionRestrictionStatement` S; it follows by the reduction `CS.bernsteinInductionRestriction_of_decomposition_and_characterization` (proof-status update of 30 November 2026), applied to exported theorems only (proof-status update of 1 December 2026) |
-| VI.7.4 idempotents and Hecke ideals | 185–186 / 191–192 | `CS.BernsteinCentralIdempotentStatements`, `CS.BernsteinHeckeIdealDecompositionStatement` | S for both; they follow by the reductions `CS.bernsteinCentralIdempotentStatements_of_decomposition` and `CS.bernsteinHeckeIdealDecomposition_of_decomposition` (proof-status update of 30 November 2026), applied to `CS.bernsteinDecomposition` (proof-status update of 1 December 2026) |
+| VI.7.3 Proposition | 185 / 191 | `CS.BernsteinInductionRestrictionStatement`, `RPF.RationalSupportCategoryInductionJacquetStatement` | P for both. `CS.bernsteinInductionRestriction` (`CuspidalSupport/BernsteinInductionRestrictionProof`) uses Bernstein decomposition and the block characterization for standard parabolics and their Levi fibre property. `RPF.rationalSupportCategoryInductionJacquet` (`Aubert/General/RationalSupportCategoryInductionJacquetProof`) proves the support-category version. |
+| VI.7.4 idempotents and Hecke ideals | 185–186 / 191–192 | `CS.BernsteinCentralIdempotentStatement`, `CS.BernsteinHeckeIdealDecompositionStatement` and their conjunction `CS.BernsteinCentralIdempotentStatements` | P by `CS.bernsteinCentralIdempotent`, `CS.bernsteinHeckeIdealDecomposition` and `CS.bernsteinCentralIdempotentStatements` (`CuspidalSupport/BernsteinCentralIdempotentProof`). The projections come from the Bernstein decomposition. The Hecke ideals are the images of their action on the lifted left regular representation. |
 | VI.7.4 Remark | 186 / 192 | none | X: false as printed in general; recorded as a source issue in `coverage-update-2026-11-11.md` |
 | VI.7.5 Proposition | 186 / 192 | `RP.SmoothRepNoetherianCategoryStatement` | P: `smoothRepNoetherianCategory` (`Exponents/SmoothRepNoetherianCategoryProof`; proof-status update of 30 November 2026) |
 | VI.7.5 Theorem | 187 / 193 | `RP.LeviInductionFiniteTypeStatement` | P: `leviInductionFiniteType` (`Exponents/LeviInductionFiniteTypeProof`; proof-status update of 30 November 2026) |
@@ -960,17 +960,17 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 | VI.8.2 Corollary | 191 / 197 | special case `E = ℂ_χ` of `AF.InductionBaseChangeStatement`; universal family `PN.RationalNormalizedInducedSpecializationStatement` | C; universal family P |
 | VI.8.3 Proposition | 191 / 197 | `AF.JacquetFlatStatement`, `AF.ParabolicStatements` | P |
 | VI.8.4 Theorem | 191 / 197 | `AF.LocalFreeCoverStatement` | P |
-| VI.8.4 Proposition | 192 / 198 | `AF.InducedIrreducibilityOpenStatement` | S. The reduction `AF.InducedIrreducibilityOpenAssembly.inducedIrreducibilityOpen_of_statements` uses the uniform detection step `AF.InducedTwistsUniformDetectionStatement`. That step keeps status S and follows by one application of `AF.inducedTwistsUniformDetection_of_inputs` to exported theorems (third chapter-wide check of 1 December 2026) |
-| VI.8.5 Theorem | 193 / 199 | `AF.GenericInducedIrreducibilityStatement` | S; follows by the reduction `AF.genericInducedIrreducibility_of_remainingStatements` (proof-status update of 30 November 2026) |
+| VI.8.4 Proposition | 192 / 198 | `AF.InducedIrreducibilityOpenStatement`; uniform detection `AF.InducedTwistsUniformDetectionStatement` | P by `AF.inducedIrreducibilityOpen` (`Families/InducedTwistIrreducibilityProof`) and `AF.inducedTwistsUniformDetection` (`Families/InducedTwistsUniformDetectionProof`). The first gives a principal open neighborhood of any irreducible induced twist. The second detects irreducibility of the induced twists at a common compact open level. |
+| VI.8.5 Theorem | 193 / 199 | `AF.GenericInducedIrreducibilityStatement` | P by `AF.genericInducedIrreducibility` (`Families/InducedTwistIrreducibilityProof`), giving a nonempty principal open of irreducible normalized inductions of unramified twists of an irreducible supercuspidal. |
 | VI.8.5 Lemma | 194 / 200 | `AF.CentralCharacterSplittingStatement` | P |
 | VI.8.6 Proposition | 195 / 201 | `AF.EndomorphismScalarStatement` | P |
-| VI.8.6 Example | 195 / 201 | `AF.SupercuspidalFamilyEndomorphismStatement` | S |
+| VI.8.6 Example | 195 / 201 | `AF.SupercuspidalFamilyEndomorphismStatement` | P by `AF.supercuspidalFamilyEndomorphism` (`Families/RenardSupercuspidalFamilyEndomorphismProof`). It uses VI.8.5 to supply dense irreducible fibres for the scalar endomorphism proposition. |
 
 ## VI.9 The second adjointness theorem
 
 | Item | Pages | Lean | Status |
 | --- | --- | --- | --- |
-| VI.9.1 Theorem (generalized Jacquet lemma) | 195 / 201 | Source scope: `RP.RepresentedGeneralizedJacquetLemmaStatement` (`Exponents/RepresentedIwahoriDecompositionStatements`; the setting of the VI.6.1 Theorem row, every smooth `V`). Dynamic form: `RPF.GeneralizedJacquetLemmaStatement` (dynamic parabolics; `K` admitting an `M`-central `g` with `IsIwahoriContraction`) | S for the source scope. Dynamic form P by `RPF.generalizedJacquetLemma` (`Exponents/GeneralizedJacquetLemma`, third chapter-wide check of 1 December 2026) |
+| VI.9.1 Theorem (generalized Jacquet lemma) | 195 / 201 | `RP.RepresentedGeneralizedJacquetLemmaStatement` (actual opposite rational parabolics with a common Levi, ordered Iwahori decomposition of `K`, every smooth `V`); `RPF.GeneralizedJacquetLemmaStatement` (dynamic parabolics with an `M`-central `g` satisfying `IsIwahoriContraction`) | P for both. `RP.representedGeneralizedJacquetLemma` (`Exponents/RepresentedGeneralizedJacquetLemmaProof`) constructs the contraction and applies `RPF.generalizedJacquetLemma` (`Exponents/GeneralizedJacquetLemma`) after identifying the rational subgroups with dynamic ones (F2). |
 | VI.9.1 first Lemma (`V(N) ∩ V^K = ⋃ ker A^i`) | 196 / 202 | `powerKernelSup_eq_ker_of_iwahoriContraction` (`Jacquet/IwahoriContractionAdmissibility`), `fixedJacquetMap_kernel_locally_nilpotent` (`Jacquet/CompressionLocalization`) | P |
 | VI.9.1 second Lemma (localization) | 196 / 202 | `compressionJacquetLocalizationEquiv`, `localizationEquivOfKernelExhaustion` | D / P (proved construction) |
 | VI.9.1 Proposition (uniform stabilization) | 197 / 203 | Arbitrary parabolics: `RP.RepresentedUniformCompressionStabilizationStatement` (`Exponents/RepresentedCanonicalSectionStatements`). It takes a compact open `K` and an `M(F)`-central `g` with `IsIwahoriContraction`, and gives a single `b` for all smooth `V`. It also gives `ker j = V_0^K` and bijectivity of `j` on `V_*^K`, drawn at the end of the proof of the Theorem. Dynamic form: `RPF.UniformCompressionStabilizationStatement` (`b` chosen after `χ`, `K` and `g`) | Arbitrary-parabolic form P by `RP.representedUniformCompressionStabilization` (`Exponents/RepresentedUniformCompressionStabilizationProof`, third chapter-wide check of 1 December 2026). Dynamic form P by `RPF.uniformCompressionStabilization` (`Exponents/UniformCompressionStabilization`, proof-status update of 1 December 2026), which applies `RPF.uniformCompressionStabilization_of_representationStatements`. C for the source's class of `K`. `Langlands.GroupScheme.splitComponentStatement` and `Langlands.GroupScheme.parabolicRootPresentationExistence` supply the split component of `M` and the compatible root presentation of `P`. For every `K` with the ordered Iwahori decomposition, `RP.representedIwahoriContraction` gives a contracting power in that split component, whose image in `M(F)` is central by `RP.splitComponent_point_comm` (F2). The bound and Remarks row and VI.2.3 give an exponent `b` depending only on `G` and `K`. |
@@ -1001,18 +1001,19 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 | VI.10.4 injectivity and first Lemma (`R_Ω` free of rank `|W(D)|` over `R_D`) | 209–210 / 215–216 | `RP.InducedProgeneratorEndFreeStatement` | P: `RP.inducedProgeneratorEndFree` (`CuspidalSupport/InducedProgeneratorEndFreeProof`) gives injectivity of the induction map, a right basis of rank equal to the number of twist-stabilizing double cosets, and a finite right basis over `Z(R_D)`, the centre of the Levi progenerator endomorphism ring. In both bases the right action is `x · a = x ∘ i_P^G(a)` |
 | VI.10.4 second Lemma (`ℨ_Ω ⊂ ℨ_D`) | 211 / 217 | `RP.InducedProgeneratorCenterInclusionStatement` | P: `inducedProgeneratorCenterInclusion` (`CuspidalSupport/InducedProgeneratorCenterInclusionProof`) |
 | VI.10.4 `ℨ_Ω ⊂ ℨ_D^{W(D)}`, `ℨ_Ω = ℨ_D^{W(D)}` | 211–212 / 217–218 | none | St: steps of the VI.10.4 Theorem |
+| VI.10.4 `ℨ_D^{W(D)} ⊂ ℨ_Ω` | 211–212 / 217–218 | `CS.BernsteinInvariantCenterInclusionStatement` | P by `CS.bernsteinInvariantCenterInclusion` (`CuspidalSupport/BernsteinBlockCenterFunctionsInvariantCenterProof`). An endomorphism of the Levi progenerator that is central and whose scalars on unramified twists are invariant under association induces a central endomorphism of the block progenerator. |
 | VI.10.4 third Lemma (centralizer for filtered bimodules) | 211–212 / 217–218 | `Langlands.Algebra.RenardBimoduleFiltrationCentralizerStatement` | P: `renardBimoduleFiltrationCentralizer` (`Langlands/Algebra/RenardBimoduleFiltrationCentralizerProof`) |
-| VI.10.4 Theorem | 212 / 218 | `CS.BernsteinCenterFunctionsStatements` (with `CS.BernsteinBlockCenterFunctionsStatement`, `CS.BernsteinCentralIdempotentFunctionStatement`) | S |
-| VI.10.4 Corollary, Remarks 1–3 | 212 / 218 | `CS.BernsteinBlockCenterNoetherianStatement`, `CS.BernsteinBlockIndecomposableStatement`; Remarks 1–2 in `CS.BernsteinCenterFunctionsStatements` | S for the Corollary and Remark 3 (target `CS.BernsteinBlockCenterStatements`, the conjunction of the two Corollary statements) and for Remarks 1–2 |
-| VI.10.5 Proposition | 213 / 219 | `RP.HarishChandraHomomorphismStatement` | S; finiteness of `i_{MG}` as a morphism of varieties is stated only through its consequence (finite generation) |
+| VI.10.4 Theorem | 212 / 218 | `CS.BernsteinBlockCenterFunctionsStatement`, `CS.BernsteinCenterFunctionsStatement` | P by `CS.bernsteinBlockCenterFunctions` (`CuspidalSupport/BernsteinBlockCenterFunctionsProof`) and `CS.bernsteinCenterFunctions` (`CuspidalSupport/BernsteinCenterFunctionsProof`). The first identifies the block centre with the association-invariant regular functions on the Levi unramified-character torus. The second gives existence, uniqueness and realization of the componentwise polynomial scalar functions for the whole centre. |
+| VI.10.4 Corollary, Remarks 1–3 | 212 / 218 | `CS.BernsteinBlockCenterStatements` (Noetherianity and indecomposability, Corollary and Remark 3), `CS.BernsteinCentralIdempotentFunctionStatement` (Remark 2), `CS.BernsteinCenterFunctionsStatements` (the two centre descriptions and Remark 2) | P by `CS.bernsteinBlockCenterStatements` (`CuspidalSupport/BernsteinBlockCenterStatementsProof`) and `CS.bernsteinCentralIdempotentFunction` (`CuspidalSupport/BernsteinCentralIdempotentFunctionProof`). Remark 1 is the scalar evaluation clause of both centre descriptions. The conjunction `CS.BernsteinCenterFunctionsStatements` is S, with the three checked components listed in the 2 December 2026 update. |
+| VI.10.5 Proposition | 213 / 219 | `RP.HarishChandraHomomorphismStatement` | P by `RP.harishChandraHomomorphism` (`CuspidalSupport/HarishChandraHomomorphismProof`). For an actual rational parabolic it constructs the homomorphism by lifting central components along induction, proves compatibility with induction and Jacquet restriction, and proves module finiteness of the Levi centre over the ambient centre. Module finiteness is the formulation of the source’s finite-morphism consequence. |
 | VI.10.6 Theorem, Proposition | 213–214 / 219–220 | `CS.CompactOpenInertialFinitenessStatement`, `J.FixedVectorCategoryStatements` | P for both: `compactOpenInertialFiniteness` (`CuspidalSupport/CompactOpenInertialFinitenessProof`) and `J.fixedVectorCategory` (`Jacquet/FixedVectorCategoryProof`); proof-status update of 30 November 2026 |
-| VI.10.6 Proposition (i), the decomposition `M(G)_K = ∏_{s ∈ B(G)_K} M(G)_s`, and (iii)–(iv) for the source's class of `K` | 214 / 220 | `J.StandardIwahoriFixedVectorBlockDecompositionStatement` (a smooth representation is generated by its `K`-fixed vectors iff it is a coproduct of its components in the Bernstein blocks indexed by `B(G)_K`), `J.StandardIwahoriFixedVectorCategoryStatement` ((iii)–(iv) with only the ordered Iwahori decompositions on `K`), and the proved implication `J.fixedVectorCategoryStatements_of_standardIwahori` to the earlier basis-member conclusion (`Jacquet/StandardIwahoriFixedVectorCategoryStatements`) | S for both statements; they follow by the reductions `J.standardIwahoriFixedVectorBlockDecomposition_of_inputs` and `J.standardIwahoriFixedVectorCategory_of_inputs`, the second after the Iwahori visibility step `J.standardIwahoriBernsteinFixedVectorVisibility_of_inputs` (proof-status update of 30 November 2026); the first reduction and the visibility step apply to exported theorems only (proof-status update of 1 December 2026) |
+| VI.10.6 Proposition (i), the decomposition `M(G)_K = ∏_{s ∈ B(G)_K} M(G)_s`, and (iii)–(iv) for the source's class of `K` | 214 / 220 | `J.StandardIwahoriFixedVectorBlockDecompositionStatement` (coproduct of block components indexed by `B(G)_K`), `J.StandardIwahoriFixedVectorCategoryStatement` (contragredient and Noetherianity), `J.StandardIwahoriBernsteinFixedVectorVisibilityStatement` (the visibility step) | P by `J.standardIwahoriFixedVectorBlockDecomposition` (`Jacquet/StandardIwahoriFixedVectorCategoryProof`), `J.standardIwahoriFixedVectorCategory` (`Jacquet/StandardIwahoriFixedVectorDualityProof`) and `J.standardIwahoriBernsteinFixedVectorVisibilityStatement` (`Jacquet/StandardIwahoriFixedVectorVisibilityProof`). The scope is compact open `K` contained and normal in a compact `K₀` with the minimal-parabolic Iwasawa factorization, with ordered Iwahori decompositions along the standard parabolics. |
 | VI.10.6 Proposition (ii) (inverse `M ↦ H(G) ⊗_{H(G,K)} M`) | 214 / 220 | `J.StandardIwahoriCornerInductionEquivalenceStatement` (`Jacquet/StandardIwahoriCornerInductionStatement`; the Haar Hecke algebra `H(G)`, its corner `H(G, K) = e_K H(G) e_K`, the III.1.4 functor, the I.3.1 corner functor and the I.3.2 induction functor) | P: `J.standardIwahoriCornerInductionEquivalence` (`Jacquet/StandardIwahoriCornerInductionProof`; proof-status update of 29 November 2026) |
 | VI.10.6 Corollary (`B(M)_{K_M} = i_{MG}^{-1}(B(G)_K)`) | 215 / 221 | `CS.StandardLeviCompactInheritanceStatement` (the hypotheses on `K` pass to `K ∩ M`), `CS.StandardRepresentativeFixedVectorCriterionStatement`, `CS.StandardLeviFixedVectorSupportStatement` (`CuspidalSupport/StandardLeviFixedVectorSupportStatements`; standard Levi subgroups `M_J`; `B(M)` and `i_{MG}` through representatives, as in `CS.BernsteinInductionRestrictionStatement`) | P: `standardLeviCompactInheritance` (`CuspidalSupport/StandardLeviCompactInheritanceProof`; 17 November proof-status update), `standardRepresentativeFixedVectorCriterion` (`CuspidalSupport/StandardRepresentativeFixedVectorCriterionProof`; 19 November proof-status update) and `standardLeviFixedVectorSupport` (`CuspidalSupport/StandardLeviFixedVectorSupportProof`; 20 November follow-up). The last proves the support equivalence through representatives, without defining `B(M)` as a type or `i_{MG}` as a function |
 | VI.10.7 Lemma, Theorem | 215 / 221 | `CS.FiniteTypeComponentCharacterizationStatement`, `RP.FiniteTypeCenterAdmissibleStatement` | `CS.FiniteTypeComponentCharacterizationStatement` P: `CS.finiteTypeComponentCharacterization` (`CuspidalSupport/FiniteTypeComponentCharacterizationProof`; second chapter-wide check of 1 December 2026). The Theorem `RP.FiniteTypeCenterAdmissibleStatement` P: `RP.finiteTypeCenterAdmissible` (`CuspidalSupport/FiniteTypeCenterAdmissibleProof`; proof-status update of 1 December 2026) |
-| VI.10.7 Corollary | 216 / 222 | `RP.HeckeAlgebraCenterFiniteStatement` | S; it follows by one application of the reduction `RP.heckeAlgebraCenterFinite_of_finiteTypeCenterAdmissible` (`CuspidalSupport/HeckeCenterReduction`) to `RP.finiteTypeCenterAdmissible` (second chapter-wide check of 1 December 2026) |
+| VI.10.7 Corollary | 216 / 222 | `RP.HeckeAlgebraCenterFiniteStatement` | P by `RP.heckeAlgebraCenterFinite` (`CuspidalSupport/HeckeAlgebraCenterFiniteProof`). It applies centre admissibility to the level permutation representation and identifies the action of each ambient central element with multiplication by an element of the centre at level `K`. |
 | VI.10.7 Proposition | 216 / 222 | `CS.FiniteTypeComponentCharacterizationStatement` | P: `CS.finiteTypeComponentCharacterization` (`CuspidalSupport/FiniteTypeComponentCharacterizationProof`; second chapter-wide check of 1 December 2026) |
-| VI.10.7 Variant (`(G, B)`-modules) | 217 / 223 | `AF.FamilyFiniteTypeCenterAdmissibleStatement`, `AF.FamilyFiniteTypeComponentCharacterizationStatement`, `AF.FamilyLeviInductionFiniteTypeStatement` (`Families/RenardFamilyFiniteTypeStatements`; `ℨ(G)` is the published categorical centre acting on the underlying smooth complex representation; components enter through irreducible subquotients) | The first statement is P by `AF.familyFiniteTypeCenterAdmissible` (`Families/RenardFamilyFiniteTypeCenterAdmissibleProof`, third chapter-wide check of 1 December 2026). The second keeps status S. The third is P by `AF.familyLeviInductionFiniteType` (`Families/RenardFamilyLeviInductionFiniteTypeProof`, proof-status update of 30 November 2026). Construction of the components `E_𝔰` and the algebra `B ⊗_ℂ ℨ(G)` remains outside these statements |
+| VI.10.7 Variant (`(G, B)`-modules) | 217 / 223 | `AF.FamilyFiniteTypeCenterAdmissibleStatement`, `AF.FamilyFiniteTypeComponentCharacterizationStatement`, `AF.FamilyLeviInductionFiniteTypeStatement` (`Families/RenardFamilyFiniteTypeStatements`) | P by `AF.familyFiniteTypeCenterAdmissible`, `AF.familyFiniteTypeComponentCharacterization` and `AF.familyLeviInductionFiniteType` (proof links in the dated updates). Centre admissibility is expressed by finite generation on each compact open fixed space under the coefficient and categorical centre actions. The finite component condition is expressed by the set of inertial supports of irreducible subquotients of the underlying smooth complex representation. The coefficient algebra has its own universe in the component characterization. |
 | VI.10.8 Theorem | 217 / 223 | `RP.CenterFiniteHoweStatement` | P: `RP.centerFiniteHowe` (`CuspidalSupport/CenterFiniteHoweProof`; second chapter-wide check of 1 December 2026) |
 
 ## VI.11 Notes on Chapter VI
@@ -1020,6 +1021,25 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 | Item | Pages | Status |
 | --- | --- | --- |
 | VI.11 notes | 217–218 / 223–224 | X: attributions and references (Harish-Chandra, Jacquet, Bernstein, Bernstein–Zelevinsky [5], Casselman [20], DeBacker [23], notes [38]). The notes repeat that the second adjointness theorem is equivalent to a strong form of Casselman duality without admissibility; this is the VI.9.6 equivalence stated above. |
+
+## Proof-status update, 2 December 2026
+
+At Library `911c8eee61011816004121fb52339f48b6ee85c6`, a Lake build checked
+the proof terms for the updated rows VI.2.2 Corollary, VI.7.3–VI.7.4,
+VI.8.4–VI.8.6, VI.9.1 Theorem and VI.10.4–VI.10.7 against their statements.
+The field and representation-carrier universes were independent wherever
+both occur. The VI.10.7 family component characterization used an additional
+independent universe for the coefficient algebra. The check had zero errors
+and warnings and used `propext`, `Classical.choice` and `Quot.sound`.
+[Family component characterization](../../Langlands/Representation/Families/RenardFamilyFiniteTypeComponentProof.md)
+
+The term
+`⟨CS.bernsteinBlockCenterFunctions, CS.bernsteinCenterFunctions, CS.bernsteinCentralIdempotentFunction⟩`
+checked at `CS.BernsteinCenterFunctionsStatements`. These three exported
+theorems give the two centre descriptions of VI.10.4 and the identification
+of the central idempotent with the characteristic function of its component.
+The combined statement retains status S.
+[Centre statements](../../Langlands/Representation/CuspidalSupport/BernsteinCenterFunctionsStatements.md)
 
 ## Framework comparisons used above
 
@@ -1090,7 +1110,11 @@ Jacquet-defined inertial support relations for every standard family (F1).
   `t` in a sufficiently small chamber. Together with independence this gives the
   recovery assertion of Remark 1.
   [Canonical section proof](../../Langlands/Representation/Exponents/RepresentedCanonicalSectionProof.md).
-  The represented Theorem statement has status S at that check.
+  At the 2 December 2026 update, `RP.representedGeneralizedJacquetLemma` proves
+  the represented Theorem. It uses the contraction above after identifying
+  the rational Levi and the two unipotent radicals with the corresponding
+  dynamic subgroups.
+  [Represented generalized Jacquet lemma](../../Langlands/Representation/Exponents/RepresentedGeneralizedJacquetLemmaProof.md)
 - **F3. V.5.2 basis members: statement gap closed for standard parabolics.**
   The published `J.StandardIwahoriCanonicalSectionStatement`,
   `J.StandardIwahoriFixedVectorSubquotientGenerationStatement` and
@@ -1147,7 +1171,8 @@ claim that Chapter VI has no other gaps. The individual rows remain authoritativ
    `AF.familyLeviInductionFiniteType` (proof-status update of 30 November 2026). At
    that update the first two had no theorem of exactly their type. At the third
    chapter-wide check of 1 December 2026 the first is P by
-   `AF.familyFiniteTypeCenterAdmissible`, and the second keeps status S.
+   `AF.familyFiniteTypeCenterAdmissible`. At the 2 December 2026 update the second
+   is P by `AF.familyFiniteTypeComponentCharacterization`.
 6. VI.9.4 Proposition: the normalized algebra, product and action comparison
    `Langlands.Hecke.LevelHeckeCornerComparisonStatement` is now P:
    `Langlands.Hecke.levelHeckeCornerComparison` (17 November 2026
@@ -1173,6 +1198,8 @@ claim that Chapter VI has no other gaps. The individual rows remain authoritativ
    the remarks statement for the bound, independence and averaging is P (F2),
    the represented Theorem is S, and
    association and invariance for every standard family are P (F1).
+   At the 2 December 2026 update the represented Theorem is P by
+   `RP.representedGeneralizedJacquetLemma` (F2).
 
 The update also states VI.10.6 Proposition (i), the decomposition
 `M(G)_K = ∏_{s ∈ B(G)_K} M(G)_s`, which the earlier statement
@@ -1184,6 +1211,7 @@ the Bernstein decomposition derived in that update and the exported representati
 criterion and association theorems (VI.10.6 Proposition (i) row). At the proof-status
 update of 1 December 2026 the Bernstein decomposition is proved by
 `CS.bernsteinDecomposition`, and the statement keeps status S.
+At the 2 December 2026 update it is P by `J.standardIwahoriFixedVectorBlockDecomposition`.
 
 The VI.5.4 Lemma, unstated before this audit, is now the published
 `StandardWeylElementaryChainStatement`, proved by `standardWeylElementaryChain`

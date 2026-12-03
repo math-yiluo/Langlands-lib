@@ -37,7 +37,8 @@ was checked at Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`.
 The proof-status update of 1 December 2026 checks the VII.4.2 derivations and
 gap 3 at Library `a27c7e2a79a9b964feef30114b944589a914794b`.
 The proof-status update of 2 December 2026 checks the VII.4.2 Theorem row at Library
-`b38d80bc3da449c909229409b3e2f71b80e01fe2`.
+`b38d80bc3da449c909229409b3e2f71b80e01fe2`, and the VII.1.3 and VII.4.2 proof
+terms at Library `911c8eee61011816004121fb52339f48b6ee85c6`.
 All declarations below are in `Langlands.Aubert.General.RepresentedParabolic`
 (abbreviated `RP`) unless another namespace is written. The focused source maps
 [root-exponent-tempered-progress](root-exponent-tempered-progress.md) and
@@ -92,6 +93,7 @@ mathematical content.
 Lean checks each term in the table against the indicated exact proposition
 at independent field and representation-carrier universes `u` and `v`.
 Rows marked **A** refer to these applications of named Library theorems.
+The joint-basis application also gives a second proof term for the VII.1.3 criterion.
 
 | Exact proposition in `RP` | Lean term with `RP` open |
 | --- | --- |
@@ -136,7 +138,7 @@ embedding. The one-group premise is proved by
 | VII.1.2 partition by the \(S_M(n)\) after (VII.1.2.2) | 222–223 / 228–229 | `Langlands.GroupScheme.CocharacterCone.ThresholdPartitionStatement` | P by `Langlands.GroupScheme.CocharacterCone.thresholdPartition`. A finite residue set and exponents along diagonal cocharacter rays parameterize the integral cone modulo its annihilator. Bounded and unbounded exponents give the disjoint threshold pieces (I7) |
 | VII.1.2 double-coset volume following (VII.1.2.2) | 222–223 / 228–229 | `Langlands.Aubert.General.standardBasisMember_rayIndex`, `Langlands.Aubert.General.RationalPointFamily.rationalLatticeQuotientVolume`, `Langlands.HarishChandraSchwartz.IwahoriLeviDoubleCosetVolumeStatement` | P for the finite-translate upper bound on the full central quotient, checked at Library `24390f9f6d7a3b7df9e5b9dd4d6e79e178c8ac85`. `iwahoriLeviDoubleCosetVolume` proves the exact formula including the Levi index under Iwahori factorization, ambient injectivity and the two radical contractions (I4) |
 | VII.1.3 opening paragraph, standard Levi transporters | 224 / 230 | `Langlands.GroupScheme.StandardLeviTransporterCosetsStatement` and `Langlands.GroupScheme.MaximalStandardLeviPointCosetsStatement` | `standardLeviTransporterCosets` proves the comparison of left coset sets. The second proposition gives the two-coset characterization of maximal proper standard parabolics. When `P_I(F)` is maximal among the proper standard parabolic point subgroups, for `g` outside `M_I(F)` with `g M_I g⁻¹ = M_J` it gives `g P_I g⁻¹ = \bar P_J`, the parabolic opposite to `P_J`: the dynamic parabolic of `−ζ` for every standard cocharacter `ζ` of `J` (I5). It is P (29 November 2026 update): [`maximalStandardLeviPointCosets`](../../Langlands/GroupScheme/Rational/MaximalStandardLeviPointCosetsProof.md) derives it from the comparison and the Weyl-side V.4.8 result |
-| VII.1.3 Theorem | 224 / 230 | `RP.MaximalLeviSupercuspidalReducibilityStatement` and the reduction `RP.MaximalLeviSupercuspidalReducibilityFromInputsStatement` | A for the criterion and P for the reduction. The represented criterion uses arbitrary maximal rational parabolics and expresses the inducing-twist condition through an element of \(G(F)\) that normalizes the Levi |
+| VII.1.3 Theorem | 224 / 230 | `RP.MaximalLeviSupercuspidalReducibilityStatement` and the reduction `RP.MaximalLeviSupercuspidalReducibilityFromInputsStatement` | P for both. `RP.maximalLeviSupercuspidalReducibility` applies the reduction to eleven proved premises. For a reducible normalized induction from an irreducible supercuspidal of a maximal proper rational parabolic, the criterion gives an element outside the Levi that normalizes it and conjugates the inducing representation to a positive unramified twist. [Criterion proof](../../Langlands/Representation/Exponents/MaximalLeviSupercuspidalReducibilityProof.md) |
 | VII.1.3 Theorem with a joint compact basis | 224–226 / 230–232 | `RP.MaximalLeviReducibilityFromJointBasisStatement` | P by `maximalLeviReducibilityFromJointBasis`. The joint special-compact basis gives admissibility, compact support and fixed-level VI.3.4 finiteness at the induced carrier universe |
 | VII.1.3 Corollary (i)–(iii) | 226–227 / 232–233 | `RP.MaximalLeviBlockStatements`; `RP.MaximalLeviBlockProjectionEquivalenceStatement` | P for both: `maximalLeviBlockStatements` (`Exponents/MaximalLeviBlockStatementsProof`) and `maximalLeviBlockProjectionEquivalence` (`Exponents/MaximalLeviBlockProjectionProof`); proof-status update of 30 November 2026. The first statement expresses (ii) as Jacquet nonvanishing and (iii) as full faithfulness and essential surjectivity of induction. The second statement names `r_D` using a left adjoint to the block inclusion. It asserts projection existence, faithfulness of `r_D`, invertibility of `π → i_P^G r_D(π)` and the equivalence with inverse `i_P^G`. It first appeared at Library commit `c40a0134`. The Library proves `CuspidalSupport.RationalCuspidalInertiaDecompositionStatement` by `CuspidalSupport.rationalCuspidalInertiaDecomposition`. That statement is VI.3.3.1 on the standard family of a maximal split torus and generic cocharacter, for an irreducible representation cuspidal along every proper standard parabolic, with the standard-cocharacter, relative-root-system and closed-unipotent hypotheses displayed. Applying the published `RP.maximalLeviBlockProjectionEquivalence_of_decomposition_of_blocks` to it gives `RP.MaximalLeviBlockProjectionEquivalenceStatement` under `RP.MaximalLeviBlockStatements` (gap 2; 29 November 2026 update) |
 
@@ -208,7 +210,7 @@ match the files as first checked.
 | (VII.4.1.2), nonzero negative-cone shift for the unramified contribution | 241–242 / 247–248 | `RP.GeometricLemmaIntersectionDatum.unramifiedPieceDisplacement_mem_nonnegCone_and_ne_zero` | P as the `hδ` step of `langlandsTripletOppositePieceSeparation`. Lean uses the original inducing real part minus the piece parameter, so the displacement lies in the nonnegative cone of \(P\) |
 | (VII.4.1.3), ambient Weyl displacement | 241–242 / 247–248 | `Langlands.GroupScheme.DominantWeylDisplacementStatement` | P by `dominantWeylDisplacement`. Over any field, a point of the closed coroot chamber minus its inverse Weyl translate lies in the nonnegative simple-root cone in the full real character space (I8) |
 | VII.4.2 Theorem (i)–(iii) | 243–246 / 249–252 | `RP.LanglandsQuotientUniqueStatement`, `RP.LanglandsQuotientInjectiveStatement`, `RP.LanglandsQuotientExhaustiveStatement`, conjunction `RP.LanglandsClassificationStatement` | P for the conjunction: `RP.langlandsClassification` ([LanglandsClassification/LanglandsClassificationProof](../../Langlands/Representation/LanglandsClassification/LanglandsClassificationProof.md); proof-status update of 2 December 2026). S for the three parts, each of which is a component of the conjunction. P for `RP.LanglandsClassificationFromInputsStatement`, with four Chapter VI premises. See source issue I9 |
-| VII.4.2 sentence after the proof of (i), exponent characterization of `J(P, σ, ψ)` | 243 / 249 | `RP.LanglandsQuotientExponentCharacterizationStatement` | S. The reduction `RP.langlandsQuotientExponentCharacterization_of_secondAdjointness` applied to `RP.leviSecondAdjointness` gives the statement (proof-status update of 1 December 2026). P for `RP.LanglandsQuotientExponentCharacterizationFromSecondAdjointnessStatement`, with second adjointness as its sole premise |
+| VII.4.2 sentence after the proof of (i), exponent characterization of `J(P, σ, ψ)` | 243 / 249 | `RP.LanglandsQuotientExponentCharacterizationStatement` | P by `RP.langlandsQuotientExponentCharacterization`, applying the reduction `RP.langlandsQuotientExponentCharacterizationFromSecondAdjointness` to `RP.leviSecondAdjointness`. For an irreducible subquotient of the induced representation, being a quotient is equivalent to the real part of `ψ` occurring among the real parts of its normalized opposite Jacquet exponents. [Exponent characterization proof](../../Langlands/Representation/LanglandsClassification/LanglandsQuotientExponentCharacterizationProof.md) |
 
 In (VII.4.1.1)–(VII.4.1.2), the compatible presentation of \(P\) comes from the
 Langlands triplet. The proof obtains an opposite presentation on the same split
@@ -277,6 +279,13 @@ ledger they keep status S. Each is a component of the conjunction, obtained as
 `RP.langlandsClassification.1`, `RP.langlandsClassification.2.1` and
 `RP.langlandsClassification.2.2`. These three terms, at the universes `u, v` of the
 parts, compiled against this commit with no errors or warnings.
+
+At Library `911c8eee61011816004121fb52339f48b6ee85c6`, a Lake build checked
+`RP.maximalLeviSupercuspidalReducibility`, `RP.langlandsClassification` and
+`RP.langlandsQuotientExponentCharacterization` at their exact statements,
+including the three projections of the classification. The field and
+representation-carrier universes were independent. The build had zero errors
+and warnings and used `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Proof-status update, 1 December 2026
 
@@ -638,6 +647,9 @@ of 30 November 2026; its entry keeps the earlier account.
    are P, including second adjointness by `RP.leviSecondAdjointness`. The
    classification and exponent characterization keep status S with the
    checked derivations above.
+   At the 2 December 2026 update the conjunction and exponent characterization
+   are P by `RP.langlandsClassification` and `RP.langlandsQuotientExponentCharacterization`.
+   The three parts of the classification follow by the projections recorded above.
 
 Update at Library `9951a27f`: the VII.3.5 gap on the minimal-`M` form of the
 opening assertion is stated by the published `MinimalParabolicDistanceLengthStatement`,
