@@ -69,48 +69,58 @@ points of `i` normalize `jT`; `t` is the largest split subtorus of `T`.
 
 ## The descent
 
-`exists_isOmegaCompatible_of_descent` assumes:
+`torusFieldRestrictedApartmentOfGaloisFixed` assumes:
 
 - `QuasiSplitMultipliableOppositeStatement`;
-- `K/k` finite Galois, `T` affine and locally of finite type, `G` connected reductive;
+- `K/k` finite Galois, `T` affine and locally of finite type, and `G` connected
+  reductive with an affine, smooth, locally finite type structure map;
 - `v` surjective with henselian valuation ring;
 - `i = groupHom t ≫ jT` a maximal split torus, and `jT` a closed subgroup representing
   `torusCentralizer i`;
-- `T_K` split, `j_K` a maximal torus;
+- `T_K` split, `j_K` a monomorphism and a maximal torus with opposite factor
+  pairs;
+- `x` a Galois-fixed point of a `KPApartmentData` on `j_K` at the
+  order `henselianUnitsOrder v hH K`;
 - bijectivity of the published `Cartan.restrictionEvaluation (groupHom t)`.
 
-It concludes that some `D : KPApartmentData i (IntegerValuation.order v)` and some
-`C : CentralizerDatum i` satisfy `IntegerValuation.IsOmegaCompatible v D C`.
+The result consists of `D : KPApartmentData i (IntegerValuation.order v)`, the
+centralizer datum `C` built from `T`, `jT` and `t`, and a proof of
+`IntegerValuation.IsOmegaCompatible v D C`. It also records that the
+torus-then-field restriction of `x.val` belongs to `D.carrier`, so it
+determines a distinguished point of the resulting apartment.
 
 Proof.
 
 1. `G_K` is connected reductive (`IsConnectedReductive.baseChange_of_algebraicExtension`).
-   `j_K` is a split maximal torus, so the published `rootRankOneFactorization` gives opposite
-   factor pairs for `j_K`, and also for `i`. `rootDatumExistence` gives a reduced root datum
-   `P` of `j_K`.
-2. Let `ω` be `henselianUnitsOrder v hH K`. Let `DK` be the published
-   `KPApartmentData.ofSplitMaximalTorus` for `j_K`, `ω` and the henselian valuation.
-   `KPApartmentData.galoisStable_of_isSplitTorus` makes it Galois stable, and
-   `x := KPApartmentData.galoisFixedPoint` is a Galois-fixed point.
-3. Structural facts. `groupHom t` is the largest split subtorus of `T`
+   `rootRankOneFactorization` gives opposite factor pairs for `i`.
+   `rootDatumExistence` gives a reduced root datum `P` of `j_K`.
+2. `groupHom t` is the largest split subtorus of `T`
    (`IsMaximalSplitTorus.of_comp` and `isLargestSplitSubtorus`). Normalizer points of `i`
    normalize `jT` (helper above). No root of `j_K` restricts to zero
    (`root_restrict_ne_zero_of_torusCentralizer`). The roots over each relative root form one
    Galois orbit (`rootOrbit_eq_restrictionFiber_of_torusCentralizer`).
-4. `torusFieldOriginalPointShifts_of_galoisFixed` gives the original-point normalizer shifts.
+3. `torusFieldOriginalPointShifts_of_galoisFixed` gives the original-point normalizer shifts.
    V 5 holds at every relative root `a`. If `2a` is not a root, this is
    `torusFieldRestrictedRootFunctionFamily_opposite_of_two_not_mem`. Otherwise it is the
    assumed `QuasiSplitMultipliableOppositeStatement`.
-5. The published `torusFieldRestrictedValuationOfOriginalPointShifts` gives a valuation `ψ` of
+4. The published `torusFieldRestrictedValuationOfOriginalPointShifts` gives a valuation `ψ` of
    the root datum of `i`. A unit of `k` of order `1` shows that the order is not identically
    zero. `torusFieldRestrictedRootFunctionFamily_isSplitTorusCompatible`, with
    `henselianUnitsOrder_algebraMap`, makes `ψ` split-torus compatible for
    `IntegerValuation.order v`. `torusFieldOriginalPointShifts_iff` turns the shifts into
    normalizer translations of `ψ`. Then `KPApartmentData.ofNormalizerShifts` gives `D`, the
-   orbit of `ψ`.
-6. `C` is the centralizer datum `(T.toGrp, jT, groupHom t)`. By
+   orbit of `ψ`, with `ψ` in its carrier.
+5. `C` is the centralizer datum `(T.toGrp, jT, groupHom t)`. By
    `IntegerValuation.isOmegaCompatible_iff_of_mem`, it suffices that `ψ` is centralizer
    compatible. That is `torusFieldRestricted_isCentralizerCompatible`.
+
+`exists_isOmegaCompatible_of_descent` supplies the upper apartment and point
+in the existence argument. It gets opposite factor pairs for `j_K` from
+`rootRankOneFactorization`, constructs the upper apartment via
+`KPApartmentData.ofSplitMaximalTorus`, and uses
+`KPApartmentData.galoisStable_of_isSplitTorus` and
+`KPApartmentData.galoisFixedPoint` to obtain a fixed point. Applying the
+constructor yields an apartment and a compatible centralizer datum.
 
 ## The target
 

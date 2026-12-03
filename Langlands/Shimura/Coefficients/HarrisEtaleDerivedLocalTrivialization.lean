@@ -23,6 +23,40 @@ private theorem isoConjugation
   rw [h]
   simp [Category.assoc]
 
+private theorem mapIso_conjugation
+    {C D B T : Type*} [Category* C] [Category* D] [Category* B] [Category* T]
+    (J : C ⥤ B) (K : D ⥤ T) (E : B ⥤ T) (F : C ⥤ D)
+    (e : J ⋙ E ≅ F ⋙ K) {x y : C} {a b : B}
+    (α : a ≅ J.obj x) (β : b ≅ J.obj y) (f : a ⟶ b) (g : x ⟶ y)
+    (h : α.inv ≫ f ≫ β.hom = J.map g) :
+    (E.mapIso α ≪≫ e.app x).inv ≫ E.map f ≫ (E.mapIso β ≪≫ e.app y).hom =
+      K.map (F.map g) := by
+  calc
+    _ = e.inv.app x ≫ E.map (α.inv ≫ f ≫ β.hom) ≫ e.hom.app y := by
+      simp only [Iso.trans_inv, Iso.trans_hom, Functor.mapIso_inv, Functor.mapIso_hom,
+        Iso.app_inv, Iso.app_hom, Functor.map_comp, Category.assoc]
+    _ = _ := by
+      rw [h]
+      simpa only [Functor.comp_map, Category.assoc, Iso.inv_hom_id_app_assoc] using
+        congrArg (fun f => e.inv.app x ≫ f) (e.hom.naturality g)
+
+private theorem derivedSingle_conjugation
+    {C S : Type*} [Category* C] [Category* S] [Abelian C] [Abelian S]
+    [HasDerivedCategory.{wC} C] [HasDerivedCategory.{wS} S]
+    (F G : C ⥤ S) [F.Additive] [G.Additive]
+    [Limits.PreservesFiniteLimits F] [Limits.PreservesFiniteColimits F]
+    [Limits.PreservesFiniteLimits G] [Limits.PreservesFiniteColimits G]
+    (τ : F ⟶ G) (e : F.mapDerivedCategory ≅ G.mapDerivedCategory)
+    (he : e.hom = τ.mapDerivedCategory) (M : C) (q : ℤ) :
+    ((F.mapDerivedCategorySingleFunctor q).app M).inv ≫
+        (e.app ((DerivedCategory.singleFunctor C q).obj M)).hom ≫
+        ((G.mapDerivedCategorySingleFunctor q).app M).hom =
+      (DerivedCategory.singleFunctor S q).map (τ.app M) := by
+  apply isoConjugation ((F.mapDerivedCategorySingleFunctor q).app M)
+    ((G.mapDerivedCategorySingleFunctor q).app M)
+  rw [Iso.app_hom, he]
+  exact NatTrans.mapDerivedCategory_app_singleFunctor_obj τ M q
+
 variable {A : Type u} [Ring A] [Algebra ℚ A] [Module.Finite ℚ A]
 variable {L : Type u} [Field L] [NumberField L]
 variable {W : Type u} [AddCommGroup W] [Module L W] [Module.Finite L W]
@@ -93,12 +127,13 @@ theorem harrisEtaleDerivedLocalCoefficientIso_single (q : ℤ) :
         (harrisEtaleDerivedLocalConstantSingleIso ρ p U m X Y k q).hom =
       (DerivedCategory.singleFunctor (Under k ⥤ (Sheaf (X.smallEtaleTopology.over (Y.obj.obj k))
           (ModuleCat.{u} (HarrisCoefficientIntegers L p)))) q).map
-        (harrisEtaleLocalCoefficientDiagramIso ρ p U m X Y hY k).hom := by
-  exact isoConjugation
-    (harrisEtaleDerivedLocalCoefficientSingleIso ρ p U m X Y hY k q)
-    (harrisEtaleDerivedLocalConstantSingleIso ρ p U m X Y k q)
-    (etaleAssociatedSourceDerivedTrivialization_hom_app_single X Y hY k
-      (harrisCoefficientDiagram ρ p U m) q)
+        (harrisEtaleLocalCoefficientDiagramIso ρ p U m X Y hY k).hom :=
+  derivedSingle_conjugation (etaleAssociatedSourceSystemFunctor X Y hY k)
+    (etaleConstantSourceSystemFunctor X Y k)
+    (etaleAssociatedSourceTrivializationFunctor X Y hY k).hom
+    (etaleAssociatedSourceDerivedTrivialization X Y hY k)
+    (etaleAssociatedSourceDerivedTrivialization_hom X Y hY k)
+    (harrisCoefficientDiagram ρ p U m) q
 
 variable [HasDerivedCategory.{wT} (Sheaf (X.smallEtaleTopology.over (Y.obj.obj k)) (ModuleCat.{u}
     (HarrisCoefficientIntegers L p)))]
@@ -165,19 +200,16 @@ theorem harrisEtaleDerivedLocalCoefficientIso_evaluation (q : ℤ) (i : Under k)
             i.hom)) := by
   let E := (CategoryTheory.evaluation (Under k) (Sheaf (X.smallEtaleTopology.over (Y.obj.obj k))
       (ModuleCat.{u} (HarrisCoefficientIntegers L p)))).obj i
-  have h := congrArg (fun f => E.mapDerivedCategory.map f)
-    (harrisEtaleDerivedLocalCoefficientIso_single ρ p U m X Y hY k q)
   simp only [harrisEtaleDerivedLocalCoefficientEvaluationIso,
-    harrisEtaleDerivedLocalConstantEvaluationIso, Iso.trans_inv, Iso.trans_hom,
-    Functor.mapIso_inv, Functor.mapIso_hom, Iso.app_hom, Iso.app_inv, Category.assoc]
-  change (E.mapDerivedCategorySingleFunctor q).inv.app _ ≫
-    E.mapDerivedCategory.map _ ≫ E.mapDerivedCategory.map _ ≫
-    E.mapDerivedCategory.map _ ≫ (E.mapDerivedCategorySingleFunctor q).hom.app _ = _
-  rw [← Functor.map_comp_assoc, ← Functor.map_comp_assoc, Category.assoc, h]
-  have hn := (E.mapDerivedCategorySingleFunctor q).hom.naturality
+    harrisEtaleDerivedLocalConstantEvaluationIso]
+  exact mapIso_conjugation (DerivedCategory.singleFunctor _ q)
+    (DerivedCategory.singleFunctor _ q) E.mapDerivedCategory E
+    (E.mapDerivedCategorySingleFunctor q)
+    (harrisEtaleDerivedLocalCoefficientSingleIso ρ p U m X Y hY k q)
+    (harrisEtaleDerivedLocalConstantSingleIso ρ p U m X Y k q)
+    (harrisEtaleDerivedLocalCoefficientIso ρ p U m X Y hY k q).hom
     (harrisEtaleLocalCoefficientDiagramIso ρ p U m X Y hY k).hom
-  simpa [E] using congrArg
-    (fun f => (E.mapDerivedCategorySingleFunctor q).inv.app _ ≫ f) hn
+    (harrisEtaleDerivedLocalCoefficientIso_single ρ p U m X Y hY k q)
 
 /-- At the identity level the recovered derived map is exactly the original
 single-exponent Harris coefficient trivialization placed in degree q. -/
@@ -191,12 +223,9 @@ theorem harrisEtaleDerivedLocalCoefficientIso_identity (q : ℤ) :
         (Under.mk (𝟙 k))).hom =
     (DerivedCategory.singleFunctor (Sheaf (X.smallEtaleTopology.over (Y.obj.obj k)) (ModuleCat.{u}
         (HarrisCoefficientIntegers L p))) q).map
-      (harrisEtaleCoefficientTrivialization ρ p U m X Y hY k).hom := by
-  rw [harrisEtaleDerivedLocalCoefficientIso_evaluation]
-  change (DerivedCategory.singleFunctor (Sheaf (X.smallEtaleTopology.over (Y.obj.obj k))
-      (ModuleCat.{u} (HarrisCoefficientIntegers L p))) q).map
-      ((harrisEtaleLocalCoefficientDiagramIso ρ p U m X Y hY k).hom.app
-        (Under.mk (𝟙 k))) = _
-  rw [harrisEtaleLocalCoefficientDiagramIso_identity_hom]
+      (harrisEtaleCoefficientTrivialization ρ p U m X Y hY k).hom :=
+  (harrisEtaleDerivedLocalCoefficientIso_evaluation ρ p U m X Y hY k q (Under.mk (𝟙 k))).trans
+    (congrArg (DerivedCategory.singleFunctor _ q).map
+      (harrisEtaleLocalCoefficientDiagramIso_identity_hom ρ p U m X Y hY k))
 
 end Langlands.Shimura.Coefficients

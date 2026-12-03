@@ -7,7 +7,7 @@ import Langlands.Representation.Plancherel.RationalUnitaryPoleFactorization
 
 noncomputable section
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4096
 
 universe u uV
@@ -22,6 +22,13 @@ open Aubert.General Induction DynamicOppositeStandardIntertwining
 open DynamicCommonLeviComposition DynamicCommonLeviCompact DynamicCommonLeviContinuation
 open ActualCommonLeviTensor ActualCommonLeviCompactTensor
 open UnramifiedOperatorFamily
+
+/-- The diagonal inner-product value determines the norm in a complex model. -/
+private theorem norm_eq_of_inner_self_eq
+    {E₀ E₁ : Type*} [NormedAddCommGroup E₀] [InnerProductSpace ℂ E₀]
+    [NormedAddCommGroup E₁] [InnerProductSpace ℂ E₁]
+    (x : E₀) (y : E₁) (h : inner ℂ x x = inner ℂ y y) : ‖x‖ = ‖y‖ := by
+  rw [norm_eq_sqrt_re_inner (𝕜 := ℂ) x, norm_eq_sqrt_re_inner (𝕜 := ℂ) y, h]
 
 attribute [local instance]
   DynamicOppositeStandardIntertwining.dynamicOppositeStandardIntertwiningIsAffine
@@ -93,6 +100,19 @@ local notation "J[" z "," hz "]" =>
   genericComparison χ hG K hK ψ hψ hψK ψ' hψ' hψ'K A p q
     (Subtype.mk (unitaryParameter χ z) hz)
 
+/-- On a generic point, a compact vector is compared by moving it to the
+coefficient fiber and then transporting its image back to the compact fiber. -/
+private theorem compactComparison_compactTransport
+    (s : unramifiedCharacters (normCharacters χ)) (hs : s ∈ D) (a : V₀) :
+    J ⟨s, hs⟩ a = E₁ s
+      (genericComparison χ hG K hK ψ hψ hψK ψ' hψ' hψ'K A p q ⟨s, hs⟩ ((E₀ s).symm a)) := by
+  let e := E₀ s
+  have square := compactComparison_square χ hG K hK ψ hψ hψK ψ' hψ' hψ'K A p q
+    ⟨s, hs⟩
+  dsimp only [Subtype.coe_mk] at square
+  exact (congrArg (fun t : V₀ => J ⟨s, hs⟩ t) (e.apply_symm_apply a).symm).trans
+    (square (e.symm a)).symm
+
 variable
   (hform : ∀ (z : unitaryUnramifiedCharacters (normCharacters χ))
     (hz : unitaryParameter χ z ∈ genericLocus χ hG K hK ψ hψ hψK ψ' hψ' hψ'K A p q)
@@ -106,28 +126,24 @@ include hform in
 private theorem compactComparison_formalDegreeModel_norm
     (z : Xu) (hz : z ∈ Du) (a : V₀) : ‖M₁ (J ⟨unitaryParameter χ z, hz⟩ a)‖ = ‖M₀ a‖ := by
   let e := E₀ (unitaryParameter χ z)
-  let v := e.symm a
+  let v : F₀ z := e.symm a
+  let x := M₀ (e v)
+  let w : F₁ z := J[z, hz] v
+  let y := M₁ (E₁ (unitaryParameter χ z) w)
   have hv : e v = a := e.apply_symm_apply a
-  have hJ : J ⟨unitaryParameter χ z, hz⟩ a = E₁ (unitaryParameter χ z) (J[z, hz] v) :=
-    (congrArg (fun t : V₀ => J ⟨unitaryParameter χ z, hz⟩ t) hv.symm).trans
-      (compactComparison_square χ hG K hK ψ hψ hψK ψ' hψ' hψ'K A p q
-        ⟨unitaryParameter χ z, hz⟩ v).symm
-  have he : inner ℂ (M₁ (J ⟨unitaryParameter χ z, hz⟩ a)) (M₁ (J ⟨unitaryParameter χ z, hz⟩ a)) =
-      inner ℂ (M₀ a) (M₀ a) := by
-    calc
-      _ = inner ℂ (M₁ (E₁ (unitaryParameter χ z) (J[z, hz] v)))
-          (M₁ (E₁ (unitaryParameter χ z) (J[z, hz] v))) :=
-        congrArg₂ (fun t s : V₁ => inner ℂ (M₁ t) (M₁ s)) hJ hJ
-      _ = (B₁ z).inner (J[z, hz] v) (J[z, hz] v) :=
-        compactFormalDegreeModel_inner χ hG A K hK ψ' hψ' hψ'K C hC qMeasure hsq hi
-          z (J[z, hz] v) (J[z, hz] v)
-      _ = (B₀ z).inner v v := hform z hz v v
-      _ = inner ℂ (M₀ (e v)) (M₀ (e v)) :=
-        (compactFormalDegreeModel_inner χ hG A K hK ψ hψ hψK C hC qMeasure hsq hi z v v).symm
-      _ = _ := congrArg₂ (fun t s : V₀ => inner ℂ (M₀ t) (M₀ s)) hv hv
-  exact (norm_eq_sqrt_re_inner (𝕜 := ℂ) _).trans
-    ((congrArg (fun c : ℂ => Real.sqrt (RCLike.re c)) he).trans
-      (norm_eq_sqrt_re_inner (𝕜 := ℂ) _).symm)
+  have h₀ : inner ℂ x x = (B₀ z).inner v v :=
+    compactFormalDegreeModel_inner χ hG A K hK ψ hψ hψK C hC qMeasure hsq hi z v v
+  have h₁ : inner ℂ y y = (B₁ z).inner w w :=
+    compactFormalDegreeModel_inner χ hG A K hK ψ' hψ' hψ'K C hC qMeasure hsq hi z w w
+  have hnorm : ‖y‖ = ‖x‖ :=
+    norm_eq_of_inner_self_eq y x (h₁.trans ((hform z hz v v).trans h₀.symm))
+  have htarget : J ⟨unitaryParameter χ z, hz⟩ a = E₁ (unitaryParameter χ z) w :=
+    compactComparison_compactTransport χ hG A K hK ψ hψ hψK ψ' hψ' hψ'K p q
+      (unitaryParameter χ z) hz a
+  calc
+    _ = ‖y‖ := congrArg (fun t : V₁ => ‖M₁ t‖) htarget
+    _ = ‖x‖ := hnorm
+    _ = _ := congrArg (fun t : V₀ => ‖M₀ t‖) hv
 
 variable
   (b : unramifiedRegularFunctions (normCharacters χ))

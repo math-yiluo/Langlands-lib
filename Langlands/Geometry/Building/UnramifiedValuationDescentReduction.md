@@ -50,7 +50,8 @@ smooth instances, `S`, `iS`, `hiS`, `T`, `iT`, `f`, `hf`, `hiT`, the monomorphis
   `IsCentralizerCompatible iS CS.j CS.s CS.bijective (φ x)`;
 - `hD`: V 5 for `φ x` at every fixed `x`.
 
-Its conclusion is the conclusion of the target for this data. The proof:
+Its conclusion is the conclusion of the target for this data. A local `let` binds the
+restricted family `φ` used in the shift, valuation and carrier arguments.
 
 1. `hfix` gives a fixed point `x0`.
 2. Shifts. For `n ∈ N(F)`, `hB` gives a fixed `y` with `φ y = n • φ x0`.
@@ -61,7 +62,8 @@ Its conclusion is the conclusion of the target for this data. The proof:
    `ω = MaximalUnramified.realOrderCharacter F` (nontrivial on `F` by
    `realOrderCharacter_nontrivial_on_base`), the shifts of step 2
    (`torusFieldOriginalPointShifts_iff`), opposite factor pairs for `iS` (published
-   `rootRankOneFactorization`) and V 5 from `hD`.
+   `rootRankOneFactorization`) and V 5 from `hD`. Its second projection gives the
+   valuation proof for `φ x0`.
 4. Compatibility with `S(F)`. The published
    `torusFieldRestrictedRootFunctionFamily_isSplitTorusCompatible`, with
    `realOrderCharacter_base`, shows that `φ x0` is compatible with `localFieldOrder F`.
@@ -98,14 +100,10 @@ prove any of the three new fixed-locus statements.
   `UnramifiedFixedNormalizerTransportReduction`), and `hC`, `hD` from the other
   two bridges.
 
-## Elaboration cost
-
-The bridges and the final reduction use `set_option maxHeartbeats 8000000`, and the core uses
-1600000. The reason is the following. A `Prop` definition such as the target stores the
-nested instance proofs inside the type `↥(inertiaFixedField F)` as auxiliary constants
-(`…._proof_n`). The same type elaborated inside a theorem contains the raw proofs. Matching
-the two forms needs proof irrelevance at about a thousand positions. The proof therefore
-works in one form inside the core and converts each statement once, in its bridge.
+Each bridge unfolds the corresponding proposition hypothesis and applies it to the
+fixed data with the field and local-field instances explicit. The final reduction
+uses the affine and smooth proofs from `hG`, and obtains the two monomorphism proofs
+from `hiS` and `hiT`. It passes these instances to the core and each bridge.
 
 ## Axioms
 

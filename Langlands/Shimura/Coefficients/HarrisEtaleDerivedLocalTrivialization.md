@@ -121,11 +121,12 @@ a.inv ≫ harrisEtaleDerivedLocalCoefficientIso.hom ≫ b.hom
   = single_S(q).map (harrisEtaleLocalCoefficientDiagramIso ... k).hom.
 ```
 
-The proof applies the generic source-local single-degree formula, then a
-private categorical cancellation lemma. That lemma substitutes the comparison
-formula and cancels the two isomorphisms using associativity and inverse laws.
-The cancellation is proved abstractly before specializing to the full Harris
-data.
+For arbitrary exact functors and a natural transformation between them, the
+single-degree comparison follows from
+`NatTrans.mapDerivedCategory_app_singleFunctor_obj` by cancelling the two
+comparison isomorphisms. Here the forward map of `eᴰ` is the derived map of the
+ordinary source-local evaluation transformation, so the abstract comparison
+applies to `F`, `G` and `M`.
 
 ## Actual derived evaluation and component recovery
 
@@ -154,11 +155,13 @@ a_i.inv ≫ E_iᴰ.map(harrisEtaleDerivedLocalCoefficientIso.hom) ≫ b_i.hom
 ```
 
 The right side is the original invariant-section evaluation along the genuine
-map from the source torsor to the cover at `i.right`. The proof applies the
-diagram-level recovery equation under `E_iᴰ`, combines its mapped
-compositions, and uses the naturality of
-`E_i.mapDerivedCategorySingleFunctor q`. The ordinary evaluation functor
-reduces its final component to the stated map.
+map from the source torsor to the cover at `i.right`. A categorical lemma
+transports the diagram-level recovery equation through a square of functors
+with a natural isomorphism. It combines the mapped composites by functoriality
+and uses naturality to cancel the components of that isomorphism. For derived
+evaluation the natural isomorphism is
+`E_i.mapDerivedCategorySingleFunctor q`. Ordinary evaluation takes the
+forward map of the diagram trivialization to its component at `i`.
 
 Finally, `harrisEtaleDerivedLocalCoefficientIso_identity` specializes this
 equation to `Under.mk (𝟙 k)`. The right side becomes
@@ -167,9 +170,9 @@ equation to `Under.mk (𝟙 k)`. The right side becomes
 single_T(q).map (harrisEtaleCoefficientTrivialization ... k).hom.
 ```
 
-This uses the existing ordinary identity-component theorem, so the recovered
-derived forward map agrees with the original single-exponent invariant
-evaluation. All three recovery equations have `reassoc` versions.
+Mapping the ordinary identity-component equality by `single_T(q)` and
+composing with the evaluation equation gives this comparison. All three
+recovery equations have `reassoc` versions.
 
 ## Scope and formal environment
 
@@ -187,9 +190,7 @@ Galois actions, analytic uniformization and the Ext spectral sequence remain
 separate obligations. No existence or compatibility theorem from that scope
 is an assumed field here.
 
-The implementation uses Lean 4.34.0 and Mathlib commit
-`5ed2965256430c3649e86755f9576b54eca72435`, in particular
-`Algebra/Homology/DerivedCategory/ExactFunctor.lean`. It inherits the proved
-exactness and localization obligations from the generic construction and
-proves the displayed recovery equations by categorical identities. No new
-axiom or proof hole is introduced.
+The implementation uses the derived functor constructions in
+`Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor`. The generic
+source-local construction supplies exactness and localization, and categorical
+identities give the displayed recovery equations.

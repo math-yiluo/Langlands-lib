@@ -14,6 +14,7 @@ import Langlands.GroupScheme.Torus.LatticeBaseInvariants
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -94,7 +95,6 @@ private instance unramifiedDescentReductionAffineHom {F : Type u} [Field F]
     (CategoryTheory.Limits.pullback.snd G.X.hom (baseMap F (inertiaFixedField F)))
   infer_instance
 
-set_option maxHeartbeats 1600000 in
 /-- **The descent from the fixed-locus inputs, for fixed data.** For the data of
 `UnramifiedValuationDescentStatement`, a Galois-fixed point (`hfix`), the `N(F)`-transport
 of Galois-fixed points (`hB`), V 6 on `Z(F)` (`hC`) and V 5 (`hD`) at the Galois-fixed points
@@ -186,38 +186,45 @@ theorem unramifiedValuationDescent_core
     (RelativeRoot.hasRankOneFactorization_iff_hasOppositeFactorPairs iS hS).mp
       (rootRankOneFactorization F G hG S iS hiS)
   obtain ⟨x0, hx0⟩ := hfix
+  let φ (x : D.Apartment) : RootFunctionFamily S G :=
+    torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
+      hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem x.mem)
+      ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f)
   -- restriction intertwines the pushed-forward translations
   have hφvadd : ∀ (x y : D.Apartment) (v : V S),
       y.val = descentCocharacterMap F (inertiaFixedField F) f hS v +ᵥ x.val →
-        torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
-          hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem y.mem)
-          ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) =
-          v +ᵥ torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
-            hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem x.mem)
-            ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) := by
+        φ y = v +ᵥ φ x := by
     intro x y v h
-    exact torusFieldRestrictedRootFunctionFamily_descent_vadd (K := inertiaFixedField F) f iT hS
-      hTK hE x.isValuation y.isValuation v h
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact torusFieldRestrictedRootFunctionFamily_descent_vadd (k := F)
+          (K := inertiaFixedField F) (G := G) f iT hS hTK hE
+          (D.isRootDatumValuation_of_mem x.mem) (D.isRootDatumValuation_of_mem y.mem) v h
   -- the original-point normalizer shifts
-  have hshift : ∀ n : normalizerPoints iS, ∃ v : V S,
-      n • torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
-          hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem x0.mem)
-          ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) =
-        v +ᵥ torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
-            hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem x0.mem)
-            ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) := by
+  have hshift : ∀ n : normalizerPoints iS, ∃ v : V S, n • φ x0 = v +ᵥ φ x0 := by
     intro n
     obtain ⟨y, hy⟩ := hB n x0 hx0
     obtain ⟨v, hv⟩ :=
       unramified_exists_descent_vadd_of_galoisFixed hG hiS hf hiT D x0 y hx0 hy.1
     exact ⟨v, hy.2.2.symm.trans (hφvadd x0 y v hv)⟩
+  have shiftsIff := torusFieldOriginalPointShifts_iff (K := inertiaFixedField F)
+    (T := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T)
+    iS hS hTK hE x0.isValuation _ hfactor
   let ψ := torusFieldRestrictedValuationOfOriginalPointShifts (K := inertiaFixedField F)
-    (T := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T) iS hS hTK hE x0.isValuation ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) hfactor
+    (T := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T)
+    iS hS hTK hE x0.isValuation
+    ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) hfactor
     hEbase (MaximalUnramified.realOrderCharacter F) x0.isSplitTorusCompatible
     (MaximalUnramified.realOrderCharacter_nontrivial_on_base F)
-    ((torusFieldOriginalPointShifts_iff (T := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T) iS
-      hS hTK hE x0.isValuation _ hfactor).mpr hshift) (hD x0 hx0)
-  have hcompat : IsSplitTorusCompatible iS (localFieldOrder F) ψ.1 := by
+    (shiftsIff.mpr (by
+      set_option backward.isDefEq.respectTransparency true in
+        with_reducible_and_instances exact hshift))
+    (by
+      set_option backward.isDefEq.respectTransparency true in
+        with_reducible_and_instances exact hD x0 hx0)
+  have hval : IsRootDatumValuation iS (φ x0) := by
+    exact ψ.2
+  have hcompat : IsSplitTorusCompatible iS (localFieldOrder F) (φ x0) := by
     have h := torusFieldRestrictedRootFunctionFamily_isSplitTorusCompatible
       (K := inertiaFixedField F) (T := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T) iS hS hTK hE x0.isValuation ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) hfactor
       (MaximalUnramified.realOrderCharacter F) x0.isSplitTorusCompatible
@@ -226,7 +233,7 @@ theorem unramifiedValuationDescent_core
         localFieldOrder F := funext (MaximalUnramified.realOrderCharacter_base F)
     rw [he] at h
     exact h
-  let DS := KPApartmentData.ofNormalizerShifts (localFieldOrder F) ψ.1 ψ.2 hcompat hshift
+  let DS := KPApartmentData.ofNormalizerShifts (localFieldOrder F) (φ x0) hval hcompat hshift
   let CS : CentralizerDatum iS :=
     CentralizerDatum.ofValuationComparison
       Langlands.BruhatTits.Cartan.centralizerValuationComparison hG iS hiS
@@ -234,9 +241,7 @@ theorem unramifiedValuationDescent_core
   have hcarrier : ∀ ψ' : RootFunctionFamily S G, ψ' ∈ DS.carrier ↔
       ∃ x : D.Apartment, (∀ σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F,
           RootFunctionFamily.galoisAction F (inertiaFixedField F) T G σ x.val = x.val) ∧
-        ψ' = torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
-            hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem x.mem)
-            ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) := by
+        ψ' = φ x := by
     intro ψ'
     constructor
     · rintro ⟨v, rfl⟩
@@ -254,13 +259,12 @@ theorem unramifiedValuationDescent_core
       exact ⟨v, (hφvadd x0 x v hv).symm⟩
   refine ⟨DS, CS, ?_, hcarrier, ?_, hB⟩
   · -- V 6 over `F`
-    have hψD : ψ.1 ∈ DS.carrier := AddAction.mem_orbit_self ψ.1
+    have hψD : φ x0 ∈ DS.carrier := AddAction.mem_orbit_self (φ x0)
     exact (KPApartmentData.isCentralizerCompatible_iff_of_mem hψD).mpr (hC CS x0 hx0)
   · -- injectivity on fixed points
     intro x y hx hy hxy
     exact unramified_eq_of_torusFieldRestricted_eq hG hiS hf hiT hE D x y hx hy hxy
 
-set_option maxHeartbeats 8000000 in
 /-- `UnramifiedFixedCentralizerCompatibilityStatement` for fixed data, with explicit binders. -/
 theorem unramifiedFixedCentralizerCompatibility_apply
     (hC : UnramifiedFixedCentralizerCompatibilityStatement.{u})
@@ -284,10 +288,13 @@ theorem unramifiedFixedCentralizerCompatibility_apply
     IsCentralizerCompatible iS CS.j CS.s CS.bijective
       (torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
         hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem x.mem)
-        ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f)) :=
-  hC F G hG S iS hiS T iT f hf hiT hE D C hDC CS x hx
+        ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f)) := by
+  rename_i fieldF valF topF localF affine smooth monoS monoT
+  unfold UnramifiedFixedCentralizerCompatibilityStatement at hC
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      exact @hC F fieldF valF topF localF G hG S iS hiS T iT f hf hiT hE D C hDC CS x hx
 
-set_option maxHeartbeats 8000000 in
 /-- `UnramifiedFixedOppositeStatement` for fixed data, with explicit binders. -/
 theorem unramifiedFixedOpposite_apply
     (hD : UnramifiedFixedOppositeStatement.{u})
@@ -316,10 +323,13 @@ theorem unramifiedFixedOpposite_apply
             ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) (-a) g' +
             torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
               hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem x.mem)
-              ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) a g = 0 :=
-  hD F G hG S iS hiS T iT f hf hiT hE D C hDC x hx
+              ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) a g = 0 := by
+  rename_i fieldF valF topF localF affine smooth monoS monoT
+  unfold UnramifiedFixedOppositeStatement at hD
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      exact @hD F fieldF valF topF localF G hG S iS hiS T iT f hf hiT hE D C hDC x hx
 
-set_option maxHeartbeats 8000000 in
 /-- `UnramifiedGaloisFixedApartmentStatement` for fixed explicit data: a class with V 6 is
 Galois-stable (`unramifiedGaloisStable_of_isOmegaCompatible`), so it has a fixed point. -/
 theorem unramifiedGaloisFixedApartment_apply
@@ -337,8 +347,13 @@ theorem unramifiedGaloisFixedApartment_apply
     (C : CentralizerDatum (S := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T) ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT))
     (hDC : IntegerValuation.IsOmegaCompatible (MaximalUnramified.valuation F) D C) :
     ∃ x : D.Apartment, ∀ σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F,
-      RootFunctionFamily.galoisAction F (inertiaFixedField F) T G σ x.val = x.val :=
-  hP F G hG T iT hiT D (unramifiedGaloisStable_of_isOmegaCompatible hG iT hiT hE D C hDC)
+      RootFunctionFamily.galoisAction F (inertiaFixedField F) T G σ x.val = x.val := by
+  rename_i fieldF valF topF localF affine monoT
+  have stable := unramifiedGaloisStable_of_isOmegaCompatible hG iT hiT hE D C hDC
+  unfold UnramifiedGaloisFixedApartmentStatement at hP
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      exact @hP F fieldF valF topF localF G hG T iT hiT D stable
 
 /-- Internal proposition packaging the four-premise reduction proved below. The three new
 fixed-locus inputs remain unproved; this proposition only records their implication to the
@@ -349,7 +364,6 @@ def UnramifiedValuationDescentFixedLocusReductionStatement : Prop :=
     UnramifiedFixedCentralizerCompatibilityStatement.{u} →
     UnramifiedFixedOppositeStatement.{u} → UnramifiedValuationDescentStatement.{u}
 
-set_option maxHeartbeats 8000000 in
 /-- **Reduction of the descent to the fixed-locus inputs.** The existence of Galois-fixed
 points in stable apartments (`UnramifiedGaloisFixedApartmentStatement`), the Levi transport
 statement `UnramifiedFixedLeviTransportStatement` (through the bridge
@@ -361,17 +375,26 @@ theorem unramifiedValuationDescent_of_fixedLocus
     (hC : UnramifiedFixedCentralizerCompatibilityStatement.{u})
     (hD : UnramifiedFixedOppositeStatement.{u}) :
     UnramifiedValuationDescentStatement.{u} := by
-  intro F _ _ _ _ G hG S iS hiS T iT f hf
-  let : IsAffineHom G.X.hom := hG.isAffineHom
-  let : Smooth G.X.hom := hG.smooth
-  have := mono_of_isMaximalSplitTorus hiS
+  intro F fieldF valF topF localF G hG S iS hiS T iT f hf
+  let affine : IsAffineHom G.X.hom := hG.isAffineHom
+  let smooth : Smooth G.X.hom := hG.smooth
+  have monoS := mono_of_isMaximalSplitTorus hiS
   intro hiT
-  have : Mono ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left := mono_of_isMaximalSplitTorus hiT
+  have monoT : Mono ((GroupScheme.baseChange
+    (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
+    mono_of_isMaximalSplitTorus hiT
   intro hE D C hDC fixed φ
-  exact unramifiedValuationDescent_core F G hG S iS hiS T iT f hf hiT hE D
-    (unramifiedGaloisFixedApartment_apply hP F G hG T iT hiT hE D C hDC)
-    (fun n x hx => unramifiedFixedNormalizerTransport_of_leviTransport hQ F G hG S iS hiS T iT f hf hiT hE D C hDC n x hx)
-    (fun CS x hx => unramifiedFixedCentralizerCompatibility_apply hC F G hG S iS hiS T iT f hf hiT hE D C hDC CS x hx)
-    (fun x hx => unramifiedFixedOpposite_apply hD F G hG S iS hiS T iT f hf hiT hE D C hDC x hx)
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      exact @unramifiedValuationDescent_core F fieldF valF topF localF G hG affine smooth
+        S iS hiS monoS T iT f hf hiT monoT hE D
+        (@unramifiedGaloisFixedApartment_apply hP F fieldF valF topF localF G hG affine
+          T iT hiT monoT hE D C hDC)
+        (fun n x hx => @unramifiedFixedNormalizerTransport_of_leviTransport hQ F fieldF valF topF
+          localF G hG affine smooth S iS hiS monoS T iT f hf hiT monoT hE D C hDC n x hx)
+        (fun CS x hx => @unramifiedFixedCentralizerCompatibility_apply hC F fieldF valF topF
+          localF G hG affine smooth S iS hiS monoS T iT f hf hiT monoT hE D C hDC CS x hx)
+        (fun x hx => @unramifiedFixedOpposite_apply hD F fieldF valF topF localF
+          G hG affine smooth S iS hiS monoS T iT f hf hiT monoT hE D C hDC x hx)
 
 end Langlands.Geometry.Building

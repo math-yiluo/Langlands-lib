@@ -16,10 +16,9 @@ open scoped CategoryTheory.MonObj ValuativeRel
 open Langlands.GroupScheme Langlands.Geometry.Building
 open Langlands.LocalGalois.Separable
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 800000
-set_option synthInstance.maxHeartbeats 100000
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
+set_option maxHeartbeats 400000
 
 namespace Langlands.Geometry.Building.KPApartmentData
 
@@ -112,6 +111,26 @@ theorem Lie.targetMapLinear_eq_zero_of_eq_zero
   apply Subtype.ext
   exact MonObj.comp_one _
 
+/-- A commutative square of group schemes gives a commutative square on sections. -/
+private theorem rationalPoints_map_square {R : Type u} [CommRing R]
+    {A B C D : GroupScheme (Spec (CommRingCat.of R))}
+    (f : A ⟶ B) (g : B ⟶ D) (i : A ⟶ C) (j : C ⟶ D)
+    (h : f ≫ g = i ≫ j) (x : rationalPoints A) :
+    rationalPoints.map g (rationalPoints.map f x) =
+      rationalPoints.map j (rationalPoints.map i x) := by
+  simpa only [rationalPoints.map_apply, Grp.comp_hom_hom, Category.assoc] using
+    congrArg (fun q => x ≫ q.hom.hom) h
+
+/-- The differential of a zero map has trivial range. -/
+private theorem Lie.range_targetMapLinear_eq_bot_of_eq_zero
+    {R : CommRingCat.{u}} {A B : GroupScheme (Spec R)}
+    [IsAffineHom A.X.hom] [IsAffineHom B.X.hom]
+    (q : A ⟶ B) (hq : q = 0)
+    (R' : Type u) [CommRing R'] [Algebra R R'] :
+    LinearMap.range (Lie.targetMapLinear q R') = ⊥ :=
+  (congrArg LinearMap.range (Lie.targetMapLinear_eq_zero_of_eq_zero q hq R')).trans
+    LinearMap.range_zero
+
 end Langlands.GroupScheme
 
 namespace Langlands.BruhatTits.IntegralModels.RelativeComponentModelHom
@@ -145,7 +164,8 @@ private instance negativeRootSpecialFibre_affine (a : relativeRoots C.i) :
   change IsAffineHom (CategoryTheory.Limits.pullback.snd
     ((T.toIntegralSplitTorusData hT).rootModel a a.2.1).group.X.hom
     (IntegralModel.residueBaseMap (fixedFieldIntegers F)))
-  exact MorphismProperty.pullback_snd _ _ inferInstance
+  exact isAffineHom_isStableUnderBaseChange.of_isPullback
+    (CategoryTheory.IsPullback.of_hasPullback _ _) inferInstance
 
 private instance negativeRootSpecialFibre_smooth (a : relativeRoots C.i) :
     Smooth ((T.toIntegralSplitTorusData hT).rootModel a a.2.1).specialFibre.X.hom := by
@@ -200,11 +220,11 @@ theorem rootTargetReductiveQuotientMap_eq_zero_of_eval_neg
       rationalPoints.map (B.rootModelMap a a.2.1).hom u' =
         rationalPoints.map φ.neutral.hom
           (rationalPoints.map (A.rootModelMap a a.2.1).hom u) := by
-    change u ≫ (φ.integralRootMap T hT a a.2.1).hom.hom ≫
-        (B.rootModelMap a a.2.1).hom.hom.hom =
-      u ≫ (A.rootModelMap a a.2.1).hom.hom.hom ≫ φ.neutral.hom.hom.hom
-    simpa only [Grp.comp_hom_hom, Category.assoc] using
-      congrArg (fun f => u ≫ f.hom.hom) (φ.integralRootMap_comp T hT a a.2.1)
+    have ha₀ : (a : characterLattice C.S) ≠ 0 := a.2.1
+    with_reducible
+      exact rationalPoints_map_square (φ.integralRootMap T hT a ha₀)
+        (B.rootModelMap a ha₀).hom (A.rootModelMap a ha₀).hom φ.neutral.hom
+        (φ.integralRootMap_comp T hT a ha₀) u
   have hgeneric :
       rationalPoints.map (B.rootInclusion a a.2.1)
           ((B.rootModel a a.2.1).integralPointMap u') =
@@ -256,10 +276,13 @@ theorem rootTargetReductiveQuotientMap_smooth_kernel_of_eval_neg
     (x : C.Apartment) (hx : x ∈ Ω) (v : RealTorusSpace.V C.S)
     (hv : (Submodule.Quotient.mk v : TranslationSpace C.i) +ᵥ x ∈ Ω')
     (a : relativeRoots C.i) (ha : RealTorusSpace.eval C.S a v < 0) :
-    Smooth (kernel (φ.rootTargetReductiveQuotientMap T hT Q a a.2.1)).X.hom :=
-  smooth_kernel_of_eq_zero _
-    (φ.rootTargetReductiveQuotientMap_eq_zero_of_eval_neg C E T hT Q hQ
-      Ω Ω' hsource htarget hb hP x hx v hv a ha)
+    Smooth (kernel (φ.rootTargetReductiveQuotientMap T hT Q a a.2.1)).X.hom := by
+  have ha₀ : (a : characterLattice C.S) ≠ 0 := a.2.1
+  with_reducible
+    exact @smooth_kernel_of_eq_zero _ _ _ (negativeRootSpecialFibre_smooth C T hT a)
+      (φ.rootTargetReductiveQuotientMap T hT Q a ha₀)
+      (φ.rootTargetReductiveQuotientMap_eq_zero_of_eval_neg C E T hT Q hQ
+        Ω Ω' hsource htarget hb hP x hx v hv a ha)
 
 /-- The negative root differential has zero range. -/
 theorem rootTargetReductiveQuotientMap_lie_range_of_eval_neg
@@ -269,11 +292,16 @@ theorem rootTargetReductiveQuotientMap_lie_range_of_eval_neg
     LinearMap.range (Lie.targetMapLinear
       (φ.rootTargetReductiveQuotientMap T hT Q a a.2.1)
       (IsLocalRing.ResidueField (fixedFieldIntegers F))) = ⊥ := by
-  exact (congrArg LinearMap.range
-    (Lie.targetMapLinear_eq_zero_of_eq_zero _
+  have ha₀ : (a : characterLattice C.S) ≠ 0 := a.2.1
+  with_reducible
+    exact @Lie.range_targetMapLinear_eq_bot_of_eq_zero
+      (CommRingCat.of (IsLocalRing.ResidueField (fixedFieldIntegers F)))
+      ((T.toIntegralSplitTorusData hT).rootModel a ha₀).specialFibre Q.quotient
+      (negativeRootSpecialFibre_affine C T hT a) Q.quotient_affine
+      (φ.rootTargetReductiveQuotientMap T hT Q a ha₀)
       (φ.rootTargetReductiveQuotientMap_eq_zero_of_eval_neg C E T hT Q hQ
         Ω Ω' hsource htarget hb hP x hx v hv a ha)
-      (IsLocalRing.ResidueField (fixedFieldIntegers F)))).trans LinearMap.range_zero
+      (IsLocalRing.ResidueField (fixedFieldIntegers F)) inferInstance inferInstance
 
 /-- The inclusion of the actual negative-root schematic image has zero Lie range. -/
 theorem rootTargetReductiveQuotientImage_lie_range_of_eval_neg
@@ -283,11 +311,17 @@ theorem rootTargetReductiveQuotientImage_lie_range_of_eval_neg
     LinearMap.range (Lie.targetMapLinear
       (SchematicImage.inclusion (φ.rootTargetReductiveQuotientMap T hT Q a a.2.1))
       (IsLocalRing.ResidueField (fixedFieldIntegers F))) = ⊥ := by
+  let k := IsLocalRing.ResidueField (fixedFieldIntegers F)
+  let A := ((T.toIntegralSplitTorusData hT).rootModel a a.2.1).specialFibre
+  let q := φ.rootTargetReductiveQuotientMap T hT Q a a.2.1
   let : Smooth Q.quotient.X.hom := hQ.2.2.smooth
-  exact (Lie.range_schematicImage_inclusion_of_smooth_kernel _
-    (φ.rootTargetReductiveQuotientMap_smooth_kernel_of_eval_neg C E T hT Q hQ
-      Ω Ω' hsource htarget hb hP x hx v hv a ha)
-    (IsLocalRing.ResidueField (fixedFieldIntegers F))).trans
+  have hfin : LocallyOfFiniteType Q.quotient.X.hom := inferInstance
+  with_reducible
+    exact (@Lie.range_schematicImage_inclusion_of_smooth_kernel k inferInstance A Q.quotient
+      (negativeRootSpecialFibre_affine C T hT a) Q.quotient_affine
+      (negativeRootSpecialFibre_smooth C T hT a) (negativeRootSpecialFibre_connected C T hT a)
+      hfin q (φ.rootTargetReductiveQuotientMap_smooth_kernel_of_eval_neg C E T hT Q hQ
+        Ω Ω' hsource htarget hb hP x hx v hv a ha) k inferInstance inferInstance).trans
       (φ.rootTargetReductiveQuotientMap_lie_range_of_eval_neg C E T hT Q hQ
         Ω Ω' hsource htarget hb hP x hx v hv a ha)
 

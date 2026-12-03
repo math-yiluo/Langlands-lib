@@ -91,7 +91,8 @@ def UnramifiedRecoveredDepthZeroOppositeReductionStatement : Prop :=
     IntegralOppositeFactorsStatement.{u} →
       UnramifiedFixedDepthZeroOppositeStatement.{u}
 
-set_option maxHeartbeats 8000000 in
+set_option backward.isDefEq.respectTransparency true in
+set_option maxHeartbeats 400000 in
 /-- Construct the closed integral torus and actual reductive quotient, exclude
 value-zero root points from the radical, and apply integral opposite factors. -/
 theorem unramifiedFixedDepthZeroOpposite_of_recoveredParabolicModels :
@@ -101,32 +102,39 @@ theorem unramifiedFixedDepthZeroOpposite_of_recoveredParabolicModels :
   let : Smooth G.X.hom := hG.smooth
   have := mono_of_isMaximalSplitTorus hiS
   intro hiT
-  have : Mono ((GroupScheme.baseChange
+  have hMono : Mono ((GroupScheme.baseChange
     (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
       mono_of_isMaximalSplitTorus hiT
   intro hE D C hDC fixed φ z hz a ha g hg hg1 hzero g' hg' g'' hg'' hm
-  obtain ⟨L, E, e, hfull, hnear⟩ :=
-    hmodels F G hG S iS hiS T iT f hf hiT hE D C hDC z hz
+  have hS := hiS.isSplitSubtorus.1
+  have hT := hiT.isSplitSubtorus.1
+  unfold UnramifiedFixedRecoveredParabolicModelsStatement at hmodels
+  with_reducible
+    have hex := hmodels F G hG S iS hiS T iT f hf hiT hE D C hDC z hz
+  obtain ⟨L, E, e, hfull, hnear⟩ := hex
   have hGK : IsConnectedReductive (baseChanged F (inertiaFixedField F) G) :=
     hG.baseChange_of_algebraicExtension
-  obtain ⟨A, hA⟩ := exists_closedSplitIntegralTorus_of_fullRecovery D C
-    hiS hf hDC L E e ({z} : Set D.Apartment) hfull
+  have recoverTorus := @exists_closedSplitIntegralTorus_of_fullRecovery
+    F _ _ _ _ G _ S T iS iT f hMono
+  with_reducible
+    have htorus := recoverTorus D C hiS hf hDC L E e {z} hfull
+  obtain ⟨A, hA⟩ := htorus
   obtain ⟨Q, hQ⟩ := SpecialFibreQuotientData.exists_isReductiveQuotient L
-  have hgint : g ∈ L.neutral.integralPoints :=
-    mem_neutral_integralPoints_of_nonnegative_restrictedDepth L E e hGK hiT
-      D C hDC f hf hiS.isSplitSubtorus.1 hE z hfull ha hg hzero.symm.le
-  have hgnpos : g ∉ Q.positivePoints :=
-    D.not_mem_positivePoints_of_eq_zero_of_parabolicRootComparisons
-      f hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE
-      hnear Q hQ.1 ha hg hzero
-  have hints : g' ∈ L.neutral.integralPoints ∧ g'' ∈ L.neutral.integralPoints :=
-    (hop F G hG S iS hiS L A Q hA hQ a ha g hg hg1 hgint
-      g' hg' g'' hg'' hm).mpr hgnpos
-  have hna : -a ∈ relativeRoots iS :=
-    relativeRootNegation F G hG S iS hiS a ha
-  exact ⟨nonnegative_restrictedDepth_of_mem_neutral_integralPoints L E e hGK hiT
-      D f hf hiS.isSplitSubtorus.1 hE z hfull hna hg' hints.1,
-    nonnegative_restrictedDepth_of_mem_neutral_integralPoints L E e hGK hiT
-      D f hf hiS.isSplitSubtorus.1 hE z hfull hna hg'' hints.2⟩
+  have integralOfDepth := @mem_neutral_integralPoints_of_nonnegative_restrictedDepth
+    F _ _ _ _ G _ L E e _ S T iS (mono_of_isMaximalSplitTorus hiS) iT hMono
+  with_reducible
+    have htoInt := integralOfDepth hGK hiT D C hDC f hf hS hE z hfull ha hg
+  have hgint := htoInt (by with_reducible exact hzero.symm.le)
+  have hnotPos := D.not_mem_positivePoints_of_eq_zero_of_parabolicRootComparisons
+    f hS hT hE hnear Q hQ.1 ha hg
+  have hgnpos := hnotPos (by with_reducible exact hzero)
+  have hints := (hop F G hG S iS hiS L A Q hA hQ a ha g hg hg1 hgint
+    g' hg' g'' hg'' hm).mpr hgnpos
+  have hna := relativeRootNegation F G hG S iS hiS a ha
+  have depthOfIntegral := @nonnegative_restrictedDepth_of_mem_neutral_integralPoints
+    F _ _ _ _ G _ _ L E e S T iS iT hMono
+  with_reducible
+    exact ⟨depthOfIntegral hGK hiT D f hf hS hE z hfull hna hg' hints.1,
+      depthOfIntegral hGK hiT D f hf hS hE z hfull hna hg'' hints.2⟩
 
 end Langlands.Geometry.Building

@@ -50,7 +50,8 @@ cocharacter `ζ` with `⟨a, ζ⟩ = d`. Then `v = (r / d) ⊗ ζ` has `eval S a
 ### `unramifiedFixedOpposite_core`
 
 Fix a fixed point `x`, a relative root `a`, `g ∈ U_a(F)` with `g ≠ 1`, and
-`g', g'' ∈ U_{-a}(F)` with `m = g' g g'' ∈ N(F)`. We show `φ x (-a) g' + φ x a g = 0`.
+`g', g'' ∈ U_{-a}(F)` with `m = g' g g'' ∈ N(F)`. The proof binds the restricted
+family `φ` locally and shows `φ x (-a) g' + φ x a g = 0`.
 
 1. **Fixed translates.** For `v : V(S)`, put `y = descentCocharacterMap v +ᵥ x`. It lies in
    `D.Apartment` (`D.vadd_mem`). It is fixed by the published
@@ -92,11 +93,9 @@ The target unfolds to the binders of `UnramifiedFixedOppositeStatement`. As in t
 `unramifiedValuationDescent_of_fixedLocus`, the proof introduces them and installs the instances
 `IsAffineHom G.X.hom`, `Smooth G.X.hom` and the two monomorphism instances that the statement
 creates with `letI`/`haveI`. It then applies `unramifiedFixedOpposite_core`, with `hW` supplied
-by `unramifiedFixedWallInvariance_apply`. The two `_apply`-style theorems and the final theorem
-use `maxHeartbeats 8000000` for elaboration, as in `UnramifiedValuationDescentReduction`.
-
-The proof uses neither Levi transport nor any building of `G_K`. Only the wall invariance at
-two fixed points is used.
+by `unramifiedFixedWallInvariance_apply`. That bridge unfolds the wall-invariance
+hypothesis and applies it to the fixed data with the field and local-field instances
+explicit.
 
 ## Provenance
 

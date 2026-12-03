@@ -1,0 +1,9 @@
+# Split-torus translations in enlarged charts
+
+The translation vector is defined by the negative orders of the values of the rational characters of a split torus. Restricting characters proves its functoriality under a homomorphism of split tori. In the supplied enlarged apartment the reduced coordinate uses the centralizer translation and the central coordinate uses the restrictions of ambient characters. These give the same translation under any chart containing the torus. A cocharacter evaluated at a field unit acts by the cocharacter scaled by the negative order of that unit.
+
+The enlarged translation is injective because the relative roots and the restrictions of ambient characters span the rational character space together. If two charts containing the same split torus agree at a point, evaluation of cocharacters at an order-one unit gives agreement at its integral cocharacter translates. Uniqueness of geodesics gives agreement on the intervening segments in the reduced building, and affinity gives agreement in the central factor. Repeating this argument for each pure tensor in a sum gives agreement for all real cocharacters.
+
+An apartment normalizer acts on the source by the linear action on the reduced translations and fixes the ambient characters on the central factor. In the target, applying the image of the normalizer gives another chart containing the source torus, with its torus map precomposed by the inverse of the normalizer action. Once the image of the base point is known, chart agreement gives the action on all its translates.
+
+This is the translation calculation for Kaletha–Prasad, *Bruhat–Tits Theory: A New Approach* (2023), §4.3.4 and Lemma 14.5.4. Source `kaletha-prasad-2023-bruhat-tits-new-approach`, SHA-256 `05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732`.

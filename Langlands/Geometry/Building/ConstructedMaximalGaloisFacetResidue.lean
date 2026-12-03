@@ -13,7 +13,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option Elab.async false
 set_option backward.defeqAttrib.useBackward true
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 400000
 
 open CategoryTheory AlgebraicGeometry IsLocalRing
 open scoped CategoryTheory.MonObj ValuativeRel
@@ -110,15 +110,15 @@ theorem constructedMaximalGaloisFacetResidue :
     ConstructedMaximalGaloisFacetResidueStatement F i D hD hG hi C h6 E := by
   intro hconn hmax
   have hpoints := unramifiedIntegerFacetModels_full_integralPoints Z B
-  obtain ⟨N0, t, Q0, hQ0, hQ, _hsquare, hcompat⟩ :=
-    unramifiedFixedFacetRecoveredQuotients F i D hD hG hi C h6 M hpoints E hconn
+  refine (unramifiedFixedFacetRecoveredQuotients (T := T) (G := G) F i D hD hG hi C h6 M hpoints E
+    hconn).elim fun N0 hN0 => hN0.elim fun t ht => ht.elim fun Q0 hquot => ?_
   let Q := unramifiedFixedFacetRecoveredQuotient F i D hD hG hi C h6 M E N0 t Q0
   have hbij : (M).HasFacetParabolicOrderBijection E.val Q :=
-    unramifiedIntegerFacetModels_hasFacetParabolicOrderBijection Z B E.val Q hQ
+    unramifiedIntegerFacetModels_hasFacetParabolicOrderBijection Z B E.val Q hquot.2.1
   have hres := galoisFacetResidueParabolics F (inertiaFixedField F) i D hD hG hi C h6
     (fixedFieldIntegers F) E M Q 𝓀[F] Q0.quotient (CategoryTheory.Iso.refl _)
     (Langlands.GroupScheme.Descent.FiniteUnramified.fixedResidueAction F) (MaximalUnramified.exists_order_eq_one F)
-    hmax hQ hQ0.2.2 hbij hcompat
-  exact ⟨N0, t, Q0, hQ0, hres⟩
+    hmax hquot.2.1 hquot.1.2.2 hbij hquot.2.2.2
+  exact ⟨N0, t, Q0, hquot.1, hres⟩
 
 end Langlands.Geometry.Building.KPApartmentData

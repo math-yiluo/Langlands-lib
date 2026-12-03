@@ -16,8 +16,9 @@ bounded under every affine functional. No boundedness of the source subset is
 needed for this negative comparison.
 
 The root model's generic integral-point image equals the actual source root
-fixer. Naturality of integral sections and the canonical root-map square
-identify its image with the corresponding target root section. The assumed
+fixer. Applying the canonical root-map square to the source sections identifies
+the two composites to the target neutral model. Naturality of the
+integral-point maps then identifies their generic images. The assumed
 positive-reduction proposition therefore places each reduction in the target
 radical, using the original endpoint as its existential positive point. The
 represented quotient kills these radical points.
@@ -40,12 +41,13 @@ negative root-composite kernel is smooth.
 
 The general `Lie.targetMapLinear_eq_zero_of_eq_zero` proves that a zero
 homomorphism has zero differential on every test algebra, directly by
-postcomposition of dual-number points. The negative root differential therefore
-has zero range. Smoothness of the full original kernel then permits the
-schematic-image Lie comparison, giving zero range for the inclusion of the
-actual schematic image as well. The root source is smooth and connected by the
-integral-root construction, and the supplied reductive quotient is smooth and
-affine, as required for that comparison.
+postcomposition of dual-number points. A range lemma applies this calculation
+to obtain the zero range of the negative root differential. Smoothness of the
+full original kernel then permits the schematic-image Lie comparison, giving
+zero range for the inclusion of the actual schematic image as well. The root
+source is smooth and connected by the integral-root construction, and the
+supplied reductive quotient is smooth and affine, as required for that
+comparison.
 
 These are internal deductions from the cited Library interfaces, rather than
 new source claims. All data and results retain arbitrary universe `u`. This

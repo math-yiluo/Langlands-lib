@@ -54,14 +54,17 @@ using `residueToFixedField_residue`. Together with the published generic and
 residue automorphism squares, these discharge every coefficient hypothesis in
 the abstract naturality result. The resulting constructions are
 `unramifiedFixedFacetNeutralIso`, `unramifiedFixedFacetDescendedMap`, and their
-specialization and naturality theorems.
+specialization and naturality theorems. The applications of the general
+theorems specify the torus, ambient group and maximal-unramified valuation.
+The naturality application also specifies the target residue group scheme.
 
 `exists_unramifiedFixedFacetRecovery` uses the published theorem
 `IntegralModel.unramifiedSmoothModelDescent` through
 `exists_unramified_componentModelRecovery`. The full-model integral points are
 Galois-stable by `full_integralPoints_galois_iff` and the proved fixed-facet
-equality. The final theorem chooses that recovery and applies canonical
-naturality to every original-residue map.
+equality. The final theorem eliminates the existence of the model and the
+nonemptiness of its recovery, then applies canonical naturality to every
+original-residue map.
 
 ## Provenance and remaining scope
 

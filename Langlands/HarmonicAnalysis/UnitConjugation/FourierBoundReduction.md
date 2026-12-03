@@ -117,3 +117,39 @@ Let `T ∈ J(ω)` with `ω` compact, and write `w(Y) = |η(Y)|^{1/2}` for the we
 
 The Borel σ-algebra `borel Aˣ` on the unit group is used to instantiate the inputs that
 quantify over one; the conclusion does not involve it.
+
+## Fixed algebra and Fourier inversion
+
+`InvariantFourierBoundForStatement` is the implication for one algebra and
+fixed Fourier data. In `invariantFourierBoundFor`, the field is nonarchimedean
+local of characteristic zero and the algebra is finite-dimensional and
+semisimple with its module topology, with Borel measurable structures on
+the algebra and its unit group. Fix a continuous nontrivial unitary
+additive character of the field, an invariant symmetric nondegenerate
+bilinear pairing and an additive Haar measure. Assume the weighted density
+bound for each regular orbital distribution with its compatible measures
+and convergent orbital integrals. The conclusion supplies a weighted density
+for the Fourier transform of every invariant distribution supported in the
+closure of a compact set's conjugation saturation. The proof uses the same
+finite-span and coset arguments as above. The universal implication follows
+by applying this result at each field and algebra. The fixed-algebra form
+allows its premise to be supplied by an induction hypothesis.
+
+`HasWeightedDensity` means representation of a distribution by test
+integration against a locally integrable function whose norm times the given
+real weight is bounded on each compact set.
+`hasWeightedDensity_of_fourier_fourier` applies on a finite-dimensional
+module-topological vector space over a nonarchimedean local field, with its
+Borel structure. The transform uses a continuous nontrivial unitary additive
+character, a symmetric nondegenerate bilinear form and additive Haar measure.
+For any even real weight, a weighted density of the double Fourier transform
+gives one for the original distribution. Fourier inversion on tests computes
+the composed transform as negation of the argument times a nonzero constant.
+Reflection preserves additive Haar and compactness, and multiplication by the
+reciprocal constant gives the required density.
+
+The fixed-algebra form uses the implication in Corollary 6.2 in the
+induction of §6.2. The double-transform formula is the Fourier inversion
+convention in the introduction. Harish-Chandra, *Admissible invariant
+distributions on reductive p-adic groups*, AMS, 1999, printed pp. 1–2 and
+38–41.

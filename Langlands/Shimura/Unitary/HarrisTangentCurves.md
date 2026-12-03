@@ -8,9 +8,12 @@ exponentials therefore multiply to the scalar multiplier. The curve has
 entrywise tangent `x` according to `IsHarrisTangent`.
 
 This realizes the real matrix Lie algebra of the product description of
-Kottwitz (1992), p. 655, by the matrix exponential. The Lie algebra action
-along these curves is the infinitesimal action in the sense of
-Knapp–Vogan (1995), Introduction, (0.5).
+Kottwitz (1992), p. 655, by the matrix exponential. The tangent calculation
+concerns the group coordinates. For a representation satisfying
+`IsHarrisDifferential`, that condition identifies the derivatives of its
+matrix coefficients along the curves with the Lie action. The exponential
+formula for differentiation on smooth vectors appears in Knapp–Vogan
+(1995), Introduction §1, p. 4.
 
 `harrisLieConjugation` is the conjugate-linear involution
 `(c, X) ↦ (conj c, conj c · 1 − σ(X))`, where `σ` is the product signature

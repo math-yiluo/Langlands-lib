@@ -33,8 +33,10 @@ to the exact published depth-zero target.
 `unramifiedFixedDepthZeroOpposite_of_recoveredParabolicModels` proves it
 as follows.
 
-1. Upper connected reductivity follows from the lower connected reductive
-   group by the published algebraic-extension ascent theorem.
+1. Specialize the recovered-model hypothesis at the fixed point `z` to
+   obtain `L`, `E`, their recovery, the singleton fixer equality and the
+   nearby comparisons. The algebraic-extension ascent theorem gives
+   connected reductivity of the upper group.
 2. Full recovery and the full fixer equality construct the actual closed
    split integral torus in `L.neutral`, by
    `exists_closedSplitIntegralTorus_of_fullRecovery`. The actual reductive
@@ -46,9 +48,9 @@ as follows.
    parabolic comparisons exclude it from the actual radical preimage, by
    `not_mem_positivePoints_of_eq_zero_of_parabolicRootComparisons`.
 4. The integral opposite-factor input makes both given opposite root
-   factors neutral integral. Root negation identifies their occurring
-   opposite root. The forward recovered root-integrality comparison gives
-   nonnegative restricted depth for each factor.
+   factors neutral integral. Root negation gives `-a ∈ relativeRoots iS`.
+   Apply `nonnegative_restrictedDepth_of_mem_neutral_integralPoints` at
+   this same root to each of the two opposite factors.
 
 The proof preserves the original restricted root functions and every
 quantifier and hypothesis of the target. Fixedness is used to obtain the

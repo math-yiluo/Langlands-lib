@@ -13,7 +13,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 universe u
 
@@ -236,10 +236,9 @@ coefficient covariance for its actual recovered upstairs quotient. -/
 theorem unramifiedFixedFacetRecoveredQuotients :
     UnramifiedFixedFacetRecoveredQuotientStatement F i D hD hG hi C h6 M hpoints E := by
   intro hconn
-  obtain ⟨N0, ⟨t⟩⟩ :=
-    exists_unramifiedFixedFacetRecovery F i D hD hG hi C h6 M hpoints E hconn
-  let P0 : SpecialFibreQuotientData N0 := Classical.choose (exists_downstairsQuotient F N0)
-  have hP0 : P0.IsReductiveQuotient := Classical.choose_spec (exists_downstairsQuotient F N0)
+  refine (exists_unramifiedFixedFacetRecovery (T := T) (G := G) F i D hD hG hi C h6 M hpoints E
+    hconn).elim fun N0 ht => ht.elim fun t => ?_
+  refine (exists_downstairsQuotient F N0).elim fun P0 hP0 => ?_
   exact ⟨N0, t, P0, hP0,
     unramifiedFixedFacetRecoveredQuotient_isReductiveQuotient F i D hD hG hi C h6 M E
       N0 t P0 hP0,

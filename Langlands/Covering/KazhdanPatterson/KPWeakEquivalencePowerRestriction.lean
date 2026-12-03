@@ -1,92 +1,9 @@
 import Langlands.Covering.KazhdanPatterson.KPWeakEquivalence
-import Langlands.Representation.Clifford.TensorFactor
+import Langlands.Representation.Clifford.FiniteIndexTwist
 
 /-! # Weak equivalence from an intertwiner on the determinant-power subgroup -/
 
 noncomputable section
-
-namespace Langlands.Clifford
-
-open Representation
-
-universe uG uV uW
-
-variable {G : Type uG} [Group G] {V : Type uV} [AddCommGroup V] [Module ℂ V]
-  {W : Type uW} [AddCommGroup W] [Module ℂ W]
-  (N : Subgroup G) (ρ : Representation ℂ G V) (σ : Representation ℂ G W)
-
-/-- The orbit span of an intertwiner between the restrictions of two representations. -/
-def restrictedIntertwinerOrbit (f : IntertwiningMap (ρ.comp N.subtype) (σ.comp N.subtype)) :
-    Subrepresentation (linHom ρ σ) :=
-  FiniteVectors.orbitSubrepresentation (linHom ρ σ) f.toLinearMap
-
-variable [N.Normal] [N.FiniteIndex]
-
-/-- A nonzero restriction intertwiner for a finite-index normal subgroup with abelian quotient
-gives a nonzero intertwiner into a character twist. The orbit of the restriction intertwiner
-spans a finite-dimensional space on which the quotient acts. -/
-theorem exists_twist_intertwining_of_finiteIndex
-    (hcomm : ∀ x y : G, x * y * x⁻¹ * y⁻¹ ∈ N)
-    (f : IntertwiningMap (ρ.comp N.subtype) (σ.comp N.subtype)) (hf : f ≠ 0) :
-    ∃ χ : G →* ℂˣ, N ≤ χ.ker ∧ ∃ t : ρ.IntertwiningMap (Langlands.twist χ σ), t ≠ 0 := by
-  let U := restrictedIntertwinerOrbit N ρ σ f
-  let A := U.toRepresentation
-  have hfix (n : G) (hn : n ∈ N) : linHom ρ σ n f.toLinearMap = f.toLinearMap := by
-    apply LinearMap.ext
-    intro v
-    change σ n (f (ρ n⁻¹ v)) = f v
-    have h := f.isIntertwining _ _ (⟨n, hn⟩ : N) (ρ n⁻¹ v)
-    change f (ρ n (ρ n⁻¹ v)) = σ n (f (ρ n⁻¹ v)) at h
-    rw [Representation.self_inv_apply] at h
-    exact h.symm
-  let : FiniteDimensional ℂ U.toSubmodule := finiteDimensional_orbitSpan_of_fixed _ N hfix
-  let z : U.toSubmodule := ⟨f.toLinearMap, FiniteVectors.self_mem_orbitSpan _ _⟩
-  have hz : z ≠ 0 := fun h => hf (IntertwiningMap.ext (congrArg Subtype.val h))
-  let : Nontrivial U.toSubmodule := ⟨⟨z, 0, hz⟩⟩
-  have hN (n : N) : A n = 1 := by
-    apply LinearMap.ext
-    intro v
-    apply Subtype.ext
-    exact apply_eq_of_mem_orbitSpan _ N hfix v.property n.property
-  have hA (x y : G) : A x * A y = A y * A x := by
-    rw [← map_mul, ← map_mul, show x * y = (x * y * x⁻¹ * y⁻¹) * (y * x) by group,
-      map_mul, hN ⟨_, hcomm x y⟩, one_mul]
-  obtain ⟨v, hv, heigen⟩ := exists_common_eigenvector (Set.range A) (by
-    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
-    exact hA x y)
-  have hline (g : G) : g ∈ CyclicRestriction.eigenlineStabilizer A v := by
-    obtain ⟨a, ha⟩ := heigen (A g) ⟨g, rfl⟩
-    have ha₀ : a ≠ 0 := by
-      rintro rfl
-      exact hv (by simpa using congrArg (A g⁻¹) ha)
-    exact ⟨Units.mk0 a ha₀, ha⟩
-  let χ := CyclicRestriction.eigenlineCharacter hv hline
-  have hχ := CyclicRestriction.eigenlineCharacter_apply_smul hv hline
-  refine ⟨χ⁻¹, ?_, ?_⟩
-  · intro n hn
-    have h := hχ n
-    rw [hN ⟨n, hn⟩, Module.End.one_apply] at h
-    have hχn : χ n = 1 :=
-      CyclicRestriction.eigenline_scalar_unique v hv (h.symm.trans (one_smul ℂ v).symm)
-    change χ⁻¹ n = 1
-    rw [MonoidHom.inv_apply, hχn, inv_one]
-  · let t : ρ.IntertwiningMap (Langlands.twist χ⁻¹ σ) :=
-      { toLinearMap := v.val
-        isIntertwining' := fun g => by
-          apply LinearMap.ext
-          intro w
-          have h := congrArg (fun a : U.toSubmodule => a.val (ρ g w)) (hχ g)
-          change σ g (v.val (ρ g⁻¹ (ρ g w))) = (χ g : ℂ) • v.val (ρ g w) at h
-          rw [Representation.inv_self_apply] at h
-          change v.val (ρ g w) = (χ⁻¹ g : ℂˣ) • σ g (v.val w)
-          rw [h, MonoidHom.inv_apply]
-          simp only [Units.smul_def, smul_smul, ← Units.val_mul, inv_mul_cancel,
-            Units.val_one, one_smul] }
-    refine ⟨t, fun ht => hv ?_⟩
-    apply Subtype.ext
-    exact congrArg IntertwiningMap.toLinearMap ht
-
-end Langlands.Clifford
 
 namespace Langlands.KazhdanPatterson
 

@@ -49,7 +49,9 @@ expansion premise occurs.
 
 ## Implemented proof
 
-The proof first constructs the canonical affine centralizer `M` of `psi`.
+The algebraic model lemma `exists_intersectionHaarModel` works over an arbitrary
+field. The canonical affine centralizer of `psi` supplies a closed representative
+`M` with inclusion `iM`.
 `dynamicSmooth` supplies its smoothness, and all-test centralization factors
 `chi` through `M` as `chiM`. It then constructs the canonical centralizer `H`
 of `chiM` inside `M`. This group is again smooth and affine. Its composite
@@ -73,7 +75,8 @@ is `chiA = chiH ≫ a.semidirectInr`, and the intersection inclusion is
 closedness makes `jU` closed. Reflecting closedness through `semidirectInl`
 and composing with the inclusion of `N` proves closedness of the original
 `iU`. Centrality of `chiH` in `H` puts `jZ = fZ ≫ a.semidirectInr` in the
-centralizer of `chiA`.
+centralizer of `chiA`. The lemma returns `A` with both closed inclusions and
+the action equality from `Dynamic.semidirectUnipotentIntersectionAction_eq`.
 
 The canonical point topology of the smooth affine `A` is locally compact and
 Hausdorff. The auxiliary theorem `affineRationalPoint_nonarchimedeanGroup`
@@ -84,9 +87,9 @@ finite type over this field. Closed represented-point embeddings make the
 internal dynamic unipotent point subgroup closed.
 
 `smoothAffineCentralizingUnipotentHaarDeterminant` now gives its Haar formula.
-`Dynamic.semidirectUnipotentIntersectionAction_eq` identifies the internal
-action with the original ambient action on the identical `U`, so the Lie
-coordinates, determinant character and acting point stay the same.
+The model lemma identifies the internal action with the ambient action on
+`U`, hence also identifies the evaluations of their determinant characters
+at `m` in the given coordinates.
 
 Finally, `rationalPointSubgroupHomeomorph` gives canonical multiplicative
 homeomorphisms from `U(k)` onto the internal dynamic subgroup and the original

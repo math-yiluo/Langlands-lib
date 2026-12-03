@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
 set_option autoImplicit false
 set_option Elab.async false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 universe u
 
@@ -329,7 +329,8 @@ theorem unramifiedFixedFacetNeutralIso_residue (σ : 𝕂 ≃ₐ[F] 𝕂) :
       (unramifiedFixedFacetNeutralIso F i D hD hG hi C h6 M hpoints E σ)
       (galoisBaseMap 𝓀[F] L (fixedResidueAction F σ)) (fixedResidueAction_square F σ) =
         unramifiedFixedFacetResidueIso F i D hD hG hi C h6 M hpoints E σ :=
-  fixedFacetNeutralGaloisIso_residue F 𝕂 i D hD hG hi C h6 𝓡 M hpoints E
+  fixedFacetNeutralGaloisIso_residue (T := T) (G := G) (v := MaximalUnramified.valuation F)
+    F 𝕂 i D hD hG hi C h6 𝓡 M hpoints E
     (MaximalUnramified.valuation_galois F) (fixedIntegerBaseAut F)
     (fixedIntegerBaseAut_generic F) 𝓀[F] (fixedResidueAction F)
     (fixedResidueAction_square F) σ
@@ -370,7 +371,8 @@ theorem unramifiedFixedFacetDescendedMap_naturality
         (descentBaseChangeIso (algebraBaseMap 𝓀[F] L)
           (galoisBaseMap 𝓀[F] L (fixedResidueAction F σ))
           (galoisBaseMap_over 𝓀[F] L (fixedResidueAction F σ)) H).hom :=
-  fixedFacetResidueDescendedMap_naturality F 𝕂 i D hD hG hi C h6 𝓡 M hpoints E
+  fixedFacetResidueDescendedMap_naturality (T := T) (G := G) (v := MaximalUnramified.valuation F)
+    (H := H) F 𝕂 i D hD hG hi C h6 𝓡 M hpoints E
     (MaximalUnramified.valuation_galois F) (fixedIntegerBaseAut F)
     (fixedIntegerBaseAut_generic F) 𝓀[F] (fixedResidueAction F)
     (fixedResidueAction_square F) ↥𝒪[F] D0.neutral s.neutralIso
@@ -394,13 +396,11 @@ def UnramifiedFixedFacetRecoveredMapsStatement : Prop :=
               (galoisBaseMap_over 𝓀[F] L (fixedResidueAction F σ)) H).hom
 
 theorem unramifiedFixedFacetRecoveredMaps :
-    UnramifiedFixedFacetRecoveredMapsStatement F i D hD hG hi C h6 M hpoints E := by
-  intro hconn
-  obtain ⟨N0, ⟨t⟩⟩ :=
-    exists_unramifiedFixedFacetRecovery F i D hD hG hi C h6 M hpoints E hconn
-  refine ⟨N0, t, ?_⟩
-  intro H q σ
-  exact unramifiedFixedFacetDescendedMap_naturality F i D hD hG hi C h6 M hpoints E
-    N0 t q σ
+    UnramifiedFixedFacetRecoveredMapsStatement F i D hD hG hi C h6 M hpoints E :=
+  fun hconn =>
+    (exists_unramifiedFixedFacetRecovery (T := T) (G := G) F i D hD hG hi C h6 M hpoints E
+      hconn).elim fun N0 ht => ht.elim fun t =>
+        ⟨N0, t, fun H => unramifiedFixedFacetDescendedMap_naturality (T := T) (G := G) (H := H)
+          F i D hD hG hi C h6 M hpoints E N0 t⟩
 
 end Langlands.Geometry.Building.KPApartmentData

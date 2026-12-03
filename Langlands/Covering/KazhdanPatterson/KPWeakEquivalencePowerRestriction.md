@@ -10,8 +10,7 @@ common eigenvector. Its eigencharacter \(\lambda\) is trivial on \(N\),
 and the eigenvector intertwines \(\rho\) with the \(\lambda^{-1}\)-twist
 of \(\sigma\).
 
-`isKPWeaklyEquivalent_of_powerRestrictionIntertwining` applies this
-argument over a nonarchimedean local field \(F\) with \(n \ne 0\) in
+`isKPWeaklyEquivalent_of_powerRestrictionIntertwining` applies `Clifford.exists_twist_intertwining_of_finiteIndex` over a nonarchimedean local field \(F\) with \(n \ne 0\) in
 \(F\) and \(r > 0\). It takes a continuous surjective projection \(p\)
 to \(\mathrm{GL}_r(F)\) that kills the coefficient inclusion. For two
 irreducible smooth representations genuine for the same faithful

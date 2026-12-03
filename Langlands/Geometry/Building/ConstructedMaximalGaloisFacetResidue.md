@@ -39,11 +39,13 @@ is the identity. The same theorem proves its validity and covariance of
 all actual incident-facet images under the canonical residue coefficient
 action.
 
-The constructed family has the actual full facet-parabolic order bijection
-for this valid quotient, by
-`unramifiedIntegerFacetModels_hasFacetParabolicOrderBijection`. Feed it,
-the canonical covariance and `MaximalUnramified.exists_order_eq_one` into
-the published `galoisFacetResidueParabolics` theorem. The latter shows that
+The proof eliminates the three existential witnesses for the model, recovery
+and quotient. It uses the upstairs validity clause to obtain the full
+facet-parabolic order bijection by
+`unramifiedIntegerFacetModels_hasFacetParabolicOrderBijection`. It applies
+`galoisFacetResidueParabolics` to this bijection, the validity clauses,
+the canonical covariance and `MaximalUnramified.exists_order_eq_one`.
+That theorem shows that
 a base-changed rational parabolic has a coefficient-fixed incident facet;
 maximality makes that facet `E`, whose image is the whole quotient. Faithfully
 flat reflection then makes the original parabolic inclusion an isomorphism.

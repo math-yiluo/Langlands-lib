@@ -4,6 +4,7 @@ import Langlands.HarmonicAnalysis.UnitConjugation.FourierRegularityReduction
 import Langlands.HarmonicAnalysis.UnitConjugation.HoweFinitenessProof
 import Langlands.HarmonicAnalysis.UnitConjugation.RegularOrbitalDensityProof
 import Langlands.HarmonicAnalysis.UnitConjugation.RegularOrbitalFourierBoundStatement
+import Langlands.HarmonicAnalysis.Bicharacter.SelfDualMeasure
 import Langlands.Representation.Hecke.TestFunction
 
 /-!
@@ -71,6 +72,12 @@ variable {A : Type*} [TopologicalSpace A]
 `‖Θ Y‖ w(Y) ≤ C` for all `Y ∈ K`. -/
 def WeightedBoundedOnCompacts (w : A → ℝ) (Θ : A → ℂ) : Prop :=
   ∀ K : Set A, IsCompact K → ∃ C : ℝ, ∀ Y ∈ K, ‖Θ Y‖ * w Y ≤ C
+
+/-- Representation by a locally integrable density bounded on compact sets after
+multiplying its norm by the given weight. -/
+def HasWeightedDensity [MeasurableSpace A] (μ : Measure A) (w : A → ℝ) (T : Distribution A) : Prop :=
+  ∃ Θ : A → ℂ, LocallyIntegrable Θ μ ∧ (∀ f : SchwartzBruhat A, T f = ∫ Y, Θ Y * f Y ∂μ) ∧
+    WeightedBoundedOnCompacts w Θ
 
 theorem weightedBoundedOnCompacts_zero (w : A → ℝ) : WeightedBoundedOnCompacts w 0 :=
   fun _ _ => ⟨0, fun Y _ => by simp⟩
@@ -243,26 +250,23 @@ variable (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
   [TopologicalSpace A] [IsModuleTopology F A] [IsTopologicalRing A]
   [MeasurableSpace Aˣ] [BorelSpace Aˣ] [MeasurableSpace A] [BorelSpace A]
 
-/-- **Harish-Chandra's Theorem 6.1, applied to a combination.** The Fourier transform of a
-finite linear combination of orbital distributions of regular elements is a locally integrable
-function `Θ` such that `|η|^{1/2} Θ` is bounded on every compact set. -/
-theorem exists_boundedDensity_of_mem_span
-    (hP3 : RegularOrbitalFourierBoundStatement.{u, v})
+local notation "wη" => fun Y : A => Real.sqrt (LocalField.residueNormalizedAbsoluteValue F (adjointEta F Y))
+
+omit [CharZero F] [IsSemisimpleRing A] in
+private theorem boundedDensity_of_mem_span
     (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B)
-    (μ : AdditiveHaarMeasure A) {D : Set A} {R : Distribution A}
+    (μ : AdditiveHaarMeasure A) {D : Set A}
+    (hP3 : ∀ R ∈ regularOrbitals F D, HasWeightedDensity μ.measure wη
+      (distributionFourier ψ hB.isSymm hB.nondegenerate μ R))
+    {R : Distribution A}
     (hR : R ∈ Submodule.span ℂ (regularOrbitals F D)) :
-    ∃ Θ : A → ℂ, LocallyIntegrable Θ μ.measure ∧ (∀ f : SchwartzBruhat A,
-      distributionFourier ψ hB.isSymm hB.nondegenerate μ R f = ∫ Y, Θ Y * f Y ∂μ.measure) ∧
-      WeightedBoundedOnCompacts
-        (fun Y => Real.sqrt (LocalField.residueNormalizedAbsoluteValue F (adjointEta F Y))) Θ := by
+    HasWeightedDensity μ.measure wη (distributionFourier ψ hB.isSymm hB.nondegenerate μ R) := by
   have := t2Space_of_finiteDimensional F A
   have hw : ∀ Y : A,
       0 ≤ Real.sqrt (LocalField.residueNormalizedAbsoluteValue F (adjointEta F Y)) :=
     fun Y => Real.sqrt_nonneg _
   induction hR using Submodule.span_induction with
-  | mem R hR =>
-    obtain ⟨X, hX, -, _, _, μG, _, μH, _, _, ν, hcompat, hconv, rfl⟩ := hR
-    exact hP3 F A ψ B hB μ X hX μG μH ν hcompat hconv
+  | mem R hR => exact hP3 R hR
   | zero =>
     exact ⟨0, locallyIntegrable_zero, fun f => by simp, weightedBoundedOnCompacts_zero _⟩
   | add R₁ R₂ _ _ ih₁ ih₂ =>
@@ -284,20 +288,36 @@ theorem exists_boundedDensity_of_mem_span
     funext Y
     simp only [Pi.smul_apply, smul_eq_mul, mul_assoc]
 
-end LocalField
+/-- **Harish-Chandra's Theorem 6.1, applied to a combination.** The Fourier transform of a
+finite linear combination of orbital distributions of regular elements is a locally integrable
+function `Θ` such that `|η|^{1/2} Θ` is bounded on every compact set. -/
+theorem exists_boundedDensity_of_mem_span
+    (hP3 : RegularOrbitalFourierBoundStatement.{u, v})
+    (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B)
+    (μ : AdditiveHaarMeasure A) {D : Set A} {R : Distribution A}
+    (hR : R ∈ Submodule.span ℂ (regularOrbitals F D)) :
+    ∃ Θ : A → ℂ, LocallyIntegrable Θ μ.measure ∧ (∀ f : SchwartzBruhat A,
+      distributionFourier ψ hB.isSymm hB.nondegenerate μ R f = ∫ Y, Θ Y * f Y ∂μ.measure) ∧
+      WeightedBoundedOnCompacts wη Θ := by
+  apply boundedDensity_of_mem_span F ψ B hB μ _ hR
+  rintro R ⟨X, hX, -, _, _, μG, _, μH, _, _, ν, hcompat, hconv, rfl⟩
+  exact hP3 F A ψ B hB μ X hX μG μH ν hcompat hconv
 
-end FourierBoundReduction
+open FourierRegularityReduction in
+/-- The passage from regular orbitals to invariant distributions supported in a compact
+saturation for a single algebra and fixed Fourier data. -/
+def InvariantFourierBoundForStatement (ψ : UnitaryAdditiveCharacter F)
+    (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B) (μ : AdditiveHaarMeasure A) : Prop :=
+  (∀ (D : Set A) (R : Distribution A), R ∈ regularOrbitals F D →
+    HasWeightedDensity μ.measure wη (distributionFourier ψ hB.isSymm hB.nondegenerate μ R)) →
+  ∀ (ω : Set A), IsCompact ω → ∀ T ∈ invariantSupportedIn ω,
+    HasWeightedDensity μ.measure wη (distributionFourier ψ hB.isSymm hB.nondegenerate μ T)
 
-open FourierRegularityReduction FourierBoundReduction
-
-/-- **Harish-Chandra's Corollary 6.2 from Theorem 6.1.** The local boundedness of
-`|η|^{1/2} μ̂_O` for regular orbits `O` implies `LieAlgebraFourierBoundStatement`. -/
-theorem lieAlgebraFourierBoundReduction : LieAlgebraFourierBoundReductionStatement.{u, v} := by
-  intro hP3 F _ _ _ _ _ A _ _ _ _ _ _ _ _
-  have := IsModuleTopology.isTopologicalRing F A
-  intro ψ B hB μ ω hω T hT
-  let : MeasurableSpace Aˣ := borel Aˣ
-  have : BorelSpace Aˣ := ⟨rfl⟩
+open FourierRegularityReduction in
+theorem invariantFourierBoundFor (ψ : UnitaryAdditiveCharacter F)
+    (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B) (μ : AdditiveHaarMeasure A) :
+    InvariantFourierBoundForStatement F ψ B hB μ := by
+  intro hP3 ω hω T hT
   have := IsModuleTopology.isTopologicalAddGroup F A
   have := t2Space_of_finiteDimensional F A
   have := compactOpenExhaustion_of_finiteDimensional F A
@@ -312,12 +332,92 @@ theorem lieAlgebraFourierBoundReduction : LieAlgebraFourierBoundReductionStateme
   have hL : IsOpen (he.annihilator (M : Set A) : Set A) := he.isOpen_annihilator hMc
   obtain ⟨R, hR, hTR⟩ := exists_mem_span_regularOrbitals_eq F lieAlgebraHoweFiniteness
     lieAlgebraRegularOrbitalDensity hω₀ hD hinv hωD hDω₀ (he.annihilator (M : Set A)) hL T hT
-  obtain ⟨θ, hθ, hRθ, hθb⟩ := exists_boundedDensity_of_mem_span F hP3 ψ B hB μ hR
+  obtain ⟨θ, hθ, hRθ, hθb⟩ := boundedDensity_of_mem_span F ψ B hB μ (hP3 D) hR
   refine ⟨θ, hθ, fun f hf => ?_, hθb⟩
   have hinvf : ∀ t ∈ he.annihilator (M : Set A), ∀ X : A,
       pairingFourierSB ψ hB.isSymm hB.nondegenerate μ f (X + t) =
         pairingFourierSB ψ hB.isSymm hB.nondegenerate μ f X :=
     fun t ht X => bicharacterFourierSB_annihilatorInvariant μ.measure he M f (hf.trans hPM) t ht X
   rw [distributionFourier_apply, hTR _ hinvf, ← distributionFourier_apply, hRθ f]
+
+end LocalField
+
+section FourierInversion
+
+variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
+  [IsNonarchimedeanLocalField F]
+  {V : Type v} [AddCommGroup V] [Module F V] [FiniteDimensional F V]
+  [TopologicalSpace V] [IsModuleTopology F V] [MeasurableSpace V] [BorelSpace V]
+
+/-- A weighted density for the double Fourier transform gives a weighted density
+for the original distribution when the weight is invariant under negation. -/
+theorem hasWeightedDensity_of_fourier_fourier (ψ : UnitaryAdditiveCharacter F)
+    {B : LinearMap.BilinForm F V} (hs : B.IsSymm) (hn : B.Nondegenerate)
+    (μ : AdditiveHaarMeasure V) (w : V → ℝ) (hw : ∀ y, w (-y) = w y)
+    (T : Distribution V)
+    (h : HasWeightedDensity μ.measure w
+      (distributionFourier ψ hs hn μ (distributionFourier ψ hs hn μ T))) :
+    HasWeightedDensity μ.measure w T := by
+  have : IsTopologicalAddGroup V := IsModuleTopology.isTopologicalAddGroup F V
+  have : LocallyCompactSpace V := locallyCompactSpace_of_finiteDimensional F V
+  have : SecondCountableTopology V := secondCountableTopology_of_finiteDimensional F V
+  have : CompactOpenExhaustion V := compactOpenExhaustion_of_finiteDimensional F V
+  let e := isSelfDualBicharacter_pairingCharacter ψ hs hn
+  let c : ℂ := (bicharacterFourierConstant μ.measure (pairingCharacter ψ B) : ℝ)
+  have hc : c ≠ 0 := Complex.ofReal_ne_zero.mpr
+    (bicharacterFourierConstant_pos μ.measure (pairingCharacter ψ B)).ne'
+  let N := Homeomorph.neg V
+  let H := pairingFourierSB ψ hs hn μ
+  have hH (f : SchwartzBruhat V) : H (H f) = c • Hecke.TestFunction.pullback N f := by
+    ext y
+    exact bicharacterFourier_bicharacterFourier_eq e μ.measure f.property y
+  have hN : MeasurePreserving N μ.measure μ.measure := Measure.measurePreserving_neg μ.measure
+  obtain ⟨θ, hθ, hEq, hb⟩ := h
+  have hθN : LocallyIntegrable (θ ∘ N) μ.measure :=
+    (locallyIntegrable_map_homeomorph N).mp (by rwa [hN.map_eq])
+  have hbN : WeightedBoundedOnCompacts w (θ ∘ N) := by
+    intro K hK
+    obtain ⟨M, hM⟩ := hb (N '' K) (hK.image N.continuous)
+    refine ⟨M, fun y hy => ?_⟩
+    have h := hM (N y) (Set.mem_image_of_mem N hy)
+    change ‖θ (-y)‖ * w (-y) ≤ M at h
+    change ‖θ (-y)‖ * w y ≤ M
+    simpa only [hw] using h
+  refine ⟨c⁻¹ • (θ ∘ N), hθN.smul _, fun f => ?_, hbN.smul _⟩
+  have heq := hEq (Hecke.TestFunction.pullback N f)
+  change T (H (H (Hecke.TestFunction.pullback N f))) =
+    ∫ y, θ y * f (N y) ∂μ.measure at heq
+  have hNN : Hecke.TestFunction.pullback N (Hecke.TestFunction.pullback N f) = f := by
+    ext y
+    change f (- -y) = f y
+    rw [neg_neg]
+  rw [hH, hNN, map_smul, smul_eq_mul] at heq
+  calc
+    T f = c⁻¹ * ∫ y, θ y * f (N y) ∂μ.measure := by
+      rw [← heq, ← mul_assoc, inv_mul_cancel₀ hc, one_mul]
+    _ = _ := by
+      rw [← hN.integral_comp N.measurableEmbedding (fun y => θ y * f (N y)), ← integral_const_mul]
+      apply integral_congr_ae
+      filter_upwards with y
+      change c⁻¹ * (θ (-y) * f (- -y)) = (c⁻¹ * θ (-y)) * f y
+      rw [neg_neg, mul_assoc]
+
+end FourierInversion
+
+end FourierBoundReduction
+
+open FourierRegularityReduction FourierBoundReduction
+
+/-- **Harish-Chandra's Corollary 6.2 from Theorem 6.1.** The local boundedness of
+`|η|^{1/2} μ̂_O` for regular orbits `O` implies `LieAlgebraFourierBoundStatement`. -/
+theorem lieAlgebraFourierBoundReduction : LieAlgebraFourierBoundReductionStatement.{u, v} := by
+  intro hP3 F _ _ _ _ _ A _ _ _ _ _ _ _ _
+  have := IsModuleTopology.isTopologicalRing F A
+  intro ψ B hB μ ω hω T hT
+  let : MeasurableSpace Aˣ := borel Aˣ
+  have : BorelSpace Aˣ := ⟨rfl⟩
+  refine invariantFourierBoundFor F ψ B hB μ ?_ ω hω T hT
+  rintro D R ⟨X, hX, -, _, _, μG, _, μH, _, _, ν, hcompat, hconv, rfl⟩
+  exact hP3 F A ψ B hB μ X hX μG μH ν hcompat hconv
 
 end Langlands.HarmonicAnalysis

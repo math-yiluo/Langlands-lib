@@ -1,13 +1,22 @@
 # Assembling the common-Levi unitary comparison from its generic identities
 
-The fixed compact transport identifies the norm of the generic compact
-comparison with the exact formal-degree norm. Apply the generic form
-identity to the pullback of a fixed compact vector. The resulting norm in
-the target model is the source model's norm of that vector, independent of
-the parameter. Multiplying by the given whole-operator denominator gives the
-cleared norm estimate on the dense unitary generic locus. Continuity of the
-modeled polynomial numerator and of that same denominator extends the
-estimate to every unitary point.
+`compactComparison_compactTransport` applies the compact square at a generic
+character to the inverse transport of a fixed compact vector. This identifies
+the compact comparison of that vector with the target transport of its
+generic comparison in the coefficient fiber.
+
+On the unitary generic locus, `compactComparison_formalDegreeModel_norm`
+uses `compactFormalDegreeModel_inner` to identify the two diagonal model
+inner products with the formal-degree forms of the pulled-back vector and
+its image. The generic form identity makes these values equal. Taking the
+square root of their real parts gives equality of the model norms, which
+the compact transport identity carries back to the original vector. Its
+source model norm is independent of the unitary parameter.
+
+Multiplying by the given whole-operator denominator gives the cleared norm
+estimate on the dense unitary generic locus. Continuity of the modeled
+polynomial numerator and of that same denominator extends the estimate
+to every unitary point.
 
 A factorization of the denominator in the actual scalar algebra supplies
 the unitary root factors for cancellation. The resulting regular germs give

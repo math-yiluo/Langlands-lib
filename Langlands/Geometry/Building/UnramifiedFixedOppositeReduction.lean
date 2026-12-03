@@ -7,6 +7,7 @@ import Langlands.Geometry.Building.QuasiSplitApartmentOpposite
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -39,7 +40,6 @@ private instance unramifiedOppositeReductionAffineHom {F : Type u} [Field F]
     (CategoryTheory.Limits.pullback.snd G.X.hom (baseMap F (inertiaFixedField F)))
   infer_instance
 
-set_option maxHeartbeats 1600000 in
 /-- **V 5 at one Galois-fixed point from the wall invariance**, with explicit binders. The
 hypothesis `hW` is the conclusion of `UnramifiedFixedWallInvarianceStatement` for the given
 data. -/
@@ -91,7 +91,7 @@ theorem unramifiedFixedOpposite_core
     rw [← hf, Functor.map_comp]
     rfl
   -- the restricted family at an apartment point
-  set φ : D.Apartment → RootFunctionFamily S G := fun y =>
+  let φ (y : D.Apartment) : RootFunctionFamily S G :=
     torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
       hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem y.mem)
       ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f)
@@ -109,18 +109,24 @@ theorem unramifiedFixedOpposite_core
         descentCocharacterMap F (inertiaFixedField F) f hS v +ᵥ x.val
       rw [RootFunctionFamily.galoisAction_vadd, galoisCocharacterAction_descentCocharacterMap,
         hx σ]
-    · exact torusFieldRestrictedRootFunctionFamily_descent_vadd (K := inertiaFixedField F) f iT
-        hS hTK hE x.isValuation (D.isRootDatumValuation_of_mem (D.vadd_mem x.mem _)) v rfl
+    · set_option backward.isDefEq.respectTransparency true in
+        with_reducible_and_instances
+          exact torusFieldRestrictedRootFunctionFamily_descent_vadd (k := F)
+            (K := inertiaFixedField F) (G := G) f iT hS hTK hE
+            (D.isRootDatumValuation_of_mem x.mem)
+            (D.isRootDatumValuation_of_mem (D.vadd_mem x.mem _)) v rfl
   -- finiteness of the values at nonidentity root points
   have hfin : ∀ (y : D.Apartment) (b : characterLattice S), b ∈ relativeRoots iS →
       ∀ e ∈ rootGroupPoints iS b, e ≠ 1 → ∃ r : ℝ, φ y b e = (r : WithTop ℝ) := by
     intro y b hb e he he1
     have hne : φ y b e ≠ ⊤ := by
       intro htop
-      exact he1 ((torusFieldRestrictedRootFunctionFamily_eq_top_iff (K := inertiaFixedField F)
+      have htopIff := torusFieldRestrictedRootFunctionFamily_eq_top_iff (K := inertiaFixedField F)
         iS hS hTK hE (D.isRootDatumValuation_of_mem y.mem)
-        ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) hfactor
-        b hb e he).1 htop)
+        ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) hfactor b hb e he
+      apply he1
+      set_option backward.isDefEq.respectTransparency true in
+        with_reducible_and_instances exact htopIff.mp htop
     exact WithTop.ne_top_iff_exists.1 hne |>.imp fun r hr => hr.symm
   -- the opposite factor pair and its reflection
   let m : normalizerPoints iS := ⟨g' * g * g'', hm⟩
@@ -160,7 +166,10 @@ theorem unramifiedFixedOpposite_core
   have hzg : φ z a g = 0 := by
     rw [hφz, RootFunctionFamily.vadd_apply, hr, hv, ← WithTop.coe_add, add_neg_cancel,
       WithTop.coe_zero]
-  have hWz : m • φ z = φ z := hW z hz a ha g hg hg1 g' hg' g'' hg'' hm hzg
+  have hWz : m • φ z = φ z := by
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact hW z hz a ha g hg hg1 g' hg' g'' hg'' hm hzg
   -- the wall point of `g'`
   have hna0 : -a ≠ 0 := neg_ne_zero.2 ha0
   obtain ⟨v', hv'⟩ := exists_eval_eq_of_ne_zero hS hna0 (-r')
@@ -168,11 +177,15 @@ theorem unramifiedFixedOpposite_core
   have hzg' : φ z' (-a) g' = 0 := by
     rw [hφz', RootFunctionFamily.vadd_apply, hr', hv', ← WithTop.coe_add, add_neg_cancel,
       WithTop.coe_zero]
-  have hWz' := hW z' hz' (-a) hna g' hg' hg'1 _ hq1 g hq2 hqm hzg'
+  have hWz' :
+      (⟨(m : rationalPoints G) * g'' * (m : rationalPoints G)⁻¹ * g' * g, hqm⟩ :
+        normalizerPoints iS) • φ z' = φ z' := by
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact hW z' hz' (-a) hna g' hg' hg'1 _ hq1 g hq2 hqm hzg'
   have hmm : (⟨(m : rationalPoints G) * g'' * (m : rationalPoints G)⁻¹ * g' * g, hqm⟩ :
       normalizerPoints iS) = m := Subtype.ext hqprod
   rw [hmm] at hWz'
-  change m • φ z' = φ z' at hWz'
   -- compare the two invariances
   have hφzz : φ z' = (v' - v) +ᵥ φ z := by
     rw [hφz', hφz, vadd_vadd, sub_add_cancel]
@@ -186,11 +199,11 @@ theorem unramifiedFixedOpposite_core
     rw [eval_neg_char] at h
     linarith
   rw [map_sub, hv'a, hv] at hw0
-  change φ x (-a) g' + φ x a g = 0
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances change φ x (-a) g' + φ x a g = 0
   rw [hr, hr', ← WithTop.coe_add, ← WithTop.coe_zero, WithTop.coe_inj]
   linarith
 
-set_option maxHeartbeats 8000000 in
 /-- `UnramifiedFixedWallInvarianceStatement` for fixed data, with explicit binders. -/
 theorem unramifiedFixedWallInvariance_apply
     (hW : UnramifiedFixedWallInvarianceStatement.{u})
@@ -223,8 +236,12 @@ theorem unramifiedFixedWallInvariance_apply
               ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) =
             torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
               hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem z.mem)
-              ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) :=
-  hW F G hG S iS hiS T iT f hf hiT hE D C hDC z hz
+              ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) := by
+  rename_i fieldF valF topF localF affine smooth monoS monoT
+  unfold UnramifiedFixedWallInvarianceStatement at hW
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      exact @hW F fieldF valF topF localF G hG S iS hiS T iT f hf hiT hE D C hDC z hz
 
 /-- **The reduction of V 5 at the Galois-fixed points to the wall invariance of `m(u)`.**
 Internal proposition naming the implication proved below (KP Corollary 9.4.10 from the last
@@ -232,23 +249,26 @@ assertion of Proposition 9.4.9). Neither side is asserted. -/
 def UnramifiedFixedOppositeReductionStatement : Prop :=
   UnramifiedFixedWallInvarianceStatement.{u} → UnramifiedFixedOppositeStatement.{u}
 
-set_option maxHeartbeats 8000000 in
 /-- **V 5 at the Galois-fixed points from the wall invariance of `m(u)`** (KP Corollary
 9.4.10 from the last assertion of Proposition 9.4.9). -/
 theorem unramifiedFixedOpposite_of_wallInvariance
     (hW : UnramifiedFixedWallInvarianceStatement.{u}) :
     UnramifiedFixedOppositeStatement.{u} := by
-  intro F _ _ _ _ G hG S iS hiS T iT f hf
-  let : IsAffineHom G.X.hom := hG.isAffineHom
-  let : Smooth G.X.hom := hG.smooth
-  have := mono_of_isMaximalSplitTorus hiS
+  intro F fieldF valF topF localF G hG S iS hiS T iT f hf
+  let affine : IsAffineHom G.X.hom := hG.isAffineHom
+  let smooth : Smooth G.X.hom := hG.smooth
+  have monoS := mono_of_isMaximalSplitTorus hiS
   intro hiT
-  have : Mono ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
+  have monoT : Mono ((GroupScheme.baseChange
+    (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
     mono_of_isMaximalSplitTorus hiT
   intro hE D C hDC fixed φ x hx
-  exact unramifiedFixedOpposite_core F G S iS hiS T iT f hf hiT hE D
-    (fun z hz => unramifiedFixedWallInvariance_apply hW F G hG S iS hiS T iT f hf hiT hE D C hDC
-      z hz) x hx
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      exact @unramifiedFixedOpposite_core F fieldF valF topF localF G affine smooth
+        S iS hiS monoS T iT f hf hiT monoT hE D
+        (fun z hz => @unramifiedFixedWallInvariance_apply hW F fieldF valF topF localF G hG
+          affine smooth S iS hiS monoS T iT f hf hiT monoT hE D C hDC z hz) x hx
 
 /-- The proposition `UnramifiedFixedOppositeReductionStatement` holds. -/
 theorem unramifiedFixedOppositeReduction : UnramifiedFixedOppositeReductionStatement.{u} :=

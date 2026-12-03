@@ -16,7 +16,7 @@ open CategoryTheory AlgebraicGeometry Topology MeasureTheory
 open scoped CategoryTheory.MonObj NNReal
 
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 400000
 
 namespace Langlands.GroupScheme.Dynamic
 
@@ -95,45 +95,35 @@ theorem affineRationalPoint_nonarchimedeanGroup
 variable (G : GroupScheme (Spec (CommRingCat.of k)))
   [IsAffineHom G.X.hom] [Smooth G.X.hom]
 
-/-- The forward Haar factor on the actual common positive intersection is
-the absolute determinant of the actual common-centralizer action. -/
-theorem unipotentIntersectionHaarDeterminant :
-    letI : TopologicalSpace (RationalPoint k G.X) := pointTopology
-    ∀ [LocallyCompactSpace (RationalPoint k G.X)]
-      [NonarchimedeanGroup (RationalPoint k G.X)] [T2Space (RationalPoint k G.X)]
-      (chi psi : (Gm (Spec (CommRingCat.of k))).toGrp ⟶ G)
-      (_hchi : SubgroupFunctor.range chi ≤ Dynamic.centralizer psi)
-      {Z U : GroupScheme (Spec (CommRingCat.of k))} (iZ : Z ⟶ G) {iU : U ⟶ G}
-      (hZ : SubgroupFunctor.range iZ ≤ Dynamic.centralizer chi)
-      (hZ' : SubgroupFunctor.range iZ ≤ Dynamic.centralizer psi)
-      (hU : (Dynamic.unipotent chi ⊓ Dynamic.unipotent psi).IsRepresentedBy iU)
-      [IsAffine Z.X.left] [IsAffineHom U.X.hom]
-      {d : ℕ} (c : Lie.FiniteCoordinates U d)
-      (hUc : IsClosed ((Dynamic.unipotent chi ⊓ Dynamic.unipotent psi).carrier
-        (Over.mk (𝟙 _)) : Set (RationalPoint k G.X))) (m : rationalPoints Z),
-      (centralizingUnipotentIntersectionHaarCharacter chi psi iZ hZ hZ' hUc m : ℝ≥0) =
-        distribHaarChar k (rationalCharacterEval
-          ((Dynamic.centralizingUnipotentIntersectionAction
-            chi psi iZ hZ hZ' hU).determinantCharacter c) m) := by
-  intro _ _ _ chi psi hchi Z U iZ iU hZ hZ' hU _ _ d c hUc m
-  let : T2Space k := BruhatTits.localField_t2Space k
+omit [ValuativeRel k] [TopologicalSpace k] [IsNonarchimedeanLocalField k] in
+/-- A smooth affine ambient group presents the common positive subgroup as the
+unipotent subgroup of one cocharacter and induces the same action on it. -/
+private theorem exists_intersectionHaarModel
+    (chi psi : (Gm (Spec (CommRingCat.of k))).toGrp ⟶ G)
+    (hchi : SubgroupFunctor.range chi ≤ Dynamic.centralizer psi)
+    {Z U : GroupScheme (Spec (CommRingCat.of k))} (iZ : Z ⟶ G) {iU : U ⟶ G}
+    (hZ : SubgroupFunctor.range iZ ≤ Dynamic.centralizer chi)
+    (hZ' : SubgroupFunctor.range iZ ≤ Dynamic.centralizer psi)
+    (hU : (Dynamic.unipotent chi ⊓ Dynamic.unipotent psi).IsRepresentedBy iU) :
+    ∃ (A : GroupScheme (Spec (CommRingCat.of k))) (_ : IsAffineHom A.X.hom)
+      (_ : Smooth A.X.hom) (chiA : (Gm (Spec (CommRingCat.of k))).toGrp ⟶ A)
+      (jU : U ⟶ A) (jZ : Z ⟶ A) (hUA : (Dynamic.unipotent chiA).IsRepresentedBy jU)
+      (hZA : SubgroupFunctor.range jZ ≤ Dynamic.centralizer chiA),
+      IsClosedSubgroup jU ∧ IsClosedSubgroup iU ∧
+      Dynamic.centralizingUnipotentAction chiA jZ hZA hUA =
+        Dynamic.centralizingUnipotentIntersectionAction chi psi iZ hZ hZ' hU := by
   have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
-  let _ : TopologicalSpace (RationalPoint k G.X) := pointTopology
-  let M := Dynamic.Affine.centralizerScheme psi
-  let iM := Dynamic.Affine.centralizerHom psi
-  have hM : (Dynamic.centralizer psi).IsRepresentedBy iM :=
-    Dynamic.Affine.isRepresentedBy_centralizerHom psi
-  have hMc : IsClosedSubgroup iM := Dynamic.Affine.isClosedSubgroup_centralizerHom psi
+  obtain ⟨M, iM, hM, hMc⟩ : (Dynamic.centralizer psi).IsClosedRepresentable :=
+    ⟨_, _, Dynamic.Affine.isRepresentedBy_centralizerHom psi,
+      Dynamic.Affine.isClosedSubgroup_centralizerHom psi⟩
   have : IsAffineHom M.X.hom := hMc.isAffineHom
   have : IsAffine M.X.left := isAffine_of_isAffineHom M.X.hom
   have : Smooth M.X.hom := (dynamicSmooth k G psi M iM).2.1 hM
   let chiM : (Gm (Spec (CommRingCat.of k))).toGrp ⟶ M := hM.factorHom chi hchi
   have hchiM : chiM ≫ iM = chi := hM.factorHom_comp chi hchi
-  let H := Dynamic.Affine.centralizerScheme chiM
-  let iHM := Dynamic.Affine.centralizerHom chiM
-  have hHM : (Dynamic.centralizer chiM).IsRepresentedBy iHM :=
-    Dynamic.Affine.isRepresentedBy_centralizerHom chiM
-  have hHMc : IsClosedSubgroup iHM := Dynamic.Affine.isClosedSubgroup_centralizerHom chiM
+  obtain ⟨H, iHM, hHM, hHMc⟩ : (Dynamic.centralizer chiM).IsClosedRepresentable :=
+    ⟨_, _, Dynamic.Affine.isRepresentedBy_centralizerHom chiM,
+      Dynamic.Affine.isClosedSubgroup_centralizerHom chiM⟩
   have : IsAffineHom H.X.hom := hHMc.isAffineHom
   have : IsAffine H.X.left := isAffine_of_isAffineHom H.X.hom
   have : Smooth H.X.hom := (dynamicSmooth k M chiM H iHM).2.1 hHM
@@ -159,11 +149,9 @@ theorem unipotentIntersectionHaarDeterminant :
   have hchiH : chiH ≫ iH = chi := by
     change chiH ≫ iHM ≫ iM = chi
     rw [← Category.assoc, hHM.factorHom_comp chiM (Dynamic.range_le_centralizer chiM), hchiM]
-  let N := Dynamic.Affine.unipotentScheme psi
-  let iN := Dynamic.Affine.unipotentHom psi
-  have hN : (Dynamic.unipotent psi).IsRepresentedBy iN :=
-    Dynamic.Affine.isRepresentedBy_unipotentHom psi
-  have hNc : IsClosedSubgroup iN := Dynamic.Affine.isClosedSubgroup_unipotentHom psi
+  obtain ⟨N, iN, hN, hNc⟩ : (Dynamic.unipotent psi).IsClosedRepresentable :=
+    ⟨_, _, Dynamic.Affine.isRepresentedBy_unipotentHom psi,
+      Dynamic.Affine.isClosedSubgroup_unipotentHom psi⟩
   have : IsAffineHom N.X.hom := hNc.isAffineHom
   have : IsAffine N.X.left := isAffine_of_isAffineHom N.X.hom
   have : Smooth N.X.hom := (dynamicSmooth k G psi N iN).2.2 hN
@@ -202,6 +190,37 @@ theorem unipotentIntersectionHaarDeterminant :
   have hZA : SubgroupFunctor.range jZ ≤ Dynamic.centralizer chiA :=
     AutomorphicAction.range_comp_semidirectInr_le_centralizer_of_central a chiH
       (Dynamic.centralizer_factor_eq_top chi iH hH hHc chiH hchiH) fZ
+  exact ⟨A, inferInstance, inferInstance, chiA, jU, jZ, hUA, hZA, hUAc, hiUc,
+    Dynamic.semidirectUnipotentIntersectionAction_eq
+      chi psi iH hH hH' hHc hN hNc chiH hchiH hU fU hfU fZ iZ hZ hZ' hfZ⟩
+
+/-- The forward Haar factor on the actual common positive intersection is
+the absolute determinant of the actual common-centralizer action. -/
+theorem unipotentIntersectionHaarDeterminant :
+    letI : TopologicalSpace (RationalPoint k G.X) := pointTopology
+    ∀ [LocallyCompactSpace (RationalPoint k G.X)]
+      [NonarchimedeanGroup (RationalPoint k G.X)] [T2Space (RationalPoint k G.X)]
+      (chi psi : (Gm (Spec (CommRingCat.of k))).toGrp ⟶ G)
+      (_hchi : SubgroupFunctor.range chi ≤ Dynamic.centralizer psi)
+      {Z U : GroupScheme (Spec (CommRingCat.of k))} (iZ : Z ⟶ G) {iU : U ⟶ G}
+      (hZ : SubgroupFunctor.range iZ ≤ Dynamic.centralizer chi)
+      (hZ' : SubgroupFunctor.range iZ ≤ Dynamic.centralizer psi)
+      (hU : (Dynamic.unipotent chi ⊓ Dynamic.unipotent psi).IsRepresentedBy iU)
+      [IsAffine Z.X.left] [IsAffineHom U.X.hom]
+      {d : ℕ} (c : Lie.FiniteCoordinates U d)
+      (hUc : IsClosed ((Dynamic.unipotent chi ⊓ Dynamic.unipotent psi).carrier
+        (Over.mk (𝟙 _)) : Set (RationalPoint k G.X))) (m : rationalPoints Z),
+      (centralizingUnipotentIntersectionHaarCharacter chi psi iZ hZ hZ' hUc m : ℝ≥0) =
+        distribHaarChar k (rationalCharacterEval
+          ((Dynamic.centralizingUnipotentIntersectionAction
+            chi psi iZ hZ hZ' hU).determinantCharacter c) m) := by
+  intro _ _ _ chi psi hchi Z U iZ iU hZ hZ' hU _ _ d c hUc m
+  let : T2Space k := BruhatTits.localField_t2Space k
+  have : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
+  let _ : TopologicalSpace (RationalPoint k G.X) := pointTopology
+  obtain ⟨A, hAa, hAs, chiA, jU, jZ, hUA, hZA, hUAc, hiUc, hb⟩ :=
+    exists_intersectionHaarModel G chi psi hchi iZ hZ hZ' hU
+  have : IsAffine A.X.left := isAffine_of_isAffineHom A.X.hom
   let _ : TopologicalSpace (RationalPoint k A.X) := pointTopology
   have : IsTopologicalGroup (RationalPoint k A.X) := rationalPoint_isTopologicalGroup k A
   have : LocallyCompactSpace (RationalPoint k A.X) := rationalPoint_locallyCompactSpace k A
@@ -211,13 +230,7 @@ theorem unipotentIntersectionHaarDeterminant :
   have hUAclosed : IsClosed (UA : Set (RationalPoint k A.X)) :=
     isClosed_rationalPoint_subgroup k (Dynamic.unipotent chiA) jU hUA hUAc
   let b := Dynamic.centralizingUnipotentAction chiA jZ hZA hUA
-  have hb : b = Dynamic.centralizingUnipotentIntersectionAction chi psi iZ hZ hZ' hU :=
-    Dynamic.semidirectUnipotentIntersectionAction_eq
-      chi psi iH hH hH' hHc hN hNc chiH hchiH hU fU hfU fZ iZ hZ hZ' hfZ
   have h := smoothAffineCentralizingUnipotentHaarDeterminant A chiA jZ hZA hUA c hUAclosed m
-  change (HaarModulus.closedNormalizerCharacter UA hUAclosed
-    (Dynamic.centralizingUnipotentNormalizerHom chiA jZ hZA m) : ℝ≥0) =
-      distribHaarChar k (rationalCharacterEval (b.determinantCharacter c) m) at h
   rw [hb] at h
   let UG := (Dynamic.unipotent chi ⊓ Dynamic.unipotent psi).carrier (Over.mk (𝟙 _))
   let _ : TopologicalSpace (RationalPoint k U.X) := pointTopology
@@ -250,7 +263,7 @@ theorem unipotentIntersectionHaarDeterminant :
       change eA.symm (eA (b.act m (eA.symm x))) ≫ iU.hom.hom =
         (gg : RationalPoint k G.X) * (eA.symm x ≫ iU.hom.hom) *
           (gg : RationalPoint k G.X)⁻¹
-      rw [ContinuousMulEquiv.symm_apply_apply, hb,
+      rw [ContinuousMulEquiv.symm_apply_apply, show b = _ from hb,
         Dynamic.centralizingUnipotentIntersectionAction_act_comp]
       rfl)
   change (HaarModulus.closedNormalizerCharacter UG hUc gg : ℝ≥0) = _

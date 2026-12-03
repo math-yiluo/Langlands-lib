@@ -65,12 +65,12 @@ square gives `HasGaloisResidueImageCompatibility` for the actual all-test
 images of incident facets. These maps use the original fixed-facet residue
 comparison and the canonical residue coefficient action.
 
-Finally, the proof obtains actual component recovery from the published
-`exists_unramifiedFixedFacetRecovery`. It selects a downstairs quotient using
+The final existence proof eliminates the witnesses from
+`exists_unramifiedFixedFacetRecovery` and the nonempty recovery. It then
+eliminates `exists_downstairsQuotient`, which applies
 `SpecialFibreQuotientData.exists_isReductiveQuotient` over the perfect original
-residue field, then combines validity, the coefficient square and image
-covariance. A private helper isolates quotient selection from the large
-fixed-facet context; this does not add a mathematical hypothesis.
+residue field. For the resulting witnesses it combines downstairs and upstairs
+validity, the coefficient square and image covariance.
 
 The direct Library inputs are `UnramifiedRecoveredFacetMaps`,
 `ReductiveQuotientExistence`, `SeparableUnipotentRadicalProof`,
