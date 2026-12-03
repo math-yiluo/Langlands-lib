@@ -25,7 +25,9 @@ radical kernel, surjective reduction to finite reductive points, the
 quotient equivalence, inflation and smooth compact induction. For
 finite-dimensional complex inducing representations it identifies the
 space of intertwiners with the equivariant kernels supported on finitely
-many double cosets. `availableMaximalProP` applies to the same assignment
+many double cosets. `constructedDepthZeroConsumer` proves these
+conclusions together with unramified descent for the datum of one
+valid assignment. `availableMaximalProP` applies to the same assignment
 by `IsValid.isAvailableFor`. It gives the four facet conclusions of
 corrected Proposition 13.5.2, with maximality and normalizers taken in
 \(G(F)^0\).
@@ -5150,7 +5152,10 @@ the end records the status at an earlier Library snapshot.
         "Langlands.BruhatTits.IntegralModels.isOpen_generalLinearIwahoriPositivePoints",
         "Langlands.BruhatTits.IntegralModels.isCompact_generalLinearIwahoriPositivePoints",
         "Langlands.Geometry.Building.DepthZeroConsumerStatement",
-        "Langlands.Geometry.Building.depthZeroConsumer"
+        "Langlands.Geometry.Building.depthZeroConsumer",
+        "Langlands.Geometry.Building.ConstructedDepthZeroConsumerStatement",
+        "Langlands.Geometry.Building.constructedDepthZeroConsumer",
+        "Langlands.Geometry.Building.ParahoricBuildingData.positivePoints_eq_minimalCongruentMoyPrasadPlus"
       ],
       "modules": [
         "Langlands.BruhatTits.IntegralModels.DepthZeroReduction",
@@ -5179,7 +5184,10 @@ the end records the status at an earlier Library snapshot.
         "Langlands.BruhatTits.IntegralModels.GeneralLinearIwahoriQuotient",
         "Langlands.BruhatTits.IntegralModels.GeneralLinearIwahoriDepthZero",
         "Langlands.Geometry.Building.DepthZero.Statement",
-        "Langlands.Geometry.Building.DepthZero.Proof"
+        "Langlands.Geometry.Building.DepthZero.Proof",
+        "Langlands.Geometry.Building.DepthZero.ConstructedStatement",
+        "Langlands.Geometry.Building.DepthZero.ConstructedProof",
+        "Langlands.Geometry.Building.KPMoyPrasadDepthZeroKernel"
       ],
       "dependencies": [
         "Theorems 8.3.2 and 8.3.13 construct the actual models; Sections 9.2.5–9.2.6 descend them and identify integral points",
@@ -5187,11 +5195,13 @@ the end records the status at an earlier Library snapshot.
         "Corollary 8.4.12 and Section 9.5 identify the actual kernel over k; apply the group first isomorphism theorem",
         "The congruence models and their morphism come from Theorem 8.5.2 and Section 8.5.17, with Chapter 9 descent",
         "Section 13.2.2 separates facet-dependent 0 and 0+ from positive-depth variation, and 13.2.3 uses 9.8.3(2) for the Gamma-invariant group comparison",
-        "Recorded Lean route: surjectivity composes the Henselian lifting theorem IntegralModel.reduction_surjective for the smooth model (the role of 8.1.3) with projectionPoints_surjective. Over a perfect residue field the latter uses a scheme section of the projection, obtained from the published perfectFieldUnipotentSplit and splitUnipotentAffineTorsorStatement, instead of the Galois cohomology of Lemma 2.4.2 and Proposition 2.4.3 (printed p.84 / PDF p.115). The kernel is the radical preimage by construction. Its identification with the Moy–Prasad group P_{x,0+} (Corollary 8.4.12, printed p.306 / PDF p.337, and Section 9.5) and the construction of the actual models, radical and quotient (Theorems 8.3.2 and 8.3.13, Sections 9.2.5–9.2.6) are not formalized.",
+        "Recorded Lean route: surjectivity composes the Henselian lifting theorem IntegralModel.reduction_surjective for the smooth model (the role of 8.1.3) with projectionPoints_surjective. Over a perfect residue field the latter uses a scheme section of the projection, obtained from the published perfectFieldUnipotentSplit and splitUnipotentAffineTorsorStatement, instead of the Galois cohomology of Lemma 2.4.2 and Proposition 2.4.3 (printed p.84 / PDF p.115). The completion certificate uses the facet models and the special-fibre radical and reductive quotient data constructed in unramifiedDescentOfGroupAxioms. There BuildingModelFamily.exists_satisfiesModelAxioms_withBaseChange_of_unramified constructs the models from unramifiedParahoricModel (Theorems 8.3.2 and 8.3.13 over the maximal unramified integers) with unramifiedSmoothModelDescent and unramifiedZeroDescent, as in Sections 9.2.5–9.2.6, and BuildingModelFamily.exists_satisfiesMorphismAxioms_of_unramified chooses for each facet model a reductive quotient of its special fibre by SpecialFibreQuotientData.exists_isReductiveQuotient. On the resulting neutral facet model, depthZeroConsumer identifies the kernel of reduction with the facet radical preimage D.parahoricRadical x. The comparison of a radical preimage with the Moy–Prasad group P_{x,0+} (Corollary 8.4.12, printed p.306 / PDF p.337, and Section 9.5) is the supplied-data entry below. It uses supplied parahoric building data with its apartment axioms and order, and the neutral-model equality D.neutral = P.moyPrasadModel hG hP h x 0 as an additional model comparison premise.",
         "Intertwining source (outside KP): M.-F. Vignéras, Représentations ℓ-modulaires d'un groupe réductif p-adique avec ℓ ≠ p (1996), literature ID provided-74667a7cddb3bdafff85f01c658605ce7d929f6da73950d79457c46bcd761dd4, SHA-256 4d2daeee16515f994dfb04157915179b55b30d5bf2f874a16f13e7cb6fa7d657, I.8.5 at printed pp.67–68 / PDF pp.85–86, with I.8.1–I.8.2 at printed pp.64–65 / PDF pp.82–83 and the proof of I.8.3 at printed p.66 / PDF p.84. I.8.5 identifies Hom(ind_{G,K} σ, ind_{G,H} π), for open K and σ of finite type, with the covariant functions supported on finitely many double cosets HgK. The kernel statement drops finite type and compactness and uses the per-vector support condition of the source's proof; the double-coset statement parametrizes kernels by their values at double-coset representatives, as in the proof of I.8.3, with per-vector finiteness, a form derived for this unit; the finite-type statement recovers I.8.5 a) for compact open H. Only the case K = H is stated; compactness of H replaces compactness modulo the centre.",
-        "The theorem Langlands.Geometry.Building.depthZeroConsumer proves DepthZeroConsumerStatement. It uses the neutral facet model and its quotient, with the model point topology and the perfect finite residue field. It identifies the parahoric with the zero-fixer, proves compact openness, and gives the normal compact open kernel, the surjective reduction and the quotient equivalence respecting representatives. Inflation and compact induction use that reduction, and the linear kernel map is injective with image the equivariant functions of finite double-coset support. The completion certificate supplies the group axioms through IsAvailableFor.groupAxioms."
+        "The theorem Langlands.Geometry.Building.depthZeroConsumer proves DepthZeroConsumerStatement. It uses the neutral facet model and its quotient, with the model point topology and the perfect finite residue field. It identifies the parahoric with the zero-fixer, proves compact openness, and gives the normal compact open kernel, the surjective reduction and the quotient equivalence respecting representatives. Inflation and compact induction use that reduction, and the linear kernel map is injective with image the equivariant functions of finite double-coset support. The completion certificate supplies the group axioms through IsAvailableFor.groupAxioms.",
+        "ConstructedDepthZeroConsumerStatement asserts one KPBuildingAssignment with IsValid whose datum, for every nonarchimedean local field F in universe u and connected reductive affine F-group scheme G, satisfies both SatisfiesUnramifiedDescent and DepthZeroConclusions. The theorem constructedDepthZeroConsumer proves it. It takes the assignment, its validity and its descent theorem from bruhatTitsCompletionCertificate, projects SatisfiesGroupAxioms for the datum through IsValid.isAvailableFor and IsAvailableFor.groupAxioms, and applies depthZeroConsumer to that same datum. On that datum it gives unramified descent, surjective reduction of each facet parahoric with kernel the facet radical preimage D.parahoricRadical x, the quotient by that preimage, inflation, smooth compact induction and the intertwiner kernels. Its kernel conclusion is stated for D.parahoricRadical x; the comparison with P_{x,0+} is the supplied-data entry below, with its neutral-model premise.",
+        "Supplied parahoric building data. For ParahoricBuildingData P of an affine group scheme G over a nonarchimedean local field F, with hG : MoyPrasadModelStatement, the apartment axioms hP and an order h : P.MinimalCongruentCentralizerOrder, ParahoricBuildingData.positivePoints_eq_minimalCongruentMoyPrasadPlus proves Q.positivePoints = P.minimalCongruentMoyPrasadPlus h x 0 for every apartment point x, every RelativeComponentModelData D over the integers of F with D.neutral equal to the constructed depth-zero model P.moyPrasadModel hG hP h x 0, and every Q with Q.IsReductiveQuotient. With ker_parahoricReduction, the kernel of parahoric reduction on these models is the strict positive Moy–Prasad group, the kernel assertion of this section. The proof reflects integral points at each positive depth from the maximal unramified integers, where the radical preimage is the strict positive group by Corollary 8.5.13. The theorem's parameters are the supplied data P, hP, h and x, and the neutral-model equality hD enters as an additional model comparison premise."
       ],
-      "consumer_or_regression": "The facet consumer handles finite reductive points, smooth inflation and compact induction, and finite-dimensional intertwiners. Its GL_N vertex and chamber targets compare the facet quotients with the standard integral model and the Iwahori model respectively. The stated Lean proof covers the local-field rational-point and representation conclusions. The source also describes the group-scheme cokernel and the rational-point comparison over K.",
+      "consumer_or_regression": "The facet consumer handles finite reductive points, smooth inflation and compact induction, and finite-dimensional intertwiners. Its GL_N vertex and chamber targets compare the facet quotients with the standard integral model and the Iwahori model respectively. For each facet of a group-valid datum, depthZeroConsumer proves surjective reduction with kernel the facet radical preimage, the quotient by that preimage and the representation conclusions; the proved status of this row refers to these facet-datum conclusions. constructedDepthZeroConsumer proves unramified descent and the same conclusions on the datum of one valid assignment, whose facet models and reductive quotients are those constructed in unramifiedDescentOfGroupAxioms. For supplied parahoric building data, ParahoricBuildingData.positivePoints_eq_minimalCongruentMoyPrasadPlus proves the kernel equality with P_{x,0+}, with the neutral-model equality D.neutral = P.moyPrasadModel hG hP h x 0 as an additional model comparison premise. The source also describes the group-scheme cokernel and the rational-point comparison over K; these remain distinct source assertions.",
       "formal_status": "proved",
       "publication_commits": [
         "7047367a78583edbe335517824e30403414aa3f0",
@@ -5213,7 +5223,9 @@ the end records the status at an earlier Library snapshot.
         "fab9caeae532b7a65e67e702bcab72d3194371ae",
         "0b7bb3fdbe6e0386b666b6b099a3bc9cd3ad7e18",
         "b3dcc8cc4c93f1140c6b34374f589ccc637a1a22",
-        "be45b656851f6de76d62d52bac606a01769d968c"
+        "be45b656851f6de76d62d52bac606a01769d968c",
+        "5e3602fa1d6fe3e43356c4d1e441bb3ff105682a",
+        "4cd55c2fb0d1553ee91baa5728dd9631230b8336"
       ],
       "axiom_reports": [
         {
@@ -5935,6 +5947,24 @@ the end records the status at an earlier Library snapshot.
           "declaration": "Langlands.Geometry.Building.depthZeroConsumer",
           "axioms": ["propext", "Classical.choice", "Quot.sound"],
           "scope": "Declaration inspection on 2026-11-27 at Library commit 2f86a99eb5616254ac5b9c399603c9bbbea15f7a. The theorem has universe parameter u and type DepthZeroConsumerStatement.{u}."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.constructedDepthZeroConsumer",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report for the exact theorem at Library commit 2e3d392ea72615a11627ea1279b79b719bf235ac. The Lean source and its paired Markdown match the pair first published at 4cd55c2fb0d1553ee91baa5728dd9631230b8336."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.ParahoricBuildingData.positivePoints_eq_minimalCongruentMoyPrasadPlus",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report for the theorem at Library commit 2e3d392ea72615a11627ea1279b79b719bf235ac. The module KPMoyPrasadDepthZeroKernel and its paired Markdown match the pair first published at 4cd55c2fb0d1553ee91baa5728dd9631230b8336."
         }
       ],
       "external_code": []
@@ -6828,7 +6858,7 @@ the end records the status at an earlier Library snapshot.
         "Recorded Lean scope (residue equivariance, KPLieGradedResidue): under the hypotheses of the graded residue equivalence in the Section 13.3.1 row, dualGradedLieLinearEquiv_dualGradedAdjoint shows that for g in filtrationStabilizer x the equivalence carries the coadjoint action on the dual grade at r to the contragredient of the graded adjoint action at -r. This is equivariance for the rational-point stabilizer only.",
         "Recorded Lean scope (dual transfer and invariance): actsTriviallyOnDualGraded_of_lieFiltrationPlusReal_le transfers N-triviality at Lie depth -r to dual depth r if g_{x,s+} ≤ g_{x,-r} for some s < -r. Periodicity and IsLeftContinuousAt at -r suffice; actsTriviallyOnDualGraded_of_oppositePairs obtains that premise by the Section 13.3.1 criterion. The residue pairing obeys gradedLieDualPairing_gradedAdjoint under IsPeriodic for elements of filtrationStabilizer x acting coadjointly on g^*_{x,r} and adjointly on the opposite-depth graded Lie piece.",
         "Recorded Lean scope on rational points. F is a nonarchimedean local field, K = inertiaFixedField F, G is an affine F-group scheme and P is supplied ParahoricBuildingData for G satisfying the apartment axioms hP. The chosen models use the minimal congruent filtration and an order proof h : P.MinimalCongruentCentralizerOrder. MoyPrasadLieGradedActionStatement takes hZ, hU and hOrder as in the intrinsic-span statement of Section 13.3.3. For each apartment point it gives P_{x,0} contained in filtrationStabilizer, normality of P_{x,0+}.subgroupOf P_{x,0}, and triviality of P_{x,0+} on the Lie and dual grades of the constructed LieFiltrationData at each real depth. The proof supplies the model existence theorem internally.",
-        "Algebraic scope of the separate proposition MoyPrasadReductiveQuotientGradedRepresentationStatement. With hG and a supplied relative-component datum and reductive quotient as in Section 13.3.2, and hZ, hU and hOrder as in Section 13.3.3, it asks for the equality of Q.positivePoints with P_{x,0+}, periodicity, and finite residue-field coordinates for each Lie and dual grade with a matrix representation of Q.quotient on those coordinates. For filtration-stabilizing rational points identified with neutral-model integral points, it asks that the graded action be the matrix action after reduction. This entry records the algebraic proposition as a statement."
+        "Algebraic scope of the separate proposition MoyPrasadReductiveQuotientGradedRepresentationStatement. With hG and a supplied relative-component datum and reductive quotient as in Section 13.3.2, and hZ, hU and hOrder as in Section 13.3.3, it asks for the equality of Q.positivePoints with P_{x,0+}, periodicity, and finite residue-field coordinates for each Lie and dual grade with a matrix representation of Q.quotient on those coordinates. For filtration-stabilizing rational points identified with neutral-model integral points, it asks that the graded action be the matrix action after reduction. The theorem moyPrasadReductiveQuotientGradedRepresentation proves this proposition at universe u. Its hypotheses hG, hZ, hU and hOrder are the published statements proved by moyPrasadModel, centralizerModel, affineRootGroupModel and minimalCongruentOrder; P, hP and h remain supplied apartment data."
       ],
       "conclusion": "Conjugation by the connected parahoric model induces actions on the Lie and dual lattices. On their strict graded pieces g_{x,r}/g_{x,r+} and g^*_{x,r}/g^*_{x,r+}, these induce genuine f-rational representations of Gred_x. Factorization through the reductive quotient and preservation of the lattices are part of the conclusion, not structure fields to assume.",
       "lean_declarations": [
@@ -6846,7 +6876,10 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.ParahoricBuildingData.LieFiltrationData.dualGradedLieLinearEquiv_dualGradedAdjoint",
         "Langlands.Geometry.Building.MoyPrasadLieGradedActionStatement",
         "Langlands.Geometry.Building.MoyPrasadReductiveQuotientGradedRepresentationStatement",
-        "Langlands.Geometry.Building.moyPrasadLieGradedAction"
+        "Langlands.Geometry.Building.moyPrasadLieGradedAction",
+        "Langlands.Geometry.Building.ParahoricBuildingData.moyPrasadGradedLieRepresentation",
+        "Langlands.Geometry.Building.ParahoricBuildingData.moyPrasadGradedDualRepresentation",
+        "Langlands.Geometry.Building.moyPrasadReductiveQuotientGradedRepresentation"
       ],
       "modules": [
         "Langlands.GroupScheme.IntegralModel.LieLatticeAdjoint",
@@ -6855,7 +6888,11 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.KPLieGradedPairing",
         "Langlands.Geometry.Building.KPLieGradedResidue",
         "Langlands.Geometry.Building.KPMoyPrasadLieGradedStatements",
-        "Langlands.Geometry.Building.KPMoyPrasadLieGradedActionProof"
+        "Langlands.Geometry.Building.KPMoyPrasadLieGradedActionProof",
+        "Langlands.Geometry.Building.KPMoyPrasadDepthZeroKernel",
+        "Langlands.Geometry.Building.KPMoyPrasadGradedLieComparison",
+        "Langlands.Geometry.Building.KPMoyPrasadGradedDualComparison",
+        "Langlands.Geometry.Building.KPMoyPrasadReductiveQuotientGradedRepresentationProof"
       ],
       "dependencies": [
         "Proposition 13.2.5 gives normality over K; Corollary 2.10.10 extends the actual conjugation action to integral models",
@@ -6864,9 +6901,11 @@ the end records the status at an earlier Library snapshot.
         "Recorded Lean construction: the proof of map_adjoint_lieLattice identifies the generic points of integral sections (IntegralModel.sectionsCoeffEquiv_integralPointMap) and proves IntegralModel.lieMap_adjoint, that lieMap intertwines the adjoint action of an integral section on the Lie algebra of the model with GenericLie.adjoint of its generic point; IntegralModel.adjoint_mem_lieLattice and the inverse point give both inclusions.",
         "Recorded Lean construction: restriction and descent of GenericLie.adjoint and the inverse-transpose coadjoint dual to the grade use the stabilizer inclusion. QuotientGroup.lift uses the respective normal-subgroup kernel premise. The dual transfer evaluates X on Ad(n^{-1})Y - Y and uses the maximal-ideal pairing on g_{x,(-r)+}. The pairing invariance uses cancellation of Ad(g^{-1}) with Ad(g).",
         "The proof of moyPrasadLieGradedAction extends conjugation by each parahoric point to a morphism of the chosen model using the unramified point comparison. The descended commutator bound gives normality. The congruence–Lie comparison turns the bound into a positive depth gain for each P_{x,0+} element. The periodic Lie filtration and the dual evaluation identity give triviality on the respective grades. The simultaneous reduction-kernel and group-scheme representation conclusions belong to the separate algebraic proposition.",
-        "Release 1 constructions, the corrected Theorem 9.2.7 certificate and the inflation/compact-induction consumer remain prerequisites for positive-depth implementation. A source row supplies no release or formal acceptance."
+        "Release 1 constructions, the corrected Theorem 9.2.7 certificate and the inflation/compact-induction consumer remain prerequisites for positive-depth implementation. A source row supplies no release or formal acceptance.",
+        "The proof of moyPrasadReductiveQuotientGradedRepresentation takes the kernel equality from ParahoricBuildingData.positivePoints_eq_minimalCongruentMoyPrasadPlus and periodicity from moyPrasadLiePeriodic. At nonnegative depth r, conjugation extends to an action of the depth-zero model on the depth-r model, by the integral-point criterion of Corollary 2.10.10 and Proposition 13.2.5(2),(4). Its special-fibre differential stabilizes the sum of the tangent images from the deeper models, and projected reduction identifies the quotient by that sum with the residue Lie grade. The extended commutator shows that points of positive depth act trivially on that quotient.",
+        "Geometric points of the unipotent radical lift by smoothness over the maximal unramified integers to sections of positive depth. Hence the scheme action is trivial on the radical and descends through Q.projection, by faithfully flat descent, to a morphism from Q.quotient to a general linear group scheme (ParahoricBuildingData.moyPrasadGradedLieRepresentation). Multiplication by a uniformizer power gives every real depth. The residue pairing with the opposite-depth Lie grade, under left continuity and the lattice property at -r, gives the dual grade as the contragredient (ParahoricBuildingData.moyPrasadGradedDualRepresentation)."
       ],
-      "consumer_or_regression": "Use the rational parahoric quotient for graded adjoint and coadjoint action and pairing-equivariance tests. The algebraic instability targets need an action of the reductive quotient group scheme on the residue-field grades.",
+      "consumer_or_regression": "Use the rational parahoric quotient for graded adjoint and coadjoint action and pairing-equivariance tests. For the algebraic instability targets, moyPrasadReductiveQuotientGradedRepresentation gives actions of the reductive quotient group scheme on the residue-field Lie and dual grades in finite coordinates, compatible with the rational-point actions through parahoric reduction.",
       "formal_status": "conditional",
       "publication_commits": [
         "9e39a73d21bd6ed6fac00b01cc5e01c0db5d105b",
@@ -6874,7 +6913,8 @@ the end records the status at an earlier Library snapshot.
         "6e9e589baa721ce995563f73f648b6f4e45718a1",
         "2d12bd934a2a0da7808014bfe52c6d67fde3eb62",
         "bd9522d2c8fd786f09007fc50b82450918903293",
-        "5e3602fa1d6fe3e43356c4d1e441bb3ff105682a"
+        "5e3602fa1d6fe3e43356c4d1e441bb3ff105682a",
+        "4cd55c2fb0d1553ee91baa5728dd9631230b8336"
       ],
       "axiom_reports": [
         {
@@ -6945,6 +6985,15 @@ the end records the status at an earlier Library snapshot.
             "Quot.sound"
           ],
           "scope": "Lean axiom report for the exact theorem at Library commit 5e3602fa1d6fe3e43356c4d1e441bb3ff105682a. The Lean source and its paired Markdown match the first published pair."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.moyPrasadReductiveQuotientGradedRepresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report for the exact theorem at Library commit 2e3d392ea72615a11627ea1279b79b719bf235ac. The Lean source and its paired Markdown match the pair first published at 4cd55c2fb0d1553ee91baa5728dd9631230b8336."
         }
       ],
       "external_code": []
@@ -9260,6 +9309,24 @@ actual building; the dagger model and the product description of the
 kernel have no Lean statement, and `G(K)_{Ω,0+}` itself has no Lean
 definition.
 
+For a point of supplied parahoric building data `P` over a nonarchimedean
+local field, with the apartment axioms and an order
+`h : P.MinimalCongruentCentralizerOrder`, the Library compares the
+radical preimage with the Moy–Prasad group.
+`ParahoricBuildingData.positivePoints_eq_minimalCongruentMoyPrasadPlus`
+takes relative-component data whose neutral model is the constructed
+depth-zero model `P.moyPrasadModel hG hP h x 0` and any reductive
+quotient `Q` of its special fibre. It proves `Q.positivePoints = P_{x,0+}`,
+where `P_{x,0+}` is the union of the groups of strictly positive depth.
+With `ker_parahoricReduction`, the kernel of parahoric reduction on these
+models is `P_{x,0+}`, as in Section 13.2.6. Over the maximal unramified
+integers, Corollary 8.5.13 gives this equality for the radical preimage,
+and the proof reflects integral points at each positive depth. The
+theorem concerns the Moy–Prasad groups of supplied parahoric building
+data, and the equality of the neutral model with
+`P.moyPrasadModel hG hP h x 0` is an additional model comparison
+premise. [Depth-zero kernel](../../Langlands/Geometry/Building/KPMoyPrasadDepthZeroKernel.md).
+
 ## Bundle E: filtrations, comparison alternatives and later instability
 
 This bundle now has eleven rows: Proposition 13.2.5, Sections 13.3.1–4,
@@ -9546,13 +9613,27 @@ additional quasi-split hypothesis. [Intrinsic span](../../Langlands/Geometry/Bui
 uses the constructed `lieFiltrationData` on supplied apartment and
 order data. Congruence commutator bounds give a positive depth gain
 for each element of `P_{x,0+}`. It follows that `P_{x,0}/P_{x,0+}` acts
-on the Lie and dual strict grades. The algebraic form of Section 13.3.4
-has its own proposition, `MoyPrasadReductiveQuotientGradedRepresentationStatement`.
-It asks for the reduction kernel and compatible matrix representations
-of the reductive quotient group scheme on the residue-field grades.
-This algebraic statement supplies the form of action needed for the
-later instability targets. [Graded action on points](../../Langlands/Geometry/Building/KPMoyPrasadLieGradedActionProof.md),
-[algebraic statement](../../Langlands/Geometry/Building/KPMoyPrasadLieGradedStatements.md).
+on the Lie and dual strict grades. [Graded action on points](../../Langlands/Geometry/Building/KPMoyPrasadLieGradedActionProof.md).
+
+The algebraic form of Section 13.3.4 is
+`MoyPrasadReductiveQuotientGradedRepresentationStatement`, and
+`moyPrasadReductiveQuotientGradedRepresentation` proves it for every
+supplied reductive quotient `Q` of the special fibre of the chosen
+depth-zero model. It identifies `Q.positivePoints` with `P_{x,0+}`, the
+kernel assertion of Section 13.2.6 for these models. At every real depth
+it gives finite residue-field coordinates on the Lie and dual grades and
+representations of the group scheme `Q.quotient` in those coordinates.
+For `g ∈ P_{x,0}`, their values at `Q.parahoricReduction g` are the
+graded adjoint and coadjoint actions of `g`. The proof extends
+conjugation to the integral models and differentiates on the special
+fibre. Triviality on the unipotent radical is checked on its geometric
+points, and the action descends through the quotient projection.
+Uniformizer shifts give arbitrary real depths, and the residue pairing
+with the opposite-depth Lie grade gives the dual grades. This is the
+form of action needed for the later instability targets.
+[Algebraic statement](../../Langlands/Geometry/Building/KPMoyPrasadLieGradedStatements.md),
+[proof](../../Langlands/Geometry/Building/KPMoyPrasadReductiveQuotientGradedRepresentationProof.md),
+[depth-zero kernel](../../Langlands/Geometry/Building/KPMoyPrasadDepthZeroKernel.md).
 
 The general interfaces for supplied Lie lattices also give a residue
 pairing at opposite depths `r` and `−r` under periodicity. The lattice

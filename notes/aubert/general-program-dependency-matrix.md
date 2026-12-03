@@ -1,7 +1,7 @@
 # Declaration and dependency matrix for general Aubert duality
 
 The declaration inventory is pinned to Library commit
-`2f926b7b4b36297290113dd0427a66f3baf74cd4`. The [coverage guide](general-program-coverage.md)
+`2e3d392ea72615a11627ea1279b79b719bf235ac`. The [coverage guide](general-program-coverage.md)
 locates the five result families, and the [corrected source map](general-program-source-map.md)
 gives their original-source locators and corrections. The dependency accounts
 below refer to the named proof terms and their paired Markdown. Each cited
@@ -98,17 +98,19 @@ The exact rational and canonical propositions are catalogued in the
 | `RationalJacquetCompatibilityStatement` and `CanonicalRationalJacquetCompatibilityStatement` | `rationalJacquetCompatibility`, `canonicalRationalJacquetCompatibility` | The actual geometric expansion and signed Weyl cancellation. The Jacquet formula transports the associated Levi along the chosen lift of the longest representative. |
 | `RationalCuspidalEigenvalueStatement` and `CanonicalRationalCuspidalEigenvalueStatement` | `rationalCuspidalEigenvalue`, `canonicalRationalCuspidalEigenvalue` | Proper Jacquet terms vanish and the top term gives `(-1)^\|S\|`. |
 | `RationalInductionCompatibilityStatement` and `CanonicalRationalInductionCompatibilityStatement` | `rationalInductionCompatibility` and `canonicalRationalInductionCompatibility_of_rational` applied to that proof | The proof applies `rationalInductionCompatibility_of_expansion_and_inducedWeyl` to the proved geometric expansion and induced K0 Weyl conjugacy. |
-| `RationalInvolutivityStatement` and `CanonicalRationalInvolutivityStatement` | `rationalInvolutivityStatement_of_inductionCompatibility rationalInductionCompatibility` and `canonicalRationalInvolutivity_of_rational` applied to that term | Induction compatibility and its Weyl input, `rationalTermTransitivity`, `rationalTopTerm`, Levi intersections and signed subset cancellation. |
-| `RationalContragredientCommutationStatement` and `CanonicalRationalContragredientCommutationStatement` | `rationalContragredientCommutation_of_admissibility_and_inducedWeyl` with the witnesses described below, and `canonicalRationalContragredientCommutation_of_rational` applied to that term | `rationalNaturalInductionDuality`, `rationalNaturalJacquetDuality`, opposite transport and induced-class Weyl conjugacy. |
+| `RationalInvolutivityStatement` and `CanonicalRationalInvolutivityStatement` | [`rationalInvolutivity`](../../Langlands/Representation/Aubert/General/RationalInvolutivityProof.md) and `canonicalRationalInvolutivity_of_rational` applied to that proof | The proof is `rationalInvolutivityStatement_of_inducedK0WeylConjugacy rationalInducedK0WeylConjugacy`. It derives induction compatibility from `rationalGeometricK0Expansion` and the Weyl input, then uses `rationalTermTransitivity`, `rationalTopTerm`, Levi intersections and signed subset cancellation. |
+| `RationalContragredientCommutationStatement` and `CanonicalRationalContragredientCommutationStatement` | [`rationalContragredientCommutation`](../../Langlands/Representation/Aubert/General/RationalContragredientCommutationProof.md) and `canonicalRationalContragredientCommutation_of_rational` applied to that proof | `rationalNaturalInductionDuality`, `rationalNaturalJacquetDuality`, opposite transport and induced-class Weyl conjugacy. |
 | `RationalCorollary110aStatement` and `CanonicalRationalCorollary110aStatement` | `rationalCorollary110aStatement_proof` and `canonicalRationalCorollary110a_of_rational` applied to that proof | The geometric expansion and supercuspidal induction association give `(-1)^\|J\|` on an irreducible cuspidal induction from `L_J`. |
-| `RationalCorollary110bStatement` and `CanonicalRationalCorollary110bStatement` | `rationalCorollary110bFromRankOneInputs rationalRankOneSelfAssociation rationalRankOneJacquetModules rationalInducedK0WeylConjugacy` and `canonicalRationalCorollary110b_of_rational` applied to that term | The Jacquet proof supplies the actual length-two constituent sequence and its Jacquet pattern. The other inputs are self-association and general induced K0 Weyl conjugacy. |
+| `RationalCorollary110bStatement` and `CanonicalRationalCorollary110bStatement` | [`rationalCorollary110b`](../../Langlands/Representation/Aubert/General/RationalCorollary110bProof.md) and `canonicalRationalCorollary110b_of_rational` applied to that proof | The proof is `rationalCorollary110bFromRankOneInputs rationalRankOneSelfAssociation rationalRankOneJacquetModules rationalInducedK0WeylConjugacy`. The Jacquet proof supplies the actual length-two constituent sequence and its Jacquet pattern. The other inputs are self-association and general induced K0 Weyl conjugacy. |
 
-Contragredient commutation applies the assembly to
+The proof `rationalContragredientCommutation` applies
+`rationalContragredientCommutation_of_admissibility_and_inducedWeyl` to
 `rationalPointsFiniteLengthAdmissible`, `dynamicLeviFiniteLengthAdmissible`
 and `rationalInducedClassWeylConjugacy_of_inducedK0WeylConjugacy rationalInducedK0WeylConjugacy`.
 It compares the signed sum using the natural duality of induction and the
 natural duality with the opposite normalized Jacquet module.
-[Contragredient assembly](../../Langlands/Representation/Aubert/General/RationalContragredientAssembly.md),
+[Contragredient proof](../../Langlands/Representation/Aubert/General/RationalContragredientCommutationProof.md),
+[contragredient assembly](../../Langlands/Representation/Aubert/General/RationalContragredientAssembly.md),
 [induction compatibility proof](../../Langlands/Representation/Aubert/General/RationalInductionCompatibilityProof.md).
 
 For Corollary 1.10(a), the proof treats the full Jacquet term using
@@ -215,7 +217,7 @@ and `RepresentedParabolic.nontrivial_leviInduction` in
 `Langlands.Aubert.General`. Its transitive closure contains no
 classification by Langlands quotients. This account applies also to the
 induction compatibility, contragredient commutation, involutivity and
-Corollary 1.10(b) terms in the table. The structural branches use
+Corollary 1.10(b) proofs in the table. The structural branches use
 `GS.localRankOneClassification` for affine, simply connected, absolutely
 almost-simple group schemes of split rank one over nonarchimedean local
 fields. They use `GS.splitHighestWeightClassification` for finite-dimensional
@@ -307,7 +309,7 @@ finite-length proofs supply the terminal witness.
 | `SharpClassFormula` | [`rationalSharpClassFormula`](../../Langlands/Representation/Aubert/General/RationalSharpClassFormulaProof.md), [`canonicalRationalSharpClassFormula`](../../Langlands/Representation/Aubert/General/CanonicalRationalSharpClassFormulaProof.md) | Rational proof uses graded vanishing, support induction–Jacquet stability, exactness detection and support association. The canonical reduction uses VI.3.5 and graded vanishing. The Euler relation evaluates the actual complex with its terminal cokernel. |
 | `SharpSupportRetention` | [`rationalSharpSupportRetention`](../../Langlands/Representation/Aubert/General/RationalSharpSupportRetentionProof.md), [`canonicalRationalSharpSupportRetention`](../../Langlands/Representation/Aubert/General/CanonicalRationalSharpSupportRetentionProof.md) | Support induction–Jacquet stability and quotient closure. The canonical proof takes the VI.3.5 witness. The assertions apply to full smooth `Alg({I})`. |
 | `SharpIrreducible` | [`rationalSharpIrreducible`](../../Langlands/Representation/Aubert/General/RationalSharpIrreducibleProof.md) and `canonicalRationalSharpIrreducible_of_rational` applied to that proof | Proved dynamic length, induction compatibility, K0 involutivity and the signed class formula. Nonvanishing and the length calculation apply to the actual terminal cokernel. |
-| `SharpCuspidalSeries` | `rationalSharpCuspidalSeries_of_supportRetention_of_irreducible rationalSharpSupportRetention rationalSharpIrreducible` and `canonicalRationalSharpCuspidalSeries_of_rational` applied to that term | Full-smooth support retention and Sharp irreducibility give retention in the irreducible cuspidal series. |
+| `SharpCuspidalSeries` | [`rationalSharpCuspidalSeries`](../../Langlands/Representation/Aubert/General/RationalSharpCuspidalSeriesProof.md) and `canonicalRationalSharpCuspidalSeries_of_rational` applied to that proof | The proof applies `rationalSharpCuspidalSeriesReduction`, which proves `RationalSharpCuspidalSeriesReductionStatement` using `rationalSharpCuspidalSeries_of_supportRetention_of_irreducible`, to `rationalSharpSupportRetention` and `rationalSharpIrreducible`. Full-smooth support retention and Sharp irreducibility give retention in the irreducible cuspidal series. |
 | `SharpInvolution` | [`rationalSharpInvolution`](../../Langlands/Representation/Aubert/General/RationalSharpInvolutionProof.md) and `canonicalRationalSharpInvolution_of_rational` applied to that proof | Proved dynamic length, the class formula, K0 involutivity and retention in the irreducible cuspidal series. The associated support index has the same cardinality. Equality of the irreducible classes gives an actual isomorphism, with transport of outer cokernels at equal degree. |
 
 The class-formula and support-retention proof ledgers track first
@@ -315,7 +317,7 @@ adjointness, the applicable geometric filtrations and support results. They
 record no smooth Langlands classification or representation-character
 independence. The length ledger records ten constants from classification
 modules, all generic length, irreducibility transport or subquotient facts.
-The irreducibility, series and involution terms reach the general Weyl
+The irreducibility, series and involution proofs reach the general Weyl
 proof through induction compatibility and K0 involutivity. They inherit
 its geometric lemma, first and second adjointness, and distribution-character
 injectivity. Their proof closures use the cuspidal embedding and support
@@ -387,9 +389,16 @@ or Langlands-quotient classification. The all-field spanning route has
 the separate highest-derivative and homogeneity results
 `Langlands.AllFieldBZ.Classification.segmentSocleProductHighestDerivative`
 and `Langlands.AllFieldBZ.Classification.segmentSocleProductHomogeneity`.
+`Langlands.AllFieldBZ.Classification.orderedSegmentProductSocle` applies
+`orderedSegmentProductSocle_of_derivatives` to these two results. It proves
+Zelevinsky's Theorem 6.1(a) for precedence-ordered products of segment
+socles over every nonarchimedean local field, including the empty product.
+The all-field exhaustion proposition `MultisegmentSocleExhaustionStatement`
+(Theorem 6.1(c)) has no proof at this pin.
 [Segment exchange proof](../../Langlands/Representation/Aubert/LocalFieldSegmentExchangeProof.md),
 [highest derivative](../../Langlands/AllFieldBZ/Representation/Classification/SegmentSocleProductHighestDerivativeProof.md),
-[homogeneity](../../Langlands/AllFieldBZ/Representation/Classification/SegmentSocleProductHomogeneityCheckedClosure.md).
+[homogeneity](../../Langlands/AllFieldBZ/Representation/Classification/SegmentSocleProductHomogeneityCheckedClosure.md),
+[ordered socle](../../Langlands/AllFieldBZ/Representation/Classification/OrderedSegmentProductSocleProof.md).
 
 The p-adic proof companion traces the two theorem closures separately.
 Both reach `Langlands.Classification.twoFactorProductConstituentCommutativity`.
