@@ -14,6 +14,8 @@ Representations of Finite Groups* (1977), registered as
 Proposition 25 (a) in §8.2, printed pp. 59–63), carried out here directly in
 the function model of coinduction and for groups that need not be finite.
 
+A central element of `G` in `H` that acts by a scalar on the inducing representation acts by the same scalar on its coinduction. Evaluating the coinduced function at each group element gives `Langlands.coind_apply_eq_smul_of_center`.
+
 ## Extension by zero
 
 - `extendByZero H θ v` is the equivariant function supported on `H` whose

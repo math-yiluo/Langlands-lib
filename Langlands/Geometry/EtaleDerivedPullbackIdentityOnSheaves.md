@@ -1,0 +1,5 @@
+# Identity on singleton étale sheaves and their cohomology
+
+For a scheme `X` and a commutative coefficient ring `R`, `functorId_hom_app_single` computes the derived inverse-image comparison for the identity of `X` at a sheaf in any integer degree. The proof uses `identity_hom_app_single` with the ordinary comparison `inverseImageId` and the normalization `functorId_hom_app_Q` on complexes. The bounded-below version `plusFunctorId_hom_app_single` follows by applying the faithful inclusion and evaluating the underlying preimage isomorphisms.
+
+In degree zero, the restricted global-sections transformation is `sheafDerivedPullback`. Its identity law follows from the singleton comparison and `derivedPullback_id` by `restrictPullback_id`. The proof of `cohomologyPullback_id` then transports that identity through the homology isomorphism in each nonnegative degree, using naturality and cancellation of inverse components. The ordinary coefficient map throughout is the one induced by `inverseImageId R X`.

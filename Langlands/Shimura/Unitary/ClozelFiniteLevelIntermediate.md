@@ -1,0 +1,5 @@
+# The finite-level neighborhood of the intermediate adelic subgroup
+
+Clozel's intermediate subgroup contains the multiplier kernel. Conjugation of a point in the subgroup changes it by a point of that kernel because the multiplier has abelian target. The subgroup is therefore normal. Its product with any open subgroup of the included finite factor is a subgroup of the full adelic group. Under the Harris rank or additional-place hypothesis, the whole infinite factor lies in the intermediate subgroup. The product thus contains the inverse image of the open finite subgroup under finite projection, which contains an identity neighborhood.
+
+`clozelFiniteLevelOpenSubgroup` represents this open product in the actual adelic points. `mem_clozelFiniteLevelOpenSubgroup` describes every element as an intermediate point multiplied on the right by a finite-level point. This is a fixed-level construction from the group in Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, §5.2, (5.15), printed p. 137.

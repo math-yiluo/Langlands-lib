@@ -193,23 +193,28 @@ local notation "LowerDerivativeIndex[" P "]" =>
   List (Fin (rationalImageRank (parameterScheme χs))) ×
     Module.Dual ℂ (ProductInducedCompactPicture (decomposition χs) (KL P) (πL).obj)
 
-set_option maxHeartbeats 2500000 in
+set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 400000 in
 private def lowerLevelPacket [(rationalPoints.map s).range.Normal]
     (hindex : (RenardCartan.splitValuationImage s).FiniteIndex)
     (P : LowerDensityPackage hG hi hν I I' hζ n hn π hRefl hCST)
     (H : OpenSubgroup (RationalPoint F (M').X)) (q : LowerLevel[P, H])
     (x : RationalPoint F (M').X) : ℂ :=
   letI := finiteUpper
-  letI := finiteLower
-  DynamicInducedOrbit.inducedOrbitWavePacket (H := M') hM' χs (KcL P) (PKL P) πL (sC) hsC (sμ) sqL
+  let hfin := finiteLower
+  let packet := @DynamicInducedOrbit.inducedOrbitWavePacket F _ _ _ _ (M') _ _ hM' χs (KL P) (KcL P) (PKL P)
+    πL (sC) (lowerCentral_normal hG hi hν I I' hζ n hn CM) hsC
+    (lowerQuotientMeasurableSpace hG hi hν I I' hζ n hn CM) (sμ)
+    (lowerMeasure_isHaarMeasure hG hi hν I I' hζ n hn CM mu) sqL hfin
     (ρL) (lowerPlancherelWeight hG hi hν I I' hζ n hn CM hCM mu π hsq hRefl hCST P)
-    (lowerInclude[P, H] q) x
+  let sectionAtLevel := lowerInclude[P, H] q
+  packet sectionAtLevel x
 
 set_option hygiene false in
 local notation "lowerPacket[" P "," H "]" =>
   lowerLevelPacket hi I' ζ n hG hν I hζ hn s mu hs π hsq hRefl hCST hindex P H
 
-set_option maxHeartbeats 2500000 in
+set_option maxHeartbeats 400000 in
 /-- The exact published packet continuity target specialized to the standard chamber of the
 lower cocharacter, with the transported split component, representation, measure and density. -/
 abbrev LowerChamberPacketContinuity
@@ -226,7 +231,22 @@ abbrev LowerChamberPacketContinuity
     (P').hDForwardΩ (P').hDReverse (P').hneReverse (P').hDReverseΩ (P').hD (P').hne
     (P').hirr (P').hreg (lowerK_isCompact hG hi hν I I' hζ n hn hRefl hCST π P) hPK' ρ'
 
-set_option maxHeartbeats 12000000 in
+set_option maxHeartbeats 400000 in
+omit [IsAffine A.X.left] in
+private theorem lowerChamberOrbitTransport_val
+    (x : discreteSeriesOrbit (sC) hsC (sμ) (leviNormCharacters χs) (sω)) :
+    (lowerChamberOrbitTransport hi I' ζ n hG hν I hζ hn s mu hs π hsq x).val =
+      DiscreteSeriesClass.pullback (e₁) (sC) hsC CM' hCM'
+        (map_lowerSplitCenter hi I' ζ n hG hν I hζ hn s) (sμ) mu'
+        (lowerChamberQuotientMeasure_map hi I' ζ n hG hν I hζ hn s mu) x.val := by
+  unfold lowerChamberOrbitTransport
+  exact orbitTransport_val (e₁) (lowerChamberCharacterTransport hi I' ζ n hG hν I hζ hn)
+    (lowerChamberCharacterTransport_apply hi I' ζ n hG hν I hζ hn) (sC) hsC CM' hCM'
+    (map_lowerSplitCenter hi I' ζ n hG hν I hζ hn s) (sμ) mu'
+    (lowerChamberQuotientMeasure_map hi I' ζ n hG hν I hζ hn s mu) (sω) (ω')
+    (pullback_lowerClass hi I' ζ n hG hν I hζ hn s mu hs π hsq) x
+
+set_option maxHeartbeats 400000 in
 /-- **Lower packet estimates from continuity at `M'`.** Let `P` be a supplied lower density
 package whose compact open subgroup `K' = lowerK P` of `M'(F)` forms an Iwasawa pair with the
 minimal standard parabolic for the chamber of `sζ`, and let `ρ'` be a matrix representation of
@@ -245,9 +265,10 @@ theorem exists_lowerPacket_bound [(rationalPoints.map s).range.Normal]
     LevelPacketBound lowerSeminorm[P, H] lowerPacket[P, H]
       (rationalXi (KcL P) hPK') (rationalHeight (F := F) ρ') r := by
   have := finiteUpper
-  have := finiteLower
+  have hfin := finiteLower
   have := lowerSplit_range_normal hi I' ζ n hG hν I hζ hn s hs
-  have := finite_lowerChamberStabilizer hi I' ζ n hG hν I hζ hn s mu hs π hsq
+  have hfin' := @finite_lowerChamberStabilizer F _ _ _ _ T G _ _ i ν hi I' ζ n hG hν I hζ hn
+    A s _ _ _ _ mu _ _ _ hs π hsq hfin
   have := locallyCompactSpace_standardParabolicPoints_rootSet hM' hiL (c).isGeneric (c).labels
   let : MeasurableSpace (RationalPoint F (M').X) := borel _
   have : BorelSpace (RationalPoint F (M').X) := ⟨rfl⟩
@@ -256,8 +277,7 @@ theorem exists_lowerPacket_bound [(rationalPoints.map s).range.Normal]
     isCompact_iff_compactSpace.mp
       ((DynamicOppositeStandardIntertwining.levi_isClosed χs).isClosedEmbedding_subtypeVal.isCompact_preimage
         (KcL P))
-  obtain ⟨synth, hsynth⟩ := hIH
-  -- Fix the ambient topology before instantiating the dependent section types.
+  refine hIH.elim fun synth hsynth => ?_
   let transport := @exists_packet_bound_of_subgroupChange
     (RationalPoint F (M').X) inferInstance (dynamicOppositeCanonicalScalarTopologicalSpace (G := M'))
   have d := transport (P := parabolic χs) (M := levi χs) (U := radical χs)
@@ -279,24 +299,32 @@ theorem exists_lowerPacket_bound [(rationalPoints.map s).range.Normal]
   have st₁ := d decomp'
     (isClosed_standardUnipotentPoints iL (c).chamber (rootSet iL (c).chamber (c).labels))
     (isClosed_standardParabolicPoints_rootSet hM' hiL (c).isGeneric (c).labels)
-  have fact' := factorization_subtype
-    (exists_standardParabolicPoints_rootSet_mul hM' hiL (c).isGeneric (c).labels hPK')
+  have fact' := factorization_subtype (G := RationalPoint F (M').X) (K := KL P)
+    (P := standardParabolicPoints iL (c).chamber (rootSet iL (c).chamber (c).labels))
+    (exists_standardParabolicPoints_rootSet_mul (G := M') (K := KL P)
+      hM' hiL (c).isGeneric (c).labels hPK')
   have mod' := modularCharacter_standardParabolicPoints hM' hiL (c).isGeneric (c).labels rfl
     (rootSet_subset iL (c).chamber (c).labels)
   have proj' := continuous_projection_standard hM' hiL (c).isGeneric
     (rootSet_subset iL (c).chamber (c).labels) decomp'
-  have st₂ := @st₁ fact' mod' proj'
+  with_reducible_and_instances have st₂ := @st₁ fact' mod' proj'
   let norm' := leviRationalNormCharacters iL (c).chamber (c).labels
   have cont' : ∀ j, Continuous (norm' j) :=
     continuous_leviRationalNormCharacters iL (c).chamber (c).labels
   let coord' := (leviRationalUnitaryCoordinates (G := M') hM' hiL (c).isGeneric (c).labels).toMulEquiv
   let iso' := e₁
-  have st := st₂ (I' := rationalCharacters 𝐋') (J' := Fin (rationalImageRank 𝐋'))
-    norm' cont' coord' iso'
-  have cx := st (sC) hsC (sμ)
-    (lowerRepresentation_isSquareIntegrable hG hi hν I I' hζ n hn CM hCM mu π hsq)
-    CM' hCM' mu' (map_lowerSplitCenter hi I' ζ n hG hν I hζ hn s)
-    (lowerChamberQuotientMeasure_map hi I' ζ n hG hν I hζ hn s mu) π' hsq'
+  with_reducible_and_instances
+    have st := st₂ (I' := rationalCharacters 𝐋') (J' := Fin (rationalImageRank 𝐋'))
+      norm' cont' coord' iso'
+  with_reducible
+    have cx := @st (sC) (lowerCentral_normal hG hi hν I I' hζ n hn CM) hsC
+      (lowerQuotientMeasurableSpace hG hi hν I I' hζ n hn CM)
+      (lowerQuotientBorelSpace hG hi hν I I' hζ n hn CM) (sμ)
+      (lowerMeasure_isHaarMeasure hG hi hν I I' hζ n hn CM mu) sqL
+      CM' inferInstance hCM' inferInstance inferInstance mu'
+      (lowerChamberQuotientMeasure_isHaarMeasure hi I' ζ n hG hν I hζ hn s mu)
+      (map_lowerSplitCenter hi I' ζ n hG hν I hζ hn s)
+      (lowerChamberQuotientMeasure_map hi I' ζ n hG hν I hζ hn s mu) π' hsq'
   let rhoDyn := ρL
   let rhoStd := standardLeviUnitaryUnramifiedCharacterHaar (c).labels (lowerSplit hi I' ζ n hG hν I hζ hn s)
       (isSplitComponent_lowerSplit hi I' ζ n hG hν I hζ hn s hs)
@@ -304,34 +332,37 @@ theorem exists_lowerPacket_bound [(rationalPoints.map s).range.Normal]
   let w := lowerPlancherelWeight hG hi hν I I' hζ n hn CM hCM mu π hsq hRefl hCST P
   let w' := W'[P']
   let τ := lowerChamberOrbitTransport hi I' ζ n hG hν I hζ hn s mu hs π hsq
-  have cx' := cx rhoDyn rhoStd w w' τ
-  have hτ := orbitTransport_val (e₁) (lowerChamberCharacterTransport hi I' ζ n hG hν I hζ hn)
-    (lowerChamberCharacterTransport_apply hi I' ζ n hG hν I hζ hn) (sC) hsC CM' hCM'
-    (map_lowerSplitCenter hi I' ζ n hG hν I hζ hn s) (sμ) mu'
-    (lowerChamberQuotientMeasure_map hi I' ζ n hG hν I hζ hn s mu) (sω) (ω')
-    (pullback_lowerClass hi I' ζ n hG hν I hζ hn s mu hs π hsq)
-  have hτmu := map_lowerOrbitMeasure hi I' ζ n hG hν I hζ hn s mu hs π hsq hindex
+  with_reducible have cx' := @cx hfin hfin' rhoDyn rhoStd w w' τ
+  have hτ := lowerChamberOrbitTransport_val hi I' ζ n hG hν I hζ hn s mu hs π hsq
+  with_reducible_and_instances
+    have hτmu := @map_lowerOrbitMeasure F _ _ _ _ T G _ _ i ν hi I' ζ n hG hν I hζ hn A _ s
+      _ _ _ _ mu _ _ _ hs π hsq hindex hfin hfin'
   have hτw := standardLeviPlancherelWeight_lowerChamberOrbitTransport hi I' ζ n hG hν I hζ hn s mu hs π
       hsq hRefl hCST P
-  have cx'' := cx' hτ hτmu hτw
-  have hpar := (standardLeviPlancherelParabolic_eq hM' hiL (c).isGeneric (c).labels (c).isStandard).symm
-  have hrad := congrArg (fun P => P.carrier (Over.mk (𝟙 _)))
-    (Jacquet.standardLevi_eq_dynamic hM' hiL (c).isGeneric (c).isStandard).2
+  with_reducible have cx'' := cx' (fun x => hτ x) hτmu (fun x => hτw x)
+  have hpar : standardParabolicPoints iL (c).chamber (rootSet iL (c).chamber (c).labels) =
+      DynamicOppositeStandardIntertwining.parabolic χs :=
+    (standardLeviPlancherelParabolic_eq hM' hiL (c).isGeneric (c).labels (c).isStandard).symm
+  have hrad : standardUnipotentPoints iL (c).chamber (rootSet iL (c).chamber (c).labels) =
+      radical χs :=
+    congrArg (fun Q : SubgroupFunctor M' => Q.carrier (Over.mk (𝟙 _)))
+      (Jacquet.standardLevi_eq_dynamic hM' hiL (c).isGeneric (c).isStandard).2
   have hkern := mem_commonNormKernel_lowerChamberLeviEquiv hi I' ζ n hG hν
   have hcoord := hasEvaluationUnitaryCoordinates_levi hM' χs
   have hlas := leviRationalUnitaryCoordinates_hasLaurent hM' hiL (c).isGeneric (c).labels
   have hident : ∀ x : 𝐌', ((e₁) x : rationalPoints M') = x := fun _ => rfl
   have hrep : π' = IrreducibleAdmissibleRep.pullback (e₁) (πL) := rfl
-  have wt₀ := cx'' hident hpar hrad
-  have wt₁ := @wt₀ hrep
-  have wt₂ := @wt₁ hkern
-  have wt₃ := @wt₂ hcoord
-  have wt := @wt₃ hlas
+  with_reducible have wt₀ := cx'' hident hpar hrad
+  with_reducible have wt₁ := @wt₀ hrep
+  with_reducible have wt₂ := @wt₁ hkern
+  with_reducible have wt₃ := @wt₂ hcoord
+  with_reducible have wt := @wt₃ hlas
   have wt' := wt
     (Ξ := rationalXi (KcL P) hPK') (σ := rationalHeight (F := F) ρ')
     (rationalXi_pos (KL P).isOpen (KcL P) hPK')
     (rationalHeight_nonneg ρ')
-  have wtSynth := wt' synth
+  dsimp only [rationalInducedOrbitSectionSpace, RationalSchwartzSpace] at synth
+  with_reducible have wtSynth := wt' synth
   have wtAgreement := wtSynth (fun q g => by
     refine (hsynth q g).trans ?_
     unfold inducedOrbitWavePacket
@@ -340,7 +371,7 @@ theorem exists_lowerPacket_bound [(rationalPoints.map s).range.Normal]
   delta lowerLevelPacket DynamicInducedOrbit.inducedOrbitWavePacket
   dsimp only [rhoDyn, w] at hb ⊢
   simp only [OrbitSectionLevel.toSections] at hb ⊢
-  with_unfolding_all exact hb
+  with_reducible exact hb
 
 /-! #### The lower bounds in the weak constant-term expansion -/
 
@@ -371,7 +402,12 @@ local notation "Qₛ[" w "]" =>
 set_option hygiene false in
 local notation "ρM" => ρ.restrict (Standard.leviHom i ν (rootSet i ν I'))
 
-set_option maxHeartbeats 8000000 in
+private theorem le_of_packet_weight_equalities {p a ξ₁ ξ₂ σ₁ σ₂ : ℝ} (r : ℝ)
+    (hξ : ξ₁ = ξ₂) (hσ : σ₁ = σ₂) (h : p ≤ a * (ξ₁ * (1 + σ₁) ^ (-r))) :
+    p ≤ a * (ξ₂ * (1 + σ₂) ^ (-r)) := by
+  simpa only [hξ, hσ] using h
+
+set_option maxHeartbeats 400000 in
 /-- In the source compact normalization, the lower-Levi continuity hypotheses give the
 chamber bounds for every Weyl summand of the actual weak constant-term expansion. The height
 used at `M'` comes from restricting the given matrix representation of `G`. -/
@@ -407,7 +443,8 @@ theorem lowerDynamicPacketChamberEstimates_of_continuity [(rationalPoints.map s)
   have : BorelSpace Qₛ[w] := ⟨rfl⟩
   have hb := exists_lowerPacket_bound hi I' ζ (R.normalizer w) hG hν I hζ (R.levi_le w)
     s mu hs π hsq hRefl hCST hindex (PM w) hPK' ρM (hIH w hPK') H hH r
-  obtain ⟨t, b, h⟩ := hb
+  refine hb.elim fun t ht => ?_
+  refine ht.elim fun b h => ?_
   refine ⟨t, b, fun q m _ => ?_⟩
   let j := leviRationalPointHomeomorph i ν I'
   let inc := minimalLeviInclusion hG hi hν (rootSet i ν I')
@@ -428,9 +465,10 @@ theorem lowerDynamicPacketChamberEstimates_of_continuity [(rationalPoints.map s)
     refine (rationalHeight_restrict_leviHom ρ x).trans (congrArg (rationalHeight (F := F) ρ) ?_)
     exact (leviRationalPointHomeomorph_apply_coe i ν I' x).symm.trans <|
       (congrArg Subtype.val hj).trans (coe_minimalLeviInclusion hG hi hν (rootSet i ν I') m)
-  have hqx := h q x
-  rw [hXi, hHeight] at hqx
-  simpa only [x, j, inc, lowerLevelPacket] using hqx
+  have bound := h q x
+  have pulled := le_of_packet_weight_equalities r hXi hHeight bound
+  dsimp only [x, j, inc, lowerLevelPacket] at pulled ⊢
+  with_reducible exact pulled
 
 end Lower
 

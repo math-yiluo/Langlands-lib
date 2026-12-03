@@ -25,6 +25,14 @@ integral, and the local statement follows once a suitable globalization is chose
   `cyclicLowerTestFactor_atPlace` evaluates the lower factor there. The latter uses the
   adelic localization statement `GeneralLinearWeilAdelicLocalizationStatement`, which is a
   hypothesis here.
+- `isolateOrbit_of_averageSupport`: a point where the averaged test is nonzero has a
+  point of the original test's support with the same local component. The binary
+  coarse cutoff equals `1` at that component whenever the finer cutoff is nonzero.
+  The resulting orbit witness satisfies the supplied isolation condition.
+- `trace_ne_zero_of_geometricTerm`: a trace equal to a single geometric term is
+  nonzero when the orbital value is nonzero and the rational covolume is finite.
+  Compatibility of the rational measure gives the remaining nonvanishing of the
+  covolume.
 
 ## The global contradiction
 
@@ -104,23 +112,24 @@ The proof proceeds as follows.
 8. **The trace formula.** `cyclicWeil_radicalIntegral_eq_zero_of_tensor` kills the radical
    integrals of `f₂` through its cuspidal factor at `w₁`, and `cyclicAdelicTensor_isHilbertSchmidt`
    gives the Hilbert–Schmidt conditions. `nonempty_twistedGeometricMeasures_of_commutative`
-   provides geometric measure data `d₀` at `δr`. The support hypothesis of
-   `generalLinearRationalEllipticSingleOrbitTwistedTrace` holds by step 5 and step 6.
-   Let `q` be a rational point whose twisted orbit meets the support of the positive
-   average. A twisted conjugate of `q` then lies in `Ω₁` and has the same finite components
-   as a point where `fC`, and hence `φ₂`, is nonzero. Being in the support of `φc`, it lies
-   in `Ω` since `φc` is binary. So `q` is twisted conjugate to `δr`. The theorem gives trace
-   class of the integrated operator and the identity `tr(R ∘ S) = d₀.term(fC)` for the twist
-   operator `S`.
+   provides geometric measure data `d₀` at `δr`. The lemma `isolateOrbit_of_averageSupport`
+   applies the support description from step 5 and the binary cutoff from step 6. A twisted
+   orbit with nonzero average has a point in `Ω₁` whose `p₂`-component agrees with that of a
+   point where `fC`, and hence `φ₂`, is nonzero. The coarse cutoff equals `1` at that component,
+   so the orbit meets `Ω` and the isolation result applies. The lemma
+   `isolatedCyclicConvolution_false` applies
+   `generalLinearRationalEllipticSingleOrbitTwistedTrace`. It obtains trace class of the
+   integrated operator `R` and identifies `tr(R ∘ S)` with the term for `d₀` evaluated on
+   the positive-torus average of the convolution. The orbital integral is nonzero by step 7,
+   and the trace formula gives finiteness of the rational covolume in this case.
+   `trace_ne_zero_of_geometricTerm` gives the nonvanishing of the trace.
 9. **Spectral vanishing.** The test `fC` is `φ ∘ bE` at `p₀` times a function `fw`
    invariant under right translation at `p₀`, by `cyclicTestExterior_mul_finitePlacePointInclusion`
    and `finitePlacePointInclusion_eq_ofPlace`. `cyclicWeil_integratedAction_mem_cuspidal_of_tensor`
-   shows that the integrated operator has cuspidal range. `weilTwistedTrace_eq_zero_of_tempered`
-   then gives `tr(R ∘ S) = 0`.
-10. **Geometric side.** The term `d₀.term(fC)` is the real rational centralizer volume times
-    the orbital value. The orbital value is nonzero by step 7. The volume is nonzero by
-    compatibility of the rational measure and finite by the trace formula conclusion. This
-    contradicts step 9.
+   shows that the integrated operator has cuspidal range. The lemma
+   `weilTwistedTrace_eq_zero_of_factorization` substitutes the factorization of the convolution
+   and applies `weilTwistedTrace_eq_zero_of_tempered` to deduce `tr(R ∘ S) = 0`. This
+   contradicts the trace value obtained in step 8.
 
 The argument follows AC's proof, with the modifications below. The spectral side is made
 to vanish by `weilTwistedTrace_eq_zero_of_tempered`. That theorem extends the tempered

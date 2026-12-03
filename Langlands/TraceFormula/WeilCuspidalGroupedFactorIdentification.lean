@@ -20,8 +20,7 @@ universe u uV uρ
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 4096
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 350000
+set_option maxHeartbeats 400000
 set_option Elab.async false
 
 private local instance {F : Type u} [Field F] (n : ℕ) :
@@ -66,7 +65,6 @@ theorem finiteWeilPointCoordinates_apply (y : PlaceGroupPoints K W (.inr v))
         (localPointsEquiv K L (r + 1) (.inr v) y) :=
   finiteWeilMatrixCoordinates_apply K L (r + 1) v _ w
 
-set_option maxHeartbeats 2500000 in
 /-- In the upper completion coordinates, the tensor pullback acts by the
 external product of the specified factor representations. -/
 theorem tensorPullbackRepresentation_eq_external
@@ -87,7 +85,6 @@ set_option hygiene false in
 local notation "Wₙ" =>
   weilGroup K L (GroupScheme.GeneralLinear.groupScheme (Fin (r + 1)) (CommRingCat.of K))
 
-set_option maxHeartbeats 3800000 in
 /-- If irreducible smooth local occurrences in the summand are isotypic, its
 grouped factor is equivalent to the external tensor of the given presentation. -/
 def WeilCuspidalGroupedFactorEquivStatement : Prop :=
@@ -137,12 +134,37 @@ private def differingStatementProofs (fuel : Nat) (src tgt : Lean.Expr) :
       differingStatementProofs f d d' ++ differingStatementProofs f t t'
     | _, _ => []
 
-set_option maxHeartbeats 10000000 in
+private theorem nonempty_repEquiv_of_covariance {G U V : Type*} [Monoid G]
+    [AddCommGroup U] [Module ℂ U] [AddCommGroup V] [Module ℂ V]
+    (a : Representation ℂ G U) (b : Representation ℂ G V)
+    (h : ∃ E : U ≃ₗ[ℂ] V, ∀ y x, E (a y x) = b y (E x)) :
+    Nonempty (Representation.Equiv a b) := by
+  obtain ⟨E, hE⟩ := h
+  exact ⟨Representation.Equiv.mk E (fun y => LinearMap.ext (hE y))⟩
+
+private theorem groupedFactorWeilAffine {K L : Type u} [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] (r : ℕ) : IsAffine (Wₙ).X.left := inferInstance
+
+private theorem groupedFactorWeilFiniteType {K L : Type u} [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] (r : ℕ) : LocallyOfFiniteType (Wₙ).X.hom :=
+  inferInstance
+
+attribute [local irreducible] normOneSubgroup fullAEL2CuspidalSubmodule
+  fullAEL2CuspidalBoundedRightAction Global.AdelicGroupPoints.topologicalSpace
+  positiveRationalQuotientHaarMeasure AffineWeil.corepresentableBy AffineWeil.tensorFunctor
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme
+
+attribute [local instance] groupedFactorWeilAffine groupedFactorWeilFiniteType
+
+set_option backward.isDefEq.respectTransparency true in
 set_option linter.auxLemma false in
 /-- The occurrence of the actual upper tensor supplies the equivalence by isotypy. -/
 theorem weilCuspidalGroupedFactorEquiv :
     WeilCuspidalGroupedFactorEquivStatement.{u, uV, uρ} := by
-  intro K _ _ L _ _ _ _ _ r v hPD hG T i hi _ I _ e hc _ S πc G R Ψ hΨ P hP D hA hI V _ _ ρ hIso
+  intro K fK nK L fL nL aKL fKL cL r v hPD hG T i hi indexI I finI e hc rightHaar
+    S πc G R Ψ hΨ P hP D hA hI V _ _ ρ hIso
   let c := localPointsHomeomorph K L (r + 1) (.inr v)
   let π : ∀ w : FinitePlacesAbove L v,
       Representation ℂ (FiniteLocalGL L (r + 1) w.1) (D.localComponent w.1).Space :=
@@ -150,14 +172,17 @@ theorem weilCuspidalGroupedFactorEquiv :
   let τ := tensorPullbackRepresentation (r + 1) (finiteWeilCoefficient K L v) π
   let τ₀ := τ.comp c.toMonoidHom
   have hτ : IsAdmissible τ ∧ τ.IsIrreducible := by
-    let : TopologicalSpace (v.adicCompletion K ⊗[K] L) :=
-      LocalBaseChangeAlgebra.topologicalSpace K L (.inr v)
-    have : IsModuleTopology (v.adicCompletion K) (v.adicCompletion K ⊗[K] L) :=
+    let top := LocalBaseChangeAlgebra.topologicalSpace K L (.inr v)
+    let : TopologicalSpace (v.adicCompletion K ⊗[K] L) := top
+    have topI : IsModuleTopology (v.adicCompletion K) (v.adicCompletion K ⊗[K] L) :=
       LocalBaseChangeAlgebra.isModuleTopology K L (.inr v)
-    exact weilLocalTensor_admissible_irreducible v (r + 1) π hA hI
+    let A (w : FinitePlacesAbove L v) := weilLocalTensorTraceLocalSpaceAddCommGroup (D.localComponent w.1)
+    exact @weilLocalTensor_admissible_irreducible K L fK nK fL nL aKL v top topI
+      _ A _ (r + 1) π hA hI
   have hτ₀A := isAdmissible_comp_continuousMulEquiv τ c hτ.1
   have hτ₀I := (isIrreducible_comp_continuousMulEquiv_iff τ c).2 hτ.2
-  have hOcc₂ := weilCuspidalLocalTensorOccurrence K L r hPD hG T i hi I e hc (R := R)
+  have hOcc₂ := @weilCuspidalLocalTensorOccurrence K fK nK L fL nL aKL fKL cL r
+    hPD hG T i hi indexI I finI e hc rightHaar R
   -- Align the proof arguments in the domain of the form-class map.
   run_tac
     Lean.Elab.Tactic.withMainContext do
@@ -174,11 +199,13 @@ theorem weilCuspidalGroupedFactorEquiv :
       Lean.Elab.Tactic.replaceMainGoal [g']
   intro hOccAligned
   have hOcc₁ := hOccAligned Ψ
-  obtain ⟨j, hj, -, hjP, hjE⟩ := hOcc₁ hΨ P hP v D τ₀ rfl
+  have hOcc := hOcc₁ hΨ P hP v D τ₀ rfl
+  obtain ⟨j, hj⟩ := hOcc
+  have hjE := hj.2.2.2
   have hE₁ := hIso _ τ₀ hτ₀A.1 hτ₀I
   have hE₂ := hE₁ j
-  have hE₂' := hE₂ hj
-  have hE₂'' := hE₂' hjP
+  have hE₂' := hE₂ hj.1
+  have hE₂'' := hE₂' hj.2.2.1
   -- Use the covariance type already produced by the occurrence lemma.
   run_tac
     Lean.Elab.Tactic.withMainContext do
@@ -190,19 +217,22 @@ theorem weilCuspidalGroupedFactorEquiv :
       let g' ← g.assert `hEAligned (.forallE n covariance.type body bi) factor.toExpr
       Lean.Elab.Tactic.replaceMainGoal [g']
   intro hEAligned
-  obtain ⟨E, hE⟩ := hEAligned hjE
-  have he : Representation.Equiv τ₀ ρ := by
+  have hEquivData := hEAligned hjE
+  have he : Nonempty (Representation.Equiv τ₀ ρ) := by
     with_reducible_and_instances
-      exact Representation.Equiv.mk E (fun y => LinearMap.ext (hE y))
+      exact nonempty_repEquiv_of_covariance τ₀ ρ hEquivData
   have hτ₀ : τ₀ =
       (FiniteTensor.external π).comp (finiteWeilPointCoordinates K L r v).toMonoidHom := by
-    change τ.comp c.toMonoidHom = _
-    rw [show τ = _ from tensorPullbackRepresentation_eq_external K L r v _]
-    rfl
+    calc
+      τ.comp c.toMonoidHom =
+          ((FiniteTensor.external π).comp (finiteTensorGLCoordinates K L v (r + 1)).toMonoidHom).comp
+            c.toMonoidHom :=
+        congrArg (fun action => MonoidHom.comp action c.toMonoidHom)
+          (tensorPullbackRepresentation_eq_external K L r v π)
+      _ = _ := rfl
   change Nonempty (Representation.Equiv
     ((FiniteTensor.external π).comp (finiteWeilPointCoordinates K L r v).toMonoidHom) ρ)
-  rw [← hτ₀]
-  exact ⟨he⟩
+  exact Eq.mp (congrArg (fun action => Nonempty (Representation.Equiv action ρ)) hτ₀) he
 
 end Cuspidal
 

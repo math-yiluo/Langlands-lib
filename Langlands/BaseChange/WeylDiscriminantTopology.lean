@@ -14,7 +14,8 @@ namespace Langlands.BaseChange
 open Filter
 open scoped NNReal
 
-private theorem continuous_matrix_charpoly_coeff {R ι : Type*} [CommRing R]
+/-- Each coefficient of the characteristic polynomial is a continuous function of the matrix. -/
+theorem continuous_matrix_charpoly_coeff {R ι : Type*} [CommRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [Fintype ι] [DecidableEq ι] (k : ℕ) :
     Continuous (fun M : Matrix ι ι R => M.charpoly.coeff k) := by
   have h : (fun M : Matrix ι ι R => M.charpoly.coeff k) =

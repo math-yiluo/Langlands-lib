@@ -1,0 +1,7 @@
+# Derived comparisons on singleton complexes
+
+Let `L` be an exact additive endofunctor of an abelian category with a chosen derived category. An isomorphism `e : L ≅ 𝟭 _` gives a comparison of the termwise image of a complex with that complex. Suppose a derived identity comparison agrees with this map on the images of complexes under localization, through `L.mapDerivedCategoryFactors`. Then `identity_hom_app_single` identifies its component on the degree-`n` singleton of `A` with the singleton comparison for `L` followed by the singleton image of `e.hom.app A`.
+
+For exact additive functors `L`, `M`, and `N` between three abelian categories, fix `e : L ⋙ M ≅ N` and a derived comparison with the corresponding normalization on complexes. The lemma `comp_hom_app_single` computes its component on a singleton. Composing with the singleton comparison for `N` gives the image under the derived functor of `M` of the comparison for `L`, followed by the comparison for `M` and the singleton image of `e.hom.app A`. The degree is any integer in both lemmas.
+
+The proofs apply the given normalization to the singleton complex. They use the formulas in Mathlib's `Algebra.Homology.Additive` and `Algebra.Homology.DerivedCategory.ExactFunctor` for mapping singletons and their morphisms. In the identity calculation the final square is naturality for the singleton comparison of the identity functor. In the composition calculation it is naturality of the localization factor for `M`.

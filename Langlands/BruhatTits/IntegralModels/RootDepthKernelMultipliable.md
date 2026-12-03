@@ -171,8 +171,10 @@ Theorems:
   `y.val a` at the image of `g` in `G` equals
   `towerDepth K E L v hH (P.pointsEquiv g) + a(y - origin)`. Proof:
   `IntegerValuationBuildingData.val_apply_eq_add` rewrites `y.val a` as
-  `P.origin.val a + a(y - origin)`. The record field `P.depth` gives the value at
-  the origin, after inserting `P.pointsEquiv.symm (P.pointsEquiv g) = g`.
+  `P.origin.val a + a(y - origin)`. The record field `P.depth` gives the value
+  at the origin in inverse section and unitary coordinates. Combining the two
+  inverse identities expresses that value in the two forward coordinates. The
+  generic canonical point equivalence is their composition.
 - A private real-arithmetic lemma: for `c > 0`, reals `m, d, r` and
   `t ∈ WithTop ℝ`,
   `2 (c (r - d) - m / 2) + m ≤ c · t ↔ r ≤ t / 2 + d`.
@@ -204,7 +206,8 @@ Its fields:
 - model `P.latticeModel y r`;
 - smoothness and geometrically connected fibres from the published
   `canonicalWeilLatticeModel_isSmooth` and
-  `canonicalWeilLatticeModel_hasGeometricallyConnectedFibres`;
+  `canonicalWeilLatticeModel_hasGeometricallyConnectedFibres`, applied at the
+  lattice depth and twice that depth;
 - integral-point image `latticeModel_integralPoints_map`.
 
 This is the Library form of KP's `U_{a,y,r} = R_{O_E/O} U'_{a,y,r}` for a

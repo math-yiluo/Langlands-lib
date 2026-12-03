@@ -15,9 +15,9 @@ subgroup is the block at depth `r + n` (KP Proposition C.5.1 for multipliable ro
 proves `MultipliableRootBlockModelStatement`.
 -/
 
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
 set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 200000
 set_option maxRecDepth 4000
 
 noncomputable section
@@ -51,6 +51,14 @@ namespace Langlands.Geometry.Building.ValuedUnitaryRootGroupCoordinates
 
 open SU3Root BruhatTits.IntegralModels
 
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] Corepresented.groupScheme AffineWeil.corepresentableBy
+
+attribute [local instance] unitaryParameterGroup_isAffine unitaryParameterGroup_locallyOfFiniteType
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] IsDoubleRootCentral
+
 variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F]
   {G : GroupScheme (Spec (CommRingCat.of (inertiaFixedField F)))} [IsAffineHom G.X.hom]
@@ -77,16 +85,42 @@ theorem le_val_map_inclusion_iff (y : B.Apartment) (t : ℝ) (g : rationalPoints
     IsRamifiedQuadraticValuation.mem_integralPoints_canonicalWeilLatticeModel_iff,
     IsRamifiedQuadraticValuation.mem_filtrationProduct_double_iff]
 
+/-- Express a predicate in the forward unitary coordinates using the inverse section maps. -/
+private theorem canonicalWeilRationalPointsEquiv_prop_iff
+    (A k O E L : Type u)
+    [CommRing A] [IsDomain A] [Field k] [Algebra A k] [IsFractionRing A k]
+    [CommRing O] [IsDomain O] [Field E] [Algebra O E] [IsFractionRing O E]
+    [Algebra A O] [Algebra A E] [Algebra k E]
+    [IsScalarTower A O E] [IsScalarTower A k E]
+    [Module.Finite A O] [Module.Projective A O] [Module.Finite k E] [Module.Projective k E]
+    [Field L] [Algebra E L] [Algebra.IsQuadraticExtension E L] [Algebra.IsSeparable E L]
+    (Q : rationalPoints (IntegralChart.canonicalWeilGroup A k O E L) → Prop)
+    (R : rationalParameters E L → Prop)
+    (h : ∀ p, Q ((AffineWeil.sectionsEquiv k E (unitaryParameterGroup E L)).symm
+      ((unitaryRationalPointsEquiv E L).symm p)) ↔ R p)
+    (g : rationalPoints (IntegralChart.canonicalWeilGroup A k O E L)) :
+    Q g ↔ R (IntegralChart.canonicalWeilRationalPointsEquiv A k O E L g) := by
+  let e := AffineWeil.sectionsEquiv k E (unitaryParameterGroup E L)
+  let f := unitaryRationalPointsEquiv E L
+  have hcomp : e.symm (f.symm (f (e g))) = g :=
+    (congrArg e.symm (f.symm_apply_apply (e g))).trans (e.symm_apply_apply g)
+  exact (iff_of_eq (congrArg Q hcomp.symm)).trans (h (f (e g)))
+
 /-- For coordinates that see the doubled root, the coordinate point of a parameter lies in
 `U_{2a}(K)` exactly when its first coordinate vanishes. -/
 theorem mem_rootGroupPoints_double_iff (hP : P.IsDoubleRootCentral)
     (g : rationalPoints P.weilGroup) :
     rationalPoints.map P.inclusion g ∈ rootGroupPoints B.i (2 • (a : characterLattice B.S)) ↔
-      (P.pointsEquiv g).first = 0 :=
-  calc _ ↔ rationalPoints.map P.inclusion (P.pointsEquiv.symm (P.pointsEquiv g)) ∈
-        rootGroupPoints B.i (2 • (a : characterLattice B.S)) := by
-          rw [MulEquiv.symm_apply_apply]
-    _ ↔ _ := hP (P.pointsEquiv g)
+      (P.pointsEquiv g).first = 0 := by
+  let : Module.Free (inertiaFixedField F) P.base :=
+    Module.Free.of_divisionRing (inertiaFixedField F) P.base
+  let : Module.Projective (inertiaFixedField F) P.base := Module.Projective.of_free
+  with_reducible
+    exact canonicalWeilRationalPointsEquiv_prop_iff
+      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers
+      P.base P.extension
+      (fun z => rationalPoints.map P.inclusion z ∈ rootGroupPoints B.i (2 • (a : characterLattice B.S)))
+      (fun p => p.first = 0) hP g
 
 private theorem le_two_nsmul_iff (t : ℝ) (w : WithTop ℝ) :
     (t : WithTop ℝ) ≤ 2 • w ↔ ((t / 2 : ℝ) : WithTop ℝ) ≤ w := by
@@ -114,7 +148,17 @@ theorem map_inclusion_mem_map {S : Subgroup (rationalPoints P.weilGroup)}
     rationalPoints.map P.inclusion g ∈ S.map (rationalPoints.map P.inclusion) :=
   Subgroup.mem_map_of_mem _ hg
 
-set_option maxHeartbeats 800000 in
+private theorem mem_integralPoints_blockModel_iff (y : B.Apartment) (r : ℝ)
+    (g : rationalPoints P.weilGroup) :
+    g ∈ (P.blockModel y r).integralPoints ↔
+      P.pointsEquiv g ∈ P.normalizedValuation_isRamified.filtrationProduct
+        (P.latticeDepth y r) (2 * P.latticeDepth y (r / 2)) := by
+  with_reducible
+    exact P.normalizedValuation_isRamified.mem_integralPoints_canonicalWeilLatticeModel_iff
+      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+      P.integers P.base P.extension P.normalizedValuation_isValuationIntegers
+      (P.latticeDepth y r) (2 * P.latticeDepth y (r / 2)) g
+
 /-- The image of the integral points of the block model lies in the block
 `U_{a,y,r} U_{2a,y,r}`. -/
 theorem blockModel_integralPoints_map_subset (hP : P.IsDoubleRootCentral)
@@ -125,10 +169,10 @@ theorem blockModel_integralPoints_map_subset (hP : P.IsDoubleRootCentral)
   rintro _ ⟨w, hw, rfl⟩
   simp only [KPApartmentData.mem_filtrationBlock]
   rw [B.apartment.doubleFiltration_of_mem y (a : characterLattice B.S) r h2]
-  rw [SetLike.mem_coe,
-    IsRamifiedQuadraticValuation.mem_integralPoints_canonicalWeilLatticeModel_iff,
-    IsRamifiedQuadraticValuation.mem_filtrationProduct_iff] at hw
-  obtain ⟨p, hp, z, hz0, hz, hpz⟩ := hw
+  have hparams := (P.mem_integralPoints_blockModel_iff y r w).mp hw
+  obtain ⟨p, hp, z, hz0, hz, hpz⟩ :=
+    (P.normalizedValuation_isRamified.mem_filtrationProduct_iff
+      (P.latticeDepth y r) (2 * P.latticeDepth y (r / 2)) (P.pointsEquiv w)).mp hparams
   have hz0' : (P.pointsEquiv (P.pointsEquiv.symm z)).first = 0 := by
     rw [MulEquiv.apply_symm_apply]
     exact hz0
@@ -142,10 +186,12 @@ theorem blockModel_integralPoints_map_subset (hP : P.IsDoubleRootCentral)
   · exact (P.mem_rootGroupPoints_double_iff hP _).mpr hz0'
   · rw [P.le_val_double_iff hP h2 y r _ hz0', MulEquiv.apply_symm_apply]
     exact hz
-  · rw [← map_mul (rationalPoints.map P.inclusion), ← map_mul P.pointsEquiv.symm, hpz,
-      MulEquiv.symm_apply_apply]
+  · have hprod : P.pointsEquiv.symm p * P.pointsEquiv.symm z = w :=
+      (P.pointsEquiv.symm.map_mul p z).symm.trans
+        ((congrArg P.pointsEquiv.symm hpz).trans (P.pointsEquiv.symm_apply_apply w))
+    exact ((rationalPoints.map P.inclusion).map_mul _ _).symm.trans
+      (congrArg (rationalPoints.map P.inclusion) hprod)
 
-set_option maxHeartbeats 800000 in
 /-- The block `U_{a,y,r} U_{2a,y,r}` lies in the image of the integral points of the block
 model. -/
 theorem filtrationBlock_subset_blockModel_integralPoints_map (hP : P.IsDoubleRootCentral)
@@ -157,33 +203,29 @@ theorem filtrationBlock_subset_blockModel_integralPoints_map (hP : P.IsDoubleRoo
   intro g hg
   simp only [KPApartmentData.mem_filtrationBlock] at hg
   rw [B.apartment.doubleFiltration_of_mem y (a : characterLattice B.S) r h2] at hg
-  obtain ⟨u, hu, v, hv, rfl⟩ := hg
+  obtain ⟨u, hu, v, hv, huv⟩ := Set.mem_mul.mp hg
   rw [SetLike.mem_coe]
-  have hu' : u ∈ rootGroupPoints B.i (a : characterLattice B.S) ∧
-      (r : WithTop ℝ) ≤ y.val (a : characterLattice B.S) u := hu
-  have hv' : v ∈ rootGroupPoints B.i (2 • (a : characterLattice B.S)) ∧
-      (r : WithTop ℝ) ≤ y.val (2 • (a : characterLattice B.S)) v := hv
-  obtain ⟨hua, hur⟩ := hu'
-  obtain ⟨hv2, hvr⟩ := hv'
+  have hu' := KPApartmentData.mem_filtration.mp hu
+  have hv' := KPApartmentData.mem_filtration.mp hv
   have hva : v ∈ rootGroupPoints B.i (a : characterLattice B.S) :=
     RelativeRoot.subgroup_nsmul_le B.i (a : characterLattice B.S)
-      (show 0 < (2 : ℕ) by norm_num) _ hv2
-  let w₁ : rationalPoints P.weilGroup := (hq.pointsEquiv (Over.mk (𝟙 _))).symm ⟨u, hua⟩
-  have hw₁ : rationalPoints.map P.inclusion w₁ = u := hq.pointsEquiv_symm_comp ⟨u, hua⟩
+      (show 0 < (2 : ℕ) by norm_num) _ hv'.1
+  let w₁ : rationalPoints P.weilGroup := (hq.pointsEquiv (Over.mk (𝟙 _))).symm ⟨u, hu'.1⟩
+  have hw₁ : rationalPoints.map P.inclusion w₁ = u := hq.pointsEquiv_symm_comp ⟨u, hu'.1⟩
   let w₂ : rationalPoints P.weilGroup := (hq.pointsEquiv (Over.mk (𝟙 _))).symm ⟨v, hva⟩
   have hw₂ : rationalPoints.map P.inclusion w₂ = v := hq.pointsEquiv_symm_comp ⟨v, hva⟩
-  clear_value w₁ w₂
-  subst hw₁ hw₂
-  have h0 := (P.mem_rootGroupPoints_double_iff hP w₂).mp hv2
-  have hmem : P.pointsEquiv.symm (P.pointsEquiv w₁ * P.pointsEquiv w₂) ∈
-      (P.blockModel y r).integralPoints := by
-    rw [IsRamifiedQuadraticValuation.mem_integralPoints_canonicalWeilLatticeModel_iff,
-      MulEquiv.apply_symm_apply, IsRamifiedQuadraticValuation.mem_filtrationProduct_iff]
-    exact ⟨P.pointsEquiv w₁, (P.le_val_map_inclusion_iff y r w₁).mp hur, P.pointsEquiv w₂, h0,
-      (P.le_val_double_iff hP h2 y r w₂ h0).mp hvr, rfl⟩
-  rw [← P.pointsEquiv.symm_apply_apply w₁, ← P.pointsEquiv.symm_apply_apply w₂,
-    ← map_mul (rationalPoints.map P.inclusion), ← map_mul P.pointsEquiv.symm]
-  exact P.map_inclusion_mem_map hmem
+  have h0 := (P.mem_rootGroupPoints_double_iff hP w₂).mp (by simpa only [hw₂] using hv'.1)
+  have hfirst := (P.le_val_map_inclusion_iff y r w₁).mp (by simpa only [hw₁] using hu'.2)
+  have hsecond := (P.le_val_double_iff hP h2 y r w₂ h0).mp (by simpa only [hw₂] using hv'.2)
+  have hprod : P.pointsEquiv (w₁ * w₂) ∈ P.normalizedValuation_isRamified.filtrationProduct
+      (P.latticeDepth y r) (2 * P.latticeDepth y (r / 2)) :=
+    (P.normalizedValuation_isRamified.mem_filtrationProduct_iff
+      (P.latticeDepth y r) (2 * P.latticeDepth y (r / 2)) (P.pointsEquiv (w₁ * w₂))).mpr
+      ⟨P.pointsEquiv w₁, hfirst, P.pointsEquiv w₂, h0, hsecond,
+        (P.pointsEquiv.map_mul w₁ w₂).symm⟩
+  refine ⟨w₁ * w₂, (P.mem_integralPoints_blockModel_iff y r (w₁ * w₂)).mpr hprod, ?_⟩
+  exact ((rationalPoints.map P.inclusion).map_mul w₁ w₂).trans
+    ((congrArg₂ (· * ·) hw₁ hw₂).trans huv)
 
 /-- **Integral points of the block model.** For every real `r`, the image in `G(K)` of the integral
 points of the block model is the block `U_{a,y,r} U_{2a,y,r}`. -/
@@ -261,10 +303,16 @@ theorem blockModel_congruenceSubgroupAt (y : B.Apartment) {r : ℝ} (hr : 0 ≤ 
     unfold latticeDepth
     push_cast
     linear_combination (-(((n : ℕ) : ℝ))) * hc
-  rw [P.normalizedValuation_isRamified.congruenceSubgroupAt_canonicalWeilLatticeModel
-    (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers P.base
-    P.extension P.normalizedValuation_isValuationIntegers _ _ hs n t (m₁ * (n : ℕ)) hJ ht,
-    hd1, hd2]
+  with_reducible
+    have hshift := P.normalizedValuation_isRamified.congruenceSubgroupAt_canonicalWeilLatticeModel
+      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+      P.integers P.base P.extension P.normalizedValuation_isValuationIntegers
+      (P.latticeDepth y r) (2 * P.latticeDepth y (r / 2)) hs n t (m₁ * (n : ℕ)) hJ ht
+    exact hshift.trans (congrArg₂ (fun d c =>
+      (P.normalizedValuation_isRamified.canonicalWeilLatticeModel
+        (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+        P.integers P.base P.extension P.normalizedValuation_isValuationIntegers d c).integralPoints)
+      hd1 hd2)
 
 /-- The block model retargeted along the isomorphism between `R_{E/K} U_{L/E}` and a
 representative `U` of the root subgroup, over the valuation ring of `K`. -/
@@ -284,16 +332,17 @@ theorem exists_blockModel_retarget (hP : P.IsDoubleRootCentral)
   have he : e.hom ≫ P.inclusion = q :=
     SubgroupFunctor.IsRepresentedBy.isoOfIsRepresentedBy_hom_comp hq P.isRootSubgroup
   have hr : (0 : ℝ) ≤ r := r.2
-  have hsm : (P.blockModel y r).IsSmooth :=
-    P.normalizedValuation_isRamified.canonicalWeilLatticeModel_isSmooth
-      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers P.base
-      P.extension P.normalizedValuation_isValuationIntegers (P.latticeDepth y r)
-      (2 * P.latticeDepth y (r / 2))
-  have hcon : (P.blockModel y r).HasGeometricallyConnectedFibres :=
-    P.normalizedValuation_isRamified.canonicalWeilLatticeModel_hasGeometricallyConnectedFibres
-      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers P.base
-      P.extension P.normalizedValuation_isValuationIntegers (P.latticeDepth y r)
-      (2 * P.latticeDepth y (r / 2))
+  with_reducible
+    have hsm : (P.blockModel y r).IsSmooth :=
+      P.normalizedValuation_isRamified.canonicalWeilLatticeModel_isSmooth
+        (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers P.base
+        P.extension P.normalizedValuation_isValuationIntegers (P.latticeDepth y r)
+        (2 * P.latticeDepth y (r / 2))
+    have hcon : (P.blockModel y r).HasGeometricallyConnectedFibres :=
+      P.normalizedValuation_isRamified.canonicalWeilLatticeModel_hasGeometricallyConnectedFibres
+        (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers P.base
+        P.extension P.normalizedValuation_isValuationIntegers (P.latticeDepth y r)
+        (2 * P.latticeDepth y (r / 2))
   have hpts : ((((P.blockModel y r).retarget e.symm).integralPoints.map
       (rationalPoints.map q) : Subgroup (rationalPoints G)) : Set (rationalPoints G)) =
         B.apartment.filtrationBlock y (fun _ => (r : ℝ)) a := by

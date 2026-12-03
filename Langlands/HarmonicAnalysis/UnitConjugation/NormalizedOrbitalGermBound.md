@@ -14,7 +14,7 @@ test and to the finitely many dilated dual tests on a common ball. Biorthogonali
 nilpotent homogeneity show that the value on each dual test scales by its own exponent.
 After multiplying by the weight, the resulting factor is a nonnegative power of a number
 at most one. Each point of the punctured ball is a nonnegative power of the dilation
-applied to a point in the defining annulus. Iteration propagates the annulus bounds on
+applied to a point in the defining annulus by `exists_pow_smul_from_annulus`. Iteration propagates the annulus bounds on
 the dual tests, and the original germ expansion bounds the given test.
 
 The homogeneity argument follows Robert E. Kottwitz, *Harmonic analysis on reductive p-adic

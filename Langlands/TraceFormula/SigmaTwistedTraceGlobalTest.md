@@ -103,23 +103,30 @@ terms carry the quotient's default measurable structure, as in
    `cyclicWeil_radicalIntegral_eq_zero_of_tensor` kills the radical integrals of `f₂`;
    `cyclicAdelicTensor_isHilbertSchmidt` gives the Hilbert–Schmidt conditions on `f₁` and `f₂`;
    `nonempty_twistedGeometricMeasures_of_commutative` provides geometric measure data `d₀` on
-   the norm-one subgroup at `δr`. By steps 3 and 4, if `f⁺(x⁻¹ q Θ(x)) ≠ 0` for a rational
-   norm-one point `q` and some `x`, then `q` is rationally twisted conjugate to `δr` (and comes
-   from a σ-elliptic point of `GL_{r+1}(L)`). Then
+   the norm-one subgroup at `δr`. The lemma `isolateOrbit_of_averageSupport` from
+   `CyclicEllipticDetection` applies steps 3 and 4 at `p₃`. If `f⁺(x⁻¹ q Θ(x)) ≠ 0` for
+   a rational norm-one point `q` and some `x`, it gives a witness that the orbit meets
+   `Ω` with nonzero `φ₃`. Thus `q` is rationally twisted conjugate to `δr` and comes from
+   a σ-elliptic point of `GL_{r+1}(L)`. Then
    `generalLinearRationalEllipticSingleOrbitTwistedTrace` gives `hΘ`, `hΘμ`, integrability of
    `f` on `W(𝔸_K)`, trace class of `R(f)`, finiteness of the volume of the rational centralizer
    quotient whenever `d₀.orbitalValue(f⁺) ≠ 0`, and `tr (R(f) ∘ I_Θ) = d₀.term(f⁺)`.
-   `cyclicWeil_integratedAction_mem_cuspidal_of_tensor` gives the cuspidal range.
-7. **The geometric side is nonzero.** `d₀.term(f⁺)` is the real volume of the rational
-   centralizer quotient times `d₀.orbitalValue(f⁺)`. The orbital value is nonzero by step 5.
-   The volume is nonzero because the rational measure of `d₀` is compatible, and finite by
-   step 6 because the orbital value is nonzero. Hence `tr (R(f) ∘ I_Θ) ≠ 0`.
+   `cyclicWeil_integratedAction_mem_cuspidal_of_tensor` gives cuspidal range for the compactly
+   supported convolution. `cyclicConvolutionTest_apply` identifies its underlying function
+   with the convolution integral in the trace formula, so the range conclusion also holds
+   for that integral.
+7. **The geometric side is nonzero.** The function `f⁺` is also `normOnePositiveAverage`
+   of the compactly supported convolution, by `cyclicConvolutionTest_apply`. Its orbital
+   value is therefore nonzero by step 5. The lemma `trace_ne_zero_of_geometricTerm` from
+   `CyclicEllipticDetection` combines this with positivity and finiteness of the rational
+   covolume to give `tr (R(f) ∘ I_Θ) ≠ 0`.
 8. **Factorization at `p₀, p₁, p₂`.** By step 2, `f(g)` is the product of the lower factors of
    `F₀, F₁, F₂` at `g_{p₀}, g_{p₁}, g_{p₂}`, of `φ₃(g_{p₃})` and of `cyclicTestExterior` at
-   `Φ(g)`. For each `j`, the product of the other factors is invariant under right translation by
-   `W(K_{pⱼ})`: the other components of `g` do not change (`atPlace_ofPlace_of_ne`) and the
-   exterior factor is invariant (`cyclicTestExterior_mul_finitePlacePointInclusion`,
-   `finitePlacePointInclusion_eq_ofPlace`).
+   `Φ(g)`. The proof groups the cutoff and exterior into a common factor. This is invariant
+   under right translation at each of `p₀, p₁, p₂` by `atPlace_ofPlace_of_ne`,
+   `cyclicTestExterior_mul_finitePlacePointInclusion` and `finitePlacePointInclusion_eq_ofPlace`.
+   At each of the three places the product of the two remaining lower factors with this common
+   factor gives the invariant complement in the desired factorization.
 
 ## Origin
 

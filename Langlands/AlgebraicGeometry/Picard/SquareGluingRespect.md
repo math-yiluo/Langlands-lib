@@ -12,7 +12,8 @@ internal; it follows no literature source. The notation (`Sq`, `CubeMap`, `R`,
 `sqH_eq` unfolds the published `PicardGroupoid.squarePullbackIso`. The
 square comparison `sqH i₁ i₂ j₁ j₂ w L` is
 `pcH i₁ j₁ L ≫ eqToHom _ ≫ pcI i₂ j₂ L`, where the middle arrow is induced by
-`w : i₁ ≫ j₁ = i₂ ≫ j₂`.
+`w : i₁ ≫ j₁ = i₂ ≫ j₂`. The proof unfolds the composition of natural
+isomorphisms and uses `eqToHom_app` for the middle arrow.
 
 ## The predicate `Resp`
 
@@ -36,18 +37,26 @@ cubes that are equal but not definitionally equal be compared.
 
 - `resp_pcH` and `resp_pcI`: the composition comparison and its inverse
   respect a twice pulled-back realization and the once pulled-back realization
-  along the composite cube (from `pb_pb`).
+  along the composite cube. `realizationAt` expresses a pullback along a
+  specified total map of a cube by transport along equality of scheme maps.
+  `compositeRealization` uses this with the composite of the two total maps.
+  The forward comparison follows from `pb_pb`, and the inverse comparison
+  follows by `Resp.symm`.
 - `resp_eqToHom`: the arrow induced by an equality of cubes respects the two
   pullbacks.
 - `resp_sqH`: for two factorizations `comp e₁ d₁ = comp e₂ d₂` of one cube, the
   square comparison respects the two successive pullbacks. It is the composite
-  of `resp_pcH`, `resp_eqToHom` and `resp_pcI`, via `sqH_eq`.
+  of `resp_pcH`, the equality-induced comparison and `resp_pcI`, via `sqH_eq`.
+  The equality-induced comparison uses `resp_eqToHom` after identifying the
+  total maps with the two composites.
 
 ## Pulling back arrows between restrictions
 
 - `pbH c e Ψ` restricts an arrow `Ψ : c.R.obj E ⟶ c.R.obj E'` along a further
   cube `e`, conjugated by the composition isomorphisms `CompI`.
-- `cIi_comp_inv` solves `cI_comp` for the inner comparison.
+- `cIi_comp_inv` solves `cI_comp` for the inner comparison by moving the
+  outer isomorphism across the equality and cancelling the inner comparison
+  with its inverse under `e.R`.
 - `pbH_phi` computes `pbH` on an arrow of the form
   `(cIi c L).inv ≫ T.C.map σ ≫ ρ.hom`. The result is the arrow of the same form
   along the composite cube, built from `pcI e.t c.t L ≫ (P e.t).map σ` and the

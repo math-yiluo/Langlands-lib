@@ -75,6 +75,7 @@ three premises.
 Section `Chart` (namespace `Langlands.Global.AdelicGroupPoints`):
 
 - `realToComplexParameter P : X^*(P) ⊗ ℝ →ₗ[ℝ] X^*(P) ⊗ ℂ`, `t ⊗ χ ↦ t ⊗ χ`.
+- `complexParameterPairing_realToComplex` identifies the value of the complex pairing on a real parameter with the inclusion of its real pairing value.
 - `imaginaryParameter_eq_I_smul`: `imaginaryParameter F P μ = i • realToComplexParameter P μ`.
 - `realChart e : ℂⁿ ≃ₗ[ℂ] X^*(P) ⊗ ℂ` for real coordinates
   `e : ℝⁿ ≃ X^*(P) ⊗ ℝ` (the `e` of the unitarity statement): the coordinate

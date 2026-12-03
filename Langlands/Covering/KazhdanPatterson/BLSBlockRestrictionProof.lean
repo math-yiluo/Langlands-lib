@@ -68,12 +68,24 @@ private theorem steinbergPushout_simpleDefect {r : ℕ} {F A : Type u} [Field F]
 
 /-- The skipped-coordinate correction is a determinant character, so the two
 normalized cocycles agree on the inserted block. -/
-theorem blsBlockRestriction : BLSBlockRestrictionStatement.{u} := by
+theorem blsBlockRestriction_of_finiteCoefficients :
+  ∀ {F A : Type u} [Field F] [CommGroup A] {r s : ℕ} (a : ℕ) (_ : 0 < r) (ha : a + r ≤ s)
+    (hc : (typeASteinbergProjection r F).ker ≤ Subgroup.center (TypeASteinbergGroup r F))
+    (hc' : (typeASteinbergProjection s F).ker ≤ Subgroup.center (TypeASteinbergGroup s F))
+    (ρ : (typeASteinbergProjection r F).ker →* A) (ρ' : (typeASteinbergProjection s F).ker →* A)
+    (n : ℕ) (hn : (n : F) ≠ 0) (hA : ∀ x : A, x ^ n = 1) (H : Fˣ →* Fˣ →* A) (c : ℤ),
+    (∀ x y, H x y * H y x = 1) →
+    (∀ α x y, ρ (typeASteinbergDefect α x y) = H⁻¹ x y) →
+    (∀ α x y, ρ' (typeASteinbergDefect α x y) = H⁻¹ x y) →
+    ∀ g h : GeneralLinear r F,
+      let j := glCoordinateEmbedding (intervalCoordinateEmbedding a ha)
+      steinbergKPCocycle hc' ρ' n hn hA H c (j g, j h) =
+        steinbergKPCocycle hc ρ n hn hA H c (g, h) := by
   intro F A _ _ r s a hr
   cases r with
   | zero => omega
   | succ r =>
-    intro ha hc hc' ρ ρ' n hn hA H c hTor hskew hρ hρ' g h
+    intro ha hc hc' ρ ρ' n hn hA H c hskew hρ hρ' g h
     let I := intervalCoordinateEmbedding a ha
     let J := determinantCoordinateEmbedding I
     let j : GeneralLinear (r + 1) F →* GeneralLinear s F := glCoordinateEmbedding I
@@ -82,7 +94,7 @@ theorem blsBlockRestriction : BLSBlockRestrictionStatement.{u} := by
     have hagree (α : TypeARoot (r + 2)) (x y : Fˣ) :
         ρ (typeASteinbergDefect α x y) = ρ' (typeASteinbergDefect (typeARootCoordinate J α) x y) := by
       rw [hρ, hρ']
-    let M := coordinatePushoutMapData J hc hc' ρ ρ' n hn hA hTor hagree
+    let M := coordinatePushoutMapDataOfDefects J hc hc' ρ ρ' n hn hA hagree
     let L := M.toMonoidHom
     have hL : (projection D).comp L = (slCoordinateEmbedding J).comp (projection C) := rfl
     have hI (b : A) : L (inl C b) = inl D b := M.toMonoidHom_inl b
@@ -118,5 +130,10 @@ theorem blsBlockRestriction : BLSBlockRestrictionStatement.{u} := by
         (determinantEmbedding g, determinantEmbedding h) * determinantTwist H (c + 1) (g, h)
     rw [he]
     simp only [determinantTwist_apply, j, glCoordinateEmbedding_determinant]
+
+/-- The normalized restriction with the torus quotient comparison supplied. -/
+theorem blsBlockRestriction : BLSBlockRestrictionStatement.{u} := by
+  intro F A _ _ r s a hr ha hc hc' ρ ρ' n hn hA H c _ hskew hρ hρ' g h
+  exact blsBlockRestriction_of_finiteCoefficients a hr ha hc hc' ρ ρ' n hn hA H c hskew hρ hρ' g h
 
 end Langlands.KazhdanPatterson

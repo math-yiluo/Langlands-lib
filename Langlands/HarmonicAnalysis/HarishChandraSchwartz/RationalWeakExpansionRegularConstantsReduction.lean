@@ -119,6 +119,18 @@ theorem unitaryWeightProjection_surjective (ρ : Representation ℂ M V) (hρ : 
     rw [unitaryWeightProjection, subrepresentationProjection_apply]
     exact Submodule.projection_apply_left _ x)⟩
 
+variable {G : Type*} [Group G] (π : Representation ℂ G V) (N : Subgroup G)
+  (σ : Representation ℂ M (Jacquet.Coinvariants π N)) (hσ : IsAdmissible σ)
+
+/-- The Jacquet quotient followed by projection onto the unitary weight part
+of the given action on the coinvariants. -/
+def unitaryJacquetProjection : V →ₗ[ℂ] (unitaryWeightPart j hj σ).toSubmodule :=
+  (unitaryWeightProjection j hj σ hσ).toLinearMap.comp (Jacquet.mk π N)
+
+private theorem unitaryJacquetProjection_surjective :
+    Function.Surjective (unitaryJacquetProjection j hj π N σ hσ) :=
+  (unitaryWeightProjection_surjective j hj σ hσ).comp (Jacquet.mk_surjective π N)
+
 end Projection
 
 
@@ -225,7 +237,7 @@ local notation "γG" => ((RationalDynamicSource.gammaReal (CommGroupScheme.group
 
 set_option linter.overlappingInstances false in
 omit [BorelSpace (𝐌 ⧸ CM)] in
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 400000 in
 /-- **The constants of the weak expansion from the decompositions and the test vectors**, at the
 regular points of a set `Q`: if the weak Jacquet decompositions and the test vectors exist at the
 regular unitary twists satisfying `Q`, then every family `c_s` expanding the weak coefficients of
@@ -241,9 +253,15 @@ theorem weakExpansionRegularConstantsOn_of_steps [BorelSpace (𝐌 ⧸ CM)]
   intro hsq hprop hspec hlift hN χ hχ hQ C K₀ B hB hmem hρ D b hb c hc s
   let : Fintype Indices := @Fintype.ofFinite _ (finite_weylIndex i ν (rootSet i ν I)
     (rootSet i ν I') hG hi)
-  classical
-  obtain ⟨W, _, _, τ, hτadm, hτirr, -, e, eDual, hcoef⟩ :=
-    hDec hsq hprop hspec hlift hN χ hχ hQ C hB hmem hρ
+  have decomposition := hDec hsq hprop hspec hlift hN χ hχ hQ C hB hmem hρ
+  refine decomposition.elim fun W additiveStructures => ?_
+  refine additiveStructures.elim fun _ moduleStructures => ?_
+  refine moduleStructures.elim fun _ representations => ?_
+  refine representations.elim fun τ hτ => ?_
+  have hτadm := hτ.1
+  have hτirr := hτ.2.1
+  refine hτ.2.2.2.elim fun e duals => ?_
+  refine duals.elim fun eDual hcoef => ?_
   let : WeaklyLocallyCompactSpace D.M := standardLeviPoints_weaklyLocallyCompact I'
   have hcof : ∀ L : OpenSubgroup D.M, ∃ L' : OpenSubgroup D.M,
       IsCompact (L' : Set D.M) ∧ L' ≤ L := by
@@ -253,12 +271,26 @@ theorem weakExpansionRegularConstantsOn_of_steps [BorelSpace (𝐌 ⧸ CM)]
     let := hG.smooth
     exact_mod_cast (RationalDynamicSource.gammaReal_pos_of_smooth K hKc
       (CommGroupScheme.groupHom ζ' ≫ i)).ne'
-  exact eq_one_of_decomposition_testVector hcoef hcof (fun t => (hτadm t).1) hτirr
-    ⟨(leviRationalPointHomeomorph i ν I').symm 1, ContinuousMulEquiv.apply_symm_apply _ _⟩
-    ((EquivLike.surjective e).comp ((unitaryWeightProjection_surjective _ _ _ _).comp
-      (Jacquet.mk_surjective _ _)))
-    ((EquivLike.surjective eDual).comp ((unitaryWeightProjection_surjective _ _ _ _).comp
-      (Jacquet.mk_surjective _ _)))
-    hγ c hc s (hTest hsq hprop hspec hlift hN χ hχ hQ C hB hmem hρ b hb s)
+  let j : rationalPoints A.toGrp →* D.M := standardComponentHom hA
+  have hj (a : rationalPoints A.toGrp) : j a ∈ Subgroup.center D.M :=
+    Subgroup.mem_center_iff.mpr fun m => (standardComponentHom_commute hA a m).symm
+  have hadm := standardCasselmanPairingData_normalizedActions_isAdmissible
+    hG hi hν hζ' hB hA hmem (induced χ) hρ
+  have hv := unitaryJacquetProjection_surjective j hj (induced χ).representation D.Nbar Jord hadm.1
+  have hd := unitaryJacquetProjection_surjective j hj (smoothContragredient (induced χ).representation)
+    D.N Jopp hadm.2
+  have ht := hTest hsq hprop hspec hlift hN χ hχ hQ C hB hmem hρ b hb s
+  have sep := eq_one_of_decomposition_testVector (J := Indices) (M := D.M) (Wt := W) (τ := τ)
+    (V := ↑(induced χ)) (Λ := SmoothDual (induced χ).representation) (X := RationalPoint F 𝐋.X)
+    (g := leviRationalPointHomeomorph i ν I') (κ := γG) hcoef hcof (fun t => (hτadm t).1) hτirr
+  have atOne := sep ⟨(leviRationalPointHomeomorph i ν I').symm 1,
+    ContinuousMulEquiv.apply_symm_apply _ _⟩
+  have he := e.toLinearEquiv.surjective.comp hv
+  have heDual := eDual.toLinearEquiv.surjective.comp hd
+  have separated := atOne he heDual hγ
+    (W := fun v ℓ m => weakCasselmanTensorValue hG hi hν I I' hζ' π hA hB hmem χ hρ b m
+      (v ⊗ₜ[ℂ] ℓ)) c hc
+  refine separated s ?_
+  with_unfolding_none exact ht
 
 end Langlands.HarishChandraSchwartz.WeakExpansion

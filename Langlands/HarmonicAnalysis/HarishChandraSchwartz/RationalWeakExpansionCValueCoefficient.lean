@@ -1,6 +1,4 @@
-import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalWeakExpansionCValueTensor
-import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalOrbitCompactTensor
-import Langlands.Representation.Plancherel.CompactProductChartCoefficient
+import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalWeakExpansionCValueChartCoefficient
 
 /-! # Lower coefficients of a continued compact c-value -/
 
@@ -17,90 +15,6 @@ open CategoryTheory AlgebraicGeometry MeasureTheory
 open scoped CategoryTheory.MonObj NNReal TensorProduct
 open Langlands.GroupScheme Langlands.AlgebraicGeometry.PointTopology
 open Langlands.Aubert.General Langlands.Plancherel
-
-namespace Langlands.Plancherel
-
-section ComposedChartCoefficient
-
-open Induction
-
-variable {G : Type uG} [Group G] [TopologicalSpace G] [LocallyCompactSpace G]
-  [NonarchimedeanGroup G] [SecondCountableTopology G] [T2Space G]
-  [MeasurableSpace G] [BorelSpace G]
-  {P M U : Subgroup G} {I : Type uI} (ν : I → (M →* ℝ≥0ˣ))
-  (h : IsSemidirectDecomposition P M U) (K : OpenSubgroup G)
-  (hU : IsClosed (U : Set G)) (hP : IsClosed (P : Set G)) (hK : IsCompact (K : Set G))
-  (hPK : ∀ g : G, ∃ p : P, ∃ k : K, g = (p : G) * (k : G))
-  (hν : ∀ i, Continuous (ν i)) (hr : Continuous h.projection)
-  [LocallyCompactSpace P]
-  (hG : ∀ g : G, Measure.modularCharacter g = 1)
-  (hδ : ∀ q : P, Measure.modularCharacter q =
-    (HaarModulus.closedRestrictCharacter U hU P h.le_normalizer q : ℝ≥0))
-  (A : SmoothRep.{0, uG, uV} ℂ M)
-
-/-- `coefficientMap_compactProductChart` for the coefficient map composed with the inverse
-compact picture, as a single linear map applied to the chart of `a ⊗ b`. -/
-theorem coefficientMap_comp_compactProductChart (z w : unramifiedCharacters ν)
-    (hA : (A.twist z.val.toMonoidHom (unramifiedCharacter_isOpen_ker ν z)).IsAdmissible)
-    (a : CompactInductionPicture h K A) (b : CompactInductionPicture h K A.contragredient)
-    (x : G) :
-    (CompactInduction.coefficientMap h hU
-        (A.twist z.val.toMonoidHom (unramifiedCharacter_isOpen_ker ν z)) K hK hP hr
-        (compactFactorization_mem K hPK) hG hδ hA ∘ₗ
-      (productInducedCompactEquiv ν h K hP hK hν hr hU hPK z A).symm.toLinearEquiv.toLinearMap)
-        (normalizedCompactProductChart ν h K hU hP hK hPK hν hr A w (a ⊗ₜ[ℂ] b)) x =
-      ∫ k : K, smoothDualPairing
-          (A.twist z.val.toMonoidHom (unramifiedCharacter_isOpen_ker ν z)).representation
-        (Induction.eval P (inducingRepresentation h hU
-            (A.twist z.val.toMonoidHom (unramifiedCharacter_isOpen_ker ν z)).contragredient)
-          ((normalizedDualCompactEquiv ν h K hU hP hK hPK hν hr A z).symm b) k)
-        (Induction.eval P (inducingRepresentation h hU
-            (A.twist z.val.toMonoidHom (unramifiedCharacter_isOpen_ker ν z)))
-          ((unramifiedNormalizedInductionCompactEquiv h K hU hP hK hPK ν hν hr z A).symm a)
-          ((k : G) * x))
-        ∂CompactInduction.measure K hK :=
-  coefficientMap_compactProductChart ν h K hU hP hK hPK hν hr hG hδ A z w hA a b x
-
-local notation "Bz(" z ")" => A.twist (z).val.toMonoidHom (unramifiedCharacter_isOpen_ker ν z)
-local notation "κc(" z ")" => unramifiedNormalizedInductionCompactEquiv h K hU hP hK hPK ν hν hr z A
-local notation "κcᵛ(" z ")" => normalizedDualCompactEquiv ν h K hU hP hK hPK hν hr A z
-local notation "κc₂(" z ")" => productInducedCompactEquiv ν h K hP hK hν hr hU hPK z A
-local notation "chartc" => normalizedCompactProductChart ν h K hU hP hK hPK hν hr A
-local notation "Ec(" z "," hA ")" => CompactInduction.integralDualEquiv h hU hP hr K hK
-  (compactFactorization_mem K hPK) hG hδ (Bz(z)) hA
-
-/-- The compact picture of the product-induced function whose coefficient tensor is `v ⊗ ℓ` is
-the fixed compact product chart of the compact pictures of `v` and of the integral dual of `ℓ`.
-The chart may be taken at any parameter `w`. -/
-theorem productInducedCompactEquiv_coefficientTensorEquiv_symm_tmul
-    (z w : unramifiedCharacters ν) (hA : (Bz(z)).IsAdmissible)
-    (v : (normalizedInductionFunctor h hU).obj (Bz(z)))
-    (ℓ : SmoothDual ((normalizedInductionFunctor h hU).obj (Bz(z))).representation) :
-    κc₂(z) ((CompactInduction.coefficientTensorEquiv h hU (Bz(z)) K hK hP hr
-        (compactFactorization_mem K hPK) hG hδ hA).symm (v ⊗ₜ[ℂ] ℓ)) =
-      chartc w (κc(z) v ⊗ₜ[ℂ] κcᵛ(z) (Ec(z, hA) ℓ)) := by
-  let : CompactSpace (Induction.LeftQuotient P) :=
-    compactSpace_leftQuotient_of_compact_representatives P hK (compactFactorization_mem K hPK)
-  have h₁ : (CompactInduction.coefficientTensorEquiv h hU (Bz(z)) K hK hP hr
-      (compactFactorization_mem K hPK) hG hδ hA).symm (v ⊗ₜ[ℂ] ℓ) =
-      normalizedProductInductionTensorEquiv h h hU hU (Bz(z)) (Bz(z)).contragredient
-        (v ⊗ₜ[ℂ] Ec(z, hA) ℓ) := rfl
-  have h₂ : chartc z (κc(z) v ⊗ₜ[ℂ] κcᵛ(z) (Ec(z, hA) ℓ)) =
-      κc₂(z) (normalizedProductInductionTensorEquiv h h hU hU (Bz(z)) (Bz(z)).contragredient
-        ((κc(z)).toLinearEquiv.symm (κc(z) v) ⊗ₜ[ℂ]
-          (κcᵛ(z)).symm (κcᵛ(z) (Ec(z, hA) ℓ)))) := rfl
-  have hv : (κc(z)).toLinearEquiv.symm (κc(z) v) = v := (κc(z)).toLinearEquiv.symm_apply_apply v
-  have hℓ : (κcᵛ(z)).symm (κcᵛ(z) (Ec(z, hA) ℓ)) = Ec(z, hA) ℓ :=
-    (κcᵛ(z)).symm_apply_apply _
-  refine (congrArg (κc₂(z)) h₁).trans ?_
-  refine (congrArg (fun t => κc₂(z) (normalizedProductInductionTensorEquiv h h hU hU (Bz(z))
-    (Bz(z)).contragredient t)) (congrArg₂ (fun x y => x ⊗ₜ[ℂ] y) hv hℓ)).symm.trans ?_
-  exact h₂.symm.trans
-    (LinearEquiv.congr_fun (normalizedCompactProductChart_eq ν h K hU hP hK hPK hν hr A z w) _)
-
-end ComposedChartCoefficient
-
-end Langlands.Plancherel
 
 namespace Langlands.HarishChandraSchwartz.WeakExpansion
 
@@ -155,8 +69,7 @@ local notation "Φ" => unramifiedCharactersHomeomorph eM ν₀
 set_option hygiene false in
 local notation "X" => unramifiedCharacters ν₀
 
-local instance cValueCoefficientPointTopology : TopologicalSpace (rationalPoints M₀) :=
-  rationalPointTopology F (M₀).X
+attribute [local instance] cValueCoefficientPointTopology
 
 variable (n : normalizerPoints i)
   (hn : conjugatedLevi i ν (rootSet i ν I) n ≤ standardLevi i ν (rootSet i ν I'))
@@ -195,8 +108,6 @@ set_option hygiene false in
 local notation "source" => (cCompactSourceChart hG hi hν I K hK hPK π.obj).symm.toLinearMap
 set_option hygiene false in
 local notation "target" => cCompactTargetMap hG hi hν I I' hζ (ζ' := ζ') n hn K hK π.obj K' hK' hPK'
-set_option hygiene false in
-local notation "CF" => lowerCompactCFamily hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM
 set_option hygiene false in
 local notation "CE" => CExtensionAt hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM
 
@@ -265,19 +176,6 @@ local notation "Bₛ(" w ")" => (Aₛ).twist (w).val.toMonoidHom (unramifiedChar
 set_option hygiene false in
 local notation "lowerCoeff" => lowerCompactCoefficient hG hi hν I I' hζ n hn hRefl hCST π PM
 
-include hG hi hν in
-/-- The interior of the joint convergence domain lies in the positive convergence region. -/
-theorem cValueCoefficient_subset_pos : Ω ⊆ D₊ :=
-  fun _ hx => (interior_subset hx).1
-
-/-- The inverse of the interior of the joint convergence domain lies in the negative
-convergence region. -/
-theorem cValueCoefficient_subset_neg : Ωᵛ ⊆ D₋ := by
-  intro x hx
-  have h := cFactorDualConvergence hG hi hν I I' hζ hζ' n hn K hK π.obj
-    x⁻¹ (interior_subset hx)
-  simpa only [inv_inv] using h
-
 variable (p : RationalOperatorContinuationData Ω
     (fun z : Ω => F₊ ⟨z.val, cValueCoefficient_subset_pos hG hi hν I I' hζ hζ' n hn K hK π
       z.property⟩))
@@ -286,74 +184,9 @@ variable (p : RationalOperatorContinuationData Ω
       z.property⟩))
 
 set_option hygiene false in
-local notation "chartT" => normalizedCompactProductChart νL dL K' uL pL hK' hPK' cL rL (Aₛ)
-set_option hygiene false in
 local notation "z₁(" z ")" => (⟨(z).val, (z).property.1⟩ : unramifiedCharacters νM)
 set_option hygiene false in
 local notation "xz(" z ")" => (Φ).symm z₁(z)
-set_option hygiene false in
-local notation "hM'" => lowerAmbient_isConnectedReductive hG hi hν I'
-
-/-- **The lower coefficient of a c-value on a chart tensor.** Let `C` be a regular extension at a
-unitary character `z` whose value is `target ∘ (P ⊗ Q) ∘ source` for two linear maps `P` and `Q`
-between the compact pictures. Then the lower coefficient at `m` of the value of `C` on the source
-chart of `a ⊗ b` is the inverse source gamma times the compact integral over `K'` of the pairing
-of the extended lower dual section of `δ (Q b)` at `k` with the extended lower section of `P a`
-at `k m`. -/
-def CValueChartCoefficientStatement : Prop :=
-  ∀ (z : unitaryUnramifiedCharacters νM) (C : CE z) (P : CS →ₗ[ℂ] CT) (Q : CSᵛ →ₗ[ℂ] CTᵛ),
-    C.value = target ∘ₗ TensorProduct.map P Q ∘ₗ source →
-    ∀ (a : CS) (b : CSᵛ) (m : RationalPoint F 𝐋.X),
-    lowerCoeff z (C.value (chartS (a ⊗ₜ[ℂ] b))) m =
-      λγ * ∫ k : K', smoothDualPairing (Bₛ(σ z₁(z))).representation
-        (Induction.eval (parabolic χs)
-          (inducingRepresentation dL uL (Bₛ(σ z₁(z))).contragredient)
-          ((κTᵛ(σ z₁(z))).symm (δ (Q b))) k)
-        (Induction.eval (parabolic χs) (inducingRepresentation dL uL (Bₛ(σ z₁(z))))
-          ((κT(σ z₁(z))).symm (P a))
-          ((k : RationalPoint F 𝐋.X) * m))
-        ∂CompactInduction.measure K' hK'
-
-/-- A linear map into locally constant functions commutes with scalars pointwise. -/
-theorem linearMap_locallyConstant_smul_apply {E Y : Type*} [AddCommGroup E] [Module ℂ E]
-    [TopologicalSpace Y] (f : E →ₗ[ℂ] LocallyConstant Y ℂ) (c : ℂ) (t : E) (y : Y) :
-    f (c • t) y = c * f t y := by
-  rw [map_smul, LocallyConstant.smul_apply, smul_eq_mul]
-
-set_option maxHeartbeats 400000 in
-/-- If the value of a regular extension is `target ∘ (P ⊗ Q) ∘ source`, its value on the source
-chart of a pure tensor is the target map of the tensor of the images. -/
-theorem cValue_chartS_tmul (z : unitaryUnramifiedCharacters νM) (C : CE z)
-    (P : CS →ₗ[ℂ] CT) (Q : CSᵛ →ₗ[ℂ] CTᵛ)
-    (hC : C.value = target ∘ₗ TensorProduct.map P Q ∘ₗ source) (a : CS) (b : CSᵛ) :
-    C.value (chartS (a ⊗ₜ[ℂ] b)) = target (P a ⊗ₜ[ℂ] Q b) := by
-  have h := LinearMap.congr_fun hC (chartS (a ⊗ₜ[ℂ] b))
-  refine h.trans ((LinearMap.comp_apply _ _ _).trans
-    (congrArg target ((LinearMap.comp_apply _ _ _).trans ?_)))
-  refine (congrArg (TensorProduct.map P Q) ((chartS).symm_apply_apply (a ⊗ₜ[ℂ] b))).trans ?_
-  exact TensorProduct.map_tmul _ _ _ _
-
-set_option maxHeartbeats 3000000 in
-/-- Proof of `CValueChartCoefficientStatement`. -/
-theorem cValueChartCoefficient :
-    CValueChartCoefficientStatement hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM := by
-  intro z C P Q hC a b m
-  have hA : (Bₛ(σ z₁(z))).IsAdmissible :=
-    (SmoothRep.isAdmissible_twist_iff _ _ _).mpr
-      ((lowerRepresentation hG hi hν I I' hζ n hn π).property.2)
-  have h₃ := coefficientMap_comp_compactProductChart νL dL K' uL pL hK' hPK' cL rL
-    (fun g => RationalPointFamily.rationalReductiveUnimodularity F 𝐋 hM' standardCocharacter g)
-    (DynamicInducedOrbit.parabolic_modularCharacter_eq hM' χs) (Aₛ) (σ z₁(z)) 1 hA
-    (P a) (δ (Q b)) m
-  -- The lower coefficient is by definition the composed coefficient map of `h₃`.
-  have e₃ : lowerCoeff z _ m = _ := h₃
-  refine (congrArg (fun t => lowerCoeff z t m)
-    ((cValue_chartS_tmul hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM z C P Q hC
-      a b).trans
-    (cCompactTargetMap_tmul hG hi hν I I' hζ (ζ' := ζ') n hn K hK π.obj K' hK' hPK'
-      (P a) (Q b)))).trans ?_
-  refine (linearMap_locallyConstant_smul_apply (lowerCoeff z) _ _ m).trans ?_
-  exact congrArg (fun t => λγ * t) e₃
 
 set_option hygiene false in
 local notation "twistRep" χ => unitaryOrbitTwistRepresentative νM π χ
@@ -376,7 +209,8 @@ set_option hygiene false in
 local notation "Eᵢ(" z ")" => CompactInduction.integralDualEquiv dM uM pM rM K hK
   (compactFactorization_mem K fM) hGM hδM (twistRep z).val.obj (twistRep z).val.property.2
 
-set_option maxHeartbeats 1600000 in
+open private upperCompactEquiv from Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalOrbitCompactTensor
+
 /-- The inverse of the compact coefficient tensor equivalence sends `v ⊗ ℓ` to the source chart
 of the compact pictures of `v` and of the integral dual of `ℓ`. -/
 theorem compactTensor_symm_tmul (z : unitaryUnramifiedCharacters νM) (v : induced z)
@@ -384,8 +218,12 @@ theorem compactTensor_symm_tmul (z : unitaryUnramifiedCharacters νM) (v : induc
     haveI := locallyCompactSpace_standardParabolicPoints_rootSet hG hi hν I
     (compactTensor z).symm (v ⊗ₜ[ℂ] ℓ) = chartS (κS(zι(z)) v ⊗ₜ[ℂ] κSᵛ(zι(z)) (Eᵢ(z) ℓ)) := by
   have := locallyCompactSpace_standardParabolicPoints_rootSet hG hi hν I
-  exact productInducedCompactEquiv_coefficientTensorEquiv_symm_tmul νM dM K uM pM hK fM cM rM
+  have h := compactCoefficientTensorEquiv_symm_tmul νM dM K uM pM hK fM cM rM
     hGM hδM π.obj (zι(z)) 1 (twistRep z).val.property.2 v ℓ
+  delta rationalCompactCoefficientTensorEquiv cCompactSourceChart upperCompactEquiv
+    rationalInducedCoefficientTensorEquiv
+  delta unitaryOrbitTwistRepresentative IrreducibleAdmissibleRep.twist
+  with_reducible_and_instances exact h
 
 /-- **The lower coefficient of a c-value on a coefficient tensor.** Let `C` be a regular extension
 at a unitary character `z` whose value is `target ∘ (P ⊗ Q) ∘ source`. Then the lower coefficient
@@ -408,7 +246,6 @@ def CValueTensorCoefficientStatement : Prop :=
           ((k : RationalPoint F 𝐋.X) * m))
         ∂CompactInduction.measure K' hK'
 
-set_option maxHeartbeats 1600000 in
 /-- Proof of `CValueTensorCoefficientStatement`. -/
 theorem cValueTensorCoefficient :
     CValueTensorCoefficientStatement hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM := by
@@ -419,7 +256,6 @@ theorem cValueTensorCoefficient :
     (κS(zι(z)) v) (κSᵛ(zι(z)) (Eᵢ(z) ℓ)) m
   exact (congrArg (fun t => lowerCoeff z (C.value t) m) hc).trans h
 
-set_option maxHeartbeats 1600000 in
 /-- **The coefficient-tensor form for whole-operator continuations.** If both signed compact
 factors have whole-operator continuations `p` on the transported interior of the joint domain and
 `q` on its inverse, regular at the transported parameter of `z` and at its inverse, the formula of

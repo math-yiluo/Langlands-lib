@@ -128,16 +128,22 @@ attribute [local irreducible] Global.AdelicGroupPoints.normOneSubgroup
   AdelicGroupAutomorphism.unitGaloisAut
   GroupScheme.AffineWeil.corepresentableBy GroupScheme.AffineWeil.tensorFunctor
 
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme in
 set_option maxRecDepth 8000 in
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 20000000 in
-set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 400000 in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 /-- Proof of `SigmaFourPlaceGlobalTestStatement`: the four-place form of the cyclic elliptic
 detection argument with a positive single-orbit trace. -/
 theorem exists_sigmaFourPlaceGlobalTest : SigmaFourPlaceGlobalTestStatement K L r m := by
-  intro hL hPD hG _ T i hi _ I _ eT hc s hs hfix p₀ p₁ p₂ p₃ h₀₁ h₀₂ h₀₃ h₁₂ h₁₃ h₂₃ c₃ hc₃
-    _ _ _ _ _ _ F₀ F₁ F₂ U₀ U₁ U₂ hU₀ hU₁ hU₂ hU₀ne hU₁ne hU₂ne hU₀nv hU₁nv hU₂nv w₁ hw₁
+  intro hL hPD hG hHaar T i hi hfi I hI eT hc s hs hfix p₀ p₁ p₂ p₃ h₀₁ h₀₂ h₀₃ h₁₂ h₁₃ h₂₃ c₃ hc₃
+    m₀ b₀ m₁ b₁ m₂ b₂ F₀ F₁ F₂ U₀ U₁ U₂ hU₀ hU₁ hU₂ hU₀ne hU₁ne hU₂ne hU₀nv hU₁nv hU₂nv w₁ hw₁
   classical
+  let : IsAffineHom (W).X.hom := hG.isAffineHom
+  let hWAffine : IsAffine (W).X.left := isAffine_of_isAffineHom (W).X.hom
+  let : Smooth (W).X.hom := hG.smooth
+  let : LocallyOfFiniteType (W).X.hom := inferInstance
   let τ := τs
   let κ₃ := weilSplitFinitePlaceGLCoordinates K L r p₃ m c₃
   have hU₃data := splitWeilEllipticProduct_isOpen_nonempty K L r p₃ m c₃
@@ -264,7 +270,7 @@ theorem exists_sigmaFourPlaceGlobalTest : SigmaFourPlaceGlobalTestStatement K L 
       rfl
     rw [hEq]
     exact hY
-  have hsupport := positiveAverageOrbitSupport.{u} K W T i hi I eT Ωad hΩad
+  have hsupport := @positiveAverageOrbitSupport.{u} K _ _ W hWAffine T i hi hfi I hI eT Ωad hΩad
   obtain ⟨Ω₁, hΩ₁, -, hΩ₁f⟩ := hsupport
   have hcontc : Continuous fun z : normOneSubgroup K W =>
       φc (atPlace K W (.inr p₃) (z : AdelicGroupPoints K W)) :=
@@ -312,8 +318,9 @@ theorem exists_sigmaFourPlaceGlobalTest : SigmaFourPlaceGlobalTestStatement K L 
       (Φ ((δr : normOneSubgroup K W) : AdelicGroupPoints K W)))) (fun w => hψ₃bin w _) ?_ w
     exact (hψ₃ _).trans hφ₃t
   -- The convolution test and its nonvanishing orbital integral.
-  have hconv := exists_cyclicConvolution_twistedOrbital_ne_zero_of_four K L (r + 1)
-    P S T i hi I eT hc τ hL hfix p₀ p₁ p₂ p₃ h₀₁ h₀₂ h₀₃ h₁₂ h₁₃ h₂₃ rfl hS
+  have hconv := @exists_cyclicConvolution_twistedOrbital_ne_zero_of_four.{u} K L _ _ _ _ _ _ (r + 1)
+    P S T i hi hfi I hI eT hc τ hL hHaar hfix p₀ p₁ p₂ p₃ h₀₁ h₀₂ h₀₃ h₁₂ h₁₃ h₂₃ rfl hS
+    m₀ b₀ m₁ b₁ m₂ b₂
     (δr : normOneSubgroup K W) hO hcomm hδS b hb hbδ (Fam ψ₃) hF₃bin hF₃δ (ht₀' ψ₃) (ht₁' ψ₃)
     (ht₂' ψ₃) α α' hαnn hαpos hα'nn hα'pos
   obtain ⟨K', hK', hform, hnv⟩ := hconv
@@ -323,6 +330,7 @@ theorem exists_sigmaFourPlaceGlobalTest : SigmaFourPlaceGlobalTestStatement K L 
     (CompactFiniteGLTest.subgroupIndicator L (r + 1) K' hK')
   let f₂ := cyclicAdelicTensor K L (r + 1) α' bF
   let fC := cyclicConvolutionTest K L (r + 1) μG f₁ f₂
+  let fConv : AdelicGroupPoints K W → ℂ := fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG
   let cK := cyclicArchimedeanConvolution K L (r + 1) μG K' α α'
   have hform' (g : AdelicGroupPoints K W) :
       fC g = cyclicLowerTestFactor K L (r + 1) p₀ F₀ (atPlace K W (.inr p₀) g) *
@@ -332,10 +340,9 @@ theorem exists_sigmaFourPlaceGlobalTest : SigmaFourPlaceGlobalTestStatement K L 
     rw [← hF₃]
     exact (hform g).trans (h4 cK ψ₃ g)
   -- Support of the convolution test.
-  have hsupp : Function.support (fC : AdelicGroupPoints K W → ℂ) ⊆ Ωad := by
-    intro y hy
-    have hy' : fC y ≠ 0 := hy
-    have hy3 := hy'
+  have hTestSupport (y : AdelicGroupPoints K W) (hy : fC y ≠ 0) :
+      y ∈ Ωad ∧ φ₃ (atPlace K W (.inr p₃) y) ≠ 0 := by
+    have hy3 := hy
     rw [hform'] at hy3
     obtain ⟨hA₀, hy3⟩ := mul_ne_zero_iff.mp hy3
     obtain ⟨hA₁, hy3⟩ := mul_ne_zero_iff.mp hy3
@@ -345,8 +352,10 @@ theorem exists_sigmaFourPlaceGlobalTest : SigmaFourPlaceGlobalTestStatement K L 
       rw [h4 cK ψc y, hFc]
       exact mul_ne_zero hA₀ (mul_ne_zero hA₁ (mul_ne_zero hA₂ (mul_ne_zero (hφ₃c _ hA₃') hX)))
     obtain ⟨hcK, hbFc⟩ := mul_ne_zero_iff.mp hc'
-    exact ⟨cyclicArchimedeanConvolution_mem_of_ne_zero K L (r + 1) μG K' α α' _ hcK,
-      subset_tsupport _ hbFc⟩
+    exact ⟨⟨cyclicArchimedeanConvolution_mem_of_ne_zero K L (r + 1) μG K' α α' _ hcK,
+      subset_tsupport _ hbFc⟩, hA₃'⟩
+  have hsupp : Function.support (fC : AdelicGroupPoints K W → ℂ) ⊆ Ωad :=
+    fun y hy => (hTestSupport y hy).1
   -- Spectral hypotheses for the trace formula.
   have hcusp : HasVanishingConstantTerms
       ((extendUpperTests K L (r + 1) P (fun p => Fam ψ₃ p.val) b w₁.val :
@@ -361,97 +370,114 @@ theorem exists_sigmaFourPlaceGlobalTest : SigmaFourPlaceGlobalTestStatement K L 
     (extendUpperTests K L (r + 1) P (fun p => Fam ψ₃ p.val) b)
     (ArchimedeanGL.kernelToContinuousMap L (r + 1) α')
     (fun g => cyclicAdelicTensor_apply K L (r + 1) α' _ g) w₁.val hw₁S hcusp
+  have hHS₁ := @cyclicAdelicTensor_isHilbertSchmidt.{u} K L _ _ _ _ _ _ r hPD hG
+    T i hi hfi I hI eT hc hHaar α (CompactFiniteGLTest.subgroupIndicator L (r + 1) K' hK')
+  have hHS₂ := @cyclicAdelicTensor_isHilbertSchmidt.{u} K L _ _ _ _ _ _ r hPD hG
+    T i hi hfi I hI eT hc hHaar α' bF
+  let ρ := normalizedPositiveHaarMeasure K W T i hi I eT hc
+  let fOne : normOneSubgroup K W → ℂ := fun z =>
+    ∫ a, fConv (positivePointMap K W T i a * (z : AdelicGroupPoints K W)) ∂ρ
+  let loc₃ (g : AdelicGroupPoints K W) := atPlace K W (.inr p₃) g
+  let locOne₃ (z : normOneSubgroup K W) := loc₃ (z : AdelicGroupPoints K W)
+  let θ := normOneAut K τ
+  let orbit (x : normOneSubgroup K W) (q : rationalNormOneSubgroup K W) :=
+    x⁻¹ * (q : normOneSubgroup K W) * θ x
+  have hValue := (hΩ₁f ρ fC hsupp).1
+  dsimp only at hValue
+  have hValue₃ (z : normOneSubgroup K W) (hz : fOne z ≠ 0) :
+      z ∈ Ω₁ ∧ ∃ y, fC y ≠ 0 ∧ loc₃ y = locOne₃ z := by
+    obtain ⟨hz', y, hy, hloc⟩ := hValue z hz
+    exact ⟨hz', y, hy, hloc p₃⟩
+  let Isolated (q : rationalNormOneSubgroup K W) : Prop :=
+    (∃ t : RationalGL L (r + 1), Φ ((q : normOneSubgroup K W) : AdelicGroupPoints K W) =
+      AdelicGL.rational L (r + 1) t ∧ IsSigmaElliptic s (m + 1) t) ∧
+    IsTwistedConjugate (rationalNormOneSubgroup K W) θ
+      (q : normOneSubgroup K W) (δr : normOneSubgroup K W)
+  simp only [twistedConj_apply] at hiso
+  with_reducible
+    have hSupport := isolateOrbit_of_averageSupport Ω₁ fC fOne loc₃ locOne₃
+      φc φ₃ orbit Isolated hValue₃ (fun y hy => (hTestSupport y hy).2) hφ₃c hφcbin hiso
+  -- Evaluate the trace on the isolated orbit.
   obtain ⟨d₀⟩ := nonempty_twistedGeometricMeasures_of_commutative
-    (Γ := rationalNormOneSubgroup K W) (θ := (normOneAut K τ).toMonoidHom)
+    (Γ := rationalNormOneSubgroup K W) (θ := θ.toMonoidHom)
     (δ := (δr : normOneSubgroup K W)) (μG := (Measure.haar : Measure (normOneSubgroup K W)))
-    (isDiscrete_rationalNormOneSubgroup K W) (normOneAut K τ).continuous hcomm
-  have hTF := generalLinearRationalEllipticSingleOrbitTwistedTrace.{u} K L s (m + 1) hs (r + 1)
-    hPD hG T i hi I eT hc hfix f₁ f₂
-    (fun h => cyclicAdelicTensor_isHilbertSchmidt K L r hPD hG T i hi I eT hc α _ h)
-    (fun h => cyclicAdelicTensor_isHilbertSchmidt K L r hPD hG T i hi I eT hc α' _ h)
-    hrad₂ δr d₀
-  have hTF' := hTF (by
-    intro q hq
-    obtain ⟨x, hx⟩ := hq
-    obtain ⟨hzΩ₁, y, hy, hyz⟩ := (hΩ₁f (normalizedPositiveHaarMeasure K W T i hi I eT hc) fC
-      hsupp).1 _ hx
-    have hy' : fC y ≠ 0 := hy
-    rw [hform'] at hy'
-    have hφ₃y : φ₃ (atPlace K W (.inr p₃) y) ≠ 0 :=
-      (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp
-        (mul_ne_zero_iff.mp hy').2).2).2).1
-    rw [hyz p₃] at hφ₃y
-    have hφcz := hφ₃c _ hφ₃y
-    have hzΩ : x⁻¹ * (q : normOneSubgroup K W) * normOneAut K τ x ∈ Ω :=
-      ⟨hzΩ₁, (hφcbin _).resolve_left hφcz⟩
-    exact hiso q ⟨x, hzΩ, hφ₃y⟩)
-  obtain ⟨hΘ, hΘμ, h, hTC, hfin, htr⟩ := hTF'
-  have hcuspR (ψ : Lp ℂ 2 (positiveRationalQuotientHaarMeasure K W T i)) :
-      haarQuotientL2IntegratedAction K W T i hi I eT hc μG _ h ψ ∈
+    (isDiscrete_rationalNormOneSubgroup K W) θ.continuous hcomm
+  have hFormula := @generalLinearRationalEllipticSingleOrbitTwistedTrace.{u}
+    K _ _ L _ _ _ _ s (m + 1) hs (r + 1) hPD hG T i hi hfi I hI eT hc hHaar hfix
+  dsimp only at hFormula
+  dsimp only [Isolated, orbit, fOne, fConv, cyclicWeilAdelicMap] at hSupport
+  with_reducible have hTF := hFormula f₁ f₂ hHS₁ hHS₂ hrad₂ δr d₀ hSupport
+  obtain ⟨hΘ, hΘμ, h, hTC, hFin, hTrace⟩ := hTF
+  have hAverage : fOne = normOnePositiveAverage K W T i ρ fC := by
+    funext z
+    dsimp only [fOne, normOnePositiveAverage, fConv]
+    simp only [fC, cyclicConvolutionTest_apply]
+  have hOrb : d₀.orbitalValue fOne ≠ 0 := by
+    rw [hAverage]
+    change twistedOrbitalIntegral θ.toMonoidHom (δr : normOneSubgroup K W) d₀.orbital
+      (normOnePositiveAverage K W T i ρ fC) ≠ 0
+    with_reducible
+      exact @hnv d₀.centralizer d₀.rightInvariant d₀.finiteOnCompacts d₀.openPos
+        d₀.orbital d₀.orbital_compatible
+  with_reducible have hne := trace_ne_zero_of_geometricTerm d₀ _ _ hTrace hOrb hFin
+  have hConvolution : (fC : AdelicGroupPoints K W → ℂ) = fConv :=
+    funext (cyclicConvolutionTest_apply K L (r + 1) μG f₁ f₂)
+  have hcuspC (hC : Integrable fC μG) (ψ : Lp ℂ 2 (positiveRationalQuotientHaarMeasure K W T i)) :
+      haarQuotientL2IntegratedAction K W T i hi I eT hc μG fC hC ψ ∈
         fullAEL2CuspidalSubmodule K W hPD hG T i hi I eT hc :=
-    cyclicWeil_integratedAction_mem_cuspidal_of_tensor K L r hPD hG T i hi I eT hc fC S
-      (extendUpperTests K L (r + 1) P (fun p => Fam ψ₃ p.val) b) cK hform w₁.val hw₁S hcusp h ψ
-  -- The geometric side is nonzero.
-  have := d₀.rightInvariant
-  have := d₀.finiteOnCompacts
-  have := d₀.openPos
-  have hO' : d₀.orbitalValue (fun x : normOneSubgroup K W =>
-      ∫ a, (fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG)
-        (positivePointMap K W T i a * (x : AdelicGroupPoints K W))
-          ∂normalizedPositiveHaarMeasure K W T i hi I eT hc) ≠ 0 :=
-    hnv d₀.centralizer d₀.orbital d₀.orbital_compatible
-  have hrat0 : d₀.rational Set.univ ≠ 0 :=
-    Measure.measure_univ_ne_zero.mpr d₀.rational_compatible.nonzero
-  have hratT : d₀.rational Set.univ ≠ ⊤ := hfin hO'
-  have hterm : d₀.term (fun x : normOneSubgroup K W =>
-      ∫ a, (fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG)
-        (positivePointMap K W T i a * (x : AdelicGroupPoints K W))
-          ∂normalizedPositiveHaarMeasure K W T i hi I eT hc) ≠ 0 := by
-    unfold TwistedGeometricMeasures.term
-    exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (ENNReal.toReal_ne_zero.mpr ⟨hrat0, hratT⟩)) hO'
-  -- The factorizations at `p₀`, `p₁`, `p₂`.
-  have h10 : (Sum.inr p₁ : Place K) ≠ .inr p₀ := fun h => h₀₁ (Sum.inr.inj h).symm
-  have h20 : (Sum.inr p₂ : Place K) ≠ .inr p₀ := fun h => h₀₂ (Sum.inr.inj h).symm
-  have h30 : (Sum.inr p₃ : Place K) ≠ .inr p₀ := fun h => h₀₃ (Sum.inr.inj h).symm
-  have h01 : (Sum.inr p₀ : Place K) ≠ .inr p₁ := fun h => h₀₁ (Sum.inr.inj h)
-  have h21 : (Sum.inr p₂ : Place K) ≠ .inr p₁ := fun h => h₁₂ (Sum.inr.inj h).symm
-  have h31 : (Sum.inr p₃ : Place K) ≠ .inr p₁ := fun h => h₁₃ (Sum.inr.inj h).symm
-  have h02 : (Sum.inr p₀ : Place K) ≠ .inr p₂ := fun h => h₀₂ (Sum.inr.inj h)
-  have h12 : (Sum.inr p₁ : Place K) ≠ .inr p₂ := fun h => h₁₂ (Sum.inr.inj h)
-  have h32 : (Sum.inr p₃ : Place K) ≠ .inr p₂ := fun h => h₂₃ (Sum.inr.inj h).symm
-  refine ⟨hΘ, hΘμ, _, h, hTC, hcuspR, fun h0 => hterm (htr.symm.trans h0), ?_, ?_, ?_⟩
-  · refine ⟨fun g => cyclicLowerTestFactor K L (r + 1) p₁ F₁ (atPlace K W (.inr p₁) g) *
-        (cyclicLowerTestFactor K L (r + 1) p₂ F₂ (atPlace K W (.inr p₂) g) *
-          (φ₃ (atPlace K W (.inr p₃) g) * cyclicTestExterior K L (r + 1) P S cK b (Φ g))),
-      ?_, hform'⟩
-    intro g x
+    @cyclicWeil_integratedAction_mem_cuspidal_of_tensor K L _ _ _ _ _ _ r
+      hPD hG T i hi hfi I hI eT hc hHaar fC S
+      (extendUpperTests K L (r + 1) P (fun p => Fam ψ₃ p.val) b) cK hform w₁.val hw₁S hcusp hC ψ
+  have hcuspOfEq (f : AdelicGroupPoints K W → ℂ) (hf : Integrable f μG)
+      (hCf : (fC : AdelicGroupPoints K W → ℂ) = f) :
+      ∀ ψ, haarQuotientL2IntegratedAction K W T i hi I eT hc μG f hf ψ ∈
+        fullAEL2CuspidalSubmodule K W hPD hG T i hi I eT hc := by
+    subst f
+    exact hcuspC hf
+  have hcuspR := hcuspOfEq fConv h hConvolution
+  -- Insertion at one lower place preserves the factors at the other places.
+  have hOther (p q : FinitePlace K) (hpq : q ≠ p) (φ : M[q] → ℂ)
+      (g : AdelicGroupPoints K W) (x : M[p]) :
+      φ (atPlace K W (.inr q) (g * ofPlace K W (.inr p) x)) = φ (atPlace K W (.inr q) g) := by
+    have hqp : (Sum.inr q : Place K) ≠ .inr p := fun h => hpq (Sum.inr.inj h)
+    rw [map_mul, atPlace_ofPlace_of_ne K W _ _ hqp, mul_one]
+  let tail (g : AdelicGroupPoints K W) :=
+    φ₃ (loc₃ g) * cyclicTestExterior K L (r + 1) P S cK b (Φ g)
+  have hTail (p : FinitePlace K) (hp : p ∈ P) (h₃p : p₃ ≠ p)
+      (g : AdelicGroupPoints K W) (x : M[p]) : tail (g * ofPlace K W (.inr p) x) = tail g := by
     have hX := cyclicTestExterior_mul_finitePlacePointInclusion K L (r + 1) P S hL hS cK b
-      ⟨p₀, hp₀P⟩ g x
+      ⟨p, hp⟩ g x
     rw [finitePlacePointInclusion_eq_ofPlace] at hX
-    simp only [map_mul, atPlace_ofPlace_of_ne K W _ _ h10, atPlace_ofPlace_of_ne K W _ _ h20,
-      atPlace_ofPlace_of_ne K W _ _ h30, mul_one]
-    rw [hX]
-  · refine ⟨fun g => cyclicLowerTestFactor K L (r + 1) p₀ F₀ (atPlace K W (.inr p₀) g) *
-        (cyclicLowerTestFactor K L (r + 1) p₂ F₂ (atPlace K W (.inr p₂) g) *
-          (φ₃ (atPlace K W (.inr p₃) g) * cyclicTestExterior K L (r + 1) P S cK b (Φ g))),
-      ?_, fun g => (hform' g).trans (mul_left_comm _ _ _)⟩
+    dsimp only [tail, loc₃]
+    rw [hOther p p₃ h₃p φ₃ g x, hX]
+  let a₀ (g : AdelicGroupPoints K W) :=
+    cyclicLowerTestFactor K L (r + 1) p₀ F₀ (atPlace K W (.inr p₀) g)
+  let a₁ (g : AdelicGroupPoints K W) :=
+    cyclicLowerTestFactor K L (r + 1) p₁ F₁ (atPlace K W (.inr p₁) g)
+  let a₂ (g : AdelicGroupPoints K W) :=
+    cyclicLowerTestFactor K L (r + 1) p₂ F₂ (atPlace K W (.inr p₂) g)
+  have hProduct (g : AdelicGroupPoints K W) : fConv g = a₀ g * (a₁ g * (a₂ g * tail g)) :=
+    (cyclicConvolutionTest_apply K L (r + 1) μG f₁ f₂ g).symm.trans (hform' g)
+  have hFac₀ : ∃ fw : AdelicGroupPoints K W → ℂ,
+      (∀ g x, fw (g * ofPlace K W (.inr p₀) x) = fw g) ∧ ∀ g, fConv g = a₀ g * fw g := by
+    refine ⟨fun g => a₁ g * (a₂ g * tail g), ?_, hProduct⟩
     intro g x
-    have hX := cyclicTestExterior_mul_finitePlacePointInclusion K L (r + 1) P S hL hS cK b
-      ⟨p₁, hp₁P⟩ g x
-    rw [finitePlacePointInclusion_eq_ofPlace] at hX
-    simp only [map_mul, atPlace_ofPlace_of_ne K W _ _ h01, atPlace_ofPlace_of_ne K W _ _ h21,
-      atPlace_ofPlace_of_ne K W _ _ h31, mul_one]
-    rw [hX]
-  · refine ⟨fun g => cyclicLowerTestFactor K L (r + 1) p₀ F₀ (atPlace K W (.inr p₀) g) *
-        (cyclicLowerTestFactor K L (r + 1) p₁ F₁ (atPlace K W (.inr p₁) g) *
-          (φ₃ (atPlace K W (.inr p₃) g) * cyclicTestExterior K L (r + 1) P S cK b (Φ g))),
-      ?_, fun g => (hform' g).trans (by ring)⟩
+    simp only [a₁, a₂, hOther p₀ p₁ h₀₁.symm, hOther p₀ p₂ h₀₂.symm, hTail p₀ hp₀P h₀₃.symm]
+  have hFac₁ : ∃ fw : AdelicGroupPoints K W → ℂ,
+      (∀ g x, fw (g * ofPlace K W (.inr p₁) x) = fw g) ∧ ∀ g, fConv g = a₁ g * fw g := by
+    refine ⟨fun g => a₀ g * (a₂ g * tail g), ?_, fun g => (hProduct g).trans (mul_left_comm _ _ _)⟩
     intro g x
-    have hX := cyclicTestExterior_mul_finitePlacePointInclusion K L (r + 1) P S hL hS cK b
-      ⟨p₂, hp₂P⟩ g x
-    rw [finitePlacePointInclusion_eq_ofPlace] at hX
-    simp only [map_mul, atPlace_ofPlace_of_ne K W _ _ h02, atPlace_ofPlace_of_ne K W _ _ h12,
-      atPlace_ofPlace_of_ne K W _ _ h32, mul_one]
-    rw [hX]
+    simp only [a₀, a₂, hOther p₁ p₀ h₀₁, hOther p₁ p₂ h₁₂.symm, hTail p₁ hp₁P h₁₃.symm]
+  have hFac₂ : ∃ fw : AdelicGroupPoints K W → ℂ,
+      (∀ g x, fw (g * ofPlace K W (.inr p₂) x) = fw g) ∧ ∀ g, fConv g = a₂ g * fw g := by
+    refine ⟨fun g => a₀ g * (a₁ g * tail g), ?_, ?_⟩
+    · intro g x
+      simp only [a₀, a₁, hOther p₂ p₀ h₀₂, hOther p₂ p₁ h₁₂, hTail p₂ hp₂P h₂₃.symm]
+    · intro g
+      calc
+        fConv g = a₀ g * (a₁ g * (a₂ g * tail g)) := hProduct g
+        _ = a₀ g * (a₂ g * (a₁ g * tail g)) := congrArg (a₀ g * ·) (mul_left_comm _ _ _)
+        _ = a₂ g * (a₀ g * (a₁ g * tail g)) := mul_left_comm _ _ _
+  with_reducible exact ⟨hΘ, hΘμ, fConv, h, hTC, hcuspR, hne, hFac₀, hFac₁, hFac₂⟩
 
 end Langlands.TraceFormula

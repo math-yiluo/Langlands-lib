@@ -16,7 +16,7 @@ to \(t^{-1}\gamma_\infty t\) through the identification of the real multiplier
 kernel with the norm-one group. It is injective by the real chart comparison
 and injectivity of the diagonal map. `cmHarrisComponentLattice` is its image.
 
-The sufficient-smallness condition in Harris–Taylor, §III.1, printed p. 91,
+The sufficient-smallness condition in Harris–Taylor, §III.1, printed p. 90,
 gives a finite place where the projection of the level has no nonidentity
 element of finite order. A finite-order rational element in the stabilizer
 conjugates into the level and projects to the identity there. Diagonal

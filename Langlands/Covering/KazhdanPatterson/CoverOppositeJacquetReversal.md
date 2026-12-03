@@ -1,0 +1,9 @@
+# Block reversal for the normalized opposite Jacquet module of a cover
+
+Let \(F\) be a nonarchimedean local field and let \(n\) be nonzero in \(F\). The central extension of \(\mathrm{GL}_r(F)\) defined by a \(\mu_n(F)\)-valued cocycle carries the topology supplied by `LocalSplitData`. For a block shape \(B\), let \(g\) be a lift of its block-reversing permutation matrix. Conjugation \(x\mapsto g^{-1}xg\) gives a continuous isomorphism from the covered Levi of \(B\) to that of the reversed shape. Its projection to the product of general linear groups reverses the block labels.
+
+The linear conjugation by the reversing matrix identifies the upper radical of the reversed shape with the opposite radical of \(B\). Composing this map with the canonical opposite splitting and conjugation by \(g^{-1}\) gives a splitting over the reversed upper radical. Since \(n\) is invertible in \(F\), uniqueness of the splitting identifies the two canonical radical lifts under the same conjugation. [Kaplan–Lapid–Zou §4.1, (4.4)](https://doi.org/10.1090/ert/659)
+
+For a smooth genuine complex representation \(\pi\) with a fixed faithful character of \(\mu_n(F)\), `kpOppositeNormalizedJacquetReversalIso` identifies the normalized opposite Jacquet module with the upper Jacquet module of the reversed shape pulled back to the covered Levi of \(B\). Its map from the pulled-back upper module sends the class of \(v\) to the class of \(\pi(g)v\). The inverse half-moduli agree under the Levi comparison. With equal block sizes the reversed shape is the original shape and the comparison reverses the block coordinates.
+
+This is the covered form of the opposite Jacquet comparison by the block-reversing permutation used in Lapid–Mínguez with Tadić, Appendix A, Lemma A.3, PDF p. 47. The normalized functors for the covers are those of Kaplan–Lapid–Zou §5.1. [Lapid–Mínguez with Tadić](https://arxiv.org/abs/1411.6310) · [Kaplan–Lapid–Zou](https://doi.org/10.1090/ert/659)

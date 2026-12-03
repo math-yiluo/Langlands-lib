@@ -103,13 +103,17 @@ coefficient transitions.
 `harrisEtaleDeckDerivedPlusPullback` left-whiskers the generic equivariant
 derived map by `C`. Its `_app_hom` equation identifies its underlying
 component with the previously constructed `harrisEtaleDerivedPlusPullback`.
-The two derived forgetful isomorphisms recover the original source system
-and the existing restricted target system by identity comparisons.
+The source forgetful isomorphism is the identity on the original derived
+source system. The target comparison with the previously constructed restricted
+system has identity components, and its naturality is the underlying derived
+arrow formula. Both comparisons give the identity isomorphisms under the
+definitional identifications of the underlying systems.
+
 The `_invariant` theorem proves that every deck element fixes each actual
-Harris derived pullback map. Its proof specializes the generic invariance
-equation and rewrites the underlying map to its existing Harris name.
-Source triviality and invariance are equalities in the derived category;
-they are not inferred from equalities on homology.
+Harris derived pullback map. Equivariance of an action morphism from a
+trivial action implies invariance of its underlying map. Applying this
+fact to each component and identifying the underlying map gives the
+stated equality in the derived category.
 
 ## Canonical equivariant recovery
 
@@ -126,7 +130,9 @@ The four `_hom_app_hom` theorems show that forgetting actions on these
 comparison maps gives exactly the previously named Harris source and
 restricted-target canonical comparisons. The target proofs expand the
 identity associator components and use the generic canonical comparisons.
-The source degree-zero proof additionally uses the existing equality between
+The source homology proof uses the identity-composition law on the
+canonical homology component. The source degree-zero proof composes the
+underlying component formula with the existing equality between
 the Harris and generic whole-system zero comparisons. Thus the construction
 preserves the previous comparison maps.
 
@@ -155,5 +161,4 @@ associated to base-changed torsors is not constructed here. Arbitrary
 non-etale base change, including unrestricted algebraic-closure pullback,
 compact supports, traces, scalar change, inverse limits, adelic and continuous
 arithmetic actions, analytic uniformization and Ext applications remain
-separate obligations. This specialization does not complete the broad
-Harris framework task.
+separate obligations.

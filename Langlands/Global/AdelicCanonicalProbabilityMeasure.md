@@ -1,0 +1,5 @@
+# Probability normalization on the canonical automorphic quotient
+
+`canonicalProbabilityMeasure` scales the canonical invariant measure of \([G]\) by the inverse of its total mass. For a connected reductive group, finite volume and positivity on nonempty open sets give positive finite mass. The normalized measure is a probability, is invariant under every right translation, and remains positive on nonempty open sets.
+
+The construction uses the canonical quotient and its measure from `AdelicRestrictionSplitCentreCanonical`. Dividing by the positive finite mass rescales square integrals by a single positive constant. This normalization supports the comparison of invariant integrals in a fixed-level approach to the similitude extension. The automorphic \(L^2\) problem comes from Clozel's *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, §5.2, proof of Lemma 5.6, printed pp. 137–138, where the extension is constructed by unitary induction and Mackey reciprocity.

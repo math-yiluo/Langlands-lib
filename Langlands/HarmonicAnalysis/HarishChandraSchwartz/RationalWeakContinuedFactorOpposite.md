@@ -5,92 +5,15 @@ the negative continued intertwining operator at a Weyl index \(s\). It factors t
 Jacquet module of the smooth dual along the opposite parabolic \(\bar P'\), and the quotient
 map is \(M'\)-invariant (assertion (1)). This module constructs that descent for the
 continued factors of the Library. The target is the smooth dual of the lower induced
-representation, not the lower induced representation of the smooth dual. The two are identified by
-the \(K'\)-integral pairing of the compact picture, so on the class of a functional \(\ell\)
+representation. The compact-picture pairing identifies it with the lower induction of the
+smooth dual, so on the class of a functional \(\ell\)
 the map is the functional \(w\mapsto\int_{K'}\langle A_-(k),w(k)\rangle\,dk\), where \(A_-\)
 is the Library's form of \(\check v_s\). The main
 definition is `oppositeContinuedFactor`. Its value on classes is `oppositeContinuedFactor_mk`,
 and `oppositeContinuedFactor_ne_zero` states that it is nonzero.
 
-## Normalized Jacquet modules and characters
-
-The section `JacquetLevi` is in namespace `Langlands.Aubert.General`. Its data are a locally
-compact nonarchimedean group \(G\), a closed subgroup \(U\) and a subgroup \(M\) normalizing
-\(U\). Write \(\delta^{1/2}\) for the closed half modulus `HaarModulus.closedHalfCharacter` of
-\(U\) on \(M\).
-
-- `closedHalfCharacter_mul_closedInverseHalfCharacter`: the closed half modulus and the closed
-  inverse half modulus `HaarModulus.closedInverseHalfCharacter` multiply to \(1\) at every
-  \(m\in M\).
-- `normalizedJacquetFunctor_mk_levi`: for a smooth representation \(A\) of \(G\), the class
-  of \(A(m)v\) in the normalized Jacquet module `normalizedJacquetFunctor U M` is
-  \(\delta^{1/2}(m)\) times the normalized action of \(m\) on the class of \(v\).
-- `closedHalfCharacter_eq_of_restrict_eq_inv`: let \(d:H\to\mathbb R_{>0}^\times\) be a
-  character of a group \(H\). If the closed restricted modulus
-  `HaarModulus.closedRestrictCharacter` at \(m\) equals \(d(h)^{-1}\), then \(\delta^{1/2}(m)\)
-  equals `Jacquet.inverseHalfCharacter d h`, that is \(d(h)^{-1/2}\).
-
-## Descent of a covariant linear map
-
-The section `TwistedLift` (same namespace) works with a representation \(\rho\) of a group
-\(G\) on \(V\), subgroups \(N\), \(M\) with \(M\) normalizing \(N\), a character
-\(\chi:M\to\mathbb C^\times\) and a representation \(\sigma\) of \(M\) on \(W\).
-
-- `inv_character_smul_of_eq_smul`: if \(x=\chi(m)\,y\), then \(\chi^{-1}(m)\,x=y\).
-- `twistedLiftIntertwining`: let \(L:V\to W\) be linear with \(L\circ\rho(n)=L\) for
-  \(n\in N\) and \(\chi(m)\,L(\rho(m)v)=\sigma(m)L(v)\) for \(m\in M\). Then \(L\) descends
-  (`Jacquet.lift`) to an intertwiner from `Jacquet.characterTwistedAction ρ N M hMN χ` to
-  \(\sigma\). That action is the action of \(M\) on the \(N\)-coinvariants of \(V\) by
-  \(\chi(m)\rho(m)\).
-- `twistedLiftIntertwining_mk`: the descended intertwiner sends the class of \(v\) to
-  \(L(v)\), by definition. `twistedLiftIntertwining_ne_zero`: it is nonzero as soon as
-  \(L(v)\ne0\) for some \(v\).
-- `exists_mem_mul_of_exists`: a factorization \(g=qk\) with \(q\), \(k\) elements of the
-  subgroups \(P\), \(K\) gives one with \(q\in P\), \(k\in K\). It converts an Iwasawa
-  hypothesis stated with subtypes into the form `CompactInduction.integralDualEquiv` takes.
-
-## Smooth duals along an isomorphism of groups
-
-The section `DualPullback` (same namespace) takes a representation \(\rho\) of a topological
-group \(G\) and an isomorphism of topological groups \(e:H\cong G\).
-
-- `smoothDualPullbackLinearEquiv ρ e`: the smooth dual of \(\rho\) is the smooth dual of the
-  pullback \(\rho\circ e\), with the same underlying functionals
-  (`isSmoothVector_dual_comp_continuousMulEquiv_iff`). `smoothDualPullbackLinearEquiv_val`
-  records that the underlying functional is unchanged.
-- `smoothDualPullbackLinearEquiv_map`: the identification carries the smooth contragredient of
-  \(\rho\) at \(e(h)\) to the smooth contragredient of \(\rho\circ e\) at \(h\).
-
-## Covariance of the descended map on vectors
-
-The section `Descent` (namespace `Langlands.HarishChandraSchwartz.WeakExpansion`) has the data
-of `cFactorOfMap` in the module `RationalWeakContinuedFactorJacquet`. These are an outer
-cocharacter \(\alpha\) with \(\theta\) the composite of \(\alpha\) and the torus embedding, and
-a proof `hα` that the centralizer of \(\theta\) is the standard Levi of `I'`. They also include
-a smooth representation \(B\) of the standard Levi \(M_1\) and an intertwiner \(J\) between the
-two auxiliary Levi-normalized inductions of the conjugate of \(B\). The map `cFactorOfMap`
-composes, in this order, the translation, the input normalization, \(J\), the inverse output
-normalization, the restriction and the stage change.
-
-- `standardLeviPoints_eq_levi`: the standard Levi points of `I'` are the Levi points
-  `DynamicOppositeStandardIntertwining.levi θ` of the outer cocharacter.
-- `pointEquiv_symm_standardLevi`: on a standard Levi point \(m\), the inverse of the point
-  identification `RepresentedDynamicTransport.pointEquiv` of the centralizer of \(\theta\) is
-  the inverse of `leviRationalPointHomeomorph`.
-- `cFactorOfMap_radical`: `cFactorOfMap` is invariant under the radical
-  `radical θ` of the outer parabolic.
-- `cFactorOfMap_levi`: for \(m\) in the Levi of \(\theta\),
-  \[
-  \mathrm{cFactorOfMap}(\rho(m)v)=\delta_\theta^{1/2}(m)\cdot\rho_L\bigl(e^{-1}(m)\bigr)\,
-  \mathrm{cFactorOfMap}(v),
-  \]
-  with \(\rho\) the action of the source normalized induction of \(B\), \(\delta_\theta^{1/2}\)
-  the closed half modulus of `radical θ` and \(\rho_L\) the action of the lower normalized
-  induced representation. Here \(e\) is the point identification of the
-  previous item. Both lemmas start from `cFactorJacquetHomOfMap_mk`: the stage change sends the
-  value of `cFactorJacquetHomOfMap` on the class of \(v\) to `cFactorOfMap` at \(v\). They then
-  use the relations of the Jacquet classes (`normalizedJacquetFunctor_mk_levi` for the Levi) and
-  the equivariance of `cFactorJacquetHomOfMap` and of the stage change.
+The character and quotient identities are in `JacquetHalfModulusAndDualPullback`.
+The covariance on the original induced vectors is in `RationalWeakFactorJacquetCovariance`.
 
 ## The opposite component map
 
@@ -207,6 +130,5 @@ is reflected in the covariance `oppositeDualMap_levi` with scalar
 \(\delta_{P'}(m)^{-1/2}=\delta_{\bar P'}(m)^{1/2}\). The descent is to the ordinary Jacquet
 module of the smooth dual, normalized along \(\bar P'\). The target is the smooth dual of
 \(I^{M'}_{M'\cap s\cdot P}s(\pi\otimes z)\), with the pairing written as the compact integral
-over \(K'\) (`CompactInduction.integralDualEquiv`). The nonvanishing follows the Library's
-route through `exists_cFactorOfMap_continued_ne_zero` in the module
-`RationalWeakContinuedFactorNonvanishing`, not Proposition IV.2.2.
+over \(K'\) (`CompactInduction.integralDualEquiv`). Nonvanishing follows from
+`exists_cFactorOfMap_continued_ne_zero` in `RationalWeakContinuedFactorNonvanishing`.

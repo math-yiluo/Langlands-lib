@@ -1,0 +1,5 @@
+# Continuous extension across a compact factor
+
+Let \(G=HK\) be a second countable locally compact Hausdorff group with \(H\) closed and \(K\) compact. A continuous function \(f\) on \(H\) that is right invariant under \(H\cap K\) extends continuously by the rule \(F(hk)=f(h)\). The construction descends \((h,k)\mapsto f(h^{-1})\) through the diagonal copy of \(H\cap K\) in \(H\times K\) and uses `factorHomeomorph`. The resulting function restricts to \(f\), is right \(K\)-invariant and inherits each left covariance relation of \(f\) under \(H\).
+
+If the product group is realized as an open subgroup of a larger group, `extendOpenSubgroupByZero` extends its functions by zero. Every open subgroup is closed, so continuity holds on the subgroup and on its open complement. Left covariance and right invariance for elements of the subgroup persist. These constructions give a continuous extension at fixed level in the similitude passage motivated by the intermediate product in Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, §5.2, Lemma 5.6, printed pp. 137–138.

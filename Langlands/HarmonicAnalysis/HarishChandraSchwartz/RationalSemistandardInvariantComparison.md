@@ -15,8 +15,12 @@ coefficient and form preservation, and finite compact-level realization.
 from that target. It intertwines the two product-group actions and is natural
 under all inducing isomorphisms, including self-twists. Its evaluation is
 bijective by the V.3.1 property at the unit parameter and the canonical
-changes of compact model. `fiberComparisonEquiv` uses this bijectivity
-to equip the same comparison with its equivariant inverse.
+changes of compact model. The proof composes the inverse source equivalence,
+the bijective unit-parameter map, and the target equivalence. It reads the
+result as an intertwining map between the original and the conjugate intrinsic
+fibers, then transfers bijectivity along the comparison's equality on that
+representative. `fiberComparisonEquiv` uses this bijectivity to equip the same
+comparison with its equivariant inverse.
 
 The chosen smooth realization respects the actual compact levels and their refinement
 inclusions in the conjugate-base presentation. `smoothComparison` composes

@@ -41,3 +41,7 @@ reductive \(p\)-adic groups*, §1.4, Lemma 1.13, printed p. 10. The proof
 here uses the submersion and locally integrable weighted pushforward of
 `IdempotentParabolicDensity`, which apply to locally integrable weights
 on the Levi.
+
+`integral_parabolicAveragedConstantTerm` gives the corresponding pairing
+identity directly in Levi, upper-corner and compact coordinates. It follows
+from the iterated integral of the compactly supported test kernel.

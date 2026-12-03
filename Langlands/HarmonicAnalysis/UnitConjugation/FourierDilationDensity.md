@@ -20,3 +20,6 @@ homogeneity argument of Harish-Chandra, *Admissible invariant distributions
 on reductive p-adic groups*, AMS, 1999, §7, printed pp. 42 and 47. The
 calculation applies to any distribution that has a Fourier density for
 the given nondegenerate symmetric pairing.
+
+`map_smul_addHaar` gives the scalar change of additive Haar measure used in
+the covariance calculation.

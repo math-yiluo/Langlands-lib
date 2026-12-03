@@ -59,7 +59,6 @@ local notation "GLᵣ" => GroupScheme.GeneralLinear.groupScheme (Fin (r + 1)) (C
 set_option hygiene false in
 local notation "Wᵣ" => weilGroup K L GLᵣ
 
-set_option maxHeartbeats 1000000 in
 /-- **A σ-stable cusp with nonzero local twisted traces from a nonzero twisted trace.** Let
 `L/K` be a finite extension of number fields, the adele quotient of `L` being compact,
 `σ ∈ Aut(L/K)`, `W = Res_{L/K} GL_{r+1}` connected reductive, `T → W` central data as in
@@ -144,12 +143,50 @@ def WeilTwistedTraceCuspidalExtractionStatement : Prop :=
           (∀ g, f g = fv (gv g) * fw g) →
           twistedDistribution μv ρv hP A.toLinearMap fv ≠ 0
 
+private theorem exists_ne_zero_of_hasSum_ne_zero {A : Type*} {f : A → ℂ} {a : ℂ}
+    (hs : HasSum f a) (ha : a ≠ 0) : ∃ i, f i ≠ 0 := by
+  by_contra! h
+  have hz : HasSum f 0 := by
+    have hf : f = fun _ => 0 := funext h
+    rw [hf]
+    exact hasSum_zero
+  exact ha (hs.unique hz)
+
+private theorem mem_of_rangeClosure_eq {E F : Type*} [AddCommGroup E] [Module ℂ E]
+    [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [ContinuousAdd F] [ContinuousConstSMul ℂ F]
+    (j : E →ₗ[ℂ] F) {P : Submodule ℂ F} (h : (LinearMap.range j).topologicalClosure = P)
+    (x : E) : j x ∈ P := by
+  rw [← h]
+  exact Submodule.le_topologicalClosure _ (LinearMap.mem_range_self j x)
+
+private theorem mapsInto_of_fixed {A S E : Type*} (carrier : A → Set S)
+    (incl : S → E) (twist : E → E) {τ : A → A} {P : A} (hP : τ P = P)
+    (h : ∀ x ∈ carrier P, ∃ y ∈ carrier (τ P), incl y = twist (incl x)) :
+    ∀ x ∈ carrier P, ∃ y ∈ carrier P, incl y = twist (incl x) := by
+  intro x hx
+  obtain ⟨y, hy, heq⟩ := h x hx
+  exact ⟨y, hP ▸ hy, heq⟩
+
+private theorem factor_ne_zero_of_trace_eq {F : Type*} (admissible : F → Prop)
+    (trace : ∀ f, admissible f → ℂ) (traceClass : ∀ f, admissible f → Prop)
+    {f g : F} (h : f = g) (hf : admissible f) (htc : traceClass f hf)
+    (hne : trace f hf ≠ 0) {x y : ℂ}
+    (hfactor : ∀ hg : admissible g, traceClass g hg → trace g hg = x * y) : x ≠ 0 := by
+  subst g
+  exact fun hx => hne ((hfactor hf htc).trans (mul_eq_zero_of_left hx y))
+
+attribute [local irreducible] normOneSubgroup rationalNormOneSubgroup
+  AffineWeil.corepresentableBy AffineWeil.tensorFunctor
+  Global.AdelicGroupPoints.topologicalSpace haarQuotientL2IntegratedAction
+  fullAEL2CuspidalIntegratedAction twistOperator operatorTrace
+  fullAEL2CuspidalSubmodule fullAEL2CuspidalBoundedRightAction positiveRationalQuotientHaarMeasure
+  tensorPullbackRepresentation twistedDistribution
+
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] AffineWeil.groupScheme
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 4000000 in
-set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 400000 in
 /-- Proof of `WeilTwistedTraceCuspidalExtractionStatement`: a twist-fixed irreducible summand
 with nonzero twisted trace occurs in the twisted spectral expansion; its cuspidal realization is
 `σ`-stable with unitary central character, and the local tensor trace factorization of its
@@ -173,35 +210,31 @@ theorem weilTwistedTraceCuspidalExtraction :
     hRf hRS).2 Θ hΘ hΘμ
   have hsum := hexp.2.2
   clear hexp
-  let B : S →L[ℂ] S := S.orthogonalProjectionOnto ∘L (Rf ∘L IΘ) ∘L S.subtypeL
-  let cB : (P : A) → ((P : Submodule ℂ S) →L[ℂ] (P : Submodule ℂ S)) := fun P =>
+  have hsum' := @hsum A hAc (fun P hP => (hAirr P hP).2.2.1) hAsum τ hτ
+  let compressed (P : A) (g : AdelicGroupPoints K Wᵣ → ℂ) (hg : Integrable g ν) :
+      (P : Submodule ℂ S) →L[ℂ] (P : Submodule ℂ S) :=
+    let action := haarQuotientL2IntegratedAction K Wᵣ T i hi I e hc ν g hg
+    let B : S →L[ℂ] S := S.orthogonalProjectionOnto ∘L (action ∘L IΘ) ∘L S.subtypeL
     (P : Submodule ℂ S).orthogonalProjectionOnto ∘L B ∘L (P : Submodule ℂ S).subtypeL
-  have hsum' := hsum A (fun P hP => (hAirr P hP).2.2.1) hAsum τ hτ
-  have hcB : ∀ P : A, IsTraceClass (E := (P : Submodule ℂ S)) (cB P) := hsum'.1
-  have hHas : HasSum (fun P : {P : A // τ P = P} =>
-      operatorTrace (E := ((P.1 : A) : Submodule ℂ S)) (cB P.1))
-      (operatorTrace (Rf ∘L IΘ)) := hsum'.2.2
-  obtain ⟨⟨P, hPτ⟩, hP0⟩ : ∃ P : {P : A // τ P = P},
-      operatorTrace (E := ((P.1 : A) : Submodule ℂ S)) (cB P.1) ≠ 0 := by
-    by_contra hne
-    push Not at hne
-    apply htr
-    have h0 : HasSum (fun P : {P : A // τ P = P} =>
-        operatorTrace (E := ((P.1 : A) : Submodule ℂ S)) (cB P.1)) 0 := by
-      simp only [hne]
-      exact hasSum_zero
-    exact hHas.unique h0
+  let traceAt : {P : A // τ P = P} → ℂ := fun P =>
+    operatorTrace (E := ((P.1 : A) : Submodule ℂ S)) (compressed P.1 f hf)
+  have hHas : HasSum traceAt (operatorTrace (Rf ∘L IΘ)) := by
+    with_reducible_and_instances exact hsum'.2.2
+  have hNonzero := @exists_ne_zero_of_hasSum_ne_zero _ traceAt
+    (operatorTrace (Rf ∘L IΘ)) hHas htr
+  obtain ⟨Pfix, hP0⟩ := hNonzero
+  let P := Pfix.1
+  have hPτ : τ P = P := Pfix.2
   have hPirr : IsIrreducibleClosedSummand π (P : Submodule ℂ S) := hAirr P.1 P.2
   have hreal := weilGeneralLinearCuspidalSummandRealization K L r hPD hW T i hi I e hc
     (P : Submodule ℂ S) hPirr
   obtain ⟨R, Ψ, hForms, hRange⟩ := hreal
-  have hΨP : ∀ x, Ψ x ∈ (P : Submodule ℂ S) := fun x =>
-    hRange ▸ Submodule.le_topologicalClosure _ (LinearMap.mem_range_self Ψ x)
-  have hTwist : ∀ x ∈ (P : Submodule ℂ S), ∃ y ∈ (P : Submodule ℂ S),
-      (y : Lp ℂ 2 mQ) = IΘ (x : Lp ℂ 2 mQ) := by
-    intro x hx
-    obtain ⟨y, hy, hyx⟩ := hτ P x hx
-    exact ⟨y, hPτ ▸ hy, hyx⟩
+  let : AddCommGroup R.Space := Submodule.addCommGroup _
+  let : AddCommGroup S := Submodule.addCommGroup S
+  have hΨP : ∀ x : R.Space, Ψ x ∈ (P : Submodule ℂ S) :=
+    mem_of_rangeClosure_eq (E := R.Space) (F := S) (P := (P : Submodule ℂ S)) Ψ hRange
+  have hTwist := mapsInto_of_fixed (fun Q : A => ((Q : Submodule ℂ S) : Set S))
+    (fun x : S => (x : Lp ℂ 2 mQ)) IΘ hPτ (hτ P)
   have hUnit := weilCuspidalRealization_hasUnitaryCentralCharacter K L r hPD hW T i hi I e hc
     R Ψ hForms
   have hStable := weilFixedSummandGaloisStable K L r hPD hW T i hi I e hc σ hΘ hΘμ
@@ -221,11 +254,12 @@ theorem weilTwistedTraceCuspidalExtraction :
   have hpart2 := hloc.2 hΘ hΘμ hTwist
   obtain ⟨Aρ, C, hC⟩ := hpart2
   refine ⟨hPadm, Aρ, ?_⟩
-  intro fv fw hfw hfeq htw
-  have hcBP := hcB P
-  clear hsum hsum' hHas hcB htr hRS hRf
-  obtain rfl : f = fun g => fv (gv g) * fw g := funext hfeq
-  have h := hC fv fw hfw hf hcBP
-  exact hP0 (h.trans (by rw [htw, zero_mul]))
+  intro fv fw hfw hfeq
+  have hfactor := hC fv fw hfw
+  with_reducible_and_instances
+    exact @factor_ne_zero_of_trace_eq (AdelicGroupPoints K Wᵣ → ℂ) (fun g => Integrable g ν)
+      (fun g hg => operatorTrace (E := (P : Submodule ℂ S)) (compressed P g hg))
+      (fun g hg => IsTraceClass (E := (P : Submodule ℂ S)) (compressed P g hg))
+      f (fun g => fv (gv g) * fw g) (funext hfeq) hf (hsum'.1 P) hP0 _ (C fw) hfactor
 
 end Langlands.TraceFormula

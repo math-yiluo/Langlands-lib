@@ -13,8 +13,14 @@ condition for the mixed tensor comparison. Each fixed-context infinite
 slot with a nonzero first restriction has proportional restrictions of
 the two mixed Whittaker functionals.
 
-The actual slice comparison already supplies the scalar equality along
-the algebraic slice map. The pointwise equality between the tensor
-functional slot and that restriction is equality of linear maps, so
-the same scalar satisfies the required tensor condition. This is an
-internal bridge between the Hilbert and multilinear steps.
+`SliceRestrictionsProportional` expresses the scalar comparison of the
+linear maps obtained by composing each Whittaker functional with the
+mixed source map and the algebraic slice. For each slice,
+`indexedSliceComparison_of_intertwiner` identifies the two actions with
+the coordinate restrictions of the completion action. It applies the
+indexed comparison to the linear map underlying the intertwiner, using
+its agreement with the Hilbert embedding.
+
+The slot of a tensor functional equals its restriction along the
+algebraic slice map, as an equality of linear maps. The tensor comparison
+lemma therefore uses the same scalar to compare the two slots.

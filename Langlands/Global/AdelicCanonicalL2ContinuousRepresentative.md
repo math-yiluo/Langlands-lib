@@ -1,0 +1,5 @@
+# Continuous representatives of canonical \(L^2\) vectors
+
+The compactly supported convolution kernel on the canonical quotient gives the value of the smoothed representative as an inner product with a continuously varying kernel vector. Thus the representative of an integrated action with continuous compactly supported kernel is continuous and left invariant under the defining quotient subgroup.
+
+To approximate a vector in a closed invariant subspace, choose a nonnegative compactly supported bump at the adelic identity, supported where the norm of the orbit difference is less than the chosen tolerance. Normalize it by its positive Haar integral and apply the integrated orbit estimate. The projection onto the subspace commutes with the integrated action, so the approximating vector belongs to the same subspace. This supplies continuous vectors for the intermediate action in the proof of Clozel's Lemma 5.6, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, §5.2, printed p. 138.

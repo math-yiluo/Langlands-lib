@@ -84,13 +84,16 @@ with `s = 2 latticeDepth y (r/2)`.
    `mem_integralPoints_latticeModel_iff`, `mem_integralPoints_canonicalWeilLatticeModel_iff`
    and `mem_filtrationProduct_double_iff`. `le_val_double_iff` uses the field `double` of the
    root datum valuation (axiom V 4) and `t ≤ 2w ↔ t/2 ≤ w` in `WithTop ℝ`.
+   The doubled-root membership criterion uses the inverse identities of the section and
+   unitary point equivalences to express `P.IsDoubleRootCentral` in forward coordinates.
 2. Block identification. By `mem_integralPoints_canonicalWeilLatticeModel_iff` and
    `mem_filtrationProduct_iff`, a point of `R_{E/K} U_{L/E}(K)` is integral for the block model
    exactly when its parameter is `x z` with `ω(x.2) ≥ 2r' + μ`, `z.1 = 0` and
    `ω(z.2) ≥ s + μ`. The coordinate point of `x` lies in `U_{a,y,r}` and that of `z` in
    `U_{2a,y,r}` by step 1 and `P.IsDoubleRootCentral`. Conversely, a point of `U_a(K)` or of
    `U_{2a}(K) ⊆ U_a(K)` (`RelativeRoot.subgroup_nsmul_le`) is a coordinate point because
-   `P.inclusion` represents `U_a`; the same equivalences go backwards.
+   `P.inclusion` represents `U_a`. The two lifts multiply to an integral point of the block
+   model by the same membership criterion, and its image is the original block point.
 3. Congruence subgroups. A uniformizer `ϖ` of `O` with `𝔪^k = (ϖ^k)` comes from
    `IntegralModel.exists_valuationSubring_uniformizer`. Its prolonged valuation on `E` is `1`
    (`FieldTheory.henselianSeparableAddValuation_base`), so the normalizing scale `c` is an
@@ -99,7 +102,8 @@ with `s = 2 latticeDepth y (r/2)`.
    `SU3RootUnitaryWeilCongruence`, with `s ≤ 2r'` from `latticeDepth_mono` and `r ≥ 0`)
    identifies the `n`-th congruence subgroup with the integral points at depths
    `(r' + m₁ n, s + m₁ n)`. These are the depths of the block model at `r + n`, since
-   `latticeDepth` is affine in `t` with slope `c = m₁`.
+   `latticeDepth` is affine in `t` with slope `c = m₁`. Equality of the two depth
+   pairs identifies the resulting integral-point groups.
 4. Transport. The isomorphism `e : U ≅ R_{E/K} U_{L/E}` between the two representatives of
    the root subgroup (`isoOfIsRepresentedBy`) satisfies `e ≫ P.inclusion = q`. Retargeting
    the block model along `e⁻¹` keeps the underlying group scheme, so smoothness and
@@ -112,6 +116,3 @@ with `s = 2 latticeDepth y (r/2)`.
    `exists_valuedUnitaryRootGroupCoordinates_double`. It applies `exists_blockModel` with
    `MaximalUnramified.valuationSubring_eq F`, which identifies the valuation ring of `K` with
    `fixedFieldIntegers F`.
-
-The two inclusions of step 2 are elaborated with `maxHeartbeats 800000`; the rest of the
-module uses `400000`.

@@ -15,6 +15,11 @@ automorphic lattice universe `0`.
 
 ## Implemented proof
 
+`candidateExistence_of_relativeGaloisGlobalizationTC` performs the class-family
+construction, pole pairing and transport below for any globalization with
+type `RelativeGaloisGlobalizationTC`. The exact-stabilizer theorem supplies the
+globalization in step 2 and applies this common construction.
+
 1. Local relative class formation supplies a family `I` at all primes
    with the relative class formation and arithmetic normalization
    properties. The existence part of `globalFundamentalClassStatement`

@@ -1,0 +1,5 @@
+# Descent of locally constant coefficient functions
+
+A continuous map and a labelled relation within its fibers define a sheaf of modules on the base. The sections are locally constant functions on inverse images, with a prescribed linear transformation for each related pair. The sheaf glues compatible sections by their values. At each point of the inverse image the glued function agrees locally with one of the original locally constant functions. A related pair lies over one base point, so both values can be read on a common open in the cover and satisfy its transformation equation.
+
+For an orbit projection the relation is the group action and the transformation is the coefficient representation. This is the section description of associated local coefficients used in Borel and Wallach, *Continuous Cohomology, Discrete Subgroups, and Representations of Reductive Groups*, second edition, VII.2, pp. 139–141. The gluing argument applies even before a covering or freeness property of the action has been established.

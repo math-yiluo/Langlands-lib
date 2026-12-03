@@ -115,10 +115,173 @@ attribute [local irreducible] Global.AdelicGroupPoints.normOneSubgroup
   AdelicGroupAutomorphism.unitGaloisAut
   GroupScheme.AffineWeil.corepresentableBy GroupScheme.AffineWeil.tensorFunctor
 
+/-- A trace equal to a geometric term with nonzero orbital integral and finite
+rational covolume is nonzero. -/
+theorem trace_ne_zero_of_geometricTerm {H : Type*} [Group H] [TopologicalSpace H]
+    [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
+    {Γ : Subgroup H} {θ : H →* H} {δ : H} {νH : Measure H}
+    (d : TwistedGeometricMeasures Γ θ δ νH) (f : H → ℂ) (trace : ℂ)
+    (hTrace : trace = d.term f) (hOrb : d.orbitalValue f ≠ 0)
+    (hFin : d.orbitalValue f ≠ 0 → d.rational Set.univ ≠ ⊤) : trace ≠ 0 := by
+  have hVol := Measure.measure_univ_ne_zero.mpr d.rational_compatible.nonzero
+  have hWeight := Complex.ofReal_ne_zero.mpr (ENNReal.toReal_ne_zero.mpr ⟨hVol, hFin hOrb⟩)
+  have hTerm : d.term f ≠ 0 := mul_ne_zero hWeight hOrb
+  exact hTrace.symm ▸ hTerm
+
+/-- A nonzero averaged value gives a point in the coarse cutoff region with the same
+local component as a point in the support of the convolution. -/
+theorem isolateOrbit_of_averageSupport {H G M Q : Type*}
+    (Ω₁ : Set H) (f : G → ℂ) (fOne : H → ℂ) (loc : G → M) (locOne : H → M)
+    (cutoff test : M → ℂ) (orbit : H → Q → H) (P : Q → Prop)
+    (hValue : ∀ z, fOne z ≠ 0 → z ∈ Ω₁ ∧ ∃ y, f y ≠ 0 ∧ loc y = locOne z)
+    (hTest : ∀ y, f y ≠ 0 → test (loc y) ≠ 0)
+    (hSubset : ∀ x, test x ≠ 0 → cutoff x ≠ 0)
+    (hBinary : ∀ x, cutoff x = 0 ∨ cutoff x = 1)
+    (hIso : ∀ q, (∃ x, orbit x q ∈ Ω₁ ∩ {z | cutoff (locOne z) = 1} ∧
+      test (locOne (orbit x q)) ≠ 0) → P q) :
+    ∀ q, (∃ x, fOne (orbit x q) ≠ 0) → P q := by
+  rintro q ⟨x, hx⟩
+  obtain ⟨hz, y, hy, hloc⟩ := hValue (orbit x q) hx
+  have ht := hTest y hy
+  rw [hloc] at ht
+  exact hIso q ⟨x, ⟨hz, (hBinary _).resolve_left (hSubset _ ht)⟩, ht⟩
+
+section IsolatedTrace
+
+set_option hygiene false in
+local notation "H" => normOneSubgroup K W
+set_option hygiene false in
+local notation "R" => rationalNormOneSubgroup K W
+set_option hygiene false in
+local notation "A" => AdelicGroupPoints K W
+set_option hygiene false in
+local notation "τs" => unitGaloisAut K L (cyclicBaseGroup K (r + 1)) s
+set_option hygiene false in
+local notation "νA" => (Measure.haar : Measure A)
+set_option hygiene false in
+local notation "νH" => (Measure.haar : Measure H)
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme in
+set_option cleanup.letToHave false in
 set_option maxRecDepth 8000 in
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 20000000 in
-set_option backward.isDefEq.respectTransparency false in
+set_option maxHeartbeats 400000 in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
+/-- The nonzero orbital integral of an isolated rational class contradicts
+vanishing of the twisted convolution trace. -/
+private theorem isolatedCyclicConvolution_false
+    [IsAffine (W).X.left] [LocallyOfFiniteType (W).X.hom]
+    (s : L ≃ₐ[K] L) (hs : IsCyclicAlgebra s (m + 1))
+    (hPD : ParabolicDynamicStatement.{u}) (hG : IsConnectedReductive W)
+    (T : CommGroupScheme (Spec (CommRingCat.of K))) (i : T.toGrp ⟶ W)
+    (hi : Function.Injective (characterRestrict i)) [hfi : (characterRestrict i).range.FiniteIndex]
+    (I : Type u) [hI : Fintype I] (eT : T.toGrp ≅ splitTorus (Spec (CommRingCat.of K)) I)
+    (hc : IsCentral i) [hHaar : (νH).IsMulRightInvariant] (hfix : i ≫ (τs).asIso.hom = i)
+    (f₁ f₂ : C_c(A, ℂ))
+    (hHS₁ : ∀ h : Integrable f₁ νA,
+      IsHilbertSchmidt (fullAEL2CuspidalIntegratedAction K W hPD hG T i hi I eT hc νA f₁ h))
+    (hHS₂ : ∀ h : Integrable f₂ νA,
+      IsHilbertSchmidt (fullAEL2CuspidalIntegratedAction K W hPD hG T i hi I eT hc νA f₂ h))
+    (hrad₂ : ∀ (P : ProperRationalParabolic W) (x y : A),
+      ∫ n, f₂ (x * (n : A) * y) ∂properParabolicHaarMeasure K W hPD hG P = 0)
+    (δr : R) (hcomm : ∀ x y : twistedCentralizer (normOneAut K τs).toMonoidHom (δr : H),
+      x * y = y * x) :
+    let θ := normOneAut K τs
+    let fConv : A → ℂ := fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂νA
+    let fOne : H → ℂ := fun z =>
+      ∫ a, fConv (positivePointMap K W T i a * (z : A)) ∂normalizedPositiveHaarMeasure K W T i hi I eT hc
+    ∀ (_hSupport : ∀ q : R, (∃ x : H, fOne (x⁻¹ * (q : H) * θ x) ≠ 0) →
+        (∃ t : RationalGL L (r + 1), Φ ((q : H) : A) = AdelicGL.rational L (r + 1) t ∧
+          IsSigmaElliptic s (m + 1) t) ∧ IsTwistedConjugate R θ (q : H) (δr : H))
+      (_hOrb : ∀ d : TwistedGeometricMeasures R θ.toMonoidHom (δr : H) νH, d.orbitalValue fOne ≠ 0),
+    let Θ := adelicAut K τs
+    let Γ := positiveRationalSubgroup K W T i
+    let μQ := positiveRationalQuotientHaarMeasure K W T i
+    (∀ (hΘ : ∀ x, Θ x ∈ Γ ↔ x ∈ Γ)
+      (hΘμ : @MeasurePreserving _ _ Quotient.instMeasurableSpace Quotient.instMeasurableSpace
+        (quotientAutomorphism Γ Θ hΘ).symm μQ μQ)
+      (h : Integrable fConv νA),
+      let X := haarQuotientL2IntegratedAction K W T i hi I eT hc νA fConv h
+      let J := @twistOperator _ _ _ Γ Θ hΘ Quotient.instMeasurableSpace μQ hΘμ
+      IsTraceClass X → operatorTrace (X ∘L J) = 0) → False := by
+  intro θ fConv fOne hSupport hOrb Θ Γ μQ hVan
+  obtain ⟨d₀⟩ := nonempty_twistedGeometricMeasures_of_commutative
+    (Γ := R) (θ := θ.toMonoidHom) (δ := (δr : H)) (μG := νH)
+    (isDiscrete_rationalNormOneSubgroup K W) θ.continuous hcomm
+  have hFormula := @generalLinearRationalEllipticSingleOrbitTwistedTrace.{u}
+    K _ _ L _ _ _ _ s (m + 1) hs (r + 1) hPD hG T i hi hfi I hI eT hc hHaar hfix
+  dsimp only at hFormula
+  dsimp only [θ, fOne, fConv, cyclicWeilAdelicMap] at hSupport
+  with_reducible have hTF := hFormula f₁ f₂ hHS₁ hHS₂ hrad₂ δr d₀ hSupport
+  have hO := hOrb d₀
+  dsimp only [fOne, fConv] at hO
+  obtain ⟨hΘ, hΘμ, h, hTC, hFin, hTrace⟩ := hTF
+  with_reducible have hne := trace_ne_zero_of_geometricTerm d₀ _ _ hTrace hO hFin
+  with_reducible have hz := hVan hΘ hΘμ h hTC
+  apply hne
+  with_reducible exact hz
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme in
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 400000 in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
+/-- The descended twisted trace of an integrable test with cuspidal range vanishes
+when the distinguished factor kills irreducible tempered twisted traces. -/
+private theorem weilTwistedTrace_eq_zero_of_factorization
+    [IsAffine (W).X.left] [LocallyOfFiniteType (W).X.hom]
+    (s : L ≃ₐ[K] L) (p₀ : FinitePlace K)
+    {F : Type uF} [Field F] [TopologicalSpace F]
+    {E : Type uE} [Field E] [Algebra F E] [TopologicalSpace E]
+    [ValuativeRel E] [IsNonarchimedeanLocalField E] [IsModuleTopology F E] [CharZero E]
+    [MeasurableSpace (GeneralLinear (r + 1) E)] [BorelSpace (GeneralLinear (r + 1) E)]
+    (σ : E ≃ₐ[F] E) {l : ℕ} (hσ : IsCyclicAlgebra σ l)
+    (eE : LocalBaseChangeAlgebra K L (.inr p₀) ≃+* E) (he : Continuous eE)
+    (he' : Continuous eE.symm)
+    (heσ : ∀ z, eE (localGalois K L s (.inr p₀) z) = σ (eE z))
+    (hPD : ParabolicDynamicStatement.{u}) (hG : IsConnectedReductive W)
+    (T : CommGroupScheme (Spec (CommRingCat.of K))) (i : T.toGrp ⟶ W)
+    (hi : Function.Injective (characterRestrict i)) [hfi : (characterRestrict i).range.FiniteIndex]
+    (I : Type u) [hI : Fintype I] (eT : T.toGrp ≅ splitTorus (Spec (CommRingCat.of K)) I)
+    (hc : IsCentral i) [hHaar : (νH).IsMulRightInvariant]
+    (haar : Measure (GeneralLinear (r + 1) E)) [hHaarE : haar.IsHaarMeasure]
+    (φ : SchwartzBruhat (GeneralLinear (r + 1) E))
+    (hzero : ∀ (V : Type uW) [AddCommGroup V] [Module ℂ V]
+      (ρ : Representation ℂ (GeneralLinear (r + 1) E) V) (hρ : IsAdmissible ρ),
+      ρ.IsIrreducible → IsTemperedRep ρ → ∀ J₀ : SigmaIntertwiner σ (r + 1) ρ,
+        twistedDistribution haar ρ hρ J₀.toLinearMap φ = 0)
+    (fw : A → ℂ) (hfw : ∀ g x, fw (g * ofPlace K W (.inr p₀) x) = fw g)
+    (f : A → ℂ) (hf : Integrable f νA)
+    (heq : f = fun g => φ (weilFinitePlaceGroupEquiv K L r p₀ eE he he'
+      (atPlace K W (.inr p₀) g)) * fw g) :
+    let Θ := adelicAut K τs
+    let Γ := positiveRationalSubgroup K W T i
+    let μQ := positiveRationalQuotientHaarMeasure K W T i
+    ∀ (hΘ : ∀ x, Θ x ∈ Γ ↔ x ∈ Γ)
+      (hΘμ : @MeasurePreserving _ _ Quotient.instMeasurableSpace Quotient.instMeasurableSpace
+        (quotientAutomorphism Γ Θ hΘ).symm μQ μQ),
+      let X := haarQuotientL2IntegratedAction K W T i hi I eT hc νA f hf
+      let J := @twistOperator _ _ _ Γ Θ hΘ Quotient.instMeasurableSpace μQ hΘμ
+      IsTraceClass X → (∀ v, X v ∈ fullAEL2CuspidalSubmodule K W hPD hG T i hi I eT hc) →
+        operatorTrace (X ∘L J) = 0 := by
+  subst f
+  intro Θ Γ μQ hΘ hΘμ X J hTC hRange
+  have hvan := @weilTwistedTrace_eq_zero_of_tempered K L _ _ _ _ _ _ s r p₀
+    F _ _ E _ _ _ σ eE he he' _ _ _ _ _ _ hPD hG T i hi hfi I hI eT hc hHaar
+    l hσ.pos hσ.pow_eq_one heσ hΘ hΘμ haar hHaarE φ hzero νA inferInstance fw hfw hf
+  dsimp only at hvan
+  with_reducible exact hvan hTC hRange
+
+end IsolatedTrace
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme in
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 400000 in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 /-- **Global elliptic detection.** Let `L/K` be a cyclic extension of number fields of degree
 `m + 1` generated by `s`, and let `p₀, p₁, p₂` be distinct finite places of `K`. Suppose the
 completed tensor algebra at `p₀` is identified with a cyclic local field extension `E/F`
@@ -162,17 +325,21 @@ theorem cyclicEllipticDetection_false
   have hPD : ParabolicDynamicStatement.{u} := parabolicDynamic
   have hG : IsConnectedReductive W :=
     WeilGeneralLinearSplitComponent.isConnectedReductive_weilGroup K L (r + 1)
-  have : (Measure.haar : Measure (normOneSubgroup K W)).IsMulRightInvariant :=
+  let : IsAffineHom (W).X.hom := hG.isAffineHom
+  let hWAffine : IsAffine (W).X.left := isAffine_of_isAffineHom (W).X.hom
+  let : Smooth (W).X.hom := hG.smooth
+  let hWFinite : LocallyOfFiniteType (W).X.hom := inferInstance
+  let hHaar : (Measure.haar : Measure (normOneSubgroup K W)).IsMulRightInvariant :=
     normOneHaarRightInvariant K W hG.smooth hG.connectedSpace
-  obtain ⟨T, i, I, _, eT, hi, hfi, hc, hfix⟩ :=
+  obtain ⟨T, i, I, hI, eT, hi, hfi, hc, hfix⟩ :=
     WeilGeneralLinearSplitComponent.exists_galoisFixed_centralSplitTorus K L (r + 1)
       (Nat.succ_pos r) s
-  have := hfi
+  let _ : (characterRestrict i).range.FiniteIndex := hfi
   let τ := unitGaloisAut K L (cyclicBaseGroup K (r + 1)) s
-  let : MeasurableSpace (PlaceGroupPoints K W (.inr p₀)) := borel _
-  have : BorelSpace (PlaceGroupPoints K W (.inr p₀)) := ⟨rfl⟩
-  let : MeasurableSpace (PlaceGroupPoints K W (.inr p₁)) := borel _
-  have : BorelSpace (PlaceGroupPoints K W (.inr p₁)) := ⟨rfl⟩
+  let m₀ : MeasurableSpace (PlaceGroupPoints K W (.inr p₀)) := borel _
+  let b₀ : BorelSpace (PlaceGroupPoints K W (.inr p₀)) := ⟨rfl⟩
+  let m₁ : MeasurableSpace (PlaceGroupPoints K W (.inr p₁)) := borel _
+  let b₁ : BorelSpace (PlaceGroupPoints K W (.inr p₁)) := ⟨rfl⟩
   let bE := weilFinitePlaceGroupEquiv K L r p₀ eE he he'
   let κ₂ := weilSplitFinitePlaceGLCoordinates K L r p₂ m c₂
   -- Local tests at the three places.
@@ -295,7 +462,8 @@ theorem cyclicEllipticDetection_false
       rfl
     rw [hEq]
     exact hY
-  obtain ⟨Ω₁, hΩ₁, -, hΩ₁f⟩ := positiveAverageOrbitSupport.{u} K W T i hi I eT Ωad hΩad
+  have hAverage := @positiveAverageOrbitSupport.{u} K _ _ W hWAffine T i hi hfi I hI eT Ωad hΩad
+  obtain ⟨Ω₁, hΩ₁, -, hΩ₁f⟩ := hAverage
   have hcontc : Continuous fun z : normOneSubgroup K W =>
       φc (atPlace K W (.inr p₂) (z : AdelicGroupPoints K W)) :=
     (SchwartzBruhat.continuous φc).comp
@@ -340,14 +508,17 @@ theorem cyclicEllipticDetection_false
       (Φ ((δr : normOneSubgroup K W) : AdelicGroupPoints K W)))) (fun w => hψ₂bin w _) ?_ w
     exact (hψ₂ _).trans hφ₂t
   -- The convolution test and its nonvanishing orbital integral.
-  obtain ⟨K', hK', hform, hnv⟩ := exists_cyclicConvolution_twistedOrbital_ne_zero K L (r + 1)
-    P S T i hi I eT hc τ hL hfix p₀ p₁ p₂ h₀₁ h₀₂ h₁₂ rfl hS (δr : normOneSubgroup K W) hO hcomm
+  have hConvolution := @exists_cyclicConvolution_twistedOrbital_ne_zero.{u} K L _ _ _ _ _ _ (r + 1)
+    P S T i hi hfi I hI eT hc τ hL hHaar hfix p₀ p₁ p₂ h₀₁ h₀₂ h₁₂ rfl hS
+    m₀ b₀ m₁ b₁ (δr : normOneSubgroup K W) hO hcomm
     hδS b hb hbδ (Fam ψ₂) hF₂bin hF₂δ (ht₀' ψ₂) (ht₁' ψ₂) α α' hαnn hαpos hα'nn hα'pos
+  obtain ⟨K', hK', hform, hnv⟩ := hConvolution
   let μG : Measure (AdelicGroupPoints K W) := Measure.haar
   let bF := finiteTest L (r + 1) S (extendUpperTests K L (r + 1) P (fun p => Fam ψ₂ p.val) b)
   let f₁ := cyclicAdelicTensor K L (r + 1) α (CompactFiniteGLTest.subgroupIndicator L (r + 1) K' hK')
   let f₂ := cyclicAdelicTensor K L (r + 1) α' bF
   let fC := cyclicConvolutionTest K L (r + 1) μG f₁ f₂
+  let fConv : AdelicGroupPoints K W → ℂ := fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG
   let cK := cyclicArchimedeanConvolution K L (r + 1) μG K' α α'
   have hform' (g : AdelicGroupPoints K W) :
       fC g = φ (bE (atPlace K W (.inr p₀) g)) * (φ₁ (atPlace K W (.inr p₁) g) *
@@ -355,10 +526,9 @@ theorem cyclicEllipticDetection_false
     rw [← hF₂]
     exact (hform g).trans (h3 cK ψ₂ g)
   -- Support of the convolution test.
-  have hsupp : Function.support (fC : AdelicGroupPoints K W → ℂ) ⊆ Ωad := by
-    intro y hy
-    have hy' : fC y ≠ 0 := hy
-    have hy3 := hy'
+  have hTestSupport (y : AdelicGroupPoints K W) (hy : fC y ≠ 0) :
+      y ∈ Ωad ∧ φ₂ (atPlace K W (.inr p₂) y) ≠ 0 := by
+    have hy3 := hy
     rw [hform'] at hy3
     obtain ⟨hA₀, hy3⟩ := mul_ne_zero_iff.mp hy3
     obtain ⟨hA₁, hy3⟩ := mul_ne_zero_iff.mp hy3
@@ -367,8 +537,10 @@ theorem cyclicEllipticDetection_false
       rw [h3 cK ψc y, hFc]
       exact mul_ne_zero hA₀ (mul_ne_zero hA₁ (mul_ne_zero (hφ₂c _ hA₂') hX))
     obtain ⟨hcK, hbFc⟩ := mul_ne_zero_iff.mp hc
-    exact ⟨cyclicArchimedeanConvolution_mem_of_ne_zero K L (r + 1) μG K' α α' _ hcK,
-      subset_tsupport _ hbFc⟩
+    exact ⟨⟨cyclicArchimedeanConvolution_mem_of_ne_zero K L (r + 1) μG K' α α' _ hcK,
+      subset_tsupport _ hbFc⟩, hA₂'⟩
+  have hsupp : Function.support (fC : AdelicGroupPoints K W → ℂ) ⊆ Ωad :=
+    fun y hy => (hTestSupport y hy).1
   -- Spectral hypotheses for the trace formula.
   have hcusp : HasVanishingConstantTerms
       ((extendUpperTests K L (r + 1) P (fun p => Fam ψ₂ p.val) b w₁.val :
@@ -383,33 +555,55 @@ theorem cyclicEllipticDetection_false
     (extendUpperTests K L (r + 1) P (fun p => Fam ψ₂ p.val) b)
     (ArchimedeanGL.kernelToContinuousMap L (r + 1) α')
     (fun g => cyclicAdelicTensor_apply K L (r + 1) α' _ g) w₁.val hw₁S hcusp
-  obtain ⟨d₀⟩ := nonempty_twistedGeometricMeasures_of_commutative
-    (Γ := rationalNormOneSubgroup K W) (θ := (normOneAut K τ).toMonoidHom)
-    (δ := (δr : normOneSubgroup K W)) (μG := (Measure.haar : Measure (normOneSubgroup K W)))
-    (isDiscrete_rationalNormOneSubgroup K W) (normOneAut K τ).continuous hcomm
-  have hTF := generalLinearRationalEllipticSingleOrbitTwistedTrace.{u} K L s (m + 1) hs (r + 1)
-    hPD hG T i hi I eT hc hfix f₁ f₂
-    (fun h => cyclicAdelicTensor_isHilbertSchmidt K L r hPD hG T i hi I eT hc α _ h)
-    (fun h => cyclicAdelicTensor_isHilbertSchmidt K L r hPD hG T i hi I eT hc α' _ h)
-    hrad₂ δr d₀
-  obtain ⟨hΘ, hΘμ, h, hTC, hfin, htr⟩ := hTF (by
-    intro q hq
-    obtain ⟨x, hx⟩ := hq
-    obtain ⟨hzΩ₁, y, hy, hyz⟩ := (hΩ₁f (normalizedPositiveHaarMeasure K W T i hi I eT hc) fC
-      hsupp).1 _ hx
-    have hy' : fC y ≠ 0 := hy
-    rw [hform'] at hy'
-    have hφ₂y : φ₂ (atPlace K W (.inr p₂) y) ≠ 0 :=
-      (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp (mul_ne_zero_iff.mp hy').2).2).1
-    rw [hyz p₂] at hφ₂y
-    have hφcz := hφ₂c _ hφ₂y
-    have hzΩ : x⁻¹ * (q : normOneSubgroup K W) * normOneAut K τ x ∈ Ω :=
-      ⟨hzΩ₁, (hφcbin _).resolve_left hφcz⟩
-    exact hiso q ⟨x, hzΩ, hφ₂y⟩)
+  have hHS₁ := @cyclicAdelicTensor_isHilbertSchmidt.{u} K L _ _ _ _ _ _ r hPD hG
+    T i hi hfi I hI eT hc hHaar α (CompactFiniteGLTest.subgroupIndicator L (r + 1) K' hK')
+  have hHS₂ := @cyclicAdelicTensor_isHilbertSchmidt.{u} K L _ _ _ _ _ _ r hPD hG
+    T i hi hfi I hI eT hc hHaar α' bF
+  let ρ := normalizedPositiveHaarMeasure K W T i hi I eT hc
+  let fOne : normOneSubgroup K W → ℂ := fun z =>
+    ∫ a, fConv (positivePointMap K W T i a * (z : AdelicGroupPoints K W)) ∂ρ
+  let loc₂ (g : AdelicGroupPoints K W) := atPlace K W (.inr p₂) g
+  let locOne₂ (z : normOneSubgroup K W) := loc₂ (z : AdelicGroupPoints K W)
+  let orbit (x : normOneSubgroup K W) (q : rationalNormOneSubgroup K W) :=
+    x⁻¹ * (q : normOneSubgroup K W) * normOneAut K τ x
+  have hValue := (hΩ₁f ρ fC hsupp).1
+  dsimp only at hValue
+  have hValue₂ (z : normOneSubgroup K W) (hz : fOne z ≠ 0) :
+      z ∈ Ω₁ ∧ ∃ y, fC y ≠ 0 ∧ loc₂ y = locOne₂ z := by
+    obtain ⟨hz', y, hy, hloc⟩ := hValue z hz
+    exact ⟨hz', y, hy, hloc p₂⟩
+  let Isolated (q : rationalNormOneSubgroup K W) : Prop :=
+    (∃ t : RationalGL L (r + 1), Φ ((q : normOneSubgroup K W) : AdelicGroupPoints K W) =
+      AdelicGL.rational L (r + 1) t ∧ IsSigmaElliptic s (m + 1) t) ∧
+    IsTwistedConjugate (rationalNormOneSubgroup K W) (normOneAut K τ)
+      (q : normOneSubgroup K W) (δr : normOneSubgroup K W)
+  simp only [twistedConj_apply] at hiso
+  with_reducible
+    have hSupport := isolateOrbit_of_averageSupport Ω₁ fC fOne loc₂ locOne₂
+      φc φ₂ orbit Isolated hValue₂ (fun y hy => (hTestSupport y hy).2) hφ₂c hφcbin hiso
+  have hAverage : fOne = normOnePositiveAverage K W T i ρ fC := by
+    funext z
+    dsimp only [fOne, normOnePositiveAverage, fConv]
+    simp only [fC, cyclicConvolutionTest_apply]
+  have hOrb (d : TwistedGeometricMeasures (rationalNormOneSubgroup K W)
+      (normOneAut K τ).toMonoidHom (δr : normOneSubgroup K W) Measure.haar) :
+      d.orbitalValue fOne ≠ 0 := by
+    rw [hAverage]
+    change twistedOrbitalIntegral (normOneAut K τ).toMonoidHom
+      (δr : normOneSubgroup K W) d.orbital (normOnePositiveAverage K W T i ρ fC) ≠ 0
+    with_reducible
+      exact @hnv d.centralizer d.rightInvariant d.finiteOnCompacts d.openPos
+        d.orbital d.orbital_compatible
+  with_reducible
+    have hTF := @isolatedCyclicConvolution_false
+      K L _ _ _ _ _ _ r m hWAffine hWFinite s hs hPD hG T i hi hfi I hI eT hc hHaar hfix
+      f₁ f₂ hHS₁ hHS₂ hrad₂ δr hcomm hSupport hOrb
+  apply hTF
+  intro hΘ hΘμ h X J hTC
   -- The twisted trace vanishes by the local hypothesis at `p₀`.
   let fw : AdelicGroupPoints K W → ℂ := fun g => φ₁ (atPlace K W (.inr p₁) g) *
     (φ₂ (atPlace K W (.inr p₂) g) * cyclicTestExterior K L (r + 1) P S cK b (Φ g))
-  have hfeq : (fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG) =
+  have hfeq : fConv =
       fun g => φ (bE (atPlace K W (.inr p₀) g)) * fw g :=
     funext hform'
   have hfw : ∀ g x, fw (g * ofPlace K W (.inr p₀) x) = fw g := by
@@ -422,43 +616,15 @@ theorem cyclicEllipticDetection_false
     simp only [fw, map_mul, atPlace_ofPlace_of_ne K W _ _ h01, atPlace_ofPlace_of_ne K W _ _ h02,
       mul_one]
     rw [hX]
-  have hf : Integrable (fun g => φ (bE (atPlace K W (.inr p₀) g)) * fw g) μG := by
-    rw [← hfeq]
-    exact h
-  have hcongr : ∀ (f' : AdelicGroupPoints K W → ℂ)
-      (hf' : f' = fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG) (h' : Integrable f' μG),
-      haarQuotientL2IntegratedAction K W T i hi I eT hc μG f' h' =
-        haarQuotientL2IntegratedAction K W T i hi I eT hc μG _ h := by
-    rintro f' rfl h'
-    rfl
   have hcuspR (ψ : Lp ℂ 2 (positiveRationalQuotientHaarMeasure K W T i)) :
-      haarQuotientL2IntegratedAction K W T i hi I eT hc μG _ h ψ ∈
+      haarQuotientL2IntegratedAction K W T i hi I eT hc μG fConv h ψ ∈
         fullAEL2CuspidalSubmodule K W hPD hG T i hi I eT hc :=
     cyclicWeil_integratedAction_mem_cuspidal_of_tensor K L r hPD hG T i hi I eT hc fC S
       (extendUpperTests K L (r + 1) P (fun p => Fam ψ₂ p.val) b) cK hform w₁.val hw₁S hcusp h ψ
-  have hvan := weilTwistedTrace_eq_zero_of_tempered K L s r p₀ σ eE he he' hPD hG T i hi I eT hc
-    l hσ.pos hσ.pow_eq_one heσ hΘ hΘμ haar φ hzero μG fw hfw hf
-  dsimp only at hvan
-  rw [hcongr _ hfeq.symm hf] at hvan
-  have htr0 := hvan hTC hcuspR
-  -- The geometric side is nonzero.
-  have := d₀.rightInvariant
-  have := d₀.finiteOnCompacts
-  have := d₀.openPos
-  have hO' : d₀.orbitalValue (fun x : normOneSubgroup K W =>
-      ∫ a, (fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG)
-        (positivePointMap K W T i a * (x : AdelicGroupPoints K W))
-          ∂normalizedPositiveHaarMeasure K W T i hi I eT hc) ≠ 0 :=
-    hnv d₀.centralizer d₀.orbital d₀.orbital_compatible
-  have hrat0 : d₀.rational Set.univ ≠ 0 :=
-    Measure.measure_univ_ne_zero.mpr d₀.rational_compatible.nonzero
-  have hratT : d₀.rational Set.univ ≠ ⊤ := hfin hO'
-  have hterm : d₀.term (fun x : normOneSubgroup K W =>
-      ∫ a, (fun g => ∫ a, f₁ a * f₂ (a⁻¹ * g) ∂μG)
-        (positivePointMap K W T i a * (x : AdelicGroupPoints K W))
-          ∂normalizedPositiveHaarMeasure K W T i hi I eT hc) ≠ 0 := by
-    unfold TwistedGeometricMeasures.term
-    exact mul_ne_zero (Complex.ofReal_ne_zero.mpr (ENNReal.toReal_ne_zero.mpr ⟨hrat0, hratT⟩)) hO'
-  exact hterm (htr.symm.trans htr0)
+  have hVan := weilTwistedTrace_eq_zero_of_factorization K L r
+    (hfi := hfi) (hI := hI) (hHaar := hHaar) s p₀ σ hσ eE he he' heσ
+    hPD hG T i hi I eT hc haar φ hzero fw hfw fConv h hfeq
+  dsimp only at hVan
+  with_reducible exact hVan hΘ hΘμ hTC hcuspR
 
 end Langlands.TraceFormula

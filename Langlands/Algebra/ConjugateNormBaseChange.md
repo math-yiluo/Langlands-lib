@@ -1,0 +1,5 @@
+# The product with a conjugate after scalar extension
+
+Let \(L\) be a field over \(\mathbb Q\) with an involutive automorphism \(\tau\) whose fixed field is the image of \(\mathbb Q\). For any commutative \(\mathbb Q\)-algebra \(B\), the extended conjugation acts on \(B\otimes_{\mathbb Q}L\). The average \((x+\tau x)/2\) on \(L\) factors through \(\mathbb Q\), and its scalar extension projects to \(B\). For a point fixed by extended conjugation this projection recovers the point under inclusion. In particular \(z\tau(z)\) is the image of a unique element of \(B\).
+
+`conjugateNorm` gives that element as a multiplicative map, with `algebraMap_conjugateNorm` recording the product identity. Multiplicativity and naturality follow by comparing the identities after the injective scalar inclusion. The extended quadratic identity supplies the multiplier for the scalar inclusion of an imaginary quadratic field. This derived construction is motivated by the local scalar terms in Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, §5.2, (5.23)–(5.31), printed pp. 140–141.

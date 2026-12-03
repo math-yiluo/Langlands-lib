@@ -80,3 +80,5 @@ printed p. 153 (PDF p. 23), and invoking uniqueness. The Lean proof instead comp
 two normalized Bruhat sections directly and cancels the determinant character.
 [Banks, Levy and Sepanski](https://doi.org/10.1515/crll.1999.507.131) ·
 [Kazhdan and Patterson](https://doi.org/10.1007/BF02698770)
+
+`blsBlockRestriction_of_finiteCoefficients` gives the same cocycle equality using the finite-exponent kernel character comparison. It requires the common torus-defect formula for the given Steinberg kernel characters.

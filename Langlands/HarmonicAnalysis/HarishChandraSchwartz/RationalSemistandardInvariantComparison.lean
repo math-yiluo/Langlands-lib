@@ -6,7 +6,7 @@ import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalSemistandardWeyl
 noncomputable section
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 900000
+set_option maxHeartbeats 400000
 
 universe u uV
 
@@ -114,17 +114,54 @@ theorem fiberComparison_natural :
     InducingNaturality m (d t.1) hP n π (C.fiberComparison t q n) :=
   (Classical.choose_spec (exists_comparison C t q n)).2.1
 
-set_option maxHeartbeats 1800000 in
+private theorem bijective_of_intertwining_equivs
+    {Γ X Y W V : Type*} [Monoid Γ]
+    [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y]
+    [AddCommGroup W] [Module ℂ W] [AddCommGroup V] [Module ℂ V]
+    {ρX : Representation ℂ Γ X} {ρY : Representation ℂ Γ Y}
+    {ρW : Representation ℂ Γ W} {ρV : Representation ℂ Γ V}
+    (s : ρX.Equiv ρY) (t : ρW.Equiv ρV) (f : ρY.IntertwiningMap ρW)
+    (hf : Function.Bijective f) :
+    Function.Bijective (t.toIntertwiningMap.comp (f.comp s.toIntertwiningMap)) :=
+  t.toLinearEquiv.bijective.comp (hf.comp s.toLinearEquiv.bijective)
+
+private theorem comparisonAtOne_bijective (A : UnitaryOrbitRepresentative (m).normCharacters π)
+    (T : ActualParabolicUnitaryTranslation.UnitaryComparisonFamily (C.presentation t.1).hom
+      (compactPoint hP (d t.1).compact n : rationalPoints G)
+      (dynamicInducing (C.presentation t.1) A.val.obj) (d t.1).compact (d t.1).compact
+      (sourceParabolic (C.presentation t.1) (d t.1))
+      (targetParabolic (C.presentation t.1) (C.presentation q) (d t.1) (d q) hP n
+        (C.sameCompact t.1 q)))
+    (hT : Function.Bijective (T 1)) :
+    let f : (orbitFiber A.val).representation.IntertwiningMap
+        (orbitFiber (conjugateBase hP (d t.1).compact n A.val)).representation :=
+      comparisonAtOne (C.presentation t.1) (C.presentation q) (d t.1) (d q) hP n
+        (C.sameCompact t.1 q) A.val.obj T
+    Function.Bijective f := by
+  dsimp only [comparisonAtOne]
+  refine bijective_of_intertwining_equivs _ _ _ ?_
+  exact hT
+
+open private unitaryFamilyOfComparison in IsActualFamily
+
 /-- V.3.1 gives a bijection at the unit parameter of each actual inducing
 representative. The two canonical changes of model preserve bijectivity. -/
 theorem fiberComparison_bijective (A : Representatives a ha mu t) :
     Function.Bijective (C.fiberComparison t q n A) := by
   obtain ⟨_, _, _, U, hT⟩ := (C.fiberComparison_isActual t q n).2 A
   obtain ⟨_, _, _, hU⟩ := U.property.2.2
+  let T := unitaryFamilyOfComparison (C.presentation t.1).hom
+    (dynamicInducing (C.presentation t.1) A.val.obj) (d t.1).compact
+    (compactPoint hP (d t.1).compact n)
+    (sourceParabolic (C.presentation t.1) (d t.1))
+    (targetParabolic (C.presentation t.1) (C.presentation q) (d t.1) (d q) hP n
+      (C.sameCompact t.1 q)) U.val
+  have hBij : Function.Bijective (T 1) := by
+    change Function.Bijective (U.val 1)
+    exact (hU 1).1
+  have h := comparisonAtOne_bijective C t q n A T hBij
   rw [eq_of_heq hT]
-  exact (targetFiberEquiv (C.presentation t.1) (C.presentation q) (d t.1) (d q) hP n A.val.obj).bijective.comp
-    ((hU 1).1.comp
-      (sourceFiberEquiv (C.presentation t.1) (d t.1) A.val.obj).symm.bijective)
+  exact h
 
 /-- The actual normalized V.3 comparison, viewed as an equivariant equivalence. -/
 def fiberComparisonEquiv (A : Representatives a ha mu t) :=

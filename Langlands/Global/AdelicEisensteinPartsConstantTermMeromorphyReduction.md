@@ -15,6 +15,17 @@ EisensteinPartsConstantTermMeromorphyReductionStatement :=
 
 and proves it as `eisensteinPartsConstantTermMeromorphyReduction`.
 
+`EisensteinPartsConstantTermMeromorphyOnCommonDomainStatement` gives both constant terms a
+common holomorphy domain `D'` for each standard pair `R ≤ Q`. Here `DE` is the domain for
+the Eisenstein family `E`, and `DM` is the domain for the coefficients `coeff S' t a`.
+The domain `D'` contains every `λ ∈ DE ∩ DM` satisfying `w_t λ ∈ DR SQ S' t a` for all
+nested indices `idx S' ≤ Q`, Weyl representatives `t`, and coefficient indices `a`.
+At every adelic point, `Erel SQ S' t a` is meromorphic in coordinates with holomorphy domain
+`DR SQ S' t a`. At sufficiently regular intrinsic parameters it agrees with the absolutely
+summable relative series of every nested Levi presentation.
+`eisensteinPartsConstantTermMeromorphyOnCommonDomain` derives this statement from
+`RelativeEisensteinConstantTermMeromorphyStatement`.
+
 - `EisensteinPartsConstantTermMeromorphyStatement` (module
   `Langlands.Global.AdelicEisensteinConstantTermPartsPremises`; Lapid 2011, p.322). Take the
   data in the statement, including the meromorphic family `E` with holomorphy domain `DE`
@@ -35,11 +46,11 @@ and proves it as `eisensteinPartsConstantTermMeromorphyReduction`.
   `U_J(𝔸) M_J(F)`-invariant for `μ ∈ D`, and its constant terms along the standard `R ≤ J` are
   meromorphic in coordinates with domain `D`.
 
-The implication formalizes the steps needed to pass from the continuations of individual
-series to the constant terms of the main part and remainder. Lapid's formula preceding
-(12) computes the smaller constant term of a relative summand, and (12) specifies the
-summands of the main part. The scalar meromorphy here supplies the analytic step used to
-continue the exponent inclusion (13).
+Lapid's formula preceding (12) computes the constant term along a smaller parabolic of a
+relative summand, and (12) specifies the summands of the main part. The common-domain
+statement isolates the scalar meromorphy used to continue the exponent inclusion (13).
+The domain comes from the Library's coordinate meromorphy of constant terms, Weyl
+pullback and finite sums.
 
 The module also proves two auxiliary results:
 
@@ -52,15 +63,16 @@ The module also proves two auxiliary results:
   sums with `StandardParabolicFamily.constantTerm_finset_sum` from
   `AdelicEisensteinFamilyLinearity` for the equality. Coefficients equal to `1` give the
   unweighted lemma.
-- `StandardParabolicFamily.isMeromorphicInCoordinatesOn_sub`: the difference of
-  two functions meromorphic in coordinates with the same domain is meromorphic in coordinates
-  with that domain.
+
+`StandardParabolicFamily.isMeromorphicInCoordinatesOn_sub` from
+`AdelicEisensteinWeakBruhatReduction` gives meromorphy of the difference on a common
+holomorphy domain.
 
 ## The proof
 
-Fix the data of `EisensteinPartsConstantTermMeromorphyStatement`, `SQ` and a standard `S ≤ Q`,
-where `Q = 𝓕.finsetIndex SQ` and `𝓕` is the standard parabolic family of the maximal split
-torus. Write `C_S` for the constant term `𝓕.constantTerm S` along `P_S`.
+Fix the data of `EisensteinPartsConstantTermMeromorphyOnCommonDomainStatement`, `SQ` and a
+standard `S ≤ Q`, where `Q = 𝓕.finsetIndex SQ` and `𝓕` is the standard parabolic family of the
+maximal split torus. Write `C_S` for the constant term `𝓕.constantTerm S` along `P_S`.
 
 1. *Regularity conditions.* Take the root presentation `r = 𝓕.rootPresentation (idx J)` of `P`.
    For every `R` there is `R'` such that every `R'`-regular parameter in the sense of
@@ -92,11 +104,11 @@ torus. Write `C_S` for the constant term `𝓕.constantTerm S` along `P_S`.
    `w_t⁻¹ (DR SQ S' t a)`.
 5. *The common domain.* Put
    `D' = DE ∩ ⋂_{(S', t, a)} {λ | S' ⊆ SQ → λ ∈ DM ∧ w_t λ ∈ DR SQ S' t a}`.
-   It is open and dense in coordinates (`isOpenDenseInCoordinates_iInter_of_finite`). Each set
-   in the intersection is either everything or `DM ∩ w_t⁻¹ (DR SQ S' t a)`, a domain of
-   meromorphy. `w_t` maps the imaginary parameter `i x` to the imaginary parameter of
-   `realWeylParameter … x` (`weylParameter_imaginaryParameter`), and for `S' ⊆ SQ` the
-   hypothesis on `Erel` makes `DR SQ S' t a` contain all imaginary parameters. So `D'` contains the imaginary points of `DE ∩ DM`.
+   It is open and dense in complex coordinates (`isOpenDenseInCoordinates_iInter_of_finite`).
+   Each factor for `S' ⊆ SQ` is `DM ∩ w_t⁻¹ (DR SQ S' t a)`, and every other factor is
+   the full parameter space. If the nested triple set is empty, the witness is `DE`.
+   When `λ ∈ DE ∩ DM` and `w_t λ ∈ DR SQ S' t a` for every nested triple,
+   each membership condition follows from `S' ⊆ SQ` implying `idx S' ≤ Q`.
 6. *The main part.* Let `λ ∈ D'`. Every summand `Erel SQ S' t a (w_t λ)` with `S' ⊆ SQ` is
    continuous and `U_Q(𝔸) M_Q(F)`-invariant by step 3. So its constant-term integrand along
    `S ≤ Q` is integrable (`integrable_constantTermIntegrand_of_le`). By the linearity lemmas,
@@ -117,12 +129,30 @@ torus. Write `C_S` for the constant term `𝓕.constantTerm S` along `P_S`.
    with domain `DE ⊇ D'`, and by step 6 the second with domain `D'`. So their difference is
    meromorphic in coordinates with domain `D'` (`isMeromorphicInCoordinatesOn_sub`).
 
+The reduction to the imaginary-domain statement applies the common-domain theorem. For
+`λ = i x ∈ DE ∩ DM`, `weylParameter_imaginaryParameter` identifies `w_t λ` with the
+imaginary parameter of `realWeylParameter … x`. Each relative domain in this application
+contains the corresponding imaginary axis, so the common-domain membership applies.
+
+For the application on a dense imaginary domain, the Library theorem
+`relativeEisensteinConstantTermMeromorphy` supplies the conditional theorem's premise.
+If `DE`, `DM` and the relative domains have open dense traces in their imaginary
+coordinates, the common domain contains an open dense subset of the source imaginary
+parameters. The same imaginary parameter identity expresses the relative traces as
+pullbacks along the real Weyl maps, which are linear equivalences by
+`IsWeylConjugation.exists_realWeylParameter_linearEquiv`. In finite-dimensional
+coordinates these are homeomorphisms, and the intersection uses finitely many traces.
+
 ## Sources
 
 - E. Lapid, *On Arthur's asymptotic inner product formula of truncated Eisenstein series*, in: On
   Certain L-Functions, Clay Math. Proc. 13 (2011), pp. 309–331, registered as
-  `lapid-2011-asymptotic-inner-product-truncated-eisenstein`. See §6, p.322, for the formula
-  preceding (12), the main-part sum (12) and the analytic continuation of (13).
+  `lapid-2011-asymptotic-inner-product-truncated-eisenstein`, SHA-256
+  `760161175f57a28d2e05de1f5638bc205d33123ae95f67ce4296b4b651fa950b`. See §6, printed
+  p. 322 (volume PDF p. 331), for the formula preceding (12), the main-part sum (12) and
+  the analytic continuation of (13).
 - J. Bernstein and E. Lapid, *On the meromorphic continuation of Eisenstein series*, J. Amer.
   Math. Soc. 37 (2024), 187–234, registered as
-  `bernstein-lapid-2024-meromorphic-continuation-eisenstein`. See Theorem 2.3(1), (6), p.191.
+  `bernstein-lapid-2024-meromorphic-continuation-eisenstein-published`, SHA-256
+  `6acbe78adf3a7ddff4be0caa92b169f0e609d1245f674a71fbc6989d6aef9268`. See Theorem
+  2.3(1), (6), printed p. 191, for the continuation and the root-hyperplane pole description.

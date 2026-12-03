@@ -106,3 +106,7 @@ is the hypothesis under which Kaletha–Prasad, *Bruhat–Tits Theory: A
 New Approach* (2023), Appendix B.6, forms the norm of a weakly induced
 torus \(T\) from a finite tame extension \(L/K\) for which \(T_L\) is
 induced.
+
+`isCyclic_of_isTamelyRamified` uses the same splitting field and primitive root
+of unity. Mathlib's `isCyclic_of_isSplittingField_X_pow_sub_C` identifies the
+Galois group with a cyclic group, as used in Kaletha–Prasad, Remark 12.8.4(1).

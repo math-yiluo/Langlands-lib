@@ -113,3 +113,10 @@ the proof are the constant terms `C_{I_v} φ`, as in Bernstein–Lapid (6.18), a
 only asks for automorphy along `P_{I' t}`. The proof uses no exponent decomposition of the
 constant terms, unlike `convergentCuspidalTestExpansion_uniform_of_inputs`: the terms of (6.18) are
 the full intertwining integrals.
+
+The sourced form `EisensteinCuspidalTestSourcedIntertwiningExpansionStatement`
+records the source of each inducing function in this proof. Its index lies
+inside the original standard parabolic and the function is the constant
+term at that index. If the original inducing function is cuspidal along
+its parabolic, the terms with proper source use the zero section. The
+original expansion follows by forgetting these two fields.

@@ -1,4 +1,5 @@
 import Langlands.Covering.KazhdanPatterson.SteinbergCoordinatePullback
+import Langlands.Covering.KazhdanPatterson.SteinbergKernelCharacter
 
 /-! # Descent of the coordinate inclusion through the central pushouts -/
 
@@ -37,7 +38,7 @@ namespace Langlands.KazhdanPatterson
 
 open Covering.BrylinskiDeligne
 open GroupExtensionPushout (Section)
-open NormalizedTwoCocycle.Extension (inl projection projection_surjective)
+open NormalizedTwoCocycle.Extension (inl inl_injective projection projection_surjective)
 
 attribute [local instance] trivialCoefficientAction
 
@@ -55,8 +56,52 @@ local notation "σ'" => steinbergPushoutCocycle (r := s) (F := F) (A := A) hc' �
 variable (hTor : Function.Injective (typeATorusQuotientProjection r F))
   (hρ : ∀ α x y, ρ (typeASteinbergDefect α x y) = ρ' (typeASteinbergDefect (typeARootCoordinate f α) x y))
 
-include hc hTor hρ in
+include hc hρ in
 private theorem coordinateSteinbergHom_kernel (k : (typeASteinbergProjection r F).ker) :
+    coordinateSteinbergHom f (σ') n hn hA k.val = inl (σ') (ρ k) := by
+  let C := σ'
+  let q := typeASteinbergProjection r F
+  let p := coordinateSteinbergHom f C n hn hA
+  let pK := (p.comp q.ker.subtype).codRestrict (projection C).ker (fun z => by
+    change (p z.val).right = 1
+    rw [coordinateSteinbergHom_right, MonoidHom.mem_ker.mp z.property, map_one])
+  let χ := C.kernelCoefficient.comp pK
+  let θ := χ / ρ
+  have hχ (α : TypeARoot (r + 1)) (x y : Fˣ) :
+      χ (typeASteinbergDefect α x y) = ρ (typeASteinbergDefect α x y) := by
+    apply inl_injective C
+    rw [show inl C (χ (typeASteinbergDefect α x y)) = p (typeASteinbergDefect α x y).val from
+      C.inl_kernelCoefficient (pK (typeASteinbergDefect α x y))]
+    let β := typeARootCoordinate f α
+    let g := steinbergPushoutHom hc' ρ'
+    have hg : (projection C).comp g = typeASteinbergProjection s F := rfl
+    calc
+      _ = (rootCorootPowerDefect n (projection_surjective C) hn C.ker_projection_le_center
+          (C.ker_projection_pow n hA) β.property x y).val :=
+        coordinateSteinbergHom_torusDefect f C n hn hA α x y
+      _ = g (typeASteinbergDefect β x y).val :=
+        (typeASteinberg_map_defect_eq_rootCoroot n (projection_surjective C) hn
+          C.ker_projection_le_center (C.ker_projection_pow n hA) g hg β x y).symm
+      _ = inl C (ρ' (typeASteinbergDefect β x y)) := steinbergPushoutHom_kernel hc' ρ' _
+      _ = _ := congrArg (inl C) (hρ α x y).symm
+  have hθ (α : TypeARoot (r + 1)) (x y : Fˣ) : θ (typeASteinbergDefect α x y) = 1 :=
+    div_eq_one.mpr (hχ α x y)
+  have heq : χ k = ρ k :=
+    div_eq_one.mp (steinbergKernelCharacter_eq_one_of_defects hc θ n hn hA hθ k)
+  exact (C.inl_kernelCoefficient (pK k)).symm.trans (congrArg (inl C) heq)
+
+/-- The descended coordinate inclusion is determined by the common torus
+symbols for finite-exponent coefficients. -/
+noncomputable def coordinatePushoutMapDataOfDefects : NormalizedTwoCocycle.MapData
+    (steinbergPushoutCocycle (r := r) (F := F) (A := A) hc ρ) (σ') (MonoidHom.id A)
+    (slCoordinateEmbedding f) :=
+  (Section.ofSurjective (q := typeASteinbergProjection r F) (typeASteinbergProjection_surjective r F)).centralPushoutMapData
+    ρ hc (σ') (slCoordinateEmbedding f) (coordinateSteinbergHom f (σ') n hn hA)
+    (coordinateSteinbergHom_right f (σ') n hn hA)
+    (coordinateSteinbergHom_kernel f hc hc' ρ ρ' n hn hA hρ)
+
+include hc hTor hρ in
+private theorem coordinateSteinbergHom_kernel_of_presentation (k : (typeASteinbergProjection r F).ker) :
     coordinateSteinbergHom f (σ') n hn hA k.val = inl (σ') (ρ k) := by
   let C := σ'
   let q := typeASteinbergProjection r F
@@ -103,7 +148,7 @@ noncomputable def coordinatePushoutMapData : NormalizedTwoCocycle.MapData
   (Section.ofSurjective (q := typeASteinbergProjection r F) (typeASteinbergProjection_surjective r F)).centralPushoutMapData
     ρ hc (σ') (slCoordinateEmbedding f) (coordinateSteinbergHom f (σ') n hn hA)
     (coordinateSteinbergHom_right f (σ') n hn hA)
-    (coordinateSteinbergHom_kernel f hc hc' ρ ρ' n hn hA hTor hρ)
+    (coordinateSteinbergHom_kernel_of_presentation f hc hc' ρ ρ' n hn hA hTor hρ)
 
 /-- The descended map is an embedding because the coordinate inclusion is injective. -/
 theorem coordinatePushoutMapData_injective :

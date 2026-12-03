@@ -1,0 +1,5 @@
+# The scalar character of a unitary automorphic summand
+
+On a closed irreducible summand of the unitary automorphic \(L^2\), each scalar sign acts by \(1\) or \(-1\). Its action commutes with the full unitary adelic group and is an involution. If its closed fixed space is zero, \(v+zv=0\) for each vector \(v\), and otherwise irreducibility forces the fixed space to be the whole summand. A nonzero vector then determines the scalar, its multiplicativity and its continuity through a normalized matrix coefficient. Principal signs act trivially because they are central points in the defining left quotient subgroup.
+
+`exists_clozelScalarCharacter_of_summand` applies the rational idele sign extension to this continuous character. It gives a scalar Hecke character agreeing with the summand on the actual scalar–unitary intersection, with real component \(t^e\) and global norm \(|x|^e\), where \(e\in\{0,1\}\). This implements the choice of scalar character preceding Clozel's Lemma 5.6 and its modification in §5.3 of *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, printed pp. 137 and 143.

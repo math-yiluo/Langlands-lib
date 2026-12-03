@@ -29,3 +29,5 @@ Sepanski, *Block-compatible metaplectic cocycles*, §3, Corollary 9,
 printed pp. 154–155 (PDF pp. 24–25); that equality is not asserted in
 this file.
 [DOI 10.1515/crll.1999.507.131](https://doi.org/10.1515/crll.1999.507.131)
+
+`coordinatePushoutMapDataOfDefects` uses only the equality of torus-defect values for the two finite-coefficient pushouts. The ratio of the two kernel characters has trivial torus-defect values, so the finite-exponent kernel character theorem makes the ratio trivial on the entire kernel. The descent then gives the coordinate inclusion with the prescribed coefficient map.

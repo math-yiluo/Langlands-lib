@@ -28,7 +28,9 @@ theorem dilateDistribution_apply (s : Fˣ) (D : Distribution V) (f : SchwartzBru
 variable [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
   [FiniteDimensional F V] [IsModuleTopology F V] [MeasurableSpace V] [BorelSpace V]
 
-private theorem map_smul_addHaar (μ : AdditiveHaarMeasure V) (s : Fˣ) :
+/-- The Haar pushforward under scalar multiplication is given by the inverse
+modulus of the scalar determinant. -/
+theorem map_smul_addHaar (μ : AdditiveHaarMeasure V) (s : Fˣ) :
     μ.measure.map (Homeomorph.smul (α := V) s) =
       (distribHaarChar F s ^ finrank F V)⁻¹ • μ.measure := by
   let S : V ≃ₗ[F] V := LinearEquiv.smulOfNeZero F _ (s : F) (Units.ne_zero s)

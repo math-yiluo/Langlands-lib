@@ -163,12 +163,17 @@ def harrisEtaleDeckDerivedPlusPullback :
 /-- Forgetting the source derived action recovers the original Harris system. -/
 def harrisEtaleTrivialDerivedPlusForgetIso :
     harrisEtaleTrivialDerivedPlusSystem (G := G) ρ p U m X Y hY ⋙ Action.forget _ G ≅
-      harrisEtaleDerivedPlusSystem ρ p U m X Y hY := Iso.refl _
+      harrisEtaleDerivedPlusSystem ρ p U m X Y hY :=
+  Iso.refl (harrisEtaleDerivedPlusSystem ρ p U m X Y hY)
 
 /-- Forgetting deck actions recovers the previously constructed restricted system. -/
 def harrisEtaleDeckDerivedPlusForgetIso :
     harrisEtaleDeckDerivedPlusSystem ρ p U m X Y hY τ f hf ⋙ Action.forget _ G ≅
-      harrisEtaleRestrictedDerivedPlusSystem ρ p U m X Y hY f := Iso.refl _
+      harrisEtaleRestrictedDerivedPlusSystem ρ p U m X Y hY f :=
+  NatIso.ofComponents (fun _ => Iso.refl _) (fun {_ _} a => by
+    dsimp only [Iso.refl_hom]
+    rw [Category.comp_id, Category.id_comp]
+    exact harrisEtaleDeckDerivedPlusSystem_map_hom ρ p U m X Y hY τ f hf a)
 
 /-- Its underlying derived map is precisely existing actual geometric pullback. -/
 @[simp] theorem harrisEtaleDeckDerivedPlusPullback_app_hom (n : ℕᵒᵖ) :
@@ -176,14 +181,19 @@ def harrisEtaleDeckDerivedPlusForgetIso :
       (harrisEtaleDerivedPlusPullback ρ p U m X Y hY f).app n :=
   deckDerivedSectionsMap_app_hom R τ f hf ((C).obj n)
 
+private theorem actionHom_invariant {B : Type*} [Category* B] {H : Type*} [Monoid H]
+    {S T : Action B H} (f : S ⟶ T) (g : H) (h : (S.ρ g).asHom = 𝟙 S.V) :
+    f.hom ≫ (T.ρ g).asHom = f.hom :=
+  (f.comm g).symm.trans ((congrArg (fun a => a ≫ f.hom) h).trans (Category.id_comp _))
+
 /-- Every deck element fixes the actual Harris derived pullback map. -/
 theorem harrisEtaleDeckDerivedPlusPullback_invariant (n : ℕᵒᵖ) (g : G) :
     (harrisEtaleDerivedPlusPullback ρ p U m X Y hY f).app n ≫
         (((harrisEtaleDeckDerivedPlusSystem ρ p U m X Y hY τ f hf).obj n).ρ g).asHom =
       (harrisEtaleDerivedPlusPullback ρ p U m X Y hY f).app n := by
-  have h := deckDerivedSectionsMap_invariant R τ f hf ((C).obj n) g
-  rw [deckDerivedSectionsMap_app_hom] at h
-  exact h
+  have h := actionHom_invariant ((harrisEtaleDeckDerivedPlusPullback ρ p U m X Y hY τ f hf).app n) g
+    (harrisEtaleTrivialDerivedPlusSystem_ρ (G := G) ρ p U m X Y hY n g)
+  rwa [harrisEtaleDeckDerivedPlusPullback_app_hom] at h
 
 /-- Canonical equivariant cohomology recovery, natural in every exponent. -/
 def harrisEtaleDeckDerivedPlusCohomologyIso (q : ℕ) :
@@ -256,22 +266,18 @@ canonical comparison after forgetting actions. -/
 @[simp] theorem harrisEtaleTrivialDerivedPlusCohomologyIso_hom_app_hom
     (q : ℕ) (n : ℕᵒᵖ) :
     ((harrisEtaleTrivialDerivedPlusCohomologyIso (G := G) ρ p U m X Y hY q).hom.app n).hom =
-      (harrisEtaleDerivedPlusCohomologyIso ρ p U m X Y hY q).hom.app n := by
-  change (pullbackDerivedHomologyIso R 1
-    (trivialEquivariantSheaf X R G ((C).obj n)) q).hom.hom = 𝟙 _ ≫ _
-  rw [Category.id_comp]
-  rfl
+      (harrisEtaleDerivedPlusCohomologyIso ρ p U m X Y hY q).hom.app n :=
+  (Category.id_comp ((EtaleDerivedSectionsPlus.homologyNatIso X R q).hom.app ((C).obj n))).symm
 
 /-- The source degree-zero comparison preserves the previously specified
 Harris comparison, rather than choosing a new section isomorphism. -/
 @[simp] theorem harrisEtaleTrivialDerivedPlusZeroIso_hom_app_hom (n : ℕᵒᵖ) :
     ((harrisEtaleTrivialDerivedPlusZeroIso (G := G) ρ p U m X Y hY).hom.app n).hom =
       (harrisEtaleDerivedPlusZeroIso ρ p U m X Y hY).hom.app n := by
-  rw [harrisEtaleDerivedPlusZeroIso_eq_system]
-  change ((pullbackDerivedZeroFunctorIso R (1 : G →* (Aut X)ᵐᵒᵖ)).hom.app
-    (trivialEquivariantSheaf X R G ((C).obj n))).hom = 𝟙 _ ≫ _
-  rw [Category.id_comp]
-  exact pullbackDerivedZeroFunctorIso_hom_app_hom R 1 _
+  have h := pullbackDerivedZeroFunctorIso_hom_app_hom R (1 : G →* (Aut X)ᵐᵒᵖ)
+    (trivialEquivariantSheaf X R G ((C).obj n))
+  exact h.trans ((Category.id_comp _).symm.trans
+    (congrArg (fun e => e.hom.app n) (harrisEtaleDerivedPlusZeroIso_eq_system ρ p U m X Y hY).symm))
 
 /-- The canonical recovery square holds equivariantly for the whole Harris
 system, with all coefficient transitions retained. -/

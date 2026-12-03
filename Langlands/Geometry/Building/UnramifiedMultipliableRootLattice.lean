@@ -29,8 +29,8 @@ namespace IntegerValuationBuildingData
 variable {k : Type u} [Field k] {v : Valuation k (WithZero (Multiplicative ℤ))}
     {G : GroupScheme (Spec (CommRingCat.of k))} [IsAffineHom G.X.hom]
 
-/-- The coroot of the doubled relative root, viewed as a cocharacter pairing to one with the
-original root. -/
+/-- A chosen integral cocharacter pairing to two with the doubled root and hence to one with
+the original root. -/
 def multipliableRootCocharacter (B : IntegerValuationBuildingData v G) (a : relativeRoots B.i)
     (h₂ : 2 • a.val ∈ relativeRoots B.i) : cocharacterLattice B.S :=
   letI : Smooth G.X.hom := B.isConnectedReductive.smooth

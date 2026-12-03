@@ -269,7 +269,6 @@ theorem continuedPairDenominator_val (p : Pair) (y : X) :
       p.presentation.denominator.val (par y) :=
   rfl
 
-set_option maxHeartbeats 1200000 in
 /-- The pulled-back numerator of a continued pair is polynomial on all parameters of `M`. -/
 theorem continuedPairNumerator_polynomial (p : Pair) :
     IsPolynomialOperatorOn Set.univ (fun y : (Set.univ : Set X) =>
@@ -292,7 +291,6 @@ private theorem smul_comp_eq_of_eq {V₁ V₂ W₁ W₂ : Type*} [AddCommGroup V
   subst hR
   rw [LinearMap.smul_comp, LinearMap.comp_smul]
 
-set_option maxHeartbeats 1200000 in
 /-- On the pulled-back starting region of a continued pair, the actual compact factor is the
 restricted compact family of the pair between the compact translation and the compact
 restriction. -/
@@ -302,14 +300,12 @@ theorem continuedPairCompact_eq (p : Pair) (y : X) (hy : y ∈ par ⁻¹' p.regi
         p.region p.converges ⟨par y, Set.mem_preimage.mp hy⟩ ∘ₗ Lc y :=
   cFactorOnCompact_eq hG hi hν I I' hζ n hn α hα K hK hPK hCST B K' hK' hPK' _
 
-set_option maxHeartbeats 1200000 in
 /-- The pulled-back denominator does not vanish where the auxiliary parameter lies in the
 regular region of the pair. -/
 theorem continuedPairDenominator_ne_zero (p : Pair) (x : X) (hx : par x ∈ p.regularRegion) :
     (continuedPairDenominator hG hi hν I I' hζ n hn α hα K hK hPK B p).val x ≠ 0 :=
   hx
 
-set_option maxHeartbeats 1200000 in
 /-- On the pulled-back starting region of a continued pair, its pulled-back numerator equals
 its pulled-back denominator times the actual compact factor. -/
 theorem continuedPairNumerator_eq (hKL : ∀ k : K', ((ι (k : rationalPoints 𝐋)) : rationalPoints G) ∈ K)
@@ -321,7 +317,6 @@ theorem continuedPairNumerator_eq (hKL : ∀ k : K', ((ι (k : rationalPoints �
     (cFactorCompactRestriction_eq hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' hKL 1 y)
     (continuedPairCompact_eq hG hi hν I I' hζ n hn α hα K hK hPK hCST B K' hK' hPK' p y hy)
 
-set_option maxHeartbeats 1200000 in
 /-- At a point of the denominator locus, the normalized pulled-back numerator is the continued
 compact factor of the pair. -/
 theorem continuedPairNumerator_continued
@@ -333,7 +328,6 @@ theorem continuedPairNumerator_continued
   smul_comp_eq_of_eq
     (cFactorCompactRestriction_eq hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' hKL 1 x)
 
-set_option maxHeartbeats 1200000 in
 /-- **A clearing pair for a continued factor on any open part of its convergence region.** For
 a continued pair `p` regular at the auxiliary parameter of `x`, there are a global polynomial
 numerator `N` and a regular denominator `d` on the parameters of `M` with `N = d • F` on the
@@ -360,24 +354,26 @@ theorem exists_continuedPair_clearing {Tc : CommGroupScheme (Spec (CommRingCat.o
     exact hw
   have hWD : U ∪ par ⁻¹' p.region ⊆ Dα :=
     Set.union_subset hUD (continuedPairRegion_subset hG hi hν I I' hζ n hn α hα K hK hPK B p)
-  obtain ⟨p₁, _⟩ := exists_cFactorOnCompactContinuationWithPoles hG hi hν I I' hζ n hn α hα
-    K hK hPK hCST B (hU.union hU'o) (hU'n.mono Set.subset_union_right) hWD K' hK' hPK'
-    sc hsc hiB hB hKL
+  have hWo := hU.union hU'o
+  have hWn : (U ∪ par ⁻¹' p.region).Nonempty := hU'n.mono Set.subset_union_right
+  have hp := exists_cFactorOnCompactContinuationWithPoles hG hi hν I I' hζ n hn α hα
+    K hK hPK hCST B hWo hWn hWD K' hK' hPK' sc hsc hiB hB hKL
+  obtain ⟨p₁, _⟩ := hp
   have hM := lowerAmbient_isConnectedReductive hG hi hν I
-  refine ⟨continuedPairDenominator hG hi hν I I' hζ n hn α hα K hK hPK B p,
-    continuedPairNumerator hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' p,
-    continuedPairNumerator_polynomial hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' p,
-    fun y hy => ?_,
+  let d := continuedPairDenominator hG hi hν I I' hζ n hn α hα K hK hPK B p
+  let N := continuedPairNumerator hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' p
+  have hN := continuedPairNumerator_polynomial hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' p
+  have hregion (w : X) (hw : w ∈ par ⁻¹' p.region) :=
+    continuedPairNumerator_eq hG hi hν I I' hζ n hn α hα K hK hPK hCST B K' hK' hPK' hKL p w hw
+  have hclear := RationalOperatorContinuationData.clears_of_isOpen M₀
+    (continuous_rationalValuationImageProjection _) hM (D := U ∪ par ⁻¹' p.region) p₁
+    d N hN hU'o hU'n Set.subset_union_right hregion
+  refine ⟨d, N, hN, ?_,
     continuedPairDenominator_ne_zero hG hi hν I I' hζ n hn α hα K hK hPK B p x hx,
     continuedPairNumerator_continued hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' hKL p x hx⟩
-  exact RationalOperatorContinuationData.clears_of_isOpen M₀
-    (continuous_rationalValuationImageProjection _) hM p₁
-    (continuedPairDenominator hG hi hν I I' hζ n hn α hα K hK hPK B p)
-    (continuedPairNumerator hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' p)
-    (continuedPairNumerator_polynomial hG hi hν I I' hζ n hn α hα K hK hPK B K' hK' hPK' p)
-    hU'o hU'n Set.subset_union_right
-    (fun w hw => continuedPairNumerator_eq hG hi hν I I' hζ n hn α hα K hK hPK hCST B K' hK' hPK'
-      hKL p w hw) ⟨y, Set.mem_union_left _ hy⟩
+  intro y hy
+  have he := hclear ⟨y, Set.mem_union_left _ hy⟩
+  with_reducible_and_instances exact he
 
 end Factor
 
@@ -517,11 +513,12 @@ theorem clearingNumerator_polynomial {Npos : X → CS₊ →ₗ[ℂ] CT₊} {Nne
     (hNneg : IsPolynomialOperatorOn Set.univ (fun y => Nneg y.val)) :
     IsPolynomialOperatorOn Set.univ (fun w : (Set.univ : Set (unramifiedCharacters νM)) =>
       clearingNumerator hG hi hν I I' hζ (ζ' := ζ') n hn K hK hRefl hCST hPK π PM Npos Nneg w.val) := by
-  have hpoly : IsPolynomialOperatorOn Set.univ (fun y : (Set.univ : Set X) =>
-      target ∘ₗ TensorProduct.map (Npos y.val) (Nneg y.val⁻¹) ∘ₗ source) :=
-    ((hNpos.tensor hNneg.inv_univ).precomp source).postcomp target
-  exact IsPolynomialOperatorOn.transport_univ eM ν₀
+  have hpoly := ((hNpos.tensor hNneg.inv_univ).precomp source).postcomp target
+  have he := IsPolynomialOperatorOn.transport_univ eM ν₀
     (A := fun y => target ∘ₗ TensorProduct.map (Npos y) (Nneg y⁻¹) ∘ₗ source) hpoly
+  unfold clearingNumerator
+  delta leviRationalNormCharacters leviRationalNormContinuousCharacter rationalNormContinuousCharacter
+  with_reducible_and_instances exact he
 
 /-- Inversion maps the transported interior `Ω` to its inverse `Ωᵛ`. -/
 theorem inv_mem_jointInterior_inv {y : X} (hy : y ∈ Ω) : y⁻¹ ∈ Ωᵛ := by
@@ -549,8 +546,10 @@ c-family. -/
 theorem signed_tensor_eq_family (y : X) (hy : y ∈ Ω) (hD : Φ y ∈ D) :
     target ∘ₗ TensorProduct.map (F₊ ⟨y, hsub₊ hy⟩)
         (F₋ ⟨y⁻¹, hsub₋ (inv_mem_jointInterior_inv hG hi hν I I' hζ hζ' n hn K hK π hy)⟩) ∘ₗ
-        source = CF ⟨Φ y, hD⟩ :=
-  (cCompactFamily_eq_tensor hG hi hν I I' hζ hζ' n hn K hK hCST hPK π.obj K' hK' hPK' y hD).symm
+        source = CF ⟨Φ y, hD⟩ := by
+  have h := cCompactFamily_eq_tensor hG hi hν I I' hζ hζ' n hn K hK hCST hPK π.obj K' hK' hPK' y hD
+  unfold lowerCompactCFamily
+  with_reducible_and_instances exact h.symm
 
 /-- The clearing numerator clears the clearing denominator of the compact c-family on the
 interior of the joint domain. -/
@@ -807,7 +806,6 @@ set_option hygiene false in
 local notation "Eᵢ(" z ")" => CompactInduction.integralDualEquiv dM uM pM rM K hK
   (compactFactorization_mem K fM) hGM hδM (twistRep z).val.obj (twistRep z).val.property.2
 
-set_option maxHeartbeats 1200000 in
 /-- **The lower coefficient of a c-value through two regular continued pairs.** Under the
 hypotheses of `cExtensionAt_value_eq_continuedPairs`, let `P` and `Q` be the continued compact
 factors of `p₊` at `x` and of `p₋` at `x⁻¹`. Then the lower coefficient at `m` of the value of
@@ -837,12 +835,13 @@ theorem cValueTensorCoefficient_of_continuedPairs {Tc : CommGroupScheme (Spec (C
         (Induction.eval (parabolic χs) (inducingRepresentation dL uL (Bₛ(σ z₁(z))))
           ((κT(σ z₁(z))).symm (P (κS(zι(z)) v)))
           ((k : RationalPoint F 𝐋.X) * m))
-        ∂CompactInduction.measure K' hK' :=
-  cValueTensorCoefficient hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM z C P Q
-    (by
-      subst hP hQ
-      exact cExtensionAt_value_eq_continuedPairs hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM
-        sc hsc hKL C ppos hppos pneg hpneg) v ℓ m
+        ∂CompactInduction.measure K' hK' := by
+  have hActual := cExtensionAt_value_eq_continuedPairs hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM
+    sc hsc hKL C ppos hppos pneg hpneg
+  have hC := hActual.trans (congrArg₂ (fun A B => target ∘ₗ TensorProduct.map A B ∘ₗ source) hP hQ)
+  have he := cValueTensorCoefficient hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM z C P Q hC
+    v ℓ m
+  with_reducible_and_instances exact he
 
 end Signed
 

@@ -13,7 +13,9 @@ namespace Langlands.HarmonicAnalysis.UnitConjugation
 variable {F A : Type*} [NontriviallyNormedField F] [NormedRing A] [NormedAlgebra F A]
 
 omit [NormedRing A] [NormedAlgebra F A] in
-private theorem exists_pow_smul_from_annulus {E : Type*} [NormedAddCommGroup E] [NormedSpace F E]
+/-- A nonzero vector in the radius `r` ball is a nonnegative power of a fixed
+contracting scalar times a vector in the annulus with radii `r * ‖p‖` and `r`. -/
+theorem exists_pow_smul_from_annulus {E : Type*} [NormedAddCommGroup E] [NormedSpace F E]
     {p : F} (hp : p ≠ 0) (hp' : ‖p‖ < 1) {r : ℝ} (hr : 0 < r) {x : E}
     (hx : x ≠ 0) (hxr : ‖x‖ ≤ r) :
     ∃ (n : ℕ) (y : E), r * ‖p‖ < ‖y‖ ∧ ‖y‖ ≤ r ∧ p ^ n • y = x := by

@@ -35,14 +35,19 @@ Under these hypotheses the external tensor of the components of `D` above
 \(v\), pulled back through `finiteWeilPointCoordinates`, is equivariantly
 equivalent to `ρ`.
 
-The proof applies `weilLocalTensor_admissible_irreducible` to the two local
+The proof uses affineness and local finite type for the Weil restriction and
+its adelic points. At the finite place it uses the module topology on the
+completed tensor algebra. It applies `weilLocalTensor_admissible_irreducible`
+to the two local
 hypotheses, so the tensor of the components above \(v\) is admissible and
 irreducible, hence smooth. `weilCuspidalLocalTensorOccurrence` uses the
 form-class condition on `Ψ` and the identification of `P` with the closure
 of its range to give a nonzero equivariant map from that tensor into `P`.
-Isotypy applied to this occurrence supplies the equivariant linear
-equivalence with `ρ`, and `tensorPullbackRepresentation_eq_external`
-rewrites the tensor action in the point coordinates.
+Isotypy applied to this occurrence supplies a linear equivalence with `ρ`
+and its pointwise covariance. Extensionality of linear maps gives a
+representation equivalence. The equality from
+`tensorPullbackRepresentation_eq_external` transports that equivalence to
+the external tensor action in the point coordinates.
 
 The two elaboration blocks supply the existing occurrence and isotypy
 proofs at definitionally equal types. The first aligns the auxiliary proof

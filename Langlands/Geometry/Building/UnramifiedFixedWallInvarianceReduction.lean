@@ -142,7 +142,7 @@ private instance wallInvarianceReductionAffineHom {F : Type u} [Field F]
     (CategoryTheory.Limits.pullback.snd G.X.hom (baseMap F (inertiaFixedField F)))
   infer_instance
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 400000 in
 /-- `UnramifiedFixedDepthZeroOppositeStatement` for fixed data, with explicit binders. -/
 theorem unramifiedFixedDepthZeroOpposite_apply
     (hDZ : UnramifiedFixedDepthZeroOppositeStatement.{u})
@@ -178,10 +178,15 @@ theorem unramifiedFixedDepthZeroOpposite_apply
                 ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) (-a) g' ∧
             0 ≤ torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
                 hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem z.mem)
-                ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) (-a) g'' :=
-  hDZ F G hG S iS hiS T iT f hf hiT hE D C hDC z hz
+                ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) (-a) g'' := by
+  unfold UnramifiedFixedDepthZeroOppositeStatement at hDZ
+  intro a ha g hg hg1 hzero g' hg' g'' hg'' hm
+  set_option backward.isDefEq.respectTransparency true in
+  with_reducible
+    exact hDZ F G hG S iS hiS T iT f hf hiT hE D C hDC z hz a ha g hg hg1
+      hzero g' hg' g'' hg'' hm
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 400000 in
 /-- The Levi correction provided by `UnramifiedFixedLeviTransportStatement` for fixed data,
 with explicit binders (the fixedness of the transported point is dropped). -/
 theorem unramifiedFixedLeviTransport_apply
@@ -217,10 +222,15 @@ theorem unramifiedFixedLeviTransport_apply
         rationalExtend F (inertiaFixedField F) G (n : rationalPoints G)) * h ∈
       normalizerPoints (T := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T)
         ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT) := by
-  obtain ⟨h, hh, hlevi, hw, -⟩ := hL F G hG S iS hiS T iT f hf hiT D C hDC n z hz
-  exact ⟨h, hh, hlevi, hw⟩
+  unfold UnramifiedFixedLeviTransportStatement at hL
+  set_option backward.isDefEq.respectTransparency true in
+  with_reducible
+    have hex := hL F G hG S iS hiS T iT f hf hiT D C hDC n z hz
+  obtain ⟨h, hh, hlevi, hw, -⟩ := hex
+  set_option backward.isDefEq.respectTransparency true in
+  with_reducible exact ⟨h, hh, hlevi, hw⟩
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
 /-- **Wall invariance for fixed data.** Let `u ∈ U_a(F)` with `φ_a(u) = 0` at the point `z`,
 let `u', u'' ∈ U_{-a}(F)` with `0 ≤ φ_{-a}(u')`, `0 ≤ φ_{-a}(u'')` and `m = u' u u'' ∈ N(F)`, and
 let `h` be a Levi correction of `m` at `z`. Then `m` fixes the restricted family at `z`. -/
@@ -273,20 +283,24 @@ theorem unramifiedFixedWallInvariance_core
       torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
         hiS.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE (D.isRootDatumValuation_of_mem z.mem)
         ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f) := by
-  have hna : -a ∈ relativeRoots iS := relativeRootNegation F G hG S iS hiS a ha
+  have hna := relativeRootNegation F G hG S iS hiS a ha
+  have hS := hiS.isSplitSubtorus.1
+  have hT := hiT.isSplitSubtorus.1
+  have nonneg := @KPApartmentData.rationalExtend_mem_sharpFixer_of_nonneg
+    F (inertiaFixedField F) _ _ _ G _ _ S T iS _ iT f hf
+    (mono_of_isMaximalSplitTorus hiT) hS hT hE _ D
+  have hzero := hφ.symm.le
   have hmK : rationalExtend F (inertiaFixedField F) G (n : rationalPoints G) ∈
       D.sharpFixer {z} := by
     rw [hn, map_mul, map_mul]
-    exact mul_mem (mul_mem
-      (D.rationalExtend_mem_sharpFixer_of_nonneg hf hiS.isSplitSubtorus.1
-        hiT.isSplitSubtorus.1 hE z hna hg' h0')
-      (D.rationalExtend_mem_sharpFixer_of_nonneg hf hiS.isSplitSubtorus.1
-        hiT.isSplitSubtorus.1 hE z ha hg hφ.symm.le))
-      (D.rationalExtend_mem_sharpFixer_of_nonneg hf hiS.isSplitSubtorus.1
-        hiT.isSplitSubtorus.1 hE z hna hg'' h0'')
-  exact D.torusFieldRestricted_smul_eq_of_mem_sharpFixer hf
-    (hG.baseChange_of_algebraicExtension (K := inertiaFixedField F)) hiT
-    hiS.isSplitSubtorus.1 hE n z hh hlevi hw hmK
+    set_option backward.isDefEq.respectTransparency true in
+    with_reducible
+      exact mul_mem (mul_mem (nonneg z hna hg' h0') (nonneg z ha hg hzero))
+        (nonneg z hna hg'' h0'')
+  have hfix := D.torusFieldRestricted_smul_eq_of_mem_sharpFixer hf
+    (hG.baseChange_of_algebraicExtension (K := inertiaFixedField F)) hiT hS hE n z hh hlevi hw hmK
+  set_option backward.isDefEq.respectTransparency true in
+  with_reducible exact hfix
 
 /-- **Wall invariance from depth zero and Levi transport** (internal reduction). The
 depth-zero statement for the opposite factors and the Levi transport statement imply that,
@@ -296,7 +310,7 @@ def UnramifiedFixedWallInvarianceReductionStatement : Prop :=
     UnramifiedFixedLeviTransportStatement.{u} →
       UnramifiedFixedWallInvarianceStatement.{u}
 
-set_option maxHeartbeats 8000000 in
+set_option maxHeartbeats 400000 in
 /-- The factors `u, u', u''` lie in `G(K)^♯_z` by depth zero, so `m(u)` does; with the Levi
 correction `h` from Levi transport, `m(u) h` fixes `z`, and Levi transport equivariance
 identifies the restriction of `m(u) h · z` with `m(u)` applied to that of `z`. -/
@@ -307,14 +321,21 @@ theorem unramifiedFixedWallInvariance_of_depthZero_of_leviTransport :
   let : Smooth G.X.hom := hG.smooth
   have := mono_of_isMaximalSplitTorus hiS
   intro hiT
-  have : Mono ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
+  have hMono : Mono ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
     mono_of_isMaximalSplitTorus hiT
   intro hE D C hDC fixed φ z hz a ha g hg hg1 g' hg' g'' hg'' hm hφ
-  obtain ⟨h0', h0''⟩ := unramifiedFixedDepthZeroOpposite_apply hDZ F G hG S iS hiS T iT f hf
-    hiT hE D C hDC z hz a ha g hg hg1 hφ g' hg' g'' hg'' hm
-  obtain ⟨h, hh, hlevi, hw⟩ := unramifiedFixedLeviTransport_apply hL F G hG S iS hiS T iT f hf
-    hiT D C hDC ⟨_, hm⟩ z hz
-  exact unramifiedFixedWallInvariance_core F G hG S iS hiS T iT f hf hiT hE D z ha hg hφ hg'
-    h0' hg'' h0'' ⟨_, hm⟩ rfl hh hlevi hw
+  unfold UnramifiedFixedDepthZeroOppositeStatement at hDZ
+  unfold UnramifiedFixedLeviTransportStatement at hL
+  let n : normalizerPoints iS := ⟨g' * g * g'', hm⟩
+  set_option backward.isDefEq.respectTransparency true in
+  with_reducible
+    have hbounds := hDZ F G hG S iS hiS T iT f hf hiT hE D C hDC z hz a ha g hg hg1
+      hφ g' hg' g'' hg'' hm
+    have hex := hL F G hG S iS hiS T iT f hf hiT D C hDC n z hz
+  obtain ⟨h, hh, hlevi, hw, -⟩ := hex
+  have wall := @unramifiedFixedWallInvariance_core F _ _ _ _ G hG _ _ S iS hiS
+    (mono_of_isMaximalSplitTorus hiS) T iT f hf hiT hMono
+  set_option backward.isDefEq.respectTransparency true in
+  with_reducible exact wall hE D z ha hg hφ hg' hbounds.1 hg'' hbounds.2 n rfl hh hlevi hw
 
 end Langlands.Geometry.Building

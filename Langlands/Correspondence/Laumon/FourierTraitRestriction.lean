@@ -60,7 +60,7 @@ theorem fourierStrictSourceMap_galois (σ : Gal(endGenericClosure κ/endField κ
   rw [← Category.assoc, strictChartGalois_projection σ (strictRingGalois_comp_endStrictRingHom σ)]
 
 /-- Pasting the two inverse images of `p` gives the strict target Cartesian square. -/
-private theorem isPullback_fourierStrictRestriction :
+theorem fourierStrictRestrictionIsPullback :
     IsPullback (fourierStrictSourceMap p b)
       (strictChartStructure (endStrictRingHom κ) (fourierTraitProjection p b)) p
       (fourierStrictTargetMap b) :=
@@ -73,12 +73,12 @@ theorem fourierStrictRestrictionSquare :
     CommSq (fourierStrictSourceMap p b)
       (strictChartStructure (endStrictRingHom κ) (fourierTraitProjection p b)) p
       (fourierStrictTargetMap b) :=
-  (isPullback_fourierStrictRestriction p b).toCommSq
+  (fourierStrictRestrictionIsPullback p b).toCommSq
 
 /-- The restriction of a proper projection to the strict trait is proper. -/
 instance [IsProper p] :
     IsProper (strictChartStructure (endStrictRingHom κ) (fourierTraitProjection p b)) :=
-  MorphismProperty.of_isPullback (isPullback_fourierStrictRestriction p b) inferInstance
+  MorphismProperty.of_isPullback (fourierStrictRestrictionIsPullback p b) inferInstance
 
 /-- The geometric generic point of the chosen strict target in the separable closure. -/
 abbrev fourierStrictGenericPoint (κ : Type u) [Field κ] :

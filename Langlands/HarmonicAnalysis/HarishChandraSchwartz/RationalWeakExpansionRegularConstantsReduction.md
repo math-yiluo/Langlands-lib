@@ -64,6 +64,10 @@ hypotheses are checked as follows.
   (`openSubgroupContainsCompactOpen`, `M'(F)` being locally compact as a closed subgroup).
 - `γ(G|M') > 0` (`RationalDynamicSource.gammaReal_pos_of_smooth`).
 - `leviRationalPointHomeomorph` takes the value `1`.
-- `E` and `Ed` are surjective as composites of the equivalences, the unitary projections
-  (`unitaryWeightProjection_surjective`) and the Jacquet quotient maps (`Jacquet.mk_surjective`).
-- The test vector at `s` is `WeakExpansionRegularTestVectorOnStatement`.
+- `unitaryJacquetProjection` is the composite of the Jacquet quotient map with the projection
+  onto the unitary weight part for the specified action on the coinvariants. Both maps are
+  surjective by `Jacquet.mk_surjective` and `unitaryWeightProjection_surjective`. Composing
+  with `e` and `eDual` gives the surjections `E` and `Ed`.
+- The coefficient identity fixes the lower coefficient family in the separation lemma. The
+  remaining pointwise premise at `s` is the instance of
+  `WeakExpansionRegularTestVectorOnStatement` for the supplied extensions and identity terms.

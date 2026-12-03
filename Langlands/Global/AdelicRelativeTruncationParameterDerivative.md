@@ -1,0 +1,5 @@
+# Differentiation of relative truncation with the cutoff fixed
+
+The normalized unipotent average can be computed with a probability measure supported on a compact fundamental set. For a differentiable family of continuous functions invariant under the rational radical, continuity of its derivative on a closed parameter interval times this compact set supplies an integrable bound. Differentiation under the integral shows that the derivative of the constant term is the constant term of the derivative.
+
+For fixed truncation parameter and evaluation point, each coset cutoff has finite support independent of the family parameter. Truncation is then a finite weighted sum of constant terms. Applying the derivative rule to each summand gives the formula for both the full and relative truncations. These are the constant-term integrals and finite cutoff sums in Arthur's truncation, as used in the one-factor pairing formula. [E. Lapid, *On Arthur's asymptotic inner product formula of truncated Eisenstein series*, §§2 and 5.1](https://www.claymath.org/library/proceedings/cmip013c.pdf#page=321)

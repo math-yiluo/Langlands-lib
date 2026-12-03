@@ -15,9 +15,13 @@ the given cuspidal realizations and spectral presentations at arbitrary universe
    agree with those of the canonical `padicObject`s in the statement. Smoothness and the
    nonzero spherical vectors of `A v` outside `S` give the reference data used by
    `TensorSubquotient.ofLocalSubquotients`. `target_isIrreducible` proves irreducibility
-   of the target tensor. [Finite tensor assembly](CuspidalInducedFiniteTensor.md)
+   of the target tensor. The presentations are assumed to have irreducible, admissible
+   local components at every finite place of each block.
+   [Finite tensor assembly](CuspidalInducedFiniteTensor.md)
 2. `finiteReferences_hasTensorSource` starts from the smooth tensor of normalized
-   local inductions with the references of the presentations.
+   local inductions with the references of the presentations. Its additive group
+   and complex module are the canonical structures on the direct limit of finite
+   tensor stages with these references.
    `CuspidalBlockInduction.realizedFiniteEvaluation` supplies a faithful finite
    inducing evaluation into the actual finite factors of the cuspidal realizations.
    `hasTensorSource_of_evaluationData` rewrites the parabolic covariance in the form
@@ -34,7 +38,8 @@ the given cuspidal realizations and spectral presentations at arbitrary universe
    The source carrier is nonzero because a subrepresentation surjects onto the
    irreducible target tensor.
    [Change of reference](CuspidalBlockInductionReferences.md)
-4. `hasSimpleOperatorQuotientWithFiniteType_of_tensorEmbedding` selects a simple
+4. `hasSimpleOperatorQuotientWithFiniteType_of_tensorSource` applies
+   `hasSimpleOperatorQuotientWithFiniteType_of_tensorEmbedding` to select a simple
    subquotient for the full operator algebra of the smooth block sections whose
    finite restriction contains the prescribed tensor. Tensoring the finite diagram
    with the infinite carrier preserves its injection and surjection, and the target
@@ -50,8 +55,10 @@ the given cuspidal realizations and spectral presentations at arbitrary universe
    simple quotient as a quotient of an invariant subspace of stable automorphic
    functions. [Generic injectivity](../AdelicEisensteinGenericInjectivityProof.md),
    [compact specialization](../AdelicBlockCompactSpecialization.md)
-6. `exists_irreducibleOperatorSubquotient_of_freeModule` expresses that quotient
-   as `Q` with an equivalent finite adelic action. `localEmbeddings` restricts the
+6. `exists_finiteEmbedding_of_simpleQuotient` uses
+   `exists_irreducibleOperatorSubquotient_of_freeModule` to express that quotient
+   as `Q` with an equivalent finite adelic action. Composing with that equivalence
+   embeds the target tensor in the finite restriction of `Q`. `localEmbeddings` restricts the
    embedding of the finite tensor into `Q` at each `v`, tensoring a vector of `A v`
    with fixed nonzero reference vectors in the other factors.
    [Automorphic operator subquotient](../../Automorphic/AlgebraOperatorSubquotient.md),

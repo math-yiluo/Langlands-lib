@@ -23,9 +23,12 @@ they are continuous images of the contractible domain, and the sum topology
 makes them open and closed.
 
 Harris–Taylor, *The Geometry and Cohomology of Some Simple Shimura Varieties*,
-§III.1, printed pp. 91–92, gives the complex double quotient, the sufficient
-smallness condition and projectivity in the division-algebra case. A compact
-open level makes the finite-adelic quotient discrete. Within each connected
+§III.1, defines sufficient smallness on printed p. 90 and gives projectivity
+on p. 91 in the division-algebra setting. Page 92 decomposes the complex
+moduli space into copies of the double quotient. `cmHarrisComplexPoints D C U`
+is the single double quotient studied here, whose compactness follows from
+projectivity and this decomposition. A compact open level makes the
+finite-adelic quotient discrete. Within each connected
 orbit of the positive-multiplier real group the stabilizing rational
 multipliers are positive and therefore one. This gives the subgroup
 \(\Delta(t,g)\) after conjugation by \(t^{-1}\). The symmetric space geometry

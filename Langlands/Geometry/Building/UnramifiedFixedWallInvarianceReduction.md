@@ -87,8 +87,8 @@ instance of `G_K` for the local-field lemmas below.
 
 ## Lemmas for fixed data
 
-Three helper theorems keep elaboration within the heartbeat limit (the same pattern as
-`UnramifiedValuationDescentReduction`):
+Two theorems specialize the hypotheses at the fixed point. The third proves the
+wall identity from the resulting depth bounds and a Levi correction.
 
 - `unramifiedFixedDepthZeroOpposite_apply` restates
   `UnramifiedFixedDepthZeroOppositeStatement` with explicit binders and the instances
@@ -101,9 +101,10 @@ Three helper theorems keep elaboration within the heartbeat limit (the same patt
   `g', g'' ∈ U_{-a}(F)` with `0 ≤ φ z (-a) g'` and `0 ≤ φ z (-a) g''`, `n ∈ N(F)` with
   `n = g' g g''`, and `h` a Levi correction of `n` at `z` as above. Then `n • φ z = φ z`.
 
-  Proof. `-a` is a root (`relativeRootNegation`). The three factors lie in
-  `D.sharpFixer {z}` by `rationalExtend_mem_sharpFixer_of_nonneg` (for `g`, from
-  `0 ≤ φ z a g = 0`). Since `rationalExtend` is multiplicative, `n_K` lies in
+  By `relativeRootNegation`, `-a` is a root. Specialize
+  `rationalExtend_mem_sharpFixer_of_nonneg` to the two tori and the apartment.
+  Apply it to the two opposite factors at `-a` and to `g` at `a`, using
+  `φ z a g = 0` for the middle factor. All three images lie in `D.sharpFixer {z}`. Since `rationalExtend` is multiplicative, `n_K` lies in
   `D.sharpFixer {z}`. `G_K` is connected reductive by
   `IsConnectedReductive.baseChange_of_algebraicExtension`. Then
   `torusFieldRestricted_smul_eq_of_mem_sharpFixer` gives `n • φ z = φ z`.
@@ -116,9 +117,6 @@ Three helper theorems keep elaboration within the heartbeat limit (the same patt
 `0 ≤ φ z (-a) g''`. Levi transport applied to `n = ⟨g' g g'', hm⟩` and `z` gives the Levi
 correction `h`. `unramifiedFixedWallInvariance_core` with `n = g' g g''` (by `rfl`)
 concludes.
-
-The proofs of the explicit-binder lemmas and of the reduction use
-`set_option maxHeartbeats 8000000`; the core lemma uses `1600000`.
 
 ## Sources
 

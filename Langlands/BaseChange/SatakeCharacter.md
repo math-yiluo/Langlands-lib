@@ -67,3 +67,5 @@ Gross, *On the Satake isomorphism* (1998), Proposition 3.6 and formula (3.14)
 isomorphism and the standard normalization. The Lean proof derives existence
 and separation from the Library's principal-series, Euler polynomial,
 generation, commutativity, and unit theorems.
+
+For a positive integer `d`, `exists_expandedEulerPolynomial` realizes the expansion of a Satake Euler polynomial as the Euler polynomial of a spectrum of the multiplied rank.

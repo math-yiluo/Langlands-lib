@@ -29,10 +29,13 @@ to \(\Delta\) and the right side uses the restriction to \(K_c\).
 
 Borel–Wallach, *Continuous Cohomology, Discrete Subgroups, and
 Representations of Reductive Groups*, 2nd ed., Chapter VII, §2,
-printed pp. 139–141, gives the smooth comparison by induction and
-relative Lie algebra cohomology. Evaluating the induced coefficient
-functions on the left quotient identifies their action with the
-diagonal tensor action used here. The norm-one real group is the
+printed pp. 139–142, gives the smooth comparison by induction and
+relative Lie algebra cohomology. For the induced function satisfying
+\(f(\delta g)=\rho(\delta)f(g)\), the change of variables
+\(F([g])=\rho(g)^{-1}f(g)\) descends it to the left quotient.
+Translation by \(h\) sends \(F([g])\) to \(\rho(h)F([gh])\), giving
+the diagonal tensor action used here. See VII.2.3(1)–(3) and VII.2.7.
+The norm-one real group is the
 product of the unitary groups of the Harris matrices. The compact
 subgroup on the right is the intersection with the Harris stabilizer,
 as in the homogeneous-space description of Harris–Taylor, §III.1,

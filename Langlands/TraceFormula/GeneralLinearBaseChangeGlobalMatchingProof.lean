@@ -30,10 +30,24 @@ local notation "GLₙ" => GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRin
 set_option hygiene false in
 local notation "Wₙ" => weilGroup K L GLₙ
 
+private theorem globalMatchingWeilAffine {K L : Type u} [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] (n : ℕ) : IsAffine (Wₙ).X.left := inferInstance
+
+private theorem globalMatchingWeilFiniteType {K L : Type u} [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] (n : ℕ) : LocallyOfFiniteType (Wₙ).X.hom :=
+  inferInstance
+
+attribute [local irreducible] normOneSubgroup rationalNormOneSubgroup normOneAut unitGaloisAut
+  AffineWeil.corepresentableBy AffineWeil.tensorFunctor
+  Global.AdelicGroupPoints.topologicalSpace
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme
+
+attribute [local instance] globalMatchingWeilAffine globalMatchingWeilFiniteType
+
 set_option maxRecDepth 4000 in
-set_option maxHeartbeats 12000000 in
-set_option synthInstance.maxHeartbeats 180000 in
-set_option backward.isDefEq.respectTransparency.types false in
+set_option maxHeartbeats 400000 in
 private theorem global_matching_of_prerequisites
     (hloc : GeneralLinearWeilAdelicLocalizationStatement.{u})
     (htop : GeneralLinearIntegralFamilyTopologyStatement.{u})
@@ -74,6 +88,7 @@ private theorem global_matching_of_prerequisites
     rintro (w | v) hi
     · exact (hi (hS w)).elim
     · exact isCompact_glIntegralSubgroup K n v
+  dsimp only [θ]
   constructor
   · intro r hr q hq y hrel hell e he mQr bQr μr hμrRight hμrFinite hμrOpen νr hνr
       mQq bQq μq hμqRight νq hμ hνq

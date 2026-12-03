@@ -90,9 +90,11 @@ premise `hKL` says that \(K'\) maps into \(K\).
   proof takes the pulled-back numerator and denominator of \(p\). The set
   \(U\cup\mathrm{par}^{-1}(p.\mathrm{region})\) is open, nonempty and contained in \(D_\alpha\),
   so `exists_cFactorOnCompactContinuationWithPoles` gives a whole-operator continuation of \(F\)
-  on it. The clearing identity holds on the open set \(\mathrm{par}^{-1}(p.\mathrm{region})\)
-  by `continuedPairNumerator_eq`. `clears_of_isOpen` for the Levi scheme of `I`, which is
-  connected reductive by `lowerAmbient_isConnectedReductive`, extends it to the union.
+  on it. The pulled-back denominator and numerator are shared by the polynomial, clearing
+  and regular-value witnesses. The clearing identity on \(\mathrm{par}^{-1}(p.\mathrm{region})\)
+  is `continuedPairNumerator_eq`. `clears_of_isOpen` for the Levi scheme of `I`, which is
+  connected reductive by `lowerAmbient_isConnectedReductive`, extends the identity to the
+  union. Evaluating it at the inclusion of \(U\) gives the required identity on \(U\).
 
 ## The signed c-value
 
@@ -171,9 +173,10 @@ dual and a lower rational point \(m\). It states the formula of
    (\kappa^\vee_{T,\sigma z_1})^{-1}\bigl(\delta(Q\,\kappa^\vee_S(E(\ell)))\bigr)(k),\
    \kappa_{T,\sigma z_1}^{-1}\bigl(P\,\kappa_S(v)\bigr)(km)\Bigr\rangle\,d\kappa'(k),
 \]
-with the notation of `RationalWeakExpansionCValueCoefficient`. It is `cValueTensorCoefficient`
-with the factorization `hC` given by `cExtensionAt_value_eq_continuedPairs`. The factors enter
-only through `hP` and `hQ`, so the statement contains \(P\) and \(Q\) as variables.
+with the notation of `RationalWeakExpansionCValueCoefficient`. The proof obtains the
+continued-pair tensor from `cExtensionAt_value_eq_continuedPairs`. Congruence of the tensor
+and its two fixed chart maps transports that equality along `hP` and `hQ`. The resulting
+factorization gives the hypothesis of `cValueTensorCoefficient` for \(P\) and \(Q\).
 
 ## Source
 

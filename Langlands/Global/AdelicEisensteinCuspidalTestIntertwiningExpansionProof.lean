@@ -100,14 +100,56 @@ open Langlands.GroupScheme AdelicGroupPoints Langlands.Automorphic.GroupSchemeFu
 
 attribute [local instance] StandardParabolicFamily.isClosedImmersion_p
 
+/-- The convergent Weyl expansion with the source of each inducing function recorded.
+Every source index is contained in the original parabolic index, and its function is
+obtained by taking that constant term of the original inducing function. -/
+def EisensteinCuspidalTestSourcedIntertwiningExpansionStatement : Prop :=
+  ∀ (F : Type u) [Field F] [NumberField F] (G : GroupScheme (Spec (CommRingCat.of F)))
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    (𝓕 : StandardParabolicFamily F G) [Fintype (relativeWeylGroup 𝓕.i)]
+    [∀ J, Mono (CommGroupScheme.groupHom (𝓕.f J)).hom.hom.left]
+    (K : Subgroup (AdelicGroupPoints F G))
+    (h₀ : IsIwasawaCompact (𝓕.p ⟨∅, Set.empty_subset _⟩) K),
+    IsMaximalCompactSubgroup F G K →
+    (∀ J : StandardIndex F G 𝓕.i 𝓕.ν, IsMaximalCompactSubgroup F (𝓕.M J)
+      (K.comap (AdelicGroupPoints.map F (𝓕.M J) G (𝓕.l J ≫ 𝓕.p J)).toMonoidHom)) →
+    ∀ {N d : ℕ} (rho : MatrixRepresentation G (Fin N))
+      (hsmooth : SmoothOfRelativeDimension d G.X.hom), IsClosedSubgroup rho →
+      ∀ (I : StandardIndex F G 𝓕.i 𝓕.ν) (φ : AdelicGroupPoints F G → ℂ),
+        𝓕.IsAutomorphicOn hsmooth (K.comap (ofInfinite F G).toMonoidHom) rho I φ →
+        ∀ J : StandardIndex F G 𝓕.i 𝓕.ν,
+          ∃ (k : ℕ) (I' : Fin k → StandardIndex F G 𝓕.i 𝓕.ν)
+            (f : ∀ t, 𝓕.P (I' t) ⟶ 𝓕.P I) (n : Fin k → normalizerPoints 𝓕.i)
+            (c : ∀ t, 𝓕.M J ⟶ 𝓕.M (I' t)) (π : Fin k → (𝓕.P J ⟶ 𝓕.M J))
+            (φ' : Fin k → AdelicGroupPoints F G → ℂ),
+            (∀ t, I' t ≤ I ∧ φ' t = 𝓕.constantTerm (I' t) φ) ∧
+            (∀ t, f t ≫ 𝓕.p I = 𝓕.p (I' t)) ∧
+            (∀ t, IsWeylConjugation (𝓕.p (I' t)) (𝓕.l (I' t)) (𝓕.p J) (𝓕.l J) (n t).val
+              (c t)) ∧
+            (∀ t, 𝓕.l J ≫ π t = 𝟙 (𝓕.M J)) ∧
+            (∀ t, ∀ α ∈ I.val, schemeWeylCharacterAction 𝓕.i (QuotientGroup.mk (n t)) α ∈
+              positiveRelativeRoots 𝓕.i 𝓕.ν) ∧
+            (∀ t, 𝓕.IsAutomorphicOn hsmooth (K.comap (ofInfinite F G).toMonoidHom) rho (I' t)
+              (φ' t)) ∧
+            ∃ R : ℝ, ∀ lam, (𝓕.rootPresentation I).IsRegularParameter
+                (𝓕.isCompatible I).splitComponent.isCentralSplitTorus.1.1
+                𝓕.maximalSplit.isSplitSubtorus.1 R lam →
+              ∀ ψ, 𝓕.IsLeviCuspForm (K.comap (ofInfinite F G).toMonoidHom) rho J ψ → ∀ g,
+                𝓕.leviPairing J (𝓕.constantTerm J
+                    ((𝓕.isIwasawaCompact_of_minimal h₀ I).eisensteinSeries φ lam)) g ψ =
+                  ∑ t, 𝓕.leviPairing J (𝓕.constantTerm J
+                    ((𝓕.isIwasawaCompact_of_minimal h₀ (I' t)).intertwiningIntegral
+                      (𝓕.iU (I' t)) (𝓕.iU J ≫ 𝓕.p J) (n t).val (φ' t)
+                      (parameterRestrict (f t) lam))) g ψ
+
 set_option maxHeartbeats 4000000 in
 /-- **The tested constant-term formula** (Bernstein–Lapid, §6.10, (6.17)–(6.18), tested by the
 pairings of (6.8)): `EisensteinCuspidalTestIntertwiningExpansionStatement`. The terms are the
 minimal double coset representatives `v ∈ W_J \ W / W_I` whose Bruhat piece has full target
 `P_J`; for such `v` the source is `P_{I_v}`, the inducing function is `C_{I_v} φ` and the term is
 the intertwining integral `[M(v, λ|) C_{I_v} φ]_{vλ}`. -/
-theorem eisensteinCuspidalTestIntertwiningExpansion :
-    EisensteinCuspidalTestIntertwiningExpansionStatement.{u} := by
+theorem eisensteinCuspidalTestSourcedIntertwiningExpansion :
+    EisensteinCuspidalTestSourcedIntertwiningExpansionStatement.{u} := by
   have hGLU : GeometricLemmaUnfoldingStatement.{u} := geometricLemmaUnfolding
   intro F _ _ G _ _ _ fam _ _ K h₀ hKmax hKlevi N d rho hsmooth hrho I φ hφ J
   classical
@@ -209,6 +251,7 @@ theorem eisensteinCuspidalTestIntertwiningExpansion :
       fun t => (piece (e.symm t).1).source.inclusion, fun t => lift (e.symm t).1,
       fun t => cv (e.symm t), fun t => πv (e.symm t),
       fun t => fam.constantTerm (Iv (e.symm t).1) φ,
+      fun t => ⟨hIv_le (e.symm t).1, rfl⟩,
       fun t => (piece (e.symm t).1).source.inclusion_comp, fun t => hWv (e.symm t),
       fun t => hπv (e.symm t), fun t α hα => ?_, fun t => hAutv (e.symm t).1,
       max R R₀, fun lam hlam ψ hψ g => ?_⟩
@@ -366,5 +409,15 @@ theorem eisensteinCuspidalTestIntertwiningExpansion :
     · rw [hS_full ⟨v, hv⟩]
       exact hdomFull ⟨v, hv⟩ g
     · exact (hProper v hv).1
+
+/-- The convergent Weyl expansion after forgetting the constant-term origin
+of the inducing functions. -/
+theorem eisensteinCuspidalTestIntertwiningExpansion :
+    EisensteinCuspidalTestIntertwiningExpansionStatement.{u} := by
+  intro F _ _ G _ _ _ fam _ _ K h₀ hKmax hKlevi N d rho hsmooth hrho I φ hφ J
+  obtain ⟨k, I', f, n, c, π, φ', _, hf, hW, hπ, hpos, hAut, hR⟩ :=
+    eisensteinCuspidalTestSourcedIntertwiningExpansion F G fam K h₀ hKmax hKlevi
+      (N := N) (d := d) rho hsmooth hrho I φ hφ J
+  exact ⟨k, I', f, n, c, π, φ', hf, hW, hπ, hpos, hAut, hR⟩
 
 end Langlands.Global

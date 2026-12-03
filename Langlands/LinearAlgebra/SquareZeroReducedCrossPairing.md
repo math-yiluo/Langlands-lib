@@ -1,0 +1,5 @@
+# Reduction of the cross pairing of a split isotropic summand
+
+A skew perfect pairing on the sum of two scalar-extended vector spaces induces a cross pairing on the residue vector spaces if the first summand is self-annihilating. Any linear functional on the first residue factor lifts to a functional on the first factor of the thickening. Extend it by zero on the second factor and use perfectness. The second component of a preimage gives the required residue covector under the cross pairing.
+
+For injectivity, the lift of a residue vector killed by the cross pairing has pairings with the first factor in the square-zero ideal. Multiplication by a nonzero ideal scalar then puts that lift in the annihilator of the first factor. The complementary coordinate is zero, so the resulting pure tensor vanishes and evaluation by a covector on the ideal gives the original vector as zero. For zero coefficient space the reduced pairing is already the original pairing on the scalar factors. This constructs the cross equivalence used in the square-zero graph criteria.

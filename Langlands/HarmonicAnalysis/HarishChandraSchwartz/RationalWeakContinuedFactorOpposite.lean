@@ -1,6 +1,7 @@
 import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalWeakExpansionCValueVectorForm
 import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalWeakContinuedFactorNonvanishing
 import Langlands.HarmonicAnalysis.HarishChandraSchwartz.StandardOppositeJacquetComparison
+import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalWeakFactorJacquetCovariance
 
 /-! # The opposite component map of the continued weak-expansion factors -/
 
@@ -17,149 +18,6 @@ open CategoryTheory AlgebraicGeometry MeasureTheory
 open scoped CategoryTheory.MonObj NNReal TensorProduct
 open Langlands.GroupScheme Langlands.AlgebraicGeometry.PointTopology
 open Langlands.Aubert.General Langlands.Plancherel Langlands.BruhatTits.SpecialCompact
-
-namespace Langlands.Aubert.General
-
-section JacquetLevi
-
-variable {G : Type uG} [Group G] [TopologicalSpace G] [LocallyCompactSpace G]
-  [NonarchimedeanGroup G]
-
-/-- The closed half modulus and the closed inverse half modulus multiply to one. -/
-theorem closedHalfCharacter_mul_closedInverseHalfCharacter (U M : Subgroup G)
-    (hU : IsClosed (U : Set G)) (hMU : M ≤ Subgroup.normalizer (U : Set G)) (m : M) :
-    ((HaarModulus.closedHalfCharacter U hU M hMU m : ℂˣ) : ℂ) *
-      ((HaarModulus.closedInverseHalfCharacter U hU M hMU m : ℂˣ) : ℂ) = 1 := by
-  rw [← Units.val_mul]
-  change ((Jacquet.complexCharacter (Jacquet.positiveHalfCharacter
-      (HaarModulus.closedRestrictCharacter U hU M hMU)) m *
-    (Jacquet.complexCharacter (Jacquet.positiveHalfCharacter
-      (HaarModulus.closedRestrictCharacter U hU M hMU)))⁻¹ m : ℂˣ) : ℂ) = 1
-  rw [MonoidHom.inv_apply, mul_inv_cancel, Units.val_one]
-
-/-- In the normalized Jacquet module, the class of `m · v` is `δ^{1/2}(m)` times the normalized
-action of `m` on the class of `v`. -/
-theorem normalizedJacquetFunctor_mk_levi (U M : Subgroup G) (hU : IsClosed (U : Set G))
-    (hMU : M ≤ Subgroup.normalizer (U : Set G)) (A : SmoothRep.{0, uG, uW} ℂ G) (m : M) (v : A) :
-    Jacquet.Localization.mk A.representation U 1 (A.representation m v) =
-      ((HaarModulus.closedHalfCharacter U hU M hMU m : ℂˣ) : ℂ) •
-        ((normalizedJacquetFunctor U M hU hMU).obj A).representation m
-          (Jacquet.Localization.mk A.representation U 1 v) := by
-  rw [normalizedJacquetFunctor_obj_apply]
-  change Jacquet.Localization.mk A.representation U 1 (A.representation m v) =
-    ((HaarModulus.closedHalfCharacter U hU M hMU m : ℂˣ) : ℂ) •
-      (((HaarModulus.closedInverseHalfCharacter U hU M hMU m : ℂˣ) : ℂ) •
-        Jacquet.Localization.mk A.representation U 1 (A.representation m v))
-  rw [smul_smul, closedHalfCharacter_mul_closedInverseHalfCharacter, one_smul]
-
-/-- If the closed restricted modulus at `m` is the inverse of a positive character `d` at `h`,
-the closed half modulus at `m` is the inverse half character of `d` at `h`. -/
-theorem closedHalfCharacter_eq_of_restrict_eq_inv {H : Type uH} [Group H] (U M : Subgroup G)
-    (hU : IsClosed (U : Set G)) (hMU : M ≤ Subgroup.normalizer (U : Set G)) (m : M)
-    (d : H →* ℝ≥0ˣ) (h : H) (hd : HaarModulus.closedRestrictCharacter U hU M hMU m = d⁻¹ h) :
-    ((HaarModulus.closedHalfCharacter U hU M hMU m : ℂˣ) : ℂ) =
-      ((Jacquet.inverseHalfCharacter d h : ℂˣ) : ℂ) := by
-  change ((Jacquet.complexCharacter (Jacquet.positiveHalfCharacter
-    (HaarModulus.closedRestrictCharacter U hU M hMU)) m : ℂˣ) : ℂ) = _
-  rw [Jacquet.complexCharacter_apply, Jacquet.positiveHalfCharacter_apply, hd,
-    Jacquet.inverseHalfCharacter_apply, MonoidHom.inv_apply, Units.val_inv_eq_inv_val,
-    NNReal.sqrt_inv, NNReal.coe_inv, Complex.ofReal_inv]
-
-end JacquetLevi
-
-section TwistedLift
-
-variable {G : Type uG} [Group G] {V : Type uV} {W : Type uW} [AddCommGroup V] [Module ℂ V]
-  [AddCommGroup W] [Module ℂ W]
-
-/-- Multiplying by the inverse character cancels a character scalar. -/
-theorem inv_character_smul_of_eq_smul {M : Type uH} [Group M] (χ : M →* ℂˣ) (m : M) {x y : W}
-    (h : x = ((χ m : ℂˣ) : ℂ) • y) : ((χ⁻¹ m : ℂˣ) : ℂ) • x = y := by
-  rw [h, smul_smul, ← Units.val_mul, MonoidHom.inv_apply, inv_mul_cancel, Units.val_one,
-    one_smul]
-
-/-- A linear map constant on the orbits of `N` and covariant under `M` with the character `χ`
-descends to an intertwiner from the `χ`-twisted Jacquet action of `M`. -/
-def twistedLiftIntertwining (ρ : Representation ℂ G V) (N M : Subgroup G)
-    (hMN : M ≤ Subgroup.normalizer N) (χ : M →* ℂˣ) (σ : Representation ℂ M W)
-    (L : V →ₗ[ℂ] W) (hN : ∀ n : N, L ∘ₗ ρ n = L)
-    (hM : ∀ (m : M) (v : V), ((χ m : ℂˣ) : ℂ) • L (ρ m v) = σ m (L v)) :
-    (Jacquet.characterTwistedAction ρ N M hMN χ).IntertwiningMap σ where
-  toLinearMap := Jacquet.lift ρ N L hN
-  isIntertwining' m := by
-    apply Representation.Coinvariants.hom_ext
-    apply LinearMap.ext
-    intro v
-    change Jacquet.lift ρ N L hN (((χ m : ℂˣ) : ℂ) • Jacquet.mk ρ N (ρ m v)) = σ m (L v)
-    rw [map_smul]
-    exact hM m v
-
-theorem twistedLiftIntertwining_mk (ρ : Representation ℂ G V) (N M : Subgroup G)
-    (hMN : M ≤ Subgroup.normalizer N) (χ : M →* ℂˣ) (σ : Representation ℂ M W)
-    (L : V →ₗ[ℂ] W) (hN : ∀ n : N, L ∘ₗ ρ n = L)
-    (hM : ∀ (m : M) (v : V), ((χ m : ℂˣ) : ℂ) • L (ρ m v) = σ m (L v)) (v : V) :
-    twistedLiftIntertwining ρ N M hMN χ σ L hN hM (Jacquet.mk ρ N v) = L v :=
-  rfl
-
-/-- The descended intertwiner is nonzero as soon as the linear map is nonzero at some vector. -/
-theorem twistedLiftIntertwining_ne_zero (ρ : Representation ℂ G V) (N M : Subgroup G)
-    (hMN : M ≤ Subgroup.normalizer N) (χ : M →* ℂˣ) (σ : Representation ℂ M W)
-    (L : V →ₗ[ℂ] W) (hN : ∀ n : N, L ∘ₗ ρ n = L)
-    (hM : ∀ (m : M) (v : V), ((χ m : ℂˣ) : ℂ) • L (ρ m v) = σ m (L v)) {v : V}
-    (hv : L v ≠ 0) : twistedLiftIntertwining ρ N M hMN χ σ L hN hM ≠ 0 := by
-  intro h
-  apply hv
-  have h2 : twistedLiftIntertwining ρ N M hMN χ σ L hN hM (Jacquet.mk ρ N v) = 0 := by
-    rw [h]
-    rfl
-  exact h2
-
-/-- A factorization through subgroup elements gives a factorization by members. -/
-theorem exists_mem_mul_of_exists {H : Type uH} [Group H] [TopologicalSpace H] {P : Subgroup H}
-    {K : OpenSubgroup H} (h : ∀ g : H, ∃ q : P, ∃ k : K, g = (q : H) * (k : H)) :
-    ∀ g : H, ∃ q ∈ P, ∃ k ∈ K, g = q * k := fun g => by
-  obtain ⟨q, k, hg⟩ := h g
-  exact ⟨q, q.property, k, k.property, hg⟩
-
-end TwistedLift
-
-section DualPullback
-
-variable {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-  {H : Type uH} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
-  {V : Type uV} [AddCommGroup V] [Module ℂ V]
-
-/-- A smooth functional of `ρ` is a smooth functional of the pullback of `ρ` along a topological
-group isomorphism. -/
-def smoothDualPullbackLinearEquiv (ρ : Representation ℂ G V) (e : H ≃ₜ* G) :
-    SmoothDual ρ ≃ₗ[ℂ] SmoothDual (ρ.comp e.toMonoidHom) where
-  toFun ℓ := ⟨ℓ.val, (isSmoothVector_dual_comp_continuousMulEquiv_iff ρ e ℓ.val).mpr ℓ.property⟩
-  invFun ℓ := ⟨ℓ.val, (isSmoothVector_dual_comp_continuousMulEquiv_iff ρ e ℓ.val).mp ℓ.property⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
-omit [IsTopologicalGroup G] [IsTopologicalGroup H] in
-theorem smoothDualPullbackLinearEquiv_val (ρ : Representation ℂ G V) (e : H ≃ₜ* G)
-    (ℓ : SmoothDual ρ) : (smoothDualPullbackLinearEquiv ρ e ℓ).val = ℓ.val :=
-  rfl
-
-/-- The identification intertwines the contragredient of `ρ` at `e h` with the contragredient
-of the pullback at `h`. -/
-theorem smoothDualPullbackLinearEquiv_map (ρ : Representation ℂ G V) (e : H ≃ₜ* G) (h : H)
-    (ℓ : SmoothDual ρ) :
-    smoothDualPullbackLinearEquiv ρ e (smoothContragredient ρ (e h) ℓ) =
-      smoothContragredient (ρ.comp e.toMonoidHom) h (smoothDualPullbackLinearEquiv ρ e ℓ) := by
-  apply Subtype.ext
-  apply LinearMap.ext
-  intro v
-  change ℓ.val (ρ ((e h)⁻¹) v) = ℓ.val (ρ (e h⁻¹) v)
-  rw [map_inv e h]
-
-end DualPullback
-
-end Langlands.Aubert.General
 
 namespace Langlands.HarishChandraSchwartz.WeakExpansion
 
@@ -246,104 +104,17 @@ local notation "σ" => lowerUnramifiedCharacterConjugation hG hi hν I I' hζ n 
 set_option hygiene false in
 local notation "lrph" => leviRationalPointHomeomorph i ν I'
 
-local instance cOppositePointTopology : TopologicalSpace (rationalPoints M₀) :=
-  rationalPointTopology F (M₀).X
+attribute [local instance] cOppositePointTopology
 
-section Descent
-
-variable (α : cocharacterLattice T)
-  (hα : Dynamic.centralizer (CommGroupScheme.groupHom α ≫ i) = standardLevi i ν (rootSet i ν I'))
-
-set_option hygiene false in
-local notation "θ" => CommGroupScheme.groupHom α ≫ i
-set_option hygiene false in
-local notation "pe" => RepresentedDynamicTransport.pointEquiv F (Dynamic.centralizer θ)
-  (Standard.leviHom i ν (rootSet i ν I')) (outer_isRepresentedBy (i := i) (ν := ν) I' α hα)
-  (Standard.isClosedSubgroup_leviHom i ν (rootSet i ν I'))
-set_option hygiene false in
-local notation "Lθ" => DynamicOppositeStandardIntertwining.levi θ
-set_option hygiene false in
-local notation "cθ(" m ")" => ((HaarModulus.closedHalfCharacter (radical θ) (radical_isClosed θ)
-  (Lθ) (decomposition θ).levi_le_normalizer m : ℂˣ) : ℂ)
-set_option hygiene false in
-local notation "StageChange(" B ")" => normalizedInductionEquivOfEquiv dL uL
-  (restrictedConjugateEquiv hG hi hν I I' hζ n hn α hα B)
-
-include hα in
-omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
-  [LocallyOfFiniteType G.X.hom] in
-/-- The standard Levi points of `M'` are the Levi points of the outer cocharacter. -/
-theorem standardLeviPoints_eq_levi :
-    standardLeviPoints i ν (rootSet i ν I') = (Lθ) :=
-  congrArg (fun H : SubgroupFunctor G => H.carrier (Over.mk (𝟙 _))) hα.symm
-
-omit [ValuativeRel F] [IsNonarchimedeanLocalField F] [LocallyOfFiniteType G.X.hom] in
-/-- On the standard Levi points, the inverse of the point identification of the outer centralizer
-is the inverse of `leviRationalPointHomeomorph`. -/
-theorem pointEquiv_symm_standardLevi (m : standardLeviPoints i ν (rootSet i ν I')) :
-    (pe).symm ⟨m, (standardLeviPoints_eq_levi I' α hα).le m.2⟩ = (lrph).symm m := by
-  rw [ContinuousMulEquiv.symm_apply_eq]
-  exact Subtype.ext (congrArg Subtype.val ((lrph).apply_symm_apply m)).symm
-
-variable (B : SmoothRep.{0, u, uV} ℂ M₁)
-  (J : ((DynamicNormalization.leviTwistedInductionFunctor
-      (commonDecomposition (CommGroupScheme.groupHom
-        (auxiliaryCocharacter i α (conjugatedCocharacter i ζ n)) ≫ i) θs
-        (centralizer_auxiliary hG hi hν I I' hζ n hn α hα).symm)
-      (radical_isClosed θs)).obj (conjugateRep hG hi hν I I' hζ n hn α hα B)).representation.IntertwiningMap
-    ((DynamicNormalization.leviTwistedInductionFunctor
-      (commonDecomposition (CommGroupScheme.groupHom
-        (auxiliaryCocharacter i α (conjugatedCocharacter i ζ n)) ≫ i)
-        (CommGroupScheme.groupHom (auxiliaryCocharacter i α (conjugatedCocharacter i ζ n)) ≫ i) rfl)
-      (radical_isClosed (CommGroupScheme.groupHom
-        (auxiliaryCocharacter i α (conjugatedCocharacter i ζ n)) ≫ i))).obj
-      (conjugateRep hG hi hν I I' hζ n hn α hα B)).representation)
-
-set_option maxHeartbeats 1000000 in
-/-- The descended map on vectors is invariant under the unipotent radical of the outer
-parabolic. -/
-theorem cFactorOfMap_radical (u : radical θ) (v : (Source).obj B) :
-    cFactorOfMap hG hi hν I I' hζ n hn α hα B J (((Source).obj B).representation u v) =
-      cFactorOfMap hG hi hν I I' hζ n hn α hα B J v := by
-  have hmk : Jacquet.Localization.mk ((Source).obj B).representation (radical θ) 1
-      (((Source).obj B).representation u v) =
-      Jacquet.Localization.mk ((Source).obj B).representation (radical θ) 1 v := by
-    rw [Jacquet.Localization.mk_apply_subgroup, MonoidHom.one_apply, Units.val_one, one_smul]
-  exact (cFactorJacquetHomOfMap_mk hG hi hν I I' hζ n hn α hα B J _).symm.trans
-    ((congrArg (fun q => (StageChange(B))
-      (cFactorJacquetHomOfMap hG hi hν I I' hζ n hn α hα B J q)) hmk).trans
-      (cFactorJacquetHomOfMap_mk hG hi hν I I' hζ n hn α hα B J v))
-
-set_option maxHeartbeats 4000000 in
-/-- The descended map on vectors is covariant under the Levi of the outer parabolic, with the
-half modulus of its radical. -/
-theorem cFactorOfMap_levi (m : (Lθ)) (v : (Source).obj B) :
-    cFactorOfMap hG hi hν I I' hζ n hn α hα B J (((Source).obj B).representation m v) =
-      cθ(m) •
-        ((normalizedInductionFunctor dL uL).obj (SmoothRep.pullback (eₛ).symm B)).representation
-          ((pe).symm m) (cFactorOfMap hG hi hν I I' hζ n hn α hα B J v) := by
-  have hmk := normalizedJacquetFunctor_mk_levi (radical θ) ((Lθ)) (radical_isClosed θ)
-    (decomposition θ).levi_le_normalizer ((Source).obj B) m v
-  have hJ := (cFactorJacquetHomOfMap hG hi hν I I' hζ n hn α hα B J).isIntertwining _ _ m
-    (Jacquet.Localization.mk ((Source).obj B).representation (radical θ) 1 v)
-  have hS := (StageChange(B)).toIntertwiningMap.isIntertwining _ _ ((pe).symm m)
-    (cFactorJacquetHomOfMap hG hi hν I I' hζ n hn α hα B J
-      (Jacquet.Localization.mk ((Source).obj B).representation (radical θ) 1 v))
-  have h1 := (cFactorJacquetHomOfMap_mk hG hi hν I I' hζ n hn α hα B J
-    (((Source).obj B).representation m v)).symm
-  have h2 := congrArg (fun q => (StageChange(B))
-    (cFactorJacquetHomOfMap hG hi hν I I' hζ n hn α hα B J q)) hmk
-  have h3 := congrArg (fun q => (StageChange(B)) q)
-    ((map_smul (cFactorJacquetHomOfMap hG hi hν I I' hζ n hn α hα B J) cθ(m) _).trans
-      (congrArg (fun y => cθ(m) • y) hJ))
-  have h4 := (map_smul (StageChange(B)).toIntertwiningMap cθ(m) _).trans
-    (congrArg (fun y => cθ(m) • y)
-      (hS.trans (congrArg (fun y =>
-        ((normalizedInductionFunctor dL uL).obj (SmoothRep.pullback (eₛ).symm B)).representation
-          ((pe).symm m) y) (cFactorJacquetHomOfMap_mk hG hi hν I I' hζ n hn α hα B J v))))
-  exact h1.trans (h2.trans (h3.trans h4))
-
-end Descent
+/-- Transfer a scalar covariance law through the source and target maps. -/
+private theorem comp_linear_covariance {V W V₃ Y H : Type*}
+    [AddCommGroup V₃] [Module ℂ V₃] [AddCommGroup Y] [Module ℂ Y]
+    (s : V → W) (f : W → V₃) (e : V₃ ≃ₗ[ℂ] Y) (u v : V) {w : W}
+    (ρ : H → V₃ → V₃) (τ : Y → Y) {m m' : H} {c d : ℂ}
+    (hs : s u = w) (hf : f w = c • ρ m (f (s v))) (hm : m = m')
+    (he : e (ρ m' (f (s v))) = τ (e (f (s v)))) (hc : c = d) :
+    e (f (s u)) = d • τ (e (f (s v))) := by
+  rw [hs, hf, hm, e.map_smul, he, hc]
 
 section Opposite
 
@@ -426,7 +197,6 @@ theorem standardOppositeUnipotentPoints_eq_radical_neg : Nbar = radical θm :=
     (congrArg (fun χ => (Dynamic.unipotent χ).carrier (Over.mk (𝟙 _)))
       (groupHom_neg_comp_eq_oppositeCocharacter i ζ').symm)
 
-set_option maxHeartbeats 1000000 in
 /-- The half modulus of the radical of the negated cocharacter at a standard Levi point is the
 inverse half modulus of the standard radical. -/
 theorem closedHalfCharacter_neg_eq (m : Mstd) :
@@ -481,7 +251,6 @@ theorem oppositeLowerEquiv_apply (z : unitaryUnramifiedCharacters νM) (w : IndL
     oLE(z) w = Pτ(z) ((Eₗ(z)).symm (vDLE(z) w)) :=
   rfl
 
-set_option maxHeartbeats 1000000 in
 /-- The opposite lower identification intertwines the action of `leviRationalPointHomeomorph⁻¹ m`
 with the smooth contragredient of `τ(z)` at `m`. -/
 theorem oppositeLowerEquiv_levi (z : unitaryUnramifiedCharacters νM) (m : Mstd) (w : IndL'(z)) :
@@ -516,7 +285,6 @@ theorem oppositeDualMap_apply (z : unitaryUnramifiedCharacters νM) (p : Pair₋
     oDM(z, p, hp) ℓ = Pτ(z) ((Eₗ(z)).symm Aneg(z, p, hp, ℓ)) :=
   rfl
 
-set_option maxHeartbeats 1000000 in
 /-- The opposite map on smooth functionals is invariant under the opposite standard unipotent
 radical. -/
 theorem oppositeDualMap_radical (z : unitaryUnramifiedCharacters νM) (p : Pair₋)
@@ -531,7 +299,6 @@ theorem oppositeDualMap_radical (z : unitaryUnramifiedCharacters νM) (p : Pair�
     ((vDSE(z)).toIntertwiningMap ℓ)
   exact congrArg (fun y => oLE(z) y) ((congrArg (fun y => cFm(z, p, hp) y) h1).trans h2)
 
-set_option maxHeartbeats 4000000 in
 /-- The opposite map on smooth functionals is covariant under the standard Levi points, with the
 inverse half modulus of the standard radical. -/
 theorem oppositeDualMap_levi (z : unitaryUnramifiedCharacters νM) (p : Pair₋)
@@ -539,23 +306,20 @@ theorem oppositeDualMap_levi (z : unitaryUnramifiedCharacters νM) (p : Pair₋)
     oDM(z, p, hp) (smoothContragredient (induced z).representation (m : rationalPoints G) ℓ) =
       ((Jacquet.inverseHalfCharacter δN m : ℂˣ) : ℂ) •
         smoothContragredient τ(z) m (oDM(z, p, hp) ℓ) := by
-  have h1 := (vDSE(z)).toIntertwiningMap.isIntertwining _ _ (m : rationalPoints G) ℓ
+  have h1 := LinearMap.congr_fun ((vDSE(z)).toIntertwiningMap.isIntertwining' (m : rationalPoints G)) ℓ
+  simp only [LinearMap.comp_apply, SmoothRep.contragredient_representation] at h1
   have h2 := cFactorOfMap_levi hG hi hν I I' hζ n hn (-ζ') α₋ (Bπᵛ((x(z))⁻¹)) Fneg(z, p, hp)
-    mneg(m) ((vDSE(z)).toIntertwiningMap ℓ)
+    mneg(m) ((vDSE(z)).toLinearMap ℓ)
   have h3 := pointEquiv_symm_standardLevi I' (-ζ') α₋ m
   have h4 := oppositeLowerEquiv_levi hG hi hν I I' hζ n hn π K' hK' hPK' z m
-    (cFm(z, p, hp) ((vDSE(z)).toIntertwiningMap ℓ))
+    (cFm(z, p, hp) ((vDSE(z)).toLinearMap ℓ))
   have h5 := closedHalfCharacter_neg_eq hG hi hν I' hζ' m
-  have e1 := congrArg (fun y => oLE(z) (cFm(z, p, hp) y)) h1
-  have e2 := congrArg (fun y => oLE(z) y) h2
-  have e3 := congrArg (fun g => oLE(z) (cm(m) • (IndL'(z)).representation g
-    (cFm(z, p, hp) ((vDSE(z)).toIntertwiningMap ℓ)))) h3
-  have e4 := LinearEquiv.map_smul (oLE(z)) cm(m) ((IndL'(z)).representation ((lrph).symm m)
-    (cFm(z, p, hp) ((vDSE(z)).toIntertwiningMap ℓ)))
-  have e5 := congrArg (fun y => cm(m) • y) h4
-  have e6 := congrArg (fun c : ℂ => c • smoothContragredient τ(z) m
-    (oLE(z) (cFm(z, p, hp) ((vDSE(z)).toIntertwiningMap ℓ)))) h5
-  exact e1.trans (e2.trans (e3.trans (e4.trans (e5.trans e6))))
+  have he := comp_linear_covariance (⇑(vDSE(z)).toLinearMap) (⇑cFm(z, p, hp)) (oLE(z))
+    (smoothContragredient (induced z).representation (m : rationalPoints G) ℓ) ℓ
+    (fun g y => (IndL'(z)).representation g y) (fun y => smoothContragredient τ(z) m y)
+    h1 h2 h3 h4 h5
+  simp only [oppositeDualMap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
+  with_reducible_and_instances exact he
 
 /-- **The opposite component map** (Waldspurger, proof of Proposition V.1.1, assertion (1): the
 map `v̌ ↦ v̌_s` factors through the Jacquet module along `P̄'`). Under any normalizer hypothesis
@@ -586,7 +350,6 @@ theorem oppositeContinuedFactor_mk_eq (z : unitaryUnramifiedCharacters νM) (p :
       oDM(z, p, hp) ℓ :=
   rfl
 
-set_option maxHeartbeats 1600000 in
 /-- **The opposite component map on classes, as a `K'`-integral.** On the class of `ℓ`, the value
 of the opposite component map at a vector `w` of the lower induced representation is the
 integral over `K'` of the pairing of `A₋(ℓ) (k)` with `w (k)`, where `A₋(ℓ)` is the dual lower
@@ -614,7 +377,6 @@ theorem oppositeContinuedFactor_mk (z : unitaryUnramifiedCharacters νM) (p : Pa
         (Induction.eval (parabolic χs) (inducingRepresentation dL uL (Bₛ(σ z₁(z)))) w k)
         ∂CompactInduction.measure K' hK') ((Eₗ(z)).apply_symm_apply Aneg(z, p, hp, ℓ)))
 
-set_option maxHeartbeats 1600000 in
 /-- **Nonvanishing of the opposite component map.** At a regular parameter the opposite
 component map is nonzero. -/
 theorem oppositeContinuedFactor_ne_zero (z : unitaryUnramifiedCharacters νM) (p : Pair₋)

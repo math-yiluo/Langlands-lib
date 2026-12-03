@@ -25,7 +25,6 @@ open NumberField
 open scoped TensorProduct
 
 set_option autoImplicit false
--- The default linters run far longer than elaboration on the carriers of this file.
 set_option linter.all false
 
 namespace Langlands.Global.CuspidalInducedFiniteTensor
@@ -101,6 +100,21 @@ theorem HasTensorSourceOfNontrivial.of_equiv {r : ℕ} {X Y Z : Type u}
   have hX : Nontrivial X := e.toLinearEquiv.toEquiv.nontrivial
   exact HasTensorSource.of_equiv e (hsrc hX)
 
+private theorem hasSimpleOperatorQuotientWithFiniteType_of_tensorSource
+    {r : ℕ} {X Y Z : Type u}
+    [AddCommGroup X] [Module ℂ X] [AddCommGroup Y] [Module ℂ Y] [AddCommGroup Z] [Module ℂ Z]
+    {ρ : Representation ℂ (FiniteAdelicGL F (r + 1)) X}
+    {σ : Representation ℂ (FiniteAdelicGL F (r + 1)) Y} (hσ : σ.IsIrreducible)
+    (hsub : IsSubquotientOf ρ σ) (a : FreeOperatorAlgebra F (r + 1) →ₐ[ℂ] Module.End ℂ Z)
+    (hsrc : HasTensorSourceOfNontrivial ρ a) :
+    HasSimpleOperatorQuotientWithFiniteType a
+      (fun g : FiniteAdelicGL F (r + 1) => FreeAlgebra.ι ℂ (Sum.inl (Sum.inl g)))
+      (fun k : standardInfiniteCompact F (r + 1) => FreeAlgebra.ι ℂ (Sum.inl (Sum.inr k))) σ := by
+  letI : σ.IsIrreducible := hσ
+  letI : Nontrivial Y := nontrivial_of_isIrreducible hσ
+  obtain ⟨I, _, _, _, κ, δ, j, hj⟩ := hsrc (nontrivial_of_isSubquotientOf hsub)
+  exact hasSimpleOperatorQuotientWithFiniteType_of_tensorEmbedding F (r + 1) κ δ hsub a j hj
+
 variable [CompactSpace (AdeleQuotient F)] {r k : ℕ} {m : Fin k → ℕ}
 
 local instance reductionLocalTopology (v : FinitePlace F) (n : ℕ) :
@@ -127,10 +141,28 @@ variable (hm : ∑ i, (m i + 1) = r + 1) {T : ∀ i, CuspidalOperatorRealization
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option synthInstance.maxHeartbeats 150000
+set_option maxHeartbeats 400000
 
-/-! Local instances avoid repeating expensive searches on the carriers built from
-the presentations. -/
+private abbrev restrictedTensorStructures {ι : Type*} (V : ι → Type*)
+    [∀ v, AddCommGroup (V v)] [∀ v, Module ℂ (V v)] (E : Finset ι) (e : ∀ v, V v) :
+    Σ g : AddCommGroup (RestrictedTensor.Space ℂ V E e),
+      @Module ℂ (RestrictedTensor.Space ℂ V E e) _ g.toAddCommMonoid :=
+  let f := RestrictedTensor.systemMap ℂ V E e
+  ⟨DirectLimit.instAddCommGroupOfAddMonoidHomClass (f := f), DirectLimit.instModule (f := f)⟩
+
+private abbrev normalizedSourceStructures
+    {F : Type u} [Field F] [NumberField F] {n : ℕ} {B : GeneralLinear.BlockShape n}
+    {V : FinitePlace F → Fin B.length → Type u}
+    [∀ v i, AddCommGroup (V v i)] [∀ v i, Module ℂ (V v i)]
+    {σ : ∀ v i, Representation ℂ (FiniteLocalGL F (B.size i) v) (V v i)}
+    (D : BlockInducedReferences F B σ) :
+    Σ g : AddCommGroup D.Source, @Module ℂ D.Source _ g.toAddCommMonoid :=
+  @restrictedTensorStructures (FinitePlace F) (fun v => LocalBlockInduced F B v (σ v))
+    (FiniteAdelicGL.localInducedGroup F B σ) (fun v => Submodule.module _)
+    D.exceptional D.sectionReference
+
+local notation "Bh" => CuspidalBlockInduction.blockShape hm
+local notation "D₀" => CuspidalBlockInduction.finiteReferences hm P
 
 local instance presentationInducedGroup (v : FinitePlace F) :
     AddCommGroup (LocalBlockInduced F (CuspidalBlockInduction.blockShape hm) v
@@ -142,13 +174,16 @@ local instance presentationInducedModule (v : FinitePlace F) :
       (CuspidalBlockInduction.finiteBlockAction P v)) :=
   inferInstance
 
+local instance finiteReferencesSourceAddCommMonoid :
+    AddCommMonoid (D₀).Source := (normalizedSourceStructures D₀).1.toAddCommMonoid
+
 local instance finiteReferencesSourceGroup :
     AddCommGroup (CuspidalBlockInduction.finiteReferences hm P).Source :=
-  inferInstance
+  (normalizedSourceStructures D₀).1
 
 local instance finiteReferencesSourceModule :
     Module ℂ (CuspidalBlockInduction.finiteReferences hm P).Source :=
-  inferInstance
+  (normalizedSourceStructures D₀).2
 
 local notation "srcPres" => (CuspidalBlockInduction.finiteReferences hm P).sourceRepresentation
 local notation "a₀" => blockSectionOperatorAction F r (CuspidalBlockInduction.blockShape hm)
@@ -157,8 +192,6 @@ local notation "a₀" => blockSectionOperatorAction F r (CuspidalBlockInduction.
 section Evaluation
 
 open GeneralLinear AdelicBlockParabolic AdelicBlockDeterminantCharacter
-
-local notation "Bh" => CuspidalBlockInduction.blockShape hm
 
 set_option maxHeartbeats 400000 in
 /-- A faithful finite inducing evaluation of a smooth nonzero representation into the
@@ -197,9 +230,9 @@ set_option maxHeartbeats 400000 in
 block tensor source. -/
 theorem finiteReferences_hasTensorSource : HasTensorSourceOfNontrivial srcPres a₀ := by
   intro hX
-  exact hasTensorSource_of_evaluationData hm
-    (CuspidalBlockInduction.finiteReferences hm P).sourceRepresentation_isSmooth
-    (CuspidalBlockInduction.realizedFiniteEvaluation hm P h)
+  have ev := CuspidalBlockInduction.realizedFiniteEvaluation hm P h
+  have hs := (D₀).sourceRepresentation_isSmooth
+  exact hasTensorSource_of_evaluationData hm hs ev
 
 local notation "σᵥ" => fun v : FinitePlace F =>
   ((padicField v).canonicalNormalizedProductInduced (CuspidalBlockInduction.blockShape hm)
@@ -208,7 +241,34 @@ local notation "σᵥ" => fun v : FinitePlace F =>
       (LocalBlockInduced F (CuspidalBlockInduction.blockShape hm) v
         (CuspidalBlockInduction.finiteBlockAction P v)))
 
-set_option maxHeartbeats 2000000 in
+private theorem exists_finiteEmbedding_of_simpleQuotient
+    (B : GeneralLinear.BlockShape (r + 1))
+    (S : ∀ i : Fin B.length, OperatorRealization F (B.size i))
+    (hS : ∀ i, (S i).IsJointlyAdmissible)
+    {Y : Type u} [AddCommGroup Y] [Module ℂ Y]
+    {τ : Representation ℂ (FiniteAdelicGL F (r + 1)) Y}
+    (hcont : EisensteinMeromorphicContinuationStatement.{u})
+    (hinj : BlockEisensteinInjectiveOnFiniteRanges F r B S)
+    (hsimple : HasSimpleOperatorQuotientWithFiniteType (blockSectionOperatorAction F r B S 0)
+      (fun g : FiniteAdelicGL F (r + 1) => FreeAlgebra.ι ℂ (Sum.inl (Sum.inl g)))
+      (fun k : standardInfiniteCompact F (r + 1) => FreeAlgebra.ι ℂ (Sum.inl (Sum.inr k))) τ) :
+    ∃ Q : IrreducibleOperatorSubquotient F r,
+      ∃ e : τ.IntertwiningMap Q.subquotient.finiteRepresentation, Function.Injective e.toLinearMap := by
+  obtain ⟨Z, _, _, aZ, ha, σ, ν, hσ, hν, ⟨e, he⟩, U, q, hq⟩ := hsimple
+  have hfree := exists_freeOperatorQuotient_of_block_subquotient F r B S hS
+    hcont hinj aZ ha σ ν hσ hν U q hq
+  obtain ⟨U', p, hp⟩ := hfree
+  obtain ⟨Q, ⟨j⟩⟩ := exists_irreducibleOperatorSubquotient_of_freeModule F r aZ ha σ hσ U' p hp
+  letI : AddCommGroup (RationalInvariantFunctions F (r + 1)) := Submodule.addCommGroup _
+  letI : AddCommGroup (ContinuousRationalFunctions F (r + 1)) := Submodule.addCommGroup _
+  letI : AddCommGroup (FiniteSmoothRationalFunctions F (r + 1)) := Submodule.addCommGroup _
+  letI : AddCommGroup (AutomorphicForms F (r + 1)) := Submodule.addCommGroup _
+  letI : AddCommGroup (StableAutomorphicFunctions F (r + 1)) := Submodule.addCommGroup _
+  letI : AddCommGroup Q.subquotient.upper.Space := Submodule.addCommGroup Q.subquotient.upper.Space
+  let f := j.symm.toIntertwiningMap.comp e
+  exact ⟨Q, f, j.symm.injective.comp he⟩
+
+set_option maxHeartbeats 400000 in
 /-- A smooth block tensor source for the source tensor of any finite diagram of the
 prescribed constituents gives one irreducible automorphic quotient containing every
 prescribed local constituent, under the two analytic inputs. -/
@@ -224,29 +284,19 @@ theorem exists_localEmbeddings_of_hasTensorSource
     ∃ Q : IrreducibleOperatorSubquotient F r, ∀ v : FinitePlace F,
       ∃ f : (A v).obj.representation.IntertwiningMap (Q.subquotient.localRepresentation v),
         Function.Injective f.toLinearMap := by
-  have hirr := target_isIrreducible A D
-  have : Nontrivial (RestrictedTensor.Space ℂ _ S D.targetReference) :=
-    nontrivial_of_isIrreducible hirr
-  have hne : Nontrivial (RestrictedTensor.Space ℂ U S D.sourceReference) :=
-    nontrivial_of_isSubquotientOf D.subquotient
-  obtain ⟨I, _, _, _, κ, δ, j, hj⟩ := hsource hne
-  have hsimple := hasSimpleOperatorQuotientWithFiniteType_of_tensorEmbedding F (r + 1)
-    κ δ D.subquotient a₀ j hj
-  obtain ⟨Y, _, _, aY, ha, σ, ν, hσ, hν, ⟨e, he⟩, U', q, hq⟩ := hsimple
-  obtain ⟨U'', p, hp⟩ := exists_freeOperatorQuotient_of_block_subquotient F r
-    (CuspidalBlockInduction.blockShape hm) (fun i => (T i).realization)
-    (fun i => (T i).isJointlyAdmissible) hcont hinj aY ha σ ν hσ hν U' q hq
-  obtain ⟨Q, ⟨j'⟩⟩ := exists_irreducibleOperatorSubquotient_of_freeModule F r aY ha σ hσ U'' p hp
-  exact ⟨Q, localEmbeddings A D (j'.symm.toIntertwiningMap.comp e) (j'.symm.injective.comp he)⟩
+  have hsimple := hasSimpleOperatorQuotientWithFiniteType_of_tensorSource
+    (target_isIrreducible A D) D.subquotient a₀ hsource
+  obtain ⟨Q, e, he⟩ := exists_finiteEmbedding_of_simpleQuotient Bh (fun i => (T i).realization)
+    (fun i => (T i).isJointlyAdmissible) hcont hinj hsimple
+  exact ⟨Q, localEmbeddings A D e he⟩
 
-set_option maxHeartbeats 1000000 in
+set_option maxHeartbeats 400000 in
 /-- The source tensor of a diagram in the presentation form is equivalent to the tensor
 with the presentation-normalized references. -/
 private def presentationReferencesEquiv {E : Finset (FinitePlace F)}
-    (D : TensorSubquotient F (r + 1) (σᵥ) (fun v => (A v).obj.representation) E) :
-    (srcPres).Equiv (tensorRepresentation F (r + 1) (σᵥ) E D.sourceReference D.source_fixed) :=
-  CuspidalBlockInduction.finiteReferencesEquiv hm P h E D.sourceReference D.source_fixed
-    D.source_nonzero
+    (D : TensorSubquotient F (r + 1) (σᵥ) (fun v => (A v).obj.representation) E) :=
+  @CuspidalBlockInduction.finiteReferencesEquiv F _ _ _ r k m hm T P h E D.sourceReference
+    D.source_fixed D.source_nonzero
 
 include h in
 set_option maxHeartbeats 400000 in
@@ -265,9 +315,7 @@ theorem exists_localEmbeddings_of_finiteReferencesEquiv
     ∃ Q : IrreducibleOperatorSubquotient F r, ∀ v : FinitePlace F,
       ∃ f : (A v).obj.representation.IntertwiningMap (Q.subquotient.localRepresentation v),
         Function.Injective f.toLinearMap := by
-  have hsrc : HasTensorSourceOfNontrivial
-      (tensorRepresentation F (r + 1) ρ S D.sourceReference D.source_fixed) a₀ :=
-    HasTensorSourceOfNontrivial.of_equiv eq (finiteReferences_hasTensorSource hm P h)
+  have hsrc := HasTensorSourceOfNontrivial.of_equiv eq (finiteReferences_hasTensorSource hm P h)
   exact exists_localEmbeddings_of_hasTensorSource hm A D hcont hinj hsrc
 
 end Langlands.Global.CuspidalInducedFiniteTensor

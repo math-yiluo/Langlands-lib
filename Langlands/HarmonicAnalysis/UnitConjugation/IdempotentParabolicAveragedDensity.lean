@@ -122,6 +122,21 @@ private theorem integral_averagedConstantTermKernel (he : IsIdempotentElem e)
   filter_upwards [] with k
   rw [averagedConstantTermKernel_apply]
 
+/-- The pairing with the compactly averaged constant term is integration in the
+Levi, upper-corner and compact coordinates. -/
+theorem integral_parabolicAveragedConstantTerm (he : IsIdempotentElem e)
+    (K : OpenSubgroup Aˣ) (hK : IsCompact (K : Set Aˣ))
+    (μK : Measure K) [IsFiniteMeasure μK] (μM : AdditiveHaarMeasure Levi)
+    (ν : Measure Upper) [ν.IsAddHaarMeasure]
+    (θ : Levi → ℂ) (hθ : LocallyIntegrable θ μM.measure) (f : SchwartzBruhat A) :
+    (∫ y, θ y * parabolicConstantTerm F he ν
+        (compactConjugationAverage (K : Set Aˣ) hK μK f) y ∂μM.measure) =
+      ∫ p : Levi × (Upper × K), θ p.1 * f
+        ((conjugationHomeomorph p.2.2.val).symm ((p.1 : A) + (p.2.1 : A)))
+        ∂μM.measure.prod (ν.prod μK) := by
+  rw [integral_averagedConstantTermKernel F he K hK μK μM ν θ hθ f]
+  simp only [averagedConstantTermKernel_apply]
+
 theorem idempotentParabolicAveragedDensity [IsUltrametricDist A] (he : IsIdempotentElem e)
     (K : OpenSubgroup Aˣ) (hK : IsCompact (K : Set Aˣ))
     (hval : IsOpenEmbedding (Units.val : Aˣ → A))

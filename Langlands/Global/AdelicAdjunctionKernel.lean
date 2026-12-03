@@ -73,20 +73,12 @@ theorem adjunctionKernel_leftInvariant (hU : IsUnipotent U) (hV : IsUnipotent V)
     hφ _ hd', hψ _ hd, hK.height_leftInvariant_parabolic iU l hU _ hd',
     hK'.height_leftInvariant_parabolic iV l' hV _ hd]
 
-private theorem pairing_realToComplex (x : RealCharacterParameter F P) (H : RealCharacterDual F P) :
-    complexParameterPairing F P (realToComplexParameter P x) H =
-      (realParameterPairing F P x H : ℂ) := by
-  induction x using TensorProduct.inductionOn with
-  | tmul t χ => rw [realToComplexParameter_tmul, complexParameterPairing_tmul,
-      realParameterPairing_tmul, Complex.ofReal_mul]
-  | add u v hu hv => simp only [map_add, LinearMap.add_apply, hu, hv, Complex.ofReal_add]
-
 private theorem conj_pairing_realChart {n : ℕ} (e : (Fin n → ℝ) ≃ₗ[ℝ] RealCharacterParameter F P)
     (s : Fin n → ℂ) (H : RealCharacterDual F P) :
     (starRingEnd ℂ) (complexParameterPairing F P (realChart e (fun j => -(starRingEnd ℂ) (s j))) H) =
       -(complexParameterPairing F P (realChart e s) H) := by
   simp only [realChart_apply, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
-    pairing_realToComplex, smul_eq_mul, neg_mul, map_neg, map_mul,
+    complexParameterPairing_realToComplex, smul_eq_mul, neg_mul, map_neg, map_mul,
     Complex.conj_ofReal, starRingEnd_self_apply, Finset.sum_neg_distrib]
 
 variable {A : CommGroupScheme (Spec (CommRingCat.of F))} {a : A.toGrp ⟶ M}

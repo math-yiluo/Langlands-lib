@@ -8,7 +8,7 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -22,9 +22,9 @@ variable {X₀ X₁ X₂ Y : Scheme.{u}}
 lemma sqH_eq (i₁ : X₀ ⟶ X₁) (i₂ : X₀ ⟶ X₂) (j₁ : X₁ ⟶ Y) (j₂ : X₂ ⟶ Y)
     (w : i₁ ≫ j₁ = i₂ ≫ j₂) (L : PicardGroupoid Y) :
     sqH i₁ i₂ j₁ j₂ w L = pcH i₁ j₁ L ≫ eqToHom (by rw [w]) ≫ pcI i₂ j₂ L := by
-  simp only [sqH, PicardGroupoid.squarePullbackIso, Iso.trans_hom, Iso.symm_hom,
-    NatTrans.comp_app, eqToIso.hom, eqToHom_app]
-  rfl
+  dsimp only [sqH, PicardGroupoid.squarePullbackIso, pcH, pcI, Iso.trans_hom, Iso.symm_hom,
+    NatTrans.comp_app]
+  rw [eqToIso.hom, eqToHom_app]
 
 end Leg
 
@@ -88,19 +88,36 @@ lemma along (d : CubeMap T T') {θ : M ⟶ M'} (h : Resp θ σ σ') :
   simp only [eqToHom_refl, Category.comp_id] at h
   exact of_eq (pb_respects c d σ σ' θ h)
 
+private lemma of_arrow_eq {θ θ' : M ⟶ M'} (h : θ = θ') (hr : Resp θ' σ σ') : Resp θ σ σ' :=
+  h.symm ▸ hr
+
 end Resp
+
+/-- View the pullback of a realization along a specified total map of the cube. -/
+private def realizationAt (c : CubeMap S T) (d : CubeMap T T') (f : T'.X ⟶ T.X)
+    (hf : d.t = f) {N : PicardGroupoid T.X} (ρ : T.C.obj N ≅ c.R.obj D) :
+    T'.C.obj ((P f).obj N) ≅ (comp d c).R.obj D :=
+  Eq.ndrec (motive := fun g : T'.X ⟶ T.X ↦ T'.C.obj ((P g).obj N) ≅ (comp d c).R.obj D)
+    (pb c d ρ) hf
+
+private def compositeRealization (c : CubeMap S T) (e : CubeMap T T') (d : CubeMap T' T'')
+    {N : PicardGroupoid T.X} (ρ : T.C.obj N ≅ c.R.obj D) :
+    T''.C.obj ((P (d.t ≫ e.t)).obj N) ≅ (comp (comp d e) c).R.obj D :=
+  realizationAt c (comp d e) (d.t ≫ e.t) rfl ρ
 
 /-- The composition comparison respects successive and composite pullbacks. -/
 lemma resp_pcH (c : CubeMap S T) (e : CubeMap T T') (d : CubeMap T' T'')
     {N : PicardGroupoid T.X} (ρ : T.C.obj N ≅ c.R.obj D) :
     Resp (pcH d.t e.t N) (pb (comp e c) d (pb c e ρ)) (pb c (comp d e) ρ) :=
-  Resp.of_eq' (comp_assoc c e d).symm (pb_pb c e d ρ)
+  Resp.of_eq' (σ := pb (comp e c) d (pb c e ρ)) (σ' := compositeRealization c e d ρ)
+    (θ := pcH d.t e.t N) (comp_assoc c e d).symm (pb_pb c e d ρ)
 
 /-- The inverse composition comparison respects composite and successive pullbacks. -/
 lemma resp_pcI (c : CubeMap S T) (e : CubeMap T T') (d : CubeMap T' T'')
     {N : PicardGroupoid T.X} (ρ : T.C.obj N ≅ c.R.obj D) :
     Resp (pcI d.t e.t N) (pb c (comp d e) ρ) (pb (comp e c) d (pb c e ρ)) :=
-  Resp.symm ((PicardGroupoid.pullbackComp d.t e.t).app N) (resp_pcH c e d ρ)
+  Resp.symm (σ := pb (comp e c) d (pb c e ρ)) (σ' := compositeRealization c e d ρ)
+    ((PicardGroupoid.pullbackComp d.t e.t).app N) (resp_pcH c e d ρ)
 
 /-- The equality-induced arrow along an equality of cubes respects the pullbacks. -/
 lemma resp_eqToHom (c : CubeMap S T) {d d' : CubeMap T T'} (hd : d = d')
@@ -110,6 +127,14 @@ lemma resp_eqToHom (c : CubeMap S T) {d d' : CubeMap T T'} (hd : d = d')
   subst hd
   exact Resp.of_eq (by simp)
 
+private lemma resp_realizationAt_eqToHom (c : CubeMap S T) {d d' : CubeMap T T'}
+    (hd : d = d') (f g : T'.X ⟶ T.X) (hf : d.t = f) (hg : d'.t = g) (w : f = g)
+    {N : PicardGroupoid T.X} (ρ : T.C.obj N ≅ c.R.obj D) :
+    Resp (eqToHom (congrArg (fun h : T'.X ⟶ T.X ↦ (P h).obj N) w))
+      (realizationAt c d f hf ρ) (realizationAt c d' g hg ρ) := by
+  subst hd f g
+  exact resp_eqToHom c rfl ρ
+
 /-- The square comparison respects the two successive pullbacks along two
 factorizations of one cube. -/
 lemma resp_sqH (c : CubeMap S T) {T₁ T₂ : Sq.{u}} (d₁ : CubeMap T T₁) (e₁ : CubeMap T₁ T')
@@ -117,8 +142,12 @@ lemma resp_sqH (c : CubeMap S T) {T₁ T₂ : Sq.{u}} (d₁ : CubeMap T T₁) (e
     (w : e₁.t ≫ d₁.t = e₂.t ≫ d₂.t) {N : PicardGroupoid T.X} (ρ : T.C.obj N ≅ c.R.obj D) :
     Resp (sqH e₁.t e₂.t d₁.t d₂.t w N) (pb (comp d₁ c) e₁ (pb c d₁ ρ))
       (pb (comp d₂ c) e₂ (pb c d₂ ρ)) := by
-  rw [sqH_eq]
-  exact (resp_pcH c d₁ e₁ ρ).comp ((resp_eqToHom c hd ρ).comp (resp_pcI c d₂ e₂ ρ))
+  have hl : Resp (pcH e₁.t d₁.t N) (pb (comp d₁ c) e₁ (pb c d₁ ρ))
+      (compositeRealization c d₁ e₁ ρ) := resp_pcH c d₁ e₁ ρ
+  have hr : Resp (pcI e₂.t d₂.t N) (compositeRealization c d₂ e₂ ρ)
+      (pb (comp d₂ c) e₂ (pb c d₂ ρ)) := resp_pcI c d₂ e₂ ρ
+  have hm := resp_realizationAt_eqToHom c hd (e₁.t ≫ d₁.t) (e₂.t ≫ d₂.t) rfl rfl w ρ
+  exact Resp.of_arrow_eq (sqH_eq e₁.t e₂.t d₁.t d₂.t w N) (hl.comp (hm.comp hr))
 
 section PullbackOfArrows
 
@@ -133,7 +162,7 @@ lemma cIi_comp_inv (c : CubeMap S T) (e : CubeMap T T') (L : PicardGroupoid S.X)
     (cIi (comp e c) L).inv ≫ T'.C.map (pcI e.t c.t L) ≫ cIa e ((P c.t).obj L) =
       (CompI c e (S.C.obj L)).inv ≫ e.R.map (cIi c L).inv := by
   rw [Iso.inv_comp_eq, cIi_hom, cI_comp, ← CompI_hom, ← cIi_hom c L]
-  simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.map_hom_inv_id, Category.comp_id]
+  simp only [Category.assoc, Iso.hom_inv_id_assoc, Iso.hom_inv_id_map, Category.comp_id]
 
 /-- Restricting a realization-induced arrow along a further cube. -/
 lemma pbH_phi (c : CubeMap S T) (e : CubeMap T T') {L : PicardGroupoid S.X}

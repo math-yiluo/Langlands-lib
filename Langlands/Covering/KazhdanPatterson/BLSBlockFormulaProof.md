@@ -74,3 +74,5 @@ representative.
   `kazhdan-patterson-1984-metaplectic-forms`, SHA-256
   `0f91142e8fc3814981fb77e3a3f05a7359ebd4a5e9afdf5386eb357cb4f2b57e`.
   [Journal article](https://doi.org/10.1007/BF02698770)
+
+`blsBlockFormula_of_finiteCoefficients` gives the same cocycle equality using the finite-exponent kernel character comparison. It requires the common torus-defect formula for the given Steinberg kernel characters.

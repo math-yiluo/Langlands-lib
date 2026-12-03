@@ -37,9 +37,9 @@ coordinates in the integers of `E`, where `r' = latticeDepth x r` and
 `s = 2 latticeDepth x (r/2) ≤ 2r'`, and the central parameter keeps the central coordinate.
 -/
 
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
 set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 200000
 set_option maxRecDepth 4000
 
 noncomputable section
@@ -51,6 +51,12 @@ open scoped CategoryTheory.MonObj NNReal
 open Langlands.GroupScheme Langlands.Geometry.Building Langlands.LocalGalois.Separable
 
 namespace Langlands.Geometry.Building
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] Corepresented.groupScheme AffineWeil.corepresentableBy
+
+attribute [local instance] SU3Root.unitaryParameterGroup_isAffine
+  SU3Root.unitaryParameterGroup_locallyOfFiniteType
 
 /-! ### The block meets the doubled root group in its filtration subgroup -/
 
@@ -108,9 +114,12 @@ theorem mem_blockModel_integralPoints_iff (y : B.Apartment) (r : ℝ)
     g ∈ (P.blockModel y r).integralPoints ↔
       P.pointsEquiv g ∈ P.normalizedValuation_isRamified.filtrationProduct (P.latticeDepth y r)
         (2 * P.latticeDepth y (r / 2)) := by
-  rw [IsRamifiedQuadraticValuation.mem_integralPoints_canonicalWeilLatticeModel_iff]
+  with_reducible
+    exact P.normalizedValuation_isRamified.mem_integralPoints_canonicalWeilLatticeModel_iff
+      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+      P.integers P.base P.extension P.normalizedValuation_isValuationIntegers
+      (P.latticeDepth y r) (2 * P.latticeDepth y (r / 2)) g
 
-set_option maxHeartbeats 800000 in
 /-- **The central companion of a block point.** The coordinate point of a parameter
 `p ∈ U_{L/E}(E)` is the image in `G(K)`, under the coordinate inclusion, of the `K`-point
 `P.pointsEquiv.symm p` of the Weil restriction `R_{E/K} U_{L/E}`. Assume
@@ -191,6 +200,23 @@ theorem exists_central_mem_filtration (hP : P.IsDoubleRootCentral)
     (P.mem_rootGroupPoints_double_iff hP _).mpr (by rw [MulEquiv.apply_symm_apply]; exact hfirst)
   exact mem_filtration_double_of_mem_filtrationBlock B y a h2 hr hblock h2a
 
+/-- The inverse canonical point comparison applies the two inverse coordinate maps in order. -/
+private theorem canonicalWeilRationalPointsEquiv_symm_apply
+    (A k O E L : Type u)
+    [CommRing A] [IsDomain A] [Field k] [Algebra A k] [IsFractionRing A k]
+    [CommRing O] [IsDomain O] [Field E] [Algebra O E] [IsFractionRing O E]
+    [Algebra A O] [Algebra A E] [Algebra k E]
+    [IsScalarTower A O E] [IsScalarTower A k E]
+    [Module.Finite A O] [Module.Projective A O] [Module.Finite k E] [Module.Projective k E]
+    [Field L] [Algebra E L] [Algebra.IsQuadraticExtension E L] [Algebra.IsSeparable E L]
+    (p : rationalParameters E L) :
+    (IntegralChart.canonicalWeilRationalPointsEquiv A k O E L).symm p =
+      (AffineWeil.sectionsEquiv k E (unitaryParameterGroup E L)).symm
+        ((unitaryRationalPointsEquiv E L).symm p) :=
+  MulEquiv.symm_trans_apply (AffineWeil.sectionsEquiv k E (unitaryParameterGroup E L))
+    (unitaryRationalPointsEquiv E L) p
+
+attribute [local instance 1100] Module.Free.of_divisionRing in
 /-- The rational point `P.pointsEquiv.symm p` of a parameter `p ∈ U_{L/E}(E)` is obtained by
 applying first `unitaryRationalPointsEquiv.symm`, which gives the `E`-point of `U_{L/E}` with
 parameter `p`, and then `AffineWeil.sectionsEquiv.symm`, which gives the corresponding
@@ -198,8 +224,12 @@ parameter `p`, and then `AffineWeil.sectionsEquiv.symm`, which gives the corresp
 theorem pointsEquiv_symm_eq (p : rationalParameters P.base P.extension) :
     P.pointsEquiv.symm p = (AffineWeil.sectionsEquiv (inertiaFixedField F) P.base
       (unitaryParameterGroup P.base P.extension)).symm
-      ((unitaryRationalPointsEquiv P.base P.extension).symm p) :=
-  rfl
+      ((unitaryRationalPointsEquiv P.base P.extension).symm p) := by
+  let : Module.Projective (inertiaFixedField F) P.base := Module.Projective.of_free
+  with_reducible
+    exact canonicalWeilRationalPointsEquiv_symm_apply
+      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+      P.integers P.base P.extension p
 
 end ValuedUnitaryRootGroupCoordinates
 
@@ -220,11 +250,15 @@ abbrev conjugationLinear : Q.coords.extension →ₗ[inertiaFixedField F] Q.coor
   ((conjugation Q.coords.base Q.coords.extension).toAlgHom.restrictScalars
     (inertiaFixedField F)).toLinearMap
 
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
+attribute [local instance 1100] Pi.Function.module Function.hasSMul Function.smulCommClass
+  LinearMap.module in
 /-- The `K`-bilinear form `(y, y') ↦ -(H(y, y') + B(t y σ(y')))`, with `t` the trace-one element
 of the lattice charts. -/
 def correctionForm : Q.coords.extension →ₗ[inertiaFixedField F]
     Q.coords.extension →ₗ[inertiaFixedField F] (Fin Q.m → inertiaFixedField F) :=
-  -(Q.chartData.H + LinearMap.compr₂
+  -(Q.chartData.H + LinearMap.compr₂ (R := inertiaFixedField F) (A := inertiaFixedField F)
     (((LinearMap.mul (inertiaFixedField F) Q.coords.extension).compl₂ Q.conjugationLinear) ∘ₗ
       LinearMap.mulLeft (inertiaFixedField F) Q.coords.normalizedValuation_isRamified.traceOneMax)
     Q.chartData.B)
@@ -243,24 +277,26 @@ def correctionCoeff : Fin Q.d → Fin Q.d → Fin Q.m → inertiaFixedField F :=
     ((LinearEquiv.ofBijective Q.chartData.A Q.chartData.bijective_A).symm
       (Pi.basisFun (inertiaFixedField F) (Fin Q.d) t))
 
+/-- The basis mapped back by `A` gives the coefficients of the associated quadratic map. -/
+private theorem quad_bilinearCoefficients {K L : Type u} [Field K] [AddCommGroup L] [Module K L]
+    {d m : ℕ} (A : L →ₗ[K] (Fin d → K)) (hA : Function.Bijective A)
+    (H : L →ₗ[K] L →ₗ[K] (Fin m → K)) (x : L) :
+    quad K (fun s t => H
+      ((LinearEquiv.ofBijective A hA).symm (Pi.basisFun K (Fin d) s))
+      ((LinearEquiv.ofBijective A hA).symm (Pi.basisFun K (Fin d) t))) (A x) = H x x := by
+  let e := LinearEquiv.ofBijective A hA
+  let v := fun i => e.symm (Pi.basisFun K (Fin d) i)
+  have hsum : ∑ i, A x i • v i = x := by
+    simpa only [v, Module.Basis.map_repr, Module.Basis.map_apply, LinearEquiv.symm_symm,
+      LinearEquiv.trans_apply, Pi.basisFun_repr, LinearEquiv.ofBijective_apply, e] using
+        ((Pi.basisFun K (Fin d)).map e.symm).sum_repr x
+  exact (bilin_sum_smul H v (A x)).symm.trans (congrArg (fun y => H y y) hsum)
+
 /-- The quadratic correction in the coordinate `A u` is `-(H(u, u) + B(t u σ(u)))`. -/
 theorem quad_correctionCoeff (u : Q.coords.extension) :
     quad (inertiaFixedField F) Q.correctionCoeff (Q.chartData.A u) = Q.correctionForm u u := by
-  let e := LinearEquiv.ofBijective Q.chartData.A Q.chartData.bijective_A
-  have hsum : ∑ s, Q.chartData.A u s • e.symm (Pi.basisFun (inertiaFixedField F) (Fin Q.d) s) =
-      u := by
-    have h := (Pi.basisFun (inertiaFixedField F) (Fin Q.d)).sum_repr (Q.chartData.A u)
-    simp only [Pi.basisFun_repr] at h
-    calc ∑ s, Q.chartData.A u s • e.symm (Pi.basisFun (inertiaFixedField F) (Fin Q.d) s)
-        = e.symm (∑ s, Q.chartData.A u s • Pi.basisFun (inertiaFixedField F) (Fin Q.d) s) := by
-          rw [map_sum]
-          simp only [map_smul]
-      _ = e.symm (e u) := by rw [h]; rfl
-      _ = u := e.symm_apply_apply u
-  have h := bilin_sum_smul Q.correctionForm
-    (fun s => e.symm (Pi.basisFun (inertiaFixedField F) (Fin Q.d) s)) (Q.chartData.A u)
-  rw [hsum] at h
-  exact h.symm
+  unfold correctionCoeff
+  exact quad_bilinearCoefficients Q.chartData.A Q.chartData.bijective_A Q.correctionForm u
 
 /-- **The retraction** `Q.U → Q.U₂`, a morphism of schemes from the representative of `U_a`
 to the representative of `U_{2a}`, adapted to the lattice charts. -/
@@ -275,6 +311,19 @@ abbrev parameterPoint (p : rationalParameters Q.coords.base Q.coords.extension) 
 
 variable {Q}
 
+set_option allowUnsafeReducibility true in
+attribute [local reducible] ValuedUnitaryHeisenbergCoordinates.IsChart UnitaryChartData.IsChart
+
+/-- The parameter point maps to the chart point specified by the unitary coordinates. -/
+private theorem parameterPoint_eq_chartPoint (hQ : Q.IsChart)
+    (p : rationalParameters Q.coords.base Q.coords.extension) :
+    rationalPoints.map Q.chartData.ψ (Q.parameterPoint p) =
+      Q.normalForm.chartPoint Q.e Q.e' (Q.chartData.A p.first)
+        (Q.chartData.B p.second + Q.chartData.H p.first p.first) := by
+  with_reducible
+    exact (congrArg (rationalPoints.map Q.chartData.ψ) (Q.coords.pointsEquiv_symm_eq p)).trans
+      (hQ p)
+
 /-- Assume `Q.IsChart`. Applying to the Weil-restriction point `Q.parameterPoint p` of
 `p = (u, v)` first `ψ`, then the retraction `Q.U → Q.U₂` and then `incl : Q.U₂ → Q.U` gives
 `incl` of the point of `Q.U₂` with vector coordinates `B(v - t u σ(u))`. -/
@@ -286,20 +335,20 @@ theorem parameterPoint_comp_retraction (hQ : Q.IsChart)
         Q.coords.normalizedValuation_isRamified.traceOneMax * p.first *
           conjugation Q.coords.base Q.coords.extension p.first))) ≫
         Q.normalForm.inclusion.hom.hom := by
-  have hc : rationalPoints.map Q.chartData.ψ (Q.parameterPoint p) =
-      Q.normalForm.chartPoint Q.e Q.e' (Q.chartData.A p.first)
-        (Q.chartData.B p.second + Q.chartData.H p.first p.first) := hQ p
-  rw [hc, Q.normalForm.chartPoint_comp_retraction_comp_inclusion' Q.correctionCoeff Q.he Q.he',
-    Q.quad_correctionCoeff, Q.correctionForm_apply]
-  have hX : Q.chartData.B p.second + Q.chartData.H p.first p.first +
-      -(Q.chartData.H p.first p.first + Q.chartData.B
-        (Q.coords.normalizedValuation_isRamified.traceOneMax * p.first *
-          conjugation Q.coords.base Q.coords.extension p.first)) =
+  let w := Q.chartData.B p.second + Q.chartData.H p.first p.first
+  have hretract := Q.normalForm.chartPoint_comp_retraction_comp_inclusion'
+    Q.correctionCoeff Q.he Q.he' (Q.chartData.A p.first) w
+  have hvec : w + quad (inertiaFixedField F) Q.correctionCoeff (Q.chartData.A p.first) =
       Q.chartData.B (p.second - Q.coords.normalizedValuation_isRamified.traceOneMax * p.first *
         conjugation Q.coords.base Q.coords.extension p.first) := by
-    rw [map_sub]
+    dsimp only [w]
+    rw [Q.quad_correctionCoeff, Q.correctionForm_apply, map_sub]
     abel
-  rw [hX]
+  exact (congrArg (fun z : rationalPoints Q.U =>
+    (z ≫ Q.retraction) ≫ Q.normalForm.inclusion.hom.hom)
+    (parameterPoint_eq_chartPoint hQ p)).trans
+    (hretract.trans (congrArg (fun v => (rationalVectorCoordinates Q.e').symm
+      (Multiplicative.ofAdd v) ≫ Q.normalForm.inclusion.hom.hom) hvec))
 
 /-- Assume `Q.IsChart`. For a central parameter `p = (0, v)`, applying `ψ` to the
 Weil-restriction point `Q.parameterPoint p` gives `incl` of the point of `Q.U₂` with vector
@@ -309,10 +358,8 @@ theorem parameterPoint_of_first_eq_zero (hQ : Q.IsChart)
     rationalPoints.map Q.chartData.ψ (Q.parameterPoint p) =
       (rationalVectorCoordinates Q.e').symm (Multiplicative.ofAdd (Q.chartData.B p.second)) ≫
         Q.normalForm.inclusion.hom.hom := by
-  have hc : rationalPoints.map Q.chartData.ψ (Q.parameterPoint p) =
-      Q.normalForm.chartPoint Q.e Q.e' (Q.chartData.A p.first)
-        (Q.chartData.B p.second + Q.chartData.H p.first p.first) := hQ p
-  rw [hc, HeisenbergNormalForm.chartPoint, hp, map_zero, map_zero, add_zero, ofAdd_zero,
+  refine (parameterPoint_eq_chartPoint hQ p).trans ?_
+  rw [HeisenbergNormalForm.chartPoint, hp, map_zero, map_zero, add_zero, ofAdd_zero,
     map_one, Q.normalForm.one_sec, mul_one]
 
 /-- Applying to the Weil-restriction point `Q.parameterPoint p` first `ψ` and then `j_U` gives
@@ -321,9 +368,11 @@ inclusion. -/
 theorem map_parameterPoint_comp_jU (p : rationalParameters Q.coords.base Q.coords.extension) :
     rationalPoints.map Q.chartData.ψ (Q.parameterPoint p) ≫ Q.jU.hom.hom =
       rationalPoints.map Q.coords.inclusion (Q.parameterPoint p) := by
-  show (Q.parameterPoint p ≫ Q.chartData.ψ.hom.hom) ≫ Q.jU.hom.hom =
-    Q.parameterPoint p ≫ Q.coords.inclusion.hom.hom
-  rw [← Q.comp_eq, Grp.comp_hom_hom, Category.assoc]
+  with_reducible
+    exact (rationalPoints.map_apply Q.jU
+      (rationalPoints.map Q.chartData.ψ (Q.parameterPoint p))).symm.trans
+      ((rationalPoints.map_comp_apply Q.chartData.ψ Q.jU (Q.parameterPoint p)).symm.trans
+        (congrArg (fun f => rationalPoints.map f (Q.parameterPoint p)) Q.comp_eq))
 
 /-- Assume `Q.IsChart`. Let `p = (u, v)` and let `p₀ = (0, v - t u σ(u))` be a central
 parameter. Applying to the Weil-restriction point `Q.parameterPoint p` first `ψ`, then the
@@ -371,8 +420,7 @@ theorem retraction_mem_filtration (hQc : Q.coords.IsDoubleRootCentral) (hQ : Q.I
       B.apartment.filtration y (2 • (a : characterLattice B.S)) r := by
   obtain ⟨p₀, hp₀first, hp₀second, hp₀⟩ :=
     Q.coords.exists_central_mem_filtration hQc h2 y hr p hw
-  rw [retraction_comp_eq hQ p p₀ hp₀first hp₀second]
-  exact hp₀
+  exact (retraction_comp_eq hQ p p₀ hp₀first hp₀second).symm ▸ hp₀
 
 end ValuedUnitaryHeisenbergCoordinates
 

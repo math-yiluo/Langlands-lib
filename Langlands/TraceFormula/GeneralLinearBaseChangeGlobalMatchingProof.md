@@ -9,6 +9,10 @@ with the regular ellipticity conditions of the statement.
 
 ## Normalization and support
 
+The Weil restriction of the general linear group is affine over the base
+field, and its structural morphism is locally of finite type. The proof uses
+these two facts as local instances for the adelic groups and their measures.
+
 `weilHaarFactors` and `glHaarFactors` transport the prescribed Haar measures at `S`
 and normalize the measures outside `S` to give the integral subgroups volume one.
 The scalars `κW = NE.scalar` and `κG = NF.scalar` compare full ambient Haar with
@@ -43,6 +47,10 @@ semisimple local matrix centralizers correspond by conjugation by the localized
 matrix `y`. [Rational norm relations and closed orbits](GeneralLinearBaseChangeRationalData.md)
 [Localizing Weil points](GeneralLinearWeilAdelicLocalizationProof.md)
 [Local matching](GeneralLinearBaseChangeLocalMatching.md)
+
+The matching branch uses the underlying monoid homomorphism of the continuous
+norm-one automorphism `θ`. Both presentations of `θ` give the same action on
+norm-one points in the twisted centralizer and orbital integral.
 
 `averagedOrbitalIntegral_matching` extends the norm-one centralizer measures by
 their respective positive Haar factors `αW` and `αG`. The ambient products use
@@ -100,6 +108,9 @@ contributes \(\ell^{-|I|}\) in logarithmic coordinates on the positive center.
 [Power substitution](PositivePowerMeasure.md)
 
 ## Off-norm vanishing
+
+The ordinary orbital integral in this branch uses the identity twist on the
+base norm-one group.
 
 `exists_relation_of_isNorm` would turn a rational matrix norm witness into the
 rational norm-one witness excluded by the statement. The contrapositive of

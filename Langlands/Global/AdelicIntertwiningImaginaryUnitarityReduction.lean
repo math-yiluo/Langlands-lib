@@ -191,6 +191,25 @@ def realToComplexParameter : RealCharacterParameter F P →ₗ[ℝ] ComplexChara
 theorem realToComplexParameter_tmul (t : ℝ) (χ : rationalCharacters P) :
     realToComplexParameter P (t ⊗ₜ[ℤ] χ) = (t : ℂ) ⊗ₜ[ℤ] χ := rfl
 
+section
+
+variable {P}
+
+/-- Extend the value of the real height pairing to the real subfield
+of the complex pairing space. -/
+theorem complexParameterPairing_realToComplex (x : RealCharacterParameter F P)
+    (H : RealCharacterDual F P) :
+    complexParameterPairing F P (realToComplexParameter P x) H =
+      (realParameterPairing F P x H : ℂ) := by
+  induction x using TensorProduct.inductionOn with
+  | tmul t χ =>
+    simp only [realToComplexParameter_tmul, complexParameterPairing_tmul,
+      realParameterPairing_tmul, Complex.ofReal_mul]
+  | add x y hx hy =>
+    simp only [map_add, LinearMap.add_apply, Complex.ofReal_add, hx, hy]
+
+end
+
 /-- `imu` is `i` times the complexification of `mu`. -/
 theorem imaginaryParameter_eq_I_smul (mu : RealCharacterParameter F P) :
     imaginaryParameter F P mu = Complex.I • realToComplexParameter P mu := by

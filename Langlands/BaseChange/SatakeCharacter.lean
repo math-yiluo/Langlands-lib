@@ -18,6 +18,19 @@ attribute [local instance] heckeFieldTopology heckeFieldValuativeRel heckeFieldL
   heckeGeneralLinearTopology heckeGeneralLinearTopologicalGroup heckeGeneralLinearT2
   heckeGeneralLinearMeasurable heckeGeneralLinearBorel
 
+theorem exists_expandedEulerPolynomial {d rG rH : ℕ} (hd : 0 < d)
+    (hn : rG + 1 = (rH + 1) * d) (t : Eigenvalues (rH + 1)) :
+    ∃ s : Eigenvalues (rG + 1),
+      s.eulerPolynomial = Polynomial.expand ℂ d t.eulerPolynomial := by
+  let P := Polynomial.expand ℂ d t.eulerPolynomial
+  have hP : P.eval 0 = 1 := by
+    rw [← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_expand hd]
+    simp [Polynomial.coeff_zero_eq_eval_zero]
+  have hDegree : P.natDegree = rG + 1 := by
+    simpa [P, Polynomial.natDegree_expand] using hn.symm
+  obtain ⟨s, hs⟩ := Eigenvalues.exists_eulerPolynomial P hP
+  exact ⟨Sym.cast hDegree s, hs⟩
+
 /-- Prescribed values on the positive-index standard elements are realized by a spectrum
 when the last value is nonzero. -/
 private theorem exists_standardHeckeScalar_succ {p : ℕ} [Fact p.Prime]

@@ -100,7 +100,8 @@ theorem harrisUnitaryLieInclusion_ad (g : HarrisUnitaryGroup n I d)
       HarrisUnitaryLieAlgebra.matrices_mul]
     rfl
 
-/-- The actual pair `(𝔤¹, K_c)` using the entrywise norm-one tangent relation. -/
+/-- The pair data `(𝔤¹, K_c)` using the entrywise norm-one tangent relation.
+For finite `I`, these are the data of the norm-one real Lie group and its compact stabilizer. -/
 def harrisUnitaryStabilizerPair : Archimedean.HarishChandraPair (harrisUnitaryCompact n I d)
     (HarrisUnitaryLieAlgebra n I) where
   kAlgebra := harrisUnitaryCompactLie n I d
@@ -113,7 +114,8 @@ def harrisUnitaryStabilizerPair : Archimedean.HarishChandraPair (harrisUnitaryCo
     exact harrisAd_mem_kAlgebra n I d (harrisUnitaryCompactInclusion n I d k) _ hX
   IsTangent γ X := IsHarrisUnitaryTangent (fun t => (γ t : HarrisUnitaryGroup n I d)) X
 
-/-- The positive symmetric space in the norm-one model. -/
+/-- The coset space `G¹ / K_c`, realizing the positive symmetric space for a finite
+Harris signature. -/
 abbrev HarrisUnitaryDomain := HarrisUnitaryGroup n I d ⧸ harrisUnitaryCompact n I d
 
 end Langlands.Shimura

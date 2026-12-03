@@ -15,7 +15,7 @@ noncomputable section
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 open Langlands.AlgebraicGeometry.FiniteEtale Langlands.AlgebraicGeometry.PointTopology
@@ -67,6 +67,70 @@ private theorem fibre_action_trivial_of_sections {S Z : Scheme.{u}} (f : Z ⟶ S
     (geometricFiberFinite (s ≫ f)) g x (identityCoverLift s) σ.left hφ hσ,
     identityCoverLift_eq_left, hσ]
 
+private theorem levelMonodromy_trivial_of_sections {S Z : Scheme.{u}} (a : Z ⟶ S)
+    {Ω : Type u} [Field Ω] [IsAlgClosed Ω] (t : Spec (.of Ω) ⟶ Z)
+    (A₀ : AbelianScheme S) (n : ℕ) (hn : 0 < n) (hu₀ : IsUnit (n : Γ(S, ⊤)))
+    (hpts : ∀ y : Fiber (t ≫ a) (Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀),
+      ∃ v : Over.mk a ⟶ (Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀).obj,
+        t ≫ v.left = y.left)
+    (g : FundamentalGroup t (geometricFiberFinite t))
+    (x : Tate.Level ((baseChange a).obj A₀) (Over.mk t) n) :
+    Tate.levelMonodromy t (geometricFiberFinite t) torsionFiniteEtale ((baseChange a).obj A₀)
+      n hn (Tate.isUnit_natCast_pullback a n hu₀) g x = x := by
+  let Y := Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀
+  let hu := Tate.isUnit_natCast_pullback a n hu₀
+  obtain ⟨e, he⟩ := Tate.exists_levelBaseChange_intertwiner a t (t ≫ a) rfl A₀ n hn hu₀ hu
+  refine e.injective ((he g x).trans ?_)
+  obtain ⟨y, hy⟩ := (Tate.kernelLevelEquiv A₀ (Over.mk (t ≫ a)) n).surjective (e x)
+  rw [← hy, Tate.levelMonodromy_kernel]
+  exact congrArg (fun z : Fiber (t ≫ a) Y ↦ Tate.kernelLevelEquiv A₀ (Over.mk (t ≫ a)) n (Additive.ofMul z))
+    (fibre_action_trivial_of_sections a Y t hpts g y.toMul)
+
+private theorem levelMonodromy_trivial_of_chartSections {S U Z : Scheme.{u}}
+    [ConnectedSpace U] [IsLocallyNoetherian U] (b : U ⟶ S) (f : Z ⟶ U)
+    {Ω Ω' : Type u} [Field Ω] [Field Ω'] [IsAlgClosed Ω] [IsAlgClosed Ω']
+    (s : Spec (.of Ω) ⟶ U) (t : Spec (.of Ω') ⟶ Z)
+    (A₀ : AbelianScheme S) (n : ℕ) (hn : 0 < n) (hu₀ : IsUnit (n : Γ(S, ⊤)))
+    (hpts : ∀ y : Fiber (s ≫ b) (Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀),
+      ∃ v : Over.mk b ⟶ (Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀).obj,
+        s ≫ v.left = y.left)
+    (g : FundamentalGroup t (geometricFiberFinite t))
+    (x : Tate.Level ((baseChange (f ≫ b)).obj A₀) (Over.mk t) n) :
+    Tate.levelMonodromy t (geometricFiberFinite t) torsionFiniteEtale ((baseChange (f ≫ b)).obj A₀)
+      n hn (Tate.isUnit_natCast_pullback (f ≫ b) n hu₀) g x = x := by
+  let Y := Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀
+  let s' := t ≫ f
+  let p := (geometricPathExists s s' (geometricFiberFinite s) (geometricFiberFinite s')).some
+  refine levelMonodromy_trivial_of_sections (f ≫ b) t A₀ n hn hu₀ ?_ g x
+  intro y
+  let y' : Fiber (s' ≫ b) Y := Over.homMk y.left ((Over.w y).trans (Category.assoc t f b).symm)
+  obtain ⟨v, hv⟩ := sections_exhaust_fibre b Y s s' (geometricFiberFinite s) (geometricFiberFinite s')
+    (geometricFiberFinite (s ≫ b)) (geometricFiberFinite (s' ≫ b)) p hpts y'
+  have hw : (f ≫ v.left) ≫ Y.obj.hom = f ≫ b := (Category.assoc _ _ _).trans
+    (congrArg (f ≫ ·) (Over.w v))
+  exact ⟨Over.homMk (f ≫ v.left) hw, (Category.assoc _ _ _).symm.trans hv⟩
+
+private theorem sections_of_ringPoints {C D L Ω : Type u}
+    [CommRing C] [CommRing D] [CommRing L] [Field Ω] [Algebra C L] [Algebra D L]
+    (φ : C →+* D) (hφ : (algebraMap D L).comp φ = algebraMap C L)
+    (s : Spec (.of Ω) ⟶ Spec (.of L)) (Y : Cover (Spec (.of C)))
+    (hpts : letI : Algebra C D := φ.toAlgebra
+      ∀ x : Fiber (s ≫ Spec.algebraMap C L) Y, ∃ v : RingPoint C Y.obj D,
+        s ≫ Spec.algebraMap D L ≫ v.left = x.left) :
+    let b := Spec.map (CommRingCat.ofHom φ)
+    let sD := s ≫ Spec.algebraMap D L
+    ∀ x : Fiber (sD ≫ b) Y, ∃ v : Over.mk b ⟶ Y.obj, sD ≫ v.left = x.left := by
+  intro b sD x
+  have hcomp : Spec.algebraMap D L ≫ b = Spec.algebraMap C L := by
+    change Spec.map (CommRingCat.ofHom (algebraMap D L)) ≫ Spec.map (CommRingCat.ofHom φ) =
+      Spec.map (CommRingCat.ofHom (algebraMap C L))
+    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hφ]
+  have hs : sD ≫ b = s ≫ Spec.algebraMap C L := (Category.assoc _ _ _).trans
+    (congrArg (s ≫ ·) hcomp)
+  let x' : Fiber (s ≫ Spec.algebraMap C L) Y := Over.homMk x.left ((Over.w x).trans hs)
+  obtain ⟨v, hv⟩ := hpts x'
+  exact ⟨v, (Category.assoc _ _ _).trans hv⟩
+
 private theorem model_prime_action_trivial
     {L Ω Ω' : Type u} [Field L] [Field Ω] [Field Ω'] [IsAlgClosed Ω] [IsAlgClosed Ω']
     (C D : Subalgebra ℤ L) (hCD : C ≤ D) (hD : D.FG)
@@ -84,42 +148,13 @@ private theorem model_prime_action_trivial
       Tate.levelMonodromy t (geometricFiberFinite t) torsionFiniteEtale ((baseChange a).obj A₀) n hn hu g x = x := by
   dsimp only
   intro g x
-  let : Algebra ↥C ↥D := (Subalgebra.inclusion hCD).toRingHom.toAlgebra
-  let b := Spec.algebraMap ↥C ↥D
-  let a := f ≫ b
-  let sD := s ≫ Spec.algebraMap ↥D L
-  let Y := Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀
-  have hs : sD ≫ b = s ≫ Spec.algebraMap ↥C L := by
-    rw [show sD = s ≫ Spec.algebraMap ↥D L from rfl, Category.assoc]
-    congr 1
-    change Spec.map (CommRingCat.ofHom (algebraMap ↥D L)) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap ↥C ↥D)) =
-        Spec.map (CommRingCat.ofHom (algebraMap ↥C L))
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    rfl
-  have hptsD (y : Fiber (sD ≫ b) Y) : ∃ v : Over.mk b ⟶ Y.obj, sD ≫ v.left = y.left := by
-    let y' : Fiber (s ≫ Spec.algebraMap ↥C L) Y := Over.homMk y.left ((Over.w y).trans hs)
-    obtain ⟨v, hv⟩ := hpts y'
-    exact ⟨v, (Category.assoc _ _ _).trans hv⟩
+  let φ := (Subalgebra.inclusion hCD).toRingHom
+  have hφ : (algebraMap ↥D L).comp φ = algebraMap ↥C L := rfl
   have : Algebra.FiniteType ℤ ↥D := (Subalgebra.fg_iff_finiteType _).mp hD
   have : IsNoetherianRing ↥D := Algebra.FiniteType.isNoetherianRing ℤ ↥D
-  have ht : (t ≫ f) ≫ b = t ≫ a := Category.assoc _ _ _
-  have hptst (y : Fiber (t ≫ a) Y) : ∃ v : Over.mk a ⟶ Y.obj, t ≫ v.left = y.left := by
-    let y' : Fiber ((t ≫ f) ≫ b) Y := Over.homMk y.left ((Over.w y).trans ht.symm)
-    obtain ⟨v, hv⟩ := sections_exhaust_fibre b Y sD (t ≫ f) (geometricFiberFinite sD)
-      (geometricFiberFinite (t ≫ f)) (geometricFiberFinite (sD ≫ b))
-      (geometricFiberFinite ((t ≫ f) ≫ b))
-      (geometricPathExists sD (t ≫ f) (geometricFiberFinite sD) (geometricFiberFinite (t ≫ f))).some
-      hptsD y'
-    have hw : (f ≫ v.left) ≫ Y.obj.hom = a := by rw [Category.assoc, Over.w v]; rfl
-    exact ⟨Over.homMk (f ≫ v.left) hw, (Category.assoc _ _ _).symm.trans hv⟩
-  let hu := Tate.isUnit_natCast_pullback a n hu₀
-  obtain ⟨e, he⟩ := Tate.exists_levelBaseChange_intertwiner a t (t ≫ a) rfl A₀ n hn hu₀ hu
-  refine e.injective ((he g x).trans ?_)
-  obtain ⟨y, hy⟩ := (Tate.kernelLevelEquiv A₀ (Over.mk (t ≫ a)) n).surjective (e x)
-  rw [← hy, Tate.levelMonodromy_kernel]
-  exact congrArg (fun z : Fiber (t ≫ a) Y ↦ Tate.kernelLevelEquiv A₀ (Over.mk (t ≫ a)) n (Additive.ofMul z))
-    (fibre_action_trivial_of_sections a Y t hptst g y.toMul)
+  exact levelMonodromy_trivial_of_chartSections (Spec.map (CommRingCat.ofHom φ)) f
+    (s ≫ Spec.algebraMap ↥D L) t A₀ n hn hu₀
+    (sections_of_ringPoints φ hφ s (Tate.torsionCover torsionFiniteEtale A₀ n hn hu₀) hpts) g x
 
 private theorem exists_levelPath_intertwiner {S : Scheme.{u}} {Ω Ω' : Type u} [Field Ω] [Field Ω']
     [IsAlgClosed Ω] [IsAlgClosed Ω'] (s : Spec (.of Ω) ⟶ S) (t : Spec (.of Ω') ⟶ S)
@@ -134,6 +169,29 @@ private theorem exists_levelPath_intertwiner {S : Scheme.{u}} {Ω Ω' : Type u} 
     { Tate.levelTransport torsionFiniteEtale A n hn hu p with
       map_smul' := Tate.levelTransport_zmod_smul torsionFiniteEtale A n hn hu p }
   exact ⟨e, Tate.levelTransport_monodromy torsionFiniteEtale A n hn hu p⟩
+
+private theorem levelMonodromyHom_eq_one_of_trivial {S : Scheme.{u}} {Ω : Type u}
+    [Field Ω] [IsAlgClosed Ω] (s : Spec (.of Ω) ⟶ S)
+    (A : AbelianScheme S) {n : ℕ} (hn : 0 < n) (hu : IsUnit (n : Γ(S, ⊤)))
+    (hfix : ∀ (g : FundamentalGroup s (geometricFiberFinite s)) (x : Tate.Level A (Over.mk s) n),
+      Tate.levelMonodromy s (geometricFiberFinite s) torsionFiniteEtale A n hn hu g x = x) :
+    Tate.levelMonodromyHom s (geometricFiberFinite s) A hn hu = 1 :=
+  MonoidHom.ext fun g => LinearEquiv.ext (hfix g)
+
+private theorem levelMonodromyHom_eq_one_of_path {S : Scheme.{u}} {Ω Ω' : Type u}
+    [Field Ω] [IsAlgClosed Ω] [Field Ω'] [IsAlgClosed Ω']
+    (s : Spec (.of Ω) ⟶ S) (t : Spec (.of Ω') ⟶ S)
+    (p : fiberFunctor s (geometricFiberFinite s) ≅ fiberFunctor t (geometricFiberFinite t))
+    (A : AbelianScheme S) {n : ℕ} (hn : 0 < n) (hu : IsUnit (n : Γ(S, ⊤)))
+    (hfix : ∀ (g : FundamentalGroup s (geometricFiberFinite s)) (x : Tate.Level A (Over.mk s) n),
+      Tate.levelMonodromy s (geometricFiberFinite s) torsionFiniteEtale A n hn hu g x = x) :
+    Tate.levelMonodromyHom t (geometricFiberFinite t) A hn hu = 1 := by
+  apply levelMonodromyHom_eq_one_of_trivial t A hn hu
+  intro g z
+  obtain ⟨g₀, rfl⟩ := (pathConjugation p).surjective g
+  obtain ⟨w, hw⟩ := exists_levelPath_intertwiner s t p A n hn hu
+  obtain ⟨y, rfl⟩ := w.surjective z
+  rw [← hw, hfix]
 
 private theorem pointedMap_of_square {S U V T : Scheme.{u}} {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
     (f : T ⟶ U) (j : T ⟶ V) (b : U ⟶ S) (c : V ⟶ S) (hf : f ≫ b = j ≫ c)
@@ -207,7 +265,135 @@ private theorem levelEnd_conj_of_equiv_conj {R M : Type*} [CommSemiring R]
   subst G
   rfl
 
+private theorem lift_through_finite_image {G T : Type*} [Group G] [TopologicalSpace G]
+    [Group T] {A : Type u} [Group A] (ℓ : ℕ) (f : T →* G) (ρ : G →* A)
+    (hfin : Finite ρ.range) (hp : IsPGroup ℓ ρ.range)
+    (hcont : let : TopologicalSpace A := ⊥; Continuous (ρ.rangeRestrict : G → ρ.range))
+    (hlift : ∀ (H : Type u) [Group H] [Finite H] [TopologicalSpace H] [DiscreteTopology H],
+      IsPGroup ℓ H → ∀ (θ : G →* H), Continuous θ →
+        ∀ g, ∃ a : T, θ (f a) = θ g)
+    (g : G) : ∃ a : T, ρ (f a) = ρ g := by
+  let : TopologicalSpace A := ⊥
+  let : DiscreteTopology A := ⟨rfl⟩
+  have := hfin
+  obtain ⟨a, ha⟩ := hlift ρ.range hp ρ.rangeRestrict hcont g
+  exact ⟨a, congrArg Subtype.val ha⟩
+
+private theorem conjugate_through_finite_image {G T : Type*} [Group G] [TopologicalSpace G]
+    [Group T] {A : Type u} [Group A] (ℓ q : ℕ) (j : T →* G) (ρ : G →* A)
+    (hfin : Finite ρ.range) (hp : IsPGroup ℓ ρ.range)
+    (hcont : let : TopologicalSpace A := ⊥; Continuous (ρ.rangeRestrict : G → ρ.range))
+    (htame : ∀ (H : Type u) [Group H] [Finite H] [TopologicalSpace H] [DiscreteTopology H],
+      IsPGroup ℓ H → ∀ (θ : G →* H), Continuous θ →
+        ∀ a : T, ∃ σ : G, θ (σ * j a * σ⁻¹) = θ (j a) ^ q)
+    (a : T) : ∃ σ : G, ρ σ * ρ (j a) * (ρ σ)⁻¹ = ρ (j (a ^ q)) := by
+  let : TopologicalSpace A := ⊥
+  let : DiscreteTopology A := ⟨rfl⟩
+  have := hfin
+  obtain ⟨σ, hσ⟩ := htame ρ.range hp ρ.rangeRestrict hcont a
+  refine ⟨σ, ?_⟩
+  have hσ' : ρ (σ * j a * σ⁻¹) = ρ (j a) ^ q := congrArg Subtype.val hσ
+  simpa only [map_mul, map_inv, map_pow] using hσ'
+
+private theorem map_pow_eq_of_image_eq {G T A : Type*} [Monoid G] [Monoid T] [Monoid A]
+    (f : T →* G) (ρ : G →* A) (a : T) (g : G) (q : ℕ) (h : ρ (f a) = ρ g) :
+    ρ (f (a ^ q)) = ρ (g ^ q) :=
+  (congrArg ρ (map_pow f a q)).trans ((map_pow ρ (f a) q).trans
+    ((congrArg (· ^ q) h).trans (map_pow ρ g q).symm))
+
+private theorem exists_end_conj_of_chart {R M N P : Type*} [CommSemiring R]
+    [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module R N] [Module R P]
+    (w : M ≃ₗ[R] N) (v : N ≃ₗ[R] P) (d : P ≃ₗ[R] P)
+    {f f' : Module.End R M} {g g' : Module.End R N} {k k' : Module.End R P}
+    (hf : w.conj f = g) (hf' : w.conj f' = g') (hg : v.conj g = k) (hg' : v.conj g' = k')
+    (hk : d.conj k = k') : ∃ e : M ≃ₗ[R] M, e.conj f = f' := by
+  let eChart := w.trans v
+  have hcompare : eChart.conj f = k := by
+    rw [← LinearEquiv.conj_trans, LinearEquiv.trans_apply, hf, hg]
+  have hcompare' : eChart.conj f' = k' := by
+    rw [← LinearEquiv.conj_trans, LinearEquiv.trans_apply, hf', hg']
+  refine ⟨eChart.trans (d.trans eChart.symm), ?_⟩
+  rw [← LinearEquiv.conj_trans, LinearEquiv.trans_apply, hcompare, ← LinearEquiv.conj_trans,
+    LinearEquiv.trans_apply, hk, ← hcompare', LinearEquiv.conj_symm_conj]
+
 open Tate.PrimeAdic
+
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
+private theorem exists_levelPowerConjugacy_of_chart
+    {S K U Z : Scheme.{u}} {Ω Ω' : Type u} [Field Ω] [IsAlgClosed Ω] [Field Ω'] [IsAlgClosed Ω']
+    (f : Z ⟶ K) (j : Z ⟶ U) (b : K ⟶ S) (c : U ⟶ S) (hcomm : f ≫ b = j ≫ c)
+    (s : Spec (.of Ω) ⟶ K) (t : Spec (.of Ω') ⟶ Z)
+    (p : fiberFunctor s (geometricFiberFinite s) ≅
+      fiberFunctor (t ≫ f) (geometricFiberFinite (t ≫ f)))
+    (A₀ : AbelianScheme S) (A : AbelianScheme K) (e : A ≅ (baseChange b).obj A₀)
+    (ℓ : ℕ) [hprime : Fact ℓ.Prime] (hu₁ : IsUnit (ℓ : Γ(K, ⊤))) (hx₁ : IsUnit (ℓ : Γ(U, ⊤)))
+    (hu : ∀ n : ℕ, IsUnit ((ℓ ^ n : ℕ) : Γ(K, ⊤)))
+    (hu₀m : ∀ n : ℕ, IsUnit ((ℓ ^ n : ℕ) : Γ(S, ⊤)))
+    (huX : ∀ n : ℕ, IsUnit ((ℓ ^ n : ℕ) : Γ(U, ⊤)))
+    (htrivL : Tate.levelMonodromyHom (t ≫ f) (geometricFiberFinite (t ≫ f)) A hprime.out.pos hu₁ = 1)
+    (htrivX : Tate.levelMonodromyHom (t ≫ j) (geometricFiberFinite (t ≫ j))
+      ((baseChange c).obj A₀) hprime.out.pos hx₁ = 1)
+    (q : ℕ)
+    (lift : let sL := t ≫ f
+      let fStar := fundamentalGroupMap f t sL rfl (geometricFiberFinite t) (geometricFiberFinite sL)
+      ∀ (H : Type u) [Group H] [Finite H] [TopologicalSpace H] [DiscreteTopology H],
+        IsPGroup ℓ H → ∀ (ρ : FundamentalGroup sL (geometricFiberFinite sL) →* H), Continuous ρ →
+          ∀ g, ∃ a : FundamentalGroup t (geometricFiberFinite t), ρ (fStar a) = ρ g)
+    (tame : let sX := t ≫ j
+      let jStar := fundamentalGroupMap j t sX rfl (geometricFiberFinite t) (geometricFiberFinite sX)
+      ∀ (H : Type u) [Group H] [Finite H] [TopologicalSpace H] [DiscreteTopology H],
+        IsPGroup ℓ H → ∀ (ρ : FundamentalGroup sX (geometricFiberFinite sX) →* H), Continuous ρ →
+          ∀ a : FundamentalGroup t (geometricFiberFinite t),
+            ∃ σ, ρ (σ * jStar a * σ⁻¹) = ρ (jStar a) ^ q)
+    (g : FundamentalGroup s (geometricFiberFinite s)) (n : ℕ) :
+    ∃ d : Level A (Over.mk s) ℓ n ≃ₗ[ZMod (ℓ ^ n)] Level A (Over.mk s) ℓ n,
+      d.conj (levelMonodromyZMod s (geometricFiberFinite s) A ℓ hu n g) =
+        levelMonodromyZMod s (geometricFiberFinite s) A ℓ hu n (g ^ q) := by
+  let hn₁ := hprime.out.pos
+  let sL := t ≫ f
+  let sX := t ≫ j
+  let hFin := geometricFiberFinite s
+  let hFinT := geometricFiberFinite t
+  let hFinL := geometricFiberFinite sL
+  let hFinX := geometricFiberFinite sX
+  let fStar := fundamentalGroupMap f t sL rfl hFinT hFinL
+  let jStar := fundamentalGroupMap j t sX rfl hFinT hFinX
+  let A_X := (baseChange c).obj A₀
+  let m := ℓ ^ n
+  let hpos := pow_pos hn₁ n
+  let ρL := Tate.levelMonodromyHom sL hFinL A hpos (hu n)
+  let ρX := Tate.levelMonodromyHom sX hFinX A_X hpos (huX n)
+  have hfinL := Tate.finite_levelMonodromyImage sL hFinL A hpos (hu n)
+  have hfinX := Tate.finite_levelMonodromyImage sX hFinX A_X hpos (huX n)
+  have hPL : IsPGroup ℓ ρL.range :=
+    Tate.primeLevelMonodromyPGroup K Ω' sL hFinL A ℓ hu₁ htrivL n (hu n)
+  have hPX : IsPGroup ℓ ρX.range :=
+    Tate.primeLevelMonodromyPGroup U Ω' sX hFinX A_X ℓ hx₁ htrivX n (huX n)
+  let gL := pathConjugation p g
+  obtain ⟨a, hL⟩ := lift_through_finite_image ℓ fStar ρL hfinL hPL
+    (Tate.continuous_levelMonodromyToImage sL hFinL A hpos (hu n)) lift gL
+  have hLq := map_pow_eq_of_image_eq fStar ρL a gL q hL
+  obtain ⟨σ, hX⟩ := conjugate_through_finite_image ℓ q jStar ρX hfinX hPX
+    (Tate.continuous_levelMonodromyToImage sX hFinX A_X hpos (huX n)) tame a
+  let d := ρX σ
+  obtain ⟨w, hw⟩ := exists_levelPath_intertwiner s sL p A m hpos (hu n)
+  obtain ⟨v, hv⟩ := exists_levelChart_intertwiner f j b c hcomm t A₀ A e m hpos
+    (hu₀m n) (hu n) (huX n)
+  let endS := levelMonodromyZMod s hFin A ℓ hu n
+  let endL := levelMonodromyZMod sL hFinL A ℓ hu n
+  let endX := levelMonodromyZMod sX hFinX A_X ℓ huX n
+  have hP (z : FundamentalGroup s hFin) : w.conj (endS z) = endL (pathConjugation p z) :=
+    levelEnd_conj_of_intertwines w _ _ (hw z)
+  have hC (z : FundamentalGroup t hFinT) : v.conj (endL (fStar z)) = endX (jStar z) :=
+    levelEnd_conj_of_intertwines v _ _ (hv z)
+  have hLin : endL (fStar a) = endL gL := congrArg LinearEquiv.toLinearMap hL
+  have hLinPow : endL (fStar (a ^ q)) = endL (gL ^ q) := congrArg LinearEquiv.toLinearMap hLq
+  have hConj : d.conj (endX (jStar a)) = endX (jStar (a ^ q)) := levelEnd_conj_of_equiv_conj _ _ _ hX
+  have hsource : w.conj (endS g) = endL (fStar a) := (hP g).trans hLin.symm
+  have hsourcePow : w.conj (endS (g ^ q)) = endL (fStar (a ^ q)) :=
+    (hP (g ^ q)).trans ((congrArg endL (map_pow (pathConjugation p) g q)).trans hLinPow.symm)
+  exact exists_end_conj_of_chart w v d hsource hsourcePow (hC a) (hC (a ^ q)) hConj
 
 /-- Arithmetic approximation, Kummer factorization and tame divisor conjugation imply finite
 Tate power conjugacy when the action on the prime torsion is trivial. -/
@@ -217,6 +403,8 @@ def AbelianInertiaArithmeticReductionStatement : Prop :=
     RegularDivisorTameConjugationStatement.{u, u} →
     SplitAbelianInertiaPowerConjugacyStatement.{u}
 
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 /-- Descend the abelian scheme and its split prime torsion to one arithmetic chart.
 Use the finite prime-group images and the cyclotomic exponent of that chart at each level. -/
 theorem abelianInertiaArithmeticReduction : AbelianInertiaArithmeticReductionStatement.{u} := by
@@ -262,85 +450,26 @@ theorem abelianInertiaArithmeticReduction : AbelianInertiaArithmeticReductionSta
   let sL := t ≫ f
   let sX := t ≫ j
   let hFinL := geometricFiberFinite sL
-  let hFinX := geometricFiberFinite sX
   let hFin := geometricFiberFinite s
-  let hFinT := geometricFiberFinite t
   let p := (geometricPathExists s sL hFin hFinL).some
-  let fStar := fundamentalGroupMap f t sL rfl hFinT hFinL
-  let jStar := fundamentalGroupMap j t sX rfl hFinT hFinX
   let A_X := (baseChange c).obj A₀
   let hu₀m (m : ℕ) : IsUnit ((ℓ ^ m : ℕ) : Γ(Spec (.of ↥C), ⊤)) := by simpa using hu₀.pow m
   let huX (m : ℕ) : IsUnit ((ℓ ^ m : ℕ) : Γ(X, ⊤)) :=
     Tate.isUnit_natCast_pullback c (ℓ ^ m) (hu₀m m)
   let hx₁ := Tate.isUnit_natCast_pullback c ℓ hu₀
-  have htrivL : Tate.levelMonodromyHom sL hFinL A hn₁ hu₁ = 1 := by
-    apply MonoidHom.ext
-    intro gL
-    obtain ⟨g₀, rfl⟩ := (pathConjugation p).surjective gL
-    apply LinearEquiv.ext
-    intro z
-    obtain ⟨w, hw⟩ := exists_levelPath_intertwiner s sL p A ℓ hn₁ hu₁
-    obtain ⟨y, rfl⟩ := w.surjective z
-    change Tate.levelMonodromy sL hFinL torsionFiniteEtale A ℓ hn₁ hu₁
-      (pathConjugation p g₀) (w y) = w y
-    rw [← hw, hfix]
-  have htrivX : Tate.levelMonodromyHom sX hFinX A_X hn₁ hx₁ = 1 := by
-    apply MonoidHom.ext
-    intro gX
-    apply LinearEquiv.ext
-    intro x
-    exact model_prime_action_trivial C D hCD hD s A₀ ℓ hn₁ hu₀ hpts rD sX gX x
+  have htrivL := levelMonodromyHom_eq_one_of_path s sL p A hn₁ hu₁ hfix
+  have htrivX := levelMonodromyHom_eq_one_of_trivial sX A_X hn₁ hx₁
+    (model_prime_action_trivial C D hCD hD s A₀ ℓ hn₁ hu₀ hpts rD sX)
   obtain ⟨q, hq⟩ := arithmeticCyclotomicPower (ResidueField B) kB hkB hki ℓ
   have hq' : CyclotomicPowerCondition (ResidueField B) ℓ q := hq
-  refine ⟨q, hq.1, fun n ↦ ?_⟩
-  let m := ℓ ^ n
-  let hpos := pow_pos hn₁ n
-  let ρL := Tate.levelMonodromyHom sL hFinL A hpos (hu n)
-  let ρX := Tate.levelMonodromyHom sX hFinX A_X hpos (huX n)
-  let : TopologicalSpace (Tate.Level A (Over.mk sL) m ≃ₗ[ZMod m] Tate.Level A (Over.mk sL) m) := ⊥
-  let : DiscreteTopology (Tate.Level A (Over.mk sL) m ≃ₗ[ZMod m] Tate.Level A (Over.mk sL) m) := ⟨rfl⟩
-  let : TopologicalSpace (Tate.Level A_X (Over.mk sX) m ≃ₗ[ZMod m] Tate.Level A_X (Over.mk sX) m) := ⊥
-  let : DiscreteTopology (Tate.Level A_X (Over.mk sX) m ≃ₗ[ZMod m] Tate.Level A_X (Over.mk sX) m) := ⟨rfl⟩
-  have : Finite ρL.range := Tate.finite_levelMonodromyImage sL hFinL A hpos (hu n)
-  have : Finite ρX.range := Tate.finite_levelMonodromyImage sX hFinX A_X hpos (huX n)
-  have hPL : IsPGroup ℓ ρL.range :=
-    Tate.primeLevelMonodromyPGroup (Spec (.of L)) Ω' sL hFinL A ℓ hu₁ htrivL n (hu n)
-  have hPX : IsPGroup ℓ ρX.range :=
-    Tate.primeLevelMonodromyPGroup X Ω' sX hFinX A_X ℓ hx₁ htrivX n (huX n)
-  let gL := pathConjugation p g
-  obtain ⟨a, ha⟩ := weaklyUnramifiedDvrQuotientLift hKummer W L W' L' i iFrac hiFrac π hπ hiπ ℓ hℓ
-    t ρL.range hPL ρL.rangeRestrict
-    (Tate.continuous_levelMonodromyToImage sL hFinL A hpos (hu n)) gL
-  have hL : ρL (fStar a) = ρL gL := congrArg Subtype.val ha
-  have hLq : ρL (fStar (a ^ q)) = ρL (gL ^ q) := by rw [map_pow, map_pow, hL, map_pow]
-  obtain ⟨σ, hσ⟩ := hTame B tB htB htB' hregB ℓ hℓB W' L' hjB Ω' t q hq' ρX.range hPX
-    ρX.rangeRestrict (Tate.continuous_levelMonodromyToImage sX hFinX A_X hpos (huX n)) a
-  let d := ρX σ
-  have hX : d * ρX (jStar a) * d⁻¹ = ρX (jStar (a ^ q)) := by
-    have hσ' : ρX (σ * jStar a * σ⁻¹) = ρX (jStar a) ^ q := congrArg Subtype.val hσ
-    simpa only [map_mul, map_inv, map_pow, d] using hσ'
-  obtain ⟨w, hw⟩ := exists_levelPath_intertwiner s sL p A m hpos (hu n)
-  obtain ⟨v, hv⟩ := exists_levelChart_intertwiner f j b c hcomm t A₀ A e m hpos
-    (hu₀m n) (hu n) (huX n)
-  let endS := levelMonodromyZMod s hFin A ℓ hu n
-  let endL := levelMonodromyZMod sL hFinL A ℓ hu n
-  let endX := levelMonodromyZMod sX hFinX A_X ℓ huX n
-  have hP (z : FundamentalGroup s hFin) : w.conj (endS z) = endL (pathConjugation p z) :=
-    levelEnd_conj_of_intertwines w _ _ (hw z)
-  have hC (z : FundamentalGroup t hFinT) : v.conj (endL (fStar z)) = endX (jStar z) :=
-    levelEnd_conj_of_intertwines v _ _ (hv z)
-  have hLin : endL (fStar a) = endL gL := congrArg LinearEquiv.toLinearMap hL
-  have hLinPow : endL (fStar (a ^ q)) = endL (gL ^ q) := congrArg LinearEquiv.toLinearMap hLq
-  have hConj : d.conj (endX (jStar a)) = endX (jStar (a ^ q)) := levelEnd_conj_of_equiv_conj _ _ _ hX
-  let eChart := w.trans v
-  have hcompare : eChart.conj (endS g) = endX (jStar a) := by
-    rw [← LinearEquiv.conj_trans, LinearEquiv.trans_apply, hP, ← hLin, hC]
-  have hcomparePow : eChart.conj (endS (g ^ q)) = endX (jStar (a ^ q)) := by
-    rw [← LinearEquiv.conj_trans, LinearEquiv.trans_apply, hP, map_pow, ← hLinPow, hC]
-  refine ⟨eChart.trans (d.trans eChart.symm), ?_⟩
-  change (eChart.trans (d.trans eChart.symm)).conj (endS g) = endS (g ^ q)
-  rw [← LinearEquiv.conj_trans, LinearEquiv.trans_apply, hcompare, ← LinearEquiv.conj_trans,
-    LinearEquiv.trans_apply, hConj, ← hcomparePow, LinearEquiv.conj_symm_conj]
+  refine Exists.intro q ?_
+  constructor
+  · exact hq.1
+  intro n
+  have lift := weaklyUnramifiedDvrQuotientLift hKummer W L W' L' i iFrac hiFrac π hπ hiπ ℓ hℓ t
+  have tame := hTame B tB htB htB' hregB ℓ hℓB W' L' hjB Ω' t q hq'
+  exact exists_levelPowerConjugacy_of_chart f j b c hcomm s t p A₀ A e ℓ hu₁ hx₁
+    hu hu₀m huX htrivL htrivX q lift tame g n
 
 /-- The three arithmetic inputs suffice for the exact quasi-unipotence proposition. -/
 theorem abelianInertiaQuasiUnipotent_of_arithmetic

@@ -26,9 +26,10 @@ splitting. The image \(K^*=D.\mathrm{lift.range}\) is compact by continuity
 of the section on \(K\) and open by the local splitting topology. These
 properties are proved by `IsKPNormalizedIntegralSplitData.compact_open`.
 
-The homomorphism `kpTorusCoordinates` extracts the linear block determinants
-of the singleton Levi and hence the actual diagonal entries of the
-projection. Put
+The homomorphism `torusUnits`, also denoted by `kpTorusCoordinates` in
+the principal series, gives the diagonal entries of the projection.
+`diagonalUnits_kpTorusCoordinates` expresses `torusDiagonal_torusUnits`
+using the diagonal matrix constructor `diagonalUnits`. Put
 \[
  \Gamma_1=\mathcal O_F^\times(F^\times)^n,
  \qquad \Gamma_2=\mathcal O_F^\times(F^\times)^{\,n/\gcd(n,r-1+2rc)} .

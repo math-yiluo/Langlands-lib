@@ -378,8 +378,8 @@ private theorem quotientRingEquivOfRingEquiv_mk
       Ideal.Quotient.mk J (e r) :=
   rfl
 
-/-- A prime contracting to `I` along `f` and whose quotient receives an isomorphism from `R ⧸ I`
-compatible with `f` is the extension of `I`. -/
+/-- If the map induced by `f` from `R ⧸ I` to `S ⧸ J` is an isomorphism for `J = I.map f`,
+then every prime of `S` contracting to `I` along `f` equals `J`. -/
 private theorem prime_eq_map_of_quotientEquiv
     {R S : Type u} [CommRing R] [CommRing S]
     (f : R →+* S) (I : Ideal R) (J : Ideal S)

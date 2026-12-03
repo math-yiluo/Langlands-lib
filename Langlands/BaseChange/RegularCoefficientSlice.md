@@ -7,11 +7,13 @@ coefficients of `γ` in `F^n` and a continuous perturbation on that neighborhood
 with values in `GL_n(F)`.
 
 In a fixed cyclic basis of `γ`, a tuple of characteristic coefficients gives a
-companion matrix. Multiplication by the class of `X` in the monic polynomial
-quotient identifies its characteristic polynomial. The entries are constant
-except for the last column, which consists of the negatives of the input
-coefficients. Conjugating back to the original basis gives a continuous family
-of matrices that takes the value `γ` at its original coefficients.
+companion matrix. `charpoly_charpolyActionMatrix` computes its characteristic
+polynomial by identifying the action with multiplication by the class of
+`X` in the monic polynomial quotient. The entries are constant except for
+the last column, which consists of the negatives of the input coefficients.
+This proves `continuous_charpolyActionMatrix`. Conjugating back to the original
+basis gives a continuous family of matrices that takes the value `γ` at its
+original coefficients.
 
 Apply the implicit function theorem to the map that conjugates the fixed
 matrix times the `l`-th power of a polynomial perturbation of the identity.

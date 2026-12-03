@@ -109,12 +109,15 @@ relation.
 ## Final assembly (section `Final`)
 
 - `wordPerm_eq_of_root` identifies indices from roots.
-- `wordBraids_of_partnerUnique`: normal data and `PartnerUnique P G i` give `WordBraids P b u`.
-  In each type it applies `wordBase_braid` with these inputs:
+- `wordBase_braids_of_partnerUnique`: normal data and `PartnerUnique P G i` give equality
+  of the two alternating products of simple Weyl points at the braid length. In each type
+  it applies `wordBase_braid` with these inputs:
   - `A₁ × A₁`: T1;
   - `A₂`: `conj_a2`;
   - `B₂`: `conj_b2`, for `c` short or for `j` short;
   - `G₂`: `conj_g2`, for `c` short or for `j` short.
+- `wordBraids_of_partnerUnique`: `wordConj_congr_of_wordBase` turns the equality of
+  point products into `WordBraids P b u`.
 - `IsNormalSimpleData.wordConj_weylFamily_simple`: `wordConj P u [c] (v c) = v (-c)` for simple
   `c`.
 - `weylConjugationRelations_of_partner`: normal data `u` for `G` and `u'` for `H` with the same

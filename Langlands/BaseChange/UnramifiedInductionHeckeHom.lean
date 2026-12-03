@@ -20,19 +20,6 @@ attribute [local instance] heckeFieldTopology heckeFieldValuativeRel heckeFieldL
   heckeGeneralLinearTopology heckeGeneralLinearTopologicalGroup heckeGeneralLinearT2
   heckeGeneralLinearMeasurable heckeGeneralLinearBorel
 
-private theorem exists_inducedSpectrum {d rG rH : ℕ} (hd : 0 < d)
-    (hn : rG + 1 = (rH + 1) * d) (t : Eigenvalues (rH + 1)) :
-    ∃ s : Eigenvalues (rG + 1),
-      s.eulerPolynomial = Polynomial.expand ℂ d t.eulerPolynomial := by
-  let P := Polynomial.expand ℂ d t.eulerPolynomial
-  have hP : P.eval 0 = 1 := by
-    rw [← Polynomial.coeff_zero_eq_eval_zero, Polynomial.coeff_expand hd]
-    simp [Polynomial.coeff_zero_eq_eval_zero]
-  have hrank : P.natDegree = rG + 1 := by
-    simpa [P, Polynomial.natDegree_expand] using hn.symm
-  obtain ⟨s, hs⟩ := Eigenvalues.exists_eulerPolynomial P hP
-  exact ⟨Sym.cast hrank s, hs⟩
-
 private def dividedIndex {d rG rH : ℕ} (hd : 0 < d)
     (hn : rG + 1 = (rH + 1) * d) (i : Fin (rG + 2)) : Fin (rH + 2) :=
   ⟨i.val / d, by
@@ -115,7 +102,7 @@ theorem unramifiedInductionHeckeHom : UnramifiedInductionHeckeHomStatement.{u, v
     by_contra! h
     rw [Nat.eq_zero_of_le_zero h, Nat.mul_zero] at hn
     exact Nat.succ_ne_zero _ hn
-  choose s hs using exists_inducedSpectrum hd hn
+  choose s hs using exists_expandedEulerPolynomial hd hn
   obtain ⟨hexF, _⟩ := satakeCharacter.{u} p F rG
   obtain ⟨hexE, hsepE⟩ := satakeCharacter.{v} p E rH
   choose ωF hF using hexF

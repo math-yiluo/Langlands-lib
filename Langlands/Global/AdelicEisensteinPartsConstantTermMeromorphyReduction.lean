@@ -16,12 +16,13 @@ import Langlands.Analysis.Meromorphic.SurjectiveParameterPullback
 
 /-! # Meromorphy of the constant terms of the main part and the remainder
 
-`EisensteinPartsConstantTermMeromorphyStatement` follows from
-`RelativeEisensteinConstantTermMeromorphyStatement`, the meromorphy of the constant terms of
-continued relative Eisenstein series. The main part `M_Q(λ)` is a finite combination
-`∑ coeff(λ) • Erel(w λ)` of continued relative Eisenstein series composed with surjective linear
-parameter maps; the remainder is `E(λ)_Q − M_Q(λ)`, and the constant term along `R ⊆ Q` of
-`E(λ)_Q` is that of `E(λ)` (transitivity), which is meromorphic by
+`RelativeEisensteinConstantTermMeromorphyStatement` gives a common holomorphy domain for
+the constant terms of the main part and the remainder. The imaginary-domain statement
+`EisensteinPartsConstantTermMeromorphyStatement` follows by checking membership there. The
+main part `M_Q(λ)` is a finite combination `∑ coeff(λ) • Erel(w λ)` of continued relative
+Eisenstein series composed with surjective linear parameter maps. The remainder is
+`E(λ)_Q − M_Q(λ)`. By transitivity, the constant term along `R ⊆ Q` of `E(λ)_Q` is that of
+`E(λ)`, which is meromorphic by
 `EisensteinFamilyConstantTerm.eisensteinFamily_constantTerm`. -/
 
 noncomputable section
@@ -77,23 +78,153 @@ theorem constantTerm_finsetSum_of_integrable {κ : Type*} (s : Finset κ)
 
 end StandardParabolicFamily
 
-/-- **Reduction of the meromorphy of the constant terms of the main part and the remainder.**
-The meromorphy of the constant terms of continued relative Eisenstein series
-(`RelativeEisensteinConstantTermMeromorphyStatement`) implies
-`EisensteinPartsConstantTermMeromorphyStatement`. -/
-def EisensteinPartsConstantTermMeromorphyReductionStatement : Prop :=
-  RelativeEisensteinConstantTermMeromorphyStatement →
-    EisensteinPartsConstantTermMeromorphyStatement
+open scoped Classical in
+/-- The constant terms of the Eisenstein main part and remainder are meromorphic in
+coordinates on one holomorphy domain for each standard pair `R ≤ Q`. The domain contains
+each parameter of `DE ∩ DM` whose images under the Weyl parameter maps belong to the
+relative domains for all indices with inducing parabolic contained in `Q`. Each relative
+family is pointwise meromorphic in coordinates and agrees with the absolutely summable
+relative series at sufficiently regular intrinsic parameters. -/
+def EisensteinPartsConstantTermMeromorphyOnCommonDomainStatement : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (G : GroupScheme (Spec (CommRingCat.of F)))
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom]
+    (T : CommGroupScheme (Spec (CommRingCat.of F))) (i : T.toGrp ⟶ G) [Mono i.hom.hom.left]
+    (ν : cocharacterLattice T) (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
+    (hν : IsGenericCocharacter i ν),
+  letI : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
+  let 𝓕 := StandardParabolicFamily.ofMaximalSplitTorus hG i hi ν hν
+  let idx : ArthurTruncation.StandardIndex hG hi ν → StandardIndex F G i ν := fun S =>
+    ⟨S.roots, fun _ hα => (mem_simpleFinset hG hi).mp (Finset.mem_powerset.mp S.2 hα)⟩
+  ∀ (K : Subgroup (AdelicGroupPoints F G)), IsMaximalCompactSubgroup F G K →
+  ∀ (hK : ∀ S : ArthurTruncation.StandardIndex hG hi ν,
+      IsIwasawaCompact (Standard.parabolicHom i ν S.roots) K),
+    (∀ L : StandardIndex F G i ν, IsMaximalCompactSubgroup F (𝓕.M L)
+      (K.comap (map F (𝓕.M L) G (𝓕.l L ≫ 𝓕.p L)).toMonoidHom)) →
+  ∀ (D : RelativeRootReflectionData i),
+  ∀ {N d : ℕ} (rho : MatrixRepresentation G (Fin N))
+    (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (hcalc : AdelicDifferentialCommutator F G hsmooth),
+    IsClosedSubgroup rho →
+  ∀ (π : ∀ S : ArthurTruncation.StandardIndex hG hi ν,
+      Standard.parabolicScheme i ν S.roots ⟶ Standard.leviScheme i ν S.roots),
+    (∀ S : ArthurTruncation.StandardIndex hG hi ν,
+      Standard.leviToParabolic i ν S.roots ≫ π S = 𝟙 (Standard.leviScheme i ν S.roots)) →
+  ∀ (J : ArthurTruncation.StandardIndex hG hi ν) (q : ℕ) (v : Fin q → AdelicGroupPoints F G → ℂ)
+    (b : Fin q → ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots) → ℂ)
+    (E : ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots) →
+      AdelicGroupPoints F G → ℂ)
+    (DE : Set (ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots))),
+    (∀ l, IsSquareIntegrableInducedForm K (hK J).isCompact rho hsmooth hcalc
+      (Standard.parabolicHom i ν J.roots) (Standard.unipotentToParabolic i ν J.roots)
+      (Standard.leviToParabolic i ν J.roots) (v l)) →
+    (∀ l, IsMeromorphicInCoordinatesOn (b l) Set.univ) →
+    (∀ g, IsMeromorphicInCoordinatesOn (fun lam => E lam g) DE) →
+    (∃ R : ℝ, ∀ lam, IsStandardRegularParameter D J.roots R lam → ∀ g,
+      E lam g = ∑ l, b l lam * (hK J).eisensteinSeries (v l) lam g) →
+  ∀ (Ω : ArthurTruncation.StandardIndex hG hi ν → Type)
+    [∀ S : ArthurTruncation.StandardIndex hG hi ν, Fintype (Ω S)]
+    (w : ∀ S : ArthurTruncation.StandardIndex hG hi ν, Ω S →
+      (Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X))
+    (cw : ∀ S : ArthurTruncation.StandardIndex hG hi ν, Ω S →
+      (Standard.leviScheme i ν S.roots ⟶ Standard.leviScheme i ν J.roots)),
+    (∀ (S : ArthurTruncation.StandardIndex hG hi ν) t,
+      IsWeylConjugation (Standard.parabolicHom i ν J.roots)
+        (Standard.leviToParabolic i ν J.roots) (Standard.parabolicHom i ν S.roots)
+        (Standard.leviToParabolic i ν S.roots) (w S t) (cw S t)) →
+    (∀ S : ArthurTruncation.StandardIndex hG hi ν, Function.Injective
+      (fun t => weylParameter (Standard.leviToParabolic i ν J.roots) (cw S t) (π S))) →
+    (∀ S : ArthurTruncation.StandardIndex hG hi ν,
+      ∀ σ ∈ weylParameterSet (Standard.parabolicHom i ν J.roots)
+        (Standard.leviToParabolic i ν J.roots) (Standard.parabolicHom i ν S.roots)
+        (Standard.leviToParabolic i ν S.roots) (π S),
+      ∃ t, weylParameter (Standard.leviToParabolic i ν J.roots) (cw S t) (π S) = σ) →
+  ∀ (k : ℕ)
+    (ψ : ∀ S : ArthurTruncation.StandardIndex hG hi ν, Ω S → Fin k → AdelicGroupPoints F G → ℂ)
+    (coeff : ∀ S : ArthurTruncation.StandardIndex hG hi ν, Ω S → Fin k →
+      ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots) → ℂ)
+    (DM : Set (ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots))),
+    (∀ (S : ArthurTruncation.StandardIndex hG hi ν) t a,
+      IsSquareIntegrableInducedForm K (hK S).isCompact rho hsmooth hcalc
+      (Standard.parabolicHom i ν S.roots) (Standard.unipotentToParabolic i ν S.roots)
+      (Standard.leviToParabolic i ν S.roots) (ψ S t a)) →
+    (∀ (S : ArthurTruncation.StandardIndex hG hi ν) t a,
+      IsMeromorphicInCoordinatesOn (coeff S t a) DM) →
+    (∀ (S : ArthurTruncation.StandardIndex hG hi ν) t, ∃ R : ℝ,
+      ∀ lam, IsStandardRegularParameter D J.roots R lam → ∀ g,
+      ∑ l, b l lam * (hK J).intertwiningOperator (hK S)
+          (Standard.unipotentToParabolic i ν J.roots)
+          (Standard.leviToParabolic i ν J.roots) (Standard.unipotentToParabolic i ν S.roots)
+          (cw S t) (π S) (w S t) (v l) lam g =
+        ∑ a, coeff S t a lam * ψ S t a g) →
+  let Δ0 := simpleFinset ν hG hi
+  let wpar (S : ArthurTruncation.StandardIndex hG hi ν) (t : Ω S) :
+      ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots) →ₗ[ℂ]
+        ComplexCharacterParameter F (Standard.parabolicScheme i ν S.roots) :=
+    weylParameter (Standard.leviToParabolic i ν J.roots) (cw S t) (π S)
+  let IsReduced (SQ : Finset (characterLattice T)) (S : ArthurTruncation.StandardIndex hG hi ν)
+      (t : Ω S) : Prop :=
+    ∀ α ∈ SQ \ S.1, ∀ lam' : ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots),
+      IsStandardRegularParameter D J.roots 0 lam' →
+      0 < pair T (restrictToTorus F i ν S.roots (parameterRealPart F _ (wpar S t lam')))
+        (corootVector D α)
+  ∀ (Erel : Finset (characterLattice T) → ∀ S : ArthurTruncation.StandardIndex hG hi ν,
+      Ω S → Fin k → ComplexCharacterParameter F (Standard.parabolicScheme i ν S.roots) →
+        AdelicGroupPoints F G → ℂ)
+    (DR : Finset (characterLattice T) → ∀ S : ArthurTruncation.StandardIndex hG hi ν,
+      Ω S → Fin k → Set (ComplexCharacterParameter F (Standard.parabolicScheme i ν S.roots))),
+    (∀ (SQ : Finset (characterLattice T)) (S : ArthurTruncation.StandardIndex hG hi ν) (t : Ω S)
+        (a : Fin k) (hLJ : idx S ≤ 𝓕.finsetIndex SQ),
+      (∀ g, IsMeromorphicInCoordinatesOn (fun mu => Erel SQ S t a mu g) (DR SQ S t a)) ∧
+      (∃ R : ℝ, ∀ mu : ComplexCharacterParameter F (𝓕.P (idx S)),
+        (⟨⟨(𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).T,
+            (𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).i,
+            (𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).ν,
+            (𝓕.intrinsicStandardIndex (𝓕.finsetIndex SQ) (idx S) hLJ).val,
+            (𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).f
+              (𝓕.intrinsicStandardIndex (𝓕.finsetIndex SQ) (idx S) hLJ)⟩,
+          (𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).isCompatible
+            (𝓕.intrinsicStandardIndex (𝓕.finsetIndex SQ) (idx S) hLJ)⟩ :
+          ParabolicRootPresentation
+            ((𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).p
+              (𝓕.intrinsicStandardIndex (𝓕.finsetIndex SQ) (idx S) hLJ))
+            ((𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).l
+              (𝓕.intrinsicStandardIndex (𝓕.finsetIndex SQ) (idx S) hLJ))
+            ((𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).a
+              (𝓕.intrinsicStandardIndex (𝓕.finsetIndex SQ) (idx S) hLJ))).IsRegularParameter
+            ((𝓕.intrinsicStandardFamily (𝓕.finsetIndex SQ)).isCompatible
+              (𝓕.intrinsicStandardIndex (𝓕.finsetIndex SQ) (idx S)
+                hLJ)).splitComponent.1.isSplitSubtorus.1
+            𝓕.maximalSplit.isSplitSubtorus.1 R (𝓕.intrinsicNestedParameterEquiv hLJ mu) →
+          ∀ np : NestedLeviParabolic 𝓕 (idx S) (𝓕.finsetIndex SQ),
+            np.HasSummableRelativeSeries ((hK S).parameterTwist (ψ S t a) mu) ∧
+            Erel SQ S t a mu = np.relativeEisensteinSeries ((hK S).parameterTwist (ψ S t a) mu))) →
+  let φM (SQ : Finset (characterLattice T))
+      (lam : ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots)) :
+      AdelicGroupPoints F G → ℂ :=
+    ∑ S : ArthurTruncation.StandardIndex hG hi ν,
+      ∑ t ∈ Finset.univ.filter (fun t : Ω S => S.1 ⊆ SQ ∧ IsReduced SQ S t),
+        ∑ a, coeff S t a lam • Erel SQ S t a (wpar S t lam)
+  let φE (SQ : Finset (characterLattice T))
+      (lam : ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots)) :
+      AdelicGroupPoints F G → ℂ :=
+    𝓕.constantTerm (𝓕.finsetIndex SQ) (E lam) - φM SQ lam
+  ∀ SQ ∈ Δ0.powerset, ∀ S : StandardIndex F G i ν, S ≤ 𝓕.finsetIndex SQ →
+    ∃ D' : Set (ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots)),
+      (∀ lam ∈ DE ∩ DM,
+        (∀ (S' : ArthurTruncation.StandardIndex hG hi ν) (t : Ω S') (a : Fin k),
+          idx S' ≤ 𝓕.finsetIndex SQ → wpar S' t lam ∈ DR SQ S' t a) → lam ∈ D') ∧
+      ∀ g, IsMeromorphicInCoordinatesOn (fun lam => 𝓕.constantTerm S (φM SQ lam) g) D' ∧
+        IsMeromorphicInCoordinatesOn (fun lam => 𝓕.constantTerm S (φE SQ lam) g) D'
 
 set_option maxHeartbeats 1600000 in
-/-- The constant terms of the main part and the remainder are meromorphic once those of the
-continued relative Eisenstein series are. -/
-theorem eisensteinPartsConstantTermMeromorphyReduction :
-    EisensteinPartsConstantTermMeromorphyReductionStatement := by
+/-- Relative constant-term meromorphy gives a common holomorphy domain for the two parts. -/
+theorem eisensteinPartsConstantTermMeromorphyOnCommonDomain
+    (hB : RelativeEisensteinConstantTermMeromorphyStatement) :
+    EisensteinPartsConstantTermMeromorphyOnCommonDomainStatement := by
   classical
-  intro hB F _ _ G _ _ T i _ ν hG hi hν 𝓕 idx K hKmax hK hKlevi D N d rho hsmooth hcalc
+  intro F _ _ G _ _ T i _ ν hG hi hν 𝓕 idx K hKmax hK hKlevi D N d rho hsmooth hcalc
     hrho π hπ J q v b E DE hv hb hE hER Ω _ w cw hw hinj hsurj k ψ coeff DM hψ hcoeff hexp
-    Kinf Δ0 wpar IsReduced Erel DR hErel φM φE SQ hSQ S hS
+    Δ0 wpar IsReduced Erel DR hErel φM φE SQ hSQ S hS
   have instAff' : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
   have hfinJ : FiniteDimensional ℂ
       (ComplexCharacterParameter F (Standard.parabolicScheme i ν J.roots)) := (hE 1).1
@@ -183,7 +314,7 @@ theorem eisensteinPartsConstantTermMeromorphyReduction :
         (DR SQ S' t a) := by
     intro S' t a hsub
     have hLJ := hle S' hsub
-    obtain ⟨-, hmer, ⟨R, hR⟩, -⟩ := hErel SQ S' t a hLJ
+    obtain ⟨hmer, R, hR⟩ := hErel SQ S' t a hLJ
     let np := (standardNestedLeviParabolic 𝓕 (idx S') J' hLJ).some
     have h := hB F G 𝓕 (idx S') J' hLJ np K (hK S') hKmin hKmax hKlevi rho hsmooth hrho
       (ψ S' t a) (hψ S' t a) (Erel SQ S' t a) (DR SQ S' t a) hmer
@@ -301,12 +432,39 @@ theorem eisensteinPartsConstantTermMeromorphyReduction :
     change 𝓕.constantTerm S (𝓕.constantTerm J' (E lam) - _) g = _
     rw [𝓕.constantTerm_sub_of_integrable hct1 (hsplit lam hlam).1, Pi.sub_apply, htrans,
       (hsplit lam hlam).2]
-  /- Conclusion. -/
-  refine ⟨D', fun x hx => ⟨hx.1, mem_iInter.mpr fun y hy => ⟨hx.2, ?_⟩⟩, ?_⟩
-  · rw [show wpar y.1 y.2.1 (imaginaryParameter F _ x) = imaginaryParameter F _
-        (realWeylParameter (Standard.leviToParabolic i ν J.roots) (cw y.1 y.2.1) (π y.1) x) from
-      weylParameter_imaginaryParameter _ _ _ x]
-    exact (hErel SQ y.1 y.2.1 y.2.2 (hle y.1 hy)).1 ⟨_, rfl⟩
+  refine ⟨D', ?_, ?_⟩
+  · intro lam hlam hrelative
+    exact ⟨hlam.1, mem_iInter.mpr fun y hy =>
+      ⟨hlam.2, hrelative y.1 y.2.1 y.2.2 (hle y.1 hy)⟩⟩
   · exact key _ fun S' t ht => (Finset.mem_filter.mp ht).2.1
+
+/-- **Reduction of the meromorphy of the constant terms of the main part and the remainder.**
+The meromorphy of the constant terms of continued relative Eisenstein series
+(`RelativeEisensteinConstantTermMeromorphyStatement`) implies
+`EisensteinPartsConstantTermMeromorphyStatement`. -/
+def EisensteinPartsConstantTermMeromorphyReductionStatement : Prop :=
+  RelativeEisensteinConstantTermMeromorphyStatement →
+    EisensteinPartsConstantTermMeromorphyStatement
+
+set_option maxHeartbeats 1600000 in
+/-- The relative-domain hypotheses place the required imaginary points in the common domain. -/
+theorem eisensteinPartsConstantTermMeromorphyReduction :
+    EisensteinPartsConstantTermMeromorphyReductionStatement := by
+  classical
+  intro hB F _ _ G _ _ T i _ ν hG hi hν 𝓕 idx K hKmax hK hKlevi D N d rho hsmooth hcalc
+    hrho π hπ J q v b E DE hv hb hE hER Ω _ w cw hw hinj hsurj k ψ coeff DM hψ hcoeff hexp
+    Kinf Δ0 wpar IsReduced Erel DR hErel φM φE SQ hSQ S hS
+  obtain ⟨D', hcontains, hct⟩ :=
+    eisensteinPartsConstantTermMeromorphyOnCommonDomain hB F G T i ν hG hi hν K hKmax hK
+      hKlevi D rho hsmooth hcalc hrho π hπ J q v b E DE hv hb hE hER Ω w cw hw hinj hsurj
+      k ψ coeff DM hψ hcoeff hexp Erel DR
+      (fun SQ S' t a hLJ => by
+        obtain ⟨-, hmer, hreg, -⟩ := hErel SQ S' t a hLJ
+        exact ⟨hmer, hreg⟩) SQ hSQ S hS
+  refine ⟨D', fun x hx => hcontains _ hx ?_, hct⟩
+  intro S' t a hLJ
+  exact (hErel SQ S' t a hLJ).1
+    ⟨realWeylParameter (Standard.leviToParabolic i ν J.roots) (cw S' t) (π S') x,
+      (weylParameter_imaginaryParameter _ _ _ x).symm⟩
 
 end Langlands.Global

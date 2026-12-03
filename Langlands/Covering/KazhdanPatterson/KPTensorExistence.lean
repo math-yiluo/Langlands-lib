@@ -93,17 +93,6 @@ private theorem centralCharacterCompatible_of_surjective
   obtain ⟨v, rfl⟩ := hq w
   rw [← q.isIntertwining _ _ ⟨z, hz⟩ v, hω z hz v, map_smul]
 
-/-- On coinduction, a central element of the inducing subgroup retains its scalar action. -/
-private theorem coind_apply_eq_smul_of_central {G V : Type*} [Group G]
-    [AddCommGroup V] [Module ℂ V] {K : Subgroup G} (ρ : Representation ℂ K V)
-    (z : K) (hcomm : ∀ y : G, y * z = z * y) (a : ℂ) (ha : ∀ v, ρ z v = a • v)
-    (f : coindV K.subtype ρ) : ρ.coind K.subtype (z : G) f = a • f := by
-  apply Subtype.ext
-  funext y
-  change f.1 (y * z) = a • f.1 y
-  rw [hcomm y]
-  exact (f.2 z y).trans (ha (f.1 y))
-
 /-- Composing with extension by zero gives an intertwiner into the restricted coinduction.
 Evaluation at one recovers the first map. -/
 private theorem exists_intertwining_coind_of_ne_zero
@@ -212,7 +201,7 @@ theorem exists_isGenuineMetaplecticTensorProduct [Countable A]
     let zK : K := Subgroup.inclusion (le_sup_left.trans hNK) z'
     have hcomm (y : leviPreimage B σ) : y * (zK : leviPreimage B σ) = zK * y :=
       Subtype.ext (Subgroup.mem_center_iff.mp z.property y.val)
-    exact coind_apply_eq_smul_of_central ρ zK hcomm (ω z : ℂ) (fun w =>
+    exact coind_apply_eq_smul_of_center K ρ zK (Subgroup.mem_center_iff.mpr hcomm) (ω z : ℂ) (fun w =>
       (LinearMap.congr_fun (DFunLike.congr_fun hres (Subgroup.inclusion le_sup_left z')) w).trans
         (coveredLeviCentralExtension_center B e σ _ ε ω τ₀ hcompat z' w)) v
   · obtain ⟨f, hf⟩ := exists_intertwining_coind_of_ne_zero (le_sup_right.trans hNK)

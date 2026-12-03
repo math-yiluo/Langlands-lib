@@ -67,7 +67,7 @@ In namespace `Langlands.Geometry.Building.ValuedUnitaryRootGroupCoordinates`:
   is obtained by applying first `(unitaryRationalPointsEquiv E L).symm`, which gives the
   `E`-point of `X = U_{L/E}` with parameter `p`, and then
   `(AffineWeil.sectionsEquiv K E U_{L/E}).symm`, which gives the corresponding `K`-point of
-  `R_{E/K} X`. The equality holds by `rfl`.
+  `R_{E/K} X`.
 
 In namespace `Langlands.Geometry.Building.ValuedUnitaryHeisenbergCoordinates`:
 
@@ -160,21 +160,23 @@ structure.
   `exists_fieldPoint_iff` and the block characterization its coordinate point lies in the
   block. It lies in `U_{2a}(K)` by `mem_rootGroupPoints_double_iff`, because `p₀.first = 0`,
   and the first statement concludes.
-- `quad_correctionCoeff` expands the bilinear form on `u = Σ (A u)_s A⁻¹(δ_s)`
-  (`UnitaryChartUpgrade.bilin_sum_smul`).
-- `parameterPoint_comp_retraction`: by `IsChart`, `ψ` sends `Q.parameterPoint (u, v)` to the
-  point `incl(B v + H(u, u)) · sec(A u)` of `Q.U`. By
-  `chartPoint_comp_retraction_comp_inclusion'`, applying the retraction and then `incl` to this
-  chart point gives `incl` of the point of `Q.U₂` with vector
-  coordinates `B v + H(u, u) + quad c (A u)`, and
+- `pointsEquiv_symm_eq` uses `MulEquiv.symm_trans_apply` for the composite of the section
+  equivalence of the Weil restriction and the unitary parameter equivalence.
+- `correctionForm` specifies `K` for both scalar roles of `LinearMap.compr₂` in composing the
+  chart map `B` with the bilinear map `(y, y') ↦ t y σ(y')`.
+- `quad_correctionCoeff` maps the standard basis of `K^d` back along `A⁻¹` using `Basis.map`.
+  The coordinate expansion `u = Σ (A u)_s A⁻¹(δ_s)` follows from `Basis.sum_repr`.
+  `UnitaryChartUpgrade.bilin_sum_smul` evaluates the bilinear form on this expansion.
+- The parameter-point comparison transports `IsChart` along `pointsEquiv_symm_eq`, so `ψ`
+  sends `Q.parameterPoint (u, v)` to `incl(B v + H(u, u)) · sec(A u)`.
+  For `parameterPoint_comp_retraction`, compose this equality with the retraction and
+  inclusion. The formula `chartPoint_comp_retraction_comp_inclusion'` then gives `incl`
+  of the point of `Q.U₂` with vector coordinates `B v + H(u, u) + quad c (A u)`. Here
   `quad c (A u) = -(H(u, u) + B(t u σ(u)))` by `quad_correctionCoeff` and
   `correctionForm_apply`; linearity of `B` gives `B(v - t u σ(u))`.
 - `parameterPoint_of_first_eq_zero`: by `IsChart` and `u = 0`, the chart point is
   `incl(B v) · sec(0)`, and `sec(0)` is the identity (`one_sec`).
-- `map_parameterPoint_comp_jU` is the field `comp_eq : ψ ≫ j_U = P.inclusion` of `Q`.
+- `map_parameterPoint_comp_jU` applies the field `comp_eq : ψ ≫ j_U = P.inclusion` of `Q`
+  to a rational point using functoriality of the point map.
 - `retraction_comp_eq` chains these equalities with `congrArg`, and `retraction_mem_filtration`
   combines it with `exists_central_mem_filtration`.
-
-Several steps are written as explicit equality chains instead of rewrites. Rewriting in goals
-that contain the retraction or points of `R_{E/K} U_{L/E}` makes Lean compare unrelated
-morphisms by unfolding, which does not finish in reasonable time.

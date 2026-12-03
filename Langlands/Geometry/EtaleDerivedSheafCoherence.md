@@ -6,6 +6,8 @@ transports the existing derived global-section laws to actual coefficient
 sheaves and ordinary small-etale cohomology, and constructs natural
 successive pullbacks at both levels.
 
+The singleton comparisons use the component formulas for normalized derived functors in `DerivedSingletonComparison`. The identity laws for sheaves and cohomology are in `EtaleDerivedPullbackIdentityOnSheaves`. The corresponding composition calculations on singletons and derived sections are in `EtaleDerivedSingletonComposition` and `EtaleDerivedSheafPullbackComposition`. This module imports those laws and applies the componentwise extensionality formula `FunctorPullbackComparison.composite_eq_of_app` to the two successive pullback transformations.
+
 ## Parameters and notation
 
 Let `X`, `Z`, and `V` be schemes in `Scheme.{u}`, let `f : Z ⟶ X` and
@@ -74,15 +76,13 @@ its preimage-isomorphism formulas give the proved unbounded identity.
 bounded-below derived objects and `plusSingleIso`. The order is geometric
 pullback along `f`, then along `g`, corresponding to `g ≫ f`.
 
-The unbounded proof uses the existing complex-representative formula for
-`functorComp`, the actual localization-factor formula for each singleton
-comparison, and Mathlib's composition/natural-transformation formulas for
-`singleMapHomologicalComplex`. Naturality of the localization factor for
-`L_g` at the singleton-complex comparison for `L_f` identifies the remaining
-maps. Functoriality, cancellation of isomorphism components, and preservation
-of identities finish the equation. A finite local heartbeat limit is used
-for checking this proof. The bounded-below proof again uses faithful
-inclusion and its preimage-isomorphism formulas.
+The unbounded proof specializes `DerivedSingletonComparison.comp_hom_app_single`
+to the three geometric inverse-image functors, using `inverseImageComp R f g`
+for the coefficient comparison and `functorComp_hom_app_Q R f g` for its
+normalization on complexes. The general formula uses naturality of the
+localization factor for the second functor at the first singleton comparison.
+The bounded-below proof applies the faithful inclusion and computes the images
+of the comparison isomorphisms using the preimage-isomorphism formulas.
 
 ## Derived sections of coefficient sheaves
 

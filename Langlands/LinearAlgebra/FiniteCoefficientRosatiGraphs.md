@@ -1,0 +1,3 @@
+# Rosati forms from a coefficient-natural family of graphs
+
+A square-zero graph parameter becomes a bilinear form when the second coordinate space is paired perfectly with the first. If a family of graph submodules is stable under every linear coefficient map, membership is equivalent to membership of all its coordinate projections in the one-coefficient submodule. Symmetry and Rosati balance of a coefficient-valued bilinear form are also detected by all its projections. Thus one cross pairing giving the comparison for a single coefficient suffices for the family, including the zero coefficient space. Postcomposition on forms is the effect of applying the coefficient map to the graph parameter.

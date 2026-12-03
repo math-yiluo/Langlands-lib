@@ -2,6 +2,7 @@ import Langlands.Covering.KazhdanPatterson.KPPrincipalSeriesWeyl
 import Langlands.Covering.KazhdanPatterson.KPRootPowerCharacter
 import Langlands.Covering.KazhdanPatterson.CoveredLeviPowerIndex
 import Langlands.Covering.KazhdanPatterson.TorusMaximalIsotropic
+import Langlands.Covering.KazhdanPatterson.TorusPreimageHeisenberg
 import Langlands.Group.GL.IntegralSubgroup
 import Langlands.KTheory.HilbertNormResiduePairing
 
@@ -51,24 +52,17 @@ theorem IsKPNormalizedIntegralSplitData.compact_open
   have h := D.isOpenEmbedding_lift
   exact ⟨isCompact_range h.continuous, h.isOpen_range⟩
 
-/-- The actual diagonal coordinates of the projected element of the covered torus. -/
-def kpTorusCoordinates : leviPreimage (BlockShape.singletons r) σ →* (Fin r → Fˣ) :=
-  let B := BlockShape.singletons r
-  MonoidHom.pi (fun i => GeneralLinear.determinant.comp
-    ((Pi.evalMonoidHom _ i).comp (coveredLeviBlockProjection B σ)))
+/-- The projected diagonal coordinates of the covered torus used for principal series. -/
+abbrev kpTorusCoordinates : leviPreimage (BlockShape.singletons r) σ →* (Fin r → Fˣ) :=
+  torusUnits σ
 
 omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] in
 theorem diagonalUnits_kpTorusCoordinates (x : leviPreimage (BlockShape.singletons r) σ) :
     diagonalUnits (kpTorusCoordinates σ x) = projection σ x.val := by
-  let B := BlockShape.singletons r
-  let m := coveredLeviBlockProjection B σ x
-  change diagonalUnits (BlockShape.singletonLeviUnits F m) = _
-  rw [← leviEmbedding_coveredLeviBlockProjection B σ x]
-  change diagonalUnits (BlockShape.singletonLeviUnits F m) = B.leviEmbedding F m
-  apply Units.ext
-  rw [← GeneralLinear.BlockShape.singletonLevi_singletonLeviUnits F m,
-    GeneralLinear.BlockShape.leviEmbedding_singletonLevi_val, GeneralLinear.Iwasawa.diagonalUnits_val]
-  simp
+  calc
+    _ = torusDiagonal F r (torusUnits σ x) :=
+      Units.ext (BlockShape.leviEmbedding_singletonLevi_val F (torusUnits σ x)).symm
+    _ = _ := torusDiagonal_torusUnits σ x
 
 /-- The prescribed tame inducing subgroup from §I.1. The diagonal projection has
     coordinates `δ tᵢ`, with `tᵢ` in `Γ₁` and `δ` in `Γ₂` of Proposition 0.3.1. -/
@@ -77,7 +71,7 @@ def kpTameInducingSubgroup (c : ℤ) : Subgroup (leviPreimage (BlockShape.single
   let Γ₁ := units ⊔ (powMonoidHom n : Fˣ →* Fˣ).range
   let e := n / n.gcd ((r : ℤ) - 1 + 2 * r * c).natAbs
   let Γ₂ := units ⊔ (powMonoidHom e : Fˣ →* Fˣ).range
-  (scalarPiSubgroup Γ₁ Γ₂).comap (kpTorusCoordinates σ)
+  (scalarPiSubgroup Γ₁ Γ₂).comap (torusUnits σ)
 
 /-- The restriction of the power pullback to integral diagonal matrices is trivial. -/
 def IsKPUnramifiedCentralCharacter

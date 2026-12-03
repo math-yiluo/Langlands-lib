@@ -669,14 +669,17 @@ theorem wordPerm_eq_of_root {l : List J} {k k' : J}
     (h : wordReflect P l (P.root k) = P.root k') : Langlands.LinearAlgebra.wordPerm P l k = k' :=
   P.root.injective (by rw [Langlands.LinearAlgebra.root_wordPerm, h])
 
-/-- **Braid relations of the simple Weyl points**, from partner uniqueness. -/
-theorem wordBraids_of_partnerUnique (hd : IsNormalSimpleData i P b W u)
-    (hPU : PartnerUnique P G i) : WordBraids P b u := by
+/-- The two alternating words of the braid length give the same product of simple Weyl points. -/
+theorem wordBase_braids_of_partnerUnique (hd : IsNormalSimpleData i P b W u)
+    (hPU : PartnerUnique P G i) {c j : J} (hc : c ∈ b.support) (hj : j ∈ b.support)
+    (hcj : c ≠ j) :
+    wordBase (P := P) u ((altLetters true (braidLength (P.pairingIn ℤ c j * P.pairingIn ℤ j c))).map
+        (letter c j)) =
+      wordBase (P := P) u ((altLetters false (braidLength (P.pairingIn ℤ c j * P.pairingIn ℤ j c))).map
+        (letter c j)) := by
   classical
   have := hd.rootDatum.finite
   have : P.IsReduced := hd.rootDatum.isReduced
-  intro c hc j hj hcj w
-  apply wordConj_congr_of_wordBase
   have hcs : ∀ x ∈ [c], x ∈ b.support := by simpa using hc
   rcases simple_pair_cases hc hj hcj with ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩ |
       ⟨h1, h2⟩ | ⟨h1, h2⟩ <;>
@@ -730,6 +733,12 @@ theorem wordBraids_of_partnerUnique (hd : IsNormalSimpleData i P b W u)
       (hd.conj_g2 hj hc hcj.symm h2 h1)
     simp only [List.cons_append, List.nil_append] at key
     exact key.symm
+
+/-- The braid relations of the simple Weyl points give the same conjugations. -/
+theorem wordBraids_of_partnerUnique (hd : IsNormalSimpleData i P b W u)
+    (hPU : PartnerUnique P G i) : WordBraids P b u := by
+  intro c hc j hj hcj w
+  exact wordConj_congr_of_wordBase (wordBase_braids_of_partnerUnique hd hPU hc hj hcj) w
 
 /-- The simple Weyl point carries `v_c = u_c` to `v_{-c}`. -/
 theorem IsNormalSimpleData.wordConj_weylFamily_simple

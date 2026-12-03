@@ -1,8 +1,10 @@
 # The tangent lattice of a multipliable root block
 
 For the building data of a connected reductive group with a maximal split
-torus and an integer-valued valuation, `multipliableRootCocharacter` uses the
-coroot of the doubled relative root \(2a\). Its pairing with \(a\) is one.
+torus and an integer-valued valuation, suppose \(a\) and \(2a\) are both
+relative roots. The opposite-factor pairing lets `multipliableRootCocharacter`
+choose an integral cocharacter \(\nu\) with \(\langle 2a,\nu\rangle=2\).
+Bilinearity gives \(\langle a,\nu\rangle=1\).
 In the doubled root group, the valuation of \(2a\) is twice the valuation of
 \(a\). At nonnegative constant depth \(t\), this identifies the intersection
 of \(U_{a,x,t}U_{2a,x,t}\) with \(U_{2a}\) as \(U_{2a,x,t}\).
@@ -18,7 +20,7 @@ sums of the quotient point-to-Lie vectors from \(U_{a,x,t}\) and the vector
 root point-to-Lie vectors from \(U_{2a,x,t}\).
 
 Choose a Heisenberg normal form with weight coordinates. Conjugation by the
-cocharacter of \(2a\) evaluated on a unit preserves both depth factors and
+chosen cocharacter \(\nu\) evaluated on a unit preserves both depth factors and
 scales the chart coordinates by weights one and two. Evaluating it on
 powers of a uniformizer gives points arbitrarily deep in the \(a\)-filtration,
 so a nonzero multiple of every vector coordinate occurs among integral

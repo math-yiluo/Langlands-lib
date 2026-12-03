@@ -16,6 +16,24 @@ universe uG uV uW
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
+section Center
+
+variable {G : Type uG} [Group G] (H : Subgroup G)
+  {V : Type uV} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ H V)
+
+/-- A scalar action of an element of the inducing subgroup that is central in the
+ambient group acts by the same scalar on coinduction. -/
+theorem _root_.Langlands.coind_apply_eq_smul_of_center (z : H) (hz : z.val ∈ Subgroup.center G)
+    (c : ℂ) (hc : ∀ v, ρ z v = c • v) (f : coindV H.subtype ρ) :
+    ρ.coind H.subtype z.val f = c • f := by
+  apply Subtype.ext
+  funext x
+  change f.val (x * z.val) = c • f.val x
+  rw [Subgroup.mem_center_iff.mp hz x]
+  exact (f.property z x).trans (hc (f.val x))
+
+end Center
+
 section ExtendByZero
 
 variable {G : Type uG} [Group G] (H : Subgroup G)

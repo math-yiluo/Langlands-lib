@@ -15,17 +15,24 @@ is taken over an algebraically closed field.
 invertible prime and relative sections giving all prime torsion points over one larger
 finitely generated subalgebra. Arithmetic approximation applied to the larger algebra
 produces a regular local chart, its distinguished parameter, and a comparison trait preserving
-the uniformizer. Naturality along a geometric path transfers exhaustion by sections to the
-chart point. The actual prime torsion action on the chart is therefore trivial. A path also
+the uniformizer. `sections_of_ringPoints` uses the composition law for spectra to express
+the given ring-valued points as sections through the original fibre. The argument for
+`levelMonodromy_trivial_of_chartSections` transfers exhaustion by sections to the chart point
+along a geometric path. It then uses pointed base change to deduce triviality of the
+prime torsion action on the chart. A path also
 compares the original geometric point with the projection of the comparison trait's point.
 The residue field of the chart admits one cyclotomic power by `arithmeticCyclotomicPower`.
 
-At each prime-power level, triviality on prime torsion makes the original and chart action
-images finite prime groups. `weaklyUnramifiedDvrQuotientLift` supplies a loop over the comparison
+`exists_levelPowerConjugacy_of_chart` works with a commuting square of schemes, its two
+pointed maps and the supplied lifting and conjugation properties for finite prime-group
+quotients. At each prime-power level, triviality on prime torsion makes the original and
+chart action images finite prime groups. `weaklyUnramifiedDvrQuotientLift` supplies a loop over the comparison
 trait that has the original loop's value in the original finite image. The tame conjugation
 hypothesis, applied to the chart image, conjugates the image of the chosen loop to its
 \(q\)-th power. The commuting scheme maps and equivariant pointed torsion comparisons identify
 these two chart actions with the actions of the original element and its power.
+`exists_end_conj_of_chart` composes the two residue-linear identifications and uses their
+inverse to bring the chart conjugator back to the original torsion module.
 
 `abelianInertiaQuasiUnipotent_of_arithmetic` combines this implication with the finite-separable
 split-trait reduction and the characteristic-polynomial argument. It concludes the exact

@@ -51,8 +51,20 @@ private theorem steinbergKPCocycle_eq_zero_mul_det
 
 /-- Descending multiplication of separated blocks matches both normalized cocycles.
 The common determinant pairing supplies the twist of the full Levi. -/
-theorem blsBlockFormula : BLSBlockFormulaStatement.{u} := by
-  intro F A _ _ s _ B hc hc' ρ ρ' n hn hA H c hTor hskew hρ hρ' g h
+theorem blsBlockFormula_of_finiteCoefficients :
+  ∀ {F A : Type u} [Field F] [CommGroup A] {s : ℕ} (_ : 0 < s) (B : BlockShape s)
+    (hc : ∀ i, (typeASteinbergProjection (B.size i) F).ker ≤ Subgroup.center (TypeASteinbergGroup (B.size i) F))
+    (hc' : (typeASteinbergProjection s F).ker ≤ Subgroup.center (TypeASteinbergGroup s F))
+    (ρ : ∀ i, (typeASteinbergProjection (B.size i) F).ker →* A) (ρ' : (typeASteinbergProjection s F).ker →* A)
+    (n : ℕ) (hn : (n : F) ≠ 0) (hA : ∀ a : A, a ^ n = 1) (H : Fˣ →* Fˣ →* A) (c : ℤ),
+    (∀ x y, H x y * H y x = 1) →
+    (∀ i α x y, ρ i (typeASteinbergDefect α x y) = H⁻¹ x y) →
+    (∀ α x y, ρ' (typeASteinbergDefect α x y) = H⁻¹ x y) →
+    ∀ g h : B.Levi F,
+      let κ (i : Fin B.length) := steinbergKPCocycle (hc i) (ρ i) n hn hA H 0
+      steinbergKPCocycle hc' ρ' n hn hA H c (B.leviEmbedding F g, B.leviEmbedding F h) =
+        blockLeviCocycle B κ H c (g, h) := by
+  intro F A _ _ s _ B hc hc' ρ ρ' n hn hA H c hskew hρ hρ' g h
   let σ := steinbergKPCocycle hc' ρ' n hn hA H 0
   let κ (i : Fin B.length) := steinbergKPCocycle (hc i) (ρ i) n hn hA H 0
   let β := blockLeviCocycle B κ H 0
@@ -70,8 +82,8 @@ theorem blsBlockFormula : BLSBlockFormulaStatement.{u} := by
       σ (ambientBlock B i x, ambientBlock B i y)
     rw [blockLeviCocycle_single, CentralTwoCocycle.pointwiseMul_apply, determinantTwist_apply, zpow_zero, mul_one,
       ambientBlock_eq_interval]
-    exact (blsBlockRestriction (leviBlockOffset B i) (B.positive i) (leviBlockOffset_add_size_le B i)
-      (hc i) hc' (ρ i) ρ' n hn hA H 0 (hTor i) hskew (hρ i) hρ' x y).symm
+    exact (blsBlockRestriction_of_finiteCoefficients (leviBlockOffset B i) (B.positive i) (leviBlockOffset_add_size_le B i)
+      (hc i) hc' (ρ i) ρ' n hn hA H 0 hskew (hρ i) hρ' x y).symm
   have hcross (i j : Fin B.length) (hij : i ≠ j) (x : GeneralLinear (B.size i) F) (y : GeneralLinear (B.size j) F) :
       β (leviBlockInclusion B i x, leviBlockInclusion B j y) /
         β (leviBlockInclusion B j y, leviBlockInclusion B i x) =
@@ -106,5 +118,32 @@ theorem blsBlockFormula : BLSBlockFormulaStatement.{u} := by
   rw [h0]
   simp only [blockLeviCocycle_apply, torusPairing_apply, zpow_zero, mul_one, determinantTwist_apply,
     determinant_leviEmbedding_eq_prod B, mul_assoc]
+
+/-- The block formula with the torus quotient comparisons supplied. -/
+theorem blsBlockFormula : BLSBlockFormulaStatement.{u} := by
+  intro F A _ _ s hs B hc hc' ρ ρ' n hn hA H c _ hskew hρ hρ' g h
+  exact blsBlockFormula_of_finiteCoefficients hs B hc hc' ρ ρ' n hn hA H c hskew hρ hρ' g h
+
+/-- The block formula supplies a comparison with cochain one for the
+finite-coefficient Kazhdan–Patterson family. -/
+noncomputable def blsBlockMapData_of_finiteCoefficients (hs : 0 < s) (B : BlockShape s)
+    (hc : ∀ i, (typeASteinbergProjection (B.size i) F).ker ≤ Subgroup.center (TypeASteinbergGroup (B.size i) F))
+    (hc' : (typeASteinbergProjection s F).ker ≤ Subgroup.center (TypeASteinbergGroup s F))
+    (ρ : ∀ i, (typeASteinbergProjection (B.size i) F).ker →* A)
+    (ρ' : (typeASteinbergProjection s F).ker →* A)
+    (n : ℕ) (hn : (n : F) ≠ 0) (hA : ∀ a : A, a ^ n = 1) (H : Fˣ →* Fˣ →* A) (c : ℤ)
+    (hskew : ∀ x y, H x y * H y x = 1)
+    (hρ : ∀ i α x y, ρ i (typeASteinbergDefect α x y) = H⁻¹ x y)
+    (hρ' : ∀ α x y, ρ' (typeASteinbergDefect α x y) = H⁻¹ x y) :
+    NormalizedTwoCocycle.MapData
+      (blockLeviCocycle B (fun i => steinbergKPCocycle (hc i) (ρ i) n hn hA H 0) H c)
+      ((steinbergKPCocycle hc' ρ' n hn hA H 0).pointwiseMul (determinantTwist H c))
+      (MonoidHom.id A) (B.leviEmbedding F) where
+  cochain := fun _ => 1
+  equivariant _ _ := rfl
+  compatible x y := by
+    simp only [MonoidHom.id_apply, mul_one, smul_one, one_mul, CentralTwoCocycle.pointwiseMul_apply]
+    rw [← steinbergKPCocycle_eq_zero_mul_det]
+    exact (blsBlockFormula_of_finiteCoefficients hs B hc hc' ρ ρ' n hn hA H c hskew hρ hρ' x y).symm
 
 end Langlands.KazhdanPatterson

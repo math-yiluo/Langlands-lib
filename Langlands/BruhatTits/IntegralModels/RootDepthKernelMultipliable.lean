@@ -9,8 +9,9 @@ import Langlands.GroupScheme.Rational.RootFactorizationFromExistence
 
 /-! # KP Lemma C.5.3 for multipliable roots, from valued unitary coordinates -/
 
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
+set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency.types true
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -159,6 +160,11 @@ namespace Langlands.Geometry.Building.ValuedUnitaryRootGroupCoordinates
 
 open SU3Root SU3Root.IntegralChart BruhatTits.IntegralModels
 
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] Corepresented.groupScheme AffineWeil.corepresentableBy
+
+attribute [local instance] unitaryParameterGroup_isAffine unitaryParameterGroup_locallyOfFiniteType
+
 variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F]
 
@@ -236,18 +242,57 @@ abbrev latticeModel (y : B.Apartment) (r : ℝ) :
     P.extension P.normalizedValuation_isValuationIntegers (P.latticeDepth y r)
     (2 * P.latticeDepth y r)
 
+/-- Express a value given in inverse coordinates in the two forward coordinates. -/
+private theorem value_of_composed_coordinates {X Y Z : Type u} {D : Type*}
+    [Mul X] [Mul Y] [Mul Z] (e : X ≃* Y) (f : Y ≃* Z)
+    (v : X → D) (w : Z → D) (h : ∀ p, v (e.symm (f.symm p)) = w p) (x : X) :
+    v x = w (f (e x)) :=
+  calc
+    v x = v (e.symm (e x)) := (congrArg v (e.symm_apply_apply x)).symm
+    _ = v (e.symm (f.symm (f (e x)))) := (congrArg (v ∘ e.symm) (f.symm_apply_apply (e x))).symm
+    _ = w (f (e x)) := h (f (e x))
+
+/-- The canonical generic point map is restriction of scalars followed by unitary coordinates. -/
+private theorem canonicalWeilRationalPointsEquiv_apply_coords
+    (A k O E L : Type u)
+    [CommRing A] [IsDomain A] [Field k] [Algebra A k] [IsFractionRing A k]
+    [CommRing O] [IsDomain O] [Field E] [Algebra O E] [IsFractionRing O E]
+    [Algebra A O] [Algebra A E] [Algebra k E]
+    [IsScalarTower A O E] [IsScalarTower A k E]
+    [Module.Finite A O] [Module.Projective A O] [Module.Finite k E] [Module.Projective k E]
+    [Field L] [Algebra E L] [Algebra.IsQuadraticExtension E L] [Algebra.IsSeparable E L]
+    (g : rationalPoints (canonicalWeilGroup A k O E L)) :
+    canonicalWeilRationalPointsEquiv A k O E L g =
+      unitaryRationalPointsEquiv E L (AffineWeil.sectionsEquiv k E (unitaryParameterGroup E L) g) :=
+  rfl
+
 /-- The value of the root at `y` on the coordinate point of a unitary parameter. -/
 theorem val_map_inclusion (y : B.Apartment) (g : rationalPoints P.weilGroup) :
     y.val a (rationalPoints.map P.inclusion g) =
       towerDepth (inertiaFixedField F) P.base P.extension (MaximalUnramified.valuation F)
           (MaximalUnramified.valuationSubring_isHenselian F) (P.pointsEquiv g) +
         ((P.depthShift y : ℝ) : WithTop ℝ) := by
-  rw [IntegerValuationBuildingData.val_apply_eq_add B P.origin y a]
-  congr 1
-  calc P.origin.val a (rationalPoints.map P.inclusion g) =
-        P.origin.val a (rationalPoints.map P.inclusion (P.pointsEquiv.symm (P.pointsEquiv g))) := by
-          rw [MulEquiv.symm_apply_apply]
-    _ = _ := P.depth (P.pointsEquiv g)
+  let : Module.Free (inertiaFixedField F) P.base :=
+    Module.Free.of_divisionRing (inertiaFixedField F) P.base
+  let : Module.Projective (inertiaFixedField F) P.base := Module.Projective.of_free
+  let e := AffineWeil.sectionsEquiv (inertiaFixedField F) P.base
+    (unitaryParameterGroup P.base P.extension)
+  let f := unitaryRationalPointsEquiv P.base P.extension
+  let v := fun z : rationalPoints P.weilGroup => P.origin.val a (rationalPoints.map P.inclusion z)
+  let w := towerDepth (inertiaFixedField F) P.base P.extension (MaximalUnramified.valuation F)
+    (MaximalUnramified.valuationSubring_isHenselian F)
+  have hw : v g = w (f (e g)) := by
+    with_reducible
+      exact value_of_composed_coordinates e f v w P.depth g
+  with_reducible
+    have hcoords : P.pointsEquiv g = f (e g) :=
+      canonicalWeilRationalPointsEquiv_apply_coords (MaximalUnramified.valuation F).valuationSubring
+        (inertiaFixedField F) P.integers P.base P.extension g
+  exact (IntegerValuationBuildingData.val_apply_eq_add B P.origin y a
+    (rationalPoints.map P.inclusion g)).trans
+      (congrArg (fun t => t + ((P.depthShift y : ℝ) : WithTop ℝ))
+        (hw.trans (congrArg w hcoords.symm)))
+
 
 private theorem depth_iff {c : ℝ} (hc : 0 < c) (m d r : ℝ) (t : WithTop ℝ) :
     (((2 * (c * (r - d) - m / 2) + m : ℝ)) : WithTop ℝ) ≤ scaleTop c t ↔
@@ -267,9 +312,17 @@ theorem mem_integralPoints_latticeModel_iff (y : B.Apartment) (r : ℝ)
     (g : rationalPoints P.weilGroup) :
     g ∈ (P.latticeModel y r).integralPoints ↔
       (r : WithTop ℝ) ≤ y.val a (rationalPoints.map P.inclusion g) := by
-  rw [IsRamifiedQuadraticValuation.mem_integralPoints_canonicalWeilLatticeModel_iff,
-    IsRamifiedQuadraticValuation.mem_filtrationProduct_double_iff, P.val_map_inclusion y g,
-    towerNormalizedValuation_apply]
+  with_reducible
+    have hmem : g ∈ (P.latticeModel y r).integralPoints ↔
+        P.pointsEquiv g ∈ P.normalizedValuation_isRamified.filtrationProduct
+          (P.latticeDepth y r) (2 * P.latticeDepth y r) :=
+      P.normalizedValuation_isRamified.mem_integralPoints_canonicalWeilLatticeModel_iff
+        (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+        P.integers P.base P.extension P.normalizedValuation_isValuationIntegers
+        (P.latticeDepth y r) (2 * P.latticeDepth y r) g
+  refine hmem.trans ((P.normalizedValuation_isRamified.mem_filtrationProduct_double_iff
+    (P.latticeDepth y r) (P.pointsEquiv g)).trans ?_)
+  rw [P.val_map_inclusion y g, towerNormalizedValuation_apply]
   exact depth_iff (towerScale_pos _ _ _ _) _ _ _ _
 
 /-- The ambient image of the integral points of the lattice model is `U_{a,y,r}`. -/
@@ -294,25 +347,31 @@ multipliable root `a` present the filtration group `U_{a,y,r}` by the actual res
 `r' = c (r - a(y - origin)) - μ / 2`. -/
 def rootFiltrationModelData (y : B.Apartment) (r : ℝ) :
     RootFiltrationModelData (MaximalUnramified.valuation F).valuationSubring
-      (inertiaFixedField F) B.apartment y a r where
-  rootGroup := P.weilGroup
-  inclusion := P.inclusion
-  isRootSubgroup := P.isRootSubgroup
-  model := P.latticeModel y r
-  smooth := P.normalizedValuation_isRamified.canonicalWeilLatticeModel_isSmooth
-    (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers P.base
-    P.extension P.normalizedValuation_isValuationIntegers _ _
-  geometricallyConnected :=
-    P.normalizedValuation_isRamified.canonicalWeilLatticeModel_hasGeometricallyConnectedFibres
-      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F) P.integers P.base
-      P.extension P.normalizedValuation_isValuationIntegers _ _
-  integralPoints_eq := P.latticeModel_integralPoints_map y r
+      (inertiaFixedField F) B.apartment y a r := by
+  with_reducible
+    refine ⟨P.weilGroup, P.inclusion, P.isRootSubgroup, P.latticeModel y r, ?_, ?_,
+      P.latticeModel_integralPoints_map y r⟩
+    · exact P.normalizedValuation_isRamified.canonicalWeilLatticeModel_isSmooth
+        (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+        P.integers P.base P.extension P.normalizedValuation_isValuationIntegers
+        (P.latticeDepth y r) (2 * P.latticeDepth y r)
+    · exact P.normalizedValuation_isRamified.canonicalWeilLatticeModel_hasGeometricallyConnectedFibres
+        (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+        P.integers P.base P.extension P.normalizedValuation_isValuationIntegers
+        (P.latticeDepth y r) (2 * P.latticeDepth y r)
 
 theorem latticeDepth_mono (y : B.Apartment) {r s : ℝ} (hrs : r ≤ s) :
     P.latticeDepth y r ≤ P.latticeDepth y s := by
   have hc : 0 < P.scale := towerScale_pos _ _ _ _
   unfold latticeDepth
   nlinarith
+
+section KernelProperties
+
+set_option allowUnsafeReducibility true in
+attribute [local reducible] rootFiltrationModelData
+  ValuationSubring.instAlgebraSubtypeMem
+  ValuationSubring.instAlgebraSubtypeMemValuationSubringWithZeroMultiplicativeInt
 
 include P in
 /-- **Kernels between root-depth models of a multipliable root.** Given valued unitary
@@ -335,14 +394,18 @@ theorem specialFibreKernel_properties
         IsUnipotent (kernel φ.specialFibreMap) := by
   subst hO
   have hr := P.latticeDepth_mono y hrs
-  have h2 : 2 * P.latticeDepth y r ≤ 2 * P.latticeDepth y s := by linarith
-  let ψ : (P.rootFiltrationModelData y s).model.Hom (P.rootFiltrationModelData y r).model (𝟙 _) :=
-    P.normalizedValuation_isRamified.canonicalWeilLatticeTransition _ _ _ _ _
-      P.normalizedValuation_isValuationIntegers hr h2
-  have hψ := P.normalizedValuation_isRamified.canonicalWeilLatticeModel_kernel_properties _ _ _ _
-    _ P.normalizedValuation_isValuationIntegers hr h2 ψ
-  exact U.specialFibreKernel_properties_of_presentation V (P.rootFiltrationModelData y r)
-    (P.rootFiltrationModelData y s) hext g hg (𝟙 _) (Category.id_comp _) φ ψ hψ
+  have h2 := mul_le_mul_of_nonneg_left hr (show (0 : ℝ) ≤ 2 by norm_num)
+  with_reducible
+    let ψ := P.normalizedValuation_isRamified.canonicalWeilLatticeTransition
+      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+      P.integers P.base P.extension P.normalizedValuation_isValuationIntegers hr h2
+    have hψ := P.normalizedValuation_isRamified.canonicalWeilLatticeModel_kernel_properties
+      (MaximalUnramified.valuation F).valuationSubring (inertiaFixedField F)
+      P.integers P.base P.extension P.normalizedValuation_isValuationIntegers hr h2 ψ
+    exact U.specialFibreKernel_properties_of_presentation V (P.rootFiltrationModelData y r)
+      (P.rootFiltrationModelData y s) hext g hg (𝟙 P.weilGroup) (Category.id_comp P.inclusion) φ ψ hψ
+
+end KernelProperties
 
 end Langlands.Geometry.Building.ValuedUnitaryRootGroupCoordinates
 

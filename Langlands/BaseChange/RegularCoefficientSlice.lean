@@ -17,7 +17,8 @@ namespace Langlands.BaseChange
 open Langlands.JacquetLanglands
 open SigmaLiftCharacterIdentity (coefficients)
 
-private theorem charpoly_charpolyActionMatrix {F : Type*} [Field F] {n : ℕ}
+/-- Multiplication by the polynomial generator has the prescribed characteristic polynomial. -/
+theorem charpoly_charpolyActionMatrix {F : Type*} [Field F] {n : ℕ}
     (p : F[X]) (hp : p.Monic) (hn : p.natDegree = n) :
     (charpolyActionMatrix n p).charpoly = p := by
   subst n
@@ -34,7 +35,8 @@ private theorem charpoly_charpolyActionMatrix {F : Type*} [Field F] {n : ℕ}
   exact (charpoly_leftMulMatrix (AdjoinRoot.powerBasis' hp)).trans
     (AdjoinRoot.minpoly_powerBasis_gen_of_monic hp)
 
-private theorem continuous_charpolyActionMatrix {F : Type*} [Field F]
+/-- For monic polynomials of fixed degree, the action matrix varies continuously with the coefficients. -/
+theorem continuous_charpolyActionMatrix {F : Type*} [Field F]
     [TopologicalSpace F] [IsTopologicalRing F] (n : ℕ) :
     Continuous fun b : Fin n → F => charpolyActionMatrix n (polynomialOfCoefficients b) := by
   refine continuous_pi fun i => continuous_pi fun j => ?_

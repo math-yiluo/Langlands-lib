@@ -227,3 +227,5 @@ another universe. No term of the module uses these three instances. The module
 asserts that the canonical base change maps are invertible and does not use the
 weil-conjectures theorem
 `AlgebraicGeometry.ProEtale.CondensedRing.isIso_baseChangeMap_of_weaklyEtale`.
+
+`fourierStrictRestrictionIsPullback` identifies the Cartesian square obtained by pasting the two pullbacks defining the strict restriction.

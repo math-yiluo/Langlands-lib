@@ -44,6 +44,10 @@ The isomorphism `A` depends on `v` and `μv` only, not on the decomposition of `
 
 ## Proof
 
+The reductivity hypothesis supplies affineness of the Weil restriction and
+local finite type of its structural morphism. The proof uses these facts to
+form the adelic actions and the spectral expansion.
+
 1. `weilGeneralLinearCuspidalTwistPermutation`, applied to the automorphism
    `unitGaloisAut K L GLᵣ σ` of `W`, gives a Hilbert-sum decomposition of `S` into irreducible
    closed summands, indexed by a set `A`, and a permutation `τ` of `A` such that `IΘ` carries
@@ -51,12 +55,15 @@ The isomorphism `A` depends on `v` and `μv` only, not on the decomposition of `
 2. The twisted part of `groupSchemeTwistedCuspidalSpectralExpansion` writes
    `tr (R(f) ∘ IΘ)` as the sum, over the summands with `τ P = P`, of the traces of the
    compressions to `P` of the compression to `S` of `R(f) ∘ IΘ`; these compressions are trace
-   class. Since the sum is nonzero, one summand `P` with `τ P = P` has nonzero trace. `IΘ`
-   carries `P` into itself.
+   class. A sum of zero complex terms is zero, so the nonzero sum gives an
+   element of the subtype of fixed points of `τ` with nonzero trace. Equality
+   `τ P = P` for its underlying summand transports the twist containment to
+   `P` itself.
 3. `weilGeneralLinearCuspidalSummandRealization` gives a cuspidal operator realization `R`
    over `L` and a linear map `Ψ` from its space to `S` sending each vector to the `L²` class
    of the function it induces on the quotient of `W(𝔸_K)` (`IsWeilFormClass`), with the closure
-   of the image of `Ψ` equal to `P`; in particular `Ψ` takes values in `P`.
+   of the image of `Ψ` equal to `P`. The inclusion of the range in its
+   closure shows that `Ψ` takes values in `P`.
 4. `weilCuspidalRealization_hasUnitaryCentralCharacter` gives the unitary central character
    and `weilFixedSummandGaloisStable` the `σ`-stability of the class of `R`.
 5. `cuspidalIrreducibleAdmissibleFiniteSliceExistence` and
@@ -67,8 +74,10 @@ The isomorphism `A` depends on `v` and `μv` only, not on the decomposition of `
 6. At a finite place `v`, the twisted part of `weilGeneralLinearCuspidalLocalTensorTrace`,
    applied to `P`, `R`, `Ψ` and `D`, gives the admissibility of `ρv`, an isomorphism `A` and a
    functional `C` with `tr (compression of R(fv · fw) ∘ IΘ to P) = tr (ρv(fv) ∘ A) · C fw` for
-   every decomposition as above. If `f g = fv (g_v) * fw g` for all `g`, the left side is the
-   nonzero trace of step 2, so `tr (ρv(fv) ∘ A) ≠ 0`.
+   every decomposition as above. The proof views the compression to `P` as a
+   function of the integrable test. Equality `f g = fv (g_v) * fw g` identifies
+   its trace and trace-class property with those for the factored test. The
+   product on the right is therefore nonzero, so `tr (ρv(fv) ∘ A) ≠ 0`.
 
 ## Origin
 
