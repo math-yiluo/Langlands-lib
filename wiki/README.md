@@ -9,6 +9,8 @@ results are its Lean declarations.
 
 ## Notes
 
+- [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covering groups, genuine local representations, the two multisegment classifications and degree-one comparisons.
+
 - [Rosenlicht tensor units: sources and a possible finite-dimensional route](../notes/group-schemes/rosenlicht-tensor-units-routes.md) — Primary product-unit proofs, a proposed bounded-inverse-pair argument, verified projective and Nullstellensatz APIs, and the remaining formalization obligations.
 
 - [JPSS core over all local fields: module audit](../notes/local-factors/jpss-field-audit.md) — Pinned import closures, the nonparametric argument and topology inventory, parametric directory counts and a reproducible source scan for the three shared JPSS proofs.

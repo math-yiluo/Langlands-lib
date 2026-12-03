@@ -2166,7 +2166,17 @@ asymptotics of the truncated pairing on compact sets of relative imaginary
 parameter pairs. `LocalTruncatedEisensteinFamilyUniformAsymptoticsStatement`
 asks for one maximal compact subgroup that satisfies the Iwasawa condition
 for every standard parabolic and the positive-torus compatibility for every
-Siegel setup. Its first property concerns an admissible compact set of pairs
+Siegel setup over the fixed torus and generic cocharacter.
+`exists_parabolicIwasawaCompact_positiveTorusCompatible` gives one such
+compact for the minimal parabolic and all those setups.
+`Idempotence.isIwasawaCompact_standard` extends the Iwasawa property of
+that compact to every standard parabolic. These two results give the
+compact-subgroup conditions in the statement. The pairing estimate
+concerns the same compact as the subsequent \(L^2\) arguments.
+[Compatible compact](../../Langlands/Global/ArthurTruncationRapidDecayProof.md),
+[standard-parabolic extension](../../Langlands/Global/ArthurTruncationCutoffCovariance.md)
+
+The first analytic property concerns an admissible compact set of pairs
 of full imaginary parameters with equal central components. The parameters
 lie in the respective holomorphy domains for the Eisenstein families and
 intertwining expansions. On the cone of nonnegative combinations of the
