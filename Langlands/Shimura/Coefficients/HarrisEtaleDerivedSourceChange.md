@@ -125,7 +125,8 @@ The four definitions with names
 the corresponding ordinary diagram placed in degree `q`. Each first maps
 the existing Harris single-degree comparison through `T_fᴰ` or `P_fᴰ`,
 then composes with the component of that ordinary functor's
-`mapDerivedCategorySingleFunctor q`.
+`mapDerivedCategorySingleFunctor q` at the named ordinary Harris diagram.
+This diagram is the value at `M` of the associated or constant source functor.
 
 For a coefficient source functor `F_j`, denote its comparison at `M` by
 `s_j : F_jᴰ(single_C(q)(M)) ≅ single(q)(F_j(M))`. Let `t` and `r`
@@ -145,10 +146,10 @@ In Lean, the forward derived map and the middle ordinary map are written as
 components of the respective source-change functor isomorphisms at
 `single_C(q).obj M` and `M`. These are exactly the definitions of the named
 Harris isomorphisms. The proofs directly specialize the proved generic
-single-degree formulas. A finite `maxHeartbeats 1600000` is scoped to each
-of these two recovery theorems for kernel checking the large coefficient
-specialization; the construction and compatibility declarations use the
-ordinary limit.
+single-degree formulas. In these specializations the coefficient module
+categories use the ring structure projected from the coefficient
+commutative ring, as in the generic construction. This gives the same
+product-ring structure on the coefficients.
 
 Finally `harrisEtaleDerivedLocalCoefficientIso_sourceChange` proves
 
@@ -173,8 +174,5 @@ local sheaf diagrams. Compactly supported cohomology, adelic and Galois
 actions, inverse limits, analytic uniformization and the Ext spectral
 sequence remain separate obligations.
 
-The implementation uses Lean 4.34.0 and Mathlib commit
-`5ed2965256430c3649e86755f9576b54eca72435`. All compatibility and
-single-degree equations are proved from the imported actual constructions;
-no derived comparison is assumed as a field, and no axiom or proof hole
-is introduced.
+The imported exact derived square and its ordinary specialization supply the
+compatibility and single-degree formulas.

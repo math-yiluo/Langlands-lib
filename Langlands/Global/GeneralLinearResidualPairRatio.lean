@@ -1,4 +1,4 @@
-import Langlands.Global.Factors.CuspidalPairPoleStatement
+import Langlands.Global.Factors.CuspidalPairPoleProfileMeromorphy
 import Mathlib.Analysis.Meromorphic.NormalForm
 
 /-! # The pair ratio on an inverted residual interval
@@ -29,13 +29,6 @@ private theorem analyticAt_of_poleProfile {Λ : ℂ → ℂ} {cond : Prop}
     (hΛ : HasSimplePoleProfile Λ cond) {s : ℂ} (hs : s ∉ ({0, 1} : Set ℂ)) :
     AnalyticAt ℂ Λ s :=
   hΛ.1.analyticAt (((Set.finite_singleton (1 : ℂ)).insert 0).isClosed.isOpen_compl.mem_nhds hs)
-
-private theorem meromorphic_of_poleProfile {Λ : ℂ → ℂ} {cond : Prop}
-    (hΛ : HasSimplePoleProfile Λ cond) : Meromorphic Λ := by
-  intro s
-  by_cases hs : s ∈ ({0, 1} : Set ℂ)
-  · exact (hΛ.2 s hs).1
-  · exact (analyticAt_of_poleProfile hΛ hs).meromorphicAt
 
 /-- The normalized quotient has the germ of the original quotient. -/
 theorem pairNormalizingRatio_eventuallyEq {Λ : ℂ → ℂ} (hΛ : Meromorphic Λ) (s : ℂ) :
@@ -79,7 +72,7 @@ theorem pairNormalizingRatio_order_at_neg_nat {Λ D E : ℂ → ℂ} {cond : Pro
     (heq : ∀ᶠ s in codiscrete ℂ, Λ s = E s * D (1 - s)) {j : ℕ} (hj : 0 < j) :
     meromorphicOrderAt (pairNormalizingRatio Λ) (-(j : ℂ)) = if j = 1 then 1 else 0 := by
   let z : ℂ := -(j : ℂ)
-  have hm := meromorphic_of_poleProfile hΛ
+  have hm := hΛ.meromorphic
   have hleft := fun s hs => completedPair_analyticAt_and_ne_zero_of_re_lt_zero hΛ hE hE0 hD heq
     (s := s) hs
   have hz : z.re < 0 := by simp [z, Complex.natCast_re, hj]

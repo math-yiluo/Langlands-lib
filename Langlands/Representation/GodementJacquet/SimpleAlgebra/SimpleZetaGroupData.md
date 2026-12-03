@@ -1,0 +1,7 @@
+# Zeta data in the unit group model
+
+Extending by zero identifies functions on the unit group with functions on the algebra that vanish at every nonunit. For a nontrivial ring the extension commutes with inversion using the total inverse on the algebra. The shifted zeta integrand on the units uses their absolute reduced norm and the same degree shift as the additive zeta integral. The Haar comparison transfers both absolute convergence and rational continuation between these formulations. The filter of right half-planes records the separate bounds permitted for each test and coefficient.
+
+For a characteristic-zero nonarchimedean local field, a finite-dimensional central simple algebra with module topology and Borel σ-algebra, and a continuous nontrivial unitary additive character, matched unit zeta data use the Fourier transform with the supplied additive Haar measure. For a spectral base \(q>1\), given finitely many coefficients with these data and one common gamma factor, linearity of the integrals and the finite rational continuation identity preserve the same gamma factor for any complex linear combination. Finite intersection of the individual half-planes supplies absolute convergence.
+
+These transformations implement the use of multiplicative Haar and finite linear combinations in Godement and Jacquet, *Zeta Functions of Simple Algebras* (1972), proof of Theorem 3.4, printed pp. 39–42.

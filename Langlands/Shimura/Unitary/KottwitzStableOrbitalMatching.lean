@@ -26,16 +26,6 @@ structure ConjugacyRepresentatives {G : Type*} [Group G] (twist : G →* G)
   covers : ∀ x : X, ∃ i, IsTwistedConjugate ⊤ twist (rep i : G) x.val
   distinct : ∀ i k, IsTwistedConjugate ⊤ twist (rep i : G) (rep k : G) → i = k
 
-local instance pointsMeasurableSpace {A : Type w} [Ring A] [Algebra ℚ A]
-    (ρ : AlgebraInvolution ℚ A) (S : Type*) [CommRing S] [Algebra ℚ S]
-    [TopologicalSpace S] : MeasurableSpace (ρ.Points S) :=
-  borel _
-
-local instance points_borelSpace {A : Type w} [Ring A] [Algebra ℚ A]
-    (ρ : AlgebraInvolution ℚ A) (S : Type*) [CommRing S] [Algebra ℚ S]
-    [TopologicalSpace S] : BorelSpace (ρ.Points S) :=
-  ⟨rfl⟩
-
 attribute [local instance high] BaseChange.leftQuotientMeasurableSpace
 attribute [local instance] BaseChange.leftQuotient_borelSpace
 
@@ -91,17 +81,14 @@ def StableOrbitalMatchingIdentity (B : SphericalBaseChange hΦ D) : Prop :=
         (IF : ∀ i, CentralizerModel (p := p) (AlgHom.id (BaseField p) (BaseField p))
           (rF.rep i : G))
         (IU : ∀ i, CentralizerModel (p := p) D.extensionFrobenius
-          (rU.rep i : D.ExtensionPoints)),
-        (∀ i, Q.action.IsEtaleInnerForm (IF i).group) →
-        (∀ i, Q.action.IsEtaleInnerForm (IU i).group) →
-        (∀ i, V.AssociatedHaar (AlgHom.id ℚ (BaseField p)) (baseEmbedding p)
-          (rF.rep i : G) (baseGeometricPoints (rF.rep i : G)) (oF.centralizer (rF.rep i))) →
-        (∀ i, V.AssociatedHaar (D.extension.frobenius.toAlgHom.restrictScalars ℚ)
-          (D.extension.embedding.restrictScalars ℚ) (rU.rep i : D.ExtensionPoints)
-          (D.extensionGeometricPoints (D.norm (rU.rep i : D.ExtensionPoints)))
+          (rU.rep i : D.ExtensionPoints))
+        (innerF : ∀ i, Q.action.IsEtaleInnerForm (IF i).group)
+        (innerU : ∀ i, Q.action.IsEtaleInnerForm (IU i).group),
+        (∀ i, V.AssociatedOrdinaryHaar (rF.rep i : G) (oF.centralizer (rF.rep i))) →
+        (∀ i, V.AssociatedTwistedHaar D (rU.rep i : D.ExtensionPoints)
           (oU.centralizer (rU.rep i))) →
-        let SO := rF.signedOrbitalIntegral oF (fun i => centralizerSign Q (IF i).group) f
-        let STO := rU.signedOrbitalIntegral oU (fun i => centralizerSign Q (IU i).group) phi
+        let SO := rF.signedOrbitalIntegral oF (fun i => centralizerSign Q (IF i).group (innerF i)) f
+        let STO := rU.signedOrbitalIntegral oU (fun i => centralizerSign Q (IU i).group (innerU i)) phi
         (∀ i, Integrable (twistedOrbitFunction idG (rF.rep i : G) f)
           (oF.quotient (rF.rep i))) ∧
         (∀ i, Integrable (twistedOrbitFunction D.twist (rU.rep i : D.ExtensionPoints) phi)

@@ -23,8 +23,7 @@ Let \(M\) be a smooth model with section image \(Y\). Stability ensures
 that each generic automorphism and its inverse preserve the section image.
 The strictly Henselian extension theorem, instantiated over \(R\) by
 `fixedField_hasSmoothHomExtension`, extends both morphisms to \(M\).
-`IntegralModel.Iso.ofHoms` identifies them as inverses, and generic rigidity
-gives the action laws on \(M\).
+`IntegralModel.nonempty_actionLift_of_stable` packages the resulting automorphisms and uses generic rigidity to give the action laws on \(M\).
 
 The map on residue fields sends the group order to a nonzero element, so
 the order is a unit in \(R\). The theorem `cyclicFixedSubgroupSmooth`

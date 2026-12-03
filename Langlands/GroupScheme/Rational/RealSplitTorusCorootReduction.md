@@ -24,6 +24,15 @@ Any real cocharacter of the torus extends to an invariant complex
 cocharacter. The lattice decomposition puts it in this submodule, yielding
 identity-component membership for the value at minus one by injectivity of
 scalar extension. A positive real unit is a square and its cocharacter
-value is a real torus norm. A negative real unit is minus one times such
-a square. The rational points of the split subtorus are products of these
-real cocharacter values, so their images lie in the real identity component.
+value is a real torus norm. A continuous homomorphism sends the identity
+component into the identity component, so the norm maps into
+`identityComponentPreimage` by `mem_identityComponentPreimage`. A negative
+real unit is minus one times a positive square.
+
+The split-torus product lemma applies to any subgroup of the target torus's
+rational points containing its cocharacter values. It writes each rational
+point of the split source torus as a finite product of cocharacter values.
+Functoriality of cocharacter evaluation sends each factor into the given
+subgroup. Applying this lemma to the comap of `identityComponentPreimage`
+under the torus homomorphism gives the desired containment in the ambient
+group.

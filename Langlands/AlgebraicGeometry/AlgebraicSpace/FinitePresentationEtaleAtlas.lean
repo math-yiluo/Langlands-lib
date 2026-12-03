@@ -38,15 +38,14 @@ structure Presentation (X : AlgebraicSpace S) where
   etale_s : Etale s.left
   kernelPair : IsPullback ((schemeYoneda S).map t) ((schemeYoneda S).map s) a a
 
-/-- Refining a quasi-compact locally finitely presented atlas by finitely many affine
-opens gives an affine atlas whose structure morphism is still locally finitely presented. -/
-theorem exists_affine_atlas
-    (hX : HasAtlasProperty (@LocallyOfFinitePresentation.{u} ⊓ @QuasiCompact.{u}) X) :
+/-- The coproduct of a finite affine open cover of a quasi-compact atlas is an affine
+atlas. Its structure morphism retains properties that are Zariski-local on the source. -/
+theorem exists_affine_atlas_of_zariskiLocalAtSource (P : MorphismProperty Scheme.{u})
+    [IsZariskiLocalAtSource P] (hX : HasAtlasProperty (P ⊓ @QuasiCompact.{u}) X) :
     ∃ (U : Over S) (a : (schemeYoneda S).obj U ⟶ X.presheaf),
-      IsAffine U.left ∧ IsEtale a ∧ IsSurjective a ∧ LocallyOfFinitePresentation U.hom := by
+      IsAffine U.left ∧ IsEtale a ∧ IsSurjective a ∧ P U.hom := by
   obtain ⟨W, a, ha, hs, hW⟩ := hX
   have : QuasiCompact W.hom := hW.2
-  have : LocallyOfFinitePresentation W.hom := hW.1
   have : CompactSpace W.left := QuasiCompact.compactSpace_of_compactSpace W.hom
   let 𝒰 := W.left.affineCover.finiteSubcover
   let J : ∐ 𝒰.X ⟶ W.left := Sigma.desc 𝒰.f
@@ -65,8 +64,23 @@ theorem exists_affine_atlas
   refine ⟨U, (schemeYoneda S).map j ≫ a, inferInstanceAs (IsAffine (∐ 𝒰.X)),
     (isEtale_map j hJ).comp ha,
     SpaceProductPoints.IsSurjective.comp (SpaceProductPoints.isSurjective_map j hJs) hs, ?_⟩
-  change LocallyOfFinitePresentation (J ≫ W.hom)
-  infer_instance
+  have hcomp : J ≫ W.hom = Sigma.desc (fun i => 𝒰.f i ≫ W.hom) := by
+    apply Sigma.hom_ext
+    intro i
+    simp [J]
+  change P (J ≫ W.hom)
+  rw [hcomp]
+  exact IsZariskiLocalAtSource.sigmaDesc fun i => IsZariskiLocalAtSource.comp hW.1 (𝒰.f i)
+
+/-- Refining a quasi-compact locally finitely presented atlas by finitely many affine
+opens gives an affine atlas whose structure morphism is still locally finitely presented. -/
+theorem exists_affine_atlas
+    (hX : HasAtlasProperty (@LocallyOfFinitePresentation.{u} ⊓ @QuasiCompact.{u}) X) :
+    ∃ (U : Over S) (a : (schemeYoneda S).obj U ⟶ X.presheaf),
+      IsAffine U.left ∧ IsEtale a ∧ IsSurjective a ∧ LocallyOfFinitePresentation U.hom := by
+  have : IsZariskiLocalAtSource @LocallyOfFinitePresentation.{u} :=
+    HasRingHomProperty.instIsZariskiLocalAtSource (P := @LocallyOfFinitePresentation.{u})
+  exact exists_affine_atlas_of_zariskiLocalAtSource @LocallyOfFinitePresentation hX
 
 /-- The relation scheme of an affine atlas of a quasi-separated space is finitely
 presented over the affine base. -/

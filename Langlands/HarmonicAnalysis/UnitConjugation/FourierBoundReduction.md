@@ -148,8 +148,10 @@ the composed transform as negation of the argument times a nonzero constant.
 Reflection preserves additive Haar and compactness, and multiplication by the
 reciprocal constant gives the required density.
 
-The fixed-algebra form uses the implication in Corollary 6.2 in the
-induction of §6.2. The double-transform formula is the Fourier inversion
-convention in the introduction. Harish-Chandra, *Admissible invariant
-distributions on reductive p-adic groups*, AMS, 1999, printed pp. 1–2 and
-38–41.
+The fixed-algebra form uses Corollary 6.2 as applied in the induction
+of §6.2. The test and distribution transforms follow the conventions in
+the introduction. Harish-Chandra, *Admissible invariant distributions on
+reductive p-adic groups*, AMS, 1999, printed pp. 2 and 38–41.
+The double-transform formula follows from
+`bicharacterFourier_bicharacterFourier_eq` in
+`Langlands.HarmonicAnalysis.Bicharacter.SelfDualMeasure`.

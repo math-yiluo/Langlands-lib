@@ -17,11 +17,19 @@ the canonical square comparisons on the common test. It assumes
 geometric-point Hom faithfulness and geometric rigidity at the level in
 use.
 
+`isHarrisLevelWitness` is the predicate on a specified rational action
+isomorphism asserting that some multiplier makes it a polarized isogeny
+witness and that its level transport carries the source orbit to the target
+orbit. Witnesses in this sense compose and invert.
+
 The proof pulls the two witnesses back to the common test. The
-composition comparisons and equality-transport comparisons give
-witnesses with multiplier one, so composition and inversion put both
-pulled-back witnesses between the same directly pulled-back
-representatives. The positive object and numerical conditions of the
-first representative persist under pullback. Connected-base uniqueness
-gives equality of the resulting rational isomorphisms. Cancelling the
-direct-to-iterated comparisons gives the square equation.
+composition comparisons are witnesses with multiplier one. The lemma
+`levelDataBaseChange_eq_witness_of_transport` gives the equality comparison
+as a witness between the two directly pulled representatives. It takes the
+transport equality between the pointed representatives and uses the
+induced equality of their underlying actions for the comparison isomorphism.
+The positive object and numerical conditions of the first representative
+persist under pullback, so connected-base uniqueness applies between the
+two directly pulled representatives on the left. The lemma `witness_square`
+uses this uniqueness to compare the two paths of witnesses and cancels
+the direct-to-iterated comparisons to obtain the square equation.

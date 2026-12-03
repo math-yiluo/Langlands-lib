@@ -51,8 +51,7 @@ universe u uV
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 5000
-set_option maxHeartbeats 5200000
-set_option synthInstance.maxHeartbeats 440000
+set_option maxHeartbeats 400000
 
 private local instance summandCharacterDataBaseAffine (K : Type u) [Field K] (n : ℕ) :
     IsAffine (cyclicBaseGroup K n).X.left :=
@@ -371,6 +370,8 @@ def CyclicScalarSummandCharacterDataStatement : Prop :=
         Character.distribution (finiteIntegralHaar K n v.1)
           ((Dp j).localComponent v.1).representation (hπ j) f))
 
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 /-- The characters are chosen on the unit supports from the nonvanishing branches of
 `cyclicScalarSummandSphericalCharacter`, and its vanishing branches give the vanishing clauses.
 The realizations and presentations are those of `cyclicScalarLowerSummandPresentations`
@@ -381,21 +382,46 @@ are its hypotheses. -/
 theorem cyclicScalarSummandCharacterData :
     CyclicScalarSummandCharacterDataStatement.{u, uV} K L r σ mF mL D C hUF hUE s v := by
   have hsph := cyclicScalarSummandSphericalCharacter K L r σ mF mL D C
+  dsimp only [CyclicScalarSummandSphericalCharacterStatement] at hsph
   obtain ⟨S₀, P₀, hinj, hU, hloc, htr, hsat⟩ :=
     cyclicScalarLowerSummandPresentations.{u, uV} K L r σ mF mL D C
   choose χU hχU using fun (i : SU) (p : Tail) => (hsph.1 i.1 p.1).1 (i.2 p.1 p.2)
   choose χF hχF using fun (j : SF) (p : Tail) => (hsph.2 j.1 p.1).1 (j.2 p.1 p.2)
-  refine ⟨χU, χF, fun j => S₀ j.1, fun j => P₀ j.1, fun j => (hloc j.1 v.1).2,
-    ⟨fun i p h => (hχU i p).1 h, fun Q p h0 h => (hsph.1 Q p.1).2 h0 h,
-      fun j p x => (hχF j p).1 x, fun Q p h0 x => (hsph.2 Q p.1).2 h0 x,
-      fun p q h i => (hχU i p).2.1 q h, fun p h j => (hχF j p).2.1 h,
-      fun i p q h => (hχU i p).2.2 q h, fun j p h => (hχF j p).2.2 h⟩,
-    fun a b hab => Subtype.ext (hinj hab), fun j => ⟨hU j.1, (hloc j.1 v.1).1⟩,
-    fun j => ?_, fun j f => htr j.1 v.1 _ f⟩
-  filter_upwards [(s ∪ (P₀ j.1).spectralSystem.exceptional).eventually_cofinite_notMem] with p hp
-  have hps : p ∉ s := fun h => hp (Finset.mem_union_left _ h)
-  have hpe : p ∉ (P₀ j.1).spectralSystem.exceptional := fun h => hp (Finset.mem_union_right _ h)
-  exact ⟨hps, hpe, hsat j.1 p hpe (χF j ⟨p, hps⟩) (j.2 p hps) (hχF j ⟨p, hps⟩).1⟩
+  unfold CyclicScalarSummandCharacterDataStatement
+  have hπ (j : SF) := (hloc j.1 v.1).2
+  with_reducible refine ⟨χU, χF, fun j => S₀ j.1, fun j => P₀ j.1, hπ, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro i p h
+      with_reducible exact (hχU i p).1 h
+    · intro Q p h0 h
+      with_reducible exact (hsph.1 Q p.1).2 h0 h
+    · intro j p x
+      with_reducible exact (hχF j p).1 x
+    · intro Q p h0 x
+      with_reducible exact (hsph.2 Q p.1).2 h0 x
+    · intro p q h i
+      with_reducible exact (hχU i p).2.1 q h
+    · intro p h j
+      with_reducible exact (hχF j p).2.1 h
+    · intro i p q h
+      with_reducible exact (hχU i p).2.2 q h
+    · intro j p h
+      with_reducible exact (hχF j p).2.2 h
+  · intro a b hab
+    dsimp only [Function.Injective] at hinj
+    with_reducible exact Subtype.ext (hinj hab)
+  · intro j
+    with_reducible exact ⟨hU j.1, (hloc j.1 v.1).1⟩
+  · intro j
+    filter_upwards [(s ∪ (P₀ j.1).spectralSystem.exceptional).eventually_cofinite_notMem] with p hp
+    have hps : p ∉ s := fun h => hp (Finset.mem_union_left _ h)
+    have hpe : p ∉ (P₀ j.1).spectralSystem.exceptional := fun h => hp (Finset.mem_union_right _ h)
+    have hn := j.2 p hps
+    with_reducible exact
+      ⟨hps, hpe, hsat j.1 p hpe (χF j ⟨p, hps⟩) hn (hχF j ⟨p, hps⟩).1⟩
+  · intro j f
+    with_reducible exact htr j.1 v.1 (hπ j) f
 
 end CharacterData
 

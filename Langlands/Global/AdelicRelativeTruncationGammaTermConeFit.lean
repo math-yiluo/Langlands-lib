@@ -3,6 +3,7 @@ import Langlands.Global.AdelicNestedProjectedCoroots
 import Langlands.Analysis.ConeIntegralPolynomialExponential
 import Langlands.LinearAlgebra.ArthurCombinatoricsSigma
 import Langlands.Analysis.PolynomialExponentialArithmetic
+import Langlands.GroupScheme.Rational.ArthurRelativeCorootVanishing
 
 /-! # Coordinates on `𝔞_P^Q` for the cone integral of a `Γ'` term
 
@@ -31,20 +32,6 @@ variable {k : Type} [Field k] {T : CommGroupScheme (Spec (CommRingCat.of k))}
 
 local notation "Roots" => characterLattice T
 local notation "Δ" => simpleRelativeRoots i ν
-
-/-- A weight of `K` attached to a root outside `J ⊆ K` vanishes on the coroot span of `J`. -/
-theorem weight_eq_zero_of_mem_corootSpan (hν : IsGenericCocharacter i ν) {J K : Set Roots}
-    (hJK : J ⊆ K) (hK : K ⊆ Δ) {α : Roots} (hα : α ∈ K) (hαJ : α ∉ J) {v : V T}
-    (hv : v ∈ Submodule.span ℝ (D.realCorootsOf J)) : weight hG hi ν D K α v = 0 := by
-  induction hv using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨β, hβ, rfl⟩ := hx
-    rw [weight_coroot hG hi D hν hK hα β (hJK hβ)]
-    have hne : α ≠ (β : Roots) := fun h => hαJ (h ▸ hβ)
-    simp [hne]
-  | zero => simp
-  | add x y _ _ hx hy => rw [map_add, hx, hy, add_zero]
-  | smul a x _ hx => rw [map_smul, hx, smul_zero]
 
 /-- `ϖ^K_α(H_J) = ϖ^K_α(H)` for `α ∈ K ∖ J`. -/
 theorem weight_levelProjection_of_not_mem (hν : IsGenericCocharacter i ν) {J K : Set Roots}

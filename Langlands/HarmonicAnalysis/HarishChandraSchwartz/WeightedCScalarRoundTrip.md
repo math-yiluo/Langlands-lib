@@ -25,13 +25,21 @@ every point of `S`:
 Moreover, at every point of the weighted domain whose lifted parameter lies
 in `S`, the actual density ratio `µ^G · (µ^{M'})⁻¹` equals `a/d`.
 
-The proof combines `exists_weightedC_ambientRoundTrip`,
-`exists_weightedC_lowerRoundTrip` and `exists_gallery_roundTrip_product`.
-`weightedC_commonRegion` builds the region from the denominators of the
-system and one nonzero product of regular functions. `weightedC_eight_ne_zero`
-splits that product, and `weightedC_ratio_value` evaluates the fraction.
-`weightedC_roundTrip_point` applies `gallery_roundTrip_point_product` and
-`weight_mul_roundTrip_of_scalar_product` at each point. The constant is
+The proof takes the fraction data from `exists_weightedC_ambientRoundTrip`
+and `exists_weightedC_lowerRoundTrip` and the scalar product identity from
+`exists_gallery_roundTrip_product`. At a regular parameter,
+`weightedC_roundTrip_point` applies `gallery_roundTrip_point_product`,
+substitutes the lower scalar in the product identity, and uses
+`weight_mul_roundTrip_of_scalar_product` to cancel the density factors.
+
+The fraction assembly works in a subalgebra of complex-valued functions.
+It chooses a region using `weightedC_commonRegion` for the product of the
+package denominators, the required numerators and the irreducibility cuts.
+It splits their pointwise nonvanishing, evaluates the fraction and uses the
+package density formulas at each lifted parameter. The specialization uses
+the given regularity, irreducibility and outer-scalar predicates.
+
+The constant is
 `κ = (dG/dM) · s·t₀/t₁`. Here `dG` and `dM` are the density constants, `s` is
 the gallery factor, and `t₀`, `t₁` are the positive Haar factors of the two
 package comparisons.

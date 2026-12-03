@@ -1,4 +1,4 @@
-import Langlands.AbelianScheme.NodalNormalization
+import Langlands.AbelianScheme.NodalPicardNormalizationMap
 import Langlands.AbelianScheme.Pinching.Pullback
 
 /-! # The pinching data of a nodal normalization -/
@@ -60,7 +60,7 @@ theorem baseChange_fst (i : Fin D.numComponents) :
     D.baseChange i T ≫ pullback.fst _ _ = pullback.fst _ _ ≫ D.ν i := by
   simp [baseChange]
 
-attribute [simp] baseChange_snd baseChange_snd_assoc
+attribute [reassoc (attr := simp), simp] baseChange_snd
 
 /-- The pinching datum on `X ×ₖ T`. -/
 abbrev pinching : Pinching (pullback p T.hom) D.branch where

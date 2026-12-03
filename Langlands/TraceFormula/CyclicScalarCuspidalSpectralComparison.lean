@@ -23,8 +23,7 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 5000
-set_option maxHeartbeats 5200000
-set_option synthInstance.maxHeartbeats 440000
+set_option maxHeartbeats 400000
 
 private local instance scalarSpectralBaseAffine (K : Type u) [Field K] (n : ℕ) :
     IsAffine (cyclicBaseGroup K n).X.left :=
@@ -128,24 +127,31 @@ structure CyclicScalarCuspidalSpectra where
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] AffineWeil.groupScheme in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 theorem nonempty_cyclicScalarCuspidalSpectra : Nonempty (CyclicScalarCuspidalSpectra K L r σ) := by
-  let : IsAffine (W).X.left := scalarSpectralWeilAffine K L r
-  let : LocallyOfFiniteType (W).X.hom := scalarSpectralWeilFiniteType K L r
-  let : (characterRestrict zE).range.FiniteIndex := scalarSpectralWeilCharacterIndex K L r
-  let : (Measure.haar : Measure (normOneSubgroup K W)).IsMulRightInvariant :=
+  let hAffine : IsAffine (W).X.left := scalarSpectralWeilAffine K L r
+  let hFiniteType : LocallyOfFiniteType (W).X.hom := scalarSpectralWeilFiniteType K L r
+  let hIndex : (characterRestrict zE).range.FiniteIndex := scalarSpectralWeilCharacterIndex K L r
+  let hUnimodular : (Measure.haar : Measure (normOneSubgroup K W)).IsMulRightInvariant :=
     scalarSpectralWeilUnimodular K L r
   let : Algebra.FormallyUnramified K L := Algebra.FormallyUnramified.of_isSeparable K L
   have hfix : zE ≫ (α).asIso.hom = zE := (weilGeneralLinearScalarTorus K L r).2 σ
-  obtain ⟨hΘ, hΘμ, -⟩ := positiveQuotientTwistedTraceComparison K W Z zE hiE PUnit zIso hcE
+  have hQuotient := @positiveQuotientTwistedTraceComparison.{u} K _ _ W hAffine hFiniteType
+    Z zE hiE hIndex PUnit inferInstance zIso hcE hUnimodular
     α (isOfFinOrder_unitGaloisAut K L G σ) hfix
+  obtain ⟨hΘ, hΘμ, -⟩ := hQuotient
   obtain ⟨AF, hAF, hSF, -⟩ := groupSchemeFullAEL2CuspidalDecomposition K G parabolicDynamic hGF
     Z zF hiF PUnit zIso hcF
     (generalLinearFullAEL2CuspidalCompactness K (r + 1) parabolicDynamic hGF Z zF hiF PUnit zIso hcF)
-  obtain ⟨AE, hCE, τ, hAE, hSE, hτ⟩ :=
-    weilGeneralLinearCuspidalTwistPermutation K L r parabolicDynamic hGE Z zE hiE PUnit zIso hcE
-      (α).asIso Θ (fun _ => rfl) hΘ hΘμ
+  have hMap (x : AdelicGroupPoints K W) :
+      Θ x = AdelicGroupPoints.map K W W (α).asIso.hom x := rfl
+  have hPermutation := @weilGeneralLinearCuspidalTwistPermutation.{u} K _ _ L _ _ _ _ r
+    parabolicDynamic hGE Z zE hiE hIndex PUnit inferInstance zIso hcE hUnimodular
+    (α).asIso Θ hMap hΘ hΘμ
+  obtain ⟨AE, hCE, τ, hAE, hSE, hτ⟩ := hPermutation
   let hCF : ∀ P : AF, CompleteSpace P.val := fun P => (hAF P.val P.2).2.1.completeSpace_coe
-  exact ⟨⟨hΘ, hΘμ, AF, AE, hAF, hAE, hCF, hCE, hSF, hSE, τ, hτ⟩⟩
+  with_reducible exact ⟨⟨hΘ, hΘμ, AF, AE, hAF, hAE, hCF, hCE, hSF, hSE, τ, hτ⟩⟩
 
 variable (s₀ : Finset (FinitePlace K)) (l : ℕ)
   {mF : ∀ a : InfinitePlace K, Measure (GeneralLinear (r + 1) a.Completion)}
@@ -197,27 +203,34 @@ def CyclicScalarCuspidalSpectralComparisonStatement : Prop :=
 
 set_option allowUnsafeReducibility true in
 attribute [local irreducible] AffineWeil.groupScheme in
+set_option backward.isDefEq.respectTransparency true in
+set_option backward.isDefEq.respectTransparency.types true in
 theorem cyclicScalarCuspidalSpectralComparison :
     CyclicScalarCuspidalSpectralComparisonStatement K L r σ s₀ l A D := by
   intro hGM hTF hσ hmF hmL
-  let : IsAffine (W).X.left := scalarSpectralWeilAffine K L r
-  let : LocallyOfFiniteType (W).X.hom := scalarSpectralWeilFiniteType K L r
-  let : (characterRestrict zE).range.FiniteIndex := scalarSpectralWeilCharacterIndex K L r
-  let : (Measure.haar : Measure (normOneSubgroup K W)).IsMulRightInvariant :=
+  let hAffine : IsAffine (W).X.left := scalarSpectralWeilAffine K L r
+  let hFiniteType : LocallyOfFiniteType (W).X.hom := scalarSpectralWeilFiniteType K L r
+  let hIndex : (characterRestrict zE).range.FiniteIndex := scalarSpectralWeilCharacterIndex K L r
+  let hUnimodular : (Measure.haar : Measure (normOneSubgroup K W)).IsMulRightInvariant :=
     scalarSpectralWeilUnimodular K L r
   let _ : ∀ Q : D.ordinary, CompleteSpace Q.val := D.ordinary_complete
   let _ : ∀ Q : D.twisted, CompleteSpace Q.val := D.twisted_complete
-  obtain ⟨s, hs, H, hFin, hInf, hΘ, hΘμ, c, hc, hcomp⟩ :=
-    cyclicScalarMatchedConvolutionTrace K L r s₀ σ l A hGM hTF hσ hmF hmL
+  have hComparison := cyclicScalarMatchedConvolutionTrace K L r s₀ σ l A hGM hTF hσ hmF hmL
+  dsimp only at hComparison
+  obtain ⟨s, hs, H, hFin, hInf, hΘ, hΘμ, c, hc, hcomp⟩ := hComparison
   refine ⟨s, hs, H, hFin, hInf, c, hc, ?_⟩
   intro t ht P f φ
-  obtain ⟨hφ, hf, htcE, htcF, hrE, hrF, heq⟩ := hcomp t ht P
+  have hTest := hcomp t ht P
+  obtain ⟨hφ, hf, htcE, htcF, hrE, hrF, heq⟩ := hTest
   have hOrd := (groupSchemeTwistedCuspidalSpectralExpansion K G parabolicDynamic hGF Z zF hiF
     PUnit zIso hcF Measure.haar f hf htcF hrF).1.2.2 D.ordinary D.ordinary_sum
-  have hTw := (groupSchemeTwistedCuspidalSpectralExpansion K W parabolicDynamic hGE Z zE hiE
-    PUnit zIso hcE Measure.haar φ hφ htcE hrE).2 Θ D.hΘ D.hΘμ
-  obtain ⟨hCE, -, hTE⟩ := hTw.2.2 D.twisted
+  have hUpper := @groupSchemeTwistedCuspidalSpectralExpansion.{u} K _ _ W hAffine hFiniteType
+    parabolicDynamic hGE Z zE hiE hIndex PUnit inferInstance zIso hcE hUnimodular
+    Measure.haar φ hφ htcE hrE
+  have hTw := hUpper.2 Θ D.hΘ D.hΘμ
+  have hTwisted := hTw.2.2 D.twisted
     (fun P hP => (D.twisted_irreducible P hP).2.2.1) D.twisted_sum D.perm D.perm_spec
-  exact ⟨hφ, hf, hOrd.1, hCE, hOrd.2.2, hTE, heq⟩
+  dsimp only at hOrd hTwisted ⊢
+  exact ⟨hφ, hf, hOrd.1, hTwisted.1, hOrd.2.2, hTwisted.2.2, heq⟩
 
 end Langlands.TraceFormula

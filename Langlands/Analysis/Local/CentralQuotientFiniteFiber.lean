@@ -95,6 +95,51 @@ private theorem isHaarMeasure_map_centralLeftQuotient
         _ = _ := (integral_map_equiv e.toMeasurableEquiv φ).symm
   exact { }
 
+/-- If the ambient group has two-sided Haar measure, every Haar measure on its
+central quotient is right invariant. -/
+theorem centralQuotientHaar_isMulRightInvariant [SecondCountableTopology G]
+    (μG : Measure G) [μG.IsHaarMeasure] [μG.IsMulRightInvariant]
+    [MeasurableSpace (G ⧸ Subgroup.center G)] [BorelSpace (G ⧸ Subgroup.center G)]
+    (ρ : Measure (G ⧸ Subgroup.center G)) [ρ.IsHaarMeasure] : ρ.IsMulRightInvariant := by
+  let Z := Subgroup.center G
+  let Q := G ⧸ Z
+  have hZ : IsClosed (Z : Set G) := isClosed_center
+  have : LocallyCompactSpace Z := hZ.locallyCompactSpace
+  let : MeasurableSpace Z := borel Z
+  have : BorelSpace Z := ⟨rfl⟩
+  let : MeasurableSpace (LeftQuotient Z) := borel _
+  have : BorelSpace (LeftQuotient Z) := ⟨rfl⟩
+  have : SecondCountableTopology Z := IsEmbedding.subtypeVal.secondCountableTopology
+  have : LocallyCompactSpace Q := QuotientGroup.isOpenQuotientMap_mk.locallyCompactSpace
+  have : SecondCountableTopology Q := QuotientGroup.isOpenQuotientMap_mk.secondCountableTopology
+  let μZ : Measure Z := Measure.haar
+  have : μZ.IsMulRightInvariant := by
+    constructor
+    intro z
+    rw [show (fun a : Z => a * z) = (fun a : Z => z * a) from
+      funext fun a => Subtype.ext (Subgroup.mem_center_iff.mp z.property a.val),
+      map_mul_left_eq_self]
+  obtain ⟨νZ, hνZ⟩ := compatibleMeasureExists Z hZ μG μZ
+  let e := normalLeftQuotientHomeomorph Z
+  let τ : Measure Q := νZ.map e
+  have : τ.IsHaarMeasure := isHaarMeasure_map_centralLeftQuotient hνZ
+  have : τ.IsMulRightInvariant := by
+    constructor
+    intro q
+    induction q using QuotientGroup.induction_on with
+    | H g =>
+      let E := Homeomorph.mulRight (QuotientGroup.mk g : Q)
+      change (νZ.map e).map E = νZ.map e
+      have he (z : LeftQuotient Z) : E (e z) = e (rightTranslate Z g z) := by
+        induction z using Quotient.inductionOn
+        rfl
+      rw [map_map E.continuous.measurable e.continuous.measurable,
+        show (E : Q → Q) ∘ e = e ∘ rightTranslate Z g from funext he,
+        ← map_map e.continuous.measurable (rightTranslate Z g).continuous.measurable,
+        (hνZ.right_invariant g).map_eq]
+  rw [Measure.isMulLeftInvariant_eq_smul ρ τ]
+  infer_instance
+
 /-- If the relative quotient of `H` by the center is compact, the Haar measure
 of the central quotient group can be normalized to project to the supplied
 compatible measure on the left coset space of `H`. -/

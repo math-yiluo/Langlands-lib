@@ -22,13 +22,33 @@ open NumberField IsDedekindDomain LocalFactor.CommonClosure GeneralPosition Harr
 open AdelicFunctoriality HarrisDatum Weil.Local
 
 set_option maxHeartbeats 1000000 in
-/-- Realize the exact-stabilizer datum on any paired-place configuration with weights at
-distance at least two: the argument of `harrisDatumCharacterRealizationExactStabilizer`
-with the weights `2 · regularWeights` of `harrisDatumCharacterRealizationSpaced_of_halfWeight`
-in place of `regularWeights`. -/
-theorem harrisDatumCharacterRealizationExactStabilizerSpaced :
-    HarrisDatumCharacterRealizationExactStabilizerSpacedStatement.{uF, uE, uE', uL} := by
-  intro p hp F F' E E' L _ _ _ _ _ _ _ _ _ _ _ _ K₀ P Ps φ φs θ hconf e he χ₀
+/-- Realize a spaced datum from a prescribed auxiliary unit character that forces
+Harris's exact Weil stabilizer. The agreement on units is retained at both places,
+so a stronger condition forced by the auxiliary prescription can also be used. -/
+theorem exists_exactStabilizerSpacedDatum_of_unitAgreement
+    {p : ℕ} [Fact p.Prime] (F : PadicField.{uF} p) (F' : Extension F)
+    (E : Type uE) (E' : Type uE') (L : Type uL)
+    [Field E] [Field E'] [Field L] [NumberField E] [NumberField E'] [NumberField L]
+    [IsCMField E] [IsCMField E'] [IsCMField L]
+    [Algebra E E'] [Algebra E L] [Algebra E' L]
+    (K₀ : IntermediateField ℚ E) (P Ps : PlaceDatum F F' E E' L)
+    (φ : FiniteCompletion E' P.v' ≃+* F'.field)
+    (φs : FiniteCompletion E' Ps.v' ≃+* F'.field)
+    (θ : (L ≃ₐ[E] L) ≃*
+      ((galoisClosure F F').field ≃ₐ[F.Carrier] (galoisClosure F F').field))
+    (hconf : IsPairedPlaceConfiguration K₀ P Ps φ φs θ)
+    (e : ReciprocityFamily F) (χ₀ χs₀ : FieldCharacter F F')
+    (hstab : ∀ χs : FieldCharacter F F',
+      (∀ u : F'.fieldˣ, (F'.asPadicField (p := p)).canonicalNorm (u : F'.field) = 1 →
+        χs u = χs₀ u) →
+      HasExactWeilStabilizer F F' (weilCharacter F e F' χs)) :
+    ∃ (χ χs : FieldCharacter F F') (ξ : HeckeCharacter E'),
+      Harris.IsProposition48ExactStabilizerDatum e χ χs K₀ P Ps ξ ∧
+      Harris.IsRelativelySpaced E ξ ∧
+      (∀ u : F'.fieldˣ, (fieldData F F').discreteValuation (u : F'.field) = 1 →
+        χ u = χ₀ u) ∧
+      ∀ u : F'.fieldˣ, (F'.asPadicField (p := p)).canonicalNorm (u : F'.field) = 1 →
+        χs u = χs₀ u := by
   let _ := (fieldData F F').topology
   unfold IsPairedPlaceConfiguration at hconf
   obtain ⟨hST, hNC, hK₀, -, -, -, -, -, hpw, hplaces, hQ, hφc, hφc', hφsc, hφsc', -, hφ2, -,
@@ -43,8 +63,6 @@ theorem harrisDatumCharacterRealizationExactStabilizerSpaced :
   obtain ⟨hpcPs, hucPs⟩ := hplaces (conjPlace E Ps.v) (by simp)
   have hcompP := (hQ P (by simp)).1
   have hcompPs := (hQ Ps (by simp)).1
-  -- An auxiliary unit prescription that forces the exact Weil stabilizer.
-  obtain ⟨χs₀, hstab⟩ := exists_exactWeilStabilizer_of_unitAgreement F F'
   -- The finite set `S = {P.v', Ps.v'}` is disjoint from its conjugate.
   classical
   set c' := (IsCMField.complexConj E').toRingEquiv with hc'
@@ -174,12 +192,12 @@ theorem harrisDatumCharacterRealizationExactStabilizerSpaced :
     simp only [abs_two]
     linarith
   refine ⟨χ, χs, ξ, ⟨hK₀, hST, hNC, hpP, hcompP, huP, hucP, hpPs, hcompPs, huPs, hucPs,
-    Ne.symm h13, Ne.symm h23, hstab e he χs hagrees,
+    Ne.symm h13, Ne.symm h23, hstab χs hagrees,
     isAlgebraicAfterTwist_of_mod_two ξ _ hψalg,
     isRelativelyRegular_of_weights X ψ _ hXinf hA hψY
       (fun τ w w' _ _ hne => weights_ne_of_distinct h2 j τK _ hA hXdist τ w w' hne),
     isConjugateInverse_mul X ψ hXc hψc, ?_, ?_⟩,
-    Harris.isRelativelySpaced_of_weights X ψ _ hXinf hA hψY hdist2, ?_⟩
+    Harris.isRelativelySpaced_of_weights X ψ _ hXinf hA hψY hdist2, ?_, hagrees⟩
   · intro x y hy
     have hyx : (y : F'.field) = φ (x : FiniteCompletion E' P.v') :=
       Subtype.ext (hy.trans (hφ2 (x : FiniteCompletion E' P.v')).symm)
@@ -199,5 +217,16 @@ theorem harrisDatumCharacterRealizationExactStabilizerSpaced :
     rw [hyx, RingEquiv.symm_apply_apply]
   · intro u hu
     exact hagree u ((discreteValuation_eq_one_iff (fieldData F F') _).mp hu)
+
+/-- Realize the exact-stabilizer datum on a paired-place configuration with weights at
+distance at least two, using the auxiliary prescription from Harris's condition (4.12). -/
+theorem harrisDatumCharacterRealizationExactStabilizerSpaced :
+    HarrisDatumCharacterRealizationExactStabilizerSpacedStatement.{uF, uE, uE', uL} := by
+  intro p hp F F' E E' L _ _ _ _ _ _ _ _ _ _ _ _ K₀ P Ps φ φs θ hconf e he χ₀
+  obtain ⟨χs₀, hstab⟩ := exists_exactWeilStabilizer_of_unitAgreement F F'
+  obtain ⟨χ, χs, ξ, hdatum, hspaced, hχ, -⟩ :=
+    exists_exactStabilizerSpacedDatum_of_unitAgreement F F' E E' L K₀ P Ps φ φs θ
+      hconf e χ₀ χs₀ (hstab e he)
+  exact ⟨χ, χs, ξ, hdatum, hspaced, hχ⟩
 
 end Langlands.Global

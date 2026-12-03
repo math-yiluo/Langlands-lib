@@ -1,0 +1,7 @@
+# The half-modulus and the two upper-corner Jacobians
+
+The parabolic point with coordinates \((m,z)\) has ambient value \(m(1+z)=m+mz\). Its Levi projection takes the units of the two diagonal corners. Conjugation on the unipotent radical by this point corresponds to the linear map \(w\mapsto mwm^{-1}\) on the upper corner. The unipotent component cancels because the upper-corner subgroup is abelian.
+
+For a nonarchimedean local field \(F\), `upperCornerJacobian` takes the residue-normalized absolute value of the determinant of \(w\mapsto awd\) for Levi units \(a,d\). In finite dimension with the module topology, this is the factor by which the automorphism scales the additive Haar measure of a set. The determinant convention gives value one on an infinite-dimensional upper corner. In the finite-dimensional setting, `parabolicHalfModulus_zetaParabolicPoint` uses conjugacy of Haar moduli under the upper-corner coordinate isomorphism to identify the half-modulus with the square root of the Jacobian for \((a,d)=(m,m^{-1})\).
+
+For central simple ambient and diagonal corner algebras, the absolute reduced norm of the parabolic point is the product of those of the two diagonal units. The Jacobian is the product of the absolute reduced norms of the first block of \(a\) and the second block of \(d\), each raised to the opposite degree. These are the change-of-variable factors in the block calculations for Godement and Jacquet, *Zeta Functions of Simple Algebras* (1972), proof of Theorem 3.4, printed pp. 39–42.

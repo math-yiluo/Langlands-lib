@@ -5,7 +5,7 @@ import Langlands.BruhatTits.SpecialCompact.StandardLeviBasisInheritance
 
 noncomputable section
 
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4096
 
 universe u
@@ -60,6 +60,23 @@ theorem xiLowerBound_iwasawa_compact_mul
       mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_left hrev (le_max_right _ _)) (le_max_right _ _)
     _ = _ := by ring
+
+omit [TopologicalSpace Γ] [IsTopologicalGroup Γ] in
+private theorem iwasawaWeight_eq_sqrt_of_mem
+    (hδ : ∀ p : P, (p : Γ) ∈ K → δ p = 1) (p : P) {d : ℝ≥0ˣ}
+    (hd : δ p = d) : iwasawaWeight hPK δ p = NNReal.sqrt (d : ℝ≥0) := by
+  have hw := iwasawaWeight_mul (hPK := hPK) hδ p.2 K.one_mem
+  rw [mul_one] at hw
+  rw [hw, ← hd]
+
+private theorem map_mem_image_mul_of_commute
+    {A B : Type*} [Monoid A] [Monoid B] (f : A →* B) (Q : Set A) (T : Set B)
+    {m k₁ k₂ b : A} (hk₁ : k₁ ∈ Q) (hk₂ : k₂ ∈ Q) (hb : f b ∈ T)
+    (hmeq : m = k₁ * b * k₂) (hcomm : Commute b k₂) :
+    f m ∈ f '' (Q * Q) * T := by
+  refine Set.mem_mul.mpr ⟨f (k₁ * k₂),
+    ⟨k₁ * k₂, Set.mem_mul.mpr ⟨k₁, hk₁, k₂, hk₂, rfl⟩, rfl⟩, f b, hb, ?_⟩
+  rw [← map_mul, mul_assoc, hcomm.symm.eq, ← mul_assoc, ← hmeq]
 
 end CompactLower
 
@@ -128,15 +145,25 @@ theorem iwasawaWeight_standardLeviMinimalModulusOf_minimalLeviInclusion
     iwasawaWeight hM (standardLeviMinimalModulusOf i ν J)
       (minimalLeviInclusion hG hi hν J m) =
     standardLeviSqrtModulusOnMinimal hG hi hν (J := J) m := by
-  have hmP : minimalLeviInclusion hG hi hν J m ∈
-      (standardParabolicPoints i ν ∅).subgroupOf (standardLeviPoints i ν J) := by
-    change (m : rationalPoints G) ∈ standardParabolicPoints i ν ∅
+  let mJ := minimalLeviInclusion hG hi hν J m
+  have hmP : mJ ∈ (standardParabolicPoints i ν ∅).subgroupOf (standardLeviPoints i ν J) := by
+    change (mJ : rationalPoints G) ∈ standardParabolicPoints i ν ∅
+    rw [coe_minimalLeviInclusion]
     exact standardLevi_le_standardParabolic i ν ∅ _ m.2
-  have he := iwasawaWeight_mul (hPK := hM)
-    (fun p hp => standardLeviMinimalModulusOf_eq_one hKo hKc hG hi hν hJ p hp)
-    hmP (K.subgroupOf (standardLeviPoints i ν J)).one_mem
-  unfold standardLeviSqrtModulusOnMinimal
-  simpa only [mul_one, standardLeviMinimalModulusOf_apply, coe_minimalLeviInclusion] using he
+  let p : (standardParabolicPoints i ν ∅).subgroupOf (standardLeviPoints i ν J) := ⟨mJ, hmP⟩
+  let p₀ : (standardParabolicPoints i ν ∅ ⊓ standardLeviPoints i ν J :
+      Subgroup (rationalPoints G)) :=
+    ⟨m, standardLevi_le_standardParabolic i ν ∅ _ m.2,
+      standardLeviPoints_empty_le hG hi hν J m.2⟩
+  have he : (⟨mJ, Subgroup.mem_inf.mpr ⟨hmP, mJ.2⟩⟩ :
+      (standardParabolicPoints i ν ∅ ⊓ standardLeviPoints i ν J :
+        Subgroup (rationalPoints G))) = p₀ :=
+    Subtype.ext (coe_minimalLeviInclusion hG hi hν J m)
+  have hmod : standardLeviMinimalModulusOf i ν J p = standardLeviMinimalModulus i ν J p₀ :=
+    (standardLeviMinimalModulusOf_apply i ν J p).trans
+      (congrArg (standardLeviMinimalModulus i ν J) he)
+  exact iwasawaWeight_eq_sqrt_of_mem (hPK := hM)
+    (fun p hp => standardLeviMinimalModulusOf_eq_one hKo hKc hG hi hν hJ p hp) p hmod
 
 include hJ hKo in
 /-- The inherited basis lets the intrinsic Levi lower Xi estimate be used uniformly
@@ -225,7 +252,9 @@ theorem hasStandardLeviXiLowerBoundOnMinimal
   have hCQ : IsCompact CQ := (hQ.mul hQ).image hinc
   have hCQP : CQ ⊆ ((standardParabolicPoints i ν ∅).subgroupOf
       (standardLeviPoints i ν J) : Set (standardLeviPoints i ν J)) := by
-    rintro b ⟨m, _, rfl⟩
+    rintro _ ⟨m, _, rfl⟩
+    change (inc m : rationalPoints G) ∈ standardParabolicPoints i ν ∅
+    rw [coe_minimalLeviInclusion]
     exact standardLevi_le_standardParabolic i ν ∅ _ m.2
   have hKMo : IsOpen ((K.subgroupOf (standardLeviPoints i ν J)) :
       Set (standardLeviPoints i ν J)) := hKo.preimage continuous_subtype_val
@@ -241,20 +270,15 @@ theorem hasStandardLeviXiLowerBoundOnMinimal
     hCQ hCQP hlow
   refine ⟨max C 1, zero_lt_one.trans_le (le_max_right _ _), fun m hm => ?_⟩
   obtain ⟨k₁, hk₁, k₂, hk₂, y, hy, hmeq⟩ := hreduce m hm
-  have hcomm := (minimalLeviUniformizer_commute hG hi hν y k₂).eq
-  have hm' : m = (k₁ * k₂) * minimalLeviUniformizer (i := i) (ν := ν) y := by
-    rw [hmeq, mul_assoc, hcomm]
-    group
+  let b := minimalLeviUniformizer (i := i) (ν := ν) y
+  have hbT : inc b ∈ T := ⟨y, hy, Eq.refl (inc b)⟩
   have hmT : inc m ∈ CQ * T :=
-    Set.mem_mul.mpr ⟨inc (k₁ * k₂),
-      ⟨k₁ * k₂, Set.mem_mul.mpr ⟨k₁, hk₁, k₂, hk₂, rfl⟩, rfl⟩,
-      inc (minimalLeviUniformizer (i := i) (ν := ν) y), ⟨y, hy, rfl⟩,
-      by rw [← map_mul, ← hm']⟩
+    map_mem_image_mul_of_commute inc Q T hk₁ hk₂ hbT hmeq
+      (minimalLeviUniformizer_commute hG hi hν y k₂)
   have hb := hC (inc m) hmT
   have hw := iwasawaWeight_standardLeviMinimalModulusOf_minimalLeviInclusion
     hG hi hν hJ hKo hKc hM m
-  rw [hw] at hb
-  exact hb.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hXi0 _))
+  exact hw.symm.le.trans (hb.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (hXi0 (inc m))))
 
 include hJ hKo in
 /-- The full comparison needed in the constant-term polynomial bound follows from the

@@ -2,8 +2,10 @@
 
 For a torus over the maximal unramified field \(K\), choose a finite
 Galois splitting field and split coordinates. The Weil restriction
-in those coordinates is induced by `InducedEmbedding.permTorus_isInduced`.
-Its smooth integral model is `ConnectedImage.model`.
+in those coordinates is induced by
+`WeilGm.isInducedTorus_pi_of_finite_separable`, applied to the product of
+copies of the splitting field. Its smooth integral model is
+`ConnectedImage.model`.
 `ConnectedImage.map_model_integralPoints` identifies the image of its
 integral points under `ConnectedImage.normMap` with the norm-defined
 depth-zero group. `localTorusFiltration_zero` and
@@ -17,9 +19,11 @@ coordinate into a principal unit and a torsion unit. The product of
 the coordinate exponents is a common exponent and is a unit in the
 separable valuation ring. There is a common depth \(0<r<1\) below the
 finitely many positive valuations of the principal coordinate
-differences from one. `WeilGm.rationalUnitsEquiv_integralPointMap`
-and `ConnectedImage.piTensorEquiv_tmul` carry these values to the
-generic coordinates.
+differences from one. For each index, `normSource_integralCoordinate`
+evaluates `WeilGm.rationalUnitsEquiv_integralPointMap` at that index.
+`ConnectedImage.piTensorEquiv_tmul` identifies the result with the image
+of the integral unit because the first tensor factor is one. The
+coordinate equality transfers the valuation bound to the generic point.
 `InducedTorusShallow.mem_geometricCharacterCongruence_iff` puts the
 generic point of the principal part in the geometric character
 subgroup at this depth.

@@ -116,6 +116,11 @@ private def rationalExtend_norm_cocharacterPoints_negOne (ν : cocharacterLattic
 
 variable [LocallyOfFiniteType T.X.hom]
 
+private theorem map_mem_connectedComponent_one {A B : Type*} [Monoid A] [Monoid B]
+    [TopologicalSpace A] [TopologicalSpace B] (f : A →* B) (hf : Continuous f) {x : A}
+    (hx : x ∈ connectedComponent (1 : A)) : f x ∈ connectedComponent (1 : B) := by
+  simpa only [map_one] using hf.mapsTo_connectedComponent 1 hx
+
 private theorem map_rationalNorm_mem_identityComponent (hT : IsSplitTorus (T_C).toGrp)
     (x : rationalPoints (T_C).toGrp) :
     rationalPoints.map i (rationalNorm ℝ ℂ T x) ∈ identityComponentPreimage G := by
@@ -127,11 +132,8 @@ private theorem map_rationalNorm_mem_identityComponent (hT : IsSplitTorus (T_C).
     exact ((continuous_affineSchemePointMap ℝ ℝ i.hom.hom).comp
       (rationalPointHomeomorph ℝ T.X).continuous).congr
       (fun p => (rationalPointEquiv_natural ℝ i.hom.hom p).symm)
-  have ht := GaloisNorm.rationalNorm_mem_connectedComponent_one T hT x
-  have h : f (rationalNorm ℝ ℂ T x) ∈ connectedComponent (f 1) :=
-    hf.mapsTo_connectedComponent 1 ht
-  change f (rationalNorm ℝ ℂ T x) ∈ connectedComponent (1 : RingPoint ℝ G.X ℝ)
-  simpa only [map_one f] using h
+  apply (mem_identityComponentPreimage G _).mpr
+  exact map_mem_connectedComponent_one f hf (GaloisNorm.rationalNorm_mem_connectedComponent_one T hT x)
 
 private theorem cocharacterPoints_mem_identityComponent_of_sign (hT : IsSplitTorus (T_C).toGrp)
     (ν : cocharacterLattice T)
@@ -201,6 +203,24 @@ private theorem map_cocharacterPoints_negOne_mem_of_baseChange_mem
   rw [rationalExtend_map ℝ ℂ i, hext]
   exact (mem_cocharacterIdentityLattice i _).mp hν
 
+private theorem map_splitTorus_mem_of_values {k : Type} [Field k]
+    {T S : CommGroupScheme (Spec (CommRingCat.of k))} (J : Subgroup (rationalPoints T.toGrp))
+    (hc : ∀ (ν : cocharacterLattice T) (u : kˣ), cocharacterPoints k T ν u ∈ J)
+    (hS : IsSplitTorus S.toGrp) (a : S ⟶ T) (s : rationalPoints S.toGrp) :
+    rationalPoints.map (CommGroupScheme.groupHom a) s ∈ J := by
+  classical
+  obtain ⟨K, hK, ν, hprod⟩ := hS.exists_cocharacterPoints_prod
+  let : Fintype K := hK
+  obtain ⟨u, hu⟩ := hprod s
+  rw [hu, map_prod]
+  apply Subgroup.prod_mem
+  intro j _
+  let p := (Gm.affinePointsEquiv (𝟙 (Spec (CommRingCat.of k)))).symm (u j)
+  have hcomp : rationalPoints.map (CommGroupScheme.groupHom a) (cocharacterPoints k S (ν j) (u j)) =
+      cocharacterPoints k T (ν j ≫ a) (u j) := by
+    exact (comp_groupHom_comp p (ν j) a).symm
+  exact hcomp.symm ▸ hc (ν j ≫ a) (u j)
+
 omit [IsAffine T.X.left] [LocallyOfFiniteType T.X.hom] in
 private theorem splitSubtorus_maps_identityComponent_of_values
     (hc : ∀ (ν : cocharacterLattice T) (u : ℝˣ),
@@ -208,25 +228,12 @@ private theorem splitSubtorus_maps_identityComponent_of_values
     {S : CommGroupScheme (Spec (CommRingCat.of ℝ))} (hS : IsSplitTorus S.toGrp)
     (a : S ⟶ T) (s : rationalPoints S.toGrp) :
     rationalPoints.map (CommGroupScheme.groupHom a ≫ i) s ∈ identityComponentPreimage G := by
-  classical
-  obtain ⟨K, hK, ν, hprod⟩ := hS.exists_cocharacterPoints_prod
-  let : Fintype K := hK
-  obtain ⟨u, hu⟩ := hprod s
+  let J := (identityComponentPreimage G).comap (rationalPoints.map i)
+  have hJ (ν : cocharacterLattice T) (u : ℝˣ) : cocharacterPoints ℝ T ν u ∈ J :=
+    (Subgroup.mem_comap (K := identityComponentPreimage G) (f := rationalPoints.map i)).mpr (hc ν u)
   have hm : rationalPoints.map (CommGroupScheme.groupHom a) s ∈
-      (identityComponentPreimage G).comap (rationalPoints.map i) := by
-    rw [hu, map_prod]
-    apply Subgroup.prod_mem
-    intro j _
-    let p := (Gm.affinePointsEquiv (𝟙 (Spec (CommRingCat.of ℝ)))).symm (u j)
-    have hcomp : rationalPoints.map (CommGroupScheme.groupHom a)
-          (cocharacterPoints ℝ S (ν j) (u j)) =
-        cocharacterPoints ℝ T (ν j ≫ a) (u j) := by
-      change (p ≫ (CommGroupScheme.groupHom (ν j)).hom.hom) ≫
-          (CommGroupScheme.groupHom a).hom.hom =
-        p ≫ (CommGroupScheme.groupHom (ν j ≫ a)).hom.hom
-      exact (comp_groupHom_comp p (ν j) a).symm
-    rw [hcomp]
-    exact hc (ν j ≫ a) (u j)
+      (identityComponentPreimage G).comap (rationalPoints.map i) :=
+    map_splitTorus_mem_of_values J hJ hS a s
   simpa only [Subgroup.mem_comap, rationalPoints.map_apply, Grp.comp_hom_hom,
     Category.assoc] using hm
 

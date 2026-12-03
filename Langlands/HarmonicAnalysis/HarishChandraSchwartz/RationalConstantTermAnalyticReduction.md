@@ -26,33 +26,39 @@ preserved. The original supplied Levi Iwasawa decomposition remains an
 assumption of the target, rather than being inferred from the ambient one.
 
 The reversed Levi cover supplies finitely many centralizer translates of
-the reversed full Levi torus chamber. Exact equality of the actual Levi
-subgroups reads this as a double-coset cover of the original Levi with
-its original compact intersection. All analytic estimates are first
-assembled on this common representative set.
+the reversed full Levi torus chamber. The representatives are defined in the
+ambient group. A double-coset cover by their preimage is transported along the
+equality of the two Levi subgroups, with the compact intersection transported
+by the same equality. All analytic estimates are assembled on the resulting
+representative set in the original Levi.
 
 The global Xi premise is applied to the reversed minimal data. Every
 representative is a centralizer point times a torus point and hence lies
-in the reversed minimal parabolic. Iwasawa covariance therefore separates
-its weight from the integrated unipotent weight, giving the abstract
-`UnipotentXiBound` for the original ambient Xi. The reversed Levi lower
-premise gives `XiLowerBound` on the same representatives; exact Levi Xi
-reversal identifies its right side with the target's original Levi Xi.
+in the reversed minimal parabolic. The published `XiUpperBound.unipotentXiBound_iwasawaWeight` applies Iwasawa
+covariance to separate the representative weight from the unipotent weight.
+The ambient Xi functions agree by `rationalXi_changeMinimal`. For the Levi
+lower bound, the original point and its representative in the reversed Levi
+have the same ambient projection, so `rationalLeviXi_reversed` identifies the
+reversed Levi Xi value with the original one.
 
 For weighted integrability, the proof chooses an original standard
 cocharacter `zeta` and negates it. The helper
 `oppositeUnipotent_neg_standard_eq` proves literal equality of the opposite
 radical for `-zeta` with the original integrated standard radical. It uses
 the published standard-cocharacter dynamic identification and involutivity
-of the inverse cocharacter. Rewriting the reversed integrability premise
-by that equality allows the target's given Haar measure to be supplied
-directly, with no normalization or measure comparison constant.
+of the inverse cocharacter. The reversed premise yields
+`UnipotentWeightIntegrable` for every Haar measure on the reversed radical.
+Transport along the subgroup equality gives the same estimate on the
+original radical at the target's given Haar measure.
 
 The auxiliary scalar modulus condition follows from the proved exact
 identity that the reversed ambient minimal modulus times the original
 radical modulus equals the reversed minimal Levi modulus. The proof uses
-factorization independence of both Iwasawa weights at the representative
-and multiplicativity of the nonnegative square root. This supplies the
+factorization independence for a parabolic element with compact factor one
+to evaluate both Iwasawa weights at the representative. Equality of the
+ambient projections identifies the parabolic points used in the modulus
+identity. Multiplicativity of the nonnegative square root then gives the
+scalar condition. This supplies the
 correct original normalization `sqrt(delta_UJ)` in the target, despite
 using opposite minimal data in the analytic estimates.
 
@@ -64,10 +70,6 @@ target exponent. The already published
 all actual Levi points by compact-uniform bounds on the weighted kernels.
 This step allows `K0`, `K`, and the matrix-height stabilizer to differ;
 it requires no exact height or Xi invariance under `K0`.
-
-The main proof has a finite local heartbeat allowance because equality
-transport of the actual subgroup, measure and character expressions is
-large. There are no additional mathematical hypotheses in that allowance.
 
 Provenance is the derived assembly of the named Library interfaces and
 the implemented scalar argument in Waldspurger's Proposition II.4.5,

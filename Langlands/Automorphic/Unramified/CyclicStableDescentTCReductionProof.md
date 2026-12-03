@@ -1,18 +1,27 @@
 # Proof of the totally complex reduction of cyclic stable descent
 
 `Langlands.Automorphic.Unramified.cyclicStableDescentTCReduction` proves
-`CyclicStableDescentTCReductionStatement.{uF, uE, uV, uW}`, stated in
-`Langlands.Automorphic.Unramified.CyclicStableDescentReductionStatement`: its nineteen
-premises, at the universe levels written there, imply
-`CyclicStableDescentTCStatement.{uF, uE, uV, uW}`. The premises are hypotheses of the
-theorem; this module does not prove them. Every premise is used. The auxiliary results
-below are in the namespace `Langlands.Automorphic.Unramified.CyclicStableDescentTC`.
+`CyclicStableDescentTCReductionStatement.{uF, uE, uV, uW}` in the module
+`Langlands.Automorphic.Unramified.CyclicStableDescentReductionStatement`.
+It derives `CyclicStableDescentTCStatement.{uF, uE, uV, uW}` from the nineteen
+hypotheses at the specified universe levels. The auxiliary results are in
+the namespace `Langlands.Automorphic.Unramified.CyclicStableDescentTC`.
 
 Throughout, `E/F` is a Galois extension of number fields whose Galois group is generated
 by `σ`, `F` is totally complex, and `T` is an actual cuspidal realization over `E` with
 unitary central character whose class is stable under `σ`. "Weak base change" is the
 published class relation `IsoClass.IsWeakBaseChangeOf`, and "twist" is the actual
 finite-order determinant twist on full cuspidal classes.
+
+## The totally complex fibre hypothesis
+
+`cyclicStableDescentTCReduction_of_totallyComplexFiber` takes
+`CyclicCuspidalFiberTCStatement.{uF, uE, uV, uV}` for the comparison over the
+original base and `CyclicCuspidalFiberTCStatement.{uE, uE, uW, uW}` for the
+comparison over the intermediate field. The latter field is totally complex
+by ascent from the base. `cyclicStableDescentTCReduction` and the three public
+existence lemmas restrict their unrestricted fibre hypotheses to totally
+complex fields and invoke the same argument.
 
 ## The unitary weak descent witness
 
@@ -68,7 +77,7 @@ compact by `compactSpace_adeleQuotient`.
 3. The two upper systems are attached to the same class, so they agree wherever both are
    defined; this gives the hypothesis `SameResidueDegreePowers` of the fibre theorem for the
    two lower systems (`sameResidueDegreePowers_of_isArithmeticWeakBaseChangeOf`).
-   `CyclicCuspidalFiberStatement` over `E/K` gives a character `χ` of `K`, trivial on the
+   `CyclicCuspidalFiberTCStatement` over `E/K` gives a character `χ` of `K`, trivial on the
    norms from `E`, with the conjugate of `S_K` by `τ` the twist of `S_K` by `χ`.
 4. `CyclicPrimeNormCharacterRestrictionStatement` for `F ⊂ K ⊂ E` makes `χ` invariant under
    `Gal(K/F)`. With `CuspidalDeterminantTwistArithmeticComapStatement`, naturality of the twist
@@ -119,29 +128,34 @@ With `c` the class of `S`, `cyclicStableDescentTCReduction` proves the four clau
 - For each `i < [E : F]` the twist of `c` by `η ^ i` exists: `η ^ i` is trivial on norms, so of
   finite order, and the published `IsoClass.determinantTwist` constructs the twisted class.
 - A cuspidal class `c'` over `F` has `T` as weak base change exactly when it is the twist of
-  `c` by some `η ^ i` with `i < [E : F]`. Forward: the two upper systems are compared as in
-  step 3, and `CyclicCuspidalFiberStatement` over `E/F`, which has no unitarity hypothesis,
-  gives a norm-trivial `χ` relating `c` and `c'`; `HeckeCharacter.cyclicNormKernelCharacter`
-  writes `χ = η ^ i` with `i < [E : F]`. Backward: `CuspidalWeakBaseChangeNormTwistStatement`.
+  `c` by some `η ^ i` with `i < [E : F]`. The two upper systems agree as in step 3, and
+  `CyclicCuspidalFiberTCStatement` over `E/F` gives a character `χ` trivial on norms
+  relating `c` and `c'`. It applies to both cuspidal classes with their supplied spectra.
+  `HeckeCharacter.cyclicNormKernelCharacter` writes `χ = η ^ i` with `i < [E : F]`.
+  The converse follows from `CuspidalWeakBaseChangeNormTwistStatement`.
 - If the twists of `c` by `η ^ i` and by `η ^ j` are the same class, with `i ≤ j < [E : F]`,
   composing the two twist relations fixes `c` under the twist by `η ^ (j - i)`, and the
   self-pair count over `E/F` gives `j - i = 0` (symmetrically if `j ≤ i`).
 
 ## Sources
 
-The route follows the paired Markdown of the statement. Arthur and Clozel, *Simple Algebras,
-Base Change, and the Advanced Theory of the Trace Formula* (1989) (`arthur-clozel-1989-base-change`),
-Chapter III: Theorem 3.1, printed p. 201 (the fibre statement); Theorem 4.2(d), printed
-p. 202, proved on pp. 206–207 (prime stable descent); Proposition 4.4(iii), printed p. 210
-(equivariance of weak base change); Lemma 6.3, printed p. 217, whose proof reduces to the
-prime case through a tower, uses the transitivity of the lifting identities (1.1), and obtains
-distinctness of the twists from the orders at `s = 1` of the partial `L`-functions in
-`L^S(s, π_E × π̃_E) = ∏_i L^S(s, π_F × π̃_F ⊗ η^i)`. Clozel and Rajan, *Solvable base change*,
-arXiv:1806.02513v1 (`clozel-rajan-2018-solvable-base-change`): Theorem 1, PDF p. 2 (the twisted
-obstruction, used here in prime degree with a finite-order character), and the descent for
-cyclic extensions at the end of §2, PDF p. 7, which supplies the stability of the intermediate
-descendant missing from the proof of Lemma III.6.3. Both sources take a prime step at the top
-of the tower; the Lean proof takes the prime step `K/F` at the bottom, descends through `E/K`
-by induction, and obtains the stability of the descendant over `K` from the fibre theorem,
-the character restriction, the self-pair count and the prime obstruction, as described in
-the statement's Markdown.
+- Arthur and Clozel, *Simple Algebras, Base Change, and the Advanced Theory
+  of the Trace Formula* (1989). Chapter III defines weak base change by
+  Definition 1.1 and (1.1) on p. 199 and proves the cuspidal fibre theorem
+  in Theorem 3.1 on p. 201. Theorem 4.2(d) on p. 202 gives prime stable
+  descent, with the proof on pp. 206–207. Proposition 4.4(iii) on p. 210
+  gives weak base-change equivariance. Lemma 6.3 on p. 217 composes weak
+  lifts in a tower via (1.1) and uses the order of the self-pair pole at
+  `s = 1` to show distinctness of the twists. The PDF page numbers are 14
+  greater than the printed page numbers.
+  `arthur-clozel-1989-base-change`, SHA-256
+  `c2e47ee562810367ebcacd3f1c242eda40b9e78b271668e36d99ce31001f9a19`.
+- Clozel and Rajan, *Solvable base change*, arXiv:1806.02513v1 (2018).
+  Theorem 1 (PDF p. 2) gives the obstruction used in prime degree and with
+  a finite-order character. The end of §2 (PDF p. 7) establishes stability
+  of the intermediate descent for a prime step at the top of the tower.
+  The Lean proof uses a prime bottom step and obtains intermediate
+  stability from the fibre theorem, character restriction, the self-pair
+  count and the prime obstruction.
+  `clozel-rajan-2018-solvable-base-change`, SHA-256
+  `d63e845fb86bb7dcdb01f72480374894161ebc289ab52eee1b7e97d84d1d2b4d`.

@@ -108,7 +108,6 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
   {G : GroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom]
 
 set_option maxRecDepth 4096 in
-set_option maxHeartbeats 1600000 in
 /-- The whole-domain continuations of the actual opposite compact families
 exist for an irreducible representation square integrable modulo a central
 subgroup with respect to any quotient Haar measure, without an inversion
@@ -204,7 +203,8 @@ local notation "𝐌" => {x : rationalPoints G //
   @Membership.mem (rationalPoints G) (Subgroup (rationalPoints G)) _
     (standardLeviPoints i ν (rootSet i ν I)) x}
 set_option hygiene false in
-local notation "χ'" => lowerCocharacter i ν (rootSet i ν I') ζ n
+local notation "χ'" => CommGroupScheme.groupHom (conjugatedCocharacter i ζ n) ≫
+  Standard.leviTorusHom i ν (rootSet i ν I')
 
 variable (π : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := 𝐌))
   {K : OpenSubgroup (rationalPoints G)} (hKc : IsCompact (K : Set (rationalPoints G)))
@@ -234,9 +234,8 @@ variable [(C).Normal] [MeasurableSpace (𝐌 ⧸ C)] [hBorel : BorelSpace (𝐌 
   (hRefl : RelativeRootReflectionExistenceStatement.{u})
   (hCST : CentralSplitTorusCharacterStatement.{u})
 
+set_option maxHeartbeats 400000 in
 omit hBorel in
-set_option synthInstance.maxHeartbeats 150000 in
-set_option maxHeartbeats 8000000 in
 /-- Square integrability and the standard Levi Iwasawa products give the
 literal lower density package, with continuations on both entire actual
 convergence domains. -/
@@ -261,10 +260,17 @@ theorem lowerPacketDensityAtCompact :
       ∃ p : oppositeParabolic χ', ∃ k : K', g = (p : rationalPoints L') * (k : rationalPoints L') :=
     factorization_subtype (P := oppositeParabolic χ') (K := K')
       (hFactors (rootSet i ν I') (rootSet_subset i ν I') (Dynamic.inverseCocharacter χ')) g
+  -- Use the affineness witness of the density construction for the parameter group.
+  let continuations := @actualOppositeFullDomainContinuation_of_isHaarMeasure F _ _ _ _ L'
+    (lowerPacketDensityLeviAffineHom (i := i) (ν := ν) (rootSet i ν I'))
+    (lowerPacketDensityLeviFiniteType (i := i) (ν := ν) (rootSet i ν I'))
   obtain ⟨⟨⟨p⟩, DF, hDF, hneF, hsubF⟩, ⟨⟨q⟩, DR, hDR, hneR, hsubR⟩⟩ :=
-    actualOppositeFullDomainContinuation_of_isHaarMeasure χ' hG' K' hK' hP' hOpp' (π').obj
+    continuations χ' hG' K' hK' hP' hOpp' (π').obj
       (π').property.1 C' hC' mu' hsq'
-  exact ⟨lowerDensityFromOppositeContinuations hG hi hν I I' hζ n hn a ha π mu hsq hRefl hCST
-    hKc hFactors p q hDF hneF hsubF hDR hneR hsubR, rfl⟩
+  let makeDensity := lowerDensityFromOppositeContinuations hG hi hν I I' hζ n hn a ha π mu hsq
+    hRefl hCST hKc hFactors (DForward := DF) (DReverse := DR) p q
+  let P := makeDensity hDF hneF hsubF hDR hneR hsubR
+  have hKactual : P.K = K' := rfl
+  exact ⟨P, congrArg OpenSubgroup.toSubgroup hKactual⟩
 
 end Langlands.HarishChandraSchwartz.WeakExpansion

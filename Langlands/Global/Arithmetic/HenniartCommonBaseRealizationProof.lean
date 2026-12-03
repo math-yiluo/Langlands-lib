@@ -19,9 +19,8 @@ variable {p : ℕ} [Fact p.Prime] (F : PadicField.{uF} p) (F' : Extension F)
   [NumberField L] [IsCMField E] [Algebra E E'] [Algebra E L] [Algebra E' L]
   [IsScalarTower E E' L] [IsGalois E L]
 
-/-- `pairedPlaces_of_embeddings`, also recording that `P.v` is the place cut out by `jE` and
-that `P.iso` restricts to `jE` on `E`. -/
-theorem pairedPlaces_of_embeddings_spec (jE : E →+* F.Carrier) (jE' : E' →+* F'.field)
+/-- Realize the two places, retaining both embeddings on the number field. -/
+private theorem pairedPlaces_of_embeddings_withAuxiliary (jE : E →+* F.Carrier) (jE' : E' →+* F'.field)
     (jL : L →+* (galoisClosure F F').field) (hE : Algebra.adjoin ℚ_[p] (Set.range jE) = ⊤)
     (hE' : Algebra.adjoin F.Carrier (Set.range jE') = ⊤)
     (hL : Algebra.adjoin F.Carrier (Set.range jL) = ⊤)
@@ -50,6 +49,9 @@ theorem pairedPlaces_of_embeddings_spec (jE : E →+* F.Carrier) (jE' : E' →+*
       (φs : FiniteCompletion E' Ps.v' ≃+* F'.field),
       (∀ a : 𝓞 E, a ∈ P.v.asIdeal ↔ spectralNorm ℚ_[p] F.Carrier (jE a) < 1) ∧
       (∀ x : E, P.iso (algebraMap E _ x) = jE x) ∧
+      (∀ a : 𝓞 E, a ∈ Ps.v.asIdeal ↔
+        spectralNorm ℚ_[p] F.Carrier (jE (t a)) < 1) ∧
+      (∀ x : E, Ps.iso (algebraMap E _ x) = jE (t x)) ∧
       List.Pairwise (· ≠ ·) [P.v, conjPlace E P.v, Ps.v, conjPlace E Ps.v] ∧
       (∀ v ∈ [P.v, conjPlace E P.v, Ps.v, conjPlace E Ps.v],
         (p : 𝓞 E) ∈ v.asIdeal ∧ HasUniquePlaceAbove L v) ∧
@@ -82,7 +84,7 @@ theorem pairedPlaces_of_embeddings_spec (jE : E →+* F.Carrier) (jE' : E' →+*
   -- The second place datum, from the embeddings twisted by `t`.
   have hEt : Algebra.adjoin ℚ_[p] (Set.range (jE.comp t.toRingHom)) = ⊤ := by
     rw [range_comp_ringEquiv]; exact hE
-  obtain ⟨Ps, φs, hPsv, -, hPsp, hPsu, hPsc, hPsi, hPsis, hPst, hPsts, hPsθ, hφs', hφss',
+  obtain ⟨Ps, φs, hPsv, hPsj, hPsp, hPsu, hPsc, hPsi, hPsis, hPst, hPsts, hPsθ, hφs', hφss',
       hφs₁, hφs₂⟩ :=
     exists_harrisPlaceDatum F F' (jE.comp t.toRingHom) (jE'.comp t'.toRingHom)
       (jL.comp tL.toRingHom) hEt (by rw [range_comp_ringEquiv]; exact hE')
@@ -144,7 +146,8 @@ theorem pairedPlaces_of_embeddings_spec (jE : E →+* F.Carrier) (jE' : E' →+*
       hEt hEtc hPsv hcPsv (r := ra) hxa0 (by change jE (t xa) = _; rw [hta]; exact hxa) (by
         change jE (t (cE xa)) = -jE (t xa)
         rw [hcEa, map_neg, map_neg])
-  refine ⟨P, Ps, φ, φs, hPv, hPj, pairwise_ne_four h12 h13 h14 h23 h24 h34, ?_, ?_, hφ, hφs, hφs', hφss',
+  refine ⟨P, Ps, φ, φs, hPv, hPj, hPsv, hPsj,
+    pairwise_ne_four h12 h13 h14 h23 h24 h34, ?_, ?_, hφ, hφs, hφs', hφss',
     hφ₁, hφ₂, hφs₁, hφs₂⟩
   · intro v hv
     simp only [List.mem_cons, List.not_mem_nil, or_false] at hv
@@ -163,16 +166,75 @@ theorem pairedPlaces_of_embeddings_spec (jE : E →+* F.Carrier) (jE' : E' →+*
     · exact ⟨hPc, hPi, hPis, hPt, hPts, hPθ⟩
     · exact ⟨hPsc, hPsi, hPsis, hPst, hPsts, hPsθ⟩
 
+/-- `pairedPlaces_of_embeddings`, also recording that `P.v` is the place cut out by `jE` and
+that `P.iso` restricts to `jE` on `E`. -/
+theorem pairedPlaces_of_embeddings_spec (jE : E →+* F.Carrier) (jE' : E' →+* F'.field)
+    (jL : L →+* (galoisClosure F F').field) (hE : Algebra.adjoin ℚ_[p] (Set.range jE) = ⊤)
+    (hE' : Algebra.adjoin F.Carrier (Set.range jE') = ⊤)
+    (hL : Algebra.adjoin F.Carrier (Set.range jL) = ⊤)
+    (hcE : ∀ x : E,
+      jL (algebraMap E L x) = algebraMap F.Carrier (galoisClosure F F').field (jE x))
+    (hcE' : ∀ y : E', ((jL (algebraMap E' L y) : (galoisClosure F F').field) :
+      AlgebraicClosure F.Carrier) = ((jE' y : F'.field) : AlgebraicClosure F.Carrier))
+    (θ : (L ≃ₐ[E] L) ≃*
+      ((galoisClosure F F').field ≃ₐ[F.Carrier] (galoisClosure F F').field))
+    (hθ : ∀ σ x, θ σ (jL x) = jL (σ x))
+    (t : E ≃+* E) (t' : E' ≃+* E') (tL : L ≃+* L)
+    (ht : ∀ x : E, tL (algebraMap E L x) = algebraMap E L (t x))
+    (ht' : ∀ y : E', tL (algebraMap E' L y) = algebraMap E' L (t' y))
+    (htσ : ∀ (σ : L ≃ₐ[E] L) (x : L), σ (tL x) = tL (σ x))
+    (cL : L ≃+* L)
+    (hc : ∀ x : E, cL (algebraMap E L x) = algebraMap E L (IsCMField.complexConj E x))
+    {xa xd : E} {ra rd : ℚ_[p]} (hxa : jE xa = algebraMap ℚ_[p] F.Carrier ra)
+    (hxd : jE xd = algebraMap ℚ_[p] F.Carrier rd) (hxa0 : xa ≠ 0) (hxd0 : xd ≠ 0)
+    (hca : IsCMField.complexConj E xa = -xa) (hcd : IsCMField.complexConj E xd = xd)
+    (hta : t xa = xa) (htd : t xd = -xd) :
+    letI := F.canonicalTopology
+    letI := (fieldData F F').topology
+    letI := (fieldData F (galoisClosure F F')).topology
+    ∃ (P Ps : PlaceDatum F F' E E' L)
+      (φ : FiniteCompletion E' P.v' ≃+* F'.field)
+      (φs : FiniteCompletion E' Ps.v' ≃+* F'.field),
+      (∀ a : 𝓞 E, a ∈ P.v.asIdeal ↔ spectralNorm ℚ_[p] F.Carrier (jE a) < 1) ∧
+      (∀ x : E, P.iso (algebraMap E _ x) = jE x) ∧
+      List.Pairwise (· ≠ ·) [P.v, conjPlace E P.v, Ps.v, conjPlace E Ps.v] ∧
+      (∀ v ∈ [P.v, conjPlace E P.v, Ps.v, conjPlace E Ps.v],
+        (p : 𝓞 E) ∈ v.asIdeal ∧ HasUniquePlaceAbove L v) ∧
+      (∀ Q ∈ [P, Ps],
+        Q.IsCompatible ∧
+        Continuous Q.iso ∧ Continuous Q.iso.symm ∧
+        Continuous Q.isoTilde ∧ Continuous Q.isoTilde.symm ∧
+        ∀ (σ : L ≃ₐ[E] L) (x : L),
+          θ σ (Q.isoTilde (algebraMap L (FiniteCompletion L Q.vTilde) x)) =
+            Q.isoTilde (algebraMap L (FiniteCompletion L Q.vTilde) (σ x))) ∧
+      Continuous φ ∧ Continuous φ.symm ∧
+      Continuous φs ∧ Continuous φs.symm ∧
+      (∀ x : FiniteCompletion E P.v,
+        φ (FiniteExtension.completionMap P.v P.v' x) =
+          algebraMap F.Carrier F'.field (P.iso x)) ∧
+      (∀ y : FiniteCompletion E' P.v',
+        ((φ y : F'.field) : AlgebraicClosure F.Carrier) =
+          ((P.isoTilde (FiniteExtension.completionMap P.v' P.vTilde y) :
+            (galoisClosure F F').field) : AlgebraicClosure F.Carrier)) ∧
+      (∀ x : FiniteCompletion E Ps.v,
+        φs (FiniteExtension.completionMap Ps.v Ps.v' x) =
+          algebraMap F.Carrier F'.field (Ps.iso x)) ∧
+      (∀ y : FiniteCompletion E' Ps.v',
+        ((φs y : F'.field) : AlgebraicClosure F.Carrier) =
+          ((Ps.isoTilde (FiniteExtension.completionMap Ps.v' Ps.vTilde y) :
+            (galoisClosure F F').field) : AlgebraicClosure F.Carrier)) := by
+  obtain ⟨P, Ps, φ, φs, hPv, hPj, -, -, hrest⟩ :=
+    pairedPlaces_of_embeddings_withAuxiliary F F' jE jE' jL hE hE' hL hcE hcE' θ hθ t t' tL ht ht' htσ cL hc
+      hxa hxd hxa0 hxd0 hca hcd hta htd
+  exact ⟨P, Ps, φ, φs, hPv, hPj, hrest⟩
+
 end Embeddings
 
 variable {p : ℕ} [Fact p.Prime] (F : PadicField.{uF} p) (F' : Extension F)
 
 set_option maxHeartbeats 400000 in
-/-- The paired-place configuration of `F' / F` over the model field `E` of `F`, for a CM rational
-Galois model `N` of a finite Galois extension `Ω / ℚ_[p]` containing `F̃`. Unlike
-`pairedPlaceRealization_of_model`, the `F`-algebra structure of `Ω` is given, so `E`, its
-embedding into `F`, the place `P.v` and the restriction of `P.iso` to `E` do not depend on `F'`. -/
-theorem pairedPlaceConfiguration_of_model (Ω : Type*) [Field Ω] [CharZero Ω] [Algebra ℚ_[p] Ω]
+/-- The model construction with the auxiliary embedding and the image of the inducing field. -/
+private theorem pairedPlaceConfiguration_of_model_withAuxiliary (Ω : Type*) [Field Ω] [CharZero Ω] [Algebra ℚ_[p] Ω]
     [FiniteDimensional ℚ_[p] Ω] [IsGalois ℚ_[p] Ω] [Algebra F.Carrier Ω]
     [IsScalarTower ℚ_[p] F.Carrier Ω] [a₁ : Algebra ℚ_[p] F'.field]
     [a₂ : Algebra ℚ_[p] (galoisClosure F F').field] [t₁ : IsScalarTower ℚ_[p] F.Carrier F'.field]
@@ -200,8 +262,18 @@ theorem pairedPlaceConfiguration_of_model (Ω : Type*) [Field Ω] [CharZero Ω] 
       IsPairedPlaceConfiguration K₀ P Ps φ φs θ ∧
       (∀ b : 𝓞 (modelField p Ω N F.Carrier),
         b ∈ P.v.asIdeal ↔ spectralNorm ℚ_[p] F.Carrier (baseEmbedding p Ω N F.Carrier b) < 1) ∧
-      ∀ x : modelField p Ω N F.Carrier,
-        P.iso (algebraMap _ (FiniteCompletion _ P.v) x) = baseEmbedding p Ω N F.Carrier x := by
+      (∀ x : modelField p Ω N F.Carrier,
+        P.iso (algebraMap _ (FiniteCompletion _ P.v) x) = baseEmbedding p Ω N F.Carrier x) ∧
+      (∃ t : modelField p Ω N F.Carrier ≃+* modelField p Ω N F.Carrier,
+        (∀ x : modelField p Ω N F.Carrier, algebraMap _ N (t x) = s (algebraMap _ N x)) ∧
+        (∀ b : 𝓞 (modelField p Ω N F.Carrier), b ∈ Ps.v.asIdeal ↔
+          spectralNorm ℚ_[p] F.Carrier (baseEmbedding p Ω N F.Carrier (t b)) < 1) ∧
+        ∀ x : modelField p Ω N F.Carrier,
+          Ps.iso (algebraMap _ (FiniteCompletion _ Ps.v) x) = baseEmbedding p Ω N F.Carrier (t x)) ∧
+      ∃ jD : E' →ₐ[modelField p Ω N F.Carrier] N, ∀ x : N,
+        x ∈ Set.range jD ↔ ∃ y : F'.field,
+          algebraMap (galoisClosure F F').field Ω
+            (IntermediateField.inclusion (le_galoisClosure F F') y) = algebraMap N Ω x := by
   -- The tower `F ⊆ F' ⊆ F̃ ⊆ Ω`.
   let : Algebra F'.field (galoisClosure F F').field :=
     (IntermediateField.inclusion (le_galoisClosure F F')).toAlgebra
@@ -355,8 +427,8 @@ theorem pairedPlaceConfiguration_of_model (Ω : Type*) [Field Ω] [CharZero Ω] 
   have htd : t ⟨xd, hxdE⟩ = -⟨xd, hxdE⟩ := injE (by rw [ht, map_neg]; exact hsd)
   -- Degrees and the four places.
   obtain ⟨hdeg, hdegL, hNC⟩ := harrisDegrees F F' jE' jL hE' hcE' θ hθ
-  obtain ⟨P, Ps, φ, φs, hPv, hPj, hrest⟩ :=
-    pairedPlaces_of_embeddings_spec F F' jE jE' jL hE hE' hL hcE hcE' θ hθ t t' tL hsE hsE' hsσ
+  obtain ⟨P, Ps, φ, φs, hPv, hPj, hPsv, hPsj, hrest⟩ :=
+    pairedPlaces_of_embeddings_withAuxiliary F F' jE jE' jL hE hE' hL hcE hcE' θ hθ t t' tL hsE hsE' hsσ
       (IsCMField.complexConj (topModel p Ω N F.Carrier (galoisClosure F F').field)).toRingEquiv
       hc hjxa hjxd (fun h => hxa0 (congrArg Subtype.val h))
       (fun h => hxd0 (congrArg Subtype.val h)) hca hcd hta htd
@@ -364,10 +436,113 @@ theorem pairedPlaceConfiguration_of_model (Ω : Type*) [Field Ω] [CharZero Ω] 
       ℚ⟮(⟨xa, hxaE⟩ : modelField p Ω N F.Carrier)⟯ P Ps φ φs θ := by
     unfold IsPairedPlaceConfiguration
     exact ⟨inferInstance, hNC, hK₀, hsup, hsup', hsupL, hdeg, hdegL, hrest⟩
-  exact ⟨topModel p Ω N F.Carrier F'.field,
+  refine ⟨topModel p Ω N F.Carrier F'.field,
     topModel p Ω N F.Carrier (galoisClosure F F').field, inferInstance, inferInstance,
     inferInstance, inferInstance, hCM', hCML, inferInstance, inferInstance, inferInstance,
-    _, P, Ps, φ, φs, θ, hconf, hPv, hPj⟩
+    _, P, Ps, φ, φs, θ, hconf, hPv, hPj, ⟨t, ht, hPsv, hPsj⟩,
+    (topModel p Ω N F.Carrier F'.field).val, ?_⟩
+  intro x
+  constructor
+  · rintro ⟨y, rfl⟩
+    exact (mem_modelField p Ω N F'.field).mp y.property
+  · intro hx
+    exact ⟨⟨x, (mem_modelField p Ω N F'.field).mpr hx⟩, rfl⟩
+
+set_option maxHeartbeats 400000 in
+/-- The paired-place configuration of `F' / F` over the model field `E` of `F`, for a CM rational
+Galois model `N` of a finite Galois extension `Ω / ℚ_[p]` containing `F̃`. Unlike
+`pairedPlaceRealization_of_model`, the `F`-algebra structure of `Ω` is given, so `E`, its
+embedding into `F`, the place `P.v` and the restriction of `P.iso` to `E` do not depend on `F'`. -/
+theorem pairedPlaceConfiguration_of_model (Ω : Type*) [Field Ω] [CharZero Ω] [Algebra ℚ_[p] Ω]
+    [FiniteDimensional ℚ_[p] Ω] [IsGalois ℚ_[p] Ω] [Algebra F.Carrier Ω]
+    [IsScalarTower ℚ_[p] F.Carrier Ω] [a₁ : Algebra ℚ_[p] F'.field]
+    [a₂ : Algebra ℚ_[p] (galoisClosure F F').field] [t₁ : IsScalarTower ℚ_[p] F.Carrier F'.field]
+    [t₂ : IsScalarTower ℚ_[p] F.Carrier (galoisClosure F F').field]
+    [aΩ : Algebra (galoisClosure F F').field Ω]
+    [tΩ : IsScalarTower F.Carrier (galoisClosure F F').field Ω]
+    (N : Type) [Field N] [NumberField N] [IsGalois ℚ N] [IsCMField N] [Algebra N Ω]
+    (hι : IntermediateField.adjoin ℚ_[p] (Set.range (algebraMap N Ω)) = ⊤)
+    {a d : ℚ} (ha : a < 0) (hd : 0 < d) (haq : IsSquare (algebraMap ℚ ℚ_[p] a))
+    {xa xd : N} (hxa : xa ^ 2 = algebraMap ℚ N a) (hxd : xd ^ 2 = algebraMap ℚ N d)
+    (hra : ∃ r : ℚ_[p], algebraMap N Ω xa = algebraMap ℚ_[p] Ω r)
+    (hrd : ∃ r : ℚ_[p], algebraMap N Ω xd = algebraMap ℚ_[p] Ω r)
+    (s : N ≃ₐ[ℚ] N) (hs : ∀ (σ : N ≃ₐ[ℚ] N) (x : N), σ (s x) = s (σ x))
+    (hsa : s xa = xa) (hsd : s xd = -xd) [IsCMField (modelField p Ω N F.Carrier)] :
+    ∃ (E' L : Type) (_ : Field E') (_ : Field L) (_ : NumberField E') (_ : NumberField L)
+      (_ : IsCMField E') (_ : IsCMField L)
+      (_ : Algebra (modelField p Ω N F.Carrier) E') (_ : Algebra (modelField p Ω N F.Carrier) L)
+      (_ : Algebra E' L)
+      (K₀ : IntermediateField ℚ (modelField p Ω N F.Carrier))
+      (P Ps : PlaceDatum F F' (modelField p Ω N F.Carrier) E' L)
+      (φ : FiniteCompletion E' P.v' ≃+* F'.field)
+      (φs : FiniteCompletion E' Ps.v' ≃+* F'.field)
+      (θ : (L ≃ₐ[modelField p Ω N F.Carrier] L) ≃*
+        ((galoisClosure F F').field ≃ₐ[F.Carrier] (galoisClosure F F').field)),
+      IsPairedPlaceConfiguration K₀ P Ps φ φs θ ∧
+      (∀ b : 𝓞 (modelField p Ω N F.Carrier),
+        b ∈ P.v.asIdeal ↔ spectralNorm ℚ_[p] F.Carrier (baseEmbedding p Ω N F.Carrier b) < 1) ∧
+      ∀ x : modelField p Ω N F.Carrier,
+        P.iso (algebraMap _ (FiniteCompletion _ P.v) x) = baseEmbedding p Ω N F.Carrier x := by
+  obtain ⟨D, L, i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈, i₉, K₀, P, Ps, φ, φs, θ, hconf,
+    hPv, hPj, -, -⟩ := pairedPlaceConfiguration_of_model_withAuxiliary F F' Ω N hι ha hd haq hxa hxd hra hrd s hs hsa hsd
+  exact ⟨D, L, i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈, i₉, K₀, P, Ps, φ, φs, θ, hconf, hPv, hPj⟩
+
+/-- Paired configurations over a fixed model, with the auxiliary-place embedding from `s`
+and the image of the inducing field described by the preimage condition in `Ω`. -/
+theorem pairedPlaceConfiguration_of_le_withAuxiliary (M : Extension F) (Ω : Type*) [Field Ω] [CharZero Ω]
+    [Algebra ℚ_[p] Ω] [FiniteDimensional ℚ_[p] Ω] [IsGalois ℚ_[p] Ω] [Algebra F.Carrier Ω]
+    [IsScalarTower ℚ_[p] F.Carrier Ω] [aM : Algebra (galoisClosure F M).field Ω]
+    [tM : IsScalarTower F.Carrier (galoisClosure F M).field Ω]
+    (N : Type) [Field N] [NumberField N] [IsGalois ℚ N] [IsCMField N] [Algebra N Ω]
+    (hι : IntermediateField.adjoin ℚ_[p] (Set.range (algebraMap N Ω)) = ⊤)
+    {a d : ℚ} (ha : a < 0) (hd : 0 < d) (haq : IsSquare (algebraMap ℚ ℚ_[p] a))
+    {xa xd : N} (hxa : xa ^ 2 = algebraMap ℚ N a) (hxd : xd ^ 2 = algebraMap ℚ N d)
+    (hra : ∃ r : ℚ_[p], algebraMap N Ω xa = algebraMap ℚ_[p] Ω r)
+    (hrd : ∃ r : ℚ_[p], algebraMap N Ω xd = algebraMap ℚ_[p] Ω r)
+    (s : N ≃ₐ[ℚ] N) (hs : ∀ (σ : N ≃ₐ[ℚ] N) (x : N), σ (s x) = s (σ x))
+    (hsa : s xa = xa) (hsd : s xd = -xd) [IsCMField (modelField p Ω N F.Carrier)]
+    (F' : Extension F) (hF' : F'.field ≤ M.field) :
+    ∃ (E' L : Type) (_ : Field E') (_ : Field L) (_ : NumberField E') (_ : NumberField L)
+      (_ : IsCMField E') (_ : IsCMField L)
+      (_ : Algebra (modelField p Ω N F.Carrier) E') (_ : Algebra (modelField p Ω N F.Carrier) L)
+      (_ : Algebra E' L)
+      (K₀ : IntermediateField ℚ (modelField p Ω N F.Carrier))
+      (P Ps : PlaceDatum F F' (modelField p Ω N F.Carrier) E' L)
+      (φ : FiniteCompletion E' P.v' ≃+* F'.field)
+      (φs : FiniteCompletion E' Ps.v' ≃+* F'.field)
+      (θ : (L ≃ₐ[modelField p Ω N F.Carrier] L) ≃*
+        ((galoisClosure F F').field ≃ₐ[F.Carrier] (galoisClosure F F').field)),
+      IsPairedPlaceConfiguration K₀ P Ps φ φs θ ∧
+      (∀ b : 𝓞 (modelField p Ω N F.Carrier),
+        b ∈ P.v.asIdeal ↔ spectralNorm ℚ_[p] F.Carrier (baseEmbedding p Ω N F.Carrier b) < 1) ∧
+      (∀ x : modelField p Ω N F.Carrier,
+        P.iso (algebraMap _ (FiniteCompletion _ P.v) x) = baseEmbedding p Ω N F.Carrier x) ∧
+      (∃ t : modelField p Ω N F.Carrier ≃+* modelField p Ω N F.Carrier,
+        (∀ x : modelField p Ω N F.Carrier, algebraMap _ N (t x) = s (algebraMap _ N x)) ∧
+        (∀ b : 𝓞 (modelField p Ω N F.Carrier), b ∈ Ps.v.asIdeal ↔
+          spectralNorm ℚ_[p] F.Carrier (baseEmbedding p Ω N F.Carrier (t b)) < 1) ∧
+        ∀ x : modelField p Ω N F.Carrier,
+          Ps.iso (algebraMap _ (FiniteCompletion _ Ps.v) x) = baseEmbedding p Ω N F.Carrier (t x)) ∧
+      ∃ jD : E' →ₐ[modelField p Ω N F.Carrier] N, ∀ x : N,
+        x ∈ Set.range jD ↔ ∃ y : F'.field,
+          algebraMap (galoisClosure F M).field Ω
+            (IntermediateField.inclusion (hF'.trans (le_galoisClosure F M)) y) = algebraMap N Ω x := by
+  let _ : Algebra ℚ_[p] F'.field := (F'.asPadicField (p := p)).algebra
+  let _ : Algebra ℚ_[p] (galoisClosure F F').field :=
+    ((galoisClosure F F').asPadicField (p := p)).algebra
+  have : IsScalarTower ℚ_[p] F.Carrier F'.field := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have : IsScalarTower ℚ_[p] F.Carrier (galoisClosure F F').field :=
+    IsScalarTower.of_algebraMap_eq fun _ => rfl
+  have hle : (galoisClosure F F').field ≤ (galoisClosure F M).field :=
+    IntermediateField.normalClosure_mono F'.field M.field hF'
+  let _ : Algebra (galoisClosure F F').field Ω :=
+    ((algebraMap (galoisClosure F M).field Ω).comp
+      (IntermediateField.inclusion hle).toRingHom).toAlgebra
+  have : IsScalarTower F.Carrier (galoisClosure F F').field Ω :=
+    IsScalarTower.of_algebraMap_eq fun x => by
+      rw [IsScalarTower.algebraMap_apply F.Carrier (galoisClosure F M).field Ω]
+      rfl
+  exact pairedPlaceConfiguration_of_model_withAuxiliary F F' Ω N hι ha hd haq hxa hxd hra hrd s hs hsa hsd
 
 /-- `pairedPlaceConfiguration_of_model` for every intermediate field `F'` of `M / F`, once a
 finite Galois extension `Ω / ℚ_[p]` contains the normal closure `M̃` of `M / F`. The field `E`,
@@ -400,22 +575,9 @@ theorem pairedPlaceConfiguration_of_le (M : Extension F) (Ω : Type*) [Field Ω]
         b ∈ P.v.asIdeal ↔ spectralNorm ℚ_[p] F.Carrier (baseEmbedding p Ω N F.Carrier b) < 1) ∧
       ∀ x : modelField p Ω N F.Carrier,
         P.iso (algebraMap _ (FiniteCompletion _ P.v) x) = baseEmbedding p Ω N F.Carrier x := by
-  let _ : Algebra ℚ_[p] F'.field := (F'.asPadicField (p := p)).algebra
-  let _ : Algebra ℚ_[p] (galoisClosure F F').field :=
-    ((galoisClosure F F').asPadicField (p := p)).algebra
-  have : IsScalarTower ℚ_[p] F.Carrier F'.field := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : IsScalarTower ℚ_[p] F.Carrier (galoisClosure F F').field :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have hle : (galoisClosure F F').field ≤ (galoisClosure F M).field :=
-    IntermediateField.normalClosure_mono F'.field M.field hF'
-  let _ : Algebra (galoisClosure F F').field Ω :=
-    ((algebraMap (galoisClosure F M).field Ω).comp
-      (IntermediateField.inclusion hle).toRingHom).toAlgebra
-  have : IsScalarTower F.Carrier (galoisClosure F F').field Ω :=
-    IsScalarTower.of_algebraMap_eq fun x => by
-      rw [IsScalarTower.algebraMap_apply F.Carrier (galoisClosure F M).field Ω]
-      rfl
-  exact pairedPlaceConfiguration_of_model F F' Ω N hι ha hd haq hxa hxd hra hrd s hs hsa hsd
+  obtain ⟨D, L, i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈, i₉, K₀, P, Ps, φ, φs, θ, hconf,
+    hPv, hPj, -, -⟩ := pairedPlaceConfiguration_of_le_withAuxiliary F M Ω N hι ha hd haq hxa hxd hra hrd s hs hsa hsd F' hF'
+  exact ⟨D, L, i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈, i₉, K₀, P, Ps, φ, φs, θ, hconf, hPv, hPj⟩
 
 end Langlands.Global.CMRealization
 

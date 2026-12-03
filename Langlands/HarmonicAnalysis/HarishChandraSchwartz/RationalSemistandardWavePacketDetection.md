@@ -23,11 +23,11 @@ to that of `P` in `G(F)`. The conclusion is `fourierAt P' A f_psi = 0`
 in the actual Fourier coefficient fiber at each square-integrable
 irreducible admissible representative `A` of the target Levi. The
 equivalent `ComponentVanishingStatement` gives zero in the full Fourier
-product at every `(P',O')` of that Levi. Evaluation on all inducing
-representatives implements the equivalence. Each discrete-series object
-is used as a member representative in its actual orbit, so its
-coefficient fiber is the very one computed by the pointwise transform.
-The imported full product already respects inducing equivalences,
+product at every `(P',O')` of that Levi. Evaluating a zero component at
+a representative gives a zero tensor, and function extensionality gives
+the converse. The orbit-membership lemma lets each discrete-series object
+serve as a representative in its own orbit with the coefficient fiber at
+that object. The imported full product respects inducing equivalences,
 including self-twists.
 
 Both targets take `SourceCompactCompatibility` and the preceding
@@ -50,8 +50,8 @@ actual square-integrable inducing object.
 | `finite_componentNormKernelQuotient` | The private adapter transports `finite_rationalCentralQuotient` through `LeviModel.pointHomeomorph`. That identification carries all rational-character norm kernels and the split-center image onto their literal Levi versions. |
 | `componentForm_self_eq_zero_iff` | The core of `PlancherelOrbitWavePacketOrthogonality`, `unitaryOrbitWeightedProductPairing_self_eq_zero_iff_of_dense`, applies to the real part of the actual `GlobalForm.componentDensity`, the source orbit Haar and the actual inverse-formal-degree pairing. Continuity follows from scalar inverse regularity and gives boundedness on the compact orbit. The premises are `GlobalForm.DensityNonnegative` and `GlobalForm.DensityPositiveDense`. They allow zeros of the density. |
 | `OrbitProductIntegrabilityStatement` | The exact double integrability used for formula (1) of VII.2.2. It is the needed consequence of the uniform coefficient bound by a constant times the spherical function in VI.2.2, with the packet density and a Schwartz test. |
-| `orbitCoefficient_pairing` | The VII.1.1(ii) pairing result `rationalSemistandardFourier_pairing`, evaluated at an actual representative. `SourcePacket.coefficientMap_representative` and `SourceForm.pairing_representative` give its descent to the orbit. |
-| `packet_pairing_eq_componentForm` | Formula (1) with a Schwartz second argument. Fubini uses the preceding double integrability, nonnegativity makes the conjugated density equal to the density, and the coefficient pairing is conjugate linear in the first argument. |
+| `orbitCoefficient_pairing` | The representative formulas for the coefficient and the form give the compact-induction coefficient map and the inverse-formal-degree product form. The full-family evaluation gives the Fourier tensor in VII.1.1(ii), so `rationalSemistandardFourier_pairing` identifies the two values at each representative. |
+| `packet_pairing_eq_componentForm` | Formula (1) with a Schwartz second argument. The packet and component form are evaluated as orbit integrals. Fubini exchanges the product integrals, and the reality of the nonnegative density lets it pass through the conjugation and factor out of the inner group integral. |
 | `component_eq_zero_iff_forall_pairing_eq_zero` | Pairing against every smooth source packet detects a smooth Fourier component. In the reverse direction choose the actual Fourier component as the smooth test and use definiteness of its component form. |
 | `PointwiseVanishingStatement`, `ComponentVanishingStatement`, `pointwiseVanishing_iff_componentVanishing` | The two VII.2.3 targets and their proved equivalence. |
 | `componentVanishing_of_nonconjugatePairing` | Conditional deduction of VII.2.3 from `NonconjugatePairingStatement`, actual density nonnegativity and dense positivity, double integrability and smooth Fourier membership. |

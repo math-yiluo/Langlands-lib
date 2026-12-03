@@ -4,7 +4,10 @@ The base-change convention is the Satake restriction map in Kottwitz,
 *Shimura varieties and twisted orbital integrals*, Math. Ann. 269 (1984),
 §2.2, pp. 294–295. `SphericalBaseChange` specifies this map between the
 spherical Hecke algebras for `TestDatum`. The algebras use rational
-coefficients and give each hyperspecial subgroup volume one.
+coefficients and give each hyperspecial subgroup volume one. The datum
+requires the CM field to be unramified at \(p\). This puts both levels in the
+unramified hyperspecial setting of Kottwitz (1984), §1.3, p. 288, and allows
+unramified nonsplit quadratic factors in the chart.
 
 ## Normalized Satake transform
 
@@ -34,8 +37,9 @@ the normalized one multiplied by the same square root of the modulus.
 
 ## Pushforward by the norm
 
-`KottwitzDual.normCochar` applied to `frobeniusCMPerm hΦ θ` sums the first `r` Frobenius pullbacks, where
-`r = localDegree p θ nfun * j`. On the extension field's rational cocharacters,
+`KottwitzDual.normCochar` applied to `frobeniusCMPerm hΦ θ` sums the first `r`
+Frobenius pullbacks, where `r = localDegree p θ nfun * j`.
+On the extension field's rational cocharacters,
 which are fixed by the `r`th power, the sum is also the sum of arithmetic
 Frobenius pullbacks. This is the lattice map dual to restriction of an
 unramified parameter, evaluated on the `r`th power of geometric Frobenius.

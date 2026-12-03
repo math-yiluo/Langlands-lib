@@ -15,7 +15,7 @@ namespace Langlands.GroupScheme
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4000
 
 private theorem cartanConnected_iff_same_block {k : Type u} [Field k]
@@ -174,20 +174,41 @@ private def descendProductIso {k L : Type u} [Field k] [Field L] [Algebra k L] [
 attribute [local instance] SimplyConnectedAlmostSimpleProduct.factorStabilizerDescent_isAffine
   SimplyConnectedAlmostSimpleProduct.factorStabilizerDescent_locallyOfFiniteType
 
-/-- Group the actual geometric factors by Galois orbit and descend the product
-of their stabilizer-field models, with an actual `A₂` index for every factor. -/
-theorem simplyConnectedTypeA2PowerWeilProduct : SimplyConnectedTypeA2PowerWeilProductStatement.{u} := by
-  intro k _ G _ _ hsc d J hd
+private theorem exists_factorStabilizer_numbering {k : Type u} [Field k]
+    {G : GroupScheme (Spec (CommRingCat.of k))}
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] [Smooth G.X.hom]
+    [Smooth ((baseChange (algebraBaseMap k (SeparableClosure k))).obj G).X.hom]
+    [IsAffineHom ((baseChange (algebraBaseMap k (SeparableClosure k))).obj G).X.hom]
+    (D : SimplyConnectedAlmostSimpleProduct
+      ((baseChange (algebraBaseMap k (SeparableClosure k))).obj G))
+    (hGeom : IsSemisimple ((baseChange (algebraBaseMap k (SeparableClosure k))).obj G))
+    (hsc : IsSimplyConnected G) (d : TitsIndexData G) {J : Type u} (hd : d.IsTypeA2Power J)
+    (j : D.Index) :
+    ∃ F : TitsIndexData (D.factorStabilizerDescent j).1,
+      ∃ n : F.Vertex ≃ Fin 2, ∀ a c, F.cartan a c = CartanMatrix.A 2 (n a) (n c) := by
+  have hsurj : Function.Surjective (d.geometricFactorIndex D hGeom) :=
+    simpleRoot_factor_surjective D hGeom d.pinning.toSplitPinning
+  obtain ⟨a, rfl⟩ := hsurj j
+  let F := d.descendedComponentPinning D hGeom hsc a
+  let hH := (D.isSimplyConnected_factorStabilizerDescent
+    (d.geometricFactorIndex D hGeom a)).isSemisimple
+  obtain ⟨n, hn⟩ := exists_cartanComponent_numbering hd a
+  exact ⟨(F.actualDiagram hH).index, (F.actualVertices hH).trans n,
+    fun v w => (F.actual_cartan_eq hH v w).symm.trans (hn _ _)⟩
+
+private theorem nonempty_typeA2WeilProduct_of_numbering {k L : Type u} [Field k] [Field L]
+    [Algebra k L] [IsGalois k L] [IsSepClosed L]
+    {G : GroupScheme (Spec (CommRingCat.of k))}
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] [Smooth G.X.hom]
+    [Smooth ((baseChange (algebraBaseMap k L)).obj G).X.hom]
+    [IsAffineHom ((baseChange (algebraBaseMap k L)).obj G).X.hom]
+    (D : SimplyConnectedAlmostSimpleProduct ((baseChange (algebraBaseMap k L)).obj G))
+    (hNum : ∀ j : D.Index, ∃ F : TitsIndexData (D.factorStabilizerDescent j).1,
+      ∃ n : F.Vertex ≃ Fin 2, ∀ a c, F.cartan a c = CartanMatrix.A 2 (n a) (n c)) :
+    Nonempty (TypeA2WeilProduct G) := by
   classical
-  let L := SeparableClosure k
   let b := algebraBaseMap k L
   let B := baseChange b
-  have hscL : IsSimplyConnected (B.obj G) := isSimplyConnectedFieldExtension k L G hsc
-  let : Smooth G.X.hom := hsc.isSemisimple.isConnectedReductive.smooth
-  let : Smooth (B.obj G).X.hom := hscL.isSemisimple.isConnectedReductive.smooth
-  let : IsAffineHom (B.obj G).X.hom := hscL.isSemisimple.isConnectedReductive.isAffineHom
-  let D := hscL.almostSimpleProduct
-  let hGeom := hscL.isSemisimple
   let : MulAction (L ≃ₐ[k] L) D.Index := D.galoisFactorAction
   let I := MulAction.orbitRel.Quotient (L ≃ₐ[k] L) D.Index
   let s (i : I) := D.galoisFactorOrbit i.out
@@ -228,19 +249,6 @@ theorem simplyConnectedTypeA2PowerWeilProduct : SimplyConnectedTypeA2PowerWeilPr
       Category.assoc]
   let : IsAffineHom (pi W).X.hom :=
     prop_pi_hom @IsAffineHom W (fun i => isAffineHom_of_isAffine (W i).X.hom)
-  have hNum (j : D.Index) :
-      ∃ F : TitsIndexData (D.factorStabilizerDescent j).1,
-        ∃ n : F.Vertex ≃ Fin 2, ∀ a c,
-          F.cartan a c = CartanMatrix.A 2 (n a) (n c) := by
-    have hsurj : Function.Surjective (d.geometricFactorIndex D hGeom) :=
-      simpleRoot_factor_surjective D hGeom d.pinning.toSplitPinning
-    obtain ⟨a, rfl⟩ := hsurj j
-    let F := d.descendedComponentPinning D hGeom hsc a
-    let hH := (D.isSimplyConnected_factorStabilizerDescent
-      (d.geometricFactorIndex D hGeom a)).isSemisimple
-    obtain ⟨n, hn⟩ := exists_cartanComponent_numbering hd a
-    exact ⟨(F.actualDiagram hH).index, (F.actualVertices hH).trans n,
-      fun v w => (F.actual_cartan_eq hH v w).symm.trans (hn _ _)⟩
   choose d' n' hn' using hNum
   exact ⟨{
     Index := I
@@ -257,5 +265,22 @@ theorem simplyConnectedTypeA2PowerWeilProduct : SimplyConnectedTypeA2PowerWeilPr
     numbering := fun i => n' i.out
     cartan_eq := fun i => hn' i.out
     iso := (descendProductIso W p (fun i => D.orbitWeilInclusion i.out) hp).symm }⟩
+
+/-- Group the actual geometric factors by Galois orbit and descend the product
+of their stabilizer-field models, with an actual `A₂` index for every factor. -/
+theorem simplyConnectedTypeA2PowerWeilProduct : SimplyConnectedTypeA2PowerWeilProductStatement.{u} := by
+  intro k _ G _ _ hsc d J hd
+  classical
+  let L := SeparableClosure k
+  let b := algebraBaseMap k L
+  let B := baseChange b
+  have hscL : IsSimplyConnected (B.obj G) := isSimplyConnectedFieldExtension k L G hsc
+  let : Smooth G.X.hom := hsc.isSemisimple.isConnectedReductive.smooth
+  let : Smooth (B.obj G).X.hom := hscL.isSemisimple.isConnectedReductive.smooth
+  let : IsAffineHom (B.obj G).X.hom := hscL.isSemisimple.isConnectedReductive.isAffineHom
+  let D := hscL.almostSimpleProduct
+  let hGeom := hscL.isSemisimple
+  exact nonempty_typeA2WeilProduct_of_numbering (k := k) (L := L) (G := G) D
+    (exists_factorStabilizer_numbering D hGeom hsc d hd)
 
 end Langlands.GroupScheme

@@ -21,6 +21,17 @@ namespace Langlands.Shimura.KottwitzLocal
 
 open KottwitzUnramified KottwitzDual TraceFormula
 
+/-- The Borel measurable structure for the point groups in the orbital integrals. -/
+scoped instance pointsMeasurableSpace {A : Type w} [Ring A] [Algebra ℚ A]
+    (ρ : AlgebraInvolution ℚ A) (S : Type*) [CommRing S] [Algebra ℚ S]
+    [TopologicalSpace S] : MeasurableSpace (ρ.Points S) :=
+  borel _
+
+scoped instance points_borelSpace {A : Type w} [Ring A] [Algebra ℚ A]
+    (ρ : AlgebraInvolution ℚ A) (S : Type*) [CommRing S] [Algebra ℚ S]
+    [TopologicalSpace S] : BorelSpace (ρ.Points S) :=
+  ⟨rfl⟩
+
 variable {E : Type u} {K : Type v} {A : Type w}
 variable [Field E] [NumberField E] [IsTotallyReal E]
 variable [Field K] [NumberField K] [IsTotallyComplex K]
@@ -30,6 +41,9 @@ variable [Algebra ℚ A] [IsScalarTower ℚ E A] [IsScalarTower ℚ K A]
 variable {σ : SecondKindInvolution E K A} {n p : ℕ} [Fact p.Prime]
 variable {c : UnramifiedChart σ (rationalPrimePlace p) n} {θ : ℂ →+* PadicAlgCl p}
 variable {nfun : (K →+* ℂ) → ℕ} {j : ℕ}
+
+local instance (F : PadicField.{uU} p) : CharZero F.Carrier :=
+  Algebra.charZero_of_charZero (Padic p) F.Carrier
 
 abbrev GeometricPoints (σ : SecondKindInvolution E K A) (p : ℕ) [Fact p.Prime] :=
   σ.rationalInvolution.Points (PadicAlgCl p)
@@ -51,9 +65,6 @@ def IsStablyConjugate (gamma gamma' : LocalPoints σ (rationalPrimePlace p)) : P
 namespace TestDatum
 
 variable (D : TestDatum.{u, v, w, uU} c θ nfun j)
-
-local instance (F : PadicField.{uU} p) : CharZero F.Carrier :=
-  Algebra.charZero_of_charZero (Padic p) F.Carrier
 
 /-- The embedding of extension points into the geometric group. -/
 def extensionGeometricPoints : D.ExtensionPoints →* GeometricPoints σ p :=
@@ -132,7 +143,8 @@ structure QuasiSplitCentralizer (p : ℕ) [Fact p.Prime] where
 /-- Kottwitz's sign of a connected reductive centralizer over the base field,
 using its quasi-split inner form. -/
 def centralizerSign (Q : QuasiSplitCentralizer p)
-    (I : GroupScheme (Spec (CommRingCat.of (BaseField p)))) : ℂ :=
+    (I : GroupScheme (Spec (CommRingCat.of (BaseField p))))
+    (_inner : Q.action.IsEtaleInnerForm I) : ℂ :=
   (-1 : ℂ) ^ (((GroupScheme.splitRank Q.group).toNat : ℤ) - (GroupScheme.splitRank I).toNat)
 
 section Tangent
@@ -197,20 +209,17 @@ structure CentralizerTangentVolume (gamma : LocalPoints σ (rationalPrimePlace p
   scale : NNReal
   scale_pos : 0 < scale
 
-/-- Associated centralizer Haar measure using a common top-degree differential
-at the identity. The geometric comparison projects through the chosen field
-embedding and uses stable conjugacy, with `y` the image of the element or of
-its ordered norm. A determinant-one basis has the common volume scale on
-sufficiently small Cayley boxes. -/
-def CentralizerTangentVolume.AssociatedHaar
+/-- Normalize a centralizer Haar measure using the volume of a determinant-one
+tangent basis on sufficiently small Cayley boxes. -/
+private def associatedHaar
     {gamma : LocalPoints σ (rationalPrimePlace p)} (V : CentralizerTangentVolume gamma)
-    {S : Type*} [Field S] [Algebra ℚ S] [Algebra (BaseField p) S]
-    [IsScalarTower ℚ (BaseField p) S] [MeasurableSpace (σ.rationalInvolution.Points S)]
+    {S : Type*} [Field S] [Algebra ℚ S] [TopologicalSpace S]
+    [Algebra (BaseField p) S] [IsScalarTower ℚ (BaseField p) S]
+    (twist : σ.rationalInvolution.Points S →* σ.rationalInvolution.Points S)
     (τ : S →ₐ[ℚ] S) (e : S →ₐ[ℚ] PadicAlgCl p)
     (x : σ.rationalInvolution.Points S) (y : GeometricPoints σ p)
-    {twist : σ.rationalInvolution.Points S →* σ.rationalInvolution.Points S}
     (mH : Measure (twistedCentralizer twist x)) : Prop :=
-  twist = σ.rationalInvolution.pointsMap τ ∧
+  mH.IsHaarMeasure ∧ mH.IsMulRightInvariant ∧
     ∃ g : GeometricPoints σ p, g⁻¹ * y * g = baseGeometricPoints gamma ∧
       ∃ b : Fin V.dimension → (S ⊗[ℚ] A) × S, IsCentralizerTangentBasis (p := p) τ x b ∧
         (∃ M : Matrix (Fin V.dimension) (Fin V.dimension) (PadicAlgCl p),
@@ -218,5 +227,27 @@ def CentralizerTangentVolume.AssociatedHaar
             ∑ k, M k i • transportTangent (baseEmbedding p) (1 : GeometricPoints σ p) (V.basis k)) ∧
         ∃ m₀ : ℕ, ∀ m ≥ m₀, mH (cayleyBox (p := p) twist x b m) =
           (V.scale : ℝ≥0∞) * (p : ℝ≥0∞)⁻¹ ^ (m * V.dimension)
+
+/-- Haar measure on the ordinary point centralizer normalized by the
+reference volume, transported by stable conjugacy. -/
+def CentralizerTangentVolume.AssociatedOrdinaryHaar
+    {gamma : LocalPoints σ (rationalPrimePlace p)} (V : CentralizerTangentVolume gamma)
+    (x : LocalPoints σ (rationalPrimePlace p))
+    (mH : Measure (twistedCentralizer (MonoidHom.id _) x)) : Prop :=
+  associatedHaar V (MonoidHom.id _) (AlgHom.id ℚ _) (baseEmbedding p) x
+    (baseGeometricPoints x) mH
+
+/-- Haar measure on the arithmetic Frobenius twisted point centralizer
+normalized by the reference volume through the ordered norm of `x`. -/
+def CentralizerTangentVolume.AssociatedTwistedHaar
+    {gamma : LocalPoints σ (rationalPrimePlace p)} (V : CentralizerTangentVolume gamma)
+    (D : TestDatum.{u, v, w, uU} c θ nfun j) (x : D.ExtensionPoints)
+    (mH : letI := D.extension.localData.topology
+      Measure (twistedCentralizer D.twist x)) : Prop :=
+  letI := D.extension.localData.topology
+  letI := D.extensionAlgebra
+  letI := D.extensionScalarTower
+  associatedHaar V D.twist (D.extension.frobenius.toAlgHom.restrictScalars ℚ)
+    (D.extension.embedding.restrictScalars ℚ) x (D.extensionGeometricPoints (D.norm x)) mH
 
 end Langlands.Shimura.KottwitzLocal

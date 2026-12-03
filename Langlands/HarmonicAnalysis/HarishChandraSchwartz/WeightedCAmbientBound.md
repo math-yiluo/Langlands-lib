@@ -24,8 +24,15 @@ dense in the unramified characters and on their unitary subgroup, such that:
 The region is the one from `exists_weightedCScalar_roundTrip`, intersected
 with the dense open regions of the two comparisons.
 `exists_actual_induction_irreducibility_factor` supplies the irreducibility
-hypotheses. `isDistanceAdditive_auxiliary` supplies the distance condition for
-`y, θ, x`. `galleryWeightedCompact_hasClearedUnitaryBound` gives the bound.
+cuts. The normalized induction equivalence transfers irreducibility to the
+representations used at the gallery vertices. At each point of the
+intersection, the scalar identity comes from the scalar round-trip region
+and the two comparison loci supply the generic hypotheses.
+`isDistanceAdditive_auxiliary` supplies the distance condition for `y, θ, x`.
+The unitary density of the intersection then gives the bound by
+`galleryWeightedCompact_hasClearedUnitaryBound`. Evaluating the three
+denominator factors at a point of the intersection shows that their
+product is nonzero.
 
 This is the ambient part of Lemma V.2.2 and the boundedness step of the
 proof of Corollary V.2.3 in Waldspurger, printed pp. 293–294 (source `waldspurger-2003-plancherel`, SHA-256

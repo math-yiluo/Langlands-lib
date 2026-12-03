@@ -24,7 +24,12 @@ quotient of the unit group is taken from `divisionAlgebraUnitsCompactQuotient`.
   spaces and, for the matching hypothesis, for pairs of rational points satisfying
   `Corresponds F A`. The statement of the tensor comparison quantifies over arbitrary Borel
   σ-algebras on the coset spaces; these are equal to the Borel σ-algebra by
-  `BorelSpace.measurable_eq`.
+  `BorelSpace.measurable_eq`. After identifying these σ-algebras, the proof applies
+  the two orbital hypotheses to the supplied measures with their right invariance,
+  finiteness on compact sets and positivity on nonempty open sets. Summing over `Fin 1`
+  gives the original tensor. Congruence transports the orbital integrals of the canonical
+  averages along this equality, and `canonicalIntegratedAction_congr` transports the
+  trace class property and the trace.
 * `chartedFactors_locallyConstant`: local factors of a division test that are
   Schwartz–Bruhat functions read in the charts (`placeChart` at the two division places,
   `finiteSplitPointEquiv` at the split places of `S`) are locally constant and compactly

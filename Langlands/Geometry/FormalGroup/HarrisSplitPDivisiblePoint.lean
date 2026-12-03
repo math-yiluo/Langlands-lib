@@ -9,8 +9,7 @@ import Langlands.Geometry.FormalGroup.NilpotentReduction
 noncomputable section
 
 set_option autoImplicit false
-set_option maxHeartbeats 2000000
-set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 400000
 
 universe u v s
 
@@ -113,25 +112,35 @@ def targetTower : PDivisibleGroup (CommRingCat.of T.obj) p :=
 def polarization : (X.targetTower hExact).PrincipalPolarization :=
   splitPDivisiblePolarization (R := T.obj) X.target hp he hExact
 
+set_option allowUnsafeReducibility true in
+set_option backward.isDefEq.respectTransparency true in
+attribute [local reducible] targetTower in
 /-- The full split order acts on the polarized target. -/
-def orderAction : (IntegerRing K D)ᵐᵒᵖ × IntegerRing K D →+* End (X.targetTower hExact) :=
-  splitPDivisibleAction (R := T.obj) X.target hp he hExact
+def orderAction : (IntegerRing K D)ᵐᵒᵖ × IntegerRing K D →+* End (X.targetTower hExact) := by
+  with_reducible exact splitPDivisibleAction (R := T.obj) X.target hp he hExact
 
 /-- The height of the actual target is twice the computed primal height. -/
 theorem targetTower_hasHeight {f : ℕ} (hq : Nat.card 𝓀[K] = p ^ f) :
     (X.targetTower hExact).HasHeight (2 * (e * f * (reducedDegree K D) ^ 2)) :=
   (pDivisibleGroup_hasHeight (R := T.obj) X.target hp he hq).splitWithDual hExact
 
+set_option allowUnsafeReducibility true in
+set_option backward.isDefEq.respectTransparency true in
+attribute [local reducible] targetTower orderAction splitPDivisibleAction splitPDivisibleGroup id in
 /-- The order-linear rigidifier between the actual special fibres of the
 polarized frame and target, formed from the primal rigidifier and one multiplier. -/
 def rigidifier : OrderQuasiIsogeny
     ((baseChangeEnd (S := specialFibre (π := π) T) (Φ.splitPDivisibleGroup hp he hExact)).comp
       (Φ.splitPDivisibleAction hp he hExact))
     ((baseChangeEnd (S := specialFibre (π := π) T) (X.targetTower hExact)).comp
-      (X.orderAction hExact)) :=
-  splitOrderRigidifierOnBaseChange (S := specialFibre (π := π) T) hExact
+      (X.orderAction hExact)) := by
+  let q := splitOrderRigidifierOnBaseChange
+    (R₁ := ResidueRing W πW) (R₂ := T.obj) (S := specialFibre (π := π) T)
+    (A := IntegerRing K D) (G₁ := Φ.pDivisibleGroup hp he)
+    (G₂ := pDivisibleGroup (R := T.obj) X.target hp he) hExact
     (Φ.pDivisibleAction hp he) (pDivisibleAction (R := T.obj) X.target hp he)
     X.primalRigidifier X.multiplier
+  with_reducible exact q
 
 end SplitPDivisibleAffinePoint
 end Langlands.FormalGroup.Harris

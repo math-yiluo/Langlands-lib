@@ -17,9 +17,7 @@ measures on the target radical and its intersection with the source
 radical give their intersections with `K` mass one. The lower Haar
 measures on the corresponding groups give their intersections with
 `PM.K` mass one, using the normalization in I.1, printed pp. 240–241.
-The fractions are pulled back to the
-translated parameter scheme along `auxiliaryInnerParameterIso`, using
-`rationalUnramifiedRegularFunctionsMap_iso_ne_zero` for nonvanishing.
+`exists_scaledPackageFraction` pulls the numerator, denominator and product of the two continuation denominators to the translated parameter scheme along `auxiliaryInnerParameterIso`. It applies the Haar comparison on the common regular region and reads the density back along `weightedC_restrict_lowerDensity`.
 
 The lemma provides nonzero regular functions `Mnum`, `Mden` and `c₁`. If
 both ambient continuations between `y` and `ox` are regular at `w` and

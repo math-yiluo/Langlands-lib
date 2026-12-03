@@ -44,7 +44,7 @@ private theorem injective_sliceIntertwiner_of_polynomial {s : A}
   exact Subtype.ext (Submodule.disjoint_def.mp h.disjoint _
     (mem_centralizer_of_commute (F := F) hs.symm) w.property)
 
-private theorem sup_range_eq_top_of_sliceIntertwiner [FiniteDimensional F A] {s : A}
+theorem sup_range_eq_top_of_sliceIntertwiner [FiniteDimensional F A] {s : A}
     (h : IsCompl (C(F, s)).toSubmodule (W(F, s))) (x : C(F, s))
     (hx : Injective (sliceIntertwiner x x)) :
     (C(F, s)).toSubmodule ⊔ (adjointEndomorphism F x.val).range = ⊤ := by

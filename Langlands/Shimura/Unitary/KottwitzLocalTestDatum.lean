@@ -158,6 +158,8 @@ theorem integralLevel_base (C : GeometricChart c θ) :
 Frobenius power at the place of the reflex field selected by `θ`. -/
 structure TestDatum (c : UnramifiedChart σ (rationalPrimePlace p) n)
     (θ : ℂ →+* PadicAlgCl p) (nfun : (K →+* ℂ) → ℕ) (j : ℕ) where
+  cmUnramified : IsUnramifiedAt (rationalPrimePlace p) K
+  hodgeConjugate : ∀ i, nfun i + nfun (ComplexEmbedding.conjugate i) = n
   geometric : GeometricChart c θ
   extension : FrobeniusExtension.{uU} p (localDegree p θ nfun * j)
   baseOpen : IsOpen (c.level : Set (LocalPoints σ (rationalPrimePlace p)))

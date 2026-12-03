@@ -38,12 +38,12 @@ Library's `GroupScheme.homOfPoints`.
 The proof of `SemistablePicardZeroSemiabelianReductionStatement` produces
 these data from the hypotheses of `SemistablePicardZeroSemiabelianStatement`.
 
-The map `NodalNormalization.baseChange` preserves the projection to `T` by
-`NodalNormalization.baseChange_snd` and commutes with base change in `T` by
-`baseChangeMap_comp_baseChange`. The corresponding line-bundle identities are
-`pic_map_baseChange_snd` and `pic_map_baseChange_baseChangeMap`. The module
-also registers the component instances for smoothness of relative dimension
-one, properness, geometric connectedness and smoothness.
+The module first proves compatibilities of `NodalNormalization.baseChange`
+(the base change `Cⱼ ×_k T ⟶ X ×_k T` of `ν j`) with the projection to `T`
+and with base change in `T` (`NodalNormalization.baseChange_snd`,
+`baseChangeMap_comp_baseChange`, `pic_map_baseChange_baseChangeMap`,
+`pic_map_baseChange_snd`) and registers the instances for the components
+(smooth of relative dimension one, proper, geometrically connected, smooth).
 
 ## Declarations in `NodalPicardData`
 

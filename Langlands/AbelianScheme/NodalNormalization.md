@@ -69,8 +69,7 @@ For `D : NodalNormalization p`, a component index `i` and a scheme `T` over
 `k` (an object of `Over (Spec k)`), `D.baseChange i T` is the base change
 `C i ×_k T ⟶ X ×_k T` of `ν i`, defined as `pullback.map` of `ν i`, the
 identity of `T` and the identity of `Spec k`. It is the morphism used to pull
-back a line bundle on `X ×_k T` to `C i ×_k T`. The identity
-`NodalNormalization.baseChange_snd` says that it preserves the projection to `T`.
+back a line bundle on `X ×_k T` to `C i ×_k T`.
 
 ## Relation to the sources
 

@@ -34,6 +34,10 @@ instance geometricallyConnected_c (j : Fin D.numComponents) : GeometricallyConne
 instance smooth_c (j : Fin D.numComponents) : Smooth (D.c j) :=
   SmoothOfRelativeDimension.smooth 1 (D.c j)
 
+theorem baseChange_snd (j : Fin D.numComponents) (T : Over (Spec (.of k))) :
+    D.baseChange j T ≫ pullback.snd p T.hom = pullback.snd (D.c j) T.hom := by
+  simp [baseChange]
+
 theorem baseChangeMap_comp_baseChange (j : Fin D.numComponents) {T T' : Over (Spec (.of k))}
     (a : T' ⟶ T) :
     baseChangeMap (D.c j) a ≫ D.baseChange j T = D.baseChange j T' ≫ baseChangeMap p a := by

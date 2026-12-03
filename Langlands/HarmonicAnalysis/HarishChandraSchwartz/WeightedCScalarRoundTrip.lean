@@ -6,7 +6,7 @@ import Langlands.Representation.Plancherel.DynamicGalleryPointScalar
 
 noncomputable section
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4096
 set_option quotPrecheck false
 set_option hygiene false
@@ -22,6 +22,67 @@ open UnramifiedOperatorFamily StandardIntertwining DynamicCommonLeviComposition
   DynamicCommonLeviCompact DynamicCommonLeviContinuation ActualCommonLeviTensor
   DynamicOppositeCanonicalScalar ActualCommonLeviV3 ActualCommonLeviCompactTensor
   DynamicCommonLeviPresentations
+
+/-! ## The density-ratio fraction in a function algebra -/
+
+section ScalarFractions
+
+variable {X Y : Type*} {B : Subalgebra ℂ (X → ℂ)}
+
+private theorem eight_values_ne_zero (md gn gd mn c₀ c₁ cx cy : B) (w : X)
+    (hw : (((md * gn) * (gd * (mn * (c₀ * c₁)))) * (cx * cy)).val w ≠ 0) :
+    md.val w ≠ 0 ∧ gn.val w ≠ 0 ∧ gd.val w ≠ 0 ∧ mn.val w ≠ 0 ∧
+      c₀.val w ≠ 0 ∧ c₁.val w ≠ 0 ∧ cx.val w ≠ 0 ∧ cy.val w ≠ 0 := by
+  have hw' : ((md.val w * gn.val w) * (gd.val w * (mn.val w * (c₀.val w * c₁.val w)))) *
+      (cx.val w * cy.val w) ≠ 0 := hw
+  simp only [mul_ne_zero_iff] at hw'
+  exact ⟨hw'.1.1.1, hw'.1.1.2, hw'.1.2.1, hw'.1.2.2.1, hw'.1.2.2.2.1, hw'.1.2.2.2.2,
+    hw'.2.1, hw'.2.2⟩
+
+private theorem density_ratio_fraction_value (k : ℂ) (md gn gd mn : B) (w : X)
+    (hmd : md.val w ≠ 0) (hgn : gn.val w ≠ 0) (hgd : gd.val w ≠ 0) :
+    (algebraMap ℂ B k * (mn * gd)).val w / (md * gn).val w =
+      k * ((mn.val w / md.val w) / (gn.val w / gd.val w)) := by
+  change k * (mn.val w * gd.val w) / (md.val w * gn.val w) = _
+  field_simp [hmd, hgn, hgd]
+
+private theorem exists_density_ratio_fraction
+    {Domain : Y → Prop} {lift : Y → X} {ambient lower : ∀ z, Domain z → ℂ}
+    {Region : Set X → Prop} {Regular IrrX IrrY : X → Prop} {OuterScalar : X → ℂ → Prop}
+    (hmul : ∀ {a b : B}, a ≠ 0 → b ≠ 0 → a * b ≠ 0)
+    (hregion : ∀ e : B, e ≠ 0 → ∃ S : Set X, Region S ∧ ∀ w ∈ S, Regular w ∧ e.val w ≠ 0)
+    (g m c : ℂ) (hm : m ≠ 0) (gn gd mn md c₀ c₁ : B)
+    (hgn : gn ≠ 0) (hgd : gd ≠ 0) (hmn : mn ≠ 0) (hmd : md ≠ 0) (hc₀ : c₀ ≠ 0) (hc₁ : c₁ ≠ 0)
+    (hix : ∃ cx : B, cx ≠ 0 ∧ ∀ w, cx.val w ≠ 0 → IrrX w)
+    (hiy : ∃ cy : B, cy ≠ 0 ∧ ∀ w, cy.val w ≠ 0 → IrrY w)
+    (hpoint : ∀ w, Regular w → IrrX w → IrrY w → gn.val w ≠ 0 → c₀.val w ≠ 0 → c₁.val w ≠ 0 →
+      ∃ j, OuterScalar w j ∧ ((g / m) * ((mn.val w / md.val w) / (gn.val w / gd.val w))) * j = c)
+    (ha : ∀ z hz, gn.val (lift z) ≠ 0 → ambient z hz = g * (gd.val (lift z) / gn.val (lift z)))
+    (hl : ∀ z hz, mn.val (lift z) ≠ 0 → lower z hz = m * (md.val (lift z) / mn.val (lift z))) :
+    ∃ (a d : B) (S : Set X) (κ : ℂ), d ≠ 0 ∧ Region S ∧
+      (∀ w ∈ S, Regular w ∧ d.val w ≠ 0 ∧ IrrX w ∧ IrrY w ∧
+        ∃ j, OuterScalar w j ∧ (a.val w / d.val w) * j = κ) ∧
+      (∀ z hz, lift z ∈ S → ambient z hz * (lower z hz)⁻¹ = a.val (lift z) / d.val (lift z)) := by
+  obtain ⟨cx, hcx, hix⟩ := hix
+  obtain ⟨cy, hcy, hiy⟩ := hiy
+  have he := hmul (hmul (hmul hmd hgn) (hmul hgd (hmul hmn (hmul hc₀ hc₁)))) (hmul hcx hcy)
+  obtain ⟨S, hS, hSw⟩ := hregion _ he
+  refine ⟨algebraMap ℂ B (g / m) * (mn * gd), md * gn, S, c, hmul hmd hgn, hS, ?_, ?_⟩
+  · intro w hw
+    obtain ⟨hreg, hew⟩ := hSw w hw
+    obtain ⟨hmd, hgn, hgd, _, hc₀w, hc₁w, hcxw, hcyw⟩ := eight_values_ne_zero md gn gd mn c₀ c₁ cx cy w hew
+    have hx := hix w hcxw
+    have hy := hiy w hcyw
+    obtain ⟨j, hj, hjc⟩ := hpoint w hreg hx hy hgn hc₀w hc₁w
+    refine ⟨hreg, mul_ne_zero hmd hgn, hx, hy, j, hj, ?_⟩
+    rw [density_ratio_fraction_value _ _ _ _ _ _ hmd hgn hgd]
+    exact hjc
+  · intro z hz hw
+    obtain ⟨hmd, hgn, hgd, hmn, _⟩ := eight_values_ne_zero md gn gd mn c₀ c₁ cx cy _ (hSw _ hw).2
+    rw [ha z hz hgn, hl z hz hmn, density_ratio_fraction_value _ _ _ _ _ _ hmd hgn hgd]
+    field_simp [hm, hmd, hgn, hgd, hmn]
+
+end ScalarFractions
 
 universe u uV
 
@@ -198,11 +259,7 @@ theorem weightedC_eight_ne_zero (Mden Gnum Gden Mnum c₀ c₁ cx cy : R) (w : Z
     (hw : (((Mden * Gnum) * (Gden * (Mnum * (c₀ * c₁)))) * (cx * cy)).val w ≠ 0) :
     Mden.val w ≠ 0 ∧ Gnum.val w ≠ 0 ∧ Gden.val w ≠ 0 ∧
       Mnum.val w ≠ 0 ∧ c₀.val w ≠ 0 ∧ c₁.val w ≠ 0 ∧ cx.val w ≠ 0 ∧ cy.val w ≠ 0 := by
-  have hw' : ((Mden.val w * Gnum.val w) * (Gden.val w * (Mnum.val w * (c₀.val w * c₁.val w)))) *
-      (cx.val w * cy.val w) ≠ 0 := hw
-  simp only [mul_ne_zero_iff] at hw'
-  exact ⟨hw'.1.1.1, hw'.1.1.2, hw'.1.2.1, hw'.1.2.2.1, hw'.1.2.2.2.1, hw'.1.2.2.2.2,
-    hw'.2.1, hw'.2.2⟩
+  exact eight_values_ne_zero Mden Gnum Gden Mnum c₀ c₁ cx cy w hw
 
 set_option linter.unusedSectionVars false in
 /-- The value of the cleared density-ratio fraction. -/
@@ -210,11 +267,9 @@ theorem weightedC_ratio_value (k : ℂ) (Mden Gnum Gden Mnum : R) (w : Z) (hmD :
     (hgN : Gnum.val w ≠ 0) (hgD : Gden.val w ≠ 0) :
     (algebraMap ℂ R k * (Mnum * Gden)).val w / (Mden * Gnum).val w =
       k * ((Mnum.val w / Mden.val w) / (Gnum.val w / Gden.val w)) := by
-  change k * (Mnum.val w * Gden.val w) / (Mden.val w * Gnum.val w) = _
-  field_simp [hmD, hgN, hgD]
+  exact density_ratio_fraction_value k Mden Gnum Gden Mnum w hmD hgN hgD
 
 include hG hi hν hζ hζ' hn K hK iw p in
-set_option maxHeartbeats 12000000 in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- At one parameter of the common region, the outer round trip times the
 cleared density ratio is the fixed constant. -/
@@ -239,16 +294,15 @@ theorem weightedC_roundTrip_point [Nontrivial A] [DecidableEq Vertex] (s t₀ t�
   have hvoθ : oθ ∈ V := by simp
   have hvy : y ∈ V := by simp
   have hvox : ox ∈ V := by simp
-  obtain ⟨hgDw, hθcomp⟩ := hθ w (hAll θ hvθ oθ hvoθ) (hAll oθ hvoθ θ hvθ) hc₀w
-  obtain ⟨si, j, hsi, hj, hprod⟩ := gallery_roundTrip_point_product χ hG A K hK iw p θ x y
-    s hsProd w hAll hx hy _ hθcomp
-  rw [hlow w (hAll y hvy ox hvox) (hAll ox hvox y hvy) hc₁w si hsi] at hprod
-  refine ⟨j, hj, ?_⟩
-  exact weight_mul_roundTrip_of_scalar_product (div_ne_zero hgN hgDw)
-    (hprod.trans (mul_assoc _ _ _).symm) ht₁ k
+  have hθw := hθ w (hAll θ hvθ oθ hvoθ) (hAll oθ hvoθ θ hvθ) hc₀w
+  have hpoint := gallery_roundTrip_point_product χ hG A K hK iw p θ x y
+    s hsProd w hAll hx hy _ hθw.2
+  refine hpoint.elim fun si hsi => hsi.elim fun j hj => ?_
+  have he := hlow w (hAll y hvy ox hvox) (hAll ox hvox y hvy) hc₁w si hj.1
+  refine ⟨j, hj.2.1, weight_mul_roundTrip_of_scalar_product (div_ne_zero hgN hθw.1) ?_ ht₁ k⟩
+  exact (congrArg (j * ·) he.symm).trans (hj.2.2.trans (mul_assoc _ _ _).symm)
 
 include hIr hAd hs hN in
-set_option maxHeartbeats 12000000 in
 set_option backward.isDefEq.respectTransparency.types false in
 /-- The exact package density ratio cancels the outer round-trip scalar on
 an ambient open set that is dense also on the unitary parameters. Its
@@ -262,42 +316,29 @@ theorem exists_weightedCScalar_roundTrip [Nontrivial A] [DecidableEq Vertex]
         ∃ j : ℂ, (J[x,y,w]).comp (J[y,x,w]) = j • LinearMap.id ∧ (a.val w / d.val w) * j = κ) ∧
       (∀ z : unramifiedCharacters ν₀, ∀ hz : (Φ) z ∈ D₀, (liftParam) z ∈ S →
         Gδ ⟨(Φ) z, hz⟩ * (Lδ ⟨(Φ) z, hz⟩)⁻¹ = a.val ((liftParam) z) / d.val ((liftParam) z)) := by
-  obtain ⟨Gnum, Gden, c₀, t₀, ht₀, hGnum, hGden, hc₀, hθ, hGδ⟩ :=
-    exists_weightedC_ambientRoundTrip hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM iw p hPG
-  obtain ⟨Mnum, Mden, c₁, t₁, ht₁, hMnum, hMden, hc₁, hlow, hLδ⟩ :=
-    exists_weightedC_lowerRoundTrip hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM hN iw p hPM
-  obtain ⟨s, _, hsProd⟩ := exists_gallery_roundTrip_product χ hG A K hK iw p hs θ x y hIr hAd
-  have hm : lConst ≠ 0 :=
-    packageDensityConstant_ne_zero PM (lowerTorus_isMaximalSplitTorus hi I').1.1
-  obtain ⟨cx, hcx, hcxx⟩ := hix
-  obtain ⟨cy, hcy, hcyy⟩ := hiy
-  have he : ((Mden * Gnum) * (Gden * (Mnum * (c₀ * c₁)))) * (cx * cy) ≠ 0 :=
-    weightedC_regular_mul_ne_zero hG n
-      (weightedC_regular_mul_ne_zero hG n (weightedC_regular_mul_ne_zero hG n hMden hGnum)
-        (weightedC_regular_mul_ne_zero hG n hGden (weightedC_regular_mul_ne_zero hG n hMnum
-          (weightedC_regular_mul_ne_zero hG n hc₀ hc₁))))
-      (weightedC_regular_mul_ne_zero hG n hcx hcy)
-  obtain ⟨S, hS, hSw⟩ := weightedC_commonRegion hG hi hν I I' hζ hζ' n hn K hK π iw p _ he
-  refine ⟨algebraMap ℂ R (gConst / lConst) * (Mnum * Gden), Mden * Gnum, S,
-    (gConst / lConst) * (((s : ℂ) * (t₀ : ℂ)) / (t₁ : ℂ)),
-    weightedC_regular_mul_ne_zero hG n hMden hGnum, hS, ?_, ?_⟩
-  · intro w hw
-    obtain ⟨hAll, hew⟩ := hSw w hw
-    obtain ⟨hmD, hgN, hgD, -, hc₀w, hc₁w, hxirr, hyirr⟩ :=
-      weightedC_eight_ne_zero n Mden Gnum Gden Mnum c₀ c₁ cx cy w hew
-    have hx : (U[x,w]).IsIrreducible := hcxx w hxirr
-    have hy : (U[y,w]).IsIrreducible := hcyy w hyirr
-    obtain ⟨j, hj, hk⟩ := weightedC_roundTrip_point hG hi hν I I' hζ hζ' n hn K hK π iw p
-      (s : ℂ) (t₀ : ℂ) (t₁ : ℂ) (gConst / lConst) (by exact_mod_cast ht₁.ne')
-      Gnum Gden Mnum Mden c₀ c₁ hθ hlow hsProd w hAll hx hy hgN hc₀w hc₁w
-    refine ⟨hAll, mul_ne_zero hmD hgN, hx, hy, j, hj, ?_⟩
-    rw [weightedC_ratio_value n _ Mden Gnum Gden Mnum w hmD hgN hgD]
-    exact hk
-  · intro z hz hw
-    obtain ⟨hAll, hew⟩ := hSw _ hw
-    obtain ⟨hmD, hgN, hgD, hmN, -⟩ :=
-      weightedC_eight_ne_zero n Mden Gnum Gden Mnum c₀ c₁ cx cy _ hew
-    rw [hGδ z hz hgN, hLδ z hz hmN, weightedC_ratio_value n _ Mden Gnum Gden Mnum _ hmD hgN hgD]
-    field_simp [hm, hmD, hgN, hgD, hmN]
+  have hAmbient := exists_weightedC_ambientRoundTrip hG hi hν I I' hζ hζ' n hn
+    K hK hRefl hCST π PG PM iw p hPG
+  have hLower := exists_weightedC_lowerRoundTrip hG hi hν I I' hζ hζ' n hn
+    K hK hRefl hCST π PG PM hN iw p hPM
+  have hGallery := exists_gallery_roundTrip_product χ hG A K hK iw p hs θ x y hIr hAd
+  refine hAmbient.elim fun Gnum h => h.elim fun Gden h =>
+    h.elim fun c₀ h => h.elim fun t₀ hA => ?_
+  refine hLower.elim fun Mnum h => h.elim fun Mden h =>
+    h.elim fun c₁ h => h.elim fun t₁ hLowerData => ?_
+  refine hGallery.elim fun s hS => ?_
+  have hm := packageDensityConstant_ne_zero PM (lowerTorus_isMaximalSplitTorus hi I').1.1
+  have ht₁ : (t₁ : ℂ) ≠ 0 := by exact_mod_cast hLowerData.1.ne'
+  exact exists_density_ratio_fraction
+    (Domain := fun z => (Φ) z ∈ D₀) (lift := liftParam)
+    (ambient := fun z hz => Gδ ⟨(Φ) z, hz⟩) (lower := fun z hz => Lδ ⟨(Φ) z, hz⟩)
+    (Region := IsDenseOpenUnitaryRegion L) (Regular := AllRegular)
+    (OuterScalar := fun w j => (J[x,y,w]).comp (J[y,x,w]) = j • LinearMap.id)
+    (weightedC_regular_mul_ne_zero hG n) (weightedC_commonRegion hG hi hν I I' hζ hζ' n hn K hK π iw p)
+    gConst lConst ((gConst / lConst) * (((s : ℂ) * (t₀ : ℂ)) / (t₁ : ℂ))) hm
+    Gnum Gden Mnum Mden c₀ c₁ hA.2.1 hA.2.2.1 hLowerData.2.1 hLowerData.2.2.1 hA.2.2.2.1 hLowerData.2.2.2.1 hix hiy
+    (weightedC_roundTrip_point hG hi hν I I' hζ hζ' n hn K hK π iw p
+      (s : ℂ) (t₀ : ℂ) (t₁ : ℂ) (gConst / lConst) ht₁ Gnum Gden Mnum Mden c₀ c₁
+      hA.2.2.2.2.1 hLowerData.2.2.2.2.1 hS.2)
+    hA.2.2.2.2.2 hLowerData.2.2.2.2.2
 
 end Langlands.HarishChandraSchwartz.WeakExpansion

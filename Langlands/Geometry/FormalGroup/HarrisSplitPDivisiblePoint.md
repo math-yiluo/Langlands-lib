@@ -13,7 +13,8 @@ kernels.
 Given finite Cartier exactness, `targetTower` is the product of the
 target primal tower with its Cartier dual. It has the tautological
 principal polarization and the action of `O_Dᵐᵒᵖ × O_D` given by
-`orderAction`. If the central residue cardinality is `p^f`, then
+`orderAction`. This is `splitPDivisibleAction` on the target special module,
+with `targetTower` identified with its split group. If the central residue cardinality is `p^f`, then
 `targetTower_hasHeight` gives height `2 * (e * f * d²)`, where `d` is the
 reduced degree of `D`.
 
@@ -22,7 +23,9 @@ the full split frame and target to `T/(π)`. The two split base-change
 comparisons identify it with the block map `(q, c * (q⁻¹)∨)`, where `q`
 is the specified primal quasi-isogeny. `splitOrderRigidifierOnBaseChange`
 carries out this transport for actual towers over two rings with a
-common coefficient extension. The construction gives individual points
+common coefficient extension. Here the two towers are `Φ.pDivisibleGroup`
+and `X.target.pDivisibleGroup`, and the common ring is the special fibre
+of `T`. The construction gives individual points
 in the split affine presentation for a fixed frame.
 
 The input and direction of the rigidifier follow Harris (1997), Appendix,

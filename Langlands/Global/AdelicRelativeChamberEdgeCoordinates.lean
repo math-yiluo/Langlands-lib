@@ -1,6 +1,7 @@
 import Langlands.Global.AdelicRelativeTruncationGammaTermPolyExpStatement
 import Langlands.Global.AdelicRelativeTruncatedInnerProductPolyExpStatement
 import Mathlib.LinearAlgebra.Dual.Basis
+import Langlands.GroupScheme.Rational.ArthurRelativeCorootVanishing
 
 /-! # Edge coordinates of a relative positive chamber
 
@@ -27,14 +28,6 @@ variable {F : Type} [Field F] {G : GroupScheme (Spec (CommRingCat.of F))}
   {i : T.toGrp ⟶ G} [Mono i.hom.hom.left] {ν : cocharacterLattice T}
   (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
   (hν : IsGenericCocharacter i ν) (D : RelativeRootReflectionData i)
-
-include hν in
-private theorem levelProjection_eq_zero_of_mem_corootSubspace {J : Set (characterLattice T)}
-    (hJ : J ⊆ simpleRelativeRoots i ν) {H : V T} (hH : H ∈ corootSubspace D J) :
-    levelProjection hG hi ν D J H = 0 := by
-  rw [← levelProjection_eq_projectionOnto hG hi hν D hJ,
-    Submodule.projectionOnto_apply_of_mem_right _ hH]
-  rfl
 
 include hν in
 private theorem levelProjection_eq_self_of_mem_aSpace {J : Set (characterLattice T)}

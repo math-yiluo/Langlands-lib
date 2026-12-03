@@ -80,6 +80,11 @@ identification. Continuity extends agreement on the global field to the
 completion, and the paired-place configuration gives the unique inducing place
 above the distinguished place.
 
+The construction also accepts a property `extra e χs` of the auxiliary
+character as part of the realization. It carries that property through
+induction and the distinguished-place transport. The two displayed theorems
+use the always true property.
+
 ## Sources
 
 - M. Harris, *The local Langlands conjecture for GL(n) over a p-adic field,

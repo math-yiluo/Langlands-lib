@@ -1,10 +1,10 @@
-import Langlands.HarmonicAnalysis.HarishChandraSchwartz.WeightedCRoundTripVertices
+import Langlands.HarmonicAnalysis.HarishChandraSchwartz.TransportedPackageFraction
 
 /-! # The lower round trip through the negative auxiliary parabolic -/
 
 noncomputable section
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4096
 set_option quotPrecheck false
 set_option hygiene false
@@ -173,9 +173,18 @@ local notation "χs" => CommGroupScheme.groupHom (conjugatedCocharacter i ζ n) 
   Standard.leviTorusHom i ν (rootSet i ν I')
 
 
+private abbrev lowerPackageComparison := auxiliaryInner_compare hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM hN
+    (iw y) (iw ox) A (weightedCTranslatedCoefficientEquiv hG hi hν I I' hζ hζ' n hn π)
+    (p y ox) (p ox y)
+
+private abbrev lowerFractionOfComparison (hPM : PM.canonicalScalar ≠ 0) :=
+  exists_scaledPackageFraction PM (eI) hPM
+    (D := fun z => (Φ) z ∈ D₀) (lift := liftParam)
+    (weightedC_restrict_lowerDensity hG hi hν I I' hζ hζ' n hn) (fun _ hz => hz.2.2.fst)
+    (V₁ := R[y,ox]) (V₂ := R[ox,y])
+    (scalar := fun w si => (J[ox,y,w]).comp (J[y,ox,w]) = si • LinearMap.id)
+
 include hN in
-set_option maxHeartbeats 20000000 in
-set_option backward.isDefEq.respectTransparency.types false in
 /-- The lower package scalar evaluates the round trip through the negative
 auxiliary parabolic, up to the product of the two Haar scales, and gives the
 lower density as a reciprocal fraction. -/
@@ -187,36 +196,7 @@ theorem exists_weightedC_lowerRoundTrip (hPM : PM.canonicalScalar ≠ 0) :
       (∀ z : unramifiedCharacters ν₀, ∀ hz : (Φ) z ∈ D₀, Mnum.val ((liftParam) z) ≠ 0 →
         Lδ ⟨(Φ) z, hz⟩ =
           lConst * (Mden.val ((liftParam) z) / Mnum.val ((liftParam) z))) := by
-  obtain ⟨aM, bM, hbM, _, hMFrac, hMspec⟩ := package_compact_spec PM
-  obtain ⟨t₁, ht₁, hM⟩ := auxiliaryInner_compare
-    hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM hN (iw y) (iw ox) A
-    (weightedCTranslatedCoefficientEquiv hG hi hν I I' hζ hζ' n hn π) (p y ox) (p ox y)
-  have haM : aM ≠ 0 := by
-    intro h
-    apply hPM
-    rw [hMFrac, h, map_zero, zero_div]
-  let Mnum : R := rationalUnramifiedRegularFunctionsMap (eI).hom aM
-  let Mden : R := rationalUnramifiedRegularFunctionsMap (eI).hom bM
-  let c₁ : R := rationalUnramifiedRegularFunctionsMap (eI).hom PM.p.denominator *
-    rationalUnramifiedRegularFunctionsMap (eI).hom PM.q.denominator
-  have hc₁ : c₁ ≠ 0 :=
-    weightedC_regular_mul_ne_zero hG n
-      (rationalUnramifiedRegularFunctionsMap_iso_ne_zero (eI) (PM.p.denominator_ne_zero (PM.hneForward.mono PM.hDForwardΩ)))
-      (rationalUnramifiedRegularFunctionsMap_iso_ne_zero (eI) (PM.q.denominator_ne_zero (PM.hneReverse.mono PM.hDReverseΩ)))
-  refine ⟨Mnum, Mden, c₁, t₁, ht₁, rationalUnramifiedRegularFunctionsMap_iso_ne_zero (eI) haM,
-    rationalUnramifiedRegularFunctionsMap_iso_ne_zero (eI) hbM, hc₁, ?_, ?_⟩
-  · intro w hyo hoy hw si hsi
-    have hw' : PM.p.denominator.val ((τ) w) * PM.q.denominator.val ((τ) w) ≠ 0 := hw
-    obtain ⟨hPMp, hPMq⟩ := mul_ne_zero_iff.mp hw'
-    exact hM w ⟨hyo, hoy⟩ ⟨hPMp, hPMq⟩ si _ hsi (hMspec ⟨(τ) w, hPMp, hPMq⟩)
-  · intro z hz hnum
-    change rationalValueAt (packageDensity PM) hz.2.2.fst = _
-    have eLow := weightedC_restrict_lowerDensity hG hi hν I I' hζ hζ' n hn z
-    have hnumM : aM.val ((parameterTransport b).symm (lowerUnramifiedCharacterConjugation
-        hG hi hν I I' hζ n hn ((Φ) z))) = Mnum.val ((liftParam) z) := congrArg aM.val eLow.symm
-    have hdenM : bM.val ((parameterTransport b).symm (lowerUnramifiedCharacterConjugation
-        hG hi hν I I' hζ n hn ((Φ) z))) = Mden.val ((liftParam) z) := congrArg bM.val eLow.symm
-    have hρM := packageDensity_value_of_scalarFraction PM hz.2.2.fst hMFrac (hnumM.symm ▸ hnum)
-    rw [hρM, hnumM, hdenM]
+  exact lowerFractionOfComparison hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM iw p hPM
+    (lowerPackageComparison hG hi hν I I' hζ hζ' n hn K hK hRefl hCST π PG PM hN iw p)
 
 end Langlands.HarishChandraSchwartz.WeakExpansion

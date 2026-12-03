@@ -1,3 +1,4 @@
+import Langlands.Automorphic.Unramified.CyclicCuspidalFiberTCStatement
 import Langlands.Automorphic.Unramified.CyclicStableDescentReductionStatement
 import Langlands.Automorphic.Unramified.IsobaricSpectralUniqueness
 import Langlands.Automorphic.CuspidalUnitaryForm
@@ -12,6 +13,8 @@ import Mathlib.FieldTheory.Galois.Basic
 unitary weak descent witness is built by induction on the degree, through the bottom prime
 step of the cyclic tower; the twists by the powers of the norm-kernel character then
 classify the lower cuspidal classes lifting to the upper cusp.
+`cyclicStableDescentTCReduction_of_totallyComplexFiber` runs this argument with
+`CyclicCuspidalFiberTCStatement` at the two lower-field levels.
 -/
 
 noncomputable section
@@ -313,14 +316,14 @@ theorem exists_unitary_weakBaseChange_of_finrank_eq_one
 /-- Composite degree: descend from `E` to the bottom prime step `K` by the supplied
 descent for smaller degree, show that the descended cusp is stable under the
 generator of `K/F`, then descend from `K` to `F` and compose. -/
-theorem exists_unitary_weakBaseChange_composite
+private theorem exists_unitary_weakBaseChange_composite_of_totallyComplexFiber
     {F : Type uF} {E : Type uE} [Field F] [NumberField F] [NumberField.IsTotallyComplex F]
     [Field E] [NumberField E] [Algebra F E] [IsGalois F E]
     [CompactSpace (AdeleQuotient F)] [CompactSpace (AdeleQuotient E)]
     (hprime : CyclicPrimeStableCuspidalDescentTCStatement.{uF, uE, uV, uW})
     (hobs : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uF, uE})
     (hpairs : CyclicWeakBaseChangePairMultiplicityTCStatement.{uE, uE, uW, uW})
-    (hfiber : CyclicCuspidalFiberStatement.{uE, uE, uW, uW})
+    (hfiber : CyclicCuspidalFiberTCStatement.{uE, uE, uW, uW})
     (hres : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uF, uE, uE})
     (htower : IsobaricWeakBaseChangeTowerStatement.{uF, uE, uE, uV, uW, uW})
     (hequiv : IsobaricWeakBaseChangeEquivarianceStatement.{uE, uE, uW, uW})
@@ -409,11 +412,11 @@ theorem exists_unitary_weakBaseChange_composite
 
 /-- The unitary weak descent witness for fields in one universe, by strong induction on
 the degree: degree one, prime degree, and composite degree with the bottom prime step. -/
-theorem exists_unitary_weakBaseChange_sameUniverse
+private theorem exists_unitary_weakBaseChange_sameUniverse_of_totallyComplexFiber
     (hprime : CyclicPrimeStableCuspidalDescentTCStatement.{uE, uE, uW, uW})
     (hobs : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uE, uE})
     (hpairs : CyclicWeakBaseChangePairMultiplicityTCStatement.{uE, uE, uW, uW})
-    (hfiber : CyclicCuspidalFiberStatement.{uE, uE, uW, uW})
+    (hfiber : CyclicCuspidalFiberTCStatement.{uE, uE, uW, uW})
     (hres : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uE, uE, uE})
     (htower : IsobaricWeakBaseChangeTowerStatement.{uE, uE, uE, uW, uW, uW})
     (hequiv : IsobaricWeakBaseChangeEquivarianceStatement.{uE, uE, uW, uW})
@@ -442,10 +445,117 @@ theorem exists_unitary_weakBaseChange_sameUniverse
     · have : IsCyclic (L ≃ₐ[K] L) := ⟨⟨ρ, hgen⟩⟩
       obtain ⟨⟨η, hη⟩, -⟩ := HeckeCharacter.cyclicNormKernelCharacter K L
       exact hprime K L hp ρ hgen η hη r T hT hstable
-    · exact exists_unitary_weakBaseChange_composite hprime hobs hpairs hfiber hres htower
-        hequiv htwist
+    · exact exists_unitary_weakBaseChange_composite_of_totallyComplexFiber hprime hobs hpairs
+        hfiber hres htower hequiv htwist
         (fun K' L' _ _ _ _ _ _ _ _ _ ρ' hgen' hlt' => ih K' L' ρ' hgen' (by omega))
         ρ hgen hone hp T hT hstable
+
+/-- The unitary weak descent witness with the base field and the lower factors in
+independent universes: degree one by arithmetic pullback, prime degree by prime stable
+descent, and composite degree through the bottom prime step, using the same-universe
+result for the upper part of the tower. -/
+private theorem exists_unitary_weakBaseChange_of_totallyComplexFiber
+    (hprime : CyclicPrimeStableCuspidalDescentTCStatement.{uF, uE, uV, uW})
+    (hprime' : CyclicPrimeStableCuspidalDescentTCStatement.{uE, uE, uW, uW})
+    (hobs : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uF, uE})
+    (hobs' : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uE, uE})
+    (hpairs' : CyclicWeakBaseChangePairMultiplicityTCStatement.{uE, uE, uW, uW})
+    (hfiber' : CyclicCuspidalFiberTCStatement.{uE, uE, uW, uW})
+    (hres : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uF, uE, uE})
+    (hres' : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uE, uE, uE})
+    (htower : IsobaricWeakBaseChangeTowerStatement.{uF, uE, uE, uV, uW, uW})
+    (htower' : IsobaricWeakBaseChangeTowerStatement.{uE, uE, uE, uW, uW, uW})
+    (hequiv' : IsobaricWeakBaseChangeEquivarianceStatement.{uE, uE, uW, uW})
+    (htwist' : CuspidalDeterminantTwistArithmeticComapStatement.{uE, uE})
+    (hexistV : CuspidalSpectralAttachmentExistenceStatement.{uE, uV})
+    (hexistW : CuspidalSpectralAttachmentExistenceStatement.{uE, uW})
+    (hcomap : CuspidalSpectralArithmeticComapStatement.{uF, uE, uV})
+    (hcomap' : CuspidalSpectralArithmeticComapStatement.{uE, uE, uW})
+    (F : Type uF) (E : Type uE) [Field F] [NumberField F] [NumberField.IsTotallyComplex F]
+    [Field E] [NumberField E] [Algebra F E] [IsGalois F E]
+    [CompactSpace (AdeleQuotient F)] [CompactSpace (AdeleQuotient E)]
+    (σ : E ≃ₐ[F] E) (hgen : ∀ τ : E ≃ₐ[F] E, τ ∈ Subgroup.zpowers σ)
+    {r : ℕ} (T : CuspidalOperatorRealization E r) (hT : HasUnitaryCentralCharacter T)
+    (hstable : T.isoClass.IsGaloisStable σ) :
+    ∃ S : CuspidalOperatorRealization F r, HasUnitaryCentralCharacter S ∧
+      IsoClass.IsWeakBaseChangeOf.{uF, uE, uV, uW} T.isoClass S.isoClass := by
+  by_cases hone : Module.finrank F E = 1
+  · exact exists_unitary_weakBaseChange_of_finrank_eq_one hexistV hexistW hcomap hone T hT
+  by_cases hp : (Module.finrank F E).Prime
+  · have : IsCyclic (E ≃ₐ[F] E) := ⟨⟨σ, hgen⟩⟩
+    obtain ⟨⟨η, hη⟩, -⟩ := HeckeCharacter.cyclicNormKernelCharacter F E
+    exact hprime F E hp σ hgen η hη r T hT hstable
+  · exact exists_unitary_weakBaseChange_composite_of_totallyComplexFiber hprime hobs hpairs'
+      hfiber' hres htower hequiv' htwist'
+      (fun K L _ _ _ _ _ _ _ _ _ ρ hgenρ _ =>
+        exists_unitary_weakBaseChange_sameUniverse_of_totallyComplexFiber
+          hprime' hobs' hpairs' hfiber' hres' htower' hequiv' htwist' hexistW hcomap'
+          (Module.finrank K L + 1) K L ρ hgenρ
+          (Nat.lt_succ_self _))
+      σ hgen hone hp T hT hstable
+
+/-! ### Restricting the unrestricted fibre hypothesis -/
+
+/-- Composite degree: descend from `E` to the bottom prime step `K` by the supplied
+descent for smaller degree, show that the descended cusp is stable under the
+generator of `K/F`, then descend from `K` to `F` and compose. -/
+theorem exists_unitary_weakBaseChange_composite
+    {F : Type uF} {E : Type uE} [Field F] [NumberField F] [NumberField.IsTotallyComplex F]
+    [Field E] [NumberField E] [Algebra F E] [IsGalois F E]
+    [CompactSpace (AdeleQuotient F)] [CompactSpace (AdeleQuotient E)]
+    (hprime : CyclicPrimeStableCuspidalDescentTCStatement.{uF, uE, uV, uW})
+    (hobs : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uF, uE})
+    (hpairs : CyclicWeakBaseChangePairMultiplicityTCStatement.{uE, uE, uW, uW})
+    (hfiber : CyclicCuspidalFiberStatement.{uE, uE, uW, uW})
+    (hres : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uF, uE, uE})
+    (htower : IsobaricWeakBaseChangeTowerStatement.{uF, uE, uE, uV, uW, uW})
+    (hequiv : IsobaricWeakBaseChangeEquivarianceStatement.{uE, uE, uW, uW})
+    (htwist : CuspidalDeterminantTwistArithmeticComapStatement.{uE, uE})
+    (hupper : ∀ (K : Type uE) (L : Type uE) [Field K] [NumberField K]
+      [NumberField.IsTotallyComplex K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+      [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)]
+      (ρ : L ≃ₐ[K] L), (∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers ρ) →
+      Module.finrank K L < Module.finrank F E →
+      ∀ (r : ℕ) (T : CuspidalOperatorRealization L r), HasUnitaryCentralCharacter T →
+        T.isoClass.IsGaloisStable ρ →
+        ∃ S : CuspidalOperatorRealization K r, HasUnitaryCentralCharacter S ∧
+          IsoClass.IsWeakBaseChangeOf.{uE, uE, uW, uW} T.isoClass S.isoClass)
+    (σ : E ≃ₐ[F] E) (hgen : ∀ τ : E ≃ₐ[F] E, τ ∈ Subgroup.zpowers σ)
+    (hone : Module.finrank F E ≠ 1) (hnotPrime : ¬ (Module.finrank F E).Prime)
+    {r : ℕ} (T : CuspidalOperatorRealization E r) (hT : HasUnitaryCentralCharacter T)
+    (hstable : T.isoClass.IsGaloisStable σ) :
+    ∃ S : CuspidalOperatorRealization F r, HasUnitaryCentralCharacter S ∧
+      IsoClass.IsWeakBaseChangeOf.{uF, uE, uV, uW} T.isoClass S.isoClass := by
+  exact exists_unitary_weakBaseChange_composite_of_totallyComplexFiber
+    hprime hobs hpairs
+    (fun K L => hfiber K L) hres htower hequiv htwist
+    hupper σ hgen hone hnotPrime T hT hstable
+
+/-- The unitary weak descent witness for fields in one universe, by strong induction on
+the degree: degree one, prime degree, and composite degree with the bottom prime step. -/
+theorem exists_unitary_weakBaseChange_sameUniverse
+    (hprime : CyclicPrimeStableCuspidalDescentTCStatement.{uE, uE, uW, uW})
+    (hobs : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uE, uE})
+    (hpairs : CyclicWeakBaseChangePairMultiplicityTCStatement.{uE, uE, uW, uW})
+    (hfiber : CyclicCuspidalFiberStatement.{uE, uE, uW, uW})
+    (hres : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uE, uE, uE})
+    (htower : IsobaricWeakBaseChangeTowerStatement.{uE, uE, uE, uW, uW, uW})
+    (hequiv : IsobaricWeakBaseChangeEquivarianceStatement.{uE, uE, uW, uW})
+    (htwist : CuspidalDeterminantTwistArithmeticComapStatement.{uE, uE})
+    (hexist : CuspidalSpectralAttachmentExistenceStatement.{uE, uW})
+    (hcomap : CuspidalSpectralArithmeticComapStatement.{uE, uE, uW}) :
+    ∀ (n : ℕ) (K : Type uE) (L : Type uE) [Field K] [NumberField K]
+      [NumberField.IsTotallyComplex K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+      [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)]
+      (ρ : L ≃ₐ[K] L), (∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers ρ) →
+      Module.finrank K L < n →
+      ∀ (r : ℕ) (T : CuspidalOperatorRealization L r), HasUnitaryCentralCharacter T →
+        T.isoClass.IsGaloisStable ρ →
+        ∃ S : CuspidalOperatorRealization K r, HasUnitaryCentralCharacter S ∧
+          IsoClass.IsWeakBaseChangeOf.{uE, uE, uW, uW} T.isoClass S.isoClass := by
+  exact exists_unitary_weakBaseChange_sameUniverse_of_totallyComplexFiber
+    hprime hobs hpairs
+    (fun K L => hfiber K L) hres htower hequiv htwist hexist hcomap
 
 /-- The unitary weak descent witness with the base field and the lower factors in
 independent universes: degree one by arithmetic pullback, prime degree by prime stable
@@ -476,34 +586,42 @@ theorem exists_unitary_weakBaseChange
     (hstable : T.isoClass.IsGaloisStable σ) :
     ∃ S : CuspidalOperatorRealization F r, HasUnitaryCentralCharacter S ∧
       IsoClass.IsWeakBaseChangeOf.{uF, uE, uV, uW} T.isoClass S.isoClass := by
-  by_cases hone : Module.finrank F E = 1
-  · exact exists_unitary_weakBaseChange_of_finrank_eq_one hexistV hexistW hcomap hone T hT
-  by_cases hp : (Module.finrank F E).Prime
-  · have : IsCyclic (E ≃ₐ[F] E) := ⟨⟨σ, hgen⟩⟩
-    obtain ⟨⟨η, hη⟩, -⟩ := HeckeCharacter.cyclicNormKernelCharacter F E
-    exact hprime F E hp σ hgen η hη r T hT hstable
-  · exact exists_unitary_weakBaseChange_composite hprime hobs hpairs' hfiber' hres htower
-      hequiv' htwist'
-      (fun K L _ _ _ _ _ _ _ _ _ ρ hgenρ _ =>
-        exists_unitary_weakBaseChange_sameUniverse hprime' hobs' hpairs' hfiber' hres' htower'
-          hequiv' htwist' hexistW hcomap' (Module.finrank K L + 1) K L ρ hgenρ
-          (Nat.lt_succ_self _))
-      σ hgen hone hp T hT hstable
+  exact exists_unitary_weakBaseChange_of_totallyComplexFiber
+    hprime hprime' hobs hobs' hpairs'
+    (fun K L => hfiber' K L) hres hres' htower htower' hequiv' htwist'
+    hexistV hexistW hcomap hcomap' F E σ hgen T hT hstable
 
 end CyclicStableDescentTC
 
 open CyclicStableDescentTC in
-/-- Prime stable descent, the prime twisted obstruction and the pair count over totally
-complex bases, with the shared fibre, character, transfer, twist and attachment inputs,
-imply the totally complex cyclic stable descent proposition. -/
-theorem cyclicStableDescentTCReduction :
-    CyclicStableDescentTCReductionStatement.{uF, uE, uV, uW} := by
-  intro hprime hprime' hobs hobs' hpairs hpairs' hfiber hfiber' hres hres' htower htower'
-    hequiv' htwist' hnormTwist hexistV hexistW hcomap hcomap' F E _ _ _ _ _ _ _ _ _ σ hgen
-    η hη r T hT hstable
+/-- The totally complex stable descent argument uses the fibre assertion only over
+its totally complex base and intermediate fields. -/
+theorem cyclicStableDescentTCReduction_of_totallyComplexFiber
+    (hprime : CyclicPrimeStableCuspidalDescentTCStatement.{uF, uE, uV, uW})
+    (hprime' : CyclicPrimeStableCuspidalDescentTCStatement.{uE, uE, uW, uW})
+    (hobs : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uF, uE})
+    (hobs' : CyclicPrimeTwistedCuspidalObstructionTCStatement.{uE, uE})
+    (hpairs : CyclicWeakBaseChangePairMultiplicityTCStatement.{uF, uE, uV, uW})
+    (hpairs' : CyclicWeakBaseChangePairMultiplicityTCStatement.{uE, uE, uW, uW})
+    (hfiber : CyclicCuspidalFiberTCStatement.{uF, uE, uV, uV})
+    (hfiber' : CyclicCuspidalFiberTCStatement.{uE, uE, uW, uW})
+    (hres : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uF, uE, uE})
+    (hres' : HeckeCharacter.CyclicPrimeNormCharacterRestrictionStatement.{uE, uE, uE})
+    (htower : IsobaricWeakBaseChangeTowerStatement.{uF, uE, uE, uV, uW, uW})
+    (htower' : IsobaricWeakBaseChangeTowerStatement.{uE, uE, uE, uW, uW, uW})
+    (hequiv' : IsobaricWeakBaseChangeEquivarianceStatement.{uE, uE, uW, uW})
+    (htwist' : CuspidalDeterminantTwistArithmeticComapStatement.{uE, uE})
+    (hnormTwist : CuspidalWeakBaseChangeNormTwistStatement.{uF, uE, uV, uW})
+    (hexistV : CuspidalSpectralAttachmentExistenceStatement.{uE, uV})
+    (hexistW : CuspidalSpectralAttachmentExistenceStatement.{uE, uW})
+    (hcomap : CuspidalSpectralArithmeticComapStatement.{uF, uE, uV})
+    (hcomap' : CuspidalSpectralArithmeticComapStatement.{uE, uE, uW}) :
+    CyclicStableDescentTCStatement.{uF, uE, uV, uW} := by
+  intro F E _ _ _ _ _ _ _ _ _ σ hgen η hη r T hT hstable
   have : IsCyclic (E ≃ₐ[F] E) := ⟨⟨σ, hgen⟩⟩
-  obtain ⟨S, hS, hST⟩ := exists_unitary_weakBaseChange hprime hprime' hobs hobs' hpairs'
-    hfiber' hres hres' htower htower' hequiv' htwist' hexistV hexistW hcomap hcomap'
+  obtain ⟨S, hS, hST⟩ := exists_unitary_weakBaseChange_of_totallyComplexFiber
+    hprime hprime' hobs hobs' hpairs' hfiber' hres hres' htower htower'
+    hequiv' htwist' hexistV hexistW hcomap hcomap'
     F E σ hgen T hT hstable
   have hnorm (i : ℕ) : (η ^ i).IsTrivialOnNorm E := fun x => by
     rw [ContinuousMonoidHom.pow_apply, hη.isTrivialOnNorm x, one_pow]
@@ -533,5 +651,16 @@ theorem cyclicStableDescentTCReduction :
       have := eq_zero_of_isFiniteOrderDeterminantTwist_self (hpairs F E) hη hS hT hST
         (lt_of_le_of_lt (Nat.sub_le i j) hi) h
       omega
+
+/-- Prime stable descent, the prime twisted obstruction and the pair count over totally
+complex bases, with the shared fibre, character, transfer, twist and attachment inputs,
+imply the totally complex cyclic stable descent proposition. -/
+theorem cyclicStableDescentTCReduction :
+    CyclicStableDescentTCReductionStatement.{uF, uE, uV, uW} := by
+  intro hprime hprime' hobs hobs' hpairs hpairs' hfiber hfiber' hres hres' htower htower'
+    hequiv' htwist' hnormTwist hexistV hexistW hcomap hcomap'
+  exact cyclicStableDescentTCReduction_of_totallyComplexFiber
+    hprime hprime' hobs hobs' hpairs hpairs' (fun F E => hfiber F E) (fun K E => hfiber' K E)
+    hres hres' htower htower' hequiv' htwist' hnormTwist hexistV hexistW hcomap hcomap'
 
 end Langlands.Automorphic.Unramified

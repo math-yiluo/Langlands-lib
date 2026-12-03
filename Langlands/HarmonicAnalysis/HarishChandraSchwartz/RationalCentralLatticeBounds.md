@@ -14,9 +14,13 @@ Jacquet action. It multiplies the published inverse-square-root formula by the
 positive square root of the modulus; the scalar is nonzero since the modulus
 takes values in positive units.
 
-`faceUniformizerPowers_modulus` applies the published central modulus
-factorization to identify the modulus of the standard unipotent radical with
-the minimal modulus on the face lattice.
+`faceUniformizerPowers_modulus` projects the Levi and minimal parabolic
+elements to the same ambient uniformizer power. Their equality in the
+ambient group lets the proof form a point of the intersection. Centrality
+in the Levi gives the commutation premise for the central modulus formula
+at that point. The two projections from the intersection recover the
+original subgroup elements, so the formula gives equality of the standard
+unipotent and minimal moduli on the face lattice.
 
 `exists_face_jacquet_coefficient_height` assumes uniform unipotence on the
 normalized Jacquet action restricted to that lattice. Its degree is chosen

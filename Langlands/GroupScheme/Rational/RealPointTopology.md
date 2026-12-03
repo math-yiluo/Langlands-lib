@@ -24,6 +24,8 @@ The declarations are in `Langlands.GroupScheme.RealPointTopology`.
   root-system membership condition on the character `a`.
 - `identityComponentPreimage G` is the subgroup of rational points whose
   corresponding real points lie in the identity component.
+- `mem_identityComponentPreimage G x` gives this membership equivalence by
+  applying the definition of a subgroup comap to the point equivalence.
 - `rootGenerated_le_identityComponentPreimage G i` places the subgroup generated
   by the relative-root points in that subgroup.
 - `quasiSplitSimplyConnected_connectedSpace G hG hqs S i hi` proves connectedness
@@ -40,13 +42,15 @@ the character on the identity of the torus, the orbit-extension equation and
 the action's identity law give the original root point. Its preconnected image
 therefore lies in the identity component.
 
-The identity component is a subgroup of a topological group.
-`relativeRootGeneratedSubgroup_le_iff` extends the root-point containment to the
-generated subgroup. Finally the published
-`quasiSplitSimplyConnectedRootGenerationStatement_proof` identifies this
+The identity component is a subgroup of a topological group. Applying
+`mem_identityComponentPreimage` converts each root-point containment into
+membership in the preimage subgroup. The subgroup inequality follows from
+`relativeRootGeneratedSubgroup_le_iff`. In any topological group, a surjective
+multiplicative equivalence whose preimage of the identity component contains
+the whole source group gives connectedness. Here
+`quasiSplitSimplyConnectedRootGenerationStatement_proof` identifies the root
 generated subgroup with all rational points under the simply connected and
-quasi-split hypotheses. The point equivalence is surjective, so the identity
-component is the entire real point space.
+quasi-split hypotheses.
 
 The provenance is internal and derived from the imported Library point
 comparisons, root-subgroup definitions and root-generation theorem, together

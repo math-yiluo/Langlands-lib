@@ -1,0 +1,7 @@
+# Descent of the Moy–Prasad Lie quotient action
+
+The residue field of the maximal unramified integers is an algebraic closure of the residue field. Smoothness over these Henselian integers lifts each geometric point of the unipotent radical, after inclusion in the depth-zero special fibre, to a section of the depth-zero model. Its generic point belongs to the strict positive-depth subgroup by the radical preimage description. The directed-union description of that subgroup places the generic point in a model at some strictly positive depth.
+
+The identity-generic map from that model to the depth-zero model takes its section to the original section, by injectivity of generic evaluation. Naturality of reduction and of the residue base-change square thus writes the original radical point as the image of a point in a strictly positive-depth special fibre. The tangent commutator calculation gives the identity matrix for this point on the Lie quotient.
+
+The radical is smooth. Closed subgroup containment over the algebraic closure turns the identity on those geometric points into containment of the image in the identity subgroup. Faithful pullback reflects the resulting equality of morphisms. The representation therefore kills the scheme kernel, which is the supplied radical, and `FppfHomDescent.hom` supplies the representation and its factorization identity. This is the descent step in Kaletha–Prasad (2023), §13.3.4, p. 471.

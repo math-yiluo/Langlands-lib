@@ -5,7 +5,7 @@ import Langlands.Global.Factors.CuspidalPairBoundaryNonvanishingStatement
 import Langlands.Global.Factors.CuspidalPairFiniteLayer
 import Langlands.Global.Factors.CuspidalPairPoleArchimedeanProduct
 import Langlands.Global.Factors.CuspidalPairPoleFiniteEuler
-import Langlands.Global.Factors.CuspidalPairPoleStatement
+import Langlands.Global.Factors.CuspidalPairPoleProfileMeromorphy
 import Langlands.Global.Factors.CuspidalPairResidueCardinality
 import Langlands.Global.Factors.CuspidalSplitCentreUnitaryProof
 import Langlands.Global.Factors.RelativeWeilEngine
@@ -43,19 +43,10 @@ def CuspidalNondualPartialEulerContinuationStatement : Prop :=
         ∃ L : ℂ → ℂ, Differentiable ℂ L ∧ ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
           HasProd (fun v : {v // v ∉ S} => partialEulerFactor P P' hPS hP'S v s) (L s)
 
-private theorem meromorphic_of_poleProfile {Λ : ℂ → ℂ} {cond : Prop}
-    (h : HasSimplePoleProfile Λ cond) : Meromorphic Λ := by
-  intro z
-  by_cases hz : z ∈ ({0, 1} : Set ℂ)
-  · exact (h.2 z hz).1
-  · have hopen : IsOpen ({0, 1} : Set ℂ)ᶜ :=
-      ((Set.finite_singleton (1 : ℂ)).insert 0).isClosed.isOpen_compl
-    exact (h.1.analyticAt (hopen.mem_nhds hz)).meromorphicAt
-
 private theorem entire_of_nondual {Λ : ℂ → ℂ} {cond : Prop}
     (h : HasSimplePoleProfile Λ cond) (hn : ¬ cond) :
     ∃ L : ℂ → ℂ, Differentiable ℂ L ∧ Set.EqOn L Λ ({0, 1} : Set ℂ)ᶜ := by
-  have hm : MeromorphicOn Λ Set.univ := fun z _ => meromorphic_of_poleProfile h z
+  have hm : MeromorphicOn Λ Set.univ := fun z _ => h.meromorphic z
   let L := toMeromorphicNFOn Λ Set.univ
   have heq (z : ℂ) (hz : z ∉ ({0, 1} : Set ℂ)) : L =ᶠ[𝓝 z] Λ := by
     have hopen : IsOpen ({0, 1} : Set ℂ)ᶜ :=

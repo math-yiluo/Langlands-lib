@@ -1,0 +1,5 @@
+# Analytic normality over a complete Noetherian local base
+
+Let \(R\) be a complete Noetherian local ring and \(A\) a normal local ring essentially of finite type over \(R\). `NormalCompletionOfEssFiniteTypeStatement` asserts that the completion of \(A\) at its own maximal ideal is normal. The structure map from \(R\) to \(A\) can be any algebra map satisfying the stated finiteness hypothesis.
+
+A complete Noetherian local ring is excellent. Excellence passes to algebras essentially of finite type, so the local ring \(A\) has geometrically regular formal fibres. Its completion map is flat with geometrically regular fibres, along which normality ascends. This gives the stated consequence of EGA IV, 7.8.3(v). The same consequence is applied to local rings over a completed discrete valuation ring in the Stacks Project, *Semistable Reduction*, §8, Lemma 8.2, p. 34. [Stacks 07QW](https://stacks.math.columbia.edu/tag/07QW), [Stacks 07QU](https://stacks.math.columbia.edu/tag/07QU), [Stacks 0C2T](https://stacks.math.columbia.edu/tag/0C2T).

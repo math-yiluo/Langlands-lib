@@ -1,0 +1,7 @@
+# The constant term of a compact-picture coefficient supported in the open cell
+
+`isDynamicConstantTerm_compactCellCoefficient` proves the contracting-tail identity underlying the identity summand of Waldspurger V.1.1 (4) in the common-Levi case. It takes the compact integral of the pairing of two functions, with normalized Levi covariance and right stabilizer for the first function. The paired integrand is strongly measurable and invariant on the left by the parabolic compact trace. The second function is supported in the parabolic times the opposite compact trace.
+
+The compact open-cell Haar formula replaces the compact integral by the integral over the opposite compact trace, scaled by the inverse gamma factor. For each fixed Levi point, its conjugate of the opposite compact trace is compact and lies in the opposite radical. Contraction sends this set into the right stabilizer of the first function for all sufficiently large powers of the cocharacter value. Normalized Levi covariance gives the half modulus times the inducing action on the first function's value at the identity. Cancelling the half modulus gives the constant term `compactCellCoefficientConstantTerm`.
+
+See J.-L. Waldspurger, *La formule de Plancherel pour les groupes p-adiques (d'après Harish-Chandra)*, J. Inst. Math. Jussieu 2 (2003), Proposition V.1.1, proof of (4), pp. 291–292. Registered source `waldspurger-2003-plancherel`, SHA-256 `4b6a6162cd0b3863703fb2f65d1698f926caf813114917f2084c16e38f2e30f7`.

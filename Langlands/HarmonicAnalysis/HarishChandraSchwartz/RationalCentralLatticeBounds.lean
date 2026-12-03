@@ -27,9 +27,44 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
 
 variable {V : Type uV} [AddCommGroup V] [Module ℂ V]
 
+private theorem faceUniformizerPowers_coe
+    (i : S.toGrp ⟶ G) (ν : cocharacterLattice S) (J : Set (characterLattice S))
+    (x : Multiplicative (faceCocharacterLattice J)) :
+    (faceUniformizerPowers i ν J x : rationalPoints G) =
+      Aubert.General.uniformizerPowers i (.ofAdd x.toAdd.val) :=
+  Eq.refl (Aubert.General.uniformizerPowers i (.ofAdd x.toAdd.val))
+
+private theorem uniformizerPowersParabolic_coe
+    (i : S.toGrp ⟶ G) (ν : cocharacterLattice S)
+    (x : Multiplicative (cocharacterLattice S)) :
+    (uniformizerPowersParabolic i ν x : rationalPoints G) =
+      Aubert.General.uniformizerPowers i x :=
+  Eq.refl (Aubert.General.uniformizerPowers i x)
+
 variable [LocallyOfFiniteType G.X.hom]
 
-set_option maxHeartbeats 1500000
+private theorem compare_moduli_of_coe_eq
+    {i : S.toGrp ⟶ G} {ν : cocharacterLattice S} {J : Set (characterLattice S)}
+    (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
+    (hν : IsGenericCocharacter i ν) (hJ : J ⊆ simpleRelativeRoots i ν)
+    (l : standardLeviPoints i ν J) (p : standardParabolicPoints i ν ∅)
+    (he : (l : rationalPoints G) = p)
+    (hcomm : ∀ m : standardLeviPoints i ν J, l * m = m * l) :
+    standardUnipotentModulus i ν J l = rationalMinimalModulus i ν p := by
+  let g : (standardParabolicPoints i ν ∅ ⊓ standardLeviPoints i ν J :
+      Subgroup (rationalPoints G)) := ⟨l, he.symm ▸ p.2, l.2⟩
+  have hg (m : rationalPoints G) (hm : m ∈ standardLeviPoints i ν J) :
+      (g : rationalPoints G) * m = m * g :=
+    congrArg Subtype.val (hcomm ⟨m, hm⟩)
+  let l' : standardLeviPoints i ν J := ⟨g, (Subgroup.mem_inf.mp g.2).2⟩
+  let p' : standardParabolicPoints i ν ∅ := ⟨g, (Subgroup.mem_inf.mp g.2).1⟩
+  calc
+    standardUnipotentModulus i ν J l = standardUnipotentModulus i ν J l' :=
+      congrArg (standardUnipotentModulus i ν J) (Subtype.ext rfl)
+    _ = rationalMinimalModulus i ν p' :=
+      (rationalMinimalModulus_eq_standardUnipotentModulus_of_commute hG hi hν hJ g hg).symm
+    _ = rationalMinimalModulus i ν p :=
+      congrArg (rationalMinimalModulus i ν) (Subtype.ext he)
 
 /-- On the face lattice, the normalizing modulus equals the minimal modulus. -/
 theorem faceUniformizerPowers_modulus (hG : IsConnectedReductive G)
@@ -41,17 +76,12 @@ theorem faceUniformizerPowers_modulus (hG : IsConnectedReductive G)
     standardUnipotentModulus i ν J (faceUniformizerPowers i ν J x) =
       rationalMinimalModulus i ν
         (uniformizerPowersParabolic i ν (.ofAdd x.toAdd.val)) := by
-  let p : (standardParabolicPoints i ν ∅ ⊓ standardLeviPoints i ν J :
-      Subgroup (rationalPoints G)) :=
-    ⟨_, (uniformizerPowersParabolic i ν (.ofAdd x.toAdd.val)).property,
-      (faceUniformizerPowers i ν J x).property⟩
-  have hp (m : rationalPoints G) (hm : m ∈ standardLeviPoints i ν J) :
-      (p : rationalPoints G) * m = m * p :=
-    congrArg Subtype.val
-      (faceUniformizerPowers_central i ν (hi.isSplitSubtorus.1.finite_simpleRelativeRoots i ν)
-        J hexists x ⟨m, hm⟩)
-  exact (rationalMinimalModulus_eq_standardUnipotentModulus_of_commute
-    hG hi hν hJ p hp).symm
+  exact compare_moduli_of_coe_eq hG hi hν hJ
+    (faceUniformizerPowers i ν J x) (uniformizerPowersParabolic i ν (.ofAdd x.toAdd.val))
+    ((faceUniformizerPowers_coe i ν J x).trans
+      (uniformizerPowersParabolic_coe i ν (.ofAdd x.toAdd.val)).symm)
+    (faceUniformizerPowers_central i ν (hi.isSplitSubtorus.1.finite_simpleRelativeRoots i ν)
+      J hexists x)
 
 /-- Facewise polynomial growth for the unnormalized Jacquet coefficient, with
 the square root of the minimal modulus and the actual matrix height. -/

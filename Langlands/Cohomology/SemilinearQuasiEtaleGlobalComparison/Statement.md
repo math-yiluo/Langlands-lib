@@ -3,8 +3,12 @@
 ## Setting
 
 `X` is an analytic space over a complete ultrametric field in
-`SpaceOverField`, and `ρ : G →* Aut X` is a homomorphism from a
-topological group `G` (`IsTopologicalGroup G` is assumed). Automorphisms
+`SpaceOverField`, and `ρ : G →* Aut X` is a homomorphism from a group `G`
+with a topology. `smoothCohomology`, `globalRepComparison`,
+`globalDerivedComparison` and the two compact propositions also assume that
+`G` is a topological group (`IsTopologicalGroup G`); the two
+restricted-cohomology declarations and the paracompact proposition take
+only the topology. Automorphisms
 in `SpaceOverField` may act on the ground field, so the action is
 semilinear. The coefficients are module sheaves over an arbitrary
 commutative ring `R` in the universe `max (u + 1) (v + 1) z w`, which

@@ -64,9 +64,13 @@ hypothesis gives the factorizations of the lower ambient group through the
 parabolic of the lower cocharacter and through its opposite, with the lower
 compact. The previous theorem applies to the lower ambient group
 `lowerAmbient_isConnectedReductive`, the lower cocharacter and the irreducible
-conjugated representation. Its forward and reverse continuations and nonempty
-open subsets of the domains go into `lowerDensityFromOppositeContinuations`. The
-compact of the resulting package is the literal lower compact by definition.
+conjugated representation. This application uses the same affineness witness
+for the lower Levi scheme as `lowerDensityFromOppositeContinuations`, so the
+unramified parameter groups and their open subsets agree directly. The density
+construction takes the forward and reverse continuations, the two open sets,
+and their nonemptiness and inclusion proofs. The package's open subgroup is the
+literal lower compact by definition. Applying `OpenSubgroup.toSubgroup` to
+this equality gives the required equality of subgroups.
 
 ## Source
 

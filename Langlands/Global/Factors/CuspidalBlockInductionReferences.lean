@@ -10,9 +10,7 @@ noncomputable section
 open scoped BigOperators Classical TensorProduct
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 900000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 400000
 
 universe u uQ
 
@@ -141,12 +139,13 @@ def finiteReferences : BlockInducedReferences F B σ where
   blockReference := blockReference P
   sectionReference v := if hv : v ∉ exceptional P then (sectionReferenceAt hm P v hv).val else 0
   blockReference_fixed v hv := blockReference_fixed P v hv
-  sectionReference_fixed v hv g := by
-    simp only [dite_eq_left hv]
-    exact (sectionReferenceAt hm P v hv).property.2 g
-  sectionReference_evaluation v hv g := by
-    simp only [dite_eq_left hv]
-    exact (sectionReferenceAt hm P v hv).property.1 g
+  sectionReference_fixed v hv g :=
+    (congrArg (fun x : A v => ρ v g.val x = x) (dite_eq_left hv)).mpr
+      ((sectionReferenceAt hm P v hv).property.2 g)
+  sectionReference_evaluation v hv g :=
+    (congrArg (fun x : A v => localBlockCompactEvaluation F B v (σ v) g x =
+        PiTensorProduct.tprod ℂ (blockReference P v)) (dite_eq_left hv)).mpr
+      ((sectionReferenceAt hm P v hv).property.1 g)
 
 theorem finiteReferences_blockReference_ne_zero
     (v : FinitePlace F) (hv : v ∉ (finiteReferences hm P).exceptional) (i : Fin k) :
@@ -164,40 +163,63 @@ def blockTensorPresentationEquiv (i : Fin k) :=
     (fun v => (localEquiv P v i).symm)
     (Filter.Eventually.of_forall fun v => (localEquiv P v i).symm_apply_apply _)
 
+section SphericalLine
+
+local instance (v : FinitePlace F) (j : ℕ) : TopologicalSpace (FiniteLocalGL F j v) :=
+  (padicField v).canonicalGeneralLinearTopology j
+
+omit [CompactSpace (AdeleQuotient F)] in
+private theorem finrank_integral_fixed (v : FinitePlace F) (j : ℕ)
+    (Q : Correspondence.AutomorphicObject.{u, u} (padicField v) j.succPNat)
+    (hnz : fixedVectors Q.obj.representation (localIntegralSubgroup F v (j + 1)) ≠ ⊥) :
+    Module.finrank ℂ (fixedVectors Q.obj.representation (localIntegralSubgroup F v (j + 1))) = 1 := by
+  rw [localIntegralSubgroup, localIntegral_eq_sphericalSubgroup F v j] at hnz ⊢
+  exact sphericalFixedLine _ (padicField v) j Q hnz
+
 include h in
 private theorem finrank_blockIntegral_fixed (v : FinitePlace F)
     (hv : v ∉ (finiteReferences hm P).exceptional) (i : Fin k) :
     Module.finrank ℂ (fixedVectors (σ v i) (localIntegralSubgroup F v (m i + 1))) = 1 := by
   let D := finiteReferences hm P
+  let Q := ((P i).localComponent v).padicObject (h i v).1 (h i v).2
   have hnz : fixedVectors (σ v i) (localIntegralSubgroup F v (m i + 1)) ≠ ⊥ :=
     (Submodule.ne_bot_iff _).mpr ⟨D.blockReference v i, fun g => D.blockReference_fixed v hv i g,
       finiteReferences_blockReference_ne_zero hm P v hv i⟩
-  rw [localIntegralSubgroup, localIntegral_eq_sphericalSubgroup F v (m i)] at hnz ⊢
-  exact sphericalFixedLine _ (padicField v) (m i)
-    (((P i).localComponent v).padicObject (h i v).1 (h i v).2) hnz
+  change fixedVectors Q.obj.representation (localIntegralSubgroup F v (m i + 1)) ≠ ⊥ at hnz
+  change Module.finrank ℂ (fixedVectors Q.obj.representation
+    (localIntegralSubgroup F v (m i + 1))) = 1
+  exact finrank_integral_fixed v (m i) Q hnz
+
+end SphericalLine
+
+private theorem exists_unit_smul_of_ne_zero {X : Type*} [AddCommMonoid X] [Module ℂ X]
+    {x y : X} (hy : y ≠ 0) (hxy : ∃ c : ℂ, c • x = y) :
+    ∃ c : ℂˣ, (c : ℂ) • x = y := by
+  obtain ⟨c, hc⟩ := hxy
+  have hc0 : c ≠ 0 := fun hz =>
+    hy (hc.symm.trans ((congrArg (fun t : ℂ => t • x) hz).trans (zero_smul ℂ x)))
+  exact ⟨Units.mk0 c hc0, hc⟩
 
 include h in
+set_option linter.unusedSectionVars false in
 private theorem eventually_unit_smul_sectionReference (E : Finset (FinitePlace F)) (e : ∀ v, A v)
     (he : ∀ v ∉ E, ∀ g ∈ localIntegral F (r + 1) v, ρ v g (e v) = e v)
     (hne : ∀ v ∉ E, e v ≠ 0) :
     ∀ᶠ v in Filter.cofinite, ∃ c : ℂˣ, (c : ℂ) • (finiteReferences hm P).sectionReference v = e v := by
   let D := finiteReferences hm P
-  apply Filter.eventually_cofinite.mpr
-  apply (D.exceptional ∪ E).finite_toSet.subset
+  refine (D.exceptional ∪ E).eventually_cofinite_notMem.mono ?_
   intro v hv
-  by_contra hv'
-  have hD : v ∉ D.exceptional := fun ha => hv' (Finset.mem_union_left _ ha)
-  have hE : v ∉ E := fun ha => hv' (Finset.mem_union_right _ ha)
+  have hD : v ∉ D.exceptional := fun ha => hv (Finset.mem_union_left _ ha)
+  have hE : v ∉ E := fun ha => hv (Finset.mem_union_right _ ha)
   let x (i : Fin k) : fixedVectors (σ v i) (localIntegralSubgroup F v (m i + 1)) :=
     ⟨D.blockReference v i, fun g => D.blockReference_fixed v hD i g⟩
-  obtain ⟨c, hc⟩ := exists_smul_localBlockReference_eq F B v (σ v) x
+  have hscalar := exists_smul_localBlockReference_eq F B v (σ v) x
     (fun i hi => finiteReferences_blockReference_ne_zero hm P v hD i
       (congrArg Subtype.val hi))
     (finrank_blockIntegral_fixed hm P h v hD)
     (D.sectionReference v) (e v) (D.sectionReference_evaluation v hD)
     (fun g => he v hE g.val g.property)
-  have hc0 : c ≠ 0 := fun hz => hne v hE (by simpa only [hz, zero_smul] using hc.symm)
-  exact hv ⟨Units.mk0 c hc0, hc⟩
+  exact exists_unit_smul_of_ne_zero (hne v hE) hscalar
 
 /-- The restricted tensor obtained from any nonzero spherical references is
 equivalent to the tensor with the presentation-normalized references. -/

@@ -2,6 +2,7 @@ import Langlands.Geometry.Building.TorusFiltration.Construction
 import Langlands.Geometry.Building.TorusFiltration.GeometricPrincipalUnits
 import Langlands.GroupScheme.Torus.InducedEmbedding
 import Langlands.GroupScheme.Torus.InducedProducts
+import Langlands.GroupScheme.Torus.AffineWeilInducedTransitivity
 
 /-! # Principal-unit parts of lifts through an induced norm -/
 
@@ -17,8 +18,7 @@ open scoped BigOperators CategoryTheory.MonObj NNReal TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1900000
-set_option synthInstance.maxHeartbeats 180000
+set_option maxHeartbeats 400000
 
 namespace Langlands.Geometry.Building
 
@@ -37,35 +37,74 @@ variable (E : IntermediateField (inertiaFixedField F) (SeparableClosure F))
   [FiniteDimensional (inertiaFixedField F) E] [IsGalois (inertiaFixedField F) E]
   (I : Type u) [Fintype I] [DecidableEq I]
 
+local instance normFactorAlgebra : Algebra K (I → E) := Pi.algebra _ _
+
+local instance normFactorModule : Module K (I → E) := Algebra.toModule
+
+local instance normFactorFinite : Module.Finite K (I → E) := Module.Finite.pi
+
+local instance normFactorProjective : Module.Projective K (I → E) :=
+  Module.Projective.of_basis (Module.Basis.ofVectorSpace K _)
+
+local instance normFractionModule : Module O K := Algebra.toModule
+
+local instance normIntegralFactorProjective : Module.Projective O (I → ConnectedImage.integers F E) :=
+  Module.Projective.of_free
+
 local notation "C" => (I → ConnectedImage.integers F E)
 local notation "S" => WeilGm.commGroupScheme (CommRingCat.of K) (I → E)
 local notation "W" => ConnectedImage.model F E I
+
+local instance normFactorSectionsGroup : Group (W).integralSections :=
+  inferInstanceAs (Group (rationalPoints (WeilGm.groupScheme (CommRingCat.of O) C)))
+
+local instance normFactorSectionsOne : One (W).integralSections :=
+  (normFactorSectionsGroup F E I).toOne
+
+local instance normFactorSectionsOfNat : OfNat (W).integralSections 1 :=
+  ⟨@One.one _ (normFactorSectionsOne F E I)⟩
+
+private theorem normSource_integralCoordinate (u : (W).integralSections) (i : I) :
+    (WeilGm.rationalUnitsEquiv K (I → E) ((W).integralPointMap u) : I → E) i =
+      ((WeilGm.sectionUnitsEquiv (CommRingCat.of O) C u : C) i : E) := by
+  let v : C := WeilGm.sectionUnitsEquiv (CommRingCat.of O) C u
+  have h := WeilGm.rationalUnitsEquiv_integralPointMap O K C (I → E)
+    (ConnectedImage.piTensorEquiv F E I) u
+  have hcoord := congrArg (fun w : I → E => w i) h
+  have ht := ConnectedImage.piTensorEquiv_tmul F E I 1 v i
+  have hm : algebraMap K E 1 * (v i : E) = (v i : E) := by rw [map_one, one_mul]
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact hcoord.trans (ht.trans hm)
 
 private theorem normSource_sections_decompose (x : (W).integralSections) :
     ∃ (m : ℕ) (u t : (W).integralSections) (r : ℝ≥0),
       IsUnit (m : Osep) ∧ t ^ m = 1 ∧ x = u * t ∧ 0 < r ∧ r < 1 ∧
         (W).integralPointMap u ∈ localGeometricCharacterCongruence F (S) r := by
-  let c := (WeilGm.sectionUnitsEquiv (CommRingCat.of O) C).trans
-    (MulEquiv.piUnits (M := fun _ : I => ConnectedImage.integers F E))
+  let c : (W).integralSections ≃* (∀ _ : I, (ConnectedImage.integers F E)ˣ) :=
+    (WeilGm.sectionUnitsEquiv (CommRingCat.of O) C).trans
+      (MulEquiv.piUnits (M := fun _ : I => ConnectedImage.integers F E))
   let w := c x
   choose b t m hw ht hm hb using fun i : I => exists_principal_and_torsion F E (w i)
   let n := ∏ i, m i
-  let u := c.symm b
-  let z := c.symm t
-  have hz : z ^ n = 1 := by
-    apply c.injective
-    rw [map_pow, map_one, MulEquiv.apply_symm_apply]
+  let u : (W).integralSections := c.symm b
+  let z : (W).integralSections := c.symm t
+  have htprod : t ^ n = 1 := by
     funext i
     obtain ⟨a, ha⟩ := Finset.dvd_prod_of_mem m (Finset.mem_univ i)
     change t i ^ n = 1
     rw [show n = m i * a from ha, pow_mul, ht i, one_pow]
+  have hz : z ^ n = 1 := c.injective <| calc
+    c (z ^ n) = c z ^ n := map_pow c z n
+    _ = t ^ n := congrArg (· ^ n) (c.apply_symm_apply t)
+    _ = 1 := htprod
+    _ = c 1 := (map_one c).symm
   have hn : IsUnit (n : Osep) := by
     simp only [n, Nat.cast_prod]
     exact IsUnit.prod_univ_iff.mpr hm
-  have hdecomp : x = u * z := by
-    apply c.injective
-    rw [map_mul, MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
-    exact funext hw
+  have hdecomp : x = u * z := c.injective <| calc
+    c x = b * t := funext hw
+    _ = c u * c z := congrArg₂ (· * ·) (c.apply_symm_apply b).symm (c.apply_symm_apply t).symm
+    _ = c (u * z) := (map_mul c u z).symm
   let f (i : I) : WithTop ℝ := ν (((b i : ConnectedImage.integers F E) : E) - 1 : Ω)
   let δ := (Finset.univ : Finset I).inf f
   have hδ : 0 < δ :=
@@ -81,17 +120,22 @@ private theorem normSource_sections_decompose (x : (W).integralSections) :
   refine ⟨n, u, z, r, hn, hz, hdecomp, hr, hr₁, ?_⟩
   apply (InducedTorusShallow.mem_geometricCharacterCongruence_iff F (fun _ : I => E) r hr _).mpr
   intro i
-  rw [show (W).integralPointMap u =
-      (WeilGm.integralModel O K C (I → E) (ConnectedImage.piTensorEquiv F E I)).integralPointMap u from rfl,
-    WeilGm.rationalUnitsEquiv_integralPointMap, ConnectedImage.piTensorEquiv_tmul,
-    map_one, one_mul]
-  have hu : (WeilGm.sectionUnitsEquiv (CommRingCat.of O) C u : C) i = b i := by
-    exact congrArg (fun w : ∀ _ : I, (ConnectedImage.integers F E)ˣ =>
-      (w i : ConnectedImage.integers F E)) (c.apply_symm_apply b)
-  rw [hu]
-  exact (show ((r : ℝ) : WithTop ℝ) ≤ (a : WithTop ℝ) by
-    exact_mod_cast (min_le_left (⟨a, ha.le⟩ : ℝ≥0) (1 / 2))).trans
-      (haδ.trans (Finset.inf_le (Finset.mem_univ i)))
+  have hcu : c u = b := c.apply_symm_apply b
+  have huv := congrArg (fun w : ∀ _ : I, (ConnectedImage.integers F E)ˣ =>
+    ((w i : ConnectedImage.integers F E) : E)) hcu
+  dsimp only [c, MulEquiv.trans_apply, MulEquiv.piUnits, MulEquiv.coe_mk, Equiv.coe_fn_mk] at huv
+  have hcoord : (WeilGm.rationalUnitsEquiv K (I → E) ((W).integralPointMap u) : I → E) i =
+      ((b i : ConnectedImage.integers F E) : E) := by
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact (normSource_integralCoordinate F E I u i).trans huv
+  have hri : ((r : ℝ) : WithTop ℝ) ≤ f i :=
+    (show ((r : ℝ) : WithTop ℝ) ≤ (a : WithTop ℝ) by
+      exact_mod_cast (min_le_left (⟨a, ha.le⟩ : ℝ≥0) (1 / 2))).trans
+        (haδ.trans (Finset.inf_le (Finset.mem_univ i)))
+  have hvaluation := congrArg (fun v : E => ((r : ℝ) : WithTop ℝ) ≤ ν ((v : Ω) - 1)) hcoord
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact Eq.mpr hvaluation hri
 
 end Factors
 
@@ -118,29 +162,21 @@ theorem exists_induced_normCover_decomposed
   let : Module.Projective K (I → L.L) :=
     Module.Projective.of_basis (Module.Basis.ofVectorSpace K _)
   let S := WeilGm.commGroupScheme (CommRingCat.of K) (I → L.L)
-  let B := ∀ i, GaloisLatticeRealization.topFamily K L.L I i
-  let eB : B ≃ₐ[K] (I → L.L) :=
-    AlgEquiv.piCongrRight fun _ : I => IntermediateField.topEquiv (F := K) (E := L.L)
-  let : Module.Finite K B := Module.Finite.pi
-  let : Module.Projective K B := Module.Projective.of_basis (Module.Basis.ofVectorSpace K B)
-  let e : GaloisLatticeRealization.permTorus K L.L I ≅ S :=
-    WeilGm.commCongrIso (A := CommRingCat.of K) eB
-  let eGrp : S.toGrp ≅ (GaloisLatticeRealization.permTorus K L.L I).toGrp :=
-    { hom := CommGroupScheme.groupHom e.inv
-      inv := CommGroupScheme.groupHom e.hom
-      hom_inv_id := congrArg Additive.toMul e.inv_hom_id
-      inv_hom_id := congrArg Additive.toMul e.hom_inv_id }
-  have hS : IsInducedTorus S := IsInducedTorus.of_iso eGrp (InducedEmbedding.permTorus_isInduced I)
+  have hS : IsInducedTorus S := WeilGm.isInducedTorus_pi_of_finite_separable K (fun _ : I => L.L)
   let T_L := baseChanged K L.L T.toGrp
   let : IsAffineHom T_L.X.hom := L.splits.isAffineHom
   let : IsAffine T_L.X.left := isAffine_of_isAffineHom T_L.X.hom
   let : Smooth T_L.X.hom := L.splits.smooth
+  let : LocallyOfFiniteType T_L.X.hom := inferInstance
   let : Module.Projective O (I → ConnectedImage.integers F L.L) := Module.Projective.of_free
   let W := ConnectedImage.model F L.L I
   let n : S ⟶ T := Additive.ofMul (ConnectedImage.normMap F L.L I T σ)
-  refine ⟨S, hS, n, W, WeilGm.integralModel_isSmooth _ _ _ _ _, ?_, ?_⟩
-  · rw [connectedNeronModel_integralPoints, localTorusFiltration_zero F L.L T hT L.splits]
-    exact ConnectedImage.map_model_integralPoints F L.L I T σ
-  · exact normSource_sections_decompose F L.L I
+  refine ⟨S, hS, n, W, WeilGm.integralModel_isSmooth O K _ _ (ConnectedImage.piTensorEquiv F L.L I), ?_, ?_⟩
+  · have hmap := ConnectedImage.map_model_integralPoints F L.L I T σ
+    have hneron := (connectedNeronModel_integralPoints F T hT).trans
+      (localTorusFiltration_zero F L.L T hT L.splits)
+    exact hmap.trans hneron.symm
+  · set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact normSource_sections_decompose F L.L I
 
 end Langlands.Geometry.Building

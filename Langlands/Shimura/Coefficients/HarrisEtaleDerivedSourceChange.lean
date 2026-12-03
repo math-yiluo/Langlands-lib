@@ -78,6 +78,8 @@ evaluation to evaluation at the composite genuine cover map. -/
       etaleAssociatedEvaluationAlong X Y (harrisCoefficientDiagram ρ p U m)
         i.right (Y.obj.map (f ≫ i.hom)) := rfl
 
+section DerivedComparisons
+
 variable [HasDerivedCategory.{wC} (EquivariantDiagram (harrisCongruenceGroups ρ p U m)
   (ModuleCat.{u} (HarrisCoefficientIntegers L p)))]
 variable [HasDerivedCategory.{wK}
@@ -124,7 +126,7 @@ def harrisEtaleDerivedRestrictedCoefficientSingleIso (f : k ⟶ l) (q : ℤ) :
       (harrisEtaleDerivedLocalCoefficientSingleIso ρ p U m X Y hY l q) ≪≫
     ((sourceSliceRestriction X.smallEtaleTopology
       (ModuleCat.{u} (HarrisCoefficientIntegers L p)) Y.obj f).mapDerivedCategorySingleFunctor q).app
-      ((etaleAssociatedSourceSystemFunctor X Y hY l).obj (harrisCoefficientDiagram ρ p U m))
+      (harrisEtaleLocalCoefficientSystem ρ p U m X Y hY l)
 
 def harrisEtaleDerivedRestrictedConstantSingleIso (f : k ⟶ l) (q : ℤ) :
     (etaleSourceRestrictionDerivedFunctor X Y f).obj
@@ -138,7 +140,7 @@ def harrisEtaleDerivedRestrictedConstantSingleIso (f : k ⟶ l) (q : ℤ) :
       (harrisEtaleDerivedLocalConstantSingleIso ρ p U m X Y l q) ≪≫
     ((sourceSliceRestriction X.smallEtaleTopology
       (ModuleCat.{u} (HarrisCoefficientIntegers L p)) Y.obj f).mapDerivedCategorySingleFunctor q).app
-      ((etaleConstantSourceSystemFunctor X Y l).obj (harrisCoefficientDiagram ρ p U m))
+      (harrisEtaleLocalConstantSystem ρ p U m X Y l)
 
 /-- The corresponding comparison for reindexing by Under.map f. -/
 def harrisEtaleDerivedReindexedCoefficientSingleIso (f : k ⟶ l) (q : ℤ) :
@@ -153,7 +155,7 @@ def harrisEtaleDerivedReindexedCoefficientSingleIso (f : k ⟶ l) (q : ℤ) :
       (harrisEtaleDerivedLocalCoefficientSingleIso ρ p U m X Y hY k q) ≪≫
     ((sourceSliceReindex X.smallEtaleTopology
       (ModuleCat.{u} (HarrisCoefficientIntegers L p)) Y.obj f).mapDerivedCategorySingleFunctor q).app
-      ((etaleAssociatedSourceSystemFunctor X Y hY k).obj (harrisCoefficientDiagram ρ p U m))
+      (harrisEtaleLocalCoefficientSystem ρ p U m X Y hY k)
 
 def harrisEtaleDerivedReindexedConstantSingleIso (f : k ⟶ l) (q : ℤ) :
     (etaleSourceReindexDerivedFunctor X Y f).obj
@@ -167,9 +169,44 @@ def harrisEtaleDerivedReindexedConstantSingleIso (f : k ⟶ l) (q : ℤ) :
       (harrisEtaleDerivedLocalConstantSingleIso ρ p U m X Y k q) ≪≫
     ((sourceSliceReindex X.smallEtaleTopology
       (ModuleCat.{u} (HarrisCoefficientIntegers L p)) Y.obj f).mapDerivedCategorySingleFunctor q).app
-      ((etaleConstantSourceSystemFunctor X Y k).obj (harrisCoefficientDiagram ρ p U m))
+      (harrisEtaleLocalConstantSystem ρ p U m X Y k)
 
-set_option maxHeartbeats 1600000 in
+/-- Actual derived invariant evaluation commutes with changing the source
+torsor for the whole Harris lattice diagram in every integer cochain degree. -/
+@[reassoc] theorem harrisEtaleDerivedLocalCoefficientIso_sourceChange
+    (f : k ⟶ l) (q : ℤ) :
+    (etaleSourceRestrictionDerivedFunctor X Y f).map
+        (harrisEtaleDerivedLocalCoefficientIso ρ p U m X Y hY l q).hom ≫
+      (etaleConstantSourceDerivedChangeIso X Y f).hom.app
+      ((DerivedCategory.singleFunctor (EquivariantDiagram (harrisCongruenceGroups ρ p U m)
+        (ModuleCat.{u} (HarrisCoefficientIntegers L p))) q).obj
+          (harrisCoefficientDiagram ρ p U m)) =
+    (harrisEtaleDerivedLocalCoefficientSourceChangeIso ρ p U m X Y hY f q).hom ≫
+      (etaleSourceReindexDerivedFunctor X Y f).map
+        (harrisEtaleDerivedLocalCoefficientIso ρ p U m X Y hY k q).hom :=
+  etaleAssociatedSourceDerivedTrivialization_sourceChange_app X Y hY f
+    ((DerivedCategory.singleFunctor (EquivariantDiagram (harrisCongruenceGroups ρ p U m)
+      (ModuleCat.{u} (HarrisCoefficientIntegers L p))) q).obj (harrisCoefficientDiagram ρ p U m))
+
+end DerivedComparisons
+
+section SingleDegree
+
+attribute [local instance 2000] CommRing.toRing
+
+variable [HasDerivedCategory.{wC} (EquivariantDiagram (harrisCongruenceGroups ρ p U m)
+  (ModuleCat.{u} (HarrisCoefficientIntegers L p)))]
+variable [HasDerivedCategory.{wK}
+  (Under k ⥤ Sheaf (X.smallEtaleTopology.over (Y.obj.obj k))
+    (ModuleCat.{u} (HarrisCoefficientIntegers L p)))]
+variable [HasDerivedCategory.{wL}
+  (Under l ⥤ Sheaf (X.smallEtaleTopology.over (Y.obj.obj l))
+    (ModuleCat.{u} (HarrisCoefficientIntegers L p)))]
+variable [HasDerivedCategory.{wM}
+  (Under l ⥤ Sheaf (X.smallEtaleTopology.over (Y.obj.obj k))
+    (ModuleCat.{u} (HarrisCoefficientIntegers L p)))]
+
+set_option maxHeartbeats 400000 in
 /-- Single-degree recovery for the complete Harris diagram, with all
 canonical restriction, ordinary source-change and reindexing factors. -/
 @[reassoc] theorem harrisEtaleDerivedLocalCoefficientSourceChangeIso_single
@@ -189,7 +226,7 @@ canonical restriction, ordinary source-change and reindexing factors. -/
   etaleAssociatedSourceDerivedChangeIso_hom_app_single X Y hY f
     (harrisCoefficientDiagram ρ p U m) q
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
 @[reassoc] theorem harrisEtaleDerivedLocalConstantSourceChangeIso_single
     (f : k ⟶ l) (q : ℤ) :
     (etaleConstantSourceDerivedChangeIso X Y f).hom.app
@@ -207,21 +244,6 @@ set_option maxHeartbeats 1600000 in
   etaleConstantSourceDerivedChangeIso_hom_app_single X Y f
     (harrisCoefficientDiagram ρ p U m) q
 
-/-- Actual derived invariant evaluation commutes with changing the source
-torsor for the whole Harris lattice diagram in every integer cochain degree. -/
-@[reassoc] theorem harrisEtaleDerivedLocalCoefficientIso_sourceChange
-    (f : k ⟶ l) (q : ℤ) :
-    (etaleSourceRestrictionDerivedFunctor X Y f).map
-        (harrisEtaleDerivedLocalCoefficientIso ρ p U m X Y hY l q).hom ≫
-      (etaleConstantSourceDerivedChangeIso X Y f).hom.app
-      ((DerivedCategory.singleFunctor (EquivariantDiagram (harrisCongruenceGroups ρ p U m)
-        (ModuleCat.{u} (HarrisCoefficientIntegers L p))) q).obj
-          (harrisCoefficientDiagram ρ p U m)) =
-    (harrisEtaleDerivedLocalCoefficientSourceChangeIso ρ p U m X Y hY f q).hom ≫
-      (etaleSourceReindexDerivedFunctor X Y f).map
-        (harrisEtaleDerivedLocalCoefficientIso ρ p U m X Y hY k q).hom :=
-  etaleAssociatedSourceDerivedTrivialization_sourceChange_app X Y hY f
-    ((DerivedCategory.singleFunctor (EquivariantDiagram (harrisCongruenceGroups ρ p U m)
-      (ModuleCat.{u} (HarrisCoefficientIntegers L p))) q).obj (harrisCoefficientDiagram ρ p U m))
+end SingleDegree
 
 end Langlands.Shimura.Coefficients

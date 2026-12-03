@@ -24,7 +24,7 @@ noncomputable section
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxRecDepth 3000
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 400000
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory AlgebraicGeometry NumberField MeasureTheory Polynomial
@@ -130,8 +130,6 @@ theorem canonicalIntegratedAction_const_mul (hH : IsConnectedReductive H) (a : �
 
 end Linearity
 
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 64000000 in
 /-- The simple trace comparison for one tensor, with the orbital hypotheses stated for the
 Borel structures of the coset spaces and for corresponding rational points. -/
 theorem simpleTraceComparison_singleTensor
@@ -196,49 +194,51 @@ theorem simpleTraceComparison_singleTensor
       IsTraceClass (canonicalIntegratedAction F G hG (fun g => adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g)) hf) ∧
       operatorTrace (canonicalIntegratedAction F D hD f' hf'i) =
         operatorTrace (canonicalIntegratedAction F G hG (fun g => adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g)) hf) := by
-  have hone : (fun g : AdelicGroupPoints F G => ∑ _j : Fin 1, adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g)) = fun g => adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g) := by
-    funext g
-    rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, one_smul]
-  have key : ∃ (hf'i : Integrable f' (Measure.haar : Measure (AdelicGroupPoints F D)))
-      (hfs : Integrable (fun g : AdelicGroupPoints F G => ∑ _j : Fin 1, adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g))
-        (Measure.haar : Measure (AdelicGroupPoints F G))),
-      IsTraceClass (canonicalIntegratedAction F D hD f' hf'i) ∧
-      IsTraceClass (canonicalIntegratedAction F G hG
-        (fun g : AdelicGroupPoints F G => ∑ _j : Fin 1, adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g)) hfs) ∧
-      operatorTrace (canonicalIntegratedAction F D hD f' hf'i) =
-        operatorTrace (canonicalIntegratedAction F G hG
-          (fun g : AdelicGroupPoints F G => ∑ _j : Fin 1, adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g)) hfs) := by
-    refine hT F A n hdim hD hG 1 (fun _ => a) (fun _ => b) (fun _ => w) (fun _ => hvan) v
-      (fun _ => hell) f' hf' H1 ?_ ?_
-    · intro r r' hre hP q q' i₁ b₁ i₂ b₂ i₃ b₃ i₄ b₄ μC _ _ _ μD _ _ _ νC νR νD νRD
-        hνC hνR hνD hνRD hmass
-      have e₁ := b₁.measurable_eq
-      subst e₁
-      have e₂ := b₂.measurable_eq
-      subst e₂
-      have e₃ := b₃.measurable_eq
-      subst e₃
-      have e₄ := b₄.measurable_eq
-      subst e₄
-      change orbitalIntegral (rationalNormOne F G r) νC (canonicalNormOneAverage F G hG
-        (fun g : AdelicGroupPoints F G => ∑ _j : Fin 1, adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g))) =
-        orbitalIntegral (rationalNormOne F D r') νD (canonicalNormOneAverage F D hD f')
-      rw [hone]
-      exact H2 r r' ⟨hre, (congrArg Polynomial.Separable hP).mp hre.1, hP⟩ μC μD νC νR νD νRD
-        hνC hνR hνD hνRD hmass
-    · intro r hre hno q i bi μC _ _ _ νC hν
-      have e := bi.measurable_eq
-      subst e
-      change orbitalIntegral (rationalNormOne F G r) νC (canonicalNormOneAverage F G hG
-        (fun g : AdelicGroupPoints F G => ∑ _j : Fin 1, adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g))) = 0
-      rw [hone]
-      exact H3 r hre hno μC νC hν
-  obtain ⟨hf'i, hfs, htc', htc, htr⟩ := key
-  have hf : Integrable (fun g => adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g)) (Measure.haar : Measure (AdelicGroupPoints F G)) :=
-    hone ▸ hfs
-  have hcongr := canonicalIntegratedAction_congr F G hG hone hfs hf
-  rw [hcongr] at htc htr
-  exact ⟨hf'i, hf, htc', htc, htr⟩
+  set_option backward.isDefEq.respectTransparency true in
+    set_option backward.isDefEq.respectTransparency.types true in
+      have hone : (fun g : AdelicGroupPoints F G => ∑ _j : Fin 1,
+          adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g)) =
+          fun g => adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g) := by
+        funext g
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, one_smul]
+      rename_i fieldF numberFieldF divisionA algebraFA dimensionA centralA
+      have hComparison := @hT F fieldF numberFieldF A divisionA algebraFA dimensionA centralA n
+        hdim hD hG 1 (fun _ => a) (fun _ => b) (fun _ => w) (fun _ => hvan) v
+        (fun _ => hell) f' hf'
+      dsimp only at hComparison
+      have havg := congrArg (canonicalNormOneAverage F G hG) hone
+      obtain ⟨hf'i, hfs, htc', htc, htr⟩ := hComparison H1
+        (by
+          intro r r' hre hP i₁ b₁ i₂ b₂ i₃ b₃ i₄ b₄ μC hRightC hFinC hPosC μD hRightD hFinD hPosD
+            νC νR νD νRD hνC hνR hνD hνRD hmass
+          have e₁ := b₁.measurable_eq
+          subst e₁
+          have e₂ := b₂.measurable_eq
+          subst e₂
+          have e₃ := b₃.measurable_eq
+          subst e₃
+          have e₄ := b₄.measurable_eq
+          subst e₄
+          have hcorr : Corresponds F A (GeneralLinearGroupPoints.rationalEquiv F n r)
+              (finiteAlgebraRationalUnit r') := ⟨hre, (congrArg Polynomial.Separable hP).mp hre.1, hP⟩
+          with_reducible
+            exact (congrArg (orbitalIntegral (rationalNormOne F G r) νC) havg).trans
+              (@H2 r r' hcorr μC hRightC hFinC hPosC μD hRightD hFinD hPosD νC νR νD νRD
+                hνC hνR hνD hνRD hmass))
+        (by
+          intro r hre hno i bi μC hRightC hFinC hPosC νC hν
+          have e := bi.measurable_eq
+          subst e
+          with_reducible
+            exact (congrArg (orbitalIntegral (rationalNormOne F G r) νC) havg).trans
+              (@H3 r hre hno μC hRightC hFinC hPosC νC hν))
+      have hf : Integrable
+          (fun g => adelicTestTensor F n a b (GeneralLinearGroupPoints.adelicHomeomorph F n g))
+          (Measure.haar : Measure (AdelicGroupPoints F G)) := hone ▸ hfs
+      have hcongr := canonicalIntegratedAction_congr F G hG hone hfs hf
+      with_reducible
+        exact ⟨hf'i, hf, htc', (congrArg IsTraceClass hcongr).mp htc,
+          htr.trans (congrArg operatorTrace hcongr)⟩
 
 omit [Algebra.IsCentral F A] [Algebra.IsCentral (FiniteCompletion F p₁) Δ₁]
   [IsTopologicalRing Δ₁] [Algebra.IsCentral (FiniteCompletion F p₂) Δ₂] [IsTopologicalRing Δ₂] in
@@ -286,8 +286,6 @@ theorem chartedFactors_locallyConstant (C : DivisionAlgebraAwayCharts A n p₁ p
   exact ⟨(floc p).locallyConstant.comp_continuous ψ.continuous,
     (floc p).hasCompactSupport.comp_homeomorph ψ.toHomeomorph⟩
 
-set_option synthInstance.maxHeartbeats 400000 in
-set_option maxHeartbeats 16000000 in
 /-- The trace comparison for restricted products with a cuspidal factor, for a division algebra
 with chosen charts away from the two division places. -/
 theorem cuspidalRangeProductTraceComparison_of_charts
@@ -341,68 +339,83 @@ theorem cuspidalRangeProductTraceComparison_of_charts
             (c : ℂ) * operatorTrace (canonicalIntegratedAction F G hG f hf)) ∧
           ∀ x, canonicalIntegratedAction F G hG f hf x ∈
             canonicalFullAEL2CuspidalSubmodule F G centralSplitTorusCharacter hPD hG := by
-  classical
-  have hn : 0 < n := by
-    rcases Nat.eq_zero_or_pos n with h0 | h
-    · exfalso
-      have hpos : 0 < Module.finrank F A := Module.finrank_pos
-      rw [hdim, h0] at hpos
-      exact absurd hpos (by norm_num)
-    · exact h
-  have hdiv : ∀ a : A, a ≠ 0 → IsUnit a := fun a ha => IsUnit.mk0 a ha
-  have hcpt : CompactSpace (LeftQuotient (rationalNormOneSubgroup F D)) :=
-    (Langlands.Global.divisionAlgebraUnitsCompactQuotient F A hdiv hD).1
-  obtain ⟨k, hk0, -, hk⟩ := exists_productOrbitalScale C hn hD hG hdiv hne hcpt t₁ t₂ m₁ m₁' m₂ m₂'
-  refine ⟨(k : ℝ)⁻¹, inv_pos.mpr (NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hk0)), ?_⟩
-  intro S hS fInf floc f'₁ f'₂ hvan hell hreg hm₁ hm₂ φ' hφ₁ hφ₂ hφ f f' hf hf'
-  have hp₁ : p₁ ∈ S := hS C.left_mem
-  have hp₂ : p₂ ∈ S := hS C.right_mem
-  have hfT : f = fun g => adelicTestTensor F n fInf (finiteTest F n S floc)
-      (GeneralLinearGroupPoints.adelicHomeomorph F n g) :=
-    eq_adelicTestTensor_of_factorization F n S fInf floc f hf
-  have hDtest : IsAdelicTestFunction F D f' :=
-    hReg F A n C.infinite C.levels C.integral C.eventually_mem C.open_compact S fInf φ'
-      (chartedFactors_locallyConstant C t₁ t₂ S floc f'₁ f'₂ φ' hφ₁ hφ₂ hφ) f' hf'
-  have hcC : (((k : ℝ) : ℂ)) ≠ 0 :=
-    Complex.ofReal_ne_zero.mpr (NNReal.coe_ne_zero.mpr hk0)
-  subst hfT
-  obtain ⟨hf'c, hfs, htc', htc, htr⟩ := simpleTraceComparison_singleTensor hT hdim hD hG fInf
-    (finiteTest F n S floc) p₁ p₂
-    (fun p q hpq hp hq => finiteTest_twoBlock_vanishing F n S floc p₁ hp₁ hvan p q hpq hp hq)
-    (fun g hg => isRegularElliptic_of_mem_tsupport_productTest F n S fInf floc p₂ hp₂ hell g hg)
-    (fun x => ((k : ℝ) : ℂ) * f' x) (isAdelicTestFunction_const_mul F D hDtest _)
-    (fun r' hr x => by
-      refine (congrFun (canonicalNormOneAverage_const_mul D hD ((k : ℝ) : ℂ) f')
-        (x⁻¹ * rationalNormOne F D r' * x)).trans ?_
-      rw [canonicalNormOneAverage_eq_zero_of_inseparable p₂ t₂ hD S hp₂ _ φ' _ f' hf'
-        (f'₂ : Δ₂ˣ → ℂ) hφ₂ hreg r' hr x, mul_zero])
-    (fun r r' hcorr μC _ _ _ μD _ _ _ νC νR νD νRD hνC hνR hνD hνRD hmass =>
-      hk S hS (fun x => fInf.1.1 x)
+  set_option backward.isDefEq.respectTransparency true in
+    set_option backward.isDefEq.respectTransparency.types true in
+      classical
+      have hn : 0 < n := by
+        rcases Nat.eq_zero_or_pos n with h0 | h
+        · exfalso
+          have hpos : 0 < Module.finrank F A := Module.finrank_pos
+          rw [hdim, h0] at hpos
+          exact absurd hpos (by norm_num)
+        · exact h
+      have hdiv : ∀ a : A, a ≠ 0 → IsUnit a := fun a ha => IsUnit.mk0 a ha
+      have hcpt : CompactSpace (LeftQuotient (rationalNormOneSubgroup F D)) :=
+        (Langlands.Global.divisionAlgebraUnitsCompactQuotient F A hdiv hD).1
+      have hScale := exists_productOrbitalScale C hn hD hG hdiv hne hcpt t₁ t₂ m₁ m₁' m₂ m₂'
+      obtain ⟨k, hk0, -, hk⟩ := hScale
+      with_reducible
+        refine ⟨(k : ℝ)⁻¹, inv_pos.mpr (NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hk0)), ?_⟩
+      intro S hS fInf floc f'₁ f'₂ hvan hell hreg hm₁ hm₂ φ' hφ₁ hφ₂ hφ f f' hf hf'
+      have hp₁ : p₁ ∈ S := hS C.left_mem
+      have hp₂ : p₂ ∈ S := hS C.right_mem
+      have hfT : f = fun g => adelicTestTensor F n fInf (finiteTest F n S floc)
+          (GeneralLinearGroupPoints.adelicHomeomorph F n g) :=
+        eq_adelicTestTensor_of_factorization F n S fInf floc f hf
+      have hDtest : IsAdelicTestFunction F D f' :=
+        hReg F A n C.infinite C.levels C.integral C.eventually_mem C.open_compact S fInf φ'
+          (chartedFactors_locallyConstant C t₁ t₂ S floc f'₁ f'₂ φ' hφ₁ hφ₂ hφ) f' hf'
+      have hcC : (((k : ℝ) : ℂ)) ≠ 0 :=
+        Complex.ofReal_ne_zero.mpr (NNReal.coe_ne_zero.mpr hk0)
+      subst hfT
+      have hcompare := simpleTraceComparison_singleTensor hT hdim hD hG fInf
+        (finiteTest F n S floc) p₁ p₂
+        (fun p q hpq hp hq => finiteTest_twoBlock_vanishing F n S floc p₁ hp₁ hvan p q hpq hp hq)
+        (fun g hg => isRegularElliptic_of_mem_tsupport_productTest F n S fInf floc p₂ hp₂ hell g hg)
+        (fun x => ((k : ℝ) : ℂ) * f' x) (isAdelicTestFunction_const_mul F D hDtest _)
+      have hInseparable := canonicalNormOneAverage_eq_zero_of_inseparable p₂ t₂ hD S hp₂ _ φ' _ f' hf'
+        (f'₂ : Δ₂ˣ → ℂ) hφ₂ hreg
+      have hAvgScaled := canonicalNormOneAverage_const_mul D hD ((k : ℝ) : ℂ) f'
+      have hMatching := hk S hS (fun x => fInf.1.1 x)
         (fun p => (floc p : GeneralLinear n (FiniteCompletion F p) → ℂ))
-        (f'₁ : Δ₁ˣ → ℂ) (f'₂ : Δ₂ˣ → ℂ) hm₁ hm₂ φ' hφ₁ hφ₂ hφ _ f' hf hf' r r'
-        hcorr μC μD νC νR νD νRD hνC hνR hνD hνRD hmass)
-    (fun r hre hno μC _ _ _ νC hν =>
-      canonicalOrbitalIntegral_eq_zero_of_no_division_parameter hG S _
-        (fun p => (floc p : GeneralLinear n (FiniteCompletion F p) → ℂ)) _ hf r hdim hre hno
-        hp₁ hp₂ t₁ t₂ C.finite C.infinite m₁ m₂ hm₁.1 hm₂.1 μC νC hν)
-  have hf'int : Integrable f' (Measure.haar : Measure (AdelicGroupPoints F D)) :=
-    (hf'c.const_mul (((k : ℝ) : ℂ))⁻¹).congr (Filter.Eventually.of_forall fun x => by
-      change (((k : ℝ) : ℂ))⁻¹ * (((k : ℝ) : ℂ) * f' x) = f' x
-      rw [← mul_assoc, inv_mul_cancel₀ hcC, one_mul])
-  have hR' : canonicalIntegratedAction F D hD f' hf'int = (((k : ℝ) : ℂ))⁻¹ •
-      canonicalIntegratedAction F D hD (fun x => ((k : ℝ) : ℂ) * f' x) hf'c := by
-    rw [canonicalIntegratedAction_const_mul F D hD ((k : ℝ) : ℂ) f' hf'int hf'c,
-      inv_smul_smul₀ hcC]
-  refine ⟨isAdelicTestFunction_adelicTestTensor F n fInf (finiteTest F n S floc), hDtest,
-    hf'int, hfs, ?_, htc, ?_, ?_⟩
-  · rw [hR']
-    exact isTraceClass_smul _ _ htc'
-  · rw [hR', operatorTrace_smul _ _ htc', htr, Complex.ofReal_inv]
-  · intro x
-    exact canonicalIntegratedAction_mem_cuspidal_productTest F n S fInf floc hPD hG p₁ hp₁ hvan
-      hfs x
+        (f'₁ : Δ₁ˣ → ℂ) (f'₂ : Δ₂ˣ → ℂ) hm₁ hm₂ φ' hφ₁ hφ₂ hφ _ f' hf hf'
+      dsimp only at hMatching
+      obtain ⟨hf'c, hfs, htc', htc, htr⟩ := hcompare
+        (by
+          intro r' hr x
+          with_reducible
+            exact (congrFun hAvgScaled (x⁻¹ * rationalNormOne F D r' * x)).trans
+              ((congrArg (((k : ℝ) : ℂ) * ·) (hInseparable r' hr x)).trans (mul_zero _)))
+        (by
+          intro r r' hcorr μC hRightC hFinC hPosC μD hRightD hFinD hPosD
+            νC νR νD νRD hνC hνR hνD hνRD hmass
+          with_reducible
+            exact @hMatching r r' hcorr μC hRightC hFinC hPosC μD hRightD hFinD hPosD
+              νC νR νD νRD hνC hνR hνD hνRD hmass)
+        (by
+          intro r hre hno μC hRightC hFinC hPosC νC hν
+          have hVanishing := canonicalOrbitalIntegral_eq_zero_of_no_division_parameter hG S _
+            (fun p => (floc p : GeneralLinear n (FiniteCompletion F p) → ℂ)) _ hf r hdim hre hno
+            hp₁ hp₂ t₁ t₂ C.finite C.infinite m₁ m₂ hm₁.1 hm₂.1
+          with_reducible
+            exact @hVanishing μC hRightC hFinC hPosC νC hν)
+      have hf'int : Integrable f' (Measure.haar : Measure (AdelicGroupPoints F D)) :=
+        (hf'c.const_mul (((k : ℝ) : ℂ))⁻¹).congr (Filter.Eventually.of_forall fun x => by
+          change (((k : ℝ) : ℂ))⁻¹ * (((k : ℝ) : ℂ) * f' x) = f' x
+          rw [← mul_assoc, inv_mul_cancel₀ hcC, one_mul])
+      have hActionScaled := canonicalIntegratedAction_const_mul F D hD ((k : ℝ) : ℂ) f' hf'int hf'c
+      have hR' := ((congrArg ((((k : ℝ) : ℂ))⁻¹ • ·) hActionScaled).trans
+        (inv_smul_smul₀ hcC _)).symm
+      have hSupport := canonicalIntegratedAction_mem_cuspidal_productTest F n S fInf floc
+        hPD hG p₁ hp₁ hvan hfs
+      with_reducible
+        refine ⟨isAdelicTestFunction_adelicTestTensor F n fInf (finiteTest F n S floc), hDtest,
+          hf'int, hfs, (congrArg IsTraceClass hR').mpr (isTraceClass_smul _ _ htc'), htc, ?_,
+          hSupport⟩
+      have hTrace := (congrArg operatorTrace hR').trans ((operatorTrace_smul _ _ htc').trans
+        (congrArg ((((k : ℝ) : ℂ))⁻¹ * ·) htr))
+      simpa only [Complex.ofReal_inv] using hTrace
 
-set_option synthInstance.maxHeartbeats 400000 in
 /-- The trace comparison for restricted products with a cuspidal factor follows from the simple
 trace comparison for tensors and the regularity of restricted product tests. -/
 theorem divisionAlgebraCuspidalRangeProductTraceComparison_of_prerequisites
@@ -418,8 +431,11 @@ theorem divisionAlgebraCuspidalRangeProductTraceComparison_of_prerequisites
   obtain ⟨C⟩ := nonempty_divisionAlgebraAwayCharts A n p₁ p₂ hs hsInf
   obtain ⟨c, hc, h⟩ := cuspidalRangeProductTraceComparison_of_charts hT hReg hdim hPD hD hG hne
     t₁ t₂ μ₁ μ'₁ μ₂ μ'₂ C
-  exact ⟨C.exceptional, C.finite, C.infinite, C.levels, c, C.left_mem, C.right_mem, hc,
-    C.integral, C.eventually_mem, C.open_compact,
-    fun p h₁ h₂ hp => C.level_eq p h₁ h₂ hp, h⟩
+  set_option backward.isDefEq.respectTransparency true in
+    set_option backward.isDefEq.respectTransparency.types true in
+      with_reducible
+        exact ⟨C.exceptional, C.finite, C.infinite, C.levels, c, C.left_mem, C.right_mem, hc,
+          C.integral, C.eventually_mem, C.open_compact,
+          fun p h₁ h₂ hp => C.level_eq p h₁ h₂ hp, h⟩
 
 end Langlands.TraceFormula

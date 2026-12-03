@@ -11,7 +11,7 @@ import Langlands.Representation.Plancherel.RationalCentralQuotient
 noncomputable section
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 400000
 
 universe u uV
 
@@ -234,15 +234,63 @@ theorem orbitCoefficient_pairing (v : Sections theta) (f : Schwartz)
   let := Langlands.isInvInvariant_of_isMulRightInvariant dg
   obtain ⟨A, rfl⟩ := unitaryOrbitRepresentativeDiscreteSeriesOrbit_surjective
     (m).normCharacters pi C hC (mu p) hsq omega
-  let v₀ : smoothOrbitSections m (d p) pi := v
-  let w₀ : smoothOrbitSections m (d p) pi := ⟨Fourier f theta, hsm⟩
-  let ω := unitaryOrbitRepresentativeDiscreteSeriesOrbit (m).normCharacters pi C hC (mu p) hsq A
-  change (∫ g, conj (E v₀ ω g) * f g ∂dg) = B v₀ w₀ ω
-  rw [SourcePacket.coefficientMap_representative hG m (rs p) (d p) pi C hC (mu p) hsq v₀ A,
-    SourceForm.pairing_representative hG m (rs p) (d p) pi C hC (mu p) hsq v₀ w₀ A]
+  have hc := SourcePacket.coefficientMap_representative hG m (rs p) (d p) pi C hC (mu p) hsq v A
+  have hb := SourceForm.pairing_representative hG m (rs p) (d p) pi C hC (mu p) hsq
+    v ⟨Fourier f theta, hsm⟩ A
   have hA := unitaryOrbitRepresentative_isDiscreteSeries (m).normCharacters pi C hC (mu p) hsq A
-  exact rationalSemistandardFourier_pairing (mu := dg) hG hi hnu hK hPK rho hsw
-    p (d p) (hdelta p) A.val.obj C hC (mu p) hA A.val.property.1 (hT p A.val hA) (v₀.val A) f
+  have hFourier := rationalSemistandardFourier_pairing (mu := dg) hG hi hnu hK hPK rho hsw
+    p (d p) (hdelta p) A.val.obj C hC (mu p) hA A.val.property.1 (hT p A.val hA) (v.val A) f
+  refine (congrArg (fun c : LocallyConstant (rationalPoints G) ℂ =>
+    ∫ g, conj (c g) * f g ∂dg) hc).trans (Eq.trans ?_ hb.symm)
+  have hcoeff : unitaryOrbitRepresentativeCoefficientMap (decomposition p)
+      (isClosed_radical p) (isClosed_parabolic p) (d p).compact (d p).isCompact (d p).factorization
+      (ambient_modularCharacter hG) (parabolic_modularCharacter hG m (rs p) (d p))
+      (m).normCharacters pi (d p).projection_continuous A =
+      rationalSemistandardFourierCoefficientMap hG p (d p) (hdelta p) A.val.obj C hC (mu p) hA := rfl
+  have hform : SourceForm.representativeForm hG m (rs p) (d p) pi C hC (mu p) hsq A =
+      rationalSemistandardFourierProductForm hG p (d p) (hdelta p) A.val.obj C hC (mu p)
+        hA A.val.property.1 := rfl
+  have heval := rationalSemistandardFourierFamily_apply hG hi hnu hK hPK rho hsw
+    a ha mu d hdelta hT f theta A
+  rw [hcoeff, hform]
+  refine hFourier.trans ?_
+  exact (congrArg (fun tensor =>
+    (rationalSemistandardFourierProductForm hG p (d p) (hdelta p) A.val.obj C hC (mu p)
+      hA A.val.property.1).inner (v.val A) tensor) heval).symm
+
+private theorem conjugate_pairing_weightedIntegral {X Ω : Type*}
+    [MeasurableSpace X] [MeasurableSpace Ω]
+    (groupMeasure : Measure X) (orbitMeasure : Measure Ω)
+    [SFinite groupMeasure] [SFinite orbitMeasure]
+    (synthesis test : X → ℂ) (weight : Ω → ℂ) (coeff : Ω → X → ℂ) (b : Ω → ℂ)
+    (hsynthesis : ∀ g, synthesis g = ∫ omega, weight omega * coeff omega g ∂orbitMeasure)
+    (hreal : ∀ omega, conj (weight omega) = weight omega)
+    (hpair : ∀ omega, (∫ g, conj (coeff omega g) * test g ∂groupMeasure) = b omega)
+    (hint : Integrable (fun x : X × Ω => conj (weight x.2 * coeff x.2 x.1) * test x.1)
+      (groupMeasure.prod orbitMeasure)) :
+    HarishChandraSchwartz.pairing groupMeasure synthesis test = ∫ omega, weight omega * b omega ∂orbitMeasure := by
+  calc
+    HarishChandraSchwartz.pairing groupMeasure synthesis test =
+        ∫ g, ∫ omega, conj (weight omega * coeff omega g) * test g ∂orbitMeasure ∂groupMeasure := by
+      rw [pairing_apply]
+      refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
+      dsimp only
+      rw [hsynthesis, ← integral_conj, ← integral_mul_const]
+    _ = ∫ omega, ∫ g, conj (weight omega * coeff omega g) * test g ∂groupMeasure ∂orbitMeasure :=
+      integral_integral_swap hint
+    _ = _ := by
+      refine integral_congr_ae (Filter.Eventually.of_forall fun omega => ?_)
+      dsimp only
+      rw [← hpair, ← integral_const_mul]
+      exact integral_congr_ae (Filter.Eventually.of_forall fun g => by
+        simp only [map_mul, hreal, mul_assoc])
+
+omit [∀ p0, (mu p0).IsInvInvariant] in
+private theorem packet_integral (v : Sections theta) (g : rationalPoints G) :
+    Packet theta v g = ∫ omega : Orbit, Density theta omega * E v omega g ∂eta := rfl
+
+private theorem form_integral (v w : Sections theta) :
+    Form theta v w = ∫ omega : Orbit, Density theta omega * B v w omega ∂eta := rfl
 
 /-- Formula (1) in the proof of VII.2.2, for the actual full Fourier component. -/
 theorem packet_pairing_eq_componentForm
@@ -250,27 +298,28 @@ theorem packet_pairing_eq_componentForm
     (hint : OrbitProductIntegrabilityStatement hG a ha mu d rs hindex Q hK hPK rho theta)
     (v : Sections theta) (f : Schwartz) (hsm : Fourier f theta ∈ Sections theta) :
     HarishChandraSchwartz.pairing dg (Packet theta v) f = Form theta v ⟨Fourier f theta, hsm⟩ := by
-  change (∫ g, conj (∫ omega : Orbit, Density theta omega * E v omega g ∂eta) * f g ∂dg) =
-    ∫ omega : Orbit, Density theta omega * B v ⟨Fourier f theta, hsm⟩ omega ∂eta
-  calc
-    _ = ∫ g, ∫ omega : Orbit, conj (Density theta omega * E v omega g) * f g ∂eta ∂dg := by
-      simp_rw [integral_mul_const, integral_conj]
-    _ = ∫ omega : Orbit, ∫ g, conj (Density theta omega * E v omega g) * f g ∂dg ∂eta :=
-      integral_integral_swap (hint v f)
-    _ = _ := by
-      refine integral_congr_ae (Filter.Eventually.of_forall fun omega => ?_)
-      change (∫ g, conj (Density theta omega * E v omega g) * f g ∂dg) =
-        Density theta omega * B v ⟨Fourier f theta, hsm⟩ omega
-      calc
-        _ = Density theta omega * ∫ g, conj (E v omega g) * f g ∂dg := by
-          rw [← integral_const_mul]
-          refine integral_congr_ae (Filter.Eventually.of_forall fun g => ?_)
-          have hconj : conj (Density theta omega) = Density theta omega := by
-            rw [← density_eq_ofReal_re hG a ha mu rs Q theta hn omega, Complex.conj_ofReal]
-          simp only [map_mul, hconj, mul_assoc]
-        _ = _ := congrArg (fun z => Density theta omega * z)
-          (orbitCoefficient_pairing hG a ha mu d rs hK hPK rho hi hnu hsw hdelta hT
-            theta v f hsm omega)
+  let w : Sections theta := ⟨Fourier f theta, hsm⟩
+  let groupMeasure : Measure (rationalPoints G) := dg
+  let ν := eta
+  let coeff : Orbit → rationalPoints G → ℂ := fun omega g => E v omega g
+  let b : Orbit → ℂ := B v w
+  let : SFinite groupMeasure := inferInstanceAs (SFinite dg)
+  let : SFinite ν := inferInstanceAs (SFinite eta)
+  have hreal (omega : Orbit) : conj (Density theta omega) = Density theta omega := by
+    have hre := density_eq_ofReal_re hG a ha mu rs Q theta hn omega
+    exact (congrArg (starRingEnd ℂ) hre.symm).trans
+      ((Complex.conj_ofReal (Density theta omega).re).trans hre)
+  have hsynthesis := packet_integral hG a ha mu d rs hindex Q theta v
+  have hpair := orbitCoefficient_pairing hG a ha mu d rs hK hPK rho hi hnu hsw hdelta hT
+    theta v f hsm
+  have hform := form_integral hG a ha mu d rs hindex Q theta v w
+  have hint' := hint v f
+  with_reducible
+    have h := conjugate_pairing_weightedIntegral groupMeasure ν
+      (Packet theta v) (f : rationalPoints G → ℂ) (Density theta) coeff b
+    refine (h (fun g => hsynthesis g) hreal ?_ hint').trans hform.symm
+  intro omega
+  exact hpair omega
 
 /-- The actual semistandard Fourier component is detected by all smooth source packets. -/
 theorem component_eq_zero_iff_forall_pairing_eq_zero
@@ -283,9 +332,9 @@ theorem component_eq_zero_iff_forall_pairing_eq_zero
   let w : Sections theta := ⟨Fourier f theta, hsm⟩
   constructor
   · intro h v
-    rw [packet_pairing_eq_componentForm hG a ha mu d rs hindex Q hK hPK rho hi hnu hsw hdelta hT
-      theta hn hint v f hsm]
-    exact (congrArg (Form theta v) (Subtype.ext h : w = 0)).trans (map_zero _)
+    have heq := packet_pairing_eq_componentForm hG a ha mu d rs hindex Q hK hPK rho hi hnu hsw
+      hdelta hT theta hn hint v f hsm
+    exact heq.trans ((congrArg (Form theta v) (Subtype.ext h : w = 0)).trans (map_zero _))
   · intro h
     have hw : Form theta w w = 0 :=
       (packet_pairing_eq_componentForm hG a ha mu d rs hindex Q hK hPK rho hi hnu hsw hdelta hT
@@ -317,9 +366,11 @@ theorem fourierComponent_apply (f : Schwartz) (theta : Theta)
       (orbitRepresentative (chosenLeviModel theta.1) (a theta.1) (ha theta.1) (mu theta.1) theta.2)) :
     Fourier f theta A = At theta.1 A.val (unitaryOrbitRepresentative_isDiscreteSeries _ _ _ _ _
       (orbitRepresentative_isSquareIntegrable
-        (chosenLeviModel theta.1) (a theta.1) (ha theta.1) (mu theta.1) theta.2) A) f := rfl
+        (chosenLeviModel theta.1) (a theta.1) (ha theta.1) (mu theta.1) theta.2) A) f := by
+  let := sourceHaarRightInvariant hG hK
+  with_reducible
+    exact rationalSemistandardFourierFamily_apply hG hi hnu hK hPK rho hsw a ha mu d hdelta hT f theta A
 
-set_option maxHeartbeats 4800000 in
 omit [∀ p, IsAffine (T p).X.left] [∀ p, (rationalPoints.map (a p)).range.Normal] in
 /-- The product and pointwise formulations agree by actual orbit membership and evaluation. -/
 theorem fourierComponents_eq_zero_iff_forall_fourierAt_eq_zero
@@ -332,18 +383,22 @@ theorem fourierComponents_eq_zero_iff_forall_fourierAt_eq_zero
   · intro h A hsq
     let O : OrbitClass (chosenLeviModel p) (a p) (ha p) (mu p) :=
       Quotient.mk _ (discreteSeriesClass (SplitCenter p) (SplitCentral p) (mu p) A hsq)
-    let A' := orbitRepresentativeMember (chosenLeviModel p) (a p) (ha p) (mu p) O A hsq rfl
+    let A' : UnitaryOrbitRepresentative (chosenLeviModel p).normCharacters
+        (orbitRepresentative (chosenLeviModel p) (a p) (ha p) (mu p) O) :=
+      ⟨A, (orbitRepresentativeMember (chosenLeviModel p) (a p) (ha p) (mu p) O A hsq rfl).property⟩
     have hzero := congrArg (fun w : RationalSemistandardThetaSection a ha mu ⟨p, O⟩ => w A') (h O)
     have heval := fourierComponent_apply hG a ha mu d hK hPK rho hi hnu hsw hdelta hT f ⟨p, O⟩ A'
-    change Fourier f ⟨p, O⟩ A' = At p A hsq f at heval
-    exact heval.symm.trans hzero
+    have hz : (0 : RationalSemistandardThetaSection a ha mu ⟨p, O⟩) A' = 0 := rfl
+    with_reducible exact heval.symm.trans (hzero.trans hz)
   · intro h O
     apply funext
     intro A
-    change Fourier f ⟨p, O⟩ A = (0 : productInducedCoefficientObject (decomposition p)
-      (isClosed_radical p) A.val.obj)
-    rw [fourierComponent_apply hG a ha mu d hK hPK rho hi hnu hsw hdelta hT f ⟨p, O⟩ A]
-    apply h
+    have heval := fourierComponent_apply hG a ha mu d hK hPK rho hi hnu hsw hdelta hT f ⟨p, O⟩ A
+    have hsq := unitaryOrbitRepresentative_isDiscreteSeries _ _ _ _ _
+      (orbitRepresentative_isSquareIntegrable (chosenLeviModel p) (a p) (ha p) (mu p) O) A
+    have hAt := h A.val hsq
+    have hz : (0 : RationalSemistandardThetaSection a ha mu ⟨p, O⟩) A = 0 := rfl
+    with_reducible exact heval.trans (hAt.trans hz.symm)
 
 variable (hmem : ComponentSchwartzMembershipStatement hG a ha mu d rs hindex Q hK hPK rho)
 
@@ -373,11 +428,17 @@ theorem pointwiseVanishing_iff_componentVanishing :
       ComponentVanishingStatement hG a ha mu d rs hindex Q hK hPK rho hi hnu hsw hdelta hT hmem := by
   constructor
   · intro h hsource theta v theta' hnon
-    exact ((fourierComponents_eq_zero_iff_forall_fourierAt_eq_zero hG a ha mu d hK hPK rho
-      hi hnu hsw hdelta hT (fPacket theta v) theta'.1).mpr (h hsource theta v theta'.1 hnon)) theta'.2
+    obtain ⟨p', O'⟩ := theta'
+    have hequiv := fourierComponents_eq_zero_iff_forall_fourierAt_eq_zero hG a ha mu d hK hPK rho
+      hi hnu hsw hdelta hT (fPacket theta v) p'
+    have hpoint := h hsource theta v p' hnon
+    with_reducible exact hequiv.mpr hpoint O'
   · intro h hsource theta v p' hnon
-    exact (fourierComponents_eq_zero_iff_forall_fourierAt_eq_zero hG a ha mu d hK hPK rho
-      hi hnu hsw hdelta hT (fPacket theta v) p').mp (fun O => h hsource theta v ⟨p', O⟩ hnon)
+    have hequiv := fourierComponents_eq_zero_iff_forall_fourierAt_eq_zero hG a ha mu d hK hPK rho
+      hi hnu hsw hdelta hT (fPacket theta v) p'
+    have hzero (O : OrbitClass (chosenLeviModel p') (a p') (ha p') (mu p')) :=
+      h hsource theta v ⟨p', O⟩ hnon
+    with_reducible exact hequiv.mp (fun O => hzero O)
 
 /-- VII.2.2(i) implies VII.2.3 under the preceding actual Fourier and Fubini conditions. -/
 theorem componentVanishing_of_nonconjugatePairing

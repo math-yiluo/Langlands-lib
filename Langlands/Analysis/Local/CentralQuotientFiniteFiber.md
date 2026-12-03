@@ -27,3 +27,11 @@ comparison in Harish-Chandra's *Admissible invariant distributions
 on reductive \(p\)-adic groups*, §1.6, Lemma 1.19, printed pp. 12–13
 (PDF pp. 27–28). In the source, \(Z\) is the split component of \(G\)
 (§1.4, printed p. 10, PDF p. 25).
+
+`centralQuotientHaar_isMulRightInvariant` concerns a locally compact Hausdorff
+second countable topological group with two-sided Haar measure and Borel
+structures on the group and its quotient by the center. Every left Haar measure
+on this quotient is also right invariant. A compatible quotient measure for the
+closed central subgroup is right invariant on the left coset space and is Haar
+under the normal quotient homeomorphism. Right translations pass through that
+homeomorphism. Haar uniqueness transfers the invariance to the supplied measure.

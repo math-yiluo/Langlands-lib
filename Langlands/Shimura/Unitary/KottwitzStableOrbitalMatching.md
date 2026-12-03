@@ -24,13 +24,16 @@ the local point group.
 
 The ambient Haar measures give each hyperspecial subgroup volume one.
 The supplied centralizer measures are right Haar measures associated
-through the invariant differential in `CentralizerTangentVolume`.
+through the invariant differential in `CentralizerTangentVolume`. The
+ordinary comparison uses each representative and the twisted comparison
+uses the ordered norm of each representative.
 `RegularOrbitalMeasures` supplies the measures of the actual left
 coset spaces satisfying the Weil integral formula. The statement
 includes integrability of the orbital integrands at every representative. For any
 such choices, `ConjugacyRepresentatives.signedOrbitalIntegral` gives
 the two stable sums with the Kottwitz signs of the actual algebraic
-centralizers. The statement says
+centralizers. Each sign uses the witness that the centralizer is an
+inner form of the common quasi-split group. The statement says
 
 \[
  \sum_{\gamma'} e(G_{\gamma'})\,O_{\gamma'}(f_j)

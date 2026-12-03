@@ -3,6 +3,9 @@ import Langlands.AlgebraicGeometry.AlgebraicSpace.ProperSchemeCover.RelativeProp
 import Langlands.AlgebraicGeometry.AlgebraicSpace.ProperSchemeCover.AffineEmbedding
 import Langlands.AlgebraicGeometry.AlgebraicSpace.FinitePresentationEtaleAtlas
 import Langlands.AlgebraicGeometry.AlgebraicSpace.HenselianFinitePointProperProof
+import Langlands.AlgebraicGeometry.Picard.AmpleFiniteAffineOpen
+import Langlands.AlgebraicGeometry.PointTopology.FiniteAffineNeighborhoodsOpenShrinking
+import Langlands.AlgebraicGeometry.ProjectiveSpace.TwistOneAmpleProof
 
 /-! # Proof of the weak Chow cover statement
 
@@ -21,6 +24,41 @@ open CategoryTheory CategoryTheory.Limits
 open _root_.AlgebraicGeometry
 
 namespace Langlands.AlgebraicGeometry.AlgebraicSpace.ProperSchemeCover
+
+open PointTopology
+
+private theorem hasFiniteAffineNeighborhoods_pullback
+    {S X Y : Scheme.{u}} [IsAffine S] (f : X ⟶ S) (g : Y ⟶ S)
+    (hX : HasFiniteAffineNeighborhoods X) (hY : HasFiniteAffineNeighborhoods Y) :
+    HasFiniteAffineNeighborhoods (Limits.pullback f g : Scheme.{u}) := by
+  intro E hE
+  obtain ⟨U, hU⟩ := hX (pullback.fst f g '' E) (hE.image _)
+  obtain ⟨V, hV⟩ := hY (pullback.snd f g '' E) (hE.image _)
+  let W := pullback.fst f g ⁻¹ᵁ U.val ⊓ pullback.snd f g ⁻¹ᵁ V.val
+  have : IsAffine U.val.toScheme := U.property
+  have : IsAffine V.val.toScheme := V.property
+  have : IsAffine (⊤ : S.Opens).toScheme := isAffineOpen_top S
+  have hW : IsAffineOpen W :=
+    IsAffine.of_isPullback (Scheme.Hom.isPullback_resLE (IsPullback.of_hasPullback f g)
+      (US := ⊤) (by simp) (by simp) (UY := W) rfl)
+  exact ⟨⟨W, hW⟩, fun x hx => ⟨hU ⟨x, hx, rfl⟩, hV ⟨x, hx, rfl⟩⟩⟩
+
+private theorem hasFiniteAffineNeighborhoods_projectiveProduct
+    (R : Type u) [CommRing R] {m : ℕ} (e : Fin m → ℕ) :
+    HasFiniteAffineNeighborhoods (ProjSpace.prodOver R e) := by
+  induction m with
+  | zero => exact hasFiniteAffineNeighborhoods_of_isAffine (Spec (CommRingCat.of R))
+  | succ m ih =>
+    change HasFiniteAffineNeighborhoods
+      (Limits.pullback (ProjSpace.π R (e 0)) (ProjSpace.prodOverπ R (e ∘ Fin.succ)))
+    apply hasFiniteAffineNeighborhoods_pullback
+    · change HasFiniteAffineNeighborhoods (ProjectiveSpace R (e 0))
+      intro E hE
+      obtain ⟨L, _, hL⟩ := projectiveSpaceTwistOneAmple R (e 0)
+      obtain ⟨U, hU, hEU, -⟩ := Picard.exists_isAffineOpen_of_finite_of_ample
+        _ L hL E ⊤ hE (Set.subset_univ E)
+      exact ⟨⟨U, hU⟩, hEU⟩
+    · exact ih (e ∘ Fin.succ)
 
 namespace ChowData
 
@@ -42,22 +80,26 @@ instance : CompactSpace D.U.left := by
 
 instance [IsAffine S] : QuasiCompact D.U.hom := inferInstance
 
-end ChowData
-
-/-- **Weak Chow covers exist.** -/
-theorem chowCover : ChowCoverStatement.{u} := by
-  intro S _ X hX hatlas
-  obtain ⟨W, π, hW, hπe, hπs, hWfp⟩ := FinitePresentationEtaleAtlas.exists_affine_atlas hatlas
+/-- Construct the Chow data from a chosen affine atlas. The resulting cover
+has an affine open neighbourhood of each finite set of points. -/
+def ofAffineAtlas {S : Scheme.{u}} [IsAffine S] {X : AlgebraicSpace S} (hX : IsSeparated X)
+    {W : Over S} [IsAffine W.left] [LocallyOfFiniteType W.hom]
+    (π : (schemeYoneda S).obj W ⟶ X.presheaf) (hπe : IsEtale π) (hπs : IsSurjective π) :
+    {D : ChowData X // HasFiniteAffineNeighborhoods D.U.left} := by
   have hqs : IsQuasiSeparated X :=
     HenselianFinitePointProperProof.isQuasiSeparated_of_isSeparated hX
-  obtain ⟨n, hn⟩ := exists_completeLocus hqs hπe
+  let tuples := exists_completeLocus hqs hπe
+  let n := tuples.choose
+  have hn := tuples.choose_spec
   let C : Type u := Γ(S, ⊤)
   let e : S ≅ Spec (CommRingCat.of C) := S.isoSpec
   let s : W.left ⟶ Spec (CommRingCat.of C) := W.hom ≫ e.hom
-  have : LocallyOfFiniteType s := by
-    have : LocallyOfFiniteType W.hom := inferInstance
-    infer_instance
-  obtain ⟨N, ι₀, hι₀, hι₀s⟩ := exists_closedImmersion_stdAway C s
+  have : LocallyOfFiniteType s := inferInstanceAs (LocallyOfFiniteType (W.hom ≫ e.hom))
+  let embedding := exists_closedImmersion_stdAway C s
+  let N := embedding.choose
+  let ι₀ := embedding.choose_spec.choose
+  have hι₀ := embedding.choose_spec.choose_spec.1
+  have hι₀s := embedding.choose_spec.choose_spec.2
   let Y : Over S := Over.mk (ProjSpace.π C N ≫ e.inv)
   let O : Over S := Over.mk (stdAwayι C N ≫ Y.hom)
   let o : O ⟶ Y := Over.homMk (stdAwayι C N)
@@ -117,6 +159,21 @@ theorem chowCover : ChowCoverStatement.{u} := by
         apply Over.OverMorphism.ext
         exact ProjSpace.prodLift_comp_prodPr C (P.obj.hom ≫ e.hom) (fun _ : Fin (n + 1) => N)
           (fun k => (P.pr k).left ≫ ι₀ ≫ stdAwayι C N) hg k }
+  have hM : HasFiniteAffineNeighborhoods D.M.left :=
+    hasFiniteAffineNeighborhoods_projectiveProduct C (fun _ : Fin (n + 1) => N)
+  have hZ : HasFiniteAffineNeighborhoods D.Z.left := by
+    intro E hE
+    obtain ⟨V, hV⟩ := hM (D.ζ.left '' E) (hE.image _)
+    exact ⟨⟨D.ζ.left ⁻¹ᵁ V.val, V.property.preimage D.ζ.left⟩, fun x hx => hV ⟨x, hx, rfl⟩⟩
+  exact ⟨D, hasFiniteAffineNeighborhoods_open hZ D.X'⟩
+
+end ChowData
+
+/-- Weak Chow covers exist. -/
+theorem chowCover : ChowCoverStatement.{u} := by
+  intro S _ X hX hatlas
+  obtain ⟨W, π, hW, hπe, hπs, hWfp⟩ := FinitePresentationEtaleAtlas.exists_affine_atlas hatlas
+  let D := (ChowData.ofAffineAtlas hX π hπe hπs).val
   exact ⟨D.U, D.φ, D.isSurjective_φ, D.relative_isProper_φ, inferInstance, inferInstance⟩
 
 end Langlands.AlgebraicGeometry.AlgebraicSpace.ProperSchemeCover

@@ -1,0 +1,9 @@
+# Clozel's intermediate action on continuous adelic functions
+
+Let \(J=S(\mathbb A)G(\mathbb Q)U(\mathbb A)\) be the intermediate group, and let \(\chi\) be a continuous complex character of the scalar group \(S(\mathbb A)\) that is trivial on \(S(\mathbb Q)\). A continuous function on \(U(\mathbb A)\) is in `clozelUnitaryCovariantFunctions` if it is invariant on the left under \(U(\mathbb Q)\), and if left multiplication by a unitary point equal to the scalar \(s\) acts through \(\chi(s)\).
+
+On \(J\), take covariant functions for the homomorphism \(S(\mathbb A)\times G(\mathbb Q)\to J\) with one-dimensional action \((s,q)\mapsto\chi(s)\), and take their continuous subrepresentation under right translation. Restriction to \(U(\mathbb A)\) gives a linear equivalence with the unitary covariance space. To construct the inverse, assign \(F(s q u)=\chi(s)f(u)\). Two factorizations differ by a principal similitude in the scalar–unitary product. The rational intersection shows that this principal element splits into a rational scalar and a rational unitary point. Their character and action are trivial, and the remaining unitary scalar factor acts by its prescribed \(\chi\)-value. This proves independence of factorization. The multiplication map is a quotient map, so continuity follows from the continuity of \(\chi\) and \(f\) on the factors.
+
+`clozelIntermediateAction` transports right translation through this equivalence. If \(yg=squ\) with \(y,u\in U(\mathbb A)\), then \((g\cdot f)(y)=\chi(s)f(u)\). In particular the action restricts to ordinary right translation on \(U(\mathbb A)\).
+
+The formula is Clozel's (5.16) in *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, Publ. Math. IHÉS 73 (1991), printed p. 138. The implementation uses covariant functions for the scalar and principal product, with the factorization justified by Lemma 5.8, printed p. 137.

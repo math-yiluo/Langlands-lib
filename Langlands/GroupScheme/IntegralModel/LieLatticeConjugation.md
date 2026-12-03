@@ -1,0 +1,7 @@
+# Generic comparison of the differential of integral conjugation
+
+An action of one integral model on another by group automorphisms induces an action on the target Lie module. Suppose both models have generic fibre identified with the same affine group and the generic action in those identifications is conjugation. Then `lieMap_differential_of_genericConjugation` identifies the differential at an integral section with the adjoint action of its generic point on the image of the Lie module.
+
+The proof transports affine points by the pullback comparison, then applies the generic conjugation identity to the constant lift of the acting point and the identity kernel point over dual numbers. Naturality of the differential under coefficient extension and the description of generic evaluation of sections give the identity for the integral Lie map. This is the conjugation and differentiation step of Kaletha–Prasad (2023), §13.3.4, p. 471, for two integral models.
+
+For a local base ring, `lieReduction_differential` compares the same integral differential with the differential of the special-fibre action. Naturality on dual numbers identifies coefficient reduction of the tangent vector with the tangent vector of the pulled-back action. The section pullback comparison takes the coefficient reduction of the acting point to its special-fibre section. Transport along the equality of the two presentations of the residue base map gives the formula with `lieReduction`.

@@ -15,7 +15,8 @@ namespace Langlands.Global
 
 open Langlands.GroupScheme Langlands.Automorphic.GroupSchemeFunctions AdelicGroupPoints
 
-private theorem polynomialFunctions_conj {V : Type*} [AddCommGroup V] [Module ℝ V]
+/-- Complex conjugation preserves the degree bound of a polynomial function. -/
+theorem ArthurTruncation.polynomialFunctions_conj {V : Type*} [AddCommGroup V] [Module ℝ V]
     {n : ℕ} {q : V → ℂ} (hq : q ∈ polynomialFunctions V n) :
     (fun v => (starRingEnd ℂ) (q v)) ∈ polynomialFunctions V n := by
   refine Submodule.span_induction (p := fun f _ =>
@@ -119,7 +120,7 @@ theorem squareIntegrablePairing_polynomial_of_integrable
     φ (base z) * (starRingEnd ℂ) (Q (base z) H)
   have hf (z : K × NormOneRationalQuotient F (𝓕.M J)) :
       f z ∈ polynomialFunctions (RealCharacterDual F P) n :=
-    (polynomialFunctions _ n).smul_mem _ (polynomialFunctions_conj (hQpoly (base z)))
+    (polynomialFunctions _ n).smul_mem _ (ArthurTruncation.polynomialFunctions_conj (hQpoly (base z)))
   have hfactor (x : AdelicGroupPoints F P) (hx : x ∈ 𝓕.positiveSplitComponent J)
       (z : K × NormOneRationalQuotient F (𝓕.M J)) :
       𝓕.squareIntegrablePairingIntegrand K J x φ ψ z = w x * f z (characterLog F P x) := by

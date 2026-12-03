@@ -5,6 +5,7 @@ import Langlands.GroupScheme.IntegralModel.GenericRigidity
 import Langlands.GroupScheme.IntegralModel.HenselianReduction
 import Langlands.GroupScheme.IntegralModel.SmoothHomExtensionProof
 import Langlands.GroupScheme.SubgroupBaseChange
+import Langlands.GroupScheme.IntegralModel.ActionLift
 
 /-! # Integral models of fixed points of a finite cyclic action -/
 
@@ -63,45 +64,6 @@ private theorem isFixedPointRepresentation_baseChange {S S' : Scheme.{u}} (b : S
   rw [← baseChangePointsEquiv_comp, (baseChangePointsEquiv b H T).apply_eq_iff_eq,
     ← cancel_mono e'.hom, Category.assoc, hcomp, hy]
 
-private theorem exists_integralAction
-    {R K : Type u} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
-    {H : GroupScheme (Spec (CommRingCat.of K))} {Θ : Type u} [Group Θ]
-    (M : IntegralModel R K H) (hM : M.IsSmooth)
-    (hext : IntegralModel.HasSmoothHomExtension (R := R) (L := K)) (θ : Θ →* Aut H)
-    (hstable : ∀ t, ∀ g ∈ M.integralPoints,
-      rationalPoints.map (θ t).asIso.hom g ∈ M.integralPoints) :
-    ∃ θM : Θ →* Aut M.group, ∀ t,
-      (GroupScheme.baseChange (Spec.algebraMap R K)).map (θM t).asIso.hom ≫
-        M.genericIso.hom = M.genericIso.hom ≫ (θ t).asIso.hom := by
-  let φ (t : Θ) : M.Hom M (θ t).asIso.hom :=
-    Classical.choice (hext H H _ M M hM (hstable t))
-  let ψ (t : Θ) : M.Hom M (θ t).asIso.inv := by
-    rw [← Iso.symm_hom, ← Aut.inv_asIso, ← map_inv]
-    exact φ t⁻¹
-  let e (t : Θ) : M.Iso M (θ t).asIso := IntegralModel.Iso.ofHoms (φ t) (ψ t)
-  let θM : Θ →* Aut M.group :=
-    { toFun := fun t => Aut.of (e t).iso
-      map_one' := by
-        apply Aut.ext
-        apply Iso.ext
-        change (e 1).iso.hom = 𝟙 M.group
-        apply IntegralModel.hom_eq_of_generic (M := M) (N := M)
-        apply (cancel_mono M.genericIso.hom).mp
-        rw [CategoryTheory.Functor.map_id (GroupScheme.baseChange (Spec.algebraMap R K)),
-          Category.id_comp, (e 1).generic_comm, map_one,
-          Aut.one_asIso, Iso.refl_hom, Category.comp_id]
-      map_mul' := by
-        intro s t
-        apply Aut.ext
-        apply Iso.ext
-        change (e (s * t)).iso.hom = (e t).iso.hom ≫ (e s).iso.hom
-        apply IntegralModel.hom_eq_of_generic (M := M) (N := M)
-        apply (cancel_mono M.genericIso.hom).mp
-        rw [(e (s * t)).generic_comm, map_mul, Aut.mul_asIso, Iso.trans_hom,
-          Functor.map_comp, Category.assoc, (e s).generic_comm]
-        simp only [← Category.assoc, (e t).generic_comm] }
-  exact ⟨θM, fun t => (e t).generic_comm⟩
-
 namespace MaximalUnramified
 
 variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
@@ -146,7 +108,7 @@ private theorem stableSubgroupFixedModel_aux
     rw [map_natCast, map_zero, hzero]
   refine ⟨hex, fun M hM hY => ?_⟩
   have hext := IntegralModel.fixedField_hasSmoothHomExtension IntegralModel.smoothHomExtension F
-  obtain ⟨θM, hθM⟩ := exists_integralAction M hM hext θ (fun t g hg => by
+  obtain ⟨⟨θM, hθM⟩⟩ := M.nonempty_actionLift_of_stable hM hext θ (fun t g hg => by
     rw [hY] at hg ⊢
     rw [← hdescent.stable t]
     exact Subgroup.mem_map_of_mem _ hg)

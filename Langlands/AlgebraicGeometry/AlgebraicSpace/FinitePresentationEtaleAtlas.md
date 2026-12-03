@@ -6,6 +6,12 @@ cover and takes its scheme coproduct. The scheme is affine, and its structure
 map remains locally finitely presented. This is the finite affine atlas step
 in the proof of Stacks Project Tag 07SK.
 
+`exists_affine_atlas_of_zariskiLocalAtSource` gives the refinement for any
+property of scheme morphisms that is Zariski-local on the source. It restricts
+the property to each affine open of the finite cover and applies source
+locality on the coproduct. `exists_affine_atlas` specializes this to local
+finite presentation.
+
 The represented self-pullback of that atlas is quasi-compact by
 `EtaleChartFibreCount.compactSpace_selfPullback`, using the quasi-compactness of
 the space's diagonal. Its projections are étale. Therefore it too is locally

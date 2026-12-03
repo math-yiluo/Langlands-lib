@@ -129,3 +129,8 @@ places `p` (`Finset.eventually_cofinite_notMem`), outside both `s` and the excep
 a `p`, the Satake clause of `cyclicScalarLowerSummandPresentations` applies to `χF j ⟨p, hp⟩`: its
 hypotheses are `DF[j.1] p 1_UF ≠ 0`, which is the membership of `j.1` in `SF`, and the ratio
 formula of clause 3.
+
+The proof unfolds the character-data statement and supplies the characters,
+presentations, and admissibility witness before assembling the conjunctions.
+It proves each clause separately from the corresponding character or
+presentation hypothesis.

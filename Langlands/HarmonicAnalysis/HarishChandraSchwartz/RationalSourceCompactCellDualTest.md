@@ -1,0 +1,9 @@
+# Smooth-dual test vectors on the opposite compact cell
+
+Let \(F\) be a nonarchimedean local field and \(G\) an affine connected reductive group over \(F\). Let \(P\) be the dynamic parabolic of a cocharacter of \(G\), and let \(A\) be a smooth complex representation of its Levi on rational points. Fix a compact open subgroup \(K\) of \(G(F)\).
+
+`exists_compactCellDualTest` constructs a dual induced test vector with a prescribed smooth inducing functional up to a positive scalar. Its ambient support lies in the product of the parabolic and the opposite compact trace. On the opposite radical it has compact support, and its integral, tested against any inducing vector, equals a positive multiple of the prescribed functional. Both integrals use Haar measure on the opposite radical normalized to give its intersection with \(K\) mass one. The integrals over the opposite radical and the opposite compact trace give the same multiple.
+
+Smoothness, continuity of the Levi projection, and openness of \(K\) give a compact open subgroup inside \(K\) whose parabolic trace fixes the functional. An Iwahori factorization puts the support of the induced double-coset section inside the opposite compact cell. Its restriction to the opposite radical is the given functional on the smaller compact trace and zero outside that trace. The Haar mass of this compact open trace is finite and positive. The resulting section gives the nonvanishing test in the identity-branch calculation of Waldspurger V.1.1 (4).
+
+See J.-L. Waldspurger, *La formule de Plancherel pour les groupes p-adiques (d'après Harish-Chandra)*, J. Inst. Math. Jussieu 2 (2003), Proposition V.1.1, proof of (4), pp. 291–292. Registered source `waldspurger-2003-plancherel`, SHA-256 `4b6a6162cd0b3863703fb2f65d1698f926caf813114917f2084c16e38f2e30f7`.

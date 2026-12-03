@@ -1,6 +1,7 @@
 import Langlands.Representation.Classification.SegmentConstituentCompatibilityStatement
 import Langlands.Representation.Classification.ConstituentCompatibilityAlgebraicProof
 import Langlands.Group.GL.BlockIwahoriDefinitions
+import Langlands.Combinatorics.FinIndexSum
 
 /-!
 # The scalar action on segment inductions and their constituents
@@ -90,17 +91,6 @@ theorem hasScalarCharacter_twist {n : ℕ} {R : Type*} [CommRing R] {V : Type*}
   intro a v
   change (χ (GeneralLinear.scalar a) : ℂ) • ρ (GeneralLinear.scalar a) v = _
   rw [h a v, smul_smul, MonoidHom.mul_apply, Units.val_mul, MonoidHom.comp_apply, mul_comm]
-
-/-- The sum `0 + 1 + ⋯ + (m - 1) = m (m - 1) / 2`, in the real numbers. -/
-theorem sum_fin_val_real (m : ℕ) :
-    ∑ i : Fin m, ((i : ℕ) : ℝ) = (m : ℝ) * ((m : ℝ) - 1) / 2 := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [Fin.sum_univ_castSucc]
-    simp only [Fin.val_castSucc, Fin.val_last, ih]
-    push_cast
-    ring
 
 /-- The decreasing sum `(m - 1) + ⋯ + 1 + 0 = m (m - 1) / 2`, in the real numbers. -/
 theorem sum_fin_rev_val_real (m : ℕ) :

@@ -54,6 +54,22 @@ The theorem `henniartCommonBaseRealization` then:
   have the same membership criterion through `jE`, and `P.iso` agrees with
   `ι₀` on `E` because both restrict to `jE`.
 
+## Auxiliary place and inducing field
+
+`CMRealization.pairedPlaceConfiguration_of_le_withAuxiliary` retains two
+more facts from the same construction. The embedding for `Ps.v` is the
+base embedding composed with the restriction of the central automorphism
+`s` of `N`. The theorem records the membership criterion for `Ps.v` and
+the restriction of `Ps.iso` to `E` for this embedding. Both come from
+the second use of `exists_harrisPlaceDatum`, on the embeddings composed
+with the restrictions of `s`.
+
+The theorem also keeps the embedding of the inducing field `E'` in `N`.
+By `mem_modelField`, its image consists exactly of the elements of `N`
+whose images in `Ω` are in the image of `F'` through the inclusion
+`F' ≤ M̃`. The three preceding interfaces are obtained by forgetting the
+additional facts at the corresponding stage of the construction.
+
 ## Dependencies
 
 Only published Library results and Mathlib are used: the CM model and

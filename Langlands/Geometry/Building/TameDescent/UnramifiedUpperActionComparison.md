@@ -1,0 +1,5 @@
+# The common upper building and its coefficient actions
+
+For a datum satisfying Kaletha–Prasad Axiom 4.1.27, `nonempty_fixedBuildingData` extracts the upper building, the equivariant embedding onto its fixed locus, the comparison of apartments in UR 2–3 and the model comparison in UR 4. The action on each upper chart is the affine action of the coefficient automorphism on root valuations. Its chart formula follows from semilinearity of the action on the quotient. `transportedRoots_galoisAffineAction` identifies the full affine-root set under this action. `unramifiedBuildingMetric` supplies the complete NPC metric invariant under rational points and coefficient automorphisms.
+
+`chartIso_intertwines` compares two composites of chart isomorphisms. The intertwining identity for their rational-point maps identifies the homomorphisms of the composites. Surjectivity and `chartIso_eq` then give equality of the composites on every building point. This is the compatibility of the upper actions needed when applying UR 1 over two ground fields in the proof of Kaletha–Prasad Theorem 12.9.2 for unramified extensions.

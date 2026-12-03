@@ -25,6 +25,12 @@ and passes to the Weil side by `unitNormWeilStabilizerTransport`.
 
 ## The main theorem
 
+`exists_exactStabilizerSpacedDatum_of_unitAgreement` realizes the spaced datum
+with both prescribed unit characters. It takes the exact Weil stabilizer as a
+consequence of the auxiliary unit prescription, and retains the agreement at
+the auxiliary place in its conclusion. The stated theorem obtains this
+prescription from `exists_exactWeilStabilizer_of_unitAgreement`.
+
 The construction is that of `harrisDatumCharacterRealizationExactStabilizer`
 with one change, the weights:
 
