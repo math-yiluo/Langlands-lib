@@ -8724,22 +8724,59 @@ the end records the status at an earlier Library snapshot.
         "G is a connected reductive k-subgroup of the connected reductive k-group H. For a maximal split torus S of G, A_G is the maximal split central torus of G and M=Z_H(A_G). Enlarged and reduced buildings, full point stabilizers, G(k)^1 and parahorics remain distinct.",
         "Choose an adapted pair (x_tilde,y_tilde) in the enlarged buildings of G and H.",
         "Adapted data are Definition 14.5.1 and Remark 14.5.2, not just a single-point stabilizer inclusion: retain the normalizer-fixed orbit, the apartment map taking x to y, and the stabilizer inclusion at every translate. In reduced coordinates this is G(k)^1_{x+v} contained in M(k)^1_{y+v} for every v in V(S/A_G); in enlarged coordinates use the equivalent full-stabilizer condition for every v in V(S).",
-        "Admissible means equivariant on k-points and affine on apartments with the induced cocharacter translation map (14.0.1). For a closed immersion, the metric is induced from H on the cocharacter spaces before claiming isometry (14.2.2). No isometry between unrelated simple-factor metric normalizations is asserted."
+        "Admissible means equivariant on k-points and affine on apartments with the induced cocharacter translation map (14.0.1). For a closed immersion, the metric is induced from H on the cocharacter spaces before claiming isometry (14.2.2). No isometry between unrelated simple-factor metric normalizations is asserted.",
+        "The Lean proposition uses a KPBuildingAssignment with IsValid and a nonarchimedean local field F with its valuative relation and topology. The completion certificate bruhatTitsCompletionCertificate provides such an assignment.",
+        "In Lean G, H and M are affine connected reductive F-group schemes, e : G → H is a closed immersion, and aG : A → G is a supplied split component. The morphism m : M → H represents torusCentralizer (aG ≫ e), and the supplied eM : G → M satisfies eM ≫ m = e. The chosen enlarged points satisfy IsAdaptedPair."
       ],
-      "conclusion": "There is a unique admissible embedding of enlargedB(G) into enlargedB(H) taking the chosen x_tilde to the chosen y_tilde. For the pair (phi,psi) of 14.3.1, the reduced map phi:B(G)->B(M) restricts on A(S,G) to the normalizer-fixed-orbit apartment map phi_{S,y_bar} of 14.4.1. Uniqueness is relative to the adapted pair, not a canonical embedding independent of choices. Equivariance, affine apartment behaviour and all-translate point-stabilizer inclusion do not assert a general positive-depth filtration identity.",
-      "lean_declarations": [],
-      "modules": [],
+      "conclusion": "There is a unique admissible embedding of enlargedB(G) into enlargedB(H) taking the chosen x_tilde to the chosen y_tilde. For the pair (phi,psi) of 14.3.1, the reduced map phi:B(G)->B(M) restricts on A(S,G) to the normalizer-fixed-orbit apartment map phi_{S,y_bar} of 14.4.1. Uniqueness is relative to the adapted pair, not a canonical embedding independent of choices. Equivariance, affine apartment behaviour and all-translate point-stabilizer inclusion do not assert a general positive-depth filtration identity. The Lean conclusion gives a unique e-admissible enlarged map θ with θ x̃ = ỹ. Its existential predicate consists of IsAdmissibleEnlargedMap and this point equation. For every source chart through x̃ and target chart through ỹ with IsChartTorusMap, θ takes the enlarged cocharacter translate by v to enlargedChartTranslate by v, for each v in the full real cocharacter space of the source chart torus. For any admissible reduced and enlarged factors ϕ and ψ satisfying θ(z,u) = ψ(ϕ(z), centralFactorMap eM u) and ψ(y_M,c) = ỹ, each reduced chart x = g · x₀ of the source point satisfies ϕ(g · x₀) = y_M. The normalized map z ↦ eM(g)⁻¹ · ϕ(g · z) satisfies IsNormalizerApartmentEmbedding, including injectivity on the apartment.",
+      "lean_declarations": [
+        "Langlands.Geometry.Building.AdaptedEmbeddingStatement",
+        "Langlands.Geometry.Building.adaptedEmbedding",
+        "Langlands.Geometry.Building.AdmissibleLeviFactorizationStatement",
+        "Langlands.Geometry.Building.admissibleLeviFactorization"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.Admissible.AdaptedEmbeddingStatement",
+        "Langlands.Geometry.Building.Admissible.AdaptedEmbeddingProof",
+        "Langlands.Geometry.Building.Admissible.LeviFactorizationStatement",
+        "Langlands.Geometry.Building.Admissible.LeviFactorizationProof"
+      ],
       "dependencies": [
         "Descend (g,z) mapped to g phi_{S,y_bar}(z) through the 4.4.4 quotient using normalizer equivariance and G(k)^1_z contained in M(k)^1_{phi(z)} for every apartment point z. Keep both the normalizer and stabilizer terms of that quotient relation",
         "Point-stabilizer conjugacy of maximal split tori through x gives independence of S. The central translation coordinates and the Levi embeddings of 9.7.5 determine psi. Uniqueness uses the 14.3.1 factorization and 14.4.1 affine uniqueness",
         "14.6.2 describes when different adapted pairs give the same embedding. 14.0.3 gives a reduced map obstruction for a split torus in SL2; 14.0.5 gives enlarged-map nonuniqueness by central translations",
         "Passing from a subgroup to a general homomorphism requires the 14.0 simple-factor lift condition: on every relevant simple factor the lift from G_sc to the simply connected cover of the image is trivial or an isomorphism onto its image. Use the faithfully flat quotient step of 14.1.1 and then the subgroup embedding. This does not give an injective or canonical map for every homomorphism.",
-        "Release 1 constructions and its representation consumer, then positive-depth acceptance, precede Bundle F implementation. A source-only row is no formal or release acceptance."
+        "adaptedEmbedding descends the enlarged chart formulas directly using ApartmentQuotient.mk_eq_mk_iff, the enlarged translation bijection, normalizer equivariance and the all-translate full stabilizer condition. Integral cocharacter translations and affine interpolation identify the formulas on chart overlaps.",
+        "admissibleLeviFactorization proves Proposition 14.3.1 under the same valid-assignment and subgroup hypotheses. It proves admissibility of the composite, and existence and uniqueness of the pair for each admissible enlarged map. The reduced conclusion of adaptedEmbedding uses injectivity of ψ along the representing monomorphism to identify the reduced coordinate of the supplied preimage."
       ],
-      "consumer_or_regression": "Test choice dependence and central translations, the split torus/SL2 reduced-building obstruction, equivariance, apartment derivatives and all-translate stabilizers. A separate source and proof are required for any later positive-depth or integral-model morphism compatibility.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
+      "consumer_or_regression": "adaptedEmbeddingComparison gives the Proposition 14.6.2 criterion for equality of the maps on compatible charts and proves adaptedness of (x, θ x) for a closed immersion. specialLinearDiagonalTorusExample proves the Example 14.0.3 reduced-map obstruction, existence of enlarged admissible maps, and distinct maps through different adapted target points at the same source point, with no central translation relating them.",
+      "formal_status": "conditional",
+      "publication_commits": [
+        "616e7f9e577402761bdac5c4a9069f9f1863fa78",
+        "cb8f47443a20d5efeb06662c54b05c78204d9941",
+        "be365dd70f1f96fa2af1c43696f5ca70998bb4ae",
+        "5e3602fa1d6fe3e43356c4d1e441bb3ff105682a"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.adaptedEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report for the exact theorem at Library commit cb8f47443a20d5efeb06662c54b05c78204d9941."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.admissibleLeviFactorization",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report for the exact theorem at Library commit 5e3602fa1d6fe3e43356c4d1e441bb3ff105682a."
+        }
+      ],
       "external_code": []
     },
     {
@@ -9877,22 +9914,51 @@ the enlarged condition uses full point stabilizers for every
 `v in V(S)`. The pointwise and parahoric conditions remain distinct.
 
 Proposition 14.6.1, PDF pp.533–534, constructs a unique admissible
-embedding of the enlarged buildings taking a specified adapted
-pair `(x_tilde,y_tilde)` to one another. Uniqueness is relative to
-that pair. The associated reduced map `phi:B(G)->B(M)` restricts
-to the normalizer-fixed-orbit apartment map of 14.4.1; its partner
-psi is the chosen Levi-building embedding into the enlarged
-H-building. The quotient construction of 4.4.4 uses normalizer
-equivariance and stabilizer compatibility at every apartment point.
-Both terms of its equivalence relation must survive formalization.
+embedding taking `x̃` to `ỹ` for a specified adapted pair.
+`adaptedEmbedding` proves `AdaptedEmbeddingStatement` for affine connected
+reductive groups over a nonarchimedean local field. It takes the buildings
+from a valid assignment, as provided by `bruhatTitsCompletionCertificate`,
+and uses a supplied split component \(A_G\), a connected reductive
+representative \(M\) of \(Z_H(A_G)\), and a factorization \(G \to M \to H\)
+of the closed immersion. The existence and uniqueness predicate is
+`IsAdmissibleEnlargedMap` together with the value `θ x̃ = ỹ`.
+Admissibility here consists of equivariance and the affine apartment
+formula. For every source chart through `x̃`, each target chart
+through `ỹ` containing the image of the source torus gives the
+same formula `θ(x̃ + v) = ỹ + v` for all `v ∈ V(S)`.
+[Statement](../../Langlands/Geometry/Building/Admissible/AdaptedEmbeddingStatement.md).
 
-Proposition 14.6.2 describes when different adapted pairs give the
-same map. Example 14.0.3 obstructs a reduced admissible map from
-the diagonal split torus into SL_2: its reduced building is a point,
-but the torus fixes no point in the SL_2 tree. Its enlarged apartment
-does embed after choosing an origin. Lemma 14.0.5 also permits
-central translations for enlarged maps of isomorphic groups.
-These remain source-backed regression targets.
+For a compatible factorization `θ(z, u) = ψ(ϕ(z), centralFactorMap eM u)`
+and a preimage `ψ(y_M, c) = ỹ`, the reduced conclusion anchors `ϕ` at
+`ϕ(x) = y_M`. In each chart `x = g · x₀`, it gives the injective
+\(V(S) \rtimes N_G(S)(F)\)-equivariant base apartment map
+`z ↦ eM(g)⁻¹ · ϕ(g · z)`. This is the restriction through the orbit
+of `y_M` in the translated chart, as in Proposition 14.4.1.
+`admissibleLeviFactorization` proves that every such `θ` has a unique
+admissible pair `(ϕ, ψ)` under the same group and assignment hypotheses.
+[Levi factorization](../../Langlands/Geometry/Building/Admissible/LeviFactorizationProof.md).
+
+The Lean construction descends `k · (x̃ + v) ↦ e(k) · (ỹ + v)` on
+enlarged apartment presentations. The two parts of the quotient relation
+are handled by normalizer equivariance and the full stabilizer inclusion
+at every translate. The proof compares target chart translations first
+on integral cocharacters by evaluating at a uniformizer, then on real
+cocharacters by affine interpolation. Equivariance and the chart formula
+give uniqueness, and injectivity of `ψ` gives the reduced coordinate
+at the specified preimage. [Proof](../../Langlands/Geometry/Building/Admissible/AdaptedEmbeddingProof.md).
+
+`adaptedEmbeddingComparison` proves the chart criterion of Proposition
+14.6.2 for when two adapted pairs give the same map, and that each
+point and its image under an admissible map form an adapted pair
+in the closed-immersion setting. `specialLinearDiagonalTorusExample`
+proves the reduced-map obstruction for the diagonal torus of
+\(\mathrm{SL}_2\), gives enlarged maps, and exhibits two maps through
+different adapted target points with the same source point. Their
+difference cannot be realized by a central translation of the target.
+The source also gives central-translation nonuniqueness for enlarged
+maps of isomorphic groups in Lemma 14.0.5.
+[Comparison](../../Langlands/Geometry/Building/Admissible/AdaptedClassificationProof.md),
+[diagonal torus example](../../Langlands/Geometry/Building/Admissible/SpecialLinearExampleProof.md).
 
 For a general homomorphism f, the condition at book PDF p.523
 requires the lift `f':G_sc -> f(G)_sc` on each k_s-simple factor
