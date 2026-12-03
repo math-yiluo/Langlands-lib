@@ -2277,3 +2277,123 @@ reduction for the extension from smooth families to the Hilbert parameter
 space and the closed packet span. [Whole-group spectrum](../../Langlands/Global/AdelicGroupParabolicSpectrumProof.md),
 [spectral decomposition](../../Langlands/Global/AdelicSpectralDecompositionReduction.md),
 [spectral transform](../../Langlands/Global/AdelicSpectralTransformReduction.md)
+
+## Cuspidal comparisons and global factor proofs
+
+The declarations in this section were checked in Library
+`e5356777eb833cea4d39b45eec09629b4e0adae3`.
+
+For a connected reductive group over a number field,
+`canonicalFullAEL2CuspidalDiscreteDecomposition` gives the orthogonal
+decomposition with finite multiplicities of the almost-everywhere cuspidal
+subspace of \(L^2([G])\) on the canonical split-centre quotient. This is
+Getz–Hahn Corollary 9.1.3 and (9.5), printed p. 241 (PDF p. 253).
+[Discrete decomposition](../../Langlands/Global/AdelicL2CuspidalDiscreteDecomposition.md)
+
+Theorem 6.6.2, printed pp. 170–171 (PDF pp. 184–185), gives the two
+finite-vector comparisons in this setting. For each irreducible closed
+cuspidal subspace on the canonical quotient,
+`adelicL2CuspidalAlgebraicIrreducibility` proves irreducibility of its
+finite-vector module. `adelicL2CuspidalEquivalenceReflection` recovers a unitary
+equivalence between two such subspaces from an isomorphism of their finite-vector
+modules commuting with the archimedean compact action, finite adelic
+translations and real Lie derivatives.
+[Algebraic irreducibility](../../Langlands/Global/AdelicL2CuspidalAlgebraicIrreducibilityProof.md),
+[reflection](../../Langlands/Global/AdelicL2CuspidalEquivalenceReflectionProof.md)
+
+Getz–Hahn Theorems 6.6.4 and 9.7.3 give the wider algebraic-to-Hilbert
+comparison. On the positive-torus quotient,
+`groupSchemePositiveCuspidalFormMemLp` bounds every descending classical
+cusp form and proves its square integrability for the quotient Haar
+measure, as in the opening of the proof of Theorem 9.7.3, printed p. 265
+(PDF p. 277).
+[Boundedness and square integrability](../../Langlands/Automorphic/GroupSchemePositiveCuspidalFormMemLpProof.md)
+
+| Source | Proved declaration and scope |
+| --- | --- |
+| Getz–Hahn Theorem 10.7.1, second half and following remark, printed pp. 286–287 (PDF pp. 298–299), and Langlands (1979), Proposition 2 and Lemma 1, printed pp. 203–204 (PDF pp. 198–199) | `cuspidalSupportEveryPlace` supplies one ordered tuple of cuspidal inducing data for the finite, real and complex constituents of an irreducible automorphic operator subquotient. [Support at every place](../../Langlands/Global/Factors/CuspidalSupportEveryPlaceProof.md) |
+| Getz–Hahn Theorem 10.7.2, printed p. 287 (PDF p. 299), and Jacquet–Shalika II, Theorem (4.4), printed p. 809 (PDF p. 34) | `cuspidalInducingDataRigidity` recovers the full cuspidal classes with multiplicities when the two normalized inductions of spherical data have a common spherical subquotient at every finite place outside a finite set. [Inducing-data rigidity](../../Langlands/Global/Factors/CuspidalInducingDataRigidityProof.md) |
+| Getz–Hahn Corollary 10.7.3, printed p. 287 (PDF p. 299) | `cuspidalSupportUniqueness` matches the cuspidal classes with multiplicities of two induction witnesses for the same irreducible automorphic operator subquotient. [Support uniqueness](../../Langlands/Global/Factors/CuspidalSupportUniquenessProof.md) |
+| Getz–Hahn Theorem 10.7.5 | `cuspidalIsobaricAutomorphy` uses general Eisenstein continuation and the tensor of the local quotients. It realizes one irreducible automorphic operator subquotient with the finite isobaric sums and the Langlands quotients of the ordered parameters at infinity. [Isobaric automorphy](../../Langlands/Global/Factors/CuspidalIsobaricAutomorphyProof.md) |
+| Getz–Hahn Theorems 11.3.6 and 11.4.3 | `whittakerExpansion` gives the expansion of a smooth cusp form with absolute summability and compact-uniform convergence. `generalLinearCuspidalMultiplicityOne` applies the operator-realization comparison to the cuspidal Hilbert summands on the positive-central quotient. [Whittaker expansion](../../Langlands/Global/GeneralLinearWhittakerExpansionProof.md), [multiplicity one](../../Langlands/Automorphic/GeneralLinearCuspidalMultiplicityOneProof.md) |
+| Getz–Hahn Theorem 11.5.2 | `cuspidalFinitePairRegularity` and `cuspidalArchimedeanPairRegularity` give nonvanishing of the local denominators on \(\mathrm{Re}(s)\geq1\) for the unitary cuspidal pair data with their local presentations and parameters. [Finite regularity](../../Langlands/Global/Factors/CuspidalFinitePairRegularityProof.md), [archimedean regularity](../../Langlands/Automorphic/CuspidalArchimedeanPairRegularityProof.md) |
+| Getz–Hahn Theorem 11.7.1 | `cuspidalPairGlobalFunctionalEquation` gives the completed equation with its finite and archimedean factors. For cuspidal realizations trivial on their split centres, `CuspidalPairPoles.cuspidalPairPole` gives the pole criterion at \(0\) and \(1\) and vertical-strip bounds away from those points. [Completed equation](../../Langlands/Global/Factors/CuspidalPairGlobalFunctionalEquationProof.md), [poles and growth](../../Langlands/Global/Factors/CuspidalPairPoleProof.md) |
+| Getz–Hahn Theorem 11.7.2 and Corollary 11.7.3 | `cuspidalStrongMultiplicityOne` and `isobaricStrongMultiplicityOne` recover the global classes from agreement of the irreducible admissible components at almost all finite places. [Cuspidal strong multiplicity one](../../Langlands/Global/Factors/CuspidalStrongMultiplicityOneProof.md), [isobaric strong multiplicity one](../../Langlands/Global/Factors/IsobaricStrongMultiplicityOneProof.md) |
+| Shahidi (1981), Theorem 5.2, and Getz–Hahn Lemma 11.8.1 | `cuspidalPairBoundaryNonvanishing` gives a nonpositive meromorphic order on \(\mathrm{Re}(s)=1\) for the partial pair functions with unitary central characters. `cuspidalIsobaricPoleOrder` counts the contragredient occurrences at \(s=1\) for actual cuspidal realizations trivial on the split centre. [Boundary nonvanishing](../../Langlands/Global/Factors/CuspidalPairBoundaryNonvanishingUniverseZeroProof.md), [pole order](../../Langlands/Global/Factors/CuspidalIsobaricPoleOrderProof.md) |
+
+## Analytic inputs to the spaced Henniart construction
+
+`associatedGamma` proves the finite-place relative comparison of
+Henniart (2000), Theorem 2.3, using the completed pair equation and stable
+twist comparison. `associatedSupercuspidalInduction` then compares the
+actual cuspidal contragredient self-pair and uses the local pole argument
+of Appendix A.1–A.3. It gives the full normalized induction of the finite
+component from unitarizable supercuspidals as in Theorem 2.4.
+[Associated gamma factors](../../Langlands/Automorphic/AssociatedGammaProof.md),
+[supercuspidal induction](../../Langlands/Automorphic/AssociatedSupercuspidalInductionProof.md)
+
+`CandidateExistenceExactStabilizerSpacedTCReductionStatement` takes
+`Proposition48ExactStabilizerSpacedStatement` and three totally complex
+analytic premises. [Single-field reduction statement](../../Langlands/Correspondence/HenniartCandidateExistenceExactStabilizerSpacedTCReductionStatement.md)
+
+- `AssociatedSupercuspidalInductionTCStatement` is the totally complex
+  restriction of `associatedSupercuspidalInduction`.
+  [Supercuspidal induction](../../Langlands/Automorphic/AssociatedSupercuspidalInductionProof.md)
+- `RelativeCertifiedPoleComparisonsTCStatement` is proved by
+  `relativeCertifiedPoleComparisonsTC`, applying the witnessed relative-pair
+  comparisons over totally complex fields for the generated isometry of §2.8.
+  [Certified pole comparisons](../../Langlands/Global/Factors/RelativeCertifiedPoleComparisonsTCProof.md)
+- `HenniartCompositeMapTCStatement` is proved by `henniartCompositeMapTC`.
+  It gives the §3.8 properties after transport along the completion
+  isomorphism, using the proved operation and factor bundles.
+  [Composite map](../../Langlands/Global/Factors/HenniartCompositeMapTCProof.md)
+
+`localRelativeClassFormation` supplies the finite-level local relative
+class-formation premise of the earlier
+`CandidateExistenceTCReductionStatement`.
+[Local relative class formation](../../Langlands/ClassFieldTheory/Local/LocalRelativeClassFormationProof.md),
+[earlier reduction](../../Langlands/Correspondence/HenniartCandidateExistenceTCReductionStatement.md)
+
+`proposition48RestrictedCyclicReduction` gives the conditional output
+`Proposition48ExactStabilizerSpacedStatement`, the Harris input to the
+single-field construction. Its cyclic premises govern the prime and
+singleton branches and their comparisons.
+
+- `RestrictedCyclicRegularInductionStatement` gives a weak induction from
+  the regular cuspidal orbit in the prime branch.
+  `RestrictedCyclicStableDescentStatement` gives the weak descent of the
+  Galois-stable class in the singleton branch. Each uses the indicated
+  supercuspidal auxiliary pair. [Restricted regular induction](../../Langlands/Automorphic/Unramified/RestrictedCyclicRegularInductionStatement.md),
+  [restricted stable descent](../../Langlands/Automorphic/Unramified/RestrictedCyclicStableDescentStatement.md)
+- `RestrictedCyclicWeakBaseChangeSupercuspidalStatement` descends
+  supercuspidality in the singleton branch.
+  `RestrictedTowerBaseChangeHeckeComponentStatement` uses the differing
+  terminal Hecke families to compare the bottom supercuspidal components
+  in the distinctness argument.
+  `RestrictedCyclicWeakBaseChangeComplexPlaceStatement` transports the
+  supplied complex-place parameters for weak base change and weak
+  induction. [Supercuspidal descent](../../Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeSupercuspidalStatement.md),
+  [tower comparison](../../Langlands/Automorphic/Unramified/RestrictedTowerBaseChangeHeckeComponentStatement.md),
+  [complex-place comparison](../../Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeComplexPlaceStatement.md)
+- `CyclicWeakInductionSupercuspidalStatement` gives the distinguished
+  supercuspidal component of a supplied weak induction in the prime branch,
+  after regular induction produces the class. The Library proves this
+  premise as `cyclicWeakInductionSupercuspidal`, implementing the
+  supercuspidality argument of Harris (1998), Proposition 4.8, printed
+  p. 203 (PDF p. 27). [Supercuspidality of weak induction](../../Langlands/Automorphic/Unramified/CyclicWeakInductionSupercuspidalProof.md),
+  [restricted cyclic reduction](../../Langlands/Global/Arithmetic/HarrisProposition48RestrictedCyclicReductionProof.md)
+
+The geometric premise is `Harris1998Theorem12CuspidalMultiplicityStatement`.
+It concerns a cuspidal class \(\pi\) of rank \(n\geq2\) over \(F=F^+I\)
+with \(F^+\) totally real of even degree and \(I\) imaginary quadratic.
+The class is conjugate self-dual and algebraic at infinity with weights
+at distance at least two at each complex embedding. At a finite place
+whose residue characteristic splits in \(I\), it has a supercuspidal
+component. For each prime \(\ell\) and comparison \(\iota_\ell\), it gives a
+continuous semisimple \(\ell\)-adic representation \(R\) of dimension \(an\)
+with \(a\geq1\). Through \(\iota_\ell\) the Euler factors satisfy
+\(L(R_v,s)=L(\pi_v,s+(n-1)/2)^a\) at almost all finite places. This is the
+multiplicity form of Henniart (2001), §5.5, printed pp. 178–179
+(PDF pp. 13–14), with the spaced hypotheses of the Harris construction.
+[Geometric theorem with multiplicity](../../Langlands/Galois/Harris1998MultiplicityStatement.md),
+[spaced Harris input](../../Langlands/Global/Arithmetic/HarrisProposition48RestrictedCyclicReductionStatement.md)
