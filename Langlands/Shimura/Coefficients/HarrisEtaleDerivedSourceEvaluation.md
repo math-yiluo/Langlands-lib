@@ -124,8 +124,9 @@ The two theorems ending in `SourceChangeEvaluationIso_single` take `h` to
 be the `i` component of the original ordinary coefficient or constant
 source-change isomorphism. Their proofs first cancel the canonical endpoint
 comparisons in the generic `exactDerivedSquareIso_hom_app_single` formula,
-using the private categorical lemma `squareSingleRecovery`. They then apply
-`exactDerivedEvaluation_single` to ordinary evaluation at `i`. The resulting
+using `exactDerivedSquareIso_conjugation_single`. This gives the
+recoveries for the derived source-change maps of diagrams. Applying
+`exactDerivedEvaluation_single` at `i` gives the component equations. The resulting
 ordinary source-change maps have identity forward maps on common sections,
 as proved in the imported source-change module.
 
@@ -146,14 +147,14 @@ to be
 etaleAssociatedEvaluationAlong X Y M i.right (Y.obj.map (f ≫ i.hom)).
 ```
 
-Each proof applies `exactDerivedEvaluation_single` twice: first to the actual
-restriction or reindexing functor and the proved local Harris single-degree
-recovery equation, then to evaluation at `i`. Ordinary restriction and
-reindexing identify the right sides with the displayed original and composite
-cover evaluations by their definitions. No recovery equation is assumed as an
-extra hypothesis of these Harris theorems. A finite `maxHeartbeats 1600000`
-is scoped to each of the four specialized recovery theorems to permit kernel
-checking their full coefficient specialization.
+The diagram-level recoveries apply `exactDerivedEvaluation_single` to the
+restriction or reindexing functor and the local Harris single-degree recovery
+equation. Applying the same lemma to evaluation at `i` gives the component
+recoveries. Both proofs use the two-stage conjugation equation. The ordinary
+restriction component law gives the restricted map, and the reindexing
+component law gives the map along the composite cover. The source-change and reindexing recovery equations use the
+`Ring` parent of the coefficient commutative ring, as in the generic
+exact-functor comparisons.
 
 Finally `harrisEtaleDerivedTrivializationEvaluationIso_sourceChange` proves
 
@@ -174,5 +175,4 @@ These are local sheaf-diagram constructions for supplied genuine scheme
 torsors. Harris's particular Shimura schemes and separating level tower remain
 separate geometric obligations. This module constructs no compactly supported
 cohomology, analytic uniformization, adelic or Galois action, inverse limit, or
-Ext spectral sequence. It uses Lean 4.34.0 and Mathlib commit
-`5ed2965256430c3649e86755f9576b54eca72435`, without new axioms or proof holes.
+Ext spectral sequence.

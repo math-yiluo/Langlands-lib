@@ -53,7 +53,7 @@ If `n = 0`, `κ = 1` works by `sigmaLiftFibre_rankZero`. Otherwise `0 < n`. Put 
 finite index in `Fˣ`.
 
 1. *Schur.* `SigmaIntertwiner.exists_smul_toLinearMap` (module
-   `Langlands.BaseChange.CommonShintaniLiftNonvanishing`, Schur's lemma for the irreducible
+   `Langlands.BaseChange.SigmaIntertwinerSchur`, Schur's lemma for the irreducible
    admissible `τ`) gives `s ≠ 0` with `A' = s • A`. Put `t = s c / c'`; this is defined since
    the constant `c'` of a σ-lift is nonzero.
 2. *Proportional characters on the elliptic norms.* Let `f` be a test function on `GL_n(F)`

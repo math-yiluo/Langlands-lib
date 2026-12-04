@@ -18,10 +18,17 @@ group, its companion matrix over the extension has nonzero determinant
 by the determinant-norm identity. The resulting extension group element
 is regular after restriction.
 
-The spectral norm of the finite extension gives its supplied module
-topology. Over this field the Gauss norm is multiplicative, and a monic
-polynomial has Gauss norm at least one. The input polynomial is a monic
-factor of the restricted polynomial after extending scalars. A compact
+The compactness theorem `isCompact_preimage_restrictionCoefficients`
+assumes that `F` is a nonarchimedean local field and that `E` is a
+finite cyclic extension of `F`, with Galois generator `σ` of order `d`
+and with its topology as a finite-dimensional `F`-module. Under these
+hypotheses the ultrametric spectral norm of `E` over `F` gives the
+supplied module topology. For the radius-one Gauss norm built from this
+ultrametric norm, the Gauss norm of a product is the product of the
+Gauss norms, and a monic polynomial has Gauss norm at least one. (Over
+an archimedean field such as `ℂ` multiplicativity fails, for instance
+for `(X + 1)^2`.) The cyclic product formula makes the input polynomial
+a monic factor of the restricted polynomial after extending scalars. A compact
 set of restricted tuples bounds the Gauss norm of the restricted monic
 polynomials and therefore bounds every input coefficient. The inverse
 image is closed by continuity. In the finite product of the locally

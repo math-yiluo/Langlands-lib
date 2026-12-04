@@ -22,7 +22,7 @@ maps and forms to the intrinsic ones. The formal-degree factors are identified b
 noncomputable section
 
 set_option maxRecDepth 4096
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 400000
 
 universe u uV
 
@@ -680,7 +680,12 @@ theorem formalDegreeForm_targetFiberEquiv (hdelta : ModularNormalization q)
       (ActualConjugateLeviCoherence.formalDegreeForm χg hG Bg Dg d.compact d.isCompact
         (targetParabolic r r' d d' hP n hK) (zg 1)).inner u u' := by
   obtain ⟨e, he⟩ := targetFiberEquiv_eq r r' d d' hP n A
-  rw [he]
+  let inner := (CompactInduction.formalDegreeProductForm (decomposition q) (isClosed_radical q)
+    (isClosed_parabolic q) d'.compact d'.isCompact d'.factorization_mem
+    (fun x => RationalPointFamily.rationalReductiveUnimodularity F G hG standardCocharacter x)
+    hdelta A' hcof₂ C₂ hC₂ μ₂ hsq₂ hi₂).inner
+  have hinner := congrArg (fun E => inner (E u) (E u')) he
+  refine hinner.trans ?_
   refine (CoefficientFiber.formalDegreeProductForm_fiberEquiv_trans r' d' χg hc hdelta
     targetTwist A' e d.compact d.isCompact hK
     (ActualCommonLeviV3.iwasawa_sets d.compact (targetParabolic r r' d d' hP n hK).cocharacter
@@ -837,7 +842,6 @@ set_option hygiene false in
 local notation "zg" => ActualConjugateLeviV3.unitaryConjugateParameter χ g
 
 omit [∀ p, (muM p).IsInvInvariant] in
-set_option maxHeartbeats 3000000 in
 /-- The comparison at the unit parameter preserves the coefficient maps of the
 two Fourier fibers when it preserves the dynamic coefficient maps. -/
 theorem fiberCoefficient_comparisonAtOne
@@ -863,11 +867,15 @@ theorem fiberCoefficient_comparisonAtOne
     (rationalSemistandardFourierRepresentative_isSquareIntegrable a ha muM (C.target t q n)
       (C.representative t q n A)).1
     (normalizationAt (C.normalization t) B hB hi) Dg T hT v
-  refine Eq.trans ?_ (h.trans ?_)
-  · rfl
-  · rfl
+  dsimp only [rationalSemistandardFourierFiberCoefficient, rationalSemistandardFourierCoefficientMap,
+    WeylSectionComparisonData.target, InvariantComparison.targetIndex, Association.conjugateFullIndex,
+    WeylSectionComparisonData.representative, InvariantComparison.targetRepresentative,
+    unitaryOrbitRepresentativeBaseEquiv, Equiv.symm, Equiv.coe_fn_mk,
+    WeylOrbits.conjugateRepresentative, WeylOrbits.pullbackRepresentative,
+    IrreducibleAdmissibleRep.pullback, WeylOrbits.leviPullback, WeylOrbits.compactPoint] at ⊢
+  dsimp only [WeylOrbits.compactPoint, conjugationFunctor, SmoothRep.pullbackFunctor] at h
+  with_reducible_and_instances exact h
 
-set_option maxHeartbeats 3000000 in
 /-- The comparison at the unit parameter preserves the inverse-formal-degree
 product forms of the two Fourier fibers when it preserves the dynamic ones, for
 compatible quotient Haar measures and the I.1 normalization. -/
@@ -912,11 +920,21 @@ theorem fiberForm_comparisonAtOne (hn : SourceMeasure.IntrinsicQuotientNormaliza
     (targetFiberFormalDegree_eq C t q n A hB hi hn Dg hcompat
       (compactOpenCofinal_of_nonarchimedean _) (compactOpenCofinal_of_nonarchimedean _)).symm
     T hT v w
-  refine Eq.trans ?_ (h.trans ?_)
-  · rfl
-  · rfl
+  delta rationalSemistandardFourierFiberForm rationalSemistandardFourierProductForm
+    WeylSectionComparisonData.target InvariantComparison.targetIndex Association.conjugateFullIndex
+    WeylSectionComparisonData.representative InvariantComparison.targetRepresentative
+    unitaryOrbitRepresentativeBaseEquiv WeylOrbits.conjugateRepresentative
+    WeylOrbits.pullbackRepresentative IrreducibleAdmissibleRep.pullback WeylOrbits.leviPullback
+    WeylOrbits.compactPoint at ⊢
+  dsimp (config := { instances := true }) only [Equiv.symm_mk, Equiv.coe_fn_mk,
+    CategoryTheory.ObjectProperty.FullSubcategory.obj, Subtype.coe_mk] at ⊢
+  dsimp (config := { instances := true }) only [WeylOrbits.compactPoint,
+    conjugationFunctor, SmoothRep.pullbackFunctor] at h
+  with_reducible_and_instances exact h
 
-set_option maxHeartbeats 10000000 in
+open private unitaryFamilyOfComparison in WeylSections.IsActualFamily
+open RationalSemistandard.WeylSections in
+
 set_option backward.isDefEq.respectTransparency.types false in
 /-- **Lemma V.3.1** (Waldspurger 2003) in the fibers of the actual Fourier family:
 the actual normalized comparison preserves the coefficient map and the
@@ -927,13 +945,19 @@ theorem rationalSemistandardFourierFiberTransport :
   obtain ⟨hB, hi, Dg, U, hT⟩ := (C.fiberComparison_isActual t q n).2 A
   obtain ⟨-, hcompat, -, -, -, hPCF⟩ := U.property
   obtain ⟨-, hcoef, hform⟩ := hPCF 1
+  let T := unitaryFamilyOfComparison χ B (d t.1).compact
+    (WeylOrbits.compactPoint (C.centralizer_le t.1) (d t.1).compact n) P₀ P₁ U.val
   rw [eq_of_heq hT]
   refine ⟨fun v => ?_, fun v w => ?_⟩
-  · have h := fiberCoefficient_comparisonAtOne a ha muM d hdelta C t q n A hB hi Dg
-      (by with_reducible exact U.val) (by with_reducible exact hcoef) v
-    exact h
-  · have h := fiberForm_comparisonAtOne a ha muM d hdelta C t q n A hn hB hi Dg hcompat
-      (by with_reducible exact U.val) (by with_reducible exact hform) v w
-    exact h
+  · have h := fiberCoefficient_comparisonAtOne a ha muM d hdelta C t q n A hB hi Dg T
+      (by
+        dsimp only [T, unitaryFamilyOfComparison, id]
+        with_reducible_and_instances exact hcoef) v
+    with_reducible_and_instances exact h
+  · have h := fiberForm_comparisonAtOne a ha muM d hdelta C t q n A hn hB hi Dg hcompat T
+      (by
+        dsimp only [T, unitaryFamilyOfComparison, id]
+        with_reducible_and_instances exact hform) v w
+    with_reducible_and_instances exact h
 
 end Langlands.HarishChandraSchwartz

@@ -12,6 +12,7 @@ import Langlands.Geometry.Building.UnramifiedFiltrationSharpFixer
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -184,40 +185,54 @@ abbrev buildingData : MaximalUnramified.BuildingData F (baseChanged F (inertiaFi
 
 variable {D} (hD : KPApartmentData.GaloisStable F (inertiaFixedField F) iT D)
 
-set_option maxHeartbeats 1000000 in
+set_option cleanup.letToHave false in
 /-- The coefficient action of `Aut(K/F)` on a Galois-stable class, packaged as
 `SemilinearApartmentData`. -/
 def semilinearData :
-    MaximalUnramified.SemilinearApartmentData (buildingData iT hGK hiT D C h6) where
-  apartment := KPApartmentData.galoisAction F (inertiaFixedField F) iT D hD
-  normalizer_mem σ n :=
-    rationalConjugate_mem_normalizerPoints F (inertiaFixedField F) iT σ n.property
-  normalizer_smul σ n x := by
-    have hn : normalizerGaloisAction F (inertiaFixedField F) iT σ n =
-        ⟨rationalConjugate F (inertiaFixedField F) G σ n.val,
-          rationalConjugate_mem_normalizerPoints F (inertiaFixedField F) iT σ n.property⟩ :=
-      Subtype.ext (normalizerGaloisAction_coe F (inertiaFixedField F) iT σ n)
-    rw [← hn]
-    exact KPApartmentData.galoisAction_normalizer_smul F (inertiaFixedField F) iT D hD σ n x
-  root σ a := ⟨characterLattice.galoisRepresentation F (inertiaFixedField F) T σ a.val,
-    (mem_roots_galois_iff F (inertiaFixedField F) iT σ a.val).2 a.property⟩
-  filtration_mem σ x a g hg :=
-    (KPApartmentData.rationalConjugate_mem_filtration_iff F (inertiaFixedField F) iT D hD σ x
-      a.val 0 g).2 hg
+    MaximalUnramified.SemilinearApartmentData (buildingData iT hGK hiT D C h6) := by
+  rename_i fieldF valF topF localF affine monoT
+  let Q := @KPApartmentData.galoisQuotientActionData F (inertiaFixedField F)
+    fieldF inferInstance inferInstance T G iT monoT affine _ D hD
+  refine {
+    apartment := ?_
+    normalizer_mem := ?_
+    normalizer_smul := ?_
+    root := ?_
+    filtration_mem := ?_ }
+  · have apartment := Q.apartment
+    dsimp +instances only [buildingData, IntegerValuationBuildingData.Apartment]
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact apartment
+  · intro σ n
+    dsimp +instances only [buildingData] at n ⊢
+    exact rationalConjugate_mem_normalizerPoints F (inertiaFixedField F) iT σ n.property
+  · intro σ n x
+    dsimp +instances only [buildingData, IntegerValuationBuildingData.Apartment] at n x
+    have normalizer := Q.normalizer_smul σ n x
+    dsimp +instances only [Q, KPApartmentData.galoisQuotientActionData, rationalConjugateAction_apply,
+      buildingData, IntegerValuationBuildingData.Apartment, id] at normalizer ⊢
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact normalizer
+  · intro σ a
+    dsimp +instances only [buildingData] at a ⊢
+    exact ⟨characterLattice.galoisRepresentation F (inertiaFixedField F) T σ a.val,
+      (mem_roots_galois_iff F (inertiaFixedField F) iT σ a.val).2 a.property⟩
+  · intro σ x a g hg
+    dsimp +instances only [Q, KPApartmentData.galoisQuotientActionData, buildingData,
+      IntegerValuationBuildingData.Apartment, IntegerValuationBuildingData.filtration, id] at x a hg ⊢
+    have transport := @KPApartmentData.rationalConjugate_mem_filtration_iff F (inertiaFixedField F)
+      fieldF inferInstance inferInstance T G affine iT monoT _ D hD σ x a.val 0 g
+    dsimp +instances only [baseChanged, baseMap, algebraBaseMap] at transport hg ⊢
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact transport.mpr hg
 
-
-
-set_option maxHeartbeats 1600000 in
 /-- The quotient action of `semilinearData` is the existing coefficient action
 `KPApartmentData.galoisQuotientAction` on the same quotient. -/
 theorem semilinearData_action_apply (σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F)
     (y : D.ReducedBuilding) :
     (semilinearData iT hGK hiT C h6 hD).action σ y =
       KPApartmentData.galoisQuotientAction F (inertiaFixedField F) iT D hD σ y := by
-  obtain ⟨g, x, rfl⟩ := D.exists_smul_apartmentMap y
-  rw [KPApartmentData.galoisQuotientAction_smul, KPApartmentData.galoisQuotientAction_apartmentMap]
-  exact ((semilinearData iT hGK hiT C h6 hD).action_smul σ g (D.apartmentMap x)).trans
-    (congrArg _ ((semilinearData iT hGK hiT C h6 hD).action_apartmentMap σ x))
+  rfl
 
 section Core
 
@@ -225,27 +240,22 @@ variable {iT} (B : ValuationBuildingData G)
   (fixed : D.Apartment → Prop) (φ : D.Apartment → RootFunctionFamily B.S G)
   (hcar : ∀ ψ : RootFunctionFamily B.S G, ψ ∈ B.apartment.carrier ↔ ∃ x, fixed x ∧ ψ = φ x)
 
-set_option maxHeartbeats 800000 in
 /-- A fixed apartment point over `K` whose restriction is the given point of `A(S)`. -/
 def descentPoint (w : B.Apartment) : D.Apartment :=
   Classical.choose ((hcar w.val).1 w.mem)
 
-set_option maxHeartbeats 800000 in
 theorem descentPoint_fixed (w : B.Apartment) : fixed (descentPoint B fixed φ hcar w) :=
   (Classical.choose_spec ((hcar w.val).1 w.mem)).1
 
-set_option maxHeartbeats 800000 in
 theorem descentPoint_val (w : B.Apartment) : w.val = φ (descentPoint B fixed φ hcar w) :=
   (Classical.choose_spec ((hcar w.val).1 w.mem)).2
 
-set_option maxHeartbeats 800000 in
 theorem descentPoint_injective : Function.Injective (descentPoint B fixed φ hcar) :=
   fun w w' h => KPApartmentData.Apartment.ext (by
     rw [descentPoint_val B fixed φ hcar w, descentPoint_val B fixed φ hcar w', h])
 
 variable (hinj : ∀ x y, fixed x → fixed y → φ x = φ y → x = y)
 
-set_option maxHeartbeats 800000 in
 include hinj in
 theorem descentPoint_eq {x : D.Apartment} (hx : fixed x) (w : B.Apartment) (hw : w.val = φ x) :
     descentPoint B fixed φ hcar w = x :=
@@ -260,7 +270,6 @@ variable (hnorm : ∀ (n : normalizerPoints B.i) (x : D.Apartment), fixed x →
           rationalExtend F (inertiaFixedField F) G (n : rationalPoints G)) • D.apartmentMap x ∧
         φ y = n • φ x)
 
-set_option maxHeartbeats 800000 in
 include hinj hnorm in
 theorem descentPoint_normalizer (n : normalizerPoints B.i) (w : B.Apartment) :
     D.apartmentMap (descentPoint B fixed φ hcar (n • w)) =
@@ -273,59 +282,70 @@ theorem descentPoint_normalizer (n : normalizerPoints B.i) (w : B.Apartment) :
     (by rw [KPApartmentData.val_smul, descentPoint_val B fixed φ hcar w, hyφ])]
   exact hyD
 
-set_option maxHeartbeats 800000 in
 include hinj hnorm in
 theorem descentPoint_normalizer' (n : normalizerPoints B.i) (w : B.Apartment) :
     (buildingData iT hGK hiT D C h6).apartmentMap (descentPoint B fixed φ hcar (n • w)) =
       rationalExtend F (UnramifiedClosure F) G (n : rationalPoints G) •
-        (buildingData iT hGK hiT D C h6).apartmentMap (descentPoint B fixed φ hcar w) :=
-  descentPoint_normalizer B fixed φ hcar hinj hnorm n w
+        (buildingData iT hGK hiT D C h6).apartmentMap (descentPoint B fixed φ hcar w) := by
+  dsimp +instances only [buildingData, IntegerValuationBuildingData.apartmentMap,
+    IntegerValuationBuildingData.ReducedBuilding, UnramifiedClosure]
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact descentPoint_normalizer B fixed φ hcar hinj hnorm n w
 
 variable (hfilt : ∀ (x : D.Apartment) (w : B.Apartment), w.val = φ x →
       ∀ a : relativeRoots B.i,
         B.filtration w a 0 ≤ (D.sharpFixer {x}).comap (rationalExtend F (inertiaFixedField F) G))
 
-set_option maxHeartbeats 800000 in
 include hfilt in
 theorem descentPoint_sharpFixer (w : B.Apartment) :
     B.sharpFixer {w} ≤
       ((buildingData iT hGK hiT D C h6).fixer
         ((buildingData iT hGK hiT D C h6).apartmentMap (descentPoint B fixed φ hcar w))).comap
         (rationalExtend F (UnramifiedClosure F) G) := by
-  apply MaximalUnramified.sharpFixer_le_comap_of_rootFiltration
+  refine MaximalUnramified.sharpFixer_le_comap_of_rootFiltration B (buildingData iT hGK hiT D C h6)
+    (descentPoint B fixed φ hcar) w ?_
   intro a
-  exact (hfilt _ w (descentPoint_val B fixed φ hcar w) a).trans
-    (Subgroup.comap_mono (D.sharpFixer_le_reducedFixer _))
+  let x := descentPoint B fixed φ hcar w
+  have h := hfilt x w (descentPoint_val B fixed φ hcar w) a
+  have hfix := Subgroup.comap_mono (f := rationalExtend F (inertiaFixedField F) G)
+    (D.sharpFixer_le_reducedFixer x)
+  dsimp +instances only [buildingData, IntegerValuationBuildingData.fixer,
+    IntegerValuationBuildingData.apartmentMap, UnramifiedClosure]
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact h.trans hfix
 
-set_option maxHeartbeats 800000 in
 /-- The scalar-extension map of reduced buildings, from the published quotient lift. -/
 def descentMap : B.ReducedBuilding → (buildingData iT hGK hiT D C h6).ReducedBuilding :=
   MaximalUnramified.quotientLift B (buildingData iT hGK hiT D C h6) (descentPoint B fixed φ hcar)
     (descentPoint_normalizer' hGK hiT C h6 B fixed φ hcar hinj hnorm)
     (descentPoint_sharpFixer hGK hiT C h6 B fixed φ hcar hfilt)
 
-set_option maxHeartbeats 800000 in
 theorem descentMap_smul (g : rationalPoints G) (z : B.ReducedBuilding) :
     descentMap hGK hiT C h6 B fixed φ hcar hinj hnorm hfilt (g • z) =
       rationalExtend F (inertiaFixedField F) G g •
         descentMap hGK hiT C h6 B fixed φ hcar hinj hnorm hfilt z :=
   MaximalUnramified.quotientLift_smul B _ _ _ _ g z
 
-set_option maxHeartbeats 800000 in
 theorem descentMap_apartment (w : B.Apartment) :
     descentMap hGK hiT C h6 B fixed φ hcar hinj hnorm hfilt (B.apartmentMap w) =
       (buildingData iT hGK hiT D C h6).apartmentMap (descentPoint B fixed φ hcar w) :=
   MaximalUnramified.quotientLift_apartment B _ _ _ _ w
 
-set_option maxHeartbeats 800000 in
 theorem descentMap_injective (hK : Function.Injective D.apartmentMap)
     (hB : ∃ R : B.PolysimplicialRealization, B.SatisfiesBuildingAxiom R) :
     Function.Injective (descentMap hGK hiT C h6 B fixed φ hcar hinj hnorm hfilt) := by
   obtain ⟨R, hR⟩ := hB
-  exact MaximalUnramified.quotientLift_injective B _ _ _ _ hR
-    (descentPoint_injective B fixed φ hcar) hK
+  refine MaximalUnramified.quotientLift_injective B (buildingData iT hGK hiT D C h6)
+    (descentPoint B fixed φ hcar) (descentPoint_normalizer' hGK hiT C h6 B fixed φ hcar hinj hnorm)
+    (descentPoint_sharpFixer hGK hiT C h6 B fixed φ hcar hfilt) hR
+    (descentPoint_injective B fixed φ hcar) ?_
+  unfold Function.Injective at hK ⊢
+  dsimp +instances only [buildingData, IntegerValuationBuildingData.Apartment,
+    IntegerValuationBuildingData.ReducedBuilding, IntegerValuationBuildingData.apartmentMap]
+  intro x y h
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact hK h
 
-set_option maxHeartbeats 800000 in
 theorem descentMap_surjective_fixed
     (hfixpt : ∀ y : D.ReducedBuilding,
       (∀ σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F,
@@ -338,12 +358,28 @@ theorem descentMap_surjective_fixed
     (hy : ∀ σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F,
       (semilinearData iT hGK hiT C h6 hD).action σ y = y) :
     ∃ z : B.ReducedBuilding, descentMap hGK hiT C h6 B fixed φ hcar hinj hnorm hfilt z = y := by
-  obtain ⟨g, x, hx, rfl⟩ := hfixpt y fun σ =>
-    (semilinearData_action_apply iT hGK hiT C h6 hD σ y).symm.trans (hy σ)
-  refine ⟨g • B.apartmentMap ⟨φ x, (hcar (φ x)).2 ⟨x, hx, rfl⟩⟩, ?_⟩
-  rw [descentMap_smul, descentMap_apartment, descentPoint_eq B fixed φ hcar hinj hx _ rfl]
+  rename_i fieldF valF topF localF affine monoT
+  dsimp +instances only [buildingData, IntegerValuationBuildingData.ReducedBuilding] at y hy ⊢
+  have hfixed (σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F) :
+      KPApartmentData.galoisQuotientAction F (inertiaFixedField F) iT D hD σ y = y := by
+    have compare := @semilinearData_action_apply F fieldF valF topF localF G affine
+      T iT hGK hiT monoT D C h6 hD σ y
+    dsimp +instances only [buildingData, IntegerValuationBuildingData.ReducedBuilding] at compare
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact compare.symm.trans (hy σ)
+  obtain ⟨g, x, hx, himage⟩ := hfixpt y hfixed
+  let w : B.Apartment := ⟨φ x, (hcar (φ x)).2 ⟨x, hx, rfl⟩⟩
+  have hw := descentPoint_eq B fixed φ hcar hinj hx w rfl
+  have equivariant := descentMap_smul hGK hiT C h6 B fixed φ hcar hinj hnorm hfilt g (B.apartmentMap w)
+  have compatible := descentMap_apartment hGK hiT C h6 B fixed φ hcar hinj hnorm hfilt w
+  dsimp +instances only [buildingData, IntegerValuationBuildingData.ReducedBuilding,
+    IntegerValuationBuildingData.apartmentMap] at equivariant compatible
+  let translate (z : D.ReducedBuilding) := rationalExtend F (inertiaFixedField F) G g • z
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      exact ⟨g • B.apartmentMap w,
+        equivariant.trans ((congrArg translate (compatible.trans (congrArg D.apartmentMap hw))).trans himage)⟩
 
-set_option maxHeartbeats 800000 in
 theorem descentMap_isSpecialPoint
     (hspec : ∀ (x : D.Apartment) (w : B.Apartment), fixed x → w.val = φ x →
       D.IsSpecialBuildingPoint (D.apartmentMap x) →
@@ -362,7 +398,6 @@ theorem descentMap_isSpecialPoint
     (B.apartment.isSpecialBuildingPoint_apartmentMap
       (hspec _ w (descentPoint_fixed B fixed φ hcar w) (descentPoint_val B fixed φ hcar w) h1)) g
 
-set_option maxHeartbeats 800000 in
 include hGK hiT C h6 hcar hinj hnorm hfilt in
 /-- **Core of the reduction.** From an apartment class `D` over `K` whose `Aut(K/F)`-fixed
 points restrict (through `φ`) exactly onto the apartment of `B`, with normalizer
@@ -417,7 +452,6 @@ theorem exists_satisfiesBuildingAxiom (hAx : ValuationBuildingApartmentAxiomsSta
   obtain ⟨R, -, hR, -⟩ := hCh7 F G P (hAx F G P.toValuationBuildingData)
   exact ⟨R, hR⟩
 
-set_option maxHeartbeats 1600000 in
 /-- The quasi-split compatible class over `K` on the scalar extension of `T`. -/
 theorem exists_omegaCompatible (hQS : UnramifiedQuasiSplitStatement.{u})
     (hQSA : QuasiSplitIntegerApartmentExistenceStatement.{u})
@@ -436,33 +470,43 @@ theorem exists_omegaCompatible (hQS : UnramifiedQuasiSplitStatement.{u})
       (C : CentralizerDatum
         (S := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T)
         ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT)),
-      IntegerValuation.IsOmegaCompatible (MaximalUnramified.valuation F) D C :=
-  hQSA (inertiaFixedField F) (MaximalUnramified.valuation F)
-    (MaximalUnramified.valuation_surjective F)
-    (MaximalUnramified.valuationSubring_isHenselian F)
-    (baseChanged F (inertiaFixedField F) G) (hQS F (baseChanged F (inertiaFixedField F) G) hGK)
-    ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T)
-    ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT) hiT
+      IntegerValuation.IsOmegaCompatible (MaximalUnramified.valuation F) D C := by
+  rename_i fieldF valF topF localF affine monoT
+  unfold QuasiSplitIntegerApartmentExistenceStatement at hQSA
+  unfold UnramifiedQuasiSplitStatement at hQS
+  have qs := @hQS F fieldF valF topF localF (baseChanged F (inertiaFixedField F) G) hGK
+  let affineK := @unramifiedBuildingDescentReductionAffineHom F fieldF valF topF localF G affine
+  let TK := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T
+  let iK : TK.toGrp ⟶ baseChanged F (inertiaFixedField F) G :=
+    (GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT
+  have comparable := @hQSA (inertiaFixedField F) inferInstance (MaximalUnramified.valuation F)
+    (MaximalUnramified.valuation_surjective F) (MaximalUnramified.valuationSubring_isHenselian F)
+    (baseChanged F (inertiaFixedField F) G) affineK qs TK iK hiT
+  dsimp only [TK, iK] at comparable
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact comparable
 
 end UnramifiedBuildingDescent
 
 open UnramifiedBuildingDescent in
-set_option maxHeartbeats 4000000 in
 /-- Proof of the reduction: take a special torus `T ⊇ S` for the maximal split torus `S` of
 `B`, the quasi-split compatible class `D` over `K` on `T_K`, which is Galois stable, and descend
 it; the descended class is the apartment class of `B` by uniqueness, and the core lemma
 `UnramifiedBuildingDescent.exists_descent` assembles the four conclusions. -/
 theorem unramifiedBuildingDescentReduction :
     UnramifiedBuildingDescentReductionStatement.{u} := by
-  intro hQS hQSA hSpec hDesc hAx hCh7 hInjK hFix hSpecial F _ _ _ _ G hG
-  let : IsAffineHom G.X.hom := hG.isAffineHom
-  let : Smooth G.X.hom := hG.smooth
+  intro hQS hQSA hSpec hDesc hAx hCh7 hInjK hFix hSpecial F fieldF valF topF localF G hG
+  let affine : IsAffineHom G.X.hom := hG.isAffineHom
+  let smooth : Smooth G.X.hom := hG.smooth
   intro B
   obtain ⟨T, iT, f, hf, hiTc, hiT⟩ := hSpec F G hG B.S B.i B.isMaximalSplitTorus
-  have := mono_of_isMaximalSplitTorus hiT
+  have monoT : Mono ((GroupScheme.baseChange
+    (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
+    mono_of_isMaximalSplitTorus hiT
   have hGK : IsConnectedReductive (baseChanged F (inertiaFixedField F) G) :=
     connectedReductiveFieldExtensionStatement F (inertiaFixedField F) G hG
-  obtain ⟨D, C, h6⟩ := exists_omegaCompatible hQS hQSA iT hGK hiT
+  obtain ⟨D, C, h6⟩ :=
+    @exists_omegaCompatible hQS hQSA F fieldF valF topF localF G affine T iT monoT hGK hiT
   have hE : RelativeRoot.HasOppositeFactorPairs
       (T := (CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).obj T)
       ((GroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map iT) :=
@@ -470,31 +514,65 @@ theorem unramifiedBuildingDescentReduction :
       hiT.isSplitSubtorus.1).mp
       (rootRankOneFactorization (inertiaFixedField F) (baseChanged F (inertiaFixedField F) G)
         hGK _ _ hiT)
-  have hD : KPApartmentData.GaloisStable F (inertiaFixedField F) iT D :=
-    MaximalUnramified.galoisStable_of_isOmegaCompatible iT hiTc hGK hiT D C h6
-  obtain ⟨DS, CS, h6S, hcar, hinj, hnorm⟩ :=
-    hDesc F G hG B.S B.i B.isMaximalSplitTorus T iT f hf hiT hE D C h6
+  have hD := @MaximalUnramified.galoisStable_of_isOmegaCompatible F fieldF valF topF localF
+    G affine T iT monoT hiTc hGK hiT D C h6
+  unfold UnramifiedValuationDescentStatement at hDesc
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances
+      obtain ⟨DS, CS, h6S, hcar, hinj, hnorm⟩ :=
+        @hDesc F fieldF valF topF localF G hG B.S B.i B.isMaximalSplitTorus T iT f hf hiT hE D C h6
   have hDS : DS = B.apartment :=
     omegaCompatibleApartmentUniqueness F G hG B.S B.i B.isMaximalSplitTorus B.centralizer DS
       B.apartment (h6S.of_centralizerDatum B.centralizer) B.isOmegaCompatible
   subst hDS
-  refine exists_descent (hGK := hGK) (hiT := hiT) (C := C) (h6 := h6) (hD := hD) (B := B)
-    (fixed := fun x => ∀ σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F,
-      RootFunctionFamily.galoisAction F (inertiaFixedField F) T G σ x.val = x.val)
-    (φ := fun x => torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
+  let fixed (x : D.Apartment) : Prop :=
+    ∀ σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F,
+      RootFunctionFamily.galoisAction F (inertiaFixedField F) T G σ x.val = x.val
+  let φ (x : D.Apartment) : RootFunctionFamily B.S G :=
+    torusFieldRestrictedRootFunctionFamily (k := F) (K := inertiaFixedField F)
       B.isMaximalSplitTorus.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE
       (D.isRootDatumValuation_of_mem x.mem)
-      ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f))
-    (hcar := ?_) (hinj := ?_) (hnorm := ?_) (hfilt := ?_) (hK := ?_) (hB := ?_)
-    (hfixpt := ?_) (hspec := ?_)
-  · exact hcar
-  · exact hinj
-  · exact hnorm
-  · exact fun x w hw a => filtration_le_comap_sharpFixer_of_torusFieldRestriction f hf
-      B.isMaximalSplitTorus.isSplitSubtorus.1 hiT.isSplitSubtorus.1 hE D x B.apartment w hw a
-  · exact hInjK F (baseChanged F (inertiaFixedField F) G) (buildingData iT hGK hiT D C h6)
+      ((CommGroupScheme.baseChange (algebraBaseMap F (inertiaFixedField F))).map f)
+  refine @exists_descent F fieldF valF topF localF G affine T iT hGK hiT monoT D C h6 hD B fixed φ
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  · set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact hcar
+  · set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact hinj
+  · dsimp +instances only [fixed, φ]
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact hnorm
+  · intro x w hw a
+    have monoS : Mono B.i.hom.hom.left := mono_of_isMaximalSplitTorus B.isMaximalSplitTorus
+    have hS := B.isMaximalSplitTorus.isSplitSubtorus.1
+    have hT := hiT.isSplitSubtorus.1
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact @filtration_le_comap_sharpFixer_of_torusFieldRestriction
+          F (inertiaFixedField F) fieldF inferInstance inferInstance G affine B.S T smooth
+          B.i monoS iT f hf monoT hS hT hE
+          (IntegerValuation.order (MaximalUnramified.valuation F)) D x (localFieldOrder F)
+          B.apartment w hw a
+  · unfold MaximalUnramifiedApartmentInjectiveStatement at hInjK
+    let affineK := @unramifiedBuildingDescentReductionAffineHom F fieldF valF topF localF G affine
+    have injective := @hInjK F fieldF valF topF localF (baseChanged F (inertiaFixedField F) G)
+      affineK (buildingData iT hGK hiT D C h6)
+    unfold Function.Injective at injective ⊢
+    dsimp +instances only [buildingData, IntegerValuationBuildingData.Apartment,
+      IntegerValuationBuildingData.ReducedBuilding, IntegerValuationBuildingData.apartmentMap] at injective
+    intro x y h
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact injective h
   · exact exists_satisfiesBuildingAxiom hAx hCh7 B
-  · exact hFix F G hG B.S B.i B.isMaximalSplitTorus T iT f hf hiT D C h6 hD
-  · exact hSpecial F G hG B.S B.i B.isMaximalSplitTorus T iT f hf hiT hE D C h6 B.apartment hcar
+  · unfold UnramifiedGaloisFixedBuildingPointStatement at hFix
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact @hFix F fieldF valF topF localF G hG B.S B.i B.isMaximalSplitTorus T iT f hf
+          hiT D C h6 hD
+  · unfold UnramifiedSpecialPointDescentStatement at hSpecial
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact @hSpecial F fieldF valF topF localF G hG B.S B.i B.isMaximalSplitTorus T iT f hf
+          hiT hE D C h6 B.apartment hcar
 
 end Langlands.Geometry.Building

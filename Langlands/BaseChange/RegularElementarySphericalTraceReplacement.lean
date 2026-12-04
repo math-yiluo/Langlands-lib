@@ -1,4 +1,6 @@
-import Langlands.BaseChange.CommonShintaniLiftNonvanishing
+import Langlands.BaseChange.SigmaIntertwinerSchur
+import Langlands.JacquetLanglands.PadicSquareIntegrabilityComparison
+import Langlands.Representation.Classification.GenericEllipticCharacter
 import Langlands.BaseChange.RegularElementaryNormalizedJacquet
 import Langlands.BaseChange.SphericalTraceReplacementOfJacquetData
 import Langlands.BaseChange.UnramifiedGenericSigmaNormalizationStatement

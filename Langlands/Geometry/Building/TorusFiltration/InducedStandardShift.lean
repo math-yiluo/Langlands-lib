@@ -17,8 +17,7 @@ open scoped CategoryTheory.MonObj NNReal TensorProduct
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1800000
-set_option synthInstance.maxHeartbeats 200000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4000
 set_option quotPrecheck false
 
@@ -42,6 +41,24 @@ omit [IsLocalRing A] in
 private theorem modelWithGenericIso_integralPoints :
     (modelWithGenericIso N d).integralPoints = N.integralPoints.map (rationalPoints.map d.hom) :=
   (modelWithGenericIso_iso N d).map_integralPoints.symm
+
+omit [IsLocalRing A] in
+/-- The transported integral points are detected by the inverse map on rational points. -/
+private theorem mem_modelWithGenericIso_integralPoints (x : rationalPoints H) :
+    x ∈ (modelWithGenericIso N d).integralPoints ↔
+      rationalPoints.map d.inv x ∈ N.integralPoints := by
+  rw [modelWithGenericIso_integralPoints]
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    have roundTrip : rationalPoints.map d.inv (rationalPoints.map d.hom y) = y := by
+      simp only [rationalPoints.map_apply, Category.assoc, ← Grp.comp_hom_hom,
+        d.hom_inv_id, Grp.id_hom_hom, Category.comp_id]
+    rw [roundTrip]
+    exact hy
+  · intro hx
+    exact ⟨rationalPoints.map d.inv x, hx, by
+      simp only [rationalPoints.map_apply, Category.assoc, ← Grp.comp_hom_hom,
+        d.inv_hom_id, Grp.id_hom_hom, Category.comp_id]⟩
 
 private theorem modelWithGenericIso_congruenceSubgroup :
     (modelWithGenericIso N d).congruenceSubgroup =
@@ -124,7 +141,196 @@ private theorem characterCongruence_map_iso
   simp only [rationalPoints.map_apply, Category.assoc, ← Grp.comp_hom_hom, d.inv_hom_id,
     Grp.id_hom_hom, Category.comp_id]
 
-set_option maxHeartbeats 4000000 in
+/-- The inclusion into the separable closure does not change the valuation of a
+    coordinate when an intermediate field is presented inside the splitting field. -/
+private theorem intermediateValuation_equivMap
+    (L : IntermediateField K Ω) (E : IntermediateField K L) (x : E) :
+    intermediateValuation F (E.map (IsScalarTower.toAlgHom K L Ω))
+      (E.equivMap (IsScalarTower.toAlgHom K L Ω) x) =
+        intermediateValuation F L (algebraMap E L x) := rfl
+
+section CoefficientModel
+
+variable {L : IntermediateField (inertiaFixedField F) (SeparableClosure F)}
+  [FiniteDimensional (inertiaFixedField F) L] [IsGalois (inertiaFixedField F) L]
+  {I : Type u} [Fintype I] [DecidableEq I] (E : I → IntermediateField (inertiaFixedField F) L)
+
+local notation "LtoOmega" => IsScalarTower.toAlgHom K L Ω
+/-- The splitting-field factors mapped into the separable closure. -/
+private abbrev mappedFields : I → IntermediateField K Ω := fun i => (E i).map LtoOmega
+
+local notation "D" => mappedFields F E
+local notation "B₁" => (∀ i, E i)
+local notation "B₂" => (∀ i : I, D i)
+
+private local instance splittingFactorAlgebra : ∀ i, Algebra K (E i) :=
+  fun i => (E i).toSubalgebra.algebra
+private local instance splittingFactorModule : ∀ i, Module K (E i) :=
+  fun i => @Algebra.toModule _ _ _ _ (E i).toSubalgebra.algebra
+private local instance splittingFactorSMul : ∀ i, SMul K (E i) :=
+  fun i => (E i).toSubalgebra.algebra.toSMul
+private local instance splittingFactorFinite : ∀ i, FiniteDimensional K (E i) :=
+  fun i => IntermediateField.finiteDimensional_left (E i)
+private local instance splittingProductAlgebra : Algebra K B₁ := Pi.algebra _ _
+private local instance splittingProductModule : Module K B₁ := Algebra.toModule
+private local instance splittingProductFinite : Module.Finite K B₁ := Module.Finite.pi
+private local instance splittingProductProjective : Module.Projective K B₁ :=
+  Module.Projective.of_basis (Module.Basis.ofVectorSpace K B₁)
+
+private local instance mappedFactorAlgebra : ∀ i : I, Algebra K (D i) :=
+  fun i => (D i).toSubalgebra.algebra
+private local instance mappedFactorModule : ∀ i : I, Module K (D i) :=
+  fun i => @Algebra.toModule _ _ _ _ (D i).toSubalgebra.algebra
+private local instance mappedFactorSMul : ∀ i : I, SMul K (D i) :=
+  fun i => (D i).toSubalgebra.algebra.toSMul
+private local instance mappedFactorFinite : ∀ i : I, FiniteDimensional K (D i) :=
+  fun i => Module.Finite.equiv ((E i).equivMap LtoOmega).toLinearEquiv
+private local instance mappedProductAlgebra : Algebra K B₂ := Pi.algebra _ _
+private local instance mappedProductModule : Module K B₂ := Algebra.toModule
+private local instance mappedProductFinite : Module.Finite K B₂ := Module.Finite.pi
+private local instance mappedProductProjective : Module.Projective K B₂ :=
+  Module.Projective.of_basis (Module.Basis.ofVectorSpace K B₂)
+
+local notation "W₁" => WeilGm.commGroupScheme (CommRingCat.of K) B₁
+local notation "W₂" => WeilGm.commGroupScheme (CommRingCat.of K) B₂
+
+private def coefficientEquiv : B₁ ≃ₐ[K] B₂ :=
+  AlgEquiv.piCongrRight (fun i => (E i).equivMap LtoOmega)
+
+private def mappedDepthModel (s : ℝ≥0) : IntegralModel O K (W₂).toGrp := by
+  have model := depthModel F D s
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact model
+
+omit [IsGalois (inertiaFixedField F) L] [DecidableEq I] in
+private theorem mappedDepthModel_zero_of_coordinates (z : rationalPoints (W₂).toGrp)
+    (hz : ∀ i, intermediateValuation F (D i) ((WeilGm.rationalUnitsEquiv K B₂ z).val i) = 1) :
+    z ∈ (mappedDepthModel F E 0).integralPoints := by
+  have member := @mem_depthModel_zero_of_coordinate_valuation F
+    ‹Field F› ‹ValuativeRel F› ‹TopologicalSpace F› ‹IsNonarchimedeanLocalField F› I
+    ‹Fintype I› D (fun i => inferInstance)
+  dsimp only [mappedDepthModel, id]
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact member z hz
+
+omit [IsGalois (inertiaFixedField F) L] [DecidableEq I] in
+private theorem mappedDepthModel_integralPoints_positive (s : ℝ≥0) (hs : 0 < s) :
+    (mappedDepthModel F E s).integralPoints = localGeometricCharacterCongruence F W₂ s := by
+  have positive := depthModel_integralPoints_positive F D s hs
+  dsimp only [mappedDepthModel, id]
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact positive
+
+omit [IsGalois (inertiaFixedField F) L] [DecidableEq I] in
+private theorem mappedDepthModel_congruenceSubgroup (s : ℝ≥0) :
+    (mappedDepthModel F E s).congruenceSubgroup = (mappedDepthModel F E (s + 1)).integralPoints := by
+  have step := depthModel_congruenceSubgroup F D s
+  dsimp only [mappedDepthModel, id]
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact step
+
+omit [IsGalois (inertiaFixedField F) L] [DecidableEq I] in
+private theorem mappedDepthModel_smooth (s : ℝ≥0) : (mappedDepthModel F E s).IsSmooth := by
+  have smooth := depthModel_smooth F D s
+  dsimp only [mappedDepthModel, id]
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact smooth
+
+/-- A point in the character kernel gives a depth-zero integral point after
+    mapping each splitting-field coefficient into the separable closure. -/
+private theorem map_mem_depthModel_zero_of_characterValuationKernel
+    (y : rationalPoints (W₁).toGrp)
+    (hy : y ∈ characterValuationKernel (fixedFieldValuation F) (W₁).toGrp) :
+    rationalPoints.map (WeilGm.congrIso (coefficientEquiv F E)).hom y ∈
+      (mappedDepthModel F E 0).integralPoints := by
+  let eB := coefficientEquiv F E
+  let z : rationalPoints (W₂).toGrp := rationalPoints.map (WeilGm.congrIso eB).hom y
+  have unitValuation (i : I) :
+      intermediateValuation F (D i) ((WeilGm.rationalUnitsEquiv K B₂ z).val i) = 1 := by
+    let w : E i := (WeilGm.rationalUnitsEquiv K B₁ y).val i
+    have hv := WeilGm.product_coordinate_valuation_eq_one_of_mem K L E
+      (fixedFieldValuation F) (intermediateValuation F L)
+      (intermediateValuation_conjugate F L) y hy i
+    dsimp only [MulEquiv.piUnits, MulEquiv.coe_mk, Equiv.coe_fn_mk] at hv
+    have hcoord := congrFun (rationalUnitsEquiv_congrIso eB y) i
+    change (WeilGm.rationalUnitsEquiv K B₂ z).val i = (E i).equivMap LtoOmega w at hcoord
+    have hmap := intermediateValuation_equivMap F L (E i) w
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances
+        exact (congrArg (intermediateValuation F (D i)) hcoord).trans (hmap.trans hv)
+  set_option backward.isDefEq.respectTransparency true in
+    with_reducible_and_instances exact mappedDepthModel_zero_of_coordinates F E z unitValuation
+
+/-- A product presentation over an embedded splitting field gives smooth
+    models realizing both the standard term and its first congruence. -/
+private theorem exists_inducedStandardModel_of_weilProduct
+    (R : CommGroupScheme (Spec (CommRingCat.of K))) [IsAffine R.X.left]
+    (hR : IsInducedTorus R) (hL : IsSplitTorus (GaloisPointComparison.baseChanged K L R.toGrp))
+    (e : R ≅ W₁) (r : ℝ≥0) :
+    ∃ N : IntegralModel O K R.toGrp, N.IsSmooth ∧
+      N.integralPoints = localTorusFiltration F R hR.isTorus r ∧
+      N.congruenceSubgroup = localTorusFiltration F R hR.isTorus (r + 1) := by
+  let eB := coefficientEquiv F E
+  let e' : R ≅ W₂ := e ≪≫ WeilGm.commCongrIso eB
+  let d : (W₂).toGrp ≅ R.toGrp :=
+    { hom := CommGroupScheme.groupHom e'.inv
+      inv := CommGroupScheme.groupHom e'.hom
+      hom_inv_id := congrArg CommGroupScheme.groupHom e'.inv_hom_id
+      inv_hom_id := congrArg CommGroupScheme.groupHom e'.hom_inv_id }
+  let P (s : ℝ≥0) := mappedDepthModel F E s
+  let N (s : ℝ≥0) := modelWithGenericIso (P s) d
+  have hzero : (N 0).integralPoints = localTorusFiltration F R hR.isTorus 0 := by
+    rw [localTorusFiltration_zero F L R hR.isTorus hL, inducedTorusIwahori F R L hL hR]
+    apply le_antisymm
+    · rw [← characterValuationKernel_eq_of_isEquiv (MaximalUnramified.valuation_isEquiv F)]
+      exact (N 0).integralPoints_le_characterValuationKernel fun a =>
+        ((MaximalUnramified.valuation_isEquiv F).le_one_iff_le_one).mpr a.property
+    · intro x hx
+      let y : rationalPoints (W₁).toGrp := rationalPoints.map (CommGroupScheme.groupHom e.hom) x
+      have hy : y ∈ characterValuationKernel (fixedFieldValuation F) (W₁).toGrp :=
+        map_characterValuationKernel_le (fixedFieldValuation F)
+          (CommGroupScheme.groupHom e.hom) ⟨x, hx, rfl⟩
+      let z : rationalPoints (W₂).toGrp := rationalPoints.map (WeilGm.congrIso eB).hom y
+      have hz : z ∈ (P 0).integralPoints :=
+        map_mem_depthModel_zero_of_characterValuationKernel F E y hy
+      have hzi : z = rationalPoints.map d.inv x := by
+        change (x ≫ (CommGroupScheme.groupHom e.hom).hom.hom) ≫
+          (CommGroupScheme.groupHom (WeilGm.commCongrIso eB).hom).hom.hom =
+            x ≫ (CommGroupScheme.groupHom (e.hom ≫ (WeilGm.commCongrIso eB).hom)).hom.hom
+        rw [comp_groupHom_comp]
+      have hz' : rationalPoints.map d.inv x ∈ (P 0).integralPoints :=
+        Eq.mp (congrArg (fun t : rationalPoints (W₂).toGrp => t ∈ (P 0).integralPoints) hzi) hz
+      have transported := (mem_modelWithGenericIso_integralPoints (P 0) d x).mpr hz'
+      set_option backward.isDefEq.respectTransparency true in
+        with_reducible_and_instances exact transported
+  have hpoints (s : ℝ≥0) : (N s).integralPoints = localTorusFiltration F R hR.isTorus s := by
+    by_cases hs : s = 0
+    · subst s
+      exact hzero
+    · have hs' := pos_of_ne_zero hs
+      have transport := modelWithGenericIso_integralPoints (P s) d
+      have positive := mappedDepthModel_integralPoints_positive F E s hs'
+      have mapped := congrArg (fun U : Subgroup (rationalPoints (W₂).toGrp) =>
+        U.map (rationalPoints.map d.hom)) positive
+      have geometric := characterCongruence_map_iso F d s
+      have standard := localTorusFiltration_eq_geometric_of_induced F R hR hs'
+      set_option backward.isDefEq.respectTransparency true in
+        with_reducible_and_instances exact transport.trans (mapped.trans (geometric.trans standard.symm))
+  have shift : (N r).congruenceSubgroup = (N (r + 1)).integralPoints := by
+    have transport := modelWithGenericIso_congruenceSubgroup (P r) d
+    have step := mappedDepthModel_congruenceSubgroup F E r
+    have mapped := congrArg (fun U : Subgroup (rationalPoints (W₂).toGrp) =>
+      U.map (rationalPoints.map d.hom)) step
+    have transported := modelWithGenericIso_integralPoints (P (r + 1)) d
+    set_option backward.isDefEq.respectTransparency true in
+      with_reducible_and_instances exact transport.trans (mapped.trans transported.symm)
+  have smooth : (N r).IsSmooth := by
+    change (P r).IsSmooth
+    exact mappedDepthModel_smooth F E r
+  exact ⟨N r, smooth, hpoints r, shift.trans (hpoints (r + 1))⟩
+
+end CoefficientModel
+
 private theorem exists_inducedStandardModel
     (R : CommGroupScheme (Spec (CommRingCat.of K))) [IsAffine R.X.left]
     (hR : IsInducedTorus R) (r : ℝ≥0) :
@@ -137,101 +343,31 @@ private theorem exists_inducedStandardModel
   let I := ULift.{u} (Fin n)
   let q : I ≃ Fin n := Equiv.ulift
   let E' (i : I) : IntermediateField K S.L := E (q i)
-  let LtoOmega := IsScalarTower.toAlgHom K S.L Ω
-  let D (i : I) : IntermediateField K Ω := (E' i).map LtoOmega
-  let j (i : I) : E' i ≃ₐ[K] D i := (E' i).equivMap LtoOmega
   let : ∀ i, Algebra K (E i) := fun i => (E i).toSubalgebra.algebra
   let : ∀ i, Module K (E i) := fun i => @Algebra.toModule _ _ _ _ (E i).toSubalgebra.algebra
   let : ∀ i, SMul K (E i) := fun i => (E i).toSubalgebra.algebra.toSMul
   let : ∀ i, Algebra K (E' i) := fun i => (E' i).toSubalgebra.algebra
   let : ∀ i, Module K (E' i) := fun i => @Algebra.toModule _ _ _ _ (E' i).toSubalgebra.algebra
   let : ∀ i, SMul K (E' i) := fun i => (E' i).toSubalgebra.algebra.toSMul
-  let : ∀ i, Algebra K (D i) := fun i => (D i).toSubalgebra.algebra
-  let : ∀ i, Module K (D i) := fun i => @Algebra.toModule _ _ _ _ (D i).toSubalgebra.algebra
-  let : ∀ i, SMul K (D i) := fun i => (D i).toSubalgebra.algebra.toSMul
   let B₀ := ∀ i, E i
   let B₁ := ∀ i, E' i
-  let B₂ := ∀ i, D i
   let A₀ : Algebra K B₀ := Pi.algebra _ _
   let A₁ : Algebra K B₁ := Pi.algebra _ _
-  let A₂ : Algebra K B₂ := Pi.algebra _ _
   let : Module K B₀ := @Algebra.toModule _ _ _ _ A₀
   let : Module K B₁ := @Algebra.toModule _ _ _ _ A₁
-  let : Module K B₂ := @Algebra.toModule _ _ _ _ A₂
   let : SMul K B₀ := A₀.toSMul
   let : SMul K B₁ := A₁.toSMul
-  let : SMul K B₂ := A₂.toSMul
   let : ∀ i, FiniteDimensional K (E i) := fun i => IntermediateField.finiteDimensional_left (E i)
   let : ∀ i, FiniteDimensional K (E' i) := fun i => IntermediateField.finiteDimensional_left (E' i)
-  let : ∀ i, FiniteDimensional K (D i) := fun i => Module.Finite.equiv (j i).toLinearEquiv
   let : Module.Finite K B₀ := Module.Finite.pi
   let : Module.Finite K B₁ := Module.Finite.pi
-  let : Module.Finite K B₂ := Module.Finite.pi
   let : Module.Projective K B₀ := Module.Projective.of_basis (Module.Basis.ofVectorSpace K B₀)
   let : Module.Projective K B₁ := Module.Projective.of_basis (Module.Basis.ofVectorSpace K B₁)
-  let : Module.Projective K B₂ := Module.Projective.of_basis (Module.Basis.ofVectorSpace K B₂)
   let : Algebra K (∀ i : I, E (q i)) := A₁
   let reindex : B₀ ≃ₐ[K] B₁ := (AlgEquiv.piCongrLeft K (fun i : Fin n => E i) q).symm
-  let eB : B₁ ≃ₐ[K] B₂ := AlgEquiv.piCongrRight j
   let W₁ := WeilGm.commGroupScheme (CommRingCat.of K) B₁
-  let W₂ := WeilGm.commGroupScheme (CommRingCat.of K) B₂
   let e₁ : R ≅ W₁ := e ≪≫ WeilGm.commCongrIso reindex
-  let e₂ : R ≅ W₂ := e₁ ≪≫ WeilGm.commCongrIso eB
-  let d : W₂.toGrp ≅ R.toGrp :=
-    { hom := CommGroupScheme.groupHom e₂.inv
-      inv := CommGroupScheme.groupHom e₂.hom
-      hom_inv_id := congrArg CommGroupScheme.groupHom e₂.inv_hom_id
-      inv_hom_id := congrArg CommGroupScheme.groupHom e₂.hom_inv_id }
-  let P (s : ℝ≥0) := depthModel F D s
-  let N (s : ℝ≥0) := modelWithGenericIso (P s) d
-  have hpoints (s : ℝ≥0) : (N s).integralPoints = localTorusFiltration F R hR.isTorus s := by
-    by_cases hs : s = 0
-    · subst s
-      rw [localTorusFiltration_zero F S.L R hR.isTorus S.splits,
-        inducedTorusIwahori F R S.L S.splits hR]
-      apply le_antisymm
-      · rw [← characterValuationKernel_eq_of_isEquiv (MaximalUnramified.valuation_isEquiv F)]
-        exact (N 0).integralPoints_le_characterValuationKernel fun a =>
-          ((MaximalUnramified.valuation_isEquiv F).le_one_iff_le_one).mpr a.property
-      · intro x hx
-        let y := rationalPoints.map (CommGroupScheme.groupHom e₁.hom) x
-        have hy : y ∈ characterValuationKernel (fixedFieldValuation F) W₁.toGrp :=
-          map_characterValuationKernel_le (fixedFieldValuation F)
-            (CommGroupScheme.groupHom e₁.hom) ⟨x, hx, rfl⟩
-        let z := rationalPoints.map (WeilGm.congrIso eB).hom y
-        have hz (i : I) :
-            intermediateValuation F (D i) ((WeilGm.rationalUnitsEquiv K B₂ z).val i) = 1 := by
-          have h := WeilGm.product_coordinate_valuation_eq_one_of_mem K S.L E'
-            (fixedFieldValuation F) (intermediateValuation F S.L)
-            (intermediateValuation_conjugate F S.L) y hy i
-          have hval := congrFun (rationalUnitsEquiv_congrIso eB y) i
-          change (WeilGm.rationalUnitsEquiv K B₂ z).val i =
-            j i ((WeilGm.rationalUnitsEquiv K B₁ y).val i) at hval
-          rw [hval]
-          exact h
-        have hz₀ : z ∈ (P 0).integralPoints :=
-          mem_depthModel_zero_of_coordinate_valuation F D z hz
-        change x ∈ (modelWithGenericIso (P 0) d).integralPoints
-        rw [modelWithGenericIso_integralPoints]
-        refine ⟨z, hz₀, ?_⟩
-        have hzi : z = rationalPoints.map d.inv x := by
-          change (x ≫ (CommGroupScheme.groupHom e₁.hom).hom.hom) ≫
-            (CommGroupScheme.groupHom (WeilGm.commCongrIso eB).hom).hom.hom =
-              x ≫ (CommGroupScheme.groupHom (e₁.hom ≫ (WeilGm.commCongrIso eB).hom)).hom.hom
-          rw [comp_groupHom_comp]
-        rw [hzi]
-        simp only [rationalPoints.map_apply, Category.assoc, ← Grp.comp_hom_hom, d.inv_hom_id,
-          Grp.id_hom_hom, Category.comp_id]
-    · have hs' := pos_of_ne_zero hs
-      change (modelWithGenericIso (depthModel F D s) d).integralPoints = _
-      rw [modelWithGenericIso_integralPoints, depthModel_integralPoints_positive F D s hs',
-        localTorusFiltration_eq_geometric_of_induced F R hR hs']
-      exact characterCongruence_map_iso F d s
-  refine ⟨N r, depthModel_smooth F D r, hpoints r, ?_⟩
-  change (modelWithGenericIso (depthModel F D r) d).congruenceSubgroup = _
-  rw [modelWithGenericIso_congruenceSubgroup, depthModel_congruenceSubgroup,
-    ← modelWithGenericIso_integralPoints]
-  exact hpoints (r + 1)
+  exact exists_inducedStandardModel_of_weilProduct F E' R hR S.splits e₁ r
 
 private theorem congruenceSubgroup_le_of_integralPoints_le
     {R : CommGroupScheme (Spec (CommRingCat.of K))} {M N : IntegralModel O K R.toGrp}

@@ -8,7 +8,7 @@ import Langlands.Representation.Plancherel.RationalUnitaryCompactFactorization
 
 noncomputable section
 
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4096
 set_option quotPrecheck false
 set_option hygiene false
@@ -91,32 +91,69 @@ private theorem exists_boundModel_of_clearing
 
 end BoundTransfer
 
+/-- Compare two scalar multiples of linear maps one component at a time. -/
+private theorem smul_eq_of_parts {V W : Type*} [AddCommMonoid V] [Module ℂ V]
+    [AddCommMonoid W] [Module ℂ W] {c c' : ℂ} {F F' G G' : V →ₗ[ℂ] W}
+    (hc : c = c') (hF : F = F') (hG : G = G') (h : c' • F' = G') : c • F = G := by
+  subst hc hF hG
+  exact h
+
+/-- Scalar multiples of linear maps agree when their scalars and maps agree. -/
+private theorem smul_congr_parts {V W : Type*} [AddCommMonoid V] [Module ℂ V]
+    [AddCommMonoid W] [Module ℂ W] {c c' : ℂ} {F F' : V →ₗ[ℂ] W}
+    (hc : c = c') (hF : F = F') : c • F = c' • F' := by
+  subst hc hF
+  rfl
+
+private theorem tensor_eq_of_factorizations
+    {U₀ V₀ U₁ V₁ U₂ V₂ U₃ V₃ : Type*}
+    [AddCommMonoid U₀] [Module ℂ U₀] [AddCommMonoid V₀] [Module ℂ V₀]
+    [AddCommMonoid U₁] [Module ℂ U₁] [AddCommMonoid V₁] [Module ℂ V₁]
+    [AddCommMonoid U₂] [Module ℂ U₂] [AddCommMonoid V₂] [Module ℂ V₂]
+    [AddCommMonoid U₃] [Module ℂ U₃] [AddCommMonoid V₃] [Module ℂ V₃]
+    {P : U₀ →ₗ[ℂ] U₁} {Q : V₀ →ₗ[ℂ] V₁}
+    {J : U₁ →ₗ[ℂ] U₂} {J' : V₁ →ₗ[ℂ] V₂}
+    {R : U₂ →ₗ[ℂ] U₃} {R' : V₂ →ₗ[ℂ] V₃}
+    {F₁ : U₀ →ₗ[ℂ] U₃} {F₂ : V₀ →ₗ[ℂ] V₃}
+    (hF₁ : F₁ = R ∘ₗ J ∘ₗ P) (hF₂ : F₂ = R' ∘ₗ J' ∘ₗ Q) :
+    TensorProduct.map F₁ F₂ =
+      TensorProduct.map R R' ∘ₗ TensorProduct.map J J' ∘ₗ TensorProduct.map P Q := by
+  simp only [hF₁, hF₂, TensorProduct.map_comp]
+
+private theorem weighted_comp_eq_of_factorizations
+    {Src U₀ U₁ U₂ U₃ Tgt : Type*}
+    [AddCommMonoid Src] [Module ℂ Src] [AddCommMonoid Tgt] [Module ℂ Tgt]
+    [AddCommMonoid U₀] [Module ℂ U₀] [AddCommMonoid U₁] [Module ℂ U₁]
+    [AddCommMonoid U₂] [Module ℂ U₂] [AddCommMonoid U₃] [Module ℂ U₃]
+    {e : Src →ₗ[ℂ] U₀} {target : U₃ →ₗ[ℂ] Tgt}
+    {P : U₀ →ₗ[ℂ] U₁} {J : U₁ →ₗ[ℂ] U₂} {R : U₂ →ₗ[ℂ] U₃} {M M' : U₀ →ₗ[ℂ] U₃}
+    {C : Src →ₗ[ℂ] Tgt} {c : ℂ}
+    (hC : C = c • (target ∘ₗ M ∘ₗ e)) (hM : M' = R ∘ₗ J ∘ₗ P) (hTensor : M = M') :
+    C = (target ∘ₗ R) ∘ₗ (c • J) ∘ₗ (P ∘ₗ e) := by
+  subst hTensor
+  simp only [hC, hM, LinearMap.comp_assoc, LinearMap.smul_comp, LinearMap.comp_smul]
+
+private theorem clears_of_factorized_family
+    {Src U W Tgt : Type*}
+    [AddCommMonoid Src] [Module ℂ Src] [AddCommMonoid Tgt] [Module ℂ Tgt]
+    [AddCommMonoid U] [Module ℂ U] [AddCommMonoid W] [Module ℂ W]
+    {C : Src →ₗ[ℂ] Tgt} {P : Src →ₗ[ℂ] U} {R : W →ₗ[ℂ] Tgt} {N J J' : U →ₗ[ℂ] W}
+    {b : ℂ} (hC : C = R ∘ₗ J ∘ₗ P) (hN : N = b • J')
+    (input : Src →ₗ[ℂ] U) (output : W →ₗ[ℂ] Tgt)
+    (hInput : P = input) (hMiddle : J = J') (hOutput : R = output) :
+    b • C = output ∘ₗ N ∘ₗ input := by
+  simp only [hC, hN, hInput, hMiddle, hOutput, LinearMap.smul_comp, LinearMap.comp_smul]
+
+private theorem tensor_map_congr_parts
+    {U₁ V₁ U₂ V₂ : Type*}
+    [AddCommMonoid U₁] [Module ℂ U₁] [AddCommMonoid V₁] [Module ℂ V₁]
+    [AddCommMonoid U₂] [Module ℂ U₂] [AddCommMonoid V₂] [Module ℂ V₂]
+    {P P' : U₁ →ₗ[ℂ] U₂} {Q Q' : V₁ →ₗ[ℂ] V₂} (hp : P = P') (hq : Q = Q') :
+    TensorProduct.map P Q = TensorProduct.map P' Q' :=
+  congrArg₂ TensorProduct.map hp hq
+
 attribute [local instance] factorCompactAmbientAffine factorCompactLeviAffineHom
   factorCompactLeviAffine factorCompactLeviFiniteType
-
-attribute [local instance]
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarIsAffine
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarTopologicalSpace
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarT2Space
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarIsTopologicalGroup
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarT2Space2
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarLocallyCompactSpace
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarNonarchimedeanGroup
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarSecondCountableTopology
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarSecondCountableTopology2
-  DynamicOppositeCanonicalScalar.centralizerClosedImmersion
-  DynamicOppositeCanonicalScalar.centralizerAffine
-  DynamicOppositeCanonicalScalar.centralizerFiniteType
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarTopologicalSpace2
-  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarNonarchimedeanGroup2
-  ActualCommonLeviV3.leviLocallyCompact ActualCommonLeviV3.leviMeasurable ActualCommonLeviV3.leviBorel
-
-variable (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
-  (hν : IsGenericCocharacter i ν) (I I' : Finset (SimpleRoot i ν))
-  {ζ : cocharacterLattice T} (hζ : IsStandardCocharacter i ν (rootSet i ν I) ζ)
-  {ζ' : cocharacterLattice T} (hζ' : IsStandardCocharacter i ν (rootSet i ν I') ζ')
-  (n : normalizerPoints i)
-  (hn : conjugatedLevi i ν (rootSet i ν I) n ≤ standardLevi i ν (rootSet i ν I'))
 
 local notation "M₀" => Standard.leviScheme i ν (rootSet i ν I)
 local notation "M" => RationalPointFamily.levi i ν I
@@ -138,24 +175,6 @@ local notation "X" => unramifiedCharacters ν₀
 local notation "Z" => unramifiedCharacters (normCharacters χ)
 local notation "Reg" => unramifiedRegularFunctions (normCharacters χ)
 local notation "Φ" => unramifiedCharactersHomeomorph (leviRationalPointHomeomorph i ν I) ν₀
-
-attribute [local instance] factorCompactPointTopology ActualCommonLeviV3.ambientMeasurable
-  ActualCommonLeviV3.ambientBorel
-
-attribute [local instance]
-  DynamicCommonLeviContinuation.radicalMeasurable DynamicCommonLeviContinuation.radicalBorel
-  DynamicCommonLeviContinuation.intersectionMeasurable DynamicCommonLeviContinuation.intersectionBorel
-  DynamicCommonLeviContinuation.quotientMeasurable DynamicCommonLeviContinuation.quotientBorel
-
-variable (K : OpenSubgroup (rationalPoints G)) (hK : IsCompact (K : Set (rationalPoints G)))
-  (hRefl : RelativeRootReflectionExistenceStatement.{u})
-  (hCST : CentralSplitTorusCharacterStatement.{u})
-  (hPK : IsIwasawaPair (standardParabolicPoints i ν ∅) (K : Subgroup (rationalPoints G)))
-  (π : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := M))
-  (PG : DynamicInducedOrbit.DensityPackage i ζ hRefl hCST hG (SmoothRep.pullback eG π.obj))
-  (PM : LowerDensityPackage hG hi hν I I' hζ n hn π hRefl hCST)
-  (hN : CommonCompactNormalization hG hi hν I I' hζ n hn K hRefl hCST π PG PM)
-
 local notation "B" => π.obj
 local notation "A" => conjugateRepresentation χG m (SmoothRep.pullback eG B)
 local notation "Vertex" => GalleryVertex χ
@@ -184,11 +203,64 @@ local notation "A₀" => weightedCompactFamily hG hi hν I I' hζ hζ' n hn K hK
 local notation "W₀" => ProductInducedCompactPicture
   (isSemidirectDecomposition_standard hG hi hν (rootSet_subset i ν I)) K B
 local notation "Wₛ" => ProductInducedCompactPicture (decomposition χs) K' (SmoothRep.pullback (eₛ).symm B)
-
 local notation "V[" v "]" => CompactInductionPicture
   (commonDecomposition χ (v : Vertex).val (v : Vertex).property) K A
 local notation "D[" v "]" => CompactInductionPicture
   (commonDecomposition χ (v : Vertex).val (v : Vertex).property) K (A).contragredient
+local notation "Input" => weightedCCompactInput hG hi hν I I' hζ hζ' n hn K hK hPK π
+local notation "Output" => weightedCCompactOutput hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM
+local notation "Datum[" v "," w "]" => GenericComparisonData χ hG K hK
+  (v : Vertex).val (v : Vertex).property (iw v) (w : Vertex).val (w : Vertex).property (iw w) A
+local notation "Locus[" d "," v "," w "]" => genericLocus χ hG K hK (v : Vertex).val
+  (v : Vertex).property (iw v) (w : Vertex).val (w : Vertex).property (iw w) A (d).forward (d).reverse
+local notation "N[" a "]" => galleryWeightedNumerator χ hG A K hK iw p y θ x g₀ a
+local notation "B[" d "]" => galleryWeightedDenominator χ hG A K hK iw p y θ x g₀ d
+local notation "Ex" => compactNormModel χ hG A K hK (x).val (x).property (iw x) bForm
+local notation "Ey" => compactNormModel χ hG (A).contragredient K hK (y).val (y).property (iw y)
+  (dualInvariantForm bForm (compactOpenCofinal_of_nonarchimedean (levi χ)) hsq.1)
+local notation "Ω" => (Φ) ⁻¹' interior D₀
+local notation "Family" => fun z : (Ω : Set X) => A₀ ⟨(Φ) z.val, interior_subset z.property⟩
+
+attribute [local instance]
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarIsAffine
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarTopologicalSpace
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarT2Space
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarIsTopologicalGroup
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarT2Space2
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarLocallyCompactSpace
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarNonarchimedeanGroup
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarSecondCountableTopology
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarSecondCountableTopology2
+  DynamicOppositeCanonicalScalar.centralizerClosedImmersion
+  DynamicOppositeCanonicalScalar.centralizerAffine
+  DynamicOppositeCanonicalScalar.centralizerFiniteType
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarTopologicalSpace2
+  DynamicOppositeCanonicalScalar.dynamicOppositeCanonicalScalarNonarchimedeanGroup2
+  ActualCommonLeviV3.leviLocallyCompact ActualCommonLeviV3.leviMeasurable ActualCommonLeviV3.leviBorel
+
+attribute [local instance] factorCompactPointTopology ActualCommonLeviV3.ambientMeasurable
+  ActualCommonLeviV3.ambientBorel
+
+variable (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i)
+  (hν : IsGenericCocharacter i ν) (I I' : Finset (SimpleRoot i ν))
+  {ζ : cocharacterLattice T} (hζ : IsStandardCocharacter i ν (rootSet i ν I) ζ)
+  {ζ' : cocharacterLattice T} (hζ' : IsStandardCocharacter i ν (rootSet i ν I') ζ')
+  (n : normalizerPoints i)
+  (hn : conjugatedLevi i ν (rootSet i ν I) n ≤ standardLevi i ν (rootSet i ν I'))
+
+attribute [local instance]
+  DynamicCommonLeviContinuation.radicalMeasurable DynamicCommonLeviContinuation.radicalBorel
+  DynamicCommonLeviContinuation.intersectionMeasurable DynamicCommonLeviContinuation.intersectionBorel
+  DynamicCommonLeviContinuation.quotientMeasurable DynamicCommonLeviContinuation.quotientBorel
+
+variable (K : OpenSubgroup (rationalPoints G)) (hK : IsCompact (K : Set (rationalPoints G)))
+  (hRefl : RelativeRootReflectionExistenceStatement.{u})
+  (hCST : CentralSplitTorusCharacterStatement.{u})
+  (hPK : IsIwasawaPair (standardParabolicPoints i ν ∅) (K : Subgroup (rationalPoints G)))
+  (π : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := M))
+  (PG : DynamicInducedOrbit.DensityPackage i ζ hRefl hCST hG (SmoothRep.pullback eG π.obj))
+  (PM : LowerDensityPackage hG hi hν I I' hζ n hn π hRefl hCST)
+  (hN : CommonCompactNormalization hG hi hν I I' hζ n hn K hRefl hCST π PG PM)
 
 include hN in
 private theorem lowerK_mapsTo : ∀ k : K', ι (k : rationalPoints H) ∈ K := by
@@ -203,9 +275,6 @@ private def weightedCCompactInput (z : X) : W₀ →ₗ[ℂ] (V[θ] ⊗[ℂ] D[�
 
 private def weightedCCompactOutput : (V[x] ⊗[ℂ] D[y]) →ₗ[ℂ] Wₛ :=
   FT ∘ₗ TensorProduct.map (R₊ 1) (R₋ 1)
-
-local notation "Input" => weightedCCompactInput hG hi hν I I' hζ hζ' n hn K hK hPK π
-local notation "Output" => weightedCCompactOutput hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK π PM
 
 private theorem weightedCCompactInput_polynomial :
     IsPolynomialOperatorOn Set.univ (fun z => Input z.val) := by
@@ -236,22 +305,26 @@ private theorem tensorClearingSquare
   simp only [hC, hF₁, hF₂, hN, TensorProduct.map_comp, LinearMap.comp_assoc,
     LinearMap.smul_comp, LinearMap.comp_smul]
 
+private theorem weightedCompactFamily_eq_smul (q : D₀) :
+    A₀ q = (Gδ q * (Lδ q)⁻¹) •
+      cCompactFamily hG hi hν I I' hζ hζ' n hn K hK hCST hPK hK' hPK' B ⟨q.val, q.property.1⟩ := by
+  simp only [weightedCompactFamily, cWeightedCompactFamily, weightedCAmbientDensityValue,
+    weightedCLowerDensityValue]
+
+private theorem smul_eq_of_weight_and_tensor {T : Type*} [SMul ℂ T]
+    {weighted plain tensor : T} {a b : ℂ}
+    (hWeight : weighted = a • plain) (hScalar : a = b) (hTensor : plain = tensor) :
+    weighted = b • tensor :=
+  hWeight.trans (congrArg₂ (· • ·) hScalar hTensor)
+
 variable (iw : ∀ (v : Vertex) (g : rationalPoints G), ∃ p : parabolic v.val, ∃ k : K,
     g = (p : rationalPoints G) * (k : rationalPoints G))
   (p : CompactContinuationSystem χ hG A K hK iw)
 
-local notation "Datum[" v "," w "]" => GenericComparisonData χ hG K hK
-  (v : Vertex).val (v : Vertex).property (iw v) (w : Vertex).val (w : Vertex).property (iw w) A
-
 variable (g₀ : Datum[y,θ]) (g₁ : Datum[x,y])
 
-local notation "Locus[" d "," v "," w "]" => genericLocus χ hG K hK (v : Vertex).val
-  (v : Vertex).property (iw v) (w : Vertex).val (w : Vertex).property (iw w) A (d).forward (d).reverse
-local notation "N[" a "]" => galleryWeightedNumerator χ hG A K hK iw p y θ x g₀ a
-local notation "B[" d "]" => galleryWeightedDenominator χ hG A K hK iw p y θ x g₀ d
-
-set_option maxHeartbeats 5200000 in
-set_option backward.isDefEq.respectTransparency.types false in
+set_option maxHeartbeats 1600000 in
+set_option backward.isDefEq.respectTransparency false in
 private theorem weightedCCompact_clears [Nontrivial A] [Nontrivial (A).contragredient]
     (hadm : (A).IsAdmissible) (a d : Reg) (z : X) (hz : (Φ) z ∈ D₀)
     (hp : (liftParam) z ∈ (p θ x).regularRegion)
@@ -259,9 +332,6 @@ private theorem weightedCCompact_clears [Nontrivial A] [Nontrivial (A).contragre
     (hd : d.val ((liftParam) z) ≠ 0)
     (hw : Gδ ⟨(Φ) z, hz⟩ * (Lδ ⟨(Φ) z, hz⟩)⁻¹ = a.val ((liftParam) z) / d.val ((liftParam) z)) :
     (B[d]).val ((liftParam) z) • A₀ ⟨(Φ) z, hz⟩ = Output ∘ₗ (N[a] ((liftParam) z) ∘ₗ Input z) := by
-  let w : Z := (liftParam) z
-  let Jp : V[θ] →ₗ[ℂ] V[x] := (p θ x).presentation.continuedOperator ⟨w, hp⟩
-  let Jm : D[θ] →ₗ[ℂ] D[y] := (g₀).reverse.presentation.continuedOperator ⟨w⁻¹, hg₀.choose.2⟩
   have hKL := lowerK_mapsTo hG hi hν I I' hζ n hn K hRefl hCST π PG PM hN
   have hT := cCompactFamily_eq_tensor hG hi hν I I' hζ hζ' n hn K hK hCST hPK B K' hK' hPK' z hz.1
   have hDual := cFactorDualConvergence hG hi hν I I' hζ hζ' n hn K hK B z hz.1
@@ -269,16 +339,28 @@ private theorem weightedCCompact_clears [Nontrivial A] [Nontrivial (A).contragre
     hKL iw p g₀ g₁ ⟨z, hz.1.1⟩ hp hg₀ hg₁
   have hB := weightedC_minusFactor_continued hG hi hν I I' hζ hζ' n hn K hK hPK hCST B K' hK' hPK'
     hKL iw g₀ hadm z hDual hg₀
-  have hC : N[a] w = (B[d]).val w • ((a.val w / d.val w) • TensorProduct.map Jp Jm) :=
-    galleryWeightedNumerator_clears χ hG A K hK iw p y θ x g₀ a d w hd hp hg₀.choose.2
-  let c : ℂ := a.val w / d.val w
-  have hWeight : A₀ ⟨(Φ) z, hz⟩ = c •
-      cCompactFamily hG hi hν I I' hζ hζ' n hn K hK hCST hPK hK' hPK' B ⟨(Φ) z, hz.1⟩ := by
-    change (Gδ ⟨(Φ) z, hz⟩ * (Lδ ⟨(Φ) z, hz⟩)⁻¹) • _ = c • _
-    rw [hw]
-  have hWeighted := hWeight.trans (congrArg (fun t : W₀ →ₗ[ℂ] Wₛ => c • t) hT)
-  exact tensorClearingSquare (FS).symm.toLinearMap FT (L₊ z) (L₋ z⁻¹) Jp Jm
-    (R₊ 1) (R₋ 1) ((B[d]).val w) c (N[a] w) (A₀ ⟨(Φ) z, hz⟩) hWeighted hA hB hC
+  have hC := galleryWeightedNumerator_clears χ hG A K hK iw p y θ x g₀ a d ((liftParam) z) hd hp
+    hg₀.choose.2
+  have hWeight := weightedCompactFamily_eq_smul hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK
+    π PG PM hN ⟨(Φ) z, hz⟩
+  have hWeighted := smul_eq_of_weight_and_tensor hWeight hw hT
+  simp only [compactContinuationValue] at hC
+  simp only [RationalOperatorContinuationData.continuedOperator, Subtype.coe_mk] at hA hB
+  have hMaps := tensor_eq_of_factorizations hA hB
+  have hLhs := weighted_comp_eq_of_factorizations hWeighted hMaps rfl
+  have hClear := clears_of_factorized_family hLhs hC (Input z) Output rfl
+    (by
+      refine smul_congr_parts ?hWeight ?hTensor
+      case hWeight => rfl
+      case hTensor =>
+        refine tensor_map_congr_parts ?hPlus ?hMinus
+        case hPlus => exact smul_congr_parts rfl rfl
+        case hMinus => exact smul_congr_parts rfl rfl)
+    rfl
+  refine smul_eq_of_parts ?hc ?hF ?hG hClear
+  case hc => rfl
+  case hF => rfl
+  case hG => rfl
 
 variable (C : Subgroup (levi χ)) [C.Normal] (hC : C ≤ Subgroup.center (levi χ))
   [MeasurableSpace (levi χ ⧸ C)] [BorelSpace (levi χ ⧸ C)]
@@ -289,15 +371,8 @@ variable (C : Subgroup (levi χ)) [C.Normal] (hC : C ≤ Subgroup.center (levi �
   {Tc : CommGroupScheme (Spec (CommRingCat.of F))}
   {sc : Tc.toGrp ⟶ L} (hs : IsSplitComponent sc)
 
-local notation "Ex" => compactNormModel χ hG A K hK (x).val (x).property (iw x) bForm
-local notation "Ey" => compactNormModel χ hG (A).contragredient K hK (y).val (y).property (iw y)
-  (dualInvariantForm bForm (compactOpenCofinal_of_nonarchimedean (levi χ)) hsq.1)
-local notation "Ω" => (Φ) ⁻¹' interior D₀
-local notation "Family" => fun z : (Ω : Set X) => A₀ ⟨(Φ) z.val, interior_subset z.property⟩
-
 include iw p g₀ g₁ hsq hIr hCs bForm hs in
-set_option maxHeartbeats 2400000 in
-set_option backward.isDefEq.respectTransparency.types false in
+set_option backward.isDefEq.respectTransparency false in
 /-- The mixed ambient tensor bound gives one normed lower compact model
 that works for every rational continuation of the actual weighted family. -/
 theorem weightedC_hasClearedUnitaryBound_of_translatedData
@@ -329,8 +404,9 @@ theorem weightedC_hasClearedUnitaryBound_of_translatedData
   have hp : (liftParam) z ∈ (p θ x).regularRegion := hReg.1 θ hθ x hx
   have hClear := weightedCCompact_clears hG hi hν I I' hζ hζ' n hn K hK hRefl hCST hPK
     π PG PM hN iw p g₀ g₁ hsq.1 a d z hzD hp hReg.2.2.1 hReg.2.2.2 hReg.2.1 hWeight
-  change (B[d]).val ((liftParam) z) • A₀ ⟨(Φ) z, hzD⟩ =
-    (Output).comp ((N[a] ((liftParam) z)).comp (Input z))
-  exact hClear
+  refine smul_eq_of_parts ?hc ?hF ?hG hClear
+  case hc => rfl
+  case hF => rfl
+  case hG => rfl
 
 end Langlands.HarishChandraSchwartz.WeakExpansion

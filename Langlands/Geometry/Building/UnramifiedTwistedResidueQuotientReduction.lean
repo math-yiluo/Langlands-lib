@@ -52,7 +52,7 @@ theorem conjModel_integralPointMap {R : Type u} [CommRing R] [IsDomain R]
   rw [h, rationalPoints_map_innerIso]
   rfl
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
 /-- Translating a smooth model whose integral points are `G(K)^0 ∩ G(K)_{g x}` back to the
 apartment point `x`, KP 8.4.12 (through `unramifiedRadicalPreimage_le_zeroFixer_facet`) bounds
 its radical preimage by elements fixing pointwise every translated chamber through `g x`. -/
@@ -106,15 +106,15 @@ theorem radicalPreimage_fixes_facet
         simp only [mul_smul, smul_inv_smul]
     _ = g • B.apartmentMap z := by rw [h4]
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
 /-- Coefficient conjugation preserves the zero subgroup, stated over `inertiaFixedField F`. -/
 theorem rationalConjugate_mem_zeroPoints'
     (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom]
     (E : UnramifiedZeroDatum F (baseChanged F (inertiaFixedField F) G))
     (σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F)
     {p : rationalPoints (baseChanged F (inertiaFixedField F) G)} (hp : p ∈ E.zeroPoints) :
-    rationalConjugate F (inertiaFixedField F) G σ p ∈ E.zeroPoints :=
-  UnramifiedZeroDatum.rationalConjugate_mem_zeroPoints F G E σ hp
+    rationalConjugate F (inertiaFixedField F) G σ p ∈ E.zeroPoints := by
+  with_reducible exact UnramifiedZeroDatum.rationalConjugate_mem_zeroPoints F G E σ (x := p) hp
 
 /-- Twisted conjugation preserves `G(K)^0 ∩ G(K)_y` at a twisted-fixed point `y`. -/
 theorem twisted_mem_zeroPoints_fixer
@@ -143,6 +143,74 @@ theorem twisted_mem_zeroPoints_fixer
   rw [hpy, hty, twistedRationalConjugateAction_apply] at h
   exact h.symm
 
+set_option maxHeartbeats 400000 in
+private theorem reductionKernel_fixes_translatedFacet
+    (hgen : UnramifiedUpstairsRadicalRootGenerationStatement.{u})
+    (B : MaximalUnramified.BuildingData F H) (E : UnramifiedZeroDatum F H)
+    {g : rationalPoints H} {x x₀ : B.Apartment} {y : B.ReducedBuilding}
+    (hx : g • B.apartmentMap x = y) (hcl : x ∈ AffineRootSystem.facetClosure B.affineRoots x₀)
+    (Dm : RelativeComponentModelData (fixedFieldIntegers F) (inertiaFixedField F) H)
+    (hP : Dm.neutral.integralPoints = E.zeroPoints ⊓ B.fixer y)
+    (Q : SpecialFibreQuotientData Dm) (hQ : Q.IsReductiveQuotient) :
+    ∀ p : Dm.neutral.integralPoints, Q.parahoricReduction p = 1 →
+      ((p : rationalPoints H) • ·) ''
+        ((fun z => g • B.apartmentMap z) '' AffineRootSystem.facet B.affineRoots x₀) =
+        (fun z => g • B.apartmentMap z) '' AffineRootSystem.facet B.affineRoots x₀ := by
+  intro p hp
+  have hp' : p ∈ Q.positivePoints.subgroupOf Dm.neutral.integralPoints := by
+    rw [← Q.ker_parahoricReduction hQ.2.1]
+    exact hp
+  have hr := hQ.1
+  have hpRad := Subgroup.mem_subgroupOf.mp hp'
+  unfold SpecialFibreQuotientData.positivePoints SpecialFibreQuotientData.positiveSections
+    SpecialFibreQuotientData.radicalPoints at hpRad
+  with_reducible
+    have hfix := radicalPreimage_fixes_facet hgen B E hx Dm.neutral Dm.neutral_smooth hP
+      Q.radicalInclusion hr hcl (p := p.val) hpRad
+  ext w
+  constructor
+  · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩
+    exact ⟨z, hz, (hfix z hz).symm⟩
+  · rintro ⟨z, hz, rfl⟩
+    exact ⟨_, ⟨z, hz, rfl⟩, hfix z hz⟩
+
+private theorem neutralPoints_transitive_on_chambers
+    (B : MaximalUnramified.BuildingData F H) (E : UnramifiedZeroDatum F H)
+    {y : B.ReducedBuilding} (P : Subgroup (rationalPoints H))
+    (hP : P = E.zeroPoints ⊓ B.fixer y) : ∀ Y Y' : Set B.ReducedBuilding,
+      B.HasChamberClosurePresentation Y y → B.HasChamberClosurePresentation Y' y →
+      ∃ h : P,
+        Y' = ((h : rationalPoints H) • ·) '' Y := by
+  intro Y Y' hY hY'
+  obtain ⟨h, hh, hhY⟩ := E.exists_zeroPoints_fixer_smul_chamber_eq B hY hY'
+  exact ⟨⟨h, by rw [hP]; exact hh⟩, hhY.symm⟩
+
+set_option maxHeartbeats 400000 in
+private theorem transportedReductionKernel_fixes_chambers
+    (hgen : UnramifiedUpstairsRadicalRootGenerationStatement.{u})
+    (B : MaximalUnramified.BuildingData F H) (E : UnramifiedZeroDatum F H)
+    {y : B.ReducedBuilding}
+    (Dm : RelativeComponentModelData (fixedFieldIntegers F) (inertiaFixedField F) H)
+    (hP : Dm.neutral.integralPoints = E.zeroPoints ⊓ B.fixer y)
+    (Q : SpecialFibreQuotientData Dm) (hQ : Q.IsReductiveQuotient)
+    {J : GroupScheme (Spec (CommRingCat.of (IsLocalRing.ResidueField (fixedFieldIntegers F))))}
+    (e : J ≅ Q.quotient) :
+    ∀ Y : Set B.ReducedBuilding, B.HasChamberClosurePresentation Y y →
+      ∀ p : Dm.neutral.integralPoints, ((rationalPoints.map e.inv).comp Q.parahoricReduction) p = 1 →
+        ((p : rationalPoints H) • ·) '' Y = Y := by
+  rintro Y ⟨g, x₀, x, _, rfl, hcl, hx⟩ p hp
+  have hker : Q.parahoricReduction p = 1 :=
+    rationalPoints_map_injective_of_iso e.symm (hp.trans (map_one (rationalPoints.map e.inv)).symm)
+  exact reductionKernel_fixes_translatedFacet hgen B E hx hcl Dm hP Q hQ p hker
+
+private theorem surjective_comp_rationalPoints_inv {k : Type u} [CommRing k]
+    {J₁ J₂ : GroupScheme (Spec (CommRingCat.of k))} (e : J₁ ≅ J₂)
+    {P : Type u} [Group P] (q : P →* rationalPoints J₂) (hq : Function.Surjective q) :
+    Function.Surjective ((rationalPoints.map e.inv).comp q) := by
+  intro z
+  obtain ⟨p, hp⟩ := hq (rationalPoints.map e.hom z)
+  exact ⟨p, (congrArg (rationalPoints.map e.inv) hp).trans (rationalPoints_map_inv_hom e z)⟩
+
 end UnramifiedTwistedResidueQuotient
 
 private instance residueQuotientReductionAffineHom {F : Type u} [Field F]
@@ -153,7 +221,29 @@ private instance residueQuotientReductionAffineHom {F : Type u} [Field F]
     (CategoryTheory.Limits.pullback.snd G.X.hom (baseMap F (inertiaFixedField F)))
   infer_instance
 
-set_option maxHeartbeats 6400000 in
+set_option maxHeartbeats 400000 in
+private theorem exists_neutralModel_at_buildingPoint
+    (hM : UnramifiedParahoricModelStatement.{u})
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom]
+    (E : UnramifiedZeroDatum F (baseChanged F (inertiaFixedField F) G))
+    (B : MaximalUnramified.BuildingData F (baseChanged F (inertiaFixedField F) G))
+    (y : B.ReducedBuilding) :
+    ∃ Dm : RelativeComponentModelData (fixedFieldIntegers F) (inertiaFixedField F)
+      (baseChanged F (inertiaFixedField F) G), Dm.neutral.integralPoints = E.zeroPoints ⊓ B.fixer y := by
+  have hpoint := B.exists_smul_apartmentMap y
+  refine hpoint.elim fun g hg => hg.elim fun x hx => ?_
+  unfold UnramifiedParahoricModelStatement at hM
+  have hmodel := hM F G B E g {x} (Set.singleton_nonempty x) (fun f => by
+    rw [Set.image_singleton]
+    exact bddAbove_singleton)
+  obtain ⟨Dm, -, hDm⟩ := hmodel
+  refine ⟨Dm, hDm.trans ?_⟩
+  apply congrArg (E.zeroPoints ⊓ ·)
+  rw [Set.image_singleton, hx]
+  with_reducible exact B.apartment.pointwiseFixer_singleton y
+
+set_option maxHeartbeats 400000 in
 open UnramifiedTwistedResidueQuotient in
 /-- The conclusion of `UnramifiedTwistedResidueQuotientStatement` for an arbitrary supplied
 building datum, semilinear apartment datum and twisted-fixed point, from the parahoric model
@@ -213,69 +303,40 @@ theorem exists_twistedResidueQuotient_of_inputs
             B.HasChamberClosurePresentation Y y → B.HasChamberClosurePresentation Y' y →
             ∃ h : P, Y' = ((h : rationalPoints (baseChanged F (inertiaFixedField F) G)) • ·) '' Y) := by
   intro φ hφ
-  obtain ⟨g, x, hx⟩ := B.exists_smul_apartmentMap y
-  obtain ⟨Dm, -, hDm⟩ := hM F G B E g {x} (Set.singleton_nonempty x) (fun f => by
-    rw [Set.image_singleton]
-    exact bddAbove_singleton)
-  have hP : Dm.neutral.integralPoints = E.zeroPoints ⊓ B.fixer y := by
-    rw [hDm, Set.image_singleton, hx]
-    exact congrArg (E.zeroPoints ⊓ ·) (B.apartment.pointwiseFixer_singleton y)
+  have hmodel := exists_neutralModel_at_buildingPoint hM G E B y
+  refine hmodel.elim fun Dm hP => ?_
   have : HenselianLocalRing (fixedFieldIntegers F) := fixedFieldIntegersIsHenselian F
   have : IsAlgClosed (IsLocalRing.ResidueField (fixedFieldIntegers F)) :=
     (fixedFieldResidueIsAlgClosure F).1
-  obtain ⟨Q, hQ⟩ := SpecialFibreQuotientData.exists_isReductiveQuotient Dm
+  have hquot := SpecialFibreQuotientData.exists_isReductiveQuotient Dm
+  refine hquot.elim fun Q hQ => ?_
   have hstab : ∀ (σ : inertiaFixedField F ≃ₐ[F] inertiaFixedField F) (p),
       p ∈ Dm.neutral.integralPoints →
         c σ * rationalConjugate F (inertiaFixedField F) G σ p * (c σ)⁻¹ ∈
-          Dm.neutral.integralPoints := fun σ p hp => by
-    rw [hP] at hp ⊢
-    exact twisted_mem_zeroPoints_fixer G E B A c hc y hy σ hp
-  obtain ⟨R, hR, e, he⟩ := hdesc F G c hc hfin Dm hstab Q hQ φ hφ
-  obtain ⟨x₀, hreg, hcl⟩ := (B.isLocallyFiniteReflectionArrangement_of_hasOppositeFactorPairs
-    B.hasOppositeFactorPairs).exists_regularPoint_closure x
-  have hY₀ : B.HasChamberClosurePresentation
-      ((fun z => g • B.apartmentMap z) '' AffineRootSystem.facet B.affineRoots x₀) y :=
-    ⟨g, x₀, x, hreg, rfl, hcl, hx⟩
-  have hker : ∀ p : Dm.neutral.integralPoints, Q.parahoricReduction p = 1 →
-      ((p : rationalPoints (baseChanged F (inertiaFixedField F) G)) • ·) ''
-        ((fun z => g • B.apartmentMap z) '' AffineRootSystem.facet B.affineRoots x₀) =
-        (fun z => g • B.apartmentMap z) '' AffineRootSystem.facet B.affineRoots x₀ := by
-    intro p hp
-    have hp' : p ∈ Q.positivePoints.subgroupOf Dm.neutral.integralPoints := by
-      rw [← Q.ker_parahoricReduction hQ.2.1]
-      exact hp
-    have hfix := radicalPreimage_fixes_facet hgen B E hx Dm.neutral Dm.neutral_smooth hP
-      Q.radicalInclusion hQ.1 hcl (Subgroup.mem_subgroupOf.mp hp')
-    ext w
-    constructor
-    · rintro ⟨_, ⟨z, hz, rfl⟩, rfl⟩
-      exact ⟨z, hz, (hfix z hz).symm⟩
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨_, ⟨z, hz, rfl⟩, hfix z hz⟩
-  have htrans : ∀ Y Y' : Set B.ReducedBuilding,
-      B.HasChamberClosurePresentation Y y → B.HasChamberClosurePresentation Y' y →
-      ∃ h : Dm.neutral.integralPoints,
-        Y' = ((h : rationalPoints (baseChanged F (inertiaFixedField F) G)) • ·) '' Y := by
-    intro Y Y' hY hY'
-    obtain ⟨h, hh, hhY⟩ := E.exists_zeroPoints_fixer_smul_chamber_eq B hY hY'
-    exact ⟨⟨h, by rw [hP]; exact hh⟩, hhY.symm⟩
-  refine ⟨R, hR, Dm.neutral.integralPoints,
-    (rationalPoints.map e.inv).comp Q.parahoricReduction,
-    fun p => ⟨_, hstab φ p p.2⟩, ?_, ?_, fun p => rfl, fun p => he p (hstab φ p p.2), ?_,
-    htrans⟩
-  · rw [hP]
-    exact inf_le_right
-  · intro z
-    obtain ⟨p, hp⟩ := Q.parahoricReduction_surjective hQ.1 hQ.2.1 (rationalPoints.map e.hom z)
-    exact ⟨p, by rw [MonoidHom.comp_apply, hp, rationalPoints_map_inv_hom]⟩
-  · intro Y hY p hp
-    refine B.kernel_stabilizes_of_transitive Dm.neutral.integralPoints
-      ((rationalPoints.map e.inv).comp Q.parahoricReduction) hY₀ (fun p' hp' => hker p' ?_)
-      htrans Y hY p hp
-    have h1 := congrArg (rationalPoints.map e.hom) hp'
-    rwa [MonoidHom.comp_apply, rationalPoints_map_hom_inv, map_one] at h1
+          Dm.neutral.integralPoints := fun σ p hp =>
+    hP.ge (twisted_mem_zeroPoints_fixer G E B A c hc y hy σ (hP.le hp))
+  unfold UnramifiedTwistedReductiveQuotientDescentStatement at hdesc
+  with_reducible
+    have hdescent := hdesc F G c hc hfin Dm hstab Q hQ φ hφ
+  refine hdescent.elim fun R hR => hR.2.elim fun e he => ?_
+  let P := Dm.neutral.integralPoints
+  let q := (rationalPoints.map e.inv).comp Q.parahoricReduction
+  let θ : P → P := fun p => ⟨_, hstab φ p p.2⟩
+  have hfix : P ≤ B.fixer y := hP.le.trans inf_le_right
+  have hθ (p : P) : (θ p : rationalPoints (baseChanged F (inertiaFixedField F) G)) =
+      c φ * rationalConjugate F (inertiaFixedField F) G φ p * (c φ)⁻¹ := rfl
+  have htrans := neutralPoints_transitive_on_chambers B E P hP
+  have hchambers := transportedReductionKernel_fixes_chambers hgen B E Dm hP Q hQ e
+  have hsurj := surjective_comp_rationalPoints_inv e Q.parahoricReduction
+    (Q.parahoricReduction_surjective hQ.1 hQ.2.1)
+  set_option backward.isDefEq.respectTransparency true in
+  with_reducible
+    refine ⟨R, hR.1, P, q, θ, hfix, hsurj, hθ, ?_, hchambers, htrans⟩
+  intro p
+  simp only [q, θ, MonoidHom.comp_apply]
+  exact he p (hstab φ p p.2)
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 400000 in
 /-- The twisted residue quotient follows from the parahoric model statement, the upstairs
 radical root generation statement (KP 8.4.12) and the Frobenius descent of the reductive
 quotient. -/
@@ -292,8 +353,11 @@ theorem unramifiedTwistedResidueQuotient_of_inputs
       (algebraBaseMap F (inertiaFixedField F))).map iT).hom.hom.left :=
     mono_of_isMaximalSplitTorus hiT
   intro D C h6 hD c hc hfin y hy
-  exact exists_twistedResidueQuotient_of_inputs hM hgen hdesc G
-    (Kottwitz.nonempty_unramifiedZeroDatum_baseChanged F G hG).some _ _ c hc hfin y hy
+  have hGK := connectedReductiveFieldExtensionStatement F (inertiaFixedField F) G hG
+  let B := UnramifiedBuildingDescent.buildingData iT hGK hiT D C h6
+  let A := UnramifiedBuildingDescent.semilinearData iT hGK hiT C h6 hD
+  let E := (Kottwitz.nonempty_unramifiedZeroDatum_baseChanged F G hG).some
+  with_reducible exact exists_twistedResidueQuotient_of_inputs hM hgen hdesc G E B A c hc hfin y hy
 
 /-- The twisted residue quotient statement follows from the parahoric model statement, the
 upstairs radical root generation statement (KP 8.4.12) and the Frobenius descent of the

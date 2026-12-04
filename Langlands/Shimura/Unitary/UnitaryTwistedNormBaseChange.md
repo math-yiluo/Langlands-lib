@@ -1,0 +1,9 @@
+# Scalar extension of the twisted norm centralizer
+
+Let \(\sigma\) be an involution of a \(k\)-algebra \(A\) that reverses multiplication. Let \(\delta\in A^\times\) and let \(a=\delta\,\sigma(\delta)^{-1}\) be its twisted norm. Let \(R\) be a commutative \(k\)-algebra, write \(\sigma_R\) for the base change of \(\sigma\) to \(R\otimes_k A\), and write \(\delta_R=1\otimes\delta\).
+
+`twistedNorm_baseChange` shows that the twisted norm of \(\delta_R\) for \(\sigma_R\) is \(1\otimes a\). `twistLinear_baseChange_tmul` shows that the map \(x\mapsto\delta_R\,\sigma_R(x)\,\delta_R^{-1}\) acts on pure tensors by \(r\otimes x\mapsto r\otimes \delta\,\sigma(x)\,\delta^{-1}\).
+
+Now assume \(R\) is flat over \(k\). The published `baseChangeElementCentralizer` identifies \(R\otimes_k\) (centralizer of \(a\)) with the centralizer of \(1\otimes a\). `normCentralizerBaseChangeEquiv` composes it with the equality of centralizers above. It is an \(R\)-algebra isomorphism from the scalar extension of the norm centralizer of \(\delta\) onto the norm centralizer of \(\delta_R\). `normCentralizerBaseChangeEquiv_involution` shows, by checking pure tensors, that it carries the base change of the restricted involution to the restricted involution for \(\delta_R\). `twistedCentralizerBaseChangeEquiv` combines this with `twistedCentralizerUnitaryEquiv` and `unitaryEquiv`. It identifies the twisted centralizer of \(\delta_R\) in \((R\otimes_k A)^\times\) with the unitary group of the base-changed centralizer algebra with involution.
+
+Over a field \(k\) every \(k\)-algebra is flat, so this applies to completions and to adèles. It gives the points of the twisted centralizer of Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, Publications mathématiques de l'IHÉS 73 (1991), §4.3, printed p. 122, registered as `clozel-1991-selfdual-galois`, over an arbitrary commutative test algebra.

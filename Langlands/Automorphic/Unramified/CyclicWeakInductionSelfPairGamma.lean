@@ -89,7 +89,9 @@ def CyclicWeakInductionSelfPairGammaOrderAtUniquePlaceStatement : Prop :=
     [CompactSpace (AdeleQuotient E)],
       CyclicWeakInductionSelfPairGammaOrderAtUniquePlace.{uF, uE, uV, uW} F E
 
-private theorem isSupercuspidal_iff_padicObject {r : ℕ} {v : FinitePlace K}
+/-- Supercuspidality agrees with the condition on the p-adic object of an
+irreducible admissible local realization. -/
+theorem isSupercuspidal_iff_padicObject {r : ℕ} {v : FinitePlace K}
     (A : LocalRealization K (r + 1) v) (hi : A.IsIrreducible) (ha : A.IsAdmissible) :
     A.IsSupercuspidal ↔
       letI := (padicField v).canonicalTopologicalData.topology
@@ -100,7 +102,9 @@ private theorem isSupercuspidal_iff_padicObject {r : ℕ} {v : FinitePlace K}
     (completion_topology_eq v))))
 
 set_option maxHeartbeats 1000000 in
-private theorem upper_gamma_orders {E : Type uE} [Field E] [NumberField E]
+/-- The real gamma orders for a unitary supercuspidal pair with the
+second factor replaced by its smooth dual. -/
+theorem unitarySupercuspidalLocalDualPairGammaOrders {E : Type uE} [Field E] [NumberField E]
     {w : FinitePlace E} {m : ℕ} (A B : LocalRealization E (m + 1) w)
     (hA : A.IsSupercuspidal) (hB : B.IsSupercuspidal)
     (huA : IsUnitarizable A.representation) (huB : IsUnitarizable B.representation)
@@ -217,7 +221,7 @@ theorem cyclicWeakInductionSupercuspidalAt_of_gammaOrder
     obtain ⟨e⟩ := P.nonempty_localComponent_equiv_of_galoisConjugate w (R i) hw
       (σ ^ (i : ℕ)) (hTU i) hP.choose (hR i).choose
     exact (isUnitarizable_iff_of_equiv e).mp (hPu.comp _)
-  have hUpper (i : Fin d) := upper_gamma_orders (P.localComponent w.1)
+  have hUpper (i : Fin d) := unitarySupercuspidalLocalDualPairGammaOrders (P.localComponent w.1)
     ((R i).localComponent w.1) hP (hR i) hPu (hRu i) ψw νw (D i) (hD i)
   let K := padicField v
   let Kv := K.canonicalTopologicalData

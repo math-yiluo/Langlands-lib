@@ -106,15 +106,18 @@ def FiniteFourierChartAcyclicityStatement : Prop :=
     IsZero (L(((finiteFourierAffineSpecialOpen k a).ι)^*⟦Profinite.padicAlgClRingObj ℓ⟧).obj
       (finiteFourierChartVanishingCycles ℓ ψ a K))
 
-section Torsion
+section PlaneOpen
 
-variable (k : Type u) [Field k] [Fintype k]
+variable (k : Type u) [Field k]
 
-/-- The open `A × A' ↪ A × D'` obtained by allowing the dual coordinate to be infinite. -/
-private abbrev fourierDualAffinePlaneOpen := (fourierPlaneIsoRelativeLine k).hom ≫
-  AffineSpace.map PUnit.{u + 1} (fourierDualChart k).left
+/-- The open immersion `J : A × A' ↪ A × D'`, `(x, x') ↦ (x, [x' : 1])`: the plane as the
+relative affine line over `A'`, followed by the base change of `A' ↪ D'`. -/
+abbrev infiniteKernelPlaneOpen :
+    (fourierPlane k).left ⟶ 𝔸(PUnit.{u + 1}; (fourierDualCompletion k).left) :=
+  (fourierPlaneIsoRelativeLine k).hom ≫ AffineSpace.map PUnit.{u + 1} (fourierDualChart k).left
 
-private instance : IsOpenImmersion (fourierDualAffinePlaneOpen k) := by
+/-- `J : A × A' ↪ A × D'` is an open immersion. -/
+instance isOpenImmersion_infiniteKernelPlaneOpen : IsOpenImmersion (infiniteKernelPlaneOpen k) := by
   have hi : IsOpenImmersion (fourierPlaneIsoRelativeLine k).hom :=
     @IsOpenImmersion.of_isIso _ _ _ (fourierPlaneIsoRelativeLine k).isIso_hom
   have hmap : IsOpenImmersion (AffineSpace.map PUnit.{u + 1} (fourierDualChart k).left) :=
@@ -124,12 +127,18 @@ private instance : IsOpenImmersion (fourierDualAffinePlaneOpen k) := by
   exact @IsOpenImmersion.comp _ _ _ (fourierPlaneIsoRelativeLine k).hom
     (AffineSpace.map PUnit.{u + 1} (fourierDualChart k).left) hi hmap
 
+end PlaneOpen
+
+section Torsion
+
+variable (k : Type u) [Field k] [Fintype k]
+
 /-- The torsion Artin–Schreier kernel extended by zero across the dual point at infinity,
 with the source affine coordinate unrestricted. -/
 def infiniteFourierTorsionKernel (T : Type (u + 1)) [CommRing T] [Invertible (Fintype.card k : T)]
     (ψ : AddChar k T) :=
   letI : (fourierPlane k).left.Over (Spec (.of k)) := ⟨(fourierPlane k).hom⟩
-  (Etale.openImmersionLowerShriek (ModuleCat T) (fourierDualAffinePlaneOpen k)).obj
+  (Etale.openImmersionLowerShriek (ModuleCat T) (infiniteKernelPlaneOpen k)).obj
     (Etale.artinSchreierSheafOf (fourierPlane k).left ψ
       (AffineSpace.stdPairing PUnit.{u + 1} (Spec (.of k))))
 

@@ -155,6 +155,43 @@ local notation "liftedRestriction" => cmFieldAnalyticLiftedCoefficientRestrictio
 
 open Langlands.Geometry.EtalePullback (restrictionCongr restrictionId restrictionComp)
 
+private theorem analyticMap_id_of_eq (a : U ⟶ U)
+    (ed : (fieldSeparated).map a = 𝟙 _) : (anTower).map a = 𝟙 _ :=
+  (congrArg (fun b => (localizedAnalytification kLocal).map b) ed).trans
+    ((localizedAnalytification kLocal).map_id ((fieldSeparated).obj U))
+
+local notation "analyticIdentity" => analyticMap_id_of_eq D C preservation composition
+  unitCoherence associativity comparison symmetry stability square universality dualityNaturality
+  polarizationStability compatibility h htor q kLocal
+
+set_option maxRecDepth 1600 in
+/-- The lifted coefficient comparison agrees with the canonical identity restrictions
+on the scheme and analytic sides. -/
+theorem cmFieldAnalyticLiftedCoefficientRestrictionIso_id_of_eq (a : U ⟶ U)
+    (hk : Etale ((original).map a))
+    (ei : (original).map a = 𝟙 _) (ed : (fieldSeparated).map a = 𝟙 _)
+    (P : Sheaf ((original).obj U).smallEtaleTopology (ModuleCat.{0} R)) :
+    let : Etale ((original).map a) := hk
+    (liftedRestriction a hSmall R hk).hom.app P ≫
+        (liftedCoefficients U).map
+          ((restrictionCongr R ei ≪≫ restrictionId (ModuleCat.{0} R)).hom.app P) =
+      (EtaleSite.restrictionId (ModuleCat.{1} liftedRing)
+        (anEtale a hSmall hk) (analyticIdentity a ed)).hom.app ((liftedCoefficients U).obj P) := by
+  let : Etale ((original).map a) := hk
+  let hAn := anEtale a hSmall hk
+  have hC := cmFieldAnalyticCoefficientRestrictionIso_id_of_eq D C preservation composition
+    unitCoherence associativity comparison symmetry stability square universality dualityNaturality
+    polarizationStability compatibility h htor q kLocal hSmall R a hk ei ed P
+  dsimp only at hC
+  rw [analytifiedEtaleRestrictionId_of_eq] at hC
+  dsimp only [Iso.trans_hom, NatTrans.comp_app] at hC
+  dsimp only [cmFieldAnalyticLiftedCoefficientRestrictionIso, Iso.trans_hom, NatTrans.comp_app,
+    Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Functor.isoWhiskerRight_hom,
+    Functor.whiskerRight_app, Functor.comp_map]
+  rw [Category.assoc, ← (liftAt U).map_comp, hC]
+  exact EtaleSite.restrictionSheafComposeIso_id (scalarLift) hAn (analyticIdentity a ed)
+    ((anCoefficients U hSmall R).obj P)
+
 set_option maxRecDepth 1600 in
 /-- The lifted coefficient comparison agrees with the canonical identity restrictions
 on the scheme and analytic sides. -/
@@ -166,21 +203,11 @@ theorem cmFieldAnalyticLiftedCoefficientRestrictionIso_id
         (liftedCoefficients U).map
           ((restrictionCongr R ((original).map_id U) ≪≫ restrictionId (ModuleCat.{0} R)).hom.app P) =
       (EtaleSite.restrictionId (ModuleCat.{1} liftedRing)
-        (anEtale (𝟙 U) hSmall hk) ((anTower).map_id U)).hom.app ((liftedCoefficients U).obj P) := by
-  let : Etale ((original).map (𝟙 U)) := hk
-  let hAn := anEtale (𝟙 U) hSmall hk
-  have hC := cmFieldAnalyticCoefficientRestrictionIso_id D C preservation composition
+        (anEtale (𝟙 U) hSmall hk) ((anTower).map_id U)).hom.app ((liftedCoefficients U).obj P) :=
+  cmFieldAnalyticLiftedCoefficientRestrictionIso_id_of_eq D C preservation composition
     unitCoherence associativity comparison symmetry stability square universality dualityNaturality
-    polarizationStability compatibility h htor q kLocal hSmall R hk P
-  dsimp only at hC
-  rw [analytifiedEtaleRestrictionId_of_eq] at hC
-  dsimp only [Iso.trans_hom, NatTrans.comp_app] at hC
-  dsimp only [cmFieldAnalyticLiftedCoefficientRestrictionIso, Iso.trans_hom, NatTrans.comp_app,
-    Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app, Functor.isoWhiskerRight_hom,
-    Functor.whiskerRight_app, Functor.comp_map]
-  rw [Category.assoc, ← (liftAt U).map_comp, hC]
-  exact EtaleSite.restrictionSheafComposeIso_id (scalarLift) hAn ((anTower).map_id U)
-    ((anCoefficients U hSmall R).obj P)
+    polarizationStability compatibility h htor q kLocal hSmall R (𝟙 U) hk
+    ((original).map_id U) ((fieldSeparated).map_id U) P
 
 set_option maxRecDepth 2000 in
 /-- The lifted coefficient comparisons on two étale transporters compose under
@@ -334,27 +361,45 @@ local notation "schemeComp" a:max b:max =>
     restrictionCongr R ((original).map_comp b a).symm
 
 set_option maxRecDepth 2000 in
+/-- A self-transporter whose original and base-changed scheme maps are identities acts
+as the identity on compactly supported complexes with the canonical coefficient identification. -/
+theorem cmFieldAnalyticCompactComplexRestriction_id_of_eq (a : U ⟶ U)
+    (hk : Etale ((original).map a))
+    (hf : IsFinite ((original).map a))
+    (ei : (original).map a = 𝟙 _) (ed : (fieldSeparated).map a = 𝟙 _)
+    (M : coefficientSystem U) :
+    let : Etale ((original).map a) := hk
+    compactRestriction a hSmall R hk hf M M
+      (Functor.whiskerLeft M (restrictionCongr R ei ≪≫ restrictionId (ModuleCat.{0} R)).hom) =
+        𝟙 _ := by
+  let : Etale ((original).map a) := hk
+  let : T2Space (localizedSpaceFunctor.obj (space U)) := levelHausdorff U
+  let u := (restrictionCongr R ei ≪≫ restrictionId (ModuleCat.{0} R)).hom
+  let hAn := anEtale a hSmall hk
+  let Δ := properRestriction a U U hk hf
+  have hD := etaleCompactComplexRestriction_id_of_eq.{0, 0, 1, w} liftedRing (pointField U).carrier
+    (pointAxioms U) (cmChosenPointProjection_surjective (space U)) hAn (analyticIdentity a ed)
+    (levelProper a hf)
+  exact CoefficientDiagramRestriction.map_id
+    (anCoefficients U hSmall R) (liftAt U) (compactOn U) Δ
+    (liftedRestriction a hSmall R hk).hom u
+    (EtaleSite.restrictionId (ModuleCat.{1} liftedRing) hAn (analyticIdentity a ed)).hom hD
+    (cmFieldAnalyticLiftedCoefficientRestrictionIso_id_of_eq D C preservation composition
+      unitCoherence associativity comparison symmetry stability square universality dualityNaturality
+      polarizationStability compatibility h htor q kLocal hSmall R a hk ei ed) M
+
+set_option maxRecDepth 2000 in
 /-- The identity transporter, with its canonical coefficient identification, acts
 as the identity on the whole inverse system of compactly supported complexes. -/
 theorem cmFieldAnalyticCompactComplexRestriction_id (hk : Etale ((original).map (𝟙 U)))
     (hf : IsFinite ((original).map (𝟙 U))) (M : coefficientSystem U) :
     let : Etale ((original).map (𝟙 U)) := hk
     compactRestriction (𝟙 U) hSmall R hk hf M M
-      (Functor.whiskerLeft M (schemeId U).hom) = 𝟙 _ := by
-  let : Etale ((original).map (𝟙 U)) := hk
-  let : T2Space (localizedSpaceFunctor.obj (space U)) := levelHausdorff U
-  let hAn := anEtale (𝟙 U) hSmall hk
-  let Δ := properRestriction (𝟙 U) U U hk hf
-  have hD := etaleCompactComplexRestriction_id_of_eq.{0, 0, 1, w} liftedRing (pointField U).carrier
-    (pointAxioms U) (cmChosenPointProjection_surjective (space U)) hAn ((anTower).map_id U)
-    (levelProper (𝟙 U) hf)
-  exact CoefficientDiagramRestriction.map_id
-    (anCoefficients U hSmall R) (liftAt U) (compactOn U) Δ
-    (liftedRestriction (𝟙 U) hSmall R hk).hom (schemeId U).hom
-    (EtaleSite.restrictionId (ModuleCat.{1} liftedRing) hAn ((anTower).map_id U)).hom hD
-    (cmFieldAnalyticLiftedCoefficientRestrictionIso_id D C preservation composition
-      unitCoherence associativity comparison symmetry stability square universality dualityNaturality
-      polarizationStability compatibility h htor q kLocal hSmall R hk) M
+      (Functor.whiskerLeft M (schemeId U).hom) = 𝟙 _ :=
+  cmFieldAnalyticCompactComplexRestriction_id_of_eq D C preservation composition unitCoherence
+    associativity comparison symmetry stability square universality dualityNaturality
+    polarizationStability compatibility h htor q kLocal hSmall R (𝟙 U) hk hf
+    ((original).map_id U) ((fieldSeparated).map_id U) M
 
 set_option maxRecDepth 2400 in
 /-- The action of a composite transporter on compactly supported complexes agrees

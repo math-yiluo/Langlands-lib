@@ -6,8 +6,7 @@ statements. All objects have arbitrary universe `u`. The Prop-valued statement
 `UnramifiedTwistedResidueQuotientStatement` follows from
 `UnramifiedParahoricModelStatement`, `UnramifiedUpstairsRadicalRootGenerationStatement`
 (KP 8.4.12) and `UnramifiedTwistedReductiveQuotientDescentStatement`. The theorem
-`unramifiedTwistedResidueQuotientInputsReduction` proves it. It does not prove any of the three
-inputs.
+`unramifiedTwistedResidueQuotientInputsReduction` proves this implication.
 
 ## Notation
 
@@ -20,8 +19,9 @@ The point `y` satisfies `c σ • A.action σ y = y` for all `σ`, and `θ_σ(g)
 ## Proof of the generic form `exists_twistedResidueQuotient_of_inputs`
 
 1. Write `y = g · x` with `x` in the apartment. `UnramifiedParahoricModelStatement` with
-   `Ωa = {x}` gives a relative-component model `D` over `O` with neutral points
-   `P = G(K)^0 ∩ G(K)_y`. `exists_isReductiveQuotient` (module `ReductiveQuotientExistence`)
+   `Ωa = {x}` gives a relative-component model `D` over `O`. The translate of this singleton
+   is `{y}`, whose pointwise fixer is the stabilizer of `y`. Hence the neutral integral
+   points form `P = G(K)^0 ∩ G(K)_y`. `exists_isReductiveQuotient` (module `ReductiveQuotientExistence`)
    gives reductive quotient data `Q`. It applies because `Ω` is algebraically closed.
 2. `P` is `θ_σ`-stable (`twisted_mem_zeroPoints_fixer`). Here `G(K)^0` is stable under
    coefficient conjugation (`UnramifiedZeroDatum.rationalConjugate_mem_zeroPoints`) and normal.
@@ -30,20 +30,18 @@ The point `y` satisfies `c σ • A.action σ y = y` for all `σ`, and `θ_σ(g)
    `q = (map e⁻¹) ∘ Q.parahoricReduction` and `θP(g) = θ_φ(g)`. The θ clause holds by
    definition, and the Frobenius clause is the descent conclusion. Surjectivity follows from
    `parahoricReduction_surjective` over the Henselian ring `O` with perfect residue field,
-   together with `rationalPoints_map_inv_hom` (module `Transport.Package`).
+   since a lift of `(map e.hom) z` maps to `z` under the composite by
+   `rationalPoints_map_inv_hom` (module `Transport.Package`).
    The fixer bound is `P ≤ G(K)_y`.
-4. Kernel. Choose a regular `x₀` with `x` in its facet closure, and set
-   `Y₀ = g · facet(x₀)`. This chamber has a closure presentation through `y`. If `q p = 1`,
-   then `p ∈ Q.positivePoints` by `ker_parahoricReduction`. `radicalPreimage_fixes_facet`
-   shows that `p` fixes `Y₀` pointwise. It translates the model back to `x` with `conjModel`,
-   which composes the generic isomorphism with the inner automorphism of `g⁻¹`. It then applies
-   the published `unramifiedRadicalPreimage_le_zeroFixer_facet` (module
-   `UnramifiedRadicalChamberFixation`). That lemma uses KP 8.4.12 at `Ω = {x}` and shows that
-   the radical preimage of a smooth model at `x` fixes `facet(x₀)` pointwise. For an
-   arbitrary chamber `Y` through `y`, the published
-   `IntegerValuationBuildingData.kernel_stabilizes_of_transitive` (same module) concludes. It
-   writes `Y = h Y₀` with `h ∈ P` by transitivity; then `h⁻¹ p h` also lies in the kernel and
-   preserves `Y₀`, so `p` preserves `Y`.
+4. Let `Y` be any chamber with a closure presentation through `y`. Its presentation gives
+   `Y = g · facet(x₀)` and a point `x` of the facet closure with `g · [x] = y`. If `q p = 1`,
+   injectivity of `rationalPoints.map e.inv` gives `Q.parahoricReduction p = 1`. By
+   `ker_parahoricReduction`, `p` lies in `Q.positivePoints`. The theorem
+   `radicalPreimage_fixes_facet` translates the model back to `x` by composing the generic
+   isomorphism with the inner automorphism of `g⁻¹`. The radical preimage bound at `{x}`
+   fixes `facet(x₀)` pointwise by KP 8.4.12 (`unramifiedRadicalPreimage_le_zeroFixer_facet`
+   in `UnramifiedRadicalChamberFixation`). Translating back shows that `p` fixes every
+   point of `Y` and hence preserves `Y`.
 5. Transitivity is `UnramifiedZeroDatum.exists_zeroPoints_fixer_smul_chamber_eq` (module
    `SharpChamberClosureOrbit`) for `G(K)^0 ∩ G(K)_y = P`.
 
@@ -51,13 +49,3 @@ The point `y` satisfies `c σ • A.action σ y = y` for all `σ`, and `θ_σ(g)
 datum `UnramifiedBuildingDescent.buildingData` and the semilinear datum
 `UnramifiedBuildingDescent.semilinearData` of the target. It obtains `E` from
 `Kottwitz.nonempty_unramifiedZeroDatum_baseChanged`.
-
-## Remarks
-
-- The subgroup `P` is the neutral parahoric `G(K)^0 ∩ G(K)_y` from the model statement, not
-  the full fixer of `y`.
-- The heartbeat limits are raised for the generic form (6400000), the translated radical bound
-  the zero-subgroup conjugation helper and the specialization
-  `unramifiedTwistedResidueQuotient_of_inputs` (1600000 each). Their elaboration is expensive but finite.
-- No proof of any of the ten downstream statements listed in the Markdown of
-  `UnramifiedTwistedResidueQuotientProof` is used.

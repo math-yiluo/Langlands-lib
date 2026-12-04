@@ -248,3 +248,5 @@ module uses no weil-conjectures theorem. The weil-conjectures theorem
 `AlgebraicGeometry.Etale.smooth_localAcyclicity`, for smooth morphisms and constant
 coefficients, also reports only the three axioms. It applies to the smooth pieces of
 the Katz–Laumon factorization.
+
+`infiniteKernelPlaneOpen` is the affine plane chart over the dual projective line. Its open immersion supplies the extension by zero in the torsion kernel.

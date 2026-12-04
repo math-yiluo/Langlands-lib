@@ -11,3 +11,8 @@ The proof chooses actual cuspidal contragredients and presentations with irreduc
 The proof applies the two-twist order comparison to these pair setups, using the standard global additive character and the same canonical local component and self-dual measure for all pairs over a given field. At the chosen place, the fibre of upper places is a singleton. The ordinary local pair certificate at the trivial twist belongs to the original first local action paired with the smooth contragredient of the second local action. Finite local genericity identifies the class certificate with the integral gamma factor. Equivalences of the original irreducible local components and contragredient compatibility give the certificates on the presentations in the statement. Their rational spectral germs have the same orders as the factors in the equation comparison.
 
 This uses the cofinite pair comparison and the two-twist method of Henniart and Herb, *Automorphic induction for GL(n) (over local non-archimedean fields)* (1995), Lemma 8.13 and §§8.14–8.17.
+
+`standardCuspidalPairTwistSetup` forms the pair data with standard additive
+characters. `standardCuspidalPairTwistSetup_dualPair_gamma` reads its
+untwisted finite gamma order in any supplied irreducible admissible
+presentations of the first constituent and the dual second constituent.

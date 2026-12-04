@@ -41,3 +41,5 @@ Representations of Reductive Groups*, second edition, VII.1.6 and VII.2.3,
 printed pp. 139–140. The source ID is
 `borel-wallach-2000-continuous-cohomology-2nd-ed` and the retained PDF SHA-256
 is `05a054dba5e4c3a8e2098248b2a91cc3b0863af009ffa93806e748ad7a95e142`.
+
+`harrisUnitaryRealDerivativeLinear` collects the real directional derivatives into a real-linear map to the complex endomorphisms of the smooth quotient functions.

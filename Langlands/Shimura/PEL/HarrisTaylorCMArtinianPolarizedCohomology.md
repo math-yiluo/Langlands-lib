@@ -26,3 +26,5 @@ underlying reference lift are hypotheses of this implication.
 `divisionCMPolarizedActionArtinianLifting_of_poincareTensor` derives the
 filtered comparison from the Poincaré tensor and uses
 `abelianArtinianLifting` for the underlying reference lift.
+
+The polarized action over a surjective base change is `PolarizedWeilLevel.polarizedPullbackSurjective`. [Polarized pullback and constant reference](PolarizedWeilConstantReference.md)

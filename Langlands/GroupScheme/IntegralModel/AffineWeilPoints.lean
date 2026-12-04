@@ -10,8 +10,7 @@ universe u
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
-set_option maxHeartbeats 1000000
-set_option synthInstance.maxHeartbeats 200000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 3000
 
 open CategoryTheory Opposite AlgebraicGeometry
@@ -20,6 +19,14 @@ open scoped CategoryTheory.MonObj TensorProduct
 namespace Langlands.GroupScheme
 
 open Langlands.AlgebraicGeometry.PointTopology
+
+private theorem baseChangeSection_left_compare {S T : Scheme.{u}} (b : T ⟶ S)
+    (X : GroupScheme S) (x : Over.mk (𝟙 S) ⟶ X.X)
+    {f : T ⟶ ((baseChange b).obj X).X.left} {g : S ⟶ X.X.left}
+    (hf : f = (baseChangeSectionHom b X x).left) (hg : g = x.left) :
+    f ≫ Limits.pullback.fst X.X.hom b = b ≫ g :=
+  (congrArg (· ≫ Limits.pullback.fst X.X.hom b) hf).trans
+    ((baseChangeSectionHom_fst b X x).trans (congrArg (b ≫ ·) hg.symm))
 
 namespace AffineWeil
 
@@ -31,22 +38,18 @@ def sectionsCoeffEquiv : rationalPoints X ≃* X.affinePoints (CommAlgCat.of R R
   (X.points.mapIso (ringTestSelfIso R).op).groupIsoToMulEquiv
 
 @[simp] theorem sectionsCoeffEquiv_left (x : rationalPoints X) :
-    (sectionsCoeffEquiv R X x).left = x.left := by
-  change 𝟙 _ ≫ x.left = x.left
-  simp
+    (sectionsCoeffEquiv R X x).left = x.left :=
+  Category.id_comp x.left
 
 @[simp] theorem sectionsCoeffEquiv_symm_left (x : X.affinePoints (CommAlgCat.of R R)) :
-    ((sectionsCoeffEquiv R X).symm x).left = x.left := by
-  change 𝟙 _ ≫ x.left = x.left
-  simp
+    ((sectionsCoeffEquiv R X).symm x).left = x.left :=
+  Category.id_comp x.left
 
 theorem sectionsCoeffEquiv_target
     {Y : GroupScheme (Spec (CommRingCat.of R))} (f : X ⟶ Y) (x : rationalPoints X) :
     sectionsCoeffEquiv R Y (rationalPoints.map f x) =
-      sectionsCoeffEquiv R X x ≫ f.hom.hom := by
-  apply Over.OverMorphism.ext
-  simp only [sectionsCoeffEquiv_left, Over.comp_left]
-  rfl
+      sectionsCoeffEquiv R X x ≫ f.hom.hom :=
+  (Category.assoc (ringTestSelfIso R).hom x f.hom.hom).symm
 
 variable (S : Type u) [CommRing S] [Algebra R S]
 
@@ -58,16 +61,15 @@ theorem sectionsCoeffEquiv_baseChangeSectionHom (x : rationalPoints X) :
       affinePointsBaseChangeMulEquiv R S S X
         (X.affinePointMap (CommAlgCat.ofHom (Algebra.ofId R S))
           (sectionsCoeffEquiv R X x)) := by
-  apply (affinePointsBaseChangeMulEquiv R S S X).symm.injective
-  rw [MulEquiv.symm_apply_apply]
+  let b := Spec.algebraMap R S
+  let e := affinePointsBaseChangeMulEquiv R S S X
+  let q := baseChangeSectionHom b X x
+  let p := sectionsCoeffEquiv S ((baseChange b).obj X) q
+  apply e.symm_apply_eq.mp
   apply Over.OverMorphism.ext
-  rw [affinePointsBaseChangeMulEquiv_symm_left, sectionsCoeffEquiv_left,
-    baseChangeSectionHom_fst]
-  change Spec.algebraMap R S ≫ x.left =
-    Spec.map (CommRingCat.ofHom (Algebra.ofId R S).toRingHom) ≫
-      (sectionsCoeffEquiv R X x).left
-  rw [sectionsCoeffEquiv_left]
-  rfl
+  exact (affinePointsBaseChangeMulEquiv_symm_left R S S X p).trans
+    (baseChangeSection_left_compare b X x (sectionsCoeffEquiv_left S _ q)
+      (sectionsCoeffEquiv_left R X x))
 
 variable [Module.Finite R S] [Module.Projective R S]
   (Y : GroupScheme (Spec (CommRingCat.of S)))
@@ -77,6 +79,11 @@ variable [Module.Finite R S] [Module.Projective R S]
 def sectionsEquiv : rationalPoints (groupScheme R S Y) ≃* rationalPoints Y :=
   ((sectionsCoeffEquiv R (groupScheme R S Y)).trans
     (basePointsEquiv R S Y)).trans (sectionsCoeffEquiv S Y).symm
+
+private theorem sectionsCoeffEquiv_sectionsEquiv (x : rationalPoints (groupScheme R S Y)) :
+    sectionsCoeffEquiv S Y (sectionsEquiv R S Y x) =
+      tensorUnitPointsEquiv R S Y (pointsEquiv R S Y R (sectionsCoeffEquiv R (groupScheme R S Y) x)) :=
+  (sectionsCoeffEquiv S Y).apply_symm_apply _
 
 end AffineWeil
 
@@ -110,15 +117,15 @@ theorem sectionsCoeffEquiv_baseChangeSelf
       affinePointsBaseChangeMulEquiv A F (CommAlgCat.of F F) X
         (X.affinePointMap (integralTestMap A F (CommAlgCat.of F F))
           (AffineWeil.sectionsCoeffEquiv A X x)) := by
-  apply (affinePointsBaseChangeMulEquiv A F (CommAlgCat.of F F) X).symm.injective
-  rw [MulEquiv.symm_apply_apply]
+  let b := Spec.algebraMap A F
+  let e := affinePointsBaseChangeMulEquiv A F (CommAlgCat.of F F) X
+  let q := baseChangeSectionHom b X x
+  let p := AffineWeil.sectionsCoeffEquiv F ((GroupScheme.baseChange b).obj X) q
+  apply e.symm_apply_eq.mp
   apply Over.OverMorphism.ext
-  rw [affinePointsBaseChangeMulEquiv_symm_left,
-    AffineWeil.sectionsCoeffEquiv_left, baseChangeSectionHom_fst]
-  change Spec.algebraMap A F ≫ x.left =
-    Spec.map (CommRingCat.ofHom _) ≫ (AffineWeil.sectionsCoeffEquiv A X x).left
-  rw [AffineWeil.sectionsCoeffEquiv_left]
-  rfl
+  exact (affinePointsBaseChangeMulEquiv_symm_left A F (CommAlgCat.of F F) X p).trans
+    (baseChangeSection_left_compare b X x (AffineWeil.sectionsCoeffEquiv_left F _ q)
+      (AffineWeil.sectionsCoeffEquiv_left A X x))
 
 omit [Module.Projective A O] in
 theorem coefficientEquiv_integral (R : CommAlgCat.{u} (CommRingCat.of F))
@@ -220,7 +227,56 @@ theorem genericTensorPointsEquiv_coefficient
   rw [← affinePointMap_comp]
   rfl
 
+omit [Module.Projective A O] in
+private theorem genericTensorPointsEquiv_integral (R : CommAlgCat.{u} (CommRingCat.of F))
+    (b : K ⊗[F] R →ₐ[K] K)
+    (p : M.group.affinePoints (CommAlgCat.of O (O ⊗[A] A))) :
+    G.affinePointMap (CommAlgCat.ofHom b)
+        (genericTensorPointsEquiv A F O K M R
+          (M.group.affinePointMap (CommAlgCat.ofHom
+            (Algebra.TensorProduct.lTensor (S := O) O (integralTestMap A F R).hom)) p)) =
+      affinePointsBaseChangeMulEquiv O K K M.group
+        (M.group.affinePointMap (CommAlgCat.ofHom (Algebra.ofId O K))
+          (AffineWeil.tensorUnitPointsEquiv A O M.group p)) ≫ M.genericIso.hom.hom.hom := by
+  let extendCoeff := M.group.affinePointMap (CommAlgCat.ofHom
+    (Algebra.TensorProduct.lTensor (S := O) O (integralTestMap A F R).hom))
+  exact (genericTensorPointsEquiv_coefficient A F O K M R b (extendCoeff p)).trans
+    (congrArg (fun q => affinePointsBaseChangeMulEquiv O K K M.group q ≫ M.genericIso.hom.hom.hom)
+      (coefficientPoints_integral A F O K M R b p))
+
 variable [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+
+private theorem pointsEquiv_iso_hom [Module.Finite F K]
+    (R : CommAlgCat.{u} (CommRingCat.of F))
+    (p : (AffineWeil.BaseChange.source A O F M.group).affinePoints R) :
+    AffineWeil.pointsEquiv F K G R (p ≫ (iso A F O K M).hom.hom.hom) =
+      genericTensorPointsEquiv A F O K M R
+        (AffineWeil.baseChangeTensorPointsEquiv A O F M.group R p) := by
+  let e := AffineWeil.pointsEquiv F K G R
+  exact (congrArg e (iso_hom_points A F O K M R p)).trans
+    (e.apply_symm_apply (genericTensorPointsEquiv A F O K M R
+      (AffineWeil.baseChangeTensorPointsEquiv A O F M.group R p)))
+
+private theorem affinePointMap_pointsEquiv_iso_hom [Module.Finite F K]
+    (R : CommAlgCat.{u} (CommRingCat.of F)) (b : K ⊗[F] R →ₐ[K] K)
+    (p : (AffineWeil.groupScheme A O M.group).affinePoints (CommAlgCat.of A A))
+    (q : (AffineWeil.BaseChange.source A O F M.group).affinePoints R)
+    (hq : q = affinePointsBaseChangeMulEquiv A F R (AffineWeil.groupScheme A O M.group)
+      ((AffineWeil.groupScheme A O M.group).affinePointMap (integralTestMap A F R) p)) :
+    G.affinePointMap (CommAlgCat.ofHom b)
+        (AffineWeil.pointsEquiv F K G R (q ≫ (iso A F O K M).hom.hom.hom)) =
+      affinePointsBaseChangeMulEquiv O K K M.group
+        (M.group.affinePointMap (CommAlgCat.ofHom (Algebra.ofId O K))
+          (AffineWeil.tensorUnitPointsEquiv A O M.group (AffineWeil.pointsEquiv A O M.group A p))) ≫
+        M.genericIso.hom.hom.hom := by
+  let e := affinePointsBaseChangeMulEquiv A F R (AffineWeil.groupScheme A O M.group)
+  have he := e.symm_apply_eq.mpr hq
+  have hTensor := (congrArg (AffineWeil.pointsEquiv A O M.group R) he).trans
+    (integralTensorPointsEquiv A F O K M R p)
+  let evaluate := G.affinePointMap (CommAlgCat.ofHom b)
+  exact (congrArg evaluate (pointsEquiv_iso_hom A F O K M R q)).trans
+    ((congrArg (fun t => evaluate (genericTensorPointsEquiv A F O K M R t)) hTensor).trans
+      (genericTensorPointsEquiv_integral A F O K M R b (AffineWeil.pointsEquiv A O M.group A p)))
 
 /-- The canonical generic restriction has the original generic rational points. -/
 def genericSectionsEquiv :
@@ -238,37 +294,41 @@ theorem model_integralPointMap (x : (model A F O K M).integralSections) :
     genericSectionsEquiv A F O K (G := G) ((model A F O K M).integralPointMap x) =
       M.integralPointMap (modelSectionsEquiv A F O K M x) := by
   let := genericFinite A F O K
-  apply (AffineWeil.sectionsCoeffEquiv K G).injective
-  change
-    AffineWeil.basePointsEquiv F K G
-      (AffineWeil.sectionsCoeffEquiv F (genericGroup A F O K G)
-        (rationalPoints.map (iso A F O K M).hom
-          (baseChangeSectionHom (Spec.algebraMap A F)
-            (AffineWeil.groupScheme A O M.group) x))) = _
-  rw [AffineWeil.sectionsCoeffEquiv_target, iso_hom_points]
-  change AffineWeil.tensorUnitPointsEquiv F K G
-    (AffineWeil.pointsEquiv F K G (CommAlgCat.of F F)
-      (pointEquiv A F O K M (CommAlgCat.of F F)
-        (AffineWeil.sectionsCoeffEquiv F _
-          (baseChangeSectionHom (Spec.algebraMap A F)
-            (AffineWeil.groupScheme A O M.group) x)))) = _
-  dsimp only [pointEquiv, MulEquiv.trans_apply]
-  rw [MulEquiv.apply_symm_apply, sectionsCoeffEquiv_baseChangeSelf]
-  dsimp only [AffineWeil.baseChangeTensorPointsEquiv, MulEquiv.trans_apply]
-  erw [MulEquiv.symm_apply_apply]
-  rw [integralTensorPointsEquiv A F O K M (CommAlgCat.of F F)]
-  rw [AffineWeil.tensorUnitPointsEquiv_apply]
-  rw [genericTensorPointsEquiv_coefficient A F O K M (CommAlgCat.of F F)
-    (Algebra.TensorProduct.rid F K K).toAlgHom]
-  rw [coefficientPoints_integral A F O K M (CommAlgCat.of F F)
-    (Algebra.TensorProduct.rid F K K).toAlgHom]
-  change affinePointsBaseChangeMulEquiv O K K M.group
-      (M.group.affinePointMap (CommAlgCat.ofHom (Algebra.ofId O K))
-        (AffineWeil.sectionsCoeffEquiv O M.group (modelSectionsEquiv A F O K M x))) ≫
-      M.genericIso.hom.hom.hom = _
-  rw [← AffineWeil.sectionsCoeffEquiv_baseChangeSectionHom]
-  rw [← AffineWeil.sectionsCoeffEquiv_target]
-  rfl
+  let R := CommAlgCat.of F F
+  let X := AffineWeil.groupScheme A O M.group
+  let cF := AffineWeil.sectionsCoeffEquiv F (genericGroup A F O K G)
+  let cK := AffineWeil.sectionsCoeffEquiv K G
+  let cO := AffineWeil.sectionsCoeffEquiv O M.group
+  let v := AffineWeil.pointsEquiv F K G F
+  let uF := AffineWeil.tensorUnitPointsEquiv F K G
+  let uO := AffineWeil.tensorUnitPointsEquiv A O M.group
+  let xF := baseChangeSectionHom (Spec.algebraMap A F) X x
+  let q := AffineWeil.sectionsCoeffEquiv F (AffineWeil.BaseChange.source A O F M.group) xF
+  let p := AffineWeil.sectionsCoeffEquiv A X x
+  let y := modelSectionsEquiv A F O K M x
+  let yK := baseChangeSectionHom (Spec.algebraMap O K) M.group y
+  let i := (iso A F O K M).hom
+  let j := M.genericIso.hom
+  let liftPoint := affinePointsBaseChangeMulEquiv O K K M.group
+  let extendCoeff := M.group.affinePointMap (CommAlgCat.ofHom (Algebra.ofId O K))
+  have hx : cF ((model A F O K M).integralPointMap x) = q ≫ i.hom.hom :=
+    AffineWeil.sectionsCoeffEquiv_target F _ i xF
+  have hy : cO y = uO (AffineWeil.pointsEquiv A O M.group A p) :=
+    AffineWeil.sectionsCoeffEquiv_sectionsEquiv A O M.group x
+  have hz : cK (M.integralPointMap y) = liftPoint (extendCoeff (cO y)) ≫ j.hom.hom :=
+    (AffineWeil.sectionsCoeffEquiv_target K _ j yK).trans
+      (congrArg (· ≫ j.hom.hom) (AffineWeil.sectionsCoeffEquiv_baseChangeSectionHom O M.group K y))
+  have hq := sectionsCoeffEquiv_baseChangeSelf A F X x
+  have hpoints := affinePointMap_pointsEquiv_iso_hom A F O K M R
+    (Algebra.TensorProduct.rid F K K).toAlgHom p q hq
+  apply cK.injective
+  calc
+    _ = uF (v (cF ((model A F O K M).integralPointMap x))) :=
+      AffineWeil.sectionsCoeffEquiv_sectionsEquiv F K G ((model A F O K M).integralPointMap x)
+    _ = uF (v (q ≫ i.hom.hom)) := congrArg (fun t => uF (v t)) hx
+    _ = liftPoint (extendCoeff (uO (AffineWeil.pointsEquiv A O M.group A p))) ≫ j.hom.hom :=
+      (AffineWeil.tensorUnitPointsEquiv_apply F K G (v (q ≫ i.hom.hom))).trans hpoints
+    _ = _ := (congrArg (fun t => liftPoint (extendCoeff t) ≫ j.hom.hom) hy.symm).trans hz.symm
 
 /-- The canonical restriction identifies the actual integral-point subgroups. -/
 theorem model_mem_integralPoints (g : rationalPoints (genericGroup A F O K G)) :

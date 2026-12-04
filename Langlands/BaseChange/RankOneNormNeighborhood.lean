@@ -1,4 +1,6 @@
-import Langlands.BaseChange.RankOneSigmaLiftNorm
+import Langlands.BaseChange.CyclicFieldNormProduct
+import Langlands.BaseChange.TwistedCharacter
+import Langlands.Representation.Conductor.RankOneCharacterLevel
 import Langlands.ClassFieldTheory.Local.NormExistenceClosedSupport
 import Langlands.ClassFieldTheory.Local.NormUnitImageIndexSupport
 import Langlands.ClassFieldTheory.Local.OpenFiniteIndexSeparationProof

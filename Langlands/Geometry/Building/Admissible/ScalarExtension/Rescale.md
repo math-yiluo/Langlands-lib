@@ -23,5 +23,6 @@ sharp fixer.
 The source is Kaletha–Prasad, *Bruhat–Tits Theory: A New Approach* (2023),
 `kaletha-prasad-2023-bruhat-tits-new-approach`, SHA-256
 `05ad9a284a2577b34d1a270228b74dfb28f520561ae7772d8f38dddb78938732`.
-See Definition 6.1.2 (printed pp. 200–201), Lemma 6.1.6 for the translation
-formula, and §7.9 (printed pp. 273–275) for the field-order convention.
+See Definition 6.1.2 (printed p. 199), Lemma 6.1.6 (printed p. 200) for the
+translation formula, and §7.9 (printed pp. 273–275) for the field-order
+convention.

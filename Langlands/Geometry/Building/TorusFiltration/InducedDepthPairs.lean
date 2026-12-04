@@ -130,7 +130,7 @@ private local instance coefficientProjective : Module.Projective K B :=
 local notation "W" => WeilGm.commGroupScheme (CommRingCat.of K) B
 
 omit [Fintype I] [∀ i, FiniteDimensional K (E i)] in
-private theorem uniformizer_pow_mem_depthIdeal (r : ℝ≥0) :
+theorem uniformizer_pow_mem_depthIdeal (r : ℝ≥0) :
     algebraMap O C (π ^ ⌈r⌉₊) ∈ J r := by
   rw [mem_depthIdeal]
   intro i

@@ -42,7 +42,8 @@ local instance gammaMatchingLocalAddCommGroup {n : ℕ} {v : FinitePlace K}
     (A : LocalRealization K n v) : AddCommGroup A.Space := Submodule.addCommGroup _
 
 set_option maxHeartbeats 1000000 in
-private theorem irreduciblePresentation (r : ℕ) (T : CuspidalOperatorRealization K r) :
+/-- A small spectral presentation with irreducible admissible finite components. -/
+theorem exists_irreducibleCuspidalPresentation (r : ℕ) (T : CuspidalOperatorRealization K r) :
     ∃ P : CuspidalSpectralPresentation.{uF,uV} T, HasIrreducibleAdmissibleComponents P := by
   obtain ⟨A, hA, hI⟩ := cuspidalIrreducibleAdmissibleFiniteSliceExistence K r T
   obtain ⟨P, hP⟩ := T.exists_presentation_of_finiteSlice A hA hI
@@ -53,7 +54,8 @@ private theorem standardCharacter_ne_one : ∃ x : Adeles K, standardGlobalAddit
   CuspidalWhittaker.exists_adelicCharacter_ne_one K
 
 set_option maxHeartbeats 1000000 in
-private abbrev standardPairSetup {r t : ℕ}
+/-- Form the twist setup for a supplied pair with the standard additive characters. -/
+abbrev standardCuspidalPairTwistSetup {r t : ℕ}
     {T Td : CuspidalOperatorRealization K r} {U Ud : CuspidalOperatorRealization K t}
     (hTd : Td.realization.IsContragredientOf T.realization)
     (hUd : Ud.realization.IsContragredientOf U.realization)
@@ -135,7 +137,9 @@ private theorem untwisted_dualPair_gamma
     (D.finiteData 1 v).2.2.2 (D.finiteData 1 v).1 (D.finiteData 1 v).2.1 hPd z)
 
 set_option maxHeartbeats 500000 in
-private theorem standard_setup_dualPair_gamma {r : ℕ}
+/-- The untwisted factor of the standard setup gives a certified gamma factor
+in the specified presentations of the first factor and the dual second factor. -/
+theorem standardCuspidalPairTwistSetup_dualPair_gamma {r : ℕ}
     {T Td U Ud : CuspidalOperatorRealization K r}
     (hTd : Td.realization.IsContragredientOf T.realization)
     (hUd : Ud.realization.IsContragredientOf U.realization)
@@ -150,22 +154,22 @@ private theorem standard_setup_dualPair_gamma {r : ℕ}
     let ψ := standardFiniteAdditiveComponent K v
     let ν : PadicAbelian.SelfDualHaar (padicField v).canonicalTopologicalData ψ :=
       ⟨localSelfDualHaar (padicField v) ψ, isSelfDual_localSelfDualHaar (padicField v) ψ⟩
-    let D := standardPairSetup hTd hUd P Q Pd Qd hP hQ hPd hQd
+    let D := standardCuspidalPairTwistSetup hTd hUd P Q Pd Qd hP hQ hPd hQd
     ∃ G : RatFunc ℂ, HasLocalDualPairGamma (A.localComponent v) (B.localComponent v) ψ ν G ∧
       ∀ z : ℂ, meromorphicOrderAt (rationalSpectralValue (residueCardinality v) G) z =
         meromorphicOrderAt (D.localFactors 1 (.inr v)).gamma z := by
   let D : AutomorphicTwistSetup.{uF,uV} (standardGlobalAdditiveCharacter K) r r :=
-    standardPairSetup hTd hUd P Q Pd Qd hP hQ hPd hQd
+    standardCuspidalPairTwistSetup hTd hUd P Q Pd Qd hP hQ hPd hQd
   let A' : CuspidalSpectralPresentation.{uF,uV} D.T := A
   let B' : CuspidalSpectralPresentation.{uF,uV} D.Td' := B
   have hA' : (A'.localComponent v).IsIrreducible := by
-    dsimp only [A', D, standardPairSetup]
+    dsimp only [A', D, standardCuspidalPairTwistSetup]
     exact hA
   have hBi' : (B'.localComponent v).IsIrreducible := by
-    dsimp only [B', D, standardPairSetup]
+    dsimp only [B', D, standardCuspidalPairTwistSetup]
     exact hBi
   have hBa' : (B'.localComponent v).IsAdmissible := by
-    dsimp only [B', D, standardPairSetup]
+    dsimp only [B', D, standardCuspidalPairTwistSetup]
     exact hBa
   have hg := @untwisted_dualPair_gamma.{uF,uV} K _ _ _ (standardGlobalAdditiveCharacter K)
     r D v A' B' hA' hBi' hBa'
@@ -201,14 +205,14 @@ theorem cyclicWeakInductionGammaOrderAtFromTwistEquations
   choose Ud hUd using fun i : I => cuspidalContragredientExistence E m (U i)
   have hConjd (i : I) : Td.isoClass.IsGaloisConjugate (σ ^ (i : ℕ)) (Ud i).isoClass :=
     IsoClass.isGaloisConjugate_contragredient _ (hConj i) hTd (hUd i)
-  obtain ⟨Q, hQ⟩ := irreduciblePresentation.{uF,uV} r S
-  obtain ⟨Qd, hQd⟩ := irreduciblePresentation.{uF,uV} r Sd
-  obtain ⟨P, hP⟩ := irreduciblePresentation.{uE,uW} m T
-  obtain ⟨Pd, hPd⟩ := irreduciblePresentation.{uE,uW} m Td
-  choose R hR using fun i : I => irreduciblePresentation.{uE,uW} m (U i)
-  choose Rd hRd using fun i : I => irreduciblePresentation.{uE,uW} m (Ud i)
-  let D := standardPairSetup hSd (isContragredientOf_symm hSd) Q Qd Qd Q hQ hQd hQd hQ
-  let A (i : I) := standardPairSetup hTd (isContragredientOf_symm (hUd i))
+  obtain ⟨Q, hQ⟩ := exists_irreducibleCuspidalPresentation.{uF,uV} r S
+  obtain ⟨Qd, hQd⟩ := exists_irreducibleCuspidalPresentation.{uF,uV} r Sd
+  obtain ⟨P, hP⟩ := exists_irreducibleCuspidalPresentation.{uE,uW} m T
+  obtain ⟨Pd, hPd⟩ := exists_irreducibleCuspidalPresentation.{uE,uW} m Td
+  choose R hR using fun i : I => exists_irreducibleCuspidalPresentation.{uE,uW} m (U i)
+  choose Rd hRd using fun i : I => exists_irreducibleCuspidalPresentation.{uE,uW} m (Ud i)
+  let D := standardCuspidalPairTwistSetup hSd (isContragredientOf_symm hSd) Q Qd Qd Q hQ hQd hQd hQ
+  let A (i : I) := standardCuspidalPairTwistSetup hTd (isContragredientOf_symm (hUd i))
     P (Rd i) Pd (R i) hP (hRd i) hPd (hR i)
   have hWeakd : Sd.isoClass.IsWeakInductionOf.{uF,uE,uV,uW} Td.isoClass :=
     (IsoClass.isWeakInductionOf_isoClass_iff Sd Td).mpr
@@ -241,9 +245,9 @@ theorem cyclicWeakInductionGammaOrderAtFromTwistEquations
       (fun i => hFEE _ (standardCharacter_ne_one (K := E))
         (standardGlobalAdditiveCharacter_diagonal E) m (A i))
       hMatch v z
-  obtain ⟨G, hG, hEval⟩ := standard_setup_dualPair_gamma hSd (isContragredientOf_symm hSd)
+  obtain ⟨G, hG, hEval⟩ := standardCuspidalPairTwistSetup_dualPair_gamma hSd (isContragredientOf_symm hSd)
     Q Qd Qd Q hQ hQd hQd hQ v Q₀ Q₀ hQi hQi hQa
-  have hCertificates (i : I) := standard_setup_dualPair_gamma hTd (isContragredientOf_symm (hUd i))
+  have hCertificates (i : I) := standardCuspidalPairTwistSetup_dualPair_gamma hTd (isContragredientOf_symm (hUd i))
     P (Rd i) Pd (R i) hP (hRd i) hPd (hR i) w.1 P₀ (R₀ i)
     hPsc.choose (hRsc i).choose (hRsc i).choose_spec.choose
   choose H hH hEval' using hCertificates

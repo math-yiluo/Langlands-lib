@@ -1,4 +1,5 @@
 import Langlands.Shimura.PEL.HarrisTaylorCMArtinianPolarizedAssembly
+import Langlands.Shimura.PEL.PolarizedWeilConstantReference
 import Langlands.AbelianScheme.AbelianArtinianLifting
 import Langlands.AbelianScheme.PolarizedFiniteLevel.ArtinianIntegralLiftsFromCohomology
 import Langlands.AbelianScheme.PolarizedFiniteLevel.ArtinianPoincarePolarizationComparison
@@ -24,51 +25,6 @@ open NumberField _root_.Algebra Langlands.AbelianScheme HarrisPolarizedWeilLevel
 open Langlands.AbelianScheme.PolarizedFiniteLevel
 open Langlands.AlgebraicGeometry.AffineCechDeRham
 open Langlands.AlgebraicGeometry.Picard Langlands.Scheme.Modules
-
-private def polarizedActionPullbackSurjective (P : Prerequisites.{0})
-    {S T : Scheme.{0}} [QuasiSeparatedSpace S] [QuasiSeparatedSpace T] {D : Type}
-    [Ring D] [Algebra ℚ D] [StarRing D] (b : T ⟶ S) [Surjective b]
-    (Y : PolarizedWeilLevel.PolarizedAction P.preservation P.composition P.unitCoherence
-      P.associativity P.comparison P.symmetry P.stability P.square P.universality S D) :
-    PolarizedWeilLevel.PolarizedAction P.preservation P.composition P.unitCoherence
-      P.associativity P.comparison P.symmetry P.stability P.square P.universality T D := by
-  let A := Y.actionObj.abelianScheme
-  let W := Y.dualWitness P
-  let W' := W.pullback P b
-  let add := relativeDualSchemeMapAdditivity P.preservation P.stability T _ _ W'.hasDual W'.hasDual
-  refine { actionObj := (RationalAlgebraAction.pullback b).obj Y.actionObj
-           hasDual := W'.hasDual
-           geometry := W'.geometry
-           inversePoincare := W'.inverseBundle
-           evaluation := W'.evaluation
-           dualEndAdditivity := add
-           polarization := W.pullbackMap P b W' Y.polarization
-           isPolarization := ?_
-           faithful := ?_
-           involutionCompatible := ?_ }
-  · exact P.polarizationBaseChange P.preservation P.square P.universality P.stability
-      P.composition P.unitCoherence P.associativity P.comparison P.symmetry P.compatibility
-      S T b A W.hasDual W.geometry W.inverseBundle W.evaluation W'.hasDual W'.geometry
-      W'.inverseBundle W'.evaluation Y.polarization Y.isPolarization
-  · change Function.Injective ((rationalBaseChangeEnd b A).comp Y.actionObj.action)
-    intro x y h
-    apply Y.faithful
-    apply (rationalBaseChangeEndRangeEquiv b A).injective
-    exact Subtype.ext h
-  · have h := IsInvolutionCompatible.baseChange_of_naturality P.preservation P.stability
-      P.composition P.unitCoherence P.associativity P.comparison P.symmetry P.universality
-      P.compatibility b A W.hasDual W.geometry W.inverseBundle W.evaluation W'.hasDual W'.geometry
-      W'.inverseBundle W'.evaluation Y.dualEndAdditivity add dualAbelianBaseChangeNaturality
-      Y.involutionCompatible
-    change IsInvolutionCompatible P.preservation P.composition P.unitCoherence P.associativity
-      P.comparison P.symmetry P.stability W'.hasDual add W'.inverseBundle W'.evaluation W'.geometry
-      ((rationalBaseChangeEnd b A).toRingHom.comp Y.actionObj.action.toRingHom)
-      (rationalDualBaseChangeHom P.preservation P.stability P.composition P.unitCoherence
-        P.associativity P.comparison P.symmetry P.universality P.compatibility b A W.hasDual W.geometry
-        W.inverseBundle W.evaluation W'.hasDual W'.geometry W'.inverseBundle W'.evaluation
-        (homToHom0 Y.polarization)) at h
-    rw [rationalDualBaseChangeHom_homToHom0] at h
-    exact h
 
 variable {E F A : Type}
   [Field E] [NumberField E] [IsTotallyReal E]
@@ -130,7 +86,7 @@ theorem divisionCMPolarizedActionArtinianLifting_of_cohomology
     eqToIso (congrArg baseChange hi.symm) ≪≫ baseChangeCompNatIso b i.hom
   obtain ⟨B, ⟨e⟩⟩ := hAb R' R φ hφ hker Y.actionObj.abelianScheme
   let B₀ := quotientBaseChange J B
-  let Y₀ := polarizedActionPullbackSurjective P i.hom Y
+  let Y₀ := PolarizedWeilLevel.polarizedPullbackSurjective P i.hom Y
   let e₀ : B₀ ≅ Y₀.actionObj.abelianScheme := N.app B ≪≫ Q.mapIso e
   let W₀ := DualWitness.ofQuasiSeparated B₀
   let Z := transportDvrGenericPolarizedAction P Y₀ B₀ W₀ e₀

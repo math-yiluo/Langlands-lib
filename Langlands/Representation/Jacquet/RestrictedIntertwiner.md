@@ -1,0 +1,7 @@
+# Nonzero coinvariant maps after restriction
+
+Let \(U \le H\) be subgroups of a group \(G\), and let \(\rho\) be a representation of \(G\) over a field. `restrictedCoinvariantMap` sends an intertwiner \(f\) from the restriction of \(\rho\) to \(H\) into a representation \(\sigma\) of \(H\) to the induced linear map from the \(U\)-coinvariants of \(\rho\) to the \(U\)-coinvariants of \(\sigma\). It sends the class of a vector to the class of its image.
+
+`restrictedCoinvariantMap_ne_zero_of_isIrreducible`: Let an irreducible representation over a field restrict to a normal subgroup of finite index. A nonzero intertwiner from that restriction into a semisimple representation induces a nonzero map on coinvariants under a radical contained in the subgroup, provided the original coinvariant space is nonzero and the radical normalizer meets every coset.
+
+Clifford semisimplicity gives a complement of the intertwiner's kernel. Its image has an equivariant retraction by target semisimplicity. If the coinvariant map vanishes, this retraction forces the complement to lie in the radical relation subspace. The whole orbit of a nonzero vector of the complement then belongs to that subspace, since the finite-index subgroup preserves the complement and coset representatives in the normalizer preserve the relations. Irreducibility makes the orbit span the original representation, which contradicts the nonzero coinvariant space.

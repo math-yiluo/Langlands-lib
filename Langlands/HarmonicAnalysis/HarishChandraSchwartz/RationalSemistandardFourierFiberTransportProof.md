@@ -51,7 +51,9 @@ intrinsic ones. It then uses the preservation at the unit parameter.
    - The lemmas `coefficientMap_sourceFiberEquiv`, `coefficientMap_targetFiberEquiv`,
      `formalDegreeForm_sourceFiberEquiv` and `formalDegreeForm_targetFiberEquiv`
      then follow from step 1. The target lemmas use the compact
-     `(d q).compact = (d t.1).compact`.
+     `(d q).compact = (d t.1).compact`. For the target form, equality of the
+     target equivalence with its composite presentation gives equality of both
+     arguments of the form by congruence.
    - `coefficientMap_comparisonAtOne` and `formalDegreeForm_comparisonAtOne`
      combine them for an arbitrary comparison at the unit parameter.
 3. **Formal degrees.** `sourceFiberFormalDegree_eq` and
@@ -61,13 +63,14 @@ intrinsic ones. It then uses the preservation at the unit parameter.
    I.1 normalization and the compatibility `CompatibleHaar` of the dynamic Haar
    data.
 4. **Assembly** (namespace `HarishChandraSchwartz`).
-   - `fiberCoefficient_comparisonAtOne` and `fiberForm_comparisonAtOne` state
-     steps 2 and 3 in the notation of the Fourier fibers.
-   - `rationalSemistandardFourierFiberTransport` rewrites the comparison by
-     `fiberComparison_isActual` and applies them to the actual family at the unit
-     parameter.
-
-The last theorem needs a high heartbeat limit. Its elaboration identifies the
-dynamic comparison family, which is stated with `ActualConjugateLeviCoherence.ComparisonFamily`,
-with its use as an `ActualParabolicUnitaryTranslation.UnitaryComparisonFamily`
-inside `comparisonAtOne`.
+   - `fiberCoefficient_comparisonAtOne` and `fiberForm_comparisonAtOne` read
+     the intrinsic coefficient maps and product forms in the Fourier fibers.
+     The target parabolic is the first projection of the transported index.
+     The recentered representative retains the pullback of the source inducing
+     object. Reducing these projections identifies the Fourier maps and forms
+     with those in the unit-parameter identities. For the form this also
+     reduces the projections in the inner-product instance.
+   - `rationalSemistandardFourierFiberTransport` substitutes the comparison
+     at one supplied by `fiberComparison_isActual`. It applies the two
+     preservation identities to the family that this specification uses to
+     present the certified comparison on the unitary parameter fibers.

@@ -145,7 +145,7 @@ theorem character_eq_one_of_diagonal (χ : GeneralLinear r F →* A)
     have hze : z = d * e' := Units.ext hz
     rw [hze, map_mul, hPD d rfl, hPE e' rfl, one_mul]
 
-private theorem diagonalUnits_const (a : Fˣ) :
+theorem diagonalUnits_const_eq_scalar (a : Fˣ) :
     diagonalUnits (fun _ : Fin r => a) = scalar a := by
   apply Units.ext
   change Matrix.diagonal (fun _ : Fin r => (a : F)) = Matrix.scalar (Fin r) (a : F)
@@ -160,7 +160,7 @@ theorem scalarCommutatorCharacter_diagonal (a : Fˣ) (t : Fin r → Fˣ) :
     σ.centralCommutatorCharacter (scalarToCenter a) (diagonalUnits t) =
       torusCommutatorPairing H c (fun _ => a) t := by
   change σ (scalar a, diagonalUnits t) / σ (diagonalUnits t, scalar a) = _
-  rw [← diagonalUnits_const, hσ, hσ, torusCommutatorPairing_apply]
+  rw [← diagonalUnits_const_eq_scalar, hσ, hσ, torusCommutatorPairing_apply]
 
 theorem scalarLift_mem_center_iff (e : ℕ) (he : (e : F) ≠ 0) (hA : ∀ a : A, a ^ e = 1)
     (x : σ.Extension) (a : Fˣ) (hx : x.right = scalar a) :

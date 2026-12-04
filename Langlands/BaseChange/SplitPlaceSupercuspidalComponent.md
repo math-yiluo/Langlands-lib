@@ -68,7 +68,7 @@ from the Library theorem `completionMap_bijective_of_cyclicShiftSplit`.
   `A.representation`. For part 2, `isSupercuspidal_comp_degreeOne_iff` replaces
   `GeneralLinear.IsSupercuspidal A'` by `GeneralLinear.IsSupercuspidal A.representation`. The
   Library theorem `Langlands.Automorphic.LocalRealization.isSupercuspidal_iff_representation`
-  (module `Langlands.Automorphic.Unramified.CyclicInductionSupercuspidalReduction`) then says
+  (module `Langlands.Automorphic.SupercuspidalComponentRepresentation`) then says
   that `A.IsSupercuspidal` is equivalent to `A` being irreducible with
   `GeneralLinear.IsSupercuspidal A.representation`.
 - `isSupercuspidal_of_cyclicShiftSplit` applies part 2 with the bijectivity from

@@ -54,9 +54,10 @@ The proof has four steps, stated in the namespace
 
 4. `AlgebraicRepresentation.continuous_act`: for `A` free and finite over `K`
    and any `x ∈ S ⊗[K] W`, the orbit map `g ↦ ρ.act S g x` is continuous. Use
-   the basis `Module.Free.chooseBasis K A`, whose index type lies in the
-   universe of `A`, so the coordinate ring lies in the universe on which `ρ` is
-   defined. By induction on `x`: for a pure tensor `s ⊗ w = s • (1 ⊗ w)`,
+   `Module.Free.chooseBasis K A` and reindex it by the lift of a finite `Fin`
+   type to the universe of `K`. The coordinate ring is then a test algebra
+   for `ρ`, even when `A` and `W` lie in other universes. By induction on `x`,
+   for a pure tensor `s ⊗ w = s • (1 ⊗ w)`,
    `S`-linearity of `ρ.act S g` and step 2 give
    `ρ.act S g (s ⊗ w) = s • rTensor (σ.similitudeHom b g) (ρ.act C u (1 ⊗ w))`,
    continuous by step 3 and continuity of scalar multiplication; sums again

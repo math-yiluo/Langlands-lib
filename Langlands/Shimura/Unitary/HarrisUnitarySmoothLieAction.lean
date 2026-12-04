@@ -191,7 +191,7 @@ theorem harrisUnitarySmoothRealDerivative_apply (Y : S) (f : V) (z : Q) :
     (harrisUnitarySmoothRealDerivative Y f).val z =
       deriv (fun t : ℝ => (harrisUnitarySmoothRightAction n I d Δ (E (t • Y)) f).val z) 0 := rfl
 
-private def realDerivativeLinear : S →ₗ[ℝ] Module.End ℂ V where
+def harrisUnitaryRealDerivativeLinear : S →ₗ[ℝ] Module.End ℂ V where
   toFun := harrisUnitarySmoothRealDerivative
   map_add' Y Z := by
     apply LinearMap.ext
@@ -216,8 +216,8 @@ private def modelBracket (Y Z : S) : S :=
   ⟨(Y : M) * Z - Z * Y, commutator_mem_harrisUnitaryLieModel Y.property Z.property⟩
 
 private theorem realDerivative_bracket (Y Z : S) :
-    realDerivativeLinear (Δ := Δ) (modelBracket Y Z) =
-      ⁅realDerivativeLinear (Δ := Δ) Y, realDerivativeLinear (Δ := Δ) Z⁆ := by
+    harrisUnitaryRealDerivativeLinear (Δ := Δ) (modelBracket Y Z) =
+      ⁅harrisUnitaryRealDerivativeLinear (Δ := Δ) Y, harrisUnitaryRealDerivativeLinear (Δ := Δ) Z⁆ := by
   apply LinearMap.ext
   intro f
   apply Subtype.ext
@@ -289,15 +289,15 @@ private theorem imaginaryProjection_coe (Y : S) : imaginaryProjection (d := d) (
   rw [hσ, sub_self, smul_zero]
 
 private def complexDerivativeAux : M →ₗ[ℝ] Module.End ℂ V where
-  toFun X := realDerivativeLinear (realProjection X) + Complex.I • realDerivativeLinear (imaginaryProjection X)
+  toFun X := harrisUnitaryRealDerivativeLinear (realProjection X) + Complex.I • harrisUnitaryRealDerivativeLinear (imaginaryProjection X)
   map_add' X Y := by
     simp only [imaginaryProjection, smul_add, map_add]
     abel
   map_smul' c X := by
-    change realDerivativeLinear (realProjection (c • X)) +
-      Complex.I • realDerivativeLinear (realProjection (-Complex.I • (c • X))) =
-      c • (realDerivativeLinear (realProjection X) +
-        Complex.I • realDerivativeLinear (realProjection (-Complex.I • X)))
+    change harrisUnitaryRealDerivativeLinear (realProjection (c • X)) +
+      Complex.I • harrisUnitaryRealDerivativeLinear (realProjection (-Complex.I • (c • X))) =
+      c • (harrisUnitaryRealDerivativeLinear (realProjection X) +
+        Complex.I • harrisUnitaryRealDerivativeLinear (realProjection (-Complex.I • X)))
     rw [smul_comm (-Complex.I) c]
     simp only [map_smul, smul_add, smul_comm Complex.I c]
 
@@ -307,10 +307,10 @@ private theorem neg_add_I_smul {N : Type*} [AddCommGroup N] [Module ℂ N] (a b 
 
 private theorem complexDerivativeAux_I (X : M) :
     complexDerivativeAux (Δ := Δ) (Complex.I • X) = Complex.I • complexDerivativeAux (Δ := Δ) X := by
-  change realDerivativeLinear (realProjection (d := d) (Complex.I • X)) +
-    Complex.I • realDerivativeLinear (realProjection (d := d) (-Complex.I • (Complex.I • X))) =
-    Complex.I • (realDerivativeLinear (realProjection (d := d) X) +
-      Complex.I • realDerivativeLinear (realProjection (d := d) (-Complex.I • X)))
+  change harrisUnitaryRealDerivativeLinear (realProjection (d := d) (Complex.I • X)) +
+    Complex.I • harrisUnitaryRealDerivativeLinear (realProjection (d := d) (-Complex.I • (Complex.I • X))) =
+    Complex.I • (harrisUnitaryRealDerivativeLinear (realProjection (d := d) X) +
+      Complex.I • harrisUnitaryRealDerivativeLinear (realProjection (d := d) (-Complex.I • X)))
   have h1 : -Complex.I • (Complex.I • X) = X := by
     rw [smul_smul, neg_mul, Complex.I_mul_I, neg_neg, one_smul]
   have h2 : Complex.I • X = -(-Complex.I • X) := by rw [neg_smul, neg_neg]
@@ -335,9 +335,9 @@ private def complexDerivative : L →ₗ[ℂ] Module.End ℂ V where
     rw [hc, hd, map_add, map_smul, map_smul, complexDerivativeAux_I]
 
 private theorem complexDerivative_coe (Y : S) :
-    complexDerivative (Δ := Δ) (HarrisUnitaryLieAlgebra.mk (Y : M)) = realDerivativeLinear Y := by
-  change realDerivativeLinear (realProjection (Y : M)) +
-    Complex.I • realDerivativeLinear (imaginaryProjection (d := d) (Y : M)) = realDerivativeLinear Y
+    complexDerivative (Δ := Δ) (HarrisUnitaryLieAlgebra.mk (Y : M)) = harrisUnitaryRealDerivativeLinear Y := by
+  change harrisUnitaryRealDerivativeLinear (realProjection (Y : M)) +
+    Complex.I • harrisUnitaryRealDerivativeLinear (imaginaryProjection (d := d) (Y : M)) = harrisUnitaryRealDerivativeLinear Y
   rw [realProjection_coe, imaginaryProjection_coe, map_zero, smul_zero, add_zero]
 
 /-- The real Lie model spans the Harris complex matrix Lie algebra. -/
@@ -391,7 +391,7 @@ theorem isHarrisUnitarySmoothQuotientDifferential_harrisUnitarySmoothLieAction :
     IsHarrisUnitarySmoothQuotientDifferential n I d Δ (harrisUnitarySmoothLieAction Δ) := by
   intro γ X hγ f z
   let Y : S := ⟨X.matrices, hγ.mem_lieModel⟩
-  have he : harrisUnitarySmoothLieAction Δ X = realDerivativeLinear Y :=
+  have he : harrisUnitarySmoothLieAction Δ X = harrisUnitaryRealDerivativeLinear Y :=
     complexDerivative_coe Y
   rw [he]
   obtain ⟨g, rfl⟩ := Quotient.exists_rep z

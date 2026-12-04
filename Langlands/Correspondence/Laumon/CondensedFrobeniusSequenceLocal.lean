@@ -28,7 +28,9 @@ variable (Λ : Sheaf (coherentTopology Profinite.{u}) Ab.{u + 1}) [MonObj Λ] [I
 
 set_option maxRecDepth 2000 in
 set_option maxHeartbeats 1000000 in
-private theorem frobeniusSequence_map_exact_of_weaklyEtale {U : Scheme.{u}} (v : U ⟶ X)
+/-- Exactness and the outer mono and epi conditions of the Frobenius complex hold after
+weakly étale pullback if the pulled-back module has the Frobenius property. -/
+theorem frobeniusSequence_map_exact_of_weaklyEtale {U : Scheme.{u}} (v : U ⟶ X)
     [WeaklyEtale v]
     (M : Mod (Sheaf (Scheme.ProEt.topology X) Ab.{u + 1}) (condensedRingObj Λ X))
     (h : IsoAlgebra.frobeniusSequence (geometricFiberProjLowerStarFrobeniusIso Λ (v ≫ t))

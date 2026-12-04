@@ -1,5 +1,7 @@
 import Langlands.BaseChange.CyclicAlgebraStructure
-import Langlands.BaseChange.RankOneSigmaLiftNorm
+import Langlands.BaseChange.CyclicFieldNormProduct
+import Langlands.BaseChange.TwistedCharacter
+import Langlands.Representation.Conductor.RankOneCharacterLevel
 import Langlands.Global.AdelicFunctoriality.NormReduction
 
 /-! # Determinants of matrix norms over cyclic algebras -/

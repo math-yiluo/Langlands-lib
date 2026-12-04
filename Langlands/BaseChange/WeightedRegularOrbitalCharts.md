@@ -9,8 +9,11 @@ variable. The normalized weighted integral uses the convention
 nonarchimedean fields)* (1995), §§3.4–3.6, printed pp. 140–141.
 
 A character trivial on the fixed centralizer of a product chart
-descends to the left coset space. Local constancy descends along the
-open quotient map and pulls back through the chart. The cutoff on a
+descends to a function `quotientCharacter` on the left coset space.
+When the original character is locally constant, so is the descended
+function, because the quotient map is open; this local constancy then
+pulls back through the chart. Without that hypothesis the descended
+function need not be locally constant. The cutoff on a
 clopen parameter patch preserves compact support by closed restriction
 within the regular locus. Extension by zero then gives a Schwartz–Bruhat
 function on the group. At each section representative, the weighted

@@ -318,6 +318,37 @@ local notation "M₁" => ModuleCat.{1} R
 
 set_option maxHeartbeats 1200000 in
 set_option maxRecDepth 1600 in
+/-- The comparison on a represented arrow whose scheme maps are identities agrees with the identity
+restrictions of the original and analytified coefficient sheaves. -/
+theorem cmFieldAnalyticCoefficientRestrictionIso_id_of_eq (a : U ⟶ U)
+    (hk : Etale ((original).map a))
+    (ei : (original).map a = 𝟙 _) (ed : (fieldSeparated).map a = 𝟙 _)
+    (P : Sheaf ((original).obj U).smallEtaleTopology M₀) :
+    let : Etale ((original).map a) := hk
+    let X : (separatedLocallyFiniteTypeOver kLocal).FullSubcategory := (fieldSeparated).obj U
+    let hEt := fieldEtale a hk
+    (coefficientComparison a hSmall R hk).hom.app P ≫
+        (pullCoefficient U hSmall R).map
+          ((restrictionCongr R ei ≪≫ restrictionId M₀).hom.app P) =
+      (analytifiedEtaleRestrictionCongr kLocal hSmall M₁ hEt
+          (show Etale (𝟙 X : X ⟶ X).hom.left by
+            change Etale (𝟙 X.obj.left)
+            infer_instance) ed ≪≫
+        analytifiedEtaleRestrictionId kLocal hSmall M₁ X).hom.app
+          ((pullCoefficient U hSmall R).obj P) := by
+  let X := (fieldSeparated).obj U
+  let S := (original).obj U
+  let p : X.obj.left ⟶ S := (fieldProjection).app U
+  let i : S ⟶ S := (original).map a
+  let d : X ⟶ X := (fieldSeparated).map a
+  let : Etale i := hk
+  let hEt : Etale d.hom.left := fieldEtale a hk
+  have hComm : d.hom.left ≫ p = p ≫ i := (fieldProjection).naturality a
+  exact coefficientSquare_id kLocal hSmall R (X := X) (S := S) p
+    (i := i) (d := d) hEt hComm ei ed P
+
+set_option maxHeartbeats 1200000 in
+set_option maxRecDepth 1600 in
 /-- The comparison on a represented identity arrow agrees with the identity
 restrictions of the original and analytified coefficient sheaves. -/
 theorem cmFieldAnalyticCoefficientRestrictionIso_id
@@ -334,19 +365,11 @@ theorem cmFieldAnalyticCoefficientRestrictionIso_id
             change Etale (𝟙 X.obj.left)
             infer_instance) ((fieldSeparated).map_id U) ≪≫
         analytifiedEtaleRestrictionId kLocal hSmall M₁ X).hom.app
-          ((pullCoefficient U hSmall R).obj P) := by
-  let X := (fieldSeparated).obj U
-  let S := (original).obj U
-  let p : X.obj.left ⟶ S := (fieldProjection).app U
-  let i : S ⟶ S := (original).map (𝟙 U)
-  let d : X ⟶ X := (fieldSeparated).map (𝟙 U)
-  let : Etale i := hk
-  let hEt : Etale d.hom.left := fieldEtale (𝟙 U) hk
-  have hComm : d.hom.left ≫ p = p ≫ i := (fieldProjection).naturality (𝟙 U)
-  have ei : i = 𝟙 S := (original).map_id U
-  have ed : d = 𝟙 X := (fieldSeparated).map_id U
-  exact coefficientSquare_id kLocal hSmall R (X := X) (S := S) p
-    (i := i) (d := d) hEt hComm ei ed P
+          ((pullCoefficient U hSmall R).obj P) :=
+  cmFieldAnalyticCoefficientRestrictionIso_id_of_eq D C preservation composition unitCoherence
+    associativity comparison symmetry stability square universality dualityNaturality
+    polarizationStability compatibility h htor q kLocal hSmall R (𝟙 U) hk
+    ((original).map_id U) ((fieldSeparated).map_id U) P
 
 set_option maxHeartbeats 1600000 in
 set_option maxRecDepth 2000 in

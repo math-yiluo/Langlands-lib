@@ -120,19 +120,9 @@ dual-number unit. -/
 def depthLieCoordinates : GenericLie O (W).toGrp ≃ₗ[K] B :=
   (GenericLie.equiv O (W).toGrp).trans (WeilGm.lieCoefficientEquiv K B)
 
-omit [Fintype I] [∀ i, FiniteDimensional K (E i)] in
-private theorem uniformizer_pow_mem (r : ℝ≥0) :
-    algebraMap O C (π ^ ⌈r⌉₊) ∈ J r := by
-  rw [mem_depthIdeal]
-  intro i
-  change ((r : ℝ) : WithTop ℝ) ≤ ν ((((π : O) : K) : Ω) ^ ⌈r⌉₊)
-  rw [AddValuation.map_pow, baseUniformizer_value, ← WithTop.coe_one, ← WithTop.coe_nsmul,
-    WithTop.coe_le_coe, nsmul_one]
-  exact_mod_cast Nat.le_ceil r
-
-private theorem depthModel_eq (r : ℝ≥0) :
+theorem depthModel_eq (r : ℝ≥0) :
     depthModel F E r = WeilCongruence.integralModel O K (J r) B (productTensorEquiv F E)
-      (π ^ ⌈r⌉₊) (pow_ne_zero _ (baseUniformizer_ne_zero F)) (uniformizer_pow_mem F E r) :=
+      (π ^ ⌈r⌉₊) (pow_ne_zero _ (baseUniformizer_ne_zero F)) (uniformizer_pow_mem_depthIdeal F E r) :=
   rfl
 
 private theorem mem_depthModel_lieLattice_iff_exists (r : ℝ≥0) (Y : GenericLie O (W).toGrp) :
@@ -140,7 +130,7 @@ private theorem mem_depthModel_lieLattice_iff_exists (r : ℝ≥0) (Y : GenericL
       ∃ j : C, j ∈ J r ∧ depthLieCoordinates F E Y = productTensorEquiv F E (1 ⊗ₜ j) := by
   rw [depthModel_eq F E r]
   exact WeilCongruence.mem_lieLattice_iff O (J r) K B (productTensorEquiv F E) (π ^ ⌈r⌉₊)
-    (pow_ne_zero _ (baseUniformizer_ne_zero F)) (uniformizer_pow_mem F E r) Y
+    (pow_ne_zero _ (baseUniformizer_ne_zero F)) (uniformizer_pow_mem_depthIdeal F E r) Y
 
 /-- A generic tangent vector lies in the Lie lattice of the depth-`r` model exactly
 when every coordinate has normalized additive value at least `r`. -/

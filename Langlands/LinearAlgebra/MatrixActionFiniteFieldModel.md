@@ -1,0 +1,7 @@
+# Finite field models of matrix actions
+
+Suppose the image of an algebra action spans a full matrix algebra over an algebraically closed field, and all its traces lie in a ground subfield. The trace pairing supplies a basis drawn from the action in which the coordinates of every action matrix lie in the ground subfield.
+
+The entries of the basis matrices generate a finite type algebra over the ground subfield. Every action matrix lifts uniquely to a matrix with entries in that algebra, using its ground-field coordinates in the selected basis. Reduction at a maximal ideal gives a matrix action over a finite extension of the ground subfield by Zariski's lemma. After embedding the residue field in the original algebraically closed field, the specialization of the basis extends to a unital endomorphism of the full matrix algebra. The products of basis elements and the identity have the original ground-field coordinates, so the endomorphism preserves multiplication and the identity. It is an automorphism by simplicity and finite dimension, and matrix Skolem–Noether identifies it with conjugation by a unit.
+
+When the matrix action embeds into scalar extension of a finite-dimensional algebra action, the algebraic trace theorem puts all of its traces in one finite ground-field extension. Combining these steps gives a trace-based construction of a finite-dimensional model for the rationality problem in Clozel, *Motifs et formes automorphes. Applications du principe de fonctorialité*, Proposition 3.16, printed pp. 122–123.

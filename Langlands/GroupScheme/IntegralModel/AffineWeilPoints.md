@@ -12,12 +12,15 @@ For a commutative ring `R` and any group scheme `X` over `Spec R`,
 object is the identity of `Spec R`, with
 `X.affinePoints (CommAlgCat.of R R)`. It applies the group-valued point
 functor to the published identity-test isomorphism `ringTestSelfIso R`.
-Both directions preserve the underlying scheme map, as recorded by
-`sectionsCoeffEquiv_left` and `sectionsCoeffEquiv_symm_left`.
+In each direction the test isomorphism has identity underlying scheme
+map, so the left projections of the points agree by the identity law.
 `sectionsCoeffEquiv_target` gives compatibility with group-scheme
-homomorphisms. `sectionsCoeffEquiv_baseChangeSectionHom` identifies
-extension of an actual section with coefficient extension followed by
-the existing multiplicative base-change point comparison.
+homomorphisms by associativity of composition. The projection formula
+`baseChangeSectionHom_fst` compares the original section with its
+extension by applying the first pullback projection. The proof of
+`sectionsCoeffEquiv_baseChangeSectionHom` uses this formula after the
+inverse coefficient-point comparison, then applies extensionality of
+morphisms in the over category.
 
 Suppose `S` is a finite projective `R`-algebra and `Y` is an affine group
 scheme locally of finite type over `S`. Then
@@ -49,8 +52,9 @@ restricted model with integral sections of `M`.
 The coefficient calculations keep an abstract bundled `F`-algebra `R`
 until the final specialization to its self test. `integralTestMap`
 is the coefficient map from `A` into that algebra.
-`sectionsCoeffEquiv_baseChangeSelf` expresses actual extension from `A`
-to `F` with these precise bundled structures. For every
+`sectionsCoeffEquiv_baseChangeSelf` applies the same first-projection
+comparison to actual extension from `A` to `F` with these bundled
+structures. For every
 `K`-algebra homomorphism `b : K ⊗[F] R →ₐ[K] K`,
 `coefficientEquiv_integral` proves that the composite
 
@@ -75,13 +79,19 @@ canonical restricted model, the equality
 `genericSectionsEquiv (model.integralPointMap x) =
  M.integralPointMap (modelSectionsEquiv x)`.
 
-The proof passes to self-coefficient points, evaluates the canonical
-generic isomorphism using its published point formula, cancels the
-restriction and base-change equivalences, and applies the three
-coefficient identities with tensor-unit evaluation. Extension of the
-original section followed by `M.genericIso` is precisely the original
-integral-point map. No injectivity of either integral-point map is
-assumed.
+The proof applies the self-coefficient comparison on the original
+generic group. After the canonical generic isomorphism, the restriction
+equivalence cancels its inverse in `pointEquiv`. This identity holds
+for every bundled `F`-algebra. On the extended section,
+`affinePointMap_pointsEquiv_iso_hom` evaluates the inverse
+base-change comparison and then uses naturality of the restriction
+equivalence. The composite coefficient
+identity `genericTensorPointsEquiv_integral` reduces the remaining
+comparison to coefficient extension on the original integral group.
+At the self test, tensor-unit evaluation gives precisely the coefficient
+point of the section corresponding to `x` under `modelSectionsEquiv`.
+The original base-change comparison followed by `M.genericIso` gives
+its integral-point map.
 
 `model_mem_integralPoints` gives membership equivalence under
 `genericSectionsEquiv`. In the forward direction it maps a witnessing

@@ -1,0 +1,9 @@
+# The common-Levi dynamic weak expansion from its regular Jacquet maps
+
+`dynamicWeakCoefficient` is the unitary weak part, along the powers of the central contracting element of the dynamic Levi subgroup, of the dynamic constant term of the matrix coefficient `g ↦ ⟨ℓ, π(g) v⟩`.
+
+`dynamicWeakCoefficient_eq_sum_of_JacquetMaps` gives the scalar weak expansion of a coefficient of a smooth admissible complex representation of the rational points of a smooth affine group of finite type over a nonarchimedean local field. The unit used to evaluate the cocharacter has powers tending to zero. The theorem takes nonzero maps from the ordinary normalized Jacquet action and its reciprocally normalized opposite dual action to a finite family of pairwise inequivalent irreducible admissible representations with unitary scalar action and to their smooth duals. It also takes a nonzero scale, the ordinary unitary length bound, and a test for each summand. In a test, one fixed dual vector has nonzero image in that summand and gives the proposed weak coefficient for every ordinary vector and Levi point.
+
+The stable pairing gives the bound on the opposite unitary length. The two length bounds and the maps identify the unitary parts with the products of the inducing actions. Invariance makes the stable pairing diagonal on these products. The compact-cell test for each summand and ordinary surjectivity determine its scalar. The resulting terms are the coefficients of the images of the two Jacquet classes, with the supplied gamma scale.
+
+See J.-L. Waldspurger, *La formule de Plancherel pour les groupes p-adiques (d'après Harish-Chandra)*, J. Inst. Math. Jussieu 2 (2003), Proposition V.1.1, pp. 289–292. Registered source `waldspurger-2003-plancherel`, SHA-256 `4b6a6162cd0b3863703fb2f65d1698f926caf813114917f2084c16e38f2e30f7`.

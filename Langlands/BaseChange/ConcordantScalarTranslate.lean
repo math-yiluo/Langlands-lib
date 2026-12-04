@@ -1,5 +1,8 @@
 import Langlands.BaseChange.OrbitalIntegral
-import Langlands.BaseChange.ShintaniCentralCharacter
+import Langlands.BaseChange.CentralScalarTranslation
+import Langlands.BaseChange.SigmaIntertwinerSchur
+import Langlands.JacquetLanglands.PadicSquareIntegrabilityComparison
+import Langlands.Representation.Classification.GenericEllipticCharacter
 import Langlands.Analysis.Local.QuotientMeasureEquiv
 
 /-!

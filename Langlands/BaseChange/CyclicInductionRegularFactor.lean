@@ -1,4 +1,6 @@
 import Langlands.BaseChange.CyclicInductionCharpoly
+import Langlands.BaseChange.CyclicInductionSpectrum
+import Langlands.BaseChange.CyclicInductionResultant
 import Langlands.BaseChange.DeterminantWindow
 import Langlands.BaseChange.NormalizedParabolicConstantTerm
 import Langlands.BaseChange.OrdinaryWeylDifferential
@@ -30,26 +32,6 @@ private def upperProduct {A C : Type*} [CommMonoid C] {n : ℕ}
     (r : A → A → C) (a : Fin n → A) : C :=
   ∏ i : Fin n, ∏ j : Fin n, if i < j then r (a i) (a j) else 1
 
-private theorem upperProduct_rotate {A C : Type*} [CommMonoid C] {n : ℕ}
-    (r : A → A → C) (a : Fin (n + 1) → A) (s : C)
-    (hs : ∀ i : Fin n, r (a i.succ) (a 0) = s * r (a 0) (a i.succ)) :
-    upperProduct r (a ∘ finRotate (n + 1)) = s ^ n * upperProduct r a := by
-  have hfront : upperProduct r a = (∏ j : Fin n, r (a 0) (a j.succ)) *
-      upperProduct r (fun i : Fin n => a i.succ) := by
-    simp only [upperProduct, Fin.prod_univ_succ (n := n), ite_false, Fin.succ_pos,
-      ite_true, Fin.not_lt_zero, Fin.succ_lt_succ_iff, one_mul]
-  have hrot (i : Fin n) : finRotate (n + 1) i.castSucc = i.succ := finRotate_of_lt i.isLt
-  have hlast (i : Fin (n + 1)) : ¬ Fin.last n < i := not_lt_of_ge (Fin.le_last i)
-  have hback : upperProduct r (a ∘ finRotate (n + 1)) =
-      upperProduct r (fun i : Fin n => a i.succ) * (∏ i : Fin n, r (a i.succ) (a 0)) := by
-    simp only [upperProduct, Fin.prod_univ_castSucc (n := n), Function.comp_apply, hrot,
-      finRotate_last, hlast, Fin.castSucc_lt_last, Fin.castSucc_lt_castSucc_iff,
-      ite_true, ite_false, Finset.prod_const_one, mul_one, Finset.prod_mul_distrib]
-  rw [hfront, hback]
-  simp_rw [hs]
-  rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-  ac_rfl
-
 private def conjugateCharpoly (σ : E ≃ₐ[F] E) (γ : GeneralLinear m E) (i : ℕ) : E[X] :=
   (entrywiseAut (σ ^ i) m γ).val.charpoly
 
@@ -75,76 +57,17 @@ private theorem cyclicResultantProduct_eq_upperProduct (σ : E ≃ₐ[F] E) (γ 
     (conjugateCharpoly σ γ i).natDegree (conjugateCharpoly σ γ j).natDegree = _
   rw [conjugateCharpoly_natDegree, conjugateCharpoly_natDegree]
 
-private theorem map_conjugateCharpoly_rotate (hσ : IsCyclicAlgebra σ (d + 1))
-    (γ : GeneralLinear m E) (i : Fin (d + 1)) :
-    (conjugateCharpoly σ γ i).map (σ : E →+* E) =
-      conjugateCharpoly σ γ (finRotate (d + 1) i) := by
-  have hp (z : E) : σ ((σ ^ (i : ℕ)) z) = (σ ^ ((finRotate (d + 1) i : Fin (d + 1)) : ℕ)) z := by
-    refine Fin.lastCases ?_ (fun j => ?_) i
-    · rw [finRotate_last, Fin.val_last]
-      change σ ((σ ^ d) z) = (σ ^ 0) z
-      rw [← AlgEquiv.mul_apply, ← pow_succ', hσ.pow_eq_one, pow_zero]
-    · rw [coe_finRotate_of_ne_last (Fin.castSucc_ne_last j), pow_succ', AlgEquiv.mul_apply]
-  simp only [conjugateCharpoly_eq]
-  ext k
-  simp only [Polynomial.coeff_map]
-  exact hp _
-
-private theorem neg_one_pow_square_exponent (m : ℕ) : (-1 : E) ^ (m * m) = (-1) ^ m := by
-  rw [neg_one_pow_eq_pow_mod_two (m * m), neg_one_pow_eq_pow_mod_two m, Nat.mul_mod]
-  rcases Nat.mod_two_eq_zero_or_one m with hm | hm <;> simp [hm]
-
 /-- The cyclic generator rotates the resultants and contributes the sign
 from moving the first degree-`m` characteristic polynomial to the end. -/
 theorem cyclicResultantProduct_sigma (hσ : IsCyclicAlgebra σ d) (γ : GeneralLinear m E) :
-    σ (cyclicResultantProduct σ d γ) = (-1) ^ (m * (d - 1)) * cyclicResultantProduct σ d γ := by
-  cases d with
-  | zero => exact (Nat.not_lt_zero _ hσ.pos).elim
-  | succ d =>
-    rw [cyclicResultantProduct_eq_upperProduct]
-    let r : E[X] → E[X] → E := fun p q => resultant p q m m
-    let a : Fin (d + 1) → E[X] := fun i => conjugateCharpoly σ γ i
-    have hmap : σ (upperProduct r a) = upperProduct r (a ∘ finRotate (d + 1)) := by
-      unfold upperProduct
-      simp only [map_prod]
-      apply Finset.prod_congr rfl
-      intro i _
-      apply Finset.prod_congr rfl
-      intro j _
-      by_cases hij : i < j
-      · simp only [hij, ite_true, r, Function.comp_apply]
-        calc
-          σ (resultant (a i) (a j) m m) =
-              resultant ((a i).map (σ : E →+* E)) ((a j).map (σ : E →+* E)) m m :=
-            (resultant_map_map (a i) (a j) m m (σ : E →+* E)).symm
-          _ = _ := congrArg₂ (fun p q : E[X] => resultant p q m m)
-            (map_conjugateCharpoly_rotate hσ γ i) (map_conjugateCharpoly_rotate hσ γ j)
-      · simp [hij]
-    have hs (i : Fin d) : r (a i.succ) (a 0) = (-1 : E) ^ m * r (a 0) (a i.succ) := by
-      simp only [r]
-      rw [resultant_comm, neg_one_pow_square_exponent]
-    change σ (upperProduct r a) = (-1) ^ (m * d) * upperProduct r a
-    rw [hmap, upperProduct_rotate r a _ hs, ← pow_mul]
+    σ (cyclicResultantProduct σ d γ) = (-1) ^ (m * (d - 1)) * cyclicResultantProduct σ d γ :=
+  cyclicResultantProduct_map_generator hσ γ
 
 /-- The resultant product is nonzero at a regular restricted matrix. -/
 theorem cyclicResultantProduct_ne_zero (hσ : IsCyclicAlgebra σ d)
     (b : Module.Basis (Fin d) F E) (γ : regularRestrictionLocus (m := m) b) :
-    cyclicResultantProduct σ d γ.val ≠ 0 := by
-  let p : Fin d → E[X] := fun i => conjugateCharpoly σ γ.val i
-  have hsep : ((restrictionMatrixAlgHom b m γ.val.val).charpoly.map (algebraMap F E)).Separable :=
-    (show (restrictionMatrixAlgHom b m γ.val.val).charpoly.Separable from γ.property).map
-  rw [charpoly_restrictionMatrixAlgHom hσ] at hsep
-  change (∏ i, p i).Separable at hsep
-  have hcop {i j : Fin d} (hij : i ≠ j) : IsCoprime (p i) (p j) := by
-    have hd := Finset.prod_dvd_prod_of_subset {i, j} Finset.univ p (Finset.subset_univ _)
-    rw [Finset.prod_pair hij] at hd
-    exact (hsep.of_dvd hd).isCoprime
-  rw [cyclicResultantProduct]
-  apply Finset.prod_ne_zero_iff.mpr
-  intro i _
-  apply Finset.prod_ne_zero_iff.mpr
-  intro j hj
-  exact resultant_ne_zero (p i) (p j) (hcop (ne_of_lt (Finset.mem_Ioi.mp hj)))
+    cyclicResultantProduct σ d γ.val ≠ 0 :=
+  cyclicResultantProduct_ne_zero_of_regular_restriction b hσ γ.val γ.property
 
 private theorem exists_transferFactorUnit (hσ : IsCyclicAlgebra σ d) (b : Module.Basis (Fin d) F E)
     {e₀ : E} (he : e₀ ≠ 0) (hfix : σ e₀ = (-1) ^ (m * (d - 1)) * e₀)

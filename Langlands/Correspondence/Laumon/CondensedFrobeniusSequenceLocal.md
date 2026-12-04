@@ -19,7 +19,9 @@ The proof applies `baseChangeLift` to the pullback comparison
 isomorphism \(v^*p_* \cong p_{U*}\bar v^*\) at \(p^*M\), followed by the inverse of
 the pullback comparison under \(p_{U*}\). This identifies the pulled-back
 Frobenius complex with that of \(v^*M\), including the unit and the difference
-endomorphism.
+endomorphism. The theorem `frobeniusSequence_map_exact_of_weaklyEtale` uses this
+comparison to transfer exactness and the outer mono and epi conditions to
+the image complex.
 
 The pullbacks along the cover jointly reflect zero module objects by
 `isZero_of_forall_isZero_upperStar_cover`. Their exactness reflects exactness of

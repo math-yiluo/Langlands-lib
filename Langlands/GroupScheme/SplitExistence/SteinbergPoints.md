@@ -25,6 +25,31 @@ coordinate of a transported root over every field. The same word sends
 with `sl2Swap` gives `rootRankOne` for the opposite root and exchanges
 its upper and lower unipotent matrices.
 
+`exists_rootRankOne_eq_conj_simple` states this comparison for a positive
+root \(j\). It gives a simple root \(i\), an element \(w\) of the Weyl
+group with \(w(i) = j\), a rational point \(g\) and an automorphism
+\(\sigma\) of the torus \(D(X)\) such that:
+
+- \(g\) normalizes the torus through \(\sigma\) (`IsNormalizingPoint G.t g σ`),
+  that is, conjugation by \(g\) restricts on the torus to \(\sigma\);
+- pulling the character of \(x \in X\) back along \(\sigma^{-1}\) gives the
+  character of \(w \cdot x\), so the Weyl element of \(g\) is \(w\);
+- `rootRankOne j` is `rootRankOne i` followed by conjugation by \(g\).
+
+The point \(g\) is the Weyl point of the chosen word, and \(w\) is the
+product of the simple reflections along the word. Induction on the word
+shows that \(w\) acts on root indices by the same permutation as the word.
+The automorphism \(\sigma\) is `torusAut` of the action of \(w^{-1}\) on
+\(X\); `torusAut_inv_comp_charOf` gives the stated pullback of characters.
+That the word point normalizes the torus through \(\sigma\) follows by
+induction on the word: the empty word gives the identity point and the
+identity of the torus, and each step multiplies on the left by the simple
+Weyl point \(n_i\), which normalizes the torus through `torusAut` of the
+reflection \(s_i\) (`isNormalizingPoint_weylPoint`). Composing the two
+automorphisms gives `torusAut` of the action of \((s_i w')^{-1}\) when \(w'\)
+is the Weyl element of the rest of the word, since \(s_i^{-1} = s_i\). On a
+simple root the empty word identifies `rootRankOne` with `simpleRankOne`.
+
 Conjugation by a simple Weyl point transports the diagonal coroot point
 because the reflected coroot pairs with a character as the original
 coroot pairs with the reflected character. Composing the automorphisms

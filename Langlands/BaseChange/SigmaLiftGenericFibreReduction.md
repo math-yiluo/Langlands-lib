@@ -51,7 +51,7 @@ Fix the data of `SigmaLiftGenericFibreStatement` (rank `r + 1`), put the Borel �
 finite index in `Fˣ`.
 
 1. *Schur.* `SigmaIntertwiner.exists_smul_toLinearMap` (module
-   `Langlands.BaseChange.CommonShintaniLiftNonvanishing`, Schur's lemma for the irreducible
+   `Langlands.BaseChange.SigmaIntertwinerSchur`, Schur's lemma for the irreducible
    admissible `τ`) gives `a ≠ 0` with `A' = a • A`. Put `t = a c / c'`; it is nonzero since the
    constants `c`, `c'` of σ-lifts are.
 2. *Proportional characters on the elliptic norms.* Let `μ` be a Haar measure on `GL_{r+1}(F)`

@@ -118,14 +118,14 @@ The conclusion is `UnramifiedBuildingDescentStatement`.
 - `semilinearData … hD`: the `MaximalUnramified.SemilinearApartmentData` on it, for a
   Galois-stable `D`. The apartment action is `KPApartmentData.galoisAction`. Normalizer
   membership is `rationalConjugate_mem_normalizerPoints`. Normalizer compatibility is
-  `KPApartmentData.galoisAction_normalizer_smul`, after identifying
-  `normalizerGaloisAction` with the explicit conjugate. The root index sends `a` to
+  inherited from `KPApartmentData.galoisQuotientActionData`, whose normalizer
+  element is the same coefficient conjugate. The root index sends `a` to
   `characterLattice.galoisRepresentation F K T σ a` (a root by `mem_roots_galois_iff`).
   Filtrations are carried by `KPApartmentData.rationalConjugate_mem_filtration_iff` at
   depth `0`.
 - `semilinearData_action_apply`: its quotient action agrees pointwise with
-  `KPApartmentData.galoisQuotientAction`. Write a point as `g • D.apartmentMap x`; both
-  actions send it to `rationalConjugate σ g • D.apartmentMap (galoisAction σ x)`.
+  `KPApartmentData.galoisQuotientAction` by reflexivity. Both quotient permutations use
+  the same action on the apartment and the same coefficient conjugation on the group.
 
 ## The core lemma `UnramifiedBuildingDescent.exists_descent`
 
@@ -164,7 +164,8 @@ The four conclusions:
    By `semilinearData_action_apply` it is fixed by `galoisQuotientAction`. Hypothesis
    `hfixpt` writes it as `rationalExtend g • D.apartmentMap x` with `x` fixed. Then
    `w := ⟨φ x, _⟩ ∈ B.Apartment` by `hcar`, `descentPoint w = x` by `descentPoint_eq`, and
-   `descentMap (g • B.apartmentMap w) = y`.
+   `descentMap (g • B.apartmentMap w) = y` by equivariance and compatibility
+   with the apartment maps.
 4. `descentMap_isSpecialPoint`. Write `z = g • B.apartmentMap w`. Special points are
    stable under translation (`KPApartmentData.IsSpecialBuildingPoint.smul`), so the image
    of `descentPoint w` is special upstairs. Hypothesis `hspec` makes `w` special for

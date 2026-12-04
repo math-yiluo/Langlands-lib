@@ -13,14 +13,14 @@ which depend continuously on the point.
 
 noncomputable section
 
-universe u
+universe u v w
 
 namespace Langlands.Shimura.AlgebraInvolution
 
 open scoped TensorProduct
 open MvPolynomial
 
-variable {K A : Type u} [CommRing K] [Ring A] [Algebra K A]
+variable {K : Type u} {A : Type v} [CommRing K] [Ring A] [Algebra K A]
 variable (σ : AlgebraInvolution K A)
 variable {ι : Type u} [Fintype ι] (b : Module.Basis ι K A)
 
@@ -60,7 +60,7 @@ end Classifying
 namespace AlgebraicRepresentation
 
 variable {σ}
-variable {W : Type u} [AddCommGroup W] [Module K W]
+variable {W : Type w} [AddCommGroup W] [Module K W]
 
 /-- Naturality along the classifying map: a point acts on `1 ⊗ w` by
 specializing the action of the universal similitude. -/
@@ -105,7 +105,12 @@ theorem continuous_act [Module.Free K A] [Module.Finite K A]
     (ρ : σ.AlgebraicRepresentation W) (x : S ⊗[K] W) :
     letI : TopologicalSpace (S ⊗[K] W) := moduleTopology S (S ⊗[K] W)
     Continuous fun g : σ.Points S => ρ.act S g x := by
-  let b := Module.Free.chooseBasis K A
+  let b₀ := Module.Free.chooseBasis K A
+  let ι := Module.Free.ChooseBasisIndex K A
+  let : Fintype ι := Fintype.ofFinite ι
+  let e : ι ≃ ULift.{u} (Fin (Fintype.card ι)) :=
+    (Fintype.equivFin ι).trans Equiv.ulift.symm
+  let b := b₀.reindex e
   let : TopologicalSpace (S ⊗[K] W) := moduleTopology S (S ⊗[K] W)
   have : ContinuousAdd (S ⊗[K] W) := ModuleTopology.continuousAdd S (S ⊗[K] W)
   have : ContinuousSMul S (S ⊗[K] W) := ModuleTopology.continuousSMul S (S ⊗[K] W)
@@ -115,8 +120,10 @@ theorem continuous_act [Module.Free K A] [Module.Finite K A]
         s • (σ.similitudeHom b g).toLinearMap.rTensor W
           (ρ.act (σ.similitudeCoordinateRing b) (σ.universalSimilitude b)
             ((1 : σ.similitudeCoordinateRing b) ⊗ₜ[K] w)) := fun g => by
-      rw [← act_one_tmul b ρ g w, ← LinearEquiv.map_smul, TensorProduct.smul_tmul',
-        smul_eq_mul, mul_one]
+      calc
+        _ = s • ρ.act S g ((1 : S) ⊗ₜ[K] w) := by
+          rw [← LinearEquiv.map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+        _ = _ := congrArg (s • ·) (act_one_tmul b ρ g w)
     simp_rw [h]
     exact (continuous_const : Continuous fun _ : σ.Points S => s).smul
       (continuous_rTensor_similitudeHom (S := S) b

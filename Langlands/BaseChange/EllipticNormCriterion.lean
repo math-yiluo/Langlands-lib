@@ -2,7 +2,9 @@ import Langlands.BaseChange.EllipticNormCriterionStatement
 import Langlands.BaseChange.CyclicAlgebraBaseChange
 import Langlands.LocalField.CharZeroPadicRealization
 import Langlands.LocalField.SuppliedPadicExtension
-import Langlands.BaseChange.RankOneSigmaLiftNorm
+import Langlands.BaseChange.CyclicFieldNormProduct
+import Langlands.BaseChange.TwistedCharacter
+import Langlands.Representation.Conductor.RankOneCharacterLevel
 import Langlands.ClassFieldTheory.Local.Artin.FiniteArtinNormalization
 import Langlands.Global.AdelicFunctoriality.NormReduction
 import Mathlib.RingTheory.TensorProduct.Pi

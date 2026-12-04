@@ -41,3 +41,8 @@ and no other real zeros. The local criterion in `PairGammaOrder`
 then makes the actual component of `S` supercuspidal. The conditional
 unrestricted theorem and its totally complex specialization preserve
 the positive ranks and all four independent universes.
+
+`unitarySupercuspidalLocalDualPairGammaOrders` computes the order at zero
+from the local isomorphism classes and bounds the orders at the other real
+points. It applies to actual supercuspidal local components of the same
+rank with unitarizable actions.

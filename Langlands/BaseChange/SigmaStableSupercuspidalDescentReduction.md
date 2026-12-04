@@ -53,7 +53,7 @@ Let `F`, `E`, `σ`, `l`, `n`, `τ`, `A` be as in `SigmaStableSupercuspidalDescen
    `exists_isSigmaLift_of_rank_eq` with `Nat.one_mul n` yields a supercuspidal irreducible `π'`
    of `GL_n(F)`, a σ-intertwiner `A'` of `τ` and the σ-lift `IsSigmaLift σ l π' _ τ _ A' c₀`.
 5. *The given intertwiner.* By `SigmaIntertwiner.exists_smul_toLinearMap` (module
-   `Langlands.BaseChange.CommonShintaniLiftNonvanishing`, Schur's lemma for irreducible
+   `Langlands.BaseChange.SigmaIntertwinerSchur`, Schur's lemma for irreducible
    admissible representations), `A = a A'` for some `a ≠ 0`. Since `twistedDistribution` is
    linear in the intertwiner (`twistedDistribution_smul`), `τ` is a σ-lift of `π'` with
    intertwiner `A` and constant `a c₀ ≠ 0`.

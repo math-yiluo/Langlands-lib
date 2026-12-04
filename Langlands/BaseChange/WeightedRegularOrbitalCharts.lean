@@ -21,7 +21,7 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {B : Type v} [TopologicalSpace B] {R : Set G} {p : R → B}
 local notation "idG" => MonoidHom.id G
 
-/-- The locally constant character on the left cosets of a subgroup in its kernel. -/
+/-- The function on left cosets induced by a character trivial on the subgroup. -/
 def quotientCharacter (T : Subgroup G) (ω : G →* Circle)
     (hω : ∀ t ∈ T, ω t = 1) : LeftQuotient T → ℂ :=
   descend T (fun x => (ω x : ℂ)) fun t x => by simp [hω t.val t.property]

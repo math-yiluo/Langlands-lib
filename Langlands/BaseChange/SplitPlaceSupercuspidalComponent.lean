@@ -1,4 +1,5 @@
-import Langlands.Automorphic.Unramified.CyclicInductionSupercuspidalReduction
+import Langlands.Automorphic.SupercuspidalComponentRepresentation
+import Langlands.Representation.CompactCoefficient.GroupTransport
 import Langlands.BaseChange.CyclicGlobalizationPlaceComparison
 import Langlands.VirtualRepresentation.Supercuspidal.FieldTransport
 

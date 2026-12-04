@@ -1,4 +1,5 @@
 import Langlands.Representation.RankinSelberg.RankOneCharacterReductionStatement
+import Langlands.Group.GL.RankOneDeterminant
 import Langlands.Group.GL.Padic
 
 /-!
@@ -81,15 +82,6 @@ end Algebra
 section RankOne
 
 variable {F : Type uF} [Field F]
-
-/-- In rank one, a matrix is the scalar matrix of its determinant. -/
-theorem scalar_determinant_rankOne (g : Langlands.GeneralLinear 1 F) :
-    scalar (determinant g) = g := by
-  apply Units.ext
-  ext i j
-  fin_cases i
-  fin_cases j
-  simp [Matrix.GeneralLinearGroup.coe_scalar]
 
 variable [TopologicalSpace F] [IsTopologicalGroup (Langlands.GeneralLinear 1 F)]
   {V : Type uV} [AddCommGroup V] [Module ℂ V]

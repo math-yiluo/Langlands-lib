@@ -23,6 +23,7 @@ Since the comparison is natural in the sheaf, it applies in particular to each t
 
 ## Identity and composition laws
 
+- `cmFieldAnalyticCoefficientRestrictionIso_id_of_eq` applies to a self-transporter of a level whose original scheme map and map in the separated category over the local field both equal identities. It takes the étaleness of the original map. The two equalities identify the algebraic and analytified restriction functors with the identities, and the same coefficient-square identity applies to the transported restrictions.
 - `cmFieldAnalyticCoefficientRestrictionIso_id`: on an identity arrow of levels, the comparison composed with the image of the canonical identity restriction isomorphism of $S_U$ (`restrictionCongr` with `restrictionId`) equals the canonical identity isomorphism of analytified restriction (`analytifiedEtaleRestrictionCongr` with `analytifiedEtaleRestrictionId`).
 - `cmFieldAnalyticCoefficientRestrictionIso_comp`: for étale transporters along $W\to V\to U$, the comparison for $V\to U$, restricted to the level of $W$ and followed by the comparison for $W\to V$ and the image of the algebraic composition isomorphism (`restrictionComp` with `restrictionCongr`), equals the analytic composition isomorphism (`analytifiedEtaleRestrictionComp` with `analytifiedEtaleRestrictionCongr`) followed by the comparison for $W\to U$.
 

@@ -17,10 +17,28 @@ compact set. Choosing a twisted conjugator for each of those elements gives a co
 in `C` surjecting to `(Γ ∩ C) \ C`.
 
 `compactTwistedTraceExpansion` combines these two facts with the kernel diagonal identity and
-geometric unfolding on a cocompact discrete quotient. It uses a continuous automorphism and
-an invariant quotient measure from compatible Haar and counting measures. For a trace-class
-twisted convolution on `L²(Γ \ G)`, the trace equals the finite sum of twisted orbital
-integrals weighted by the centralizer quotient volumes. The formula holds for all compatible
-centralizer measures. This is the compact case of the simple twisted trace formula in
-Getz–Hahn, *An Introduction to Automorphic Representations* (2024), §18.5.1, used on the
-compact twisted side of Clozel (1991), §4.3, equation (4.6).
+geometric unfolding on a cocompact discrete quotient. Its hypotheses are as follows:
+
+- `G` is a locally compact, Hausdorff, second-countable topological group with Borel
+  σ-algebra, and `μ` is a Haar measure on `G` that is also right invariant.
+- `Γ` is discrete with compact quotient `Γ \ G`. The quotient measure `ν` is compatible with
+  `μ` and counting measure on `Γ`.
+- `θ` is a continuous group automorphism of `G` with `θ x ∈ Γ` exactly when `x ∈ Γ`.
+- The inverse of the induced quotient automorphism `Γ x ↦ Γ θ(x)` preserves `ν`.
+- `f` is continuous with compact support.
+
+The twisted operator on `L²(Γ \ G, ν)` is pullback by the inverse quotient automorphism
+followed by integrated right translation against `f`. If this operator is trace class, its
+trace equals the finite sum of twisted orbital integrals over the representatives of
+`contributingTwistedClasses`, weighted by the centralizer quotient volumes. The formula holds
+for every family of centralizer and quotient measures compatible with `μ` and counting
+measure.
+
+This is the compact-quotient case of the simple twisted trace formula in Getz and Hahn,
+*An Introduction to Automorphic Representations* (2024), Corollary 18.5.1, formula (18.36),
+printed p. 488 (PDF p. 495), registered as `getz-hahn-2024-automorphic-representations`. The
+twisted action, twisted centralizer and inverse pullback `I_θ` follow (18.30), (18.31) and
+(18.33), printed pp. 486–487. The weighted sum has the shape of the geometric side of
+Clozel (1991), §4.3, formula (4.6), printed p. 122, registered as
+`clozel-1991-selfdual-galois`. Clozel uses Tamagawa measures there; this file allows any
+compatible measures.

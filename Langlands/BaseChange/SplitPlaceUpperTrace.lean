@@ -3,7 +3,9 @@ import Langlands.BaseChange.SplitPlaceStableTensor
 import Langlands.BaseChange.SplitTensorTwistedTraceStatement
 import Langlands.BaseChange.TwistedLocalGroupTransport
 import Langlands.BaseChange.SigmaLiftTransport
-import Langlands.BaseChange.CommonShintaniLiftNonvanishing
+import Langlands.BaseChange.SigmaIntertwinerSchur
+import Langlands.JacquetLanglands.PadicSquareIntegrabilityComparison
+import Langlands.Representation.Classification.GenericEllipticCharacter
 import Langlands.TraceFormula.WeilGeneralLinearCuspidalLocalTensorTraceStatement
 import Langlands.Representation.Tensor.FiniteProperties
 import Langlands.Representation.Smooth.Schur.Proof

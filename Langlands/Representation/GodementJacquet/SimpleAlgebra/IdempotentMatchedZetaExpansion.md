@@ -1,0 +1,9 @@
+# Matched zeta expansion for normalized idempotent induction
+
+Work over a characteristic-zero nonarchimedean local field, with finite-dimensional central simple ambient and diagonal algebras. Use their module topologies and Borel σ-algebras. Let the ambient degree be the sum of the two diagonal degrees. The two inducing representations are admissible and their smooth matrix coefficients have unit-group zeta data for the supplied additive and multiplicative Haar measures, the continuous nontrivial unitary additive character and the common spectral base \(q>1\).
+
+The proof uses the compact open Iwasawa factor to express an induced coefficient by integration of a locally constant kernel. Finite expansions of the compact tensor pairings and compact translates give products of smooth corner coefficients and finitely many Schwartz–Bruhat tests. In the dual integral the same compact weights are used, with each test replaced by its Fourier transform and each block argument inverted. The Iwasawa charts and the upper substitutions use the same shifted corner weights. Finite tensor expansions before upper integration give absolute convergence from the separate block half-planes, including for the inverse coefficients via surjectivity of the corner Fourier operators.
+
+The matching of the upper marginals gives a second finite expansion, now into the actual block zeta integrals. The forward and dual terms use the same coefficients and the matching block tests, with one positive scalar on the dual sum from the comparison of the additive Haar measures. Integration of the compact weights and the common Iwasawa constant gives the same scalar weight on every matched term. The finite rational continuation identity gives a common nonzero gamma factor, the product of the two block factors times the Fourier scalar.
+
+This implements the paired calculations in Godement and Jacquet, *Zeta Functions of Simple Algebras* (1972), proof of Theorem 3.4, printed pp. 39–42.

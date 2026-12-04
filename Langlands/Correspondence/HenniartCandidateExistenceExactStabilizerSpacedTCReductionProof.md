@@ -135,8 +135,13 @@ hypotheses to `candidateExistence_of_relativeGaloisGlobalizationTC` (step 5).
      weights of `X` differ by `2 · d` with `d ≠ 0`, hence by at least two.
   3. The inducing character actually used is `ξ = X * ψ`. The factor `ψ` is
      trivial when the degree of the inducing field over the base is odd. When
-     that degree is even, `ψ` is the weight-one character with infinity type
-     `halfWeights` given by `cmHalfWeightCharacter`. It corrects the parity of
+     that degree is even, `ψ` is the conjugate-inverse character of weight
+     one given by `cmHalfWeightCharacter`. Its infinity component, multiplied
+     by the product of the complex absolute values, is the character of the
+     infinity type `halfWeights`; the type `halfWeights` describes `ψ` only
+     after this twist. So `ψ` is algebraic after one twist by the norm, and by
+     `isAlgebraicAfterTwist_one_of_types` so is `ξ`, with algebraic type
+     `m · (2 · regularWeights) + halfWeights`. This corrects the parity of
      the algebraic type, which is the parity issue of Henniart (2001), §5.6
      (p. 179).
   4. The infinity components of `ψ` at places above one complex place of the

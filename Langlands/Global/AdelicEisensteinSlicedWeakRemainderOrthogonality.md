@@ -1,0 +1,30 @@
+# Orthogonality of sliced weak Eisenstein remainders
+
+## Setting
+
+Fix a standard parabolic family of the connected reductive group \(G\) over the number field \(F\), with maximal split torus \(T\) and minimal parabolic \(P_0\). Fix a subgroup \(K\subset G(\mathbb A)\) that is an Iwasawa compact for \(P_0\) (`IsIwasawaCompact`), a matrix representation \(\rho:G\to\mathrm{GL}_N\), and the smooth archimedean structure of \(G\) with its differential commutator. For a standard index \(J\) write \(K_J\) for the preimage of \(K\) in \(M_J(\mathbb A)\), and \(\rho_J\) and the smooth structure of \(M_J\) for the restricted data. Inside \(M_J\) the intrinsic standard family (`intrinsicStandardFamily`) has the index \(L\) attached to \(I\le J\) (`intrinsicStandardIndex`). For a split coordinate \(y\) of \(J\) and \(k\in K\), `normalizedRelativeLeviSlice` \(y\) \(k\) \(f\) is the normalized restriction \(m\mapsto\delta_{P_J}^{1/2}(a_ym)^{-1}f(a_y\iota_J(m)k)\) of \(f\) to \(M_J(\mathbb A)\), where \(a_y\) is the relative split point with coordinates \(y\).
+
+## Statement
+
+`EisensteinSlicedWeakRemainderOrthogonalityStatement` assumes
+
+1. `EisensteinWeakBruhatConstantTermStatement` (Delorme (4.3): continued full-source Bruhat terms whose sum is the unitary weak constant term of the continued Eisenstein series), `EisensteinImaginaryContinuationStatement`, and `ProperEisensteinNormOneOrthogonalityStatement` (Delorme (4.6) on the norm-one quotient);
+2. \(N>0\), \(\rho\) is a closed immersion, \(K\) is a maximal compact subgroup of \(G(\mathbb A)\), and every \(K_J\) is a maximal compact subgroup of \(M_J(\mathbb A)\);
+3. \(K\) is compatible with the positive torus (`IsPositiveTorusCompatible`): every element of \(K\cap P_0(\mathbb A)\) commutes with the positive torus;
+4. \(\varphi\) is a square-integrable inducing form for a standard parabolic \(P\), \(K\) is an Iwasawa compact for \(P\), \(r\) is a root presentation of \(P\) (`ParabolicRootPresentation`) whose maximal split torus embedding `r.data.i` and whose map `CommGroupScheme.groupHom r.data.f` from the split component to that torus are monomorphisms on the underlying schemes (the two `Mono` instance arguments), whose relative Weyl group `relativeWeylGroup r.data.i` is finite (the `Fintype` instance argument), and whose split component and torus are split tori, and \(E,D_E\) continue the Eisenstein series. That is, \(D_E\supset i\mathfrak a_P^*\), each \(\lambda\mapsto E(\lambda)(g)\) is meromorphic in linear coordinates with domain of holomorphy \(D_E\), and \(E(\lambda)=E(\varphi,\lambda)\) for \(R\)-regular \(\lambda\), for some \(R\);
+5. for every \(J\), \(K_J\) is an Iwasawa compact for the minimal parabolic of the intrinsic family of \(M_J\).
+
+For standard indices \(I\le J\), a real parameter \(x\), a weak constant term \(\chi\) of \(E(ix)\) along \(P_I\) (`IsWeakConstantTerm`) and a square-integrable twist decomposition \((s,v)\) of \(\chi\) along \(P_I\) (`IsSquareIntegrableTwistDecomposition`), it concludes the following for every \(y\) and \(k\in K\). The normalized slice of the remainder \(\chi-\sum_{\lambda\in s}(v_\lambda)_\lambda\) is square-integrably orthogonal along \(P_L\) inside \(M_J\) (`IsSquareIntegrableOrthogonal` of the intrinsic family, with \(K_J\), \(\rho_J\) and the smooth structure of \(M_J\)). That is, for every square-integrable inducing form \(\phi\) of \(P_L\) and every point \(x'\) of the positive split component of \(P_L\), the integral \(\int_{K_J}\int_{M_L(F)\backslash M_L(\mathbb A)^1}\phi(x'mk')\overline{s(x'mk')}\,dm\,dk'\) of the slice \(s\) converges absolutely and vanishes.
+
+## Proof
+
+`eisensteinSlicedWeakRemainderOrthogonality` chooses Bruhat data \(b\) from \(P\) to \(P_I\) (`nonempty_standardBruhatConstantTermData`). The weak Bruhat statement provides continued terms \(\mathrm{term}_w\) for the full-source indices \(w\). Their sum at \(ix\) is a weak constant term of \(E(ix)\), and each \(\mathrm{term}_w(ix)\) is automorphic on the parabolic quotient of its target and transforms under the positive split component of \(P_I\) by the split Weyl character `splitWeylCharacter`.
+
+- `weakBruhatInducingSum` writes \(\sum_w\mathrm{term}_w(ix)\) as a finite twist sum \(\sum_i(u_i)_{\mu_i}\) of square-integrable inducing forms of \(P_I\), plus the sum over the strict indices \(w\), those whose target intersection is not \(I\). By `targetIndex_lt_of_not_equal`, these targets are strictly smaller than \(I\). Uniqueness of the weak constant term gives \(\chi-\sum_i(u_i)_{\mu_i}=\sum_{w\ \mathrm{strict}}\mathrm{term}_w(ix)\).
+- For a strict \(w\), `onAxisProperTargetBruhatFromEisenstein` shows that \(\mathrm{term}_w(ix)\) is square-integrably orthogonal along \(P_I\) in \(G\). Orthogonal functions form a submodule (`squareIntegrableOrthogonalSubmodule`), so \(\chi-\sum_i(u_i)_{\mu_i}\) is orthogonal. `IsSquareIntegrableTwistDecomposition.twistSum_eq` then identifies \(\sum_{\lambda\in s}(v_\lambda)_\lambda\) with \(\sum_i(u_i)_{\mu_i}\).
+- The remainder is therefore \(\sum_{w\ \mathrm{strict}}\mathrm{term}_w(ix)\), and its slice is the sum of the slices (`normalizedRelativeLeviSlice_finsetSum`). By the submodule property inside \(M_J\) it suffices to treat one strict \(w\). The preimage of \(K_J\) in \(M_L(\mathbb A)\) is maximal compact by `intrinsicStandardCompact`.
+- For a strict \(w\), `properBruhatNormOneFibrePairings` gives `HasNormOneLeviFibreOrthogonality` of \(\mathrm{term}_w(ix)\) along \(I\) (fibrewise orthogonality on \(M_I(F)\backslash M_I(\mathbb A)^1\) at every compact translate). `nestedLeviFibreOrthogonality`, with the automorphy and the split Weyl character of the term, turns this into orthogonality of every normalized slice along \(P_L\) inside \(M_J\).
+
+## Source
+
+The statement packages the orthogonality used after (7.23) in the proof of Delorme's Lemma 7.2, journal p. 29, built from (4.3) and (4.6), journal pp. 16–17. [Delorme, *On the spectral theorem of Langlands*](https://doi.org/10.1016/j.aim.2023.109107)

@@ -38,9 +38,9 @@ def KPCuspidalSegment.memberClass (Δ : Seg) (i : ℕ) :
   letI : TopologicalSpace (G Δ.val.rank).Extension := (D Δ.val.rank).topology
   ⟨Δ.val.rank, (Δ.val.member i).obj.isoClass⟩
 
-open KPCuspidalSegment (memberClass)
+open KPCuspidalSegment
 
-private def baseClass (Δ : Seg) : CuspidalClass (K := K) (H := H) (c := c) (D := D) :=
+def KPCuspidalSegment.baseClass (Δ : Seg) : CuspidalClass (K := K) (H := H) (c := c) (D := D) :=
   letI : TopologicalSpace (G Δ.val.rank).Extension := (D Δ.val.rank).topology
   ⟨Δ.val.rank, Δ.val.base.obj.isoClass⟩
 
@@ -56,7 +56,7 @@ private theorem memberScalarValue (a : Fˣ) (Δ : Seg) (i : ℕ) :
   let : TopologicalSpace (G Δ.val.rank).Extension := (D Δ.val.rank).topology
   exact scalarPowerClassValue_realTwist G D n hA ε a _ Δ.val.base Δ.property.1.1
 
-private theorem norm_memberScalarValue (a : Fˣ) (Δ : Seg) (i : ℕ) :
+theorem KPCuspidalSegment.norm_memberScalarValue (a : Fˣ) (Δ : Seg) (i : ℕ) :
     ‖scalarPowerClassValue G D n a (memberClass Δ i)‖ =
       ‖scalarPowerClassValue G D n a (baseClass Δ)‖ *
         ((LocalField.residueNormalizedAbsoluteValue F (a : F)) ^ (n * Δ.val.rank)) ^
@@ -70,7 +70,7 @@ private theorem baseScalarNorm_pos (a : Fˣ) (Δ : Seg) :
   apply norm_pos_iff.mpr
   exact (scalarPowerClassValue_acts G D n hA Δ.val.rank a Δ.val.base.obj Δ.property.1.1).1
 
-private theorem scalarNorm_strictAnti (a : Fˣ)
+theorem KPCuspidalSegment.scalarNorm_strictAnti (a : Fˣ)
     (ha : LocalField.residueNormalizedAbsoluteValue F (a : F) < 1) (Δ : Seg) :
     StrictAnti (fun t : ℝ => ‖scalarPowerClassValue G D n a (baseClass Δ)‖ *
       ((LocalField.residueNormalizedAbsoluteValue F (a : F)) ^ (n * Δ.val.rank)) ^
@@ -83,7 +83,7 @@ private theorem scalarNorm_strictAnti (a : Fˣ)
     (pow_lt_one₀ ha0.le ha (Nat.mul_ne_zero (NeZero.ne n) Δ.val.rank_pos.ne'))
     (mul_lt_mul_of_pos_left hxy Δ.property.2.1)
 
-private theorem memberScalarNorm_strictAnti (a : Fˣ)
+theorem KPCuspidalSegment.memberScalarNorm_strictAnti (a : Fˣ)
     (ha : LocalField.residueNormalizedAbsoluteValue F (a : F) < 1) (Δ : Seg) :
     StrictAnti (fun i : ℕ => ‖scalarPowerClassValue G D n a (memberClass Δ i)‖) := by
   intro i j hij

@@ -1,0 +1,7 @@
+# Two-sided compact translates of reduced-trace Fourier tests
+
+Let the algebra be a Hausdorff topological ring. Two continuous unit-valued maps on a parameter space give a locally constant family of two-sided translates of a Schwartz–Bruhat test. Compactness of the support gives one identity neighborhood on which the translates fix the test. If the parameter space is compact, a single finite expansion with Schwartz–Bruhat weights and sampled translates works for every parameter and every algebra element.
+
+For a finite-dimensional central simple algebra over a nonarchimedean local field, use its module topology, Borel σ-algebra and an additive Haar measure. Left and right multiplication by a unit of a compact open subgroup preserve this measure. Each linear automorphism preserves the image of the subgroup in the algebra, an open compact set of positive finite measure, so its determinant modulus is one. The regular determinant identity implies that the absolute reduced norm is one on the subgroup. In characteristic zero, the cyclic property of the trace and these Haar-preserving substitutions give Fourier covariance for the reduced-trace transform defined by a continuous nontrivial unitary additive character. The two sides of the test translate are exchanged and inverted.
+
+The translates and their Fourier covariance give the compact test families in Godement and Jacquet, *Zeta Functions of Simple Algebras* (1972), proof of Theorem 3.4, printed pp. 39–42.

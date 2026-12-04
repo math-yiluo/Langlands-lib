@@ -1,6 +1,7 @@
 import Langlands.GroupScheme.SplitExistence.Opposite
 import Langlands.GroupScheme.SplitExistence.RankOnePoints
 import Langlands.GroupScheme.SplitExistence.WeylWords
+import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 
 /-! # Normalized root coordinates and Steinberg words on Chevalley rational points -/
 
@@ -73,6 +74,20 @@ local notation "opp" => negIndex P
 private def weylWordIndex : List b.support → J → J
   | [], j => j
   | i :: w, j => P.reflectionPerm i (weylWordIndex w j)
+
+private def weylWordElement : List b.support → P.weylGroup
+  | [] => 1
+  | i :: w => RootPairing.weylGroup.ofIdx P i * weylWordElement w
+
+private theorem weylWordElement_apply (w : List b.support) (j : J) :
+    P.weylGroupToPerm (weylWordElement w) j = weylWordIndex w j := by
+  induction w with
+  | nil =>
+    rw [weylWordElement, map_one]
+    rfl
+  | cons i w ih =>
+    rw [weylWordElement, map_mul, Equiv.Perm.mul_apply, ih, weylWordIndex]
+    rfl
 
 private theorem root_weylWordIndex (w : List b.support) (j : J) :
     P.root (weylWordIndex w j) = weylWord P b w (P.root j) := by
@@ -246,6 +261,35 @@ private theorem isNormalizingPoint_weylWord_conj (w : List b.support) {n : ratio
     rw [RootPairing.reflection_reflectionPerm]
     exact h
 
+private theorem weylGroup_ofIdx_inv_smul (i : b.support) (x : X) :
+    (RootPairing.weylGroup.ofIdx P i)⁻¹ • x = P.reflection i x := by
+  change (RootPairing.Equiv.reflection P i)⁻¹ • x = _
+  rw [RootPairing.Equiv.reflection_inv, RootPairing.Equiv.reflection_smul]
+
+private theorem isNormalizingPoint_weylWordPoint (w : List b.support) :
+    IsNormalizingPoint G.t (G.weylWordPoint w)
+      (torusAut k (DistribMulAction.toAddEquiv X (weylWordElement w)⁻¹)) := by
+  induction w with
+  | nil =>
+    have he : (DistribMulAction.toAddEquiv X (weylWordElement (P := P) (b := b) [])⁻¹).toAddMonoidHom =
+        AddMonoidHom.id X := by
+      ext x
+      simp [weylWordElement]
+    rw [IsNormalizingPoint, groupHom_torusAut_hom, he, torusEnd_id, Category.id_comp]
+    simp only [weylWordPoint, List.map_nil, List.prod_nil, innerIso_one_hom, Category.comp_id]
+  | cons i w ih =>
+    have h := (G.isNormalizingPoint_weylPoint i).mul ih
+    rw [torusAut_trans] at h
+    have he : (P.reflection i).toAddEquiv.trans
+        (DistribMulAction.toAddEquiv X (weylWordElement w)⁻¹) =
+        DistribMulAction.toAddEquiv X (weylWordElement (i :: w))⁻¹ := by
+      ext x
+      simp only [AddEquiv.trans_apply, DistribMulAction.toAddEquiv_apply, LinearEquiv.coe_toAddEquiv,
+        weylWordElement, _root_.mul_inv_rev, mul_smul, weylGroup_ofIdx_inv_smul]
+      rfl
+    rw [he] at h
+    simpa only [weylWordPoint, List.map_cons, List.prod_cons] using h
+
 variable [Finite J] [P.IsReduced]
 
 private def transportedRankOne (j : J) : SpecialLinearGroup (Fin 2) k →* rationalPoints G.H :=
@@ -287,6 +331,31 @@ def rootRankOne (j : J) : SpecialLinearGroup (Fin 2) k →* rationalPoints G.H :
   classical
   exact if b.IsPos j then G.transportedRankOne j
     else (G.transportedRankOne (opp j)).comp sl2Swap
+
+/-- The rank-one homomorphism at a positive root is conjugate to the one at a simple root by a
+rational point `g` whose Weyl element `w` carries the simple root to the given root: `g`
+normalizes the torus through an automorphism `σ`, and pulling the character of `x` back along
+`σ⁻¹` gives the character of `w • x`. The point is that of the chosen Weyl word of the root. -/
+theorem exists_rootRankOne_eq_conj_simple (j : J) (hj : b.IsPos j) :
+    ∃ (i : b.support) (w : P.weylGroup) (g : rationalPoints G.H)
+      (σ : Tk (X := X) k ≅ Tk (X := X) k),
+      P.weylGroupToPerm w i = j ∧ IsNormalizingPoint G.t g σ ∧
+      (∀ x : X, σ.inv ≫ charOf k x = charOf k (w • x)) ∧
+      G.rootRankOne j = (MulAut.conj g).toMonoidHom.comp (G.rootRankOne i) := by
+  let r := rootTransport (b := b) j
+  refine ⟨r.simple, weylWordElement r.word, G.weylWordPoint r.word,
+    torusAut k (DistribMulAction.toAddEquiv X (weylWordElement r.word)⁻¹),
+    (weylWordElement_apply r.word r.simple).trans r.index_eq,
+    G.isNormalizingPoint_weylWordPoint r.word, fun x => ?_, ?_⟩
+  · rw [torusAut_inv_comp_charOf, DistribMulAction.toAddEquiv_symm_apply, inv_inv]
+  have hi (i : b.support) : G.rootRankOne i = G.simpleRankOne i := by
+    classical
+    apply MonoidHom.ext
+    intro x
+    simp [rootRankOne, ite_eq_left (b.isPos_of_mem_support i.property),
+      transportedRankOne, rootTransport, weylWordPoint, List.map_nil, List.prod_nil]
+  rw [hi, rootRankOne, ite_eq_left hj]
+  rfl
 
 /-- Changing from the positive root to its opposite interchanges the two unipotent lines. -/
 theorem rootRankOne_opposite_of_isPos {j : J} (hj : b.IsPos j) :

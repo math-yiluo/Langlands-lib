@@ -1,0 +1,5 @@
+# Transporting polarized marks to the Hodge reference
+
+Let \(T\to S\) and \(Q\to S\) be morphisms of quasi-separated schemes identified by an isomorphism \(Q\cong T\) over \(S\). Fix polarized rational actions over \(S\) and \(T\) and a reference abelian scheme over \(S\). Over \(Q\), choose a dual witness for the reference and an isomorphism from it to the base change of the underlying scheme over \(T\). The reference has the polarized action transported along this isomorphism.
+
+`polarizedReferenceMarkEquiv` changes the base of a rational marking to \(Q\) and composes it with the inverse comparison of the reference. Both operations are bijections on rational isomorphisms. Compatibility of markings with a rational isomorphism between two lifts follows from `rationalMarkChangeReduction_comp_iff`. The equivariance equations agree by the intertwining identity for the transported action. For the polarization equation, use dual base-change naturality, `rationalMarkChangeReduction_multiple_iff` and the composition formula for rational dual pullback. These identities preserve the same rational multiplier in the two presentations.
