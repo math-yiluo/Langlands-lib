@@ -27,7 +27,9 @@ and the Chapter VI rows at Library `09731a5366f773f43e74e478d121c2bff98ee058`.
 The second chapter-wide check of 1 December 2026 uses Library
 `2e0527582fc96225ec444421dd86ca7f88f300cc`. The third uses Library
 `a27c7e2a79a9b964feef30114b944589a914794b`. The update of 2 December 2026 records
-the proof checks at Library `911c8eee61011816004121fb52339f48b6ee85c6`.
+the proof checks at Library `911c8eee61011816004121fb52339f48b6ee85c6`. The update
+of 3 December 2026 records the proof of the combined VI.10.4 centre statement at
+Library `4d1913337af786f1969d15a7845dd7bef47ce878`.
 
 The F3 update of 14 November 2026 checks the VI.6.1 Proposition, VI.6.3 Corollary
 and VI.9.4 rows against Library `757a67934ac7327ca3de64f9c869f76ea240ec44`.
@@ -1004,7 +1006,7 @@ printed VI.8 assertions to their modules; this table gives the headed items.
 | VI.10.4 `ℨ_D^{W(D)} ⊂ ℨ_Ω` | 211–212 / 217–218 | `CS.BernsteinInvariantCenterInclusionStatement` | P by `CS.bernsteinInvariantCenterInclusion` (`CuspidalSupport/BernsteinBlockCenterFunctionsInvariantCenterProof`). An endomorphism of the Levi progenerator that is central and whose scalars on unramified twists are invariant under association induces a central endomorphism of the block progenerator. |
 | VI.10.4 third Lemma (centralizer for filtered bimodules) | 211–212 / 217–218 | `Langlands.Algebra.RenardBimoduleFiltrationCentralizerStatement` | P: `renardBimoduleFiltrationCentralizer` (`Langlands/Algebra/RenardBimoduleFiltrationCentralizerProof`) |
 | VI.10.4 Theorem | 212 / 218 | `CS.BernsteinBlockCenterFunctionsStatement`, `CS.BernsteinCenterFunctionsStatement` | P by `CS.bernsteinBlockCenterFunctions` (`CuspidalSupport/BernsteinBlockCenterFunctionsProof`) and `CS.bernsteinCenterFunctions` (`CuspidalSupport/BernsteinCenterFunctionsProof`). The first identifies the block centre with the association-invariant regular functions on the Levi unramified-character torus. The second gives existence, uniqueness and realization of the componentwise polynomial scalar functions for the whole centre. |
-| VI.10.4 Corollary, Remarks 1–3 | 212 / 218 | `CS.BernsteinBlockCenterStatements` (Noetherianity and indecomposability, Corollary and Remark 3), `CS.BernsteinCentralIdempotentFunctionStatement` (Remark 2), `CS.BernsteinCenterFunctionsStatements` (the two centre descriptions and Remark 2) | P by `CS.bernsteinBlockCenterStatements` (`CuspidalSupport/BernsteinBlockCenterStatementsProof`) and `CS.bernsteinCentralIdempotentFunction` (`CuspidalSupport/BernsteinCentralIdempotentFunctionProof`). Remark 1 is the scalar evaluation clause of both centre descriptions. The conjunction `CS.BernsteinCenterFunctionsStatements` is S, with the three checked components listed in the 2 December 2026 update. |
+| VI.10.4 Corollary, Remarks 1–3 | 212 / 218 | `CS.BernsteinBlockCenterStatements` (Noetherianity and indecomposability, Corollary and Remark 3), `CS.BernsteinCentralIdempotentFunctionStatement` (Remark 2), `CS.BernsteinCenterFunctionsStatements` (the two centre descriptions and Remark 2) | P by `CS.bernsteinBlockCenterStatements` (`CuspidalSupport/BernsteinBlockCenterStatementsProof`) and `CS.bernsteinCentralIdempotentFunction` (`CuspidalSupport/BernsteinCentralIdempotentFunctionProof`). Remark 1 is the scalar evaluation clause of both centre descriptions. The conjunction `CS.BernsteinCenterFunctionsStatements` is P by `CS.bernsteinCenterFunctionsStatements` (`CuspidalSupport/BernsteinCenterFunctionsStatementsProof`; proof-status update of 3 December 2026). |
 | VI.10.5 Proposition | 213 / 219 | `RP.HarishChandraHomomorphismStatement` | P by `RP.harishChandraHomomorphism` (`CuspidalSupport/HarishChandraHomomorphismProof`). For an actual rational parabolic it constructs the homomorphism by lifting central components along induction, proves compatibility with induction and Jacquet restriction, and proves module finiteness of the Levi centre over the ambient centre. Module finiteness is the formulation of the source’s finite-morphism consequence. |
 | VI.10.6 Theorem, Proposition | 213–214 / 219–220 | `CS.CompactOpenInertialFinitenessStatement`, `J.FixedVectorCategoryStatements` | P for both: `compactOpenInertialFiniteness` (`CuspidalSupport/CompactOpenInertialFinitenessProof`) and `J.fixedVectorCategory` (`Jacquet/FixedVectorCategoryProof`); proof-status update of 30 November 2026 |
 | VI.10.6 Proposition (i), the decomposition `M(G)_K = ∏_{s ∈ B(G)_K} M(G)_s`, and (iii)–(iv) for the source's class of `K` | 214 / 220 | `J.StandardIwahoriFixedVectorBlockDecompositionStatement` (coproduct of block components indexed by `B(G)_K`), `J.StandardIwahoriFixedVectorCategoryStatement` (contragredient and Noetherianity), `J.StandardIwahoriBernsteinFixedVectorVisibilityStatement` (the visibility step) | P by `J.standardIwahoriFixedVectorBlockDecomposition` (`Jacquet/StandardIwahoriFixedVectorCategoryProof`), `J.standardIwahoriFixedVectorCategory` (`Jacquet/StandardIwahoriFixedVectorDualityProof`) and `J.standardIwahoriBernsteinFixedVectorVisibilityStatement` (`Jacquet/StandardIwahoriFixedVectorVisibilityProof`). The scope is compact open `K` contained and normal in a compact `K₀` with the minimal-parabolic Iwasawa factorization, with ordered Iwahori decompositions along the standard parabolics. |
@@ -1038,8 +1040,24 @@ The term
 checked at `CS.BernsteinCenterFunctionsStatements`. These three exported
 theorems give the two centre descriptions of VI.10.4 and the identification
 of the central idempotent with the characteristic function of its component.
-The combined statement retains status S.
+At that commit the combined statement had no exported proof and kept status S;
+see the update of 3 December 2026.
 [Centre statements](../../Langlands/Representation/CuspidalSupport/BernsteinCenterFunctionsStatements.md)
+
+## Proof-status update, 3 December 2026
+
+At Library `4d1913337af786f1969d15a7845dd7bef47ce878`, the combined VI.10.4
+statement `CS.BernsteinCenterFunctionsStatements` has the exact proof
+`CS.bernsteinCenterFunctionsStatements` in
+[CuspidalSupport/BernsteinCenterFunctionsStatementsProof](../../Langlands/Representation/CuspidalSupport/BernsteinCenterFunctionsStatementsProof.md).
+The theorem is the term checked in the 2 December 2026 update. It pairs
+`CS.bernsteinBlockCenterFunctions`, `CS.bernsteinCenterFunctions` and
+`CS.bernsteinCentralIdempotentFunction` at the independent universes `uF` and
+`uV` of the statement. A separate check restated the statement as the type of
+a theorem whose body is this theorem. A Lake build compiled it without errors or
+warnings, and it depends only on the axioms `propext`, `Classical.choice` and
+`Quot.sound`. The VI.10.4 Corollary row changes from S to P for this
+conjunction.
 
 ## Framework comparisons used above
 

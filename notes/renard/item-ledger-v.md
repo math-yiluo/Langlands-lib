@@ -60,8 +60,10 @@ character rows against Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4`, and t
 proof-status update of 30 November 2026 checks the V.2.1–V.2.2 rows still marked S
 against Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`, and the
 proof-status update of 2 December 2026 checks the V.1 rows, the V.2.1
-structural rows and the statements of the structural rows S05–S18 against Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`; all
-three are described at the end of this note. Other rows
+structural rows and the statements of the structural rows S05–S18 against Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`, and the
+proof-status update of 3 December 2026 records the V.1 matrix congruence basis and
+the V.5.3 support criterion against Library `b7ed1d3c8234cf385ca81604276d1bf47e947877`; all
+four are described at the end of this note. Other rows
 retain their earlier audit status.
 
 The V.1 uniformizer, metric and ideal-power rows, the V.2.1 linear-topology
@@ -77,7 +79,9 @@ At Library `2f86a99eb5616254ac5b9c399603c9bbbea15f7a`,
 `Langlands.Geometry.Building.bruhatTitsAvailability` supplies the valid building assignment,
 and `Langlands.BruhatTits.SpecialCompact.jointSpecialCompactBasisExistence` supplies the
 common geometric witness for V.5.1–V.5.2. The Lean refutation of the V.5.3 subalgebra
-statement requires the comparison with the paper example described in I6.
+statement requires the comparison with the paper example described in I6. The
+3 December 2026 update records a general proof of the support step of that
+refutation.
 
 A focused 16 November 2026 update checks Library
 `b44618a4f02405d5be8c906f21cf7817e4eaafb9` for the V.3.21 topology row and
@@ -700,7 +704,7 @@ Status codes, as in the Chapter VI ledger:
 | Uniformizer decomposition of `Fˣ` for each uniformizer of order one (103 / 109) | `Langlands.LocalField.UniformizerUnitDecompositionStatement`, using `FML.unitGroup F` and integer powers of the chosen uniformizer | P. `uniformizerUnitDecomposition` recovers the exponent by the normalized order and the unit from its kernel. [Proof](../../Langlands/LocalField/UniformizerUnitDecompositionProof.md) |
 | Additive Haar measure and `∫ f(ax) dx = \|a\|_F^{-1} ∫ f(x) dx` (104 / 110) | `Langlands.HarmonicAnalysis.LocalFieldScalarHaarIntegralStatement` for compactly supported locally constant complex functions and the actual residue-normalized absolute value | P at Library `7a774d17c4fc5bddf71c088815a369b4ac0ec52f`. The proof `Langlands.HarmonicAnalysis.localFieldScalarHaarIntegral` uses `Langlands.BaseChange.map_mul_residueAbsolute` and Bochner change of variables. [Proof](../../Langlands/HarmonicAnalysis/LocalFieldScalarHaarIntegralProof.md) |
 | Metric topology and ideal powers at zero (103–104 / 109–110) | `Langlands.LocalField.ResidueNormalizedMetricStatement` uses the actual distance `\|x-y\|_F`. `Langlands.LocalField.MaximalIdealNeighborhoodBasisStatement` uses the images of the maximal-ideal powers in `F` | P in either characteristic. `residueNormalizedMetric` uses the rank-one valuation embedding, and `maximalIdealNeighborhoodBasis` uses the compact open valuation ring and multiplication by powers of a uniformizer. [Metric proof](../../Langlands/LocalField/ResidueNormalizedMetricProof.md), [ideal powers proof](../../Langlands/LocalField/MaximalIdealNeighborhoodBasisProof.md) |
-| Topology of `F`, of `GL_n(F)` and the subgroups `K_n` (104 / 110); the source writes `n` for both the matrix size and the depth, here `n` and `a ≥ 1` | Mathlib local-field topology; `rationalPointTopology` and `rationalPoint_isTopologicalGroup`, `rationalPoint_locallyCompactSpace`. `Langlands.GeneralLinear n F` carries Mathlib's topology on units, and `GS.GeneralLinear.rationalPointsContinuousMulEquiv` identifies it with the rational points of the standard group scheme in `rationalPointTopology`. The congruence tower of `GS.GeneralLinear.standardIntegralModel 𝒪[F] F (Fin n)`, with `GS.GeneralLinear.mem_standardIntegralModel_congruenceKernelAt_iff` (the reduction kernel at depth `a` by the entries of the integral matrix alone), `GS.GeneralLinear.standardCongruencePoint` and `GS.GeneralLinear.standardCongruencePoint_matrix` (an invertible integral matrix congruent to the identity modulo `𝔓_F^a` gives a point of the depth-`a` congruence subgroup with its image over `F` as matrix); `Langlands.Conductor.principalLevelOpenSubgroup` and `Langlands.Conductor.PrincipalCongruenceBasisStatement` for sizes `n + 1`; `Langlands.GeneralLinear.normCongruence` for an ultrametric normed field | Rec; D. P for every local-field integral model: `GS.LocalFieldIntegralModel.congruenceNeighborhoodBasis_proof` makes each positive level compact, open and normal in the integral points, with the levels cofinal; the 2 December 2026 update records its application to the standard model. An integral matrix congruent to the identity modulo a positive power of `𝔓_F` is invertible over `𝔒_F`, since its determinant reduces to `1` and is therefore a unit. P for the principal levels: `Langlands.Conductor.principalCongruenceBasis` and `Langlands.Conductor.isCompact_principalLevelOpenSubgroup`; their entry conditions constrain both the matrix and its inverse. P for the norm-form levels: `Langlands.GeneralLinear.normCongruenceSubgroup` and `Langlands.GeneralLinear.isOpen_normCongruence` give open subgroups for radii in `(0, 1)`, with the one-sided entry condition measured by the supplied ultrametric norm, and `Langlands.GeneralLinear.isCompact_normCongruence` gives compactness when the normed field is proper. At Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef` no theorem states directly that the sets `Id_n + 𝔓_F^a M_n(𝔒_F)` form a basis of identity neighborhoods of `GL_n(F)` |
+| Topology of `F`, of `GL_n(F)` and the subgroups `K_n` (104 / 110); the source writes `n` for both the matrix size and the depth, here `n` and `a ≥ 1` | Mathlib local-field topology; `rationalPointTopology` and `rationalPoint_isTopologicalGroup`, `rationalPoint_locallyCompactSpace`. `Langlands.GeneralLinear n F` carries Mathlib's topology on units, and `GS.GeneralLinear.rationalPointsContinuousMulEquiv` identifies it with the rational points of the standard group scheme in `rationalPointTopology`. The congruence tower of `GS.GeneralLinear.standardIntegralModel 𝒪[F] F (Fin n)`, with `GS.GeneralLinear.mem_standardIntegralModel_congruenceKernelAt_iff` (the reduction kernel at depth `a` by the entries of the integral matrix alone), `GS.GeneralLinear.standardCongruencePoint` and `GS.GeneralLinear.standardCongruencePoint_matrix` (an invertible integral matrix congruent to the identity modulo `𝔓_F^a` gives a point of the depth-`a` congruence subgroup with its image over `F` as matrix); `Langlands.Conductor.principalLevelOpenSubgroup` and `Langlands.Conductor.PrincipalCongruenceBasisStatement` for sizes `n + 1`; `Langlands.GeneralLinear.normCongruence` for an ultrametric normed field. `Langlands.GeneralLinear.MatrixCongruenceNeighborhoodBasisStatement` states Renard's assertion for the sets `K_a` of matrices in `Langlands.GeneralLinear n F` whose entries of `A − Id_n` lie in the image of `𝔓_F^a`; `GS.GeneralLinear.StandardCongruenceMatrixEntryStatement` describes each positive congruence level of the standard model, in the fraction-field points, by the same entry condition | Rec; D. P for every local-field integral model: `GS.LocalFieldIntegralModel.congruenceNeighborhoodBasis_proof` makes each positive level compact, open and normal in the integral points, with the levels cofinal; the 2 December 2026 update records its application to the standard model. An integral matrix congruent to the identity modulo a positive power of `𝔓_F` is invertible over `𝔒_F`, since its determinant reduces to `1` and is therefore a unit. P for the principal levels: `Langlands.Conductor.principalCongruenceBasis` and `Langlands.Conductor.isCompact_principalLevelOpenSubgroup`; their entry conditions constrain both the matrix and its inverse. P for the norm-form levels: `Langlands.GeneralLinear.normCongruenceSubgroup` and `Langlands.GeneralLinear.isOpen_normCongruence` give open subgroups for radii in `(0, 1)`, with the one-sided entry condition measured by the supplied ultrametric norm, and `Langlands.GeneralLinear.isCompact_normCongruence` gives compactness when the normed field is proper. P for Renard's matrix levels (proof-status update of 3 December 2026): `Langlands.GeneralLinear.matrixCongruenceNeighborhoodBasis` proves that for every `a ≥ 1` the set `K_a = Id_n + 𝔓_F^a M_n(𝔒_F)` is the carrier of a compact open subgroup of `GL_n(F)`, and that the `K_a` form a basis of identity neighborhoods. `GS.GeneralLinear.standardCongruenceMatrixEntry` proves the entry description of the levels of the standard model over every local domain and its fraction field |
 
 ## V.2 Reductive p-adic groups (104–109 / 110–115)
 
@@ -1192,7 +1196,7 @@ The section refers to [14] (Bruhat–Tits).
 | V.5.1 Corollary: every parabolic is `K_0`-conjugate to a standard one | `Langlands.BruhatTits.SpecialCompactParabolicConjugacyStatement` (hypothesis: property (1) of the Theorem, `G(F) = P_∅(F) K = K P_∅(F)`, for any subgroup `K` over any field) | P: `specialCompactParabolicConjugacy` ([proof](../../Langlands/BruhatTits/Parabolic/SpecialCompactConjugacyProof.md)). For an actual `K_0`, property (1) comes from the Theorem row above |
 | V.5.2 Theorem ([24] 2.1), 123 / 129 | `SC.AvailableSimultaneousStandardBasisStatement` (third conjunct `SC.SimultaneousStandardBasisAt`); `SC.JointSpecialCompactBasisExistenceStatement`; `RP.PresentationConeContractionStatement` | P: `availableSimultaneousStandardBasis` at every special vertex of valid supplied data. `jointSpecialCompactBasisExistence` gives the simultaneous basis at the same compact as V.5.1 for each maximal split torus and generic cocharacter. The proof uses the valid assignment given by `Langlands.Geometry.Building.bruhatTitsAvailability` ([proof](../../Langlands/Geometry/Building/BruhatTitsAvailabilityProof.md)). P: `presentationConeContraction` on root presentations |
 | V.5.3 `H_0`, the two Lemmas, the Corollary, the finiteness Lemma in module form, the Theorem and the Remark | `Langlands.Hecke.IwahoriHeckeDecompositionStatement` | P: `Langlands.Hecke.iwahoriHeckeDecomposition`, verified below. Renard writes that `A` is generated by the `a_z`, `z ∈ C_∅`; the statement uses the dominant generators `z ∈ C_∅^+`, which is what the second Lemma and all later uses concern (see the statement's [Markdown](../../Langlands/Representation/Hecke/IwahoriHeckeDecompositionStatement.md), "Formal choices") |
-| V.5.3 finiteness Lemma for the generated subalgebra `M`: "L'algèbre `M` est un `A`-module de type fini" | the `Langlands.Hecke.IwahoriHeckeSubalgebraFinitenessStatement` ([statement and scope](../../Langlands/Representation/Hecke/IwahoriHeckeSubalgebraFinitenessStatement.md)). It keeps the data of `IwahoriHeckeDecompositionStatement` and adds one hypothesis (P): every `t ∈ C̃_∅^+` satisfies the V.5.2 (ii) clauses for the minimal standard parabolic (`t` contracts `K ∩ N_∅`, `t⁻¹` contracts `K ∩ N̄_∅`, and `t` normalizes `K ∩ M_∅`). Let `A` and `M` be the unital subalgebras generated by the `a_z`, `z ∈ C_∅^+`, and by the `a_t`, `t ∈ C̃_∅^+`. The statement asserts `A ≤ M` and `M = ∑ₖ A D_k` for finitely many `D_k ∈ M` | P: `Langlands.Hecke.iwahoriHeckeSubalgebraFiniteness` ([proof](../../Langlands/Representation/Hecke/IwahoriHeckeSubalgebraFinitenessProof.md)) (statement: ninth update; proof: eleventh). F for the Lemma without (P): the `Langlands.Hecke.RenardIwahoriHeckeSubalgebraFinitenessStatement` ([statement and scope](../../Langlands/Representation/Hecke/RenardIwahoriHeckeSubalgebraFinitenessStatement.md)) states it for Renard's chamber-compatible transversal (V.3.23, `C̃_∅^+ = C_∅^+ F_∅`), with `A` generated by the `a_z`, `z ∈ C_∅^+` (a documented correction of the printed `z ∈ C_∅`), and with `M` generated by the `a_{zf}`, `z ∈ C_∅^+`, `f ∈ F_∅`. It is false in general by the paper counterexample, the [ramified `U(1,1)` example](v53-subalgebra-finiteness-counterexample.md) (I6). `bruhatTitsAvailability` supplies a valid assignment. The paper refutation and the remaining comparisons needed for a Lean refutation of the same proposition are recorded in I6. (Statement: tenth update; counterexample: eleventh; gap 4.) The (P) statement's Markdown argues that (P) holds when `G` is split; this is not formalized. The Markdown of the module-form statement in the row above still lists the unconditional assertion as an outstanding source obligation ("Not stated"); by I6 it is false in general. The generated subalgebra can be larger than the module span (`G_m` over `ℚ_3`, `K = 1 + 3ℤ_3`, `F_0 = {-1}`: the span is `Aε` and the algebra is `A ⊕ Aε`), and the source proof treats only products `a_{z₁} a_{z₂ f}` |
+| V.5.3 finiteness Lemma for the generated subalgebra `M`: "L'algèbre `M` est un `A`-module de type fini" | the `Langlands.Hecke.IwahoriHeckeSubalgebraFinitenessStatement` ([statement and scope](../../Langlands/Representation/Hecke/IwahoriHeckeSubalgebraFinitenessStatement.md)). It keeps the data of `IwahoriHeckeDecompositionStatement` and adds one hypothesis (P): every `t ∈ C̃_∅^+` satisfies the V.5.2 (ii) clauses for the minimal standard parabolic (`t` contracts `K ∩ N_∅`, `t⁻¹` contracts `K ∩ N̄_∅`, and `t` normalizes `K ∩ M_∅`). Let `A` and `M` be the unital subalgebras generated by the `a_z`, `z ∈ C_∅^+`, and by the `a_t`, `t ∈ C̃_∅^+`. The statement asserts `A ≤ M` and `M = ∑ₖ A D_k` for finitely many `D_k ∈ M` | P: `Langlands.Hecke.iwahoriHeckeSubalgebraFiniteness` ([proof](../../Langlands/Representation/Hecke/IwahoriHeckeSubalgebraFinitenessProof.md)) (statement: ninth update; proof: eleventh). F for the Lemma without (P): the `Langlands.Hecke.RenardIwahoriHeckeSubalgebraFinitenessStatement` ([statement and scope](../../Langlands/Representation/Hecke/RenardIwahoriHeckeSubalgebraFinitenessStatement.md)) states it for Renard's chamber-compatible transversal (V.3.23, `C̃_∅^+ = C_∅^+ F_∅`), with `A` generated by the `a_z`, `z ∈ C_∅^+` (a documented correction of the printed `z ∈ C_∅`), and with `M` generated by the `a_{zf}`, `z ∈ C_∅^+`, `f ∈ F_∅`. It is false in general by the paper counterexample, the [ramified `U(1,1)` example](v53-subalgebra-finiteness-counterexample.md) (I6). `bruhatTitsAvailability` supplies a valid assignment. The paper refutation and the remaining comparisons needed for a Lean refutation of the same proposition are recorded in I6. Its support step is proved in general: `Langlands.Hecke.HeckeAlgebra.Corner.finiteGenerationObstruction` proves `FiniteGenerationObstructionStatement` (proof-status update of 3 December 2026; I6). (Statement: tenth update; counterexample: eleventh; gap 4.) The (P) statement's Markdown argues that (P) holds when `G` is split; this is not formalized. The Markdown of the module-form statement in the row above still lists the unconditional assertion as an outstanding source obligation ("Not stated"); by I6 it is false in general. The generated subalgebra can be larger than the module span (`G_m` over `ℚ_3`, `K = 1 + 3ℤ_3`, `F_0 = {-1}`: the span is `Aε` and the algebra is `A ⊕ Aε`), and the source proof treats only products `a_{z₁} a_{z₂ f}` |
 | V.5.4 Proposition: `G` unimodular | `RPF.RationalReductiveUnimodularityStatement` | P: `rationalReductiveUnimodularity` |
 | V.5.4 Lemma: `δ_{P\G}(m) = δ_G(m)/δ_P(m) = δ_P(m)^{-1} = δ_N(m)^{-1} = δ_{N̄}(m)` on `M`, and the root-product formula on `A` | `RPF.RationalParabolicModulusStatement`, `RPF.RationalOppositeHaarReciprocityStatement`, `RPF.DynamicUnipotentHaarDeterminantStatement`, `GS.DynamicAdjointDeterminantFormulaStatement` and `GS.Dynamic.AdjointDeterminantTorusRestrictionStatement` give the modular character, the opposite-radical reciprocity and the determinant with its full weight multiplicities | C: the proved comparisons use the inverse of Renard's `δ_P` as Mathlib's `modularCharacter`. The displayed grouping `m_γ + 2m_{2γ}` uses the minimal parabolic. For arbitrary standard `P`, the all-weight determinant keeps the contributions of higher multiples, as in the split `G_2` example in the [torus restriction statement](../../Langlands/GroupScheme/Dynamic/AdjointDeterminantTorusRestrictionStatement.md) |
 | V.5.5 Proposition (127 / 133): nearest point on the closure of an open cone `C` and its characterizations (i)–(iii); Corollary (128 / 134): the decomposition along a basis and its dual basis | `Langlands.Renard.ConeProjectionStatements`, in a corrected formulation: `C` is a nonempty convex open cone, and the equivalence with (iii) is asserted only for `C ≠ E` (for `C = E` the strict dual cone `Č` is empty and (iii) fails, although the projection is `v` itself). The Corollary has no extra hypothesis | P: `coneProjectionStatements`. See source issue I3 |
@@ -1370,6 +1374,26 @@ not whole-section or whole-book completion.
   A formal refutation requires comparing the torus, special vertex, subgroup and
   transversal of the example with the corresponding data of that assignment and
   transferring the convolution and support calculations to `HeckeAlgebra.Corner`.
+  The support separation of the example (its Steps 2 and 3) is proved in general.
+  `Langlands.Hecke.HeckeAlgebra.Corner.FiniteGenerationObstructionStatement`
+  concerns a Hausdorff topological group with a Haar measure, a compact open
+  subgroup `K`, a submonoid `C` and a subset `S`. Let `A` and `M` be the unital
+  subalgebras of the Hecke corner generated by the mass-one indicators `a_c`,
+  `c ∈ C`, and `a_s`, `s ∈ S`. Assume `a_c a_d = a_{cd}` on `C`, and that for every
+  compact `T` some product `p k q` with `p, q ∈ S` and `k ∈ K` lies outside
+  `K C T`. Then no finite family `D_i` of corner elements has `M` inside the
+  complex span of the products `b D_i`, `b ∈ A`. `finiteGenerationObstruction`
+  proves it (proof-status update of 3 December 2026). A Lean refutation of
+  `RenardIwahoriHeckeSubalgebraFinitenessStatement` by this criterion still needs
+  the escaping products in the group of an available assignment and the
+  comparisons above. The module
+  [`Langlands/LocalField/Examples/WildLaurentQuadratic`](../../Langlands/LocalField/Examples/WildLaurentQuadratic.md)
+  constructs the quadratic extension `E = F[ω]`, `ω² + Xω + X = 0`, of
+  `F = 𝔽₂((X))`. It proves that `E` is a field with the spectral local-field
+  structure, that the field norm maps `𝒪_E^×` into `1 + X² 𝒪_F`, and that
+  `N(ω) = X`. These are the norm facts of an equal-characteristic analogue of
+  the field step of the example. No group-level part of that analogue is
+  formalized.
   The module form, proved by
   `iwahoriHeckeDecomposition`, and the conditional statement under (P), proved by
   `iwahoriHeckeSubalgebraFiniteness`, are unaffected. This issue was recorded by the
@@ -1424,7 +1448,8 @@ not whole-section or whole-book completion.
    has `Λ(Z)/Λ(S) = ℤ/2`, fails (C) at the transversal element `f`, and refutes the Lemma
    (I6). The Lean proposition quantifies over available data, supplied by
    `bruhatTitsAvailability`. I6 gives the additional obligations for formalizing the
-   paper refutation. The statement's Markdown also gives `Res_{E/F} SL₃`, with `E/F`
+   paper refutation; its support step is proved in general by
+   `finiteGenerationObstruction` (proof-status update of 3 December 2026). The statement's Markdown also gives `Res_{E/F} SL₃`, with `E/F`
    ramified, as a group with no chamber-compatible transversal, for which the
    transversal hypothesis has no instance.
 5. V.3.20: no longer a gap. The complex-torus structure of `X(M)` recovered
@@ -1531,6 +1556,11 @@ actual strict-piece partition, verified above.
 `CocharacterUniformizer.coneQuotientFiniteGeneration` proves the transported
 finite-generation statement, as recorded by the tenth update. Source issue I2 remains separate.
 
+The V.1 matrix statement `Langlands.GeneralLinear.MatrixCongruenceNeighborhoodBasisStatement`
+is proved by `matrixCongruenceNeighborhoodBasis`, and the V.5.3 support criterion
+`FiniteGenerationObstructionStatement` by `finiteGenerationObstruction`, as recorded by
+the proof-status update of 3 December 2026.
+
 ## Proof-status update, 29 November 2026
 
 At Library `20200b7e8cbaed9d5318c8f709fc813e536a81d4`, six statements of the V.2.1–V.2.2
@@ -1626,3 +1656,35 @@ conjunction of those propositions depends only on the axioms `propext`,
 `Classical.choice` and `Quot.sound`. The D07 proof for the generated Hecke
 subalgebra assumes (P). The V.5.3 item row and issue I6 give the paper
 counterexample to the printed Lemma.
+
+## Proof-status update, 3 December 2026
+
+At Library `b7ed1d3c8234cf385ca81604276d1bf47e947877` the three statements below have exact proofs. A
+separate check restated each statement as the type of a theorem whose body is
+the named theorem. A Lake build compiled it without errors or warnings, and
+the restated theorems depend only on the axioms `propext`, `Classical.choice`
+and `Quot.sound`.
+
+| Rows | Statement | Theorem | Proof module |
+| --- | --- | --- | --- |
+| V.1 `K_n` row, levels of the standard model | `GS.GeneralLinear.StandardCongruenceMatrixEntryStatement` | `GS.GeneralLinear.standardCongruenceMatrixEntry` | [IntegralModel/StandardCongruenceMatrixEntryProof](../../Langlands/GroupScheme/IntegralModel/StandardCongruenceMatrixEntryProof.md) |
+| V.1 `K_n` row, Renard's matrix levels | `Langlands.GeneralLinear.MatrixCongruenceNeighborhoodBasisStatement` | `Langlands.GeneralLinear.matrixCongruenceNeighborhoodBasis` | [GL/MatrixCongruenceNeighborhoodBasisProof](../../Langlands/Group/GL/MatrixCongruenceNeighborhoodBasisProof.md) |
+| V.5.3 subalgebra row, I6, gap 4 | `Langlands.Hecke.HeckeAlgebra.Corner.FiniteGenerationObstructionStatement` | `Langlands.Hecke.HeckeAlgebra.Corner.finiteGenerationObstruction` | [Hecke/FiniteGenerationObstructionProof](../../Langlands/Representation/Hecke/FiniteGenerationObstructionProof.md) |
+
+The matrix-basis proof transports the congruence tower of the standard
+integral model along the topological group isomorphism
+`GS.GeneralLinear.rationalPointsContinuousMulEquiv`. By the entry description
+the image of the level at depth `a` is `K_a`. Compactness, openness and
+cofinality then come from `GS.LocalFieldIntegralModel.congruenceNeighborhoodBasis_proof`.
+With this theorem the V.1 `K_n` row is P for Renard's sets
+`Id_n + 𝔓_F^a M_n(𝔒_F)` themselves, in either characteristic.
+
+The obstruction proof fixes a finite family `D_i` and takes `T` to be the
+product of `K` with the union of the supports of the `D_i`. At an escaping
+point `x = p k q` every product `a_c D_i`, `c ∈ C`, vanishes. Multiplicativity
+makes `A` the span of the `a_c`, so every element of the span of the `b D_i`
+vanishes at `x`. The product `a_p a_q` lies in `M` and is nonzero at `x`: its
+value there is a nonzero constant times the Haar measure of a nonempty open
+subset of `K p K`. The criterion does not refute
+`RenardIwahoriHeckeSubalgebraFinitenessStatement` by itself; I6 lists the
+remaining obligations.
