@@ -92,6 +92,18 @@ theorem compAlternatingMap_mem_cochains (f : coefficientIntertwiners ρ' π' ρ 
     change f.1 (z (fun i => P.ad k (x i))) = ρ k (f.1 (z x))
     rw [hz.2 k x, hK]
 
+/-- Postcomposition with a coefficient intertwiner maps cocycles to cocycles. -/
+theorem compAlternatingMap_mem_cocycles {V' : Type*} [AddCommGroup V'] [Module ℂ V']
+    {ρ' : Representation ℂ K V'} {π' : L →ₗ⁅ℂ⁆ Module.End ℂ V'}
+    (f : coefficientIntertwiners ρ' π' ρ π) {q : ℕ} {z : L [⋀^Fin q]→ₗ[ℂ] V'}
+    (hz : z ∈ P.cocycles ρ' π' q) : f.1.compAlternatingMap z ∈ P.cocycles ρ π q := by
+  refine ⟨P.compAlternatingMap_mem_cochains f q hz.1, ?_⟩
+  have h0 : chevalleyEilenbergDifferential π' q z = 0 := hz.2
+  show chevalleyEilenbergDifferential π q (f.1.compAlternatingMap z) = 0
+  funext x
+  rw [chevalleyEilenbergDifferential_compAlternatingMap, h0]
+  simp
+
 /-- An alternating map whose composite with an injective coefficient intertwiner is a
 cochain is itself a cochain. -/
 theorem mem_cochains_of_compAlternatingMap (f : coefficientIntertwiners ρ' π' ρ π)

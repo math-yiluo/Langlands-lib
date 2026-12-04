@@ -22,19 +22,30 @@ map \(\iota : B(G) \to B(H)\) with:
 
 ## The proof
 
-The proof is the composite of four published results.
+The proof applies two reductions to three theorems, five published results
+in all. Both theorems about \(\Theta\) assume, like the target, that \(\rho\)
+satisfies `MaximalUnramified.IsThetaBuildingAction`: each \(\rho(t)\) acts
+by chart isomorphisms along \(\theta(t)\).
 
 1. `thetaFixedApartment : ThetaFixedApartmentStatement.{u}` (module
-   `ThetaFixedApartmentProof`). For the maximal split torus \(S\) of the
-   building data of \(G\), it gives a normalizer-equivariant affine map from
-   the reduced apartment of \(S\) into a translated apartment of \(H\). Its
-   linear part is induced by the inclusion of \(S\) into a maximal split
-   torus of \(H\). Its image is the set of points fixed by \(\Theta\) and by
-   the bounded points of \(S\).
+   `ThetaFixedApartmentProof`) has the hypotheses of the target. For the
+   maximal split torus \(S\) of the building data of \(G\), it gives
+   \(h \in H(K)\), a homomorphism \(f\) from \(S\) to the maximal split torus
+   of the building data of \(H\), and an injective affine map \(a\) from the
+   reduced apartment of \(S\) to the reduced apartment of \(H\). The
+   inclusion of \(S\) into \(H\) is \(f\), followed by the inclusion of the
+   torus of \(H\) and conjugation by \(h\), and \(f\) induces the linear part
+   of \(a\). Composed with the apartment chart translated by \(h\), the map
+   \(a\) is equivariant for the normalizer of \(S\) in \(G(K)\). Each point
+   of its image is fixed by \(\Theta\). Each point fixed by \(\Theta\) and by the bounded points of
+   \(S\) (the kernel of the valuation on characters) lies in the image.
 2. `thetaFixedPointTorus : ThetaFixedPointTorusStatement.{u}` (module
-   `ThetaFixedPointTorusProof`). For every \(\Theta\)-fixed point \(y\) of
-   \(B(H)\), some conjugate of \(S\) by a point of \(G(K)\) has bounded part
-   fixing \(y\).
+   `ThetaFixedPointTorusProof`) assumes neither building data of \(G\) nor
+   the hypothesis on split central tori. For every maximal split torus
+   \(S\) of \(G\) and every \(\Theta\)-fixed point \(y\) of \(B(H)\), some
+   conjugate of \(S\) by a point of \(G(K)\) has bounded part fixing \(y\).
+   The existence reduction applies it to the torus of the building data of
+   \(G\).
 3. `finiteGroupBuildingExistenceReduction :
    FiniteGroupBuildingExistenceReductionStatement.{u}` (module
    `FiniteGroupBuildingExistenceReduction`) turns these two results into a
@@ -52,11 +63,14 @@ The proof is the composite of four published results.
    \(K\) maps \(G(K)^0\) into \(H(K)^0\). The reduction applies it to the
    inclusion \(G \to H\). Injectivity and equivariance of \(\iota\) identify
    the fixer of a point of \(B(G)\) with the preimage of the fixer of its
-   image, which gives the parahoric equality. Two maps with
-   `IsFixedPointEmbedding` agree on vertices, because the fixed locus of a
-   vertex's parahoric subgroup is that vertex. They then agree on each closed
-   facet, by affine transport of segments and the convex hull of the facet's
-   vertices.
+   image, which gives the parahoric equality. Uniqueness uses only the
+   properties of `IsFixedPointEmbedding` (module
+   `FixedPointEmbeddingProperties`). Let \(\iota'\) be a second such map and
+   \(x\) a vertex. Write \(\iota'(x) = \iota(y)\). By injectivity and
+   equivariance, the one-stabilizer of \(x\) fixes \(y\). The fixed locus of
+   that stabilizer is \(\{x\}\), so \(y = x\). Affine transport of segments
+   and the convex hull of each facet's vertices then extend the agreement
+   to each apartment, and the apartments cover \(B(G)\).
 
 In Lean the theorem is the single term
 
@@ -74,5 +88,5 @@ Lemma 12.2.5, printed pp. 441–443; §12.3, printed pp. 443–445; Lemma 11.5.1
 and Proposition 11.5.4, printed pp. 430–431. The authors' *Corrections and
 additions* (version of 1 November 2024), Chapter 12, PDF pp. 47–48, replace
 Proposition 12.4.1 and the step of the proof of Theorem 12.7.1 that passes
-from vertices to facets. The Markdown pages of the four modules above give
-the detailed citations for each step.
+from vertices to facets. The Markdown pages of the modules above give the
+detailed citations for each step.

@@ -69,7 +69,7 @@ theorem kpNumberFieldAdeleDiagonal_apply (x : K) (v : V) :
 def kpNumberFieldTamePlaces (n : ℕ) : Set V :=
   {v | Sum.elim (fun p => HeightOneSpectrum.adicAbv K p (n : K) = 1) (fun _ => False) v}
 
-private theorem eventually_kpNumberFieldTamePlaces (n : ℕ) [NeZero n] :
+theorem eventually_kpNumberFieldTamePlaces (n : ℕ) [NeZero n] :
     ∀ᶠ v : V in cofinite, v ∈ kpNumberFieldTamePlaces n := by
   have hn : (n : K) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne n)
   rw [eventually_cofinite]

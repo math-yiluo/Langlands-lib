@@ -18,9 +18,9 @@ namespace Langlands.Geometry.Building
 /-- KP Theorem 12.7.1(1), (3) and uniqueness over `K = F^ur`. The fixed-point map comes from the
 fixed apartment of a maximal split torus (`thetaFixedApartment`) and the fixation of each fixed
 point by a bounded part of a maximal split torus (`thetaFixedPointTorus`), glued by
-`finiteGroupBuildingExistenceReduction`. The parahoric equality and uniqueness follow by
-`finiteGroupBuildingReduction` from the functoriality of the zero subgroups
-(`unramifiedZeroPointsMap`). -/
+`finiteGroupBuildingExistenceReduction`. Then `finiteGroupBuildingReduction` derives the
+parahoric equality from the functoriality of the zero subgroups (`unramifiedZeroPointsMap`), and
+uniqueness from the properties of `MaximalUnramified.IsFixedPointEmbedding` alone. -/
 theorem finiteGroupBuilding : FiniteGroupBuildingStatement.{u} :=
   finiteGroupBuildingReduction
     (finiteGroupBuildingExistenceReduction thetaFixedApartment thetaFixedPointTorus)

@@ -1,0 +1,166 @@
+import Langlands.Global.AdelicLeviRegularizedTruncatedInnerProduct
+import Langlands.Global.AdelicTruncatedEisensteinFamilyUniformAsymptoticsStatement
+import Langlands.Global.AdelicSquareIntegrableInducedForms
+import Langlands.Global.AdelicRelativeEisensteinImaginaryContinuationStatement
+import Langlands.Global.AdelicStandardParabolicFamilyConstruction
+import Langlands.Global.AdelicHarishChandraDecomposition
+import Langlands.Global.AdelicExponentPolynomials
+import Langlands.Global.AdelicRelativeTruncatedInnerProductPolyExpStatement
+
+/-! # Exponents of two relative Eisenstein series are non-degenerate in general position
+
+Lapid 2011, proof of Proposition 5 (§6, p.323), for the Levi component `M_Q` of a standard
+parabolic subgroup `Q`: if `Q_1, Q_2 ⊆ Q` are standard parabolic subgroups and
+`E_j(μ_j) = E^Q_{Q_j}(ψ_j, μ_j)` are the relative Eisenstein series of square-integrable forms
+`ψ_j ∈ 𝒜²_{Q_j}` at imaginary parameters `μ_j` (given by meromorphic continuation), then for
+`(μ_1, μ_2)` in general position the constant terms of `E_1(μ_1)`, `E_2(μ_2)` along every standard
+`R ⊆ Q` are finite sums of functions with polynomial orbits whose exponents `λ`, `λ'` satisfy
+`⟨λ + λ̄' − 2ρ_R, ϖ^∨⟩ ≠ 0` for every coweight `ϖ^∨ ∈ 𝔞_R^Q` of a simple root of `Δ_R^Q`.
+
+* `RelativeEisensteinExponentGeneralPositionStatement`: the proposition. -/
+
+noncomputable section
+
+open CategoryTheory AlgebraicGeometry MeasureTheory
+open scoped CategoryTheory.MonObj Classical
+
+set_option autoImplicit false
+
+namespace Langlands.Global
+
+open Langlands.GroupScheme Langlands.GroupScheme.RealTorusSpace
+  Langlands.Automorphic.GroupSchemeFunctions AdelicGroupPoints Langlands.Analysis.Meromorphic
+  ArthurTruncation ArthurParabolicSpaces
+
+attribute [local instance] relativeImaginaryIsAffineHomLevi relativeImaginaryMonoSplit
+  relativeImaginaryFintypeWeyl relativeImaginaryMonoRoot
+
+set_option quotPrecheck false in
+/-- The root presentation of the standard parabolic `L` of the family `sfam`. -/
+local notation "root[" sfam "," L "]" =>
+  (⟨⟨(sfam).T, (sfam).i, (sfam).ν, (L).val, (sfam).f L⟩, (sfam).isCompatible L⟩ :
+    ParabolicRootPresentation ((sfam).p L) ((sfam).l L) ((sfam).a L))
+
+/-- **Lapid 2011, proof of Proposition 5 (p.323), on the Levi component `M_Q`: the exponents of
+two relative Eisenstein series of square-integrable forms are non-degenerate with respect to the
+chambers of `𝔞_R^Q` for parameters in general position.**
+
+The data and the hypotheses are those of `EisensteinRegularizedPairingDefinedStatement` up to the
+set `Y` of pairs `y` with equal `𝔞_G`-components: the group data, `K` with its four conditions,
+`rho`, `hsmooth`, `hcalc`; standard indices `SQ`, `S₁`, `S₂` with `S₁, S₂ ⊆ SQ` and
+`S₁ ≠ SQ ∨ S₂ ≠ SQ`; `ψ_j ∈ 𝒜²_{Q_j}`; meromorphic continuations `E_j` of the relative
+Eisenstein series `E^Q_{Q_j}(ψ_j, ·)`; linear coordinates `e_j` on `𝔞_{Q_j}^*`, with
+`μ_j = i e_j(y_j)`.
+
+Then there is a set `Z` of pairs whose trace on `Y` is closed with empty interior in `Y`, such
+that for every `y ∈ Y ∖ Z` there are decompositions `E_1(μ_1)_R = ∑_j f_{R,j}`,
+`E_2(μ_2)_R = ∑_j f'_{R,j}` of the constant terms along all standard `R ⊆ Q` into functions with
+polynomial orbits of degree at most `n` for exponents `λ_{R,j}`, `λ'_{R,j}`
+(`StandardParabolicFamily.HasPolynomialOrbit`), such that for all `R ⊆ Q`, `j`, `j'`, every
+`α ∈ Δ_0^Q ∖ Δ_0^R` and the coweight `H = ϖ_α^∨ ∈ 𝔞_R^Q` of `α` (`β(H) = 0` for `β ∈ Δ_0^R`,
+`H_Q = 0`, `β(H) = δ_{αβ}` for `β ∈ Δ_0^Q ∖ Δ_0^R`):
+`⟨λ_{R,j} + λ̄'_{R,j'} − 2ρ_R, H⟩ ≠ 0`
+(`relativeTruncatedInnerProductExponent` at `H`). -/
+def RelativeEisensteinExponentGeneralPositionStatement : Prop :=
+  ∀ (F : Type) [Field F] [NumberField F] (G : GroupScheme (Spec (CommRingCat.of F)))
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom]
+    (T : CommGroupScheme (Spec (CommRingCat.of F))) (i : T.toGrp ⟶ G) [Mono i.hom.hom.left]
+    (ν : cocharacterLattice T) (hG : IsConnectedReductive G) (hi : IsMaximalSplitTorus i),
+  ∀ (hν : IsGenericCocharacter i ν),
+  letI : IsAffine G.X.left := isAffine_of_isAffineHom G.X.hom
+  let 𝓕 := StandardParabolicFamily.ofMaximalSplitTorus hG i hi ν hν
+  ∀ (D : RelativeRootReflectionData i) (_hρ : Function.Bijective (restrictToTorus F i ν ∅))
+    (K : Subgroup (AdelicGroupPoints F G)),
+    IsMaximalCompactSubgroup F G K →
+  ∀ (_hK₀ : IsIwasawaCompact (Standard.parabolicHom i ν ∅) K)
+    (hK : ∀ S : ArthurTruncation.StandardIndex hG hi ν,
+      IsIwasawaCompact (Standard.parabolicHom i ν S.roots) K),
+    (∀ (T₀ : CommGroupScheme (Spec (CommRingCat.of F))) (j : T₀ ⟶ T),
+      AdelicSiegelFactors.IsSiegelAlgebraicSetup F G T i ν T₀ j →
+        AdelicSiegelFactors.IsPositiveTorusCompatible F G T i ν T₀ j K) →
+  ∀ {N d : ℕ} (rho : MatrixRepresentation G (Fin N))
+    (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (hcalc : AdelicDifferentialCommutator F G hsmooth),
+    IsClosedSubgroup rho →
+  let Kinf := K.comap (ofInfinite F G).toMonoidHom
+  ∀ (SQ S₁ S₂ : ArthurTruncation.StandardIndex hG hi ν) (h₁ : S₁.1 ⊆ SQ.1) (h₂ : S₂.1 ⊆ SQ.1),
+    (S₁ ≠ SQ ∨ S₂ ≠ SQ) →
+  let J : StandardIndex F G i ν := 𝓕.finsetIndex SQ.1
+  let L₁ : StandardIndex F G i ν :=
+    ⟨S₁.roots, fun _ hα => (mem_simpleFinset hG hi).mp (Finset.mem_powerset.mp S₁.2 hα)⟩
+  let L₂ : StandardIndex F G i ν :=
+    ⟨S₂.roots, fun _ hα => (mem_simpleFinset hG hi).mp (Finset.mem_powerset.mp S₂.2 hα)⟩
+  let hL₁ : L₁ ≤ J := fun _ hα =>
+    ⟨h₁ hα, (mem_simpleFinset hG hi).mp (Finset.mem_powerset.mp SQ.2 (h₁ hα))⟩
+  let hL₂ : L₂ ≤ J := fun _ hα =>
+    ⟨h₂ hα, (mem_simpleFinset hG hi).mp (Finset.mem_powerset.mp SQ.2 (h₂ hα))⟩
+  ∀ (ψ₁ ψ₂ : AdelicGroupPoints F G → ℂ),
+    IsSquareIntegrableInducedForm K (hK S₁).isCompact rho hsmooth hcalc
+      (Standard.parabolicHom i ν S₁.roots) (Standard.unipotentToParabolic i ν S₁.roots)
+      (Standard.leviToParabolic i ν S₁.roots) ψ₁ →
+    IsSquareIntegrableInducedForm K (hK S₂).isCompact rho hsmooth hcalc
+      (Standard.parabolicHom i ν S₂.roots) (Standard.unipotentToParabolic i ν S₂.roots)
+      (Standard.leviToParabolic i ν S₂.roots) ψ₂ →
+  ∀ (t₁ : StandardParabolicFamily.NestedLeviParabolic 𝓕 L₁ J)
+    (E₁ : ComplexCharacterParameter F (𝓕.P L₁) → AdelicGroupPoints F G → ℂ)
+    (D₁ : Set (ComplexCharacterParameter F (𝓕.P L₁))),
+    (∀ {n : ℕ} (e : (Fin n → ℝ) ≃ₗ[ℝ] RealCharacterParameter F (𝓕.P L₁)),
+      IsOpen ((imaginaryParameter F (𝓕.P L₁) ∘ e) ⁻¹' D₁) ∧
+        Dense ((imaginaryParameter F (𝓕.P L₁) ∘ e) ⁻¹' D₁)) →
+    (∀ g, IsMeromorphicInCoordinatesOn (fun lam => E₁ lam g) D₁) →
+    (∃ R : ℝ, ∀ lam : ComplexCharacterParameter F (𝓕.P L₁),
+      (root[𝓕.intrinsicStandardFamily J, 𝓕.intrinsicStandardIndex J L₁ hL₁]).IsRegularParameter
+          ((𝓕.intrinsicStandardFamily J).isCompatible
+            (𝓕.intrinsicStandardIndex J L₁ hL₁)).splitComponent.1.isSplitSubtorus.1
+          𝓕.maximalSplit.isSplitSubtorus.1 R (𝓕.intrinsicNestedParameterEquiv hL₁ lam) →
+        t₁.HasSummableRelativeSeries ((hK S₁).parameterTwist ψ₁ lam) ∧
+        E₁ lam = t₁.relativeEisensteinSeries ((hK S₁).parameterTwist ψ₁ lam)) →
+    (∀ x : RealCharacterParameter F (𝓕.P L₁),
+      imaginaryParameter F (𝓕.P L₁) x ∈ D₁ →
+      𝓕.IsAutomorphicOn hsmooth Kinf rho J (E₁ (imaginaryParameter F (𝓕.P L₁) x))) →
+  ∀ (t₂ : StandardParabolicFamily.NestedLeviParabolic 𝓕 L₂ J)
+    (E₂ : ComplexCharacterParameter F (𝓕.P L₂) → AdelicGroupPoints F G → ℂ)
+    (D₂ : Set (ComplexCharacterParameter F (𝓕.P L₂))),
+    (∀ {n : ℕ} (e : (Fin n → ℝ) ≃ₗ[ℝ] RealCharacterParameter F (𝓕.P L₂)),
+      IsOpen ((imaginaryParameter F (𝓕.P L₂) ∘ e) ⁻¹' D₂) ∧
+        Dense ((imaginaryParameter F (𝓕.P L₂) ∘ e) ⁻¹' D₂)) →
+    (∀ g, IsMeromorphicInCoordinatesOn (fun lam => E₂ lam g) D₂) →
+    (∃ R : ℝ, ∀ lam : ComplexCharacterParameter F (𝓕.P L₂),
+      (root[𝓕.intrinsicStandardFamily J, 𝓕.intrinsicStandardIndex J L₂ hL₂]).IsRegularParameter
+          ((𝓕.intrinsicStandardFamily J).isCompatible
+            (𝓕.intrinsicStandardIndex J L₂ hL₂)).splitComponent.1.isSplitSubtorus.1
+          𝓕.maximalSplit.isSplitSubtorus.1 R (𝓕.intrinsicNestedParameterEquiv hL₂ lam) →
+        t₂.HasSummableRelativeSeries ((hK S₂).parameterTwist ψ₂ lam) ∧
+        E₂ lam = t₂.relativeEisensteinSeries ((hK S₂).parameterTwist ψ₂ lam)) →
+    (∀ x : RealCharacterParameter F (𝓕.P L₂),
+      imaginaryParameter F (𝓕.P L₂) x ∈ D₂ →
+      𝓕.IsAutomorphicOn hsmooth Kinf rho J (E₂ (imaginaryParameter F (𝓕.P L₂) x))) →
+  ∀ (n₁ n₂ : ℕ)
+    (e₁ : (Fin n₁ → ℝ) ≃ₗ[ℝ] RealCharacterParameter F (Standard.parabolicScheme i ν S₁.roots))
+    (e₂ : (Fin n₂ → ℝ) ≃ₗ[ℝ] RealCharacterParameter F (Standard.parabolicScheme i ν S₂.roots)),
+  let Y : Set ((Fin n₁ → ℝ) × (Fin n₂ → ℝ)) :=
+    {y | restrictToTorus F i ν S₁.roots (e₁ y.1) - restrictToTorus F i ν S₂.roots (e₂ y.2) ∈
+      relativeRootSpanReal i}
+  ∃ Z : Set ((Fin n₁ → ℝ) × (Fin n₂ → ℝ)),
+    IsClosed (Y ∩ Z) ∧ Y ⊆ closure (Y \ Z) ∧
+    ∀ y ∈ Y, y ∉ Z →
+    ∃ (k k' : StandardIndex F G i ν → ℕ)
+      (lam : ∀ R : StandardIndex F G i ν, Fin (k R) → ComplexCharacterParameter F (𝓕.P R))
+      (lam' : ∀ R : StandardIndex F G i ν, Fin (k' R) → ComplexCharacterParameter F (𝓕.P R))
+      (f : ∀ R : StandardIndex F G i ν, Fin (k R) → AdelicGroupPoints F G → ℂ)
+      (f' : ∀ R : StandardIndex F G i ν, Fin (k' R) → AdelicGroupPoints F G → ℂ) (n : ℕ),
+      (∀ R, R ≤ J → ∀ j, 𝓕.HasPolynomialOrbit R (lam R j) n (f R j)) ∧
+      (∀ R, R ≤ J → ∀ j, 𝓕.HasPolynomialOrbit R (lam' R j) n (f' R j)) ∧
+      (∀ R, R ≤ J →
+        𝓕.constantTerm R (E₁ (imaginaryParameter F _ (e₁ y.1))) = ∑ j, f R j) ∧
+      (∀ R, R ≤ J →
+        𝓕.constantTerm R (E₂ (imaginaryParameter F _ (e₂ y.2))) = ∑ j, f' R j) ∧
+      ∀ R, R ≤ J → ∀ (j : Fin (k R)) (j' : Fin (k' R)) (α : characterLattice T),
+        α ∈ SQ.1 → α ∉ R.1 →
+        ∀ H : V T, (∀ β ∈ R.1, eval T β H = 0) →
+          ArthurRelative.levelProjection hG hi ν D (SQ.1 : Set (characterLattice T)) H = 0 →
+          (∀ β ∈ SQ.1, β ∉ R.1 → eval T β H = if β = α then 1 else 0) →
+          relativeTruncatedInnerProductExponent F i ν hG hi hν D
+            (SQ.1 : Set (characterLattice T)) R (lam R j) (lam' R j') H ≠ 0
+
+end Langlands.Global

@@ -66,18 +66,6 @@ variable {K L V W : Type*} [Group K] [LieRing L] [LieAlgebra ℂ L]
     {J : Type*} {Vj : J → Type*} [∀ j, AddCommGroup (Vj j)] [∀ j, Module ℂ (Vj j)]
     {ρj : ∀ j, Representation ℂ K (Vj j)} {πj : ∀ j, L →ₗ⁅ℂ⁆ Module.End ℂ (Vj j)}
 
-/-- Postcomposition with a coefficient intertwiner maps cocycles to cocycles. -/
-theorem compAlternatingMap_mem_cocycles {V' : Type*} [AddCommGroup V'] [Module ℂ V']
-    {ρ' : Representation ℂ K V'} {π' : L →ₗ⁅ℂ⁆ Module.End ℂ V'}
-    (f : coefficientIntertwiners ρ' π' ρ π) {q : ℕ} {z : L [⋀^Fin q]→ₗ[ℂ] V'}
-    (hz : z ∈ P.cocycles ρ' π' q) : f.1.compAlternatingMap z ∈ P.cocycles ρ π q := by
-  refine ⟨P.compAlternatingMap_mem_cochains f q hz.1, ?_⟩
-  have h0 : chevalleyEilenbergDifferential π' q z = 0 := hz.2
-  show chevalleyEilenbergDifferential π q (f.1.compAlternatingMap z) = 0
-  funext x
-  rw [chevalleyEilenbergDifferential_compAlternatingMap, h0]
-  simp
-
 /-- Coefficient projections `p j` separate the relative cohomology with coefficients `V ⊗ W`
 when they separate the points of `V`, `W` is finite-dimensional, and a cocycle of positive
 degree is a coboundary as soon as all its projections `(ι j ∘ p j) ⊗ 1` are coboundaries. -/

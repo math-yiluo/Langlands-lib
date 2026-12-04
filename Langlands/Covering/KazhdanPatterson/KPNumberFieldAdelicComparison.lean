@@ -48,7 +48,7 @@ private theorem continuous_finiteComparison_symm (v : Langlands.Global.FinitePla
     Continuous (finiteComparison (K := K) v).symm :=
   (finitePlaceCompletionContinuousMulEquiv v).symm.continuous
 
-private theorem mem_integralRing_iff_norm (v : Langlands.Global.FinitePlace K)
+theorem mem_kpNumberFieldIntegralRings_iff_norm (v : Langlands.Global.FinitePlace K)
     (x : (HeightOneSpectrum.adicAbv K v).Completion) : x ∈ O (.inl v) ↔ ‖x‖ ≤ 1 := by
   change discreteLocalValuation (HeightOneSpectrum.adicAbv K v).Completion x ≤ 1 ↔ _
   rw [← map_one (discreteLocalValuation (HeightOneSpectrum.adicAbv K v).Completion),
@@ -59,7 +59,7 @@ private theorem finiteComparison_mem_iff (v : Langlands.Global.FinitePlace K) (x
     finiteComparison v x ∈ finiteIntegers v ↔ x ∈ O (.inl v) :=
   (finitePlaceCompletionRingEquiv_mem_integers_iff v x).trans
     ((finitePlaceCompletion_mem_integers_iff_norm_le_one (HeightOneSpectrum.adicAbv K v)
-      (HeightOneSpectrum.isNonarchimedean_adicAbv K v) x).trans (mem_integralRing_iff_norm v x).symm)
+      (HeightOneSpectrum.isNonarchimedean_adicAbv K v) x).trans (mem_kpNumberFieldIntegralRings_iff_norm v x).symm)
 
 private theorem map_finite_integral :
     ∀ᶠ v : Langlands.Global.FinitePlace K in cofinite,

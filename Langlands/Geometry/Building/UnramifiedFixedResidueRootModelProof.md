@@ -97,7 +97,8 @@ Let `0 < φ x a g`.
    (`UnramifiedQuotientBaseChange`), it suffices to show that
    `rationalExtend g` is positive for `Q₀.unramifiedBaseChange`. That quotient
    is reductive by `isReductiveQuotient_unramifiedBaseChange`.
-2. Choose a real `r > 0` with `r ≤ φ x a g`. The published
+2. Choose a real `r > 0` with `r ≤ φ x a g`. For finite positive depth one
+   can take the depth itself, and at infinite depth one can take `1`. The published
    `rootFiltration_torusFieldRestrictedRootFunctionFamily` turns the depth
    condition into membership of `rationalExtend g` in
    `torusRestrictedRootDepthSubgroup`. This is the supremum of the upper
@@ -105,11 +106,15 @@ Let `0 < φ x a g`.
    with `f_K ≫ χ = m · a_K`, `m > 0`.
 3. Each generator `u` has positive depth at `x`, so it lies in the root fixer
    of `{x}`, and hence in the neutral integral points by the root
-   intersections. `mem_positivePoints_iff_of_rootFixerIntersections`
+   intersections. This argument applies to any upper point with a positive
+   root value at the singleton. `mem_positivePoints_iff_of_rootFixerIntersections`
    (`UnramifiedRootIntersectionReduction`) then makes it positive. This is the
    positivity half of KP Lemma 8.4.4 over `K`, proved from integral opposite
    factors and V5 for the upper valuation.
-4. Positive points form a subgroup, so the whole supremum is positive.
+4. The restricted depth subgroup is a supremum of filtration subgroups at
+   depths `m * r` with `0 < m`. Each generator therefore has strictly positive
+   upper depth. Since positive points form a subgroup, the supremum also lies
+   in the positive points.
 
 ## Clause 6, vanishing affine roots: `exists_quotient_root_of_vanishing_affineRoot`
 

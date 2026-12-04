@@ -70,9 +70,9 @@ Fix a splitting function \(\chi\) (`ψ : SplittingFunction δ n h` in Lean) and
    \(t_w=\eta(\alpha^\vee_{Q,n})\), and condition (d) gives
    \(h(\eta(\alpha^\vee_{Q,n}),a)\,\chi(a,\alpha^\vee_{Q,n})=1\). These coroots form the basis
    `modifiedSimpleCorootBasis Q n` of \(Y^{sc}_{Q,n}\), so the defect is trivial (the private
-   `corootDefect_eq_one`). A private lemma `multiplicative_hom_ext_basis` gives the extension
-   principle: homomorphisms from a free \(\mathbb Z\)-module, written multiplicatively, agree
-   when they agree on a basis.
+   `corootDefect_eq_one`). The extension principle is `multiplicative_hom_ext_basis` from the
+   module `SecondTwistLattice`: homomorphisms from a free \(\mathbb Z\)-module, written
+   multiplicatively, agree when they agree on a basis.
 4. `pairing_mul_splittingFunction_eq_one`: if \(\iota(t)P(y)=1\), then
    \(h(t,a)\chi(a,y)=1\). Indeed \(y\in Y^{sc}_{Q,n}\) and \(t=t_y\), so this is the
    triviality of step 3.
@@ -92,7 +92,8 @@ Fix a splitting function \(\chi\) (`ψ : SplittingFunction δ n h` in Lean) and
    - Defect: the first-twist cocycle evaluated at the image of \(\iota(z)P(y)\) is
      \(h(a,a')^{Q(y)}\). Write \(X=h(a,a')^{Q(y)}\). Then
      \(\tilde\chi_{aa'}(\iota(z)P(y))=h(z,a)h(z,a')\chi(aa',y)\). Condition (c) gives
-     \(\chi(aa',y)X=\chi(a,y)\chi(a',y)\), and `pairing_zpow_mul_self` gives \(X^2=1\).
+     \(\chi(aa',y)X=\chi(a,y)\chi(a',y)\), and `pairing_zpow_mul_self` from the module
+     `DistinguishedSplitting` gives \(X^2=1\).
      The latter holds because \(n\) divides \(2Q(y)=B(y,y)\) on \(Y_{Q,n}\) and
      \(h(a,a')^n=1\). Hence
      \(\tilde\chi_{aa'}(\iota(z)P(y))=X\cdot\tilde\chi_a(\iota(z)P(y))\,\tilde\chi_{a'}(\iota(z)P(y))\),

@@ -51,7 +51,7 @@ def RestrictedCyclicStableDescentReductionStatement : Prop :=
 /-- A cuspidal realization whose class has supercuspidal components at two finite places has a
 single spectral presentation in the universe `uW` whose local components at both places are
 supercuspidal. -/
-private theorem exists_presentation_supercuspidal_pair
+theorem exists_presentation_supercuspidal_pair
     {E : Type uE} [Field E] [NumberField E] [CompactSpace (AdeleQuotient E)] {r : ℕ}
     (T : CuspidalOperatorRealization E r) (w z : FinitePlace E)
     (hw : T.isoClass.HasSupercuspidalComponent.{uE, uW} w)

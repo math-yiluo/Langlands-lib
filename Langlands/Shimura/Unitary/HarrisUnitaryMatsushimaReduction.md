@@ -57,7 +57,7 @@ arbitrary Harish-Chandra pair `P` and complex coefficient modules.
   `M` and `W` is finite-dimensional, then the maps `p j ⊗ 1` separate the points of `M ⊗ W`.
   The proof expands `M ⊗ W` in a basis of `W` (`TensorProduct.equivFinsuppOfBasisRight`). The
   coordinates of `(p j ⊗ 1) v` are the images under `p j` of the coordinates of `v`.
-- `compAlternatingMap_mem_cocycles`: postcomposition with a coefficient intertwiner maps
+- `compAlternatingMap_mem_cocycles` from `RelativeCohomologyFiniteVectors`: postcomposition with a coefficient intertwiner maps
   cocycles to cocycles. It follows from `compAlternatingMap_mem_cochains` and
   `chevalleyEilenbergDifferential_compAlternatingMap` (`RelativeCohomologyFiniteVectors`).
 - `tensorCohomology_eq_zero_of_projections`: let `ι j : V j → V` and `p j : V → V j` be

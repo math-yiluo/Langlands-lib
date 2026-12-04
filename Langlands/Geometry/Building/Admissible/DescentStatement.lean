@@ -25,7 +25,7 @@ open Langlands.LocalGalois.Separable
 
 namespace Langlands.Geometry.Building
 
-private instance descentStatementAffine {k K : Type u} [Field k] [Field K] [Algebra k K]
+instance descentStatementAffine {k K : Type u} [Field k] [Field K] [Algebra k K]
     {G : GroupScheme (Spec (CommRingCat.of k))} [IsAffineHom G.X.hom] :
     IsAffineHom (baseChanged k K G).X.hom := by
   change IsAffineHom (CategoryTheory.Limits.pullback.snd G.X.hom (baseMap k K))

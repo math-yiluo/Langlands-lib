@@ -12,7 +12,7 @@ attribute [local instance] trivialCoefficientAction
 
 variable {r : ℕ} {F A : Type*} [Field F] [CommGroup A]
 
-private theorem diagonalUnits_injective :
+theorem kpDiagonalUnits_injective :
     Function.Injective (diagonalUnits : (Fin r → Fˣ) →* GeneralLinear r F) := by
   intro t u he
   funext i
@@ -46,7 +46,7 @@ noncomputable def torusCoverEquiv :
   apply MulEquiv.ofBijective f
   constructor
   · intro x y he
-    exact m.injective Function.injective_id diagonalUnits_injective (congrArg Subtype.val he)
+    exact m.injective Function.injective_id kpDiagonalUnits_injective (congrArg Subtype.val he)
   · intro x
     obtain ⟨t, ht⟩ := x.property
     refine ⟨⟨x.val.left, t⟩, Subtype.ext (NormalizedTwoCocycle.Extension.ext ?_ ?_)⟩

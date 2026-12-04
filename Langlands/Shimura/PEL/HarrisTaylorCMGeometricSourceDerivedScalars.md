@@ -8,6 +8,28 @@ that the forward and inverse maps recover the particular ordinary
 scalar comparison and evaluation. Every reduction in the reachable coefficient
 diagram is retained.
 
+## Modules
+
+This module only imports. The declarations described on this page are in
+ten modules, which it imports directly or through one another:
+
+- [`HarrisTaylorCMGeometricSourceDerivedScalarsDefs`](HarrisTaylorCMGeometricSourceDerivedScalarsDefs.md):
+  the three definitions, together with
+  `cmHarrisGeometricAssociatedRestrictedCoefficientSourceDerivedIso_trivialization`;
+- [`HarrisTaylorCMGeometricSourceDerivedScalarsIsoHom`](HarrisTaylorCMGeometricSourceDerivedScalarsIsoHom.md)
+  and [`HarrisTaylorCMGeometricSourceDerivedScalarsIsoInv`](HarrisTaylorCMGeometricSourceDerivedScalarsIsoInv.md):
+  the forward and inverse formulas for the scalar comparison;
+- [`HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationEq`](HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationEq.md):
+  the whole-isomorphism equality for the evaluation;
+- [`HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationHom`](HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationHom.md)
+  and [`HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationInv`](HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationInv.md):
+  the forward and inverse formulas for the evaluation;
+- [`HarrisTaylorCMGeometricSourceDerivedScalarsIsoHomAssoc`](HarrisTaylorCMGeometricSourceDerivedScalarsIsoHomAssoc.md),
+  [`HarrisTaylorCMGeometricSourceDerivedScalarsIsoInvAssoc`](HarrisTaylorCMGeometricSourceDerivedScalarsIsoInvAssoc.md),
+  [`HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationHomAssoc`](HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationHomAssoc.md)
+  and [`HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationInvAssoc`](HarrisTaylorCMGeometricSourceDerivedScalarsTrivializationInvAssoc.md):
+  the `@[reassoc]` variants of these four formulas.
+
 ## Inputs and provenance
 
 The arithmetic and geometric input is unchanged from
@@ -39,8 +61,8 @@ The following premises remain explicit:
   `CMGeometricCoarseRigidity ... U.obj`.
 
 Their Lean arguments have precisely the types and specialization in the two
-linked predecessors. This module constructs the new maps from those
-predecessors and proves their identities; it does not discharge the retained
+linked predecessors. These modules construct the new maps from those
+predecessors and prove their identities; they do not discharge the retained
 premises.
 
 Write
@@ -86,8 +108,8 @@ exponent zero. These are sheaves on induced slices of the fixed site J.
 
 The actual unbounded derived coefficient category is that of
 `EquivariantDiagram (cmHarrisCoefficientGroups D ρ p U m hm) (ModuleCat R)`.
-The module retains independent `HasDerivedCategory` localization universes wC
-for that category and wS for S_k. It uses no additional coefficient or output
+The modules retain independent `HasDerivedCategory` localization universes wC
+for that category and wS for S_k. They use no additional coefficient or output
 comparison hypothesis.
 
 All new content is an internal categorical deduction from the two linked
@@ -128,8 +150,11 @@ e_d.hom = s_d.map e_k.hom ≫ b_A.inv,
 e_d.inv = b_A.hom ≫ s_d.map e_k.inv.
 ```
 
-Both are definitional equalities, with reassociated variants supplied by the
-`reassoc` attribute. They specify the particular scalar maps under the
+Both are definitional equalities. Each is proved by a private lemma about an
+arbitrary functor F and isomorphisms `i : X ≅ Y` and `a : A ≅ F.obj Y`, namely
+`(F.mapIso i ≪≫ a.symm).hom = F.map i.hom ≫ a.inv` and
+`(F.mapIso i ≪≫ a.symm).inv = a.hom ≫ F.map i.inv`, each proved by `rfl`, applied to
+s_d, e_k and b_A. The `reassoc` attribute supplies the reassociated variants. They specify the particular scalar maps under the
 canonical comparison, rather than only an unspecified isomorphism class.
 
 ## Derived evaluation and exact recovery
@@ -149,11 +174,16 @@ The theorem with suffix `_eq` proves the whole-isomorphism equality
 u_d = s_d.mapIso u_k ≪≫ b_T.symm.
 ```
 
-Its implemented proof applies `Iso.ext` to the forward maps, expands the two
-new composites, and uses the single-degree recovery formula
-`t_d.hom = b_A.hom ≫ s_d.map t_k.hom ≫ b_T.inv`. It cancels b_A.inv followed by
-b_A.hom, combines the mapped ordinary morphisms by functoriality, and uses the
-definition `u_k = e_k ≪≫ t_k`.
+Its implemented proof applies a private lemma about an arbitrary functor F,
+isomorphisms `i : X ≅ Y`, `j : Y ≅ Z` and `q : X ≅ Z`, and isomorphisms
+`a : A ≅ F.obj Y`, `b : T ≅ F.obj Z` and `e : A ≅ T`. From
+`i.hom ≫ j.hom = q.hom` and `e.hom = a.hom ≫ F.map j.hom ≫ b.inv`, it proves
+`(F.mapIso i ≪≫ a.symm) ≪≫ e = F.mapIso q ≪≫ b.symm`. Its proof applies
+`Iso.ext`, cancels `a.inv ≫ a.hom`, and combines the mapped morphisms by
+functoriality. The lemma is applied to s_d, e_k, t_k, u_k, b_A, b_T and t_d.
+The first assumption is the definition `u_k = e_k ≪≫ t_k`. The second is the
+single-degree recovery formula
+`t_d.hom = b_A.hom ≫ s_d.map t_k.hom ≫ b_T.inv`.
 
 The `_hom` and `_inv` theorems then recover
 
@@ -162,18 +192,19 @@ u_d.hom = s_d.map u_k.hom ≫ b_T.inv,
 u_d.inv = b_T.hom ≫ s_d.map u_k.inv.
 ```
 
-They rewrite by the proved whole-isomorphism equality and finish by
-definitional equality. Finally,
+They apply `Iso.hom` and `Iso.inv` to both sides of the proved
+whole-isomorphism equality; the right sides are then the displayed composites
+by definition. Finally,
 `cmHarrisGeometricAssociatedRestrictedCoefficientSourceDerivedIso_trivialization`
 records `e_d ≪≫ t_d = u_d`, directly from the construction.
 
 ## Scope
 
-This module constructs and compares the actual quotient coefficient objects in
+These modules construct and compare the actual quotient coefficient objects in
 every degree, at a fixed source cover k, with their entire reachable
 coefficient diagrams. General coefficient systems with exponent-dependent
 quotient rings require further scalar-restriction constructions. Compatibility
 of these derived maps with change of source is a separate extension, proved in
 `HarrisTaylorCMGeometricSourceDerivedScalarChange`. Arbitrary
 scheme inverse-image comparisons, canonical-model identification, adic
-completion and discharge of the geometric premises remain outside this module.
+completion and discharge of the geometric premises remain outside these modules.

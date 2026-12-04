@@ -47,7 +47,7 @@ at these two places are supercuspidal. Its conclusion is a cuspidal realization 
 with unitary central character, of which `T` is a weak base change. The three declarations
 below supply its hypotheses.
 
-1. `exists_presentation_supercuspidal_pair` (private) finds one spectral presentation of `T`
+1. `exists_presentation_supercuspidal_pair` finds one spectral presentation of `T`
    whose local components at both given places are supercuspidal. For each place,
    `IsoClass.hasSupercuspidalComponent_iff` gives a presentation that is supercuspidal there.
    `cuspidalAllLocalIrreduciblePresentationExistence` gives a presentation `P₁` whose local

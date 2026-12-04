@@ -141,7 +141,7 @@ theorem endLineCoordinate_of_coe {j : endField k →+* endField k₁}
   rw [endLineCoordinate, endLineCoordinate, map_zpow₀, ht]
 
 omit [Algebra k k₁] in
-private theorem specMap_appTop_ΓSpecIso_inv {R S : CommRingCat.{u}} (f : R ⟶ S) (x : R) :
+theorem specMap_appTop_ΓSpecIso_inv {R S : CommRingCat.{u}} (f : R ⟶ S) (x : R) :
     (Spec.map f).appTop ((Scheme.ΓSpecIso R).inv x) = (Scheme.ΓSpecIso S).inv (f x) := by
   have h := congrArg (fun g => g.hom x) (Scheme.ΓSpecIso_inv_naturality f)
   simp only [CommRingCat.comp_apply] at h

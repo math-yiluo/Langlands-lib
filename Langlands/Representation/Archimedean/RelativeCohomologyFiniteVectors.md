@@ -46,3 +46,5 @@ the finite-dimensional `Λ^q(𝔤/𝔨)` and is `K`-equivariant, so all its valu
   through `ι ⊗ id_W`, and this map is injective because `W` is flat over `ℂ`.
 
 The Lie action on an invariant submodule is `BGChase.restrictLie`. [Restricted Lie actions](BGChaseReps.md)
+
+`compAlternatingMap_mem_cocycles` gives the corresponding cocycle after postcomposition with a coefficient intertwiner.
