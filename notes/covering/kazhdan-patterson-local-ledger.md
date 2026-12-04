@@ -1,10 +1,13 @@
 # Kazhdan–Patterson covers and local representations
 
 The declarations below were checked in Library commit
-`e5356777eb833cea4d39b45eec09629b4e0adae3`. The modules are under
+`b562f35888e2af0c16cd5797b240f93f37377e63`. The modules are under
 `Langlands/Covering/KazhdanPatterson/`, with namespace
-`Langlands.KazhdanPatterson`. Each named statement has type `Prop`.
-The theorem names identify the results proved in this snapshot.
+`Langlands.KazhdanPatterson`, unless another directory is named. Each
+named statement has type `Prop`. The theorem names identify the results
+proved in this snapshot. A statement named without a theorem that proves
+it is not proved in this snapshot. A theorem described as a reduction
+derives a statement from other named statements.
 
 ## Sources
 
@@ -13,12 +16,30 @@ The theorem names identify the results proved in this snapshot.
   Literature ID `kazhdan-patterson-1984-metaplectic-forms`. SHA-256
   `0f91142e8fc3814981fb77e3a3f05a7359ebd4a5e9afdf5386eb357cb4f2b57e`.
   [DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)
+- D. Ban and C. Jantzen, *The Langlands quotient theorem for finite
+  central extensions of p-adic groups*, Glas. Mat. Ser. III 48(68)
+  (2013), pp. 313–334. The PDF page is the printed page minus 312.
+  Literature ID `ban-jantzen-2013-central-extensions`. SHA-256
+  `2364a683b6db7ac663695511ebfca22804a536fe6052dac89ffb37d7806eb586`.
+  [DOI 10.3336/gm.48.2.07](https://doi.org/10.3336/gm.48.2.07)
 - W. D. Banks, J. Levy and M. R. Sepanski, *Block-compatible metaplectic
   cocycles*, J. Reine Angew. Math. 507 (1999), pp. 131–163. The PDF page
   is the printed page minus 130.
   Literature ID `banks-levy-sepanski-1999-block-compatible`. SHA-256
   `328a218c96be42f879ab31b299e260cff3932ca5cef330ab0eb7046905a5f35e`.
   [DOI 10.1515/crll.1999.507.131](https://doi.org/10.1515/crll.1999.507.131)
+- I. N. Bernstein and A. V. Zelevinsky, *Representations of the group
+  GL(n,F) where F is a non-Archimedean local field*, Russian Math.
+  Surveys 31:3 (1976), pp. 1–68.
+  Literature ID `bernstein-zelevinsky-1976-representations-gln`. SHA-256
+  `72dc22eb9991112936a88327f00d0f02a16a2bf8747518ca0ecfeeadd188e50c`.
+  [DOI 10.1070/RM1976v031n03ABEH001532](https://doi.org/10.1070/RM1976v031n03ABEH001532)
+- I. N. Bernstein and A. V. Zelevinsky, *Induced representations of
+  reductive p-adic groups. I*, Ann. Sci. École Norm. Sup. (4) 10 (1977),
+  pp. 441–472. The PDF page is the printed page minus 439.
+  Literature ID `bernstein-zelevinsky-1977-induced-i`. SHA-256
+  `8424600228ab72c5937e45edceefcae410a2a0b8f5ebf282185691542aa89092`.
+  [DOI 10.24033/asens.1333](https://doi.org/10.24033/asens.1333)
 - G. Chinta and O. Offen, *A metaplectic Casselman–Shalika formula for
   GL_r*, Amer. J. Math. 135 (2013), pp. 403–441. The PDF page is the
   printed page minus 401 in the edition with a cover page.
@@ -38,17 +59,65 @@ The theorem names identify the results proved in this snapshot.
   Literature ID `kaplan-lapid-zou-2023-classification`. SHA-256
   `5441db142174fa200d1f75497283923a5f3121b9f900e537d18e4867d760c9d6`.
   [DOI 10.1090/ert/659](https://doi.org/10.1090/ert/659)
+- H. Matsumoto, *Sur les sous-groupes arithmétiques des groupes
+  semi-simples déployés*, Ann. Sci. École Norm. Sup. (4) 2 (1969),
+  pp. 1–62. The PDF page is the printed page plus one.
+  Literature ID `matsumoto-1969-sous-groupes-arithmetiques`. SHA-256
+  `4ac51e1290e2ab3c633d5a55378eb078f88d824bb3d28aac3585fce0595db5ca`.
+  [DOI 10.24033/asens.1174](https://doi.org/10.24033/asens.1174)
 - P. Mezo, *Metaplectic tensor products for irreducible representations*,
   Pacific J. Math. 215 (2004), pp. 85–96.
   Literature ID `mezo-2004-metaplectic-tensor-product`. SHA-256
   `6c567c12e9b3269041ba9c5b25cbd525528f7a38e156529a9dd0440c5a147be8`.
   [DOI 10.2140/pjm.2004.215.85](https://doi.org/10.2140/pjm.2004.215.85)
+- C. C. Moore, *Group extensions of p-adic and adelic linear groups*,
+  Publ. Math. IHÉS 35 (1968), pp. 5–70. The PDF page is the printed
+  page minus 4.
+  Literature ID `moore-1968-group-extensions`. SHA-256
+  `dfd467339cc20e6eb9bd5d3fbdb06ea2fea8efebdeb479ccaaa4a12529a740d4`.
+  [DOI 10.1007/BF02698923](https://doi.org/10.1007/BF02698923)
+- A. Weil, *Basic Number Theory*, 2nd ed., Grundlehren der
+  mathematischen Wissenschaften 144, Springer, 1973.
+  Literature ID `weil-1973-basic-number-theory`. SHA-256
+  `32fff78f8ccc5d6378907941e26746c34e20fc3adf5096508844cfe8a301e33b`.
+  [DOI 10.1007/978-3-662-05978-4](https://doi.org/10.1007/978-3-662-05978-4)
 - A. V. Zelevinsky, *Induced representations of reductive p-adic groups.
   II. On irreducible representations of GL(n)*, Ann. Sci. École Norm.
   Sup. (4) 13 (1980), pp. 165–210.
   Literature ID `zelevinsky-1980-induced-ii`. SHA-256
   `663c79f2ee236626385d242d83107410c1a3291ba5584d4b8abee9cf8af428ac`.
   [DOI 10.24033/asens.1379](https://doi.org/10.24033/asens.1379)
+
+## Hilbert symbol convention
+
+Kazhdan–Patterson §0.1, p. 38, and Kaplan–Lapid–Zou §4, p. 1061, use
+the \(n\)-th order Hilbert symbol of Weil, Chapter XIII, §5,
+Proposition 6, p. 260. It evaluates the character
+\(\chi_{n,x}(\sigma)=\sigma(\xi)/\xi\), \(\xi^n=x\), of Chapter IX, §5,
+p. 185, at the reciprocity image of \(y\), and the reciprocity map sends
+a prime element to the arithmetic Frobenius (Chapter XII, §2, p. 224).
+So the source symbol \((x,y)_n\) applies the reciprocity image of the
+second argument to an \(n\)-th root of the first.
+`KTheory.hilbertNormResidue` applies the reciprocity image of the first
+argument to a root of the second. By skew symmetry the source symbol is
+the inverse of `KTheory.hilbertNormResidue`.
+
+Every statement in the tables below that forms the concrete
+parameter-\(c\) cover with `steinbergKPCocycle` from a Hilbert pairing
+takes a pairing `H` with
+`H = KTheory.hilbertNormResiduePairing hζ ∨ H = (KTheory.hilbertNormResiduePairing hζ)⁻¹`.
+These statements therefore include the source convention. The
+statements on Banks–Levy–Sepanski cocycles, on padding, and on arbitrary
+locally split central cocycles take an arbitrary pairing or cocycle.
+`kpRankOneArithmeticCocycle` uses the arithmetic symbol, and
+`kpRankOneArithmeticCocycle_apply` gives its value
+`hilbertNormResidue hζ (determinant g) (determinant h) ^ c`. It is the
+source rank-one cocycle composed with inversion on \(\mu_n(F)\).
+Inverting the coefficient coordinate is an isomorphism of the two
+extensions of \(\mathrm{GL}_1(F)\) that restricts to inversion on
+\(\mu_n(F)\). Through it, a representation genuine for a faithful
+character \(\epsilon\) of one cover corresponds to a representation
+genuine for \(\epsilon^{-1}\) of the other.
 
 ## Covering groups
 
@@ -58,7 +127,13 @@ The theorem names identify the results proved in this snapshot.
 | Banks–Levy–Sepanski Proposition 4(a)–(c), p. 143, Corollary 9, pp. 154–155, and Theorem 11, pp. 156–157. Kazhdan–Patterson §0.1, p. 41. | `bruhatUnipotentCocycle` proves the unipotent and Bruhat identities of `BruhatUnipotentCocycleStatement`. `blsBlockRestriction` and `blsBlockFormula` prove `BLSBlockRestrictionStatement` and `BLSBlockFormulaStatement` for the preferred Steinberg representatives. These comparisons use a coefficient exponent \(n\) nonzero in \(F\), central kernels, inverse-symbol maps and a skew pairing. Block restriction uses injectivity of the torus-quotient projection at the inserted rank, and the block formula uses it at each block rank. |
 | Kazhdan–Patterson §0.1, p. 43, determinant padding. | `paddedKPCocycle` proves `PaddedKPCocycleStatement` for positive general linear rank, with the torus-quotient injectivity hypothesis at the original rank. The padding exponents satisfy \(\sum_i t_i=-1\) and \(c\equiv -1+\sum_{i<j}t_i t_j\pmod n\). |
 | Kazhdan–Patterson §0.1, pp. 42–43, local topology and unipotent splitting. | `nonarchimedeanKPSplitData` pulls back the topology from a supplied open special-linear splitting. `glUpperUnipotentSplitting` and `blockUnipotentSplitting` give the algebraic lifts with uniqueness when the coefficient exponent is nonzero in the field. `continuous_glUpperUnipotentSplitting` and `continuous_blockUnipotentSplitting` prove continuity for the cover topology. |
+| Kazhdan–Patterson Proposition 0.1.2, pp. 42–43, and Proposition 0.1.3 with its remarks, p. 44. Moore Chapter III, §§10–11, pp. 54–56. | `KPLocalIntegralSplittingStatement` concerns the concrete parameter-\(c\) cover in positive rank over a field containing a primitive \(n\)-th root of unity, with \(n\) nonzero in the field. It states the existence of `LocalSplitData` whose base lies in \(\mathrm{GL}_r(\mathcal O_F)\). When \(|n|_F=1\) it states existence and uniqueness of `LocalSplitData` with the three restrictions of `IsKPNormalizedIntegralSplitData`: the normalized section on integral diagonal and permutation matrices and the canonical lift on the integral upper unipotent subgroup. |
+| Matsumoto §5, Theorem 5.10 and Corollary 5.11, pp. 22–31. | `KPMilnorKernelStatement` states, for an infinite field, that the simple-root torus defects identify the Milnor \(K_2\) group with the kernel of `typeASteinbergProjection` in type A rank at least two (`SteinbergGroup.HasMatsumotoKernel`). `typeATorusQuotientProjection_injective_of_milnorKernel` derives from it the injectivity of `typeATorusQuotientProjection`. The rank-one statement is `TypeARankOneMatsumotoKernelStatement` in `Langlands/Covering/BrylinskiDeligne/`, proved by `typeARankOneMatsumotoKernel`. |
+| Kazhdan–Patterson §0.1, pp. 38–44, in rank one. | `kpRankOneArithmeticCocycle` is the parameter-\(c\) cover of \(\mathrm{GL}_1(F)\) from the symplectic kernel of the \(\mathrm{SL}_2(F)\) Steinberg projection, with the convention described above. `kpRankOneOpenSplit` is an open local splitting. When \(n\) is nonzero in the residue field, `kpRankOneIntegralSplit` splits the full integral subgroup, and `kpRankOneIntegralSplit_normalized` gives the normalizations of `IsKPNormalizedIntegralSplitData`. `existsUnique_kpRankOneIntegralSplit` gives existence and uniqueness under \(|n|_F=1\). |
 | Kazhdan–Patterson §0.3, Proposition 0.3.1, pp. 55–56. | `torusCoverEquiv` identifies the ambient diagonal preimage with the torus cocycle extension. `torusCommutatorPairing` is the ratio of the two opposite cocycle values. `maximal_isTorusIsotropic_scalarPiSubgroup` proves maximal isotropy of the scalar times coordinate subgroup. In its tests, \(\Gamma_1\) is its own orthogonal for the skew pairing \(H\), and \(\Gamma_2=\{\gamma\in U : H(\gamma,\Gamma_1)^m=1\}\cap\{\gamma\in U : H(\gamma,\Gamma_2)^{rm}=1\}\), where \(U\) denotes the ambient group and \(m=r-1+2rc\). The preimage of this isotropic subgroup is maximal abelian in the torus cover. |
+| Kazhdan–Patterson Proposition 0.3.1, pp. 55–56, for the tame subgroups of §I.1, p. 59. | `kpTameDiagonalSubgroup` is the subgroup of tuples \((\delta t_i)_i\) with \(\delta\in\mathcal O_F^\times(F^\times)^{e}\), \(e=n/\gcd(n,r-1+2rc)\), and \(t_i\in\mathcal O_F^\times(F^\times)^n\). `kp_tame_diagonal_maximal_isotropic` proves that it is maximal isotropic for the Kazhdan–Patterson torus commutator when \(n\) is nonzero in the residue field. `kpTameInducingSubgroup_eq_comap` identifies `kpTameInducingSubgroup` with its preimage in the covered torus. |
+| Kazhdan–Patterson §0.3, p. 55, and §I.1, pp. 57–58. | For a skew pairing on an abelian group \(U\) whose radical is \(U^n\), `torusRadical_eq_scalarPowerSubgroup` identifies the radical of the parameter-\(c\) torus commutator on \(U^r\) with `torusScalarPowerSubgroup`: the tuples \((\delta v_i^n)_i\) whose scalar satisfies \(\delta^{r-1+2rc}\in U^n\). `mem_torusRadical_iff_scalar_mul_powers` gives the membership criterion. |
+| Kazhdan–Patterson Lemma 0.3.2, p. 56. | `kpLocalUnitPowerIndex` proves `KPLocalUnitPowerIndexStatement`. For \(n\) nonzero in \(F\) and \(m=|\mu_n(F)|\), it gives \([\mathcal O_F^\times:(\mathcal O_F^\times)^n]=m/|n|_F\) and \([F^\times:(F^\times)^n]=nm/|n|_F\), with the residue-normalized absolute value. |
 | Banks–Levy–Sepanski §3, Theorem 11, pp. 156–157, including the mixed-block formula (8), p. 156. | `ambientCrossBlockCommutator` and `ambientCrossBlockCommute_iff` give the central factor \(H(\det g,\det h)^{2c+1}\) and the criterion for distinct blocks to commute in the ambient cover. The exponent hypothesis kills the ratio character on transvections. In particular either block may be restricted to the determinant-power subgroup. |
 | Chinta–Offen §2.1, Lemma 1, pp. 410–411. | `cover_mem_center_iff_scalar_power` gives the scalar center criterion with exponent \(r-1+2rc\), under the actual diagonal cocycle law and the Hilbert radical condition. `cover_mem_center_iff_scalarCenterExponent` gives the equivalent exponent \(n/\gcd(n,r-1+2rc)\) on the power subgroup when the field contains a primitive \(n\)-th root of unity. |
 | Kazhdan–Patterson §0.1, pp. 41–42, real and complex cases. | `realSpinKPCocycle` and `realSpinKPTopology` use the actual topological spin double cover of the real special linear group. `realSpinKPCocycle_eq_pushout` identifies its pullback with the Steinberg pushout for the indicated kernel coefficient. `complexCoverEquiv` identifies the complex cocycle extension with the topological product with \(\mu_n(\mathbb C)\). |
@@ -96,17 +171,95 @@ four-dimensional symplectic space over \(\mathbb F_2\), take \(r=3\),
 with every tuple is trivial, so adjoining it gives a larger isotropic
 subgroup.
 
+## Principal series
+
+The statements of this section follow Chapter I of Kazhdan–Patterson.
+Those that name the concrete cover use the parameter-\(c\) cocycle
+`steinbergKPCocycle` over a nonarchimedean local field containing a
+primitive \(n\)-th root of unity, with the Hilbert pairing as described
+above, its diagonal formula from `steinbergKPCocycle_diagonal`, and a
+supplied local splitting. The others use an arbitrary central cocycle on
+\(\mathrm{GL}_r(F)\) with coefficients in \(\mu_n(F)\), \(n\) nonzero in
+\(F\), and a local splitting that gives the cover its topology. The
+genuine inducing datum `KPPrincipalSeriesCharacter` consists of a maximal
+commutative subgroup of the covered torus and a continuous character with
+the prescribed faithful coefficient character.
+
+| Source locator | Library declarations and hypotheses |
+| --- | --- |
+| Kazhdan–Patterson §I.1, pp. 57–59, and §I.2, p. 62 for the root character and p. 71 for exceptionality. | `kpGenuinePrincipalSeries` forms the torus induction and then normalized Borel induction. `kpTorusPowerSection` and `kpRootPowerCharacter` evaluate the central restriction on the normalized section of the \(n\)-th powers. `IsKPExceptionalCharacter` tests the positive simple roots against \(|\cdot|_F\). |
+| Kazhdan–Patterson Lemma I.1.1 and Corollary I.1.2, pp. 59–60. | `KPNormalizeCentralCharacterStatement` concerns the concrete cover with \(|n|_F=1\) and a local splitting with the restrictions of `IsKPNormalizedIntegralSplitData`. For an unramified continuous genuine character \(\omega\) of the centre of the covered torus, there is a continuous character \(\chi\) of \(F^\times\) such that \(\omega\) times `kpTorusCentralDeterminantCharacter` \(\chi\) is trivial on the ambient centre meeting the lifted integral subgroup and satisfies `IsKPUnitaryOnAmbientCenter`. |
+| Kazhdan–Patterson §I.1, pp. 57–60, the canonical extension and Lemma I.1.3. | `KPUnramifiedPrincipalSeriesStatement` uses the same data. For a central character satisfying `IsKPUnramifiedCentralCharacter` and `IsKPNormalizedCentralCharacter`, it states that there is a unique inducing datum on `kpTameInducingSubgroup` with `KPPrincipalSeriesCharacter.IsCanonicalTame` and that central character. For every inducing datum with that central character, the subspace fixed by the lifted integral subgroup has dimension one. For the canonical datum it contains exactly one vector with scalar value one at the identity. `IsKPNormalizedIntegralSplitData.compact_open` proves that the lifted integral subgroup is compact and open. |
+| Kazhdan–Patterson §I.1, pp. 57–58, and §I.2, p. 62. | `KPPrincipalSeriesCharacter.unramifiedSectionEquiv` is the linear equivalence \(f\mapsto\Omega_zf\) from the principal series of a datum \(P\) to that of `KPPrincipalSeriesCharacter.unramifiedTwist`, built from `kpUnramifiedTorusCharacter` and the Iwasawa multiplier `kpUnramifiedMultiplier`. `KPPrincipalSeriesCharacter.unramifiedSectionEquiv_integral_action` proves that it commutes with the action of the preimage of the integral subgroup. |
+| Kazhdan–Patterson §I.1, p. 59, and §I.2, pp. 62 and 71. | `kpTorusPowerSection_weyl` and `kpRootPowerCharacter_weylTwist` transport the power section and the root power characters along a lift of a permutation matrix, for a diagonal restriction given by the parameter-\(c\) torus pairing. `kpRootPowerCharacter_swap` inverts the character at the opposite coroot. `kpRootPowerCharacter_mul` multiplies along consecutive positions, and `kpRootPowerCharacter_exceptional` evaluates every root power character of an exceptional character as a power of the absolute value. |
+| Kazhdan–Patterson §I.2, p. 62, and Proposition I.2.3(b), p. 63. | `kpRootEulerFactorPolynomial` is the reciprocal Tate factor of a root power character as a Laurent polynomial in the unramified parameters, and `kpRootEulerFactorPolynomial_eval` evaluates it at the twisted character. `kpRootPowerCharacter_unramifiedTwist` computes the root power character of an unramified twist. `kpRegularizingPolynomial` is the product over the positive roots inverted by a permutation, evaluated by `kpRegularizingPolynomial_eval`. `kpInverseTateFactor` is the reciprocal of the local factor \(L(\chi)\). |
+| Kazhdan–Patterson §I.2, p. 61, the paragraph before Proposition I.2.1. | `KPJacquetAdmissibilityStatement` states that the normalized Jacquet module along a standard block parabolic of an admissible smooth representation is admissible on the covered Levi. |
+| Kazhdan–Patterson Proposition I.2.1, p. 61. | `KPPrincipalBorelJacquetStatement` states that the normalized Borel Jacquet module of the principal series of \(P\) has a finite composition series indexed by the permutations, whose factor at \(w\) is the torus induction of the Weyl pullback of \(P\) along a lift of the permutation matrix. When the central character is regular the Jacquet module is the direct sum of these factors. The source uses unnormalized coinvariants, whose factors carry the extra half modulus. |
+| Kazhdan–Patterson Proposition I.2.2, pp. 61–62. | `kpPrincipalSeriesHom` proves `KPPrincipalSeriesHomStatement` using the regularity of the first torus central character, with rank one exactly at Weyl-related central characters. |
+| Kazhdan–Patterson Proposition I.2.3(a), pp. 62–63. | `kpIntertwiningComposition` proves `KPIntertwiningCompositionStatement`. For permutations with additive lengths and Haar measures giving mass \(m^{\ell(w)}\) to the integral parts of the lifted inversion subgroups, with \(m\) the additive mass of \(\mathcal O_F\) (`IsKPIntertwiningHaarMeasure`), the composite of two realized standard integrals realizes the standard integral of the product lift. `HasKPIntertwiningIntegral` includes absolute integrability at every vector and point. `KPPrincipalSeriesCharacter.weylTwist_mul` identifies the two-stage Weyl pullback with the pullback by the product. `exists_kpIntertwiningNormalizedHaarMeasure` gives the measures. |
+| Kazhdan–Patterson Proposition I.2.3(b), p. 63, first sentence. | `KPIntertwiningConvergenceStatement` states, for the concrete cover, that the standard integral for a lift of \(w\) and any Haar measure on the lifted inversion subgroup is realized by an intertwiner when \(|\omega_{ij}^n(\pi)|<1\) at a uniformizer \(\pi\), an element of normalized valuation one, for every pair \(i<j\) with \(w(j)<w(i)\). |
+| Kazhdan–Patterson Proposition I.2.3(b), p. 63, and the continuation on pp. 66–67. | `KPIntertwiningRationalityStatement` states, for the concrete cover, that the pole-cleared standard intertwiners on the unramified twists form a family whose scalar values, after `KPPrincipalSeriesCharacter.unramifiedSectionEquiv`, are finite Laurent combinations in the diagonal parameters. On `kpUnramifiedConvergenceChamber` the family equals the product of reciprocal Euler factors times the realized integral. `IsKPRegularizedIntegralFamily` records these properties, and `IsKPRegularizedIntegralFamily.unique` proves uniqueness of such a family. |
+| Kazhdan–Patterson Proposition I.2.4, p. 63, proved on pp. 63–65. | `KPSphericalIntertwinerStatement` concerns the concrete cover with \(|n|_F=1\), the canonical tame datum with unramified and normalized central character, and a lift in the lifted integral subgroup. In the convergence chamber, with the measure of mass \(m^{\ell(w)}\), the realized standard integral sends the normalized fixed vector of \(P\) to the product over inverted positive roots of \(m\,E(|\cdot|_F\chi_\alpha)/E(\chi_\alpha)\) times the normalized fixed vector of the Weyl pullback, where \(E\) is `kpInverseTateFactor`. `kpSphericalIntertwiningScalar` is this product. |
+| Kazhdan–Patterson Lemma I.2.5, p. 66, and the diagonal lifts on p. 64. | `KPRankOneIdentityResidueStatement` concerns the concrete cover and a simple reflection whose root power character is trivial. It gives the finite comparison operator, the residue expansion of the pole-cleared simple operator as a sum over representatives of \(F^\times/(F^\times)^n\), and their composite as an explicit scalar with a sum over these representatives. `kpTransvectionPowerLift`, `kpSimpleResidueChangeLift`, `projection_kpSimpleResidueChangeLift` and `kpSimpleResidueTorusLift` give the diagonal lifts. |
+| Kazhdan–Patterson Theorem I.2.6, pp. 67–70. | `KPNormalizedWeylIntertwiningStatement` states, for the concrete cover, the composition law of the normalized operators for an arbitrary pair of permutations \(w_1,w_2\), with no condition on lengths; the source treats in particular the square of a simple reflection. For lifts \(g_1,g_2\) of the permutation matrices, the product lift \(g_1g_2\), a uniformizer, an additive Haar measure on \(F\) and Haar measures on the three lifted inversion subgroups satisfying `IsKPIntertwiningHaarMeasure`, let \(J_2\), \(J_1\) and \(J_{12}\) be pole-cleared operators characterized by `IsKPRegularizedIntertwinerAt` for \((P,g_2)\), for \((Q,g_1)\) with \(Q\) the Weyl pullback of \(P\) along \(g_2\), and for \((P,g_1g_2)\). With the denominators \(d\) given by `kpIntertwiningNormalizingDenominator` and the conductor and measure factors \(a\) given by `kpIntertwiningNormalizationScale`, the statement is the denominator-cleared identity \(d_1d_2a_{12}J_{12}=d_{12}a_1a_2\,J_1J_2\). Length additivity enters only the convergent-integral composition of Proposition I.2.3(a). |
+| Kazhdan–Patterson Lemma I.2.7, p. 71. | `KPPrincipalBorelAdjunctionStatement` states that for an admissible smooth representation \(W\), the torus induction of \(P\) embeds in the normalized Borel Jacquet module of \(W\) exactly when there is a nonzero intertwiner from \(W\) to the principal series of \(P\). |
+| Kazhdan–Patterson Corollary I.2.8, p. 71. Bernstein–Zelevinsky 1977, 2.4, pp. 446–447, and 2.14(1), p. 449. | `KPPrincipalSeriesIrreducibilityStatement` states the sufficient criterion that all positive-root characters differ from \(|\cdot|_F\) and \(|\cdot|_F^{-1}\), on the concrete parameter-\(c\) cocycle. The reduction `kpPrincipalSeriesIrreducibility_of_inputs` derives it from `KPPrincipalSeriesWeylTranslateStatement`, `KPPrincipalSeriesEndomorphismStatement` and `KPPrincipalSeriesQuotientJacquetStatement`. `kpPrincipalSeriesQuotientJacquet` proves the last: a nonzero quotient of a genuine principal series has a nonzero Borel Jacquet module. `inverseHilbertPairing_mul_swap` gives the interchange law for the Hilbert pairing or its inverse. |
+| Kazhdan–Patterson Theorem I.2.9(a), (b) and (e), pp. 72–73, with the exceptional condition on p. 71. | `KPExceptionalImageStatement` concerns the concrete cover and a datum \(P\) whose central character satisfies `IsKPExceptionalCharacter`. It states that the standard integral for a lift of the longest permutation is realized, and that its image `kpPrincipalSeriesIntertwinerImage` is the irreducible socle of the target series and the irreducible cosocle of the source series. Its normalized Borel Jacquet module is isomorphic to the torus induction of the Weyl pullback of \(P\). |
+| Kazhdan–Patterson Theorem I.2.9(c) and (d), pp. 72–73. | `KPExceptionalKernelStatement` states for the same data that the image of the longest integral is the intersection of the kernels of the outgoing pole-cleared simple intertwiners, and that its kernel is the sum of the images of the incoming ones. |
+| Kazhdan–Patterson Theorem I.2.9(f), pp. 72–73. | `KPExceptionalFixedVectorStatement` concerns the concrete cover with \(|n|_F=1\), a local splitting with the restrictions of `IsKPNormalizedIntegralSplitData`, and an exceptional central character that is also unramified and normalized. It states that the image of the longest integral for a lift in the lifted integral subgroup has a nonzero vector fixed by that subgroup. |
+| Kazhdan–Patterson Lemma I.3.2, p. 75. | `kpWhittakerDimension` proves `KPWhittakerDimensionStatement`. The Whittaker space on the principal series and the inducing representation of the covered torus both have dimension given by the index of the maximal commutative inducing subgroup. |
+
+### Departures from the printed text
+
+The proof of Theorem I.2.9(f) appeals to Proposition I.2.4, which
+assumes an unramified normalized character, so
+`KPExceptionalFixedVectorStatement` includes these hypotheses. Without
+them the conclusion fails already for \(n=1\) and \(r=2\). For odd residue
+characteristic and a ramified quadratic character \(\xi\), twisting the
+exceptional data of the trivial representation by \(\xi\circ\det\) gives
+the exceptional representation \(\xi\circ\det\). It has no nonzero vector
+fixed by \(\mathrm{GL}_2(\mathcal O_F)\), because the determinant maps
+that group onto \(\mathcal O_F^\times\).
+
+In the proof of Lemma I.2.5 on p. 66, the composite of the comparison
+operator with the pole-cleared simple operator is printed with only the
+term \(\xi=x\) of the residue expansion. `KPRankOneIdentityResidueStatement`
+states the composite with the full finite sum over representatives of
+\(F^\times/(F^\times)^n\). The single term gives a different scalar for the
+canonical tame double cover of \(\mathrm{GL}_2(\mathbb Q_5)\) with \(c=0\):
+Proposition I.2.4 applied to the normalized spherical vector gives the
+scalar \(\tfrac45A_0\), and the single term gives \(\tfrac25A_0\). The
+module page of `KPRankOneIdentityResidueStatement` gives the computation.
+
+The source uses unnormalized Borel coinvariants in Proposition I.2.1,
+Lemma I.2.7 and Theorem I.2.9(e). The statements above use
+`kpNormalizedJacquet`, whose inverse half modulus removes the factor
+\(\delta_B^{1/2}\) of the source.
+
 ## Genuine local representations
+
+The statements of this section that do not name the concrete family use
+an arbitrary central cocycle on \(\mathrm{GL}_r(F)\) with coefficients in
+\(\mu_n(F)\), \(n\) nonzero in \(F\), and a local splitting that gives the
+cover its topology. The statements on covered standard Levi subgroups
+`kpStandardLevi` hold inside every such Levi, including the whole cover,
+and for representations that need not be genuine. Their cuspidality
+condition is `IsKPStandardCuspidal`, the vanishing of the normalized
+Jacquet modules along all proper standard parabolics.
 
 | Source locator | Library declarations and hypotheses |
 | --- | --- |
 | Kaplan–Szpruch §3, pp. 4367–4369, and Kaplan–Lapid–Zou §5.1, p. 1067. | `KPGenuineSmoothRep` and `KPGenuineLeviSmoothRep` impose the fixed faithful coefficient character. `kpNormalizedInduction` and `kpNormalizedJacquet` act on the actual covered Levi, with the half modulus and its inverse. |
 | Mezo §4, pp. 88–94, (4), Lemmas 4.2 and 4.4 and Corollary 4.5. Kaplan–Lapid–Zou Remark 4.8 and (4.7)–(4.8), pp. 1065–1066. | `kpMetaplecticTensorProduct` proves `KPMetaplecticTensorProductStatement`. It uses the concrete parameter-\(c\) Kazhdan–Patterson cocycle over a nonarchimedean local field containing a primitive \(n\)-th root of unity, a nonempty block shape, a supplied block-to-ambient cocycle-extension map and supplied open splittings of the ambient and twisted block covers. Fix irreducible genuine smooth block representations for the same faithful coefficient character. A product exists precisely when the prescribed ambient central character agrees with the scalar action of the restricted tensor product on the intersection of the ambient center and the determinant-power subgroup of the covered Levi. Any two products for the fixed block representations and fixed compatible character are isomorphic. |
+| Bernstein–Zelevinsky 1977, Proposition 2.3, p. 446, and Theorems 2.5, 2.8 and 2.9(a), pp. 447–448. Kaplan–Szpruch §3, pp. 4368–4369. | `kpLeviParabolicGeometry`, `kpLeviParabolicStages` and `kpLeviCuspidalTheory` prove `KPLeviParabolicGeometryStatement`, `KPLeviParabolicStagesStatement` and `KPLeviCuspidalTheoryStatement`. They give compactness of the parabolic quotient, the limit-of-compact-subgroups property of the split radical, continuity of the Levi projection, equal size of the simple-root sets of associated Levis, transitivity of normalized induction and Jacquet functors, embedding of every irreducible representation in a cuspidal induction, finite length, and the implications (iv) ⇒ (i) and (i) ⇒ (ii) of Theorem 2.9(a). `KPLeviCuspidalJordanHolderStatement` states the implication (i) ⇒ (iii) with `HaveSameJordanHolderFactors`. |
+| Bernstein–Zelevinsky 1977, Theorem 2.4, p. 447, Lemma 2.12, p. 448, and Corollary 2.13, p. 449. Kaplan–Szpruch §3, pp. 4368–4370. | `kpLeviCuspidalGeometricLemma` proves `KPLeviCuspidalGeometricLemmaStatement`, the geometric lemma for a cuspidal inducing representation, whose full pieces are indexed by the lifts of permutation matrices conjugating one Levi to the other, modulo the first Levi. `kpLeviCuspidalSplitting` proves `KPLeviCuspidalSplittingStatement`: an irreducible cuspidal representation is not a subquotient of an induction from a proper standard Levi, and it is a quotient of every finite-length representation of which it is a subquotient. |
+| Kaplan–Lapid–Zou Proposition 5.7, p. 1071. Bernstein–Zelevinsky 1977, Lemma 2.12, p. 448, and Theorem 5.2, pp. 459–461. Kaplan–Szpruch §3, p. 4369. | `KPLeviGeometricLemmaStatement` states the geometric lemma for an arbitrary smooth inducing representation. The filtration is indexed by `KPLeviMinimalReps`, and its graded pieces are induced from conjugates of Jacquet modules by lifts of permutation matrices. The order of the pieces and functoriality in the inducing representation are not asserted. |
+| Bernstein–Zelevinsky 1976, §§3.18–3.21, pp. 34–35. Kaplan–Szpruch §3, p. 4368. | `kpLeviHarishChandraForward` proves `KPLeviHarishChandraForwardStatement`. A cuspidal smooth representation of a covered standard Levi has compactly supported coefficients against smooth dual vectors on `kpLeviDeterminantUnit`, the preimage of the block tuples whose determinants have absolute value one. |
+| Ban–Jantzen §3.2 and Theorem 3.4, pp. 326–327. Kaplan–Lapid–Zou, p. 1082. | Ban–Jantzen Theorem 3.4 is a two-way criterion: an irreducible admissible representation with unitary central character is square-integrable exactly when, for every standard parabolic subgroup, every exponent lies in the open cone \({}^+\mathfrak a_M^*\). `KPCasselmanSufficiencyStatement` is the Library's sufficient form, with a different scope. It applies to every genuine smooth representation with unitary central character, without irreducibility or admissibility, tests only the maximal standard parabolics, and requires an explicit locally finite strict spectrum. It states square-integrability modulo the centre, for every Borel Haar measure on the central quotient, of such a representation that satisfies `HasStrictKPMaximalJacquetSpectra`. That condition asks that on the normalized Jacquet module for each maximal standard parabolic the element `kpLeviPrefixUniformizerPower` satisfy `HasStrictLocalSpectrum`: every vector is killed by a monic polynomial whose roots have absolute value below one. |
+| Kaplan–Lapid–Zou Lemma 5.4 and Corollary 5.5, p. 1070, with §5.1, p. 1068. | `KPIrreducibilityCriterionStatement` is Lemma 5.4 for the composition \((r)\). A nonzero finite-length genuine representation that is a subrepresentation of \(i_B(\tau)\) and a quotient of `kpOppositeNormalizedInduction` of \(\tau\) is irreducible when \(\tau\) has multiplicity one in the Jacquet module of \(i_B(\tau)\) (`HasJordanHolderMultiplicity`). `KPProductIrreducibilityCriterionStatement` is Corollary 5.5 for the concrete family, with metaplectic tensor products for a block shape and its reverse. |
+| Kaplan–Lapid–Zou §5.1 and Proposition 5.2(2), pp. 1067 and 1069, and §4.2, (4.8), p. 1066. | `kpNormalizedInductionContragredientIso` identifies the smooth dual of the normalized induction of an admissible genuine Levi representation with the normalized induction of its smooth dual, which is genuine for the inverse character. `kpNormalizedInduction_isAdmissible` proves that this induction is admissible. `IsGenuineMetaplecticTensorProduct.contragredient` proves that the smooth dual of a metaplectic tensor product of admissible irreducible block representations is a metaplectic tensor product of the block duals `kpBlockContragredient` for the inverse characters. |
 | Kaplan–Lapid–Zou Proposition 5.6, pp. 1070–1071. | `KPCuspidalSupportStatement` states existence and uniqueness up to association and the equivalent support tests. The common constituent condition uses subquotients. Its parabolic family uses arbitrary standard Levi subgroups of locally split central cocycle covers with the stated coefficient exponent. |
-| Kazhdan–Patterson §I.1, pp. 57–59, and §I.2, p. 62 for the root character and p. 71 for exceptionality. | `kpGenuinePrincipalSeries` forms the torus induction and then normalized Borel induction. `kpTorusPowerSection` and `kpRootPowerCharacter` evaluate the central restriction on the normalized section of the \(n\)-th powers. `IsKPExceptionalCharacter` tests the positive simple roots against \(|\cdot|_F\). |
-| Kazhdan–Patterson Proposition I.2.2, pp. 61–62. | `kpPrincipalSeriesHom` proves `KPPrincipalSeriesHomStatement` using the regularity of the first torus central character, with rank one exactly at Weyl-related central characters. |
-| Kazhdan–Patterson Corollary I.2.8, p. 71. | `KPPrincipalSeriesIrreducibilityStatement` states the sufficient criterion that all positive-root characters differ from \(|\cdot|_F\) and \(|\cdot|_F^{-1}\), on the concrete parameter-\(c\) cocycle. |
-| Kazhdan–Patterson Lemma I.3.2, p. 75. | `kpWhittakerDimension` proves `KPWhittakerDimensionStatement`. The Whittaker space on the principal series and the inducing representation of the covered torus both have dimension given by the index of the maximal commutative inducing subgroup. |
+| Kaplan–Lapid–Zou Proposition 7.2, p. 1082, last assertion, in rank one. | `kpRankOne_essentiallySquareIntegrableModuloCenter` proves that every irreducible smooth representation of a locally split cover of \(\mathrm{GL}_1(F)\) with \(n\) nonzero in \(F\) is essentially square-integrable modulo the centre, for every Borel Haar measure on the central quotient. |
 
 ## Segments and multisegments
 
@@ -131,6 +284,7 @@ includes existence of the products at compatible ambient central character.
 | --- | --- |
 | Definition 4.2 and Remark 4.4, pp. 1063–1064. | `IsKPWeaklyEquivalent` uses determinant twists trivial on the determinant-power subgroup. |
 | Proposition 6.10 and §7.1, pp. 1081–1082. | `KPTwoCuspidalProductStatement` states the irreducibility clauses for two cuspidal factors and the two opposed exceptional exponents for a family of self-products. `IsKPReducibilityExponent` records the resulting positive step used in a segment. |
+| Definition 4.2, p. 1063, Proposition 4.13, p. 1067, Proposition 5.2(3) and (5), p. 1069, Theorem 6.2, p. 1072, Proposition 6.10, p. 1081, and §7.1, p. 1082. | The reduction `kpTwoCuspidalProduct_of_inputs` derives `KPTwoCuspidalProductStatement` from `KPMetaplecticTensorProductStatement` and seven statements: `KPTwoBlockCuspidalReducibilityStatement`, `KPTwoBlockWeylConjugateStatement`, `KPMetaplecticTensorProductFactorsStatement`, `KPTwoBlockSwapIrreducibilityStatement`, `KPCuspidalSquareIrreducibilityStatement`, `KPCuspidalReducibilityPointExistenceStatement` and `KPCuspidalReducibilityPointUniquenessStatement`. `kpTwoBlockWeylConjugate` proves the exchange of two equal cuspidal blocks by an outside normalizer element, and `kpMetaplecticTensorProductFactors` proves that a metaplectic tensor product determines its block factors up to weak equivalence. |
 | Definition 7.1 and Proposition 7.2, p. 1082. | `KPCuspidalSegment` specifies the integer interval on the cuspidal line. `KPSegmentSocleHeadStatement` states the irreducible multiplicity-one socle and cosocle. `KPSegmentJacquetStatement` gives their ordered cuts. `KPSegmentContragredientStatement` and `KPSegmentEssentialSquareIntegrabilityStatement` give the dual segment and essential square-integrability of the cosocle. |
 | Definition 7.3 and following paragraphs, pp. 1082–1083. | `KPCuspidalSegment.IsLinked` and `Precedes` use the actual segment supports. `IsWeaklyLinked` and `WeaklyPrecedes` allow weakly equivalent representatives as in Definition 7.3. |
 | Proposition 7.4, p. 1083. | `KPTwoSegmentProductStatement` states length two for weakly linked pairs and irreducibility when weak linkage fails. The ordered socle and cosocle formulas take the union and intersection after choosing a weakly equivalent first segment that precedes the second. The constituent products use compatible central characters. |
@@ -140,7 +294,9 @@ For \(n=1\), `orderOneCoverEquiv` identifies the cover with the linear
 matrix group, and `isKPWeaklyEquivalent_one_iff` reduces weak equivalence
 to isomorphism. The comparison statements are
 `OrderOneParabolicFunctorsStatement`, `OrderOneProductStatement`,
-`OrderOneSegmentStatement` and `OrderOneMultisegmentStatement`. They use
+`OrderOneSegmentStatement` and `OrderOneMultisegmentStatement`.
+`orderOneParabolicFunctors`, `orderOneProduct` and `orderOneSegment`
+prove the first three. They use
 the linear normalized functors and products, and compare the degree-one
 cuspidal-line step, segment representations and ordered constituents with
 Zelevinsky §1.11, p. 175, §3.1, p. 180, Theorem 6.1, p. 188, and §9.1,
