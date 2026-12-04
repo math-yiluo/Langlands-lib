@@ -45,8 +45,7 @@ open Langlands.Hecke Langlands.Analysis.OperatorIdeals
 open AdelicGroupAutomorphism
 
 set_option autoImplicit false
-set_option maxHeartbeats 9500000
-set_option synthInstance.maxHeartbeats 450000
+set_option maxHeartbeats 400000
 set_option maxRecDepth 4800
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
@@ -313,7 +312,22 @@ private theorem infiniteUpperMatrix_topology (L : Type) [Field L] [Algebra K L]
 
 end InfinitePlaces
 
-private theorem weilCuspidalMultiplicityForSphericalComparison
+section SphericalComparison
+
+private theorem sphericalWeilAffine {K L : Type} [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] (n : ℕ) :
+    IsAffine (cyclicWeilGroup K L n).X.left := inferInstance
+
+private theorem sphericalWeilFiniteType {K L : Type} [Field K] [Field L]
+    [Algebra K L] [FiniteDimensional K L] (n : ℕ) :
+    LocallyOfFiniteType (cyclicWeilGroup K L n).X.hom := inferInstance
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme
+
+attribute [local instance] sphericalWeilAffine sphericalWeilFiniteType
+
+private theorem weilCuspidalMultiplicityOne
     (K : Type) [Field K] [NumberField K] (L : Type) [Field L] [NumberField L]
     [Algebra K L] [FiniteDimensional K L] (r : ℕ)
     (hPD : ParabolicDynamicStatement.{0})
@@ -335,7 +349,41 @@ private theorem weilCuspidalMultiplicityForSphericalComparison
     set_option backward.isDefEq.respectTransparency.types true in
       with_reducible exact hOne hP hQ hPi V hV
 
-set_option maxHeartbeats 18000000 in
+end SphericalComparison
+
+private theorem weilCuspidalMultiplicityForSphericalComparison
+    (K : Type) [Field K] [NumberField K] (L : Type) [Field L] [NumberField L]
+    [Algebra K L] [FiniteDimensional K L] (r : ℕ)
+    (hPD : ParabolicDynamicStatement.{0})
+    (hW : IsConnectedReductive (cyclicWeilGroup K L (r + 1)))
+    (T : CommGroupScheme (Spec (CommRingCat.of K))) (i : T.toGrp ⟶ cyclicWeilGroup K L (r + 1))
+    (hi : Function.Injective (characterRestrict i)) [(characterRestrict i).range.FiniteIndex]
+    (I : Type) [Fintype I] (iso : T.toGrp ≅ splitTorus (Spec (CommRingCat.of K)) I) (hc : IsCentral i)
+    [(Measure.haar : Measure (normOneSubgroup K (cyclicWeilGroup K L (r + 1)))).IsMulRightInvariant] :
+    let W := cyclicWeilGroup K L (r + 1)
+    let S := fullAEL2CuspidalSubmodule K W hPD hW T i hi I iso hc
+    let π := fullAEL2CuspidalBoundedRightAction K W hPD hW T i hi I iso hc
+    ∀ P Q : Submodule ℂ S, Langlands.Analysis.IsIrreducibleClosedSummand π P →
+      Langlands.Analysis.IsIrreducibleClosedSummand π Q →
+      ∀ (hPi : ∀ a x, x ∈ P → π a x ∈ P) (V : P ≃ₗᵢ[ℂ] Q),
+        (∀ a (x : P), (V ⟨π a x, hPi a x x.2⟩ : S) = π a (V x)) → P = Q :=
+  weilCuspidalMultiplicityOne K L r hPD hW T i hi I iso hc
+
+section SphericalAssembly
+
+set_option allowUnsafeReducibility true in
+attribute [local irreducible] AffineWeil.groupScheme
+
+attribute [local instance] sphericalWeilAffine sphericalWeilFiniteType
+
+/-- Run tactics with unification restricted to reducible definitions and
+instances, with transparency respected in instance arguments. -/
+local macro "reducibly " t:tacticSeq : tactic =>
+  `(tactic| set_option backward.isDefEq.respectTransparency true in
+      set_option backward.isDefEq.respectTransparency.types true in
+        with_reducible_and_instances $t)
+
+set_option maxHeartbeats 2000000 in
 set_option maxRecDepth 6000 in
 private theorem rationalPointwise_of_globalTraceInputs
     (hGlobal : GeneralLinearBaseChangeGlobalMatchingStatement.{0})
@@ -381,8 +429,10 @@ private theorem rationalPointwise_of_globalTraceInputs
   let qW := (rationalWeilGLEquiv K L n).symm delta
   let rG : rationalNormOneSubgroup K G := ⟨rationalNormOne K G qG, ⟨qG, rfl⟩⟩
   let rW : rationalNormOneSubgroup K W := ⟨rationalNormOne K W qW, ⟨qW, rfl⟩⟩
-  obtain ⟨hCoordW, hCoordG, _, hCommG, hCommW⟩ :=
-    rationalNormPairCentralizers K L n σK (m + 1) hCyclicK delta gamma hAssoc hReg v₀ hEll₀γ
+  have hPair := rationalNormPairCentralizers K L n
+  unfold RationalNormPairCentralizersStatement at hPair
+  reducibly have hPairAt := hPair σK (m + 1) hCyclicK delta gamma hAssoc hReg v₀ hEll₀γ
+  obtain ⟨hCoordW, hCoordG, _, hCommG, hCommW⟩ := hPairAt
   let target (w : InfinitePlace K) : Langlands.GeneralLinear n w.Completion :=
     Matrix.GeneralLinearGroup.map (algebraMap K w.Completion) gamma
   let archMeasureF (w : InfinitePlace K) := infiniteMatrixHaar K n w
@@ -449,13 +499,21 @@ private theorem rationalPointwise_of_globalTraceInputs
   let : cutMeasureF.IsHaarMeasure := (hHaar₀ vEll).1
   let splitMeasureE := splitProductMeasure (m := m + 1) cutMeasureF
   let : splitMeasureE.IsHaarMeasure := splitProductMeasure_isHaar cutMeasureF
-  obtain ⟨conjugator, cutOrdinary, cutUpper, hCutHaar, hCutMatch, hCutNN, hCutPositive,
-    hCutEllG, hCutEllW, hIsolateG, hIsolateW⟩ :=
-    rationalCutoffTestSelection K L m n vEll generalLinearWeilAdelicTwist σK hCyclicK
-      splitEll hShiftEll T iG hiG hcG iW hiW PUnit iso s hvEll (hTailG s) (hTailW s)
-      hIntegralG hIntegralW (tsupport qInfG) (tsupport qInfW) hIG hIW
+  have hCut := rationalCutoffTestSelection K L m n vEll
+  unfold RationalCutoffTestSelectionStatement at hCut
+  reducibly have hCutσ := hCut generalLinearWeilAdelicTwist σK hCyclicK
+  have hCutTwist := hCutσ splitEll hShiftEll
+  reducibly
+    have hCutGroups := hCutTwist T iG hiG hcG iW hiW PUnit iso s hvEll (hTailG s) (hTailW s)
+      hIntegralG hIntegralW
+  reducibly
+    have hCutTests := hCutGroups (tsupport qInfG) (tsupport qInfW) hIG hIW
       (fun j => initialF (two j)) (fun j => initialE (two j)) delta gamma hAssoc hReg hEllCutγ
-      cutMeasureF splitMeasureE (splitProductMeasure_isSplitProductHaar cutMeasureF)
+  reducibly
+    have hCutAt := hCutTests cutMeasureF splitMeasureE
+      (splitProductMeasure_isSplitProductHaar cutMeasureF)
+  obtain ⟨conjugator, cutOrdinary, cutUpper, hCutHaar, hCutMatch, hCutNN, hCutPositive,
+    hCutEllG, hCutEllW, hIsolateG, hIsolateW⟩ := hCutAt
   let shifted := conjugateOrdinaryTest conjugator cutOrdinary
   let cutMeasureE := finiteSplitHaar K L vEll m n splitEll splitMeasureE
   let μfF := Function.update μF₀ vEll cutMeasureF
@@ -469,9 +527,11 @@ private theorem rationalPointwise_of_globalTraceInputs
     ordinaryFiniteTensorLevels K r s distinguished F eF heF heF' (fun v => fixedG v.val) JF hJF
   obtain ⟨rawLevelW, hRawW, hFiniteW⟩ :=
     weilFiniteTensorLevels K L n s v₀ E.Carrier eE heE heE' (hTailW s) hIntegralW fixedW JE hJE
-  obtain ⟨_, levelW, hLevelW, hLevelLe, _, hTwistWeight⟩ :=
-    adelicPeriodicSmoothingLevel K W τ (isOfFinOrder_unitGaloisAut K L G σK)
+  have hPeriodic := adelicPeriodicSmoothingLevel K W
+  reducibly
+    have hPeriodicAt := hPeriodic τ (isOfFinOrder_unitGaloisAut K L G σK)
       mInfW mFinW aW hTwistInf rawLevelW hRawW
+  obtain ⟨_, levelW, hLevelW, hLevelLe, _, hTwistWeight⟩ := hPeriodicAt
   let levelG := placeTensorLevel K r s UG
   let gG (j : idx) : HeckeAlgebra mFinG :=
     placeTensorTest K r s distinguished F eF heF heF' (fun v => fixedG v.val) (testF j)
@@ -480,10 +540,16 @@ private theorem rationalPointwise_of_globalTraceInputs
   have hFixG (j : idx) := hFiniteG (testF j) (hLocalLevel j).1
   have hFixW (j : idx) :=
     biInvariant_antitone hLevelLe hLevelLe (hFiniteW (testE j) (hLocalLevel j).2)
-  have hTraceClassG := fixedLevelCuspidalTraceClass K G hPD hG T iG hiG PUnit iso hcG
-    mInfG mFinG hProdG aG haG hsG hSmoothG levelG hLevelG
-  have hTraceClassW := fixedLevelCuspidalTraceClass K W hPD hW T iW hiW PUnit iso hcW
-    mInfW mFinW hProdW aW haW hsW hSmoothW levelW hLevelW
+  have hFixG₁ (j : idx) := (hFixG j).1
+  have hFixG₂ (j : idx) := (hFixG j).2
+  have hFixW₁ (j : idx) := (hFixW j).1
+  have hFixW₂ (j : idx) := (hFixW j).2
+  reducibly have hTraceClassAtG := fixedLevelCuspidalTraceClass K G hPD hG T iG hiG PUnit iso hcG
+  unfold FixedLevelCuspidalTraceClassStatement at hTraceClassAtG
+  reducibly have hTraceClassG := hTraceClassAtG mInfG mFinG hProdG aG haG hsG hSmoothG levelG hLevelG
+  reducibly have hTraceClassAtW := fixedLevelCuspidalTraceClass K W hPD hW T iW hiW PUnit iso hcW
+  unfold FixedLevelCuspidalTraceClassStatement at hTraceClassAtW
+  reducibly have hTraceClassW := hTraceClassAtW mInfW mFinW hProdW aW haW hsW hSmoothW levelW hLevelW
   let archF (k : ℕ) (w : InfinitePlace K) := positiveConvolutionPower (archMeasureF w) (archTestF w) k
   let archE (k : ℕ) (w : InfinitePlace K) := positiveConvolutionPower (archMeasureE w) (archTestE w) k
   let floc (j : idx) (k : ℕ) :=
@@ -500,10 +566,11 @@ private theorem rationalPointwise_of_globalTraceInputs
       IsAdelicFactorization K S (locG j k) (glIntegralFamily K n) (lowerWeight j k) :=
     ordinarySmoothingMatrixFactors_factorization K r s distinguished F eF heF heF'
       mInfG aG k (archF k) (hPower k).1 fixedG (testF j)
-  have hFactW (j : idx) (k : ℕ) :
-      IsAdelicFactorization K S (locW j k) (localIntegralFamily K L n) (upperWeight j k) :=
-    weilSmoothingMatrixFactors_factorization K L n s v₀ eE heE heE' (hTailW s) hIntegralW
-      mInfW aW k (archE k) (hPower k).2.1 fixedW (testE j)
+  reducibly
+    have hFactW (j : idx) (k : ℕ) :
+        IsAdelicFactorization K S (locW j k) (localIntegralFamily K L n) (upperWeight j k) :=
+      weilSmoothingMatrixFactors_factorization K L n s v₀ eE heE heE' (hTailW s) hIntegralW
+        mInfW aW k (archE k) (hPower k).2.1 fixedW (testE j)
   have hCuspS : (Sum.inr vCusp : Place K) ∈ S := Finset.inr_mem_disjSum.mpr hvCusp
   have hEllS : (Sum.inr vEll : Place K) ∈ S := Finset.inr_mem_disjSum.mpr hvEll
   have hv₀S : (Sum.inr v₀ : Place K) ∈ S := Finset.inr_mem_disjSum.mpr hv₀
@@ -716,19 +783,23 @@ private theorem rationalPointwise_of_globalTraceInputs
   let : MeasurableSpace (PlaceGroupPoints K G (.inr vCusp)) := borel _
   let : BorelSpace (PlaceGroupPoints K G (.inr vCusp)) := ⟨rfl⟩
   have hOrdinaryCalibrationOverK := @ordinaryTensorCalibrationTrace.{0} K fK nK n
-  set_option backward.isDefEq.respectTransparency true in
-    set_option backward.isDefEq.respectTransparency.types true in
-      have hOrdinaryCalibrationAtGroup := @hOrdinaryCalibrationOverK hPD hG
-        T iG hiG hIndexG PUnit (inferInstanceAs (Fintype PUnit)) iso hcG hRightG
-  have hOrdinaryCalibrationAtMeasures := @hOrdinaryCalibrationAtGroup mInfG hmInfG mFinG hFinG hProdG
-  have hOrdinaryCalibrationAtLevel := hOrdinaryCalibrationAtMeasures aG haG hsG levelG hLevelG
-  have hOrdinaryCalibrationAtTensor := hOrdinaryCalibrationAtLevel (gG none) (hFixG none).1 (hFixG none).2
-  have hOrdinaryCalibration := hOrdinaryCalibrationAtTensor (by
-    set_option backward.isDefEq.respectTransparency true in
-      set_option backward.isDefEq.respectTransparency.types true in
-        with_reducible exact hTraceClassG)
-  have hOrdinaryCalibrationAtOrbit := hOrdinaryCalibration (hVanG none 0) vEll vCusp rG (hSupportG none 1)
-    (hOrbitG false) hEllCus S hCuspS (glIntegralFamily K n) (locG none 1) (hFactG none 1)
+  unfold OrdinaryTensorCalibrationTraceStatement at hOrdinaryCalibrationOverK
+  reducibly
+    have hOrdinaryCalibrationAtGroup := @hOrdinaryCalibrationOverK hPD hG
+      T iG hiG hIndexG PUnit (inferInstanceAs (Fintype PUnit)) iso hcG hRightG
+  reducibly
+    have hOrdinaryCalibrationAtMeasures :=
+      @hOrdinaryCalibrationAtGroup mInfG hmInfG mFinG hFinG hProdG
+  reducibly
+    have hOrdinaryCalibrationAtLevel :=
+      hOrdinaryCalibrationAtMeasures aG haG hsG levelG hLevelG
+  reducibly
+    have hOrdinaryCalibrationAtTensor :=
+      hOrdinaryCalibrationAtLevel (gG none) (hFixG₁ none) (hFixG₂ none)
+  reducibly have hOrdinaryCalibration := hOrdinaryCalibrationAtTensor hTraceClassG
+  reducibly
+    have hOrdinaryCalibrationAtOrbit := hOrdinaryCalibration (hVanG none 0) vEll vCusp rG (hSupportG none 1)
+      (hOrbitG false) hEllCus S hCuspS (glIntegralFamily K n) (locG none 1) (hFactG none 1)
   have hCalibrationAtDistinguished (x : PlaceGroupPoints K G (.inr v₀)) :
       locG none 1 (.inr v₀) x = calF (κF (localGLEquiv K n (.inr v₀) x)) := by
     simp only [locG, floc, ordinarySmoothingMatrixFactors, distinguished, Function.update_self,
@@ -793,56 +864,65 @@ private theorem rationalPointwise_of_globalTraceInputs
       exact cuspF.continuous.comp (localGLHomeomorph K n (.inr vCusp)).continuous
     · rw [hLocGCusp]
       exact rationalCuspFactor_nonvanishing K n vCusp gamma cuspF hEllCuspγ.1 hCuspOrbital
-  obtain ⟨c, hc, hMoments⟩ :=
-    uniformConcordantSmoothingMoments hGlobal generalLinearBaseChangeTraceComparison K L σK (m + 1)
-      hCyclicK n hPD hG hW T iG hiG iW hiW PUnit iso hcG hcW hUnit hFix S hInfS
-      μLocalF μLocalE hHaarLocal (fun w hw ρlow ρup hlow hup =>
-        @hUnitAway w hw ρlow ρup hlow hup) hΘ hΘQ
-      mInfW mFinW hProdW aW haW hsW levelW hLevelW mInfG mFinG hProdG aG haG hsG levelG hLevelG
-      hTraceClassW hTraceClassG hΘHaar hTwistWeight
-  have hAllMoments (j : idx) (hj : eligible j) (k : ℕ) :=
-    hMoments (gW j) (gG j) (hFixW j).1 (hFixW j).2 (hFixG j).1 (hFixG j).2
-      k (ploc j (k + 1)) (floc j (k + 1)) (hLocalPropertiesW j (k + 1)) (hLocalPropertiesF j (k + 1))
-      (hMatchLocal j hj (k + 1)) (hVanW j k) (hVanG j k) wEll vEll
-      (hSupportW j (k + 1)) (hSupportG j (k + 1)) (hFactW j (k + 1)) (hFactG j (k + 1))
+  have hMomentsAtGroups := uniformConcordantSmoothingMoments hGlobal
+    generalLinearBaseChangeTraceComparison K L σK (m + 1) hCyclicK n hPD hG hW
+  reducibly
+    have hMomentsAtTori := @hMomentsAtGroups T iG hiG hIndexG iW hiW hIndexW
+      PUnit (inferInstanceAs (Fintype PUnit)) iso hcG hcW hRightW hRightG
+  reducibly
+    have hMomentsAtUnits := hMomentsAtTori hUnit hFix S hInfS μLocalF μLocalE hHaarLocal
+  have hMomentsAtAway := hMomentsAtUnits
+    (fun w hw ρlow ρup hlow hup => @hUnitAway w hw ρlow ρup hlow hup)
+  reducibly have hMomentsAtPlaces := hMomentsAtAway hΘ hΘQ
+  reducibly
+    have hMomentsAtW := @hMomentsAtPlaces mInfW hmInfW mFinW hFinW hProdW aW haW hsW
+      levelW hLevelW
+  reducibly
+    have hMomentsAtG := @hMomentsAtW mInfG hmInfG mFinG hFinG hProdG aG haG hsG
+      levelG hLevelG
+  reducibly have hMomentsAtLevels := hMomentsAtG hTraceClassW hTraceClassG hΘHaar hTwistWeight
+  obtain ⟨c, hc, hMoments⟩ := hMomentsAtLevels
+  reducibly
+    have hAllMomentsAt (j : idx) (hj : eligible j) (k : ℕ) :=
+      hMoments (gW j) (gG j) (hFixW₁ j) (hFixW₂ j) (hFixG₁ j) (hFixG₂ j)
+        k (ploc j (k + 1)) (floc j (k + 1)) (hLocalPropertiesW j (k + 1)) (hLocalPropertiesF j (k + 1))
+        (hMatchLocal j hj (k + 1)) (hVanW j k) (hVanG j k) wEll vEll
+  have hAllMomentsSupported (j : idx) (hj : eligible j) (k : ℕ) :=
+    hAllMomentsAt j hj k (hSupportW j (k + 1)) (hSupportG j (k + 1))
+  reducibly
+    have hAllMoments (j : idx) (hj : eligible j) (k : ℕ) :=
+      hAllMomentsSupported j hj k (hFactW j (k + 1)) (hFactG j (k + 1))
   have hCompactW := (weilCuspidalSpectralTransport K L r hPD hW T iW hiW PUnit iso hcW).1
-  have hOneW := weilCuspidalMultiplicityForSphericalComparison K L r hPD hW T iW hiW PUnit iso hcW
+  have hOneW := weilCuspidalMultiplicityOne K L r hPD hW T iW hiW PUnit iso hcW
   let fixedWL (w : FinitePlace K) :=
     pullback (localPointsHomeomorph K L n (.inr w)).toHomeomorph (fixedW w)
   let exteriorW := finiteSchwartzTensorExterior K W s (fun w => localIntegralFamily K L n (.inr w)) v₀ fixedWL
   let ambientW : Measure (AdelicGroupPoints K W) := Measure.haar
   let ambientG : Measure (AdelicGroupPoints K G) := Measure.haar
-  have hSphericalLevels := @cuspidalSphericalTraceComparison.{0, u, v}
-    hLocalG weilGeneralLinearCuspidalSummandRealization hLocalW
-    K _ _ (compactSpace_adeleQuotient K) L _ _ (compactSpace_adeleQuotient L) _ _ σK r hPD hW
-    T iW hiW hIndexW PUnit _ iso hcW hRightW T iG hiG hIndexG PUnit _ iso hcG hRightG
-    mInfW hmInfW mFinW hFinW ambientW
-    (inferInstanceAs ((Measure.haar : Measure (AdelicGroupPoints K W)).IsHaarMeasure)) hInvW hProdW
-    mInfG hmInfG mFinG hFinG ambientG
-    (inferInstanceAs ((Measure.haar : Measure (AdelicGroupPoints K G)).IsHaarMeasure)) hInvG hProdG
-    aW haW hsW aG haG hsG
-    hSymmW hSymmG levelW hLevelW s distinguished p hp F E hAlgebra hScalarTower σ (m + 1) hCyclic hUnram b hb
-    eF heF heF' eE heE heE' hTwist (fun w : s => fixedG w.val) UG hUG
-  have hSphericalAtLevel := hSphericalLevels
-    (fun w hw x a ha => (hUGAway w hw).2 ⟨a, ha⟩ x)
-  have hSphericalAtUpperLevel := hSphericalAtLevel (by
-    set_option backward.isDefEq.respectTransparency true in
-      set_option backward.isDefEq.respectTransparency.types true in
-        with_reducible exact hTraceClassW)
-  have hSphericalAnalytic := hSphericalAtUpperLevel (by
-    set_option backward.isDefEq.respectTransparency true in
-      set_option backward.isDefEq.respectTransparency.types true in
-        with_reducible exact hTraceClassG)
+  have hSphericalComparison := @cuspidalSphericalTraceComparison.{0, u, v}
+  unfold CuspidalSphericalTraceComparisonStatement at hSphericalComparison
+  reducibly
+    have hSphericalLevels := @hSphericalComparison
+      hLocalG weilGeneralLinearCuspidalSummandRealization hLocalW
+      K _ _ (compactSpace_adeleQuotient K) L _ _ (compactSpace_adeleQuotient L) _ _ σK r hPD hW
+      T iW hiW hIndexW PUnit _ iso hcW hRightW T iG hiG hIndexG PUnit _ iso hcG hRightG
+      mInfW hmInfW mFinW hFinW ambientW
+      (inferInstanceAs ((Measure.haar : Measure (AdelicGroupPoints K W)).IsHaarMeasure)) hInvW hProdW
+      mInfG hmInfG mFinG hFinG ambientG
+      (inferInstanceAs ((Measure.haar : Measure (AdelicGroupPoints K G)).IsHaarMeasure)) hInvG hProdG
+      aW haW hsW aG haG hsG
+      hSymmW hSymmG levelW hLevelW s distinguished p hp F E hAlgebra hScalarTower σ (m + 1) hCyclic hUnram b hb
+      eF heF heF' eE heE heE' hTwist (fun w : s => fixedG w.val) UG hUG
+  have hUGAway₂ := fun w hw => (hUGAway w hw).2
+  reducibly
+    have hSphericalAtLevel := hSphericalLevels
+      (fun w hw x a ha => hUGAway₂ w hw ⟨a, ha⟩ x)
+  reducibly have hSphericalAnalytic := hSphericalAtLevel hTraceClassW hTraceClassG
   have hSphericalMultiplicity := hSphericalAnalytic (by
     intro f hf
-    set_option backward.isDefEq.respectTransparency true in
-      set_option backward.isDefEq.respectTransparency.types true in
-        with_reducible exact hCompactW f hf)
-  have hSphericalTwist := hSphericalMultiplicity (by
-    set_option backward.isDefEq.respectTransparency true in
-      set_option backward.isDefEq.respectTransparency.types true in
-        with_reducible exact hOneW)
-  have hSphericalTensors := hSphericalTwist hΘ hΘQ hΘHaar hTwistWeight
+    reducibly exact hCompactW f hf)
+  have hSphericalAtTwist := hSphericalMultiplicity (by reducibly exact hOneW)
+  reducibly have hSphericalTensors := hSphericalAtTwist hΘ hΘQ hΘHaar hTwistWeight
   have hSphericalWithExterior := hSphericalTensors (by
     intro j x k hk
     have hk' := hk
@@ -852,9 +932,6 @@ private theorem rationalPointwise_of_globalTraceInputs
   have hSphericalWithEvaluation := hSphericalWithExterior (fun j => (hFixW (some j)).2)
   have hSphericalWeights := hSphericalWithEvaluation (by
     intro j x
-    change gW (some j) (finite K W x) =
-      testE (some j) (κE (localPointsEquiv K L n (.inr v₀) (atPlace K W (.inr v₀) x))) *
-        exteriorW (finite K W x)
     have hEval := weilPlaceTensorTest_finite_eq_local_mul_exterior K L n s v₀ eE heE heE'
       (hTailW s) hIntegralW fixedW hv₀ (testE (some j)) x
     have hCoordinates :
@@ -862,7 +939,11 @@ private theorem rationalPointwise_of_globalTraceInputs
           κE (localPointsEquiv K L n (.inr v₀) (atPlace K W (.inr v₀) x)) := rfl
     dsimp only at hEval
     rw [hCoordinates] at hEval
-    exact hEval)
+    have hGoal : gW (some j) (finite K W x) =
+        testE (some j) (κE (localPointsEquiv K L n (.inr v₀) (atPlace K W (.inr v₀) x))) *
+          exteriorW (finite K W x) := hEval
+    dsimp only [testE, upperTraceTest] at hGoal
+    reducibly exact hGoal)
     (finiteSchwartzTensorExterior_mul_ofPlace K W s (fun w => localIntegralFamily K L n (.inr w)) fixedWL hv₀)
     (c : ℂ)
   have hSpherical := hSphericalWeights (by
@@ -915,8 +996,9 @@ private theorem rationalPointwise_of_globalTraceInputs
     exact hId.symm ▸ hOrbit
   let commutesAtNorm (θ : normOneSubgroup K G →* normOneSubgroup K G) :=
     ∀ x y : twistedCentralizer θ rG.val, x * y = y * x
-  have hCommGOne : commutesAtNorm (normOneAut K (1 : Aut G)).toMonoidHom :=
-    hId.symm ▸ (show commutesAtNorm (MonoidHom.id _) from hCommG)
+  reducibly
+    have hCommGOne : commutesAtNorm (normOneAut K (1 : Aut G)).toMonoidHom :=
+      (congrArg commutesAtNorm hId).mpr hCommG
   have hOffG (i : Place K) (hi : i ∈ S.erase (.inr v₀)) :
       locG (two true) 1 i = locG (two false) 1 i := by
     cases i with
@@ -931,39 +1013,43 @@ private theorem rationalPointwise_of_globalTraceInputs
     | inr w =>
       have hw : w ≠ v₀ := fun h => (Finset.ne_of_mem_erase hi) (congrArg Sum.inr h)
       simp only [locW, ploc, weilSmoothingMatrixFactors, Function.update_of_ne hw]
-  have hCalibratedAtLevels := @calibratedSingleOrbitSmoothingTrace.{0}
-    K fK nK L fL nL hKL hDim σK (m + 1) hCyclicK n hPD hG hW
-    T iG hiG hIndexG iW hiW hIndexW PUnit _ iso hcG hcW hRightG hRightW hFix hΘ hΘQ
-    mInfG hmInfG mFinG hFinG hProdG aG haG hsG levelG hLevelG
-    mInfW hmInfW mFinW hFinW hProdW aW haW hsW levelW hLevelW
-  have hCalibratedAtTests := hCalibratedAtLevels
-    (by
-      set_option backward.isDefEq.respectTransparency true in
-        set_option backward.isDefEq.respectTransparency.types true in
-          with_reducible exact hTraceClassG)
-    (by
-      set_option backward.isDefEq.respectTransparency true in
-        set_option backward.isDefEq.respectTransparency.types true in
-          with_reducible exact hTraceClassW)
-    hΘHaar hTwistWeight
-    (fun j => gG (two j)) (fun j => gW (two j))
-    (fun j => (hFixG (two j)).1) (fun j => (hFixG (two j)).2)
-    (fun j => (hFixW (two j)).1) (fun j => (hFixW (two j)).2)
-  have hCalibratedAtOrbits := hCalibratedAtTests
-    (fun j => hVanG (two j) 0) (fun j => hVanW (two j) 0) vEll wEll
+  have hCalibratedComparison := @calibratedSingleOrbitSmoothingTrace.{0}
+  unfold CalibratedSingleOrbitSmoothingTraceStatement at hCalibratedComparison
+  reducibly
+    have hCalibratedAtLevels := @hCalibratedComparison
+      K fK nK L fL nL hKL hDim σK (m + 1) hCyclicK n hPD hG hW
+      T iG hiG hIndexG iW hiW hIndexW PUnit _ iso hcG hcW hRightG hRightW hFix hΘ hΘQ
+      mInfG hmInfG mFinG hFinG hProdG aG haG hsG levelG hLevelG
+      mInfW hmInfW mFinW hFinW hProdW aW haW hsW levelW hLevelW
+  reducibly
+    have hCalibratedAtTests := hCalibratedAtLevels hTraceClassG hTraceClassW
+      hΘHaar hTwistWeight
+      (fun j => gG (two j)) (fun j => gW (two j))
+      (fun j => hFixG₁ (two j)) (fun j => hFixG₂ (two j))
+      (fun j => hFixW₁ (two j)) (fun j => hFixW₂ (two j))
+  reducibly
+    have hCalibratedAtVanishing := hCalibratedAtTests
+      (fun j => hVanG (two j) 0) (fun j => hVanW (two j) 0) vEll wEll
+  have hCalibratedAtSupports := hCalibratedAtVanishing
     (fun j => hSupportG (two j) 1) (fun j => hSupportW (two j) 1)
-    rG rW hOrbitGOne hOrbitW hCommGOne hCommW v₀
-  have hCalibratedAtPlace := @hCalibratedAtOrbits
-    modelF (vF.symm.isHaarMeasure_map (sphericalHaar F r))
-    modelE (vE.symm.isHaarMeasure_map (sphericalHaar E r))
+  reducibly
+    have hCalibratedAtOrbits := hCalibratedAtSupports
+      rG rW hOrbitGOne hOrbitW hCommGOne hCommW v₀
+  reducibly
+    have hCalibratedAtModels := @hCalibratedAtOrbits
+      modelF (vF.symm.isHaarMeasure_map (sphericalHaar F r))
+      modelE (vE.symm.isHaarMeasure_map (sphericalHaar E r))
+  dsimp only [normOneFinitePlaceDecomposition_symm_fst] at hCalibratedAtModels
+  have hCalibratedAtPlace := @hCalibratedAtModels
     ηG hRightηG hHaarηG.toIsFiniteMeasureOnCompacts hHaarηG.toIsOpenPosMeasure
     ηW hRightηW hHaarηW.toIsFiniteMeasureOnCompacts hHaarηW.toIsOpenPosMeasure
     νG νW hCompatG hCompatW S hv₀S
-  have hCalibratedTrace := hCalibratedAtPlace
-    (glIntegralFamily K n) (localIntegralFamily K L n)
-    (fun j : Bool => locG (two j) 1) (fun j : Bool => locW (two j) 1)
-    (fun j => hFactG (two j) 1) (fun j => hFactW (two j) 1) hOffG hOffW
-    (c : ℂ) (Complex.ofReal_ne_zero.mpr hc.ne')
+  reducibly
+    have hCalibratedTrace := hCalibratedAtPlace
+      (glIntegralFamily K n) (localIntegralFamily K L n)
+      (fun j : Bool => locG (two j) 1) (fun j : Bool => locW (two j) 1)
+      (fun j => hFactG (two j) 1) (fun j => hFactW (two j) 1) hOffG hOffW
+      (c : ℂ) (Complex.ofReal_ne_zero.mpr hc.ne')
   have hCalibratedWithTraces := hCalibratedTrace (by
     intro j
     cases j
@@ -987,10 +1073,10 @@ private theorem rationalPointwise_of_globalTraceInputs
     set_option backward.isDefEq.respectTransparency true in
       set_option backward.isDefEq.respectTransparency.types true in
         with_reducible exact hCalNonzero)
-  dsimp only [normOneFinitePlaceDecomposition_symm_fst K G v₀ T iG hiG PUnit iso hcG rG.val,
-    normOneFinitePlaceDecomposition_symm_fst K W v₀ T iW hiW PUnit iso hcW rW.val] at hCalibrated
   simp only [hDistinctG, hDistinctW] at hCalibrated
   exact hCalibrated
+
+end SphericalAssembly
 
 /-- The exact spherical fundamental lemma follows from the global matching
 theorem and the twisted local trace factorization on the Weil restriction.

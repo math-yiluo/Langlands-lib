@@ -8,7 +8,10 @@ filtration of \(r^K_J(i^K_I\rho)\). The ambient group is the covered
 standard Levi \(\widetilde M_K\) with the topology from the given open
 local splitting. The coefficient extension is by the \(n\)-th roots of
 unity with \((n:F)\ne 0\). The filtration and its graded isomorphisms are
-at the object \(\rho\).
+at the object \(\rho\). The intermediate theorem `kpLeviCuspidalGeometricGrades`
+indexes the grades by the minimal representatives and identifies every
+surviving grade with the induction attached to its specified permutation.
+This retains the order of the source blocks sent into each target block.
 
 ## Proof
 

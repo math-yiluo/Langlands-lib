@@ -23,3 +23,5 @@ These Cartesian squares give the open restriction in the phase
 \((\infty,0')\) of Laumon's local–global chart comparison, Lemme
 (2.4.2.1)(ii), printed p. 162.
 [Laumon 1987](https://www.numdam.org/item/PMIHES_1987__65__131_0/)
+
+`endTraitToChart_appTop_lineCoordinate` computes the section of the end ring obtained by restricting the line coordinate to its trait.

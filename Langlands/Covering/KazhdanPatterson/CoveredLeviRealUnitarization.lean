@@ -285,7 +285,8 @@ theorem kpLeviCuspidal_unitarizable_of_unitaryCentralCharacter :
   exact isUnitarizable_of_kpLeviDeterminantUnit_compactCoefficients σ D hn K τ.representation
     τ.isSmooth hirr (kpLeviHarishChandraForward F r n σ D hn K τ hcusp) c
 
-private theorem coveredLeviBlockRealPowerCharacter_comp_determinantUnit (a : Fin (B).length → ℝ) :
+/-- The real block-power character restricts to one on the block determinant units. -/
+theorem coveredLeviBlockRealPowerCharacter_comp_determinantUnit (a : Fin (B).length → ℝ) :
     (coveredLeviBlockRealPowerCharacter B σ a).comp
       (kpLeviDeterminantUnit σ K).subtype = 1 := by
   ext x

@@ -19,8 +19,9 @@ whose order \(x\) reverses: \(a<b\iff x(b)<x(a)\). It is symmetric
 once in each order (`card_reversedPairs`:
 \(|R(x)|=2\,\ell(x)\)).
 
-`transportedReversedPairs x y` is the set of pairs \((a,b)\) with
-\((y(a),y(b))\in R(x)\); it has as many elements as \(R(x)\)
+`transportedReversedPairs x y`, written \(y^{*}R(x)\), is the set of
+pairs \((a,b)\) with \((y(a),y(b))\in R(x)\): the inverse image of
+\(R(x)\) under \((a,b)\mapsto(y(a),y(b))\). It has as many elements as \(R(x)\)
 (`card_transportedReversedPairs`). Since a pair is reversed by \(xy\)
 exactly when it is reversed by one but not both of \(y\) and the
 transport of \(x\) along \(y\) (`mem_reversedPairs_mul`), one obtains
@@ -64,8 +65,9 @@ This is the root-level form of the factorization
 
 ## Simple reflections
 
-`simpleReflection k k'` is the transposition `Equiv.swap k k'`; it is
-used when \(k'=k+1\). Its reversed pairs are \((k,k')\) and \((k',k)\)
+`simpleReflection k k'` is the transposition `Equiv.swap k k'`. It is
+the simple reflection \(s_k\) when \(k'=k+1\), and the results below
+assume this. Its reversed pairs are then \((k,k')\) and \((k',k)\)
 (`mem_reversedPairs_simpleReflection`), so it has length one
 (`permutationInversionCount_simpleReflection`).
 `permutationInversionCount_mul_simpleReflection` shows that a right

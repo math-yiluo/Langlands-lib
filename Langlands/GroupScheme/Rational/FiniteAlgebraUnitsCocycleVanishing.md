@@ -1,0 +1,11 @@
+# Hilbert 90 for the unit group of a finite algebra
+
+Let \(A\) be a finite-dimensional algebra over a field \(k\), with a chosen basis \(b\), and let `groupScheme b` be its unit group scheme. Its points over a commutative \(k\)-algebra \(R\) are the units of \(R\otimes_k A\).
+
+`isTrivial_of_galoisCover` assumes \(k\) infinite and \(L/k\) a finite Galois extension. It shows that every degree-one cocycle of this group scheme on the cover \(\operatorname{Spec} L\to\operatorname{Spec} k\) is trivial. On the Galois cover, the point identification carries the geometric cocycle equation to the semilinear cocycle equation for units of \(L\otimes_k A\). Noncommutative Hilbert 90 (`Langlands.Algebra.GaloisUnitHilbert90`) then supplies a unit primitive, which is the required coboundary. The semilinear fixed-basis argument used there needs an infinite base field.
+
+`isTrivial_of_fieldCover` assumes characteristic zero and extends the vanishing to every finite field extension \(L/k\). Such an \(L\) embeds in a finite Galois extension \(M\). A cocycle on \(L\) refines to one on \(M\), which is trivial, and triviality descends along the faithfully flat cover \(\operatorname{Spec} M\to\operatorname{Spec} k\).
+
+Let \(A\) be an algebra over an intermediate finite extension \(K/k\) with a \(K\)-basis \(c\). `isTrivial_weilRestriction_of_fieldCover` transfers the vanishing to the Weil restriction from \(K\) to \(k\) of the unit group of \(A\) over \(K\). It uses the isomorphism, by tensor cancellation, of that Weil restriction with the unit group of \(A\) viewed over \(k\). `HasTrivialFiniteFieldCocycles` names the property that all degree-one cocycles on finite field covers are trivial. `hasTrivialFiniteFieldCocycles_weilRestriction` states it for this Weil restriction in characteristic zero.
+
+For the restriction of scalars of the units of a division algebra over a CM field, Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, Publications mathématiques de l'IHÉS 73 (1991), §4.3, printed p. 123, registered as `clozel-1991-selfdual-galois`, uses the Hasse principle for \(H^1\), deduced there from Shapiro's lemma. This file proves the stronger vanishing of all cocycles on finite field covers by Hilbert 90, which in particular makes the Hasse kernel trivial.

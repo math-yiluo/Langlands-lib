@@ -23,7 +23,8 @@ theorem finiteFourierTargetTrait_origin :
   simp [finiteFourierTargetTrait, endTraitToChart, endChartCoordinate]
   rfl
 
-private theorem endTraitToChart_appTop_coordinate (e : FourierEnd) :
+/-- The line coordinate restricts to the uniformizer of the chosen end. -/
+theorem endTraitToChart_appTop_lineCoordinate (e : FourierEnd) :
     (endTraitToChart k e).appTop (lineCoordinate k) =
       (Scheme.ΓSpecIso (.of (endRing k))).inv (endUniformizer k e) := by
   rw [endTraitToChart, Scheme.Hom.comp_appTop, CommRingCat.comp_apply,
@@ -43,7 +44,7 @@ theorem isPullback_puncturedEndToLine_infinity :
   · rw [endTraitToProjectiveLine, Scheme.Hom.comp_preimage, infinityChart_eq,
       ProjectiveLine.infinityChart_preimage_opensRange_affineChart]
     change (endTraitToChart k .infinity) ⁻¹ᵁ (affineLine k).basicOpen (lineCoordinate k) = _
-    rw [Scheme.preimage_basicOpen_top, endTraitToChart_appTop_coordinate, basicOpen_eq_of_affine]
+    rw [Scheme.preimage_basicOpen_top, endTraitToChart_appTop_lineCoordinate, basicOpen_eq_of_affine]
     apply TopologicalSpace.Opens.ext
     exact (PrimeSpectrum.localization_away_comap_range (endField k)
       (endUniformizer k .infinity)).symm

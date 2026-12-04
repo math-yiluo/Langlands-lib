@@ -43,33 +43,37 @@ coefficient action and by the units of \(S_K(K)\).
      \(\sigma(h) \cdot [\sigma(x)] = h \cdot [x]\);
    - multiplying by \(h^{-1}\) and using `D.apartmentMap_smul` gives
      \([n_\sigma \cdot \sigma(x)] = [x]\);
-   - injectivity removes the brackets.
+   - injectivity removes the brackets. The proof of `fixed_of_fixed_translate`
+     makes this cancellation for any injective map into a group action.
 
-   This applies to \(x_0\), because \(h\) fixes \([x_0]\) and
-   \(\sigma(x_0) = x_0\), giving \(n_\sigma \cdot x_0 = x_0\). It applies to
-   \(x_1\), because \(h \cdot [x_1] = y\).
+   The two instances are \(x_0\), because \(h\) fixes \([x_0]\) and
+   \(\sigma(x_0) = x_0\), and \(x_1\), because \(h \cdot [x_1] = y\). Thus both
+   points are fixed by the same composite \(x \mapsto n_\sigma \cdot \sigma(x)\).
 5. **The difference is twisted-fixed.** Write \(x_1 = (x_1 - x_0) + x_0\).
    Then `galoisAction_vadd` and `smul_vadd` rewrite
    \(n_\sigma \cdot \sigma(x_1)\) as
    \(n_\sigma \cdot \sigma(x_1 - x_0) + n_\sigma \cdot x_0\), using the
    translation actions `galoisTranslationAction` and `translationAction`.
-   Since \(n_\sigma \cdot x_0 = x_0\), cancelling \(x_0\) shows that
+   The lemma `fixed_vsub_of_affine_fixed` applies this calculation to the two
+   fixed points of the composite. Cancelling \(x_0\) shows that
    \(x_1 - x_0\) is fixed by every twisted map
-   \(v \mapsto n_\sigma \cdot \sigma(v)\).
+   \(v \mapsto n_\sigma \cdot \sigma(v)\). The lemma
+   `fixed_vsub_of_coefficient_fixed_translates` carries out this argument
+   over a field extension, and the reduction applies it to \(K/F\).
 6. **Split directions.** The second input puts \(x_1 - x_0\) in
    `splitTranslationDirections`.
 7. **Fixing \(y\).** The third input, with \(g = h\) and \(x = x_0\), shows
-   that \(h\) fixes \([(x_1 - x_0) + x_0] = [x_1]\). Hence
-   \(y = h \cdot [x_1] = [x_1]\).
-8. **Conclusion.** For each \(\sigma\), coefficient-fixedness of \(y = [x_1]\)
-   and `galoisQuotientAction_apartmentMap` give
-   \([\sigma(x_1)] = [x_1]\). Injectivity yields \(\sigma(x_1) = x_1\), whose
-   underlying functions agree. So \(x_1\) is the required fixed apartment
-   point with image \(y\).
-
-The proof raises `maxHeartbeats` to 8000000 and
-`synthInstance.maxHeartbeats` to 400000. Elaborating the large base-change
-types of this setting needs the extra budget.
+   that \(h\) fixes \([(x_1 - x_0) + x_0]\).
+8. **Conclusion.** The lemma `exists_fixed_apartmentPoint_of_translate`
+   finishes the proof over a general field extension, and the reduction
+   applies it to \(K/F\). It rewrites \((x_1 - x_0) + x_0 = x_1\)
+   (`vsub_vadd`), so \(h\) fixes \([x_1]\) and
+   \(y = h \cdot [x_1] = [x_1]\). For each \(\sigma\), coefficient-fixedness
+   of \(y = [x_1]\) and `galoisQuotientAction_apartmentMap` give
+   \([\sigma(x_1)] = [x_1]\). Injectivity yields \(\sigma(x_1) = x_1\), and
+   `KPApartmentData.galoisAction_val` turns this into equality of the
+   underlying functions. So \(x_1\) is the required fixed apartment point
+   with image \(y\).
 
 ## Provenance
 

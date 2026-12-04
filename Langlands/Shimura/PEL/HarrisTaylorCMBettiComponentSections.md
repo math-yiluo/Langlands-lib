@@ -1,0 +1,7 @@
+# Sections of the Harris CM Betti local system in the component charts
+
+The component lattice acts on the original coefficient space over `K` by the rational coefficient action of its unique rational lift. On pure tensors, conjugation by the real coefficient operator of `t⁻¹` intertwines the scalar extension of this action with `cmHarrisComponentCoefficient`. The calculation uses the rational-point tensor identity and the unitary conjugation identity.
+
+For an open subset of the complex level, restriction of a section to each slice `(t • y,g)` gives locally constant, lattice-equivariant sections. Conversely, every point above the open belongs to a rational translate of a slice times the finite-adelic level coset. The inverse formula uses the value on the slice and applies the coefficient operator of the translating rational element. The chart homeomorphism determines the component, and the lattice relation on patch overlaps makes the value independent of the patch. Open patches give local constancy, and translation of patches gives the required rational and level equations. The two formulas give the sectionwise linear equivalence.
+
+The double quotient is the one in Harris and Taylor, *The Geometry and Cohomology of Some Simple Shimura Varieties* (2001), §III.1, printed p. 92. The associated local system is the algebraic coefficient construction described in Kottwitz, *On the λ-adic Representations Associated to Some Simple Shimura Varieties* (1992), printed p. 655.

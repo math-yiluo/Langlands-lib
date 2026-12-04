@@ -79,12 +79,6 @@ private theorem eventually_kpNumberFieldTamePlaces (n : ℕ) [NeZero n] :
   · exact Or.inl ⟨v, hv, rfl⟩
   · exact Or.inr ⟨w, rfl⟩
 
-variable {n : ℕ} [NeZero n] (hζ : (primitiveRoots n K).Nonempty)
-
-/-- The arithmetic pairing at each place, with common codomain `rootsOfUnity n K`. -/
-def kpNumberFieldPlacePairing (v : V) : (E v)ˣ →* (E v)ˣ →* rootsOfUnity n K :=
-  (placeSteinbergSymbol hζ v).toPairing
-
 private theorem mem_finitePlaceUnits_of_integral_unit (v : HeightOneSpectrum (𝓞 K))
     (x : (HeightOneSpectrum.adicAbv K v).Completionˣ)
     (hx : x ∈ (O (.inl v)).toSubmonoid.units) : x ∈ finitePlaceUnits v := by
@@ -97,6 +91,14 @@ private theorem mem_finitePlaceUnits_of_integral_unit (v : HeightOneSpectrum (�
     pos_iff_ne_zero.mpr ((map_ne_zero d).mpr x.ne_zero)
   exact (Valuation.mem_unitGroup_iff (HeightOneSpectrum.adicAbv K v).Completion d x).mpr
     (le_antisymm h₁ ((inv_le_one₀ hpos).mp h₂))
+
+section ArithmeticPairing
+
+variable {n : ℕ} [NeZero n] (hζ : (primitiveRoots n K).Nonempty)
+
+/-- The arithmetic pairing at each place, with common codomain `rootsOfUnity n K`. -/
+def kpNumberFieldPlacePairing (v : V) : (E v)ˣ →* (E v)ˣ →* rootsOfUnity n K :=
+  (placeSteinbergSymbol hζ v).toPairing
 
 private theorem kpNumberFieldPlacePairing_integral_units (v : V) (hv : v ∈ kpNumberFieldTamePlaces n)
     (a : (E v)ˣ) (ha : a ∈ (O v).toSubmonoid.units)
@@ -158,5 +160,90 @@ theorem kpNumberFieldAdelicRationalLift_right (g : GeneralLinear r K) :
         (eventually_le_adelicTameLinearLevel O (kpNumberFieldTamePlaces n)
           (eventually_kpNumberFieldTamePlaces n)) g :=
   rfl
+
+end ArithmeticPairing
+
+namespace WeilHilbertSymbol
+
+variable {n : ℕ} [NeZero n] (hζ : (primitiveRoots n K).Nonempty)
+
+/-- The Hilbert pairing of the Kazhdan–Patterson references at each place,
+    with common codomain `rootsOfUnity n K`. It is the inverse of the
+    arithmetic pairing: the arithmetic Artin map of the second argument acts
+    on an `n`-th root of the first. -/
+def kpNumberFieldPlacePairing (v : V) : (E v)ˣ →* (E v)ˣ →* rootsOfUnity n K :=
+  (placeSteinbergSymbol hζ v).toPairing⁻¹
+
+/-- The source pairing is the arithmetic symbol with its arguments exchanged. -/
+theorem kpNumberFieldPlacePairing_apply (v : V) (a b : (E v)ˣ) :
+    kpNumberFieldPlacePairing hζ v a b = placeSteinbergSymbol hζ v b a := by
+  rw [SteinbergSymbol.swap]
+  rfl
+
+private theorem kpNumberFieldPlacePairing_integral_units (v : V) (hv : v ∈ kpNumberFieldTamePlaces n)
+    (a : (E v)ˣ) (ha : a ∈ (O v).toSubmonoid.units)
+    (b : (E v)ˣ) (hb : b ∈ (O v).toSubmonoid.units) : kpNumberFieldPlacePairing hζ v a b = 1 := by
+  rw [kpNumberFieldPlacePairing_apply]
+  rcases v with v | w
+  · exact finitePlaceSteinbergSymbol_units v hζ hv
+      (mem_finitePlaceUnits_of_integral_unit v b hb) (mem_finitePlaceUnits_of_integral_unit v a ha)
+  · exact False.elim hv
+
+/-- The product formula on rational pairs evaluated at all completions,
+    from Hilbert reciprocity with the arguments exchanged. -/
+theorem kpNumberFieldPlacePairing_product (a b : Kˣ) :
+    ∏ᶠ v : V,
+      kpNumberFieldPlacePairing hζ v
+        (Units.map (adeleDiagonalAt O kpNumberFieldAdeleDiagonal v).toMonoidHom a)
+        (Units.map (adeleDiagonalAt O kpNumberFieldAdeleDiagonal v).toMonoidHom b) = 1 := by
+  simp only [kpNumberFieldPlacePairing_apply]
+  exact finprod_placeSteinbergSymbol hζ b a
+
+variable {r : ℕ} (c : ℤ)
+  (hc : ∀ v : KTheory.NumberFieldPlace K,
+    (typeASteinbergProjection r (placeCompletion K v)).ker ≤
+      Subgroup.center (TypeASteinbergGroup r (placeCompletion K v)))
+  (ρ : ∀ v : KTheory.NumberFieldPlace K,
+    (typeASteinbergProjection r (placeCompletion K v)).ker →* rootsOfUnity n K)
+  {J : ∀ v : KTheory.NumberFieldPlace K,
+    Subgroup (Matrix.SpecialLinearGroup (Fin (r + 1)) (placeCompletion K v))}
+  (hJ : ∀ v ∈ kpNumberFieldTamePlaces (K := K) n,
+    J v = integralSpecialLinear (r + 1) (kpNumberFieldIntegralRings v))
+  (s : ∀ v : KTheory.NumberFieldPlace K, J v →* (steinbergPushoutCocycle (hc v) (ρ v)).Extension)
+  (hs : ∀ v (x : J v), (s v x).right = x.val)
+
+/-- The determinant-twisted restricted product on all completions, with
+    supplied integral special-linear splittings at the tame places. -/
+def kpNumberFieldAdelicCocycleData :
+    RestrictedProductCocycleData (adelicTameLinearLevel O (kpNumberFieldTamePlaces n) r) (rootsOfUnity n K) :=
+  steinbergAdelicKPCocycleData O (kpNumberFieldTamePlaces n) hJ (kpNumberFieldPlacePairing hζ)
+    (kpNumberFieldPlacePairing_integral_units hζ) c hc ρ s hs
+
+variable (hcoeff : ∀ v : KTheory.NumberFieldPlace K, ∀ (α : TypeARoot (r + 1))
+    (a b : (placeCompletion K v)ˣ),
+    ρ v (typeASteinbergDefect α a b) = (kpNumberFieldPlacePairing hζ v a b)⁻¹)
+  (hTor : Function.Injective (typeATorusQuotientProjection r K))
+
+/-- The homomorphic lift over the actual rational diagonal. The local
+    torus defects have the inverse-symbol values, and the rational
+    torus-quotient projection supplies descent. -/
+def kpNumberFieldAdelicRationalLift : GeneralLinear r K →*
+    (kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs).cocycle.Extension :=
+  steinbergAdelicKPRationalSplitting O kpNumberFieldAdeleDiagonal (kpNumberFieldTamePlaces n)
+    (eventually_kpNumberFieldTamePlaces n) hJ (kpNumberFieldPlacePairing hζ)
+    (kpNumberFieldPlacePairing_integral_units hζ) c hc ρ s hs n
+    (Nat.cast_ne_zero.mpr (NeZero.ne n))
+    (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property))
+    hcoeff (kpNumberFieldPlacePairing_product hζ) hTor
+
+/-- The projection of this splitting is the diagonal of the rational group. -/
+theorem kpNumberFieldAdelicRationalLift_right (g : GeneralLinear r K) :
+    (kpNumberFieldAdelicRationalLift hζ c hc ρ hJ s hs hcoeff hTor g).right =
+      adelicLinearDiagonal O kpNumberFieldAdeleDiagonal
+        (eventually_le_adelicTameLinearLevel O (kpNumberFieldTamePlaces n)
+          (eventually_kpNumberFieldTamePlaces n)) g :=
+  rfl
+
+end WeilHilbertSymbol
 
 end Langlands.KazhdanPatterson

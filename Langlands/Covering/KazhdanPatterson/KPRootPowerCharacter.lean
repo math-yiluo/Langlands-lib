@@ -22,7 +22,8 @@ variable {F A : Type*} [Field F] [CommGroup A] {r : ℕ}
   (H : Fˣ →* Fˣ →* A) (c : ℤ) (n : ℕ) (hA : ∀ a : A, a ^ n = 1)
   (hσ : ∀ t u : Fin r → Fˣ, σ (diagonalUnits t, diagonalUnits u) = torusPairing H c t u)
 
-private theorem leviEmbedding_singletonLevi_eq_diagonalUnits (t : Fin r → Fˣ) :
+/-- The embedding of the singleton Levi maps a tuple of units to its diagonal matrix. -/
+theorem leviEmbedding_singletonLevi_eq_diagonalUnits (t : Fin r → Fˣ) :
     (singletons r).leviEmbedding F (singletonLevi F t) = diagonalUnits t := by
   apply Units.ext
   rw [BlockShape.leviEmbedding_singletonLevi_val, GeneralLinear.Iwasawa.diagonalUnits_val]

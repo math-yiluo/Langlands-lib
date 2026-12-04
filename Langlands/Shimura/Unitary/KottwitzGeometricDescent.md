@@ -44,3 +44,5 @@ extension integers with the scalars whose images are integral in the closure.
 
 The calculation uses the unramified local model of Kottwitz (1984), §2, and
 the ordinary similitude coordinates of `KottwitzLocalTestDatum`.
+
+`GeometricChart.placeEmbedding_completionMap` gives base-scalar compatibility of each place embedding at positive rank.

@@ -15,15 +15,16 @@ attribute [local instance] trivialCoefficientAction
 
 universe uF uA uV uG
 
-private theorem external_apply_of_scalar {k : ℕ} {Γ : Fin k → Type uG} [∀ i, Group (Γ i)]
-    {W : Fin k → Type uV} [∀ i, AddCommGroup (W i)] [∀ i, Module ℂ (W i)]
-    (ρ : ∀ i, Representation ℂ (Γ i) (W i)) (x : ∀ i, Γ i) (a : Fin k → ℂ)
-    (h : ∀ i v, ρ i (x i) v = a i • v) (v : PiTensorProduct ℂ W) :
-    FiniteTensor.external ρ x v = (∏ i, a i) • v := by
+/-- An external tensor of scalar actions acts by the product of the scalars. -/
+theorem FiniteTensor.external_apply_of_smul {k : ℕ} {Γ : Fin k → Type uG} [∀ i, Group (Γ i)]
+    {V : Fin k → Type uV} [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
+    (ρ : ∀ i, Representation ℂ (Γ i) (V i)) (x : ∀ i, Γ i) (b : Fin k → ℂ)
+    (hb : ∀ i v, ρ i (x i) v = b i • v) (v : PiTensorProduct ℂ V) :
+    FiniteTensor.external ρ x v = (∏ i, b i) • v := by
   induction v using PiTensorProduct.induction_on with
   | smul_tprod t v =>
     simp only [map_smul, FiniteTensor.external_tprod]
-    rw [show (fun i => ρ i (x i) (v i)) = (fun i => a i • v i) from funext (fun i => h i (v i)),
+    rw [show (fun i => ρ i (x i) (v i)) = (fun i => b i • v i) from funext (fun i => hb i (v i)),
       MultilinearMap.map_smul_univ]
     exact smul_comm _ _ _
   | add v w hv hw => simp only [map_add, hv, hw, smul_add]
@@ -86,7 +87,7 @@ theorem exists_scalar_coveredLeviBlockPowerTensor (z : Subgroup.center σ.Extens
   change (coveredLeviPowerTensor B e σ he D ε κ H c m hexp Dᵢ hB V).obj.representation
     (coveredLeviPowerEquiv B e σ (p.projection x)) v = _
   rw [coveredLeviPowerTensor_projection B e σ he D ε κ H c m hexp Dᵢ hB V x]
-  exact external_apply_of_scalar (fun i => (V i).obj.representation) x aᵢ
+  exact FiniteTensor.external_apply_of_smul (fun i => (V i).obj.representation) x aᵢ
     (fun i w => hχ i ⟨(x i).val, hcenter i⟩ w) v
 
 variable (ω ω' : Subgroup.center σ.Extension →* ℂˣ)

@@ -83,7 +83,8 @@ theorem mem_reversedPairs_mul {x y : Equiv.Perm (Fin n)} {a b : Fin n} :
     rw [hlt]
     tauto
 
-/-- The counting identity `|R(xy)| + 2 |R(y) ∩ yR(x)| = |R(y)| + |R(x)|`. -/
+/-- The counting identity `|R(xy)| + 2 |R(y) ∩ y^*R(x)| = |R(y)| + |R(x)|`, where `y^*R(x)` is
+`transportedReversedPairs x y`, the inverse image of `R(x)` under `(a, b) ↦ (y a, y b)`. -/
 theorem card_reversedPairs_mul_add (x y : Equiv.Perm (Fin n)) :
     (reversedPairs (x * y)).card + 2 * (reversedPairs y ∩ transportedReversedPairs x y).card =
       (reversedPairs y).card + (reversedPairs x).card := by
@@ -237,7 +238,8 @@ theorem isInversionRoot_mul_iff
 
 /-! ### Simple reflections -/
 
-/-- The simple reflection exchanging `k` and `k + 1`. -/
+/-- The transposition exchanging `k` and `k'`. It is the simple reflection at `k` when `k'` is
+the successor of `k`. -/
 def simpleReflection (k k' : Fin n) : Equiv.Perm (Fin n) := Equiv.swap k k'
 
 /-- The reversed pairs of a simple reflection. -/

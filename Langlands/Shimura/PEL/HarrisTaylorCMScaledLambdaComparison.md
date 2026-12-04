@@ -161,12 +161,28 @@ Published inputs:
   comparison `(cmGeometricGaloisInverseImageIso U σ).hom` and the inverse image
   of the stage transition `κ`.
 
-### Galois actions and level maps at the stages
+### The stage cohomology at a level
+
+- `cmHarrisGeometricStageCohomology ... degree U k`: the module
+  `H^d(X̄_U, W_k)`, that is `(EtaleDerivedSections.cohomology X̄_U R
+  degree).obj ((cmHarrisGeometricCoefficientSystem ...).obj k)` for the
+  geometric coefficient system at the level `U`.
+- `cmHarrisGeometricStageCohomologyMap ... degree U κ`: for `κ : k ⟶ k'`, the
+  map `H^d(X̄_U, W_k) ⟶ H^d(X̄_U, W_k')` of the stage transition, that is the
+  map of `(cmHarrisGeometricCoefficientSystem ...).map κ` under the same
+  cohomology functor.
+
+### Galois actions and level maps on the stage cohomology
 
 - `cmHarrisScaledGaloisCohomologyAction_obj_ρ` and `_map_hom`: the Galois
   action at `(X, k)` and the map of an arrow of scaled levels and stages, as
   cohomological pullbacks with coefficients. They specialize the generic
-  `CoefficientDiagram.cohomologyAction_obj_ρ` and `_map_hom`.
+  `CoefficientDiagram.cohomologyAction_obj_ρ` and `_map_hom` to the
+  coefficient diagram `cmHarrisScaledGeometricGaloisCoefficientDiagram` written
+  with the twice eta-expanded premise `preservation` (see "Lean notes"), and
+  pass to the stated form by `Eq.ndrec` along `rfl`. For `_map_hom` the
+  identity arrow of the one-object Galois category is first written as the
+  arrow of `(1 : Galois)`.
 - `cmHarrisScaledGaloisCohomologyAction_obj_ρ_eq`: at every scaled level `X`,
   stage `k` and `σ`, the action of `σ` on `H^d(X̄_U, W_k)` over scaled levels
   equals the action at the level `U` from
@@ -180,8 +196,19 @@ Published inputs:
   using `cmGeometricGaloisInverseImageIso_one`,
   `cohomologyPullbackWithCoefficients_nsmul` and
   `cohomologyPullbackWithCoefficients_id`.
+- `cmHarrisScaledGaloisCohomologyAction_map_id_prod_hom ... degree Z κ`: at a
+  scaled level `Z`, for `κ : k ⟶ k'`, the map of `((𝟙 Z).op, κ)` on the stage
+  cohomology is `cmHarrisGeometricStageCohomologyMap ... degree Z.level κ`.
+  The equation is stated with `@Eq` in the type of maps from
+  `cmHarrisGeometricStageCohomology ... degree Z.level k` to the same at `k'`,
+  with the premise passed as `@preservation`. The proof applies
+  `_map_sameLevel` at `⟨Z.level, Z.scale⟩` to the identity, `c = 1`, using
+  `cmHarrisTransportSheafMap_id_le`, and transports the result along
+  `rfl : ⟨Z.level, Z.scale⟩ = Z`.
 
 ### The identifications
+
+Below, `N_X` is `cmHarrisScaledStageNatIso D C @preservation ... degree X`.
 
 - `cmHarrisScaledStageIso ... degree X k`: the isomorphism in
   `Action (ModuleCat R) Galois` from the scaled-level action at `(X, k)` to the
@@ -190,39 +217,90 @@ Published inputs:
 - `cmHarrisScaledStageNatIso ... degree X`: the natural isomorphism, in the
   stage, from `(Functor.curry.obj (cmHarrisScaledGaloisCohomologyAction ...
   degree)).obj (op X)` to `cmHarrisGeometricGaloisCohomologyAction ... X.level
-  ... degree`, with components `cmHarrisScaledStageIso`. Naturality is
-  `_map_sameLevel` for `f = 𝟙 X`, `c = 1`, compared with
+  ... degree`. Its components are `cmHarrisScaledStageIso D C @preservation ...
+  degree X k`: the premise is passed as `@preservation`, which is definitionally
+  equal to the eta-expanded form that `preservation` elaborates to. Naturality
+  is `_map_id_prod_hom` at `X`, compared with
   `cmHarrisGeometricGaloisCohomologyAction_map_hom`.
 - `cmHarrisScaledStageNatIso_hom_app_hom` and `_inv_app_hom` (`rfl`): the
-  underlying maps of the components are identities.
+  underlying maps of the components of `N_X` and `N_X⁻¹` are identities. The
+  statements are `@Eq (H^d(X̄_U, W_k) ⟶ H^d(X̄_U, W_k)) ((N_X).hom.app k).hom
+  (𝟙 _)` and the same with `inv`.
 - `cmHarrisScaledStageNatIso_conj_app_hom`: for `f : X ⟶ Y`, the stage-`k`
   component of `N_Y⁻¹ ≫ (curry ...).map f.op ≫ N_X` has the underlying map of
   `(f.op, 𝟙 k)`.
 - `cmHarrisScaledStageNatIso_conj_sameLevel`: for `f : ⟨U, s⟩ ⟶ ⟨U, s'⟩` with
   identity tower maps and transport maps `c` times the stage transitions,
   `N_{⟨U, s'⟩}⁻¹ ≫ (curry ...).map f.op ≫ N_{⟨U, s⟩} = c • 𝟙`.
+
+### The stage diagrams
+
+- `cmHarrisScaledStageDiagrams ... degree`: the functor
+  `Functor.curry.obj (cmHarrisScaledGaloisCohomologyAction ... degree)` of the
+  scaled level, whose value at `X` is the diagram of the cohomology actions at
+  the stages over `X`.
+- `cmHarrisScaledStageDiagram ... degree X`: its value
+  `(cmHarrisScaledStageDiagrams ... degree).obj (op X)`.
+- `cmHarrisScaledStageDiagramIso ... degree X`: the identification
+  `cmHarrisScaledStageNatIso ... degree X`, with the type
+  `cmHarrisScaledStageDiagram D C @preservation ... degree X ≅
+  cmHarrisGeometricGaloisCohomologyAction D C @preservation ... X.level ...
+  degree`.
+
+### The identifications of the `λ`-adic cohomology
+
+Below, `Λ_* = baseChangeActionFunctor (K := F) (O := R) (L := K_λ)` is the
+extension of scalars from `R` to `K_λ`, and `lim` is the limit functor on
+diagrams `ℕᵒᵖ ⥤ Action (ModuleCat R) (Field.absoluteGaloisGroup F)`, with the
+ring structure of `R` written as `CommRing.toRing` of `Pi.commRing`. These are
+the functors that `cmHarrisScaledLambdaCohomology` and
+`cmHarrisLambdaCohomology` apply.
+
 - `cmHarrisScaledLambdaComparison ... l degree X`: the isomorphism `ψ_X` from
   `(cmHarrisScaledLambdaCohomology ... l degree).obj (op X)` to
-  `cmHarrisLambdaCohomology ... X.level ... l degree`. It is
-  `baseChangeActionFunctor.mapIso (lim.mapIso (cmHarrisScaledStageNatIso ...
-  degree X))`.
-- `cmHarrisScaledLambdaCohomology_map`, `cmHarrisScaledLambdaComparison_hom`
-  and `_inv` (`rfl`): the map of `f` on the scaled `λ`-adic cohomology, `ψ_X`
-  and `ψ_X⁻¹` as extensions of scalars of limits.
+  `cmHarrisLambdaCohomology ... X.level ... l degree`. Its value is
+  `Λ_*.mapIso (lim.mapIso (cmHarrisScaledStageDiagramIso ... degree X))`, with
+  the source and target objects of both `mapIso` given explicitly as limits of
+  `cmHarrisScaledStageDiagram ... degree X` and of the fixed-level diagram.
+  Unfolding `cmHarrisScaledStageDiagramIso` shows that the value is
+  definitionally equal to `baseChangeActionFunctor.mapIso (lim.mapIso
+  (cmHarrisScaledStageNatIso ... degree X))`.
+- `cmHarrisScaledLambdaCohomology_map` (`rfl`): for `f : X ⟶ Y`,
+  `(cmHarrisScaledLambdaCohomology ... l degree).map f.op =
+  Λ_*.map (lim.map ((cmHarrisScaledStageDiagrams D C P₂ ... degree).map
+  f.op))`, where `P₂` is the twice eta-expanded premise (see "Lean notes").
+- `cmHarrisScaledLambdaComparison_hom` and `_inv` (`rfl`): writing
+  `ψ = cmHarrisScaledLambdaComparison D C @preservation ... l degree`,
+  `(ψ X).hom = Λ_*.map (lim.map (cmHarrisScaledStageDiagramIso ... degree
+  X).hom)`, and the same with `inv`.
 
 ### The transport maps and the three laws
 
 Write `T(f) = cmScaledTransport D ρ p G O ψ f = (ψ Y).inv ≫ G.map f.op ≫
 (ψ X).hom` for `G = cmHarrisScaledLambdaCohomology ... l degree`,
 `O = fun U => cmHarrisLambdaCohomology ... U ... l degree` and
-`ψ = cmHarrisScaledLambdaComparison ... l degree`.
+`ψ = cmHarrisScaledLambdaComparison D C @preservation ... l degree`. All the
+statements below use this `ψ`, and `N_X` as in "The identifications".
 
 - `cmScaledTransport_cmHarrisScaledLambdaComparison`: `T(f)` is
   `baseChangeActionFunctor.map (lim.map (N_Y⁻¹ ≫ (curry ...).map f.op ≫ N_X))`.
+  The proof first rewrites `T(f)` with `cmScaledTransport`, `_hom`, `_inv`,
+  `cmHarrisScaledLambdaCohomology_map` and `Functor.map_comp` into
+  `Λ_*.map (lim.map (I_Y⁻¹ ≫ (cmHarrisScaledStageDiagrams D C P₂ ...).map f.op
+  ≫ I_X))`, with `I_X = cmHarrisScaledStageDiagramIso ... degree X`. It then
+  passes to the stated form by `Eq.ndrec` along `rfl : P₂ = @preservation`, for
+  the motive that writes the right-hand side with `cmHarrisScaledStageNatIso`
+  and `Functor.curry.obj (cmHarrisScaledGaloisCohomologyAction ...)` at the
+  premise `π`.
+- `baseChangeActionFunctor_lim_map_eq_nsmul_id ... M a c ha`: for a diagram
+  `M : ℕᵒᵖ ⥤ Action (ModuleCat R) (Field.absoluteGaloisGroup F)` and
+  `a : M ⟶ M` with `a = c • 𝟙 M`, `Λ_*.map (lim.map a) = (c : K_λ) • 𝟙`. The
+  proof uses `lim_map_nsmul_id` and the additivity of extension of scalars.
 - `cmScaledTransport_cmHarrisScaledLambdaComparison_of_conj`: if
   `N_{⟨U, s'⟩}⁻¹ ≫ (curry ...).map f.op ≫ N_{⟨U, s⟩} = c • 𝟙`, then
-  `T(f) = (c : K_λ) • 𝟙`. The proof uses `lim_map_nsmul_id` and the
-  additivity of extension of scalars.
+  `T(f) = (c : K_λ) • 𝟙`. The proof composes the previous transport formula
+  with `baseChangeActionFunctor_lim_map_eq_nsmul_id` for the fixed-level
+  diagram at `U`.
 - `cmHarrisScaledLambdaComparison_raise ... l degree :
   CMScaledTransportRaise D ρ p K_λ G O ψ`: `T(CMScaledLevel.raise U h) =
   (ℓ : K_λ) ^ (n' - n) • 𝟙` for `h : n ≤ n'`. It follows from
@@ -233,21 +311,30 @@ Write `T(f) = cmScaledTransport D ρ p G O ψ f = (ψ Y).inv ≫ G.map f.op ≫
   `f : Y ⟶ Y` lies in `Y.level`, then `T(f) = 𝟙`. It follows from
   `cmSchemeTower_map_eq_id_of_mem`, `cmGeometricSchemeTower_map_eq_id_of_mem`,
   `cmHarrisTransportSheafMap_eq_of_mem` and `_conj_sameLevel` with `c = 1`.
-- `cmHarrisScaledLambdaComparison_shift ... l degree :
-  CMScaledTransportShift D ρ p G O ψ`: `T(CMScaledLevel.Hom.shift f k) = T(f)`.
-  The proof does not use a separate law for shifts. The morphisms
+- `cmScaledTransportShift_of_raise`: for any preadditive category `𝒞` that is
+  linear over a field `Λ`, any functor `G : (CMScaledLevel D ρ p)ᵒᵖ ⥤ 𝒞`,
+  objects `O` and isomorphisms `ψ X : G.obj (op X) ≅ O X.level`, if
+  `(ℓ : Λ) ≠ 0` and `CMScaledTransportRaise D ρ p Λ G O ψ` holds, then
+  `CMScaledTransportShift D ρ p G O ψ` holds. The morphisms
   `raise ≫ shift f k` and `f ≫ raise` are equal, so by `cmScaledTransport_comp`
   and the raise law `ℓ ^ k • T(shift f k) = ℓ ^ k • T(f)`. Then `ℓ ^ k ≠ 0` in
-  the field `K_λ` cancels the factor.
+  `Λ` cancels the factor.
+- `cmHarrisScaledLambdaComparison_shift ... l degree :
+  CMScaledTransportShift D ρ p G O ψ`: `T(CMScaledLevel.Hom.shift f k) = T(f)`.
+  The proof does not use a separate law for shifts: it is
+  `cmScaledTransportShift_of_raise` applied to the raise law and to
+  `harrisCoefficientPrime_ne_zero_completion` (`ℓ ≠ 0` in the field `K_λ`).
 
 ## Lean notes
 
-The module sets `maxHeartbeats` to 800,000 for the whole file. It uses the
+The module sets `maxHeartbeats` to 400,000 for the whole file. It uses the
 options `backward.isDefEq.respectTransparency false`,
 `backward.isDefEq.respectTransparency.types false` and
 `backward.defeqAttrib.useBackward true`, as the published modules it builds on
 do, together with `quotPrecheck false` for its local notations and
-`autoImplicit false`. The unused-variables linter is switched off for
+`autoImplicit false`. The local notations that pass named arguments or name
+later variables are declared under `set_option hygiene false`. The
+unused-variables linter is switched off for
 `cmHarrisScaledGeometricGaloisCoefficientDiagram_map_eq` only: its instance
 binder `hE` is used implicitly by the statement and passed by name at the call
 site. The stage objects of the scaled and fixed-level actions are
@@ -255,6 +342,33 @@ definitionally equal, but checking that by unfolding is very expensive. The
 equivariance proofs therefore state their equations with `@Eq` in the type of
 maps of `H^d(X̄_U, W_k)` and compare Galois actions through the proved
 equations above, not by `rfl`.
+
+The premise `preservation : pullbackTensorComparisonIsIsoStatement` is a
+proposition `∀ {X Y} (f : X ⟶ Y), ...` with implicit binders. Written as an
+argument, `preservation` elaborates to its eta-expansion
+`fun {X Y} => preservation (X := X) (Y := Y)`; written `@preservation`, it is the
+variable itself. Unfolding a definition that was applied to one of these forms
+expands it once more, so `cmHarrisScaledLambdaCohomology` unfolds to the stage
+diagrams at the twice eta-expanded premise `P₂ = fun {X Y} => (fun {X Y} =>
+@preservation X Y) (X := X) (Y := Y)` (the local notation `pres₂`). All these
+forms are definitionally equal by eta. Where the module does not simply write
+`preservation`, it uses the following forms:
+
+- `@preservation` in the components of `cmHarrisScaledStageNatIso`, in
+  `cmHarrisScaledGaloisCohomologyAction_map_id_prod_hom`, in `N_X` in
+  `cmHarrisScaledStageNatIso_hom_app_hom`, `_inv_app_hom`, `_conj_app_hom` and
+  `_conj_sameLevel`, in the type of `cmHarrisScaledStageDiagramIso`, and in
+  `ψ` in `cmHarrisScaledLambdaComparison_hom`, `_inv` and the statements of the
+  transport section;
+- `P₂` in `cmHarrisScaledLambdaCohomology_map`, in the first step of the
+  transport formula, and in the specializations behind `_obj_ρ` and
+  `_map_hom`.
+
+The value of `cmHarrisScaledLambdaComparison` and the right-hand sides of
+`cmHarrisScaledLambdaComparison_hom` and `_inv` write `preservation`.
+
+The proofs move between the forms by `Eq.ndrec` along `rfl`, with the motive
+abstracting the premise.
 
 ## Provenance
 

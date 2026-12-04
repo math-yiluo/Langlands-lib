@@ -224,6 +224,45 @@ pair at `v₀`. This computation is `calibratedTraceExtraction`, which
 `normOneFinitePlaceDecomposition_symm_fst` identifies the local components
 of the rational points with the projections used in the transport.
 
+### Implementation
+
+Multiplicity one on the cuspidal space of `W` (two isomorphic irreducible
+closed summands are equal) is the private theorem
+`weilCuspidalMultiplicityForSphericalComparison`, the second component of
+`weilCuspidalSpectralTransport`. It is proved by the private theorem
+`weilCuspidalMultiplicityOne`, which has the same statement and is used in
+`rationalPointwise_of_globalTraceInputs`.
+
+`weilCuspidalMultiplicityOne` and `rationalPointwise_of_globalTraceInputs`
+are elaborated in the sections `SphericalComparison` and
+`SphericalAssembly`. There `AffineWeil.groupScheme` is locally irreducible,
+and two private theorems are local instances: `sphericalWeilAffine` (the
+underlying scheme of `cyclicWeilGroup K L n` is affine) and
+`sphericalWeilFiniteType` (its structure morphism is locally of finite type),
+both proved by instance search before the definition is made irreducible.
+So the instance arguments in the statement of `weilCuspidalMultiplicityOne`
+are these two theorems. `weilCuspidalMultiplicityForSphericalComparison` is
+stated between the two sections, with the instances that the global search
+finds; the two statements differ only in these proofs of propositions.
+
+In `rationalPointwise_of_globalTraceInputs` the large Library theorems whose
+types are named propositions (`rationalNormPairCentralizers`,
+`rationalCutoffTestSelection`, `fixedLevelCuspidalTraceClass`,
+`ordinaryTensorCalibrationTrace`, `cuspidalSphericalTraceComparison`,
+`calibratedSingleOrbitSmoothingTrace`) are first introduced as hypotheses
+and their propositions unfolded (`unfold … at`). They, and
+`uniformConcordantSmoothingMoments`, are then applied to their arguments
+in groups, with instance arguments from `cyclicComparisonMeasureSetup`
+passed explicitly. The local tactic `reducibly` runs such a step with
+unification restricted to reducible definitions and instances
+(`with_reducible_and_instances`, with
+`backward.isDefEq.respectTransparency` set). For the premise of
+`cuspidalSphericalTraceComparison` that factors each upper finite test into
+its factor at `v₀` and the common exterior, the evaluation given by
+`weilPlaceTensorTest_finite_eq_local_mul_exterior` is unfolded through
+`upperTraceTest` (`dsimp only`) and then matched with the premise in this
+restricted form.
+
 ## Sources
 
 The argument is the global proof of the fundamental lemma by the simple

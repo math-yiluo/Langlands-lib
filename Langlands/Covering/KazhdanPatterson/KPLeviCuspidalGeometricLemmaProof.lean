@@ -104,12 +104,30 @@ theorem kpLeviInduction_conjugation_full_iso {I B J : Finset (Fin (r - 1))} (hBJ
 end FullInduction
 
 set_option maxHeartbeats 2400000 in
-/-- **Bernstein–Zelevinsky 2.12–2.13 for cuspidal representations of covered standard Levis.**
-The normalized Jacquet module `r^K_J (i^K_I ρ)` of a cuspidal `ρ` has a finite filtration whose
-grades are the conjugates of `ρ` by lifts of permutations conjugating `M̃_I` onto `M̃_J`, the
-inductions `i^J_{J'}` of conjugates of `ρ` from proper standard Levis `M̃_{J'}`, or zero. -/
-theorem kpLeviCuspidalGeometricLemma : KPLeviCuspidalGeometricLemmaStatement.{u} := by
-  intro F _ _ _ _ r n σ D hn I J K hIK hJK ρ hρ
+/-- The cuspidal geometric filtration indexed by the minimal permutation representatives.
+A surviving grade is the relative induction of the conjugate by its specified representative.
+The remaining grades vanish. -/
+theorem kpLeviCuspidalGeometricGrades
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F] {r n : ℕ}
+    (σ : CentralTwoCocycle (GeneralLinear r F) (rootsOfUnity n F))
+    (D : LocalSplitData (projection σ)) (hn : (n : F) ≠ 0)
+    {I J K : Finset (Fin (r - 1))} (hIK : I ⊆ K) (hJK : J ⊆ K)
+    (ρ : letI : TopologicalSpace σ.Extension := D.topology;
+      SmoothRep.{0, u, u} ℂ (kpStandardLevi σ I))
+    (hρ : IsKPStandardCuspidal σ D hn I ρ) :
+    letI : TopologicalSpace σ.Extension := D.topology
+    letI : IsTopologicalGroup σ.Extension := D.isTopologicalGroup
+    ∃ (m : ℕ) (s : ObjectRepFiltration
+        ((kpLeviJacquet.{u, u} σ D hn hJK).obj
+          ((kpLeviInduction.{u, u} σ D hn hIK).obj ρ)).obj m)
+      (e : Fin m ≃ KPLeviMinimalReps I J K),
+      (∀ (i : Fin m) (hs : BlocksInto I J (e i).val),
+        Nonempty (s.smoothGradedObject i ≅
+          (kpLeviInduction.{u, u} σ D hn (conjugateRoots_subset hs)).obj
+            ((conjugationFunctor (kpPermutationLift σ (e i).val)
+              (kpLeviRepresentative_conjugation σ (e i) hs)).obj ρ))) ∧
+      (∀ i : Fin m, ¬ BlocksInto I J (e i).val → Subsingleton (s.smoothGradedObject i)) := by
   classical
   let : TopologicalSpace σ.Extension := D.topology
   have : IsTopologicalGroup σ.Extension := D.isTopologicalGroup
@@ -194,6 +212,28 @@ theorem kpLeviCuspidalGeometricLemma : KPLeviCuspidalGeometricLemmaStatement.{u}
         (hρ _ (vanishingRoots_ssubset hs)))
     let : Subsingleton (s₀.gradedRepresentation i) := hsub
     exact (ObjectRepFiltration.compGradedEquiv s₀ f i).toLinearEquiv.injective.subsingleton
+  exact ⟨m, s, e, hsurv, hvan⟩
+
+set_option maxHeartbeats 2400000 in
+/-- **Bernstein–Zelevinsky 2.12–2.13 for cuspidal representations of covered standard Levis.**
+The normalized Jacquet module `r^K_J (i^K_I ρ)` of a cuspidal `ρ` has a finite filtration whose
+grades are the conjugates of `ρ` by lifts of permutations conjugating `M̃_I` onto `M̃_J`, the
+inductions `i^J_{J'}` of conjugates of `ρ` from proper standard Levis `M̃_{J'}`, or zero. -/
+theorem kpLeviCuspidalGeometricLemma : KPLeviCuspidalGeometricLemmaStatement.{u} := by
+  intro F _ _ _ _ r n σ D hn I J K hIK hJK ρ hρ
+  classical
+  let : TopologicalSpace σ.Extension := D.topology
+  have : IsTopologicalGroup σ.Extension := D.isTopologicalGroup
+  have : LocallyCompactSpace (GeneralLinear r F) :=
+    LocalFieldTopology.generalLinear_locallyCompactSpace F r
+  have : NonarchimedeanGroup (GeneralLinear r F) :=
+    LocalFieldTopology.generalLinear_nonarchimedean F r
+  have : LocallyCompactSpace σ.Extension := D.locallyCompactSpace
+  have : NonarchimedeanGroup σ.Extension := D.nonarchimedeanGroup
+  let levi := kpStandardLevi σ
+  let parabolic := kpStandardParabolic σ
+  let dP := kpStandard_isSemidirectDecomposition_of_subset σ D hn hIK
+  obtain ⟨m, s, e, hsurv, hvan⟩ := kpLeviCuspidalGeometricGrades σ D hn hIK hJK ρ hρ
   let full : Finset (Fin m) := Finset.univ.filter
     (fun i => BlocksInto I J (e i).val ∧ conjugateRoots I (e i).val = J)
   let g : Fin m → σ.Extension := fun i => kpPermutationLift σ (e i).val

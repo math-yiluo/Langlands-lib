@@ -33,3 +33,5 @@ subgroups \(H_\beta\) of blockwise matrices whose determinants are
 \(n\)-th powers (printed p. 1064) and the tensor (4.8) built from
 Corollary 4.7 (printed pp. 1065–1066). It is applied to the central
 block scalars in the Jacquet modules of Proposition 7.2.
+
+The external-tensor scalar formula is `FiniteTensor.external_apply_of_smul`. [Central characters of tensor products](MetaplecticTensorProductCentralCharacter.md)

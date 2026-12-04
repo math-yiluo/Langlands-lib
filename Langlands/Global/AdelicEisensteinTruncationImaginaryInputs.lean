@@ -63,10 +63,13 @@ theorem eisensteinTruncationImaginaryInputs : EisensteinTruncationImaginaryInput
 
 /-- `LocalTruncatedEisensteinFamilyUniformAsymptoticsStatement` supplies, at one suitable
 maximal Iwasawa compact, the uniform pairing asymptotics for compact sets of imaginary
-parameter pairs with equal central components. It also supplies joint almost-everywhere
-strong measurability and locally uniform fibrewise `L²` bounds for the deeply truncated
-holomorphic families on the norm-one quotient. The published reduction adds the truncation
-projection property. The standard packet limit then applies to both families. -/
+parameter pairs with equal central components; the exponential error bound is asserted at
+those pairs where every coroot denominator of the finite main term is nonzero. Separately, for
+compact sets of spectral parameters in the domain of holomorphy and truncation parameters
+beyond a threshold, it supplies joint almost-everywhere strong measurability and locally uniform
+fibrewise `L²` bounds for the truncated holomorphic families on the norm-one quotient. The
+reduction `localTruncatedEisensteinFamilyUniformInnerProduct_of_asymptotics` adds the
+truncation projection property. The standard packet limit then applies to both families. -/
 theorem eisensteinTruncationImaginaryInputs_of_uniformAsymptotics
     (hAsym : LocalTruncatedEisensteinFamilyUniformAsymptoticsStatement) :
     EisensteinWeakBruhatConstantTermStatement ∧

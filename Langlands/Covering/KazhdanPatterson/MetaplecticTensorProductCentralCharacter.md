@@ -25,3 +25,5 @@ intersection, so `exists_smoothCharacter_of_tensor_products` extends it to a
 smooth character on the ambient cover trivial on the determinant-power
 preimage. This follows the determinant character comparison in Kaplan, Lapid
 and Zou, Remark 4.4 and (4.8). [Journal article](https://doi.org/10.1090/ert/659)
+
+`FiniteTensor.external_apply_of_smul` gives the scalar on an external tensor product as the product of the scalars on its factors.

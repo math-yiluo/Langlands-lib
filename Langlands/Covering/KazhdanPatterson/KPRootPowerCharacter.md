@@ -90,3 +90,5 @@ determinant twist and open-splitting topology. See §I.1, pp. 57–59 (PDF
 pp. 24–26), for the torus centre, inducing character and power pullback, and
 §I.2, pp. 62 and 71 (PDF pp. 29 and 38), for the root and exceptional
 characters. [DOI 10.1007/BF02698770](https://doi.org/10.1007/BF02698770)
+
+`leviEmbedding_singletonLevi_eq_diagonalUnits` identifies the singleton block embedding with the diagonal matrix of the given units.

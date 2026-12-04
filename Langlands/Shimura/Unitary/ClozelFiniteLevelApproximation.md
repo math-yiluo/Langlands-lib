@@ -1,0 +1,7 @@
+# Finite-level approximation on the intermediate group
+
+Let the datum have Harris charts in the signature range (rank \(n\ge 3\), or a real embedding of the totally real field other than the distinguished one); this makes the product of the intermediate group with an open finite level open. For a continuous function on Clozel's intermediate group and a compact subset of that group, there is a continuous extension to the full group approximating the given function uniformly on the compact subset. The extension has a compact open finite level and preserves every left scalar covariance relation under intermediate elements.
+
+The uniform translation estimate determines an identity neighborhood in the intermediate group. The compact open basis at the finite adeles gives a level whose intersection with the intermediate group lies in that neighborhood. This intersection is compact because the intermediate group is closed. Probability Haar averaging gives an invariant function on the intermediate group with the specified error bound. Extension across the compact level and by zero on the complement of the open product gives the assertion.
+
+The construction is a derived fixed-level approximation on the intermediate group of Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, §5.2, (5.15), printed p. 137. Clozel's own proof of Lemma 5.6 (printed p. 138) takes a different route: it extends the unitary action to the intermediate group by (5.16), induces to the similitude group and applies Mackey reciprocity.

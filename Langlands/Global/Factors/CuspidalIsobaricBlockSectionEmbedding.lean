@@ -12,8 +12,7 @@ set_option autoImplicit false
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option Elab.async false
-set_option maxHeartbeats 420000
-set_option synthInstance.maxHeartbeats 75000
+set_option maxHeartbeats 400000
 
 universe u uQ
 
@@ -51,6 +50,14 @@ private theorem isSmooth_of_equiv_to
   refine ⟨K, fun g => e.injective ?_⟩
   exact (e.toIntertwiningMap.isIntertwining _ _ g.val a).trans (hK g)
 
+/-- A vector on which every member of a jointly injective family of linear maps
+vanishes is zero. -/
+private theorem eq_zero_of_evaluation_injective
+    {K X W : Type*} [AddCommMonoid X] [Module ℂ X] [AddCommMonoid W] [Module ℂ W]
+    (e : K → X →ₗ[ℂ] W) (he : Function.Injective (fun x k => e k x)) (x : X)
+    (hx : ∀ k, e k x = 0) : x = 0 :=
+  he (funext fun k => (hx k).trans (map_zero (e k)).symm)
+
 variable {F : Type u} [Field F] [NumberField F] [CompactSpace (AdeleQuotient F)]
 variable {r k : ℕ} {m : Fin k → ℕ} (hm : ∑ i, (m i + 1) = r + 1)
 variable {T : ∀ i, CuspidalOperatorRealization F (m i)}
@@ -80,6 +87,18 @@ private local instance (j : ℕ) : AddCommGroup (StableAutomorphicFunctions F j)
 private local instance {j : ℕ} (V : OperatorRealization F j) : AddCommGroup V.Space := Submodule.addCommGroup _
 private local instance : AddCommGroup (FiniteSmoothRealizedSections F B S) := Submodule.addCommGroup _
 private local instance : AddCommGroup (smoothCompactFiniteSections F B S) := Submodule.addCommGroup _
+
+/- No instance found for the declarations of this section passes through the ring and
+algebra structures of a tensor product or through the two maps-class paths below; with
+them switched off the search finds the same instances without exploring those branches. -/
+section
+
+attribute [-instance] PiTensorProduct.instAddCommMonoidWithOne
+  PiTensorProduct.instNonUnitalNonAssocSemiring PiTensorProduct.instNonAssocSemiring
+  PiTensorProduct.instNonUnitalSemiring PiTensorProduct.instSemiring PiTensorProduct.instAlgebra
+  PiTensorProduct.instRing PiTensorProduct.instCommSemiring PiTensorProduct.instCommRing
+  NonUnitalAlgSemiHomClass.toDistribMulActionSemiHomClass
+  MulSemiringActionSemiHomClass.toDistribMulActionSemiHomClass
 private local instance (i : Fin k) : AddCommGroup (BlockInducedReferences.BlockCoefficients D i) :=
   DirectLimit.instAddCommGroupOfAddMonoidHomClass
 private local instance (i : Fin k) : Module ℂ (BlockInducedReferences.BlockCoefficients D i) :=
@@ -88,6 +107,7 @@ private local instance : AddCommGroup FiniteCoeff := groupedFiniteCoefficientGro
 private local instance : Module ℂ FiniteCoeff := PiTensorProduct.instModule
 
 include hr hc in
+set_option linter.unusedSectionVars false in
 private theorem exists_blockOperatorTensorEmbedding_of_evaluations
     {Af : Type u} [AddCommGroup Af] [Module ℂ Af] (ρ : Representation ℂ Gf Af)
     (ef : Gf → Af →ₗ[ℂ] FiniteCoeff) (hρ : IsSmooth ρ)
@@ -96,12 +116,12 @@ private theorem exists_blockOperatorTensorEmbedding_of_evaluations
     (hs : Function.Injective (fun a : Af => fun l : Kf => ef l.val a)) :
     ∃ j : Representation.IntertwiningMap
       (originalOrderTensorOperatorAction real complex ρ).toMonoidHom
-      (blockSectionOperatorAction F r B S 0).toMonoidHom, Function.Injective j := by
-  have hsep (a : Af) (ha : ∀ l : Kf, ef l.val a = 0) : a = 0 :=
-    hs (funext fun l => (ha l).trans (map_zero (ef l.val)).symm)
+      (blockSectionOperatorAction F r B S 0).toMonoidHom, Function.Injective j :=
+  let hsep := @eq_zero_of_evaluation_injective ↥Kf Af FiniteCoeff _ _ _ _
+    (fun l => ef l.val) hs
   let j := @cuspidalBlockOperatorTensorEmbedding F _ _ _ r k m hm T P h real complex hr hc
     Af _ _ ρ ef hρ hfr hleft hsep
-  exact ⟨j.val, j.property⟩
+  ⟨j.val, j.property⟩
 
 private def EvaluationBlockEmbeddingStatement : Prop :=
   ∀ {Af : Type u} [AddCommGroup Af] [Module ℂ Af] (ρ : Representation ℂ Gf Af)
@@ -117,16 +137,14 @@ private def EvaluationBlockEmbeddingStatement : Prop :=
 include h hr hc in
 set_option linter.all false in
 private theorem exists_blockOperatorTensorEmbedding_of_evaluation :
-    EvaluationBlockEmbeddingStatement hm P real complex := by
-  intro Af _ _ ρ hρ ev
-  refine @exists_blockOperatorTensorEmbedding_of_evaluations F _ _ _ r k m hm T P h
-    real complex hr hc Af _ _ ρ ev.evaluate hρ ?_ ?_ ?_
-  · exact ev.right
-  · let translate (z : FullLevi F B) (d : FiniteLevi F B) := z * leviPair F B 1 d
-    let pairing := @groupedCoefficientEvaluation F _ _ _ r k m hm T P h
-    let shift := @groupedFiniteLevi_scalar F _ _ _ r k m hm T P h
-    exact finiteEvaluation_scalarParabolic ev pairing translate shift
-  · exact ev.compact_injective
+    EvaluationBlockEmbeddingStatement hm P real complex :=
+  fun {Af} _ _ ρ hρ ev =>
+    @exists_blockOperatorTensorEmbedding_of_evaluations F _ _ _ r k m hm T P h
+      real complex hr hc Af _ _ ρ ev.evaluate hρ ev.right
+      (finiteEvaluation_scalarParabolic ev (@groupedCoefficientEvaluation F _ _ _ r k m hm T P h)
+        (fun (z : FullLevi F B) (d : FiniteLevi F B) => z * leviPair F B 1 d)
+        (@groupedFiniteLevi_scalar F _ _ _ r k m hm T P h))
+      ev.compact_injective
 
 set_option linter.all false in
 private theorem referenceEmbedding_of_equiv
@@ -156,20 +174,25 @@ private abbrev referenceLocalAction (v : FinitePlace F) :
     Representation ℂ (FiniteLocalGL F n v) (referenceLocalSpace hm P v) :=
   (padicField v).canonicalNormalizedProductInduced B (finiteBlockAction P v)
 
-private local instance (v : FinitePlace F) : AddCommGroup (referenceLocalSpace hm P v) :=
-  inferInstance
-private local instance (v : FinitePlace F) : Module ℂ (referenceLocalSpace hm P v) :=
-  inferInstance
+/-- The module structures of the local factors of a restricted tensor product, read off
+from a set of its elements. -/
+private abbrev factorModule {V : FinitePlace F → Type u} {g : ∀ v, AddCommGroup (V v)}
+    {mod : ∀ v, Module ℂ (V v)} {E : Finset (FinitePlace F)} {e : ∀ v, V v}
+    (_ : Set (@RestrictedTensor.Space ℂ _ (FinitePlace F) V g mod E e))
+    (v : FinitePlace F) : @Module ℂ (V v) _ (@AddCommGroup.toAddCommMonoid _ (g v)) :=
+  mod v
 
-set_option synthInstance.maxHeartbeats 150000 in
+private local instance (v : FinitePlace F) : AddCommGroup (referenceLocalSpace hm P v) :=
+  FiniteAdelicGL.localInducedGroup F B (finiteBlockAction P) v
+private local instance (v : FinitePlace F) : Module ℂ (referenceLocalSpace hm P v) :=
+  factorModule (Set.univ : Set (D).Source) v
+
 private local instance : AddCommGroup (D).Source := inferInstance
-set_option synthInstance.maxHeartbeats 150000 in
 private local instance : Module ℂ (D).Source := inferInstance
 
 private abbrev ReferenceFixed (E : Finset (FinitePlace F)) (a : ∀ v, referenceLocalSpace hm P v) :=
   ∀ (v : FinitePlace F), v ∉ E → ∀ g ∈ localIntegral F n v, referenceLocalAction hm P v g (a v) = a v
 
-set_option maxHeartbeats 1000000 in
 private def prescribedFiniteReferencesEquiv
     (E : Finset (FinitePlace F)) (a : ∀ v, referenceLocalSpace hm P v)
     (ha : ReferenceFixed hm P E a) (hne : ∀ v ∉ E, a v ≠ 0) :
@@ -189,7 +212,6 @@ def HasCuspidalReferenceTensorSectionEmbedding
 
 include h hr hc in
 set_option linter.all false in
-set_option maxHeartbeats 850000 in
 /-- Transport the grouped finite evaluation to any nonzero integral-fixed
 references outside the prescribed finite exceptional set. -/
 theorem cuspidalReferenceTensorSectionEmbedding
@@ -206,23 +228,70 @@ theorem cuspidalReferenceTensorSectionEmbedding
   · exact cuspidalGroupedFiniteEvaluation hm P
   · exact exists_blockOperatorTensorEmbedding_of_evaluation hm P h real complex hr hc
 
+end
+
 end Langlands.Global.CuspidalBlockInduction
 
 namespace Langlands.Global
 
-open Automorphic CuspidalBlockInduction
+open Automorphic CuspidalBlockInduction FiniteAdelicGL AdelicBlockScalarSections
 
-/-- The prescribed original-order source embeds for the full common operator action. -/
-theorem cuspidalIsobaricBlockSectionEmbedding :
-    CuspidalIsobaricBlockSectionEmbeddingStatement.{u, uQ} := by
-  intro F _ _ _ r k m hm T P h A E hsub hfixed real complex
-  let D := CuspidalInducedFiniteTensor.assemble hm P h A E hsub hfixed
+open NumberField
+open CompletionPadic (padicField)
+open Correspondence (AutomorphicObject)
+open CuspidalPairFunctionalEquation (HasIrreducibleAdmissibleComponents)
+
+attribute [local instance] CuspidalBlockInduction.referenceEmbeddingTopology
+
+set_option linter.unusedSectionVars false in
+private theorem blockEmbedding_of_originalOrder
+    {F : Type u} [Field F] [NumberField F] [CompactSpace (AdeleQuotient F)]
+    {r k : ℕ} {m : Fin k → ℕ} {T : ∀ i, CuspidalOperatorRealization F (m i)}
+    (B : GeneralLinear.BlockShape (r + 1))
+    (S : ∀ i : Fin B.length, OperatorRealization F (B.size i))
+    {U : FinitePlace F → Type u} [∀ v, AddCommGroup (U v)] [∀ v, Module ℂ (U v)]
+    {ρ : ∀ v, Representation ℂ (FiniteLocalGL F (r + 1) v) (U v)}
+    (A : ∀ v : FinitePlace F, AutomorphicObject.{u, u} (padicField v) r.succPNat)
+    {E : Finset (FinitePlace F)}
+    (D : TensorSubquotient F (r + 1) ρ (fun v => (A v).obj.representation) E)
+    (real : ∀ v : {v : InfinitePlace F // InfinitePlace.IsReal v}, RealIsobaricPlaceData (r := r) T v)
+    (complex : ∀ v : {v : InfinitePlace F // InfinitePlace.IsComplex v}, ComplexIsobaricPlaceData (r := r) T v)
+    (H : ∃ j : Representation.IntertwiningMap
+      (originalOrderTensorOperatorAction (fun v => (real v).blocks) (fun v => (complex v).blocks)
+        (tensorRepresentation F (r + 1) ρ E D.sourceReference D.source_fixed)).toMonoidHom
+      (blockSectionOperatorAction F r B S 0).toMonoidHom, Function.Injective j) :
+    CuspidalInducedFiniteTensor.HasBlockSectionEmbedding B S A D real complex :=
+  H
+
+set_option linter.unusedSectionVars false in
+private theorem cuspidalBlockEmbedding_of_diagram
+    {F : Type u} [Field F] [NumberField F] [CompactSpace (AdeleQuotient F)]
+    {r k : ℕ} {m : Fin k → ℕ} (hm : ∑ i, (m i + 1) = r + 1)
+    {T : ∀ i, CuspidalOperatorRealization F (m i)}
+    (P : ∀ i, CuspidalSpectralPresentation.{u, uQ} (T i))
+    (h : ∀ i, HasIrreducibleAdmissibleComponents (P i))
+    (A : ∀ v : FinitePlace F, AutomorphicObject.{u, u} (padicField v) r.succPNat)
+    {E : Finset (FinitePlace F)}
+    (D : FiniteAdelicGL.TensorSubquotient F (r + 1) (CuspidalInducedFiniteTensor.source hm P h)
+      (fun v => (A v).obj.representation) E)
+    (real : ∀ v : {v : InfinitePlace F // InfinitePlace.IsReal v}, RealIsobaricPlaceData (r := r) T v)
+    (complex : ∀ v : {v : InfinitePlace F // InfinitePlace.IsComplex v}, ComplexIsobaricPlaceData (r := r) T v) :
+    CuspidalInducedFiniteTensor.HasBlockSectionEmbedding (blockShape hm)
+      (fun i => (T i).realization) A D real complex := by
   let hr := fun v i => ((real v).parameters i).1
   let hc := fun v i => ((complex v).parameters i).1
   let transport := @cuspidalReferenceTensorSectionEmbedding F _ _ _ r k m hm T P h
     (fun v => (real v).blocks) (fun v => (complex v).blocks) hr hc E
   have H := transport D.sourceReference D.source_fixed D.source_nonzero
-  exact H
+  exact blockEmbedding_of_originalOrder (blockShape hm) (fun i => (T i).realization) A D real complex H
+
+/-- The prescribed original-order source embeds for the full common operator action. -/
+theorem cuspidalIsobaricBlockSectionEmbedding :
+    CuspidalIsobaricBlockSectionEmbeddingStatement.{u, uQ} := by
+  intro F _ _ _ r k m hm T P h A E hsub hfixed real complex
+  exact cuspidalBlockEmbedding_of_diagram hm P h A
+    (CuspidalInducedFiniteTensor.assemble hm P h A E hsub hfixed) real complex
+
 
 /-- Eisenstein continuation suffices for the all-places isobaric automorphy
 conclusion with the block section comparison established. -/

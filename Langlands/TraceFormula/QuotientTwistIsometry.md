@@ -1,0 +1,11 @@
+# The unitary twist on a left quotient
+
+Let \(\Gamma\) be a subgroup of a topological group \(G\), let \(\nu\) be a measure on \(\Gamma\backslash G\), and let \(\theta\) be a continuous automorphism of \(G\) with \(\theta(x)\in\Gamma\) exactly when \(x\in\Gamma\). Suppose the inverse of the induced homeomorphism \(\Gamma x\mapsto\Gamma\theta(x)\) preserves \(\nu\).
+
+`quotientTwistIsometry` is the linear isometric equivalence of \(L^2(\Gamma\backslash G,\nu)\) given by pullback along that inverse, \(I_\theta\varphi=\varphi\circ\theta^{-1}\). Its inverse is pullback along the induced homeomorphism itself, which then also preserves \(\nu\). `quotientTwistIsometry_apply` shows that it agrees with `twistOperator` of `TwistedOrbital`.
+
+Now let \(G\) be a topological group and let the right translations preserve \(\nu\). `quotientTwistIsometry_rightRegular` proves the covariance \(I_\theta R(g)=R(\theta g)\,I_\theta\) for the quotient right regular representation \(R\). On a coset it reduces to \(\theta^{-1}(x\,\theta(g))=\theta^{-1}(x)\,g\).
+
+`twistedProduct_trace_hasSum_fixed` concerns a Hilbert sum \(H=\widehat\bigoplus_j W_j\) and an operator \(B\) preserving every summand. Let \(U\) be an operator carrying \(W_j\) into \(W_{\tau(j)}\) for a map \(\tau\) of the index set. If \(BU\) is trace class, its trace is the sum over the indices fixed by \(\tau\) of the traces of the compressions of \(BU\) to \(W_j\). The compressions to the moved summands vanish by orthogonality, and the published Hilbert-sum trace theorem `hilbertSum_trace_hasSum` gives the sum.
+
+With \(B=R(\varphi)\) and \(U=I_\theta\), this is the first equality of the twisted trace formula of Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, Publications mathématiques de l'IHÉS 73 (1991), §4.3, (4.6), printed p. 122, registered as `clozel-1991-selfdual-galois`. There only the representations fixed by \(\theta\) contribute to \(\operatorname{trace}(R(\varphi)I_\theta)\). Clozel uses the resulting spectral expansion in (4.17), printed p. 129. This file assumes a Hilbert-sum decomposition permuted by the twist. It does not construct the decomposition of the automorphic \(L^2\) space.

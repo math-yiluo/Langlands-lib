@@ -1,0 +1,262 @@
+# Root data for the simple-coroot comparison from the Steinberg group
+
+Let \(G\) be a pinned split connected reductive group over an arbitrary field
+\(k\), with pinned maximal torus \(T\) and pinning `p : SplitPinning G`. Write
+\(C\to D\to G\) for the simply connected cover of the derived group followed by
+its inclusion (`IsSimplyConnectedDerivedCover d π`), and fix a compatible based
+pinning `q : p.DerivedCoverPinning d π h` of \(C\), whose torus is identified
+with the scheme-theoretic preimage \(T_{\mathrm{sc}}=C\times_G T\). Fix
+Chevalley Lie data `CD`, a Chevalley model `M` of `q.pinning` and a Steinberg
+rank `r`. Write \(\mathrm{St}\) for the Steinberg group
+`SteinbergGroup k (chevalleySteinbergData CD r)` and
+\(\mathrm{pr}:\mathrm{St}\to C(k)\) for `pinnedSteinbergProjection q.pinning M r`.
+
+The module `Langlands.Covering.BrylinskiDeligne.SplitCoverCorootComparison`
+takes `RootData` for a central extension of \(C(k)\) by Milnor \(K_2(k)\).
+That structure supplies lifts of the simple-coroot points and an action of
+\(T(k)\) with their compatibility laws. This module constructs the
+extension by pushing out \(\mathrm{St}\) along a homomorphism from
+\(\ker\mathrm{pr}\) to \(K_2(k)\), and equips it with those lifts and the
+action. `KernelData` supplies the hypotheses on \(\mathrm{pr}\) and its
+kernel. The projection law for the action also assumes
+`SplitPinning.DerivedCoverRootEquivarianceStatement`.
+
+## Matched roots and the ambient torus action
+
+`characterPullback q` pulls characters of \(T\) back to the torus of \(C\).
+For a root index \(a\) of `q.pinning`, `ambientRoot q a` is the root
+\(\alpha_G\) of \(G\) with index `q.indexEquiv a`. By the root field of the
+based pinning, it pulls back to the root \(\alpha\) of \(C\)
+(`characterPullback_ambientRoot`).
+
+`eq_of_characterPullback_eq` shows that the pullback is injective on the
+\(\mathbb Z\)-span of the roots of \(G\). That span is spanned by the simple
+roots of \(G\) (`RootPairing.Base.root_mem_span_int`). These are the
+roots `ambientRoot q j` for the simple roots \(j\) of \(C\), which pull back to
+the simple roots of \(C\), and those are linearly independent. Consequently
+the matched roots satisfy the same linear relations as the roots of \(C\).
+`ambientRoot_isRootLabelling` shows that they form a root labelling of the
+Steinberg data of \(C\). The opposite index has the negative root, and a
+commutator term of bidegree \((i,j)\) in the indices \(a,b\) has root
+\(i\alpha_G+j\beta_G\).
+
+`ambientTorusRootCharacters q r t` is the compatible family of root scalars
+\(a\mapsto\alpha_G(t)\in k^\times\) of a point \(t\in T(k)\), with value
+`p.charEval (ambientRoot q a) t` (`ambientTorusRootCharacters_apply`).
+`ambientSteinbergTorusAction q r` is the resulting action of \(T(k)\) on
+\(\mathrm{St}\) through `SteinbergGroup.characterAction`.
+`ambientSteinbergTorusAction_rootGenerator` gives its value on root
+generators, \(x_a(s)\mapsto x_a(\alpha_G(t)s)\).
+
+- `ambientTorusRootCharacters_map` and `ambientSteinbergTorusAction_map`
+  identify the scalars and the action at the image in \(T(k)\) of a point
+  \(s\) of the torus of \(C\) with `pinnedTorusRootCharacters` and
+  `pinnedSteinbergTorusAction` at \(s\).
+- `ambientSteinbergTorusAction_torusWord` gives the action on the torus word
+  \(h_a(x)=w_a(x)w_a(-1)\) of `SteinbergGroup.torusWord`. With
+  \(c=\alpha_G(t)\), the identity is
+  \[ t\cdot h_a(x)=d_a(x,c)^{-1}\,h_a(x),\qquad
+     d_a(x,y)=h_a(x)h_a(y)h_a(xy)^{-1}, \]
+  where \(d_a\) is `SteinbergGroup.torusDefect`.
+- `ambientSteinbergTorusAction_torusDefect` gives
+  \(t\cdot d_a(x,y)=d_a(x,c)^{-1}d_a(x,cy)\).
+
+These two identities follow from \(t\cdot h_a(x)=h_a(cx)h_a(c)^{-1}\) by
+rearranging the words.
+
+## Hypotheses on the Steinberg group
+
+`torusDefect_mem_ker` shows that every torus defect \(d_a(x,y)\) lies in the
+kernel of \(\mathrm{pr}\), because \(\mathrm{pr}\) factors through the
+torus-defect quotient (`pinnedTorusDefectProjection_comp`).
+
+For a Weyl-invariant quadratic form \(Q\) on the cocharacters of \(T\)
+(`WeylInvariantQuadraticForm p`), `KernelData q M r Q` has four fields.
+
+- `universal` assumes that \(\mathrm{pr}\) is a universal central
+  extension (`IsUniversalCentralExtension`).
+- `symbol` supplies a homomorphism \(\phi:\ker\mathrm{pr}\to K_2(k)\).
+- `symbol_torusDefect` assumes
+  \(\phi(d_a(x,y))=\{x,y\}^{Q(\alpha_G^\vee)}\) for every root \(a\)
+  of \(C\) and all \(x,y\in k^\times\). Here \(\alpha_G^\vee\) is the
+  coroot of \(G\) with index `q.indexEquiv a`.
+- `torusDefect_injective` assumes that `pinnedTorusDefectProjection` is
+  injective. This is the map to \(C(k)\) from the quotient of \(\mathrm{St}\)
+  by the normal closure of the torus defects.
+
+`ker_le_closure` derives from `universal` and `torusDefect_injective` that
+the kernel of \(\mathrm{pr}\) is generated as a subgroup by the torus
+defects. The kernel is central, so the subgroup generated by the defects is
+normal and equals their normal closure, which is the kernel of the map to
+the torus-defect quotient (`SteinbergGroup.ker_toTorusDefectQuotient`).
+
+## The pushout
+
+For `K : KernelData q M r Q`, `K.steinbergExtension` is \(\mathrm{St}\) as a
+central extension of \(C(k)\) by \(\ker\mathrm{pr}\).
+`K.Cover` is its central pushout along \(\phi\) (`CentralPushout`, with
+\(\phi\) viewed in the centre of \(K_2(k)\) as `K.centerSymbol`), and
+`K.extension` is the resulting extension of \(C(k)\) by \(K_2(k)\)
+(`centralPushoutExtension`). `K.fromSteinberg` is the map
+\(\mathrm{St}\to E\), where \(E\) denotes `K.Cover`.
+
+- `fromSteinberg_ker` sends an element \(z\) of the kernel to the image of
+  \(\phi(z)\).
+- `extension_rightHom_fromSteinberg` identifies the composite
+  \(\mathrm{St}\to E\to C(k)\) with \(\mathrm{pr}\).
+- `inl_mem_center` shows that the image of \(K_2(k)\) is central.
+- `exists_eq` writes each element as a product of an element of the image of
+  \(K_2(k)\) and the image of an element of \(\mathrm{St}\).
+- `conj_inl_mul` cancels the effect on conjugation of the central
+  element.
+
+## The torus action on the pushout
+
+`torusAction_kernel` shows that the action of each \(t\in T(k)\) on
+\(\mathrm{St}\) preserves the kernel of \(\mathrm{pr}\) and the values of
+\(\phi\). By `ker_le_closure` it suffices to check this on the torus defects,
+by induction over the subgroup they generate. On a torus defect, by
+`ambientSteinbergTorusAction_torusDefect` and the bilinearity of the symbol
+(`SteinbergSymbol.map_mul_right`),
+\[ \phi\bigl(t\cdot d_a(x,y)\bigr)
+   =\{x,c\}^{-Q(\alpha_G^\vee)}\{x,cy\}^{Q(\alpha_G^\vee)}
+   =\{x,y\}^{Q(\alpha_G^\vee)}=\phi\bigl(d_a(x,y)\bigr). \]
+
+`torusEndomorphism t` is the map of the pushout that is the identity on
+\(K_2(k)\) and sends the image of \(g\in\mathrm{St}\) to the image of
+\(t\cdot g\) (`centralPushoutLift`). The two maps commute elementwise
+(`torusEndomorphism_comm`), and they agree on the kernel by
+`torusAction_kernel` (`torusEndomorphism_agree`). `torusEndomorphism_inl`
+and `torusEndomorphism_fromSteinberg` give its values. `torusEndomorphism_one`
+and `torusEndomorphism_mul` follow from `centralPushout_hom_ext`. The
+endomorphisms for \(t\) and \(t^{-1}\) are inverse to each other, giving
+the homomorphism `torusAction` from \(T(k)\) to \(\operatorname{Aut}(E)\).
+
+## Projection and inner-action laws
+
+`derivedMap_pinnedSteinbergRoot` assumes
+`SplitPinning.DerivedCoverRootEquivarianceStatement`. The Chevalley root
+parametrization of `q.pinning` is equivariant for the torus of \(C\) by
+`torus_equivariant`. The assumed proposition gives equivariance of its
+composite with \(C\to D\to G\) for the whole ambient torus with the root
+\(\alpha_G\). Write \(f:C(k)\to G(k)\) for the composite on points, and
+\(x_a^C(s)\) for `pinnedSteinbergRoot q.pinning M a s`, the signed root
+point of \(C\). Specializing the proposition to \(k\)-points gives
+\[ t\, f\bigl(x_a^C(s)\bigr)\,t^{-1}
+   = f\bigl(x_a^C(\alpha_G(t)s)\bigr) \qquad (t\in T(k)). \]
+`derivedMap_torusAction` extends this identity to every \(g\in\mathrm{St}\)
+by `SteinbergGroup.hom_ext` on the root generators. It identifies the image
+of \(t\cdot g\) in \(G(k)\) with the conjugate by \(t\) of the image of \(g\).
+
+`torusAction_scToTorus` takes \(s\in T_{\mathrm{sc}}(k)\) and an element
+\(g\in\mathrm{St}\) over the image of \(s\) in \(C(k)\). By
+`ambientSteinbergTorusAction_map`, the image of \(s\) in \(T(k)\) acts by
+the pinned torus action of \(C\) at \(s\). Under universality,
+`pinnedSteinbergTorusAction_eq_liftAut` identifies this action with the
+unique lift of conjugation by the image of \(s\) in \(C(k)\).
+Conjugation by \(g\) is such a lift, so
+`IsUniversalCentralExtension.liftAut_unique` proves the desired equality
+of automorphisms of \(\mathrm{St}\).
+
+## The root data
+
+`KernelData.rootData hR` constructs
+`SplitCoverCorootComparison.RootData q K.extension Q` with
+`hR : SplitPinning.DerivedCoverRootEquivarianceStatement`. Write
+\(\iota:K_2(k)\to E\) for the kernel inclusion, \(\rho:E\to C(k)\) for the
+projection, and \(\overline{g}\) for the image of \(g\in\mathrm{St}\) in
+\(E\).
+
+- `central` follows from `inl_mem_center`, which puts the image of \(\iota\)
+  in the centre of \(E\).
+- `lift` assigns \(L_\alpha(x)=\overline{h_\alpha(x)}\) to each simple
+  root \(\alpha\) of \(C\) and \(x\in k^\times\).
+- `lift_projects` identifies \(\rho(L_\alpha(x))\) with the image of the
+  simple-coroot point \(\alpha^\vee_{\mathrm{sc}}(x)\) in \(C(k)\), by
+  `pinnedSteinbergProjection_torusWord` and
+  `SplitCoverCorootComparison.scInclusion_scCoroot`.
+- `lift_mul` gives
+  \(L_\alpha(x)L_\alpha(y)=L_\alpha(xy)\,\iota(\{x,y\}^{Q(\alpha_G^\vee)})\).
+  In \(\mathrm{St}\) the product of torus words is
+  \(d_\alpha(x,y)h_\alpha(xy)\). The pushout replaces the defect by
+  \(\iota(\phi(d_\alpha(x,y)))\), and centrality moves the coefficient to
+  the right.
+- `action` uses `torusAction`, the descended action of \(T(k)\) on \(E\).
+- `action_projects` gives
+  \(f(\rho(t\cdot e))=t\,f(\rho(e))\,t^{-1}\) for every \(e\in E\).
+  Write \(e=\iota(b)\overline{g}\) by `exists_eq`. The central factor
+  projects to the identity, and `derivedMap_torusAction` gives the law
+  on \(\overline{g}\) using `hR`.
+- `action_inl` fixes each \(\iota(b)\) by `torusEndomorphism_inl`.
+- `action_lift` evaluates \(t\cdot L_\alpha(x)\) using
+  `ambientSteinbergTorusAction_torusWord`. It sends the inverse torus defect
+  to the central coefficient \(\iota((\{x,\alpha_G(t)\}^{Q(\alpha_G^\vee)})^{-1})\)
+  on the left of \(L_\alpha(x)\). `actionCoefficient_eq` identifies this
+  symbol value with `SplitCoverCorootComparison.actionCoefficient` using
+  `SteinbergSymbol.swap`.
+- `action_inner` identifies the action of the image in \(T(k)\) of
+  \(s\in T_{\mathrm{sc}}(k)\) with conjugation by any \(e\in E\) over the
+  image of \(s\) in \(C(k)\). For \(e=\iota(b)\overline{g}\), both
+  automorphisms fix the central copy of \(K_2(k)\).
+  `torusAction_scToTorus` and `conj_inl_mul` make them agree on the image
+  of \(\mathrm{St}\), so they agree on \(E\).
+
+## Relation to the sources
+
+Steinberg's Theorem 8(b) presents the universal Chevalley group for an
+orthogonally indecomposable root system by adding (C), the multiplicativity
+of the torus words, to (A) and (B), with (B′) in rank one. This is the
+origin of `torusDefect_injective`. Theorem 10 identifies the projection
+from the Steinberg group as the universal central extension for an
+indecomposable root system over a field with \(|k|>4\), with \(|k|\ne 9\)
+in rank one. Theorem 12 describes the kernel of the Steinberg projection
+for an indecomposable root system over a field with \(|k|>4\). Its proof
+uses generation by the torus defects, as in `ker_le_closure`. Matsumoto's Théorème 5.10 and
+Corollaire 5.11 give a cocycle classification and a kernel presentation
+over an infinite field, with bilinear Steinberg symbols for the
+nonsymplectic case. The Lean construction works over any field whenever
+the fields of `KernelData` and the equivariance hypothesis are supplied.
+
+In the split simple simply connected setting of the Steinberg and
+Matsumoto results, Brylinski–Deligne's (0.2) pushes out the central
+extension along the map to the adjoint coinvariants \(K_2(k)\). Their
+Proposition 4.15 identifies this Matsumoto extension with the extension
+of the quadratic form taking value \(1\) on short coroots. The rank-one
+formulas (11.1.4)–(11.1.5) give the law for normalized lifts on the
+diagonal torus of \(\mathrm{SL}_2\). Applied to a root \(\mathrm{SL}_2\),
+they give the coefficient \(\{x,y\}^{Q(\alpha^\vee)}\) used in
+`symbol_torusDefect`.
+
+Brylinski–Deligne's Introduction and 4.10–4.13 describe the lift of the
+adjoint action, trivial on \(K_2\). The construction here obtains the action
+of the ambient torus on rational points from the rescaling of the
+Steinberg generators and invariance of \(\phi\). Gan–Gao, §2.3–§2.4,
+describe the extension attached to \(Q\) for a split simply connected
+group and the simple-coroot lifts as products of lifted Weyl words.
+The lifts of `rootData` are the images of the corresponding torus words.
+Gan–Gao, §2.5, give the diagram over the actual preimage torus used in
+`SplitCoverCorootComparison`.
+
+## Sources
+
+- Brylinski–Deligne, *Central extensions of reductive groups by \(K_2\)*,
+  Introduction (0.2), printed pp. 5–6 (PDF pp. 1–2). See also 4.10–4.13 and
+  Proposition 4.15, printed pp. 43–44 (PDF pp. 39–40), and (11.1.4)–(11.1.5),
+  printed p. 73 (PDF p. 69).
+  `brylinski-deligne-2001-central-extensions`, SHA-256
+  `24ea359c677a6c767a5eeeffad7d39f7019d875d3f18c5280f5086414e182ba5`.
+- Gan–Gao, *The Langlands–Weissman program for Brylinski–Deligne
+  extensions*, Astérisque 398 (2018), §2.3–§2.5, printed pp. 197–199 (PDF
+  pp. 215–217). `gan-gao-2018-langlands-weissman-program`, SHA-256
+  `fabbe056bdec2a5d57a22a0d3ad275640d0343c3f71092a7df427f7ebaebe892`.
+- R. Steinberg, *Lectures on Chevalley Groups*, AMS University Lecture
+  Series 66 (2016), Chapter 6, Theorem 8(b), printed pp. 43–45
+  (PDF pp. 56–58). See also Chapter 7, Theorem 10, printed pp. 49–50
+  (PDF pp. 62–63), and Theorem 12, printed pp. 53–54 (PDF pp. 66–67).
+  `steinberg-2016-lectures-chevalley-groups`, SHA-256
+  `e3f9ab93111dd88ff3d944a951f4d39b7e08539f6a9b57f22fba0d9bbc19eb89`.
+- H. Matsumoto, *Sur les sous-groupes arithmétiques des groupes
+  semi-simples déployés*, Ann. Sci. École Norm. Sup. (4) 2 (1969), §5,
+  Théorème 5.10 and Corollaire 5.11, printed pp. 30–31 (PDF pp. 31–32).
+  `matsumoto-1969-sous-groupes-arithmetiques`, SHA-256
+  `4ac51e1290e2ab3c633d5a55378eb078f88d824bb3d28aac3585fce0595db5ca`.

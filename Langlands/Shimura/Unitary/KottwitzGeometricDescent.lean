@@ -89,7 +89,8 @@ private theorem chartEquiv_center (k : K) (w : FinitePlacesAbove K (rationalPrim
   rw [he, AlgEquiv.commutes]
   simp [Matrix.algebraMap_eq_diagonal]
 
-private theorem placeEmbedding_completionMap (hn : 0 < n) (i : K →+* ℂ) (s : BaseField p) :
+/-- At positive rank the place embedding agrees with the base embedding on the completed base field. -/
+theorem placeEmbedding_completionMap (hn : 0 < n) (i : K →+* ℂ) (s : BaseField p) :
     C.placeEmbedding i (FiniteExtension.completionMap (rationalPrimePlace p)
       (harrisPlace p θ i).1 s) = baseEmbedding p s := by
   let a : Fin n := ⟨0, hn⟩

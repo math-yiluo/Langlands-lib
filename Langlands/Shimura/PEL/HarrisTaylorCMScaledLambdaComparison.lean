@@ -26,7 +26,7 @@ open scoped TensorProduct
 
 set_option autoImplicit false
 set_option quotPrecheck false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.types false
 set_option backward.defeqAttrib.useBackward true
@@ -266,6 +266,77 @@ local notation "galoisCoefficients" => cmHarrisScaledGeometricGaloisCoefficientD
   universality dualityNaturality polarizationStability compatibility h htor q p ρ existence
   geometry hRigid
 
+local notation "scaledCohomologyAction" => cmHarrisScaledGaloisCohomologyAction D C
+  preservation composition unitCoherence associativity comparison symmetry stability square
+  universality dualityNaturality polarizationStability compatibility h htor q p ρ existence
+  geometry hRigid
+local notation "fixedCohomologyAction" U:max => cmHarrisGeometricGaloisCohomologyAction D C
+  preservation composition unitCoherence associativity comparison symmetry stability square
+  universality dualityNaturality polarizationStability compatibility h htor q U ρ p ℓ hℓ
+  existence geometry (hRigid U)
+local notation "stageCohomology" U:max degree:max k:max =>
+  (EtaleDerivedSections.cohomology ((cmGeometricSchemeTower D C preservation composition
+    unitCoherence associativity comparison symmetry stability square universality
+    dualityNaturality polarizationStability compatibility h htor q).obj U)
+    (HarrisCoefficientIntegers K p) degree).obj ((geometricSystem U).obj k)
+set_option hygiene false in
+local notation "stageNatIso" => cmHarrisScaledStageNatIso D C preservation composition
+  unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+set_option hygiene false in
+local notation "plainStageNatIso" => cmHarrisScaledStageNatIso D C @preservation composition
+  unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+local notation "StageAction" => Action
+  (@ModuleCat.{0} Rcoeff (CommRing.toRing (self := Pi.commRing)))
+  (Field.absoluteGaloisGroup F)
+local notation "stageLimit" => (lim : (ℕᵒᵖ ⥤ StageAction) ⥤ StageAction)
+set_option hygiene false in
+local notation "extendScalars" => LatticeGaloisRepresentation.baseChangeActionFunctor
+  (K := F) (O := Rcoeff) (L := FiniteCompletion K l.1)
+set_option hygiene false in
+local notation "stageDiagram" π:max X:max => cmHarrisScaledStageDiagram D C π composition
+  unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+  degree X
+set_option hygiene false in
+local notation "stageDiagrams" π:max => cmHarrisScaledStageDiagrams D C π composition
+  unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+  degree
+set_option hygiene false in
+local notation "fixedDiagram" π:max X:max => cmHarrisGeometricGaloisCohomologyAction D C π
+  composition unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q (CMScaledLevel.level X) ρ p ℓ hℓ
+  existence geometry (hRigid (CMScaledLevel.level X)) degree
+set_option hygiene false in
+local notation "stageDiagramIso" π:max X:max => cmHarrisScaledStageDiagramIso D C π composition
+  unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+  degree X
+set_option hygiene false in
+local notation "scaledLambda" => cmHarrisScaledLambdaCohomology D C preservation composition
+  unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+  l degree
+set_option hygiene false in
+local notation "lambdaAt" => fun U : SmallCMLevel D => cmHarrisLambdaCohomology D C preservation
+  composition unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q U ρ p existence geometry
+  (hRigid U) l degree
+set_option hygiene false in
+local notation "lambdaComparison" => cmHarrisScaledLambdaComparison D C @preservation composition
+  unitCoherence associativity comparison symmetry stability square universality
+  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+  l degree
+set_option hygiene false in
+local notation "baseChange" =>
+  LatticeGaloisRepresentation.baseChangeActionFunctor (L := FiniteCompletion K l.1)
+/- `pres₂` is `preservation` at the depth of implicit eta-expansion that unfolding
+`cmHarrisScaledLambdaCohomology` produces. -/
+set_option hygiene false in
+local notation "pres₂" => (fun {X Y} => (fun {X Y} => @preservation X Y) (X := X) (Y := Y))
+
 /-! ### Transitions of the scaled geometric coefficient diagram -/
 
 /-- The arrow `((f, κ), σ)` of the index category of scaled levels, stages and Galois elements. -/
@@ -362,6 +433,38 @@ theorem cmHarrisScaledGeometricGaloisCoefficientDiagram_map_sameLevel (U : Small
     Category.assoc]
   rfl
 
+/-! ### The stage cohomology at a level -/
+
+/-- The cohomology `H^d(X̄_U, W_k)` of the geometric scheme at the level `U` with coefficients in
+the stage `k` of the geometric coefficient system. -/
+def cmHarrisGeometricStageCohomology (degree : ℕ) (U : SmallCMLevel D) (k : ℕᵒᵖ) :
+    ModuleCat.{0} Rcoeff :=
+  stageCohomology U degree k
+
+/-- The map `H^d(X̄_U, W_k) ⟶ H^d(X̄_U, W_k')` induced by the transition `κ : k ⟶ k'` of the
+geometric coefficient system at the level `U`. -/
+def cmHarrisGeometricStageCohomologyMap (degree : ℕ) (U : SmallCMLevel D) {k k' : ℕᵒᵖ}
+    (κ : k ⟶ k') :
+    cmHarrisGeometricStageCohomology D C preservation composition unitCoherence associativity
+        comparison symmetry stability square universality dualityNaturality
+        polarizationStability compatibility h htor q p ρ existence geometry hRigid degree U k ⟶
+      cmHarrisGeometricStageCohomology D C preservation composition unitCoherence associativity
+        comparison symmetry stability square universality dualityNaturality
+        polarizationStability compatibility h htor q p ρ existence geometry hRigid degree U k' :=
+  (EtaleDerivedSections.cohomology ((geometricSchemes).obj U) Rcoeff degree).map
+    ((geometricSystem U).map κ)
+
+set_option hygiene false in
+local notation "levelStageCohomology" U:max k:max => cmHarrisGeometricStageCohomology D C
+  @preservation composition unitCoherence associativity comparison symmetry stability square
+  universality dualityNaturality polarizationStability compatibility h htor q p ρ existence
+  geometry hRigid degree U k
+set_option hygiene false in
+local notation "levelStageMap" U:max κ:max => cmHarrisGeometricStageCohomologyMap D C
+  @preservation composition unitCoherence associativity comparison symmetry stability square
+  universality dualityNaturality polarizationStability compatibility h htor q p ρ existence
+  geometry hRigid degree U κ
+
 /-! ### Galois actions and level maps on the stage cohomology -/
 
 variable [∀ U : SmallCMLevel D, HasDerivedCategory.{wS}
@@ -371,20 +474,6 @@ variable [∀ U : SmallCMLevel D, HasDerivedCategory.{wS}
         (HarrisCoefficientIntegers K p))]
   [HasDerivedCategory.{wR} (ModuleCat.{0} (HarrisCoefficientIntegers K p))]
 
-local notation "scaledCohomologyAction" => cmHarrisScaledGaloisCohomologyAction D C
-  preservation composition unitCoherence associativity comparison symmetry stability square
-  universality dualityNaturality polarizationStability compatibility h htor q p ρ existence
-  geometry hRigid
-local notation "fixedCohomologyAction" U:max => cmHarrisGeometricGaloisCohomologyAction D C
-  preservation composition unitCoherence associativity comparison symmetry stability square
-  universality dualityNaturality polarizationStability compatibility h htor q U ρ p ℓ hℓ
-  existence geometry (hRigid U)
-local notation "stageCohomology" U:max degree:max k:max =>
-  (EtaleDerivedSections.cohomology ((cmGeometricSchemeTower D C preservation composition
-    unitCoherence associativity comparison symmetry stability square universality
-    dualityNaturality polarizationStability compatibility h htor q).obj U)
-    (HarrisCoefficientIntegers K p) degree).obj ((geometricSystem U).obj k)
-
 /-- The Galois action at `(X, k)` is cohomological pullback along the scheme map of the arrow
 `(𝟙, σ)` with the coefficient transition of that arrow. -/
 theorem cmHarrisScaledGaloisCohomologyAction_obj_ρ (degree : ℕ)
@@ -393,7 +482,22 @@ theorem cmHarrisScaledGaloisCohomologyAction_obj_ρ (degree : ℕ)
       cohomologyPullbackWithCoefficients
         ((geometricGaloisSchemes).map (𝟙 x ×ₘ (σ : SingleObj.star Galois ⟶ _))).unop Rcoeff
           degree ((galoisCoefficients).map (𝟙 x ×ₘ (σ : SingleObj.star Galois ⟶ _))) :=
-  CoefficientDiagram.cohomologyAction_obj_ρ (galoisCoefficients) degree x σ
+  Eq.ndrec (motive := fun π : pullbackTensorComparisonIsIsoStatement.{0} =>
+      ((((scaledCohomologyAction) degree).obj x).ρ σ).asHom =
+      cohomologyPullbackWithCoefficients
+        ((cmScaledGeometricGaloisSchemes D C π composition unitCoherence associativity
+          comparison symmetry stability square universality dualityNaturality
+          polarizationStability compatibility h htor q p ρ).map
+            (𝟙 x ×ₘ (σ : SingleObj.star Galois ⟶ _))).unop Rcoeff degree
+        ((cmHarrisScaledGeometricGaloisCoefficientDiagram D C π composition unitCoherence
+          associativity comparison symmetry stability square universality dualityNaturality
+          polarizationStability compatibility h htor q p ρ existence geometry hRigid).map
+            (𝟙 x ×ₘ (σ : SingleObj.star Galois ⟶ _))))
+    (CoefficientDiagram.cohomologyAction_obj_ρ
+      (cmHarrisScaledGeometricGaloisCoefficientDiagram D C pres₂ composition unitCoherence
+        associativity comparison symmetry stability square universality dualityNaturality
+        polarizationStability compatibility h htor q p ρ existence geometry hRigid) degree x σ)
+    (rfl : (preservation : pullbackTensorComparisonIsIsoStatement.{0}) = @preservation)
 
 /-- The map of a morphism `a` of scaled levels and stages is cohomological pullback along the
 scheme map of the arrow `(a, 1)` with the coefficient transition of that arrow. -/
@@ -403,8 +507,23 @@ theorem cmHarrisScaledGaloisCohomologyAction_map_hom (degree : ℕ)
       cohomologyPullbackWithCoefficients
         ((geometricGaloisSchemes).map (a ×ₘ ((1 : Galois) : SingleObj.star Galois ⟶ _))).unop
           Rcoeff degree
-          ((galoisCoefficients).map (a ×ₘ ((1 : Galois) : SingleObj.star Galois ⟶ _))) :=
-  CoefficientDiagram.cohomologyAction_map_hom (galoisCoefficients) degree a
+          ((galoisCoefficients).map (a ×ₘ ((1 : Galois) : SingleObj.star Galois ⟶ _))) := by
+  have hm := CoefficientDiagram.cohomologyAction_map_hom
+    (cmHarrisScaledGeometricGaloisCoefficientDiagram D C pres₂ composition unitCoherence
+      associativity comparison symmetry stability square universality dualityNaturality
+      polarizationStability compatibility h htor q p ρ existence geometry hRigid) degree a
+  have hm' := (rfl : (𝟙 (SingleObj.star Galois) : SingleObj.star Galois ⟶ _) =
+    ((1 : Galois) : SingleObj.star Galois ⟶ _)) ▸ hm
+  exact Eq.ndrec (motive := fun π : pullbackTensorComparisonIsIsoStatement.{0} =>
+      (((scaledCohomologyAction) degree).map a).hom =
+      cohomologyPullbackWithCoefficients
+        ((geometricGaloisSchemes).map
+            (a ×ₘ ((1 : Galois) : SingleObj.star Galois ⟶ _))).unop Rcoeff degree
+        ((cmHarrisScaledGeometricGaloisCoefficientDiagram D C π composition unitCoherence
+          associativity comparison symmetry stability square universality dualityNaturality
+          polarizationStability compatibility h htor q p ρ existence geometry hRigid).map
+            (a ×ₘ ((1 : Galois) : SingleObj.star Galois ⟶ _))))
+    hm' (rfl : (preservation : pullbackTensorComparisonIsIsoStatement.{0}) = @preservation)
 
 /-- At each stage `k`, the Galois action on `H^d(X̄_U, W_k)` over the scaled level `X` is the
 Galois action at the level `U` of `X`. -/
@@ -473,6 +592,32 @@ theorem cmHarrisScaledGaloisCohomologyAction_map_sameLevel (degree : ℕ) (U : S
   refine (cohomologyPullbackWithCoefficients_congr Rcoeff _ degree _).trans ?_
   exact cohomologyPullbackWithCoefficients_id Rcoeff degree _
 
+/-- At a scaled level `Z`, the map of `(𝟙, κ)` on `H^d(X̄_U, W_k)`, for the level `U` of `Z`, is
+the cohomology of the stage transition `κ`. -/
+theorem cmHarrisScaledGaloisCohomologyAction_map_id_prod_hom (degree : ℕ)
+    (Z : CMScaledLevel D ρ p) {k k' : ℕᵒᵖ} (κ : k ⟶ k') :
+    @Eq (levelStageCohomology Z.level k ⟶ levelStageCohomology Z.level k')
+      (((scaledCohomologyAction) degree).map ((𝟙 Z).op ×ₘ κ)).hom (levelStageMap Z.level κ) := by
+  have h1 := cmHarrisScaledGaloisCohomologyAction_map_sameLevel D C @preservation
+    composition unitCoherence associativity comparison symmetry stability square universality
+    dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+    degree Z.level (s := Z.scale) (s' := Z.scale) (𝟙 _) κ 1
+    (fun hk φ hφ hE e => by
+      rw [one_smul]
+      exact cmHarrisTransportSheafMap_id_le D C @preservation composition unitCoherence
+        associativity comparison symmetry stability square universality
+        dualityNaturality polarizationStability compatibility h htor q existence geometry
+        hRigid p ρ ⟨Z.level, Z.scale⟩ hk φ hφ e)
+    (CategoryTheory.Functor.map_id _ _) (CategoryTheory.Functor.map_id _ _)
+  rw [one_smul] at h1
+  have h1' : @Eq (levelStageCohomology Z.level k ⟶ levelStageCohomology Z.level k')
+      (((scaledCohomologyAction) degree).map
+        ((𝟙 (⟨Z.level, Z.scale⟩ : CMScaledLevel D ρ p)).op ×ₘ κ)).hom
+      (levelStageMap Z.level κ) := h1
+  exact Eq.ndrec (motive := fun W : CMScaledLevel D ρ p =>
+      @Eq (levelStageCohomology W.level k ⟶ levelStageCohomology W.level k')
+        (((scaledCohomologyAction) degree).map ((𝟙 W).op ×ₘ κ)).hom (levelStageMap W.level κ))
+    h1' (rfl : (⟨Z.level, Z.scale⟩ : CMScaledLevel D ρ p) = Z)
 
 /-! ### The identifications at each stage and in the limit -/
 
@@ -485,7 +630,7 @@ def cmHarrisScaledStageIso (degree : ℕ) (X : CMScaledLevel D ρ p) (k : ℕᵒ
   Action.mkIso (Iso.refl (stageCohomology X.level degree k)) fun σ =>
     (Category.comp_id (X := stageCohomology X.level degree k)
         (Y := stageCohomology X.level degree k) _).trans
-      ((cmHarrisScaledGaloisCohomologyAction_obj_ρ_eq D C preservation composition
+      ((cmHarrisScaledGaloisCohomologyAction_obj_ρ_eq D C @preservation composition
           unitCoherence associativity comparison symmetry stability square universality
           dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry
           hRigid degree X k σ).trans
@@ -498,40 +643,30 @@ def cmHarrisScaledStageNatIso (degree : ℕ) (X : CMScaledLevel D ρ p) :
     (Functor.curry.obj ((scaledCohomologyAction) degree)).obj (op X) ≅
       (fixedCohomologyAction X.level) degree :=
   NatIso.ofComponents
-    (fun k => cmHarrisScaledStageIso D C preservation composition unitCoherence associativity
+    (fun k => cmHarrisScaledStageIso D C @preservation composition unitCoherence associativity
       comparison symmetry stability square universality dualityNaturality polarizationStability
       compatibility h htor q p ρ existence geometry hRigid degree X k)
     (fun {k k'} κ => by
       apply Action.Hom.ext
-      have h1 := cmHarrisScaledGaloisCohomologyAction_map_sameLevel D C preservation
+      have h1 := cmHarrisScaledGaloisCohomologyAction_map_id_prod_hom D C @preservation
         composition unitCoherence associativity comparison symmetry stability square
         universality dualityNaturality polarizationStability compatibility h htor q p ρ
-        existence geometry hRigid degree X.level (𝟙 X) κ 1
-        (fun hk φ hφ hE e => by
-          rw [one_smul]
-          exact cmHarrisTransportSheafMap_id_le D C preservation composition unitCoherence
-            associativity comparison symmetry stability square universality
-            dualityNaturality polarizationStability compatibility h htor q existence geometry
-            hRigid p ρ X hk φ hφ e)
-        (CategoryTheory.Functor.map_id _ _) (CategoryTheory.Functor.map_id _ _)
-      rw [one_smul] at h1
-      have h2 := cmHarrisGeometricGaloisCohomologyAction_map_hom D C preservation composition
+        existence geometry hRigid degree X κ
+      have h2 := cmHarrisGeometricGaloisCohomologyAction_map_hom D C @preservation composition
         unitCoherence associativity comparison symmetry stability square universality
         dualityNaturality polarizationStability compatibility h htor q X.level ρ p ℓ hℓ
         existence geometry (hRigid X.level) degree κ
       rw [Action.comp_hom, Action.comp_hom]
-      exact (Category.comp_id (X := stageCohomology X.level degree k)
-          (Y := stageCohomology X.level degree k') _).trans
-        (h1.trans (h2.symm.trans (Category.id_comp (X := stageCohomology X.level degree k)
-          (Y := stageCohomology X.level degree k') _).symm)))
-
-
+      exact (Category.comp_id (X := levelStageCohomology X.level k)
+          (Y := levelStageCohomology X.level k') _).trans
+        (h1.trans (h2.symm.trans (Category.id_comp (X := levelStageCohomology X.level k)
+          (Y := levelStageCohomology X.level k') _).symm)))
 
 /-- The underlying map of a component of the identification is the identity. -/
 theorem cmHarrisScaledStageNatIso_hom_app_hom (degree : ℕ) (X : CMScaledLevel D ρ p)
     (k : ℕᵒᵖ) :
     @Eq (stageCohomology X.level degree k ⟶ stageCohomology X.level degree k)
-      ((cmHarrisScaledStageNatIso D C preservation composition unitCoherence associativity
+      ((cmHarrisScaledStageNatIso D C @preservation composition unitCoherence associativity
         comparison symmetry stability square universality dualityNaturality
         polarizationStability compatibility h htor q p ρ existence geometry hRigid degree
         X).hom.app k).hom (𝟙 _) :=
@@ -541,24 +676,20 @@ theorem cmHarrisScaledStageNatIso_hom_app_hom (degree : ℕ) (X : CMScaledLevel 
 theorem cmHarrisScaledStageNatIso_inv_app_hom (degree : ℕ) (X : CMScaledLevel D ρ p)
     (k : ℕᵒᵖ) :
     @Eq (stageCohomology X.level degree k ⟶ stageCohomology X.level degree k)
-      ((cmHarrisScaledStageNatIso D C preservation composition unitCoherence associativity
+      ((cmHarrisScaledStageNatIso D C @preservation composition unitCoherence associativity
         comparison symmetry stability square universality dualityNaturality
         polarizationStability compatibility h htor q p ρ existence geometry hRigid degree
         X).inv.app k).hom (𝟙 _) :=
   rfl
-
-local notation "stageNatIso" => cmHarrisScaledStageNatIso D C preservation composition
-  unitCoherence associativity comparison symmetry stability square universality
-  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
 
 /-- The map of a morphism `f : X ⟶ Y` of scaled levels, read through the identifications at `X`
 and `Y`, has at the stage `k` the underlying map of `f` on `H^d(X̄, W_k)`. -/
 theorem cmHarrisScaledStageNatIso_conj_app_hom (degree : ℕ) {X Y : CMScaledLevel D ρ p}
     (f : X ⟶ Y) (k : ℕᵒᵖ) :
     @Eq (stageCohomology Y.level degree k ⟶ stageCohomology X.level degree k)
-      (((stageNatIso degree Y).inv ≫
+      (((plainStageNatIso degree Y).inv ≫
           (Functor.curry.obj ((scaledCohomologyAction) degree)).map f.op ≫
-            (stageNatIso degree X).hom).app k).hom
+            (plainStageNatIso degree X).hom).app k).hom
       (((scaledCohomologyAction) degree).map
         ((f.op ×ₘ 𝟙 k) : ((op Y, k) : (CMScaledLevel D ρ p)ᵒᵖ × ℕᵒᵖ) ⟶ (op X, k))).hom := by
   rw [NatTrans.comp_app, NatTrans.comp_app, Action.comp_hom, Action.comp_hom]
@@ -577,25 +708,49 @@ theorem cmHarrisScaledStageNatIso_conj_sameLevel (degree : ℕ) (U : SmallCMLeve
         transportMap f hk φ hφ = c • stageMap U hk φ e)
     (hsch : (schemes).map (CMScaledLevel.Hom.hom f) = 𝟙 _)
     (hgeom : (geometricSchemes).map (CMScaledLevel.Hom.hom f) = 𝟙 _) :
-    (stageNatIso degree ⟨U, s'⟩).inv ≫
+    (plainStageNatIso degree ⟨U, s'⟩).inv ≫
         (Functor.curry.obj ((scaledCohomologyAction) degree)).map f.op ≫
-          (stageNatIso degree ⟨U, s⟩).hom =
+          (plainStageNatIso degree ⟨U, s⟩).hom =
       c • 𝟙 ((fixedCohomologyAction U) degree) := by
   apply NatTrans.ext
   funext k
   apply Action.Hom.ext
-  refine (cmHarrisScaledStageNatIso_conj_app_hom D C preservation composition unitCoherence
+  refine (cmHarrisScaledStageNatIso_conj_app_hom D C @preservation composition unitCoherence
     associativity comparison symmetry stability square universality dualityNaturality
     polarizationStability compatibility h htor q p ρ existence geometry hRigid degree f
     k).trans ?_
   rw [NatTrans.app_nsmul, NatTrans.id_app, Action.nsmul_hom, Action.id_hom]
-  refine (cmHarrisScaledGaloisCohomologyAction_map_sameLevel D C preservation composition
+  refine (cmHarrisScaledGaloisCohomologyAction_map_sameLevel D C @preservation composition
     unitCoherence associativity comparison symmetry stability square universality
     dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
     degree U f (𝟙 k) c (fun hk φ hφ hE e => hT hk φ hφ hE e) hsch hgeom).trans ?_
   rw [CategoryTheory.Functor.map_id, CategoryTheory.Functor.map_id]
   rfl
 
+/-! ### The stage diagrams -/
+
+/-- The stage diagrams as a functor of the scaled level: at `X`, the diagram `k ↦ H^d` of the
+cohomology actions at the stages over `X`. This is `cmHarrisScaledGaloisCohomologyAction` curried
+in the scaled level. -/
+def cmHarrisScaledStageDiagrams (degree : ℕ) :=
+  Functor.curry.obj ((scaledCohomologyAction) degree)
+
+/-- The stage diagram over the scaled level `X`: the cohomology actions at the stages `k` of the
+tower over `X`, with the transition maps of the stages. -/
+def cmHarrisScaledStageDiagram (degree : ℕ) (X : CMScaledLevel D ρ p) :=
+  (cmHarrisScaledStageDiagrams D C preservation composition unitCoherence associativity
+    comparison symmetry stability square universality dualityNaturality polarizationStability
+    compatibility h htor q p ρ existence geometry hRigid degree).obj (op X)
+
+/-- The identification `cmHarrisScaledStageNatIso` of the stage diagram over the scaled level `X`
+with the diagram of the cohomology actions at the level of `X`. -/
+def cmHarrisScaledStageDiagramIso (degree : ℕ) (X : CMScaledLevel D ρ p) :
+    stageDiagram @preservation X ≅ fixedDiagram @preservation X :=
+  cmHarrisScaledStageNatIso D C preservation composition unitCoherence associativity comparison
+    symmetry stability square universality dualityNaturality polarizationStability compatibility
+    h htor q p ρ existence geometry hRigid degree X
+
+/-! ### The identifications of the `λ`-adic cohomology -/
 
 /-- The `λ`-adic cohomology over the scaled level `X` is the `λ`-adic cohomology at the level
 `U` of `X`: the extension of scalars of the limit of the identifications at the stages. -/
@@ -610,8 +765,10 @@ def cmHarrisScaledLambdaComparison (l : FinitePlacesAbove K p) (degree : ℕ)
         polarizationStability compatibility h htor q X.level ρ p existence geometry
         (hRigid X.level) l degree :=
   letI := harrisCoefficientComponentAlgebra K p l
-  (LatticeGaloisRepresentation.baseChangeActionFunctor (L := FiniteCompletion K l.1)).mapIso
-    (lim.mapIso (stageNatIso degree X))
+  @Functor.mapIso _ _ _ _ (extendScalars) ((stageLimit).obj (stageDiagram preservation X))
+    ((stageLimit).obj (fixedDiagram preservation X))
+    (@Functor.mapIso _ _ _ _ (stageLimit) (stageDiagram preservation X)
+      (fixedDiagram preservation X) (stageDiagramIso preservation X))
 
 /-! ### The transport maps of the identifications -/
 
@@ -619,38 +776,25 @@ variable (l : FinitePlacesAbove K p) (degree : ℕ)
 
 attribute [local instance] harrisCoefficientComponentAlgebra
 
-local notation "scaledLambda" => cmHarrisScaledLambdaCohomology D C preservation composition
-  unitCoherence associativity comparison symmetry stability square universality
-  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
-  l degree
-local notation "lambdaAt" => fun U : SmallCMLevel D => cmHarrisLambdaCohomology D C preservation
-  composition unitCoherence associativity comparison symmetry stability square universality
-  dualityNaturality polarizationStability compatibility h htor q U ρ p existence geometry
-  (hRigid U) l degree
-local notation "lambdaComparison" => cmHarrisScaledLambdaComparison D C preservation composition
-  unitCoherence associativity comparison symmetry stability square universality
-  dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
-  l degree
-local notation "baseChange" =>
-  LatticeGaloisRepresentation.baseChangeActionFunctor (L := FiniteCompletion K l.1)
-
 /-- The map of a morphism `f : X ⟶ Y` of scaled levels on the `λ`-adic cohomology is the extension
 of scalars of the limit of its maps at the stages. -/
 theorem cmHarrisScaledLambdaCohomology_map {X Y : CMScaledLevel D ρ p} (f : X ⟶ Y) :
     (scaledLambda).map f.op =
-      (baseChange).map (lim.map ((Functor.curry.obj ((scaledCohomologyAction) degree)).map f.op)) :=
+      (extendScalars).map ((stageLimit).map ((stageDiagrams pres₂).map f.op)) :=
   rfl
 
 /-- The identification at `X` is the extension of scalars of the limit of the identifications at
 the stages. -/
 theorem cmHarrisScaledLambdaComparison_hom (X : CMScaledLevel D ρ p) :
-    (lambdaComparison X).hom = (baseChange).map (lim.map (stageNatIso degree X).hom) :=
+    (lambdaComparison X).hom =
+      (extendScalars).map ((stageLimit).map (stageDiagramIso preservation X).hom) :=
   rfl
 
 /-- The inverse identification at `X` is the extension of scalars of the limit of the inverse
 identifications at the stages. -/
 theorem cmHarrisScaledLambdaComparison_inv (X : CMScaledLevel D ρ p) :
-    (lambdaComparison X).inv = (baseChange).map (lim.map (stageNatIso degree X).inv) :=
+    (lambdaComparison X).inv =
+      (extendScalars).map ((stageLimit).map (stageDiagramIso preservation X).inv) :=
   rfl
 
 /-- The map `ψ_Y⁻¹ ≫ F(f) ≫ ψ_X` of a morphism `f : X ⟶ Y` of scaled levels is the extension of
@@ -658,27 +802,62 @@ scalars of the limit of the maps of `f` at the stages, read through the identifi
 theorem cmScaledTransport_cmHarrisScaledLambdaComparison {X Y : CMScaledLevel D ρ p}
     (f : X ⟶ Y) :
     cmScaledTransport D ρ p (scaledLambda) (lambdaAt) (lambdaComparison) f =
-      (baseChange).map (lim.map ((stageNatIso degree Y).inv ≫
+      (baseChange).map (lim.map ((plainStageNatIso degree Y).inv ≫
         (Functor.curry.obj ((scaledCohomologyAction) degree)).map f.op ≫
-          (stageNatIso degree X).hom)) := by
-  rw [cmScaledTransport, cmHarrisScaledLambdaComparison_hom, cmHarrisScaledLambdaComparison_inv,
-    cmHarrisScaledLambdaCohomology_map, CategoryTheory.Functor.map_comp,
-    CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
-    CategoryTheory.Functor.map_comp]
+          (plainStageNatIso degree X).hom)) := by
+  have hunfold : cmScaledTransport D ρ p (scaledLambda) (lambdaAt) (lambdaComparison) f =
+      (extendScalars).map ((stageLimit).map
+        (CategoryStruct.comp (X := fixedDiagram preservation Y) (Y := stageDiagram preservation Y)
+          (Z := fixedDiagram preservation X) (stageDiagramIso preservation Y).inv
+          (CategoryStruct.comp (X := stageDiagram preservation Y)
+            (Y := stageDiagram preservation X) (Z := fixedDiagram preservation X)
+            ((stageDiagrams pres₂).map f.op) (stageDiagramIso preservation X).hom))) := by
+    rw [cmScaledTransport, cmHarrisScaledLambdaComparison_hom, cmHarrisScaledLambdaComparison_inv,
+      cmHarrisScaledLambdaCohomology_map, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Functor.map_comp, CategoryTheory.Functor.map_comp,
+      CategoryTheory.Functor.map_comp]
+  exact Eq.ndrec (motive := fun π : pullbackTensorComparisonIsIsoStatement.{0} =>
+      cmScaledTransport D ρ p (scaledLambda) (lambdaAt) (lambdaComparison) f =
+        (extendScalars).map ((stageLimit).map
+          ((cmHarrisScaledStageNatIso D C @π composition unitCoherence associativity comparison
+              symmetry stability square universality dualityNaturality polarizationStability
+              compatibility h htor q p ρ existence geometry hRigid degree Y).inv ≫
+            (Functor.curry.obj (cmHarrisScaledGaloisCohomologyAction D C π composition
+              unitCoherence associativity comparison symmetry stability square universality
+              dualityNaturality polarizationStability compatibility h htor q p ρ existence
+              geometry hRigid degree)).map f.op ≫
+            (cmHarrisScaledStageNatIso D C @π composition unitCoherence associativity comparison
+              symmetry stability square universality dualityNaturality polarizationStability
+              compatibility h htor q p ρ existence geometry hRigid degree X).hom)))
+    hunfold (rfl : pres₂ = @preservation)
+
+omit [NumberField F] [IsTotallyComplex F] [IsCMField F]
+  [HasDerivedCategory (ModuleCat Rcoeff)] in
+/-- The extension of scalars of the limit of a map of stage diagrams that is `c` times the
+identity is `c` times the identity. -/
+theorem baseChangeActionFunctor_lim_map_eq_nsmul_id (M : ℕᵒᵖ ⥤ StageAction) (a : M ⟶ M) (c : ℕ)
+    (ha : a = c • 𝟙 M) :
+    (extendScalars).map ((stageLimit).map a) =
+      ((c : ℕ) : FiniteCompletion K l.1) • 𝟙 ((extendScalars).obj ((stageLimit).obj M)) := by
+  rw [ha, lim_map_nsmul_id, CategoryTheory.Functor.map_nsmul, CategoryTheory.Functor.map_id,
+    Nat.cast_smul_eq_nsmul]
 
 /-- If the maps at the stages read through the identifications are `c` times the identity, so is
 the map `ψ_Y⁻¹ ≫ F(f) ≫ ψ_X`. -/
 theorem cmScaledTransport_cmHarrisScaledLambdaComparison_of_conj (U : SmallCMLevel D)
     {s s' : ℕ} (f : (⟨U, s⟩ : CMScaledLevel D ρ p) ⟶ ⟨U, s'⟩) (c : ℕ)
-    (hc : (stageNatIso degree ⟨U, s'⟩).inv ≫
+    (hc : (plainStageNatIso degree ⟨U, s'⟩).inv ≫
         (Functor.curry.obj ((scaledCohomologyAction) degree)).map f.op ≫
-          (stageNatIso degree ⟨U, s⟩).hom =
+          (plainStageNatIso degree ⟨U, s⟩).hom =
       c • 𝟙 ((fixedCohomologyAction U) degree)) :
     cmScaledTransport D ρ p (scaledLambda) (lambdaAt) (lambdaComparison) f =
-      ((c : ℕ) : FiniteCompletion K l.1) • 𝟙 ((lambdaAt) U) := by
-  rw [cmScaledTransport_cmHarrisScaledLambdaComparison, hc, lim_map_nsmul_id,
-    CategoryTheory.Functor.map_nsmul, CategoryTheory.Functor.map_id, Nat.cast_smul_eq_nsmul]
-  rfl
+      ((c : ℕ) : FiniteCompletion K l.1) • 𝟙 ((lambdaAt) U) :=
+  (cmScaledTransport_cmHarrisScaledLambdaComparison D C @preservation composition
+    unitCoherence associativity comparison symmetry stability square universality
+    dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry hRigid
+    l degree f).trans
+    (baseChangeActionFunctor_lim_map_eq_nsmul_id (p := p) (l := l)
+      ((fixedCohomologyAction U) degree) _ c hc)
 
 /-- Raising the exponent of a level from `n` to `n'` acts on the `λ`-adic cohomology, read
 through the identifications, by `ℓ ^ (n' - n)`. -/
@@ -686,15 +865,15 @@ theorem cmHarrisScaledLambdaComparison_raise :
     CMScaledTransportRaise D ρ p (FiniteCompletion K l.1) (scaledLambda) (lambdaAt)
       (lambdaComparison) := by
   intro U s s' hs
-  rw [cmScaledTransport_cmHarrisScaledLambdaComparison_of_conj D C preservation composition
+  rw [cmScaledTransport_cmHarrisScaledLambdaComparison_of_conj D C @preservation composition
     unitCoherence associativity comparison symmetry stability square universality
     dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry
     hRigid l degree U (CMScaledLevel.raise D ρ p U hs) (ℓ ^ (s' - s))
-    (cmHarrisScaledStageNatIso_conj_sameLevel D C preservation composition unitCoherence
+    (cmHarrisScaledStageNatIso_conj_sameLevel D C @preservation composition unitCoherence
       associativity comparison symmetry stability square universality dualityNaturality
       polarizationStability compatibility h htor q p ρ existence geometry hRigid degree U
       (CMScaledLevel.raise D ρ p U hs) (ℓ ^ (s' - s))
-      (fun hk φ hφ hE e => cmHarrisTransportSheafMap_raise D C preservation composition
+      (fun hk φ hφ hE e => cmHarrisTransportSheafMap_raise D C @preservation composition
         unitCoherence associativity comparison symmetry stability square universality
         dualityNaturality polarizationStability compatibility h htor q existence geometry
         hRigid p ρ U hs hk φ hφ e)
@@ -706,23 +885,23 @@ cohomology, read through the identifications. -/
 theorem cmHarrisScaledLambdaComparison_levelTrivial :
     CMScaledTransportLevelTrivial D ρ p (scaledLambda) (lambdaAt) (lambdaComparison) := by
   intro Y f hf
-  have hsch := cmSchemeTower_map_eq_id_of_mem D C preservation composition unitCoherence
+  have hsch := cmSchemeTower_map_eq_id_of_mem D C @preservation composition unitCoherence
     associativity comparison symmetry stability square universality dualityNaturality
     polarizationStability compatibility h htor q (CMScaledLevel.Hom.hom f) hf
-  have hgeom := cmGeometricSchemeTower_map_eq_id_of_mem D C preservation composition
+  have hgeom := cmGeometricSchemeTower_map_eq_id_of_mem D C @preservation composition
     unitCoherence associativity comparison symmetry stability square universality
     dualityNaturality polarizationStability compatibility h htor q (CMScaledLevel.Hom.hom f) hf
-  have h1 := cmScaledTransport_cmHarrisScaledLambdaComparison_of_conj D C preservation
+  have h1 := cmScaledTransport_cmHarrisScaledLambdaComparison_of_conj D C @preservation
     composition unitCoherence associativity comparison symmetry stability square universality
     dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry
     hRigid l degree Y.level (s := Y.scale) (s' := Y.scale) f 1
-    (cmHarrisScaledStageNatIso_conj_sameLevel D C preservation composition unitCoherence
+    (cmHarrisScaledStageNatIso_conj_sameLevel D C @preservation composition unitCoherence
       associativity comparison symmetry stability square universality dualityNaturality
       polarizationStability compatibility h htor q p ρ existence geometry hRigid degree Y.level
       (s := Y.scale) (s' := Y.scale) f 1
       (fun hk φ hφ hE e => by
         rw [one_smul]
-        exact cmHarrisTransportSheafMap_eq_of_mem D C preservation composition unitCoherence
+        exact cmHarrisTransportSheafMap_eq_of_mem D C @preservation composition unitCoherence
           associativity comparison symmetry stability square universality dualityNaturality
           polarizationStability compatibility h htor q existence geometry hRigid p ρ Y f hf hk
           φ hφ e)
@@ -730,28 +909,38 @@ theorem cmHarrisScaledLambdaComparison_levelTrivial :
   rw [Nat.cast_one, one_smul] at h1
   exact h1
 
-/-- Shifting both exponents of a morphism of scaled levels does not change its action on the
-`λ`-adic cohomology, read through the identifications. -/
-theorem cmHarrisScaledLambdaComparison_shift :
-    CMScaledTransportShift D ρ p (scaledLambda) (lambdaAt) (lambdaComparison) := by
+omit [IsCMField F] [IsScalarTower E F A] [IsScalarTower ℚ F A]
+  [HasDerivedCategory (ModuleCat Rcoeff)] in
+/-- If every raise of the exponent from `s` to `s'` acts through the identifications by
+`ℓ ^ (s' - s)`, and `ℓ` is nonzero in the field `Λ`, then shifting both exponents of a morphism of
+scaled levels does not change the map it induces through the identifications. -/
+theorem cmScaledTransportShift_of_raise {𝒞 : Type*} [Category 𝒞] [Preadditive 𝒞] {Λ : Type*}
+    [Field Λ] [Linear Λ 𝒞] {G : (CMScaledLevel D ρ p)ᵒᵖ ⥤ 𝒞} {O : SmallCMLevel D → 𝒞}
+    {ψ : ∀ X : CMScaledLevel D ρ p, G.obj (op X) ≅ O X.level}
+    (hne : (harrisCoefficientPrime p : Λ) ≠ 0) (hraise : CMScaledTransportRaise D ρ p Λ G O ψ) :
+    CMScaledTransportShift D ρ p G O ψ := by
   intro X Y f k₀
-  have hℓΛ : ((ℓ : ℕ) : FiniteCompletion K l.1) ≠ 0 :=
-    harrisCoefficientPrime_ne_zero_completion p l
-  have hraise := cmHarrisScaledLambdaComparison_raise D C preservation composition
-    unitCoherence associativity comparison symmetry stability square universality
-    dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry
-    hRigid l degree
   have hfac : CMScaledLevel.raise D ρ p X.level (Nat.le_add_left X.scale k₀) ≫
       CMScaledLevel.Hom.shift D ρ p f k₀ =
         f ≫ CMScaledLevel.raise D ρ p Y.level (Nat.le_add_left Y.scale k₀) := by
     apply CMScaledLevel.Hom.ext
     exact (Category.id_comp _).trans (Category.comp_id _).symm
-  have h1 := congrArg (cmScaledTransport D ρ p (scaledLambda) (lambdaAt) (lambdaComparison)) hfac
+  have h1 := congrArg (cmScaledTransport D ρ p G O ψ) hfac
   rw [cmScaledTransport_comp, cmScaledTransport_comp,
     hraise X.level (Nat.le_add_left X.scale k₀), hraise Y.level (Nat.le_add_left Y.scale k₀),
-    Linear.comp_smul,
-    Linear.smul_comp, Category.comp_id, Category.id_comp, Nat.add_sub_cancel,
+    Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp, Nat.add_sub_cancel,
     Nat.add_sub_cancel] at h1
-  exact smul_right_injective _ (pow_ne_zero _ hℓΛ) h1
+  exact smul_right_injective _ (pow_ne_zero _ hne) h1
+
+/-- Shifting both exponents of a morphism of scaled levels does not change its action on the
+`λ`-adic cohomology, read through the identifications. -/
+theorem cmHarrisScaledLambdaComparison_shift :
+    CMScaledTransportShift D ρ p (scaledLambda) (lambdaAt) (lambdaComparison) :=
+  cmScaledTransportShift_of_raise (D := D) (p := p) (ρ := ρ)
+    (harrisCoefficientPrime_ne_zero_completion p l)
+    (cmHarrisScaledLambdaComparison_raise D C @preservation composition
+      unitCoherence associativity comparison symmetry stability square universality
+      dualityNaturality polarizationStability compatibility h htor q p ρ existence geometry
+      hRigid l degree)
 
 end Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel

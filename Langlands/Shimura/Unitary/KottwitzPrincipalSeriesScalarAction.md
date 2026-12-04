@@ -1,0 +1,5 @@
+# Scalar action on principal-series subquotients
+
+In the unnormalized principal series of a chart, right translation by a central torus point equals left multiplication by the same point. The defining left covariance of the induced function therefore makes the action scalar with value given by the inducing torus character. The value persists under restriction to a subrepresentation and passage to a quotient by an intertwining map, so `UnramifiedChart.apply_central_of_principalSeries_subquotient` gives the same scalar on every subquotient of the principal series. This lets one read the central factor in the right-frame calculation from the central character of any representation presented as such a subquotient.
+
+`HasPrincipalSeriesParameter.apply_central` applies this argument to the scalar-extended spherical constituent. In the central factor computation of Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)*, §5.2, (5.24)–(5.31), printed pp. 140–141, it identifies the inducing-character value on the central point with the central character of the constituent.

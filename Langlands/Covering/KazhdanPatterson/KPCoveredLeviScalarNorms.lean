@@ -1,4 +1,5 @@
 import Langlands.Covering.KazhdanPatterson.CoveredLeviDeterminantUnitStructure
+import Langlands.Covering.KazhdanPatterson.MetaplecticTensorProductCentralCharacter
 import Langlands.Covering.KazhdanPatterson.GenuineMetaplecticTensorProduct
 import Langlands.Representation.Filtration.CentralEigenspaceSplitting
 
@@ -50,19 +51,6 @@ theorem restrictSubgroup_hom_eigen {G : Type*} [Group G] [TopologicalSpace G]
   exact ((SmoothRep.hom f).isIntertwining _ _ y v).symm
 
 end Scalar
-
-private theorem external_apply_of_scalar {k : ℕ} {Γ : Fin k → Type uF} [∀ i, Group (Γ i)]
-    {W : Fin k → Type uV} [∀ i, AddCommGroup (W i)] [∀ i, Module ℂ (W i)]
-    (ρ : ∀ i, Representation ℂ (Γ i) (W i)) (x : ∀ i, Γ i) (a : Fin k → ℂ)
-    (h : ∀ i v, ρ i (x i) v = a i • v) (v : PiTensorProduct ℂ W) :
-    FiniteTensor.external ρ x v = (∏ i, a i) • v := by
-  induction v using PiTensorProduct.induction_on with
-  | smul_tprod t v =>
-    simp only [map_smul, FiniteTensor.external_tprod]
-    rw [show (fun i => ρ i (x i) (v i)) = (fun i => a i • v i) from funext (fun i => h i (v i)),
-      MultilinearMap.map_smul_univ]
-    exact smul_comm _ _ _
-  | add v w hv hw => simp only [map_add, hv, hw, smul_add]
 
 section Power
 
@@ -159,7 +147,7 @@ theorem IsGenuineMetaplecticTensorProduct.scalar_norm_of_blockScalarPower
     change (coveredLeviPowerTensor B e σ he D ε κ H c m hA Dᵢ hB V).obj.representation
       (coveredLeviPowerEquiv B e σ (P.projection x)) v = _
     rw [coveredLeviPowerTensor_projection B e σ he D ε κ H c m hA Dᵢ hB V x]
-    exact external_apply_of_scalar (fun i => (V i).obj.representation) x t hteig v
+    exact FiniteTensor.external_apply_of_smul (fun i => (V i).obj.representation) x t hteig v
   have hw : τ.obj.representation z.val (SmoothRep.hom f v) =
       (∏ i, t i) • SmoothRep.hom f v :=
     restrictSubgroup_hom_eigen (N := coveredLeviPowerSubgroup B e σ) (A := τ.obj) f hact

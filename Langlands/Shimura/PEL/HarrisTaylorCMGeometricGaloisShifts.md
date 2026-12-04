@@ -7,6 +7,17 @@ global sections. It identifies their underlying maps with the cohomological
 images of the original geometric coefficient maps and proves both scalar
 composites in each case.
 
+The derived constructions are split across two imported modules.
+[`HarrisTaylorCMGeometricGaloisDerivedShiftMaps`](HarrisTaylorCMGeometricGaloisDerivedShiftMaps.md)
+contains the exponent shift, the common reduction, the coefficient
+comparison theorem `cmHarrisGeometricCoefficientGaloisIso_shiftInclusion`,
+the derived shifted system, the derived inclusion and reduction, and their
+two component formulas.
+[`HarrisTaylorCMGeometricGaloisDerivedShiftScalars`](HarrisTaylorCMGeometricGaloisDerivedShiftScalars.md)
+proves the two derived scalar composites. This module imports both and
+contains the ordinary cohomology and section constructions, their
+component formulas and their four scalar composites.
+
 ## Arithmetic, geometry and coefficients
 
 The arithmetic input is the same as in the
@@ -133,9 +144,12 @@ Write A, B_d and C₀ for the published systems
 Their Galois operators are the original pullback-with-coefficients maps
 along g_σ using `Ψ_σ.hom.app r`.
 
-The private index functor `cmGaloisShiftIndex k` is the opposite of the
-monotone map `r ↦ r + k`. Composition with it defines the three public
-systems
+The index functor `cmGeometricExponentShift k` is the opposite of the
+monotone map `r ↦ r + k`. This module's private functor
+`cmGaloisShiftIndex k` has the same definition. Composition with
+`cmGeometricExponentShift k` defines the derived system, and composition
+with `cmGaloisShiftIndex k` defines the ordinary and section systems.
+The three public systems are
 
 ```text
 cmHarrisGeometricGaloisDerivedShiftedAction k = A[k],
@@ -162,26 +176,38 @@ cmHarrisGeometricGaloisSectionsShiftReduction k : C₀[k] ⟶ C₀.
 ```
 
 Consequently every component is Galois-equivariant and every map is
-compatible with all original exponent reductions. For the derived
-inclusion, its component is `RD.map (I_k.app r)`. The private commutation
-lemma uses the published formulas for the original Galois operators,
-precomposition and postcomposition of derived pullback with coefficients,
-and the coefficient-comparison equation above. Its private naturality
-lemma applies RD to naturality of I_k. A named private component combines
-these proofs into an action morphism, which forms the natural
-transformation.
+compatible with all original exponent reductions. The derived inclusion
+comes from the normalized morphism of coefficient diagrams
+after reindexing along exponent shift on the product category. Coefficient
+equivariance and exponent naturality give its compatibility with the combined
+arrows. The derived action functor then gives its component `RD.map (I_k.app r)`
+and supplies both equivariance and naturality. This is definitionally equal
+to the natural transformation assembled from those components.
 
-Each reverse map is the original action functor applied to
+This module also keeps private equivariance and naturality lemmas, both
+stated for the morphisms `RD.map (I_k.app r)`, and a private named action
+morphism `cmGaloisDerivedInclusionComponent k r`. They are read off from
+the derived inclusion: the lemmas are its equivariance at r and the
+underlying-morphism form of its naturality, and the named morphism is its
+component at r. That component is definitionally the action morphism
+with underlying map `RD.map (I_k.app r)` and the private equivariance
+proof.
+
+The common reduction `cmGeometricExponentReduction` applies the original
+action functor to
 `(homOfLE (Nat.le_add_right r.unop k)).op` at r. Its naturality follows
 from functoriality and uniqueness of arrows in the exponent category.
-The published original reduction-identification theorems therefore give
-its exact underlying map.
+Its specializations are definitionally equal to the reductions constructed
+componentwise by these arrows. The reduction-identification theorems give
+their exact underlying maps.
 
 The ordinary inclusion is the derived inclusion transported through
 `cmHarrisGeometricGaloisDerivedHomologyIso d`. The section inclusion uses
 `cmHarrisGeometricGaloisDerivedZeroIso`. Both comparisons are already
 Galois-equivariant and natural in the exponent, so their conjugated maps
-are morphisms of the original action systems.
+are morphisms of the original action systems. The transport is
+definitionally the composite of the inverse comparison, the image of the
+derived inclusion and the forward comparison on the shifted diagram.
 
 For each of the three prefixes `Derived`, `Cohomology` and `Sections`,
 the theorems with suffixes `ShiftInclusion_app_hom` and
@@ -195,11 +221,9 @@ H_d.map (I_k.app r),  H_d.map (P_k.app r),
 
 respectively. For the transported inclusions these equalities use
 naturality of the canonical homology comparison at `I_k.app r`, followed
-by cancellation of its inverse and forward components. The small private
-lemma `cmGaloisNatIso_conjugate` implements precisely this categorical
-calculation. Thus the maps are identified with cohomology or actual
-sections of the original inclusions, rather than only specified up to
-an unspecified isomorphism.
+by cancellation of its inverse and forward components.
+`cmGaloisNatIso_conjugate` implements this calculation for a natural
+isomorphism between a composite functor and a third functor.
 
 ## Both scalar composites
 
@@ -217,21 +241,29 @@ I_Γ,k ≫ P_Γ,k = powSMul m k C₀,
 P_Γ,k ≫ I_Γ,k = powSMul m k C₀[k].
 ```
 
-Here the I and P symbols denote the corresponding newly constructed
-equivariant maps. These are equalities of natural transformations in the
-action categories, with categorical composition written in execution
+Here the I and P symbols denote the corresponding equivariant maps
+constructed above. These are equalities of natural transformations in
+the action categories, with categorical composition written in execution
 order.
 
-Each proof reduces first to an exponent and then to the underlying
-morphism using natural-transformation extensionality and `Action.Hom.ext`.
-The underlying-map identifications turn the composite into the image of
-`I_k.app r ≫ P_k.app r`, or of the reverse composite. The published
-geometric coefficient scalar identity evaluates it, and `map_powSMul`
-transports the result through the additive functor. Additivity of RD is
-inherited from the actual derived-complex construction; additivity of
-H_d is the published right-derived additivity instance; Γ has its
-existing additive structure. No exactness or monicity of higher
-cohomology is used or concluded.
+The two derived proofs reduce first to an exponent and then to the
+underlying morphism using natural-transformation extensionality and
+`Action.Hom.ext`. The derived component formulas turn the composite into
+the image under RD of `I_k.app r ≫ P_k.app r`, or of the reverse
+composite. The published geometric coefficient scalar identity evaluates
+it, and `map_powSMul` transports the result through RD, whose additivity
+is inherited from the actual derived-complex construction.
+
+The four ordinary and section proofs transport the derived identities.
+Let L be the homology functor of degree d, or of degree 0 for sections,
+applied to Galois actions, and let J be the homology or zero-degree
+comparison. The inclusion is `J.inv ≫ L(I_D,k) ≫ J[k].hom`, where `J[k]`
+is J at the shifted exponents. Naturality
+of J and of its inverse with respect to the common reduction moves the
+reduction past J. The additive functor L carries the derived scalar
+composite to multiplication by `m^k`, which commutes with J, and J
+cancels with its inverse. No exactness or monicity of higher cohomology
+is used or concluded.
 
 ## Source, internal derivation and retained obligations
 
@@ -263,5 +295,5 @@ rationalization, Hecke coefficient maps and the remaining geometric
 existence and canonical-model proofs remain separate obligations. This
 module does not complete the actual unitary Shimura construction.
 
-The pinned environment is Lean 4.34.0
-and Mathlib `5ed2965256430c3649e86755f9576b54eca72435`.
+The pinned environment is Lean 4.35.0
+and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
