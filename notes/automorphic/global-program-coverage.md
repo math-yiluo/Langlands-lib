@@ -17,7 +17,8 @@ The section on checked reuse separately identifies checked results in the Librar
 tables and the nine rows of checked reuse below are a snapshot at that Library
 commit. The later sections record later developments, each checked against the Library commit
 it names. Where a statement named in this note is now proved in the Library, the note says so
-and names the proof.
+and names the proof, either where the statement is discussed or in the table of the last
+section, "Later proofs of targets recorded above".
 
 ## How to read the status
 
@@ -171,14 +172,21 @@ declarations by module name. The files were compared against Library
 | `Langlands.Automorphic.automorphicDifferentialGrowth` in [`DifferentialGrowthProof.lean`](../../Langlands/Automorphic/DifferentialGrowthProof.lean), proving `AutomorphicDifferentialGrowthStatement` | `8f53f05bb76983088fd64f190658c6ac4c3edc1b` | Genuine GL_n enveloping action, arbitrary number field and every natural rank, with bounds separately on finite slices. Does not prove general-reductive uniform moderate growth or spectral existence. |
 | `Langlands.Automorphic.Unramified.CuspidalSpectralRigidityStatement` in [`CuspidalSpectralRigidityStatement.lean`](../../Langlands/Automorphic/Unramified/CuspidalSpectralRigidityStatement.lean) | `0123ad79ddfe032cfbdceb25fbf4cf3dbf574612` | JS-II printed pp.805–809, Theorem 4.2 and numerical recovery in Theorem 4.4. Actual full cuspidal classes, supplied genuine presentations, mixed positive ranks, repetitions and one finite exception set. Analytic independence/recovery proofs, presentation existence/uniqueness and induced/isobaric realization remain open (the Library now derives the statement from `CuspidalPairPoleStatement`, by `cuspidalSpectralRigidityLandauReduction` with the proved `cuspidalPairAbsoluteConvergence`). |
 | `Langlands.Automorphic.Unramified.CyclicCuspidalFiberStatement` in [`CyclicCuspidalFiberStatement.lean`](../../Langlands/Automorphic/Unramified/CyclicCuspidalFiberStatement.lean) | `9de4c69288df556276e9782428eda52c7ee37341` | AC89 III.3.1, printed pp.199–201: cyclic extension, same positive rank, actual norm-trivial finite-order twist, all places above and residue-degree powers. The common-upstairs consequence assumes the analytic proposition; no lifting/descent proof follows. |
-| `Langlands.ClassFieldTheory.Global.RelativeWeilGroup.AssociatedFactorStatement` in [`AssociatedFactorStatement.lean`](../../Langlands/Automorphic/AssociatedFactorStatement.lean) | `efef3e8dad656737d40a56704c6373cf894d3cbd` | Henniart 2000 §§2.3–2.4, printed pp.444–445; Henniart 1986 Theorem 4.1, Lemma 4.4 and Proposition 4.5, pp.157–160. Four unproved propositions with the qualifications below. |
+| `Langlands.ClassFieldTheory.Global.RelativeWeilGroup.AssociatedFactorStatement` in [`AssociatedFactorStatement.lean`](../../Langlands/Automorphic/AssociatedFactorStatement.lean) | `efef3e8dad656737d40a56704c6373cf894d3cbd` | Henniart 2000 §§2.3–2.4, printed pp.444–445; Henniart 1986 Theorem 4.1, Lemma 4.4 and Proposition 4.5, pp.157–160. Four propositions with the qualifications below (unproved at this snapshot; the Library now proves all four, see below). |
 | Current [`AssociatedFactorStatement.md`](../../Langlands/Automorphic/AssociatedFactorStatement.md) correction | `bc8de2287e5c24972c55277b2aa9611523dfc5dc` (documentation correction) | Lean unchanged. The corrected prose acknowledges conditional existential claims for measures, common factors and inducing blocks; it does not claim witnesses were constructed or propositions proved. Current Lean matches the original; current Markdown matches this correction. |
 | `Langlands.RankinSelberg.reflectionRigidity` in [`ReflectionRigidityProof.lean`](../../Langlands/Representation/RankinSelberg/ReflectionRigidityProof.lean), proving `ReflectionRigidityStatement` | `84f5d5a32df09643d499627f7ca72504805d3365` | Internal two-polynomial reciprocal-reflection rigidity with a strict radius gap, normalized polynomials, arbitrary integer monomial exponent and complex unit. Reuse with rational-evaluation infrastructure; it is not a proof of the four-polynomial GammaSeparation conjunction. |
 
 The associated-factor conjunction comprises `AssociatedGammaStatement`,
 `AssociatedTemperedFactorStatement`, `AssociatedSupercuspidalInductionStatement`
 and `AssociatedCuspidalFactorStatement`, all in
-`Langlands.ClassFieldTheory.Global.RelativeWeilGroup`. Its retained limits are:
+`Langlands.ClassFieldTheory.Global.RelativeWeilGroup`. The Library now proves
+the four, in the same namespace, as `associatedGamma`,
+`associatedTemperedFactor`, `associatedSupercuspidalInduction` and
+`associatedCuspidalFactor` (`AssociatedGammaProof.lean`,
+`AssociatedTemperedFactorProof.lean`, `AssociatedSupercuspidalInductionProof.lean`
+and `AssociatedCuspidalFactorProof.lean` in `Langlands/Automorphic/`).
+These proofs do not widen the scope of the conjunction, whose retained limits
+are:
 
 - Finite-level relative Weil groups, not Henniart's absolute global Weil group.
 - Actual cuspidal classes, not the full isobaric/noncuspidal source scope.
@@ -2385,6 +2393,17 @@ singleton branches and their comparisons.
   induction. [Supercuspidal descent](../../Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeSupercuspidalStatement.md),
   [tower comparison](../../Langlands/Automorphic/Unramified/RestrictedTowerBaseChangeHeckeComponentStatement.md),
   [complex-place comparison](../../Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeComplexPlaceStatement.md)
+  The Library now proves supercuspidal descent and the complex-place
+  comparison without hypotheses.
+  `restrictedCyclicWeakBaseChangeSupercuspidal_by_pairOrders`
+  matches the Euler factors of the contragredient self-pairs upstairs with
+  the norm-kernel twists of those downstairs, compares their local gamma
+  orders and applies the gamma-order criterion for supercuspidality.
+  `restrictedCyclicWeakBaseChangeComplexPlace` derives the complex-place
+  comparison from the restricted complex-place compatibility of weak lifts,
+  without strong cyclic base change.
+  [Supercuspidal descent proof](../../Langlands/Automorphic/Unramified/CyclicSupercuspidalDescentPairOrders.md),
+  [complex-place proof](../../Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeComplexPlaceProof.md)
 - `CyclicWeakInductionSupercuspidalStatement` gives the distinguished
   supercuspidal component of a supplied weak induction in the prime branch,
   after regular induction produces the class. The Library proves this
@@ -2407,3 +2426,207 @@ multiplicity form of Henniart (2001), §5.5, printed pp. 178–179
 (PDF pp. 13–14), with the spaced hypotheses of the Harris construction.
 [Geometric theorem with multiplicity](../../Langlands/Galois/Harris1998MultiplicityStatement.md),
 [spaced Harris input](../../Langlands/Global/Arithmetic/HarrisProposition48RestrictedCyclicReductionStatement.md)
+
+## Cuspidal classes on the canonical quotient, normalized inducing data and the restricted cyclic candidate
+
+The declarations in this section were checked in Library
+`a2bf2f15cacaf37f64dacd464e11153ee0e4dcfb`.
+
+### Getz–Hahn Theorems 9.1.2 and 9.7.3 on the canonical quotient
+
+`Langlands.Global.RestrictionSplitCentre.groupSchemeCanonicalCuspidalTraceClass`
+proves `GroupSchemeCanonicalCuspidalTraceClassStatement`. Let \(G\) be a
+connected reductive group over a number field. A compactly supported
+continuous test on the norm-one group \(G(\mathbb A_F)^1\) satisfying
+`IsPositiveQuotientTestFunction` acts on the canonical almost-everywhere
+cuspidal subspace of \(L^2([G])\) by a trace-class operator. This is
+the trace-class clause of Getz–Hahn Theorem 9.1.2, printed p. 241
+(PDF p. 253), over number fields, with the test group
+\(A_G\backslash G(\mathbb A_F)\) expressed through the norm-one
+identification. The other clause of that theorem, closedness of the
+cuspidal subspace, is not part of the statement: the statement uses
+`isClosed_canonicalFullAEL2CuspidalSubmodule` to make the cuspidal
+subspace complete, so that the integrated action is defined on it. The
+proof lifts the test to a smooth compactly supported
+test on \(G(\mathbb A_F)\) with
+`groupSchemePositiveQuotientTestLift`. On the positive-torus model,
+`groupSchemeFullAEL2CuspidalSpectral` makes its integrated operator trace
+class. `groupSchemePositiveQuotientCuspidalOperatorComparison` then equates
+that operator with the norm-one operator of the test. The isometric
+equivalence `fullAEL2CuspidalEquiv` of the two cuspidal subspaces
+intertwines the right actions, and `isTraceClass_sandwich` transfers trace
+class to the canonical quotient.
+[Statement](../../Langlands/Automorphic/GroupSchemeCanonicalCuspidalTraceClassStatement.md),
+[proof](../../Langlands/Automorphic/GroupSchemeCanonicalCuspidalTraceClassProof.md)
+
+`Langlands.Global.adelicL2CuspidalAlgebraicRealization` proves
+`AdelicL2CuspidalAlgebraicRealizationStatement`. Every irreducible
+\((\mathfrak g,K_\infty)\times G(\mathbb A_F^\infty)\)-submodule of the
+smooth finite cuspidal vectors is the space of finite vectors of its
+closure, and that closure is an irreducible closed invariant subspace. In
+the proof of the class bijection of Theorem 6.5.3, printed p. 169 (PDF
+p. 183), restated as Theorem 9.7.3, Getz–Hahn identify a classical
+occurrence by its nonzero projection to an isotypic subspace, printed
+pp. 265–266 (PDF pp. 277–278), before (9.42). The Library's realization
+theorem identifies the finite vectors of the closure of each specified
+embedded irreducible submodule; it concerns submodules of \(L^2([G])\), not
+modules of classical cusp forms. The proof projects the
+submodule to a summand
+of `canonicalFullAEL2CuspidalDiscreteDecomposition` with nonzero image and
+inverts the projection on finite vectors. The multiplicity comparison
+extends the inverse to a bounded intertwiner, and a Schur lemma for
+intertwiners out of an irreducible subspace makes it a multiple of an
+isometry.
+[Statement](../../Langlands/Global/AdelicL2CuspidalAlgebraicRealizationStatement.md),
+[proof](../../Langlands/Global/AdelicL2CuspidalAlgebraicRealizationProof.md)
+
+`Langlands.Global.RestrictionSplitCentre.groupSchemeCanonicalClassicalCuspidalClassBijection`
+proves `GroupSchemeCanonicalClassicalCuspidalClassBijectionStatement`, the
+class bijection in the last sentence of Getz–Hahn Theorem 9.7.3, printed
+pp. 265–267 (PDF pp. 277–279). Descending classical cusp forms are bounded
+and square integrable. Their image `C` in \(L^2([G])\) is stable under
+\(K_\infty\), the finite adelic group and the real Lie derivatives. The
+classical functions follow the smoothness convention of Borel–Jacquet
+§§4.1–4.2, printed pp. 194–195 (PDF pp. 189–190): smooth archimedean
+slices and a common open finite level. Getz–Hahn's algebraic tensor
+condition in (6.1), printed p. 158 (PDF p. 172), is stronger, and with it
+a group with a proper rational parabolic subgroup has no nonzero cusp
+forms (see [Getz–Hahn (6.1) and cusp forms](getz-hahn-literal-tensor-boundary.md)).
+On irreducible occurrences, intersection with the finite vectors and closure
+are mutually inverse. Two Hilbert occurrences are unitarily equivalent
+exactly when their finite-vector modules are isomorphic. The proof
+transports `groupSchemePositiveCuspidalFormMemLp` to the canonical
+quotient. It expands each classical vector with
+`groupSchemeCanonicalCuspidalAlgebraicDecomposition` and then applies
+`adelicL2CuspidalAlgebraicIrreducibility`,
+`adelicL2CuspidalAlgebraicRealization` and
+`adelicL2CuspidalEquivalenceReflection`.
+[Statement](../../Langlands/Automorphic/GroupSchemeCanonicalClassicalCuspidalClassBijectionStatement.md),
+[proof](../../Langlands/Automorphic/GroupSchemeCanonicalClassicalCuspidalClassBijectionProof.md)
+
+### Getz–Hahn Theorem 10.7.2 with exponents
+
+`Langlands.Global.cuspidalInducingExponentRecovery` proves
+`CuspidalInducingExponentRecoveryStatement`. Let \(T\) and \(T'\) be
+cuspidal realizations, each trivial on the positive split centre of its
+general linear group, and let \(z,z'\in\mathbb C\). If
+\(T\lvert\det\rvert^{z}\) and \(T'\lvert\det\rvert^{z'}\) have the same
+positive-rank cuspidal class, then \(z=z'\) and \(T\) and \(T'\) have the
+same class. The proof aligns the ranks and compares the central characters
+on the positive real scalar ideles. There the original characters are
+trivial and the determinant norm detects the whole exponent. The common
+twist then cancels on the operator classes.
+[Statement](../../Langlands/Global/Factors/CuspidalInducingExponentRecoveryStatement.md),
+[proof](../../Langlands/Global/Factors/CuspidalInducingExponentRecoveryProof.md)
+
+`Langlands.Global.normalizedCuspidalInducingDataRigidity` proves
+`NormalizedCuspidalInducingDataRigidityStatement`, the permutation
+assertion of Getz–Hahn Theorem 10.7.2, printed p. 287 (PDF p. 299). The two
+finite families consist of split-centre-trivial cuspidal realizations with
+complex exponents and the same total rank. The shifted realizations come
+with spectral presentations whose finite local components are irreducible
+and admissible. At every finite place outside a common finite set, all
+shifted local inducing components of both families are spherical, and the
+two normalized standard block inductions share an irreducible admissible
+spherical subquotient. Then a bijection of the index sets matches the
+exponents and the original positive-rank cuspidal classes. The proof
+applies `cuspidalInducingDataRigidity` to the shifted families and
+`cuspidalInducingExponentRecovery` to each matched pair.
+[Statement](../../Langlands/Global/Factors/NormalizedCuspidalInducingDataRigidityStatement.md),
+[proof](../../Langlands/Global/Factors/NormalizedCuspidalInducingDataRigidityProof.md)
+
+### The candidate from the restricted cyclic inputs
+
+`Langlands.Henniart.candidateExistenceRestrictedCyclic` proves
+`CandidateExistenceRestrictedCyclicStatement` at six independent universe
+levels. Its six premises are the geometric theorem with multiplicity
+`Harris1998Theorem12CuspidalMultiplicityStatement` and the five restricted
+cyclic statements of the previous section:
+`RestrictedCyclicRegularInductionStatement`,
+`RestrictedCyclicStableDescentStatement`,
+`RestrictedCyclicWeakBaseChangeSupercuspidalStatement`,
+`RestrictedTowerBaseChangeHeckeComponentStatement` and
+`RestrictedCyclicWeakBaseChangeComplexPlaceStatement`. From these it concludes
+`CandidateExistenceStatement`: every homomorphism from the absolute Galois
+group of a \(p\)-adic field to a finite group has a Henniart candidate, as
+in Henniart (2000), Theorem 3.1 and §§3.3–3.8, printed pp. 448–451
+(PDF pp. 10–13). The proof has three steps.
+`proposition48RestrictedCyclicReduction` gives
+`Proposition48ExactStabilizerSpacedStatement`, with Library theorems for
+its other fourteen inputs. `candidateExistenceExactStabilizerSpacedTCReduction`
+then constructs the candidate with `associatedSupercuspidalInductionTC`,
+`relativeCertifiedPoleComparisonsTC` and `henniartCompositeMapTC`. Finally,
+`LatticeMap.carrierPostcompose` transports the supercuspidal lattice to an
+arbitrary local carrier universe, and
+`LatticeMap.henniartProperties_carrierPostcompose` keeps all the candidate
+properties. The six premises remain hypotheses of this theorem.
+[Statement](../../Langlands/Correspondence/HenniartCandidateExistenceRestrictedCyclicStatement.md),
+[proof](../../Langlands/Correspondence/HenniartCandidateExistenceRestrictedCyclicProof.md)
+
+Two of the six premises are proved in separate Library modules, both at all
+four universe levels and without hypotheses (see the previous section):
+`RestrictedCyclicWeakBaseChangeComplexPlaceStatement`, as
+`Langlands.Automorphic.Unramified.restrictedCyclicWeakBaseChangeComplexPlace`,
+and `RestrictedCyclicWeakBaseChangeSupercuspidalStatement`, as
+`Langlands.Automorphic.Unramified.restrictedCyclicWeakBaseChangeSupercuspidal_by_pairOrders`.
+Supplying these two proofs leaves four hypotheses for
+`CandidateExistenceStatement`: the geometric theorem with multiplicity,
+restricted regular induction, restricted stable descent and the restricted
+tower Hecke comparison. After inserting the two compatibility proofs, the
+application of `candidateExistenceRestrictedCyclic` takes these four
+statements as hypotheses.
+
+## Later proofs of targets recorded above
+
+This section was checked against Library
+`a2bf2f15cacaf37f64dacd464e11153ee0e4dcfb`. It indexes selected statements
+discussed in the sections above, together with their proofs, including the
+two restricted cyclic comparisons of the two preceding sections. The Library
+proves each one by a theorem whose type is exactly the statement, at all of
+its universe levels and without hypotheses. The earlier sections remain
+records of the Library commits they name.
+
+| Statement | Proof in the Library | File |
+| --- | --- | --- |
+| `Langlands.Automorphic.Unramified.CuspidalSpectralRigidityStatement` | `Langlands.Automorphic.Unramified.cuspidalSpectralRigidity` | [`Langlands/Automorphic/Unramified/CuspidalSpectralRigidityProof.lean`](../../Langlands/Automorphic/Unramified/CuspidalSpectralRigidityProof.md) |
+| `Langlands.Global.CuspidalPairPoleStatement` | `Langlands.Global.CuspidalPairPoles.cuspidalPairPole` | [`Langlands/Global/Factors/CuspidalPairPoleProof.lean`](../../Langlands/Global/Factors/CuspidalPairPoleProof.md) |
+| `Langlands.Global.GammaPolynomialSeparationStatement` | `Langlands.Global.gammaPolynomialSeparation` | [`Langlands/Global/Factors/SeparationProof.lean`](../../Langlands/Global/Factors/SeparationProof.md) |
+| `Langlands.Global.ReflectedRootRegionStatement` | `Langlands.Global.reflectedRootRegion` | [`Langlands/Global/Factors/SeparationProof.lean`](../../Langlands/Global/Factors/SeparationProof.md) |
+| `Langlands.Global.CMCharacterGlobalizationStatement` | `Langlands.Global.cmCharacterGlobalization` | [`Langlands/Global/Arithmetic/CMCharacterGlobalizationProof.lean`](../../Langlands/Global/Arithmetic/CMCharacterGlobalizationProof.md) |
+| `Langlands.Automorphic.Unramified.CyclicCuspidalFiberStatement` | `Langlands.Automorphic.Unramified.cyclicCuspidalFiber` | [`Langlands/Automorphic/Unramified/CyclicCuspidalFiberProof.lean`](../../Langlands/Automorphic/Unramified/CyclicCuspidalFiberProof.md) |
+| `Langlands.ClassFieldTheory.Global.RelativeWeilGroup.AssociatedTemperedFactorStatement` | `Langlands.ClassFieldTheory.Global.RelativeWeilGroup.associatedTemperedFactor` | [`Langlands/Automorphic/AssociatedTemperedFactorProof.lean`](../../Langlands/Automorphic/AssociatedTemperedFactorProof.md) |
+| `Langlands.ClassFieldTheory.Global.RelativeWeilGroup.AssociatedCuspidalFactorStatement` | `Langlands.ClassFieldTheory.Global.RelativeWeilGroup.associatedCuspidalFactor` | [`Langlands/Automorphic/AssociatedCuspidalFactorProof.lean`](../../Langlands/Automorphic/AssociatedCuspidalFactorProof.md) |
+| `Langlands.Global.EisensteinMeromorphicContinuationStatement` | `Langlands.Global.eisensteinMeromorphicContinuation` | [`Langlands/Global/AdelicEisensteinContinuationProof.lean`](../../Langlands/Global/AdelicEisensteinContinuationProof.md) |
+| `Langlands.Global.EisensteinFunctionalEquationStatement` | `Langlands.Global.eisensteinFunctionalEquation` | [`Langlands/Global/AdelicEisensteinFunctionalEquationProof.lean`](../../Langlands/Global/AdelicEisensteinFunctionalEquationProof.md) |
+| `Langlands.Global.IntertwiningCocycleStatement` | `Langlands.Global.intertwiningCocycle` | [`Langlands/Global/AdelicIntertwiningCocycleProof.lean`](../../Langlands/Global/AdelicIntertwiningCocycleProof.md) |
+| `Langlands.Global.IntertwiningMeromorphicContinuationStatement` | `Langlands.Global.intertwiningMeromorphicContinuation` | [`Langlands/Global/AdelicIntertwiningContinuationProof.lean`](../../Langlands/Global/AdelicIntertwiningContinuationProof.md) |
+| `Langlands.Global.IntertwiningFiniteSpanStatement` | `Langlands.Global.intertwiningFiniteSpan` | [`Langlands/Global/AdelicIntertwiningFiniteSpanProof.lean`](../../Langlands/Global/AdelicIntertwiningFiniteSpanProof.md) |
+| `Langlands.Global.IntertwiningWeakMeromorphicContinuationStatement` | `Langlands.Global.intertwiningWeakMeromorphicContinuation` | [`Langlands/Global/AdelicIntertwiningWeakContinuationProof.lean`](../../Langlands/Global/AdelicIntertwiningWeakContinuationProof.md) |
+| `Langlands.Global.RootHyperplaneSingularitiesStatement` | `Langlands.Global.rootHyperplaneSingularities` | [`Langlands/Global/AdelicRootHyperplaneProof.lean`](../../Langlands/Global/AdelicRootHyperplaneProof.md) |
+| `Langlands.Global.PositiveChamberNonemptyStatement` | `Langlands.Global.positiveChamberNonempty` | [`Langlands/Global/AdelicPositiveChamberProof.lean`](../../Langlands/Global/AdelicPositiveChamberProof.md) |
+| `Langlands.Global.IntertwiningImaginaryUnitarityStatement` | `Langlands.Global.intertwiningImaginaryUnitarity` | [`Langlands/Global/LocalWavePacketMainTermLimitProof.lean`](../../Langlands/Global/LocalWavePacketMainTermLimitProof.md) |
+| `Langlands.Automorphic.GroupSchemeFunctions.GeneralLinearCuspidalMultiplicityOneStatement` | `Langlands.Automorphic.GroupSchemeFunctions.generalLinearCuspidalMultiplicityOne` | [`Langlands/Automorphic/GeneralLinearCuspidalMultiplicityOneProof.lean`](../../Langlands/Automorphic/GeneralLinearCuspidalMultiplicityOneProof.md) |
+| `Langlands.Global.CuspidalPairBoundaryNonvanishingStatement` | `Langlands.Global.cuspidalPairBoundaryNonvanishing` | [`Langlands/Global/Factors/CuspidalPairBoundaryNonvanishingUniverseZeroProof.lean`](../../Langlands/Global/Factors/CuspidalPairBoundaryNonvanishingUniverseZeroProof.md) |
+| `Langlands.Global.CuspidalPairEisensteinCoefficientStatement` | `Langlands.Global.cuspidalPairEisensteinCoefficient` | [`Langlands/Global/Factors/CuspidalPairEisensteinCoefficientProof.lean`](../../Langlands/Global/Factors/CuspidalPairEisensteinCoefficientProof.md) |
+| `Langlands.Global.CuspidalIsobaricPoleOrderStatement` | `Langlands.Global.cuspidalIsobaricPoleOrder` | [`Langlands/Global/Factors/CuspidalIsobaricPoleOrderProof.lean`](../../Langlands/Global/Factors/CuspidalIsobaricPoleOrderProof.md) |
+| `Langlands.Global.PoleComparison.RelativeCertifiedPoleComparisonsStatement` | `Langlands.Global.PoleComparison.relativeCertifiedPoleComparisons` | [`Langlands/Global/Factors/RelativeCertifiedPoleComparisonsProof.lean`](../../Langlands/Global/Factors/RelativeCertifiedPoleComparisonsProof.md) |
+| `Langlands.Global.PoleComparison.HenniartCompositeMapStatement` | `Langlands.Global.PoleComparison.henniartCompositeMapProperties` | [`Langlands/Global/Factors/HenniartCompositeMapProof.lean`](../../Langlands/Global/Factors/HenniartCompositeMapProof.md) |
+| `Langlands.Global.CuspidalStrongMultiplicityOneStatement` | `Langlands.Global.cuspidalStrongMultiplicityOne` | [`Langlands/Global/Factors/CuspidalStrongMultiplicityOneProof.lean`](../../Langlands/Global/Factors/CuspidalStrongMultiplicityOneProof.md) |
+| `Langlands.Global.CuspidalInducingDataRigidityStatement` | `Langlands.Global.cuspidalInducingDataRigidity` | [`Langlands/Global/Factors/CuspidalInducingDataRigidityProof.lean`](../../Langlands/Global/Factors/CuspidalInducingDataRigidityProof.md) |
+| `Langlands.Global.CuspidalIsobaricRealizationStatement` | `Langlands.Global.cuspidalIsobaricRealization` | [`Langlands/Global/Factors/CuspidalIsobaricRealizationProof.lean`](../../Langlands/Global/Factors/CuspidalIsobaricRealizationProof.md) |
+| `Langlands.Global.CuspidalInducedConstituentAutomorphyStatement` | `Langlands.Global.cuspidalInducedConstituentAutomorphy` | [`Langlands/Global/Factors/CuspidalInducedConstituentAutomorphyProof.lean`](../../Langlands/Global/Factors/CuspidalInducedConstituentAutomorphyProof.md) |
+| `Langlands.Global.CuspidalIsobaricAutomorphyStatement` | `Langlands.Global.cuspidalIsobaricAutomorphy` | [`Langlands/Global/Factors/CuspidalIsobaricAutomorphyProof.lean`](../../Langlands/Global/Factors/CuspidalIsobaricAutomorphyProof.md) |
+| `Langlands.Global.IsobaricStrongMultiplicityOneStatement` | `Langlands.Global.isobaricStrongMultiplicityOne` | [`Langlands/Global/Factors/IsobaricStrongMultiplicityOneProof.lean`](../../Langlands/Global/Factors/IsobaricStrongMultiplicityOneProof.md) |
+| `Langlands.Archimedean.RealStandardIsotypicParameterUniquenessStatement` | `Langlands.Archimedean.realStandardIsotypicParameterUniqueness` | [`Langlands/Representation/Archimedean/RealStandardIsotypicParameterUniquenessProof.lean`](../../Langlands/Representation/Archimedean/RealStandardIsotypicParameterUniquenessProof.md) |
+| `Langlands.Archimedean.RealUnitaryGenericPairRegularityStatement` | `Langlands.Archimedean.realUnitaryGenericPairRegularity` | [`Langlands/Representation/Archimedean/RealUnitaryGenericPairRegularityProof.lean`](../../Langlands/Representation/Archimedean/RealUnitaryGenericPairRegularityProof.md) |
+| `Langlands.Global.CuspidalSupportUniquenessStatement` | `Langlands.Global.cuspidalSupportUniqueness` | [`Langlands/Global/Factors/CuspidalSupportUniquenessProof.lean`](../../Langlands/Global/Factors/CuspidalSupportUniquenessProof.md) |
+| `Langlands.Automorphic.CuspidalAllLocalIrreduciblePresentationExistenceStatement` | `Langlands.Automorphic.cuspidalAllLocalIrreduciblePresentationExistence` | [`Langlands/Automorphic/CuspidalAllLocalIrreduciblePresentationProof.lean`](../../Langlands/Automorphic/CuspidalAllLocalIrreduciblePresentationProof.md) |
+| `Langlands.Automorphic.CuspidalArchimedeanPairRegularityStatement` | `Langlands.Automorphic.cuspidalArchimedeanPairRegularity` | [`Langlands/Automorphic/CuspidalArchimedeanPairRegularityProof.lean`](../../Langlands/Automorphic/CuspidalArchimedeanPairRegularityProof.md) |
+| `Langlands.Global.CuspidalSupportDataStatement` | `Langlands.Global.cuspidalSupportData` | [`Langlands/Global/Factors/CuspidalSupportDataProof.lean`](../../Langlands/Global/Factors/CuspidalSupportDataProof.md) |
+| `Langlands.Global.CuspidalPairPoleTCStatement` | `Langlands.Global.CuspidalPairPoles.cuspidalPairPoleTC` | [`Langlands/Global/Factors/CuspidalPairPoleTCProof.lean`](../../Langlands/Global/Factors/CuspidalPairPoleTCProof.md) |
+| `Langlands.Automorphic.Unramified.CuspidalSpectralRigidityTCStatement` | `Langlands.Automorphic.Unramified.cuspidalSpectralRigidityTC` | [`Langlands/Automorphic/Unramified/CuspidalSpectralRigidityTCProof.lean`](../../Langlands/Automorphic/Unramified/CuspidalSpectralRigidityTCProof.md) |
+| `Langlands.Global.CuspidalPairCompletedEquationTCStatement` | `Langlands.Global.cuspidalPairCompletedEquationTC` | [`Langlands/Global/Factors/CuspidalPairCompletedEquationTCProof.lean`](../../Langlands/Global/Factors/CuspidalPairCompletedEquationTCProof.md) |
+| `Langlands.GroupScheme.ParabolicDynamicStatement` | `Langlands.GroupScheme.parabolicDynamic` | [`Langlands/GroupScheme/Absolute/ParabolicDynamicProof.lean`](../../Langlands/GroupScheme/Absolute/ParabolicDynamicProof.md) |
+| `Langlands.Henniart.CandidateExistenceTCReductionStatement` | `Langlands.Henniart.candidateExistenceTCReduction` | [`Langlands/Correspondence/HenniartCandidateExistenceTCReductionProof.lean`](../../Langlands/Correspondence/HenniartCandidateExistenceTCReductionProof.md) |
+| `Langlands.Automorphic.Unramified.RestrictedCyclicWeakBaseChangeSupercuspidalStatement` | `Langlands.Automorphic.Unramified.restrictedCyclicWeakBaseChangeSupercuspidal_by_pairOrders` | [`Langlands/Automorphic/Unramified/CyclicSupercuspidalDescentPairOrders.lean`](../../Langlands/Automorphic/Unramified/CyclicSupercuspidalDescentPairOrders.md) |
+| `Langlands.Automorphic.Unramified.RestrictedCyclicWeakBaseChangeComplexPlaceStatement` | `Langlands.Automorphic.Unramified.restrictedCyclicWeakBaseChangeComplexPlace` | [`Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeComplexPlaceProof.lean`](../../Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeComplexPlaceProof.md) |
