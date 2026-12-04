@@ -1,0 +1,25 @@
+# Permuting the blocks of uniform metaplectic tensor products
+
+This module generalizes `KPUniformLeviReversal` and `KPUniformTensorReversal` from the block reversal to an arbitrary permutation \(e\) of the blocks of the uniform shape `BlockShape.uniform l r hr`. The permutation matrix used is the canonical block reordering `(B).blockPermutation e`: it moves block \(e(i)\) onto block \(i\) and keeps the position inside each block. Throughout, \(g\) is any element of the cover whose projection is that permutation matrix.
+
+## Linear group
+
+`uniform_blockPermutation_conj_leviEmbedding` states that conjugation \(x \mapsto P x P^{-1}\) by the permutation matrix \(P\) sends the block diagonal matrix with blocks \(x_i\) to the block diagonal matrix with blocks \(x_{e(i)}\). For the uniform shape the reordered shape `(B).permute e` is `B` itself. The formula is `CuspidalSupport.leviConjugation_embedding` combined with `CuspidalSupport.leviConjugation_blockPermutation_apply`. Hence \(P\) normalizes the block diagonal Levi. `uniform_permutationLift_leviMembership` deduces that \(g\) normalizes the covered Levi `leviPreimage B σ`.
+
+## Determinant-power factors
+
+Fix a central two-cocycle \(\kappa\) of \(GL_r(F)\), whose twist by the determinant twist of \(H\) and \(c\) (`κ.pointwiseMul (determinantTwist H c)`) defines the twisted block cover, a comparison `m` into the ambient cover of the block-diagonal cocycle `blockLeviCocycle` built from \(\kappa\) in every block, and an exponent \(k\) that is invertible in \(F\) and kills the coefficients. Write \(j_i\) for the covered block inclusion `coveredLeviBlockInclusion` of block \(i\), followed by the inclusion of the covered Levi into the ambient cover. `uniform_permutationLift_coveredLeviBlockInclusion` shows that for every \(x\) in the determinant-power preimage of block \(i\)
+
+\[ g\, j_i(x)\, g^{-1} = j_{e^{-1}(i)}(x). \]
+
+The left side first includes \(x\) in block \(i\) and then conjugates the image by \(g\). The proof is the one for the reversal in `KPUniformLeviReversal`. The two homomorphisms \(x \mapsto g\, j_i(x)\, g^{-1}\) and \(j_{e^{-1}(i)}\) from the block cover have equal projections, by the linear formula, and agree on coefficients, because coefficients are central. Their ratio is a character of the linear block, and `blockPowerInclusion_character_eq_one` makes it trivial on determinant powers.
+
+`uniform_permutationLift_powerProjection` assembles the factors. On the determinant-power product presentation `localAmbientPowerPresentation`, conjugation by \(g\) sends the image of a tuple \(x\) to the image of the tuple \(i \mapsto x_{e(i)}\).
+
+## Tensor products
+
+`uniformPermuteTensorTransport` conjugates a genuine smooth representation \(\tau\) of the covered Levi by \(g\): the new action of \(y\) is \(\tau(g^{-1} y g)\). Conjugation fixes the coefficients and the ambient center, so the genuine scalar action is unchanged. `uniformPermuteTensorTransport_obj` records that the underlying representation is `(conjugationFunctor g _).obj τ.obj`.
+
+`isGenuineMetaplecticTensorProduct_uniformPermute` works in a nonempty uniform shape (\(l > 0\)) with the fixed data of `IsGenuineMetaplecticTensorProduct`: the exponent \(k\), the faithful coefficient character \(\varepsilon\), the local split data \(D\) of the ambient cover, the comparison `m` and the common cocycle \(\kappa\), with the same twist, in every block. All block representations \(\pi_i\) are genuine smooth representations of the same twisted block cover, for the same local split data \(D_0\) of that cover; the tensor predicate is applied with the constant families \(i \mapsto \kappa\) and \(i \mapsto D_0\). Because all blocks have the same size and carry the same cover and topology, \(\pi_{e(i)}\) is a representation of the right type to sit in block \(i\), so the reordered family \(i \mapsto \pi_{e(i)}\) is well typed for the same predicate. The theorem takes a metaplectic tensor product \(\tau\) of the \(\pi_i\) with ambient central character \(\omega\), and shows that the conjugate of \(\tau\) by \(g\) is a metaplectic tensor product of the reordered family \(i \mapsto \pi_{e(i)}\), with respect to the same data and the same \(\omega\). Irreducibility passes through the group equivalence (`isIrreducible_conjugationFunctor_obj_iff`). Conjugation fixes the ambient center, so \(\omega\) is unchanged. For the power-tensor criterion, the given nonzero map from the external tensor product of the restricted \(\pi_i\) is precomposed with the inverse of the finite tensor reindexing along \(e\) (`FiniteTensor.reindexEquiv`). The previous section shows that this composite intertwines the actions. The image of the original witnessing vector under the reindexing witnesses nonvanishing.
+
+With the canonical lift `kpUniformPermutationLift` of `KPUniformWeylCosets`, whose projection is this permutation matrix, the theorem says: the conjugate of a metaplectic tensor product by the lift of \(e\) is a metaplectic tensor product in which the factor labelled \(e(i)\) sits in block \(i\).

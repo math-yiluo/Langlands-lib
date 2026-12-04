@@ -54,7 +54,7 @@ private theorem negOne_zpow_mem_unitsPow (F : Type u) [Field F] (n : ℕ) {k : �
 
 /-- Two homomorphisms from the multiplicative group of a free `ℤ`-module into a commutative group
 agree when they agree on a basis. -/
-private theorem multiplicative_hom_ext_basis {ι M H : Type*} [AddCommGroup M] [CommGroup H]
+theorem multiplicative_hom_ext_basis {ι M H : Type*} [AddCommGroup M] [CommGroup H]
     (b : Module.Basis ι ℤ M) {f g : Multiplicative M →* H}
     (h : ∀ i, f (Multiplicative.ofAdd (b i)) = g (Multiplicative.ofAdd (b i))) : f = g := by
   apply MonoidHom.toAdditiveRight.injective

@@ -42,7 +42,7 @@ section Induction
 variable [IsTopologicalGroup G]
 
 include hc in
-private theorem halfModulus_coefficient (a : A) : T.halfModulus (ιM a) = 1 := by
+theorem halfModulus_coefficient (a : A) : T.halfModulus (ιM a) = 1 := by
   let : MeasurableSpace G := borel G
   let : BorelSpace G := ⟨rfl⟩
   have hm : T.modulus (ιM a) = 1 :=

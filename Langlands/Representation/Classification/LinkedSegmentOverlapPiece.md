@@ -15,7 +15,7 @@ definitions of the functors. Everything lives in the namespace
 
 ## Declarations
 
-- `oneBlock_leviEmbedding m hm g`: the Levi embedding of the one-block shape
+- `oneBlock_leviEmbedding m hm g` in `Langlands.Group.GL.OneBlockShape`: the Levi embedding of the one-block shape
   sends `g` to its single coordinate. Proof: entrywise, with `index_zero_val`
   and the published `leviEmbedding_apply_same`.
 - `jacquetPieceEquiv O A π₁ π₂ E₁` (Jacquet side, plain representations): the

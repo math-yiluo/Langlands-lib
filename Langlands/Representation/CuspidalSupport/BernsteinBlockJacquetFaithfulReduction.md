@@ -65,7 +65,7 @@ There are two technical points.
   are isomorphic. Proof: `subst` the two subgroup equalities, show `e = e'`
   by extensionality, and take `Iso.refl`.
 
-- `smoothRepPullbackReflIso` (definition): pullback along
+- `smoothRepPullbackReflIso` in `Langlands.Representation.CompactCoefficient.GroupTransport`: pullback along
   `ContinuousMulEquiv.refl H` is isomorphic to the original smooth
   representation; the carrier map is the identity linear equivalence.
 

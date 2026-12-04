@@ -1,4 +1,5 @@
 import Langlands.Representation.CuspidalSupport.BernsteinRepresentedInduction
+import Langlands.Representation.CompactCoefficient.GroupTransport
 import Langlands.Representation.CuspidalSupport.BernsteinRepresentedCuspidality
 import Langlands.Representation.CuspidalSupport.BernsteinInducedProgeneratorStatement
 import Langlands.Representation.CuspidalSupport.BernsteinBlockJacquetFaithfulStatement
@@ -60,13 +61,6 @@ def jacquetPullbackIsoOfEmbeddedLevi {H : Type uG} [Group H] [TopologicalSpace H
     exact he x
   subst hee
   exact Iso.refl _
-
-/-- Pullback along the identity is isomorphic to the original smooth representation, with the
-identity carrier map. -/
-def smoothRepPullbackReflIso {H : Type uG} [Group H] [TopologicalSpace H]
-    (A : SmoothRep.{0, uG, uV} ℂ H) :
-    SmoothRep.pullback (ContinuousMulEquiv.refl H) A ≅ A :=
-  SmoothRep.mkIso (Representation.Equiv.mk (LinearEquiv.refl ℂ A) fun _ => rfl)
 
 section Core
 

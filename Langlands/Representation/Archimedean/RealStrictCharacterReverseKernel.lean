@@ -1,4 +1,5 @@
 import Langlands.Representation.Archimedean.JacquetMinorNonvanishing
+import Langlands.Analysis.FiniteDimensionalInterpolation
 import Langlands.Representation.Archimedean.RealStrictCharacterLanglandsQuotient
 import Langlands.Representation.Archimedean.RealStandardIrreducibleCriterionReduction
 import Langlands.Representation.Archimedean.PrincipalSeriesGKModule
@@ -38,35 +39,12 @@ local instance borelSpaceK_rk (n : ℕ) : BorelSpace (unitaryCompact ℝ n) := �
 functions `u i ∈ S` with `s = ∑ s(p i) • u i` for every `s ∈ S`. -/
 theorem exists_interpolation {X : Type*} (S : Submodule ℂ (X → ℂ)) [FiniteDimensional ℂ S] :
     ∃ (ι : Type) (_ : Fintype ι) (p : ι → X) (u : ι → X → ℂ), (∀ i, u i ∈ S) ∧
-      ∀ s ∈ S, s = ∑ i, s (p i) • u i := by
-  classical
-  let b := Module.finBasis ℂ S
-  have hsep : ∀ s ∈ S, (∀ x : X, (LinearMap.proj x : (X → ℂ) →ₗ[ℂ] ℂ) s = 0) → s = 0 :=
-    fun s _ hs => funext fun x => hs x
-  have hcoord : ∀ j, ∃ (m : ℕ) (p : Fin m → X) (c : Fin m → ℂ), ∀ s (hs : s ∈ S),
-      b.coord j ⟨s, hs⟩ = ∑ i, c i * s (p i) := by
-    intro j
-    obtain ⟨ℓ, hℓ⟩ := LinearMap.exists_extend (b.coord j)
-    obtain ⟨m, p, c, h⟩ := exists_sum_of_separating
-      (fun x : X => (LinearMap.proj x : (X → ℂ) →ₗ[ℂ] ℂ)) S hsep ℓ
-    refine ⟨m, p, c, fun s hs => ?_⟩
-    rw [← hℓ, LinearMap.comp_apply, Submodule.subtype_apply]
-    exact h s hs
-  choose m p c hc using hcoord
-  refine ⟨Σ j, Fin (m j), inferInstance, fun q => p q.1 q.2, fun q => c q.1 q.2 • (b q.1 : X → ℂ),
-    fun q => S.smul_mem _ (b q.1).2, fun s hs => ?_⟩
-  calc s = ((⟨s, hs⟩ : S) : X → ℂ) := rfl
-    _ = ∑ j, b.repr ⟨s, hs⟩ j • (b j : X → ℂ) := by
-        conv_lhs => rw [← b.sum_repr ⟨s, hs⟩]
-        rw [Submodule.coe_sum]
-        rfl
-    _ = ∑ j, ∑ i, s (p j i) • (c j i • (b j : X → ℂ)) := by
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [← b.coord_apply, hc j s hs, Finset.sum_smul]
-        refine Finset.sum_congr rfl fun i _ => ?_
-        rw [smul_smul, mul_comm]
-    _ = _ := (Fintype.sum_sigma (fun q : Σ j, Fin (m j) =>
-          s (p q.1 q.2) • (c q.1 q.2 • (b q.1 : X → ℂ)))).symm
+      ∀ s ∈ S, s = ∑ i, s (p i) • u i :=
+by
+  obtain ⟨m, pts, u, hu, hs⟩ := Langlands.Analysis.exists_interpolation S
+  refine ⟨Fin m, inferInstance, pts, u, hu, fun s hS => ?_⟩
+  ext x
+  simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using hs s hS x
 
 /-! ## Projections onto minors -/
 

@@ -2,6 +2,8 @@ import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalSemistandardComm
 import Langlands.HarmonicAnalysis.HarishChandraSchwartz.RationalSemistandardUnitaryJacquetComparison
 import Langlands.HarmonicAnalysis.HarishChandraSchwartz.CentralSubgroupSquareIntegrabilityTransfer
 import Langlands.Representation.Exponents.TemperedInductionUnitaryReciprocityReduction
+import Langlands.Representation.Exponents.LeviInductionNormalizedTemperedProof
+import Langlands.Representation.Exponents.SquareIntegrableNormalizedTemperedProof
 import Langlands.Representation.Plancherel.SquareIntegrableCentralPullback
 
 /-! # The common-Levi length bound on the literal normalized Jacquet module -/
@@ -190,5 +192,50 @@ theorem repLength_literalUnitaryJacquetPart_le_card_commonLevi
   change repLength (literalUnitaryJacquetPart q haQ ρ₁).toRepresentation ≤ cardW
   refine le_trans (le_of_eq ?_) hlenc
   exact hliteral
+
+include hG rp in
+set_option maxHeartbeats 3200000 in
+/-- Normalized induction of a discrete series from the literal semistandard
+Levi satisfies the normalized-exponent temperedness condition. -/
+theorem isNormalizedExponentTempered_normalizedInduction_literal
+    [(C).Normal] [MeasurableSpace (levi p ⧸ C)] [BorelSpace (levi p ⧸ C)]
+    (mu : Measure (levi p ⧸ C)) [mu.IsHaarMeasure]
+    (π : IrreducibleAdmissibleRep.{0, u, uV} (k := ℂ) (G := levi p))
+    (hsq : IsSquareIntegrableModCentralSubgroup C
+      ((chosenLeviModel p).splitCenter_le_center a ha) π.obj.representation mu) :
+    IsNormalizedExponentTempered hG
+      ((normalizedInductionFunctor (decomposition p) (isClosed_radical p)).obj π.obj) := by
+  let m := chosenLeviModel p
+  obtain ⟨P, N, pp, l, r, hp, hl, hr, hmul, hle, hPp, hPr⟩ :=
+    exists_parabolicDatum_of_centralizer_eq hG rp.hom m.inclusion m.closed
+      (m.represents.2.trans rp.levi_eq.symm)
+  have hM : p.levi.IsRepresentedBy (l ≫ pp) := hle ▸ m.represents
+  have eP : pointImage pp = parabolic p := by
+    rw [pointImage_eq_range_carrier, hPp, rp.parabolic_eq]
+  have eM : pointImage (l ≫ pp) = levi p := by
+    rw [pointImage_eq_range_carrier, hM.2]
+  have eU : pointImage (r ≫ pp) = radical p := by
+    rw [pointImage_eq_range_carrier, hPr, rp.radical_eq]
+  let := leviPointTopology l hl
+  have := leviPoints_locallyCompactSpace pp l hp hl
+  have := leviPoints_nonarchimedeanGroup pp l hp hl
+  have : SecondCountableTopology (rationalPoints m.scheme) :=
+    RationalPointFamily.reductiveRationalPoint_secondCountable F m.scheme m.reductive
+  let e := (leviPointsEquiv pp l hp hl).trans (subgroupCongrContinuous eM.symm).symm
+  let πM := IrreducibleAdmissibleRep.pullback e π
+  let : MeasurableSpace (rationalPoints m.scheme ⧸ Subgroup.center (rationalPoints m.scheme)) :=
+    borel _
+  let : BorelSpace (rationalPoints m.scheme ⧸ Subgroup.center (rationalPoints m.scheme)) :=
+    ⟨rfl⟩
+  obtain ⟨muZ, hhaarZ, hsqZ⟩ := exists_fullCenterHaar_of_pullback e C
+    (m.splitCenter_le_center a ha) mu π hsq
+  let : muZ.IsHaarMeasure := hhaarZ
+  have htempM : IsNormalizedExponentTempered hl.isConnectedReductive πM.obj :=
+    squareIntegrableNormalizedTempered F m.scheme hl.isConnectedReductive muZ πM.obj hsqZ
+  let B := (leviInductionFunctor pp l r hp hr hl hmul).obj πM.obj
+  have htempB : IsNormalizedExponentTempered hG B :=
+    leviInductionNormalizedTempered F G hG P m.scheme N pp l r hp hl hr hmul πM.obj htempM
+  let E := representedLeviInductionEquivLiteral p pp l r hp hl hr hmul eP eM eU π.obj
+  exact isNormalizedExponentTempered_of_equiv E htempB
 
 end Langlands.HarishChandraSchwartz.RationalSemistandard

@@ -19,7 +19,7 @@ attribute [local instance] trivialCoefficientAction
 
 universe u
 
-private theorem steinbergKPCocycle_eq_twist_zero
+theorem steinbergKPCocycle_eq_twist_zero
     {F : Type u} [Field F] {A : Type u} [CommGroup A] {r n : ℕ}
     (hc : (typeASteinbergProjection r F).ker ≤ Subgroup.center (TypeASteinbergGroup r F))
     (ψ : (typeASteinbergProjection r F).ker →* A) (hn : (n : F) ≠ 0)

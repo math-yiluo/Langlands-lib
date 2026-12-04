@@ -1,0 +1,23 @@
+# Semilinear action on the represented unramified analytic tower
+
+## Setting
+
+Fix the normalized Harris CM datum: a central simple unitary datum `D` over the CM extension $F/E$, an imaginary quadratic field $L$ with a homomorphism $L\to F$ and a complex embedding of $L$, and signature charts `C` for the resulting CM section. Every declaration of this module except the private transport lemmas takes as explicit hypotheses the statements on which the CM moduli problem is built, namely `pullbackTensorComparisonIsIsoStatement`, `PullbackTensorCompositionStatement`, `PullbackTensorUnitCoherenceStatement`, `ExplicitPullbackTensorAssociativityStatement`, `TensorMonoidalLeftUnitorComparisonStatement`, `PullbackTensorSymmetryStatement`, `PicardZeroPullbackStatement`, `MumfordBundlePicardZeroStatement`, `PicardZeroUniversalBaseChangeStatement`, `DualAbelianBaseChangeNaturalityStatement`, `PolarizationBaseChangeStatement`, `RelativeFiniteWeilTransitionStatement`, `Global.RationalProfiniteIntegerAdeleComparison` and `TorsionFiniteEtaleStatement`.
+
+These declarations are conditional in addition on a proof `q` of `CMRepresentabilityStatement`, which says that at every small CM level the CM moduli presheaf is represented by a smooth $F$-scheme with a closed immersion into projective space (`IsHProjective`); this module does not prove it. Fix a finite place $v$ of $F$, and let $\widehat{F_v^{\mathrm{nr}}}$ be the completed maximal unramified extension of $F_v$, as the complete field `unramifiedCompletedAnalyticField v`. The group `UnramifiedGaloisGroup v` is $\operatorname{Gal}(F_v^{\mathrm{nr}}/F_v)$ with its Krull topology. `SpaceOverField` is the category of analytic spaces over varying complete fields, and `cmUnramifiedSemilinearAnalyticTower` is the scalar extension of the local CM tower over $F_v$ to $\widehat{F_v^{\mathrm{nr}}}$ as a functor to `Action SpaceOverField (UnramifiedGaloisGroup v)`, in which $\sigma$ acts through the analytic lift of its coefficient automorphism. Fields and atlas indices lie in universe zero.
+
+## Declarations
+
+`cmUnramifiedRepresentedVaryingFieldTower` is the localized analytification of the represented CM scheme tower over $\widehat{F_v^{\mathrm{nr}}}$ (`cmUnramifiedAnalyticTower`), moved to the compatible analytic category by the inverse of the saturation equivalence and then to `SpaceOverField` by the fixed-field inclusion.
+
+`cmUnramifiedRepresentedSemilinearComparison` is a natural isomorphism, on the category of small CM levels, between this tower and the underlying tower of `cmUnramifiedSemilinearAnalyticTower`. It is composed of the inverse of `cmUnramifiedAnalyticBaseChangeIso` (analytic scalar extension against analytification of the scheme base change), the saturation comparison `cmUnramifiedScalarExtendedSaturationIso`, and the unit of the saturation equivalence.
+
+`cmUnramifiedRepresentedSemilinearTower` gives each represented level the Galois action conjugated by the component of this comparison: $\sigma$ acts by $e^{-1}\circ\rho(\sigma)\circ e$. The transporter maps are the represented ones; they are equivariant because the comparison is natural and the transporters of `cmUnramifiedSemilinearAnalyticTower` are equivariant. `cmUnramifiedRepresentedSemilinearTowerIso` is the resulting equivariant isomorphism to `cmUnramifiedSemilinearAnalyticTower`, and `cmUnramifiedRepresentedSemilinearTower_forget` states, by `rfl`, that forgetting the action gives `cmUnramifiedRepresentedVaryingFieldTower`.
+
+`cmUnramifiedRepresentedSemilinearTower_continuous` states that at every level the action map from the product of the Galois group with the underlying space of analytic points is jointly continuous. It follows from the joint continuity of the action of `cmUnramifiedSemilinearAnalyticTower` on points, `cmUnramifiedSemilinearAnalyticTower_continuous`, by conjugation with the homeomorphism of underlying spaces given by the equivariant isomorphism.
+
+The action is obtained from analytic scalar extension. Its comparison with the action on points of the semilinear scheme automorphisms `cmUnramifiedSchemeAut` is not part of this module.
+
+## Sources
+
+The field on the Shimura side is from Harris, *Galois properties of cohomological automorphic forms on GL(n)* (1999), §4, pp. 308–309, (4.3), with completion for the analytic ground field. The level and Hecke transporters are those of Harris and Taylor, *The geometry and cohomology of some simple Shimura varieties* (2001), §III.1, p. 91. The category of analytic spaces over varying fields is that of Berkovich, *Étale cohomology for non-Archimedean analytic spaces* (1993), §1.4, pp. 29–30, and the comparison with analytification uses Proposition 2.6.1, p. 51, there.

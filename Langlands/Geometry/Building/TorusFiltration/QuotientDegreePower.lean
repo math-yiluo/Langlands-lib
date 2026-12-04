@@ -43,7 +43,7 @@ variable (T : CommGroupScheme (Spec (CommRingCat.of (inertiaFixedField F))))
   (r s : ℝ≥0)
 
 omit [IsAffine T.X.left] in
-private theorem point_comp_degree
+theorem point_comp_degree
     {U : Over (Spec (CommRingCat.of K))} (n : ℕ) (x : U ⟶ T.X) :
     x ≫ (CommGroupScheme.groupHom ((n : ℤ) • 𝟙 T)).hom.hom = x ^ n := by
   rw [comp_groupHom_zsmul x (n : ℤ) (𝟙 T), zpow_natCast]

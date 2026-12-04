@@ -77,10 +77,7 @@ is the vector of `PS(χ)` whose restriction to `O(n)` is `κ ↦ det κ_{A,B}` (
 
 1. `exists_interpolation`. Let `S` be a finite-dimensional space of functions `X → ℂ`. Then there
    are finitely many points `p_i ∈ X` and functions `u_i ∈ S` with `s = ∑_i s(p_i) u_i` for every
-   `s ∈ S`. Proof: the evaluations at points separate `S`, so each coordinate functional of a
-   basis of `S` is a finite combination of evaluations (the Library's `exists_sum_of_separating`,
-   applied to an extension of the coordinate functional to all functions). Expanding `s` in the
-   basis gives the formula, with the index type `Σ j, Fin (m j)`.
+   `s ∈ S`. The pointwise interpolation theorem `Langlands.Analysis.exists_interpolation` supplies a family indexed by `Fin m`. Equality at every point gives the required equality of functions.
 2. `minorK n A B κ = det κ_{A,B}` as a complex function on `O(n)`; `continuous_minorK`.
 3. `proj n A B f g = ∫_{O(n)} det κ_{A,B} · f(g κ) dκ`, the projection `P_{A,B} f`.
    `integrable_minorK_mul`: the integrand is integrable when `f` is continuous.

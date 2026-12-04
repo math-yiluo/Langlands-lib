@@ -18,3 +18,5 @@ the similitude group. The resulting Weil restriction is the identification betwe
 group over the totally real field in Clozel, *Représentations galoisiennes associées aux
 représentations automorphes autoduales de GL(n)*, Publ. Math. IHÉS 73 (1991), §3.1, and its
 rational model used in the Harris datum.
+
+`unitaryAffinePointsEquiv_inclusion` identifies the multiplier-one inclusion on affine points with the inclusion of unitary elements of the coefficient algebra.

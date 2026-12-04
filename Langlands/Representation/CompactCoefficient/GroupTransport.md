@@ -169,3 +169,5 @@ lemmas. The shared dual and smoothness identities retain their original
 statements and proofs in `Smooth.Transfer.GroupEquivalence`. This module constructs no
 isotypic projector, transports no intrinsic isotypic or annihilator subspace,
 and proves no product-Levi decomposition or induction theorem from §2.27.
+
+`Langlands.CuspidalSupport.smoothRepPullbackReflIso` identifies the pullback of a smooth representation along the identity group equivalence with the original representation. Its underlying linear equivalence is the identity.

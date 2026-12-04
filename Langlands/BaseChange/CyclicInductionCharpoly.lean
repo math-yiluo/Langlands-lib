@@ -19,7 +19,7 @@ universe u v
 variable {F : Type u} [Field F] {E : Type v} [Field E] [Algebra F E]
 variable {σ : E ≃ₐ[F] E} {d m : ℕ}
 
-private def cyclicEmbeddings (h : IsCyclicAlgebra σ d) : Fin d ≃ (E ≃ₐ[F] E) := by
+def cyclicEmbeddings (h : IsCyclicAlgebra σ d) : Fin d ≃ (E ≃ₐ[F] E) := by
   classical
   let : FiniteDimensional F E := h.1
   let : IsGalois F E := h.isGalois
@@ -57,7 +57,7 @@ theorem cyclicRestrictionCoordinates_tmul (h : IsCyclicAlgebra σ d)
     (a : E) (x : Fin m → E) (j : Fin m) (i : Fin d) :
     cyclicRestrictionCoordinates h m (a ⊗ₜ x) (j, i) = a * (σ ^ (i : ℕ)) (x j) := rfl
 
-private theorem toLin'_blockDiagonal_apply {K : Type*} [Field K]
+theorem toLin'_blockDiagonal_apply {K : Type*} [Field K]
     (A : Fin d → Matrix (Fin m) (Fin m) K) (x : Fin m × Fin d → K)
     (j : Fin m) (i : Fin d) :
     Matrix.toLin' (Matrix.blockDiagonal A) x (j, i) =

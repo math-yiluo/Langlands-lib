@@ -1,0 +1,16 @@
+import Langlands.Representation.GodementJacquet.SimpleAlgebra.NonsplitAbsolutelyCuspidalZetaDataProof
+import Langlands.Representation.GodementJacquet.SimpleAlgebra.IdempotentInductionZetaDataProof
+import Langlands.Representation.GodementJacquet.SimpleAlgebra.IdempotentParabolicSubrepresentationProof
+import Langlands.Representation.GodementJacquet.SimpleAlgebra.NonsplitSimpleAlgebraGammaReductionProof
+
+namespace Langlands.Automorphic.DivisionHeckeClass
+
+open Langlands.GodementJacquet.SimpleAlgebra
+
+/-- Every irreducible admissible representation of the units of a non-split central simple
+algebra over a finite extension of `ℚ_p` has a Godement–Jacquet gamma factor. -/
+theorem nonsplitSimpleAlgebraGammaExists : NonsplitSimpleAlgebraGammaExistsStatement :=
+  Reduction.nonsplitSimpleAlgebraGammaReduction nonsplitAbsolutelyCuspidalZetaData
+    idempotentInductionZetaData idempotentParabolicSubrepresentation
+
+end Langlands.Automorphic.DivisionHeckeClass

@@ -26,7 +26,7 @@ def unitaryAffinePointsEquiv (S : CommAlgCat R) :
   (unitaryPointsEquiv b σ ((algSpec (CommRingCat.of R)).obj (op S))).trans
     (σ.unitaryMapEquiv (Corepresented.affineSectionsAlgEquiv (R := CommRingCat.of R) S))
 
-private theorem unitaryAffinePointsEquiv_inclusion (S : CommAlgCat R)
+theorem unitaryAffinePointsEquiv_inclusion (S : CommAlgCat R)
     (x : (unitaryGroupScheme b σ).affinePoints S) :
     (σ.baseChange S).unitaryInclusion (unitaryAffinePointsEquiv b σ S x) =
       affinePointsEquiv b σ S (x ≫ (unitaryInclusion b σ).hom.hom) := by

@@ -7,6 +7,27 @@ in all derived coefficient objects and morphisms and commute with shifts.
 Their single-degree formulas recover the existing Harris coefficient source
 maps with their original reductions.
 
+## Modules
+
+This module only imports. The declarations described on this page are in
+eight modules, which it imports directly or through one another:
+
+- [`HarrisTaylorCMGeometricSourceDerivedFunctors`](HarrisTaylorCMGeometricSourceDerivedFunctors.md):
+  every definition and instance, together with
+  `cmHarrisGeometricAssociatedCoefficientSourceDerivedTrivialization_hom_app_Q_obj`;
+- [`HarrisTaylorCMGeometricSourceDerivedChange`](HarrisTaylorCMGeometricSourceDerivedChange.md):
+  the two source-change theorems on cochain representatives and the
+  evaluation square with its value at objects;
+- [`HarrisTaylorCMGeometricSourceDerivedSingleEvaluation`](HarrisTaylorCMGeometricSourceDerivedSingleEvaluation.md):
+  the single-degree formula for the evaluation;
+- [`HarrisTaylorCMGeometricSourceDerivedAssociatedSingleChange`](HarrisTaylorCMGeometricSourceDerivedAssociatedSingleChange.md)
+  and [`HarrisTaylorCMGeometricSourceDerivedConstantSingleChange`](HarrisTaylorCMGeometricSourceDerivedConstantSingleChange.md):
+  the single-degree formulas for the two source changes;
+- [`HarrisTaylorCMGeometricSourceDerivedSingleEvaluationAssoc`](HarrisTaylorCMGeometricSourceDerivedSingleEvaluationAssoc.md),
+  [`HarrisTaylorCMGeometricSourceDerivedAssociatedSingleChangeAssoc`](HarrisTaylorCMGeometricSourceDerivedAssociatedSingleChangeAssoc.md)
+  and [`HarrisTaylorCMGeometricSourceDerivedConstantSingleChangeAssoc`](HarrisTaylorCMGeometricSourceDerivedConstantSingleChangeAssoc.md):
+  the `@[reassoc]` variants of these three single-degree formulas.
+
 ## Inputs and provenance
 
 The arithmetic, scheme, group and module carriers have universe zero. The
@@ -181,7 +202,10 @@ Here `t_k.app M` is exactly
 `cmHarrisGeometricAssociatedCoefficientSourceTrivialization ... k`. The proof
 specializes the generic single-degree localization theorem, so it identifies
 the particular evaluation map, rather than only asserting an isomorphism
-between the same objects.
+between the same objects. Before the final step it rewrites the two outer
+natural-isomorphism components of the generic formula as the component
+isomorphisms that define the two object comparisons, so that the specialized
+formula matches the statement.
 
 ## Derived restriction, reindexing and source change
 
@@ -196,9 +220,9 @@ P_f : S_l ⥤ S_kl,
 Q_f : S_k ⥤ S_kl.
 ```
 
-The module supplies named additive, finite-limit-preserving and
-finite-colimit-preserving instances for these two existing CM functors by
-unfolding them to the generic source functors. Its new
+`HarrisTaylorCMGeometricSourceDerivedFunctors` supplies named additive,
+finite-limit-preserving and finite-colimit-preserving instances for these two
+existing CM functors by unfolding them to the generic source functors. Its new
 `cmHarrisGeometricCoefficientSourceRestrictionDerivedFunctor` and
 `cmHarrisGeometricCoefficientSourceReindexDerivedFunctor` are DP_f and DQ_f.
 Both commute with shifts and are triangulated.

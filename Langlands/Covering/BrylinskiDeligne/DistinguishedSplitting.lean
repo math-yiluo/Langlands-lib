@@ -444,7 +444,7 @@ private theorem firstTwistData_pairing_apply (a b : UnitsModPow F n) :
 
 omit [NeZero n] in
 /-- On `Y_{Q,n}` the pairing raised to `2 Q(y)` is trivial, because `n` divides `2 Q(y)`. -/
-private theorem pairing_zpow_mul_self (a b : UnitsModPow F n)
+theorem pairing_zpow_mul_self (a b : UnitsModPow F n)
     (y : congruenceLattice (polarization Q.form) n) :
     h a b ^ Q.form (y : cocharacterLattice p.torus) *
       h a b ^ Q.form (y : cocharacterLattice p.torus) = 1 := by

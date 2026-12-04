@@ -1,4 +1,5 @@
 import Langlands.Covering.KazhdanPatterson.KPDeterminantPowerLiftComparison
+import Langlands.Covering.KazhdanPatterson.KPUniformTensorTransport
 import Langlands.Covering.KazhdanPatterson.CoveredLeviIndividualBlock
 import Langlands.Covering.KazhdanPatterson.CoverLeviFunctorBasics
 import Langlands.Covering.KazhdanPatterson.GenuineMetaplecticTensorProduct

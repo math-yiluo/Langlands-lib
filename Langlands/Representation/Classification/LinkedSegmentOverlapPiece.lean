@@ -1,4 +1,5 @@
 import Langlands.Representation.Classification.LinkedSegmentOverlapInduction
+import Langlands.Group.GL.OneBlockShape
 
 /-!
 # The identity geometric piece of two overlapping segment socles
@@ -19,20 +20,6 @@ open GeneralLinear Geometric CategoryTheory PadicField.TopologicalData
 open scoped TensorProduct
 
 universe uF uV uW
-
-/-- The one-block Levi embedding is the single coordinate. -/
-theorem oneBlock_leviEmbedding {R : Type*} [CommRing R] (m : ℕ) (hm : 0 < m)
-    (g : (CuspidalSupport.LeviAdmissibility.oneBlock m hm).Levi R) :
-    (CuspidalSupport.LeviAdmissibility.oneBlock m hm).leviEmbedding R g =
-      g ⟨0, Nat.one_pos⟩ := by
-  apply Matrix.GeneralLinearGroup.ext
-  intro a b
-  have ha := index_zero_val (CuspidalSupport.LeviAdmissibility.oneBlock m hm) Nat.one_pos a
-  have hb := index_zero_val (CuspidalSupport.LeviAdmissibility.oneBlock m hm) Nat.one_pos b
-  have h := (CuspidalSupport.LeviAdmissibility.oneBlock m hm).leviEmbedding_apply_same R g
-    ⟨0, Nat.one_pos⟩ a b
-  rw [Fin.ext ha, Fin.ext hb] at h
-  exact h
 
 variable {p : ℕ} [Fact p.Prime] {F : PadicField.{uF} p} {T : F.TopologicalData} {n : ℕ}
 

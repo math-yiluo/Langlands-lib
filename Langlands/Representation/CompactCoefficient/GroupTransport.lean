@@ -263,3 +263,16 @@ theorem mem_fixedStratum_pullbackEquiv (e : H ≃ₜ* G) (K : Subgroup H)
 
 end CompactCoefficientClass
 end Langlands
+
+namespace Langlands.CuspidalSupport
+
+universe uGroup uCarrier
+
+/-- Pullback along the identity is isomorphic to the original smooth representation, with the
+identity carrier map. -/
+def smoothRepPullbackReflIso {H : Type uGroup} [Group H] [TopologicalSpace H]
+    (A : SmoothRep.{0, uGroup, uCarrier} ℂ H) :
+    SmoothRep.pullback (ContinuousMulEquiv.refl H) A ≅ A :=
+  SmoothRep.mkIso (Representation.Equiv.mk (LinearEquiv.refl ℂ A) fun _ => rfl)
+
+end Langlands.CuspidalSupport

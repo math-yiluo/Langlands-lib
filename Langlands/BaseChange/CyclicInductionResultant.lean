@@ -12,10 +12,10 @@ open Langlands.JacquetLanglands Langlands.Unramified
 
 universe u v
 
-private def orderedPairProduct {n : ℕ} {M : Type*} [CommMonoid M] (R : Fin n → Fin n → M) : M :=
+def orderedPairProduct {n : ℕ} {M : Type*} [CommMonoid M] (R : Fin n → Fin n → M) : M :=
   ∏ i : Fin n, ∏ j ∈ Finset.Ioi i, R i j
 
-private theorem orderedPairProduct_dropFirst {n : ℕ} {M : Type*} [CommMonoid M]
+theorem orderedPairProduct_dropFirst {n : ℕ} {M : Type*} [CommMonoid M]
     (R : Fin (n + 1) → Fin (n + 1) → M) :
     orderedPairProduct R = (∏ j : Fin n, R 0 j.succ) *
       orderedPairProduct (fun i j => R i.succ j.succ) := by
@@ -23,7 +23,7 @@ private theorem orderedPairProduct_dropFirst {n : ℕ} {M : Type*} [CommMonoid M
   rw [Fin.prod_univ_succ, Fin.prod_Ioi_zero]
   simp_rw [Fin.prod_Ioi_succ]
 
-private theorem orderedPairProduct_dropLast {n : ℕ} {M : Type*} [CommMonoid M]
+theorem orderedPairProduct_dropLast {n : ℕ} {M : Type*} [CommMonoid M]
     (R : Fin (n + 1) → Fin (n + 1) → M) :
     orderedPairProduct R = orderedPairProduct (fun i j => R i.castSucc j.castSucc) *
       ∏ i : Fin n, R i.castSucc (Fin.last n) := by
@@ -71,7 +71,7 @@ theorem charpolyResultant_swap (x y : GeneralLinear m E) :
   rw [Matrix.charpoly_natDegree_eq_dim, Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
   exact Polynomial.resultant_comm _ _ _ _
 
-private theorem neg_one_pow_rank_square : (-1 : E) ^ (m * m) = (-1) ^ m := by
+theorem neg_one_pow_rank_square : (-1 : E) ^ (m * m) = (-1) ^ m := by
   have h : (m * m) % 2 = m % 2 := by
     rw [Nat.mul_mod]
     have hlt : m % 2 < 2 := Nat.mod_lt m (by decide)

@@ -1,0 +1,17 @@
+# Injective intertwiners into a module split by distinct central characters
+
+Let \(A\) be a representation of a group \(G\) over an infinite field \(k\) with a finite invariant filtration whose successive quotients carry pairwise distinct scalar characters \(\chi_i\) of the center of \(G\). The module `CentralCharacterSupport` defines the central graded projections \(p_i\) of \(A\).
+
+`mem_centralCharacterSpace_of_injective` records that an injective intertwiner \(\iota : U \to A\) reflects membership in a central character space: if \(\iota(u)\) transforms under the center by a character \(\psi\), then so does \(u\). This holds over any field.
+
+`centralGradedProjection_comp_ne_zero_of_injective` takes an injective intertwiner \(\iota : U \to A\), an index \(i\) and a nonzero intertwiner \(f\) from \(U\) to a representation on which the center acts by \(\chi_i\). It concludes that \(p_i \circ \iota\) is nonzero.
+
+The proof argues by contradiction. If \(p_i \circ \iota = 0\), the intersection of the range of \(\iota\) with the \(\chi_i\)-character space is zero, by `range_inf_centralSpace_eq_bot_of_comp_eq_zero`. By `splitting_of_distinct_centralCharacters`, the range of \(\iota\) is the sum of its intersections with the character spaces of all \(\chi_j\). For \(j \ne i\), a preimage of a vector in the \(j\)-th intersection lies in the \(\chi_j\)-character space of \(U\), and `intertwiningMap_apply_eq_zero` shows that \(f\) kills it, because \(\chi_j \ne \chi_i\). Induction over the supremum, using injectivity of \(\iota\) to split preimages of sums, then shows that \(f\) vanishes on all of \(U\).
+
+## Exact functors
+
+The second part works with smooth complex representations. Let \(J\) be a functor from smooth representations of \(G\) to smooth representations of \(H\) that carries short exact sequences of intertwiners to short exact sequences (`Derivative.Mirabolic.MapsShortExactIntertwiners`). Fix a smooth representation \(P\) of \(G\) and a finite filtration of \(J(P)\) whose graded pieces carry pairwise distinct characters \(\chi_i\) of the center of \(H\). The graded pieces are taken as smooth representations (`smoothGradedObject`).
+
+`exists_smoothGradedObject_hom_of_injective_comp` takes injective morphisms \(\kappa : Z \to Y\) and \(\iota : Y \to P\), an index \(i\), and a nonzero morphism \(f : J(Z) \to T\) to a smooth representation \(T\) on which the center of \(H\) acts by \(\chi_i\). It produces a nonzero morphism from \(J(Y)\) to the \(i\)-th graded piece of \(J(P)\), namely \(p_i \circ J(\iota)\). Exactness makes \(J(\kappa \circ \iota)\) injective (`map_injective_of_exact`). The first part then makes \(p_i \circ J(\iota) \circ J(\kappa)\) nonzero, so \(p_i \circ J(\iota)\) is nonzero.
+
+`exists_smoothGradedObject_hom_of_isShortExact` takes a short exact sequence \(Y \to P \to Q\) of smooth representations and an index \(i\) whose graded piece is nonzero. It concludes that a nonzero morphism to that graded piece exists from \(J(Y)\) or from \(J(Q)\). If \(p_i \circ J(\iota)\) is nonzero it is the required morphism from \(J(Y)\). Otherwise \(p_i\) vanishes on the kernel of \(J(q)\), because the image sequence is exact by `isShortExact_map`. So \(p_i\) factors through the surjection \(J(q)\), and the factored map is an intertwiner \(J(Q) \to\) graded piece. It is nonzero because \(p_i\) is surjective (`centralGradedProjection_surjective`) onto a nonzero piece.

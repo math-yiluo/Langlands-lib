@@ -13,3 +13,5 @@ type and implementation are preserved. That module and
 [`FreeQuotientLimit`](../Cohomology/DivisibleSystem/FreeQuotientLimit.md)
 share it; the latter's duplicate private helper has been removed.
 This extraction introduces no new mathematical assertion.
+
+`Langlands.Classification.QuotientHom.equivOfApplyEq ρ σ h` gives the identity linear equivalence between two complex representations with the same action at each monoid element.

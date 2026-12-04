@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Complex.Basic
 import Mathlib.RepresentationTheory.Intertwining
 
 /-! # Pullback of representation equivalences
@@ -20,3 +21,14 @@ def equivComp {Γ' : Type*} [Group Γ'] {ρ : Representation R Γ V} {σ : Repre
     Representation.IntertwiningMap.isIntertwining _ _ e.toIntertwiningMap (φ g) v
 
 end Langlands.Cohomology.HyperextAbutment
+
+namespace Langlands.Classification.QuotientHom
+
+/-- Representations with the same action are equivalent. -/
+def equivOfApplyEq {G V : Type*} [Monoid G] [AddCommGroup V] [Module ℂ V]
+    (ρ σ : Representation ℂ G V) (h : ∀ g, ρ g = σ g) : ρ.Equiv σ :=
+  Representation.Equiv.mk (LinearEquiv.refl ℂ V) (fun g => by
+    ext v
+    simp [h g])
+
+end Langlands.Classification.QuotientHom

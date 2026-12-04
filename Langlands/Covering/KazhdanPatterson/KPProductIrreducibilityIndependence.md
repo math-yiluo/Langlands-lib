@@ -19,3 +19,5 @@ The cover conventions and the compatibility of the central character
 with ambient twists are from Kaplan, Lapid and Zou, Representation
 Theory 27 (2023), §4 and Proposition 6.10.
 [Journal article](https://doi.org/10.1090/ert/659)
+
+`steinbergKPCocycle_eq_twist_zero` writes the cocycle at parameter `c` as the product of the parameter-zero cocycle and the determinant twist.

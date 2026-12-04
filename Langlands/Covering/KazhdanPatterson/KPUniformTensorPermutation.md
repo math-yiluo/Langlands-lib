@@ -21,3 +21,5 @@ states that the conjugate of a uniform metaplectic tensor of the factors `πᵢ`
 with central character `ω`, by a lift of `B.blockPermutation e`, is a
 metaplectic tensor of the reindexed factors `πᵢ (e i)` with the same central
 character.
+
+The covered-Levi equivalence `uniformPermuteTensorTransport` for an arbitrary lift of a uniform block permutation is described in [Transport of uniform metaplectic tensor products](KPUniformTensorTransport.md).

@@ -12,7 +12,7 @@ universe w u
 
 /-- Composing a universal central extension with an isomorphism of the base group gives a
 universal central extension. -/
-private theorem universal_mulEquiv_comp {E G G' : Type*} [Group E] [Group G] [Group G']
+theorem universal_mulEquiv_comp {E G G' : Type*} [Group E] [Group G] [Group G']
     {p : E →* G} (h : IsUniversalCentralExtension.{w} p) (e : G ≃* G') :
     IsUniversalCentralExtension.{w} (e.toMonoidHom.comp p) := by
   refine ⟨h.isCentralExtension.postcomp e, ?_⟩

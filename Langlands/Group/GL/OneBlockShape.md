@@ -14,3 +14,5 @@ bookkeeping, with no representation or local-field assumptions.
 The constructor is shared by the split-Levi contraction, product-Levi chamber
 bound and three-block refinement modules. Their independent copies have been
 replaced by uses of this declaration.
+
+`Langlands.Classification.QuotientHom.oneBlock_leviEmbedding` evaluates the Levi embedding on the single block. It sends a one-entry tuple to its unique component.

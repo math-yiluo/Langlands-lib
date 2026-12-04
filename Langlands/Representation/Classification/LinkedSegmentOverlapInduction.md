@@ -18,7 +18,7 @@ constructions on top of published equivalences.
 
 ## Generic helpers
 
-- `equivOfApplyEq ρ σ h`: two representations on one space with the same
+- `equivOfApplyEq ρ σ h` in `Langlands.Representation.EquivalencePullback`: two representations on one space with the same
   action are equivalent through the identity.
 - `tripleTensor ρ₀ ρ₁ ρ₂`: the external tensor product of three actions,
   as a representation of `G₀ × G₁ × G₂` on `V₀ ⊗ (V₁ ⊗ V₂)`. It is the
