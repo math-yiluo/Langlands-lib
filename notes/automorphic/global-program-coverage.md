@@ -7,7 +7,7 @@ library over number fields, and the global inputs of Henniart's 2000
 local-correspondence construction. Neither track is complete.
 
 The registered roadmap
-[`henniart-global-automorphic-roadmap-2026-11-02`](<literature/Global roadmap- Henniart's local Langlands correspondence and a modern automorphic library (2 November 2026).md>),
+[`henniart-global-automorphic-roadmap-2026-11-02`](<../../literature/Global roadmap- Henniart's local Langlands correspondence and a modern automorphic library (2 November 2026).md>),
 SHA-256
 `7be7def5b4039086928d7a9844c50fe5cea58513c24108191cef1ff239f4c8e3`,
 determines the planned coverage below. Planned source
@@ -2579,7 +2579,8 @@ statements as hypotheses.
 ## Henniart's candidate from three named inputs, and further composed proofs
 
 This section was checked against Library
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`. Each theorem that this section
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, except where a paragraph names
+a later commit. Each theorem that this section
 says proves a statement has exactly that statement as its type, at all of
 the statement's universe levels, and has no hypotheses.
 
@@ -2610,11 +2611,18 @@ states that these three statements, at the universe levels `{0, uP, uP}`,
 at five independent universe levels: every homomorphism from the absolute
 Galois group of a \(p\)-adic field to a finite group has a Henniart
 candidate, as in Henniart (2000), Theorem 3.1 and §§3.3–3.8. The
-supercuspidal carrier universe `uP` is independent of the five. Its module
-states the implication and does not prove it; the implication follows from
-`candidateExistenceRestrictedCyclic` once the three proved premises are
-supplied by their proofs.
-[Statement](../../Langlands/Correspondence/HenniartCandidateExistenceHarrisInductionDescentStatement.md)
+supercuspidal carrier universe `uP` is independent of the five.
+At Library `dae455336e134bad78cbc3e368bb36bd047b5747`,
+`Langlands.Henniart.candidateExistenceHarrisInductionDescent` proves it at
+all six universe levels. The proof applies
+`candidateExistenceRestrictedCyclic` to the three hypotheses, to
+`restrictedCyclicWeakBaseChangeSupercuspidal_by_pairOrders`, to
+`restrictedTowerBaseChangeHeckeComponent` and to
+`restrictedCyclicWeakBaseChangeComplexPlace`. The proof retains Harris’s
+geometric theorem with multiplicity, restricted cyclic regular induction,
+and restricted cyclic stable descent as hypotheses.
+[Statement](../../Langlands/Correspondence/HenniartCandidateExistenceHarrisInductionDescentStatement.md),
+[proof](../../Langlands/Correspondence/HenniartCandidateExistenceHarrisInductionDescentProof.md)
 
 `Langlands.Henniart.CandidateExistenceHarrisInductionDescentTowerStatement`
 keeps the tower comparison as a fourth hypothesis.
@@ -2700,10 +2708,11 @@ Pair \(L\)-functions of cuspidal representations of \(\mathrm{GL}\):
 ## Later proofs of targets recorded above
 
 This section was checked against Library
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`. It indexes selected statements
+`dae455336e134bad78cbc3e368bb36bd047b5747`. It indexes selected statements
 discussed in the sections above, together with their proofs, including the
 three restricted cyclic comparisons that the preceding section supplies to
-the restricted cyclic candidate theorem. The Library
+the restricted cyclic candidate theorem and the two conditional candidate
+statements of that section. The Library
 proves each one by a theorem whose type is exactly the statement, at all of
 its universe levels and without hypotheses. The earlier sections remain
 records of the Library commits they name.
@@ -2756,3 +2765,5 @@ records of the Library commits they name.
 | `Langlands.Automorphic.Unramified.RestrictedCyclicWeakBaseChangeSupercuspidalStatement` | `Langlands.Automorphic.Unramified.restrictedCyclicWeakBaseChangeSupercuspidal_by_pairOrders` | [`Langlands/Automorphic/Unramified/CyclicSupercuspidalDescentPairOrders.lean`](../../Langlands/Automorphic/Unramified/CyclicSupercuspidalDescentPairOrders.md) |
 | `Langlands.Automorphic.Unramified.RestrictedTowerBaseChangeHeckeComponentStatement` | `Langlands.Automorphic.Unramified.restrictedTowerBaseChangeHeckeComponent` | [`Langlands/Automorphic/Unramified/RestrictedTowerBaseChangeHeckeComponentProof.lean`](../../Langlands/Automorphic/Unramified/RestrictedTowerBaseChangeHeckeComponentProof.md) |
 | `Langlands.Automorphic.Unramified.RestrictedCyclicWeakBaseChangeComplexPlaceStatement` | `Langlands.Automorphic.Unramified.restrictedCyclicWeakBaseChangeComplexPlace` | [`Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeComplexPlaceProof.lean`](../../Langlands/Automorphic/Unramified/RestrictedCyclicWeakBaseChangeComplexPlaceProof.md) |
+| `Langlands.Henniart.CandidateExistenceHarrisInductionDescentTowerStatement` | `Langlands.Henniart.candidateExistenceHarrisInductionDescentTower` | [`Langlands/Correspondence/HenniartCandidateExistenceHarrisInductionDescentTowerProof.lean`](../../Langlands/Correspondence/HenniartCandidateExistenceHarrisInductionDescentTowerProof.md) |
+| `Langlands.Henniart.CandidateExistenceHarrisInductionDescentStatement` | `Langlands.Henniart.candidateExistenceHarrisInductionDescent` | [`Langlands/Correspondence/HenniartCandidateExistenceHarrisInductionDescentProof.lean`](../../Langlands/Correspondence/HenniartCandidateExistenceHarrisInductionDescentProof.md) |
