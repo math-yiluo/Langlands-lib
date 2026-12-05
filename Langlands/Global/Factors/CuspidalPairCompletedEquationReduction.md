@@ -28,9 +28,7 @@ proves it from a bound on the Satake parameters. It contains:
   CuspidalPairCompletedEquationStatement.{u, uQ}`, and the analytic lemmas it uses
   (Section 4).
 
-The theorem is a reduction: it does not prove the target. The two premises are separate
-statements (Section 5); the second is not proved in the Library. It isolates the absolute convergence of the Euler products, one of
-the prerequisites of the target, and leaves the unconditional proof of the target open.
+The reduction uses the two premises in Section 5. The theorem `cuspidalPairContinuation` proves the continuation premise in [CuspidalPairContinuationProof](CuspidalPairContinuationProof.md). The completed equation is proved in [CuspidalPairCompletedEquationProof](CuspidalPairCompletedEquationProof.md).
 
 **Sources.** The argument is the classical one:
 

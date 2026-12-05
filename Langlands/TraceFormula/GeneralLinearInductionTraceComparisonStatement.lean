@@ -12,8 +12,9 @@ embedding `GL_m(L) → GL_{ml}(K)` that `b` defines, this statement gives
 `H = GL_m` over `L`, on the right the simple trace formula for `G = GL_{ml}` over `K` weighted
 by a character `ω`. Its hypotheses compare the terms of the two geometric sides, the volume
 times the orbital integral, at rational elements that correspond under the embedding, with a
-scalar `c`, and require the weighted terms of `G` at classes that do not meet `GL_m(L)` to
-vanish.
+scalar `c`, require the weighted terms of `G` at classes that do not meet `GL_m(L)` to
+vanish, and require the averaged function on `H` to vanish on the classes of rational elements
+whose image is not regular semisimple.
 
 This is derived from the comparison of the geometric sides of the two simple trace formulas in
 Henniart–Herb 1995, 7.7 (printed pp. 167–168), with Lemma 7.4 (printed pp. 165–166), in the
@@ -82,6 +83,8 @@ Suppose that the following conditions hold for a constant `c`.
   `ι_b(r')`, `r' ∈ GL_m(L)`, and `ω¹` trivial on its centralizer, the weighted orbital integral
   of `φ¹` at `q` vanishes for every right-invariant centralizer measure finite on compacts and
   positive on nonempty open sets and every compatible quotient measure.
+* For every such `r` with `ι_b(r')` not regular semisimple, `f¹` vanishes on the
+  `H(𝔸_L)¹`-conjugacy class of `r`.
 
 Then `f` and `φ` are integrable, the operators `R_H(f)` and `R_G(φ) ∘ M` are trace class, and
 `tr R_H(f) = l · c · tr (R_G(φ) ∘ M)`. -/
@@ -231,6 +234,11 @@ def GeneralLinearInductionTraceComparisonStatement : Prop :=
             (twistedCentralizer (MonoidHom.id (normOneSubgroup K Gₘₗ)) q)
             (Measure.haar : Measure (normOneSubgroup K Gₘₗ)) μq νq →
           weightedOrbitalIntegral ωOne q hω νq φOne = 0) →
+      (∀ r ∈ rationalNormOneSubgroup L Hₘ, ∀ r' : GL (Fin m) L,
+        GeneralLinearGroupPoints.adelicHomeomorph L m (r : AdelicGroupPoints L Hₘ) =
+          AdelicGL.rational L m r' →
+        ¬ IsRegularSemisimple (restrictionEmbedding b m r') →
+        ∀ x : normOneSubgroup L Hₘ, fOne (x⁻¹ * r * x) = 0) →
       ∃ (hf : Integrable f μH) (hφ : Integrable φ μG),
         IsTraceClass (haarQuotientL2IntegratedAction L Hₘ TH iH hiH IH eH hcH μH f hf) ∧
         IsTraceClass

@@ -1,0 +1,99 @@
+# Descent of representations, central characters on coinductions, and a comparison of powers
+
+All representations are complex representations of abstract groups; no topology, smoothness or
+finite dimensionality is assumed.
+
+## Descent along a surjective homomorphism
+
+Let \(\varphi\colon H\to G\) be a surjective group homomorphism and \(\rho\) a representation of
+\(H\) on \(V\) whose kernel contains \(\ker\varphi\).
+
+- `descendRepresentation φ hφ ρ hker` is the representation of \(G\) with
+  \(\bar\rho(\varphi(h))=\rho(h)\) (`descendRepresentation_apply`, `descendRepresentation_comp`).
+  It is built with `MonoidHom.liftOfSurjective`.
+- For any representation \(\rho\) of \(G\), `subrepresentationCompSurjectiveOrderIso` identifies the
+  subrepresentations of the pullback \(\rho\circ\varphi\) with those of \(\rho\): both are the
+  subspaces stable under all \(\rho(g)\). Hence \(\rho\circ\varphi\) is semisimple, resp.
+  irreducible, exactly when \(\rho\) is (`isSemisimpleRepresentation_comp_iff`,
+  `isIrreducible_comp_iff_of_surjective`).
+- `finite_asModule_of_comp`: for any homomorphism \(\varphi\), surjective or not, if
+  \(\rho\circ\varphi\) is finitely generated over \(\mathbb C[H]\), then \(\rho\) is finitely
+  generated over \(\mathbb C[G]\). The same finite set generates, because the
+  \(\mathbb C[G]\)-span of a set is stable under the elements \(\varphi(h)\).
+
+## Schur's lemma, inverse direction
+
+`exists_intertwiningMap_symm_ne_zero`: if \(\rho\) and \(\sigma\) are irreducible and
+\(f\colon\rho\to\sigma\) is a nonzero intertwiner, there is a nonzero intertwiner
+\(\sigma\to\rho\). The module map of \(f\) between the simple group-algebra modules is bijective
+(Mathlib's `LinearMap.bijective_of_ne_zero`), and the inverse of the resulting equivalence is
+nonzero.
+
+## Central characters on a coinduction
+
+`coind_apply_of_central`: let \(K\le L\), \(U\) a representation of \(K\), and \(Z\le K\) a
+subgroup of the centre of \(L\) acting on \(U\) by a character \(\omega\). Then \(Z\) acts by
+\(\omega\) on the coinduction `Representation.coind K.subtype U`. For \(f\) in the coinduction
+and \(z\in Z\), \((zf)(x)=f(xz)=f(zx)=U(z)f(x)=\omega(z)f(x)\).
+
+## Comparison of powers through a descended extension
+
+Let \(Q\) be a normal subgroup of a group \(H\), \(\varphi\colon Q\to L\) a homomorphism, \(Z\) a
+subgroup of the centre of \(L\) and \(\omega\) a character of \(Z\). Let \(\rho\) be a
+representation of \(H\) on \(V\) such that
+
+- (`hker`) \(\ker\varphi\) acts trivially through \(\rho\);
+- (`hcompat`) \(\rho(q)=\omega(\varphi(q))\) whenever \(\varphi(q)\in Z\).
+
+Then the restriction of \(\rho\) to \(Q\) descends to a representation `rangeDescent` of the
+image \(\varphi(Q)\). Since \(Z\) centralizes \(\varphi(Q)\) and the two actions agree on
+\(Z\cap\varphi(Q)\), `rangeExtension` extends it to \(Z\sqcup\varphi(Q)=Z\varphi(Q)\) with
+\(z\varphi(q)\mapsto\omega(z)\rho(q)\). This uses the Library's
+`Langlands.KazhdanPatterson.centralCharacterExtension` (`rangeExtension_apply`,
+`rangeExtension_range`, `rangeExtension_comp_inclusion`).
+
+Now suppose further that a map \(\lambda\colon H\to L\), not necessarily a homomorphism,
+satisfies
+
+- (`hlift`) \(\lambda(w)\,\varphi(q)\,\lambda(w)^{-1}=\varphi(wqw^{-1})\) for \(w\in H\), \(q\in Q\);
+- (`hgen`) every \(l\in L\) lies in \(\lambda(w)Z\) for some \(w\in H\).
+
+Then \(K=Z\sqcup\varphi(Q)\) is normal in \(L\) (`sup_range_normal`). Every \(x\in L\) is
+\(\lambda(w)z\), and conjugation by \(x\) sends \(z'\varphi(q)\) to \(z'\varphi(wqw^{-1})\)
+(`conj_mul_range_eq`). Therefore \(\rho(w)^{-1}\) is an equivalence from the conjugate
+\(\kappa\mapsto U(x\kappa x^{-1})\) of the extension \(U\) to \(U\)
+(`nonempty_equiv_conjugate_rangeExtension`).
+
+**Theorem** (`exists_piRepresentation_equiv_comp_of_descent`). In addition to the hypotheses
+above, assume:
+
+- \(K\) has finite index in \(L\);
+- the restriction \(\rho|_Q\) is semisimple and finitely generated over \(\mathbb C[Q]\);
+- \(\tau\) is an irreducible representation of \(L\);
+- (`hY`) for every irreducible representation \(Y\) of \(L\) on which \(Z\) acts through
+  \(\omega\), if there is a nonzero intertwiner \(\rho|_Q\to Y\circ\varphi\), then there is a
+  nonzero intertwiner \(Y\to\tau\).
+
+Then there is \(k\in\mathbb N\) with
+
+\[
+(\tau\circ\varphi)^{k}\;\cong\;(\rho|_Q)^{[L:K]}
+\]
+
+as representations of \(Q\), where a power is a product of copies (`piRepresentation`). In
+`hY`, \(Y\) ranges over representations on spaces in the universe of functions from \(L\) to
+\(V\), which is where the coinduction lives.
+
+**Proof.** The extension \(U\) on \(K\) has the same subrepresentations as the descended
+representation (`centralCharacterExtensionSubrepresentationIso`). The descended representation
+has the same subrepresentations as \(\rho|_Q\), because \(Q\to\varphi(Q)\) is surjective. So
+\(U\) is semisimple, and it is finitely generated by `finite_asModule_of_comp`, applied twice. It
+is isomorphic to its conjugates by the previous paragraph. The coinduction theorem
+`exists_piRepresentation_equiv_of_coind` then gives \((\tau|_K)^k\cong U^{[L:K]}\), provided
+every atom \(Y\) of the subrepresentation lattice of \(\mathrm{Coind}_K^L U\) with a nonzero
+\(K\)-map \(T\colon U\to Y\) maps nonzero to \(\tau\). Such a \(Y\) is irreducible
+(`FiniteIndexRestriction.isIrreducible_toRepresentation_of_isAtom`), and \(Z\) acts on it
+through \(\omega\) by `coind_apply_of_central`. The same linear map \(T\) intertwines
+\(\rho|_Q\) with \(Y\circ\varphi\), because \(U(\varphi(q))=\rho(q)\). So `hY` applies. Finally
+the equivalence is pulled back along \(Q\to K\), \(q\mapsto\varphi(q)\), on which \(U\) restricts
+to \(\rho|_Q\).

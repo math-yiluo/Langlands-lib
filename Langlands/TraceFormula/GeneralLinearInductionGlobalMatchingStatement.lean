@@ -30,7 +30,7 @@ the two characteristic functions match for the Haar measures giving them volume 
 finite `v ∉ S` (the fundamental lemma for the unit elements), and that at one finite place
 `v₀ ∈ S` the functions `φ_{v₀}` and `f_{v₀}` vanish off the elements with regular semisimple
 image in `G(K_{v₀})`. Then there is a real constant `c > 0`, chosen before the local
-functions, such that the two global hypotheses of `GeneralLinearInductionTraceComparisonStatement`
+functions, such that the two global hypotheses of `GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement`
 hold for `φ` and `f` with this `c`.
 
 This is the local-to-global step of Henniart–Herb 1995, 7.7 (printed pp. 167–169), with the
@@ -109,7 +109,7 @@ for the unit elements elsewhere.
 
 Let `L/K` be a cyclic extension of number fields with `IsCyclicAlgebra σ l`, `b` a `K`-basis of
 `L` and `m ≥ 0`; let `H = GL_m` over `L` and `G = GL_{ml}` over `K`, with central split tori
-`iH`, `iG` as in `GeneralLinearInductionTraceComparisonStatement`, and assume that the Haar
+`iH`, `iG` as in `GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement`, and assume that the Haar
 measures of `H(𝔸_L)¹` and `G(𝔸_K)¹` are right invariant. Let `κ` be a Hecke character of `K`
 with `κ.HasNormKernel L` and `ω` a homomorphism `G(𝔸_K) → S¹` equal to `κ ∘ det`. At a place
 `i` of `K`, with `E_i = K_i ⊗_K L`, let `ι_i : GL_m(E_i) → GL_{ml}(K_i)` be the embedding defined
@@ -135,7 +135,7 @@ restricted tensor products of these functions at the places of `S` and of the ch
 functions of the integral subgroups outside `S` (for `f`, read on `Res_{L/K} GL_m (𝔸_K)`), with
 averages `φ¹` and `f¹` over the positive real points of the two tori, and for every finite
 place `w` of `L` and `v` of `K`, the two hypotheses of
-`GeneralLinearInductionTraceComparisonStatement` on the orbital integrals hold, verbatim, with
+`GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement` on the orbital integrals hold, verbatim, with
 the constant `c`:
 * for all rational points `r` of `H(𝔸_L)¹` and `q` of `G(𝔸_K)¹` coming from `r' ∈ GL_m(L)` and
   `q' ∈ GL_{ml}(K)`, and every `y ∈ GL_{ml}(K)` with `ι_b(r') y = y q'`, where `r'` is regular

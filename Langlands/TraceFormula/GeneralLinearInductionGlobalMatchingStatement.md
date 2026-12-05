@@ -16,7 +16,7 @@ subgroups outside `S`, and at one finite place of `S` they are supported on regu
 semisimple elements. Assume local transfer factors with a product formula and the
 fundamental lemma for the unit elements outside `S`. Then there is one real constant `c > 0`
 for which the two hypotheses on orbital integrals of the proposition
-`Langlands.TraceFormula.GeneralLinearInductionTraceComparisonStatement` hold: matching of the
+`Langlands.TraceFormula.GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement` hold: matching of the
 terms of the two geometric sides at rational elements that correspond under `ι_b`, and
 vanishing of the weighted orbital integrals of `G` at rational elements that are conjugate to
 no element of `ι_b(GL_m(L))`.
@@ -67,7 +67,7 @@ completions. The rest is notation of the Library:
   `Δ(γ) Λ^G_ω(φ, ι γ) = Λ^H(f, γ)` for centralizer measures that correspond under `ι`.
 - `IsRegularSemisimple` and `IsRegularElliptic` (`Langlands.JacquetLanglands.RegularElliptic`):
   separable, respectively separable and irreducible, characteristic polynomial.
-- As in `GeneralLinearInductionTraceComparisonStatement`: `normOneSubgroup K G = G(𝔸_K)¹`,
+- As in `GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement`: `normOneSubgroup K G = G(𝔸_K)¹`,
   `rationalNormOneSubgroup K G = G(K)` inside it, `positivePointMap` and
   `normalizedPositiveHaarMeasure` (`Langlands.Global.AdelicSplitCenterHaar`) the positive real
   points `A` of a central split torus and their Haar measure, `twistedCentralizer
@@ -160,9 +160,9 @@ every finite place `w` of `L` and `v` of `K`:
    measure `νq`.
 
 These two conclusions are, word for word, the two hypotheses on orbital integrals of
-`GeneralLinearInductionTraceComparisonStatement` at `K` and `L` in the same universe, with its
+`GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement` at `K` and `L` in the same universe, with its
 constant `c : ℂ` taken to be the real number `c` here. The Lean conclusion is their
-conjunction. The module does not import `GeneralLinearInductionTraceComparisonStatement`: it
+conjunction. The module does not import `GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement`: it
 repeats the two conditions in full.
 
 ### The constant `c`
@@ -303,7 +303,7 @@ fields)*, Duke Mathematical Journal 78 (1995), 131–192 (registered source
 Derived content. Henniart–Herb carry out the local-to-global step inside the comparison of
 the two trace formulas, with fixed central characters and their specific transfer factors.
 Here the step is isolated as a statement whose conclusions are the two hypotheses of
-`GeneralLinearInductionTraceComparisonStatement`, and is placed in the group-scheme setting
+`GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement`, and is placed in the group-scheme setting
 of the Library, with the norm-one subgroups and the averages over the positive points of
 central split tori in place of central characters. The transfer factors are abstract local
 functions with the two properties used in the argument: the product formula of 7.4 and the
@@ -319,7 +319,7 @@ contribute; here it is what step 2 uses.
 
 ## Relation to other results of the Library
 
-- `Langlands.TraceFormula.GeneralLinearInductionTraceComparisonStatement`: the two conclusions
+- `Langlands.TraceFormula.GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement`: the two conclusions
   are its two hypotheses on orbital integrals, written in the same form, at `K` and `L` in one
   universe, with the constant `(c : ℂ)`.
 - `Langlands.TraceFormula.GeneralLinearBaseChangeGlobalMatchingStatement` is the analogous

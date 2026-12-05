@@ -76,7 +76,7 @@ the trace of a base function is its sum over cosets of the weights above
 at a fixed exponent share the nonzero factor `√p^(-twoRhoPairing a)`.
 Cancelling it shows that `B.hom f` and `f` have equal rational coefficient
 sums over cosets grouped by base exponent and by the norm of the extension
-exponent (`satake_coefficients`). The same grouped sums can then be weighted
+exponent (`SphericalBaseChange.mapDomain_baseExponent_of_satake_eq`). The same grouped sums can then be weighted
 by `s` and `t` over any field of characteristic zero
 (`sphericalTrace_extension_sum`).
 

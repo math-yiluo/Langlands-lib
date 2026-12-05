@@ -1,0 +1,5 @@
+# Algebraizing regular Harris Hodge structures
+
+The Harris–Taylor normalization uses the conjugate right complex structure and the negative of the reference twist. This preserves the Riemann positivity inequality. The real realization of the conjugate Hodge summand gives complex coordinates, and a full integral lattice with the same rational period span exists by clearing the Gram denominators. `exists_harrisHodgeAlgebraization` takes `ComplexRiemannStatement` as a hypothesis. Its algebraization half gives an actual abelian scheme and identifies its exponential periods with this lattice.
+
+The original rational left multiplication preserves the rational period span in these coordinates. Its full faithfulness half lifts it to the rational endomorphism algebra. Transporting the integral form gives a Riemann form on the actual period lattice. The output retains the complex structure, the rational span, the differential of each rational endomorphism and the real form. These are the data used in the complex reconstruction of a PEL object in Kottwitz, *Points on some Shimura varieties over finite fields*, §8.

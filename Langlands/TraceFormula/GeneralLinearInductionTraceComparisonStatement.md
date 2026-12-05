@@ -8,8 +8,10 @@ extension of number fields of degree `l`, `b` a `K`-basis of `L`, and `ι_b : GL
 the embedding that `b` defines. Suppose that the terms of the geometric side of the simple
 trace formula for `H = GL_m` over `L` at a test function `f` match, up to a constant `c`, the
 terms of the geometric side of the simple trace formula for `G = GL_{ml}` over `K` weighted by a
-character `ω` at a test function `φ`, at rational elements that correspond under `ι_b`, and that
-the weighted terms of `G` at the classes that do not meet `ι_b(GL_m(L))` vanish. Then
+character `ω` at a test function `φ`, at rational elements that correspond under `ι_b`, that
+the weighted terms of `G` at the classes that do not meet `ι_b(GL_m(L))` vanish, and that the
+averaged test function on `H` vanishes on the classes of the rational elements `r'` for which
+`ι_b(r')` is not regular semisimple. Then
 `tr R_H(f) = l · c · tr (R_G(φ) ∘ M_ω)`. Both functions satisfy the hypotheses of the simple
 trace formulas `GeneralLinearSimpleTraceFormulaStatement` (for `H`) and
 `GeneralLinearSimpleWeightedTraceFormulaStatement` (for `G`). The file states the proposition and
@@ -37,9 +39,9 @@ does not prove it.
 - `GeneralLinearGroupPoints.adelicHomeomorph K n` identifies the adelic points of the `GL_n`
   group scheme with `AdelicGL K n = GL_n(𝔸_K)`, `AdelicGL.rational K n : GL_n(K) → GL_n(𝔸_K)` is
   the diagonal embedding, and `FiniteAdelicGL.localProjection K n v (AdelicGL.finite K n ·)` is
-  the component at the finite place `v`. `IsRegularElliptic`
-  (`Langlands.JacquetLanglands.RegularElliptic`) means that the characteristic polynomial is
-  separable and irreducible.
+  the component at the finite place `v`. `IsRegularSemisimple` and `IsRegularElliptic`
+  (`Langlands.JacquetLanglands.RegularElliptic`) mean that the characteristic polynomial is
+  separable, respectively separable and irreducible.
 - `twistedCentralizer (MonoidHom.id _) δ` is the centralizer of `δ`, `orbitalIntegral δ ν F` is
   the integral of `x ↦ F(x⁻¹ δ x)` over its left cosets for the quotient measure `ν`
   (`Langlands.TraceFormula.TwistedOrbital`), and `weightedOrbitalIntegral ω δ hω ν F`
@@ -95,6 +97,9 @@ the counting measure, write `vol_r = νΓr(univ)` (as a real number). Use the sa
    `C_q`, the weighted orbital integral `O_{ω¹}(φ¹, q; νq)` vanishes for every right-invariant
    centralizer measure finite on compacts and positive on nonempty open sets and every
    compatible quotient measure `νq`.
+3. **Vanishing at the elements whose image is not regular semisimple.** For a rational point
+   `r` of `H(𝔸_L)¹` coming from `r' ∈ GL_m(L)` such that `ι_b(r')` is not regular semisimple
+   in `GL_{ml}(K)`, `f¹(x⁻¹ r x) = 0` for every `x ∈ H(𝔸_L)¹`.
 
 Then `f` and `φ` are integrable, `R_H(f)` and `R_G(φ) ∘ M` are trace class on `L²([H])` and
 `L²([G])`, and
@@ -121,6 +126,38 @@ Remarks on the formulation.
   trivial on the centralizer of a regular elliptic `γ ∈ G(K)` only if `γ` is conjugate to an
   element of `H`, so that lemma sums only over those classes. Hypothesis 2 asks for the
   corresponding vanishing for a general `ω`.
+- **Hypothesis 3.** Let `r` be a rational point coming from `r'` and put `q = ι_b(r')`. If
+  `ι_b(r')` is not regular semisimple, hypothesis 3 makes the term of `r` on `H` zero:
+  `f¹` vanishes on the orbit of `r`, so `O(f¹, r; νr) = 0` for every compatible `νr`. If
+  `ι_b(r')` is regular semisimple, the centralizer `C_q` of `q` in `G(𝔸_K)¹` is commutative,
+  and `Langlands.TraceFormula.nonempty_twistedGeometricMeasures_of_commutative` (with the
+  discreteness of `G(K)`) supplies the compatible measures on it that the pairing argument
+  needs in order to apply hypothesis 1 at `q`. At the images that are not regular semisimple,
+  `C_q` is not commutative. Indeed, let `r'` be regular
+  elliptic at `w`, so that `E' = L[r']` is a field of degree `m` over `L` and `ι_b(r')` is
+  multiplication by `r'` on `E' ≅ K^{ml}`. Then `ι_b(r')` is regular semisimple exactly when
+  `K[r'] = E'`. Otherwise, with `M = K[r']` and `s = [E' : M] > 1`, the centralizer of `q` in
+  `GL_{ml}(𝔸_K)` is `GL_s(𝔸_M)`: a `K`-linear map commutes with `r'` exactly when it is
+  `M`-linear. Its `K`-determinant is the norm from `M` to `K` of its `M`-determinant, so `C_q`
+  is the subgroup of `GL_s(𝔸_M)` of the elements whose `M`-determinant has idelic absolute
+  value one, which is not commutative. For example, for `l = m = 2` and `r'` in `GL_2(K)` such
+  that `K[r']` is a quadratic field different from `L`, `C_q` is the determinant-norm-one
+  subgroup of `GL_2(𝔸_{K[r']})`. Hypothesis 3 gives the vanishing of the term of `r` directly,
+  so the proof sketch below needs no measures on such a `C_q`. Compatible measures on it do
+  exist, so hypothesis 3 is a convenience rather than a necessity.
+  `Langlands.Global.AdelicGroupPoints.normOneHaarRightInvariant` makes the Haar measure on the
+  norm-one points of `GL_s` over `M` right invariant.
+  `Langlands.Global.GeneralLinearGroupPoints.normOneAdelicHomeomorph` identifies these points
+  with the matrices whose `M`-determinant has idelic absolute value one, that is, with `C_q`
+  under the identification above (through `𝔸_K ⊗_K M ≅ 𝔸_M`). The transported measure is a
+  right-invariant measure on `C_q`, and the quotient constructions, with the counting measure
+  on the discrete rational points, give compatible quotient measures. With such measures
+  hypothesis 1 also forces the term of `r` to be zero, because the orbit of `q` misses the
+  support of `φ¹`: the elements of that support are regular elliptic at `v` (the average over
+  `A⁺` does not change the finite components), while `q` has a repeated characteristic root.
+  Hypothesis 3 is the
+  analogue of Henniart–Herb's reduction, in 7.7 (printed p. 168), to a component `f_{v₂}`
+  supported on elements of `H` that are regular in `G`.
 - **The places `v` and `w`.** They are independent parameters. In applications `w` lies above
   `v` and `v` does not split in `L`.
 - **The factor `l`.** With fixed central characters, Henniart–Herb obtain
@@ -155,15 +192,21 @@ Remarks on the formulation.
    exactly `l` classes (Henniart–Herb 7.7, printed p. 168; Henniart–Lemaire 4.6, Remark,
    printed p. 74).
 3. **Pairing the terms.** Every rational `r'` gives a rational point `ι_b(r')` of `G(𝔸_K)¹`, by
-   the product formula. Apply hypothesis 1 with `y = 1`.
-   - If `ι_b(r')` is not regular elliptic at `v`, the orbit of `ι_b(r')` misses the support of
-     `φ¹`, whose elements are regular elliptic at `v` (the average over `A⁺` does not change
-     the finite components). So the right side of hypothesis 1 is `0`, and the term of `r'`
-     on `H` vanishes.
+   the product formula. Let `r` be one of the representatives of step 1 on the side of `H`;
+   it is regular elliptic at `w`, so its centralizer is commutative.
+   - If `ι_b(r')` is not regular semisimple, `f¹` vanishes on the orbit of `r` by
+     hypothesis 3, so the term of `r` is `0`.
+   - If `ι_b(r')` is regular semisimple but not regular elliptic at `v`, its characteristic
+     polynomial is separable over `K`, hence over every completion, so the centralizer of
+     `q = ι_b(r')` in `G(𝔸_K)¹` is commutative, and compatible measures on it exist because
+     `G(K)` is discrete. Apply hypothesis 1 with `y = 1`. The orbit of `q` misses the support
+     of `φ¹`, whose elements are regular elliptic at `v` (the average over `A⁺` does not change
+     the finite components), so the right side of hypothesis 1 is `0`, and the term of `r` on
+     `H` vanishes.
    - The classes `q` of `G(K)` regular elliptic at `v` that meet `ι_b(GL_m(L))` each contain
-     exactly `l` classes of `GL_m(L)` by step 2. By hypothesis 1, applied with suitable `y`,
-     each of these has the term `c · T_q`, where `T_q` is the term of `q` on `G` (or `0` when
-     `ω¹` is not trivial on `C_q`). This holds whether or not the classes are among the
+     exactly `l` classes of `GL_m(L)` by step 2. Their centralizers are commutative. By
+     hypothesis 1, applied with suitable `y`, each of these has the term `c · T_q`, where `T_q`
+     is the term of `q` on `G` (or `0` when `ω¹` is not trivial on `C_q`). This holds whether or not the classes are among the
      representatives of step 1, because terms outside the lists vanish.
    - The classes of `G(K)` regular elliptic at `v` that do not meet `ι_b(GL_m(L))` have term
      `0` by hypothesis 2, or no term when `ω¹` is not trivial on the centralizer.
@@ -180,7 +223,11 @@ that do not split and by constant terms at the split places, and with a product 
 transfer factors, it gives a spectral identity from which a cuspidal representation of
 `GL_m(𝔸_L)` and its conjugates are separated by Hecke characters (Henniart–Herb 8.10–8.13). The
 factorization of the global orbital integrals into local ones and the product formula for the
-transfer factors are not part of this statement.
+transfer factors are not part of this statement. Hypothesis 3 holds when, for some place
+`v₀` of `K`, the component of `f` at the places of `L` above `v₀` is supported on elements
+whose image in `GL_{ml}(K_{v₀})` under `ι_b` is regular semisimple: if `f¹(x⁻¹ r x) ≠ 0`, the
+image of `r'` in `GL_{ml}(K_{v₀})` is conjugate to such an element, so the characteristic
+polynomial of `ι_b(r')`, which has coefficients in `K`, is separable.
 
 ## Sources and provenance
 
@@ -191,9 +238,10 @@ transfer factors are not part of this statement.
   for `H(𝔸_E)` and its version for `G(𝔸_F)` twisted by `κ ∘ det`, whose sum ranges over the
   regular elliptic classes of `G(F)` represented by elements of `H(E)` (the other terms vanish,
   printed p. 165). 7.4, printed pp. 165–166: the product formula for the transfer factors. 7.7,
-  printed pp. 167–168: the comparison of the two geometric sides, the decomposition of the
-  class in `G(F)` of an elliptic element of `H(E)` regular in `G` into the `d` classes of the
-  `σγ` (printed p. 168), and the identity `Σ_ρ tr ρ(f) = d · Σ_π tr(π(φ) A_π)`, with `d = l`.
+  printed pp. 167–168: the comparison of the two geometric sides, the reduction to a component
+  `f_{v₂}` supported on elliptic elements of `H` regular in `G` (printed p. 168), the
+  decomposition of the class in `G(F)` of an elliptic element of `H(E)` regular in `G` into the
+  `d` classes of the `σγ` (printed p. 168), and the identity `Σ_ρ tr ρ(f) = d · Σ_π tr(π(φ) A_π)`, with `d = l`.
 - G. Henniart and B. Lemaire, *Formules de caractères pour l'induction automorphe*, J. reine
   angew. Math. 645 (2010), 41–84, registered
   `henniart-lemaire-2010-formules-caracteres-induction-automorphe` (printed page = PDF
@@ -205,8 +253,9 @@ transfer factors are not part of this statement.
 This is derived content. The proposition isolates the global comparison of the two geometric
 sides for the Library's simple trace formulas, without central characters and with norm-one
 subgroups and `A⁺` averages, for a general character `ω` and a general constant `c`. It takes
-the matching of the terms at corresponding rational elements and the vanishing at the classes
-that do not come from `H` as hypotheses, and the class count of step 2 is what a proof must
+the matching of the terms at corresponding rational elements, the vanishing at the classes
+that do not come from `H` and the vanishing of `f¹` at the elements whose image is not regular
+semisimple as hypotheses, and the class count of step 2 is what a proof must
 supply in addition to the two simple trace formulas.
 
 ## Dependencies
@@ -218,3 +267,5 @@ modules of the simple trace formulas: `Langlands.Automorphic.GroupSchemeFullAEL2
 `Langlands.JacquetLanglands.RegularElliptic`, `Langlands.TraceFormula.AbstractSimpleWeightedStatement`),
 `Langlands.BaseChange.CyclicInductionTransfer` (`restrictionEmbedding`) and
 `Langlands.BaseChange.Norm` (`IsCyclicAlgebra`).
+
+[The comparison from orbital matching](GeneralLinearInductionTraceComparisonFromOrbitalMatchingStatement.md) states the trace identity under the two orbital matching conditions alone.

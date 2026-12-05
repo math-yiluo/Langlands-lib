@@ -4,6 +4,7 @@ import Langlands.Shimura.Unitary.KottwitzMinusculeCount
 import Langlands.Shimura.LevelHeckeScalarExtension
 import Langlands.Representation.Compact.CharZeroAverage
 import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Langlands.Shimura.Unitary.KottwitzSatakeCoefficients
 
 /-! # The trace of the right-frame spherical test function -/
 
@@ -165,25 +166,6 @@ private theorem quotient_induction_hecke [CharZero F]
     rfl
 
 end Induction
-
-private theorem grouped_coefficients {ι α F : Type*} [Field F] [CharZero F]
-    (f : ι →₀ ℚ) (e : ι → α) (w : α → F) (a : α) :
-    (f.sum fun q z => Finsupp.single (e q) ((z : F) * w (e q))) a =
-      ((f.mapDomain e a : ℚ) : F) * w a := by
-  classical
-  rw [Finsupp.sum_apply, Finsupp.mapDomain_apply, Rat.cast_finsupp_sum]
-  simp only [Finsupp.sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun q _ => ?_
-  by_cases h : e q = a
-  · rw [h, Finsupp.single_eq_same, Finsupp.single_eq_same]
-  · simp [Finsupp.single_eq_of_ne' h]
-
-private theorem weighted_sum_mapDomain {ι α F : Type*} [Field F] [CharZero F]
-    (f : ι →₀ ℚ) (e : ι → α) (w : α → F) :
-    (f.mapDomain e).sum (fun a z => (z : F) * w a) =
-      f.sum fun q z => (z : F) * w (e q) := by
-  refine Finsupp.sum_mapDomain_index (fun _ => by simp) (fun _ _ _ => ?_)
-  rw [Rat.cast_add, add_mul]
 
 section BaseField
 
@@ -449,48 +431,6 @@ private local instance (F : PadicField.{uU} p) : CharZero F.Carrier :=
   Algebra.charZero_of_charZero (Padic p) F.Carrier
 
 omit [IsScalarTower E K A] in
-private theorem satake_coefficients (B : SphericalBaseChange hΦ D)
-    (f : LevelHeckeAlgebra ℚ D.extensionSubgroup) :
-    (B.hom f).val.mapDomain B.baseIwasawa.exponent =
-      f.val.mapDomain (normCochar n (frobeniusCMPerm hΦ θ) (localDegree p θ nfun * j) ∘
-        B.extensionIwasawa.exponent) := by
-  classical
-  let r := localDegree p θ nfun * j
-  let N := normCochar n (frobeniusCMPerm hΦ θ) r
-  let z : ℂ := Real.sqrt (p : ℝ)
-  let W (a : Cocharacter E n) := z ^ (-twoRhoPairing a)
-  let F₁ := (B.hom f).val
-  let F₂ := f.val
-  change F₁.mapDomain _ = F₂.mapDomain _
-  have hz : z ≠ 0 := by
-    change (↑(Real.sqrt (p : ℝ)) : ℂ) ≠ 0
-    exact Complex.ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr (by exact_mod_cast (Fact.out : p.Prime).pos))
-  have hw (a : Cocharacter E n) : z ^ (-((r : ℤ) * twoRhoPairing a)) = W (N a) := by
-    change z ^ (-((r : ℤ) * twoRhoPairing a)) =
-      z ^ (-twoRhoPairing (normCochar n (frobeniusCMPerm hΦ θ) r a))
-    rw [twoRhoPairing_normCochar]
-  have h := B.satake_eq f
-  change (F₁.sum fun q b =>
-      Finsupp.single (B.baseIwasawa.exponent q)
-        ((b : ℂ) * z ^ (-(↑(1 : ℕ) : ℤ) * twoRhoPairing (B.baseIwasawa.exponent q)))) =
-    (F₂.sum fun q b =>
-      Finsupp.single (B.extensionIwasawa.exponent q)
-        ((b : ℂ) * z ^ (-(r : ℤ) * twoRhoPairing (B.extensionIwasawa.exponent q)))).mapDomain N at h
-  simp only [Finsupp.sum, Finsupp.mapDomain_finsetSum, Finsupp.mapDomain_single,
-    Nat.cast_one, neg_mul, one_mul] at h
-  change (F₁.sum fun q z =>
-      Finsupp.single (B.baseIwasawa.exponent q) ((z : ℂ) * W (B.baseIwasawa.exponent q))) =
-    F₂.sum (fun q b => Finsupp.single (N (B.extensionIwasawa.exponent q))
-      ((b : ℂ) * z ^ (-((r : ℤ) * twoRhoPairing (B.extensionIwasawa.exponent q))))) at h
-  simp only [hw] at h
-  apply Finsupp.ext
-  intro a
-  have ha := DFunLike.congr_fun h a
-  have h₁ := grouped_coefficients F₁ B.baseIwasawa.exponent W a
-  have h₂ := grouped_coefficients F₂ (N ∘ B.extensionIwasawa.exponent) W a
-  exact_mod_cast mul_right_cancel₀ (zpow_ne_zero _ hz) (h₁.symm.trans (ha.trans h₂))
-
-omit [IsScalarTower E K A] in
 private theorem sphericalTrace_extension_sum (B : SphericalBaseChange hΦ D)
     {Ω : Type uΩ} [Field Ω] [CharZero Ω] (s : SqrtPrime (rationalPrimePlace p) Ω)
     (t : Ωˣ × ((E →+* ℝ) → Fin n → Ωˣ)) (f : LevelHeckeAlgebra ℚ D.extensionSubgroup) :
@@ -504,7 +444,7 @@ private theorem sphericalTrace_extension_sum (B : SphericalBaseChange hΦ D)
   let W (a : Cocharacter E n) := (s.1 : Ω) ^ (-twoRhoPairing a) * (cocharPairing t a : Ω)
   simp only [mul_assoc]
   change ((B.hom f).val.sum fun q z => (z : Ω) * W (B.baseIwasawa.exponent q)) = _
-  rw [← weighted_sum_mapDomain, satake_coefficients B, weighted_sum_mapDomain]
+  rw [← sum_weighted_mapDomain, SphericalBaseChange.mapDomain_baseExponent_of_satake_eq B, sum_weighted_mapDomain]
   refine Finset.sum_congr rfl fun q _ => ?_
   change (↑(f.val q) : Ω) * ((s.1 : Ω) ^ (-twoRhoPairing (N (B.extensionIwasawa.exponent q))) *
     (cocharPairing t (N (B.extensionIwasawa.exponent q)) : Ω)) = _
@@ -615,7 +555,7 @@ private theorem minusculeSatake_sum (B : SphericalBaseChange hΦ D)
         (fun a z z' => by rw [Rat.cast_add, add_mul]) }
   simp only [mul_assoc]
   change (D.phi.val.sum fun q z => (z : Ω) * w (B.extensionIwasawa.exponent q)) = _
-  rw [← weighted_sum_mapDomain D.phi.val B.extensionIwasawa.exponent w]
+  rw [← sum_weighted_mapDomain D.phi.val B.extensionIwasawa.exponent w]
   change eval (D.phi.val.mapDomain B.extensionIwasawa.exponent) = _
   rw [grouped_phi_weights B hn hunr hconj, map_sum, Finset.mul_sum]
   refine Finset.sum_congr rfl fun T _ => ?_
