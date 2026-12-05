@@ -35,7 +35,7 @@ theorem IsCyclicAlgebra.isAbelianGalois {F : Type u} [Field F] {E : Type v} [Fie
   let : IsCyclic (E ≃ₐ[F] E) := isCyclic_of_orderOf_eq_card σ hcard
   exact IsAbelianGalois.of_isCyclic F E
 
-private theorem prod_pow_apply_eq_norm (h : IsCyclicAlgebra σ l) (x : E) :
+theorem prod_pow_apply_eq_norm (h : IsCyclicAlgebra σ l) (x : E) :
     (∏ i : Fin l, (σ ^ (i : ℕ)) x) = algebraMap F E (Algebra.norm F x) := by
   classical
   let : FiniteDimensional F E := h.1

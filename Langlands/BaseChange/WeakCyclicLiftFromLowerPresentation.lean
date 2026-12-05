@@ -37,7 +37,7 @@ section Normalize
 
 variable {K : Type} [Field K] [NumberField K]
 
-private theorem finiteComponent_isUnramifiedCharacter (ν : HeckeCharacter K) (p : FinitePlace K)
+theorem isUnramifiedCharacter_finiteComponent (ν : HeckeCharacter K) (p : FinitePlace K)
     (hν : ν.IsUnramifiedAt p) :
     (padicField p).canonicalTopologicalData.IsUnramifiedCharacter (ν.finiteComponent p).toMonoidHom := by
   intro x hx
@@ -56,7 +56,7 @@ private theorem finiteComponent_isUnramifiedCharacter (ν : HeckeCharacter K) (p
 
 variable [CompactSpace (AdeleQuotient K)] {r : ℕ} {T : CuspidalOperatorRealization K r}
 
-private theorem unramifiedTwist_preservesCompletionMatching
+theorem exists_unramifiedTwist_equiv_heckeDeterminantTwist
     (D : CuspidalSpectralPresentation.{0, 0} T) (ν : HeckeCharacter K) (p : FinitePlace K)
     {V : Type uV} [AddCommGroup V] [Module ℂ V]
     (R : Representation ℂ (GeneralLinear (r + 1) (p.adicCompletion K)) V)
@@ -70,7 +70,7 @@ private theorem unramifiedTwist_preservesCompletionMatching
         ((D.heckeDeterminantTwist ν).localComponent p).representation) := by
   let ξ := ν.finiteComponent p
   let μ' : Quasicharacter (p.adicCompletion K) := ξ * μ
-  have hξ := finiteComponent_isUnramifiedCharacter ν p hν
+  have hξ := isUnramifiedCharacter_finiteComponent ν p hν
   refine ⟨μ', fun x hx => ?_, ?_⟩
   · change ξ x * μ x = 1
     rw [show ξ x = 1 from hξ hx, show μ x = 1 from hμ hx, one_mul]
@@ -120,7 +120,7 @@ theorem weakCyclicLiftFromLowerPresentation
   let T' := T.heckeDeterminantTwist ν
   let D' := D.heckeDeterminantTwist ν
   let hD' := D.heckeDeterminantTwist_hasIrreducibleAdmissibleComponents ν hD
-  obtain ⟨μ', hμ', eR'⟩ := unramifiedTwist_preservesCompletionMatching D ν p R μ hμ eR
+  obtain ⟨μ', hμ', eR'⟩ := exists_unramifiedTwist_equiv_heckeDeterminantTwist D ν p R μ hμ eR
     (HeckeCharacter.normPower_isUnramifiedAt K (-s) p)
   have hD'₁ := heckeDeterminantTwistSupercuspidal K T D ν v₁ hD₁
   have hD'₂ := heckeDeterminantTwistSupercuspidal K T D ν v₂ hD₂

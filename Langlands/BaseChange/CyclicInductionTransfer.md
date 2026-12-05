@@ -208,3 +208,5 @@ instances); `Langlands.TraceFormula.TwistedOrbital` (`orbitalIntegral`), through
 `Langlands.JacquetLanglands.IsRegularSemisimple`; `Langlands.QuotientIntegration.IsCompatible`
 and `LeftQuotient`; Mathlib's `Matrix.compAlgEquiv`, `Matrix.reindexAlgEquiv`,
 `Algebra.leftMulMatrix`, `Algebra.norm` and `Polynomial.resultant`.
+
+`restrictionEmbedding_finProd` identifies each matrix entry of the restriction of scalars with the corresponding entry of the left multiplication matrix in the chosen basis.

@@ -234,6 +234,12 @@ variable {k : Type u} [Field k]
 theorem isField_strictResidueRing : IsField (strictResidueRing k) :=
   (Ideal.Quotient.maximal_ideal_iff_isField_quotient _).1 (strictMaximalIdeal_isMaximal k)
 
+/-- The geometric point `s̄` has a single point. -/
+theorem subsingleton_strictResidueSpec (k : Type u) [Field k] : Subsingleton ↥(Spec (.of (strictResidueRing k))) :=
+  letI := (isField_strictResidueRing (k := k)).toField
+  let uniq := @PrimeSpectrum.instUnique (strictResidueRing k) _
+  ⟨fun a a' ↦ (uniq.uniq a).trans (uniq.uniq a').symm⟩
+
 /-- For a finite field `k`, the residue field `R^nr/(t)` is separably closed: it is identified
 with the algebraically closed field of constants. -/
 theorem isSepClosed_strictResidueRing [Finite k] :

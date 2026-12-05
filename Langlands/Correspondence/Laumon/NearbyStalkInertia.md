@@ -128,3 +128,5 @@ trivially on `Hⁿ Ψ(B^nr)`. So `Lx^* g` acts trivially on `Hⁿ(Lx^* Ψ(B^nr))
 `pointSectionsCohomologyMap_eq_id` with the separably closed field `R^nr/(t)` shows that
 `RΓ(Rπ_*(Lx^* g))` acts trivially on `Hⁿ`. This map is the stalk action by
 `homology_rationalNearbyStalkAction_eq_id_of_mem_inertia`.
+
+`subsingleton_strictResidueSpec` identifies any two points in the spectrum of the strict residue field.

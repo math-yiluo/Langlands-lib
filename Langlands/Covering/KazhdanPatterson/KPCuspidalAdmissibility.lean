@@ -6,6 +6,7 @@ import Langlands.Representation.Smooth.RenardCentralCharacterProof
 import Langlands.Representation.Aubert.General.RationalRootAssociationCuspidalityTransport
 import Langlands.Representation.Category.FiniteIndexRestriction
 import Langlands.Representation.Hecke.ActionIntegrand
+import Langlands.Covering.KazhdanPatterson.KPFullLeviShape
 
 /-! # Admissibility of irreducible cuspidal representations of covered Levis -/
 
@@ -91,18 +92,6 @@ theorem isAdmissible_of_isKPStandardCuspidal (K : Finset (Fin (r - 1))) :
   have hxS := hspan (show x ∈ (⊤ : Submodule ℂ τ) from trivial)
   change avg x ∈ S at hxS
   rwa [Compact.averageMap_id τ.representation τ.isSmooth L hL x hxL] at hxS
-
-private theorem kpRootShape_univ_length (hr : 0 < r) :
-    (kpRootShape r Finset.univ).length = 1 := by
-  have hc := (kpRootShape r Finset.univ).cuts_card
-  rw [kpRootShape_cuts, Finset.compl_univ, Finset.card_empty] at hc
-  have hp : (kpRootShape r Finset.univ).length ≠ 0 := by
-    intro h
-    have hs := (kpRootShape r Finset.univ).sum_eq
-    have : IsEmpty (Fin (kpRootShape r Finset.univ).length) := Fin.isEmpty_iff.mpr h
-    simp only [Finset.univ_eq_empty, Finset.sum_empty] at hs
-    omega
-  omega
 
 omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] in
 private theorem kpStandardLevi_univ (hr : 0 < r) :

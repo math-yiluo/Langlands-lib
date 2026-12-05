@@ -98,10 +98,6 @@ private theorem mem_range_zeroSection_of_map_not_mem {S T : Scheme.{u}} (f : S �
     exact hm
   exact hpre
 
-private theorem subsingleton_strictResidueSpec : Subsingleton F₀ :=
-  let uniq := @PrimeSpectrum.instUnique _ (strictResidueField k)
-  ⟨fun a a' ↦ (uniq.uniq a).trans (uniq.uniq a').symm⟩
-
 /-- A point of the strict special chart away from its origin lies in `t ≠ 0`. -/
 theorem mem_tameInfinityPuncturedOpen_of_ne
     (z : strictChartSpecial rι p)

@@ -22,3 +22,5 @@ tensor to that completion are both the same projection of
 `finiteTensorMap`. This gives `IsLiftAtDistinguishedTensor` for the actual
 lower and upper components. These are the two lift properties needed
 for the conductor reduction.
+
+`isUnramifiedCharacter_finiteComponent` gives the local character at an unramified finite place. `exists_unramifiedTwist_equiv_heckeDeterminantTwist` applies it to the local component of a global determinant twist.

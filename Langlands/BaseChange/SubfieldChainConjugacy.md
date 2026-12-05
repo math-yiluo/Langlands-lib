@@ -94,14 +94,20 @@ lies in `J0 F (blkOf B)` by `toLin_mem_unitFiltration_zero_compositionChain_iff`
 Waldspurger (VI 1) fixes a finite extension `F'/F` of ramification index `e`, residue degree `f`
 and degree dividing `n`, puts `n' = n / ef` and `G' = GL(n', F')`, and fixes an `F`-linear
 isomorphism `ψ : F'^{n'} → F^n` compatible with the lattice chains (`ψ(L_{i,G'}) = L_{if,G}`),
-which gives the embedding `i_ψ : G' → G`. His lemma VI 3 concerns `g ∈ G` such that
-`g^{-1} i_ψ(γ) g` lies in `ζ^{nd/e} I_{α^e}` for an `F'/F`-cuspidal `δ` with
-`γ = δ γ'`. Writing `β = α^e`, its proof shows that `g L^β_{i,G}` is stable under `𝒪_{F'}` (step
-(1)) and that `ϖ_{F'} g L^β_{i,G} = g L^β_{i + t/e, G}` (step (4)), so that `F'^×` normalizes the
-chain `g L^β`. From (1) and (4) it obtains `g' ∈ G'` and `α' ∈ P(n')` with
-`g L^β_{i,G} = g' L^{α'}_{i,G'}` (step (5)), deduces `α = f α'` by comparing layer dimensions,
-uses the compatibility of `ψ` to get `L^β_{i,G} = L^{α'}_{i,G'}`, and concludes that `g'^{-1} g`
-stabilizes the chain `L^β`, whose stabilizer is `I_{α^e}`; hence `g ∈ i_ψ(G') I_{α^e}`.
+which gives the embedding `i_ψ : G' → G`. His lemma VI 3 assumes that `ψ` is compatible with
+the lattice chains and that `p ∤ e`, where `p` is the residue characteristic of `F`. It takes
+`δ ∈ F'^×` that is `F'/F`-cuspidal (VI 2), `γ'` in the first congruence subgroup `I^1_{G'}` of the
+Iwahori subgroup of `G'`, `α ∈ P(n/e)` and `g ∈ G`; it puts `γ = δ γ'` and `d = v_{F'}(δ)`, and
+supposes that `g^{-1} i_ψ(γ) g` lies in `ζ^{nd/e} I_{α^e}`. Writing `β = α^e` with `t` blocks, its
+proof uses these hypotheses to show that `g L^β_{i,G}` is stable under `𝒪_{F'}` (step (1)) and
+that `ϖ_{F'} g L^β_{i,G} = g L^β_{i + t/e, G}` (step (4)), so that `F'^×` normalizes the chain
+`g L^β`. From (1) and (4) it obtains `g' ∈ G'` and `α' ∈ P(n')` with
+`g L^β_{i,G} = g' L^{α'}_{i,G'}` for all `i` (step (5)), deduces `α = f α'` by comparing layer
+dimensions, uses the compatibility of `ψ` to get `L^β_{i,G} = L^{α'}_{i,G'}`, and concludes that
+`g'^{-1} g L^β_{i,G} = L^β_{i,G}` for every `i`. So `g'^{-1} g` lies in `I_{α^e}`, the subgroup
+of `G` fixing each lattice `L^β_i` (I 7); this is the unit group `U(𝔄)` of the setting, not the
+stabilizer `L.stabilizer`, which also contains elements shifting the chain, such as `ϖ` times the
+identity. Hence `g ∈ i_ψ(G') I_{α^e}`.
 
 Part 3 is the passage from steps (1) and (4) to this conclusion, with `E = F'` acting on `F^n`
 through `ψ`: then `i_ψ(G')` is the group of `E`-linear automorphisms of `F^n`, the hypothesis

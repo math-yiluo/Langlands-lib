@@ -23,8 +23,8 @@ of \(D\times_k\bar s_{\infty'}\) with the following properties.
 
 - It lies over the geometric special point of the target (`rationalStrictPoint_comp_target`).
 - Its image in the source projective line is the closed point of the source end trait,
-  `endProjectivePoint k .zero` or `endProjectivePoint k .infinity` (`globalOrigin_base`,
-  `globalInfinity_base`). The global chart map followed by the first projection and the base
+  `endProjectivePoint k .zero` or `endProjectivePoint k .infinity` (`infiniteFourierSpecialToSource_globalStrictPoint_zeroInfinity`,
+  `infiniteFourierSpecialToSource_globalStrictPoint_infinityInfinity`). The global chart map followed by the first projection and the base
   change of the projective line is the source trait map (`globalChartMap_source`), and
   `rationalStrictChartPoint_i_projection` computes the projection of the lift.
 - That image is not in \(\mathbf G_m\), so the point lies outside
@@ -33,13 +33,13 @@ of \(D\times_k\bar s_{\infty'}\) with the following properties.
   At infinity, the image is the point at infinity, which lies outside the affine chart
   (`endProjectivePoint_infinity`, `ProjectiveLine.range_infinity`).
 
-These points therefore define two elements `originFactor` and `infinityFactor` of
+These points therefore define two elements `gmOriginSingularPoint` and `gmInfinitySingularPoint` of
 `infiniteFourierSingularPoints k (gmOpen k)`. They are distinct because one image lies in the
 affine chart and the other does not.
 
 ## Degree comparison
 
-`chartComparison_degreeOne` fixes a phase \(\varphi\) and extracts the following data from the
+`nonempty_localFourierGlobalStalkIso_of_chartComparison` fixes a phase \(\varphi\) and extracts the following data from the
 chart comparison: a `LocalFourierSystem k`, and, for every input `K`, lisse `V` and
 representative `e : LocalFourierRepresentative ℓ K V φ`, the comparison isomorphism \(\Theta\).
 This \(\Theta\) identifies the pullback of the global vanishing cycles to the local strict chart
@@ -61,7 +61,7 @@ supplies representatives for the two phases:
   \(F\) to the punctured trait at infinity.
 
 The degree comparison applied to these representatives gives the two isomorphisms of
-`LocalFourierInfinityFactorsStatement`, at `originFactor` and at `infinityFactor`. The degree
+`LocalFourierInfinityFactorsStatement`, at `gmOriginSingularPoint` and at `gmInfinitySingularPoint`. The degree
 \(-1\) stalks there are the summands of Laumon's (2.3.3.1)(iii).
 
 The source is `laumon-1987-fourier-weil`, SHA256

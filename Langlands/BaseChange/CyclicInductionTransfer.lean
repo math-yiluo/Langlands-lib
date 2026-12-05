@@ -72,6 +72,16 @@ def restrictionEmbedding (b : Module.Basis (Fin d) F E) (m : ℕ) :
       restrictionMatrixAlgHom b m (h : Matrix (Fin m) (Fin m) E) :=
   rfl
 
+/-- The entries of the restriction of scalars of `g` in the coordinates `finProdFinEquiv`. -/
+theorem restrictionEmbedding_finProd (b : Module.Basis (Fin d) F E) {m : ℕ}
+    (g : GeneralLinear m E) (i j : Fin m) (k l : Fin d) :
+    (restrictionEmbedding b m g).val (finProdFinEquiv (i, k)) (finProdFinEquiv (j, l)) =
+      (Algebra.leftMulMatrix b (g.val i j)) k l := by
+  let e : Fin m × Fin d ≃ Fin (m * d) := finProdFinEquiv
+  change (Algebra.leftMulMatrix b (g.val (e.symm (e (i, k))).1 (e.symm (e (j, l))).1))
+      (e.symm (e (i, k))).2 (e.symm (e (j, l))).2 = _
+  rw [e.symm_apply_apply, e.symm_apply_apply]
+
 end Embedding
 
 section Resultant

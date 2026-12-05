@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Combination
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Basic.Sign.Basic
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Topology.Order.Compact
+import Mathlib.Topology.Order.IntermediateValue
 
 /-! # Piecewise affine interpolation through finitely many nodes
 

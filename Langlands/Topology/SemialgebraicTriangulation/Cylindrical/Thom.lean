@@ -1,4 +1,16 @@
-import Mathlib
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.Analysis.Polynomial.CauchyBound
+import Mathlib.Order.Interval.Set.Infinite
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.Topology.Algebra.MvPolynomial
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Topology.Order.IntermediateValue
 
 /-! # Thom's lemma on relaxed sign conditions of the derivatives of a real polynomial -/
 

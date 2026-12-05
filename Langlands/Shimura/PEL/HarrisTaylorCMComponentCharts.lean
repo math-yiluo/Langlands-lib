@@ -108,7 +108,7 @@ theorem cmHarrisComponentProjection_injective (t : Gℝ) (g : Gf) :
             rw [hr, mul_smul, mul_smul]
       exact Quotient.sound (MulAction.orbitRel_apply.mpr ⟨δ⁻¹, by rw [hz]; exact inv_smul_smul δ y⟩)
 
-private theorem isOpenMap_cmHarrisComplexProjection :
+theorem isOpenMap_cmHarrisComplexProjection :
     IsOpenMap (cmHarrisComplexProjection D C U) := by
   let p := cmHarrisComplexProjection D C U
   let h (γ : Γ) (k : Gf) : X × Gf → X × Gf :=

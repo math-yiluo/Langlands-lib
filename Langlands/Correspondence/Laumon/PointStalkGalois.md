@@ -129,3 +129,5 @@ without their prefix `WeilConjectures`, the module uses from it, in the namespac
 `AlgebraicGeometry.ProEtale`, `toSpecZ`, `comp_toSpecZ` and `specZ`
 (`SixFunctors.ProEtale.ModuleObject.Basic`). `#print axioms` reports
 `[propext, Classical.choice, Quot.sound]` for every declaration of this module.
+
+The instance `commShift_leftDerivedUpperStarCompOfEq_hom` gives compatibility with shifts for the composition isomorphism of derived pullbacks along a specified factorization.

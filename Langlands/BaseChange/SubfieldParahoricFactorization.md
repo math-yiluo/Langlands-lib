@@ -146,15 +146,21 @@ deduces `α = f α'` from `dim_{k_F} k_{F'} = f`, and uses the compatibility of 
 `α = f α'` and `g ∈ i_ψ(G') I_{α^e}`. The group `I_{α^e}` is not the stabilizer `L.stabilizer`
 of the setting, which also contains elements shifting the chain, such as `ϖ` times the identity.
 
-Part 4 is this conclusion. Its hypothesis on `g` is the consequence of steps (1) and (4), which
-the source derives from the full hypotheses of VI 3 listed above; the Lean theorem takes this
-normalization of the image chain as an input and assumes none of those hypotheses. The first
-assertion of part 4 is `α = f α'`, and the second is `g ∈ i_ψ(G') I_{α^e}`, with `J0 F (blkOf α^e)` the
-group `I_{α^e}` (`CompositionParahoric`). The source's use of the compatibility of `ψ` to see that
-`L^β_{·,G}` is an `𝒪_{F'}`-chain is replaced by part 3, which derives from `f ∣ α_i` that the
-chain of `α^e` is a coarsening of the chain of `(f, …, f)` (part 1), whose lattices each element
-of `F'^×` moves as some power of `ζ^{n/e}` does. Instead of comparing `g L^β` with a standard
-chain `L^{α'}_{G'}` of `G'` as in step (5), the proof compares `g L^β` with `L^β` directly through `SubfieldChainConjugacy`. The
+Part 4 is this conclusion. Its hypotheses correspond to those of the source as follows. The
+shape identity `e s = n` is the source's `α ∈ P(n/e)`. That `E^×` normalizes the standard chain
+`compositionChain hϖ (f, …, f)` is supplied by the compatibility of `ψ`, as explained above. That
+`E^×` normalizes the image chain `g L^β` is what the source proves in steps (1) and (4), from the
+hypotheses of VI 3 listed above: `p ∤ e`, the cuspidality of `δ`, `γ' ∈ I^1_{G'}` and the coset
+condition on `g^{-1} i_ψ(γ) g`. The Lean theorem takes these two normalizations as inputs; it does
+not involve `δ`, `γ'` or the coset condition. The first assertion of part 4 is `α = f α'`, and the
+second is `g ∈ i_ψ(G') I_{α^e}`, with `J0 F (blkOf α^e)` the group `I_{α^e}`
+(`CompositionParahoric`). After step (5) the source uses the compatibility of `ψ` to identify
+`L^β_{i,G}` with the standard chain `L^{α'}_{i,G'}` of `G'`, which is an `𝒪_{F'}`-chain. In the
+Lean proof, part 3 instead derives the normalization of the chain of `α^e` by `E^×` from that of
+the chain of `(f, …, f)` and from `f ∣ α_i`: the chain of `α^e` is then a coarsening of the chain
+of `(f, …, f)` (part 1), whose lattices each element of `F'^×` moves as some power of `ζ^{n/e}`
+does. Instead of comparing `g L^β` with a standard chain `L^{α'}_{G'}` of `G'` as in step (5),
+the proof compares `g L^β` with `L^β` directly through `SubfieldChainConjugacy`. The
 module does not prove steps (1) and (4), the existence of a compatible `ψ` (for which see part 5
 of `SubfieldStandardChainStatement`), or the definition of the standard chains of `G'`.
 

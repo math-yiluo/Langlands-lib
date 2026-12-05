@@ -18,7 +18,7 @@ open NormalizedTwoCocycle.Extension (projection)
 def reducibilityComparisonCenteredNorm (k : ℕ) (a b x : ℝ) : ℝ :=
   b ^ (x - reducibilityComparisonMean k a)
 
-private theorem inv_last_norm_lt_first_norm {k : ℕ} {a b : ℝ} (hk : 0 < k)
+theorem inv_last_norm_lt_first_norm {k : ℕ} {a b : ℝ} (hk : 0 < k)
     (ha : (k : ℝ) < a) (ha' : a < (k : ℝ) + 1) (hb : 0 < b) (hb' : b < 1)
     {p q : Equiv.Perm (Fin (k + 2))} (hp : IsReducibilityComparisonShuffle p) :
     (reducibilityComparisonCenteredNorm k a b

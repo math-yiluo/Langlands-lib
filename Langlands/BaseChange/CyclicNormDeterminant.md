@@ -22,3 +22,5 @@ the order by the extension degree. Thus `IsNormAssociated.ord_determinant_eq`
 compares the normalized orders for every associated pair in every rank.
 
 `IsCyclicAlgebra.isAbelianGalois` gives the abelian Galois structure of a field extension with a cyclic-algebra generator.
+
+`prod_pow_apply_eq_norm` expresses the field norm as the product of the conjugates indexed by `Fin l`.

@@ -48,3 +48,5 @@ Harris–Taylor, *The Geometry and Cohomology of Some Simple Shimura
 Varieties*, §III.1, printed p. 92
 (`harris-taylor-2001-geometry-cohomology-simple-shimura`, SHA-256
 `5be28164b61d6f6cc28dd9e6b990d669504f3470860b230ebbc97e3da10af56b`).
+
+`isOpenMap_cmHarrisComplexProjection` gives openness of the quotient projection on the full product of the symmetric domain with the finite adelic group.

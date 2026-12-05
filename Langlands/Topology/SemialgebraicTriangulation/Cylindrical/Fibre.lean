@@ -1,4 +1,16 @@
-import Mathlib
+import Mathlib.Algebra.MvPolynomial.Equiv
+import Mathlib.Algebra.MvPolynomial.PDeriv
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.Convex.PathConnected
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.Order.Interval.Set.Infinite
+import Mathlib.RingTheory.Derivation.Basic
+import Mathlib.Topology.Algebra.MvPolynomial
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Topology.Order.IntermediateValue
 
 /-! # Fibre polynomials of a polynomial in `X 0, …, X n` -/
 

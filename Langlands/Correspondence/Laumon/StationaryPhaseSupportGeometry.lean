@@ -68,15 +68,18 @@ private theorem point_comp_chartSpecialMap_iff (x : P ⟶ Dₛ) :
 private abbrev specialBaseMap : P ⟶ Spec (.of k) :=
   strictTraitSpecialPoint k ≫ fourierStrictTargetMap b ≫ (fourierDualCompletion k).hom
 
-private theorem isPullback_infiniteFourierSpecialToSource :
+/-- The special fibre `D × s̄` of the chart at `∞'` is the base change of `D = ℙ¹_k` along the
+geometric point `s̄ → Spec k`. -/
+theorem isPullback_infiniteFourierSpecialToSource :
     IsPullback (infiniteFourierSpecialToSource k) (infiniteFourierSpecialStructure k)
-      (ProjectiveLine (Spec (.of k)) ↘ Spec (.of k)) (specialBaseMap k) := by
+      (ProjectiveLine (Spec (.of k)) ↘ Spec (.of k))
+      (strictTraitSpecialPoint k ≫ fourierStrictTargetMap b ≫ (fourierDualCompletion k).hom) := by
   have h := (IsPullback.of_hasPullback (strictChartStructure ι f) (strictTraitSpecialPoint k))
     |>.paste_horiz (IsPullback.of_hasPullback f (Spec.map (CommRingCat.ofHom ι)))
     |>.paste_horiz (IsPullback.of_hasPullback p b)
     |>.paste_horiz (ProjectiveSpace.isPullback_map (ULift.{u} (Fin 2)) (fourierDualCompletion k).hom)
   simpa only [infiniteFourierSpecialToSource, fourierChartSpecialToArithmetic,
-    fourierStrictSourceMap, fourierStrictTargetMap, specialBaseMap, traitNearbyModel,
+    fourierStrictSourceMap, fourierStrictTargetMap, traitNearbyModel,
     NearbyCyclesModel.galoisLayer, strictChartModel, strictChartProjection,
     infiniteFourierSpecialStructure, Category.assoc] using h
 
@@ -140,10 +143,6 @@ section Points
 local instance residueField : Field (strictResidueRing k) :=
   (isField_strictResidueRing (k := k)).toField
 
-private theorem subsingleton_residueSpec : Subsingleton ↥P :=
-  let uniq := @PrimeSpectrum.instUnique _ (residueField k)
-  ⟨fun a a' ↦ (uniq.uniq a).trans (uniq.uniq a').symm⟩
-
 variable [Finite k]
 
 local instance residueAlgClosed : IsAlgClosed (strictResidueRing k) :=
@@ -154,7 +153,7 @@ omit [Finite k] in
 private theorem isClosed_infiniteFourierSpecial_compl_point {U : Scheme.Opens A} (hU : Nonempty U)
     {z : Dₛ} (hz : z ∉ infiniteFourierLisseSpecialOpen k U) : IsClosed ({z} : Set Dₛ) := by
   have := isProper_infiniteFourierSpecialStructure k
-  have := subsingleton_residueSpec k
+  have := subsingleton_strictResidueSpec k
   have : DiscreteTopology ↥P := Subsingleton.discreteTopology
   have hP : closedPoints ↥P = Set.univ := Set.eq_univ_of_forall fun z ↦ isClosed_discrete {z}
   have : JacobsonSpace ↥P := ⟨fun hZ ↦ by rw [hP, Set.inter_univ, hZ.closure_eq]⟩
@@ -199,7 +198,7 @@ private theorem pairwise_disjoint_singularPointRanges (U : Scheme.Opens A) :
   intro a a' haa'
   apply Set.disjoint_left.2
   rintro z ⟨y, hy⟩ ⟨y', hy'⟩
-  have := subsingleton_residueSpec k
+  have := subsingleton_strictResidueSpec k
   let c := IsLocalRing.closedPoint (strictResidueRing k)
   have h₁ : a.1 y = a.1 c := congrArg (fun q : P ↦ a.1 q) (Subsingleton.elim y c)
   have h₂ : a'.1 y' = a'.1 c := congrArg (fun q : P ↦ a'.1 q) (Subsingleton.elim y' c)
@@ -251,7 +250,7 @@ theorem infiniteFourierSupportGeometry (U : Scheme.Opens A) (hU : Nonempty U) :
     HasFiniteInfiniteFourierSupport k U := by
   let e := infiniteFourierSingularPointsEquiv k U hU
   have := (finite_infiniteFourierSpecial_compl k hU).to_subtype
-  have := subsingleton_residueSpec k
+  have := subsingleton_strictResidueSpec k
   refine ⟨Finite.of_injective e e.injective, quasiCompact_infiniteFourierLisseSpecialOpen k U,
     isIso_finiteFourierTargetPoint k, ?_, pairwise_disjoint_singularPointRanges k U,
     disjoint_specialOpen_singularPointRange k, specialOpen_singularPointRanges_cover k U hU⟩

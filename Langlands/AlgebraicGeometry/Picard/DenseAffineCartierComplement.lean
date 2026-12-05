@@ -4,6 +4,7 @@ import Langlands.AlgebraicGeometry.Picard.LocalEquationCartier
 import Langlands.AlgebraicGeometry.Picard.PrincipalLocalization
 import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 import Mathlib.RingTheory.Nilpotent.Lemmas
+import Langlands.AlgebraicGeometry.AffineComplementLocalEquations
 
 /-! # Cartier divisors complementary to dense affine opens -/
 
@@ -19,37 +20,6 @@ namespace Langlands.AlgebraicGeometry.Picard
 
 open PrimeDivisor
 
-private theorem radical_isPrincipal_of_minimalPrimes {A : Type*} [CommRing A] [IsDomain A]
-    [IsNoetherianRing A] [UniqueFactorizationMonoid A] (J : Ideal A)
-    (h : ∀ p : J.minimalPrimes, ∃ a : A, a ≠ 0 ∧ p.1 = Ideal.span {a}) :
-    J.radical.IsPrincipal := by
-  classical
-  let : Fintype J.minimalPrimes := J.finite_minimalPrimes_of_isNoetherianRing.fintype
-  let : StrongNormalizationMonoid A := UniqueFactorizationMonoid.strongNormalizationMonoid
-  choose a ha0 ha using h
-  let b := ∏ p, a p
-  have hb : b ≠ 0 := Finset.prod_ne_zero_iff.mpr fun p _ ↦ ha0 p
-  have hz : PrimeSpectrum.zeroLocus (J : Set A) =
-      PrimeSpectrum.zeroLocus ((Ideal.span {b} : Ideal A) : Set A) := by
-    ext p
-    simp only [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, Ideal.span_singleton_le_iff_mem]
-    have := p.isPrime
-    rw [show b = ∏ q : J.minimalPrimes, a q from rfl, Ideal.IsPrime.prod_mem_iff]
-    constructor
-    · intro hp
-      obtain ⟨q, hq, hqp⟩ := Ideal.exists_minimalPrimes_le hp
-      let q' : J.minimalPrimes := ⟨q, hq⟩
-      refine ⟨q', Finset.mem_univ _, hqp ?_⟩
-      change a q' ∈ q
-      rw [show q = Ideal.span {a q'} from ha q']
-      exact Ideal.mem_span_singleton_self _
-    · rintro ⟨q, _, hq⟩
-      have hle : Ideal.span {a q} ≤ p.asIdeal := (Ideal.span_singleton_le_iff_mem _).mpr hq
-      exact q.2.le.trans ((ha q).symm ▸ hle)
-  rw [← PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, hz,
-    PrimeSpectrum.vanishingIdeal_zeroLocus_eq_radical, Ideal.radical_span_singleton_eq_span_radical hb]
-  exact ⟨_, rfl⟩
-
 private theorem exists_domain_affineOpen {X : Scheme.{u}} [NoetherianSpace X]
     (hdom : ∀ x : X, IsDomain (X.presheaf.stalk x)) (x : X) :
     ∃ U : X.affineOpens, x ∈ U.1 ∧ IsDomain Γ(X, U.1) := by
@@ -63,49 +33,6 @@ private theorem exists_domain_affineOpen {X : Scheme.{u}} [NoetherianSpace X]
   have : Nonempty V := ⟨⟨x', hxV⟩⟩
   exact ⟨⟨W.ι ''ᵁ V, hV.image_of_isOpenImmersion _⟩, ⟨x', hxV, rfl⟩,
     (W.ι.appIso V).commRingCatIsoToRingEquiv.toMulEquiv.isDomain _⟩
-
-private theorem exists_generator_minimalPrime {X : Scheme.{u}} [X.IsSeparated]
-    (hdom : ∀ x : X, IsDomain (X.presheaf.stalk x))
-    (hUFD : ∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x))
-    {W : X.Opens} (hW : IsAffineOpen W) {x : X} (J : Ideal (X.presheaf.stalk x))
-    (hJ : J ≠ ⊥) (hzero : ∀ q : Spec (X.presheaf.stalk x),
-      J ≤ q.asIdeal ↔ X.fromSpecStalk x q ∉ W)
-    (P : J.minimalPrimes) :
-    ∃ a : X.presheaf.stalk x, a ≠ 0 ∧ P.1 = Ideal.span {a} := by
-  let O := X.presheaf.stalk x
-  have : IsDomain O := hdom x
-  have : UniqueFactorizationMonoid O := hUFD x
-  let f := X.fromSpecStalk x
-  let q : PrimeSpectrum O := ⟨P.1, P.2.isPrime⟩
-  have hP : P.1 ≠ ⊥ := fun h ↦ hJ (le_bot_iff.mp (h ▸ P.2.le))
-  obtain ⟨a, haP, ha⟩ := P.2.isPrime.exists_mem_prime_of_ne_bot hP
-  refine ⟨a, ha.ne_zero, ?_⟩
-  let r : PrimeSpectrum O := ⟨Ideal.span {a}, (Ideal.span_singleton_prime ha.ne_zero).mpr ha⟩
-  have hr0 : (⊥ : PrimeSpectrum O) ≠ r := by
-    intro h
-    have h' : (⊥ : Ideal O) = Ideal.span {a} := congrArg PrimeSpectrum.asIdeal h
-    exact ha.ne_zero (Ideal.mem_bot.mp (h'.symm ▸ Ideal.mem_span_singleton_self a))
-  have hrq : r ≤ q := (Ideal.span_singleton_le_iff_mem _).mpr haP
-  by_contra hqr
-  have hqr' : r ≠ q := fun h ↦ hqr (congrArg PrimeSpectrum.asIdeal h.symm)
-  have hqW : f q ∉ W := (hzero q).mp P.2.le
-  have hgen (y : X) (hy : y ⤳ f q) (hyq : y ≠ f q) : y ∈ W := by
-    have hyr : y ∈ Set.range f := by
-      rw [Scheme.range_fromSpecStalk]
-      exact hy.trans (((IsLocalRing.specializes_closedPoint q).map f.continuous).trans
-        (specializes_of_eq Scheme.fromSpecStalk_closedPoint))
-    obtain ⟨s, rfl⟩ := hyr
-    by_contra hs
-    have hsq : s.asIdeal ≤ q.asIdeal :=
-      (PrimeSpectrum.le_iff_specializes _ _).mpr (f.isEmbedding.specializes_iff.mp hy)
-    have hqs : q.asIdeal ≤ s.asIdeal := P.2.2 ⟨s.isPrime, (hzero s).mpr hs⟩ hsq
-    exact hyq (congrArg (fun z : PrimeSpectrum O ↦ f z) (PrimeSpectrum.ext (le_antisymm hsq hqs)))
-  have := hdom (f q)
-  have := hUFD (f q)
-  exact FactorialAffineComplement.false_of_generization_chain hW hqW hgen
-    (((PrimeSpectrum.le_iff_specializes _ _).mp (bot_le (a := r))).map f.continuous)
-    (((PrimeSpectrum.le_iff_specializes _ _).mp hrq).map f.continuous)
-    (fun h ↦ hr0 (f.isEmbedding.injective h)) (fun h ↦ hqr' (f.isEmbedding.injective h))
 
 /-- The reduced complement of a dense affine open in a separated Noetherian scheme
 with factorial domain stalks is effective Cartier. -/
@@ -160,8 +87,8 @@ theorem denseAffineComplement_isEffectiveCartierIdeal :
     apply hj.imp
     exact (Ideal.map_eq_bot_iff_of_injective (IsLocalization.injective A
       (Ideal.primeCompl_le_nonZeroDivisors p.asIdeal))).mp
-  have hprin := radical_isPrincipal_of_minimalPrimes J
-    (exists_generator_minimalPrime hdom hUFD hW J hJ0 hzero)
+  have hprin := AffineComplementLocalEquations.radical_isPrincipal_of_minimalPrimes J
+    (AffineComplementLocalEquations.exists_generator_minimalPrime hdom hUFD hW J hJ0 hzero)
   rw [hJrad] at hprin
   obtain ⟨g, hg, hgen⟩ := exists_numerator_generator p.asIdeal.primeCompl A (I.ideal U) hprin
   have hg0 : g ≠ 0 := by

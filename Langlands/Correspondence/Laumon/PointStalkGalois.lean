@@ -1,3 +1,4 @@
+import WeilConjectures.SixFunctors.ProEtale.ModuleObject.Derived.AdjunctionShift
 import Langlands.Correspondence.Laumon.NearbyCycleContinuity
 import Langlands.Correspondence.Laumon.NearbyStalkInertia
 
@@ -383,5 +384,14 @@ theorem homology_rationalPointStalkAction_eq_of_mem_inertia
   congrArg _ (rationalPointStalkAction_eq_of_mem_inertia Λ C act x₀ hx₀ σ hI es)
 
 end Rational
+
+/-- The composition isomorphism of derived pullbacks along a factorization commutes with the
+shifts. -/
+instance commShift_leftDerivedUpperStarCompOfEq_hom
+    (Λ : Sheaf (coherentTopology Profinite.{u}) Ab.{u + 1}) [MonObj Λ] [IsCommMonObj Λ]
+    {X Y Z : Scheme.{u}} {p : X ⟶ Y} {q : Y ⟶ Z} {pq : X ⟶ Z} (h : p ≫ q = pq) :
+    NatTrans.CommShift (leftDerivedUpperStarCompOfEq Λ h).hom ℤ := by
+  subst h
+  exact inferInstanceAs (NatTrans.CommShift (leftDerivedUpperStarComp Λ p q).hom ℤ)
 
 end Langlands.Henniart.Laumon

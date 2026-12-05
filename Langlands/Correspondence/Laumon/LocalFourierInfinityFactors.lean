@@ -29,7 +29,7 @@ local notation "b" => infiniteFourierTargetTrait k
 local notation "f" => fourierTraitProjection (infiniteFourierProjection k) (infiniteFourierTargetTrait k)
 local notation "ρ" => Spec.map (CommRingCat.ofHom (strictResidueBaseHom k))
 
-private theorem endClosedPoint_eq_closedPoint (y : Spec (.of k)) :
+theorem endClosedPoint_eq_closedPoint (y : Spec (.of k)) :
     endClosedPoint k y = IsLocalRing.closedPoint (endRing k) := by
   have := y.isPrime
   apply PrimeSpectrum.ext
@@ -82,7 +82,8 @@ private theorem rationalStrictPoint_comp_target (x : Spec (.of k) ⟶ pullback p
   · simp only [infiniteFourierChartSpecialMap, finiteFourierTargetPoint, rationalStrictChartPoint,
       strictChartSpecialMap, pullback.map, Category.assoc, pullback.lift_snd, Category.comp_id]
 
-private theorem globalOrigin_base (y : Spec (.of (strictResidueRing k))) :
+/-- The image in `D` of the geometric point over `(0, ∞')` is the origin `0` of `D`. -/
+theorem infiniteFourierSpecialToSource_globalStrictPoint_zeroInfinity (y : Spec (.of (strictResidueRing k))) :
     infiniteFourierSpecialToSource k (localFourierGlobalStrictPoint k .zeroInfinity y) =
       endProjectivePoint k .zero := by
   rw [← Scheme.Hom.comp_apply, localFourierGlobalStrictPoint, rationalStrictPoint_comp_source]
@@ -92,7 +93,8 @@ private theorem globalOrigin_base (y : Spec (.of (strictResidueRing k))) :
     endClosedPoint_eq_closedPoint]
   rfl
 
-private theorem globalInfinity_base (y : Spec (.of (strictResidueRing k))) :
+/-- The image in `D` of the geometric point over `(∞, ∞')` is the point `∞` of `D`. -/
+theorem infiniteFourierSpecialToSource_globalStrictPoint_infinityInfinity (y : Spec (.of (strictResidueRing k))) :
     infiniteFourierSpecialToSource k (localFourierGlobalStrictPoint k .infinityInfinity y) =
       endProjectivePoint k .infinity := by
   rw [← Scheme.Hom.comp_apply, localFourierGlobalStrictPoint, rationalStrictPoint_comp_source]
@@ -110,13 +112,14 @@ private theorem endProjectivePoint_infinity_not_mem_affineChart :
   rw [ProjectiveLine.range_infinity] at h
   exact h
 
-private def originFactor : infiniteFourierSingularPoints k (gmOpen k) :=
+/-- The image of the closed pair `(0, ∞')` as a singular point of `𝔾_m` at `∞'`. -/
+def gmOriginSingularPoint : infiniteFourierSingularPoints k (gmOpen k) :=
   ⟨localFourierGlobalStrictPoint k .zeroInfinity,
     rationalStrictPoint_comp_target k _ _, by
       intro y hy
       change infiniteFourierSpecialToSource k (localFourierGlobalStrictPoint k .zeroInfinity y) ∈
         Set.range ((gmOpen k).ι ≫ (fourierDualChart k).left).base at hy
-      rw [globalOrigin_base] at hy
+      rw [infiniteFourierSpecialToSource_globalStrictPoint_zeroInfinity] at hy
       obtain ⟨q, hq⟩ := hy
       have h := (ProjectiveLine.affineChart (Spec (.of k))).isOpenEmbedding.injective
         (show ProjectiveLine.affineChart (Spec (.of k)) ((gmOpen k).ι q) =
@@ -124,17 +127,18 @@ private def originFactor : infiniteFourierSingularPoints k (gmOpen k) :=
               (endTraitToChart k .zero (IsLocalRing.closedPoint (endRing k))) from hq)
       exact endTraitToChart_closedPoint_not_mem_basicOpen k .zero (h ▸ q.2)⟩
 
-private def infinityFactor : infiniteFourierSingularPoints k (gmOpen k) :=
+/-- The image of the closed pair `(∞, ∞')` as a singular point of `𝔾_m` at `∞'`. -/
+def gmInfinitySingularPoint : infiniteFourierSingularPoints k (gmOpen k) :=
   ⟨localFourierGlobalStrictPoint k .infinityInfinity,
     rationalStrictPoint_comp_target k _ _, by
       intro y hy
       change infiniteFourierSpecialToSource k (localFourierGlobalStrictPoint k .infinityInfinity y) ∈
         Set.range ((gmOpen k).ι ≫ (fourierDualChart k).left).base at hy
-      rw [globalInfinity_base] at hy
+      rw [infiniteFourierSpecialToSource_globalStrictPoint_infinityInfinity] at hy
       obtain ⟨q, hq⟩ := hy
       exact endProjectivePoint_infinity_not_mem_affineChart k ⟨(gmOpen k).ι q, hq⟩⟩
 
-private theorem originFactor_ne_infinityFactor : originFactor k ≠ infinityFactor k := by
+private theorem originFactor_ne_infinityFactor : gmOriginSingularPoint k ≠ gmInfinitySingularPoint k := by
   intro h
   let := (isField_strictResidueRing (k := k)).toField
   let y : Spec (.of (strictResidueRing k)) := IsLocalRing.closedPoint (strictResidueRing k)
@@ -142,7 +146,7 @@ private theorem originFactor_ne_infinityFactor : originFactor k ≠ infinityFact
     infiniteFourierSpecialToSource k (x.1 y)) h
   change infiniteFourierSpecialToSource k (localFourierGlobalStrictPoint k .zeroInfinity y) =
     infiniteFourierSpecialToSource k (localFourierGlobalStrictPoint k .infinityInfinity y) at h'
-  rw [globalOrigin_base, globalInfinity_base] at h'
+  rw [infiniteFourierSpecialToSource_globalStrictPoint_zeroInfinity, infiniteFourierSpecialToSource_globalStrictPoint_infinityInfinity] at h'
   exact endProjectivePoint_infinity_not_mem_affineChart k
     (h' ▸ ⟨endTraitToChart k .zero (IsLocalRing.closedPoint (endRing k)), rfl⟩)
 
@@ -157,7 +161,7 @@ local notation "s̄" => Spec (CommRingCat.of (strictResidueRing k))
 local notation "A" => Over.left (fourierLine k)
 
 set_option maxHeartbeats 600000 in
-private theorem chartComparison_degreeOne (ψ : AddChar k (PadicAlgCl ℓ)) (φ : LocalFourierPhase)
+theorem nonempty_localFourierGlobalStalkIso_of_chartComparison (ψ : AddChar k (PadicAlgCl ℓ)) (φ : LocalFourierPhase)
     (hChart : LocalFourierChartComparisonStatement.{u}) :
     Nonempty (LocalFourierSystem k) ∧
       ∀ (K : Dᵇc(A)⟦Λ⟧) (V : ProEtale.LisseSheaf ℓ (puncturedEnd k .zero)),
@@ -191,9 +195,9 @@ for `j_! F[1]` with their degree-one local Fourier stalks. -/
 theorem localFourierInfinityFactors_of_chartComparison :
     LocalFourierInfinityFactorsFromChartStatement.{u} := by
   intro hChart k _ _ ℓ _ _ ψ _
-  obtain ⟨hSystem, hOrigin⟩ := chartComparison_degreeOne ℓ ψ .zeroInfinity hChart
-  obtain ⟨_, hInfinity⟩ := chartComparison_degreeOne ℓ ψ .infinityInfinity hChart
-  refine ⟨hSystem, originFactor k, infinityFactor k, originFactor_ne_infinityFactor k, fun F => ?_⟩
+  obtain ⟨hSystem, hOrigin⟩ := nonempty_localFourierGlobalStalkIso_of_chartComparison ℓ ψ .zeroInfinity hChart
+  obtain ⟨_, hInfinity⟩ := nonempty_localFourierGlobalStalkIso_of_chartComparison ℓ ψ .infinityInfinity hChart
+  refine ⟨hSystem, gmOriginSingularPoint k, gmInfinitySingularPoint k, originFactor_ne_infinityFactor k, fun F => ?_⟩
   exact ⟨hOrigin _ _ (zeroExtendedShift_originTraitIso ℓ F),
     hInfinity _ _ (zeroExtendedShift_puncturedInfinityIso ℓ F)⟩
 

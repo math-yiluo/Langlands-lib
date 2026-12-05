@@ -76,15 +76,6 @@ private theorem succBlockShape_index_val {r : ℕ} {m : Fin 2 → ℕ}
     rw [← blockEquiv_inr h j]
     simp [blockEquiv, finSumFinEquiv]
 
-private theorem restrictionEmbedding_apply_product {m : ℕ} (g : GeneralLinear m E)
-    (i j : Fin m) (k l : Fin d) :
-    (restrictionEmbedding b m g).val (finProdFinEquiv (i, k)) (finProdFinEquiv (j, l)) =
-      (Algebra.leftMulMatrix b (g.val i j)) k l := by
-  let e : Fin m × Fin d ≃ Fin (m * d) := finProdFinEquiv
-  change (Algebra.leftMulMatrix b (g.val (e.symm (e (i, k))).1 (e.symm (e (j, l))).1))
-      (e.symm (e (i, k))).2 (e.symm (e (j, l))).2 = _
-  rw [e.symm_apply_apply, e.symm_apply_apply]
-
 variable {rG rH : ℕ} {mG mH : Fin 2 → ℕ}
   (hG : ∑ i, (mG i + 1) = rG + 1) (hH : ∑ i, (mH i + 1) = rH + 1)
 
@@ -137,7 +128,7 @@ theorem restrictionEmbedding_leviEmbedding (hn : rG + 1 = (rH + 1) * d)
     (e ((BH).index i a, k)) (e ((BH).index j c, l)) =
       ((BG).leviEmbedding F L').val (ρ.symm (e ((BH).index i a, k)))
         (ρ.symm (e ((BH).index j c, l)))
-  rw [restrictionEmbedding_apply_product b, ← hIndex i, ← hIndex j,
+  rw [restrictionEmbedding_finProd b, ← hIndex i, ← hIndex j,
     ρ.symm_apply_apply, ρ.symm_apply_apply]
   by_cases hij : i = j
   · subst j
@@ -147,7 +138,7 @@ theorem restrictionEmbedding_leviEmbedding (hn : rG + 1 = (rH + 1) * d)
         (ρi i (index i a k)) (ρi i (index i c l))
     rw [show ρi i (index i a k) = eI i (a, k) from (ρi i).apply_symm_apply _,
       show ρi i (index i c l) = eI i (c, l) from (ρi i).apply_symm_apply _,
-      restrictionEmbedding_apply_product b]
+      restrictionEmbedding_finProd b]
   · rw [(BH).leviEmbedding_apply_ne E L a c hij,
       (BG).leviEmbedding_apply_ne F L' (index i a k) (index j c l) hij, map_zero]
     rfl
