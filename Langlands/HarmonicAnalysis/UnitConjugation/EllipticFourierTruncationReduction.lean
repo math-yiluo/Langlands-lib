@@ -115,11 +115,34 @@ def EllipticFourierTruncationReductionStatement : Prop :=
               ∀ n, ∀ᵐ Y ∂μ.measure.restrict S, ‖avg n Y‖ ≤ M Y) →
   EllipticFourierAveragingStatement.{u, v}
 
-theorem ellipticFourierTruncationReduction : EllipticFourierTruncationReductionStatement.{u, v} := by
-  intro h F _ _ _ _ _ A _ _ _ _ _ _ _ _
+/-- The compact truncation criterion for a continuous bounded weight on the
+central quotient. -/
+theorem ellipticFourierWeightedTruncationReduction
+    (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F] [CharZero F]
+    (A : Type v) [Ring A] [Algebra F A] [FiniteDimensional F A] [IsSemisimpleRing A]
+    [TopologicalSpace A] [IsModuleTopology F A] [MeasurableSpace A] [BorelSpace A] :
+    haveI := IsModuleTopology.isTopologicalRing F A
+    let Q := Aˣ ⧸ Subgroup.center Aˣ
+    ∀ [MeasurableSpace Q] [BorelSpace Q] (ν : Measure Q) [ν.IsHaarMeasure]
+      (w : Q → ℂ), Continuous w → (∀ q, ‖w q‖ ≤ 1) →
+      ∀ (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B)
+      (μ : AdditiveHaarMeasure A) (X : A) (g : SchwartzBruhat A),
+      support (g : A → ℂ) ⊆ conjugationSaturation
+        {Y | Y ∈ regularSet F A ∧ Y * X = X * Y ∧ IsEllipticElement Y} →
+      let gHat := pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g
+      let kernel (q : Q) (Y : A) := w q * gHat (centralQuotientConjugation F q Y)
+      (∃ (C : ℕ → Set Q), (∀ n, IsCompact (C n)) ∧ Monotone C ∧ (⋃ n, C n) = univ ∧
+        ∃ θ : A → ℂ,
+          let avg (n : ℕ) (Y : A) := ∫ q in C n, kernel q Y ∂ν
+          (∀ᵐ Y ∂μ.measure, Tendsto (fun n => avg n Y) atTop (𝓝 (θ Y))) ∧
+          ∀ S : Set A, IsCompact S → ∃ M : A → ℝ, IntegrableOn M S μ.measure ∧
+            ∀ n, ∀ᵐ Y ∂μ.measure.restrict S, ‖avg n Y‖ ≤ M Y) →
+      (∀ f : SchwartzBruhat A, Integrable (fun q => ∫ Y, f Y * kernel q Y ∂μ.measure) ν) ∧
+        ∃ θ : A → ℂ, LocallyIntegrable θ μ.measure ∧ ∀ f : SchwartzBruhat A,
+          (∫ q, ∫ Y, f Y * kernel q Y ∂μ.measure ∂ν) = ∫ Y, θ Y * f Y ∂μ.measure := by
+  intro Q _ _ ν _ W hW hWNorm ψ B hB μ X g hg gHat kernel h
   have : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
-  dsimp only
-  intro _ _ ν _ ψ B hB μ X hX hEll g hg
   have : T2Space A := t2Space_of_finiteDimensional F A
   have : LocallyCompactSpace A := locallyCompactSpace_of_finiteDimensional F A
   have : SecondCountableTopology A := secondCountableTopology_of_finiteDimensional F A
@@ -127,7 +150,6 @@ theorem ellipticFourierTruncationReduction : EllipticFourierTruncationReductionS
   have : T2Space Aˣ := hv.isEmbedding.t2Space
   have : LocallyCompactSpace Aˣ := hv.locallyCompactSpace
   have : SecondCountableTopology Aˣ := hv.isEmbedding.secondCountableTopology
-  let Q := Aˣ ⧸ Subgroup.center Aˣ
   have : SecondCountableTopology Q :=
     (QuotientGroup.isOpenQuotientMap_mk (N := Subgroup.center Aˣ)).secondCountableTopology
   have hcZ : IsClosed (Subgroup.center Aˣ : Set Aˣ) := by
@@ -138,18 +160,36 @@ theorem ellipticFourierTruncationReduction : EllipticFourierTruncationReductionS
     exact isClosed_iInter fun a => isClosed_eq (continuous_const.mul continuous_id)
       (continuous_id.mul continuous_const)
   have : T1Space Q := QuotientGroup.t1Space_iff.mpr hcZ
-  let K (p : Q × A) := pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g
+  let K₀ (p : Q × A) := pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g
     (centralQuotientConjugation F p.1 p.2)
-  have hK : Continuous K := (pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g).continuous.comp
+  let K (p : Q × A) := W p.1 * K₀ p
+  have hK₀ : Continuous K₀ := (pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g).continuous.comp
     (continuous_centralQuotientConjugation F)
+  have hK : Continuous K := (hW.comp continuous_fst).mul hK₀
   have hgEll : support (g : A → ℂ) ⊆ {x | x ∈ regularSet F A ∧ IsEllipticElement x} := by
     intro y hy
     obtain ⟨u, z, hz, rfl⟩ := mem_conjugationSaturation_iff.mp (hg hy)
     exact ⟨(conj_mem_regularSet_iff F u z).2 hz.1, (isEllipticElement_conj_iff u z).2 hz.2.2⟩
-  have hOuter := integrable_ellipticFourierAverage F A ν ψ B hB μ g hgEll
+  have hOuter (f : SchwartzBruhat A) :
+      Integrable (fun q => ∫ Y, f Y * K (q, Y) ∂μ.measure) ν := by
+    have h₀ := integrable_ellipticFourierAverage F A ν ψ B hB μ g hgEll f
+    convert h₀.bdd_mul hW.aestronglyMeasurable (ae_of_all _ hWNorm) using 1
+    funext q
+    rw [← integral_const_mul]
+    apply integral_congr_ae
+    exact ae_of_all _ fun Y => mul_left_comm (f Y) (W q) (K₀ (q, Y))
   refine ⟨hOuter, ?_⟩
-  obtain ⟨C, hC, hMono, hCover, θ, hLim, hBound⟩ := h F A ν ψ B hB μ X hX hEll g hg
+  obtain ⟨C, hC, hMono, hCover, θ, hLim, hBound⟩ := h
   exact ⟨θ, locallyIntegrableDensity_of_truncation ν μ.measure K hK C hC hMono hCover θ
     hLim hBound hOuter⟩
+
+theorem ellipticFourierTruncationReduction : EllipticFourierTruncationReductionStatement.{u, v} := by
+  intro h F _ _ _ _ _ A _ _ _ _ _ _ _ _
+  have : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
+  dsimp only
+  intro _ _ ν _ ψ B hB μ X hX hEll g hg
+  simpa only [one_mul] using ellipticFourierWeightedTruncationReduction F A ν
+    (fun _ => 1) continuous_const (fun _ => le_of_eq norm_one) ψ B hB μ X g hg
+    (by simpa only [one_mul] using h F A ν ψ B hB μ X hX hEll g hg)
 
 end Langlands.HarmonicAnalysis.UnitConjugation

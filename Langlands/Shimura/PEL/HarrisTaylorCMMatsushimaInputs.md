@@ -225,7 +225,8 @@ are not part of it.
 
 ## `CMHarrisBettiMatsushimaStatement`
 
-The statement is: if `A` is a division algebra, then for every embedding `K → ℂ` (an
+The statement is: if `W` is finite-dimensional over `K` (`Module.Finite K W`, a hypothesis of
+the proposition) and `A` is a division algebra, then for every embedding `K → ℂ` (an
 `Algebra K ℂ` instance) and every `i`, a nontrivial `H^i(Sh_U(ℂ), 𝒲)` gives the following
 data:
 

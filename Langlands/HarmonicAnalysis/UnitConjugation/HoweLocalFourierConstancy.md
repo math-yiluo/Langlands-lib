@@ -28,6 +28,12 @@ the \(L\)-invariant tests. Evaluations on finitely many of these tests
 span all test evaluations on \(W\). Intersecting the events for those
 finitely many evaluations gives equality of the two restrictions.
 
+`eventually_eq_fourier_of_finiteDimensional_restriction` uses this
+argument with an arbitrary subspace of distributions whose restriction
+image on the \(K^\perp\)-invariant tests is finite-dimensional. It
+applies to subgroup-invariant distributions when they satisfy the
+corresponding finiteness bound.
+
 For a family of regular orbital distributions, this argument applies
 once they are supported in the closure of the conjugation saturation
 of one compact set and each test has locally constant orbital

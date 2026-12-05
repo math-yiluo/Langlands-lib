@@ -19,7 +19,7 @@ variable {E F A : Type*}
   [Field E] [NumberField E] [IsTotallyReal E]
   [Field F] [NumberField F] [IsTotallyComplex F]
   [Algebra E F] [IsQuadraticExtension E F] [IsScalarTower ℚ E F]
-  [Ring A] [Algebra E A] [Algebra F A] [IsScalarTower E F A]
+  [Ring A] [Algebra E A] [Algebra F A]
   [Algebra ℚ A] [IsScalarTower ℚ E A] [IsScalarTower ℚ F A]
   {n : ℕ} (D : CentralSimpleUnitaryData E F A n)
 
@@ -45,9 +45,10 @@ right adjoint involution of the Harris trace pairing. -/
 abbrev HarrisRegularFormClasses := LocallyStandardRegularForm.Classes D.rationalInvolution
 
 /-- The arithmetic classification used for full finite-adelic Harris levels.
+The map from the fixed field to the algebra factors through the CM center.
 In odd degree the central representatives give precisely the rational
 scalar and quadratic-norm relation on their classes. -/
-def HarrisFormArithmeticStatement : Prop :=
+def HarrisFormArithmeticStatement [IsScalarTower E F A] : Prop :=
   Finite (HarrisRegularFormClasses D) ∧
   (Even n → Subsingleton (HarrisRegularFormClasses D)) ∧
   (Odd n →

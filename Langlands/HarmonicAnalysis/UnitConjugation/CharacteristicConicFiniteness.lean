@@ -1,6 +1,7 @@
-import Langlands.HarmonicAnalysis.UnitConjugation.CharacteristicHoweRestriction
 import Langlands.HarmonicAnalysis.UnitConjugation.HoweFiniteness
 import Langlands.HarmonicAnalysis.UnitConjugation.IdempotentGradingAverage
+import Langlands.HarmonicAnalysis.UnitConjugation.SubgroupCharacteristicConicFinitenessStatement
+import Mathlib.Analysis.Normed.Ring.Units
 
 /-! # Howe finiteness for characteristic conic vanishing -/
 
@@ -29,18 +30,18 @@ private theorem compact_subset_orderLevel_neg {K : Set A} (hK : IsCompact K) :
   exact orderLevel_anti hϖ hR.smul_mem hϖ1 (by omega) hix
 
 omit [CharZero F] [FiniteDimensional F A] in
-private def HasDecreasingAverages (j : ℤ) (X : A) (a t : ℕ) : Prop :=
+private def HasDecreasingAverages (Γ : Subgroup Aˣ) (j : ℤ) (X : A) (a t : ℕ) : Prop :=
   ∀ h : ℕ, t ≤ h → ∀ lam ∈ orderLevel R ϖ a,
     ∃ f : SchwartzBruhat A, f ∈ latticeInvariantTests (orderLevel R ϖ j) ∧
       (∀ z, f z ≠ 0 → z ∈ orderLevel R ϖ (-(h : ℤ) + 1)) ∧
-      ∀ T : Distribution A, IsConjugationInvariant T →
+      ∀ T : Distribution A, IsSubgroupConjugationInvariant Γ T →
         T f = T (latticeCosetTest (orderLevel R ϖ j) (isOpen_orderLevel hR j)
           (isCompact_orderLevel hR hϖ j) (ϖ ^ (-(h : ℤ)) • (X + lam)))
 
 omit [IsNonarchimedeanLocalField F] [CharZero F] [FiniteDimensional F A] in
-private theorem hasDecreasingAverages_neg_of_zero {X : A} {a t : ℕ}
-    (hAvg : HasDecreasingAverages hR hϖ 0 X a t) (n : ℕ) :
-    HasDecreasingAverages hR hϖ (-(n : ℤ)) X a (t + n) := by
+private theorem hasDecreasingAverages_neg_of_zero {Γ : Subgroup Aˣ} {X : A} {a t : ℕ}
+    (hAvg : HasDecreasingAverages hR hϖ Γ 0 X a t) (n : ℕ) :
+    HasDecreasingAverages hR hϖ Γ (-(n : ℤ)) X a (t + n) := by
   classical
   intro h hh lam hlam
   let k := h - n
@@ -62,9 +63,9 @@ private theorem hasDecreasingAverages_neg_of_zero {X : A} {a t : ℕ}
     rw [hLevelEq] at hzLevel
     exact (zpow_smul_mem_orderLevel_iff hϖ (n : ℤ) (-(h : ℤ) + 1) z).mp hzLevel
   · let T' := Distribution.pushforward e T
-    have hT' : IsConjugationInvariant T' := by
-      apply (isConjugationInvariant_iff _).mpr
-      intro u g
+    have hT' : IsSubgroupConjugationInvariant Γ T' := by
+      apply (isSubgroupConjugationInvariant_iff Γ _).mpr
+      intro u hu g
       have hc : pullback e (pullback (conjugationHomeomorph u) g) =
           pullback (conjugationHomeomorph u) (pullback e g) := by
         apply Hecke.TestFunction.ext
@@ -72,7 +73,7 @@ private theorem hasDecreasingAverages_neg_of_zero {X : A} {a t : ℕ}
         simp only [pullback_apply, he, conjugationHomeomorph_apply, mul_smul_comm, smul_mul_assoc]
       change T (pullback e (pullback (conjugationHomeomorph u) g)) = T (pullback e g)
       rw [hc]
-      exact (isConjugationInvariant_iff _).mp hT u _
+      exact (isSubgroupConjugationInvariant_iff Γ _).mp hT u hu _
     let x := ϖ ^ (-(h : ℤ)) • (X + lam)
     have hx : e x = ϖ ^ (-(k : ℤ)) • (X + lam) := by
       rw [he, show c = ϖ ^ (n : ℤ) from rfl, show x = _ from rfl, smul_smul, ← zpow_add₀ hϖ]
@@ -103,15 +104,55 @@ def CharacteristicConicFinitenessFromOrderStatement (F : Type*) [NontriviallyNor
     (∀ J : Submodule A A, ∃ e ∈ R, IsIdempotentElem e ∧ J = Submodule.span A {e}) →
     CharacteristicConicFiniteness (A := A) F
 
+omit [CharZero F] [FiniteDimensional F A] in
+/-- An open finite-index subgroup contains both the units congruent to `1` at the
+first order level and the images of the contracting scalar under monoid homomorphisms.
+A sufficiently high power of a contracting scalar achieves both conditions. -/
+theorem exists_subgroup_orderLevel_scalar [ProperSpace A] (hR : IsCompactOpenOrder F R)
+    (Γ : Subgroup Aˣ) (hΓ : IsOpen (Γ : Set Aˣ)) (hIndex : Γ.FiniteIndex) :
+    ∃ (ϖ : F) (hϖ : ϖ ≠ 0), valuation F ϖ < 1 ∧
+      (∀ g : Aˣ, (g : A) - 1 ∈ orderLevel R ϖ 1 → g ∈ Γ) ∧
+      (∀ f : F →* A, Units.map f (Units.mk0 ϖ hϖ) ∈ Γ) := by
+  obtain ⟨q, hqv, hq1⟩ := Valuation.IsNontrivial.exists_lt_one (v := valuation F)
+  have hq : q ≠ 0 := by simpa using hqv
+  let U := (fun x : A => x + 1) ⁻¹' (Units.val '' (Γ : Set Aˣ))
+  have hU : U ∈ 𝓝 (0 : A) := by
+    apply ((Units.isOpenMap_val _ hΓ).preimage (continuous_id.add continuous_const)).mem_nhds
+    exact ⟨1, Γ.one_mem, by simp⟩
+  obtain ⟨d, hd⟩ := exists_orderLevel_subset hR hq hq1 hU
+  let k := (d + 1) * Γ.index.factorial
+  have hk : 0 < k := Nat.mul_pos (Nat.succ_pos d) (Nat.factorial_pos _)
+  have hdk : d ≤ k :=
+    (Nat.le_succ d).trans (Nat.le_mul_of_pos_right _ (Nat.factorial_pos _))
+  refine ⟨q ^ k, pow_ne_zero _ hq, ?_, ?_, ?_⟩
+  · rw [map_pow]
+    exact pow_lt_one₀ zero_le hq1 hk.ne'
+  · intro g hg
+    have hgk : (g : A) - 1 ∈ orderLevel R q (k : ℤ) := by
+      rw [mem_orderLevel, ← zpow_natCast, ← zpow_mul, mul_neg, mul_one] at hg
+      exact hg
+    have hdk' : (d : ℤ) ≤ k := by exact_mod_cast hdk
+    have hgd := orderLevel_anti hq hR.smul_mem hq1 hdk' hgk
+    obtain ⟨u, hu, hug⟩ := hd hgd
+    have hEq : u = g := Units.ext (by simpa only [sub_add_cancel] using hug)
+    exact hEq ▸ hu
+  · intro f
+    have hPower : Units.mk0 (q ^ k) (pow_ne_zero _ hq) = Units.mk0 q hq ^ k := Units.ext rfl
+    rw [hPower, map_pow]
+    exact Γ.pow_mem_of_index_ne_zero_of_dvd hIndex.index_ne_zero _ fun m hm hmle =>
+      dvd_mul_of_dvd_right (Nat.dvd_factorial hm hmle) _
+
 variable [IsSemisimpleRing A] [ProperSpace A]
 
 set_option maxHeartbeats 4000000 in
-theorem characteristicConicFinitenessFromOrder (R : Subring A) :
-    CharacteristicConicFinitenessFromOrderStatement F R := by
+/-- The order criterion for characteristic conic finiteness under an open finite-index subgroup. -/
+theorem subgroupCharacteristicConicFinitenessFromOrder (R : Subring A)
+    (hR : IsCompactOpenOrder F R)
+    (hIdempotents : ∀ J : Submodule A A, ∃ e ∈ R, IsIdempotentElem e ∧ J = Submodule.span A {e})
+    (Γ : Subgroup Aˣ) (hΓ : IsOpen (Γ : Set Aˣ)) (hIndex : Γ.FiniteIndex) :
+    SubgroupCharacteristicConicFiniteness Γ F := by
   classical
-  intro hR hIdempotents
-  obtain ⟨ϖ, hϖv, hϖ1⟩ := Valuation.IsNontrivial.exists_lt_one (v := valuation F)
-  have hϖ : ϖ ≠ 0 := by simpa using hϖv
+  obtain ⟨ϖ, hϖ, hϖ1, hΓprincipal, hΓgrading⟩ := exists_subgroup_orderLevel_scalar hR Γ hΓ hIndex
   let S : Set A := (R : Set A) ∩ (orderLevel R ϖ 1 : Set A)ᶜ
   have hS : IsCompact S := hR.isCompact.inter_right (isOpen_orderLevel hR 1).isClosed_compl
   let Nil : Set A := S ∩ {x | IsNilpotent x}
@@ -122,11 +163,12 @@ theorem characteristicConicFinitenessFromOrder (R : Subring A) :
     rw [hEq]
     exact isClosed_singleton.preimage continuous_characteristicSize
   have hNil : IsCompact Nil := hS.inter_right hNilClosed
-  have hData : ∀ x : Nil, ∃ a t, HasDecreasingAverages hR hϖ 0 x.val a t := by
+  have hData : ∀ x : Nil, ∃ a t, HasDecreasingAverages hR hϖ Γ 0 x.val a t := by
     intro x
     obtain ⟨m, hm⟩ := x.property.2
     obtain ⟨e, heR, hSplit⟩ := exists_isKernelFlagSplitting R hIdempotents hm
-    exact exists_decreasing_average hR hϖ hϖ1 heR hSplit.idem hSplit.orth hSplit.sum_eq_one 0
+    exact exists_subgroup_decreasing_average hR hϖ hϖ1 Γ hΓprincipal hΓgrading heR
+      hSplit.idem hSplit.orth hSplit.sum_eq_one 0
       x.property.1.1 (fun i j hij => hSplit.mul_mul_eq_zero_self hij)
       (fun w hw => hSplit.exists_commutator_eq (F := F) hw)
   choose a t hAverages using hData
@@ -151,7 +193,11 @@ theorem characteristicConicFinitenessFromOrder (R : Subring A) :
   have hHeight (x : A) : x ∈ orderLevel R ϖ (-(height x : ℤ)) :=
     Nat.find_spec (exists_mem_orderLevel_neg hR hϖ1 x)
   have hHeightLe (x : A) (p : ℕ) (hx : x ∈ orderLevel R ϖ (-(p : ℤ))) : height x ≤ p := Nat.find_le hx
-  apply howeFinitenessFromAverages M hMo hMc B K height (isCompact_orderLevel hR hϖ _)
+  let J := subgroupVanishingOnLatticeCosets Γ M hMo hMc B
+  have hJ (T : Distribution A) (hT : T ∈ J) :=
+    (mem_subgroupVanishingOnLatticeCosets Γ M hMo hMc B T).mp hT
+  refine finiteDimensional_restrictToLatticeTests_of_decreasing_averages M hMo hMc J B K height
+    (isCompact_orderLevel hR hϖ _) (fun T hT => (hJ T hT).2) ?_
   intro x hxB hxK
   let h := height x
   have hh : N₀ < h := by
@@ -195,6 +241,13 @@ theorem characteristicConicFinitenessFromOrder (R : Subring A) :
     exact (hHeightLe z (h - 1) hZ).trans_lt (Nat.sub_lt (by omega) (by decide))
   · have hxEq : ϖ ^ (-(h : ℤ)) • (i.val + (X - i.val)) = x := by
       rw [add_sub_cancel, show X = _ from rfl, smul_smul, ← zpow_add₀ hϖ, neg_add_cancel, zpow_zero, one_smul]
-    simpa only [hxEq] using hgEq T hT
+    simpa only [hxEq] using hgEq T (hJ T hT).1
+
+theorem characteristicConicFinitenessFromOrder (R : Subring A) :
+    CharacteristicConicFinitenessFromOrderStatement F R := by
+  intro hR hIdempotents
+  exact (subgroupCharacteristicConicFiniteness_top_iff F).mp
+    (subgroupCharacteristicConicFinitenessFromOrder R hR hIdempotents ⊤
+      (by rw [Subgroup.coe_top]; exact isOpen_univ) inferInstance)
 
 end Langlands.HarmonicAnalysis.UnitConjugation

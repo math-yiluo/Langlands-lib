@@ -3,7 +3,7 @@
 In the distinguished factor of signature \((r,1)\), a column of negative
 Hermitian square has a nonzero last entry. Dividing by that entry gives
 \((z,1)\) with \(\sum_i |z_i|^2<1\). `harrisNegativeBallSet` is this open
-convex subset of the affine coordinates. Convexity follows from its
+convex subset of the affine coordinates. The squared norm is `harrisBallNormSq`. The lemmas `harrisBallNormSq_nonneg` and `continuous_harrisBallNormSq` give its nonnegativity and continuity. Convexity follows from its
 linear identification with the open unit ball for the Euclidean norm.
 
 The equation for the actual norm-one group implies that the distinguished

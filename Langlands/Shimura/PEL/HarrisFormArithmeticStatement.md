@@ -9,7 +9,9 @@ finite-adelic identity `a = c z conjugate(z)` with `c` a rational finite
 idele and `z` a unit of the actual finite-adelic center.
 
 `HarrisFormArithmeticStatement` asks for finiteness and for the
-even-degree singleton result. The untwisted form gives the point of
+even-degree singleton result. The hypothesis `IsScalarTower E F A`
+identifies the map from the fixed field to the algebra with the map
+through its CM center. The untwisted form gives the point of
 that singleton. In odd degree the statement asks for central
 representatives with underlying unit the specified scalar in the
 original algebra. Their classes exhaust the form quotient and have

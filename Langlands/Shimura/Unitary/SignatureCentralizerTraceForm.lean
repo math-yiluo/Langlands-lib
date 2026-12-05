@@ -21,6 +21,30 @@ variable {n : ℕ}
 
 local notation "M" => Matrix (Fin n) (Fin n) ℂ
 
+theorem signatureAdjoint_eq (r : ℕ) (X : Matrix (Fin n) (Fin n) ℂ) :
+    signatureAdjoint n r X = signatureMatrix n r * Xᴴ * signatureMatrix n r := rfl
+
+variable {r : ℕ} {A : Matrix (Fin n) (Fin n) ℂ} {c : ℝ} in
+/-- A signature similitude with nonzero multiplier also satisfies `Aᴴ J A = c J`. -/
+theorem conjTranspose_mul_signature_mul_of_similitude
+    (hA : A * signatureAdjoint n r A = algebraMap ℝ (Matrix (Fin n) (Fin n) ℂ) c) (hc : c ≠ 0) :
+    Aᴴ * signatureMatrix n r * A = (c : ℂ) • signatureMatrix n r := by
+  rw [signatureAdjoint_eq] at hA
+  set J := signatureMatrix n r
+  have hJJ : J * J = 1 := signatureMatrix_sq n r
+  have hc' : (c : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hc
+  have halg : algebraMap ℝ (Matrix (Fin n) (Fin n) ℂ) c = (c : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) := by
+    rw [Algebra.algebraMap_eq_smul_one, ← Complex.coe_smul]
+  have h1 : A * ((c : ℂ)⁻¹ • (J * Aᴴ * J)) = 1 := by
+    rw [Matrix.mul_smul, hA, halg, smul_smul, inv_mul_cancel₀ hc', one_smul]
+  have h2 := mul_eq_one_comm.mp h1
+  rw [Matrix.smul_mul] at h2
+  have h3 : J * Aᴴ * J * A = (c : ℂ) • (1 : Matrix (Fin n) (Fin n) ℂ) := by
+    rw [← h2, smul_smul, mul_inv_cancel₀ hc', one_smul]
+  calc Aᴴ * J * A = J * ((J * Aᴴ * J) * A) := by
+        simp only [← mul_assoc, hJJ, one_mul]
+    _ = (c : ℂ) • J := by rw [h3, Matrix.mul_smul, mul_one]
+
 /-- A semisimple complex matrix has an eigenbasis of the usual size. -/
 theorem exists_eigenbasis_of_isSemisimple (g : M)
     (hg : Module.End.IsSemisimple g.toLin') :

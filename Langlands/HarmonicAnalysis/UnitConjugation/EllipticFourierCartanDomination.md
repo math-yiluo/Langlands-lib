@@ -8,4 +8,6 @@ where \(\Delta\) is the Haar absolute value of the distinguished adjoint charact
 
 Compact averaging gives a polynomial effective cutoff radius in the reciprocal norm of the discriminant. The conjugator height estimate gives a representative whose size is also bounded by such a polynomial. Their product bounds the radius used in the logarithmic estimate for the positive cutoff integral. A natural ceiling costs at most a fixed factor. The logarithm of a polynomial radius is bounded by a constant times \(1+|\log\Delta(Y)|\) because the Haar absolute value is a fixed positive power of the compatible field norm and the discriminant is conjugation invariant.
 
+`ellipticFourierWeightedCartanDomination` allows a continuous weight of norm at most one that is invariant under right shifts by an open identity neighborhood. The weighted cutoff supplies stabilization and bounds the norms by the unweighted positive integral because the weight has norm at most one. The logarithmic estimate for that positive integral gives the displayed bound. The unweighted domination specializes to the constant weight one.
+
 This gives the fixed-Cartan domination needed for Harish-Chandra, *Admissible invariant distributions on reductive \(p\)-adic groups*, §1.5, Theorem 1.18, printed p. 12.

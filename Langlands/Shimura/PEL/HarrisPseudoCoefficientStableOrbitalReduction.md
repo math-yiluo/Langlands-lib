@@ -240,3 +240,5 @@ single instance.
   p. 2.21 (PDF p. 25), and the end of the proof on printed p. 2.22 (PDF p. 26).
   The entry [W2] for Warner's book is on printed p. R.3 (PDF p. 88).
   [Original article](https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/11/shelstadorbintegendoslindist.pdf)
+
+At a regular semisimple point each eigenvalue has multiplicity one. The quasi-split exponent vanishes, so `compactFormSign_eq_one_of_isRegularSemisimple` gives compact-form sign one.

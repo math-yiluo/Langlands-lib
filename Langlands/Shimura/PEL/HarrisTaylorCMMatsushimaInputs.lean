@@ -250,13 +250,13 @@ open Langlands.Shimura (harrisKInfinity HarrisLieAlgebra harrisPair
 
 open scoped Classical in
 /-- **Matsushima's formula**, in the form of its nonvanishing consequence (Borel–Wallach,
-Chapter VII, 5.2; Kottwitz 1992, printed p. 655): for a division algebra `A` and an embedding
-`K → ℂ`, if `H^i(Sh_U(ℂ), 𝒲)` is nonzero, there are an irreducible admissible essentially
-unitarizable `(𝔤, K_∞)`-module `(π_K, π)` of the archimedean Harris similitude group and the
-complexified differential `σ` of the representation of `G(ℝ)` on `ℂ ⊗_K W` with
-`H^i(𝔤, K_∞; π ⊗ (ℂ ⊗_K W)) ≠ 0`. -/
+Chapter VII, 5.2; Kottwitz 1992, printed p. 655): for finite-dimensional `W`, a division
+algebra `A` and an embedding `K → ℂ`, if `H^i(Sh_U(ℂ), 𝒲)` is nonzero, there are an
+irreducible admissible essentially unitarizable `(𝔤, K_∞)`-module `(π_K, π)` of the archimedean
+Harris similitude group and the complexified differential `σ` of the representation of `G(ℝ)`
+on `ℂ ⊗_K W` with `H^i(𝔤, K_∞; π ⊗ (ℂ ⊗_K W)) ≠ 0`. -/
 def CMHarrisBettiMatsushimaStatement : Prop :=
-  ∀ (_hdiv : ∀ a : A, a ≠ 0 → IsUnit a) [Algebra K ℂ] (i : ℕ),
+  ∀ [Module.Finite K W] (_hdiv : ∀ a : A, a ≠ 0 → IsUnit a) [Algebra K ℂ] (i : ℕ),
     Nontrivial (cmHarrisBettiCohomology D C ρ U i) →
     ∃ (V : Type) (_ : AddCommGroup V) (_ : Module ℂ V)
       (πK : Representation ℂ (harrisKInfinity n (E →+* ℝ) C.distinguished) V)

@@ -44,6 +44,25 @@ maximal torus. -/
 def IsRegularSemisimple (γ : G) : Prop :=
   ∀ τ : E →+* ℝ, (pointMatrices D C γ τ).charpoly.roots.Nodup
 
+/-- Kottwitz's sign of the compact inner form is `1` at a regular semisimple point: every
+eigenvalue is simple, so every quasi-split unitary block has size one. -/
+theorem compactFormSign_eq_one_of_isRegularSemisimple {γ : G}
+    (hγ : IsRegularSemisimple D C γ) : compactFormSign D C γ = 1 := by
+  classical
+  show (-1 : ℂ) ^ (∑ τ : E →+* ℝ, ∑ z ∈ (pointMatrices D C γ τ).charpoly.roots.toFinset,
+    if Complex.normSq z = (multiplier σ γ : ℝ)
+    then ((pointMatrices D C γ τ).charpoly.rootMultiplicity z / 2) *
+      ((pointMatrices D C γ τ).charpoly.rootMultiplicity z -
+        (pointMatrices D C γ τ).charpoly.rootMultiplicity z / 2)
+    else 0) = 1
+  rw [Finset.sum_eq_zero, pow_zero]
+  intro τ _
+  refine Finset.sum_eq_zero fun z hz => ?_
+  have hm : (pointMatrices D C γ τ).charpoly.rootMultiplicity z = 1 := by
+    rw [← Polynomial.count_roots]
+    exact Multiset.count_eq_one_of_mem (hγ τ) (Multiset.mem_toFinset.mp hz)
+  simp [hm]
+
 /-- A regular semisimple point is semisimple: its characteristic polynomials are
 separable and annihilate the matrices. -/
 theorem IsRegularSemisimple.isSemisimple {γ : G} (hγ : IsRegularSemisimple D C γ) :

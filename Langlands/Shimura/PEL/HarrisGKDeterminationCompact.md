@@ -1,0 +1,3 @@
+# Compact finiteness and admissibility for a fixed Harris central character
+
+A centralizer element acts by the product of its normalized compact factor and the scalar prescribed by the central character. The compact orbit span therefore agrees with the centralizer orbit span. Every continuous finite-dimensional compact type extends to the centralizer by acting through the compact projection and multiplying by this scalar. Continuity of the scalar follows from a matrix coefficient on one nonzero vector. Intertwiners from the compact type embed in the intertwiner space for its extension, which is finite dimensional by the representation's original admissibility.

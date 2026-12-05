@@ -51,14 +51,48 @@ def CartanAverageSupportStatement : Prop :=
               (x : Q) ∈
                 QuotientGroup.mk '' unitNormCutoff (C * (L y) ^ N * Langlands.Archimedean.unitHeight w ^ M)
 
-theorem cartanAverageSupport : CartanAverageSupportStatement F hp := by
-  intro π hπ Y hY f C₀ n₀ hC₀ hFactor hCusp
+/-- The compact group in the Cartan support estimate can be chosen inside a
+prescribed open neighborhood of the identity. -/
+def CartanAverageSupportInStatement : Prop :=
+  have := ‹ProperSpace F›;
+  have := ‹IsModuleTopology F A›;
+  have := ‹IsUltrametricDist A›;
+  have := ‹BorelSpace A›;
+  ∀ (V : Set Aˣ), IsOpen V → (1 : Aˣ) ∈ V →
+  ∀ (π : Fˣ), 1 < ‖(π : F)‖ →
+  ∀ (Y : Set A), IsCompact Y → ∀ (f : SchwartzBruhat A),
+  ∀ (C₀ : ℝ) (n₀ : ℕ), 1 ≤ C₀ →
+    (∀ y ∈ Y, y ∈ regularSet F A → (∀ i, Commute (p i) y) →
+      ∀ a : Aˣ, f (conjugationHomeomorph a y) ≠ 0 →
+        ∃ (c : Aˣ) (n : I → ℤ), Langlands.Archimedean.unitHeight c ≤ C₀ * (L y) ^ n₀ ∧
+          a = c * idempotentScalarUnits F hp (fun i => π ^ n i)) →
+    (∀ y ∈ Y, y ∈ regularSet F A → (∀ i, Commute (p i) y) →
+      ∀ (e : A) (he : IsIdempotentElem e), e ∉ Subalgebra.center F A →
+      ∀ (v : Subalgebra.centralizer F (Set.singleton e)), (v : A) = y →
+      ∀ (μ : Measure (offDiagonalCorner F e)) [μ.IsAddHaarMeasure] (d : Aˣ),
+        (∫ z : offDiagonalCorner F e,
+          f (conjugationHomeomorph (d * (upperCornerUnit F he z)⁻¹) (v : A)) ∂μ) = 0) →
+    ∃ K : OpenSubgroup Aˣ, IsCompact (K : Set Aˣ) ∧ (K : Set Aˣ) ⊆ V ∧
+      (∀ u : Aˣ, u ∈ K → ‖(u : A) - 1‖ ≤ 1) ∧
+      ∃ (C : ℝ) (N M : ℕ), 1 ≤ C ∧
+        ∀ y ∈ Y, y ∈ regularSet F A → (∀ i, Commute (p i) y) →
+        ∀ w : Aˣ, ∃ H : OpenSubgroup Aˣ, IsCompact (H : Set Aˣ) ∧
+          (∀ k : H, w * (k : Aˣ) * w⁻¹ ∈ K) ∧
+          ∀ [CompactSpace H] [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H]
+            (ν : Measure H) [IsFiniteMeasure ν] [ν.IsMulLeftInvariant] [ν.IsMulRightInvariant],
+            ∀ x : Aˣ, (∫ k : H, f (conjugationHomeomorph (x * w * (k : Aˣ)) y) ∂ν) ≠ 0 →
+              (x : Q) ∈
+                QuotientGroup.mk '' unitNormCutoff (C * (L y) ^ N * Langlands.Archimedean.unitHeight w ^ M)
+
+theorem cartanAverageSupportIn : CartanAverageSupportInStatement F hp := by
+  intro V hV hVOne π hπ Y hY f C₀ n₀ hC₀ hFactor hCusp
   have : ProperSpace A := FiniteDimensional.proper F A
   have : CompleteSpace A := inferInstance
   obtain ⟨U, hU, hOne, hGap⟩ := cartanGapCancellation F hp Y hY f
-  obtain ⟨ρ, hρ, hρ₁, hAffine⟩ := affineUnitNormCutoff F (A := A) U hU hOne
-  obtain ⟨K, hK, hKU, hKmem⟩ := hAffine ρ hρ le_rfl
-  obtain ⟨B, hB, hCancel⟩ := hGap (K : Set Aˣ) hK hKU
+  obtain ⟨ρ, hρ, hρ₁, hAffine⟩ :=
+    affineUnitNormCutoff F (A := A) (U ∩ V) (hU.inter hV) ⟨hOne, hVOne⟩
+  obtain ⟨K, hK, hKUV, hKmem⟩ := hAffine ρ hρ le_rfl
+  obtain ⟨B, hB, hCancel⟩ := hGap (K : Set Aˣ) hK (hKUV.trans inter_subset_left)
   obtain ⟨P, hP, hPowerSize⟩ := cartanScalarUnitSize F hp
   let d := Fintype.card I
   let q := ‖(π : F)‖
@@ -74,7 +108,8 @@ theorem cartanAverageSupport : CartanAverageSupportStatement F hp := by
   have hC : 1 ≤ C := one_le_mul_of_one_le_of_one_le (one_le_mul_of_one_le_of_one_le
     (one_le_mul_of_one_le_of_one_le hC₀ hP)
     (one_le_pow₀ (one_le_mul_of_one_le_of_one_le hq hT))) hR₀
-  refine ⟨K, hK, fun u hu => ((hKmem u).1 hu).trans hρ₁, C, N, M, hC, ?_⟩
+  refine ⟨K, hK, hKUV.trans inter_subset_right,
+    fun u hu => ((hKmem u).1 hu).trans hρ₁, C, N, M, hC, ?_⟩
   intro y hy hyReg hpy w
   let W := Langlands.Archimedean.unitHeight w
   have hW : 1 ≤ W := Langlands.Archimedean.one_le_unitHeight w
@@ -205,5 +240,11 @@ theorem cartanAverageSupport : CartanAverageSupportStatement F hp := by
         ring
   refine ⟨u, ((unitSize_le_iff u).1 hSize).2, ?_⟩
   rw [hQuot, QuotientGroup.mk_mul (Subgroup.center Aˣ) z u, (QuotientGroup.eq_one_iff z).2 hz, one_mul]
+
+theorem cartanAverageSupport : CartanAverageSupportStatement F hp := by
+  intro π hπ Y hY f C₀ n₀ hC₀ hFactor hCusp
+  obtain ⟨K, hK, _, hSmall, hSupport⟩ :=
+    cartanAverageSupportIn F hp univ isOpen_univ (mem_univ _) π hπ Y hY f C₀ n₀ hC₀ hFactor hCusp
+  exact ⟨K, hK, hSmall, hSupport⟩
 
 end Langlands.HarmonicAnalysis.UnitConjugation

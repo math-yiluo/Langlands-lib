@@ -50,9 +50,9 @@ and the results they import.
 ## Provenance
 
 The weighted integral is the Whittaker–Schwartz integral in the equal-rank
-unfolding of Jacquet–Shalika, *On Euler products and the classification of
-automorphic forms I* (1981), §4.5, printed pp. 550–551. The Markdown page of
-`EqualGaugeReduction` explains this correspondence. This module is an internal
-composition of the two imported Library theorems. Their Markdown pages
+unfolding of Jacquet–Shalika, *On Euler Products and the Classification of
+Automorphic Representations I* (1981), §4.5, printed pp. 550–551. The Markdown
+page of `EqualGaugeReduction` explains this correspondence. This module is an
+internal composition of the two imported Library theorems. Their Markdown pages
 describe the analytic arguments. This assembly attributes no further
 statement to the literature.

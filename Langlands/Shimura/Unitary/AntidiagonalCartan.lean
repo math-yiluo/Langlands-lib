@@ -29,7 +29,7 @@ omit [Fintype ι] [DecidableEq ι] in
 variable {r : Equiv.Perm ι} {c : F →+* F} {v : Valuation F Γ}
 
 omit [DecidableEq ι] in
-private theorem adjoint_mul (X Y : Matrix ι ι F) :
+theorem adjoint_mul (X Y : Matrix ι ι F) :
     adjoint r c (X * Y) = adjoint r c Y * adjoint r c X := by
   ext i j
   simp only [adjoint_apply, Matrix.mul_apply, map_sum, map_mul]
@@ -64,7 +64,7 @@ def IntegralIsometry (v : Valuation F Γ) (r : Equiv.Perm ι) (c : F →+* F)
     (X : Matrix ι ι F) : Prop :=
   (∀ i j, v (X i j) ≤ 1) ∧ X * adjoint r c X = 1
 
-private theorem isometry_one : IntegralIsometry v r c (1 : Matrix ι ι F) := by
+theorem isometry_one : IntegralIsometry v r c (1 : Matrix ι ι F) := by
   have h : adjoint r c (1 : Matrix ι ι F) = 1 := by
     ext i j
     by_cases hij : i = j
@@ -74,7 +74,7 @@ private theorem isometry_one : IntegralIsometry v r c (1 : Matrix ι ι F) := by
   refine ⟨fun i j => ?_, by rw [h, mul_one]⟩
   by_cases hij : i = j <;> simp [Matrix.one_apply, hij]
 
-private theorem IntegralIsometry.mul {X Y : Matrix ι ι F} (hX : IntegralIsometry v r c X)
+theorem IntegralIsometry.mul {X Y : Matrix ι ι F} (hX : IntegralIsometry v r c X)
     (hY : IntegralIsometry v r c Y) : IntegralIsometry v r c (X * Y) := by
   refine ⟨fun i j => ?_, ?_⟩
   · rw [Matrix.mul_apply]
@@ -106,10 +106,10 @@ private theorem IntegralIsometry.similitude_mul {X Y : Matrix ι ι F} {μ : F}
   rw [adjoint_mul, mul_assoc, ← mul_assoc X, hX.2, one_mul, hY]
 
 /-- All off-diagonal entries involving an index outside `s` vanish. -/
-private def OffDiagonalOn (s : Finset ι) (X : Matrix ι ι F) : Prop :=
+def OffDiagonalOn (s : Finset ι) (X : Matrix ι ι F) : Prop :=
   ∀ ⦃i j⦄, i ≠ j → (i ∉ s ∨ j ∉ s) → X i j = 0
 
-private theorem OffDiagonalOn.mul {s : Finset ι} {X Y : Matrix ι ι F}
+theorem OffDiagonalOn.mul {s : Finset ι} {X Y : Matrix ι ι F}
     (hX : OffDiagonalOn s X) (hY : OffDiagonalOn s Y) : OffDiagonalOn s (X * Y) := by
   intro i j hij hs
   rw [Matrix.mul_apply]
@@ -136,7 +136,7 @@ private theorem OffDiagonalOn.adjoint {s : Finset ι} {X : Matrix ι ι F}
   intro i j hij hout
   rw [adjoint_apply, hX (r.injective.ne (Ne.symm hij)) (by simpa only [hs] using hout.symm), map_zero]
 
-private theorem val_conj (hc : ∀ x, c (c x) = x) (hv : ∀ x, v x ≤ 1 → v (c x) ≤ 1)
+theorem val_conj (hc : ∀ x, c (c x) = x) (hv : ∀ x, v x ≤ 1 → v (c x) ≤ 1)
     (x : F) : v (c x) = v x := by
   have he : v.IsEquiv (v.comap c) := Valuation.isEquiv_of_val_le_one fun x =>
     ⟨hv x, fun h => by simpa only [hc] using hv (c x) h⟩
@@ -146,38 +146,38 @@ private theorem val_conj (hc : ∀ x, c (c x) = x) (hv : ∀ x, v x ≤ 1 → v 
   · exact le_antisymm h (by simpa only [hc] using (hle _ _).mp h)
 
 /-- The coordinate pairing is conjugate linear in the first variable. -/
-private def pairing (r : Equiv.Perm ι) (c : F →+* F) (x y : ι → F) : F :=
+def pairing (r : Equiv.Perm ι) (c : F →+* F) (x y : ι → F) : F :=
   ∑ k, c (x (r k)) * y k
 
 omit [DecidableEq ι] in
-private theorem pairing_flip (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c x) = x)
+theorem pairing_flip (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c x) = x)
     (x y : ι → F) : pairing r c y x = c (pairing r c x y) := by
   simp only [pairing, map_sum, map_mul, hc]
   simpa only [hr, mul_comm] using
     (r.bijective.sum_comp (fun k => c (y (r k)) * x k)).symm
 
 omit [DecidableEq ι] in
-private theorem pairing_add_right (x y z : ι → F) :
+theorem pairing_add_right (x y z : ι → F) :
     pairing r c x (y + z) = pairing r c x y + pairing r c x z := by
   simp only [pairing, Pi.add_apply, mul_add, Finset.sum_add_distrib]
 
 omit [DecidableEq ι] in
-private theorem pairing_smul_right (x y : ι → F) (a : F) :
+theorem pairing_smul_right (x y : ι → F) (a : F) :
     pairing r c x (a • y) = a * pairing r c x y := by
   simp only [pairing, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_left_comm]
 
-private theorem pairing_single_right (x : ι → F) (j : ι) :
+theorem pairing_single_right (x : ι → F) (j : ι) :
     pairing r c x (Pi.single j 1) = c (x (r j)) := by
   simp [pairing, Pi.single_apply]
 
 omit [DecidableEq ι] in
-private theorem pairing_col {X : Matrix ι ι F} (hr : ∀ i, r (r i) = i) (i j : ι) :
+theorem pairing_col {X : Matrix ι ι F} (hr : ∀ i, r (r i) = i) (i j : ι) :
     pairing r c (fun k => X k i) (fun k => X k j) = (adjoint r c X * X) (r i) j := by
   simp only [pairing, Matrix.mul_apply, adjoint_apply, hr]
 
 /-- Complete an integral isotropic vector with coordinate `1` at `f` to the `f`-column
 of an integral isometry. The remaining columns differ from coordinate vectors only at `r f`. -/
-private theorem exists_isometry_col (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c x) = x)
+theorem exists_isometry_col (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c x) = x)
     (hv : ∀ x, v x ≤ 1 → v (c x) ≤ 1) {s : Finset ι} (hs : ∀ i, r i ∈ s ↔ i ∈ s)
     {f : ι} (hfs : f ∈ s) (hf : r f ≠ f) (w : ι → F) (hwf : w f = 1)
     (hw : ∀ i, v (w i) ≤ 1) (hws : ∀ i ∉ s, w i = 0) (hiso : pairing r c w w = 0) :
@@ -259,14 +259,14 @@ private theorem exists_isometry_col (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c 
     change col (r f) i = _
     simp [hcol_ne _ hf, d, Pi.single_apply, Matrix.one_apply]
 
-private theorem val_mul_lt {γ : Γ} (hγ : 0 < γ) {x y : F} (hx : v x < γ) (hy : v y ≤ γ) :
+theorem val_mul_lt {γ : Γ} (hγ : 0 < γ) {x y : F} (hx : v x < γ) (hy : v y ≤ γ) :
     v (x * y) < γ * γ := by
   rw [map_mul]
   exact (mul_le_mul_of_nonneg_left hy zero_le).trans_lt (mul_lt_mul_of_pos_right hx hγ)
 
 /-- In an isotropic vector, a coordinate at the unique fixed index cannot dominate
 all the coordinates at paired indices. -/
-private theorem isotropic_lt (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c x) = x)
+theorem isotropic_lt (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c x) = x)
     (hv : ∀ x, v x ≤ 1 → v (c x) ≤ 1) (hfixed : ∀ i j, r i = i → r j = j → i = j)
     {w : ι → F} (hw : pairing r c w w = 0) {γ : Γ} (hγ : 0 < γ)
     (hsmall : ∀ i, r i ≠ i → v (w i) < γ) (i : ι) : v (w i) < γ := by
@@ -381,7 +381,7 @@ private theorem exists_paired_pivot (hr : ∀ i, r (r i) = i) (hc : ∀ x, c (c 
   exact hμlt.false
 
 omit [Fintype ι] in
-private theorem exists_paired_perm (hr : ∀ i, r (r i) = i) {s : Finset ι}
+theorem exists_paired_perm (hr : ∀ i, r (r i) = i) {s : Finset ι}
     (hs : ∀ i, r i ∈ s ↔ i ∈ s) {f j : ι} (hfs : f ∈ s) (hjs : j ∈ s)
     (hf : r f ≠ f) (hj : r j ≠ j) :
     ∃ e : Equiv.Perm ι, e f = j ∧ (∀ k, e (r k) = r (e k)) ∧ ∀ k ∉ s, e k = k := by
@@ -422,7 +422,7 @@ private theorem exists_paired_perm (hr : ∀ i, r (r i) = i) {s : Finset ι}
     exact Equiv.swap_apply_of_ne_of_ne (ne_of_mem_of_not_mem hrfs hk).symm
       (ne_of_mem_of_not_mem hrjs hk).symm
 
-private theorem perm_isometry (e : Equiv.Perm ι) (he : ∀ k, e (r k) = r (e k))
+theorem perm_isometry (e : Equiv.Perm ι) (he : ∀ k, e (r k) = r (e k))
     {s : Finset ι} (hfix : ∀ k ∉ s, e k = k) :
     IntegralIsometry v r c ((e⁻¹).permMatrix F) ∧ OffDiagonalOn s ((e⁻¹).permMatrix F) := by
   let P : Matrix ι ι F := (e⁻¹).permMatrix F

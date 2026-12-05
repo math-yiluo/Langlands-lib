@@ -21,3 +21,5 @@ bilinear form used for the centralizer densities in the real orbital
 integral statement associated with Kottwitz (1992), Lemma 3.1,
 printed p. 659.
 [Original article](https://doi.org/10.1007/BF02100620)
+
+`signatureAdjoint_eq` writes the adjoint as `J * Xᴴ * J`. For a similitude `A` of nonzero multiplier `c`, `conjTranspose_mul_signature_mul_of_similitude` gives `Aᴴ * J * A = (c : ℂ) • J`.

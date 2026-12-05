@@ -1,7 +1,9 @@
 # Kazhdan–Patterson covers and local representations
 
-The declarations below were checked in Library commit
-`37571b0225e1282c1bf8b2dad0cbb5fe8b6a5211`. The modules are under
+The declarations below, except those of the section on global
+Eisenstein series, were checked in Library commit
+`37571b0225e1282c1bf8b2dad0cbb5fe8b6a5211`. Each row of that section
+begins with the module of its declarations. The modules are under
 `Langlands/Covering/KazhdanPatterson/`, with namespace
 `Langlands.KazhdanPatterson`, unless another directory is named. Each
 named statement has type `Prop`. The theorem names identify the results
@@ -70,6 +72,17 @@ derives a statement from other named statements.
   Literature ID `mezo-2004-metaplectic-tensor-product`. SHA-256
   `6c567c12e9b3269041ba9c5b25cbd525528f7a38e156529a9dd0440c5a147be8`.
   [DOI 10.2140/pjm.2004.215.85](https://doi.org/10.2140/pjm.2004.215.85)
+- C. Mœglin and J.-L. Waldspurger, *Spectral Decomposition and
+  Eisenstein Series*, Cambridge Tracts in Mathematics 113, Cambridge
+  University Press, 1995. Chapter files: I.1, pp. 1–18, literature ID
+  `moeglin-waldspurger-1995-hypotheses-notation`, SHA-256
+  `f629f59c8774b80b155f60ef935ceccd4c5c5c1e87a1ea793baec0875749e770`,
+  the PDF page is the printed page;
+  II.1, pp. 78–100, literature ID
+  `moeglin-waldspurger-1995-eisenstein-definitions`, SHA-256
+  `948dbfd356c2f068c1dc793a52e4c700334eb5236b740f1c775da535b747111c`,
+  the PDF page is the printed page minus 77.
+  [DOI 10.1017/CBO9780511470905](https://doi.org/10.1017/CBO9780511470905)
 - C. C. Moore, *Group extensions of p-adic and adelic linear groups*,
   Publ. Math. IHÉS 35 (1968), pp. 5–70. The PDF page is the printed
   page minus 4.
@@ -328,3 +341,23 @@ cuspidal-line step, segment representations and ordered constituents with
 Zelevinsky §1.11, p. 175, §3.1, p. 180, Theorem 6.1, p. 188, and §9.1,
 p. 197. The comparison of constituents retains the prescribed scalar
 central character.
+
+## Global Eisenstein series
+
+The modules of this section treat Eisenstein series and their constant
+terms over a number field \(K\), using the number-field adelic
+interfaces (`[NumberField K]`). Kazhdan–Patterson §II.1 (p. 107) works
+over a global field containing \(n\) distinct \(n\)-th roots of unity,
+and Mœglin–Waldspurger II.1.5 also treats function fields. The
+declarations below concern number fields. The global function-field
+case of Kazhdan–Patterson §II.1 lies outside their scope.
+
+| Source locator | Library declarations and hypotheses |
+| --- | --- |
+| Kazhdan–Patterson §II.1, p. 108 (PDF p. 75), the space \(\mathcal F_0(\omega)\), and p. 109 (PDF p. 76), the sum over \(B^*_k\backslash G^*_k\). | In `KPEisensteinConvergenceStatement`: `KPEisensteinSectionsBorelInvariance` states that every section in `kpEisensteinSections` is left invariant under \(\sigma\) of the rational upper triangular Borel subgroup, for every \(\omega\). Number fields only. |
+| Kazhdan–Patterson §II.1, p. 107 (PDF p. 74) and p. 109 (PDF p. 76). Mœglin–Waldspurger II.1.5, pp. 85–86 (PDF pp. 8–9 of the II.1 file), with I.1.1, p. 2, and I.1.3 (1) and (3), pp. 3–4. | In `KPEisensteinConvergenceStatement`: `KPEisensteinAbsoluteConvergence` states, for a continuous \(\omega\) restricting to \(\varepsilon\) on the coefficients and trivial on the lifted rational diagonal elements, with real exponent satisfying \(\lambda_i-\lambda_{i+1}>1\), a summable majorant on \(B(K)\backslash\mathrm{GL}_r(K)\) for each section and each compact subset of the cover. This is convergence on compact sets at a fixed character; the local uniformity in the parameter is not stated. Number fields only. |
+| Kazhdan–Patterson §II.1, p. 109 (PDF p. 76). Mœglin–Waldspurger II.1.5, pp. 85–86. | In `KPEisensteinConvergenceStatement`: `KPEisensteinSmoothAutomorphy` states, under the same hypotheses, that the sum satisfies `IsKPSmoothMetaplecticForm`, a smooth genuine automorphic form with finiteness under the centre and uniform moderate growth. `KPEisensteinConvergenceStatement` is the conjunction of the three statements. Number fields only. |
+| Kazhdan–Patterson §II.1, p. 109 (PDF p. 76), the self-dual measure with \(\mathrm{meas}(\mathbb A/k)=1\); top of p. 110 (PDF p. 77), Tamagawa measures; p. 110, Proposition II.1.2, the constant term and \(I_w\). Mœglin–Waldspurger I.1.3 (3), p. 4, the canonical lift of \(U(\mathbb A)\). | In `Langlands/Covering/GenuineBorelConstantTerm`, namespace `Langlands.Covering.GenuineAutomorphic`: `borelConstantTerm` iterates the block averages `blockUnipotentAverage` along the lifted radicals; `borelUnipotentLift` is the column product of the block lifts; `IsCovolumeOneAdeleHaar` characterizes the additive Haar measure with a fundamental domain of measure one for the principal adeles; `borelIntertwiningIntegral` integrates over the coordinates `permutationInversions r w⁻¹` along the column section. The identification of `borelConstantTerm` with the quotient integral over \(N(K)\backslash N(\mathbb A)\) assumes a topological group cover, block lifts that are restrictions of a continuous homomorphic lift of \(N(\mathbb A)\), and a continuous function left invariant under the lifted \(N(K)\). The identification of `borelIntertwiningIntegral` with the operator \(I_w\) of the source assumes such compatible block lifts, the permutation lifted by the splitting of \(\mathrm{GL}_r(K)\), a measure satisfying `IsCovolumeOneAdeleHaar`, and a principal series section with integrable integrand; otherwise the choice of column section and the scale of the measure can affect the value (replacing the measure by \(c\mu\), \(c>0\), multiplies the integral by \(c\) to the number of inversion coordinates of \(w\), so for the identity permutation the value does not depend on the scale). The canonical lift of \(N(\mathbb A)\) makes the block lifts of the Kazhdan–Patterson covers compatible. Number fields only. |
+| Kazhdan–Patterson §II.1, p. 107 (PDF p. 74), the global field; p. 109 (PDF p. 76) and top of p. 110 (PDF p. 77), the measures; p. 110, Proposition II.1.2, the first formula. Mœglin–Waldspurger II.1.6–II.1.7, pp. 87–93. | In `KPEisensteinConstantTermStatement`: `KPEisensteinConstantTermStatement` states, for the Eisenstein series of a cover with finite coefficients in the range of absolute convergence, that `borelConstantTerm` of the series is the sum over the permutations \(w\) of `borelIntertwiningIntegral` for a measure satisfying `IsCovolumeOneAdeleHaar`, with integrable Weyl terms. The mapping of \(I_w\) to the transformed section space and its factorization into local operators are not stated. Number fields only. |
+| Kazhdan–Patterson §II.1, p. 108 (PDF p. 75), the twists \(\omega_s\), \(s\in\Phi(\mathbb C)\), of the component \(\Omega_\omega\) and the bundle \(\mathcal F_0\); p. 110 (PDF p. 77), the character \({}^w\omega\) of p. 59 (PDF p. 26). Mœglin–Waldspurger II.1.5, pp. 85–86, the functions \(\lambda\varphi\) for \(\lambda\in X_M^G\) (I.1.4 (6), p. 7). | In `GenuineEisensteinContinuation`, namespace `Langlands.Covering.GenuineAutomorphic`: `IsBorelIwasawaDiagonal` records the diagonal ideles of an Iwasawa factorization; `borelHeightCharacter ν t` is \(\prod_i\|t_i\|^{\nu_i}\) for every \(\nu\in\mathbb C^r\); `IsFlatBorelFamily` is the flat family through a section; `IsConjugateCharacter x χ χ'` requires \(x\) to normalize the subgroup and \(\chi'=\chi\circ(m\mapsto x^{-1}mx)\) on all of it. The twists of both sources are the \(\nu\) with \(\sum_i\nu_i=0\): for Kazhdan–Patterson, \(\nu=\sum_{(i,j)\in\Phi}s(i,j)(e_i-e_j)\); for Mœglin–Waldspurger, triviality on the scalar ideles. The direction \((1,\dots,1)\) is the separate determinant twist \(\|\det\|^s\). Number fields only. Over a function field the idele norms lie in \(q^{\mathbb Z}\), so the powers \(\|\cdot\|^{\nu}\) are periodic in each coordinate with period \(2\pi i/\log q\), and a comparison of parameters there must account for this periodicity; that case is not covered. |
+| Kazhdan–Patterson §II.1, p. 107 (PDF p. 74), the injective character \(\varepsilon\) of the coefficients; p. 108 (PDF p. 75), the component \(\Omega_\omega\) and the bundle \(\mathcal F_0\); p. 109 (PDF p. 76), the sense of the meromorphic continuation on \(U\times\mathcal F_0(U)\); p. 110 (PDF p. 77), Proposition II.1.2 and the factorization of \(I_w\); p. 111 (PDF p. 78), the meromorphic operator \(I^*_w\) and Theorem II.1.3, first part. Mœglin–Waldspurger II.1.5, pp. 85–86. | In `KPEisensteinContinuationStatement`: `KPEisensteinContinuationProperties` asserts, for a cover with coefficients killed by \(n\), functions `Eis` and `Mw` and sets `U ω ⊆ ℂʳ` such that, for each admissible quasicharacter \(\omega\) of `kpPowerCenterPreimage D c`, they are the Eisenstein series and the normalized intertwining integrals of the flat families in the chamber \(\lambda_i+\mathrm{Re}\,\nu_i-\lambda_{i+1}-\mathrm{Re}\,\nu_{i+1}>1\); are meromorphic in \(\nu\) with the one domain of holomorphy `U ω` for all sections, points and permutations; send sections for \(\omega\) to sections for \({}^w\omega\) on `U ω`; and satisfy \(E(g,\omega,f)=E(g,{}^w\omega,I_wf)\) and \(I_{w'w}=I_{w'}I_w\) for \(\nu\) in `U ω` with \(w\nu\) in `U ω₁`, where \(\omega_1={}^w\omega\). `KPEisensteinContinuationStatement` asserts this only for the cover `WeilHilbertSymbol.kpNumberFieldAdelicCocycleData` built from the Hilbert symbol of Kazhdan–Patterson, with the same \(c\) in the cover and in `kpPowerCenterPreimage`, its rational lift, every injective coefficient character \(\varepsilon\) (as fixed by Kazhdan–Patterson on p. 107) and every measure satisfying `IsCovolumeOneAdeleHaar`. The parameter runs over \(\mathbb C^r\): its zero-sum part parametrizes \(\Omega_\omega\), and \((1,\dots,1)\) is the determinant twist \(\|\det\|^s\). The holomorphy of \(\prod_{\alpha>0}L(\|\cdot\|\omega_\alpha^n)E\) (the last sentence of Theorem II.1.3) is not stated. Number fields only. |

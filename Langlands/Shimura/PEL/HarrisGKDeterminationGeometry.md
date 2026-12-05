@@ -1,0 +1,5 @@
+# The compact factor and multiplier-one exponentials for the Harris pair
+
+The real matrix chart identifies the multiplier-one part of the Harris centralizer with the compact part of the matrix stabilizer. Its faithful representation on the matrix algebra supplies dense finite-translation weights. A centralizer element has positive multiplier, so dividing by its positive square root gives an element of the compact factor.
+
+The actual Harris exponential obeys the one-parameter addition and conjugation laws in matrix coordinates. The closed matrix unitary group has an exponential chart at the identity. Differentiating its defining equation gives skewness, so every direction of that chart is in the actual Lie multiplier kernel after transport. A subgroup containing all of these exponentials is open in the matrix unitary group. The multiplier-one paths of `exists_multiplierOne_curve` remain in this subgroup because its preimage along each path is clopen and contains zero. This proves generation on the actual multiplier-one subgroup.

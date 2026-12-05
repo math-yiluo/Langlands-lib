@@ -1,0 +1,7 @@
+# Cuspidality of a block constant term after smoothing
+
+`GeneralLinearBlockPeriodCuspidalAlongStatement` concerns a canonical \(L^2\) class of \(\mathrm{GL}_{r+1}\) with a continuous representative on the positive-central quotient. If the class has almost-everywhere zero constant term along every strict refinement of a block shape, then the block constant term of its continuous representative is cuspidal along that block parabolic in the standard-family sense.
+
+The standard index of a block shape consists of the simple roots at uncut edges. Every standard index is so obtained. Thus each smaller index comes from a strictly larger cut set. The cut-count cocharacter assigns minus the block number to each coordinate. Its associated parabolic agrees with the indexed standard parabolic, and `properRationalParabolicRadicals_eq` identifies their radical images. Both constant terms use the mass-one measure of this same radical quotient.
+
+The proof promotes each almost-everywhere vanishing to pointwise vanishing using `constantTerm_eq_zero_of_properParabolicPositivePeriod_ae_zero`. The identity `constantTerm_constantTerm_of_le` then expresses the smaller constant term of the block constant term as the smaller constant term of the original representative. This is the constant-term transitivity step in the cuspidal detection argument of Mœglin–Waldspurger, *Spectral Decomposition and Eisenstein Series*, §I.3.4 and §II.1.12.

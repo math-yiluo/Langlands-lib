@@ -46,8 +46,40 @@ def EllipticFourierCartanCutoffStatement : Prop :=
           ∀ n : ℕ, (∫ q in C n, h q ∂ν) = (∫ q in C (min n d), h q ∂ν) ∧
             ‖∫ q in C n, h q ∂ν‖ ≤ ∫ q in C d, ‖h q‖ ∂ν
 
+/-- The Cartan cutoff also applies to a continuous weight on the central quotient
+that is invariant under right shifts by an open identity neighborhood. -/
+def EllipticFourierWeightedCartanCutoffStatement : Prop :=
+  ∀ (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F] [CharZero F]
+    (A : Type v) [Ring A] [Nontrivial A] [Algebra F A] [FiniteDimensional F A]
+    [IsSemisimpleRing A] [TopologicalSpace A] [IsModuleTopology F A] [MeasurableSpace A] [BorelSpace A],
+    letI : NontriviallyNormedField F := LocalGalois.localNormedField F
+    letI : CompleteSpace F := LocalGalois.localNormedField_complete F
+    letI : IsUltrametricDist F := LocalGalois.localNormedField_ultrametric F
+    letI : NormedRing A := leftRegularNormedRing (Module.finBasis F A)
+    letI : NormedAlgebra F A := leftRegularNormedAlgebra (Module.finBasis F A)
+    letI : ProperSpace F := ProperSpace.of_nontriviallyNormedField_of_weaklyLocallyCompactSpace F
+    letI : ProperSpace A := FiniteDimensional.proper F A
+    let Q := Aˣ ⧸ Subgroup.center Aˣ
+    let C := unitQuotientNormExhaustion (Subgroup.center Aˣ)
+    ∀ [MeasurableSpace Q] [BorelSpace Q] (ν : Measure Q) [ν.IsHaarMeasure]
+      (w : Q → ℂ), Continuous w →
+      ∀ V : Set Aˣ, IsOpen V → (1 : Aˣ) ∈ V →
+      (∀ (q : Q) (t : Aˣ), t ∈ V → w (q * (t : Q)) = w q) →
+      ∀ (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B)
+      (μ : AdditiveHaarMeasure A) (g : SchwartzBruhat A),
+      support (g : A → ℂ) ⊆ {y | IsEllipticElement y} →
+      let f := pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g
+      ∀ x ∈ regularSet F A, ∀ K : Set A, IsCompact K →
+      ∃ (M : ℝ) (N : ℕ), 1 ≤ M ∧ ∀ y ∈ K, y ∈ regularSet F A → Commute x y →
+        ∀ Y ∈ K, (∃ a : Aˣ, conjugationHomeomorph a y = Y) →
+          let d := ⌈M * (max 1 ‖adjointEta F y‖⁻¹) ^ N⌉₊
+          let h (q : Q) := w q * f (centralQuotientConjugation F q Y)
+          ∀ n : ℕ, (∫ q in C n, h q ∂ν) = (∫ q in C (min n d), h q ∂ν) ∧
+            ‖∫ q in C n, h q ∂ν‖ ≤ ∫ q in C d, ‖h q‖ ∂ν
+
 set_option maxHeartbeats 850000 in
-theorem ellipticFourierCartanCutoff : EllipticFourierCartanCutoffStatement.{u, v} := by
+theorem ellipticFourierWeightedCartanCutoff : EllipticFourierWeightedCartanCutoffStatement.{u, v} := by
   classical
   intro F _ _ _ _ _ A _ _ _ _ _ _ _ _ _
   let : NontriviallyNormedField F := LocalGalois.localNormedField F
@@ -59,7 +91,7 @@ theorem ellipticFourierCartanCutoff : EllipticFourierCartanCutoffStatement.{u, v
   let : ProperSpace F := ProperSpace.of_nontriviallyNormedField_of_weaklyLocallyCompactSpace F
   let : ProperSpace A := FiniteDimensional.proper F A
   let : IsUltrametricDist A := leftRegularNormedRing_ultrametric b
-  intro Q C _ _ ν _ ψ B hB μ g hg f x hx K hK
+  intro Q C _ _ ν _ W hW V hV hVOne hWShift ψ B hB μ g hg f x hx K hK
   have : Nonempty (Fin (Module.finrank F A)) :=
     Fin.pos_iff_nonempty.mp (Module.finrank_pos (R := F) (M := A))
   have hSize (u : Aˣ) : Langlands.Archimedean.unitHeight u = glNorm (leftRegularUnitMatrix b u) := by
@@ -121,8 +153,9 @@ theorem ellipticFourierCartanCutoff : EllipticFourierCartanCutoffStatement.{u, v
     have hzReg : (z : A) ∈ regularSet F A := hz ▸ hy
     simpa only [f, conjugationHomeomorph_mul, conjugationHomeomorph_apply (upperCornerUnit F he _)⁻¹,
       inv_inv] using ellipticFourierUpperFiber F A e he hne ψ B hB μ σ g hg a z hzReg
-  obtain ⟨U, hU, hSmall, M, N, P, hM, hSupport⟩ := cartanAverageSupport F hp π hπ YK hYK f
-    (M₀ * Tcap) N₀ (one_le_mul_of_one_le_of_one_le hM₀ hTcap) hFactor hCusp
+  obtain ⟨U, hU, hUV, hSmall, M, N, P, hM, hSupport⟩ :=
+    cartanAverageSupportIn F hp V hV hVOne π hπ YK hYK f
+      (M₀ * Tcap) N₀ (one_le_mul_of_one_le_of_one_le hM₀ hTcap) hFactor hCusp
   refine ⟨M * M₀ ^ P, N + N₀ * P, one_le_mul_of_one_le_of_one_le hM (one_le_pow₀ hM₀), ?_⟩
   intro y hy hyReg hxy Y hY hConj d h n
   obtain ⟨u, hu⟩ := hConj
@@ -152,9 +185,11 @@ theorem ellipticFourierCartanCutoff : EllipticFourierCartanCutoffStatement.{u, v
   have : σ.IsMulRightInvariant := inferInstanceAs (normalizedHaar H).IsMulRightInvariant
   let t (k : H) := w * (k : Aˣ) * w⁻¹
   have ht : Continuous t := (continuous_const.mul continuous_subtype_val).mul continuous_const
-  have hh : Continuous h :=
+  let h₀ (q : Q) := f (centralQuotientConjugation F q Y)
+  have hh₀ : Continuous h₀ :=
     f.continuous.comp ((continuous_centralQuotientConjugation F).comp
       (continuous_id.prodMk continuous_const))
+  have hh : Continuous h := hW.mul hh₀
   have hRad : M * radius y ^ N * Langlands.Archimedean.unitHeight w ^ P ≤ (d : ℝ) := calc
     _ ≤ M * radius y ^ N * (M₀ * radius y ^ N₀) ^ P :=
       mul_le_mul_of_nonneg_left (pow_le_pow_left₀
@@ -163,11 +198,11 @@ theorem ellipticFourierCartanCutoff : EllipticFourierCartanCutoffStatement.{u, v
       rw [mul_pow, pow_add, pow_mul]
       ring
     _ ≤ _ := Nat.le_ceil _
-  have hAvg (q : Q) (hq : q ∉ C d) : (∫ k, h (q * (t k : Q)) ∂σ) = 0 := by
+  have hAvg₀ (q : Q) (hq : q ∉ C d) : (∫ k, h₀ (q * (t k : Q)) ∂σ) = 0 := by
     obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective q
-    have hEq (k : H) : h ((a : Q) * (t k : Q)) =
+    have hEq (k : H) : h₀ ((a : Q) * (t k : Q)) =
         f (conjugationHomeomorph (a * w * (k : Aˣ)) y) := by
-      dsimp only [h]
+      dsimp only [h₀]
       rw [← QuotientGroup.mk_mul, ← hwY]
       change f (conjugationHomeomorph (a * t k) (conjugationHomeomorph w y)) = _
       rw [← conjugationHomeomorph_mul]
@@ -178,6 +213,17 @@ theorem ellipticFourierCartanCutoff : EllipticFourierCartanCutoffStatement.{u, v
     obtain ⟨v, hv, hEq⟩ := hBound σ a hNonzero
     exact hq ⟨v, (show max ‖(v : A)‖ ‖((v⁻¹ : Aˣ) : A)‖ ≤
       M * radius y ^ N * Langlands.Archimedean.unitHeight w ^ P from hv).trans hRad, hEq⟩
+  have hAvg (q : Q) (hq : q ∉ C d) : (∫ k, h (q * (t k : Q)) ∂σ) = 0 := by
+    have hEq (k : H) : h (q * (t k : Q)) = W q * h₀ (q * (t k : Q)) := by
+      change W (q * (t k : Q)) * h₀ (q * (t k : Q)) = _
+      rw [hWShift q (t k) (hUV (hHconj k))]
+    simp_rw [hEq, integral_const_mul, hAvg₀ q hq, mul_zero]
   exact unitQuotientAverageCutoff A ν U hU hSmall H σ t ht hHconj h hh d hAvg n
+
+theorem ellipticFourierCartanCutoff : EllipticFourierCartanCutoffStatement.{u, v} := by
+  intro F _ _ _ _ _ A _ _ _ _ _ _ _ _ _ Q C _ _ ν _ ψ B hB μ g hg f x hx K hK
+  simpa only [one_mul] using
+    ellipticFourierWeightedCartanCutoff F A ν (fun _ => 1) continuous_const
+      univ isOpen_univ (mem_univ _) (fun _ _ _ => rfl) ψ B hB μ g hg x hx K hK
 
 end Langlands.HarmonicAnalysis.UnitConjugation

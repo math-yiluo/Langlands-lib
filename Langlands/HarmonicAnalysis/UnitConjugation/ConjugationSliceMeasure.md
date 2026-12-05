@@ -17,6 +17,12 @@ Conjugation \((a,Y)\mapsto aYa^{-1}\) pushes the measure
 positive multiple of \(\mu\) restricted to a compact open subset
 of their image.
 
+`ConjugationSliceMeasureWithinStatement` also confines the ball
+of unit coordinates to a prescribed neighborhood of \(1\) in
+\(A\). The proof intersects the product neighborhood used in the
+small-ball construction with the inverse image of that neighborhood
+under the first projection.
+
 The strict derivative at \((1,X)\) acts by
 \((T,V)\mapsto TX-XT+V\) and is onto by transversality.
 The proof uses a clopen unit neighborhood to extend the conjugation

@@ -1,0 +1,7 @@
+# Transport to a rational model of a similitude finite part
+
+The conclusion of `SimilitudeCohomologicalRationalityStatement` identifies the complexification of a rational finite part with the given complex finite part by an equivariant linear equivalence. The following deductions apply to any equivalence of that form.
+
+`isAdmissible_of_baseChangeRepresentation` descends admissibility along a field extension \(\Omega/K\). For smoothness, take an open subgroup fixing \(1\otimes v\) and apply a \(K\)-linear retraction of \(v\mapsto 1\otimes v\), using `HeckeFactorization.descent_one_tmul`. The same subgroup fixes \(v\). The isomorphism `LevelHecke.fixedVectorsBaseChangeEquiv` then identifies the scalar extension of each open subgroup's fixed space with the fixed space after extension. Finite generation descends by `Module.Finite.of_finite_tensorProduct_of_faithfullyFlat`.
+
+`admissible_and_irreducible_of_complexModel` uses the equivariant equivalence to transport irreducibility and admissibility to the complexification and then descends admissibility. For a homomorphism \(\iota:H\to G\), `intertwinerOfComplexModel` precomposes an \(H\)-intertwiner on the original complex representation with the equivalence restricted along \(\iota\). Surjectivity of the equivalence proves `intertwinerOfComplexModel_ne_zero`. Taking \(\iota\) to be the finite adelic unitary inclusion gives the map used in `nonzero_unitaryLocalIntertwiningMap_of_finite`.

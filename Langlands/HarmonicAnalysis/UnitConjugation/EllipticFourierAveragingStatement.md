@@ -43,3 +43,15 @@ of commutation and the regular and elliptic predicates.
 Theorem 1.18 also asserts local constancy on the regular set.
 The proposition here concerns absolute convergence and the
 locally integrable density.
+
+`EllipticFourierWeightedAveragingStatement` inserts a continuous complex
+weight \(w(q)\) of norm at most one into the inner kernel. It assumes
+\(w(qt)=w(q)\) for every \(q\) and for \(t\) in some open identity
+neighborhood of \(A^\times\), acting through the quotient. Both
+absolute integrability of the scalar kernel and existence of a locally
+integrable density hold for the resulting average. The weighted statement
+extends the compact averaging argument underlying Theorem 1.18. The compact
+averaging group can be chosen inside the identity neighborhood so that the
+weight is constant along the average. A clopen subset of the central
+quotient that is stable under these right shifts gives such a weight
+through its indicator.

@@ -106,8 +106,43 @@ def EllipticFourierCartanDominationStatement : Prop :=
             ‖avg n Y‖ ≤ M * (1 + |Real.log (absE (adjointEta F Y)).toReal|) ^ m /
               Real.sqrt (absE (adjointEta F Y)).toReal
 
+/-- The logarithmic Cartan majorant for elliptic Fourier truncations also
+dominates a continuous weight of norm at most one fixed by small right shifts. -/
+def EllipticFourierWeightedCartanDominationStatement : Prop :=
+  NormalizedCartanOrbitalBoundStatement.{u, v} →
+  ∀ (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F] [CharZero F]
+    (A : Type v) [Ring A] [Nontrivial A] [Algebra F A] [FiniteDimensional F A]
+    [IsSemisimpleRing A] [TopologicalSpace A] [IsModuleTopology F A] [MeasurableSpace A] [BorelSpace A],
+    letI : NontriviallyNormedField F := LocalGalois.localNormedField F
+    letI : CompleteSpace F := LocalGalois.localNormedField_complete F
+    letI : IsUltrametricDist F := LocalGalois.localNormedField_ultrametric F
+    letI : NormedRing A := leftRegularNormedRing (Module.finBasis F A)
+    letI : NormedAlgebra F A := leftRegularNormedAlgebra (Module.finBasis F A)
+    letI : ProperSpace F := ProperSpace.of_nontriviallyNormedField_of_weaklyLocallyCompactSpace F
+    letI : ProperSpace A := FiniteDimensional.proper F A
+    let Q := Aˣ ⧸ Subgroup.center Aˣ
+    let D := unitQuotientNormExhaustion (Subgroup.center Aˣ)
+    ∀ [MeasurableSpace Q] [BorelSpace Q] (ν : Measure Q) [ν.IsHaarMeasure]
+      (w : Q → ℂ), Continuous w → (∀ q, ‖w q‖ ≤ 1) →
+      ∀ V : Set Aˣ, IsOpen V → (1 : Aˣ) ∈ V →
+      (∀ (q : Q) (t : Aˣ), t ∈ V → w (q * (t : Q)) = w q) →
+      ∀ (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B)
+      (μ : AdditiveHaarMeasure A) (g : SchwartzBruhat A),
+      support (g : A → ℂ) ⊆ {y | IsEllipticElement y} →
+      let f := pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g
+      let avg (n : ℕ) (Y : A) :=
+        ∫ q in D n, w q * f (centralQuotientConjugation F q Y) ∂ν
+      ∀ x ∈ regularSet F A, ∀ K : Set A, IsCompact K →
+      ∃ (M : ℝ) (m : ℕ), 0 ≤ M ∧ ∀ y ∈ K, y ∈ regularSet F A → Commute x y →
+        ∀ Y ∈ K, (∃ a : Aˣ, conjugationHomeomorph a y = Y) →
+          ∃ d : ℕ, ∀ n : ℕ, avg n Y = avg (min n d) Y ∧
+            ‖avg n Y‖ ≤ M * (1 + |Real.log (absE (adjointEta F Y)).toReal|) ^ m /
+              Real.sqrt (absE (adjointEta F Y)).toReal
+
 set_option maxHeartbeats 1100000 in
-theorem ellipticFourierCartanDomination : EllipticFourierCartanDominationStatement.{u, v} := by
+theorem ellipticFourierWeightedCartanDomination :
+    EllipticFourierWeightedCartanDominationStatement.{u, v} := by
   classical
   intro hNorm F _ _ _ _ _ A _ _ _ _ _ _ _ _ _
   let : NontriviallyNormedField F := LocalGalois.localNormedField F
@@ -118,7 +153,7 @@ theorem ellipticFourierCartanDomination : EllipticFourierCartanDominationStateme
   let : NormedAlgebra F A := leftRegularNormedAlgebra basis
   let : ProperSpace F := ProperSpace.of_nontriviallyNormedField_of_weaklyLocallyCompactSpace F
   let : ProperSpace A := FiniteDimensional.proper F A
-  intro Q D _ _ ν _ ψ B hB μ g hg f avg x hx K hK
+  intro Q D _ _ ν _ W hW hWNorm V hV hVOne hWShift ψ B hB μ g hg f avg x hx K hK
   have : Nonempty (Fin (Module.finrank F A)) :=
     Fin.pos_iff_nonempty.mp (Module.finrank_pos (R := F) (M := A))
   have hSize (w : Aˣ) : Langlands.Archimedean.unitHeight w = glNorm (leftRegularUnitMatrix basis w) := by
@@ -166,7 +201,8 @@ theorem ellipticFourierCartanDomination : EllipticFourierCartanDominationStateme
     rw [hEq, map_mul_left_eq_self]
   obtain ⟨νH, hνH⟩ := compatibleMeasureExists H hH μG μH
   obtain ⟨R, m, hR, hPos⟩ := cartanPositiveCutoffLogBound hNorm F A x hx hC μG μH νH hνH ν f
-  obtain ⟨M₀, N, hM₀, hCut⟩ := ellipticFourierCartanCutoff F A ν ψ B hB μ g hg x hx K hK
+  obtain ⟨M₀, N, hM₀, hCut⟩ :=
+    ellipticFourierWeightedCartanCutoff F A ν W hW V hV hVOne hWShift ψ B hB μ g hg x hx K hK
   obtain ⟨L, P, hL, hHeight⟩ := cartanConjugatorHeight F A basis x hx K hK
   obtain ⟨_, κ, hκ, hAbs⟩ := haarAbsoluteValueComparison F
   obtain ⟨T, hT, hCalc⟩ := log_ceil_mul_bound M₀ L κ hM₀ hL hκ N P
@@ -199,9 +235,25 @@ theorem ellipticFourierCartanDomination : EllipticFourierCartanDominationStateme
     R * (1 + Real.log (((d : ℝ) * Langlands.Archimedean.unitHeight w) ^ 2)) ^ m /
       Real.sqrt (absE (adjointEta F y)).toReal at hPositive
   rw [hwY, ← hdisc] at hPositive
-  refine hPositive.trans ?_
+  have hUnweighted : IntegrableOn (fun q : Q => ‖f (centralQuotientConjugation F q Y)‖) (D d) ν :=
+    (f.continuous.comp ((continuous_centralQuotientConjugation F).comp
+      (continuous_id.prodMk continuous_const))).norm.continuousOn.integrableOn_compact (D.isCompact d)
+  have hCompare :
+      (∫ q in D d, ‖W q * f (centralQuotientConjugation F q Y)‖ ∂ν) ≤
+        ∫ q in D d, ‖f (centralQuotientConjugation F q Y)‖ ∂ν := by
+    apply integral_mono_of_nonneg (ae_of_all _ fun _ => norm_nonneg _) hUnweighted
+    exact ae_of_all _ fun q => (norm_mul _ _).le.trans
+      (mul_le_of_le_one_left (norm_nonneg _) (hWNorm q))
+  refine hCompare.trans (hPositive.trans ?_)
   rw [mul_assoc R, ← mul_pow]
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hLog0 hLog' m) hR) (Real.sqrt_nonneg _)
+
+theorem ellipticFourierCartanDomination : EllipticFourierCartanDominationStatement.{u, v} := by
+  intro hNorm F _ _ _ _ _ A _ _ _ _ _ _ _ _ _ Q D _ _ ν _ ψ B hB μ g hg f avg x hx K hK
+  simpa only [one_mul] using
+    ellipticFourierWeightedCartanDomination hNorm F A ν (fun _ => 1) continuous_const
+      (fun _ => le_of_eq norm_one) univ isOpen_univ (mem_univ _) (fun _ _ _ => rfl)
+      ψ B hB μ g hg x hx K hK
 
 end Langlands.HarmonicAnalysis.UnitConjugation

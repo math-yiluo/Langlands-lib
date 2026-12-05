@@ -1,0 +1,3 @@
+# Integration of compact-finite derivative relations
+
+The graph of the derivative at zero of a strongly continuous one-parameter group is closed. The proof uses the equivalent integrated identity on every interval from zero. Averaging a continuous family of derivative pairs over a compact subgroup preserves this closed graph. A weight with finite left-translation span gives a compact-finite first coordinate. Density of the finite-translation weights and averaging near the identity then extend a bounded operator's derivative relation to translates of compact-finite vectors. Differentiating the conjugated operator along the one-parameter group integrates this relation.

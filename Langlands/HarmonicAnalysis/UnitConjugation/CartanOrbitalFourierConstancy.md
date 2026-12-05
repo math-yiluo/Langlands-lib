@@ -23,9 +23,18 @@ Right translation proves invariance of their distributions, and the
 orbit maps give support in the closure of one compact set's conjugation
 saturation after restricting to a compact parameter neighborhood.
 `OrbitalPolynomialConstancy` gives eventual equality on each test.
-`HoweLocalFourierConstancy` then gives simultaneous equality on Fourier
+The finite-dimensional restriction argument gives simultaneous equality on Fourier
 tests supported in \(K\). Openness of the regular set allows the
 neighborhood to consist of regular points.
+
+`SubgroupCartanOrbitalFourierConstancyStatement` assumes right invariance
+of the quotient measure under a subgroup \(\Gamma\) and Howe finiteness
+for the \(\Gamma\)-invariant distributions supported in the closure of
+each compact set's full conjugation saturation. In the proof, right
+translation by elements of \(\Gamma\) places the orbital distributions in
+this subspace. The finite-dimensional restriction argument then gives
+the same simultaneous equality in \(K\). Taking \(\Gamma=A^\times\)
+recovers `CartanOrbitalFourierConstancyStatement`.
 
 The local comparison in Harish-Chandra's *Admissible invariant
 distributions on reductive \(p\)-adic groups* uses the quotient by the

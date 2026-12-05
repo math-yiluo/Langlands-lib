@@ -26,6 +26,16 @@ local notation "J" => signatureMatrix (r + 1) r
 local notation "last" => Fin.last r
 local notation "σ" => harrisArchimedeanInvolution (r + 1) I d
 
+/-- The squared Euclidean norm `∑ᵢ |zᵢ|²` on `ℂ^r`. -/
+def harrisBallNormSq (z : Fin r → ℂ) : ℝ :=
+  ∑ i, Complex.normSq (z i)
+
+theorem harrisBallNormSq_nonneg (z : V) : 0 ≤ harrisBallNormSq z :=
+  Finset.sum_nonneg fun i _ => Complex.normSq_nonneg (z i)
+
+theorem continuous_harrisBallNormSq : Continuous (harrisBallNormSq : V → ℝ) :=
+  continuous_finsetSum _ fun i _ => Complex.continuous_normSq.comp (continuous_apply i)
+
 /-- The open complex ball of negative lines, in the coordinates `[z : 1]`. -/
 def harrisNegativeBallSet (r : ℕ) : Set (Fin r → ℂ) :=
   {z | ∑ i, Complex.normSq (z i) < 1}

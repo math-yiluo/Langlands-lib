@@ -80,13 +80,17 @@ def HoweFinitenessFromAveragesStatement (B K : Set A) (height : A → ℕ) : Pro
       ∀ T : Distribution A, IsConjugationInvariant T → T f.val = T (latticeCosetTest L hLo hLc x)) →
   FiniteDimensional ℂ ((vanishingOnLatticeCosets L hLo hLc B).map (restrictToLatticeTests L))
 
-/-- Evaluations on the finitely many cosets meeting `K` separate the restrictions.
+/-- Evaluations on the finitely many cosets meeting `K` separate the restrictions of `J`.
 A nonzero test value outside `K` or the vanishing set would force one at smaller height. -/
-theorem howeFinitenessFromAverages (B K : Set A) (height : A → ℕ) :
-    HoweFinitenessFromAveragesStatement L hLo hLc B K height := by
+theorem finiteDimensional_restrictToLatticeTests_of_decreasing_averages
+    (J : Submodule ℂ (Distribution A)) (B K : Set A) (height : A → ℕ) (hK : IsCompact K)
+    (hvanish : ∀ T ∈ J, ∀ x ∈ B, T (latticeCosetTest L hLo hLc x) = 0)
+    (hreduce : ∀ x, x ∉ B → x ∉ K →
+      ∃ f : latticeInvariantTests L,
+        support ((f.val : SchwartzBruhat A) : A → ℂ) ⊆ {y | height y < height x} ∧
+        ∀ T ∈ J, T f.val = T (latticeCosetTest L hLo hLc x)) :
+    FiniteDimensional ℂ (J.map (restrictToLatticeTests L)) := by
   classical
-  intro hK hreduce
-  let J := vanishingOnLatticeCosets L hLo hLc B
   let j := restrictToLatticeTests L
   let W := J.map j
   let Q := QuotientAddGroup.mk' L '' K
@@ -116,17 +120,16 @@ theorem howeFinitenessFromAverages (B K : Set A) (height : A → ℕ) :
     change a.val (φ (r q)) = 0 at hEval
     rw [he, ← hTa] at hEval
     exact hEval
-  obtain ⟨hTI, hTV⟩ := (mem_vanishingOnLatticeCosets L hLo hLc B T).1 hT
   have hzero (m : ℕ) : ∀ x : A, height x = m → T (latticeCosetTest L hLo hLc x) = 0 := by
     induction m using Nat.strong_induction_on with
     | h m ih =>
       intro x hm
       by_cases hxB : x ∈ B
-      · exact hTV x hxB
+      · exact hvanish T hT x hxB
       by_cases hxK : x ∈ K
       · exact hsmall x hxK
       obtain ⟨f, hf, havg⟩ := hreduce x hxB hxK
-      rw [← havg T hTI]
+      rw [← havg T hT]
       have hspan : Submodule.span ℂ (latticeCosetTest L hLo hLc '' {y | height y < height x}) ≤
           LinearMap.ker T := by
         apply Submodule.span_le.mpr
@@ -145,5 +148,16 @@ theorem howeFinitenessFromAverages (B K : Set A) (height : A → ℕ) :
   intro f
   rw [← hTa]
   exact hker f.property
+
+/-- The decreasing-averages criterion for distributions invariant under all units. -/
+theorem howeFinitenessFromAverages (B K : Set A) (height : A → ℕ) :
+    HoweFinitenessFromAveragesStatement L hLo hLc B K height := by
+  intro hK hreduce
+  refine finiteDimensional_restrictToLatticeTests_of_decreasing_averages L hLo hLc
+    (vanishingOnLatticeCosets L hLo hLc B) B K height hK
+    (fun T hT => ((mem_vanishingOnLatticeCosets L hLo hLc B T).mp hT).2) ?_
+  intro x hxB hxK
+  obtain ⟨f, hf, hT⟩ := hreduce x hxB hxK
+  exact ⟨f, hf, fun T hTJ => hT T ((mem_vanishingOnLatticeCosets L hLo hLc B T).mp hTJ).1⟩
 
 end Langlands.HarmonicAnalysis.UnitConjugation

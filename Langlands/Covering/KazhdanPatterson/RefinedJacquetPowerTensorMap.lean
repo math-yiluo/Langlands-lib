@@ -117,7 +117,7 @@ variable
 
 /-- An external tensor of restricted actions is the external tensor of the
 original actions at the coordinatewise images. -/
-private theorem external_comp_apply {ι : Type*} {Γ Γ' : ι → Type*} [∀ i, Group (Γ i)]
+theorem external_comp_apply {ι : Type*} {Γ Γ' : ι → Type*} [∀ i, Group (Γ i)]
     [∀ i, Group (Γ' i)] {V : ι → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
     (ρ : ∀ i, Representation ℂ (Γ i) (V i)) (φ : ∀ i, Γ' i →* Γ i) (g : ∀ i, Γ' i) :
     FiniteTensor.external (fun i => (ρ i).comp (φ i)) g =

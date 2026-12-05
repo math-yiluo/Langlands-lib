@@ -119,9 +119,24 @@ def ConjugationSliceMeasureStatement
             ((μ.restrict (closedBall (1 : A) r)).prod (νC.restrict (closedBall x r))) =
             c • μ.restrict B
 
-theorem conjugationSliceMeasure : ConjugationSliceMeasureStatement F A := by
+/-- The unit coordinates in the conjugation chart can be confined to a
+prescribed neighborhood of the identity. -/
+def ConjugationSliceMeasureWithinStatement : Prop :=
+  ∀ (C : Submodule F A) (x : C) (U : Set C), U ∈ 𝓝 x →
+    ∀ N : Set A, N ∈ 𝓝 (1 : A) →
+    LinearMap.range (adjointEndomorphism F (x : A)) ⊔ C = ⊤ →
+    ∀ (μ : Measure A) [μ.IsAddHaarMeasure] (νC : Measure C) [νC.IsAddHaarMeasure],
+      ∃ r : ℝ, 0 < r ∧ closedBall (1 : A) r ⊆ {a | IsUnit a} ∧
+        closedBall (1 : A) r ⊆ N ∧ closedBall x r ⊆ U ∧
+        ∃ (B : Set A) (c : ℝ≥0), IsCompact B ∧ IsOpen B ∧ 0 < c ∧
+          B ⊆ sliceConjugation F A C '' (closedBall (1 : A) r ×ˢ closedBall x r) ∧
+          Measure.map (sliceConjugation F A C)
+            ((μ.restrict (closedBall (1 : A) r)).prod (νC.restrict (closedBall x r))) =
+            c • μ.restrict B
+
+theorem conjugationSliceMeasureWithin : ConjugationSliceMeasureWithinStatement F A := by
   classical
-  intro C x U hU htrans μ _ νC _
+  intro C x U hU N hN htrans μ _ νC _
   have : ProperSpace A := FiniteDimensional.proper F A
   have : ProperSpace C := FiniteDimensional.proper F C
   have : CompleteSpace A := FiniteDimensional.complete F A
@@ -182,8 +197,10 @@ theorem conjugationSliceMeasure : ConjugationSliceMeasureStatement F A := by
   obtain ⟨D, hD', hs⟩ := hSurj
   let m := μ.prod νC
   have : m.IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
-  let S := W ∩ Prod.snd ⁻¹' U
-  have hS : S ∈ 𝓝 p₀ := inter_mem (hW.2.mem_nhds hp₀) (continuous_snd.continuousAt hU)
+  let S := W ∩ (Prod.fst ⁻¹' N ∩ Prod.snd ⁻¹' U)
+  have hS : S ∈ 𝓝 p₀ :=
+    inter_mem (hW.2.mem_nhds hp₀) (inter_mem (continuous_fst.continuousAt hN)
+      (continuous_snd.continuousAt hU))
   obtain ⟨r, hr, hrS, B, c, hBc, hBo, hc, hsub, hmap⟩ :=
     map_small_ball_of_strictSubmersion m μ Φ hΦ p₀ D hD' hs S hS
   have hball : closedBall p₀ r = closedBall (1 : A) r ×ˢ closedBall x r :=
@@ -191,17 +208,16 @@ theorem conjugationSliceMeasure : ConjugationSliceMeasureStatement F A := by
   have heq (p : A × C) (hp : p ∈ closedBall p₀ r) :
       Φ p = sliceConjugation F A C p :=
     piecewise_eq_of_mem W _ _ (hrS hp).1
-  refine ⟨r, hr, ?_, ?_, B, c, hBc, hBo, hc, ?_, ?_⟩
-  · intro a' ha
-    have hp : (a', x) ∈ closedBall p₀ r := by
-      rw [hball]
-      exact ⟨ha, mem_closedBall_self hr.le⟩
-    exact hKunit (hrS hp).1
+  have hfst {a' : A} (ha : a' ∈ closedBall (1 : A) r) : (a', x) ∈ closedBall p₀ r := by
+    rw [hball]
+    exact ⟨ha, mem_closedBall_self hr.le⟩
+  refine ⟨r, hr, fun a' ha => hKunit (hrS (hfst ha)).1,
+    fun a' ha => (hrS (hfst ha)).2.1, ?_, B, c, hBc, hBo, hc, ?_, ?_⟩
   · intro y hy
     have hp : ((1 : A), y) ∈ closedBall p₀ r := by
       rw [hball]
       exact ⟨mem_closedBall_self hr.le, hy⟩
-    exact (hrS hp).2
+    exact (hrS hp).2.2
   · intro a' ha
     obtain ⟨p, hp, rfl⟩ := hsub ha
     exact ⟨p, hball ▸ hp, (heq p hp).symm⟩
@@ -212,5 +228,11 @@ theorem conjugationSliceMeasure : ConjugationSliceMeasureStatement F A := by
     apply Measure.map_congr
     filter_upwards [ae_restrict_mem isClosed_closedBall.measurableSet] with p hp
     exact (heq p hp).symm
+
+theorem conjugationSliceMeasure : ConjugationSliceMeasureStatement F A := by
+  intro C x U hU htrans μ _ νC _
+  obtain ⟨r, hr, hunit, _, hU', B, c, hB, hBo, hc, hsub, hmap⟩ :=
+    conjugationSliceMeasureWithin F A C x U hU univ Filter.univ_mem htrans μ νC
+  exact ⟨r, hr, hunit, hU', B, c, hB, hBo, hc, hsub, hmap⟩
 
 end Langlands.HarmonicAnalysis.UnitConjugation

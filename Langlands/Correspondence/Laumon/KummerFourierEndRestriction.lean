@@ -34,7 +34,8 @@ local notation "Λ" => Profinite.padicAlgClRingObj ℓ
 local notation "j" => puncturedLineInclusion k
 local notation "J" => rightDerivedLowerShriekOfCompactification Λ (Compactification.ofIsOpenImmersion j)
 
-private def puncturedEndPullback_extensionIso (e : FourierEnd)
+/-- Pulling the extension by zero from the multiplicative group to a punctured end gives the pullback along its factorization through the multiplicative group. -/
+def puncturedEndExtensionIso (e : FourierEnd)
     (M : DerivedCategory (Mod (Sheaf (Scheme.ProEt.topology (gmOpen k)) Ab.{u + 1})
       (condensedRingObj Λ (gmOpen k)))) :
     L((puncturedEndToLine k e)^*⟦Λ⟧).obj ((J).obj M) ≅
@@ -70,7 +71,7 @@ def arithmeticKummerFourierEndIso (e : FourierEnd) (χ : AddChar (ZMod n) (Padic
     (endKummerSheaf k ℓ n hζ₀ e (χ⁻¹ ^ e.coordinateExponent))).obj
   let ek : H.obj ((shiftFunctor _ (1 : ℤ)).obj D) ≅ (shiftFunctor _ (1 : ℤ)).obj V :=
     (H.commShiftIso (1 : ℤ)).app D ≪≫ (shiftFunctor _ (1 : ℤ)).mapIso
-      (puncturedEndPullback_extensionIso k ℓ e (K₀ χ⁻¹) ≪≫ endCoordinateKummerPullbackIso k ℓ n hζ₀ e χ⁻¹)
+      (puncturedEndExtensionIso k ℓ e (K₀ χ⁻¹) ≪≫ endCoordinateKummerPullbackIso k ℓ n hζ₀ e χ⁻¹)
   let eg : H.obj Gₐ ≅ Gη :=
     ((leftDerivedUpperStarCompOfEq Λ (puncturedEndToLine_comp_structure k e)).app G).symm
   letI : (tensorRight Gη).CommShift ℤ := DerivedCategory.commShiftTensorRight _ Gη

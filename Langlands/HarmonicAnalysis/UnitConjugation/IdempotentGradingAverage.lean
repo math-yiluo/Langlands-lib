@@ -1,7 +1,7 @@
 import Langlands.HarmonicAnalysis.UnitConjugation.OrderLevels
 import Langlands.HarmonicAnalysis.UnitConjugation.KernelFlagCommutator
 import Langlands.HarmonicAnalysis.UnitConjugation.LatticeTests
-import Langlands.HarmonicAnalysis.UnitConjugation.InvariantDistribution
+import Langlands.HarmonicAnalysis.UnitConjugation.SubgroupInvariantDistribution
 
 /-!
 # Decreasing averages of lattice coset tests near a graded nilpotent element
@@ -9,11 +9,12 @@ import Langlands.HarmonicAnalysis.UnitConjugation.InvariantDistribution
 The geometric input of Howe's finiteness theorem (Harish-Chandra's condition `C(L)`, Theorem 13.1
 of his notes) for an associative algebra: near a nilpotent `X₀` in a grading of `A` by orthogonal
 idempotents of a compact open order `R`, the indicator of a coset `x + ϖ ^ s R` of a large
-element `x` has, for every conjugation-invariant distribution, the same value as an
-`ϖ ^ s R`-invariant test supported on smaller elements (`exists_decreasing_average`). The
+element `x` has, for distributions invariant under a subgroup containing the
+conjugators used in the average, the same value as an `ϖ ^ s R`-invariant test supported
+on smaller elements (`exists_subgroup_decreasing_average`). The
 ingredients are an averaging lemma over the finitely many cosets of one lattice in another
-(`exists_conj_average`), the conjugation by the grading element `∑ ϖ ^ i e i`, and a single
-Newton step for the unit `1 - ϖ ^ h y` (`exists_unit_conj_sub_mem`).
+(`exists_subgroup_conj_average`), conjugation by the grading element `∑ ϖ ^ i e i`, and a
+single Newton step for the unit `1 - ϖ ^ h y` (`exists_unit_conj_sub_mem`).
 -/
 
 noncomputable section
@@ -52,18 +53,17 @@ private theorem quotient_isLocallyConstant' : IsLocallyConstant (QuotientAddGrou
   obtain ⟨t, ht, rfl⟩ := hy
   exact ((QuotientAddGroup.mk'_eq_mk' L).2 ⟨t, ht, rfl⟩).symm
 
-/-- **Averaging over the cosets of `L` in `x + M`.** Let `L ≤ M` be additive subgroups, `L`
-compact open and `M` compact, and let `γ` be a unit with `γ⁻¹ L γ ⊆ M`. If every invariant
-distribution takes the same value on the indicators of all cosets `y + L ⊆ x + M`, then the
-normalized indicator of `γ (x + M) γ⁻¹` is an `L`-invariant test on which every invariant
-distribution takes its value at the indicator of `x + L`. -/
-theorem exists_conj_average (M : AddSubgroup A) (hLM : L ≤ M) (hMc : IsCompact (M : Set A))
-    (γ : Aˣ) (hγ : ∀ t ∈ L, ((γ⁻¹ : Aˣ) : A) * t * γ ∈ M) (x : A)
-    (hcos : ∀ y, y - x ∈ M → ∀ T : Distribution A, IsConjugationInvariant T →
+/-- If `Γ`-invariant distributions are constant on the coset tests of `L` in `x + M`, an
+element `γ ∈ Γ` with `γ⁻¹ L γ ⊆ M` gives an equivalent `L`-invariant test by normalizing the
+indicator of `γ (x + M) γ⁻¹`. -/
+theorem exists_subgroup_conj_average (Γ : Subgroup Aˣ) (M : AddSubgroup A) (hLM : L ≤ M)
+    (hMc : IsCompact (M : Set A)) (γ : Aˣ) (hγΓ : γ ∈ Γ)
+    (hγ : ∀ t ∈ L, ((γ⁻¹ : Aˣ) : A) * t * γ ∈ M) (x : A)
+    (hcos : ∀ y, y - x ∈ M → ∀ T : Distribution A, IsSubgroupConjugationInvariant Γ T →
       T (latticeCosetTest L hLo hLc y) = T (latticeCosetTest L hLo hLc x)) :
     ∃ f : SchwartzBruhat A, f ∈ latticeInvariantTests L ∧
       (∀ z, f z ≠ 0 → ((γ⁻¹ : Aˣ) : A) * z * γ - x ∈ M) ∧
-      ∀ T : Distribution A, IsConjugationInvariant T →
+      ∀ T : Distribution A, IsSubgroupConjugationInvariant Γ T →
         T f = T (latticeCosetTest L hLo hLc x) := by
   classical
   -- the set `x + M`
@@ -129,7 +129,7 @@ theorem exists_conj_average (M : AddSubgroup A) (hLM : L ≤ M) (hMc : IsCompact
   have hN : (N : ℂ) ≠ 0 := by
     have : 0 < N := Fintype.card_pos_iff.mpr ⟨⟨π 0, ⟨0, M.zero_mem, rfl⟩⟩⟩
     exact_mod_cast this.ne'
-  have hTg : ∀ T : Distribution A, IsConjugationInvariant T →
+  have hTg : ∀ T : Distribution A, IsSubgroupConjugationInvariant Γ T →
       T g = (N : ℂ) * T (latticeCosetTest L hLo hLc x) := by
     intro T hT
     rw [hdec, map_sum]
@@ -165,8 +165,21 @@ theorem exists_conj_average (M : AddSubgroup A) (hLM : L ≤ M) (hMc : IsCompact
     exact hz rfl
   · intro T hT
     have hpull : T (Hecke.TestFunction.pullback (conjugationHomeomorph γ⁻¹) g) = T g :=
-      (isConjugationInvariant_iff T).mp hT γ⁻¹ g
+      (isSubgroupConjugationInvariant_iff Γ T).mp hT γ⁻¹ (Γ.inv_mem hγΓ) g
     rw [map_smul, hpull, hTg T hT, smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hN, one_mul]
+
+/-- Averaging over the cosets of `L` in `x + M` for distributions invariant under all units. -/
+theorem exists_conj_average (M : AddSubgroup A) (hLM : L ≤ M) (hMc : IsCompact (M : Set A))
+    (γ : Aˣ) (hγ : ∀ t ∈ L, ((γ⁻¹ : Aˣ) : A) * t * γ ∈ M) (x : A)
+    (hcos : ∀ y, y - x ∈ M → ∀ T : Distribution A, IsConjugationInvariant T →
+      T (latticeCosetTest L hLo hLc y) = T (latticeCosetTest L hLo hLc x)) :
+    ∃ f : SchwartzBruhat A, f ∈ latticeInvariantTests L ∧
+      (∀ z, f z ≠ 0 → ((γ⁻¹ : Aˣ) : A) * z * γ - x ∈ M) ∧
+      ∀ T : Distribution A, IsConjugationInvariant T →
+        T f = T (latticeCosetTest L hLo hLc x) := by
+  simpa only [isSubgroupConjugationInvariant_top_iff] using
+    exists_subgroup_conj_average L hLo hLc ⊤ M hLM hMc γ (Subgroup.mem_top _) hγ x
+      (fun y hy T hT => hcos y hy T ((isSubgroupConjugationInvariant_top_iff T).mp hT))
 
 end Averaging
 
@@ -364,15 +377,15 @@ theorem latticeCosetTest_eq_pullback_conj [IsTopologicalRing A] (L : AddSubgroup
 variable (hR : IsCompactOpenOrder F R) (hϖ : ϖ ≠ 0) (hϖ1 : valuation F ϖ < 1)
 include hR hϖ hϖ1
 
-/-- **The Newton step.** If `X y - y X = w` with `w ∈ ϖ ^ c R` and `y ∈ ϖ ^ (c - b) R`, then for
-`h` large the unit `g = 1 - ϖ ^ h y` of `R` conjugates `ϖ ^ (-h) (X + λ)` to
-`ϖ ^ (-h) (X + λ) + w` modulo `ϖ ^ s R`, provided `λ ∈ ϖ ^ (s - c + b) R`. -/
-theorem exists_unit_conj_sub_mem [IsNonarchimedeanLocalField F] [FiniteDimensional F A]
+/-- The Newton conjugator belongs to the first congruence level of the order. -/
+private theorem exists_unit_conj_sub_mem_with_congruence
+    [IsNonarchimedeanLocalField F] [FiniteDimensional F A]
     {s c b : ℤ} (hcs : c ≤ s) {X lam w y : A} (hw : w ∈ orderLevel R ϖ c)
     (hy : y ∈ orderLevel R ϖ (c - b))
     (hXy : X * y - y * X = w) (hlam : lam ∈ orderLevel R ϖ (s - c + b)) (h : ℕ)
     (hh1 : 1 ≤ (h : ℤ) + c - b) (hh2 : s ≤ (h : ℤ) + 2 * c - b) :
     ∃ g : Aˣ, (g : A) ∈ R ∧ ((g⁻¹ : Aˣ) : A) ∈ R ∧
+      (g : A) - 1 ∈ orderLevel R ϖ 1 ∧
       (g : A) * (ϖ ^ (-(h : ℤ)) • (X + lam)) * ((g⁻¹ : Aˣ) : A) -
         ϖ ^ (-(h : ℤ)) • (X + lam) - w ∈ orderLevel R ϖ s := by
   set u : A := -(ϖ ^ (h : ℤ) • y) with hu_def
@@ -382,7 +395,9 @@ theorem exists_unit_conj_sub_mem [IsNonarchimedeanLocalField F] [FiniteDimension
   have hu0 : u ∈ R := mem_orderLevel_zero.mp (orderLevel_anti hϖ hR.smul_mem hϖ1 (by omega) hu1)
   obtain ⟨v, hvR, hv1, hv2⟩ := exists_inverse_one_add hR hϖ hϖ1 hu1
   let g : Aˣ := ⟨1 + u, v, hv1, hv2⟩
-  refine ⟨g, R.add_mem R.one_mem hu0, hvR, ?_⟩
+  refine ⟨g, R.add_mem R.one_mem hu0, hvR, ?_, ?_⟩
+  · change 1 + u - 1 ∈ orderLevel R ϖ 1
+    simpa only [add_sub_cancel_left] using hu1
   change (1 + u) * (ϖ ^ (-(h : ℤ)) • (X + lam)) * v - ϖ ^ (-(h : ℤ)) • (X + lam) - w ∈ _
   set x : A := ϖ ^ (-(h : ℤ)) • (X + lam) with hx_def
   set δ : A := lam * y - y * lam with hδ_def
@@ -423,15 +438,34 @@ theorem exists_unit_conj_sub_mem [IsNonarchimedeanLocalField F] [FiniteDimension
   rw [← mul_assoc]
   exact orderLevel_anti hϖ hR.smul_mem hϖ1 (by omega) hm
 
+/-- **The Newton step.** If `X y - y X = w` with `w ∈ ϖ ^ c R` and `y ∈ ϖ ^ (c - b) R`, then for
+`h` large the unit `g = 1 - ϖ ^ h y` of `R` conjugates `ϖ ^ (-h) (X + λ)` to
+`ϖ ^ (-h) (X + λ) + w` modulo `ϖ ^ s R`, provided `λ ∈ ϖ ^ (s - c + b) R`. -/
+theorem exists_unit_conj_sub_mem [IsNonarchimedeanLocalField F] [FiniteDimensional F A]
+    {s c b : ℤ} (hcs : c ≤ s) {X lam w y : A} (hw : w ∈ orderLevel R ϖ c)
+    (hy : y ∈ orderLevel R ϖ (c - b))
+    (hXy : X * y - y * X = w) (hlam : lam ∈ orderLevel R ϖ (s - c + b)) (h : ℕ)
+    (hh1 : 1 ≤ (h : ℤ) + c - b) (hh2 : s ≤ (h : ℤ) + 2 * c - b) :
+    ∃ g : Aˣ, (g : A) ∈ R ∧ ((g⁻¹ : Aˣ) : A) ∈ R ∧
+      (g : A) * (ϖ ^ (-(h : ℤ)) • (X + lam)) * ((g⁻¹ : Aˣ) : A) -
+        ϖ ^ (-(h : ℤ)) • (X + lam) - w ∈ orderLevel R ϖ s := by
+  obtain ⟨g, hg, hgi, _, hconj⟩ :=
+    exists_unit_conj_sub_mem_with_congruence hR hϖ hϖ1 hcs hw hy hXy hlam h hh1 hh2
+  exact ⟨g, hg, hgi, hconj⟩
+
 /-- **Decreasing averages near a graded nilpotent element.** Let `e 0, …, e (m - 1)` be
 orthogonal idempotents of the order `R` with sum `1`, and let `X₀ ∈ R` satisfy
 `e i X₀ e j = 0` for `i ≤ j`, such that every `w` with `e i w e j = 0` for `i ≤ j` is a
-commutator `X₀ y - y X₀`. Then for every lattice `L = ϖ ^ s R` there are `a, t` such that for
-`h ≥ t` and `λ ∈ ϖ ^ a R` the indicator of the coset `x + L`, `x = ϖ ^ (-h) (X₀ + λ)`, has the
-same value under every conjugation-invariant distribution as an `L`-invariant test supported
-in `ϖ ^ (1 - h) R`. -/
-theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensional F A]
-    [IsTopologicalRing A] {e : ℕ → A} {m : ℕ} (heR : ∀ i, e i ∈ R)
+commutator `X₀ y - y X₀`. Assume `Γ` contains the first congruence units and the images of
+`ϖ` under monoid homomorphisms from `F` to `A`. For every lattice `L = ϖ ^ s R` there are
+`a, t` such that for `h ≥ t` and `λ ∈ ϖ ^ a R` the indicator of `x + L`,
+`x = ϖ ^ (-h) (X₀ + λ)`, has the same value under every `Γ`-invariant distribution as an
+`L`-invariant test supported in `ϖ ^ (1 - h) R`. -/
+theorem exists_subgroup_decreasing_average
+    [IsNonarchimedeanLocalField F] [FiniteDimensional F A] [IsTopologicalRing A]
+    (Γ : Subgroup Aˣ) (hΓprincipal : ∀ g : Aˣ, (g : A) - 1 ∈ orderLevel R ϖ 1 → g ∈ Γ)
+    (hΓgrading : ∀ f : F →* A, Units.map f (Units.mk0 ϖ hϖ) ∈ Γ)
+    {e : ℕ → A} {m : ℕ} (heR : ∀ i, e i ∈ R)
     (he : ∀ i, e i * e i = e i) (horth : ∀ i j, i ≠ j → e i * e j = 0)
     (hsum : ∑ i ∈ range m, e i = 1) (s : ℤ) {X₀ : A} (hX₀R : X₀ ∈ R)
     (hX₀ : ∀ i j, i ≤ j → e i * X₀ * e j = 0)
@@ -439,7 +473,7 @@ theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensio
     ∃ a t : ℕ, ∀ h : ℕ, t ≤ h → ∀ lam ∈ orderLevel R ϖ a,
       ∃ f : SchwartzBruhat A, f ∈ latticeInvariantTests (orderLevel R ϖ s) ∧
         (∀ z, f z ≠ 0 → z ∈ orderLevel R ϖ (-(h : ℤ) + 1)) ∧
-        ∀ T : Distribution A, IsConjugationInvariant T →
+        ∀ T : Distribution A, IsSubgroupConjugationInvariant Γ T →
           T f = T (latticeCosetTest (orderLevel R ϖ s) (isOpen_orderLevel hR s)
             (isCompact_orderLevel hR hϖ s) (ϖ ^ (-(h : ℤ)) • (X₀ + lam))) := by
   classical
@@ -481,6 +515,21 @@ theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensio
     dsimp only
     rw [← zpow_add₀ hϖ, neg_add_cancel, zpow_zero]
   let γu : Aˣ := ⟨γ, γ', hγγ', hγ'γ⟩
+  have hγu : γu ∈ Γ := by
+    let grade : F →* A :=
+      { toFun := fun c => idemSum e m (fun i => c ^ i)
+        map_one' := by simpa only [one_pow] using hidem1
+        map_mul' := fun c d => by
+          change idemSum e m (fun i => (c * d) ^ i) =
+            idemSum e m (fun i => c ^ i) * idemSum e m (fun i => d ^ i)
+          rw [idemSum_mul_idemSum he horth]
+          simp only [mul_pow] }
+    have heq : γu = Units.map grade (Units.mk0 ϖ hϖ) := by
+      apply Units.ext
+      change idemSum e m (fun i => ϖ ^ (i : ℤ)) = idemSum e m (fun i => ϖ ^ i)
+      simp only [zpow_natCast]
+    rw [heq]
+    exact hΓgrading grade
   have hconj : ∀ Y, γ * Y * γ' =
       ∑ i ∈ range m, ∑ j ∈ range m, ϖ ^ ((i : ℤ) - j) • (e i * Y * e j) := by
     intro Y
@@ -523,7 +572,7 @@ theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensio
   have hsm : ∀ {i j : ℕ}, i < m → j < m → (-(m : ℤ)) ≤ (j : ℤ) - i := by
     intro i j hi hj; omega
   -- all cosets in `x + M` have the same invariant values
-  have hcos : ∀ y, y - x ∈ M → ∀ T : Distribution A, IsConjugationInvariant T →
+  have hcos : ∀ y, y - x ∈ M → ∀ T : Distribution A, IsSubgroupConjugationInvariant Γ T →
       T (latticeCosetTest L hLo hLc y) = T (latticeCosetTest L hLo hLc x) := by
     intro y hy T hT
     obtain ⟨ℓ₁, h₁, ℓ₂, h₂, hyx⟩ := (hmemM _).mp hy
@@ -564,8 +613,9 @@ theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensio
     have hlam' : lam ∈ orderLevel R ϖ (s - (s - m) + b) := by
       have : s - (s - m) + b = ((m + b : ℕ) : ℤ) := by push_cast; ring
       rw [this]; exact hlam
-    obtain ⟨g, hgR, hg'R, hg⟩ := exists_unit_conj_sub_mem hR hϖ hϖ1 (s := s) (c := s - m)
-      (b := b) (by omega) hwc hσw (hσ w hwn) hlam' h (by omega) (by omega)
+    obtain ⟨g, hgR, hg'R, hg₁, hg⟩ :=
+      exists_unit_conj_sub_mem_with_congruence hR hϖ hϖ1 (s := s) (c := s - m)
+        (b := b) (by omega) hwc hσw (hσ w hwn) hlam' h (by omega) (by omega)
     have hxy : (g : A) * x * ((g⁻¹ : Aˣ) : A) - y ∈ L := by
       have : (g : A) * x * ((g⁻¹ : Aˣ) : A) - y =
           ((g : A) * x * ((g⁻¹ : Aˣ) : A) - x - w) - (y - (x + w)) := by abel
@@ -573,9 +623,9 @@ theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensio
     rw [latticeCosetTest_eq_pullback_conj L hLo hLc g
       (fun t ht => mul_mem_orderLevel_right hϖ hg'R (mul_mem_orderLevel_left hϖ hgR ht))
       (fun t ht => mul_mem_orderLevel_right hϖ hgR (mul_mem_orderLevel_left hϖ hg'R ht)) hxy]
-    exact (isConjugationInvariant_iff T).mp hT g⁻¹ _
+    exact (isSubgroupConjugationInvariant_iff Γ T).mp hT g⁻¹ (Γ.inv_mem (hΓprincipal g hg₁)) _
   obtain ⟨f, hfL, hfsupp, hfT⟩ :=
-    exists_conj_average L hLo hLc M le_sup_left hMc γu hγL x hcos
+    exists_subgroup_conj_average L hLo hLc Γ M le_sup_left hMc γu hγu hγL x hcos
   refine ⟨f, hfL, fun z hz => ?_, hfT⟩
   have hzM := hfsupp z hz
   change γ' * z * γ - x ∈ M at hzM
@@ -613,6 +663,24 @@ theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensio
     refine doubleSum_mem_orderLevel hϖ hR.smul_mem hϖ1 heR m _ h₁ fun i j hi hj => ?_
     right; omega
   · exact orderLevel_anti hϖ hR.smul_mem hϖ1 (by omega) h₂
+
+/-- Decreasing averages near a graded nilpotent element for distributions invariant
+under all units. -/
+theorem exists_decreasing_average [IsNonarchimedeanLocalField F] [FiniteDimensional F A]
+    [IsTopologicalRing A] {e : ℕ → A} {m : ℕ} (heR : ∀ i, e i ∈ R)
+    (he : ∀ i, e i * e i = e i) (horth : ∀ i j, i ≠ j → e i * e j = 0)
+    (hsum : ∑ i ∈ range m, e i = 1) (s : ℤ) {X₀ : A} (hX₀R : X₀ ∈ R)
+    (hX₀ : ∀ i j, i ≤ j → e i * X₀ * e j = 0)
+    (hsurj : ∀ w, (∀ i j, i ≤ j → e i * w * e j = 0) → ∃ y, X₀ * y - y * X₀ = w) :
+    ∃ a t : ℕ, ∀ h : ℕ, t ≤ h → ∀ lam ∈ orderLevel R ϖ a,
+      ∃ f : SchwartzBruhat A, f ∈ latticeInvariantTests (orderLevel R ϖ s) ∧
+        (∀ z, f z ≠ 0 → z ∈ orderLevel R ϖ (-(h : ℤ) + 1)) ∧
+        ∀ T : Distribution A, IsConjugationInvariant T →
+          T f = T (latticeCosetTest (orderLevel R ϖ s) (isOpen_orderLevel hR s)
+            (isCompact_orderLevel hR hϖ s) (ϖ ^ (-(h : ℤ)) • (X₀ + lam))) := by
+  simpa only [isSubgroupConjugationInvariant_top_iff] using
+    exists_subgroup_decreasing_average hR hϖ hϖ1 ⊤ (fun _ _ => Subgroup.mem_top _)
+      (fun _ => Subgroup.mem_top _) heR he horth hsum s hX₀R hX₀ hsurj
 
 end Core
 

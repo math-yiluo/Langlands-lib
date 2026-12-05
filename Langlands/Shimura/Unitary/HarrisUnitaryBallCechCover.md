@@ -13,7 +13,7 @@ check is exactness of the Čech complex, which it takes from `ConvexCoverCechExa
 
 ## The last homogeneous coordinate
 
-* `harrisBallNormSq z = ∑ᵢ |zᵢ|²` (`harrisBallNormSq_nonneg`,
+* The squared norm from `HarrisUnitaryBall` is `harrisBallNormSq z = ∑ᵢ |zᵢ|²` (`harrisBallNormSq_nonneg`,
   `continuous_harrisBallNormSq`).
 * `harrisBallDenominator g z` is the last entry `ℓ_g(z)` of `M g (z, 1)`. By
   `harrisBallDenominator_eq` it is the affine function

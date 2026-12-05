@@ -20,23 +20,23 @@ def EllipticFourierAveragingFromNormalizedBoundStatement : Prop :=
   NormalizedCartanOrbitalBoundStatement.{u, v} → EllipticFourierAveragingStatement.{u, v}
 
 set_option maxHeartbeats 1200000 in
-theorem ellipticFourierAveragingFromNormalizedBound :
-    EllipticFourierAveragingFromNormalizedBoundStatement.{u, v} := by
+theorem ellipticFourierWeightedAveragingFromNormalizedBound
+    (hNorm : NormalizedCartanOrbitalBoundStatement.{u, v}) :
+    EllipticFourierWeightedAveragingStatement.{u, v} := by
   classical
-  intro hNorm
-  apply ellipticFourierTruncationReduction
   intro F _ _ _ _ _ A _ _ _ _ _ _ _ _
   let : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
   let Q := Aˣ ⧸ Subgroup.center Aˣ
   change ∀ [MeasurableSpace Q] [BorelSpace Q], _
-  intro _ _ ν _ ψ B hB μ X _ _ g hg
+  intro _ _ ν _ W hW hWNorm V hV hVOne hWShift ψ B hB μ X _ _ g hg
+  apply ellipticFourierWeightedTruncationReduction F A ν W hW hWNorm ψ B hB μ X g hg
   let f := pairingFourierSB ψ hB.isSymm hB.nondegenerate μ g
   have : T2Space A := t2Space_of_finiteDimensional F A
   rcases subsingleton_or_nontrivial A with hA | hA
   · have : Subsingleton Aˣ := Units.val_injective.subsingleton
     have : Subsingleton Q := QuotientGroup.mk_surjective.subsingleton
-    let a := ∫ q : Q, f (centralQuotientConjugation F q (0 : A)) ∂ν
-    have hEq (Y : A) : (∫ q : Q in univ, f (centralQuotientConjugation F q Y) ∂ν) = a := by
+    let a := ∫ q : Q, W q * f (centralQuotientConjugation F q (0 : A)) ∂ν
+    have hEq (Y : A) : (∫ q : Q in univ, W q * f (centralQuotientConjugation F q Y) ∂ν) = a := by
       rw [setIntegral_univ, Subsingleton.elim Y 0]
     have hCover : (⋃ _ : ℕ, (univ : Set Q)) = univ :=
       eq_univ_of_forall fun q => mem_iUnion.2 ⟨0, mem_univ q⟩
@@ -44,7 +44,7 @@ theorem ellipticFourierAveragingFromNormalizedBound :
       fun _ => a, ?_, ?_⟩
     · filter_upwards with Y
       change Tendsto (fun _ : ℕ => ∫ q : Q in univ,
-        f (centralQuotientConjugation F q Y) ∂ν) atTop (𝓝 a)
+        W q * f (centralQuotientConjugation F q Y) ∂ν) atTop (𝓝 a)
       rw [hEq Y]
       exact tendsto_const_nhds
     · intro S hS
@@ -52,7 +52,7 @@ theorem ellipticFourierAveragingFromNormalizedBound :
         isFiniteMeasure_restrict.mpr hS.measure_ne_top
       refine ⟨fun _ => ‖a‖, integrable_const _, fun _ => ?_⟩
       filter_upwards with Y
-      change ‖∫ q : Q in univ, f (centralQuotientConjugation F q Y) ∂ν‖ ≤ ‖a‖
+      change ‖∫ q : Q in univ, W q * f (centralQuotientConjugation F q Y) ∂ν‖ ≤ ‖a‖
       rw [hEq Y]
   let : NontriviallyNormedField F := LocalGalois.localNormedField F
   let : CompleteSpace F := LocalGalois.localNormedField_complete F
@@ -62,7 +62,7 @@ theorem ellipticFourierAveragingFromNormalizedBound :
   let : ProperSpace F := ProperSpace.of_nontriviallyNormedField_of_weaklyLocallyCompactSpace F
   let : ProperSpace A := FiniteDimensional.proper F A
   let D := unitQuotientNormExhaustion (Subgroup.center Aˣ)
-  let T (n : ℕ) (Y : A) := ∫ q in D n, f (centralQuotientConjugation F q Y) ∂ν
+  let T (n : ℕ) (Y : A) := ∫ q in D n, W q * f (centralQuotientConjugation F q Y) ∂ν
   let Δ (Y : A) := (absE (adjointEta F Y)).toReal
   have hgE : support (g : A → ℂ) ⊆ {Y | IsEllipticElement Y} := by
     intro Y hY
@@ -97,7 +97,8 @@ theorem ellipticFourierAveragingFromNormalizedBound :
       let S' := S ∪ (Subtype.val : C i → A) '' K
       have hS' : IsCompact S' := hS.union (hK.image continuous_subtype_val)
       obtain ⟨M, m, hM, hBound⟩ :=
-        ellipticFourierCartanDomination hNorm F A ν ψ B hB μ g hgE i.val (hI _ i.property) S' hS'
+        ellipticFourierWeightedCartanDomination hNorm F A ν W hW hWNorm V hV hVOne hWShift
+          ψ B hB μ g hgE i.val (hI _ i.property) S' hS'
       refine ⟨M, m, hM, fun Y hYS hY y w hw => ?_⟩
       have hY' : conjugationHomeomorph w (y : A) ∈ S := hw ▸ hYS
       have hyS : (y : A) ∈ S' := Or.inr ⟨y, hParam y w hY', rfl⟩
@@ -143,5 +144,17 @@ theorem ellipticFourierAveragingFromNormalizedBound :
         with Y hY hYS
       obtain ⟨d, hd⟩ := hSBound Y hYS hY
       exact (hd n).2
+
+theorem ellipticFourierAveragingFromNormalizedBound :
+    EllipticFourierAveragingFromNormalizedBoundStatement.{u, v} := by
+  intro hNorm F _ _ _ _ _ A _ _ _ _ _ _ _ _
+  let : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
+  let Q := Aˣ ⧸ Subgroup.center Aˣ
+  change ∀ [MeasurableSpace Q] [BorelSpace Q], _
+  intro _ _ ν _ ψ B hB μ X hX hEll g hg
+  simpa only [one_mul] using
+    ellipticFourierWeightedAveragingFromNormalizedBound hNorm F A ν
+      (fun _ => 1) continuous_const (fun _ => le_of_eq norm_one)
+      univ isOpen_univ (mem_univ _) (fun _ _ _ => rfl) ψ B hB μ X hX hEll g hg
 
 end Langlands.HarmonicAnalysis.UnitConjugation

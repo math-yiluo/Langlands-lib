@@ -57,3 +57,5 @@ argument for the standard antidiagonal unitary form. Tits, *Reductive groups
 over local fields*, §3.3.3, gives the general Cartan decomposition with a
 special maximal compact subgroup. The calculation here uses the valuation and
 the given form and applies in any characteristic.
+
+The Iwasawa decomposition also uses `OffDiagonalOn.mul`, the coordinate `pairing` and its column identity, the isotropic completion `exists_isometry_col`, and the permutation isometries `exists_paired_perm` and `perm_isometry`.

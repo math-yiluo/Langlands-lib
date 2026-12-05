@@ -1,13 +1,15 @@
 # From dominated central quotient truncations to an elliptic Fourier density
 
-`ellipticFourierTruncationReduction` reduces
-`EllipticFourierAveragingStatement` to two estimates on an increasing
+`ellipticFourierWeightedTruncationReduction` reduces
+the weighted Fourier density assertion to two estimates on an increasing
 compact exhaustion of the central quotient. The truncated averages of
-the transformed elliptic test must converge almost everywhere, and on
+the weighted transformed elliptic test must converge almost everywhere, and on
 each compact subset of the algebra their norms must have a single
 integrable majorant independent of the truncation.
 
-The joint conjugation kernel is continuous. The truncated averages are
+The joint conjugation kernel times the weight is continuous. Absolute
+integrability of each scalar kernel follows from the unweighted
+elliptic average since the weight has norm at most one. The truncated averages are
 almost everywhere strongly measurable as integrals against finite
 restrictions of Haar measure. The almost-everywhere limit is also almost
 everywhere strongly measurable, and the compact-set bounds pass to it.
@@ -26,3 +28,5 @@ p-adic groups* (1999), §1.5, printed p. 12. The group version applies the
 same limiting argument in *Harmonic Analysis on Reductive p-adic Groups*
 (1970), Part VIII §3, printed pp. 101–103. Convergence of the truncations
 and their bounds are the hypotheses of the reduction.
+`ellipticFourierTruncationReduction` specializes to the constant weight one
+and gives the reduction for `EllipticFourierAveragingStatement`.

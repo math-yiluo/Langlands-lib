@@ -46,3 +46,5 @@ infinity. The Gauss line is pulled back from `Spec k`, and its pullback uses the
 arithmetic structure map of the punctured trait. The strong monoidal derived
 pullback and the shift comparison for the tensor product retain the shift `[1]`
 of the global formula.
+
+`puncturedEndExtensionIso` identifies the pullback of extension by zero to the punctured trait with pullback through the multiplicative group, using the open-immersion unit.

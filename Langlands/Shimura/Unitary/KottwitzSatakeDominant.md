@@ -1,0 +1,7 @@
+# Dominant representatives for the fixed cocharacter lattice
+
+Cartier's proof of the Satake isomorphism indexes the Cartan double cosets and the Weyl orbits by a common set of dominant parameters. In the CM-section coordinates, `IsDominantCocharacter` selects the tuples that decrease weakly in every factor. See Cartier, *Representations of \(p\)-adic groups: a survey*, §4.2 (printed pp. 146–148), and Borel, *Automorphic L-functions*, §6.1 (printed p. 35).
+
+`isGaloisFixedWeylElement_iff` expresses the commutation condition on Weyl elements as an equality of permutations of matrix indices. The cocharacter whose entries are the indices detects this equality. At a label crossed by the CM permutation, the equality involves reversal of the index order.
+
+`dominantSortingWeyl` sorts each tuple in decreasing order, with increasing original indices within each block of equal entries. Complementing the entries by the multiplier and reversing the input indices conjugates this sorting permutation by reversal. This follows from the characterization of the sort by monotonicity and its rule for equal entries. Thus the sorting permutations of a fixed cocharacter satisfy the commutation condition. `exists_weylAct_dominant` supplies a fixed dominant representative in the relative Weyl orbit. `weylAct_eq_of_dominant` proves uniqueness even under the absolute Weyl action, since two decreasing arrangements of the same tuple agree.

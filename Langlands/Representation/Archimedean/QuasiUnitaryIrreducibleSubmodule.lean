@@ -1,0 +1,207 @@
+import Langlands.Representation.Archimedean.GKModule
+import Langlands.Automorphic.CuspidalArchimedeanGenericComponentReduction
+
+/-! # Irreducible submodules of quasi-unitary `(𝔤, K)`-modules
+
+Let `V` be a complex inner-product space with a representation `ρ` of a group `K` and a Lie
+action `π` of a complex Lie algebra `L`, such that every vector is `K`-finite, each `ρ(k)`
+multiplies the inner product by a constant, and the elements of a spanning set of `L` are
+skew-adjoint up to a scalar. If some matrix representation `τ` of `K` has a nonzero,
+finite-dimensional space of `K`-intertwiners into `V`, then `V` has an irreducible
+`(ρ, π)`-stable subspace. -/
+
+noncomputable section
+
+open scoped InnerProductSpace Matrix
+
+set_option autoImplicit false
+
+namespace Langlands.Archimedean
+
+open Langlands.Automorphic
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+section QuasiUnitary
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
+  {K : Type*} [Group K] {L : Type*} [LieRing L] [LieAlgebra ℂ L]
+  (ρ : Representation ℂ K V) (π : L →ₗ⁅ℂ⁆ Module.End ℂ V)
+
+/-- The `K`-intertwiners from `τ` to `ρ` with values in the subspace `U`. -/
+def intertwinersInto (d : ℕ) (τ : K →* Matrix (Fin d) (Fin d) ℂ) (U : Submodule ℂ V) :
+    Submodule ℂ ((Fin d → ℂ) →ₗ[ℂ] V) where
+  carrier := {T | T ∈ gkIntertwiners ρ d τ ∧ ∀ x, T x ∈ U}
+  zero_mem' := ⟨(gkIntertwiners ρ d τ).zero_mem, fun _ => U.zero_mem⟩
+  add_mem' := fun hS hT =>
+    ⟨(gkIntertwiners ρ d τ).add_mem hS.1 hT.1, fun x => U.add_mem (hS.2 x) (hT.2 x)⟩
+  smul_mem' := fun c _ hT =>
+    ⟨(gkIntertwiners ρ d τ).smul_mem c hT.1, fun x => U.smul_mem c (hT.2 x)⟩
+
+variable {ρ}
+
+/-- If every `ρ(k)` multiplies the inner product by a constant, then `ρ(k)` maps a vector
+orthogonal to a `ρ`-stable subspace `M` to a vector orthogonal to `M`. -/
+theorem inner_apply_eq_zero_of_forall_inner_eq_zero
+    (hρ : ∀ k, ∃ c : ℂ, ∀ u w, ⟪ρ k u, ρ k w⟫_ℂ = c * ⟪u, w⟫_ℂ)
+    {M : Submodule ℂ V} (hM : ∀ k, ∀ m ∈ M, ρ k m ∈ M) (k : K) {w : V}
+    (hw : ∀ m ∈ M, ⟪w, m⟫_ℂ = 0) (m : V) (hm : m ∈ M) : ⟪ρ k w, m⟫_ℂ = 0 := by
+  obtain ⟨c, hc⟩ := hρ k
+  have hm' : m = ρ k (ρ k⁻¹ m) := by
+    rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
+  rw [hm', hc, hw _ (hM _ _ hm), mul_zero]
+
+/-- The orthogonal projection onto a `ρ`-stable subspace commutes with `ρ` when every `ρ(k)`
+multiplies the inner product by a constant. -/
+theorem starProjection_apply_comm
+    (hρ : ∀ k, ∃ c : ℂ, ∀ u w, ⟪ρ k u, ρ k w⟫_ℂ = c * ⟪u, w⟫_ℂ)
+    {M : Submodule ℂ V} [M.HasOrthogonalProjection] (hM : ∀ k, ∀ m ∈ M, ρ k m ∈ M)
+    (k : K) (y : V) : M.starProjection (ρ k y) = ρ k (M.starProjection y) := by
+  refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero
+    (hM k _ (M.starProjection_apply_mem y)) fun m hm => ?_
+  rw [← map_sub]
+  exact inner_apply_eq_zero_of_forall_inner_eq_zero hρ hM k
+    (fun m' hm' => Submodule.starProjection_inner_eq_zero y m' hm') m hm
+
+/-- **Irreducible stable subspaces of quasi-unitary `(𝔤, K)`-modules.** Suppose that every
+vector of `V` is `K`-finite, that each `ρ(k)` multiplies the inner product by a constant,
+and that every element `X` of a spanning set `S` of `L` satisfies
+`⟪π X u, w⟫ + ⟪u, π X w⟫ = c_X ⟪u, w⟫`. If the `K`-intertwiners from some `τ` into `V` form
+a nonzero finite-dimensional space, then `V` has an irreducible `(ρ, π)`-stable subspace. -/
+theorem exists_isIrreducible_of_quasiUnitary
+    (hfin : ∀ v, FiniteVectors.IsFiniteVector ρ v)
+    (hρ : ∀ k, ∃ c : ℂ, ∀ u w, ⟪ρ k u, ρ k w⟫_ℂ = c * ⟪u, w⟫_ℂ)
+    (S : Set L) (hS : Submodule.span ℂ S = ⊤)
+    (hπ : ∀ X ∈ S, ∃ c : ℂ, ∀ u w, ⟪π X u, w⟫_ℂ + ⟪u, π X w⟫_ℂ = c * ⟪u, w⟫_ℂ)
+    {d : ℕ} {τ : K →* Matrix (Fin d) (Fin d) ℂ}
+    (hτ : FiniteDimensional ℂ (gkIntertwiners ρ d τ)) (hne : gkIntertwiners ρ d τ ≠ ⊥) :
+    ∃ W : Submodule ℂ V, PlaceComponent.IsIrreducible ρ π W := by
+  classical
+  let I := intertwinersInto ρ d τ
+  have hIle : ∀ U, I U ≤ gkIntertwiners ρ d τ := fun U T hT => hT.1
+  have hIfin : ∀ U, FiniteDimensional ℂ (I U) := fun U =>
+    Submodule.finiteDimensional_of_le (hIle U)
+  have hItop : I ⊤ = gkIntertwiners ρ d τ :=
+    le_antisymm (hIle ⊤) fun T hT => ⟨hT, fun _ => Submodule.mem_top⟩
+  have hImono : ∀ {U U' : Submodule ℂ V}, U ≤ U' → I U ≤ I U' :=
+    fun h T hT => ⟨hT.1, fun x => h (hT.2 x)⟩
+  -- a stable subspace with the least positive number of intertwiners
+  have hex : ∃ m, ∃ U : Submodule ℂ V, PlaceComponent.IsStable ρ π U ∧ I U ≠ ⊥ ∧
+      Module.finrank ℂ (I U) = m :=
+    ⟨_, ⊤, ⟨fun _ _ _ => Submodule.mem_top, fun _ _ _ => Submodule.mem_top⟩,
+      hItop ▸ hne, rfl⟩
+  obtain ⟨U₀, hU₀s, hU₀ne, hU₀m⟩ := Nat.find_spec hex
+  have hmin : ∀ U, PlaceComponent.IsStable ρ π U → I U ≠ ⊥ →
+      Module.finrank ℂ (I U₀) ≤ Module.finrank ℂ (I U) := by
+    intro U hU hUne
+    rw [hU₀m]
+    exact Nat.find_min' hex ⟨U, hU, hUne, rfl⟩
+  -- the stable subspace generated by the images of these intertwiners
+  let 𝒲 : Set (Submodule ℂ V) :=
+    {W | PlaceComponent.IsStable ρ π W ∧ ∀ T ∈ I U₀, ∀ x, T x ∈ W}
+  let U₁ := sInf 𝒲
+  have hU₁s : PlaceComponent.IsStable ρ π U₁ := by
+    refine ⟨fun k x hx => ?_, fun X x hx => ?_⟩
+    · rw [Submodule.mem_sInf] at hx ⊢
+      exact fun W hW => hW.1.1 k x (hx W hW)
+    · rw [Submodule.mem_sInf] at hx ⊢
+      exact fun W hW => hW.1.2 X x (hx W hW)
+  have hU₁T : ∀ T ∈ I U₀, ∀ x, T x ∈ U₁ := fun T hT x => by
+    rw [Submodule.mem_sInf]
+    exact fun W hW => hW.2 T hT x
+  have hU₁le : ∀ W, PlaceComponent.IsStable ρ π W → (∀ T ∈ I U₀, ∀ x, T x ∈ W) → U₁ ≤ W :=
+    fun W hW hT => sInf_le ⟨hW, hT⟩
+  have hU₁U₀ : U₁ ≤ U₀ := hU₁le U₀ hU₀s fun T hT x => hT.2 x
+  have hIU₁ : I U₁ = I U₀ := le_antisymm (hImono hU₁U₀) fun T hT => ⟨hT.1, hU₁T T hT⟩
+  refine ⟨U₁, ?_, hU₁s, ?_⟩
+  · -- `U₁` is nonzero
+    obtain ⟨T, hT, hT0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hU₀ne
+    obtain ⟨x, hx⟩ : ∃ x, T x ≠ 0 := by
+      by_contra! h
+      exact hT0 (LinearMap.ext h)
+    intro h
+    have hTx := hU₁T T hT x
+    rw [h] at hTx
+    exact hx ((Submodule.mem_bot ℂ).mp hTx)
+  · intro W hWU₁ hW
+    by_cases hIW : I W = ⊥
+    · left
+      -- `W` is orthogonal to the images of the intertwiners
+      have horth : ∀ T ∈ I U₀, ∀ x, ∀ u ∈ W, ⟪u, T x⟫_ℂ = 0 := by
+        intro T hT x u hu
+        let M := FiniteVectors.orbitSpan ρ u
+        have : FiniteDimensional ℂ M := hfin u
+        have hMs : ∀ k, ∀ m ∈ M, ρ k m ∈ M := fun k m hm =>
+          (FiniteVectors.orbitSubrepresentation ρ u).apply_mem_toSubmodule k hm
+        have hMW : M ≤ W := Submodule.span_le.mpr (by
+          rintro _ ⟨k, rfl⟩
+          exact hW.1 k u hu)
+        let T' : (Fin d → ℂ) →ₗ[ℂ] V := (M.starProjection : V →L[ℂ] V).toLinearMap ∘ₗ T
+        have hT' : T' ∈ I W := by
+          refine ⟨fun k y => ?_, fun y => hMW (M.starProjection_apply_mem _)⟩
+          change M.starProjection (T (τ k *ᵥ y)) = ρ k (M.starProjection (T y))
+          rw [hT.1 k y, starProjection_apply_comm hρ hMs]
+        have h0 : T' x = 0 := by
+          rw [hIW] at hT'
+          rw [(Submodule.mem_bot ℂ).mp hT']
+          rfl
+        have hu' : M.starProjection u = u :=
+          Submodule.starProjection_eq_self_iff.mpr (FiniteVectors.self_mem_orbitSpan ρ u)
+        calc ⟪u, T x⟫_ℂ = ⟪M.starProjection u, T x⟫_ℂ := by rw [hu']
+          _ = ⟪u, M.starProjection (T x)⟫_ℂ := Submodule.inner_starProjection_left_eq_right M u _
+          _ = 0 := by
+            change ⟪u, T' x⟫_ℂ = 0
+            rw [h0, inner_zero_right]
+      -- the orthogonal complement of `W` in `U₁` is stable
+      let U₃ : Submodule ℂ V := U₁ ⊓ Wᗮ
+      have hU₃π : ∀ X ∈ S, ∀ x ∈ U₃, π X x ∈ U₃ := by
+        intro X hX x hx
+        obtain ⟨c, hc⟩ := hπ X hX
+        refine ⟨hU₁s.2 X x hx.1, (Submodule.mem_orthogonal' _ _).mpr fun u hu => ?_⟩
+        have h1 : ⟪x, u⟫_ℂ = 0 := (Submodule.mem_orthogonal' _ _).mp hx.2 u hu
+        have h2 : ⟪x, π X u⟫_ℂ = 0 := (Submodule.mem_orthogonal' _ _).mp hx.2 _ (hW.2 X u hu)
+        have h3 := hc x u
+        rw [h1, h2, mul_zero, add_zero] at h3
+        exact h3
+      let Lstab : Submodule ℂ L :=
+        { carrier := {X | ∀ x ∈ U₃, π X x ∈ U₃}
+          zero_mem' := fun x _ => by
+            rw [map_zero, LinearMap.zero_apply]
+            exact U₃.zero_mem
+          add_mem' := fun {X Y} hX hY x hx => by
+            rw [map_add, LinearMap.add_apply]
+            exact U₃.add_mem (hX x hx) (hY x hx)
+          smul_mem' := fun c X hX x hx => by
+            rw [map_smul, LinearMap.smul_apply]
+            exact U₃.smul_mem c (hX x hx) }
+      have hLstab : ∀ X, X ∈ Lstab := by
+        have h := Submodule.span_le.mpr (show S ⊆ (Lstab : Set L) from hU₃π)
+        rw [hS] at h
+        exact fun X => h Submodule.mem_top
+      have hU₃s : PlaceComponent.IsStable ρ π U₃ := by
+        refine ⟨fun k x hx => ⟨hU₁s.1 k x hx.1, (Submodule.mem_orthogonal _ _).mpr
+          fun u hu => ?_⟩, fun X x hx => hLstab X x hx⟩
+        rw [inner_eq_zero_symm]
+        exact inner_apply_eq_zero_of_forall_inner_eq_zero hρ hW.1 k
+          ((Submodule.mem_orthogonal' _ _).mp hx.2) u hu
+      have hU₁U₃ : U₁ ≤ U₃ := hU₁le U₃ hU₃s fun T hT x =>
+        ⟨hU₁T T hT x, (Submodule.mem_orthogonal _ _).mpr fun u hu => horth T hT x u hu⟩
+      rw [eq_bot_iff]
+      intro u hu
+      have h1 : ⟪u, u⟫_ℂ = 0 := (Submodule.mem_orthogonal _ _).mp (hU₁U₃ (hWU₁ hu)).2 u hu
+      rw [Submodule.mem_bot]
+      exact inner_self_eq_zero.mp h1
+    · right
+      have hle : I W ≤ I U₁ := hImono hWU₁
+      have : FiniteDimensional ℂ (I U₁) := hIfin U₁
+      have heq : I W = I U₁ :=
+        Submodule.eq_of_le_of_finrank_le hle (by rw [hIU₁]; exact hmin W hW hIW)
+      refine le_antisymm hWU₁ (hU₁le W hW fun T hT x => ?_)
+      have hT' : T ∈ I W := by
+        rw [heq, hIU₁]
+        exact hT
+      exact hT'.2 x
+
+end QuasiUnitary
+
+end Langlands.Archimedean
