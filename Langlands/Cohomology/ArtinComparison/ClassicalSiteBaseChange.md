@@ -43,3 +43,5 @@ Lemma 3.14, printed p. 118 (PDF p. 132, `milne-1980-etale-cohomology`).
 Its compatibility with base change is not stated there; it is the
 elementary consequence of the preservation of fiber products by the
 complex point functor proved here.
+
+`classicalSiteMapBaseChangeIsoOf_hom_fst` identifies the first projection of this comparison with the complex point map of the first scheme projection.

@@ -38,3 +38,5 @@ its trace there to one; on a fixed space of dimension `d` this is the operator
 `d⁻¹ · id`. The full Hecke image proved here is a derived input: it lets a
 trace argument on the Harris tower prescribe any trace-one endomorphism of the
 selected fixed space, for example a rank-one projection.
+
+`surjective_action_of_simple_of_isAlgClosed` gives the full endomorphism algebra as the image of the action on a finite-dimensional simple module.

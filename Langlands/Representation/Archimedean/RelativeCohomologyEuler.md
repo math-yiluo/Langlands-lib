@@ -1,0 +1,5 @@
+# The Euler–Poincaré characteristic of relative cohomology
+
+For finite-dimensional relative cochains with a last possible degree, the alternating sum of the cochain dimensions equals the alternating sum of the cohomology dimensions. This is the Euler–Poincaré identity for the relative complex defined in `HarishChandraPair`.
+
+The alternating differential preserves the relative cochain conditions and respects compact equivariance by covariance of the Lie algebra action. Its image lies in the next degree's cocycles because the differential squares to zero. The resulting linear map has the current cocycles as its kernel and the next coboundaries as its range. Rank-nullity and the cocycle quotient by coboundaries express each cochain dimension as the sum of one cohomology dimension and two consecutive coboundary dimensions. The coboundary terms cancel in the alternating sum. The two boundary terms vanish by the definition in degree zero and the vanishing of the cochains immediately above the range of summation.

@@ -1,0 +1,5 @@
+# Transporting inverse transfer from small local models
+
+Compatible isomorphisms of the local field and division algebra carry corresponding regular pairs to corresponding regular pairs. Pullback preserves both admissibility and irreducibility. The normalized determinant twist commutes with pullback, so essential square integrability is preserved. Pullback of the local character values then gives the Jacquet–Langlands relation on the original groups.
+
+For a field and a division algebra in arbitrary universes, the arithmetic globalization gives models in `Type` and compatible bicontinuous isomorphisms to the original pair. Transport the prescribed division representation and its unitary scalar character to the model and take a small equivalent carrier. Inverse transfer on the model supplies a split representation. Pull it back to the original field and use separability of the general linear group to realize it in the requested carrier universe. Transport the relation through the representation equivalences.

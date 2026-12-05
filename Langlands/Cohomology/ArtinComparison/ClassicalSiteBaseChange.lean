@@ -94,4 +94,18 @@ def classicalSiteMapBaseChangeIsoOf :
         MorphismProperty.Over.pullback_map_left, pullback.lift_snd, baseChangeObjIso_snd]
       exact MorphismProperty.Over.w ((classicalSiteMap Y).map ((E).map a)))
 
+/-- The first projection of the site comparison is the complex point map
+of the first scheme projection. -/
+theorem classicalSiteMapBaseChangeIsoOf_hom_fst
+    (X Y : Over (Spec (.of ℂ))) [LocallyOfFiniteType X.hom] [LocallyOfFiniteType Y.hom]
+    (f : Y ⟶ X) (V : X.left.Etale) :
+    ((classicalSiteMapBaseChangeIsoOf X Y f).hom.app V).left ≫
+      pullback.fst ((classicalSiteMap X).obj V).hom ((F).map f) =
+    (F).map (Over.homMk (pullback.fst V.hom f.left) (by
+      change pullback.fst V.hom f.left ≫ (V.hom ≫ X.hom) =
+        pullback.snd V.hom f.left ≫ Y.hom
+      rw [← Over.w f]
+      simp only [← Category.assoc, pullback.condition])) :=
+  baseChangeObjIso_fst X Y f V
+
 end Langlands.Cohomology.ArtinComparison

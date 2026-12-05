@@ -47,7 +47,8 @@ def higherDirectImage (q : ℕ) :
 def higherDirectImageZeroIso : higherDirectImage X R 0 ≅ directImage X R :=
   (directImage X R).rightDerivedZeroIsoSelf
 
-private def terminalObjectIso :
+/-- The classical site functor identifies the terminal objects of the two sites. -/
+def terminalObjectIso :
     (TopCat.LocalHomeomorphOver.opensInclusion (complexPoints X)).obj ⊤ ≅
       (classicalSiteMap X).obj (⊤_ X.left.Etale) :=
   (opensTopIsTerminal (complexPoints X)).uniqueUpToIso

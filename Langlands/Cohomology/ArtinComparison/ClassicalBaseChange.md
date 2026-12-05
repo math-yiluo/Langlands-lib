@@ -68,3 +68,5 @@ comparison theorem in J. S. Milne, *Étale Cohomology* (1980), III §3,
 discussion after Lemma 3.14, printed p. 118 (PDF p. 132,
 `milne-1980-etale-cohomology`). The proofs here are the formal arguments by
 uniqueness of adjoints described above.
+
+`directImageBaseChangeIso` is the right-adjoint base-change comparison used by `inverseImageRestrictionIso`.

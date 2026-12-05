@@ -22,3 +22,5 @@ restriction to \(U(\mathbf C)\) is exact and preserves injective sheaves.
 `higherSectionsOnEtaleObjectRestrictionIso_spatial` proves that it is
 compatible with the restriction maps along morphisms of étale objects over
 \(Y\), using `rightDerivedCompIso_hom_commutes`.
+
+`siteRestrictionDirectImageIso` identifies classical direct image followed by restriction with restriction followed by classical direct image.

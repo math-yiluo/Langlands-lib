@@ -16,6 +16,8 @@ Riemann form, as in the theorem of Lefschetz.
 
 - `ThetaForm.apply_eq_sum_repr`: for a finite basis `b` of `H.thetaSpace` and a theta function
   `f`, `f z = ∑ᵢ (b.repr f)ᵢ (b i) z`.
+- `ThetaForm.exists_embedding_with_factor`: the basis has the four embedding properties and
+  satisfies `θ(z + u) = (3 H).factor u z • θ(z)` for every period `u`.
 - `ThetaForm.exists_embedding`: for `H : ThetaForm Λ` with `Λ` a discrete full lattice, the four
   properties of the statement hold for some `N` and `θ`.
 - `complexTorusThetaEmbedding : ComplexTorusThetaEmbeddingStatement`.
@@ -27,14 +29,15 @@ Riemann form, as in the theorem of Lefschetz.
 `H(x, y) = 2 (B(x, i y) - i B(x, y))` with `B = R.realForm`. It is positive definite, and its
 imaginary part `-2 B` takes even integer values on `Λ`.
 
-`exists_embedding` works with `H₃ = 3 H` (`H.scale 3`). Its space of theta functions is finite
+`exists_embedding_with_factor` works with `H₃ = 3 H` (`H.scale 3`). Its space of theta functions is finite
 dimensional (`finiteDimensional_thetaSpace`, module
 `Langlands.AbelianScheme.ThetaFunctions.FiniteDimensional`) and nonzero
 (`exists_mem_scale_three_ne_zero`, module `Langlands.AbelianScheme.ThetaFunctions.Existence`),
 so it has dimension `N + 1` for some `N` and a basis `b` indexed by `Fin (N + 1)`
 (`Module.finBasisOfFinrankEq`). Put `θ z = (b 0 z, …, b N z)`. By `apply_eq_sum_repr`, every
 theta function `φ` of `3 H` is a fixed linear combination of the coordinates of `θ`, and so is
-its derivative.
+its derivative. The common functional equation holds coordinatewise because every basis
+function belongs to the theta space of `H₃`.
 
 1. `θ` is differentiable because each basis function is.
 2. No common zero: for each `z` some theta function of `3 H` is nonzero at `z`

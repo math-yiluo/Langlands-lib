@@ -96,23 +96,47 @@ private theorem continuous_parabolicCompactFactor (he : IsIdempotentElem e) (K :
       ⟨continuous_const.add continuous_subtype_val, continuous_const.sub continuous_subtype_val⟩
   exact (hu.comp continuous_fst).mul (continuous_subtype_val.comp continuous_snd)
 
-private theorem orbitalPoint_mul_coordinates (he : IsIdempotentElem e)
+/-- The orbit quotient point with representative `m * (1 + z) * k`, for Levi
+coordinate `[m]`, upper-corner coordinate `z`, and compact coordinate `k`. -/
+def parabolicOrbitalQuotientPoint (he : IsIdempotentElem e)
+    (X : Levi) (hX : (X : A) ∈ regularSet F A) (K : OpenSubgroup Aˣ) :
+    LeftQuotient (conjugationCentralizer X) × (Upper × K) →
+      LeftQuotient (conjugationCentralizer (X : A)) :=
+  quotientFactorizationProductMap (conjugationCentralizer (X : A))
+    (conjugationCentralizer X) (Units.map (Levi).val.toMonoidHom)
+    (conjugationCentralizerEquiv he X hX).toMulEquiv
+    (conjugationCentralizerEquiv_apply_val he X hX) (parabolicCompactFactor F he K)
+
+theorem parabolicOrbitalQuotientPoint_mk (he : IsIdempotentElem e)
+    (X : Levi) (hX : (X : A) ∈ regularSet F A) (K : OpenSubgroup Aˣ)
+    (m : Leviˣ) (z : Upper) (k : K) :
+    parabolicOrbitalQuotientPoint F he X hX K (leftQuotientMap (conjugationCentralizer X) m, z, k) =
+      leftQuotientMap (conjugationCentralizer (X : A))
+        (Units.map (Levi).val.toMonoidHom m * (upperCornerUnit F he z * k.val)) :=
+  rfl
+
+theorem continuous_parabolicOrbitalQuotientPoint (he : IsIdempotentElem e)
+    (X : Levi) (hX : (X : A) ∈ regularSet F A) (K : OpenSubgroup Aˣ) :
+    Continuous (parabolicOrbitalQuotientPoint F he X hX K) :=
+  continuous_quotientFactorizationProductMap _ _ _ _ _
+    (parabolicCompactFactor F he K) (continuous_subtype_val.units_map _)
+    (continuous_parabolicCompactFactor F he K)
+
+/-- Conjugation by the upper-corner unit becomes an additive upper-corner
+coordinate through the adjoint map of the Levi orbit point. -/
+theorem orbitalPoint_mul_coordinates (he : IsIdempotentElem e)
     (X : Levi) (hX : (X : A) ∈ regularSet F A) (K : OpenSubgroup Aˣ)
     (q : LeftQuotient (conjugationCentralizer X)) (p : Upper × K) :
-    orbitalPoint (X : A)
-      (quotientFactorizationProductMap (conjugationCentralizer (X : A))
-        (conjugationCentralizer X) (Units.map (Levi).val.toMonoidHom)
-        (conjugationCentralizerEquiv he X hX).toMulEquiv
-        (conjugationCentralizerEquiv_apply_val he X hX) (parabolicCompactFactor F he K) (q, p)) =
+    orbitalPoint (X : A) (parabolicOrbitalQuotientPoint F he X hX K (q, p)) =
       parabolicOrbitalPoint F X K (q, upperCornerAdjoint F (orbitalPoint X q) p.1, p.2) := by
   induction q using Quotient.inductionOn with
   | h m =>
-    change orbitalPoint (X : A) (quotientFactorizationProductMap _ _ _ _ _ _
-      (leftQuotientMap (conjugationCentralizer X) m, p)) =
+    change orbitalPoint (X : A) (parabolicOrbitalQuotientPoint F he X hX K
+      (leftQuotientMap (conjugationCentralizer X) m, p.1, p.2)) =
       parabolicOrbitalPoint F X K (leftQuotientMap (conjugationCentralizer X) m,
         upperCornerAdjoint F (orbitalPoint X (leftQuotientMap (conjugationCentralizer X) m)) p.1,
           p.2)
-    rw [quotientFactorizationProductMap_mk, orbitalPoint_mk]
+    rw [parabolicOrbitalQuotientPoint_mk, orbitalPoint_mk]
     let y : Levi := (m⁻¹ : Leviˣ).val * X * m.val
     let n := upperCornerUnit F he p.1
     let k := p.2.val
@@ -188,8 +212,8 @@ theorem map_parabolicOrbitalPoint (he : IsIdempotentElem e)
   have hk : Continuous k := continuous_parabolicCompactFactor F he K
   have hj : Continuous j := continuous_subtype_val.units_map _
   obtain ⟨r, _, hr, _⟩ := exists_continuous_isNormalizingFunction H hH μH
-  let Ψ := quotientFactorizationProductMap H J j E heq k
-  have hΨ : Measurable Ψ := (continuous_quotientFactorizationProductMap H J j E heq k hj hk).measurable
+  let Ψ := parabolicOrbitalQuotientPoint F he X hX K
+  have hΨ : Measurable Ψ := (continuous_parabolicOrbitalQuotientPoint F he X hX K).measurable
   have hProd : (νM.prod (μ₀.prod μK)).map Ψ = c • νG :=
     hG.map_quotientFactorizationProduct H J j E heq k hH hJ hj hk hE hM
       (μ₀.prod μK) c hc _ hr

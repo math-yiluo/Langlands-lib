@@ -22,3 +22,5 @@ The composite of direct image with étale sections in the Leray argument
 uses this identification. The classical-site morphism and its Leray
 comparison are described in J. S. Milne, *Étale Cohomology* (1980), III §3,
 after Lemma 3.14, printed p. 118 (PDF p. 132, `milne-1980-etale-cohomology`).
+
+`terminalObjectIso` gives the terminal-object comparison used to compute global sections of the direct image.

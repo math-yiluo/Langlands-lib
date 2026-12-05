@@ -36,6 +36,9 @@ extension `K/F` with `e(K/F)` invertible in `𝒪[F]`, and every `γ ∈ K^×`, 
 3. `IsMinimalOver F F⟮δ⟯ (AdjoinSimple.gen F δ)`.
 
 The same conclusion is the theorem `exists_howeFactorization`.
+`TameHoweFactorizationPowerStatement` adds an exponent `N : ℕ` invertible
+in `𝒪[F]` with `δ^N` in the image of `F` in `K`.
+The theorem `exists_howeFactorization_pow_mem_base` gives this choice.
 
 ## Proof
 
@@ -102,7 +105,7 @@ Library local field structure (`LocalField.FiniteExtension.normedField`, `valuat
 (`Langlands.BruhatTits.IntegralModels.henselianLocalRing_integer`), and `subfieldIntegerEquiv F K`
 identifies that ring with `𝔬_K`.
 
-In `exists_howeFactorization`, let `e = e(K/F)` and let `q` be the order of the residue field
+In `exists_howeFactorization_pow_mem_base`, let `e = e(K/F)` and let `q` be the order of the residue field
 of `𝔬_K`; `e` is invertible in `𝔬_K` as well. Choose prime elements `π_F` of `𝒪[F]` and `ϖ` of
 `𝔬_K`, so that `π_F = v ϖ^e` with `v` a unit. The tame uniformizer lemma gives a prime element
 `ϖ_K` with `ϖ_K^e = π_F ξ₀` and `ξ₀^{q-1} = 1`. Write `γ = u ϖ_K^a` and `u = ξ w` (Teichmüller
@@ -115,6 +118,10 @@ Let `g = gcd(a, e)`, `n = e / g` and `a' = a / g`. Then `gcd(a', n) = 1` and `a 
 In `E = F(δ)` the element `ζ = δ^n π_F^{-a'}` lies in `E`, and the generator `δ` of `F(δ)`
 generates it as an `F`-algebra (power basis). The minimality criterion applied in `F(δ)` gives
 condition 3.
+
+Since `n` divides `e`, it is invertible in `𝒪[F]`. Taking `N = n(q - 1)` gives
+`δ^N = (π_F^{a'})^{q - 1}` in `K`. This is the power relation used to
+compare root differences under the VII 1 factorization.
 
 ## Relation to the source
 

@@ -17,7 +17,8 @@ open scoped TensorProduct
 
 namespace Langlands.Shimura.LevelHecke
 
-private theorem surjective_action_of_simple_of_isAlgClosed
+/-- An algebra acting on a finite-dimensional simple module over an algebraically closed field surjects onto its endomorphisms. -/
+theorem surjective_action_of_simple_of_isAlgClosed
     {k A P : Type*} [Field k] [IsAlgClosed k] [Ring A] [Algebra k A] [AddCommGroup P]
     [Module k P] [Module A P] [IsScalarTower k A P] [IsSimpleModule A P] [Module.Finite k P] :
     Function.Surjective (Algebra.lsmul k k P (A := A)) := by

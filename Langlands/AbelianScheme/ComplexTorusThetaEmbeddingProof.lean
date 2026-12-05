@@ -29,14 +29,15 @@ theorem apply_eq_sum_repr {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ H.t
     smul_eq_mul] at h
   exact h.symm
 
-include H in
 /-- A basis `θ₀, …, θ_N` of the theta functions of `3 H` has no common zero, has proportional
-values exactly at points congruent modulo `Λ`, and separates tangent vectors. -/
-theorem exists_embedding [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
+values exactly at points congruent modulo `Λ`, and separates tangent vectors. Its coordinates
+all transform by the factor of `3 H`. -/
+theorem exists_embedding_with_factor [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
     ∃ (N : ℕ) (θ : (Fin d → ℂ) → Fin (N + 1) → ℂ),
       Differentiable ℂ θ ∧ (∀ z, θ z ≠ 0) ∧
       (∀ z w, (∃ c : ℂ, θ w = c • θ z) ↔ z - w ∈ Λ) ∧
-      ∀ (z v : Fin d → ℂ) (c : ℂ), fderiv ℂ θ z v = c • θ z → v = 0 := by
+      (∀ (z v : Fin d → ℂ) (c : ℂ), fderiv ℂ θ z v = c • θ z → v = 0) ∧
+      ∀ u ∈ Λ, ∀ z, θ (z + u) = (H.scale 3 three_ne_zero).factor u z • θ z := by
   let H₃ := H.scale 3 three_ne_zero
   have : FiniteDimensional ℂ H₃.thetaSpace := H₃.finiteDimensional_thetaSpace
   obtain ⟨φ₀, hφ₀, hφ₀0⟩ := H.exists_mem_scale_three_ne_zero 0
@@ -52,7 +53,8 @@ theorem exists_embedding [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
         H₃.factor u z * (b i : (Fin d → ℂ) → ℂ) z :=
     fun i => H₃.mem_thetaSpace.1 (b i).2
   refine ⟨N, fun z i => (b i : (Fin d → ℂ) → ℂ) z, differentiable_pi.2 fun i => (hb i).1,
-    fun z hz => ?_, fun z w => ⟨fun ⟨c, hc⟩ => ?_, fun hzw => ?_⟩, fun z v c hc => ?_⟩
+    fun z hz => ?_, fun z w => ⟨fun ⟨c, hc⟩ => ?_, fun hzw => ?_⟩, fun z v c hc => ?_,
+    fun u hu z => funext fun i => (hb i).2 u hu z⟩
   · -- No common zero.
     obtain ⟨φ, hφ, hφz⟩ := H.exists_mem_scale_three_ne_zero z
     apply hφz
@@ -97,6 +99,16 @@ theorem exists_embedding [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
     conv_lhs => rw [hφfun, hD.fderiv]
     simp only [sum_apply, smul_apply, smul_eq_mul, hi, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by ring
+
+include H in
+/-- The projective embedding properties of a theta basis. -/
+theorem exists_embedding [DiscreteTopology Λ] [IsZLattice ℝ Λ] :
+    ∃ (N : ℕ) (θ : (Fin d → ℂ) → Fin (N + 1) → ℂ),
+      Differentiable ℂ θ ∧ (∀ z, θ z ≠ 0) ∧
+      (∀ z w, (∃ c : ℂ, θ w = c • θ z) ↔ z - w ∈ Λ) ∧
+      ∀ (z v : Fin d → ℂ) (c : ℂ), fderiv ℂ θ z v = c • θ z → v = 0 := by
+  obtain ⟨N, θ, hθ, hθ0, hθΛ, hθimm, _⟩ := H.exists_embedding_with_factor
+  exact ⟨N, θ, hθ, hθ0, hθΛ, hθimm⟩
 
 end ThetaForm
 

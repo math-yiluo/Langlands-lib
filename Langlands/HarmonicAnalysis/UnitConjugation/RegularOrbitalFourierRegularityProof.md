@@ -61,6 +61,15 @@ The resulting majorant is locally integrable by the Weyl integration formula and
 local integrability of a small negative power of the discriminant on each Cartan. The
 regular set is conull, so dominated convergence gives the locally integrable density.
 
+## Elliptic subgroup orbital distributions
+
+`subgroupEllipticRegularOrbitalFourierRegularity` assumes Howe finiteness
+for an open normal subgroup of the units. It applies the normalized
+Cartan bound to the weighted Fourier average and uses
+`subgroupEllipticRegularOrbitalFourierReduction` to obtain a locally
+integrable density on the algebra. The weight restricts the comparison
+to the subgroup orbit.
+
 ## The normalized bound
 
 `normalizedCartanOrbitalBound` applies `normalizedCartanOrbitalBoundFromNilpotent` to

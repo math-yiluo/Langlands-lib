@@ -28,6 +28,13 @@ test supported on the elliptic locus converge to a locally integrable density. -
 theorem ellipticFourierAveraging : EllipticFourierAveragingStatement.{u, v} :=
   ellipticFourierAveragingFromNormalizedBound normalizedCartanOrbitalBound
 
+/-- Subgroup Howe finiteness implies local summability of the Fourier
+transforms of regular elliptic subgroup orbital distributions. -/
+theorem subgroupEllipticRegularOrbitalFourierRegularity :
+    SubgroupEllipticRegularOrbitalFourierRegularityStatement.{u, v} :=
+  subgroupEllipticRegularOrbitalFourierReduction
+    (ellipticFourierWeightedAveragingFromNormalizedBound normalizedCartanOrbitalBound)
+
 /-- **Harish-Chandra's Theorem 1.1, local summability.** The Fourier transform of the
 orbital distribution of a regular element of a finite-dimensional semisimple algebra over
 a characteristic-zero nonarchimedean local field is given by a locally integrable

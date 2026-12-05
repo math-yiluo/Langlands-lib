@@ -7,6 +7,7 @@ import Langlands.Correspondence.Laumon.FourierZeroExtensionRankAtMostOne
 import Langlands.Correspondence.Laumon.ZeroExtensionPerverseProof
 import Langlands.Correspondence.Laumon.ZeroExtensionPullbackProof
 import WeilConjectures.SixFunctors.ProEtale.ModuleObject.Derived.BoundedConstructibleMonoidalShift
+import Langlands.Correspondence.Laumon.OpenOverProperties
 
 /-!
 # The transform of `j_!F` at `∞'` from the finite-origin phase
@@ -152,29 +153,10 @@ end BaseChange
 section OpenOver
 
 /-! Instance resolution does not identify `(fourierLine k).left` with `affineLine k`, so the
-instances of the open subscheme `openOver X U` are recorded for a general `X` and applied to
+properties of the open subscheme `openOver X U` from `OpenOverProperties` are applied to
 `𝔾_m ⊆ A` below. -/
 
 variable {k : Type u} [Field k] (X : Over (Spec (.of k))) (U : X.left.Opens)
-
-private theorem openOver_locallyOfFiniteType [LocallyOfFiniteType X.hom] :
-    LocallyOfFiniteType (openOver X U).hom :=
-  inferInstance
-
-private theorem openOver_quasiCompact [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] :
-    QuasiCompact (openOver X U).hom :=
-  inferInstance
-
-private theorem openOver_isSeparated [IsSeparated X.hom] : IsSeparated (openOver X U).hom :=
-  inferInstance
-
-private theorem openOver_compactSpace [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] :
-    CompactSpace (openOver X U).left :=
-  inferInstance
-
-private theorem openOver_quasiSeparatedSpace [LocallyOfFiniteType X.hom] [QuasiCompact X.hom] :
-    QuasiSeparatedSpace (openOver X U).left :=
-  inferInstance
 
 private theorem openOverHom_isOpenImmersion : IsOpenImmersion (openOverHom X U).left :=
   inferInstance

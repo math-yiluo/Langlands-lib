@@ -18,6 +18,11 @@ the restriction \(\mu_K\) of ambient Haar on \(K\).
 \[
  (Jm,Z,k)\longmapsto k^{-1}(m^{-1}Xm+Z)k.
 \]
+
+`parabolicOrbitalQuotientPoint` sends \((Jm,z,k)\) to the ambient
+coset of \(m(1+z)k\). The identity `orbitalPoint_mul_coordinates`
+relates these quotient coordinates to `parabolicOrbitalPoint` by
+setting \(Z=(m^{-1}Xm)z-z(m^{-1}Xm)\).
 The theorem `map_parabolicOrbitalPoint` gives an additive Haar measure
 \(\nu\) on \(N\) and a positive finite scalar \(c\) such that the pushforward
 of \(\nu_M\times\nu\times\mu_K\) by this map is \(c\) times the pushforward

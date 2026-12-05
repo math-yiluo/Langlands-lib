@@ -93,17 +93,44 @@ theorem IsSmoothFiniteRank.comp_symm (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V
   · exact (mem_fixedVectors_iff (ρ := ρ)).mpr fun k hk =>
       (mem_fixedVectors_iff (ρ := ρ)).mp (hrange _) k hk.1
 
+/-- Conjugation by a linear equivalence and right composition by its inverse preserve
+smooth finite rank for the given representation. -/
+def PreservesSmoothFiniteRank (ρ : Representation ℂ Gv V) (Aρ : V ≃ₗ[ℂ] V) : Prop :=
+  (∀ ⦃y : Module.End ℂ V⦄, IsSmoothFiniteRank ρ y →
+    IsSmoothFiniteRank ρ (Aρ.toLinearMap ∘ₗ y ∘ₗ Aρ.symm.toLinearMap)) ∧
+  (∀ ⦃y : Module.End ℂ V⦄, IsSmoothFiniteRank ρ y →
+    IsSmoothFiniteRank ρ (y ∘ₗ Aρ.symm.toLinearMap))
+
+/-- A continuous group automorphism transports the compact open subgroups witnessing
+smooth finite rank. -/
+theorem preservesSmoothFiniteRank_of_groupAutomorphism (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V)
+    (hA : ∀ g x, Aρ (ρ g x) = ρ (θ g) (Aρ x)) : PreservesSmoothFiniteRank ρ Aρ := by
+  constructor
+  · intro y hy
+    exact hy.conj θ Aρ hA
+  · intro y hy
+    exact hy.comp_symm θ Aρ hA
+
+omit [IsTopologicalGroup Gv] in
+/-- Precomposing the functional of a smooth rank-one map with the inverse equivalence
+preserves smooth finite rank. -/
+theorem PreservesSmoothFiniteRank.smulRight_comp_symm {Aρ : V ≃ₗ[ℂ] V}
+    (hA : PreservesSmoothFiniteRank ρ Aρ) {ψ : Module.Dual ℂ V} {u : V}
+    (he : IsSmoothFiniteRank ρ (ψ.smulRight u)) :
+    IsSmoothFiniteRank ρ ((ψ ∘ₗ Aρ.symm.toLinearMap).smulRight u) := by
+  have heq : (ψ.smulRight u) ∘ₗ Aρ.symm.toLinearMap = (ψ ∘ₗ Aρ.symm.toLinearMap).smulRight u := by
+    ext v
+    simp [LinearMap.smulRight_apply]
+  rw [← heq]
+  exact hA.2 he
+
 /-- Twisting the functional of a smooth rank-one endomorphism `ψ ⊗ u` by the inverse of a
 twisted automorphism keeps it smooth. -/
 theorem IsSmoothFiniteRank.smulRight_comp_symm (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V)
     (hA : ∀ g x, Aρ (ρ g x) = ρ (θ g) (Aρ x)) {ψ : Module.Dual ℂ V} {u : V}
     (he : IsSmoothFiniteRank ρ (ψ.smulRight u)) :
-    IsSmoothFiniteRank ρ ((ψ ∘ₗ Aρ.symm.toLinearMap).smulRight u) := by
-  have h := he.comp_symm θ Aρ hA
-  have heq : (ψ.smulRight u) ∘ₗ Aρ.symm.toLinearMap = (ψ ∘ₗ Aρ.symm.toLinearMap).smulRight u := by
-    ext v
-    simp [LinearMap.smulRight_apply]
-  rwa [heq] at h
+    IsSmoothFiniteRank ρ ((ψ ∘ₗ Aρ.symm.toLinearMap).smulRight u) :=
+  (preservesSmoothFiniteRank_of_groupAutomorphism θ Aρ hA).smulRight_comp_symm he
 
 theorem IsSmoothFiniteRank.add {y z : Module.End ℂ V} (hy : IsSmoothFiniteRank ρ y)
     (hz : IsSmoothFiniteRank ρ z) : IsSmoothFiniteRank ρ (y + z) := by
@@ -145,14 +172,14 @@ theorem IsSmoothFiniteRank.rankOne_parts {ψ : Module.Dual ℂ V} {u : V} (hψu 
 variable (hρ : IsAdmissible ρ) (hirr : ρ.IsIrreducible) (hsep : OccurrencesSeparate π ι ρ)
 
 include hsep hirr in
-/-- **One-place trace factorization.** Let `Aρ` be a `θ`-twisted automorphism of `ρ` and `L` a
+/-- **One-place trace factorization.** Let `Aρ` preserve smooth finite rank and `L` be a
 bounded operator with `L ∘ Y z = Y (Aρ z Aρ⁻¹) ∘ L` for all smooth finite-rank `z`. Let
 `e = ψ ⊗ u` be smooth of finite rank with `ψ u = 1`, and assume `Y z ∘ L` is trace class for
 every smooth finite-rank `z` with `e ∘ z = z`. Then for smooth finite-rank `y`, with `T` the
 finite-rank endomorphism `y ∘ Aρ`, the operator `Y y ∘ L` is trace class with trace
 `tr T · tr (Y e' ∘ L)`, where `e' = (ψ ∘ Aρ⁻¹) ⊗ u`. -/
-theorem localOperator_trace (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V)
-    (hA : ∀ g x, Aρ (ρ g x) = ρ (θ g) (Aρ x)) (L : E →L[ℂ] E)
+theorem localOperator_trace_of_preservesSmoothFiniteRank (Aρ : V ≃ₗ[ℂ] V)
+    (hA : PreservesSmoothFiniteRank ρ Aρ) (L : E →L[ℂ] E)
     (hL : ∀ z, IsSmoothFiniteRank ρ z →
       L ∘L localOperator μ π ι hπnorm hcont hρ.1 z =
         localOperator μ π ι hπnorm hcont hρ.1 (Aρ.toLinearMap ∘ₗ z ∘ₗ Aρ.symm.toLinearMap) ∘L L)
@@ -185,12 +212,7 @@ theorem localOperator_trace (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V)
       fun k hk => hψinv k hk.2
   have hb : ∀ i, IsSmoothFiniteRank ρ (b i) := fun i =>
     isSmoothFiniteRank_smulRight K' hK' (hfix inf_le_right hu) (φ i) fun k hk => hφ i k hk.1
-  have he' : IsSmoothFiniteRank ρ e' := by
-    have h := he.comp_symm θ Aρ hA
-    have heq : (ψ.smulRight u) ∘ₗ Aρ.symm.toLinearMap = e' := by
-      ext v
-      simp [e', LinearMap.smulRight_apply]
-    rwa [heq] at h
+  have he' : IsSmoothFiniteRank ρ e' := hA.smulRight_comp_symm he
   have hab : ∀ i, a i * b i = (φ i).smulRight (w i) := fun i => by
     ext v
     simp [a, b, LinearMap.smulRight_apply, hψu]
@@ -204,7 +226,7 @@ theorem localOperator_trace (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V)
     ext v
     simp [a, b, c, e', LinearMap.smulRight_apply, smul_smul, mul_comm]
   have hAa : ∀ i, IsSmoothFiniteRank ρ (Aρ.toLinearMap ∘ₗ a i ∘ₗ Aρ.symm.toLinearMap) :=
-    fun i => (ha i).conj θ Aρ hA
+    fun i => hA.1 (ha i)
   -- the summands are trace class
   have hbL : ∀ i, IsTraceClass (Y (b i) ∘L L) := fun i => hTC _ (hb i) (heb i)
   have he'L : IsTraceClass (Y e' ∘L L) := hTC _ he' hee'
@@ -247,6 +269,25 @@ theorem localOperator_trace (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V)
     simp [FiniteRankEnd.trace_rankOne, c]
   rw [htr, Finset.sum_mul]
   exact Finset.sum_congr rfl fun i _ => (hterm i).2
+
+include hsep hirr in
+/-- One-place trace factorization for a continuous group automorphism. -/
+theorem localOperator_trace (θ : Gv ≃ₜ* Gv) (Aρ : V ≃ₗ[ℂ] V)
+    (hA : ∀ g x, Aρ (ρ g x) = ρ (θ g) (Aρ x)) (L : E →L[ℂ] E)
+    (hL : ∀ z, IsSmoothFiniteRank ρ z →
+      L ∘L localOperator μ π ι hπnorm hcont hρ.1 z =
+        localOperator μ π ι hπnorm hcont hρ.1 (Aρ.toLinearMap ∘ₗ z ∘ₗ Aρ.symm.toLinearMap) ∘L L)
+    {ψ : Module.Dual ℂ V} {u : V} (hψu : ψ u = 1) (he : IsSmoothFiniteRank ρ (ψ.smulRight u))
+    (hTC : ∀ z, IsSmoothFiniteRank ρ z → ψ.smulRight u ∘ₗ z = z →
+      IsTraceClass (localOperator μ π ι hπnorm hcont hρ.1 z ∘L L))
+    {y : Module.End ℂ V} (hy : IsSmoothFiniteRank ρ y) (T : finiteRankEnd V)
+    (hT : T.val = y ∘ₗ Aρ.toLinearMap) :
+    IsTraceClass (localOperator μ π ι hπnorm hcont hρ.1 y ∘L L) ∧
+      operatorTrace (localOperator μ π ι hπnorm hcont hρ.1 y ∘L L) =
+        FiniteRankEnd.trace T * operatorTrace (localOperator μ π ι hπnorm hcont hρ.1
+          ((ψ ∘ₗ Aρ.symm.toLinearMap).smulRight u) ∘L L) :=
+  localOperator_trace_of_preservesSmoothFiniteRank μ π ι hπnorm hcont hρ hirr hsep Aρ
+    (preservesSmoothFiniteRank_of_groupAutomorphism θ Aρ hA) L hL hψu he hTC hy T hT
 
 end OnePlace
 
@@ -350,8 +391,8 @@ for every family `z` such that, for all `p ∈ l`, `IsSmoothFiniteRank (ρ p) (z
 `e p ∘ z p = z p`, where `e p = ψ p ⊗ u p` are smooth rank-one with `ψ p (u p) = 1`. Then for
 `y p` with `IsSmoothFiniteRank (ρ p) (y p)`, `(∏_{p ∈ l} Y (y p)) ∘ L` is trace class with
 trace `∏_{p ∈ l} tr (y p ∘ Aρ p) · tr ((∏_{p ∈ l} Y (e' p)) ∘ L)`, `e' p = (ψ p ∘ Aρ p⁻¹) ⊗ u p`. -/
-theorem localProd_trace (θ : ∀ p, Gv p ≃ₜ* Gv p) (Aρ : ∀ p, V p ≃ₗ[ℂ] V p)
-    (hA : ∀ p g x, Aρ p (ρ p g x) = ρ p (θ p g) (Aρ p x))
+theorem localProd_trace_of_preservesSmoothFiniteRank (Aρ : ∀ p, V p ≃ₗ[ℂ] V p)
+    (hA : ∀ p, PreservesSmoothFiniteRank (ρ p) (Aρ p))
     {ψ : ∀ p, Module.Dual ℂ (V p)} {u : ∀ p, V p} (hψu : ∀ p, ψ p (u p) = 1)
     (he : ∀ p, IsSmoothFiniteRank (ρ p) ((ψ p).smulRight (u p)))
     {y : ∀ p, Module.End ℂ (V p)} (T : ∀ p, finiteRankEnd (V p)) (l : List Pl)
@@ -378,7 +419,7 @@ theorem localProd_trace (θ : ∀ p, Gv p ≃ₜ* Gv p) (Aρ : ∀ p, V p ≃ₗ
       IsHeckeOperator (μ p) (ρ p) (hs p) z := fun hz =>
     isHeckeOperator_of_isSmoothFiniteRank (μ _) (hρ _) (hirr _) hz
   have he' : ∀ p, IsSmoothFiniteRank (ρ p) (e' p) := fun p =>
-    (he p).smulRight_comp_symm (θ p) (Aρ p) (hA p)
+    (hA p).smulRight_comp_symm (he p)
   have hee' : ∀ p, (ψ p).smulRight (u p) ∘ₗ e' p = e' p := fun p => by
     ext v
     simp [e', LinearMap.smulRight_apply, hψu]
@@ -413,7 +454,7 @@ theorem localProd_trace (θ : ∀ p, Gv p ≃ₜ* Gv p) (Aρ : ∀ p, V p ≃ₗ
           ← ContinuousLinearMap.comp_assoc, ← ContinuousLinearMap.comp_assoc]
         congr 1
         exact localOperator_commute_of_ne μ π ι hπnorm hcont hs hsep hcomm hqp.symm (hH hw)
-          (hH (hz.conj (θ q) (Aρ q) (hA q)))
+          (hH ((hA q).1 hz))
       · have h := hTC (Function.update z p w) fun q hq => by
           rcases List.mem_cons.mp hq with rfl | hq
           · simpa using ⟨hw, hew⟩
@@ -428,13 +469,13 @@ theorem localProd_trace (θ : ∀ p, Gv p ≃ₜ* Gv p) (Aρ : ∀ p, V p ≃ₗ
           ContinuousLinearMap.comp_assoc]
         exact h
     -- peel off the place `p`
-    have hone := localOperator_trace (μ p) π (ι p) (hcont := hcont p) hπnorm (hρ p) (hirr p)
-      (hsep p) (θ p) (Aρ p) (hA p) (localProd μ π ι hπnorm hcont hs l y ∘L L)
+    have hone := localOperator_trace_of_preservesSmoothFiniteRank (μ p) π (ι p) (hcont := hcont p) hπnorm (hρ p) (hirr p)
+      (hsep p) (Aρ p) (hA p) (localProd μ π ι hπnorm hcont hs l y ∘L L)
       (fun z hz => by
         rw [ContinuousLinearMap.comp_assoc, hL p (List.mem_cons_self) z hz,
           ← ContinuousLinearMap.comp_assoc, ← ContinuousLinearMap.comp_assoc]
         congr 1
-        exact (hcommp (hz.conj (θ p) (Aρ p) (hA p)) hy').symm)
+        exact (hcommp ((hA p).1 hz) hy').symm)
       (hψu p) (he p)
       (fun z hz hez => by
         have h := (hstep hz hez).1
@@ -454,6 +495,31 @@ theorem localProd_trace (θ : ∀ p, Gv p ≃ₜ* Gv p) (Aρ : ∀ p, V p ≃ₗ
       ← ContinuousLinearMap.comp_assoc (localProd μ π ι hπnorm hcont hs l e'),
       ← hcommp (he' p) fun q _ => he' q, ContinuousLinearMap.comp_assoc, List.map_cons,
       List.prod_cons, mul_assoc]
+
+include hirr hsep hcomm in
+/-- Trace factorization over a list of places for continuous group automorphisms. -/
+theorem localProd_trace (θ : ∀ p, Gv p ≃ₜ* Gv p) (Aρ : ∀ p, V p ≃ₗ[ℂ] V p)
+    (hA : ∀ p g x, Aρ p (ρ p g x) = ρ p (θ p g) (Aρ p x))
+    {ψ : ∀ p, Module.Dual ℂ (V p)} {u : ∀ p, V p} (hψu : ∀ p, ψ p (u p) = 1)
+    (he : ∀ p, IsSmoothFiniteRank (ρ p) ((ψ p).smulRight (u p)))
+    {y : ∀ p, Module.End ℂ (V p)} (T : ∀ p, finiteRankEnd (V p)) (l : List Pl)
+    (hy : ∀ p ∈ l, IsSmoothFiniteRank (ρ p) (y p))
+    (hT : ∀ p ∈ l, (T p).val = y p ∘ₗ (Aρ p).toLinearMap) (hl : l.Nodup) (L : E →L[ℂ] E)
+    (hL : ∀ p ∈ l, ∀ z, IsSmoothFiniteRank (ρ p) z →
+      L ∘L localOperator (μ p) π (ι p) hπnorm (hcont p) (hρ p).1 z =
+        localOperator (μ p) π (ι p) hπnorm (hcont p) (hρ p).1
+          ((Aρ p).toLinearMap ∘ₗ z ∘ₗ (Aρ p).symm.toLinearMap) ∘L L)
+    (hTC : ∀ z : ∀ p, Module.End ℂ (V p),
+      (∀ p ∈ l, IsSmoothFiniteRank (ρ p) (z p) ∧ (ψ p).smulRight (u p) ∘ₗ z p = z p) →
+      IsTraceClass (localProd μ π ι hπnorm hcont (fun p => (hρ p).1) l z ∘L L)) :
+    IsTraceClass (localProd μ π ι hπnorm hcont (fun p => (hρ p).1) l y ∘L L) ∧
+      operatorTrace (localProd μ π ι hπnorm hcont (fun p => (hρ p).1) l y ∘L L) =
+        (l.map fun p => FiniteRankEnd.trace (T p)).prod *
+          operatorTrace (localProd μ π ι hπnorm hcont (fun p => (hρ p).1) l
+            (fun p => (ψ p ∘ₗ (Aρ p).symm.toLinearMap).smulRight (u p)) ∘L L) :=
+  localProd_trace_of_preservesSmoothFiniteRank μ π ι hπnorm hcont hρ hirr hsep hcomm Aρ
+    (fun p => preservesSmoothFiniteRank_of_groupAutomorphism (θ p) (Aρ p) (hA p))
+    hψu he T l hy hT hl L hL hTC
 
 end ListTrace
 

@@ -1,12 +1,11 @@
 # Unitary depths at the Chevalley point of a simple-root fiber
 
-The unadjusted Chevalley point is the restriction of the normalized split
-Chevalley origin. This is the point of Construction 6.1.17 in Kaletha and
-Prasad, *Bruhat–Tits Theory: A New Approach* (2023), pp. 206–207. At the
-pinning selected by a generic cocharacter, the unitary coordinates for a
-multipliable simple relative root have depth \(\omega(y)/2\) on a parameter
-with second coordinate \(y\). This depth is the input to the unitary
-calculation in Fact 6.5.1, p. 228.
+In Kaletha and Prasad, *Bruhat–Tits Theory: A New Approach* (2023),
+Construction 6.1.17, pp. 205–206, gives the unshifted unitary depth
+\(\omega(y)/2\) on a parameter with second coordinate \(y\).
+Construction 6.1.21, pp. 207–208, gives the descent from the normalized
+split Chevalley valuation. The unshifted depth enters the adjusted jump
+calculation in Fact 6.5.1, p. 230.
 
 `SimpleRootFiber.exists_fiberSU3Coordinates_weyl_smul_splitChevalleyOrigin`
 extends the unitary Weyl element to the splitting field. Its

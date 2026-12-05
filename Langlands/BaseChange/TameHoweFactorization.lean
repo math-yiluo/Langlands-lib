@@ -617,14 +617,14 @@ theorem subfieldIntegers_henselianLocalRing : HenselianLocalRing 𝒪ₖ := by
   have := Langlands.BruhatTits.IntegralModels.henselianLocalRing_integer (F := K)
   exact henselianLocalRing_of_ringEquiv (subfieldIntegerEquiv F K).symm
 
-/-- **Howe factorization in a tame extension** (Waldspurger VII 1). If the ramification index
-of `K/F` is invertible in `𝒪_F`, every `γ ∈ Kˣ` factors as `γ = δ γ'`, where `γ'` is a principal
-unit of `𝔬_K` and `δ` is minimal over `F` as a generator of `F(δ)`. -/
-theorem exists_howeFactorization
+/-- The tame Howe factorization can be chosen with `δ ^ N ∈ F` for some `N`
+invertible in `𝒪_F`. -/
+theorem exists_howeFactorization_pow_mem_base
     (htame : IsUnit ((subfieldRamificationIndex F K : ℕ) : 𝒪[F])) (γ : Kˣ) :
     ∃ δ γ' : Kˣ, γ = δ * γ' ∧
       (∃ y : 𝒪ₖ, (y : K) = γ' ∧ y - 1 ∈ subfieldMaximalIdeal F K) ∧
-      IsMinimalOver F F⟮(δ : K)⟯ (AdjoinSimple.gen F (δ : K)) := by
+      IsMinimalOver F F⟮(δ : K)⟯ (AdjoinSimple.gen F (δ : K)) ∧
+      ∃ (N : ℕ) (c : F), IsUnit (N : 𝒪[F]) ∧ (δ : K) ^ N = algebraMap F K c := by
   classical
   have := subfieldIntegers_isDiscreteValuationRing F K
   have := subfieldIntegers_isFractionRing F K
@@ -714,32 +714,51 @@ theorem exists_howeFactorization
     exact neg_ne_zero.mpr one_ne_zero
   have hNF : IsUnit (((q - 1 : ℕ) : 𝒪[F])) :=
     IsUnit.of_map (algebraMap 𝒪[F] 𝒪ₖ) _ (by rw [map_natCast]; exact hNK)
-  -- transfer to `E = F(δ)`
-  have hint : IsIntegral F (δ : K) := Algebra.IsIntegral.isIntegral _
-  have hgen : Algebra.adjoin F ({AdjoinSimple.gen F (δ : K)} : Set F⟮(δ : K)⟯) = ⊤ := by
-    rw [← adjoin.powerBasis_gen hint]
-    exact (adjoin.powerBasis hint).adjoin_gen_eq_top
-  have hπE : algebraMap F F⟮(δ : K)⟯ (πF : F) ≠ 0 :=
-    (_root_.map_ne_zero _).mpr fun h => hπF.ne_zero (Subtype.ext h)
-  obtain ⟨ζE, hζEdef⟩ : ∃ z : F⟮(δ : K)⟯,
-      z = AdjoinSimple.gen F (δ : K) ^ n * algebraMap F F⟮(δ : K)⟯ (πF : F) ^ (-a') :=
-    ⟨_, rfl⟩
-  have hζEK : ((ζE : F⟮(δ : K)⟯) : K) =
-      ((ξ : 𝒪ₖ) : K) ^ n * ((ξ₀ : 𝒪ₖ) : K) ^ a' := by
-    have h1 : ((ζE : F⟮(δ : K)⟯) : K) = (δ : K) ^ n * algebraMap F K (πF : F) ^ (-a') := by
-      rw [hζEdef]
-      simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, AdjoinSimple.coe_gen]
-      congr 1
-    rw [h1, hδn, mul_comm (algebraMap F K (πF : F) ^ a'), mul_assoc, ← zpow_add₀ hπK,
-      add_neg_cancel, zpow_zero, mul_one]
-  have hζE : ζE ^ (q - 1) = 1 := by
-    apply Subtype.ext
-    rw [SubmonoidClass.coe_pow, hζEK, hζK]
-    rfl
-  have hδE : AdjoinSimple.gen F (δ : K) ^ n =
-      algebraMap F F⟮(δ : K)⟯ (πF : F) ^ a' * ζE := by
-    rw [hζEdef, mul_left_comm, ← zpow_add₀ hπE, add_neg_cancel, zpow_zero, mul_one]
-  exact (isMinimalOver_of_pow_eq_mul_rootOfUnity hgen hNF hζE hπF hn0 hcop hδE).1
+  refine ⟨?_, ?_⟩
+  · -- Transfer the minimality criterion to `F(δ)`.
+    have hint : IsIntegral F (δ : K) := Algebra.IsIntegral.isIntegral _
+    have hgen : Algebra.adjoin F ({AdjoinSimple.gen F (δ : K)} : Set F⟮(δ : K)⟯) = ⊤ := by
+      rw [← adjoin.powerBasis_gen hint]
+      exact (adjoin.powerBasis hint).adjoin_gen_eq_top
+    have hπE : algebraMap F F⟮(δ : K)⟯ (πF : F) ≠ 0 :=
+      (_root_.map_ne_zero _).mpr fun h => hπF.ne_zero (Subtype.ext h)
+    obtain ⟨ζE, hζEdef⟩ : ∃ z : F⟮(δ : K)⟯,
+        z = AdjoinSimple.gen F (δ : K) ^ n * algebraMap F F⟮(δ : K)⟯ (πF : F) ^ (-a') :=
+      ⟨_, rfl⟩
+    have hζEK : ((ζE : F⟮(δ : K)⟯) : K) =
+        ((ξ : 𝒪ₖ) : K) ^ n * ((ξ₀ : 𝒪ₖ) : K) ^ a' := by
+      have h1 : ((ζE : F⟮(δ : K)⟯) : K) = (δ : K) ^ n * algebraMap F K (πF : F) ^ (-a') := by
+        rw [hζEdef]
+        simp only [MulMemClass.coe_mul, SubmonoidClass.coe_pow, AdjoinSimple.coe_gen]
+        congr 1
+      rw [h1, hδn, mul_comm (algebraMap F K (πF : F) ^ a'), mul_assoc, ← zpow_add₀ hπK,
+        add_neg_cancel, zpow_zero, mul_one]
+    have hζE : ζE ^ (q - 1) = 1 := by
+      apply Subtype.ext
+      rw [SubmonoidClass.coe_pow, hζEK, hζK]
+      rfl
+    have hδE : AdjoinSimple.gen F (δ : K) ^ n =
+        algebraMap F F⟮(δ : K)⟯ (πF : F) ^ a' * ζE := by
+      rw [hζEdef, mul_left_comm, ← zpow_add₀ hπE, add_neg_cancel, zpow_zero, mul_one]
+    exact (isMinimalOver_of_pow_eq_mul_rootOfUnity hgen hNF hζE hπF hn0 hcop hδE).1
+  · have hnF : IsUnit (n : 𝒪[F]) := by
+      rw [← hgn, Nat.cast_mul] at htame
+      exact isUnit_of_mul_isUnit_left htame
+    refine ⟨n * (q - 1), ((πF : F) ^ a') ^ (q - 1), ?_, ?_⟩
+    · rw [Nat.cast_mul]
+      exact hnF.mul hNF
+    · rw [pow_mul, hδn, mul_pow, hζK, mul_one, map_pow, map_zpow₀]
+
+/-- **Howe factorization in a tame extension** (Waldspurger VII 1). If the ramification index
+of `K/F` is invertible in `𝒪_F`, every `γ ∈ Kˣ` factors as `γ = δ γ'`, where `γ'` is a principal
+unit of `𝔬_K` and `δ` is minimal over `F` as a generator of `F(δ)`. -/
+theorem exists_howeFactorization
+    (htame : IsUnit ((subfieldRamificationIndex F K : ℕ) : 𝒪[F])) (γ : Kˣ) :
+    ∃ δ γ' : Kˣ, γ = δ * γ' ∧
+      (∃ y : 𝒪ₖ, (y : K) = γ' ∧ y - 1 ∈ subfieldMaximalIdeal F K) ∧
+      IsMinimalOver F F⟮(δ : K)⟯ (AdjoinSimple.gen F (δ : K)) := by
+  obtain ⟨δ, γ', hγ, hy, hmin, _⟩ := exists_howeFactorization_pow_mem_base htame γ
+  exact ⟨δ, γ', hγ, hy, hmin⟩
 
 /-- **Howe factorization in tame extensions** (Waldspurger VII 1). For every non-archimedean
 local field `F` and every finite extension `K/F` whose ramification index is invertible in
@@ -756,6 +775,21 @@ def TameHoweFactorizationStatement : Prop :=
 /-- Proof of `TameHoweFactorizationStatement`. -/
 theorem tameHoweFactorization : TameHoweFactorizationStatement.{uF, uE} :=
   fun _ _ _ _ _ _ _ _ _ htame γ => exists_howeFactorization htame γ
+
+/-- Howe factorization with an invertible exponent whose power of the minimal
+factor lies in the base field. -/
+def TameHoweFactorizationPowerStatement : Prop :=
+  ∀ (F : Type uF) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    (K : Type uE) [Field K] [Algebra F K] [FiniteDimensional F K],
+    IsUnit ((subfieldRamificationIndex F K : ℕ) : 𝒪[F]) → ∀ γ : Kˣ,
+      ∃ δ γ' : Kˣ, γ = δ * γ' ∧
+        (∃ y : subfieldIntegers F K, (y : K) = γ' ∧ y - 1 ∈ subfieldMaximalIdeal F K) ∧
+        IsMinimalOver F F⟮(δ : K)⟯ (AdjoinSimple.gen F (δ : K)) ∧
+        ∃ (N : ℕ) (c : F), IsUnit (N : 𝒪[F]) ∧ (δ : K) ^ N = algebraMap F K c
+
+/-- Proof of `TameHoweFactorizationPowerStatement`. -/
+theorem tameHoweFactorizationPower : TameHoweFactorizationPowerStatement.{uF, uE} :=
+  fun _ _ _ _ _ _ _ _ _ htame γ => exists_howeFactorization_pow_mem_base htame γ
 
 end Howe
 

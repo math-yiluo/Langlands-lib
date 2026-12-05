@@ -21,3 +21,13 @@ Harish-Chandra makes the elliptic comparison in *Admissible invariant
 distributions on reductive \(p\)-adic groups*, §1.6, Lemma 1.19,
 printed pp. 12–13. The Fourier averaging input is Theorem 1.18 in §1.5,
 printed p. 12.
+`subgroupEllipticRegularOrbitalFourierReduction` uses the elliptic
+comparison for an open normal subgroup \(\Gamma\). It assumes Howe
+finiteness for \(\Gamma\) and local summability of the weighted
+elliptic Fourier average. The subgroup comparison supplies the orbit
+indicator as a continuous weight of norm at most one that is invariant
+under right shifts by \(\Gamma\). For each compact test support, the
+weighted average yields a locally integrable density for a positive
+multiple of the subgroup Fourier distribution. The same gluing
+argument divides by that scalar on each compact open neighborhood and
+produces a density representing all Schwartz–Bruhat tests.

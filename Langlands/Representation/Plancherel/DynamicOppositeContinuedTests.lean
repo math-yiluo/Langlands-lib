@@ -20,7 +20,8 @@ open Aubert.General Induction StandardIntertwining UnramifiedOperatorFamily Haar
 open DynamicOppositeStandardIntertwining DynamicOppositeCanonicalScalar
 open OppositeIntertwiningHermitianAdjunction DynamicOppositeHermitianAdjunctionProof
 
-private theorem weakIntegral_at_one {G : Type u} [Group G] [TopologicalSpace G]
+/-- With trivially intersecting radicals, the weak integral at the identity is the integral over the target radical. -/
+theorem weakIntegral_at_one {G : Type u} [Group G] [TopologicalSpace G]
     [LocallyCompactSpace G] [NonarchimedeanGroup G] [T2Space G]
     {P M U U' : Subgroup G} (h : IsSemidirectDecomposition P M U)
     (hU : IsClosed (U : Set G)) (hU' : IsClosed (U' : Set G))

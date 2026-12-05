@@ -1,0 +1,5 @@
+# The square of the Chevalley–Eilenberg differential
+
+The alternating differential from `ChevalleyEilenbergAlternating` is linear in the cochain. Insertion in the first argument gives the contraction, and its anticommutator with the differential is the Lie derivative. The first-argument differential formula `chevalleyEilenbergDifferential_cons` in `WignerLemma` expresses the Lie derivative as the coefficient action minus the sum of the adjoint actions on the arguments.
+
+The proof uses contraction to reduce identities to one lower degree. The commutator of two Lie derivatives equals the Lie derivative of the bracket, by the Jacobi identity and the bracket compatibility of the coefficient action. The contraction identity then shows that the Lie derivative commutes with the differential. A further induction shows that the square of the differential vanishes. For a relative cochain, insertion of an element of the subalgebra and the Lie derivative along that element both vanish. The contraction identity gives horizontality of its differential, and Cartan's criterion gives the remaining relative cochain condition using the square-zero result.

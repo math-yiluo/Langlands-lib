@@ -26,10 +26,16 @@ In particular a smooth rank-one map `e = ψ ⊗ u` (`v ↦ ψ(v) u`) gives a smo
 `u` and the functional `ψ` are invariant under a common compact open subgroup
 (`IsSmoothFiniteRank.rankOne_parts`).
 
+`PreservesSmoothFiniteRank` records preservation under `y ↦ Aρ y Aρ⁻¹` and
+`y ↦ y Aρ⁻¹`. The second condition implies smooth finite rank of `e'`.
+`preservesSmoothFiniteRank_of_groupAutomorphism` verifies both conditions for a
+twisted automorphism using the transported compact open subgroups.
+
 ## One place
 
-`localOperator_trace`. Let `θ` be a topological automorphism of `Gv` and `Aρ` a `θ`-twisted
-automorphism of `ρ`. Let `e = ψ ⊗ u` satisfy `IsSmoothFiniteRank` with `ψ(u) = 1`, and let `L`
+`localOperator_trace_of_preservesSmoothFiniteRank`. Let `Aρ` be a linear equivalence
+satisfying `PreservesSmoothFiniteRank`. Let `e = ψ ⊗ u` satisfy `IsSmoothFiniteRank` with
+`ψ(u) = 1`, and let `L`
 be a bounded operator on `E` with the twisted commutation `L ∘ Y z = Y (Aρ z Aρ⁻¹) ∘ L` for
 every `z` satisfying `IsSmoothFiniteRank`. Assume that `Y z ∘ L` is trace class for every `z`
 that satisfies `IsSmoothFiniteRank` and `e ∘ z = z`. Then for every `y` satisfying
@@ -51,11 +57,13 @@ are multiplicative and additive on Hecke operators). Each `bᵢ` satisfies `IsSm
 The endomorphism `bᵢ Aρ aᵢ Aρ⁻¹` equals `φᵢ(Aρ wᵢ) · e'`, so the trace is
 `φᵢ(Aρ wᵢ) · tr (Y e' ∘ L)`, and `Σᵢ φᵢ(Aρ wᵢ) = tr (y ∘ Aρ)`.
 
+`localOperator_trace` applies this result to a twisted automorphism.
+
 ## Finitely many places
 
 Now let the places run over a type `Pl` with decidable equality, with groups `Gv p`,
-homomorphisms `ι p`, representations `ρ p` whose occurrences separate operators, topological
-automorphisms `θ p` and `θ p`-twisted automorphisms `Aρ p`, and assume that
+homomorphisms `ι p`, representations `ρ p` whose occurrences separate operators, and linear
+equivalences `Aρ p` satisfying `PreservesSmoothFiniteRank`. Assume that
 `π (ι p g)` and `π (ι q h)` commute for `p ≠ q`. For a list `l` of places,
 `localProd l z` is the product `∏_{p ∈ l} Y_p (z p)` in the order of the list.
 
@@ -66,7 +74,8 @@ Local operators of Hecke operators at distinct places commute
 operator at a place off `l` commutes with `localProd l z` when the `z q`, `q ∈ l`, are Hecke
 operators (`localOperator_comp_localProd`).
 
-`localProd_trace`. Let the `ρ p` be irreducible and admissible, let `l` have no repetitions,
+`localProd_trace_of_preservesSmoothFiniteRank`. Let the `ρ p` be irreducible and admissible,
+let `l` have no repetitions,
 let `e p = ψ p ⊗ u p` satisfy `IsSmoothFiniteRank` with `ψ p (u p) = 1` for every index `p`,
 and let the bounded operator `L` satisfy the twisted commutation
 `L ∘ Y_p z = Y_p (Aρ p z Aρ p⁻¹) ∘ L` for every `p ∈ l` and every `z` satisfying
@@ -86,6 +95,8 @@ with `Y_p`), and `Y_p z ∘ Lₚ = localProd l' y ∘ (Y_p z ∘ L)` is trace cl
 `IsSmoothFiniteRank` and `e p ∘ z = z`, by the induction hypothesis applied to `Y_p z ∘ L`. The one-place lemma gives
 `tr (Y_p (y p) ∘ Lₚ) = tr (y p ∘ Aρ p) · tr (Y_p (e' p) ∘ Lₚ)`, and the induction hypothesis
 applied to `Y_p (e' p) ∘ L` evaluates the last trace.
+
+`localProd_trace` applies this result to a family of twisted automorphisms.
 
 This is the operator form of the factorization of the trace of a restricted tensor product
 of trace-class operators into local traces; compare D. Flath, *Decomposition of

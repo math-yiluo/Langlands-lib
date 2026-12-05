@@ -30,6 +30,17 @@ Fubini. With the conjugating class integrated first, the Cartan
 coordinate contributes the common Fourier orbital evaluation. The
 positive scalar is the product Haar mass of the two slice balls.
 
+`SubgroupEllipticOrbitalAveragingComparisonStatement` uses an open normal
+subgroup \(\Gamma\) and its Howe finiteness bound. The weight on the
+central quotient is the indicator of the inverse image of the orbital
+cell \(C_{A^\times}(X)\Gamma\) in the left coset space. It is continuous
+and invariant under left and right shifts by \(\Gamma\). The Cartan
+constancy argument uses the orbital measure restricted to this cell.
+The slice can be chosen with its unit coordinates in \(\Gamma\), so
+absorbing them by left translation preserves the weight. The resulting
+comparison identifies the weighted average with the Fourier transform
+of `subgroupOrbitalDistribution` on the given compact test support.
+
 This is the comparison in Harish-Chandra's *Admissible invariant
 distributions on reductive \(p\)-adic groups*, §1.6, Lemma 1.19, printed
 pp. 12–13. It connects local summability of the Fourier average to the

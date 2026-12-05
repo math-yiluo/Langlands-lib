@@ -13,3 +13,5 @@ integral relation. The compact-picture continuation then propagates the
 compact test identity to every regular parameter. Applying compact
 restriction commutes with evaluation at one and returns the same continued
 map.
+
+`weakIntegral_at_one` identifies the weak integral at the identity with integration over the target radical when the radicals intersect trivially and the intersection measure has mass one.

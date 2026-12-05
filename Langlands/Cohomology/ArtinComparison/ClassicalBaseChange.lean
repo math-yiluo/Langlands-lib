@@ -35,7 +35,8 @@ abbrev classicalSiteMapBaseChangeIso : E ⋙ classicalSiteMap Y ≅ classicalSit
 
 variable (R : Type) [CommRing R]
 
-private def directImageBaseChangeIso :
+/-- Base change for classical direct image along an étale object. -/
+def directImageBaseChangeIso :
     TopCat.LocalHomeomorphOver.pushforward ((classicalSiteMap X).obj U).hom
         ((classicalSiteMap X).obj U).prop R ⋙ directImage X R ≅
       directImage Y R ⋙ Langlands.Geometry.EtaleDirectImage.directImage U.hom (ModuleCat.{0} R) := by

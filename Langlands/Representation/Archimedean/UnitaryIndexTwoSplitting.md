@@ -1,0 +1,7 @@
+# Orthogonal restriction to a subgroup of index two
+
+`UnitaryIndexTwoSplitting` consists of a closed irreducible invariant subspace for the restricted group action and its closed irreducible orthogonal complement. Every element outside the subgroup takes the first subspace onto the second. `irreducible_or_unitaryIndexTwoSplitting` proves that an irreducible unitary representation on a complex Hilbert space stays irreducible on a subgroup of index two or admits such a splitting.
+
+For a proper nonzero closed invariant subspace, write `P` for its orthogonal projection and `Q` for the conjugate of `P` by a point outside the subgroup. The projection commutes with the subgroup by unitarity, so conjugation by the ambient group preserves the sum `P + Q`. Schur's lemma for bounded operators therefore gives `P + Q = c • id`. The idempotent `Q` acts by `c - 1` on the image of `P` and by `c` on the orthogonal complement. Both subspaces have nonzero vectors. Each scalar is consequently zero or one, which forces `c = 1`. Thus the range of `Q` is the orthogonal complement and also the translate of the original subspace.
+
+The complement equality applies to each proper nonzero closed invariant subspace of either summand. Inclusion of such a subspace in its summand would give inclusion of their orthogonal complements in both directions, by translation and by orthogonality. This proves irreducibility of the two summands. The proof uses the bounded Schur lemma, the equivariance of orthogonal projection, and the two cosets of the subgroup.

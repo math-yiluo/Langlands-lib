@@ -63,7 +63,8 @@ variable (R : Type) [CommRing R]
 set_option hygiene false in
 local notation "Mod" => ModuleCat.{0} R
 
-private def siteRestrictionDirectImageIso :
+/-- Classical direct image commutes with restriction by postcomposition. -/
+def siteRestrictionDirectImageIso :
     directImage X R ⋙ Langlands.Geometry.EtalePullback.restriction U.hom Mod ≅
       restrictToEtaleObject X R U ⋙ directImage Y R := by
   let J := X.left.smallEtaleTopology
