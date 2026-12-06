@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with five exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with six exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -33,7 +33,19 @@ B12.7 name the modules `Langlands.Shimura.PEL.HarrisCommonBasicTraceExpansion`,
 `Langlands.Shimura.PEL.HarrisBasicTraceExpansionReduction`,
 `Langlands.Shimura.PEL.HarrisIntegralTraceExtensionInputs` and
 `Langlands.Shimura.PEL.HarrisEulerPoincareTemperedExtensionReduction`, checked at Library
-commit `add3df439886fbb095971fcab7846770edf09252`.
+commit `add3df439886fbb095971fcab7846770edf09252`. Sixth, S6.7, WP13 and §5.8 name
+`Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction` (its six input
+statements, `harrisNormOneDiscreteSeriesCoefficientReduction` and
+`harrisRegularPseudoCoefficientOrdinaryOrbitalFromInputs`) and the modules
+`Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientOrdinaryOrbitalReduction`,
+`Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientModelReduction`,
+`Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesOrthogonality`,
+`Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCharacterPairing`,
+`Langlands.Shimura.PEL.HarrisPseudoCoefficientStableOrbitalReduction`,
+`Langlands.Shimura.PEL.HarrisKottwitzRealTests`, `Langlands.TraceFormula.TwistedOrbital`,
+`Langlands.Analysis.Local.QuotientMeasure`, `Langlands.Representation.RealReductive.Basic`
+and `Langlands.Representation.RealReductive.LieAlgebra`, all checked at Library commit
+`add3df439886fbb095971fcab7846770edf09252`.
 
 Summary of the decisions:
 
@@ -464,13 +476,15 @@ scopes, written in each item of §4:
 - *inner type* (`hR : R.IsInnerType`): S1.4 (i)–(ii) and the definition D1.8, S1.5, S1.5′, S2.4 (the infinitesimal
   character; the central character needs no hypothesis), S2.4′, S2.5, S2.8, S5.1′,
   S5.2, S5.3,
-  S5.3′, S5.5, S6.1, S6.3–S6.5, S7.1, S8.4, S8.5, S9.1, S10.1–S10.3, S10.6; S2.7 in addition
-  for connected `G`, S6.1′ and S6.6 in addition for connected `⁰G`;
+  S5.3′, S5.5, S6.1, S6.3–S6.5, S6.7, S7.1, S8.4, S8.5, S9.1, S10.1–S10.3, S10.6,
+  S13.1–S13.3; S2.7 in addition for connected `G`, S6.1′ and S6.6 in addition for
+  connected `⁰G`;
 - *connected real points* (`hR : R.IsConnectedRealPoints`): S5.4, S6.2, S8.0–S8.3,
-  S10.4, S10.5, whose sources are Clozel–Delorme 1990 (with the Knapp–Zuckerman
-  classification as used there) or Vogan 1981, Proposition 6.6.7. The statements of
+  S10.4, S10.5, S13.4, whose sources are Clozel–Delorme 1990 (with the Knapp–Zuckerman
+  classification as used there), Vogan 1981, Proposition 6.6.7, or (for S13.4) Arthur
+  1978 and Bouaziz 1994. The statements of
   WP11 concern `GL_n(ℂ)` and the groups `U(p,q)`, `p + q = n`, only, and the bridges (S1.9, S1.9′,
-  S2.9, S5.6, S10.2′, WP12) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`, `U(p,q)` and
+  S2.9, S5.6, S10.2′, WP12, B13.1) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`, `U(p,q)` and
   `harrisSimilitude D C`, which have connected real points (S3.2). The generic
   similitude instance `similitudeReal σ h` is in the general scope only; a statement of
   narrower scope applies to it under an explicit `IsConnectedRealPoints` hypothesis
@@ -1224,8 +1238,18 @@ the structure of S1.8, the theorem gives the coverage once comparisons 1–3 are
 Plancherel formula: functions bi-invariant under compact open subgroups, with the norms
 `sup |f| Ξ⁻¹ (1+σ)^r`. Use: **reuse** of `weight` and `nu` for the sup-norms (they are
 stated for arbitrary weights `Ξ, σ : G → ℝ`), **shape** for the real space
-`𝒞(G)`, whose seminorms add left and right derivatives by `U(𝔤_ℂ)` and which no step of
-the route needs (the consumers of §5 use only `C_c^∞(G, χ)`).
+`𝒞(G)`, whose seminorms add left and right derivatives by `U(𝔤_ℂ)`. The statements
+S6.7 and S13.1–S13.4 use only the seminorms of order zero, `sup |f| Ξ⁻¹ (1+σ)^r`: S6.7
+bounds the matrix coefficients of discrete series by them. The routes recorded for
+S13.2 (a), S13.3 and S13.4, however, apply results of Harish-Chandra and Arthur stated
+for the full space: the extension of tempered characters to `𝒞(G)` and the density of
+compactly supported tests in it (S13.2 (a)), the convergence of orbital integrals of
+`f ∈ 𝒞(G)` (S13.3), and Arthur's determination of the orbital integrals of `f ∈ 𝒞(G)`
+by its tempered characters (S13.4). A proof along those routes therefore needs
+`𝒞(⁰G)` with its `U(𝔤_ℂ)`-derivative seminorms, which the Library would build on the
+shape of `schwartzSubmodule`, or it must name another route. The other consumers of §5
+use only `C_c^∞(G, χ)`; §5.8 uses in addition one matrix coefficient of a discrete
+series.
 
 ### 3.6 The p-adic counterparts
 
@@ -1241,7 +1265,7 @@ the route needs (the consumers of §5 use only `C_c^∞(G, χ)`).
 ## 4. Dependency tree
 
 Items are listed in dependency order: every input of an item is listed before it, and
-the work packages are taken in the order WP1, …, WP12. They are grouped into packages
+the work packages are taken in the order WP1, …, WP13. They are grouped into packages
 of a size that can be checked as one unit. `D` marks a definition, `S` a statement (a
 `Prop`-valued `def` to be stated and then proved), `B` a consumer bridge. Each item
 gives its Lean name and module (in `Langlands/Representation/RealReductive/`, namespace
@@ -2228,6 +2252,33 @@ on `G` and on `G⁰` agree.
   with the off-diagonal matrix units in `harrisUnitaryCompactLie`. Deriving it from S6.6
   in Lean uses D4.1, D4.3, D7.1, S6.1′ and S1.9. Inputs: the Library declarations named
   here.
+- S6.7 `DiscreteSeriesCoefficientDecayStatement` (scope *inner type*): let `π` be a
+  discrete series of `G` modulo `A_G` and `v, w` `K`-finite vectors. For every `r ≥ 0`
+  there is `c_r` with `|⟨π(g)v, w⟩| ≤ c_r Ξ(g) (1 + σ(g))^{-r}` for all `g ∈ ⁰G`. Here
+  `Ξ` is the spherical function of D7.1 and `σ(k exp X) = |X|` for the Cartan
+  decomposition `⁰G = K exp(𝔭 ∩ ⁰𝔤)` of S1.2 and a `K`-invariant norm on `𝔭`. In the
+  Library's terms, the coefficient restricted to `⁰G` has finite seminorms
+  `Langlands.HarishChandraSchwartz.nu Ξ σ r` for every `r` (`nu` already contains the
+  factor `(1 + σ)^r`): it satisfies the order-zero estimates of `𝒞(⁰G)` (§3.5). Only
+  these estimates are stated. The routes of S13.2 (a), S13.3 and S13.4 need the
+  coefficient in the full space `𝒞(⁰G)`. That follows from S6.7 itself: a left or right
+  derivative by `U(𝔤_ℂ)` of a `K`-finite coefficient `g ↦ ⟨π(g)v, w⟩` is again a
+  `K`-finite coefficient of `π` (`π(X)` preserves the `K`-finite vectors), so S6.7
+  bounds every derivative seminorm. Harish-Chandra 1966, Lemma 65, Corollary 1, p. 77,
+  also gives it directly. *Proof.* For a connected semisimple Lie group, a `K`-finite and
+  `𝔷`-finite function in `L²` lies in `𝒞(G)` (Harish-Chandra 1966, Lemma 65 and its
+  Corollary 1, p. 77). A `K`-finite coefficient of a discrete series is such a
+  function: it is `Z(𝔤_ℂ)`-finite because `π` has an infinitesimal character (S6.1),
+  and it lies in `L²(⁰G)` by D7.1. The passage to `⁰G` is that of the introduction of
+  this work package (on each coset `k(⁰G)⁰` the coefficient is a `K⁰`-finite
+  coefficient of `π|_{(⁰G)⁰}`), followed by the compact centre `Z` of `(⁰G)⁰` (S1.4
+  (ii)): a `K`-finite vector is a finite sum of vectors on which `Z⁰` acts by a
+  character, so on `Z⁰ · (⁰G)⁰_{der}` the coefficient is a finite sum of a character of
+  `Z⁰` times coefficients on the derived group, a connected linear semisimple group.
+  Inputs: D7.1, S1.2, S1.4, S6.1, S6.5,
+  `Langlands.HarishChandraSchwartz.nu`. Source: Harish-Chandra 1966, §33, Lemma 65 and
+  its Corollary 1, p. 77 (for a connected semisimple `G`, §1, p. 2);
+  Knapp 1986, §VII.11, p. 198 (`Ξ`).
 - S6.3 `DiscreteSeriesTemperedStatement` (scope *inner type*): discrete series are
   tempered (generalizes `RealRepresentation.isTempered_of_isDiscreteSeries`). Inputs:
   D7.1. Source: Knapp 1986, §VII.11, p. 198 (`L²` coefficients are `L^{2+ε}` for the
@@ -3429,8 +3480,181 @@ each of them.
   both `HarrisBiFiniteBasicTraceExpansionDataStatement` and
   `HarrisCompactBasicTraceExpansionStatement`.
 
+### WP13. The regular set, characters on it, and orbital integrals
+
+WP5 gives characters as distributions and WP11 twisted orbital integrals; the consumer of
+§5.8, an ordinary orbital formula for a matrix coefficient of a discrete series, needs
+in addition the regular set, Harish-Chandra's regularity theorem for the characters of
+discrete series, and ordinary orbital integrals on `⁰G`. Throughout, `μ` is a Haar
+measure on `⁰G`, `π` a discrete series of `G` modulo `A_G` (S6.5) with central
+character `ω` (S2.4) and `A_G`-character `χ⁻¹`, `v` a `K`-finite unit vector of `π`,
+`d(π)` the formal degree of `π` for `μ` (`d(π) ∫_{⁰G} ⟨π(g)⁻¹u, v⟩ ⟨v, π(g)⁻¹w⟩ dμ(g)
+= ⟨u, w⟩` for all `u, w`, the inner product being conjugate-linear in its first argument;
+this is Wallach 1988, 1.3.3 (2), p. 24, after `g ↦ g⁻¹`, and its analogue modulo the
+centre, 1.8.2, p. 39), and
+
+  `b(g) = d(π) ⟨v, π(g)⁻¹ v⟩` for `g ∈ ⁰G`,
+
+the normalized inverse coefficient. By S6.7, `|b| ≤ c_r Ξ (1 + σ)^{-r}` on `⁰G` for
+every `r`. A *regular character* of a representation `τ` with `A_G`-character `χ⁻¹` is
+a function on `⁰G` with D13.1′; it is defined once there, and every item below that
+speaks of characters on the regular set uses it.
+
+*Restriction of the Lean statements.* S13.1–S13.4 are stated in terms of D1.1, D1.3,
+D1.6, D1.7, D4.1, D5.1 and D7.1. At the commit named in the introduction for WP13, the
+Library contains D1.1 and D1.3 (modules `Langlands.Representation.RealReductive.Basic`
+and `Langlands.Representation.RealReductive.LieAlgebra`), but not D1.6, D1.7, D4.1, D5.1
+or D7.1. The Library states the results instead for the
+Harris similitude group, in the module
+`Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction`
+(namespace `Langlands.Shimura.KottwitzReal`): six statements, each the specialization of
+part of S13.1–S13.4 that §5.8 consumes, and the theorem
+`harrisRegularPseudoCoefficientOrdinaryOrbitalFromInputs` deriving the consumer from
+them. The specialization restricts the group to `harrisSimilitude D C`, the regular and
+elliptic sets to their spectral forms at the real places (`IsRegularSemisimple`,
+`IsElliptic`), the orbital measures to those of `OrbitalMeasures` (a Haar measure on the
+centralizer normalized by a trace-form density, with a compatible quotient measure), and
+the coefficient to `b` above with `v` a unit `K_∞`-finite vector
+(`RealRepresentation.IsNormalizedInverseCoefficient`). B13.1 derives the six statements
+from S13.1–S13.4.
+
+- D13.1 `weylDiscriminantCoefficients`, `weylDiscriminant`, `IsRegular`, `regularSet` —
+  `Regular`. For `g ∈ G` write `det((t + 1) − Ad g)` on `𝔤` as `Σ_j D_j(g) t^j`, and
+  let `ℓ` be the least `j` for which `D_j` does not vanish identically on `G⁰`. Then
+  `weylDiscriminant g = D_ℓ(g)` and `g` is regular if `D_ℓ(g) ≠ 0`. Inputs: D1.1,
+  D1.3, D1.7 (`adjoint`), Mathlib `Polynomial`, `LinearMap.det`. Source: Knapp 1986,
+  §V.4, p. 130 (the definition), and Theorem 5.22, pp. 130–131 (the regular set).
+  Instances: for `GL_n` and `GU`, `g` is regular exactly when its eigenvalues (at each
+  real place) are distinct, the Library's `IsRegularSemisimple` (module
+  `Langlands.Shimura.PEL.HarrisPseudoCoefficientStableOrbitalReduction`) for `GU`.
+  Consumers: D13.1′, S13.1–S13.4, B13.1.
+- D13.1′ `IsRegularCharacterFunction π χ μ Θ` — `RegularCharacter`: for a representation
+  `π` with `A_G`-character `χ⁻¹` and `Θ : ⁰G → ℂ`, (i) `Θ` is continuous on the regular
+  elements of `⁰G` (D13.1); (ii) for every `f ∈ TestFunction R χ` the product `f Θ` is
+  `μ`-integrable on `⁰G`; (iii) `π` has the trace `∫_{⁰G} f Θ dμ` at `f`
+  (`HasTraceOn`, D5.1). No central covariance, uniqueness or analyticity is part of the
+  definition. Inputs: D13.1, D5.1, D1.6. Source: Knapp 1986, §X.1, p. 333 (the trace on
+  compactly supported smooth functions) and Theorem 10.36, p. 372 (a character given by
+  a locally integrable function). Instances: for `GU` the Library's
+  `RealRepresentation.IsRegularCharacterFunction` (module
+  `Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientModelReduction`), a function on
+  all of `G` that in addition is covariant under the centre; through `G = ⁰G × A_G`
+  (S1.4 (i)) it is the extension by `χ⁻¹` of a function with D13.1′ that is covariant
+  under `C(G) ∩ ⁰G` (B13.1). Consumers: S13.1, S13.2, S13.4, B13.1.
+- D13.2 `IsEllipticRegular` — `Regular`: `γ ∈ G` is regular and its centralizer
+  `Z_G(γ) ∩ ⁰G` in `⁰G` is compact. For regular `γ` of a connected linear semisimple
+  group this is Harish-Chandra's condition that `γ` lie in a compact Cartan subgroup
+  (Harish-Chandra 1966, p. 77, before Corollary 3 of Lemma 64): the centralizer of a
+  regular element is a finite extension of the Cartan subgroup containing it. Inputs:
+  D13.1, D1.6 (`zeroGroup`). Instances: for `GU` the Library's `IsElliptic` (module
+  `Langlands.Shimura.PEL.HarrisKottwitzRealTests`) at regular points, which asks that
+  every eigenvalue `z` have `|z|² = ν(γ)`. Consumers: S13.3, B13.1.
+- D13.3 `IsSemisimple`, `OrbitalMeasureData`, `orbitalIntegralOn` — `OrbitalIntegral`.
+  `γ ∈ G` is semisimple if left multiplication by `γ` on `𝔸` is a semisimple linear map
+  (Mathlib `Module.End.IsSemisimple`). For `γ ∈ ⁰G`, an `OrbitalMeasureData μ γ` is a
+  right-invariant Haar measure `μ_γ` on the centralizer
+  `Langlands.TraceFormula.twistedCentralizer (MonoidHom.id ⁰G) γ` and a measure `ν` on
+  its left coset space with `Langlands.QuotientIntegration.IsCompatible` for `μ`, `μ_γ`,
+  `ν` (module `Langlands.Analysis.Local.QuotientMeasure`), and the orbital integral of
+  `f : ⁰G → ℂ` is the Library's `Langlands.TraceFormula.orbitalIntegral γ ν f` (module
+  `Langlands.TraceFormula.TwistedOrbital`), `∫ f(x⁻¹γx) dν(ẋ)`. All of this is made for
+  every semisimple `γ`, regular or not; no normalization of `μ_γ` is built in. Inputs:
+  D1.1, D1.6, Library `Langlands.TraceFormula.orbitalIntegral`, `twistedOrbitFunction`,
+  `Langlands.QuotientIntegration.IsCompatible`. Source: Harish-Chandra 1966, Theorem 6,
+  p. 32 (for semisimple `γ` and `f ∈ 𝒞(G)` the integral over `G/G_γ` converges), and
+  Lemma 28, p. 37 (its relation to `F_f`). Instances: for `GU` the Library's
+  `IsSemisimple` and `OrbitalMeasures` (module
+  `Langlands.Shimura.PEL.HarrisKottwitzRealTests`), the latter with the normalization by
+  a trace-form density added. Consumers: S13.3, S13.4, B13.1.
+- S13.1 `DiscreteSeriesRegularCharacterStatement` (scope *inner type*): every discrete
+  series `π` of `G` modulo `A_G` with `A_G`-character `χ⁻¹` and central character `ω`
+  has a function `Θ : ⁰G → ℂ` with `IsRegularCharacterFunction π χ μ Θ` (D13.1′) and
+  `Θ(zg) = ω(z) Θ(g)` for `z ∈ C(G) ∩ ⁰G`. Only the weakest form that §5.8 consumes is
+  stated: continuity on the regular set, local integrability against the tests and
+  covariance under the compact part of the centre, not analyticity or the character
+  formula. *Route.* On connected `G` the character of an irreducible
+  admissible `π` is a distribution (Knapp 1986, Theorem 10.2, p. 334), given on the
+  regular set by an analytic function (Proposition 10.24 and Theorem 10.25,
+  pp. 355–356) that is locally integrable and represents the distribution
+  (Harish-Chandra's regularity theorem, Theorem 10.36, p. 372). The passage to finitely
+  many components is the one of the introduction of WP7, applied to the finitely many
+  irreducible summands of `π|_{G⁰}`, and to `C_c^∞(G, χ)` through S1.5′. The covariance
+  holds almost everywhere by the trace identity, hence on the regular set by continuity,
+  and `Θ` may be redefined on the singular set, which is null. Inputs: D5.1, D7.1,
+  D13.1, D13.1′, S1.4, S1.5′, S2.4, S6.5. Source: Knapp 1986, as above (connected linear
+  groups); Arthur 1976, §1, pp. 207–208 (groups of Harish-Chandra's class, which contain
+  those of inner type); Harish-Chandra 1975, J. Funct. Anal. 19, **missing**.
+  Specialization: `HarrisNormOneDiscreteSeriesRegularCharacterStatement`. Consumers:
+  S13.2, S13.4, B13.1, §5.8.
+- S13.2 `DiscreteSeriesCoefficientCharacterPairingStatement` (scope *inner type*): for
+  `π`, `v`, `b` as in the introduction and an irreducible tempered `τ` with
+  `A_G`-character `χ⁻¹` and a regular character `Θ_τ`, (a) `b Θ_τ` is `μ`-integrable on
+  `⁰G`, and (b) `∫_{⁰G} b Θ_τ dμ = 0` if `τ` is not a discrete series. *Route.* (a)
+  Tempered invariant eigendistributions extend to `𝒞(G)` (Harish-Chandra 1966,
+  Theorem 7 and its Corollary, pp. 38–39), with the bound of Lemma 26, pp. 35–36, and
+  Theorem 5, p. 32, and the estimates of S6.7 for `b`; by the same continuity,
+  `∫ b Θ_τ = tr τ(b)`, the tests being dense in `𝒞(⁰G)`. (b) The `K`-finite coefficients
+  of `τ` are bounded by `c Ξ (1 + σ)^m` for one `m` (Theorem 10, pp. 52–53), so with
+  S6.7 the integrals `∫ c(g) ⟨τ(g)u, w⟩ dμ(g)`, `c` a `K`-finite coefficient of `π`,
+  converge absolutely. If `τ(b) ≠ 0`, they give a non-zero `(𝔤, K)`-homomorphism between
+  the Harish-Chandra modules of `π` and `τ` (the coefficients of `π` transform under
+  translation as `π` does), so the two modules are isomorphic by irreducibility, and `τ`
+  is unitarily equivalent to `π` on `⁰G` (Wallach 1988, Theorem 3.4.11, pp. 85–86), a
+  discrete series. Inputs: S6.7, S13.1, D7.1, S6.5. Specializations:
+  `HarrisNormOneCoefficientTemperedIntegrabilityStatement` (a),
+  `HarrisNormOneCoefficientNonDiscreteVanishingStatement` (b). Consumers: B13.1, §5.8.
+- S13.3 `DiscreteSeriesCoefficientOrbitalStatement` (scope *inner type*): for `π`,
+  `v`, `b` as in the introduction, (a) at every regular `γ ∈ ⁰G` and for every
+  `OrbitalMeasureData μ γ` the orbital integral of `b` converges absolutely; (b) on the
+  set `V` of regular elliptic elements of `⁰G` (D13.2) the integrals
+  `y ↦ ∫_{⁰G} b(x⁻¹ y⁻¹ x) dμ(x)` converge absolutely, the integrals of
+  `|b(x⁻¹ y⁻¹ x)|` are bounded on compact subsets of `V`, and the integrals are
+  continuous on `V`; (c) at every regular `γ ∈ ⁰G` that is not elliptic the orbital
+  integral of `b` is `0`. *Route.* (a) Harish-Chandra 1966, Theorem 6, p. 32, with S6.7.
+  (b) The centralizer of `y ∈ V` in `⁰G` is compact (D13.2), so the integral over `⁰G` is
+  its mass times the orbital integral; local uniformity from Theorem 5, p. 32, and
+  Lemma 26, pp. 35–36. (c) Harish-Chandra 1966, Theorem 11, p. 78 (from Corollary 3 of
+  Lemma 64 and Corollary 1 of Lemma 65, p. 77): a `K`-finite, `𝔷`-finite function in
+  `L²` has vanishing orbital integrals at every semisimple non-elliptic element; for
+  groups of Harish-Chandra's class, Arthur 1976, p. 205, (1), and §9, p. 255. The passage
+  to `⁰G` is that of S6.7. Inputs: S6.7, D13.1–D13.3, S6.5. Specializations:
+  `HarrisNormOneCoefficientNonEllipticVanishingStatement` (a) and (c),
+  `HarrisNormOneCoefficientEllipticConvergenceStatement` (b). Consumers: B13.1, §5.8.
+- S13.4 `DiscreteSeriesCoefficientOrbitalDensityStatement` (scope *connected real
+  points*): let `f = φ + c b` with `φ ∈ TestFunction R χ` (restricted to `⁰G`),
+  `c ∈ ℂ` and `b` as in the introduction. If `∫_{⁰G} f Θ_τ dμ = 0` for every irreducible
+  tempered `τ` with `A_G`-character `χ⁻¹` and every regular character `Θ_τ` of `τ`, then
+  the orbital integral of `f` vanishes at every regular `γ ∈ ⁰G`, for every
+  `OrbitalMeasureData μ γ`. *Route.* `f` lies in `𝒞(⁰G)` (for `b`, S6.7 applied to
+  the `U(𝔤_ℂ)`-derivatives of the coefficient, which are again `K`-finite coefficients of
+  `π`, or Harish-Chandra 1966, Lemma 65, Corollary 1, p. 77), its pairings
+  with the regular characters are its tempered traces (S13.1, S13.2 and the continuity
+  of tempered characters on `𝒞(G)`), and the orbital integrals of a Schwartz function
+  are determined by its tempered characters (Arthur 1978, Theorem 2 and its Corollary
+  (a), p. 388; the orbital integrals are tempered distributions, p. 384). For compact
+  tests alone this is Bouaziz 1994, Corollary 3.3.2 (c), p. 582. Inputs: S6.7,
+  S13.1–S13.3, D13.3. Specialization: `HarrisNormOneCoefficientDensityStatement`. S13.4
+  implies its closure-of-span form: a vector lies in the closure of a subspace of `ℂ^I`
+  for the product topology exactly when every finitely supported functional vanishing on
+  the subspace vanishes on it, and a finite combination of centrally covariant compact
+  tests is one. The converse need not hold, since the Harris form only concerns
+  centrally covariant tests. Consumers: B13.1, §5.8.
+- B13.1 `harrisNormOneDiscreteSeriesCoefficient_of_general` — `Bridge.HarrisSimilitude`.
+  Derives the six statements of the module
+  `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction` from S13.1–S13.4
+  for `R = harrisSimilitude D C` (connected real points, S3.2), and with
+  `harrisRegularPseudoCoefficientOrdinaryOrbitalFromInputs` the consumer of §5.8. The
+  identifications: `IsRegular` with `IsRegularSemisimple` and `IsEllipticRegular` with
+  `IsElliptic` at regular points (D13.1, D13.2), the Harris regular character functions
+  as extensions of those of D13.1′ (its instances), `OrbitalMeasures` as an
+  `OrbitalMeasureData` (D13.3), the Harris tests and traces through S1.9, and the
+  Harris density form through S13.4. Inputs: S13.1–S13.4, S1.9, S3.2, Library
+  `HarrisNormOneDiscreteSeriesCoefficientStatement` (module
+  `Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientOrdinaryOrbitalReduction`) and
+  the six statements (§5.8).
+
 Order of work: WP1 → WP2 → WP3 → WP4 → WP5 → WP6 → WP7 → WP8 → WP9 → WP10 → WP11 →
-WP12, and inside each package the order of the list; each item's inputs precede it.
+WP12 → WP13, and inside each package the order of the list; each item's inputs precede it.
 Every statement after WP3 is stated for all `R` in its scope, and its instances are
 corollaries through S3.2.
 
@@ -3853,6 +4077,39 @@ both consumers.
   term with a proper parabolic, `ν j` is its free coordinate and `b j` is its integer.
   All of them are realized as `RealRepresentation D C` in the universes of `P` by S1.9.
 
+### 5.8 `HarrisRegularPseudoCoefficientOrdinaryOrbitalStatement`
+
+Module `Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientModelReduction`, namespace
+`Langlands.Shimura.KottwitzReal`. For a discrete series `P₀` with central character
+`χ⁻¹`, a Haar measure `μ` on `G₁` and a centrally covariant `f : TestFunction σ χ` whose
+trace is `s = (−1)^{n−1}` on `P₀` and `0` on every other tempered `P` with central
+character `χ⁻¹`, it asks for a regular character `Θ` of `P₀`
+(`RealRepresentation.IsRegularCharacterFunction`: continuous on the regular set,
+centrally covariant, representing the trace on compact tests) such that at every regular
+`γ` the orbital integral of `f` vanishes if `γ` is not elliptic and is
+`s Θ(γ⁻¹) / vol(centralizer)` if it is, for the measures of `OrbitalMeasures`.
+
+- *Reduction in the Library.* The module
+  `Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientOrdinaryOrbitalReduction` proves
+  `harrisRegularPseudoCoefficientOrdinaryOrbitalReduction`: the consumer follows from
+  `HarrisNormOneDiscreteSeriesCoefficientStatement`, which asks for one normalized
+  inverse coefficient `b` of each discrete series with its character pairings, the
+  density of its orbital integrals with the compact tests in the span of the tempered
+  character pairings, and its own orbital formula. The module
+  `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction` proves
+  `harrisNormOneDiscreteSeriesCoefficientReduction` and
+  `harrisRegularPseudoCoefficientOrdinaryOrbitalFromInputs`: that statement, and with it
+  the consumer, follow from six analytic statements, the Harris specializations of
+  WP13.
+- *General results consumed.* S13.1 (the regular character),
+  S13.2 (a), (b) (the pairings of `b` with tempered characters outside the discrete
+  series; the Library's modules `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesOrthogonality`
+  and `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCharacterPairing` prove Schur
+  orthogonality and the pairings with discrete series), S13.3 (a)–(c) (the
+  orbital integrals of `b`), S13.4 (density), and through them S6.7.
+- *Bridge B13.1.* `harrisNormOneDiscreteSeriesCoefficient_of_general` derives the six
+  statements from S13.1–S13.4 for `R = harrisSimilitude D C`, through S1.9 and S3.2.
+
 ## 6. Real rank one
 
 For `n ≥ 2` the real points of the derived group of the similitude group are
@@ -4025,17 +4282,19 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
 - A. W. Knapp, *Representation Theory of Semisimple Groups: An Overview Based on
   Examples*, Princeton, 1986, `knapp-1986-representation-theory-semisimple-groups` (SHA-256 `a8ae5776789005035f477f7ea79ee4a268ad43b2d84a607d55b4bedf763dbe75`)
   (scanned, PDF page = printed page + 14): §I.1, p. 3; §I.5, pp. 14–23; §II.5,
-  pp. 35–39; §III.3–III.4, pp. 51–56; §V.5, pp. 132–133; §VII.1–VII.2, pp. 167–171
+  pp. 35–39; §III.3–III.4, pp. 51–56; §V.4, p. 130, and Theorem 5.22, pp. 130–131;
+  §V.5, pp. 132–133; §VII.1–VII.2, pp. 167–171
   ((7.2), p. 168; (7.3a) and the compact-picture action, p. 169; (7.5), p. 171); §VII.11, p. 198; §VIII.2, pp. 205–208 (Theorem 8.1,
   Proposition 8.4, p. 207); §VIII.3, from p. 209; §VIII.5–VIII.6, pp. 218–225; §VIII.9,
   p. 238; §VIII.14, pp. 258–266; §VIII.15, pp. 266–267; §X.1, pp. 333–336 (Theorem
   10.2, p. 334, and its proof, (10.1)–(10.2) and Lemmas 10.3–10.4, pp. 334–335;
   Proposition 10.5 and Theorem 10.6, p. 336); §X.3, pp. 347–349 ((10.20)–(10.23),
-  Lemma 10.15, compared in §2.9, not used); §X.9 (the Zuckerman tensoring functor); §XII.7,
+  Lemma 10.15, compared in §2.9, not used); Proposition 10.24 and Theorem 10.25,
+  pp. 355–356; Theorem 10.36, p. 372; §X.9 (the Zuckerman tensoring functor); §XII.7,
   p. 460 (limits of discrete series, Theorem 12.26).
 - N. R. Wallach, *Real Reductive Groups I*, Academic Press, 1988,
   `wallach-1988-real-reductive-groups-i` (SHA-256 `c021af2481d3ab479ab1cca0ae66e3e077fcfdec11b77df02b4b91cd31ba8dc9`) (PDF page = printed page + 20): 0.5.1–0.5.3,
-  pp. 10–11; 1.3.2, Lemma, p. 23; 1.4.7–1.4.8, p. 28; 1.8.2, p. 39; introduction to Chapter 2, p. 41; 2.1.1–2.1.8, pp. 42–46;
+  pp. 10–11; 1.3.2, Lemma, p. 23; 1.3.3 (2), p. 24 (Schur orthogonality); 1.4.7–1.4.8, p. 28; 1.8.2, p. 39; introduction to Chapter 2, p. 41; 2.1.1–2.1.8, pp. 42–46;
   2.2.1–2.2.4, pp. 48–49; 2.2.6–2.2.7, pp. 50–51; 3.3.1–3.3.4, pp. 80–81 (isotypic
   decomposition of a `(𝔤, K)`-module, S8.6); 3.4.1, p. 82 (`Z_G(𝔤)`); 3.4.9–3.4.12,
   pp. 85–86 (analytic vectors, admissibility and irreducibility of Hilbert
@@ -4073,7 +4332,11 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   Lemma 4.2 (p. 58); packets of complex groups are single classes (pp. 1–2); the
   conditions (i)–(vi) on the packets `Π_φ` (pp. 27–28).
 - Harish-Chandra, *Discrete series for semisimple Lie groups II*, Acta Math. 116
-  (1966), `harish-chandra-1966-discrete-series-ii` (SHA-256 `3ad72529bddbfe96e537bc3f49df6aa3223169c2abbe265d858c32c48545f3d9`): §1, pp. 3–4; Theorem 16, p. 96.
+  (1966), `harish-chandra-1966-discrete-series-ii` (SHA-256 `3ad72529bddbfe96e537bc3f49df6aa3223169c2abbe265d858c32c48545f3d9`) (PDF page = printed page): §1, pp. 2–4; Theorems 5
+  and 6, p. 32; Lemma 26, pp. 35–36; Lemma 28, p. 37; Theorem 7 and its Corollary,
+  pp. 38–39; Theorem 10, pp. 52–53; Lemma 64, p. 76; p. 77 (the definition of elliptic
+  elements, Corollary 3 of Lemma 64, Lemma 65 and its Corollary 1); Theorem 11, p. 78;
+  Theorem 16, p. 96.
 - A. W. Knapp and G. J. Zuckerman, *Classification of irreducible tempered
   representations of semisimple groups*, Ann. of Math. 116 (1982),
   `knapp-zuckerman-1982-tempered-classification` (folder; files `Knapp-Zuckerman--Classification of irreducible tempered representations of semisimple groups I--1982.pdf`, SHA-256 `639fdb34c6855564ac413af41762d5ef25bb77583610b3368dfbcaa4f95adca2`, and `…semisimple groups II--1982.pdf`, SHA-256 `f74e64836d3d9fc1b1d372484216d68480be3e26fca65fbc4d5e322df9089570`) (Part I, pp. 389–455; Part II,
@@ -4119,6 +4382,23 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   (7.1)–(7.3), and Theorem 7.2, pp. 1129–1131; Proposition 9.1, p. 1132; §9.2, (9.1),
   Remark 9.3 and (9.4), p. 1133.
 
+- J. Arthur, *The characters of discrete series as orbital integrals*, Invent. Math. 32
+  (1976), 205–261, `arthur-1976-characters-discrete-series-orbital-integrals` (SHA-256
+  `c950b49fa97214ab25d045c246a1aa8e9adc3e4d7ea302a5a10d62017a710e28`) (PDF page =
+  printed page − 204): introduction, p. 205, formula (1); §1, pp. 207–208 (groups of
+  Harish-Chandra's class); §9, p. 255.
+- J. Arthur, *Harmonic analysis of invariant distributions*, in *Lie Theories and Their
+  Applications*, Queen's Papers in Pure and Applied Mathematics 48 (1978), 384–393,
+  `arthur-1978-harmonic-analysis-invariant-distributions` (SHA-256
+  `2b4b9a2d9f3026ee9da78f72d62db77060ac3a5da66299b88b4fd267b400b309`) (PDF page =
+  printed page − 383): p. 384 (`G` the real points of a reductive group over `ℝ`; the
+  Schwartz space and tempered invariant distributions); Theorem 2 and its Corollary (a),
+  p. 388.
+- A. Bouaziz, *Intégrales orbitales sur les groupes de Lie réductifs*, Ann. Sci. École
+  Norm. Sup. (4) 27 (1994), 573–609, `bouaziz-1994-real-group-orbital-integrals` (SHA-256
+  `cfbb91a619bf7ca8de4972e9fa4b533bcaa32e52a52aefede77afa4e9d6ed833`) (PDF page =
+  printed page − 571): §1.2, p. 576 (the groups treated); Corollary 3.3.2 (c), p. 582.
+
 Sources needed and not readable in the shared literature (**missing**):
 
 - W. Schmid, *Some properties of square-integrable representations of semi-simple Lie
@@ -4140,6 +4420,9 @@ Sources needed and not readable in the shared literature (**missing**):
   base C/R*, Astérisque 171–172 (1989), 163–194 (reference [7] of Clozel 1991): the
   character identities of real base change for every tempered packet and the
   normalization of the transfer intertwiner — for S11.6.
+- Harish-Chandra, *Harmonic analysis on real reductive groups I*, J. Funct. Anal. 19
+  (1975), 104–204: characters and Schwartz spaces for reductive groups of
+  Harish-Chandra's class — for S13.1 and S13.2 beyond the connected semisimple case.
 - D. Shelstad's transfer and character results for real groups, as cited by Clozel 1991,
   §3.4 ([33]–[35] there): existence of associated functions and determination of stable
   orbital integrals by stable tempered characters — for S11.7 (b).
