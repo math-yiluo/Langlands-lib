@@ -7,7 +7,7 @@ This page holds the script `check_import_rule.py` as it is, in the code block be
 """Check the import rule of the Library's roots.
 
 The repository has the Library (`Langlands/`) and copies of outside libraries that stay libraries of their
-own: `Nyll/`, `FontaineWintenberger/`, `StacksCore/`, `StacksFrontier/`, and the dependency
+own: `Nyll/`, `FontaineWintenberger/`, `StacksCore/`, `StacksFrontier/`, `Hironaka/`, and the dependency
 `WeilConjectures`. A file of the Library reaches a copy only through a bridge: a file in one of the bridge
 directories below, which states and proves, in the Library's notions, what is taken from the copy. The open
 zone of `Nyll/` (`ValuedFieldTheory/Valuation`, `ValuedFieldTheory/LocalField`,
@@ -28,6 +28,7 @@ COPIES = {
     "FontaineWintenberger": "FontaineWintenberger",
     "StacksCore": "Stacks",
     "StacksFrontier": "Stacks",
+    "Hironaka": "Hironaka",
     "WeilConjectures": "WeilConjectures",
 }
 # modules of a copy that any Library file may import
@@ -41,6 +42,7 @@ BRIDGES = {
     "FontaineWintenberger": ["Langlands/LocalFactor/Ramification/Wintenberger/"],
     "Stacks": ["Langlands/AlgebraicGeometry/DvrAffineReducedFibre/",
                "Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean"],
+    "Hironaka": [],
     "WeilConjectures": [],
 }
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)", re.M)
@@ -74,7 +76,7 @@ for rel in lean_files("Langlands"):
         if not any(rel.startswith(b) for b in BRIDGES[copy]):
             violations.append((rel, copy, m))
 back = []
-for top in ("Nyll", "FontaineWintenberger", "StacksCore", "StacksFrontier"):
+for top in ("Nyll", "FontaineWintenberger", "StacksCore", "StacksFrontier", "Hironaka"):
     if not os.path.isdir(os.path.join(root, top)):
         continue
     for rel in lean_files(top):

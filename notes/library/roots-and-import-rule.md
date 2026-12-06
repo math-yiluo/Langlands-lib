@@ -1,9 +1,9 @@
 # The roots of the repository and the import rule
 
 The repository holds one library of its own, the Library under `Langlands/`, and beside it
-copies of three outside Lean libraries, each in a root of its own: `Nyll/`,
-`FontaineWintenberger/` (with the root file `FontaineWintenberger.lean`), and the two directories
-`StacksCore/` and `StacksFrontier/` of one extract. `lakefile.toml` declares each of them as a
+copies of four outside Lean libraries, each in a root of its own: `Nyll/`,
+`FontaineWintenberger/` (with the root file `FontaineWintenberger.lean`), the two directories
+`StacksCore/` and `StacksFrontier/` of one extract, and `Hironaka/`. `lakefile.toml` declares each of them as a
 `lean_lib` of the package and requires Mathlib (commit `56a005855ea17e0b0958f73ec801ae140b0a1679`).
 Two more libraries of the package, `WeilConjectures` and `Weil`, have their sources in
 `external/weil-conjectures/`: the Lean library weil-conjectures, whole and unchanged, as it is at commit
@@ -26,7 +26,8 @@ ramification theory that uses `FontaineWintenberger/` in
 | `Nyll/` | 1,095 Lean files with a page each: valued fields and local fields, ramification groups, the cohomology of cyclic groups and Kummer theory, local and global class field theory with idèles, the Artin map and the existence theorem, and what these need of scheme theory and of pro-C groups | NYLL, https://github.com/n-yamaguchi-0729/NYLL, commit `fe40c03df1b2b195053fdd63305571d97c73ce48` | `licenses/NYLL/LICENSE`, `licenses/NYLL/NOTICE` |
 | `FontaineWintenberger/` and `FontaineWintenberger.lean` | 192 Lean files with a page each, in five parts (`FontaineWintenberger/APF/`, `FontaineWintenberger/FieldOfNorms/`, `FontaineWintenberger/LocalField/`, `FontaineWintenberger/Mathlib/`, `FontaineWintenberger/Ramification/`): arithmetically profinite extensions, the field of norms of an infinite APF extension and the isomorphism of absolute Galois groups, the upper ramification filtration of infinite extensions (Wintenberger, *Le corps des normes de certaines extensions infinies de corps locaux; applications*) | FontaineWintenberger, https://github.com/YijunYuan/FontaineWintenberger, commit `e835d58871d8d564901c0f13b685034cd202659e` | `licenses/FontaineWintenberger/` (`licenses/FontaineWintenberger/LICENSE`, `licenses/FontaineWintenberger/MANIFEST.tsv`, `licenses/FontaineWintenberger/RENAMES.tsv`, `licenses/FontaineWintenberger/REPAIRED.tsv`) |
 | `StacksCore/`, `StacksFrontier/` | 609 Lean files (12 and 597) with a page each: an extract of the Stacks formalization, cut by declaration, holding what the reduced fibre theorem (Stacks Project, Tag 09IL) and the Nagata theorems (Tags 032W, 0334) need. The two directories are the two tiers of the source, under the source's own paths | AxiomMath/Stacks, commit `c496df0d9beea9deaeabcea8492605f9a0a2313b` | `licenses/Stacks/` (`licenses/Stacks/LICENSE`, `licenses/Stacks/STX-MANIFEST.tsv`, `licenses/Stacks/STX-RENAMES.tsv`) |
-| `external/weil-conjectures/` | The Lean library weil-conjectures, whole and unchanged, without pages: the 26,795 Lean files under the root `WeilConjectures`, and `Weil/Definitions.lean`, which six of them import; the source keeps that file in its directory `Comparator/`, and it stands here at its module path. Compiled with the options of the library's own lakefile, which `lakefile.toml` repeats. No file of the Library or of a copy imports it at present. 186 of its files contain the word `sorry`, in a proof or in a comment; `Langlands/` and the four copies contain none in a proof | weil-conjectures, https://github.com/formal-arithmetic-geometry/weil-conjectures, commit `a25955cde4f85f67bef3149a6efc3efe20c22132` | `external/weil-conjectures/LICENSE` |
+| `Hironaka/` | 627 Lean files with a page each, in three parts (`Hironaka/Algebra/`, `Hironaka/Scheme/`, `Hironaka/Resolution/`): the part of a formalization of resolution of singularities in characteristic zero, after Kollár's lectures (cited in the files as [Kol07]), that its end results import. These are functorial principalization of ideals ([Kol07, Theorem 35]: `AlgebraicGeometry.exists_functorial_principalization`, module `Hironaka.Resolution.Algebraic.Kol07.Thm35.Principalization.FunctorClauses`) and functorial and strong resolution ([Kol07, Theorems 36 and 27]: `AlgebraicGeometry.exists_functorial_resolution` and `AlgebraicGeometry.exists_strong_resolution`, module `Hironaka.Resolution.Algebraic.Kol07.Thm36.Theorem36`). The files stand under the source's own paths | hironaka, https://github.com/resolutionorg/hironaka, tag `v4.35.0`, commit `044d89c9455859446fc5e986667319f910e15f4b` | `licenses/Hironaka/` (`licenses/Hironaka/LICENSE`, `licenses/Hironaka/MANIFEST.tsv`, `licenses/Hironaka/RENAMES.tsv`) |
+| `external/weil-conjectures/` | The Lean library weil-conjectures, whole and unchanged, without pages: the 26,795 Lean files under the root `WeilConjectures`, and `Weil/Definitions.lean`, which six of them import; the source keeps that file in its directory `Comparator/`, and it stands here at its module path. Compiled with the options of the library's own lakefile, which `lakefile.toml` repeats. No file of the Library or of a copy imports it at present. 186 of its files contain the word `sorry`, in a proof or in a comment; `Langlands/` and the copies contain none in a proof | weil-conjectures, https://github.com/formal-arithmetic-geometry/weil-conjectures, commit `a25955cde4f85f67bef3149a6efc3efe20c22132` | `external/weil-conjectures/LICENSE` |
 
 The origin of every file of `Nyll/` and `FontaineWintenberger/` is given at the end of its page,
 under "Origin of the file": repository, commit, path and SHA-256 of the source file, and the
@@ -36,6 +37,10 @@ and what the extract leaves out or renames; `licenses/Stacks/STX-MANIFEST.tsv`
 lists, file by file, every declaration of the source with its status in the extract (kept or
 dropped), and `licenses/Stacks/STX-RENAMES.tsv` the renamed declarations with the rule of
 renaming; the commit of the source is cited on the pages of the two bridge files (below).
+For `Hironaka/`, the header comment of each file and the section "Origin of the file" of its page
+give the repository, the commit, the source file and the changes made in the copy;
+`licenses/Hironaka/MANIFEST.tsv` lists the SHA-256 of every source file and of its copy, and
+`licenses/Hironaka/RENAMES.tsv` the renamed declarations with the rule of renaming.
 
 A table or a script that this note or a note under `notes/reuse/` names is kept in the repository as a
 Markdown file of that name with `.md` added (`licenses/Stacks/STX-MANIFEST.tsv.md`,
@@ -82,6 +87,17 @@ and each is recorded on the page of the file it concerns:
   (for example the class `IsNagataRing` of the source is `StacksIsNagataRing`, because
   weil-conjectures declares `IsNagataRing`); the 18 renames are the rows of
   `licenses/Stacks/STX-RENAMES.tsv`, whose header states the rule.
+- **`Hironaka/`.** Every file is copied whole. Each sets after its imports the two options that
+  the source's lakefile sets (`autoImplicit false`, `maxSynthPendingDepth 3`), and its header
+  comment says where it was copied from and what was changed. A declaration whose full name is
+  also declared by weil-conjectures, the Stacks extract, Mathlib or the Library keeps its
+  namespace and gets the prefix "hironaka" on its last component (for example the class
+  `AlgebraicGeometry.IsProjective` of the source is `AlgebraicGeometry.HironakaIsProjective`,
+  because weil-conjectures declares `AlgebraicGeometry.IsProjective`); the 37 renames are the
+  rows of `licenses/Hironaka/RENAMES.tsv`, whose header states the rule, and the header comment
+  of a file that they change names the table. Comments and docstrings are the source's and keep
+  the source's names. The types of the three end results are those of the source under these
+  renames.
 
 **Why a copy stays a copy.** Each copy is, in its proofs, one development in its own notions
 from bottom to top: NYLL's global class field theory rests on its own idèles, ramification
@@ -89,10 +105,11 @@ groups and class formations; the FontaineWintenberger copy is a single proof of 
 theorems of Wintenberger's paper, for a class of fields (complete discretely valued with perfect
 residue field) that contains the Library's local fields and cannot be expressed in the Library's
 notions without losing generality; the Stacks theorems are proved through hundreds of lemmas in
-the Stacks vocabulary. Rewriting any of them on the Library's notions would be a rewrite of the
+the Stacks vocabulary; the Hironaka copy is one proof of principalization and resolution through
+its own blow-up sequences, marked ideals and simple normal crossing data. Rewriting any of them on the Library's notions would be a rewrite of the
 proofs, and would end the byte-for-byte state by which each file is compared with its source.
-The copies are also files of Lean's module system (all of `FontaineWintenberger/`, `StacksCore/` and
-`StacksFrontier/`, and 1,088 of the 1,095 files of `Nyll/`), which cannot import the classic
+The copies are also files of Lean's module system (all of `FontaineWintenberger/`, `StacksCore/`,
+`StacksFrontier/` and `Hironaka/`, and 1,088 of the 1,095 files of `Nyll/`), which cannot import the classic
 files of the Library. So what the Library takes from a copy enters as theorems: each is a proof,
 in a bridge file, of a statement written in the Library's and Mathlib's notions.
 
@@ -107,6 +124,7 @@ directories whose files may import a copy are:
 | `Nyll/` | the files under `Langlands/ClassFieldTheory/`; those that import the copy now are `Langlands/ClassFieldTheory/Global/Artin/` (seven files), `Langlands/ClassFieldTheory/Local/Artin/` (three files) and `Langlands/ClassFieldTheory/Local/QuadraticNormIndex.lean`, besides two files of `Langlands/ClassFieldTheory/Local/General/` that import only the open zone |
 | `FontaineWintenberger/` | `Langlands/LocalFactor/Ramification/Wintenberger/` (nine of its ten files import the copy) |
 | `StacksCore/`, `StacksFrontier/` | `Langlands/AlgebraicGeometry/DvrAffineReducedFibre/` and `Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean` |
+| `Hironaka/` | none yet; a bridge file adds its row here and its path to `BRIDGES` in the check script |
 | `WeilConjectures` | none |
 
 The two Stacks bridges show the pattern. `Langlands.AlgebraicGeometry.DvrAffineReducedFibre.schemeReducedFibre`
@@ -134,7 +152,8 @@ directories import them, for instance `Langlands/CommutativeAlgebra/FiniteIntegr
 `Langlands/Geometry/FormalGroup/LubinTateStandardCoordinates.lean`.
 
 **Direction.** No file of a copy imports the Library or weil-conjectures, and no copy imports
-another, except that `StacksFrontier/` imports `StacksCore/`.
+another, except that `StacksFrontier/` imports `StacksCore/`. The files of `Hironaka/` import only
+Mathlib, Lean's own libraries and one another.
 
 ## weil-conjectures and `Langlands.MathlibBase`
 
