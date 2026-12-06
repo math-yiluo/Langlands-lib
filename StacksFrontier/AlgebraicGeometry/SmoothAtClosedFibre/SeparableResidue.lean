@@ -1,7 +1,8 @@
 module
 
-public import Mathlib.FieldTheory.FinTrdeg
 public import StacksFrontier.AlgebraicGeometry.Closure.Condition2
+public import StacksFrontier.AlgebraicGeometry.SmoothAtFiber.Locality
+public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.Formula
 public import StacksFrontier.RingTheory.Kaehler.BaseChange
 public import StacksFrontier.AlgebraicGeometry.Properties.Normal
 public import StacksFrontier.AlgebraicGeometry.SmoothAtClosedFibre.Basic

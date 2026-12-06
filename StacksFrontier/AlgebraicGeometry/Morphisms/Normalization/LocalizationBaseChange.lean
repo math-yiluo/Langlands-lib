@@ -1,9 +1,7 @@
 module
 
 public import StacksFrontier.AlgebraicGeometry.F6Rank89.IdealSheafStalk
-public import StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Normal
-public import StacksFrontier.AlgebraicGeometry.Morphisms.Etale.Basic
-public import StacksFrontier.AlgebraicGeometry.Morphisms.Unramified.Properties
+public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.EtaleBaseChange
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.FlatCodimensionZero
 public import StacksFrontier.AlgebraicGeometry.NormalizationBaseChange.Normal
 public import StacksFrontier.AlgebraicGeometry.NormalizationBaseChange.UniversalProperty

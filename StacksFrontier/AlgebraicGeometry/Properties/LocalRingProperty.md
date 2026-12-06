@@ -2,18 +2,11 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Properties.LocalRingProperty`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-This file defines local properties of rings and what it means for a scheme to satisfy a ring property locally.
+`CommRing.PropertyIsLocal P` has two fields: `localizationAwayPreserves` means that P(R) implies P(S) for any realization S of R[1/f]; `ofLocalizationSpan` means that P(R) follows from P(R[1/fᵢ]) for a finite family (fᵢ) generating the unit ideal. The descent field uses the canonical `Localization.Away` rings.
 
-## Definitions
+`AlgebraicGeometry.IsLocally P X` says that each x ∈ X belongs to an affine open U with P(Γ(X,U)). The definition does not assume that P is local and does not say that P holds on every affine open. Here P is a predicate on commutative rings in one universe, not a property of ring homomorphisms.
 
-- `CommRing.PropertyIsLocal P` requires that P survive localization away from any one element (field `localizationAwayPreserves`) and descend from a finite family of such localizations when the elements generate the unit ideal (field `ofLocalizationSpan`). Preservation is stated for any model of the localization, while descent uses the canonical `Localization.Away` rings.
-- `AlgebraicGeometry.IsLocally P X` says that every point of X has an affine open neighbourhood whose section ring satisfies P. It is an abbreviation, so its pointwise form can be used directly.
-
-`PropertyIsLocal` here is StacksFrontier’s predicate on properties of rings in one universe, not Mathlib’s `RingHom.PropertyIsLocal` on properties of ring maps.
-
-The module docstring also announces that finite type over ℤ, the Noetherian Cohen–Macaulay condition and the Noetherian regular condition are local, and a criterion for reducedness; none of these is in this file.
-
-The definitions correspond to Stacks Project Tag 01OP and Tag 01OQ.
+The module docstring also announces that finite type over ℤ, the Noetherian Cohen–Macaulay condition and the Noetherian regular condition are local, and a criterion for reducedness; none of these is in the file.
 
 ## Stacks Project tags
 

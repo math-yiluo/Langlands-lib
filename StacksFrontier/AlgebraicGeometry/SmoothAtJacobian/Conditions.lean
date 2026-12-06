@@ -5,12 +5,14 @@ public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.Data.List.TFAE
 public import Mathlib.RingTheory.Extension.Presentation.Submersive
 public import Mathlib.RingTheory.RingHom.Flat
-public import Mathlib.Algebra.Category.Grp.AB
 public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
 public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ColimitFunctor
-public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
 public import Mathlib.Algebra.Category.ModuleCat.Ulift
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
+public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.ToposPushforwardModules.HasSheafComposeForget
+public import StacksFrontier.AlgebraicGeometry.Morphisms.Affine.Over
+public import StacksFrontier.CategoryTheory.Sites.AbelianSheafificationExistence
+public import StacksFrontier.CategoryTheory.Sites.SmallSiteSheafification
 public import StacksFrontier.AlgebraicGeometry.Smooth.InfinitesimalLifting
 public import StacksFrontier.Topology.Dimension.Krull
 

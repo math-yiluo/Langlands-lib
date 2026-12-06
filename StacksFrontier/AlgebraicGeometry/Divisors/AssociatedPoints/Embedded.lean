@@ -1,7 +1,6 @@
 module
 
-public import StacksFrontier.AlgebraicGeometry.Modules.Stalk
-public import StacksFrontier.RingTheory.Ideal.AssociatedPrime.Defs
+public import StacksFrontier.AlgebraicGeometry.Divisors.AssociatedPoints
 public import Mathlib.Tactic.CrossRefAttribute
 
 set_option autoImplicit false

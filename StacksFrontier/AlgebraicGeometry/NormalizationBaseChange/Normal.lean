@@ -335,6 +335,54 @@ theorem normalization_mem_genericPoints (X : Scheme.{u})
   rw [hval]
   exact h2
 
+/-- The normalization morphism of a normal scheme is an isomorphism: on an affine chart it is the
+inclusion of a normal ring into its integral closure in its total ring of fractions, which is the
+identity by Tag 034M. -/
+theorem isIso_normalization_of_isNormal (X : Scheme.{u}) [IsNormal X]
+    (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
+    IsIso (X.stacksNormalization hX) := by
+  have hnormalAffines : IsNormal X ↔ ∀ J : X.affineOpens, IsNormalRing Γ(X, J) :=
+    (isNormal_tfae X).out 1 2
+  refine IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict
+    (P := .isomorphisms Scheme) (f := X.stacksNormalization hX) fun x ↦ ?_
+  obtain ⟨_, ⟨U, hU, rfl⟩, hxU, -⟩ :=
+    X.isBasis_affineOpens.exists_subset_of_mem_open (Set.mem_univ x) isOpen_univ
+  refine ⟨U, hxU, ?_⟩
+  have hredU : _root_.IsReduced Γ(X, U) := IsReduced.component_reduced U
+  have hnormU : IsNormalRing Γ(X, U) := hnormalAffines.mp inferInstance ⟨U, hU⟩
+  have hbij : Function.Bijective
+      (algebraMap Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U)))) := by
+    refine ⟨fun a b hab ↦ ?_, fun b ↦ ?_⟩
+    · exact IsLocalization.injective (M := nonZeroDivisors Γ(X, U))
+        (FractionRing Γ(X, U)) le_rfl (congrArg Subtype.val hab)
+    · obtain ⟨a, ha⟩ := hnormU.exists_algebraMap_eq_of_isIntegral b.2
+      exact ⟨a, Subtype.ext ha⟩
+  have hiso : IsIso (CommRingCat.ofHom
+      (algebraMap Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U))))) :=
+    (ConcreteCategory.isIso_iff_bijective _).mpr hbij
+  have hchart := preimageNormalizationIsoSpecIntegralClosure_hom_comp hX U hU.isoSpec.symm
+  have heq : (X.stacksNormalization hX ∣_ U) =
+      ((preimageNormalizationIsoSpecIntegralClosure hX U hU.isoSpec.symm).hom ≫
+        Spec.map (CommRingCat.ofHom
+          (algebraMap Γ(X, U) (integralClosure Γ(X, U) (FractionRing Γ(X, U)))))) ≫
+        hU.isoSpec.inv := by
+    rw [hchart]
+    simp
+  change IsIso (X.stacksNormalization hX ∣_ U)
+  rw [heq]
+  infer_instance
+
+/-- **Stacks Project, Tag 0H7D.** The normalization morphism of a scheme whose quasi-compact
+opens have finitely many irreducible components is an isomorphism if and only if the scheme is
+normal. -/
+@[stacks 0H7D]
+theorem isIso_normalization_iff_isNormal (X : Scheme.{u})
+    (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
+    IsIso (X.stacksNormalization hX) ↔ IsNormal X := by
+  refine ⟨fun h ↦ ?_, fun h ↦ have := h; X.isIso_normalization_of_isNormal hX⟩
+  have := X.isNormal_normalizationScheme hX
+  exact AlgebraicGeometry.isNormal_of_iso (asIso (X.stacksNormalization hX)).symm
+
 end Scheme
 
 /-! ### Base change of a normal scheme along a separable extension -/

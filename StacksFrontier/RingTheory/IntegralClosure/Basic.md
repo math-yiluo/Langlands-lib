@@ -1,25 +1,18 @@
-# Integral closure in finite products of ring maps
+# Integral closure in finite products and finite presentation under restriction
 
 Module `StacksFrontier.RingTheory.IntegralClosure.Basic`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-This file shows that integral closure commutes with finite products of ring maps.
+`IsIntegralClosure.pi_iff` takes a finite family of commutative ring maps Rᵢ → Sᵢ and candidate closure maps S′ᵢ → Sᵢ. The product of the S′ᵢ is an integral closure of the product of the Rᵢ in the product of the Sᵢ exactly when each S′ᵢ is the corresponding closure. `IsIntegralClosure` asserts injectivity and identifies the range of the closure map with the integral elements. The proof uses coordinatewise integrality and tests the implication back to a single factor on elements supported at one index.
 
-## Main results
+For a finite, finitely presented commutative R-algebra S and an S-module M with compatible R-action, `Module.FinitePresentation.restrictScalars_iff` states that M is finitely presented over R if and only if it is finitely presented over S. The forward implication needs only finiteness of S over R: use the surjection `S ⊗[R] M → M` and finite generation of its kernel over R, hence over S. The reverse implication uses that a finite finitely presented algebra is finitely presented as a module and transitivity of module finite presentation.
 
-- `IsIntegralClosure.pi_iff` takes a finite family of maps Rᵢ → Sᵢ of commutative rings and candidate closure maps S′ᵢ → Sᵢ. The product of the S′ᵢ is an integral closure of the product of the Rᵢ in the product of the Sᵢ exactly when each S′ᵢ is an integral closure of Rᵢ in Sᵢ. Taking S′ = R, the product map is integrally closed exactly when each Rᵢ → Sᵢ is.
-
-The proof uses coordinatewise integrality in products, `isIntegral_pi_iff` of `StacksFrontier.RingTheory.IntegralClosure.Pi`. For the direction from the product to the factors, the product statement is tested on elements supported at one index (`Pi.single`); private lemmas read off injectivity of the structure map, membership in its range and integrality of such elements coordinate by coordinate.
-
-## Scope and references
-
-The comparison is stated for a finite index type, using `IsIntegralClosure` to express injectivity and the range of the closure map. The result is Tag 0CY9.
-
-Comments in the file name the Mathlib theorems that now carry Tags 00PQ, 02JJ, 02JK, 02JM and 00GN; the tables list them, with the references to EGA and SGA attached to them. The module docstrings of the file also describe a finite-presentation criterion (Tag 0564), the transitivity of integral closure and a scaling lemma for integrality (Tag 00PV); none of these is in the file.
+Comments in the file name the Mathlib theorems that now carry Tags 00PQ, 02JJ, 02JK, 02JM and 00GN; the tables list them, with the references to EGA and SGA attached to them. The module docstrings of the file also describe the transitivity of integral closure and a scaling lemma for integrality (Tag 00PV); neither is in the file.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
+| [0564](https://stacks.math.columbia.edu/tag/0564) | `restrictScalars_iff` |  |
 | [0CY9](https://stacks.math.columbia.edu/tag/0CY9) | `IsIntegralClosure.pi_iff` |  |
 | [00PQ](https://stacks.math.columbia.edu/tag/00PQ) | `RingHom.isIntegralElem_leadingCoeff_mul` | scaling by the leading coefficient makes an element integral |
 | [00PQ](https://stacks.math.columbia.edu/tag/00PQ) | `RingHom.isIntegralElem_zero` | the degenerate case, where the top coefficient vanishes |
@@ -49,9 +42,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 22 declarations of the source file 6 are kept. The 16 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
-- 1 command that is not a declaration is left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
+- Of the 22 declarations of the source file 8 are kept. The 14 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 8 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 8 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 3 others belong to declarations left out.

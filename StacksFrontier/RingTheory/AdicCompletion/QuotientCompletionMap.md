@@ -10,6 +10,8 @@ For a commutative local ring R and an ideal I with R/I local, the quotient map i
 
 Surjectivity lifts a coherent sequence by choosing representatives recursively and adjusting each lift by an element of I. A kernel element has a representative in I at every level, so its image in the Noetherian local ring Â/IÂ lies in every power of the maximal ideal and vanishes by adic separatedness.
 
+`completionQuotientMap_algebraMap` verifies that completing the quotient map sends the image of r to the image of its residue class in R/I.
+
 The quotient-ring form of exactness of completion is cited as Tag 00MB, and Noetherianity of the maximal-ideal-adic completion as Tag 05GH.
 
 ## Origin of the file
@@ -18,6 +20,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 14 declarations of the source file 13 are kept. The 1 left out are not needed by the results for which the extract is made: `completionQuotientMap_algebraMap`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

@@ -4,7 +4,7 @@ Module `StacksFrontier.RingTheory.Flat.GenericFlatness`, an extract of the file 
 
 For a reduced commutative ring R, a finite type R-algebra S and a finite S-module M, this file finds a dense open of Spec R on which S and M are locally free over R and have the corresponding finite presentations.
 
-The predicate `Algebra.IsFinitePresentationFreeAway R S M f` uses localization at powers of f in R. It requires both S and M after localization to be free over the localized base, the localized algebra to be finitely presented over that base, and the localized module to be finitely presented over the localized algebra. The lemma `Algebra.IsFinitePresentationFreeAway.of_linearEquiv` transports the condition along an S-linear isomorphism.
+The imported predicate `Algebra.IsFinitePresentationFreeAway R S M f` uses localization at powers of f in R. It requires both S and M after localization to be free over the localized base, the localized algebra to be finitely presented over that base, and the localized module to be finitely presented over the localized algebra. The lemma `Algebra.IsFinitePresentationFreeAway.of_linearEquiv` transports the condition along an S-linear isomorphism, and `Algebra.IsFinitePresentationFreeAway.of_subsingleton` deduces it for a zero module from the condition for S itself.
 
 Under the hypotheses above, `Algebra.dense_iUnion_basicOpen_isFinitePresentationFreeAway` proves density of the union of D(f) over elements satisfying this predicate. The theorem `Algebra.exists_isOpen_dense_isFinitePresentationFreeAway` gives an open dense U such that each point of U lies in a D(f) contained in U with that condition.
 
@@ -12,7 +12,7 @@ The proof inducts on the number of algebra generators, treating S as a module ov
 
 The freeness conclusions over the localized base allow arbitrary rank. The predicate uses fixed localization models, and `Algebra.isFinitePresentationFreeAway_iff` expresses the four conditions in any compatible models.
 
-The open dense statement is Tag 051Z. The density theorem is a special case of EGA IV 11.4.6. The file relates the domain case to Tag 051T. The condition and its locus come from Tag 051U and Tag 051V. The proof uses the methods of Tag 051N, Tag 051W, Tag 051X, Tag 051Y and Tag 00KZ.
+The open dense statement is Tag 051Z. The file relates the domain case to Tag 051T. The condition and its locus come from Tag 051U and Tag 051V. The proof uses the methods of Tag 051N, Tag 051W, Tag 051X, Tag 051Y and Tag 00KZ.
 
 ## Stacks Project tags
 

@@ -175,6 +175,14 @@ end
 
 @[expose] public section
 
+/-- The support of a submodule is contained in the support of the ambient module. -/
+@[stacks 00L3 "(2)"]
+theorem support_submodule_subset
+    {R : Type*} {M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) :
+    Module.support R N ⊆ Module.support R M :=
+  Module.support_subset_of_injective N.subtype Subtype.val_injective
+
 end
 
 @[expose] public section

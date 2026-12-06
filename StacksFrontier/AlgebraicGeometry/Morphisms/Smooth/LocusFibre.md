@@ -8,7 +8,7 @@ For a flat morphism locally of finite type over a locally Noetherian base, a den
 
 Local Noetherianness supplies local finite presentation of g, and base-change stability gives it for the fibre over κ(s). In the fibre square, flatness of g lets the smooth-locus base change theorem identify the preimage with the smooth locus of the fibre, which contains the given dense open.
 
-The module docstring also announces two results on base change to the fraction field of a Noetherian domain; they are not in this file.
+The module docstring also announces flatness of the spectrum of a fraction field over that of the domain, and the same density statement for a base change along the fraction field of a Noetherian domain; they are not in this file.
 
 Stacks Project, Tag 02V4 and Tag 01TX.
 

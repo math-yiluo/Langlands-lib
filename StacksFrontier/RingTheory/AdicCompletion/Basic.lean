@@ -88,6 +88,14 @@ holds: the completion of `M` at the zero ideal is `M`.
 
 open AdicCompletion
 
+/-- Partial sums of terms lying in `S` between `N` and `N'` are congruent modulo `S`. -/
+private theorem sum_range_smodEq_of_mem {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M]
+    [Module A M] (S : Submodule A M) (w : ℕ → M) {N N' : ℕ} (h : N ≤ N')
+    (hw : ∀ k ∈ Finset.Ico N N', w k ∈ S) :
+    ∑ k ∈ Finset.range N, w k ≡ ∑ k ∈ Finset.range N', w k [SMOD S] := by
+  rw [SModEq.sub_mem, ← Finset.sum_range_add_sum_Ico _ h, sub_add_cancel_left, neg_mem_iff]
+  exact Submodule.sum_mem _ hw
+
 /-!
 ## Adic completeness passes to a smaller finitely generated ideal
 
@@ -111,6 +119,137 @@ generated, then `M` is `I`-adically complete.
 @[expose] public section
 
 open Submodule
+
+/-- Decompose an element of `(span P) • N` (with `P` a finite set) as an explicit
+finite sum `∑ p ∈ P, p • g p` with coefficients `g p ∈ N`. -/
+theorem mem_span_smul_decomp {A : Type*} [CommRing A] (P : Finset A)
+    {M : Type*} [AddCommGroup M] [Module A M]
+    (N : Submodule A M) (y : M) (hy : y ∈ (Ideal.span (P : Set A)) • N) :
+    ∃ g : A → M, (∀ p ∈ P, g p ∈ N) ∧ y = ∑ p ∈ P, p • g p := by
+  refine Submodule.smul_induction_on hy ?_ ?_
+  · intro r hr n hn
+    rw [Ideal.span, Submodule.mem_span_finset] at hr
+    obtain ⟨c, _, hc⟩ := hr
+    refine ⟨fun p => c p • n, fun p _ => N.smul_mem _ hn, ?_⟩
+    rw [← hc, Finset.sum_smul]
+    apply Finset.sum_congr rfl
+    intro p _
+    rw [smul_smul, smul_eq_mul, mul_comm (c p) p]
+  · rintro x z ⟨gx, hgx, hx⟩ ⟨gz, hgz, hz⟩
+    refine ⟨fun p => gx p + gz p, fun p hp => N.add_mem (hgx p hp) (hgz p hp), ?_⟩
+    rw [hx, hz, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro p _
+    rw [smul_add]
+
+/-- Let `A` be a (commutative, unital) ring, and let `I ⊆ J ⊆ A` be ideals.
+If `M` is `J`-adically complete and `I` is a finitely generated ideal, then
+`M` is `I`-adically complete. -/
+@[stacks 090T]
+theorem isAdicComplete_of_le_of_fg_of_isAdicComplete
+    {A : Type*} [CommRing A] {I J : Ideal A} (hIJ : I ≤ J)
+    {M : Type*} [AddCommGroup M] [Module A M]
+    (hM : IsAdicComplete J M) (hI : I.FG) :
+    IsAdicComplete I M := by
+  have mono : ∀ (K L : Ideal A), K ≤ L → ∀ n,
+      (K ^ n • (⊤ : Submodule A M)) ≤ (L ^ n • (⊤ : Submodule A M)) := by
+    intro K L h n
+    exact Submodule.smul_mono (pow_le_pow_left' h n) le_rfl
+  rw [isAdicComplete_iff]
+  refine ⟨⟨?_⟩, ⟨?_⟩⟩
+  · intro x hx
+    apply hM.toIsHausdorff.haus x
+    intro n
+    have := hx n
+    rw [SModEq.zero] at this ⊢
+    exact mono I J hIJ n this
+  · intro f hf
+    obtain ⟨L, hL⟩ : ∃ L, ∀ n, f n ≡ L [SMOD J ^ n • (⊤ : Submodule A M)] := by
+      apply hM.toIsPrecomplete.prec
+      intro m n hmn
+      have := hf hmn
+      rw [SModEq.sub_mem] at this ⊢
+      exact mono I J hIJ m this
+    refine ⟨L, fun k => ?_⟩
+    rw [SModEq.sub_mem, ← neg_mem_iff, neg_sub]
+    obtain ⟨P, hP⟩ : ∃ P : Finset A, Ideal.span (P : Set A) = I ^ k :=
+      (Ideal.FG.pow hI : (I ^ k).FG)
+    set g : ℕ → M := fun n => f (n + 1) - f n with hg
+    have hgmem : ∀ n, g n ∈ (I ^ n • (⊤ : Submodule A M)) := by
+      intro n
+      have := hf (m := n) (n := n + 1) (Nat.le_succ n)
+      rw [SModEq.sub_mem] at this
+      simpa [hg, neg_sub] using (Submodule.neg_mem _ this)
+    have hdecomp : ∀ t, ∃ h : A → M,
+        (∀ p ∈ P, h p ∈ (I ^ t • (⊤ : Submodule A M))) ∧
+        g (k + t) = ∑ p ∈ P, p • h p := by
+      intro t
+      have hmem : g (k + t) ∈ (Ideal.span (P : Set A)) • (I ^ t • (⊤ : Submodule A M)) := by
+        have : (Ideal.span (P : Set A)) • (I ^ t • (⊤ : Submodule A M))
+            = (I ^ (k + t) • (⊤ : Submodule A M)) := by
+          rw [hP, ← Submodule.mul_smul, ← pow_add]
+        rw [this]
+        exact hgmem (k + t)
+      exact mem_span_smul_decomp P _ _ hmem
+    choose h hh1 hh2 using hdecomp
+    set D : ℕ → A → M := fun N p => ∑ t ∈ Finset.range N, h t p with hD
+    have hwexist : ∀ p ∈ P, ∃ w, ∀ N, D N p ≡ w [SMOD J ^ N • (⊤ : Submodule A M)] := by
+      intro p hp
+      apply hM.toIsPrecomplete.prec
+      intro N N' hNN'
+      refine sum_range_smodEq_of_mem _ (h · p) hNN' fun t ht => ?_
+      exact Submodule.pow_smul_top_le J M (Finset.mem_Ico.mp ht).1 (mono I J hIJ t (hh1 t p hp))
+    choose w hw using hwexist
+    set S : M := ∑ p ∈ P.attach, (p.val : A) • w p.val p.property with hS
+    have hS4 : S ∈ (I ^ k • (⊤ : Submodule A M)) := by
+      rw [hS]
+      exact Submodule.sum_mem _ fun p _ =>
+        Submodule.smul_mem_smul (hP ▸ Submodule.subset_span p.property) Submodule.mem_top
+    have hS1 : ∀ N, f (k + N) - f k = ∑ t ∈ Finset.range N, g (k + t) := by
+      intro N
+      induction N with
+      | zero => simp
+      | succ n ih =>
+        rw [Finset.sum_range_succ, ← ih, hg]
+        have : k + (n + 1) = k + n + 1 := by omega
+        rw [this]
+        simp only []
+        abel
+    have hS2 : ∀ N, (∑ t ∈ Finset.range N, g (k + t))
+        = ∑ p ∈ P.attach, (p.val : A) • D N p.val := by
+      intro N
+      rw [Finset.sum_attach P (fun p => p • D N p)]
+      simp only [hh2, hD]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro p hp
+      rw [Finset.smul_sum]
+    have hPartial : ∀ N, f (k + N) - f k = ∑ p ∈ P.attach, (p.val : A) • D N p.val :=
+      fun N => (hS1 N).trans (hS2 N)
+    have hS3 : L - f k = S := by
+      have hsub : (L - f k) - S = 0 := by
+        apply hM.toIsHausdorff.haus
+        intro N
+        rw [SModEq.zero]
+        have h1 : L - f (k + N) ∈ (J ^ N • (⊤ : Submodule A M)) :=
+          Submodule.pow_smul_top_le J M (Nat.le_add_left N k) (SModEq.sub_mem.mp (hL (k + N)).symm)
+        have h3 : (∑ p ∈ P.attach, (p.val:A) • D N p.val) - S ∈
+            (J ^ N • (⊤ : Submodule A M)) := by
+          rw [hS, ← Finset.sum_sub_distrib]
+          apply Submodule.sum_mem
+          intro p hp
+          have hd : D N p.val - w p.val p.property ∈ (J ^ N • (⊤ : Submodule A M)) := by
+            have := hw p.val p.property N; rwa [SModEq.sub_mem] at this
+          rw [← smul_sub]
+          exact Submodule.smul_mem _ p.val hd
+        have key : (L - f k) - S
+            = (L - f (k+N)) + ((f (k+N) - f k) - ∑ p ∈ P.attach, (p.val:A) • D N p.val)
+              + ((∑ p ∈ P.attach, (p.val:A) • D N p.val) - S) := by abel
+        rw [key, hPartial N, sub_self, add_zero]
+        exact Submodule.add_mem _ h1 h3
+      exact sub_eq_zero.mp hsub
+    rw [hS3]
+    exact hS4
 
 /-!
 ## Cofinal ideals give the same completion

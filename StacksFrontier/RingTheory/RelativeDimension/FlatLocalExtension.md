@@ -16,4 +16,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- The source's 2 references to EGA and SGA, written as attributes of that library, belong to declarations left out.
+- The 2 references to EGA and SGA that the source writes as attributes of that library belong to declarations left out.

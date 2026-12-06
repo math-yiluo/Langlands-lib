@@ -17,7 +17,7 @@ The local-to-global proof clears a denominator outside each maximal ideal, then 
 
 Normality is local and allows rings with zero divisors. The maximal-localization criterion uses the total ring of fractions for arbitrary commutative rings. The directed colimit results allow arbitrary ring homomorphisms satisfying the directed-system laws.
 
-The normal-ring definition, localization, integral closedness, and colimit results are Tag 00GV, Tag 037C, Tag 034M, and Tag 037D. The table of tags below also records Tag 0309 and the two Mathlib localization facts corresponding to Tag 00GY. References for normality and colimits include EGA IV 5.13.3, EGA IV 5.13.4, EGA IV 5.13.5, and EGA IV 5.13.6, with EGA IV 6.14.1.1 for the implication from normality to integral closedness.
+The class `IsNormalDomain` packages the domain and integral-closedness hypotheses as fields that can be used as instances. The theorem `IsNormalRing.isReduced` tests reducedness at maximal localizations, where normality gives domains.
 
 ## Stacks Project tags
 
@@ -38,6 +38,8 @@ The normal-ring definition, localization, integral closedness, and colimit resul
 | --- | --- | --- | --- |
 | EGA | IV 5.13.5 | `IsNormalRing` |  |
 | EGA | IV 5.13.6 | `IsNormalRing` |  |
+| EGA | IV 5.13.5 | `IsNormalRing.isReduced` |  |
+| EGA | IV 7.5.3 | `IsNormalDomain` |  |
 | EGA | IV 6.14.1.1 | `IsNormalRing.isIntegrallyClosed` | (i) necessity |
 | EGA | IV 5.13.3 | `Ring.DirectLimit.isDomain` |  |
 | EGA | IV 5.13.4 | `Ring.DirectLimit.isIntegrallyClosed` | more general |
@@ -53,9 +55,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 28 declarations of the source file 23 are kept. The 5 left out are not needed by the results for which the extract is made: `IsNormalDomain`, `IsNormalDomain.isDomain`, `IsNormalDomain.isIntegrallyClosed`, `IsNormalDomain.mk`, `IsNormalRing.isReduced`.
-- 1 command that is not a declaration is left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 10 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 12 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.

@@ -8,6 +8,7 @@ public import Mathlib.RingTheory.Smooth.IntegralClosure
 
 public import StacksFrontier.RingTheory.IntegrallyClosed.Polynomial
 public import StacksFrontier.FieldTheory.TranscendentalSeparable
+public import StacksFrontier.RingTheory.IntegrallyClosed.FaithfullyFlatDescent
 public import StacksFrontier.RingTheory.IntegrallyClosed.ProductOfDomains
 import Mathlib.Tactic.CrossRefAttribute
 
@@ -281,17 +282,206 @@ section FG
 
 variable {k L A : Type*} [Field k] [Field L] [Algebra k L] [CommRing A] [Algebra k A]
 
+/-- The base change of `A` along a subextension `F` of `L/k`, mapped into `L ⊗[k] A`. -/
+private noncomputable def inclIntermediateField (F : IntermediateField k L) :
+    ↥F ⊗[k] A →ₐ[k] L ⊗[k] A :=
+  Algebra.TensorProduct.map F.val (AlgHom.id k A)
+
+/-- `incl` is injective, since `↥F → L` is injective and `A` is flat over the field `k`. -/
+private theorem inclIntermediateField_injective (F : IntermediateField k L) :
+    Function.Injective (inclIntermediateField (A := A) F) := by
+  have h : ((inclIntermediateField (A := A) F).toLinearMap : ↥F ⊗[k] A →ₗ[k] L ⊗[k] A)
+      = LinearMap.rTensor A F.val.toLinearMap := by
+    ext x a; simp [inclIntermediateField]
+  have := Module.Flat.rTensor_preserves_injective_linearMap (M := A) F.val.toLinearMap
+    F.val.injective
+  rwa [← h] at this
+
+/-- The image of `↥F ⊗[k] A` in `L ⊗[k] A`, as a subring. -/
+private noncomputable def inclIntermediateFieldRange (F : IntermediateField k L) :
+    Subring (L ⊗[k] A) :=
+  (inclIntermediateField (A := A) F).range.toSubring
+
+/-- The images of the base changes grow with the subextension. -/
+private theorem inclIntermediateFieldRange_mono {F₁ F₂ : IntermediateField k L}
+    (h : F₁ ≤ F₂) :
+    inclIntermediateFieldRange (A := A) F₁ ≤ inclIntermediateFieldRange (A := A) F₂ := by
+  have hcomp : (inclIntermediateField (A := A) F₂).comp
+      (Algebra.TensorProduct.map (IntermediateField.inclusion h) (AlgHom.id k A))
+      = inclIntermediateField (A := A) F₁ := by
+    ext x <;> simp [inclIntermediateField]
+  have hle := AlgHom.range_comp_le_range
+    (Algebra.TensorProduct.map (IntermediateField.inclusion h) (AlgHom.id k A))
+    (inclIntermediateField (A := A) F₂)
+  rw [hcomp] at hle
+  exact fun x hx => hle hx
+
+/-- Normality of a base change `L ⊗[k] A` along a field extension `L/k` is detected by the
+finitely generated subextensions of `L/k`. -/
+theorem isNormalRing_tensorProduct_of_forall_fg_intermediateField
+    {k L A : Type*} [Field k]
+    [Field L] [Algebra k L] [CommRing A] [Algebra k A]
+    (H : ∀ F : IntermediateField k L, F.FG → IsNormalRing (↥F ⊗[k] A)) :
+    IsNormalRing (L ⊗[k] A) := by
+  have : Nonempty {F : IntermediateField k L // F.FG} := ⟨⟨⊥, IntermediateField.fg_bot⟩⟩
+  have : IsDirectedOrder {F : IntermediateField k L // F.FG} :=
+    ⟨fun i j => ⟨⟨i.1 ⊔ j.1, IntermediateField.fg_sup i.2 j.2⟩,
+      Subtype.coe_le_coe.mp le_sup_left, Subtype.coe_le_coe.mp le_sup_right⟩⟩
+  refine isNormalRing_of_directedUnion (ι := {F : IntermediateField k L // F.FG})
+    (fun i => inclIntermediateFieldRange (A := A) i.1)
+    (fun _ _ h => inclIntermediateFieldRange_mono h) (fun x => ?_) (fun i => ?_)
+  · induction x with
+    | tmul l a =>
+        refine ⟨⟨IntermediateField.adjoin k {l},
+          IntermediateField.fg_adjoin_of_finite (Set.finite_singleton l)⟩,
+          ⟨⟨l, IntermediateField.subset_adjoin k _ rfl⟩ ⊗ₜ[k] a, ?_⟩⟩
+        simp [inclIntermediateField]
+    | add x y hx hy =>
+        obtain ⟨i, hi⟩ := hx
+        obtain ⟨j, hj⟩ := hy
+        obtain ⟨m, him, hjm⟩ := exists_ge_ge i j
+        exact ⟨m, add_mem (inclIntermediateFieldRange_mono him hi)
+          (inclIntermediateFieldRange_mono hjm hj)⟩
+  · exact IsNormalRing.congr
+      (AlgEquiv.ofInjective (inclIntermediateField (A := A) i.1)
+        (inclIntermediateField_injective i.1)).toRingEquiv (H i.1 i.2)
+
 end FG
 
 namespace Stacks.GeometricallyNormal.Criterion
 
 /-! ### Descent along a faithfully flat base change of fields -/
 
+/-- Normality of a base change descends along a field extension of the extension: if
+`K' ⊗[k] A` is normal and `k ⊆ K ⊆ K'`, then `K ⊗[k] A` is normal. -/
+private theorem isNormalRing_tensorProduct_of_isScalarTower {k K K' A : Type*} [Field k] [Field K]
+    [Field K'] [Algebra k K] [Algebra k K'] [Algebra K K'] [IsScalarTower k K K'] [CommRing A]
+    [Algebra k A] (h : IsNormalRing (K' ⊗[k] A)) : IsNormalRing (K ⊗[k] A) := by
+  have e : K' ⊗[k] A ≃+* (K ⊗[k] A) ⊗[K] K' :=
+    (Algebra.TensorProduct.cancelBaseChange k K K' K' A).symm.toRingEquiv.trans
+      (Algebra.TensorProduct.comm K K' (K ⊗[k] A)).toRingEquiv
+  exact isDomain_and_isIntegrallyClosed_atPrime_of_faithfullyFlat (IsNormalRing.congr e h)
+
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 /-! ### Base change along a purely transcendental extension -/
 
+/-- Base change of a normal ring along a purely transcendental field extension is normal. -/
+private theorem isNormalRing_tensorProduct_fractionRing_mvPolynomial (k : Type*) [Field k]
+    (σ : Type*) {N : Type*} [CommRing N] [Algebra k N] (h : IsNormalRing N) :
+    IsNormalRing (FractionRing (MvPolynomial σ k) ⊗[k] N) := by
+  have h1 : IsNormalRing (MvPolynomial σ k ⊗[k] N) :=
+    IsNormalRing.congr (((Algebra.TensorProduct.comm k (MvPolynomial σ k) N).trans
+      ((MvPolynomial.algebraTensorAlgEquiv k N).restrictScalars k)).symm.toRingEquiv)
+      (isNormalRing_mvPolynomial σ h)
+  refine IsNormalRing.congr (Algebra.TensorProduct.cancelBaseChange k (MvPolynomial σ k)
+    (FractionRing (MvPolynomial σ k)) (FractionRing (MvPolynomial σ k)) N).toRingEquiv ?_
+  exact h1.isLocalization (Algebra.algebraMapSubmonoid (MvPolynomial σ k ⊗[k] N)
+    (nonZeroDivisors (MvPolynomial σ k))) _
+
 /-! ### Base change along a separable, or separably generated, extension -/
+
+/-- **Base change of a normal ring along a finite separable field extension is normal**, being
+étale over it. -/
+private theorem isNormalRing_tensorProduct_of_finiteDimensional {F B N : Type*} [Field F] [Field B]
+    [Algebra F B] [Algebra.IsSeparable F B] [FiniteDimensional F B] [CommRing N] [Algebra F N]
+    (h : IsNormalRing N) : IsNormalRing (B ⊗[F] N) := by
+  have : Algebra.Etale F B :=
+    ⟨Algebra.FormallyEtale.of_isSeparable F B, Algebra.FinitePresentation.of_finiteType.mp
+      inferInstance⟩
+  exact IsNormalRing.congr (Algebra.TensorProduct.comm F N B).toRingEquiv
+    (IsNormalRing.of_etale (R := N) h)
+
+/-- Base change of a normal ring along a separable algebraic field extension is normal: by the
+reduction to finitely generated subextensions one may assume the extension finite. -/
+private theorem isNormalRing_tensorProduct_of_isSeparable {F K T : Type*} [Field F] [Field K]
+    [Algebra F K] [Algebra.IsSeparable F K] [CommRing T] [Algebra F T] (h : IsNormalRing T) :
+    IsNormalRing (K ⊗[F] T) := by
+  refine isNormalRing_tensorProduct_of_forall_fg_intermediateField fun M hM => ?_
+  obtain ⟨s, rfl⟩ := hM
+  have : FiniteDimensional F ↥(IntermediateField.adjoin F (s : Set K)) :=
+    IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
+  exact isNormalRing_tensorProduct_of_finiteDimensional h
+
+/-- **Base change of a normal ring along a separably generated field extension is normal.** With
+`s` a separating transcendence basis of `K/F`, the base change factors through `F(s)`, where
+`F(s) ⊗[F] T` is a localization of the polynomial ring `T[s]`, and `K/F(s)` is separable
+algebraic. -/
+private theorem isNormalRing_tensorProduct_of_isSeparablyGenerated (F : Type u) (K : Type v)
+    [Field F] [Field K] [Algebra F K] [Algebra.IsSeparablyGenerated F K] (T : Type w) [CommRing T]
+    [Algebra F T] (h : IsNormalRing T) : IsNormalRing (K ⊗[F] T) := by
+  obtain ⟨s, hs, hsep⟩ :=
+    Algebra.IsSeparablyGenerated.isSeparable (k := F) (K := K)
+  have := hsep
+  have e : FractionRing (MvPolynomial (s : Type v) F) ≃ₐ[F] IntermediateField.adjoin F s :=
+    hs.1.aevalEquivField.trans (IntermediateField.equivOfEq (by rw [Subtype.range_coe]))
+  have hbase : IsNormalRing (↥(IntermediateField.adjoin F s) ⊗[F] T) :=
+    IsNormalRing.congr (Algebra.TensorProduct.congr e AlgEquiv.refl).toRingEquiv
+      (isNormalRing_tensorProduct_fractionRing_mvPolynomial F (s : Type v) h)
+  exact IsNormalRing.congr (Algebra.TensorProduct.cancelBaseChange F
+      ↥(IntermediateField.adjoin F s) K K T).toRingEquiv
+    (isNormalRing_tensorProduct_of_isSeparable hbase)
+
+/-- Base change along a separably generated extension of an intermediate base field: if
+`k' ⊗[k] A` is normal and `K'/k'` is separably generated, then `K' ⊗[k] A` is normal. -/
+private theorem isNormalRing_tensorProduct_of_isSeparablyGenerated_of_isScalarTower
+    {k k' K' A : Type*} [Field k] [Field k'] [Field K'] [CommRing A] [Algebra k A]
+    [Algebra k k'] [Algebra k K'] [Algebra k' K'] [IsScalarTower k k' K']
+    [Algebra.IsSeparablyGenerated k' K'] (h : IsNormalRing (k' ⊗[k] A)) :
+    IsNormalRing (K' ⊗[k] A) :=
+  IsNormalRing.congr (Algebra.TensorProduct.cancelBaseChange k k' K' K' A).toRingEquiv
+    (isNormalRing_tensorProduct_of_isSeparablyGenerated k' K' _ h)
+
+/-- **Item (3) ⇒ item (1) of Stacks 037Z.** If `k' ⊗[k] A` is normal for every finite purely
+inseparable extension `k'/k`, then `L ⊗[k] A` is normal for every field extension `L/k`. -/
+private theorem isNormalRing_tensorProduct_of_forall_finiteDimensional_isPurelyInseparable
+    {k : Type u} [Field k] {A : Type v} [CommRing A] [Algebra k A]
+    (H : ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
+      [IsPurelyInseparable k k'], IsNormalRing (k' ⊗[k] A))
+    (L : Type u) [Field L] [Algebra k L] : IsNormalRing (L ⊗[k] A) := by
+  refine isNormalRing_tensorProduct_of_forall_fg_intermediateField fun F hF => ?_
+  have : Algebra.EssFiniteType k ↥F := IntermediateField.essFiniteType_iff.2 hF
+  obtain ⟨L', k₀, -, -, hfin, hpi, hsg⟩ :=
+    exists_isPurelyInseparable_and_isSeparablyGenerated_of_essFiniteType k ↥F (AlgebraicClosure ↥F)
+  have : FiniteDimensional k ↥k₀ := hfin
+  have := hpi
+  have := hsg
+  have hL' : IsNormalRing (↥L' ⊗[k] A) :=
+    isNormalRing_tensorProduct_of_isSeparablyGenerated_of_isScalarTower (K' := ↥L') (H ↥k₀)
+  exact isNormalRing_tensorProduct_of_isScalarTower hL'
+
+/-- **Stacks 037Z**: the four conditions of `Algebra.isNormalRing_tensorProduct_tfae` are
+equivalent. The cycle proved is (1) `⇒` (2) `⇒` (3) `⇒` (1) together with (1) `⇒` (4) `⇒` (3). -/
+public theorem solution
+    (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (A : Type v) [CommRing A] [Algebra k A]
+    (kperf : Type w) [Field kperf] [Algebra k kperf] [ExpChar kperf p] [PerfectRing kperf p]
+    [IsPerfectClosure (algebraMap k kperf) p] :
+    [∀ (k' : Type u) [Field k'] [Algebra k k'], IsNormalRing (k' ⊗[k] A),
+      ∀ (k' : Type u) [Field k'] [Algebra k k'] [Algebra.EssFiniteType k k'],
+        IsNormalRing (k' ⊗[k] A),
+      ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
+        [IsPurelyInseparable k k'], IsNormalRing (k' ⊗[k] A),
+      IsNormalRing (kperf ⊗[k] A)].TFAE := by
+  have : IsPurelyInseparable k kperf := IsPRadical.isPurelyInseparable k kperf p
+  have : PerfectField kperf := PerfectRing.toPerfectField kperf p
+  tfae_have 1 → 2 := fun H k' _ _ _ => H k'
+  tfae_have 2 → 3 := fun H k' _ _ _ _ => H k'
+  tfae_have 3 → 1 := fun H k' _ _ =>
+    isNormalRing_tensorProduct_of_forall_finiteDimensional_isPurelyInseparable H k'
+  tfae_have 1 → 4 := by
+    intro H
+    let f : kperf →ₐ[k] AlgebraicClosure k := IsAlgClosed.lift
+    exact IsNormalRing.congr
+      (Algebra.TensorProduct.congr (AlgEquiv.ofInjectiveField f) AlgEquiv.refl).symm.toRingEquiv
+      (H ↥f.fieldRange)
+  tfae_have 4 → 3 := by
+    intro h k' _ _ _ _
+    obtain ⟨f⟩ : Nonempty (k' →ₐ[k] kperf) := inferInstance
+    let _ : Algebra k' kperf := f.toRingHom.toAlgebra
+    have : IsScalarTower k k' kperf :=
+      IsScalarTower.of_algebraMap_eq fun x => (f.commutes x).symm
+    exact isNormalRing_tensorProduct_of_isScalarTower h
+  tfae_finish
 
 end Stacks.GeometricallyNormal.Criterion
 
@@ -403,6 +593,27 @@ open scoped TensorProduct
 universe u v w
 
 namespace Algebra
+
+/-- **Stacks 037Z.** Let `k` be a field of exponential characteristic `p` and let `A` be a
+commutative `k`-algebra. The following are equivalent:
+(1) `k' ⊗[k] A` is a normal ring for every field extension `k'/k`;
+(2) `k' ⊗[k] A` is a normal ring for every finitely generated field extension `k'/k`;
+(3) `k' ⊗[k] A` is a normal ring for every finite purely inseparable extension `k'/k`;
+(4) `k^{perf} ⊗[k] A` is a normal ring, for a perfect closure `k^{perf}` of `k`. -/
+@[stacks 037Z "The source's four conditions in its order, with a normal ring spelled by the
+  library's `IsNormalRing` (Definition 00GV), a finitely generated field extension by
+  `Algebra.EssFiniteType`, and the perfect closure taken abstractly, as `IsPerfectClosure`."]
+public theorem isNormalRing_tensorProduct_tfae
+    (k : Type u) [Field k] (p : ℕ) [ExpChar k p] (A : Type v) [CommRing A] [Algebra k A]
+    (kperf : Type w) [Field kperf] [Algebra k kperf] [ExpChar kperf p] [PerfectRing kperf p]
+    [IsPerfectClosure (algebraMap k kperf) p] :
+    [∀ (k' : Type u) [Field k'] [Algebra k k'], IsNormalRing (k' ⊗[k] A),
+      ∀ (k' : Type u) [Field k'] [Algebra k k'] [EssFiniteType k k'],
+        IsNormalRing (k' ⊗[k] A),
+      ∀ (k' : Type u) [Field k'] [Algebra k k'] [FiniteDimensional k k']
+        [IsPurelyInseparable k k'], IsNormalRing (k' ⊗[k] A),
+      IsNormalRing (kperf ⊗[k] A)].TFAE :=
+  Stacks.GeometricallyNormal.Criterion.solution k p A kperf
 
 end Algebra
 

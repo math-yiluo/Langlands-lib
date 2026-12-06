@@ -8,13 +8,14 @@ An irreducible scheme locally of finite type over a field has the same Krull dim
 
 On an affine open, the prime-spectrum formula reduces the local dimension to the dimension of the unique irreducible component. Any two nonempty affine opens meet, so comparison at a point in their intersection makes these dimensions equal. Taking suprema of local dimensions gives the comparison for X and U.
 
-This is the nonempty-open clause of Tag 0A21. SGA 3 VIB 1.5 is cited for comparison of the dimensions of opens. The module docstring also announces that the dimension of X is its dimension at every point; the file does not state this.
+The theorem `topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible` also identifies the dimension of X with its dimension at each point. A neighbourhood attaining the local dimension exists; the nonempty-open theorem identifies the dimension of that neighbourhood with the global dimension. This concerns topological local dimension, not the Krull dimension of the local ring.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [0A21](https://stacks.math.columbia.edu/tag/0A21) | `topologicalKrullDim_eq_of_isOpen` | dimension_nonempty_open |
+| [0A21](https://stacks.math.columbia.edu/tag/0A21) | `topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible` | dimension_at_point_irreducible |
 
 ## References to EGA and SGA
 
@@ -30,7 +31,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 5 declarations of the source file 4 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

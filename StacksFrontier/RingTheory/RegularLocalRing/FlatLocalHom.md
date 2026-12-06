@@ -2,7 +2,7 @@
 
 Module `StacksFrontier.RingTheory.RegularLocalRing.FlatLocalHom`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-Regularity descends from the target of a flat local homomorphism. The file also defines the closed fibre of a local homomorphism and proves the dimension formula for flat ones.
+Regularity ascends and descends under the stated hypotheses for flat local homomorphisms. The file also defines the closed fibre of a local homomorphism and proves the dimension formula for flat ones.
 
 For a local ring R and an R-algebra S, `ClosedFibre R S` is the quotient of S by the extension of the maximal ideal of R. When S and the structure map are local, the quotient is local (`ClosedFibre.instIsLocalRing`) with maximal ideal the image of the maximal ideal of S.
 
@@ -13,15 +13,14 @@ The dimension formula comes from going-down for flat maps and the height formula
 
 The descent statement explicitly requires locality and Noetherianity of the source. It allows independent ring universes by using a model of the base-changed residue field in the target module universe.
 
-The first module docstring announces that a flat local map with regular source and regular closed fibre has a regular target, and outlines its proof; that result is not in the file.
-
-Stacks Project, Tag 00ON and Tag 00OF. The descent proof uses Tag 00O1, Tag 00O5, Tag 00O7, and Tag 00OC. EGA 0 19.7.1 and SGA 1 III 1.7 concern the closed fibre, and EGA IV 6.1.1 and 6.1.2 concern the dimension formula. The descent result cites EGA IV 6.5.1, EGA 0 17.3.3, and SGA 1 I 9.1.
+`isRegularLocalRing_of_flat_of_closedFibre` proves ascent for a flat local map of Noetherian local rings when both the source and closed fibre are regular local. The lemma `spanFinrank_maximalIdeal_le_add_spanFinrank_closedFibre` bounds the embedding dimension of the target by the sum of the embedding dimensions of the source and fibre, by lifting generators from the fibre and adjoining the images of generators from the source. This sum is the dimension of the target by the flat dimension formula, yielding regularity.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
-| [00OF](https://stacks.math.columbia.edu/tag/00OF) | `IsRegularLocalRing.of_flat_of_isLocalHom` | The source's \"local Noetherian and regular\" for `S` is the single class `IsRegularLocalRing S` (Definition 00KU), which extends `IsLocalRing` and `IsNoetherianRing`; the homomorphism is `algebraMap R S`, flat as `Module.Flat R S` and local as `IsLocalHom (algebraMap R S)`, the hypothesis pair of `Module.FaithfullyFlat.of_flat_of_isLocalHom`. See the module docstring. |
+| [031E](https://stacks.math.columbia.edu/tag/031E) | `isRegularLocalRing_of_flat_of_closedFibre` |  |
+| [00OF](https://stacks.math.columbia.edu/tag/00OF) | `IsRegularLocalRing.of_flat_of_isLocalHom` | The source's "local Noetherian and regular" for `S` is the single class `IsRegularLocalRing S` (Definition 00KU), which extends `IsLocalRing` and `IsNoetherianRing`; the homomorphism is `algebraMap R S`, flat as `Module.Flat R S` and local as `IsLocalHom (algebraMap R S)`, the hypothesis pair of `Module.FaithfullyFlat.of_flat_of_isLocalHom`. See the module docstring. |
 
 ## References to EGA and SGA
 
@@ -39,6 +38,9 @@ Stacks Project, Tag 00ON and Tag 00OF. The descent proof uses Tag 00O1, Tag 00O5
 | EGA | IV 6.1.1 | `ringKrullDim_eq_add_ringKrullDim_closedFibre` | Flat case of (6.1.1.1) |
 | EGA | IV 6.1.2 | `ringKrullDim_eq_add_ringKrullDim_closedFibre` |  |
 | EGA | IV 6.1.3 | `ringKrullDim_eq_add_ringKrullDim_closedFibre` | special case |
+| EGA | IV 6.5.2 | `isRegularLocalRing_of_flat_of_closedFibre` | (ii), local case |
+| SGA | 1 I 9.1 | `isRegularLocalRing_of_flat_of_closedFibre` | A regular ⇒ B regular |
+| EGA | IV 7.5.1.1 | `isRegularLocalRing_of_flat_of_closedFibre` | special case |
 | EGA | IV 6.2.1 | `hasProjectiveDimensionLE_of_baseChange` | (ii) |
 | EGA | 0 17.3.3 | `solution` |  |
 | EGA | IV 6.5.1 | `solution` |  |
@@ -50,8 +52,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 13 declarations of the source file 10 are kept. The 3 left out are not needed by the results for which the extract is made: `Submodule.spanRank_le_spanRank_add_spanRank_map_mkQ`, `isRegularLocalRing_of_flat_of_closedFibre`, `spanFinrank_maximalIdeal_le_add_spanFinrank_closedFibre`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 19 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text. The 16 on kept declarations are listed above; the 3 on a declaration left out are not in the file.
+- 19 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.

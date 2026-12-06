@@ -66,6 +66,11 @@ def IsBirational {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop :=
   Set.BijOn f (genericPoints X) (genericPoints Y) ∧
     ∀ x : X, x ∈ genericPoints X → IsIso (f.stalkMap x)
 
+/-- The defining characterization of a birational morphism. -/
+theorem isBirational_iff {X Y : Scheme.{u}} (f : X ⟶ Y) :
+    IsBirational f ↔ Set.BijOn f (genericPoints X) (genericPoints Y) ∧
+        ∀ x : X, x ∈ genericPoints X → IsIso (f.stalkMap x) := Iff.rfl
+
 /-- A birational morphism bijects the generic points of irreducible components. -/
 theorem IsBirational.bijOn {X Y : Scheme.{u}} {f : X ⟶ Y} (hf : IsBirational f) :
     Set.BijOn f (genericPoints X) (genericPoints Y) := hf.1

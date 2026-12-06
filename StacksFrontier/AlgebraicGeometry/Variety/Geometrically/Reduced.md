@@ -11,21 +11,24 @@ For a scheme over a field, geometric reducedness at a point can be read from its
 
 The stalk after base change is a localization of the tensor product with the original stalk. For purely inseparable extensions, powers of elements of the tensor product come from the original stalk, so the elements inverted are already units. This gives the converse comparison needed for the algebraic test by finite purely inseparable extensions.
 
-The predicate defined here concerns schemes over fields. Mathlib's morphism predicate allows arbitrary bases. The field extensions and scheme in the pointwise test share a Lean universe. The k-algebra structure on the stalk is induced by the stalk map of f.
+The predicate defined here concerns schemes over fields. Mathlib's morphism predicate allows arbitrary bases. The field extensions and scheme in the pointwise test share a Lean universe. The k-algebra structure on the stalk is induced by the stalk map of f. The module docstring also announces a separate predicate for geometric reducedness at every point and its perfect-field consequence, which are not in the file.
 
-The pointwise definition is the condition of part (1) of Tag 035V, and the stalk criterion is Tag 035W. The pointwise definition refers to EGA IV 4.6.12. The module docstring and the docstrings of the first two declarations also speak of a predicate for geometric reducedness over the field, at every point, which carries Tag 035V, and the module docstring announces results over a perfect field; none of these is in the file.
+Over a perfect field, `isGeometricallyReducedAt_of_isReduced` shows that a reduced stalk is geometrically reduced. Every extension of a perfect field is separably generated, so the tensor product with the reduced stalk stays reduced by the separable tensor-product criterion.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [035W](https://stacks.math.columbia.edu/tag/035W) | `isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk` |  |
+| [020I](https://stacks.math.columbia.edu/tag/020I) | `isGeometricallyReducedAt_of_isReduced` | part (1) |
 
 ## References to EGA and SGA
 
 | Source | Place | Declaration | Note |
 | --- | --- | --- | --- |
 | EGA | IV 4.6.12 | `IsGeometricallyReducedAt` |  |
+| EGA | IV 4.6.11 | `isGeometricallyReducedAt_of_isReduced` | partial |
+| EGA | IV 4.6.12 | `isGeometricallyReducedAt_of_isReduced` | special case |
 
 ## Origin of the file
 
@@ -33,8 +36,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 9 declarations of the source file 6 are kept. The 3 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.IsGeometricallyReducedOver`, `AlgebraicGeometry.geometricallyReduced_of_isReduced`, `AlgebraicGeometry.isGeometricallyReducedAt_of_isReduced`.
+- Of the 9 declarations of the source file 7 are kept. The 2 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.IsGeometricallyReducedOver`, `AlgebraicGeometry.geometricallyReduced_of_isReduced`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- One reference to EGA or SGA, written in the source as an attribute of that library, is taken out of the Lean text and listed above.
+- 3 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 2 others belong to declarations left out.

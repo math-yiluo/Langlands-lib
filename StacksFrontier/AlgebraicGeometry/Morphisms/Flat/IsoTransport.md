@@ -4,7 +4,7 @@ Module `StacksFrontier.AlgebraicGeometry.Morphisms.Flat.IsoTransport`, an extrac
 
 For a morphism of ringed spaces p : X ⟶ Y, relative flatness of a sheaf of modules is flatness of its stalk at x over the base stalk at p(x). This property is invariant under isomorphism of sheaves of modules on X.
 
-Given an isomorphism F ≅ G and a point x, `isFlatOverAt_of_moduleIso` transfers flatness over Y at x from F to G. `isFlatOverAt_iff_of_moduleIso` gives the pointwise equivalence. The global form that the module docstring also lists is not in the file.
+Given an isomorphism F ≅ G and a point x, `isFlatOverAt_of_moduleIso` transfers flatness over Y at x from F to G. `isFlatOverAt_iff_of_moduleIso` gives the pointwise equivalence. `isFlatOver_iff_of_moduleIso` gives the global equivalence by applying the pointwise equivalence at every point of X.
 
 The induced linear equivalence on stalks is linear over the base by restriction of scalars. The proof checks on germs that `SemilinearStalk.commStalkRingEquiv` identifies the actions calculated in `RingCat` and `CommRingCat`.
 
@@ -18,6 +18,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 5 declarations of the source file 4 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isFlatOver_iff_of_moduleIso`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

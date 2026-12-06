@@ -14,7 +14,7 @@ The ascent theorem requires flatness in both branches of its disjunction. Two mo
 
 ## References
 
-Tag 00R5 is the main statement. Tag 00LM concerns regular sequences under base change, Tag 00LK the bound of depth by dimension, and Tag 00OK integral extensions. See also EGA 0 17.3.5.
+Tag 00R5 is the main statement. Tag 00LM concerns regular sequences under base change, Tag 00LK the bound of depth by dimension, and Tag 00OK integral extensions.
 
 ## Stacks Project tags
 
@@ -38,4 +38,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- One reference to EGA or SGA, written in the source as an attribute of that library, is taken out of the Lean text and listed above.
+- One reference to EGA or SGA, written in the source as an attribute of that library, is taken out of the Lean text and listed above; the source's 7 others belong to declarations left out.

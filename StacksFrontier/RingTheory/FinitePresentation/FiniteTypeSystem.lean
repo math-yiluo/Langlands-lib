@@ -69,6 +69,10 @@ instance (i : Index R₀) : CommRing (Base R₀ i) := inferInstanceAs (CommRing 
 /-- The algebra structure of `R` over `R_λ`, given by the inclusion `R_λ ⊆ R`. -/
 instance (i : Index R₀) : Algebra (Base R₀ i) R := inferInstanceAs (Algebra i.1 R)
 
+/-- `R_λ → R` is the inclusion of a subring. -/
+theorem algebraMap_base_injective (i : Index R₀) :
+    Function.Injective (algebraMap (Base R₀ i) R) := Subtype.val_injective
+
 /-- The algebra structure of `R_λ` over `R₀`, given by the inclusion `R₀ ⊆ R_λ`. -/
 instance (i : Index R₀) : Algebra R₀ (Base R₀ i) :=
   (RingHom.codRestrict R₀.subtype i.1 fun x => i.2.1 x.2).toAlgebra
@@ -257,6 +261,10 @@ instance : IsScalarTower (Base R₀ i) (Ring R₀ S₀ i) (Ring R₀ S₀ j) :=
 /-- For `λ ≤ μ`, the map `R_λ → S_μ` factors through `R_μ`. -/
 instance : IsScalarTower (Base R₀ i) (Base R₀ j) (Ring R₀ S₀ j) :=
   IsScalarTower.of_algebraMap_eq fun r => (ringMap_algebraMap R₀ S₀ h.out r).symm
+
+/-- For `λ ≤ μ`, the map `S₀ → S_μ` factors through `S_λ`. -/
+instance : IsScalarTower S₀ (Ring R₀ S₀ i) (Ring R₀ S₀ j) :=
+  IsScalarTower.of_algebraMap_eq fun s => ((ringMapOver R₀ S₀ h.out).commutes s).symm
 
 /-- The transition squares `R_λ → R_μ`, `S_λ → S_μ` are cartesian: `S_μ = R_μ ⊗_{R_λ} S_λ`. -/
 theorem ringMap_isPushout :

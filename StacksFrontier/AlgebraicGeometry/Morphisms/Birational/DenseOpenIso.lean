@@ -285,4 +285,22 @@ public theorem exists_dense_opens_isIso_resLE_of_isBirational
   simp only [← Category.assoc, Iso.inv_hom_id, Category.id_comp]
   rfl
 
+/-- A birational morphism of schemes over a base, under either finiteness hypothesis of
+`exists_dense_opens_isIso_resLE_of_isBirational`, restricts to an isomorphism of dense opens
+compatible with the structure morphisms, i.e. a partial isomorphism over the base
+(`Scheme.BirationalOver`). The final assertion of [Stacks, Tag 0BAC], phrased with dominant
+rational maps as in [Stacks, Tag 0A20], is `Scheme.dominantBirationalOver_of_isBirational`. -/
+public theorem birationalOver_of_isBirational
+    {S X Y : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) (f : X ⟶ Y)
+    [Finite (irreducibleComponents X)] [Finite (irreducibleComponents Y)]
+    (hf : IsBirational f) (hfS : f ≫ sY = sX)
+    (hfin : (LocallyOfFiniteType f ∧ IsReduced Y) ∨ LocallyOfFinitePresentation f) :
+    Scheme.BirationalOver sX sY := by
+  obtain ⟨U, V, hUV, hU, hV, hiso⟩ :=
+    exists_dense_opens_isIso_resLE_of_isBirational f hf hfin
+  let e : U.toScheme ≅ V.toScheme := asIso (f.resLE V U hUV)
+  refine ⟨⟨U, hU, V, hV, e⟩, ?_⟩
+  dsimp [Scheme.PartialIso.IsOver, e]
+  rw [← Category.assoc, Scheme.Hom.resLE_comp_ι, Category.assoc, hfS]
+
 end AlgebraicGeometry

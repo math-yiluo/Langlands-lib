@@ -49,6 +49,72 @@ namespace Scheme.Hom
 theorem asFiberAt_rfl {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) :
     asFiberAt f x (f x) rfl = f.asFiber x := rfl
 
+/-- The inclusion of the fibre sends `asFiberAt f x y h` back to `x`. -/
+theorem fiberι_asFiberAt {X Y : Scheme.{u}} (f : X ⟶ Y) (x : X) (y : Y) (h : f x = y) :
+    f.fiberι y (asFiberAt f x y h) = x := by
+  cases h
+  exact f.fiberι_asFiber x
+
+/-- The morphism from the fibre of a composition `i ≫ f` to the fibre of `f` over the same
+point of the target. -/
+noncomputable def fiberMapComp {T X S : Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (s : S) :
+    (i ≫ f).fiber s ⟶ f.fiber s :=
+  (pullbackRightPullbackFstIso f (S.fromSpecResidueField s) i).inv ≫
+    pullback.snd i (f.fiberι s)
+
+/-- The morphism of fibres induced by a composition `i ≫ f` is compatible with the inclusions of
+the fibres into `X` and `T`. -/
+theorem fiberMapComp_fiberι {T X S : Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (s : S) :
+    fiberMapComp i f s ≫ f.fiberι s = (i ≫ f).fiberι s ≫ i := by
+  change
+    ((pullbackRightPullbackFstIso f (S.fromSpecResidueField s) i).inv ≫
+      pullback.snd i (pullback.fst f (S.fromSpecResidueField s))) ≫
+      pullback.fst f (S.fromSpecResidueField s) =
+    pullback.fst (i ≫ f) (S.fromSpecResidueField s) ≫ i
+  rw [Category.assoc, ← pullback.condition, ← Category.assoc,
+    pullbackRightPullbackFstIso_inv_fst]
+
+/-- The morphism of fibres induced by a composition is compatible with the two maps to the
+spectrum of the residue field at the base point. -/
+theorem fiberMapComp_fiberToSpecResidueField {T X S : Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S)
+    (s : S) : fiberMapComp i f s ≫ f.fiberToSpecResidueField s =
+      (i ≫ f).fiberToSpecResidueField s :=
+  pullbackRightPullbackFstIso_inv_snd_snd f (S.fromSpecResidueField s) i
+
+/-- The image of the fibre of a composition `i ≫ f` inside the fibre of `f` is the part of the
+latter lying over the image of `i`. -/
+theorem range_fiberMapComp {T X S : Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (s : S) :
+    Set.range (fiberMapComp i f s).base = (f.fiberι s).base ⁻¹' Set.range i.base := by
+  let e := pullbackRightPullbackFstIso f (S.fromSpecResidueField s) i
+  have hsurj : Function.Surjective e.inv.base := fun x => ⟨e.hom.base x, by simp⟩
+  change Set.range ((pullback.snd i (pullback.fst f (S.fromSpecResidueField s))).base ∘
+      e.inv.base) =
+    (pullback.fst f (S.fromSpecResidueField s)).base ⁻¹' Set.range i.base
+  rw [Set.range_comp, hsurj.range_eq, Set.image_univ, Scheme.Pullback.range_snd]
+
+/-- The morphism of fibres induced by a composition `i ≫ f` sends the point of `(i ≫ f).fiber s`
+given by `t` to the point of `f.fiber s` given by `i t`. -/
+theorem fiberMapComp_asFiberAt {T X S : Scheme.{u}} (i : T ⟶ X) (f : X ⟶ S) (t : T) (s : S)
+    (h : (i ≫ f) t = s) :
+    fiberMapComp i f s (asFiberAt (i ≫ f) t s h) =
+      asFiberAt f (i t) s ((Scheme.Hom.comp_apply i f t).symm.trans h) := by
+  refine (f.fiberι s).isEmbedding.injective ?_
+  simpa [fiberι_asFiberAt] using
+    congrArg (fun q => q (asFiberAt (i ≫ f) t s h)) (fiberMapComp_fiberι i f s)
+
+/-- The morphism of fibres induced by a composition `i ≫ f` is a closed immersion when `i` is. -/
+theorem isClosedImmersion_fiberMapComp {T X S : Scheme.{u}} (i : T ⟶ X)
+    [IsClosedImmersion i] (f : X ⟶ S) (s : S) : IsClosedImmersion (fiberMapComp i f s) := by
+  have h : IsClosedImmersion (pullback.snd i (f.fiberι s)) := inferInstance
+  exact (MorphismProperty.cancel_left_of_respectsIso (P := @IsClosedImmersion)
+    (pullbackRightPullbackFstIso f (S.fromSpecResidueField s) i).inv
+    (pullback.snd i (f.fiberι s))).mpr h
+
+/-- The morphism of fibres induced by a composition `i ≫ f` is a closed immersion when `i` is. -/
+instance fiberMapComp_isClosedImmersion {T X S : Scheme.{u}} (i : T ⟶ X)
+    [IsClosedImmersion i] (f : X ⟶ S) (s : S) : IsClosedImmersion (fiberMapComp i f s) :=
+  isClosedImmersion_fiberMapComp i f s
+
 end Scheme.Hom
 
 /-- A point of the source of an open immersion whose image is generic in an irreducible

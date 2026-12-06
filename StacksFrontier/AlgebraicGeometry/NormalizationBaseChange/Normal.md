@@ -2,7 +2,7 @@
 
 Module `StacksFrontier.AlgebraicGeometry.NormalizationBaseChange.Normal`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-This file proves normality of the normalization and describes its behavior on generic points.
+This file proves normality of the normalization, characterizes when the normalization morphism is an isomorphism, and describes its effect on generic points.
 
 ## Normalization
 
@@ -29,13 +29,18 @@ non-zerodivisors in the relative normalization over an affine open
 one by `mem_genericPoints_of_iso` and `mem_genericPoints_subschemeι_nilradical`, the closed
 immersion of the reduction being a homeomorphism.
 
-The module docstring also announces that the normalization morphism is an isomorphism exactly
-when X is normal, and the preservation of normality under a separable extension of the ground
-field; they are not in this file.
+With the same finiteness witness, `Scheme.isIso_normalization_iff_isNormal` proves that the normalization morphism is an isomorphism exactly when X is normal. In the forward direction, normality transfers across the isomorphism. For `Scheme.isIso_normalization_of_isNormal`, the map on each affine chart is the spectrum of the inclusion into the integral closure in the total fraction ring. That inclusion is injective by localization at non-zerodivisors and surjective by normality (Tag 034M). Being an isomorphism is local on the target.
 
-The normality theorem is the normality half of Tag 035Q part (1). The generic-point
-result supplies the mapping condition of Tag 035Q part (4). The normalization results cite
-EGA II 6.3.8 and II 6.3.6 in partial or special cases.
+The statement about preservation of normality under separable extension in the module docstring is not in the file.
+
+The normality theorem is the normality half of Tag 035Q part (1). The disjoint-union assertion in part (1) is not shown here. The generic-point
+result supplies the mapping condition of Tag 035Q part (4).
+
+## Stacks Project tags
+
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [0H7D](https://stacks.math.columbia.edu/tag/0H7D) | `isIso_normalization_iff_isNormal` |  |
 
 ## References to EGA and SGA
 
@@ -50,8 +55,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 14 declarations of the source file 11 are kept. The 3 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.Scheme.isIso_normalization_iff_isNormal`, `AlgebraicGeometry.Scheme.isIso_normalization_of_isNormal`, `AlgebraicGeometry.isNormal_pullback_of_isSeparableExtension`.
+- Of the 14 declarations of the source file 13 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isNormal_pullback_of_isSeparableExtension`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 2 references to EGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 2 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 4 others belong to declarations left out.

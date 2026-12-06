@@ -4,8 +4,7 @@ import Mathlib.Algebra.Module.LocalizedModule.Exact
 
 public import StacksFrontier.Algebra.Homology.Resolution.Syzygies
 public import StacksFrontier.RingTheory.Flat.FlatAtPointCriteria
-public import Mathlib.CategoryTheory.Abelian.Refinements
-public import StacksFrontier.RingTheory.Flat.LocalCriteria.FibreCriteria
+public import StacksFrontier.RingTheory.Flat.LocalCriteria.TorAndNilpotentDescent
 public import StacksFrontier.RingTheory.RegularLocalRing.MvPolynomialFiber
 import StacksFrontier.RingTheory.Flat.ShortExact
 import StacksFrontier.RingTheory.RegularLocalRing.GlobalDimension
@@ -189,6 +188,141 @@ theorem Module.Free.of_isLocalizedModule {R : Type*} [CommRing R] (S : Submonoid
   Module.Free.of_basis ((Module.Free.chooseBasis R M).ofIsLocalizedModule Rₛ S g)
 
 /-! ### Finitely generated relations and their localizations -/
+
+/-- **Finitely many relations suffice whenever their localization is finitely generated.** If the
+localization of `K ≤ F` at `T` is finitely generated, some finitely generated `L ≤ K` already has
+the same localization. -/
+theorem Submodule.exists_fg_le_localized_eq
+    {S F : Type*} [CommRing S] [AddCommGroup F] [Module S F]
+    (T : Submonoid S) (K : Submodule S F) (hK : (K.localized T).FG) :
+    ∃ L ≤ K, L.FG ∧ L.localized T = K.localized T := by
+  classical
+  let f := LocalizedModule.mkLinearMap T F
+  rw [Submodule.localized, Submodule.localized'_eq_span,
+    Submodule.fg_span_iff_fg_span_finset_subset] at hK
+  obtain ⟨t, ht, heq⟩ := hK
+  choose k hk he using fun x : t ↦ ht x.property
+  let L := Submodule.span S (Set.range k)
+  refine ⟨L, Submodule.span_le.mpr ?_, Submodule.fg_span (Set.finite_range k), ?_⟩
+  · rintro _ ⟨x, rfl⟩
+    exact hk x
+  · change (Submodule.span S (Set.range k)).localized' (Localization T) T f = _
+    rw [Submodule.localized'_span, Submodule.localized, Submodule.localized'_eq_span, heq,
+      ← Set.range_comp, show f ∘ k = Subtype.val from funext he, Subtype.range_coe]
+
+/-- **Equality of localized submodules supplies a denominator for each relation.** If the
+localization of `K` at `T` is contained in that of `L`, every `x ∈ K` has a multiple `t • x ∈ L`
+by some `t ∈ T`. -/
+theorem Submodule.exists_smul_mem_of_localized_le
+    {S F : Type*} [CommRing S] [AddCommGroup F] [Module S F]
+    (T : Submonoid S) {K L : Submodule S F}
+    (h : K.localized T ≤ L.localized T) {x : F} (hx : x ∈ K) :
+    ∃ t : T, (t : S) • x ∈ L := by
+  have hm : LocalizedModule.mk x (1 : T) ∈ K.localized T :=
+    ⟨x, hx, 1, (IsLocalizedModule.mk_eq_mk' _ _).symm⟩
+  obtain ⟨y, hy, s, hs⟩ := h hm
+  rw [← IsLocalizedModule.mk_eq_mk', LocalizedModule.mk_eq] at hs
+  obtain ⟨t, ht⟩ := hs
+  refine ⟨t * s, ?_⟩
+  have ht' : (t : S) • y = ((t * s : T) : S) • x := by
+    simpa only [one_smul, Submonoid.smul_def, Submonoid.coe_mul, mul_smul] using ht
+  rw [← ht']
+  exact L.smul_mem _ hy
+
+/-- **A finite family of finitely generated localizations is realized by one finite submodule.**
+If the localizations of `K ≤ F` at finitely many submonoids `T i` are finitely generated, some
+finitely generated `L ≤ K` has the same localizations. -/
+theorem Submodule.exists_fg_le_forall_localized_eq
+    {S F ι : Type*} [CommRing S] [AddCommGroup F] [Module S F] [Finite ι]
+    (T : ι → Submonoid S) (K : Submodule S F)
+    (hK : ∀ i, (K.localized (T i)).FG) :
+    ∃ L ≤ K, L.FG ∧ ∀ i, L.localized (T i) = K.localized (T i) := by
+  choose L hle hfg heq using fun i ↦ Submodule.exists_fg_le_localized_eq (T i) K (hK i)
+  refine ⟨⨆ i, L i, iSup_le hle, Submodule.fg_iSup L hfg, fun i ↦ ?_⟩
+  apply le_antisymm
+  · exact (Submodule.localized'gi _ _ _).gc.monotone_l (iSup_le hle)
+  · rw [← heq i]
+    exact (Submodule.localized'gi _ _ _).gc.monotone_l (le_iSup L i)
+
+/-- **A localized quotient presentation is injective when all its remaining relations vanish.**
+For `f : F →ₗ[S] M` and `L ≤ ker f`, the localization of the induced map `F ⧸ L → M` at `T` is
+injective as soon as every element of `ker f` dies in `(F ⧸ L)` localized at `T`. -/
+theorem Submodule.localized_liftQ_injective
+    {S F M : Type*} [CommRing S] [AddCommGroup F] [Module S F]
+    [AddCommGroup M] [Module S M] (T : Submonoid S)
+    (f : F →ₗ[S] M) (L : Submodule S F) (hL : L ≤ LinearMap.ker f)
+    (h : ∀ x ∈ LinearMap.ker f,
+      LocalizedModule.mk (L.mkQ x) (1 : T) = 0) :
+    Function.Injective (LocalizedModule.map T (L.liftQ f hL)) := by
+  apply IsLocalizedModule.injective_of_map_zero T (LocalizedModule.mkLinearMap T (F ⧸ L))
+    (g := (LocalizedModule.map T (L.liftQ f hL)).restrictScalars S)
+  intro y hy
+  obtain ⟨x, rfl⟩ := L.mkQ_surjective y
+  have hy' : LocalizedModule.mk (f x) (1 : T) = 0 := by
+    simpa only [LinearMap.restrictScalars_apply, LocalizedModule.mkLinearMap_apply,
+      LocalizedModule.map_mk, Submodule.liftQ_apply, Submodule.mkQ_apply] using hy
+  obtain ⟨t, ht⟩ := (IsLocalizedModule.eq_zero_iff T
+    (LocalizedModule.mkLinearMap T M)).mp hy'
+  have hx : (t : S) • x ∈ LinearMap.ker f := by
+    simpa only [LinearMap.mem_ker, map_smul, Submonoid.smul_def] using ht
+  have hz := h _ hx
+  apply (IsLocalizedModule.smul_inj (LocalizedModule.mkLinearMap T (F ⧸ L)) t _ 0).mp
+  simpa only [Submonoid.smul_def, smul_zero, map_smul,
+    LocalizedModule.smul'_mk, LocalizedModule.mkLinearMap_apply] using hz
+
+/-- **A finite family of localizations that jointly detects elements of a ring also jointly
+detects elements of any flat module over that ring.** -/
+theorem Module.flat_localizations_injective
+    {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M]
+    [Module.Flat R M] {ι : Type*} [Finite ι] (S : ι → Submonoid R)
+    (h : Function.Injective (fun r : R ↦ fun i : ι ↦
+      algebraMap R (Localization (S i)) r)) :
+    Function.Injective (fun m : M ↦ fun i : ι ↦ LocalizedModule.mk m (1 : S i)) := by
+  classical
+  let : Fintype ι := Fintype.ofFinite ι
+  let A := ∀ i : ι, Localization (S i)
+  have hA : Function.Injective (algebraMap R A) := h
+  have : FaithfulSMul R A :=
+    (faithfulSMul_iff_algebraMap_injective R A).mpr hA
+  intro x y hxy
+  apply Module.Flat.tensorProduct_mk_injective R M A
+  apply (TensorProduct.piLeft R M (fun i : ι ↦ Localization (S i))).injective
+  ext i
+  have hi := congrFun hxy i
+  change (1 : Localization (S i)) ⊗ₜ[R] x =
+    (1 : Localization (S i)) ⊗ₜ[R] y
+  simpa only [LocalizedModule.equivTensorProduct_apply_mk,
+    Localization.mk_one] using
+    congrArg (LocalizedModule.equivTensorProduct (S i) M) hi
+
+/-- **Flatness and a detecting family turn locally vanishing elements into zero.** An element of a
+flat module annihilated by some member of each monoid of a detecting family is zero. -/
+theorem Module.eq_zero_of_forall_exists_smul_eq_zero_of_flat
+    {R N ι : Type*} [CommRing R] [AddCommGroup N] [Module R N]
+    [Module.Flat R N] [Finite ι] (T : ι → Submonoid R)
+    (hT : Function.Injective (fun r : R ↦ fun i : ι ↦
+      algebraMap R (Localization (T i)) r))
+    (x : N) (hx : ∀ i, ∃ t : T i, (t : R) • x = 0) : x = 0 := by
+  apply Module.flat_localizations_injective T hT
+  funext i
+  change LocalizedModule.mk x (1 : T i) = LocalizedModule.mk 0 (1 : T i)
+  rw [LocalizedModule.zero_mk]
+  exact (IsLocalizedModule.eq_zero_iff (T i)
+    (LocalizedModule.mkLinearMap (T i) N)).mpr (hx i)
+
+/-- **Local finite presentation makes the module of localized relations finite.** If `F` is
+finitely presented over `S`, `f : F →ₗ[S] M` is surjective and `M` localized at `T` is finitely
+presented, then the localization of `ker f` at `T` is finitely generated. -/
+theorem Submodule.fg_localized_ker
+    {S F M : Type*} [CommRing S] [AddCommGroup F] [Module S F]
+    [Module.FinitePresentation S F] [AddCommGroup M] [Module S M]
+    (T : Submonoid S) (f : F →ₗ[S] M) (hf : Function.Surjective f)
+    [Module.FinitePresentation (Localization T) (LocalizedModule T M)] :
+    ((LinearMap.ker f).localized T).FG := by
+  rw [Submodule.localized, LinearMap.localized'_ker_eq_ker_localizedMap
+    (Localization T) T (LocalizedModule.mkLinearMap T F) (LocalizedModule.mkLinearMap T M)]
+  exact Module.FinitePresentation.fg_ker (LocalizedModule.map T f)
+    (LocalizedModule.map_surjective T f hf)
 
 /-! ### Dimension shifting along a family of short exact sequences -/
 

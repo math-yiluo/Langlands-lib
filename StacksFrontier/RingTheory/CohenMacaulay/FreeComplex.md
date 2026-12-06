@@ -8,13 +8,13 @@ Successive finite free covers of a module over a Cohen–Macaulay local ring pro
 
 `Module.IsMaximalCohenMacaulay.exists_composableArrows_exact_free_and_isMaximalCohenMacaulay_left` assumes a Noetherian local Cohen–Macaulay ring R of dimension d and a finite R-module M of depth e, with d and e given as natural numbers. It constructs an exact complex from 0 through K, d − e finite free terms, and M to 0. The finite leftmost module K is maximal Cohen–Macaulay, so its depth equals dim R.
 
-The proof repeatedly splices in a short exact sequence from a finite free cover of the current leftmost module. Each new syzygy either has greater depth or is already maximal Cohen–Macaulay. The cover includes an extra free summand mapping to zero to ensure its kernel is nonzero, so the depth bound for nonzero finite modules applies.
+The proof repeatedly splices in a short exact sequence from a finite free cover of the current leftmost module. The depth inequality raises the lower bound by one unless the new syzygy is already maximal Cohen–Macaulay. The cover includes an extra free summand mapping to zero to ensure its kernel is nonzero, so the depth bound for nonzero finite modules applies.
 
 The natural-number depth assumption forces M to be nonzero. When d = e, the construction uses the identity map of M with no intermediate free terms. The theorem uses `CategoryTheory.ComposableArrows` in `ModuleCat.{u} R` for `R : Type u`. The first map is monic and the last epic, expressing exactness at the ends, and the rightmost object is M itself.
 
 ## References
 
-Tag 00NG is the existence statement. The syzygy depth step uses Tag 00NE, and the depth bound uses Tag 00LK. The depth-bound lemmas record a special case of EGA IV 5.7.3.
+Tag 00NG is the existence statement. The syzygy depth step uses Tag 00NE, and the depth bound uses Tag 00LK.
 
 ## Stacks Project tags
 

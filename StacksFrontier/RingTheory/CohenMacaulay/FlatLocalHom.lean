@@ -7,11 +7,10 @@ import Mathlib.Tactic.ENatToNat
 public import StacksFrontier.RingTheory.Sequence.BaseChange
 public import StacksFrontier.RingTheory.CohenMacaulay.Defs
 public import StacksFrontier.RingTheory.KrullDimension.IntegralExtension
-public import Mathlib.CategoryTheory.Abelian.Refinements
-public import StacksFrontier.RingTheory.Depth.Criteria
-public import StacksFrontier.RingTheory.Flat.LocalCriteria.FibreCriteria
+public import StacksFrontier.RingTheory.Depth.FlatLocalHom
 import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.RingTheory.Depth.Nakayama
+import StacksFrontier.RingTheory.KrullDimension.QuotientHeight
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

@@ -4,7 +4,7 @@ Module `StacksFrontier.AlgebraicGeometry.Morphisms.CohenMacaulay.LocalRing`, an 
 
 The file relates Cohen–Macaulayness of a local ring to its depth as a module and transports the condition across ring equivalences.
 
-`isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay` says that a Noetherian local ring is Cohen–Macaulay exactly when it is a maximal Cohen–Macaulay module over itself. It identifies support dimension with Krull dimension and compares the depth supremum in the ring predicate with `Module.stacksDepth`. `isCohenMacaulayLocalRing_iff_of_ringEquiv` then transports the ring predicate along a ring equivalence between Noetherian local rings.
+`isCohenMacaulayLocalRing_iff_isMaximalCohenMacaulay` says that a Noetherian local ring is Cohen–Macaulay exactly when it is a maximal Cohen–Macaulay module over itself. It identifies the support dimension of the ring as a module over itself with its Krull dimension. The depth supremum agrees with `Module.stacksDepth` in this case because the maximal ideal is proper. `isCohenMacaulayLocalRing_iff_of_ringEquiv` then transports the ring predicate along a ring equivalence between Noetherian local rings.
 
 The module docstring also lists a result on depth along a surjective algebra map of local rings, which the file does not contain.
 

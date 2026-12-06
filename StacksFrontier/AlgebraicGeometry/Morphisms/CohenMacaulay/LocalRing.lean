@@ -2,7 +2,8 @@ module
 
 public import StacksFrontier.RingTheory.CohenMacaulay.OpenLocus
 public import StacksFrontier.RingTheory.CohenMacaulay.Defs
-public import StacksFrontier.RingTheory.Depth.ShortExact
+public import StacksFrontier.RingTheory.Dualizing.DepthLemmas.Ext
+public import StacksFrontier.RingTheory.Depth.AlgebraMap
 import StacksFrontier.RingTheory.Depth.RingEquiv
 
 set_option autoImplicit false

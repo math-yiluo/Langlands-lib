@@ -1,5 +1,6 @@
 module
 
+public import StacksFrontier.AlgebraicGeometry.FibreDimensionBaseChange.Basic
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Fibres.Basic
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FibreDimension.Comparison
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FibreDimension.RelativeDimension

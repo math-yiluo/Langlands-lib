@@ -281,6 +281,16 @@ theorem tilde_isFinitePresentation_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} 
     let : p.IsFinite.{u, u, u} := hp
     exact finitePresentation_of_presentation M p
 
+/-- The global sections of a finitely presented quasi-coherent module on an affine scheme form
+a finitely presented module. -/
+public theorem finitePresentation_sections_of_affine
+    {R : CommRingCat.{u}} (F : (Spec R).Modules)
+    [F.IsQuasicoherent] [F.IsFinitePresentation] :
+    Module.FinitePresentation R ((modulesSpecToSheaf.obj F).presheaf.obj (.op ⊤)) :=
+  (AlgebraicGeometry.tilde_isFinitePresentation_iff _).mp
+    ((SheafOfModules.isFinitePresentation (Spec R).ringCatSheaf).prop_of_iso
+      (asIso F.fromTildeΓ).symm inferInstance)
+
 /-- The associated sheaf of a finitely presented module admits a finite global presentation. -/
 public theorem tilde_has_finite_presentation
     {R : CommRingCat.{u}} (M : ModuleCat.{u} R)

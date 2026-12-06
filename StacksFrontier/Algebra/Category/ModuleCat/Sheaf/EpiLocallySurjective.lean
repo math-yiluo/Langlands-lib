@@ -107,6 +107,24 @@ theorem isLocallySurjective_of_epi {M N : SheafOfModules.{t} R} (f : M ⟶ N) [E
   rw [← image.fac f.val, Functor.map_comp]
   exact Presheaf.isLocallySurjective_comp J _ _
 
+omit [HasSheafify J AddCommGrpCat.{t}] [J.WEqualsLocallyBijective AddCommGrpCat.{t}] in
+/-- A morphism of sheaves of modules whose underlying morphism of presheaves of abelian groups
+is locally surjective is an epimorphism. -/
+theorem epi_of_isLocallySurjective {M N : SheafOfModules.{t} R} (f : M ⟶ N)
+    (hf : Presheaf.IsLocallySurjective J ((PresheafOfModules.toPresheaf R.obj).map f.val)) :
+    Epi f := by
+  have : Sheaf.IsLocallySurjective ((SheafOfModules.toSheaf R).map f) := hf
+  exact (SheafOfModules.toSheaf R).epi_of_epi_map (Sheaf.epi_of_isLocallySurjective _)
+
+/-- The forgetful functor from sheaves of `R`-modules to sheaves of abelian groups preserves
+epimorphisms. -/
+instance preservesEpimorphismsToSheaf :
+    (SheafOfModules.toSheaf.{t} (J := J) R).PreservesEpimorphisms where
+  preserves f _ := by
+    have : Sheaf.IsLocallySurjective ((SheafOfModules.toSheaf R).map f) :=
+      isLocallySurjective_of_epi f
+    exact Sheaf.epi_of_isLocallySurjective _
+
 /-- If `f` is an epimorphism of sheaves of modules, then for every object `V` and every section `s`
 of `N` over `V`, the sieve of arrows along which `s` restricts into the image of `f` is a covering
 sieve. -/
@@ -115,6 +133,16 @@ theorem imageSieve_mem_of_epi {M N : SheafOfModules.{t} R} (f : M ⟶ N) [Epi f]
     Presheaf.imageSieve ((PresheafOfModules.toPresheaf R.obj).map f.val) s ∈ J V :=
   have := isLocallySurjective_of_epi f
   Presheaf.imageSieve_mem J _ s
+
+/-- If `f` is an epimorphism of sheaves of modules, every section `s` of `N` over `V` has a
+covering sieve of `V` along each arrow of which `s` restricts to a section coming from `M`. -/
+theorem exists_covering_of_epi {M N : SheafOfModules.{t} R} (f : M ⟶ N) [Epi f] {V : C}
+    (s : ToType (((PresheafOfModules.toPresheaf R.obj).obj N.val).obj (op V))) :
+    ∃ S : Sieve V, S ∈ J V ∧ ∀ ⦃W : C⦄ (g : W ⟶ V), S g →
+      ∃ t : ToType (((PresheafOfModules.toPresheaf R.obj).obj M.val).obj (op W)),
+        ((PresheafOfModules.toPresheaf R.obj).map f.val).app (op W) t =
+          ((PresheafOfModules.toPresheaf R.obj).obj N.val).map g.op s :=
+  ⟨_, imageSieve_mem_of_epi f s, fun _ _ hg ↦ hg⟩
 
 end Stacks.SheafOfModules.EpiMono
 

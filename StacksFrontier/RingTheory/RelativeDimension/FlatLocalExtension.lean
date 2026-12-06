@@ -7,8 +7,10 @@ public import Mathlib.RingTheory.EssentialFiniteness
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import Mathlib.RingTheory.Flat.Localization
 public import Mathlib.RingTheory.Localization.BaseChange
+public import StacksFrontier.RingTheory.EssentialFiniteness.Defs
 public import StacksFrontier.RingTheory.KrullDimension.FiniteTypeNeTop
 public import StacksFrontier.RingTheory.RelativeDimension.Semicontinuity
+public import StacksFrontier.RingTheory.RelativeDimension.BaseChange
 public import StacksFrontier.RingTheory.RelativeDimension.Basic
 public import StacksFrontier.RingTheory.Spectrum.Prime.LocalDimension
 public import Mathlib.RingTheory.Valuation.LocalSubring

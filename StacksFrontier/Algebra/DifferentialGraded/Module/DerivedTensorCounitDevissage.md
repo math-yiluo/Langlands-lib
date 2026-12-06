@@ -1,0 +1,17 @@
+# When derived tensor agrees with ordinary tensor
+
+Module `StacksFrontier.Algebra.DifferentialGraded.Module.DerivedTensorCounitDevissage`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
+
+For a fixed differential graded (A, B)-bimodule N over a commutative ring, the comparison counit `derivedTensorFunctorCounit` from the derived to the ordinary tensor product is a map of functors on the homotopy category K(A), with values in D(B). Given a quasi-isomorphism P → M with P left orthogonal to acyclic objects in the homotopy category, `DifferentialGraded.Bimodule.isIso_derivedTensorFunctorCounit_app_iff_quasiIso` equates invertibility of the comparison at M with the ordinary tensor of P → M with N being a quasi-isomorphism. Naturality gives this because the comparison at P is already invertible and the quasi-isomorphism becomes invertible after localization. A morphism of K(A), or a map of DG modules, becomes invertible in D(A) exactly when it is a quasi-isomorphism (`DifferentialGradedModule.isIso_q_map_iff_quasiIsomorphisms`, `isIso_q_map_toHomotopyCategory_map_iff`), by saturation.
+
+The class of modules where the comparison is invertible is closed under isomorphisms, shifts and direct sums (`isIso_derivedTensorFunctorCounit_app_of_iso`, `isIso_derivedTensorFunctorCounit_app_shiftObj`, `isIso_derivedTensorFunctorCounit_app_directSumObj`). The direct sum step takes a direct sum of left-orthogonal resolutions and uses compatibility of ordinary tensor with those sums. For an admissible short exact sequence, `isIso_derivedTensorFunctorCounit_app_middle_of_admissible` gives the middle term from the outer terms and `isIso_derivedTensorFunctorCounit_app_quotient_of_admissible` the quotient from the first two. These closure results are instances of general lemmas in `StacksDraft.NatTransDevissage` for a morphism τ : F ⟶ G of functors: invertibility moves along an isomorphism of objects (`isIso_app_of_iso`), to a colimit that F and G preserve (`isIso_app_of_isColimit`, not used here), to shifts when τ commutes with shift (`isIso_app_shift`), and to the remaining vertex of a distinguished triangle when F and G are triangulated (`isIso_app_obj₂`, `isIso_app_obj₃`, through the morphism of triangles `mapTriangleHom`). The module docstring also lists invertibility at a module with property (P); it is not in this file.
+
+## Origin of the file
+
+Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/Stacks), commit `c496df0d9beea9deaeabcea8492605f9a0a2313b`, file `StacksFrontier/Algebra/DifferentialGraded/Module/DerivedTensorCounitDevissage.lean`. That library is distributed under the Apache License, Version 2.0; its licence text is kept with the Library's licences.
+
+Changes made in the extract:
+
+- Of the 20 declarations of the source file 17 are kept. The 3 left out are not needed by the results for which the extract is made: `DifferentialGraded.Bimodule.isIso_derivedTensorFunctorCounit_app_iff_quasiIso_of_propertyP`, `DifferentialGraded.Bimodule.isIso_derivedTensorFunctorCounit_app_of_propertyP`, `DifferentialGraded.Bimodule.isIso_derivedTensorFunctorCounit_app_shift`.
+- The import lines are those that the kept text needs.
+- The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

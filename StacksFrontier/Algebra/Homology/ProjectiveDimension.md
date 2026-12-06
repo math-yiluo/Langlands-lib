@@ -1,31 +1,25 @@
-# Projective dimension by resolutions and syzygies
+# Projective dimension by resolutions and Schanuel's lemma
 
 Module `StacksFrontier.Algebra.Homology.ProjectiveDimension`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-The file relates Mathlib's projective dimension, defined by `Ext` vanishing, to resolutions by projectives and their syzygies, for an object of an abelian category.
+## Projective dimension
 
-## Main results
+For an object X of an abelian category that admits a projective resolution, and d ≥ 0, `CategoryTheory.hasProjectiveDimensionLE_tfae_leftResolution` identifies four conditions: projective dimension at most d (Mathlib's `HasProjectiveDimensionLE`, defined by Ext vanishing), existence of a projective left resolution with terms zero above d, projectivity of the d-th syzygy in some such projective resolution without the length bound, and projectivity of that syzygy in every projective resolution. The syzygy is the degree-d cycles object of the augmented complex; in particular the zeroth syzygy is X. The proof shifts dimension along the short exact syzygy sequences with projective middle terms. A projective d-th syzygy gives the finite resolution by splicing the first d projective terms onto it.
 
-- `CategoryTheory.hasProjectiveDimensionLE_tfae_leftResolution`: for `X` in an abelian category with `HasProjectiveResolution X` and `d : ℕ`, these are equivalent: `HasProjectiveDimensionLE X d`; some resolution of `X` by projectives (the library's `ObjectProperty.LeftResolution`) has zero terms above degree `d`; the `d`-th syzygy (cycles of the augmented complex) of some such resolution is projective; that of every one is.
-- `leftResolutionOfProjectiveResolution`: a Mathlib `ProjectiveResolution` read as a left resolution.
-- Public helpers in the namespace `StacksDraft.ProjectiveDimension`: the augmentation `πZero F : P₀ ⟶ Y` of a projective resolution, an epimorphism and a cokernel of `d 1 0` (`d_comp_πZero`, `epi_πZero`, `exact₀'`); `quasiIsoAt_zero_of`; exactness of an augmented complex in degrees `1` and `n + 2` (`exactAt_augment_one`, `exactAt_augment_succ_succ`); exactness of `X → Y → Z` after precomposing with an epimorphism or postcomposing with a monomorphism (`exact_of_epi_comp`, `exact_of_comp_mono`).
+The definition `leftResolutionOfProjectiveResolution` reads a Mathlib projective resolution as a left resolution for any object property satisfied by its terms. The lemmas in `StacksDraft.ProjectiveDimension` extract the augmentation `πZero`, which is epi and exact after the first differential, and compare exactness of a chain complex with that of its augmentation. The lemmas `exact_of_epi_comp` and `exact_of_comp_mono` preserve exactness of a pair after precomposing its first map with an epi or postcomposing its second map with a mono.
 
-The proof is dimension shifting along short exact sequences with projective middle term.
+## Schanuel's lemma
 
-## Watch for
+Over a ring R, not necessarily commutative, from short exact sequences 0 → K → P₁ → M → 0 and 0 → L → P₂ → M → 0 with P₁ and P₂ projective, `schanuel` gives isomorphisms K ⊕ P₂ ≅ P₁ ⊕ L and P₁ ⊕ P₂ ≅ P₁ ⊕ P₂. They form an isomorphism of the short exact sequences obtained by adjoining the identity of P₂ and of P₁ respectively, over the identity of M. Projectivity lifts each quotient map through the other. These lifts give the middle isomorphism as a composite of two shears; `schanuel_phi_of_psi` transports it to the kernels. Exactness of the two rows, which needs no projectivity, is recorded by `schanuel_topRow_exact` and `schanuel_botRow_exact`; it rests on `exact_prodMap_id_coprod_zero` and `exact_id_prodMap_zero_coprod`, by which an exact pair c, p of linear maps stays exact after adjoining an identity factor, as c × id followed by (p, 0) and as id × c followed by (0, p).
 
-- No declaration here carries Tag 065S; a docstring of the file and the table of tags below attribute it to Mathlib lemmas.
-- The docstrings of the file also describe Schanuel's lemma, a module of infinite projective dimension over the dual numbers, the projectivity of the last syzygy of a truncated resolution, and localization of bounds on projective and global dimension. None of these is declared in the file.
-
-## References
-
-Tag 0CXC, with Tags 00LQ, 00O4, 00O5, 00O7, 0CXD, 0CXE, 0CXF, 065R and 0A5Q named in its discussion; Tag 065S; places in EGA in the table of references below.
+The docstrings of the file also describe a module of infinite projective dimension over the dual numbers, the projectivity of the last syzygy of a truncated resolution, and localization of bounds on projective and global dimension; none of these is declared in the file. No declaration here carries Tag 065S, which a docstring attributes to Mathlib's dimension-shifting lemmas.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [0CXC](https://stacks.math.columbia.edu/tag/0CXC) | `CategoryTheory.hasProjectiveDimensionLE_tfae_leftResolution` | A resolution `⋯ → P₁ → P₀ → M → 0` is an `ObjectProperty.LeftResolution` by the class of projective objects (00LQ), the notion 00O7 uses; the source's `M`, `Ker(P₀ → M)` and `Ker(P_{d-1} → P_{d-2})` are the single syzygy `(F.complex.toSingle₀AsComplex X F.π).cycles d`, the `d`-th cycles of the augmentation `F.π` read as a complex; see the module docstring. |
+| [00O3](https://stacks.math.columbia.edu/tag/00O3) | `schanuel` |  |
 | [065S](https://stacks.math.columbia.edu/tag/065S) | `CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₁` | (1) |
 | [065S](https://stacks.math.columbia.edu/tag/065S) | `CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₂` | (2) |
 | [065S](https://stacks.math.columbia.edu/tag/065S) | `CategoryTheory.ShortComplex.ShortExact.hasProjectiveDimensionLT_X₃` | (3) |
@@ -44,9 +38,9 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 66 declarations of the source file 38 are kept. The 28 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
+- Of the 66 declarations of the source file 44 are kept. The 22 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
 - 1 command that is not a declaration is left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 10 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text; the 3 on declarations kept here are listed above.
+- 3 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 7 others belong to declarations left out.

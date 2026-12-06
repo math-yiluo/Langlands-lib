@@ -2,15 +2,9 @@
 
 Module `StacksFrontier.AlgebraicGeometry.NagataNormalization.LocalProperty`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-A ring property can be imposed on schemes by asking for an affine witness around each point (`AlgebraicGeometry.IsLocally`). For a local property this gives the property on every affine open; the file applies this to Nagata schemes.
+For a commutative-ring property P, `AlgebraicGeometry.IsLocally.forall_affineOpens` upgrades the existence of a P-affine neighbourhood at each point to P(Γ(X,U)) for every affine open U, assuming `CommRing.PropertyIsLocal P`. Its two conditions are preservation by localization at one element and descent along principal opens whose defining elements generate the unit ideal.
 
-`AlgebraicGeometry.IsLocally.forall_affineOpens` says that when `P` satisfies `CommRing.PropertyIsLocal` and `IsLocally P X` holds, the ring of sections of every affine open of `X` satisfies `P`. `CommRing.PropertyIsLocal.of_ringEquiv` transports such a property along a ring isomorphism. `CommRing.isNagataRing_propertyIsLocal` shows that `StacksIsNagataRing` is local, and `IsNagataScheme.isNagataRing_sections` concludes that every affine open of a Nagata scheme has a Nagata ring of sections.
-
-The proof is the affine communication lemma, using stability under principal localization and descent from a principal cover defined by elements generating the unit ideal. Invariance under ring isomorphism views an isomorphism as localization at 1; it also transports the property between localization models.
-
-The module docstring also announces equivalent reformulations, inheritance by open subschemes and the universally Japanese case; they are not in this file.
-
-References are Tag 01OR for the scheme criterion, and Tag 032U and Tag 032V for the Nagata ring property.
+The proof applies the affine communication lemma to the cover by chosen neighbourhoods. `CommRing.PropertyIsLocal.of_ringEquiv` regards a ring isomorphism as localization at 1; it identifies the localization models in the descent step. `CommRing.isNagataRing_propertyIsLocal` proves the two conditions for `StacksIsNagataRing` (Tags 032U and 032V), yielding `IsNagataScheme.isNagataRing_sections`. Only this one implication is proved: the module docstring also announces equivalent reformulations, inheritance by open subschemes and the universally Japanese case, which the file does not contain.
 
 ## Origin of the file
 
@@ -22,3 +16,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
+- The 2 references to EGA and SGA that the source writes as attributes of that library belong to declarations left out.

@@ -1,14 +1,10 @@
-# Étaleness on affine neighbourhoods
+# Étaleness on affine opens and at points
 
 Module `StacksFrontier.AlgebraicGeometry.Morphisms.Etale.Defs`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-The file defines étaleness at a source point and relates it to Mathlib’s global property `Etale`.
+For `f : X ⟶ S`, `AlgebraicGeometry.EtaleAt` at x means that some affine opens `U ∋ x`, `V ⊆ S`, with `U ⊆ f⁻¹V`, give an étale homomorphism `𝒪_S(V) → 𝒪_X(U)`. `AlgebraicGeometry.etale_iff_forall_etaleAt` identifies étaleness of f with this condition at every point by the affine-local criterion for the ring-map property.
 
-`EtaleAt f x` is the library’s abbreviation for the existence of affine opens U around x and V in the target with U contained in the inverse image of V and with étale coordinate ring map `f.appLE V U`. `etale_iff_forall_etaleAt` identifies `Etale f` with this condition at every source point, using the affine-local criterion for ring properties.
-
-The module docstring also lists two results turning étaleness of a map on sections, or at a point, into étaleness of a morphism of schemes; the file does not contain them.
-
-Tag 02GI, for the pointwise and global notions. SGA 1 IX 1.1.
+For any such pair of affine opens with an étale map of sections, `AlgebraicGeometry.etale_resLE_of_appLE_etale` proves that the induced morphism `f.resLE V U e : U ⟶ V` of open subschemes is étale. It identifies the map with the coordinate-ring homomorphism of the two affine schemes. The module docstring also announces a companion result starting from étaleness at a point; the file does not hold it.
 
 ## Stacks Project tags
 
@@ -29,7 +25,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 4 declarations of the source file 2 are kept. The 2 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.etale_resLE_of_appLE_etale`, `AlgebraicGeometry.exists_isAffineOpen_etale_comp_ι_of_etaleAt`.
+- Of the 4 declarations of the source file 3 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.exists_isAffineOpen_etale_comp_ι_of_etaleAt`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

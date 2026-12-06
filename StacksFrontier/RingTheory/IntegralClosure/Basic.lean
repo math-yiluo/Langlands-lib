@@ -111,8 +111,33 @@ of `X`, whose degrees of integrality are unbounded. An empty index type is allow
 
 namespace Module.FinitePresentation
 
+open TensorProduct in
+/-- The finite case of **Stacks 0561**: if `S` is a finite `R`-algebra and `M` is an `S`-module
+which is finitely presented as an `R`-module, then `M` is finitely presented as an `S`-module.
+
+Compare `Module.Finite.of_restrictScalars_finite`, which needs no hypothesis on `R → S`. -/
+private theorem of_restrictScalars_finitePresentation (R S M : Type*) [CommRing R] [CommRing S]
+    [Algebra R S] [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
+    [Module.Finite R S] [Module.FinitePresentation R M] : Module.FinitePresentation S M := by
+  -- `M` is a quotient of `S ⊗[R] M`, a finite `R`-module since `S` and `M` are, so the kernel is
+  -- finitely generated already as an `R`-submodule.
+  let f : S ⊗[R] M →ₗ[S] M := LinearMap.liftBaseChange S .id
+  have hf : Function.Surjective f := fun m ↦ ⟨1 ⊗ₜ m, by simp [f]⟩
+  exact Module.finitePresentation_of_surjective f hf
+    (.of_restrictScalars R (Module.FinitePresentation.fg_ker (R := R) (f.restrictScalars R) hf))
+
 @[expose] public section
 
+/-- **Stacks 0564.** Let `R → S` be a finite and finitely presented ring map and let `M` be an
+`S`-module, regarded as an `R`-module by restriction of scalars. Then `M` is finitely presented
+as an `R`-module if and only if `M` is finitely presented as an `S`-module. -/
+@[stacks 0564]
+public theorem restrictScalars_iff (R S M : Type*) [CommRing R] [CommRing S] [Algebra R S]
+    [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M]
+    [Module.Finite R S] [Algebra.FinitePresentation R S] :
+    Module.FinitePresentation R M ↔ Module.FinitePresentation S M :=
+  have : Module.FinitePresentation R S := .of_finite_of_finitePresentation R S
+  ⟨fun _ ↦ of_restrictScalars_finitePresentation R S M, fun _ ↦ .trans R M S⟩
 end
 
 end Module.FinitePresentation

@@ -98,6 +98,19 @@ public theorem Module.le_depth_of_isRegular {R : Type*} [CommRing R] (I : Ideal 
       (show rs ∈ {rs : List R | (∀ r ∈ rs, r ∈ I) ∧ RingTheory.Sequence.IsRegular M rs} from
         ⟨hmem, hreg⟩)
 
+/-- The `⊥`-depth of a nonzero module is `0`. -/
+public theorem Module.depth_bot_eq_zero {R : Type*} [CommRing R] (M : Type*) [AddCommGroup M]
+    [Module R M] [Nontrivial M] : Module.stacksDepth R ⊥ M = 0 := by
+  rw [Module.stacksDepth, ite_eq_right (by simp : (⊥ : Ideal R) • (⊤ : Submodule R M) ≠ ⊤)]
+  refine le_antisymm (iSup₂_le fun rs hrs => ?_) zero_le
+  match rs, hrs with
+  | [], _ => simp
+  | a :: t, ⟨hmem, hreg⟩ =>
+    have hr := ((RingTheory.Sequence.isWeaklyRegular_cons_iff M a t).mp
+      hreg.toIsWeaklyRegular).1
+    rw [Ideal.mem_bot.mp (hmem a (by simp))] at hr
+    exact absurd hr.subsingleton (not_subsingleton M)
+
 end
 
 @[expose] public section
@@ -121,5 +134,13 @@ theorem Module.depthSup_eq_iSup {R : Type*} [CommRing R] (I : Ideal R)
   refine le_antisymm (sSup_le ?_) (iSup₂_le fun rs hrs => le_sSup ⟨rs, rfl, hrs⟩)
   rintro n ⟨rs, rfl, hrs⟩
   exact le_iSup₂_of_le rs hrs le_rfl
+
+/-- An `M`-regular sequence with all its terms in `I` bounds `Module.depthSup R I M` below by
+its length. -/
+theorem Module.le_depthSup {R : Type*} [CommRing R] {I : Ideal R} {M : Type*}
+    [AddCommGroup M] [Module R M] {rs : List R} (hmem : ∀ r ∈ rs, r ∈ I)
+    (hreg : RingTheory.Sequence.IsRegular M rs) :
+    (rs.length : ℕ∞) ≤ Module.depthSup R I M :=
+  le_sSup ⟨rs, rfl, hmem, hreg⟩
 
 end

@@ -2,7 +2,7 @@
 
 Module `StacksFrontier.RingTheory.Flat.FibrewiseCriterion`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-This file proves three lemmas about flatness along a ring map R → S, for an S-module M regarded as an R-module with `IsScalarTower R S M`.
+Three results about flatness along a ring map `R → S`, for an `S`-module `M` regarded as an `R`-module with `IsScalarTower R S M`.
 
 - `Stacks.Flatness.NilpotentFibreCriterion.flat_of_flat_of_faithfullyFlat` is flat permanence: if M is flat over R and faithfully flat over S, then S is flat over R. The proof applies `Module.Flat.of_tensorProduct_of_faithfullyFlat` to M ⊗ₛ S ≅ M.
 - `Stacks.Flatness.NoetherianFibreCriterion.injective_rTensor_subtype_map`: if M is flat over R and J is an ideal of R, then JS ⊗ₛ M → S ⊗ₛ M is injective, that is Tor₁^S(S/JS, M) = 0.
@@ -10,7 +10,7 @@ This file proves three lemmas about flatness along a ring map R → S, for an S-
 
 The second lemma is built from two maps of the same namespace: `smulMap`, the contraction N ⊗ᵣ P → N, n ⊗ p ↦ f(p)·n, along a linear form f : P → R, and `mulMap`, the S-linear multiplication S ⊗ᵣ J → S, whose range is JS (`range_mulMap`) and whose corestriction `mulMap'` is onto JS (`surjective_mulMap'`). By `smulMap_mulMap_apply`, contracting M ⊗ₛ (S ⊗ᵣ J) along `mulMap` is M ⊗ᵣ J → M across `TensorProduct.AlgebraTensorModule.cancelBaseChange`, which is injective because M is flat over R (`injective_smulMap_mulMap`); surjectivity of `mulMap'` carries this to JS ⊗ₛ M.
 
-To watch for: the module docstring describes two fibrewise criteria of flatness, the nilpotent case (Tag 06A5) and the Noetherian local case (Tag 00MP), and lists both as main results; neither theorem is in the file. Despite its name, the namespace `Stacks.Flatness.NoetherianFibreCriterion` has no Noetherian hypothesis.
+The module docstring also announces the fibrewise criteria `Module.flat_and_flat_localization_of_flat_quotient_of_isNilpotent` (Tag 06A5) and `Module.flat_and_flat_of_flat_quotient_maximalIdeal_of_flat` (Tag 00MP), which are not in this file. The ideal-injectivity and faithfulness lemmas do not assume Noetherianity.
 
 ## Stacks Project tags
 
@@ -36,4 +36,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 2 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 2 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 14 others belong to declarations left out.

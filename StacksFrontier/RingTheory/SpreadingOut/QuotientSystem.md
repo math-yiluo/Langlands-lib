@@ -14,12 +14,14 @@ The theorem assumes locality of the Aᵢ → Aⱼ transitions explicitly as `hAm
 
 The system follows Tag 00QX, and the flatness argument applies Tag 00R6.
 
+`Stacks.SpreadingOut.QuotientSystem.legN_app_mk` computes the module cocone leg on a representative: the class of a stage element maps to the class of its original image in M. This is the quotient map induced by the original cocone.
+
 ## Origin of the file
 
 Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/Stacks), commit `c496df0d9beea9deaeabcea8492605f9a0a2313b`, file `StacksFrontier/RingTheory/SpreadingOut/QuotientSystem.lean`. That library is distributed under the Apache License, Version 2.0; its licence text is kept with the Library's licences.
 
 Changes made in the extract:
 
-- Of the 61 declarations of the source file 56 are kept. The 5 left out are not needed by the results for which the extract is made: `Stacks.SpreadingOut.QuotientSystem.funA_map_mk`, `Stacks.SpreadingOut.QuotientSystem.funPhi_app_mk`, `Stacks.SpreadingOut.QuotientSystem.legA_app_mk`, `Stacks.SpreadingOut.QuotientSystem.legB_app_mk`, `Stacks.SpreadingOut.QuotientSystem.legN_app_mk`.
+- Of the 61 declarations of the source file 57 are kept. The 4 left out are not needed by the results for which the extract is made: `Stacks.SpreadingOut.QuotientSystem.funA_map_mk`, `Stacks.SpreadingOut.QuotientSystem.funPhi_app_mk`, `Stacks.SpreadingOut.QuotientSystem.legA_app_mk`, `Stacks.SpreadingOut.QuotientSystem.legB_app_mk`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

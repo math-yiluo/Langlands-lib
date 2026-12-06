@@ -95,4 +95,69 @@ public noncomputable def pullbackTildeIso (R S : CommRingCat.{u}) (f : R ⟶ S) 
       (pushforwardΓIso R S f)).leftAdjointUniq
     ((ModuleCat.extendRestrictScalarsAdj f.hom).comp tilde.adjunction)
 
+/-- The canonical affine pullback comparison sends the pullback of the global
+section represented by `m` to the global section represented by `1 ⊗ m`.
+Here the first map is the pullback--pushforward adjunction unit. -/
+@[stacks 01I9 "affine_pullback_tilde"]
+public theorem pullbackTildeIso_hom_app_unit_toOpen
+    (R S : CommRingCat.{u}) (f : R ⟶ S) (M : ModuleCat R) (m : M) :
+    ((pullbackTildeIso R S f).hom.app M).val.app (.op ⊤)
+      (((Scheme.Modules.pullbackPushforwardAdjunction (Spec.map f)).unit.app
+        (tilde M)).val.app (.op ⊤) (tilde.toOpen M ⊤ m)) =
+    tilde.toOpen ((ModuleCat.extendScalars f.hom).obj M) ⊤
+      ((1 : S) ⊗ₜ[R, f.hom] m) := by
+  have h := Adjunction.unit_leftAdjointUniq_hom_app
+    ((tilde.adjunction.comp
+      (Scheme.Modules.pullbackPushforwardAdjunction (Spec.map f))).ofNatIsoRight
+        (pushforwardΓIso R S f))
+    ((ModuleCat.extendRestrictScalarsAdj f.hom).comp tilde.adjunction) M
+  simp only [Adjunction.ofNatIsoRight_unit, NatTrans.comp_app, Functor.whiskerLeft_app,
+    Adjunction.comp_unit_app] at h
+  exact congr($(h).hom m)
+
+/-- The global sections of the pushforward of an associated sheaf: for an `S`-module `N`, the
+`R`-module of global sections of `Spec φ_* Ñ` is `N` with its scalars restricted along `φ`,
+naturally in `N`. -/
+public noncomputable def pushforwardTildeΓIso (R S : CommRingCat.{u}) (φ : R ⟶ S) :
+    ModuleCat.restrictScalars φ.hom ≅
+      tilde.functor S ⋙ Scheme.Modules.pushforward (Spec.map φ) ⋙ moduleSpecΓFunctor (R := R) :=
+  (Functor.leftUnitor _).symm ≪≫
+    Functor.isoWhiskerRight (tilde.toTildeΓNatIso (R := S)) (ModuleCat.restrictScalars φ.hom) ≪≫
+    Functor.associator _ _ _ ≪≫
+    Functor.isoWhiskerLeft (tilde.functor S) (pushforwardΓIso R S φ).symm
+
+/-- The canonical comparison from the sheaf associated to the restriction of scalars of an
+`S`-module to the pushforward along `Spec φ` of the sheaf associated to that module: apply
+`tilde` to `pushforwardTildeΓIso` and then the counit `Scheme.Modules.fromTildeΓNatTrans` of
+the tilde--global-sections adjunction over `R`. -/
+public noncomputable def pushforwardTildeNatTrans (R S : CommRingCat.{u}) (φ : R ⟶ S) :
+    ModuleCat.restrictScalars φ.hom ⋙ tilde.functor R ⟶
+      tilde.functor S ⋙ Scheme.Modules.pushforward (Spec.map φ) :=
+  Functor.whiskerRight (pushforwardTildeΓIso R S φ).hom (tilde.functor R) ≫
+    Functor.whiskerLeft (tilde.functor S ⋙ Scheme.Modules.pushforward (Spec.map φ))
+      (Scheme.Modules.fromTildeΓNatTrans (R := R))
+
+/-- Every component of `pushforwardTildeNatTrans` is an isomorphism. -/
+public instance isIso_pushforwardTildeNatTrans_app (R S : CommRingCat.{u}) (φ : R ⟶ S)
+    (N : ModuleCat S) : IsIso ((pushforwardTildeNatTrans R S φ).app N) := by
+  dsimp only [pushforwardTildeNatTrans, NatTrans.comp_app, Functor.whiskerRight_app,
+    Functor.whiskerLeft_app]
+  have h : IsIso ((Scheme.Modules.fromTildeΓNatTrans (R := R)).app
+      ((tilde.functor S ⋙ Scheme.Modules.pushforward (Spec.map φ)).obj N)) :=
+    isIso_fromTildeΓ_pushforward φ (tilde N)
+  infer_instance
+
+/-- `pushforwardTildeNatTrans` is an isomorphism of functors. -/
+public instance isIso_pushforwardTildeNatTrans (R S : CommRingCat.{u}) (φ : R ⟶ S) :
+    IsIso (pushforwardTildeNatTrans R S φ) := NatIso.isIso_of_isIso_app _
+
+/-- Pushforward along the map of affine schemes induced by `φ : R ⟶ S` carries the associated
+sheaf of an `S`-module to the associated sheaf of its restriction of scalars along `φ`, naturally
+in the module. -/
+@[stacks 01I9 "affine_pushforward_tilde"]
+public noncomputable def pushforwardTildeIso (R S : CommRingCat.{u}) (φ : R ⟶ S) :
+    tilde.functor S ⋙ Scheme.Modules.pushforward (Spec.map φ) ≅
+      ModuleCat.restrictScalars φ.hom ⋙ tilde.functor R :=
+  (asIso (pushforwardTildeNatTrans R S φ)).symm
+
 end AlgebraicGeometry

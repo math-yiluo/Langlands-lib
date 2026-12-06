@@ -2,18 +2,11 @@
 
 Module `StacksFrontier.AlgebraicGeometry.MoreMorphisms.GenericFibre.GenericResidueFieldOfSpec`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-For a domain R, the residue field at the generic point of Spec R is a fraction field of R under the canonical map from global sections.
+On an integral scheme Z, the generic stalk is a field, so its residue map is an isomorphism (`isIso_residue_genericPoint`). For any point x of Spec R, `specResidueFieldAlgebra` gives the R-algebra structure on κ(x) by evaluation of global sections. For a domain R and the generic point η, `specResidueFieldAlgebra_eq` identifies this map with the map into the function field followed by the residue map. Transporting the fraction-field property across that isomorphism proves `isFractionRing_specResidueField_genericPoint`; `isFractionRing_specResidueField` takes a point supplied with an equality to η.
 
-- `isIso_residue_genericPoint` identifies the generic stalk of any integral scheme with its residue field, since the stalk is already a field.
-- `specResidueFieldAlgebra` gives the R-algebra structure on κ(x) for any point x of Spec R by evaluation. It is supplied locally in the fraction field statements.
-- `specResidueFieldAlgebra_eq`: for a domain R, at the generic point this structure map is the map into the function field followed by the residue map.
-- `isFractionRing_specResidueField_genericPoint` transports the fraction field property of the generic stalk across the residue map.
+An injective map R → S of domains sends the generic point of Spec S to that of Spec R (`map_genericPoint_Spec_map`), because the zero prime contracts to zero.
 
-The fraction field identification supplies part of Step D of Tag 0559.
-
-## Watch for
-
-- The module docstring also lists a version for a point given by an equality to the generic point, and the fact that an injective map of domains carries generic point to generic point on spectra (a hypothesis of Tag 0552); the file holds neither.
+References: [Stacks Project, Tag 0559](https://stacks.math.columbia.edu/tag/0559), Step D, and [Tag 0552](https://stacks.math.columbia.edu/tag/0552).
 
 ## Origin of the file
 
@@ -21,6 +14,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 6 declarations of the source file 4 are kept. The 2 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isFractionRing_specResidueField`, `AlgebraicGeometry.map_genericPoint_Spec_map`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

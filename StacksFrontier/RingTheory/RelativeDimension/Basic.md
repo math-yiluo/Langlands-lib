@@ -9,7 +9,7 @@ For a commutative R-algebra S, these results compute the relative dimension at a
 
 The first computation uses the homeomorphism from the topological fibre to the fibre spectrum. Principal localization restricts to an open embedding on fibres.
 
-The module docstring also announces the relative dimension of an algebra all of whose fibres have one dimension d; that result is not in the file, which keeps only the heading of its section.
+`Algebra.relativeDimensionAt_congr` transports the number across equality of prime ideals. If Spec R is nonempty and every fibre has the same topological Krull dimension d, `Algebra.relativeDimension_eq_of_forall_topologicalKrullDim_fiber` shows that the global relative dimension is d. Every point dimension is bounded by its fibre's dimension, and for the reverse inequality the dimension of any chosen fibre is the supremum of its local dimensions.
 
 ## Origin of the file
 
@@ -17,6 +17,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 8 declarations of the source file 4 are kept. The 4 left out are not needed by the results for which the extract is made: `Algebra.relativeDimensionAt_congr`, `Algebra.relativeDimensionAt_eq_topologicalKrullDimAt_fiber`, `Algebra.relativeDimension_eq_of_forall_topologicalKrullDim_fiber`, `Ideal.Fiber.exists_mem_isUnit_includeRight_of_one_mem_map`.
+- Of the 8 declarations of the source file 7 are kept. The 1 left out are not needed by the results for which the extract is made: `Ideal.Fiber.exists_mem_isUnit_includeRight_of_one_mem_map`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

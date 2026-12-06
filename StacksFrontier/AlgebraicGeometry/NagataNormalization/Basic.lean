@@ -6,9 +6,9 @@ public import Mathlib.AlgebraicGeometry.Normalization
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.RingHom.EssFiniteType
 public import Mathlib.Tactic.CrossRefAttribute
+public import StacksFrontier.AlgebraicGeometry.Morphisms.FiniteType.LocallyNoetherian
 public import Mathlib.AlgebraicGeometry.Modules.Presheaf
-public import Mathlib.Data.Fin.Tuple.Sort
-public import Mathlib.Topology.LocallyConstant.Algebra
+public import StacksFrontier.AlgebraicGeometry.NormalizationMono.GenericPoints
 public import StacksFrontier.AlgebraicGeometry.NagataNormalization.FiniteType
 public import StacksFrontier.AlgebraicGeometry.NormalizationBirational.Basic
 public import StacksFrontier.RingTheory.Nagata.IntegralClosure
@@ -100,6 +100,7 @@ quasi-separated, is not an extra assumption but a consequence of Nagata-ness; si
 @[expose] public noncomputable section
 
 open CategoryTheory CategoryTheory.Limits TopologicalSpace
+open Stacks.AlgebraicGeometry.Normalization (finite_irreducibleComponents_of_isNagataScheme)
 
 namespace AlgebraicGeometry
 
@@ -203,6 +204,25 @@ theorem isFinite_fromNormalization
     (LinearMap.pi fun η : I ↦ (φ η).mapIntegralClosure.toLinearMap) fun a b hab =>
       Subtype.ext (sub_eq_zero.mp (eq_zero_of_evaluation_genericPoints_eq_zero _ fun η hη => ?_))
   simpa [φ, map_sub, sub_eq_zero] using congrArg Subtype.val (congrFun hab (⟨η, hη⟩ : I))
+
+/-- **Stacks Project, Tag 03GR.** Let `f : X ⟶ S` be of finite type with `X` reduced and `S`
+Nagata. Then the normalization of `S` in `X` is finite over `S`. -/
+@[stacks 03GR]
+theorem isFinite_fromNormalization_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
+    (hS : IsNagataScheme S) [LocallyOfFiniteType f] [QuasiCompact f] [IsReduced X] :
+    haveI : IsLocallyNoetherian S :=
+      ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme S).mp hS).1
+    IsFinite f.fromNormalization := by
+  have : IsLocallyNoetherian S :=
+    ((isNagataScheme_iff_isLocallyNoetherian_and_isUniversallyJapaneseScheme S).mp hS).1
+  have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian f
+  refine isFinite_fromNormalization f hS (fun U hU => ?_) fun x => ?_
+  · have : IsNoetherian U :=
+      { toIsLocallyNoetherian := inferInstance
+        toCompactSpace := isCompact_iff_compactSpace.mp hU }
+    exact finite_irreducibleComponents_of_isNoetherian
+  · exact fg_top_of_essFiniteType_residueFieldMap f x.1
+      (RingHom.EssFiniteType.residueFieldMap (LocallyOfFiniteType.stalkMap f x.1))
 
 /-! ### The normalization of a Nagata scheme -/
 

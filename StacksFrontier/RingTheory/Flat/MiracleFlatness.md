@@ -12,7 +12,7 @@ The Cohen–Macaulay dimension criterion makes the images of a minimal generatin
 
 The theorem uses `IsRegularLocalRing R` and, as hypothesis `hS`, the Stacks library's own predicate `Module.IsMaximalCohenMacaulay S S`, the latter expressing equality of depth at the maximal ideal of S and Krull dimension. The dimensions in the formula are `ringKrullDim` values in `WithBot ℕ∞`.
 
-The main result is Tag 00R4. The proof uses Tag 02JN for the sequence and Tag 00ML for each lifting step. The related references are EGA IV 6.1.5 (case M = B) and IV 15.4.2 (partial e′ ⇒ b).
+The main result is Tag 00R4. The proof uses Tag 02JN for the sequence and Tag 00ML for each lifting step.
 
 ## Stacks Project tags
 

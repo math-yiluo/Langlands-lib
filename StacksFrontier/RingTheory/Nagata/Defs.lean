@@ -172,3 +172,19 @@ of its fraction field `K = Frac(R)`, the integral closure of `R` in `L` (taken v
 the tower `R ⊂ K ⊂ L`) is a finite `R`-module. -/
 abbrev IsN2_032k (R : Type*) [CommRing R] [IsDomain R] : Prop :=
   IsN2Aux R
+
+/-- N-1: the integral closure of `R` in its fraction field `K` is a finite
+`R`-module. -/
+abbrev IsN1_032m (R K : Type*) [CommRing R] [IsDomain R] [Field K] [Algebra R K]
+    [IsFractionRing R K] : Prop :=
+  Module.Finite R (integralClosure R K)
+
+/-- N-2 (Japanese): for every finite field extension `L / K`, the integral closure
+of `R` in `L` is a finite `R`-module. Here `L` ranges over field extensions of `K`
+that are finite-dimensional over `K`, equipped with the induced `R`-algebra
+structure (`IsScalarTower R K L`). -/
+abbrev IsN2_032m (R K : Type u) [CommRing R] [IsDomain R] [Field K] [Algebra R K]
+    [IsFractionRing R K] : Prop :=
+  ∀ (L : Type u) [Field L] [Algebra K L] [FiniteDimensional K L]
+    [Algebra R L] [IsScalarTower R K L],
+    Module.Finite R (integralClosure R L)

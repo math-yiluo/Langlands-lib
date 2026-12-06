@@ -6,8 +6,8 @@ This file proves a local criterion for smoothness of a map of commutative rings 
 
 ## Results
 
-- `Algebra.exists_notMem_smooth_of_isSmoothAt_fiber` starts with primes p of R and Q of `p.Fiber S`, and a prime q of S pinned by the comap equality `hq`. If `Localization.AtPrime q` is flat over R, the fibre is smooth at Q in Mathlib’s sense, and `hfp` gives finite presentation on some basic open containing q, then a basic open containing q is smooth over R.
-- The localization lemmas identify the prime localization before and after inverting an element outside the prime.
+- `Algebra.exists_notMem_smooth_of_isSmoothAt_fiber` starts with primes p of R and Q of `p.Fiber S`, and a prime q of S pinned by the comap equality `hq`. If `Localization.AtPrime q` is flat over R, the fibre is smooth at Q in Mathlib’s sense, and `hfp` gives finite presentation on some basic open containing q, then a basic open containing q is smooth over R. It restates `Stacks.Smooth.FlatFibreCriterion.solution`.
+- `Stacks.Smooth.FlatFibreCriterion.isPrime_map_algebraMap_of_notMem` and `Stacks.Smooth.FlatFibreCriterion.isLocalization_atPrime_map_of_notMem`: for `a ∉ p`, the prime `p` stays prime in `A[1/a]`, and a localization of `A` at `p` is also a localization of `A[1/a]` at `p·A[1/a]`.
 
 ## Proof
 
@@ -21,7 +21,7 @@ The module docstrings of the first and last sections describe results that are n
 
 ## References
 
-Tag 00TF for flatness with a smooth fibre, and Tag 00TB for the smoothness at a prime spelled out in its conclusion. Related references are EGA 0 19.7.1, SGA 1 II 2.1 and SGA 3 VIB 3.10.
+Tag 00TF for flatness with a smooth fibre, and Tag 00TB for the smoothness at a prime spelled out in its conclusion.
 
 ## Stacks Project tags
 
@@ -47,4 +47,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 3 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 3 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's other one belongs to a declaration left out.

@@ -342,6 +342,17 @@ public def legN
         = Submodule.Quotient.mk ((modLegHom ν k) z)
       rw [legN_map ν h z]
 
+/-- The legs `legN` on representatives. -/
+public lemma legN_app_mk
+    (hφ : ∀ i, φ.app i ≫ σ.app i = ρ.app i ≫ CommRingCat.ofHom (algebraMap R S))
+    (hν : ∀ (i : Λ) (b : ↑(B.obj i)) (m : ↑(N.obj i)),
+      (ν.app i (b • m) : M) = HSMul.hSMul (α := S) (β := M) (σ.app i b) (ν.app i m))
+    (k : Λ) (x : ↑(N.obj k)) :
+    ((legN φ ρ σ ν I mod hsmul hφ hν).app k) (Submodule.Quotient.mk x)
+      = (Submodule.Quotient.mk ((modLegHom ν k) x) :
+          M ⧸ (I.map (algebraMap R S)) • (⊤ : Submodule S M)) :=
+  rfl
+
 /-! ### The three colimits -/
 
 /-- Composites of transition maps of `B` along a preorder depend only on the endpoints. -/

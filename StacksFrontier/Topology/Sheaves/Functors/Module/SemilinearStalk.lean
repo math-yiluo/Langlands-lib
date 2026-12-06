@@ -46,6 +46,17 @@ universe u
 
 namespace SemilinearStalk
 
+/-- A stalk element of a ring-valued and one of an `Ab`-valued presheaf are germs of sections
+over a common open neighbourhood. -/
+private theorem exists_germ_eq_pair {X : TopCat.{u}} (F : TopCat.Presheaf RingCat.{u} X)
+    (G : TopCat.Presheaf Ab.{u} X) {x : X} (s : F.stalk x) (t : G.stalk x) :
+    ∃ (U : Opens X) (hx : x ∈ U) (a : F.obj (op U)) (m : G.obj (op U)),
+      F.germ U x hx a = s ∧ G.germ U x hx m = t := by
+  obtain ⟨U₁, hU₁, a, rfl⟩ := TopCat.Presheaf.exists_germ_eq F s
+  obtain ⟨U₂, hU₂, m, rfl⟩ := TopCat.Presheaf.exists_germ_eq G t
+  exact ⟨U₁ ⊓ U₂, ⟨hU₁, hU₂⟩, F.map (homOfLE inf_le_left).op a, G.map (homOfLE inf_le_right).op m,
+    TopCat.Presheaf.germ_res_apply F _ x _ a, TopCat.Presheaf.germ_res_apply G _ x _ m⟩
+
 /-! ### Semilinearity of a stalk map along a restriction of scalars -/
 
 section StalkMap
@@ -116,6 +127,25 @@ theorem commStalkRingEquiv_germ (U : Opens X) (hx : x ∈ U) (r : R.obj (op U)) 
       = R.germ U x hx r :=
   congrArg (fun φ ↦ (ConcreteCategory.hom φ) r) <| ι_preservesColimitIso_inv
     (forget₂ CommRingCat.{u} RingCat.{u}) ((OpenNhds.inclusion x).op ⋙ R) (op ⟨U, hx⟩)
+
+/-- On germs the two stalk actions agree. -/
+theorem comm_smul_germ (M : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}))
+    (U : Opens X) (hx : x ∈ U) (r : R.obj (op U)) (m : M.obj (op U)) :
+    R.germ U x hx r • TopCat.Presheaf.germ M.presheaf U x hx m
+      = TopCat.Presheaf.germ (C := RingCat.{u}) (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}) U x hx r •
+        TopCat.Presheaf.germ M.presheaf U x hx m :=
+  (PresheafOfModules.germ_smul M x U hx r m).symm.trans
+    (PresheafOfModules.germ_ringCat_smul M x U hx r m)
+
+/-- **The `CommRingCat` and `RingCat` stalk actions agree** through `commStalkRingEquiv`. -/
+theorem comm_smul_eq (M : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}))
+    (s : TopCat.Presheaf.stalk (C := RingCat.{u}) (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}) x)
+    (m : TopCat.Presheaf.stalk (C := Ab.{u}) M.presheaf x) :
+    commStalkRingEquiv R x s • m = s • m := by
+  obtain ⟨U, hx, r, n, rfl, rfl⟩ :=
+    exists_germ_eq_pair (R ⋙ forget₂ CommRingCat.{u} RingCat.{u}) M.presheaf s m
+  rw [commStalkRingEquiv_germ]
+  exact comm_smul_germ R x M U hx _ _
 
 end CommRing
 

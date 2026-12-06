@@ -297,4 +297,13 @@ public theorem nonempty_ringEquiv_adicCompletion_quotient {R : Type*} [CommRing 
   ⟨(RingHom.quotientKerEquivOfSurjective (adicCompletionMapQuotient_surjective I)).symm.trans
       (Ideal.quotEquivOfEq (ker_adicCompletionMapQuotient I))⟩
 
+/-- The comparison map `R^ → (R ⧸ I)^` is compatible with the maps from `R` and from `R ⧸ I` to
+their completions. -/
+public theorem completionQuotientMap_algebraMap
+    {R : Type*} [CommRing R] [IsLocalRing R] (I : Ideal R) [IsLocalRing (R ⧸ I)] (r : R) :
+    adicCompletionMapQuotient I (algebraMap R (AdicCompletion (maximalIdeal R) R) r) =
+      algebraMap (R ⧸ I) (AdicCompletion (maximalIdeal (R ⧸ I)) (R ⧸ I))
+        (Ideal.Quotient.mk I r) :=
+  AdicCompletion.ext fun _ => rfl
+
 end

@@ -104,7 +104,39 @@ namespace RingedSpaceModuleAdjunction
 
 variable {X Y Z : RingedSpace.{u, u}}
 
+/-- **The structure-sheaf map is multiplicative.** Under `opensMap_comp`, the datum
+`f^♯ : 𝒪_Z ⟶ (f ≫ g)_* 𝒪_X` of a composite morphism of ringed spaces is the datum of `g`
+followed by the pushforward along `g` of the datum of `f`. -/
+theorem structureSheafHom_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
+    structureSheafHom (f ≫ g) =
+      structureSheafHom g ≫ ((opensMap g).sheafPushforwardContinuous RingCat.{u}
+        (Opens.grothendieckTopology Z.carrier) (Opens.grothendieckTopology Y.carrier)).map
+          (structureSheafHom f) :=
+  rfl
+
 /-! ### Composition coherence -/
+
+/-- **Pushforward is multiplicative, `f_* ⋙ g_* ≅ (f ≫ g)_*`.** For sheaves of modules on
+ringed spaces the two functors are definitionally equal: on sections both are
+`V ↦ F((f ≫ g)⁻¹ V)` by `opensMap_comp`, with the same module structure by
+`structureSheafHom_comp`. -/
+noncomputable def modulePushforwardComp (f : X ⟶ Y) (g : Y ⟶ Z) :
+    modulePushforward f ⋙ modulePushforward g ≅ modulePushforward (f ≫ g) :=
+  SheafOfModules.pushforwardComp (structureSheafHom g) (structureSheafHom f)
+
+/-- The components of `modulePushforwardComp` are identity morphisms. -/
+@[simp]
+theorem modulePushforwardComp_hom_app (f : X ⟶ Y) (g : Y ⟶ Z)
+    (F : SheafOfModules.{u} (structureSheafRing X)) :
+    (modulePushforwardComp f g).hom.app F = 𝟙 ((modulePushforward (f ≫ g)).obj F) :=
+  rfl
+
+/-- The components of the inverse of `modulePushforwardComp` are identity morphisms. -/
+@[simp]
+theorem modulePushforwardComp_inv_app (f : X ⟶ Y) (g : Y ⟶ Z)
+    (F : SheafOfModules.{u} (structureSheafRing X)) :
+    (modulePushforwardComp f g).inv.app F = 𝟙 ((modulePushforward (f ≫ g)).obj F) :=
+  rfl
 
 /-- Pushforward of sheaves of modules sends the zero morphism to the zero morphism. The
 pushforward does not change the underlying maps on sections, only the opens they are indexed
@@ -114,7 +146,44 @@ theorem modulePushforward_map_zero (f : X ⟶ Y) (F G : SheafOfModules.{u} (stru
     (modulePushforward f).map (0 : F ⟶ G) = 0 :=
   rfl
 
+/-- **Pullback along the identity is the identity**, `(𝟙 X)^* ≅ 𝟭`. Both functors are left
+adjoint to `𝟭`, by `modulePushforwardId`. -/
+noncomputable def modulePullbackId (X : RingedSpace.{u, u}) :
+    modulePullback (𝟙 X) ≅ 𝟭 (SheafOfModules.{u} (structureSheafRing X)) :=
+  SheafOfModules.pullbackId (structureSheafRing X)
+
 /-! ### The structure sheaf as a sheaf of modules over itself -/
+
+/-- The structure-sheaf map `f^♯ : 𝒪_Y ⟶ f_* 𝒪_X` of a morphism of ringed spaces, read as a
+morphism of sheaves of `𝒪_Y`-modules between the two structure sheaves regarded as modules over
+themselves. -/
+noncomputable abbrev structureSheafModuleHom (f : X ⟶ Y) :
+    SheafOfModules.unit (structureSheafRing Y) ⟶
+      (modulePushforward f).obj (SheafOfModules.unit (structureSheafRing X)) :=
+  SheafOfModules.unitToPushforwardObjUnit (structureSheafHom f)
+
+/-- **The cocycle condition for the structure-sheaf map.** The structure-sheaf map of a
+composite, read as a morphism of sheaves of modules, is the structure-sheaf map of the second
+factor followed by the pushforward of the structure-sheaf map of the first. The two sides are
+definitionally equal by `structureSheafHom_comp`. -/
+theorem structureSheafModuleHom_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
+    structureSheafModuleHom (f ≫ g) =
+      structureSheafModuleHom g ≫ (modulePushforward g).map (structureSheafModuleHom f) :=
+  rfl
+
+/-- The left-adjoint transpose `f^* 𝒪_Y ⟶ 𝒪_X` of the structure-sheaf map. -/
+noncomputable def modulePullbackUnitToUnit (f : X ⟶ Y) :
+    (modulePullback f).obj (SheafOfModules.unit (structureSheafRing Y)) ⟶
+      SheafOfModules.unit (structureSheafRing X) :=
+  SheafOfModules.pullbackObjUnitToUnit (structureSheafHom f)
+
+/-- `modulePullbackUnitToUnit` is the transpose of the structure-sheaf map: applying the hom-set
+bijection of `f^* ⊣ f_*` to it returns `structureSheafModuleHom f`. -/
+@[simp]
+theorem homEquiv_modulePullbackUnitToUnit (f : X ⟶ Y) :
+    (modulePullbackPushforwardAdjunction f).homEquiv _ _ (modulePullbackUnitToUnit f) =
+      structureSheafModuleHom f :=
+  SheafOfModules.pullbackPushforwardAdjunction_homEquiv_pullbackObjUnitToUnit _
 
 end RingedSpaceModuleAdjunction
 

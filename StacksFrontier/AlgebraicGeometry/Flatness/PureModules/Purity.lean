@@ -1,19 +1,16 @@
 module
 
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf.LocallyFree
+public import StacksFrontier.AlgebraicGeometry.Divisors.AssociatedPoints.Quasicoherent
+public import StacksFrontier.AlgebraicGeometry.Flatness.EtaleNeighborhood
 public import Mathlib.AlgebraicGeometry.Fiber
-public import Mathlib.AlgebraicGeometry.Morphisms.Etale
-public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Images
-public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Basic
-public import Mathlib.RingTheory.TotallySplit
 public import Mathlib.RingTheory.WittVector.IsPoly
 public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.ReduceModChar
-public import StacksFrontier.AlgebraicGeometry.AffineQcohPushforward.Basic
-public import StacksFrontier.AlgebraicGeometry.Modules.Stalk
-public import StacksFrontier.RingTheory.Ideal.AssociatedPrime.Defs
+public import StacksFrontier.AlgebraicGeometry.Divisors.AssociatedPoints
+public import StacksFrontier.RingTheory.Ideal.SymbolicPower
 public import Mathlib.Tactic.CrossRefAttribute
 
 set_option autoImplicit false

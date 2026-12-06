@@ -6,7 +6,7 @@ This file states Nakayama’s lemma for the maximal ideal of a local ring.
 
 `Module.maximalIdeal_smul_top_ne_top` says that 𝔪M ≠ M for a nonzero finite module over a commutative local ring with maximal ideal 𝔪. It applies Nakayama’s lemma using the Jacobson radical of the annihilator.
 
-The module docstring also lists a criterion for depth at least one in terms of a nonzerodivisor, with Tag 00LI as its reference; the file does not contain it.
+For any finite module over a commutative ring, `Module.one_le_depth_iff_exists_isSMulRegular` gives depth at least one along I exactly when some element of I acts injectively. If IM ≠ M, a regular list of positive length supplies such an element and conversely a singleton list works. If IM = M, the determinant form of Nakayama gives an element of I that acts as the identity.
 
 ## Origin of the file
 
@@ -14,6 +14,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 2 declarations of the source file 1 are kept. The 1 left out are not needed by the results for which the extract is made: `Module.one_le_depth_iff_exists_isSMulRegular`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

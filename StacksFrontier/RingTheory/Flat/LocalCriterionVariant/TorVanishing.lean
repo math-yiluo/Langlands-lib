@@ -36,8 +36,7 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Tactic.ReduceModChar
 public import Mathlib.Topology.Sheaves.Init
-public import Mathlib.CategoryTheory.Abelian.Refinements
-public import StacksFrontier.RingTheory.Flat.LocalCriteria.FibreCriteria
+public import StacksFrontier.RingTheory.Flat.LocalCriteria.TorAndNilpotentDescent
 import Mathlib.Tactic.CrossRefAttribute
 
 set_option autoImplicit false
@@ -105,6 +104,80 @@ universe u v w x
 open TensorProduct
 
 namespace Ideal
+
+/-- **Injectivity of `I ⊗_R N → N` passes to the ideal `IA` of an `R`-algebra `A`**, for `N` an
+`A`-module.
+
+No hypothesis on `A` beyond being an `R`-algebra is needed. The comparison
+`σ : ↥I ⊗[R] N → ↥(IA) ⊗[A] N`, `i ⊗ n ↦ (algebraMap i) ⊗ n`, is surjective, because `IA` is
+generated over `A` by the image of `I` and `(a • x) ⊗ n = x ⊗ (a • n)` over `A`; and the
+multiplication `↥(IA) ⊗[A] N → N` composed with `σ` is the multiplication `↥I ⊗[R] N → N`. A
+surjection followed by a map whose composite is injective has the second map injective.
+
+`σ` is built with `TensorProduct.liftAddHom` rather than `TensorProduct.lift`, since `↥(IA) ⊗[A] N`
+carries no `R`-module structure. -/
+public theorem rTensor_subtype_map_injective {R : Type*} [CommRing R]
+    (A : Type*) [CommRing A] [Algebra R A] (I : Ideal R)
+    (N : Type*) [AddCommGroup N] [Module R N] [Module A N] [IsScalarTower R A N]
+    (h : Function.Injective (LinearMap.rTensor N I.subtype)) :
+    Function.Injective (LinearMap.rTensor N (I.map (algebraMap R A)).subtype) := by
+  have hb : ∀ (r : R) (i : ↥I) (n : N),
+      (Algebra.idealMap A I (r • i)) ⊗ₜ[A] n = (Algebra.idealMap A I i) ⊗ₜ[A] (r • n) := by
+    intro r i n
+    rw [map_smul, ← IsScalarTower.algebraMap_smul A r (Algebra.idealMap A I i),
+      TensorProduct.smul_tmul, IsScalarTower.algebraMap_smul]
+  set σ : ↥I ⊗[R] N →+ ↥(I.map (algebraMap R A)) ⊗[A] N :=
+    TensorProduct.liftAddHom
+      { toFun := fun i => (TensorProduct.mk A _ N (Algebra.idealMap A I i)).toAddMonoidHom
+        map_zero' := by ext n; simp
+        map_add' := fun i j => by ext n; simp }
+      hb with hσ
+  have hσt : ∀ (i : ↥I) (n : N), σ (i ⊗ₜ[R] n) = (Algebra.idealMap A I i) ⊗ₜ[A] n := fun i n => rfl
+  have hgen : ∀ (a : A) (ha : a ∈ I.map (algebraMap R A)) (n : N),
+      ∃ w, σ w = (⟨a, ha⟩ : ↥(I.map (algebraMap R A))) ⊗ₜ[A] n := by
+    intro a ha
+    induction ha using Submodule.span_induction with
+    | mem x hx =>
+        obtain ⟨r, hr, rfl⟩ := hx
+        exact fun n => ⟨(⟨r, hr⟩ : ↥I) ⊗ₜ[R] n, by rw [hσt]; rfl⟩
+    | zero => exact fun n => ⟨0, by rw [map_zero]; exact (TensorProduct.zero_tmul _ n).symm⟩
+    | add x y hx hy ihx ihy =>
+        intro n
+        obtain ⟨w₁, h₁⟩ := ihx n
+        obtain ⟨w₂, h₂⟩ := ihy n
+        exact ⟨w₁ + w₂, by rw [map_add, h₁, h₂, ← TensorProduct.add_tmul]; rfl⟩
+    | smul c x hx ih =>
+        intro n
+        obtain ⟨w, hw⟩ := ih (c • n)
+        exact ⟨w, by rw [hw]; exact (TensorProduct.smul_tmul _ _ _).symm⟩
+  have hsurj : Function.Surjective σ := by
+    intro z
+    induction z using TensorProduct.inductionOn with
+    | tmul x n => exact hgen x.1 x.2 n
+    | add u v hu hv =>
+        obtain ⟨w₁, h₁⟩ := hu
+        obtain ⟨w₂, h₂⟩ := hv
+        exact ⟨w₁ + w₂, by rw [map_add, h₁, h₂]⟩
+  have hcomp : ∀ w : ↥I ⊗[R] N,
+      (TensorProduct.lid A N) (LinearMap.rTensor N (I.map (algebraMap R A)).subtype (σ w))
+        = (TensorProduct.lid R N) (LinearMap.rTensor N I.subtype w) := by
+    intro w
+    induction w using TensorProduct.inductionOn with
+    | tmul i n =>
+        rw [hσt]
+        simp only [LinearMap.rTensor_tmul, TensorProduct.lid_tmul]
+        exact algebraMap_smul A (i : R) n
+    | add u v hu hv => simp only [map_add, hu, hv]
+  have hφ : Function.Injective
+      (fun z : ↥I ⊗[R] N => (TensorProduct.lid R N) (LinearMap.rTensor N I.subtype z)) :=
+    (TensorProduct.lid R N).injective.comp h
+  intro u v huv
+  obtain ⟨u', rfl⟩ := hsurj u
+  obtain ⟨v', rfl⟩ := hsurj v
+  refine congrArg σ (hφ ?_)
+  change (TensorProduct.lid R N) (LinearMap.rTensor N I.subtype u')
+    = (TensorProduct.lid R N) (LinearMap.rTensor N I.subtype v')
+  rw [← hcomp, ← hcomp, huv]
 
 end Ideal
 

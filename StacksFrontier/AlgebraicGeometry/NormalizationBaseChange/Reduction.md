@@ -14,9 +14,7 @@ has finitely many irreducible components.
 - `Scheme.isReduced_normalizationScheme` shows that the normalization
   `X.normalizationScheme hX` is a reduced scheme.
 
-The finiteness transfer is topological: a homeomorphism carries irreducible components to
-irreducible components. The normalization is reduced because it is formed as a relative
-normalization in a coproduct of spectra of fields, which is reduced.
+The finiteness transfer is topological: the homeomorphism sends a quasi-compact open to a quasi-compact open and matches their irreducible components. The normalization is reduced because it is formed as a relative normalization in the generic-point residue spectrum. The latter has an open cover by its summands, which are spectra of fields and hence reduced.
 
 The module docstring also announces the factorization of the normalization morphism through the
 reduction and its identification with the normalization of the reduction (Tag 035O); they are

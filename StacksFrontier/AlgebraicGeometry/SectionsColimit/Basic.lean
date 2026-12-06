@@ -47,6 +47,18 @@ namespace Stacks.AlgebraicGeometry.SectionsColimit
 
 /-! ### Two definitional facts about module structures on sections -/
 
+/-- The `Γ(Y, U)`-module structure on the sections of a direct image is obtained from the
+`Γ(X, f ⁻¹ᵁ U)`-module structure on the sections of the original module by restriction of
+scalars along `f.app U`. -/
+theorem pushforward_app_smul {X Y : Scheme.{u}} (f : X ⟶ Y)
+    (N : X.Modules) (U : Y.Opens) (r : Γ(Y, U)) (x : Γ(N, f ⁻¹ᵁ U)) :
+    (f.app U r) • x = (r • (show Γ((Scheme.Modules.pushforward f).obj N, U) from x)) := rfl
+
+/-- The `R`-module structure on the global sections of an `𝒪_{Spec R}`-module is obtained from
+the `Γ(Spec R, ⊤)`-module structure by restriction of scalars along `(ΓSpecIso R).inv`. -/
+theorem moduleSpecΓ_smul {R : CommRingCat.{u}} (M : (Spec R).Modules) (r : R) (x : Γ(M, ⊤)) :
+    ((Scheme.ΓSpecIso R).inv.hom r) • x = (r • (show (moduleSpecΓFunctor.obj M) from x)) := rfl
+
 variable {R T : CommRingCat.{u}} (φ : R ⟶ T)
 
 /-! ### The comparison of the two right adjoints -/
@@ -105,6 +117,23 @@ def tildePullbackIso :
     tilde.functor R ⋙ Scheme.Modules.pullback (Spec.map φ) ≅
       ModuleCat.extendScalars φ.hom ⋙ tilde.functor T :=
   (tildePullbackAdjunction φ).leftAdjointUniq (extendScalarsTildeAdjunction φ)
+
+/-- The global sections of the pullback of `M^~` along `Spec.map φ` are `T ⊗_R M`. -/
+def tildeSectionsPullbackIso (M : ModuleCat R) :
+    moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (Spec.map φ)).obj ((tilde.functor R).obj M))
+      ≅ (ModuleCat.extendScalars φ.hom).obj M :=
+  moduleSpecΓFunctor.mapIso ((tildePullbackIso φ).app M) ≪≫
+    (tilde.toTildeΓNatIso.app ((ModuleCat.extendScalars φ.hom).obj M)).symm
+
+/-- The global sections of the pullback of a quasi-coherent `𝒪_{Spec R}`-module `F` along
+`Spec.map φ` are `T ⊗_R Γ(F, ⊤)`. -/
+def sectionsPullbackIso (F : (Spec R).Modules) [F.IsQuasicoherent] :
+    moduleSpecΓFunctor.obj ((Scheme.Modules.pullback (Spec.map φ)).obj F)
+      ≅ (ModuleCat.extendScalars φ.hom).obj (moduleSpecΓFunctor.obj F) :=
+  moduleSpecΓFunctor.mapIso ((Scheme.Modules.pullback (Spec.map φ)).mapIso
+    (@asIso _ _ _ _ (Scheme.Modules.fromTildeΓNatTrans.app F)
+      (show IsIso (Scheme.Modules.fromTildeΓ F) from inferInstance)).symm) ≪≫
+    tildeSectionsPullbackIso φ _
 
 /-- The pullback of a quasi-coherent module along a morphism of spectra is quasi-coherent. -/
 instance isQuasicoherent_pullback_specMap (F : (Spec R).Modules) [F.IsQuasicoherent] :

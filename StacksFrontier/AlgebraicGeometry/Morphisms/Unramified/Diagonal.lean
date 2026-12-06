@@ -49,6 +49,14 @@ public instance isOpenImmersion_diagonal {X S : Scheme.{u}} (f : X ⟶ S) [Unram
   let h := (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mp inferInstance
   have := h.1; have := h.2; infer_instance
 
+/-- A morphism locally of finite type whose diagonal is an open immersion is unramified. -/
+@[stacks 02GE "part (2)"]
+public instance of_isOpenImmersion_diagonal {X S : Scheme.{u}} (f : X ⟶ S)
+    [LocallyOfFiniteType f] [IsOpenImmersion (pullback.diagonal f)] :
+    Unramified f :=
+  (unramified_iff_locallyOfFiniteType_and_formallyUnramified f).mpr
+    ⟨inferInstance, inferInstance⟩
+
 end Unramified
 
 namespace GUnramified

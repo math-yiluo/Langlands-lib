@@ -2,13 +2,7 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Divisors.AssociatedPoints.Embedded`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-One lemma of topology.
-
-- `Topology.eq_of_specializes_isGenericPoint`: in a `T₀` space, let `x` be the generic point of an irreducible component `Z`. A point `y` with `y ⤳ x` equals `x`: otherwise the closure of `y` would be an irreducible closed set strictly larger than `Z`.
-
-## Watch for
-
-- The module docstring announces the definitions of embedded associated points of a sheaf of modules and of embedded points and components of a scheme (Tag 05AK), with the predicates of their absence. The file holds none of these; its namespace `AlgebraicGeometry` is empty.
+In a T₀ space, if `x` is a generic point of an irreducible component `Z` and `y ⤳ x`, then `Topology.eq_of_specializes_isGenericPoint` gives `y = x`. The closure of `{y}` is irreducible and contains the closure of `{x}`, namely `Z`. Maximality of the component makes the closures equal, and T₀ makes their generic points equal. The definitions of embedded points and components announced in the docstring are not stated here.
 
 ## Origin of the file
 

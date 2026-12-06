@@ -126,4 +126,11 @@ theorem isFlatOverAt_iff_of_moduleIso {X Y : AlgebraicGeometry.RingedSpace.{u, u
     (e : F ≅ G) (x : X) : IsFlatOverAt p F x ↔ IsFlatOverAt p G x :=
   ⟨isFlatOverAt_of_moduleIso p e x, isFlatOverAt_of_moduleIso p e.symm x⟩
 
+/-- Flatness over the base depends only on the isomorphism class of the module. -/
+theorem isFlatOver_iff_of_moduleIso {X Y : AlgebraicGeometry.RingedSpace.{u, u}} (p : X ⟶ Y)
+    {F G : SheafOfModules.{u} ((sheafCompose (Opens.grothendieckTopology X)
+      (forget₂ CommRingCat.{u} RingCat.{u})).obj X.sheaf)}
+    (e : F ≅ G) : IsFlatOver p F ↔ IsFlatOver p G :=
+  forall_congr' fun x ↦ isFlatOverAt_iff_of_moduleIso p e x
+
 end AlgebraicGeometry

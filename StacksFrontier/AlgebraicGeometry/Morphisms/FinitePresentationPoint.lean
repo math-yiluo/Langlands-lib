@@ -54,8 +54,22 @@ presentation, quasi-compact, and quasi-separated. -/
 public abbrev FinitePresentation {X S : Scheme.{u}} (f : X ⟶ S) : Prop :=
   LocallyOfFinitePresentation f ∧ QuasiCompact f ∧ QuasiSeparated f
 
+/-- The three constituent properties define a morphism of finite presentation. -/
+public lemma FinitePresentation.mk {X S : Scheme.{u}} {f : X ⟶ S}
+    (hlfp : LocallyOfFinitePresentation f) (hqc : QuasiCompact f)
+    (hqs : QuasiSeparated f) : FinitePresentation f :=
+  ⟨hlfp, hqc, hqs⟩
+
 /-- A morphism of finite presentation is locally of finite presentation. -/
 public lemma FinitePresentation.locallyOfFinitePresentation {X S : Scheme.{u}} {f : X ⟶ S}
     (hf : FinitePresentation f) : LocallyOfFinitePresentation f := hf.1
+
+/-- A morphism of finite presentation is quasi-compact. -/
+public lemma FinitePresentation.quasiCompact {X S : Scheme.{u}} {f : X ⟶ S}
+    (hf : FinitePresentation f) : QuasiCompact f := hf.2.1
+
+/-- A morphism of finite presentation is quasi-separated. -/
+public lemma FinitePresentation.quasiSeparated {X S : Scheme.{u}} {f : X ⟶ S}
+    (hf : FinitePresentation f) : QuasiSeparated f := hf.2.2
 
 end AlgebraicGeometry

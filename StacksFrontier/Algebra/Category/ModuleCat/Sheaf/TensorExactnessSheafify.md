@@ -2,29 +2,11 @@
 
 Module `StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorExactnessSheafify`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-Let `R` be a sheaf of rings on a site `(C, J)`. If `F` is a sheaf of `R`-modules of finite presentation and `θ : G ⟶ F` is an epimorphism with `G` of finite type, then `ker θ` is of finite type. An imported file proves this when `F` has a global finite presentation and `G` finitely many global generators; this file handles the passage from the local notions in Mathlib's `IsFinitePresentation` and `IsFiniteType`, whose covering families need not agree. Despite the file's name, it contains nothing about tensor products.
+Let R be a sheaf of rings on a site (C,J). In `Stacks.SheafOfModules.LocalKernel`, `kernel_isFiniteType_of_epi_from_finiteType` shows that an epimorphism θ : G ⟶ F from a finite-type sheaf of modules to a finitely presented one has finite-type kernel. The instance `kernel_isFiniteType_of_epi_from_finite_free` specializes this to finite free sources via the instance `isFiniteType_free`.
 
-## Main definitions and results
+The constructions `presentationOver` and `generatingSectionsOver` restrict presentations and generating sections along arrows, preserving their finiteness. The proof intersects the covering sieves for the two sets of local data. On each member V of the intersection, `isFiniteType_kernel_over` applies the global presentation result on the slice and identifies the restricted kernel with the kernel of the restricted map. The conclusion follows by `isFiniteType_of_coversTop`: `bindLocalGeneratorsData` composes covering families, transporting generators from iterated slices to single slices without changing their index types.
 
-- `presentationOver`, `generatingSectionsOver`: restriction of a presentation, resp. of generating sections, of `M.over V` along `W ⟶ V`, preserving finiteness.
-- `generatingSectionsIteratedSlice` and `bindLocalGeneratorsData`: local generators on the members of a covering family glued into local generators of `M`.
-- `isFiniteType_of_coversTop`: being of finite type is local on the base.
-- `isFiniteType_kernel_over`: over an object carrying both a finite presentation of the target and finite generators of the source, the restricted kernel is of finite type.
-- `kernel_isFiniteType_of_epi_from_finiteType` (instance): the statement above.
-
-## Proofs
-
-Intersect the covering sieve where `F` is finitely presented with the one where `G` is finitely generated; on each member, restrict both data and apply the global theorem on the slice site; conclude by locality of finite type.
-
-## Points to watch
-
-- Colimit preservation by the restriction functors (to a slice, to a slice of a slice, along a morphism) is assumed as instance hypotheses, not derived; the file explains that these hold on sites with binary products and pullbacks and also on sites without finite limits.
-- `HasSheafify` and `WEqualsLocallyBijective` for abelian groups are required on `J`, on every slice and on every iterated slice.
-- The module docstring also announces the case of a finite free source (part (1) of Tag 01BP), which the file does not contain.
-
-## References
-
-Tag 01BP; Tag 082T (the statement for an arbitrary ringed site), Tags 01B4 and 01BD.
+The main instance assumes sheafification of abelian presheaves on the site and all slices and iterated slices, each inverting precisely the locally bijective maps. It assumes colimit preservation for restriction to a slice, to an iterated slice, and along an arrow of C. The finite-free specialization inherits these hypotheses; there is no binary-product or pullback hypothesis on C in the main instance.
 
 ## Stacks Project tags
 
@@ -38,7 +20,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 15 declarations of the source file 12 are kept. The 3 left out are not needed by the results for which the extract is made: `Stacks.SheafOfModules.LocalKernel.generatingSectionsIteratedSlice_isFiniteType`, `Stacks.SheafOfModules.LocalKernel.isFiniteType_free`, `Stacks.SheafOfModules.LocalKernel.kernel_isFiniteType_of_epi_from_finite_free`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

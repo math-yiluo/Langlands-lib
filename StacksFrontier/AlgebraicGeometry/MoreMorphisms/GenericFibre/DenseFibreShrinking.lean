@@ -39,6 +39,23 @@ public theorem isNowhereDense_compl_iff {α : Type*} [TopologicalSpace α] {W : 
   rw [hW.isClosed_compl.isNowhereDense_iff, interior_compl, Set.compl_empty_iff,
     dense_iff_closure_eq]
 
+/-- An open subscheme whose trace on the generic fibre of a finite type morphism onto an
+irreducible base is dense there has dense trace on every fibre over some nonempty open subset
+of the base. -/
+public theorem exists_open_dense_fiber_preimage {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [IrreducibleSpace Y] [LocallyOfFiniteType f] [QuasiCompact f] (U : X.Opens) (η : Y)
+    (hη : IsGenericPoint η Set.univ)
+    (hηU : Dense ((f.fiberι η ⁻¹ᵁ U : (f.fiber η).Opens) : Set ↥(f.fiber η))) :
+    ∃ V : Set Y, IsOpen V ∧ V.Nonempty ∧
+      ∀ y ∈ V, Dense ((f.fiberι y ⁻¹ᵁ U : (f.fiber y).Opens) : Set ↥(f.fiber y)) := by
+  have key (y : Y) : IsNowhereDense (f.fiberι y ⁻¹' (U : Set X)ᶜ) ↔
+      Dense ((f.fiberι y ⁻¹ᵁ U : (f.fiber y).Opens) : Set ↥(f.fiber y)) := by
+    rw [Set.preimage_compl]
+    exact isNowhereDense_compl_iff (U.2.preimage (f.fiberι y).continuous)
+  obtain ⟨V, hVopen, hVne, hV⟩ := exists_open_isNowhereDense_fiber f (U : Set X)ᶜ
+    U.2.isClosed_compl η hη ((key η).mpr hηU)
+  exact ⟨V, hVopen, hVne, fun y hy ↦ (key y).mp (hV y hy)⟩
+
 end AlgebraicGeometry
 
 end

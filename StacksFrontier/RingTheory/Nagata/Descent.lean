@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import StacksFrontier.RingTheory.GeometricallyNormal.Defs
 public import StacksFrontier.RingTheory.GeometricallyNormal.TFAE
 public import StacksFrontier.RingTheory.GeometricallyReduced.TensorProduct
 public import StacksFrontier.RingTheory.Nagata.Japanese.EssFiniteType

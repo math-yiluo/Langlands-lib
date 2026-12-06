@@ -983,6 +983,20 @@ public theorem exists_flat_localized_stage (q : Ideal S) [q.IsPrime]
       (inferInstance : Algebra (Base R₀ i) (Ring R₀ S₀ i)) := toAlgebra_algebraMap
   rwa [h1, h2] at hi
 
+omit [Module.Finite S₀ P] [Algebra.FiniteType ℤ R₀] [Algebra.FiniteType R₀ S₀]
+  [Algebra.IsPushout R₀ R S₀ S] in
+/-- **Flatness at a prime propagates up the system.** If `(S_λ)_{p} ⊗_{S₀} P` is flat over
+`R_λ`, where `p` is the prime of `S_λ` under a prime `p'` of `S_μ`, `λ ≤ μ`, then
+`(S_μ)_{p'} ⊗_{S₀} P` is flat over `R_μ`. -/
+public theorem flat_localized_of_le {i j : Index R₀} (h : i ≤ j) (p : Ideal (Ring R₀ S₀ j))
+    [p.IsPrime] (hp : Module.Flat (Base R₀ i)
+      (Localization.AtPrime (p.comap (ringMap R₀ S₀ h).toRingHom) ⊗[S₀] P)) :
+    Module.Flat (Base R₀ j) (Localization.AtPrime p ⊗[S₀] P) := by
+  have : Fact (i ≤ j) := ⟨h⟩
+  have := ringMap_isPushout R₀ S₀ (i := i) (j := j)
+  exact Module.flat_localization_atPrime_tensor_of_isPushout (A := Base R₀ i)
+    (B := Ring R₀ S₀ i) p hp
+
 end Algebra.FiniteTypeSystem
 
 namespace OpenFlatLocus
@@ -1046,3 +1060,18 @@ public theorem Module.isOpen_setOf_flat_localizedModule_atPrime
   ext q
   exact (Module.flat_localizedModule_atPrime_comap_iff_of_surjective (R := R)
     e.surjective M q.asIdeal).symm
+
+/-- **Openness of the relative flat locus gives a flat basic open neighbourhood.** If `M_q` is
+flat over `R` at a prime `q` of `S`, then `M_g` is flat over `R` for some `g ∉ q`. -/
+public theorem Module.exists_away_flat_of_flat_atPrime
+    {R S N : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    [Algebra.FinitePresentation R S] [AddCommGroup N] [Module R N]
+    [Module S N] [IsScalarTower R S N] [Module.FinitePresentation S N]
+    (q : PrimeSpectrum S) (hq : Module.Flat R (LocalizedModule.AtPrime q.asIdeal N)) :
+    ∃ g ∉ q.asIdeal, Module.Flat R (LocalizedModule.Away g N) := by
+  have ho := Module.isOpen_setOf_flat_localizedModule_atPrime (R := R) (S := S) (M := N)
+  change q ∈ {q : PrimeSpectrum S | Module.Flat R (LocalizedModule.AtPrime q.asIdeal N)} at hq
+  rw [PrimeSpectrum.eq_biUnion_of_isOpen ho] at hq
+  obtain ⟨g, hg, hqg⟩ := Set.mem_iUnion₂.mp hq
+  exact ⟨g, (PrimeSpectrum.mem_basicOpen g q).mp hqg,
+    Stacks.Flatness.OpenFlatLocus.flat_localizedModule_away_of_forall_flat_atPrime g hg⟩

@@ -93,6 +93,21 @@ theorem IsNormalRing.of_isIntegrallyClosed (R : Type*) [CommRing R] [IsDomain R]
     isIntegrallyClosed_of_isLocalization (S := Localization.AtPrime p) (M := p.primeCompl)
       p.primeCompl_le_nonZeroDivisors⟩
 
+/-- A normal ring is reduced. -/
+theorem IsNormalRing.isReduced {R : Type*} [CommRing R] (h : IsNormalRing R) : IsReduced R := by
+  apply isReduced_ofLocalizationMaximal
+  intro m hm
+  have := (isNormalRing_iff.mp h m).1
+  infer_instance
+
+/-- A *normal domain* is a (commutative) integral domain that is integrally closed in
+its field of fractions. -/
+class IsNormalDomain (R : Type*) [CommRing R] : Prop where
+  isDomain : IsDomain R
+  isIntegrallyClosed : IsIntegrallyClosed R
+
+attribute [instance] IsNormalDomain.isDomain IsNormalDomain.isIntegrallyClosed
+
 /-! ### Stacks 00GY
 
 Stacks 00GY — any localization of a normal domain is normal — is Mathlib's, one declaration

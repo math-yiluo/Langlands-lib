@@ -4,7 +4,7 @@ Module `StacksFrontier.RingTheory.CohenMacaulay.FieldExtension`, an extract of t
 
 `Stacks.CohenMacaulay.BaseFieldExtension.isMaximalCohenMacaulay_self_congr` says that Cohen–Macaulayness of a local ring depends only on its isomorphism class: for a ring isomorphism e : A ≃+* B of commutative local rings, `Module.IsMaximalCohenMacaulay A A` holds if and only if `Module.IsMaximalCohenMacaulay B B` does. The proof rewrites both sides with the invariance under e of the depth of a ring over itself along its maximal ideal and of the Krull dimension. No Noetherian hypothesis is needed.
 
-The module docstrings present Tag 045M, that K ⊗ₖ L is Noetherian and Cohen–Macaulay for field extensions K/k and L/k one of which is finitely generated, and Tag 045N, invariance of Cohen–Macaulayness under a finitely generated extension of the base field, and announce results for them; none of these is in the file, whose only declaration is the lemma above.
+The module docstrings present Tag 045M, that K ⊗ₖ L is Noetherian and Cohen–Macaulay for field extensions K/k and L/k one of which is finitely generated, and Tag 045N, invariance of Cohen–Macaulayness under a finitely generated extension of the base field, and announce results for them; neither is in the file, whose only declaration is the lemma above.
 
 ## Origin of the file
 
@@ -16,4 +16,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- No reference to EGA or SGA remains: the 8 that the source writes as attributes of that library belong to declarations left out.
+- The 8 references to EGA and SGA that the source writes as attributes of that library belong to declarations left out.

@@ -4,11 +4,9 @@ public import Mathlib.AlgebraicGeometry.Restrict
 public import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Birational.Basic
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Birational.Stability
-public import Mathlib.Algebra.Group.Pi.Units
-public import Mathlib.AlgebraicGeometry.Morphisms.Proper
-public import StacksFrontier.AlgebraicGeometry.Morphisms.UniversalHomeomorphism.Defs.Integral
+public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.UniversalHomeomorphism
 public import StacksFrontier.AlgebraicGeometry.NagataNormalization.Basic
-public import StacksFrontier.AlgebraicGeometry.NormalizationStalkAmbient.Reduction
+public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Basic
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

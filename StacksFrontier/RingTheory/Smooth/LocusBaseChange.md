@@ -15,7 +15,7 @@ The equality uses flatness of R′ over R. For arbitrary base change, the preima
 
 ## References
 
-Tag 00TG gives the locus equality and Tag 02UQ the field-base application. Tag 07BU gives the smoothness criterion and Tag 00S4 the cotangent comparison. The other references include Tag 00HR and Tag 00O1, EGA IV 17.7.2, SGA 1 II 4.13, and SGA 1 VIII 1.11.
+Tag 00TG gives the locus equality and Tag 02UQ the field-base application. Tag 07BU gives the smoothness criterion and Tag 00S4 the cotangent comparison. The other references include Tag 00HR and Tag 00O1.
 
 ## Stacks Project tags
 

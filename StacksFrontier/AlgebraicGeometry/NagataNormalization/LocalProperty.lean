@@ -4,7 +4,7 @@ public import Mathlib.Data.List.TFAE
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 public import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.AlgebraicGeometry.Properties.LocalRingProperty
-public import StacksFrontier.RingTheory.Nagata.FiniteType
+public import StacksFrontier.AlgebraicGeometry.Properties.Nagata
 public import StacksFrontier.RingTheory.Nagata.Descent
 
 set_option autoImplicit false

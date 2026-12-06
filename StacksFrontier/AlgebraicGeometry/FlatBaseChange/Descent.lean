@@ -9,8 +9,7 @@ public import Mathlib.RingTheory.Finiteness.Descent
 public import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.Coherent
 public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.TensorExactnessSheafify
-public import Mathlib.Algebra.Ring.MinimalAxioms
-public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FinitePresentationPullback
+public import StacksFrontier.AlgebraicGeometry.Cohomology.LocallyNoetherian.SliceTransport
 public import StacksFrontier.AlgebraicGeometry.Modules.TildeFiniteness
 public import StacksFrontier.AlgebraicGeometry.Scheme.QuasiCoherent.AffineTilde
 public import StacksFrontier.Topology.Sheaves.Modules.FiniteType

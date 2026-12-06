@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
+public import StacksFrontier.AlgebraicGeometry.Divisors.AssociatedPoints.Quasicoherent
 public import StacksFrontier.AlgebraicGeometry.Flatness.PureModules.Purity
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentationPoint
 public import StacksFrontier.AlgebraicGeometry.Morphisms.FlatMorphisms.GenericFlatness

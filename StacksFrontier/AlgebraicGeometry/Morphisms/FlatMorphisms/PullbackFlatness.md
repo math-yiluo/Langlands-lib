@@ -6,15 +6,14 @@ Let f : X ⟶ Y and q : Y ⟶ S be morphisms of schemes and G an arbitrary sheaf
 
 `isFlatOverAt_iff_modulePullback_isFlatOverAt` assumes that f is flat at x and equates flatness over S of G at f(x) with that of its pullback at x. The structure map upstairs is the composite with q.
 
-The pulled-back stalk is obtained by extension of scalars along the stalk map of f. A flat local map is faithfully flat, so the tensor product detects flatness over the stalk of S. The module docstring also announces the global equivalence along a surjective flat morphism, which is not in the file.
-
-Reference is Stacks Project Tag 02JZ, for the pointwise equivalence.
+The pulled-back stalk is obtained by extension of scalars along the stalk map of f. A flat local map is faithfully flat, so the tensor product detects flatness over the stalk of S. `isFlatOver_iff_modulePullback_isFlatOver` gives the global equivalence when f is flat and surjective. Flatness supplies the pointwise comparison everywhere, and surjectivity provides a point over every point of Y for the converse.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [02JZ](https://stacks.math.columbia.edu/tag/02JZ) | `isFlatOverAt_iff_modulePullback_isFlatOverAt` | pointwise equivalence |
+| [02JZ](https://stacks.math.columbia.edu/tag/02JZ) | `isFlatOver_iff_modulePullback_isFlatOver` | global equivalence |
 
 ## Origin of the file
 
@@ -22,7 +21,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 2 declarations of the source file 1 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isFlatOver_iff_modulePullback_isFlatOver`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

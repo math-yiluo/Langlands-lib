@@ -17,6 +17,7 @@ import Std.Tactic.BVDecide.Normalize.Prop
 
 public import StacksFrontier.AlgebraicGeometry.Limits.ReducedInducedSubscheme
 public import StacksFrontier.AlgebraicGeometry.Nagata
+public import StacksFrontier.RingTheory.EssentialFiniteness.Defs
 public import StacksFrontier.RingTheory.Nagata.Shrink
 import Mathlib.Tactic.CrossRefAttribute
 

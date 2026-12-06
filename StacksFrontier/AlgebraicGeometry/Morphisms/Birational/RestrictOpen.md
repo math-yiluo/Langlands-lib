@@ -2,12 +2,19 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Morphisms.Birational.RestrictOpen`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-An open embedding of topological spaces preserves and reflects the generic points of irreducible components (the set `genericPoints`). No hypothesis on the spaces is needed.
+An open embedding of topological spaces preserves and reflects generic points of irreducible components. No sobriety or finiteness is required.
 
-- `Topology.IsOpenEmbedding.mem_genericPoints`: if `i : X → Y` is an open embedding and `x ∈ genericPoints X`, then `i x ∈ genericPoints Y`. The component `D` of `Y` containing the closure of `i x` pulls back to a component of `X` containing, hence equal to, the closure of `x`, and the closure of the image of that preimage is `D`.
-- `Topology.IsOpenEmbedding.mem_genericPoints_of_image`: conversely, if `i x ∈ genericPoints Y`, then `x ∈ genericPoints X`, the preimage of the closure of `i x` being an irreducible component of `X`.
+- `Topology.IsOpenEmbedding.mem_genericPoints`: if i : X → Y is an open embedding and x is generic in an irreducible component of X, then i(x) is generic in one of Y. A component of Y containing i(x) pulls back to a component of X containing the closure of x. Maximality makes these equal; the closure of the image recovers the component of Y.
+- `Topology.IsOpenEmbedding.mem_genericPoints_of_image`: conversely, if i(x) is generic in a component of Y, the preimage of that component is a component of X and equals the closure of x.
 
-The module docstring speaks of birational morphisms restricted over an open and of the normalization morphism, and lists results on them; the file contains none of these, only the two lemmas above. It cites Tags 01RO, 0BXC and 0C1R.
+The module docstring also discusses birationality of normalization after restriction to an open; this file proves only the two topological implications.
+
+## Stacks Project tags
+
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [0C1R](https://stacks.math.columbia.edu/tag/0C1R) | `AlgebraicGeometry.Scheme.isFinite_normalization` | finite_normalization |
+| [0C1R](https://stacks.math.columbia.edu/tag/0C1R) | `AlgebraicGeometry.Scheme.surjective_normalization` | finite_normalization |
 
 ## Origin of the file
 

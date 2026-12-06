@@ -4,20 +4,8 @@ import Mathlib.RingTheory.Smooth.Fiber
 import Mathlib.Tactic.ENatToNat
 
 import StacksFrontier.RingTheory.Etale.ResidueFieldExtension
-public import Mathlib.Algebra.AffineMonoid.UniqueSums
-public import Mathlib.Algebra.Module.StablyFree.Basic
-public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-public import Mathlib.CategoryTheory.Abelian.Refinements
-public import Mathlib.RingTheory.Coalgebra.CoassocSimps
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.LocalProperties.FinitePresentation
-public import Mathlib.RingTheory.MvPolynomial.Ideal
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.Polynomial.Basic
-public import StacksFrontier.RingTheory.CohenMacaulay.Equidimensional
-public import StacksFrontier.RingTheory.Depth.RingEquiv
-public import StacksFrontier.RingTheory.Flat.LocalCriteria.FibreCriteria
-public import StacksFrontier.RingTheory.Sequence.BaseChange
+public import StacksFrontier.RingTheory.Module.LocallyFree.FiniteProjective
+public import StacksFrontier.RingTheory.CompleteIntersection.RelativeConormal
 import Mathlib.Tactic.CrossRefAttribute
 
 set_option autoImplicit false

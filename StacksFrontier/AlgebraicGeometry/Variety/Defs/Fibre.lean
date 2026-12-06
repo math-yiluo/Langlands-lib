@@ -62,6 +62,19 @@ public instance Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField {X Y : Sc
   change LocallyOfFiniteType (Limits.pullback.snd f (Y.fromSpecResidueField y))
   infer_instance
 
+/-- A fibre of a morphism between locally algebraic schemes is locally algebraic over the
+residue field of the corresponding point. -/
+@[stacks 0B2L "locally_algebraic_fibre"]
+public theorem locallyOfFiniteType_fiberToSpecResidueField
+    (k : Type u) [Field k] {X Y : Scheme.{u}}
+    (pX : X ⟶ Spec (.of k)) (pY : Y ⟶ Spec (.of k))
+    [LocallyOfFiniteType pX]
+    (f : X ⟶ Y) (hf : f ≫ pY = pX) (y : Y) :
+    LocallyOfFiniteType (f.fiberToSpecResidueField y) := by
+  let _ : LocallyOfFiniteType (f ≫ pY) := by rw [hf]; infer_instance
+  let _ : LocallyOfFiniteType f := locallyOfFiniteType_of_comp f pY
+  infer_instance
+
 /-- **The fibres of a morphism locally of finite type are locally Noetherian.** The fibre over
 `y` is locally of finite type over the residue field at `y`, and a scheme locally of finite type
 over a locally Noetherian scheme is locally Noetherian. -/
@@ -70,6 +83,15 @@ public theorem isLocallyNoetherian_fiber_of_locallyOfFiniteType {X Y : Scheme.{u
   have : IsLocallyNoetherian (Spec (Y.residueField y)) :=
     isLocallyNoetherian_Spec.mpr inferInstance
   LocallyOfFiniteType.isLocallyNoetherian (f.fiberToSpecResidueField y)
+
+/-- A fibre of a quasi-compact morphism locally of finite type has finitely many irreducible
+components: the fibre is locally Noetherian and compact, hence a Noetherian scheme. -/
+public theorem finite_irreducibleComponents_fiber {X Y : Scheme.{u}} (f : X ⟶ Y)
+    [LocallyOfFiniteType f] [QuasiCompact f] (y : Y) :
+    (irreducibleComponents (f.fiber y)).Finite :=
+  have : IsLocallyNoetherian (f.fiber y) := isLocallyNoetherian_fiber_of_locallyOfFiniteType f y
+  have : AlgebraicGeometry.IsNoetherian (f.fiber y) := ⟨⟩
+  finite_irreducibleComponents_of_isNoetherian
 
 end AlgebraicGeometry
 

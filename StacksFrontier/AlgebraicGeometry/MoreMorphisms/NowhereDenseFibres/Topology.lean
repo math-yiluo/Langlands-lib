@@ -149,6 +149,70 @@ end Dimension
 
 section NowhereDense
 
+/-- Nowhere density transports along a homeomorphism. -/
+theorem Homeomorph.isNowhereDense_preimage_iff {A B : Type*} [TopologicalSpace A]
+    [TopologicalSpace B] (e : A ≃ₜ B) (T : Set B) :
+    IsNowhereDense (e ⁻¹' T) ↔ IsNowhereDense T := by
+  rw [IsNowhereDense, IsNowhereDense, ← e.preimage_closure, ← e.preimage_interior,
+    Set.preimage_eq_empty_iff, e.surjective.range_eq, Set.disjoint_univ]
+
+/-- A closed subset of the subtype of an irreducible set which is not everything is nowhere
+dense. -/
+theorem isNowhereDense_of_isClosed_ne_univ_subtype {T : Type*} [TopologicalSpace T]
+    (S : Set T) (hS : IsIrreducible S) (A : Set S) (hAclosed : IsClosed A)
+    (hAproper : A ≠ Set.univ) : IsNowhereDense A := by
+  have := Subtype.irreducibleSpace hS
+  rw [IsNowhereDense, hAclosed.closure_eq]
+  refine Set.eq_empty_of_subset_empty fun x hx => ?_
+  obtain ⟨y, hy, hyc⟩ := nonempty_preirreducible_inter isOpen_interior hAclosed.isOpen_compl
+    ⟨x, hx⟩ (Set.nonempty_compl.mpr hAproper)
+  exact hyc (interior_subset hy)
+
+/-- If a Noetherian space is covered by `n` closed subsets and each of them contains a point
+lying in none of the others, then it has at least `n` irreducible components. -/
+theorem le_ncard_irreducibleComponents_of_isClosed_cover {T : Type*} [TopologicalSpace T]
+    [NoetherianSpace T] (n : ℕ) (S : Fin n → Set T) (hclosed : ∀ i, IsClosed (S i))
+    (hcover : ∀ x, ∃ i, x ∈ S i)
+    (hexclusive : ∀ i, ∃ x, x ∈ S i ∧ ∀ j, j ≠ i → x ∉ S j) :
+    n ≤ (irreducibleComponents T).ncard := by
+  classical
+  choose p hp using hexclusive
+  have hpc : ∀ i, ∃ C ∈ irreducibleComponents T, p i ∈ C := by
+    intro i
+    have hmem : p i ∈ ⋃₀ irreducibleComponents T := by
+      rw [sUnion_irreducibleComponents]
+      trivial
+    simpa only [Set.mem_sUnion] using hmem
+  choose C hC hCp using hpc
+  have hCsub : ∀ i, C i ⊆ S i := by
+    intro i
+    obtain ⟨t, ht, hsub⟩ :=
+      isIrreducible_iff_sUnion_isClosed.mp (hC i).1 (Finset.univ.image S)
+        (by
+          intro z hz
+          simp only [Finset.mem_image, Finset.mem_univ, true_and] at hz
+          obtain ⟨j, rfl⟩ := hz
+          exact hclosed j)
+        (fun x _ => by
+          obtain ⟨j, hxj⟩ := hcover x
+          exact Set.mem_sUnion.mpr
+            ⟨S j, Finset.mem_image.mpr ⟨j, Finset.mem_univ _, rfl⟩, hxj⟩)
+    simp only [Finset.mem_image, Finset.mem_univ, true_and] at ht
+    obtain ⟨j, rfl⟩ := ht
+    have hji : j = i := by
+      by_contra hji
+      exact (hp i).2 j hji (hsub (hCp i))
+    exact hji ▸ hsub
+  have hinj : Function.Injective C := by
+    intro i j hij
+    by_contra hne
+    exact (hp i).2 j (Ne.symm hne) (hCsub j (hij ▸ hCp i))
+  have : Fintype (↥(irreducibleComponents T)) :=
+    NoetherianSpace.finite_irreducibleComponents.fintype
+  have hcard := Fintype.card_le_of_injective (fun i => (⟨C i, hC i⟩ : irreducibleComponents T))
+    (fun i j hij => hinj (congrArg Subtype.val hij))
+  simpa using hcard
+
 end NowhereDense
 
 end

@@ -1,10 +1,30 @@
-# Elements in every minimal prime of a reduced ring
+# Reducedness ascends along flat maps with reduced fibres
 
 Module `StacksFrontier.RingTheory.Flat.ReducedFibres`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-In a reduced commutative ring R, an element lying in every minimal prime of R is zero: this is `Stacks.Flatness.ReducedFibreAscent.eq_zero_of_forall_mem_minimalPrimes`. The proof identifies the intersection of the minimal primes with the radical of the zero ideal, which is zero because R is reduced.
+For a flat map R → S of Noetherian commutative rings, `isReduced_of_flat_of_isReduced_fiber` (equal to `Stacks.Flatness.ReducedFibreAscent.solution`) proves that S is reduced if R and every fibre ring `p.Fiber S` = κ(p) ⊗_R S are reduced. The fibre condition is ordinary reducedness, not geometric reducedness.
 
-The module docstring describes the ascent of reducedness along a flat map of Noetherian rings with reduced fibres (Tag 0C21) and lists three main results for it; none of them is in this file, which holds only the lemma above.
+The other results, in the namespace `Stacks.Flatness.ReducedFibreAscent`:
+
+- `isReduced_left_of_tensor`: if `A` is flat over `R`, `R → T` is injective and `A ⊗[R] T` is reduced, then `A` is reduced.
+- `isReduced_tensorProduct_pi`: for a finite family `B i`, if every `A ⊗[R] B i` is reduced, so is `A ⊗[R] (∀ i, B i)`.
+- `isReduced_of_flat_of_forall_isReduced_fiber`: a flat `R`-algebra `S` is reduced if its fibre rings at a finite family of primes with zero intersection are reduced; no Noetherian hypothesis.
+- `eq_zero_of_forall_mem_minimalPrimes`: in a reduced ring, an element in every minimal prime is zero.
+
+The general result embeds R in the product of the residue fields of the primes, uses that `S ⊗[R]` of that product is the product of the fibre rings, and applies `isReduced_left_of_tensor`. The main theorem applies it to the finitely many minimal primes of R, whose intersection is zero by the last lemma.
+
+## Stacks Project tags
+
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [0C21](https://stacks.math.columbia.edu/tag/0C21) | `isReduced_of_flat_of_isReduced_fiber` | The ring map is an `Algebra R S` instance with `Module.Flat R S`, and the fibre ring `S ⊗_R κ(𝔭)` is Mathlib's `Ideal.Fiber 𝔭 S`, as in the statements of Tags 0339 and 033A. Reducedness is Mathlib's `IsReduced`, and the fibre hypothesis is reducedness, not geometric reducedness, so this is not an affine instance of Mathlib's `AlgebraicGeometry.GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian`. See the module docstring. |
+
+## References to EGA and SGA
+
+| Source | Place | Declaration | Note |
+| --- | --- | --- | --- |
+| EGA | IV 3.3.5 | `isReduced_of_flat_of_isReduced_fiber` | affine case |
+| EGA | IV 11.3.13 | `isReduced_of_flat_of_isReduced_fiber` | (ii) reduced, Noetherian |
 
 ## Origin of the file
 
@@ -12,8 +32,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 6 declarations of the source file 1 are kept. The 5 left out are not needed by the results for which the extract is made: `Stacks.Flatness.ReducedFibreAscent.isReduced_left_of_tensor`, `Stacks.Flatness.ReducedFibreAscent.isReduced_of_flat_of_forall_isReduced_fiber`, `Stacks.Flatness.ReducedFibreAscent.isReduced_tensorProduct_pi`, `Stacks.Flatness.ReducedFibreAscent.solution`, `isReduced_of_flat_of_isReduced_fiber`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- The 2 references to EGA and SGA that the source writes as attributes of that library belong to declarations left out; none is in this file.
+- 2 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.

@@ -127,4 +127,33 @@ open CategoryTheory
 
 universe u v
 
+/-- A (left) *resolution* `F_• → M` of an `R`-module `M`: an exact chain complex
+`… → F₂ → F₁ → F₀ → M → 0` of `R`-modules, encoded as an ℕ-indexed chain
+complex together with a quasi-isomorphism to `M` in degree `0`. -/
+structure ModuleResolution (R : Type u) [Ring R] (M : Type v)
+    [AddCommGroup M] [Module R M] where
+  /-- The underlying chain complex `… → F₂ → F₁ → F₀`. -/
+  complex : ChainComplex (ModuleCat.{v} R) ℕ
+  /-- The chain complex has homology in each degree. -/
+  hasHomology : ∀ i, HomologicalComplex.HasHomology complex i
+  /-- The augmentation `F_• → M` (as a chain map to `M` in degree `0`). -/
+  π : complex ⟶ (ChainComplex.single₀ (ModuleCat.{v} R)).obj (ModuleCat.of R M)
+  /-- The augmentation is a quasi-isomorphism — equivalently, the complex
+  `… → F₁ → F₀ → M → 0` is exact. -/
+  quasiIso : QuasiIso π
+
+/-- A *resolution of `M` by free `R`-modules*: a resolution `F_• → M` such that
+every `F_i` is a free `R`-module. -/
+structure FreeModuleResolution (R : Type u) [Ring R] (M : Type v)
+    [AddCommGroup M] [Module R M] extends ModuleResolution R M where
+  /-- Every term `F_i` of the resolution is a free `R`-module. -/
+  free : ∀ n, Module.Free R (toModuleResolution.complex.X n)
+
+/-- A *resolution of `M` by finite free `R`-modules*: a resolution `F_• → M`
+such that every `F_i` is a free and finitely generated `R`-module. -/
+structure FiniteFreeModuleResolution (R : Type u) [Ring R] (M : Type v)
+    [AddCommGroup M] [Module R M] extends FreeModuleResolution R M where
+  /-- Every term `F_i` is moreover finitely generated. -/
+  finite : ∀ n, Module.Finite R (toFreeModuleResolution.complex.X n)
+
 end

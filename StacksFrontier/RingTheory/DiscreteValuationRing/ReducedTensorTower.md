@@ -8,9 +8,9 @@ The file constructs the maps on reductions used to compare reduced tensor produc
 
 The constructions descend the algebra maps to quotients because homomorphisms preserve nilpotents and equivalences carry nilradicals onto nilradicals. The identities can be checked on representatives.
 
-The maps compare the reductions of two tensor products. Using reduction through an additional tensor step calls for a separate compatibility result, particularly in inseparable, nonexcellent settings.
+No statement is made that reduction commutes with a further tensor product; the module docstring notes that this fails without additional hypotheses in the inseparable, nonexcellent case.
 
-The module docstring also lists the identity law for `reductionMap` among the results; the file does not contain it. The namespace `IsDiscreteValuationRing.ReducedTensorTower` at the end of the file is empty.
+The module docstring also lists the identity law for `reductionMap` among the results; the file does not contain it. The namespace `IsDiscreteValuationRing.ReducedTensorTower` re-exports the eight declarations. Nothing here involves discrete valuation rings.
 
 The cited applications are the reduced composita in Tag 09EQ, Tag 0GLR and Tag 09II.
 

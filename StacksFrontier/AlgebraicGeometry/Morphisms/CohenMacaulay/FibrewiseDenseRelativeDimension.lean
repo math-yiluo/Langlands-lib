@@ -10,42 +10,13 @@ public import StacksFrontier.AlgebraicGeometry.Properties.CohenMacaulayCharacter
 public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.Components
 public import StacksFrontier.Topology.Dimension.Krull
 public import StacksFrontier.Topology.Dimension.LocalKrullDim
-import Mathlib.Algebra.Category.AlgCat.FilteredColimits
-import Mathlib.Algebra.Category.ModuleCat.Products
-import Mathlib.Algebra.Category.Ring.FinitePresentation
-import Mathlib.Algebra.Homology.BifunctorFlip
-import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
-import Mathlib.Algebra.Homology.Embedding.StupidTrunc
-import Mathlib.Algebra.Homology.Monoidal
-import Mathlib.Algebra.Module.Torsion.PrimaryComponent
-import Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic
-import Mathlib.FieldTheory.PurelyInseparable.PerfectClosure
-import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-import Mathlib.LinearAlgebra.Matrix.Permutation
-import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
-import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
-import Mathlib.NumberTheory.Padics.RingHoms
-import Mathlib.RingTheory.IntegralClosure.Algebra.Ideal
-import Mathlib.RingTheory.Noetherian.Nilpotent
-import Mathlib.RingTheory.Smooth.Quotient
-import Mathlib.RingTheory.TensorProduct.IsBaseChangeRightExact
-import Mathlib.Tactic
-import StacksFrontier.FieldTheory.PurelyInseparable.BaseChange
-import StacksFrontier.RingTheory.AdicCompletion.PermanenceOfProperties
-import StacksFrontier.RingTheory.AdicCompletion.QuotientCompletionMap
+import StacksFrontier.RingTheory.Catenary.Formal
 import StacksFrontier.RingTheory.CohenMacaulay.FieldExtension
-import StacksFrontier.RingTheory.FinitePresentation.FiniteTypeDescent
-import StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent
-import StacksFrontier.RingTheory.Flat.ReducedFibres
-import StacksFrontier.RingTheory.Flat.ShortExact
-import StacksFrontier.RingTheory.GeometricallyNormal.TFAE
+import StacksFrontier.RingTheory.FormalFibres.RingMapProperty.QuotientCompletion
+import StacksFrontier.RingTheory.GeometricallyNormal.Localization
 import StacksFrontier.RingTheory.Ideal.AssociatedPrime.Support
-import StacksFrontier.RingTheory.Ideal.Over.HeightOne
-import StacksFrontier.RingTheory.LocalProperties.StandardCover
 import StacksFrontier.RingTheory.LocalRing.ResidueField.FiberBaseChange
-import StacksFrontier.RingTheory.RegularLocalRing.FlatLocalHom
-import StacksFrontier.RingTheory.Smooth.LocusBaseChange
+import StacksFrontier.RingTheory.Regular.AscentAlongRegularRingHom
 public import Mathlib.Tactic.CrossRefAttribute
 import StacksFrontier.AlgebraicGeometry.Flatness.Devissage.Complete.Transport
 public import Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale

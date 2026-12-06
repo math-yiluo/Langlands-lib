@@ -8,8 +8,7 @@ import Mathlib.FieldTheory.FinTrdeg
 import Mathlib.Tactic.ENatToNat
 import Std.Tactic.BVDecide.Normalize.Prop
 
-public import StacksFrontier.RingTheory.CohenMacaulay.Support
-public import StacksFrontier.RingTheory.RegularLocalRing.Criteria
+public import StacksFrontier.RingTheory.CohenMacaulay.MvPolynomial
 public import StacksFrontier.RingTheory.CohenMacaulay.FlatLocalHom
 import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.RingTheory.Depth.RingEquiv

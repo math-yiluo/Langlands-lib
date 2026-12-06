@@ -8,7 +8,7 @@ The generic points of the irreducible components of a scheme determine a coprodu
 - `Scheme.genericPointResidueSpectrum` is the coproduct of the spectra of the residue fields at all generic points of X. `Scheme.fromGenericPointResidueFields` is the morphism obtained by assembling the canonical maps from those spectra to X. `Scheme.genericPointResidueSpectrum_ι_fromGenericPointResidueFields` computes its restriction to each summand.
 - `Scheme.genericPointResidueSpectrum_finite_irreducibleComponents` proves that every quasi-compact open of the coproduct has finitely many components, for an arbitrary scheme X.
 
-The open-subscheme equivalence uses the correspondence between components of U and components of X meeting U. Each residue-field spectrum has one point, so a quasi-compact open in their disjoint union has finitely many points. The module docstring also announces a characterization of the morphism by its restrictions and its dominance, which are not in the file.
+The open-subscheme equivalence uses the correspondence between components of U and components of X meeting U. Each residue-field spectrum has one point, so a quasi-compact open in their disjoint union has finitely many points. `Scheme.eq_fromGenericPointResidueFields_iff` characterizes the canonical map by its restrictions to all summands, by coproduct extensionality. The instance `Scheme.fromGenericPointResidueFields_isDominant` follows because its image contains every generic point of X and those points are dense.
 
 References are Stacks Project Tag 035M for the coproduct and its map and Tag 035N for the normalization context.
 
@@ -25,7 +25,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 10 declarations of the source file 8 are kept. The 2 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.Scheme.eq_fromGenericPointResidueFields_iff`, `AlgebraicGeometry.Scheme.fromGenericPointResidueFields_isDominant`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

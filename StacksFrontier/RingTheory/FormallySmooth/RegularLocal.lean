@@ -29,18 +29,21 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected
 public import Mathlib.Topology.Separation.Connected
-public import StacksFrontier.RingTheory.AdicCompletion.Flat.LimitExactness
+public import StacksFrontier.RingTheory.AdicCompletion.Flat.DirectSumToPi
+public import StacksFrontier.RingTheory.AdicCompletion.Flat.FlatCompletion
 public import StacksFrontier.RingTheory.CompleteLocalRing.Regular
 public import StacksFrontier.RingTheory.FormallySmooth.AdicLifting
 public import StacksFrontier.RingTheory.FormallySmooth.Algebraic
 public import StacksFrontier.RingTheory.FormallySmooth.Field
 public import StacksFrontier.RingTheory.FormallySmooth.Topological
+public import StacksFrontier.RingTheory.RegularLocalRing.Colimit
 public import StacksFrontier.RingTheory.RegularLocalRing.FlatLocalHom
 import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.RingTheory.AdicCompletion.EvalFactorPow
 public import Mathlib.RingTheory.MvPowerSeries.Ideal
 public import StacksFrontier.RingTheory.AdicCompletion.EndomorphismCongruentToIdentity
 public import StacksFrontier.RingTheory.MvPowerSeries.RegularLocal
+public import StacksFrontier.RingTheory.RegularLocalRing.Colimit
 public import StacksFrontier.RingTheory.RegularLocalRing.Basic
 
 set_option autoImplicit false

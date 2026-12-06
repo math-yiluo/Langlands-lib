@@ -1,9 +1,6 @@
 module
 
-import Mathlib.Algebra.Category.CommAlgCat.Basic
-import Mathlib.CategoryTheory.Limits.Filtered
-import Mathlib.RingTheory.RingHom.Etale
-import Mathlib.RingTheory.RingHom.QuasiFinite
+import StacksFrontier.RingTheory.Etale.Basic.FirstProperties
 public import Mathlib.RingTheory.Extension.Cotangent.BaseChange
 public import Mathlib.RingTheory.Smooth.Locus
 public import Mathlib.Algebra.Order.Floor.Extended

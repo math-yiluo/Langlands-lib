@@ -203,4 +203,16 @@ public lemma modulePullback_isFlatOverAt
     simpa only [hfst, Functor.comp_obj] using ecomp
   exact isFlatOverAt_of_moduleIso f'.toLRSHom.toShHom ecomp' x' hflatAt
 
+/-- The pullback of a quasi-coherent module flat over the base is flat over the new base. -/
+@[stacks 01U8 "global flatness"]
+public lemma modulePullback_isFlatOver
+    {X S S' X' : Scheme.{u}} {f : X ⟶ S} {g : S' ⟶ S}
+    {g' : X' ⟶ X} {f' : X' ⟶ S'} (h : IsPullback g' f' f g)
+    (F : SheafOfModules.{u} (structureSheafRing X.toRingedSpace)) [F.IsQuasicoherent]
+    (hF : AlgebraicGeometry.IsFlatOver f.toLRSHom.toShHom F) :
+    AlgebraicGeometry.IsFlatOver f'.toLRSHom.toShHom
+      ((modulePullback g'.toLRSHom.toShHom).obj F) := by
+  intro x'
+  exact modulePullback_isFlatOverAt h F x' (hF (g' x'))
+
 end AlgebraicGeometry

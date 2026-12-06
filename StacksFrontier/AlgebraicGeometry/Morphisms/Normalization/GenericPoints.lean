@@ -91,6 +91,18 @@ theorem genericPointResidueSpectrum_ι_fromGenericPointResidueFields (X : Scheme
     Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.1))) η ≫
       fromGenericPointResidueFields X = X.fromSpecResidueField η.1 := Sigma.ι_comp_desc _ _
 
+/-- A morphism out of the coproduct of the generic-point residue spectra is the canonical one
+exactly when its restriction to every summand is the corresponding residue-field morphism. -/
+theorem eq_fromGenericPointResidueFields_iff (X : Scheme.{u})
+    (f : genericPointResidueSpectrum X ⟶ X) :
+    f = fromGenericPointResidueFields X ↔
+      ∀ η : genericPoints X,
+        Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.1))) η ≫ f =
+          X.fromSpecResidueField η.1 :=
+  ⟨fun h η ↦ h ▸ genericPointResidueSpectrum_ι_fromGenericPointResidueFields X η,
+    fun h ↦ Sigma.hom_ext _ _ fun η ↦ (h η).trans
+      (genericPointResidueSpectrum_ι_fromGenericPointResidueFields X η).symm⟩
+
 /-- The generic points of `X` that lie in an open subscheme `U` are exactly the generic points
 of `U`: an irreducible component of `U` is the part lying in `U` of a unique irreducible
 component of `X` meeting `U`. -/
@@ -163,5 +175,25 @@ theorem genericPointResidueSpectrum_finite_irreducibleComponents (X : Scheme.{u}
     exact (hs.sigma fun _ _ ↦ Set.toFinite _).image e
   have : Finite U := hfin
   exact Set.toFinite _
+
+/-- The canonical morphism from the generic-point residue spectra to a scheme is dominant. -/
+instance fromGenericPointResidueFields_isDominant (X : Scheme.{u}) :
+    IsDominant (fromGenericPointResidueFields X) := by
+  rw [isDominant_iff, denseRange_iff_closure_range]
+  apply Set.eq_univ_iff_forall.mpr
+  intro x
+  have hsub : genericPoints X ⊆ Set.range (fromGenericPointResidueFields X) := by
+    intro η hη
+    let η' : genericPoints X := ⟨η, hη⟩
+    refine ⟨sigmaMk (fun η : genericPoints X ↦ Spec (.of (X.residueField η.1)))
+      ⟨η', (default : Spec (.of (X.residueField η'.1)))⟩, ?_⟩
+    rw [sigmaMk_mk]
+    change (Sigma.ι (fun η : genericPoints X ↦ Spec (.of (X.residueField η.1))) η' ≫
+      fromGenericPointResidueFields X) default = η
+    rw [genericPointResidueSpectrum_ι_fromGenericPointResidueFields,
+      X.fromSpecResidueField_apply]
+  have hcl := closure_mono hsub
+  rw [genericPoints.closure] at hcl
+  exact hcl (Set.mem_univ x)
 
 end AlgebraicGeometry.Scheme

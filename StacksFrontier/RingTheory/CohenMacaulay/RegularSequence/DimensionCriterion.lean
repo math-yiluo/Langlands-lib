@@ -6,6 +6,7 @@ public import StacksFrontier.RingTheory.CohenMacaulay.Defs
 public import StacksFrontier.RingTheory.Depth.Criteria
 import StacksFrontier.RingTheory.Depth.Dimension
 public import StacksFrontier.RingTheory.RegularLocalRing.Criteria
+public import StacksFrontier.RingTheory.Serre.Reduced
 import Std.Tactic.BVDecide.Normalize.Prop
 import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.RingTheory.Depth.Nakayama

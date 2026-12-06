@@ -1,6 +1,7 @@
 module
 
 public import StacksFrontier.RingTheory.CohenMacaulay.Dimension
+public import StacksFrontier.RingTheory.CohenMacaulay.RegularSequence.Depth
 public import StacksFrontier.RingTheory.CohenMacaulay.RegularSequence.DimensionCriterion
 public import StacksFrontier.RingTheory.Flat.RegularSequence
 public import StacksFrontier.RingTheory.Kaehler.SmoothRingMapsInTheNoetherianCase

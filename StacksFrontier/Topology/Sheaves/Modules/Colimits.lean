@@ -88,11 +88,58 @@ variable (R : Sheaf J RingCat.{u})
   [HasWeakSheafify J AddCommGrpCat.{v}]
   [J.WEqualsLocallyBijective AddCommGrpCat.{v}]
 
+/-- Sheafification of presheaves of modules is a left adjoint, hence preserves all
+colimits. -/
+theorem preservesColimitsOfSize_sheafification :
+    PreservesColimitsOfSize.{w', w} (PresheafOfModules.sheafification (𝟙 R.obj)) :=
+  (PresheafOfModules.sheafificationAdjunction (𝟙 R.obj)).leftAdjoint_preservesColimits
+
 variable {K : Type w} [Category.{w', w} K]
 
 end Sheafification
 
 section Stalks
+
+/-- The forgetful functor from sheaves of modules over a sheaf of rings on a topological
+space to sheaves of abelian groups preserves colimits. This is the open-cover-site case of
+the general-site statement, at the unindexed `PreservesColimits` the stalk argument below
+consumes; `TopCat.Sheaf` is a `def` rather than an abbreviation, so the elaborator will not
+unify the two spellings of the sheaf type on its own. -/
+private theorem toSheaf_preservesColimits {X : TopCat.{u}}
+    (O : Sheaf (Opens.grothendieckTopology X) RingCat.{u}) :
+    PreservesColimits (_root_.SheafOfModules.toSheaf.{u, u, u, u} O) := by
+  let F := PresheafOfModules.sheafification (𝟙 O.obj)
+  let adj : F ⊣ _ := PresheafOfModules.sheafificationAdjunction (𝟙 O.obj)
+  have hF : PreservesColimits F := preservesColimitsOfSize_sheafification O
+  have hP : PreservesColimits (PresheafOfModules.toPresheaf O.obj) := inferInstance
+  have hS : PreservesColimits
+      (presheafToSheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}) :=
+    (sheafificationAdjunction (Opens.grothendieckTopology X)
+      AddCommGrpCat.{u}).leftAdjoint_preservesColimits
+  have hFT : PreservesColimits (F ⋙ _root_.SheafOfModules.toSheaf O) :=
+    preservesColimits_of_natIso
+      (PresheafOfModules.sheafificationCompToSheaf (𝟙 O.obj)).symm
+  refine ⟨?_⟩
+  intro J _
+  refine ⟨?_⟩
+  intro D
+  refine ⟨?_⟩
+  intro c hc
+  let G := _root_.SheafOfModules.forget O ⋙ PresheafOfModules.restrictScalars (𝟙 O.obj)
+  have e : (D ⋙ G) ⋙ F ≅ D :=
+    NatIso.ofComponents (fun j => (asIso adj.counit).app (D.obj j)) (by
+      intro i j f
+      exact (asIso adj.counit).hom.naturality (D.map f))
+  have h1 : PreservesColimit (D ⋙ G) F := hF.preservesColimitsOfShape.preservesColimit
+  have h2 : PreservesColimit (D ⋙ G) (F ⋙ _root_.SheafOfModules.toSheaf O) :=
+    hFT.preservesColimitsOfShape.preservesColimit
+  have hpc : PreservesColimit ((D ⋙ G) ⋙ F) (_root_.SheafOfModules.toSheaf O) := by
+    apply preservesColimit_of_preserves_colimit_cocone
+      (isColimitOfPreserves F (colimit.isColimit (D ⋙ G)))
+    exact isColimitOfPreserves (F ⋙ _root_.SheafOfModules.toSheaf O)
+      (colimit.isColimit (D ⋙ G))
+  have hD := preservesColimit_of_iso_diagram (_root_.SheafOfModules.toSheaf O) e
+  exact ⟨isColimitOfPreserves (_root_.SheafOfModules.toSheaf O) hc⟩
 
 variable {X : TopCat.{u}}
   (O : CategoryTheory.Sheaf (Opens.grothendieckTopology X) RingCat.{u}) (x : X)
@@ -179,6 +226,33 @@ noncomputable def stalkFunctor :
       ((PresheafOfModules.toPresheaf O.obj).map (f.val ≫ g.val))).hom s = _
     simp [stalkMap]
     rfl
+
+/-- The canonical map from the colimit of the stalks of a diagram of sheaves
+of modules to the stalk of its colimit is an isomorphism. It is the inverse of
+`CategoryTheory.Limits.preservesColimitIso`; its compatibility with the colimit
+inclusions is `CategoryTheory.Limits.ι_preservesColimitIso_inv`. -/
+@[stacks 01AH "colimits_stalks", instance]
+lemma stalkFunctor_preservesColimits : PreservesColimits (stalkFunctor O x) := by
+  let G := forget₂ (ModuleCat.{u} (TopCat.Presheaf.stalk
+    (C := RingCat.{u}) (X := X) O.obj x)) AddCommGrpCat.{u}
+  have h : PreservesColimits (stalkFunctor O x ⋙ G) := by
+    change PreservesColimits ((_root_.SheafOfModules.toSheaf O ⋙
+      TopCat.Sheaf.forget AddCommGrpCat.{u} X) ⋙
+      TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x)
+    have hM : PreservesColimits (_root_.SheafOfModules.toSheaf.{u, u, u, u} O) :=
+      toSheaf_preservesColimits O
+    have hs' : PreservesColimitsOfSize.{u, u, u, u, u + 1, u + 1}
+        (TopCat.Sheaf.forget AddCommGrpCat.{u} X ⋙
+          TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) := by infer_instance
+    change PreservesColimits (_root_.SheafOfModules.toSheaf O ⋙
+      (TopCat.Sheaf.forget AddCommGrpCat.{u} X ⋙
+        TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x))
+    exact @comp_preservesColimits.{u, u, u, u, u, u + 1, u + 1, u + 1}
+      _ _ _ _ _ _ (_root_.SheafOfModules.toSheaf O)
+      (TopCat.Sheaf.forget AddCommGrpCat.{u} X ⋙
+        TopCat.Presheaf.stalkFunctor AddCommGrpCat.{u} x) hM hs'
+  have hr : ReflectsColimits G := ⟨fun {J} _ => inferInstance⟩
+  exact preservesColimits_of_reflects_of_preserves (stalkFunctor O x) G
 
 /-! ### `ℕ`-indexed colimits of stalks -/
 

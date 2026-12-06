@@ -35,12 +35,8 @@ public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Topology.Sheaves.Init
 public import StacksFrontier.RingTheory.IntegrallyClosed.Defs
 public import StacksFrontier.RingTheory.RegularLocalRing.Basic
-public import Mathlib.Algebra.Category.ModuleCat.Ext.Baer
-public import Mathlib.RingTheory.LocalProperties.InjectiveDimension
-public import Mathlib.RingTheory.LocalProperties.ProjectiveDimension
-public import StacksFrontier.Data.ENat.WithBotNatCast
-public import StacksFrontier.RingTheory.DiscreteValuationRing.TFAE
-public import StacksFrontier.RingTheory.RegularLocalRing.GlobalDimension
+public import StacksFrontier.RingTheory.RegularRing.GlobalDimension
+public import StacksFrontier.RingTheory.Serre.Criterion
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.Tactic.CrossRefAttribute
@@ -62,6 +58,35 @@ which holds because a regular local ring is Cohen–Macaulay (Stacks 00NQ).
 The predicate `IsNormalRing` is provided once and for all in
 `StacksFrontier.RingTheory.IntegrallyClosed.Defs`; it is reused here.
 -/
+
+/-- **A regular ring is normal.** -/
+@[stacks 0567]
+theorem main_theorem0567 (R : Type*) [CommRing R] [IsRegularRing R] :
+    IsNormalRing R := by
+  rw [isNormalRing_iff]
+  refine isDomain_and_isIntegrallyClosed_atPrime_iff_isRegularLocalRing_and_min_two_le_depth.2
+    ⟨fun p _ _ => inferInstance, fun p _ => ?_⟩
+  have hCM :=
+    (IsRegularLocalRing.isRegular_and_isRegularLocalRing_quotient_and_isMaximalCohenMacaulay
+      (Localization.AtPrime p)).2
+  rw [Module.IsMaximalCohenMacaulay] at hCM
+  rw [hCM]
+  exact min_le_right _ _
+
+/-- A regular local ring is integrally closed in its fraction field. -/
+lemma isIntegrallyClosed_of_isRegularLocalRing
+    (A : Type*) [CommRing A] [IsRegularLocalRing A] : IsIntegrallyClosed A := by
+  have := IsRegularLocalRing.stacks_isDomain A
+  have : IsRegularRing A :=
+    ((IsLocalRing.isRegularRing_tfae (R := A)).out 1 3).1 (inferInstance : IsRegularLocalRing A)
+  exact IsIntegrallyClosed.of_localization_maximal fun p _ _ =>
+    (isNormalRing_iff.1 (main_theorem0567 A) p).2
+
+/-- A regular domain is integrally closed. -/
+theorem IsRegularRing.isIntegrallyClosed (A : Type*) [CommRing A] [IsDomain A]
+    [IsRegularRing A] : IsIntegrallyClosed A :=
+  IsIntegrallyClosed.of_localization_maximal fun p _ _ =>
+    isIntegrallyClosed_of_isRegularLocalRing (Localization.AtPrime p)
 
 end
 
@@ -109,6 +134,32 @@ integral over `R`, so it lies in `R̄`, and it is the required preimage of `x`.
 -/
 
 @[expose] public section
+
+/-- **Stacks Tag 034L.** If `S` is a normal domain, then the integral closure of
+`R` in `S` is a normal domain. -/
+@[stacks 034L]
+theorem integralClosure_isNormalDomain
+    {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    (hS : IsNormalDomain S) :
+    IsNormalDomain (integralClosure R S) := by
+  have := hS.isDomain
+  refine ⟨inferInstance, ?_⟩
+  set Rbar := integralClosure R S
+  have hinj : Function.Injective (algebraMap Rbar (FractionRing S)) := by
+    rw [IsScalarTower.algebraMap_eq Rbar S (FractionRing S)]
+    exact (IsFractionRing.injective S (FractionRing S)).comp Subtype.coe_injective
+  rw [isIntegrallyClosed_iff (FractionRing Rbar)]
+  intro x hx
+  let φ : FractionRing Rbar →ₐ[Rbar] FractionRing S :=
+    IsFractionRing.liftAlgHom (g := Algebra.ofId Rbar (FractionRing S)) hinj
+  have h : IsIntegral R (φ x) :=
+    isIntegral_trans (A := Rbar) _ ((isIntegral_algHom_iff φ φ.toRingHom.injective).mpr hx)
+  obtain ⟨s, hs⟩ :=
+    (isIntegrallyClosed_iff (FractionRing S)).mp hS.isIntegrallyClosed h.tower_top
+  have hsmem : s ∈ Rbar :=
+    (isIntegral_algHom_iff (IsScalarTower.toAlgHom R S (FractionRing S))
+      (IsFractionRing.injective S (FractionRing S))).mp (by simpa [hs] using h)
+  exact ⟨⟨s, hsmem⟩, φ.toRingHom.injective ((φ.commutes _).trans hs)⟩
 
 end
 

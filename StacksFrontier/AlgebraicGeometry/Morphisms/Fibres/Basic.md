@@ -8,7 +8,7 @@ The file describes the reduction of a scheme and records where the points of a s
 
 `Scheme.Hom.stacks_apply_fiberι` says that a point of the scheme-theoretic fibre of f over y maps to y.
 
-The module docstring also lists a result on reduced fibres under restriction to an open of the source, which the file does not contain, and names the fibre-point lemma differently from the file.
+`isReduced_fiber_comp` says that for an open immersion i : U ⟶ X and a point y where the fibre of f : X ⟶ Y is reduced, the fibre of i ≫ f over y is reduced. By pullback reassociation the latter fibre is isomorphic to an open subscheme of the former, so reducedness transports. The module docstring uses a different name for the fibre-point lemma.
 
 ## Origin of the file
 
@@ -16,7 +16,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 4 declarations of the source file 3 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isReduced_fiber_comp`.
+- Every declaration of the source file is kept.
 - Renamed, the source's name being declared elsewhere as well (`licenses/Stacks/STX-RENAMES.tsv.md`): `AlgebraicGeometry.Scheme.Hom.apply_fiberι` is `AlgebraicGeometry.Scheme.Hom.stacks_apply_fiberι` here.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

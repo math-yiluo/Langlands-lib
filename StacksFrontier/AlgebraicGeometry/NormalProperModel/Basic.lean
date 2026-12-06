@@ -2,7 +2,9 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.NagataNormalization.FiniteType
 public import StacksFrontier.AlgebraicGeometry.NormalizationBaseChange.Normal
-public import Mathlib.AlgebraicGeometry.Morphisms.Proper
+public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Japanese
+public import StacksFrontier.AlgebraicGeometry.Properties.Nagata
+public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Basic
 public import StacksFrontier.RingTheory.Nagata.MonogenicN1
 
 set_option autoImplicit false

@@ -12,7 +12,11 @@ S embeds R-linearly in L, a finite-dimensional K-vector space. For a nonzero x i
 
 ## Scope and references
 
-Tag 031F applies at an arbitrary maximal ideal, including the field case, and allows S of infinite type over R. The fibre can be empty. The length argument uses Tag 00PE. The module docstrings of the file also describe a height-one result for generically finite extensions (Tag 02MA) and finiteness results for residue fields of local homomorphisms; neither is in the file.
+Tag 031F applies at an arbitrary maximal ideal, including the field case, and allows S of infinite type over R. The fibre can be empty. The length argument uses Tag 00PE. The module docstring also describes a height-one result for generically finite extensions (Tag 02MA), which is not in the file.
+
+## Residue fields for local homomorphisms
+
+Let A → B be a local homomorphism of local rings, with A Noetherian of dimension at most one. If q lies over p and κ(q) is finite over κ(p), then κ(B) is finite over κ(A). The theorem `IsLocalRing.finite_residueField_of_isFractionRing_quotient` uses abstract fraction fields of A/p and B/q; `IsLocalRing.finite_residueField_of_finite_residueField_liesOver` uses their canonical residue fields. The proof applies the primes-over theorem to A/p → B/q at the images of the maximal ideals and identifies the double quotients with the closed-point residue fields. `IsLocalRing.finite_residueField_of_quasiFiniteAt` obtains the field finiteness hypothesis from quasi-finiteness at q.
 
 ## Stacks Project tags
 
@@ -26,8 +30,9 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 18 declarations of the source file 7 are kept. The 11 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
+- Of the 18 declarations of the source file 10 are kept. The 8 left out are not needed by the results for which the extract is made: `Ideal.primesOver_finite_and_forall_height_eq_one`, `Stacks.PrimesOver.CodimensionOneFibre.algebraMap_mk'_mul_algebraMap`, `Stacks.PrimesOver.CodimensionOneFibre.dimensionLEOne_of_le_range`, `Stacks.PrimesOver.CodimensionOneFibre.dimensionLEOne_of_range_le`, `Stacks.PrimesOver.CodimensionOneFibre.finite_of_isAlgebraic_of_finiteType`, `Stacks.PrimesOver.CodimensionOneFibre.height_le_one_of_dimensionLEOne`, `Stacks.PrimesOver.CodimensionOneFibre.height_le_one_of_liesOver`, `Stacks.PrimesOver.CodimensionOneFibre.range_algebraMap_le_of_liesOver`.
 - 1 command that is not a declaration is left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
+- The one reference to EGA or SGA that the source writes as an attribute of that library belongs to a declaration left out.

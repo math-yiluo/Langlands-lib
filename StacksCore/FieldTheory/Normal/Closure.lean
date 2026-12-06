@@ -2,6 +2,7 @@ module
 
 public import Mathlib.FieldTheory.Normal.Closure
 public import Mathlib.RingTheory.PiTensorProduct
+import StacksCore.FieldTheory.IntermediateField.Adjoin.Defs
 import Mathlib.Tactic.CrossRefAttribute
 
 set_option autoImplicit false

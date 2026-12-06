@@ -94,4 +94,20 @@ public theorem isFlatOverAt_iff_modulePullback_isFlatOverAt
   exact (Module.Flat.tensorProduct_iff_of_faithfullyFlat (R := A) (S := B)
     (S' := C) (M := M)).symm.trans (Module.Flat.equiv_iff (e.restrictScalars A)).symm
 
+/-- **Stacks Project, Tag 02JZ (first global consequence).** Pullback along a
+surjective flat morphism detects whether a module is flat over
+the base. -/
+@[stacks 02JZ "global equivalence"]
+public theorem isFlatOver_iff_modulePullback_isFlatOver
+    {X Y S : Scheme.{u}} (f : X ⟶ Y) (q : Y ⟶ S)
+    (G : SheafOfModules.{u} (structureSheafRing Y.toRingedSpace))
+    [Surjective f] [Flat f] :
+    AlgebraicGeometry.IsFlatOver q.toLRSHom.toShHom G ↔
+      AlgebraicGeometry.IsFlatOver (f ≫ q).toLRSHom.toShHom
+        ((modulePullback f.toLRSHom.toShHom).obj G) := by
+  refine ⟨fun h x => (isFlatOverAt_iff_modulePullback_isFlatOverAt f q G x
+    (Flat.stalkMap f x)).mp (h (f.base x)), fun h y => ?_⟩
+  obtain ⟨x, rfl⟩ := f.surjective y
+  exact (isFlatOverAt_iff_modulePullback_isFlatOverAt f q G x (Flat.stalkMap f x)).mpr (h x)
+
 end AlgebraicGeometry

@@ -412,36 +412,6 @@ private theorem prime_eq_map_of_quotientEquiv
     simpa [← RingHom.ker_eq_comap_bot, Ideal.mk_ker] using hqmap
   exact le_antisymm hqle hJq
 
-/-- The map on adic completions induced by a ring homomorphism `f : A →+* B` that carries
-`J ⊆ A` into `I ⊆ B`. -/
-public noncomputable def adicCompletionMap {A : Type u} {B : Type*}
-    [CommRing A] [CommRing B] (f : A →+* B) (J : Ideal A) (I : Ideal B)
-    (hf : J.map f ≤ I) : AdicCompletion J A →+* AdicCompletion I B :=
-  let hle : ∀ n : ℕ, J ^ n ≤ (I ^ n).comap f := fun n ↦
-    Ideal.map_le_iff_le_comap.mp (by
-      rw [Ideal.map_pow]
-      exact Ideal.pow_right_mono hf n)
-  AdicCompletion.liftRingHom I
-    (fun n ↦ (Ideal.quotientMap _ f (hle n)).comp (AdicCompletion.evalₐ J n).toRingHom)
-    (fun {m n} hmn ↦ by
-      ext x
-      induction x using AdicCompletion.induction_on with
-      | h a =>
-        simp only [RingHom.comp_apply]
-        change Ideal.Quotient.factorPow I hmn
-            (Ideal.quotientMap (I ^ n) f (hle n) (AdicCompletion.evalₐ J n
-              (AdicCompletion.mk J A a))) =
-          Ideal.quotientMap (I ^ m) f (hle m) (AdicCompletion.evalₐ J m
-            (AdicCompletion.mk J A a))
-        rw [AdicCompletion.evalₐ_mk, AdicCompletion.evalₐ_mk]
-        simp only [Ideal.quotientMap_mk, Ideal.Quotient.factorPow,
-          Ideal.Quotient.factor_mk]
-        rw [Ideal.Quotient.mk_eq_mk_iff_sub_mem, ← map_sub]
-        apply hle m
-        simpa only [neg_sub, smul_eq_mul, Ideal.mul_top] using
-          (Submodule.neg_mem (J ^ m • (⊤ : Submodule A A))
-            (SModEq.sub_mem.mp (a.property hmn))))
-
 /-- The map of completions induced by a ring map is computed stagewise by the induced map of
 quotients. -/
 private theorem adicCompletionMap_eval

@@ -2,17 +2,11 @@
 
 Module `StacksFrontier.AlgebraicGeometry.NormalProperModel.Basic`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-Over an open subscheme that is normal, the normalization morphism of a scheme is an isomorphism.
+Both results assume that every quasi-compact open of X has finitely many irreducible components, the witness supplied to `X.stacksNormalization`.
 
-In `AlgebraicGeometry.Scheme`, `isIso_normalization_restrict_of_isNormalRing` proves that the normalization `X.stacksNormalization hX` of a reduced scheme `X` restricts to an isomorphism over an affine open with a normal section ring. The theorem `isIso_normalization_restrict_of_isNormal` gives the same over any open `W` that is a normal scheme, including in an ambient scheme with nilpotents.
+`AlgebraicGeometry.Scheme.isIso_normalization_restrict_of_isNormalRing` requires X reduced and U ⊆ X affine with Γ(X,U) normal. Over U the normalization morphism is the spectrum map of the inclusion of Γ(X,U) into its integral closure in the total ring of fractions; normality makes that inclusion bijective ([034M](https://stacks.math.columbia.edu/tag/034M)).
 
-On an affine normal open, the inclusion into the integral closure in the total fraction ring is bijective. The general argument uses locality of isomorphisms on the target, first for a reduced ambient scheme, and then invariance of normalization under reduction: the closed immersion of the reduction is surjective, hence an isomorphism over the reduced open `W`.
-
-Both results take the hypothesis `hX` that each quasi-compact open has finitely many irreducible components, which is needed to form the normalization.
-
-The module docstring also announces a lift of a normal open into the normalization, the Japanese condition for Nagata schemes and a normal proper model of a proper variety; they are not in this file.
-
-See Tag 034M for the normal-ring criterion and Tag 035O for reduction.
+`AlgebraicGeometry.Scheme.isIso_normalization_restrict_of_isNormal` only requires the open W ⊆ X itself to be normal. For reduced X, apply the affine result on a cover of W and use locality of isomorphisms on the target. In general use invariance of normalization under reduction ([035O](https://stacks.math.columbia.edu/tag/035O)) and the fact that the reduction immersion restricts to an isomorphism on the reduced open W. No properness or finite-type hypothesis is used, and no proper model is constructed here.
 
 ## Origin of the file
 

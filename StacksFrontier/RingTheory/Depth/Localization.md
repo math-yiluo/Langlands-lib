@@ -8,7 +8,7 @@ This file bounds how much depth can drop on localizing at a prime.
 
 In the proof dim(R/p) is the coheight of p. If a natural lower bound on depth exceeds that coheight, the associated prime dimension bound ensures that no associated prime contains p. Prime avoidance and quotienting by a nonzerodivisor in p construct a weakly regular sequence whose length plus the coheight reaches the bound. Localization preserves that sequence. The two steps that use depth directly, that quotienting by a nonzerodivisor lowers a depth bound by one and that a localized weakly regular sequence bounds the localized depth, are private lemmas in the namespace `Stacks.Depth.LocalizedInfimum`.
 
-The result accepts abstract localizations specified by `IsLocalization.AtPrime` and `IsLocalizedModule`. It compares values in `WithBot ℕ∞` and includes the case of a zero localized module, with infinite depth. Depth is the library’s `Module.stacksDepth` (Tag 00LI), which the docstrings and the note of the tag call `Module.depth`. The first two module docstrings announce the formula of Tag 0AUK for depth over a finite extension, which the file does not contain.
+The result accepts abstract localizations specified by `IsLocalization.AtPrime` and `IsLocalizedModule`. It compares values in `WithBot ℕ∞` and includes the case of a zero localized module, with infinite depth. Depth is the library’s `Module.stacksDepth` (Tag 00LI), which the docstrings and the note of the tag call `Module.depth`. The module docstrings also announce the formula of Tag 0AUK, expressing the depth of a finite module over a finite R-algebra S as the minimum of the depths of its localizations at the maximal ideals of S, which is not in the file.
 
 References include Tag 0FCC.
 
@@ -29,4 +29,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- The 2 references to EGA and SGA that the source writes as attributes of that library belong to a declaration left out; none is in the file.
+- The 2 references to EGA and SGA that the source writes as attributes of that library belong to declarations left out.

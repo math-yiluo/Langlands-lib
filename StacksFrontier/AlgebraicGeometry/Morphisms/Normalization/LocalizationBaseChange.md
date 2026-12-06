@@ -4,14 +4,14 @@ Module `StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.LocalizationBas
 
 Along a flat preimmersion, normalization commutes with base change once one normality condition is known.
 
-- `isPullback_normalizationSchemeMap_of_flat_preimmersion` takes a flat preimmersion φ : X ⟶ Y and assumes that each quasi-compact open of Y has finitely many irreducible components. With `hnormal` asserting normality of the pullback of the normalization of Y to X, the theorem proves that the square formed by the induced map of normalizations and φ is cartesian. The finiteness condition on X under which the normalization of X is defined is supplied by `finite_irreducibleComponents_of_flat_preimmersion`.
+- `isPullback_normalizationSchemeMap_of_flat_preimmersion` takes a flat preimmersion φ : X ⟶ Y and assumes that each quasi-compact open of Y has finitely many irreducible components. With `hnormal` asserting normality of the base change `Y^ν ×_Y X` of the normalization of Y along φ, the theorem proves that the square formed by the induced map of normalizations and φ is cartesian. The finiteness condition on X under which the normalization of X is defined is supplied by `finite_irreducibleComponents_of_flat_preimmersion`.
 - `mem_genericPoints_of_flat_preimmersion` shows that a point over a generic point is generic, and `isNormal_of_flat_preimmersion` transfers normality from the target via isomorphisms on stalks. The component finiteness lemma `finite_irreducibleComponents_of_mapsTo_injOn_genericPoints` applies to any map carrying generic points to generic points injectively, counting over a finite collection of target affine opens.
 
-The general square follows by lifting through the normalization using preservation of generic points and then using uniqueness to check the inverse identities.
+The comparison map into the pullback exists by commutativity. In the other direction, the base change is normal by hypothesis and its projection to X carries generic points to generic points. The universal property of normalization then gives a lift to the normalization of X. Uniqueness of lifts and the pullback projections show these maps are inverse.
 
 The hypothesis `hnormal` is not discharged in this file. The module docstring, and its title, also announce the application to the projection W ×_S Spec 𝒪_{S,s} ⟶ W for f : W ⟶ S and s in S, with the corresponding finiteness and normality statements; these are not in the file, and the section heading for them has nothing under it.
 
-References are Stacks Project Tag 0307 for localization, Tag 035Q part (4) for the universal property, and Tag 07TD for the related base-change statement. The file also cites Tag 0BFU for normalized blowups and EGA IV 2.3.6(iii) for the component finiteness result in this special case.
+References are Stacks Project Tag 0307 for localization, Tag 035Q part (4) for the universal property, and Tag 07TD for the related base-change statement. The module docstring also cites Tag 0BFU for normalized blowups.
 
 ## References to EGA and SGA
 

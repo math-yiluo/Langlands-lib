@@ -103,3 +103,11 @@ theorem IsClosed.isNowhereDense_iff_forall_irreducibleComponents_not_subset [Noe
     refine le_trans (subset_closure_inter_of_isPreirreducible_of_isOpen
       (isIrreducible_irreducibleComponent (x := x)).isPreirreducible isOpen_interior hmeet) ?_
     exact hclosed.closure_subset_iff.mpr (Set.inter_subset_right.trans interior_subset)
+
+/-- **The subspace `Set.univ` has the dimension of the whole space.** With
+`isNowhereDense_preimage_val_iff_forall_irreducibleComponents` this isolates the one case in
+which absolute nowhere density is the relative one: for `Y = Set.univ` the subspace is
+homeomorphic to the ambient space, so the two notions, and the two dimensions, agree. -/
+theorem topologicalKrullDim_univ :
+    topologicalKrullDim (Set.univ : Set X) = topologicalKrullDim X :=
+  (Homeomorph.Set.univ X).isHomeomorph.topologicalKrullDim_eq

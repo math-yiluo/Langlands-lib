@@ -264,4 +264,22 @@ public lemma isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk
     subst ht
     exact (isReduced_stalk_iff_aux f t).1 (hAll K)
 
+/-- A reduced local ring of a scheme over a perfect field is geometrically reduced at the
+corresponding point. -/
+@[stacks 020I "part (1)"]
+public theorem isGeometricallyReducedAt_of_isReduced
+    {k : Type u} [Field k] [PerfectField k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) (x : X) [_root_.IsReduced (X.presheaf.stalk x)] :
+    IsGeometricallyReducedAt f x := by
+  let : Algebra k (X.presheaf.stalk x) :=
+    let : Algebra k ((Spec (.of k)).presheaf.stalk (f.base x)) :=
+      StructureSheaf.stalkAlgebra k (f.base x)
+    ((f.stalkMap x).hom.comp (algebraMap k _)).toAlgebra
+  rw [isGeometricallyReducedAt_iff_isGeometricallyReduced_stalk,
+    Algebra.isGeometricallyReduced_field_iff]
+  exact Algebra.isReduced_tensorProduct_of_isSeparableExtension_or_isSeparablyGenerated
+    (.inl ⟨fun K' _ =>
+      let ⟨s, hs, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField k K'
+      ⟨(s : Set K'), hs, hsep⟩⟩)
+
 end AlgebraicGeometry

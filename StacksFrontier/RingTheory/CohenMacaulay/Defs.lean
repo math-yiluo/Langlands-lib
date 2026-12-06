@@ -126,6 +126,23 @@ end
 
 namespace Module
 
+/-- **Cohen–Macaulay module.** An `R`-module `M` is *Cohen–Macaulay* if for every prime `𝔭` in
+the support of `M` the localisation `M_𝔭` is a Cohen–Macaulay module over the local ring `R_𝔭`,
+that is `depth_{𝔭R_𝔭}(M_𝔭) = dim Supp(M_𝔭)`, the equation being read in `WithBot ℕ∞`. -/
+@[stacks 0AAH "The condition is imposed at the primes of `Supp(M)` rather than at all primes of \
+  `R`, the literal reading being vacuous for the source's own conventions on the zero module; \
+  Cohen–Macaulayness at a prime is spelled out as the equation `depth_{𝔭R_𝔭}(M_𝔭) = \
+  dim Supp(M_𝔭)` of Definition 00N3, there being no predicate for it in this library; the \
+  localisations are the canonical models; and the Noetherian and finiteness hypotheses are \
+  dropped, as in tags 00LI and 00NF. See the module docstring."]
+public def IsCohenMacaulay (R : Type*) [CommRing R] (M : Type*) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ p ∈ support R M,
+    (stacksDepth (Localization.AtPrime p.asIdeal)
+        (IsLocalRing.maximalIdeal (Localization.AtPrime p.asIdeal))
+        (LocalizedModule p.asIdeal.primeCompl M) : WithBot ℕ∞) =
+      supportDim (Localization.AtPrime p.asIdeal) (LocalizedModule p.asIdeal.primeCompl M)
+
 end Module
 
 end

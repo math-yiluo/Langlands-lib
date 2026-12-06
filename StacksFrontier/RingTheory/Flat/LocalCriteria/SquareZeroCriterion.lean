@@ -102,6 +102,55 @@ theorem isBaseChange_mkQ_smul_top
   rw [TensorProduct.quotTensorEquivQuotSMul_mk_tmul]
   simp
 
+/-- **Base-change injectivity helper.** If `A` is an `R`-algebra and `A ⊗[R] M` is
+flat over `A`, then for any ideal `K ⊆ A`, the R-linear inclusion-tensor
+`K ⊗[R] M → A ⊗[R] M` is injective. (Conjugate to the A-linear `rTensor (A⊗M) K.subtype`,
+which is injective by flatness, through `cancelBaseChange`.) -/
+theorem rTensor_subtype_baseChange_inj
+    {R : Type*} [CommRing R] {A : Type*} [CommRing A] [Algebra R A]
+    {M : Type*} [AddCommGroup M] [Module R M]
+    (K : Ideal A) (hflat : Module.Flat A (A ⊗[R] M)) :
+    Function.Injective
+      (LinearMap.rTensor M (K.subtype.restrictScalars R)) := by
+  let cb : (↥K) ⊗[A] (A ⊗[R] M) ≃ₗ[A] (↥K) ⊗[R] M :=
+    TensorProduct.AlgebraTensorModule.cancelBaseChange R A A (↥K) M
+  have hμAinj : Function.Injective (LinearMap.rTensor (A ⊗[R] M) K.subtype) :=
+    (Module.Flat.iff_rTensor_injective' (R := A) (M := A ⊗[R] M)).mp hflat K
+  set L : (↥K) ⊗[A] (A ⊗[R] M) →ₗ[R] A ⊗[R] M :=
+    (LinearMap.rTensor M (K.subtype.restrictScalars R)).comp (cb.toLinearMap.restrictScalars R)
+    with hL
+  set Rgt : (↥K) ⊗[A] (A ⊗[R] M) →ₗ[R] A ⊗[R] M :=
+    ((TensorProduct.lid A (A ⊗[R] M)).toLinearMap.comp
+      (LinearMap.rTensor (A ⊗[R] M) K.subtype)).restrictScalars R
+    with hRgt
+  have hsqt : ∀ (k : ↥K) (x : A ⊗[R] M), L (k ⊗ₜ[A] x) = Rgt (k ⊗ₜ[A] x) := by
+    intro k x
+    induction x with
+    | add a b ha hb => rw [tmul_add, map_add, map_add, ha, hb]
+    | tmul a m =>
+      simp only [hL, hRgt, LinearMap.coe_comp, LinearMap.restrictScalars_apply,
+        Function.comp_apply, LinearEquiv.coe_coe, cb,
+        TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
+        LinearMap.rTensor_tmul, Submodule.coe_subtype, TensorProduct.lid_tmul]
+      rw [TensorProduct.smul_tmul']
+      congr 1
+      simp only [Submodule.coe_smul, smul_eq_mul, mul_comm]
+  have hLRgt : L = Rgt := by
+    apply LinearMap.ext
+    intro z
+    induction z with
+    | add p q hp hq => rw [map_add, map_add, hp, hq]
+    | tmul k x => exact hsqt k x
+  have hRgtinj : Function.Injective Rgt := by
+    rw [hRgt]
+    intro p q hpq
+    apply (LinearEquiv.injective (TensorProduct.lid A (A ⊗[R] M))).comp hμAinj
+    simpa [LinearMap.restrictScalars_apply] using hpq
+  have hLinj : Function.Injective L := hLRgt ▸ hRgtinj
+  rw [hL] at hLinj
+  rw [LinearMap.coe_comp] at hLinj
+  exact hLinj.of_comp_right cb.surjective
+
 end
 
 section
@@ -255,6 +304,38 @@ public theorem map_maximalIdeal_eq_map_under {R S : Type*} [CommRing R] [CommRin
       (q.under R).map (algebraMap R (Localization.AtPrime q)) := by
   rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (q.under R) (Localization.AtPrime (q.under R)),
     Ideal.map_map, ← IsScalarTower.algebraMap_eq]
+
+/-- If `B ⧸ I` is flat over `R`, then `I` meets the extension of an ideal `m` of `R` in exactly
+`mB · I`. -/
+public theorem inf_map_eq_smul_of_flat_quotient
+    {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
+    (I : Ideal B) [Module.Flat R (B ⧸ I)] (m : Ideal R) :
+    I ⊓ m.map (algebraMap R B) = m.map (algebraMap R B) • I := by
+  let f : B →ₐ[R] B ⧸ I := IsScalarTower.toAlgHom R B (B ⧸ I)
+  have hker : LinearMap.ker f.toLinearMap = I.restrictScalars R := by
+    ext x
+    exact Ideal.Quotient.eq_zero_iff_mem
+  apply Submodule.restrictScalars_injective R
+  rw [Ideal.smul_restrictScalars, ← hker,
+    ← LinearMap.ker_inf_smul_top_eq_smul_of_flat m f.toLinearMap Ideal.Quotient.mk_surjective,
+    hker, Ideal.smul_top_eq_map]
+  rfl
+
+/-- **Nakayama for a flat quotient.** A subideal `J` of a finitely generated ideal `I` which
+together with the extension of a Jacobson-small ideal `m` of the base covers `I` is all of `I`. -/
+public theorem eq_of_le_sup_map_of_flat_quotient
+    {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
+    {I J : Ideal B} (hI : I.FG) (hJI : J ≤ I) (m : Ideal R)
+    (hm : m.map (algebraMap R B) ≤ (⊥ : Ideal B).jacobson)
+    [Module.Flat R (B ⧸ I)] (h : I ≤ J ⊔ m.map (algebraMap R B)) : I = J := by
+  refine le_antisymm (Submodule.le_of_le_smul_of_le_jacobson_bot hI hm ?_) hJI
+  rw [← inf_map_eq_smul_of_flat_quotient I m]
+  intro x hx
+  obtain ⟨y, hy, z, hz, hsum⟩ := Submodule.mem_sup.mp (h hx)
+  refine Submodule.mem_sup.mpr ⟨y, hy, z, ⟨?_, hz⟩, hsum⟩
+  have hz' : x - y = z := by rw [← hsum]; abel
+  rw [← hz']
+  exact I.sub_mem hx (hJI hy)
 
 end Ideal
 

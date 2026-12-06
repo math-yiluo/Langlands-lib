@@ -2,11 +2,7 @@
 
 Module `StacksFrontier.Data.ENat.WithBotNatCast`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-The file proves one lemma about `WithBot ℕ∞`, which has both a bottom and a top element.
-
-`natCast_ne_top_withBot` says that every natural number cast into this type differs from top. It uses injectivity of the inclusion of `ℕ∞` and `ENat.natCast_ne_top`.
-
-The module docstring also lists a second result, which recovers a value other than bottom and top as the cast of a natural number; it is not in the file.
+A natural number cast into `WithBot ℕ∞` is never top (`natCast_ne_top_withBot`), by injectivity of the inclusion of ℕ∞ and finiteness of the original cast. Conversely, if d is neither bottom nor top, `eq_natCast_unbotD_toNat` recovers it as the cast of `(d.unbotD 0).toNat`. Remove the bottom wrapper, then use that a finite extended natural number is recovered from its natural-number value.
 
 ## Origin of the file
 
@@ -14,6 +10,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 2 declarations of the source file 1 are kept. The 1 left out are not needed by the results for which the extract is made: `eq_natCast_unbotD_toNat`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

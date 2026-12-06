@@ -86,9 +86,81 @@ section Restrict
 
 variable {X S : Scheme.{u}} (f : X ⟶ S) (V : S.Opens)
 
+/-- The two site functors on opens of `V` computing the restriction to `V` of a direct image
+along `f` agree: `(f ⁻¹ᵁ V).ι ''ᵁ ((f ∣_ V) ⁻¹ᵁ W) = f ⁻¹ᵁ (V.ι ''ᵁ W)`. -/
+noncomputable def opensFunctorRestrictIso :
+    (Opens.map (f ∣_ V).base ⋙ (f ⁻¹ᵁ V).ι.opensFunctor) ≅
+      (V.ι.opensFunctor ⋙ Opens.map f.base) :=
+  NatIso.ofComponents (fun W ↦ eqToIso (image_morphismRestrict_preimage f V W))
+
+/-- Restriction to an open `V` of the target commutes with the direct image: the restriction
+to `V` of `f_* M` is the direct image along `f ∣_ V` of the restriction of `M` to `f ⁻¹ᵁ V`. -/
+noncomputable def restrictPushforwardIso :
+    Scheme.Modules.pushforward f ⋙ Scheme.Modules.restrictFunctor V.ι ≅
+      Scheme.Modules.restrictFunctor (f ⁻¹ᵁ V).ι ⋙ Scheme.Modules.pushforward (f ∣_ V) :=
+  SheafOfModules.pushforwardComp _ _ ≪≫
+    SheafOfModules.pushforwardNatIso _ (opensFunctorRestrictIso f V) ≪≫
+    SheafOfModules.pushforwardCongr (by
+      ext W x
+      have h := morphismRestrict_app f V (unop W)
+      simp only [Scheme.Opens.ι_appIso, Iso.refl_inv, opensFunctorRestrictIso]
+      exact congr($h.symm x)) ≪≫
+    (SheafOfModules.pushforwardComp _ _).symm
+
 end Restrict
 
 /-! ### The direct image along an isomorphism, and the affine case -/
+
+/-- Quasi-coherence of modules on a scheme is invariant under isomorphism. -/
+private theorem isQuasicoherent_of_iso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N)
+    [M.IsQuasicoherent] : N.IsQuasicoherent :=
+  (SheafOfModules.isQuasicoherent Y.ringCatSheaf).prop_of_iso e inferInstance
+
+/-- The direct image of a quasi-coherent module along an isomorphism of schemes is
+quasi-coherent. -/
+theorem isQuasicoherent_pushforward_of_isIso {Y Z : Scheme.{u}} (e : Y ≅ Z) (N : Y.Modules)
+    [N.IsQuasicoherent] : ((Scheme.Modules.pushforward e.hom).obj N).IsQuasicoherent := by
+  have i₁ : (Scheme.Modules.pushforward e.inv).obj
+      ((Scheme.Modules.pushforward e.hom).obj N) ≅ N :=
+    (Scheme.Modules.pushforwardComp e.hom e.inv).app N ≪≫
+      (Scheme.Modules.pushforwardCongr e.hom_inv_id).app N ≪≫
+      (Scheme.Modules.pushforwardId Y).app N
+  have iso : (Scheme.Modules.restrictFunctor e.inv).obj N ≅
+      (Scheme.Modules.pushforward e.hom).obj N :=
+    ((Scheme.Modules.restrictFunctor e.inv).mapIso i₁).symm ≪≫
+      (Scheme.Modules.restrictFunctorAdjCounitIso e.inv).app _
+  exact isQuasicoherent_of_iso iso
+
+/-- The direct image of a quasi-coherent module along a morphism of spectra is
+quasi-coherent. -/
+theorem isQuasicoherent_pushforward_specMap {R T : CommRingCat.{u}} (φ : R ⟶ T)
+    (N : (Spec T).Modules) [N.IsQuasicoherent] :
+    ((Scheme.Modules.pushforward (Spec.map φ)).obj N).IsQuasicoherent := by
+  have : IsIso N.fromTildeΓ := (isQuasicoherent_iff_isIso_fromTildeΓ N).mp ‹_›
+  exact (isQuasicoherent_iff_isIso_fromTildeΓ _).mpr (isIso_fromTildeΓ_pushforward φ N)
+
+/-- The direct image of a quasi-coherent module along a morphism of affine schemes is
+quasi-coherent. -/
+theorem isQuasicoherent_pushforward_of_isAffine {Y Z : Scheme.{u}} [IsAffine Y] [IsAffine Z]
+    (h : Y ⟶ Z) (N : Y.Modules) [N.IsQuasicoherent] :
+    ((Scheme.Modules.pushforward h).obj N).IsQuasicoherent := by
+  have key : h = Y.isoSpec.hom ≫ (Spec.map h.appTop ≫ Z.isoSpec.inv) := by
+    rw [Scheme.isoSpec_inv_naturality, Iso.hom_inv_id_assoc]
+  have h₁ := isQuasicoherent_pushforward_of_isIso Y.isoSpec N
+  have h₂ := isQuasicoherent_pushforward_specMap h.appTop
+    ((Scheme.Modules.pushforward Y.isoSpec.hom).obj N)
+  have h₃ := isQuasicoherent_pushforward_of_isIso Z.isoSpec.symm
+    ((Scheme.Modules.pushforward (Spec.map h.appTop)).obj
+      ((Scheme.Modules.pushforward Y.isoSpec.hom).obj N))
+  have iso : (Scheme.Modules.pushforward Z.isoSpec.symm.hom).obj
+      ((Scheme.Modules.pushforward (Spec.map h.appTop)).obj
+        ((Scheme.Modules.pushforward Y.isoSpec.hom).obj N)) ≅
+      (Scheme.Modules.pushforward h).obj N :=
+    (Scheme.Modules.pushforwardComp (Spec.map h.appTop) Z.isoSpec.inv).app _ ≪≫
+      (Scheme.Modules.pushforwardComp Y.isoSpec.hom
+        (Spec.map h.appTop ≫ Z.isoSpec.inv)).app N ≪≫
+      (Scheme.Modules.pushforwardCongr key.symm).app N
+  exact isQuasicoherent_of_iso iso
 
 /-! ### Quasi-coherence is local on the scheme -/
 
@@ -175,6 +247,25 @@ theorem nonempty_presentation_of_isoSpec {Y : Scheme.{u}} {R : CommRingCat.{u}} 
   exact ⟨presentationOfIso iso P₁⟩
 
 /-! ### The theorem -/
+
+/-- **Stacks Project, Tag 02KG.** The direct image of a quasi-coherent module along an affine
+morphism is quasi-coherent. -/
+@[stacks 02KG "quasi-coherence of the direct image"]
+instance pushforward_isQuasicoherent_of_isAffineHom {X S : Scheme.{u}} (f : X ⟶ S)
+    (F : X.Modules) [IsAffineHom f] [F.IsQuasicoherent] :
+    ((Scheme.Modules.pushforward f).obj F).IsQuasicoherent := by
+  refine isQuasicoherent_of_presentations _ (fun V : S.affineOpens ↦ (V : S.Opens))
+    (IsOpenCover.mk (iSup_affineOpens_eq_top S)) (fun V ↦ ?_)
+  obtain ⟨V, hV⟩ := V
+  have hW : IsAffineOpen (f ⁻¹ᵁ V) := IsAffineHom.isAffine_preimage V hV
+  have : IsAffine (f ⁻¹ᵁ V).toScheme := hW
+  have : IsAffine V.toScheme := hV
+  have hqc : ((Scheme.Modules.pushforward (f ∣_ V)).obj (F.restrict (f ⁻¹ᵁ V).ι)).IsQuasicoherent :=
+    isQuasicoherent_pushforward_of_isAffine (f ∣_ V) _
+  have hqc' : (((Scheme.Modules.pushforward f).obj F).restrict V.ι).IsQuasicoherent :=
+    (SheafOfModules.isQuasicoherent V.toScheme.ringCatSheaf).prop_of_iso
+      ((restrictPushforwardIso f V).app F).symm hqc
+  exact (nonempty_presentation_of_isoSpec hV.isoSpec _).some
 
 end Stacks.AlgebraicGeometry.AffinePushforward
 

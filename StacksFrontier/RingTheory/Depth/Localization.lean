@@ -7,13 +7,10 @@ import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 import Std.Tactic.BVDecide.Normalize.Prop
 
-public import Mathlib.Algebra.Lie.OfAssociative
+public import StacksFrontier.RingTheory.Ideal.AssociatedPrime.Basic
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.Ideal.MinimalPrime.Colon
 public import Mathlib.RingTheory.MvPolynomial.IrreducibleQuadratic
-public import Mathlib.RingTheory.PicardGroup
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
 public import StacksFrontier.RingTheory.Depth.Criteria
 import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.RingTheory.Equidimensional.FlatLocal

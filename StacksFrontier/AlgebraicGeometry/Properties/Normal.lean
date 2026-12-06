@@ -7,6 +7,7 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.Data.List.TFAE
 public import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
 public import Mathlib.Tactic.CrossRefAttribute
+public import StacksFrontier.AlgebraicGeometry.FunctionField.SectionsIntersectionStalks
 public import StacksFrontier.RingTheory.IntegrallyClosed.Defs
 public import StacksFrontier.RingTheory.IntegrallyClosed.ProductOfDomains
 
@@ -227,6 +228,47 @@ public theorem isNormal_iff_forall_affineOpen_normal (X : Scheme.{u}) [IsIntegra
       isIntegrallyClosed_of_isLocalization _ y.asIdeal.primeCompl
         y.asIdeal.primeCompl_le_nonZeroDivisors⟩
 
+/-- A section of the function field lying in every local ring comes from a global section.
+This is the `⊤` case of
+`AlgebraicGeometry.exists_germToFunctionField_eq_of_forall_mem_range`. -/
+private lemma exists_global_of_mem_all_stalks (X : Scheme.{u}) [IsIntegral X]
+    (z : X.functionField)
+    (hz : ∀ x : X, ∃ a : X.presheaf.stalk x,
+      algebraMap (X.presheaf.stalk x) X.functionField a = z) :
+    ∃ a : Γ(X, ⊤), X.presheaf.Γgerm (genericPoint X) a = z :=
+  let : Nonempty (⊤ : X.Opens) := ⟨⟨Nonempty.some inferInstance, trivial⟩⟩
+  exists_germToFunctionField_eq_of_forall_mem_range X ⊤ z fun x => hz x.1
+
+/-- The ring of global sections of an integral normal scheme is a normal domain. -/
+@[stacks 0358]
+theorem normal_globalSections (X : Scheme.{u}) [IsIntegral X] [IsNormal X] :
+    IsIntegrallyClosed Γ(X, ⊤) := by
+  classical
+  have : Nonempty (⊤ : X.Opens) := ⟨⟨Nonempty.some inferInstance, trivial⟩⟩
+  let φ : FractionRing Γ(X, ⊤) →+* X.functionField :=
+    IsFractionRing.lift (g := (X.germToFunctionField ⊤).hom)
+      (X.germToFunctionField_injective ⊤)
+  have hφ (a : Γ(X, ⊤)) : φ (algebraMap Γ(X, ⊤) (FractionRing Γ(X, ⊤)) a) =
+      X.presheaf.Γgerm (genericPoint X) a :=
+    IsFractionRing.lift_algebraMap (X.germToFunctionField_injective ⊤) a
+  rw [isIntegrallyClosed_iff (FractionRing Γ(X, ⊤))]
+  intro z hz
+  have hz' : _root_.IsIntegral Γ(X, ⊤) (φ z) := by
+    change (algebraMap Γ(X, ⊤) X.functionField).IsIntegralElem (φ z)
+    simpa only [show φ.comp (algebraMap Γ(X, ⊤) (FractionRing Γ(X, ⊤))) =
+      algebraMap Γ(X, ⊤) X.functionField from by ext a; exact hφ a] using
+      RingHom.IsIntegralElem.map hz φ
+  have hz_stalk : ∀ x : X, ∃ a : X.presheaf.stalk x,
+      algebraMap (X.presheaf.stalk x) X.functionField a = φ z := by
+    intro x
+    let : Algebra Γ(X, ⊤) (X.presheaf.stalk x) :=
+      (X.presheaf.germ ⊤ x trivial).hom.toAlgebra
+    have : IsScalarTower Γ(X, ⊤) (X.presheaf.stalk x) X.functionField :=
+      functionField_isScalarTower X ⊤ ⟨x, trivial⟩
+    exact (isIntegrallyClosed_iff X.functionField).mp (IsNormal.stalk_normal x) hz'.tower_top
+  obtain ⟨a, ha⟩ := exists_global_of_mem_all_stalks X (φ z) hz_stalk
+  exact ⟨a, φ.injective ((hφ a).trans ha)⟩
+
 /-- On a normal scheme whose quasi-compact opens have finitely many irreducible components,
 every point has an irreducible open neighbourhood. -/
 private theorem exists_open_irreducible_nhds {X : Scheme.{u}}
@@ -373,6 +415,12 @@ public theorem isNormal_iff_exists_iso_coproduct
     exact isIntegral_of_irreducibleSpace_of_isReduced (Y C)
   exact ⟨irreducibleComponents X, Y, hnormalY, hintegralY,
     ⟨(Classical.choice hcol).coconePointUniqueUpToIso (colimit.isColimit _)⟩⟩
+
+/-- A coproduct of normal schemes is normal. The summands form an open cover of the coproduct,
+and normality is local on an open cover. -/
+theorem isNormal_sigma {ι : Type u} [Small.{u} ι] (Y : ι → Scheme.{u})
+    (hY : ∀ i, IsNormal (Y i)) : IsNormal (∐ Y) :=
+  isNormal_of_openCover (sigmaOpenCover Y) hY
 
 end AlgebraicGeometry
 

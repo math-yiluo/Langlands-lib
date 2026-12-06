@@ -1,4 +1,4 @@
-# Faithful flatness of adic completion
+# Faithful flatness of completion and lifting in inverse towers
 
 Module `StacksFrontier.RingTheory.AdicCompletion.Flat.LimitExactness`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
@@ -6,11 +6,9 @@ The file proves faithful flatness of adic completion over a commutative Noetheri
 
 `AdicCompletion.faithfullyFlat_of_le_ringJacobson` gives faithful flatness of the I-adic completion over R, as the class `Module.FaithfullyFlat`, if I lies in the Jacobson radical. The maximal-ideal completion of a Noetherian local ring is a case of this sufficient condition. The proof uses Mathlib's `AdicCompletion.flat_of_isNoetherian` and the surjection onto R/I to check that every maximal ideal extends to a proper ideal.
 
-A comment points to Mathlib's completion results for finite modules: `AdicCompletion.map_injective`, `AdicCompletion.map_surjective`, `AdicCompletion.map_exact` and `AdicCompletion.ofTensorProduct_bijective_of_finite_of_isNoetherian`. The module docstring also announces that completion preserves short exact sequences, and results on limits of towers of modules; neither is in the file.
+The file also proves private lifting lemmas for inverse towers of modules indexed by the naturals. If a preceding tower has surjective transitions and the middle homology is pro-zero, meaning its transition into each fixed stage is eventually zero, the tower of pointwise lifts is Mittag-Leffler. A compatible section of that tower lifts the given element in the inverse limit. This gives surjectivity on limits when the individual maps are surjective. Separately, pro-zero kernels give injectivity on limits since any compatible kernel element has zero projection at every stage.
 
-## References
-
-The faithful flatness statement is Tag 00MC. Mathlib supplies the flatness part of Tag 00MB and the completion-map and tensor results of Tag 00MA. Related references are EGA 0 7.3.1, EGA 0 7.3.3, EGA 0 7.3.5, EGA 0 7.7.8, EGA IV 7.8.3, EGA IV 8.11.4, SGA 1 IV 3.1, SGA 1 IV 3.2, and SGA 3 VIIB 5.5.2.
+Exactness of completion on short exact sequences of finite modules is supplied by imported Mathlib results, not reproved here.
 
 ## Stacks Project tags
 
@@ -49,8 +47,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 31 declarations of the source file 1 are kept. The 30 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
+- Of the 31 declarations of the source file 12 are kept. The 19 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 15 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 15 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 3 others belong to declarations left out.

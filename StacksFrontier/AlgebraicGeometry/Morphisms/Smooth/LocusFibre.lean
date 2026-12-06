@@ -3,7 +3,7 @@ module
 public import Mathlib.AlgebraicGeometry.Fiber
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.RingHom.Flat
-public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentationPoint
+public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentation.LocallyNoetherian
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Smooth.LocusBaseChange
 
 set_option autoImplicit false

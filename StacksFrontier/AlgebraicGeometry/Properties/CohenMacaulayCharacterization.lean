@@ -302,6 +302,88 @@ end Cover
 
 section Serre
 
+/-- An element of `ℕ∞` bounded above by `d` and dominating `min n d` for every natural number
+`n` equals `d`. -/
+private lemma eq_of_forall_min_nat_le (d : WithBot ℕ∞) (x : ℕ∞)
+    (hx : (x : WithBot ℕ∞) ≤ d) (h : ∀ n : ℕ, min (n : WithBot ℕ∞) d ≤ x) :
+    (x : WithBot ℕ∞) = d := by
+  apply le_antisymm hx
+  rcases eq_or_ne d ⊥ with rfl | hd_bot
+  · exact bot_le
+  lift d to ℕ∞ using (by simpa using hd_bot) with d
+  induction d using ENat.recTopCoe with
+  | top =>
+    apply WithBot.coe_le_coe.mpr
+    by_contra hx
+    obtain ⟨m, rfl⟩ := ENat.ne_top_iff_exists.mp (by
+      intro he; apply hx; simpa [he])
+    have hm := h (m + 1)
+    have hm' : ((m + 1 : ℕ) : ℕ∞) ≤ (m : ℕ∞) :=
+      WithBot.coe_le_coe.mp (by simpa using hm)
+    exact (not_le_of_gt (by exact_mod_cast Nat.lt_succ_self m)) hm'
+  | coe n => simpa using h n
+
+/-- The depth of a local ring is at most its Krull dimension. -/
+private lemma depth_self_le_ringKrullDim (R : Type*) [CommRing R] [IsLocalRing R] :
+    (Module.stacksDepth R (maximalIdeal R) R : WithBot ℕ∞) ≤ ringKrullDim R := by
+  rw [← Module.supportDim_self_eq_ringKrullDim]
+  exact Module.depth_le_supportDim R _ R (by simpa using (maximalIdeal.isMaximal R).ne_top)
+
+/-- A Noetherian local ring is Cohen–Macaulay exactly when its depth equals its dimension. -/
+private lemma localCohenMacaulay_iff_depth_eq (R : Type*) [CommRing R]
+    [IsNoetherianRing R] [IsLocalRing R] :
+    IsCohenMacaulayLocalRing R ↔
+      (Module.stacksDepth R (maximalIdeal R) R : WithBot ℕ∞) = ringKrullDim R :=
+  localCohenMacaulay_iff_maximal R
+
+/-- A Noetherian local ring is Cohen–Macaulay exactly when it satisfies the depth inequality
+of Serre's condition `(Sₖ)` for every `k`. -/
+private lemma localCohenMacaulay_iff_all_sk (R : Type*) [CommRing R]
+    [IsNoetherianRing R] [IsLocalRing R] :
+    IsCohenMacaulayLocalRing R ↔
+      ∀ k : ℕ, min (k : WithBot ℕ∞) (ringKrullDim R) ≤
+        (Module.stacksDepth R (maximalIdeal R) R : WithBot ℕ∞) := by
+  rw [localCohenMacaulay_iff_depth_eq]
+  constructor
+  · intro h k; rw [h]; exact min_le_right _ _
+  · exact eq_of_forall_min_nat_le (ringKrullDim R)
+      (Module.stacksDepth R (maximalIdeal R) R) (depth_self_le_ringKrullDim R)
+
+/-- A locally Noetherian scheme is Cohen–Macaulay if and only if it satisfies Serre's condition
+`(Sₖ)` for every nonnegative integer `k`. -/
+@[stacks 0342]
+theorem isCohenMacaulay_iff_forall_hasPropertySk
+    (X : Scheme.{u}) [IsLocallyNoetherian X] :
+    IsCohenMacaulay X ↔ ∀ k : ℕ, HasPropertySk X k := by
+  have htfae := isCohenMacaulay_tfae_stalk X
+  constructor
+  · intro hCM k x
+    have hxCM := (htfae.out 1 2).mp hCM
+    obtain ⟨hN, hlocalCM⟩ := hxCM.2 x
+    let : IsNoetherianRing (X.presheaf.stalk x) := hN
+    exact (localCohenMacaulay_iff_all_sk (X.presheaf.stalk x)).mp hlocalCM k
+  · intro hSk
+    apply (htfae.out 1 2).mpr
+    refine ⟨inferInstance, fun x => ?_⟩
+    exact ⟨inferInstance, (localCohenMacaulay_iff_all_sk (X.presheaf.stalk x)).mpr
+      fun k => hSk k x⟩
+
+/-- **Stacks Project, Tag 0B3D.** A locally Noetherian normal scheme of dimension at most two is
+Cohen–Macaulay. -/
+@[stacks 0B3D]
+theorem isCohenMacaulay_of_isNormal_of_topologicalKrullDim_le_two (X : Scheme.{u})
+    [IsLocallyNoetherian X] [IsNormal X] (hX : topologicalKrullDim X ≤ 2) :
+    IsCohenMacaulay X := by
+  rw [topologicalKrullDim_eq_iSup_krullDimOfRing_stalk] at hX
+  refine (isCohenMacaulay_iff_forall_hasPropertySk X).2 fun k =>
+    (hasPropertySk_iff X k).mpr fun x => ?_
+  have hdim : ringKrullDim (X.presheaf.stalk x) ≤ (2 : WithBot ℕ∞) :=
+    (le_iSup (fun y : X => ringKrullDim (X.presheaf.stalk y)) x).trans hX
+  have hS₂ := (hasPropertySk_iff X 2).mp
+    ((isNormal_iff_hasPropertySk_two_and_isRegularInCodimension_one X).mp inferInstance).1 x
+  rw [Nat.cast_ofNat, min_eq_right hdim] at hS₂
+  exact (min_le_right _ _).trans hS₂
+
 end Serre
 
 end AlgebraicGeometry

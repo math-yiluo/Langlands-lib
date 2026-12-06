@@ -240,7 +240,47 @@ section
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
+/-- If the class of `f` is a nonzerodivisor in the fibre ring `S ⧸ IS`, then multiplication by `f`
+induces an injective map on the fibres `S/IS` of `S` over `R ⧸ I`.
+
+This is the hypothesis of Stacks 00ME for `u = f · : S → S`. Its content is that `f * x ∈ IS`
+forces `x ∈ IS`, which is what it means for the class of `f` to kill nothing in `S ⧸ IS`. -/
+private lemma injective_mapQ_mul_of_mem_nonZeroDivisors (I : Ideal R) {f : S}
+    (hf : Ideal.Quotient.mk (Ideal.map (algebraMap R S) I) f ∈
+      nonZeroDivisors (S ⧸ Ideal.map (algebraMap R S) I)) :
+    Function.Injective (Submodule.mapQ (I • (⊤ : Submodule R S)) (I • (⊤ : Submodule R S))
+      ((LinearMap.mul S S f).restrictScalars R)
+      (Submodule.smul_top_le_comap_smul_top I _)) := by
+  refine (mapQ_injective_iff _).2 fun x hx => ?_
+  simp only [Submodule.mem_comap, LinearMap.restrictScalars_apply, LinearMap.mul_apply',
+    Ideal.smul_top_eq_map, Submodule.restrictScalars_mem, ← Ideal.Quotient.eq_zero_iff_mem,
+    map_mul] at hx ⊢
+  exact (mem_nonZeroDivisors_iff.1 hf).1 _ hx
+
+/-- The cokernel of multiplication by `f` on an `R`-algebra `S`: the range of `f · : S → S`, viewed
+as an `R`-submodule of `S`, is the ideal `fS` with its scalars restricted to `R`. -/
+private lemma range_restrictScalars_mul (f : S) :
+    LinearMap.range ((LinearMap.mul S S f).restrictScalars R)
+      = Submodule.restrictScalars R (Ideal.span {f}) := by
+  rw [LinearMap.range_restrictScalars, Ideal.range_mul']
+
 end
+
+private theorem solution
+    {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
+    [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
+    {f : S}
+    (hf : Ideal.Quotient.mk (Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)) f ∈
+      nonZeroDivisors (S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))) :
+    f ∈ nonZeroDivisors S ∧ Module.Flat R (S ⧸ Ideal.span {f}) := by
+  obtain ⟨hinj, hflat⟩ :=
+    Module.Flat.injective_and_flat_quotient_range_of_injective_mapQ_maximalIdeal_of_isNoetherianRing
+      (S := S) ((LinearMap.mul S S f).restrictScalars R)
+      (injective_mapQ_mul_of_mem_nonZeroDivisors _ hf)
+  exact ⟨isRegular_iff_mem_nonZeroDivisors.1 (isLeftRegular_iff_isRegular.1 hinj),
+    Module.Flat.of_linearEquiv
+      ((Submodule.Quotient.restrictScalarsEquiv R (Ideal.span {f})).symm.trans
+        (Submodule.quotEquivOfEq _ _ (range_restrictScalars_mul f).symm))⟩
 
 end Stacks.Flatness.FibreNonZeroDivisor
 
@@ -273,6 +313,28 @@ section
 
 namespace Module.Flat
 
+/-- **Stacks 00MF.** Let `R → S` be a flat and local ring homomorphism of Noetherian local rings,
+let `𝔪` be the maximal ideal of `R`, and let `f ∈ S` be a nonzerodivisor in `S/𝔪S`. Then `f` is a
+nonzerodivisor in `S` and `S/fS` is flat over `R`.
+
+Here `S/𝔪S` is the ring quotient `S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)`,
+the image of `f` in it is pinned as `Ideal.Quotient.mk`, and `S/fS` is `S ⧸ Ideal.span {f}` with
+its canonical `R`-algebra structure; see the module docstring. -/
+@[stacks 00MF "\"Nonzerodivisor\" is `nonZeroDivisors` at the level of rings, as in the source:
+`𝔪S` is `Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)` and `S/fS` is
+`S ⧸ Ideal.span {f}`. The two conclusions are conjoined, in the order of the sibling lemmas 00ME
+and 046Z rather than the source's. `IsNoetherianRing R` is redundant (faithful flatness descends
+the ascending chain condition) but is part of the tag's hypotheses; see the module docstring."]
+theorem
+    mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
+    {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
+    [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
+    {f : S}
+    (hf : Ideal.Quotient.mk (Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)) f ∈
+      nonZeroDivisors (S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))) :
+    f ∈ nonZeroDivisors S ∧ Module.Flat R (S ⧸ Ideal.span {f}) :=
+      Stacks.Flatness.FibreNonZeroDivisor.solution hf
+
 end Module.Flat
 
 end
@@ -282,6 +344,12 @@ end
 section
 
 namespace Module.Flat
+
+/-- Flatness over a base `R` passes to a quotient by a submodule that vanishes. -/
+public lemma quotient_of_eq_bot {R S M : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    [AddCommGroup M] [Module R M] [Module S M] [IsScalarTower R S M] [Module.Flat R M]
+    {p : Submodule S M} (hp : p = ⊥) : Module.Flat R (M ⧸ p) :=
+  .of_linearEquiv ((Submodule.quotEquivOfEqBot p hp).restrictScalars R)
 
 end Module.Flat
 
@@ -294,11 +362,178 @@ namespace Stacks.Flatness.RegularSequenceQuotient
 open RingTheory.Sequence
 open scoped Pointwise
 
+/-- Regularity of a sequence in a commutative ring is invariant under ring isomorphism. -/
+public lemma isRegular_ringEquiv_congr {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B)
+    (as : List A) : IsRegular A as ↔ IsRegular B (as.map e) :=
+  AddEquiv.isRegular_congr (e := e.toAddEquiv) (List.forall₂_map_right_iff.mpr
+    (List.forall₂_same.mpr fun r _ x => by simp))
+
+/-- A sequence `a :: as` in a commutative ring `A` is regular if and only if `a` is a
+nonzerodivisor and the image of `as` is a regular sequence in `A ⧸ (a)`. This is the ring-level
+reading of `RingTheory.Sequence.isRegular_cons_iff'`, whose two halves are phrased for the module
+`A` and its quotient by the submodule `a • ⊤`. -/
+private lemma isRegular_cons_iff_mem_nonZeroDivisors {A : Type*} [CommRing A] (a : A)
+    (as : List A) :
+    IsRegular A (a :: as) ↔ a ∈ nonZeroDivisors A ∧
+      IsRegular (A ⧸ Ideal.span {a}) (as.map (Ideal.Quotient.mk (Ideal.span {a}))) := by
+  rw [isRegular_cons_iff']
+  refine and_congr ?_ ?_
+  · rw [← isLeftRegular_iff, isLeftRegular_iff_isRegular, isRegular_iff_mem_nonZeroDivisors]
+  · have h : (a • (⊤ : Submodule A A)) = (Ideal.span {a} : Ideal A) := by
+      rw [← Submodule.ideal_span_singleton_smul]; simp
+    exact AddEquiv.isRegular_congr (e := (Submodule.quotEquivOfEq _ _ h).toAddEquiv)
+      (List.forall₂_same.mpr (by
+        intro r _ x
+        obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective r
+        induction x using Quotient.ind
+        rfl))
+
+/-- A commutative ring carrying a regular sequence in one of its quotients is nonzero: `IsRegular`
+demands that the last quotient of the sequence be nonzero. -/
+private lemma nontrivial_of_isRegular_quotient {A : Type*} [CommRing A] {I : Ideal A}
+    {as : List (A ⧸ I)} (h : IsRegular (A ⧸ I) as) : Nontrivial A :=
+  have := h.nontrivial
+  (Ideal.Quotient.mk_surjective : Function.Surjective (Ideal.Quotient.mk I)).nontrivial
+
+/-- A local homomorphism into a local ring `S` stays local after composing with a quotient map of
+`S` onto a nonzero ring, that quotient being local as well. -/
+private lemma isLocalHom_algebraMap_quotient {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    [IsLocalRing S] [IsLocalHom (algebraMap R S)] (J : Ideal S) [Nontrivial (S ⧸ J)] :
+    IsLocalHom (algebraMap R (S ⧸ J)) := by
+  have : IsLocalHom (Ideal.Quotient.mk J) := .of_surjective _ Ideal.Quotient.mk_surjective
+  rw [← Ideal.Quotient.mk_comp_algebraMap]
+  infer_instance
+
+/-- The two ways of forming the fibre over `𝔪` of `R → S ⧸ (f)`: quotient the fibre of `R → S` by
+the image of `f`, or quotient `S ⧸ (f)` by the image of `𝔪`. -/
+private noncomputable def fibreQuotEquiv {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    (𝔪 : Ideal R) (f : S) :
+    ((S ⧸ Ideal.map (algebraMap R S) 𝔪) ⧸
+        Ideal.span {Ideal.Quotient.mk (Ideal.map (algebraMap R S) 𝔪) f}) ≃+*
+      ((S ⧸ Ideal.span {f}) ⧸ Ideal.map (algebraMap R (S ⧸ Ideal.span {f})) 𝔪) :=
+  (Ideal.quotEquivOfEq (by rw [Ideal.map_span, Set.image_singleton])).trans
+    ((DoubleQuot.quotQuotEquivComm (Ideal.map (algebraMap R S) 𝔪) (Ideal.span {f})).trans
+      (Ideal.quotEquivOfEq (by rw [Ideal.map_map, Ideal.Quotient.mk_comp_algebraMap])))
+
+/-- `fibreQuotEquiv` carries the class of `x : S` to the class of `x`. -/
+private lemma fibreQuotEquiv_mk_mk {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    (𝔪 : Ideal R) (f x : S) :
+    fibreQuotEquiv 𝔪 f (Ideal.Quotient.mk _ (Ideal.Quotient.mk _ x)) =
+      Ideal.Quotient.mk _ (Ideal.Quotient.mk (Ideal.span {f}) x) := rfl
+
+/-- The inductive step of Stacks 00MG on the side of the fibre: a sequence in the fibre of `R → S`
+is regular modulo the image of `f` if and only if its image in the fibre of `R → S ⧸ (f)` is
+regular. This is the identification of the two fibres, `fibreQuotEquiv`, read on sequences. -/
+private lemma isRegular_fibre_quotient_span_singleton_iff {R S : Type*} [CommRing R] [CommRing S]
+    [Algebra R S] (𝔪 : Ideal R) (f : S) (l : List S) :
+    IsRegular ((S ⧸ Ideal.map (algebraMap R S) 𝔪) ⧸
+        Ideal.span {Ideal.Quotient.mk (Ideal.map (algebraMap R S) 𝔪) f})
+      ((l.map (Ideal.Quotient.mk (Ideal.map (algebraMap R S) 𝔪))).map (Ideal.Quotient.mk
+        (Ideal.span {Ideal.Quotient.mk (Ideal.map (algebraMap R S) 𝔪) f}))) ↔
+      IsRegular ((S ⧸ Ideal.span {f}) ⧸ Ideal.map (algebraMap R (S ⧸ Ideal.span {f})) 𝔪)
+        ((l.map (Ideal.Quotient.mk (Ideal.span {f}))).map (Ideal.Quotient.mk
+          (Ideal.map (algebraMap R (S ⧸ Ideal.span {f})) 𝔪))) := by
+  rw [isRegular_ringEquiv_congr (fibreQuotEquiv 𝔪 f)]
+  simp only [List.map_map, Function.comp_def, fibreQuotEquiv_mk_mk]
+
+/-- The flatness half of the inductive step of Stacks 00MG: the partial quotients of `S` along
+`f :: l` are flat over `R` as soon as `S` is and the partial quotients of `S ⧸ (f)` along the image
+of `l` are, since `S ⧸ (f, l₁, …, l_i)` is `(S ⧸ (f)) ⧸ (l̄₁, …, l̄_i)`. -/
+private lemma flat_quotient_ofList_take_cons {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
+    [Module.Flat R S] (f : S) (l : List S)
+    (h : ∀ i, Module.Flat R ((S ⧸ Ideal.span {f}) ⧸
+      Ideal.ofList ((l.map (Ideal.Quotient.mk (Ideal.span {f}))).take i))) :
+    ∀ i, Module.Flat R (S ⧸ Ideal.ofList ((f :: l).take i))
+  | 0 => Module.Flat.quotient_of_eq_bot (by simp)
+  | i + 1 => by
+    have hi : Module.Flat R ((S ⧸ Ideal.span {f}) ⧸
+        Ideal.map (Ideal.Quotient.mk (Ideal.span {f})) (Ideal.ofList (l.take i))) := by
+      have := h i; rwa [← List.map_take, ← Ideal.map_ofList] at this
+    have e : (S ⧸ (Ideal.span {f} ⊔ Ideal.ofList (l.take i))) ≃ₗ[R]
+        ((S ⧸ Ideal.span {f}) ⧸
+          Ideal.map (Ideal.Quotient.mk (Ideal.span {f})) (Ideal.ofList (l.take i))) :=
+      (DoubleQuot.quotQuotEquivQuotSupₐ R (Ideal.span {f})
+        (Ideal.ofList (l.take i))).symm.toLinearEquiv
+    rw [List.take_succ_cons, Ideal.ofList_cons]
+    exact .of_linearEquiv e
+
+open Module.Flat in
+/-- The induction behind Stacks 00MG, on the length `n` of the sequence: the base ring `R` is
+fixed, the ring `S` is replaced by `S ⧸ (f₁)` at each step, and the inductive step is 00MF. -/
+private theorem key (n : ℕ) :
+    ∀ {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]
+      [Algebra R S] [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S]
+      [Module.Flat R S] (fs : List S), fs.length = n →
+      IsRegular (S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))
+        (fs.map (Ideal.Quotient.mk (Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)))) →
+      IsRegular S fs ∧ ∀ i, Module.Flat R (S ⧸ Ideal.ofList (fs.take i)) := by
+  induction n with
+  | zero =>
+    intro R S _ _ _ _ _ _ _ _ _ fs hlen _
+    obtain rfl := List.eq_nil_of_length_eq_zero hlen
+    exact ⟨.nil S S, fun _ => Module.Flat.quotient_of_eq_bot (by simp)⟩
+  | succ n ih =>
+    intro R S _ _ _ _ _ _ _ _ _ fs hlen hfs
+    obtain ⟨f, l, rfl⟩ := List.exists_of_length_succ fs hlen
+    rw [List.map_cons, isRegular_cons_iff_mem_nonZeroDivisors] at hfs
+    -- Stacks 00MF: `f` is a nonzerodivisor in `S` and `S ⧸ (f)` is flat over `R`.
+    obtain ⟨hfnzd, hflat⟩ :=
+      mem_nonZeroDivisors_and_flat_quotient_span_singleton_of_mem_nonZeroDivisors_maximalIdeal
+        (S := S) hfs.1
+    -- The fibre of `R → S ⧸ (f)` is the fibre of `R → S` modulo the image of `f`.
+    have hfib := (isRegular_fibre_quotient_span_singleton_iff
+      (IsLocalRing.maximalIdeal R) f l).mp hfs.2
+    -- so `S ⧸ (f)` is again a Noetherian local ring, flat and local over `R`.
+    have : Nontrivial (S ⧸ Ideal.span {f}) := nontrivial_of_isRegular_quotient hfib
+    have : IsLocalRing (S ⧸ Ideal.span {f}) :=
+      IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
+    have : IsLocalHom (algebraMap R (S ⧸ Ideal.span {f})) := isLocalHom_algebraMap_quotient _
+    obtain ⟨hreg, hflats⟩ :=
+      ih (l.map (Ideal.Quotient.mk (Ideal.span {f}))) (by simpa using hlen) hfib
+    exact ⟨(isRegular_cons_iff_mem_nonZeroDivisors f l).mpr ⟨hfnzd, hreg⟩,
+      flat_quotient_ofList_take_cons f l hflats⟩
+
+private theorem solution
+    {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
+    [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
+    {fs : List S}
+    (hfs : RingTheory.Sequence.IsRegular
+      (S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))
+      (fs.map (Ideal.Quotient.mk (Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))))) :
+    RingTheory.Sequence.IsRegular S fs ∧
+      ∀ i, Module.Flat R (S ⧸ Ideal.ofList (fs.take i)) :=
+  key fs.length fs rfl hfs
+
 end Stacks.Flatness.RegularSequenceQuotient
 
 end
 
 section
+
+/-- **Stacks 00MG.** Let `R → S` be a flat and local ring homomorphism of Noetherian local rings,
+let `𝔪` be the maximal ideal of `R`, and let `f₁, …, f_c` be elements of `S` whose images form a
+regular sequence in `S/𝔪S`. Then `f₁, …, f_c` is a regular sequence in `S` and each of the
+quotients `S/(f₁, …, f_i)` is flat over `R`.
+
+Here `S/𝔪S` is the ring quotient `S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)`, the
+images are pinned as `Ideal.Quotient.mk`, and `S/(f₁, …, f_i)` is `S ⧸ Ideal.ofList (fs.take i)`
+with its canonical `R`-algebra structure; see the module docstring. -/
+@[stacks 00MG "\"Regular sequence\" is `RingTheory.Sequence.IsRegular`, which is Definition 00LF
+verbatim, nonvanishing clause included, and the sequence is a `List S`. The fibre is
+`S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R)` and `S/(f₁, …, f_i)` is
+`S ⧸ Ideal.ofList (fs.take i)`, quantified over all `i : ℕ` since `List.take` saturates.
+`IsNoetherianRing R` and `IsLocalHom (algebraMap R S)` are both redundant here but are part of the
+tag's hypotheses; see the module docstring."]
+theorem Module.Flat.isRegular_and_flat_quotient_ofList_take_of_isRegular_maximalIdeal
+    {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S] [Algebra R S]
+    [IsLocalHom (algebraMap R S)] [IsNoetherianRing R] [IsNoetherianRing S] [Module.Flat R S]
+    {fs : List S}
+    (hfs : RingTheory.Sequence.IsRegular
+      (S ⧸ Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))
+      (fs.map (Ideal.Quotient.mk (Ideal.map (algebraMap R S) (IsLocalRing.maximalIdeal R))))) :
+    RingTheory.Sequence.IsRegular S fs ∧
+      ∀ i, Module.Flat R (S ⧸ Ideal.ofList (fs.take i)) :=
+        Stacks.Flatness.RegularSequenceQuotient.solution hfs
 
 end
 

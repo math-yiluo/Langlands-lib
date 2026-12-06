@@ -2,19 +2,11 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Limits.ReducedInducedSubscheme`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-A closed subset of a scheme carries the closed subscheme cut out by its vanishing ideal sheaf. The file verifies that this scheme is reduced.
+For an ideal sheaf `I` on a scheme `X`, `Scheme.IdealSheafData.isReduced_subscheme` proves that the cut-out closed subscheme is reduced if the component ideal on every affine open is radical. The affine cover by spectra of quotient rings reduces the assertion to reducedness of quotients by radical ideals. The instances `isReduced_subscheme_radical` and `stacks_isReduced_subscheme_vanishingIdeal` apply to the radical of an ideal sheaf and the vanishing ideal sheaf of a closed subset, respectively.
 
-In `Scheme.IdealSheafData`, `isReduced_subscheme` proves reducedness when the component ideal on every affine open is radical. The instances `isReduced_subscheme_radical` and `stacks_isReduced_subscheme_vanishingIdeal` apply to radicals of ideal sheaves and to vanishing ideals of closed subsets, respectively.
+For a closed subset `Z`, `range_subschemeι_vanishingIdeal` identifies the range of the corresponding closed immersion with `Z` using the support of its vanishing ideal sheaf. For any `I`, `irreducibleSpace_subscheme` shows that an irreducible range makes the subscheme irreducible, since its closed immersion is a homeomorphism onto that range. The general reducedness criterion takes radicality as an explicit hypothesis; it is not an instance.
 
-The proof checks reducedness on the affine cover by spectra of quotient rings, using reducedness of quotients by radical ideals.
-
-The contribution to Tag 01J3 is the reducedness of the induced closed subscheme.
-
-## Watch for
-
-- The module docstring lists the instance for vanishing ideals under its name in the source, without the prefix `stacks_`. It also announces that the subscheme is supported exactly on the closed subset, and an irreducibility criterion; the file holds neither.
-
-The references include EGA I (5.1.2, 5.1.3, 5.2.1(b), 5.5.4), EGA II (6.5.1), EGA IV (3.4.1 and 4.9.4), SGA 3 (XV, 3.2) and SGA 6 (X, 1.1.2).
+Stacks Project, Tag 01J3, reduced closed structure.
 
 ## References to EGA and SGA
 
@@ -37,7 +29,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 5 declarations of the source file 3 are kept. The 2 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.Scheme.IdealSheafData.irreducibleSpace_subscheme`, `AlgebraicGeometry.Scheme.IdealSheafData.range_subschemeι_vanishingIdeal`.
+- Every declaration of the source file is kept.
 - Renamed, the source's name being declared elsewhere as well (`licenses/Stacks/STX-RENAMES.tsv.md`): `AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal` is `AlgebraicGeometry.Scheme.IdealSheafData.stacks_isReduced_subscheme_vanishingIdeal` here.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

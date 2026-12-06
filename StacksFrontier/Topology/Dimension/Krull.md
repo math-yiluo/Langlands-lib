@@ -2,17 +2,15 @@
 
 Module `StacksFrontier.Topology.Dimension.Krull`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-The Krull dimension of a space is the supremum of the lengths of chains of irreducible closed subsets. Its dimension at a point is the least dimension of an open neighbourhood of that point.
+## Dimension and its minimum
 
-Mathlib supplies `LTSeries` on `TopologicalSpace.IrreducibleCloseds` for chains, `RelSeries.length` for their lengths, and `topologicalKrullDim` for the supremum. The theorem `topologicalKrullDim_eq_bot_iff_isEmpty` identifies the bottom value −∞ exactly with emptiness. In a nonempty space, the closure of a point gives an irreducible closed subset.
+`topologicalKrullDim_eq_bot_iff_isEmpty` says the dimension is bottom exactly for the empty space: otherwise the closure of a point gives an irreducible closed subset. A nonempty discrete space has dimension zero (`topologicalKrullDim_eq_zero_of_discreteTopology_nonempty`), since its irreducible closed subsets are singletons.
 
-`stacksTopologicalKrullDimAt X x` takes the infimum of `topologicalKrullDim U` over open neighbourhoods U of x, in `WithBot ℕ∞`. The theorem `topologicalKrullDimAt_isLeast` uses well-foundedness of the value type to prove that the infimum is attained. The whole space is a neighbourhood, so `topologicalKrullDimAt_le_topologicalKrullDim` bounds the pointwise dimension by the ambient one. Nonemptiness of each neighbourhood gives nonnegativity, `topologicalKrullDimAt_nonneg`. The lemmas about the definition are named with the prefix `topologicalKrullDimAt_`.
+`stacksTopologicalKrullDimAt` is the infimum of the dimensions of open neighbourhoods of a point. It is attained by well-foundedness of the extended dimension order (`topologicalKrullDimAt_isLeast`). It is nonnegative (`topologicalKrullDimAt_nonneg`) and bounded by the ambient dimension (`topologicalKrullDimAt_le_topologicalKrullDim`), using nonemptiness of the neighbourhoods and the whole space as one choice.
 
-For an open embedding f, `Topology.IsOpenEmbedding.topologicalKrullDimAt_eq` equates the dimensions at x and at f x. One inequality, the private `topologicalKrullDimAt_le_of_isEmbedding_aux`, holds for any embedding and pulls back neighbourhoods; the other maps open neighbourhoods forward. This yields the homeomorphism formula `topologicalKrullDimAt_eq_of_homeomorph`. The subspace lemma `topologicalKrullDim_le_of_subset` gives monotonicity of the dimension of a subspace under inclusion of subsets.
+## Comparison of spaces
 
-The declarations for Tag 0055 supply the empty-space clause of part (3) and the pointwise minimum of part (4). The preceding chain notions and the ambient supremum use the existing Mathlib definitions.
-
-EGA 0 14.1.2 and 14.1.4. SGA 3 VIB 1.5 and SGA 7 XV 1.2.
+An embedding cannot increase the dimension at the source point beyond that at its image (`topologicalKrullDimAt_le_of_isEmbedding`): pull back a neighbourhood and compare its dimension to that of the original. For an open embedding the images of source neighbourhoods give the other inequality (`Topology.IsOpenEmbedding.topologicalKrullDimAt_eq`), yielding homeomorphism invariance (`topologicalKrullDimAt_eq_of_homeomorph`). For subspaces of one space, inclusion gives monotonicity of their ordinary dimensions (`topologicalKrullDim_le_of_subset`).
 
 ## Stacks Project tags
 
@@ -31,6 +29,7 @@ EGA 0 14.1.2 and 14.1.4. SGA 3 VIB 1.5 and SGA 7 XV 1.2.
 | SGA | 7 XV 1.2 | `stacksTopologicalKrullDimAt` |  |
 | EGA | 0 14.1.2 | `topologicalKrullDimAt_isLeast` | dim_x(X)=inf_U dim(U) |
 | SGA | 3 VIB 1.5 | `topologicalKrullDimAt_isLeast` | partial |
+| EGA | 0 14.1.12 | `topologicalKrullDim_eq_zero_of_discreteTopology_nonempty` | dim(X) = 0 |
 | EGA | 0 14.1.4 | `topologicalKrullDim_le_of_subset` | more general |
 
 ## Origin of the file
@@ -39,9 +38,9 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 14 declarations of the source file 10 are kept. The 4 left out are not needed by the results for which the extract is made: `topologicalKrullDimAt_le_of_isEmbedding`, `topologicalKrullDimAt_ne_bot`, `topologicalKrullDim_eq_zero_of_discreteTopology_nonempty`, `topologicalKrullDim_preimage_val`.
+- Of the 14 declarations of the source file 12 are kept. The 2 left out are not needed by the results for which the extract is made: `topologicalKrullDimAt_ne_bot`, `topologicalKrullDim_preimage_val`.
 - Renamed, the source's name being declared elsewhere as well (`licenses/Stacks/STX-RENAMES.tsv.md`): `topologicalKrullDimAt` is `stacksTopologicalKrullDimAt` here.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 6 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 7 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.

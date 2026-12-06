@@ -4,8 +4,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Functorial
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Scheme
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Relative
-public import StacksFrontier.Topology.Sober.Generization
 public import Mathlib.Tactic.CrossRefAttribute
+public import StacksFrontier.Topology.Irreducible.GenericPoints
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

@@ -10,8 +10,6 @@ A flat morphism locally of finite presentation can be restricted to a fibrewise 
 
 For the decomposition, the proof restricts to the open, fibrewise dense Cohen–Macaulay locus. It uses `exists_clopen_relativeDimension` there and takes the images of those clopen pieces in the original source.
 
-Tag 054T.
-
 ## Stacks Project tags
 
 | Tag | Declaration | Note |

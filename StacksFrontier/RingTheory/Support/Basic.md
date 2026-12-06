@@ -13,13 +13,14 @@ One inclusion in the base-change equality uses the description of support as the
 
 The annihilator result is the inclusion in the flat-base-change equality discussed under Tag 07T8. Support throughout is Mathlib's `Module.support`. The module docstring's list of main results also announces a closedness and compactness theorem for finitely presented modules with finitely generated annihilator, which the file does not contain.
 
-The base-change result is Tag 0BUR. The file's comments point to the Mathlib declarations for Tags 00L1, 00L2, 00L3 and 0585. The file cites EGA 0 1.7.1, 0 1.7.2, 0 1.7.4, 0 5.2.2, 0 16.1.7, I 4.1.2, I 10.8.12, IV 5.1.12 and IV 8.9.1, as well as SGA 2 III 1.1 and SGA 3 VIA 2.1.3.
+`support_submodule_subset` says the support of any submodule lies in the support of the ambient module, by the injective inclusion; no finite generation is required.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [0BUR](https://stacks.math.columbia.edu/tag/0BUR) | `support_eq_preimage_comap` |  |
+| [00L3](https://stacks.math.columbia.edu/tag/00L3) | `support_submodule_subset` | (2) |
 | [00L2](https://stacks.math.columbia.edu/tag/00L2) | `Module.isClosed_support` | the support of a finite module is closed |
 | [0585](https://stacks.math.columbia.edu/tag/0585) | `Module.support_eq_empty_iff` |  |
 
@@ -27,6 +28,7 @@ The base-change result is Tag 0BUR. The file's comments point to the Mathlib dec
 
 | Source | Place | Declaration | Note |
 | --- | --- | --- | --- |
+| EGA | 0 1.7.2 | `support_submodule_subset` | partial |
 | EGA | 0 1.7.1 | `Module.support` | definition of Supp(M) |
 | SGA | 2 III 1.1 | `Module.support` | the Supp M clause |
 | EGA | 0 1.7.4 | `Module.support_eq_zeroLocus` |  |
@@ -46,9 +48,9 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 7 declarations of the source file 4 are kept. The 3 left out are not needed by the results for which the extract is made: `mem_zeroLocus_annihilator_iff_localization_ne_zero`, `support_isClosed_and_compl_isCompact_of_finitePresentation`, `support_submodule_subset`.
+- Of the 7 declarations of the source file 5 are kept. The 2 left out are not needed by the results for which the extract is made: `mem_zeroLocus_annihilator_iff_localization_ne_zero`, `support_isClosed_and_compl_isCompact_of_finitePresentation`.
 - 1 command that is not a declaration is left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 12 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 13 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 4 others belong to declarations left out.

@@ -7,24 +7,8 @@ public import Mathlib.RingTheory.RingHom.FiniteType
 public import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.RingTheory.CohenMacaulay.Defs
 public import StacksFrontier.RingTheory.LocalProperties.StandardCover
-public import Mathlib.Algebra.AffineMonoid.UniqueSums
-public import Mathlib.Algebra.Category.Ring.FinitePresentation
-public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-public import Mathlib.CategoryTheory.Abelian.Refinements
-public import Mathlib.Combinatorics.Quiver.ReflQuiver
-public import Mathlib.RingTheory.Coalgebra.CoassocSimps
-public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.Ideal.IdempotentFG
-public import Mathlib.RingTheory.MvPolynomial.Ideal
-public import Mathlib.RingTheory.SimpleRing.Principal
-public import Mathlib.Tactic.Polynomial.Basic
-public import StacksFrontier.RingTheory.CohenMacaulay.Equidimensional
-public import StacksFrontier.RingTheory.Depth.RingEquiv
-public import StacksFrontier.RingTheory.FinitePresentation.FiniteTypeDescent
-public import StacksFrontier.RingTheory.Flat.LocalCriteria.FibreCriteria
-public import StacksFrontier.RingTheory.RelativeDimension.Basic
-public import StacksFrontier.RingTheory.Sequence.BaseChange
+public import StacksFrontier.RingTheory.RegularRing.Defs
+public import StacksFrontier.RingTheory.Syntomic.SyntomicAt
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

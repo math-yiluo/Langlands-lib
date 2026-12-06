@@ -6,7 +6,7 @@ public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.Tactic.CrossRefAttribute
-public import StacksFrontier.Topology.Sober.Generization
+public import StacksFrontier.Topology.Irreducible.GenericPoints
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

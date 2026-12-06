@@ -1,11 +1,12 @@
 module
 
 public import Mathlib.Tactic.CrossRefAttribute
-public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
-public import Mathlib.FieldTheory.FinTrdeg
 public import Mathlib.RingTheory.Unramified.LocalStructure
+public import StacksFrontier.AlgebraicGeometry.Descent.EtaleLocal.Fiber
+public import StacksFrontier.AlgebraicGeometry.F6Rank128.FiberResidueField
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Etale.Defs
-public import StacksFrontier.RingTheory.Spectrum.Prime.LocalDimension
+public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Dimension.Formula
+public import StacksFrontier.AlgebraicGeometry.FibreDimensionBaseChange.Basic
 public import StacksFrontier.AlgebraicGeometry.Morphisms.CohenMacaulay.FibreStalk
 public import StacksFrontier.AlgebraicGeometry.Variety.Defs.Fibre
 public import StacksFrontier.RingTheory.RegularLocalRing.FlatLocalHom

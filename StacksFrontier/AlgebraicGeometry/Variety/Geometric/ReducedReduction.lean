@@ -14,7 +14,7 @@ public import StacksFrontier.FieldTheory.PurelyInseparable.BaseChange
 public import StacksFrontier.FieldTheory.Separable.TFAE
 public import StacksFrontier.RingTheory.DiscreteValuationRing.ReducedTensorTower
 public import StacksFrontier.RingTheory.GeometricallyReduced.TensorProduct
-public import StacksFrontier.Topology.Sober.Generization
+public import StacksFrontier.Topology.Irreducible.GenericPoints
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

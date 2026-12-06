@@ -33,8 +33,7 @@ import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Data.Nat.Choose.Multinomial
 import Mathlib.Topology.Sheaves.Init
 
-public import Mathlib.CategoryTheory.Abelian.Refinements
-public import StacksFrontier.RingTheory.Flat.LocalCriteria.FibreCriteria
+public import StacksFrontier.RingTheory.Flat.LocalCriteria.TorAndNilpotentDescent
 public import StacksFrontier.RingTheory.Flat.TowerLTensor
 import Mathlib.Tactic.CrossRefAttribute
 

@@ -56,6 +56,20 @@ The hypothesis `Ideal.span (Set.range f) = ⊤` is exactly the Stacks condition
 `(f₁, …, fₙ) = R`.
 -/
 
+/-- **Stacks 00EO (1).** If each canonical localisation
+`LocalizedModule (powers (f i)) M` is the zero module and the `f i` generate the
+unit ideal, then `M` itself is the zero module. -/
+@[stacks 00EO "(1)"]
+theorem Module.subsingleton_of_localizationSpan_range
+    {R : Type*} [CommSemiring R] {M : Type*} [AddCommMonoid M] [Module R M]
+    {ι : Type*} (f : ι → R)
+    (hf : Ideal.span (Set.range f) = ⊤)
+    (h : ∀ i, Subsingleton (LocalizedModule (Submonoid.powers (f i)) M)) :
+    Subsingleton M :=
+  subsingleton_of_forall_eq 0 fun m => Module.eq_zero_of_isLocalized_span (Set.range f) hf
+    (fun r => LocalizedModule.Away r.1 M) (fun _ => LocalizedModule.mkLinearMap _ M) m
+    (Set.forall_subtype_range_iff.2 fun i => @Subsingleton.elim _ (h i) _ _)
+
 /-- **Stacks 00EO (2).** If each canonical localisation `M_{f i}` is finite over
 `R_{f i}` and the `f i` generate the unit ideal, then `M` is a finite `R`-module. -/
 @[stacks 00EO "(2)"]

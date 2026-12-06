@@ -10,10 +10,6 @@ The proof restricts scalars to the perfect prime field and uses the Cohen struct
 
 The lifting hypothesis `h` tests rings in the join of the universes of k and A.
 
-## References
-
-Stacks Project, Tag 07EI. EGA 0 19.6.5 and 0 22.5.8 for the regularity implication.
-
 ## Stacks Project tags
 
 | Tag | Declaration | Note |

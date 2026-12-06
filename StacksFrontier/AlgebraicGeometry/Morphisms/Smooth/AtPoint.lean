@@ -97,4 +97,28 @@ public theorem smoothAt_iff_exists_affine {X S : Scheme.{u}} (f : X ⟶ S) (x : 
     rw [← f.resLE_map hUV le_top]
     infer_instance
 
+/-- If `f` restricted to an open `W` of its source is smooth, so is the composite `W.ι ≫ f`. -/
+private lemma smooth_ι_comp_of_smooth_resLE {X S : Scheme.{u}} (f : X ⟶ S) (W : X.Opens)
+    (h : Smooth (f.resLE ⊤ W le_top)) : Smooth (W.ι ≫ f) := by
+  rw [show W.ι ≫ f = f.resLE ⊤ W le_top ≫ (⊤ : S.Opens).ι from (f.resLE_comp_ι le_top).symm]
+  infer_instance
+
+/-- **A morphism of schemes is smooth if and only if it is smooth at every point of its source.**
+The neighbourhoods witnessing smoothness at the individual points cover the source, and
+smoothness is local on the source. -/
+public theorem smooth_iff_forall_smoothAt {X S : Scheme.{u}} (f : X ⟶ S) :
+    Smooth f ↔ ∀ x : X, InfinitesimalLifting.SmoothAt f x := by
+  refine ⟨fun hf x => @smoothAt_of_smooth X S f hf x, fun hf => ?_⟩
+  choose U hxU hU using hf
+  have : IsZariskiLocalAtSource (@Smooth.{u}) :=
+    HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Smooth)
+  refine IsZariskiLocalAtSource.of_iSup_eq_top (P := @Smooth.{u}) U ?_ fun x => ?_
+  · exact eq_top_iff.2 fun x _ => TopologicalSpace.Opens.mem_iSup.2 ⟨x, hxU x⟩
+  · exact smooth_ι_comp_of_smooth_resLE f (U x) (hU x)
+
+/-- A morphism of schemes smooth at every point of its source is smooth. -/
+public theorem smooth_of_forall_smoothAt {X S : Scheme.{u}} (f : X ⟶ S)
+    (hf : ∀ x : X, InfinitesimalLifting.SmoothAt f x) : Smooth f :=
+  (smooth_iff_forall_smoothAt f).2 hf
+
 end InfinitesimalLifting

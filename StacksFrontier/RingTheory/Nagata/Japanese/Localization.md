@@ -10,7 +10,7 @@ Noetherianity localizes. For a prime of `T`, the quotient is a localization of t
 
 The main theorem allows an arbitrary multiplicative submonoid of a general commutative ring. The nonzerodivisor condition is needed in the domain lemma and is established on the prime quotients. The base and localization share a universe, as do the extension fields used for N-2.
 
-References are Tag 032U for the Nagata theorem, Tag 032G for the Japanese localization step, Tag 0307 for localization of integral closure, and EGA IV 7.7.2.
+The file cites Tag 032G for the Japanese localization step and Tag 0307 for localization of integral closure.
 
 ## Stacks Project tags
 

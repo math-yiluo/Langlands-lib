@@ -79,6 +79,18 @@ section Topological
 variable {X Y : TopCat.{u}} (f : X ⟶ Y)
   (R : Sheaf (Opens.grothendieckTopology X) RingCat.{u})
 
+/-- The pushforward `f_* R` of a sheaf of rings along a continuous map. -/
+noncomputable def pushforwardRing :
+    Sheaf (Opens.grothendieckTopology Y) RingCat.{u} :=
+  ((Opens.map f).sheafPushforwardContinuous RingCat.{u}
+    (Opens.grothendieckTopology Y) (Opens.grothendieckTopology X)).obj R
+
+/-- The direct image of sheaves of modules along a continuous map `f`, regarded as a functor to
+the sheaves of modules over `f_* R`. -/
+noncomputable def pushforwardModules :
+    SheafOfModules.{v} R ⥤ SheafOfModules.{v} (pushforwardRing f R) :=
+  SheafOfModules.pushforward.{v} (𝟙 (pushforwardRing f R))
+
 end Topological
 
 /-! ### The structure sheaf is quasi-coherent -/
@@ -106,6 +118,35 @@ instance isQuasicoherent_unit (X : Scheme.{u}) :
 section Scheme
 
 variable {X S : Scheme.{u}} (f : X ⟶ S)
+
+/-- The direct image of a quasi-coherent module along an affine morphism is quasi-coherent as a
+module over the structure sheaf of the target.  This is the `𝒪_S`-half of the first assertion
+of Stacks Tag 01SB; the content is Stacks Tag 02KG. -/
+theorem isQuasicoherent_restrictScalars_pushforward [IsAffineHom f] (M : X.Modules)
+    [M.IsQuasicoherent] :
+    ((SheafOfModules.restrictScalars f.toRingCatSheafHom).obj
+      ((pushforwardModules.{u} f.base X.ringCatSheaf).obj M)).IsQuasicoherent :=
+  AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom f M
+
+/-- For an affine morphism `f : X ⟶ S`, the sheaf of rings `f_* 𝒪_X` is quasi-coherent as an
+`𝒪_S`-module: it is a quasi-coherent `𝒪_S`-algebra. -/
+theorem isQuasicoherent_restrictScalars_pushforwardRing [IsAffineHom f] :
+    ((SheafOfModules.restrictScalars f.toRingCatSheafHom).obj
+      (SheafOfModules.unit (pushforwardRing f.base X.ringCatSheaf))).IsQuasicoherent :=
+  AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom f
+    (SheafOfModules.unit X.ringCatSheaf)
+
+/-- The quasi-coherence over `f_* 𝒪_X` of a direct image along an affine morphism follows from
+the implication of Stacks Tag 0H88 that quasi-coherence over `𝒪_S` of an `f_* 𝒪_X`-module
+implies its quasi-coherence over `f_* 𝒪_X`.  This is the exact reduction of the first assertion
+of Stacks Tag 01SB to Tag 0H88. -/
+theorem isQuasicoherent_pushforwardModules_of_reflects [IsAffineHom f]
+    (h : ∀ G : SheafOfModules.{u} (pushforwardRing f.base X.ringCatSheaf),
+      ((SheafOfModules.restrictScalars f.toRingCatSheafHom).obj G).IsQuasicoherent →
+        G.IsQuasicoherent)
+    (M : X.Modules) [M.IsQuasicoherent] :
+    ((pushforwardModules.{u} f.base X.ringCatSheaf).obj M).IsQuasicoherent :=
+  h _ (isQuasicoherent_restrictScalars_pushforward f M)
 
 end Scheme
 

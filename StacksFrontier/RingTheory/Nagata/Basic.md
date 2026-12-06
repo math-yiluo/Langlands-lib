@@ -1,18 +1,12 @@
-# Descent of N-1 and N-2 along finite extensions
+# Finite descent and characteristic-zero comparison of N-1 and N-2
 
 Module `StacksFrontier.RingTheory.Nagata.Basic`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-The file proves that finite normalization (N-1) and finiteness of integral closure in every finite extension of the fraction field (N-2, or Japanese) descend along finite extensions of Noetherian domains.
+For an injective module-finite map of domains R ⟶ S with R Noetherian, `isN1_of_finite_of_isN1` and `isN2_of_finite_of_isN2` descend finite normalization (`StacksIsN1`) and the Japanese condition (`IsN2_032k`) from S to R, respectively. The common lemma `isN_core` embeds the integral closure of R in the field under consideration into the integral closure of S in a larger field. The latter is finite over R by transitivity, so its submodule is finite by Noetherianity. The N-1 case embeds Frac(R) into Frac(S). The N-2 case uses a maximal-ideal quotient of the tensor product of Frac(S) with the given finite extension of Frac(R), transported into the universe needed for S's N-2 condition; `isN2_step` treats one finite extension. `isN1_of_le_fg` shows that over a Noetherian ring an integral closure contained in a finitely generated submodule is a finite module.
 
-- `isN1_of_finite_of_isN1` and `isN2_of_finite_of_isN2` descend the corresponding properties, `StacksIsN1` and `IsN2_032k`, from `S` along an injective, module-finite map of domains `R → S` with `R` Noetherian.
-- `isN_core` is their common step: for `R` a Noetherian domain, `S` a domain module-finite over `R`, an injective `R`-algebra map `K → L` of fields, and the integral closure of `S` in `L` finite over `S`, the integral closure of `R` in `K` is finite over `R`. `isN2_step` is the N-2 case for one finite extension `L` of the fraction field of `R`.
-- `isN1_of_le_fg` shows that over a Noetherian ring an integral closure contained in a finitely generated submodule is a finite module.
+For a Noetherian domain R with specified fraction field K of characteristic zero, `N1_iff_N2` identifies N-1 and N-2, in the forms `IsN1_032m R K` and `IsN2_032m R K` relative to K. The latter implies the former by taking the trivial extension. For the converse the normalization R′ is finite over R and integrally closed in K. Finite extensions of K are separable, so their integral closures over R′ are finite over R′, and the common lemma gives finiteness over R.
 
-For finite extensions, `isN_core` embeds one integral closure into another, which is finite over `R` because it is finite over `S`; Noetherianity of `R` then makes the embedded module finite. In the N-1 case the embedding is the lift `Frac R → Frac S` of the structure map. In the N-2 case the larger field is a maximal-ideal quotient of the tensor product `Frac S ⊗ L`.
-
-The descent theorem uses `IsN2_032k`, which quantifies over extension fields in the domain's universe, so the tensor-product quotient is transported to that universe. The file keeps three module docstrings, on descent from the Laurent polynomial ring, on descent along finite extensions and on the equivalence of N-1 and N-2 in characteristic zero; only the second describes results that the file holds, and a namespace left from the first holds only a variable and comments.
-
-References are Tag 032K (1) and (2).
+The first module docstring announces descent of N-1 from a Laurent polynomial ring, which is not proved here; a namespace left from it holds only a variable and comments.
 
 ## Stacks Project tags
 
@@ -20,6 +14,13 @@ References are Tag 032K (1) and (2).
 | --- | --- | --- |
 | [032K](https://stacks.math.columbia.edu/tag/032K) | `isN1_of_finite_of_isN1` | (1) |
 | [032K](https://stacks.math.columbia.edu/tag/032K) | `isN2_of_finite_of_isN2` | (2) |
+| [032M](https://stacks.math.columbia.edu/tag/032M) | `N1_iff_N2` |  |
+
+## References to EGA and SGA
+
+| Source | Place | Declaration | Note |
+| --- | --- | --- | --- |
+| EGA | 0 23.1.2 | `N1_iff_N2` | special case |
 
 ## Origin of the file
 
@@ -27,8 +28,9 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 28 declarations of the source file 6 are kept. The 22 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
+- Of the 28 declarations of the source file 7 are kept. The 21 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
 - 4 commands that are not declarations are left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
+- One reference to EGA or SGA, written in the source as an attribute of that library, is taken out of the Lean text and listed above; the source's 4 others belong to declarations left out.

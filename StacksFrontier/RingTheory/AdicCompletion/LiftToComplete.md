@@ -2,11 +2,9 @@
 
 Module `StacksFrontier.RingTheory.AdicCompletion.LiftToComplete`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-A commutative ring is adically complete along a nilpotent ideal.
+`IsAdicComplete.of_isNilpotent` proves that a commutative ring R is I-adically complete when I is nilpotent. If Iᵏ = 0, congruence modulo Iᵏ is equality, giving Hausdorffness. For a compatible sequence modulo the powers of I, its k-th term represents the earlier residues by compatibility, and every later term agrees with it modulo Iᵏ, hence equals it. This gives precompleteness and thus completeness.
 
-`IsAdicComplete.of_isNilpotent` takes an ideal I of R with Iᵏ = 0 for some k and proves `IsAdicComplete I R`. The filtration is eventually zero, so the ring is separated, and an adic Cauchy sequence converges to its k-th term.
-
-The module docstring also announces the extension of an algebra map into a complete ring across the completion of its source, the uniqueness of that extension and the compatibility of the projections of a completion; none of these is in the file.
+The module docstring also announces the extension of an algebra map to the adic completion and its uniqueness; neither is in the file.
 
 ## Origin of the file
 

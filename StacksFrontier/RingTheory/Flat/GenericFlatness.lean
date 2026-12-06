@@ -1,5 +1,6 @@
 module
 
+public import StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.GenericFinitePresentation
 public import StacksFrontier.Algebra.Category.Ring.Epi.GenericFlatness.Locus
 public import Mathlib.RingTheory.LocalProperties.Reduced
 public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation

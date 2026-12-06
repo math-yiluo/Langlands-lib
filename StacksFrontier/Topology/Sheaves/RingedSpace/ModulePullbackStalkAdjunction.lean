@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Lie.OfAssociative
-public import StacksFrontier.Topology.Sheaves.Cohomology.KFlat.FlatModuleSheavesAndStalks.TorOneAndSkyscraper
+public import StacksFrontier.Topology.Sheaves.Cohomology.KFlat.FlatModuleSheavesAndStalks.FlatIffTorOne
 public import StacksFrontier.Topology.Sheaves.Functors.Module.SemilinearStalk
 public import StacksFrontier.Topology.Sheaves.Functors.Module.RingedSpace
 

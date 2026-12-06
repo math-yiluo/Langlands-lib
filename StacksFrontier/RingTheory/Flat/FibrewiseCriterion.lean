@@ -1,7 +1,7 @@
 module
 
 public import StacksFrontier.RingTheory.Depth.Nakayama
-public import Mathlib.RingTheory.AdicCompletion.Algebra
+public import StacksFrontier.RingTheory.Flat.Nilpotent
 public import StacksFrontier.RingTheory.Flat.LocalCriterionVariant.BaseChangeSquare
 import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.RingTheory.Flat.TowerLTensor

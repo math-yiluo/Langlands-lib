@@ -67,3 +67,25 @@ theorem Algebra.isNormalRing_of_smooth (R S : Type*) [CommRing R] [CommRing S] [
     (p := q)
   exact ⟨f, hf, IsNormalRing.of_etale (R := MvPolynomial (Fin n) R)
     (isNormalRing_mvPolynomial (Fin n) hR)⟩
+
+open scoped TensorProduct in
+/-- The base change of a normal ring `N` to a localization of a smooth `A`-algebra is normal:
+`N ⊗[A] C` is smooth over `N`, hence normal by `Algebra.isNormalRing_of_smooth`, and `N ⊗[A] B` is
+a localization of it. -/
+theorem Algebra.isNormalRing_tensorProduct_of_smooth_of_isLocalization (A N C B : Type*)
+    [CommRing A] [CommRing N] [CommRing C] [CommRing B] [Algebra A N] [Algebra A C] [Algebra A B]
+    [Algebra C B] [IsScalarTower A C B] [Algebra.Smooth A C] (hN : IsNormalRing N)
+    (S : Submonoid C) [IsLocalization S B] : IsNormalRing (N ⊗[A] B) := by
+  have : Algebra.Smooth N (N ⊗[A] C) := Algebra.Smooth.baseChange A C N
+  have hNC : IsNormalRing (N ⊗[A] C) := Algebra.isNormalRing_of_smooth N (N ⊗[A] C) hN
+  let F : (N ⊗[A] C) →ₐ[A] (N ⊗[A] B) :=
+    Algebra.TensorProduct.map (AlgHom.id A N) (IsScalarTower.toAlgHom A C B)
+  let _ : Algebra (N ⊗[A] C) (N ⊗[A] B) := F.toRingHom.toAlgebra
+  have : IsScalarTower N (N ⊗[A] C) (N ⊗[A] B) :=
+    IsScalarTower.of_algebraMap_eq fun n ↦ by simp [RingHom.algebraMap_toAlgebra, F]
+  have : IsLocalization (S.map (Algebra.TensorProduct.includeRight (R := A) (A := N)))
+      (N ⊗[A] B) :=
+    IsLocalization.tensorProduct_tensorProduct_right A N S B
+      (by ext c; simp [RingHom.algebraMap_toAlgebra, F])
+  exact hNC.isLocalization (S.map (Algebra.TensorProduct.includeRight (R := A) (A := N)))
+    (N ⊗[A] B)

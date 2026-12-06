@@ -48,6 +48,15 @@ class UniversalHomeomorphism {X Y : Scheme.{u}} (f : X ⟶ Y) : Prop where
   /-- Every base change of `f` is a homeomorphism on the underlying topological spaces. -/
   universally_isHomeomorph : (topologically @IsHomeomorph).universally f
 
+open CategoryTheory in
+/-- Universal homeomorphisms are stable under composition. -/
+theorem universalHomeomorphism_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (hf : UniversalHomeomorphism f) (hg : UniversalHomeomorphism g) :
+    UniversalHomeomorphism (f ≫ g) := by
+  have := topologically_isStableUnderComposition (P := @IsHomeomorph)
+    (fun _ _ hf hg => hg.comp hf)
+  exact ⟨MorphismProperty.comp_mem _ f g hf.1 hg.1⟩
+
 end AlgebraicGeometry
 
 end

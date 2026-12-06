@@ -1,16 +1,21 @@
-# Quasi-coherence is checked on affine opens
+# Locality and colimits of quasi-coherent modules
 
 Module `StacksFrontier.AlgebraicGeometry.AffineQcohPushforward.Colimits`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-One lemma on modules on a scheme.
+## Main results
 
-- `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_restrict_affineOpens`: a module `M` on a scheme `X` whose restriction to every affine open `V` (`(Scheme.Modules.restrictFunctor V.ι).obj M`) is quasi-coherent is quasi-coherent.
+In `Stacks.AlgebraicGeometry.QuasicoherentColimits`, `isQuasicoherent_of_restrict_affineOpens` proves that a module is quasi-coherent if its restrictions to all affine opens are. The affine opens supply a cover, and quasi-coherence on each gives a presentation there.
 
-The affine opens cover `X` (`iSup_affineOpens_eq_top`); on each, the library's `AffinePushforward.nonempty_presentation_of_isoSpec` gives a presentation of the restriction from its quasi-coherence, and `AffinePushforward.isQuasicoherent_of_presentations` concludes.
+For a diagram of quasi-coherent modules on Spec R indexed by K, `isQuasicoherent_of_isColimit_spec` shows that the vertex of a colimit cocone in the category of all modules on Spec R is quasi-coherent. It assumes K-shaped colimits in R-modules and represents the diagram by the tilde of an R-module diagram. The tilde functor preserves its colimit. The theorem `isQuasicoherent_of_isColimit_of_isoSpec` transports the result to a scheme isomorphic to a spectrum.
 
-## Watch for
+On any scheme, `isQuasicoherent_of_isColimit` uses that restriction to an affine open preserves colimits and quasi-coherence, then applies the affine-open criterion. It assumes K-shaped colimits in R-modules for every commutative ring R in the scheme universe. The same result is packaged as closure of the object property under K-shaped colimits (`isClosedUnderColimitsOfShape`) and as `isQuasicoherent_colimit` for a diagram with an existing colimit. The instances `isQuasicoherent_cokernel` and `isQuasicoherent_sigma` specialize to cokernels and to coproducts indexed by a type in the scheme universe.
 
-- The module docstring announces that quasi-coherent modules are closed under colimits, with cokernels and coproducts as special cases. The file holds none of these, only the locality lemma above; the variable `K` and the hypothesis on colimits in module categories that it declares are not used.
+## Stacks Project tags
+
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [01ID](https://stacks.math.columbia.edu/tag/01ID) | `isQuasicoherent_of_isColimit_spec` | colimits |
+| [01ID](https://stacks.math.columbia.edu/tag/01ID) | `isQuasicoherent_sigma` | direct sums |
 
 ## Origin of the file
 
@@ -18,7 +23,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 9 declarations of the source file 1 are kept. The 8 left out are not needed by the results for which the extract is made: `Stacks.AlgebraicGeometry.QuasicoherentColimits.isClosedUnderColimitsOfShape`, `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_cokernel`, `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_colimit`, `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_isColimit`, `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_isColimit_of_isoSpec`, `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_of_isColimit_spec`, `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_restrictFunctor_obj_of_isColimit`, `Stacks.AlgebraicGeometry.QuasicoherentColimits.isQuasicoherent_sigma`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

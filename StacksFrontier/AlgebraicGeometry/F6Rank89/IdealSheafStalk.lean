@@ -3,57 +3,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import Mathlib.AlgebraicGeometry.Morphisms.Preimmersion
 public import Mathlib.AlgebraicGeometry.ResidueField
-public import Mathlib.Algebra.AffineMonoid.UniqueSums
-public import Mathlib.Algebra.Category.ModuleCat.Biproducts
-public import Mathlib.Algebra.Category.Ring.FinitePresentation
-public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
-public import Mathlib.Algebra.Homology.DerivedCategory.TStructure
-public import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
-public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
-public import Mathlib.Algebra.Homology.Monoidal
-public import Mathlib.Algebra.Module.LocalizedModule.Away
-public import Mathlib.Algebra.Module.StablyFree.FreeOfInvertible
-public import Mathlib.Algebra.Module.Torsion.PrimaryComponent
-public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
-public import Mathlib.CategoryTheory.Abelian.Projective.Extend
-public import Mathlib.CategoryTheory.Sites.LocalSite
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-public import Mathlib.LinearAlgebra.Dual.BaseChange
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Product
-public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.LinearAlgebra.Matrix.Rank
-public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
-public import Mathlib.Order.Interval.Finset.Box
-public import Mathlib.RingTheory.Finiteness.Lattice
-public import Mathlib.RingTheory.Flat.CategoryTheory
-public import Mathlib.RingTheory.Ideal.UFD
-public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Square
-public import Mathlib.RingTheory.Smooth.Quotient
-public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.FinitePresentationPullback
-public import StacksFrontier.Algebra.Homology.ProjectiveDimension
-public import StacksFrontier.AlgebraicGeometry.Divisors.Meromorphic.AffineSections
-public import StacksFrontier.AlgebraicGeometry.Modules.TildeFiniteness
-public import StacksFrontier.AlgebraicGeometry.Morphisms.CohenMacaulay.LocalRing
-public import StacksFrontier.AlgebraicGeometry.Morphisms.Dominant.IntegralSchemes
-public import StacksFrontier.AlgebraicGeometry.Morphisms.FibreDimension.Comparison
-public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentationPoint
-public import StacksFrontier.AlgebraicGeometry.Properties.Dimension
-public import StacksFrontier.AlgebraicGeometry.Properties.NoetherianClosedPoints
-public import StacksFrontier.AlgebraicGeometry.Properties.ReducedClosedSubscheme
-public import StacksFrontier.AlgebraicGeometry.Properties.Serre
-public import StacksFrontier.AlgebraicGeometry.Scheme.QuasiCoherent.AffineTilde
-public import StacksFrontier.FieldTheory.Separable.PerfectField
-public import StacksFrontier.RingTheory.CohenMacaulay.FieldExtension
-public import StacksFrontier.RingTheory.FinitePresentation.FiniteTypeDescent
-public import StacksFrontier.RingTheory.Flat.FaithfullyFlat.Descent
-public import StacksFrontier.RingTheory.Flat.ShortExact
-public import StacksFrontier.RingTheory.Ideal.AssociatedPrime.FlatBaseChange
-public import StacksFrontier.RingTheory.Ideal.Over.HeightOne
-public import StacksFrontier.RingTheory.RegularLocalRing.FlatLocalHom
-public import StacksFrontier.RingTheory.Serre.Defs
-public import StacksFrontier.RingTheory.Smooth.LocusBaseChange
-public import StacksFrontier.Topology.Sheaves.Modules.FiniteType
+public import StacksFrontier.AlgebraicGeometry.Divisors.FittingIdeals.Basic
+public import StacksFrontier.AlgebraicGeometry.Properties.RegularCharacterization
+public import StacksFrontier.AlgebraicGeometry.Properties.RegularLocus
 public import StacksFrontier.AlgebraicGeometry.Pullback.StalkFromSpecStalk
 
 set_option autoImplicit false
@@ -126,9 +78,98 @@ universe u
 
 namespace AlgebraicGeometry
 
+/-- If a monomorphism `f` is factored by `g`, then the base change of `f` along `g`'s target
+map is an isomorphism. -/
+theorem isIso_pullback_snd_of_factorization {C : Type*} [Category C] [HasPullbacks C]
+    {A B T : C} (f : A ⟶ T) [Mono f] (g : B ⟶ T) (h : B ⟶ A) (hh : h ≫ f = g) :
+    IsIso (pullback.snd f g) := by
+  let i : B ⟶ pullback f g := pullback.lift h (𝟙 B) (by simpa using hh)
+  refine ⟨⟨i, ?_, ?_⟩⟩
+  · apply pullback.hom_ext
+    · apply (cancel_mono f).1
+      simp only [i, Category.assoc, pullback.lift_fst_assoc, hh,
+        ← pullback.condition, Category.id_comp]
+    · simp only [i, Category.assoc, pullback.lift_snd, Category.comp_id,
+        Category.id_comp]
+  · exact pullback.lift_snd _ _ _
+
 namespace IdealSheafData
 
+/-- The stalk of an ideal sheaf is the unit ideal exactly at the points outside its support. -/
+theorem stalk_eq_top_iff_not_mem_support {X : Scheme.{u}} (I : X.IdealSheafData) (x : X) :
+    stalk I x = ⊤ ↔ x ∉ I.support := by
+  have hle : stalk I x ≤ IsLocalRing.maximalIdeal (X.presheaf.stalk x) ↔ x ∈ I.support := by
+    have key : ∀ (U : X.affineOpens) (hxU : x ∈ U.1) (s : Γ(X, U.1)),
+        (X.presheaf.germ U.1 x hxU).hom s ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) ↔
+          x ∉ X.basicOpen s := fun U hxU s ↦ by
+      rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, Scheme.mem_basicOpen X s x hxU]
+    simp only [stalk, iSup_le_iff, Scheme.IdealSheafData.mem_support_iff, Scheme.mem_zeroLocus_iff]
+    constructor
+    · intro h U s hs
+      by_cases hxU : x ∈ U.1
+      · exact (key U hxU s).mp (h U hxU (Ideal.mem_map_of_mem _ hs))
+      · exact fun hbasic ↦ hxU (X.basicOpen_le s hbasic)
+    · intro h U hx
+      rw [Ideal.map_le_iff_le_comap]
+      exact fun s hs ↦ (key U hx s).mpr (h U s hs)
+  rw [← hle]
+  refine ⟨fun h hle' ↦ ?_, fun h ↦ not_not.mp fun hne ↦ h (IsLocalRing.le_maximalIdeal hne)⟩
+  rw [h, top_le_iff] at hle'
+  exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top hle'
+
 end IdealSheafData
+
+/-- The ideal sheaf of a reduced closed point is the kernel of the canonical morphism from the
+spectrum of its residue field. -/
+theorem vanishingIdeal_singleton_eq_ker {X : Scheme.{u}} (x : X)
+    (hx : IsClosed ({x} : Set X)) :
+    Scheme.IdealSheafData.vanishingIdeal (⟨{x}, hx⟩ : Closeds X) =
+      (X.fromSpecResidueField x).ker := by
+  have hT : (⟨{x}, hx⟩ : Closeds X) =
+      .closure ((X.fromSpecResidueField x) '' (⊤ : Closeds (Spec (X.residueField x)))) := by
+    apply SetLike.coe_injective
+    simp
+  rw [hT, ← Scheme.IdealSheafData.map_vanishingIdeal]
+  simp [Scheme.nilradical_eq_bot]
+
+/-- On an affine open containing it, the ideal of a reduced closed point is the prime ideal
+corresponding to that point. -/
+theorem vanishingIdeal_singleton_ideal {X : Scheme.{u}} (x : X) (hx : IsClosed ({x} : Set X))
+    (U : X.affineOpens) (hxU : x ∈ U.1) :
+    (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩).ideal U =
+      (U.2.primeIdealOf ⟨x, hxU⟩).asIdeal := by
+  have : IsOpenImmersion U.2.fromSpec := U.2.isOpenImmersion_fromSpec
+  have hpre : U.2.fromSpec.base ⁻¹' ({x} : Set X) = {U.2.primeIdealOf ⟨x, hxU⟩} := by
+    ext p
+    change U.2.fromSpec.base p = x ↔ p = U.2.primeIdealOf ⟨x, hxU⟩
+    constructor
+    · intro hp
+      apply U.2.fromSpec.isOpenEmbedding.injective
+      exact hp.trans (U.2.fromSpec_primeIdealOf ⟨x, hxU⟩).symm
+    · rintro rfl
+      exact U.2.fromSpec_primeIdealOf ⟨x, hxU⟩
+  rw [Scheme.IdealSheafData.vanishingIdeal_ideal]
+  exact (congrArg PrimeSpectrum.vanishingIdeal hpre).trans
+    (PrimeSpectrum.vanishingIdeal_singleton _)
+
+/-- The stalk at a reduced closed point of its own ideal sheaf is the maximal ideal of the local
+ring there. -/
+theorem IdealSheafData.stalk_vanishingIdeal_singleton {X : Scheme.{u}} (x : X)
+    (hx : IsClosed ({x} : Set X)) :
+    IdealSheafData.stalk (Scheme.IdealSheafData.vanishingIdeal ⟨{x}, hx⟩) x =
+      IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
+  have hxU : x ∈ (⟨(X.affineCover.f (X.affineCover.idx x)).opensRange,
+      isAffineOpen_opensRange _⟩ : X.affineOpens).1 := X.affineCover.covers x
+  rw [IdealSheafData.stalk_eq_map_germ _ _ _ hxU, vanishingIdeal_singleton_ideal x hx _ hxU]
+  let : Algebra Γ(X, (X.affineCover.f (X.affineCover.idx x)).opensRange)
+      (X.presheaf.stalk x) :=
+    (X.presheaf.germ (X.affineCover.f (X.affineCover.idx x)).opensRange x hxU).hom.toAlgebra
+  have : IsLocalization.AtPrime (X.presheaf.stalk x)
+      ((isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x))).primeIdealOf
+        ⟨x, hxU⟩).asIdeal :=
+    (isAffineOpen_opensRange (X.affineCover.f (X.affineCover.idx x))).isLocalization_stalk
+      ⟨x, hxU⟩
+  exact IsLocalization.AtPrime.map_eq_maximalIdeal _ _
 
 /-- A flat preimmersion induces isomorphisms on local rings: the induced map is surjective
 because the morphism is a preimmersion, and injective because a flat local homomorphism is
@@ -148,6 +189,21 @@ theorem isIso_stalkMap_of_flat_preimmersion {X Y : Scheme.{u}} (f : X ⟶ Y) [Fl
     FaithfulSMul.algebraMap_injective _ _
   have hsurj : Function.Surjective (f.stalkMap x).hom := Scheme.Hom.stalkMap_surjective f x
   exact (ConcreteCategory.isIso_iff_bijective (f.stalkMap x)).mpr ⟨hinj, hsurj⟩
+
+/-- A locally Noetherian scheme all of whose local rings are regular is regular. -/
+theorem isRegular_of_stalks {X : Scheme.{u}} [IsLocallyNoetherian X]
+    (h : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)) : StacksIsRegular X := by
+  have he : StacksIsRegular X ↔ IsLocallyNoetherian X ∧
+      ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x) := (isRegular_tfae X).out 1 2
+  exact he.mpr ⟨inferInstance, h⟩
+
+/-- Regularity of a locally Noetherian scheme transports along an isomorphism. -/
+theorem isRegular_of_iso {X Y : Scheme.{u}} [IsLocallyNoetherian X] (e : X ≅ Y)
+    (hY : StacksIsRegular Y) : StacksIsRegular X := by
+  apply isRegular_of_stalks
+  intro x
+  have := AlgebraicGeometry.StacksIsRegular.isRegularLocalRing_stalk hY (e.hom x)
+  exact IsRegularLocalRing.of_ringEquiv (asIso (e.hom.stalkMap x)).commRingCatIsoToRingEquiv
 
 end AlgebraicGeometry
 

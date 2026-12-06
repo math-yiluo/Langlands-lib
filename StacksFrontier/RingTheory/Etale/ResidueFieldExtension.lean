@@ -97,6 +97,157 @@ namespace Stacks.Etale.ResidueFieldRealization
 
 open Polynomial
 
+/-- The derivative companion of `Polynomial.scaleRoots_eval_mul`: rescaling the root of
+`p.scaleRoots c` back by `c` rescales the derivative by `c ^ (p.natDegree - 1)`. -/
+public lemma scaleRoots_aeval_derivative_mul {K : Type*} [CommRing K] {L : Type*} [CommRing L]
+    [Algebra K L] (p : K[X]) (c : K) (x : L) :
+    aeval (algebraMap K L c * x) (derivative (p.scaleRoots c)) =
+      algebraMap K L (c ^ (p.natDegree - 1)) * aeval x (derivative p) := by
+  have hs : (p.scaleRoots c).natDegree = p.natDegree := natDegree_scaleRoots p c
+  rcases Nat.eq_zero_or_pos p.natDegree with hn | hn
+  · simp [derivative_of_natDegree_zero hn, derivative_of_natDegree_zero (hs.trans hn)]
+  · set n := p.natDegree with hnd
+    have hd : ∀ q : K[X], q.natDegree = n → (derivative q).natDegree < n := fun q hq =>
+      hq ▸ natDegree_derivative_lt (by omega)
+    have hd1 := hd _ hs
+    have hd2 := hd p rfl
+    rw [aeval_eq_sum_range' hd1, aeval_eq_sum_range' hd2, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [Finset.mem_range] at hi
+    rw [coeff_derivative, coeff_derivative, coeff_scaleRoots, Algebra.smul_def, Algebra.smul_def,
+      mul_pow, ← map_pow]
+    simp only [← mul_assoc, ← map_mul]
+    congr 2
+    have h : p.natDegree - (i + 1) + i = n - 1 := by omega
+    rw [← h]
+    ring
+
+/-- Clearing denominators in a monic polynomial over a fraction field: for `q` monic over
+`K = Frac A` there is a unit `c` of `K` such that all the coefficients of `q.scaleRoots c`,
+namely `c ^ (q.natDegree - i) * q.coeff i`, come from `A`. -/
+public lemma exists_isUnit_and_scaleRoots_mem_lifts {A K : Type*} [CommRing A] [Field K]
+    [Algebra A K] [IsFractionRing A K] {q : K[X]} (hq : q.Monic) :
+    ∃ c : K, IsUnit c ∧ q.scaleRoots c ∈ Polynomial.lifts (algebraMap A K) := by
+  obtain ⟨b, hb⟩ := IsLocalization.exist_integer_multiples (S := K) (nonZeroDivisors A)
+    (Finset.range q.natDegree) (fun i => q.coeff i)
+  refine ⟨algebraMap A K b, IsLocalization.map_units K b, ?_⟩
+  rw [Polynomial.lifts_iff_coeff_lifts]
+  intro i
+  change _ ∈ (algebraMap A K).range
+  rw [coeff_scaleRoots]
+  rcases lt_trichotomy i q.natDegree with hi | hi | hi
+  · obtain ⟨a, ha⟩ := hb i (Finset.mem_range.mpr hi)
+    obtain ⟨m, hm⟩ : ∃ m, q.natDegree - i = m + 1 := ⟨q.natDegree - i - 1, by omega⟩
+    have key : q.coeff i * algebraMap A K b ^ (q.natDegree - i)
+        = algebraMap A K b ^ m * algebraMap A K a := by
+      rw [ha, Algebra.smul_def, hm]; ring
+    have hb' : algebraMap A K b ∈ (algebraMap A K).range := ⟨b, rfl⟩
+    have ha' : algebraMap A K a ∈ (algebraMap A K).range := ⟨a, rfl⟩
+    rw [key]
+    exact mul_mem (pow_mem hb' _) ha'
+  · subst hi
+    simp only [Nat.sub_self, pow_zero, mul_one]
+    rw [show q.coeff q.natDegree = 1 from hq]
+    exact one_mem _
+  · rw [Polynomial.coeff_eq_zero_of_natDegree_lt hi, zero_mul]
+    exact zero_mem _
+
+/-- The polynomial data the source extracts from a finite separable extension `L/κ(p)`: a monic
+`f ∈ R[X]` and a primitive element `β` of `L` over `κ(p)` which is a root of `f` at which the
+derivative of `f` is invertible. -/
+public lemma exists_monic_aeval_eq_zero_and_adjoin_eq_top {R : Type u} [CommRing R] (p : Ideal R)
+    [p.IsPrime] (L : Type v) [Field L] [Algebra p.ResidueField L]
+    [Module.Finite p.ResidueField L] [Algebra.IsSeparable p.ResidueField L] [Algebra R L]
+    [IsScalarTower R p.ResidueField L] :
+    ∃ (f : R[X]) (β : L), f.Monic ∧ aeval β f = 0 ∧ IsUnit (aeval β (derivative f)) ∧
+      IntermediateField.adjoin p.ResidueField {β} = ⊤ := by
+  obtain ⟨α, hα⟩ := Field.exists_primitive_element p.ResidueField L
+  have hmon : (minpoly p.ResidueField α).Monic :=
+    minpoly.monic (Algebra.IsIntegral.isIntegral α)
+  obtain ⟨c, hc, hlifts⟩ := exists_isUnit_and_scaleRoots_mem_lifts
+    (A := R ⧸ p) (K := p.ResidueField) hmon
+  have hlifts' : (minpoly p.ResidueField α).scaleRoots c ∈
+      Polynomial.lifts (algebraMap R p.ResidueField) := by
+    rw [Polynomial.lifts_iff_coeff_lifts] at hlifts ⊢
+    intro i
+    obtain ⟨a, ha⟩ := hlifts i
+    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective a
+    exact ⟨r, by rw [← ha, Ideal.algebraMap_quotient_residueField_mk]⟩
+  obtain ⟨f, hfmap, -, hfmonic⟩ :=
+    Polynomial.lifts_and_degree_eq_and_monic hlifts' ((monic_scaleRoots_iff c).mpr hmon)
+  refine ⟨f, algebraMap p.ResidueField L c * α, hfmonic, ?_, ?_, ?_⟩
+  · rw [← Polynomial.aeval_map_algebraMap p.ResidueField, hfmap]
+    exact scaleRoots_aeval_eq_zero (minpoly.aeval p.ResidueField α)
+  · rw [← Polynomial.aeval_map_algebraMap p.ResidueField, ← Polynomial.derivative_map, hfmap,
+      scaleRoots_aeval_derivative_mul]
+    refine IsUnit.mul ((hc.pow _).map (algebraMap p.ResidueField L)) ?_
+    obtain ⟨u, v, huv⟩ : IsCoprime (minpoly p.ResidueField α)
+        (derivative (minpoly p.ResidueField α)) := Algebra.IsSeparable.isSeparable _ α
+    have h1 := congrArg (Polynomial.aeval (R := p.ResidueField) α) huv
+    simp only [map_add, map_mul, map_one, minpoly.aeval, mul_zero, zero_add] at h1
+    exact isUnit_iff_exists_inv.mpr ⟨aeval α v, by rw [mul_comm]; exact h1⟩
+  · refine top_le_iff.mp ?_
+    rw [← hα, IntermediateField.adjoin_simple_le_iff]
+    have hmem : algebraMap p.ResidueField L c⁻¹ * (algebraMap p.ResidueField L c * α) ∈
+        IntermediateField.adjoin p.ResidueField {algebraMap p.ResidueField L c * α} :=
+      mul_mem (IntermediateField.algebraMap_mem _ _)
+        (IntermediateField.mem_adjoin_simple_self _ _)
+    rwa [← mul_assoc, ← map_mul, inv_mul_cancel₀ hc.ne_zero, map_one, one_mul] at hmem
+
+/-- **A finite separable extension of a residue field is realized by an étale algebra.** For a
+prime `p` of `R` and a finite separable extension `L` of `κ(p)`, there are an étale `R`-algebra
+`R'`, a prime `p'` of `R'` lying over `p` and an isomorphism `κ(p') ≃ L` of extensions of
+`κ(p)`. -/
+public theorem solution {R : Type u} [CommRing R] (p : Ideal R)
+    [p.IsPrime] (L : Type v) [Field L] [Algebra p.ResidueField L]
+    [Module.Finite p.ResidueField L] [Algebra.IsSeparable p.ResidueField L] :
+    ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R') (_ : Algebra.Etale R R')
+      (p' : Ideal R') (_ : p'.IsPrime) (_ : p'.LiesOver p) (e : p'.ResidueField ≃+* L),
+      (e : p'.ResidueField →+* L).comp
+        (Ideal.ResidueField.map p p' (algebraMap R R') (p'.over_def p)) =
+          algebraMap p.ResidueField L := by
+  let _ : Algebra R L :=
+    ((algebraMap p.ResidueField L).comp (algebraMap R p.ResidueField)).toAlgebra
+  have : IsScalarTower R p.ResidueField L := .of_algebraMap_eq' rfl
+  obtain ⟨f, β, hfmon, hf0, hfu, hβ⟩ := exists_monic_aeval_eq_zero_and_adjoin_eq_top p L
+  let P : StandardEtalePair R := ⟨f, hfmon, derivative f, ⟨1, 0, 1, by ring⟩⟩
+  have hmap : P.HasMap β := ⟨hf0, hfu⟩
+  let ψ : P.Ring →+* L := (P.lift β hmap : P.Ring →ₐ[R] L).toRingHom
+  have hψalg : ∀ r : R, ψ (algebraMap R P.Ring r) = algebraMap R L r := (P.lift β hmap).commutes
+  set p' : Ideal P.Ring := RingHom.ker ψ with hp'def
+  have hp'prime : p'.IsPrime := RingHom.ker_isPrime ψ
+  have hkerRL : RingHom.ker (algebraMap R L) = p := by
+    ext x
+    rw [RingHom.mem_ker, IsScalarTower.algebraMap_apply R p.ResidueField L,
+      map_eq_zero_iff _ (algebraMap p.ResidueField L).injective,
+      Ideal.algebraMap_residueField_eq_zero]
+  have hlo : p'.LiesOver p := ⟨by
+    rw [Ideal.under_def, hp'def, RingHom.comap_ker, ← hkerRL]
+    congr 1
+    exact (RingHom.ext hψalg).symm⟩
+  let e0 : p'.ResidueField →+* L := IsFractionRing.lift (RingHom.kerLift_injective ψ)
+  have he0 : ∀ y : P.Ring, e0 (algebraMap P.Ring p'.ResidueField y) = ψ y := by
+    intro y
+    rw [← Ideal.algebraMap_quotient_residueField_mk p' y]
+    exact (IsFractionRing.lift_algebraMap _ _).trans (RingHom.kerLift_mk ψ y)
+  have heq : e0.comp (Ideal.ResidueField.map p p' (algebraMap R P.Ring) (p'.over_def p)) =
+      algebraMap p.ResidueField L := by
+    refine IsLocalization.ringHom_ext (nonZeroDivisors (R ⧸ p)) ?_
+    ext r
+    simp only [RingHom.comp_apply, Ideal.algebraMap_quotient_residueField_mk,
+      Ideal.ResidueField.map_algebraMap, he0, hψalg]
+    rw [IsScalarTower.algebraMap_apply R p.ResidueField L]
+  have hsurj : Function.Surjective e0 := by
+    have hmem : ∀ x : p.ResidueField, algebraMap p.ResidueField L x ∈ e0.fieldRange := fun x =>
+      ⟨_, by rw [← RingHom.comp_apply, heq]⟩
+    have hle : (⊤ : IntermediateField p.ResidueField L) ≤
+        (e0.fieldRange).toIntermediateField hmem := by
+      rw [← hβ, IntermediateField.adjoin_simple_le_iff]
+      exact ⟨algebraMap P.Ring p'.ResidueField P.X, (he0 _).trans (P.lift_X β hmap)⟩
+    exact fun y => RingHom.mem_fieldRange.mp (hle IntermediateField.mem_top)
+  exact ⟨P.Ring, inferInstance, inferInstance, inferInstance, p', hp'prime, hlo,
+    RingEquiv.ofBijective e0 ⟨e0.injective, hsurj⟩, heq⟩
+
 end Stacks.Etale.ResidueFieldRealization
 
 /-!
@@ -183,6 +334,24 @@ Faithfulness to [StacksProject 00UD]:
 @[expose] public section
 
 namespace Algebra
+
+/-- **Stacks 00UD.** Let `R` be a ring, `p` a prime of `R` and `L/κ(p)` a finite separable field
+extension. Then there are an étale ring map `R → R'` and a prime `p'` of `R'` lying over `p`
+together with an isomorphism `κ(p') ≃ L` of extensions of `κ(p)`, i.e. one carrying the canonical
+map `κ(p) → κ(p')` induced by `R → R'` to the structure map `κ(p) → L`. -/
+@[stacks 00UD "The isomorphism of extensions `κ(p')/κ(p) ≅ κ(p) ⊂ L` is pinned as a ring
+isomorphism `e : κ(p') ≃+* L` with `e ∘ Ideal.ResidueField.map p p' (algebraMap R R') = algebraMap
+κ(p) L`. Only `Algebra.Etale R R'` is asserted, as in the source's statement; that `R'` may be
+taken standard étale is Proposition 00UE. See the module docstring."]
+public theorem exists_etale_liesOver_residueFieldRingEquiv {R : Type u} [CommRing R] (p : Ideal R)
+    [p.IsPrime] (L : Type v) [Field L] [Algebra p.ResidueField L]
+    [Module.Finite p.ResidueField L] [Algebra.IsSeparable p.ResidueField L] :
+    ∃ (R' : Type u) (_ : CommRing R') (_ : Algebra R R') (_ : Algebra.Etale R R')
+      (p' : Ideal R') (_ : p'.IsPrime) (_ : p'.LiesOver p) (e : p'.ResidueField ≃+* L),
+      (e : p'.ResidueField →+* L).comp
+        (Ideal.ResidueField.map p p' (algebraMap R R') (p'.over_def p)) =
+          algebraMap p.ResidueField L :=
+            by apply Stacks.Etale.ResidueFieldRealization.solution
 
 end Algebra
 

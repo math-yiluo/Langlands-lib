@@ -107,6 +107,23 @@ theorem fiberDimensionAt_eq_relativeDimensionAt_chart {X S : Scheme.{u}}
   rw [hq] at h1
   exact h1.trans ((congrArg D hcomp.symm).trans (h3.trans h4))
 
+/-- The local dimension of a fibre is unchanged along a commuting square of open immersions. -/
+theorem fiberDimensionAt_eq_of_open_square {P X Y' Y : Scheme.{u}}
+    (j : P ⟶ X) (f : X ⟶ Y) (g : P ⟶ Y') (i : Y' ⟶ Y)
+    [IsOpenImmersion j] [IsOpenImmersion i] (h : j ≫ f = g ≫ i) (x : P) :
+    stacksTopologicalKrullDimAt (g.fiber (g x)) (g.asFiber x) =
+      stacksTopologicalKrullDimAt (f.fiber (f (j x))) (f.asFiber (j x)) := by
+  have H : g ⁻¹' {g x} = j ⁻¹' (f ⁻¹' {f (j x)}) := by
+    ext a
+    simp only [Set.mem_preimage, Set.mem_singleton_iff]
+    have hc (z : P) : f (j z) = i (g z) := by
+      simpa only [← Scheme.Hom.comp_apply] using congrArg (fun k : P ⟶ Y ↦ k z) h
+    exact ⟨fun ha ↦ (hc a).trans ((congrArg i ha).trans (hc x).symm),
+      fun ha ↦ i.isOpenEmbedding.injective ((hc a).symm.trans (ha.trans (hc x)))⟩
+  rw [topologicalKrullDimAt_fiber_eq, topologicalKrullDimAt_fiber_eq]
+  exact (topologicalKrullDimAt_setCongr H x rfl rfl).trans
+    ((j.isOpenEmbedding.restrictPreimage (f ⁻¹' {f (j x)})).topologicalKrullDimAt_eq ⟨x, rfl⟩).symm
+
 end AlgebraicGeometry
 
 end

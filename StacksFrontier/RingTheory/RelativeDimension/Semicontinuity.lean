@@ -2,7 +2,7 @@ module
 
 public import StacksFrontier.RingTheory.QuasiFinite.AffineSpaceDimension
 import StacksFrontier.RingTheory.RelativeDimension.QuasiFinite
-public import StacksFrontier.RingTheory.Spectrum.Prime.LocalDimension
+public import StacksFrontier.RingTheory.RelativeDimension.BaseChange
 public import StacksFrontier.Topology.Dimension.LocalKrullDim
 public import Mathlib.RingTheory.RingHom.QuasiFinite
 public import StacksFrontier.RingTheory.RelativeDimension.QuasiFiniteAffineSpace

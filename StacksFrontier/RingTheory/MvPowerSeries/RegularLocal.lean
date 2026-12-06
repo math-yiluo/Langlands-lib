@@ -85,4 +85,17 @@ public theorem span_X_eq_ker_constantCoeff (R : Type*) [CommRing R] (n : ℕ) :
         (Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨0, rfl⟩))
 end MvPowerSeries
 
+/-- Adjoining `n` formal variables raises the Krull dimension by at least `n`. -/
+public theorem ringKrullDim_add_le_mvPowerSeries (R : Type*) [CommRing R] (n : ℕ) :
+    ringKrullDim R + n ≤ ringKrullDim (MvPowerSeries (Fin n) R) := by
+  induction n with
+  | zero =>
+      simpa using (ringKrullDim_eq_of_ringEquiv
+        (MvPowerSeries.isEmptyEquiv (Fin 0) R).toRingEquiv).ge
+  | succ n ih =>
+      rw [ringKrullDim_eq_of_ringEquiv (MvPowerSeries.finSuccEquiv R n).toRingEquiv]
+      simpa only [Nat.cast_add, Nat.cast_one, ← add_assoc] using
+        (add_le_add ih (le_refl (1 : WithBot ℕ∞))).trans
+          (ringKrullDim_succ_le_ringKrullDim_powerseries (R := MvPowerSeries (Fin n) R))
+
 end

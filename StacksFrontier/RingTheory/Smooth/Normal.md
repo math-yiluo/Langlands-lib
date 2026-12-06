@@ -11,7 +11,9 @@ Locally a smooth algebra is standard étale over a polynomial ring, and both ste
 
 The library’s `IsNormalRing` requires each prime localization to be an integrally closed domain. This allows rings with several components.
 
-References include Tag 033C, Tag 00H1 for polynomial rings, Tag 00GV for normality, and SGA 1 II 3.1 for ascent from the base.
+References include Tag 033C, Tag 00H1 for polynomial rings, Tag 00GV for normality.
+
+`Algebra.isNormalRing_tensorProduct_of_smooth_of_isLocalization` adds a base-change application. For a normal A-algebra N and a localization B of a smooth A-algebra C, `N ⊗[A] B` is normal. First `N ⊗[A] C` is smooth over N and hence normal; the tensor product with B is a localization of that normal ring.
 
 ## Stacks Project tags
 
@@ -31,8 +33,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 3 declarations of the source file 2 are kept. The 1 left out are not needed by the results for which the extract is made: `Algebra.isNormalRing_tensorProduct_of_smooth_of_isLocalization`.
-- 1 command that is not a declaration is left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

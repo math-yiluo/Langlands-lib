@@ -2,21 +2,16 @@
 
 Module `StacksFrontier.AlgebraicGeometry.NagataNormalization.FiniteType`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-The Nagata property passes from the base to the source of a locally finite type morphism.
+If `f : X → S` is locally of finite type and S is Nagata, then X is Nagata (`AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType`). Choose a Nagata affine neighbourhood of each image point and an affine neighbourhood of the source point inside its inverse image. The latter's ring is of finite type over the former's, hence Nagata by the finite-type stability of Nagata rings.
 
-`AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType` gives `IsNagataScheme X` for `f : X ⟶ S` locally of finite type with `S` Nagata.
-
-The proof chooses a Nagata affine open near each image point and an affine neighbourhood of the source point over it. The induced map of sections is of finite type, so the ring-level Nagata theorem `isNagataRing_tfae` applies.
-
-The module docstring also announces the spectrum of a field and schemes locally of finite type over a field; those results are not in this file.
-
-The result is the Nagata case of Tag 035A. A further reference is EGA IV 7.7.2.
+`AlgebraicGeometry.isNagataScheme_spec_of_field` gives the Nagata property for the spectrum of a field, from the property for fields as rings. Combining these two statements, a scheme locally of finite type over any field is Nagata (`AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType_over_field`).
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [035A](https://stacks.math.columbia.edu/tag/035A) | `isNagataScheme_of_locallyOfFiniteType` | nagata |
+| [035B](https://stacks.math.columbia.edu/tag/035B) | `isNagataScheme_of_locallyOfFiniteType_over_field` | field |
 
 ## References to EGA and SGA
 
@@ -30,7 +25,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 3 declarations of the source file 1 are kept. The 2 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isNagataScheme_of_locallyOfFiniteType_over_field`, `AlgebraicGeometry.isNagataScheme_spec_of_field`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

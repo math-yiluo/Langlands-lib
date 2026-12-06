@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.AlgebraicGeometry.NagataNormalization.LocalProperty
+public import StacksFrontier.RingTheory.Nagata.Examples
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -63,6 +64,20 @@ theorem isNagataScheme_of_locallyOfFiniteType {X S : Scheme.{u}} (f : X ⟶ S)
       [Algebra.FiniteType Γ(S, U.1) T], StacksIsNagataRing T :=
     ((isNagataRing_tfae (R := Γ(S, U.1))).out 1 2).mp hU
   exact h Γ(X, V)
+
+/-- The spectrum of a field is a Nagata scheme, a field being a Nagata ring (Tag 0335). -/
+theorem isNagataScheme_spec_of_field (k : Type u) [Field k] :
+    IsNagataScheme (Spec (.of k)) := fun _ =>
+  ⟨⟨⊤, isAffineOpen_top _⟩, Set.mem_univ _,
+    CommRing.isNagataRing_propertyIsLocal.of_ringEquiv
+      (Scheme.ΓSpecIso (.of k)).symm.commRingCatIsoToRingEquiv StacksIsNagataRing.of_field⟩
+
+/-- **Stacks Project, Tag 035B (field case).** A scheme locally of finite type over a field is
+Nagata. -/
+@[stacks 035B "field"]
+theorem isNagataScheme_of_locallyOfFiniteType_over_field (k : Type u) [Field k] {X : Scheme.{u}}
+    (f : X ⟶ Spec (.of k)) [LocallyOfFiniteType f] : IsNagataScheme X :=
+  isNagataScheme_of_locallyOfFiniteType f (isNagataScheme_spec_of_field k)
 
 end AlgebraicGeometry
 

@@ -54,6 +54,12 @@ the stalk at the image of `x` to the stalk at `x` is flat. -/
 public abbrev IsFlatAt {X Y : AlgebraicGeometry.RingedSpace.{u}} (f : X ⟶ Y) (x : X) :=
   (f.hom.stalkMap x).hom.Flat
 
+/-- A morphism of ringed spaces is flat if it is flat at every point of its
+source. -/
+@[stacks 02N3 "flat"]
+public abbrev IsFlat {X Y : AlgebraicGeometry.RingedSpace.{u}} (f : X ⟶ Y) : Prop :=
+  ∀ x, IsFlatAt f x
+
 /-- An `O_X`-module is flat over `Y` at `x : X` if its stalk at `x`, regarded
 as an `O_{Y,f(x)}`-module through the stalk map of `f`, is flat. -/
 @[stacks 08KT "part (1)"]

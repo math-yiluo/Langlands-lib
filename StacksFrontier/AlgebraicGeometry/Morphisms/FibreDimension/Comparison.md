@@ -10,7 +10,7 @@ The local topological Krull dimension in a fibre can be computed on any compatib
 
 These comparisons identify the scheme-theoretic fibre homeomorphically with the set-theoretic fibre. The source restriction gives an open subspace of the fibre, and an injective target map leaves the set-theoretic fibre equal.
 
-The module docstring also lists a comparison along a commuting square of open immersions, which the file does not contain.
+`fiberDimensionAt_eq_of_open_square` compares g : P ⟶ Y′ at x with f : X ⟶ Y at j(x) when the horizontal maps j : P ⟶ X and i : Y′ ⟶ Y are open immersions and j ≫ f = g ≫ i. The restricted open embedding on set-theoretic fibres preserves local dimension. No pullback hypothesis is required.
 
 ## Origin of the file
 
@@ -18,6 +18,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 7 declarations of the source file 6 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.fiberDimensionAt_eq_of_open_square`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

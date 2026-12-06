@@ -192,6 +192,102 @@ theorem iUnion_minimalPrimes_eq_zeroDivisors (R : Type*) [CommRing R] [IsReduced
 
 open PrimeSpectrum TopologicalSpace
 
+/-- For each point of an open subset of `PrimeSpectrum R`, there exists a basic open neighbourhood
+contained in that subset. -/
+private lemma exists_basicOpen_subset_of_mem_open {R : Type*} [CommSemiring R]
+    (W : Opens (PrimeSpectrum R)) (x : PrimeSpectrum R) (hx : x ∈ (W : Set (PrimeSpectrum R))) :
+    ∃ r : R, x ∈ (PrimeSpectrum.basicOpen r : Set (PrimeSpectrum R)) ∧
+      (PrimeSpectrum.basicOpen r : Set (PrimeSpectrum R)) ⊆ (W : Set (PrimeSpectrum R)) := by
+  obtain ⟨v, ⟨r, rfl⟩, hxv, hvW⟩ :=
+    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hx W.isOpen
+  exact ⟨r, hxv, hvW⟩
+
+/-- A quasi-compact open set in `PrimeSpectrum R` is a finite union of basic opens. -/
+private lemma compact_open_eq_finset_basicOpens {R : Type*} [CommSemiring R]
+    (W : Opens (PrimeSpectrum R)) (hW : IsCompact (W : Set (PrimeSpectrum R))) :
+    ∃ s : Finset R,
+      (W : Set (PrimeSpectrum R)) =
+        ⋃ g ∈ s, (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum R)) := by
+  classical
+  let I : Type _ := {r : R // (PrimeSpectrum.basicOpen r : Set (PrimeSpectrum R)) ⊆
+                              (W : Set (PrimeSpectrum R))}
+  let U : I → Set (PrimeSpectrum R) := fun r =>
+    (PrimeSpectrum.basicOpen r.val : Set (PrimeSpectrum R))
+  have hW_sub : (W : Set (PrimeSpectrum R)) ⊆ ⋃ i, U i := fun x hx => by
+    obtain ⟨r, hxr, hrW⟩ := exists_basicOpen_subset_of_mem_open W x hx
+    exact Set.mem_iUnion.mpr ⟨⟨r, hrW⟩, hxr⟩
+  obtain ⟨t, ht⟩ :=
+    hW.elim_finite_subcover U (fun _ => PrimeSpectrum.isOpen_basicOpen) hW_sub
+  refine ⟨t.image (fun r : I => r.val), le_antisymm (fun x hx => ?_) (fun x hx => ?_)⟩
+  · obtain ⟨i, hi, hxi⟩ := Set.mem_iUnion₂.mp (ht hx)
+    exact Set.mem_iUnion₂.mpr ⟨i.val, Finset.mem_image.mpr ⟨i, hi, rfl⟩, hxi⟩
+  · obtain ⟨g, hg, hxg⟩ := Set.mem_iUnion₂.mp hx
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hg
+    exact i.property hxg
+
+/-- For any element `g` of a minimal prime `𝔭`, there exist `s ∉ 𝔭` and `k : ℕ` with
+`s * g ^ k = 0`. -/
+private lemma exists_mul_pow_eq_zero_of_mem_minimalPrimes
+    {R : Type*} [CommSemiring R] {𝔭 : Ideal R} (h𝔭min : 𝔭 ∈ minimalPrimes R)
+    {g : R} (hg : g ∈ 𝔭) :
+    ∃ (s : R) (k : ℕ), s ∉ 𝔭 ∧ s * g ^ k = 0 := by
+  have : 𝔭.IsPrime := h𝔭min.isPrime
+  set S := Localization.AtPrime 𝔭
+  have := krullDimLE_localization_atPrime_minimal R 𝔭 h𝔭min
+  have hg_max : algebraMap R S g ∈ IsLocalRing.maximalIdeal S :=
+    (IsLocalization.AtPrime.to_map_mem_maximal_iff S 𝔭 g).mpr hg
+  rw [(Ring.KrullDimLE.nilradical_eq_maximalIdeal S).symm, mem_nilradical] at hg_max
+  obtain ⟨n, hn⟩ := hg_max
+  rw [← map_pow, algebraMap_eq_zero_iff_atPrime] at hn
+  obtain ⟨⟨s, hs⟩, hsg⟩ := hn
+  exact ⟨s, n, hs, by simpa using hsg⟩
+
+/-- Given a minimal prime `𝔭` and a finite set `gs ⊆ 𝔭`, there is a single `f ∉ 𝔭` such that
+`basicOpen f` is disjoint from each `basicOpen g` for `g ∈ gs`. -/
+private lemma exists_disjoint_basicOpen_finset
+    {R : Type*} [CommSemiring R] {𝔭 : Ideal R} (h𝔭min : 𝔭 ∈ minimalPrimes R)
+    (gs : Finset R) (hgs : ∀ g ∈ gs, g ∈ 𝔭) :
+    ∃ f : R, f ∉ 𝔭 ∧
+      ∀ g ∈ gs,
+        (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) ∩
+          (PrimeSpectrum.basicOpen g : Set (PrimeSpectrum R)) = ∅ := by
+  classical
+  have := h𝔭min.isPrime
+  choose s k hs hsk using
+    fun g (hg : g ∈ gs) => exists_mul_pow_eq_zero_of_mem_minimalPrimes h𝔭min (hgs g hg)
+  refine ⟨∏ gh ∈ gs.attach, s gh.val gh.property, fun h => ?_, fun g hg => ?_⟩
+  · obtain ⟨gh, -, hgh⟩ := Ideal.IsPrime.prod_mem_iff.mp h
+    exact hs gh.val gh.property hgh
+  rw [← Opens.coe_inf, ← basicOpen_mul, Opens.coe_eq_empty, basicOpen_eq_bot_iff]
+  obtain ⟨c, hc⟩ := Finset.dvd_prod_of_mem (fun gh : gs => s gh.val gh.property)
+    (Finset.mem_attach gs ⟨g, hg⟩)
+  exact .mk _ (k g hg + 1) <| by
+    rw [hc, show (s g hg * c * g) ^ (k g hg + 1) =
+      s g hg * g ^ k g hg * (s g hg ^ k g hg * c ^ (k g hg + 1) * g) by ring, hsk g hg, zero_mul]
+
+/-- Let `𝔭` be a minimal prime of `R` and let `W ⊆ Spec R` be a quasi-compact open not containing
+`𝔭`. Then some `f ∉ 𝔭` has `D(f)` disjoint from `W`. -/
+@[stacks 00EV]
+theorem PrimeSpectrum.exists_disjoint_basicOpen_of_mem_minimalPrimes
+    {R : Type*} [CommSemiring R]
+    {𝔭 : Ideal R} (h𝔭min : 𝔭 ∈ minimalPrimes R)
+    {W : TopologicalSpace.Opens (PrimeSpectrum R)}
+    (hW : IsCompact (W : Set (PrimeSpectrum R)))
+    (h𝔭W : (⟨𝔭, h𝔭min.isPrime⟩ : PrimeSpectrum R) ∉ W) :
+    ∃ f ∉ 𝔭,
+      Disjoint (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R))
+        (W : Set (PrimeSpectrum R)) := by
+  obtain ⟨gs, hgs⟩ := compact_open_eq_finset_basicOpens W hW
+  have hg_in_𝔭 : ∀ g ∈ gs, g ∈ 𝔭 := fun g hg ↦ by
+    by_contra hgp
+    refine h𝔭W ?_
+    rw [← SetLike.mem_coe, hgs]
+    exact Set.mem_biUnion hg (by simpa [PrimeSpectrum.mem_basicOpen] using hgp)
+  obtain ⟨f, hf𝔭, hfdisj⟩ := exists_disjoint_basicOpen_finset h𝔭min gs hg_in_𝔭
+  refine ⟨f, hf𝔭, ?_⟩
+  rw [Set.disjoint_iff_inter_eq_empty, hgs, Set.inter_iUnion₂]
+  simpa using hfdisj
+
 /-! ## Nilpotency in the localization at a minimal prime -/
 
 open Ideal in

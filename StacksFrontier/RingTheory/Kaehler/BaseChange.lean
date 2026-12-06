@@ -82,6 +82,16 @@ injectivity of `mapBaseChange R A B`, and the first splits the surjection.
 
 @[expose] public section
 
+/-- Let `A → B` be a ring map, let `S ⊆ B` be a multiplicative subset and `Bₛ = S⁻¹B`. Then the
+canonical map `Ω_{B/A} → Ω_{Bₛ/A}` exhibits `Ω_{Bₛ/A}` as the localization `S⁻¹ Ω_{B/A}`. -/
+@[stacks 00RT "(2)"]
+theorem omega_localization_total
+    (A : Type*) [CommRing A] (B : Type*) [CommRing B] [Algebra A B]
+    (S : Submonoid B) (Bₛ : Type*) [CommRing Bₛ] [Algebra B Bₛ] [IsLocalization S Bₛ]
+    [Algebra A Bₛ] [IsScalarTower A B Bₛ] :
+    IsLocalizedModule S (KaehlerDifferential.map A A B Bₛ) :=
+  KaehlerDifferential.isLocalizedModule_map A B Bₛ S
+
 /-!
 ## Base change of the module of differentials
 

@@ -1,39 +1,7 @@
 module
 
 import StacksFrontier.RingTheory.Ideal.AssociatedPrime.Support
-import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.Algebra.Order.Floor.Extended
-public import Mathlib.Algebra.Order.Interval.Basic
-public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
-public import Mathlib.Analysis.SpecialFunctions.Bernstein
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-public import Mathlib.Combinatorics.Enumerative.DyckWord
-public import Mathlib.Combinatorics.SimpleGraph.Triangle.Removal
-public import Mathlib.Data.NNRat.Floor
-public import Mathlib.Data.Nat.Choose.Multinomial
-public import Mathlib.Geometry.Euclidean.Altitude
-public import Mathlib.NumberTheory.Chebyshev
-public import Mathlib.NumberTheory.Height.NumberField
-public import Mathlib.NumberTheory.Height.Projectivization
-public import Mathlib.NumberTheory.LucasLehmer
-public import Mathlib.NumberTheory.SelbergSieve
-public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.RingTheory.Radical.NatInt
-public import Mathlib.Tactic.Echelon.Zsqrtd
-public import Mathlib.Tactic.NormNum.Irrational
-public import Mathlib.Tactic.NormNum.IsCoprime
-public import Mathlib.Tactic.NormNum.IsSquare
-public import Mathlib.Tactic.NormNum.LegendreSymbol
-public import Mathlib.Tactic.NormNum.ModEq
-public import Mathlib.Tactic.NormNum.NatFib
-public import Mathlib.Tactic.NormNum.NatLog
-public import Mathlib.Tactic.NormNum.NatSqrt
-public import Mathlib.Tactic.NormNum.Ordinal
-public import Mathlib.Tactic.NormNum.Parity
-public import Mathlib.Tactic.NormNum.Prime
-public import Mathlib.Tactic.NormNum.RealSqrt
-public import Mathlib.Topology.Sheaves.Init
+import StacksFrontier.RingTheory.Ideal.AssociatedPrime.Basic
 import Mathlib.Tactic.ReduceModChar
 import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.RingTheory.RegularLocalRing.Defs
@@ -49,6 +17,7 @@ import Mathlib.Tactic.ENatToNat
 import Std.Tactic.BVDecide.Normalize.Prop
 import StacksCore.LinearAlgebra.Matrix.CommSemiring
 
+public import StacksFrontier.RingTheory.Depth.Defs
 public import StacksFrontier.RingTheory.Depth.Defs.Defs
 public import StacksFrontier.RingTheory.Depth.Nakayama
 import Mathlib.Tactic.CrossRefAttribute
@@ -132,9 +101,37 @@ though not definitionally.
 
 @[expose] public section
 
+/-- Property `(Rₖ)`: every prime `𝔭` of `A` of height at most `k` has regular localization `A_𝔭`.
+As `height 𝔭 = dim A_𝔭`, this is regularity of `A` in codimension at most `k`. -/
+@[stacks 031P "Rk"]
+def HasPropertyRk (A : Type*) [CommRing A] (k : ℕ) : Prop :=
+  ∀ (p : Ideal A) [p.IsPrime], p.height ≤ (k : ℕ∞) → IsRegularLocalRing (Localization.AtPrime p)
+
+/-- The fibre ring `S ⊗_R κ(𝔭)` of an `R`-algebra `S` at a prime `𝔭` of `R`, where
+`κ(𝔭) = Ideal.ResidueField 𝔭` is the residue field of `R` at `𝔭`. -/
+abbrev fibreRing (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
+    (p : Ideal R) [p.IsPrime] : Type _ :=
+  TensorProduct R S p.ResidueField
+
 /-! ### `(S₁)` and embedded associated primes -/
 
 namespace Module
+
+/-- Over a Noetherian local ring, a finite module has depth `0` along the maximal ideal exactly
+when the maximal ideal is one of its associated primes. -/
+public lemma depth_eq_zero_iff_maximalIdeal_mem_associatedPrimes {S : Type*} [CommRing S]
+    [IsLocalRing S] [IsNoetherianRing S] {N : Type*} [AddCommGroup N] [Module S N]
+    [Module.Finite S N] :
+    Module.stacksDepth S (IsLocalRing.maximalIdeal S) N = 0 ↔
+      IsLocalRing.maximalIdeal S ∈ associatedPrimes S N := by
+  rw [← Order.lt_one_iff, ← not_le,
+    one_le_depth_iff_exists_isSMulRegular (IsLocalRing.maximalIdeal S),
+    Ideal.exists_mem_isSMulRegular_iff_forall_associatedPrimes_not_le _ N
+      (associatedPrimes.finite S N)]
+  push Not
+  refine ⟨fun ⟨q, hq, hle⟩ => ?_, fun h => ⟨_, h, le_rfl⟩⟩
+  have : q.IsPrime := hq.isPrime
+  exact le_antisymm hle (IsLocalRing.le_maximalIdeal_of_isPrime q) ▸ hq
 
 section
 

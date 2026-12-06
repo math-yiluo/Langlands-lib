@@ -9,22 +9,25 @@ A morphism from a reduced scheme factors through a closed subscheme exactly when
 
 The image condition puts I inside the map’s kernel ideal sheaf, so the closed immersion lifts the map, and monicity of the reduction immersion gives uniqueness.
 
-Both results are Tag 0356. The module docstring also announces a uniqueness theorem for the reduced structure on a closed subset (Tag 01J3), which the file does not contain. References include EGA I 4.1.8, EGA I 5.1.5, EGA I 5.2.2, EGA I 10.8.1, EGA III 5.3.5, SGA 3 VIB 7.1 and SGA 3 VIB 7.3.0.
+The theorem `eq_vanishingIdeal_of_isReduced_subscheme` proves uniqueness of the reduced closed subscheme structure on a closed subset: an ideal sheaf with that support and reduced quotient is the vanishing ideal. On affine opens reducedness of the quotient makes the defining ideal radical, and the vanishing ideal of the support is exactly that radical.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
+| [01J3](https://stacks.math.columbia.edu/tag/01J3) | `eq_vanishingIdeal_of_isReduced_subscheme` | uniqueness |
 | [0356](https://stacks.math.columbia.edu/tag/0356) | `exists_lift_subschemeι_iff_range_subset_support` | factorization criterion |
 | [0356](https://stacks.math.columbia.edu/tag/0356) | `Scheme.existsUnique_lift_nilradical_subschemeι` | factorization through the reduction |
 | [01J3](https://stacks.math.columbia.edu/tag/01J3) | `AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal` | canonical construction |
 | [01J3](https://stacks.math.columbia.edu/tag/01J3) | `AlgebraicGeometry.Scheme.IdealSheafData.coe_support_vanishingIdeal` | underlying closed subset |
-| [01J3](https://stacks.math.columbia.edu/tag/01J3) | `AlgebraicGeometry.Scheme.IdealSheafData.stacks_isReduced_subscheme_vanishingIdeal` | reducedness |
+| [01J3](https://stacks.math.columbia.edu/tag/01J3) | `AlgebraicGeometry.Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal` | reducedness |
 
 ## References to EGA and SGA
 
 | Source | Place | Declaration | Note |
 | --- | --- | --- | --- |
+| EGA | I 5.1.2 | `eq_vanishingIdeal_of_isReduced_subscheme` | uniqueness |
+| EGA | I 5.2.1 | `eq_vanishingIdeal_of_isReduced_subscheme` | closed case, uniqueness |
 | EGA | I 5.2.2 | `exists_lift_subschemeι_iff_range_subset_support` | more general |
 | SGA | 3 VIB 7.3.0 | `exists_lift_subschemeι_iff_range_subset_support` | factorization criterion |
 | SGA | 3 VIB 7.1 | `exists_lift_subschemeι_iff_range_subset_support` | partial |
@@ -41,8 +44,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 3 declarations of the source file 2 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.Scheme.IdealSheafData.eq_vanishingIdeal_of_isReduced_subscheme`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 9 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 11 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.

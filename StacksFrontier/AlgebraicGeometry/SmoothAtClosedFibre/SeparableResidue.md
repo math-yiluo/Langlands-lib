@@ -2,7 +2,7 @@
 
 Module `StacksFrontier.AlgebraicGeometry.SmoothAtClosedFibre.SeparableResidue`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-This file derives smoothness at x (`InfinitesimalLifting.SmoothAt`, smoothness near x) from a formally smooth local ring of the fibre, with a residue-field criterion where that ring is κ(x).
+For a morphism `f : X → S` and `x ∈ X`, smoothness at x means `InfinitesimalLifting.SmoothAt f x`, i.e. smoothness on an open neighbourhood of x. The fibre below is over `f(x)`, which need not be a closed point of S.
 
 - `Stacks.SmoothAtClosedFibre.smoothAt_of_flat_of_formallySmooth_kappaToFibreStalk`: if f is locally of finite presentation, its stalk map at x flat and the fibre stalk formally smooth over κ(f(x)), then f is smooth at x.
 - `residueFieldIsoFibreStalk` identifies the fibre stalk with κ(x) when the extended maximal ideal of the base stalk equals the maximal ideal at x. `kappaToFibreStalk_eq_residueFieldMap_comp` identifies the field action under this isomorphism.
@@ -12,7 +12,7 @@ The proofs transport the algebra structure of the fibre stalk along the comparis
 
 The module docstring also lists a generic-point criterion that the file does not contain.
 
-References include Tags 01V9, 00TV and 09E7, EGA IV 17.5.1 and SGA 3 XV 1.1.
+The proof uses the flatness and smooth-fibre direction of Tag 01V9.
 
 ## References to EGA and SGA
 

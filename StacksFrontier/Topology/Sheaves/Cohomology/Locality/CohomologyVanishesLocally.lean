@@ -81,7 +81,63 @@ variable [EnoughInjectives (SheafOfModules R)]
 
 -- Main Definition(s)
 
+/-- The global-sections-over-`U` functor evaluated on abelian-group sheaves is additive. -/
+instance secAdditive (U : Opens X) :
+    ((sheafSections (Opens.grothendieckTopology X) AddCommGrpCat).obj (op U)).Additive :=
+  inferInstanceAs (sheafToPresheaf (Opens.grothendieckTopology X) AddCommGrpCat
+    ⋙ (evaluation (Opens X)ᵒᵖ AddCommGrpCat).obj (op U)).Additive
+
+/-- The global-sections functor $\Gamma(U, -) : \mathit{Mod}(\mathcal{O}_X) \to \mathrm{Ab}$,
+factored as the forgetful functor to abelian-group sheaves followed by evaluation at `U`. -/
+noncomputable abbrev secF (U : Opens X) : SheafOfModules R ⥤ AddCommGrpCat :=
+  SheafOfModules.toSheaf R ⋙ (sheafSections (Opens.grothendieckTopology X) AddCommGrpCat).obj (op U)
+
+/-- The global-sections functor `secF R U` is additive. -/
+instance secFAdditive (U : Opens X) : (secF R U).Additive := by
+  unfold secF; infer_instance
+
+/-- Cohomology functor `H^n(U, -) : Mod(O_X) ⥤ Ab`, the `n`-th right derived functor of
+$\Gamma(U, -)$ (Definition 1). Right derived functors are computed via injective resolutions and
+are independent of the chosen resolution. -/
+noncomputable abbrev Hfunctor (U : Opens X) (n : ℕ) : SheafOfModules R ⥤ AddCommGrpCat :=
+  (secF R U).rightDerived n
+
+/-- The cohomology group `H^n(U, F)`. -/
+noncomputable abbrev Hgroup (U : Opens X) (n : ℕ) (F : SheafOfModules R) : AddCommGrpCat :=
+  (Hfunctor R U n).obj F
+
 -- Auxiliary lemmas for the proof of Tag 01E3
+
+omit [HasSheafify (Opens.grothendieckTopology X) AddCommGrpCat]
+    [(Opens.grothendieckTopology X).WEqualsLocallyBijective AddCommGrpCat] in
+/-- **Cover extraction from a covering sieve.**
+A sieve `S` on an open `U` of a topological space is a covering sieve for
+`Opens.grothendieckTopology`
+exactly when every point of `U` lies in some open `V` with an arrow `V ⟶ U` (i.e. `V ≤ U`)
+belonging to
+`S`. From such a covering sieve we extract a genuine open cover indexed by the arrows of `S`: the
+index
+type is `Σ V, {f : V ⟶ U // S f}`, the cover sends such a datum to its source `V`, and `hle` is `V
+≤ U`.
+The supremum equals `U` because: each member is `≤ U` (so `⨆ ≤ U`), and conversely every point of
+`U`
+is in some member by the covering property (so `U ≤ ⨆`); conclude by `le_antisymm`.
+-/
+lemma exists_opens_cover_of_mem_grothendieckTopology
+    (U : Opens X) (S : Sieve U) (hS : S ∈ Opens.grothendieckTopology X U) :
+    ∃ (I : Type u) (cover : I → Opens X) (hle : ∀ i, cover i ≤ U)
+      (_ : ∀ i, S.arrows (homOfLE (hle i))),
+      (⨆ i, cover i) = U := by
+  refine ⟨Σ V : Opens X, {f : V ⟶ U // S.arrows f},
+    fun i => i.1, fun i => leOfHom i.2.1, fun i => ?_, ?_⟩
+  · -- need S.arrows (homOfLE (leOfHom i.2.1)) ; homOfLE (leOfHom f) = f by subsingleton
+    have : homOfLE (leOfHom i.2.1) = i.2.1 := Subsingleton.elim _ _
+    rw [this]
+    exact i.2.2
+  · -- supremum = U
+    refine le_antisymm (iSup_le fun i => leOfHom i.2.1) fun x hx => ?_
+    obtain ⟨V, f, hf, hxV⟩ := hS x hx
+    exact Opens.mem_iSup.2 ⟨⟨V, f, hf⟩, hxV⟩
 
 /- **`toSheaf` of an injective resolution is exact in positive degree (as sheaves of abelian
 groups).**

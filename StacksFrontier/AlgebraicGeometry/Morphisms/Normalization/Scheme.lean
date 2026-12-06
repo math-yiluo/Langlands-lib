@@ -127,4 +127,23 @@ noncomputable abbrev stacksNormalization (X : Scheme.{u})
 
 /-! ### The normalization of an integral scheme -/
 
+/-- The coproduct of the residue fields at the generic points of an integral scheme is the
+spectrum of its function field, hence integral: an integral scheme has exactly one generic
+point, so the coproduct has exactly one summand. -/
+instance isIntegral_genericPointResidueSpectrum (X : Scheme.{u}) [IsIntegral X] :
+    IsIntegral (genericPointResidueSpectrum X) := by
+  have : Unique (genericPoints X) := by
+    rw [genericPoints_eq_singleton]
+    exact Set.uniqueSingleton _
+  unfold genericPointResidueSpectrum
+  exact IsIntegral.of_isIso (coproductUniqueIso
+    (fun η : genericPoints X ↦ Spec (.of (X.residueField η.1)))).inv
+
+/-- **Stacks Project, Tag 035Q (integral case).** The normalization of an integral scheme is
+integral: it is the relative normalization of the scheme in the spectrum of its function field. -/
+instance isIntegral_normalizationScheme (X : Scheme.{u}) [IsIntegral X]
+    (hX : ∀ U : X.Opens, IsCompact (U : Set X) → (irreducibleComponents U).Finite) :
+    IsIntegral (X.normalizationScheme hX) :=
+  inferInstance
+
 end AlgebraicGeometry.Scheme

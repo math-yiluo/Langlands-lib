@@ -127,6 +127,14 @@ public noncomputable def relativeDimensionAt (R : Type*) {S : Type*} [CommRing R
     ↥(PrimeSpectrum.comap (algebraMap R S) ⁻¹'
         {PrimeSpectrum.comap (algebraMap R S) ⟨𝔮, ‹_›⟩}) ⟨⟨𝔮, ‹_›⟩, rfl⟩
 
+/-- The **relative dimension of `S/R`**, `dim(S/R)`: the supremum of the relative dimensions
+`dim_𝔮(S/R)` over all primes `𝔮` of `S`. It is `-∞` exactly when `S` is the zero ring. -/
+@[stacks 00QD "The supremum of `Algebra.relativeDimensionAt R 𝔮` over all primes `𝔮` of `S`,
+indexed by `Spec S`. See the module docstring."]
+public noncomputable def relativeDimension (R S : Type*) [CommRing R] [CommRing S]
+    [Algebra R S] : WithBot ℕ∞ :=
+  ⨆ 𝔮 : PrimeSpectrum S, relativeDimensionAt R 𝔮.asIdeal
+
 end Algebra
 
 end

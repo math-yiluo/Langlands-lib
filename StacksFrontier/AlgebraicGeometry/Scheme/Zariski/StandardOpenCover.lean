@@ -48,6 +48,17 @@ namespace PrimeSpectrum
 
 universe u v w
 
+/-- A family `D(g i)`, indexed by `Fin n`, is a standard open covering of `D(f)` when its
+supremum is `D(f)`. -/
+@[stacks 01HT "part (2)"]
+def IsStandardOpenCover {R : Type u} [CommRing R] (f : R) {n : ℕ} (g : Fin n → R) : Prop :=
+  ⨆ i, PrimeSpectrum.basicOpen (g i) = PrimeSpectrum.basicOpen f
+
+/-- A standard open covering of `Spec R`, expressed as the case `D(1) = Spec R`. -/
+@[stacks 01HT "part (1)"]
+abbrev IsStandardOpenCoverOfSpectrum {R : Type u} [CommRing R] {n : ℕ} (g : Fin n → R) : Prop :=
+  IsStandardOpenCover (1 : R) g
+
 /-- Every open cover of a standard open in the prime spectrum has a finite
 refinement by standard opens. -/
 @[stacks 01HS "finite_standard_refinement"]

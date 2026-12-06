@@ -2,15 +2,15 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Properties.Noetherian`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-A quasi-compact open of a locally Noetherian scheme has finitely many irreducible components.
+Given a locally Noetherian scheme X, `AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian` proves that each point has an open neighbourhood with Noetherian induced topology. Choose an affine chart containing the point; its section ring is Noetherian, hence its spectrum has Noetherian topology.
 
-`AlgebraicGeometry.finite_irreducibleComponents_of_isCompact` takes a locally Noetherian scheme X and an open U of X that is quasi-compact, and shows that U has finitely many irreducible components.
+`AlgebraicGeometry.finite_irreducibleComponents_of_isCompact` shows that any quasi-compact open U of X has finitely many irreducible components. As an open subscheme, U is locally Noetherian, and quasi-compactness makes it Noetherian, so the finiteness theorem for Noetherian spaces applies. The first result is the local half of Tag 01OZ; its global counterpart is a separate Mathlib result.
 
-As a scheme, U is locally Noetherian and compact, hence Noetherian, so its underlying Noetherian space has finitely many components.
+## Stacks Project tags
 
-The module docstring also announces that the space underlying a locally Noetherian scheme is locally Noetherian, the local half of Stacks Project Tag 01OZ; that result is not in this file.
-
-The component finiteness result is recorded as a special case of EGA 0 2.2.5, EGA I 7.3.3 and EGA IV 2.3.6.
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [01OZ](https://stacks.math.columbia.edu/tag/01OZ) | `isLocallyNoetherianSpace_of_isLocallyNoetherian` | the (locally) half: a locally Noetherian scheme has a locally Noetherian space |
 
 ## References to EGA and SGA
 
@@ -26,7 +26,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 2 declarations of the source file 1 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isLocallyNoetherianSpace_of_isLocallyNoetherian`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

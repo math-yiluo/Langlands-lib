@@ -1,9 +1,6 @@
 module
 
-public import Mathlib.Algebra.Category.ModuleCat.Differentials.Presheaf
-public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Monoidal
-public import Mathlib.Algebra.Category.ModuleCat.Sheaf.Abelian
-public import Mathlib.Algebra.Category.Ring.Adjunctions
+public import StacksFrontier.Algebra.Category.ModuleCat.Sheaf.RingedSpaceDifferentials
 public import StacksFrontier.Topology.Sheaves.Functors.Module.RingedSpace
 
 set_option autoImplicit false

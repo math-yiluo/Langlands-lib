@@ -2,8 +2,7 @@ module
 
 public import Mathlib.RingTheory.AdicCompletion.RingHom
 public import Mathlib.RingTheory.AdicCompletion.Completeness
-public import Mathlib.RingTheory.QuasiFinite.Basic
-public import StacksFrontier.RingTheory.AdicCompletion.FiniteAlgebra
+public import StacksFrontier.RingTheory.AdicCompletion.QuasiFinite
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

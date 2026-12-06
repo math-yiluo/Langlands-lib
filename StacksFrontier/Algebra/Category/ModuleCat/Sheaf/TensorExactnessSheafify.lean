@@ -175,6 +175,13 @@ noncomputable def generatingSectionsIteratedSlice {M : SheafOfModules.{u} R} {W 
     (e.fullyFaithfulFunctor.preimageIso
       (by exact e.counitIso.app ((M.over W).over Z))).hom
 
+/-- The family of generating sections `generatingSectionsIteratedSlice Z s` is finite when `s` is
+finite. -/
+instance generatingSectionsIteratedSlice_isFiniteType {M : SheafOfModules.{u} R} {W : C}
+    (Z : Over W) (s : ((M.over W).over Z).GeneratingSections) [s.IsFiniteType] :
+    (generatingSectionsIteratedSlice Z s).IsFiniteType :=
+  ⟨inferInstanceAs (Finite s.I)⟩
+
 /-- Local generators of the restrictions of `M` to the members of a covering family, glued into
 local generators of `M` itself: the datum indexed by `⟨i, j⟩` is the one of `D i` at `j`,
 transported from the iterated slice `(M.over (Xc i)).over ((D i).X j)` down to the base object
@@ -258,6 +265,17 @@ theorem over_epi {M N : SheafOfModules.{u} R} (p : M ⟶ N) [Epi p] (V : C) :
     infer_instance
   exact h.preserves p
 
+/-- The free sheaf of modules `free I` on a finite type `I` is of finite type: the trivial
+covering of the site witnesses it. -/
+-- Not a duplicate of `Stacks.SheafOfModules.isFiniteType_free` in `Coherent`: that one needs
+-- `HasWeakSheafify`, `WEqualsLocallyBijective` and a per-slice `HasSheafify`, and this proof needs
+-- none of them, so routing consumers at it would add hypotheses.
+instance isFiniteType_free (I : Type u) [Finite I] :
+    (free I : SheafOfModules.{u} R).IsFiniteType :=
+  ⟨⟨FiniteTypeKernel.localGeneratorsDataOfGeneratingSections
+      (free.generatingSections (R := R) I),
+    ⟨fun _ ↦ ⟨inferInstanceAs (Finite I)⟩⟩⟩⟩
+
 omit [∀ (V W : C) (f : W ⟶ V), PreservesColimitsOfSize.{u, u} (overMap.{u} R f)] in
 /-- Over an object `V` of the site where the target has a finite presentation and the source has
 finitely many generating sections, the restriction to `V` of the kernel of a surjection is of
@@ -294,6 +312,19 @@ instance kernel_isFiniteType_of_epi_from_finiteType {F G : SheafOfModules.{u} R}
   exact (Sieve.mem_ofObjects_iff _ g).2
     ⟨⟨V, isFiniteType_kernel_over theta V (presentationOver a (q.presentation i))
       (generatingSectionsOver b (σ.generators j))⟩, ⟨𝟙 V⟩⟩
+
+/-- The kernel of a surjection from a finite-rank free sheaf of modules onto a finitely
+presented sheaf of modules is of finite type, as an instance, from part (2) above.
+
+Part (1) of Tag 01BP is registered on
+`Stacks.SheafOfModules.SliceFinite.isFiniteType_kernel_of_epi_from_finite_free`, which states
+the same thing under four instance hypotheses rather than the ten this one inherits from part
+(2), with no products and no pullbacks on the site. This declaration stays because it is the
+`instance` that instance search reaches from the modules downstream of this file. -/
+instance kernel_isFiniteType_of_epi_from_finite_free {I : Type u} [Finite I]
+    {F : SheafOfModules.{u} R} [F.IsFinitePresentation] (psi : free I ⟶ F) [Epi psi] :
+    (kernel psi).IsFiniteType :=
+  kernel_isFiniteType_of_epi_from_finiteType psi
 
 end Main
 

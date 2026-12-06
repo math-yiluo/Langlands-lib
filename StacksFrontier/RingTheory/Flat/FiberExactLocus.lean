@@ -1,9 +1,8 @@
 module
 public import StacksFrontier.RingTheory.CohenMacaulay.Defs
 public import StacksFrontier.Topology.Dimension.Equidimensional
-import Mathlib.CategoryTheory.Abelian.Refinements
 import StacksFrontier.RingTheory.Depth.ExactnessCriterion.Converse
-import StacksFrontier.RingTheory.Flat.LocalCriteria.FibreCriteria
+import StacksFrontier.RingTheory.Flat.LocalCriteria.TorAndNilpotentDescent
 public import StacksFrontier.RingTheory.Sequence.RegularLocus
 import Mathlib.RingTheory.TensorProduct.Pi
 

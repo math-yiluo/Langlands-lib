@@ -103,6 +103,14 @@ section Discrete
 
 variable {X : Type*} [TopologicalSpace X]
 
+/-- A nonempty discrete space has topological Krull dimension zero: every irreducible closed
+subset is a point closure, so no chain is longer than a single term, and a nonempty space has
+at least one such subset. -/
+theorem topologicalKrullDim_eq_zero_of_discreteTopology_nonempty
+    [DiscreteTopology X] [Nonempty X] : topologicalKrullDim X = 0 := by
+  have := nonempty_irreducibleCloseds_of_nonempty X
+  exact le_antisymm (topologicalKrullDim_zero_of_discreteTopology X) Order.krullDim_nonneg
+
 end Discrete
 
 section Homeomorph
@@ -141,6 +149,14 @@ end Homeomorph
 section Embedding
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- **The Krull dimension at a point does not increase along an embedding.** An open
+neighbourhood of the image point pulls back to an open neighbourhood of the point, and that
+preimage is a subspace of the neighbourhood it came from; so every term of the infimum on the
+right dominates some term of the infimum on the left. -/
+theorem topologicalKrullDimAt_le_of_isEmbedding {f : X → Y} (hf : Topology.IsEmbedding f)
+    (x : X) : stacksTopologicalKrullDimAt X x ≤ stacksTopologicalKrullDimAt Y (f x) :=
+  topologicalKrullDimAt_le_of_isEmbedding_aux hf x
 
 end Embedding
 

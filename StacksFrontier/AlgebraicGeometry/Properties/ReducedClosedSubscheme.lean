@@ -58,6 +58,26 @@ namespace AlgebraicGeometry
 
 namespace Scheme.IdealSheafData
 
+/-- A reduced closed subscheme structure on a closed subset is its vanishing-ideal structure. -/
+@[stacks 01J3 "uniqueness"]
+theorem eq_vanishingIdeal_of_isReduced_subscheme {X : Scheme.{u}}
+    (I : X.IdealSheafData) (T : Closeds X) (hT : I.support = T)
+    [IsReduced I.subscheme] : I = Scheme.IdealSheafData.vanishingIdeal T := by
+  rw [← hT, vanishingIdeal_support]
+  apply Scheme.IdealSheafData.ext
+  funext U
+  change I.ideal U = (I.ideal U).radical
+  let V : I.subscheme.Opens := I.subschemeι ⁻¹ᵁ U.1
+  have hVaff : IsAffineOpen V := IsAffineOpen.preimage U.2 I.subschemeι
+  have : IsReduced (V : Scheme) := isReduced_of_isOpenImmersion V.ι
+  have : _root_.IsReduced Γ(I.subscheme, V) :=
+    (affine_isReduced_iff (.of Γ(I.subscheme, V))).mp
+      (isReduced_of_isOpenImmersion hVaff.isoSpec.inv)
+  exact ((Ideal.isRadical_iff_quotient_reduced _).2
+    (isReduced_of_injective
+      (I.subschemeObjIso U).symm.commRingCatIsoToRingEquiv.toRingHom
+      (I.subschemeObjIso U).symm.commRingCatIsoToRingEquiv.injective)).radical.symm
+
 /-- A map from a reduced scheme factors through a closed subscheme precisely when its
 set-theoretic image lies in the support of that subscheme. -/
 @[stacks 0356 "factorization criterion"]

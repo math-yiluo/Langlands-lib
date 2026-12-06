@@ -2,13 +2,15 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Variety.Defs.Fibre`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-The fibre of a locally finite type morphism is locally of finite type over the residue field of its base point. This gives local Noetherianity.
+For a locally finite type morphism `f : X → Y`, the fibre `X_y` is locally of finite type over `κ(y)` (`AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField`), by base change to the spectrum of that field. For compatible structure maps of `X, Y` to a field k, local finite type of `X/k` already implies local finite type of f, yielding `AlgebraicGeometry.locallyOfFiniteType_fiberToSpecResidueField` without assuming local finite type of `Y/k`.
 
-`AlgebraicGeometry.Scheme.Hom.locallyOfFiniteType_fiberToSpecResidueField` registers this as an instance for any f : X ⟶ Y locally of finite type and any point y of Y, using stability of local finite type under base change to Spec κ(y). No base field is involved.
+A fibre is thus locally Noetherian (`isLocallyNoetherian_fiber_of_locallyOfFiniteType`). If f is also quasi-compact, the fibre is quasi-compact and hence Noetherian, so has finitely many irreducible components (`finite_irreducibleComponents_fiber`).
 
-`isLocallyNoetherian_fiber_of_locallyOfFiniteType` uses local Noetherianity of Spec κ(y) to show that the fibre over y is locally Noetherian.
+## Stacks Project tags
 
-The module docstring also announces the corresponding statement for a morphism of schemes over a field and the finiteness of the irreducible components of a fibre of a quasi-compact morphism; neither is in the file. The docstring cites Tag 0B2L, and EGA I 6.4.11 is cited for the instance (partial).
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [0B2L](https://stacks.math.columbia.edu/tag/0B2L) | `locallyOfFiniteType_fiberToSpecResidueField` | locally_algebraic_fibre |
 
 ## References to EGA and SGA
 
@@ -22,7 +24,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 4 declarations of the source file 2 are kept. The 2 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.finite_irreducibleComponents_fiber`, `AlgebraicGeometry.locallyOfFiniteType_fiberToSpecResidueField`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

@@ -2,15 +2,7 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Descent.SchemeProperty.UniversallyInjective`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-One lemma of topology.
-
-- `AlgebraicGeometry.genericPoints_map_of_generalizingMap`: let `g : X → Y` be a generalizing map between quasi-sober `T₀` spaces. If `x` is a generic point of an irreducible component of `X` (Mathlib's `genericPoints X`), then `g x` is one of `Y`.
-
-A point is in `genericPoints` when every point specializing to it equals it (`mem_genericPoints_iff_forall_specializes_eq`); a generalization of `g x` lifts, `g` being generalizing, to a generalization of `x`, which is `x` itself.
-
-## Watch for
-
-- The module docstring announces a criterion for a flat separated morphism to be universally injective (Tag 09NP), in terms of the generic points of its source. The file does not hold it; the lemma above is one of its steps.
+For a generalizing map `g : X → Y` between quasi-sober T₀ spaces, `AlgebraicGeometry.genericPoints_map_of_generalizingMap` sends each generic point of an irreducible component of `X` to a generic point of an irreducible component of `Y`. Any point specializing to `g(x)` lifts to one specializing to `x`; the latter must equal `x`, since `x` is generic for a component. The criterion for universal injectivity announced in the docstring is not stated here.
 
 ## Origin of the file
 

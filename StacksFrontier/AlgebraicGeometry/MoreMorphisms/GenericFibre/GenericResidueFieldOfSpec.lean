@@ -108,6 +108,24 @@ theorem isFractionRing_specResidueField_genericPoint (R : CommRingCat.{u}) [IsDo
     (congrArg (fun φ : R ⟶ _ => φ.hom r) (specResidueFieldAlgebra_eq R)).symm
   exact IsLocalization.isLocalization_of_algEquiv _ (AlgEquiv.ofRingEquiv (f := ε) hcomm)
 
+/-- `AlgebraicGeometry.isFractionRing_specResidueField_genericPoint` at a point presented as the
+generic point, which is the form its consumers meet. -/
+theorem isFractionRing_specResidueField (R : CommRingCat.{u}) [IsDomain R] (s : Spec R)
+    (hs : s = genericPoint (Spec R)) :
+    letI := specResidueFieldAlgebra R s
+    IsFractionRing R ((Spec R).residueField s) := by
+  subst hs
+  exact isFractionRing_specResidueField_genericPoint R
+
+/-- An injective ring homomorphism between domains carries the generic point of the spectrum of
+its target to the generic point of the spectrum of its source. -/
+theorem map_genericPoint_Spec_map {R S : CommRingCat.{u}} [IsDomain R] [IsDomain S] (φ : R ⟶ S)
+    (hφ : Function.Injective φ.hom) :
+    (Spec.map φ) (genericPoint (Spec S)) = genericPoint (Spec R) := by
+  rw [genericPoint_eq_bot_of_affine, genericPoint_eq_bot_of_affine]
+  change PrimeSpectrum.comap φ.hom (⊥ : PrimeSpectrum S) = (⊥ : PrimeSpectrum R)
+  exact PrimeSpectrum.ext (Ideal.comap_bot_of_injective φ.hom hφ)
+
 end AlgebraicGeometry
 
 end

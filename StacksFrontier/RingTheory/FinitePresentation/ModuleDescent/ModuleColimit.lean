@@ -92,6 +92,21 @@ variable {ι : Type*} [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι]
 variable {R : ι → Type*} [∀ i, CommRing (R i)] [∀ i, Algebra A (R i)]
 variable {S : Type*} [CommRing S] [Algebra A S]
 
+/-- The transition `A`-algebra maps `φ_{ij} : R_i → R_j` of the directed
+system, together with the functoriality laws `φ_{ii} = id` and
+`φ_{jk} ∘ φ_{ij} = φ_{ik}`. -/
+structure TransitionSystem
+    (φ : ∀ ⦃i j : ι⦄, i ≤ j → R i →ₐ[A] R j) : Prop where
+  refl : ∀ (i : ι) (x : R i), φ (le_refl i) x = x
+  trans : ∀ ⦃i j k : ι⦄ (hij : i ≤ j) (hjk : j ≤ k) (x : R i),
+    φ hjk (φ hij x) = φ (le_trans hij hjk) x
+
+/-- Compatibility of the canonical maps `φ_i : R_i → R` with the transition
+maps: `φ_j ∘ φ_{ij} = φ_i` for `i ≤ j`. -/
+def IsCoconeAlg (φ : ∀ ⦃i j : ι⦄, i ≤ j → R i →ₐ[A] R j)
+    (ψ : ∀ i, R i →ₐ[A] S) : Prop :=
+  ∀ ⦃i j : ι⦄ (hij : i ≤ j) (x : R i), ψ j (φ hij x) = ψ i x
+
 /-- The canonical `A`-linear map `R_i ⊗_A P → S ⊗_A P` induced by the algebra
 map `ψ i : R_i → S` (i.e. `(ψ i) ⊗ id_P`). -/
 noncomputable def canonMod (ψ : ∀ i, R i →ₐ[A] S)
@@ -122,6 +137,54 @@ omit [IsDirected ι fun x1 x2 ↦ x1 ≤ x2] [Nonempty ι] in
 @[simp] lemma transMod_tmul (φ : ∀ ⦃i j : ι⦄, i ≤ j → R i →ₐ[A] R j)
     ⦃i j : ι⦄ (hij : i ≤ j) (r : R i) (p : P) :
     transMod φ P hij (r ⊗ₜ[A] p) = (φ hij r) ⊗ₜ[A] p := rfl
+
+omit [IsDirected ι fun x1 x2 ↦ x1 ≤ x2] [Nonempty ι] in
+/-- The transition map fixes elements `1 ⊗ p`. -/
+lemma transMod_one_tmul (φ : ∀ ⦃i j : ι⦄, i ≤ j → R i →ₐ[A] R j)
+    ⦃i j : ι⦄ (hij : i ≤ j) (p : P) :
+    transMod φ P hij ((1 : R i) ⊗ₜ[A] p) = (1 : R j) ⊗ₜ[A] p := by
+  simp [transMod_tmul]
+
+omit [AddCommGroup P] [Module A P] in
+/-- A base change `1 ⊗ p`-equality, transported from `i` to a common `j` over a
+finite set, via induction. -/
+lemma exists_forall_one_tmul_eq
+    (Q : ι → P → Prop)
+    (hmono : ∀ ⦃i j : ι⦄, i ≤ j → ∀ p, Q i p → Q j p)
+    (s : Finset P) (hs : ∀ p ∈ s, ∃ i, Q i p) :
+    ∃ j, ∀ p ∈ s, Q j p := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => exact ⟨Classical.arbitrary ι, by simp⟩
+  | @insert a t ha ih =>
+      obtain ⟨ja, hja⟩ := hs a (Finset.mem_insert_self a t)
+      obtain ⟨jt, hjt⟩ := ih (fun p hp => hs p (Finset.mem_insert_of_mem hp))
+      obtain ⟨k, hak, htk⟩ := directed_of (· ≤ ·) ja jt
+      refine ⟨k, fun p hp => ?_⟩
+      rcases Finset.mem_insert.mp hp with rfl | hp
+      · exact hmono hak _ hja
+      · exact hmono htk _ (hjt p hp)
+
+omit [Preorder ι] in
+omit [IsDirected ι fun x1 x2 ↦ x1 ≤ x2] [Nonempty ι] in
+/-- Naturality of `canonMod` with respect to a base-changed map. -/
+lemma canonMod_baseChange (ψ : ∀ i, R i →ₐ[A] S) (u : M →ₗ[A] N) (i : ι)
+    (y : (R i) ⊗[A] M) :
+    canonMod ψ N i ((LinearMap.baseChange (R i) u) y)
+      = (LinearMap.baseChange S u) (canonMod ψ M i y) := by
+  induction y using TensorProduct.inductionOn with
+  | tmul r m => simp [canonMod_tmul, LinearMap.baseChange_tmul]
+  | add x y hx hy => simp [map_add, hx, hy]
+
+omit [IsDirected ι fun x1 x2 ↦ x1 ≤ x2] [Nonempty ι] in
+/-- Naturality of `transMod` with respect to a base-changed map. -/
+lemma transMod_baseChange (φ : ∀ ⦃i j : ι⦄, i ≤ j → R i →ₐ[A] R j)
+    (u : M →ₗ[A] N) ⦃i j : ι⦄ (hij : i ≤ j) (y : (R i) ⊗[A] M) :
+    transMod φ N hij ((LinearMap.baseChange (R i) u) y)
+      = (LinearMap.baseChange (R j) u) (transMod φ M hij y) := by
+  induction y using TensorProduct.inductionOn with
+  | tmul r m => simp [transMod_tmul, LinearMap.baseChange_tmul]
+  | add x y hx hy => simp [map_add, hx, hy]
 
 end MovedHelpers
 

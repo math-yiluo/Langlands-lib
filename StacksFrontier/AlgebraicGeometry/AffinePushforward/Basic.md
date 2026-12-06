@@ -1,24 +1,22 @@
-# Local presentations and quasi-coherence of modules on schemes
+# Direct images along affine morphisms and local presentations
 
 Module `StacksFrontier.AlgebraicGeometry.AffinePushforward.Basic`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-Two facts about presentations of modules on a scheme, with the constructions behind them: quasi-coherence is local, and on a scheme isomorphic to a spectrum a quasi-coherent module has a global presentation.
+## Main results
 
-## Results
+In `Stacks.AlgebraicGeometry.AffinePushforward`, `restrictPushforwardIso` identifies the restriction of f_*M to an open V in the target with the direct image of M restricted to f⁻¹(V) along the induced map to V. The comparison `opensFunctorRestrictIso` equates the two computations of inverse images of opens, and the structure-ring maps agree on sections. No affineness assumption is needed for this isomorphism.
 
-- `isQuasicoherent_of_presentations`: a module `M` on `X` whose restrictions `M.restrict (U i).ι` to the members of an open cover `U : I → X.Opens` (`IsOpenCover U`) all have presentations is quasi-coherent. It is the quasi-coherence of `quasicoherentDataOfPresentations`, Mathlib's `QuasicoherentData` built from these presentations.
-- `presentationOver`: a presentation of `M.restrict V.ι` gives one of `M.over V`, the form `QuasicoherentData` asks for. It is transported along the inverse of the equivalence `Scheme.Modules.overEquiv V`, with `overInverseIso` and `overInverseUnitIso` identifying `M.over V` and the structure sheaf with their images under that inverse, and the instance `isLeftAdjointOverEquivInverse` making the inverse a left adjoint.
-- `presentationOfIso`: a presentation of a sheaf of modules on a site, transported along an isomorphism `M ≅ N`.
-- `nonempty_presentation_of_isoSpec`: for `e : Y ≅ Spec R` and a quasi-coherent module `N` on `Y`, `N` has a global presentation.
+The results `isQuasicoherent_pushforward_of_isIso`, `isQuasicoherent_pushforward_specMap` and `isQuasicoherent_pushforward_of_isAffine` give quasi-coherent direct images along isomorphisms, maps of spectra and maps between affine schemes, respectively. Across an isomorphism the direct image is isomorphic to restriction in the inverse direction. On spectra the comparison from the tilde of global sections is invertible, and the affine case transports along the identifications with spectra.
 
-## Proof
+On a scheme, `presentationOver` transports a presentation on an open subscheme to the corresponding slice via the equivalence of module categories and the comparison of the structure sheaves. `nonempty_presentation_of_isoSpec` obtains a global presentation of a quasi-coherent module on a scheme isomorphic to a spectrum, from a presentation of the tilde of global sections. The theorem `isQuasicoherent_of_presentations` proves quasi-coherence from presentations of the restrictions to the members of an open cover with index type in the scheme universe, through the quasi-coherent data `quasicoherentDataOfPresentations`.
 
-For `nonempty_presentation_of_isoSpec`, the restriction of `N` along `e.inv` is quasi-coherent, so its comparison map `fromTildeΓ` is invertible (`isQuasicoherent_iff_isIso_fromTildeΓ`) and `presentationTilde` presents it; that presentation is restricted back along `e.hom` and transported to `N`.
+Finally, the instance `pushforward_isQuasicoherent_of_isAffineHom` gives the direct image result for an affine morphism f. Each affine open V of the target has affine inverse image, so by `restrictPushforwardIso` the restriction of f_*F to V is the direct image along the induced map between two affine schemes, hence quasi-coherent; `nonempty_presentation_of_isoSpec` gives it a presentation, and `isQuasicoherent_of_presentations` applies to the cover by affine opens.
 
-## Watch for
+## Stacks Project tags
 
-- The index type `I` of the cover in `isQuasicoherent_of_presentations` lies in the universe `u` of the scheme.
-- The module docstring announces that the direct image of a quasi-coherent module along an affine morphism is quasi-coherent (the first assertion of Tag 02KG), together with a base-change isomorphism for restriction to an open of the base and the affine case. The file holds none of these; its sections on them are empty.
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [02KG](https://stacks.math.columbia.edu/tag/02KG) | `pushforward_isQuasicoherent_of_isAffineHom` | quasi-coherence of the direct image |
 
 ## Origin of the file
 
@@ -26,7 +24,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 15 declarations of the source file 8 are kept. The 7 left out are not needed by the results for which the extract is made: `Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_of_iso`, `Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_of_isAffine`, `Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_of_isIso`, `Stacks.AlgebraicGeometry.AffinePushforward.isQuasicoherent_pushforward_specMap`, `Stacks.AlgebraicGeometry.AffinePushforward.opensFunctorRestrictIso`, `Stacks.AlgebraicGeometry.AffinePushforward.pushforward_isQuasicoherent_of_isAffineHom`, `Stacks.AlgebraicGeometry.AffinePushforward.restrictPushforwardIso`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

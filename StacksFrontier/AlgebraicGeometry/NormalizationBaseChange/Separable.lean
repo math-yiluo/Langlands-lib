@@ -2,6 +2,7 @@ module
 
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.TotalFractionRing
 public import StacksFrontier.RingTheory.GeometricallyReduced.TensorProduct
+public import StacksFrontier.RingTheory.GeometricallyNormal.TensorProduct
 public import StacksFrontier.RingTheory.IntegrallyClosed.Stability
 public import Mathlib.Tactic.CrossRefAttribute
 

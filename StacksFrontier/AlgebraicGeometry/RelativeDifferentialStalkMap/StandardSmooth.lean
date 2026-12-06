@@ -1,44 +1,10 @@
 module
 
 public import Mathlib.RingTheory.Etale.Kaehler
-public import Mathlib.Algebra.AffineMonoid.UniqueSums
-public import Mathlib.Algebra.Category.ModuleCat.Biproducts
-public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRingsExact
-public import Mathlib.Algebra.Category.ModuleCat.Products
-public import Mathlib.Algebra.Category.Ring.FinitePresentation
-public import Mathlib.Algebra.Homology.BifunctorFlip
-public import Mathlib.Algebra.Homology.Embedding.RestrictionHomology
-public import Mathlib.Algebra.Homology.Embedding.StupidTrunc
-public import Mathlib.Algebra.Homology.Monoidal
-public import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-public import Mathlib.CategoryTheory.Adjunction.Triple
-public import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
-public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
-public import Mathlib.LinearAlgebra.Matrix.Permutation
-public import Mathlib.LinearAlgebra.Matrix.Rank
-public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
-public import Mathlib.LinearAlgebra.TensorProduct.Graded.Internal
-public import Mathlib.RingTheory.Finiteness.ModuleFinitePresentation
-public import Mathlib.RingTheory.Flat.CategoryTheory
-public import Mathlib.RingTheory.Ideal.IdempotentFG
-public import Mathlib.RingTheory.Smooth.Quotient
-public import Mathlib.Topology.Sheaves.Sheafify
-public import StacksCore.LinearAlgebra.Matrix.CommSemiring
-public import StacksFrontier.AlgebraicGeometry.Morphisms.FibreDimension.Comparison
-public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentationPoint
-public import StacksFrontier.FieldTheory.Separable.PerfectField
-public import StacksFrontier.RingTheory.Depth.RingEquiv
-public import StacksFrontier.RingTheory.FinitePresentation.FiniteTypeDescent
-public import StacksFrontier.RingTheory.Flat.LocalCriterionEssFP
-public import StacksFrontier.RingTheory.Flat.ShortExact
-public import StacksFrontier.RingTheory.LocalProperties.StandardCover
-public import StacksFrontier.RingTheory.RegularLocalRing.FlatLocalHom
-public import StacksFrontier.RingTheory.RelativeDimension.Basic
-public import StacksFrontier.RingTheory.Sequence.BaseChange
-public import StacksFrontier.RingTheory.Sequence.RegularLocus
-public import StacksFrontier.RingTheory.Serre.Defs
-public import StacksFrontier.RingTheory.Smooth.LocusBaseChange
+public import StacksFrontier.AlgebraicGeometry.SheafifyStalk.Basic
 public import StacksFrontier.AlgebraicGeometry.SmoothAtJacobian.StalkCriterion
+public import StacksFrontier.AlgebraicGeometry.Morphisms.Syntomic.FiberDimension
+public import StacksFrontier.RingTheory.Smooth.StandardSmoothProperties
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3

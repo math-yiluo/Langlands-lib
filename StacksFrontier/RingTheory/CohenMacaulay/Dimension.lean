@@ -4,7 +4,7 @@ import StacksFrontier.RingTheory.Ideal.AssociatedPrime.MinimalPrimes
 import Mathlib.Tactic.ReduceModChar
 import Mathlib.RingTheory.WittVector.IsPoly
 
-public import StacksFrontier.RingTheory.RegularLocalRing.Criteria
+public import StacksFrontier.RingTheory.CohenMacaulay.Module.RegularSequenceExtension
 public import StacksFrontier.RingTheory.CohenMacaulay.Defs
 public import StacksFrontier.RingTheory.Depth.Criteria
 import Mathlib.Tactic.CrossRefAttribute

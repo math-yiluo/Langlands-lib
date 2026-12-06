@@ -117,6 +117,23 @@ namespace InfinitesimalLifting
 
 universe u
 
+/-- A ring map `φ : B' → B` between commutative rings is a *square-zero
+surjection of local rings* if `B'` and `B` are local rings, `φ` is surjective,
+and the kernel `ker φ` has square zero. -/
+def IsSquareZeroSurjection {B' B : CommRingCat.{u}} (φ : B' ⟶ B) : Prop :=
+  IsLocalRing B' ∧ IsLocalRing B ∧
+  Function.Surjective φ.hom ∧
+  (RingHom.ker φ.hom) ^ 2 = ⊥
+
+/-- A ring map `φ : B' → B` is a *small extension* (Stacks tag 02HS) if `B'` and
+`B` are local Artinian rings, `φ` is surjective, and the kernel `ker φ` has
+length `1` as a `B'`-module. -/
+@[stacks 02HS]
+def IsSmallExtension {B' B : CommRingCat.{u}} (φ : B' ⟶ B) : Prop :=
+  IsLocalRing B' ∧ IsLocalRing B ∧ IsArtinianRing B' ∧ IsArtinianRing B ∧
+  Function.Surjective φ.hom ∧
+  Module.length B' (RingHom.ker φ.hom) = 1
+
 /- Smoothness on a neighbourhood of `x`, not a lifting property at `x`: the three
 `LiftsAgainst…` conditions below quantify over square-zero surjections of local rings and
 over morphisms out of their spectra, and this condition meets them only through the file's
@@ -126,6 +143,85 @@ equivalence theorem, not by unfolding. -/
 the restricted morphism `f|_U : U → S` is smooth. -/
 def SmoothAt {X S : Scheme.{u}} (f : X ⟶ S) (x : X) : Prop :=
   ∃ U : X.Opens, x ∈ U ∧ Smooth (f.resLE ⊤ U le_top)
+
+/-- A smooth morphism is smooth at every point of its source: the whole source serves as the
+open neighbourhood, on which the restricted morphism is `f` itself up to the isomorphisms
+identifying a scheme with its top open. -/
+theorem smoothAt_of_smooth {X S : Scheme.{u}} (f : X ⟶ S) [Smooth f] (x : X) :
+    SmoothAt f x := by
+  refine ⟨⊤, trivial, ?_⟩
+  have he : f.resLE ⊤ ⊤ le_top = (⊤ : X.Opens).ι ≫ f ≫ S.topIso.inv := by
+    apply (cancel_mono (⊤ : S.Opens).ι).1
+    simp only [Category.assoc, Scheme.toIso_inv_ι, Category.comp_id]
+    exact Scheme.Hom.resLE_comp_ι f le_top
+  rw [he]
+  infer_instance
+
+/-- A small extension is in particular a square-zero surjection of local rings.
+The key point is that a length-one (hence simple) kernel ideal `I` satisfies
+`I^2 = 0`: `I ⊆ 𝔪` and `𝔪 I` is a proper submodule of the simple module `I`,
+forcing `𝔪 I = 0`, so `I^2 ⊆ 𝔪 I = 0`. -/
+theorem IsSmallExtension.isSquareZeroSurjection
+    {B' B : CommRingCat.{u}} (φ : B' ⟶ B) (hφ : IsSmallExtension φ) :
+    IsSquareZeroSurjection φ := by
+  obtain ⟨hB', hB, hArtB', hArtB, hsurj, hlen⟩ := hφ
+  refine ⟨hB', hB, hsurj, ?_⟩
+  set I : Ideal B' := RingHom.ker φ.hom with hI
+  have hsimple : IsSimpleModule B' I := Module.length_eq_one_iff.mp hlen
+  -- `I` is nonzero
+  have hInz : I ≠ ⊥ := by
+    intro h
+    have : Module.length B' I = 0 := by rw [h]; simp
+    rw [hlen] at this; exact one_ne_zero this
+  -- `I ⊆ 𝔪`
+  have : Nontrivial B := hB.toNontrivial
+  have hIne : I ≠ ⊤ := by
+    intro h
+    -- `I = ⊤ = ker φ` and `φ` surjective forces `B` to be trivial
+    have hone : (1 : B) = 0 := by
+      obtain ⟨b', hb'⟩ := hsurj (1 : B)
+      have : b' ∈ I := by rw [h]; trivial
+      rw [hI, RingHom.mem_ker] at this
+      rw [← hb', this]
+    exact one_ne_zero hone
+  have hImax : I ≤ IsLocalRing.maximalIdeal B' :=
+    IsLocalRing.le_maximalIdeal hIne
+  -- `𝔪 * I = ⊥` by Nakayama / simplicity
+  have hmul : IsLocalRing.maximalIdeal B' * I = ⊥ := by
+    -- Work inside the simple module `↥I`. The submodule `𝔪 • ⊤` is either ⊥ or ⊤;
+    -- Nakayama rules out ⊤ (as `↥I ≠ 0`), so it is ⊥. Pushing forward via the
+    -- inclusion `I.subtype` gives `𝔪 • I = ⊥`, i.e. `𝔪 * I = ⊥`.
+    have hfg : (⊤ : Submodule B' I).FG := by
+      have : IsNoetherianRing B' := inferInstance
+      have : Module.Finite B' I :=
+        Module.Finite.of_injective I.subtype I.subtype_injective
+      exact Module.Finite.fg_top
+    set N : Submodule B' I := IsLocalRing.maximalIdeal B' • (⊤ : Submodule B' I) with hN
+    have hNtop : N ≠ ⊤ := by
+      intro h
+      have hle : (⊤ : Submodule B' I) ≤ Ring.jacobson B' • (⊤ : Submodule B' I) := by
+        rw [IsLocalRing.ringJacobson_eq_maximalIdeal B']
+        rw [← hN, h]
+      have : (⊤ : Submodule B' I) = ⊥ := hfg.eq_bot_of_le_jacobson_smul hle
+      rw [Submodule.eq_bot_iff] at this
+      -- `↥I` nonzero since `I ≠ ⊥`
+      obtain ⟨y, hyI, hy0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hInz
+      have := this ⟨y, hyI⟩ trivial
+      exact hy0 (congrArg Subtype.val this)
+    have hNbot : N = ⊥ := (eq_bot_or_eq_top N).resolve_right hNtop
+    -- push forward through `I.subtype`
+    have hpush : Submodule.map I.subtype N = IsLocalRing.maximalIdeal B' * I := by
+      rw [hN, Submodule.map_smul'']
+      congr 1
+      simp [Submodule.map_top, Submodule.range_subtype]
+    rw [hNbot, Submodule.map_bot] at hpush
+    exact hpush.symm
+  -- conclude
+  have : I ^ 2 ≤ IsLocalRing.maximalIdeal B' * I := by
+    rw [pow_two]
+    exact Ideal.mul_mono_left hImax
+  rw [hmul] at this
+  exact le_bot_iff.mp this
 
 /-! ## Reduction to the local ring at `x`
 
@@ -281,5 +377,52 @@ variable [Algebra P A]
 end WithO
 end S1Construct
 end S1Construct
+
+/-- Formal smoothness of the
+stalk map (together with the finite-type / locally-Noetherian hypotheses) implies
+`f` is smooth at `x`.
+
+*Informal proof.*  By the previous lemma `A := 𝒪_{X,x}` is formally smooth over
+`R := 𝒪_{S,f(x)}`.  Since `f` is locally of finite type and `S` is locally
+Noetherian, on affine opens `Spec R₀ ⊆ S` around `f(x)` and `Spec A₀ ⊆ X` around
+`x` the ring map `R₀ ⟶ A₀` is of finite presentation (finite type over the
+Noetherian `R₀`).  Formal smoothness of the *localization* `R ⟶ A` spreads out:
+formal smoothness at the prime `𝔭 = 𝔪_x` of `Spec A₀` is an open condition
+(`Algebra.FormallySmooth` localizes, and `RingHom.smooth_def`:
+`Smooth ↔ FormallySmooth ∧ FinitePresentation`), so there is a basic open
+`Spec (A₀)_g ∋ x` on which `R₀ ⟶ (A₀)_g` is smooth.  By `AlgebraicGeometry.smooth_iff`
+the restriction of `f` to the corresponding open `U ∋ x` of `X` is a smooth
+morphism, giving `SmoothAt f x` with that `U`. -/
+theorem formallySmooth_stalkMap_smoothAt
+    {X S : Scheme.{u}} (f : X ⟶ S) (x : X)
+    [IsLocallyNoetherian S] [LocallyOfFiniteType f]
+    (hfs : letI : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
+        (f.stalkMap x).hom.toAlgebra
+      Algebra.FormallySmooth (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x)) :
+    SmoothAt f x := by
+  -- `f` is locally of finite presentation (finite type + Noetherian base)
+  have : LocallyOfFinitePresentation f :=
+    AlgebraicGeometry.instLocallyOfFinitePresentationOfIsLocallyNoetherianOfLocallyOfFiniteType f
+  let : Algebra (S.presheaf.stalk (f.base x)) (X.presheaf.stalk x) :=
+    (f.stalkMap x).hom.toAlgebra
+  -- the hypothesis gives formal smoothness of the stalk map at `x`
+  have hx : (f.stalkMap x).hom.FormallySmooth := hfs
+  -- `x` lies in the smooth locus, which is open
+  have hxmem : x ∈ f.smoothLocus := Scheme.Hom.mem_smoothLocus.mpr hx
+  set U : X.Opens := f.smoothLocus with hU
+  refine ⟨U, hxmem, ?_⟩
+  set g := f.resLE ⊤ U le_top with hg
+  -- show `g.smoothLocus = ⊤`, hence `g` is smooth
+  rw [← AlgebraicGeometry.Scheme.Hom.smoothLocus_eq_top_iff]
+  rw [eq_top_iff]
+  rintro y -
+  -- every point `y` of `U` is in the smooth locus of `g`
+  rw [Scheme.Hom.mem_smoothLocus]
+  -- the underlying point `↑y` is in `f.smoothLocus = U`
+  have hfy : (f.stalkMap (U.ι.base y)).hom.FormallySmooth := by
+    have hmem : (U.ι.base y) ∈ f.smoothLocus := by
+      rw [← hU]; exact y.property
+    exact Scheme.Hom.mem_smoothLocus.mp hmem
+  exact (formallySmooth_resLE_stalkMap_iff f U y).mpr hfy
 
 end InfinitesimalLifting

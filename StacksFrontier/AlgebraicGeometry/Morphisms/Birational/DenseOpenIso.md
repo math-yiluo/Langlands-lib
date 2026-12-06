@@ -2,13 +2,17 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Morphisms.Birational.DenseOpenIso`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-A birational morphism can be restricted to an isomorphism of dense opens under suitable finite type or finite presentation hypotheses.
+A birational morphism restricts to an isomorphism of dense opens under suitable finiteness hypotheses.
 
-`exists_dense_opens_isIso_resLE_of_isBirational` takes a birational f : X ⟶ Y with finitely many irreducible components on both sides. Its hypothesis `hfin` requires either that f be locally of finite type and Y reduced, or that f be locally of finite presentation. It gives dense opens U ⊆ X and V ⊆ Y such that U ⊆ f⁻¹V and the restriction U ⟶ V is an isomorphism.
+`exists_dense_opens_isIso_resLE_of_isBirational` takes a birational f : X ⟶ Y with finitely many irreducible components on both sides. It assumes either that f is locally of finite type and Y is reduced, or that f is locally of finite presentation. It gives dense opens U ⊆ X and V ⊆ Y with U ⊆ f⁻¹V such that the restriction U ⟶ V is an isomorphism.
 
-At each generic point of X, a local extension theorem extends the inverse on stalks to a map from a neighbourhood in Y. Local uniqueness of maps with the same stalk map lets the proof shrink to an open immersion near that generic point. Pairwise disjoint neighbourhoods of the generic points of Y let these local open immersions combine, and their domain and image contain the generic points on the respective sides.
+At each generic point of X, local extension realizes the inverse stalk map as a morphism from a neighbourhood in Y. Local uniqueness of morphisms with the same stalk map lets the proof shrink to an open immersion near the source generic point. Pairwise disjoint neighbourhoods of the target generic points let these local open immersions combine into an open immersion whose domain and image contain the respective generic points.
 
-This file treats the dense-open-isomorphism part of Tag 0BAC. The formulation of its final assertion using dominant rational maps in the sense of Tag 0A20 is given separately by `Scheme.dominantBirationalOver_of_isBirational`. The module docstring also announces a version over a base, yielding a partial isomorphism over it; the file does not contain it.
+With the same hypotheses and structure maps sX : X ⟶ S and sY : Y ⟶ S satisfying f ≫ sY = sX, `birationalOver_of_isBirational` gives `Scheme.BirationalOver sX sY`. It equips the dense-open isomorphism with compatibility over S by applying the equation for f to the two open inclusions.
+
+## Watch for
+
+The last result gives a partial isomorphism over S. The dominant-rational-map formulation of the final assertion of Tag 0BAC, using Tag 0A20, is separate.
 
 ## Stacks Project tags
 
@@ -22,7 +26,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 4 declarations of the source file 3 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.birationalOver_of_isBirational`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

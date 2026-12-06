@@ -219,7 +219,72 @@ theorem FinitePresentation.of_isBaseChange_of_faithfullyFlat {R : Type*} [CommRi
   exact Module.finitePresentation_of_free_of_surjective _ hsurj
     (fg_ker_of_faithfullyFlat S _ hsurj)
 
+/-- An `R`-module `M` is *countably generated* if there is an at most countable set of elements of
+`M` whose `R`-span is all of `M`. Here `Set.Countable` means "finite or countably infinite",
+matching the informal "at most countable" condition. -/
+def CountablyGenerated (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M] : Prop :=
+  ∃ s : Set M, s.Countable ∧ Submodule.span R s = ⊤
+
+/-- The image of a countably generated module under a surjective linear map is countably
+generated. -/
+theorem CountablyGenerated.of_surjective {R M N : Type*} [Semiring R] [AddCommMonoid M]
+    [Module R M] [AddCommMonoid N] [Module R N] (f : M →ₗ[R] N) (hf : Function.Surjective f)
+    (h : Module.CountablyGenerated R M) : Module.CountablyGenerated R N := by
+  obtain ⟨s, hsc, hspan⟩ := h
+  refine ⟨f '' s, hsc.image f, ?_⟩
+  rw [← Submodule.map_span, hspan, Submodule.map_top, LinearMap.range_eq_top.mpr hf]
+
+/-- Countable generation is invariant under linear equivalences. -/
+theorem CountablyGenerated.of_linearEquiv {R M N : Type*} [Semiring R] [AddCommMonoid M]
+    [Module R M] [AddCommMonoid N] [Module R N] (e : M ≃ₗ[R] N)
+    (h : Module.CountablyGenerated R M) : Module.CountablyGenerated R N :=
+  of_surjective (e : M →ₗ[R] N) e.surjective h
+
+/-- A module is countably generated iff there is a surjective `R`-linear map onto it
+from a free module `R^(I)` on an at most countable index set `I`. -/
+theorem CountablyGenerated.iff_exists_surjective
+    (R M : Type*) [Semiring R] [AddCommMonoid M] [Module R M] :
+    Module.CountablyGenerated R M ↔
+      ∃ (I : Type) (_ : Countable I) (f : (I →₀ R) →ₗ[R] M), Function.Surjective f := by
+  constructor
+  · rintro ⟨s, hsc, hspan⟩
+    obtain ⟨g, hg⟩ := (hsc.insert 0).exists_eq_range (Set.insert_nonempty 0 s)
+    exact ⟨ℕ, inferInstance, Finsupp.linearCombination R g,
+      (span_range_eq_top_iff_surjective_finsuppLinearCombination R).mp
+        (by rwa [← hg, Submodule.span_insert_zero])⟩
+  · rintro ⟨I, hI, f, hf⟩
+    have hfeq : f = Finsupp.linearCombination R fun i => f (Finsupp.single i 1) :=
+      Finsupp.lhom_ext' fun i => LinearMap.ext_ring (by simp)
+    exact ⟨Set.range fun i : I => f (Finsupp.single i 1), Set.countable_range _,
+      (span_range_eq_top_iff_surjective_finsuppLinearCombination R).mpr (hfeq ▸ hf)⟩
+
 end Module
+
+/-- **Stacks 0GVD**. Let `R → S` be a faithfully flat ring map and let `M` be an `R`-module.
+If the base change `S ⊗[R] M` is countably generated as an `S`-module, then `M` is countably
+generated as an `R`-module. -/
+@[stacks 0GVD]
+theorem countablyGenerated_of_faithfullyFlat_baseChange
+    (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] [Module.FaithfullyFlat R S]
+    (M : Type*) [AddCommGroup M] [Module R M]
+    (h : Module.CountablyGenerated S (S ⊗[R] M)) :
+    Module.CountablyGenerated R M := by
+  classical
+  obtain ⟨Y, hYc, hYspan⟩ := h
+  choose fs hfs using fun y : Y => TensorProduct.exists_finset (y : S ⊗[R] M)
+  have : Countable ↑Y := hYc.to_subtype
+  set s : Set M := ⋃ y : Y, Prod.snd '' (fs y : Set (S × M))
+  refine ⟨s, Set.countable_iUnion fun y => ((fs y).finite_toSet.image _).countable, ?_⟩
+  set M' : Submodule R M := Submodule.span R s
+  rw [← Submodule.range_subtype M', LinearMap.range_eq_top,
+    ← Module.FaithfullyFlat.lTensor_surjective_iff_surjective R S M'.subtype]
+  change Function.Surjective (LinearMap.baseChange S M'.subtype)
+  rw [← LinearMap.range_eq_top, eq_top_iff, ← hYspan, Submodule.span_le]
+  intro y hy
+  have hy' : y = ∑ p ∈ fs ⟨y, hy⟩, p.1 ⊗ₜ[R] p.2 := hfs ⟨y, hy⟩
+  rw [SetLike.mem_coe, hy']
+  refine Submodule.sum_mem _ fun p hp => ⟨p.1 ⊗ₜ[R] ⟨p.2, ?_⟩, by simp⟩
+  exact Submodule.subset_span (Set.mem_iUnion.mpr ⟨⟨y, hy⟩, p, hp, rfl⟩)
 
 /- Stacks 00QQ, both directions, are Mathlib's: `Algebra.FinitePresentation.baseChange` is the
 ascending direction (which needs no flatness) and
@@ -230,6 +295,17 @@ At the ring-map level the same pair is `RingHom.finitePresentation_isStableUnder
 `RingHom.FinitePresentation.codescendsAlong_faithfullyFlat`. -/
 
 namespace Module
+
+/-- To find a submodule `K ≤ L` with a property `P` that is finitely generated under a hypothesis
+`Q`, it suffices that `L` has `P` and that `Q` yields a finitely generated `K ≤ L` with `P`. -/
+private theorem exists_le_and_fg_of_imp {R F : Type*} [CommRing R] [AddCommGroup F]
+    [Module R F] (L : Submodule R F) (P : Submodule R F → Prop) (Q : Prop) (hL : P L)
+    (h : Q → ∃ K : Submodule R F, K.FG ∧ K ≤ L ∧ P K) :
+    ∃ K : Submodule R F, K ≤ L ∧ P K ∧ (Q → K.FG) := by
+  by_cases hQ : Q
+  · obtain ⟨K, hfg, hle, hP⟩ := h hQ
+    exact ⟨K, hle, hP, fun _ => hfg⟩
+  · exact ⟨L, le_rfl, hL, fun h => absurd h hQ⟩
 
 section Localization
 
@@ -252,12 +328,148 @@ variable {R : Type u} [CommRing R] (S : Submonoid R) (Rₛ : Type v) [CommRing R
 
 include S Rₛ
 
+/-- The image in `R'` of an element of `S` is a unit. -/
+private theorem isUnit_algebraMap (s : S) : IsUnit (algebraMap R R' (s : R)) := by
+  rw [IsScalarTower.algebraMap_apply R Rₛ R']
+  exact (IsLocalization.map_units Rₛ s).map (algebraMap Rₛ R')
+
+/-- Every element of `R' ⊗[R] M` becomes of the form `1 ⊗ₜ m` after multiplication by the image
+of an element of `S`. -/
+private theorem exists_smul_eq_one_tmul (hsurj : Function.Surjective (algebraMap Rₛ R'))
+    (t : R' ⊗[R] M) :
+    ∃ (s : S) (m : M), (algebraMap R R' (s : R)) • t = (1 : R') ⊗ₜ[R] m := by
+  obtain ⟨u, rfl⟩ := LinearMap.rTensor_surjective M
+    (g := (Algebra.linearMap Rₛ R').restrictScalars R) hsurj t
+  obtain ⟨⟨m, s⟩, hms⟩ : ∃ x : M × S, (x.2 : R) • u = (1 : Rₛ) ⊗ₜ[R] x.1 :=
+    IsLocalizedModule.surj S (TensorProduct.mk R Rₛ M 1) u
+  exact ⟨s, m, by
+    rw [algebraMap_smul, ← map_smul, hms]
+    simp⟩
+
+/-- For a surjection `Rₛ → R'` from a localization `Rₛ = S⁻¹R`, an `R`-linear map `g : M → M'`
+into an `R'`-module exhibits `M'` as the base change of `M` to `R'` as soon as its range spans
+`M'` over `R'` and its kernel dies in `R' ⊗[R] M`. -/
+private theorem isBaseChange_of_ker_le (hsurj : Function.Surjective (algebraMap Rₛ R'))
+    {M' : Type t} [AddCommGroup M'] [Module R M'] [Module R' M'] [IsScalarTower R R' M']
+    (g : M →ₗ[R] M') (hspan : Submodule.span R' (LinearMap.range g : Set M') = ⊤)
+    (hker : LinearMap.ker g ≤ LinearMap.ker (TensorProduct.mk R R' M 1)) :
+    IsBaseChange R' g := by
+  have hbij : Function.Bijective (g.liftBaseChange R') := by
+    refine ⟨?_, by rw [← LinearMap.range_eq_top, LinearMap.range_liftBaseChange, hspan]⟩
+    rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
+    intro z hz
+    obtain ⟨s, m, hsm⟩ := exists_smul_eq_one_tmul S Rₛ hsurj z
+    have h := congrArg (g.liftBaseChange R') hsm
+    rw [map_smul, LinearMap.mem_ker.mp hz, smul_zero, LinearMap.liftBaseChange_tmul,
+      one_smul] at h
+    refine ((isUnit_algebraMap S Rₛ (R' := R') s).smul_eq_zero).mp ?_
+    rw [hsm]
+    exact LinearMap.mem_ker.mp (hker (LinearMap.mem_ker.mpr h.symm))
+  exact IsBaseChange.of_equiv (LinearEquiv.ofBijective _ hbij) fun x => by simp
+
 variable {F : Type*} [AddCommGroup F] [Module R F]
   {F' : Type*} [AddCommGroup F'] [Module R F'] [Module R' F'] [IsScalarTower R R' F']
   {ι : F →ₗ[R] F'} {M' : Type t} [AddCommGroup M'] [Module R M'] [Module R' M']
   [IsScalarTower R R' M']
 
+/-- Denominators can be cleared: along a base change `ι : F → F'` to `R'`, some element of `S`
+takes a given element of `F'` into the range of `ι`. -/
+private theorem exists_smul_mem_range (hsurj : Function.Surjective (algebraMap Rₛ R'))
+    (hι : IsBaseChange R' ι) (y : F') :
+    ∃ (s : S) (z : F), (algebraMap R R' (s : R)) • y = ι z := by
+  obtain ⟨p, hp⟩ := hι.equiv.surjective y
+  obtain ⟨s, z, hsz⟩ := exists_smul_eq_one_tmul S Rₛ hsurj p
+  exact ⟨s, z, by rw [← hp, ← map_smul, hsz, hι.equiv_tmul, one_smul]⟩
+
+/-- Let `ι : F → F'` be a base change to `R'`, let `φ : F → M'` have `R'`-spanning range and let
+`K ≤ Ker φ` be a submodule whose image in `F'` spans the image of `Ker φ` over `R'`. Then `M'` is
+the base change of `F ⧸ K` to `R'` along the map induced by `φ`. -/
+private theorem isBaseChange_liftQ (hsurj : Function.Surjective (algebraMap Rₛ R'))
+    (hι : IsBaseChange R' ι) (φ : F →ₗ[R] M')
+    (hspan : Submodule.span R' (LinearMap.range φ : Set M') = ⊤)
+    (K : Submodule R F) (hK : K ≤ LinearMap.ker φ)
+    (hKK : ∀ c : F, φ c = 0 → ι c ∈ Submodule.span R' (ι '' K)) :
+    IsBaseChange R' (K.liftQ φ hK) := by
+  refine isBaseChange_of_ker_le S Rₛ hsurj _ (by rwa [Submodule.range_liftQ]) ?_
+  obtain ⟨ν, hν⟩ : ∃ ν : F' →ₗ[R'] R' ⊗[R] (F ⧸ K),
+      ∀ c : F, ν (ι c) = (1 : R') ⊗ₜ[R] (K.mkQ c) :=
+    ⟨hι.lift ((TensorProduct.mk R R' (F ⧸ K) 1) ∘ₗ K.mkQ), fun c => hι.lift_eq _ c⟩
+  have hker : Submodule.span R' (ι '' K) ≤ LinearMap.ker ν := by
+    rw [Submodule.span_le]
+    rintro _ ⟨k, hk, rfl⟩
+    simp [hν, (Submodule.Quotient.mk_eq_zero K).mpr hk]
+  intro y hy
+  obtain ⟨c, rfl⟩ := K.mkQ_surjective y
+  have h := hker (hKK c (by simpa using hy))
+  rw [LinearMap.mem_ker, hν c] at h
+  simpa using h
+
+/-- If `M'` is finitely presented over `R'`, then finitely many relations over `R` span, over
+`R'`, the image in `F'` of every relation over `R`. -/
+private theorem exists_fg_le_ker (hsurj : Function.Surjective (algebraMap Rₛ R'))
+    (hι : IsBaseChange R' ι) [Module.Finite R' F'] [Module.FinitePresentation R' M']
+    (φ : F →ₗ[R] M') (hspan : Submodule.span R' (LinearMap.range φ : Set M') = ⊤) :
+    ∃ K : Submodule R F, K.FG ∧ K ≤ LinearMap.ker φ ∧
+      ∀ c : F, φ c = 0 → ι c ∈ Submodule.span R' (ι '' K) := by
+  obtain ⟨φ', hφ'⟩ : ∃ φ' : F' →ₗ[R'] M', ∀ c : F, φ' (ι c) = φ c := ⟨hι.lift φ, hι.lift_eq φ⟩
+  have hφ'surj : Function.Surjective φ' := by
+    rw [← LinearMap.range_eq_top, eq_top_iff, ← hspan, Submodule.span_le]
+    rintro _ ⟨c, rfl⟩
+    exact ⟨ι c, hφ' c⟩
+  obtain ⟨m, k, hk⟩ := Submodule.fg_iff_exists_fin_generating_family.mp
+    (Module.FinitePresentation.fg_ker φ' hφ'surj)
+  have hkker : ∀ j, φ' (k j) = 0 := fun j =>
+    LinearMap.mem_ker.mp (hk.le (Submodule.subset_span ⟨j, rfl⟩))
+  choose s c hsc using fun j : Fin m => exists_smul_mem_range S Rₛ hsurj hι (k j)
+  refine ⟨Submodule.span R (Set.range c), Submodule.fg_span (Set.finite_range c), ?_, ?_⟩
+  · rw [Submodule.span_le]
+    rintro _ ⟨j, rfl⟩
+    exact LinearMap.mem_ker.mpr (by rw [← hφ', ← hsc j, map_smul, hkker j, smul_zero])
+  · have hle : Submodule.span R' (Set.range k) ≤
+        Submodule.span R' (ι '' Submodule.span R (Set.range c)) := by
+      rw [Submodule.span_le]
+      rintro _ ⟨j, rfl⟩
+      obtain ⟨u, hu⟩ := isUnit_algebraMap S Rₛ (R' := R') (s j)
+      rw [SetLike.mem_coe, show k j = ((u⁻¹ : R'ˣ) : R') • ι (c j) by
+        rw [← hsc j, ← hu, smul_smul, u.inv_mul, one_smul]]
+      exact Submodule.smul_mem _ _ (Submodule.subset_span
+        ⟨c j, Submodule.subset_span ⟨j, rfl⟩, rfl⟩)
+    exact fun z hz => hle (hk.ge (LinearMap.mem_ker.mpr (by rw [hφ', hz])))
+
 end BaseChange
+
+/-- **Stacks 05N5.** Let `R` be a ring, `S ⊆ R` a multiplicative subset, `Rₛ = S⁻¹R` and let
+`R'` be a quotient of `Rₛ` (for instance `R' = S⁻¹(R/I) = Rₛ/I·Rₛ` for an ideal `I ⊆ R`). For
+every finite `R'`-module `M'` there is a finite `R`-module `M` and an `R`-linear map
+`g : M → M'` exhibiting `M'` as the base change `R' ⊗_R M`, i.e. as `S⁻¹(M/IM)`; and if `M'` is
+finitely presented over `R'`, then `M` may be taken finitely presented over `R`. -/
+@[stacks 05N5 "Stated for an arbitrary surjection `Rₛ → R'` from a localization `Rₛ = S⁻¹R`
+in place of `R' = S⁻¹(R/I)`, of which it is the case `R' = Rₛ ⧸ I·Rₛ`; `S⁻¹(M/IM)` is the base
+change `R' ⊗_R M`, pinned by `IsBaseChange R' g` for the source's map `g : M → M'`. Items (1)
+and (2) are the two conjuncts."]
+theorem exists_finite_isBaseChange_of_surjective_algebraMap {R : Type u} [CommRing R]
+    (S : Submonoid R) (Rₛ : Type v) [CommRing Rₛ] [Algebra R Rₛ] [IsLocalization S Rₛ]
+    {R' : Type w} [CommRing R'] [Algebra R R'] [Algebra Rₛ R'] [IsScalarTower R Rₛ R']
+    (M' : Type t) [AddCommGroup M'] [Module R M'] [Module R' M'] [IsScalarTower R R' M']
+    [Module.Finite R' M'] (hsurj : Function.Surjective (algebraMap Rₛ R')) :
+    ∃ (M : Type u) (_ : AddCommGroup M) (_ : Module R M) (g : M →ₗ[R] M'),
+      Module.Finite R M ∧ IsBaseChange R' g ∧
+        (Module.FinitePresentation R' M' → Module.FinitePresentation R M) := by
+  obtain ⟨n, x, hx⟩ := Module.Finite.exists_fin (R := R') (M := M')
+  obtain ⟨ι, hι⟩ : ∃ ι : (Fin n → R) →ₗ[R] (Fin n → R'), IsBaseChange R' ι :=
+    ⟨_, IsBaseChange.finitePow (Fin n) (IsBaseChange.linearMap R R')⟩
+  obtain ⟨φ, hspan⟩ : ∃ φ : (Fin n → R) →ₗ[R] M',
+      Submodule.span R' (LinearMap.range φ : Set M') = ⊤ :=
+    ⟨Fintype.linearCombination R x, by
+      rw [Fintype.range_linearCombination, Submodule.span_span_of_tower, hx]⟩
+  obtain ⟨K, hKle, hKK, hKfg⟩ := exists_le_and_fg_of_imp (LinearMap.ker φ)
+    (fun K => ∀ c, φ c = 0 → ι c ∈ Submodule.span R' (ι '' K)) (Module.FinitePresentation R' M')
+    (fun z hz => Submodule.subset_span ⟨z, hz, rfl⟩) fun _ => exists_fg_le_ker S Rₛ hsurj hι φ hspan
+  exact ⟨(Fin n → R) ⧸ K, inferInstance, inferInstance, K.liftQ φ hKle,
+    Module.Finite.of_surjective K.mkQ K.mkQ_surjective,
+    isBaseChange_liftQ S Rₛ hsurj hι φ hspan K hKle hKK,
+    fun h => Module.finitePresentation_of_surjective K.mkQ K.mkQ_surjective
+      (by simpa using hKfg h)⟩
 
 end Module
 

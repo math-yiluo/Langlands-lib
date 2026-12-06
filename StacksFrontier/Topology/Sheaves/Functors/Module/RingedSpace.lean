@@ -70,6 +70,10 @@ a sheaf of rings for the open-cover topology on `Opens X`. -/
 
 namespace RingedSpaceModuleAdjunction
 
+/-- The category of sheaves of modules over the structure sheaf of a ringed space. -/
+noncomputable abbrev ModuleSheaves (X : RingedSpace.{u, u}) :=
+  SheafOfModules.{u} (structureSheafRing X)
+
 section
 variable {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
 
@@ -104,6 +108,11 @@ noncomputable def modulePushforward :
 
 end
 
+/-- Pushforward of sheaves of modules along a morphism of ringed spaces is additive. -/
+instance modulePushforward_additive {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) :
+    (modulePushforward f).Additive where
+  map_add := rfl
+
 /-- The pushforward functor `f_* : Mod(𝒪_X) ⥤ Mod(𝒪_Y)` along a morphism `f` of ringed
 spaces, in the form `SheafOfModules.pushforward (structureSheafHom f)`, admits a left adjoint. -/
 instance pushforward_structureSheafHom_isRightAdjoint {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) :
@@ -135,6 +144,32 @@ noncomputable def modulePullbackPushforwardAdjunction {X Y : RingedSpace.{u, u}}
   letI : (SheafOfModules.pushforward (structureSheafHom f)).IsRightAdjoint :=
     modulePushforward_isRightAdjoint f
   SheafOfModules.pullbackPushforwardAdjunction (structureSheafHom f)
+
+/-- Pullback of sheaves of modules along a morphism of ringed spaces is additive. -/
+noncomputable instance modulePullback_additive {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) :
+    (modulePullback f).Additive :=
+  (modulePullbackPushforwardAdjunction f).left_adjoint_additive
+
+/-- The pullback of the structure sheaf is the structure sheaf, `f^* 𝒪_Y ≅ 𝒪_X`, by the
+morphism `SheafOfModules.pullbackObjUnitToUnit` adjoint to `f^♯ : 𝒪_Y ⟶ f_* 𝒪_X`. -/
+noncomputable def modulePullbackObjUnitIso {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) :
+    (modulePullback f).obj (SheafOfModules.unit (structureSheafRing Y)) ≅
+      SheafOfModules.unit (structureSheafRing X) :=
+  haveI : (opensMap f).Final := CategoryTheory.final_of_representablyFlat _
+  (asIso (SheafOfModules.pullbackObjUnitToUnit.{u} (structureSheafHom f)) :
+    (SheafOfModules.pullback (structureSheafHom f)).obj
+      (SheafOfModules.unit (structureSheafRing Y)) ≅
+      SheafOfModules.unit (structureSheafRing X))
+
+/-- The pullback of a free sheaf of modules is free on the same index type,
+`f^* (𝒪_Y^{(I)}) ≅ 𝒪_X^{(I)}`. -/
+noncomputable def modulePullbackObjFreeIso {X Y : RingedSpace.{u, u}} (f : X ⟶ Y)
+    (I : Type u) :
+    (modulePullback f).obj (SheafOfModules.free I) ≅ SheafOfModules.free I :=
+  haveI : (opensMap f).Final := CategoryTheory.final_of_representablyFlat _
+  (SheafOfModules.pullbackObjFreeIso.{u} (structureSheafHom f) I :
+    (SheafOfModules.pullback (structureSheafHom f)).obj (SheafOfModules.free I) ≅
+      SheafOfModules.free I)
 
 /-- The preimages of a cover of the target by open sets form a cover of the source. -/
 lemma coversTop_preimage {X Y : RingedSpace.{u, u}} (f : X ⟶ Y) {I : Type u}

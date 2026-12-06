@@ -1,12 +1,38 @@
-# Integrality of the normalization morphism
+# Normalization as a coproduct of normalized irreducible components
 
 Module `StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Components`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-`Scheme.isIntegralHom_normalization` proves that the normalization morphism `X.stacksNormalization hX` of a scheme X is integral. The hypothesis `hX` asks that every quasi-compact open of X have finitely many irreducible components; X may have nilpotents.
+## Main definitions and results
 
-The normalization morphism is by definition the structural morphism of the relative normalization of `Scheme.fromGenericPointResidueFields X`, the morphism from the spectra of the residue fields at the generic points of X, which is quasi-compact under `hX` and quasi-separated; the structural morphism of a relative normalization is integral.
+`Scheme.reducedComponent` gives each irreducible component Z of X the reduced closed subscheme structure cut out by its vanishing ideal. The closed immersion `Scheme.reducedComponentι` has image Z and carries the generic point to the generic point of Z. The subscheme is integral and its quasi-compact opens have finitely many irreducible components. The map factors by a closed immersion `Scheme.reducedComponentToReduction` through the reduction of X. The latter has the same generic points as X under its canonical homeomorphism.
 
-`Scheme.stacksNormalization` is this library's own normalization of a scheme, defined in `StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Scheme`. The module docstring describes the normalization of X as the coproduct of the normalizations of its reduced irreducible components and cites Stacks Project Tags 0CDV, 035O, 035Q and 0H7D for it; the definitions and results it lists are not in the file, and its section headings have nothing under them.
+The induced map from the coproduct of these reduced components to the reduction, `Scheme.reducedComponentsToReduction`, is birational (`Scheme.isBirational_reducedComponentsToReduction`). It bijects the generic points, and at each generic point the corresponding closed immersion gives a surjective map from a field on stalks, hence an isomorphism.
+
+`Scheme.isIntegralHom_normalization` proves that X's normalization morphism is integral under the hypothesis that every quasi-compact open of X has finitely many irreducible components, by integrality of the structural morphism of relative normalization. The coproduct `Scheme.sigmaNormalizationReducedComponent` of the component normalizations is normal. Its map to the reduction, `Scheme.sigmaNormalizationToReduction`, is birational by composition, and integral under the same finiteness hypothesis. Each summand is integral over the reduction; only finitely many summands can meet a given affine open there, by `Scheme.finite_setOf_irreducibleComponents_inter_nonempty`: an open with finitely many irreducible components meets only finitely many components of X, since distinct components leave distinct traces on it.
+
+`Scheme.exists_iso_normalizationScheme_of_isIntegralHom_of_isBirational` identifies an integral morphism Y ⟶ X from a normal scheme Y with X's normalization, over X. It assumes finitely many irreducible components on each quasi-compact open of X and its inverse image, and birationality on each such restriction. It first identifies the two normalization schemes, then uses normality of Y to identify Y with its own normalization.
+
+`Scheme.exists_iso_normalizationScheme_sigma_reducedComponent` (Tag 0CDV) identifies X's normalization with the coproduct of the component normalizations over X, assuming component finiteness on every quasi-compact open of X. It applies the preceding criterion over the reduction, then transports the isomorphism to X (Tag 035O).
+
+## Watch for
+
+X need not be reduced. The birationality statements for the coproduct maps are over the reduction, not over a potentially nonreduced X. The module docstring also lists a separate disjoint-union theorem for Tag 035Q part (1); that declaration is not here.
+
+## Stacks Project tags
+
+| Tag | Declaration | Note |
+| --- | --- | --- |
+| [0CDV](https://stacks.math.columbia.edu/tag/0CDV) | `exists_iso_normalizationScheme_sigma_reducedComponent` |  |
+
+## References to EGA and SGA
+
+| Source | Place | Declaration | Note |
+| --- | --- | --- | --- |
+| EGA | IV 13.1.2 | `reducedComponent` | partial |
+| SGA | 4 IX 5.6 | `reducedComponent` | The schemes Y_i |
+| EGA | II 6.5.1 | `isIntegral_reducedComponent` | partial |
+| EGA | IV 17.15.14.1 | `exists_iso_normalizationScheme_of_isIntegralHom_of_isBirational` | (i) |
+| SGA | 3 X 5.14.0 | `sigmaNormalizationToReduction` |  |
 
 ## Origin of the file
 
@@ -14,8 +40,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 31 declarations of the source file 1 are kept. The 30 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
+- Of the 31 declarations of the source file 30 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.Scheme.exists_iso_sigma_isIntegral_isNormal_normalizationScheme`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- The 5 references to EGA and SGA that the source writes as attributes of that library belong to declarations left out; none remains.
+- 5 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.

@@ -9,11 +9,11 @@ The file defines finiteness properties for normalization and integral closure in
 - `IsUniversallyJapaneseRing R` requires each finite-type domain algebra over `R` to be Japanese.
 - `StacksIsNagataRing R` requires Noetherianity and the Japanese condition for every prime quotient. An instance projects Noetherianity from this class.
 
-The N-2 abbreviations `IsN2Aux`, `IsN2_032k`, `IsN2_032s`, and `IsN2_032u` use the canonical fraction ring.
+The N-2 abbreviations `IsN2Aux`, `IsN2_032k`, `IsN2_032s` and `IsN2_032u` use the canonical fraction ring. `StacksIsN1` applies to commutative rings with zero divisors, using the total ring of fractions. The class definitions and the N-2 abbreviations quantify over finite extension fields or finite-type domain algebras in the universe of the base.
 
-These are the Stacks library's predicates. `StacksIsN1` also applies to commutative rings with zero divisors, using the total ring of fractions. The class definitions and the N-2 abbreviations quantify over finite extension fields or finite-type domain algebras in the universe of the base. The module docstring writes the N-1 predicate and the Nagata class without the prefix `Stacks`, and still lists N-1 and N-2 variants over a specified fraction field and a second form of the universally Japanese condition, which are not in the file.
+In addition, `IsN1_032m R K` and `IsN2_032m R K` use a specified fraction field K of a domain R instead of the canonical choice. The first asks for finiteness of the integral closure in K; the second asks for it in each finite-dimensional extension of K with the compatible scalar tower.
 
-References are Tag 032F for N-1 and N-2, Tag 032R for the universally Japanese and Nagata conditions, Tag 0351, and Grothendieck and Dieudonné's *Éléments de géométrie algébrique*, EGA 0 23.1.1 and EGA IV 7.7.1.
+The module docstring writes the N-1 predicate and the Nagata class without the prefix `Stacks`, and lists a second form of the universally Japanese condition, which is not in the file.
 
 ## Stacks Project tags
 
@@ -34,6 +34,7 @@ References are Tag 032F for N-1 and N-2, Tag 032R for the universally Japanese a
 | EGA | 0 23.1.1 | `IsN2_032u` |  |
 | EGA | 0 23.1.1 | `IsN2_032s` |  |
 | EGA | 0 23.1.1 | `IsN2_032k` |  |
+| EGA | 0 23.1.1 | `IsN2_032m` |  |
 
 ## Origin of the file
 
@@ -41,9 +42,9 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 19 declarations of the source file 16 are kept. The 3 left out are not needed by the results for which the extract is made: `IsN1_032m`, `IsN2_032m`, `IsUniversallyJapanese`.
+- Of the 19 declarations of the source file 18 are kept. The 1 left out are not needed by the results for which the extract is made: `IsUniversallyJapanese`.
 - Renamed, the source's name being declared elsewhere as well (`licenses/Stacks/STX-RENAMES.tsv.md`): `IsN1` is `StacksIsN1` here; `IsNagataRing` is `StacksIsNagataRing` here; `IsNagataRing.isJapaneseRing_quotient` is `StacksIsNagataRing.isJapaneseRing_quotient` here; `IsNagataRing.isNoetherianRing` is `StacksIsNagataRing.isNoetherianRing` here; `IsNagataRing.mk` is `StacksIsNagataRing.mk` here.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 6 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 7 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 2 others belong to declarations left out.

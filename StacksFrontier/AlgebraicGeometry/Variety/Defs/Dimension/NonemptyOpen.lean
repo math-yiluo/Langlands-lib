@@ -165,6 +165,16 @@ theorem topologicalKrullDim_eq_of_isOpen
     _ = topologicalKrullDim U :=
       (TopologicalSpace.topologicalKrullDim_eq_iSup_localKrullDim U).symm
 
+/-- The dimension of an irreducible scheme locally of finite type over a field equals its
+dimension at every point. -/
+@[stacks 0A21 "dimension_at_point_irreducible"]
+theorem topologicalKrullDim_eq_topologicalKrullDimAt_of_irreducible
+    (k : Type u) [Field k] (X : Scheme.{u}) (f : X ⟶ Spec (.of k))
+    [LocallyOfFiniteType f] [IrreducibleSpace X] (x : X) :
+    topologicalKrullDim X = stacksTopologicalKrullDimAt X x := by
+  obtain ⟨⟨U, hxU, hU, hdim⟩, _⟩ := topologicalKrullDimAt_isLeast X x
+  exact (topologicalKrullDim_eq_of_isOpen k X f U hU ⟨x, hxU⟩).trans hdim.symm
+
 end AlgebraicGeometry
 
 end

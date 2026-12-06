@@ -40,8 +40,9 @@ germs.
 
 The Lean proof is adapted from `StacksFrontier/AlgebraicGeometry/FormalGeometry/Completion/StalkBaseChange.lean`
 in AxiomMath/Stacks, commit `c496df0d9beea9deaeabcea8492605f9a0a2313b`.
-The induced map of adic completions is from `StacksFrontier/RingTheory/AdicCompletion/CompletionMap.lean`
-at the same commit. The affine-chart argument uses that the projection
+The induced map of adic completions, `adicCompletionMap`, is the definition of
+`StacksFrontier/RingTheory/AdicCompletion/CompletionMap.lean`, which the file imports through
+`StacksFrontier.RingTheory.AdicCompletion.PermanenceOfProperties`. The affine-chart argument uses that the projection
 \(Y\to X\) is affine. The file names the resulting ring equivalence and
 its compatibility with the stalk map. The source is distributed under the
 Apache License, Version 2.0. [AxiomMath/Stacks source](https://github.com/AxiomMath/Stacks/blob/c496df0d9beea9deaeabcea8492605f9a0a2313b/StacksFrontier/AlgebraicGeometry/FormalGeometry/Completion/StalkBaseChange.lean),

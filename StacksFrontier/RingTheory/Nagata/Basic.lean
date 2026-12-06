@@ -38,10 +38,7 @@ public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.NormNum.RealSqrt
 import Mathlib.Tactic.Polynomial.Basic
 public import Mathlib.Topology.Sheaves.Init
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.Polynomial.IsIntegral
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
+public import StacksFrontier.RingTheory.IntegralClosure.AlmostIntegral
 public import StacksFrontier.RingTheory.Nagata.Japanese.EssFiniteType
 public import StacksFrontier.RingTheory.Nagata.Japanese.Localization
 public import StacksFrontier.RingTheory.Nagata.Japanese.N1Criterion
@@ -418,6 +415,33 @@ extension of `K`.
 @[expose] public section
 
 -- Main Statement(s)
+
+/-- Stacks Tag 032M, Lemma 10.161.11. For a Noetherian domain `R` whose fraction
+field `K` has characteristic zero, `R` is N-1 if and only if `R` is N-2 (Japanese). -/
+@[stacks 032M]
+theorem N1_iff_N2 (R K : Type u) [CommRing R] [IsDomain R] [IsNoetherianRing R]
+    [Field K] [Algebra R K] [IsFractionRing R K] [CharZero K] :
+    IsN1_032m R K ↔ IsN2_032m R K := by
+  constructor
+  · -- N1 → N2. Replace R by its normalization R' = integralClosure R K, which is
+    -- module-finite over R (the N-1 hypothesis), hence integral over R, integrally
+    -- closed in K, and Noetherian. For a finite extension L/K, the integral closure
+    -- C' = integralClosure R' L is finite over R' (Stacks 032L,
+    -- `IsIntegralClosure.finite`; char 0 supplies separability), hence finite over R.
+    -- The inclusion `integralClosure R L ↪ C'` is an injective R-linear map, so
+    -- `Module.Finite.of_injective` gives the result.
+    intro h L _ _ _ _ _
+    set R' := integralClosure R K with hR'
+    have hfin : Module.Finite R R' := h
+    have hint : Algebra.IsIntegral R R' := Algebra.IsIntegral.of_finite R R'
+    have hic : IsIntegrallyClosed R' := by
+      rw [isIntegrallyClosed_iff K]
+      exact fun {x} hx => ⟨⟨x, isIntegral_trans x hx⟩, rfl⟩
+    have hnoeth : IsNoetherianRing R' := IsNoetherianRing.of_finite R R'
+    exact isN_core R R' L L hfin (AlgHom.id R L) Function.injective_id
+      (IsIntegralClosure.finite R' K L _)
+  · -- N2 → N1: instantiate the N-2 hypothesis at L = K.
+    exact fun h => h K
 
 end
 end

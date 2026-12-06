@@ -93,6 +93,25 @@ instance stacks_isReduced_subscheme_vanishingIdeal (Z : Closeds X) :
   isReduced_subscheme _ fun U ↦ by
     rw [vanishingIdeal_ideal]; exact PrimeSpectrum.isRadical_vanishingIdeal _
 
+/-- The reduced induced closed subscheme on a closed subset `Z` has underlying set `Z`.
+
+Together with the instance above this says that `(vanishingIdeal Z).subscheme` is a reduced
+closed subscheme of `X` supported exactly on `Z`. -/
+@[simp]
+theorem range_subschemeι_vanishingIdeal (Z : Closeds X) :
+    Set.range (vanishingIdeal Z).subschemeι = Z :=
+  (range_subschemeι _).trans (coe_support_vanishingIdeal Z)
+
+/-- A closed subscheme supported on an irreducible closed subset has irreducible underlying
+space: its closed immersion is an embedding, hence a homeomorphism onto that subset. -/
+theorem irreducibleSpace_subscheme (X : Scheme.{u}) (I : X.IdealSheafData)
+    (hirr : IsIrreducible (Set.range I.subschemeι)) : IrreducibleSpace I.subscheme := by
+  have hemb : Topology.IsEmbedding I.subschemeι.base := IsPreimmersion.isEmbedding I.subschemeι
+  let h : I.subscheme ≃ₜ Set.range I.subschemeι.base := hemb.toHomeomorph
+  have : IrreducibleSpace (Set.range I.subschemeι.base) := by
+    rw [← isIrreducible_iff_irreducibleSpace]; exact hirr
+  exact h.symm.surjective.irreducibleSpace h.symm.continuous
+
 end IdealSheafData
 
 end AlgebraicGeometry.Scheme

@@ -133,6 +133,12 @@ namespace IsDiscreteValuationRing
 
 namespace ReducedTensorTower
 
+-- Compatibility aliases for the valuation-theory namespace used by older consumers.
+export _root_.ReducedTensorTower
+  (Reduction reductionMap reductionMap_mk reductionMap_comp reductionEquiv
+    reductionEquiv_mk reducedTensorMap reducedTensorMap_tmul
+)
+
 end ReducedTensorTower
 
 end IsDiscreteValuationRing

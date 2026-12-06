@@ -2,24 +2,9 @@
 
 Module `StacksFrontier.Algebra.Module.Projective.CountablyGenerated`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-One result on projectivity and countable generation: freeness of all projective modules over a ring reduces to the countably generated ones.
+For any ring R, `Module.forall_free_of_projective_iff_forall_free_of_projective_of_countable_span` says that every projective R-module is free if and only if every projective R-module admitting a countable spanning set is free. The two universal quantifiers range over modules in the same universe, independent of the universe of R. Commutativity is not assumed.
 
-## Main results
-
-- `Module.forall_free_of_projective_iff_forall_free_of_projective_of_countable_span` (Tag 0590), proved as `Module.CountableSpanFree.forall_free_iff`: for any ring `R` (not necessarily commutative), every projective `R`-module is free if and only if every projective `R`-module with a countable spanning set is free. Both sides quantify over modules in one universe `v`, unrelated to the universe `u` of `R`.
-
-## Proofs
-
-One direction is a weakening of the hypothesis. For the other, Kaplansky's decomposition (Tag 058Y, from another file) writes a projective module as an internal direct sum of countably generated projective submodules, free by hypothesis; a private lemma shows that an independent set of free submodules with supremum `⊤` makes the module free, and another turns a submodule spanned by a countable subset of `M` into a module with a countable spanning set of its own.
-
-## Watch for
-
-- Countable generation is written inline, as `∃ s : Set M, s.Countable ∧ Submodule.span R s = ⊤`, not as a predicate.
-- The module docstrings also describe Tags 05A0 and 05A1 (a direct sum of countably generated modules that maps universally injectively into a flat Mittag-Leffler module, or into a power series ring over a Noetherian ring, is projective) and name declarations for them. The file holds neither result; their namespaces are empty.
-
-## References
-
-Tag 0590, and Kaplansky, *Projective modules*, Ann. of Math. 68 (1958). The proof rests on Tag 058Y; the comments cite further tags.
+The proof `Module.CountableSpanFree.forall_free_iff` decomposes a projective module as an internal direct sum of countably generated projective submodules by Kaplansky's theorem. A countable spanning set lying in each submodule spans that submodule in its own right, so the hypothesis makes each summand free. Their direct sum is free. The docstrings also discuss projectivity results involving universally injective maps; those results are not proved here.
 
 ## Stacks Project tags
 

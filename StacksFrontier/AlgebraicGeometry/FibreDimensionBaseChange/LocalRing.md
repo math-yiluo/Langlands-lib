@@ -2,19 +2,13 @@
 
 Module `StacksFrontier.AlgebraicGeometry.FibreDimensionBaseChange.LocalRing`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-One result on local rings of schemes.
+For a flat morphism `φ : A ⟶ B` of locally Noetherian schemes and a point `a` of `A`, `AlgebraicGeometry.ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat` gives `dim 𝒪_{A,a} = dim 𝒪_{B,φ(a)} + dim 𝒪_{A_{φ(a)},a}`, where the point of the fibre is `φ.asFiber a`. Dimensions are Krull dimensions in `WithBot ℕ∞`.
 
-- `AlgebraicGeometry.ringKrullDim_stalk_eq_add_ringKrullDim_stalk_fiber_of_flat` (Tag 00ON, named in its docstring): for a flat morphism `φ : A ⟶ B` of locally Noetherian schemes and a point `a` of `A`, the Krull dimension of `𝒪_{A,a}` is that of `𝒪_{B,φ a}` plus that of the local ring of the fibre of `φ` over `φ a` at the point `φ.asFiber a`.
+The stalk map is flat and local. The proof applies the imported dimension formula for a flat local homomorphism of Noetherian local rings, identifying its closed fibre ring with the local ring of the scheme-theoretic fibre by the imported `quotientStalkEquivFiberStalk`.
 
-The map of local rings is flat and local, so the dimension formula for a flat local homomorphism of Noetherian local rings applies; `quotientStalkEquivFiberStalk` identifies its closed fibre with the local ring of the fibre. Dimensions take values in `WithBot ℕ∞`.
+The comparison of local rings of fibres under base change announced in the module docstring is not in this file.
 
-## Watch for
-
-- The module docstring announces the comparison of local rings of fibres under base change (Tag 02FY, parts (2) and (3)), with the choice of a point at which nothing changes. The file holds none of this; its section on base change is empty.
-
-## References
-
-Tag 00ON. The table below lists places in EGA of which the result is a special case.
+References: Tag 00ON.
 
 ## References to EGA and SGA
 

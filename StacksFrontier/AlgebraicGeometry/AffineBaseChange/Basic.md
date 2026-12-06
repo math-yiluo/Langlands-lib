@@ -1,14 +1,14 @@
-# Inverse image of a quasi-coherent module along an open immersion
+# Local detection of isomorphisms and quasi-coherent pullback
 
 Module `StacksFrontier.AlgebraicGeometry.AffineBaseChange.Basic`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-One lemma on sheaves of modules on schemes.
+## Main results
 
-- `Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isOpenImmersion`: for an open immersion `f : X ⟶ Y` and a quasi-coherent module `N` on `Y`, the inverse image `f^* N` (`(Scheme.Modules.pullback f).obj N`) is quasi-coherent. The proof transports quasi-coherence of the restriction of `N` along the isomorphism `Scheme.Modules.restrictFunctorIsoPullback f` between restriction and inverse image.
+In the namespace `Stacks.AlgebraicGeometry.AffineBaseChange`, `isIso_of_isIso_stalk` tests a map of modules on a scheme on its abelian-group stalks. It uses the stalkwise criterion for sheaves of abelian groups and reflection of isomorphisms by the underlying presheaf functor. By the stalk comparison for restriction, `isIso_of_isIso_restrict` consequently tests invertibility on any open cover. For a morphism between quasi-coherent modules on Spec R, `isIso_of_isIso_moduleSpecΓ` tests invertibility on global sections, transporting along the natural isomorphisms from the tilde of global sections.
 
-## Watch for
+The inverse image of a quasi-coherent module is quasi-coherent for an open immersion (`isQuasicoherent_pullback_of_isOpenImmersion`), for a map between affine schemes (`isQuasicoherent_pullback_of_isAffine`), and for any map of schemes (`isQuasicoherent_pullback`, Stacks Tag 01BG). For open immersions, pullback is isomorphic to restriction. The affine case uses the inverse-image result for maps of spectra, transported across the affine identifications. For an arbitrary f, cover the source by affine opens U lying over affine opens V of the target. The restriction of the pullback to U is isomorphic to the affine pullback of the restriction to V; these restrictions have presentations and give quasi-coherence on the source.
 
-- The module docstring announces local criteria for a morphism of modules to be invertible, a criterion on global sections over an affine scheme, and quasi-coherence of the inverse image along an arbitrary morphism (Tag 01BG), as steps towards Tag 02KG. The file holds none of these, only the open immersion case above.
+The global-sections criterion assumes quasi-coherence on both sides; the two local criteria do not.
 
 ## Origin of the file
 
@@ -16,6 +16,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 7 declarations of the source file 1 are kept. The 6 left out are not needed by the results for which the extract is made: `Stacks.AlgebraicGeometry.AffineBaseChange.isIso_map_of_isIso_app`, `Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_moduleSpecΓ`, `Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_restrict`, `Stacks.AlgebraicGeometry.AffineBaseChange.isIso_of_isIso_stalk`, `Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback`, `Stacks.AlgebraicGeometry.AffineBaseChange.isQuasicoherent_pullback_of_isAffine`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

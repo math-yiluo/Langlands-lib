@@ -60,6 +60,16 @@ theorem ker_eq_nilradical_of_support_eq_top {Z W : Scheme.{u}} (i : Z ⟶ W)
       (Scheme.IdealSheafData.vanishingIdeal_support).symm
     _ = W.nilradical := by simp [h]
 
+/-- If the fibre of `f` over `y` is reduced, then so is the fibre over `y` of the restriction of
+`f` to an open subscheme of its source. -/
+theorem isReduced_fiber_comp {U X Y : Scheme.{u}} (i : U ⟶ X) (f : X ⟶ Y)
+    [IsOpenImmersion i] (y : Y) [IsReduced (f.fiber y)] :
+    IsReduced ((i ≫ f).fiber y) := by
+  have hred : IsReduced (pullback i (f.fiberι y)) :=
+    isReduced_of_isOpenImmersion (pullback.snd i (f.fiberι y))
+  exact ObjectProperty.prop_of_iso IsReduced
+    (pullbackRightPullbackFstIso f (Y.fromSpecResidueField y) i) hred
+
 namespace Scheme.Hom
 
 /-- A point of the scheme-theoretic fibre of `f` over `y` is carried by `f` to `y`. -/

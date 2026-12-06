@@ -1,26 +1,14 @@
-# A finite free sheaf onto `M^~` makes `M` a finite module
+# Finite generation on affine schemes
 
 Module `StacksFrontier.AlgebraicGeometry.CoherentTFAE.Affine`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-On `Spec R`, the file shows that an `R`-module `M` is finite as soon as the sheaf `M^~` receives an epimorphism from a finite free sheaf of modules. This is one direction of the affine dictionary between finite modules and finitely generated sheaves, an input to the characterization of coherent modules on a locally Noetherian scheme.
+For a sheaf of modules `M` over a sheaf of rings on a site, `Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_of_generatingSections` shows that finitely many generating global sections imply `M.IsFiniteType`. The generating family gives local generators by restriction on the trivial cover. The theorem assumes binary products in the site, weak sheafification of abelian groups on the site, sheafification on every slice, and the locally bijective description of weak equivalences for each.
 
-## Results
+Let `R` be a commutative ring and `M` an `R`-module. A family of elements indexed by `ι` gives a map from the free sheaf on `ι` to `M^~` (`tildeFreeHom`), by applying tilde to the linear combination map and identifying the associated sheaf of the free module with the free sheaf. If the family spans `M`, the linear combination map is surjective and tilde preserves its epimorphism, so `epi_tildeFreeHom` proves the sheaf map epic. `tildeGeneratingSections` packages it as generating sections of `M^~`.
 
-- `finite_of_epi_free_tilde`: for an `R`-module `M`, a finite type `ι : Type u` and an epimorphism `p : free ι ⟶ M^~` of sheaves of modules on `Spec R` (passed as an explicit proof `hp : Epi p`), `M` is a finite `R`-module.
-- `epi_of_map_epi`: a faithful functor reflects epimorphisms; this is Mathlib's `Functor.epi_of_epi_map`, with the hypothesis an explicit argument.
+Conversely, `finite_of_epi_free_tilde` assumes an explicit epimorphism from a free sheaf on a finite index type onto `M^~`. Using fullness of tilde and the free-sheaf identification, it comes from a map from a finite free `R`-module onto `M`: `epi_of_map_epi` reflects epicness by faithfulness, and epic module maps are surjective.
 
-## Proof
-
-Composing `p` with the isomorphism `tildeFinsupp ι` between `(ι →₀ R)^~` and `free ι` gives an epimorphism out of `(ι →₀ R)^~`. Since `~` is full, it is the image of a map `(ι →₀ R) ⟶ M`, which is surjective because the faithful functor `~` reflects epimorphisms. A private lemma composes an isomorphism, given by an explicit `IsIso` proof, with an epimorphism.
-
-## Watch for
-
-- `Epi` and `IsIso` facts are passed as explicit proofs because instance search does not find them on morphisms of `(Spec R).Modules`; the module docstring explains why.
-- The module docstring also announces that finitely many global generating sections give finite type on any site, that `M^~` is of finite type when `M` is finite, and the case of global generating sections of `M^~`. The file holds none of these; its section on sites is empty.
-
-## References
-
-Tag 01XZ, Tag 01B4, Tag 01PB.
+The module docstring also announces that `M^~` is of finite type when `M` is finite, and the case of finitely many global generating sections of `M^~`; neither is in the file.
 
 ## Origin of the file
 
@@ -28,6 +16,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 9 declarations of the source file 3 are kept. The 6 left out are not needed by the results for which the extract is made: `Stacks.AlgebraicGeometry.CoherentTFAE.epi_tildeFreeHom`, `Stacks.AlgebraicGeometry.CoherentTFAE.finite_of_generatingSections_tilde`, `Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_of_generatingSections`, `Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_tilde`, `Stacks.AlgebraicGeometry.CoherentTFAE.tildeFreeHom`, `Stacks.AlgebraicGeometry.CoherentTFAE.tildeGeneratingSections`.
+- Of the 9 declarations of the source file 7 are kept. The 2 left out are not needed by the results for which the extract is made: `Stacks.AlgebraicGeometry.CoherentTFAE.finite_of_generatingSections_tilde`, `Stacks.AlgebraicGeometry.CoherentTFAE.isFiniteType_tilde`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

@@ -9,9 +9,9 @@ This file describes the localizations at minimal primes and uses them to embed a
 
 The localization at a minimal prime has Krull dimension at most zero. The lemma `nilradical_eq_sInf_minimalPrimes` identifies the intersection of the minimal primes with the nilradical, which vanishes in the reduced case. There the kernel of each localization is its corresponding minimal prime.
 
-The definitions, the Krull-dimension bound and the nilradical lemma apply to commutative semirings. The embedding and zero-divisor equality are stated for reduced commutative rings. The module docstring still announces an embedding into a product of fields as a theorem of its own, a basic open separating a minimal prime from a quasi-compact open, and the nilpotence of the maximal ideal of the localization at a minimal prime; none of these is in the file.
+The definitions, the Krull-dimension bound and the nilradical lemma apply to commutative semirings. The embedding and zero-divisor equality are stated for reduced commutative rings. The embedding is expressed by injectivity of the product map and the separate field statement. The module docstring also announces a single injective ring map into a product of fields and the nilpotence of every element of the maximal ideal of the localization at a minimal prime as results; neither is in the file, the second being used only inside a private proof.
 
-The Stacks attributes cite Tag 00EW; the module docstring also lists Tag 00EV and Tag 00EU. The references for the nilradical, local dimension and reduced-ring statements are EGA 0 1.1.1, EGA 0 1.5.8, EGA I 7.1.5 and EGA IV 20.1.3.1.
+For a commutative semiring, `PrimeSpectrum.exists_disjoint_basicOpen_of_mem_minimalPrimes` gives a principal open neighbourhood of a minimal prime p disjoint from a quasi-compact open W that does not contain p. The proof writes W as a finite union of principal opens. Each defining element lies in p; minimality implies it is nilpotent after localizing at p. Clearing denominators and taking their product gives an element outside p whose principal open avoids the whole union.
 
 ## Stacks Project tags
 
@@ -20,6 +20,7 @@ The Stacks attributes cite Tag 00EW; the module docstring also lists Tag 00EV an
 | [00EW](https://stacks.math.columbia.edu/tag/00EW) | `isField_localizationAtPrime_of_minimal` | 2, the factors are fields |
 | [00EW](https://stacks.math.columbia.edu/tag/00EW) | `localizationProdMap_injective` | 2, injectivity; the factors are fields by isField_localizationAtPrime_of_minimal |
 | [00EW](https://stacks.math.columbia.edu/tag/00EW) | `iUnion_minimalPrimes_eq_zeroDivisors` | 3 |
+| [00EV](https://stacks.math.columbia.edu/tag/00EV) | `PrimeSpectrum.exists_disjoint_basicOpen_of_mem_minimalPrimes` |  |
 
 ## References to EGA and SGA
 
@@ -45,9 +46,9 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 24 declarations of the source file 17 are kept. The 7 left out are not needed by the results for which the extract is made: `PrimeSpectrum.exists_disjoint_basicOpen_of_mem_minimalPrimes`, `compact_open_eq_finset_basicOpens`, `exists_basicOpen_subset_of_mem_open`, `exists_disjoint_basicOpen_finset`, `exists_injective_ringHom_pi_field`, `exists_mul_pow_eq_zero_of_mem_minimalPrimes`, `minimal_prime_maximalIdeal_isNilpotent`.
+- Of the 24 declarations of the source file 22 are kept. The 2 left out are not needed by the results for which the extract is made: `exists_injective_ringHom_pi_field`, `minimal_prime_maximalIdeal_isNilpotent`.
 - 1 command that is not a declaration is left out or changed with the declarations left out (`notes/reuse/stacks-extract/extract-commands.tsv.md`).
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 13 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 13 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's other one belongs to a declaration left out.

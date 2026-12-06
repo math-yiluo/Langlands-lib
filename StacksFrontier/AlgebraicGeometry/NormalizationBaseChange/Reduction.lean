@@ -4,7 +4,7 @@ public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Relative
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Normalization.Scheme
 public import StacksFrontier.AlgebraicGeometry.Properties.ReducedClosedSubscheme
 public import StacksFrontier.AlgebraicGeometry.Scheme.FibreResidueField
-public import StacksFrontier.Topology.Sober.Generization
+public import StacksFrontier.Topology.Irreducible.GenericPoints
 public import Mathlib.Tactic.CrossRefAttribute
 
 set_option autoImplicit false

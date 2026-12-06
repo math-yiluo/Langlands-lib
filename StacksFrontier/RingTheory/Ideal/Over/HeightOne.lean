@@ -3,6 +3,7 @@ module
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Localization.AtPrime.Extension
 public import Mathlib.RingTheory.QuasiFinite.Basic
+public import StacksFrontier.RingTheory.KrullAkizuki.DominatingDimOne
 public import StacksFrontier.RingTheory.KrullAkizuki.IntermediateRingNoetherian
 import StacksFrontier.RingTheory.Artinian.Basic
 import Mathlib.Tactic.CrossRefAttribute
@@ -460,5 +461,92 @@ hence a field, so `q` is the maximal ideal of `B`.
 -/
 
 namespace IsLocalRing
+
+/-- **Krull–Akizuki, local residue field form.** Let `A` be a Noetherian local ring of Krull
+dimension at most one and let `B` be a local `A`-algebra whose structure map is a local
+homomorphism. Let `q` be a prime of `B` lying over a prime `p` of `A`, and let `K` and `L` be
+fraction fields of `A ⧸ p` and of `B ⧸ q`, that is, the residue fields `κ(p)` and `κ(q)`, with
+`L` finite over `K`. Then the residue field of `B` is finite over the residue field of `A`. -/
+public theorem finite_residueField_of_isFractionRing_quotient
+    {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
+    [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
+    (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime] [q.LiesOver p]
+    (K L : Type*) [Field K] [Field L]
+    [Algebra (A ⧸ p) K] [IsFractionRing (A ⧸ p) K]
+    [Algebra (B ⧸ q) L] [IsFractionRing (B ⧸ q) L]
+    [Algebra K L] [Algebra (A ⧸ p) L] [IsScalarTower (A ⧸ p) K L]
+    [IsScalarTower (A ⧸ p) (B ⧸ q) L] [Module.Finite K L]
+    (hdim : ringKrullDim A ≤ 1) :
+    Module.Finite (ResidueField A) (ResidueField B) := by
+  have hpm : p ≤ maximalIdeal A := le_maximalIdeal_of_isPrime p
+  have hqm : q ≤ maximalIdeal B := le_maximalIdeal_of_isPrime q
+  have hkd : Ring.KrullDimLE 1 (A ⧸ p) :=
+    Ring.krullDimLE_iff.mpr ((ringKrullDim_quotient_le p).trans (by exact_mod_cast hdim))
+  have hm : ((maximalIdeal A).map (Ideal.Quotient.mk p)).IsMaximal :=
+    Ideal.IsMaximal.map_of_surjective_of_ker_le Ideal.Quotient.mk_surjective
+      (Ideal.mk_ker.trans_le hpm)
+  have hn : ((maximalIdeal B).map (Ideal.Quotient.mk q)).IsPrime :=
+    Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
+      (Ideal.mk_ker.trans_le hqm)
+  have hlo : ((maximalIdeal B).map (Ideal.Quotient.mk q)).LiesOver
+      ((maximalIdeal A).map (Ideal.Quotient.mk p)) := by
+    refine ⟨Ideal.ext fun a => ?_⟩
+    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
+    rw [Ideal.mem_quotient_iff_mem hpm, Ideal.mem_comap,
+      Ideal.Quotient.algebraMap_mk_of_liesOver, Ideal.mem_quotient_iff_mem hqm,
+      ← Ideal.mem_comap, ← Ideal.under_def,
+      ((maximalIdeal B).over_def (maximalIdeal A)).symm]
+  have := (Ideal.isMaximal_and_finite_primesOver_and_module_finite_quotient (A ⧸ p) (B ⧸ q) K L
+    ((maximalIdeal A).map (Ideal.Quotient.mk p))).2.2.1
+    ((maximalIdeal B).map (Ideal.Quotient.mk q))
+  refine Module.Finite.of_equiv_equiv (DoubleQuot.quotQuotEquivQuotOfLE hpm)
+    (DoubleQuot.quotQuotEquivQuotOfLE hqm) (RingHom.ext fun a => ?_)
+  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
+  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
+  simp only [RingHom.coe_comp, Function.comp_apply]
+  rfl
+
+/-- **Krull–Akizuki, local residue field form.** Let `A` be a Noetherian local ring of Krull
+dimension at most one and let `B` be a local `A`-algebra whose structure map is a local
+homomorphism. If `q` is a prime of `B` lying over a prime `p` of `A` and `κ(q)` is finite over
+`κ(p)`, then the residue field of `B` is finite over the residue field of `A`. -/
+public theorem finite_residueField_of_finite_residueField_liesOver
+    {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
+    [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
+    (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime] [q.LiesOver p]
+    [Algebra (Localization.AtPrime p) (Localization.AtPrime q)]
+    [IsScalarTower A (Localization.AtPrime p) (Localization.AtPrime q)]
+    [Module.Finite p.ResidueField q.ResidueField]
+    (hdim : ringKrullDim A ≤ 1) :
+    Module.Finite (ResidueField A) (ResidueField B) := by
+  let _ : Algebra (A ⧸ p) q.ResidueField :=
+    ((algebraMap p.ResidueField q.ResidueField).comp
+      (algebraMap (A ⧸ p) p.ResidueField)).toAlgebra
+  have _ : IsScalarTower (A ⧸ p) p.ResidueField q.ResidueField :=
+    IsScalarTower.of_algebraMap_eq' rfl
+  have _ : IsScalarTower (A ⧸ p) (B ⧸ q) q.ResidueField := by
+    refine IsScalarTower.of_algebraMap_eq fun a => ?_
+    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
+    change algebraMap p.ResidueField q.ResidueField
+        (algebraMap (A ⧸ p) p.ResidueField (Ideal.Quotient.mk p a)) = _
+    rw [Ideal.algebraMap_quotient_residueField_mk, ← IsScalarTower.algebraMap_apply A
+      p.ResidueField q.ResidueField, Ideal.Quotient.algebraMap_mk_of_liesOver,
+      Ideal.algebraMap_quotient_residueField_mk, ← IsScalarTower.algebraMap_apply A B]
+  exact finite_residueField_of_isFractionRing_quotient p q p.ResidueField q.ResidueField hdim
+
+/-- **Krull–Akizuki, local quasi-finiteness form.** Let `A` be a Noetherian local ring of Krull
+dimension at most one and let `B` be a local `A`-algebra whose structure map is a local
+homomorphism. If `B` is quasi-finite over `A` at some prime `q` of `B`, then the residue field
+of `B` is finite over the residue field of `A`. -/
+public theorem finite_residueField_of_quasiFiniteAt
+    {A B : Type*} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
+    [CommRing B] [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)]
+    (q : Ideal B) [q.IsPrime] [Algebra.QuasiFiniteAt A q]
+    (hdim : ringKrullDim A ≤ 1) :
+    Module.Finite (ResidueField A) (ResidueField B) := by
+  let _ := Localization.AtPrime.algebraOfLiesOver (q.under A) q
+  have _ : IsScalarTower A (Localization.AtPrime (q.under A)) (Localization.AtPrime q) :=
+    inferInstance
+  exact finite_residueField_of_finite_residueField_liesOver (q.under A) q hdim
 
 end IsLocalRing

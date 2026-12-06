@@ -1,7 +1,7 @@
 module
 
 public import StacksFrontier.RingTheory.Depth.Criteria
-public import StacksFrontier.RingTheory.RegularLocalRing.Criteria
+public import StacksFrontier.RingTheory.CohenMacaulay.Module.RegularSequenceExtension
 public import StacksFrontier.RingTheory.CohenMacaulay.Syzygy
 public import StacksFrontier.RingTheory.Depth.Nakayama
 import Mathlib.Tactic.CrossRefAttribute

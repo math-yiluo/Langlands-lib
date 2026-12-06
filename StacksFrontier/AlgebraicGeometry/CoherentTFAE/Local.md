@@ -1,21 +1,14 @@
-# Finitely many generating sections on a spectrum give a finite module
+# Finite type on open covers and on affine opens
 
 Module `StacksFrontier.AlgebraicGeometry.CoherentTFAE.Local`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-One result on modules on an affine scheme, an input to the characterization of coherent modules.
+For an open immersion `f : X ⟶ Y`, `Stacks.AlgebraicGeometry.CoherentTFAE.generatingSectionsRestrict` restricts generating sections of a module sheaf on `Y`, without changing the index type. This uses the colimit-preserving restriction functor and its identification of the unit module. For an open `U ⊆ X`, `generatingSectionsOver` passes from the restricted sheaf on `U` to the corresponding sheaf on the slice over `U`, also preserving the index type. Given generators on each member of an open cover, `localGeneratorsDataOfRestrict` bundles them into local generators. If each family is finite, `isFiniteType_of_restrict_generatingSections` proves finite type on `X`.
 
-- `Stacks.AlgebraicGeometry.CoherentTFAE.finite_moduleSpecΓ_of_generatingSections`: for a quasi-coherent module `N` on `Spec A` with a family of generating sections `σ` indexed by a finite type, the global sections `moduleSpecΓFunctor.obj N` form a finite `A`-module.
+For an affine open `U`, `specRestrict F hU` reads `F|_U` on `Spec Γ(X,U)`, and `specModule F hU` is its module of global sections. If `F` is quasi-coherent, `restrictIsoSpecTilde` identifies `F|_U` with the sheaf associated to that module, pulled back along the affine-open isomorphism. It uses the quasi-coherent tilde comparison on the spectrum and the compatibility of restriction with that pullback.
 
-Since `N` is quasi-coherent, its comparison map `N.fromTildeΓ` is invertible, so `σ` gives an epimorphism from a finite free sheaf onto the `~` of the global sections, and `finite_of_epi_free_tilde` (from the `Affine` file of the same directory) concludes.
+For a quasi-coherent module sheaf on a spectrum, `finite_moduleSpecΓ_of_generatingSections` says that a finite family of global generating sections makes its module of global sections finite. It transports the epimorphism from the finite free sheaf along the tilde comparison and uses the affine finiteness lemma. `finite_specModule_of_generatingSections` applies this after moving a finite generating family on an affine open to its spectrum. These last two results require generating sections on the entire open in question, not merely a local generating family.
 
-## Watch for
-
-- The hypothesis is a family of generating sections over the whole of `Spec A`, not local generators.
-- The module docstring announces that finite type is local on a scheme and the identification of a quasi-coherent module on an affine open with the `~` of its sections, with the constructions for them. The file holds none of these; their sections are empty.
-
-## References
-
-Tag 01XZ, Tag 01PB, Tag 01B4.
+Reference: Stacks Project, Tag 01XZ.
 
 ## Origin of the file
 
@@ -23,6 +16,6 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 12 declarations of the source file 1 are kept. The 11 left out are not needed by the results for which the extract is made; `licenses/Stacks/STX-MANIFEST.tsv.md` lists them.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

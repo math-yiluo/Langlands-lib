@@ -53,9 +53,10 @@ public import Mathlib.Tactic.NormNum.Parity
 public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.NormNum.RealSqrt
 public import Mathlib.Tactic.ReduceModChar
-public import StacksFrontier.Topology.Sheaves.Cohomology.KFlat.FlatModuleSheavesAndStalks.Basic
+public import StacksFrontier.Topology.Sheaves.Skyscraper.Modules
 public import Std.Tactic.BVDecide.Normalize.Prop
 import Mathlib.Tactic.CrossRefAttribute
+public import StacksFrontier.Topology.Sheaves.Cohomology.KFlat.FlatModuleSheavesAndStalks.StalkTensor
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -343,6 +344,13 @@ the `O_{X,x}`-action factors through the germs `O_X(U) → O_{X,x}`.  Mathlib AP
 `TopCat.Presheaf.stalkFunctor`, the local-iso/stalk-iso facts in
 `Mathlib.Topology.Sheaves.Stalks`, transported across `PresheafOfModules.toPresheaf`. -/
 
+noncomputable def sheafify_skyscraperPOM_stalkIso_O1
+    (x : X.carrier) (N : ModuleCat.{u} (X.presheaf.stalk x)) :
+    (sheafify.obj (skyscraperPOM x N)).stalk x ≅
+      ModuleCat.of (X.presheaf.stalk x)
+        ↑(TopCat.Presheaf.stalk (skyscraperPOM x N).presheaf x) :=
+  (sheafifyStalkLinearEquiv x (skyscraperPOM x N)).symm.toModuleIso
+
 /-- The underlying `AddCommGrp`-valued presheaf of the skyscraper PoM has value
 (the underlying group of) `N` on every open containing `x`. -/
 theorem skyscraperPOM_presheaf_obj_eq (x : X.carrier)
@@ -551,5 +559,17 @@ noncomputable def sheafify_skyscraperPOM_stalkIso_skyscraper
                 X.presheaf.germ (W₀ ⊓ V) x hxW restrictedScalar • value)
                 (sheafify_skyscraperPOM_stalkIso_skyscraper_addEquiv_germ x N
                   (Opposite.op (W₀ ⊓ V)) hxW restrictedSection).symm))) }
+
+/-- **Stalk computation (LEAF 2): the sheafified skyscraper has stalk `N` at `x`.**
+Assembled from the three leaves `sheafify_skyscraperPOM_stalkIso_O1` (O1,
+sheafification preserves stalks), `sheafify_skyscraperPOM_stalkIso_skyscraper_addEquiv`
+(constant-colimit skyscraper stalk `= N` at the abelian-group level) and
+`sheafify_skyscraperPOM_stalkIso_skyscraper` (`O_{X,x}`-linearity glue), by
+composing the O1 iso with the skyscraper-stalk iso. -/
+noncomputable def sheafify_skyscraperPOM_stalk_iso
+    (x : X.carrier) (N : ModuleCat.{u} (X.presheaf.stalk x)) :
+    (sheafify.obj (skyscraperPOM x N)).stalk x ≅ N :=
+  sheafify_skyscraperPOM_stalkIso_O1 x N ≪≫
+    sheafify_skyscraperPOM_stalkIso_skyscraper x N
 
 end OXModule

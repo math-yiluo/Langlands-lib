@@ -8,6 +8,7 @@ public import Mathlib.AlgebraicGeometry.Stalk
 public import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.Topology.Dimension.Krull
 public import StacksFrontier.Topology.Dimension.LocalKrullDim
+public import StacksFrontier.Topology.Separation.IsolatedPoint
 
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
@@ -73,6 +74,52 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace
 universe u
 
 namespace AlgebraicGeometry
+
+/-- The dimension of a scheme is the supremum of the Krull dimensions of its local rings. -/
+@[stacks 04MU "dimension_sup_local_rings"]
+theorem topologicalKrullDim_eq_iSup_krullDimOfRing_stalk (X : Scheme.{u}) :
+    topologicalKrullDim X = ⨆ x : X, ringKrullDim (X.presheaf.stalk x) := by
+  rw [topologicalKrullDim, Order.krullDim_eq_iSup_coheight]
+  simp_rw [ringKrullDim_stalk_eq_coheight]
+  rw [← Equiv.iSup_comp (e := (irreducibleSetEquivPoints (α := X)).toEquiv.symm)]
+  exact iSup_congr fun x => by
+    simpa using congrArg (fun z : ℕ∞ => (z : WithBot ℕ∞))
+      (Order.coheight_orderIso (irreducibleSetEquivPoints (α := X))
+        ((irreducibleSetEquivPoints (α := X)).symm x)).symm
+
+/-- A space with an open singleton has local dimension zero at that point. -/
+private lemma topologicalKrullDimAt_eq_zero_of_isOpen_singleton
+    {Y : Type*} [TopologicalSpace Y] (y : Y) (hy : IsOpen ({y} : Set Y)) :
+    stacksTopologicalKrullDimAt Y y = 0 := by
+  obtain ⟨⟨U, hyU, hU, hdim⟩, hle⟩ := topologicalKrullDimAt_isLeast Y y
+  refine le_antisymm ?_ ?_
+  · have : Subsingleton ({y} : Set Y) := ⟨fun a b ↦ Subtype.ext (a.2.trans b.2.symm)⟩
+    exact (hle ⟨{y}, rfl, hy, rfl⟩).trans
+      (topologicalKrullDim_zero_of_discreteTopology ({y} : Set Y))
+  · let : Nonempty (IrreducibleCloseds U) :=
+      ⟨⟨closure {⟨y, hyU⟩}, isIrreducible_singleton.closure, isClosed_closure⟩⟩
+    exact hdim ▸ Order.krullDim_nonneg
+
+/-- A point of a locally Noetherian scheme has local dimension zero exactly when it is an
+isolated point. -/
+@[stacks 0H7C]
+public lemma topologicalKrullDimAt_eq_zero_iff_isIsolatedPoint
+    (X : Scheme) [IsLocallyNoetherian X] (x : X) :
+    stacksTopologicalKrullDimAt X x = 0 ↔ IsIsolatedPoint x := by
+  constructor
+  · intro h
+    obtain ⟨⟨U, hxU, hU, hdim⟩, _⟩ := topologicalKrullDimAt_isLeast X x
+    let V : X.Opens := ⟨U, hU⟩
+    let : IsLocallyArtinian V.toScheme :=
+      IsLocallyArtinian.of_topologicalKrullDim_le_zero
+        (show topologicalKrullDim U ≤ 0 from hdim ▸ h.le)
+    let : DiscreteTopology U := by
+      change DiscreteTopology (↥V.toScheme)
+      infer_instance
+    change IsOpen ({x} : Set X)
+    simpa using hU.isOpenMap_subtype_val ({⟨x, hxU⟩} : Set U) (isOpen_discrete _)
+  · intro h
+    exact topologicalKrullDimAt_eq_zero_of_isOpen_singleton x h
 
 /-- A point of a scheme is the generic point of an irreducible component exactly when it is
 maximal for the specialization order, that is, when it has no proper generalization. -/

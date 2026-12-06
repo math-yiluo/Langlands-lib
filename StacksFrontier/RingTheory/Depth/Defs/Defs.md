@@ -6,11 +6,9 @@ This file defines the library’s ideal-relative depth for any module M over a c
 
 `Module.stacksDepth R I M` is ∞ when IM = M and otherwise the supremum in ℕ∞ of lengths of M-regular lists in I. `Module.depthSup` always takes the raw supremum (`Module.depthSup_eq_iSup` restates it as an indexed supremum). Regularity requires injectivity on each successive quotient and a nonzero final quotient.
 
-`Module.depth_eq_depth_of_linearEquiv` gives invariance of the I-depth under R-linear equivalences. `isRegular_take` passes regularity to prefixes, and `Module.le_depth_of_isRegular` bounds the length of an M-regular list in I by the I-depth.
+`Module.depth_eq_depth_of_linearEquiv` gives invariance of the I-depth under R-linear equivalences. `isRegular_take` passes regularity to prefixes, and `Module.le_depth_of_isRegular` bounds the length of an M-regular list in I by the I-depth; `Module.le_depthSup` gives the same bound for the raw supremum.
 
-The two definitions agree when IM ≠ M. For the zero module, `Module.depth_eq_top_of_subsingleton` gives infinite depth, while the raw supremum is zero. The module docstring uses the unprefixed name of the depth and announces a result on depth along the zero ideal that is not in this file.
-
-References include Tag 00LI, EGA 0 16.4.5, EGA IV 5.7.1, EGA IV 6.10.3, SGA 2 III 2.8, SGA 2 IV 5.3, and SGA 2 XI 3.10.
+The two definitions agree when IM ≠ M. For the zero module, `Module.depth_eq_top_of_subsingleton` gives infinite depth, while the raw supremum is zero. The lemma `Module.depth_bot_eq_zero` gives depth zero along the zero ideal for a nonzero module: a nonempty regular list there would have to start with zero, which cannot act injectively.
 
 ## Stacks Project tags
 
@@ -38,7 +36,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 9 declarations of the source file 7 are kept. The 2 left out are not needed by the results for which the extract is made: `Module.depth_bot_eq_zero`, `Module.le_depthSup`.
+- Every declaration of the source file is kept.
 - Renamed, the source's name being declared elsewhere as well (`licenses/Stacks/STX-RENAMES.tsv.md`): `Module.depth` is `Module.stacksDepth` here.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).

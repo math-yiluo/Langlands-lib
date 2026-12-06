@@ -6,15 +6,14 @@ Pullback of a quasi-coherent module preserves flatness over the base at correspo
 
 `modulePullback_isFlatOverAt` takes a cartesian square with X′ ⟶ X over S′ ⟶ S, a quasi-coherent module F on X, and a point x′ of X′. If F is flat over S at the image of x′ in X, its pullback along X′ ⟶ X is flat over S′ at x′.
 
-In the proof the local ring of the fibre product is a localization of the tensor product of the two local rings over the base local ring. The stalk of the pulled-back module is scalar extension to that localization, so the algebraic base-change and localization results give flatness over the new base stalk. The result is transported from the chosen fibre product to a square supplied as `IsPullback` using the pullback isomorphism and functoriality of module pullback. The module docstring also announces the global statement, for a module flat over S at all points, which is not in the file.
-
-References are Stacks Project Tag 01U8, EGA IV 2.1.4 for the pointwise statement, and SGA 3 V 7.4(i) for base change.
+In the proof the local ring of the fibre product is a localization of the tensor product of the two local rings over the base local ring. The stalk of the pulled-back module is scalar extension to that localization, so the algebraic base-change and localization results give flatness over the new base stalk. The result is transported from the chosen fibre product to a square supplied as `IsPullback` using the pullback isomorphism and functoriality of module pullback. `modulePullback_isFlatOver` applies the pointwise result at every x′ when F is flat over S everywhere.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [01U8](https://stacks.math.columbia.edu/tag/01U8) | `modulePullback_isFlatOverAt` | flatness at a point |
+| [01U8](https://stacks.math.columbia.edu/tag/01U8) | `modulePullback_isFlatOver` | global flatness |
 
 ## References to EGA and SGA
 
@@ -22,6 +21,7 @@ References are Stacks Project Tag 01U8, EGA IV 2.1.4 for the pointwise statement
 | --- | --- | --- | --- |
 | EGA | IV 2.1.4 | `modulePullback_isFlatOverAt` | pointwise statement |
 | SGA | 3 V 7.4 | `modulePullback_isFlatOverAt` | (i) base change |
+| EGA | IV 2.1.4 | `modulePullback_isFlatOver` | global module case |
 
 ## Origin of the file
 
@@ -29,8 +29,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 4 declarations of the source file 3 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.modulePullback_isFlatOver`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 2 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 3 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.

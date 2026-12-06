@@ -4,6 +4,7 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.ObjectProperty.SiteLocal
 public import Mathlib.Tactic.CrossRefAttribute
 public import StacksFrontier.AlgebraicGeometry.NormalizationBaseChange.Normal
+public import StacksFrontier.RingTheory.IntegrallyClosed.FaithfullyFlatDescent
 public import StacksFrontier.RingTheory.Smooth.Normal
 
 set_option autoImplicit false
@@ -161,6 +162,13 @@ theorem isNormal_of_smooth {X Y : Scheme.{u}} (f : X ⟶ Y) [Smooth f] [IsNormal
       ‹Smooth f›
   exact @isNormal_of_smooth_of_isAffine _ _ (pullback.snd f (𝒰.f i)) hs
     (inferInstanceAs (IsAffine (Spec _))) hnorm
+
+/-- The source of an étale morphism with normal target is normal, an étale morphism being
+smooth. -/
+@[stacks 0BQL "normality"]
+theorem isNormal_of_etale {X Y : Scheme.{u}} (f : X ⟶ Y) [Etale f] [IsNormal Y] :
+    IsNormal X :=
+  isNormal_of_smooth f
 
 /-! ### Descent: normality along a flat surjection -/
 

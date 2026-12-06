@@ -2,13 +2,11 @@
 
 Module `StacksFrontier.AlgebraicGeometry.Morphisms.Birational.Basic`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-Birationality of a morphism is expressed by its action on the generic points of irreducible components and on the local rings at those points.
+Birationality of a morphism is expressed by its action on the generic points of irreducible components and on the local rings there.
 
-`IsBirational f` requires a bijection from the generic points of the source to those of the target and an isomorphism on the stalk at each generic point of the source. The projections `IsBirational.bijOn` and `IsBirational.isIso_stalkMap` recover the two conditions, and `isBirational_of_bijOn_of_isIso_stalkMap` constructs the predicate from them. The module docstring also lists an `iff` form of the definition, which the file does not contain.
+`IsBirational f` means that f sends the generic points of the source bijectively onto those of the target and induces an isomorphism on the stalk at each generic point of the source. The equivalence `isBirational_iff` unfolds the definition by reflexivity. The projections `IsBirational.bijOn` and `IsBirational.isIso_stalkMap` recover the two conditions, and `isBirational_of_bijOn_of_isIso_stalkMap` pairs them to construct the predicate.
 
-The definition applies to arbitrary schemes, extending the finite-component setting of Tag 01RO. It uses isomorphisms of local rings, so the generic-point condition includes the stalk structure on nonreduced schemes.
-
-See EGA I 2.2.9, EGA I 6.5.5 and EGA IV 6.15.4.
+The definition applies to arbitrary schemes, extending the finite-component setting of Tag 01RO. It uses isomorphisms of local rings, not merely residue fields, so the generic-point condition includes the stalk structure on nonreduced schemes.
 
 ## Stacks Project tags
 
@@ -30,7 +28,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 5 declarations of the source file 4 are kept. The 1 left out are not needed by the results for which the extract is made: `AlgebraicGeometry.isBirational_iff`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

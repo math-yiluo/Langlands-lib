@@ -9,13 +9,13 @@ Over a Noetherian local ring, the file relates depth and the dimension of a fini
 - `Module.IsMaximalCohenMacaulay.length_eq_ringKrullDim_of_support_eq_univ` gives length dim R for every saturated prime chain from a minimal prime to the maximal ideal, given a finite maximal Cohen–Macaulay module of full support.
 - Under the same module hypotheses, `Module.IsMaximalCohenMacaulay.ringKrullDim_eq_height_add_ringKrullDim_quotient_of_support_eq_univ` gives dim R = height p + dim(R ⧸ p) for every prime p. Its M = R specialization, for R Cohen–Macaulay in the form `Module.IsMaximalCohenMacaulay R R`, is `Module.IsMaximalCohenMacaulay.ringKrullDim_eq_height_add_ringKrullDim_quotient`.
 
-The quotient proof cancels one from the depth and support dimension formulas, and the associated-prime proof squeezes dim(R ⧸ p) between depth and support dimension before using strict decrease of finite coheight. The chain proof uses prime avoidance and associated primes of a quotient by a power of a regular element to shorten the chain, and the dimension formula splices chains that realize height and coheight.
+The quotient proof cancels one from the depth and support dimension formulas, and the associated-prime proof squeezes dim(R ⧸ p) between depth and support dimension before using strict decrease of finite coheight. In the chain proof, prime avoidance supplies a regular element in the second prime of the chain. That prime is associated to the quotient by a suitable positive power of the element, hence minimal in the support of the quotient by the element itself, which has the same support. The tail is now a chain for the new module, whose support dimension is one less. The dimension formula splices chains that realize height and coheight. Each named result restates a theorem `solution` in the namespace `Stacks.CohenMacaulay.QuotientByRegular`, `MinimalAssociated`, `ChainsFullSupport`, `SupportDimFormula` or `DimensionFormula` respectively, where the proof is given.
 
-The first two results use the unfolded local Cohen–Macaulay equality in `WithBot ℕ∞` and compute both module invariants over R, including after taking a regular quotient. The quotient equivalence applies to the zero module, with infinite depth and bottom support dimension on each side. The full-support results explicitly require both maximal Cohen–Macaulayness and full support, and height p denotes the dimension of the localization at p. Two module docstrings of the file present the M = R case of the chain result (Tag 00N9) and list it as a main result; the file does not contain it.
+The first two results use the unfolded local Cohen–Macaulay equality in `WithBot ℕ∞` and compute both module invariants over R, including after taking a regular quotient. The quotient equivalence applies to the zero module, with infinite depth and bottom support dimension on each side. The full-support results explicitly require both maximal Cohen–Macaulayness and full support, and height p denotes the dimension of the localization at p. The module docstrings present the M = R case of the chain result (Tag 00N9) and list it as a main result; the file does not contain it, but the general chain result applies with M = R.
 
 ## References
 
-Tag 0C6G, Tag 0BUS, Tag 0AAE, Tag 0AAF and Tag 00NA. The proofs use Tag 090R (1), Tag 0B52, Tag 0BK4, Tag 0586, Tag 02CE and Tag 0CN5. EGA 0 16.5.4, 16.5.10 and 16.5.11, EGA IV 7.2.1.1 and 15.4.1, and SGA 2 III 2.1.
+Tag 0C6G, Tag 0BUS, Tag 0AAE, Tag 0AAF and Tag 00NA. The proofs use Tag 090R (1), Tag 0B52, Tag 0BK4, Tag 0586, Tag 02CE and Tag 0CN5.
 
 ## Stacks Project tags
 
@@ -53,4 +53,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 11 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 11 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's other one belongs to a declaration left out.

@@ -45,6 +45,16 @@ open scoped TensorProduct
 
 universe u v w
 
+/-- `S` is *geometrically reduced over the field `k`* if for every field extension
+`K/k`, the `K`-algebra `K ⊗[k] S` is reduced.
+
+We quantify over field extensions `K` lying in a fixed (universe-polymorphic)
+universe `w`; the statements below preserve this universe, so the result holds for
+field extensions in every universe. -/
+def GeometricallyReduced (k : Type u) [Field k] (S : Type v) [CommRing S]
+    [Algebra k S] : Prop :=
+  ∀ (K : Type w) [Field K] [Algebra k K], IsReduced (K ⊗[k] S)
+
 /-- Reducedness transfers backward along a ring isomorphism: if there is a ring
 isomorphism `e : A ≃+* B` with `B` reduced, then `A` is reduced.
 

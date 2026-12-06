@@ -4,7 +4,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 public import Mathlib.RingTheory.Unramified.LocalStructure
-public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentationPoint
+public import StacksFrontier.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
+public import StacksFrontier.AlgebraicGeometry.Morphisms.QuasiFinite.Defs
 public import StacksFrontier.AlgebraicGeometry.Morphisms.Unramified.Local
 import Mathlib.Tactic.CrossRefAttribute
 
@@ -95,6 +96,32 @@ universe u
 namespace AlgebraicGeometry
 
 variable {X S : Scheme.{u}}
+
+/-- An unramified morphism of schemes is locally of finite type. -/
+@[stacks 02V5 "local finite-type part of the global consequence"]
+public instance locallyOfFiniteType_of_unramified (f : X ⟶ S) [Unramified f] :
+    LocallyOfFiniteType f := by
+  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyOfFiniteType)
+    (RingHom.finiteType_stableUnderComposition.stableUnderCompositionWithLocalizationAway
+      RingHom.finiteType_holdsForLocalizationAway).left]
+  intro x
+  obtain ⟨U, hU, hx, V, hV, e, h⟩ := Unramified.unramifiedAt (f := f) x
+  let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
+  exact ⟨⟨V, hV⟩, ⟨U, hU⟩, hx, e, Algebra.Unramified.finiteType⟩
+
+/-- The fibers of an unramified morphism are locally discrete. -/
+@[stacks 02V5 "fiber-isolation part of the global consequence"]
+public instance locallyQuasiFinite_of_unramified (f : X ⟶ S) [Unramified f] :
+    LocallyQuasiFinite f := by
+  rw [HasRingHomProperty.iff_exists_appLE (P := @LocallyQuasiFinite)
+    (RingHom.QuasiFinite.stableUnderComposition.stableUnderCompositionWithLocalizationAway
+      RingHom.QuasiFinite.holdsForLocalizationAway).left]
+  intro x
+  obtain ⟨U, hU, hx, V, hV, e, h⟩ := Unramified.unramifiedAt (f := f) x
+  let : Algebra Γ(S, V) Γ(X, U) := (f.appLE V U e).hom.toAlgebra
+  let : Algebra.Unramified Γ(S, V) Γ(X, U) := h
+  exact ⟨⟨V, hV⟩, ⟨U, hU⟩, hx, e,
+    RingHom.quasiFinite_algebraMap.mpr (inferInstance : Algebra.QuasiFinite _ _)⟩
 
 private lemma algebraUnramified_iff_ringHom {R T : Type u} [CommRing R] [CommRing T]
     (g : R →+* T) :

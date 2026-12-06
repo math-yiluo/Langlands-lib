@@ -11,6 +11,13 @@ set_option maxSynthPendingDepth 3
 
 @[expose] public section
 
+/-- **Stacks 037I** (part 2).
+A field extension `E/F` is *algebraically closed in `E`* if every element of `E` that is
+algebraic over `F` already lies in `F`, i.e. the relative algebraic closure of `F` in `E`
+is trivial. -/
+@[stacks 037I "2"]
+def IsAlgClosedIn (F E : Type*) [Field F] [Field E] [Algebra F E] : Prop := algebraicClosure F E = ⊥
+
 attribute [local instance] MvRatFunc.algebra
 open IntermediateField
 

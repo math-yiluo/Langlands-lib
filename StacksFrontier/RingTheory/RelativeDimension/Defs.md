@@ -1,20 +1,19 @@
-# Relative dimension at a prime
+# Relative dimension of an algebra and at a prime
 
 Module `StacksFrontier.RingTheory.RelativeDimension.Defs`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-A commutative R-algebra S has a relative dimension at each prime 𝔮 of S.
+For a commutative R-algebra S and a prime q of S, `Algebra.relativeDimensionAt` takes the topological fibre of Spec S → Spec R over the contraction of q and computes its dimension at q. This is the infimum of the Krull dimensions of q's open neighbourhoods in the fibre, using `stacksTopologicalKrullDimAt`. The topological fibre is homeomorphic to the spectrum of the residue-field tensor product.
 
-`Algebra.relativeDimensionAt` takes the topological fibre of Spec S → Spec R over the contraction of 𝔮. It applies the library’s `stacksTopologicalKrullDimAt` to 𝔮 in this subspace, taking the infimum of the dimensions of its open neighbourhoods there. The subspace is homeomorphic to the spectrum of the corresponding residue-field tensor product.
+`Algebra.relativeDimension` is the supremum of these values over all primes of S. Neither definition assumes finite type. Values lie in `WithBot ℕ∞`; at a prime the dimension is at least zero, while the empty spectrum gives bottom for the global supremum.
 
-The definition applies to arbitrary commutative algebras, extending the finite-type setting of the tagged definition. Values lie in `WithBot ℕ∞`, which includes −∞ and +∞; the value at a prime is at least zero. The docstrings and the tag note write `topologicalKrullDimAt` for the dimension at a point, and the module docstring also defines a global relative dimension, a supremum over Spec S, that the file does not contain.
-
-Stacks Project Tag 00QD for relative dimension and Tag 0055 (4) for dimension at a point. EGA IV, 17.10.1, in the affine case.
+Stacks Project Tag 0055 (4) gives the dimension at a point.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
 | [00QD](https://stacks.math.columbia.edu/tag/00QD) | `relativeDimensionAt` | The fibre `Spec (S ⊗_R κ(𝔭))` is the homeomorphic subspace `comap (algebraMap R S) ⁻¹' {𝔭}` of `Spec S`, in which the source's point `q̄` is `𝔮` itself, and `𝔭 = R ∩ 𝔮` is not an argument; `dim_q̄` is `topologicalKrullDimAt`. The source's finite type hypothesis is unused by the definition and is left to the lemmas. See the module docstring. |
+| [00QD](https://stacks.math.columbia.edu/tag/00QD) | `relativeDimension` | The supremum of `Algebra.relativeDimensionAt R 𝔮` over all primes `𝔮` of `S`, indexed by `Spec S`. See the module docstring. |
 
 ## References to EGA and SGA
 
@@ -28,7 +27,7 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 2 declarations of the source file 1 are kept. The 1 left out are not needed by the results for which the extract is made: `Algebra.relativeDimension`.
+- Every declaration of the source file is kept.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.

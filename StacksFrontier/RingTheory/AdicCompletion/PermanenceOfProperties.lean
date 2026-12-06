@@ -23,16 +23,20 @@ public import Mathlib.FieldTheory.RatFunc.IntermediateField
 public import Mathlib.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.PowerSeries.Expand
-public import StacksFrontier.RingTheory.AdicCompletion.Flat.LimitExactness
-public import StacksFrontier.RingTheory.Depth.RingEquiv
+public import StacksFrontier.RingTheory.AdicCompletion.Flat.DirectSumToPi
+public import StacksFrontier.RingTheory.AdicCompletion.Flat.FlatCompletion
 public import StacksFrontier.RingTheory.KrullDimension.IntegralExtension
 public import StacksFrontier.RingTheory.Nagata.PthRoot
 public import StacksFrontier.RingTheory.AdicCompletion.QuotEquivMapPow
 public import StacksFrontier.RingTheory.AnalyticallyUnramified.Defs
 public import StacksFrontier.RingTheory.CohenMacaulay.Defs
 public import StacksFrontier.RingTheory.Depth.Defs.Defs
+public import StacksFrontier.RingTheory.Depth.FlatLocalHom
 public import StacksFrontier.RingTheory.DiscreteValuationRing.TFAE
+public import StacksFrontier.RingTheory.Flat.AdicFiltration
+public import StacksFrontier.RingTheory.Flat.NormalFibres
 public import StacksFrontier.RingTheory.IntegrallyClosed.Defs
+public import StacksFrontier.RingTheory.IntegrallyClosed.FaithfullyFlatDescent
 public import StacksFrontier.RingTheory.Nagata.Defs
 public import StacksFrontier.RingTheory.Nagata.MonogenicN1
 public import StacksFrontier.RingTheory.AdicCompletion.SmulTopPow
@@ -483,6 +487,153 @@ section
 open CategoryTheory IsLocalRing AdicCompletion
 
 universe u v
+
+/-- **Stacks 0AGX.** A flat local homomorphism which identifies the maximal ideals and induces an
+isomorphism of residue fields induces an isomorphism of adic completions. -/
+@[stacks 0AGX]
+public theorem exists_adicCompletion_ringEquiv_of_flat
+    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
+    [Algebra A B] [IsLocalHom (algebraMap A B)] [Module.Flat A B]
+    (hfg : (maximalIdeal A).FG)
+    (hmax : (maximalIdeal A).map (algebraMap A B) = maximalIdeal B)
+    (hres : Function.Bijective (ResidueField.map (algebraMap A B))) :
+    ∃ e : AdicCompletion (maximalIdeal A) A ≃+* AdicCompletion (maximalIdeal B) B,
+      ∀ a : A,
+        e (algebraMap A (AdicCompletion (maximalIdeal A) A) a) =
+          algebraMap B (AdicCompletion (maximalIdeal B) B) (algebraMap A B a) := by
+  have hfibB : Module.Finite A (ResidueField B) := by
+    apply Module.Finite.of_surjective (Algebra.linearMap A _)
+    intro y
+    obtain ⟨x, hx⟩ := hres.surjective y
+    obtain ⟨a, rfl⟩ := residue_surjective x
+    refine ⟨a, ?_⟩
+    change residue B (algebraMap A B a) = _
+    simpa only [IsLocalRing.ResidueField.map_residue] using hx
+  have hfib : Module.Finite A (B ⧸ (maximalIdeal A).map (algebraMap A B)) := by
+    rw [hmax]
+    exact hfibB
+  let : Field (A ⧸ maximalIdeal A) := Ideal.Quotient.field (maximalIdeal A)
+  let I := maximalIdeal A
+  let : Module.Finite A (B ⧸ I.map (algebraMap A B)) := hfib
+  obtain ⟨⟨eB⟩, hfinite⟩ :=
+    AdicCompletion.nonempty_algEquiv_map_and_finite (R := A) (S := B) hfg
+  have hflatquot : Module.Flat (A ⧸ I) (B ⧸ (I • (⊤ : Submodule A B))) := by
+    dsimp [I]
+    infer_instance
+  have htor : Limits.IsZero
+      (((Tor (ModuleCat.{max u v} (ULift.{v} A)) 1).obj
+        (ModuleCat.of (ULift.{v} A) (ULift.{u} B))).obj
+        (ModuleCat.of (ULift.{v} A) (ULift.{v} (A ⧸ I)))) := by
+    let : Module.Flat (ULift.{v} A) (ULift.{u} B) := by
+      rw [Module.Flat.ulift_left_iff, Module.Flat.ulift_right_iff]
+      exact ‹Module.Flat A B›
+    exact Tor_iso_Tor'.tor_flat_isZero (R := ULift.{v} A)
+      (ModuleCat.of (ULift.{v} A) (ULift.{u} B))
+      (ModuleCat.of (ULift.{v} A) (ULift.{v} (A ⧸ I))) 0
+  obtain ⟨-, hflat⟩ := AdicCompletion.isNoetherianRing_and_flat_of_flat_quotient
+    I hfg (by dsimp [I]; infer_instance) hflatquot htor
+  let Rhat := AdicCompletion I A
+  let C := AdicCompletion (I.map (algebraMap A B)) B
+  let : Algebra Rhat C := (completionMap (B := B) I).toRingHom.toAlgebra
+  let E : AdicCompletion I B ≃ₗ[Rhat] C :=
+    { __ := adicCompletionLinearEquivMap I B
+      map_smul' := by
+        intro x y
+        dsimp [Rhat, C]
+        apply Subtype.ext
+        funext n
+        obtain ⟨a, ha⟩ := Submodule.Quotient.mk_surjective
+          (I ^ n • (⊤ : Submodule A A)) (x.val n)
+        obtain ⟨b, hb⟩ := Submodule.Quotient.mk_surjective
+          (I ^ n • (⊤ : Submodule A B)) (y.val n)
+        have hab : a • b = algebraMap A B a * b := Algebra.smul_def a b
+        have hL : (x • y).val n = Submodule.Quotient.mk (algebraMap A B a * b) := by
+          rw [AdicCompletion.smul_eval, ← ha, ← hb, ← hab]
+          rfl
+        change quotEquivMapPow I B n ((x • y).val n) =
+          ((completionMap (B := B) I x) * adicCompletionLinearEquivMap I B y).val n
+        rw [hL, quotEquivMapPow_mk, AdicCompletion.val_mul,
+          val_completionMap I n x a ha.symm]
+        change _ = _ * quotEquivMapPow I B n (y.val n)
+        rw [← hb, quotEquivMapPow_mk]
+        rfl }
+  let : Module.Finite Rhat C := hfinite.equiv E
+  let : Module.Flat Rhat C := Module.Flat.of_linearEquiv E.symm
+  let : IsLocalRing Rhat := AdicCompletion.isLocalRing_of_fg hfg
+  let : Module.Free Rhat C := Module.free_of_flat_of_isLocalRing
+  have hfgB : (I.map (algebraMap A B)).FG := hfg.map _
+  have hpC : (maximalIdeal Rhat).map (algebraMap Rhat C) =
+      RingHom.ker (AdicCompletion.evalOneₐ (I.map (algebraMap A B))).toRingHom := by
+    have hc : (algebraMap Rhat C).comp (algebraMap A Rhat) =
+        (algebraMap B C).comp (algebraMap A B) := by
+      apply RingHom.ext
+      intro a
+      exact completionMap_algebraMap (B := B) I a
+    calc
+      _ = (I.map (algebraMap A Rhat)).map (algebraMap Rhat C) := by
+        rw [AdicCompletion.maximalIdeal_eq_map_of_fg hfg]
+      _ = I.map ((algebraMap Rhat C).comp (algebraMap A Rhat)) :=
+        Ideal.map_map (algebraMap A Rhat) (algebraMap Rhat C)
+      _ = I.map ((algebraMap B C).comp (algebraMap A B)) := congrArg (I.map) hc
+      _ = (I.map (algebraMap A B)).map (algebraMap B C) :=
+        (Ideal.map_map (algebraMap A B) (algebraMap B C)).symm
+      _ = _ := (AdicCompletion.ker_evalOneₐ_eq_map _ hfgB).symm
+  have hpC_ne : (maximalIdeal Rhat).map (algebraMap Rhat C) ≠ ⊤ := by
+    rw [hpC]
+    have hIBne : I.map (algebraMap A B) ≠ ⊤ := by
+      rw [hmax]
+      exact (maximalIdeal.isMaximal B).ne_top
+    let : Nontrivial (B ⧸ I.map (algebraMap A B)) :=
+      Ideal.Quotient.nontrivial_iff.mpr hIBne
+    exact RingHom.ker_ne_top _
+  let : Field (Rhat ⧸ maximalIdeal Rhat) := Ideal.Quotient.field (maximalIdeal Rhat)
+  have hquotbij : Function.Bijective
+      (algebraMap (Rhat ⧸ maximalIdeal Rhat)
+        (C ⧸ (maximalIdeal Rhat).map (algebraMap Rhat C))) := by
+    constructor
+    · let : Nontrivial (C ⧸ (maximalIdeal Rhat).map (algebraMap Rhat C)) :=
+        Ideal.Quotient.nontrivial_iff.mpr hpC_ne
+      exact RingHom.injective _
+    · intro z
+      obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective z
+      obtain ⟨b, hb⟩ := Ideal.Quotient.mk_surjective
+        (AdicCompletion.evalOneₐ (I.map (algebraMap A B)) y)
+      let qeq : (B ⧸ I.map (algebraMap A B)) ≃ₐ[B] ResidueField B :=
+        Ideal.quotientEquivAlgOfEq B hmax
+      let hb' : ResidueField B := qeq (Ideal.Quotient.mk _ b)
+      obtain ⟨x, hx⟩ := hres.surjective hb'
+      obtain ⟨a, rfl⟩ := residue_surjective x
+      refine ⟨Ideal.Quotient.mk _ (algebraMap A Rhat a), ?_⟩
+      apply Ideal.Quotient.eq.mpr
+      rw [hpC, RingHom.mem_ker, map_sub]
+      change AdicCompletion.evalOneₐ _
+          (completionMap (B := B) I (algebraMap A Rhat a)) - _ = 0
+      rw [completionMap_algebraMap]
+      change AdicCompletion.evalOneₐ _ (algebraMap B C (algebraMap A B a)) -
+        AdicCompletion.evalOneₐ _ y = 0
+      dsimp only [C]
+      rw [show AdicCompletion.evalOneₐ _
+          (algebraMap B (AdicCompletion (I.map (algebraMap A B)) B) (algebraMap A B a)) =
+          Ideal.Quotient.mk _ (algebraMap A B a) from by
+            exact DFunLike.congr_fun
+              (AdicCompletion.evalOneₐ_comp_algebraMap_eq_mk (I.map (algebraMap A B)))
+              (algebraMap A B a), ← hb, sub_eq_zero]
+      apply (Ideal.quotientEquivAlgOfEq B hmax).injective
+      change residue B (algebraMap A B a) = residue B b
+      have hqeq : qeq (Ideal.Quotient.mk _ b) = residue B b := rfl
+      simpa only [IsLocalRing.ResidueField.map_residue, hb', hqeq] using hx
+  have hfinrank : Module.finrank Rhat C = 1 := by
+    rw [← IsLocalRing.finrank_quotient_map]
+    exact Module.finrank_of_bijective_algebraMap hquotbij
+  have hbij : Function.Bijective (algebraMap Rhat C) :=
+    Module.Free.bijective_algebraMap_of_finrank_eq_one hfinrank
+  let eC : Rhat ≃+* C := RingEquiv.ofBijective (algebraMap Rhat C) hbij
+  refine ⟨eC.trans eB.symm.toRingEquiv, fun a ↦ ?_⟩
+  apply eB.injective
+  change eB (eB.symm (eC (algebraMap A Rhat a))) =
+    eB (algebraMap B (AdicCompletion (maximalIdeal B) B) (algebraMap A B a))
+  rw [eB.apply_symm_apply, eB.commutes]
+  exact completionMap_algebraMap (B := B) I a
 
 end
 

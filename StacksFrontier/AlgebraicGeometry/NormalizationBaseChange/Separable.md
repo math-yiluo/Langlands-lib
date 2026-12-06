@@ -11,8 +11,7 @@ in its fraction field F is integrally closed.
 integral closure A′ in the total ring of fractions of a reduced ring A with finitely
 many minimal primes is normal.
 
-The proof splits A′ into the integral closures of the minimal-prime quotients, Tag 035P,
-and applies the domain case to each factor.
+The fraction field of a domain remains the fraction field of its integral closure, so the domain case follows from idempotence of integral closure. The general proof uses the product isomorphism of Tag 035P, with one factor for each minimal prime: the integral closure of the quotient domain in its fraction field. Each factor is normal by the domain case.
 
 The module docstring also announces normality after a separable extension of the ground field
 and the preservation of non-zerodivisors under extension of the ground field; they are not in
@@ -28,3 +27,4 @@ Changes made in the extract:
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
+- The 2 references to EGA and SGA that the source writes as attributes of that library belong to declarations left out.

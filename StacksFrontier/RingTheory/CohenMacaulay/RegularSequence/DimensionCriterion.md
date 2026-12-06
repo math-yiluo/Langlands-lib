@@ -16,7 +16,7 @@ Helpers relate support dimensions under successive quotients, pass regularity to
 
 ## Proof idea
 
-The forward implication uses Mathlib's dimension formula, and the converse inducts using the fact that each cut drops dimension by at most one and the single-element criterion that a drop of one forces regularity and preserves Cohen–Macaulayness. The depth extension theorem gives an appended tail whose images, together with the rest of the original list after a prefix, form a regular sequence of full dimension on the prefix quotient.
+The forward implication uses the dimension formula for regular lists, and the converse inducts using the fact that each cut drops dimension by at most one and the single-element criterion that a drop of one forces regularity and preserves Cohen–Macaulayness. The depth extension theorem gives an appended tail whose images, together with the rest of the original list after a prefix, form a regular sequence of full dimension on the prefix quotient.
 
 ## Scope
 
@@ -24,13 +24,13 @@ The public equivalence is for the ring over itself. The private converse `isRegu
 
 ## References
 
-Tag 02JN, with Tag 00N5 and Tag 00N6 for the module argument and Tag 090R for depth and extension. EGA 0 16.5.5, 16.5.6, 16.5.7, and 16.5.9, and SGA 2 III 2.6.
+Tag 02JN, with Tag 00N5 and Tag 00N6 for the module argument and Tag 090R for depth and extension.
 
 ## Stacks Project tags
 
 | Tag | Declaration | Note |
 | --- | --- | --- |
-| [02JN](https://stacks.math.columbia.edu/tag/02JN) | `Module.IsMaximalCohenMacaulay.isRegular_iff_ringKrullDim_add_length_eq_ringKrullDim` | `R` Cohen–Macaulay is `Module.IsMaximalCohenMacaulay R R` (Definition 00NF at \   `M = R`, equal to Definition 00N8 by `Module.supportDim_self_eq_ringKrullDim`); the source's \   `dim(R/(x₁, …, x_i)) = dim(R) - i` is stated additively, as in \   `ringKrullDim_add_length_eq_ringKrullDim_of_isRegular`; the extension is an append, and the \   local ring structures on the quotients are existentially bound. See the module docstring. |
+| [02JN](https://stacks.math.columbia.edu/tag/02JN) | `Module.IsMaximalCohenMacaulay.isRegular_iff_ringKrullDim_add_length_eq_ringKrullDim` | `R` Cohen–Macaulay is `Module.IsMaximalCohenMacaulay R R` (Definition 00NF at `M = R`, equal to Definition 00N8 by `Module.supportDim_self_eq_ringKrullDim`); the source's `dim(R/(x₁, …, x_i)) = dim(R) - i` is stated additively, as in `ringKrullDim_add_length_eq_ringKrullDim_of_isRegular`; the extension is an append, and the local ring structures on the quotients are existentially bound. See the module docstring. |
 
 ## References to EGA and SGA
 

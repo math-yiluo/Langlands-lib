@@ -2,18 +2,21 @@
 
 Module `StacksFrontier.Topology.Sheaves.Functors.Module.RingedSpace`, an extract of the file of the same path of the Lean library AxiomMath/Stacks. The origin of the file and what the extract leaves out are given at the end of this page.
 
-A morphism f : X ⟶ Y of ringed spaces gives an adjoint pair on sheaves of modules over the structure sheaves. Pushforward evaluates a sheaf on inverse images of opens and restricts scalars along the structure map of f.
+A morphism f : X ⟶ Y of ringed spaces gives an adjoint pair f^* ⊣ f_* between sheaves of 𝒪_Y-modules and sheaves of 𝒪_X-modules. Pushforward is (f_*F)(V) = F(f⁻¹V), with the 𝒪_Y-module structure restricted along f^♯ : 𝒪_Y ⟶ f_*𝒪_X.
 
 ## Construction
 
-`structureSheafRing` views the commutative structure sheaf as a sheaf of rings, and the functors act on Mathlib's `SheafOfModules` over it. In `RingedSpaceModuleAdjunction`, `structureSheafHom` is the structure map `O_Y ⟶ f_* O_X`, using the continuous functor `opensMap` of inverse images of opens.
+`structureSheafRing` views the commutative structure sheaf as a sheaf of rings on the opens, and `ModuleSheaves X` is Mathlib's category `SheafOfModules` over it. In `RingedSpaceModuleAdjunction`, `structureSheafHom` is the map f^♯, using the continuous functor `opensMap` of inverse images of opens (`opensMap_isContinuous`).
 
-- `modulePushforward` is the module pushforward along this map. The instance `pushforward_structureSheafHom_isRightAdjoint` obtains a left adjoint from the corresponding presheaf construction and Mathlib's site-level adjointness result; `modulePushforward_isRightAdjoint` restates it for `modulePushforward`.
-- `modulePullback` uses Mathlib's chosen left adjoint. Its usual description is inverse image followed by extension of scalars to the source structure sheaf. `modulePullbackPushforwardAdjunction` gives the adjunction.
+- `modulePushforward` is the module pushforward along f^♯, and `modulePushforward_additive` makes it additive. The instance `pushforward_structureSheafHom_isRightAdjoint` obtains a left adjoint from the presheaf construction and Mathlib's site-level result; `modulePushforward_isRightAdjoint` restates it for `modulePushforward`.
+- `modulePullback` is Mathlib's chosen left adjoint, so f^* is not defined as f⁻¹G ⊗_{f⁻¹𝒪_Y} 𝒪_X; `modulePullbackPushforwardAdjunction` is the adjunction, and `modulePullback_additive` follows from it, a left adjoint being additive.
+- `modulePullbackObjUnitIso` is an isomorphism f^*𝒪_Y ≅ 𝒪_X, namely the transpose of f^♯ under the adjunction, and `modulePullbackObjFreeIso` is an isomorphism f^*(𝒪_Y^{(I)}) ≅ 𝒪_X^{(I)} for every index type I. Both come from Mathlib's results for pullback along a functor of sites, which apply because `opensMap f` is final, being representably flat.
 
-The spaces, rings and modules share one universe. The lemma `coversTop_preimage` takes an open cover of the target, indexed by I, to the cover of the source by the preimages, indexed by `ULift I`. The module docstring also lists a name for the category of module sheaves, the hom bijection of the adjunction, the pullbacks of the structure sheaf and of free module sheaves, and the additivity of both functors; these are not in the file.
+The lemma `coversTop_preimage` takes an open cover of Y indexed by I to the cover of X by the preimages, indexed by `ULift I`.
 
-Pushforward is part (1) of Tag 0095. The adjoint pair is Tag 0096. Related references include EGA 0 4.2.1, EGA 0 4.3.1 and EGA 0 4.4.3, and SGA 4 IV 13.2 and SGA 4 IV 13.4.
+## Watch for
+
+The spaces, rings, modules and the index type I all live in one universe. The bijection Hom(f^*G, F) ≃ Hom(G, f_*F) that the module docstring lists as a separate definition is not in the file; it is the hom-set bijection of `modulePullbackPushforwardAdjunction`.
 
 ## Stacks Project tags
 
@@ -65,8 +68,8 @@ Extracted from the Lean library AxiomMath/Stacks (https://github.com/AxiomMath/S
 
 Changes made in the extract:
 
-- Of the 18 declarations of the source file 10 are kept. The 8 left out are not needed by the results for which the extract is made: `RingedSpaceModuleAdjunction.ModuleSheaves`, `RingedSpaceModuleAdjunction.homEquiv`, `RingedSpaceModuleAdjunction.modulePullbackObjFreeIso`, `RingedSpaceModuleAdjunction.modulePullbackObjUnitIso`, `RingedSpaceModuleAdjunction.modulePullback_additive`, `RingedSpaceModuleAdjunction.modulePushforward_additive`, `RingedSpaceModuleAdjunction.moduleSheaves_eq`, `RingedSpaceModuleAdjunction.moduleSheaves_instCategory_eq`.
+- Of the 18 declarations of the source file 15 are kept. The 3 left out are not needed by the results for which the extract is made: `RingedSpaceModuleAdjunction.homEquiv`, `RingedSpaceModuleAdjunction.moduleSheaves_eq`, `RingedSpaceModuleAdjunction.moduleSheaves_instCategory_eq`.
 - The import lines are those that the kept text needs.
 - The library's Lean options that differ from Lean's defaults are set at the top of the file (`autoImplicit false`, `maxSynthPendingDepth 3`).
 - The import of the library's own attribute modules is replaced by `Mathlib.Tactic.CrossRefAttribute`.
-- 30 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above.
+- 30 references to EGA and SGA, written in the source as attributes of that library, are taken out of the Lean text and listed above; the source's 7 others belong to declarations left out.
