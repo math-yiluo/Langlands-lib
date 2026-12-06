@@ -181,6 +181,21 @@ equals every congruence homomorphism, over `K` and over `F`. The axiom
 reports of the 53 added declarations are `propext`, `Classical.choice`
 and `Quot.sound`.
 
+The rows Theorem 12.9.2 and Proposition 12.9.4 record their Lean
+statements and proofs at Library commit
+`48659691d77541bffd6b12b7c904cb1db7306611`. `tameBuildingDescent`
+proves tame descent of the reduced building over nonarchimedean local
+fields, for every valid assignment whose data satisfy unramified descent,
+such as the assignment of `bruhatTitsCompletionCertificate`. For a finite
+Galois extension `l/F` whose ramification index `e` is prime to the
+residue characteristic, and for the unique Galois action on `B(G_l)`,
+there is an injective `G(F)`-equivariant map `B(G) -> B(G_l)` onto the
+fixed points. It is affine on apartments with factor `e` and compatible
+with metric realizations. That row is `proved`. `moyPrasadTameDescent`
+proves Proposition 12.9.4 over the maximal unramified extension from the
+Library form of Proposition 12.8.5, for supplied building data, building
+action and fixed-point map; that row is `conditional`.
+
 ## Refresh of 8 November 2026
 
 This refresh was made against Library commit
@@ -1524,6 +1539,30 @@ recorded in the Chapter 14 rows:
 `Langlands.Cohomology.Tate.StandardChains` and
 `Langlands.LinearAlgebra.GeneralLinearGaloisFixedBasis`. None of the 53
 reaches the modules ported from the riemann-hypothesis repository.
+
+At Library commit `48659691d77541bffd6b12b7c904cb1db7306611` the rows
+Theorem 12.9.2 and Proposition 12.9.4 record their Lean statements and
+proofs: 40 declarations for tame descent of the building, with the
+Galois action on the building of a base change, the building of a Weil
+restriction and the fixed points of a finite group of automorphisms,
+and 15 for tame descent of Moy–Prasad groups and their smooth models.
+Theorem 12.9.2 is `proved`; Proposition 12.9.4 is `conditional`, on
+supplied building data, building action and fixed-point map over the
+maximal unramified extension. The axiom reports at that commit are
+`propext`, `Classical.choice` and `Quot.sound`, except that the
+definition `IsValuationExtension` uses only `propext` and `Quot.sound`.
+The `external_code` fields record the code from other projects in the
+constant closures of the 55 declarations at that commit. Besides the
+sources listed above, the closure of `tameBuildingDescent` contains
+sixteen modules of the FontaineWintenberger copy, eighteen further
+modules of Nyll and three modules ported from the riemann-hypothesis
+repository (`Langlands.GaloisCohomology.Local.Arithmetic.Extension`,
+`SeparableClosure` and `Uniqueness`); two other declarations of the
+Theorem 12.9.2 row reach the first and third of these ports. The
+FontaineWintenberger modules enter through
+`Langlands.Geometry.Building.TameDescent.RamificationTower`, which
+imports that copy directly, outside the bridge directory named in
+`notes/library/roots-and-import-rule.md`.
 
 The normative sources are Kaletha–Prasad, *Bruhat–Tits Theory: A New
 Approach* (2023), registered as
@@ -10552,22 +10591,1188 @@ the end records the status at an earlier Library snapshot.
       "hypotheses": [
         "k is discretely valued and Henselian with perfect residue field. The valuation omega extends uniquely to algebraic extensions and the same extension is used throughout; do not renormalize the extension field independently. Connected reductive groups and their actual buildings are used, without a global split, quasi-split, tame, finite-residue or large-residue-characteristic hypothesis.",
         "G is connected reductive over k and l/k is a finite tamely ramified Galois extension. Tameness means that the residue characteristic does not divide the ramification index, not necessarily [l:k].",
-        "Use the reduced building of the theorem and compatible invariant Euclidean metrics: 12.7.2 permits rescaling on simple factors to agree with the fixed-locus metric."
+        "Use the reduced building of the theorem and compatible invariant Euclidean metrics: 12.7.2 permits rescaling on simple factors to agree with the fixed-locus metric.",
+        "Recorded Lean scope: TameBuildingDescentStatement (module Langlands.Geometry.Building.TameDescent.BuildingDescent) quantifies over every KPBuildingAssignment with IsValid whose data all satisfy SatisfiesUnramifiedDescent (bruhatTitsCompletionCertificate supplies one), every nonarchimedean local field F and every finite Galois extension l/F with a structure of nonarchimedean local field whose valuative relation restricts to that of F (IsValuationExtension; by finiteExtensionLocalFieldAgreement this structure is the spectral one), every natural number e with IsRamificationIndex F l e (ord_l = e ord_F on F^x for the normalized orders of the two fields) not divisible by the characteristic of the residue field of F, every affine connected reductive F-group scheme G and every group homomorphism rho : Gal(l/F) -> Perm B(G_l) with IsGaloisBuildingAction: each rho(sigma) is an isomorphism of buildings with rho(sigma)(g y) = sigma(g) rho(sigma)(y) for g in G(l). galoisBuildingAction proves that such an action exists and galoisBuildingActionUniqueness that it is unique. Differences from the source: F is a nonarchimedean local field, not a general Henselian discretely valued field with perfect residue field; each building is built from the normalized valuation of its own field, so the inherited valuation of the source appears as the factor e in the apartment clause; the metric clause concerns metric realizations (ValuationBuildingData.MetricRealization) rather than one chosen metric.",
+        "Recorded Lean scope of the other statements of the row. UnramifiedFiniteBuildingDescentStatement and TotallyRamifiedTameBuildingDescentStatement are the cases e = 1 and e = [l:F] of TameBuildingDescentStatement, the latter with [l:F] prime to the residue characteristic. WeilRestrictionBuildingStatement (KP Proposition 9.11.1(1)) takes the same assignment and fields with any ramification index e and a connected reductive l-group G, and gives an isomorphism of buildings B(R_{l/F}(G)) = B(G), equivariant along R_{l/F}(G)(F) = G(l), affine in charts with linear part e times the identification of cocharacters. WeilRestrictionGaloisFixedPointsStatement: for a finite Galois extension of fields l/k and an affine group scheme G locally of finite type over k, Gal(l/k) acts on R_{l/k}(G_l) by k-automorphisms, by conjugation of coefficients on R_{l/k}(G_l)(k) = G(l), and G -> R_{l/k}(G_l) represents the fixed points and is the inclusion G(k) -> G(l) on rational points. FiniteGroupBuildingStatement (KP Theorem 12.7.1(1), (3) and uniqueness) works over K = F^ur with supplied MaximalUnramified.BuildingData of H and G, a finite group Theta of order prime to the residue characteristic acting on H by theta, c : C -> H representing H^Theta, an open immersion j : G -> C from a connected reductive G (so G = (H^Theta)^0, with its reductivity assumed), the reduction of KP 12.3.2 as the hypothesis IsCentralSplitToriCentral for the composite of j and c, and an action rho of Theta on B(H) by chart isomorphisms along theta. It gives a unique map B(G) -> B(H) that is injective, G(K)-equivariant, onto the rho-fixed points and affine on apartments, with no normalization factor, and it matches the parahoric subgroups pointwise (HasZeroParahoricComparison). ThetaUnramifiedDescentStatement takes a valid assignment, a nonarchimedean local field k, a connected reductive k-group H with a group Theta acting by theta, an action rho of Theta on B(H) by isomorphisms of buildings equivariant along theta, and supplied unramified descent data (KP Axiom 4.1.27): building data C of H_K over K = k^ur, a semilinear Gal(K/k)-action Gamma on it in which each Gamma(sigma) is a chart isomorphism along the coefficient conjugation sigma of H(K), an injective H(k)-equivariant map e : B(H) -> B(H_K) onto the Gamma-fixed points (UR 1), and HasUnramifiedApartmentComparison C Gamma e, which is UR 2 together with UR 3 in the Library's set-equality form: every chart g A(S) of B(H) (g in H(k)) has a special torus, and for each special torus T of that chart (a closed k-torus of H containing the conjugate of S by g with T_K maximal K-split) there are h in H(K), an identification of the split torus of C with T_K compatible with conjugation by h, and an injective affine map a from A(S) to the apartment of C such that e(g x) = h a(x), the image of a is the set of points whose image in the chart h A(C) is fixed by Gamma, the linear part of a is induced by the map of cocharacters from S_K to T_K, and the set of nonconstant restrictions along a of the affine roots of C is exactly the affine-root system of A(S). It gives an action rho_K of Theta on B(H_K) by chart isomorphisms along the base change of theta that commutes with Gamma and satisfies e(rho(t) y) = rho_K(t) e(y). FiniteGroupLocalBuildingStatement (Prasad–Yu) takes a valid assignment whose data satisfy unramified descent, a nonarchimedean local field k, a connected reductive k-group H, a finite group Theta of order prime to the residue characteristic acting on H by theta, c : C -> H representing H^Theta, an open immersion j : G -> C from a connected reductive G, the 12.3.2 hypothesis IsCentralSplitToriCentral for the base change of the composite of j and c to k^ur, and an action rho of Theta on B(H) by isomorphisms of buildings equivariant along theta. It gives a map B(G) -> B(H) that is injective, G(k)-equivariant and onto the rho-fixed points, with the apartment clause; it asserts existence only. EquivariantBuildingAutomorphismStatement (KP Corollary 4.2.21 for isomorphisms of buildings): in a valid assignment the only G(F)-equivariant isomorphism of buildings B(G) -> B(G) is the identity."
       ],
-      "conclusion": "The constructed reduced building B(G) has a natural identification with B(G_l)^Gal(l/k) as a metric space, using the inherited valuation and compatible metrics. No assumption that G/k itself is quasi-split or split is added.",
-      "lean_declarations": [],
-      "modules": [],
+      "conclusion": "The constructed reduced building B(G) has a natural identification with B(G_l)^Gal(l/k) as a metric space, using the inherited valuation and compatible metrics. No assumption that G/k itself is quasi-split or split is added. In Lean, TameBuildingDescentStatement gives a map iota : B(G) -> B(G_l) of reduced buildings with KPBuildingAssignment.IsTameDescentEmbedding: iota is injective, iota(g x) = g iota(x) for g in G(F) inside G(l), its image is the set of rho-fixed points, on each chart g A(S) of B(G) it is x -> h a(x) for some h in G_l(l), a homomorphism f from S_l to the maximal split torus of the data of G_l with h f(s) h^-1 = g s g^-1, and an affine map a whose linear part on the quotients by the central directions is e times the map on real cocharacters induced by f (HasTameApartmentComparison), and B(G_l) has a metric realization for which every rho(sigma) is an isometry, while for every such realization the metric pulled back along iota is that of a metric realization of B(G) (HasTameMetricComparison). tameBuildingDescent proves it.",
+      "lean_declarations": [
+        "Langlands.Geometry.Building.IsValuationExtension",
+        "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+        "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+        "Langlands.Geometry.Building.galoisBuildingAction",
+        "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+        "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+        "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement",
+        "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+        "Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement",
+        "Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement",
+        "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+        "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+        "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+        "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent",
+        "Langlands.Geometry.Building.IsRamificationIndex",
+        "Langlands.Geometry.Building.TameBuildingDescentStatement",
+        "Langlands.Geometry.Building.tameBuildingDescent",
+        "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+        "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+        "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement",
+        "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+        "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+        "Langlands.Geometry.Building.WeilRestrictionBuildingStatement",
+        "Langlands.Geometry.Building.weilRestrictionBuilding",
+        "Langlands.Geometry.Building.IsFixedPointRepresentation",
+        "Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement",
+        "Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints",
+        "Langlands.Geometry.Building.IsCentralSplitToriCentral",
+        "Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction",
+        "Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison",
+        "Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding",
+        "Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison",
+        "Langlands.Geometry.Building.FiniteGroupBuildingStatement",
+        "Langlands.Geometry.Building.finiteGroupBuilding",
+        "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement",
+        "Langlands.Geometry.Building.thetaUnramifiedDescent",
+        "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison",
+        "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding",
+        "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement",
+        "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.TameDescent.GaloisAction",
+        "Langlands.Geometry.Building.TameDescent.GaloisActionProof",
+        "Langlands.Geometry.Building.TameDescent.GaloisActionUniquenessProof",
+        "Langlands.Geometry.Building.TameDescent.EquivariantRigidityProof",
+        "Langlands.Geometry.Building.TameDescent.FiniteExtensionLocalFieldAgreement",
+        "Langlands.Geometry.Building.TameDescent.BuildingDescent",
+        "Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof",
+        "Langlands.Geometry.Building.TameDescent.FiniteUnramifiedBuildingDescentProof",
+        "Langlands.Geometry.Building.TameDescent.BuildingDescentProof",
+        "Langlands.Geometry.Building.TameDescent.WeilRestriction",
+        "Langlands.Geometry.Building.TameDescent.WeilRestrictionProof",
+        "Langlands.Geometry.Building.TameDescent.WeilRestrictionGaloisFixedPointsProof",
+        "Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding",
+        "Langlands.Geometry.Building.TameDescent.FiniteGroupBuildingProof",
+        "Langlands.Geometry.Building.TameDescent.ThetaUnramifiedDescentProof",
+        "Langlands.Geometry.Building.TameDescent.FiniteGroupLocalBuildingProof"
+      ],
       "dependencies": [
         "Let k' be the maximal unramified subextension of l/k, and K,L the maximal unramified extensions of k,l in one separable closure. Then L=K tensor_{k'} l and Gal(L/k')=Gamma times Theta, where Gamma=Gal(K/k') and Theta=Gal(l/k')=Gal(L/K)",
         "Apply 12.7.1 to H=Res_{l/k'}(G_l), whose base change is Res_{L/K}(G_L), using the corrected 12.4.1 and 12.7.1 arguments. The totally ramified Theta part has order prime to the residue characteristic; the unramified degree can be divisible by it",
         "Apply actual Chapter 9 unramified descent in both orders to Gamma and Theta, and then to k'/k; the corrected 9.2.7 certificate remains required. The enlarged finite-automorphism construction is an intermediate step rather than a change of target",
-        "Release 1 constructions and its representation consumer, then positive-depth acceptance, precede Bundle F implementation. A source-only row is no formal or release acceptance."
+        "Statements and proofs at Library commit 48659691d77541bffd6b12b7c904cb1db7306611, with first commits; module names are relative to Langlands.Geometry.Building.TameDescent. The Lean and Markdown files of each module are unchanged between the commit that first published them and this one, except that the docstring of finiteGroupBuilding and the page of FiniteGroupBuildingProof were revised in Library commit cd39b7789e0bc90bca897b3119a1e9543742b103, with the same proof term. tameBuildingDescent (module TameBuildingDescentProof, first in Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04) proves TameBuildingDescentStatement (module BuildingDescent, first in Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78). It factors l/F through the inertia fixed field U of the module RamificationTower, the fixed field of the zero lower ramification group, which is Galois over F with ramification index 1 over F and [l:U] over U. It applies unramifiedFiniteBuildingDescent (module FiniteUnramifiedBuildingDescentProof, first in Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336) to U/F and totallyRamifiedTameBuildingDescent (module BuildingDescentProof, first in Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73) to l/U and G_U, and composes the two maps; galoisBuildingAction (module GaloisActionProof, first in Library commit cf007dbec194029c1c36fc677a5acf26fb8b59ce) and galoisBuildingActionUniqueness (module GaloisActionUniquenessProof, first in Library commit cb8f47443a20d5efeb06662c54b05c78204d9941) supply and identify the Galois actions: galoisBuildingAction gives the action of Gal(U/F) on B(G_U) and the action of Gal(l/U) on B((G_U)_l), and galoisBuildingActionUniqueness identifies the latter with the restriction of the given Gal(l/F)-action on B(G_l) to Gal(l/U), transported to B((G_U)_l) through the building comparison of the tower (relativeGaloisBuildingAction). unramifiedFiniteBuildingDescent compares the maximal unramified extensions of F and of l inside a separable closure and obtains the map from the two unramified descent embeddings. totallyRamifiedTameBuildingDescent applies weilRestrictionBuilding (module WeilRestrictionProof, first in Library commit 5e3602fa1d6fe3e43356c4d1e441bb3ff105682a), the building of H = R_{l/F}(G_l) (KP Proposition 9.11.1(1)), and weilRestrictionGaloisFixedPoints (module WeilRestrictionGaloisFixedPointsProof, first in Library commit cb8f4744), the action of Gal(l/F) on H with fixed points G; it transports the resulting building action of Gal(l/F) to B(G_l), identifies it with the given action by galoisBuildingActionUniqueness, and applies finiteGroupLocalBuilding (module FiniteGroupLocalBuildingProof, first in Library commit cd39b7789e0bc90bca897b3119a1e9543742b103), the fixed-point theorem over a nonarchimedean local field (Prasad–Yu). finiteGroupLocalBuilding is finiteGroupLocalBuildingReduction applied to finiteGroupBuilding (module FiniteGroupBuildingProof, first in Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c; KP Theorem 12.7.1(1), (3) and uniqueness over K = F^ur), thetaUnramifiedDescent (module ThetaUnramifiedDescentProof, first in Library commit cf007dbe) and fixedPointApartmentDescent. finiteGroupBuilding is finiteGroupBuildingReduction applied to finiteGroupBuildingExistenceReduction thetaFixedApartment thetaFixedPointTorus and to unramifiedZeroPointsMap: the fixed apartment of a maximal split torus and the fixation of each fixed point by a bounded part of a maximal split torus give the map, and the functoriality of the zero subgroups gives the parahoric clause. equivariantBuildingAutomorphism (module EquivariantRigidityProof, first in Library commit 99e72b4dfc232ebdcd0a238abde573ed941e80e7) proves EquivariantBuildingAutomorphismStatement and finiteExtensionLocalFieldAgreement (module FiniteExtensionLocalFieldAgreement, first in Library commit 99e72b4d) proves FiniteExtensionLocalFieldAgreementStatement. The statements GaloisBuildingActionStatement, GaloisBuildingActionUniquenessStatement, EquivariantBuildingAutomorphismStatement and FiniteExtensionLocalFieldAgreementStatement are in module GaloisAction (first in Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae); the Weil restriction statements in WeilRestriction (first in 616e7f9e); the finite-group statements in FiniteGroupBuilding (first in 616e7f9e).",
+        "Type-and-value closures at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 of the 40 declarations of the row (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). Excluding Lean, Mathlib and Mathlib's dependencies, the largest closure, that of tameBuildingDescent, has 166,533 constants in 4,608 modules. The external_code field records the code from other projects in these closures, in 9 entries."
       ],
-      "consumer_or_regression": "Test a tame ramified extension together with an unramified degree divisible by the residue characteristic, inherited valuation scales, and anisotropic or nonsplit groups. No arbitrary wild-extension fixed-locus identity follows.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "consumer_or_regression": "Test a tame ramified extension together with an unramified degree divisible by the residue characteristic, inherited valuation scales, and anisotropic or nonsplit groups. No arbitrary wild-extension fixed-locus identity follows. At Library commit 48659691 no Lean or Markdown file outside Langlands/Geometry/Building/TameDescent/ uses the theorems of this row.",
+      "formal_status": "proved",
+      "publication_commits": [
+        "be365dd70f1f96fa2af1c43696f5ca70998bb4ae",
+        "cf007dbec194029c1c36fc677a5acf26fb8b59ce",
+        "cb8f47443a20d5efeb06662c54b05c78204d9941",
+        "99e72b4dfc232ebdcd0a238abde573ed941e80e7",
+        "616e7f9e577402761bdac5c4a9069f9f1863fa78",
+        "de9267f4ea3b265f87d0a695f42d9d233a2dcd04",
+        "4cd55c2fb0d1553ee91baa5728dd9631230b8336",
+        "bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73",
+        "5e3602fa1d6fe3e43356c4d1e441bb3ff105682a",
+        "aed07d3fcc48afdb06ebf794184c9ee9122e4d5c",
+        "cd39b7789e0bc90bca897b3119a1e9543742b103"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.IsValuationExtension",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.galoisBuildingAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit cf007dbec194029c1c36fc677a5acf26fb8b59ce, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit cb8f47443a20d5efeb06662c54b05c78204d9941, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 99e72b4dfc232ebdcd0a238abde573ed941e80e7, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit be365dd70f1f96fa2af1c43696f5ca70998bb4ae, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 99e72b4dfc232ebdcd0a238abde573ed941e80e7, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.IsRamificationIndex",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.TameBuildingDescentStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.tameBuildingDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.WeilRestrictionBuildingStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.weilRestrictionBuilding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 5e3602fa1d6fe3e43356c4d1e441bb3ff105682a, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.IsFixedPointRepresentation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit cb8f47443a20d5efeb06662c54b05c78204d9941, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.IsCentralSplitToriCentral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.FiniteGroupBuildingStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.finiteGroupBuilding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module was first published in Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c; Library commit cd39b7789e0bc90bca897b3119a1e9543742b103 revised the docstring of finiteGroupBuilding and the module's Markdown, with the same proof term."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.thetaUnramifiedDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit cf007dbec194029c1c36fc677a5acf26fb8b59ce, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.finiteGroupLocalBuilding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit cd39b7789e0bc90bca897b3119a1e9543742b103, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_module": "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence",
+          "local_files": [
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+            "Langlands.Geometry.Building.galoisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+            "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+            "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent",
+            "Langlands.Geometry.Building.IsRamificationIndex",
+            "Langlands.Geometry.Building.TameBuildingDescentStatement",
+            "Langlands.Geometry.Building.tameBuildingDescent",
+            "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+            "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+            "Langlands.Geometry.Building.WeilRestrictionBuildingStatement",
+            "Langlands.Geometry.Building.weilRestrictionBuilding",
+            "Langlands.Geometry.Building.finiteGroupBuilding",
+            "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding",
+            "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+          ],
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "NYLL (https://github.com/n-yamaguchi-0729/NYLL), the class field theory library copied in the Library as the root Nyll/",
+          "upstream_file": "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+          "upstream_commit": "fe40c03df1b2b195053fdd63305571d97c73ce48",
+          "upstream_sha256": "f61250f1612fab345fc98341c1de737e9be4cf763f31e374f6d21ad433695a4e",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE"
+          ],
+          "adaptation": "None. The Lean file is the upstream file byte for byte: its SHA-256 at Library commit 48659691 is the upstream SHA-256 recorded under 'Origin of the file' on its paired Markdown. The module lies in Nyll/ValuedFieldTheory/LocalField/, a directory that notes/library/roots-and-import-rule.md ('The open zone of Nyll/') lets any Library file import.",
+          "use": "Transitive dependency only: no module of the row imports it, and within the union of the closures only Langlands.Representation.Plancherel.LocalFieldUnits imports it outside Nyll/ (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.SeparableNormValuation of Nyll/ imports it as well). Each chain in dependency_chains ends with Langlands.Plancherel.fieldOrderUnits of that module followed by LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom of this module, the normalized valuation on field units. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison and Langlands.Geometry.Building.FiniteGroupBuildingStatement) reach none of the code of this entry. The other modules of Nyll/ in the closures of the row are recorded in the next entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction": "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.GaloisBuildingActionStatement": "Langlands.Geometry.Building.GaloisBuildingActionStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.galoisBuildingAction": "Langlands.Geometry.Building.galoisBuildingAction (Langlands.Geometry.Building.TameDescent.GaloisActionProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement": "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness": "Langlands.Geometry.Building.galoisBuildingActionUniqueness (Langlands.Geometry.Building.TameDescent.GaloisActionUniquenessProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement": "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.ValuationBuildingData.IsEquivariantBuildingIso (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism": "Langlands.Geometry.Building.equivariantBuildingAutomorphism (Langlands.Geometry.Building.TameDescent.EquivariantRigidityProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.building (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.ValuationBuildingData.ReducedBuilding (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding": "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding.mk > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent": "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingDatum.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.FullValidity.UnramifiedDescent) > Langlands.Geometry.Building.KPBuildingDatum.hasUnramifiedDescentWithAction [private] > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.IsRamificationIndex": "Langlands.Geometry.Building.IsRamificationIndex (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.TameBuildingDescentStatement": "Langlands.Geometry.Building.TameBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.IsRamificationIndex > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.tameBuildingDescent": "Langlands.Geometry.Building.tameBuildingDescent (Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement": "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.IsRamificationIndex > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent": "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent (Langlands.Geometry.Building.TameDescent.FiniteUnramifiedBuildingDescentProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement": "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.IsRamificationIndex > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent": "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent (Langlands.Geometry.Building.TameDescent.BuildingDescentProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison (Langlands.Geometry.Building.TameDescent.WeilRestriction) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.WeilRestrictionBuildingStatement": "Langlands.Geometry.Building.WeilRestrictionBuildingStatement (Langlands.Geometry.Building.TameDescent.WeilRestriction) > Langlands.Geometry.Building.ValuationBuildingData.IsEquivariantBuildingIso (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.weilRestrictionBuilding": "Langlands.Geometry.Building.weilRestrictionBuilding (Langlands.Geometry.Building.TameDescent.WeilRestrictionProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.finiteGroupBuilding": "Langlands.Geometry.Building.finiteGroupBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuildingProof) > Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.order_baseUniformizerUnit (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.orderUnits_baseUniformizerUnit > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement": "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent": "Langlands.Geometry.Building.thetaUnramifiedDescent (Langlands.Geometry.Building.TameDescent.ThetaUnramifiedDescentProof) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding": "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding.mk > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement": "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.ValuationBuildingData.IsEquivariantBuildingIso (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding": "Langlands.Geometry.Building.finiteGroupLocalBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupLocalBuildingProof) > Langlands.Geometry.Building.fixedPointApartmentDescent (Langlands.Geometry.Building.TameDescent.FixedPointApartmentDescent) > Langlands.Geometry.Building.localFieldOrder (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)"
+          },
+          "scope": "Method: a Lean program run in the Library's Lean service against Library commit 48659691 computes, for each of the 55 declarations of the rows Theorem 12.9.2 and Proposition 12.9.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 55 closures has 5251 modules: 195 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, 19 modules of Nyll, 16 modules of FontaineWintenberger and 5007 other modules of Langlands; no module of StacksCore or of the weil-conjectures package occurs. For each declaration the program also lists which of 127 modules occur in its closure (the 90 modules recorded or named in the external_code field of the Theorem 13.5.1 row, the other 18 modules of Nyll in the union, the 16 modules of FontaineWintenberger and the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger and StacksFrontier, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 5007 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 4795 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2 and Chapter 14, and none of their .lean or .md files differs between the commits searched there and 48659691; the other 212 were searched at 48659691. Of the files under licenses/, only licenses/Stacks/STX-MANIFEST.tsv.md, licenses/RiemannHypothesis/SOURCE.md, licenses/FontaineWintenberger/MANIFEST.tsv.md and licenses/FontaineWintenberger/RENAMES.tsv.md name modules of the union by file path: the fourteen StacksFrontier modules, the three riemann-hypothesis ports, the sixteen FontaineWintenberger modules, and of these one, FontaineWintenberger.Ramification.Lower.Basic."
+        },
+        {
+          "local_modules": [
+            "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.Basic",
+            "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.FiniteExtensionCompleteDVF",
+            "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.IdealQuotients",
+            "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.Norm",
+            "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ResidueExtension",
+            "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.SeparableNormValuation",
+            "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.Valuation",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.AdicPower",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.Basic",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.ChevalleyExtension",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.Complete",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Degree",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.FiniteExtension.Uniqueness",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.Henselian",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.HenselianFinite",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.IntegralClosure",
+            "Nyll.ValuedFieldTheory.Valuation.DiscreteValuationField.ValuationExtension",
+            "Nyll.ValuedFieldTheory.Valuation.ValuedAdicComplete"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module under Nyll/, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.tameBuildingDescent"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.tameBuildingDescent"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "NYLL (https://github.com/n-yamaguchi-0729/NYLL), the class field theory library copied in the Library as the root Nyll/",
+          "upstream_commit": "fe40c03df1b2b195053fdd63305571d97c73ce48",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE"
+          ],
+          "adaptation": "None. Each listed Lean file is its upstream file byte for byte: its SHA-256 at Library commit 48659691 is the upstream SHA-256 recorded under \"Origin of the file\" on its paired Markdown, which names the file of the same path at the upstream commit. The modules lie in Nyll/ValuedFieldTheory/Valuation/ and Nyll/ValuedFieldTheory/LocalField/, directories that notes/library/roots-and-import-rule.md ('The open zone of Nyll/') lets any Library file import.",
+          "use": "Transitive dependency only: no module of the row imports a listed module. Within the union of the closures, outside Nyll/ only Langlands.Geometry.Building.TameDescent.RamificationTower imports listed modules, namely Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.FiniteExtensionCompleteDVF and Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.SeparableNormValuation; each other listed module is imported by one of these two, directly or through modules of Nyll/. Langlands.Geometry.Building.TameDescent.RamificationTower, which the proof of Langlands.Geometry.Building.tameBuildingDescent (module Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) imports, factors a finite tame Galois extension through its maximal unramified subextension; its isRamificationIndex_integerRing applies the normalized valuation formula of SeparableNormValuation to turn the ramification index of discrete valuation rings into the scaling factor of the normalized unit orders used in building coordinates. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionStatement, Langlands.Geometry.Building.galoisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement, Langlands.Geometry.Building.galoisBuildingActionUniqueness, Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement, Langlands.Geometry.Building.equivariantBuildingAutomorphism, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding, Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.TameBuildingDescentStatement, Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement, Langlands.Geometry.Building.unramifiedFiniteBuildingDescent, Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement, Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent, Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison, Langlands.Geometry.Building.WeilRestrictionBuildingStatement, Langlands.Geometry.Building.weilRestrictionBuilding, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison, Langlands.Geometry.Building.FiniteGroupBuildingStatement, Langlands.Geometry.Building.finiteGroupBuilding, Langlands.Geometry.Building.ThetaUnramifiedDescentStatement, Langlands.Geometry.Building.thetaUnramifiedDescent, Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding, Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement and Langlands.Geometry.Building.finiteGroupLocalBuilding) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.tameBuildingDescent": "Langlands.Geometry.Building.tameBuildingDescent (Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) > Langlands.Geometry.Building.tameDescentIntermediateField_topIndex (Langlands.Geometry.Building.TameDescent.RamificationTower) > Langlands.Geometry.Building.isRamificationIndex_integerRing > LocalFieldTheory.IsNonarchimedeanLocalField.v (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.Basic)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 195 of them: 17 under Definitions, 86 under Theorems and 92 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+            "Langlands.Geometry.Building.galoisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+            "Langlands.Geometry.Building.TameBuildingDescentStatement",
+            "Langlands.Geometry.Building.tameBuildingDescent",
+            "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+            "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+            "Langlands.Geometry.Building.WeilRestrictionBuildingStatement",
+            "Langlands.Geometry.Building.weilRestrictionBuilding",
+            "Langlands.Geometry.Building.finiteGroupBuilding",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+          ],
+          "modules_reached_per_declaration": {
+            "194": [
+              "Langlands.Geometry.Building.tameBuildingDescent",
+              "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+              "Langlands.Geometry.Building.finiteGroupBuilding",
+              "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+            ],
+            "142": [
+              "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent"
+            ],
+            "140": [
+              "Langlands.Geometry.Building.galoisBuildingAction",
+              "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+              "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+              "Langlands.Geometry.Building.weilRestrictionBuilding",
+              "Langlands.Geometry.Building.thetaUnramifiedDescent"
+            ],
+            "30": [
+              "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+              "Langlands.Geometry.Building.WeilRestrictionBuildingStatement"
+            ],
+            "28": [
+              "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+              "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+              "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+              "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+              "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+              "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+              "Langlands.Geometry.Building.TameBuildingDescentStatement",
+              "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+              "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 195 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. Of the row's declarations, Langlands.Geometry.Building.tameBuildingDescent, Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent, Langlands.Geometry.Building.finiteGroupBuilding and Langlands.Geometry.Building.finiteGroupLocalBuilding reach it; direct_limit_chain gives a shortest chain from one of them.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison, Langlands.Geometry.Building.FiniteGroupBuildingStatement, Langlands.Geometry.Building.ThetaUnramifiedDescentStatement, Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding and Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction": "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.GaloisBuildingActionStatement": "Langlands.Geometry.Building.GaloisBuildingActionStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.galoisBuildingAction": "Langlands.Geometry.Building.galoisBuildingAction (Langlands.Geometry.Building.TameDescent.GaloisActionProof) > Langlands.Geometry.Building.isConnectedReductive_baseChanged (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement": "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness": "Langlands.Geometry.Building.galoisBuildingActionUniqueness (Langlands.Geometry.Building.TameDescent.GaloisActionUniquenessProof) > Langlands.Geometry.Building.isConnectedReductive_baseChanged (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism": "Langlands.Geometry.Building.equivariantBuildingAutomorphism (Langlands.Geometry.Building.TameDescent.EquivariantRigidityProof) > Langlands.Geometry.Building.ParahoricBuildingData.apply_apartmentMap_eq_of_isEquivariantBuildingIso > Langlands.Geometry.Building.KPApartmentData.apartmentMap_injective (Langlands.Geometry.Building.GenericApartmentInjection) > Langlands.Geometry.Building.KPApartmentData.normalizer_smul_eq_self_of_mem_sharpFixer > Langlands.Geometry.Building.KPApartmentData.sharpFixer_subset_mul_sharpNormalizerStabilizer (Langlands.Geometry.Building.GenericPointSharpExchange) > Langlands.GroupScheme.rootRankOneFactorization (Langlands.GroupScheme.Rational.RootRankOneFactorizationProof) > Langlands.GroupScheme.rootRankOneFactorization_of_componentReductivity (Langlands.GroupScheme.Rational.RankOneParabolicCovering) > Langlands.GroupScheme.RelativeRoot.exists_oppositeFactorPair_of_componentReductivity > Langlands.GroupScheme.RelativeRoot.exists_parabolic_mul_normalizer_mul_parabolic > Langlands.GroupScheme.AffineLine.exists_extension_of_isProper (Langlands.GroupScheme.Dynamic.ProperAffineExtension) > Langlands.GroupScheme.AffineLine.exists_polynomial_extension_of_isProper > AlgebraicGeometry.Scheme.PartialMap.mem_domain_toRationalMap_of_valuationRing_stalk (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding": "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.TameBuildingDescentStatement": "Langlands.Geometry.Building.TameBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.tameBuildingDescent": "Langlands.Geometry.Building.tameBuildingDescent (Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) > Langlands.Geometry.Building.isConnectedReductive_baseChanged (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement": "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent": "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent (Langlands.Geometry.Building.TameDescent.FiniteUnramifiedBuildingDescentProof) > Langlands.Geometry.Building.isConnectedReductive_baseChanged (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement": "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.baseChangeBuilding (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.isConnectedReductive_baseChanged > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent": "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent (Langlands.Geometry.Building.TameDescent.BuildingDescentProof) > Langlands.Geometry.Building.finiteGroupLocalBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupLocalBuildingProof) > Langlands.Geometry.Building.finiteGroupBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuildingProof) > Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.thetaFixedDisplacement (Langlands.Geometry.Building.TameDescent.ThetaFixedDisplacement) > Langlands.AbelianScheme.genericFibre_map_injective (Langlands.AbelianScheme.RelativeHomNeronExtension) > NeronModelInfra.genericFibreRestrict._proof_2 (Langlands.AnthropicFLT.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison (Langlands.Geometry.Building.TameDescent.WeilRestriction) > Langlands.Geometry.Building.KPBuildingAssignment.weilBuildingData > Langlands.Geometry.Building.isConnectedReductive_weilRestriction > Langlands.GroupScheme.AffineWeil.isConnectedReductive_restriction (Langlands.GroupScheme.Reductive.AffineWeilConnectedReductive) > Langlands.GroupScheme.isConnectedReductive_pi_of_isAlgClosed (Langlands.GroupScheme.Reductive.FiniteProducts) > Langlands.GroupScheme.isPseudoReductive_pi > Langlands.GroupScheme.geometricallyConnected_of_connected (Langlands.GroupScheme.GeometricConnectedness) > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.WeilRestrictionBuildingStatement": "Langlands.Geometry.Building.WeilRestrictionBuildingStatement (Langlands.Geometry.Building.TameDescent.WeilRestriction) > Langlands.Geometry.Building.KPBuildingAssignment.weilBuildingData > Langlands.Geometry.Building.isConnectedReductive_weilRestriction > Langlands.GroupScheme.AffineWeil.isConnectedReductive_restriction (Langlands.GroupScheme.Reductive.AffineWeilConnectedReductive) > Langlands.GroupScheme.isConnectedReductive_pi_of_isAlgClosed (Langlands.GroupScheme.Reductive.FiniteProducts) > Langlands.GroupScheme.isPseudoReductive_pi > Langlands.GroupScheme.geometricallyConnected_of_connected (Langlands.GroupScheme.GeometricConnectedness) > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.weilRestrictionBuilding": "Langlands.Geometry.Building.weilRestrictionBuilding (Langlands.Geometry.Building.TameDescent.WeilRestrictionProof) > Langlands.GroupScheme.maximalSplitTorusConjugacy (Langlands.GroupScheme.Rational.MaximalSplitTorusConjugacyProof) > Langlands.GroupScheme.smoothMaximalSplitTorusConjugacy (Langlands.GroupScheme.Rational.SmoothMaximalSplitTorusConjugacyProof) > Langlands.GroupScheme.noProperPseudoParabolicSolvableEnvelope (Langlands.GroupScheme.Rational.NoProperPseudoParabolicSolvableEnvelopeProof) > Langlands.GroupScheme.unipotentQuotientSplitTorusPreimageStatement (Langlands.GroupScheme.Rational.UnipotentQuotientSplitTorusPreimageProof) > Langlands.GroupScheme.geometricallyConnected_of_connected (Langlands.GroupScheme.GeometricConnectedness) > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.finiteGroupBuilding": "Langlands.Geometry.Building.finiteGroupBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuildingProof) > Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.thetaFixedDisplacement (Langlands.Geometry.Building.TameDescent.ThetaFixedDisplacement) > Langlands.AbelianScheme.genericFibre_map_injective (Langlands.AbelianScheme.RelativeHomNeronExtension) > NeronModelInfra.genericFibreRestrict._proof_2 (Langlands.AnthropicFLT.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier)",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent": "Langlands.Geometry.Building.thetaUnramifiedDescent (Langlands.Geometry.Building.TameDescent.ThetaUnramifiedDescentProof) > Langlands.Geometry.Building.exists_chartIso_and_restriction [private] > Langlands.GroupScheme.maximalSplitTorusConjugacy (Langlands.GroupScheme.Rational.MaximalSplitTorusConjugacyProof) > Langlands.GroupScheme.smoothMaximalSplitTorusConjugacy (Langlands.GroupScheme.Rational.SmoothMaximalSplitTorusConjugacyProof) > Langlands.GroupScheme.noProperPseudoParabolicSolvableEnvelope (Langlands.GroupScheme.Rational.NoProperPseudoParabolicSolvableEnvelopeProof) > Langlands.GroupScheme.unipotentQuotientSplitTorusPreimageStatement (Langlands.GroupScheme.Rational.UnipotentQuotientSplitTorusPreimageProof) > Langlands.GroupScheme.geometricallyConnected_of_connected (Langlands.GroupScheme.GeometricConnectedness) > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding": "Langlands.Geometry.Building.finiteGroupLocalBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupLocalBuildingProof) > Langlands.Geometry.Building.finiteGroupBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuildingProof) > Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.thetaFixedDisplacement (Langlands.Geometry.Building.TameDescent.ThetaFixedDisplacement) > Langlands.AbelianScheme.genericFibre_map_injective (Langlands.AbelianScheme.RelativeHomNeronExtension) > NeronModelInfra.genericFibreRestrict._proof_2 (Langlands.AnthropicFLT.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier)"
+          },
+          "direct_limit_chain": {
+            "Langlands.Geometry.Building.finiteGroupBuilding": "Langlands.Geometry.Building.finiteGroupBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuildingProof) > Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.thetaFixedDisplacement (Langlands.Geometry.Building.TameDescent.ThetaFixedDisplacement) > Langlands.GroupScheme.IntegralModel.invariantNeutralModel (Langlands.Geometry.Building.TameDescent.InvariantNeutralModel) > Langlands.BruhatTits.IntegralModels.RelativeComponentModelData.neutral_geometricallyConnected (Langlands.BruhatTits.IntegralModels.RelativeComponentFunctoriality) > Langlands.GroupScheme.RelativeIdentityComponent.smoothExistence (Langlands.GroupScheme.RelativeIdentityComponent.SmoothExistenceProof) > Langlands.GroupScheme.RelativeIdentityComponent.smoothStructure (Langlands.GroupScheme.RelativeIdentityComponent.SmoothProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness (Langlands.AlgebraicGeometry.SectionComponentOpennessProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness_of_noetherianFiberwise (Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction) > Langlands.AlgebraicGeometry.SectionComponent.nonempty_noetherianSectionModel (Langlands.AlgebraicGeometry.SectionComponentNoetherianModel) > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_section_model > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_flat_model > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.main > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.hasModels_of_isAffine > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.m1_main > Algebra.exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit (Langlands.AnthropicFLT.Theorems.Thm_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit) > IsDirectLimit (Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": [
+            "Langlands.Algebra.GenericIrreducibilityHypersurface",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.galoisBuildingAction",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+            "Langlands.Geometry.Building.tameBuildingDescent",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+            "Langlands.Geometry.Building.weilRestrictionBuilding",
+            "Langlands.Geometry.Building.finiteGroupBuilding",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+          ],
+          "modules_reached_per_declaration": {
+            "all 22": [
+              "Langlands.Geometry.Building.tameBuildingDescent",
+              "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+              "Langlands.Geometry.Building.finiteGroupBuilding",
+              "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+            ],
+            "18: all except Langlands.Algebra.GenericIrreducibilityHypersurface, Langlands.AlgebraicGeometry.SectionComponentNoetherianModel, Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction and Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf": [
+              "Langlands.Geometry.Building.galoisBuildingAction",
+              "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+              "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+              "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+              "Langlands.Geometry.Building.weilRestrictionBuilding",
+              "Langlands.Geometry.Building.thetaUnramifiedDescent"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.Algebra.GenericIrreducibilityHypersurface": [
+              "P2M/Sol/S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.lean, theorem P2mHypModel.main and the constructions it uses (the page names it through the Library port, P2MW.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.P2mHypModel.main)"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel": [
+              "P2M/Sol/S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation.lean (the page names this proof through its Library port and cites no file or commit)"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction": [
+              "P2M/Sol/S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf": [
+              "P2M/Sol/S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed.lean, section TakK"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Twenty-one pages cite distribution commit 6e837e75; the page of Langlands.AlgebraicGeometry.SectionComponentNoetherianModel cites no commit and states that its composition, Cartesian-factorization and restriction-of-scalars helpers adapt the implementation of the Library's port of the FLT proof S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe. Langlands.Algebra.GenericIrreducibilityHypersurface adapts the hypersurface-model proof P2mHypModel.main of its FLT file, whose statement (lines 123-135) assumes a ground field k. The port's statements differ in two ways. First, they assume directly that the fraction field of the base is separably closed in the fraction field of the algebra; the page states that the ground field and its finite-type hypothesis served only to derive this premise and calls this the only mathematical change. Second, the port's main theorem exists_hypersurfaceModel_uniform_of_separablyClosed_range (module lines 27-39) gives one exponent for all elements: there are q and e, with q an exponential characteristic of the base, such that for every element c of the algebra some m gives (g(z)^m c)^(q^e) in the subalgebra generated by z and w. The FLT theorem states only a positive exponent depending on c, but its proof already constructs the single exponent q^e (lines 557-591 of the FLT file). The port keeps the FLT form of the conclusion as the corollary exists_hypersurfaceModel_of_separablyClosed_range (module lines 495-514). The module's Lean header refers to licenses/Anthropic-FLT/{LICENSE,NOTICE,ATTRIBUTION.md}. Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf is the module recorded in the external_code field of the Theorem 8.3.2 row.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionStatement, Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement, Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding, Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.TameBuildingDescentStatement, Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement, Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement, Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison, Langlands.Geometry.Building.WeilRestrictionBuildingStatement, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison, Langlands.Geometry.Building.FiniteGroupBuildingStatement, Langlands.Geometry.Building.ThetaUnramifiedDescentStatement, Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding and Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement) reach none of the code of this entry.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower, Langlands.AlgebraicGeometry.ProjectiveSpace.Charts, Langlands.Algebra.GenericIrreducibilityAffineModel and Langlands.AlgebraicGeometry.NoetherianDvrSpecialization); Langlands.AlgebraicGeometry.GeometricIrreducibilityProof, which has no attribution header and whose page says that the hypersurface model it uses adapts the FLT construction as documented on the model's own page (the listed GenericIrreducibilityHypersurface, reached through its imports); Langlands.AlgebraicGeometry.SmoothPointedGeometricConnectedness, whose page states that one comparison generalizes a calculation of a module of the port; Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AbelianScheme.SubalgebraDescentStatements, whose page calls its FLT source an implementation lead, not a proof source; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.galoisBuildingAction",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+            "Langlands.Geometry.Building.tameBuildingDescent",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+            "Langlands.Geometry.Building.weilRestrictionBuilding",
+            "Langlands.Geometry.Building.finiteGroupBuilding",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+          ],
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionStatement, Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement, Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding, Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.TameBuildingDescentStatement, Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement, Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement, Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison, Langlands.Geometry.Building.WeilRestrictionBuildingStatement, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison, Langlands.Geometry.Building.FiniteGroupBuildingStatement, Langlands.Geometry.Building.ThetaUnramifiedDescentStatement, Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding and Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement) reach none of the code of this entry.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.weilRestrictionBuilding": "Langlands.Geometry.Building.weilRestrictionBuilding (Langlands.Geometry.Building.TameDescent.WeilRestrictionProof) > Langlands.GroupScheme.maximalSplitTorusConjugacy (Langlands.GroupScheme.Rational.MaximalSplitTorusConjugacyProof) > Langlands.GroupScheme.smoothMaximalSplitTorusConjugacy (Langlands.GroupScheme.Rational.SmoothMaximalSplitTorusConjugacyProof) > Langlands.GroupScheme.splitTorusIntoPseudoParabolic > Langlands.GroupScheme.smoothSubgroupQuotientExistence (Langlands.GroupScheme.HomogeneousQuotientProof) > Langlands.GroupScheme.ProjectiveOrbit.quotientOfLineStabilizer (Langlands.GroupScheme.ProjectiveLineStabilizerQuotient) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel (Langlands.GroupScheme.HomogeneousQuotientFromEmbedding) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel._proof_1 > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.exists_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel._proof_1 > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.LocalFactor.FML.Valuation",
+          "local_files": [
+            "Langlands/LocalFactor/FML/Valuation.lean",
+            "Langlands/LocalFactor/FML/Valuation.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+            "Langlands.Geometry.Building.galoisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+            "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+            "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent",
+            "Langlands.Geometry.Building.TameBuildingDescentStatement",
+            "Langlands.Geometry.Building.tameBuildingDescent",
+            "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+            "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+            "Langlands.Geometry.Building.WeilRestrictionBuildingStatement",
+            "Langlands.Geometry.Building.weilRestrictionBuilding",
+            "Langlands.Geometry.Building.finiteGroupBuilding",
+            "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding",
+            "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+          ],
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "epsilon_FML of Fukuhiro Ueda (https://github.com/fukubillueda-web/epsilon_FML), a Lean formalization of Langlands's First Main Lemma for local epsilon factors",
+          "upstream_commit": "0b4159be50e1bd45ddff1de4280399576a3e2024",
+          "upstream_files": [
+            "LanglandsFirstMainLemma/LocalField/Valuation.lean, lines 20-55, 71-142, 183-209 and 328-335 (SHA-256 d1d40703fde462c5e1023e8aff759ab1956b8111ce1272e8f5c994511a857522)",
+            "LanglandsFirstMainLemma/LocalField/Lattices.lean, lines 67-88 (SHA-256 ff37ebdfbdf904bbcf7d1b0fc0156abe7ca53bc14a63234f23052baf4e063e70)",
+            "LanglandsFirstMainLemma/LocalField/UnitFiltration.lean, lines 19-24 and 67-94 (SHA-256 9421870db84fc04026fa9e90fbdb4c3c94385c14f78c25b9e655ed2ebc79f019)"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "fukubillueda-web--epsilon_FML/source/LICENSE in the registered source external-lean-reuse-snapshots-2026-10-21"
+          ],
+          "adaptation": "The Lean header and page cite the commit and the Apache License 2.0. The port changes the namespace, makes the universe explicit, exposes the normalized multiplicative valuation, combines the needed definitions of the three upstream files, replaces the umbrella Mathlib import by three targeted imports, updates deprecated names and gives new direct proofs of the subgroup constructors. The page links a LICENSE file in its own directory, but Langlands/LocalFactor/FML/ holds no LICENSE file at Library commit 48659691; the upstream licence text is the LICENSE of the registered snapshot, and the snapshot has no NOTICE file.",
+          "use": "Transitive dependency only: no module of the row imports it; within the union of the closures only Langlands.ClassFieldTheory.Local.LocalFieldOrder and Langlands.LocalField.ResidueNormalization import it. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison and Langlands.Geometry.Building.FiniteGroupBuildingStatement) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction": "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.ValuationBuildingData.IsBuildingIso (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.ValuationBuildingData (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.ValuationBuildingData.mk > Langlands.Geometry.Building.KPApartmentData.IsOmegaCompatible (Langlands.Geometry.Building.KPCentralizerCompatibility) > Langlands.Geometry.Building.KPApartmentData.IsCentralizerCompatible > Langlands.Geometry.Building.IsCentralizerCompatible > Langlands.Geometry.Building.centralizerTranslation > Langlands.BruhatTits.Cartan.centralizerValuation (Langlands.BruhatTits.Cartan.CentralizerValuation) > Langlands.Plancherel.rationalNormLogarithm (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.GaloisBuildingActionStatement": "Langlands.Geometry.Building.GaloisBuildingActionStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.KPBuildingAssignment.IsValid (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor.mk > Langlands.Geometry.Building.ValuationBuildingData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.ValuationBuildingAxioms) > Langlands.Geometry.Building.KPApartmentData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.KPApartmentAxioms) > Langlands.Geometry.Building.KPApartmentData.compactStabilizer (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.galoisBuildingAction": "Langlands.Geometry.Building.galoisBuildingAction (Langlands.Geometry.Building.TameDescent.GaloisActionProof) > Langlands.Geometry.Building.exists_galoisBuildingIso [private] > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor.mk > Langlands.Geometry.Building.ValuationBuildingData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.ValuationBuildingAxioms) > Langlands.Geometry.Building.KPApartmentData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.KPApartmentAxioms) > Langlands.Geometry.Building.KPApartmentData.compactStabilizer (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement": "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.KPBuildingAssignment.IsValid (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor.mk > Langlands.Geometry.Building.ValuationBuildingData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.ValuationBuildingAxioms) > Langlands.Geometry.Building.KPApartmentData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.KPApartmentAxioms) > Langlands.Geometry.Building.KPApartmentData.compactStabilizer (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness": "Langlands.Geometry.Building.galoisBuildingActionUniqueness (Langlands.Geometry.Building.TameDescent.GaloisActionUniquenessProof) > Langlands.Geometry.Building.KPBuildingAssignment.IsValid (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor.mk > Langlands.Geometry.Building.ValuationBuildingData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.ValuationBuildingAxioms) > Langlands.Geometry.Building.KPApartmentData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.KPApartmentAxioms) > Langlands.Geometry.Building.KPApartmentData.compactStabilizer (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement": "Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement (Langlands.Geometry.Building.TameDescent.GaloisAction) > Langlands.Geometry.Building.KPBuildingAssignment.IsValid (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor.mk > Langlands.Geometry.Building.ValuationBuildingData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.ValuationBuildingAxioms) > Langlands.Geometry.Building.KPApartmentData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.KPApartmentAxioms) > Langlands.Geometry.Building.KPApartmentData.compactStabilizer (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism": "Langlands.Geometry.Building.equivariantBuildingAutomorphism (Langlands.Geometry.Building.TameDescent.EquivariantRigidityProof) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor.mk > Langlands.Geometry.Building.ValuationBuildingData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.ValuationBuildingAxioms) > Langlands.Geometry.Building.KPApartmentData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.KPApartmentAxioms) > Langlands.Geometry.Building.KPApartmentData.compactStabilizer (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.ValuationBuildingData (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.ValuationBuildingData.mk > Langlands.Geometry.Building.KPApartmentData.IsOmegaCompatible (Langlands.Geometry.Building.KPCentralizerCompatibility) > Langlands.Geometry.Building.KPApartmentData.IsCentralizerCompatible > Langlands.Geometry.Building.IsCentralizerCompatible > Langlands.Geometry.Building.centralizerTranslation > Langlands.BruhatTits.Cartan.centralizerValuation (Langlands.BruhatTits.Cartan.CentralizerValuation) > Langlands.Plancherel.rationalNormLogarithm (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.ValuationBuildingData (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.ValuationBuildingData.mk > Langlands.Geometry.Building.KPApartmentData.IsOmegaCompatible (Langlands.Geometry.Building.KPCentralizerCompatibility) > Langlands.Geometry.Building.KPApartmentData.IsCentralizerCompatible > Langlands.Geometry.Building.IsCentralizerCompatible > Langlands.Geometry.Building.centralizerTranslation > Langlands.BruhatTits.Cartan.centralizerValuation (Langlands.BruhatTits.Cartan.CentralizerValuation) > Langlands.Plancherel.rationalNormLogarithm (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding": "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.building (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.ValuationBuildingData.ReducedBuilding (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.ValuationBuildingData > Langlands.Geometry.Building.ValuationBuildingData.mk > Langlands.Geometry.Building.KPApartmentData.IsOmegaCompatible (Langlands.Geometry.Building.KPCentralizerCompatibility) > Langlands.Geometry.Building.KPApartmentData.IsCentralizerCompatible > Langlands.Geometry.Building.IsCentralizerCompatible > Langlands.Geometry.Building.centralizerTranslation > Langlands.BruhatTits.Cartan.centralizerValuation (Langlands.BruhatTits.Cartan.CentralizerValuation) > Langlands.Plancherel.rationalNormLogarithm (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent": "Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingDatum.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.FullValidity.UnramifiedDescent) > Langlands.Geometry.Building.KPBuildingDatum.hasUnramifiedDescentWithAction [private] > Langlands.Geometry.Building.KPBuildingDatum.HasUnramifiedModelComparison > Langlands.BruhatTits.IntegralModels.BuildingModelFamily.oneFixer (Langlands.BruhatTits.IntegralModels.ModelFamily) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.TameBuildingDescentStatement": "Langlands.Geometry.Building.TameBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent > Langlands.Geometry.Building.KPBuildingDatum.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.FullValidity.UnramifiedDescent) > Langlands.Geometry.Building.KPBuildingDatum.hasUnramifiedDescentWithAction [private] > Langlands.Geometry.Building.KPBuildingDatum.HasUnramifiedModelComparison > Langlands.BruhatTits.IntegralModels.BuildingModelFamily.oneFixer (Langlands.BruhatTits.IntegralModels.ModelFamily) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.tameBuildingDescent": "Langlands.Geometry.Building.tameBuildingDescent (Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) > Langlands.Geometry.Building.tameDescentIntermediateField_degree (Langlands.Geometry.Building.TameDescent.RamificationTower) > Langlands.Geometry.Building.IsRamificationIndex.eq > Langlands.Plancherel.fieldOrderUnits_surjective (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement": "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent > Langlands.Geometry.Building.KPBuildingDatum.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.FullValidity.UnramifiedDescent) > Langlands.Geometry.Building.KPBuildingDatum.hasUnramifiedDescentWithAction [private] > Langlands.Geometry.Building.KPBuildingDatum.HasUnramifiedModelComparison > Langlands.BruhatTits.IntegralModels.BuildingModelFamily.oneFixer (Langlands.BruhatTits.IntegralModels.ModelFamily) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent": "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent (Langlands.Geometry.Building.TameDescent.FiniteUnramifiedBuildingDescentProof) > Langlands.Geometry.Building.KPBuildingDatum.nonempty_upperBuildingComparison (Langlands.Geometry.Building.TameDescent.FiniteUnramifiedUpperBuildingComparison) > Langlands.Geometry.Building.IsRamificationIndex.inertiaFixedFieldEquiv_valuation (Langlands.Geometry.Building.TameDescent.FiniteUnramifiedInertiaComparison) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement": "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent > Langlands.Geometry.Building.KPBuildingDatum.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.FullValidity.UnramifiedDescent) > Langlands.Geometry.Building.KPBuildingDatum.hasUnramifiedDescentWithAction [private] > Langlands.Geometry.Building.KPBuildingDatum.HasUnramifiedModelComparison > Langlands.BruhatTits.IntegralModels.BuildingModelFamily.oneFixer (Langlands.BruhatTits.IntegralModels.ModelFamily) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent": "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent (Langlands.Geometry.Building.TameDescent.BuildingDescentProof) > Langlands.Geometry.Building.weilRestrictionBuilding (Langlands.Geometry.Building.TameDescent.WeilRestrictionProof) > Langlands.Geometry.Building.weilRamificationIndex_pos (Langlands.Geometry.Building.TameDescent.WeilRestrictionCentralizer) > Langlands.Geometry.Building.localFieldOrder_eq_normalizedUnitOrder [private] > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison (Langlands.Geometry.Building.TameDescent.WeilRestriction) > Langlands.Geometry.Building.ValuationBuildingData (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.ValuationBuildingData.mk > Langlands.Geometry.Building.KPApartmentData.IsOmegaCompatible (Langlands.Geometry.Building.KPCentralizerCompatibility) > Langlands.Geometry.Building.KPApartmentData.IsCentralizerCompatible > Langlands.Geometry.Building.IsCentralizerCompatible > Langlands.Geometry.Building.centralizerTranslation > Langlands.BruhatTits.Cartan.centralizerValuation (Langlands.BruhatTits.Cartan.CentralizerValuation) > Langlands.Plancherel.rationalNormLogarithm (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.WeilRestrictionBuildingStatement": "Langlands.Geometry.Building.WeilRestrictionBuildingStatement (Langlands.Geometry.Building.TameDescent.WeilRestriction) > Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingDatum.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.FullValidity.UnramifiedDescent) > Langlands.Geometry.Building.KPBuildingDatum.hasUnramifiedDescentWithAction [private] > Langlands.Geometry.Building.KPBuildingDatum.HasUnramifiedModelComparison > Langlands.BruhatTits.IntegralModels.BuildingModelFamily.oneFixer (Langlands.BruhatTits.IntegralModels.ModelFamily) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.weilRestrictionBuilding": "Langlands.Geometry.Building.weilRestrictionBuilding (Langlands.Geometry.Building.TameDescent.WeilRestrictionProof) > Langlands.Geometry.Building.weilRamificationIndex_pos (Langlands.Geometry.Building.TameDescent.WeilRestrictionCentralizer) > Langlands.Geometry.Building.localFieldOrder_eq_normalizedUnitOrder [private] > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.finiteGroupBuilding": "Langlands.Geometry.Building.finiteGroupBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuildingProof) > Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.baseUniformizerUnit (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.GroupScheme.SplitTorusValuation.uniformizerUnit (Langlands.Geometry.Building.SplitTorusValuation) > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement": "Langlands.Geometry.Building.ThetaUnramifiedDescentStatement (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.KPBuildingAssignment.IsValid (Langlands.Geometry.Building.FullValidity.Assignment) > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor > Langlands.Geometry.Building.KPBuildingAssignment.IsAvailableFor.mk > Langlands.Geometry.Building.ValuationBuildingData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.ValuationBuildingAxioms) > Langlands.Geometry.Building.KPApartmentData.HasBoundedOpenStabilizers (Langlands.Geometry.Building.KPApartmentAxioms) > Langlands.Geometry.Building.KPApartmentData.compactStabilizer (Langlands.Geometry.Building.KPBuilding) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent": "Langlands.Geometry.Building.thetaUnramifiedDescent (Langlands.Geometry.Building.TameDescent.ThetaUnramifiedDescentProof) > Langlands.Geometry.Building.MaximalUnramified.exists_order_eq_one (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.baseUniformizerUnit > Langlands.GroupScheme.SplitTorusValuation.uniformizerUnit (Langlands.Geometry.Building.SplitTorusValuation) > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison": "Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.ValuationBuildingData (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.ValuationBuildingData.mk > Langlands.Geometry.Building.KPApartmentData.IsOmegaCompatible (Langlands.Geometry.Building.KPCentralizerCompatibility) > Langlands.Geometry.Building.KPApartmentData.IsCentralizerCompatible > Langlands.Geometry.Building.IsCentralizerCompatible > Langlands.Geometry.Building.centralizerTranslation > Langlands.BruhatTits.Cartan.centralizerValuation (Langlands.BruhatTits.Cartan.CentralizerValuation) > Langlands.Plancherel.rationalNormLogarithm (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding": "Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding.mk > Langlands.Geometry.Building.ValuationBuildingData.apartment (Langlands.Geometry.Building.ValuationBuildingData) > Langlands.Geometry.Building.ValuationBuildingData > Langlands.Geometry.Building.ValuationBuildingData.mk > Langlands.Geometry.Building.KPApartmentData.IsOmegaCompatible (Langlands.Geometry.Building.KPCentralizerCompatibility) > Langlands.Geometry.Building.KPApartmentData.IsCentralizerCompatible > Langlands.Geometry.Building.IsCentralizerCompatible > Langlands.Geometry.Building.centralizerTranslation > Langlands.BruhatTits.Cartan.centralizerValuation (Langlands.BruhatTits.Cartan.CentralizerValuation) > Langlands.Plancherel.rationalNormLogarithm (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement": "Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement (Langlands.Geometry.Building.TameDescent.FiniteGroupBuilding) > Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.TameDescent.BuildingDescent) > Langlands.Geometry.Building.KPBuildingDatum.SatisfiesUnramifiedDescent (Langlands.Geometry.Building.FullValidity.UnramifiedDescent) > Langlands.Geometry.Building.KPBuildingDatum.hasUnramifiedDescentWithAction [private] > Langlands.Geometry.Building.KPBuildingDatum.HasUnramifiedModelComparison > Langlands.BruhatTits.IntegralModels.BuildingModelFamily.oneFixer (Langlands.BruhatTits.IntegralModels.ModelFamily) > Langlands.Plancherel.rationalCommonNormKernel (Langlands.Representation.Plancherel.RationalCharacterValuation) > Langlands.Plancherel.rationalNormCharacters > Langlands.Plancherel.fieldNormUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding": "Langlands.Geometry.Building.finiteGroupLocalBuilding (Langlands.Geometry.Building.TameDescent.FiniteGroupLocalBuildingProof) > Langlands.Geometry.Building.fixedPointApartmentDescent (Langlands.Geometry.Building.TameDescent.FixedPointApartmentDescent) > Langlands.Geometry.Building.ValuationBuildingData.latticeSection_smul_apartmentMap (Langlands.Geometry.Building.Admissible.ApartmentEmbedding.ChartTranslation) > Langlands.Geometry.Building.ValuationBuildingData.translation_latticeSection > Langlands.FML.normalizedMultiplicativeValuation (Langlands.LocalFactor.FML.Valuation)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.GroupScheme.Reductive.DominantMultipleExterior": {
+              "page": "Its page states that the off-diagonal case of Chevalley.exteriorGL_diagonal, where an element of one index set outside the other gives a zero column of the minor, 'follows the pattern of Mathlib's ιMultiDual_apply_nondiag'.",
+              "mathlib_source": "exteriorPower.ιMultiDual_apply_nondiag, Mathlib/LinearAlgebra/ExteriorPower/Basis.lean, lines 69-81 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.AbelianScheme.RelativeHomNeronExtension": {
+              "page": "Its page calls the proof of isMonHom_of_map 'the argument of Mathlib's Functor.FullyFaithful.isMonHom_preimage': the images under the monoidal functor of both sides of each monoid-morphism equation agree, and injectivity of the functor on the relevant morphisms concludes.",
+              "mathlib_source": "CategoryTheory.Functor.FullyFaithful.isMonHom_preimage, Mathlib/CategoryTheory/Monoidal/Mon.lean, lines 955-961 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged": {
+              "page": "Its page states that the proof of ev_inv_ofConv 'repeats Mathlib's argument that convolution inverses are given by the antipode'.",
+              "mathlib_source": "the field inv_mul_cancel of the instance AlgHom.convGroup, Mathlib/RingTheory/HopfAlgebra/Convolution.lean, lines 169-183 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": {
+              "page": "Its page states that each bialgebra axiom of instBialgebra, after composition with the inclusion, reduces to the corresponding axiom of the ambient Hopf algebra 'through the coassoc_simps simp set, as in Mathlib's Mathlib/RingTheory/Bialgebra/Quotient.lean'.",
+              "mathlib_source": "the Bialgebra instance on A ⧸ I, Mathlib/RingTheory/Bialgebra/Quotient.lean, lines 58-64 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+            "Langlands.Geometry.Building.galoisBuildingAction",
+            "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+            "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+            "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+            "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+            "Langlands.Geometry.Building.TameBuildingDescentStatement",
+            "Langlands.Geometry.Building.tameBuildingDescent",
+            "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+            "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent",
+            "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+            "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+            "Langlands.Geometry.Building.WeilRestrictionBuildingStatement",
+            "Langlands.Geometry.Building.weilRestrictionBuilding",
+            "Langlands.Geometry.Building.finiteGroupBuilding",
+            "Langlands.Geometry.Building.thetaUnramifiedDescent",
+            "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+          ],
+          "modules_reached_per_declaration": {
+            "all 19": [
+              "Langlands.Geometry.Building.tameBuildingDescent",
+              "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+              "Langlands.Geometry.Building.finiteGroupBuilding",
+              "Langlands.Geometry.Building.finiteGroupLocalBuilding"
+            ],
+            "15: all except Langlands.GroupScheme.SplitExistence.IntegralBase, Langlands.GroupScheme.Reductive.DominantMultipleExterior, Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged and Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": [
+              "Langlands.Geometry.Building.unramifiedFiniteBuildingDescent"
+            ],
+            "14: all except Langlands.GroupScheme.SplitExistence.IntegralBase, Langlands.GroupScheme.Reductive.DominantMultipleExterior, Langlands.AbelianScheme.RelativeHomNeronExtension, Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged and Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": [
+              "Langlands.Geometry.Building.thetaUnramifiedDescent"
+            ],
+            "13: all except Langlands.GroupScheme.Lie.SmoothOpenSubgroup, Langlands.GroupScheme.SplitExistence.IntegralBase, Langlands.GroupScheme.Reductive.DominantMultipleExterior, Langlands.AbelianScheme.RelativeHomNeronExtension, Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged and Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": [
+              "Langlands.Geometry.Building.galoisBuildingAction",
+              "Langlands.Geometry.Building.galoisBuildingActionUniqueness",
+              "Langlands.Geometry.Building.equivariantBuildingAutomorphism",
+              "Langlands.Geometry.Building.weilRestrictionBuilding"
+            ],
+            "1: only Langlands.GroupScheme.Absolute.RationalPointClosureProof": [
+              "Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction",
+              "Langlands.Geometry.Building.GaloisBuildingActionStatement",
+              "Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement",
+              "Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison",
+              "Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison",
+              "Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding",
+              "Langlands.Geometry.Building.TameBuildingDescentStatement",
+              "Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement",
+              "Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement",
+              "Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison",
+              "Langlands.Geometry.Building.WeilRestrictionBuildingStatement"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 48659691 pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other sixteen, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these sixteen modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. Mathlib's own constants lie outside the closures computed here, since Mathlib is the pinned dependency of the Library; this entry records Mathlib-derived text inside Library modules. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison, Langlands.Geometry.Building.FiniteGroupBuildingStatement, Langlands.Geometry.Building.ThetaUnramifiedDescentStatement, Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding and Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement) reach none of the code of this entry.",
+          "scope": "Not listed: Langlands.GroupScheme.IntegralModel.Smoothening.Smoothness, which applies the copy in RationalPointClosureProof; Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GaloisCohomology.Local.Arithmetic.Extension": {
+              "page": "The page section \"Source and licence\" begins: Ported from the repository leanprover-community/riemann-hypothesis, commit f1f6d65, file src/GroundTheory/LocalFields/Interface.lean, with the names unchanged. The repository has no licence file; its text is used with attribution (licenses/RiemannHypothesis/SOURCE.md)."
+            },
+            "Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure": {
+              "page": "The page section \"Source and licence\" begins: Ported from the repository leanprover-community/riemann-hypothesis, commit f1f6d65, files src/GroundTheory/LocalFields/SeparableClosure.lean (sections Integral, Spectral, Existence, Topology, Inclusion, Finite) and IntermediateField.lean (section Algebraic). The repository has no licence file; its text is used with attribution (licenses/RiemannHypothesis/SOURCE.md)."
+            },
+            "Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness": {
+              "page": "The page section \"Source and licence\" begins: Ported from the repository leanprover-community/riemann-hypothesis, commit f1f6d65, file src/GroundTheory/LocalFields/Uniqueness.lean, with the names unchanged. The repository has no licence file; its text is used with attribution (licenses/RiemannHypothesis/SOURCE.md)."
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.tameBuildingDescent",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+            "Langlands.Geometry.Building.weilRestrictionBuilding"
+          ],
+          "modules_reached_per_declaration": {
+            "all 3": [
+              "Langlands.Geometry.Building.tameBuildingDescent"
+            ],
+            "2: all except Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure": [
+              "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent",
+              "Langlands.Geometry.Building.weilRestrictionBuilding"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "The Lean formalization mirrored in the repository leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis), whose README describes it as the Lean formalization that claims a proof of the Riemann Hypothesis and of GRH for Dirichlet L-functions, announced on 2026-11-20 at https://alpo.ge/remark.pdf; the README does not name the author",
+          "upstream_commit": "f1f6d65 (the mirror's first commit, 40e56bab, is the source as published)",
+          "licence": "None: the repository has no licence file; the Library uses the text with attribution, as stated in licenses/RiemannHypothesis/SOURCE.md",
+          "licence_files": [
+            "licenses/RiemannHypothesis/SOURCE.md"
+          ],
+          "adaptation": "Each listed module is a port: the section \"Source and licence\" of its page names the source files under src/ at commit f1f6d65 and states which names, notions or proofs were changed, or that they are the source's (local_modules quotes the beginning of each section). licenses/RiemannHypothesis/SOURCE.md lists each of the three Library files.",
+          "use": "Transitive dependency only: no module of the row imports a listed module. Within the union of the closures, Langlands.Geometry.Building.TameDescent.FixedPointMetric imports Langlands.GaloisCohomology.Local.Arithmetic.Extension (the continuity of the algebra map of a finite extension of local fields), Langlands.Geometry.Building.TameDescent.RamificationTower and Langlands.Geometry.Building.TameDescent.TowerFixedPoints import Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure (an intermediate field of a finite extension of a nonarchimedean local field is a nonarchimedean local field), and Langlands.ClassFieldTheory.Local.GaloisNormOrder imports Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness (Galois automorphisms preserve the valuation); the other importers of listed modules are listed modules. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionStatement, Langlands.Geometry.Building.galoisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement, Langlands.Geometry.Building.galoisBuildingActionUniqueness, Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement, Langlands.Geometry.Building.equivariantBuildingAutomorphism, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding, Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.TameBuildingDescentStatement, Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement, Langlands.Geometry.Building.unramifiedFiniteBuildingDescent, Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement, Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison, Langlands.Geometry.Building.WeilRestrictionBuildingStatement, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison, Langlands.Geometry.Building.FiniteGroupBuildingStatement, Langlands.Geometry.Building.finiteGroupBuilding, Langlands.Geometry.Building.ThetaUnramifiedDescentStatement, Langlands.Geometry.Building.thetaUnramifiedDescent, Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding, Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement and Langlands.Geometry.Building.finiteGroupLocalBuilding) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.tameBuildingDescent": "Langlands.Geometry.Building.tameBuildingDescent (Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) > Langlands.GaloisCohomology.Local.IntermediateFieldStructure.intermediateField_isNonarchimedeanLocalField_of_finiteDimensional (Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure)",
+            "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent": "Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent (Langlands.Geometry.Building.TameDescent.BuildingDescentProof) > Langlands.Geometry.Building.KPBuildingAssignment.hasTameMetricComparison_of_fixedPoints (Langlands.Geometry.Building.TameDescent.FixedPointMetric) > Langlands.GaloisCohomology.Local.continuous_algebraMap (Langlands.GaloisCohomology.Local.Arithmetic.Extension)",
+            "Langlands.Geometry.Building.weilRestrictionBuilding": "Langlands.Geometry.Building.weilRestrictionBuilding (Langlands.Geometry.Building.TameDescent.WeilRestrictionProof) > Langlands.Geometry.Building.weilRamificationIndex_pos (Langlands.Geometry.Building.TameDescent.WeilRestrictionCentralizer) > Langlands.Geometry.Building.weilNorm_localFieldOrder > Langlands.ClassFieldTheory.Local.normalizedUnitOrder_algebraMap_norm (Langlands.ClassFieldTheory.Local.GaloisNormOrder) > Langlands.ClassFieldTheory.Local.discreteLocalValuation_algEquiv_apply > Langlands.GaloisCohomology.Local.valuation_algEquiv_apply (Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": [
+            "FontaineWintenberger.APF.BaseChange.EmbeddingComparison",
+            "FontaineWintenberger.LocalField.Basic",
+            "FontaineWintenberger.LocalField.Spectral.FiniteExtension",
+            "FontaineWintenberger.LocalField.Spectral.Uniqueness",
+            "FontaineWintenberger.Mathlib.Analysis.SpectralIntegers",
+            "FontaineWintenberger.Ramification.Fields.Inertia",
+            "FontaineWintenberger.Ramification.Fields.Nonnormal",
+            "FontaineWintenberger.Ramification.Herbrand.Subgroup",
+            "FontaineWintenberger.Ramification.Lower.Basic",
+            "FontaineWintenberger.Ramification.Lower.FixedField",
+            "FontaineWintenberger.Ramification.Lower.GaloisGroup",
+            "FontaineWintenberger.Ramification.Lower.Index",
+            "FontaineWintenberger.Ramification.Lower.Inertia",
+            "FontaineWintenberger.Ramification.Lower.Tower",
+            "FontaineWintenberger.Ramification.Upper.FixedField",
+            "FontaineWintenberger.Ramification.Upper.Transport"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module under FontaineWintenberger/, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.tameBuildingDescent"
+          ],
+          "modules_reached_per_declaration": {
+            "all 16": [
+              "Langlands.Geometry.Building.tameBuildingDescent"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "FontaineWintenberger (https://github.com/YijunYuan/FontaineWintenberger), a Lean formalization of Wintenberger's field of norms and the upper ramification filtration of infinite extensions, copied in the Library as the root FontaineWintenberger/ with the root file FontaineWintenberger.lean",
+          "upstream_commit": "e835d58871d8d564901c0f13b685034cd202659e",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/FontaineWintenberger/LICENSE",
+            "licenses/FontaineWintenberger/MANIFEST.tsv.md",
+            "licenses/FontaineWintenberger/RENAMES.tsv.md"
+          ],
+          "adaptation": "Each listed module is a copy of the file of the same path at the upstream commit. The section \"Origin of the file\" of its page gives the commit and the SHA-256 of the source file, which is the source_sha256 of the file in licenses/FontaineWintenberger/MANIFEST.tsv.md, and lists the changes made in the copy. For every listed module the changes include setting, after the imports, the two Lean options that the source's lakefile sets (relaxedAutoImplicit false, maxSynthPendingDepth 3). For fourteen of them this is the only change, and the SHA-256 of the Lean file at Library commit 48659691 is the copy_sha256 of the manifest. FontaineWintenberger.Ramification.Lower.Basic also renames the ten declarations of the namespace ValuationSubring about the lower ramification group with the suffix Int (ValuationSubring.lowerRamificationGroupInt and its lemmas; RENAMES.tsv), and FontaineWintenberger.Ramification.Lower.GaloisGroup states spectralIntegerRing_galois_mem_lower_iff with the renamed group; the SHA-256 of these two Lean files differs from the copy_sha256 of the manifest, and their pages state that no statement or proof is otherwise changed. No listed module is among the files of licenses/FontaineWintenberger/REPAIRED.tsv.md.",
+          "use": "Transitive dependency only: no module of the row imports a listed module. Langlands.Geometry.Building.TameDescent.RamificationTower, which the proof of Langlands.Geometry.Building.tameBuildingDescent (module Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) imports, imports FontaineWintenberger.APF.BaseChange.EmbeddingComparison, FontaineWintenberger.Ramification.Fields.Inertia and FontaineWintenberger.Ramification.Upper.Transport directly; each other listed module is imported by one of these three through FontaineWintenberger/. Its tameDescentIntermediateField is the fixed field of the zero lower ramification group of the spectral valuation, a normal subgroup, and the inertia fixed-field results of FontaineWintenberger.Ramification.Fields.Inertia give the ramification indices e(U/F) = 1 and e(L/U) = [L:U] of the maximal unramified subextension U. It also imports Langlands.LocalFactor.Ramification.Wintenberger.FieldClass, which imports FontaineWintenberger.LocalField.Basic. notes/library/roots-and-import-rule.md names Langlands/LocalFactor/Ramification/Wintenberger/ as the only directory whose files may import FontaineWintenberger/; the direct imports of Langlands.Geometry.Building.TameDescent.RamificationTower lie outside it, and the check script of that note (notes/library/check_import_rule.py.md), run on Library commit 48659691, reports them among the imports outside the bridge directories and the open zone. The other declarations of the row (Langlands.Geometry.Building.IsValuationExtension, Langlands.Geometry.Building.KPBuildingAssignment.IsGaloisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionStatement, Langlands.Geometry.Building.galoisBuildingAction, Langlands.Geometry.Building.GaloisBuildingActionUniquenessStatement, Langlands.Geometry.Building.galoisBuildingActionUniqueness, Langlands.Geometry.Building.EquivariantBuildingAutomorphismStatement, Langlands.Geometry.Building.equivariantBuildingAutomorphism, Langlands.Geometry.Building.FiniteExtensionLocalFieldAgreementStatement, Langlands.Geometry.Building.finiteExtensionLocalFieldAgreement, Langlands.Geometry.Building.KPBuildingAssignment.HasTameApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.HasTameMetricComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsTameDescentEmbedding, Langlands.Geometry.Building.KPBuildingAssignment.SatisfiesUnramifiedDescent, Langlands.Geometry.Building.IsRamificationIndex, Langlands.Geometry.Building.TameBuildingDescentStatement, Langlands.Geometry.Building.UnramifiedFiniteBuildingDescentStatement, Langlands.Geometry.Building.unramifiedFiniteBuildingDescent, Langlands.Geometry.Building.TotallyRamifiedTameBuildingDescentStatement, Langlands.Geometry.Building.totallyRamifiedTameBuildingDescent, Langlands.Geometry.Building.KPBuildingAssignment.HasWeilApartmentComparison, Langlands.Geometry.Building.WeilRestrictionBuildingStatement, Langlands.Geometry.Building.weilRestrictionBuilding, Langlands.Geometry.Building.IsFixedPointRepresentation, Langlands.Geometry.Building.WeilRestrictionGaloisFixedPointsStatement, Langlands.Geometry.Building.weilRestrictionGaloisFixedPoints, Langlands.Geometry.Building.IsCentralSplitToriCentral, Langlands.Geometry.Building.MaximalUnramified.IsThetaBuildingAction, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointApartmentComparison, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointEmbedding, Langlands.Geometry.Building.MaximalUnramified.HasZeroParahoricComparison, Langlands.Geometry.Building.FiniteGroupBuildingStatement, Langlands.Geometry.Building.finiteGroupBuilding, Langlands.Geometry.Building.ThetaUnramifiedDescentStatement, Langlands.Geometry.Building.thetaUnramifiedDescent, Langlands.Geometry.Building.KPBuildingAssignment.HasFixedPointApartmentComparison, Langlands.Geometry.Building.KPBuildingAssignment.IsFixedPointEmbedding, Langlands.Geometry.Building.FiniteGroupLocalBuildingStatement and Langlands.Geometry.Building.finiteGroupLocalBuilding) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.tameBuildingDescent": "Langlands.Geometry.Building.tameBuildingDescent (Langlands.Geometry.Building.TameDescent.TameBuildingDescentProof) > Langlands.Geometry.Building.tameDescentIntermediateField_isGalois (Langlands.Geometry.Building.TameDescent.RamificationTower) > FontaineWintenberger.maximalIdeal_lowerRamificationGroup_normal (FontaineWintenberger.Ramification.Lower.Basic)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Proposition 12.9.4",
@@ -10585,22 +11790,678 @@ the end records the status at an earlier Library snapshot.
       "hypotheses": [
         "Use the Section 12.9 maximal-unramified K setting: K is Henselian discretely valued with algebraically closed residue field, and G is connected reductive over K, hence quasi-split there. Let L/K be finite tamely ramified Galois with Theta=Gal(L/K).",
         "S is a maximal K-split torus of G. T is the K-torus containing S for which T_L is a maximal L-split torus of G_L. Use the same extended valuation on L.",
-        "f on the roots plus zero of (S,G) is concave with f(0)>0 in the source extended-depth convention. F is its pullback by restriction from (T,G). The point x lies in A(S) inside A(T_L). Use the actual admissible torus/root filtrations and smooth concave-function models."
+        "f on the roots plus zero of (S,G) is concave with f(0)>0 in the source extended-depth convention. F is its pullback by restriction from (T,G). The point x lies in A(S) inside A(T_L). Use the actual admissible torus/root filtrations and smooth concave-function models.",
+        "Recorded Lean scope: MoyPrasadTameDescentStatement (module Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) takes a nonarchimedean local field F, K = F^ur (UnramifiedClosure F) and an intermediate field L of F^sep/K, finite Galois and tamely ramified over K (IsTamelyRamifiedOverUnramifiedClosure), an affine connected reductive K-group G and H = tameWeilGroup F L G = R_{L/K}(G_L). theta : Gal(L/K) -> Aut H and c : G -> H are supplied with IsFixedPointRepresentation theta c, theta acting on H(K) = G(L) by Galois conjugation and c by the inclusion G(K) in G(L) (weilRestrictionGaloisFixedPoints, row Theorem 12.9.2, gives such theta and c). BG and BH are supplied MaximalUnramified.BuildingData of G and H over K whose centralizers of the maximal split tori are tori (two IsTorus hypotheses), rho is an action of Gal(L/K) on B(H) with IsThetaBuildingAction and emb : B(G) -> B(H) a map with IsFixedPointEmbedding (FiniteGroupBuildingStatement, row Theorem 12.9.2, gives exactly one); h in H(K), f0 : S -> S_H and an affine map a : A(S) -> A(S_H) satisfy h f0(s) h^-1 = c(s) and emb(y) = h a(y) on A(S). f : X^*(S) -> R~ (DepthIndex) is concave on Phi(S,G) plus zero (KPApartmentData.IsDepthConcave) with f(0) > 0, F_f(b) = f(b f0) is its pullback and x lies in A(S). G(K)_{x,f} is depthMoyPrasad (KP Definition 7.3.3), generated by the torus filtration T(K)_{f(0)} (depthTorusFiltration, from the minimal congruent filtration of the centralizer torus) and the root groups U_{a,x,f(a)} (depthFiltration). The statement has no hypothesis on root restriction and no torus-filtration hypothesis; the proof establishes them for R_{L/K}(G_L)."
       ],
-      "conclusion": "G(L)_{x,F} is Theta-stable, G(K)_{x,f}=(G(L)_{x,F})^Theta, and G_{x,f}=(H_{x,F})^Theta for H=Res_{L/K}(G_L). The last identity is for actual smooth integral group schemes, not merely their integral points. No extension to arbitrary depth-zero concave functions is asserted.",
-      "lean_declarations": [],
-      "modules": [],
+      "conclusion": "G(L)_{x,F} is Theta-stable, G(K)_{x,f}=(G(L)_{x,F})^Theta, and G_{x,f}=(H_{x,F})^Theta for H=Res_{L/K}(G_L). The last identity is for actual smooth integral group schemes, not merely their integral points. No extension to arbitrary depth-zero concave functions is asserted. In Lean, with Y = h H(K)_{a(x),F_f} h^-1 (the group G(L)_{x,F_f}), IsFixedPointDescent states that Y is stable under every theta(t) and that G(K)_{x,f} is the preimage of Y under c; if moreover f takes no value infinity on Phi(S,G) plus zero, HasFixedPointModel states that H has a smooth model over O_K with integral points Y, and that for every such model the action of Gal(L/K) extends to it and a smooth model of G with integral points G(K)_{x,f}, with a homomorphism extending c, represents its fixed points. moyPrasadTameDescent proves it.",
+      "lean_declarations": [
+        "Langlands.Geometry.Building.KPApartmentData.IsDepthConcave",
+        "Langlands.Geometry.Building.KPApartmentData.depthFiltration",
+        "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+        "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+        "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+        "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+        "Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel",
+        "Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent",
+        "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+        "Langlands.Geometry.Building.fixedPointMoyPrasad",
+        "Langlands.Geometry.Building.tameWeilGroup",
+        "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+        "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement",
+        "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+        "Langlands.Geometry.Building.moyPrasadTameDescent"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.TameDescent.MoyPrasadDescent",
+        "Langlands.Geometry.Building.TameDescent.MoyPrasadDescentProof",
+        "Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction",
+        "Langlands.Geometry.Building.TameDescent.MoyPrasadTameDescentProof"
+      ],
       "dependencies": [
         "Proposition 12.8.5 requires a cyclic prime-to-residue-characteristic action, surjective root restriction with each fibre one Theta-orbit, and the separate torus equality (Z_H(T_H)(K)_r)^Theta=Z_G(S)(K)_r at r=f(0). In the Weil-restriction application use the corresponding maximal split torus T_H of H; do not confuse it with the K-torus T of G",
-        "The 12.9.4 proof checks the root fibres using Z_G(S), a maximal torus over K, and the successive Galois orbits of its absolute roots. A future proof must also discharge the torus-filtration equality for restriction of scalars rather than silently assuming it",
+        "The 12.9.4 proof checks the root fibres using Z_G(S), a maximal torus over K, and the successive Galois orbits of its absolute roots. A proof must also discharge the torus-filtration equality for restriction of scalars rather than assume it; moyPrasadTameDescentReduction does so (see the entry on the proofs)",
         "The 12.8.5 proof uses ordered root products, root-orbit cases, translation to depth zero, the 12.7.1 parahoric comparison and 2.10.11 uniqueness of smooth models. Audit multipliable-root indexing against 7.3.3/7.3.12 before using product coordinates",
-        "Release 1 constructions and its representation consumer, then positive-depth acceptance, precede Bundle F implementation. A source-only row is no formal or release acceptance."
+        "Statements and proofs at Library commit 48659691d77541bffd6b12b7c904cb1db7306611, with first commits; module names are relative to Langlands.Geometry.Building.TameDescent, and the Lean and Markdown files of each module are unchanged between the commit that first published them and this one. moyPrasadTameDescent (module MoyPrasadTameDescentProof, first in Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73) proves MoyPrasadTameDescentStatement (module MoyPrasadDescent, first in Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78) as moyPrasadTameDescentReduction (module MoyPrasadDescentReduction, first in Library commit 4d1913337af786f1969d15a7845dd7bef47ce878) applied to fixedPointMoyPrasad (module MoyPrasadDescentProof, first in Library commit cd39b7789e0bc90bca897b3119a1e9543742b103). fixedPointMoyPrasad proves FixedPointMoyPrasadStatement, the Library form of KP Proposition 12.8.5 with its hypotheses as corrected, by fixedPointMoyPrasad_of_prerequisites from depthMoyPrasadProduct (the set product G(K)_{x,f} = U^-_{x,f} T(K)_{f(0)} U^+_{x,f} for concave f with f(0) > 0, KP Proposition 7.3.12 and Lemma 7.3.16) and unramifiedConcaveModelExistence (smooth models with integral points G(K)_{x,f} for f finite on the relative roots and at zero, KP Theorem 8.5.2). moyPrasadTameDescentReduction applies Proposition 12.8.5 to H = R_{L/K}(G_L) (tameWeilGroup) and proves its hypotheses there: Gal(L/K) is cyclic of order prime to the residue characteristic; split central tori of G are central in H; the maximal K-split torus of H containing c(S), represented by h S_H h^-1 in the supplied apartment comparison, is stable under the Galois action; restriction maps its roots onto those of S, with Gal(L/K) transitive on each fibre; and the torus filtrations satisfy (Z_H(T_H)(K)_{f(0)})^Theta = Z_G(S)(K)_{f(0)}, from the positive-depth comparison of the two torus centralizers through the norm and the tame degree. The statements FixedPointMoyPrasadStatement and MoyPrasadTameDescentStatement and the definitions IsDepthConcave, depthFiltration, depthTorusFiltration, depthMoyPrasad, HasFixedPointModel, IsFixedPointDescent and tameWeilGroup are in module MoyPrasadDescent.",
+        "Type-and-value closures at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 of the 15 declarations of the row (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). Excluding Lean, Mathlib and Mathlib's dependencies, the largest closure, that of moyPrasadTameDescent, has 172,430 constants in 4,606 modules. The external_code field records the code from other projects in these closures, in 7 entries."
       ],
-      "consumer_or_regression": "Test a nontrivial tame ramified extension, the torus comparison, a multipliable-root case and equality of actual models. Keep the f(0)>0 boundary visible in every downstream filtration statement.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "consumer_or_regression": "Test a nontrivial tame ramified extension, the torus comparison, a multipliable-root case and equality of actual models. Keep the f(0)>0 boundary visible in every downstream filtration statement. At Library commit 48659691, of the theorems of this row only depthTorusFiltration_ord (at an ordinary depth r >= 0 the torus term T(K)_r of depthMoyPrasad is the minimal congruent filtration at r) and depthMoyPrasad_ord (at the constant ordinary depth r >= 0, G(K)_{x,f} is minimalCongruentMoyPrasad at r) are used outside Langlands/Geometry/Building/TameDescent/; fixedPointMoyPrasad, moyPrasadTameDescentReduction and moyPrasadTameDescent are not. In the module Langlands.BruhatTits.IntegralModels.ConcaveFactorModels, MaximalUnramified.BuildingData.depthTorusFiltration_ord_of_nonneg applies depthTorusFiltration_ord to identify the torus filtration at a nonnegative real ordinary depth with the minimal congruent one, and depthMoyPrasad_eq_zero applies depthMoyPrasad_ord to identify G(K)_{x,g} with the minimal congruent group at depth 0 when g vanishes at the relative roots and at zero. In the module Langlands.Geometry.Building.KPConcaveOrdinaryDepthReduction, the private lemma depthTorusFiltration_strict_eq_ord_add_small rewrites with depthTorusFiltration_ord to show that, for r >= 0, the torus filtration at the strict depth r+ equals the one at the ordinary depth r + delta for every small delta > 0, a step of exists_ordinary_depthMoyPrasad_eq. These are identities of the depth groups and do not use the tame descent theorem; its f(0) > 0 hypothesis stays explicit in MoyPrasadTameDescentStatement.",
+      "formal_status": "conditional",
+      "publication_commits": [
+        "616e7f9e577402761bdac5c4a9069f9f1863fa78",
+        "cd39b7789e0bc90bca897b3119a1e9543742b103",
+        "4d1913337af786f1969d15a7845dd7bef47ce878",
+        "bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.KPApartmentData.IsDepthConcave",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPApartmentData.depthFiltration",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.fixedPointMoyPrasad",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit cd39b7789e0bc90bca897b3119a1e9543742b103, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.tameWeilGroup",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 616e7f9e577402761bdac5c4a9069f9f1863fa78, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 4d1913337af786f1969d15a7845dd7bef47ce878, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 4d1913337af786f1969d15a7845dd7bef47ce878, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.moyPrasadTameDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 48659691d77541bffd6b12b7c904cb1db7306611 for the declaration in universe u. Its module's Lean and Markdown files match Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_module": "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence",
+          "local_files": [
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.fixedPointMoyPrasad",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+            "Langlands.Geometry.Building.moyPrasadTameDescent"
+          ],
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "NYLL (https://github.com/n-yamaguchi-0729/NYLL), the class field theory library copied in the Library as the root Nyll/",
+          "upstream_file": "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+          "upstream_commit": "fe40c03df1b2b195053fdd63305571d97c73ce48",
+          "upstream_sha256": "f61250f1612fab345fc98341c1de737e9be4cf763f31e374f6d21ad433695a4e",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE"
+          ],
+          "adaptation": "None. The Lean file is the upstream file byte for byte: its SHA-256 at Library commit 48659691 is the upstream SHA-256 recorded under 'Origin of the file' on its paired Markdown. The module lies in Nyll/ValuedFieldTheory/LocalField/, a directory that notes/library/roots-and-import-rule.md ('The open zone of Nyll/') lets any Library file import.",
+          "use": "Transitive dependency only: no module of the row imports it, and within the union of the closures only Langlands.Representation.Plancherel.LocalFieldUnits imports it outside Nyll/ (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.SeparableNormValuation of Nyll/ imports it as well). Each chain in dependency_chains ends with Langlands.Plancherel.fieldOrderUnits of that module followed by LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom of this module, the normalized valuation on field units. The other declarations of the row (Langlands.Geometry.Building.KPApartmentData.IsDepthConcave, Langlands.Geometry.Building.KPApartmentData.depthFiltration, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent, Langlands.Geometry.Building.FixedPointMoyPrasadStatement, Langlands.Geometry.Building.tameWeilGroup, Langlands.Geometry.Building.MoyPrasadTameDescentStatement and Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement) reach none of the code of this entry. This is the only module of Nyll/ in any closure of the row.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.fixedPointMoyPrasad": "Langlands.Geometry.Building.fixedPointMoyPrasad (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentProof) > Langlands.Geometry.Building.fixedPointMoyPrasad_of_prerequisites (Langlands.Geometry.Building.TameDescent.FixedPointMoyPrasadAssembly) > Langlands.Geometry.Building.MaximalUnramified.fixedPointMoyPrasadStability (Langlands.Geometry.Building.TameDescent.FixedPointMoyPrasadStability) > Langlands.Geometry.Building.MaximalUnramified.isChartIso_eq_buildingComparison > Langlands.Geometry.Building.MaximalUnramified.exists_order_eq_one (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.order_baseUniformizerUnit > Langlands.Geometry.Building.MaximalUnramified.orderUnits_baseUniformizerUnit > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction": "Langlands.Geometry.Building.moyPrasadTameDescentReduction (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction) > Langlands.Geometry.Building.moyPrasadTameDescent_of_fixedPointMoyPrasad > Langlands.Geometry.Building.weilBuildingTorusFiltration_comap_eq [private] > Langlands.Geometry.Building.coprime_finrank_fixedField_residue_of_tame [private] > Langlands.Geometry.Building.not_dvd_finrank_of_tame (Langlands.Geometry.Building.TorusFiltration.TameDegree) > Langlands.LocalField.algebraicExtensionAddValuation_base_of_ord_eq (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.moyPrasadTameDescent": "Langlands.Geometry.Building.moyPrasadTameDescent (Langlands.Geometry.Building.TameDescent.MoyPrasadTameDescentProof) > Langlands.Geometry.Building.moyPrasadTameDescentReduction (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction) > Langlands.Geometry.Building.moyPrasadTameDescent_of_fixedPointMoyPrasad > Langlands.Geometry.Building.weilBuildingTorusFiltration_comap_eq [private] > Langlands.Geometry.Building.coprime_finrank_fixedField_residue_of_tame [private] > Langlands.Geometry.Building.not_dvd_finrank_of_tame (Langlands.Geometry.Building.TorusFiltration.TameDegree) > Langlands.LocalField.algebraicExtensionAddValuation_base_of_ord_eq (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)"
+          },
+          "scope": "Method: a Lean program run in the Library's Lean service against Library commit 48659691 computes, for each of the 55 declarations of the rows Theorem 12.9.2 and Proposition 12.9.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The union of the 55 closures has 5251 modules: 195 modules of Langlands.AnthropicFLT, 14 modules of StacksFrontier, 19 modules of Nyll, 16 modules of FontaineWintenberger and 5007 other modules of Langlands; no module of StacksCore or of the weil-conjectures package occurs. For each declaration the program also lists which of 127 modules occur in its closure (the 90 modules recorded or named in the external_code field of the Theorem 13.5.1 row, the other 18 modules of Nyll in the union, the 16 modules of FontaineWintenberger and the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger and StacksFrontier, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 5007 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed); every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 4795 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2 and Chapter 14, and none of their .lean or .md files differs between the commits searched there and 48659691; the other 212 were searched at 48659691. Of the files under licenses/, only licenses/Stacks/STX-MANIFEST.tsv.md, licenses/RiemannHypothesis/SOURCE.md, licenses/FontaineWintenberger/MANIFEST.tsv.md and licenses/FontaineWintenberger/RENAMES.tsv.md name modules of the union by file path: the fourteen StacksFrontier modules, the three riemann-hypothesis ports, the sixteen FontaineWintenberger modules, and of these one, FontaineWintenberger.Ramification.Lower.Basic."
+        },
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 195 of them: 17 under Definitions, 86 under Theorems and 92 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+            "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+            "Langlands.Geometry.Building.fixedPointMoyPrasad",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+            "Langlands.Geometry.Building.moyPrasadTameDescent"
+          ],
+          "modules_reached_per_declaration": {
+            "193": [
+              "Langlands.Geometry.Building.fixedPointMoyPrasad",
+              "Langlands.Geometry.Building.moyPrasadTameDescent"
+            ],
+            "189": [
+              "Langlands.Geometry.Building.moyPrasadTameDescentReduction"
+            ],
+            "111": [
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+              "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+              "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+              "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 195 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. Of the row's declarations, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord, Langlands.Geometry.Building.FixedPointMoyPrasadStatement, Langlands.Geometry.Building.fixedPointMoyPrasad, Langlands.Geometry.Building.MoyPrasadTameDescentStatement, Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement, Langlands.Geometry.Building.moyPrasadTameDescentReduction and Langlands.Geometry.Building.moyPrasadTameDescent reach it; direct_limit_chain gives a shortest chain from one of them.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry. The other declarations of the row (Langlands.Geometry.Building.KPApartmentData.IsDepthConcave, Langlands.Geometry.Building.KPApartmentData.depthFiltration, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent and Langlands.Geometry.Building.tameWeilGroup) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.BruhatTits.IntegralModels.geometricallyConnected_of_isSplitTorus_baseChanged > AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective)",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.BruhatTits.IntegralModels.geometricallyConnected_of_isSplitTorus_baseChanged > AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective)",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.BruhatTits.IntegralModels.geometricallyConnected_of_isSplitTorus_baseChanged > AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective)",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.BruhatTits.IntegralModels.geometricallyConnected_of_isSplitTorus_baseChanged > AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective)",
+            "Langlands.Geometry.Building.FixedPointMoyPrasadStatement": "Langlands.Geometry.Building.FixedPointMoyPrasadStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.BruhatTits.IntegralModels.geometricallyConnected_of_isSplitTorus_baseChanged > AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective)",
+            "Langlands.Geometry.Building.fixedPointMoyPrasad": "Langlands.Geometry.Building.fixedPointMoyPrasad (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentProof) > Langlands.Geometry.Building.unramifiedConcaveModelExistence (Langlands.Geometry.Building.KPConcaveMoyPrasadModelExistenceProof) > Langlands.Geometry.Building.unramifiedConcaveModelExistence_of_cellFactorizationStep (Langlands.Geometry.Building.KPConcaveMoyPrasadModelExistenceReduction) > Langlands.BruhatTits.IntegralModels.exists_smoothModel_of_nonnegative_concave (Langlands.BruhatTits.IntegralModels.ConcaveOrdinaryModelExistence) > Langlands.BruhatTits.IntegralModels.exists_smoothModel_and_cellFactorizationAt_truncate > Langlands.GroupScheme.geometricallyConnected_of_connected (Langlands.GroupScheme.GeometricConnectedness) > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentStatement": "Langlands.Geometry.Building.MoyPrasadTameDescentStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.BruhatTits.IntegralModels.geometricallyConnected_of_isSplitTorus_baseChanged > AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective)",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement": "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction) > Langlands.Geometry.Building.FixedPointMoyPrasadStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.BruhatTits.IntegralModels.geometricallyConnected_of_isSplitTorus_baseChanged > AlgebraicGeometry.GeometricallyConnected.descendsAlong_surjective (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective)",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction": "Langlands.Geometry.Building.moyPrasadTameDescentReduction (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction) > Langlands.Geometry.Building.moyPrasadTameDescent_of_fixedPointMoyPrasad > Langlands.Geometry.Building.weilRoots_fiber_transitive (Langlands.Geometry.Building.TameDescent.WeilRootFibers) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.moyPrasadTameDescent": "Langlands.Geometry.Building.moyPrasadTameDescent (Langlands.Geometry.Building.TameDescent.MoyPrasadTameDescentProof) > Langlands.Geometry.Building.fixedPointMoyPrasad (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentProof) > Langlands.Geometry.Building.unramifiedConcaveModelExistence (Langlands.Geometry.Building.KPConcaveMoyPrasadModelExistenceProof) > Langlands.Geometry.Building.unramifiedConcaveModelExistence_of_cellFactorizationStep (Langlands.Geometry.Building.KPConcaveMoyPrasadModelExistenceReduction) > Langlands.BruhatTits.IntegralModels.exists_smoothModel_of_nonnegative_concave (Langlands.BruhatTits.IntegralModels.ConcaveOrdinaryModelExistence) > Langlands.BruhatTits.IntegralModels.exists_smoothModel_and_cellFactorizationAt_truncate > Langlands.GroupScheme.geometricallyConnected_of_connected (Langlands.GroupScheme.GeometricConnectedness) > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)"
+          },
+          "direct_limit_chain": {
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.connectedNeronModel (Langlands.Geometry.Building.TorusFiltration.ConnectedNeronModel) > Langlands.Geometry.Building.exists_connectedNeronModel [private] > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModel (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelProof) > Langlands.BruhatTits.IntegralModels.unramifiedTorusIwahoriModelAssembly (Langlands.BruhatTits.IntegralModels.UnramifiedTorusIwahoriModelAssembly) > Langlands.GroupScheme.RelativeIdentityComponent.smoothExistence (Langlands.GroupScheme.RelativeIdentityComponent.SmoothExistenceProof) > Langlands.GroupScheme.RelativeIdentityComponent.smoothStructure (Langlands.GroupScheme.RelativeIdentityComponent.SmoothProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness (Langlands.AlgebraicGeometry.SectionComponentOpennessProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness_of_noetherianFiberwise (Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction) > Langlands.AlgebraicGeometry.SectionComponent.nonempty_noetherianSectionModel (Langlands.AlgebraicGeometry.SectionComponentNoetherianModel) > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_section_model > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_flat_model > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.main > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.hasModels_of_isAffine > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.m1_main > Algebra.exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit (Langlands.AnthropicFLT.Theorems.Thm_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit) > IsDirectLimit (Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": [
+            "Langlands.Algebra.GenericIrreducibilityHypersurface",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+            "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+            "Langlands.Geometry.Building.fixedPointMoyPrasad",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+            "Langlands.Geometry.Building.moyPrasadTameDescent"
+          ],
+          "modules_reached_per_declaration": {
+            "all 22": [
+              "Langlands.Geometry.Building.fixedPointMoyPrasad",
+              "Langlands.Geometry.Building.moyPrasadTameDescent"
+            ],
+            "21: all except Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf": [
+              "Langlands.Geometry.Building.moyPrasadTameDescentReduction"
+            ],
+            "3: only Langlands.Algebra.GenericIrreducibilityHypersurface, Langlands.AlgebraicGeometry.SectionComponentNoetherianModel and Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction": [
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+              "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+              "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+              "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.Algebra.GenericIrreducibilityHypersurface": [
+              "P2M/Sol/S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.lean, theorem P2mHypModel.main and the constructions it uses (the page names it through the Library port, P2MW.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.P2mHypModel.main)"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel": [
+              "P2M/Sol/S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation.lean (the page names this proof through its Library port and cites no file or commit)"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction": [
+              "P2M/Sol/S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf": [
+              "P2M/Sol/S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed.lean, section TakK"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Twenty-one pages cite distribution commit 6e837e75; the page of Langlands.AlgebraicGeometry.SectionComponentNoetherianModel cites no commit and states that its composition, Cartesian-factorization and restriction-of-scalars helpers adapt the implementation of the Library's port of the FLT proof S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe. Langlands.Algebra.GenericIrreducibilityHypersurface adapts the hypersurface-model proof P2mHypModel.main of its FLT file, whose statement (lines 123-135) assumes a ground field k. The port's statements differ in two ways. First, they assume directly that the fraction field of the base is separably closed in the fraction field of the algebra; the page states that the ground field and its finite-type hypothesis served only to derive this premise and calls this the only mathematical change. Second, the port's main theorem exists_hypersurfaceModel_uniform_of_separablyClosed_range (module lines 27-39) gives one exponent for all elements: there are q and e, with q an exponential characteristic of the base, such that for every element c of the algebra some m gives (g(z)^m c)^(q^e) in the subalgebra generated by z and w. The FLT theorem states only a positive exponent depending on c, but its proof already constructs the single exponent q^e (lines 557-591 of the FLT file). The port keeps the FLT form of the conclusion as the corollary exists_hypersurfaceModel_of_separablyClosed_range (module lines 495-514). The module's Lean header refers to licenses/Anthropic-FLT/{LICENSE,NOTICE,ATTRIBUTION.md}. Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf is the module recorded in the external_code field of the Theorem 8.3.2 row.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The other declarations of the row (Langlands.Geometry.Building.KPApartmentData.IsDepthConcave, Langlands.Geometry.Building.KPApartmentData.depthFiltration, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent and Langlands.Geometry.Building.tameWeilGroup) reach none of the code of this entry.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower, Langlands.AlgebraicGeometry.ProjectiveSpace.Charts, Langlands.Algebra.GenericIrreducibilityAffineModel and Langlands.AlgebraicGeometry.NoetherianDvrSpecialization); Langlands.AlgebraicGeometry.GeometricIrreducibilityProof, which has no attribution header and whose page says that the hypersurface model it uses adapts the FLT construction as documented on the model's own page (the listed GenericIrreducibilityHypersurface, reached through its imports); Langlands.AlgebraicGeometry.SmoothPointedGeometricConnectedness, whose page states that one comparison generalizes a calculation of a module of the port; Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": [
+            "StacksFrontier.RingTheory.CohenMacaulay.Defs",
+            "StacksFrontier.RingTheory.CohenMacaulay.RegularSequence.DimensionCriterion",
+            "StacksFrontier.RingTheory.Depth.Criteria",
+            "StacksFrontier.RingTheory.Depth.Defs.Defs",
+            "StacksFrontier.RingTheory.Depth.Dimension",
+            "StacksFrontier.RingTheory.Depth.Nakayama",
+            "StacksFrontier.RingTheory.Depth.ShortExact",
+            "StacksFrontier.RingTheory.Equidimensional.FlatLocal",
+            "StacksFrontier.RingTheory.Ideal.AssociatedPrime.MinimalPrimes",
+            "StacksFrontier.RingTheory.Ideal.AssociatedPrime.Support",
+            "StacksFrontier.RingTheory.Localization.AtPrimeQuotient",
+            "StacksFrontier.RingTheory.RegularLocalRing.Basic",
+            "StacksFrontier.RingTheory.RegularLocalRing.MaximalCohenMacaulay",
+            "StacksFrontier.RingTheory.Sequence.QuasiRegular.Basic.RegularIsQuasiRegular"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module under StacksFrontier/, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.fixedPointMoyPrasad",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+            "Langlands.Geometry.Building.moyPrasadTameDescent"
+          ],
+          "modules_reached_per_declaration": {
+            "all 14": [
+              "Langlands.Geometry.Building.fixedPointMoyPrasad",
+              "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+              "Langlands.Geometry.Building.moyPrasadTameDescent"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "AxiomMath/Stacks (https://github.com/AxiomMath/Stacks), extracted in the Library as the roots StacksCore/ and StacksFrontier/",
+          "upstream_commit": "c496df0d9beea9deaeabcea8492605f9a0a2313b",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Stacks/LICENSE",
+            "licenses/Stacks/STX-MANIFEST.tsv.md",
+            "licenses/Stacks/STX-RENAMES.tsv.md"
+          ],
+          "adaptation": "Extract cut by declaration: each file keeps the declarations that STX-MANIFEST.tsv marks as kept, with the import lines the kept text needs and the source library's non-default Lean options; renamed declarations are listed in STX-RENAMES.tsv. The page of each file gives the repository, the commit, the source file and what the extract leaves out.",
+          "use": "Transitive dependency only: no module of the row imports a StacksFrontier module; each declaration listed in used_by has constants of all 14 listed modules in its closure. These modules hold commutative algebra on depth, Cohen-Macaulay and regular local rings, associated primes, flat local homomorphisms and quasi-regular sequences. The other declarations of the row (Langlands.Geometry.Building.KPApartmentData.IsDepthConcave, Langlands.Geometry.Building.KPApartmentData.depthFiltration, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent, Langlands.Geometry.Building.FixedPointMoyPrasadStatement, Langlands.Geometry.Building.tameWeilGroup, Langlands.Geometry.Building.MoyPrasadTameDescentStatement and Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement) reach none of the code of this entry.",
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.fixedPointMoyPrasad",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+            "Langlands.Geometry.Building.moyPrasadTameDescent"
+          ],
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration. The other declarations of the row (Langlands.Geometry.Building.KPApartmentData.IsDepthConcave, Langlands.Geometry.Building.KPApartmentData.depthFiltration, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad, Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent, Langlands.Geometry.Building.FixedPointMoyPrasadStatement, Langlands.Geometry.Building.tameWeilGroup, Langlands.Geometry.Building.MoyPrasadTameDescentStatement and Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement) reach none of the code of this entry.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.fixedPointMoyPrasad": "Langlands.Geometry.Building.fixedPointMoyPrasad (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentProof) > Langlands.Geometry.Building.depthMoyPrasadProduct (Langlands.Geometry.Building.KPConcaveMoyPrasadProductProof) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_eq_negative_image_positive [private] > Langlands.GroupScheme.rootRankOneFactorization (Langlands.GroupScheme.Rational.RootRankOneFactorizationProof) > Langlands.GroupScheme.rootRankOneFactorization_of_componentReductivity (Langlands.GroupScheme.Rational.RankOneParabolicCovering) > Langlands.GroupScheme.RelativeRoot.exists_oppositeFactorPair_of_componentReductivity > Langlands.GroupScheme.RelativeRoot.exists_parabolic_mul_normalizer_mul_parabolic > Langlands.GroupScheme.smoothSubgroupQuotientExistence (Langlands.GroupScheme.HomogeneousQuotientProof) > Langlands.GroupScheme.ProjectiveOrbit.quotientOfLineStabilizer (Langlands.GroupScheme.ProjectiveLineStabilizerQuotient) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel (Langlands.GroupScheme.HomogeneousQuotientFromEmbedding) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel._proof_1 > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.exists_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel._proof_1 > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.LocalFactor.FML.Valuation",
+          "local_files": [
+            "Langlands/LocalFactor/FML/Valuation.lean",
+            "Langlands/LocalFactor/FML/Valuation.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+            "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+            "Langlands.Geometry.Building.fixedPointMoyPrasad",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+            "Langlands.Geometry.Building.moyPrasadTameDescent"
+          ],
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "epsilon_FML of Fukuhiro Ueda (https://github.com/fukubillueda-web/epsilon_FML), a Lean formalization of Langlands's First Main Lemma for local epsilon factors",
+          "upstream_commit": "0b4159be50e1bd45ddff1de4280399576a3e2024",
+          "upstream_files": [
+            "LanglandsFirstMainLemma/LocalField/Valuation.lean, lines 20-55, 71-142, 183-209 and 328-335 (SHA-256 d1d40703fde462c5e1023e8aff759ab1956b8111ce1272e8f5c994511a857522)",
+            "LanglandsFirstMainLemma/LocalField/Lattices.lean, lines 67-88 (SHA-256 ff37ebdfbdf904bbcf7d1b0fc0156abe7ca53bc14a63234f23052baf4e063e70)",
+            "LanglandsFirstMainLemma/LocalField/UnitFiltration.lean, lines 19-24 and 67-94 (SHA-256 9421870db84fc04026fa9e90fbdb4c3c94385c14f78c25b9e655ed2ebc79f019)"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "fukubillueda-web--epsilon_FML/source/LICENSE in the registered source external-lean-reuse-snapshots-2026-10-21"
+          ],
+          "adaptation": "The Lean header and page cite the commit and the Apache License 2.0. The port changes the namespace, makes the universe explicit, exposes the normalized multiplicative valuation, combines the needed definitions of the three upstream files, replaces the umbrella Mathlib import by three targeted imports, updates deprecated names and gives new direct proofs of the subgroup constructors. The page links a LICENSE file in its own directory, but Langlands/LocalFactor/FML/ holds no LICENSE file at Library commit 48659691; the upstream licence text is the LICENSE of the registered snapshot, and the snapshot has no NOTICE file.",
+          "use": "Transitive dependency only: no module of the row imports it; within the union of the closures only Langlands.ClassFieldTheory.Local.LocalFieldOrder and Langlands.LocalField.ResidueNormalization import it. The other declarations of the row (Langlands.Geometry.Building.KPApartmentData.IsDepthConcave, Langlands.Geometry.Building.KPApartmentData.depthFiltration, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent and Langlands.Geometry.Building.tameWeilGroup) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.inducedTorusStandardImages > Langlands.Geometry.Building.localGeometricCharacterCongruence (Langlands.Geometry.Building.KPLocalTorusCharacterFiltration) > Langlands.LocalField.algebraicExtensionAddValuation (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.LocalField.localLogScale > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.inducedTorusStandardImages > Langlands.Geometry.Building.localGeometricCharacterCongruence (Langlands.Geometry.Building.KPLocalTorusCharacterFiltration) > Langlands.LocalField.algebraicExtensionAddValuation (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.LocalField.localLogScale > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.inducedTorusStandardImages > Langlands.Geometry.Building.localGeometricCharacterCongruence (Langlands.Geometry.Building.KPLocalTorusCharacterFiltration) > Langlands.LocalField.algebraicExtensionAddValuation (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.LocalField.localLogScale > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord": "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.inducedTorusStandardImages > Langlands.Geometry.Building.localGeometricCharacterCongruence (Langlands.Geometry.Building.KPLocalTorusCharacterFiltration) > Langlands.LocalField.algebraicExtensionAddValuation (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.LocalField.localLogScale > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.FixedPointMoyPrasadStatement": "Langlands.Geometry.Building.FixedPointMoyPrasadStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.inducedTorusStandardImages > Langlands.Geometry.Building.localGeometricCharacterCongruence (Langlands.Geometry.Building.KPLocalTorusCharacterFiltration) > Langlands.LocalField.algebraicExtensionAddValuation (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.LocalField.localLogScale > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.fixedPointMoyPrasad": "Langlands.Geometry.Building.fixedPointMoyPrasad (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentProof) > Langlands.Geometry.Building.fixedPointMoyPrasad_of_prerequisites (Langlands.Geometry.Building.TameDescent.FixedPointMoyPrasadAssembly) > Langlands.Geometry.Building.MaximalUnramified.fixedPointMoyPrasadStability (Langlands.Geometry.Building.TameDescent.FixedPointMoyPrasadStability) > Langlands.Geometry.Building.MaximalUnramified.isChartIso_eq_buildingComparison > Langlands.Geometry.Building.MaximalUnramified.exists_order_eq_one (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.baseUniformizerUnit > Langlands.GroupScheme.SplitTorusValuation.uniformizerUnit (Langlands.Geometry.Building.SplitTorusValuation) > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentStatement": "Langlands.Geometry.Building.MoyPrasadTameDescentStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.inducedTorusStandardImages > Langlands.Geometry.Building.localGeometricCharacterCongruence (Langlands.Geometry.Building.KPLocalTorusCharacterFiltration) > Langlands.LocalField.algebraicExtensionAddValuation (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.LocalField.localLogScale > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement": "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction) > Langlands.Geometry.Building.FixedPointMoyPrasadStatement (Langlands.Geometry.Building.TameDescent.MoyPrasadDescent) > Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration > Langlands.Geometry.Building.MaximalUnramified.BuildingData.minimalCongruentTorusFiltration (Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadGroups) > Langlands.Geometry.Building.minimalCongruentPoints (Langlands.Geometry.Building.TorusFiltration.Points) > Langlands.Geometry.Building.minimalCongruentShallowSubgroup (Langlands.Geometry.Building.TorusFiltration.Shallow) > Langlands.Geometry.Building.inducedTorusStandardImages > Langlands.Geometry.Building.localGeometricCharacterCongruence (Langlands.Geometry.Building.KPLocalTorusCharacterFiltration) > Langlands.LocalField.algebraicExtensionAddValuation (Langlands.LocalField.AlgebraicExtensionValuation) > Langlands.LocalField.localLogScale > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction": "Langlands.Geometry.Building.moyPrasadTameDescentReduction (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction) > Langlands.Geometry.Building.moyPrasadTameDescent_of_fixedPointMoyPrasad > Langlands.Geometry.Building.weilBuildingTorusFiltration_comap_eq [private] > Langlands.Geometry.Building.coprime_finrank_fixedField_residue_of_tame [private] > Langlands.Geometry.Building.not_dvd_finrank_of_tame (Langlands.Geometry.Building.TorusFiltration.TameDegree) > Langlands.FML.ord_ne_top_iff (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.moyPrasadTameDescent": "Langlands.Geometry.Building.moyPrasadTameDescent (Langlands.Geometry.Building.TameDescent.MoyPrasadTameDescentProof) > Langlands.Geometry.Building.moyPrasadTameDescentReduction (Langlands.Geometry.Building.TameDescent.MoyPrasadDescentReduction) > Langlands.Geometry.Building.moyPrasadTameDescent_of_fixedPointMoyPrasad > Langlands.Geometry.Building.weilBuildingTorusFiltration_comap_eq [private] > Langlands.Geometry.Building.coprime_finrank_fixedField_residue_of_tame [private] > Langlands.Geometry.Building.not_dvd_finrank_of_tame (Langlands.Geometry.Building.TorusFiltration.TameDegree) > Langlands.FML.ord_ne_top_iff (Langlands.LocalFactor.FML.Valuation)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.GroupScheme.Reductive.DominantMultipleExterior": {
+              "page": "Its page states that the off-diagonal case of Chevalley.exteriorGL_diagonal, where an element of one index set outside the other gives a zero column of the minor, 'follows the pattern of Mathlib's ιMultiDual_apply_nondiag'.",
+              "mathlib_source": "exteriorPower.ιMultiDual_apply_nondiag, Mathlib/LinearAlgebra/ExteriorPower/Basis.lean, lines 69-81 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.AbelianScheme.RelativeHomNeronExtension": {
+              "page": "Its page calls the proof of isMonHom_of_map 'the argument of Mathlib's Functor.FullyFaithful.isMonHom_preimage': the images under the monoidal functor of both sides of each monoid-morphism equation agree, and injectivity of the functor on the relevant morphisms concludes.",
+              "mathlib_source": "CategoryTheory.Functor.FullyFaithful.isMonHom_preimage, Mathlib/CategoryTheory/Monoidal/Mon.lean, lines 955-961 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged": {
+              "page": "Its page states that the proof of ev_inv_ofConv 'repeats Mathlib's argument that convolution inverses are given by the antipode'.",
+              "mathlib_source": "the field inv_mul_cancel of the instance AlgHom.convGroup, Mathlib/RingTheory/HopfAlgebra/Convolution.lean, lines 169-183 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": {
+              "page": "Its page states that each bialgebra axiom of instBialgebra, after composition with the inclusion, reduces to the corresponding axiom of the ambient Hopf algebra 'through the coassoc_simps simp set, as in Mathlib's Mathlib/RingTheory/Bialgebra/Quotient.lean'.",
+              "mathlib_source": "the Bialgebra instance on A ⧸ I, Mathlib/RingTheory/Bialgebra/Quotient.lean, lines 58-64 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+            "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+            "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+            "Langlands.Geometry.Building.fixedPointMoyPrasad",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+            "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement",
+            "Langlands.Geometry.Building.moyPrasadTameDescentReduction",
+            "Langlands.Geometry.Building.moyPrasadTameDescent"
+          ],
+          "modules_reached_per_declaration": {
+            "all 19": [
+              "Langlands.Geometry.Building.fixedPointMoyPrasad",
+              "Langlands.Geometry.Building.moyPrasadTameDescent"
+            ],
+            "14: all except Langlands.GroupScheme.Lie.SmoothOpenSubgroup, Langlands.GroupScheme.SplitExistence.IntegralBase, Langlands.GroupScheme.Reductive.DominantMultipleExterior, Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged and Langlands.Algebra.GradedAugmentedVanishing": [
+              "Langlands.Geometry.Building.moyPrasadTameDescentReduction"
+            ],
+            "4: only Langlands.GroupScheme.Absolute.RationalPointClosureProof, Langlands.GroupScheme.Rational.CharacterLatticeAlgebra, Langlands.AbelianScheme.RelativeHomNeronExtension and Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": [
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthTorusFiltration_ord",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad",
+              "Langlands.Geometry.Building.MaximalUnramified.BuildingData.depthMoyPrasad_ord",
+              "Langlands.Geometry.Building.FixedPointMoyPrasadStatement",
+              "Langlands.Geometry.Building.MoyPrasadTameDescentStatement",
+              "Langlands.Geometry.Building.MoyPrasadTameDescentReductionStatement"
+            ]
+          },
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 48659691 pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other sixteen, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these sixteen modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. Mathlib's own constants lie outside the closures computed here, since Mathlib is the pinned dependency of the Library; this entry records Mathlib-derived text inside Library modules. The other declarations of the row (Langlands.Geometry.Building.KPApartmentData.IsDepthConcave, Langlands.Geometry.Building.KPApartmentData.depthFiltration, Langlands.Geometry.Building.MaximalUnramified.HasFixedPointModel, Langlands.Geometry.Building.MaximalUnramified.IsFixedPointDescent and Langlands.Geometry.Building.tameWeilGroup) reach none of the code of this entry.",
+          "scope": "Not listed: Langlands.GroupScheme.IntegralModel.Smoothening.Smoothness, which applies the copy in RationalPointClosureProof; Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; Langlands.GroupScheme.Rational.StandardRelativeWeylGenerationReduction, whose page compares its shear argument with the similar argument of Mathlib's Module.Dual.eq_of_preReflection_mapsTo without claiming an adaptation; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Construction 6.1.17",
@@ -18751,6 +20612,19 @@ The corrected 9.2.7 certificate remains necessary. The intermediate
 enlarged-building construction does not change the theorem's reduced
 target. The result imposes no split or quasi-split hypothesis on G/k.
 
+The Theorem 12.9.2 row records the Lean form, `proved` at Library commit
+`48659691`. `TameBuildingDescentStatement` is stated for a valid
+building assignment whose data satisfy unramified descent and for
+nonarchimedean local fields. Each building there is built from the
+normalized valuation of its own field, so the inherited valuation enters
+as the factor e of the apartment clause, and the metric clause pulls
+back every Galois-invariant metric realization of `B(G_l)`.
+`tameBuildingDescent` follows the factorization through the maximal
+unramified subextension: unramified descent along it, then the totally
+ramified step through the building of the Weil restriction (Proposition
+9.11.1(1)) and the finite-group fixed-point theorem over a local field,
+which rests on Theorem 12.7.1 over the maximal unramified extension.
+
 ### Positive-depth subgroup and integral-model descent
 
 Proposition 12.9.4, book PDF pp.495–496, is in the maximal-unramified
@@ -18783,6 +20657,23 @@ models in 2.10.11. Multipliable-root indexing needs checking against
 7.3.3 and 7.3.12, in light of the Bundle E diagnosis. This note makes
 no new discrepancy claim about 12.8.5 and supplies no extension to
 arbitrary depth-zero concave functions.
+
+The Proposition 12.9.4 row records the Lean form at Library commit
+`48659691`. It is `conditional`: the building data of G and of
+`Res_{L/K}(G_L)` over K, the Theta-action on the building and the
+fixed-point map are supplied. `moyPrasadTameDescent` derives it from
+`fixedPointMoyPrasad`, the Library form of Proposition 12.8.5 with its
+corrected hypotheses. For the Weil restriction the reduction
+establishes the comparisons that 12.8.5 adds: Theta is cyclic of order
+prime to the residue characteristic, split central tori of G stay
+central, each element of Theta stabilizes the maximal K-split torus of
+`H = Res_{L/K}(G_L)` containing `c(S)`, represented by `h S_H h^-1` in
+the supplied apartment comparison, root restriction is surjective with
+each fibre one Theta-orbit, and the torus-filtration equality at
+`r=f(0)` holds. The
+descent statement retains the supplied building data, action,
+fixed-point map and compatible apartment data, as well as concavity of
+f and `f(0) > 0`.
 
 ### Embeddings depend on adapted data
 
