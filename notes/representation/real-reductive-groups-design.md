@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with six exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with seven exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -45,7 +45,8 @@ statements, `harrisNormOneDiscreteSeriesCoefficientReduction` and
 `Langlands.Shimura.PEL.HarrisKottwitzRealTests`, `Langlands.TraceFormula.TwistedOrbital`,
 `Langlands.Analysis.Local.QuotientMeasure`, `Langlands.Representation.RealReductive.Basic`
 and `Langlands.Representation.RealReductive.LieAlgebra`, all checked at Library commit
-`add3df439886fbb095971fcab7846770edf09252`.
+`add3df439886fbb095971fcab7846770edf09252`. Seventh, the items D13.4–S13.8 and B13.2 of
+WP13 and §5.9 refer to Library commit `3b4c0218943e9e3d7aafc4a481826438b3ce2388`.
 
 Summary of the decisions:
 
@@ -484,8 +485,10 @@ scopes, written in each item of §4:
   classification as used there), Vogan 1981, Proposition 6.6.7, or (for S13.4) Arthur
   1978 and Bouaziz 1994. The statements of
   WP11 concern `GL_n(ℂ)` and the groups `U(p,q)`, `p + q = n`, only, and the bridges (S1.9, S1.9′,
-  S2.9, S5.6, S10.2′, WP12, B13.1) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`, `U(p,q)` and
-  `harrisSimilitude D C`, which have connected real points (S3.2). The generic
+  S2.9, S5.6, S10.2′, WP12, B13.1, B13.2) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`,
+  `U(p,q)` and `harrisSimilitude D C`, which have connected real points (S3.2). The
+  statements S13.5–S13.8 concern the products `∏_i U(p_i, n − p_i)` of D13.4 only (WP13
+  gives the reason). The generic
   similitude instance `similitudeReal σ h` is in the general scope only; a statement of
   narrower scope applies to it under an explicit `IsConnectedRealPoints` hypothesis
   (second example above).
@@ -3639,6 +3642,160 @@ from S13.1–S13.4.
   the subspace vanishes on it, and a finite combination of centrally covariant compact
   tests is one. The converse need not hold, since the Harris form only concerns
   centrally covariant tests. Consumers: B13.1, §5.8.
+
+*Compact Cartan subgroups of unitary groups: smooth extension and the limit formula.* The
+items D13.4–S13.8 are stated for the finite products `G = ∏_{i∈ι} U(p_i, n − p_i)`, not for
+the general class of §1.1. Their statements need a compact Cartan subgroup `T`, the roots of
+`G` and of a centralizer `G_z` relative to `T`, the complex and real Weyl groups, the Weyl
+denominator on `T`, the differential operator `∂(ϖ_z)` of the positive roots of `G_z`, and the
+compact inner form of `G_z` with a transfer of Haar measures to it. The design defines none of
+these for a general `R` (S6.1 and S6.1′ use compact Cartan subgroups in prose), and the
+Library's Cartan subgroups (directory `Langlands/GroupScheme/Cartan/`) are those of
+algebraic groups over a field, with no real points, inner forms or measures. Defining all of
+this for `R` would be a package of its own. For the products everything is explicit: `T` is
+the diagonal torus, the roots are the differences of two angles in one factor, the complex
+Weyl group is `W_ℂ = ∏_i S_n` permuting the diagonal of each factor, the real one is
+`W_ℝ = ∏_i S_{p_i} × S_{n−p_i}`, and the compact inner form of the centralizer of `z ∈ T` is
+its centralizer in `∏_i U(n)`, with Haar measures matched by one trace-form density. The
+consumer needs exactly this class: on multiplier one the Harris group is
+`∏_τ U(p_τ, n − p_τ)` through `pointMatrices` (B13.2). The statements are on the group, not
+on the Lie algebra, because the consumer's orbital integrals are on the group and Shelstad
+states the two lemmas used (Lemmas 2.9.2 and 2.9.3) on the group; the exponential map and
+semisimple descent belong to the proofs.
+
+- D13.4 `productUnitaryInvolution ι n p`, `productUnitaryGroup ι n p` and the instance
+  `productUnitaryReal ι n p` (for a finite type `ι` with decidable equality, `n : ℕ` and
+  `p : ι → ℕ` with `p i ≤ n`): the involution
+  `σ_p = AlgebraInvolution.pi fun i => signatureAdjoint n (p i)` of `ι → M_n(ℂ)`, its unitary
+  group `G = σ_p.unitary` (the Library's `Langlands.Shimura.AlgebraInvolution.unitary`), the
+  `g` with `g_i J_{p_i} g_i^* J_{p_i} = 1` for every `i`, `G ≅ ∏_i U(p_i, n − p_i)`, and the
+  instance of D1.1 with `†` the factorwise conjugate transpose, equations
+  `ℓ(X_i J_{p_i} X_i^* J_{p_i} − 1) = 0` for every `i` and real linear form `ℓ`, and
+  `K = ∏_i U(p_i) × U(n − p_i)`; `Ḡ = productUnitaryGroup ι n (fun _ => n) = ∏_i U(n)`. As for
+  D3.2 (S3.1), `⁰G = G`: `G` modulo `∏_i SU(p_i, n − p_i)` is the compact torus of the
+  determinants. S13.5–S13.7 use the group `G` in `(ι → M_n(ℂ))ˣ` and not the instance, which
+  S13.8 uses. D3.2 is the case `ι = Unit`, and for `ι = E →+* ℝ` and
+  `p τ = if τ = C.distinguished then n − 1 else n` the involution `σ_p` is, by definition,
+  the Library's `harrisArchimedeanInvolution n (E →+* ℝ) C.distinguished` (module
+  `Langlands.Shimura.Unitary.Domain`) — `Instances.Unitary`. Inputs: D1.1, D1.6, D3.2,
+  `AlgebraInvolution.pi`, `signatureAdjoint`, `Langlands.Shimura.piConjTranspose_isPositive`.
+  Source: Wallach 1988, Example 2.1.2 (7), p. 43, in each factor.
+- D13.5 For `G = productUnitaryGroup ι n p`, with angles `θ : ι × Fin n → ℝ`:
+  `IsTestFunction f` for `f : G → ℂ` (compact support, and `f` is the restriction of a smooth
+  function on `ι → M_n(ℂ)`, as the Library's `ClozelRealPlace.IsTestFunction`);
+  `IsRegularPoint γ` (every `γ_i` has `n` distinct eigenvalues) and `IsEllipticPoint γ` (every
+  eigenvalue of every `γ_i` has modulus one; a regular such `γ` is conjugate in `G` into `T`,
+  its eigenlines being nondegenerate and pairwise orthogonal for `J_{p_i}`);
+  `torusPoint θ`, the point with `t_i = diag(e^{iθ(i,1)}, …, e^{iθ(i,n)})`, whose range is the
+  diagonal torus `T` (a compact Cartan subgroup, a maximal torus of `K`, and also a subgroup
+  of `Ḡ`); `vandermonde θ = V(θ) = ∏_i ∏_{k<l} (e^{iθ(i,k)} − e^{iθ(i,l)})`, so that
+  `torusPoint θ` is regular iff `V(θ) ≠ 0` (the Weyl discriminant of D13.1 at `torusPoint θ`
+  has absolute value `|V(θ)|²`); for `z = torusPoint θ₀`, the collision roots
+  `R_z = {(i, k, l) : k < l, z_{ik} = z_{il}}` (`collisionRoots θ₀`), `m_z = |R_z|`, and
+  `∂(ϖ_z)F(θ) = D^{m_z}F(θ)(e_{ik} − e_{il})_{(i,k,l)∈R_z}` (`collisionDerivative θ₀ F θ`),
+  the `m_z`-th derivative in the directions of the collision roots (Mathlib's
+  `iteratedFDeriv`; the order of the directions does not matter);
+  `noncompactCollisionCount θ₀ = q(G_z)`, the number of `(i, k, l) ∈ R_z` with
+  `k < p_i ≤ l` (if `λ` occurs `p_{iλ}` times among the first `p_i` diagonal entries of `z_i`
+  and `q_{iλ}` times among the last `n − p_i`, this is `∑_{i,λ} p_{iλ} q_{iλ}`, half the
+  dimension of `G_z/K_z`, since `G_z ≅ ∏_{i,λ} U(p_{iλ}, q_{iλ})`);
+  `complexStabilizer θ₀ = W_ℂ(z)`, the `w ∈ ∏_i S_n` with `z_{i,w_i(k)} = z_{ik}` for all
+  `i, k`, `realStabilizer θ₀ = W(G_z, T)`, those `w` that moreover preserve every set
+  `{k : k < p_i}`, and `weylRatio θ₀ = |W(G_z, T)| / |W_ℂ(z)|`;
+  `HasTraceDensity μH ι_H 𝔥 c`, the Library's
+  `Langlands.Shimura.KottwitzReal.HasTraceDensity` (module
+  `Langlands.Shimura.PEL.HarrisKottwitzRealTests`) with `E →+* ℝ` replaced by `ι` (the
+  measure of the exponential of a coordinate box, divided by its coordinate volume, tends to
+  `c` times the density of `B(X, Y) = ∑_i Re tr(X_i Y_i)`);
+  `OrbitMeasures μG δ c`, a left and right Haar measure on the centralizer `G_δ` with
+  `HasTraceDensity` `c` on `𝔤_δ = {X : σ_p(X) = −X, Xδ = δX}` and the compatible measure on
+  `G_δ \ G` (`Langlands.QuotientIntegration.IsCompatible`), as the Library's
+  `Langlands.Shimura.ClozelRealPlace.OrbitMeasures` in each factor, with `O_δ(f)` the Library's
+  `Langlands.TraceFormula.orbitalIntegral` (module `Langlands.TraceFormula.TwistedOrbital`)
+  for these measures, the integral that D13.3 uses; `StableClassMeasures μG γ c`, as the
+  Library's `ClozelRealPlace.UnitaryStableClass` in each factor: a finite family
+  `δ_1, …, δ_r`, pairwise not conjugate in `G`, each stably conjugate to `γ`
+  (`δ_{j,i}` conjugate to `γ_i` in `GL_n(ℂ)` for every `i`; for these groups, whose derived
+  groups are simply connected, this is stable conjugacy), every element stably conjugate to
+  `γ` conjugate to one of them, with `OrbitMeasures μG δ_j c`; the stable orbital integral
+  `SO_γ(f) = ∑_j O_{δ_j}(f)` (`stableOrbitalIntegral`); `TorusStableClassMeasures μG θ₀ c`,
+  the same data for the stable class of `z = torusPoint θ₀` with torus representatives
+  `δ_j = torusPoint θ_j` (every element stably conjugate to `z` is elliptic semisimple, hence
+  conjugate in `G` into `T`, so such representatives exist), and the signed stable orbital
+  integral `O^{st}_z(f) = ∑_j (−1)^{q(G_{δ_j})} O_{δ_j}(f)` (`signedStableOrbitalIntegral`,
+  with `q(G_{δ_j}) = noncompactCollisionCount θ_j`), which equals `SO_z(f)` when `z` is
+  regular (all `q` are `0`); `CompactFormMeasures θ₀ c`, Haar measures of
+  `HasTraceDensity` `c` on `T` and on the centralizer `Ḡ_z` of `z = torusPoint θ₀` in `Ḡ`,
+  and `vol(T\Ḡ_z) = μ̄_z(Ḡ_z) / μ_T(T)` — `UnitaryCartan`. Inputs: D13.4,
+  `Langlands.Shimura.KottwitzReal.HasTraceDensity`, `ClozelRealPlace.IsTestFunction`,
+  `Langlands.TraceFormula.orbitalIntegral`,
+  `Langlands.Shimura.ClozelRealPlace.OrbitMeasures`, `UnitaryStableClass`,
+  `Langlands.QuotientIntegration.IsCompatible`. Source: Shelstad 1983, p. 2.19 (the signed
+  stable orbital integral `O^{st}` with the signs `(−1)^{q(δ)}`, `q(δ) = q(G⁰_δ)`).
+- S13.5 `UnitaryStableSmoothExtensionStatement` (scope: D13.4): let `G` be as in D13.4,
+  `μG` a Haar measure, `c > 0` and `f` with `IsTestFunction f` such that `SO_γ(f) = 0` for
+  every `γ` with `IsRegularPoint γ` and not `IsEllipticPoint γ` and every
+  `StableClassMeasures μG γ c`. Then there is `F : (ι × Fin n → ℝ) → ℂ` with
+  `ContDiff ℝ ∞ F` and `F θ = SO_{torusPoint θ}(f)` for every `θ` with `V(θ) ≠ 0` and every
+  `StableClassMeasures μG (torusPoint θ) c`. Inputs: D13.4, D13.5.
+  Source: Shelstad 1983, Lemma 2.9.2, p. 2.19 (under (2.9.1), p. 2.18, the vanishing of the
+  stable orbital integrals on the non-elliptic regular set, `γ ↦ Φ^{st}_T(γ, f)` extends
+  smoothly to every compact Cartan subgroup `T(ℝ)`); the proof given there: Harish-Chandra's
+  jump relations make `Δ · Φ^{st}_T` smooth on `T` and anti-invariant under `W_ℂ`, and such
+  a function is `C^∞`-divisible by `Δ`, by its Fourier series (on `T`, `Δ` and `V` differ by
+  a nowhere vanishing factor). The properties of orbital integral functions used are
+  Bouaziz 1994, §3.2, conditions I1–I4, pp. 579–581 (I2: smoothness across the walls of
+  compact roots; I3: the jump relations across those of noncompact roots), and
+  Théorème 3.2.1, p. 581, with the stable version §6, Théorème 6.2.1, p. 592.
+- S13.6 `UnitaryOrbitalDerivativeLimitStatement` (scope: D13.4), Harish-Chandra's limit
+  formula: for every `f` with `IsTestFunction f`, Haar `μG`, `c > 0`, `θ₀` with
+  `z = torusPoint θ₀`,
+  `M_z : OrbitMeasures μG z c` and `N : CompactFormMeasures θ₀ c`, the function
+  `Φ_f(θ) = V(θ) · O_{torusPoint θ}(f)` (orbit measures of density `c`; the value does not
+  depend on their choice) is smooth on the open set of `θ` with `V(θ) ≠ 0`,
+  `∂(ϖ_z)V(θ₀) ≠ 0`, and
+  `∂(ϖ_z)Φ_f(θ) → (−1)^{q(G_z)} · (|W(G_z, T)| / |W_ℂ(z)|) · ∂(ϖ_z)V(θ₀) · vol(T\Ḡ_z) · O_z(f)`
+  as `θ → θ₀` with `V(θ) ≠ 0`. Here `W_ℂ(z) = ∏_{i,λ} S_{m_{iλ}}` is the
+  stabilizer of `z` in `W_ℂ` (`m_{iλ}` the multiplicity of `λ` in `z_i`) and
+  `W(G_z, T) = ∏_{i,λ} S_{p_{iλ}} × S_{q_{iλ}}`, so the ratio is
+  `∏_{i,λ} binom(m_{iλ}, p_{iλ})⁻¹`. The limit is the same from every chamber, although
+  `Φ_f` itself jumps across the walls of noncompact roots. Inputs: D13.4, D13.5.
+  Source: Harish-Chandra 1966, Lemma 23, p. 33 (`F_f(γ; ϖ) = c ∫_{G/G_γ} f(xγx⁻¹) dx*` with
+  `c ≠ 0`, `ϖ` the product of the positive roots of the centralizer, for the connected
+  semisimple groups of that paper; the meaning of the left side is referred there to
+  Harish-Chandra's earlier Lemma 40). For `G = ∏_i U(p_i, n − p_i)` the passage from the
+  semisimple group is by `G = Z · ∏_i SU(p_i, n − p_i)` with `Z ≅ U(1)^ι` compact and central.
+  Shelstad 1983, p. 2.21, writes the constant in her normalization (citing Warner 1972,
+  Theorem 8.5.1.6). The constant above is the one for `V`, angle derivatives and one
+  trace-form density, fixed by three checks. (i) For `Ḡ` (all `p_i = n`) `O_{torusPoint θ}(f)`
+  is continuous with value `vol(T\Ḡ_z) O_z(f)` at `θ₀` and every derivative of `V` of order
+  `< m_z` vanishes at `θ₀`, which gives sign `+` and ratio `1`. (ii) Summed over the stable
+  class (S13.7, proof route), the formula gives Shelstad's Lemma 2.9.3: `V(wθ) = sgn(w)V(θ)`,
+  and the `w ∈ W_ℝ\W_ℂ` with `w·z` in the class of `δ` number `|W_ℂ(z)| / |W(G_δ, T)|`. (iii)
+  For `su(1,1)` and `su(2)` on the Lie algebra: with the orbit measures `dx₁ dx₂ / |x₀|` on the
+  hyperboloids `x₀² − x₁² − x₂² = r²` and on the spheres, the derivative of
+  `r ↦ π(rH) ∫_{G/T} f(Ad(g) rH) dġ` tends from both sides of `0` to `−1/2` times its value for
+  `su(2)`.
+- S13.7 `UnitaryStableOrbitalLimitStatement` (scope: D13.4): under the hypotheses of S13.5,
+  for every `θ₀` with `z = torusPoint θ₀`, `M_z : TorusStableClassMeasures μG θ₀ c` and
+  `N : CompactFormMeasures θ₀ c`, `SO_{torusPoint θ}(f) → vol(T\Ḡ_z) · O^{st}_z(f)` as
+  `θ → θ₀` with `V(θ) ≠ 0`, for every choice of `StableClassMeasures` at
+  `torusPoint θ`; equivalently `F θ₀ = vol(T\Ḡ_z) · O^{st}_z(f)` for the `F` of S13.5. Inputs:
+  S13.5, S13.6. Source: Shelstad 1983, Lemma 2.9.3, p. 2.20, with `O^{st}` as defined on
+  p. 2.19 (signs `(−1)^{q(δ)}`, sum over `Ω(G⁰_{γ₀}, T)\Ω(G, T)/Ω(G(ℝ), T(ℝ))`). Proof route:
+  `V · F` is smooth; summing S13.6 over `w ∈ W_ℝ\W_ℂ` as in check (ii) gives
+  `∂(ϖ_z)(V · F)(θ₀) = ∂(ϖ_z)V(θ₀) · vol(T\Ḡ_z) · O^{st}_z(f)`; by Leibniz's rule, since the
+  derivatives of `V` of order `< m_z` vanish at `θ₀`, the left side is
+  `∂(ϖ_z)V(θ₀) · F θ₀`, and `∂(ϖ_z)V(θ₀) ≠ 0`.
+- S13.8 `UnitaryCartanIdentificationStatement` (scope: D13.4): for
+  `R = productUnitaryReal ι n p`,
+  `IsRegularPoint γ` iff `IsRegular R γ` (D13.1), `IsRegularPoint γ ∧ IsEllipticPoint γ`
+  iff `IsEllipticRegular R γ` (D13.2), `IsTestFunction f` iff `f ∈ TestFunction R 1` (D1.6,
+  `⁰G = G`), and `O_δ(f)` of D13.5 is `orbitalIntegralOn` of D13.3 for the same measures. So
+  S13.5–S13.7 are statements about the objects of D13.1–D13.3 for these groups. Inputs:
+  D1.6, D13.1–D13.5. Source: the definitions; `G_ℂ = ∏_i GL_n(ℂ)`, where regular semisimple
+  means `n` distinct eigenvalues in each factor, and an element of `U(p, q)` with eigenvalue
+  `λ` has eigenvalue `λ̄⁻¹` with the same multiplicity.
 - B13.1 `harrisNormOneDiscreteSeriesCoefficient_of_general` — `Bridge.HarrisSimilitude`.
   Derives the six statements of the module
   `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction` from S13.1–S13.4
@@ -3652,6 +3809,38 @@ from S13.1–S13.4.
   `HarrisNormOneDiscreteSeriesCoefficientStatement` (module
   `Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientOrdinaryOrbitalReduction`) and
   the six statements (§5.8).
+- B13.2 `harrisShelstadWeylNumerator_of_general`: the Library's
+  `Langlands.Shimura.KottwitzReal.HarrisShelstadWeylNumeratorStatement D C` (module
+  `Langlands.Shimura.PEL.HarrisShelstadWeylDivision`) from S13.5 and S13.7 for
+  `ι = E →+* ℝ` and `p τ = if τ = C.distinguished then n − 1 else n` —
+  `Bridge.HarrisSimilitude`. (i) An elliptic `γ₀` has multiplier `c₀ > 0` (since
+  `D.rank_gt_one`), and the orbital integrals of a Harris test function `f` at points of
+  multiplier `c₀` are those of `g ↦ f(√c₀ g)` on `G₁ = normOne σ` (`orbitalTest`).
+  `pointMatrices` identifies the multiplier-one subgroup of `G₁` with
+  `productUnitaryGroup (E →+* ℝ) n p` (closed embedding and values:
+  `Langlands.Shimura.PEL.HarrisKottwitzMatrixRealization`). When `E = ℚ` and `n = 2`, `G₁`
+  also contains elements of multiplier `−1`, and a `G₁`-orbit is the union of at most two
+  orbits of the multiplier-one subgroup. (ii) The Harris stable classes, measures and
+  `HasTraceDensity` (for `∑_τ Re tr`) are those of D13.5 with the same density scale, and on
+  a stable class `compactFormSign D C γ₀ · centralizerSign D C δ = (−1)^{q(G_δ)}`, since
+  `compactFormSign` is `(−1)^{q(G*_{γ₀})}` and `centralizerSign` is Kottwitz's
+  `e(G_δ) = (−1)^{q(G*_δ) − q(G_δ)}`; the stable invariance of `compactFormSign` is
+  `Langlands.Shimura.PEL.HarrisKottwitzCentralizerSign`. So
+  `compactFormSign · stableOrbitalIntegral = O^{st}`, and the weighted integrals carry
+  `vol(Ḡ_z) = vol(T) vol(T\Ḡ_z)`. (iii) `harrisAngularDiagonalPoint … x` is the torus point
+  at `θ₀ + x`, and `harrisCollisionProduct d x = ∏ i(x_{τj} − x_{τi})` is the product of the
+  linear terms of the collision factors of `V` at `θ₀`. With `F` from S13.5,
+  `N(x) = harrisCollisionProduct d x · vol(T) · F(θ₀ + x)` is smooth, vanishes on the
+  collision walls and is the consumer's product at regular points; its `m`-th derivative
+  along `v` at `0` is `m! · harrisCollisionProduct d v · vol(T) F(θ₀)` (Leibniz's rule, the
+  product being homogeneous of degree `m`), and S13.7 identifies `vol(T) F(θ₀)` with
+  `compactFormSign D C γ₀` times the weighted stable orbital integral at `γ₀`. The Library's
+  `harrisShelstadEllipticLimit_of_weylNumerator` and `harrisShelstadEllipticLimit_of_diagonal`
+  (module `Langlands.Shimura.PEL.HarrisShelstadCartanReduction`) then give
+  `HarrisShelstadEllipticLimitStatement`. Inputs: D13.4, D13.5, S13.5, S13.7,
+  Library `HarrisShelstadWeylNumeratorStatement`, `harrisAngularDiagonalPoint`,
+  `harrisCollisionProduct`, `StableClassMeasures`, `stableOrbitalIntegral`,
+  `compactFormSign`, `centralizerSign`. Consumer: §5.9.
 
 Order of work: WP1 → WP2 → WP3 → WP4 → WP5 → WP6 → WP7 → WP8 → WP9 → WP10 → WP11 →
 WP12 → WP13, and inside each package the order of the list; each item's inputs precede it.
@@ -4110,6 +4299,26 @@ centrally covariant, representing the trace on compact tests) such that at every
 - *Bridge B13.1.* `harrisNormOneDiscreteSeriesCoefficient_of_general` derives the six
   statements from S13.1–S13.4 for `R = harrisSimilitude D C`, through S1.9 and S3.2.
 
+### 5.9 `HarrisShelstadWeylNumeratorStatement`
+
+Module `Langlands.Shimura.PEL.HarrisShelstadWeylDivision`. At an elliptic `γ₀` of
+multiplier `c₀`, the collision product times the compact-form-signed weighted stable orbital
+integral at the angular diagonal points near `γ₀` extends to a smooth function whose
+derivative along the collision directions at `0` is the one of Shelstad's Lemma 2.9.3; with
+`harrisShelstadEllipticLimit_of_weylNumerator` (same module) and
+`harrisShelstadEllipticLimit_of_diagonal` (module
+`Langlands.Shimura.PEL.HarrisShelstadCartanReduction`) this gives
+`HarrisShelstadEllipticLimitStatement` (module
+`Langlands.Shimura.PEL.HarrisShelstadEllipticLimit`).
+
+- *General results consumed.* S13.5 (smooth extension of the stable orbital integral on the
+  diagonal torus) and S13.7 (its value at a singular torus point), for
+  `G = ∏_{τ : E →+* ℝ} U(p_τ, n − p_τ)`, with D13.4 and D13.5.
+- *Bridge B13.2.* `harrisShelstadWeylNumerator_of_general`, through the identification of
+  the multiplier-one part of `normOne σ` with `productUnitaryGroup` by `pointMatrices`, the
+  matching of stable classes, measures and signs, and Leibniz's rule for the collision
+  product.
+
 ## 6. Real rank one
 
 For `n ≥ 2` the real points of the derived group of the similitude group are
@@ -4336,7 +4545,8 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   and 6, p. 32; Lemma 26, pp. 35–36; Lemma 28, p. 37; Theorem 7 and its Corollary,
   pp. 38–39; Theorem 10, pp. 52–53; Lemma 64, p. 76; p. 77 (the definition of elliptic
   elements, Corollary 3 of Lemma 64, Lemma 65 and its Corollary 1); Theorem 11, p. 78;
-  Theorem 16, p. 96.
+  Theorem 16, p. 96; Lemma 23, p. 33 (the limit formula at a semisimple point of a
+  compact Cartan subgroup), for S13.6.
 - A. W. Knapp and G. J. Zuckerman, *Classification of irreducible tempered
   representations of semisimple groups*, Ann. of Math. 116 (1982),
   `knapp-zuckerman-1982-tempered-classification` (folder; files `Knapp-Zuckerman--Classification of irreducible tempered representations of semisimple groups I--1982.pdf`, SHA-256 `639fdb34c6855564ac413af41762d5ef25bb77583610b3368dfbcaa4f95adca2`, and `…semisimple groups II--1982.pdf`, SHA-256 `f74e64836d3d9fc1b1d372484216d68480be3e26fca65fbc4d5e322df9089570`) (Part I, pp. 389–455; Part II,
@@ -4349,7 +4559,9 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   scanned, manuscript page `3.k` = PDF page `32 + k`): §3.6, (3.6.2)–(3.6.3) and
   Lemma 3.6.4, p. 3.12; the reflection condition and the uniqueness for minimal data,
   p. 3.13; §3.7, p. 3.22 (essential uniqueness referred to Knapp–Zuckerman or to
-  parallel `L`-group arguments).
+  parallel `L`-group arguments); §2.9 (manuscript page `2.k` = PDF page `4 + k`):
+  (2.9.1), p. 2.18, Lemma 2.9.2 and the definition of `O^{st}`, p. 2.19, Lemma 2.9.3,
+  p. 2.20, the constant `C_w`, p. 2.21, for S13.5–S13.7.
 - A. W. Knapp and D. A. Vogan, *Cohomological Induction and Unitary Representations*,
   1995, `knapp-vogan-1995-cohomological-induction` (SHA-256 `c41bc01a21f09a611f033a502dcdc3eceb34f4c854c274dbf3bfc7a8bc84d824`): (1.64), p. 67; (1.86), p. 75.
 - R. Kottwitz, *On the λ-adic representations associated to some simple Shimura
@@ -4397,7 +4609,9 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
 - A. Bouaziz, *Intégrales orbitales sur les groupes de Lie réductifs*, Ann. Sci. École
   Norm. Sup. (4) 27 (1994), 573–609, `bouaziz-1994-real-group-orbital-integrals` (SHA-256
   `cfbb91a619bf7ca8de4972e9fa4b533bcaa32e52a52aefede77afa4e9d6ed833`) (PDF page =
-  printed page − 571): §1.2, p. 576 (the groups treated); Corollary 3.3.2 (c), p. 582.
+  printed page − 571): §1.2, p. 576 (the groups treated); Corollary 3.3.2 (c), p. 582;
+  §3.2, conditions I1–I4, pp. 579–581, Théorème 3.2.1, p. 581; §6, Théorème 6.2.1,
+  p. 592, for S13.5.
 
 Sources needed and not readable in the shared literature (**missing**):
 
