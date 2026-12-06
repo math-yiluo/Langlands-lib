@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with three exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with four exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -22,7 +22,12 @@ used. Second, S2.5 names two later modules,
 `48659691d77541bffd6b12b7c904cb1db7306611`. Third, §3.1, §5.1 and S10.4 name three further
 modules checked at that commit, `Langlands.Shimura.PEL.HarrisEulerPoincareFunctionReduction`,
 `Langlands.Shimura.PEL.HarrisEulerPoincareFunctionInputs` and
-`Langlands.Shimura.PEL.HarrisDiscreteSeriesPseudoCoefficientReduction`.
+`Langlands.Shimura.PEL.HarrisDiscreteSeriesPseudoCoefficientReduction`. Fourth, S6.6
+describes the directory `Langlands/Representation/RealReductive/` and names the Library's
+`HarrisPacketSummandCohomologyStatement`, `IsPacketMember`,
+`Langlands.Archimedean.Kostant.IsProductHighestWeightVectorFor`,
+`harrisPacketUnitaryPairInclusion` and `harrisUnitaryCompactLie` as checked at Library
+commit `01946711ddd87d49aff15e8ce591833a40530b63`.
 
 Summary of the decisions:
 
@@ -454,7 +459,7 @@ scopes, written in each item of §4:
   character; the central character needs no hypothesis), S2.4′, S2.5, S2.8, S5.1′,
   S5.2, S5.3,
   S5.3′, S5.5, S6.1, S6.3–S6.5, S7.1, S8.4, S8.5, S9.1, S10.1–S10.3, S10.6; S2.7 in addition
-  for connected `G`, S6.1′ in addition for connected `⁰G`;
+  for connected `G`, S6.1′ and S6.6 in addition for connected `⁰G`;
 - *connected real points* (`hR : R.IsConnectedRealPoints`): S5.4, S6.2, S8.0–S8.3,
   S10.4, S10.5, whose sources are Clozel–Delorme 1990 (with the Knapp–Zuckerman
   classification as used there) or Vogan 1981, Proposition 6.6.7. The statements of
@@ -2146,6 +2151,73 @@ on `G` and on `G⁰` agree.
   commute. For `G` modulo `A_G` the `A_G`-character is needed too (the split-character
   data, S1.5). None of this is proposed here. The Harris consumers use S6.1 and the separate count S10.2′, not
   S6.1′.
+- S6.6 `DiscreteSeriesLowestKTypeStatement` (scope *inner type*, with the additional
+  hypothesis that `⁰G` is connected, as in S6.1′). Let `π` be a discrete series of `⁰G`
+  (irreducible, with `IsDiscreteSeries`, S6.5) with Harish-Chandra parameter `λ`
+  (S6.1′), `T` the compact Cartan subgroup of S6.1′ (a maximal torus of the connected
+  group `K`), `Φ` the roots of `(𝔤_ℂ, 𝔱_ℂ)`, `Φ⁺ = {α ∈ Φ : ⟨λ, α⟩ > 0}` the positive
+  system of `λ`, `Φ_k⁺` its compact roots, `ρ` and `ρ_k` the half sums of `Φ⁺` and
+  `Φ_k⁺`, and `ρ_n = ρ − ρ_k`. Then (a) the irreducible representation of `K` of
+  `Φ_k⁺`-highest weight `λ + ρ − 2ρ_k` occurs in `π|_K` with multiplicity one, and (b)
+  every irreducible representation of `K` occurring in `π|_K` has highest weight
+  `λ + ρ − 2ρ_k + Q` with `Q` a sum of elements of `Φ⁺`. The multiplicity of the
+  `K`-type of highest weight `μ` is the dimension of the space of vectors of the
+  Harish-Chandra module annihilated by the root vectors of `Φ_k⁺` on which `𝔱_ℂ` acts by
+  `μ`. If `π` has the infinitesimal character of an irreducible finite-dimensional `F`
+  (the case of S10.2 (ii), with `F = ξ^∨`) and `ν` is the `Φ⁺`-highest weight of `F`,
+  then `λ = ν + ρ`, and the lowest weight `ν + 2ρ_n` is the weight of
+  `Λ^{q₀}𝔭_ℂ ⊗ F` that Borel–Wallach match against it in the proof of II.5.3 (b).
+  *Reduction to the source.* For connected `⁰G` with compact centre the proof of II.5.4,
+  p. 41, writes `⁰G = M'S` with `M'` semisimple and `S` a central torus, and a discrete
+  series as a character of `S` times a discrete series of `M'`; the roots, `ρ` and `ρ_k`
+  vanish on the Lie algebra of `S`. The connected semisimple group `M'` has finite
+  centre and a compact Cartan subgroup, the setting of II.5.1–5.2, where Borel–Wallach
+  pass to the real form `G₀` of the simply connected group with the same Lie algebra.
+  Being linear, `M'` is the identity component of the real points of its Zariski
+  closure, hence a quotient of `G₀` by a finite central subgroup, and its discrete
+  series are discrete series of `G₀`.
+  Inputs: D4.1, D4.3, D7.1, S1.4, D1.8, S6.5, S6.1′. Source: Borel–Wallach 2000,
+  II.5.1–5.2, p. 40 (Proposition 5.2: `λ + ρ − 2ρ_k` is the lowest `K`-weight of the
+  class `ω_λ`, with multiplicity one, and every `K`-type has highest weight
+  `λ + ρ − 2ρ_k + Q`); they credit it to Schmid 1975 and Wallach 1976 (their references
+  [97] and [109]) and note that it also follows from Blattner's formula, proved by
+  Hecht–Schmid 1976 (their reference [57]). The three original articles are **missing**.
+  Specializations: `U`; `GU` through its multiplier-one group, as below.
+
+  *Harris matrix specialization.* At Library commit `01946711…` the directory
+  `Langlands/Representation/RealReductive/` contains only the module
+  `Langlands.Representation.RealReductive.Basic` (the structure of §1.1, its Cartan
+  involution and maximal compact subgroup). D4.1, D4.3, D7.1 and S6.1′ are not stated
+  there, nor the compact Cartan subgroup, the roots and the highest weights of `K`-types
+  in which S6.6 is phrased; stating them is not a small addition. The Library's
+  `HarrisPacketSummandCohomologyStatement` (module
+  `Langlands.Shimura.PEL.HarrisPacketCohomologyReduction`) is the Harris summand
+  calculation of S10.2 (i)–(ii) behind §5.3: the cohomology of a summand vanishes
+  outside the middle degree and is one-dimensional in it. The lowest `K`-type enters its
+  proof through (ii). The specialization of S6.6 to the matrix unitary pair of the
+  Library is `HarrisDiscreteSeriesLowestKTypeStatement` —
+  `Bridge.HarrisDiscreteSeriesLowestKTypeStatement`. Its hypotheses are those of
+  `HarrisPacketSummandCohomologyStatement`: an irreducible coefficient `ξ`, a packet
+  member `P` (`IsPacketMember`) and a subspace `S` of its `K_∞`-finite vectors, stable
+  under `K_∞` and `𝔤` and irreducible as a `(𝔤, K_∞)`-module. Through
+  `harrisPacketUnitaryPairInclusion` the compact Lie algebra is
+  `harrisUnitaryCompactLie`, the block-diagonal part of `∏ 𝔤𝔩_n(ℂ)`, and the diagonal
+  is `𝔱_ℂ`. The statement asserts an integral diagonal grading `c`, injective at every
+  place (a regular element of the chamber of `λ`), such that for every `c`-highest
+  weight vector of `ξ^∨` (`Langlands.Archimedean.Kostant.IsProductHighestWeightVectorFor`)
+  of weight `ν`, with `2ρ_n(c)` the sum of the noncompact roots positive on `c`:
+  (a) the vectors of `S` of weight `ν + 2ρ_n(c)` annihilated by the compact root vectors
+  positive on `c` form a line; and (b) for every diagonal weight `μ`, every nonzero
+  vector of `S` of weight `μ` annihilated by the compact root vectors positive on `c`
+  has `μ − ν − 2ρ_n(c)` in `ℕΦ⁺(c)`, the monoid of sums of roots positive on `c`.
+  It is S6.6 applied to the connected multiplier-one realization of `S`: the closure of
+  `S` is a discrete series of the multiplier-one group, a product of `U(n − 1, 1)` and
+  compact unitary groups, with the infinitesimal character of `ξ^∨`, so `λ = ν + ρ` and
+  the lowest weight `λ + ρ − 2ρ_k` is `ν + 2ρ_n`; the pair inclusion identifies the
+  compact Cartan subalgebra of that group with the diagonal and its compact root spaces
+  with the off-diagonal matrix units in `harrisUnitaryCompactLie`. Deriving it from S6.6
+  in Lean uses D4.1, D4.3, D7.1, S6.1′ and S1.9. Inputs: the Library declarations named
+  here.
 - S6.3 `DiscreteSeriesTemperedStatement` (scope *inner type*): discrete series are
   tempered (generalizes `RealRepresentation.isTempered_of_isDiscreteSeries`). Inputs:
   D7.1. Source: Knapp 1986, §VII.11, p. 198 (`L²` coefficients are `L^{2+ε}` for the
@@ -2717,7 +2789,8 @@ on `G` and on `G⁰` agree.
   `(Lie(GL₁(ℂ))_ℂ, U(1))` has one-dimensional cohomology in degrees `0` and `1` from the
   radial direction, the factor `Λ(𝔞_G^*)` of §5. (ii) For connected `⁰G` and `π` with the
   infinitesimal character of `ξ^∨`, `H^{q₀}(⁰𝔤, K⁰; V)` is one-dimensional
-  (Borel–Wallach 2000, II.5.3–5.4, p. 41). (iii) *Component invariants*, in general:
+  (Borel–Wallach 2000, II.5.3–5.4, p. 41; the proof of II.5.3 (b) uses the lowest
+  `K`-type of II.5.2, p. 40, S6.6). (iii) *Component invariants*, in general:
   `H^q(⁰𝔤, K'; V) = H^q(⁰𝔤, K⁰; V)^{K'/K⁰}`, with `k ∈ K'` acting on the standard complex
   `Hom_{K⁰}(Λ^q(⁰𝔤/𝔨)_ℂ, V)` by `c ↦ (π(k) ⊗ ξ(k)) ∘ c ∘ Λ^q Ad(k)⁻¹` (Borel–Wallach
   2000, I.5.1 (4), p. 16). (iv) *Orbit count, under hypotheses*: if `ξ` stays irreducible
@@ -2730,8 +2803,8 @@ on `G` and on `G⁰` agree.
   for the group `S₃` of permutation matrices (with transpose, `K = S₃`, Lie algebra `0`,
   of inner type), `π` the two-dimensional irreducible representation and `ξ = π^∨`,
   `π|_{G⁰}` is two copies of the trivial representation, and each `H⁰(𝔤, K⁰; π_j ⊗ ξ) = ξ`
-  is two-dimensional. Inputs: D10.1, D7.1, S1.4, D1.8, S6.1, S1.5, S6.5, S10.1. Source: as
-  stated in (i)–(iv).
+  is two-dimensional. Inputs: D10.1, D7.1, S1.4, D1.8, S6.1, S1.5, S6.5, S6.6, S10.1.
+  Source: as stated in (i)–(iv).
 - S10.2′ `HarrisPacketCohomologyCountStatement` — `Bridge.HarrisSimilitude`: for the
   similitude group and a member of the packet of `ξ`, the dimension in degree `n - 1` of
   the cohomology of `(⁰𝔤_ℂ, K_∞ ∩ K)` (S1.9′) is
@@ -3890,6 +3963,15 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   Remark 9.3 and (9.4), p. 1133.
 
 Sources needed and not readable in the shared literature (**missing**):
+
+- W. Schmid, *Some properties of square-integrable representations of semi-simple Lie
+  groups*, Ann. of Math. 102 (1975), 535–564 (reference [97] of Borel–Wallach 2000) —
+  for S6.6.
+- N. Wallach, *On the Enright–Varadarajan modules, a construction of the discrete
+  series*, Ann. Sci. École Norm. Sup. (4) 9 (1976) (reference [109] of Borel–Wallach
+  2000) — for S6.6.
+- H. Hecht and W. Schmid, *A proof of Blattner's conjecture*, Invent. Math. 31 (1976),
+  129–154 (reference [57] of Borel–Wallach 2000) — for S6.6.
 
 - D. Vogan, *The algebraic structure of the representations of semi-simple Lie groups
   II*, unpublished notes, Proposition 6.6.7 — the reference of Clozel–Delorme 1990,
