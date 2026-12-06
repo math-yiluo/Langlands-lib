@@ -58,13 +58,23 @@ structure Entry where
   module : Name
   reason : String
 
+/-- The name that a list writes. A private name is written as Lean prints it,
+`_private.<module>.0.<name>`: its `0` is a number, not a word. -/
+def nameOfText (s : String) : Name :=
+  match s.splitOn ".0." with
+  | pre :: rest@(_ :: _) =>
+    if pre.startsWith "_private." then
+      Name.mkNum pre.toName 0 ++ (".0.".intercalate rest).toName
+    else s.toName
+  | _ => s.toName
+
 def parseList (path : System.FilePath) : IO (Array Entry) := do
   let mut out := #[]
   for line in ← IO.FS.lines path do
     if line.isEmpty || line.startsWith "#" then continue
     let parts := line.splitOn "\t"
     if parts.length < 2 then throw <| IO.userError s!"bad line in {path}: {line}"
-    out := out.push { name := parts[0]!.toName, module := parts[1]!.toName,
+    out := out.push { name := nameOfText parts[0]!, module := parts[1]!.toName,
                       reason := (parts.drop 2).foldl (· ++ ·) "" }
   return out
 

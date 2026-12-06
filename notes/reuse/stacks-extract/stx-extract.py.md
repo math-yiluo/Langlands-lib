@@ -18,6 +18,9 @@ Run from the workspace root. Inputs (all in the repository):
                                 import closure, with reasons;
 * `tools/extra-imports.tsv`     imports a file needs beyond what its kept terms and text name,
                                 found by compiling, with reasons (empty at present);
+* `tools/extra-modules.tsv`     modules kept without a kept declaration, because the kept text of
+                                other modules uses a name that an `export` command of theirs
+                                makes, found by compiling, with reasons;
 * the compiled copy in `--source` (its Lean files and `.lake/build/lib/lean`).
 
 Steps:
@@ -66,6 +69,25 @@ def mod_relpath(mod):
 
 # --------------------------------------------------------------------------------------------
 # Inputs
+
+SCOPE_LINE_RE = re.compile(r'(?m)^(?:@\[[^\]\n]*\][ \t]*)?'
+                           r'(?:(?:public|private|protected|noncomputable|meta)[ \t]+)*'
+                           r'(namespace|section|mutual|end)\b[ \t]*(\S*)')
+SCOPED_RE = re.compile(r'(?m)^scoped\[([^\]\n]+)\]')
+
+
+def name_prefixes(names):
+    """The namespaces that the constants `names` register (internal names excepted)."""
+    out = set()
+    for name in names:
+        user = re.sub(r'^_private\.(?:[^.]+\.)*?0\.', '', name)
+        comps = user.split('.')
+        if any(c.startswith('_') for c in comps):
+            continue
+        for k in range(1, len(comps)):
+            out.add('.'.join(comps[:k]))
+    return out
+
 
 def read_tsv(path, ncols_min=1):
     rows = []
@@ -287,6 +309,9 @@ def import_line(mod, level, meta):
 
 
 IMPORT_RE = re.compile(r'^(public\s+)?(meta\s+)?import\s+(all\s+)?([^\s]+)(.*)$')
+# an import whose module name stands on the next line
+IMPORT_HEAD_RE = re.compile(r'^(public\s+)?(meta\s+)?import(\s+all)?$')
+MODULE_NAME_RE = re.compile(r'^[^\W\d][\w.]*$')
 
 
 class Graph:
@@ -387,11 +412,43 @@ SYNTAX_WORDS = {'notation', 'notation3', 'infix', 'infixl', 'infixr', 'prefix', 
                 'macro', 'macro_rules', 'syntax', 'elab', 'elab_rules', 'declare_syntax_cat'}
 CONTINUATION = {'|', 'where', 'termination_by', 'decreasing_by', 'deriving', ')', ']', '}', '·'}
 WORD_RE = re.compile(r'[^\s\[\]()]+')
-IDENT_RE = re.compile(r'(?:«[^»]*»|[^\s\[\](){},:@\'"⟨⟩]+)')
+# an identifier may hold primes after its first character (`H'functor`); a prime that starts a word
+# starts a character literal
+IDENT_RE = re.compile(r'(?:«[^»]*»|[^\s\[\](){},:@\'"⟨⟩][^\s\[\](){},:@"⟨⟩]*)')
+NOTATION_WORDS = {'notation', 'notation3', 'infix', 'infixl', 'infixr', 'prefix', 'postfix'}
 
 
 def first_words(code):
     return WORD_RE.findall(code)[:6]
+
+
+def binder_names(code):
+    """The names that the bracket groups of a `variable` command bind."""
+    out, depth, start = set(), 0, None
+    for k, ch in enumerate(code):
+        if ch in '([{⦃':
+            if depth == 0:
+                start = k
+            depth += 1
+        elif ch in ')]}⦄':
+            depth -= 1
+            if depth == 0 and start is not None:
+                inner = code[start + 1:k]
+                d, colon = 0, None
+                for j, cj in enumerate(inner):
+                    if cj in '([{⦃⟨':
+                        d += 1
+                    elif cj in ')]}⦄⟩':
+                        d -= 1
+                    elif cj == ':' and d == 0 and inner[j + 1:j + 2] != '=':
+                        colon = j
+                        break
+                if colon is not None:
+                    out.update(IDENT_RE.findall(inner[:colon]))
+                elif code[start] != '[':
+                    out.update(IDENT_RE.findall(inner))
+                start = None
+    return out
 
 
 def head_after_modifiers(code):
@@ -567,7 +624,15 @@ class Extract:
                 kept = kept == '1'
                 self.commands[m].append(((int(sl), int(sc)), (int(el), int(ec)), kept, names))
                 (self.kept_names if kept else self.dropped_names).update(names)
-        self.kept_mods = sorted(m for m, cmds in self.commands.items() if any(c[2] for c in cmds))
+        # modules kept without a kept declaration (an `export` command of theirs makes a name that the
+        # kept text of other modules uses)
+        self.extra_mods = {}
+        for row in read_tsv(os.path.join(WS, 'tools', 'extra-modules.tsv'), 1):
+            if row[0] not in self.graph.mods or not is_copy(row[0]):
+                sys.exit(f'tools/extra-modules.tsv: {row[0]} is not a module of the copy')
+            self.extra_mods[row[0]] = row[1] if len(row) > 1 else ''
+        self.kept_mods = sorted({m for m, cmds in self.commands.items() if any(c[2] for c in cmds)}
+                                | set(self.extra_mods))
         self.kept_set = set(self.kept_mods)
         # Renames: each row renames a declaration and everything in its namespace (its name as a
         # prefix), so that dot notation on a renamed type keeps working.
@@ -601,6 +666,10 @@ class Extract:
         self.extra_imports = collections.defaultdict(dict)
         for row in read_tsv(os.path.join(WS, 'tools', 'extra-imports.tsv'), 2):
             self.extra_imports[row[0]][row[1]] = row[2] if len(row) > 2 else ''
+        # binder groups of `variable` commands that cannot be elaborated in the extract (found by compiling)
+        self.cut_binder_texts = collections.defaultdict(set)
+        for row in read_tsv(os.path.join(WS, 'tools', 'cut-binders.tsv'), 2):
+            self.cut_binder_texts[row[0]].add(' '.join(row[1].split()))
         self.import_log = []
         self.applied = collections.Counter()     # (old, new) -> number of edits
         self.renamed_decls = {}                   # old full name -> new full name
@@ -619,6 +688,17 @@ class Extract:
                 self.kept_prefixes.add('.'.join(comps[:k]))
         self.texts = {}
         self.ns_commands = set()
+        # where a namespace is registered in the extract: full name -> modules (a kept declaration
+        # below it, a `namespace` command, a kept `scoped[...]` command)
+        self.ns_reg = collections.defaultdict(set)
+        self.scoped_all = set()      # the namespaces of the `scoped[...]` commands of the kept modules
+        self.scoped_mods = []        # the kept modules that have such commands
+        self._visible = {}
+        for mod, cmds in self.commands.items():
+            for _, _, kept, names in cmds:
+                if kept:
+                    for p in name_prefixes(names):
+                        self.ns_reg[p].add(mod)
         for mod in self.kept_mods:
             t = self.text_of(mod)
             code = t.code_text(0, len(t.text))
@@ -626,6 +706,30 @@ class Extract:
                 comps = m.group(1).split('.')
                 for k in range(1, len(comps) + 1):
                     self.ns_commands.add('.'.join(comps[:k]))
+            stack = []
+            for m in SCOPE_LINE_RE.finditer(code):
+                word, arg = m.group(1), m.group(2)
+                if word == 'namespace':
+                    stack.append([c for c in split_name(arg) if c != '_root_'])
+                    full = [c for part in stack for c in part]
+                    for k in range(1, len(full) + 1):
+                        self.ns_reg['.'.join(full[:k])].add(mod)
+                elif word == 'end':
+                    if stack:
+                        stack.pop()
+                else:
+                    stack.append([])
+            found = SCOPED_RE.findall(code)
+            if found:
+                self.scoped_mods.append(mod)
+                for name in found:
+                    comps = [c for c in split_name(name.strip()) if c != '_root_']
+                    for k in range(1, len(comps) + 1):
+                        self.scoped_all.add('.'.join(comps[:k]))
+        # namespaces that compiling showed not to exist where a kept `open` names them
+        self.cut_open_names = collections.defaultdict(set)
+        for row in read_tsv(os.path.join(WS, 'tools', 'cut-opens.tsv'), 2):
+            self.cut_open_names[row[0]].add(row[1])
         self.warnings = []
         self.manifest = []
         self.cmd_log = []
@@ -641,7 +745,64 @@ class Extract:
             return True
         return n in self.kept_prefixes or n in self.ns_commands
 
-    def check_open(self, code, ends_in, ns, opens, module):
+    def visible_bits(self, module):
+        """Bitset, over the modules of the import graph, of the modules whose declarations `module`
+        sees: its imports and what they import publicly. A kept module sees the same kept modules in
+        the extract (make_headers keeps the levels)."""
+        if module not in self._visible:
+            g = self.graph
+            bits = 0
+            for imp, exp, al, meta in g.imports.get(module, ()):
+                if imp not in g.idx:
+                    continue
+                bits |= g.pub_closure(imp)
+                if al:
+                    for imp2, _, _, _ in g.imports.get(imp, ()):
+                        if imp2 in g.idx:
+                            bits |= g.pub_closure(imp2)
+            self._visible[module] = bits
+        return self._visible[module]
+
+    def ns_visible(self, n, module, local_ns):
+        """Whether `n` is a namespace in the environment of `module` in the extract at the place
+        reached: it exists outside the copy, or it is registered earlier in the module (`local_ns`) or
+        in a module that `module` sees."""
+        if self.namespaces.get(n) == '0':
+            return True
+        if n in local_ns:
+            return True
+        mods = self.ns_reg.get(n)
+        if not mods:
+            return False
+        vis = self.visible_bits(module)
+        idx = self.graph.idx
+        return any(m != module and m in idx and vis >> idx[m] & 1 for m in mods)
+
+    def drop_spans(self, t, it, spans, module):
+        """The text of the item with the renames applied and without the source ranges `spans` (and
+        the blanks before each)."""
+        pieces, pos = [], it.start
+        for a, b in sorted(spans):
+            a2 = a
+            while a2 > pos and t.text[a2 - 1] in ' \t':
+                a2 -= 1
+            pieces.append(self.rename_text(t, pos, a2, module))
+            pos = b
+        pieces.append(self.rename_text(t, pos, it.end, module))
+        return ''.join(pieces)
+
+    def learn_scoped(self):
+        """Cut once, keeping nothing of it, the modules that have `scoped[...]` commands: which of
+        these commands stay decides whether their namespaces exist in the extract (`ns_reg`)."""
+        import copy
+        fields = ('warnings', 'manifest', 'cmd_log', 'rename_misses', 'stats', 'applied', 'renamed_decls')
+        saved = {k: copy.copy(getattr(self, k)) for k in fields}
+        for mod in self.scoped_mods:
+            self.cut(mod)
+        for k, v in saved.items():
+            setattr(self, k, v)
+
+    def check_open(self, code, ends_in, ns, opens, module, local_ns=()):
         """The namespaces an `open` command opens, and those of them that exist in the whole
         copy but not in the extract."""
         body = code.strip()[len('open'):]
@@ -662,16 +823,105 @@ class Extract:
                     cands.append('.'.join(ns[:k] + [x]))
                 for o in local_opens:
                     cands.append(o + '.' + x)
-            in_full = [c for c in cands if c in self.namespaces or c in self.ns_commands]
-            in_extract = [c for c in in_full if self.ns_exists(c)]
+            in_full = [c for c in cands if c in self.namespaces or c in self.ns_commands
+                       or c in self.ns_reg or c in self.scoped_all]
+            in_extract = [c for c in in_full if self.ns_visible(c, module, local_ns)]
             names.append(x)
-            if in_full and not in_extract:
+            listed = x in self.cut_open_names.get(module, ()) or x in self.cut_open_names.get('*', ())
+            if listed or (in_full and not in_extract):
                 invalid.append(x)
             else:
                 local_opens.append(in_extract[0] if in_extract else x)
         return names, invalid
 
-    def rewrite_open(self, t, it, invalid):
+    def ns_new(self, comps):
+        """The components of the namespace `comps` under the renames, or None if no rename moves it."""
+        for o, n in self.renames:
+            if comps[:len(o)] == o:
+                new = n + comps[len(o):]
+                return new if new != comps else None
+        return None
+
+    def open_renames(self, t, it, code, ends_in, ns, opens, invalid, module):
+        """Register as edits the new names of the namespaces of an `open` command that the renames
+        move (a rename moves a declaration and everything below its name, so the namespace of that name
+        is the new one in the extract). A namespace that also exists outside what was moved stays
+        beside its new name, unless tools/cut-opens.tsv lists it as unknown in the module; with names
+        in brackets, or `hiding`, or `renaming`, the command opens one namespace, and the new one is
+        written. Returns the namespaces, as written, that got a new name."""
+        lead = len(code) - len(code.lstrip())
+        body_at = lead + len('open')
+        body = code[body_at:]
+        if ends_in:
+            body = body.rstrip()[:-2]
+        single = re.search(r'[()]|\bhiding\b|\brenaming\b', body) is not None
+        ns = [c for c in ns if c != '_root_']
+        local_opens = list(opens)
+        listed = self.cut_open_names.get(module, set()) | self.cut_open_names.get('*', set())
+        done = set()
+        for m in IDENT_RE.finditer(body):
+            x = m.group()
+            if x in ('scoped', 'hiding', 'renaming', '→', '->'):
+                continue
+            root = x.startswith('_root_.')
+            wc = split_name(x[len('_root_.'):] if root else x)
+            if root:
+                cands = [wc]
+            else:
+                cands = [ns[:k] + wc for k in range(len(ns), -1, -1)]
+                cands += [[c for c in split_name(o) if c != '_root_'] + wc for o in local_opens]
+            known = []
+            for c in cands:
+                name = join_name(c)
+                if c not in known and (name in self.namespaces or name in self.ns_commands
+                                       or name in self.ns_reg or name in self.scoped_all):
+                    known.append(c)
+            moved = [(c, self.ns_new(c)) for c in known]
+            moved = [(c, n) for c, n in moved if n is not None]
+            if moved and (x not in invalid or x in listed):
+                c, n = moved[0]
+                new_w = join_name(n[len(c) - len(wc):])
+                if new_w != join_name(wc):
+                    rep = ('_root_.' if root else '') + new_w
+                    stays = x not in listed and (len(known) > len(moved)
+                                                 or self.namespaces.get(join_name(c)) == '0')
+                    if single:
+                        # the names in brackets say which namespace is meant
+                        a, b = it.start, it.end
+                        under = [nm for p, nm, _ in self.refs if a <= p < b]
+                        if under and not any(nm.startswith(join_name(c) + '.') for nm in under):
+                            rep = None
+                        elif any(not nm.startswith(join_name(c) + '.') for nm in under):
+                            self.warnings.append(f'{module}:{it.line}: open of the renamed namespace {x} '
+                                                 f'also names declarations outside it')
+                    elif stays:
+                        rep = x + ' ' + rep
+                    if rep is not None:
+                        pos = it.start + body_at + m.start()
+                        self.edits[pos] = (pos + len(x), rep)
+                        self.applied[('open ' + x, rep)] += 1
+                        done.add(x)
+            if single:
+                break
+            local_opens.append(x)
+        return done
+
+    def notation_left_out(self, code, head, ns, opens, module, variables):
+        """The left-out declarations that the expansion of a notation names. Lean checks the names of
+        an expansion where the notation is declared, so such a notation cannot stay. A name that the
+        notation binds, or that a `variable` command of the file binds (`variables`), is no
+        declaration."""
+        if head not in NOTATION_WORDS or '=>' not in code:
+            return []
+        lhs, rhs = code.split('=>', 1)
+        bound = set(IDENT_RE.findall(lhs)) | variables
+        ids = []
+        for x in IDENT_RE.findall(rhs):
+            if x not in bound and x.split('.')[0] not in bound and x not in ids:
+                ids.append(x)
+        return self.names_dropped(ids, ns, opens, module)
+
+    def rewrite_open(self, t, it, invalid, module):
         """The `open` command without the namespaces in `invalid`; None if nothing is left."""
         text = t.text[it.start:it.end]
         code = t.code_text(it.start, it.end)
@@ -686,13 +936,7 @@ class Extract:
                      if m.group() not in invalid and m.group() not in ('open', 'scoped', 'in')]
         if not remaining:
             return None
-        out = text
-        for a, b in reversed(spans):
-            a2 = a
-            while a2 > 0 and out[a2 - 1] in ' \t':
-                a2 -= 1
-            out = out[:a2] + out[b:]
-        return out
+        return self.drop_spans(t, it, [(it.start + a, it.start + b) for a, b in spans], module)
 
     def names_dropped(self, ids, ns, opens, module):
         """The identifiers that resolve to left-out declarations of the copy (and, in
@@ -731,16 +975,27 @@ class Extract:
         text is not such a reference."""
         pre = ''
         w = written
+        suffix = ''
+        universes = re.search(r'\.\{[^{}]*\}$', w)
+        if universes:
+            w, suffix = w[:universes.start()], w[universes.start():]
         if w.startswith('@'):
             pre, w = '@', w[1:]
         if w.startswith('_root_.'):
             pre, w = pre + '_root_.', w[len('_root_.'):]
+        if w.startswith('.'):
+            pre, w = pre + '.', w[1:]
         wc = split_name(w)
         oc = split_name(re.sub(r'^_private\.(?:[^.]+\.)*?0\.', '', old))
         nc = split_name(re.sub(r'^_private\.(?:[^.]+\.)*?0\.', '', new))
-        if not wc or len(wc) > len(oc) or oc[-len(wc):] != wc:
+        if not wc:
             return None
-        return pre + join_name(nc[-len(wc):])
+        if len(wc) <= len(oc) and oc[-len(wc):] == wc:
+            return pre + join_name(nc[-len(wc):]) + suffix
+        # reached through an alias in another namespace: the last component is the constant's
+        if wc[-1] == oc[-1] and oc[:-1] == nc[:-1]:
+            return pre + join_name(wc[:-1] + [nc[-1]]) + suffix
+        return None
 
     def rename_edits(self, module, t):
         """The edits (start, end, replacement) that the renames make in the source text of
@@ -821,6 +1076,27 @@ class Extract:
                 self.texts[module] = Text(f.read())
         return self.texts[module]
 
+    @staticmethod
+    def header_comment_end(source_lines, at):
+        """The index after the comments and empty lines that start at line `at`, if an import follows
+        them; otherwise `at`."""
+        k = at
+        while k < len(source_lines):
+            stripped = source_lines[k].strip()
+            if stripped == '' or stripped.startswith('--'):
+                k += 1
+            elif stripped.startswith('/-') and not stripped.startswith(('/-!', '/--')):
+                while k < len(source_lines) and '-/' not in source_lines[k]:
+                    k += 1
+                k += 1
+            else:
+                break
+        if k < len(source_lines) and k > at:
+            stripped = source_lines[k].strip()
+            if IMPORT_RE.match(stripped) or IMPORT_HEAD_RE.match(stripped):
+                return k
+        return at
+
     def cut(self, module):
         src = os.path.join(self.args.source, mod_relpath(module))
         t = self.text_of(module)
@@ -830,13 +1106,31 @@ class Extract:
         header_end = 0
         header_lines = []
         pos = 0
-        for line in text.splitlines(keepends=True):
+        source_lines = text.splitlines(keepends=True)
+        at = 0
+        while at < len(source_lines):
+            line = source_lines[at]
             stripped = line.strip()
+            if (IMPORT_HEAD_RE.match(stripped) and at + 1 < len(source_lines)
+                    and MODULE_NAME_RE.match(source_lines[at + 1].strip())):
+                header_lines.append(line + source_lines[at + 1])
+                pos += len(line) + len(source_lines[at + 1])
+                header_end = pos
+                at += 2
+                continue
             if stripped == 'module' or IMPORT_RE.match(stripped) or stripped == '':
                 header_lines.append(line)
                 pos += len(line)
                 if stripped:
                     header_end = pos
+                at += 1
+                continue
+            after = self.header_comment_end(source_lines, at)
+            if after > at:
+                for comment_line in source_lines[at:after]:
+                    header_lines.append(comment_line)
+                    pos += len(comment_line)
+                at = after
                 continue
             break
         imports_here = [ln for ln in header_lines if IMPORT_RE.match(ln.strip())]
@@ -854,6 +1148,17 @@ class Extract:
         items = split_body(t, header_end, len(text), cmds, self.warnings, module)
         self.pending_misses = []
         self.edits = self.rename_edits(module, t)
+        # uses, in the text of this module, of constants of the copy that are left out
+        left_refs = sorted({(p, n) for p, n, m in self.refs
+                            if is_copy(m) and n in self.dropped_names and n not in self.kept_names})
+        left_pos = [p for p, _ in left_refs]
+        removed_stack = [{}]      # per scope: variable name -> True (removed) | False (bound again)
+
+        def var_removed(name):
+            for scope in reversed(removed_stack):
+                if name in scope:
+                    return scope[name]
+            return False
         # Classify
         ns_stack = []     # list of (kind, components, opens)
         opens_top = []
@@ -872,6 +1177,13 @@ class Extract:
             return res
 
         pending_open_in = []
+        local_ns = set()          # the namespaces registered so far in this module
+        variables = set()         # the names that the `variable` commands of this module bind
+        for it in items:
+            if it.kind == 'cmd':
+                cmd_code = t.code_text(it.start, it.end)
+                if re.match(r'variable\b', cmd_code.lstrip()):
+                    variables |= binder_names(cmd_code)
         for idx, it in enumerate(items):
             it.line = text.count('\n', 0, it.start) + 1
             if it.kind == 'trivia':
@@ -883,8 +1195,14 @@ class Extract:
                 if head in SYNTAX_WORDS:
                     it.kept = True
                     it.info = 'syntax'
+                    gone = self.notation_left_out(code, head, cur_ns(), cur_opens(), module, variables)
+                    if gone:
+                        it.kept = False
+                        it.info = 'notation, names left-out ' + ' '.join(gone)
                 elif head == 'mutual':
                     self.warnings.append(f'{module}:{it.line}: mutual block inside a range')
+                if it.kept:
+                    local_ns.update(name_prefixes(it.consts))
                 continue
             # non-declaration command
             w0 = words[0] if words else ''
@@ -893,6 +1211,7 @@ class Extract:
             ends_in = re.search(r'(^|\s)in$', code.rstrip()) is not None
             if ends_in:
                 it.prefix_of_next = True
+            attr_like = False
             if w0 == 'example' or head == 'example':
                 it.kept = False
                 it.info = 'example'
@@ -905,6 +1224,9 @@ class Extract:
                 if newc is not None:
                     self.ns_edit(t, it, words[1], join_name(newc))
                 ns_stack.append(('ns', comps, []))
+                full_ns = [c for c in cur_ns() if c != '_root_']
+                for k in range(1, len(full_ns) + 1):
+                    local_ns.add('.'.join(full_ns[:k]))
             elif head == 'section':
                 ns_stack.append(('sec', [], []))
             elif w0 == 'end':
@@ -917,15 +1239,38 @@ class Extract:
                 else:
                     self.warnings.append(f'{module}:{it.line}: unmatched end')
             elif w0 == 'open':
-                names, invalid = self.check_open(code, ends_in, cur_ns(), cur_opens(), module)
+                names, invalid = self.check_open(code, ends_in, cur_ns(), cur_opens(), module, local_ns)
+                moved_here = self.open_renames(t, it, code, ends_in, cur_ns(), cur_opens(), invalid, module)
+                invalid = [x for x in invalid if x not in moved_here]
                 if invalid:
                     it.info = 'open of namespaces not in the extract: ' + ' '.join(invalid)
-                    new_text = self.rewrite_open(t, it, invalid)
+                    new_text = self.rewrite_open(t, it, invalid, module)
                     if new_text is None:
                         it.kept = False
                     else:
                         it.rewrite = new_text
                     names = [x for x in names if x not in invalid]
+                else:
+                    paren = re.search(r'\(([^()]*)\)', code)
+                    if paren and not re.search(r'\bhiding\b|\brenaming\b', code):
+                        import bisect
+                        left_here = left_pos[bisect.bisect_left(left_pos, it.start):
+                                             bisect.bisect_left(left_pos, it.end)]
+                        base = it.start + paren.start(1)
+                        toks = [(base + m.start(), base + m.end())
+                                for m in IDENT_RE.finditer(paren.group(1))]
+                        opened = names[0] if names else ''
+                        by_text = set(self.names_dropped([opened + '.' + t.text[a:b] for a, b in toks],
+                                                         cur_ns(), cur_opens(), module))
+                        gone = [(a, b) for a, b in toks if any(a <= p < b for p in left_here)
+                                or opened + '.' + t.text[a:b] in by_text]
+                        if gone and len(gone) == len(toks):
+                            it.kept = False
+                            it.info = 'open of left-out declarations only'
+                        elif gone:
+                            it.rewrite = self.drop_spans(t, it, gone, module)
+                            it.info = ('open, left-out names taken out: '
+                                       + ' '.join(t.text[a:b] for a, b in gone))
                 if ends_in:
                     pending_open_in = names
                 else:
@@ -933,10 +1278,12 @@ class Extract:
                         ns_stack[-1][2].extend(names)
                     else:
                         opens_top.extend(names)
-            elif w0 == 'attribute' or w0 == 'export':
+            elif w0 == 'attribute' or w0 == 'export' or (w0 == 'scoped' and 'attribute' in words[1:3]):
+                attr_like = True
+                attr_toks = []
                 body = code.strip()
-                if w0 == 'attribute':
-                    k = body.find('[')
+                if w0 != 'export':
+                    k = body.find('[', body.find('attribute'))
                     depth = 0
                     j = k
                     for j in range(k, len(body)):
@@ -949,15 +1296,30 @@ class Extract:
                     rest = body[j + 1:]
                     if ends_in:
                         rest = rest.rstrip()[:-2]
-                    ids = IDENT_RE.findall(rest)
+                    rest_at = it.start + (len(code) - len(code.lstrip())) + j + 1
+                    attr_toks = [(m.group(), rest_at + m.start(), rest_at + m.end())
+                                 for m in IDENT_RE.finditer(rest)]
+                    ids = [x for x, _, _ in attr_toks]
                 else:
                     m = re.match(r'export\s+(\S+)\s*\(([^)]*)\)', body)
                     ids = [m.group(1) + '.' + x for x in m.group(2).split()] if m else []
+                    if m:
+                        base = it.start + (len(code) - len(code.lstrip())) + m.start(2)
+                        attr_toks = [(m.group(1) + '.' + w.group(), base + w.start(), base + w.end())
+                                     for w in re.finditer(r'\S+', m.group(2))]
                 hits = self.names_dropped(ids, cur_ns(), cur_opens() + pending_open_in, module)
-                if hits:
+                import bisect
+                left_here = left_pos[bisect.bisect_left(left_pos, it.start):bisect.bisect_left(left_pos, it.end)]
+                gone = [(a, b) for x, a, b in attr_toks if x in hits or any(a <= p < b for p in left_here)]
+                if gone and len(gone) < len(attr_toks):
+                    it.rewrite = self.drop_spans(t, it, gone, module)
+                    it.info = (('export' if w0 == 'export' else 'attribute')
+                               + ' command, left-out names taken out: '
+                               + ' '.join(t.text[a:b] for a, b in gone))
+                elif hits or gone:
                     it.kept = False
-                    it.info = 'names left-out ' + ' '.join(hits)
-                    if self.last_kept_hits:
+                    it.info = 'names left-out ' + ' '.join(hits or [t.text[a:b] for a, b in gone])
+                    if self.last_kept_hits and len(gone) < max(len(attr_toks), 1):
                         it.info += '; also names kept ' + ' '.join(self.last_kept_hits)
                         self.warnings.append(f'{module}:{it.line}: left-out attribute also names kept '
                                              + ' '.join(self.last_kept_hits))
@@ -969,6 +1331,54 @@ class Extract:
                 self.warnings.append(f'{module}:{it.line}: continuation outside a range: {w0}')
             else:
                 self.warnings.append(f'{module}:{it.line}: unknown command kept: {" ".join(words[:3])}')
+            if it.kind == 'cmd' and it.kept:
+                import bisect
+                named = left_refs[bisect.bisect_left(left_pos, it.start):bisect.bisect_left(left_pos, it.end)]
+                named_txt = ' '.join(sorted({n for _, n in named}))
+                if w0 == 'namespace' or head == 'section':
+                    removed_stack.append({})
+                elif w0 == 'end':
+                    if len(removed_stack) > 1:
+                        removed_stack.pop()
+                elif w0 == 'variable':
+                    new_text, ncut, gone, bound = self.cut_binders(t, it, [p for p, _ in named],
+                                                                   var_removed, module)
+                    for name in bound:
+                        if var_removed(name):
+                            removed_stack[-1][name] = False
+                    for name in gone:
+                        removed_stack[-1][name] = True
+                    if ncut:
+                        why = (('names left-out ' + named_txt) if named
+                               else 'listed in tools/cut-binders.tsv or mentions removed variables')
+                        if new_text is None:
+                            it.kept = False
+                            it.info = 'variable command, every binder removed: ' + why
+                        else:
+                            it.rewrite = new_text
+                            it.info = f'variable command, {ncut} binder(s) removed: ' + why
+                elif w0 in ('include', 'omit') and '[' not in code:
+                    ids = [x for x in IDENT_RE.findall(code.strip())[1:] if x != 'in']
+                    bad = [x for x in ids if var_removed(x)]
+                    if bad and len(bad) == len(ids):
+                        it.kept = False
+                        it.info = 'names only removed variables: ' + ' '.join(bad)
+                    elif bad:
+                        new_text = self.rename_text(t, it.start, it.end, module)
+                        for x in bad:
+                            new_text = re.sub(r'[ \t]*(?<![\w.])' + re.escape(x) + r'(?![\w.])', '', new_text)
+                        it.rewrite = new_text
+                        it.info = 'removed variables taken out: ' + ' '.join(bad)
+                elif named and not attr_like and w0 not in ('open', 'attribute', 'export'):
+                    it.kept = False
+                    it.info = 'names left-out ' + named_txt
+            if w0 == 'scoped' and it.kept:
+                scoped_ns = SCOPED_RE.match(code.strip())
+                if scoped_ns:
+                    comps = [c for c in split_name(scoped_ns.group(1).strip()) if c != '_root_']
+                    for k in range(1, len(comps) + 1):
+                        local_ns.add('.'.join(comps[:k]))
+                        self.ns_reg['.'.join(comps[:k])].add(module)
             if not ends_in:
                 pending_open_in = []
             if 'generates-kept' in it.info and not it.kept:
@@ -1026,6 +1436,9 @@ class Extract:
                 for name in main_names(it.consts):
                     manifest_row('kept' if it.kept else 'dropped', name)
                 self.stats['decl commands kept' if it.kept else 'decl commands dropped'] += 1
+                if not it.kept and it.info.startswith('notation, names left-out'):
+                    first = text[it.start:it.end].split('\n')[0][:100]
+                    self.cmd_log.append((mod_relpath(module), str(it.line), 'dropped', it.info, first))
             elif it.kind == 'cmd':
                 if not it.kept or it.rewrite is not None:
                     first = text[it.start:it.end].split('\n')[0][:100]
@@ -1219,7 +1632,14 @@ class Extract:
                     if not emitted_exp:
                         for imp in sorted(reduced):
                             lvl, meta = reduced[imp]
-                            out_lines.append(import_line(imp, lvl, meta) + '\n')
+                            if lvl == (True, True):
+                                # Lean has no `public import all`: the two levels are written apart
+                                for part in ((True, False), (False, True)):
+                                    if imp in direct and level_ge(direct[imp][0], part):
+                                        continue
+                                    out_lines.append(import_line(imp, part, meta) + '\n')
+                            else:
+                                out_lines.append(import_line(imp, lvl, meta) + '\n')
                         emitted_exp = True
                 elif kind == 'cut':
                     if not placed:
@@ -1253,6 +1673,71 @@ class Extract:
         if k >= 0:
             self.edits[k] = (k + len(written), new)
             self.applied[('namespace ' + written, new)] += 1
+
+    def cut_binders(self, t, it, positions, var_removed, module):
+        """For a `variable` command: take out the binder groups that use a left-out constant (a use at
+        one of `positions`) or mention a removed variable. Returns the new text (None if no group
+        stays), the number of groups taken out, the variables removed and the variables bound by the
+        groups that stay."""
+        a, b = it.start, it.end
+        code = t.code_text(a, b)
+        groups, depth, start = [], 0, None
+        for k, ch in enumerate(code):
+            if ch in '([{⦃':
+                if depth == 0:
+                    start = k
+                depth += 1
+            elif ch in ')]}⦄':
+                depth -= 1
+                if depth == 0 and start is not None:
+                    groups.append((start, k + 1))
+                    start = None
+        gone, bound, cut = set(), set(), []
+        for s, e in groups:
+            inner = code[s + 1:e - 1]
+            d, colon = 0, None
+            for k, ch in enumerate(inner):
+                if ch in '([{⦃⟨':
+                    d += 1
+                elif ch in ')]}⦄⟩':
+                    d -= 1
+                elif ch == ':' and d == 0 and inner[k + 1:k + 2] != '=':
+                    colon = k
+                    break
+            if colon is None:
+                names = [] if code[s] == '[' else IDENT_RE.findall(inner)
+                body = inner if code[s] == '[' else ''
+            else:
+                names = IDENT_RE.findall(inner[:colon])
+                body = inner[colon + 1:]
+            mentioned = {x.split('.')[0] for x in IDENT_RE.findall(body)}
+            hit = any(a + s <= p < a + e for p in positions)
+            listed = self.cut_binder_texts.get(module)
+            if listed and ' '.join(self.rename_text(t, a + s, a + e, module).split()) in listed:
+                hit = True
+            hit = hit or any(x in gone or (x not in bound and var_removed(x)) for x in mentioned)
+            if colon is None and code[s] != '[' and any(x in gone or var_removed(x) for x in names):
+                hit = True
+            if hit:
+                cut.append((s, e))
+                gone.update(names)
+                bound.difference_update(names)
+            else:
+                bound.update(names)
+                gone.difference_update(names)
+        if not cut:
+            return None, 0, gone, bound
+        if len(cut) == len(groups):
+            return None, len(cut), gone, bound
+        pieces, pos = [], a
+        for s, e in cut:
+            s_abs = a + s
+            while s_abs > pos and t.text[s_abs - 1] in ' \t':
+                s_abs -= 1
+            pieces.append(self.rename_text(t, pos, s_abs, module))
+            pos = a + e
+        pieces.append(self.rename_text(t, pos, b, module))
+        return ''.join(pieces), len(cut), gone, bound
 
     def rename_text(self, t, a, b, module):
         """The source text [a, b) with the renames applied."""
@@ -1368,6 +1853,7 @@ def main():
     if not args.skip_cone:
         run_cone(args)
     ex = Extract(args)
+    ex.learn_scoped()
     parts = {}
     for mod in ex.kept_mods:
         parts[mod] = ex.cut(mod)
