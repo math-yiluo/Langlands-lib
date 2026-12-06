@@ -7,10 +7,10 @@ name below is a proposal, and every statement is to be stated in the Library bef
 is proved. `GL_n(ℝ)`, `GL_n(ℂ)`, `U(p,q)` and the real points of the unitary
 similitude groups of Harris and Kottwitz are instances of the general notions, and the
 real-place statements of the unitary Shimura route listed in §5 are their first
-consumers.
+consumers; §5.10 adds a consumer for `GL_N(ℝ)` and `GL_N(ℂ)` outside that route.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with seven exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with eight exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -46,7 +46,15 @@ statements, `harrisNormOneDiscreteSeriesCoefficientReduction` and
 `Langlands.Analysis.Local.QuotientMeasure`, `Langlands.Representation.RealReductive.Basic`
 and `Langlands.Representation.RealReductive.LieAlgebra`, all checked at Library commit
 `add3df439886fbb095971fcab7846770edf09252`. Seventh, the items D13.4–S13.8 and B13.2 of
-WP13 and §5.9 refer to Library commit `3b4c0218943e9e3d7aafc4a481826438b3ce2388`.
+WP13 and §5.9 refer to Library commit `3b4c0218943e9e3d7aafc4a481826438b3ce2388`. Eighth,
+the Library declarations named in S2.10, S2.11, B12.8 and §5.10 were checked at Library
+commit `3b4c0218943e9e3d7aafc4a481826438b3ce2388`, except
+`Langlands.NormalizedIntertwining.Archimedean.BlockMatrixCoefficientStatement` (module
+`Langlands.Representation.NormalizedIntertwining.Archimedean.BlockMatrixCoefficients`),
+which that commit does not contain; the names `AnalyticMatrixCoefficientStatement`,
+`UnitaryGlobalizationStatement`, `blockMatrixCoefficient_of_general` and
+`unnormalizedAdjoint_of_blockMatrixCoefficient` there are proposals, like every other
+proposed name below.
 
 Summary of the decisions:
 
@@ -473,7 +481,8 @@ kind.
 *Scope.* Every definition of §4 is made for all `R`. The statements carry one of three
 scopes, written in each item of §4:
 
-- *general* (no hypothesis): S1.1–S1.3, S1.4 (o), S1.6–S1.8, S2.1–S2.3, S2.6, S5.1, S8.6;
+- *general* (no hypothesis): S1.1–S1.3, S1.4 (o), S1.6–S1.8, S2.1–S2.3, S2.6, S2.10,
+  S2.11, S5.1, S8.6;
 - *inner type* (`hR : R.IsInnerType`): S1.4 (i)–(ii) and the definition D1.8, S1.5, S1.5′, S2.4 (the infinitesimal
   character; the central character needs no hypothesis), S2.4′, S2.5, S2.8, S5.1′,
   S5.2, S5.3,
@@ -1653,6 +1662,133 @@ earlier items and the Library or Mathlib declarations it uses.
   form records the action of the whole maximal compact subgroup `K` of `normOne σ`,
   including its elements of multiplier `-1`, which `K_∞` omits. This is why the direct
   route in §5.1 needs no twist; §5.1 compares the two routes.
+- S2.10 `AnalyticMatrixCoefficientStatement` (scope *general*): matrix coefficients of
+  smooth `K`-finite, `Z(𝔤_ℂ)`-finite vectors are real analytic and are determined by the
+  `(𝔤, K)`-action. Let `(π, V)` be a `FrechetRepresentation` of `G` (D4.1) and `v` a
+  vector of `smoothVectorsFrechet R π` (D4.2) that is `K`-finite and whose span under
+  `R.envelopingCenter` (D1.4, acting by iterated derivatives) is finite-dimensional.
+  (a) *Analyticity.* For every continuous linear functional `λ` on `V` and every
+  `x ∈ G`, the function `Y ↦ λ(π(x · R.exp Y) v)` on `R.lieAlgebra` is real analytic at
+  `0` (Mathlib `AnalyticAt ℝ`). (b) *Determination.* Let `(π', V')` be a second
+  `FrechetRepresentation`, `X` a subspace of `V` of vectors as above that is stable under
+  `π(K)` and the derivatives `dπ(Y)`, `Y ∈ 𝔤`, and `T` a linear map from `X` to the smooth
+  `K`-finite vectors of `π'` intertwining the actions of `K` and of `𝔤`. Let `λ`, `λ'` be
+  continuous linear functionals on `V`, `V'` with `λ(π(k) w) = λ'(π'(k) T w)` for all
+  `k ∈ K` and `w ∈ X`. Then `λ(π(x) w) = λ'(π'(x) T w)` for all `x ∈ G` and `w ∈ X`.
+  In particular the coefficients `x ↦ λ(π(x) w)` with `w` in the Harish-Chandra module
+  of an admissible `π` are determined by that module and by the restrictions of the
+  functionals `λ ∘ π(k)` to it, whatever the completion. *Proof outline.* (a) `f(x) =
+  λ(π(x) v)` is smooth, with right derivatives `λ(π(x) dπ(D) v)`, `D ∈ U(𝔤)`. Let `C`
+  be the Casimir element of a nondegenerate invariant form `B` on `𝔤`, `C_K` that of
+  `𝔨`, and `Δ = C − 2C_K`, the sum of the squares of a basis of `𝔤` orthonormal for
+  `−B(·, θ·)`. `C` is central and `C_K` acts on the finite-dimensional span of `π(K) v`,
+  so `ℂ[Δ] v` is finite-dimensional and `p(Δ) f = 0` for a monic polynomial `p`. In
+  exponential coordinates `p(Δ)` is an elliptic operator with analytic coefficients, so
+  `f` is real analytic (analytic elliptic regularity). (b) `T` intertwines `U(𝔤)`, so
+  `T w` again satisfies the hypotheses, and both sides are real analytic on `G` by (a).
+  At `k ∈ K` their derivatives along `D ∈ U(𝔤)` are `λ(π(k) dπ(D) w)` and
+  `λ'(π'(k) dπ'(D) T w) = λ'(π'(k) T dπ(D) w)`, equal by hypothesis since `dπ(D) w ∈ X`.
+  So the two sides agree on the component `k G⁰`, and `G = K G⁰` (S1.2). Inputs: D1.3–D1.5,
+  D4.1–D4.3, S1.2, Mathlib `AnalyticAt`, Library
+  `Langlands.Analysis.scalarEllipticAnalyticity` (module
+  `Langlands.Analysis.ScalarEllipticAnalyticityProof`). Source: Wallach 1988, 3.4.9,
+  printed p. 85 (stated for Hilbert representations; the proof uses only the coefficient
+  `c_{v,w}` and the equation `p(Δ) c_{v,w} = 0`, so it applies to every continuous
+  functional on a Fréchet carrier), and Theorem 3.4.11 with its proof, printed pp. 85–86
+  (infinitesimal equivalence determines the coefficients, through `G = K G⁰`). *Overlap.*
+  For `GL_n` the analytic step is in the Library in two forms, for functions and for
+  normed carriers. `Langlands.Global.ArchimedeanGL.jointFiniteAnalyticity :
+  JointFiniteAnalyticityStatement K n` (module
+  `Langlands.Global.ArchimedeanJointFiniteAnalyticityProof`): a smooth function on the
+  archimedean `GL_n` of a number field `K` whose joint orbit under the centre of the
+  enveloping algebra and the compact Lie algebra is finite-dimensional is real analytic.
+  `Langlands.Archimedean.MixedOrbit.analyticOnNhd_orbitCoefficient` and
+  `orbitCoefficient_eq_zero_of_stable` (module
+  `Langlands.Representation.Archimedean.MixedOrbitCoefficient`): (a), and the vanishing on
+  a component behind (b), for Banach representations of the mixed archimedean matrix
+  model and vectors annihilated by a monic polynomial in the Cartan square sum. They do
+  not treat Fréchet carriers or general `R`. *Consumer.* B12.8 applies (b) to the right
+  regular representation on continuous functions and to the unitary representation of
+  S2.11.
+- S2.11 `UnitaryGlobalizationStatement` (scope *general*): Harish-Chandra's theorem
+  that an infinitesimally unitary admissible module is the Harish-Chandra module of a
+  unitary representation. Let `(ρ, π)` be a `(𝔤, K)`-module of `R.harishChandraPair`
+  (`R.IsGKModule ρ π`, D1.5) that is admissible (`IsAdmissibleGKModule ρ`) and finitely
+  generated (some finite set lies in no proper subspace stable under `ρ(K)` and
+  `π(𝔤_ℂ)`), and `b : Langlands.InvariantPositiveForm ρ` a positive definite
+  `K`-invariant Hermitian form with `b(π(Y) v, w) + b(v, π(Y) w) = 0` for `Y ∈ 𝔤`, the
+  witness of `R.harishChandraPair.IsUnitarizable ρ π`. (a) *Existence.* There are a
+  `HilbertRepresentation` `Π` of `G` with `IsUnitary Π` and a linear isomorphism `e` of
+  `V` onto the space of `R.harishChandraModule Π` (D4.3) intertwining the actions of `K`
+  and of `𝔤_ℂ`, with `⟪e v, e w⟫ = b(v, w)`. (b) *Uniqueness.* For two such pairs
+  `(Π₁, e₁)`, `(Π₂, e₂)` there is a unitary `G`-equivariant isomorphism `U` of the two
+  Hilbert spaces with `U ∘ e₁ = e₂`. For irreducible `V` two invariant positive forms are
+  proportional (Schur's lemma for irreducible `(𝔤, K)`-modules, Wallach 1988, 3.3.2,
+  p. 80), so `Π` is then unique up to unitary equivalence. *Proof outline.* (a)
+  Wallach's proof for connected `G` (6.A.4.2, p. 221): `V` has finite length, and a
+  submodule and its `b`-orthogonal complement split it, so one may assume `V`
+  irreducible; then the Casimir operator acts by a scalar, as Lemma 6.A.4.1 (p. 220)
+  requires. By Casselman's theorem `V` has a Hilbert
+  realization `(π₁, H₁)` (Wallach 1988, Proposition 4.2.3 and Corollary 4.2.4, p. 113: an
+  embedding into a principal series, the Jacquet-module argument of the route of S5.3,
+  followed by the closure); with the norm of `b` the series `A(Y) v = ∑ Y^n v / n!`
+  converges on `V` for small `Y` (Lemma 6.A.4.1), the operators `A(Y)` preserve `b` by
+  the analyticity of S2.10 (a), extend to unitary operators of the completion `H` of
+  `(V, b)`, and with the unitary extension of `ρ` they define `Π`. The passage from `G⁰`:
+  apply the connected case to `G⁰`, whose maximal compact subgroup is `K⁰ = K ∩ G⁰`
+  (S1.2), to `V` as a `(𝔤, K⁰)`-module, finitely generated and admissible by Wallach
+  1988, 4.2.7, p. 114; then set `Π(k g₀) = ρ̄(k) Π⁰(g₀)` on `G = K G⁰`, with `ρ̄` the
+  unitary extension of `ρ` to `H`. This is well defined and multiplicative once
+  `ρ̄(k) Π⁰(g₀) ρ̄(k)⁻¹ = Π⁰(k g₀ k⁻¹)`; both sides are unitary representations of `G⁰`
+  that agree on `K⁰` and differentiate on `V` to the same action, since
+  `ρ(k) π(Y) ρ(k)⁻¹ = π(Ad(k) Y)`, so they are equal by S2.10 (b) for `G⁰`. (b) The
+  closure `U` of `e₂ ∘ e₁⁻¹` is unitary, since both `e_i` are isometric for `b` with
+  dense image (`K`-finite vectors are dense), and `K`-equivariant; S2.10 (b) applied to
+  `Π₁`, `Π₂`, `T = e₂ ∘ e₁⁻¹` and the functionals `⟨e₂ w, U ·⟩`, `⟨e₂ w, ·⟩` gives
+  `U Π₁(x) = Π₂(x) U` on `e₁ V`, hence everywhere. Inputs: D1.5, D4.1, D4.3, S1.2, S2.3,
+  S2.10; for the Hilbert realization D6.1–D6.2, S5.2 and the embedding of the route of
+  S5.3; Library `Langlands.InvariantPositiveForm` (module
+  `Langlands.Representation.Unitary.Basic`),
+  `Langlands.Archimedean.HarishChandraPair.IsUnitarizable`, `IsAdmissibleGKModule`.
+  *Order.* The statement uses only the definitions of WP1 and WP4; its proof uses the
+  principal series of WP6, so it is proved after WP6. Source: Wallach 1988, Lemma 6.A.4.1
+  and Theorem 6.A.4.2, printed pp. 220–224 (for connected `G`); Proposition 4.2.3,
+  Corollary 4.2.4 and 4.2.5, p. 113 (Hilbert realizations); Theorem 3.4.11, pp. 85–86
+  (uniqueness); Harish-Chandra 1953, Theorem 8, p. 231, and Theorem 9, p. 233 (the
+  original, for quasi-simple irreducible Banach representations of connected semisimple
+  groups). *Overlap.* For the `GL_n(ℝ)` instance the Hilbert realization is in the Library:
+  `Langlands.Archimedean.realHilbertGlobalization : RealHilbertGlobalizationStatement`
+  (module `Langlands.Representation.Archimedean.RealHilbertGlobalizationProof`) realizes
+  every irreducible admissible `(𝔤𝔩_(r+1)(ℝ), O(r+1))`-module as the compact-finite smooth
+  vectors of an irreducible admissible Hilbert representation;
+  `ComplexHilbertGlobalizationStatement` (module
+  `Langlands.Representation.Archimedean.HilbertGlobalizationStatement`) states the same
+  for `GL_(r+1)(ℂ)`, and the Library does not prove it. Neither gives a unitary
+  realization. *The Casselman–Wallach extension.*
+  `Langlands.Archimedean.realSmoothCasselmanWallachExtension :
+  RealSmoothCasselmanWallachExtensionStatement` (module
+  `Langlands.Representation.Archimedean.SmoothCasselmanWallachProof`) gives, for
+  `GL_(r+1)(ℝ)`: if an irreducible admissible module `V` is identified with all
+  compact-finite smooth vectors of a jointly continuous representation `R₁` on a complex
+  Banach space, then every `(𝔤, K)`-map from `V` into the smooth vectors of a second such
+  representation `R₂` extends to a continuous `G`-equivariant map of the smooth carriers.
+  With `R₁` the unitary representation of (a) this would compare it with any Banach
+  realization `R₂`. It is not enough for the function realizations
+  `Langlands.NormalizedIntertwining.Archimedean.Block` of §5.10: a block is a space of
+  smooth functions of moderate growth with right translation and no topology, and a
+  Banach `R₂` containing its `K`-finite functions as smooth vectors would need one growth
+  exponent for all of them, which the block's `moderateGrowth` field (one exponent for
+  each function) does not provide; and it says nothing for `GL_n(ℂ)`. B12.8 needs no
+  such extension. For a block with admissible `K`-finite module `X`, the form `b(u, ·)`
+  restricted to `X` factors through the `K`-isotypic projection `E_τ` of the types `τ`
+  of `u`, and `E_τ X` is finite-dimensional, so `b(u, w) = ∑_j a_j (E_τ w)(y_j)` for
+  finitely many points `y_j`. That is an integral of `w` over the finitely many orbits
+  `y_j K`, a continuous functional on continuous functions, and it is defined on every
+  translate `R(x) w`. S2.10 (b) identifies its values on translates with the unitary
+  coefficients `⟨u, Π(x) w⟩` (forms conjugate-linear in the first argument). The projection is also defined on the translates
+  themselves: `E_τ (R(x) w) ∈ X` for `w ∈ X`, by the analyticity of S2.10 (a) on `G⁰`
+  (the derivatives at `1` are `E_τ (R(D) w) ∈ E_τ X`) and `G = G⁰ K`, though B12.8 does not
+  use this.
 - S2.9 `GeneralLinearHarishChandraModuleBridgeStatement` — `Bridge.GeneralLinear`
   (scope *general*, instance `ℝ`): for `glReal (r + 1)` and a representation satisfying
   `Langlands.Archimedean.IsIrreducibleAdmissibleHilbertRepresentation ℝ (r + 1)`, the
@@ -3482,6 +3618,22 @@ each of them.
   `Langlands.Shimura.KottwitzReal.HarrisCommonBasicTraceExpansionStatement` (§5.7). It serves
   both `HarrisBiFiniteBasicTraceExpansionDataStatement` and
   `HarrisCompactBasicTraceExpansionStatement`.
+- B12.8 `blockMatrixCoefficient_of_general` — `Bridge.GeneralLinear`: proves
+  `Langlands.NormalizedIntertwining.Archimedean.BlockMatrixCoefficientStatement` (module
+  `Langlands.Representation.NormalizedIntertwining.Archimedean.BlockMatrixCoefficients`,
+  beside its consumer, §5.10) for `GL_n(ℝ)` and `GL_n(ℂ)`. For a block `b` with
+  irreducible admissible `K`-finite module `X` and invariant positive form `h`: the
+  block's actions of `K` and of `ℂ ⊗_ℝ 𝔤𝔩_n(F)` on `X` form an `R.IsGKModule` for
+  `R = glReal n` or `glComplex n` (D3.1); S2.11 (a) gives a unitary `Π` and an isometric
+  `e : X → Π_K`; the orbit kernel of `h(u, ·)` comes from admissibility and the
+  isotypic projection (end of S2.11); and S2.10 (b), applied to the right regular
+  representation of `G` on continuous functions with the compact-open topology (a
+  Fréchet space, `G` being σ-compact), with the orbit functional, and to `Π` with
+  `⟨e u, ·⟩`, identifies the orbit coefficients with `⟨e u, Π(x) e v⟩`, whence the
+  symmetry and the bound. Inputs: D3.1, D4.1–D4.3, S2.10, S2.11, the identification of
+  the `GL_n` pairs with `R.harishChandraPair` (as in S2.9, for `ℝ` and `ℂ`), Library
+  `Langlands.NormalizedIntertwining.Archimedean.Block`, `Langlands.InvariantPositiveForm`
+  (§5.10).
 
 ### WP13. The regular set, characters on it, and orbital integrals
 
@@ -4319,6 +4471,72 @@ derivative along the collision directions at `0` is the one of Shelstad's Lemma 
   matching of stable classes, measures and signs, and Leibniz's rule for the collision
   product.
 
+### 5.10 `Langlands.NormalizedIntertwining.Archimedean.UnnormalizedAdjointStatement`
+
+Module `Langlands.Representation.NormalizedIntertwining.Archimedean.AdjointInputs`. This
+consumer concerns `GL_N(ℝ)` and `GL_N(ℂ)`; the Harris notation and the two facts at the
+head of this section do not apply to it. For a block shape `N = N_1 + ⋯ + N_m`,
+irreducible admissible blocks `π_i` (`Langlands.NormalizedIntertwining.Archimedean.Block`:
+spaces of smooth functions of moderate growth on `GL_{N_i}(F)` under right translation)
+with positive definite `K`-invariant forms `h_i` on their `K`-finite functions, skew
+under `𝔤𝔩_{N_i}(F)`, and a permutation `σ`, it asks for the adjoint identity of the
+unnormalized intertwining integrals behind Mœglin–Waldspurger 1989, §I.1 (4), p. 607
+(stated there for the normalized operators), on a cone `c < Re(s_i − s_j)`,
+`(i, j) ∈ inv(σ)`: `∫_K H(g(k), (A f)(k)) dk = ∫_K H₀((A' g)(k), f(t k)) dk` for the
+intertwining integrals `A` of `σ` at `s` and `A'` of `σ⁻¹` at `−σs̄`, and `K`-finite `f`,
+`g` such that, at every point of `K`, the values (slices) of `f`, `g`, `A f` and `A' g` lie
+in the algebraic tensor products of the `K`-finite functions of the blocks
+(`kFiniteLeviProduct`). Here `t = w_{σ⁻¹} w_σ` is the product of the Weyl representatives (`weylRepresentative`)
+of `σ⁻¹` for the shape `σB` and of `σ` for `B`. Forms are conjugate-linear in the first argument.
+
+- *Why the general results are needed.* The forms `h_i` are given only on `K`-finite
+  functions, and `H`, `H₀` only on products of them. `(A f)(k)` is the pointwise integral
+  over `N_σ` of the values of `f` at `w_σ⁻¹ n(x) k`, which are Levi translates of
+  `K`-finite vectors and need not be `K`-finite (they are when the blocks are
+  finite-dimensional, for instance characters). The left
+  side pairs `g(k)` with integrals of vectors on which no `h_i` is defined, so a proof
+  needs the matrix coefficients of the blocks at arbitrary Levi elements, with the
+  symmetry and the bound of a unitary representation. Over a non-archimedean field the
+  blocks are smooth representations with group-invariant forms, and
+  `Langlands.NormalizedIntertwining.unnormalizedAdjoint` (module
+  `Langlands.Representation.NormalizedIntertwining.UnnormalizedAdjointProof`) needs no
+  such input.
+- *Bridge statement.* `BlockMatrixCoefficientStatement` (module
+  `Langlands.Representation.NormalizedIntertwining.Archimedean.BlockMatrixCoefficients`),
+  for `F = ℝ` and `ℂ`. For a Haar measure on `K` and a finitely supported family `θ` of
+  continuous functions on `K` indexed by the points of `GL_n(F)`, let
+  `Λ_θ(φ) = ∑_y ∫_K θ_y(k) φ(y k) dk`, an integral over finitely many orbits `y K`. For
+  every irreducible admissible block `b` of `GL_n(F)` with a form `h` as above and every
+  Haar measure on `K`: (i) for every `K`-finite `u` there is `θ` with `h(u, v) = Λ_θ(v)`
+  for every `K`-finite `v`; (ii) for `K`-finite `u`, `v`, any `θ_u`, `θ_v` as in (i) and
+  every `x ∈ GL_n(F)`, `Λ_{θ_u}(R(x) v) = conj Λ_{θ_v}(R(x⁻¹) u)`; (iii)
+  `|Λ_{θ_u}(R(x) v)| ≤ ‖u‖ ‖v‖` for the norms of `h`. (i) uses only admissibility (end
+  of S2.11); (ii) and (iii) say that `Λ_{θ_u}(R(x) v)` is the coefficient
+  `⟨e u, Π(x) e v⟩` of the unitary representation `Π` of S2.11, which is B12.8.
+- *Reduction.* `unnormalizedAdjoint_of_blockMatrixCoefficient :
+  BlockMatrixCoefficientStatement → UnnormalizedAdjointStatement` (module
+  `Langlands.Representation.NormalizedIntertwining.Archimedean.UnnormalizedAdjointReduction`,
+  a proposal; Library commit `3b4c0218943e9e3d7aafc4a481826438b3ce2388` does not contain it).
+  By (i), multiplied over the blocks, `H(g(k), ·)` agrees on `kFiniteLeviProduct` with an
+  orbit functional on the Levi subgroup; it may be applied to `(A f)(k)` because the
+  consumer assumes that this value lies in `kFiniteLeviProduct`. Exchanging it with the integral over `N_σ` needs only the integrability given
+  by the consumer: the integrand involves `f` at right `K`-translates, and the right
+  `K`-translates of the `K`-finite `f` span a finite-dimensional space of functions whose
+  intertwining integrals converge. This writes the left side as
+  `∫_K ∫_{N_σ} Ψ(w_σ⁻¹ n(x) k) dx dk`, with `Ψ(z)` the coefficient pairing of the value
+  of `g` at `w_σ z` with the value of `f` at `z`, defined through Iwasawa decompositions
+  and well defined by (ii). With `H₀(a, b) = conj H₀(b, a)` on `K`-finite products, (ii)
+  also writes the right side as the reverse iterated integral of the same `Ψ`. `Ψ` is
+  left covariant under the common Levi subgroup and invariant under the common radical of
+  the two parabolic subgroups, and (iii) bounds it by the product of the two inducing
+  characters, so both iterated integrals converge on a cone whose constant does not depend
+  on `f` and `g`; the growth exponent of an individual `K`-finite function would. An
+  archimedean exchange lemma for such functions, the counterpart of
+  `Langlands.NormalizedIntertwining.integral_exchange_weylCoordinates` (module
+  `Langlands.Representation.NormalizedIntertwining.WeylCovariantExchange`, for
+  non-archimedean `F`, where `K` is open), equates the two iterated integrals.
+- *General results consumed.* S2.10 and S2.11, through B12.8.
+
 ## 6. Real rank one
 
 For `n ≥ 2` the real points of the derived group of the similitude group are
@@ -4510,8 +4728,11 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   representations); Theorem 3.5.6, pp. 87–91 (for connected `G`); 4.1.1, p. 108;
   4.1.4–4.1.5, pp. 110–111 (the Jacquet module); Theorem 4.2.1, p. 112; 4.2.2 and
   Proposition 4.2.3, pp. 112–113 (the subrepresentation theorem for every real
-  reductive group); Theorem 5.5.6, p. 155 (finitely many irreducible `(𝔤, K)`-modules
-  with a given infinitesimal character).
+  reductive group); Corollary 4.2.4 and 4.2.5, p. 113 (Hilbert realizations); 4.2.7,
+  p. 114; Theorem 5.5.6, p. 155 (finitely many irreducible `(𝔤, K)`-modules
+  with a given infinitesimal character); Lemma 6.A.4.1 and Theorem 6.A.4.2,
+  pp. 220–224 (Harish-Chandra's theorem on infinitesimally unitary modules, for
+  connected `G`).
 - L. Clozel and P. Delorme, *Le théorème de Paley-Wiener invariant pour les groupes de
   Lie réductifs II*, Ann. Sci. ÉNS 23 (1990), `clozel-delorme-1990-invariant-paley-wiener-II` (SHA-256 `dd70f4069fdeec6fc31e44557f239080f5c169743dc8aa2de5b69659da594432`)
   (PDF page = printed page − 191): introduction, pp. 193–195 (the hypothesis
@@ -4540,6 +4761,15 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   quotient `J(V) = I₀(V)/I₁(V)` and Lemma 3.13 (p. 52), Lemma 3.14 (pp. 52–53),
   Lemma 4.2 (p. 58); packets of complex groups are single classes (pp. 1–2); the
   conditions (i)–(vi) on the packets `Π_φ` (pp. 27–28).
+- Harish-Chandra, *Representations of a semisimple Lie group on a Banach space I*,
+  Trans. Amer. Math. Soc. 75 (1953), 185–243,
+  `provided-3653f29ecd116fbb8becf37a078787d768f76f5b4bc4b075c85b5b9647628636` (SHA-256
+  `c18c739a9344ee9d3860d6683ebf78997c7e0e3588d3156ece27491793cfa2d1`) (PDF page = printed
+  page − 184): Theorem 8, p. 231; Theorem 9, p. 233.
+- C. Mœglin and J.-L. Waldspurger, *Le spectre résiduel de GL(n)*, Ann. Sci. ÉNS (4) 22
+  (1989), 605–674, `moeglin-waldspurger-1989-residual-spectrum` (SHA-256
+  `a46e3549d05d2cd39f396ef326840f4484f3935ff3daa17e6339091962de9e94`) (PDF page = printed
+  page − 603): §I.1 (4), p. 607.
 - Harish-Chandra, *Discrete series for semisimple Lie groups II*, Acta Math. 116
   (1966), `harish-chandra-1966-discrete-series-ii` (SHA-256 `3ad72529bddbfe96e537bc3f49df6aa3223169c2abbe265d858c32c48545f3d9`) (PDF page = printed page): §1, pp. 2–4; Theorems 5
   and 6, p. 32; Lemma 26, pp. 35–36; Lemma 28, p. 37; Theorem 7 and its Corollary,
