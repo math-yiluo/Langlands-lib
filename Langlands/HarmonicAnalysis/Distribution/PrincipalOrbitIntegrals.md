@@ -29,6 +29,13 @@ product measure comparison transports this integrable function to
 ambient quotient give both the ambient integrability and the equality
 of integrals.
 
+For a measurable set \(C\subseteq T\backslash H\),
+`principalOrbitIntegral_restrict_eq` restricts the integral defining
+\(f(Sg)\) to the preimage of \(C\) in \(H\). The resulting integral
+over \(S\backslash G\) equals the integral of the first-coordinate
+average over \(C\). In the product calculation this restriction
+inserts the indicator of \(G\times C\) into the product integrand.
+
 This supplies the transfer of orbital integrals used in semisimple
 descent. Harish-Chandra, *Admissible invariant distributions on reductive
 p-adic groups* (AMS, 1999), Lemma 3.9, printed pp. 23–25, compares the

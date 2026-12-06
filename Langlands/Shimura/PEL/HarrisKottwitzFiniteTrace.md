@@ -13,8 +13,17 @@ The finite translation span has continuous coefficients since finitely
 many evaluations recover its coordinates. Admissibility makes the
 space of intertwiners finite-dimensional. Evaluation on the original
 test gives a finite-dimensional subspace containing the operator's
-image. Factoring through its identity operator proves the trace-class
-claim.
+image. Factoring through that subspace proves the trace-class claim.
+
+For a fixed continuous left-finite function \(b\), the same argument gives
+a single finite-dimensional image subspace for all tests of the form
+\(\eta b\) with \(\eta\) left invariant under \(K_\infty\). Multiplication by
+\(\eta\) is equivariant and carries the orbit span of \(b\) into the orbit
+span of the test. Integrating the translates against a fixed vector gives
+an intertwiner from the orbit span of \(b\). The common subspace is the image
+of evaluation at \(b\) on this finite-dimensional intertwiner space.
+Every vector in this subspace is \(K_\infty\)-finite because the intertwiners
+have finite-dimensional invariant images.
 
 This supplies trace-class membership for left-finite tests in the
 trace condition of R. Kottwitz, *On the λ-adic representations associated

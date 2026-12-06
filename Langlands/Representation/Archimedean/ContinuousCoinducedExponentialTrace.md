@@ -1,0 +1,9 @@
+# Traces of integrated exponential twists in the compact picture
+
+Use the integrated compact picture on a Hausdorff group \(G=PK\) with \(P\) closed and \(K\) compact. The inducing action on the finite-dimensional complex normed space \(V\) is jointly continuous, and the continuous relative coordinate homomorphism on \(P\) vanishes on \(P\cap K\). The measure on \(G\) is left invariant and finite on compact subsets, with the Borel measurable structure and measurable multiplication. Let \(f\) be a continuous compactly supported test function whose left \(K\)-translates span a finite-dimensional subspace \(S\) of \(C(G,\mathbb C)\).
+
+Write \(L_k f(g)=f(k^{-1}g)\). The map \(k\mapsto L_kf\) is continuous into \(S\) with the topology induced from the compact-open topology. Every complex linear map \(\lambda:S\to V\) is continuous, so \(k\mapsto\lambda(L_kf)\) is a continuous \(V\)-valued function. `compactTranslateRange` is the image in \(C(K,V)\) of the linear assignment \(\lambda\mapsto[k\mapsto\lambda(L_kf)]\). This image is finite-dimensional since \(S\) and \(V\) are finite-dimensional.
+
+At each \(g\), the translated amplitude has this form by taking \(\lambda(t)=t(g)(A_0(g)w)(1)\). The amplitude multiplied by the scalar exponential still belongs to the same subspace. A continuous projection onto the subspace commutes with the Bochner integral, so the integrated operator also takes values there. Its image is therefore contained in the intersection of this subspace with the common compact section space.
+
+`coinducedExponentialTwistTrace` is the algebraic trace on this finite-dimensional intersection. To prove that it is entire, the proof chooses a basis and a continuous projection from \(C(K,V)\) onto the intersection. The diagonal coefficients are compositions of the entire integrated orbits with the projection and the continuous basis coordinate maps. Their finite sum is the trace.

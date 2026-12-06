@@ -15,7 +15,7 @@ an intertwiner and fixes intertwiners. On columns from the algebraic carrier,
 all conjugate values lie in the image of a finite sum of original orbit spans.
 This subspace is finite-dimensional and closed, so the average still takes
 values in the carrier. For each test vector the average depends continuously
-on the columns by the bounded scalar-weighted orbit integrals. The image of
+on the columns by joint continuity and integration over the compact group. The image of
 the space of original intertwiners in the column space is finite-dimensional
 by admissibility and therefore closed. Column density puts the average of
 every map in that image, including each map fixed by averaging.
@@ -28,7 +28,14 @@ continuity of the orbit maps. Its inclusion is an intertwiner, so it lifts to
 the original carrier and gives a preimage for the original vector. Equivariance
 ensures that all images of original vectors are compact-finite.
 
-This internal result uses the Library's compact probability Haar measure,
-weighted isometric integral, algebraic compact finiteness and admissibility.
-It applies to the compact subgroup of a local Hilbert realization once stability
-of that realization under the local group has been established.
+`compactFiniteEquiv_of_dense` identifies the compact-finite parts of two
+jointly continuous Banach representations under a continuous equivariant
+injection with dense image and admissible source. For columns from the source,
+form the average in the source Banach space and commute the injection with
+the integral. The same closed-image argument lifts compact intertwiners.
+An equivariant injection reflects finite-dimensionality of the orbit span,
+so each recovered preimage belongs to the source compact-finite part.
+
+These are consequences of probability Haar averaging on a compact group and
+the finite-dimensional intertwiner criterion for admissibility. The Banach
+comparison applies to a compact section model and its Hilbert realization.

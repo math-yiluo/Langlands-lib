@@ -22,7 +22,7 @@ universe uK
 /-- Strictly upper entry positions of a square matrix. -/
 abbrev UpperEntryPair (d : ℕ) := (singletons d).UpperPair
 
-variable {K : Type uK} [Field K] [TopologicalSpace K] [IsTopologicalRing K]
+variable {K : Type uK} [CommRing K] [TopologicalSpace K] [IsTopologicalRing K]
 
 private def oneEntryHomeomorph : Matrix (Fin 1) (Fin 1) K ≃ₜ K :=
   (Homeomorph.piUnique (fun _ : Fin 1 => Fin 1 → K)).trans
@@ -81,7 +81,8 @@ instance upperEntryProductMeasure_isAddHaar (ν : AdditiveHaarMeasure K)
   inferInstanceAs (Measure.pi (fun _ : UpperEntryPair d => ν.measure)).IsAddHaarMeasure
 
 omit [MeasurableSpace K] [BorelSpace K] [SecondCountableTopology K] in
-private theorem coordinateCorrection_depends {d : ℕ} (a : upperUnipotent d K)
+/-- The change to an entry under left translation uses only entries nearer the diagonal. -/
+theorem upperEntryTranslation_depends {d : ℕ} (a : upperUnipotent d K)
     (ij : UpperEntryPair d) (X Y : UpperEntryPair d → K)
     (h : ∀ kl : UpperEntryPair d,
       kl.1.2.val - kl.1.1.val < ij.1.2.val - ij.1.1.val → X kl = Y kl) :
@@ -117,7 +118,7 @@ theorem upperEntry_leftTranslation_preserving (ν : AdditiveHaarMeasure K)
       (continuous_const.mul (upperEntryCoordinates d).symm.continuous)).sub continuous_id
   have hp := finiteTriangularTranslation (UpperEntryPair d) (fun _ => K)
     (fun _ => ν.measure) (fun ij => ij.1.2.val - ij.1.1.val) f hf.measurable
-    (coordinateCorrection_depends a)
+    (upperEntryTranslation_depends a)
   have he : (fun X ij => f X ij + X ij) =
       fun X => upperEntryCoordinates d (a * (upperEntryCoordinates d).symm X) := by
     funext X ij

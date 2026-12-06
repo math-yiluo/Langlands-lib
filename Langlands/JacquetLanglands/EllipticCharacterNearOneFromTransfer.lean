@@ -4,6 +4,7 @@ import Langlands.JacquetLanglands.CorrespondenceInputs.SquareIntegrableTransfer
 import Langlands.JacquetLanglands.EllipticCharacterNearOneStatement
 import Langlands.Representation.Twist.SubquotientProof
 import Langlands.Shimura.Unitary.DivisionFromBrauerOrder
+import Langlands.ClassFieldTheory.Local.LocalDivisionAlgebraExistence
 
 /-! # Elliptic character constancy from square-integrable transfer -/
 
@@ -15,24 +16,6 @@ open _root_.Topology MeasureTheory HarmonicAnalysis
 open Langlands.Brauer CentralSimple ClassFieldTheory.Local
 
 universe u uV
-
-private theorem exists_localDivisionDegree
-    (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
-    {n : ℕ} (hn : 0 < n) :
-    ∃ (D : Type u) (_ : DivisionRing D) (_ : Algebra F D),
-      FiniteDimensional F D ∧ Algebra.IsCentral F D ∧ Module.finrank F D = n ^ 2 := by
-  let x := denominatorEquiv n hn 1
-  let B := csaOfInvariant F hn x
-  have hdim : Module.finrank F B = n * n := finrank_csaOfInvariant F hn x
-  have hdegree : reducedDegree F B = n :=
-    Nat.mul_self_inj.mp ((finrank_eq_reducedDegree_mul_self F B).symm.trans hdim)
-  have horder : addOrderOf (classOf B) = reducedDegree F B := by
-    rw [hdegree, ← (localBrauerInvariant F).addOrderOf_eq, localBrauerInvariant_csaOfInvariant]
-    exact (addOrderOf_injective (denominatorSubgroup n).subtype Subtype.val_injective x).trans
-      (((denominatorEquiv n hn).addOrderOf_eq 1).trans (ZMod.addOrderOf_one n))
-  let := divisionRingOfOrderEqReducedDegree B horder
-  exact ⟨B, inferInstance, inferInstance, inferInstance, inferInstance,
-    by simpa only [sq] using hdim⟩
 
 private theorem hasCharacterValue_of_eqOn
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -78,7 +61,7 @@ theorem ellipticCharacterNearOneFromTransfer :
     refine ⟨1, one_ne_zero, Set.univ, Filter.univ_mem, fun g _ hg => ?_⟩
     exact (hg.2.not_isUnit (by rw [Matrix.charpoly_isEmpty]; exact isUnit_one)).elim
   have hn' := Nat.pos_of_ne_zero hn
-  obtain ⟨D, hD, hFD, hfin, hcent, hdim⟩ := exists_localDivisionDegree F hn'
+  obtain ⟨D, hD, hFD, hfin, hcent, hdim⟩ := exists_centralDivisionAlgebra_finrank_eq_sq F hn'
   let : TopologicalSpace D := moduleTopology F D
   have : IsModuleTopology F D := ⟨rfl⟩
   obtain ⟨s, hs⟩ := hess

@@ -15,8 +15,9 @@ reals.
 
 Discreteness isolates the identity in an open set. Continuity of
 `(x, y) ↦ x * y⁻¹` gives a sufficiently small compact neighborhood `W`
-whose pairwise quotients lie in that open set. The translates `γ W`,
-for `γ` in `Γ ∩ D`, are therefore disjoint. The intersection is finite
+whose pairwise quotients lie in that open set. The theorem
+`exists_isCompact_pairwiseDisjoint_leftTranslate` gives such a `W` with
+pairwise disjoint left translates by all of `Γ`. The intersection is finite
 because `Γ` is closed and discrete and `D` is compact. Left invariance
 gives each translate the same positive measure, while their union lies
 in `D * W`.

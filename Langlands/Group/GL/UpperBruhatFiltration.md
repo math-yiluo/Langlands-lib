@@ -193,3 +193,5 @@ following, and none of them is proved here:
 
 Individual cells are not assumed to be transpose-stable. There are no
 distribution, orbital-integration, analytic-manifold or dimension assertions.
+
+`permutationInversions_id_eq_empty` states that the identity permutation has an empty inversion set.

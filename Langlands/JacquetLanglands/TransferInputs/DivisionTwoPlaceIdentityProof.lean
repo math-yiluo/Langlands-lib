@@ -1,0 +1,26 @@
+import Langlands.JacquetLanglands.TransferInputs.DivisionTwoPlaceIdentityReduction
+import Langlands.TraceFormula.DivisionAlgebraCuspidalProductTraceComparisonProof
+import Langlands.TraceFormula.GeneralLinearCuspidalTestSpectralExpansionProof
+import Langlands.TraceFormula.GroupSchemeL2ExactRestrictedTraceFactorizationProof
+import Langlands.Automorphic.DivisionAlgebraRelativeHeckeClassPlaceLevelReduction
+import Langlands.Automorphic.DivisionOutsideComponentsPlaceLevelProof
+import Langlands.Automorphic.GeneralLinearCanonicalCuspidalLocalGenericityProof
+
+namespace Langlands.JacquetLanglands
+
+universe u uV uW
+
+open TraceFormula
+open Automorphic.DivisionHeckeClass
+
+/-- The two-place character identity of Deligne–Kazhdan–Vignéras for the units of
+a central division algebra over a nonarchimedean local field of characteristic zero. -/
+theorem divisionTwoPlaceIdentity : DivisionTwoPlaceIdentityStatement.{u, uV, uW} :=
+  divisionTwoPlaceIdentityReduction
+    divisionAlgebraCuspidalProductTraceComparison
+    generalLinearCuspidalTestSpectralExpansion
+    groupSchemeL2ExactRestrictedTraceFactorization
+    (divisionAlgebraRelativeHeckeClassPlaceLevelReduction divisionOutsideComponentsPlaceLevel)
+    Automorphic.generalLinearCanonicalCuspidalLocalGenericity
+
+end Langlands.JacquetLanglands

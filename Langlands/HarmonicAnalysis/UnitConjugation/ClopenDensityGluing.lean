@@ -61,18 +61,24 @@ def ClopenDensityGluingStatement : Prop :=
         (∀ g : SchwartzBruhat A, support (g : A → ℂ) ⊆ V → RegularOrbitalVanishing F A g → T g = 0)) →
       T f = 0
 
-theorem clopenDensityGluing : ClopenDensityGluingStatement.{u, v} := by
+/-- Glue local annihilation on a clopen cover using a test predicate preserved by
+cutoff to each member and its complement. -/
+theorem clopenDensityGluing_of_cutoffs {X : Type v} [TopologicalSpace X]
+    (p : SchwartzBruhat X → Prop) (f : SchwartzBruhat X) (T : Distribution X) (hf : p f)
+    (hloc : ∀ x ∈ support (f : X → ℂ), ∃ (V : Set X) (hV : IsClopen V),
+      x ∈ V ∧ (∀ g, p g → p (clopenCutoff hV g) ∧ p (clopenCutoff hV.compl g)) ∧
+        (∀ g : SchwartzBruhat X, support (g : X → ℂ) ⊆ V → p g → T g = 0)) :
+    T f = 0 := by
   classical
-  intro F _ A _ _ _ _ _ _ _ f T hf hloc
-  let I := support (f : A → ℂ)
-  choose V hV hxV hInv hZero using fun x : I => hloc x.val x.property
+  let I := support (f : X → ℂ)
+  choose V hV hxV hCut hZero using fun x : I => hloc x.val x.property
   have hI : IsCompact I := by
-    rw [show I = tsupport (f : A → ℂ) from (Hecke.TestFunction.tsupport_eq_support f).symm]
+    rw [show I = tsupport (f : X → ℂ) from (Hecke.TestFunction.tsupport_eq_support f).symm]
     exact f.hasCompactSupport
   have hCover : I ⊆ ⋃ i : I, V i := fun x hx => mem_iUnion.mpr ⟨⟨x, hx⟩, hxV ⟨x, hx⟩⟩
   obtain ⟨t, ht⟩ := hI.elim_finite_subcover V (fun i => (hV i).2) hCover
-  suffices h : ∀ (s : Finset I) (g : SchwartzBruhat A),
-      support (g : A → ℂ) ⊆ ⋃ i ∈ s, V i → RegularOrbitalVanishing F A g → T g = 0 from
+  suffices h : ∀ (s : Finset I) (g : SchwartzBruhat X),
+      support (g : X → ℂ) ⊆ ⋃ i ∈ s, V i → p g → T g = 0 from
     h t f ht hf
   intro s
   induction s using Finset.induction_on with
@@ -80,7 +86,7 @@ theorem clopenDensityGluing : ClopenDensityGluingStatement.{u, v} := by
     intro g hg _
     have h : g = 0 := Hecke.TestFunction.ext fun x => by
       by_contra hx
-      have hx' := hg (show x ∈ support (g : A → ℂ) from hx)
+      have hx' := hg (show x ∈ support (g : X → ℂ) from hx)
       simp at hx'
     rw [h, map_zero]
   | insert i s _ ih =>
@@ -97,14 +103,22 @@ theorem clopenDensityGluing : ClopenDensityGluingStatement.{u, v} := by
       · rw [clopenCutoff_apply_of_notMem (hV i) g hx,
           clopenCutoff_apply_of_mem (hV i).compl g hx, zero_add]
     have h₁ : T g₁ = 0 := hZero i g₁ (fun _ hx => (support_clopenCutoff_subset _ _ hx).2)
-      (hgorb.clopenCutoff (hV i) (hInv i))
+      (hCut i g hgorb).1
     have h₂ : T g₂ = 0 := by
-      apply ih g₂ ?_ (hgorb.clopenCutoff (hV i).compl fun u X => (hInv i u X).not)
+      apply ih g₂ ?_ (hCut i g hgorb).2
       intro x hx
       obtain ⟨hxg, hxi⟩ := support_clopenCutoff_subset (hV i).compl g hx
       have hu := hg hxg
       rw [Finset.set_biUnion_insert] at hu
       exact hu.resolve_left hxi
     rw [hSum, map_add, h₁, h₂, add_zero]
+
+theorem clopenDensityGluing : ClopenDensityGluingStatement.{u, v} := by
+  intro F _ A _ _ _ _ _ _ _ f T hf hloc
+  apply clopenDensityGluing_of_cutoffs (RegularOrbitalVanishing F A) f T hf
+  intro x hx
+  obtain ⟨V, hV, hxV, hInv, hZero⟩ := hloc x hx
+  exact ⟨V, hV, hxV, fun _ hg => ⟨hg.clopenCutoff hV hInv,
+    hg.clopenCutoff hV.compl fun u X => (hInv u X).not⟩, hZero⟩
 
 end Langlands.HarmonicAnalysis.UnitConjugation

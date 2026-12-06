@@ -1,0 +1,5 @@
+# Haar measure on the upper unipotent subgroup
+
+Let \(C\) be a geometric chart of positive size for a finite-dimensional rational algebra \(A\). Let \(S\) be a characteristic zero nonarchimedean local field, with an embedding `e : S →ₐ[ℚ] PadicAlgCl p` and a scalar map `f : BaseField p →ₐ[ℚ] S` satisfying `e.comp f = baseEmbedding p`. Give each skew superdiagonal the topology inherited from the tensor algebra with its \(S\)-module topology. Each space is a finite-dimensional vector space over \(S\) and carries the additive Haar measure `upperSkewDegreeHaar`.
+
+The measure `upperUnipotentHaar` is the pushforward of the product of those additive Haar measures under the inverse graded Cayley homeomorphism. It is finite on compact sets and positive on nonempty open sets because it is transported by a homeomorphism. Left translation preserves it by `measurePreserving_finiteTriangularTranslation`. In degree \(d\), the left translation changes the coordinate by a continuous function of strictly earlier degrees, as shown by `upperUnipotentTranslationCorrection_dep`.

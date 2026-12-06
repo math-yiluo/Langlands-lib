@@ -23,7 +23,7 @@ end Langlands.Shimura.AlgebraInvolution
 
 namespace Langlands.Shimura.AlgebraInvolution.AlgebraicRepresentation
 
-variable {K A W : Type} [CommRing K] [Ring A] [Algebra K A]
+variable {K : Type} {A W : Type*} [CommRing K] [Ring A] [Algebra K A]
   [AddCommGroup W] [Module K W] [Algebra K ℂ]
   {σ : AlgebraInvolution K A}
   {ι : Type} [Fintype ι] (b : Module.Basis ι K A)
@@ -105,13 +105,13 @@ namespace Langlands.Shimura.CentralSimpleUnitaryData
 
 open NumberField _root_.Algebra AlgebraInvolution
 
-variable {E F A : Type} [Field E] [NumberField E] [IsTotallyReal E]
+variable {E F A : Type*} [Field E] [NumberField E] [IsTotallyReal E]
   [Field F] [NumberField F] [IsTotallyComplex F] [Algebra E F] [IsQuadraticExtension E F]
   [Ring A] [Algebra E A] [Algebra F A] [IsScalarTower E F A]
   [Algebra ℚ A] [IsScalarTower ℚ E A]
   {n : ℕ} (D : CentralSimpleUnitaryData E F A n)
   {K : Type} [Field K] [Algebra ℚ K] [Algebra K ℂ]
-  {W : Type} [AddCommGroup W] [Module K W]
+  {W : Type*} [AddCommGroup W] [Module K W]
   (ρ : (D.rationalInvolution.baseChange K).AlgebraicRepresentation W)
 
 /-- The complex scalar extension of the tangent point that defines the Harris
@@ -125,6 +125,7 @@ def coefficientTangentPoint (X : D.complexLieAlgebra) :
     (((D.rationalInvolution.baseChange K).baseChange ℂ).add_apply_eq_lieMultiplier
       (D.injective_algebraMap_complex K) (D.complexTowerLie K X))
 
+omit [IsScalarTower E F A] in
 /-- A real curve whose complex coordinates have the jet of the coefficient tangent
 point differentiates each matrix coefficient by the canonical coefficient Lie action. -/
 theorem hasDerivAt_pair_coefficientRepresentation {ι : Type} [Fintype ι]

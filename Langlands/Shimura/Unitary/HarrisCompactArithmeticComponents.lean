@@ -6,6 +6,7 @@ import Langlands.Shimura.Unitary.HarrisUnitaryMaximalCompact
 import Langlands.Shimura.Unitary.UnitaryLocalPoints
 import Langlands.TraceFormula.CompactOpenOrbitalIntegral
 import Langlands.Representation.Induction.FiniteProductTensorBijectiveProof
+import Langlands.Shimura.PEL.HarrisNormOneCoefficientTransfer
 
 /-! # Compact arithmetic components for the Harris division groups -/
 
@@ -110,23 +111,8 @@ local notation "ν₁" => ((AlgebraInvolution.Points.multiplier σ ℝ).comp (G�
 
 /-- In the absolute-multiplier-one slice, the unitary subgroup is open. -/
 def normalizedUnitaryOpen : OpenSubgroup G₁ where
-  toSubgroup := (ν₁).ker
-  isOpen' := by
-    have he : ((ν₁).ker : Set G₁) =
-        (fun x : G₁ => (ν₁ x : ℝ)) ⁻¹' Ioi 0 := by
-      ext x
-      change (ν₁ x = 1) ↔ 0 < (ν₁ x : ℝ)
-      have h := congrArg (fun u : ℝˣ => (u : ℝ)) x.property
-      change ((ν₁ x : ℝˣ) ^ 2 : ℝˣ).val = (1 : ℝ) at h
-      rw [Units.val_pow_eq_pow_val, sq_eq_one_iff] at h
-      rcases h with hp | hn
-      · exact iff_of_true (Units.ext hp) (hp ▸ zero_lt_one)
-      · exact iff_of_false (fun h => by rw [h, Units.val_one] at hn; norm_num at hn)
-          (by linarith)
-    change IsOpen ((ν₁).ker : Set G₁)
-    rw [he]
-    exact isOpen_Ioi.preimage (Units.continuous_val.comp
-      ((AlgebraInvolution.Points.continuous_multiplier σ ℝ).comp continuous_subtype_val))
+  toSubgroup := KottwitzReal.normOneUnitary σ
+  isOpen' := KottwitzReal.isOpen_normOneUnitary σ
 
 /-- The open right subgroup that gives the arithmetic charts at level `U`. -/
 def normalizedLevelOpen (U : CompactOpenLevel Gf) : OpenSubgroup (G₁ × Gf) where

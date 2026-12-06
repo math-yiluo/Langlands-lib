@@ -2,9 +2,9 @@
 
 This internally derived helper makes the scalar entry coordinates of the
 actual upper-unipotent group explicit. It applies over a locally compact,
-Hausdorff, second countable topological field with its Borel measurable
-space and a supplied sigma-finite additive Haar measure. It does not choose
-a new normalization for that scalar measure.
+Hausdorff, second countable commutative topological ring with its Borel
+measurable space and a supplied sigma-finite additive Haar measure. All
+coordinate integration uses the supplied normalization.
 
 `UpperEntryPair d` consists of pairs of indices `i<j` in a `d` by `d` matrix.
 `upperEntryCoordinates d` is a homeomorphism from the published actual
@@ -26,7 +26,8 @@ measure over all strictly upper positions. `upperEntry_leftTranslation_preservin
 proves that left multiplication in the actual group, expressed in these
 coordinates, preserves this product. The correction in coordinate `(i,j)`
 depends only on coordinates of smaller distance `j-i`, so the published
-finite triangular translation theorem applies.
+finite triangular translation theorem applies. The lemma
+`upperEntryTranslation_depends` expresses this dependence.
 
 `upperEntryProductMeasure_isHaar` then proves that pushing the product
 through the inverse coordinates gives Haar measure on the actual group.

@@ -1,0 +1,9 @@
+# Lifting compact spectral summands to fixed-character automorphic forms
+
+`cmHarrisFormsToSmoothLevel` is the inclusion from the automorphic forms of positive scalar character \(\chi\) fixed by a finite-adelic subgroup into the corresponding smooth rational functions. It intertwines the compact and Lie algebra actions. Its restriction to the norm-one pair is `cmHarrisFormsToSmoothUnitaryLevel`.
+
+At small level, with a supplied compact-component atlas and a nonzero smooth fixed-character space, `exists_cmHarrisComponentSpectralLift` lifts each compact-finite spectral summand on a component into the fixed-level automorphic forms. Composing the lift with the inclusion recovers the summand's inclusion into smooth functions, glued with zero on the other components.
+
+The scalar-times-compact splitting expresses the full compact orbit of a glued vector using the compact orbit in the norm-one pair and the scalar character. Each vector in a spectral summand is killed by a monic polynomial in the component square-sum operator. The gluing intertwines this operator with the square sum on the smooth level space. The polynomial kernel on the level space embeds under restriction into the finite product of the component kernels, which are finite dimensional by the compact-quotient elliptic kernel theorem in `HarrisUnitaryQuotientPolynomialKernels`. The actual enveloping centre commutes with the square sum on the ambient smooth functions, and its orbit stays in the corresponding finite-dimensional kernel. This gives the compact finiteness and central finiteness required by `mem_automorphicForms_iff`. The lift is an intertwiner because the smooth inclusion is injective.
+
+The construction uses the compact spectral inclusions from `HarrisUnitaryMatsushimaInclusions` and the fixed-character gluing from `HarrisTaylorCMComponentSmoothGluing`.

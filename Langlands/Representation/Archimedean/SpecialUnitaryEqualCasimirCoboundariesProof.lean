@@ -1,3 +1,4 @@
+import Langlands.Representation.Archimedean.ChevalleyEilenbergSquare
 import Langlands.Representation.Archimedean.SpecialUnitaryEqualCasimirCoboundariesStatement
 import Langlands.Representation.Archimedean.SpecialUnitaryRegularLaplacian
 import Langlands.Representation.Archimedean.SpecialLinearUnitaryTrickProof
@@ -16,7 +17,7 @@ open scoped Matrix TensorProduct
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {n p : ℕ} {V : Type*} [AddCommGroup V] [Module ℂ V]
-  {F : Type} [AddCommGroup F] [Module ℂ F]
+  {F : Type*} [AddCommGroup F] [Module ℂ F]
   {π : sl (Fin n) ℂ →ₗ⁅ℂ⁆ Module.End ℂ V} {σ : sl (Fin n) ℂ →ₗ⁅ℂ⁆ Module.End ℂ F}
 
 private theorem wedge_eq_zero_of_equal_casimirs
@@ -157,52 +158,81 @@ private theorem differential_apply_offBlock_eq_zero {q : ℕ}
   intro r _
   rw [← wedgeOperator_apply, hε, zero_apply]
 
+/-- Projection onto the off-block matrices along the compact Lie algebra. -/
+def specialUnitaryOffBlockProjection (n p : ℕ) : sl (Fin n) ℂ →ₗ[ℂ] sl (Fin n) ℂ :=
+  LinearMap.id - specialUnitaryCompactBlock n p
+
+/-- The relative differential vanishes for equal trace Casimir scalars and
+positive forms skew for the signature and compact real forms respectively. -/
+theorem specialUnitaryDifferential_eq_zero_of_equal_casimirs
+    (b : InnerProductSpace.Core ℂ V) (h : InnerProductSpace.Core ℂ F)
+    (hb : ∀ X : sl (Fin n) ℂ,
+      (X : Matrix (Fin n) (Fin n) ℂ)ᴴ * Langlands.Shimura.signatureMatrix n p +
+        Langlands.Shimura.signatureMatrix n p * (X : Matrix (Fin n) (Fin n) ℂ) = 0 →
+      ∀ v w : V, b.inner (π X v) w + b.inner v (π X w) = 0)
+    (hh : ∀ X : sl (Fin n) ℂ,
+      (X : Matrix (Fin n) (Fin n) ℂ)ᴴ = -(X : Matrix (Fin n) (Fin n) ℂ) →
+      ∀ v w : F, h.inner (σ X v) w + h.inner v (σ X w) = 0)
+    (c : ℂ) (hπΩ : slCasimir π = c • 1) (hσΩ : slCasimir σ = c • 1)
+    {q : ℕ} {f : sl (Fin n) ℂ [⋀^Fin q]→ₗ[ℂ] V ⊗[ℂ] F}
+    (hf : f ∈ relativeCochains (lieTensorRepresentation π σ) (specialUnitaryCompactLie n p) q) :
+    chevalleyEilenbergD (lieTensorRepresentation π σ) q f = 0 := by
+  have hΩ : ∀ t, slCasimir (lTensorLieHom V σ) t - slCasimir (rTensorLieHom F π) t = 0 := by
+    intro t
+    rw [slCasimir_lTensorLieHom, slCasimir_rTensorLieHom, hπΩ, hσΩ, sub_eq_zero]
+    simp only [LinearMap.lTensor_smul, LinearMap.rTensor_smul, LinearMap.smul_apply, Module.End.one_eq_id,
+      LinearMap.lTensor_id, LinearMap.rTensor_id]
+  let g := chevalleyEilenbergD (lieTensorRepresentation π σ) q f
+  have hg := chevalleyEilenbergD_mem_relativeCochains _ _ hf
+  rw [mem_relativeCochains_iff] at hg
+  ext x
+  change g x = 0
+  let y (j : Fin (q + 1)) := specialUnitaryOffBlockProjection n p (x j)
+  have hrepl : ∀ s : Finset (Fin (q + 1)), g (s.piecewise x y) = g y := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert j s hj ih =>
+      rw [Finset.piecewise_insert, ← sub_add_cancel (x j) (y j), AlternatingMap.map_update_add]
+      have hmem : x j - y j ∈ specialUnitaryCompactLie n p := by
+        change x j - (x j - specialUnitaryCompactBlock n p (x j)) ∈ _
+        rw [sub_sub_cancel]
+        exact specialUnitaryCompactBlock_mem n p _
+      have hy : (s.piecewise x y) j = y j := Finset.piecewise_eq_of_notMem _ _ _ hj
+      rw [hg.1 _ j (by rw [Function.update_self]; exact hmem), zero_add, ← hy,
+        Function.update_eq_self, ih]
+  have hy (j : Fin (q + 1)) : specialUnitaryCompactBlock n p (y j) = 0 := by
+    change specialUnitaryCompactBlock n p (x j - specialUnitaryCompactBlock n p (x j)) = 0
+    rw [map_sub, compactBlock_of_mem (specialUnitaryCompactBlock_mem n p _), sub_self]
+  calc
+    g x = g y := by simpa using hrepl Finset.univ
+    _ = chevalleyEilenbergDifferential (lieTensorRepresentation π σ) q f y :=
+      chevalleyEilenbergD_apply _ _ _ _
+    _ = 0 := differential_apply_offBlock_eq_zero hf
+      (wedge_eq_zero_of_equal_casimirs b h hb hh hΩ hf) y hy
+
 /-- Relative coboundaries vanish for unitarizable special unitary coefficients with the
 same Casimir eigenvalue as the finite-dimensional twist. -/
 theorem specialUnitaryEqualCasimirCoboundaries : SpecialUnitaryEqualCasimirCoboundariesStatement := by
   intro n p V _ _ ρ π hπ F _ _ _ σ hσ c hπΩ hσΩ q
   obtain ⟨b, hb⟩ := hπ
   obtain ⟨h, hh⟩ := specialLinearUnitaryTrick n σ hσ
-  have hΩ : ∀ t, slCasimir (lTensorLieHom V σ) t - slCasimir (rTensorLieHom F π) t = 0 := by
-    intro t
-    rw [slCasimir_lTensorLieHom, slCasimir_rTensorLieHom, hπΩ, hσΩ, sub_eq_zero]
-    simp only [LinearMap.lTensor_smul, LinearMap.rTensor_smul, LinearMap.smul_apply,
-      LinearMap.lTensor_id, LinearMap.rTensor_id]
   cases q with
   | zero => rfl
   | succ q =>
     rw [eq_bot_iff]
     intro z hz
     obtain ⟨f, hf, he⟩ := hz
-    have hzRel := (Submodule.mem_inf.mp z.property).1
-    rw [mem_relativeCochains_iff] at hzRel
+    have hd := specialUnitaryDifferential_eq_zero_of_equal_casimirs
+      b.toInnerProductCore h hb hh c hπΩ hσΩ hf
     rw [Submodule.mem_bot]
     apply Subtype.ext
     ext x
-    change (z : sl (Fin n) ℂ [⋀^Fin (q + 1)]→ₗ[ℂ] V ⊗[ℂ] F) x = 0
-    let g : sl (Fin n) ℂ [⋀^Fin (q + 1)]→ₗ[ℂ] V ⊗[ℂ] F := z
-    let y (j : Fin (q + 1)) := x j - specialUnitaryCompactBlock n p (x j)
-    have hrepl : ∀ s : Finset (Fin (q + 1)), g (s.piecewise x y) = g y := by
-      intro s
-      induction s using Finset.induction_on with
-      | empty => simp
-      | @insert j s hj ih =>
-        rw [Finset.piecewise_insert, ← sub_add_cancel (x j) (y j), AlternatingMap.map_update_add]
-        have hmem : x j - y j ∈ specialUnitaryCompactLie n p := by
-          change x j - (x j - specialUnitaryCompactBlock n p (x j)) ∈ _
-          rw [sub_sub_cancel]
-          exact specialUnitaryCompactBlock_mem n p _
-        have hy : (s.piecewise x y) j = y j := Finset.piecewise_eq_of_notMem _ _ _ hj
-        rw [hzRel.1 _ j (by rw [Function.update_self]; exact hmem), zero_add, ← hy,
-          Function.update_eq_self, ih]
-    have hy (j : Fin (q + 1)) : specialUnitaryCompactBlock n p (y j) = 0 := by
-      change specialUnitaryCompactBlock n p (x j - specialUnitaryCompactBlock n p (x j)) = 0
-      rw [map_sub, compactBlock_of_mem (specialUnitaryCompactBlock_mem n p _), sub_self]
     calc
-      g x = g y := by simpa using hrepl Finset.univ
-      _ = chevalleyEilenbergDifferential (lieTensorRepresentation π σ) q f y :=
-        (congrFun he y).symm
-      _ = 0 := differential_apply_offBlock_eq_zero hf
-        (wedge_eq_zero_of_equal_casimirs b.toInnerProductCore h hb hh hΩ hf) y hy
+      (z : sl (Fin n) ℂ [⋀^Fin (q + 1)]→ₗ[ℂ] V ⊗[ℂ] F) x =
+          chevalleyEilenbergDifferential (lieTensorRepresentation π σ) q f x := (congrFun he x).symm
+      _ = chevalleyEilenbergD (lieTensorRepresentation π σ) q f x :=
+        (chevalleyEilenbergD_apply _ _ _ _).symm
+      _ = 0 := by rw [hd, zero_apply]
 
 end Langlands.Archimedean

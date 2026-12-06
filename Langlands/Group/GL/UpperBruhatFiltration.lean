@@ -85,6 +85,11 @@ theorem permutationInversionCount_one : permutationInversionCount n 1 = 0 := by
   rw [mem_permutationInversions_iff] at hp
   exact lt_asymm hp.1 hp.2
 
+theorem permutationInversions_id_eq_empty (m : ℕ) :
+    permutationInversions m (1 : Equiv.Perm (Fin m)) = ∅ := by
+  rw [← Finset.card_eq_zero, ← permutationInversionCount_eq_card_permutationInversions]
+  exact permutationInversionCount_one m
+
 /-- The conjugate of `w⁻¹` by the order reversal: `Fin.revPerm * w⁻¹ * Fin.revPerm`. -/
 def upperBruhatTransposeIndex (w : Equiv.Perm (Fin n)) : Equiv.Perm (Fin n) :=
   Fin.revPerm * w⁻¹ * Fin.revPerm

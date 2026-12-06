@@ -1,0 +1,7 @@
+# Haar scaling for regular torus displacement
+
+Let \(C\) be a positive-size geometric chart for a finite-dimensional rational algebra \(A\). Let \(S\) be a characteristic zero nonarchimedean local field, with an embedding `e : S →ₐ[ℚ] PadicAlgCl p` and a scalar map `f : BaseField p →ₐ[ℚ] S` satisfying `e.comp f = baseEmbedding p`. Write \(\Phi\) for the graded Cayley homeomorphism of its upper unipotent subgroup \(U\), and \(\mu\) for `upperUnipotentHaar`.
+
+For regular diagonal \(t\), put \(D(u)=t^{-1}u^{-1}tu\). The automorphism `gradedUpperSkewDisplacementEquiv` is the product \(L\) of the superdiagonal linear displacement equivalences. The map \(N=L^{-1}\circ\Phi\circ D\circ\Phi^{-1}\) adds to each coordinate a continuous function of strictly earlier coordinates by `upperUnipotentDisplacementCorrection_dep`. It therefore preserves the product of the additive Haar measures on the superdiagonal spaces. On that same product, the linear map \(L\) pushes Haar measure forward to \(\lvert\det L\rvert_S^{-1}\) times itself by `map_linearEquiv_addHaar`, where \(\lvert\cdot\rvert_S\) is the residue-normalized absolute value.
+
+The equality \(D\circ\Phi^{-1}=\Phi^{-1}\circ L\circ N\) gives \(D_*\mu=\lvert\det L\rvert_S^{-1}\mu\) in `map_upperUnipotentCommutator`. This scaling is the change of variables used in Cartier's regular torus comparison in *Representations of \(p\)-adic groups: a survey*, §4.2 (B), printed pp. 147–148. The proof here uses the superdiagonal Cayley coordinates on \(U\).

@@ -1,0 +1,5 @@
+# Comparing coinduced traces with Hilbert-space traces
+
+`isTraceClass_and_operatorTrace_eq_coinducedExponentialTwistTrace` compares the trace on the continuous compact picture with that on a Hilbert realization at the same parameter. It assumes a continuous, injective, equivariant linear map from the compact sections with dense image in the Hilbert space, and a bounded Hilbert operator given by the test-function integral.
+
+The compact sections are closed because their covariance conditions are equalities of continuous evaluations. The integral can therefore be taken in the complete section space, and the continuous equivariant map commutes with it. `coinducedExponentialTwistHilbertTraceRange` is the image of `coinducedExponentialTwistTraceSpace` in the Hilbert space. It is finite-dimensional and closed, and it contains the range of the integrated operator on the dense image of the sections, so it contains the whole operator range. The Hilbert operator factors through this finite-dimensional subspace. By `operatorTrace_finite_compression` its trace equals the trace on that subspace, where the operator is conjugate to `coinducedExponentialTwistTraceOperator`.

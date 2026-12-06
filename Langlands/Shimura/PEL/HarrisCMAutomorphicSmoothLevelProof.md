@@ -1,0 +1,7 @@
+# Automorphic and smooth relative cohomology at a fixed character
+
+`cmHarrisAutomorphicSmoothLevel` proves `CMHarrisAutomorphicSmoothLevelStatement D C ρ`. For division data, it applies to every complex embedding of the coefficient field, positive real scalar character, compact open finite-adelic level and cohomological degree in the statement.
+
+The proof first chooses a sufficiently small level contained in the given level. The compact component theorem supplies the atlas there. On its compact norm-one quotients, the small-level comparison lifts the spectral inclusions from the elliptic polynomial kernels, as in Borel–Wallach, *Continuous Cohomology, Discrete Subgroups, and Representations of Reductive Groups*, VII.5.2. The comparison for the actual archimedean pair uses scalar cancellation between the character and the inverse-character coefficient space.
+
+For a refinement \(U'\subseteq U\), the identity double-coset operator from \(U\)-fixed to \(U'\)-fixed vectors is inclusion. The operator from \(U'\)-fixed to \(U\)-fixed vectors sums the translates over the left cosets of \(U'\) in \(U\). Dividing that sum by the index gives a left inverse to inclusion. These maps commute with the archimedean group and Lie algebra actions, so tensoring with the coefficient space gives the same identities on relative cohomology. The inclusion of automorphic forms into smooth functions commutes with both level maps. Injectivity descends along the split inclusion, and surjectivity follows by lifting a class at \(U'\) and averaging its preimage back to \(U\).

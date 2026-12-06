@@ -20,7 +20,7 @@ If \(\pi(g,x)=\pi(k,y)\), then \(g^{-1}k\) transports \(y\) to \(x\),
 and its inverse transports \(x\) to \(y\). The transporter hypothesis
 puts both in \(B\), so \(g^{-1}k\) comes from a unit of \(B\).
 Conversely, each diagonal translate by a unit of \(B\) stays in the
-same fiber. This is the fiber description needed for principal
+same fiber. `sliceConjugationToSaturation_fibers` gives this description for principal
 product averaging. The inclusion \(B^\times\to A^\times\) is a closed
 embedding, and the range restriction of \(\pi\) is continuous, open,
 and surjective. Applying `SchwartzBruhat.exists_principalProductAveraging`

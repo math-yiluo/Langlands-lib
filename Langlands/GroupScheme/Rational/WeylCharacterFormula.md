@@ -31,17 +31,15 @@ field `k`, and `X = characterLattice p.torus`.
   function `μ ↦ dim r_μ`, and `SplitPinning.weightMultiplicity_apply` gives its
   values.
 
-## The main theorem
+## The alternant identity
 
-`weylCharacterFormulaStatement_of_freudenthal` takes `k`, `G`, `p`, `rho` with
-`2 • rho` equal to the sum of the positive roots, a representation `r` and
-`lam` with `p.IsHighestWeight r lam`. It chooses `c = p.weightMultiplicity r`,
-so the first conjunct of the target holds by `weightMultiplicity_apply`. The
-local `J` of the target statement is, by definition, the alternant
-`LinearAlgebra.WeylCharacter.alternant p.rootDatum`. The identity
-`J(rho) * ofCoeff c = J(lam + rho)` is then
-`LinearAlgebra.WeylCharacter.alternant_mul_ofCoeff_eq` applied with the base
-`p.base`. Its hypotheses are checked as follows.
+`SplitPinning.alternant_mul_weightMultiplicity_of_freudenthal` takes a
+characteristic-zero field, a representation `r` with highest weight `lam`,
+and a weight `δ` pairing to one with each simple coroot. It proves
+`J(δ) * ofCoeff (p.weightMultiplicity r) = J(lam + δ)`, where `J` is
+`LinearAlgebra.WeylCharacter.alternant p.rootDatum`. The proof applies
+`LinearAlgebra.WeylCharacter.alternant_mul_ofCoeff_eq_of_pairing_eq_one`
+with the base `p.base` and `c = p.weightMultiplicity r`.
 
 - The form `F` and its symmetry, reflection invariance and positive
   definiteness come from `FreudenthalMultiplicityStatement` applied to `r` and
@@ -56,9 +54,12 @@ local `J` of the target statement is, by definition, the alternant
   `SplitPinning.finrank_representationWeightSpace_root_reflection`.
 - `c(lam) = 1` is the third conjunct of `IsHighestWeight`
   (`dim r_lam = 1`).
-- The support of `c` lies below `lam`: if `c(μ) ≠ 0`, the weight space `r_μ`
-  is nonzero, and the fourth conjunct of `IsHighestWeight` gives
-  `lam - μ ∈ p.positiveRootMonoid`.
-- The hypothesis on `rho` in the target statement is literally the
-  hypothesis `hρ` of `alternant_mul_ofCoeff_eq`, by
-  `positiveRootMonoid_eq_positiveCone`.
+- If `c(μ) ≠ 0`, the fourth conjunct of `IsHighestWeight` gives
+  `lam - μ ∈ p.positiveRootMonoid`. This monoid is the positive cone of
+  `p.base`.
+
+`weylCharacterFormulaStatement_of_freudenthal` specializes the identity to
+`rho` with `2 • rho` equal to the sum of the positive roots.
+`LinearAlgebra.WeylCharacter.pairing_rho_eq_one` supplies its simple coroot
+pairings. The coefficient clause of `WeylCharacterFormulaStatement` follows
+from `weightMultiplicity_apply`.

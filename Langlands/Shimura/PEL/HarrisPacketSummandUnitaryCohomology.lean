@@ -3,6 +3,7 @@ import Langlands.Shimura.Unitary.HarrisUnitaryRelativeCohomology
 import Langlands.Shimura.Unitary.SimilitudeAutomorphicNormOneRestriction
 import Langlands.Shimura.Unitary.SimilitudePairChart
 import Langlands.Representation.Archimedean.Kostant.Center
+import Langlands.Shimura.PEL.HarrisKottwitzNormOneGK
 
 /-! # Unitary-pair comparison for Harris summand cohomology -/
 
@@ -57,19 +58,8 @@ private theorem chart_mem_compactLie (X : D.complexLieAlgebra) :
   · exact fun h => ⟨X, h, rfl⟩
 
 /-- Inclusion of the unitary pair in the actual archimedean pair via the matrix chart. -/
-def harrisPacketUnitaryPairInclusion : (Q).RelativePairHom Pₐ where
-  groupHom := (κ).symm.toMonoidHom.comp (ιₘ).groupHom
-  lieHom := (φ).symm.toLieHom.comp (ιₘ).lieHom
-  map_kAlgebra X hX := (chart_mem_compactLie D C _).mp
-    (by simpa only [LieHom.comp_apply, LieEquiv.coe_toLieHom, LieEquiv.apply_symm_apply]
-      using (ιₘ).map_kAlgebra X hX)
-  map_ad k X := by
-    apply (φ).injective
-    simp only [LieHom.comp_apply, LieEquiv.coe_toLieHom, LieEquiv.apply_symm_apply,
-      MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
-    rw [D.complexLieChartEquiv_archimedeanAdjoint C, MulEquiv.apply_symm_apply,
-      LieEquiv.apply_symm_apply]
-    exact (ιₘ).map_ad k X
+def harrisPacketUnitaryPairInclusion : (Q).RelativePairHom Pₐ :=
+  harrisNormOnePairInclusion D C
 
 private def harrisPacketUnitaryPairProjection : (Pₐ).RelativePairHom Q where
   groupHom := (pₘ).groupHom.comp (κ).toMonoidHom

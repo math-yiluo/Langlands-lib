@@ -21,6 +21,11 @@ with \(S\). This identifies the ambient clopen set with the saturation
 of the slice. Equivariance also shows that any ambient unit carrying
 one slice point to another centralizes \(S\).
 
+`exists_lieSemisimpleSliceNeighborhood_mem` places the given point
+in the slice itself. The selected root \(S\) is a polynomial in
+that point, so they commute and the point belongs to \(B\). The root
+condition defining the slice then holds by the choice of \(S\).
+
 At a slice point \(X\), a vector commuting with \(X\) commutes with its
 selected root and belongs to \(B\). The restriction of the commutator
 with \(X\) to the complementary subspace \(\operatorname{im}(\operatorname{ad} S)\)

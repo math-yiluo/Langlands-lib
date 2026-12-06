@@ -70,7 +70,9 @@ theorem sliceConjugationToSaturation_mul (k g : Aˣ) (y : U) :
 
 variable [IsTopologicalRing B]
 
-private theorem sliceConjugationToSaturation_fibers
+/-- Transporter control identifies the fibers of the conjugation map with the diagonal
+orbits of the slice unit group. -/
+theorem sliceConjugationToSaturation_fibers
     (hInv : ∀ g : Bˣ, ∀ x ∈ U, conjugationHomeomorph g x ∈ U)
     (hTransport : ∀ (g : Aˣ) (x y : B), x ∈ U → y ∈ U →
       conjugationHomeomorph g x.val = y.val → (g : A) ∈ B)

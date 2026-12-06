@@ -5,6 +5,8 @@ record invariants of complex conjugacy for the real Harris points. Under
 the explicit complex splitting, the first matrix factor at each real place
 restricts to `pointMatrices`. The proof checks this on pure real tensors
 under scalar extension to \(\mathbb C\), then extends by additivity.
+The theorem `scalarGroupSplitting_pointsMap_real` assembles these matrix
+coordinates with the original multiplier viewed as a complex unit.
 Conjugacy therefore preserves the placewise characteristic polynomials,
 as well as the multiplier in the central \(\mathbb C^\times\) factor.
 The roots and multiplier determine the spectral criterion for ellipticity,

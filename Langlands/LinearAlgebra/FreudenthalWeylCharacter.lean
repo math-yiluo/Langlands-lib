@@ -316,18 +316,42 @@ theorem two_smul_bil_prod {κ : Type*} (s : Finset κ) (α : κ → M) (h : M �
       conv_comm_mul E Q (der F (α a) h), smul_add]
     abel
 
+/-- The bilinear term for a shifted root product includes the derivative in the
+direction `2 δ - ∑_{i ∈ s} α_i`. -/
+theorem two_smul_bil_denominator_of_shift {κ : Type*} (s : Finset κ) (α : κ → M) (δ : M)
+    (h : M → ℚ) (U : κ → M → ℚ)
+    (hU : ∀ i ∈ s, conv (1 - single (-α i) 1) (U i) = conv (1 + single (-α i) 1) (der F (α i) h)) :
+    (2 : ℚ) • bil F (single δ 1 * ∏ i ∈ s, (1 - single (-α i) 1)) h =
+      conv (single δ 1 * ∏ i ∈ s, (1 - single (-α i) 1)) (∑ i ∈ s, U i) +
+        conv (single δ 1 * ∏ i ∈ s, (1 - single (-α i) 1))
+          (der F (2 • δ - ∑ i ∈ s, α i) h) := by
+  let e : AddMonoidAlgebra ℤ M := single δ 1
+  let Q : AddMonoidAlgebra ℤ M := ∏ i ∈ s, (1 - single (-α i) 1)
+  have hder : (2 : ℚ) • der F δ h =
+      (∑ i ∈ s, der F (α i) h) + der F (2 • δ - ∑ i ∈ s, α i) h := by
+    rw [sub_eq_add_neg, der_add, der_neg, der_nsmul, der_sum, Nat.cast_ofNat]
+    abel
+  change (2 : ℚ) • bil F (e * Q) h = conv (e * Q) (∑ i ∈ s, U i) + _
+  calc
+    _ = conv e ((2 : ℚ) • bil F Q h) + conv (Q * e) ((2 : ℚ) • der F δ h) := by
+      simp only [bil_mul, show bil F e h = conv e (der F δ h) from bil_single F δ 1 h,
+        smul_add, conv_mul Q e, conv_smul_right]
+    _ = _ := by
+      rw [mul_comm Q e, hder, conv_add_right, ← add_assoc,
+        conv_mul e Q (∑ i ∈ s, der F (α i) h), ← conv_add_right,
+        two_smul_bil_prod s α h U hU, ← conv_mul]
+
 /-- The identity `2 B(e^ρ Q, h) = e^ρ Q ⋆ ∑_i U_i` when `2 ρ = ∑_{i ∈ s} α_i`. -/
 theorem two_smul_bil_denominator {κ : Type*} (s : Finset κ) (α : κ → M) (ρ : M)
     (hρ : 2 • ρ = ∑ i ∈ s, α i) (h : M → ℚ) (U : κ → M → ℚ)
     (hU : ∀ i ∈ s, conv (1 - single (-α i) 1) (U i) = conv (1 + single (-α i) 1) (der F (α i) h)) :
     (2 : ℚ) • bil F (single ρ 1 * ∏ i ∈ s, (1 - single (-α i) 1)) h =
       conv (single ρ 1 * ∏ i ∈ s, (1 - single (-α i) 1)) (∑ i ∈ s, U i) := by
-  have key := two_smul_bil_prod s α h U hU
-  have h2 : (2 : ℚ) • der F ρ h = ∑ i ∈ s, der F (α i) h := by
-    rw [← der_sum, ← hρ, der_nsmul]
-    norm_num
-  rw [bil_mul, bil_single, conv_mul, ← key, smul_add, ← conv_smul_right, ← conv_smul_right,
-    ← conv_smul_right, h2, conv_comm_mul (∏ i ∈ s, (1 - single (-α i) 1)) (single ρ 1), ← conv_add_right]
+  have hbil := two_smul_bil_denominator_of_shift s α ρ h U hU
+  have hzero : der F 0 h = 0 := by
+    funext ν
+    simp [der]
+  rwa [hρ, sub_self, hzero, conv_zero_right, add_zero] at hbil
 
 end Telescope
 
@@ -454,6 +478,8 @@ theorem root_negIdx (i : ι) : P.root (negIdx P i) = -P.root i := by
 theorem negIdx_negIdx (i : ι) : negIdx P (negIdx P i) = i :=
   P.root.injective (by rw [root_negIdx, root_negIdx, neg_neg])
 
+section RootSums
+
 variable [Fintype ι]
 
 theorem finsum_posRoots {A : Type*} [AddCommMonoid A] (f : ι → A) :
@@ -476,27 +502,35 @@ theorem sum_eq_sum_posRoots_add_negIdx {A : Type*} [AddCommMonoid A] (V : ι →
   · rw [Finset.mem_sdiff, mem_posRoots, root_negIdx]
     exact ⟨Finset.mem_univ _, neg_root_notMem_of_mem b ((mem_posRoots b).mp hi)⟩
 
+end RootSums
+
 /-! ### The main theorem -/
 
-variable [P.IsReduced] [Module.Free ℤ M] [Module.Finite ℤ M]
-
-/-- **The Weyl character formula from Freudenthal's recursion.** Let `F` be a symmetric,
-reflection-invariant, positive definite `ℚ`-valued form on `M`, let `2 ρ` be the sum of the
-positive roots, and let `c : M →₀ ℤ` be reflection invariant, with `c(λ) = 1`, support below
-`λ`, and satisfying Freudenthal's recursion
+/-- The Weyl character formula from Freudenthal's recursion with an integral shift.
+Let `F` be a symmetric, reflection-invariant, positive definite `ℚ`-valued form on
+`M`. Let `δ` pair to `1` with every simple coroot, and let `c : M →₀ ℤ` be reflection
+invariant, with `c(λ) = 1`, support below `λ`, and satisfying Freudenthal's recursion
 `(F(λ, λ) + ∑_{α > 0} F(λ, α) - F(μ, μ)) c(μ) = ∑_{α} ∑_{j ≥ 1} F(μ + j α, α) c(μ + j α)`.
-Then `J(ρ) · ∑_μ c(μ) e^μ = J(λ + ρ)`. -/
-theorem alternant_mul_ofCoeff_eq (hFs : ∀ x y, F x y = F y x)
-    (hF : ∀ i x y, F (P.reflection i x) (P.reflection i y) = F x y)
-    (hpos : ∀ x, x ≠ 0 → 0 < F x x) {ρ : M}
-    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i)
-    (c : M →₀ ℤ) (lam : M) (hinv : ∀ i μ, c (P.reflection i μ) = c μ) (hlam : c lam = 1)
-    (hbelow : ∀ μ, c μ ≠ 0 → lam - μ ∈ positiveCone P b)
-    (hfreud : ∀ μ, (F lam lam + ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), F lam (P.root i) -
+Then `J(δ) · ∑_μ c(μ) e^μ = J(λ + δ)`. -/
+abbrev WeylCharacterFormulaFromFreudenthalOfPairingEqOneStatement [Fintype ι] [P.IsReduced]
+    [Module.Free ℤ M] [Module.Finite ℤ M] : Prop :=
+  ∀ {F : M →ₗ[ℤ] M →ₗ[ℤ] ℚ}, (∀ x y, F x y = F y x) →
+    (∀ i x y, F (P.reflection i x) (P.reflection i y) = F x y) →
+    (∀ x, x ≠ 0 → 0 < F x x) → ∀ {δ : M},
+    (∀ a : b.support, P.toLinearMap δ (P.coroot a) = 1) →
+    ∀ (c : M →₀ ℤ) (lam : M), (∀ i μ, c (P.reflection i μ) = c μ) → c lam = 1 →
+    (∀ μ, c μ ≠ 0 → lam - μ ∈ positiveCone P b) →
+    (∀ μ, (F lam lam + ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), F lam (P.root i) -
         F μ μ) * (c μ : ℚ) =
       ∑ᶠ (i : ι) (j : ℕ), F (μ + (j + 1) • P.root i) (P.root i) *
-        (c (μ + (j + 1) • P.root i) : ℚ)) :
-    alternant P ρ * ofCoeff c = alternant P (lam + ρ) := by
+        (c (μ + (j + 1) • P.root i) : ℚ)) →
+    alternant P δ * ofCoeff c = alternant P (lam + δ)
+
+variable [Fintype ι] [P.IsReduced] [Module.Free ℤ M] [Module.Finite ℤ M]
+
+theorem alternant_mul_ofCoeff_eq_of_pairing_eq_one :
+    WeylCharacterFormulaFromFreudenthalOfPairingEqOneStatement b := by
+  intro F hFs hF hpos δ hδ c lam hinv hlam hbelow hfreud
   classical
   let χ : M → ℚ := fun μ => (c μ : ℚ)
   let c0 : ℚ := F lam lam + ∑ i ∈ posRoots b, F lam (P.root i)
@@ -522,37 +556,64 @@ theorem alternant_mul_ofCoeff_eq (hFs : ∀ x y, F x y = F y x)
     simp only [lap]
     rw [← sub_mul]
     exact h.symm
-  have h2ρ : 2 • ρ = ∑ i ∈ posRoots b, P.root i := by rw [hρ, finsum_posRoots b]
+  let ζ : M := 2 • δ - ∑ i ∈ posRoots b, P.root i
+  have hζ (a : b.support) : P.toLinearMap ζ (P.coroot a) = 0 := by
+    have hsum : P.toLinearMap (∑ i ∈ posRoots b, P.root i) (P.coroot a) = 2 := by
+      rw [← finsum_posRoots b]
+      exact pairing_sum_positiveRoots_eq_two b a
+    dsimp only [ζ]
+    rw [map_sub, LinearMap.sub_apply, map_nsmul, LinearMap.smul_apply, hδ a, hsum]
+    norm_num
+  have horth {d : M} (hd : d ∈ positiveCone P b) : F ζ d = 0 := by
+    induction hd using AddSubmonoid.closure_induction with
+    | mem y hy =>
+      obtain ⟨a, rfl⟩ := hy
+      have h := form_root_mul_pairing hF a ζ
+      rw [hζ a, Int.cast_zero, mul_zero, hFs] at h
+      linarith
+    | zero => simp
+    | add y z _ _ hy hz => rw [map_add, hy, hz, add_zero]
+  have hder : der F ζ χ = F ζ lam • χ := by
+    funext μ
+    by_cases hμ : c μ = 0
+    · simp [der, χ, hμ]
+    · have h := horth (hbelow μ hμ)
+      rw [map_sub, sub_eq_zero] at h
+      simp [der, ← h, smul_eq_mul]
   -- The Laplacian identity for `D χ`.
-  have hD : denominator b ρ = alternant P ρ := denominator_eq_alternant b hρ
-  have hDF : ∀ κ, (denominator b ρ).coeff κ ≠ 0 → F κ κ = F ρ ρ := by
+  have hD : denominator b δ = alternant P δ :=
+    denominator_eq_alternant_of_pairing_eq_one b hδ
+  have hDF : ∀ κ, (denominator b δ).coeff κ ≠ 0 → F κ κ = F δ δ := by
     intro κ hκ
     rw [hD] at hκ
     obtain ⟨w, hw, rfl⟩ := exists_eq_of_coeff_alternant_ne_zero hκ
-    exact form_apply_eq_of_mem_reflectionGroup hF hw ρ ρ
-  have hbil : (2 : ℚ) • bil F (denominator b ρ) χ =
-      conv (denominator b ρ) (∑ i ∈ posRoots b, U i) :=
-    two_smul_bil_denominator (posRoots b) P.root ρ h2ρ χ U hU
-  have key : lap F (conv (denominator b ρ) χ) = (F ρ ρ + c0) • conv (denominator b ρ) χ := by
+    exact form_apply_eq_of_mem_reflectionGroup hF hw δ δ
+  have hbil : (2 : ℚ) • bil F (denominator b δ) χ =
+      conv (denominator b δ) (∑ i ∈ posRoots b, U i) +
+        F ζ lam • conv (denominator b δ) χ := by
+    rw [← conv_smul_right, ← hder]
+    exact two_smul_bil_denominator_of_shift (posRoots b) P.root δ χ U hU
+  have key : lap F (conv (denominator b δ) χ) =
+      (F δ δ + c0 + F ζ lam) • conv (denominator b δ) χ := by
     rw [lap_conv hFs hDF χ, hbil, hsumU, conv_sub_right, conv_smul_right]
-    simp only [c0, add_smul]
+    simp only [add_smul]
     abel
-  have hc0 : F ρ ρ + c0 = F (lam + ρ) (lam + ρ) := by
-    have : ∑ i ∈ posRoots b, F lam (P.root i) = 2 * F lam ρ := by
-      rw [← map_sum, ← h2ρ, map_nsmul, nsmul_eq_mul]
-      norm_num
-    simp only [c0, this, map_add, LinearMap.add_apply]
-    rw [hFs ρ lam]
+  have hc0 : F δ δ + c0 + F ζ lam = F (lam + δ) (lam + δ) := by
+    have hcorrection : F ζ lam = 2 * F lam δ - ∑ i ∈ posRoots b, F lam (P.root i) := by
+      rw [hFs ζ lam]
+      norm_num [ζ, map_sum, nsmul_eq_mul]
+    simp only [c0, hcorrection, map_add, LinearMap.add_apply]
+    rw [hFs δ lam]
     ring
-  set g := denominator b ρ * ofCoeff c with hgdef
-  have hχg : conv (denominator b ρ) χ = fun ν => (g.coeff ν : ℚ) :=
-    conv_coeff (denominator b ρ) (ofCoeff c)
-  have hg : ∀ ν, F ν ν * (g.coeff ν : ℚ) = F (lam + ρ) (lam + ρ) * g.coeff ν := by
+  set g := denominator b δ * ofCoeff c with hgdef
+  have hχg : conv (denominator b δ) χ = fun ν => (g.coeff ν : ℚ) :=
+    conv_coeff (denominator b δ) (ofCoeff c)
+  have hg : ∀ ν, F ν ν * (g.coeff ν : ℚ) = F (lam + δ) (lam + δ) * g.coeff ν := by
     intro ν
     have := congrFun key ν
     rw [hχg, hc0] at this
     simpa [lap] using this
-  -- `g` is alternating, below `λ + ρ`, with coefficient `1` there.
+  -- `g` is alternating, below `λ + δ`, with coefficient `1` there.
   have hact : ∀ w ∈ reflectionGroup P, act w (ofCoeff c) = ofCoeff c := by
     intro w hw
     ext μ
@@ -560,25 +621,25 @@ theorem alternant_mul_ofCoeff_eq (hFs : ∀ x y, F x y = F y x)
     exact apply_eq_of_mem_reflectionGroup hinv (inv_mem hw) μ
   have hgalt : IsAlternating P g := by
     intro w hw
-    rw [hgdef, map_mul, isAlternating_denominator b hρ w hw, hact w hw, smul_mul_assoc]
+    rw [hgdef, map_mul, isAlternating_denominator_of_pairing_eq_one b hδ w hw,
+      hact w hw, smul_mul_assoc]
   have hcbelow : IsBelow b (ofCoeff c) lam := fun μ hμ => hbelow μ hμ
-  have hgbelow : IsBelow b g (ρ + lam) := (isBelow_denominator b ρ).1.mul hcbelow
-  have hg1 : g.coeff (lam + ρ) = 1 := by
-    rw [add_comm, hgdef, (isBelow_denominator b ρ).1.coeff_mul hcbelow,
-      (isBelow_denominator b ρ).2, coeff_ofCoeff, hlam, one_mul]
+  have hgbelow : IsBelow b g (δ + lam) := (isBelow_denominator b δ).1.mul hcbelow
+  have hg1 : g.coeff (lam + δ) = 1 := by
+    rw [add_comm, hgdef, (isBelow_denominator b δ).1.coeff_mul hcbelow,
+      (isBelow_denominator b δ).2, coeff_ofCoeff, hlam, one_mul]
   have hdom := isDominant_of_invariant b hinv (by rw [hlam]; exact one_ne_zero) hbelow
-  have hstrict : IsStrictlyDominant b (lam + ρ) := fun a => by
+  have hstrict : IsStrictlyDominant b (lam + δ) := fun a => by
     have h1 := hdom a
-    have h2 := pairing_rho_eq_one b hρ a
-    rw [map_add, LinearMap.add_apply, h2]
+    rw [map_add, LinearMap.add_apply, hδ a]
     omega
-  have huniq : ∀ ν, IsStrictlyDominant b ν → g.coeff ν ≠ 0 → ν = lam + ρ := by
+  have huniq : ∀ ν, IsStrictlyDominant b ν → g.coeff ν ≠ 0 → ν = lam + δ := by
     intro ν hν hne
-    have hle : lam + ρ - ν ∈ positiveCone P b := by
-      rw [add_comm lam ρ]
+    have hle : lam + δ - ν ∈ positiveCone P b := by
+      rw [add_comm lam δ]
       exact hgbelow ν hne
     by_contra hne'
-    have hd0 : lam + ρ - ν ≠ 0 := sub_ne_zero.mpr (Ne.symm hne')
+    have hd0 : lam + δ - ν ≠ 0 := sub_ne_zero.mpr (Ne.symm hne')
     have hlt := form_lt_of_mem_positiveCone b hFs hF hpos hν.isDominant hle hd0
     rw [add_sub_cancel] at hlt
     have hne'' : (g.coeff ν : ℚ) ≠ 0 := by exact_mod_cast hne
@@ -586,6 +647,22 @@ theorem alternant_mul_ofCoeff_eq (hFs : ∀ x y, F x y = F y x)
     linarith
   rw [← hD]
   exact eq_alternant_of_isBelow b hgalt hstrict hg1 huniq
+
+/-- The Weyl character formula from Freudenthal's recursion for an integral
+half sum `ρ` of the positive roots. -/
+theorem alternant_mul_ofCoeff_eq (hFs : ∀ x y, F x y = F y x)
+    (hF : ∀ i x y, F (P.reflection i x) (P.reflection i y) = F x y)
+    (hpos : ∀ x, x ≠ 0 → 0 < F x x) {ρ : M}
+    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i)
+    (c : M →₀ ℤ) (lam : M) (hinv : ∀ i μ, c (P.reflection i μ) = c μ) (hlam : c lam = 1)
+    (hbelow : ∀ μ, c μ ≠ 0 → lam - μ ∈ positiveCone P b)
+    (hfreud : ∀ μ, (F lam lam + ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), F lam (P.root i) -
+        F μ μ) * (c μ : ℚ) =
+      ∑ᶠ (i : ι) (j : ℕ), F (μ + (j + 1) • P.root i) (P.root i) *
+        (c (μ + (j + 1) • P.root i) : ℚ)) :
+    alternant P ρ * ofCoeff c = alternant P (lam + ρ) :=
+  alternant_mul_ofCoeff_eq_of_pairing_eq_one b hFs hF hpos (pairing_rho_eq_one b hρ)
+    c lam hinv hlam hbelow hfreud
 
 end Main
 

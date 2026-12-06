@@ -14,7 +14,7 @@ namespace Langlands.Shimura.AlgebraInvolution
 open MvPolynomial
 open scoped TensorProduct
 
-variable {K A : Type} [CommRing K] [Ring A] [Algebra K A]
+variable {K : Type} {A : Type*} [CommRing K] [Ring A] [Algebra K A]
 variable {ι : Type} [Fintype ι] (σ : AlgebraInvolution K A) (b : Module.Basis ι K A)
 variable [Algebra K ℂ]
 

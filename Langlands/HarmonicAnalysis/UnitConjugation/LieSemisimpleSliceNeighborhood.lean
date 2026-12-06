@@ -104,8 +104,20 @@ def LieSemisimpleSliceNeighborhoodStatement : Prop :=
       ∀ (g : Aˣ) (X Y : C(F, S)), X ∈ U → Y ∈ U →
         conjugationHomeomorph g X.val = Y.val → (g : A) ∈ C(F, S)
 
-theorem lieSemisimpleSliceNeighborhood : LieSemisimpleSliceNeighborhoodStatement.{u, v} := by
-  intro F _ _ _ _ A _ _ _ _ X₀ h₀
+/-- The smaller centralizer slice may be chosen to contain the given point. -/
+theorem exists_lieSemisimpleSliceNeighborhood_mem
+    (F : Type u) [NontriviallyNormedField F] [CompleteSpace F] [IsUltrametricDist F] [PerfectField F]
+    (A : Type v) [NormedRing A] [NormedAlgebra F A] [FiniteDimensional F A] [IsSemisimpleRing A]
+    (X₀ : A) (h₀ : ∀ Z ∈ Subalgebra.center F A, ¬ IsNilpotent (X₀ - Z)) :
+    ∃ S : A, (Algebra.lmul F A S).IsSemisimple ∧ IsSemisimpleRing (C(F, S)) ∧
+      finrank F (C(F, S)) < finrank F A ∧
+    ∃ U : Set (C(F, S)), IsClopen U ∧ IsClopen (conjugationSaturation (Subtype.val '' U : Set A)) ∧
+      X₀ ∈ (Subtype.val '' U : Set A) ∧
+      IsOpenMap (lieConjugationOnSlice (C(F, S)) U) ∧
+      (∀ g : (C(F, S))ˣ, ∀ X ∈ U, conjugationHomeomorph g X ∈ U) ∧
+      (∀ X ∈ U, Injective (sliceIntertwiner X X)) ∧
+      ∀ (g : Aˣ) (X Y : C(F, S)), X ∈ U → Y ∈ U →
+        conjugationHomeomorph g X.val = Y.val → (g : A) ∈ C(F, S) := by
   let : IsModuleTopology F A := isModuleTopologyOfFiniteDimensional
   let : CompleteSpace A := FiniteDimensional.complete F A
   have hn : 0 < finrank F A := by
@@ -149,10 +161,6 @@ theorem lieSemisimpleSliceNeighborhood : LieSemisimpleSliceNeighborhoodStatement
       exact ⟨x.property, hx⟩
     · rintro ⟨hX, hx⟩
       exact ⟨⟨X, hX⟩, hx, rfl⟩
-  have hX₀ : X₀ ∈ Ω := by
-    refine (hΩmem X₀).mpr ⟨hb₀, ?_⟩
-    rw [show r X₀ = S from he₀]
-    exact subset_conjugationSaturation _ (mem_singleton S)
   let D' : Set B := (Subtype.val : B → A) ⁻¹' D
   have hD' : IsClopen D' := hD.preimage continuous_subtype_val
   let r' (X : B) : B := aeval X (coefficientRootPolynomial (c (char X.val)))
@@ -223,14 +231,14 @@ theorem lieSemisimpleSliceNeighborhood : LieSemisimpleSliceNeighborhoodStatement
         change conjugationHomeomorph g Y = X
         rw [show Y = (conjugationHomeomorph g).symm X from (conjugationHomeomorph_symm g X).symm,
           Homeomorph.apply_symm_apply]⟩
-  have hSat₀ : X₀ ∈ conjugationSaturation (Subtype.val '' U : Set A) := hΩeq.symm ▸ hX₀
-  have hUne : U.Nonempty := by
-    obtain ⟨_, _, ⟨Y, hY, _⟩, _⟩ := mem_conjugationSaturation_iff.mp hSat₀
-    exact ⟨Y, hY⟩
+  have hX₀comm : Commute S X₀ :=
+    (show r X₀ = S from he₀) ▸ (commute_of_commute_aeval (Commute.refl X₀) _).symm
+  let X₀' : B := ⟨X₀, mem_centralizer_of_commute hX₀comm⟩
+  have hX₀U : X₀' ∈ U := (hUmem X₀').mpr ⟨hb₀, he₀⟩
   have hCompl := isCompl_centralizer_range_adjoint hSS
   have hInj (X : B) (hX : X ∈ U) : Injective (sliceIntertwiner X X) :=
     injective_sliceIntertwiner_of_polynomial hCompl X _ ((hUmem X).mp hX).2
-  refine ⟨S, hSS, hBss, hBdim, U, hUne, hU, hΩeq.symm ▸ hΩ, hSat₀,
+  refine ⟨S, hSS, hBss, hBdim, U, hU, hΩeq.symm ▸ hΩ, ⟨X₀', hX₀U, rfl⟩,
     lieConjugationSliceSubmersion F A B U hU.2 fun X hX =>
       sup_range_eq_top_of_sliceIntertwiner hCompl X (hInj X hX), ?_, hInj, ?_⟩
   · intro g X hX
@@ -247,5 +255,13 @@ theorem lieSemisimpleSliceNeighborhood : LieSemisimpleSliceNeighborhoodStatement
         _ = S := (congrArg r hXY).trans ((hUmem Y).mp hY).2
     apply mem_centralizer_of_commute
     exact (g.mul_inv_eq_iff_eq_mul.mp hsG).symm
+
+theorem lieSemisimpleSliceNeighborhood : LieSemisimpleSliceNeighborhoodStatement.{u, v} := by
+  intro F _ _ _ _ A _ _ _ _ X₀ h₀
+  obtain ⟨S, hSS, hBss, hBdim, U, hU, hΩ, hX₀, hOpen, hInv, hInj, hTransport⟩ :=
+    exists_lieSemisimpleSliceNeighborhood_mem F A X₀ h₀
+  obtain ⟨Y, hY, rfl⟩ := hX₀
+  exact ⟨S, hSS, hBss, hBdim, U, ⟨Y, hY⟩, hU, hΩ,
+    subset_conjugationSaturation _ ⟨Y, hY, rfl⟩, hOpen, hInv, hInj, hTransport⟩
 
 end Langlands.HarmonicAnalysis.UnitConjugation

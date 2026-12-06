@@ -1,0 +1,5 @@
+# Weyl comparison for chart double-coset coefficients
+
+`ChartSatakeWeylStatement` gives the coefficient relation for the unnormalized Satake polynomial of a finite double-coset indicator of the similitude chart level. It assumes that the chart has positive matrix size and that the rational prime \(p\) is unramified in the CM field \(K\). At the Weyl translate \(s\cdot m\) of a cocharacter \(m\), the coefficient is the coefficient at \(m\) multiplied by \(\sqrt p\) raised to `weylExponent`.
+
+For an indicator \(f\), the valuation-slice count equals \(\int_N f(t_m u)\,du\), where \(t_m\) is `c.cocharPoint m`, \(N\) is the upper unipotent subgroup, and \(N\cap c.\mathrm{level}\) has volume one. Cartier's normalization and Weyl symmetry give the factor \(\delta(t_m)^{1/2}/\delta(t_{s\cdot m})^{1/2}\), where \(\delta\) is the adjoint modulus on \(N\). See Cartier, *Representations of p-adic groups: a survey*, §4.1–4.2, equations (19) and (20), in *Automorphic Forms, Representations and L-functions*, Part 1, Corvallis, 1979, printed pp. 144–148.

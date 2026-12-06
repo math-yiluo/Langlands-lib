@@ -4,6 +4,7 @@ import Langlands.Algebra.HarishChandra.LeviComponentFacts
 import Langlands.Shimura.PEL.HarrisKottwitzRealTests
 import Langlands.Shimura.Unitary.HarrisUnitaryRelativeCohomology
 import Langlands.Shimura.Unitary.SimilitudeLieChart
+import Langlands.Representation.Archimedean.LinearActionAndDual
 
 /-! # Norm-one restriction of the Harris infinitesimal character -/
 
@@ -208,29 +209,13 @@ theorem harrisNormOneInfinitesimalCharacter
     exact ⟨s, (AlgHom.congr_fun (lift_eq_evaluateSplitCentre D C π hπ) z.val).trans hs,
       (AlgHom.congr_fun (lift_eq_evaluateSplitCentre D C π' hπ') z.val).trans hs'⟩
 
-private def negativeTranspose {𝔩 V : Type*} [LieRing 𝔩] [LieAlgebra ℂ 𝔩]
-    [AddCommGroup V] [Module ℂ V] (d : 𝔩 →ₗ⁅ℂ⁆ Module.End ℂ V) :
-    𝔩 →ₗ⁅ℂ⁆ Module.End ℂ (Module.Dual ℂ V) where
-  toFun X := -(d X).dualMap
-  map_add' X Y := by
-    ext f x
-    simp [LinearMap.dualMap_apply, add_comm]
-  map_smul' c X := by
-    ext f x
-    simp [LinearMap.dualMap_apply]
-  map_lie' {X Y} := by
-    rw [LieHom.map_lie]
-    ext f x
-    simp [LieRing.of_associative_ring_bracket, LinearMap.dualMap_apply, Module.End.mul_apply,
-      neg_sub]
-
 variable {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
   {W : Type a} [AddCommGroup W] [Module L W]
   (ρ : (D.rationalInvolution.baseChange L).AlgebraicRepresentation W)
 
 /-- The negative-transpose action on the dual of the complex coefficient module. -/
 def coefficientDualLie : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ (Module.Dual ℂ (ℂ ⊗[L] W)) :=
-  negativeTranspose (D.coefficientLie ρ)
+  Langlands.Archimedean.contragredientLie (D.coefficientLie ρ)
 
 theorem hasDualInfinitesimalCharacter_iff_normOne (P : RealRepresentation.{u,v,w,h} D C) :
     HasDualInfinitesimalCharacter D C ρ P ↔

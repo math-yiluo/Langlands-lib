@@ -1,0 +1,7 @@
+# Local components of adelic power coroots
+
+Insert a local unit into the ideles using the restricted product of the Hilbert-symbol completions. The finite-place comparison transports units through `finitePlaceCompletionRingEquiv`. At an archimedean place the idele and Hilbert-symbol constructions already use the same completion.
+
+The restricted coroot family evaluates to the chosen local coroot word at the specified place. At every other place it evaluates to the word with parameter one. In the Hilbert-symbol cover the inverse-symbol defect hypothesis and skew symmetry identify the local word on powers with the Bruhat torus section, including the identity at parameter one. Therefore the restricted power-coroot family is the single-place family of the inverse image of that torus section. The adelic quotient map on this family is the local embedding.
+
+The local embedded element belongs to the adelic power-center preimage because it equals the adelic power coroot on the corresponding single-place idele. For the Hecke character attached to an inducing character, the finite and archimedean component formulas follow by evaluating the character on this element. They use the inverse-symbol defect hypothesis and the topology and rational splitting assumptions of `kpAdelicPowerHeckeCharacter`. This identifies the local evaluations used by Kazhdan and Patterson in *Metaplectic forms* (1984), §II.1, pp. 109–110. [Kazhdan–Patterson, *Metaplectic forms*](https://www.numdam.org/articles/10.1007/BF02698770/)

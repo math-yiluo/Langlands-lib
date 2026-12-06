@@ -1,0 +1,7 @@
+# Polynomial functions on a unitary row orbit
+
+For a chosen row index \(o\) of \(U(n)\), `compactOrbitPolynomialFunctions` is the complex algebra of functions given by polynomials in that row and its conjugate. `exists_aeval_compactOrbit_of_finiteDimensional` gives an explicit polynomial existence statement for a continuous function \(f\) that is left invariant under the stabilizer of the chosen row of the identity and whose left translates span a finite-dimensional space. In Lean this span is expressed as the span of right translates of \(F(x)=f(x^{-1})\).
+
+The proof uses the height \(h(s)=(1+\operatorname{Re}s_{oo})/2\). Its height-one locus fixes the chosen row, by the unit norm of that row. The convolutions \(T_m(x)=\int h(s)^m F(xs)\,ds\) belong to the right-translate span of \(F\). By left invariance of Haar measure, \(T_m(x)=\int h(x^{-1}k)^m F(k)\,dk\). Expanding the matrix product expresses the kernel as a polynomial in the chosen row of \(x^{-1}\) and its conjugate, with continuous coefficient functions of \(k\). Integrating the coefficients gives a polynomial expression for \(T_m\).
+
+If \(F\) were outside the span of these convolutions, a separating linear functional could be expressed on the finite-dimensional translate space by finitely many point evaluations. Its value on the translates of \(F\) is a continuous scalar function with all height moments zero and with common value on the height-one locus equal to the functional's value at \(F\). The compact maximum-locus moment criterion makes this value zero, a contradiction.

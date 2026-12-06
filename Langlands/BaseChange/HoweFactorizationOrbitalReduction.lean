@@ -1,4 +1,5 @@
 import Langlands.BaseChange.PadicMinimalElementParahoricData
+import Langlands.BaseChange.SubfieldCommutantIntegralCoordinates
 import Langlands.BaseChange.SubfieldOrbitalLemma
 import Langlands.BaseChange.SubfieldPrincipalUnitParahoric
 import Langlands.LocalField.PadicTowerModuleTopology
@@ -12,7 +13,8 @@ namespace Langlands.BaseChange
 open ValuativeRel IsLocalRing IsDiscreteValuationRing Langlands.BushnellKutzko
 open Langlands.BushnellKutzko.SplitTypeJacquet Langlands.GeneralLinear Langlands.Unramified
 open MeasureTheory Langlands.QuotientIntegration Langlands.TraceFormula
-open SubfieldCommutantGroup SubfieldOrbitalDescent SubfieldOrbitalReduction SubfieldOrbitalLemma
+open SubfieldCommutantGroup SubfieldCommutantParahoric SubfieldOrbitalDescent
+open SubfieldOrbitalReduction SubfieldOrbitalLemma
 
 universe u v w
 
@@ -47,13 +49,16 @@ private theorem exists_constant_blockShape (hn : Module.finrank F K = m + 1) :
 
 end BlockShape
 
+private def withIntegralChainCoordinates {F : Type u} [Field F] [ValuativeRel F]
+    {D : Type v} [Field D] [ValuativeRel D] {n : ℕ} [Module D (Fin n → F)]
+    (retainIntegral : Bool) (B : Module.Basis (Fin (Module.finrank D (Fin n → F))) D (Fin n → F))
+    (P : Prop) : Prop :=
+  if retainIntegral then
+    (∀ x : Fin n → F, (∀ j, x j ∈ 𝒪[F]) ↔ ∀ i, B.repr x i ∈ 𝒪[D]) ∧ P
+  else P
+
 open Classical in
-/-- For a minimal scalar of `D/F` times a principal unit of `K`, take the normalized
-rotation-coset test of a repeated block shape. Its weighted orbital integral vanishes
-unless the residue degree of `D/F` divides every block. In the divisible case it
-descends to the normalized parahoric test at the principal unit, in coordinates over
-`D` that give the determinant-norm identity. -/
-def HoweFactorizationOrbitalReductionStatement : Prop :=
+private def howeFactorizationOrbitalReductionProp (retainIntegral : Bool) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (F : PadicField.{u} p) (D : PadicField.{v} p)
     [Algebra F.Carrier D.Carrier] [IsScalarTower (Padic p) F.Carrier D.Carrier]
     [FiniteDimensional F.Carrier D.Carrier]
@@ -95,7 +100,7 @@ def HoweFactorizationOrbitalReductionStatement : Prop :=
         ∃ (θ : C ≃ₜ* H) (α' : BlockShape (Module.finrank D.Carrier V))
           (B : Module.Basis (Fin (Module.finrank D.Carrier V)) D.Carrier V)
           (z : H),
-        α'.length = α.length ∧
+        withIntegralChainCoordinates retainIntegral B (α'.length = α.length ∧
         (∀ (i : Fin α'.length) (j : Fin α.length), (i : ℕ) = j → f * α'.size i = α.size j) ∧
         (∀ g : C, Matrix.toLin B B (θ g : Matrix _ _ D.Carrier) = subfieldLinearMap g) ∧
         (∀ g : C, Matrix.GeneralLinearGroup.det (g : G) =
@@ -128,11 +133,24 @@ def HoweFactorizationOrbitalReductionStatement : Prop :=
           weightedOrbitalIntegral ω γ hω ν test =
             weightedOrbitalIntegral ω' z hω' ν' (fun x =>
               ((μ' (J0 D.Carrier (blkOf α'))).toReal⁻¹ : ℝ) *
-                if x ∈ J0 D.Carrier (blkOf α') then 1 else 0)))
+                if x ∈ J0 D.Carrier (blkOf α') then 1 else 0))))
+
+/-- For a minimal scalar of `D/F` times a principal unit of `K`, take the normalized
+rotation-coset test of a repeated block shape. Its weighted orbital integral vanishes
+unless the residue degree of `D/F` divides every block. In the divisible case it
+descends to the normalized parahoric test at the principal unit, in coordinates over
+`D` that give the determinant-norm identity. -/
+def HoweFactorizationOrbitalReductionStatement : Prop :=
+  howeFactorizationOrbitalReductionProp.{u, v, w} false
+
+/-- The parahoric descent with the additional property that the basis over `D`
+identifies the image of the integers of `K` with the standard integral lattice over `D`. -/
+def HoweFactorizationIntegralOrbitalReductionStatement : Prop :=
+  howeFactorizationOrbitalReductionProp.{u, v, w} true
 
 set_option maxHeartbeats 1300000 in
-/-- Proof of `HoweFactorizationOrbitalReductionStatement`. -/
-theorem howeFactorizationOrbitalReduction : HoweFactorizationOrbitalReductionStatement.{u, v, w} := by
+private theorem howeFactorizationOrbitalReductionWithBasis (retainIntegral : Bool) :
+    howeFactorizationOrbitalReductionProp.{u, v, w} retainIntegral := by
   classical
   intro p _ F D _ _ _ K _ _ _ _ _ m b π hπ δ y hmin hy hsmall
   have hn : Module.finrank F.Carrier K = m + 1 := by simpa using b.finrank_eq
@@ -172,21 +190,48 @@ theorem howeFactorizationOrbitalReduction : HoweFactorizationOrbitalReductionSta
   · intro hdiv
     have hAstab := SubfieldParahoricFactorization.subfieldUnits_mem_stabilizer_repeatShape
       hπ A₀ hsize hstab α hN hdiv
-    obtain ⟨θ₀, α', hlen', hsize', hJ, hdet, B, hB⟩ :=
-      subfieldCommutantParahoric.2 F.Carrier D.Carrier
-        (padicSubfieldIntegerEquiv F D) (padicSubfieldIntegerEquiv_coe F D) π hπ m s α hN hAstab
+    let L := compositionChain hπ A
+    let φ := padicSubfieldIntegerEquiv F D
+    let hφ := padicSubfieldIntegerEquiv_coe F D
+    let θ₀ := commutantCoordinates φ hφ L hAstab
+    let α' := commutantShape φ hφ L hAstab
+    obtain ⟨B, hB₀, hB⟩ := subfieldCommutantIntegralCoordinates F.Carrier D.Carrier φ hφ
+      (m + 1) L hAstab
+    have hBint :
+        ∀ x : V, (∀ j, x j ∈ 𝒪[F.Carrier]) ↔ ∀ i, B.repr x i ∈ 𝒪[D.Carrier] := by
+      intro x
+      have hx := hB₀ x
+      rw [show L = compositionChain hπ A from rfl, compositionChain,
+        LatticeChain.blockChain_lattice_zero, LatticeChain.mem_standardLattice] at hx
+      exact hx
     let : IsModuleTopology F.Carrier D.Carrier := PadicField.padicTowerModuleTopology p F D
     let θ : C ≃ₜ* H := SubfieldCommutantTopology.continuousMulEquivOfToLin F.Carrier B θ₀ hB
     let z := θ ⟨Matrix.GeneralLinearGroup.map (𝒪[F.Carrier]).subtype k, hkc⟩
     have hz : ((θ.symm z : C) : G) = Matrix.GeneralLinearGroup.map (𝒪[F.Carrier]).subtype k := by
       simp [z]
-    refine ⟨θ, α', B, z, hlen', hsize', hB, hdet, ?_, ?_⟩
+    have hkeep (P : Prop) : withIntegralChainCoordinates retainIntegral B P ↔ P := by
+      cases retainIntegral
+      · rfl
+      · exact ⟨And.right, fun hP => ⟨hBint, hP⟩⟩
+    refine ⟨θ, α', B, z, (hkeep _).mpr ?_⟩
+    refine ⟨length_commutantShape_repeatShape φ hφ hπ α hN hAstab,
+      residueDegree_mul_commutantShape_size φ hφ hπ α hN hAstab, hB,
+      det_eq_map_norm_det φ hφ L hAstab, ?_, ?_⟩
     · rw [hz, hk]
     · intro hreg T' Q' _ _ _ _ μ _ _ _ μ' _ _ _ _ _ μT _ _ _ μT' _ _ _ hmap
         _ _ _ _ ν ν' hν hν' ω hωc hω hωJ test hint ω'
       exact ⟨comp_symm_eq_one_of_central θ δ z ω _ hz γ hγ hω,
         weightedOrbitalIntegral_normalized_eq F D.Carrier hπ hϖ δ d b₀ a hδ ha hares hcop htame
-          k hlow hdiag hkc A₀ hsize hstab α hN hdiv θ α' hJ z hz γ hγ hreg hmap hν hν' ω hωc hω
-          hωJ hint⟩
+          k hlow hdiag hkc A₀ hsize hstab α hN hdiv θ α'
+          (mem_J0_repeatShape_iff φ hφ hπ α hN hAstab) z hz γ hγ hreg hmap hν hν' ω hωc hω hωJ hint⟩
+
+/-- Proof of `HoweFactorizationOrbitalReductionStatement`. -/
+theorem howeFactorizationOrbitalReduction : HoweFactorizationOrbitalReductionStatement.{u, v, w} :=
+  howeFactorizationOrbitalReductionWithBasis false
+
+/-- Proof of `HoweFactorizationIntegralOrbitalReductionStatement`. -/
+theorem howeFactorizationIntegralOrbitalReduction :
+    HoweFactorizationIntegralOrbitalReductionStatement.{u, v, w} :=
+  howeFactorizationOrbitalReductionWithBasis true
 
 end Langlands.BaseChange

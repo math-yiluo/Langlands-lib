@@ -1,0 +1,5 @@
+# Fixed-character comparison for the archimedean pair at small level
+
+`cmHarrisArchimedeanSmoothComparisonEquiv` is the linear equivalence whose forward map is the published fixed-character comparison at a small level equipped with a compact component atlas. Its bijectivity theorem transports the norm-one comparison along the restriction equivalences for the actual archimedean pair.
+
+The positive real scalar action cancels between the smooth functions and the inverse-character coefficients. For the scalar Lie generator, right differentiation of a nonzero smooth level vector at a point where it is nonzero gives the derivative of the scalar character. Differentiating the product of that character and a paired coefficient vector gives the negative derivative on the inverse-character coefficients. The infinitesimal action therefore cancels on pure tensors, and the published cancellation on automorphic forms gives the other restriction equivalence. Naturality of relative cohomology restriction makes these equivalences commute with the inclusion.

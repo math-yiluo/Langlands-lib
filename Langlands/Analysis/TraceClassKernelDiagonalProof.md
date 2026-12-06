@@ -4,6 +4,8 @@
 
 ## Implemented proof
 
+The rank-one expansion and its trace formula are available as `exists_traceClass_expansion`.
+
 1. **Operator expansion.** `traceClassFactorization` gives `T = B ∘ C` with both factors Hilbert–Schmidt. On a Hilbert basis `d` take `a i = B (d i)` and `b i = C.adjoint (d i)`. Basis independence and `isHilbertSchmidt_adjoint` give summability of the squared norms of both families. Only the countable support of the first squared-norm family is needed: outside it `a i = 0`. Expanding `C φ` in the basis and applying `B` gives `T φ = Σ i, ⟪b i, φ⟫ • a i`, using the inner product linear in its second argument. `hilbertSchmidtProductTrace` and `operatorTraceBasis` identify `Σ i, ⟪b i, a i⟫` with `operatorTrace T`.
 2. **Square tests.** On any finite-measure measurable set `A`, test the operator with `φ = 1_A` in `L²`. The kernel is integrable on `A × A` by the finite-measure restriction of its `L²` hypothesis. Fubini and the kernel-action hypothesis give `∫_{A × A} K = ⟪φ, T φ⟫`. Applying the continuous linear functional `⟪φ, ·⟫` to the operator expansion computes this as `Σ i, (∫_A a i) conj (∫_A b i)`. This step does not require uniqueness of `L²` kernels.
 3. **Almost everywhere diagonal identity.** On the restriction of `μ` to each finite-measure spanning set `S`, the square tests follow by using `A ∩ S` in step 2. The companion modules `TraceClassKernelDiagonalCells` and `TraceClassKernelDiagonalCore` prove that these identities and the continuity hypothesis give `K x x = Σ i, a i x * conj (b i x)` almost everywhere on the restriction. The countable spanning sets cover the space, so the identity holds `μ`-almost everywhere.

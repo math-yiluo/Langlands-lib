@@ -20,15 +20,17 @@ identifying the base change to the last stage with an iterated base change agree
   `k ⊆ ℓ ⊆ K ⊆ L` (with all scalar towers) and a commutative group scheme `T` over `k`,
 
   `(torusTowerIso k ℓ L T).hom ≫ (torusTowerIso ℓ K L T_ℓ).hom =
-    (torusTowerIso k K L T).hom ≫ (T_L-base change of (torusTowerIso k ℓ K T).hom)`,
+    (torusTowerIso k K L T).hom ≫ (base change along Spec L ⟶ Spec K of (torusTowerIso k ℓ K T).hom)`,
 
   both sides being isomorphisms `T_L ≅ ((T_ℓ)_K)_L`.
 
 ## Proof
 
-The first lemma unfolds `towerIsoOf` (for `b_K = j ≫ b_L` it is the inverse of
-`baseChangeCompIso`) and uses `baseChangeCompIso_inv_fst`. The second is the defining property of
-`Over.pullback` on morphisms.
+For `b_K = j ≫ b_L`, the comparison `towerIsoOf` in the first lemma is induced
+by `baseChangeCompIso` from the direct base change to the iterated base change.
+The proof precomposes `baseChangeCompIso_inv_fst` with the forward comparison
+and cancels the comparison with its inverse. The second lemma uses the defining
+property of `Over.pullback` on morphisms.
 
 For the coherence, both sides are morphisms of group schemes, so it suffices to compare their
 underlying morphisms of schemes over `S₃`. The target is an iterated pullback, so the

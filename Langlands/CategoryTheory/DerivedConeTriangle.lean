@@ -29,7 +29,7 @@ variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
 
 section ChainLevel
 
-private lemma mappingCone_map_congr {K₁ L₁ K₂ L₂ : CochainComplex D ℤ} (φ₁ : K₁ ⟶ L₁)
+lemma mappingCone_map_congr {K₁ L₁ K₂ L₂ : CochainComplex D ℤ} (φ₁ : K₁ ⟶ L₁)
     (φ₂ : K₂ ⟶ L₂) {a a' : K₁ ⟶ K₂} {b b' : L₁ ⟶ L₂} (ha : a = a') (hb : b = b')
     (comm : φ₁ ≫ b = a ≫ φ₂) :
     CochainComplex.mappingCone.map φ₁ φ₂ a b comm =

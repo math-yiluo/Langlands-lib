@@ -16,6 +16,11 @@ on one domain and its cutoff on the complementary domain. The former
 is killed by the local hypothesis and the latter is supported in the
 remaining domains. Induction gives the claimed vanishing.
 
+`clopenDensityGluing_of_cutoffs` makes the finite-cover argument
+available for any predicate on tests preserved by cutoff to each
+chosen clopen set and its complement. The regular orbital case
+supplies this closure using conjugation invariance of the sets.
+
 This is the clopen gluing argument in Harish-Chandra, *Admissible
 invariant distributions on reductive p-adic groups* (AMS, 1999),
 Corollary 3.10, printed p. 25, for the unit group of a finite-dimensional

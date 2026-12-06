@@ -2,6 +2,7 @@ import Langlands.Representation.Archimedean.Kostant.ProductHighestWeight
 import Langlands.Shimura.PEL.HarrisDiscreteSeriesFinitenessReduction
 import Langlands.Shimura.Unitary.SimilitudeNormOneRelativeCohomology
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import Langlands.Shimura.PEL.HarrisKottwitzNormOneInfinitesimal
 
 /-!
 # Highest weight of the Harris contragredient coefficient
@@ -26,22 +27,6 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 open Langlands.Archimedean.Kostant
 
-private def dualLieAction {𝔤 : Type g} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
-    {V : Type b} [AddCommGroup V] [Module ℂ V]
-    (d : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ V) : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ (Module.Dual ℂ V) where
-  toFun X := -(d X).dualMap
-  map_add' X Y := by
-    ext f x
-    simp [LinearMap.dualMap_apply, add_comm]
-  map_smul' c X := by
-    ext f x
-    simp [LinearMap.dualMap_apply]
-  map_lie' {X Y} := by
-    rw [LieHom.map_lie]
-    ext f x
-    simp [LieRing.of_associative_ring_bracket, LinearMap.dualMap_apply, Module.End.mul_apply,
-      neg_sub]
-
 variable {E : Type u} {F : Type v} {A : Type w}
   [Field E] [NumberField E] [IsTotallyReal E]
   [Field F] [NumberField F] [IsTotallyComplex F]
@@ -62,7 +47,7 @@ local notation "V" => ℂ ⊗[L] W
 /-- The Lie action used to specify the dual infinitesimal character of the coefficient. -/
 def harrisCoefficientDualLie :
     D.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (Module.Dual ℂ V) :=
-  dualLieAction (D.coefficientLie ρ)
+  coefficientDualLie D ρ
 
 theorem hasDualInfinitesimalCharacter_iff_harrisCoefficientDualLie
     (P : RealRepresentation.{u,v,w,h} D C) :

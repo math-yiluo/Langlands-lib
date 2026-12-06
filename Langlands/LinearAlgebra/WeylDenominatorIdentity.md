@@ -24,6 +24,11 @@ standard uniqueness argument: both sides are alternating, both are supported
 below `ρ` with coefficient `1` at `ρ`, and `ρ` is the only strictly dominant
 element below `ρ`.
 
+The same argument works for an integral shift `δ` with simple coroot pairings
+equal to `1`. For the diagonal torus of `GL_n`, the tuple `(n−1, …, 0)` is
+such a shift, including when the half sum of positive roots has half-integral
+entries.
+
 ## The action of `W` on `ℤ[M]`
 
 - `act w`: for a linear automorphism `w` of `M`, the ring automorphism of
@@ -99,30 +104,37 @@ Here `ι` is a `Fintype`.
 - `denominator b ρ` is `e^ρ ∏_{α > 0} (1 - e^{-α})`. `isBelow_denominator`:
   it is below `ρ` with coefficient `1` at `ρ`.
 
-The remaining results assume that `P` is reduced and that
-`2 • ρ = ∑ᶠ (i) (_ : α_i ∈ positiveCone P b), α_i`. This is the hypothesis on
-`rho` in the target statement.
+For a reduced root pairing, take a shift `δ` with `⟨δ, α_a^∨⟩ = 1` for each
+simple `a`.
 
-- `act_reflection_denominator`: for a simple `a`, `s_a` sends the denominator
-  to its negative. Since `⟨ρ, α_a^∨⟩ = 1` (`pairing_rho_eq_one`),
-  `s_a ρ = ρ - α_a`. The reflection permutation of `s_a` permutes the positive
+- `act_reflection_denominator_of_pairing_eq_one` shows that each simple `s_a`
+  sends the denominator to its negative. The pairing hypothesis gives
+  `s_a δ = δ - α_a`. The reflection permutation of `s_a` permutes the positive
   roots other than `α_a` (`root_reflectionPerm_mem_iff`), so that part of the
   product is unchanged (`Finset.prod_nbij'`). The factor of `α_a` becomes
   `1 - e^{α_a}`, and
-  `e^{ρ - α_a} (1 - e^{α_a}) = -e^ρ (1 - e^{-α_a})`.
-- `isStrictlyDominant_rho`: `ρ` is strictly dominant, since `⟨ρ, α_a^∨⟩ = 1`.
-- `eq_rho_of_isStrictlyDominant`: a strictly dominant `ν` with `ρ - ν` in the
-  cone equals `ρ`. By integrality `⟨ν, α_a^∨⟩ ≥ 1 = ⟨ρ, α_a^∨⟩`, so `ν - ρ` is
+  `e^{δ - α_a} (1 - e^{α_a}) = -e^δ (1 - e^{-α_a})`.
+- `isStrictlyDominant_of_pairing_eq_one` derives strict dominance of `δ`
+  from the simple coroot pairings.
+- `eq_shift_of_isStrictlyDominant` shows that a strictly dominant `ν` with
+  `δ - ν` in the cone equals `δ`. By integrality `⟨ν, α_a^∨⟩ ≥ 1 = ⟨δ, α_a^∨⟩`, so `ν - δ` is
   dominant. The Library's `rootForm_nonneg_of_mem_positiveCone` gives
-  `RootForm(ν - ρ, ρ - ν) ≥ 0`. If `ρ ≠ ν`, then
-  `rootForm_self_pos_of_mem_positiveCone` gives `RootForm(ρ - ν, ρ - ν) > 0`,
+  `RootForm(ν - δ, δ - ν) ≥ 0`. If `δ ≠ ν`, then
+  `rootForm_self_pos_of_mem_positiveCone` gives `RootForm(δ - ν, δ - ν) > 0`,
   a contradiction.
-- `isAlternating_denominator` (`M` free of finite rank): the denominator is
-  alternating, by `isAlternating_of_simple`.
+- `isAlternating_denominator_of_pairing_eq_one` uses
+  `isAlternating_of_simple` to show that the denominator is alternating when
+  `M` is free of finite rank.
 - `eq_alternant_of_isBelow`: an alternating `f` with `f(ν₀) = 1` at a strictly
   dominant `ν₀`, and with no other strictly dominant element in its support,
   equals `J(ν₀)`. This is `eq_alternant` in the form used below.
-- `denominator_eq_alternant` (**Weyl denominator identity**):
-  `e^ρ ∏_{α > 0} (1 - e^{-α}) = J(ρ)`. The previous lemmas show that the
-  denominator satisfies the hypotheses of `eq_alternant_of_isBelow` with
-  `ν₀ = ρ`.
+- `WeylDenominatorIdentityOfPairingEqOneStatement` states
+  `e^δ ∏_{α > 0} (1 - e^{-α}) = J(δ)` for such a shift. The previous lemmas
+  show that the denominator satisfies the hypotheses of
+  `eq_alternant_of_isBelow` with `ν₀ = δ`, yielding
+  `denominator_eq_alternant_of_pairing_eq_one`.
+
+The half-sum results `act_reflection_denominator`, `isStrictlyDominant_rho`,
+`eq_rho_of_isStrictlyDominant`, `isAlternating_denominator` and
+`denominator_eq_alternant` follow by applying `pairing_rho_eq_one` to
+`2 • ρ = ∑ᶠ (i) (_ : α_i ∈ positiveCone P b), α_i`.

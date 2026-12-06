@@ -16,8 +16,10 @@ use the rotation coset of the \(e\)-fold repeated shape with exponent
 orbital integral of any scalar multiple of the coset indicator vanishes.
 
 If every block is divisible by \(f\), the commutant of \(D^\times\) is
-identified with \(\mathrm{GL}_{[K:D]}(D)\) using a \(D\)-basis. The
-identification takes multiplication by \(y\) to its matrix in this basis
+identified with \(\mathrm{GL}_{[K:D]}(D)\) using a \(D\)-basis.
+`howeFactorizationIntegralOrbitalReduction` also records that a vector
+has integral \(D\)-coordinates in this basis exactly when it has integral
+\(F\)-coordinates. The identification takes multiplication by \(y\) to its matrix in this basis
 and relates the two determinants by the norm \(N_{D/F}\). When the
 characteristic polynomial of \(\gamma\) is separable, the weighted
 orbital integral descends to that of multiplication by \(y\) and the
@@ -36,12 +38,15 @@ supplies the uniformizer decomposition of \(\delta\), a residue-field
 generator, and coprimality of \(d\) and \(e\). The rank bound implies
 \(e\) is prime to \(p\). The indivisible case then follows from
 `weightedOrbitalIntegral_eq_zero_of_not_dvd`. In the divisible case,
-`subfieldCommutantParahoric` identifies the two parahorics and provides
-the basis and determinant comparison. `continuousMulEquivOfToLin`
+the commutant coordinates identify the two parahorics and give the
+determinant comparison. `subfieldCommutantIntegralCoordinates` identifies
+the zeroth lattice with the vectors of integral \(D\)-coordinates.
+The zeroth lattice of the composition chain is the set of vectors with
+integral \(F\)-coordinates. `continuousMulEquivOfToLin`
 supplies the topological group identification needed by
 `weightedOrbitalIntegral_normalized_eq`.
 
 The construction specializes the orbital descent of J.-L. Waldspurger,
-*Sur les intégrales orbitales tordues sur les groupes linéaires – un lemme
-fondamental*, VI 4 (printed pp. 885–886), to the minimal element and
+*Sur les intégrales orbitales tordues pour les groupes linéaires : un lemme
+fondamental*, VI 3–4 (printed pp. 884–886), to the minimal element and
 principal unit in VII 1 (printed pp. 886–887).

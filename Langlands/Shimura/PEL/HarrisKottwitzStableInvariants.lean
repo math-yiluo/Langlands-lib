@@ -82,6 +82,18 @@ def pointMatrixUnitAt (γ : G) (τ : E →+* ℝ) : Mˣ :=
     (pointMatrixUnitAt D C γ τ : M) = pointMatrices D C γ τ :=
   rfl
 
+/-- The complex splitting keeps the matrices of a real point and extends
+its multiplier from real to complex units. -/
+theorem scalarGroupSplitting_pointsMap_real (γ : G) :
+    (C.scalarGroupSplitting D.totallyRealBasis ℂ)
+      (AlgebraInvolution.pointsMap σ ((Algebra.ofId ℝ ℂ).restrictScalars ℚ) γ) =
+      ((fun τ => pointMatrixUnitAt D C γ τ),
+        Units.map Complex.ofRealHom.toMonoidHom (multiplier σ γ)) := by
+  apply Prod.ext
+  · funext τ
+    exact Units.ext (complexPlace_realToComplex D C γ τ)
+  · exact Units.ext rfl
+
 /-- Stable conjugacy gives complex matrix conjugacy at every real place. -/
 theorem isConj_pointMatrixUnitAt_of_isStablyConjugate {γ δ : G}
     (h : IsStablyConjugate D γ δ) (τ : E →+* ℝ) :

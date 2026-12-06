@@ -42,11 +42,8 @@ variable {p : ℕ} [Fact p.Prime] {F : PadicField.{uF} p} {T : F.TopologicalData
   {N : ℕ} {B : BlockShape N}
 
 theorem permutationInversions_one (m : ℕ) :
-    permutationInversions m (1 : Equiv.Perm (Fin m)) = ∅ := by
-  apply Finset.eq_empty_iff_forall_notMem.2
-  intro ij hij
-  have h := (mem_permutationInversions_iff m 1 ij).1 hij
-  exact (not_lt_of_ge h.1.le) h.2
+    permutationInversions m (1 : Equiv.Perm (Fin m)) = ∅ :=
+  GeneralLinear.permutationInversions_id_eq_empty m
 
 private theorem weylRepresentative_one : weylRepresentative (F := F) B 1 = 1 := by
   have hblock : B.blockPermutation 1 = 1 := by

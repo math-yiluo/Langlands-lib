@@ -101,27 +101,21 @@ private theorem averageMap_eq_of_intertwines
     rfl
   simp only [h, integral_const, probReal_univ, one_smul]
 
-private theorem averageMap_continuous_columns (hnorm : ∀ k x, ‖π k x‖ = ‖x‖) (x : D) :
+omit [CompleteSpace E] [SecondCountableTopology K] in
+private theorem averageMap_continuous_columns (x : D) :
     Continuous (fun w : Fin d → E => averageMap π hπ τ hτ ((basis).constr ℂ w) x) := by
-  let f (i : Fin d) (k : K) := (τ k⁻¹ *ᵥ x) i
+  let F (w : Fin d → E) (k : K) := π k (((basis).constr ℂ w) (τ k⁻¹ *ᵥ x))
   have hτx : Continuous (fun k : K => τ k⁻¹ *ᵥ x) :=
     (hτ.comp continuous_inv).matrix_mulVec continuous_const
-  have hf (i : Fin d) : Integrable (f i) ν :=
-    ((continuous_apply i).comp hτx).integrable_of_hasCompactSupport
-      (HasCompactSupport.of_compactSpace _)
-  have hmeas (z : E) : AEStronglyMeasurable (fun k : K => π k z) ν :=
-    Langlands.Analysis.compactIsometricOrbit_aestronglyMeasurable K π
-      (fun y => Continuous.comp hπ (continuous_id.prodMk (continuous_const (y := y)))) z
-  let A (i : Fin d) := Langlands.Analysis.integratedIsometricAction ν π hnorm hmeas (f i) (hf i)
-  have heq (w : Fin d → E) :
-      averageMap π hπ τ hτ ((basis).constr ℂ w) x = ∑ i, A i (w i) := by
-    change (∫ k : K, π k (((basis).constr ℂ w) (τ k⁻¹ *ᵥ x)) ∂ν) = _
-    simp only [Module.Basis.constr_apply_fintype, Pi.basisFun_equivFun, LinearEquiv.refl_apply,
-      map_sum, map_smul]
-    exact integral_finsetSum Finset.univ (fun i _ =>
-      Langlands.Analysis.isometricActionIntegrand_integrable ν π hnorm hmeas (f i) (hf i) (w i))
-  simp_rw [heq]
-  exact continuous_finsetSum _ (fun i _ => (A i).continuous.comp (continuous_apply i))
+  have hF : Continuous F.uncurry := by
+    apply Continuous.comp hπ (continuous_snd.prodMk ?_)
+    simp only [Module.Basis.constr_apply_fintype, Pi.basisFun_equivFun, LinearEquiv.refl_apply]
+    exact continuous_finsetSum _ fun i _ =>
+      ((continuous_apply i).comp (hτx.comp continuous_snd)).smul
+        ((continuous_apply i).comp continuous_fst)
+  change Continuous (fun w => ∫ k, F w k ∂ν)
+  exact continuousOn_univ.mp <| continuousOn_integral_of_compact_support
+    isCompact_univ hF.continuousOn (fun _ _ _ hk => (hk (Set.mem_univ _)).elim)
 
 omit [SecondCountableTopology K] in
 private theorem averageMap_lifts (κ : Representation ℂ K V) (j : V →ₗ[ℂ] E)
@@ -155,63 +149,83 @@ private theorem averageMap_lifts (κ : Representation ℂ K V) (j : V →ₗ[ℂ
   rw [hL, hj, hL]
   exact averageMap_intertwines π hπ τ hτ T k x
 
+omit [SecondCountableTopology K] in
+private theorem compactIntertwinerMap_surjective_of_lifts
+    (κ : Representation ℂ K V) (j : V →ₗ[ℂ] E) (hj : ∀ k x, j (κ k x) = π k (j x))
+    (hd : DenseRange j) (hadm : IsAdmissibleGKModule κ)
+    (hlift : ∀ v : Fin d → V, ∃ L : gkIntertwiners κ d τ,
+      j.comp L.val = averageMap π hπ τ hτ ((basis).constr ℂ (j ∘ v))) :
+    Function.Surjective (compactIntertwinerMap κ π j hj τ) := by
+  intro T
+  let columns : gkIntertwiners κ d τ →ₗ[ℂ] (Fin d → E) := {
+    toFun L i := j (L.val (basis i))
+    map_add' L M := funext fun i => j.map_add (L.val (basis i)) (M.val (basis i))
+    map_smul' c L := funext fun i => j.map_smul c (L.val (basis i)) }
+  let A (w : Fin d → E) (i : Fin d) := averageMap π hπ τ hτ ((basis).constr ℂ w) (basis i)
+  have hA : Continuous A :=
+    continuous_pi fun i => averageMap_continuous_columns π hπ τ hτ (basis i)
+  have : FiniteDimensional ℂ (gkIntertwiners κ d τ) := hadm d τ hτ
+  have hclosed : IsClosed (LinearMap.range columns : Set (Fin d → E)) :=
+    (LinearMap.range columns).closed_of_finiteDimensional
+  have hdpi : DenseRange (fun v : Fin d → V => j ∘ v) :=
+    DenseRange.piMap (fun _ : Fin d => hd)
+  have hall (w : Fin d → E) : A w ∈ LinearMap.range columns := by
+    refine hdpi.induction_on w (hclosed.preimage hA) fun v => ?_
+    obtain ⟨L, hL⟩ := hlift v
+    exact ⟨L, funext fun i => LinearMap.congr_fun hL (basis i)⟩
+  obtain ⟨L, hL⟩ := hall (fun i => T.val (basis i))
+  rw [show A (fun i => T.val (basis i)) = fun i => T.val (basis i) by
+    funext i
+    simp only [A, Module.Basis.constr_self, averageMap_eq_of_intertwines π hπ τ hτ T]] at hL
+  refine ⟨L, Subtype.ext ((basis).ext fun i => ?_)⟩
+  exact congrFun hL i
+
+set_option linter.unusedSectionVars false in
+set_option linter.unusedVariables false in
 /-- On a dense compact-finite admissible carrier, postcomposition identifies every
 finite-dimensional compact intertwiner with one into the completion. -/
 theorem compactIntertwinerMap_bijective (κ : Representation ℂ K V) (j : V →ₗ[ℂ] E)
     (hj : ∀ k x, j (κ k x) = π k (j x)) (hinj : Function.Injective j) (hd : DenseRange j)
     (hfin : ∀ x, FiniteVectors.IsFiniteVector κ x) (hadm : IsAdmissibleGKModule κ)
     (hnorm : ∀ k x, ‖π k x‖ = ‖x‖) : Function.Bijective (compactIntertwinerMap κ π j hj τ) := by
-  constructor
-  · intro T U h
-    apply Subtype.ext
-    exact LinearMap.ext fun x =>
-      hinj (congrArg (fun L : gkIntertwiners (linearRepresentation π) d τ => L.val x) h)
-  · intro T
-    let columns : gkIntertwiners κ d τ →ₗ[ℂ] (Fin d → E) := {
-      toFun L i := j (L.val (basis i))
-      map_add' L M := funext fun i => j.map_add (L.val (basis i)) (M.val (basis i))
-      map_smul' c L := funext fun i => j.map_smul c (L.val (basis i)) }
-    let A (w : Fin d → E) (i : Fin d) := averageMap π hπ τ hτ ((basis).constr ℂ w) (basis i)
-    have hA : Continuous A :=
-      continuous_pi fun i => averageMap_continuous_columns π hπ τ hτ hnorm (basis i)
-    have : FiniteDimensional ℂ (gkIntertwiners κ d τ) := hadm d τ hτ
-    have hclosed : IsClosed (LinearMap.range columns : Set (Fin d → E)) :=
-      (LinearMap.range columns).closed_of_finiteDimensional
-    have hdpi : DenseRange (fun v : Fin d → V => j ∘ v) :=
-      DenseRange.piMap (fun _ : Fin d => hd)
-    have hall (w : Fin d → E) : A w ∈ LinearMap.range columns := by
-      refine hdpi.induction_on w (hclosed.preimage hA) fun v => ?_
-      obtain ⟨L, hL⟩ := averageMap_lifts π hπ τ hτ κ j hj hinj hfin v
-      exact ⟨L, funext fun i => LinearMap.congr_fun hL (basis i)⟩
-    obtain ⟨L, hL⟩ := hall (fun i => T.val (basis i))
-    rw [show A (fun i => T.val (basis i)) = fun i => T.val (basis i) by
-      funext i
-      simp only [A, Module.Basis.constr_self, averageMap_eq_of_intertwines π hπ τ hτ T]] at hL
-    refine ⟨L, Subtype.ext ((basis).ext fun i => ?_)⟩
-    exact congrFun hL i
+  refine ⟨?_, compactIntertwinerMap_surjective_of_lifts π hπ τ hτ κ j hj hd hadm
+    (averageMap_lifts π hπ τ hτ κ j hj hinj hfin)⟩
+  intro T U h
+  apply Subtype.ext
+  exact LinearMap.ext fun x =>
+    hinj (congrArg (fun L : gkIntertwiners (linearRepresentation π) d τ => L.val x) h)
+
+omit [SecondCountableTopology K] in
+private theorem compactIntertwinerMap_surjective_of_dense
+    {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] [CompleteSpace U]
+    (κ : K →* (U →L[ℂ] U)) (hκ : IsContinuousRepresentation κ)
+    (J : U →L[ℂ] E) (hJ : ∀ k x, J (κ k x) = π k (J x))
+    (hd : DenseRange J) (hadm : IsAdmissibleGKModule (linearRepresentation κ)) :
+    Function.Surjective (compactIntertwinerMap (linearRepresentation κ) π J.toLinearMap hJ τ) := by
+  apply compactIntertwinerMap_surjective_of_lifts π hπ τ hτ _ _ hJ hd hadm
+  intro v
+  let T := (basis).constr ℂ v
+  have hT : J.toLinearMap.comp T = (basis).constr ℂ (J.toLinearMap ∘ v) := by
+    apply (basis).ext
+    intro i
+    simp [T]
+  refine ⟨⟨averageMap κ hκ τ hτ T, averageMap_intertwines κ hκ τ hτ T⟩, ?_⟩
+  apply LinearMap.ext
+  intro x
+  change J (∫ k : K, κ k (T (τ k⁻¹ *ᵥ x)) ∂ν) =
+    ∫ k : K, π k (((basis).constr ℂ (J.toLinearMap ∘ v)) (τ k⁻¹ *ᵥ x)) ∂ν
+  rw [← J.integral_comp_comm (integrable_conjugate κ hκ τ hτ T x)]
+  exact integral_congr_ae (Filter.Eventually.of_forall fun k => by rw [← hT]; exact hJ k _)
 
 end Average
 
-section Recovery
-
-variable [IsTopologicalGroup K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
-  [SecondCountableTopology K]
-  (κ : Representation ℂ K V) (π : K →* (E →L[ℂ] E)) (j : V →ₗ[ℂ] E)
-  (hj : ∀ k x, j (κ k x) = π k (j x)) (hinj : Function.Injective j) (hd : DenseRange j)
-  (hfin : ∀ x, FiniteVectors.IsFiniteVector κ x) (hadm : IsAdmissibleGKModule κ)
-  (hπ : IsContinuousRepresentation π) (hnorm : ∀ k x, ‖π k x‖ = ‖x‖)
-
-include hj hinj hd hfin hadm hπ hnorm
-
-private theorem compactCompletion_admissible :
-    IsAdmissibleGKModule (linearRepresentation π) := by
-  intro d τ hτ
-  have : FiniteDimensional ℂ (gkIntertwiners κ d τ) := hadm d τ hτ
-  exact Module.Finite.of_surjective (compactIntertwinerMap κ π j hj τ)
-    (compactIntertwinerMap_bijective π hπ τ hτ κ j hj hinj hd hfin hadm hnorm).2
-
-private theorem compactCompletion_recover (x : E)
-    (hx : FiniteVectors.IsFiniteVector (linearRepresentation π) x) :
+omit [CompleteSpace E] in
+private theorem compactFinite_mem_range_of_lifts (κ : Representation ℂ K V)
+    (π : K →* (E →L[ℂ] E)) (hπ : IsContinuousRepresentation π)
+    (j : V →ₗ[ℂ] E) (hj : ∀ k x, j (κ k x) = π k (j x))
+    (hlift : ∀ {d : ℕ} (τ : K →* Matrix (Fin d) (Fin d) ℂ), Continuous τ →
+      Function.Surjective (compactIntertwinerMap κ π j hj τ))
+    (x : E) (hx : FiniteVectors.IsFiniteVector (linearRepresentation π) x) :
     x ∈ LinearMap.range j := by
   let S := FiniteVectors.orbitSubrepresentation (linearRepresentation π) x
   have : FiniteDimensional ℂ S.toSubmodule := hx
@@ -234,8 +248,7 @@ private theorem compactCompletion_recover (x : E)
       change (b.equivFun.symm (τ k *ᵥ v) : E) = π k (b.equivFun.symm v : E)
       rw [h, LinearEquiv.symm_apply_apply]
       rfl⟩
-  obtain ⟨L, hL⟩ :=
-    (compactIntertwinerMap_bijective π hπ τ hτ κ j hj hinj hd hfin hadm hnorm).2 T
+  obtain ⟨L, hL⟩ := hlift τ hτ T
   let y : S.toSubmodule := ⟨x, FiniteVectors.self_mem_orbitSpan (linearRepresentation π) x⟩
   refine ⟨L.val (b.equivFun y), ?_⟩
   have h := congrArg (fun M : gkIntertwiners (linearRepresentation π) d τ =>
@@ -243,7 +256,55 @@ private theorem compactCompletion_recover (x : E)
   change j (L.val (b.equivFun y)) = (b.equivFun.symm (b.equivFun y) : E) at h
   rwa [LinearEquiv.symm_apply_apply] at h
 
+section Recovery
+
+variable [IsTopologicalGroup K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+  [SecondCountableTopology K]
+  (κ : Representation ℂ K V) (π : K →* (E →L[ℂ] E)) (j : V →ₗ[ℂ] E)
+  (hj : ∀ k x, j (κ k x) = π k (j x)) (hinj : Function.Injective j) (hd : DenseRange j)
+  (hfin : ∀ x, FiniteVectors.IsFiniteVector κ x) (hadm : IsAdmissibleGKModule κ)
+  (hπ : IsContinuousRepresentation π) (hnorm : ∀ k x, ‖π k x‖ = ‖x‖)
+
+include hj hinj hd hfin hadm hπ hnorm
+
+private theorem compactCompletion_admissible :
+    IsAdmissibleGKModule (linearRepresentation π) := by
+  intro d τ hτ
+  have : FiniteDimensional ℂ (gkIntertwiners κ d τ) := hadm d τ hτ
+  exact Module.Finite.of_surjective (compactIntertwinerMap κ π j hj τ)
+    (compactIntertwinerMap_bijective π hπ τ hτ κ j hj hinj hd hfin hadm hnorm).2
+
+private theorem compactCompletion_recover (x : E)
+    (hx : FiniteVectors.IsFiniteVector (linearRepresentation π) x) :
+    x ∈ LinearMap.range j :=
+  compactFinite_mem_range_of_lifts κ π hπ j hj
+    (fun τ hτ => (compactIntertwinerMap_bijective π hπ τ hτ κ j hj hinj hd hfin hadm hnorm).2) x hx
+
 end Recovery
+
+/-- A dense continuous equivariant injection from an admissible Banach
+representation of a compact group identifies the two compact-finite parts. -/
+def compactFiniteEquiv_of_dense
+    [IsTopologicalGroup K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+    {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] [CompleteSpace U]
+    (κ : K →* (U →L[ℂ] U)) (π : K →* (E →L[ℂ] E))
+    (hκ : IsContinuousRepresentation κ) (hπ : IsContinuousRepresentation π)
+    (J : U →L[ℂ] E) (hJ : ∀ k x, J (κ k x) = π k (J x))
+    (hinj : Function.Injective J) (hd : DenseRange J)
+    (hadm : IsAdmissibleGKModule (linearRepresentation κ)) :
+    (FiniteVectors.representation (linearRepresentation κ)).Equiv
+      (FiniteVectors.representation (linearRepresentation π)) := by
+  let T : (linearRepresentation κ).IntertwiningMap (linearRepresentation π) :=
+    ⟨J.toLinearMap, fun k => LinearMap.ext (hJ k)⟩
+  refine (FiniteVectors.map T).ofBijective ⟨fun x y h =>
+    Subtype.ext (hinj (congrArg Subtype.val h)), ?_⟩
+  intro x
+  obtain ⟨y, hy⟩ := compactFinite_mem_range_of_lifts _ π hπ J.toLinearMap hJ
+    (fun τ hτ => compactIntertwinerMap_surjective_of_dense π hπ τ hτ κ hκ J hJ hd hadm)
+    x.val x.property
+  have hfin : FiniteVectors.IsFiniteVector (linearRepresentation κ) y :=
+    (FiniteVectors.isFiniteVector_map_iff T hinj y).mp (hy ▸ x.property)
+  exact ⟨⟨y, hfin⟩, Subtype.ext hy⟩
 
 /-- A continuous isometric completion of a compact-finite admissible carrier is
 admissible, and its compact-finite vectors are exactly the original image. -/

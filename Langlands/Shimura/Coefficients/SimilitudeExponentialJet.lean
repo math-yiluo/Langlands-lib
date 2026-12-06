@@ -17,7 +17,7 @@ namespace Langlands.Shimura.CentralSimpleUnitaryData
 
 open AlgebraInvolution
 
-variable {E F A : Type} [Field E] [NumberField E] [IsTotallyReal E]
+variable {E F A : Type*} [Field E] [NumberField E] [IsTotallyReal E]
   [Field F] [NumberField F] [IsTotallyComplex F] [Algebra E F] [IsQuadraticExtension E F]
   [Ring A] [Algebra E A] [Algebra F A] [IsScalarTower E F A]
   [Algebra ℚ A] [IsScalarTower ℚ E A]
@@ -69,6 +69,7 @@ private theorem coefficientTangent_underlying (X : D.realLieAlgebra) :
     complexLieLinear_tmul, one_smul]
   rfl
 
+omit [IsScalarTower E F A] in
 private theorem coefficientTangent_multiplier (X : D.realLieAlgebra) :
     (((σ).baseChange K).baseChange ℂ).lieMultiplier (D.injective_algebraMap_complex K)
       (D.complexTowerLie K ((1 : ℂ) ⊗ₜ[ℝ] X)) = (lieScalar X.2 : ℝ) := by
@@ -141,11 +142,17 @@ private theorem similitudeValues_pointsMap {T T' : Type} [CommRing T] [CommRing 
   | multiplier => rfl
   | multiplierInv => rfl
 
-/-- In algebra coordinates, the real exponential has jet \(1+\varepsilon X\)
-after passage to the complex coefficient group. -/
-theorem coefficientCoordinateJet_pointsExp (X : D.realLieAlgebra) :
+omit [IsScalarTower E F A] in
+/-- The value at the identity and the derivatives of the algebra coordinates, their inverse,
+and the multiplier determine the coordinate jet of a real curve. -/
+theorem coefficientCoordinateJet_of_hasDerivAt (X : D.realLieAlgebra)
+    {g : ℝ → (σ).Points ℝ} (h₀ : g 0 = 1)
+    (hcurve : ∀ ℓ : R →ₗ[ℝ] ℂ, HasDerivAt (fun t => ℓ (g t).realElement) (ℓ X) 0)
+    (hinv : ∀ ℓ : R →ₗ[ℝ] ℂ, HasDerivAt (fun t => ℓ ((g t)⁻¹).realElement) (-ℓ X) 0)
+    (hν : HasDerivAt (fun t => ((Points.multiplier σ ℝ (g t) : ℝ) : ℂ))
+      (lieScalar X.2 : ℝ) 0) :
     ((σ).baseChange K).SimilitudeCoordinateJet b
-      (fun t : ℝ => (σ).towerPoints K ℂ ((σ).pointsMap e (D.pointsExp C (t • X))))
+      (fun t : ℝ => (σ).towerPoints K ℂ ((σ).pointsMap e (g t)))
       (((σ).baseChange K).pointsMap (dualNumberCoordinateMap K)
         (D.coefficientTangentPoint (K := K) ((1 : ℂ) ⊗ₜ[ℝ] X))) 0 := by
   let Y : S := D.complexTowerLie K ((1 : ℂ) ⊗ₜ[ℝ] X)
@@ -163,46 +170,65 @@ theorem coefficientCoordinateJet_pointsExp (X : D.realLieAlgebra) :
   | unit i =>
       rw [coordinate_tangent_unit D b]
       change DualRing.fst (DualRing.mk (coordinate b (1 : S) i) (coordinate b Y i)) =
-        coefficientCoordinate b i (D.realExp C ((0 : ℝ) • (X : R))) ∧
-        HasDerivAt (fun t : ℝ => coefficientCoordinate b i (D.realExp C (t • (X : R))))
+        coefficientCoordinate b i (g 0).realElement ∧
+        HasDerivAt (fun t : ℝ => coefficientCoordinate b i (g t).realElement)
           (DualRing.snd (DualRing.mk (coordinate b (1 : S) i) (coordinate b Y i))) 0
-      simp only [DualRing.fst_mk, DualRing.snd_mk, zero_smul, realExp_zero, hval, hY]
-      exact ⟨trivial, D.hasDerivAt_realExp_complex C (X : R) (coefficientCoordinate b i)⟩
+      rw [DualRing.fst_mk, DualRing.snd_mk, hY]
+      exact ⟨by rw [h₀]; exact hval i, hcurve (coefficientCoordinate b i)⟩
   | unitInv i =>
       rw [coordinate_tangent_unitInv D b]
       change DualRing.fst (DualRing.mk (coordinate b (1 : S) i) (-coordinate b Y i)) =
-        coefficientCoordinate b i (D.realExp C (-((0 : ℝ) • (X : R)))) ∧
-        HasDerivAt (fun t : ℝ => coefficientCoordinate b i (D.realExp C (-(t • (X : R)))))
+        coefficientCoordinate b i ((g 0)⁻¹).realElement ∧
+        HasDerivAt (fun t : ℝ => coefficientCoordinate b i ((g t)⁻¹).realElement)
           (DualRing.snd (DualRing.mk (coordinate b (1 : S) i) (-coordinate b Y i))) 0
-      simp only [DualRing.fst_mk, DualRing.snd_mk, ← smul_neg, zero_smul, neg_zero, realExp_zero,
-        hval, hY]
-      refine ⟨trivial, ?_⟩
-      have hd := D.hasDerivAt_realExp_complex C (-(X : R)) (coefficientCoordinate b i)
-      rw [map_neg] at hd
-      exact hd
+      rw [DualRing.fst_mk, DualRing.snd_mk, hY]
+      exact ⟨by rw [h₀, inv_one]; exact hval i, hinv (coefficientCoordinate b i)⟩
   | multiplier =>
       change DualRing.fst ((1 : DualRing ℂ) + c • DualRing.eps) =
-        (Real.exp (lieScalar ((0 : ℝ) • X).2) : ℂ) ∧
-        HasDerivAt (fun t : ℝ => (Real.exp (lieScalar (t • X).2) : ℂ))
+        ((Points.multiplier σ ℝ (g 0) : ℝ) : ℂ) ∧
+        HasDerivAt (fun t : ℝ => ((Points.multiplier σ ℝ (g t) : ℝ) : ℂ))
           (DualRing.snd ((1 : DualRing ℂ) + c • DualRing.eps)) 0
       simp only [DualRing.fst_add, DualRing.fst_one, DualRing.fst_smul, DualRing.fst_eps,
         DualRing.snd_add, DualRing.snd_one, DualRing.snd_smul, DualRing.snd_eps,
-        mul_zero, mul_one, add_zero, zero_add, hc, expMultiplier_coordinate, zero_mul,
-        Real.exp_zero, Complex.ofReal_one]
-      exact ⟨trivial, hasDerivAt_ofReal_exp_linear _⟩
+        mul_zero, mul_one, add_zero, zero_add, hc]
+      exact ⟨by simp [h₀], hν⟩
   | multiplierInv =>
+      let ν (t : ℝ) : ℂ := ((Points.multiplier σ ℝ (g t) : ℝ) : ℂ)
+      have hν₀ : ν 0 = 1 := by simp [ν, h₀]
       change DualRing.fst ((1 : DualRing ℂ) - c • DualRing.eps) =
-        (Real.exp (-lieScalar ((0 : ℝ) • X).2) : ℂ) ∧
-        HasDerivAt (fun t : ℝ => (Real.exp (-lieScalar (t • X).2) : ℂ))
+        ((((Points.multiplier σ ℝ (g 0))⁻¹ : ℝˣ) : ℝ) : ℂ) ∧
+        HasDerivAt (fun t : ℝ => ((((Points.multiplier σ ℝ (g t))⁻¹ : ℝˣ) : ℝ) : ℂ))
           (DualRing.snd ((1 : DualRing ℂ) - c • DualRing.eps)) 0
+      have hd := hν.inv (show ν 0 ≠ 0 by rw [hν₀]; exact one_ne_zero)
       simp only [DualRing.fst_sub, DualRing.fst_one, DualRing.fst_smul, DualRing.fst_eps,
         DualRing.snd_sub, DualRing.snd_one, DualRing.snd_smul, DualRing.snd_eps,
-        mul_zero, mul_one, sub_zero, zero_sub, hc, expMultiplier_coordinate, zero_mul,
-        neg_zero, Real.exp_zero, Complex.ofReal_one]
-      simpa only [mul_neg, Complex.ofReal_neg] using
-        And.intro (rfl : (1 : ℂ) = 1) (hasDerivAt_ofReal_exp_linear (-lieScalar X.2))
+        mul_zero, mul_one, sub_zero, zero_sub, hc, Units.val_inv_eq_inv_val, Complex.ofReal_inv]
+      change 1 = (ν 0)⁻¹ ∧ HasDerivAt (fun t : ℝ => (ν t)⁻¹) (-(lieScalar X.2 : ℝ) : ℂ) 0
+      refine ⟨by rw [hν₀, inv_one], ?_⟩
+      change HasDerivAt (fun t : ℝ => (ν t)⁻¹) (-(lieScalar X.2 : ℝ) / ν 0 ^ 2) 0 at hd
+      simpa only [hν₀, one_pow, div_one] using hd
 
-variable [Module.Finite ℚ A] {W : Type} [AddCommGroup W] [Module K W]
+/-- In algebra coordinates, the real exponential has jet \(1+\varepsilon X\)
+after passage to the complex coefficient group. -/
+theorem coefficientCoordinateJet_pointsExp (X : D.realLieAlgebra) :
+    ((σ).baseChange K).SimilitudeCoordinateJet b
+      (fun t : ℝ => (σ).towerPoints K ℂ ((σ).pointsMap e (D.pointsExp C (t • X))))
+      (((σ).baseChange K).pointsMap (dualNumberCoordinateMap K)
+        (D.coefficientTangentPoint (K := K) ((1 : ℂ) ⊗ₜ[ℝ] X))) 0 := by
+  apply D.coefficientCoordinateJet_of_hasDerivAt b X
+  · rw [zero_smul, pointsExp_zero]
+  · intro ℓ
+    exact D.hasDerivAt_realExp_complex C (X : R) ℓ
+  · intro ℓ
+    have hd := D.hasDerivAt_realExp_complex C (-(X : R)) ℓ
+    rw [map_neg] at hd
+    change HasDerivAt (fun t : ℝ => ℓ (D.realExp C (-(t • (X : R))))) _ 0
+    simpa only [← smul_neg] using hd
+  · change HasDerivAt (fun t : ℝ => (Real.exp (lieScalar (t • X).2) : ℂ)) _ 0
+    simpa only [expMultiplier_coordinate] using
+      hasDerivAt_ofReal_exp_linear (lieScalar X.2 : ℝ)
+
+variable [Module.Finite ℚ A] {W : Type*} [AddCommGroup W] [Module K W]
 
 /-- The derivative of a matrix coefficient along the real exponential is the action of
 the complexified Lie generator on the algebraic coefficients. -/

@@ -16,29 +16,31 @@ denominator identity `denominator_eq_alternant` and the uniqueness lemma
 `reflectionGroup`, `positiveCone` and `IsDominant` are the Library's
 definitions in `Langlands.LinearAlgebra.DominantTriangularInvariants`.
 
-The main result, `alternant_mul_ofCoeff_eq`, is purely combinatorial. Suppose
+The main result, `alternant_mul_ofCoeff_eq_of_pairing_eq_one`, is combinatorial. Suppose
 an integer-valued, finitely supported function `c` on `M` satisfies
 Freudenthal's multiplicity recursion for a symmetric, reflection-invariant,
 positive definite form `F`. Suppose also that `c` is reflection invariant,
-that `c(λ) = 1`, and that the support of `c` lies below `λ`. Then
-`J(ρ) · ∑_μ c(μ) e^μ = J(λ + ρ)`. In the project this result turns
-Freudenthal's formula into the Weyl character formula.
+that `c(λ) = 1`, and that the support of `c` lies below `λ`. For an integral
+shift `δ` pairing to `1` with every simple coroot, it gives
+`J(δ) · ∑_μ c(μ) e^μ = J(λ + δ)`. The choice `δ = ρ`, where `2ρ` is the sum
+of positive roots, gives `alternant_mul_ofCoeff_eq`. The integral shift also
+allows the descending coordinates `(n−1, …, 0)` for `GL_n`.
 
 ## Provenance
 
-This is the project's own derivation, not a transcription of a single source.
-The recursion in the hypothesis `hfreud` is Freudenthal's multiplicity formula
-(Humphreys, *Introduction to Lie Algebras and Representation Theory*, GTM 9,
-§22.3; Freudenthal, Indag. Math. 16 (1954)), written with the sum over all
-roots and without `ρ`. The conclusion is the identity in the Weyl character
+The recursion in the hypothesis `hfreud` is Freudenthal's multiplicity formula,
+written with the sum over all roots and with the positive-root sum in place
+of `2ρ` (Humphreys, *Introduction to Lie Algebras and Representation Theory*,
+GTM 9, §22.3, and Freudenthal, Indag. Math. 16 (1954)). The conclusion
+specializes at `δ = ρ` to the identity in the Weyl character
 formula (Milne, *Algebraic Groups* (2017), Theorem 22.52). The argument is a
 uniqueness argument. A Laplacian on `ℤ[M]` multiplies `e^μ` by `F(μ, μ)`. The
 recursion says that the product `D χ` of the Weyl denominator `D` and
 `χ = ∑ c(μ) e^μ` is an eigenvector of this Laplacian with eigenvalue
-`F(λ + ρ, λ + ρ)`. The product `D χ` is alternating and lies below `λ + ρ`.
-The only strictly dominant `ν ≤ λ + ρ` with `F(ν, ν) = F(λ + ρ, λ + ρ)` is
-`ν = λ + ρ`. So the uniqueness lemma of the companion module identifies `D χ`
-with `J(λ + ρ)`. The Weyl denominator identity `D = J(ρ)` then gives the
+`F(λ + δ, λ + δ)`. The product `D χ` is alternating and lies below `λ + δ`.
+The only strictly dominant `ν ≤ λ + δ` with `F(ν, ν) = F(λ + δ, λ + δ)` is
+`ν = λ + δ`. So the uniqueness lemma of the companion module identifies `D χ`
+with `J(λ + δ)`. The shifted Weyl denominator identity `D = J(δ)` then gives the
 result. The algebraic identities below make the eigenvector computation
 precise. They are stated for convolutions with arbitrary functions
 `M → ℚ`, because the infinite root-string sums are not elements of `ℤ[M]`.
@@ -105,10 +107,13 @@ For the form `F`:
   `i ∈ s`. Then `2 B(Q, h) + Q ⋆ ∑_i ∂_{α_i} h = Q ⋆ ∑_i U_i`. The proof is
   induction on `s`, using `bil_mul`, `bil_one_sub_single`, the hypothesis for
   the new factor and `two_smul_conv_single_add`.
-- `two_smul_bil_denominator`: if moreover `2 ρ = ∑_{i ∈ s} α_i`, then
-  `2 B(e^ρ Q, h) = e^ρ Q ⋆ ∑_i U_i`. The Leibniz rule gives
-  `B(e^ρ Q, h) = e^ρ ⋆ B(Q, h) + Q ⋆ e^ρ ⋆ ∂_ρ h`, and
-  `2 ∂_ρ = ∑_i ∂_{α_i}`.
+- `two_smul_bil_denominator_of_shift` applies the Leibniz rule to
+  `D = e^δ Q`. It gives
+  `2 B(D, h) = D ⋆ ∑_i U_i + D ⋆ ∂_{2δ − ∑_i α_i} h`.
+  The second term comes from splitting `2 ∂_δ` into the sum of the root
+  derivatives and the derivative in the remaining direction.
+- `two_smul_bil_denominator` takes `2ρ = ∑_{i ∈ s} α_i`, so the derivative
+  in the remaining direction is zero.
 
 ## Invariant forms and the reflection group
 
@@ -151,24 +156,25 @@ For the form `F`:
 
 ## The main theorem
 
-`alternant_mul_ofCoeff_eq` assumes that `ι` is a `Fintype`, that `P` is
-reduced and that `M` is free of finite rank over `ℤ`. Its hypotheses are:
+`WeylCharacterFormulaFromFreudenthalOfPairingEqOneStatement` assumes that `ι`
+is a `Fintype`, that `P` is reduced and that `M` is free of finite rank over
+`ℤ`. It has the following hypotheses.
 
-- `F` symmetric (`hFs`), invariant under every reflection `P.reflection i`
-  (`hF`) and positive definite (`hpos`);
-- `2 • ρ = ∑ᶠ (i) (_ : α_i ∈ positiveCone P b), α_i` (`hρ`);
-- `c : M →₀ ℤ` reflection invariant (`hinv`), with `c(λ) = 1` (`hlam`) and
-  `λ - μ` in the positive cone whenever `c(μ) ≠ 0` (`hbelow`);
-- for every `μ`, Freudenthal's recursion (`hfreud`):
+- `F` is symmetric (`hFs`), invariant under every reflection `P.reflection i`
+  (`hF`) and positive definite (`hpos`).
+- `⟨δ, α_a^∨⟩ = 1` for every simple `a` (`hδ`).
+- `c : M →₀ ℤ` is reflection invariant (`hinv`), with `c(λ) = 1` (`hlam`) and
+  `λ - μ` in the positive cone whenever `c(μ) ≠ 0` (`hbelow`).
+- Freudenthal's recursion (`hfreud`) holds for every `μ`.
 
 ```text
 (F(λ, λ) + ∑ᶠ (i) (_ : α_i ∈ positiveCone P b), F(λ, α_i) - F(μ, μ)) c(μ)
   = ∑ᶠ (i : ι) (j : ℕ), F(μ + (j + 1) α_i, α_i) c(μ + (j + 1) α_i).
 ```
 
-Its conclusion is `alternant P ρ * ofCoeff c = alternant P (lam + ρ)`.
+Its conclusion is `alternant P δ * ofCoeff c = alternant P (lam + δ)`.
 
-The proof, with `χ(μ) = c(μ)` and `D = e^ρ ∏_{α > 0} (1 - e^{-α})`:
+The proof uses `χ(μ) = c(μ)` and `D = e^δ ∏_{α > 0} (1 - e^{-α})`.
 
 1. For a positive root `α_i`, put `V_i = S(α_i, κ ↦ F(κ, α_i) χ(κ))` and
    `U_i = V_i + V_{negIdx i}`. Then `V_{negIdx i}` is the string sum for
@@ -177,20 +183,29 @@ The proof, with `χ(μ) = c(μ)` and `D = e^ρ ∏_{α > 0} (1 - e^{-α})`:
 2. Let `c₀ = F(λ, λ) + ∑_{α > 0} F(λ, α)`. Regrouping the sum over all roots
    in `hfreud` by `sum_eq_sum_posRoots_add_negIdx` gives
    `∑_{α_i > 0} U_i = c₀ χ - Δχ`.
-3. By the Weyl denominator identity, `D = J(ρ)`. Its support consists of
-   elements `w ρ`, so `F(κ, κ) = F(ρ, ρ)` on it. `lap_conv` and
-   `two_smul_bil_denominator` (with `2 ρ = ∑_{α>0} α`) then give
-   `Δ(D ⋆ χ) = F(ρ, ρ) D ⋆ χ + D ⋆ Δχ + D ⋆ (c₀ χ - Δχ) = (F(ρ, ρ) + c₀) D ⋆ χ`.
-4. `F(ρ, ρ) + c₀ = F(λ + ρ, λ + ρ)`, since `∑_{α>0} F(λ, α) = 2 F(λ, ρ)`.
+3. Set `ζ = 2δ − ∑_{α>0} α`. By `pairing_sum_positiveRoots_eq_two`, `ζ`
+   pairs to zero with every simple coroot. The reflection-invariant form
+   then satisfies `F(ζ, α_a) = 0` by `form_root_mul_pairing`. This extends
+   by additivity to the positive cone. Thus `F(ζ, μ) = F(ζ, λ)` throughout
+   the support of `χ`, so `∂_ζ χ = F(ζ, λ) χ`.
+4. By the shifted Weyl denominator identity, `D = J(δ)`. Its support
+   consists of elements `w δ`, so `F(κ, κ) = F(δ, δ)` there. Applying
+   `lap_conv` and `two_smul_bil_denominator_of_shift` yields
+   `Δ(D ⋆ χ) = (F(δ, δ) + c₀ + F(ζ, λ)) D ⋆ χ`.
+   The correction `F(ζ, λ)` replaces `∑_{α>0} F(λ, α)` in `c₀` by
+   `2 F(λ, δ)`, giving the eigenvalue `F(λ + δ, λ + δ)`.
    With `g = D · ∑ c(μ) e^μ` (`conv_coeff`), this reads
-   `F(ν, ν) g(ν) = F(λ + ρ, λ + ρ) g(ν)` for every `ν`.
-5. `g` is alternating: `D` is alternating (`isAlternating_denominator`) and
-   `∑ c(μ) e^μ` is `W`-invariant by `hinv`. `g` lies below `λ + ρ` with
+   `F(ν, ν) g(ν) = F(λ + δ, λ + δ) g(ν)` for every `ν`.
+5. The denominator is alternating and `∑ c(μ) e^μ` is `W`-invariant by
+   `hinv`, so `g` is alternating. It lies below `λ + δ` with
    coefficient `1` there (`IsBelow.mul`, `IsBelow.coeff_mul`). By
-   `isDominant_of_invariant` and `⟨ρ, α_a^∨⟩ = 1`, `λ + ρ` is strictly
+   `isDominant_of_invariant` and `⟨δ, α_a^∨⟩ = 1`, `λ + δ` is strictly
    dominant.
-6. Let `ν` be strictly dominant with `g(ν) ≠ 0`. Then `λ + ρ - ν` lies in the
-   positive cone. If `ν ≠ λ + ρ`, then `form_lt_of_mem_positiveCone` gives
-   `F(ν, ν) < F(λ + ρ, λ + ρ)`, which contradicts step 4. So `ν = λ + ρ`, and
-   `eq_alternant_of_isBelow` gives `g = J(λ + ρ)`. Finally replace `D` by
-   `J(ρ)`.
+6. Let `ν` be strictly dominant with `g(ν) ≠ 0`. Then `λ + δ - ν` lies in the
+   positive cone. If `ν ≠ λ + δ`, then `form_lt_of_mem_positiveCone` gives
+   `F(ν, ν) < F(λ + δ, λ + δ)`, which contradicts step 4. So `ν = λ + δ`, and
+   `eq_alternant_of_isBelow` gives `g = J(λ + δ)`. Finally replace `D` by
+   `J(δ)`.
+
+The theorem `alternant_mul_ofCoeff_eq` uses `pairing_rho_eq_one` to apply
+the result to the half sum of positive roots.

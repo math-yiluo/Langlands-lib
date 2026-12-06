@@ -6,12 +6,13 @@ has underlying unit \(1+\varepsilon X\) and multiplier
 \(1+\varepsilon c\), where \(X+X^*=c\cdot 1\). This is the tangent point
 used by the coefficient Lie action.
 
-`coefficientCoordinateJet_pointsExp` computes the derivatives of the
-matrix coordinates by composing the real exponential with real-linear
-functionals. The inverse curve uses \(-X\). The multiplier and its
-inverse are the ordinary real exponentials of \(tc\) and \(-tc\).
-The coordinate projection of the dual-number point gives the same
-constant and linear terms in all four cases.
+`coefficientCoordinateJet_of_hasDerivAt` compares the algebra, inverse
+algebra, and multiplier coordinates of a real curve with their values
+at the dual-number point. Differentiating the reciprocal of the
+multiplier gives the final coordinate. The real exponential satisfies
+these derivative conditions in `coefficientCoordinateJet_pointsExp`.
+Its inverse curve uses \(-X\), and its multiplier is the ordinary
+exponential of \(tc\).
 
 `hasDerivAt_pair_coefficientRepresentation_pointsExp` applies the
 algebraic orbit derivative to this jet. It computes the scalar derivative

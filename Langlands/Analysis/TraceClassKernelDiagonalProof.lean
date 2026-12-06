@@ -26,7 +26,9 @@ open KernelDiagonal
 
 universe u
 
-private theorem exists_traceClass_expansion (E : Type u) [NormedAddCommGroup E]
+/-- A trace-class operator has a countable rank-one expansion with square-summable vector
+families. The corresponding diagonal sum is the trace. -/
+theorem exists_traceClass_expansion (E : Type u) [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [CompleteSpace E] (T : E →L[ℂ] E) (hT : IsTraceClass T) :
     ∃ ι : Type u, Countable ι ∧ ∃ a b : ι → E,
       (Summable fun i => ‖a i‖ ^ 2) ∧ (Summable fun i => ‖b i‖ ^ 2) ∧

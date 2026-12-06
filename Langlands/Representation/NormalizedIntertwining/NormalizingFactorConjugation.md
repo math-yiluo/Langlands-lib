@@ -1,0 +1,5 @@
+# Conjugation of the normalizing numerator and denominator
+
+The correspondence \((i,j)\mapsto(\sigma j,\sigma i)\) gives a bijection from the inversions of \(\sigma\) to those of \(\sigma^{-1}\). At the parameter \(\theta(t)=-\sigma\bar t\), the difference at the reverse pair is \(\overline{t_i-t_j}\). The spectral point \(q^{-z}\) takes conjugate values at conjugate parameters, since the base \(q\) is real.
+
+The two product identities are derived from `NormalizingFactor`. Given conjugate L-polynomials on the corresponding pairs, `normalizingNumerator_inv_conj` identifies the reverse numerator at \(\theta(t)\) with the conjugate of the original numerator at \(t\). If the corresponding epsilon factors have equal exponents and their scalar coefficients at the reverse pair are the conjugates multiplied by factors \(a_{ij}\), `normalizingDenominator_inv_conj` identifies the reverse denominator at \(\theta(t)\) with the conjugate of the original denominator multiplied by \(\prod_{(i,j)} a_{ij}\) over the inversions. The polynomial evaluation identity follows by mapping coefficients and the argument through the conjugation ring homomorphism.

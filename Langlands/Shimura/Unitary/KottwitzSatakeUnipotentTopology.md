@@ -1,0 +1,7 @@
+# Upper unipotent topology in Cayley coordinates
+
+Let \(C\) be a geometric chart for a finite-dimensional rational algebra \(A\). Let \(S\) be a topological field with its tensor algebra \(S \otimes_{\mathbb Q} A\) given the \(S\)-module topology. The upper unipotent subgroup has the topology inherited from the scalar-extended similitude group.
+
+For positive chart size, `upperUnipotentCayleyHomeomorph` identifies the subgroup with the space of strict upper skew tensors. The Cayley map and its inverse are polynomial on the underlying tensors. To prove continuity into the tensor unit group, the proof also writes the inverse of an upper unitriangular tensor \(g\) as the finite sum \(\sum_{j=0}^{n-1}(1-g)^j\). This formula follows from \((1-g)^n=0\). The multiplier is constant on the subgroup.
+
+Suppose `e : S →ₐ[ℚ] PadicAlgCl p` and `f : BaseField p →ₐ[ℚ] S` satisfy `e.comp f = baseEmbedding p`. Then `upperUnipotentGradedHomeomorph` further identifies the subgroup with the product of the skew superdiagonal spaces. The maps of this second identification are the continuous position projections and their inverse given by a finite sum. If \(S\) is Hausdorff, `isClosed_upperUnipotentGroup` also proves that the upper unipotent subgroup is closed. Its defining equalities require that the multiplier be one and that the tensor part minus one be fixed by the continuous strict upper projection.

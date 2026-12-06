@@ -282,19 +282,26 @@ theorem isBelow_denominator (ρ : M) :
   rw [denominator, hc, h2, Finset.prod_eq_one fun i _ => coeff_one_sub_zero (P.ne_zero i),
     coeff_single, Finsupp.single_eq_same, mul_one]
 
+/-- The Weyl denominator identity for an integral shift `δ` pairing to `1` with
+every simple coroot. -/
+abbrev WeylDenominatorIdentityOfPairingEqOneStatement [P.IsReduced] [Module.Free ℤ M]
+    [Module.Finite ℤ M] : Prop :=
+  ∀ {δ : M}, (∀ a : b.support, P.toLinearMap δ (P.coroot a) = 1) →
+    denominator b δ = alternant P δ
+
 variable [P.IsReduced]
 
-theorem act_reflection_denominator {ρ : M}
-    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) (a : b.support) :
-    act (P.reflection a) (denominator b ρ) = -denominator b ρ := by
+theorem act_reflection_denominator_of_pairing_eq_one {δ : M}
+    (hδ : ∀ a : b.support, P.toLinearMap δ (P.coroot a) = 1) (a : b.support) :
+    act (P.reflection a) (denominator b δ) = -denominator b δ := by
   classical
   have hact : ∀ i, act (P.reflection a) (1 - single (-P.root i) 1) =
       1 - single (-P.root (P.reflectionPerm a i)) 1 := by
     intro i
     simp only [map_sub, map_one, act_single, map_neg, RootPairing.root_reflectionPerm]
-  have hρ' : P.reflection a ρ = ρ - P.root a := by
+  have hreflect : P.reflection a δ = δ - P.root a := by
     rw [RootPairing.reflection_apply]
-    have : P.coroot' a ρ = 1 := pairing_rho_eq_one b hρ a
+    have : P.coroot' a δ = 1 := hδ a
     rw [this, one_smul]
   have ha : (a : ι) ∈ posRoots b := (mem_posRoots b).mpr (root_mem_positiveCone P b a)
   have hπa : P.reflectionPerm a a ∉ posRoots b := by
@@ -321,41 +328,64 @@ theorem act_reflection_denominator {ρ : M}
     (fun i => (1 - single (-P.root i) 1 : AddMonoidAlgebra ℤ M)) ha
   have hπroot : -P.root (P.reflectionPerm a a) = P.root a := by
     rw [RootPairing.root_reflectionPerm, RootPairing.reflection_apply_self, neg_neg]
-  have key : single (ρ - P.root a) 1 * (1 - single (P.root a) 1) =
-      -(single ρ 1 * (1 - single (-P.root a) 1) : AddMonoidAlgebra ℤ M) := by
+  have key : single (δ - P.root a) 1 * (1 - single (P.root a) 1) =
+      -(single δ 1 * (1 - single (-P.root a) 1) : AddMonoidAlgebra ℤ M) := by
     simp only [mul_sub, mul_one, single_mul_single, sub_add_cancel, neg_sub, ← sub_eq_add_neg]
-  rw [denominator, map_mul, act_single, map_prod, hρ']
+  rw [denominator, map_mul, act_single, map_prod, hreflect]
   simp only [hact]
   rw [← e1, ← e2, herase, hπroot, ← mul_assoc, key, neg_mul, mul_assoc]
 
-theorem isStrictlyDominant_rho {ρ : M}
-    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) :
-    IsStrictlyDominant b ρ := fun a => by
-  rw [pairing_rho_eq_one b hρ a]
+theorem act_reflection_denominator {ρ : M}
+    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) (a : b.support) :
+    act (P.reflection a) (denominator b ρ) = -denominator b ρ :=
+  act_reflection_denominator_of_pairing_eq_one b (pairing_rho_eq_one b hρ) a
+
+omit [Fintype ι] [P.IsReduced] in
+theorem isStrictlyDominant_of_pairing_eq_one {δ : M}
+    (hδ : ∀ a : b.support, P.toLinearMap δ (P.coroot a) = 1) :
+    IsStrictlyDominant b δ := fun a => by
+  rw [hδ a]
   exact one_pos
 
-/-- A strictly dominant element below `ρ` equals `ρ`. -/
-theorem eq_rho_of_isStrictlyDominant {ρ ν : M}
-    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i)
-    (hν : IsStrictlyDominant b ν) (hle : ρ - ν ∈ positiveCone P b) : ν = ρ := by
-  have hdom : IsDominant P b (ν - ρ) := fun a => by
+theorem isStrictlyDominant_rho {ρ : M}
+    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) :
+    IsStrictlyDominant b ρ :=
+  isStrictlyDominant_of_pairing_eq_one b (pairing_rho_eq_one b hρ)
+
+omit [P.IsReduced] in
+/-- A strictly dominant element below a shift pairing to `1` with all simple coroots
+equals that shift. -/
+theorem eq_shift_of_isStrictlyDominant {δ ν : M}
+    (hδ : ∀ a : b.support, P.toLinearMap δ (P.coroot a) = 1)
+    (hν : IsStrictlyDominant b ν) (hle : δ - ν ∈ positiveCone P b) : ν = δ := by
+  have hdom : IsDominant P b (ν - δ) := fun a => by
     have h1 := hν a
-    have h2 := pairing_rho_eq_one b hρ a
-    rw [map_sub, LinearMap.sub_apply, h2]
+    rw [map_sub, LinearMap.sub_apply, hδ a]
     omega
   by_contra hne
-  have hd0 : ρ - ν ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
+  have hd0 : δ - ν ≠ 0 := sub_ne_zero.mpr (Ne.symm hne)
   have h1 := rootForm_nonneg_of_mem_positiveCone hdom hle
   have h2 := rootForm_self_pos_of_mem_positiveCone hle hd0
-  rw [show ν - ρ = -(ρ - ν) by abel, map_neg] at h1
+  rw [show ν - δ = -(δ - ν) by abel, map_neg] at h1
   linarith
 
+/-- A strictly dominant element below the half sum of positive roots equals that half sum. -/
+theorem eq_rho_of_isStrictlyDominant {ρ ν : M}
+    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i)
+    (hν : IsStrictlyDominant b ν) (hle : ρ - ν ∈ positiveCone P b) : ν = ρ :=
+  eq_shift_of_isStrictlyDominant b (pairing_rho_eq_one b hρ) hν hle
+
 variable [Module.Free ℤ M] [Module.Finite ℤ M]
+
+theorem isAlternating_denominator_of_pairing_eq_one {δ : M}
+    (hδ : ∀ a : b.support, P.toLinearMap δ (P.coroot a) = 1) :
+    IsAlternating P (denominator b δ) :=
+  isAlternating_of_simple b (act_reflection_denominator_of_pairing_eq_one b hδ)
 
 theorem isAlternating_denominator {ρ : M}
     (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) :
     IsAlternating P (denominator b ρ) :=
-  isAlternating_of_simple b (act_reflection_denominator b hρ)
+  isAlternating_denominator_of_pairing_eq_one b (pairing_rho_eq_one b hρ)
 
 /-- An alternating element supported below a strictly dominant `ν₀`, with coefficient `1` at
 `ν₀`, and with no other strictly dominant element in its support, equals `J(ν₀)`. -/
@@ -370,13 +400,18 @@ theorem eq_alternant_of_isBelow {f : AddMonoidAlgebra ℤ M} {ν₀ : M} (hf : I
     by_contra hne
     exact hνν (h ν hν hne).symm
 
+theorem denominator_eq_alternant_of_pairing_eq_one :
+    WeylDenominatorIdentityOfPairingEqOneStatement b := by
+  intro δ hδ
+  exact eq_alternant_of_isBelow b (isAlternating_denominator_of_pairing_eq_one b hδ)
+    (isStrictlyDominant_of_pairing_eq_one b hδ) (isBelow_denominator b δ).2 fun ν hν hne =>
+      eq_shift_of_isStrictlyDominant b hδ hν ((isBelow_denominator b δ).1 ν hne)
+
 /-- **Weyl denominator identity.** `e^ρ ∏_{α > 0} (1 - e^{-α}) = ∑_{w ∈ W} det(w) e^{w ρ}`. -/
 theorem denominator_eq_alternant {ρ : M}
     (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) :
     denominator b ρ = alternant P ρ :=
-  eq_alternant_of_isBelow b (isAlternating_denominator b hρ) (isStrictlyDominant_rho b hρ)
-    (isBelow_denominator b ρ).2 fun ν hν hne =>
-      eq_rho_of_isStrictlyDominant b hρ hν ((isBelow_denominator b ρ).1 ν hne)
+  denominator_eq_alternant_of_pairing_eq_one b (pairing_rho_eq_one b hρ)
 
 end Denominator
 

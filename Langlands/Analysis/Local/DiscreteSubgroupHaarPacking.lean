@@ -29,9 +29,14 @@ def DiscreteSubgroupHaarPackingStatement : Prop :=
           ((Γ : Set G) ∩ D).Finite ∧
             (((Γ : Set G) ∩ D).ncard : ℝ) ≤ (μ (D * W)).toReal / (μ W).toReal
 
-theorem discreteSubgroupHaarPacking : DiscreteSubgroupHaarPackingStatement.{u} := by
+/-- A compact identity neighborhood with disjoint left translates by a discrete subgroup. -/
+theorem exists_isCompact_pairwiseDisjoint_leftTranslate
+    {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] (Γ : Subgroup G) (hΓ : IsDiscrete (Γ : Set G))
+    {Z : Set G} (hZ : Z ∈ 𝓝 (1 : G)) :
+    ∃ W : Set G, IsCompact W ∧ W ∈ 𝓝 (1 : G) ∧ W ⊆ Z ∧
+      PairwiseDisjoint (Γ : Set G) (fun g : G => (g * ·) '' W) := by
   classical
-  intro G _ _ _ _ _ _ _ Γ hΓ μ _ Z hZ
   let : DiscreteTopology Γ := isDiscrete_iff_discreteTopology.mp hΓ
   obtain ⟨U, hU, hUeq⟩ := isOpen_induced_iff.mp (isOpen_discrete ({1} : Set Γ))
   have h1U : (1 : G) ∈ U := by
@@ -48,9 +53,33 @@ theorem discreteSubgroupHaarPacking : DiscreteSubgroupHaarPackingStatement.{u} :
   obtain ⟨V₁, hV₁, V₂, hV₂, hV⟩ := mem_nhds_prod_iff.mp hdiv
   obtain ⟨W, ⟨hWn, hWc⟩, hW⟩ :=
     (compact_basis_nhds (1 : G)).mem_iff.mp (inter_mem (inter_mem hV₁ hV₂) hZ)
+  refine ⟨W, hWc, hWn, fun _ hx => (hW hx).2, ?_⟩
+  intro g hg g' hg' hne
+  refine disjoint_left.mpr ?_
+  rintro z ⟨w, hw, rfl⟩ ⟨w', hw', heq⟩
+  change g' * w' = g * w at heq
+  have hrel : g'⁻¹ * g = w' * w⁻¹ := by
+    calc
+      g'⁻¹ * g = g'⁻¹ * (g * w) * w⁻¹ := by group
+      _ = w' * w⁻¹ := by rw [← heq]; group
+  have hunit : g'⁻¹ * g = 1 := by
+    apply hiso _ (Γ.mul_mem (Γ.inv_mem hg') hg)
+    rw [hrel]
+    exact hV (show (w', w) ∈ V₁ ×ˢ V₂ from ⟨(hW hw').1.1, (hW hw).1.2⟩)
+  apply hne
+  calc
+    g = g' * (g'⁻¹ * g) := by group
+    _ = g' := by rw [hunit, mul_one]
+
+theorem discreteSubgroupHaarPacking : DiscreteSubgroupHaarPackingStatement.{u} := by
+  classical
+  intro G _ _ _ _ _ _ _ Γ hΓ μ _ Z hZ
+  let : DiscreteTopology Γ := isDiscrete_iff_discreteTopology.mp hΓ
+  obtain ⟨W, hWc, hWn, hWZ, hdisW⟩ :=
+    exists_isCompact_pairwiseDisjoint_leftTranslate Γ hΓ hZ
   have hWpos : 0 < (μ W).toReal :=
     ENNReal.toReal_pos (measure_pos_of_mem_nhds μ hWn).ne' hWc.measure_lt_top.ne
-  refine ⟨W, hWc, hWn, fun x hx => (hW hx).2, hWpos, ?_⟩
+  refine ⟨W, hWc, hWn, hWZ, hWpos, ?_⟩
   intro D hDc
   let P := (Γ : Set G) ∩ D
   have hPc : IsCompact P := hDc.inter_left Subgroup.isClosed_of_discreteTopology
@@ -59,23 +88,7 @@ theorem discreteSubgroupHaarPacking : DiscreteSubgroupHaarPackingStatement.{u} :
   have hAc (g : G) : IsCompact (A g) := hWc.image (continuous_const.mul continuous_id)
   have hdis : PairwiseDisjoint (↑hPf.toFinset : Set G) A := by
     intro g hg g' hg' hne
-    have hgΓ : g ∈ Γ := (hPf.mem_toFinset.mp hg).1
-    have hg'Γ : g' ∈ Γ := (hPf.mem_toFinset.mp hg').1
-    refine disjoint_left.mpr ?_
-    rintro z ⟨w, hw, rfl⟩ ⟨w', hw', heq⟩
-    change g' * w' = g * w at heq
-    have hrel : g'⁻¹ * g = w' * w⁻¹ := by
-      calc
-        g'⁻¹ * g = g'⁻¹ * (g * w) * w⁻¹ := by group
-        _ = w' * w⁻¹ := by rw [← heq]; group
-    have hunit : g'⁻¹ * g = 1 := by
-      apply hiso _ (Γ.mul_mem (Γ.inv_mem hg'Γ) hgΓ)
-      rw [hrel]
-      exact hV (show (w', w) ∈ V₁ ×ˢ V₂ from ⟨(hW hw').1.1, (hW hw).1.2⟩)
-    apply hne
-    calc
-      g = g' * (g'⁻¹ * g) := by group
-      _ = g' := by rw [hunit, mul_one]
+    exact hdisW (hPf.mem_toFinset.mp hg).1 (hPf.mem_toFinset.mp hg').1 hne
   have hsub : (⋃ g ∈ hPf.toFinset, A g) ⊆ D * W := by
     refine iUnion₂_subset fun g hg => ?_
     rintro _ ⟨w, hw, rfl⟩

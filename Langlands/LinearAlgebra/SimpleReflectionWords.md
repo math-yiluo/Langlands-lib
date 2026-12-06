@@ -106,12 +106,14 @@ hypothesis is needed.
   `LinearEquiv.det`.
 - `det_word`: `det (word b L) = (-1)^{L.length}`.
 
-## The half sum of positive roots
+## The sum of positive roots
 
-- `pairing_rho_eq_one`: if `2 • ρ` is the sum of the positive roots, then
-  `⟨ρ, α_a^∨⟩ = 1` for every simple `a`. Write `h i` for `⟨α_i, α_a^∨⟩` when
-  `α_i` is positive and `0` otherwise. Pair the reflection permutation
+- `pairing_sum_positiveRoots_eq_two` gives `⟨∑_{α > 0} α, α_a^∨⟩ = 2` for every
+  simple `a`. Write `h i` for `⟨α_i, α_a^∨⟩` when `α_i` is positive and `0`
+  otherwise. Pair the reflection permutation
   `π = reflectionPerm a` with this function. Then `h(π i) + h(i)` is `2` when
   `i = a` or `i = π a` (the root `-α_a`), and `0` otherwise. In the last case
   `π` preserves positivity and `⟨π α_i, α_a^∨⟩ = -⟨α_i, α_a^∨⟩`. Summing over
-  all roots gives `2 · ⟨2ρ, α_a^∨⟩ = 4`.
+  all roots gives `2 · ⟨∑_{α > 0} α, α_a^∨⟩ = 4`.
+- `pairing_rho_eq_one` applies the sum pairing when `2 • ρ` is the sum of the
+  positive roots. It gives `⟨ρ, α_a^∨⟩ = 1` by linearity over the integers.

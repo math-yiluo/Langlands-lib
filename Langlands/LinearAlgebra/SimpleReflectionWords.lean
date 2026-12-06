@@ -312,19 +312,20 @@ theorem det_word [Module.Free ℤ M] [Module.Finite ℤ M] (L : List b.support) 
   | nil => simp
   | cons a L ih => rw [word_cons, det_mul, det_reflection, ih, List.length_cons, pow_succ']
 
-/-! ### The half sum of positive roots -/
+/-! ### The sum of positive roots -/
 
-/-- The half sum `ρ` of the positive roots pairs to `1` with every simple coroot. -/
-theorem pairing_rho_eq_one {ρ : M}
-    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) (a : b.support) :
-    P.toLinearMap ρ (P.coroot a) = 1 := by
+/-- The sum of positive roots pairs to `2` with every simple coroot. -/
+theorem pairing_sum_positiveRoots_eq_two (a : b.support) :
+    P.toLinearMap (∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i)
+      (P.coroot a) = 2 := by
   classical
   let _ : Fintype ι := Fintype.ofFinite ι
   let π := P.reflectionPerm a
   let h : ι → ℤ := fun i =>
     if P.root i ∈ positiveCone P b then P.toLinearMap (P.root i) (P.coroot a) else 0
-  have hρ' : P.toLinearMap (2 • ρ) (P.coroot a) = ∑ i, h i := by
-    rw [hρ]
+  have hpairing :
+      P.toLinearMap (∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i)
+        (P.coroot a) = ∑ i, h i := by
     simp_rw [finsum_eq_if]
     rw [finsum_eq_sum_of_fintype, map_sum, LinearMap.sum_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
@@ -367,9 +368,15 @@ theorem pairing_rho_eq_one {ρ : M}
     rw [Finset.sum_congr rfl fun i _ => hpt i, Finset.sum_add_distrib, Finset.sum_ite_eq',
       Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _), ite_eq_left (Finset.mem_univ _)]
     norm_num
-  rw [Finset.sum_add_distrib, Equiv.sum_comp π h, ← hρ'] at hsum
-  rw [map_nsmul, LinearMap.smul_apply, nsmul_eq_mul] at hsum
-  push_cast at hsum
-  linarith
+  rw [Finset.sum_add_distrib, Equiv.sum_comp π h, ← hpairing] at hsum
+  omega
+
+/-- The half sum `ρ` of the positive roots pairs to `1` with every simple coroot. -/
+theorem pairing_rho_eq_one {ρ : M}
+    (hρ : 2 • ρ = ∑ᶠ (i : ι) (_ : P.root i ∈ positiveCone P b), P.root i) (a : b.support) :
+    P.toLinearMap ρ (P.coroot a) = 1 := by
+  have h := pairing_sum_positiveRoots_eq_two b a
+  rw [← hρ, map_nsmul, LinearMap.smul_apply, nsmul_eq_mul] at h
+  omega
 
 end Langlands.LinearAlgebra.WeylCharacter

@@ -1,0 +1,9 @@
+# Comparison of level and Bruhat coordinates
+
+`kpLevelNormalizationMapData` pulls the level cochain back along the determinant embedding. Its cocycle compatibility follows from the level coboundary identity because the same determinant twist multiplies both factor sets. `kpLevelNormalizedBruhatEquiv` composes that cochain map with the inverse of `steinbergKPCocycle_equiv`. It induces the identity on the coefficient group and the linear group.
+
+The root and coroot words used in this comparison are those of `KPLevelNormalizedCoroot`. A homomorphism over the identity sends each root word to an \(n\)-th power of a lift of the same scaled transvection. Two such lifts have equal \(n\)-th powers when the target coefficient group is killed by \(n\). Multiplying the root identities gives `map_kpLocalCorootLift`. When \(n\) is nonzero in the field, projection removes the scaling of the transvection parameter. The resulting signed Weyl matrices at \(a\) and \(-1\) multiply to the coroot diagonal.
+
+`kpLevelNormalizedBruhatEquiv_powerCoroot` assumes the inverse-symbol values on the Steinberg defects and skew symmetry of the symbol. In Bruhat coordinates the canonical coroot word and the torus section have the same defect. The proof compares their coefficient coordinates in the product formula. The coefficient of the word gives a homomorphism from field units to the central coefficient group, so it is trivial on \(n\)-th powers. The word at \(a^n\) is therefore the torus section at the diagonal coroot of \(a^n\).
+
+The comparison uses the determinant embedding and the normalized Bruhat coordinates underlying the local covers of Kazhdan and Patterson, *Metaplectic forms* (1984), §I.1. The cochain argument derives the equivalence in the two conventions implemented by `LevelNormalizedCocycle` and `SteinbergPushout`. [Kazhdan–Patterson, *Metaplectic forms*](https://www.numdam.org/articles/10.1007/BF02698770/)

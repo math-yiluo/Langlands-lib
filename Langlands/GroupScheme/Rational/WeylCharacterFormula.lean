@@ -45,25 +45,25 @@ theorem weightMultiplicity_apply (μ : characterLattice p.torus) :
     p.weightMultiplicity r μ = Module.finrank k (p.representationWeightSpace r μ) :=
   rfl
 
-end SplitPinning
-
 open LinearAlgebra.WeylCharacter in
-/-- **Freudenthal's multiplicity formula implies the Weyl character formula.** -/
-theorem weylCharacterFormulaStatement_of_freudenthal
-    (hfreud : FreudenthalMultiplicityStatement.{u}) : WeylCharacterFormulaStatement.{u} := by
-  intro k _ _ G _ p rho hrho J n r lam hlam
+/-- Freudenthal's recursion gives the alternant identity for a highest-weight
+representation with an integral shift pairing to `1` with every simple coroot. -/
+theorem alternant_mul_weightMultiplicity_of_freudenthal
+    (hfreud : FreudenthalMultiplicityStatement.{u}) {δ lam : characterLattice p.torus}
+    (hδ : ∀ a : p.base.support, p.rootDatum.toLinearMap δ (p.rootDatum.coroot a) = 1)
+    (hlam : p.IsHighestWeight r lam) :
+    alternant p.rootDatum δ * AddMonoidAlgebra.ofCoeff (p.weightMultiplicity r) =
+      alternant p.rootDatum (lam + δ) := by
   obtain ⟨F, hFs, hFinv, hFpos, hF⟩ := hfreud k G p n r lam hlam
   obtain ⟨hfree, hfin⟩ := TorusSurjectionIsogenySection.characterLattice_free_finite
     p.isSplitTorus
   have : p.rootDatum.IsReduced := p.isReduced
   let _ : Fintype p.rootIndex := Fintype.ofFinite _
   let c := p.weightMultiplicity r
-  refine ⟨c, p.weightMultiplicity_apply r, ?_⟩
   have hc : ∀ μ, (c μ : ℚ) = (Module.finrank k (p.representationWeightSpace r μ) : ℚ) :=
     fun μ => by rw [p.weightMultiplicity_apply r, Int.cast_natCast]
-  have hJ : ∀ μ, J μ = alternant p.rootDatum μ := fun μ => rfl
-  rw [hJ, hJ]
-  refine alternant_mul_ofCoeff_eq p.base hFs hFinv hFpos hrho c lam ?_ ?_ ?_ ?_
+  refine alternant_mul_ofCoeff_eq_of_pairing_eq_one p.base hFs hFinv hFpos hδ
+    c lam ?_ ?_ ?_ ?_
   · intro i μ
     simp only [c, SplitPinning.weightMultiplicity_apply,
       SplitPinning.finrank_representationWeightSpace_root_reflection]
@@ -74,5 +74,17 @@ theorem weylCharacterFormulaStatement_of_freudenthal
   · intro μ
     simp only [hc]
     exact hF μ
+
+end SplitPinning
+
+open LinearAlgebra.WeylCharacter in
+/-- **Freudenthal's multiplicity formula implies the Weyl character formula.** -/
+theorem weylCharacterFormulaStatement_of_freudenthal
+    (hfreud : FreudenthalMultiplicityStatement.{u}) : WeylCharacterFormulaStatement.{u} := by
+  intro k _ _ G _ p rho hrho J n r lam hlam
+  let _ : p.rootDatum.IsReduced := p.isReduced
+  refine ⟨p.weightMultiplicity r, p.weightMultiplicity_apply r, ?_⟩
+  exact p.alternant_mul_weightMultiplicity_of_freudenthal r hfreud
+    (pairing_rho_eq_one p.base hrho) hlam
 
 end Langlands.GroupScheme

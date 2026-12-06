@@ -1,0 +1,7 @@
+# Split pinning of the general linear product
+
+A family of permutation matrices, together with scalar \(1\), conjugates the product diagonal torus by the corresponding permutations of its matrix entries. The scalar coordinate is fixed. The proof checks this on points over every test scheme, using the product point equivalence and conjugation of diagonal matrices in each factor.
+
+The induced character action permutes the exponent coordinates by pullback along the inverse permutations. For a root indexed by two distinct entries of one matrix block, the character reflection subtracts the difference of those two exponents times the root. This exchanges the exponents at the two entries. The corresponding permutation matrix thus realizes the reflection, so the diagonal pairing, root range and reflections give `isRootDatumOf_diagonalRootDatum`.
+
+The cocharacter with entries \(n-j\) in each block, indexed by \(0 \leq j < n\), is regular. An ordered pair \((j,l)\) is positive exactly when \(j<l\), and when \(j+1<l\) its root is the sum of the positive roots for \((j,j+1)\) and \((j+1,l)\). The base determined by the cocharacter therefore has only consecutive pairs as simple roots. Over an algebraically closed field of characteristic zero, `diagonalSplitPinning` combines the reduced datum and a specified base with the connected reductivity of the product and maximality of the diagonal inclusion.
