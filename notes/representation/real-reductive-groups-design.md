@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with four exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with five exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -27,7 +27,13 @@ describes the directory `Langlands/Representation/RealReductive/` and names the 
 `HarrisPacketSummandCohomologyStatement`, `IsPacketMember`,
 `Langlands.Archimedean.Kostant.IsProductHighestWeightVectorFor`,
 `harrisPacketUnitaryPairInclusion` and `harrisUnitaryCompactLie` as checked at Library
-commit `01946711ddd87d49aff15e8ce591833a40530b63`.
+commit `01946711ddd87d49aff15e8ce591833a40530b63`. Fifth, §5.7 and
+B12.7 name the modules `Langlands.Shimura.PEL.HarrisCommonBasicTraceExpansion`,
+`Langlands.Shimura.PEL.HarrisBasicTraceTestRestriction`,
+`Langlands.Shimura.PEL.HarrisBasicTraceExpansionReduction`,
+`Langlands.Shimura.PEL.HarrisIntegralTraceExtensionInputs` and
+`Langlands.Shimura.PEL.HarrisEulerPoincareTemperedExtensionReduction`, checked at Library
+commit `add3df439886fbb095971fcab7846770edf09252`.
 
 Summary of the decisions:
 
@@ -454,7 +460,7 @@ kind.
 *Scope.* Every definition of §4 is made for all `R`. The statements carry one of three
 scopes, written in each item of §4:
 
-- *general* (no hypothesis): S1.1–S1.3, S1.4 (o), S1.6–S1.8, S2.1–S2.3, S2.6, S5.1;
+- *general* (no hypothesis): S1.1–S1.3, S1.4 (o), S1.6–S1.8, S2.1–S2.3, S2.6, S5.1, S8.6;
 - *inner type* (`hR : R.IsInnerType`): S1.4 (i)–(ii) and the definition D1.8, S1.5, S1.5′, S2.4 (the infinitesimal
   character; the central character needs no hypothesis), S2.4′, S2.5, S2.8, S5.1′,
   S5.2, S5.3,
@@ -953,8 +959,12 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   S6.2, which uses it; S6.2′ passes from basic to fine data);
   `standardModule`, `grothendieckGroup R` (free abelian group on irreducible
   Harish-Chandra modules modulo composition series), `CharacterExpansionStatement`,
-  module `…RealReductive.StandardModules`; the trace form
-  `CharacterExpansionTraceStatement` for `C_c^∞(G, χ)` and Hilbert realizations.
+  module `…RealReductive.StandardModules`; `CharacterExpansionTraceStatement` (S8.2),
+  the expansion in the block of a central character with one choice of terms for the
+  identity in `grothendieckGroup R` and the trace identity, for `C_c^∞(G, χ)` and
+  Hilbert realizations; `KTypeMultiplicityStatement` (S8.6, module
+  `…RealReductive.KTypeMultiplicityStatement`), the `K`-type multiplicities as
+  homomorphisms on `grothendieckGroup R`.
 - *Overlap.* p-adic standard modules of `GL_n` appear in
   `Langlands.PadicField.TopologicalData.TemperedLanglandsDatum.standardModuleEquivRankOne`
   (module `Langlands.Representation.Classification.RankOneLanglandsStandardModule`); the
@@ -2646,22 +2656,63 @@ on `G` and on `G⁰` agree.
   invariant subspaces of an admissible representation correspond to the submodules of its
   `K`-finite vectors). Knapp's `G` is connected; the formula and the correspondence use
   only `K` and the `K`-finite matrix coefficients, and `K` meets every component (S1.2).
+- S8.6 `KTypeMultiplicityStatement` (scope *general*): for an irreducible
+  representation `τ` of `K` and an admissible `(𝔤, K)`-module `X`, let
+  `n_τ(X) = dim Hom_K(τ, X)`, which is finite. (a) `n_τ` is additive on short exact
+  sequences of admissible `(𝔤, K)`-modules, so it defines a homomorphism
+  `n_τ : grothendieckGroup R → ℤ` with `n_τ([X]) = n_τ(X)` for every Harish-Chandra module
+  `X` of finite length. (b) Two admissible `(𝔤, K)`-modules `X` and `Y` with
+  `n_τ(X) = n_τ(Y)` for every `τ` are equivalent as representations of `K`: there is a
+  `K`-equivariant linear bijection `X → Y`. (c) Hence, for finitely many admissible
+  `(𝔤, K)`-modules `X_i` and integers `c_i` with `∑ c_i n_τ(X_i) = 0` for every `τ`, the
+  sums `⊕_{c_i > 0} X_i^{c_i}` and `⊕_{c_i < 0} X_i^{−c_i}` are equivalent as
+  representations of `K`; by (a) this holds whenever the `X_i` have finite length and
+  `∑ c_i [X_i] = 0` in `grothendieckGroup R`. For an admissible Hilbert representation
+  the statement applies to its Harish-Chandra module (D4.3), which is all of `V_K`
+  (S2.3). Proof: an admissible `(𝔤, K)`-module is, as a `K`-module, the algebraic direct
+  sum of its isotypic components `X(γ)`, and `X(γ)` is the direct sum of `n_γ(X)` copies of
+  `γ`, finite-dimensional representations of the compact group `K` being completely
+  reducible. A `K`-map sends `X(γ)` into `Y(γ)`, so an exact sequence
+  `0 → X' → X → X'' → 0` gives exact sequences `0 → X'(γ) → X(γ) → X''(γ) → 0` of
+  finite-dimensional spaces, and dimensions add: this is (a). In (b) both modules are
+  `⊕_γ γ^{n_γ}`. In (c) the two sums are admissible with equal multiplicities.
+  Inputs: D4.3, D9.1, S2.3. Source: Wallach 1988, 3.3.1–3.3.4, printed pp. 80–81 (the
+  isotypic decomposition `V = ⊕_γ V(γ)` of a `(𝔤, K)`-module as an algebraic direct sum,
+  admissibility as `dim V(γ) < ∞`, equivalently `dim Hom_K(W, V) < ∞` for every
+  finite-dimensional `W`), for any real Lie group with a compact subgroup `K`, so no
+  connectedness and no inner type enter; Lemmas 1.4.7–1.4.8, printed p. 28 (the
+  isotypic components of a representation of a compact group, which split into
+  irreducible subspaces of the class `γ`, and the invariant inner product); Knapp 1986,
+  §VIII.2, printed p. 205 (the multiplicities `n_τ`).
 - S8.2 `CharacterExpansionTraceStatement` (scope *connected real points*): let `χ` be a
   character of `A_G` and `π` an irreducible admissible Hilbert representation with
   central character `ω` on all of `Z(G)`, `ω|_{A_G} = χ⁻¹`. There are finitely many basic
-  representations `π_j = π_{δ_j, ν_j}`, *each with central character `ω` on `Z(G)`*,
-  and integers `a_j`, chosen from `π` alone, such that for every `f ∈ C_c^∞(G, χ)` (traces
-  over `⁰G`) and every `f ∈ C_c^∞(G)` (traces over `G`), `π(f)` and all `π_j(f)` are trace
-  class and `tr π(f) = ∑ a_j tr π_j(f)`. Inputs: S8.1; S2.4 and S8.4 (every irreducible
-  and every basic representation has a central character on `Z(G)`, so `R(G)` is the
-  direct sum of its blocks `R(G)_ω`, and the expansion of S8.1 restricted to the block
-  of `ω` is again an expansion of `π`); S8.5 (traces are additive on `R(G)`); S5.3′
-  (`π(f)` is trace class, `π` being an arbitrary irreducible admissible Hilbert
-  representation); S5.2 with S2.5 (the `π_j(f)` are trace class, the `π_j` being induced
-  from irreducible unitary `δ_j`, for every complex `ν_j`); S1.5′ (from `C_c^∞(G)` to
-  `C_c^∞(G, χ)`). Source: Clozel–Delorme 1990, §5.2,
-  p. 212 (traces of finite-length modules as `ℤ`-linear forms on `R(G)`); Kottwitz 1992,
-  p. 657 (the expansion used for the similitude group).
+  representations `π_j = π_{δ_j, ν_j}` and integers `a_j`, *one choice for all of the
+  following*: (a) `[π] = ∑ a_j [π_j]` in `grothendieckGroup R` (classes of the
+  Harish-Chandra modules, D4.3); (b) each `π_j` has the central character `ω` on `Z(G)`
+  and the infinitesimal character of `π`; (c) for every `f ∈ C_c^∞(G, χ)` (traces over
+  `⁰G`) and every `f ∈ C_c^∞(G)` (traces over `G`), `π(f)` and all `π_j(f)` are trace
+  class and `tr π(f) = ∑ a_j tr π_j(f)`. These are the witnesses of S8.1 restricted to
+  the block of `ω`. The trace form, basic representations `π_j` with central character
+  `ω` on `Z(G)` and integers `a_j` chosen from `π` alone such that (c) holds, is the
+  consequence obtained by forgetting (a) and the infinitesimal characters in (b); the
+  items that cite S8.2 for the trace identity alone (§5.2, B12.2) use this consequence.
+  Proof:
+  S8.1 gives `[π] = ∑ n(δ,ν) [π_{δ,ν}]` with every term of the infinitesimal character of
+  `π`. By S2.4 and S8.4 every irreducible and every basic representation has a central
+  character on `Z(G)`, and all composition factors of a basic representation have its
+  central character, so `R(G)` is the direct sum of its blocks `R(G)_ω` and each
+  `[π_{δ,ν}]` lies in one block. The component of the identity in the block of `ω`
+  keeps `[π]` and the terms with central character `ω`; these are the `π_j` and `a_j` of
+  (a) and (b). (c) follows from (a) by S8.5. Inputs: S8.1; S2.4 and S8.4 (the blocks);
+  S8.5 (traces are additive on `R(G)`); S5.3′ (`π(f)` is trace class, `π` being an
+  arbitrary irreducible admissible Hilbert representation); S5.2 with S2.5 (the `π_j(f)`
+  are trace class, the `π_j` being induced from irreducible unitary `δ_j`, for every
+  complex `ν_j`); S1.5′ (from `C_c^∞(G)` to `C_c^∞(G, χ)`). Source: Clozel–Delorme 1990,
+  §5.2, p. 212 (integral generation with equal infinitesimal characters, and traces of
+  finite-length modules as `ℤ`-linear forms on `R(G)`); Kottwitz 1992, p. 657 (an
+  expansion in standard characters with integer coefficients, for a regular
+  infinitesimal character, used for the similitude group).
 - S8.3 `BasicImaginaryTemperedStatement` (scope *connected real points*): for
   `IsBasicData P δ ν` (with `δ` irreducible, D7.2) and `ν` whose component in
   `𝔞^* ∩ 𝔞_G^⊥` is imaginary, `π_{δ,ν}` is the twist of a unitary basic representation by a positive character of `G` trivial on `⁰G`; it is unitary on
@@ -3371,6 +3422,12 @@ each of them.
 - B12.6 `compactPlacePair_of_general` — `Bridge.ClozelRealPlace`. Inputs: D11.1, S10.1,
   S11.1–S11.5, S11.7, B12.5 (the identifications of the twisted traces), Library
   `Langlands.Shimura.ClozelRealPlace.CompactPlacePair` (§5.6).
+- B12.7 `harrisCommonBasicTraceExpansion_of_general` — `Bridge.HarrisSimilitude`. Inputs:
+  S8.2 (in the form (a)–(c) with one choice of `π_j` and `a_j`), S8.6, S8.3, S8.4, S8.5,
+  S9.1, S5.2, S5.5, S5.3′, S2.4, S2.5, S2.6, S1.9, S3.2, Library
+  `Langlands.Shimura.KottwitzReal.HarrisCommonBasicTraceExpansionStatement` (§5.7). It serves
+  both `HarrisBiFiniteBasicTraceExpansionDataStatement` and
+  `HarrisCompactBasicTraceExpansionStatement`.
 
 Order of work: WP1 → WP2 → WP3 → WP4 → WP5 → WP6 → WP7 → WP8 → WP9 → WP10 → WP11 →
 WP12, and inside each package the order of the list; each item's inputs precede it.
@@ -3697,6 +3754,105 @@ must satisfy (i) and (iii) of 5.5 with this `f`.
   Source: Clozel 1991, Lemma 3.10, p. 118, with `N = 1`.
 - *Bridge B12.6.* `compactPlacePair_of_general`, as in 5.5.
 
+### 5.7 `HarrisCommonBasicTraceExpansionStatement`, the common basic trace expansion
+
+Two Library statements ask for the same kind of expansion of a non-tempered `P` with
+central character `χ⁻¹`. Each asks for tempered `Q i` with integers `a i`, and basic trace
+families `B j` (`BasicTraceFamily`, module
+`Langlands.Shimura.PEL.HarrisIntegralTraceExtensionInputs`) at points `ν j` with integers
+`b j`.
+
+- `Langlands.Shimura.KottwitzReal.HarrisBiFiniteBasicTraceExpansionDataStatement` (module
+  `Langlands.Shimura.PEL.HarrisBasicTraceTestRestriction`) gives
+  `HarrisBasicTraceExpansionStatement` (module
+  `Langlands.Shimura.PEL.HarrisIntegralTraceExtensionInputs`) through
+  `harrisBasicTraceExpansionData_of_biFinite` and `harrisBasicTraceExpansionReduction`
+  (module `Langlands.Shimura.PEL.HarrisBasicTraceExpansionReduction`). Besides an identity
+  of operator traces on centrally covariant bi-finite tests, it asks for two things. The
+  `Q i` must have the scalar actions of `Z(𝔤_ℂ)` of `P`. Each family needs a polynomial
+  detector: a central element, an injective coordinate of the real parameter `t` and a
+  nonconstant polynomial such that, whenever the element acts on a constituent at `t` by a
+  scalar, that scalar is the polynomial at the coordinate.
+- `Langlands.Shimura.KottwitzReal.HarrisCompactBasicTraceExpansionStatement` (module
+  `Langlands.Shimura.PEL.HarrisEulerPoincareTemperedExtensionReduction`) asks, besides the
+  trace identity on every left `K_∞`-finite test, for two relations of restricted
+  `K_∞`-actions. First, the finite parts of the constituents of each family have the same
+  sum at every real `t` as at `0` (`HarrisCompactFamilyEquivalent`). Second,
+  `P − ∑ a_i Q_i − ∑ b_j B_j(0)` vanishes as a virtual `K_∞`-module, with each family
+  represented by its constituents at `0` (`HarrisCompactVirtualZero`).
+
+Both statements have the witnesses `m, Q, a, l, B, ν, b`. The trace clause of the second
+implies that of the first. A bi-finite test is left-finite. A left-finite test acts on each
+`Q i` by a trace-class operator (`isTraceClass_integratedTestFunction_of_isFiniteVector`).
+`hasTrace_iff_integratedTestFunction` turns traces into operator traces. Otherwise neither
+statement implies the other.
+
+`Langlands.Shimura.KottwitzReal.HarrisCommonBasicTraceExpansionStatement` (module
+`Langlands.Shimura.PEL.HarrisCommonBasicTraceExpansion`) is a Harris-specific
+formulation that asks for all the clauses with one choice of witnesses. Its scope is that
+of the two statements: a fixed central character, integration over the signed norm-one
+slice `normOne σ`, and left `K_∞`-finite tests. Its clauses are:
+
+1. each `Q i` is tempered, with central character `χ⁻¹` and the scalar actions of
+   `Z(𝔤_ℂ)` of `P`;
+2. a polynomial detector for each family;
+3. `HarrisCompactFamilyEquivalent` for each family and each real `t`;
+4. `HarrisCompactVirtualZero` for `P`, the `Q i` and the constituents of the `B j` at
+   `0`, with coefficients `1`, `−a i` and `−b j`;
+5. for every left `K_∞`-finite test `f` and all traces `c i` of `f` on the `Q i`, `P` has
+   trace `∑ a_i c_i + ∑ b_j B_j.trace f (ν j)` at `f`.
+
+The same module derives both statements from it:
+`harrisBiFiniteBasicTraceExpansionData_of_common` and
+`harrisCompactBasicTraceExpansion_of_common`. It also derives
+`HarrisBasicTraceExpansionStatement` (`harrisBasicTraceExpansion_of_common`), and it shows
+that the common statement implies `HarrisEulerPoincareTemperedExtensionStatement`
+(`harrisEulerPoincareTemperedExtension_of_common`, through
+`harrisEulerPoincareTemperedExtensionReduction`), which keeps its own hypotheses: an
+irreducible coefficient with central character `χ`, and a left-finite test whose trace on
+the tempered representations is the Euler–Poincaré characteristic. These five theorems
+take the common statement as their premise; the module does not prove it. So
+`HarrisCommonBasicTraceExpansionStatement` is the bridge target: the one bridge B12.7 serves
+both consumers.
+
+- *General results consumed*, for `R = harrisSimilitude D C`, which has connected real
+  points (S3.2).
+  - S8.2: the expansion of `P` in basic representations `π_j = π_{δ_j, ν_j}` with
+    integers `a_j`, the witnesses of S8.1 restricted to the block of `χ⁻¹`. One choice
+    gives the identity `[P] = ∑ a_j [π_j]` in `grothendieckGroup R` (S8.2 (a)), each `π_j`
+    with central character `χ⁻¹` and the infinitesimal character of `P` (S8.2 (b)), and
+    the trace identity `tr P(f) = ∑ a_j tr π_j(f)` for every `f` (S8.2 (c)). The
+    `π_j` with `P_j = G` are discrete series or nondegenerate limits of discrete series
+    of `⁰G`, hence tempered. They are the `Q i`, and clause 1 follows from the equal
+    infinitesimal characters. The others come from the minimal parabolic. They are the
+    points `ν j` of the families `B j`, and one free coordinate remains (§6, item 1).
+  - S8.3: for real `t`, the constituents of `B j` at `t` are the summands of
+    `π_{δ_j, ν_j^G + i t}`. They are tempered with central character `χ⁻¹`, and their
+    traces add.
+  - S9.1: `B_j.trace f` is the entire function `ν' ↦ tr π_{δ_j, ν_j^G + ν'}(f)`. Its
+    value at `ν j` is the trace of `π_j`, which gives clause 5 from S8.2 (c).
+  - S5.2: the compact picture of `normalizedInduction` does not depend on `ν`. With the
+    decomposition of S8.3, which is `K`-equivariant, this gives clause 3.
+  - S5.5: `π_{δ, ν}` has infinitesimal character `Λ_δ + ν`. So the Casimir element acts
+    on the constituents at `t` by a polynomial of degree two in the free coordinate,
+    which gives clause 2.
+  - S8.6: clause 4 comes from the identity S8.2 (a) in `grothendieckGroup R`, not from
+    the trace identity. The homomorphisms `n_τ` of S8.6 (a) give
+    `n_τ(P) = ∑ a_j n_τ(π_j)` for every `K`-type `τ`. By S5.2 and S8.3, as in clause 3,
+    `π_j` and the sum of the constituents of its family at `t = 0` have `K`-equivalent
+    `K`-finite parts, so they have the same `n_τ`. S8.6 (c) then gives the
+    `K`-equivalence of the positive and the negative terms of
+    `P − ∑ a_i Q_i − ∑ b_j B_j(0)`. All terms have the central character `χ⁻¹`, so
+    `A_G(ℝ)⁰` acts on both sides by the same scalars, and S1.9, which compares `K_∞` with
+    `K_∞ ∩ K` for modules with a character of `A_G(ℝ)⁰`, turns this into the
+    `K_∞`-equivalence of `HarrisCompactVirtualZero`.
+  - S5.3′, S5.2 with S2.5, S2.6 and S1.9, as in §5.2.
+- *Bridge B12.7.* `harrisCommonBasicTraceExpansion_of_general`: the general statements imply
+  `HarrisCommonBasicTraceExpansionStatement D C`. The witnesses are as follows. `Q` and `a`
+  are the terms of S8.2 with `P_j = G`. `B j` is the family of S8.3 and S9.1 for a
+  term with a proper parabolic, `ν j` is its free coordinate and `b j` is its integer.
+  All of them are realized as `RealRepresentation D C` in the universes of `P` by S1.9.
+
 ## 6. Real rank one
 
 For `n ≥ 2` the real points of the derived group of the similitude group are
@@ -3879,8 +4035,9 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   p. 460 (limits of discrete series, Theorem 12.26).
 - N. R. Wallach, *Real Reductive Groups I*, Academic Press, 1988,
   `wallach-1988-real-reductive-groups-i` (SHA-256 `c021af2481d3ab479ab1cca0ae66e3e077fcfdec11b77df02b4b91cd31ba8dc9`) (PDF page = printed page + 20): 0.5.1–0.5.3,
-  pp. 10–11; 1.3.2, Lemma, p. 23; 1.8.2, p. 39; introduction to Chapter 2, p. 41; 2.1.1–2.1.8, pp. 42–46;
-  2.2.1–2.2.4, pp. 48–49; 2.2.6–2.2.7, pp. 50–51; 3.4.1, p. 82 (`Z_G(𝔤)`); 3.4.9–3.4.12,
+  pp. 10–11; 1.3.2, Lemma, p. 23; 1.4.7–1.4.8, p. 28; 1.8.2, p. 39; introduction to Chapter 2, p. 41; 2.1.1–2.1.8, pp. 42–46;
+  2.2.1–2.2.4, pp. 48–49; 2.2.6–2.2.7, pp. 50–51; 3.3.1–3.3.4, pp. 80–81 (isotypic
+  decomposition of a `(𝔤, K)`-module, S8.6); 3.4.1, p. 82 (`Z_G(𝔤)`); 3.4.9–3.4.12,
   pp. 85–86 (analytic vectors, admissibility and irreducibility of Hilbert
   representations); Theorem 3.5.6, pp. 87–91 (for connected `G`); 4.1.1, p. 108;
   4.1.4–4.1.5, pp. 110–111 (the Jacquet module); Theorem 4.2.1, p. 112; 4.2.2 and
