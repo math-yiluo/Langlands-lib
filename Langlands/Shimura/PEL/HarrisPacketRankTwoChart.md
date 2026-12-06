@@ -22,7 +22,8 @@ point of the Harris centralizer fixes \(h\) by conjugation. The matrix
 \(e+f\) defines `swapPoint`, an involution with multiplier \(-1\).
 It permutes the entries of the diagonal Harris homomorphism by
 complex conjugation, which gives `swap_conjugate_mem`, and it sends
-\(h\) to \(-h\).
+\(h\) to \(-h\). `pointMatrices_swap_conj_diagonal` gives the exchange
+of the entries of an arbitrary diagonal point in these charts.
 
 The real direction `nilpotentDirection` has matrix \(ih+e+f\).
 Its square is zero, so its exponential at time \(t\) has matrix

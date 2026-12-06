@@ -1,0 +1,5 @@
+# Generation of the real parabolic projection kernel
+
+The real positive Witt Lie algebra consists of the real Lie elements with positive Witt support at the distinguished place and zero matrices at every other place. The adjoint action \(A=\operatorname{ad}(X)\) of the real split generator preserves this subalgebra and satisfies \(A^2-3A+2=0\) on it. In the Witt matrix the action on each entry is the difference of the corresponding diagonal weights. Every strictly positive weight difference is either one or two.
+
+The logarithm of a kernel point supplied by `HarrisRealParabolicKernelLogStatement` lies in this subalgebra. Its weight-one and weight-two components are \(2Y-AY\) and \(AY-Y\). Their bracket is still in the subalgebra and has weight three by the derivation identity, so it vanishes. The exponential of the sum is therefore the product of the two exponentials. Conversely each positive root exponential has identity parabolic projection. This proves `HarrisRealParabolicKernelStatement`.

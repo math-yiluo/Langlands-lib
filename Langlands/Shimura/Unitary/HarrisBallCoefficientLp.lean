@@ -207,6 +207,29 @@ private theorem memLp_biinvariant_iff (μ : Measure G) [μ.IsHaarMeasure] {p : �
   exact ⟨fun hl => ENNReal.lt_top_of_mul_ne_top_right hl.ne (ne_of_gt hc),
     ENNReal.mul_lt_top hctop⟩
 
+/-- The Haar and radial `L^p` tests agree for the coefficients between two
+finite-dimensional compact subrepresentations. -/
+theorem memLp_compactSubrepresentationCoefficients_iff_harrisBallBoost
+    (μ : Measure G) [μ.IsHaarMeasure] (π : G →* (E →L[ℂ] E))
+    (hπ : IsContinuousRepresentation π)
+    (hunit : ∀ g x y, inner ℂ (π g x) (π g y) = inner ℂ x y)
+    {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hptop : p ≠ ⊤)
+    (X Y : Subrepresentation (normCompactRepresentation K π))
+    [FiniteDimensional ℂ X.toSubmodule] [FiniteDimensional ℂ Y.toSubmodule] :
+    (∀ (x : X.toSubmodule) (y : Y.toSubmodule),
+      MemLp (fun g => inner ℂ x.val (π g y.val)) p μ) ↔
+    (∀ (x : X.toSubmodule) (y : Y.toSubmodule),
+      MemLp (fun t => inner ℂ x.val (π (a t) y.val)) p ν) := by
+  have hstable (S : Subrepresentation (normCompactRepresentation K π)) (k : K)
+      (x : S.toSubmodule) : π k.val x.val ∈ S.toSubmodule :=
+    S.apply_mem_toSubmodule k x.property
+  let b := stdOrthonormalBasis ℂ X.toSubmodule
+  let c := stdOrthonormalBasis ℂ Y.toSubmodule
+  exact ((memLp_compactCoefficientNorm_iff π b c hπ continuous_id p μ).symm.trans
+    (memLp_biinvariant_iff μ hp₀ hptop (continuous_compactCoefficientNorm π b c hπ)
+      (compactCoefficientNorm_biinvariant π b c hunit (hstable X) (hstable Y)))).trans
+    (memLp_compactCoefficientNorm_iff π b c hπ continuous_harrisBallBoost p ν)
+
 /-- Haar \(L^p\) integrability of all compact-finite coefficients is equivalent
 to the weighted radial \(L^p\) test for the same coefficients. -/
 theorem memLp_compactFiniteCoefficients_iff_harrisBallBoost (μ : Measure G) [μ.IsHaarMeasure]
@@ -220,33 +243,20 @@ theorem memLp_compactFiniteCoefficients_iff_harrisBallBoost (μ : Measure G) [μ
       IsFiniteVector (normCompactRepresentation K π) y →
       MemLp (fun t => inner ℂ x (π (a t) y)) p ν) := by
   let ρ := normCompactRepresentation K π
-  have hstable (S : Subrepresentation ρ) (k : K) (x : S.toSubmodule) :
-      π k.val x.val ∈ S.toSubmodule :=
-    S.apply_mem_toSubmodule k x.property
-  have hsub (X Y : Subrepresentation ρ)
-      [FiniteDimensional ℂ X.toSubmodule] [FiniteDimensional ℂ Y.toSubmodule] :
-      (∀ (x : X.toSubmodule) (y : Y.toSubmodule),
-        MemLp (fun g => inner ℂ x.val (π g y.val)) p μ) ↔
-      (∀ (x : X.toSubmodule) (y : Y.toSubmodule),
-        MemLp (fun t => inner ℂ x.val (π (a t) y.val)) p ν) := by
-    let b := stdOrthonormalBasis ℂ X.toSubmodule
-    let c := stdOrthonormalBasis ℂ Y.toSubmodule
-    exact ((memLp_compactCoefficientNorm_iff π b c hπ continuous_id p μ).symm.trans
-      (memLp_biinvariant_iff μ hp₀ hptop (continuous_compactCoefficientNorm π b c hπ)
-        (compactCoefficientNorm_biinvariant π b c hunit (hstable X) (hstable Y)))).trans
-      (memLp_compactCoefficientNorm_iff π b c hπ continuous_harrisBallBoost p ν)
   constructor
   · intro h x y hx hy
     obtain ⟨X, hX, hxX⟩ := (isFiniteVector_iff ρ x).mp hx
     obtain ⟨Y, hY, hyY⟩ := (isFiniteVector_iff ρ y).mp hy
-    exact (hsub X Y).mp (fun x' y' => h x'.val y'.val
-      (isFiniteVector_of_mem ρ X x'.property) (isFiniteVector_of_mem ρ Y y'.property))
+    exact (memLp_compactSubrepresentationCoefficients_iff_harrisBallBoost μ π hπ hunit
+      hp₀ hptop X Y).mp (fun x' y' => h x'.val y'.val
+        (isFiniteVector_of_mem ρ X x'.property) (isFiniteVector_of_mem ρ Y y'.property))
       ⟨x, hxX⟩ ⟨y, hyY⟩
   · intro h x y hx hy
     obtain ⟨X, hX, hxX⟩ := (isFiniteVector_iff ρ x).mp hx
     obtain ⟨Y, hY, hyY⟩ := (isFiniteVector_iff ρ y).mp hy
-    exact (hsub X Y).mpr (fun x' y' => h x'.val y'.val
-      (isFiniteVector_of_mem ρ X x'.property) (isFiniteVector_of_mem ρ Y y'.property))
+    exact (memLp_compactSubrepresentationCoefficients_iff_harrisBallBoost μ π hπ hunit
+      hp₀ hptop X Y).mpr (fun x' y' => h x'.val y'.val
+        (isFiniteVector_of_mem ρ X x'.property) (isFiniteVector_of_mem ρ Y y'.property))
       ⟨x, hxX⟩ ⟨y, hyY⟩
 
 end Harris

@@ -11,9 +11,11 @@ at every regular elliptic element.
 A nonarchimedean local field `F` of characteristic zero determines, through
 `LocalFieldData.ofInstances`, a prime `p` (the characteristic of its residue
 field), the field data `toPadicField p` on the same carrier and the topological
-data `toPadicTopologicalData p` with the supplied topology and valuation. The
-private theorem `steinbergWitness_mul_one` proves the statement in this p-adic
-setting for `GL_{n·1}`, and `Nat.mul_one` rewrites `n·1` to `n`.
+data `toPadicTopologicalData p` with the supplied topology and valuation.
+`padicSteinbergAubertWitness` first constructs the representation on the
+p-adic data in rank `n·1`, and `Nat.mul_one` rewrites `n·1` to `n`.
+The witness includes the elliptic character and the Aubert identity for
+the same representation.
 
 ## The construction
 
@@ -60,6 +62,10 @@ Badulescu, *Correspondance de Jacquet-Langlands pour les corps locaux de
 caractéristique non nulle* (2002, arXiv:math/0201117), states the value
 directly in the proof of Proposition 5.8: the character of the Steinberg
 representation of `GL_n` equals `(-1)^(n-1)` on the regular elliptic elements.
+
+Waldspurger, *Sur les intégrales orbitales tordues pour les groupes
+linéaires : un lemme fondamental*, V 9 (printed p. 874), uses the
+alternating parabolic-induction formula for the Steinberg class.
 
 The Lean modules derive the value as follows. The unadjusted alternating
 induction–Jacquet sum `Aubert.alternatingOperator` (Aubert 1995, Définition

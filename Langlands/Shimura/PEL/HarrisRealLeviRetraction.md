@@ -1,0 +1,5 @@
+# A Levi retraction of the Harris real line stabilizer
+
+The Witt flag makes both a line stabilizer matrix and its inverse block upper triangular. The real weight-zero projection is multiplicative on this algebra, so projecting both matrices gives inverse units. The projection commutes with the real involution and is real linear. The projected unit is therefore a similitude with the original multiplier. Its action on the isotropic line is the original action because the projection retains the first diagonal entry and the first column already vanishes off the diagonal.
+
+The resulting continuous homomorphism `harrisRealLeviRetraction` retains the line scalar, multiplier, middle block, and other real blocks. On the kernel of this diagonal data the distinguished Witt matrix differs from the identity by only positive entries, and all other blocks are identity. The projection sends such an element to the identity. Consequently the homomorphism has exactly the fibres of the parabolic projection and restricts to the identity on its image by `HarrisRealLeviRetractionStatement`.

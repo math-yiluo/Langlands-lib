@@ -11,7 +11,7 @@ uses the prescribed Haar measure on the norm-one section.
 Every real conjugator can be rescaled by a positive central scalar to have
 multiplier of absolute value one. On the norm-one section, conjugation
 \(c_x(g)=x^{-1}gx\) is a homeomorphism preserving Haar measure, by left and
-right invariance. Composition with \(c_x\) preserves the test function
+right invariance. `conjugateTest` composes with \(c_x\) and preserves the test function
 conditions. Conjugation acts linearly on the real algebra coordinates,
 compact support on the section pulls back along its homeomorphism, and
 central scalars commute with \(x\).

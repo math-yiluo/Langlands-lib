@@ -31,15 +31,6 @@ local notation "M" => (I → Matrix (Fin n) (Fin n) ℂ)
 local notation "hexp" => Langlands.LinearLieGroup.isExpLieAlgebra_of_isClosed (HarrisUnitaryGroup n I d)
   (isClosed_harrisUnitaryGroup n I d)
 
-/-- The exponential of the norm-one group intertwines the adjoint action with conjugation. -/
-theorem harrisUnitaryExp_adjoint (g : G¹) (Y : HarrisUnitaryLieModel n I d) :
-    harrisUnitaryExp n I d ((hexp).adjoint g Y) = g * harrisUnitaryExp n I d Y * g⁻¹ := by
-  apply Subtype.ext
-  apply Units.ext
-  change NormedSpace.exp ((hexp).adjoint g Y : M) =
-    ((g : Mˣ) : M) * NormedSpace.exp (Y : M) * (((g : Mˣ)⁻¹ : Mˣ) : M)
-  rw [Langlands.LinearLieGroup.IsExpLieAlgebra.adjoint_val, NormedSpace.exp_units_conj]
-
 variable (Δ Δ' : Subgroup (HarrisUnitaryGroup n I d)) (g : HarrisUnitaryGroup n I d)
   (hg : ∀ δ ∈ Δ', g * δ * g⁻¹ ∈ Δ)
 

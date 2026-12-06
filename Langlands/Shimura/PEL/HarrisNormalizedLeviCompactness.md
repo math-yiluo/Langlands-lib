@@ -1,0 +1,5 @@
+# Compactness of the normalized Harris Levi subgroup
+
+The normalized Levi subgroup is closed by the equations for the retraction, the absolute similitude scale, and the line magnitude. Its multiplier is \(1\) or \(-1\). In the distinguished Witt matrix the two endpoint entries have norm one by the line-magnitude equation and the endpoint pairing identity. The middle block and the nondistinguished blocks are unitary by the Hermitian form identities and the scale-one equation. All entries of unequal Witt weight vanish. Thus the distinguished Witt matrix and the other matrices lie in the compact boxes of entries of norm at most one. These bounds hold for the inverse as well.
+
+The unit and inverse algebra coordinates together with the multiplier embed the normalized subgroup closedly into the product space. Transporting the matrix boxes to the real algebra and adjoining the two-element multiplier set gives a compact set containing its image. `HarrisNormalizedLeviCompactnessStatement` follows by taking the preimage under the closed embedding.

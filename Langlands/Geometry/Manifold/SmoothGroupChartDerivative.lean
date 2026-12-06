@@ -26,14 +26,14 @@ def identityChartLieDirection (v : E) : GroupLieAlgebra 𝓘E G :=
   let e := extChartAt 𝓘E (1 : G)
   mfderiv 𝓘E 𝓘E (e.symm : E → G) (e 1) v
 
-/-- In a smooth parametrization by a finite-dimensional coordinate space, the
-coordinate derivative of a smooth complex function is a finite combination of
-its invariant derivatives, with smooth coefficient linear forms. -/
-theorem exists_invariantDerivativeExpansion (ψ : E → G) {S : Set E} (hS : IsOpen S)
+/-- A smooth parametrization admits smooth coefficient linear forms expressing
+the coordinate derivative of any complex function smooth at the image point
+as a combination of its invariant derivatives. -/
+theorem exists_invariantDerivativeExpansion_at (ψ : E → G) {S : Set E} (hS : IsOpen S)
     (hψ : ContMDiffOn 𝓘E 𝓘E ∞ ψ S) :
     ∃ (X : J → GroupLieAlgebra 𝓘E G) (L : J → E → E →L[ℝ] ℝ),
-      (∀ j, ContDiffOn ℝ ∞ (L j) S) ∧ ∀ (f : G → ℂ),
-      ContMDiff 𝓘E 𝓘(ℝ, ℂ) ∞ f → ∀ x ∈ S,
+      (∀ j, ContDiffOn ℝ ∞ (L j) S) ∧ ∀ (f : G → ℂ) (x : E), x ∈ S →
+      ContMDiffAt 𝓘E 𝓘(ℝ, ℂ) ∞ f (ψ x) →
       HasFDerivAt (f ∘ ψ)
         (∑ j, (L j x).smulRight (groupDirectionalValue 𝓘E (X j) f (ψ x))) x := by
   classical
@@ -80,14 +80,14 @@ theorem exists_invariantDerivativeExpansion (ψ : E → G) {S : Set E} (hS : IsO
     exact (((ContinuousLinearMap.compL ℝ E (E × E) E).flip
       (ContinuousLinearMap.inr ℝ E E)).contDiff.comp_contDiffOn hd)
   let L (j : J) (x : E) := (c j).comp (D x)
-  refine ⟨X, L, fun j => ?_, fun f hf x hx => ?_⟩
+  refine ⟨X, L, fun j => ?_, fun f x hx hf => ?_⟩
   · exact ((ContinuousLinearMap.compL ℝ E E ℝ (c j)).contDiff.comp_contDiffOn hD)
   · let q := ψ x
     let a (t : E) := f (q * e.symm t)
     let s (t : E) := H (x, t)
     have hsx : s x = e 1 := by simp [s, H]
     have haSmooth : ContDiffAt ℝ ∞ a (e 1) :=
-      (hf.contMDiffAt.comp (e 1) (contMDiffAt_const.mul heSmooth)).contDiffAt
+      (hf.comp_of_eq (contMDiffAt_const.mul heSmooth) (by simp [heInv])).contDiffAt
     have hs : HasFDerivAt s (D x) x := by
       have hProd : HasFDerivAt (fun t : E => (x, t))
           (ContinuousLinearMap.inr ℝ E E) x := by
@@ -110,8 +110,8 @@ theorem exists_invariantDerivativeExpansion (ψ : E → G) {S : Set E} (hS : IsO
     have hb (j : J) : fderiv ℝ a (e 1) (b j) =
         groupDirectionalValue 𝓘E (X j) f (ψ x) := by
       let f₀ (y : G) := f (q * y)
-      have h₀ : ContMDiff 𝓘E 𝓘(ℝ, ℂ) ∞ f₀ :=
-        hf.comp (contMDiff_const.mul contMDiff_id)
+      have h₀ : ContMDiffAt 𝓘E 𝓘(ℝ, ℂ) ∞ f₀ 1 :=
+        hf.comp_of_eq ((contMDiff_const.mul contMDiff_id).contMDiffAt) (by simp [q])
       change fderiv ℝ (f₀ ∘ e.symm) (e 1) (b j) =
         mvfderiv 𝓘E f₀ 1 (mfderiv 𝓘E 𝓘E (e.symm : E → G) (e 1) (b j))
       rw [show fderiv ℝ (f₀ ∘ e.symm) (e 1) (b j) = mvfderiv 𝓘E (f₀ ∘ e.symm) (e 1) (b j) from
@@ -123,5 +123,18 @@ theorem exists_invariantDerivativeExpansion (ψ : E → G) {S : Set E} (hS : IsO
     simp only [sum_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.comp_apply,
       L, ← hb, ← map_smul, ← map_sum]
     exact congrArg (fderiv ℝ a (e 1)) (b.sum_repr (D x y))
+
+/-- In a smooth parametrization by a finite-dimensional coordinate space, the
+coordinate derivative of a smooth complex function is a finite combination of
+its invariant derivatives, with smooth coefficient linear forms. -/
+theorem exists_invariantDerivativeExpansion (ψ : E → G) {S : Set E} (hS : IsOpen S)
+    (hψ : ContMDiffOn 𝓘E 𝓘E ∞ ψ S) :
+    ∃ (X : J → GroupLieAlgebra 𝓘E G) (L : J → E → E →L[ℝ] ℝ),
+      (∀ j, ContDiffOn ℝ ∞ (L j) S) ∧ ∀ (f : G → ℂ),
+      ContMDiff 𝓘E 𝓘(ℝ, ℂ) ∞ f → ∀ x ∈ S,
+      HasFDerivAt (f ∘ ψ)
+        (∑ j, (L j x).smulRight (groupDirectionalValue 𝓘E (X j) f (ψ x))) x := by
+  obtain ⟨X, L, hL, h⟩ := exists_invariantDerivativeExpansion_at ψ hS hψ
+  exact ⟨X, L, hL, fun f hf x hx => h f x hx hf.contMDiffAt⟩
 
 end Langlands.Geometry.Manifold

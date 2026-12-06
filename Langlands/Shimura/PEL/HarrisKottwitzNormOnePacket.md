@@ -29,7 +29,7 @@ coincide as submodules, and both square-integrability tests use the same
 matrix coefficients. The canonical linear equivalence of the finite-vector
 spaces conjugates the restricted Lie actions. Conjugation of their
 enveloping-algebra actions preserves the scalar action of each central
-element. The central character on the positive scalars fixes the
+element by `commonCharacter_conj_iff`. The central character on the positive scalars fixes the
 split-centre part of the full infinitesimal character.
 
 Continuity of the inverse coefficient character follows from

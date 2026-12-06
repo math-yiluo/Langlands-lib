@@ -1,0 +1,3 @@
+# Constant sheaves under site direct image
+
+Let `F : C ⥤ D` admit a right adjoint and be continuous and cocontinuous for topologies `J` on `C` and `S` on `D`. Let both sites admit weak sheafification of `R`-module presheaves. Then `directImageConstantIso` identifies the direct image of the constant module sheaf on `D` with the constant module sheaf on `C`. The right adjoint gives an initial object in each indexing category, so the pointwise right Kan extensions exist. The isomorphism combines compatibility of direct image with sheafification and the identification of the restricted constant presheaf with the constant presheaf. By `directImageConstantIso_hom_toSheafify`, it maps the sheafification unit on `D`, restricted along `F.op`, to the sheafification unit on `C`.

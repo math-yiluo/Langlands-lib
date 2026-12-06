@@ -28,7 +28,8 @@ theorem borelRho_sub_of_succ {i j : Fin r} (h : j.val = i.val + 1) :
   unfold borelRho
   linarith
 
-private theorem sum_positiveRoots (x : Fin r → ℝ) :
+/-- The sum of the positive root evaluations is the pairing with twice `borelRho`. -/
+theorem sum_positiveRoots (x : Fin r → ℝ) :
     (∑ i, ∑ j ∈ Finset.Ioi i, (x i - x j)) = ∑ i, (2 * borelRho r i) * x i := by
   have hswap : (∑ i, ∑ j ∈ Finset.Ioi i, x j) = ∑ j, ∑ i ∈ Finset.Iio j, x j :=
     Finset.sum_comm' (by simp)

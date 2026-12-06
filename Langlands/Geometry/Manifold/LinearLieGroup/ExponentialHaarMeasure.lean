@@ -22,15 +22,28 @@ variable {d : ℕ}
 
 local notation "X" => (Fin d → ℝ)
 
-/-- In the single exponential chart, the limit of Haar mass divided by
-coordinate volume is positive. Its change between two bases is the
-absolute determinant of the change of coordinates. -/
-theorem exists_expHaarVolumeLimit (b : Module.Basis (Fin d) ℝ 𝔤) :
-    ∃ k : ℝ, 0 < k ∧ ∀ b' : Module.Basis (Fin d) ℝ 𝔤,
+/-- The two exponential charts have the same Haar density at the origin.
+Changing basis in the single exponential chart multiplies the density
+by the absolute determinant of the change of coordinates. -/
+def ExponentialHaarVolumeLimitsStatement (b : Module.Basis (Fin d) ℝ 𝔤) : Prop :=
+  ∃ k : ℝ, 0 < k ∧
+    Tendsto (fun ε : ℝ =>
+      μ.real (h.prodExp (⇑b) '' ball (0 : X) ε) / (2 * ε) ^ d)
+      (𝓝[>] 0) (𝓝 k) ∧
+    ∀ b' : Module.Basis (Fin d) ℝ 𝔤,
       Tendsto (fun ε : ℝ =>
         μ.real ((h.expG ∘ b'.equivFun.symm) '' ball (0 : X) ε) / (2 * ε) ^ d)
-        (𝓝[>] 0) (𝓝 (k * |(b'.equivFun.symm.trans b.equivFun).toLinearMap.det|)) := by
+        (𝓝[>] 0) (𝓝 (k * |(b'.equivFun.symm.trans b.equivFun).toLinearMap.det|))
+
+theorem exists_expHaarVolumeLimits (b : Module.Basis (Fin d) ℝ 𝔤) :
+    ExponentialHaarVolumeLimitsStatement h μ b := by
   obtain ⟨r, ρ, hr, hρ, hρpos, hmeasure⟩ := h.exists_prodExp_measure_real μ b
+  have hproduct : Tendsto (fun ε : ℝ =>
+      μ.real (h.prodExp (⇑b) '' ball (0 : X) ε) / (2 * ε) ^ d)
+      (𝓝[>] 0) (𝓝 (ρ 0)) := by
+    refine (tendsto_average_ball_zero_fin d hr hρ.continuous.continuousOn).congr' ?_
+    filter_upwards [Ioo_mem_nhdsGT hr] with ε hε
+    rw [(hmeasure _ isOpen_ball (ball_subset_ball hε.2.le)).2]
   let e₀ := ContinuousLinearEquiv.refl ℝ X
   let F : OpenPartialHomeomorph X X :=
     (contDiffAt_prodExpCoord_zero b).toOpenPartialHomeomorph (prodExpCoord b)
@@ -50,7 +63,7 @@ theorem exists_expHaarVolumeLimit (b : Module.Basis (Fin d) ℝ 𝔤) :
     exact contDiffAt_prodExpCoord_zero b
   have hFd' := F.hasFDerivAt_symm h0T hFd
   have hFs' := F.contDiffAt_symm h0T hFd hFsmooth
-  refine ⟨ρ 0, hρpos 0 (mem_ball_self hr), fun b' => ?_⟩
+  refine ⟨ρ 0, hρpos 0 (mem_ball_self hr), hproduct, fun b' => ?_⟩
   let e : X ≃L[ℝ] X := (b'.equivFun.symm.trans b.equivFun).toContinuousLinearEquiv
   let z : X → X := F.symm ∘ e
   let y : X → 𝔤 := b'.equivFun.symm
@@ -112,7 +125,8 @@ theorem exists_expHaarVolumeLimit (b : Module.Basis (Fin d) ℝ 𝔤) :
       (hzDiff.continuousOn_fderiv_of_isOpen isOpen_ball le_rfl)).abs).mul
       (hρ.continuous.comp_continuousOn hzDiff.continuousOn)
   have hval0 : density 0 = ρ 0 * |(b'.equivFun.symm.trans b.equivFun).toLinearMap.det| := by
-    rw [show density 0 = |(fderiv ℝ z 0).det| * ρ (z 0) from rfl, hzd.fderiv, hz0, mul_comm] <;> rfl
+    rw [show density 0 = |(fderiv ℝ z 0).det| * ρ (z 0) from rfl, hzd.fderiv, hz0, mul_comm]
+    rfl
   rw [← hval0]
   refine (tendsto_average_ball_zero_fin d hs hdensity).congr' ?_
   filter_upwards [Ioo_mem_nhdsGT hs] with ε hε
@@ -147,5 +161,33 @@ theorem exists_expHaarVolumeLimit (b : Module.Basis (Fin d) ℝ 𝔤) :
     measurableSet_ball (fun x hx =>
       ((hzDiff.differentiableOn (by simp) x (hBs hx)).differentiableAt
         (isOpen_ball.mem_nhds (hBs hx))).hasFDerivAt.hasFDerivWithinAt) hzInj ρ
+
+/-- In the single exponential chart, the limit of Haar mass divided by
+coordinate volume is positive. Its change between two bases is the
+absolute determinant of the change of coordinates. -/
+theorem exists_expHaarVolumeLimit (b : Module.Basis (Fin d) ℝ 𝔤) :
+    ∃ k : ℝ, 0 < k ∧ ∀ b' : Module.Basis (Fin d) ℝ 𝔤,
+      Tendsto (fun ε : ℝ =>
+        μ.real ((h.expG ∘ b'.equivFun.symm) '' ball (0 : X) ε) / (2 * ε) ^ d)
+        (𝓝[>] 0) (𝓝 (k * |(b'.equivFun.symm.trans b.equivFun).toLinearMap.det|)) := by
+  obtain ⟨k, hk, _, hlim⟩ := h.exists_expHaarVolumeLimits μ b
+  exact ⟨k, hk, hlim⟩
+
+/-- In a fixed basis the single and ordered exponential boxes have the same
+normalized mass limit. -/
+theorem tendsto_prodExp_volume_of_tendsto_exp (b : Module.Basis (Fin d) ℝ 𝔤) {c : ℝ}
+    (hc : Tendsto (fun ε : ℝ =>
+      μ.real ((h.expG ∘ b.equivFun.symm) '' ball (0 : X) ε) / (2 * ε) ^ d)
+      (𝓝[>] 0) (𝓝 c)) :
+    Tendsto (fun ε : ℝ =>
+      μ.real (h.prodExp (⇑b) '' ball (0 : X) ε) / (2 * ε) ^ d)
+      (𝓝[>] 0) (𝓝 c) := by
+  obtain ⟨k, _, hproduct, hsingle⟩ := h.exists_expHaarVolumeLimits μ b
+  have he : b.equivFun.symm.trans b.equivFun = LinearEquiv.refl ℝ X := by
+    ext t
+    simp
+  have hk := hsingle b
+  rw [he, LinearEquiv.refl_toLinearMap, LinearMap.det_id, abs_one, mul_one] at hk
+  rwa [tendsto_nhds_unique hk hc] at hproduct
 
 end Langlands.LinearLieGroup.IsExpLieAlgebra

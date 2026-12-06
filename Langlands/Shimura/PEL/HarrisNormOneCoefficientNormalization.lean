@@ -187,20 +187,25 @@ def HarrisNormOneInverseCoefficientNormalizationStatement : Prop :=
       ∀ x y, Integrable (fun g => ⟪a x g, a y g⟫_ℂ) μ ∧
         (d : ℂ) * (∫ g, ⟪a x g, a y g⟫_ℂ ∂μ) = ⟪x, y⟫_ℂ
 
+/-- The Hilbert pairing of inverse coefficients can be normalized using any prescribed
+unit vector in the compact-finite part. -/
+def HarrisNormOneUnitVectorCoefficientNormalizationStatement : Prop :=
+  ∀ (χ : Subgroup.center G →* ℂˣ) (μ : Measure G₁), IsHaarMeasure μ →
+  ∀ P : RealRepresentation.{u,v,w,h} D C,
+    P.IsDiscreteSeries μ → HasCentralCharacter σ P.linearAction χ⁻¹ →
+    ∀ e : P.finitePart.toSubmodule, ‖(e : P.Space)‖ = 1 →
+      ∃ d : ℝ, 0 < d ∧
+        let a := fun (x : P.Space) (g : G₁) => ⟪(e : P.Space), P.action g.val⁻¹ x⟫_ℂ
+        (∀ x, MemLp (a x) 2 μ) ∧
+        ∀ x y, Integrable (fun g => ⟪a x g, a y g⟫_ℂ) μ ∧
+          (d : ℂ) * (∫ g, ⟪a x g, a y g⟫_ℂ ∂μ) = ⟪x, y⟫_ℂ
+
 set_option maxHeartbeats 1500000 in
-theorem harrisNormOneInverseCoefficientNormalization :
-    HarrisNormOneInverseCoefficientNormalizationStatement.{u,v,w,h} D C := by
-  intro χ μ hμ P hds hχ
+theorem harrisNormOneUnitVectorCoefficientNormalization :
+    HarrisNormOneUnitVectorCoefficientNormalizationStatement.{u,v,w,h} D C := by
+  intro χ μ hμ P hds hχ e he
   let _ := hμ
   let _ : Module.Finite ℚ A := D.finite_rat
-  let _ : Nontrivial P.finitePart.toSubmodule :=
-    RealRepresentation.nontrivial_finitePart D C P hds.1 _ hχ
-  obtain ⟨v, hv⟩ := exists_ne (0 : P.finitePart.toSubmodule)
-  let e : P.finitePart.toSubmodule := (‖v‖⁻¹ : ℝ) • v
-  have he : ‖(e : P.Space)‖ = 1 := by
-    change ‖(‖v‖⁻¹ : ℝ) • (v : P.Space)‖ = 1
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg v))]
-    exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv)
   have he0 : (e : P.Space) ≠ 0 := by
     intro hz
     simp [hz] at he
@@ -251,7 +256,7 @@ theorem harrisNormOneInverseCoefficientNormalization :
     rw [hcReal]
     norm_cast
     exact inv_mul_cancel₀ (pow_ne_zero _ (norm_ne_zero_iff.mpr hTe))
-  refine ⟨e, d, he, hd, ?_⟩
+  refine ⟨d, hd, ?_⟩
   have ha (x : P.Space) :
       (T x : G₁ → ℂ) =ᵐ[μ] fun g => ⟪(e : P.Space), P.action g.val⁻¹ x⟫_ℂ := by
     refine (hT x).trans (EventuallyEq.of_eq (funext fun g => ?_))
@@ -265,5 +270,51 @@ theorem harrisNormOneInverseCoefficientNormalization :
     rw [hx, hy]
   refine ⟨(integrable_congr hae).mp (L2.integrable_inner (T x) (T y)), ?_⟩
   rw [← integral_congr_ae hae, ← L2.inner_def, hinner x y, ← mul_assoc, hdc, one_mul]
+
+theorem harrisNormOneInverseCoefficientNormalization :
+    HarrisNormOneInverseCoefficientNormalizationStatement.{u,v,w,h} D C := by
+  intro χ μ hμ P hds hχ
+  let _ : Nontrivial P.finitePart.toSubmodule :=
+    RealRepresentation.nontrivial_finitePart D C P hds.1 _ hχ
+  obtain ⟨v, hv⟩ := exists_ne (0 : P.finitePart.toSubmodule)
+  let e : P.finitePart.toSubmodule := (‖v‖⁻¹ : ℝ) • v
+  have he : ‖(e : P.Space)‖ = 1 := by
+    change ‖(‖v‖⁻¹ : ℝ) • (v : P.Space)‖ = 1
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr (norm_nonneg v))]
+    exact inv_mul_cancel₀ (norm_ne_zero_iff.mpr hv)
+  obtain ⟨d, hd, hp⟩ := harrisNormOneUnitVectorCoefficientNormalization D C χ μ hμ P hds hχ e he
+  exact ⟨e, d, he, hd, hp⟩
+
+/-- The inverse coefficients at a fixed compact-finite vector of a discrete series
+define a bounded coefficient map into `L²` intertwining left translation. -/
+theorem RealRepresentation.exists_normOneInverseCoefficientMap
+    (μ : Measure G₁) [IsHaarMeasure μ] (P : RealRepresentation.{u,v,w,h} D C)
+    {χ : Subgroup.center G →* ℂˣ} (hχ : HasCentralCharacter σ P.linearAction χ)
+    (hds : P.IsDiscreteSeries μ) (e : P.finitePart.toSubmodule) :
+    letI : Module.Finite ℚ A := D.finite_rat
+    ∃ T : P.Space →L[ℂ] Lp ℂ 2 μ,
+      (∀ x, (T x : G₁ → ℂ) =ᵐ[μ] fun g => ⟪(e : P.Space), P.action g.val⁻¹ x⟫_ℂ) ∧
+      ∀ (g : G₁) x, T (P.action g.val x) =
+        Lp.compMeasurePreserving _ (measurePreserving_mul_left μ g⁻¹) (T x) := by
+  let _ : Module.Finite ℚ A := D.finite_rat
+  by_cases he : (e : P.Space) = 0
+  · refine ⟨0, fun x => ?_, fun g x => ?_⟩
+    · have hzero := Lp.coeFn_zero (E := ℂ) (p := 2) (μ := μ)
+      exact hzero.trans (Eventually.of_forall fun g => by
+        change 0 = ⟪(e : P.Space), P.action g.val⁻¹ x⟫_ℂ
+        rw [he, inner_zero_left])
+    · exact (map_zero (Lp.compMeasurePreservingₗᵢ ℂ _ (measurePreserving_mul_left μ g⁻¹))).symm
+  let π := P.action.comp (normOne σ).subtype
+  have hunit : ∀ g x y, ⟪π g x, π g y⟫_ℂ = ⟪x, y⟫_ℂ := hds.1
+  have hcont : Continuous fun g : G₁ => ⟪π g (e : P.Space), (e : P.Space)⟫_ℂ :=
+    (P.continuous_action.comp (continuous_subtype_val.prodMk continuous_const)).inner continuous_const
+  have hL : MemLp (fun g : G₁ => ⟪π g (e : P.Space), (e : P.Space)⟫_ℂ) 2 μ :=
+    (hds.2 e e).congr_norm hcont.aestronglyMeasurable (Eventually.of_forall fun _ => norm_inner_symm _ _)
+  obtain ⟨T, hT, htrans⟩ :=
+    exists_coefficient_map μ π hunit (P.isTopologicallyIrreducible_normOne hχ) e he hL
+  refine ⟨T, fun x => (hT x).mono fun g hg => ?_, htrans⟩
+  rw [hg]
+  change ⟪π g (e : P.Space), x⟫_ℂ = ⟪(e : P.Space), π g⁻¹ x⟫_ℂ
+  rw [← hunit g (e : P.Space) (π g⁻¹ x), action_inv]
 
 end Langlands.Shimura.KottwitzReal

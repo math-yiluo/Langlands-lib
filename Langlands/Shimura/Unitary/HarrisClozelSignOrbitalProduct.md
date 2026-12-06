@@ -1,0 +1,7 @@
+# Real sign translation of twisted orbital integrals
+
+The factor at one real place in the proof of Clozel's Lemma 4.5 (1991, pp. 124–125) controls the change of a factored twisted orbital integral along a sign translation. `divisionRealMatrixPlaceProduct` composes the adelic decomposition at the selected infinite place with a supplied continuous matrix chart on its local factor. The sign preserves the full adelic twisted norm and the full embedded centralizer by the scalar-extension description of the regular norm fibre. Its action fixes the complementary coordinate. Projection through the equivariant matrix chart gives equality of the two regular twisted norms there.
+
+The real test assumption gives equal local orbital integrals by transport of the common trace-density normalization. In the product calculation, the translated first-factor orbit function is extended along the original orbit using the equality of the two centralizers. The prescribed-Haar product formula applies to both first-factor functions with the same complementary quotient measure. `divisionRegularNormSignUnit_mul_twistedOrbitalIntegral` gives equality for the full factored test with the quotient measure transported along the equality of full centralizers.
+
+The matrix calculation holds for all `n : ℕ`. In the noncompact Harris model, `n ≥ 1` gives `U(n−1,1)` with `K₁ = U(n−1) × U(1)`. It is noncompact for `n ≥ 2`, and the `n = 0` model is trivial.

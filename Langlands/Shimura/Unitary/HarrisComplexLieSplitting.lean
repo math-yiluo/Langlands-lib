@@ -15,11 +15,13 @@ open scoped TensorProduct Classical
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable {E F A : Type} [Field E] [NumberField E] [IsTotallyReal E]
+universe u v w a
+
+variable {E : Type u} {F : Type v} {A : Type w} [Field E] [NumberField E] [IsTotallyReal E]
   [Field F] [NumberField F] [IsTotallyComplex F] [Algebra E F] [IsQuadraticExtension E F]
   [Ring A] [Algebra E A] [Algebra F A] [Algebra ℚ A] [IsScalarTower ℚ E A]
   {σ : SecondKindInvolution E F A} {n : ℕ} {Φ : (E →+* ℝ) → (F →+* ℂ)}
-  (C : HarrisSignatureCharts σ n Φ) {ι : Type} [Fintype ι] (b : Module.Basis ι E A)
+  (C : HarrisSignatureCharts σ n Φ) {ι : Type a} [Fintype ι] (b : Module.Basis ι E A)
 
 local notation "I" => (E →+* ℝ)
 local notation "G" => σ.rationalInvolution
@@ -120,6 +122,28 @@ def harrisComplexLieEquiv (hA : Function.Injective (algebraMap ℂ B)) :
     (X : 𝔤) (j : I) : (C.harrisComplexLieEquiv b hA X).matrices j =
       (C.scalarMatrixEquiv b ℂ X.val j).1 := rfl
 
+/-- The first matrix of a real tensor after complex scalar extension is the
+matrix of the original real chart. -/
+theorem scalarMatrixEquiv_changeCoefficients_real (z : ℝ ⊗[ℚ] A) (j : I) :
+    (C.scalarMatrixEquiv b ℂ (changeCoefficients (Complex.ofRealAm.restrictScalars ℚ) z) j).1 =
+      C.realMatrixEquiv b z j := by
+  have he : C.scalarMatrixEquiv b ℂ (changeCoefficients (Complex.ofRealAm.restrictScalars ℚ) z) =
+      C.iteratedScalarMatrixEquiv b ℂ ((1 : ℂ) ⊗ₜ[ℝ] z) := by
+    change C.iteratedScalarMatrixEquiv b ℂ
+      (baseChangeTowerEquiv ℚ ℝ ℂ A (changeCoefficients (Complex.ofRealAm.restrictScalars ℚ) z)) = _
+    apply congrArg (C.iteratedScalarMatrixEquiv b ℂ)
+    apply (baseChangeTowerEquiv ℚ ℝ ℂ A).symm.injective
+    rw [AlgEquiv.symm_apply_apply]
+    induction z using TensorProduct.inductionOn with
+    | tmul r a =>
+      rw [changeCoefficients_tmul, baseChangeTowerEquiv_symm_tmul]
+      change (r : ℂ) ⊗ₜ[ℚ] a = (r • (1 : ℂ)) ⊗ₜ[ℚ] a
+      rw [Algebra.smul_def, mul_one]
+      rfl
+    | add z₁ z₂ h₁ h₂ => simp only [map_add, TensorProduct.tmul_add, h₁, h₂]
+  rw [he, C.iteratedScalarMatrixEquiv_tmul]
+  simp
+
 /-- In the split complex product, the embedded real point has its actual Harris matrices and
 its real multiplier included in the complex units. -/
 theorem scalarGroupSplitting_realPoint (g : HarrisRealGroup n I C.distinguished) :
@@ -136,23 +160,7 @@ theorem scalarGroupSplitting_realPoint (g : HarrisRealGroup n I C.distinguished)
     change (C.scalarMatrixEquiv b ℂ (changeCoefficients (Complex.ofRealAm.restrictScalars ℚ)
       (u : ℝ ⊗[ℚ] A)) j).1 = (g.val.1 : I → M) j
     rw [← hu]
-    have he (z : ℝ ⊗[ℚ] A) : C.scalarMatrixEquiv b ℂ
-        (changeCoefficients (Complex.ofRealAm.restrictScalars ℚ) z) =
-        C.iteratedScalarMatrixEquiv b ℂ ((1 : ℂ) ⊗ₜ[ℝ] z) := by
-      change C.iteratedScalarMatrixEquiv b ℂ
-        (baseChangeTowerEquiv ℚ ℝ ℂ A (changeCoefficients (Complex.ofRealAm.restrictScalars ℚ) z)) = _
-      apply congrArg (C.iteratedScalarMatrixEquiv b ℂ)
-      apply (baseChangeTowerEquiv ℚ ℝ ℂ A).symm.injective
-      rw [AlgEquiv.symm_apply_apply]
-      induction z using TensorProduct.inductionOn with
-      | tmul r a =>
-        rw [changeCoefficients_tmul, baseChangeTowerEquiv_symm_tmul]
-        change (r : ℂ) ⊗ₜ[ℚ] a = (r • (1 : ℂ)) ⊗ₜ[ℚ] a
-        rw [Algebra.smul_def, mul_one]
-        rfl
-      | add z₁ z₂ h₁ h₂ => simp only [map_add, TensorProduct.tmul_add, h₁, h₂]
-    rw [he, C.iteratedScalarMatrixEquiv_tmul]
-    simp
+    exact scalarMatrixEquiv_changeCoefficients_real C b _ j
   · apply Units.ext
     rfl
 

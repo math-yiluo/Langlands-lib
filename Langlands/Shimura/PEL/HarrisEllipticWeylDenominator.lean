@@ -62,11 +62,28 @@ def harrisSignatureWeylAlternant (f : (I → Fin n → R) → R) (x : I → Fin 
   ∑ k : harrisSignatureWeylSubgroup d hn,
     harrisWeylSign R k.val * f (fun τ j => x τ ((k.val τ).symm j))
 
-private theorem harrisWeylSign_mul_self (p : W) :
+theorem harrisWeylSign_mul_self (p : W) :
     harrisWeylSign R p * harrisWeylSign R p = 1 := by
   unfold harrisWeylSign
   rw [← Finset.prod_mul_distrib]
   simp only [← Int.cast_mul, Int.units_coe_mul_self, Int.cast_one, Finset.prod_const_one]
+
+/-- Permuting the argument of a function before full alternation multiplies
+the alternant by the sign of that permutation. -/
+theorem harrisFullWeylAlternant_pullback
+    (f : (I → Fin n → R) → R) (x : I → Fin n → R) (e : W) :
+    harrisFullWeylAlternant (fun y => f (fun τ j => y τ ((e τ).symm j))) x =
+      harrisWeylSign R e * harrisFullWeylAlternant f x := by
+  rw [harrisFullWeylAlternant, harrisFullWeylAlternant, Finset.mul_sum]
+  refine Fintype.sum_equiv (Equiv.mulLeft e) _ _ fun p => ?_
+  let y := fun τ j => x τ ((p τ).symm ((e τ).symm j))
+  change harrisWeylSign R p * f y =
+    harrisWeylSign R e * (harrisWeylSign R (e * p) * f y)
+  rw [harrisWeylSign_mul]
+  symm
+  calc
+    _ = (harrisWeylSign R e * harrisWeylSign R e) * (harrisWeylSign R p * f y) := by ac_rfl
+    _ = _ := by rw [harrisWeylSign_mul_self, one_mul]
 
 variable {K : Type*} [Field K]
 

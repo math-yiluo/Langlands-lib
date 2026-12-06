@@ -51,3 +51,5 @@ calculation.
   `takeda-2016-metaplectic-tensor-products-automorphic-gl`, SHA-256
   `59cd06c7d2136ebc1bae715cfaaed1522f7f27b69c105f07c22b77ab045d0372`.
   [DOI 10.4153/CJM-2014-046-2](https://doi.org/10.4153/CJM-2014-046-2)
+
+`ordered_prod_mulSingle` recovers a tuple in a finite dependent product of monoids by multiplying its single-coordinate tuples in index order.

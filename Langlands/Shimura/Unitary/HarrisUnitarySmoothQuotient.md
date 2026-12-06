@@ -40,3 +40,5 @@ product of the unitary groups of the Harris matrices. The compact
 subgroup on the right is the intersection with the Harris stabilizer,
 as in the homogeneous-space description of Harris–Taylor, §III.1,
 printed p. 92.
+
+`harrisUnitaryExp_adjoint` identifies the exponential of an adjoint translate with the conjugate of the exponential in the multiplier-one group.

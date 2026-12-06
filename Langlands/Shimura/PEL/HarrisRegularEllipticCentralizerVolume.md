@@ -7,8 +7,9 @@ volume as the definite centralizer at the common positive trace-density scale
 in `StableClassMeasures`.
 
 The proof first matches the normalized real point with the prescribed
-definite point at every real place. Ellipticity forces a positive multiplier,
-so normalization makes the multiplier one. Regularity gives a separable
+definite point at every real place. `multiplier_pos_of_isElliptic` gives a
+positive multiplier, so `multiplier_normalized_eq_one` makes the normalized
+multiplier one. Regularity gives a separable
 characteristic polynomial, and equality of the characteristic polynomials
 gives a conjugation over \(\mathbb C\). After this conjugation, the transported
 Hermitian form and the definite form send the matched point to the same

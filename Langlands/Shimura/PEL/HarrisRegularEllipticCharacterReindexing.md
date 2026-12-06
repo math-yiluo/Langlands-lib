@@ -8,7 +8,8 @@ algebraic coefficient.
 
 The inverse of a diagonal representative has the reciprocal eigenvalues in
 the same positions. Invertibility makes each entry nonzero, and inversion
-preserves distinctness. The inverses are therefore regular semisimple.
+preserves distinctness. `regular_inv_of_diagonal` gives regular
+semisimplicity of the inverses.
 Taking inverses also preserves ordinary conjugacy. Thus
 `harrisRegularCharacterConjugacy` identifies the inverse character values for
 corresponding representatives.

@@ -1,0 +1,7 @@
+# Twisted centralizers in a regular real norm fibre
+
+In Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de GL(n)* (1991), Lemma 3.10 and the proof of Lemma 4.5 on pp. 124–125 use the twisted orbital values of a real Euler–Poincaré test along fibres of the twisted norm. This module treats the matrix centralizers and the consequence of the real test hypothesis on such a fibre.
+
+For two points of `GL_n(ℂ)` with the same regular norm, their ratio on the left is fixed by the multiplication-reversing map twisted by the first point. The commutant of the regular norm is the image of its characteristic-polynomial algebra, hence is commutative. The two embedded twisted group centralizers coincide. A vector on which the twisted linear map is minus the identity commutes with the norm, since the square of that map is conjugation by the norm. It commutes with the ratio as well. This identifies the two twisted Lie centralizers as subspaces of the same matrix algebra. `OrbitMeasures.transport` carries the normalization and the two measures across these equalities. `twistedOrbitalIntegral_eq_of_sameRegularNorm` applies the equal-value clause for an elliptic norm and the vanishing clause for a nonelliptic norm, using a common trace density for the two orbit measures.
+
+The matrix calculation holds for all `n : ℕ`. In the noncompact Harris model, `n ≥ 1` gives `U(n−1,1)` with `K₁ = U(n−1) × U(1)`. It is noncompact for `n ≥ 2`, and the `n = 0` model is trivial.

@@ -1,0 +1,7 @@
+# Finite Tate factors of power-coroot characters
+
+At a finite place, the completion used for the Hilbert symbols and the finite adele completion have canonically isomorphic valuation rings. The proof compares the conditions that an element has valuation at most one. These conditions identify the equivalence classes of the valuations and therefore the respective groups of integral units.
+
+The inverse image of the chosen uniformizer in the finite adele completion is a uniformizer for the Hilbert-symbol valuation. A finite Hecke component has conductor zero precisely when its transport to the Hilbert-symbol completion is trivial on the integral units. In this case the KP reciprocal factor is \(1-\chi_v(\varpi_v)\), which is the reciprocal of the totalized Tate expression at zero. In the ramified case both reciprocal factors are one. This comparison concerns the algebraic reciprocal Euler factor used for normalization in Kazhdan and Patterson, *Metaplectic forms* (1984), §II.1, pp. 109–110. The inverse at a zero of the Euler denominator uses Lean's totalized inverse. [Kazhdan–Patterson, *Metaplectic forms*](https://www.numdam.org/articles/10.1007/BF02698770/)
+
+For the number-field KP cover, `kpNumberFieldFiniteCenterCharacter_inverseTateFactor` applies the comparison to the Hecke character attached to an ordered pair of distinct diagonal indices. The proof uses `kpNumberFieldFiniteCenterCharacter_rootPower` to identify its transported finite component with the root-power character of the restricted inducing character.

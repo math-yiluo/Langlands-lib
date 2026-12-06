@@ -56,7 +56,9 @@ private theorem exists_hasDerivAt_positiveScalarCharacter
 
 end ScalarCharacter
 
-private theorem commonCharacter_conj_iff {𝔩 U V W : Type*}
+/-- Changing the model of one action by a linear equivalence preserves a common
+infinitesimal character. -/
+theorem commonCharacter_conj_iff {𝔩 U V W : Type*}
     [LieRing 𝔩] [LieAlgebra ℂ 𝔩] [AddCommGroup U] [Module ℂ U]
     [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]
     (τ : 𝔩 →ₗ⁅ℂ⁆ Module.End ℂ U) (π : 𝔩 →ₗ⁅ℂ⁆ Module.End ℂ V) (e : V ≃ₗ[ℂ] W) :

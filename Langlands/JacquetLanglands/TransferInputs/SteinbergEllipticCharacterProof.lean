@@ -17,12 +17,10 @@ open GeneralLinear LocalFieldTopology MeasureTheory HarmonicAnalysis Classificat
 
 universe uF uV
 
-private theorem hasCharacterValue_one_of_trivial_action {G : Type*} [Group G]
-    [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [LocallyCompactSpace G] [TotallyDisconnectedSpace G]
+private theorem nonempty_trivialLineEquiv {G : Type*} [Group G]
     {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
-    (hρ : ρ.IsIrreducible) (ha : IsAdmissible ρ) (htriv : ∀ g v, ρ g v = v)
-    (g : G) : HasCharacterValue ρ ha g 1 := by
+    (hρ : ρ.IsIrreducible) (htriv : ∀ g v, ρ g v = v) :
+    Nonempty (ℂ ≃ₗ[ℂ] V) := by
   let := CharacterSeparation.nontrivial_of_isIrreducible hρ
   obtain ⟨v, hv⟩ := exists_ne (0 : V)
   let l : ℂ →ₗ[ℂ] V := (LinearMap.id : ℂ →ₗ[ℂ] ℂ).smulRight v
@@ -37,7 +35,15 @@ private theorem hasCharacterValue_one_of_trivial_action {G : Type*} [Group G]
     intro c hc
     change c • v = 0 at hc
     exact (smul_eq_zero.mp hc).resolve_right hv)
-  let e := LinearEquiv.ofBijective l ⟨hinj, hsurj⟩
+  exact ⟨LinearEquiv.ofBijective l ⟨hinj, hsurj⟩⟩
+
+private theorem hasCharacterValue_one_of_trivial_action {G : Type*} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] [TotallyDisconnectedSpace G]
+    {V : Type*} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ G V)
+    (hρ : ρ.IsIrreducible) (ha : IsAdmissible ρ) (htriv : ∀ g v, ρ g v = v)
+    (g : G) : HasCharacterValue ρ ha g 1 := by
+  obtain ⟨e⟩ := nonempty_trivialLineEquiv ρ hρ htriv
   let τ := Representation.trivial ℂ G ℂ
   have hτ : IsAdmissible τ := ⟨BinaryTensor.isSmooth_trivial, fun _ => inferInstance⟩
   have ht := hasCharacterValue_trace τ hτ g
@@ -47,21 +53,29 @@ private theorem hasCharacterValue_one_of_trivial_action {G : Type*} [Group G]
 
 variable {p : ℕ} [Fact p.Prime] (F : PadicField.{uF} p) (T : F.TopologicalData)
 
-private abbrev steinbergWitness (n : ℕ) : Prop :=
+/-- The Steinberg representation with both its regular elliptic character
+and its class as the alternating induction–Jacquet image of a trivial line. -/
+def PadicSteinbergAubertWitness (n : ℕ) : Prop :=
   letI := T.topology
   letI := T.valuativeRel
   haveI := T.localField
   haveI := T.generalLinearT2Space n
   haveI := T.generalLinearLocallyCompactSpace n
   haveI := generalLinear_totallyDisconnectedSpace F.Carrier n
-  ∃ (St : SmoothRep.{0, uF, uV} ℂ (GeneralLinear n F.Carrier))
+  ∃ (St : SmoothRep.{0, uF, max uF uV} ℂ (GeneralLinear n F.Carrier))
     (hSt : IsSquareIntegrable St.representation),
     St.representation.IsIrreducible ∧
-      ∀ g : GeneralLinear n F.Carrier, IsRegularElliptic g →
-        HasCharacterValue St.representation hSt.isAdmissible g ((-1) ^ (n - 1))
+      (∀ g : GeneralLinear n F.Carrier, IsRegularElliptic g →
+        HasCharacterValue St.representation hSt.isAdmissible g ((-1) ^ (n - 1))) ∧
+      ∃ (A : SmoothRep.{0, uF, max uF uV} ℂ (GeneralLinear n F.Carrier))
+        (hA : A.HasFiniteLength) (hStfin : St.HasFiniteLength),
+        (∀ g x, A.representation g x = x) ∧ Module.finrank ℂ A = 1 ∧
+        Aubert.alternatingOperator.{uF, uV} F T n
+          (SmoothRep.FiniteLengthGrothendieckGroup.ofRepresentation A hA) =
+          SmoothRep.FiniteLengthGrothendieckGroup.ofRepresentation St hStfin
 
-private theorem steinbergWitness_mul_one {n : ℕ} (hn : 0 < n) :
-    steinbergWitness.{uF, uV} F T (n * 1) := by
+private theorem padicSteinbergAubertWitness_mul_one {n : ℕ} (hn : 0 < n) :
+    PadicSteinbergAubertWitness.{uF, uV} F T (n * 1) := by
   let := T.topology
   let := T.valuativeRel
   let := T.localField
@@ -160,13 +174,15 @@ private theorem steinbergWitness_mul_one {n : ℕ} (hn : 0 < n) :
         (n := n * 1) (by simpa only [Nat.mul_one] using hn) μ _ g 1 hg hp
     rw [hK', Character.exactK0DistributionCharacter_ofRepresentation μ adm St hStfin] at h
     simpa only [mul_one] using h
-  obtain ⟨St', hSt', ⟨e⟩⟩ := padicIrreducibleSmoothSmallRealization.{uF, max uF uV, uV}
-    p F T (n * 1) St hStirr
-  have hSt'sq := (isSquareIntegrable_iff_of_equiv e).mp hStsq
-  refine ⟨St', hSt'sq, hSt', fun g hg => ?_⟩
-  exact (hasCharacterValue_iff_of_equivariant St.representation hStsq.isAdmissible
-    St'.representation hSt'sq.isAdmissible e.toLinearEquiv
-    e.toIntertwiningMap.isIntertwining g _).mp (hchar g hg)
+  obtain ⟨e⟩ := nonempty_trivialLineEquiv P.representation hPirr hPtriv
+  have hline : Module.finrank ℂ P = 1 := e.finrank_eq.symm.trans (Module.finrank_self ℂ)
+  exact ⟨St, hStsq, hStirr, hchar, P, hPfin, hStfin, hPtriv, hline, hK'⟩
+
+/-- The special head of the centered rank-one segment carries the elliptic
+character and the Aubert identity on the same representation. -/
+theorem padicSteinbergAubertWitness (n : ℕ) (hn : 0 < n) :
+    PadicSteinbergAubertWitness.{uF, uV} F T n := by
+  simpa only [Nat.mul_one] using padicSteinbergAubertWitness_mul_one.{uF, uV} F T hn
 
 /-- The centered length-`n` segment of the trivial character of `GL₁` has a
 square-integrable head with character `(-1)^(n-1)` on the regular elliptic set. -/
@@ -178,8 +194,19 @@ theorem steinbergEllipticCharacter : SteinbergEllipticCharacterStatement.{uF, uV
   let : CharP L.ResidueField p := ⟨ringChar.spec L.ResidueField⟩
   let K := L.toPadicField p
   let T := L.toPadicTopologicalData p
-  have h : steinbergWitness.{uF, uV} K T n := by
-    simpa only [Nat.mul_one] using steinbergWitness_mul_one.{uF, uV} K T hn
-  exact h
+  obtain ⟨St, hStsq, hStirr, hchar, _⟩ := padicSteinbergAubertWitness.{uF, uV} K T n hn
+  let := T.topology
+  let := T.valuativeRel
+  let := T.localField
+  let := T.generalLinearT2Space n
+  let := T.generalLinearLocallyCompactSpace n
+  let := generalLinear_totallyDisconnectedSpace K.Carrier n
+  obtain ⟨St', hSt', ⟨e⟩⟩ := padicIrreducibleSmoothSmallRealization.{uF, max uF uV, uV}
+    p K T n St hStirr
+  have hSt'sq := (isSquareIntegrable_iff_of_equiv e).mp hStsq
+  refine ⟨St', hSt'sq, hSt', fun g hg => ?_⟩
+  exact (hasCharacterValue_iff_of_equivariant St.representation hStsq.isAdmissible
+    St'.representation hSt'sq.isAdmissible e.toLinearEquiv
+    e.toIntertwiningMap.isIntertwining g _).mp (hchar g hg)
 
 end Langlands.JacquetLanglands

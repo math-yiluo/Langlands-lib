@@ -354,6 +354,25 @@ private theorem swap_mul_diagonal (a b : ℂ) :
   fin_cases i <;> fin_cases j <;>
     norm_num [swapMatrix, raisingMatrix, loweringMatrix, Matrix.diagonal_apply]
 
+/-- Conjugation by the swap exchanges the diagonal entries at every place. -/
+theorem pointMatrices_swap_conj_diagonal {g : G} {d : I → Fin 2 → ℂ}
+    (hg : ∀ τ, KottwitzReal.pointMatrices D C g τ = Matrix.diagonal (d τ)) (τ : I) :
+    KottwitzReal.pointMatrices D C (swapPoint D C hone * g * swapPoint D C hone) τ =
+      Matrix.diagonal (fun j => d τ (Equiv.swap 0 1 j)) := by
+  change pointChart D C (swapPoint D C hone * g * swapPoint D C hone) τ = _
+  have h : pointChart D C g τ = Matrix.diagonal (d τ) := hg τ
+  rw [pointChart_mul, pointChart_mul, swapPoint_chart]
+  simp only [Pi.mul_apply, h]
+  have hd : d τ = ![d τ 0, d τ 1] := by
+    funext j
+    fin_cases j <;> rfl
+  have hs : (fun j => d τ (Equiv.swap 0 1 j)) = ![d τ 1, d τ 0] := by
+    funext j
+    fin_cases j <;> simp
+  have hmul : swapMatrix * Matrix.diagonal (d τ) = Matrix.diagonal ![d τ 1, d τ 0] * swapMatrix :=
+    (congrArg (fun z => swapMatrix * Matrix.diagonal z) hd).trans (swap_mul_diagonal (d τ 0) (d τ 1))
+  rw [hmul, hs, mul_assoc, swapMatrix_sq, mul_one]
+
 include hone in
 private theorem swap_mul_realHom (z : ℂ) :
     pointChart D C (swapPoint D C hone) * mchart (D.kottwitzRealHom C z) =

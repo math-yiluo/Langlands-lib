@@ -1,0 +1,5 @@
+# The parabolic inducing action from a Harris compact Levi representation
+
+The compact Levi retraction inflates a representation of the normalized Levi subgroup to the line stabilizer. Multiplying by the central character at the positive scalar of magnitude \(\sqrt{|\nu|}\) and by the complex relative twist gives `harrisLeviInducingAction`. The factors are homomorphisms. Joint continuity follows from the continuity of the retraction and the character maps together with joint continuity of the given compact Levi action. For each fixed parabolic point and vector the only parameter dependence is the scalar exponential, so the resulting orbit value is entire.
+
+The action restricts to the given representation on the normalized Levi subgroup and to the chosen character on the positive central scalar group. It has the relative exponential on the split group and is trivial on the projection kernel by `HarrisLeviInducingActionStatement`. Its restriction to the intersection of the parabolic with the Harris compact factor is independent of the complex parameter.

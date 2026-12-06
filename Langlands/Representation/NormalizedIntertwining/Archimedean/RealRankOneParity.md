@@ -1,0 +1,7 @@
+# Gamma regularization of the real rank-one chart with fixed parity
+
+The scalar normalization of the real intertwining operator uses local factors of the inducing characters. For the real elementary integral, `parityRegularizer ε u` is the reciprocal of \(\Gamma((u+\varepsilon)/2)\), where \(u\) is the character exponent difference and \(\varepsilon\) is the parity. The module proves that this factor regularizes the sine-power transform of a trigonometric polynomial with that parity. [Mœglin–Waldspurger, §I.1, p. 607](https://www.numdam.org/articles/10.24033/asens.1595/)
+
+In the cotangent coordinate, a Fourier mode of absolute degree \(m\) gives a binomial of degree \(m\) times \((1+y^2)^{-(u+m+1)/2}\). Its odd moments vanish. For the moment of degree \(2j\), the Gamma evaluation uses the argument \((u+m)/2-j\). This argument is \((u+(m\bmod 2))/2+\lfloor m/2\rfloor-j\). The Gamma recurrence makes the ratio at these two arguments a polynomial. The remaining reciprocal Gamma factor is entire, giving `exists_differentiable_chartMoment_of_parity` and hence the corresponding binomial and Fourier mode results.
+
+If translation by \(\pi\) multiplies the trigonometric polynomial by \((-1)^\varepsilon\), every Fourier coefficient of the opposite parity vanishes. The finite sum of the regularized Fourier modes therefore uses the common factor `parityRegularizer ε`. This factor is nonzero whenever \(\operatorname{Re}(u)+\varepsilon>0\).

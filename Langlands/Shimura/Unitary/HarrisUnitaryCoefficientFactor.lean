@@ -25,6 +25,8 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 section Covariance
 
+section RealFormSpan
+
 variable {n : ℕ} {I : Type} [Fintype I] [DecidableEq I] {d : I}
 
 /-- The real form of `∏_{i ∈ I} 𝔤𝔩_n(ℂ)` spans it over `ℂ`. -/
@@ -40,7 +42,12 @@ theorem span_harrisUnitaryRealForm_eq_top :
   exact Submodule.add_mem _ (Submodule.subset_span (hmem _))
     (Submodule.smul_mem _ _ (Submodule.subset_span (hmem _)))
 
-omit [Fintype I] in
+end RealFormSpan
+
+section MatrixConjugation
+
+variable {n : ℕ} {I : Type*} [DecidableEq I] {d : I}
+
 /-- Conjugation by an element of the unitary group preserves the real form. -/
 theorem harrisUnitaryAd_mem_realForm (g : (harrisArchimedeanInvolution n I d).unitary)
     {X : HarrisUnitaryLieAlgebra n I} (hX : X ∈ harrisUnitaryRealForm n I d) :
@@ -67,7 +74,6 @@ theorem harrisUnitaryAd_mem_realForm (g : (harrisArchimedeanInvolution n I d).un
     mul_assoc (u : I → Matrix (Fin n) (Fin n) ℂ) X.matrices, ← mul_add, ← add_mul, hx, zero_mul,
     mul_zero]
 
-omit [Fintype I] in
 /-- The one-parameter subgroup of a conjugated real-form element is the conjugated one-parameter
 subgroup. -/
 theorem harrisUnitaryExpCurve_ad (g : (harrisArchimedeanInvolution n I d).unitary)
@@ -88,6 +94,10 @@ theorem harrisUnitaryExpCurve_ad (g : (harrisArchimedeanInvolution n I d).unitar
   change t • ((uj : Matrix (Fin n) (Fin n) ℂ) * X.matrices j *
     ((uj⁻¹ : (Matrix (Fin n) (Fin n) ℂ)ˣ) : Matrix (Fin n) (Fin n) ℂ)) = _
   rw [Matrix.mul_smul, Matrix.smul_mul]
+
+end MatrixConjugation
+
+variable {n : ℕ} {I : Type} [Fintype I] [DecidableEq I] {d : I}
 
 /-- **Covariance.** If `ξ` is the differential of a representation `ξK` of the unitary group,
 then `ξK(g) ξ(X) = ξ(Ad(g) X) ξK(g)` for every `g` in the unitary group. -/
@@ -133,7 +143,8 @@ variable (n : ℕ) {I : Type} [Fintype I] [DecidableEq I] (d : I)
 
 /-- The elements of the unitary group of `harrisArchimedeanInvolution n I d` with component `1`
 at `d`: the product of the compact factors `U(n)` at the indices `i ≠ d`. -/
-def harrisFactorComplement : Subgroup (harrisArchimedeanInvolution n I d).unitary :=
+def harrisFactorComplement (n : ℕ) {I : Type*} [DecidableEq I] (d : I) :
+    Subgroup (harrisArchimedeanInvolution n I d).unitary :=
   (harrisFactorProjection n d).ker
 
 variable {n d}

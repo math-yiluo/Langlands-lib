@@ -3,6 +3,7 @@ import Langlands.Group.LeftQuotient
 import Langlands.Shimura.Unitary.HarrisUnitaryPair
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
+import Langlands.Geometry.Manifold.LinearLieGroup.AdjointHaar
 
 /-! # Smooth right translation and group cohomology on the norm-one group -/
 
@@ -18,7 +19,9 @@ open Langlands.LinearLieGroup Langlands.QuotientIntegration
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable (n : ℕ) (I : Type) [Fintype I] [DecidableEq I] (d : I)
+section MatrixExponential
+
+variable (n : ℕ) (I : Type*) [Fintype I] [DecidableEq I] (d : I)
 
 local notation "M" => (I → Matrix (Fin n) (Fin n) ℂ)
 local notation "G¹" => HarrisUnitaryGroup n I d
@@ -39,6 +42,33 @@ abbrev HarrisUnitaryLieModel :=
 /-- The matrix exponential into the actual norm-one group. -/
 def harrisUnitaryExp (Y : HarrisUnitaryLieModel n I d) : G¹ :=
   (isExpLieAlgebra_of_isClosed G¹ (isClosed_harrisUnitaryGroup n I d)).expG Y
+
+end MatrixExponential
+
+section Conjugation
+
+variable {n : ℕ} {I : Type} [Fintype I] [DecidableEq I] {d : I}
+
+local notation "G¹" => HarrisUnitaryGroup n I d
+local notation "M" => (I → Matrix (Fin n) (Fin n) ℂ)
+local notation "hexp" => isExpLieAlgebra_of_isClosed G¹ (isClosed_harrisUnitaryGroup n I d)
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The exponential of the norm-one group intertwines the adjoint action with conjugation. -/
+theorem harrisUnitaryExp_adjoint (g : G¹) (Y : HarrisUnitaryLieModel n I d) :
+    harrisUnitaryExp n I d ((hexp).adjoint g Y) = g * harrisUnitaryExp n I d Y * g⁻¹ := by
+  apply Subtype.ext
+  apply Units.ext
+  change NormedSpace.exp ((hexp).adjoint g Y : M) =
+    ((g : Mˣ) : M) * NormedSpace.exp (Y : M) * (((g : Mˣ)⁻¹ : Mˣ) : M)
+  letI : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℂ _
+  exact NormedSpace.exp_units_conj (g.val : Mˣ) (Y : M)
+
+end Conjugation
+
+variable (n : ℕ) (I : Type) [Fintype I] [DecidableEq I] (d : I)
+
+local notation "G¹" => HarrisUnitaryGroup n I d
 
 variable (Δ : Subgroup (HarrisUnitaryGroup n I d))
 

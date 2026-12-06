@@ -27,6 +27,13 @@ irreducibility on affine tests. For the trace comparison, the place
 equivalence puts the diagonal entries back in the order of the Harris
 charts, and the trace of the matrix equals the trace of the linear action.
 
+`harrisSplitAffinePointCoordinates` expresses the split group coordinates
+over an affine test algebra via the affine sections isomorphism.
+`harrisSplitCoefficientRepresentation_affineMatrix_mulVec` identifies
+matrix multiplication on that test with the coefficient action in
+the basis extended to the same algebra. The point functor's coefficient
+naturality transports the calculation from global sections.
+
 This comparison gives a group-scheme realization of the finite-dimensional
 coefficient trace used in the proof of Kottwitz's Lemma 3.1, printed page
 659. [Kottwitz, *On the \(\ell\)-adic representations associated to some simple Shimura varieties*](https://doi.org/10.1007/BF02100620)

@@ -32,7 +32,8 @@ local notation "G₁" => ↥(normOne σ)
 local notation "I" => (E →+* ℝ)
 local notation "M₀" => Matrix (Fin n) (Fin n) ℂ
 
-private theorem regular_inv_of_diagonal {γ : G} {d : I → Fin n → ℂ}
+/-- The inverse of a diagonal point with distinct entries is regular semisimple. -/
+theorem regular_inv_of_diagonal {γ : G} {d : I → Fin n → ℂ}
     (hγ : ∀ τ, pointMatrices D C γ τ = diagonal (d τ))
     (hd : ∀ τ, Function.Injective (d τ)) : IsRegularSemisimple D C γ⁻¹ := by
   intro τ

@@ -27,7 +27,7 @@ namespace Langlands.Shimura
 
 open Langlands.LinearLieGroup
 
-variable {n : ℕ} {I : Type} [Fintype I] [DecidableEq I] {d : I}
+variable {n : ℕ} {I : Type*} [Fintype I] [DecidableEq I] {d : I}
 
 local notation "M" => (I → Matrix (Fin n) (Fin n) ℂ)
 local notation "G" => HarrisUnitaryGroup n I d
@@ -37,7 +37,7 @@ local notation "v" => harrisUnitaryMatrix (n := n) (I := I) (d := d)
 local notation "hG" => (isExpLieAlgebra_of_isClosed G (isClosed_harrisUnitaryGroup n I d))
 
 /-- Continuous real-linear endomorphisms, with the topology coming from the norm. -/
-private abbrev NormedEnd (N : Type) [NormedAddCommGroup N] [NormedSpace ℝ N] : Type := N →L[ℝ] N
+private abbrev NormedEnd (N : Type*) [NormedAddCommGroup N] [NormedSpace ℝ N] := N →L[ℝ] N
 
 private def ambientRightMul (Y : M) : NormedEnd M := (ContinuousLinearMap.mul ℝ M).flip Y
 

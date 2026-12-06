@@ -6,7 +6,12 @@ unitary group, for \(0<p<\infty\). All compact-finite matrix coefficients
 belong to \(L^p\) for Haar measure exactly when their restrictions along the
 split ray belong to \(L^p\) for `harrisBallRadialMeasure (r + 1)`.
 
-Take finite-dimensional compact-invariant subspaces containing the two vectors.
+`memLp_compactSubrepresentationCoefficients_iff_harrisBallBoost` proves the
+equivalence for the coefficients between any two finite-dimensional
+compact-invariant subspaces. Each compact-finite vector lies in such a
+subspace, so the subspace comparison gives the comparison for all
+compact-finite vectors.
+
 `compactCoefficientNorm` is the Hilbert–Schmidt norm of the coefficient matrix
 in orthonormal bases of these subspaces. Parseval's identity for the orthogonal
 projections shows that its value is independent of the bases. Compact

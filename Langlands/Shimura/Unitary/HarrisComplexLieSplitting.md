@@ -8,10 +8,12 @@ multiplier differential minus the signature transpose of the first.
 The bracket is the commutator on the first matrices and has zero
 multiplier differential.
 
-`scalarGroupSplitting_realPoint` identifies the complex point of a real
-similitude in the compatible group chart. The first matrices are the
-real model's complex matrices, and the multiplier is the original real
-multiplier included in the complex units. These calculations realize
+`scalarMatrixEquiv_changeCoefficients_real` identifies the first
+matrix of a real algebra element after extending scalars to the complex
+numbers. `scalarGroupSplitting_realPoint` applies this comparison to
+a real similitude. Its first matrices are the real model's complex
+matrices, and its multiplier is the original real multiplier included
+in the complex units. These calculations realize
 Kottwitz's real product (1992, p. 655) in the scalar extension used by the
 algebraic coefficient representation.
 

@@ -23,7 +23,9 @@ weight by \(d\), by `weight_shift`.
 
 `weightSpan` is the supremum of the eigenspaces whose real weights satisfy
 a predicate. When \(H\) is symmetric, eigenspaces at different weights
-are orthogonal, so spans attached to disjoint predicates are disjoint.
+are orthogonal, so a span for one predicate lies in the orthogonal
+complement of the span for a disjoint predicate. `weightSpan_le_orthogonal`
+records this inclusion, which also implies disjointness.
 `exists_weight_vector` uses the finite-dimensional spectral theorem on
 the restriction of \(H\) to a nonzero invariant subspace to obtain a
 nonzero vector of real weight. These calculations are used with the

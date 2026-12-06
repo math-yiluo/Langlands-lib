@@ -1,0 +1,5 @@
+# The complex fixed-stage arrow of Harris transport
+
+Fix a representable Harris CM Weil tower with its relative dual scheme existence and geometry and geometric coarse rigidity inputs at every small level. The coefficients come from a finite-dimensional algebraic representation over a number field at a rational finite place. For a scaled level arrow with étale original scheme map, the original torsion coefficient transport at a fixed stage can be written using geometric inverse image and its comparison with étale restriction.
+
+At the identity Galois arrow the geometric diagram gives this transport pulled back along the geometric projection square. The identity Galois action on the base identifies the two underlying geometric scheme arrows. The complex coefficient diagram then gives the pullback of that geometric transport along the complex projection square. The proof uses the defining stage arrow formulas and the compatibility of the inverse-image square comparisons with equality of the underlying scheme maps.

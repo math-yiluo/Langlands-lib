@@ -1,0 +1,190 @@
+# The adelic cover of a split reductive group over a number field
+
+Let \(K\) be a number field containing a primitive \(n\)-th root of unity,
+for a positive integer \(n\) (`[NeZero n]`,
+`hζ : (primitiveRoots n K).Nonempty`), and let \(S\) be a central extension
+\(1\to K_2(K)\to E\to G(K)\to1\) of the rational points of a pinned split
+connected reductive group \(G\) over \(K\), presented as a
+`SplitK2Cover.SteinbergTorusCover` (from
+`Langlands.Covering.BrylinskiDeligne.SplitK2Cover`). The module
+`Langlands.Covering.BrylinskiDeligne.NumberFieldSplitAdelicCover`
+specializes the generic construction of
+`Langlands.Covering.BrylinskiDeligne.SplitAdelicCover` to the places of
+\(K\). It states that almost all integral subgroups of the local covers meet
+\(\mu_n(K)\) trivially (`IntegralLiftStatement`), and it does not prove this
+statement. Assuming it, the module gives the adelic cover
+
+\[
+  1\to\mu_n(K)\to\overline G(\mathbb A_K)\to
+    \prod\nolimits'_v G(K_v)\to1 ,
+\]
+
+a central extension of the restricted product of the groups \(G(K_v)\) over
+all places \(v\), finite and infinite, together with its splitting over
+\(G(K)\). The declarations are in the namespace
+`Langlands.Covering.BrylinskiDeligne.NumberFieldSplitAdelicCover`.
+
+## Sources
+
+* J.-L. Brylinski and P. Deligne, *Central extensions of reductive groups by
+  \(K_2\)*, Publ. Math. IHÉS 94 (2001), §10.4–§10.7, printed pp. 70–72
+  (PDF pp. 66–68). For a global field \(F\), (10.4.3) is a central extension
+  of \(G(\mathbb A)\) by the roots of unity \(\mu\) of \(F\), canonically
+  split over \(G(F)\). In the construction of §10.7, for \(v\) outside a
+  finite set \(S_1\) of places, the local extension (10.7.2) of \(G(F_v)\) by
+  \(\mu_v\) receives a lifting of \(G(\mathcal O_v)\), and this lifting meets
+  \(\mu_v\) trivially because \(K_2(\mathcal O_v)\) maps trivially to
+  \(\mu_v\) when \(\mu_v\) has order prime to the residue characteristic (by
+  the exact sequence \(K_2(\mathcal O_v)\to K_2(F_v)\to k_v^\times\)).
+  `IntegralLiftStatement` is the form of this integrality used here (see
+  below).
+* W. T. Gan and F. Gao, *The Langlands–Weissman program for
+  Brylinski–Deligne extensions*, Astérisque 398 (2018), §13.1, printed
+  pp. 243–244 (PDF pp. 261–262). For a number field \(k\) with
+  \(|\mu_n(k)|=n\) the adelic
+  cover is
+  \(\overline G(\mathbb A)=\prod'_v\overline G_v/\{(\zeta_v)\in\oplus_v
+  \mu_n(k_v):\prod_v\zeta_v=1\}\), the restricted product being taken with
+  respect to splittings \(s_v\colon G(\mathcal O_v)\to\overline G_v\) at
+  almost all \(v\). It is a central extension of \(G(\mathbb A)\) by
+  \(\mu_n(k)\), with inclusions of the local covers and a splitting
+  \(G(k)\to\overline G(\mathbb A)\).
+
+The module follows the fixed-degree description of Gan–Gao. The hypothesis
+`hζ` that \(K\) has a primitive \(n\)-th root of unity is their condition
+\(|\mu_n(k)|=n\). Every local cover is an extension by the same group
+\(\mu_n(K)\), and the maps from the local kernels to \(\mu_n(K)\) are the
+identity. The weighted product (10.4.1) of Brylinski–Deligne uses the full
+group of roots of unity in \(F_v\) at each noncomplex place and the trivial
+group at each complex place. Here \(E\) covers all of \(G(K)\) with kernel
+\(K_2(K)\). The extension (10.7.1) covers \(G(X-S_1)\) with kernel
+\(H^0(X-S_1,K_2)\).
+
+## The data at the places
+
+The module takes the following data from
+`Langlands.KTheory.NumberFieldHilbertSteinberg` and
+`Langlands.Covering.KazhdanPatterson.KPNumberFieldAdelicCover`.
+
+* The index set is `NumberFieldPlace K`, the finite places (height-one
+  primes of the ring of integers) and the infinite places of \(K\). The field
+  at \(v\) is the completion `placeCompletion K v`.
+* The Steinberg symbol at \(v\) is `placeSteinbergSymbol hζ v`, the Hilbert
+  symbol of degree \(n\) of \(K_v\) with values in
+  \(\mu_n(K)=\) `rootsOfUnity n K`. The adelic kernel is \(\mu_n(K)\), and
+  the homomorphism from each local kernel to it is the identity.
+* The subring at \(v\) is `Langlands.KazhdanPatterson.kpNumberFieldIntegralRings v`,
+  the valuation ring of \(K_v\) at a finite place and all of \(K_v\) at an
+  infinite place.
+* The subgroup of units at \(v\) is `placeUnits K v`, the units of the
+  valuation ring at a finite place and all of \(K_v^\times\) at an infinite
+  place.
+
+A family `L : ∀ v, LocalData S (placeCompletion K v) (Ev v)` of local data
+(`SplitAdelicCover.LocalData`) consists, at each place, of a base change of
+the pinnings to \(K_v\), Chevalley data over \(K_v\), a cover of
+\(G(K_v)\) by \(K_2(K_v)\) for the base-changed bisector datum, and a change
+of field from \(S\) to it. With these data, `SplitAdelicCover` defines the
+local cover at \(v\), the push-out of the cover of \(G(K_v)\) along the
+Hilbert symbol (`SplitAdelicCover.localCover`, an extension of \(G(K_v)\) by
+\(\mu_n(K)\)), and its integral subgroup
+`SplitAdelicCover.integralLift L (placeSteinbergSymbol hζ) kpNumberFieldIntegralRings (placeUnits K) v`.
+That subgroup is generated by the root lifts \(\tilde x_a(t)\) with \(t\) in
+the valuation ring and by the lifts of the points \(y(u)\) of the torus, for
+\(y\) a cocharacter and \(u\) a local unit; when the Hilbert symbol at \(v\)
+is not trivial on pairs of local units, the lifts of the points \(y(u)\) are
+the full preimage of the subgroup they generate.
+
+`eventually_algebraMap_mem_integralRings`: every \(t\in K\) lies in the
+valuation ring of \(K_v\) for almost all \(v\) (the second component of
+`kpNumberFieldAdeleDiagonal t`).
+
+## The statement
+
+`IntegralLiftStatement.{u, v, w}` says: for every number field \(K\) in
+universe `u`, every \(n\) with a primitive \(n\)-th root of unity in \(K\),
+every pinned split group \(G\) over \(K\) with the data of a
+`SteinbergTorusCover` (the simply connected cover of the derived group with
+its pinning `q`, Chevalley Lie data `CD`, a Chevalley model `M`, a
+Weyl-invariant quadratic form `Q`, a bisector datum `δ`), every cover
+`S : SteinbergTorusCover q M δ E` with `E` in universe `v`, and every family
+`L` of local data at the places of \(K\) with groups `Ev v` in universe `w`,
+for all places \(v\) outside a finite set the preimage of the integral
+subgroup at \(v\) under the inclusion of \(\mu_n(K)\) into the local cover is
+trivial:
+
+```
+∀ᶠ v in cofinite,
+  (integralLift L (placeSteinbergSymbol hζ) kpNumberFieldIntegralRings (placeUnits K) v).comap
+    (localExtension L (placeSteinbergSymbol hζ) v).inl = ⊥
+```
+
+This is the hypothesis `hL` of the adelic cover of `SplitAdelicCover` for
+these data. It differs from the statement of Brylinski–Deligne §10.7 in
+two ways: the subgroup is the one generated by the integral root lifts and
+the lifted unit values, not a lifting of the points of an integral model of
+\(G\), and the local covers come with arbitrary local data at every place.
+The finite set of excluded places may depend on all of these data. Almost
+every place \(v\) is finite, does not divide \(n\), and has the values of
+the homomorphism \(\eta\) of the bisector datum at the simple coroots among
+its local units. At such a place the Hilbert symbol is tame and trivial on
+pairs of local units, so the lifted unit values are the image of a section
+over the subgroup generated by the points \(y(u)\). At almost all places the
+statement then says that these lifts and the root lifts over the valuation
+ring generate no nontrivial root of unity.
+
+The module does not prove `IntegralLiftStatement`. Every declaration below
+that needs it takes it as the explicit argument `hI`.
+
+## The adelic cover and its splitting
+
+The cover and its associated maps and lemmas take
+`hI : IntegralLiftStatement.{u, v, w}` and supply `hL := hI hζ L` to
+`SplitAdelicCover`.
+The hypotheses of the diagonal homomorphism there are
+`eventually_algebraMap_mem_integralRings`,
+`eventually_placeSteinbergSymbol_units` (almost all Hilbert symbols are
+trivial on pairs of local units) and `eventually_units_map_mem_placeUnits`
+(every element of \(K^\times\) is a local unit almost everywhere); the
+reciprocity law is `finprod_placeSteinbergSymbol`, the product formula
+\(\prod_v(a,b)_v=1\) for \(a,b\in K^\times\).
+
+* `AdelicPoints hζ L` is the restricted product over all places of the
+  groups \(G(K_v)\), relative to the images of the integral subgroups.
+* `Cover hζ L hI` is the adelic cover: the restricted product of the local
+  covers relative to the integral subgroups, modulo the families of roots of
+  unity \((\zeta_v)_v\) with \(\prod_v\zeta_v=1\).
+* `extension hζ L hI` is it as an extension of `AdelicPoints hζ L` by
+  \(\mu_n(K)\); `central` says that it is central.
+* `ofLocal hζ L hI v` is the homomorphism from the local cover at \(v\) to
+  the adelic cover. It is the identity on \(\mu_n(K)\) (`ofLocal_inl`) and
+  injective (`ofLocal_injective`).
+* `diagonal hζ L hI : E →* Cover hζ L hI` is the diagonal homomorphism,
+  the class of the family of local images of an element of \(E\).
+* `rationalLift hζ L hI : rationalPoints G →* Cover hζ L hI` is the
+  splitting over \(G(K)\). Composed with \(E\to G(K)\) it is the diagonal
+  homomorphism (`rationalLift_rightHom`), and it is the only homomorphism
+  with this property (`rationalLift_unique`).
+* `diagonal_inl`: the diagonal homomorphism is trivial on \(K_2(K)\)
+  (Hilbert reciprocity).
+* `extension_rightHom_rationalLift`: the splitting lies over the diagonal of
+  \(G(K)\): the component at \(v\) of the image of \(g\in G(K)\) in
+  `AdelicPoints hζ L` is the scalar extension of \(g\) to \(K_v\).
+* `rationalLift_injective`: the splitting is injective.
+
+## Scope
+
+The construction is group-theoretic. The topology of the adelic cover, the
+identification of `AdelicPoints hζ L` with the points of \(G\) in the adèle
+ring of \(K\), and function fields lie outside the module.
+
+## Proofs
+
+`eventually_algebraMap_mem_integralRings` is the restricted-product
+condition of `kpNumberFieldAdeleDiagonal t`. The definition
+`IntegralLiftStatement` universally quantifies the generic hypothesis `hL`
+over the number-field data. `AdelicPoints`, the cover, its maps and their
+lemmas apply the corresponding declarations of `SplitAdelicCover` to these
+data. `diagonal_inl` uses `SplitAdelicCover.diagonal_inl_eq_one`.
+`rationalLift_injective` uses that `NumberFieldPlace K` is nonempty, since
+\(K\) has an infinite place.

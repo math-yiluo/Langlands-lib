@@ -194,6 +194,60 @@ def harrisSplitCoefficientRepresentation :
   GroupScheme.homOfPoints (splitCoefficientSchemePoints D C ρ b place)
     (splitCoefficientSchemePoints_naturality D C ρ b place)
 
+/-- The split coordinates of an affine point, expressed over the test algebra. -/
+def harrisSplitAffinePointCoordinates (S : CommAlgCat (CommRingCat.of ℂ)) :
+    ((algSpec _).obj (op S) ⟶ (Split).X) ≃*
+      ((Fin (Nat.card I) → GL (Fin n) S) × Sˣ) :=
+  let e := GroupScheme.Corepresented.affineSectionsAlgEquiv S
+  (GroupScheme.GeneralLinearProduct.pointsEquiv n (Fin (Nat.card I))
+    (CommRingCat.of ℂ) ((algSpec _).obj (op S))).trans
+    ((MulEquiv.piCongrRight fun _ =>
+      Units.mapEquiv (e.toRingEquiv.mapMatrix (m := Fin n)).toMulEquiv).prodCongr
+      (Units.mapEquiv e.toRingEquiv.toMulEquiv))
+
+set_option maxRecDepth 1024 in
+include C place in
+/-- The matrix action on an affine test is the actual coefficient action in
+the basis extended to that test algebra. -/
+theorem harrisSplitCoefficientRepresentation_affineMatrix_mulVec
+    (S : Type) [CommRing S] [Algebra ℂ S] [Algebra ℝ S] [IsScalarTower ℝ ℂ S]
+    [Algebra ℚ S] [IsScalarTower ℚ ℝ S] [Algebra L S] [IsScalarTower L ℂ S]
+    [IsScalarTower ℚ L S]
+    (x : (algSpec (CommRingCat.of ℂ)).obj (op (CommAlgCat.of (CommRingCat.of ℂ) S)) ⟶
+      (Split).X) (y : S ⊗[L] W) :
+    let g := harrisSplitAffinePointCoordinates (E := E) (n := n) _ x
+    (((harrisSplitCoefficientRepresentation D C ρ b place).affineMatrix _ x :
+        GL (Fin m) S) : Matrix (Fin m) (Fin m) S) *ᵥ (b.baseChange S).repr y =
+      (b.baseChange S).repr
+        (ρ.act S ((σ).towerPoints L S ((C.scalarGroupSplitting D.totallyRealBasis S).symm
+          ((fun τ => g.1 (place τ)), g.2))) y) := by
+  let K := CommAlgCat.of (CommRingCat.of ℂ) S
+  let T := (algSpec _).obj (op K)
+  let e : Γc T ≃ₐ[ℂ] S := GroupScheme.Corepresented.affineSectionsAlgEquiv K
+  let r := harrisSplitCoefficientRepresentation D C ρ b place
+  let g := harrisSplitAffinePointCoordinates (E := E) (n := n) K x
+  have hr : r.affineMatrix K x =
+      Matrix.GeneralLinearGroup.map e.toAlgHom.toRingHom (r.pointMatrix T x) := by
+    rw [r.pointMatrix_eq_affineMatrix]
+    symm
+    apply Units.ext
+    ext i j
+    change e (e.symm ((r.affineMatrix K x : Matrix (Fin m) (Fin m) S) i j)) = _
+    exact e.apply_symm_apply _
+  change (r.affineMatrix K x : Matrix (Fin m) (Fin m) S) *ᵥ (b.baseChange S).repr y = _
+  have hm : r.affineMatrix K x = splitCoefficientMatrix D C ρ b place S g := by
+    rw [hr]
+    dsimp only [r]
+    rw [GroupScheme.MatrixRepresentation.pointMatrix_apply, harrisSplitCoefficientRepresentation,
+      GroupScheme.comp_homOfPoints, splitCoefficientSchemePoints_coordinates]
+    exact (splitCoefficientMatrix_naturality D C ρ b place e.toAlgHom _).symm
+  rw [hm]
+  let f := (ρ.act S ((σ).towerPoints L S ((C.scalarGroupSplitting D.totallyRealBasis S).symm
+    ((fun τ => g.1 (place τ)), g.2)))).toLinearMap
+  change LinearMap.toMatrix (b.baseChange S) (b.baseChange S) f *ᵥ
+    (b.baseChange S).repr y = (b.baseChange S).repr (f y)
+  exact LinearMap.toMatrix_mulVec_repr (b.baseChange S) (b.baseChange S) f y
+
 local notation "T₀" => Over.mk (𝟙 B)
 
 private def complexPointSections : Γc T₀ ≃ₐ[ℂ] ℂ :=

@@ -1,0 +1,5 @@
+# Harris stage transport in associated coefficient coordinates
+
+Fix a representable Harris CM Weil tower with its relative dual scheme existence and geometry and geometric coarse rigidity inputs at every small level. The coefficients come from a finite-dimensional algebraic representation over a number field at a rational finite place. Choose a complex embedding for the complex tower, a scaled level arrow, and a torsion stage. The coefficient comparison uses étaleness of the original, geometric, and complex scheme maps.
+
+The original transport datum gives a common finite cover and a coefficient morphism in the corresponding frames. Base change to the geometric tower and the canonical isomorphisms of its endpoint covers give the geometric datum. Further base change to the complex tower gives the complex datum. Its sheaf map identifies with the fixed-stage arrow of the actual complex diagram under the associated coefficient system isomorphisms. The proof uses the transport base-change identity at both squares and the endpoint cover isomorphism identity at the geometric step.

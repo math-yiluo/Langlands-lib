@@ -7,6 +7,7 @@ import Langlands.Shimura.PEL.HarrisKottwitzComponentCount
 import Langlands.Shimura.PEL.HarrisNonEllipticDeformation
 import Langlands.Shimura.PEL.HarrisPacketRankTwoChart
 import Langlands.Shimura.PEL.HarrisPacketRankTwoWeights
+import Langlands.Shimura.PEL.HarrisPacketSummandRealization
 import Langlands.Representation.Archimedean.CompactFiniteDerivativeClosure
 import Langlands.Representation.Unitary.IrreducibleIntertwining
 import Mathlib.Analysis.Calculus.MeanValue
@@ -279,11 +280,10 @@ private theorem closure_invariant_multiplierPositive (S : Submodule ℂ V)
   rw [← scalarPoint_mul_normalized σ g, map_mul, mul_apply_eq_comp, hz]
   exact Submodule.smul_mem _ _ h
 
-include hχ in
-private theorem eq_top_of_closure_invariant (S : Submodule ℂ V)
-    (hS : PlaceComponent.IsStable P.compactAction P.lie S) (hne : S ≠ ⊥)
+private theorem closure_eq_top_of_invariant (S : Submodule ℂ V) (hne : S ≠ ⊥)
     (hinv : ∀ (g : G), ∀ x ∈ (carrier P S).topologicalClosure,
-      P.action g x ∈ (carrier P S).topologicalClosure) : S = ⊤ := by
+      P.action g x ∈ (carrier P S).topologicalClosure) :
+    (carrier P S).topologicalClosure = ⊤ := by
   rcases P.irreducible.2 _ (carrier P S).isClosed_topologicalClosure hinv with h | h
   · exfalso
     apply hne
@@ -292,8 +292,7 @@ private theorem eq_top_of_closure_invariant (S : Submodule ℂ V)
     have hc := (carrier P S).le_topologicalClosure ((mem_carrier P S x).2 hx)
     rw [h, Submodule.mem_bot] at hc
     exact (Submodule.mem_bot ℂ).mpr (Subtype.ext hc)
-  · rw [_root_.eq_top_iff]
-    exact fun x _ => finite_mem_of_mem_closure P hχ S hS x (by rw [h]; exact Submodule.mem_top)
+  · exact h
 
 private theorem irreducible_of_equiv
     {K M N L : Type*} [Group K] [AddCommGroup M] [Module ℂ M]
@@ -342,6 +341,18 @@ private theorem exists_irreducible_stable :
   · exact fun X x => Subtype.ext (hfL X x)
 
 include hχ hU in
+/-- When all multipliers are positive, an irreducible stable compact-finite
+summand has the entire Hilbert space as its closure. -/
+theorem harrisPositivePacketSummand (hr : 3 ≤ n ∨ ∃ τ, τ ≠ C.distinguished) :
+    ∃ (S : Submodule ℂ V) (hS : PlaceComponent.IsStable P.compactAction P.lie S),
+      IsIrreducibleGKModule (restrictCompactAction P.compactAction S hS.1)
+        (restrictLieAction P.lie S hS.2) ∧ harrisSummandClosure P S = ⊤ := by
+  obtain ⟨S, hS, hSirr⟩ := exists_irreducible_stable P hχ hU
+  have hne : S ≠ ⊥ := Submodule.nontrivial_iff_ne_bot.mp hSirr.1
+  refine ⟨S, hS, hSirr, closure_eq_top_of_invariant P S hne fun g => ?_⟩
+  exact closure_invariant_multiplierPositive P hχ hU S hS g (D.realMultiplier_positive C hr g)
+
+include hχ hU in
 private theorem decompose_positive_case (hr : 3 ≤ n ∨ ∃ τ, τ ≠ C.distinguished) :
     ∃ (S : Fin (componentCount σ) → Submodule ℂ V)
       (hK : ∀ j (k : K∞), ∀ x ∈ S j, P.compactAction k x ∈ S j)
@@ -349,10 +360,13 @@ private theorem decompose_positive_case (hr : 3 ≤ n ∨ ∃ τ, τ ≠ C.disti
       DirectSum.IsInternal S ∧
         ∀ j, IsIrreducibleGKModule (restrictCompactAction P.compactAction (S j) (hK j))
           (restrictLieAction P.lie (S j) (hL j)) := by
-  obtain ⟨S, hS, hSirr⟩ := exists_irreducible_stable P hχ hU
-  have hne : S ≠ ⊥ := Submodule.nontrivial_iff_ne_bot.mp hSirr.1
-  have ht := eq_top_of_closure_invariant P hχ S hS hne fun g =>
-    closure_invariant_multiplierPositive P hχ hU S hS g (D.realMultiplier_positive C hr g)
+  obtain ⟨S, hS, hSirr, hClosure⟩ := harrisPositivePacketSummand P hχ hU hr
+  have ht : S = ⊤ := by
+    rw [_root_.eq_top_iff]
+    exact fun x _ => finite_mem_of_mem_closure P hχ S hS x (by
+      change x.val ∈ harrisSummandClosure P S
+      rw [hClosure]
+      exact Submodule.mem_top)
   rw [harrisKottwitzComponentCount D C hr]
   refine ⟨fun _ => S, fun _ => hS.1, fun _ => hS.2, ?_, fun _ => hSirr⟩
   exact DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top
@@ -807,20 +821,33 @@ private theorem le_stable_of_mem_irreducible (S W : Submodule ℂ V₂)
     exact Submodule.mem_top
   exact hm
 
+/-- The two rank-two summands occupy opposite Cartan weight signs. Their
+Hilbert closures are orthogonal complements and are exchanged by the swap. -/
+abbrev HarrisRankTwoSwappedSummandsStatement
+    (P₂ : RealRepresentation.{u,v,w,h} D₂ C₂)
+    (hone : ∀ τ : E →+* ℝ, τ = C₂.distinguished) : Prop :=
+  let positive := weightSpan (P₂.lie (cartan D₂ C₂)) (0 < ·)
+  let negative := weightSpan (P₂.lie (cartan D₂ C₂)) (· < 0)
+  ∃ (S : Fin 2 → Submodule ℂ P₂.finitePart.toSubmodule)
+    (hK : ∀ j (k : K₂), ∀ x ∈ S j, P₂.compactAction k x ∈ S j)
+    (hL : ∀ j (X : 𝔤₂), ∀ x ∈ S j, P₂.lie X x ∈ S j),
+    DirectSum.IsInternal S ∧
+      (∀ j, IsIrreducibleGKModule (restrictCompactAction P₂.compactAction (S j) (hK j))
+        (restrictLieAction P₂.lie (S j) (hL j))) ∧
+      ((S 0 ≤ positive ∧ S 1 ≤ negative) ∨ (S 0 ≤ negative ∧ S 1 ≤ positive)) ∧
+      harrisSummandClosure P₂ (S 1) = (harrisSummandClosure P₂ (S 0))ᗮ ∧
+      ∀ x : P₂.Space, P₂.action (swapPoint D₂ C₂ hone) x ∈ harrisSummandClosure P₂ (S 1) ↔
+        x ∈ harrisSummandClosure P₂ (S 0)
+
 include hone in
-private theorem decompose_rankTwo_case
+theorem harrisRankTwoSwappedSummands
     {χ₂ : Subgroup.center G₂ →* ℂˣ} (hχ₂ : HasCentralCharacter σ₂ P₂.linearAction χ₂)
     {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
     {W : Type a} [AddCommGroup W] [Module L W]
     (ρ : (AlgebraInvolution.baseChange σ₂ L).AlgebraicRepresentation W)
     (hρ : IsIrreducibleCoefficient D₂ ρ) (hinf : HasDualInfinitesimalCharacter D₂ C₂ ρ P₂)
     {μ : Measure G₁₂} (hμ : μ.IsHaarMeasure) (hdisc : P₂.IsDiscreteSeries μ) :
-    ∃ (S : Fin 2 → Submodule ℂ V₂)
-      (hK : ∀ j (k : K₂), ∀ x ∈ S j, P₂.compactAction k x ∈ S j)
-      (hL : ∀ j (X : 𝔤₂), ∀ x ∈ S j, P₂.lie X x ∈ S j),
-      DirectSum.IsInternal S ∧
-        ∀ j, IsIrreducibleGKModule (restrictCompactAction P₂.compactAction (S j) (hK j))
-          (restrictLieAction P₂.lie (S j) (hL j)) := by
+    HarrisRankTwoSwappedSummandsStatement P₂ hone := by
   obtain ⟨c, hc, hcas⟩ := casimir_scalar P₂ hone ρ hρ hinf
   have hH := cartan_symmetric P₂ hone hdisc.1
   obtain ⟨hPos, hNeg⟩ := sign_spans_stable P₂ hone hdisc.1 hc hcas
@@ -833,21 +860,27 @@ private theorem decompose_rankTwo_case
       (by simpa only [Complex.ofReal_zero, zero_smul] using hr))
   let T := S.map Q
   have hT := swap_image_stable P₂ hone S hS
-  have hdis : Disjoint S T := by
-    have hPN : Disjoint Pos Neg := disjoint_weightSpan hH fun r hp hn => (lt_asymm hp hn)
+  have hSigns : (S ≤ Pos ∧ T ≤ Neg) ∨ (S ≤ Neg ∧ T ≤ Pos) := by
     rcases lt_or_gt_of_ne hrne with hn | hp
     · have hSneg := le_stable_of_mem_irreducible P₂ S Neg hS hSirr hNeg hx
         (mem_weightSpan hn hr) hxne
       have hTpos : T ≤ Pos := by
         rintro _ ⟨y, hy, rfl⟩
         exact swap_weightSpan P₂ hone (fun _ h => neg_pos.mpr h) y (hSneg hy)
-      exact hPN.symm.mono hSneg hTpos
+      exact Or.inr ⟨hSneg, hTpos⟩
     · have hSpos := le_stable_of_mem_irreducible P₂ S Pos hS hSirr hPos hx
         (mem_weightSpan hp hr) hxne
       have hTneg : T ≤ Neg := by
         rintro _ ⟨y, hy, rfl⟩
         exact swap_weightSpan P₂ hone (fun _ h => neg_neg_of_pos h) y (hSpos hy)
-      exact hPN.mono hSpos hTneg
+      exact Or.inl ⟨hSpos, hTneg⟩
+  have horth : T ≤ Sᗮ := by
+    rcases hSigns with ⟨hSpos, hTneg⟩ | ⟨hSneg, hTpos⟩
+    · exact hTneg.trans ((weightSpan_le_orthogonal hH fun _ hn hp => lt_asymm hn hp).trans
+        (Submodule.orthogonal_le hSpos))
+    · exact hTpos.trans ((weightSpan_le_orthogonal hH fun _ hp hn => lt_asymm hp hn).trans
+        (Submodule.orthogonal_le hSneg))
+  have hdis := S.orthogonal_disjoint.mono_right horth
   have hsup {R : Module.End ℂ V₂}
       (hRS : ∀ y ∈ S, R y ∈ S) (hRT : ∀ y ∈ T, R y ∈ T) :
       ∀ y ∈ S ⊔ T, R y ∈ S ⊔ T := by
@@ -865,8 +898,8 @@ private theorem decompose_rankTwo_case
     obtain ⟨z, hz, _, ⟨w, hw, rfl⟩, rfl⟩ := Submodule.mem_sup.mp hy
     rw [map_add, swap_involutive P₂ hone w]
     exact Submodule.mem_sup.mpr ⟨w, hw, Q z, Submodule.mem_map_of_mem hz, add_comm _ _⟩
-  have htop : S ⊔ T = ⊤ := by
-    apply eq_top_of_closure_invariant P₂ hχ₂ _ hstable
+  have hclosure : (carrier P₂ (S ⊔ T)).topologicalClosure = ⊤ := by
+    apply closure_eq_top_of_invariant P₂
     · intro he
       exact hne (le_antisymm (he ▸ le_sup_left) bot_le)
     · intro g y hy
@@ -879,12 +912,48 @@ private theorem decompose_rankTwo_case
           rw [← mul_apply_eq_comp, ← map_mul, mul_assoc, swap_sq hone, mul_one]
         rw [← he]
         exact closure_invariant_multiplierPositive P₂ hχ₂ hdisc.1 _ hstable _ hgs _ (hswap y hy)
+  have htop : S ⊔ T = ⊤ := by
+    apply top_unique
+    intro x _
+    exact finite_mem_of_mem_closure P₂ hχ₂ _ hstable x
+      (by rw [hclosure]; exact Submodule.mem_top)
+  let W₀ := harrisSummandClosure P₂ S
+  let W₁ := harrisSummandClosure P₂ T
+  have hle : W₁ ≤ W₀ᗮ := by
+    change (carrier P₂ T).topologicalClosure ≤ (carrier P₂ S).topologicalClosureᗮ
+    rw [Submodule.orthogonal_closure]
+    apply Submodule.topologicalClosure_minimal _ ?_ (Submodule.isClosed_orthogonal _)
+    rintro _ ⟨y, hy, rfl⟩
+    rintro _ ⟨z, hz, rfl⟩
+    exact S.inner_right_of_mem_orthogonal hz (horth hy)
+  have hboth : W₁ᗮ ⊓ W₀ᗮ = ⊥ := by
+    have hcar : carrier P₂ (S ⊔ T) = carrier P₂ S ⊔ carrier P₂ T := Submodule.map_sup _ _ _
+    change (carrier P₂ T).topologicalClosureᗮ ⊓ (carrier P₂ S).topologicalClosureᗮ = ⊥
+    rw [Submodule.orthogonal_closure, Submodule.orthogonal_closure, inf_comm,
+      Submodule.inf_orthogonal, ← hcar, ← Submodule.orthogonal_closure, hclosure,
+      Submodule.top_orthogonal_eq_bot]
+  let : CompleteSpace W₁ := (carrier P₂ T).isClosed_topologicalClosure.completeSpace_coe
+  have hW : W₁ = W₀ᗮ := by
+    simpa only [hboth, sup_bot_eq] using Submodule.sup_orthogonal_inf_of_hasOrthogonalProjection hle
+  have hswapS (x : P₂.Space) (hx : x ∈ W₀) : P₂.action s x ∈ W₁ := by
+    apply map_mem_closure (P₂.action s).continuous hx
+    rintro _ ⟨y, hy, rfl⟩
+    exact (mem_carrier P₂ T (Q y)).mpr (Submodule.mem_map_of_mem hy)
+  have hswapT (x : P₂.Space) (hx : x ∈ W₁) : P₂.action s x ∈ W₀ := by
+    apply map_mem_closure (P₂.action s).continuous hx
+    rintro _ ⟨_, ⟨y, hy, rfl⟩, rfl⟩
+    exact (mem_carrier P₂ S (Q (Q y))).mpr ((swap_involutive P₂ hone y).symm ▸ hy)
+  have hswapW (x : P₂.Space) : P₂.action s x ∈ W₁ ↔ x ∈ W₀ := by
+    refine ⟨fun hx => ?_, hswapS x⟩
+    have h := hswapT (P₂.action s x) hx
+    rw [← mul_apply_eq_comp, ← map_mul, swap_sq hone, map_one, one_apply_eq_self] at h
+    exact h
   let summands : Fin 2 → Submodule ℂ V₂ := ![S, T]
   have hSummands (j : Fin 2) : PlaceComponent.IsStable P₂.compactAction P₂.lie (summands j) := by
     fin_cases j
     · exact hS
     · exact hT
-  refine ⟨summands, fun j => (hSummands j).1, fun j => (hSummands j).2, ?_, ?_⟩
+  refine ⟨summands, fun j => (hSummands j).1, fun j => (hSummands j).2, ?_, ?_, hSigns, hW, hswapW⟩
   · have hset : (Set.univ : Set (Fin 2)) = {0, 1} := by
       ext j
       fin_cases j <;> simp
@@ -1018,6 +1087,7 @@ theorem harrisPacketDecomposition
       fun τ => not_not.mp (fun h => hr (Or.inr ⟨τ, h⟩))
     subst n
     rw [rankTwo_component_count hone]
-    exact decompose_rankTwo_case P hone hχ ρ hρ hinf hμ hdisc
+    obtain ⟨S, hK, hL, hsum, hirr, _⟩ := harrisRankTwoSwappedSummands P hone hχ ρ hρ hinf hμ hdisc
+    exact ⟨S, hK, hL, hsum, hirr⟩
 
 end Langlands.Shimura.KottwitzReal

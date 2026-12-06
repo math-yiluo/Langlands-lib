@@ -28,7 +28,7 @@ invariance to all positive-multiplier elements.
 If the rank is at least three or there is a second real place, every
 multiplier is positive and `harrisKottwitzComponentCount` gives one
 component. Hilbert irreducibility forces the closure of \(S\) to be the
-whole space. Recovery of the finite vectors then gives the one-summand
+whole space, as recorded by `harrisPositivePacketSummand`. Recovery of the finite vectors then gives the one-summand
 decomposition.
 
 In rank two with a single real place, the dual infinitesimal character
@@ -64,6 +64,12 @@ Lie actions, so its image \(T\) of \(S\) is irreducible and disjoint
 from \(S\). The closure of \(S+T\) is invariant under the involution as
 well as the positive-multiplier group. Hilbert irreducibility and
 recovery of finite vectors now give \(S\oplus T\) as the entire finite part.
+
+`harrisRankTwoSwappedSummands` retains both Cartan weight signs and identifies
+the Hilbert closures. Orthogonality of the opposite weight spans passes to
+the closures. The dense sum of \(S\) and \(T\) then makes those closures
+orthogonal complements. Continuity and involutivity of the swap extend
+its exchange of \(S\) and \(T\) to their closures.
 
 For the index in this case, central real points have scalar matrices
 and their multipliers are positive. Positivity therefore defines

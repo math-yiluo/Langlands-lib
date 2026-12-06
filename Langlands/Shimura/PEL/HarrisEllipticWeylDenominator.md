@@ -17,6 +17,11 @@ determinants gives this formula. Since the sign is its own reciprocal,
 to sum signature-subgroup alternants divided by the respective denominators.
 The result is the full Weyl alternant divided by \(\Delta(x)\).
 
+`harrisFullWeylAlternant_pullback` gives the change of the full alternant
+when its function is precomposed by an inverse permutation on each block.
+Left multiplication by this family reindexes the sum and multiplies it
+by the product of the signs.
+
 This is the type-A denominator calculation for the comparison of the
 discrete-series and algebraic characters in the proof of Lemma 3.1 of
 Kottwitz, [*On the \(\lambda\)-adic representations associated to some simple

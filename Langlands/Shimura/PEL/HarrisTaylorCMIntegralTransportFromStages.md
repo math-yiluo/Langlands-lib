@@ -1,0 +1,5 @@
+# Integral Harris coefficient transport from its torsion projections
+
+For a scaled transporter, the direct-image morphism of the integral coefficient limits projects to the direct-image morphism of each topological torsion stage. The integral Betti transporter acts on each labelled open by precomposition along the quotient map on representatives and multiplication by the scale factor. The uniformization square identifies the preimage on a copy with the corresponding copy of the preimage.
+
+The finite-stage section identity compares the transported reduction of an integral section with the reduction of its transported Betti section. Assuming this identity, adic separatedness, as encoded in the section limit equivalence, identifies the integral coefficient map in every copy. Projection to a completed coefficient component then commutes with the integral transporter, giving the integral-to-completed coefficient square used in the scaled comparison. This implication uses complex uniformization and the finite-stage section identity.

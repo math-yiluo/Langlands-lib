@@ -277,3 +277,5 @@ a particular group \(E\).
 - `doubleTwistComul_ofFibre_of_mem` keeps, for each \(e_1\), only the summand
   \(e_2 = e_1^{-1} e\) (`Finset.sum_eq_single`; the others vanish by
   `evalFibre_ofFibre_of_ne`) and applies `weightScale_of_mem` and linearity.
+
+The normalization lemmas `DoubleTwistDatum.τ_zero_zero` and `DoubleTwistDatum.σ_zero` give the unit value of the twists at zero. The first uses the normalized cocycle law. The second uses compatibility at zero in both weights.

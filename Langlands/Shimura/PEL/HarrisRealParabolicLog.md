@@ -1,0 +1,5 @@
+# The unipotent logarithm of the real parabolic projection kernel
+
+The kernel of the real parabolic projection has multiplier one and identity at each nondistinguished place. By `HarrisWittParabolicKernelStatement`, its distinguished Witt block differs from the identity by a positive matrix for the weights \(1,0,-1\). Every factor in a nonzero product of positive matrix entries strictly lowers the weight from its row to its column. There is no chain of three such steps, so for a kernel point \(g=1+T\) the cube of \(T\) is zero.
+
+The polynomial \(Y=T-\tfrac12 T^2\) is the logarithm of \(g\). The inverse is \(1-T+T^2\), which is also the involution image at multiplier one. Substitution gives \(Y+\tau(Y)=0\), so \(Y\) belongs to the real similitude Lie algebra. The exponential series terminates in degree two and has value \(g\). The logarithm has positive Witt support and all other blocks vanish. `HarrisRealParabolicKernelLogStatement` gives these properties for the actual Harris real points.

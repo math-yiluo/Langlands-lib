@@ -81,6 +81,22 @@ structure DoubleTwistDatum where
 
 end Datum
 
+namespace DoubleTwistDatum
+
+variable {R : Type u} [CommRing R] {M : Type v} [AddMonoid M] {E : Type x} [Group E]
+
+/-- The normalization of the cocycle `τ_e` gives `τ_e(0, 0) = 1`. -/
+theorem τ_zero_zero (D : DoubleTwistDatum R M E) (e : E) : D.τ e 0 0 = 1 :=
+  Units.ext ((D.isSymmetricCocycle_τ e).zero_left 0)
+
+/-- The compatibility at `a = b = 0` gives `σ_0(e₁, e₂) = σ_0(e₁, e₂)²`, so `σ_0 = 1`. -/
+theorem σ_zero (D : DoubleTwistDatum R M E) (e₁ e₂ : E) : D.σ 0 e₁ e₂ = 1 := by
+  have h := D.compat 0 0 e₁ e₂
+  rw [D.τ_zero_zero, D.τ_zero_zero, D.τ_zero_zero, add_zero, mul_one, mul_one, mul_one] at h
+  exact mul_left_cancel (h.symm.trans (mul_one _).symm)
+
+end DoubleTwistDatum
+
 section AntipodeScalar
 
 variable {E : Type x} [AddGroup M] [Group E]

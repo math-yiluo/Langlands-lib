@@ -26,7 +26,7 @@ open Langlands.LinearLieGroup
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable {n : ℕ} {I : Type} [Fintype I] [DecidableEq I] {d : I}
+variable {n : ℕ} {I : Type*} [Fintype I] [DecidableEq I] {d : I}
 
 local notation "M" => (I → Matrix (Fin n) (Fin n) ℂ)
 local notation "G" => HarrisUnitaryGroup n I d

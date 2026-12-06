@@ -103,7 +103,8 @@ private theorem normalized_charpoly_separable {γ : G} (hγ : IsRegularSemisimpl
   · exact mul_right_injective₀ hz
 
 omit C [IsScalarTower E F A] in
-private theorem multiplier_normalized_eq_one {γ : G} (h : 0 < (multiplier σ γ : ℝ)) :
+/-- A positive-multiplier point normalizes to multiplier one. -/
+theorem multiplier_normalized_eq_one {γ : G} (h : 0 < (multiplier σ γ : ℝ)) :
     multiplier σ (normalized σ γ).val = 1 := by
   change multiplier σ ((scalarPoint σ (scale σ γ))⁻¹ * γ) = 1
   rw [map_mul, map_inv, multiplier_scalarPoint]
@@ -112,7 +113,8 @@ private theorem multiplier_normalized_eq_one {γ : G} (h : 0 < (multiplier σ γ
   change ((Real.sqrt |(multiplier σ γ : ℝ)|) ^ 2)⁻¹ * (multiplier σ γ : ℝ) = 1
   rw [Real.sq_sqrt (abs_nonneg _), abs_of_pos h, inv_mul_cancel₀ (multiplier σ γ).ne_zero]
 
-private theorem multiplier_pos_of_isElliptic {γ : G} (h : IsElliptic D C γ) :
+/-- Real ellipticity forces the multiplier to be positive. -/
+theorem multiplier_pos_of_isElliptic {γ : G} (h : IsElliptic D C γ) :
     0 < (multiplier σ γ : ℝ) := by
   let A₀ := pointMatrices D C γ C.distinguished
   obtain ⟨z, hz⟩ := IsAlgClosed.exists_root A₀.charpoly (by

@@ -1,6 +1,6 @@
 import Langlands.Shimura.PEL.HarrisKottwitzWeylQuotient
 import Langlands.Shimura.Unitary.SignatureTorusWeyl
-import Mathlib.Algebra.Group.Pi.Units
+import Mathlib.Topology.Algebra.Group.Units
 
 /-! # The real torus normalizer in the Harris signature product -/
 
@@ -29,7 +29,8 @@ private theorem mem_normalizer_pi_iff {I : Type*} [DecidableEq I]
     simp only [Subgroup.mem_pi, Set.mem_univ, true_implies]
     exact forall_congr' fun i => hg i (t i)
 
-private abbrev harrisPositiveRank (n : ℕ) {I : Type*} [DecidableEq I] (d i : I) : ℕ :=
+/-- The positive rank of the Harris signature at `i`. -/
+abbrev harrisPositiveRank (n : ℕ) {I : Type*} [DecidableEq I] (d i : I) : ℕ :=
   if i = d then n - 1 else n
 
 variable {I : Type*} [DecidableEq I] (n : ℕ) (d : I)
@@ -41,7 +42,8 @@ local notation "σ" => harrisArchimedeanInvolution n I d
 local notation "T" i => signatureDiagonalTorus n (rankAt i)
 local notation "N" i => Subgroup.normalizer (T i : Set (U i))
 
-private def harrisSignatureProductEquiv : (σ).unitary ≃* (∀ i : I, U i) where
+/-- The Harris unitary group as a topological product of its signature factors. -/
+def harrisSignatureProductEquiv : (σ).unitary ≃ₜ* (∀ i : I, U i) where
   toFun g i := ⟨MulEquiv.piUnits (g : (I → M)ˣ) i,
     ((signatureAdjoint n (rankAt i)).mem_unitary_iff _).mpr
       (congrFun (((σ).mem_unitary_iff _).mp g.property) i)⟩
@@ -51,6 +53,16 @@ private def harrisSignatureProductEquiv : (σ).unitary ≃* (∀ i : I, U i) whe
   left_inv g := Subtype.ext (MulEquiv.piUnits.left_inv (g : (I → M)ˣ))
   right_inv _ := funext fun _ => Subtype.ext rfl
   map_mul' _ _ := funext fun _ => Subtype.ext rfl
+  continuous_toFun := continuous_pi fun i =>
+    (((continuous_apply i).comp
+      (ContinuousMulEquiv.piUnits : (I → M)ˣ ≃ₜ* (I → Mˣ)).continuous).comp
+        continuous_subtype_val).subtype_mk _
+  continuous_invFun :=
+    ((ContinuousMulEquiv.piUnits : (I → M)ˣ ≃ₜ* (I → Mˣ)).symm.continuous.comp
+      (continuous_pi fun i => continuous_subtype_val.comp (continuous_apply i))).subtype_mk _
+
+@[simp] theorem harrisSignatureProductEquiv_symm_matrix (g : ∀ i : I, U i) (j : I) :
+    ((harrisSignatureProductEquiv n d).symm g).val.val j = (g j).val.val := rfl
 
 private abbrev harrisProductDiagonalTorus : Subgroup (∀ i : I, U i) :=
   Subgroup.pi Set.univ fun i => T i
@@ -74,7 +86,7 @@ private def harrisDiagonalNormalizerEquiv : N∞ ≃* (∀ i : I, N i) where
     (mem_harrisDiagonalTorus_normalizer_iff n d g.val).mp g.property i⟩
   invFun g := ⟨(harrisSignatureProductEquiv n d).symm (fun i => (g i).val), by
     apply (mem_harrisDiagonalTorus_normalizer_iff n d _).mpr
-    rw [MulEquiv.apply_symm_apply]
+    rw [(harrisSignatureProductEquiv n d).apply_symm_apply]
     exact fun i => (g i).property⟩
   left_inv g := Subtype.ext ((harrisSignatureProductEquiv n d).symm_apply_apply g.val)
   right_inv g := by

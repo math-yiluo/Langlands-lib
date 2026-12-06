@@ -195,18 +195,20 @@ theorem mapsTo_weightSpan {R : Module.End ℂ V} {p q : ℝ → Prop}
   change weightSpan H p ≤ (weightSpan H q).comap R
   exact iSup_le fun r x hx => h r.val r.property x (Module.End.mem_eigenspace_iff.mp hx)
 
+theorem weightSpan_le_orthogonal (hH : H.IsSymmetric) {p q : ℝ → Prop}
+    (hpq : ∀ r : ℝ, p r → ¬ q r) : weightSpan H p ≤ (weightSpan H q)ᗮ := by
+  unfold weightSpan
+  rw [← Submodule.iInf_orthogonal]
+  refine le_iInf fun s => iSup_le fun r x hx y hy => ?_
+  have hne : (s.val : ℂ) ≠ (r.val : ℂ) := by
+    intro he
+    have he' := Complex.ofReal_injective he
+    exact hpq r.val r.property (he' ▸ s.property)
+  exact hH.orthogonalFamily_eigenspaces hne ⟨y, hy⟩ ⟨x, hx⟩
+
 theorem disjoint_weightSpan (hH : H.IsSymmetric) {p q : ℝ → Prop}
-    (hpq : ∀ r : ℝ, p r → ¬ q r) : Disjoint (weightSpan H p) (weightSpan H q) := by
-  have hle : weightSpan H p ≤ (weightSpan H q)ᗮ := by
-    unfold weightSpan
-    rw [← Submodule.iInf_orthogonal]
-    refine le_iInf fun s => iSup_le fun r x hx y hy => ?_
-    have hne : (s.val : ℂ) ≠ (r.val : ℂ) := by
-      intro he
-      have he' := Complex.ofReal_injective he
-      exact hpq r.val r.property (he' ▸ s.property)
-    exact hH.orthogonalFamily_eigenspaces hne ⟨y, hy⟩ ⟨x, hx⟩
-  exact ((weightSpan H q).orthogonal_disjoint.mono_right hle).symm
+    (hpq : ∀ r : ℝ, p r → ¬ q r) : Disjoint (weightSpan H p) (weightSpan H q) :=
+  ((weightSpan H q).orthogonal_disjoint.mono_right (weightSpan_le_orthogonal hH hpq)).symm
 
 /-- A nonzero finite-dimensional invariant subspace of a symmetric Cartan
 operator contains a nonzero real-weight vector. -/

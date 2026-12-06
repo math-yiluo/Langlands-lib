@@ -1,0 +1,5 @@
+# Finite-dimensional coefficients for the Harris polynomial model
+
+For a simple finite-dimensional Harris Levi representation \(E\) equipped with its continuous middle compact action and differential, `exists_harrisPolynomialCoefficient` constructs a finite-dimensional representation \(F\) of the ambient Lie algebra and the positive compact group. The resulting linear map \(F\to E\) kills the positive Lie images, satisfies Levi equivariance with the stated scalar correction, and has a middle-compact-equivariant section.
+
+The construction tensors an ambient matrix model with \(E\), with the latter factor carrying the outside Lie action. Projection to the middle tensor quotient followed by the averaged map gives a nonzero map to \(E\). The Levi block decomposition determines its two line corrections, which are supplied by the scalar polynomial parameters. The middle action and the outside action already intertwine, so the image is Levi stable and equals \(E\) by simplicity. The restricted differential on the middle compact group gives group equivariance, and Haar averaging produces the section.

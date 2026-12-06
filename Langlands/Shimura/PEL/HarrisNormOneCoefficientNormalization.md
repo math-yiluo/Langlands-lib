@@ -11,9 +11,11 @@ on the full real centre. Essential discreteness for \(\mu\) supplies
 unitarity on \(G_1\) and square integrability of the \(K_\infty\)-finite
 coefficients. [Kottwitz, *On the λ-adic representations associated to some simple Shimura varieties*, p. 659](https://doi.org/10.1007/BF02100620)
 
-With the central character and unitarity, `RealRepresentation.nontrivial_finitePart`
-gives a nonzero \(K_\infty\)-finite vector. Scale it to a unit vector \(v\).
-To extend the coefficient pairing to arbitrary Hilbert space vectors, form
+The theorem `harrisNormOneUnitVectorCoefficientNormalization` accepts any unit
+vector \(v\) in the \(K_\infty\)-finite part. For the existence theorem,
+`RealRepresentation.nontrivial_finitePart` gives a nonzero finite vector under
+the central character and unitarity hypotheses, and rescaling gives a unit
+vector. To extend the coefficient pairing to arbitrary Hilbert space vectors, form
 the graph of the map \(x\mapsto(g\mapsto\langle P(g)v,x\rangle)\) in the Hilbert
 sum of the representation space and \(L^2(G_1,\mu)\). The graph consists of
 pairs satisfying the indicated equality almost everywhere. It is closed
@@ -43,3 +45,7 @@ d\int_{G_1}\overline{\langle v,P(g^{-1})x\rangle}
 Unitarity identifies these inverse coefficients with the coefficient
 functions represented by \(T\). The module proves square integrability of
 each coefficient and integrability of each paired product.
+
+The theorem `RealRepresentation.exists_normOneInverseCoefficientMap` gives
+the bounded coefficient map and its left-translation equivariance for
+any compact-finite vector. The zero vector gives the zero map.

@@ -86,7 +86,8 @@ private theorem splitCovariance_comp_conj {χ : Subgroup.center G →* ℂˣ} (x
   rw [h]
   exact f.equivariant r _
 
-private def conjugateTest {χ : Subgroup.center G →* ℂˣ} (x : G₁)
+/-- Conjugate a test function by a point of the norm-one group. -/
+def conjugateTest {χ : Subgroup.center G →* ℂˣ} (x : G₁)
     (f : Langlands.Shimura.KottwitzReal.TestFunction σ χ) :
     Langlands.Shimura.KottwitzReal.TestFunction σ χ where
   toFun g := f.toFun (x.val⁻¹ * g * x.val)

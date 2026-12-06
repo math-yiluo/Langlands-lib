@@ -39,7 +39,8 @@ private theorem noncommProd_univ_fin_eq_list {k : ℕ} {G : Type*} [Monoid G] (f
       Finset.noncommProd_congr (List.toFinset_finRange k).symm (fun _ _ => rfl) h
     _ = _ := Finset.noncommProd_toFinset _ _ _ (List.nodup_finRange k)
 
-private theorem list_prod_mulSingle {k : ℕ} {G : Fin k → Type*} [∀ i, Monoid (G i)] (g : ∀ i, G i) :
+/-- The ordered product of the single-coordinate tuples is the tuple itself. -/
+theorem ordered_prod_mulSingle {k : ℕ} {G : Fin k → Type*} [∀ i, Monoid (G i)] (g : ∀ i, G i) :
     (List.ofFn fun i => Pi.mulSingle i (g i)).prod = g := by
   exact (noncommProd_univ_fin_eq_list (fun i => Pi.mulSingle i (g i))
     (fun i _ j _ _ => Pi.mulSingle_apply_commute g i j)).symm.trans
@@ -123,7 +124,7 @@ theorem coveredBlockProduct_mul_surjective : CoveredBlockProductStatement.{u, v}
         rw [hF, coe_coveredBlockProduct]
         let L := (coveredLeviRationalLift p B s hs).comp (B.leviEquiv K).toMonoidHom
         change (List.ofFn (L ∘ fun i => Pi.mulSingle i (g i))).prod = _
-        rw [← List.map_ofFn, ← map_list_prod L, list_prod_mulSingle]
+        rw [← List.map_ofFn, ← map_list_prod L, ordered_prod_mulSingle]
         exact congrArg (coveredLeviRationalLift p B s hs) ((B.leviEquiv K).apply_symm_apply γ)
       · intro x hx
         have hg := (mem_coveredLeviPowerSubgroup_iff x).mp hx
@@ -134,7 +135,7 @@ theorem coveredBlockProduct_mul_surjective : CoveredBlockProductStatement.{u, v}
           rw [hF, coe_coveredBlockProduct, map_list_prod, List.map_ofFn]
           change (List.ofFn fun i => coveredLeviCoordinates p B ((y i : coveredBlock p B i) :
             coveredLevi p B)).prod = _
-          simp only [coveredLeviCoordinates_coveredBlock, hy, list_prod_mulSingle]
+          simp only [coveredLeviCoordinates_coveredBlock, hy, ordered_prod_mulSingle]
         let z := x * (F a)⁻¹
         have hz : coveredLeviCoordinates p B z = 1 := by
           dsimp only [z]
