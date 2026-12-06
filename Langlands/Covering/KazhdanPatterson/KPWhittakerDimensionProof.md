@@ -31,7 +31,7 @@ modules `Langlands.Covering.KazhdanPatterson.KPTorusInductionRank`
 
 ## A Mackey computation with one surviving cell
 
-`coinvariants_smoothInduced_of_openCell` applies to a nonarchimedean,
+`smoothInducedSurvivingOrbitEquiv` applies to a nonarchimedean,
 locally compact, Hausdorff, sigma-compact group \(G\). Let \(P,U\) be
 closed subgroups with \(P\backslash G\) compact. Compact open subgroups
 of \(U\) form a basis at the identity (`hBasis`), and each element of
@@ -40,20 +40,18 @@ single compact subgroup of \(U\) (`hlim : IsLimitOfCompactSubgroups ⊤`,
 as in Bernstein and Zelevinsky §1.9(a), printed p. 445).
 
 Let \(\theta\) be a smooth complex character of \(U\) and \(\rho\) a smooth
-representation of \(P\) on a complex vector space \(V\). The theorem assumes
+representation of \(P\) on a complex vector space \(V\). The construction takes
 an ordering `s : OrderedDoubleCosets P U m` of the finitely many double cosets
-with open initial unions and an index \(j\) whose stabilizer is trivial
-(`hopen`). For each \(i\ne j\),
+with open initial unions and a selected index \(j\). For each \(i\ne j\),
 `hvanish` supplies an element \(x\) of the stabilizer
 `orbitStabilizer P U (s.representative i)` that acts trivially
 through \(\rho\) after `stabilizerToInducing` and satisfies
-\(\theta(x)\ne1\). The \((U,\theta)\)-coinvariants of
-`Induction.smoothInduced P ρ` are isomorphic to \(V\).
+\(\theta(x)\ne1\).
 
 Let \(A\) be \(\rho\) as a smooth representation and consider the
 restriction to \(U\) of the compact induction of \(A\), with the support
 filtration of `s` (`OrderedDoubleCosets.supportFiltration`). For a cell
-with representative \(w\), `closedSubgroupMackeyFiltration` identifies
+with representative \(w\), `supportGradedOrbitIsoOfExtension` identifies
 the graded piece with compact induction from `orbitStabilizer P U w`
 to \(U\) of the pullback of \(\rho\) along
 `stabilizerToInducing P U w`. The pullback sends \(x\) to
@@ -64,17 +62,31 @@ of the pullback for the restricted character. For \(i\ne j\) these
 vanish by `subsingleton_of_trivial_action` and `hvanish`. Since
 \(\theta\) has open kernel, it is locally constant
 (`isLocallyConstant_of_isOpen_ker`).
-`Jacquet.Localization.filtrationCollapse` uses compact containment
+`Jacquet.Localization.localizedSurvivingGradedEquiv` uses compact containment
 (`hlim`) and local constancy for exactness of twisted coinvariants and
 identifies the \(\theta\)-coinvariants of the whole representation with
-those of the \(j\)-th piece. On the trivial stabilizer of the \(j\)-th cell the
-character relations vanish (`relations_top_eq_bot_of_subsingleton`), so
-those coinvariants are \(V\). Finally, \(P\backslash G\) being compact,
+those of the \(j\)-th piece. Since \(P\backslash G\) is compact,
 `rawRestrictedCompactSmoothIso` identifies the restricted compact
 induction with the restriction of the smooth induction, and
 `representationEquiv` and `restrictionEquiv` (module
 `Langlands.Representation.Jacquet.LocalizationTransport`) transport the
 coinvariants.
+
+The resulting `SmoothInducedOrbitLocalization` contains this linear
+equivalence and the lifting property `lift_compact`. For a compactly
+induced function \(g\) on the selected orbit, orbit restriction
+surjectivity gives a lift \(f\) in the upper support step. Evaluating the
+restriction gives \(g(q)=f(w^{-1}q)\) for \(q\in U\). The formula for
+`localizedSurvivingGradedEquiv` on that step computes the class of \(f\)
+as the class of its graded projection. The graded orbit comparison
+sends this projection to \(g\), so the linear equivalence takes the
+class of \(f\) to the class of \(g\).
+
+`coinvariants_smoothInduced_of_openCell` adds the hypothesis that the
+selected stabilizer is trivial (`hopen`). Compact localization on the
+selected piece gives the character coinvariants of the stabilizer
+representation. Its character relations vanish by
+`relations_top_eq_bot_of_subsingleton`, so these coinvariants are \(V\).
 
 `trivialRadicalCharacter_covariance_apply_of_mem` records that for a
 closed decomposition \(P=MU\), elements of \(U\) act trivially through

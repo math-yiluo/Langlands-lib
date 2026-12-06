@@ -388,7 +388,8 @@ local notation "Eπ" => P₂.lie (raising D₂ C₂)
 local notation "Fπ" => P₂.lie (lowering D₂ C₂)
 
 include hone hU₂ in
-private theorem cartan_symmetric : (Hπ).IsSymmetric := by
+/-- The Cartan operator of the actual rank-two representation is symmetric. -/
+theorem cartan_symmetric : (Hπ).IsSymmetric := by
   intro x y
   have hs := skew_lie_of_mem_ker P₂ hU₂ (compactDirection D₂ C₂ hone) x y
   rw [compactDirection_tmul, map_smul] at hs
@@ -435,7 +436,9 @@ private theorem casimir_scalar {L : Type} [Field L] [Algebra ℚ L] [Algebra L �
   exact ⟨c, casimir_scalar_nonneg t _ hdual, (lift_casimir P₂.lie).symm.trans hπ⟩
 
 include hone in
-private theorem exists_weight_in_stable (hH : (Hπ).IsSymmetric)
+/-- A nonzero stable subspace contains a real Cartan weight vector, found
+in the finite-dimensional compact orbit span of a vector. -/
+theorem exists_weight_in_stable (hH : (Hπ).IsSymmetric)
     (S : Submodule ℂ V₂)
     (hS : PlaceComponent.IsStable P₂.compactAction P₂.lie S) (hne : S ≠ ⊥) :
     ∃ r : ℝ, ∃ x ∈ S, x ≠ 0 ∧ Hπ x = (r : ℂ) • x := by

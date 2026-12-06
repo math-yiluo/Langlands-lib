@@ -30,6 +30,17 @@ measures) at every point of some nonempty open set `U_i`. Then there are a finit
 that the operator of `f = a ⊗ finiteTest S F` on `L²` of the positive rational quotient is
 trace class, maps into the cuspidal subspace and has nonzero trace.
 
+`exists_globalTest_trace_ne_zero_of_kernels` is the same statement for archimedean kernels from a
+prescribed class. It takes in addition a predicate `P` on
+`ArchimedeanGL.SmoothCompactKernel K (r + 1)` such that for every `g₀ ∈ GL_{r+1}(K_∞)` some
+kernel in `P` has nonnegative real values everywhere and positive real part at `g₀`. Its
+conclusion additionally states `P a` for the archimedean kernel `a` of the global test. The proof
+below uses the archimedean kernel only through these two properties at the archimedean component
+of the rational element `γ` (step 2), so any such class can be used. For example, the archimedean
+factors can be required to be products of local tests matched under a transfer.
+`exists_globalTest_trace_ne_zero` is the case `P = True`, where the kernel comes from
+`exists_nonneg_kernel_pos`; its statement is unchanged.
+
 The proof follows Arthur–Clozel (1989), Chapter 1, proof of Lemma 6.5 (printed pp. 54–55), and
 Henniart–Lemaire (2011), II.6.7–II.6.9 (printed pp. 123–125).
 
@@ -39,7 +50,9 @@ Henniart–Lemaire (2011), II.6.7–II.6.9 (printed pp. 123–125).
 2. Let `S` contain the four places and every place where `γ` is not integral
    (`FiniteAdelicGL.eventually_localIntegral`). Away from `v₀, v₁, v₂` take characteristic
    functions of compact clopen neighbourhoods of `γ`, contained in the regular elliptic set at
-   `v₃`, and let `a` be nonnegative and positive at the archimedean component of `γ`.
+   `v₃`, and let `a` be a kernel from the given class (in `exists_globalTest_trace_ne_zero`, from
+   `exists_nonneg_kernel_pos`) that is nonnegative and positive at the archimedean component of
+   `γ`.
 3. `positiveAverageOrbitSupport` bounds the support of positive averages by a compact set of
    regular elliptic points at `v₃`. `ordinaryOrbitIsolation` shrinks the factor at `v₃` so that
    only the rational class of `γ` meets the support.

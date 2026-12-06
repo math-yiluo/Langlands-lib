@@ -65,8 +65,9 @@ private theorem CechCoefficientsExact.pi {W : Type w} [AddCommGroup W]
     funext σ i
     simpa only [cechDifferential, Finset.sum_apply, Pi.smul_apply] using congrFun (hb i) σ
 
-/-- The augmented ordered Čech complex of a convex open cover of a convex
-union is exact with coefficients in an arbitrary rational vector space. -/
+/-- For a convex open cover of a convex union and coefficients in an
+arbitrary rational vector space, the ordered Čech complex is exact in
+positive degrees and its degree-zero cocycles are constant cochains. -/
 def ConvexCoverCechRationalExactStatement : Prop :=
   ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {S : Type v} {U : S → Set E}, (∀ s, IsOpen (U s)) → (∀ s, Convex ℝ (U s)) →

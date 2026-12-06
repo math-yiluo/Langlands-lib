@@ -20,8 +20,12 @@ variable {F E B : Type u} [Field F] [NumberField F] [Field E] [Algebra F E]
   [Algebra.IsQuadraticExtension F E] [Algebra.IsSeparable F E]
   [Ring B] [Algebra E B] [Algebra F B] [IsScalarTower F E B]
 
-/-- A maximal subfield with involution extending the quadratic conjugation,
-embedded in the algebra with involution. -/
+/-- A finite field extension `P` of `E` with an `F`-linear involution extending
+the quadratic conjugation of `E`, and an `E`-algebra map `P → B` that
+intertwines this involution with `τ`, such that `[P : E]² = dim_E B`. When `B`
+is a finite-dimensional central simple `E`-algebra, the image of `P` is a
+maximal subfield of `B` by the centralizer dimension formula; for other
+algebras the degree condition alone does not force maximality. -/
 structure UnitaryMaximalSubfield (τ : FirstKindInvolution F B) where
   carrier : Type u
   [field : Field carrier]
@@ -39,8 +43,10 @@ structure UnitaryMaximalSubfield (τ : FirstKindInvolution F B) where
 attribute [instance] UnitaryMaximalSubfield.field UnitaryMaximalSubfield.algebra
   UnitaryMaximalSubfield.baseAlgebra UnitaryMaximalSubfield.tower UnitaryMaximalSubfield.finite
 
-/-- A unitary involution on a central simple algebra over a quadratic
-extension of number fields admits a stable maximal subfield. -/
+/-- Let `F` be a number field, `E/F` a separable quadratic extension and `B` a
+finite-dimensional central simple `E`-algebra with an `F`-linear involution `τ`
+restricting to the quadratic conjugation on `E`. Then `B` contains a maximal
+subfield stable under `τ`, in the form of a `UnitaryMaximalSubfield`. -/
 theorem nonempty_unitaryMaximalSubfield
     [FiniteDimensional E B] [Algebra.IsCentral E B] [IsSimpleRing B]
     (τ : FirstKindInvolution F B)

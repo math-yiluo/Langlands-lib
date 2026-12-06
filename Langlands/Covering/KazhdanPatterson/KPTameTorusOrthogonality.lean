@@ -93,6 +93,34 @@ theorem kpTameInducingSubgroup_eq_comap {r n : ℕ}
     (σ : CentralTwoCocycle (GeneralLinear r F) (rootsOfUnity n F)) (c : ℤ) :
     kpTameInducingSubgroup σ c = (kpTameDiagonalSubgroup n r c).comap (torusUnits σ) := rfl
 
+/-- A tame diagonal tuple has a common order modulo `n`, and this order is killed by
+`r - 1 + 2rc` modulo `n`. -/
+theorem mem_kpTameDiagonalSubgroup_iff_order {n r : ℕ} [NeZero n] (c : ℤ)
+    (t : Fin r → Fˣ) :
+    t ∈ kpTameDiagonalSubgroup n r c ↔
+      ∃ k : ℤ, (n : ℤ) ∣ ((r : ℤ) - 1 + 2 * r * c) * k ∧
+        ∀ j, (n : ℤ) ∣ (orderHom F (t j)).toAdd - k := by
+  let m := (r : ℤ) - 1 + 2 * r * c
+  let e := scalarCenterExponent n r c
+  change (∃ δ ∈ unitsAndPowers e, ∀ j, t j / δ ∈ unitsAndPowers n) ↔ _
+  constructor
+  · rintro ⟨δ, hδ, ht⟩
+    refine ⟨(orderHom F δ).toAdd,
+      (dvd_mul_iff_div_gcd_dvd n (NeZero.pos n) m _).mpr
+        ((mem_unitsAndPowers_iff e δ).mp hδ), ?_⟩
+    intro j
+    simpa only [map_div, toAdd_div] using (mem_unitsAndPowers_iff n (t j / δ)).mp (ht j)
+  · rintro ⟨k, hk, ht⟩
+    let δ := localUniformizer F ^ k
+    have hδ : (orderHom F δ).toAdd = k := by
+      simp only [δ, map_zpow, orderHom_localUniformizer, toAdd_zpow, toAdd_ofAdd,
+        zsmul_eq_mul, mul_one, Int.cast_id]
+    refine ⟨δ, (mem_unitsAndPowers_iff e δ).mpr ?_, fun j =>
+      (mem_unitsAndPowers_iff n (t j / δ)).mpr ?_⟩
+    · rw [hδ]
+      exact (dvd_mul_iff_div_gcd_dvd n (NeZero.pos n) m k).mp hk
+    · simpa only [map_div, toAdd_div, hδ] using ht j
+
 variable {n : ℕ} [NeZero n] (hζ : (primitiveRoots n F).Nonempty)
   (H : Fˣ →* Fˣ →* rootsOfUnity n F)
   (hH : H = KTheory.hilbertNormResiduePairing hζ ∨ H = (KTheory.hilbertNormResiduePairing hζ)⁻¹)

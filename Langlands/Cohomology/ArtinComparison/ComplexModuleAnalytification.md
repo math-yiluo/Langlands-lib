@@ -1,0 +1,7 @@
+# Analytification of sheaves of modules on complex schemes
+
+For `R` over `Spec ℂ`, `complexPointToScheme` is the continuous map taking a complex point to its scheme point. Its inverse image of a Zariski open is `complexZariskiOpen`. The equality `complexAnalytification_restrict` follows from compatibility of point evaluation with restriction of regular functions. It makes the ring homomorphisms `complexAnalytification` into the structure morphism of `complexAnalytificationMap`.
+
+`complexHolomorphicRings` and `complexAnalytificationRingMap` express the scalar sheaves and their comparison in `RingCat` for the module functors. `complexModuleAnalytification` is the sheaf-of-modules pullback along that morphism, hence left adjoint to restriction of scalars on the direct image. `analyticAlgebraModule s` gives the module underlying an algebra over the scalar holomorphic sheaf by restricting scalars on its own unit module.
+
+The ringed-space morphism and the formula for module analytification come from SGA 1, Exposé XII, §§1.1 and 1.3, printed pp. 240–241. Here the scalar sheaf is the sheaf of point functions supplied by `ComplexHolomorphicSections`. In particular, if the scheme is nonreduced, this construction takes its values in modules over that same point-function sheaf. The source is `sga1-arxiv-math-0206203v2`, SHA256 `8e64218d356456c534eebf996940f0f957e43b54f1a080241debe12cbaf60d3c`.

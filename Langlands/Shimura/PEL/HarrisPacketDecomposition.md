@@ -57,7 +57,13 @@ Their union contradicts square-integrability of the coefficient.
 
 The compact orbit span of a nonzero vector in \(S\) is finite-dimensional
 and invariant under the Cartan, using the compact Cartan exponential.
-It supplies a nonzero weight vector. Irreducibility of \(S\) puts it
+It supplies a nonzero weight vector. The two public lemmas
+`cartan_symmetric` (in rank two with a single real place, the Cartan
+action is symmetric when the representation preserves its inner product
+on the norm-one slice of the multiplier) and
+`exists_weight_in_stable` (a nonzero stable subspace contains a nonzero
+real Cartan weight vector) record these two steps for use elsewhere.
+Irreducibility of \(S\) puts it
 in the stable weight span of that sign. The negative-multiplier
 involution exchanges the weight signs and conjugates the compact and
 Lie actions, so its image \(T\) of \(S\) is irreducible and disjoint

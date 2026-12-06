@@ -67,7 +67,8 @@ structure NormOneRealRepresentation (hr : 3 ≤ n ∨ ∃ i, i ≠ d) where
 attribute [instance] NormOneRealRepresentation.normedAddCommGroup
   NormOneRealRepresentation.innerProductSpace NormOneRealRepresentation.completeSpace
 
-private theorem isGKModule_of_equiv
+/-- Transport a Harish-Chandra Lie action along a compact intertwining equivalence. -/
+theorem isGKModule_of_equiv
     {K' : Type k} [Group K'] [TopologicalSpace K']
     {L : Type l} [LieRing L] [LieAlgebra ℂ L] {P : HarishChandraPair K' L}
     {V W : Type h} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W]

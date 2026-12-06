@@ -37,3 +37,24 @@ The continuity and compact support come from the continuous constant term.
 `realArchimedeanParabolicOrbitalDescent` and
 `complexArchimedeanParabolicOrbitalDescent` obtain the ambient product
 formula from `realParabolicHaar` and `complexParabolicHaar`, respectively.
+
+`ArchimedeanParabolicConstantTermDescentStatement` records the descended
+test explicitly. Its parameters include a subgroup \(K\) of the ambient
+group and a measure \(\mu_X\) on \(U\times K\); the proposition itself
+places no compactness condition on \(K\). It asserts a constant \(c>0\) and
+a map \(T\) that satisfy the descent identity above, with
+\[
+(Tf)(m)=c\,\delta_P(m)^{1/2}\int_{U\times K} f(k^{-1} m u k)\,d\mu_X(u,k)
+\]
+for every test \(f\) and every \(m\in M\). Here \(\delta_P(m)^{1/2}\) is
+`archimedeanLeviHalfModulus`. The construction above proves it under
+these hypotheses: \(K\) is compact, \(\mu_X=\nu\times\kappa\) for Haar
+measures \(\nu\) on \(U\) and \(\kappa\) on \(K\), and \(\mu_G\) is \(c\)
+times the image of \(\mu_M\times\nu\times\kappa\) under
+\((m,u,k)\mapsto muk\) for some \(c>0\). It keeps that constant and the
+formula for \(T\), which is \(c\) times `continuousParabolicConstantTerm`
+with the half-modulus weight. `realArchimedeanParabolicConstantTermDescent` and
+`complexArchimedeanParabolicConstantTermDescent` prove the statement for
+\(K\) the orthogonal or unitary group, with \(\mu_X=\nu\times\kappa\), for
+any Haar measures \(\mu_G\), \(\mu_M\), \(\nu\) on \(U\) and \(\kappa\) on
+\(K\).

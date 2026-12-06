@@ -20,7 +20,8 @@ variable {n : ℕ}
 
 local notation "M" => Matrix (Fin n) (Fin n) ℂ
 
-private local instance : NormedAlgebra ℚ M := NormedAlgebra.restrictScalars ℚ ℂ M
+local instance signatureDetOneExponentialNormedAlgebraRat : NormedAlgebra ℚ M :=
+  NormedAlgebra.restrictScalars ℚ ℂ M
 
 private theorem differentiable_det : Differentiable ℂ (Matrix.det : M → ℂ) := by
   intro A

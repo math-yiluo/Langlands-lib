@@ -56,7 +56,8 @@ conclusion from it in these steps.
 1. *The Galois group.* `IsCyclicAlgebra σ l` gives `[E : F] = l` and that `E/F` is Galois
    (`IsCyclicAlgebra.isGalois`). `Gal(E/F)` has prime order `l`
    (`IsGalois.card_aut_eq_finrank`), so it is cyclic.
-2. *One presentation.* The lemma `exists_presentation_supercuspidal_pair` finds one
+2. *One presentation.* The lemma `exists_presentation_supercuspidal_pair` in
+   `Langlands.Automorphic.Unramified.RestrictedCyclicStableDescentReduction` finds one
    spectral presentation `P` of `T`, in the universe `uW`, whose local components at `w` and
    `w'` are both supercuspidal. For each place, `IsoClass.hasSupercuspidalComponent_iff` gives
    a presentation that is supercuspidal there. `cuspidalAllLocalIrreduciblePresentationExistence`
@@ -64,9 +65,7 @@ conclusion from it in these steps.
    `CuspidalSpectralPresentation.exists_small` moves it into `uW`. At each place
    `CuspidalSpectralPresentation.localComponent_isoClass_eq` identifies its local component
    with the given supercuspidal one, and supercuspidality passes along the identification
-   (`LocalRealization.IsSupercuspidal.of_isoClass_eq`). The module
-   `Langlands.Automorphic.Unramified.RestrictedCyclicStableDescentReduction` has a private
-   lemma with the same proof.
+   (`LocalRealization.IsSupercuspidal.of_isoClass_eq`).
 3. *The descent.* `exists_unitaryCuspidalDescent_of_twoNonsplitPlaces` (module
    `Langlands.Automorphic.Unramified.RestrictedCyclicStableDescentReduction`) moves `E` into
    the universe of `F` by an `F`-algebra isomorphism, carries the generator, the two places with

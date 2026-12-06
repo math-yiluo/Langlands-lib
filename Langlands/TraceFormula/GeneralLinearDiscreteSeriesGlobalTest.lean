@@ -218,14 +218,12 @@ attribute [local instance] BaseChange.leftQuotient_borelSpace
 set_option maxRecDepth 4000 in
 set_option maxHeartbeats 16000000 in
 set_option backward.isDefEq.respectTransparency.types false in
-/-- **A global test with prescribed local factors and nonzero cuspidal trace.** Let
-`v₀, v₁, v₂` be distinct finite places and `Φ` a family of local tests such that `Φ_{v₁}` has
-vanishing constant terms and, at each `vᵢ`, there is a nonempty open set of `GL_{r+1}(K_{vᵢ})` on
-which all orbital integrals of `Φ_{vᵢ}` are nonzero. There is a finite set `S ∋ v₀, v₁, v₂`, local
-tests `F` agreeing with `Φ` at those three places, and an archimedean kernel `a`, such that the operator of
-`a ⊗ ⨂_{v ∈ S} F_v ⊗ 1_{∏_{v ∉ S} GL_{r+1}(𝒪_v)}` on `L²` is trace class with nonzero trace and
-maps into the cuspidal subspace. -/
-theorem exists_globalTest_trace_ne_zero
+/-- **A global test with prescribed local factors, a chosen archimedean kernel and nonzero
+cuspidal trace.** This is `exists_globalTest_trace_ne_zero` for archimedean kernels from a
+prescribed class `P`: if for every `g₀ ∈ GL_{r+1}(K_∞)` some kernel in `P` takes nonnegative real
+values and has positive real part at `g₀`, then the archimedean kernel `a` of the global test can
+be taken in `P`. -/
+theorem exists_globalTest_trace_ne_zero_of_kernels
     (K : Type u) [Field K] [NumberField K] (r : ℕ)
     (hPD : ParabolicDynamicStatement.{u}) (hG : IsConnectedReductive GLₙ)
     (T : CommGroupScheme (Spec (CommRingCat.of K))) (i : T.toGrp ⟶ GLₙ)
@@ -254,11 +252,15 @@ theorem exists_globalTest_trace_ne_zero
           ∀ (μF : Measure (GeneralLinear (r + 1) (v.adicCompletion K))) [μF.IsHaarMeasure]
             (μγ : Measure (BaseChange.glCentralizer g)) [μγ.IsHaarMeasure] [μγ.IsMulRightInvariant]
             (νγ : Measure (LeftQuotient (BaseChange.glCentralizer g))),
-            IsCompatible (BaseChange.glCentralizer g) μF μγ νγ → orbitalIntegral g νγ (Φ v) ≠ 0) :
+            IsCompatible (BaseChange.glCentralizer g) μF μγ νγ → orbitalIntegral g νγ (Φ v) ≠ 0)
+    (P : ArchimedeanGL.SmoothCompactKernel K (r + 1) → Prop)
+    (hP : ∀ g₀ : InfiniteAdelicGL K (r + 1), ∃ a : ArchimedeanGL.SmoothCompactKernel K (r + 1),
+      P a ∧ (∀ g, IsNonnegReal (ArchimedeanGL.kernelToContinuousMap K (r + 1) a g)) ∧
+        0 < (ArchimedeanGL.kernelToContinuousMap K (r + 1) a g₀).re) :
     ∃ (S : Finset (Langlands.Global.FinitePlace K))
       (F : ∀ v : Langlands.Global.FinitePlace K, SchwartzBruhat (FiniteLocalGL K (r + 1) v))
       (a : ArchimedeanGL.SmoothCompactKernel K (r + 1)),
-      v₀ ∈ S ∧ v₁ ∈ S ∧ v₂ ∈ S ∧ F v₀ = Φ v₀ ∧ F v₁ = Φ v₁ ∧ F v₂ = Φ v₂ ∧
+      v₀ ∈ S ∧ v₁ ∈ S ∧ v₂ ∈ S ∧ F v₀ = Φ v₀ ∧ F v₁ = Φ v₁ ∧ F v₂ = Φ v₂ ∧ P a ∧
       ∃ h : Integrable (GlobalizationTensor.fullTest K (r + 1) S F a)
           (Measure.haar : Measure (AdelicGroupPoints K GLₙ)),
         IsTraceClass (haarQuotientL2IntegratedAction K GLₙ T i hi I e hc Measure.haar _ h) ∧
@@ -362,7 +364,7 @@ theorem exists_globalTest_trace_ne_zero
   let bump (v : Langlands.Global.FinitePlace K) : SchwartzBruhat (FiniteLocalGL K (r + 1) v) :=
     Hecke.TestFunction.characteristic (hBcl v) (hBc v)
   -- the archimedean kernel
-  obtain ⟨a, ha_nn, ha_pos⟩ := exists_nonneg_kernel_pos K (r + 1)
+  obtain ⟨a, haP, ha_nn, ha_pos⟩ := hP
     (AdelicGL.infinite K (r + 1) (AdelicGL.rational K (r + 1) x₀))
   -- the support bound
   let F₀ (v : Langlands.Global.FinitePlace K) : SchwartzBruhat (FiniteLocalGL K (r + 1) v) :=
@@ -659,7 +661,63 @@ theorem exists_globalTest_trace_ne_zero
   have hcuspImg : ∀ φ, haarQuotientL2IntegratedAction K GLₙ T i hi I e hc Measure.haar _ h φ ∈
       fullAEL2CuspidalSubmodule K GLₙ hPD hG T i hi I e hc :=
     fun φ => groupSchemeCuspidalImage K GLₙ hPD hG T i hi I e hc fC h hrad φ
-  exact ⟨S, F, a, h0S, h1S, h2S, hFT₀ v₀ h0T, hFT₀ v₁ h1T, hFT₀ v₂ h2T, h, hTC, hcuspImg, htr_ne⟩
+  exact ⟨S, F, a, h0S, h1S, h2S, hFT₀ v₀ h0T, hFT₀ v₁ h1T, hFT₀ v₂ h2T, haP, h, hTC, hcuspImg,
+    htr_ne⟩
+
+
+/-- **A global test with prescribed local factors and nonzero cuspidal trace.** Let
+`v₀, v₁, v₂` be distinct finite places and `Φ` a family of local tests such that `Φ_{v₁}` has
+vanishing constant terms and, at each `vᵢ`, there is a nonempty open set of `GL_{r+1}(K_{vᵢ})` on
+which all orbital integrals of `Φ_{vᵢ}` are nonzero. There is a finite set `S ∋ v₀, v₁, v₂`, local
+tests `F` agreeing with `Φ` at those three places, and an archimedean kernel `a`, such that the operator of
+`a ⊗ ⨂_{v ∈ S} F_v ⊗ 1_{∏_{v ∉ S} GL_{r+1}(𝒪_v)}` on `L²` is trace class with nonzero trace and
+maps into the cuspidal subspace. -/
+theorem exists_globalTest_trace_ne_zero
+    (K : Type u) [Field K] [NumberField K] (r : ℕ)
+    (hPD : ParabolicDynamicStatement.{u}) (hG : IsConnectedReductive GLₙ)
+    (T : CommGroupScheme (Spec (CommRingCat.of K))) (i : T.toGrp ⟶ GLₙ)
+    (hi : Function.Injective (characterRestrict i)) [(characterRestrict i).range.FiniteIndex]
+    (I : Type u) [Fintype I] (e : T.toGrp ≅ splitTorus (Spec (CommRingCat.of K)) I)
+    (hc : IsCentral i) [(Measure.haar : Measure (normOneSubgroup K GLₙ)).IsMulRightInvariant]
+    [∀ v : Langlands.Global.FinitePlace K, T2Space (GeneralLinear (r + 1) (FiniteCompletion K v))]
+    [∀ v : Langlands.Global.FinitePlace K,
+      LocallyCompactSpace (GeneralLinear (r + 1) (FiniteCompletion K v))]
+    [∀ v : Langlands.Global.FinitePlace K,
+      TotallyDisconnectedSpace (GeneralLinear (r + 1) (FiniteCompletion K v))]
+    (v₀ v₁ v₂ : Langlands.Global.FinitePlace K) (h01 : v₀ ≠ v₁) (h02 : v₀ ≠ v₂) (h12 : v₁ ≠ v₂)
+    (Φ : ∀ v : Langlands.Global.FinitePlace K, SchwartzBruhat (FiniteLocalGL K (r + 1) v))
+    (hcusp : BaseChange.HasVanishingConstantTerms (Φ v₁ : FiniteLocalGL K (r + 1) v₁ → ℂ))
+    (hU : ∀ v : Langlands.Global.FinitePlace K, v = v₀ ∨ v = v₁ ∨ v = v₂ →
+      ∃ U : Set (GeneralLinear (r + 1) (v.adicCompletion K)), IsOpen U ∧ U.Nonempty ∧
+        ∀ g ∈ U,
+          letI : ValuativeRel (v.adicCompletion K) :=
+            (CompletionPadic.topologicalData v).valuativeRel;
+          haveI : IsNonarchimedeanLocalField (v.adicCompletion K) :=
+            (CompletionPadic.topologicalData v).localField;
+          letI : MeasurableSpace (GeneralLinear (r + 1) (v.adicCompletion K)) := borel _;
+          haveI : BorelSpace (GeneralLinear (r + 1) (v.adicCompletion K)) := ⟨rfl⟩;
+          haveI := LocalFieldTopology.generalLinear_t2Space (v.adicCompletion K) (r + 1);
+          haveI := LocalFieldTopology.generalLinear_locallyCompactSpace (v.adicCompletion K) (r + 1);
+          ∀ (μF : Measure (GeneralLinear (r + 1) (v.adicCompletion K))) [μF.IsHaarMeasure]
+            (μγ : Measure (BaseChange.glCentralizer g)) [μγ.IsHaarMeasure] [μγ.IsMulRightInvariant]
+            (νγ : Measure (LeftQuotient (BaseChange.glCentralizer g))),
+            IsCompatible (BaseChange.glCentralizer g) μF μγ νγ → orbitalIntegral g νγ (Φ v) ≠ 0) :
+    ∃ (S : Finset (Langlands.Global.FinitePlace K))
+      (F : ∀ v : Langlands.Global.FinitePlace K, SchwartzBruhat (FiniteLocalGL K (r + 1) v))
+      (a : ArchimedeanGL.SmoothCompactKernel K (r + 1)),
+      v₀ ∈ S ∧ v₁ ∈ S ∧ v₂ ∈ S ∧ F v₀ = Φ v₀ ∧ F v₁ = Φ v₁ ∧ F v₂ = Φ v₂ ∧
+      ∃ h : Integrable (GlobalizationTensor.fullTest K (r + 1) S F a)
+          (Measure.haar : Measure (AdelicGroupPoints K GLₙ)),
+        IsTraceClass (haarQuotientL2IntegratedAction K GLₙ T i hi I e hc Measure.haar _ h) ∧
+        (∀ φ, haarQuotientL2IntegratedAction K GLₙ T i hi I e hc Measure.haar _ h φ ∈
+          fullAEL2CuspidalSubmodule K GLₙ hPD hG T i hi I e hc) ∧
+        operatorTrace (haarQuotientL2IntegratedAction K GLₙ T i hi I e hc Measure.haar _ h) ≠ 0 := by
+  obtain ⟨S, F, a, h0S, h1S, h2S, hF₀, hF₁, hF₂, -, h⟩ :=
+    exists_globalTest_trace_ne_zero_of_kernels K r hPD hG T i hi I e hc v₀ v₁ v₂ h01 h02 h12 Φ
+      hcusp hU (fun _ => True) fun g₀ => by
+        obtain ⟨a, ha_nn, ha_pos⟩ := exists_nonneg_kernel_pos K (r + 1) g₀
+        exact ⟨a, trivial, ha_nn, ha_pos⟩
+  exact ⟨S, F, a, h0S, h1S, h2S, hF₀, hF₁, hF₂, h⟩
 
 end Global
 

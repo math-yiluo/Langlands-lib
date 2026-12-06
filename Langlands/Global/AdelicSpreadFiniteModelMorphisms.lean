@@ -100,9 +100,11 @@ def numberFieldModelGenericFiberBaseChangeIso {T : Finset (FinitePlace K)}
       numberFieldModelGenericFiber K S X :=
   Langlands.Global.numberProductGenericFiberCompIso K S X hST
 
-/-- A finite family of morphisms of generic fibres of finite-type models over
-the ring of `S`-integers extends over one ring of `T`-integers. The generic-fibre
-maps agree under the canonical iterated base-change isomorphisms. -/
+/-- Let finitely many source models over the ring of `S`-integers be quasi-compact
+and locally of finite type, and the target models locally of finite type. Then a
+finite family of morphisms between their generic fibres extends over one ring of
+`T`-integers. The generic-fibre maps agree under the canonical iterated
+base-change isomorphisms. -/
 theorem exists_numberFieldLevelModelMorphisms {ι : Type v} [Finite ι]
     (X Z : ι → Over (Spec (CommRingCat.of ((S : Set (FinitePlace K)).integer K))))
     [∀ a, LocallyOfFiniteType (X a).hom] [∀ a, QuasiCompact (X a).hom]

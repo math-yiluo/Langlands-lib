@@ -53,7 +53,7 @@ private theorem eq_zero_of_sum_fst_eq_zero {α : ℕ → Type*} {M : Multiset (�
   exact (hpos x hx).ne' (h _ (Multiset.mem_map_of_mem _ hx))
 
 /-- A nonzero multiset of size-tagged elements of positive sizes has positive total size. -/
-private theorem sum_fst_pos {α : ℕ → Type*} {M : Multiset (Σ s, α s)}
+theorem sum_fst_pos_of_ne_zero {α : ℕ → Type*} {M : Multiset (Σ s, α s)}
     (hpos : ∀ x ∈ M, 0 < x.1) (h : M ≠ 0) : 0 < (M.map Sigma.fst).sum := by
   obtain ⟨x, hx⟩ := Multiset.exists_mem_of_ne_zero h
   exact lt_of_lt_of_le (hpos x hx) (Multiset.le_sum_of_mem (Multiset.mem_map_of_mem _ hx))
@@ -140,8 +140,8 @@ theorem IsKPSupportMatrix.eq_zero_of_ne {r : ℕ} {B : BlockShape r}
       exact hle
     · have hrowpos := (hrow i).fst_pos
       rw [← hsum] at hrowpos
-      have hb := sum_fst_pos (fun x hx => hrowpos x (Multiset.mem_add.mpr (Or.inl hx))) hhead
-      have ht := sum_fst_pos (fun x hx => hrowpos x (Multiset.mem_add.mpr (Or.inr hx))) hne
+      have hb := sum_fst_pos_of_ne_zero (fun x hx => hrowpos x (Multiset.mem_add.mpr (Or.inl hx))) hhead
+      have ht := sum_fst_pos_of_ne_zero (fun x hx => hrowpos x (Multiset.mem_add.mpr (Or.inr hx))) hne
       have hsz : ((∑ j ∈ Finset.univ.filter (· ≤ i), P i j).map Sigma.fst).sum +
           ((∑ j ∈ Finset.univ.filter (i < ·), P i j).map Sigma.fst).sum = B.size i := by
         have h := (hrow i).sum_fst_eq

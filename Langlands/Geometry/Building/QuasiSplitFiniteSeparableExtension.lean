@@ -660,7 +660,7 @@ omit [FiniteDimensional k K] [IsGalois k K] [FiniteDimensional ℓ K] [IsGalois 
 include hjc in
 /-- The factor of `C.i` through the inclusion of the restricted pinning extends the base
 change of the factor of `B.i` through the inclusion of `P`. -/
-private theorem splitPartFactor_comp
+theorem splitPartFactor_comp
     (s0 : (CommGroupScheme.baseChange (algebraBaseMap k ℓ)).obj B.S ⟶ C.S)
     (hs0 : CommGroupScheme.groupHom s0 ≫ C.i =
       (GroupScheme.baseChange (algebraBaseMap k ℓ)).map B.i) :

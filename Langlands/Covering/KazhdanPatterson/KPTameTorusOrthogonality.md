@@ -16,6 +16,12 @@ preimage under the torus coordinates. The theorem states that
 `kpTameDiagonalSubgroup n r c` is maximal among the subgroups isotropic
 for the Kazhdan–Patterson torus commutator.
 
+`mem_kpTameDiagonalSubgroup_iff_order` gives the equivalent order test
+for this subgroup. The diagonal orders must all be congruent to some
+integer \(k\) modulo \(n\), with \(mk\) divisible by \(n\). In one
+direction \(k\) is the order of \(\delta\). In the other direction the
+\(k\)-th power of a uniformizer supplies \(\delta\).
+
 ## Proof
 
 An element lies in \(U(F^\times)^d\) precisely when its normalized order

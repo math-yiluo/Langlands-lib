@@ -67,15 +67,108 @@ theorem trivialRadicalCharacter_covariance_apply_of_mem {G : Type uG} [Group G]
 variable {G : Type uG} [Group G] [TopologicalSpace G] [NonarchimedeanGroup G]
   [LocallyCompactSpace G] [T2Space G] [SigmaCompactSpace G]
 
-/-- Character localization of a smooth induced representation along a Mackey filtration with a
-single surviving cell. Let `P` and `U` be closed subgroups of a nonarchimedean, locally compact,
-Hausdorff, sigma-compact group `G`, with `P \ G` compact. Compact open subgroups of `U` form
-a basis at the identity and cover `U`, and every compact subset of `U` lies in a single compact
-subgroup of `U`. Let `ρ` be a smooth complex representation of `P` and `θ` a smooth complex
-character of `U`. Order the `(P, U)` double cosets with open initial unions. Suppose one cell
-has trivial stabilizer and each other cell has a stabilizer element that acts trivially on the
-pulled-back inducing representation and on which `θ` is nontrivial. Then the `(U, θ)`-coinvariants
-of the smooth induction of `ρ` are linearly isomorphic to the space of `ρ`. -/
+/-- Localization onto the compact induction on one orbit, with existence of lifts
+having prescribed restrictions to the orbit. -/
+structure SmoothInducedOrbitLocalization (P U : Subgroup G) (w : G)
+    {V : Type uV} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ P V)
+    (θ : U →* ℂˣ) where
+  equiv :
+    let H := orbitStabilizer P U w
+    let τ := ρ.comp (stabilizerToInducing P U w)
+    Coinvariants (Induction.smoothInduced P ρ) U θ ≃ₗ[ℂ]
+      Coinvariants (Induction.compactInduced H τ) (⊤ : Subgroup U)
+        (θ.comp (⊤ : Subgroup U).subtype)
+  lift_compact :
+    let H := orbitStabilizer P U w
+    let τ := ρ.comp (stabilizerToInducing P U w)
+    let η := θ.comp (⊤ : Subgroup U).subtype
+    ∀ g : Induction.CompactFunctions H τ, ∃ f : Induction.SmoothFunctions P ρ,
+      equiv (mk _ U θ f) = mk _ (⊤ : Subgroup U) η g ∧
+      ∀ q : U, Induction.eval H τ g.val q = Induction.eval P ρ f (w⁻¹ * (q : G))
+
+/-- Localization onto the unique surviving cell, with lifts of compactly induced
+functions that realize the equivalence by restriction to the cell. -/
+def smoothInducedSurvivingOrbitEquiv (P U : Subgroup G) (hP : IsClosed (P : Set G))
+    (hU : IsClosed (U : Set G)) [CompactSpace (Induction.LeftQuotient P)]
+    (hBasis : ∀ O : Set U, IsOpen O → (1 : U) ∈ O →
+      ∃ K : OpenSubgroup U, IsCompact (K : Set U) ∧ (K : Set U) ⊆ O)
+    (hCover : ∀ g : U, ∃ K : OpenSubgroup U, IsCompact (K : Set U) ∧ g ∈ K)
+    (hlim : IsLimitOfCompactSubgroups (⊤ : Subgroup U)) (θ : Induction.SmoothCharacter ℂ U)
+    {V : Type uV} [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ P V) (hρ : IsSmooth ρ)
+    {m : ℕ} (s : OrderedDoubleCosets P U m) (j : Fin m)
+    (hvanish : ∀ i, i ≠ j → ∃ x : orbitStabilizer P U (s.representative i),
+      (∀ v, ρ (stabilizerToInducing P U (s.representative i) x) v = v) ∧
+        θ.toMonoidHom x.val ≠ 1) :
+    SmoothInducedOrbitLocalization P U (s.representative j) ρ θ.toMonoidHom := by
+  let : LocallyCompactSpace U := hU.locallyCompactSpace
+  let A : SmoothRep.{0, uG, uV} ℂ P := SmoothRep.of ρ hρ
+  let θU := θ.toMonoidHom
+  let ambient := (restrictedCompactInduction (R := ℂ) P U).obj A
+  let sf := s.supportFiltration (R := ℂ)
+  let fs : ObjectRepFiltration ambient m :=
+    ObjectRepFiltration.ofSubrepresentations (fun k => (sf.step k).obj A)
+      (sf.monotone A) (sf.zero A) (sf.top A)
+  let e (i : Fin m) :=
+    cosetOrbitHomeomorph P U (s.representative i) hP hU (s.cosetOrbit_isLocallyClosed i)
+  have he (i : Fin m) :=
+    cosetOrbitHomeomorph_mk P U (s.representative i) hP hU (s.cosetOrbit_isLocallyClosed i)
+  let orbitIso (i : Fin m) :=
+    s.supportGradedOrbitIsoOfExtension closedOrbitSectionExtension hP hU i (e i) (he i)
+  let er (i : Fin m) := Representation.equivOfIso ((orbitIso i).app A)
+  let pieceρ (i : Fin m) := ρ.comp (stabilizerToInducing P U (s.representative i))
+  have hvanish' (i : Fin m) (hi : i ≠ j) :
+      Subsingleton (Coinvariants (fs.gradedRepresentation i).ρ
+        (⊤ : Subgroup U) (θU.comp (⊤ : Subgroup U).subtype)) := by
+    have hsmooth : IsSmooth (pieceρ i) := by
+      apply isSmooth_comp _ _ hρ
+      exact ((continuous_const.mul
+        (continuous_subtype_val.comp continuous_subtype_val)).mul
+          continuous_const).subtype_mk _
+    obtain ⟨ec⟩ := Whittaker.compactLocalization_of_compactOpenSubgroups hBasis hCover
+      (orbitStabilizer P U (s.representative i))
+      (isClosed_orbitStabilizer P U (s.representative i) hP) (pieceρ i) hsmooth θ
+    obtain ⟨x, hxρ, hxθ⟩ := hvanish i hi
+    have := subsingleton_of_trivial_action (pieceρ i)
+      (⊤ : Subgroup (orbitStabilizer P U (s.representative i)))
+      ((θU.comp (orbitStabilizer P U (s.representative i)).subtype).comp
+        (⊤ : Subgroup (orbitStabilizer P U (s.representative i))).subtype)
+      ⟨x, trivial⟩ hxρ hxθ
+    let eqi := (representationEquiv (⊤ : Subgroup U)
+      (θU.comp (⊤ : Subgroup U).subtype) (er i)).trans ec
+    exact ⟨fun a b => eqi.injective (Subsingleton.elim _ _)⟩
+  have hambient : IsSmooth ambient.ρ :=
+    isSmooth_comp U.subtype continuous_subtype_val (Induction.compactInduced_smooth P ρ)
+  let hθ := isLocallyConstant_of_isOpen_ker θU θ.isOpen_ker
+  let ecollapse := localizedSurvivingGradedEquiv hlim θU hθ ambient hambient fs j hvanish'
+  let ecomp := Representation.equivOfIso
+    ((rawRestrictedCompactSmoothIso (R := ℂ) P U).app A.obj)
+  let eambient :=
+    (representationEquiv (⊤ : Subgroup U) (θU.comp (⊤ : Subgroup U).subtype) ecomp).trans
+      (restrictionEquiv (Induction.smoothInduced P ρ) U θU)
+  let eorbit := representationEquiv (⊤ : Subgroup U) (θU.comp (⊤ : Subgroup U).subtype) (er j)
+  refine ⟨eambient.symm.trans (ecollapse.trans eorbit), ?_⟩
+  dsimp only
+  intro g
+  obtain ⟨f, hfg⟩ :=
+    s.supportStepOrbitRestriction_surjective closedOrbitSectionExtension hP hU j (e j) (he j) A g
+  refine ⟨ecomp f.val, ?_, ?_⟩
+  · let v : (fs.subrepresentation j.succ).toSubmodule := f
+    let η := θU.comp (⊤ : Subgroup U).subtype
+    let x := mk ambient.ρ ⊤ η v.val
+    calc
+      _ = eorbit (ecollapse (eambient.symm (eambient x))) := rfl
+      _ = eorbit (ecollapse x) :=
+        congrArg (fun y => eorbit (ecollapse y)) (eambient.symm_apply_apply x)
+      _ = eorbit (mk (fs.gradedRepresentation j).ρ ⊤ η ((fs.gradedProjection j).hom v)) :=
+        congrArg eorbit (localizedSurvivingGradedEquiv_mk hlim θU hθ
+          ambient hambient fs j hvanish' v)
+      _ = _ := congrArg (mk _ ⊤ η) hfg
+  · intro q
+    rw [← hfg]
+    rfl
+
+/-- Character localization of smooth induction along a Mackey filtration with a
+single surviving cell of trivial stabilizer. -/
 theorem coinvariants_smoothInduced_of_openCell (P U : Subgroup G) (hP : IsClosed (P : Set G))
     (hU : IsClosed (U : Set G)) [CompactSpace (Induction.LeftQuotient P)]
     (hBasis : ∀ O : Set U, IsOpen O → (1 : U) ∈ O →
@@ -90,57 +183,21 @@ theorem coinvariants_smoothInduced_of_openCell (P U : Subgroup G) (hP : IsClosed
     (hopen : Subsingleton (orbitStabilizer P U (s.representative j))) :
     Nonempty (Coinvariants (Induction.smoothInduced P ρ) U θ.toMonoidHom ≃ₗ[ℂ] V) := by
   let : LocallyCompactSpace U := hU.locallyCompactSpace
-  let A : SmoothRep.{0, uG, uV} ℂ P := SmoothRep.of ρ hρ
-  let θU := θ.toMonoidHom
-  let ambient := (restrictedCompactInduction (R := ℂ) P U).obj A
-  let sf := s.supportFiltration (R := ℂ)
-  let fs : ObjectRepFiltration ambient m :=
-    ObjectRepFiltration.ofSubrepresentations (fun k => (sf.step k).obj A)
-      (sf.monotone A) (sf.zero A) (sf.top A)
-  let pieceρ (i : Fin m) := ρ.comp (stabilizerToInducing P U (s.representative i))
-  have hsmooth (i : Fin m) : IsSmooth (pieceρ i) := by
+  let H := orbitStabilizer P U (s.representative j)
+  let : Subsingleton H := hopen
+  let τ := ρ.comp (stabilizerToInducing P U (s.representative j))
+  have hsmooth : IsSmooth τ := by
     apply isSmooth_comp _ _ hρ
     exact ((continuous_const.mul
       (continuous_subtype_val.comp continuous_subtype_val)).mul
         continuous_const).subtype_mk _
-  have qeq (i : Fin m) :
-      Nonempty
-        (Coinvariants (fs.gradedRepresentation i).ρ (⊤ : Subgroup U)
-            (θU.comp (⊤ : Subgroup U).subtype) ≃ₗ[ℂ]
-          Coinvariants (pieceρ i) (⊤ : Subgroup (orbitStabilizer P U (s.representative i)))
-            ((θU.comp (orbitStabilizer P U (s.representative i)).subtype).comp
-              (⊤ : Subgroup (orbitStabilizer P U (s.representative i))).subtype)) := by
-    obtain ⟨eg⟩ := closedSubgroupMackeyFiltration G P U hP hU m s i
-    let er := Representation.equivOfIso (eg.app A)
-    obtain ⟨ec⟩ := Whittaker.compactLocalization_of_compactOpenSubgroups hBasis hCover
-      (orbitStabilizer P U (s.representative i))
-      (isClosed_orbitStabilizer P U (s.representative i) hP) (pieceρ i) (hsmooth i) θ
-    exact ⟨(representationEquiv (⊤ : Subgroup U) (θU.comp (⊤ : Subgroup U).subtype) er).trans ec⟩
-  have hvanish' (i : Fin m) (hi : i ≠ j) :
-      Subsingleton (Coinvariants (fs.gradedRepresentation i).ρ
-        (⊤ : Subgroup U) (θU.comp (⊤ : Subgroup U).subtype)) := by
-    obtain ⟨x, hxρ, hxθ⟩ := hvanish i hi
-    have := subsingleton_of_trivial_action (pieceρ i)
-      (⊤ : Subgroup (orbitStabilizer P U (s.representative i)))
-      ((θU.comp (orbitStabilizer P U (s.representative i)).subtype).comp
-        (⊤ : Subgroup (orbitStabilizer P U (s.representative i))).subtype)
-      ⟨x, trivial⟩ hxρ hxθ
-    obtain ⟨eqi⟩ := qeq i
-    exact ⟨fun a b => eqi.injective (Subsingleton.elim _ _)⟩
-  have hambient : IsSmooth ambient.ρ :=
-    isSmooth_comp U.subtype continuous_subtype_val (Induction.compactInduced_smooth P ρ)
-  obtain ⟨ecollapse⟩ := filtrationCollapse U hlim θU
-    (isLocallyConstant_of_isOpen_ker θU θ.isOpen_ker) ambient hambient m fs j hvanish'
-  obtain ⟨ej⟩ := qeq j
-  let eo := Submodule.quotEquivOfEqBot _ (relations_top_eq_bot_of_subsingleton (pieceρ j)
-    ((θU.comp (orbitStabilizer P U (s.representative j)).subtype).comp
-      (⊤ : Subgroup (orbitStabilizer P U (s.representative j))).subtype))
-  let ecomp := Representation.equivOfIso
-    ((rawRestrictedCompactSmoothIso (R := ℂ) P U).app A.obj)
-  let eambient :=
-    (representationEquiv (⊤ : Subgroup U) (θU.comp (⊤ : Subgroup U).subtype) ecomp).trans
-      (restrictionEquiv (Induction.smoothInduced P ρ) U θU)
-  exact ⟨eambient.symm.trans (ecollapse.trans (ej.trans eo))⟩
+  obtain ⟨ec⟩ := Whittaker.compactLocalization_of_compactOpenSubgroups hBasis hCover
+    H (isClosed_orbitStabilizer P U (s.representative j) hP) τ hsmooth θ
+  let eo := Submodule.quotEquivOfEqBot _
+    (relations_top_eq_bot_of_subsingleton τ
+      ((θ.toMonoidHom.comp H.subtype).comp (⊤ : Subgroup H).subtype))
+  let e := smoothInducedSurvivingOrbitEquiv P U hP hU hBasis hCover hlim θ ρ hρ s j hvanish
+  exact ⟨e.equiv.trans (ec.trans eo)⟩
 
 end Generic
 

@@ -8,8 +8,7 @@ The main result is the cuspidal part of the Jacquet module computation of Míngu
 
 - `kpShapeLeviConjugationIso I hB g h h' A`: reading a representation of the covered Levi of a block shape \(B\) on the standard covered Levi of a root subset \(I\) with `kpRootShape r I = B` commutes with conjugation by \(g\). It is an isomorphism of smooth representations.
 - `KPShapeComparison B`: an abbreviation for `NormalizedTwoCocycle.MapData` from the block cocycle `blockLeviCocycle B (fun i => K (B.size i)) H c` to the cover of rank \(s\) along `B.leviEmbedding F`. This is comparison data between the block cocycle of a shape and the cover of the family.
-- `KPWeakClassScalarValues` supplies `KPCuspidalSegment.memberWeakClass Δ i`, the weak class `kpWeakClassOf` of the member \(\rho\nu_\rho^{a+i}\).
-- `KPCuspidalSegment.weakWord Δ`: the list \([\rho\nu_\rho^a], \dots, [\rho\nu_\rho^b]\) of the weak classes of the members of \(\Delta\), in increasing order.
+- `KPCuspidalSegment.weakWord Δ`: the list \([\rho\nu_\rho^a], \dots, [\rho\nu_\rho^b]\) of the weak classes of the members of \(\Delta\), in increasing order. Its letters are `KPCuspidalSegment.memberWeakClass Δ i` (imported from `KPWeakClassScalarValues`), the weak class `kpWeakClassOf` of the member \(\rho\nu_\rho^{a+i}\), for \(i\) below the length of \(\Delta\).
 - `KPMultisegmentOrdering.segmentWords d`: the list of the words `(d.segments i).weakWord`, in the order of \(d\).
 
 ## Statements

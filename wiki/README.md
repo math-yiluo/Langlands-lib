@@ -9,7 +9,7 @@ results are its Lean declarations.
 
 ## Notes
 
-- [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covering groups, genuine local representations, the two multisegment classifications, degree-one comparisons, and the convergence, constant terms and meromorphic continuation of global Eisenstein series over number fields.
+- [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covering groups and the local factors of the adelic covers, genuine local representations, the Whittaker functionals on exceptional representations, the two multisegment classifications, degree-one comparisons, and the convergence, constant terms, meromorphic continuation, residues and Whittaker coefficients of global Eisenstein series over number fields.
 
 - [Rosenlicht tensor units: sources and a possible finite-dimensional route](../notes/group-schemes/rosenlicht-tensor-units-routes.md) — Primary product-unit proofs, a proposed bounded-inverse-pair argument, verified projective and Nullstellensatz APIs, and the remaining formalization obligations.
 

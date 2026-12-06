@@ -14,8 +14,11 @@ projection of its comparison square follows from the original square and
 the cone identity. The second projection follows from the fact that both
 morphisms are over their respective bases.
 
-`exists_numberFieldLevelModelMorphisms` applies this result to finite-type
-models over the ring of $S$-integers in a number field. The colimit of the
+`exists_numberFieldLevelModelMorphisms` applies this result to models over the
+ring of $S$-integers in a number field whose source structure morphisms are
+quasi-compact and locally of finite type and whose target structure morphisms
+are locally of finite type. Over this noetherian ring, these give the
+quasi-separated sources and locally finitely presented targets required above. The colimit of the
 rings of $T$-integers for finite $T \supseteq S$ is the number field, by
 `numberFieldSIntegersOverIsColimit`. The generic-fibre comparison is expressed
 using `numberFieldModelGenericFiberBaseChangeIso` and follows from

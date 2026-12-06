@@ -120,10 +120,8 @@ theorem kpWeakClassOf_congr {s t : ℕ} (h : s = t) {x : KPFamilyRep K H c ε D 
     {y : KPFamilyRep K H c ε D t} (hxy : HEq x y)
     (hx : letI := (D s).topology; x.obj.IsIrreducible)
     (hy : letI := (D t).topology; y.obj.IsIrreducible) :
-    kpWeakClassOf hn K H c D ε x hx = kpWeakClassOf hn K H c D ε y hy := by
-  subst h
-  obtain rfl := eq_of_heq hxy
-  rfl
+    kpWeakClassOf hn K H c D ε x hx = kpWeakClassOf hn K H c D ε y hy :=
+  kpWeakClassOf_eq_of_heq hn K H c D ε h hxy hx hy
 
 local notation "𝒢" => fun s : ℕ => CentralTwoCocycle.pointwiseMul (K s) (determinantTwist H c)
 

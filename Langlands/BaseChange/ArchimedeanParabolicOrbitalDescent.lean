@@ -89,6 +89,30 @@ def ArchimedeanParabolicOrbitalDescentStatement [FiniteDimensional ℝ F]
           orbitalIntegral (B.leviEmbedding F d) νH f =
         orbitalIntegral d νA (T f)
 
+/-- Ordinary parabolic descent through the explicit constant term. There are a
+positive constant `c` and a map `T` with the descent identity of
+`ArchimedeanParabolicOrbitalDescentStatement`, where `T f` at a Levi element
+is `c` times the archimedean half modulus times the integral over `U × K`, for
+the measure `μX`, of `f` at the `K`-conjugates of the Levi-radical translates. -/
+def ArchimedeanParabolicConstantTermDescentStatement [FiniteDimensional ℝ F]
+    (μG : Measure G) (μM : Measure M) (K : Subgroup G)
+    [MeasurableSpace (B.unipotentRadical F)] (μX : Measure (U × K)) : Prop :=
+  ∃ c : ℝ≥0, 0 < c ∧ ∃ T : C_c(G, ℂ) → C_c(M, ℂ),
+    (∀ (d : M), IsRegularSemisimple (B.leviEmbedding F d) →
+      ∀ (μA : Measure A[d]) [μA.IsHaarMeasure] [μA.IsMulRightInvariant]
+        (μH : Measure H[d]) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
+        (νA : Measure (LeftQuotient A[d])) (νH : Measure (LeftQuotient H[d])),
+      IsCompatible A[d] μM μA νA → IsCompatible H[d] μG μH νH →
+      μA.map (fun x : A[d] => B.leviEmbedding F x.val) =
+        μH.map (fun x : H[d] => x.val) →
+      ∀ (f : C_c(G, ℂ)),
+        (Real.sqrt |Algebra.norm ℝ (relativeParabolicDiscriminant B F d)| : ℂ) *
+            orbitalIntegral (B.leviEmbedding F d) νH f =
+          orbitalIntegral d νA (T f)) ∧
+    ∀ (f : C_c(G, ℂ)) (m : M), T f m = (c : ℂ) * ((archimedeanLeviHalfModulus B m : ℂ) *
+      ∫ p : U × K, f ((p.2 : G)⁻¹ * (B.leviEmbedding F m * ((p.1 : B.parabolic F) : G)) *
+        (p.2 : G)) ∂μX)
+
 section Product
 
 variable [FiniteDimensional ℝ F] [SecondCountableTopology F]
@@ -107,14 +131,14 @@ private def descentComplexWeight : C(M, ℂ) :=
     Complex.continuous_ofReal.comp (continuous_archimedeanLeviHalfModulus B)⟩
 
 set_option maxHeartbeats 1200000 in
-private theorem archimedeanParabolicOrbitalDescent_of_product
+private theorem archimedeanParabolicConstantTermDescent_of_product
     (K : Subgroup G) [CompactSpace K] (μG : Measure G) [IsFiniteMeasureOnCompacts μG]
     (μM : Measure M) [IsFiniteMeasureOnCompacts μM]
     (ν : Measure U) [ν.IsHaarMeasure] (κ : Measure K) [κ.IsHaarMeasure]
     (c : ℝ≥0) (hc : 0 < c)
     (hG : μG = c • ((μM.prod ν).prod κ).map (fun p : (M × U) × K =>
       B.leviEmbedding F p.1.1 * radicalInclusion B p.1.2 * p.2.val)) :
-    ArchimedeanParabolicOrbitalDescentStatement B μG μM := by
+    ArchimedeanParabolicConstantTermDescentStatement B μG μM K (ν.prod κ) := by
   let : SecondCountableTopology (B.parabolic F) :=
     TopologicalSpace.Subtype.secondCountableTopology (B.parabolic F : Set G)
   let : SecondCountableTopology U :=
@@ -138,8 +162,8 @@ private theorem archimedeanParabolicOrbitalDescent_of_product
     change μG = c • ((μM.prod ν).prod κ).map (fun p : (M × U) × K =>
       B.leviEmbedding F p.1.1 * (radicalInclusion B p.1.2 * p.2.val))
     simpa only [mul_assoc] using hG
-  refine ⟨fun f => (c : ℂ) • continuousParabolicConstantTerm B K μX
-    (descentComplexWeight B) f, ?_⟩
+  refine ⟨c, hc, fun f => (c : ℂ) • continuousParabolicConstantTerm B K μX
+    (descentComplexWeight B) f, ?_, fun f m => rfl⟩
   intro d hd μA _ _ μH _ _ νA νH hνA hνH hMeasures f
   have hC := glCentralizer_le_leviSubgroup_of_isRegularSemisimple B d hd
   have hA : IsClosed (A[d] : Set M) := isClosed_twistedCentralizer_id d
@@ -232,7 +256,9 @@ theorem realArchimedeanParabolicOrbitalDescent
   let : κ.IsHaarMeasure := inferInstanceAs Measure.haar.IsHaarMeasure
   obtain ⟨c, hc, hG, _⟩ := RealParabolicHaar.realParabolicHaar n B μG μM ν κ
     inferInstance inferInstance inferInstance inferInstance
-  exact archimedeanParabolicOrbitalDescent_of_product B (unitaryCompact ℝ n) μG μM ν κ c hc hG
+  obtain ⟨-, -, T, hT, -⟩ := archimedeanParabolicConstantTermDescent_of_product B
+    (unitaryCompact ℝ n) μG μM ν κ c hc hG
+  exact ⟨T, hT⟩
 
 /-- Ordinary parabolic descent over `ℂ` for any ambient and Levi Haar measures. -/
 theorem complexArchimedeanParabolicOrbitalDescent
@@ -246,7 +272,39 @@ theorem complexArchimedeanParabolicOrbitalDescent
   let : κ.IsHaarMeasure := inferInstanceAs Measure.haar.IsHaarMeasure
   obtain ⟨c, hc, hG, _⟩ := ComplexParabolicHaar.complexParabolicHaar n B μG μM ν κ
     inferInstance inferInstance inferInstance inferInstance
-  exact archimedeanParabolicOrbitalDescent_of_product B (unitaryCompact ℂ n) μG μM ν κ c hc hG
+  obtain ⟨-, -, T, hT, -⟩ := archimedeanParabolicConstantTermDescent_of_product B
+    (unitaryCompact ℂ n) μG μM ν κ c hc hG
+  exact ⟨T, hT⟩
+
+/-- Ordinary parabolic descent over `ℝ` through the explicit constant term, for
+any ambient and Levi Haar measures and Haar measures on the radical and on the
+orthogonal group. -/
+theorem realArchimedeanParabolicConstantTermDescent
+    (μG : Measure (GeneralLinear n ℝ)) [μG.IsHaarMeasure]
+    (μM : Measure (B.Levi ℝ)) [μM.IsHaarMeasure]
+    (ν : Measure (B.unipotentRadical ℝ)) [ν.IsHaarMeasure]
+    (κ : Measure (unitaryCompact ℝ n)) [κ.IsHaarMeasure] :
+    ArchimedeanParabolicConstantTermDescentStatement B μG μM (unitaryCompact ℝ n)
+      (ν.prod κ) := by
+  let : LocallyCompactSpace (B.unipotentRadical ℝ) := B.unipotentRadicalLocallyCompactSpace ℝ
+  obtain ⟨c, hc, hG, _⟩ := RealParabolicHaar.realParabolicHaar n B μG μM ν κ
+    inferInstance inferInstance inferInstance inferInstance
+  exact archimedeanParabolicConstantTermDescent_of_product B (unitaryCompact ℝ n) μG μM ν κ c hc hG
+
+/-- Ordinary parabolic descent over `ℂ` through the explicit constant term, for
+any ambient and Levi Haar measures and Haar measures on the radical and on the
+unitary group. -/
+theorem complexArchimedeanParabolicConstantTermDescent
+    (μG : Measure (GeneralLinear n ℂ)) [μG.IsHaarMeasure]
+    (μM : Measure (B.Levi ℂ)) [μM.IsHaarMeasure]
+    (ν : Measure (B.unipotentRadical ℂ)) [ν.IsHaarMeasure]
+    (κ : Measure (unitaryCompact ℂ n)) [κ.IsHaarMeasure] :
+    ArchimedeanParabolicConstantTermDescentStatement B μG μM (unitaryCompact ℂ n)
+      (ν.prod κ) := by
+  let : LocallyCompactSpace (B.unipotentRadical ℂ) := B.unipotentRadicalLocallyCompactSpace ℂ
+  obtain ⟨c, hc, hG, _⟩ := ComplexParabolicHaar.complexParabolicHaar n B μG μM ν κ
+    inferInstance inferInstance inferInstance inferInstance
+  exact archimedeanParabolicConstantTermDescent_of_product B (unitaryCompact ℂ n) μG μM ν κ c hc hG
 
 end RealComplex
 

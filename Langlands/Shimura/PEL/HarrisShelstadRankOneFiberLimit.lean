@@ -238,4 +238,51 @@ theorem harrisShelstadRankOneFiberLimit_of_split_vanishing {f : V → ℂ} {L : 
   filter_upwards [hvan] with t ht
   rw [ht, sub_zero]
 
+/-- A bound for the normalized elliptic-minus-split fiber difference that is uniform in `t`. -/
+theorem norm_rankOneFiberDifference_le {f : V → ℂ} {L : ℝ≥0} (hf : LipschitzWith L f)
+    {R : ℝ} (hR0 : 0 ≤ R) (hR : ∀ p : V, p.1 ∉ Icc (-R) R → f p = 0) {M : ℝ}
+    (hM : ∀ p, ‖f p‖ ≤ M) {t : ℝ} (ht : 0 < t) :
+    ‖(2 * π * t)⁻¹ • ((∫ p, f p ∂rankOneFiberMeasure (-1) (t ^ 2)) -
+      ∫ p, f p ∂rankOneFiberMeasure (-1) (-(t ^ 2)))‖ ≤ 2 * R * L + M := by
+  have hF := lipschitzWith_angleIntegral hf
+  have hFM (p : ℝ × ℝ) : ‖angleIntegral f p‖ ≤ 2 * π * M := by
+    have h := norm_setIntegral_le_of_norm_le_const (μ := volume) (s := Θ) (f := polarTest f p)
+      (C := M) measure_Ioo_lt_top (fun θ _ => hM _)
+    rw [angleMeasure] at h
+    calc ‖angleIntegral f p‖ ≤ M * (2 * π) := h
+      _ = 2 * π * M := by ring
+  have hp := norm_rankOneProfileDifference_le hR0 hF.continuous
+    (L := L * Real.toNNReal (2 * π))
+    (fun x => LipschitzWith.of_dist_le_mul fun a b => by
+      simpa [Prod.dist_eq] using hF.dist_le_mul (x, a) (x, b)) hFM ht
+  have hπ : 0 < 2 * π := mul_pos two_pos Real.pi_pos
+  have hscalar : (2 * π * t)⁻¹ * (2 : ℝ)⁻¹ = (2 * π)⁻¹ * (2 * t)⁻¹ := by ring
+  rw [fiber_eq_elliptic hf.continuous hR ht, fiber_eq_split hf.continuous hR ht, ← smul_sub,
+    smul_smul, hscalar, ← smul_smul, norm_smul, Real.norm_of_nonneg (by positivity)]
+  calc (2 * π)⁻¹ * ‖(2 * t)⁻¹ • (rankOneEllipticProfile R (angleIntegral f) t -
+        rankOneSplitProfile R (angleIntegral f) t)‖ ≤
+        (2 * π)⁻¹ * (2 * R * ↑(L * Real.toNNReal (2 * π)) + 2 * π * M) :=
+        mul_le_mul_of_nonneg_left hp (by positivity)
+    _ = 2 * R * L + M := by
+        rw [NNReal.coe_mul, Real.coe_toNNReal _ hπ.le]
+        field_simp
+
+/-- The normalized definite fiber integral is bounded by a bound for the test. -/
+theorem norm_rankOneFiberDefinite_le {f : V → ℂ} {M : ℝ} (hM : ∀ p, ‖f p‖ ≤ M) {t : ℝ}
+    (ht : 0 < t) :
+    ‖(2 * π * t)⁻¹ • (∫ p, f p ∂rankOneFiberMeasure 1 (t ^ 2))‖ ≤ M := by
+  have hmass := rankOneFiberMeasure_definite_univ ht
+  have hreal : (rankOneFiberMeasure 1 (t ^ 2)).real univ = 2 * π * t := by
+    rw [measureReal_def, hmass, ENNReal.toReal_ofReal (by positivity)]
+  have : IsFiniteMeasure (rankOneFiberMeasure 1 (t ^ 2)) :=
+    ⟨by rw [hmass]; exact ENNReal.ofReal_lt_top⟩
+  have h := norm_integral_le_of_norm_le_const (μ := rankOneFiberMeasure 1 (t ^ 2))
+    (Eventually.of_forall hM)
+  rw [hreal] at h
+  rw [norm_smul, Real.norm_of_nonneg (by positivity)]
+  calc (2 * π * t)⁻¹ * ‖∫ p, f p ∂rankOneFiberMeasure 1 (t ^ 2)‖ ≤
+        (2 * π * t)⁻¹ * (M * (2 * π * t)) := mul_le_mul_of_nonneg_left h (by positivity)
+    _ = M := by
+        field_simp
+
 end Langlands.Shimura.KottwitzReal

@@ -191,8 +191,10 @@ section Exponential
 
 open scoped Matrix.Norms.L2Operator
 
-private local instance : NormedAlgebra ℚ M := NormedAlgebra.restrictScalars ℚ ℂ M
-private local instance : NormedAlgebra ℝ M := NormedAlgebra.restrictScalars ℝ ℂ M
+local instance signatureDetOneLieNormedAlgebraRat : NormedAlgebra ℚ M :=
+  NormedAlgebra.restrictScalars ℚ ℂ M
+local instance signatureDetOneLieNormedAlgebraReal : NormedAlgebra ℝ M :=
+  NormedAlgebra.restrictScalars ℝ ℂ M
 
 @[simp] theorem signatureDetOneLieCurve_matrix (X : su) (t : ℝ) :
     (signatureDetOneLieCurve r X t).val.val.val = exp (t • X.val) :=

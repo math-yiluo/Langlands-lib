@@ -209,4 +209,78 @@ theorem harrisShelstadRankOneProfileLimit_of_split_vanishing {R : ℝ} (hR : 0 <
   filter_upwards [hvan] with t ht
   rw [ht, sub_zero]
 
+/-- Uniformly in the root gap, the normalized profile difference is bounded by twice the axial
+radius times the radial Lipschitz constant, plus a bound for the test. -/
+theorem norm_rankOneProfileDifference_le {R : ℝ} (hR : 0 ≤ R) {F : ℝ × ℝ → ℂ}
+    (hF : Continuous F) {L : ℝ≥0} (hL : ∀ x, LipschitzWith L (fun r => F (x, r)))
+    {M : ℝ} (hM : ∀ p, ‖F p‖ ≤ M) {t : ℝ} (ht : 0 < t) :
+    ‖(2 * t)⁻¹ • (rankOneEllipticProfile R F t - rankOneSplitProfile R F t)‖ ≤
+      2 * R * L + M := by
+  set μ : Measure ℝ := volume.restrict (Icc (-R) R) with hμ
+  have : IsFiniteMeasure μ := isFiniteMeasure_restrict.mpr measure_Icc_lt_top.ne
+  let g (x : ℝ) := F (x, splitRadius t x)
+  let e (x : ℝ) := F (x, ellipticRadius t x)
+  have hg : Continuous g := by unfold g splitRadius; fun_prop
+  have he : Continuous e := by unfold e ellipticRadius; fun_prop
+  have hgi : Integrable g μ := hg.continuousOn.integrableOn_compact isCompact_Icc
+  have hei : Integrable e μ := he.continuousOn.integrableOn_compact isCompact_Icc
+  have hpartition := integral_add_compl measurableSet_Ioo hgi (s := Ioo (-t) t)
+  have hell : rankOneEllipticProfile R F t = ∫ x in (Ioo (-t) t)ᶜ, e x ∂μ := by
+    unfold rankOneEllipticProfile e
+    rw [hμ, Measure.restrict_restrict measurableSet_Ioo.compl]
+  have hdecomp : rankOneEllipticProfile R F t - rankOneSplitProfile R F t =
+      (∫ x, (Ioo (-t) t)ᶜ.indicator (fun x => e x - g x) x ∂μ) -
+        ∫ x in Ioo (-t) t, g x ∂μ := by
+    rw [integral_indicator measurableSet_Ioo.compl,
+      integral_sub hei.integrableOn hgi.integrableOn, hell]
+    change _ - ∫ x, g x ∂μ = _
+    rw [← hpartition]
+    abel
+  have hgap (x : ℝ) (hx : x ∈ (Ioo (-t) t)ᶜ) : ‖e x - g x‖ ≤ 2 * t * L := by
+    have hx' : t ≤ |x| := by
+      by_contra! h
+      exact hx (abs_lt.mp h)
+    have hsum : t ≤ splitRadius t x + ellipticRadius t x :=
+      (splitRadius_ge t x).trans (le_add_of_nonneg_right (Real.sqrt_nonneg _))
+    have hdiff : splitRadius t x - ellipticRadius t x ≤ 2 * t := by
+      have h1 : t / (splitRadius t x + ellipticRadius t x) ≤ 1 :=
+        div_le_one_of_le₀ hsum (ht.le.trans hsum)
+      rw [← radius_difference ht hx', div_le_one (by positivity)] at h1
+      exact h1
+    have hLip := (hL x).norm_sub_le (ellipticRadius t x) (splitRadius t x)
+    rw [Real.norm_eq_abs, abs_of_nonpos (sub_nonpos.mpr (ellipticRadius_le t x)),
+      neg_sub] at hLip
+    calc ‖e x - g x‖ ≤ L * (splitRadius t x - ellipticRadius t x) := hLip
+      _ ≤ L * (2 * t) := mul_le_mul_of_nonneg_left hdiff L.coe_nonneg
+      _ = 2 * t * L := by ring
+  have hout : ‖∫ x, (Ioo (-t) t)ᶜ.indicator (fun x => e x - g x) x ∂μ‖ ≤
+      2 * t * L * (2 * R) := by
+    have h := norm_integral_le_of_norm_le_const (μ := μ) (C := 2 * t * L)
+      (f := (Ioo (-t) t)ᶜ.indicator (fun x => e x - g x)) (Eventually.of_forall fun x => by
+        by_cases hx : x ∈ (Ioo (-t) t)ᶜ
+        · rw [indicator_of_mem hx]
+          exact hgap x hx
+        · rw [indicator_of_notMem hx, norm_zero]
+          positivity)
+    rwa [hμ, measureReal_restrict_apply_univ, Real.volume_real_Icc_of_le (by linarith),
+      sub_neg_eq_add, ← two_mul] at h
+  have hin : ‖∫ x in Ioo (-t) t, g x ∂μ‖ ≤ M * (2 * t) := by
+    have h := norm_setIntegral_le_of_norm_le_const (μ := μ) (s := Ioo (-t) t) (f := g)
+      (C := M) (measure_lt_top μ _) (fun x _ => hM _)
+    refine h.trans (mul_le_mul_of_nonneg_left ?_ ((norm_nonneg _).trans (hM 0)))
+    rw [hμ, measureReal_restrict_apply measurableSet_Ioo]
+    calc volume.real (Ioo (-t) t ∩ Icc (-R) R) ≤ volume.real (Ioo (-t) t) :=
+          measureReal_mono inter_subset_left measure_Ioo_lt_top.ne
+      _ = 2 * t := by
+          rw [Real.volume_real_Ioo_of_le (by linarith)]
+          ring
+  rw [hdecomp, norm_smul, Real.norm_eq_abs, abs_of_pos (by positivity : 0 < (2 * t)⁻¹)]
+  calc (2 * t)⁻¹ * ‖(∫ x, (Ioo (-t) t)ᶜ.indicator (fun x => e x - g x) x ∂μ) -
+        ∫ x in Ioo (-t) t, g x ∂μ‖ ≤
+        (2 * t)⁻¹ * (2 * t * L * (2 * R) + M * (2 * t)) :=
+        mul_le_mul_of_nonneg_left ((norm_sub_le _ _).trans (add_le_add hout hin))
+          (by positivity)
+    _ = 2 * R * L + M := by
+        field_simp
+
 end Langlands.Shimura.KottwitzReal

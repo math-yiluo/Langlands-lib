@@ -1,8 +1,9 @@
 # The Lie action on the matrix multiplicity space
 
 Kottwitz identifies the multiplier-one real group with a product of signature
-unitary groups and uses the infinitesimal character of the contragredient
-coefficient to specify its packet. The product is in Section 1, printed p. 655,
+unitary groups, and uses the central and infinitesimal characters of the
+contragredient coefficient to specify the discrete-series packet of the full
+similitude group \(G(\mathbb R)\). The product is in Section 1, printed p. 655,
 and the packet condition is on p. 657 of *On the λ-adic representations
 associated to some simple Shimura varieties* (1992). The comparison below is
 derived from the signature product and the coordinate construction of

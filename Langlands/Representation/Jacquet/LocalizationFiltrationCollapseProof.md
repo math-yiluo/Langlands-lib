@@ -5,7 +5,7 @@ The theorem
 closed published proposition
 `Langlands.Jacquet.Localization.FiltrationCollapseStatement.{uG,uV}`.
 Its group and representation-carrier universes are independent. The statement
-pair and all its imports are preserved.
+follows from the linear equivalence `localizedSurvivingGradedEquiv`.
 
 The proof uses the actual finite filtration, its invariant subspaces, their
 successive quotients, and the actual character-localization maps. The selected
@@ -16,7 +16,7 @@ quotient can occur at any index and can itself have zero localization.
 Write `S_k = s.subrepresentation k`, `Q_i = s.gradedRepresentation i`, and
 `C(ρ) = Coinvariants ρ ⊤ (θ.comp (⊤ : Subgroup G).subtype)`.
 
-The private `stepEmbedding` is the inclusion of a subrepresentation into
+The map `filtrationStepEmbedding` includes a subrepresentation into
 the ambient representation. The private `stepInclusion` is the actual
 submodule inclusion for two ordered subrepresentations. Both are
 intertwiners because the step actions restrict the ambient action.
@@ -31,9 +31,7 @@ lying in the lower step. Such a vector has a unique lift to the lower step.
 Together with `s.gradedProjection_surjective`, this derives the adjacent
 short exact sequences from the filtration data.
 
-`isSmooth_of_injective`, applied to `stepEmbedding`, gives smoothness of
-every step from smoothness of the ambient representation. The restricted
-character on the top subgroup is locally constant by composition with
+The restricted character on the top subgroup is locally constant by composition with
 the continuous subtype map. The normalizing subgroup is `⊥`: its inclusion
 in the normalizer is automatic, and its only element is the identity,
 so it preserves the character.
@@ -48,47 +46,37 @@ f_i : C(S_i) → C(S_(i+1)),
 p_i : C(S_(i+1)) → C(Q_i)
 ```
 
-are respectively injective, middle exact, and surjective. The Lean proof
-uses `mapLinear`, definitionally the underlying linear map of the
-`Localization.map` appearing in those imported theorems. Only smoothness
-of the upper step is required by the injectivity theorem.
+are exact at `C(S_(i+1))`, and `p_i` is surjective. The Lean proof uses
+`mapLinear`, the underlying linear map of `Localization.map`. It applies
+smooth injectivity to the inclusion into the ambient representation.
 
 If `i ≠ j`, the hypothesis that `C(Q_i)` is subsingleton makes every
 upper-step vector lie in the kernel of `p_i`. Middle exactness then
-makes `f_i` surjective. Combined with injectivity this gives a linear
-equivalence through `LinearEquiv.ofBijective`.
+makes `f_i` surjective.
 
 ## Implemented finite induction and endpoints
 
-The initial step is zero by `s.subrepresentation_zero`. Its carrier is
-subsingleton, and so is its localization. `Fin.induction` proves, for
-each step index `k`, both implications:
+The theorem `localizedSurvivingStep_bijective` proves that the maps from
+`C(S_(j+1))` to `C(A)` and `C(Q_j)` are both bijections. Forward induction
+from the zero step shows that `C(S_k)` is subsingleton for `k ≤ j`. At
+each successor index in this range, the preceding localized inclusion is
+surjective. Thus the range of `f_j` is zero, so exactness makes `p_j`
+injective.
 
-```text
-k ≤ j  →  Subsingleton (C(S_k)),
-j < k  →  Nonempty (C(S_k) ≃ₗ[ℂ] C(Q_j)).
-```
+Reverse induction shows that the localized inclusion from any step
+`k ≥ j + 1` into `A` is surjective. The last step equals the whole
+representation by `s.subrepresentation_last`. At a preceding step in
+this range, a representative in the next step lifts along the
+surjective localized inclusion because the intervening graded quotient
+vanishes. Smooth injectivity makes the localized inclusion from step
+`j + 1` into `A` a bijection.
 
-In a successor step below or at `j`, the relevant quotient has index
-different from `j`. The surjective localized inclusion carries the
-subsingleton previous step onto the new step.
-
-At index `j`, the preceding step is subsingleton. If two elements have
-the same image under `p_j`, their difference lies in its kernel and
-therefore in the range of `f_j`. Every vector in the source of `f_j`
-is zero, so the difference vanishes. Thus `p_j` is injective as well
-as surjective, giving the required equivalence at step `j + 1`.
-
-At a later index, the inverse of the bijective localized inclusion
-is composed with the previous equivalence to `C(Q_j)`. This proves the
-second implication throughout the remaining steps.
-
-Finally `j.isLt` places the last step above `j`. The endpoint identity
-`s.subrepresentation_last` makes its actual inclusion into `A` surjective.
-Its localization is bijective by the same imported injectivity and
-surjectivity results. Composing the inverse of that equivalence with the
-inductively constructed equivalence proves the required existence of
-`C(A) ≃ₗ[ℂ] C(Q_j)`.
+The equivalence `localizedSurvivingGradedEquiv` composes the inverse of
+that localized inclusion with `p_j`. The lemma
+`localizedSurvivingGradedEquiv_mk` computes its value on the class of a
+vector from `S_(j+1)`. It cancels the localized inclusion against its
+inverse and returns the class of the vector's image under
+`s.gradedProjection j`.
 
 ## Source, provenance, and scope
 
@@ -109,8 +97,8 @@ condition and exactness; section 1.11 on that page describes finite
 zero-to-full filtrations. No source-specific errata entry was found in
 the available project and Library notes.
 
-The single-survivor assertion is an internal consequence, not a literal
-theorem quotation from BZ77. Its arbitrary-topological-group scope comes
+The single-survivor assertion is a finite-filtration consequence of
+the exactness in BZ77. Its arbitrary-topological-group scope comes
 from the published localization exactness proof. The conclusion concerns
 complex quotient vector spaces, with no additional action or modulus
 normalization. No splitting, finite-dimensionality, or additional

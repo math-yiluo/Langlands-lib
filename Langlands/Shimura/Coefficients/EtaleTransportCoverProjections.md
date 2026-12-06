@@ -1,0 +1,3 @@
+# Projections of the common étale transport cover
+
+The iterated pullback isomorphism across a square respects the composite projection back to the original cover. The two projections from the base-changed common transport cover thus map to the original source and target projections. For the source map this concerns its postcomposition along the étale base map and projection to the unpulled cover. Changing the source cover by an isomorphism is compatible with that postcomposed source map. The proof uses naturality of the first pullback projection and the projection equations of the iterated pullback comparisons.

@@ -181,13 +181,48 @@ def CyclicInductionAuxiliaryGlobalTestStatement : Prop :=
       IsCyclicInductionAuxiliaryFactor p₂ w₂ hw₂ b χ hχ σ e₀ (μG p₂) (μH w₂.1) (f w₂.1) ∧
       HasNonzeroCuspidalGlobalTestTrace L r S f a
 
+set_option backward.isDefEq.respectTransparency false in
+/-- Choose two unramified inert places outside `B` and globalize the test at `w₀`
+with compact matching factors at their unique upper places and an archimedean kernel
+from a prescribed class `P`: it suffices that for every point of `GL_{r+1}(L_∞)` some
+kernel in `P` takes nonnegative real values and has positive real part there. -/
+def CyclicInductionAuxiliaryKernelGlobalTestStatement : Prop :=
+  ∀ (K L : Type u) [Field K] [NumberField K] [Field L] [NumberField L]
+    [Algebra K L] [FiniteDimensional K L] (r d : ℕ)
+    (σ : L ≃ₐ[K] L) (_ : IsCyclicAlgebra σ d) (b : Module.Basis (Fin d) K L)
+    (χ : HeckeCharacter K) (hχ : χ.IsUnitary) (_ : χ.HasNormKernel L)
+    (e₀ : L) (_ : e₀ ≠ 0) (_ : σ e₀ = (-1) ^ ((r + 1) * (d - 1)) * e₀)
+    (_ : ∀ B : Finset (Global.FinitePlace K), ∃ p : Global.FinitePlace K,
+      p ∉ B ∧ (Ideal.map (algebraMap (𝓞 K) (𝓞 L)) p.asIdeal).IsPrime)
+    (B : Finset (Global.FinitePlace K)) (p₀ : Global.FinitePlace K) (w₀ : FinitePlacesAbove L p₀)
+    (f₀ : SchwartzBruhat (FiniteLocalGL L (r + 1) w₀.1)) (_ : HasOrdinaryOrbitalNonvanishingWindow f₀)
+    (μG : ∀ p : Global.FinitePlace K, Measure (FiniteLocalGL K ((r + 1) * d) p))
+    [∀ p, (μG p).IsHaarMeasure]
+    (μH : ∀ w : Global.FinitePlace L, Measure (FiniteLocalGL L (r + 1) w)) [∀ w, (μH w).IsHaarMeasure]
+    (P : ArchimedeanGL.SmoothCompactKernel L (r + 1) → Prop)
+    (_ : ∀ g₀ : InfiniteAdelicGL L (r + 1), ∃ a : ArchimedeanGL.SmoothCompactKernel L (r + 1),
+      P a ∧ (∀ g, IsNonnegReal (ArchimedeanGL.kernelToContinuousMap L (r + 1) a g)) ∧
+        0 < (ArchimedeanGL.kernelToContinuousMap L (r + 1) a g₀).re),
+    ∃ (p₁ p₂ : Global.FinitePlace K) (w₁ : FinitePlacesAbove L p₁) (w₂ : FinitePlacesAbove L p₂)
+      (hw₁ : ∀ w : FinitePlacesAbove L p₁, w = w₁) (hw₂ : ∀ w : FinitePlacesAbove L p₂, w = w₂)
+      (S : Finset (Global.FinitePlace L))
+      (f : ∀ w : Global.FinitePlace L, SchwartzBruhat (FiniteLocalGL L (r + 1) w))
+      (a : ArchimedeanGL.SmoothCompactKernel L (r + 1)),
+      p₀ ≠ p₁ ∧ p₀ ≠ p₂ ∧ p₁ ≠ p₂ ∧ p₁ ∉ B ∧ p₂ ∉ B ∧
+      w₁.1.asIdeal.ramificationIdx (𝓞 K) = 1 ∧ w₂.1.asIdeal.ramificationIdx (𝓞 K) = 1 ∧
+      w₀.1 ∈ S ∧ w₁.1 ∈ S ∧ w₂.1 ∈ S ∧ f w₀.1 = f₀ ∧
+      IsCyclicInductionAuxiliaryFactor p₁ w₁ hw₁ b χ hχ σ e₀ (μG p₁) (μH w₁.1) (f w₁.1) ∧
+      IsCyclicInductionAuxiliaryFactor p₂ w₂ hw₂ b χ hχ σ e₀ (μG p₂) (μH w₂.1) (f w₂.1) ∧
+      P a ∧ HasNonzeroCuspidalGlobalTestTrace L r S f a
+
 set_option maxRecDepth 4000 in
 set_option maxHeartbeats 6000000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- Apply the three-place globalization to the distinguished test and the
-upper members of the inert matching pairs. -/
-theorem cyclicInductionAuxiliaryGlobalTest : CyclicInductionAuxiliaryGlobalTestStatement.{u} := by
-  intro K L _ _ _ _ _ _ r d σ hσ b χ hχ hχnorm e₀ he₀ hEig hInert B p₀ w₀ f₀ hU₀ μG _ μH _
+/-- Apply the three-place globalization to the distinguished test, the upper
+members of the inert matching pairs and the kernel class `P`. -/
+theorem cyclicInductionAuxiliaryKernelGlobalTest :
+    CyclicInductionAuxiliaryKernelGlobalTestStatement.{u} := by
+  intro K L _ _ _ _ _ _ r d σ hσ b χ hχ hχnorm e₀ he₀ hEig hInert B p₀ w₀ f₀ hU₀ μG _ μH _ P hP
   classical
   let B₀ := insert p₀ B
   obtain ⟨p₁, hp₁, hp₁prime⟩ := hInert (B₀ ∪ ramifiedFinitePlaces K L)
@@ -238,8 +273,8 @@ theorem cyclicInductionAuxiliaryGlobalTest : CyclicInductionAuxiliaryGlobalTestS
     LocalFieldTopology.generalLinear_locallyCompactSpace (w.adicCompletion L) (r + 1)
   let : ∀ w : Global.FinitePlace L, TotallyDisconnectedSpace (FiniteLocalGL L (r + 1) w) := fun w =>
     LocalFieldTopology.generalLinear_totallyDisconnectedSpace (w.adicCompletion L) (r + 1)
-  obtain ⟨S, f, a, h0S, h1S, h2S, hF₀, hF₁, hF₂, hint, hTC, hcusp, htrace⟩ :=
-    exists_globalTest_trace_ne_zero L r parabolicDynamic hG T i hi PUnit e hc
+  obtain ⟨S, f, a, h0S, h1S, h2S, hF₀, hF₁, hF₂, haP, hint, hTC, hcusp, htrace⟩ :=
+    exists_globalTest_trace_ne_zero_of_kernels L r parabolicDynamic hG T i hi PUnit e hc
       w₀.1 w₁.1 w₂.1 hw01 hw02 hw12 Φ hcuspΦ (by
         rintro w (rfl | rfl | rfl)
         · rw [hΦ₀]
@@ -247,13 +282,25 @@ theorem cyclicInductionAuxiliaryGlobalTest : CyclicInductionAuxiliaryGlobalTestS
         · rw [hΦ₁]
           exact hU₁
         · rw [hΦ₂]
-          exact hU₂)
+          exact hU₂) P hP
   refine ⟨p₁, p₂, w₁, w₂, hw₁, hw₂, S, f, a, h01, h02, h12,
     fun h => hp₁B (Finset.mem_insert_of_mem h),
     fun h => hp₂B (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem h)),
-    he₁, he₂, h0S, h1S, h2S, hF₀.trans hΦ₀, ?_, ?_, ⟨hint, hTC, hcusp, htrace⟩⟩
+    he₁, he₂, h0S, h1S, h2S, hF₀.trans hΦ₀, ?_, ?_, haP, ⟨hint, hTC, hcusp, htrace⟩⟩
   · rwa [hF₁, hΦ₁]
   · rwa [hF₂, hΦ₂]
+
+/-- Apply the kernel-class globalization with all smooth compactly supported kernels. -/
+theorem cyclicInductionAuxiliaryGlobalTest : CyclicInductionAuxiliaryGlobalTestStatement.{u} := by
+  intro K L _ _ _ _ _ _ r d σ hσ b χ hχ hχnorm e₀ he₀ hEig hInert B p₀ w₀ f₀ hU₀ μG _ μH _
+  obtain ⟨p₁, p₂, w₁, w₂, hw₁, hw₂, S, f, a, h01, h02, h12, hp₁, hp₂, he₁, he₂, h0S, h1S, h2S,
+      hf₀, hm₁, hm₂, -, htrace⟩ :=
+    cyclicInductionAuxiliaryKernelGlobalTest K L r d σ hσ b χ hχ hχnorm e₀ he₀ hEig hInert B p₀ w₀
+      f₀ hU₀ μG μH (fun _ => True) fun g₀ => by
+        obtain ⟨a, ha_nn, ha_pos⟩ := exists_nonneg_kernel_pos L (r + 1) g₀
+        exact ⟨a, trivial, ha_nn, ha_pos⟩
+  exact ⟨p₁, p₂, w₁, w₂, hw₁, hw₂, S, f, a, h01, h02, h12, hp₁, hp₂, he₁, he₂, h0S, h1S, h2S,
+    hf₀, hm₁, hm₂, htrace⟩
 
 end Cyclic
 
