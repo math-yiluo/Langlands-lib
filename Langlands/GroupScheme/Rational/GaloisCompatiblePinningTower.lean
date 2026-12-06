@@ -13,6 +13,7 @@ import Langlands.GroupScheme.Reductive.RootDatumTorusTransport
 import Langlands.GroupScheme.Torus.StrictHenselianMaximalReduction
 import Langlands.GroupScheme.Lie.WeightSupportGalois
 import Langlands.AbelianScheme.Tate.BaseChangeCoherence
+import Langlands.GroupScheme.Reductive.StarActionFiniteStageTowerProjection
 
 /-! # Galois-compatible pinnings restricted to an intermediate field -/
 
@@ -161,15 +162,6 @@ local notation "G_K" => CategoryTheory.Functor.obj (GroupScheme.baseChange (alge
 local notation "G_ℓK" => CategoryTheory.Functor.obj
   (GroupScheme.baseChange (algebraBaseMap ℓ K)) (G_ℓ)
 
-private theorem groupTowerIsoOf_inv_fst' {S U V : Scheme.{u}} (b' : U ⟶ S) (j' : V ⟶ U)
-    (H : GroupScheme S) (c' : V ⟶ S) (hc' : j' ≫ b' = c') :
-    (StarActionFiniteStage.groupTowerIsoOf b' j' c' hc' H).inv.hom.hom.left ≫
-        pullback.fst H.X.hom c' =
-      pullback.fst (pullback.snd H.X.hom b') j' ≫ pullback.fst H.X.hom b' := by
-  subst c'
-  rw [StarActionFiniteStage.groupTowerIsoOf, eqToIso_refl, Iso.refl_trans]
-  exact baseChangeCompIso_inv_fst b' j' H
-
 omit [IsAffineHom G.X.hom] in
 private theorem groupTowerIso_hom_fst :
     (groupTowerIso k ℓ K G).hom.hom.hom.left ≫
@@ -180,7 +172,7 @@ private theorem groupTowerIso_hom_fst :
       pullback.fst G.X.hom (algebraBaseMap k K) =
         pullback.fst (G_ℓ).X.hom (algebraBaseMap ℓ K) ≫
           pullback.fst G.X.hom (algebraBaseMap k ℓ) :=
-    groupTowerIsoOf_inv_fst' _ _ G _ _
+    StarActionFiniteStage.groupTowerIsoOf_inv_projection _ _ _ _ G
   rw [← hinv, ← Category.assoc]
   change ((groupTowerIso k ℓ K G).hom ≫ (groupTowerIso k ℓ K G).inv).hom.hom.left ≫ _ = _
   rw [Iso.hom_inv_id]

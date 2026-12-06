@@ -1,0 +1,7 @@
+# Exponential twists in the compact picture
+
+Let $G$ be a topological group with $G=PK$, where $P$ is a closed subgroup and $K$ a compact subgroup. A continuous homomorphism $\ell:P\to\mathbb R^d$ that vanishes on $P\cap K$ determines the function $s(pk)=\ell(p)$. Its values agree on the fibres of multiplication because two choices of $p$ differ by an element of $P\cap K$. The proper surjection $P\times K\to G$ proved in `ContinuousCoinducedCompactPicture` makes $s$ continuous. The declaration `coinductionRelativeParameter` gives this coordinate.
+
+For $z\in\mathbb C^d$ let $E_z(x)=\exp(\sum_i z_i x_i)$ on $\mathbb R^d$. The inducing action is twisted by the character $p\mapsto E_z(\ell(p))$. This leaves the action of $P\cap K$ fixed.
+
+For the compact-picture equivalence, assume $G$ is Hausdorff and $\pi$ is an action of $P$ on a topological complex module $V$ with jointly continuous evaluation $(p,v)\mapsto\pi(p)v$. The equivalence identifies the restriction of the twisted coinduction to $K$ with the continuous sections on $K$ covariant under the restriction of $\pi$ to $P\cap K$. The action `coinducedExponentialTwistCompact` on this common space is the conjugate of right translation on the twisted coinduction. If $kg=pk'$, its value at $k$ on a compact section $f$ is $E_z(\ell(p))\pi(p)f(k')$. Consequently the translated value at $z$ is the value at zero multiplied by $E_z(s(kg))$. This formula follows from the covariance extension formula of the compact picture. For fixed $s(kg)$ the scalar factor is entire in $z$.

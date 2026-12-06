@@ -11,6 +11,7 @@ import Mathlib.LinearAlgebra.Semisimple
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RepresentationTheory.Irreducible
 import Mathlib.Topology.Algebra.Group.Quotient
+import Langlands.Representation.Archimedean.LinearActionAndDual
 
 /-! # Real test functions for the Harris similitude group -/
 
@@ -239,26 +240,10 @@ def IsIrreducibleCoefficient : Prop :=
   Representation.IsIrreducible
     (LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp (ρ.act ℂ))
 
-/-- The contragredient of a Lie algebra action is its negative transpose on the dual. -/
-private def dualLie {V : Type a} [AddCommGroup V] [Module ℂ V]
-    (d : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ V) : 𝔤 →ₗ⁅ℂ⁆ Module.End ℂ (Module.Dual ℂ V) where
-  toFun X := -(d X).dualMap
-  map_add' X Y := by
-    ext f x
-    simp [LinearMap.dualMap_apply, add_comm]
-  map_smul' c X := by
-    ext f x
-    simp [LinearMap.dualMap_apply]
-  map_lie' {X Y} := by
-    rw [LieHom.map_lie]
-    ext f x
-    simp [LieRing.of_associative_ring_bracket, LinearMap.dualMap_apply, Module.End.mul_apply,
-      neg_sub]
-
 /-- The centre of `U(𝔤)` acts by the same scalars as on the contragredient of `ξ`. -/
 def HasDualInfinitesimalCharacter (P : RealRepresentation.{u,v,w,h} D C) : Prop :=
   ∀ z : Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ 𝔤), ∃ c : ℂ,
-    UniversalEnvelopingAlgebra.lift ℂ (dualLie D (D.coefficientLie ρ)) z = c • 1 ∧
+    UniversalEnvelopingAlgebra.lift ℂ (Langlands.Archimedean.contragredientLie (D.coefficientLie ρ)) z = c • 1 ∧
     UniversalEnvelopingAlgebra.lift ℂ P.lie z = c • 1
 
 /-- Relative Lie algebra cohomology with the actual tensor product actions of `π_∞` and `ξ`. -/

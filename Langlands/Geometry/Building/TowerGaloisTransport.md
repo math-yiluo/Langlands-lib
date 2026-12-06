@@ -94,3 +94,5 @@ from `G ×ₖ ℓ` with the restriction of the action of `Gal(K/k)` computed fro
 `G`. This module proves
 that identification on root-function families. The identification of
 `G ×ₖ K` with `(G ×ₖ ℓ) ×_ℓ K` is the standard transitivity of base change.
+
+The first-projection calculation uses `StarActionFiniteStage.groupTowerIsoOf_inv_projection`.

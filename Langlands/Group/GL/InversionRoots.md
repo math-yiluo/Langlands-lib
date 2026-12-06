@@ -76,3 +76,5 @@ counting identity for \((ws_k)\cdot s_k\) the intersection is empty
 because \(s_k\) reverses only the pair \(\{k,k+1\}\), whose image
 under \(s_k\) the permutation \(ws_k\) does not reverse, since \(w\)
 does.
+
+`permutationInversions_adjacentSwap` gives the singleton inversion set of an adjacent transposition.

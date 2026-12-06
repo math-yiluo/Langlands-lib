@@ -63,7 +63,8 @@ def harrisRealChartHomeomorph :
           (continuous_fst.comp continuous_subtype_val)).prodMk
           (continuous_snd.comp continuous_subtype_val)) _ }
 
-private theorem complexLieChartEquiv_mem_kAlgebra (X : D.complexLieAlgebra) :
+/-- The complex Lie chart identifies the two compact Lie subalgebras. -/
+theorem complexLieChartEquiv_mem_kAlgebra (X : D.complexLieAlgebra) :
     φ X ∈ (Pm).kAlgebra ↔ X ∈ (P).kAlgebra := by
   change φ X ∈ harrisKAlgebra n I d ↔ X ∈ D.complexArchimedeanCentralizerLie C
   rw [← D.complexLieChartEquiv_map_centralizer C]

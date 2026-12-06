@@ -4,6 +4,7 @@ import Langlands.HarmonicAnalysis.HaarConjugacy
 import Langlands.HarmonicAnalysis.UnitConjugation.NilpotentCentralizerDeterminant
 import Langlands.HarmonicAnalysis.UnitConjugation.NilpotentOrbitalHomogeneityStatement
 import Langlands.HarmonicAnalysis.UnitConjugation.NilpotentScalarConjugation
+import Langlands.HarmonicAnalysis.UnitConjugation.SubgroupOrbitalDistribution
 import Langlands.HarmonicAnalysis.UnitConjugation.UnitHaarAutomorphism
 
 /-! # Harish-Chandra's homogeneity of nilpotent orbital integrals -/
@@ -54,12 +55,25 @@ private def centralizerUnitsEquiv (F : Type*) {A : Type*} [Field F] [Ring A] [Al
 
 universe u v
 
-/-- **Harish-Chandra's Lemma 3.2** for the unit group of a finite-dimensional semisimple
-local algebra. -/
-theorem lieAlgebraNilpotentOrbitalHomogeneity :
-    LieAlgebraNilpotentOrbitalHomogeneityStatement.{u, v} := by
-  intro F _ _ _ _ _ A _ _ _ _ _ _ _ _ N hN _ _ μG _ μH _ _ ν hν hconv t f
-  let _ : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
+/-- Homogeneity on a subgroup orbit when a conjugator for square dilation belongs to
+the subgroup. -/
+theorem subgroupNilpotentOrbitalHomogeneityOfConjugator
+    (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    [CharZero F] {A : Type v} [Ring A] [Algebra F A] [FiniteDimensional F A] [IsSemisimpleRing A]
+    [TopologicalSpace A] [IsModuleTopology F A] [IsTopologicalRing A]
+    [MeasurableSpace Aˣ] [BorelSpace Aˣ]
+    (N : A) (Γ : Subgroup Aˣ) [Γ.Normal] (hΓ : IsOpen (Γ : Set Aˣ))
+    [MeasurableSpace (LeftQuotient (conjugationCentralizer N))]
+    [BorelSpace (LeftQuotient (conjugationCentralizer N))]
+    (μG : Measure Aˣ) [μG.IsHaarMeasure]
+    (μH : Measure (conjugationCentralizer N)) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
+    (ν : Measure (LeftQuotient (conjugationCentralizer N)))
+    (hν : IsCompatible (conjugationCentralizer N) μG μH ν)
+    (hconv : OrbitalIntegralConverges N ν) (t : Fˣ) (u : Aˣ) (huΓ : u ∈ Γ)
+    (hu : conjugationLinearEquiv F u N = (↑(t ^ 2) : F) • N) (f : SchwartzBruhat A) :
+    subgroupOrbitalDistribution N Γ ν hconv (scalarDilation (t ^ 2) f) =
+      ((distribHaarChar F t : ℝ) : ℂ) ^ (finrank F A - finrank F (Subalgebra.centralizer F {N})) *
+        subgroupOrbitalDistribution N Γ ν hconv f := by
   let _ := IsModuleTopology.toContinuousSMul F A
   let _ : LocallyCompactSpace A := locallyCompactSpace_of_finiteDimensional F A
   let _ : T2Space A := t2Space_of_finiteDimensional F A
@@ -83,8 +97,6 @@ theorem lieAlgebraNilpotentOrbitalHomogeneity :
   let _ : SecondCountableTopology H := TopologicalSpace.Subtype.secondCountableTopology (H : Set Aˣ)
   let _ : μG.Regular := inferInstance
   let _ : μH.Regular := inferInstance
-  obtain ⟨u, hu⟩ := nilpotentScalarConjugation (F := F) hN (t ^ 2)
-  change conjugationLinearEquiv F u N = (↑(t ^ 2) : F) • N at hu
   let α := unitConjugation u
   have hs := Units.ne_zero (t ^ 2)
   have hα (g : Aˣ) : α g ∈ H ↔ g ∈ H := by
@@ -122,6 +134,24 @@ theorem lieAlgebraNilpotentOrbitalHomogeneity :
   change Measure.map φ ν = ((mulEquivHaarChar β / mulEquivHaarChar α : ℝ≥0) : ℝ≥0∞) • ν
     at hmap
   rw [hHmod, hGmod, div_one] at hmap
+  let B := subgroupOrbitCell H Γ
+  have hφB : φ ⁻¹' B = B := by
+    ext q
+    induction q using Quotient.inductionOn with
+    | _ g =>
+      change leftQuotientMap H (u * g * u⁻¹) ∈ B ↔ leftQuotientMap H g ∈ B
+      have hB (x : Aˣ) : leftQuotientMap H x ∈ B ↔ x ∈ H ⊔ Γ :=
+        Set.ext_iff.mp (preimage_subgroupOrbitCell H Γ) x
+      have h : u ∈ H ⊔ Γ := (show Γ ≤ H ⊔ Γ from le_sup_right) huΓ
+      rw [hB, hB, (H ⊔ Γ).mul_mem_cancel_right ((H ⊔ Γ).inv_mem h),
+        (H ⊔ Γ).mul_mem_cancel_left h]
+  have hmapB : Measure.map φ (ν.restrict B) =
+      ((distribHaarChar F t ^ d : ℝ≥0) : ℝ≥0∞) • ν.restrict B := by
+    have h := Measure.restrict_map (μ := ν) φ.toMeasurableEquiv.measurable
+      (isClopen_subgroupOrbitCell H Γ hΓ).2.measurableSet
+    change (Measure.map φ ν).restrict B = Measure.map φ (ν.restrict (φ ⁻¹' B)) at h
+    rw [hφB, hmap, Measure.restrict_smul] at h
+    exact h.symm
   have huinv : conjugationLinearEquiv F u⁻¹ N = (t ^ 2)⁻¹ • N := by
     have h := congrArg (conjugationLinearEquiv F u⁻¹) hu
     have he (X : A) : conjugationLinearEquiv F u⁻¹ (conjugationLinearEquiv F u X) = X := by
@@ -150,18 +180,33 @@ theorem lieAlgebraNilpotentOrbitalHomogeneity :
         (↑(g⁻¹) : A) * conjugationLinearEquiv F u⁻¹ N * (g : A) by
           simp only [conjugationLinearEquiv_apply, inv_inv, mul_assoc], huinv,
         mul_smul_comm, smul_mul_assoc]
-  rw [orbitalDistribution_apply, orbitalDistribution_apply]
+  simp only [subgroupOrbitalDistribution_apply]
+  change (∫ q, orbitalIntegrand N (scalarDilation (t ^ 2) f) q ∂ν.restrict B) =
+    _ * ∫ q, orbitalIntegrand N f q ∂ν.restrict B
   simp_rw [hf]
-  have hpullback : (∫ q : LeftQuotient H, orbitalIntegrand N f (rightTranslate H u (φ q)) ∂ν) =
-      ∫ q : LeftQuotient H, orbitalIntegrand N f (rightTranslate H u q) ∂Measure.map φ ν :=
+  have hpullback :
+      (∫ q, orbitalIntegrand N f (rightTranslate H u (φ q)) ∂ν.restrict B) =
+        ∫ q, orbitalIntegrand N f (rightTranslate H u q) ∂Measure.map φ (ν.restrict B) :=
     (integral_map_equiv φ.toMeasurableEquiv (fun q => orbitalIntegrand N f (rightTranslate H u q))).symm
   rw [hpullback]
-  have htranslate : (∫ q : LeftQuotient H, orbitalIntegrand N f (rightTranslate H u q) ∂ν) =
-      ∫ q : LeftQuotient H, orbitalIntegrand N f q ∂ν :=
-    (hν.right_invariant u).integral_comp
+  have htranslate : (∫ q, orbitalIntegrand N f (rightTranslate H u q) ∂ν.restrict B) =
+      ∫ q, orbitalIntegrand N f q ∂ν.restrict B :=
+    (measurePreserving_rightTranslate_restrict_subgroupOrbitCell H Γ hΓ ν huΓ
+      (hν.right_invariant u)).integral_comp
       (rightTranslate H u).toMeasurableEquiv.measurableEmbedding _
-  rw [hmap, integral_smul_measure, ENNReal.coe_toReal, Complex.real_smul,
-    htranslate]
-  simp only [NNReal.coe_pow, Complex.ofReal_pow, d, C, H]
+  rw [hmapB, integral_smul_measure, ENNReal.coe_toReal, Complex.real_smul, htranslate]
+  simp only [NNReal.coe_pow, Complex.ofReal_pow, d, C]
+
+/-- **Harish-Chandra's Lemma 3.2** for the unit group of a finite-dimensional semisimple
+local algebra. -/
+theorem lieAlgebraNilpotentOrbitalHomogeneity :
+    LieAlgebraNilpotentOrbitalHomogeneityStatement.{u, v} := by
+  intro F _ _ _ _ _ A _ _ _ _ _ _ _ _ N hN _ _ μG _ μH _ _ ν hν hconv t f
+  let _ : IsTopologicalRing A := IsModuleTopology.isTopologicalRing F A
+  obtain ⟨u, hu⟩ := nilpotentScalarConjugation (F := F) hN (t ^ 2)
+  have hcell := subgroupOrbitCell_eq_univ (conjugationCentralizer N) (⊤ : Subgroup Aˣ) (by simp)
+  simpa only [subgroupOrbitalDistribution_apply, hcell, restrict_univ, orbitalDistribution_apply]
+    using subgroupNilpotentOrbitalHomogeneityOfConjugator F N ⊤ isOpen_univ
+      μG μH ν hν hconv t u (Subgroup.mem_top _) hu f
 
 end Langlands.HarmonicAnalysis

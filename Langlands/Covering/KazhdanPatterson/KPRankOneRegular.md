@@ -84,3 +84,5 @@ Let \(k,k'\) be adjacent, \(k+1=k'\).
   `kpIntertwiningNormalizationScale_weylTwist_simpleReflection`: a
   character and its inverse are trivial on the same principal-unit levels.
   So the pullback has the same normalization scale for the reflection.
+
+The singleton inversion formula uses `GeneralLinear.permutationInversions_adjacentSwap`.

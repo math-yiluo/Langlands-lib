@@ -28,13 +28,7 @@ variable {k ℓ : Type u} [Field k] [Field ℓ] [Algebra k ℓ]
 
 local notation "b" => algebraBaseMap k ℓ
 
-@[simp] theorem scalarExtensionDirection_tmul (s : S ⟶ T) (r : ℝ)
-    (ν : cocharacterLattice S) :
-    scalarExtensionDirection ℓ s (r ⊗ₜ[ℤ] ν) =
-      r ⊗ₜ[ℤ] cocharacterLattice.baseChange b T (ν ≫ s) := by
-  simp only [scalarExtensionDirection, LinearMap.comp_apply, cocharacterMapReal_tmul,
-    LinearMap.baseChange_tmul]
-  rfl
+attribute [simp] scalarExtensionDirection_tmul
 
 theorem scalarExtensionDirection_eq_splitCocharacterBaseChange
     (s : S ⟶ T) (hS : IsSplitTorus S.toGrp) (w : V S) :

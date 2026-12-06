@@ -96,3 +96,5 @@ triangulated functor.
    single-degree functors identifies the result with `(localFourierInput ℓ V)⟦1⟧`.
 
 Only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) are used.
+
+The two homology vanishing lemmas are in `DistinguishedTriangleHomologyVanishing`.

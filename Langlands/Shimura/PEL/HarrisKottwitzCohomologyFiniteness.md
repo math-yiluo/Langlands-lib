@@ -21,9 +21,13 @@ scalar continuity. For the algebraic coefficient the orbit maps are
 continuous by evaluation at the universal similitude, followed by the
 continuous real-to-complex point map and the scalar-tower comparison.
 
-The proof applies `HarishChandraPair.finiteDimensional_tensorCohomology`
+Applying `HarishChandraPair.finiteDimensional_equivariantTensorCochains`
 to these two finite-dimensional source actions and the admissible finite
-vectors. This supplies the finiteness of the dimensions in Lemma 3.2 of
+vectors gives `finiteDimensional_equivariantCochains`. The relative
+cochains are a subspace of these equivariant cochains. The same hypotheses
+give the finite-dimensional cohomology by
+`HarishChandraPair.finiteDimensional_tensorCohomology`. This supplies the
+finiteness of the dimensions in Lemma 3.2 of
 R. Kottwitz, *On the λ-adic representations associated to some simple
 Shimura varieties*, Invent. Math. 108 (1992), printed p. 659 (PDF p. 7).
 [Original article](https://doi.org/10.1007/BF02100620)

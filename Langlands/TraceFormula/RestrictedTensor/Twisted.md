@@ -173,3 +173,20 @@ Proof.
 5. The scalar `κ` comes out of the trace (`operatorTrace_smul`), and each
    `tr (y p ∘ Aρ p)` is `twistedDistribution (μp p) (ρ p) (Aρ p) (fs p)`
    (`twistedDistribution_apply`).
+
+## Conjugation of local operators
+
+`ConjugatesLocalOperators` asserts that `I ∘ Y_p(z) = Y_p(Aρ p z Aρ p⁻¹) ∘ I` for
+each smooth finite-rank endomorphism `z` at each finite place `p`.
+`exists_unitTwistedTrace_factorization_of_localCovariance` uses this equation together
+with `PreservesSmoothFiniteRank` for each `Aρ p` and equality of the two rank-one maps
+outside `Ebad'`. The proof uses `localProd_trace_of_preservesSmoothFiniteRank` in
+step 2 and the assumed equality of the rank-one maps in step 3. The version for a
+group automorphism supplies the conjugation equation through `localOperator_twist`
+and the rank-one equality through `twistRankOne_eq`.
+
+The range calculation for `D` and its equivariance at infinity use smooth finite
+rank of the modified rank-one maps. The composition calculation also uses
+`ConjugatesLocalOperators` for the first operator and commutation of that operator
+with the tail projection. These conditions suffice for the same calculations with
+character intertwiners.

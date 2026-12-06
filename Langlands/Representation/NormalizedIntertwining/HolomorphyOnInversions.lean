@@ -2,6 +2,7 @@ import Langlands.Representation.NormalizedIntertwining.NormalizedComposition
 import Langlands.Representation.NormalizedIntertwining.IdentityPresentation
 import Langlands.Group.GL.PermutationInversionComposition
 import Langlands.Group.GL.PositiveIntertwiningSpherical
+import Langlands.Group.GL.InversionRoots
 
 /-!
 # Holomorphy by induction on the inversion count
@@ -28,16 +29,8 @@ private theorem exists_adjacent_descent {m : ℕ} {σ : Equiv.Perm (Fin m)} (hσ
 
 /-- The only inversion of an adjacent transposition is the pair it exchanges. -/
 theorem permutationInversions_swap_adjacent {m : ℕ} {i j : Fin m} (hij : j.val = i.val + 1) :
-    permutationInversions m (Equiv.swap i j) = {(i, j)} := by
-  have hmem : (i, j) ∈ permutationInversions m (Equiv.swap i j) := by
-    apply (mem_permutationInversions_iff m _ _).2
-    have hlt : i < j := by omega
-    exact ⟨hlt, by simpa only [Equiv.swap_apply_right, Equiv.swap_apply_left] using hlt⟩
-  have hcard := permutationInversionCount_simpleReflection hij.symm
-  rw [permutationInversionCount_eq_card_permutationInversions, Finset.card_eq_one] at hcard
-  obtain ⟨a, ha⟩ := hcard
-  have heq : (i, j) = a := Finset.mem_singleton.1 (ha ▸ hmem)
-  exact ha.trans (congrArg (fun a => ({a} : Finset _)) heq.symm)
+    permutationInversions m (Equiv.swap i j) = {(i, j)} :=
+  Langlands.GeneralLinear.permutationInversions_adjacentSwap hij.symm
 
 private theorem inversionCount_descent {m : ℕ} (σ : Equiv.Perm (Fin m)) {i j : Fin m}
     (hij : j.val = i.val + 1) (hd : σ j < σ i) :

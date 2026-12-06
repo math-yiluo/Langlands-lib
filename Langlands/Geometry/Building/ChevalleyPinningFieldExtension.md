@@ -1,0 +1,5 @@
+# Extension of the splitting field of a compatible pinning
+
+`GaloisCompatiblePinningData.extendSplittingField` extends a compatible pinning from a normal splitting field to an algebraic extension of that field. The construction uses scalar extension of the split pinning and its normalized root maps, then identifies the iterated base changes of the group and torus with the direct base changes along the field tower.
+
+The action on the extended simple-root set is induced by restriction of coefficient automorphisms. Projection of the dual-number points to the original group gives the corresponding commutation law for Lie vectors. The two characters to be compared have the same nonzero transported vector in their weight spaces, so disjointness of distinct weight spaces gives equality of the characters. Compatibility of the normalized root maps then follows from `SplitPinning.rootMapsGaloisCompatible_of_rootVectors`. The formula `extendedRootMaps_apply` identifies each extended map with the scalar extension of the original map.

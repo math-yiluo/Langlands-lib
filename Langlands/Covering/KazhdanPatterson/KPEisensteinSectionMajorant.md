@@ -1,0 +1,7 @@
+# Spherical majorization of Kazhdan–Patterson inducing sections
+
+`HasKPEisensteinSphericalBound` expresses a bound by a positive constant times the spherical weight with diagonal exponents \(\lambda_i+\rho_i\). The module proves this bound for sections in `kpEisensteinSections` when the inducing character extends the coefficient character and has real exponent \(\lambda\). The coefficient character is unitary because the coefficient group is killed by \(n\), so the norm descends continuously through the open projection to the linear group. The proof bounds this descended norm on a compact set of linear representatives.
+
+In an Iwasawa decomposition, the lifted block unipotents remove the upper unitriangular factor from the norm. Each remaining idele coordinate is a product of a rational idele, an \(n\)-th power of the original norm, and an idele from a fixed compact set. Rational torus invariance removes the principal factors. Applying the inducing law to a lift of the diagonal \(n\)-th powers multiplies the norm by the \(\lambda\)-weight times the positive half-modulus. The remainder is the product of a diagonal matrix from the compact idele representatives and an element of the standard compact subgroup.
+
+The normalization uses the inducing law and real exponent in [Kazhdan and Patterson, *Metaplectic forms*, §II.1, pp. 107–109](https://www.numdam.org/article/PMIHES_1984__59__35_0.pdf).

@@ -16,3 +16,22 @@ scalar action coefficient to be the corresponding multiple of `T^m`.
 Substitution of `1 + ε` gives the tangent `P − σ(P)` and sends the weight
 to `1 + mε`. Taking the infinitesimal component yields the tangent action
 by the scalar `m`.
+
+Conversely, suppose precomposition with the tangent action sends a
+nonzero linear functional to a scalar multiple of itself. Choose a vector
+on which the functional is nonzero and use it to form a scalar coefficient
+of the universal Laurent point. Evaluation at the unit parameter gives
+the original functional value, so this Laurent polynomial is nonzero.
+Substituting `u(1 + ε)` multiplies the degree-`m` term by `m` in the
+infinitesimal component. The product law for the paired points and
+naturality of the representation identify the same component with the
+eigenvalue times the original coefficient at `u`. Separation by
+evaluation and cancellation at a nonzero Laurent coefficient identify
+the eigenvalue with the corresponding integer degree.
+
+In characteristic zero, `apply_act_pairedIdempotentPoint_of_tangentDifferential`
+uses the same Laurent calculation for an arbitrary vector. If the
+eigenvalue is \(m\), comparing coefficients at degree \(j\) gives
+\((j-m)p_j=0\). Thus the Laurent action coefficient has only the term
+of degree \(m\). Its value at \(1\) is the original functional value, so
+evaluation at a unit \(u\) multiplies that value by \(u^m\).

@@ -3,6 +3,7 @@ import Langlands.Representation.Unitary.IsotypicPolynomialIdentityAdmissibility
 import Langlands.Shimura.Unitary.HarrisAdmissibleClosure
 import Langlands.Shimura.Unitary.HarrisUnitaryIsotypicIdentity
 import Langlands.Shimura.Unitary.HarrisUnitaryKFiniteIrreducibilityStatement
+import Langlands.Shimura.Unitary.HarrisUnitaryKFiniteIrreducibilityProjection
 
 /-! # Irreducibility of the compact-finite vectors for the Harris group -/
 

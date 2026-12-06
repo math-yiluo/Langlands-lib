@@ -75,9 +75,12 @@ theorem regularOrbitalVanishing_iff (F : Type u) [Field F] [Algebra F A] [Finite
     RegularOrbitalVanishing F A f ↔ ∀ X ∈ regularSet F A, OrbitalVanishingAt X f :=
   Iff.rfl
 
-/-- Orbital vanishing for an orbit map `p : Aˣ → A` constant on the cosets of a subgroup `H`,
-stated uniformly in `H`. -/
-def OrbitMapVanishing (H : Subgroup Aˣ) (p : Aˣ → A)
+variable (restrictMeasure : ∀ (H : Subgroup Aˣ) [MeasurableSpace (LeftQuotient H)],
+  Measure (LeftQuotient H) → Measure (LeftQuotient H))
+
+/-- Orbital vanishing after applying a prescribed measure operation on the quotient.
+Absolute convergence is assumed for the compatible quotient measure. -/
+def OrbitMapVanishingWith (H : Subgroup Aˣ) (p : Aˣ → A)
     (hp : ∀ (h : H) (g : Aˣ), p (h.val * g) = p g) (f : SchwartzBruhat A) : Prop :=
   ∀ [MeasurableSpace (LeftQuotient H)] [BorelSpace (LeftQuotient H)]
     (μG : Measure Aˣ) [μG.IsHaarMeasure]
@@ -86,7 +89,13 @@ def OrbitMapVanishing (H : Subgroup Aˣ) (p : Aˣ → A)
     IsCompatible H μG μH ν →
     (∀ f' : SchwartzBruhat A,
       Integrable (descend H (fun g => f' (p g)) (fun h g => by rw [hp h g])) ν) →
-    ∫ q, descend H (fun g => f (p g)) (fun h g => by rw [hp h g]) q ∂ν = 0
+    ∫ q, descend H (fun g => f (p g)) (fun h g => by rw [hp h g]) q ∂restrictMeasure H ν = 0
+
+/-- Orbital vanishing for an orbit map `p : Aˣ → A` constant on the cosets of a subgroup `H`,
+stated uniformly in `H`. -/
+def OrbitMapVanishing (H : Subgroup Aˣ) (p : Aˣ → A)
+    (hp : ∀ (h : H) (g : Aˣ), p (h.val * g) = p g) (f : SchwartzBruhat A) : Prop :=
+  OrbitMapVanishingWith (fun _ _ ν => ν) H p hp f
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [MeasurableSpace Aˣ] [BorelSpace Aˣ] in
 /-- The orbit map `g ↦ g⁻¹ X g` is constant on the cosets of the centralizer of `X`. -/
@@ -121,12 +130,10 @@ theorem orbitMapVanishing_congr_fun {H : Subgroup Aˣ} {p p' : Aˣ → A} (e : p
   subst e
   rfl
 
-/-- Composing the orbit map with a homeomorphism `φ` is the same as pulling the test functions
-back along `φ`. -/
-theorem orbitMapVanishing_comp_homeomorph (H : Subgroup Aˣ) (p : Aˣ → A)
+private theorem orbitMapVanishingWith_comp_homeomorph (H : Subgroup Aˣ) (p : Aˣ → A)
     (hp : ∀ (h : H) (g : Aˣ), p (h.val * g) = p g) (φ : A ≃ₜ A) (f : SchwartzBruhat A) :
-    OrbitMapVanishing H (fun g => φ (p g)) (fun h g => by rw [hp h g]) f ↔
-      OrbitMapVanishing H p hp (Hecke.TestFunction.pullback φ f) := by
+    OrbitMapVanishingWith restrictMeasure H (fun g => φ (p g)) (fun h g => by rw [hp h g]) f ↔
+      OrbitMapVanishingWith restrictMeasure H p hp (Hecke.TestFunction.pullback φ f) := by
   constructor
   · intro hf _ _ μG _ μH _ _ ν hν hconv
     exact hf μG μH ν hν fun f' => by
@@ -138,13 +145,24 @@ theorem orbitMapVanishing_comp_homeomorph (H : Subgroup Aˣ) (p : Aˣ → A)
     convert h using 3
     · simp only [Hecke.TestFunction.pullback_apply, Homeomorph.symm_apply_apply]
 
-/-- **Transport of orbital vanishing.** If a homeomorphism `φ` of `A` satisfies
-`φ(g⁻¹ X g) = g⁻¹ X' g` for every unit `g`, the orbital integrals of `f` at `X'` vanish exactly
-when those of `f ∘ φ` at `X` do. -/
-theorem orbitalVanishingAt_iff_of_homeomorph {X X' : A} (φ : A ≃ₜ A)
+/-- Composing the orbit map with a homeomorphism `φ` is the same as pulling the test functions
+back along `φ`. -/
+theorem orbitMapVanishing_comp_homeomorph (H : Subgroup Aˣ) (p : Aˣ → A)
+    (hp : ∀ (h : H) (g : Aˣ), p (h.val * g) = p g) (φ : A ≃ₜ A) (f : SchwartzBruhat A) :
+    OrbitMapVanishing H (fun g => φ (p g)) (fun h g => by rw [hp h g]) f ↔
+      OrbitMapVanishing H p hp (Hecke.TestFunction.pullback φ f) :=
+  orbitMapVanishingWith_comp_homeomorph (fun _ _ ν => ν) H p hp φ f
+
+/-- Transport of vanishing for integrals evaluated with a prescribed measure operation
+on the quotient. -/
+theorem orbitMapVanishingWith_iff_of_homeomorph {X X' : A} (φ : A ≃ₜ A)
     (hφ : ∀ g : Aˣ, φ (((g⁻¹ : Aˣ) : A) * X * (g : A)) = ((g⁻¹ : Aˣ) : A) * X' * (g : A))
     (f : SchwartzBruhat A) :
-    OrbitalVanishingAt X' f ↔ OrbitalVanishingAt X (Hecke.TestFunction.pullback φ f) := by
+    OrbitMapVanishingWith restrictMeasure (conjugationCentralizer X')
+        (fun g => ((g⁻¹ : Aˣ) : A) * X' * (g : A)) (orbitMap_left_mul X') f ↔
+      OrbitMapVanishingWith restrictMeasure (conjugationCentralizer X)
+        (fun g => ((g⁻¹ : Aˣ) : A) * X * (g : A)) (orbitMap_left_mul X)
+        (Hecke.TestFunction.pullback φ f) := by
   have hX' : X' = φ X := by simpa using (hφ 1).symm
   have hC : conjugationCentralizer X' = conjugationCentralizer X := by
     ext u
@@ -154,13 +172,25 @@ theorem orbitalVanishingAt_iff_of_homeomorph {X X' : A} (φ : A ≃ₜ A)
     rw [inv_inv] at h
     rw [← h, hX']
     exact φ.injective.eq_iff
-  rw [orbitalVanishingAt_iff_orbitMapVanishing, orbitalVanishingAt_iff_orbitMapVanishing]
-  have hinv : ∀ (h : conjugationCentralizer X) (g : Aˣ),
-      (((h.val * g)⁻¹ : Aˣ) : A) * X' * ((h.val * g : Aˣ) : A) =
-        ((g⁻¹ : Aˣ) : A) * X' * (g : A) := fun h g => by
-    rw [← hφ, ← hφ, orbitMap_left_mul X h g]
-  rw [orbitMapVanishing_congr_subgroup hC _ _ hinv, ← orbitMapVanishing_comp_homeomorph]
-  exact orbitMapVanishing_congr_fun (funext fun g => (hφ g).symm) _ _ f
+  have hTransport {H H' : Subgroup Aˣ} (e : H = H') {p p' : Aˣ → A} (hp : p = p')
+      (h : ∀ (k : H) (g : Aˣ), p (k.val * g) = p g)
+      (h' : ∀ (k : H') (g : Aˣ), p' (k.val * g) = p' g) :
+      OrbitMapVanishingWith restrictMeasure H p h f ↔
+        OrbitMapVanishingWith restrictMeasure H' p' h' f := by
+    subst e
+    subst hp
+    rfl
+  rw [← orbitMapVanishingWith_comp_homeomorph restrictMeasure]
+  exact hTransport hC (funext fun g => (hφ g).symm) _ _
+
+/-- **Transport of orbital vanishing.** If a homeomorphism `φ` of `A` satisfies
+`φ(g⁻¹ X g) = g⁻¹ X' g` for every unit `g`, the orbital integrals of `f` at `X'` vanish exactly
+when those of `f ∘ φ` at `X` do. -/
+theorem orbitalVanishingAt_iff_of_homeomorph {X X' : A} (φ : A ≃ₜ A)
+    (hφ : ∀ g : Aˣ, φ (((g⁻¹ : Aˣ) : A) * X * (g : A)) = ((g⁻¹ : Aˣ) : A) * X' * (g : A))
+    (f : SchwartzBruhat A) :
+    OrbitalVanishingAt X' f ↔ OrbitalVanishingAt X (Hecke.TestFunction.pullback φ f) :=
+  orbitMapVanishingWith_iff_of_homeomorph (fun _ _ ν => ν) φ hφ f
 
 /-- The orbital integrals at `X` depend only on the values of `f` on the orbit of `X`. -/
 theorem orbitalVanishingAt_congr {X : A} {f f' : SchwartzBruhat A}

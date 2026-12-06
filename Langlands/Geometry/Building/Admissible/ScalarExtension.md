@@ -142,3 +142,5 @@ pp.179–180 / PDF pp.210–211), §14.8 before Lemma 14.8.3 (printed p.507 / PD
 corrections of 1 November 2024, `kaletha-prasad-2024-corrections`, SHA-256
 `23293f51e58d5ceecb91f834743f68058b98431797d2531142415d013fdf61ed`, list no change to §7.9 or
 §14.8.
+
+`scalarExtensionDirection_tmul` computes the direction map on pure tensors by composing the cocharacter with the torus map and extending scalars.

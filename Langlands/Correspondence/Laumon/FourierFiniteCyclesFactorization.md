@@ -47,7 +47,7 @@ chart projection of the identity chart of `S_a`, and `c = finiteFourierChartMap 
   `s`, the base change map `closedBaseChange` of the factorization `c ≫ e = q` and `Rc_*` of the
   compositor of `u₂ ≫ u₁` equals `Ld^*` of `Lg^*(m) ≫ (base change of s₁)`, followed by the base
   change map of `s₂`.
-- `eq_comp_of_eq_comp_of_eq`. In any category, `f = a ≫ b` and `b = b'` give `f = a ≫ b'`.
+- `CategoryTheory.eq_comp_of_eq_comp_of_eq`. In any category, `f = a ≫ b` and `b = b'` give `f = a ≫ b'`.
 - `comp_map_comp_eq_of_eq`. A formal identity for functors `Fb : A ⥤ B`, `Fe : B ⥤ C`: an
   equation `i₁ ≫ i₂ ≫ Fe.map (Fb.map (x ≫ y) ≫ β) ≫ cbc ≫ z = r` and an expression
   `cbc = Fe.map E ≫ Fe.map Ri ≫ ε` give the equation with `Fb.map (x ≫ y)` split and `cbc`
@@ -66,7 +66,7 @@ chart projection of the identity chart of `S_a`, and `c = finiteFourierChartMap 
 `DerivedBaseChangePasting`) is the case `m = 𝟙`. Naturality of the two pullback compositors
 at `m` moves `Lg^*(m)` across them.
 
-`eq_comp_of_eq_comp_of_eq` and `comp_map_comp_eq_of_eq`. Substitution, and
+`CategoryTheory.eq_comp_of_eq_comp_of_eq` and `comp_map_comp_eq_of_eq`. Substitution, and
 `Functor.map_comp` with associativity.
 
 `finiteFourierTargetComparison_eq`. Apply `comparison_eq_map_comp_baseChange` to the squares
@@ -85,6 +85,6 @@ arithmetic comparison, the strict chart pullback, the target complex and the cha
 holds the left and right derived functors opaque, so that the kernel does not unfold the derived
 functors when it compares the two sides.
 
-`finiteFourierTargetComparison_eq_chartKernel`. `eq_comp_of_eq_comp_of_eq` with the equality
+`finiteFourierTargetComparison_eq_chartKernel`. `CategoryTheory.eq_comp_of_eq_comp_of_eq` with the equality
 of the two components of the base change map, obtained by `natTrans_app_heq_of_eq` (module
 `DerivedPullbackCoherence`) from the definitional equality of the two objects.

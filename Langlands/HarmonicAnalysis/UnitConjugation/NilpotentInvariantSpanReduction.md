@@ -14,12 +14,13 @@ supplies a finite set of orbit representatives.
 
 For each representative, the hypothesis supplies a convergent compatible
 quotient measure. Its orbital distribution is invariant and supported on the
-closure of the orbit. Every orbit point also belongs to the support. Indeed, each
-compact clopen neighborhood of the point pulls back under
-`conjugationOrbitHomeomorph` to a nonempty open subset of the coset space. This
-subset has positive measure by compatibility and finite measure by convergence
-for the characteristic function. The orbital distribution therefore detects
-that test.
+closure of the orbit. Every orbit point also belongs to the support. The
+support argument works for the image of any open quotient set with the
+orbital measure restricted to that set. The pullback of a compact clopen
+neighborhood of the point intersects the given quotient set in a nonempty open
+subset. This intersection has positive measure by compatibility and finite
+measure by convergence for the characteristic function. The orbital
+distribution therefore detects that test.
 
 `finiteOrbitDistributionSpanning` now puts the supported invariant
 distributions in the span of the finite family. The inclusion into this

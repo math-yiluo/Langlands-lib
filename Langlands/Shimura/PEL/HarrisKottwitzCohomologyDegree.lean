@@ -186,6 +186,23 @@ theorem finrank_archimedeanTangent_le :
       rw [Module.finrank_pi_fintype]
       simp [Complex.finrank_real_complex, Nat.mul_comm]
 
+/-- All cochains for the Harris pair vanish above the dimension bound for its tangent quotient. -/
+theorem subsingleton_cochains_of_degree {V : Type*} [AddCommGroup V] [Module ℂ V]
+    (α : Representation ℂ (D.archimedeanCentralizer C) V)
+    (π : D.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V) {q : ℕ} (hq : 2 * (n - 1) < q) :
+    Subsingleton ((D.archimedeanPair C).cochains α π q) := by
+  let : Module.Finite ℚ A := D.finite_rat
+  letI : LieRing B := LieRing.ofAssociativeRing
+  let : FiniteDimensional ℝ D.realLieAlgebra :=
+    inferInstanceAs (FiniteDimensional ℝ D.realLieAlgebra.toSubmodule)
+  let pair := D.archimedeanPair C
+  exact ⟨fun x y => by
+    have hz (z : pair.cochains α π q) : z.val = 0 :=
+      alternating_eq_zero_of_finrank_quotient_lt pair.kAlgebra.toSubmodule z.val
+        (fun v i hi => z.property.1.1 v i hi)
+        ((finrank_archimedeanTangent_le D C).trans_lt hq)
+    exact Subtype.ext ((hz x).trans (hz y).symm)⟩
+
 variable {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
   {W : Type a} [AddCommGroup W] [Module L W]
   (ρ : (D.rationalInvolution.baseChange L).AlgebraicRepresentation W)
@@ -194,19 +211,13 @@ variable {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
 Euler–Poincaré characteristic, for all algebraic coefficient actions. -/
 theorem subsingleton_relativeCohomology_of_degree (P : RealRepresentation.{u,v,w,h} D C)
     {q : ℕ} (hq : 2 * (n - 1) < q) : Subsingleton (relativeCohomology D C ρ P q) := by
-  let : Module.Finite ℚ A := D.finite_rat
-  letI : LieRing B := LieRing.ofAssociativeRing
-  let : FiniteDimensional ℝ D.realLieAlgebra :=
-    inferInstanceAs (FiniteDimensional ℝ D.realLieAlgebra.toSubmodule)
   let pair := D.archimedeanPair C
   let α := P.compactAction.tprod (D.coefficientKRepresentation C ρ)
   let π := lieTensorRepresentation P.lie (D.coefficientLie ρ)
-  let : Subsingleton (pair.cocycles α π q) := ⟨fun x y => by
-    have hz (z : pair.cocycles α π q) : z.val = 0 :=
-      alternating_eq_zero_of_finrank_quotient_lt pair.kAlgebra.toSubmodule z.val
-        (fun v i hi => z.property.1.1.1 v i hi)
-        ((finrank_archimedeanTangent_le D C).trans_lt hq)
-    exact Subtype.ext ((hz x).trans (hz y).symm)⟩
+  let : Subsingleton (pair.cochains α π q) := subsingleton_cochains_of_degree D C α π hq
+  let : Subsingleton (pair.cocycles α π q) :=
+    (Submodule.inclusion_injective (show pair.cocycles α π q ≤ pair.cochains α π q from
+      inf_le_left)).subsingleton
   change Subsingleton (pair.cohomology α π q)
   infer_instance
 

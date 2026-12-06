@@ -176,3 +176,5 @@ Lie action.
   provides the singular semisimple comparison used in Lemma 3.1, with the
   sign convention translated in the stable sum.
   [Original article](https://sites.rutgers.edu/diana-shelstad/wp-content/uploads/sites/189/2019/11/shelstadorbintegendoslindist.pdf)
+
+The negative-transpose coefficient action uses `Langlands.Archimedean.contragredientLie`.

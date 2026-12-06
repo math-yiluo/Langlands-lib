@@ -1,0 +1,7 @@
+# Compact tests in a normed algebra model of a group
+
+The kernels used here are smooth functions on a normed real algebra with compactly supported restrictions along a continuous homomorphism from a topological group. Integration of an orbit against such a restriction gives a bounded operator. Uniform boundedness bounds the representation operators over the compact support.
+
+Right invariance of the measure transfers translation of the vector to translation of the kernel through the inverse path. In the ambient algebra the translated kernel is differentiated by the chain rule. Near the initial time its support lies in a fixed compact set obtained by translating the original support over a compact time interval. Joint continuity supplies the bound for differentiation under the integral. The derived kernel has support on the group contained in the original support, since right translation of a point in the open complement stays there for times sufficiently near zero.
+
+For a closed subgroup of the units in a finite-dimensional algebra, the tests separate vectors. An ambient smooth bump supported in a small ball about the identity restricts to a compactly supported kernel on the group because the ball lies in the open set of units. The bump has positive mass for a measure positive on nonempty open sets. By continuity of the orbit map, the average differs from that mass times the vector by at most half the mass times the vector's norm. If all the test operators vanish on the vector, this bound forces it to be zero.

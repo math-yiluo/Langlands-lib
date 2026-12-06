@@ -35,3 +35,5 @@ The scalar-extension chart formula comes from Kaletha–Prasad,
 are §4.2 and Proposition 1.1.20, with the corresponding revisions in the
 authors' corrections of 1 November 2024. The closed convex image is used
 in the paragraph preceding Lemma 14.8.3.
+
+The pure-tensor calculation uses `scalarExtensionDirection_tmul` from `Admissible.ScalarExtension`.

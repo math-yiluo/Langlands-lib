@@ -28,3 +28,5 @@ so finiteness follows from finite dimensionality of the original orbit
 span. The scalar matrix coefficients restrict by continuity and by the
 tangent comparison. The pair inclusion intertwines the adjoint actions,
 which gives covariance of the restricted actions.
+
+`complexLieChartEquiv_mem_kAlgebra` gives the compact Lie subalgebra membership criterion used for both the inclusion and projection.

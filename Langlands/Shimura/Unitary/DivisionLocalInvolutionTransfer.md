@@ -63,3 +63,5 @@ and finally `φ_q ∘ π_q(e_q u) = τ_q(u) ∘ φ_q`.
 
 The division part of the module sets the elaboration option
 `backward.isDefEq.respectTransparency false`.
+
+`representationLinearEquiv` uses the group action automorphism from `LinearActionAndDual`.

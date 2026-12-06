@@ -131,19 +131,20 @@ private theorem ae_projectedTracePairing_self_ne_zero
   exact (Measure.smul_absolutelyContinuous (μ := μ')
     (c := (addHaarScalarFactor μ μ' : ENNReal))).ae_le hAE
 
-variable [MeasurableSpace Aˣ] [BorelSpace Aˣ]
-
-/-- In a noncommutative algebra, summable invariant distributions annihilate `D₀`
-if density holds away from the central translates of the nilpotent cone. -/
-theorem annihilates_regularOrbitalVanishing_of_locallyIntegrable
+/-- A locally integrable distribution annihilates a class of tests if the class is stable
+under invariant clopen cutoffs and annihilation holds away from the central nilpotent translates. -/
+theorem annihilates_of_locallyIntegrable_of_offCentralNilpotent
     (hA : Subalgebra.center F A ≠ ⊤)
-    (hOff : ∀ f : SchwartzBruhat A, RegularOrbitalVanishing F A f →
-      (∀ z ∈ Subalgebra.center F A, ∀ x : A, IsNilpotent (x - z) → f x = 0) →
-      ∀ T : Distribution A, IsConjugationInvariant T → T f = 0)
-    (μ : Measure A) [μ.IsAddHaarMeasure] (T : Distribution A) (hT : IsConjugationInvariant T)
+    (P : SchwartzBruhat A → Prop)
+    (hCut : ∀ {V : Set A} (hV : IsClopen V),
+      (∀ (g : Aˣ) (x : A), conjugationHomeomorph g x ∈ V ↔ x ∈ V) →
+      ∀ {f}, P f → P (Whittaker.BruhatCompatibleSupport.clopenCutoff hV f))
+    (μ : Measure A) [μ.IsAddHaarMeasure] (T : Distribution A)
+    (hOff : ∀ f, P f →
+      (∀ z ∈ Subalgebra.center F A, ∀ x : A, IsNilpotent (x - z) → f x = 0) → T f = 0)
     (Θ : A → ℂ) (hΘ : LocallyIntegrable Θ μ)
     (hRep : ∀ f : SchwartzBruhat A, T f = ∫ x, Θ x * f x ∂μ)
-    (f : SchwartzBruhat A) (hVan : RegularOrbitalVanishing F A f) : T f = 0 := by
+    (f : SchwartzBruhat A) (hf : P f) : T f = 0 := by
   let : T2Space A := t2Space_of_finiteDimensional F A
   let : SecondCountableTopology A := secondCountableTopology_of_finiteDimensional F A
   let : NontriviallyNormedField F := LocalGalois.localNormedField F
@@ -161,7 +162,7 @@ theorem annihilates_regularOrbitalVanishing_of_locallyIntegrable
     rw [show q (conjugationHomeomorph g x) = q x from projectedTracePairing_self_conj g x]
   let f' (n : ℕ) := Whittaker.BruhatCompatibleSupport.clopenCutoff (hV n) f
   have hZero (n : ℕ) : T (f' n) = 0 := by
-    refine hOff (f' n) (hVan.clopenCutoff (hV n) (hInv n)) ?_ T hT
+    refine hOff (f' n) (hCut (hV n) (hInv n) hf) ?_
     intro z hz x hx
     apply Whittaker.BruhatCompatibleSupport.clopenCutoff_apply_of_notMem
     change ¬ q x ∈ (Metric.closedBall 0 (‖t‖ ^ n))ᶜ
@@ -193,6 +194,23 @@ theorem annihilates_regularOrbitalVanishing_of_locallyIntegrable
   rw [hRep f]
   rw [show (fun n : ℕ => ∫ x, Θ x * f' n x ∂μ) = fun _ => 0 from funext hSeq] at htend
   exact tendsto_nhds_unique htend tendsto_const_nhds
+
+variable [MeasurableSpace Aˣ] [BorelSpace Aˣ]
+
+/-- In a noncommutative algebra, summable invariant distributions annihilate `D₀`
+if density holds away from the central translates of the nilpotent cone. -/
+theorem annihilates_regularOrbitalVanishing_of_locallyIntegrable
+    (hA : Subalgebra.center F A ≠ ⊤)
+    (hOff : ∀ f : SchwartzBruhat A, RegularOrbitalVanishing F A f →
+      (∀ z ∈ Subalgebra.center F A, ∀ x : A, IsNilpotent (x - z) → f x = 0) →
+      ∀ T : Distribution A, IsConjugationInvariant T → T f = 0)
+    (μ : Measure A) [μ.IsAddHaarMeasure] (T : Distribution A) (hT : IsConjugationInvariant T)
+    (Θ : A → ℂ) (hΘ : LocallyIntegrable Θ μ)
+    (hRep : ∀ f : SchwartzBruhat A, T f = ∫ x, Θ x * f x ∂μ)
+    (f : SchwartzBruhat A) (hVan : RegularOrbitalVanishing F A f) : T f = 0 :=
+  annihilates_of_locallyIntegrable_of_offCentralNilpotent hA (RegularOrbitalVanishing F A)
+    (fun hV hInv _ hg => hg.clopenCutoff hV hInv) μ T
+    (fun g hg hzero => hOff g hg hzero T hT) Θ hΘ hRep f hVan
 
 end Cutoffs
 

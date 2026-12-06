@@ -1,5 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.KPWeylCocycleReduction
 import Langlands.Covering.KazhdanPatterson.KPPrincipalSeriesHomProof
+import Langlands.Group.GL.InversionRoots
 
 /-! # Regularity of generic unramified twists -/
 
@@ -351,19 +352,8 @@ omit [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] in
 /-- An adjacent transposition inverts exactly the root `(k, k')`. -/
 theorem permutationInversions_simpleReflection_eq_singleton {r : ℕ} {k k' : Fin r}
     (hk : k.val + 1 = k'.val) :
-    GeneralLinear.permutationInversions r (GeneralLinear.simpleReflection k k') = {(k, k')} := by
-  have hcard : (GeneralLinear.permutationInversions r (GeneralLinear.simpleReflection k k')).card = 1 := by
-    rw [← GeneralLinear.permutationInversionCount_eq_card_permutationInversions,
-      GeneralLinear.permutationInversionCount_simpleReflection hk]
-  have hmem : (k, k') ∈ GeneralLinear.permutationInversions r (GeneralLinear.simpleReflection k k') := by
-    rw [GeneralLinear.mem_permutationInversions_iff]
-    have hkk : k < k' := by rw [Fin.lt_def]; omega
-    refine ⟨hkk, ?_⟩
-    simp only [GeneralLinear.simpleReflection, Equiv.swap_apply_left, Equiv.swap_apply_right]
-    exact hkk
-  obtain ⟨a, ha⟩ := Finset.card_eq_one.mp hcard
-  rw [ha] at hmem ⊢
-  rw [Finset.mem_singleton.mp hmem]
+    GeneralLinear.permutationInversions r (GeneralLinear.simpleReflection k k') = {(k, k')} :=
+  Langlands.GeneralLinear.permutationInversions_adjacentSwap hk
 
 /-- The conductor scale of the inverse character is that of the character: both are trivial on
     the same principal-unit levels. -/

@@ -1,0 +1,7 @@
+# A maximal compact subgroup of the signed Harris norm-one group
+
+`harrisNormOneCompact` is the pullback of Kottwitz's archimedean centralizer \(K_\infty\) to \(G_1=\{g:|\nu(g)|=1\}\). It is compact by `isCompact_archimedeanCentralizer_inf_normOne`, and `multiplier_eq_one_of_mem` places it in the kernel of \(\nu|_{G_1}\). Write \(K_c\) for this pullback.
+
+`harrisNormOneCompact_eq_of_le_ker` proves maximal compactness in the multiplier-one subgroup. The continuous real matrix chart carries a compact overgroup in that subgroup to the image of the matrix-model unitary inclusion. Pulling back along this inclusion gives a compact overgroup of `harrisUnitaryCompact`. The pullback equals `harrisUnitaryCompact` by `harrisUnitaryCompact_maximal`, and the chart identifies its image with \(K_c\) by `realSimilitudesEquiv_mem_harrisKInfinity` and `harrisCompactPart_eq_map`.
+
+`exists_harrisNormOneMaximalCompact` extends this conclusion to \(G_1\) by an index-at-most-two argument. If a compact proper overgroup \(L\) of \(K_c\) exists, choose \(g\in L\setminus K_c\). Every compact overgroup \(M\) of \(L\) intersects the closed multiplier kernel in \(K_c\), so \(\nu(g)=-1\). Each \(x\in M\) with \(\nu(x)=-1\) satisfies \(g^{-1}x\in K_c\) and therefore lies in \(L\). The multiplier-one elements of \(M\) already lie in \(K_c\), giving \(M=L\). If there is no compact proper overgroup, \(K_c\) is itself maximal compact.

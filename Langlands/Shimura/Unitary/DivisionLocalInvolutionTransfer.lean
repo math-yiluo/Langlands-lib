@@ -1,6 +1,7 @@
 import Langlands.Shimura.Unitary.DivisionAdelicInvolutionLocal
 import Langlands.GroupScheme.FiniteAlgebraSemilinearInvolutionChart
 import Langlands.Automorphic.HarrisConjPlaceInverseTranspose
+import Langlands.Representation.Archimedean.LinearActionAndDual
 
 /-! # Local components of Clozel's involution in matrix charts
 
@@ -39,15 +40,7 @@ theorem representationEquiv_apply_apply {ρ : Representation ℂ G V} {σ : Repr
 
 /-- The operator `ρ(g)` as a linear automorphism of the carrier. -/
 def representationLinearEquiv (ρ : Representation ℂ G V) (g : G) : V ≃ₗ[ℂ] V :=
-  LinearEquiv.ofLinearMap (ρ g) (ρ g⁻¹)
-    (LinearMap.ext fun v => by
-      rw [LinearMap.comp_apply, ← Module.End.mul_apply, ← _root_.map_mul, mul_inv_cancel,
-        _root_.map_one]
-      rfl)
-    (LinearMap.ext fun v => by
-      rw [LinearMap.comp_apply, ← Module.End.mul_apply, ← _root_.map_mul, inv_mul_cancel,
-        _root_.map_one]
-      rfl)
+  Langlands.Archimedean.representationLinearEquiv ρ g
 
 @[simp] theorem representationLinearEquiv_apply (ρ : Representation ℂ G V) (g : G) (v : V) :
     representationLinearEquiv ρ g v = ρ g v := rfl

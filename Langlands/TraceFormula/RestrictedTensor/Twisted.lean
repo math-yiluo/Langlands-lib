@@ -119,6 +119,31 @@ variable (hπnorm : ∀ a x, ‖π a x‖ = ‖x‖) (hcont : ∀ p x, Continuou
 variable (hρ : ∀ p, IsSmooth (ρ p))
 variable (hsep : ∀ p, OccurrencesSeparate π (ιl p) (ρ p))
 
+/-- The global intertwiner conjugates smooth finite-rank local operators by the local
+equivalences. -/
+def ConjugatesLocalOperators (B : ∀ p, V p ≃ₗ[ℂ] V p) (J : E →L[ℂ] E) : Prop :=
+  ∀ p (z : Module.End ℂ (V p)), IsSmoothFiniteRank (ρ p) z →
+    J ∘L localOperator (μl p) π (ιl p) hπnorm (hcont p) (hρ p) z =
+      localOperator (μl p) π (ιl p) hπnorm (hcont p) (hρ p)
+        ((B p).toLinearMap ∘ₗ z ∘ₗ (B p).symm.toLinearMap) ∘L J
+
+/-- Intertwining each operator of a list intertwines the ordered products. -/
+theorem localProd_intertwine (J : E →L[ℂ] E) {l : List Pl}
+    {z z' : ∀ p, Module.End ℂ (V p)}
+    (hJ : ∀ p ∈ l, J ∘L localOperator (μl p) π (ιl p) hπnorm (hcont p) (hρ p) (z p) =
+      localOperator (μl p) π (ιl p) hπnorm (hcont p) (hρ p) (z' p) ∘L J) :
+    J ∘L localProd μl π ιl hπnorm hcont hρ l z =
+      localProd μl π ιl hπnorm hcont hρ l z' ∘L J := by
+  induction l with
+  | nil =>
+    rw [localProd_nil, localProd_nil]
+    ext x
+    rfl
+  | cons p l ih =>
+    rw [localProd_cons, localProd_cons, ← ContinuousLinearMap.comp_assoc, hJ p List.mem_cons_self,
+      ContinuousLinearMap.comp_assoc, ih (fun q hq => hJ q (List.mem_cons_of_mem _ hq)),
+      ContinuousLinearMap.comp_assoc]
+
 include hsep in
 /-- **Twisting a product of local operators.** Suppose that for every index `p` the operator
 `J` satisfies `J ∘ π (ι p g) = π (ι p (φ p g)) ∘ J` and `B p` is a `φ p`-twisted automorphism of
@@ -134,20 +159,10 @@ theorem localProd_twist (φ : ∀ p, Gv p ≃ₜ* Gv p) (B : ∀ p, V p ≃ₗ[�
       ((B p).toLinearMap ∘ₗ z p ∘ₗ (B p).symm.toLinearMap)) :
     J ∘L localProd μl π ιl hπnorm hcont hρ l z =
       localProd μl π ιl hπnorm hcont hρ l
-        (fun p => (B p).toLinearMap ∘ₗ z p ∘ₗ (B p).symm.toLinearMap) ∘L J := by
-  induction l with
-  | nil =>
-    rw [localProd_nil, localProd_nil]
-    ext x
-    rfl
-  | cons p l ih =>
-    rw [localProd_cons, localProd_cons, ← ContinuousLinearMap.comp_assoc,
-      localOperator_twist (μl p) π (ιl p) hπnorm (hcont p) (hρ p) (hsep p) (φ p).toMulEquiv J
-        (hJ p) (B p) (hB p) (hz p (by simp)) (hz' p (by simp)),
-      ContinuousLinearMap.comp_assoc,
-      ih (fun q hq => hz q (List.mem_cons_of_mem _ hq))
-        (fun q hq => hz' q (List.mem_cons_of_mem _ hq)),
-      ContinuousLinearMap.comp_assoc]
+        (fun p => (B p).toLinearMap ∘ₗ z p ∘ₗ (B p).symm.toLinearMap) ∘L J :=
+  localProd_intertwine μl π ιl hπnorm hcont hρ J fun p hp =>
+    localOperator_twist (μl p) π (ιl p) hπnorm (hcont p) (hρ p) (hsep p) (φ p).toMulEquiv J
+      (hJ p) (B p) (hB p) (hz p hp) (hz' p hp)
 
 end ListTwist
 
@@ -182,6 +197,23 @@ variable (hirr : ∀ p, (ρ p).IsIrreducible)
 local notation "Adeles" => AdelicGroupPoints F G
 local notation "ιp" => fun p : Langlands.Global.FinitePlace F => ofPlace F G (Sum.inr p)
 
+include hirr hsep in
+omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
+  [∀ v : Langlands.Global.FinitePlace F, TotallyDisconnectedSpace (PlaceGroupPoints F G (.inr v))] in
+/-- Compatible automorphism intertwiners conjugate all smooth finite-rank local operators. -/
+theorem conjugatesLocalOperators_of_groupAutomorphism
+    (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* PlaceGroupPoints F G (.inr p))
+    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p g x, B p (ρ p g x) = ρ p (φ p g) (B p x))
+    (J : E →L[ℂ] E)
+    (hJ : ∀ p g, J ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) (φ p g)) ∘L J) :
+    ConjugatesLocalOperators μp π ιp hπn (continuous_ofPlace_orbit hπc) (fun p => (hρ p).1) B J := by
+  intro p z hz
+  exact localOperator_twist (μp p) π (ιp p) hπn (continuous_ofPlace_orbit hπc p)
+    (hρ p).1 (hsep p) (φ p).toMulEquiv J (hJ p) (B p) (hB p)
+    (isHeckeOperator_of_isSmoothFiniteRank (μp p) (hρ p) (hirr p) hz)
+    (isHeckeOperator_of_isSmoothFiniteRank (μp p) (hρ p) (hirr p)
+      (hz.conj (φ p) (B p) (hB p)))
+
 open scoped Classical in
 /-- The operator `(∏_{p ∈ S} Y_p ((ψ p ∘ B p⁻¹) ⊗ w p)) ∘ E_S ∘ J`. -/
 def unitTwist (B : ∀ p, V p ≃ₗ[ℂ] V p) (S : Finset (Langlands.Global.FinitePlace F))
@@ -195,11 +227,9 @@ include hUc hirr hsep hψw he hunit in
 omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
   [∀ v : Langlands.Global.FinitePlace F,
     TotallyDisconnectedSpace (PlaceGroupPoints F G (.inr v))] in
-/-- `Q ∘ D = D` for `D = unitTwist … B S J`, where the `B p` are `φ p`-twisted automorphisms of
-the `ρ p` and `S ⊇ Ebad`: the twisted operators take values in `M₀`. -/
-theorem unitProjection_comp_unitTwist
-    (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* PlaceGroupPoints F G (.inr p))
-    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p g x, B p (ρ p g x) = ρ p (φ p g) (B p x))
+/-- The normalized finite rank-one projection fixes the range of `unitTwist`. -/
+theorem unitProjection_comp_unitTwist_of_preservesSmoothFiniteRank
+    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p, PreservesSmoothFiniteRank (ρ p) (B p))
     {S : Finset (Langlands.Global.FinitePlace F)} (hS : Ebad ⊆ S) (J : E →L[ℂ] E) :
     unitProjection U μp π hπn hπc hρ Ebad ψ w ∘L unitTwist U μp π hπn hπc hρ ψ w B S J =
       unitTwist U μp π hπn hπc hρ ψ w B S J := by
@@ -207,7 +237,7 @@ theorem unitProjection_comp_unitTwist
       IsHeckeOperator (μp p) (ρ p) (hρ p).1 z := fun p _ hz =>
     isHeckeOperator_of_isSmoothFiniteRank (μp p) (hρ p) (hirr p) hz
   have heB : ∀ p, IsSmoothFiniteRank (ρ p) ((ψ p ∘ₗ (B p).symm.toLinearMap).smulRight (w p)) :=
-    fun p => (he p).smulRight_comp_symm (φ p) (B p) (hB p)
+    fun p => (hB p).smulRight_comp_symm (he p)
   rw [← unitProjection_eq_of_subset U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep he hunit hS]
   unfold unitTwist
   obtain ⟨Le, hLe⟩ : ∃ L, L = localProd μp π ιp hπn (continuous_ofPlace_orbit hπc)
@@ -240,19 +270,34 @@ theorem unitProjection_comp_unitTwist
     _ = LB ∘L (Ep ∘L J) := by rw [h4, h5]
 
 open scoped Classical in
+include hUc hirr hsep hψw he hunit in
+omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
+  [∀ v : Langlands.Global.FinitePlace F,
+    TotallyDisconnectedSpace (PlaceGroupPoints F G (.inr v))] in
+/-- `Q ∘ D = D` for `D = unitTwist … B S J`, where the `B p` are `φ p`-twisted automorphisms of
+the `ρ p` and `S ⊇ Ebad`: the twisted operators take values in `M₀`. -/
+theorem unitProjection_comp_unitTwist
+    (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* PlaceGroupPoints F G (.inr p))
+    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p g x, B p (ρ p g x) = ρ p (φ p g) (B p x))
+    {S : Finset (Langlands.Global.FinitePlace F)} (hS : Ebad ⊆ S) (J : E →L[ℂ] E) :
+    unitProjection U μp π hπn hπc hρ Ebad ψ w ∘L unitTwist U μp π hπn hπc hρ ψ w B S J =
+      unitTwist U μp π hπn hπc hρ ψ w B S J :=
+  unitProjection_comp_unitTwist_of_preservesSmoothFiniteRank U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit
+    B (fun p => preservesSmoothFiniteRank_of_groupAutomorphism (φ p) (B p) (hB p)) hS J
+
+open scoped Classical in
 include hirr hsep hψw he in
 omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
   [∀ v : Langlands.Global.FinitePlace F,
     TotallyDisconnectedSpace (PlaceGroupPoints F G (.inr v))] in
-/-- **Composition of twisted operators.** Let the `B p` be `φ p`-twisted automorphisms of the
-`ρ p`. If `J₁` twists the action at every finite place by `φ`, commutes with `E_S`, and
-`J₁ ∘ J₂ = id`, then the twisted operators of `B`, `J₁` and of `B⁻¹`, `J₂` compose to
-`(∏_{p ∈ S} Y_p (ψ p ⊗ w p)) ∘ E_S`. -/
-theorem unitTwist_comp_unitTwist
-    (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* PlaceGroupPoints F G (.inr p))
-    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p g x, B p (ρ p g x) = ρ p (φ p g) (B p x))
+/-- The finite-stage operators for inverse intertwiners compose to the ordinary unit
+projection at that stage. -/
+theorem unitTwist_comp_unitTwist_of_localCovariance
+    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p, PreservesSmoothFiniteRank (ρ p) (B p))
+    (hBs : ∀ p, PreservesSmoothFiniteRank (ρ p) (B p).symm)
     (S : Finset (Langlands.Global.FinitePlace F)) (J₁ J₂ : E →L[ℂ] E)
-    (hJ₁ : ∀ p g, J₁ ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) (φ p g)) ∘L J₁)
+    (hJ₁ : ConjugatesLocalOperators μp π ιp hπn (continuous_ofPlace_orbit hπc)
+      (fun p => (hρ p).1) B J₁)
     (hJE : J₁ ∘L tailProjection U π S = tailProjection U π S ∘L J₁)
     (hJJ : J₁ ∘L J₂ = ContinuousLinearMap.id ℂ E) :
     unitTwist U μp π hπn hπc hρ ψ w B S J₁ ∘L
@@ -262,21 +307,17 @@ theorem unitTwist_comp_unitTwist
   have hH : ∀ p {z : Module.End ℂ (V p)}, IsSmoothFiniteRank (ρ p) z →
       IsHeckeOperator (μp p) (ρ p) (hρ p).1 z := fun p _ hz =>
     isHeckeOperator_of_isSmoothFiniteRank (μp p) (hρ p) (hirr p) hz
-  have hBs : ∀ p g x, (B p).symm (ρ p g x) = ρ p ((φ p).symm g) ((B p).symm x) := by
-    intro p g x
-    apply (B p).injective
-    rw [(B p).apply_symm_apply, hB, ContinuousMulEquiv.apply_symm_apply, (B p).apply_symm_apply]
   let z' : ∀ p, Module.End ℂ (V p) := fun p =>
     (ψ p ∘ₗ (B p).symm.symm.toLinearMap).smulRight (w p)
   have hz' : ∀ p, IsSmoothFiniteRank (ρ p) (z' p) := fun p =>
-    (he p).smulRight_comp_symm (φ p).symm (B p).symm (hBs p)
+    (hBs p).smulRight_comp_symm (he p)
   have hy' : ∀ p, IsSmoothFiniteRank (ρ p)
       ((B p).toLinearMap ∘ₗ z' p ∘ₗ (B p).symm.toLinearMap) := fun p =>
-    (hz' p).conj (φ p) (B p) (hB p)
+    (hB p).1 (hz' p)
   have heB : ∀ p, IsSmoothFiniteRank (ρ p) ((ψ p ∘ₗ (B p).symm.toLinearMap).smulRight (w p)) :=
-    fun p => (he p).smulRight_comp_symm (φ p) (B p) (hB p)
-  have h1 := localProd_twist μp π ιp hπn (continuous_ofPlace_orbit hπc) (fun p => (hρ p).1) hsep
-    φ B hB J₁ hJ₁ (l := S.toList) (z := z') (fun p _ => hH p (hz' p)) (fun p _ => hH p (hy' p))
+    fun p => (hB p).smulRight_comp_symm (he p)
+  have h1 := localProd_intertwine μp π ιp hπn (continuous_ofPlace_orbit hπc)
+    (fun p => (hρ p).1) J₁ (l := S.toList) (z := z') (fun p _ => hJ₁ p (z' p) (hz' p))
   have h3 := localProd_commute_of_commute μp π ιp hπn (continuous_ofPlace_orbit hπc)
     (fun p => (hρ p).1) hsep (l := S.toList) (fun p _ => hH p (hy' p)) (tailProjection U π S)
     fun _ hp g => (tailProjection_ofPlace U hπn (Finset.mem_toList.mp hp) g).symm
@@ -291,14 +332,39 @@ theorem unitTwist_comp_unitTwist
   simp [z', LinearMap.smulRight_apply, hψw]
 
 open scoped Classical in
+include hirr hsep hψw he in
+omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
+  [∀ v : Langlands.Global.FinitePlace F, TotallyDisconnectedSpace (PlaceGroupPoints F G (.inr v))] in
+/-- Composition of twisted operators induced by a group automorphism. -/
+theorem unitTwist_comp_unitTwist
+    (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* PlaceGroupPoints F G (.inr p))
+    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p g x, B p (ρ p g x) = ρ p (φ p g) (B p x))
+    (S : Finset (Langlands.Global.FinitePlace F)) (J₁ J₂ : E →L[ℂ] E)
+    (hJ₁ : ∀ p g, J₁ ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) (φ p g)) ∘L J₁)
+    (hJE : J₁ ∘L tailProjection U π S = tailProjection U π S ∘L J₁)
+    (hJJ : J₁ ∘L J₂ = ContinuousLinearMap.id ℂ E) :
+    unitTwist U μp π hπn hπc hρ ψ w B S J₁ ∘L
+        unitTwist U μp π hπn hπc hρ ψ w (fun p => (B p).symm) S J₂ =
+      localProd μp π ιp hπn (continuous_ofPlace_orbit hπc) (fun p => (hρ p).1) S.toList
+        (fun p => (ψ p).smulRight (w p)) ∘L tailProjection U π S := by
+  have hBs : ∀ p g x, (B p).symm (ρ p g x) = ρ p ((φ p).symm g) ((B p).symm x) := by
+    intro p g x
+    apply (B p).injective
+    rw [(B p).apply_symm_apply, hB, ContinuousMulEquiv.apply_symm_apply, (B p).apply_symm_apply]
+  exact unitTwist_comp_unitTwist_of_localCovariance U μp π hπn hπc hρ ψ w hirr hsep hψw he
+    B (fun p => preservesSmoothFiniteRank_of_groupAutomorphism (φ p) (B p) (hB p))
+    (fun p => preservesSmoothFiniteRank_of_groupAutomorphism (φ p).symm (B p).symm (hBs p))
+    S J₁ J₂ (conjugatesLocalOperators_of_groupAutomorphism μp π hπn hπc hρ hirr hsep φ B hB J₁ hJ₁)
+    hJE hJJ
+
+open scoped Classical in
 include hirr hsep he in
 omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
   [∀ v : Langlands.Global.FinitePlace F,
     TotallyDisconnectedSpace (PlaceGroupPoints F G (.inr v))] in
-/-- Let the `B p` be `φ p`-twisted automorphisms of the `ρ p`. If `J` intertwines the
-archimedean action with its twist by `θinf`, so does the twisted operator `unitTwist … B S J`. -/
-theorem unitTwist_ofInfinite (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* PlaceGroupPoints F G (.inr p))
-    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p g x, B p (ρ p g x) = ρ p (φ p g) (B p x))
+/-- The finite and tail operators in `unitTwist` commute with the archimedean action. -/
+theorem unitTwist_ofInfinite_of_preservesSmoothFiniteRank
+    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p, PreservesSmoothFiniteRank (ρ p) (B p))
     (S : Finset (Langlands.Global.FinitePlace F)) (J : E →L[ℂ] E)
     (θinf : InfiniteAdelicGroupPoints F G ≃* InfiniteAdelicGroupPoints F G)
     (hJ : ∀ g, J ∘L π (ofInfinite F G g) = π (ofInfinite F G (θinf g)) ∘L J)
@@ -309,7 +375,7 @@ theorem unitTwist_ofInfinite (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* 
       IsHeckeOperator (μp p) (ρ p) (hρ p).1 z := fun p _ hz =>
     isHeckeOperator_of_isSmoothFiniteRank (μp p) (hρ p) (hirr p) hz
   have heB : ∀ p, IsSmoothFiniteRank (ρ p) ((ψ p ∘ₗ (B p).symm.toLinearMap).smulRight (w p)) :=
-    fun p => (he p).smulRight_comp_symm (φ p) (B p) (hB p)
+    fun p => (hB p).smulRight_comp_symm (he p)
   unfold unitTwist
   obtain ⟨LB, hLB⟩ : ∃ L, L = localProd μp π ιp hπn (continuous_ofPlace_orbit hπc)
       (fun p => (hρ p).1) S.toList
@@ -337,6 +403,24 @@ theorem unitTwist_ofInfinite (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* 
         rw [← h1]
         simp only [ContinuousLinearMap.comp_assoc]
 
+open scoped Classical in
+include hirr hsep he in
+omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
+  [∀ v : Langlands.Global.FinitePlace F,
+    TotallyDisconnectedSpace (PlaceGroupPoints F G (.inr v))] in
+/-- Let the `B p` be `φ p`-twisted automorphisms of the `ρ p`. If `J` intertwines the
+archimedean action with its twist by `θinf`, so does the twisted operator `unitTwist … B S J`. -/
+theorem unitTwist_ofInfinite (φ : ∀ p, PlaceGroupPoints F G (.inr p) ≃ₜ* PlaceGroupPoints F G (.inr p))
+    (B : ∀ p, V p ≃ₗ[ℂ] V p) (hB : ∀ p g x, B p (ρ p g x) = ρ p (φ p g) (B p x))
+    (S : Finset (Langlands.Global.FinitePlace F)) (J : E →L[ℂ] E)
+    (θinf : InfiniteAdelicGroupPoints F G ≃* InfiniteAdelicGroupPoints F G)
+    (hJ : ∀ g, J ∘L π (ofInfinite F G g) = π (ofInfinite F G (θinf g)) ∘L J)
+    (g : InfiniteAdelicGroupPoints F G) :
+    unitTwist U μp π hπn hπc hρ ψ w B S J ∘L π (ofInfinite F G g) =
+      π (ofInfinite F G (θinf g)) ∘L unitTwist U μp π hπn hπc hρ ψ w B S J :=
+  unitTwist_ofInfinite_of_preservesSmoothFiniteRank U μp π hπn hπc hρ ψ w hirr hsep he
+    B (fun p => preservesSmoothFiniteRank_of_groupAutomorphism (φ p) (B p) (hB p)) S J θinf hJ g
+
 include hUc hψw hunit in
 omit [LocallyOfFiniteType G.X.hom] in
 /-- Let the `Aρ p` be `θ p`-twisted automorphisms of the `ρ p` and `Ebad' ⊇ Ebad`, with
@@ -358,6 +442,16 @@ theorem twistRankOne_eq
   rw [← smulRight_mul_heckeAction (μp p) (hρ p).1 (U p) (hUc p) h1, ← hunit p hpb,
     smulRight_mul_smulRight, LinearMap.comp_apply, LinearEquiv.coe_coe, hAw', hψw, one_smul]
 
+/-- Restriction of the normalized finite-stage twisted operator to the unit space. -/
+def unitTwistAction_of_preservesSmoothFiniteRank
+    (Aρ : ∀ p, V p ≃ₗ[ℂ] V p) (hA : ∀ p, PreservesSmoothFiniteRank (ρ p) (Aρ p))
+    {Ebad' : Finset (Langlands.Global.FinitePlace F)} (hsub' : Ebad ⊆ Ebad') (I : E →L[ℂ] E) :
+    unitSpace U μp π hπn hπc hρ Ebad ψ w →L[ℂ] unitSpace U μp π hπn hπc hρ Ebad ψ w :=
+  unitCompress U μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he
+    (unitTwist U μp π hπn hπc hρ ψ w Aρ Ebad' I)
+    (unitProjection_comp_unitTwist_of_preservesSmoothFiniteRank U hUc μp π hπn hπc hρ Ebad ψ w
+      hirr hsep hψw he hunit Aρ hA hsub' I)
+
 /-- The archimedean twisted intertwiner `Ainf`: the restriction to `M₀` of
 `D = (∏_{p ∈ Ebad'} Y_p ((ψ p ∘ Aρ p⁻¹) ⊗ w p)) ∘ E_{Ebad'} ∘ I`. -/
 def unitTwistAction
@@ -365,10 +459,8 @@ def unitTwistAction
     (Aρ : ∀ p, V p ≃ₗ[ℂ] V p) (hA : ∀ p g x, Aρ p (ρ p g x) = ρ p (θ p g) (Aρ p x))
     {Ebad' : Finset (Langlands.Global.FinitePlace F)} (hsub' : Ebad ⊆ Ebad') (I : E →L[ℂ] E) :
     unitSpace U μp π hπn hπc hρ Ebad ψ w →L[ℂ] unitSpace U μp π hπn hπc hρ Ebad ψ w :=
-  unitCompress U μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he
-    (unitTwist U μp π hπn hπc hρ ψ w Aρ Ebad' I)
-    (unitProjection_comp_unitTwist U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit θ Aρ hA
-      hsub' I)
+  unitTwistAction_of_preservesSmoothFiniteRank U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he
+    hunit Aρ (fun p => preservesSmoothFiniteRank_of_groupAutomorphism (θ p) (Aρ p) (hA p)) hsub' I
 
 omit [∀ v : Langlands.Global.FinitePlace F, LocallyCompactSpace (PlaceGroupPoints F G (.inr v))]
   [∀ v : Langlands.Global.FinitePlace F,
@@ -380,6 +472,154 @@ theorem unitTwistAction_apply
     (m : unitSpace U μp π hπn hπc hρ Ebad ψ w) :
     (unitTwistAction U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit θ Aρ hA hsub' I m :
       E) = unitTwist U μp π hπn hπc hρ ψ w Aρ Ebad' I m := rfl
+
+open scoped Classical in
+/-- The trace calculation uses finite operator conjugation and equality of the normalized
+rank-one maps outside the enlarged exceptional set. -/
+theorem exists_unitTwistedTrace_factorization_of_localCovariance
+    (I : E →L[ℂ] E) (Aρ : ∀ p, V p ≃ₗ[ℂ] V p)
+    (hA : ∀ p, PreservesSmoothFiniteRank (ρ p) (Aρ p))
+    (hI : ConjugatesLocalOperators μp π ιp hπn (continuous_ofPlace_orbit hπc)
+      (fun p => (hρ p).1) Aρ I)
+    {Ebad' : Finset (Langlands.Global.FinitePlace F)} (hsub' : Ebad ⊆ Ebad')
+    (hRankOne : ∀ p ∉ Ebad',
+      (ψ p ∘ₗ (Aρ p).symm.toLinearMap).smulRight (w p) = (ψ p).smulRight (w p))
+    (hint : IsUniformlyIntegral F G (extendFinite F G fun v => (U v).toSubgroup))
+    (hev : ∀ g : AdelicGroupPoints F G, ∀ᶠ v : Langlands.Global.FinitePlace F in Filter.cofinite,
+      atPlace F G (.inr v) g ∈ U v)
+    (μinf : Measure (InfiniteAdelicGroupPoints F G)) [μinf.IsHaarMeasure]
+    (ν : Measure (AdelicGroupPoints F G)) [ν.IsHaarMeasure] (hμU : ∀ p ∉ Ebad, μp p (U p) = 1) :
+    ∃ κ : ℝ, 0 < κ ∧ ∀ places : Finset (Langlands.Global.FinitePlace F), Ebad' ⊆ places →
+      ∀ (finf : InfiniteAdelicGroupPoints F G → ℂ) (hfinf : Integrable finf μinf),
+        IsTraceClass (unitIntegrated U μp π hπn hπc hρ Ebad ψ w hirr hsep he μinf finf hfinf) →
+        ∀ (fs : ∀ p : Langlands.Global.FinitePlace F,
+            SchwartzBruhat (PlaceGroupPoints F G (.inr p)))
+          (hf : Integrable (fun g => finf (infinite F G g) *
+            (∏ p : places, fs p.1 (atPlace F G (.inr p.1) g)) *
+            Set.indicator {g' : AdelicGroupPoints F G |
+                ∀ v, v ∉ places → atPlace F G (.inr v) g' ∈ U v}
+              (fun _ => (1 : ℂ)) g) ν),
+          IsTraceClass (Langlands.Analysis.integratedIsometricAction ν π hπn
+            (fun x => (hπc x).aestronglyMeasurable) _ hf ∘L I) ∧
+          operatorTrace (Langlands.Analysis.integratedIsometricAction ν π hπn
+              (fun x => (hπc x).aestronglyMeasurable) _ hf ∘L I) =
+            (κ : ℂ) * operatorTrace
+                (unitIntegrated U μp π hπn hπc hρ Ebad ψ w hirr hsep he μinf finf hfinf ∘L
+                  unitTwistAction_of_preservesSmoothFiniteRank U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit Aρ hA
+                    hsub' I) *
+              ∏ p ∈ places, Langlands.BaseChange.twistedDistribution (μp p) (ρ p) (hρ p)
+                (Aρ p).toLinearMap (fs p) := by
+  obtain ⟨κ, hκ, hsplit⟩ := exists_localProd_split U hUc μp π hπn hπc hρ Ebad hsep hint hev μinf ν
+    hμU
+  refine ⟨κ, hκ, fun places hsub finf hfinf hσf fs hf => ?_⟩
+  have hsubE : Ebad ⊆ places := hsub'.trans hsub
+  have hop := hsplit places hsubE finf hfinf fs hf
+  have hcont := continuous_ofPlace_orbit (F := F) (G := G) hπc
+  have hcomm := ofPlace_act_comm (F := F) (G := G) (π := π)
+  have hρs : ∀ p, IsSmooth (ρ p) := fun p => (hρ p).1
+  have hH : ∀ p {z : Module.End ℂ (V p)}, IsSmoothFiniteRank (ρ p) z →
+      IsHeckeOperator (μp p) (ρ p) (hρs p) z := fun p _ hz =>
+    isHeckeOperator_of_isSmoothFiniteRank (μp p) (hρ p) (hirr p) hz
+  have hl : places.toList.Nodup := Finset.nodup_toList places
+  have hy : ∀ p, IsSmoothFiniteRank (ρ p) (Hecke.integratedAction (μp p) (ρ p) (hρ p).1 (fs p)) :=
+    fun p => isSmoothFiniteRank_integratedAction (μp p) (hρ p).1 (fs p)
+  let e' : ∀ p, Module.End ℂ (V p) := fun p =>
+    (ψ p ∘ₗ (Aρ p).symm.toLinearMap).smulRight (w p)
+  have heB : ∀ p, IsSmoothFiniteRank (ρ p) (e' p) := fun p =>
+    (hA p).smulRight_comp_symm (he p)
+  obtain ⟨X, hX⟩ : ∃ X, X = archIntegrated π hπn hπc μinf finf hfinf := ⟨_, rfl⟩
+  obtain ⟨Ep, hEp⟩ : ∃ Ep, Ep = tailProjection U π places := ⟨_, rfl⟩
+  rw [← hX, ← hEp] at hop
+  have hXp : ∀ p (g : PlaceGroupPoints F G (.inr p)),
+      X ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) g) ∘L X := fun p g => by
+    rw [hX]
+    exact archIntegrated_ofPlace π hπn hπc μinf finf hfinf p g
+  have hEpp : ∀ p ∈ places.toList, ∀ g : PlaceGroupPoints F G (.inr p),
+      Ep ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) g) ∘L Ep := fun p hp g => by
+    rw [hEp]
+    exact (tailProjection_ofPlace U hπn (Finset.mem_toList.mp hp) g).symm
+  -- apply the list trace formula to `L = π(finf) ∘ E_places ∘ I`
+  obtain ⟨hTCy, htr⟩ := localProd_trace_of_preservesSmoothFiniteRank μp π ιp hπn hcont hρ
+    hirr hsep hcomm Aρ hA hψw he
+    (fun p => ⟨(Character.finiteRankIntegratedAction (μp p) (ρ p) (hρ p) (fs p)).val.comp
+        (Aρ p).toLinearMap,
+      (Character.finiteRankIntegratedAction (μp p) (ρ p) (hρ p) (fs p)).property.comp_right _⟩)
+    places.toList (fun p _ => hy p) (fun p _ => rfl) hl ((X ∘L Ep) ∘L I)
+    (fun p hp z hz => by
+      have hz2 := hH p ((hA p).1 hz)
+      obtain ⟨Yz, hYz⟩ : ∃ Y, Y = localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p) z :=
+        ⟨_, rfl⟩
+      obtain ⟨Yz', hYz'⟩ : ∃ Y, Y = localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p)
+          ((Aρ p).toLinearMap ∘ₗ z ∘ₗ (Aρ p).symm.toLinearMap) := ⟨_, rfl⟩
+      have h0 : I ∘L Yz = Yz' ∘L I := by
+        rw [hYz, hYz']
+        exact hI p z hz
+      have h1 : X ∘L Yz' = Yz' ∘L X := by
+        rw [hYz']
+        exact localOperator_commute (μp p) π (ιp p) hπn (hcont p) (hρs p) (hsep p) hz2 X (hXp p)
+      have h2 : Ep ∘L Yz' = Yz' ∘L Ep := by
+        rw [hYz']
+        exact localOperator_commute (μp p) π (ιp p) hπn (hcont p) (hρs p) (hsep p) hz2 Ep
+          (hEpp p hp)
+      change ((X ∘L Ep) ∘L I) ∘L localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p) z =
+        localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p)
+          ((Aρ p).toLinearMap ∘ₗ z ∘ₗ (Aρ p).symm.toLinearMap) ∘L ((X ∘L Ep) ∘L I)
+      rw [← hYz, ← hYz']
+      calc ((X ∘L Ep) ∘L I) ∘L Yz = X ∘L (Ep ∘L (I ∘L Yz)) := by
+            simp only [ContinuousLinearMap.comp_assoc]
+        _ = X ∘L ((Ep ∘L Yz') ∘L I) := by
+            rw [h0]
+            simp only [ContinuousLinearMap.comp_assoc]
+        _ = (X ∘L Yz') ∘L (Ep ∘L I) := by
+            rw [h2]
+            simp only [ContinuousLinearMap.comp_assoc]
+        _ = Yz' ∘L ((X ∘L Ep) ∘L I) := by
+            rw [h1]
+            simp only [ContinuousLinearMap.comp_assoc])
+    (fun z hz => by
+      rw [← ContinuousLinearMap.comp_assoc]
+      apply isTraceClass_precomp
+      rw [hX, hEp]
+      exact isTraceClass_localProd_comp U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit μinf
+        finf hfinf hσf hsubE z hz)
+  -- identify the remaining trace with the archimedean twisted trace
+  have hzu : ∀ p ∈ places, p ∉ Ebad' → e' p = Hecke.heckeAction (μp p) (ρ p) (hρs p)
+      (Hecke.HeckeAlgebra.normalizedIndicator (μp p) (U p) (hUc p)) := fun p _ hp => by
+    dsimp only [e']
+    rw [hRankOne p hp, hunit p (fun h => hp (hsub' h))]
+  obtain ⟨Le', hLe'⟩ : ∃ L, L = localProd μp π ιp hπn hcont hρs places.toList e' := ⟨_, rfl⟩
+  obtain ⟨B, hB⟩ : ∃ B, B = unitTwist U μp π hπn hπc hρ ψ w Aρ Ebad' I := ⟨_, rfl⟩
+  have hcollapse : Le' ∘L Ep ∘L I = B := by
+    rw [hLe', hEp, hB, ← ContinuousLinearMap.comp_assoc,
+      localProd_comp_tailProjection_of_subset U hUc μp hπn hπc hρs hsep hsub
+        (fun p _ => hH p (heB p)) hzu]
+    unfold unitTwist
+    simp only [ContinuousLinearMap.comp_assoc]
+    rfl
+  have hXc : X ∘L Le' = Le' ∘L X := by
+    rw [hX, hLe']
+    exact localProd_commute_of_commute μp π ιp hπn hcont hρs hsep (fun p _ => hH p (heB p)) _
+      fun p _ g => archIntegrated_ofPlace π hπn hπc μinf finf hfinf p g
+  have hlast : operatorTrace (Le' ∘L ((X ∘L Ep) ∘L I)) =
+      operatorTrace (unitIntegrated U μp π hπn hπc hρ Ebad ψ w hirr hsep he μinf finf hfinf ∘L
+        unitTwistAction_of_preservesSmoothFiniteRank U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit Aρ hA hsub' I) := by
+    have h1 : Le' ∘L ((X ∘L Ep) ∘L I) = X ∘L B := by
+      rw [← hcollapse]
+      calc Le' ∘L ((X ∘L Ep) ∘L I) = (Le' ∘L X) ∘L (Ep ∘L I) := by
+            simp only [ContinuousLinearMap.comp_assoc]
+        _ = X ∘L (Le' ∘L Ep ∘L I) := by
+            rw [← hXc]
+            simp only [ContinuousLinearMap.comp_assoc]
+    rw [h1, hX, hB]
+    exact (trace_archIntegrated_comp U μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he μinf finf hfinf
+      hσf _ (unitProjection_comp_unitTwist_of_preservesSmoothFiniteRank U hUc μp π hπn hπc hρ
+        Ebad ψ w hirr hsep hψw he hunit Aρ hA hsub' I)).2
+  rw [← hLe', hlast] at htr
+  rw [hop, ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_assoc]
+  refine ⟨isTraceClass_smul _ _ hTCy, ?_⟩
+  rw [operatorTrace_smul _ _ hTCy, htr, Finset.prod_map_toList]
+  simp only [Langlands.BaseChange.twistedDistribution_apply]
+  ring
 
 section TwistData
 
@@ -544,121 +784,14 @@ theorem exists_unitTwistedTrace_factorization
                   unitTwistAction U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit θ Aρ hA
                     hsub' I) *
               ∏ p ∈ places, Langlands.BaseChange.twistedDistribution (μp p) (ρ p) (hρ p)
-                (Aρ p).toLinearMap (fs p) := by
-  obtain ⟨κ, hκ, hsplit⟩ := exists_localProd_split U hUc μp π hπn hπc hρ Ebad hsep hint hev μinf ν
-    hμU
-  refine ⟨κ, hκ, fun places hsub finf hfinf hσf fs hf => ?_⟩
-  have hsubE : Ebad ⊆ places := hsub'.trans hsub
-  have hop := hsplit places hsubE finf hfinf fs hf
-  have hcont := continuous_ofPlace_orbit (F := F) (G := G) hπc
-  have hcomm := ofPlace_act_comm (F := F) (G := G) (π := π)
-  have hρs : ∀ p, IsSmooth (ρ p) := fun p => (hρ p).1
-  have hH : ∀ p {z : Module.End ℂ (V p)}, IsSmoothFiniteRank (ρ p) z →
-      IsHeckeOperator (μp p) (ρ p) (hρs p) z := fun p _ hz =>
-    isHeckeOperator_of_isSmoothFiniteRank (μp p) (hρ p) (hirr p) hz
-  have hl : places.toList.Nodup := Finset.nodup_toList places
-  have hy : ∀ p, IsSmoothFiniteRank (ρ p) (Hecke.integratedAction (μp p) (ρ p) (hρ p).1 (fs p)) :=
-    fun p => isSmoothFiniteRank_integratedAction (μp p) (hρ p).1 (fs p)
-  let e' : ∀ p, Module.End ℂ (V p) := fun p =>
-    (ψ p ∘ₗ (Aρ p).symm.toLinearMap).smulRight (w p)
-  have heB : ∀ p, IsSmoothFiniteRank (ρ p) (e' p) := fun p =>
-    (he p).smulRight_comp_symm (θ p) (Aρ p) (hA p)
-  have hIp : ∀ p g, I ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) (θ p g)) ∘L I :=
-    fun p g => by rw [hI, hθof]
-  obtain ⟨X, hX⟩ : ∃ X, X = archIntegrated π hπn hπc μinf finf hfinf := ⟨_, rfl⟩
-  obtain ⟨Ep, hEp⟩ : ∃ Ep, Ep = tailProjection U π places := ⟨_, rfl⟩
-  rw [← hX, ← hEp] at hop
-  have hXp : ∀ p (g : PlaceGroupPoints F G (.inr p)),
-      X ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) g) ∘L X := fun p g => by
-    rw [hX]
-    exact archIntegrated_ofPlace π hπn hπc μinf finf hfinf p g
-  have hEpp : ∀ p ∈ places.toList, ∀ g : PlaceGroupPoints F G (.inr p),
-      Ep ∘L π (ofPlace F G (.inr p) g) = π (ofPlace F G (.inr p) g) ∘L Ep := fun p hp g => by
-    rw [hEp]
-    exact (tailProjection_ofPlace U hπn (Finset.mem_toList.mp hp) g).symm
-  -- apply the list trace formula to `L = π(finf) ∘ E_places ∘ I`
-  obtain ⟨hTCy, htr⟩ := localProd_trace μp π ιp hπn hcont hρ hirr hsep hcomm θ Aρ hA hψw he
-    (fun p => ⟨(Character.finiteRankIntegratedAction (μp p) (ρ p) (hρ p) (fs p)).val.comp
-        (Aρ p).toLinearMap,
-      (Character.finiteRankIntegratedAction (μp p) (ρ p) (hρ p) (fs p)).property.comp_right _⟩)
-    places.toList (fun p _ => hy p) (fun p _ => rfl) hl ((X ∘L Ep) ∘L I)
-    (fun p hp z hz => by
-      have hz1 := hH p hz
-      have hz2 := hH p (hz.conj (θ p) (Aρ p) (hA p))
-      obtain ⟨Yz, hYz⟩ : ∃ Y, Y = localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p) z :=
-        ⟨_, rfl⟩
-      obtain ⟨Yz', hYz'⟩ : ∃ Y, Y = localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p)
-          ((Aρ p).toLinearMap ∘ₗ z ∘ₗ (Aρ p).symm.toLinearMap) := ⟨_, rfl⟩
-      have h0 : I ∘L Yz = Yz' ∘L I := by
-        rw [hYz, hYz']
-        exact localOperator_twist (μp p) π (ιp p) hπn (hcont p) (hρs p) (hsep p)
-          (θ p).toMulEquiv I (hIp p) (Aρ p) (hA p) hz1 hz2
-      have h1 : X ∘L Yz' = Yz' ∘L X := by
-        rw [hYz']
-        exact localOperator_commute (μp p) π (ιp p) hπn (hcont p) (hρs p) (hsep p) hz2 X (hXp p)
-      have h2 : Ep ∘L Yz' = Yz' ∘L Ep := by
-        rw [hYz']
-        exact localOperator_commute (μp p) π (ιp p) hπn (hcont p) (hρs p) (hsep p) hz2 Ep
-          (hEpp p hp)
-      change ((X ∘L Ep) ∘L I) ∘L localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p) z =
-        localOperator (μp p) π (ιp p) hπn (hcont p) (hρs p)
-          ((Aρ p).toLinearMap ∘ₗ z ∘ₗ (Aρ p).symm.toLinearMap) ∘L ((X ∘L Ep) ∘L I)
-      rw [← hYz, ← hYz']
-      calc ((X ∘L Ep) ∘L I) ∘L Yz = X ∘L (Ep ∘L (I ∘L Yz)) := by
-            simp only [ContinuousLinearMap.comp_assoc]
-        _ = X ∘L ((Ep ∘L Yz') ∘L I) := by
-            rw [h0]
-            simp only [ContinuousLinearMap.comp_assoc]
-        _ = (X ∘L Yz') ∘L (Ep ∘L I) := by
-            rw [h2]
-            simp only [ContinuousLinearMap.comp_assoc]
-        _ = Yz' ∘L ((X ∘L Ep) ∘L I) := by
-            rw [h1]
-            simp only [ContinuousLinearMap.comp_assoc])
-    (fun z hz => by
-      rw [← ContinuousLinearMap.comp_assoc]
-      apply isTraceClass_precomp
-      rw [hX, hEp]
-      exact isTraceClass_localProd_comp U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit μinf
-        finf hfinf hσf hsubE z hz)
-  -- identify the remaining trace with the archimedean twisted trace
-  have hzu : ∀ p ∈ places, p ∉ Ebad' → e' p = Hecke.heckeAction (μp p) (ρ p) (hρs p)
-      (Hecke.HeckeAlgebra.normalizedIndicator (μp p) (U p) (hUc p)) := fun p _ hp => by
-    rw [← hunit p (fun h => hp (hsub' h))]
-    exact twistRankOne_eq U hUc μp hρ Ebad ψ w hψw hunit θ Aρ hA hsub' hUθ hAw hp
-  obtain ⟨Le', hLe'⟩ : ∃ L, L = localProd μp π ιp hπn hcont hρs places.toList e' := ⟨_, rfl⟩
-  obtain ⟨B, hB⟩ : ∃ B, B = unitTwist U μp π hπn hπc hρ ψ w Aρ Ebad' I := ⟨_, rfl⟩
-  have hcollapse : Le' ∘L Ep ∘L I = B := by
-    rw [hLe', hEp, hB, ← ContinuousLinearMap.comp_assoc,
-      localProd_comp_tailProjection_of_subset U hUc μp hπn hπc hρs hsep hsub
-        (fun p _ => hH p (heB p)) hzu]
-    unfold unitTwist
-    simp only [ContinuousLinearMap.comp_assoc]
-    rfl
-  have hXc : X ∘L Le' = Le' ∘L X := by
-    rw [hX, hLe']
-    exact localProd_commute_of_commute μp π ιp hπn hcont hρs hsep (fun p _ => hH p (heB p)) _
-      fun p _ g => archIntegrated_ofPlace π hπn hπc μinf finf hfinf p g
-  have hlast : operatorTrace (Le' ∘L ((X ∘L Ep) ∘L I)) =
-      operatorTrace (unitIntegrated U μp π hπn hπc hρ Ebad ψ w hirr hsep he μinf finf hfinf ∘L
-        unitTwistAction U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit θ Aρ hA hsub' I) := by
-    have h1 : Le' ∘L ((X ∘L Ep) ∘L I) = X ∘L B := by
-      rw [← hcollapse]
-      calc Le' ∘L ((X ∘L Ep) ∘L I) = (Le' ∘L X) ∘L (Ep ∘L I) := by
-            simp only [ContinuousLinearMap.comp_assoc]
-        _ = X ∘L (Le' ∘L Ep ∘L I) := by
-            rw [← hXc]
-            simp only [ContinuousLinearMap.comp_assoc]
-    rw [h1, hX, hB]
-    exact (trace_archIntegrated_comp U μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he μinf finf hfinf
-      hσf _ (unitProjection_comp_unitTwist U hUc μp π hπn hπc hρ Ebad ψ w hirr hsep hψw he hunit θ
-        Aρ hA hsub' I)).2
-  rw [← hLe', hlast] at htr
-  rw [hop, ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_assoc]
-  refine ⟨isTraceClass_smul _ _ hTCy, ?_⟩
-  rw [operatorTrace_smul _ _ hTCy, htr, Finset.prod_map_toList]
-  simp only [Langlands.BaseChange.twistedDistribution_apply]
-  ring
+                (Aρ p).toLinearMap (fs p) :=
+  exists_unitTwistedTrace_factorization_of_localCovariance U hUc μp π hπn hπc hρ Ebad ψ w
+    hirr hsep hψw he hunit I Aρ
+    (fun p => preservesSmoothFiniteRank_of_groupAutomorphism (θ p) (Aρ p) (hA p))
+    (conjugatesLocalOperators_of_groupAutomorphism μp π hπn hπc hρ hirr hsep θ Aρ hA I
+      (fun p g => by rw [hI, hθof])) hsub'
+    (fun p hp => twistRankOne_eq U hUc μp hρ Ebad ψ w hψw hunit θ Aρ hA hsub' hUθ hAw hp)
+    hint hev μinf ν hμU
 
 end TwistData
 

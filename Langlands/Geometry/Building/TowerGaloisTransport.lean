@@ -3,6 +3,7 @@ import Langlands.Geometry.Building.CrossTorusBuildingComparison
 import Langlands.Geometry.Building.TameDescent.TowerAction
 import Langlands.GroupScheme.Reductive.GaloisPinningBaseChange
 import Langlands.GroupScheme.Rational.ParabolicWhiteheadIsomorphism
+import Langlands.GroupScheme.Reductive.StarActionFiniteStageTowerProjection
 
 /-! # Galois actions on apartments transported along a field tower -/
 
@@ -36,19 +37,11 @@ theorem rationalPoints_map_towerBaseChangeIso_rationalExtend
   apply (baseChangeCoeffEquiv k K G).injective
   rw [baseChangeCoeffEquiv_relativeRationalExtend, baseChangeCoeffEquiv_fieldEmbeddingSectionHom]
 
-private theorem groupTowerIsoOf_inv_fst' {S U V : Scheme.{u}} (b' : U ⟶ S) (j' : V ⟶ U)
-    (H : GroupScheme S) (c' : V ⟶ S) (hc' : j' ≫ b' = c') :
-    (groupTowerIsoOf b' j' c' hc' H).inv.hom.hom.left ≫ pullback.fst H.X.hom c' =
-      pullback.fst (pullback.snd H.X.hom b') j' ≫ pullback.fst H.X.hom b' := by
-  subst c'
-  rw [groupTowerIsoOf, eqToIso_refl, Iso.refl_trans]
-  exact baseChangeCompIso_inv_fst b' j' H
-
 private theorem groupTowerIso_inv_fst :
     (groupTowerIso k ℓ K G).inv.hom.hom.left ≫ pullback.fst G.X.hom (baseMap k K) =
       pullback.fst (pullback.snd G.X.hom (baseMap k ℓ)) (baseMap ℓ K) ≫
         pullback.fst G.X.hom (baseMap k ℓ) :=
-  groupTowerIsoOf_inv_fst' _ _ G _ _
+  StarActionFiniteStage.groupTowerIsoOf_inv_projection _ _ _ _ G
 
 /-- The two presentations of the comparison between iterated and direct base change
 agree. -/

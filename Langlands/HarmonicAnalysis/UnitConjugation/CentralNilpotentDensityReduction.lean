@@ -1,5 +1,6 @@
 import Langlands.HarmonicAnalysis.UnitConjugation.DensityOffCentralNilpotentStatement
 import Langlands.HarmonicAnalysis.UnitConjugation.RegularOrbitalDensityReduction
+import Langlands.HarmonicAnalysis.UnitConjugation.SubgroupInvariantDistribution
 
 /-! # Removing the central translates of the nilpotent cone in test-function coinvariants -/
 
@@ -20,8 +21,40 @@ variable {F : Type u} [Field F] [TopologicalSpace F] [CharZero F]
 local notation "V" => centerOrthogonal F A
 local notation "Z" => centerSubmodule F A
 
-private def orbitDifferences : Submodule ℂ (SchwartzBruhat V) :=
-  Submodule.span ℂ (Set.range fun p : Aˣ × SchwartzBruhat V =>
+/-- Distributions on the trace complement invariant under the subgroup of units `Γ`. -/
+def centerOrthogonalSubgroupInvariant (Γ : Subgroup Aˣ) : Submodule ℂ (Distribution V) where
+  carrier := {S | ∀ u ∈ Γ, ∀ β : SchwartzBruhat V,
+    S (Hecke.TestFunction.pullback (centerOrthogonalConj u) β) = S β}
+  zero_mem' := fun _ _ _ => rfl
+  add_mem' := fun hS hS' u hu β => by
+    rw [LinearMap.add_apply, LinearMap.add_apply, hS u hu β, hS' u hu β]
+  smul_mem' := fun c S hS u hu β => by
+    rw [LinearMap.smul_apply, LinearMap.smul_apply, hS u hu β]
+
+/-- Subgroup-invariant distributions on the trace complement supported on the nilpotent cone. -/
+def centerOrthogonalSubgroupNilpotentInvariant (Γ : Subgroup Aˣ) : Submodule ℂ (Distribution V) :=
+  centerOrthogonalSubgroupInvariant (F := F) Γ ⊓
+    Distribution.supportedOn {Y : V | (Y : A) ∈ closure {X : A | IsNilpotent X}}
+
+theorem isSubgroupConjugationInvariant_comp_restrict {Γ : Subgroup Aˣ} {S : Distribution V}
+    (hS : S ∈ centerOrthogonalSubgroupInvariant (F := F) Γ) :
+    IsSubgroupConjugationInvariant Γ (S.comp restrictCenterOrthogonal) := by
+  rw [isSubgroupConjugationInvariant_iff]
+  intro u hu f
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, restrict_pullback_conjugation]
+  exact hS u hu _
+
+omit [T2Space A] in
+theorem comp_extendTest_mem_centerOrthogonalSubgroupInvariant {Γ : Subgroup Aˣ}
+    {T : Distribution A} (hT : IsSubgroupConjugationInvariant Γ T)
+    (α : SchwartzBruhat Z) :
+    T.comp (extendTest α) ∈ centerOrthogonalSubgroupInvariant (F := F) Γ := by
+  intro u hu β
+  rw [LinearMap.comp_apply, LinearMap.comp_apply, extendTest_pullback_conj]
+  exact (isSubgroupConjugationInvariant_iff Γ T).1 hT u hu _
+
+private def orbitDifferences (Γ : Subgroup Aˣ) : Submodule ℂ (SchwartzBruhat V) :=
+  Submodule.span ℂ (Set.range fun p : Γ × SchwartzBruhat V =>
     Hecke.TestFunction.pullback (centerOrthogonalConj p.1) p.2 - p.2)
 
 private def testsVanishingOnNilpotents : Submodule ℂ (SchwartzBruhat V) where
@@ -36,23 +69,23 @@ private def testsVanishingOnNilpotents : Submodule ℂ (SchwartzBruhat V) where
 
 omit [TopologicalSpace F] [CharZero F]
   [FiniteDimensional F A] [IsSemisimpleRing A] [IsModuleTopology F A] [T2Space A] in
-private theorem eq_zero_on_orbitDifferences {S : Distribution V}
-    (hS : S ∈ centerOrthogonalInvariant F A) {β : SchwartzBruhat V}
-    (hβ : β ∈ orbitDifferences (F := F) (A := A)) : S β = 0 := by
+private theorem eq_zero_on_orbitDifferences {Γ : Subgroup Aˣ} {S : Distribution V}
+    (hS : S ∈ centerOrthogonalSubgroupInvariant (F := F) Γ) {β : SchwartzBruhat V}
+    (hβ : β ∈ orbitDifferences (F := F) Γ) : S β = 0 := by
   apply LinearMap.mem_ker.mp
-  apply show orbitDifferences (F := F) (A := A) ≤ LinearMap.ker S from ?_
+  apply show orbitDifferences (F := F) Γ ≤ LinearMap.ker S from ?_
   · exact hβ
   · apply Submodule.span_le.mpr
     rintro _ ⟨⟨u, γ⟩, rfl⟩
-    exact LinearMap.mem_ker.mpr (by rw [map_sub, hS u γ, sub_self])
+    exact LinearMap.mem_ker.mpr (by rw [map_sub, hS u u.property γ, sub_self])
 
 omit [TopologicalSpace F] [CharZero F]
   [FiniteDimensional F A] [IsSemisimpleRing A] [IsModuleTopology F A] [T2Space A] in
-private theorem exists_sub_mem_orbitDifferences {β : SchwartzBruhat V}
-    (hβ : ∀ S ∈ centerOrthogonalNilpotentInvariant F A, S β = 0) :
+private theorem exists_sub_mem_orbitDifferences {Γ : Subgroup Aˣ} {β : SchwartzBruhat V}
+    (hβ : ∀ S ∈ centerOrthogonalSubgroupNilpotentInvariant (F := F) Γ, S β = 0) :
     ∃ γ ∈ testsVanishingOnNilpotents (F := F) (A := A),
-      β - γ ∈ orbitDifferences (F := F) (A := A) := by
-  let D := orbitDifferences (F := F) (A := A)
+      β - γ ∈ orbitDifferences (F := F) Γ := by
+  let D := orbitDifferences (F := F) Γ
   let K := testsVanishingOnNilpotents (F := F) (A := A)
   have h : β ∈ D ⊔ K := by
     apply (Subspace.forall_mem_dualAnnihilator_apply_eq_zero_iff (D ⊔ K) β).mp
@@ -60,9 +93,9 @@ private theorem exists_sub_mem_orbitDifferences {β : SchwartzBruhat V}
     have hzero := (Submodule.mem_dualAnnihilator S).mp hS
     apply hβ S
     refine ⟨?_, ?_⟩
-    · intro u δ
+    · intro u hu δ
       have hdiff : Hecke.TestFunction.pullback (centerOrthogonalConj u) δ - δ ∈ D :=
-        Submodule.subset_span ⟨(u, δ), rfl⟩
+        Submodule.subset_span ⟨(⟨u, hu⟩, δ), rfl⟩
       apply sub_eq_zero.mp
       rw [← map_sub]
       exact hzero _ ((le_sup_left : D ≤ D ⊔ K) hdiff)
@@ -72,19 +105,19 @@ private theorem exists_sub_mem_orbitDifferences {β : SchwartzBruhat V}
   obtain ⟨d, hd, γ, hγ, rfl⟩ := Submodule.mem_sup.mp h
   exact ⟨γ, hγ, by rwa [add_sub_cancel_right]⟩
 
-private theorem fiberSupported_comp {S : Distribution V}
-    (hS : S ∈ centerOrthogonalNilpotentInvariant F A) (z : Z) :
+private theorem fiberSupported_comp {Γ : Subgroup Aˣ} {S : Distribution V}
+    (hS : S ∈ centerOrthogonalSubgroupNilpotentInvariant (F := F) Γ) (z : Z) :
     S.comp ((restrictCenterOrthogonal (F := F)).comp (translateTest (z : A)).toLinearMap) ∈
-      invariantSupportedIn {X : A | IsNilpotent (X - (z : A))} := by
-  apply (mem_invariantSupportedIn_iff _ _).mpr
+      subgroupInvariantSupportedIn Γ {X : A | IsNilpotent (X - (z : A))} := by
+  apply (mem_subgroupInvariantSupportedIn_iff _ _ _).mpr
   refine ⟨?_, ?_⟩
-  · rw [isConjugationInvariant_iff]
-    intro u f
+  · rw [isSubgroupConjugationInvariant_iff]
+    intro u hu f
     change S (restrictCenterOrthogonal (translateTest (z : A) _)) =
       S (restrictCenterOrthogonal (translateTest (z : A) f))
     rw [RegularOrbitalDensityReduction.translateTest_pullback_conjugation (show
       (z : A) ∈ Subalgebra.center F A from z.property), restrict_pullback_conjugation]
-    exact hS.1 u _
+    exact hS.1 u hu _
   · intro f hf
     apply hS.2
     intro Y hY
@@ -99,15 +132,16 @@ private theorem fiberSupported_comp {S : Distribution V}
     exact closure_mono hs
       (image_closure_subset_closure_image (continuous_id.add continuous_const) ⟨Y, hY, rfl⟩)
 
-/-- If all invariant distributions supported on each central translate of the nilpotent cone
-annihilate `f`, then `f` has the same values on invariant distributions as a test function
+/-- If all subgroup-invariant distributions supported on each central translate of the nilpotent
+cone annihilate `f`, then `f` has the same values on subgroup-invariant distributions as a test function
 vanishing on all of those translates. -/
-theorem exists_test_vanishing_on_central_nilpotents {f : SchwartzBruhat A}
+theorem exists_test_vanishing_on_central_nilpotents_of_subgroup {Γ : Subgroup Aˣ}
+    {f : SchwartzBruhat A}
     (hf : ∀ z ∈ Subalgebra.center F A,
-      ∀ S ∈ invariantSupportedIn {X : A | IsNilpotent (X - z)}, S f = 0) :
+      ∀ S ∈ subgroupInvariantSupportedIn Γ {X : A | IsNilpotent (X - z)}, S f = 0) :
     ∃ g : SchwartzBruhat A,
       (∀ z ∈ Subalgebra.center F A, ∀ X : A, IsNilpotent (X - z) → g X = 0) ∧
-      ∀ T : Distribution A, IsConjugationInvariant T → T f = T g := by
+      ∀ T : Distribution A, IsSubgroupConjugationInvariant Γ T → T f = T g := by
   classical
   let e := centerDecomposition F A
   let h := Hecke.TestFunction.pullback e.toHomeomorph f
@@ -118,7 +152,7 @@ theorem exists_test_vanishing_on_central_nilpotents {f : SchwartzBruhat A}
   obtain ⟨n, α, r, hsum⟩ := exists_finite_schwartz_expansion (fun (z : Z) (Y : V) => h (z, Y))
     (SchwartzBruhat.isLocallyConstant_curry h) (SchwartzBruhat.hasCompactSupport_curry h)
   have hex (i : Fin n) : ∃ γ ∈ testsVanishingOnNilpotents (F := F) (A := A),
-      β (r i) - γ ∈ orbitDifferences (F := F) (A := A) := by
+      β (r i) - γ ∈ orbitDifferences (F := F) Γ := by
     apply exists_sub_mem_orbitDifferences
     intro S hS
     exact hf (r i) (r i).property _ (fiberSupported_comp hS (r i))
@@ -152,8 +186,21 @@ theorem exists_test_vanishing_on_central_nilpotents {f : SchwartzBruhat A}
     apply Finset.sum_congr rfl
     intro i _
     have hi := eq_zero_on_orbitDifferences
-      (comp_extendTest_mem_centerOrthogonalInvariant hT (α i)) (hdiff i)
+      (comp_extendTest_mem_centerOrthogonalSubgroupInvariant hT (α i)) (hdiff i)
     exact sub_eq_zero.mp (by simpa only [LinearMap.comp_apply, map_sub] using hi)
+
+/-- For the whole unit group, the central nilpotent translates can be removed in the
+test-function coinvariants. -/
+theorem exists_test_vanishing_on_central_nilpotents {f : SchwartzBruhat A}
+    (hf : ∀ z ∈ Subalgebra.center F A,
+      ∀ S ∈ invariantSupportedIn {X : A | IsNilpotent (X - z)}, S f = 0) :
+    ∃ g : SchwartzBruhat A,
+      (∀ z ∈ Subalgebra.center F A, ∀ X : A, IsNilpotent (X - z) → g X = 0) ∧
+      ∀ T : Distribution A, IsConjugationInvariant T → T f = T g := by
+  obtain ⟨g, hg, heq⟩ :=
+    exists_test_vanishing_on_central_nilpotents_of_subgroup (F := F) (Γ := ⊤)
+      (fun z hz S hS => hf z hz S (by rwa [← subgroupInvariantSupportedIn_top]))
+  exact ⟨g, hg, fun T hT => heq T ((isSubgroupConjugationInvariant_top_iff T).2 hT)⟩
 
 end Coinvariants
 

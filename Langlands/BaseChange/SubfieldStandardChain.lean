@@ -195,20 +195,12 @@ theorem exists_natCard_layer_eq_pow (L : LatticeChain 𝒪[F] F V)
     ∃ c : ℕ, Nat.card (L.Layer t) = Nat.card 𝓀[F] ^ (subfieldResidueDegree F E * c) :=
   ⟨_, natCard_layer_eq_pow_finrank L hL t⟩
 
-/-- There is a chain normalized by `E^×` with period `e · dim_E V` all of whose layers have
-`q^f` elements: the chain of a complete refinement over `𝔬_E`. -/
-theorem exists_complete_chain [FiniteDimensional F V] [Nontrivial V] :
-    ∃ M : LatticeChain 𝒪[F] F V, (∀ a : Eˣ, subfieldUnits F E V a ∈ M.stabilizer) ∧
-      M.period = subfieldRamificationIndex F E * Module.finrank E V ∧
-      ∀ t, Nat.card (M.Layer t) = Nat.card 𝓀[F] ^ subfieldResidueDegree F E := by
+/-- A chain normalized by `E^×` with period `e · dim_E V` has `q^f` elements in each layer. -/
+theorem natCard_layer_eq_pow_residueDegree_of_period [FiniteDimensional F V]
+    (M : LatticeChain 𝒪[F] F V) (hM : ∀ a : Eˣ, subfieldUnits F E V a ∈ M.stabilizer)
+    (hper : M.period = subfieldRamificationIndex F E * Module.finrank E V) :
+    ∀ t, Nat.card (M.Layer t) = Nat.card 𝓀[F] ^ subfieldResidueDegree F E := by
   classical
-  have : FiniteDimensional E V := Module.Finite.of_restrictScalars_finite F E V
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (subfieldIntegers F E)
-  let b := Module.finBasis E V
-  have : Nonempty (Fin (Module.finrank E V)) := ⟨⟨0, Module.finrank_pos⟩⟩
-  obtain ⟨M, hM, -, -, hper, -⟩ := subfieldCompleteRefinement F E V
-    (subfieldBasisChain (F := F) b hϖ) (subfieldBasisChain_normalized b hϖ)
-  refine ⟨M, hM, hper, ?_⟩
   let k := ResidueField (subfieldIntegers F E)
   let C := M.subfieldChain E hM
   let c : ℕ → ℕ := fun t => Module.finrank k (C.Layer t)
@@ -234,6 +226,20 @@ theorem exists_complete_chain [FiniteDimensional F V] [Nontrivial V] :
   apply natCard_layer_eq_of_forall_lt M
   intro t ht
   rw [hcard t, Nat.eq_of_mul_eq_mul_left hf (hall t (Finset.mem_range.mpr ht)).symm, mul_one]
+
+/-- There is a chain normalized by `E^×` with period `e · dim_E V` all of whose layers have
+`q^f` elements: the chain of a complete refinement over `𝔬_E`. -/
+theorem exists_complete_chain [FiniteDimensional F V] [Nontrivial V] :
+    ∃ M : LatticeChain 𝒪[F] F V, (∀ a : Eˣ, subfieldUnits F E V a ∈ M.stabilizer) ∧
+      M.period = subfieldRamificationIndex F E * Module.finrank E V ∧
+      ∀ t, Nat.card (M.Layer t) = Nat.card 𝓀[F] ^ subfieldResidueDegree F E := by
+  have : FiniteDimensional E V := Module.Finite.of_restrictScalars_finite F E V
+  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible (subfieldIntegers F E)
+  let b := Module.finBasis E V
+  have : Nonempty (Fin (Module.finrank E V)) := ⟨⟨0, Module.finrank_pos⟩⟩
+  obtain ⟨M, hM, -, -, hper, -⟩ := subfieldCompleteRefinement F E V
+    (subfieldBasisChain (F := F) b hϖ) (subfieldBasisChain_normalized b hϖ)
+  exact ⟨M, hM, hper, natCard_layer_eq_pow_residueDegree_of_period M hM hper⟩
 
 end Local
 
@@ -286,15 +292,17 @@ theorem subfieldResidueDegree_dvd_size (P : (Module.End F (Fin (m + 1) → F))ˣ
   have hq : 2 ≤ Nat.card 𝓀[F] := Finite.one_lt_card
   exact ⟨c, Nat.pow_right_injective hq hc⟩
 
-/-- If `B` has `e · dim_E F^{m+1}` blocks, all of size `f`, then `E^×` normalizes the image of
-the composition chain of `B` under some `P ∈ GL_{m+1}(F)`. -/
-theorem exists_mapUnit_compositionChain_normalized
+/-- An `E^×`-normalized chain with period `e · dim_E F^{m+1}` can be carried to the
+composition chain of blocks of size `f` by an `F`-linear automorphism, preserving the indices. -/
+theorem exists_linearEquiv_compositionChain_of_period
+    (M : LatticeChain 𝒪[F] F (Fin (m + 1) → F))
+    (hM : ∀ a : Eˣ, subfieldUnits F E (Fin (m + 1) → F) a ∈ M.stabilizer)
+    (hMper : M.period = subfieldRamificationIndex F E * Module.finrank E (Fin (m + 1) → F))
     (hlen : B.length = subfieldRamificationIndex F E * Module.finrank E (Fin (m + 1) → F))
     (hsize : ∀ j, B.size j = subfieldResidueDegree F E) :
-    ∃ P : (Module.End F (Fin (m + 1) → F))ˣ, ∀ a : Eˣ,
-      subfieldUnits F E (Fin (m + 1) → F) a ∈ ((compositionChain hϖ B).mapUnit P).stabilizer := by
-  obtain ⟨M, hM, hMper, hMcard⟩ := exists_complete_chain (F := F) (E := E)
-    (V := Fin (m + 1) → F)
+    ∃ g : (Fin (m + 1) → F) ≃ₗ[F] (Fin (m + 1) → F),
+      ∀ i v, v ∈ M.lattice i ↔ g v ∈ (compositionChain hϖ B).lattice i := by
+  have hMcard := natCard_layer_eq_pow_residueDegree_of_period M hM hMper
   let L := compositionChain hϖ B
   have hLper : L.period = M.period := by
     rw [hMper, ← hlen]
@@ -314,8 +322,20 @@ theorem exists_mapUnit_compositionChain_normalized
     have hr : (subfieldRamificationIndex F F : ℤ) ≠ 0 := by
       exact_mod_cast (M.subfieldRamificationIndex_pos F hMF).ne'
     exact_mod_cast (Int.eq_of_mul_eq_mul_right hr h2).symm
-  obtain ⟨g, hg⟩ := SubfieldChainConjugacy.exists_linearEquiv_of_natCard_layer M L hMF hLF hper
+  exact SubfieldChainConjugacy.exists_linearEquiv_of_natCard_layer M L hMF hLF hper
     fun t => by rw [natCard_subfieldChain_layer, natCard_subfieldChain_layer, hMcard, hLcard]
+
+/-- If `B` has `e · dim_E F^{m+1}` blocks, all of size `f`, then `E^×` normalizes the image of
+the composition chain of `B` under some `P ∈ GL_{m+1}(F)`. -/
+theorem exists_mapUnit_compositionChain_normalized
+    (hlen : B.length = subfieldRamificationIndex F E * Module.finrank E (Fin (m + 1) → F))
+    (hsize : ∀ j, B.size j = subfieldResidueDegree F E) :
+    ∃ P : (Module.End F (Fin (m + 1) → F))ˣ, ∀ a : Eˣ,
+      subfieldUnits F E (Fin (m + 1) → F) a ∈ ((compositionChain hϖ B).mapUnit P).stabilizer := by
+  obtain ⟨M, hM, hMper, -⟩ := exists_complete_chain (F := F) (E := E)
+    (V := Fin (m + 1) → F)
+  obtain ⟨g, hg⟩ := exists_linearEquiv_compositionChain_of_period hϖ B M hM hMper hlen hsize
+  let L := compositionChain hϖ B
   refine ⟨(LinearMap.GeneralLinearGroup.ofLinearEquiv g)⁻¹, fun a => ?_⟩
   refine (LatticeChain.mem_stabilizer_congr (fun i => ?_)).mp (hM a)
   ext v
@@ -327,6 +347,26 @@ end Composition
 end SubfieldStandardChain
 
 open SubfieldStandardChain
+
+/-- An `E^×`-normalized chain in `F^{m+1}` of period `e · dim_E F^{m+1}` admits standard
+composition-chain coordinates with blocks of size `f` and with the zeroth lattice fixed by
+the indexing. Here `e` and `f` are the ramification index and residue degree of `E/F`. -/
+def SubfieldCompleteChainCoordinatesStatement : Prop :=
+  ∀ (F : Type uF) [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F] (E : Type uE) [Field E] [Algebra F E] [FiniteDimensional F E]
+    (ϖ : 𝒪[F]) (hϖ : Irreducible ϖ) (m : ℕ)
+    [Module E (Fin (m + 1) → F)] [IsScalarTower F E (Fin (m + 1) → F)]
+    (M : LatticeChain 𝒪[F] F (Fin (m + 1) → F)) (B : BlockShape (m + 1)),
+    (∀ a : Eˣ, subfieldUnits F E (Fin (m + 1) → F) a ∈ M.stabilizer) →
+    M.period = subfieldRamificationIndex F E * Module.finrank E (Fin (m + 1) → F) →
+    B.length = M.period →
+    (∀ j, B.size j = subfieldResidueDegree F E) →
+    ∃ g : (Fin (m + 1) → F) ≃ₗ[F] (Fin (m + 1) → F),
+      ∀ i v, v ∈ M.lattice i ↔ g v ∈ (compositionChain hϖ B).lattice i
+
+theorem subfieldCompleteChainCoordinates : SubfieldCompleteChainCoordinatesStatement.{uF, uE} := by
+  intro F _ _ _ _ E _ _ _ ϖ hϖ m _ _ M B hM hp hB hsize
+  exact exists_linearEquiv_compositionChain_of_period hϖ B M hM hp (hB.trans hp) hsize
 
 /-- Layers of lattice chains normalized by a field, and composition chains normalized by it.
 Let `E/F` be a finite extension of non-archimedean local fields with ramification index `e` and

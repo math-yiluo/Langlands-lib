@@ -1,0 +1,7 @@
+# The centre of the Harris enveloping algebra
+
+The adjoint action of every real similitude fixes the centre of the universal enveloping algebra of the complexified Lie algebra. The complex Harris chart identifies this Lie algebra with the associative algebra \(\mathbb C\times\prod_i M_n(\mathbb C)\) with its commutator bracket. In the chart, the adjoint action is conjugation by the unit with first coordinate one and matrix coordinates those of the similitude.
+
+For an idempotent \(e\) and \(c\ne0\), the conjugation by \(1+(c-1)e\) scales each of the four corners for \(e\) and \(1-e\) by a power \(c^m\). The same corner has weight \(m\) for the bracket with \(e\). The enveloping weight-space argument in `RealGKInfinitesimalCharacter` therefore fixes the centre. One-coordinate diagonal scalings have this form, and each transvection is a product of two such rescalings. Diagonal matrices and transvections generate each matrix factor. Taking products over the finite set of real places gives the result, which is transported back by the Lie chart and the universal property of the enveloping algebra.
+
+Borel and Wallach, *Continuous Cohomology, Discrete Subgroups, and Representations of Reductive Groups*, second edition, §0.3.1 (printed p. 5, PDF p. 24), gives the connected-type formulation. The proof here implements the corresponding invariance by matrix generators. The retained source is `borel-wallach-2000-continuous-cohomology-2nd-ed` (SHA-256 `05a054dba5e4c3a8e2098248b2a91cc3b0863af009ffa93806e748ad7a95e142`).

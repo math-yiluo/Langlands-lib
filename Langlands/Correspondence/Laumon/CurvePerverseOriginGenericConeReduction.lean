@@ -7,6 +7,7 @@ import Langlands.Correspondence.Laumon.CohomologySheafConstructible
 import Langlands.Cohomology.HyperextSecondPage
 import Langlands.Correspondence.Laumon.TraitSpecializationFibres
 import WeilConjectures.SixFunctors.ProEtale.Adic.CondensedModelUpperStarComp
+import Langlands.Correspondence.Laumon.DistinguishedTriangleHomologyVanishing
 
 /-!
 # The generic cone at the origin from the injectivity of specialization
@@ -67,32 +68,6 @@ theorem isZero_homology_leftDerivedUpperStar_comp {V W X : Scheme.{u}} (f : W �
   h.of_iso ((DerivedCategory.homologyFunctor _ n).mapIso
     ((leftDerivedUpperStarComp Λ g f).app K)).symm
 
-section Triangle
-
-variable {C : Type*} [Category C] [Abelian C] [HasDerivedCategory C]
-  (T : Triangle (DerivedCategory C)) (hT : T ∈ distTriang _)
-
-include hT
-
-/-- For a distinguished triangle `T`, if `Hⁿ(T.obj₂)` and `Hⁿ⁺¹(T.obj₁)` vanish, so does
-`Hⁿ(T.obj₃)`. -/
-theorem isZero_homology_obj₃_of_isZero (n : ℤ)
-    (h₂ : IsZero ((DerivedCategory.homologyFunctor C n).obj T.obj₂))
-    (h₁ : IsZero ((DerivedCategory.homologyFunctor C (n + 1)).obj T.obj₁)) :
-    IsZero ((DerivedCategory.homologyFunctor C n).obj T.obj₃) :=
-  (DerivedCategory.HomologySequence.exact₃ T hT n (n + 1) rfl).isZero_X₂
-    (h₂.eq_of_src _ _) (h₁.eq_of_tgt _ _)
-
-/-- For a distinguished triangle `T`, if `Hⁿ(T.obj₂)` vanishes and `Hⁿ⁺¹(T.mor₁)` is a
-monomorphism, then `Hⁿ(T.obj₃)` vanishes. -/
-theorem isZero_homology_obj₃_of_mono (n : ℤ)
-    (h₂ : IsZero ((DerivedCategory.homologyFunctor C n).obj T.obj₂))
-    (hm : Mono ((DerivedCategory.homologyFunctor C (n + 1)).map T.mor₁)) :
-    IsZero ((DerivedCategory.homologyFunctor C n).obj T.obj₃) :=
-  (DerivedCategory.HomologySequence.exact₃ T hT n (n + 1) rfl).isZero_X₂
-    (h₂.eq_of_src _ _) ((DerivedCategory.HomologySequence.mono_homologyMap_mor₁_iff T hT n (n + 1) rfl).1 hm)
-
-end Triangle
 
 section Adic
 

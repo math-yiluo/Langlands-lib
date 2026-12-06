@@ -27,6 +27,13 @@ lie in the maximal ideal of `𝒪[F]`. For `i : Fin t`, `i.rev = t − 1 − i`.
 
 ## Statement
 
+`SubfieldCompleteChainCoordinatesStatement` starts with a specified
+\(E^\times\)-normalized chain \(M\) on \(F^{m+1}\) of period
+\(e\dim_E F^{m+1}\). If \(B\) has that many blocks, each of size \(f\),
+there is an \(F\)-linear automorphism taking \(M_i\) to the \(i\)-th lattice
+of `compositionChain hϖ B` for every integer \(i\). In particular it takes
+the specified zeroth lattice \(M_0\) to the standard integral lattice.
+
 `SubfieldStandardChainStatement` (universes of `F`, `E`, `V`) is the conjunction of:
 
 1. if `L` is a lattice chain in `V` normalized by `E^×`, then for every `t ∈ ℤ` there is `c ∈ ℕ`
@@ -110,6 +117,13 @@ periods by `subfieldChain_period_mul_ramification` of `SubfieldChainConjugacy`. 
 `exists_linearEquiv_of_natCard_layer` of `SubfieldChainConjugacy`, applied with the field `F` in
 place of `E`, gives an `F`-linear automorphism `g` with `g M_i = L_i` for all `i`. With
 `P = g^{-1}` the image chain `P L` is `M`, which `E^×` normalizes (`mem_stabilizer_congr`).
+
+The same calculation gives `natCard_layer_eq_pow_residueDegree_of_period`
+for every normalized chain of period \(e\dim_E V\). The calculation uses
+the period and all the nonzero layer dimensions of the supplied chain.
+`exists_linearEquiv_compositionChain_of_period` uses those cardinalities
+in the chain comparison of Part 5 to match a supplied chain to the
+standard chain with the same indices.
 
 ## Relation to the source
 

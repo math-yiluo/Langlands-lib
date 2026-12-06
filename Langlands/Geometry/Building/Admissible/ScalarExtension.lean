@@ -62,6 +62,16 @@ def scalarExtensionDirection (s : S ⟶ T) :
     V S →ₗ[ℝ] V ((CommGroupScheme.baseChange b).obj T) :=
   ((cocharacterLattice.baseChange b T).toIntLinearMap.baseChange ℝ).comp (cocharacterMapReal s)
 
+open TensorProduct in
+variable {ℓ} in
+theorem scalarExtensionDirection_tmul (s : S ⟶ T) (r : ℝ)
+    (ν : cocharacterLattice S) :
+    scalarExtensionDirection ℓ s (r ⊗ₜ[ℤ] ν) =
+      r ⊗ₜ[ℤ] cocharacterLattice.baseChange b T (ν ≫ s) := by
+  simp only [scalarExtensionDirection, LinearMap.comp_apply, cocharacterMapReal_tmul,
+    LinearMap.baseChange_tmul]
+  rfl
+
 end Direction
 
 section Embedding

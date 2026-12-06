@@ -1,6 +1,7 @@
 import Langlands.Correspondence.Laumon.DerivedBaseChangePasting
 import Langlands.Correspondence.Laumon.FourierFiniteCyclesReductionStatement
 import Langlands.Tactic.OpaqueElaboration
+import Langlands.CategoryTheory.CompositionEquality
 
 /-!
 # Factorization of the finite Fourier comparison
@@ -59,11 +60,6 @@ theorem comparison_eq_map_comp_baseChange
   simp only [Functor.comp_map] at n₁ n₂
   simp only [Functor.map_comp, Category.assoc]
   rw [← h, reassoc_of% n₁, reassoc_of% n₂]
-
-/-- If `f = a ≫ b` and `b = b'`, then `f = a ≫ b'`. -/
-theorem eq_comp_of_eq_comp_of_eq {C : Type*} [Category C] {X Y Z : C} {f : X ⟶ Z}
-    {a : X ⟶ Y} {b b' : Y ⟶ Z} (e : f = a ≫ b) (h : b = b') : f = a ≫ b' :=
-  h ▸ e
 
 end General
 
@@ -163,7 +159,7 @@ theorem finiteFourierTargetComparison_eq_chartKernel (ψ : AddChar k (PadicAlgCl
           (finiteFourierArithmeticComparison ℓ ψ a K) ≫
         (baseChangeMap Λ (strictChartProjectionSquare (endStrictRingHom κ) (f₂ := f₀) π[a]
           (Category.comp_id _))).app (finiteFourierChartKernel ℓ ψ a K) :=
-  eq_comp_of_eq_comp_of_eq (finiteFourierTargetComparison_eq ℓ ψ a K)
+  CategoryTheory.eq_comp_of_eq_comp_of_eq (finiteFourierTargetComparison_eq ℓ ψ a K)
     (eq_of_heq (natTrans_app_heq_of_eq
       (baseChangeMap Λ (strictChartProjectionSquare (endStrictRingHom κ) (f₂ := f₀) π[a]
         (Category.comp_id _)))

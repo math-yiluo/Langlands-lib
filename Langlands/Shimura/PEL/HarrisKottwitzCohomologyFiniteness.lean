@@ -103,6 +103,24 @@ private theorem continuous_coefficientKRepresentation_coefficient
   exact (IsModuleTopology.continuous_of_linearMap l).comp
     ((ρ.continuous_act x).comp (htower.comp (hchange.comp continuous_subtype_val)))
 
+/-- The `K_∞`-equivariant alternating cochains are finite-dimensional for an
+admissible real representation and finite-dimensional algebraic coefficients. -/
+theorem finiteDimensional_equivariantCochains [FiniteDimensional L W]
+    (P : RealRepresentation.{u,v,w,h} D C) (q : ℕ) :
+    Module.Finite ℂ ((D.archimedeanPair C).equivariantCochains
+      (P.compactAction.tprod (D.coefficientKRepresentation C ρ)) q) := by
+  let : Module.Finite ℚ A := D.finite_rat
+  let : LieRing (ℝ ⊗[ℚ] A) := LieRing.ofAssociativeRing
+  let S : Submodule ℝ (ℝ ⊗[ℚ] A) := D.realLieAlgebra.toSubmodule
+  let : FiniteDimensional ℝ D.realLieAlgebra :=
+    inferInstanceAs (FiniteDimensional ℝ S)
+  exact HarishChandraPair.finiteDimensional_equivariantTensorCochains
+    (D.archimedeanPair C) P.compactAction (D.coefficientKRepresentation C ρ)
+    (isAdmissibleGKModule_compactAction D C P)
+    (continuous_archimedeanAdjoint_coefficient D C)
+    (continuous_coefficientKRepresentation_coefficient D C ρ)
+    q
+
 /-- The relative cohomology in every degree is finite-dimensional for an admissible
 real representation and finite-dimensional algebraic coefficients. -/
 def HarrisKottwitzCohomologyFinitenessStatement : Prop :=

@@ -217,8 +217,8 @@ private theorem kAlgebra_mem_subrepresentation (hgk : (harrisPair (r + 2) I d).I
     exact hd.unique (hasDerivAt_const 0 0)
   exact hk X.2
 
-/-- An irreducible module of the Harris matrix pair with scalar distinguished Casimir action
-is finite over the positive enveloping algebra. -/
+/-- A module of the Harris matrix pair with irreducible Lie action and scalar distinguished
+Casimir action is finite over the positive enveloping algebra. -/
 theorem harrisWitt_moduleFinite (hgk : (harrisPair (r + 2) I d).IsGKModule ρ π)
     (hirr : IsIrreducibleLieRepresentation π) (c : ℂ)
     (hC : lift ℂ π (harrisWittCasimir d r) = c • 1) :

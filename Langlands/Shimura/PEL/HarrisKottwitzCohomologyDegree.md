@@ -53,9 +53,11 @@ by the Harish-Chandra pair. Choose a vector space complement to
 \(\mathfrak k_{\mathbb C}\) and decompose all arguments. Every term
 containing an argument from \(\mathfrak k_{\mathbb C}\) vanishes. In degree
 above the dimension of the complement there is no injective tuple of basis
-indices, so the restricted alternating map is zero. Every cocycle above
-degree \(2(n-1)\) is therefore zero, and the cohomology there is a
-subsingleton.
+indices, so the restricted alternating map is zero.
+`subsingleton_cochains_of_degree` gives this vanishing for the cochains of
+the Harris pair with arbitrary group and Lie algebra actions on the
+coefficient space. It implies that the cocycles and cohomology with the
+Harris tensor product actions are subsingletons above degree \(2(n-1)\).
 
 ## Sources
 

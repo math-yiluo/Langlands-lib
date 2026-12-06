@@ -19,6 +19,9 @@ locus of \(q\). Cutting a test off on these sets preserves regular
 orbital vanishing and produces tests annihilated by all invariant
 distributions, by off-cone density. A locally integrable representative
 allows passage to the limit by dominated convergence.
+`annihilates_of_locallyIntegrable_of_offCentralNilpotent` implements this
+argument for any test predicate stable under the invariant cutoffs and
+any locally integrable distribution satisfying the off-cone vanishing.
 
 The Fourier transform of a regular orbital distribution is
 conjugation invariant because the invariant pairing and additive

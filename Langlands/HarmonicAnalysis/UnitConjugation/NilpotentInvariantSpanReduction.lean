@@ -26,7 +26,7 @@ variable [Field F] [TopologicalSpace F] [Algebra F A] [FiniteDimensional F A]
 
 omit [TopologicalSpace F] in
 include F in
-private theorem isClosed_nilpotentCone [T2Space A] :
+theorem isClosed_nilpotentCone [T2Space A] :
     IsClosed {X : A | IsNilpotent X} := by
   have hcone : {X : A | IsNilpotent X} = {X : A | X ^ Module.finrank F A = 0} := by
     ext X
@@ -46,6 +46,60 @@ private theorem isClosed_nilpotentCone [T2Space A] :
   rw [hcone]
   exact isClosed_eq (continuous_pow _) continuous_const
 
+/-- The image of an open quotient set belongs to the support of the orbital distribution
+obtained by restricting a convergent compatible measure to that set. -/
+theorem image_conjugationOrbitHomeomorph_subset_support_orbitalDistribution_restrict
+    [IsTopologicalDivisionRing F] [T1Space F] [IsModuleTopology F A]
+    [T2Space A] [LocallyCompactSpace A]
+    [TotallyDisconnectedSpace A] [MeasurableSpace Aˣ] [BorelSpace Aˣ]
+    (N : A) [MeasurableSpace (LeftQuotient (conjugationCentralizer N))]
+    [BorelSpace (LeftQuotient (conjugationCentralizer N))]
+    (μG : Measure Aˣ) (μH : Measure (conjugationCentralizer N)) [μH.IsMulRightInvariant]
+    (ν : Measure (LeftQuotient (conjugationCentralizer N)))
+    (hν : IsCompatible (conjugationCentralizer N) μG μH ν)
+    (hconv : OrbitalIntegralConverges N ν) {S : Set (LeftQuotient (conjugationCentralizer N))}
+    (hS : IsOpen S) :
+    (fun q => (conjugationOrbitHomeomorph F N q : A)) '' S ⊆
+      Distribution.support (orbitalDistribution N (ν.restrict S) (fun f => (hconv f).restrict)) := by
+  rintro x ⟨q, hqS, rfl⟩
+  by_contra hxs
+  let R := orbitalDistribution N (ν.restrict S) (fun f => (hconv f).restrict)
+  obtain ⟨K, hKc, hK, hxK, hKsub⟩ :=
+    exists_compact_clopen ((Distribution.isClosed_support R).isOpen_compl.mem_nhds hxs)
+  let f := characteristic hK hKc
+  have hzero : R f = 0 := Distribution.mem_supportedOn_support R f fun y hy =>
+    indicator_of_notMem (fun hyK => hKsub hyK hy) _
+  let e := conjugationOrbitHomeomorph F N
+  let V := (fun q => (e q : A)) ⁻¹' K
+  have hVo : IsOpen V := hK.isOpen.preimage (continuous_subtype_val.comp e.continuous)
+  have hf : orbitalIntegrand N f = V.indicator (fun _ => (1 : ℂ)) := by
+    funext q
+    induction q using Quotient.inductionOn with
+    | h g =>
+      rw [orbitalIntegrand_mk, characteristic_apply]
+      have he : (e (leftQuotientMap (conjugationCentralizer N) g) : A) =
+          ((g⁻¹ : Aˣ) : A) * N * (g : A) := by
+        simpa only [conjugationHomeomorph_apply, inv_inv] using
+          conjugationOrbitHomeomorph_mk F N g
+      change _ = V.indicator (fun _ => (1 : ℂ)) (leftQuotientMap (conjugationCentralizer N) g)
+      rw [← he]
+      exact (indicator_comp_right (s := K)
+        (fun q : LeftQuotient (conjugationCentralizer N) => (e q : A))
+        (g := fun _ : A => (1 : ℂ)) (x := leftQuotientMap (conjugationCentralizer N) g)).symm
+  have hi := (hconv f).restrict (s := S)
+  rw [hf, integrable_indicator_iff hVo.measurableSet, integrableOn_const_iff] at hi
+  have hfin : (ν.restrict S) V < ⊤ := hi.resolve_left (by simp)
+  let : ν.IsOpenPosMeasure := hν.isOpenPosMeasure
+  have hpos : 0 < (ν.restrict S) V := by
+    rw [Measure.restrict_apply hVo.measurableSet]
+    exact (hVo.inter hS).measure_pos ν ⟨q, hxK, hqS⟩
+  have hmass : (ν.restrict S).real V ≠ 0 := ENNReal.toReal_ne_zero.mpr ⟨hpos.ne', hfin.ne⟩
+  apply hmass
+  change (∫ q, orbitalIntegrand N f q ∂ν.restrict S) = 0 at hzero
+  rw [hf, integral_indicator_const _ hVo.measurableSet,
+    Complex.real_smul, mul_one] at hzero
+  exact_mod_cast hzero
+
 /-- Every orbit point is in the support of a convergent compatible orbital distribution. -/
 theorem conjugationOrbit_subset_support_orbitalDistribution
     [IsTopologicalDivisionRing F] [T1Space F] [IsModuleTopology F A]
@@ -59,44 +113,11 @@ theorem conjugationOrbit_subset_support_orbitalDistribution
     (hconv : OrbitalIntegralConverges N ν) :
     conjugationSaturation {N} ⊆ Distribution.support (orbitalDistribution N ν hconv) := by
   intro x hx
-  by_contra hxs
-  let R := orbitalDistribution N ν hconv
-  obtain ⟨K, hKc, hK, hxK, hKsub⟩ :=
-    exists_compact_clopen ((Distribution.isClosed_support R).isOpen_compl.mem_nhds hxs)
-  let f := characteristic hK hKc
-  have hzero : R f = 0 := Distribution.mem_supportedOn_support R f fun y hy =>
-    indicator_of_notMem (fun hyK => hKsub hyK hy) _
-  let e := conjugationOrbitHomeomorph F N
-  let S := (fun q => (e q : A)) ⁻¹' K
-  have hSo : IsOpen S := hK.isOpen.preimage (continuous_subtype_val.comp e.continuous)
-  have hSne : S.Nonempty := by
-    refine ⟨e.symm ⟨x, hx⟩, ?_⟩
-    simpa only [S, mem_preimage, e.apply_symm_apply] using hxK
-  have hf : orbitalIntegrand N f = S.indicator (fun _ => (1 : ℂ)) := by
-    funext q
-    induction q using Quotient.inductionOn with
-    | h g =>
-      rw [orbitalIntegrand_mk, characteristic_apply]
-      have he : (e (leftQuotientMap (conjugationCentralizer N) g) : A) =
-          ((g⁻¹ : Aˣ) : A) * N * (g : A) := by
-        simpa only [conjugationHomeomorph_apply, inv_inv] using
-          conjugationOrbitHomeomorph_mk F N g
-      change _ = S.indicator (fun _ => (1 : ℂ)) (leftQuotientMap (conjugationCentralizer N) g)
-      rw [← he]
-      exact (indicator_comp_right (s := K)
-        (fun q : LeftQuotient (conjugationCentralizer N) => (e q : A))
-        (g := fun _ : A => (1 : ℂ)) (x := leftQuotientMap (conjugationCentralizer N) g)).symm
-  have hi := hconv f
-  rw [hf, integrable_indicator_iff hSo.measurableSet, integrableOn_const_iff] at hi
-  have hfin : ν S < ⊤ := hi.resolve_left (by simp)
-  let : ν.IsOpenPosMeasure := hν.isOpenPosMeasure
-  have hpos := hSo.measure_pos ν hSne
-  have hmass : ν.real S ≠ 0 := ENNReal.toReal_ne_zero.mpr ⟨hpos.ne', hfin.ne⟩
-  apply hmass
-  change orbitalDistribution N ν hconv f = 0 at hzero
-  rw [orbitalDistribution_apply, hf, integral_indicator_const _ hSo.measurableSet,
-    Complex.real_smul, mul_one] at hzero
-  exact_mod_cast hzero
+  have h := image_conjugationOrbitHomeomorph_subset_support_orbitalDistribution_restrict
+    (F := F) N μG μH ν hν hconv isOpen_univ
+    (show x ∈ (fun q => (conjugationOrbitHomeomorph F N q : A)) '' univ from
+      ⟨(conjugationOrbitHomeomorph F N).symm ⟨x, hx⟩, mem_univ _, by simp⟩)
+  simpa only [Measure.restrict_univ] using h
 
 variable [ValuativeRel F] [IsNonarchimedeanLocalField F] [IsModuleTopology F A]
   [IsSemisimpleRing A] [MeasurableSpace Aˣ] [BorelSpace Aˣ]

@@ -1,5 +1,10 @@
 # Vanishing of orbital integrals: transport between orbits
 
+`OrbitMapVanishingWith` also permits the same operation on the quotient
+measure on both sides of the transport, such as restriction to a subgroup
+orbit cell. The homeomorphism of the test functions preserves absolute
+convergence for the original quotient measure.
+
 The module `Langlands.HarmonicAnalysis.UnitConjugation.OrbitalVanishingTransport` compares the
 vanishing of orbital integrals at different points of the Lie algebra `A` of `Aˣ`. All
 declarations are in the namespace `Langlands.HarmonicAnalysis.UnitConjugation`.

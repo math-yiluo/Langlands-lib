@@ -289,4 +289,21 @@ theorem permutationInversionCount_mul_simpleReflection {w : Equiv.Perm (Fin n)} 
     permutationInversionCount_simpleReflection hk] at hc
   omega
 
+/-- The unique inversion of an adjacent transposition is the exchanged pair. -/
+theorem permutationInversions_adjacentSwap {m : ℕ} {i j : Fin m}
+    (hij : i.val + 1 = j.val) :
+    permutationInversions m (Equiv.swap i j) = {(i, j)} := by
+  have hcard : (permutationInversions m (Equiv.swap i j)).card = 1 := by
+    rw [← permutationInversionCount_eq_card_permutationInversions]
+    exact permutationInversionCount_simpleReflection hij
+  have hlt : i < j := by
+    rw [Fin.lt_def]
+    omega
+  have hmem : (i, j) ∈ permutationInversions m (Equiv.swap i j) := by
+    rw [mem_permutationInversions_iff]
+    simpa only [Equiv.swap_apply_left, Equiv.swap_apply_right] using And.intro hlt hlt
+  obtain ⟨pair, hp⟩ := Finset.card_eq_one.mp hcard
+  rw [hp, Finset.mem_singleton] at hmem
+  rw [hp, hmem]
+
 end Langlands.GeneralLinear

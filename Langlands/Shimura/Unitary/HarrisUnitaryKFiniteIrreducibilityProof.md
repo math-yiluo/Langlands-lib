@@ -24,3 +24,5 @@ It also gives \(W=\overline W\cap H_{K\text{-fin}}\), where
 Since \(\overline W\) contains the nonzero \(W\), topological
 irreducibility makes \(\overline W\) the whole Hilbert space. Recovery
 then puts every compact-finite vector in \(W\).
+
+The orthogonal projection proof of the same proposition is `harrisUnitaryKFiniteIrreducibilityByProjection` in `HarrisUnitaryKFiniteIrreducibilityProjection`.

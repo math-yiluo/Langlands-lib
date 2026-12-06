@@ -6,6 +6,11 @@ The argument uses the trace-form decomposition \(A=\mathfrak z\oplus V\),
 where \(\mathfrak z\) is the center and \(V=\mathfrak z^\perp\) contains the
 nilpotent cone. Conjugation acts trivially on \(\mathfrak z\).
 
+`exists_test_vanishing_on_central_nilpotents_of_subgroup` carries out the
+coinvariant part of the proof for an arbitrary subgroup \(\Gamma\) of
+\(A^\times\). In the argument below the conjugation differences use elements
+of \(\Gamma\), and invariance refers to conjugation by \(\Gamma\).
+
 For each sampled \(z\in\mathfrak z\), the slice \(Y\mapsto f(z+Y)\) is
 annihilated by every invariant distribution on \(V\) supported on the
 nilpotent cone. Indeed, composing such a distribution with the slice map
@@ -19,9 +24,10 @@ sum of a conjugation-difference term and a test vanishing on the cone.
 A finite tensor expansion of \(f\) uses actual slices at finitely many \(z\).
 Replacing these slices by their cone-vanishing terms gives \(g\), which
 vanishes on every translate \(z+\mathcal N\) and has the same values as
-\(f\) on all invariant distributions. In particular it has the same regular
-orbital integrals, since the compatible quotient measures are right invariant.
-The off-cone hypothesis now gives \(T(g)=0\), and hence \(T(f)=0\).
+\(f\) on all invariant distributions. Specializing to the full unit group
+preserves the regular orbital integrals, since the compatible quotient
+measures are right invariant. The off-cone hypothesis then gives
+\(T(g)=0\), and hence \(T(f)=0\).
 
 The source is Harish-Chandra, *Admissible invariant distributions on reductive
 p-adic groups* (AMS, 1999), Corollary 3.10 and Lemmas 3.12–3.14, printed

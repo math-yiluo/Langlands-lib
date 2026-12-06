@@ -1,0 +1,5 @@
+# Scalar extension of strict upper skew tensors
+
+The strict upper position projection of `KottwitzSatakeMatrixPositions` commutes with the involution. Transposition across the antidiagonal of each conjugate factor preserves the strict upper positions. Applying half the difference between the projected tensor and its involution gives `upperSkewProjection`. It takes values in `upperSkewTensor`, fixes that subspace in characteristic zero, and commutes with change of coefficients.
+
+The equivalence `upperSkewBaseChange` extends the skew subspace from a coefficient field to the geometric field along the chosen embedding. Its forward map extends the subspace inclusion and cancels the iterated tensor product. Its inverse extends the projection onto the subspace. The retraction identity gives one composite on pure tensors, and compatibility with change of coefficients identifies the other composite with the geometric skew projection. The lemma `upperSkewBaseChange_tmul` describes the forward map as a scalar multiple of coefficient change.

@@ -22,3 +22,5 @@ inversion count gives regularity for \(\sigma\tau\), and
 This is the permutation argument used by the reductions of
 Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §I.1 (2) and (3),
 with nonnegative and zero real gaps respectively.
+
+The singleton inversion formula uses `GeneralLinear.permutationInversions_adjacentSwap`.

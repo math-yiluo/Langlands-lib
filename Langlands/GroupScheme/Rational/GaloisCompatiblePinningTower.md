@@ -132,3 +132,5 @@ restricting the Galois action from `Aut_k(K)` to `Aut_ℓ(K)`. The compatibility
 of the two semilinear Lie maps along the tower is the standard transitivity of
 base change. It is proved here from the construction of the Lie algebra as the
 kernel of the map from dual-number points.
+
+The first-projection calculation uses `StarActionFiniteStage.groupTowerIsoOf_inv_projection`.
