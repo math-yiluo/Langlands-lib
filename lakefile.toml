@@ -26,6 +26,10 @@ globs = ["StacksCore.+"]
 name = "StacksFrontier"
 globs = ["StacksFrontier.+"]
 
+[[lean_lib]]
+name = "Hironaka"
+globs = ["Hironaka.+"]
+
 # The Lean library weil-conjectures, whole and unchanged, in external/weil-conjectures/, compiled with
 # the options of its own lakefile: its modules under WeilConjectures, and Weil.Definitions, which six
 # of them import. Neither is a default target: `lake build WeilConjectures Weil` builds them.
