@@ -1,7 +1,7 @@
 # Declaration and dependency matrix for general Aubert duality
 
 The declaration inventory is pinned to Library commit
-`2e3d392ea72615a11627ea1279b79b719bf235ac`. The [coverage guide](general-program-coverage.md)
+`add3df439886fbb095971fcab7846770edf09252`. The [coverage guide](general-program-coverage.md)
 locates the five result families, and the [corrected source map](general-program-source-map.md)
 gives their original-source locators and corrections. The dependency accounts
 below refer to the named proof terms and their paired Markdown. Each cited
@@ -350,8 +350,9 @@ weights. [Rational indexing](../../Langlands/Representation/Aubert/General/Gener
 | All-field graded group and ring | `A.localFieldBinaryProductExactLength`, `A.LocalFieldGraded.GradedGrothendieckGroup`, `localFieldGradedAssociativeUnit`, `localFieldGradedCommutativity`, `inductionRing` | The three unqualified names are in `A.LocalFieldGraded`. The ring uses exact normalized induction of the external tensor product on the actual product Levi. The rank-zero unit is the trivial line. |
 | All-field adjusted endomorphism | `A.LocalFieldGraded.gradedAdjustedOperator`, `A.LocalFieldGraded.localFieldGradedAdjustedMultiplicativity`, `A.LocalFieldGraded.localFieldGradedAdjustedInvolutivity` | The support sign uses the number of cuspidal factors counted with multiplicity. The exact proofs supply unital multiplication and involutivity on the full direct sum. The latter uses `R.GL.localFieldMatrixInvolutivity` and commutation of the sign with the operator. |
 | `A.LocalFieldGraded.LocalFieldSegmentExchangeStatement` | [`A.LocalFieldGraded.localFieldSegmentExchange`](../../Langlands/Representation/Aubert/LocalFieldSegmentExchangeProof.md) | The unadjusted matrix operator exchanges the actual segment socle and special-head classes with sign `(-1)^(n-k)`. The support-adjusted operator exchanges them with positive sign. |
-| All-field segment monomial spanning | [`A.LocalFieldGraded.LocalFieldSegmentMonomialSpanningStatement`](../../Langlands/Representation/Aubert/LocalFieldSegmentMonomialSpanningStatement.md) | The assertion is integral spanning by all finite products of segment socle classes, including the empty product. |
-| All-field whole-graded identification | [`A.LocalFieldGraded.LocalFieldZelevinskyComparisonStatement`](../../Langlands/Representation/Aubert/LocalFieldZelevinskyComparisonStatement.md) | The proposition supplies preservation witnesses and actual heads, spans the group by segment monomials and characterizes the endomorphism by unit, product and segment values. The proof route uses the proved segment exchange, `Langlands.AllFieldBZ.Classification.segmentHeadExistence`, and the graded ring and adjusted operator proofs. It requires the integral spanning theorem. |
+| `A.LocalFieldGraded.LocalFieldSegmentMonomialTriangularityStatement` | [`A.LocalFieldGraded.localFieldSegmentMonomialTriangularity`](../../Langlands/Representation/Aubert/LocalFieldSegmentMonomialTriangularityProof.md) | In each positive rank, a well-founded relation on irreducible classes and, for each class, a precedence-ordered product of segment socles of finite length containing it with multiplicity one, every other constituent strictly lower (Zelevinsky, Theorem 7.1). The relation is a natural-number weight built from successive highest derivatives. Uses `segmentSocleProductHighestDerivative`, `segmentSocleProductHomogeneity`, `orderedSegmentProductSocle` and `multisegmentSocleExhaustion` in `Langlands.AllFieldBZ.Classification`. |
+| `A.LocalFieldGraded.LocalFieldSegmentMonomialSpanningStatement` | [`A.LocalFieldGraded.localFieldSegmentMonomialSpanning`](../../Langlands/Representation/Aubert/LocalFieldSegmentMonomialSpanningProof.md) | Integral spanning by all finite products of segment socle classes, including the empty product (spanning part of Zelevinsky, Corollary 7.5). Applies `localFieldSegmentMonomialSpanning_of_triangularity` to the triangularity theorem by well-founded induction. |
+| `A.LocalFieldGraded.LocalFieldZelevinskyComparisonStatement` | [`A.LocalFieldGraded.localFieldZelevinskyComparison`](../../Langlands/Representation/Aubert/LocalFieldZelevinskyComparisonProof.md) | The proposition supplies preservation witnesses and actual heads, spans the group by segment monomials, and characterizes the involutive adjusted operator by unit, product and segment values (Aubert, Theorem 2.3). The proof uses `localFieldGradedAdjustedMultiplicativity`, `localFieldGradedAdjustedInvolutivity`, `localFieldSegmentExchange`, `localFieldSegmentMonomialSpanning` and `Langlands.AllFieldBZ.Classification.segmentHeadExistence`. Uniqueness extends agreement on segment generators to monomials by multiplicativity and to the whole group by spanning. |
 
 The all-field rational operator realization's recorded type-and-value
 traversal reaches exactly the 67 classification-module constants of
@@ -393,12 +394,19 @@ and `Langlands.AllFieldBZ.Classification.segmentSocleProductHomogeneity`.
 `orderedSegmentProductSocle_of_derivatives` to these two results. It proves
 Zelevinsky's Theorem 6.1(a) for precedence-ordered products of segment
 socles over every nonarchimedean local field, including the empty product.
-The all-field exhaustion proposition `MultisegmentSocleExhaustionStatement`
-(Theorem 6.1(c)) has no proof at this pin.
+`Langlands.AllFieldBZ.Classification.multisegmentSocleExhaustion` proves
+Theorem 6.1(c) over every nonarchimedean local field. It combines
+`segmentSocleProductEmbedding`, the ordered socle theorem,
+`unlinkedSegmentSocleProductIrreducible` (the sufficient direction of
+Theorem 4.2) and `linkedSegmentSocleEmbeddingReduction`.
+`linkedSegmentSocleReverseProductStructure` proves Proposition 4.6 for two
+linked segment socles.
 [Segment exchange proof](../../Langlands/Representation/Aubert/LocalFieldSegmentExchangeProof.md),
 [highest derivative](../../Langlands/AllFieldBZ/Representation/Classification/SegmentSocleProductHighestDerivativeProof.md),
 [homogeneity](../../Langlands/AllFieldBZ/Representation/Classification/SegmentSocleProductHomogeneityCheckedClosure.md),
-[ordered socle](../../Langlands/AllFieldBZ/Representation/Classification/OrderedSegmentProductSocleProof.md).
+[ordered socle](../../Langlands/AllFieldBZ/Representation/Classification/OrderedSegmentProductSocleProof.md),
+[exhaustion](../../Langlands/AllFieldBZ/Representation/Classification/MultisegmentSocleExhaustionProof.md),
+[linked reverse product](../../Langlands/AllFieldBZ/Representation/Classification/LinkedSegmentSocleReverseProductStructureProof.md).
 
 The p-adic proof companion traces the two theorem closures separately.
 Both reach `Langlands.Classification.twoFactorProductConstituentCommutativity`.
