@@ -19,14 +19,6 @@ open GeneralLinear HarmonicAnalysis
 
 universe uF uV
 
-private theorem exists_adjacent_descent {m : ℕ} {σ : Equiv.Perm (Fin m)} (hσ : σ ≠ 1) :
-    ∃ i j : Fin m, j.val = i.val + 1 ∧ σ j < σ i := by
-  cases m with
-  | zero => exact (hσ (Subsingleton.elim _ _)).elim
-  | succ m =>
-    obtain ⟨i, j, hij, hd⟩ := PositiveSpherical.exists_descent hσ
-    exact ⟨i, j, hij.symm, hd⟩
-
 /-- The only inversion of an adjacent transposition is the pair it exchanges. -/
 theorem permutationInversions_swap_adjacent {m : ℕ} {i j : Fin m} (hij : j.val = i.val + 1) :
     permutationInversions m (Equiv.swap i j) = {(i, j)} :=
@@ -100,7 +92,7 @@ theorem normalized_holomorphic_of_adjacent
     by_cases hσ : σ = 1
     · obtain ⟨P, hP, hreg⟩ := exists_identity_presentation (ψ := ψ) (ν := ν) hunn hirr σ hσ
       exact ⟨P, hP, (hreg s).1⟩
-    obtain ⟨i, j, hij, hd⟩ := exists_adjacent_descent hσ
+    obtain ⟨i, j, hij, hd⟩ := Langlands.GeneralLinear.PositiveSpherical.exists_adjacent_descent hσ
     let τ := Equiv.swap i j
     have hlt : i < j := by omega
     have ht : (i, j) ∈ permutationInversions B.length σ :=

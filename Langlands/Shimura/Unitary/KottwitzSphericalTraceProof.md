@@ -8,8 +8,8 @@ and `j > 0`, let `π` be admissible and let `P` be a right-frame Kottwitz
 polynomial for `π`. Then the trace of `B.fj` on the level-fixed vectors is
 the `j`th root power sum of `P` in every splitting field and under every
 complex embedding. This is the unitary similitude form of Kottwitz (1984),
-Theorem 2.1.3 and (2.2.1). The proof follows the Satake transform as computed
-in §2.3 of that paper.
+Theorem 2.1.3 and (2.2.1). The Satake calculation in `KottwitzSphericalTraceParameter` follows §2.3 of that paper.
+`sphericalTraceIdentity` applies the resulting identity over the algebraic closure and transports root power sums to each splitting field.
 
 ## Conventions
 

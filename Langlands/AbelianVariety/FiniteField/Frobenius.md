@@ -1,0 +1,5 @@
+# Frobenius in the rational endomorphism algebra
+
+Let \(A\) be an abelian variety over a finite field \(k\) of size \(q\). In Tate's *Classes d’isogénie des variétés abéliennes sur un corps fini*, §1, pp. 95–96 (PDF pp. 2–3), source `tate-1968-classes-isogenie-bourbaki-352`, the endomorphism algebra in the isogeny category is \(\mathbb Q\otimes_{\mathbb Z}\operatorname{End}_k(A)\). `End0 A` uses this algebra, with composition and pointwise addition on endomorphisms supplied by `Langlands.CommGroupScheme`.
+
+`frobenius A` is the \(q\)-power Frobenius of the scheme, which raises functions to the \(q\)-th power. This is the endomorphism denoted by \(\pi_A\) in Tate's theorem. Lean uses `Scheme.Hom.absoluteFrobenius 1` from WeilConjectures. Naturality for morphisms over \(k\) identifies Frobenius on the product with the product of the Frobenius morphisms, by its composites with the two projections. Naturality for the unit and multiplication then gives the group-homomorphism laws, since Frobenius of `Spec k` is the identity. `frobenius0 A` is \(1\otimes\pi_A\) in `End0 A`.

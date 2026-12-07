@@ -10,7 +10,7 @@ variable.
 
 ## Main results
 
-- `compactSpace_unitaryCompact_rclike`: `K` is compact, by `isCompact_unitaryCompact_set` of the module `Archimedean.AdjacentPresentation`.
+- `compactSpace_unitaryCompact_rclike` in `Archimedean.AdjacentPresentation` gives compactness of `K`.
 - `slice_sum_smul`: `slice B s (∑ c_i • e_i) g = ∑ c_i • slice B s e_i g`.
 - `exists_slice_expansion`: for `u ∈ inducedKFinite π s` there are finitely many
   `x_g ∈ GL_N(F)` and functions `e_g` on the block Levi with

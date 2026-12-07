@@ -42,7 +42,7 @@ linear real reductive group of `Langlands.Representation.RealReductive.Basic`, w
 hypothesis.
 
 The ingredients, all from the modules `Langlands.Representation.RealReductive.Basic` and
-`Langlands.Representation.RealReductive.LieAlgebra` except the four marked as defined here:
+`Langlands.Representation.RealReductive.LieAlgebra` except the three marked as defined here:
 
 - `R.maximalCompact`: the subgroup `K = {g ∈ G | θ g = g}` fixed by the Cartan involution
   `θ = R.cartan`, `toUnits (θ g) = (toUnits g)†⁻¹`.

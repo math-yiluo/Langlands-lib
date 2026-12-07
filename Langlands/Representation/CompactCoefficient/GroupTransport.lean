@@ -113,6 +113,13 @@ def pullback (e : H ≃ₜ* G) (A : SmoothRep.{0, uG, uV} ℂ G) :
   of (A.representation.comp e.toMonoidHom)
     (isSmooth_comp e.toMonoidHom e.continuous A.isSmooth)
 
+/-- Pullbacks along equal isomorphisms are identified by the identity map. -/
+def pullbackEquivOfEq {L M : Type uG} [Group L] [TopologicalSpace L] [Group M]
+    [TopologicalSpace M] (e e' : L ≃ₜ* M) (he : e = e') (V : SmoothRep.{0, uG, uV} ℂ M) :
+    (SmoothRep.pullback e V).representation.Equiv (SmoothRep.pullback e' V).representation := by
+  subst he
+  exact Representation.Equiv.refl _
+
 @[simp]
 theorem pullback_representation (e : H ≃ₜ* G) (A : SmoothRep.{0, uG, uV} ℂ G) :
     (pullback e A).representation = A.representation.comp e.toMonoidHom := rfl

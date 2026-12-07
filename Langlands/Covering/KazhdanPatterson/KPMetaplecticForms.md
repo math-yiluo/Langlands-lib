@@ -138,3 +138,7 @@ The reference [23] is H. Jacquet and R. P. Langlands, *Automorphic forms on GL(2
 in Mathematics 114, Springer (1970). The module is derived: it instantiates the generic
 definitions of `GenuineAutomorphicForms`, `GenuineCuspForms` and `GenuineUnipotentLifts` for the
 cover of `KPNumberFieldAdelicGL`. PDF page numbers count from one.
+
+`kpNumberFieldAdelicProjection_ker_le_center` expresses centrality as an inclusion of the kernel in the center of the adelic cover.
+
+The rational diagonal identity `rational_diagonalMatrixUnits` identifies the adelic image of a rational diagonal matrix with the diagonal of its principal ideles.

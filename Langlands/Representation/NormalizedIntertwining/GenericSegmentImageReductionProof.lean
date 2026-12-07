@@ -1,3 +1,4 @@
+import Langlands.Representation.NormalizedIntertwining.NormalizedTransport
 import Langlands.Representation.NormalizedIntertwining.GenericSegmentImageReduction
 import Langlands.Representation.NormalizedIntertwining.GenericSegmentImageHead
 import Langlands.Representation.NormalizedIntertwining.GenericSegmentImageOrdering
@@ -340,38 +341,6 @@ private theorem flatUniform_image
   with_reducible have hE' := hheads J' hJ'
   obtain ⟨E'⟩ := hE'
   with_reducible_and_instances exact ⟨E.trans E'⟩
-
-/-- A commuting square with equivalences on its vertical sides identifies the ranges. -/
-private theorem nonempty_rangeEquiv_of_commuting
-    {G : Type*} [Monoid G] {U U' W W' : Type*}
-    [AddCommGroup U] [Module ℂ U] [AddCommGroup U'] [Module ℂ U']
-    [AddCommGroup W] [Module ℂ W] [AddCommGroup W'] [Module ℂ W']
-    {ρ : Representation ℂ G U} {ρ' : Representation ℂ G U'}
-    {σ : Representation ℂ G W} {σ' : Representation ℂ G W'}
-    (A : ρ.IntertwiningMap σ) (A' : ρ'.IntertwiningMap σ')
-    (src : ρ.Equiv ρ') (dst : σ.Equiv σ')
-    (h : ∀ x, A' (src x) = dst (A x)) :
-    Nonempty (A.range.toRepresentation.Equiv A'.range.toRepresentation) := by
-  have hmem (z : A.range.toSubmodule) : dst (z : W) ∈ A'.range.toSubmodule := by
-    obtain ⟨x, hx⟩ : ∃ x, A x = (z : W) := z.property
-    exact ⟨src x, (h x).trans (congrArg dst hx)⟩
-  let e : A.range.toRepresentation.IntertwiningMap A'.range.toRepresentation :=
-    { toLinearMap := LinearMap.codRestrict A'.range.toSubmodule
-        (dst.toLinearEquiv.toLinearMap.comp A.range.toSubmodule.subtype) hmem
-      isIntertwining' := by
-        intro g
-        apply LinearMap.ext
-        intro z
-        apply Subtype.ext
-        exact Representation.IntertwiningMap.isIntertwining σ σ' dst.toIntertwiningMap g
-          (z : W) }
-  refine ⟨e.ofBijective ⟨?_, ?_⟩⟩
-  · intro x y hxy
-    exact Subtype.ext (dst.injective (congrArg Subtype.val hxy))
-  · intro y
-    obtain ⟨z, hz⟩ : ∃ z, A' z = (y : W') := y.property
-    obtain ⟨x, rfl⟩ := src.surjective z
-    exact ⟨⟨A x, ⟨x, rfl⟩⟩, Subtype.ext ((h x).symm.trans hz)⟩
 
 set_option maxHeartbeats 800000 in
 private theorem refinedIntertwining_range_equiv

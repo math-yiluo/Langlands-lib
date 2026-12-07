@@ -125,3 +125,5 @@ value at \((k,k')\). It is finite when \(x<1\).
   condition for \(ws_k\) and \(s_k\cdot\chi\) follows from that for
   \(w\) and \(\chi\) because \(s_k\) permutes the remaining inverted
   roots and the root values (`rootValue_weylAction_simpleReflection`).
+
+`exists_adjacent_descent` gives an adjacent descent for every nonidentity permutation of `Fin n`. The case `n = 0` is empty, and for `n = m + 1` this is `exists_descent`.

@@ -171,3 +171,5 @@ isotypic projector, transports no intrinsic isotypic or annihilator subspace,
 and proves no product-Levi decomposition or induction theorem from §2.27.
 
 `Langlands.CuspidalSupport.smoothRepPullbackReflIso` identifies the pullback of a smooth representation along the identity group equivalence with the original representation. Its underlying linear equivalence is the identity.
+
+`SmoothRep.pullbackEquivOfEq` identifies pullbacks along equal continuous multiplicative equivalences by the identity representation equivalence.

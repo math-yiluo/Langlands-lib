@@ -74,21 +74,6 @@ private theorem diagonalPeak_eq_one_implies_upperTriangular
     (Finset.mem_erase.mpr ⟨hji.ne, Finset.mem_univ _⟩)
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp hj)
 
-set_option maxHeartbeats 800000 in
-private theorem continuous_phaseOrthPart (n : ℕ) :
-    Continuous (phaseOrthPart (n := n)) := by
-  have hZ : Continuous fun g : Langlands.GeneralLinear n ℂ => g.val := Units.continuous_val
-  have hY : Continuous (fun g : Langlands.GeneralLinear n ℂ => g.val.map (starRingEnd ℂ)) :=
-    continuous_pi fun i => continuous_pi fun j =>
-      Complex.continuous_conj.comp ((continuous_apply j).comp ((continuous_apply i).comp hZ))
-  have hcoord (i j : Fin n) :
-      Continuous fun g : Langlands.GeneralLinear n ℂ =>
-        hatCoord i j g.val (g.val.map (starRingEnd ℂ)) :=
-    continuous_iff_continuousAt.mpr fun g =>
-      ComplexMatrixCoefficientAnalytic.continuousAt_hatCoord hZ hY
-        (fun l _ => ComplexMatrixCoefficientAnalytic.gram_conj_re_pos g l) i j
-  exact (continuous_pi fun i => continuous_pi fun j => hcoord i j).subtype_mk _
-
 @[simp]
 private theorem phaseOrthPart_one (n : ℕ) : phaseOrthPart (1 : Langlands.GeneralLinear n ℂ) = 1 := by
   have h := phaseOrthPart_iwasawa (fun _ : Fin n => (1 : ℂˣ)) (1 : upperUnipotent n ℂ)
@@ -200,7 +185,7 @@ theorem StrictSwapChain.intertwiner_ne_zero {ds es : List ComplexCharacterData} 
   have hphaseCont : Continuous (phaseTest n ds 0) :=
     (mem_of_mem_kFs (phaseTest_mem ds 0)).1.continuous
   have hFRe : Continuous fun z => (F z).re := Complex.continuous_re.comp (hphaseCont.comp hL)
-  have hq : Continuous q := continuous_diagonalPeak.comp ((continuous_phaseOrthPart n).comp hL)
+  have hq : Continuous q := continuous_diagonalPeak.comp ((Langlands.Archimedean.ComplexPrincipalSeriesExtension.continuous_phaseOrthPart (n := n)).comp hL)
   let S : Set (Langlands.GeneralLinear n ℂ) := {y | (1 / 2 : ℝ) < (phaseTest n ds 0 y).re}
   have hS : IsOpen S := isOpen_lt continuous_const (Complex.continuous_re.comp hphaseCont)
   have hS₁ : (1 : Langlands.GeneralLinear n ℂ) ∈ S := by

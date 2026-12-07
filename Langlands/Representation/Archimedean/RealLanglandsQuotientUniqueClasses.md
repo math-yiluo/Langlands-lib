@@ -1,0 +1,7 @@
+# The dual quotients of corresponding Levi classes
+
+`RealLanglandsDominance.classDualEquiv_of_common_quotient` compares two ordered partitions into classes of equal real exponent. It assumes common class sizes, equality of real exponents at each position, and nonzero intertwiners to the same irreducible module. It gives a compact and Lie equivariant complex-linear equivalence between the dual quotients of corresponding shifted classes.
+
+The proof uses the leading pairing with an annihilator of the kernel of the second intertwiner. The Levi witness theorem gives a pair with nonzero leading pairing. Surjectivity and the dual transfer theorem give matching vectors and functionals for the first intertwiner, hence the same matrix coefficients. Equality of real position exponents equates the absolute values of the normalizing characters.
+
+For any class, the two dual vectors admit finite product expansions. If the class dual quotients were inequivalent, the separation lemma would give a free-algebra element that kills all the first class factors in their quotient and fixes all the second class factors in theirs. The class action preserves equality of the matrix coefficients of the matching pairs. Its effect on the leading pairing is zero on the first side and leaves the chosen nonzero value on the second side. The normalized coefficient limits give the same vanishing condition on both sides, a contradiction.

@@ -18,7 +18,7 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {F : Type} [RCLike F] {N : ℕ} (B : BlockShape N)
 
-private def compactUnit (n : ℕ) :
+def compactUnit (n : ℕ) :
     Matrix.unitaryGroup (Fin n) F →* unitaryCompact F n where
   toFun k := ⟨Unitary.toUnits k, k.2⟩
   map_one' := Subtype.ext (map_one Unitary.toUnits)
@@ -91,7 +91,7 @@ private theorem compactRestriction_mul_compactLevi {π : Blocks F B} {s : Fin B.
       f.val (B.leviEmbedding F (m * fun i => (q i).val) * k.val)
   rw [inducingCharacter_mul_compact, map_mul, mul_assoc]
 
-private theorem compactRestriction_inducedRep {π : Blocks F B} {s : Fin B.length → ℂ}
+theorem compactRestriction_inducedRep {π : Blocks F B} {s : Fin B.length → ℂ}
     (q : Matrix.unitaryGroup (Fin N) F) (f : inducedKFinite π s) (k : unitaryCompact F N) :
     compactRestriction (inducedRep π s q f) k = compactRestriction f (k * compactUnit N q) := by
   funext m
@@ -279,7 +279,7 @@ theorem compactRestriction_partialEval_mem_KFinite {π : Blocks F B} {s : Fin B.
   exact blockSliceMap_mem_KFinite B S.toRepresentation E hK hM hLevi i ((), m)
     (S.toRepresentation (compactMatrix N k) w)
 
-private theorem changeExponents_inducedRep {π : Blocks F B} {s t : Fin B.length → ℂ}
+theorem changeExponents_inducedRep_of_unitary {π : Blocks F B} {s t : Fin B.length → ℂ}
     (q : Matrix.unitaryGroup (Fin N) F) (f : inducedKFinite π s) :
     changeExponents B π s t (inducedRep π s q f) =
       inducedRep π t q (changeExponents B π s t f) := by
@@ -322,7 +322,7 @@ theorem MeromorphicFamily.exists_finiteDimensional_chartNumerator_range
       E t (S.toRepresentation q w) k = E t w (k * compactUnit N q) := by
     have hq := (HarishChandraPair.mem_coefficientIntertwiners.mp (P.num t).property).1 q
     change compactRestriction ((P.num t).val (changeExponents B π s (θ t) (ρ q w.val))) k = _
-    rw [changeExponents_inducedRep, hq, compactRestriction_inducedRep]
+    rw [changeExponents_inducedRep_of_unitary, hq, compactRestriction_inducedRep]
     rfl
   have hM (t : ι → ℂ) (w : S.toSubmodule) (q : ∀ i, unitaryCompact F (B'.size i)) (m : B'.Levi F) :
       E t w (compactLeviEmbedding F B' q * 1) m = E t w 1 (m * fun i => (q i).val) :=

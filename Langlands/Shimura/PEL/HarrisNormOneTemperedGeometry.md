@@ -1,0 +1,7 @@
+# The centre and connected components of the norm-one Harris group
+
+Let \(G_1\) be the subgroup \(|\nu|=1\) of the real Harris similitude group \(G\). A point central in \(G_1\) commutes with every point of \(G\). Indeed, `scalarPoint_mul_normalized` expresses each real point as a central scalar times a point of \(G_1\). This gives `mem_center_of_mem_center_normOne`.
+
+The theorem `isCompact_center_normOne` uses the inclusion of that centre into \(G\). Its image is closed because the centre is the centralizer of the whole group \(G_1\) and the inclusion of \(G_1\) into \(G\) is a closed embedding. By `mem_archimedeanCentralizer_of_mem_center` the image lies in \(K_\infty\cap G_1\), which is compact by `isCompact_archimedeanCentralizer_inf_normOne`. Compactness therefore pulls back to the centre of \(G_1\).
+
+The multiplier has values \(1\) and \(-1\) on \(G_1\), so its fibres are clopen. If \(g,x\) are in the same fibre, then \(g^{-1}x\) has multiplier one. The curve furnished by `exists_multiplierOne_curve`, which is built from curves in the placewise signature unitary groups, translates by \(g\) to a curve in \(G_1\) joining \(g\) to \(x\). Thus each nonempty fibre is a connected component by `connectedComponent_normOne`. The component of the identity and the component of a negative-multiplier point, when one exists, exhaust the components in `connectedComponents_normOne_finite`.

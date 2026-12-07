@@ -45,7 +45,7 @@ def harrisNormOneInverseScalarCharacter (hr : 3 ≤ n ∨ ∃ i, i ≠ d) (hn : 
       (harrisSignatureCenterEquiv d hn).toMonoidHom))
 
 omit [NumberField E] [IsScalarTower E F A] [Algebra ℚ A] [IsScalarTower ℚ E A] in
-private theorem harrisSignatureCircleScalar_matrix (z : I → Circle) (j : I) :
+theorem harrisSignatureCircleScalar_matrix (z : I → Circle) (j : I) :
     (harrisSignatureCircleScalar n d z).val.val j = (z j : ℂ) • (1 : Mat) := by
   have h := congrArg (fun u : signatureUnitary n (harrisPositiveRank n d j) => u.val.val)
     (harrisSignatureCircleScalar_component n d z j)

@@ -174,7 +174,7 @@ private def compactFunctionInclusion :
   toLinearMap := (RealizedSections F B S).subtype.comp (V[S]).subtype
   isIntertwining' _ := rfl
 
-private theorem ofInfinite_mem_standardCompact (k : KI) :
+theorem ofInfinite_mem_standardCompact (k : KI) :
     AdelicGL.ofInfinite F n k.val ∈ standardCompact F n := by
   apply (mem_standardCompact_iff F n _).mpr
   simpa only [AdelicGL.infinite_ofInfinite, AdelicGL.finite_ofInfinite] using

@@ -1,0 +1,17 @@
+# Resolution of a proper model of a smooth curve over a discrete valuation ring
+
+`curveModelResolution` proves `CurveModelResolutionStatement`. Let \(R\) be a discrete valuation ring with fraction field \(K\), let \(C\to\operatorname{Spec}K\) be a smooth proper geometrically connected curve, and let \(X\to\operatorname{Spec}R\) be a proper flat model whose generic fibre is identified with \(C\) by the given pullback square through \(i:C\to X\). The theorem gives a scheme \(Y\), a proper morphism \(r:Y\to X\) and a morphism \(j:C\to Y\) such that \(Y\to\operatorname{Spec}R\) is a regular proper model of \(C\) through \(j\), and \(j\gg r=i\). The argument follows the use of normalization and Lipman's criterion in the Stacks Project, *Semistable Reduction*, §8, Lemmas 8.2–8.3, pp. 33–34. [Stacks 0C2T](https://stacks.math.columbia.edu/tag/0C2T), [Stacks 0C2U](https://stacks.math.columbia.edu/tag/0C2U).
+
+## Normalization of the model
+
+The flat model \(X\) is integral and locally Noetherian, so the absolute normalization \(\nu:N\to X\) is defined. Its generic fibre over \(R\) is smooth, so \(\nu\) is finite (`isFinite_normalization_of_smoothGenericFibre_dvr`), and \(N\) is integral because \(X\) has a single generic point. `normalization_smoothGenericFibre` lifts the given generic fibre to \(N\). It produces a morphism \(j_N:C\to N\) with \(j_N\gg\nu=i\) and a pullback square for \(N\to\operatorname{Spec}R\). An integral scheme with this square is flat over the DVR (`flat_of_integral_specifiedGenericFibre`). The composite \(N\to\operatorname{Spec}R\) is proper, so \(N\) is a normal integral Noetherian scheme. The flat-model dimension bound `topologicalKrullDim_le_succ_of_flat_dvr_model`, applied with the one-dimensional curve \(C\), gives \(\dim N\le 2\). Then `finite_singularPoints_dvr_model` shows that the singular set of \(N\) is finite.
+
+## Analytic normality
+
+Let \(\widehat R\) be the completion of \(R\). The base change of \(N\) to \(\widehat R\) is normal (`isNormal_pullback_normalization_dvrCompletion`). Every local ring of this base change is essentially of finite type over \(\widehat R\). Indeed, a local ring of \(\operatorname{Spec}\widehat R\) is a localization of \(\widehat R\), and a locally finite type morphism induces essentially finite type maps on stalks. `normalCompletionOfEssFiniteType` applies over the complete Noetherian local ring \(\widehat R\). It shows that each such local ring has normal maximal-ideal completion. Since \(N\) has smooth generic fibre, `normal_completedStalks_iff_dvrCompletion_closedFibre` reduces normality of all completed local rings of \(N\) to that of the completed local rings of the base change at points over the closed point of \(\operatorname{Spec}R\). Every local ring of \(N\) therefore has normal completion.
+
+## Resolution
+
+`normalSurfaceResolution` applies to \(N\) and gives an integral regular scheme \(Y\) with a proper birational morphism \(r_N:Y\to N\). Set \(r=r_N\gg\nu\), which is proper as a composite of proper morphisms. `exists_regularProperModel_of_properBirational` uses the proper birational morphism over the smooth generic curve, which is an isomorphism there. It gives \(j:C\to Y\) such that \(Y\to\operatorname{Spec}R\) is a regular proper model of \(C\) through \(j\), with \(j\gg r_N=j_N\). Hence \(j\gg r=j_N\gg\nu=i\).
+
+The resolution step is the sufficient implication of Lipman's criterion for normal surfaces, Stacks Project, *Resolution of Surfaces*, Theorem 14.5, pp. 42–43. [Stacks 0BGP](https://stacks.math.columbia.edu/tag/0BGP).

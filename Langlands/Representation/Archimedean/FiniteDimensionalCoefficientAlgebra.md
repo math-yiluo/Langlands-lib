@@ -1,0 +1,5 @@
+# The subalgebra of finite-dimensional matrix coefficients
+
+The real-valued functions on a group that can be written as $g \mapsto \ell(\rho(g)v)$ for a finite-dimensional real representation form a subalgebra under pointwise operations. `IsFiniteDimensionalCoefficient` expresses the existence of the representation, the vector, and the linear functional. In `finiteDimensionalCoefficientAlgebra`, constants come from the trivial representation, sums from product representations, and products from tensor product representations. The functional for a product applies each factor's functional and multiplies the resulting scalars, using the canonical identification of $\mathbb R \otimes_{\mathbb R} \mathbb R$ with $\mathbb R$.
+
+Induction on a multivariate polynomial shows that evaluating it pointwise on coefficient functions yields another such function. On a locally compact Hausdorff group with an inner regular Borel Haar measure, the zero-set result for a single coefficient applies to any continuous function in this subalgebra. On each connected component where the function takes a nonzero value, its zero locus is Haar-null.

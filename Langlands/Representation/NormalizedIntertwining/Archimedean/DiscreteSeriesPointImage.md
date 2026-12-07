@@ -1,0 +1,13 @@
+# Image containment for a discrete-series segment diagram
+
+Mœglin–Waldspurger, *Le spectre résiduel de GL(n)* (1989), §I.8, p. 633, uses the cocycle from §I.1 (1) to place the image of the composite permutation inside the image of the segment reversal. Proposition I.10 supplies the regularity of the first factor for discrete series in the strict strip.
+
+`DiscreteSeriesStrictStripRegularityFor` records the regularity assertion of Proposition I.10. `discreteSeries_restrictedHolomorphicAt` applies it at the image of the chosen point and pulls a regular presentation back along an entire parameter map. `range_le_of_restrictedCocycle` uses the nonzero denominators of the three presentations to obtain equality of the composite value with the composition of values. A preimage under the composite supplies a preimage under its second factor by applying the first factor.
+
+`inducedFunctionRange_sorted_subset` sorts the real parts of the source parameter at the point. The normalized map from this sorted source back to the given order is regular by the strict strip theorem. The cocycle factors the operator from the sorted source through the original operator, so its image is contained in the original image. The comparison uses the common space of functions on `GL_N(F)`. After the two changes of source order cancel, the original value transports to the second factor with the same image in that function space.
+
+`DiscreteSeriesSegmentImageInclusionFor` expresses the other image inclusion with a variable condition on the fine source parameter. In `discreteSeries_segmentImageInclusion_of_ordered`, the sorting permutation changes the display permutation `w'` by right multiplication. The pulled-back parameter map is entire, and its real parts at the point are weakly decreasing. Regularity gives a value of the product arrow from this ordered source. The ordered inclusion supplies a preimage there, and `inducedFunctionRange_sorted_subset` gives membership in the original product image. The segment reversal itself has the same image after transport, since the two permutations that restore the segment display are both the identity.
+
+`discreteSeries_segmentImageEq_of_ordered` applies condition (a) to the parameter of `w'` to make that first arrow regular. The restricted cocycle then gives the inclusion from the product image into the reversal image. The ordered reduction supplies the other inclusion.
+
+The strict strip conditions persist on a neighborhood by continuity of each real-part difference and finiteness of the index sets. When both values have the same induced target, an inclusion of images as functions gives an inclusion of their linear ranges by injectivity of the underlying submodule inclusion.

@@ -122,28 +122,28 @@ theorem exists_harrisCoefficientIntegralHighestWeight [FiniteDimensional L W]
     have hk' : μ i p - μ i q = (k : ℤ) := by exact_mod_cast hk
     omega
 
-private def placeIdentity (i : I) : M := fun j => if j = i then 1 else 0
+def placeIdentity (i : I) : M := fun j => if j = i then 1 else 0
 
 omit [NumberField E] [IsTotallyReal E] in
-private theorem placeIdentity_diag {i : I} (j : I) (p q : Fin n) (hpq : p ≠ q) :
+theorem placeIdentity_diag {i : I} (j : I) (p q : Fin n) (hpq : p ≠ q) :
     placeIdentity (n := n) i j p q = 0 := by
   by_cases hj : j = i <;> simp [placeIdentity, hj, hpq]
 
 omit [NumberField E] [IsTotallyReal E] in
-private theorem placeIdentity_lie_eq_zero (i : I) (X : M) :
+theorem placeIdentity_lie_eq_zero (i : I) (X : M) :
     ⁅placeIdentity (n := n) i, X⁆ = 0 := by
   funext j
   change (placeIdentity i j) * X j - X j * (placeIdentity i j) = 0
   by_cases hj : j = i <;> simp [placeIdentity, hj]
 
 omit [IsTotallyReal E] in
-private theorem weight_pairing_placeIdentity (μ : I → Fin n → ℤ) (i : I) :
+theorem weight_pairing_placeIdentity (μ : I → Fin n → ℤ) (i : I) :
     (∑ j, ∑ p, (μ j p : ℂ) * placeIdentity i j p p) = ((∑ p, μ i p : ℤ) : ℂ) := by
   have he (j : I) (p : Fin n) : placeIdentity i j p p = if j = i then 1 else 0 := by
     by_cases hj : j = i <;> simp [placeIdentity, hj]
   simp [he, mul_ite, Finset.sum_ite_irrel, Int.cast_sum]
 
-private theorem placeIdentity_acts_by_weight [FiniteDimensional L W]
+theorem placeIdentity_acts_by_weight [FiniteDimensional L W]
     (hρ : IsIrreducibleCoefficient D ρ) (v : V) (μ : I → Fin n → ℤ)
     (hv : IsProductHighestWeightVector ξ (fun i j => (μ i j : ℂ)) v) (i : I) :
     ξ (placeIdentity i) = ((∑ p, μ i p : ℤ) : ℂ) • 1 := by

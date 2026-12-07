@@ -115,6 +115,19 @@ theorem phaseOrth_mem (x : Langlands.GeneralLinear n ℂ) :
 def phaseOrthPart (x : Langlands.GeneralLinear n ℂ) : Matrix.unitaryGroup (Fin n) ℂ :=
   ⟨phaseOrth (x : Matrix (Fin n) (Fin n) ℂ), phaseOrth_mem x⟩
 
+theorem continuous_phaseOrthPart : Continuous (phaseOrthPart (n := n)) := by
+  have hZ : Continuous fun g : Langlands.GeneralLinear n ℂ => g.val := Units.continuous_val
+  have hY : Continuous (fun g : Langlands.GeneralLinear n ℂ => g.val.map (starRingEnd ℂ)) :=
+    continuous_pi fun i => continuous_pi fun j =>
+      Complex.continuous_conj.comp ((continuous_apply j).comp ((continuous_apply i).comp hZ))
+  have hcoord (i j : Fin n) :
+      Continuous fun g : Langlands.GeneralLinear n ℂ =>
+        hatCoord i j g.val (g.val.map (starRingEnd ℂ)) :=
+    continuous_iff_continuousAt.mpr fun g =>
+      ComplexMatrixCoefficientAnalytic.continuousAt_hatCoord hZ hY
+        (fun l _ => ComplexMatrixCoefficientAnalytic.gram_conj_re_pos g l) i j
+  exact (continuous_pi fun i => continuous_pi fun j => hcoord i j).subtype_mk _
+
 theorem phaseOrthPart_iwasawa (a : Fin n → ℂˣ) (u : upperUnipotent n ℂ)
     {k : Langlands.GeneralLinear n ℂ} (hk : k ∈ unitaryCompact ℂ n) :
     phaseOrthPart ((Iwasawa.diagonalUnits a : Langlands.GeneralLinear n ℂ) *

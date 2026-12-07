@@ -55,11 +55,12 @@ local instance restrictedLocalSpaceAddCommGroup {F : Type*} [Field F] [NumberFie
   Submodule.addCommGroup _
 
 set_option maxHeartbeats 1600000 in
-/-- B5r from the elliptic twisted trace identity at a non-split place (X1), the local descent of
+/-- B5r from the elliptic twisted trace identity at a non-split place
+(`TraceFormula.CyclicBaseChangeEllipticTraceIdentityStatement`), the local descent of
 σ-stable supercuspidal representations (Henniart–Lemaire II.4.12, Remarque), and the
 Library's elliptic trace rigidity theorem. -/
 theorem restrictedCyclicWeakBaseChangeSupercuspidal_of_ellipticTraceIdentity
-    (hX1 : TraceFormula.CyclicBaseChangeEllipticTraceIdentityStatement.{uF, uE, uV, uW})
+    (hIdentity : TraceFormula.CyclicBaseChangeEllipticTraceIdentityStatement.{uF, uE, uV, uW})
     (hExist : CuspidalSigmaLiftExistenceStatement.{uF, uE, uF, uE}) :
     RestrictedCyclicWeakBaseChangeSupercuspidalStatement.{uF, uE, uV, uW} := by
   intro F E _ _ _ _ _ _ _ _ _ hprime v w hw v' w' hvv' hw' r S T P hunit hPw hPw' hBC
@@ -82,9 +83,9 @@ theorem restrictedCyclicWeakBaseChangeSupercuspidal_of_ellipticTraceIdentity
       ∀ q, (D.localComponent q).IsIrreducible ∧ (D.localComponent q).IsAdmissible :=
     Q₀.exists_small hQ₀
   -- The elliptic twisted trace identity at `v`.
-  have hX := hX1 F E σ (Module.finrank F E) hprime hcyc v w hw v' w' hvv' hw' r S T P hunit
-    hPw hPw' hBC D (hD v).1 (hD v).2
-  obtain ⟨hπ, htrace⟩ := hX
+  have hGlobal := hIdentity F E σ (Module.finrank F E) hprime hcyc v w hw v' w' hvv' hw' r S T P
+    hunit hPw hPw' hBC D (hD v).1 (hD v).2
+  obtain ⟨hπ, htrace⟩ := hGlobal
   -- Local data at `v`.
   let : ValuativeRel (v.adicCompletion F) := (CompletionPadic.topologicalData v).valuativeRel
   have : IsNonarchimedeanLocalField (v.adicCompletion F) :=
@@ -152,13 +153,13 @@ theorem restrictedCyclicWeakBaseChangeSupercuspidal_of_ellipticTraceIdentity
 
 /-- The totally complex form of B5r from the same two hypotheses. -/
 theorem restrictedCyclicWeakBaseChangeSupercuspidalTC_of_ellipticTraceIdentity
-    (hX1 : TraceFormula.CyclicBaseChangeEllipticTraceIdentityStatement.{uF, uE, uV, uW})
+    (hIdentity : TraceFormula.CyclicBaseChangeEllipticTraceIdentityStatement.{uF, uE, uV, uW})
     (hExist : CuspidalSigmaLiftExistenceStatement.{uF, uE, uF, uE}) :
     RestrictedCyclicWeakBaseChangeSupercuspidalTCStatement.{uF, uE, uV, uW} := by
   intro F E _ _ _ _ _ _ _ _ _
   have : IsUnramifiedAtInfinitePlaces F E :=
     ⟨fun _ => NumberField.InfinitePlace.isUnramified_iff.mpr
       (Or.inr (NumberField.IsTotallyComplex.isComplex _))⟩
-  exact restrictedCyclicWeakBaseChangeSupercuspidal_of_ellipticTraceIdentity hX1 hExist F E
+  exact restrictedCyclicWeakBaseChangeSupercuspidal_of_ellipticTraceIdentity hIdentity hExist F E
 
 end Langlands.Automorphic.Unramified

@@ -15,7 +15,7 @@ namespace Langlands.KazhdanPatterson
 open Filter Langlands.Global Langlands.GeneralLinear NumberField
 open Langlands.Covering.GenuineAutomorphic Langlands.Analysis.Meromorphic
 open NormalizedTwoCocycle.Extension (projection)
-open scoped Manifold Topology
+open scoped Manifold _root_.Topology
 
 attribute [local instance] trivialCoefficientAction
 

@@ -1,0 +1,7 @@
+# Real conjugacy invariance of Harris regular characters
+
+`eqOn_of_regularCharacter_of_centralCharacter` proves uniqueness on the regular semisimple locus for two regular character functions representing the trace of the same real representation \(P\) at the same Haar measure \(\mu\), with covariance \(\chi^{-1}\) and central character \(\chi^{-1}\) on \(P\).
+
+For a regular point \(g\), write \(g=zx\) with \(x\) in the norm-one group and \(z\) a positive real scalar. The difference of the character functions evaluated at \(zy\), for \(y\) in the norm-one group, is continuous on the open set where \(zy\) is regular. Central covariance makes the difference a scalar multiple of the difference on the norm-one group. The trace identity and uniqueness of the trace value show that all its compact test pairings vanish. The scalar central character is continuous by continuity of \(P\), so `harrisNormOneTestSeparation` applies to the open set and gives equality at \(x\).
+
+`HarrisRegularCharacterInvarianceStatement` states that a regular character function with these hypotheses is constant on conjugacy classes of regular semisimple points in the full real group. The proof `harrisRegularCharacterInvariance` uses a norm-one conjugator for any real conjugacy. The pullback of the character by this conjugation is a regular character function for the same representation by `RealRepresentation.IsRegularCharacterFunction.conjugate`. Uniqueness gives the asserted equality.

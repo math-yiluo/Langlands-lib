@@ -1,5 +1,7 @@
 # Presentations of adjacent intertwining operators for blocks of size one
 
+`compactSpace_unitaryCompact_rclike` gives the compact topology on the standard unitary subgroup from `isCompact_unitaryCompact_set`.
+
 Module `Langlands.Representation.NormalizedIntertwining.Archimedean.AdjacentPresentation`.
 
 Let `F` be `ℝ` or `ℂ`, let `n` be a natural number and let `(i j)` be an adjacent

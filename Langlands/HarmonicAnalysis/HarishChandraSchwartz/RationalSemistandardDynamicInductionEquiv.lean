@@ -57,12 +57,6 @@ private theorem subgroupCongrContinuous_symm_coe {X : Type*} [Group X] [Topologi
     (((subgroupCongrContinuous h).symm x : H) : X) = x :=
   rfl
 
-private def pullbackEquivOfEq {M N : Type u} [Group M] [TopologicalSpace M] [Group N]
-    [TopologicalSpace N] {f g : N ≃ₜ* M} (h : f = g) (A : SmoothRep.{0, u, uV} ℂ M) :
-    (SmoothRep.pullback f A).representation.Equiv (SmoothRep.pullback g A).representation := by
-  subst h
-  exact Representation.Equiv.refl _
-
 set_option maxHeartbeats 2400000 in
 /-- A cocharacter presentation identifies normalized induction from the
 literal semistandard parabolic with normalized induction from its dynamic
@@ -84,7 +78,7 @@ def CocharacterPresentation.normalizedInductionEquivDynamic (A : SmoothRep.{0, u
     intro x
     apply Subtype.ext
     exact (subgroupCongrContinuous_symm_coe eM x).trans (r.literalLeviHomeomorph_coe x).symm
-  exact E.trans (normalizedInductionEquivOfEquiv D U (pullbackEquivOfEq hf A))
+  exact E.trans (normalizedInductionEquivOfEquiv D U (SmoothRep.pullbackEquivOfEq _ _ hf A))
 
 variable (m : LeviModel p) (A : SmoothRep.{0, u, uV} ℂ (levi p))
   (z : unitaryUnramifiedCharacters m.normCharacters)

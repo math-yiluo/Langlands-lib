@@ -55,6 +55,9 @@ theorem isCompact_unitaryCompact_set (F : Type) [RCLike F] (n : ℕ) :
   exact (Langlands.Group.MatrixPolarCompact.mem_unitarySubgroup
     (MonoidHom.id (Langlands.GeneralLinear n F)) g).symm
 
+theorem compactSpace_unitaryCompact_rclike {F : Type} [RCLike F] (n : ℕ) : CompactSpace (unitaryCompact F n) :=
+  isCompact_iff_compactSpace.mp (isCompact_unitaryCompact_set F n)
+
 theorem mem_permutationInversions_adjacentPerm (hij : (j : ℕ) = (i : ℕ) + 1) :
     (i, j) ∈ permutationInversions (singletons n).length (adjacentPerm i j) := by
   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ?_⟩

@@ -506,6 +506,14 @@ theorem exists_descent {w : Equiv.Perm (Fin (m + 1))} (hw : w ≠ 1) :
     exact absurd (w.injective he) (Fin.castSucc_lt_succ (i := i)).ne
   exact Equiv.ext fun i => congrFun hmono.eq_id i
 
+theorem exists_adjacent_descent {n : ℕ} {w : Equiv.Perm (Fin n)} (hw : w ≠ 1) :
+    ∃ i j : Fin n, (j : ℕ) = (i : ℕ) + 1 ∧ w j < w i := by
+  cases n with
+  | zero => exact (hw (Subsingleton.elim _ _)).elim
+  | succ n =>
+    obtain ⟨i, j, hij, h⟩ := exists_descent hw
+    exact ⟨i, j, hij.symm, h⟩
+
 theorem simpleReflection_mul_self (k k' : Fin (m + 1)) :
     simpleReflection k k' * simpleReflection k k' = 1 := by
   rw [simpleReflection, Equiv.swap_mul_self]

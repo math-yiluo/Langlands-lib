@@ -37,12 +37,6 @@ def TemperedHolomorphyOfLengthAdditiveProduct (S : ParameterSystem F) : Prop :=
           (permutedBlocks σ π) (permutedParameter σ s) →
         IsNormalizedHolomorphicAt S a (τ * σ) π s
 
-private theorem exists_adjacent_descent {m : ℕ} {σ : Equiv.Perm (Fin m)} (hσ : σ ≠ 1) :
-    ∃ i j : Fin m, i.val + 1 = j.val ∧ σ j < σ i := by
-  cases m with
-  | zero => exact (hσ (Subsingleton.elim _ _)).elim
-  | succ m => exact PositiveSpherical.exists_descent hσ
-
 /-- Closed-cone holomorphy for tempered blocks follows by peeling off an
 adjacent descent, provided holomorphy is preserved by length-additive composition. -/
 theorem temperedHolomorphyOnClosedCone_of_adjacent
@@ -65,21 +59,21 @@ theorem temperedHolomorphyOnClosedCone_of_adjacent
     · subst σ
       obtain ⟨ds, hds⟩ := exists_temperedBlockParameters S (fun i => (hπ i).2)
       exact normalizedHolomorphicAt_one S a π s hds.1
-    obtain ⟨i, j, hij, hd⟩ := exists_adjacent_descent hσ
+    obtain ⟨i, j, hij, hd⟩ := Langlands.GeneralLinear.PositiveSpherical.exists_adjacent_descent hσ
     let τ := Equiv.swap i j
     have hprod : (σ * τ) * τ = σ := by simp [τ, mul_assoc]
     have hcount : permutationInversionCount B.length (σ * τ) + 1 =
         permutationInversionCount B.length σ :=
-      permutationInversionCount_mul_simpleReflection hij hd
+      permutationInversionCount_mul_simpleReflection hij.symm hd
     have hlen : permutationInversionCount B.length ((σ * τ) * τ) =
         permutationInversionCount B.length (σ * τ) + permutationInversionCount B.length τ := by
       rw [hprod, show permutationInversionCount B.length τ = 1 from
-        permutationInversionCount_simpleReflection hij]
+        permutationInversionCount_simpleReflection hij.symm]
       exact hcount.symm
     have hlt : i < j := by omega
     have hpair : (i, j) ∈ permutationInversions B.length σ :=
       (mem_permutationInversions_iff _ _ _).mpr ⟨hlt, hd⟩
-    have hfirst := hadj a N B π hπ i j hij s (hs _ hpair)
+    have hfirst := hadj a N B π hπ i j hij.symm s (hs _ hpair)
     have hdesc : permutationInversionCount B.length (σ * τ) < k := by omega
     have hs' (ab) (hab : ab ∈ permutationInversions B.length (σ * τ)) :
         0 ≤ (permutedParameter τ s ab.1 - permutedParameter τ s ab.2).re := by

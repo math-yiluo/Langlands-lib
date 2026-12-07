@@ -1,7 +1,8 @@
 # The standard parabolic family of `GL_n`
 
 The module `Langlands.Global.GeneralLinearStandardParabolicFamily` builds the Library's general
-`StandardParabolicFamily` for the scheme `GL_n` over a number field `F`. It identifies the
+`StandardParabolicFamily` for the scheme `GL_n` over a number field `F`, which may lie in any
+universe (`F : Type u`). It identifies the
 standard parabolic, Levi and unipotent subgroups of each block shape with the explicit block
 matrix subgroups `B.parabolic`, `B.leviSubgroup` and `B.unipotentSubgroup` of
 `Langlands.Group.GL.Blocks`. Points are compared over every `F`-algebra, on adelic points and

@@ -1,0 +1,7 @@
+# Length-additive products of archimedean inversion integrals
+
+Mœglin–Waldspurger, *Le spectre résiduel de GL(n)* (1989), §I.1 and §I.4, use the composition law for unnormalized intertwiners when the lengths add. The module proves the change of variables in that law for one scalar kernel.
+
+`inversionIntegral_mul` concerns two permutations `v`, `u` whose lengths add and a continuous function `f` on `GL_n(F)`. The inversion integral of `f` for `u v` is absolutely convergent exactly when the iterated kernel is integrable for the product measure. In that case it equals the iterated integral, with the integral for `v` on the inside.
+
+The proof uses three results of the Library. `exists_inversionProduct` (module `CocycleHaar`) gives a measure-preserving parametrization `c` of the inversion coordinates of `u v` by the product of those of `v` and `u`. Under `c`, the inversion radical of `u v` is `w_u n_v w_u⁻¹ n_u`. `weylRepresentative_mul_of_length_additive` (module `CocycleHaar`) gives `w_{uv} = w_u w_v`. With it, the kernel evaluated at `c` becomes the iterated kernel once the matching Tits representatives cancel. The kernel is continuous because the inversion radical is continuous in its coordinates (`continuous_inversionRadical`, module `ExchangeIdentity`). Continuity gives the strong measurability needed for the change of variables. Measure preservation gives equivalent integrability conditions. Fubini then evaluates the absolutely convergent product integral, with the first intertwiner integrated on the inside.

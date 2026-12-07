@@ -1,3 +1,4 @@
+import Langlands.Representation.NormalizedIntertwining.Archimedean.LeviDerivative
 import Langlands.Representation.NormalizedIntertwining.Archimedean.CompactRestriction
 
 /-! # Gram determinants for the archimedean compact picture -/
@@ -312,22 +313,13 @@ private theorem contMDiff_mul_functions {w f : GeneralLinear N F → ℂ}
   (contDiff_mul : ContDiff ℝ ∞ (fun z : ℂ × ℂ => z.1 * z.2)).contMDiff.comp
     (hw.prodMk_space hf)
 
-private theorem rightDerivative_mul_functions {w f : GeneralLinear N F → ℂ}
+theorem rightDerivative_mul_functions {w f : GeneralLinear N F → ℂ}
     (hw : ContMDiff (matrixModel F N) 𝓘(ℝ, ℂ) ∞ w)
     (hf : ContMDiff (matrixModel F N) 𝓘(ℝ, ℂ) ∞ f)
     (X : Matrix (Fin N) (Fin N) F) :
     rightDerivative (matrixModel F N) X (w * f) =
-      rightDerivative (matrixModel F N) X w * f + w * rightDerivative (matrixModel F N) X f := by
-  have hExt : unitsExtension (w * f) = fun X => unitsExtension w X * unitsExtension f X := by
-    funext Y
-    by_cases h : IsUnit Y <;> simp [unitsExtension, h]
-  funext g
-  rw [rightDerivative_eq_fderiv (contMDiff_mul_functions hw hf), hExt,
-    fderiv_fun_mul (differentiableAt_unitsExtension hw g.isUnit)
-      (differentiableAt_unitsExtension hf g.isUnit)]
-  simp only [Pi.add_apply, Pi.mul_apply, rightDerivative_eq_fderiv hw, rightDerivative_eq_fderiv hf,
-    add_apply, smul_apply, smul_eq_mul, unitsExtension_val]
-  ring
+      rightDerivative (matrixModel F N) X w * f + w * rightDerivative (matrixModel F N) X f :=
+  funext (LeviTensor.rightDerivative_mul hw hf X)
 
 private def HasWeight (d : Fin B.length → ℂ) (w : GeneralLinear N F → ℂ) : Prop :=
   ∀ (p : B.parabolic F) g,

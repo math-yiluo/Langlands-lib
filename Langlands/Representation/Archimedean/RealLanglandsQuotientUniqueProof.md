@@ -1,0 +1,11 @@
+# Uniqueness of the real Langlands quotient data
+
+`Langlands.Archimedean.realLanglandsQuotientUnique` proves `RealLanglandsQuotientUniqueStatement` with the carrier in an arbitrary universe. Two Langlands-ordered lists of real blocks of rank `n`, with positive weight on each induced block, are permutations of one another if their compact-finite standard modules admit nonzero intertwiners to the same irreducible admissible real `(𝔤, K)`-module.
+
+The uniqueness assertion appears in Knapp, *Local Langlands Correspondence: The Archimedean Case*, Theorem 1(a), (c), in Mœglin, *Representations of GL(n) over the real field*, Theorem 10a, and in Badulescu and Renard, *Unitary dual of GL(n) at archimedean places and global Jacquet–Langlands correspondence*, Theorem 3.3(i), (iii). The paired page for `RealLanglandsQuotientUniqueStatement` gives the correspondence with the Library's block parameters and order convention.
+
+The Lean proof first applies weak constituent dominance in both directions. The prefix sums of the two real block exponents agree, so the exponents agree at each position. The lists decompose into consecutive classes of constant real exponent. Equality at each position identifies the class boundaries and sizes.
+
+For these aligned classes, a nonzero leading Levi pairing on the common quotient detects the isomorphism type of each class dual quotient. Dual and standard vectors with matching quotient data have equal matrix coefficients. If the class dual quotients were inequivalent, an element of the free algebra of compact and Lie operators could kill the relevant class factors on one side and fix them on the other. The leading pairing would then vanish on one side only, contradicting the matrix coefficient limits with normalizing characters of equal absolute value.
+
+The compact integral realizes the standard module of each shifted class as the compact-finite dual of the class dual quotient. Transposing the quotient equivalences therefore gives compact and Lie equivariant equivalences between the shifted standard modules. The elliptic Cartan comparison recovers a permutation of the blocks in each class. The shifts depend only on the common list of class sizes and hence cancel by the inverse twists. Appending the class permutations gives the claimed permutation.

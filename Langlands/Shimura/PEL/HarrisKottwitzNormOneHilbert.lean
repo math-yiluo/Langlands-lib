@@ -1,3 +1,4 @@
+import Langlands.Analysis.ContinuousCharacterReal
 import Langlands.Shimura.PEL.HarrisKottwitzNormOneGKExtension
 import Langlands.Shimura.PEL.HarrisKottwitzNormOneAction
 
@@ -38,6 +39,27 @@ theorem continuous_positiveScalarCharacter [Module.Finite ℚ A]
     {χ : Subgroup.center (σ.Points ℝ) →* ℂˣ} (hχ : Continuous χ) :
     Continuous (positiveScalarCharacter σ χ) :=
   hχ.comp (((continuous_scalarPoint σ).subtype_mk _).comp continuous_subtype_val)
+
+theorem exists_hasDerivAt_scalarCharacter [Module.Finite ℚ A]
+    (χ : Subgroup.center (σ.Points ℝ) →* ℂˣ) (hχ : Continuous χ) :
+    ∃ s : ℂ, HasDerivAt (fun t => (χ (scalarCentral σ (positiveRealScalarExp t).val) : ℂ)) s 0 := by
+  let ψ := positiveScalarCharacter σ χ
+  have hexp : Continuous positiveRealScalarExp := by
+    apply Continuous.subtype_mk
+    rw [Units.continuous_iff]
+    exact ⟨Real.continuous_exp, Real.continuous_exp.inv₀ Real.exp_ne_zero⟩
+  have hadd (t u : ℝ) : positiveRealScalarExp (t + u) =
+      positiveRealScalarExp t * positiveRealScalarExp u :=
+    Subtype.ext (Units.ext (Real.exp_add t u))
+  let φ (t : ℝ) : ℂ := ψ (positiveRealScalarExp t)
+  have hφ : Continuous φ :=
+    Units.continuous_val.comp ((continuous_positiveScalarCharacter σ hχ).comp hexp)
+  obtain ⟨s, hs⟩ := ContinuousCharacterReal.exists_eq_exp hφ
+    (by simp only [φ, positiveRealScalarExp_zero, _root_.map_one, Units.val_one])
+    (fun t u => by simp only [φ, hadd, _root_.map_mul, Units.val_mul])
+  change ∃ s : ℂ, HasDerivAt φ s 0
+  rw [show φ = fun t : ℝ => Complex.exp (s * t) from funext hs]
+  exact ⟨s, by simpa using ((hasDerivAt_id' (0 : ℝ)).ofReal_comp.const_mul s).cexp⟩
 
 end ScalarCharacter
 

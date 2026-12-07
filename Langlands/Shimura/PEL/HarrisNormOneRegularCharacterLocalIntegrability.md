@@ -1,0 +1,5 @@
+# Local integrability of Harris regular characters
+
+`HarrisNormOneRegularCharacterLocalIntegrabilityStatement` concerns a real representation \(P\) with central character \(\chi^{-1}\), a measure \(\mu\) on the norm-one group, and a regular character function \(\Theta\) for \(P,\mu,\chi\). It states that the restriction of \(\Theta\) to the norm-one group is locally integrable for \(\mu\).
+
+`harrisNormOneRegularCharacterLocallyIntegrable` derives this from the compact test integrability in `RealRepresentation.IsRegularCharacterFunction`. At a given point, one of the left invariant cutoffs has value one. Its restriction to the open neighbourhood where it exceeds \(1/2\) has bounded reciprocal. The central character is continuous on the real scalars by continuity of the representation. `TestFunction.ofNormOne` therefore extends the cutoff to a compact test with positive split-centre covariance. The product of that test and the character is integrable. Multiplication by the bounded reciprocal on the neighbourhood gives local integrability of the character there.

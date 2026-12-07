@@ -1,0 +1,9 @@
+# The compact Banach action of a complex standard module
+
+For each rank and list of complex characters, `ComplexStandardCompactBanach.Carrier` is the closure in the supremum norm of the restrictions of the smooth standard module to \(U(n)\). It is complete. Restriction gives the injective dense linear map `embed`. The monoid homomorphism `representation` acts by right translation on the image of this map. The theorem `complexStandardCompactBanachAction` proves joint continuity.
+
+The extension of a compact profile evaluates it at the phase-normalized unitary factor and multiplies by the scalar Gram expression of the shifted position exponents. The Iwasawa formula for `ComplexPrincipalSeriesExtension.extension` and the phase decomposition of the inducing character show that extension recovers every smooth standard vector from its restriction. Continuity of the Gram expression and its normalized coordinate functions gives joint continuity of scalar extension in the profile and group variable.
+
+For fixed \(g\), evaluating the extended profile at \(kg\) for \(k\in U(n)\) defines a linear operator on continuous profiles. Its operator norm is bounded by the supremum norm of the translated scalar multiplier. The operator preserves the smooth restriction range and thus its closure. The representation laws follow by agreement with right translation on the dense range. Joint continuity follows from the continuity of the uncurried scalar evaluation and compactness of \(U(n)\).
+
+The compact induced model comes from Bernstein–Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, arXiv:0812.1684v3, §8.1 (PDF p. 34), `bernstein-kroetz-2014-smooth-frechet-globalizations-arxiv-v3`, SHA-256 `f5f2e79d87532c9ac46389d7eb1606e0301eac0ba7c7972ab628e278e091ca3e`. The supremum norm closure and Gram-multiplier formulas implement this model using the Library's `ComplexPrincipalSeriesExtension`.

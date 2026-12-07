@@ -1,8 +1,8 @@
 # The standard compact subgroup for the standard parabolic family of `GL_n`
 
 The module `Langlands.Global.GeneralLinearStandardFamilyCompact` verifies, for the standard
-parabolic family `GeneralLinearStandardFamily.family F n` of `GL_n` over a number field `F`
-(module `Langlands.Global.GeneralLinearStandardParabolicFamily`), the three hypotheses on a
+parabolic family `GeneralLinearStandardFamily.family F n` of `GL_n` over a number field `F` in
+any universe (module `Langlands.Global.GeneralLinearStandardParabolicFamily`), the three hypotheses on a
 compact subgroup `K` of `GL_n(𝔸_F)` that general results about a `StandardParabolicFamily`
 use. An example is `exists_integral_compactHeightWavePacketGram` in
 `Langlands.Global.AdelicCompactHeightWavePacketGram`. For each standard parabolic `P` the

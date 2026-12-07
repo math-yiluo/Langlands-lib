@@ -2453,8 +2453,8 @@ on `G` and on `G⁰` agree.
   the weight-one character of `H⁰`, which the whole quotient fixes, and the quaternion
   generators anticommute on that multiplicity space, so no rescaling makes their actions
   commute. For `G` modulo `A_G` the `A_G`-character is needed too (the split-character
-  data, S1.5). None of this is proposed here. The Harris consumers use S6.1 and the separate count S10.2′, not
-  S6.1′.
+  data, S1.5). The Harris existence criterion uses S6.1, and the distinguished-place
+  lowest `K`-type and packet count use the connected parametrization of S6.1′.
 - S6.6 `DiscreteSeriesLowestKTypeStatement` (scope *inner type*, with the additional
   hypothesis that `⁰G` is connected, as in S6.1′). Let `π` be a discrete series of `⁰G`
   (irreducible, with `IsDiscreteSeries`, S6.5) with Harish-Chandra parameter `λ`
@@ -2480,26 +2480,31 @@ on `G` and on `G⁰` agree.
   Being linear, `M'` is the identity component of the real points of its Zariski
   closure, hence a quotient of `G₀` by a finite central subgroup, and its discrete
   series are discrete series of `G₀`.
-  Inputs: D4.1, D4.3, D7.1, S1.4, D1.8, S6.5, S6.1′. Source: Borel–Wallach 2000,
-  II.5.1–5.2, p. 40 (Proposition 5.2: `λ + ρ − 2ρ_k` is the lowest `K`-weight of the
-  class `ω_λ`, with multiplicity one, and every `K`-type has highest weight
-  `λ + ρ − 2ρ_k + Q`); they credit it to Schmid 1975 and Wallach 1976 (their references
-  [97] and [109]) and note that it also follows from Blattner's formula, proved by
-  Hecht–Schmid 1976 (their reference [57]). The three original articles are **missing**.
+  Inputs: D4.1, D4.3, D7.1, S1.4, D1.8, S6.5, S6.1′. Borel–Wallach 2000, II.5.1–5.2,
+  printed p. 40, state both clauses and credit Schmid 1975 and Wallach 1976. They also
+  cite Hecht–Schmid's proof of Blattner's formula.
+  *Proof in the literature.* Wallach 1988, Proposition 6.5.4, printed pp. 192–193, and
+  §6.7.6, pp. 200–201, prove the lowest type's multiplicity and compute the other
+  multiplicities for the constructed discrete series. In the notation of S6.6, a
+  nonzero multiplicity at highest weight `γ` requires a nonzero summand in the
+  Blattner formula. Thus `w(γ + ρ_k) = λ + ρ_n + Q_n` for some `w ∈ W_K` and sum
+  `Q_n` of positive noncompact roots. Compact dominance and integrality of
+  `γ + ρ_k` give `γ + ρ_k − w(γ + ρ_k)` as a sum of positive compact roots.
+  Adding these sums gives (b). Wallach's completeness theorem (§§8.7.1–8.7.4,
+  pp. 323–325) exhausts the irreducible square-integrable representations of `⁰G`,
+  so this proves (a) and (b) for every regular Harish-Chandra parameter in S6.1′.
+  The source is `wallach-1988-real-reductive-groups-i` in the shared literature.
   Specializations: `U`; `GU` through its multiplier-one group, as below.
 
-  *Harris matrix specialization.* At Library commit `01946711…` the directory
-  `Langlands/Representation/RealReductive/` contains only the module
-  `Langlands.Representation.RealReductive.Basic` (the structure of §1.1, its Cartan
-  involution and maximal compact subgroup). D4.1, D4.3, D7.1 and S6.1′ are not stated
-  there, nor the compact Cartan subgroup, the roots and the highest weights of `K`-types
-  in which S6.6 is phrased; stating them is not a small addition. The Library's
-  `HarrisPacketSummandCohomologyStatement` (module
+  *Harris matrix specialization.* At Library commit `40c613df847a417cc7e01b86fd5bcbbc81e806f1`
+  the directory `Langlands/Representation/RealReductive/` contains `Basic`, `LieAlgebra`,
+  `CartanDecomposition`, `MaximalCompactStatement`, `SplitComponent`, the instances
+  `GeneralLinear`, `Unitary` and `Similitude`, and the Harris lowest `K`-type statement
+  described below. The Library's `HarrisPacketSummandCohomologyStatement` (module
   `Langlands.Shimura.PEL.HarrisPacketCohomologyReduction`) is the Harris summand
   calculation of S10.2 (i)–(ii) behind §5.3: the cohomology of a summand vanishes
-  outside the middle degree and is one-dimensional in it. The lowest `K`-type enters its
-  proof through (ii). The specialization of S6.6 to the matrix unitary pair of the
-  Library is `HarrisDiscreteSeriesLowestKTypeStatement` —
+  outside the middle degree and is one-dimensional in it. Its lowest `K`-type input is
+  `HarrisDiscreteSeriesLowestKTypeStatement` —
   `Bridge.HarrisDiscreteSeriesLowestKTypeStatement`. Its hypotheses are those of
   `HarrisPacketSummandCohomologyStatement`: an irreducible coefficient `ξ`, a packet
   member `P` (`IsPacketMember`) and a subspace `S` of its `K_∞`-finite vectors, stable
@@ -2514,14 +2519,37 @@ on `G` and on `G⁰` agree.
   positive on `c` form a line; and (b) for every diagonal weight `μ`, every nonzero
   vector of `S` of weight `μ` annihilated by the compact root vectors positive on `c`
   has `μ − ν − 2ρ_n(c)` in `ℕΦ⁺(c)`, the monoid of sums of roots positive on `c`.
-  It is S6.6 applied to the connected multiplier-one realization of `S`: the closure of
-  `S` is a discrete series of the multiplier-one group, a product of `U(n − 1, 1)` and
-  compact unitary groups, with the infinitesimal character of `ξ^∨`, so `λ = ν + ρ` and
-  the lowest weight `λ + ρ − 2ρ_k` is `ν + 2ρ_n`; the pair inclusion identifies the
-  compact Cartan subalgebra of that group with the diagonal and its compact root spaces
-  with the off-diagonal matrix units in `harrisUnitaryCompactLie`. Deriving it from S6.6
-  in Lean uses D4.1, D4.3, D7.1, S6.1′ and S1.9. Inputs: the Library declarations named
-  here.
+
+  Between S6.6 and the product statement is the one-place
+  `HarrisDistinguishedDiscreteSeriesLowestKTypeStatement` for the
+  `(𝔤𝔩_n(ℂ), U(n − 1) × U(1))`-factor of `S` at the distinguished place. Take a
+  continuous irreducible admissible unitary representation of `U(n − 1, 1)` with
+  square-integrable compact-finite matrix coefficients, and its Harish-Chandra module
+  with the infinitesimal character of an irreducible finite-dimensional coefficient
+  module `F` at that place. Its conclusion uses the diagonal weights and the matrix
+  units `E_ab` of the product statement, with compact Lie algebra the diagonal
+  blocks of sizes `n − 1` and `1`. There is an injective integral grading `c` such
+  that, for the corresponding highest weight `ν` of `F`, the compact highest weight
+  space of weight `ν + 2ρ_n(c)` has dimension one. Every compact highest weight
+  differs from this weight by a sum of the roots `e_a − e_b` with `c a > c b`. In the
+  bridge from S6.6, choose `c` with the strict order of the coordinates of the
+  regular Harish-Chandra parameter `λ`. Then `λ = ν + ρ`, where `ρ` is half the sum
+  of these positive roots. The bridge uses D4.1 and D4.3 for admissibility and the
+  Harish-Chandra module, D7.1 and S1.9 for square integrability on the
+  multiplier-one group, S6.1′ for `λ`, and the `U(p,q)` instance of §4
+  for the diagonal Cartan and its compact root spaces.
+
+  The product reduction uses the realization `harrisSummandAction` on the Hilbert
+  closure of `S`. It factors this representation of the multiplier-one group into
+  the distinguished factor and irreducible finite-dimensional representations of
+  the compact `U(n)` factors. The packet hypotheses give the local infinitesimal
+  characters of the factors of `ξ^∨`. Square integrability descends to the
+  distinguished factor by factoring a matrix coefficient and integrating over
+  the compact factors. At a compact place the full Lie algebra is compact, so
+  `ρ_n = 0`, and highest weight theory gives the highest weight `ν` corresponding
+  to the infinitesimal character and a one-dimensional highest weight space.
+  Tensoring the local highest weight spaces gives the product line, and the
+  local root-sum formulas give the product root-sum formula place by place.
 - S6.7 `DiscreteSeriesCoefficientDecayStatement` (scope *inner type*): let `π` be a
   discrete series of `G` modulo `A_G` and `v, w` `K`-finite vectors. For every `r ≥ 0`
   there is `c_r` with `|⟨π(g)v, w⟩| ≤ c_r Ξ(g) (1 + σ(g))^{-r}` for all `g ∈ ⁰G`. Here
@@ -3843,8 +3871,9 @@ from S13.1–S13.4.
   its left coset space with `Langlands.QuotientIntegration.IsCompatible` for `μ`, `μ_γ`,
   `ν` (module `Langlands.Analysis.Local.QuotientMeasure`), and the orbital integral of
   `f : ⁰G → ℂ` is the Library's `Langlands.TraceFormula.orbitalIntegral γ ν f` (module
-  `Langlands.TraceFormula.TwistedOrbital`), `∫ f(x⁻¹γx) dν(ẋ)`. All of this is made for
-  every semisimple `γ`, regular or not; no normalization of `μ_γ` is built in. Inputs:
+  `Langlands.TraceFormula.TwistedOrbital`), `∫ f(x⁻¹γx) dν(ẋ)`. The measure data and the
+  total Bochner integral are defined for every `γ ∈ ⁰G`, with the scale of `μ_γ` supplied
+  as part of the data. Inputs:
   D1.1, D1.6, Library `Langlands.TraceFormula.orbitalIntegral`, `twistedOrbitFunction`,
   `Langlands.QuotientIntegration.IsCompatible`. Source: Harish-Chandra 1966, Theorem 6,
   p. 32 (for semisimple `γ` and `f ∈ 𝒞(G)` the integral over `G/G_γ` converges), and
@@ -5341,7 +5370,7 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   (the partial order on conjugacy classes of Cartan subgroups by inclusion of their
   split tori), for WP14.
 
-Sources needed and not readable in the shared literature (**missing**):
+Original sources for S6.6 unavailable in the shared literature:
 
 - W. Schmid, *Some properties of square-integrable representations of semi-simple Lie
   groups*, Ann. of Math. 102 (1975), 535–564 (reference [97] of Borel–Wallach 2000) —
@@ -5351,6 +5380,8 @@ Sources needed and not readable in the shared literature (**missing**):
   2000) — for S6.6.
 - H. Hecht and W. Schmid, *A proof of Blattner's conjecture*, Invent. Math. 31 (1976),
   129–154 (reference [57] of Borel–Wallach 2000) — for S6.6.
+
+Sources needed and not readable in the shared literature (**missing**):
 
 - D. Vogan, *The algebraic structure of the representations of semi-simple Lie groups
   II*, unpublished notes, Proposition 6.6.7 — the reference of Clozel–Delorme 1990,

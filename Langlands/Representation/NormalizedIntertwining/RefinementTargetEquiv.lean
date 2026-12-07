@@ -1,3 +1,4 @@
+import Langlands.Representation.NormalizedIntertwining.RefinedPermutationTransport
 import Langlands.Representation.NormalizedIntertwining.RefinementCompactChart
 import Langlands.Representation.NormalizedIntertwining.RefinementWeyl
 
@@ -75,32 +76,6 @@ local notation "Sσ" => permutedRefinement B S σ
 local notation "D" => B.flatten S
 local notation "τ" => refinedPermutation B S σ
 
-private def unpermuteInnerIndex (q : (i : Fin B.length) × Fin (S (σ⁻¹ i)).length) :
-    (i : Fin B.length) × Fin (S i).length :=
-  ⟨σ⁻¹ q.1, q.2⟩
-
-private theorem permutedFlatten_length :
-    ((Bσ).flatten Sσ).length = (B.flatten S).length :=
-  (congrArg BlockShape.length (permutedShape_flatten B S σ)).trans rfl
-
-private theorem permutedFlatten_index_match (k : Fin ((Bσ).flatten Sσ).length) :
-    (B.flattenBlockEquiv S).symm
-      ((τ).symm (Fin.cast (permutedFlatten_length B S σ) k)) =
-      unpermuteInnerIndex B S σ (((Bσ).flattenBlockEquiv Sσ).symm k) := by
-  obtain ⟨q, rfl⟩ := ((Bσ).flattenBlockEquiv Sσ).surjective k
-  have hq : Fin.cast (permutedFlatten_length B S σ) ((Bσ).flattenBlockEquiv Sσ q) =
-      permutedFlattenBlockEquiv B S σ q :=
-    Fin.ext (permutedFlattenBlockEquiv_val B S σ q).symm
-  calc
-    _ = (B.flattenBlockEquiv S).symm ((τ).symm (permutedFlattenBlockEquiv B S σ q)) :=
-      congrArg (fun z => (B.flattenBlockEquiv S).symm ((τ).symm z)) hq
-    _ = (B.flattenBlockEquiv S).symm (B.flattenBlockEquiv S ⟨σ⁻¹ q.1, q.2⟩) :=
-      congrArg (B.flattenBlockEquiv S).symm ((τ).symm_apply_apply _)
-    _ = unpermuteInnerIndex B S σ q :=
-      (B.flattenBlockEquiv S).symm_apply_apply _
-    _ = _ := (congrArg (unpermuteInnerIndex B S σ)
-      (((Bσ).flattenBlockEquiv Sσ).symm_apply_apply q)).symm
-
 variable (π : Blocks.{uF, max uF uV} T B) (δ : ∀ i, Blocks.{uF, uV} T (S i))
   (v : ∀ i, Fin (S i).length → ℝ)
 
@@ -108,33 +83,13 @@ local notation "δσ" => (fun i => δ (σ⁻¹ i))
 local notation "vσ" => (fun i => v (σ⁻¹ i))
 local notation "δD" => Parabolic.flattenedSmoothFamily F T B S δ
 
-private theorem permutedFlatten_family_heq :
-    HEq (Parabolic.flattenedSmoothFamily F T Bσ Sσ δσ)
-      (permutedBlocks τ δD) := by
-  apply blockFamily_heq T (permutedShape_flatten B S σ)
-  intro k
-  let C (r : (i : Fin B.length) × Fin (S i).length) := δ r.1 r.2
-  have hC (r r' : (i : Fin B.length) × Fin (S i).length) (h : r = r') :
-      HEq (C r) (C r') := by
-    cases h
-    rfl
-  exact hC _ _ (permutedFlatten_index_match B S σ k).symm
-
-private theorem permutedFlatten_parameter_heq (s : Fin B.length → ℂ) :
-    HEq (refinedParameter Bσ Sσ vσ (permutedParameter σ s))
-      (permutedParameter τ (refinedParameter B S v s)) := by
-  apply parameter_heq (permutedShape_flatten B S σ)
-  intro k
-  let z (r : (i : Fin B.length) × Fin (S i).length) : ℂ := s r.1 + (v r.1 r.2 : ℂ)
-  exact congrArg z (permutedFlatten_index_match B S σ k).symm
-
 set_option maxHeartbeats 1000000 in
 private theorem permutedFlatten_coefficient_reindex :
     let V := fun i j => (δ i j : Type uV)
     let Vσ := fun i j => V (σ⁻¹ i) j
     ∀ x : PiTensorProduct ℂ (fun i => PiTensorProduct ℂ (V i)),
       transportCoefficient T (permutedShape_flatten B S σ)
-        (permutedFlatten_family_heq T B S σ δ)
+        (permutedFlatten_family_heq B S σ T δ)
         (Parabolic.flattenCoefficientTensor Bσ Sσ Vσ
           (PiTensorProduct.reindex ℂ (fun i => PiTensorProduct ℂ (V i)) σ x)) =
       PiTensorProduct.reindex ℂ (fun k => (δD k : Type uV)) τ
@@ -143,7 +98,7 @@ private theorem permutedFlatten_coefficient_reindex :
   let A := Parabolic.flattenCoefficientTensor B S V
   let C := Parabolic.flattenCoefficientTensor Bσ Sσ Vσ
   let L := transportCoefficient T (permutedShape_flatten B S σ)
-    (permutedFlatten_family_heq T B S σ δ)
+    (permutedFlatten_family_heq B S σ T δ)
   let Q := PiTensorProduct.reindex ℂ (fun i => PiTensorProduct ℂ (V i)) σ
   let M := PiTensorProduct.reindex ℂ (fun k => (δD k : Type uV)) τ
   let R := FiniteTensor.sigmaRegroupLinearEquiv ℂ (fun i => Fin (S i).length)
@@ -165,7 +120,7 @@ private theorem permutedFlatten_coefficient_reindex :
     (fun k => x ((B.flattenBlockEquiv S).symm k))
   refine (congrArg L hC).trans (?_ : _ = M _)
   refine (transportCoefficient_tprod T (permutedShape_flatten B S σ)
-    (permutedFlatten_family_heq T B S σ δ) _ _ ?_).trans hM.symm
+    (permutedFlatten_family_heq B S σ T δ) _ _ ?_).trans hM.symm
   intro k
   have hx {i j : (i : Fin B.length) × Fin (S i).length} (h : i = j) :
       HEq (x i) (x j) := by
@@ -186,7 +141,7 @@ def refinementTargetEquiv (s : Fin B.length → ℂ) :
     (refinementSourceEquiv T Bσ Sσ (permutedBlocks σ π) δσ vσ
       (permutedParameter σ s) (fun i => e (σ⁻¹ i))).trans
       (transportInduced T (permutedShape_flatten B S σ)
-        (permutedFlatten_family_heq T B S σ δ) (permutedFlatten_parameter_heq B S σ v s))
+        (permutedFlatten_family_heq B S σ T δ) (permutedFlatten_parameter_heq B S σ v s))
 
 /-- The parameter-independent coefficient map for the target equivalence. -/
 def refinementTargetCoefficientEval :
@@ -197,7 +152,7 @@ def refinementTargetCoefficientEval :
   letI := T.topology
   fun e =>
     (transportCoefficient T (permutedShape_flatten B S σ)
-        (permutedFlatten_family_heq T B S σ δ)).toLinearMap.comp
+        (permutedFlatten_family_heq B S σ T δ)).toLinearMap.comp
       (refinementCoefficientEval T Bσ Sσ (permutedBlocks σ π) δσ vσ (fun i => e (σ⁻¹ i)))
 
 set_option maxHeartbeats 1000000 in
@@ -219,7 +174,7 @@ theorem refinementTargetCoefficientEval_reindex :
   let A := Parabolic.flattenCoefficientTensor B S V
   let C := Parabolic.flattenCoefficientTensor Bσ Sσ (fun i => V (σ⁻¹ i))
   let L := transportCoefficient T (permutedShape_flatten B S σ)
-    (permutedFlatten_family_heq T B S σ δ)
+    (permutedFlatten_family_heq B S σ T δ)
   let Q := PiTensorProduct.reindex ℂ (fun i => PiTensorProduct ℂ (V i)) σ
   let E := blockRefinementEval T B S π δ v e
   let Eσ := blockRefinementEval T Bσ Sσ (permutedBlocks σ π) δσ vσ (fun i => e (σ⁻¹ i))
@@ -243,9 +198,9 @@ theorem refinementTargetEquiv_eval (s : Fin B.length → ℂ) :
   let Y := refinementSourceEquiv T Bσ Sσ (permutedBlocks σ π) δσ vσ
     (permutedParameter σ s) (fun i => e (σ⁻¹ i)) f
   let L := transportCoefficient T (permutedShape_flatten B S σ)
-    (permutedFlatten_family_heq T B S σ δ)
+    (permutedFlatten_family_heq B S σ T δ)
   exact (transportInduced_eval T (permutedShape_flatten B S σ)
-    (permutedFlatten_family_heq T B S σ δ) (permutedFlatten_parameter_heq B S σ v s) Y g).trans
+    (permutedFlatten_family_heq B S σ T δ) (permutedFlatten_parameter_heq B S σ v s) Y g).trans
       (congrArg L (refinementSourceEquiv_eval T Bσ Sσ (permutedBlocks σ π) δσ vσ
         (permutedParameter σ s) (fun i => e (σ⁻¹ i)) f g))
 

@@ -1,3 +1,4 @@
+import Langlands.Representation.Category.SubquotientLengthTwo
 import Langlands.Representation.Classification.LanglandsSubrepresentationStatement
 import Langlands.Representation.Classification.SegmentHeadProductContragredient
 import Langlands.Representation.Classification.MultisegmentConstituentContragredientProof
@@ -75,9 +76,8 @@ theorem dual_dual_segments_list {n : ℕ} (d : T.SegmentProductDatum.{uV, uF} n)
 /-- Embeddings transport along an isomorphism of the target. -/
 theorem isSubrepresentation_of_iso_right {H : Type*} [Group H] [TopologicalSpace H]
     {A B C : SmoothRep ℂ H} (f : SmoothRep.IsSubrepresentation A B) (e : B ≅ C) :
-    SmoothRep.IsSubrepresentation A C := by
-  obtain ⟨f, hf⟩ := f
-  exact ⟨f ≫ e.hom, (SmoothRep.equivOfIso e).injective.comp hf⟩
+    SmoothRep.IsSubrepresentation A C :=
+  f.of_iso_right e
 
 /-- Embeddings transport along an isomorphism of the source. -/
 theorem isSubrepresentation_of_iso_left {H : Type*} [Group H] [TopologicalSpace H]

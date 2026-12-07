@@ -1,3 +1,4 @@
+import Langlands.Representation.Category.SubrepresentationTransitivity
 import Langlands.Representation.Classification.MoeglinWaldspurgerDerivativeData
 import Langlands.Representation.Classification.SupercuspidalSupport
 import Langlands.Representation.Induction.BinaryProductSubquotients
@@ -17,7 +18,7 @@ noncomputable section
 
 namespace Langlands.MoeglinWaldspurger.Derivation
 
-open CategoryTheory PadicField.TopologicalData
+open _root_.CategoryTheory PadicField.TopologicalData
 open Langlands.Classification.LeftCuspidalDerivative Aubert.SegmentPolynomialSurjectivity
 
 universe uF uV
@@ -28,10 +29,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G]
 
 theorem isSubrepresentation_trans {A B C : SmoothRep.{0, _, _} ℂ G}
     (h₁ : SmoothRep.IsSubrepresentation A B) (h₂ : SmoothRep.IsSubrepresentation B C) :
-    SmoothRep.IsSubrepresentation A C := by
-  obtain ⟨f, hf⟩ := h₁
-  obtain ⟨g, hg⟩ := h₂
-  exact ⟨f ≫ g, fun u v huv => hf (hg huv)⟩
+    SmoothRep.IsSubrepresentation A C :=
+  h₁.trans h₂
 
 theorem isSubrepresentation_of_iso_left {A A' B : SmoothRep.{0, _, _} ℂ G}
     (e : A ≅ A') (h : SmoothRep.IsSubrepresentation A B) :

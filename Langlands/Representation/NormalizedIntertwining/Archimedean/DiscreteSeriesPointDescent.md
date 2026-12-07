@@ -1,0 +1,9 @@
+# Composition through the segment embedding
+
+In the proof of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)* (1989), Lemma I.8, p. 634, the operator before reversal is obtained by composing the reversal with the operator on the image of the reversal. The composition uses the realization of this image as an induced module.
+
+`MeromorphicFamily.precompFixedChart` precomposes a numerator with an intertwiner family given by a fixed map of compact charts. The compact numerator is precomposed with that fixed map, and the denominator is the original denominator.
+
+`exists_regular_composition_through_embedding` implements the composition for two presentations and an injective intertwiner family with a fixed compact-chart map. A linear left inverse on one compact picture gives a lift at every parameter by changing exponents. When the first numerator takes values in the image of the embedding, the lift is a group and Lie algebra intertwiner by injectivity. On each compact input the first numerator lies in a fixed finite-dimensional space. Interpolation there expresses the composite chart evaluations as finite sums of products of entire functions. The resulting denominator is the product of the original denominators, which is nonzero at their common regular point.
+
+`restrictedHolomorphicAt_of_composition_through_embedding` obtains the required numerator range by comparing two restricted presentations using the cocycle with the identity. At any parameter a regular presentation of the first arrow exists, and the cleared identity puts the numerator in the image of that regular value. After composition through the embedding, the cocycle and the defining comparison for the operator on the coarse source identify the composite with the original product presentation. The identity theorem cancels the denominators used in this comparison. The composite is then a regular presentation of the restricted product.

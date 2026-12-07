@@ -53,7 +53,7 @@ private theorem mul_titsSign_entry {n : ℕ} (w : Equiv.Perm (Fin n))
   exact Matrix.mul_diagonal _ _ _ _
 
 variable (F) in
-private theorem titsSign_inv {n : ℕ} (w : Equiv.Perm (Fin n)) :
+theorem titsSign_inv' {n : ℕ} (w : Equiv.Perm (Fin n)) :
     (titsSign F w)⁻¹ = titsSign F w :=
   Units.ext rfl
 
@@ -62,11 +62,11 @@ private theorem titsSign_conj_entry {n : ℕ} (w : Equiv.Perm (Fin n))
     (g : GeneralLinear n F) (i j : Fin n) :
     (titsSign F w * g * (titsSign F w)⁻¹) i j =
       (-1 : F) ^ (titsExponent w i + titsExponent w j) * g i j := by
-  rw [titsSign_inv F, mul_titsSign_entry F, titsSign_mul_entry F, pow_add]
+  rw [titsSign_inv' F, mul_titsSign_entry F, titsSign_mul_entry F, pow_add]
   ring
 
 variable (F) in
-private theorem titsLift_mul_of_length_additive {n : ℕ} {x y : Equiv.Perm (Fin n)}
+theorem titsLift_mul_of_length_additive {n : ℕ} {x y : Equiv.Perm (Fin n)}
     (h : permutationInversionCount n (x * y) =
       permutationInversionCount n x + permutationInversionCount n y) :
     titsLift F (x * y) = titsLift F x * titsLift F y := by

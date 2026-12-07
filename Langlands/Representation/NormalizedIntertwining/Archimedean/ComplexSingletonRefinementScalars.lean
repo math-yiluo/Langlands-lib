@@ -19,7 +19,7 @@ private theorem indexEquiv_symm_index (i : Fin B.length) (a : Fin (B.size i)) :
     B.indexEquiv.symm (B.index i a) = ⟨i, a⟩ :=
   B.indexEquiv.symm_apply_apply ⟨i, a⟩
 
-private theorem lt_of_coordinateBlock_lt {p q : Fin N}
+theorem lt_of_coordinateBlock_lt {p q : Fin N}
     (h : B.coordinateBlock p < B.coordinateBlock q) : p < q := by
   obtain ⟨⟨i, a⟩, rfl⟩ := B.indexEquiv.surjective p
   obtain ⟨⟨j, b⟩, rfl⟩ := B.indexEquiv.surjective q

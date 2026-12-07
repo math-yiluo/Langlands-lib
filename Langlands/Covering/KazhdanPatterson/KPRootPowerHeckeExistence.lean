@@ -187,15 +187,6 @@ theorem continuous_kpCorootMatrix (i j : Fin r) :
   simp only [← map_inv]
   exact h1.comp continuous_inv
 
-/-- The rational diagonal matrices map to the adelic diagonal matrices of the principal ideles. -/
-theorem rational_diagonalMatrixUnits (d : Fin r → Kˣ) :
-    AdelicGL.rational K r (GroupScheme.GeneralLinear.diagonalMatrixUnits K d) =
-      GroupScheme.GeneralLinear.diagonalMatrixUnits (AdeleRing (𝓞 K) K)
-        (fun k => diagonalUnits K (d k)) := by
-  ext k l
-  simp [AdelicGL.rational, Matrix.diagonal_apply]
-  split_ifs <;> simp
-
 end Coroot
 
 section Cover
@@ -207,13 +198,6 @@ variable {K : Type u} [Field K] [NumberField K] {n : ℕ} [NeZero n] {r : ℕ} {
 
 local notation "E" => D.cocycle.Extension
 local notation "p" => kpNumberFieldAdelicProjection D
-
-/-- The kernel of the projection of the adelic cover is central: the subgroup form of
-`kpNumberFieldAdelicProjection_ker_commute`. -/
-theorem kpNumberFieldAdelicProjection_ker_le_center :
-    (kpNumberFieldAdelicProjection D).ker ≤ Subgroup.center E := fun z hz =>
-  Subgroup.mem_center_iff.mpr fun g =>
-    (kpNumberFieldAdelicProjection_ker_commute D z (MonoidHom.mem_ker.mp hz) g).symm
 
 /-- Commutators of lifts depend only on the projections. -/
 theorem kpNumberFieldAdelic_commutatorElement_eq {x x' y y' : E} (hx : p x = p x')

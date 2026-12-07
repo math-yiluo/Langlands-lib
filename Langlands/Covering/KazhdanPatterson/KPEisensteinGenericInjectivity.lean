@@ -1,3 +1,4 @@
+import Langlands.Covering.GenuineBorelFlatTorusLaw
 import Langlands.Covering.KazhdanPatterson.KPEisensteinTwist
 import Langlands.Covering.KazhdanPatterson.KPEisensteinWeylRegularity
 
@@ -20,25 +21,8 @@ coordinatewise. -/
 theorem IsBorelIwasawaDiagonal.mul_left {a g : AdelicGL K r} {s t : Fin r → Ideles K}
     (ha : a ∈ upperTriangularSubgroup r (Adeles K))
     (hs : ∀ i, (a : Matrix (Fin r) (Fin r) (Adeles K)) i i = (s i : Adeles K))
-    (ht : IsBorelIwasawaDiagonal g t) : IsBorelIwasawaDiagonal (a * g) (s * t) := by
-  obtain ⟨β, κ, ⟨hg, hβ, hκ⟩, hdiag⟩ := ht
-  refine ⟨a * β, κ, ⟨?_, Subgroup.mul_mem _ ha hβ, hκ⟩, fun i => ?_⟩
-  · rw [hg, mul_assoc]
-  · change ((a : Matrix (Fin r) (Fin r) (Adeles K)) * β.val) i i = (s i : Adeles K) * t i
-    rw [diag_mul_of_isUpperTriangular ha hβ, hs, hdiag]
-
-private theorem borelHeightCharacter_mul (ν : Fin r → ℂ) (s t : Fin r → Ideles K) :
-    borelHeightCharacter ν (s * t) = borelHeightCharacter ν s * borelHeightCharacter ν t := by
-  simp only [borelHeightCharacter, Pi.mul_apply, map_mul, Units.val_mul,
-    NNReal.coe_mul, Complex.ofReal_mul, ← Finset.prod_mul_distrib]
-  exact Finset.prod_congr rfl fun i _ =>
-    Complex.mul_cpow_ofReal_nonneg (IdeleAbsoluteValue.full_pos K (s i)).le
-      (IdeleAbsoluteValue.full_pos K (t i)).le (ν i)
-
-private theorem borelHeightCharacter_ne_zero (ν : Fin r → ℂ) (t : Fin r → Ideles K) :
-    borelHeightCharacter ν t ≠ 0 := by
-  rw [borelHeightCharacter_eq_exp_sum]
-  exact Complex.exp_ne_zero _
+    (ht : IsBorelIwasawaDiagonal g t) : IsBorelIwasawaDiagonal (a * g) (s * t) :=
+  ht.upperTriangular_mul ha hs
 
 end Langlands.Covering.GenuineAutomorphic
 

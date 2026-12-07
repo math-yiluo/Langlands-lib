@@ -15,6 +15,8 @@ results stated for a `StandardParabolicFamily`. -/
 
 noncomputable section
 
+universe u
+
 open CategoryTheory AlgebraicGeometry NumberField IsDedekindDomain
 open scoped CategoryTheory.MonObj Matrix
 
@@ -26,11 +28,11 @@ namespace Langlands.Global.GeneralLinearStandardFamily
 open Langlands.GroupScheme AdelicGroupPoints GeneralLinearGroupPoints PrimitiveAdelicHeight
 open Langlands.GeneralLinear (BlockShape)
 
-private local instance standardFamilyCompactIsAffine (F : Type) [Field F] (n : ℕ) :
+private local instance standardFamilyCompactIsAffine (F : Type u) [Field F] (n : ℕ) :
     IsAffine (GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingCat.of F)).X.left :=
   GroupScheme.GeneralLinear.isAffine_groupScheme (Fin n) (CommRingCat.of F)
 
-private local instance standardFamilyCompactLocallyOfFiniteType (F : Type) [Field F] (n : ℕ) :
+private local instance standardFamilyCompactLocallyOfFiniteType (F : Type u) [Field F] (n : ℕ) :
     LocallyOfFiniteType
       (GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingCat.of F)).X.hom :=
   have := IsConnectedReductive.smooth (isConnectedReductive_generalLinear F (Fin n))
@@ -38,7 +40,7 @@ private local instance standardFamilyCompactLocallyOfFiniteType (F : Type) [Fiel
 
 section Indices
 
-variable (F : Type) [Field F] [NumberField F] (n : ℕ)
+variable (F : Type u) [Field F] [NumberField F] (n : ℕ)
 
 omit [NumberField F] in
 /-- Every standard index of the family is the index of a block shape. -/
@@ -59,7 +61,7 @@ end Indices
 
 section BlockCompact
 
-variable (F : Type) [Field F] [NumberField F] {n : ℕ} (B : BlockShape n)
+variable (F : Type u) [Field F] [NumberField F] {n : ℕ} (B : BlockShape n)
 
 omit [NumberField F] in
 private theorem leviEmbedding_apply_mem {R : Type*} [CommRing R] (S : Set R) (h0 : (0 : R) ∈ S)
@@ -195,7 +197,7 @@ end BlockCompact
 
 section Family
 
-variable (F : Type) [Field F] [NumberField F] (n : ℕ)
+variable (F : Type u) [Field F] [NumberField F] (n : ℕ)
 
 local notation "GLG" => GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingCat.of F)
 local notation "K" => AdelicBlockEisensteinGeometry.standardCompactPoints F n

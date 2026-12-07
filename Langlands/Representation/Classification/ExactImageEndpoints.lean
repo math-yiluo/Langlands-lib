@@ -24,7 +24,7 @@ private theorem simpleMultiplicityOne (hE : E.IsIrreducible)
   exact (irreducibleMultiplicity.2 ℂ G E.obj D.obj hE 1).mpr
     (Or.inl ⟨⟨equivOfIso f⟩, rfl⟩)
 
-private theorem isIrreducibleSocle_of_multiplicity
+theorem isIrreducibleSocle_of_multiplicity
     (hD : D.IsIrreducible) (j : D ⟶ A) (hj : Function.Injective (hom j))
     (hA : HasJordanHolderMultiplicity A.obj D.obj 1)
     (hiso : ∀ E : SmoothRep.{0, uG, uV} ℂ G, E.IsIrreducible →
@@ -38,7 +38,7 @@ private theorem isIrreducibleSocle_of_multiplicity
   exact ⟨hD, hom j, hj, fun W _ _ ρ hρ f hf =>
     (huniq W ρ hρ f hf).trans (huniq D D.representation hD (hom j) hj).symm⟩
 
-private theorem isIrreducibleHead_of_multiplicity
+theorem isIrreducibleHead_of_multiplicity
     (hE : E.IsIrreducible) (q : B ⟶ E) (hq : Function.Surjective (hom q))
     (hB : HasJordanHolderMultiplicity B.obj D.obj 1)
     (hiso : ∀ W : SmoothRep.{0, uG, uV} ℂ G, W.IsIrreducible →

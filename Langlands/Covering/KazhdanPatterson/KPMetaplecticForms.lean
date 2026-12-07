@@ -1,3 +1,4 @@
+import Langlands.GroupScheme.Rational.GeneralLinearCharacterMatrices
 import Langlands.Covering.KazhdanPatterson.KPNumberFieldAdelicGL
 import Langlands.Covering.GenuineUnipotentLifts
 import Langlands.Covering.GenuineCuspForms
@@ -38,11 +39,27 @@ variable {K : Type u} [Field K] [NumberField K] {n : ℕ} [NeZero n] {r : ℕ} {
   (D : RestrictedProductCocycleData (adelicTameLinearLevel (kpNumberFieldIntegralRings (K := K))
     (kpNumberFieldTamePlaces (K := K) n) r) A)
 
+/-- The rational diagonal matrices map to the adelic diagonal matrices of the principal ideles. -/
+theorem rational_diagonalMatrixUnits (d : Fin r → Kˣ) :
+    AdelicGL.rational K r (GroupScheme.GeneralLinear.diagonalMatrixUnits K d) =
+      GroupScheme.GeneralLinear.diagonalMatrixUnits (Adeles K)
+        (fun k => diagonalUnits K (d k)) := by
+  ext k l
+  simp [AdelicGL.rational, Matrix.diagonal_apply]
+  split_ifs <;> simp
+
 /-- The kernel of the projection to `GL_r(𝔸_K)` is central. -/
 theorem kpNumberFieldAdelicProjection_ker_commute (x : D.cocycle.Extension)
     (hx : kpNumberFieldAdelicProjection D x = 1) (y : D.cocycle.Extension) : x * y = y * x := by
   rw [(kpNumberFieldAdelicProjection_eq_one_iff D x).mp hx]
   exact (Subgroup.mem_center_iff.mp (CentralTwoCocycle.inl_mem_center D.cocycle x.left) y).symm
+
+/-- The kernel of the projection of the adelic cover is central: the subgroup form of
+`kpNumberFieldAdelicProjection_ker_commute`. -/
+theorem kpNumberFieldAdelicProjection_ker_le_center :
+    (kpNumberFieldAdelicProjection D).ker ≤ Subgroup.center D.cocycle.Extension := fun z hz =>
+  Subgroup.mem_center_iff.mpr fun g =>
+    (kpNumberFieldAdelicProjection_ker_commute D z (MonoidHom.mem_ker.mp hz) g).symm
 
 /-- The kernel of the projection to `GL_r(𝔸_K)` is killed by `n` when the coefficients are. -/
 theorem kpNumberFieldAdelicProjection_ker_pow (hA : ∀ a : A, a ^ n = 1) (x : D.cocycle.Extension)

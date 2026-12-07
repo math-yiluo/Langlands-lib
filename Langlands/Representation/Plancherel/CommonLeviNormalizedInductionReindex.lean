@@ -41,12 +41,6 @@ private theorem subgroupCongrContinuous_symm_coe {X : Type*} [Group X] [Topologi
     (((RepresentedParabolic.subgroupCongrContinuous h).symm x : H) : X) = x :=
   rfl
 
-private def pullbackEquivOfEq {M N : Type u} [Group M] [TopologicalSpace M] [Group N]
-    [TopologicalSpace N] {f g : N ≃ₜ* M} (h : f = g) (A : SmoothRep.{0, u, uV} ℂ M) :
-    (SmoothRep.pullback f A).representation.Equiv (SmoothRep.pullback g A).representation := by
-  subst h
-  exact Representation.Equiv.refl _
-
 set_option maxHeartbeats 400000 in
 /-- The two Levi anchors of a fixed parabolic give equivalent normalized
 inductions under the literal identity of their Levi point subgroups. -/
@@ -66,6 +60,6 @@ def commonLeviNormalizedInductionReindex :
     rw [ContinuousMulEquiv.apply_symm_apply] at h2
     exact (subgroupCongrContinuous_symm_coe e m).trans h2
   exact (normalizedInductionSubgroupCongrEquiv (commonDecomposition χ ψ hψ) hU d' hU rfl e rfl
-    A).trans (normalizedInductionEquivOfEquiv d' hU (pullbackEquivOfEq hf A))
+    A).trans (normalizedInductionEquivOfEquiv d' hU (SmoothRep.pullbackEquivOfEq _ _ hf A))
 
 end Langlands.Plancherel.StandardIntertwining

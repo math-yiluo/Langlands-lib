@@ -33,27 +33,6 @@ section ScalarCharacter
 variable {A : Type w} [Ring A] [Algebra ℚ A] [Module.Finite ℚ A]
   (σ : AlgebraInvolution ℚ A)
 
-private theorem exists_hasDerivAt_positiveScalarCharacter
-    (χ : Subgroup.center (σ.Points ℝ) →* ℂˣ) (hχ : Continuous χ) :
-    ∃ s : ℂ, HasDerivAt (fun t => (χ (scalarCentral σ (positiveRealScalarExp t).val) : ℂ)) s 0 := by
-  let ψ := positiveScalarCharacter σ χ
-  have hexp : Continuous positiveRealScalarExp := by
-    apply Continuous.subtype_mk
-    rw [Units.continuous_iff]
-    exact ⟨Real.continuous_exp, Real.continuous_exp.inv₀ Real.exp_ne_zero⟩
-  have hadd (t u : ℝ) : positiveRealScalarExp (t + u) =
-      positiveRealScalarExp t * positiveRealScalarExp u :=
-    Subtype.ext (Units.ext (Real.exp_add t u))
-  let φ (t : ℝ) : ℂ := ψ (positiveRealScalarExp t)
-  have hφ : Continuous φ :=
-    Units.continuous_val.comp ((continuous_positiveScalarCharacter σ hχ).comp hexp)
-  obtain ⟨s, hs⟩ := ContinuousCharacterReal.exists_eq_exp hφ
-    (by simp only [φ, positiveRealScalarExp_zero, _root_.map_one, Units.val_one])
-    (fun t u => by simp only [φ, hadd, _root_.map_mul, Units.val_mul])
-  change ∃ s : ℂ, HasDerivAt φ s 0
-  rw [show φ = fun t : ℝ => Complex.exp (s * t) from funext hs]
-  exact ⟨s, by simpa using ((hasDerivAt_id' (0 : ℝ)).ofReal_comp.const_mul s).cexp⟩
-
 end ScalarCharacter
 
 /-- Changing the model of one action by a linear equivalence preserves a common
@@ -199,7 +178,7 @@ private theorem restrictNormOne_isPacketMember
     exact (hasDualInfinitesimalCharacter_iff_normOne_of_centralCharacter D C ρ χ P hirr
       hχ hP.2.1).mp hP.2.2
 
-private theorem extendNormOneLieAction_inclusion {V : Type h}
+theorem extendNormOneLieAction_inclusion {V : Type h}
     [AddCommGroup V] [Module ℂ V] (s : ℂ)
     (π : HarrisUnitaryLieAlgebra n I →ₗ⁅ℂ⁆ Module.End ℂ V)
     (Y : HarrisUnitaryLieAlgebra n I) :
@@ -277,7 +256,7 @@ theorem harrisNormOnePacketComparison : HarrisNormOnePacketComparisonStatement.{
   let : Module.Finite ℚ A := D.finite_rat
   let : FiniteDimensional L W := harrisIrreducibleCoefficientFinite D ρ hirr
   have hc : Continuous χ⁻¹ := (continuous_coefficientCharacter D ρ hirr χ hχ).inv
-  obtain ⟨s, hs⟩ := exists_hasDerivAt_positiveScalarCharacter σ χ⁻¹ hc
+  obtain ⟨s, hs⟩ := exists_hasDerivAt_scalarCharacter σ χ⁻¹ hc
   let Full := {P : RealRepresentation.{u,v,w,h} D C // IsPacketMember D C ρ μ χ P}
   let NormOne := {R : NormOneRealRepresentation.{u,v,w,h} D C hr //
     IsNormOnePacketMember D C ρ μ χ R}

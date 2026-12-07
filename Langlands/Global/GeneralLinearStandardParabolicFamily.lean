@@ -17,6 +17,8 @@ points, and on rational points, where the coset spaces `P(F) \ GL_n(F)` are comp
 
 noncomputable section
 
+universe u
+
 open CategoryTheory AlgebraicGeometry
 open scoped CategoryTheory.MonObj
 
@@ -28,15 +30,15 @@ namespace Langlands.Global.GeneralLinearStandardFamily
 open Langlands.GroupScheme
 open Langlands.GeneralLinear (BlockShape)
 
-variable (F : Type) [Field F] [NumberField F] (n : ℕ)
+variable (F : Type u) [Field F] [NumberField F] (n : ℕ)
 
 local notation "GLG" => GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingCat.of F)
 
-private local instance standardFamilyIsAffine (F : Type) [Field F] (n : ℕ) :
+private local instance standardFamilyIsAffine (F : Type u) [Field F] (n : ℕ) :
     IsAffine (GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingCat.of F)).X.left :=
   GroupScheme.GeneralLinear.isAffine_groupScheme (Fin n) (CommRingCat.of F)
 
-private local instance standardFamilyLocallyOfFiniteType (F : Type) [Field F] (n : ℕ) :
+private local instance standardFamilyLocallyOfFiniteType (F : Type u) [Field F] (n : ℕ) :
     LocallyOfFiniteType (GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingCat.of F)).X.hom :=
   have := IsConnectedReductive.smooth (isConnectedReductive_generalLinear F (Fin n))
   inferInstance

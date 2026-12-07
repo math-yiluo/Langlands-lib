@@ -91,3 +91,5 @@ literature claim beyond this standard fact.
 
 The entry, conjugate-entry and determinant smoothness lemmas are reused from
 `ComplexStandardNontrivialProof`.
+
+`continuous_phaseOrthPart` gives continuity of the unitary factor. Each matrix entry is the normalized Gram coordinate `hatCoord` with a positive Gram denominator.

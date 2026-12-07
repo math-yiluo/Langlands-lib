@@ -27,11 +27,6 @@ attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable {F : Type} [RCLike F] {N : ℕ}
 
-/-! ### Compactness of `K` -/
-
-theorem compactSpace_unitaryCompact_rclike (n : ℕ) : CompactSpace (unitaryCompact F n) :=
-  isCompact_iff_compactSpace.mp (isCompact_unitaryCompact_set F n)
-
 /-! ### Slices of `K`-finite vectors -/
 
 theorem slice_sum_smul {B : BlockShape N} (s : Fin B.length → ℂ) {ι : Type} [Fintype ι]

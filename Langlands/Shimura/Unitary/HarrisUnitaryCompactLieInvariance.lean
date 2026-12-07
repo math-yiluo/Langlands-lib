@@ -223,7 +223,7 @@ private theorem rankOneCircle_commute {r : ℕ} {v : Fin n → ℂ} (hv : star v
   rw [rankOneCircle_apply]
   exact (Commute.one_left _).add_left ((vecMulVec_commute_signature hb).smul_left _)
 
-variable {I : Type} [DecidableEq I] (d : I)
+variable {I : Type*} [DecidableEq I] (d : I)
 
 /-- The signature block predicate at the factor `i`: an index lies in the positive block. -/
 def harrisSignatureBlock (i : I) (a : Fin n) : Bool :=
@@ -315,7 +315,10 @@ theorem rankOne_mem_harrisUnitaryCompactLie (i : I) {v : Fin n → ℂ} {b : Boo
     (hb : v ∈ blockSubmodule (harrisSignatureBlock d i) b) :
     HarrisUnitaryLieAlgebra.mk (Pi.single i (vecMulVec v (star v))) ∈
       harrisUnitaryCompactLie n I d := by
-  rw [mem_harrisUnitaryCompactLie_iff, HarrisUnitaryLieAlgebra.matrices_mk]
+  change (HarrisUnitaryLieAlgebra.mk (Pi.single i (vecMulVec v (star v)))).matrices d *
+      signatureMatrix n (n - 1) = signatureMatrix n (n - 1) *
+        (HarrisUnitaryLieAlgebra.mk (Pi.single i (vecMulVec v (star v)))).matrices d
+  rw [HarrisUnitaryLieAlgebra.matrices_mk]
   by_cases hi : d = i
   · subst hi
     rw [Pi.single_eq_same]
@@ -330,7 +333,7 @@ end RankOne
 
 section Invariance
 
-variable {n : ℕ} {I : Type} [DecidableEq I] (d : I)
+variable {n : ℕ} {I : Type*} [DecidableEq I] (d : I)
 
 local notation "Mat" => Matrix (Fin n) (Fin n) ℂ
 

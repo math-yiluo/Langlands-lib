@@ -22,3 +22,5 @@ test representation along the compact inclusion. A full stabilizer
 intertwiner then satisfies the restricted intertwining equations. The
 inclusion of intertwiner spaces is injective, so finite-dimensionality for
 the norm-one compact action implies finite-dimensionality for the full action.
+
+`exists_hasDerivAt_scalarCharacter` gives the derivative at zero of a continuous central character along the positive real scalar exponential.
