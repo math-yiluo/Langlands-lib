@@ -297,6 +297,24 @@ forms. Haar measures `μ = μ_∞ ⊗ μ_f` on `I(𝔸) = I(ℝ) × I(𝔸_f)` a
   `μ_f(K_N) · vol(L'_N) = μ'_f(K'_N) · vol(L_N)` for all `N` divisible by some `N₀`,
   where `vol` is the self-dual measure of `ψ_f ∘ Φ` for the standard character `ψ_f` of `𝔸_f`.
 
+*Derived*: **Local exponential and volume lemma.** Let `B_p` be a finite-dimensional unital
+`ℚ_p`-algebra with a `ℚ_p`-linear involution `σ` and let `Λ_p` be any `ℤ_p`-order.
+Give `I(ℚ_p)` a Haar measure `μ_p` and `𝔤_p = {X : X + σX ∈ ℚ_p · 1}` an additive
+Haar measure `dX`. For `v_p(N)` sufficiently large, `exp` and `log` are inverse
+bijections between `L_{N,p}(Λ_p) = 𝔤_p ∩ NΛ_p` and
+`K_{N,p}(Λ_p) = I(ℚ_p) ∩ (1 + NΛ_p)`. There is a constant `c_p` determined by
+`μ_p` and `dX`, independent of the order, with
+`μ_p(K_{N,p}(Λ_p)) = c_p · vol_{dX}(L_{N,p}(Λ_p))`.
+
+The power series are inverse on sufficiently small lattices in the algebra. If
+`X + σX = c · 1`, the two summands commute, so
+`σ(exp X) exp X = exp(c) · 1`. Conversely `σ(g)g` is scalar for a similitude `g`,
+so `σ(g)` and `g` commute and their logarithms sum to a scalar near the identity.
+The pullback of a local invariant volume by `exp` has a continuous nonvanishing
+Jacobian at zero. Its absolute value is constant on a sufficiently small
+neighborhood, where it equals the density at the identity. Both orders and
+involutions can use the lemma with thresholds chosen separately.
+
 *Derived*: (F) holds if and only if `μ_f` and `μ'_f` are compatible. That is, they factor as
 `⊗_p μ_p` and `⊗_p μ'_p` with `μ_p` and `μ'_p` compatible at every `p`, meaning that they have
 the same density at the identity with respect to `dX_{Φ,p}`. For given factorizations, (F) says
@@ -309,21 +327,50 @@ that the product over `p` of the local density ratios is `1`.
   `ℚ_p`-isomorphism `I_p → I'_p` that preserves `Φ` and, for every `N`, carries `K_{N,p}` and
   `L_{N,p}` to `K'_{N,p}` and `L'_{N,p}`. Call these primes good. At a good prime the local
   factor `μ'_p(K'_{N,p}) / vol(L'_{N,p})` is `r_p` times `μ_p(K_{N,p}) / vol(L_{N,p})`.
-- Choose `N₀` divisible by every prime that is not good, each to a high enough power. At such a
-  prime `p`, for `N₀ | N`, the `p`-adic exponential and logarithm are inverse bijections between
-  `L_{N,p}` and `K_{N,p}`, and likewise for `I'`. Here `exp X` lies in `I` because `σX = c − X`
-  commutes with `X`. The exponential preserves volume there, so `μ_p(K_{N,p}) / vol(L_{N,p})` is
-  the density of `μ_p` at the identity, and the local factor is again `r_p`.
+- Choose `N₀` divisible by a sufficiently high power of each prime outside the good set.
+  At such a prime the local lemma applies to both groups whenever `N₀ | N`. With the
+  trace-form additive measures the constants are the two densities at the identity,
+  so the local factor is `r_p`.
 - Hence the two sides of (F) differ by the factor `∏_p r_p`, for every `N` with `N₀ | N`. So
   (F) holds exactly when `∏_p r_p = 1`. This is the case exactly when the local measures can be
   rescaled, by constants whose product is `1`, so that `r_p = 1` at every `p`.
 
-*Derived*: the formal statement uses an equivalent squared form of (F), without additive
-measures. For a lattice `L ⊂ 𝔤`, the self-dual measure of `ψ_f ∘ Φ` gives `L̂` the volume
-`|det (Φ(v_i, v_j))|^{-1/2}`, for any `ℤ`-basis `(v_i)` of `L`. So (F) reads
-`μ_f(K_N)² · |det Gram(L_N)| = μ'_f(K'_N)² · |det Gram(L'_N)|`. The formal statement takes the
-Gram matrices for `Tr_{B/ℚ}` instead of `Φ`. On `B` this is a fixed multiple of `Φ`, and
-`𝔤` and `𝔤'` have the same dimension, so both sides change by the same factor.
+*Derived*: the formal statement uses a squared form of (F) expressed through the integral
+Lie lattices. Put `M_N(Λ) = 𝔤 ∩ NΛ` inside `B`. The quotient `NΛ / M_N(Λ)` embeds in the
+rational vector space `B / 𝔤`, so it is finitely generated and torsion-free. Thus `M_N(Λ)`
+is a direct summand of `NΛ`. It spans `𝔤` over `ℚ` by clearing denominators. A complementary
+summand spans a complementary rational subspace, and extending that decomposition to `ℚ_p`
+gives `M_N(Λ) ⊗_ℤ ℤ_p = 𝔤_p ∩ NΛ_p`. In particular `L_N` is the completion of `M_N(Λ)`.
+The same argument gives the integral lattice `M'_N(Λ)` for `I'`.
+
+The self-dual measure of `ψ_f ∘ Φ` gives the completion of a lattice with `ℤ`-basis
+`(v_i)` the volume `|det (Φ(v_i, v_j))|^{-1/2}`. Thus the squared form of (F) is
+`μ_f(K_N)² · |det Gram(M_N(Λ))| = μ'_f(K'_N)² · |det Gram(M'_N(Λ))|`.
+The formal statement uses the regular trace `Tr_{B/ℚ}` for the Gram matrices. On `B` this
+is a fixed multiple of `Φ`, and `𝔤` and `𝔤'` have the same dimension, so both sides
+change by the same factor.
+
+*Derived*: **Independence of the finite expression from the order.** Fix `I = GU(B, σ)`, a Haar
+measure `μ_f` on `I(𝔸_f)` and two orders `Λ₁` and `Λ₂` in `B`. The orders can be
+arbitrary full `ℤ`-lattices that are subrings. There is `N₀ > 0` such that for every
+positive multiple `N` of `N₀`, and for any `ℤ`-bases of the indicated Lie lattices,
+the following equality holds with the regular trace on `B`.
+
+`μ_f(K_N(Λ₁))² · |det Gram(M_N(Λ₁))| = μ_f(K_N(Λ₂))² · |det Gram(M_N(Λ₂))|`.
+
+The two completed orders agree away from finitely many primes. At each remaining
+prime choose the exponent of `p` in `N₀` so that the local lemma applies to both
+orders. The local density constants `c_p` cancel. By the completion calculation
+above, the second-to-first subgroup volume ratio is the product of the
+second-to-first additive volume ratios of the completions of `M_N(Λ_i)`. Each is
+the generalized index of the corresponding pair of lattices.
+For lattice indices the Library has `Langlands.Algebra.PadicLattice.norm_card_quotient_range` and
+`Langlands.BushnellKutzko.indexRatio`. If the columns of `C` express the second
+integral basis in the first, the volume ratio at `p` is
+`|det C|_p`. The product formula gives `∏_p |det C|_p = |det C|_∞⁻¹`.
+The second Gram determinant is the first multiplied by `(det C)²`, yielding
+the displayed identity. The same derivation works with a degenerate trace form
+by using an arbitrary additive Haar measure on `𝔤_p`.
 
 **Statement (class form).** Suppose `μ` and `μ'` are compatible in this sense, and
 `A(ℝ)⁰ = ℝ_{>0}` (the positive scalars, the split component of the centre of both groups)
