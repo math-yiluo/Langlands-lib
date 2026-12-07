@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers; §5.10 adds a consumer for `GL_N(ℝ)` and `GL_N(ℂ)` outside that route.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with eight exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with nine exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -54,7 +54,9 @@ commit `3b4c0218943e9e3d7aafc4a481826438b3ce2388`, except
 which that commit does not contain; the names `AnalyticMatrixCoefficientStatement`,
 `UnitaryGlobalizationStatement`, `blockMatrixCoefficient_of_general` and
 `unnormalizedAdjoint_of_blockMatrixCoefficient` there are proposals, like every other
-proposed name below.
+proposed name below. Ninth, WP14
+(including B14.1) and §5.11 refer to Library commit
+`088c6aceebc293c074b681af061ff013f3bc0adb`.
 
 Summary of the decisions:
 
@@ -490,9 +492,10 @@ scopes, written in each item of §4:
   S13.1–S13.3; S2.7 in addition for connected `G`, S6.1′ and S6.6 in addition for
   connected `⁰G`;
 - *connected real points* (`hR : R.IsConnectedRealPoints`): S5.4, S6.2, S8.0–S8.3,
-  S10.4, S10.5, S13.4, whose sources are Clozel–Delorme 1990 (with the Knapp–Zuckerman
-  classification as used there), Vogan 1981, Proposition 6.6.7, or (for S13.4) Arthur
-  1978 and Bouaziz 1994. The statements of
+  S10.4, S10.5, S13.4, S14.1–S14.7, S14.9, whose sources are Clozel–Delorme 1990 (with the
+  Knapp–Zuckerman classification as used there), Vogan 1981, Proposition 6.6.7, or (for
+  S13.4 and WP14) Shelstad 1979, Arthur 1978 and Bouaziz 1994. S14.8 is a statement about
+  abelian Lie groups, not about `R`. The statements of
   WP11 concern `GL_n(ℂ)` and the groups `U(p,q)`, `p + q = n`, only, and the bridges (S1.9, S1.9′,
   S2.9, S5.6, S10.2′, WP12, B13.1, B13.2) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`,
   `U(p,q)` and `harrisSimilitude D C`, which have connected real points (S3.2). The
@@ -1277,7 +1280,8 @@ series.
 ## 4. Dependency tree
 
 Items are listed in dependency order: every input of an item is listed before it, and
-the work packages are taken in the order WP1, …, WP13. They are grouped into packages
+the work packages are taken in the order WP1, …, WP13, except that WP14 comes after
+S13.3 and before S13.4, its consumer. They are grouped into packages
 of a size that can be checked as one unit. `D` marks a definition, `S` a statement (a
 `Prop`-valued `def` to be stated and then proved), `B` a consumer bridge. Each item
 gives its Lean name and module (in `Langlands/Representation/RealReductive/`, namespace
@@ -3782,18 +3786,20 @@ from S13.1–S13.4.
   the orbital integral of `f` vanishes at every regular `γ ∈ ⁰G`, for every
   `OrbitalMeasureData μ γ`. *Route.* `f` lies in `𝒞(⁰G)` (for `b`, S6.7 applied to
   the `U(𝔤_ℂ)`-derivatives of the coefficient, which are again `K`-finite coefficients of
-  `π`, or Harish-Chandra 1966, Lemma 65, Corollary 1, p. 77), its pairings
-  with the regular characters are its tempered traces (S13.1, S13.2 and the continuity
-  of tempered characters on `𝒞(G)`), and the orbital integrals of a Schwartz function
-  are determined by its tempered characters (Arthur 1978, Theorem 2 and its Corollary
-  (a), p. 388; the orbital integrals are tempered distributions, p. 384). For compact
-  tests alone this is Bouaziz 1994, Corollary 3.3.2 (c), p. 582. Inputs: S6.7,
-  S13.1–S13.3, D13.3. Specialization: `HarrisNormOneCoefficientDensityStatement`. S13.4
+  `π`, or Harish-Chandra 1966, Lemma 65, Corollary 1, p. 77), `f Θ_τ` is `μ`-integrable
+  (D13.1′ (ii) for `φ`, S13.2 (a) for `b`), and the orbital integrals of a function in
+  `𝒞(⁰G)` whose pairings with all tempered regular characters vanish vanish at the
+  regular points: this is S14.9, whose proof (WP14) runs on `𝒞(⁰G)`, so that the cases
+  `c = 0` and `c ≠ 0` have one proof. Arthur 1978, Theorem 2 and its Corollary (a),
+  p. 388, states the result for Schwartz functions (the orbital integrals are tempered
+  distributions, p. 384) and defers the proofs; for compact tests the corresponding
+  density statement is Bouaziz 1994, Corollary 3.3.2 (c), p. 582. Inputs: S6.7,
+  S13.1–S13.3, D13.3, S14.9. Specialization: `HarrisNormOneCoefficientDensityStatement`. S13.4
   implies its closure-of-span form: a vector lies in the closure of a subspace of `ℂ^I`
   for the product topology exactly when every finitely supported functional vanishing on
   the subspace vanishes on it, and a finite combination of centrally covariant compact
   tests is one. The converse need not hold, since the Harris form only concerns
-  centrally covariant tests. Consumers: B13.1, §5.8.
+  centrally covariant tests. Consumers: B13.1, §5.8, and with `c = 0` B14.1, §5.11.
 
 *Compact Cartan subgroups of unitary groups: smooth extension and the limit formula.* The
 items D13.4–S13.8 are stated for the finite products `G = ∏_{i∈ι} U(p_i, n − p_i)`, not for
@@ -3994,8 +4000,316 @@ semisimple descent belong to the proofs.
   `harrisCollisionProduct`, `StableClassMeasures`, `stableOrbitalIntegral`,
   `compactFormSign`, `centralizerSign`. Consumer: §5.9.
 
+### WP14. Separation of regular orbital integrals by tempered characters
+
+S13.4 asks that the tempered characters determine the regular orbital integrals of
+`f = φ + c b` on `⁰G`. Arthur 1978, Theorem 2 and its Corollary (a), p. 388, states this
+for Schwartz functions, but the paper is an announcement: the proofs of its Theorems 1
+and 2 "will appear elsewhere" (p. 388). Bouaziz 1994, p. 582, attributes the density
+statement for compactly supported tests (his Corollary 3.3.2 (c)) to Arthur 1984,
+Theorem 1.1.1 (**missing**). He derives it from his (a) and from "the non-stable
+analogue of Lemma 5.3" of Shelstad 1979. This package plans that analogue: Harish-Chandra's
+downward induction over the conjugacy classes of Cartan subgroups. Shelstad 1979, p. 13,
+orders these classes by inclusion of their split tori; the induction here uses the
+coarser order by split rank, which suffices because the Cayley transforms met in S14.4
+raise the split rank by one. Shelstad 1979, Lemma 5.3, pp. 40–41, carries out the induction for stable orbital integrals
+and the stable characters of tempered parameters. The items below are the non-stable
+form: tempered characters and ordinary orbital integrals take their place. Throughout,
+`μ` is a Haar measure on `⁰G`, as in WP13.
+
+*Function space.* Shelstad's lemma is stated for `f` in Harish-Chandra's Schwartz space
+`𝒞(G)`. Her induction step uses that the normalized orbital integral "extends to a
+Schwartz function on T" (p. 40). The induction below runs on `𝒞(⁰G)` (D14.0) in the
+same way, so one proof serves both cases of S13.4. A test `φ ∈ TestFunction R χ`
+restricted to `⁰G` lies in `C_c^∞(⁰G) ⊆ 𝒞(⁰G)`. The coefficient `b` lies in `𝒞(⁰G)`:
+S6.7 applies to its `U(𝔤_ℂ)`-derivatives, which are again `K`-finite coefficients of
+`π`. Beyond the compact case, the coefficient case needs only the Schwartz forms of S14.3
+and S14.4 and the Fourier analysis of S14.8 for Schwartz functions on `H`. The Schwartz
+form of S14.3 is the continuity of `f ↦ F_f^H` from `𝒞(⁰G)` to Schwartz functions on
+`H` (Wallach 1988, Theorem 7.4.6 (2), p. 247, and Theorem 7.4.10 (ii), p. 250). No
+Paley–Wiener theorem is used.
+
+*Scope.* For a group with connected real points, the Cartan subgroups of `⁰G` are the
+intersections with `⁰G` of the groups of real points of the maximal tori over `ℝ`, so
+they are abelian. For a group of inner type they need not be: S6.1′ gives `U(1)Q₈`
+inside `U(2)`, whose Cartan subgroup is the whole non-abelian group, and
+`SL(2, ℝ) × Q₈`, with `Q₈` embedded orthogonally in `GL(4, ℝ)`, has the Cartan
+subgroup `SO(2) × Q₈`. For such an `H`, `g ↦ f(g h g⁻¹)` is not right-`H`-invariant
+when `h` is not central in `H`, so an integral over `⁰G/H` is not defined. A regular
+element `γ` need not commute with its Cartan subgroup, and the irreducible characters
+of `H` need not be linear. Bouaziz 1994, §3.1, p. 579, for groups of Harish-Chandra's class
+(§1.2, p. 576), integrates instead over `G/Z(G, γH⁰)`, `H` the Cartan subgroup
+containing `γ`; Wallach 1988, 2.4.4, p. 63, and 7.4.1, p. 243,
+write `G/H` without assuming `H` abelian and leave the point open. All items of WP14 are therefore stated for
+connected real points, the scope of S13.4 (S14.8 is not about `R`). The Levi subgroups
+`MA = Z_G(A)` that occur are those of D6.1′ and S5.1′, again with connected real points
+by §1.7 (iv), so S14.5 for `M` means S14.5 for `R' = MA` with `⁰R' = M`. Where Knapp
+1986 treats connected linear groups, Wallach 1988 (§2.3, §2.4, §7.4, for the class of
+§1.1 under inner type) and Shelstad 1979 (`G = 𝐆(ℝ)`, `𝐆` connected) cover finitely
+many components.
+
+*Restriction of the Lean statements.* As in WP13, the items use D1.6, D1.7, D4.1, D5.1
+and D7.1. At the commit named in the introduction for WP14, the Library's directory
+`Langlands/Representation/RealReductive/` contains the modules `Basic`, `LieAlgebra`
+and `MaximalCompactStatement`, and none of these definitions.
+
+- D14.0 `schwartzSpace R` — `Schwartz`. `𝒞(⁰G)` is the space of smooth `f : ⁰G → ℂ`
+  with `sup_g |(L(X) R(Y) f)(g)| Ξ(g)⁻¹ (1 + σ(g))^r < ∞` for all `X, Y ∈ U(𝔤_ℂ)` and
+  `r ≥ 0`, with these seminorms. Here `L` and `R` are the left and right derivatives,
+  `Ξ` is as in D7.1 and `σ` as in S6.7. Inputs: D1.3, D1.6, D7.1, S1.2, and the
+  Library's `Langlands.HarishChandraSchwartz.weight` and `nu` (module
+  `Langlands.HarmonicAnalysis.HarishChandraSchwartz.Basic`) for the seminorms of order
+  zero (§3.5). Source: Knapp 1986, §XII.4, pp. 447–451. Consumers: S14.3, S14.4, S14.7, S14.9,
+  S13.4.
+- D14.1 `IsCartanSubalgebra`, `cartanSubgroup`, `IsThetaStableCartan`, `splitRank`,
+  `cartanWeylGroup` — `Cartan`. A Lie subalgebra `𝔥` of `𝔤` (D1.3) is a Cartan
+  subalgebra if it is one in Mathlib's sense (`LieSubalgebra.IsCartanSubalgebra`:
+  nilpotent and self-normalizing). Its Cartan subgroup in `⁰G` is
+  `H = {g ∈ ⁰G : Ad(g)X = X for all X ∈ 𝔥}` (D1.7, `adjoint`). The subalgebra `𝔥` is
+  θ-stable if `θ𝔥 = 𝔥` for the differential of the Cartan involution (§1.3). Then
+  `𝔥 = 𝔱 ⊕ 𝔞` with `𝔱 = 𝔥 ∩ 𝔨` and `𝔞 = 𝔥 ∩ 𝔭`. Write `A_H = exp(𝔞 ∩ ⁰𝔤)`, `⁰𝔤` the
+  Lie algebra of `⁰G` (under inner type `𝔤 = ⁰𝔤 ⊕ 𝔞_G`, §1.7). The split rank of `H`
+  is `dim 𝔞 − dim 𝔞_G`, and `W(⁰G, H) = N_{⁰G}(H)/H`. The parabolic pairs below have
+  split component `exp 𝔞`, which contains `A_G`. Inputs: D1.1, D1.3, D1.6, D1.7,
+  Mathlib `LieSubalgebra.IsCartanSubalgebra`. Source: Wallach 1988, §2.3, pp. 56–59.
+  Consumers: S14.1–S14.9.
+- S14.1 `CartanSubgroupStatement` (scope *connected real points*): (a) every Cartan
+  subalgebra of `𝔤` is `Ad(⁰G)`-conjugate to a θ-stable one, and there are finitely
+  many conjugacy classes; (b) for θ-stable `𝔥`, `H` is abelian, `H = T A_H` with
+  `T = H ∩ K` compact and `A_H` a vector group, and `T × A_H → H` is a homeomorphism;
+  (c) the regular elements of `⁰G` (D13.1) form an open set of full `μ`-measure, and
+  every regular `γ` lies in exactly one Cartan subgroup `H_γ`, that of the Cartan
+  subalgebra `{X : Ad(γ)X = X}`, which has finite index in the centralizer
+  `Z_{⁰G}(γ)`; (d) `W(⁰G, H)` is finite. *Derivation of (c).* Write `G = 𝐆(ℝ)` with
+  `𝐆` connected reductive, and let `s` be the semisimple part of a regular `γ`. The
+  generalized `1`-eigenspace of `Ad(γ)` is the Lie algebra of `Z_𝐆(s)`, so `Z_𝐆(s)⁰`
+  has dimension the rank and is a maximal torus `𝐓`. The unipotent part of `γ` lies in
+  `Z_𝐆(s)⁰ = 𝐓` and is therefore `1`, so `γ = s`. Then `H_γ = 𝐓(ℝ) ∩ ⁰G`, since
+  `Z_𝐆(Lie 𝐓) = 𝐓`, and
+  `Z_{⁰G}(γ)/H_γ` embeds in the finite group `(Z_𝐆(γ)/𝐓)(ℝ)`. Under inner type
+  alone (c) can fail: see the Scope paragraph. Inputs: D13.1, D14.1, S1.2, S1.4.
+  Source: Wallach 1988, §2.3, pp. 56–59; Knapp 1986, Theorem 5.22, pp. 130–131 (the
+  regular set, connected linear groups); (c) is derived as above. Consumers:
+  S14.2–S14.9.
+- S14.2 `WeylIntegrationStatement` (scope *connected real points*): let `H_1, …, H_r` be
+  θ-stable representatives of the conjugacy classes of Cartan subgroups of `⁰G`, `μ_j`
+  a Haar measure on `H_j` and `ν_j` the measure on `⁰G/H_j` compatible with `μ` and
+  `μ_j` (`Langlands.QuotientIntegration.IsCompatible`). For every `μ`-integrable `f`,
+  `∫_{⁰G} f dμ = Σ_j |W(⁰G, H_j)|⁻¹ ∫_{H_j} |D(h)| ∫_{⁰G/H_j} f(g h g⁻¹) dν_j(ġ) dμ_j(h)`,
+  the iterated integrals converging absolutely. The inner integral is defined because
+  `H_j` is abelian (S14.1 (b)), so `g ↦ f(g h g⁻¹)` is right-`H_j`-invariant. Here
+  `D(h) = det((1 − Ad h)|_{𝔤/𝔥_j})` is the Weyl discriminant of D13.1 at the regular
+  points of `H_j`. Inputs: D13.1, D14.1, S14.1, Library
+  `Langlands.QuotientIntegration.IsCompatible`. Source: Wallach 1988, 2.4.4 (§2.4,
+  pp. 60–64), in the form of 7.4.1, p. 243; Knapp 1986, Proposition 5.27 (§V.6,
+  pp. 137–141; cited on p. 402). Consumers: S14.6, S14.7, S14.9.
+- D14.2 `rhoCover`, `weylDenominator`, `invariantIntegral` — `InvariantIntegral`. Let
+  `R` have connected real points, `H` be θ-stable and `Φ⁺` a positive system of the
+  roots of `(𝔤_ℂ, 𝔥_ℂ)`. As `R` is then of inner type (§1.7 (iv)), `Ad(h)` for `h ∈ H`
+  is an element of the adjoint group of `𝔤_ℂ`
+  centralizing `𝔥_ℂ`, so it acts on the root space of `α` by a scalar `ξ_α(h)`, and
+  `ξ_{2ρ} = ∏_{α∈Φ⁺} ξ_α` is a continuous character of `H`. The *ρ-cover* is
+  `H̃ = {(h, z) ∈ H × ℂˣ : z² = ξ_{2ρ}(h)}`, with `ξ_ρ(h, z) = z`. Harish-Chandra's
+  acceptable groups use the same device. It removes the integrality hypothesis of Knapp
+  1986, p. 402, and Wallach 1988, 7.4.8, p. 248, under which `H̃ ≅ H × {±1}`. For
+  another positive system `Φ'⁺` the covers are identified through the character
+  `ξ_{ρ'−ρ}`, since `ρ' − ρ` is a sum of roots. Set
+  `Δ(h̃) = ξ_ρ(h̃) ∏_{α∈Φ⁺} (1 − ξ_α(h)⁻¹)` and
+  `ε_R(h) = sign ∏_{α∈Φ⁺ real} (1 − ξ_α(h)⁻¹)`. For `f ∈ 𝒞(⁰G)` and regular `h`,
+  `F_f^H(h̃) = ε_R(h) Δ(h̃) ∫_{⁰G/H} f(g h g⁻¹) dġ`, with the quotient measure of S14.2.
+  Then `|ε_R Δ| = |D|^{1/2}`, and `F_f^H(h, −z) = −F_f^H(h, z)`. Inputs: D1.7, D13.1,
+  D14.0, D14.1, S14.1. Source: Knapp 1986, p. 402
+  (`F_f^{G/T}(h) = ε_R^T(h) D_T(h) ∫_{G/T} f(xhx⁻¹) dẋ`, as in §X.3, pp. 347–353);
+  Wallach 1988, 7.4.8 (1), p. 249; Harish-Chandra 1966, Theorem 6, p. 32 (convergence
+  for `f ∈ 𝒞(G)`), and Lemma 28, p. 37. Consumers: S14.3–S14.5, S14.7, S14.9.
+- S14.3 `InvariantIntegralRegularityStatement` (scope *connected real points*): let `H = T A_H` be
+  θ-stable, `P = MAN` a cuspidal parabolic pair with `A = exp 𝔞` and `MA = Z_G(A)`
+  (D6.1′), and
+  `f ∈ 𝒞(⁰G)`. (a) The integral defining `F_f^H` converges absolutely at every regular
+  `h`. `F_f^H` extends to a smooth function on the open set `H̃''` of the `h̃` with
+  `ξ_α(h) ≠ 1` for every root `α` of `(𝔪_ℂ, 𝔱_ℂ)`, the imaginary roots. It lies in the
+  Schwartz space of `H̃''` (seminorms `sup (1 + log‖h‖)^r |∂(u)F|`), and `f ↦ F_f^H` is
+  continuous from `𝒞(⁰G)` to that space. (b) If `f` has compact support, so has `F_f^H`
+  in `H̃`. (c) `F_f^H` extends smoothly across the walls of the compact imaginary roots.
+  For `g ∈ N_{⁰G}(H)`, `F_f^{H,Φ⁺}(g⁻¹hg) = ε_I(g) F_f^{H, g·Φ⁺}(h)`, with the
+  imaginary signature `ε_I : N_{⁰G}(H) → {±1}`, which is trivial on `H`; the covers are
+  identified as in D14.2. Inputs: D6.1′, D14.0–D14.2, S14.1. Source: Wallach 1988,
+  Theorem 7.4.6, p. 247 (compact `H`), and 7.4.8–7.4.10, pp. 248–250 (general `H`; the
+  reduction `F_f^H(ta) = F_{u_a}^T(t)` to `M`, 7.4.10 (2)); Knapp 1986, §XI.6,
+  pp. 407–420; Bouaziz 1994, §3.2, conditions I1–I4, pp. 579–581, and (*), p. 581, for
+  the signature; Varadarajan 1977, Part II (**missing**). Consumers: S14.4, S14.5, S14.7.
+- S14.4 `InvariantIntegralExtensionStatement` (scope *connected real points*), the form of the jump
+  relations that S14.9 consumes: let `H` be θ-stable of split rank `k` and `f ∈ 𝒞(⁰G)`,
+  and suppose that the orbital integrals `∫_{⁰G/H'} f(g h g⁻¹) dġ` vanish at every
+  regular `h` of every Cartan subgroup `H'` of split rank greater than `k`. Then `F_f^H`
+  extends from the regular set to a smooth function on `H̃` in the Schwartz space of
+  `H̃`, with compact support if `f` has. *Route.* By S14.3 (a) and (c), the only
+  obstructions lie on the walls of the noncompact imaginary roots `β`. Harish-Chandra's
+  jump relations express the jumps of `F_f^H` and its derivatives across such a wall
+  through `F_f^{H_β}`, where `H_β` is the Cayley transform of `H` along `β`, of split
+  rank `k + 1`. These vanish by hypothesis. Shelstad 1979, p. 40, takes this step in
+  the stable form. For compactly supported tests it is part of Bouaziz 1994,
+  Théorème 3.3.1, p. 582: the image of the space `I_j(U)` under `Π_j` consists of smooth
+  compactly supported functions on the Cartan subgroups `H_i` of `Car_j(G)`. Inputs:
+  D14.0–D14.2, S14.1, S14.3. Source: Knapp 1986, §XI.4 (3), p. 402 (the jump formulas
+  (11.36) for the two Cartan subgroups of `SL(2, ℝ)` embed in `G`), and §XI.6–XI.7,
+  pp. 407–424 (Hirai's patching conditions); Bouaziz 1994, condition I3, pp. 579–581,
+  and Théorème 3.3.1, p. 582; Varadarajan 1977, Part II (**missing**). Consumer: S14.9.
+- S14.5 `DiscreteSeriesCartanCharacterStatement` (scope *connected real points*): characters of
+  discrete series and of their limits on a compact Cartan subgroup. Let `B` be a
+  θ-stable Cartan subgroup of `⁰G` of split rank `0`, `Φ⁺` a positive system, `B̃` the
+  ρ-cover (D14.2) and `q = dim(⁰G/K)/2`. Let `δ` be a discrete series of `G` modulo
+  `A_G` (S6.5) or a nondegenerate limit of discrete series (D7.2, with `H = G`), with a
+  regular character `Θ_δ` (D13.1′). (a) On the regular elements of `B`, `Δ Θ_δ` (a
+  function on `B̃`) is a finite combination `Σ_w c_w η_w` of genuine characters `η_w` of
+  `B̃` (`η_w(1, −1) = −1`), where `w` runs over `W(⁰G, B)` and `η_w = w · η_1` (the
+  covers identified as in D14.2), with `c_w = ε_I(w) c_1` for the imaginary signature
+  of S14.3 (c). For connected `⁰G` and the discrete series of parameter `λ` (S6.1′) it
+  is `(−1)^q Σ_{w∈W(⁰G,B)} ε(w) ξ_{wλ}` when `Φ⁺` is the positive system that makes
+  `λ` dominant; for another `Φ⁺` the sign `ε(λ) = sign ∏_{α∈Φ⁺} ⟨α, λ⟩` of
+  Harish-Chandra 1966, Theorem 16, p. 96, enters. For the limit `π(λ, Δ⁺)` it is the
+  same sum with `Φ⁺ = Δ⁺`. (b) Let `η` be a genuine character of `B̃`. By (a), its
+  coefficient in `Δ Θ_δ` is `c_1` times the sum of `ε_I(w)` over the `w` with
+  `w · η_1 = η`, so it is `0` for every `δ` when some `w ∈ W(⁰G, B)` with
+  `ε_I(w) = −1` fixes `η`. Otherwise `η` occurs with a non-zero coefficient for some
+  such `δ`: a discrete series if the differential `dη` is regular, a nondegenerate limit
+  of discrete series if not. The reflection in a compact root `α` with
+  `⟨dη, α^∨⟩ = 0` fixes `η` and has `ε_I = −1`, so in the second case `dη` is singular
+  only for noncompact roots. Reflections in noncompact roots realized in `⁰G` can fix
+  `η` as well. Example: for `R = GL_2(ℝ)`, `⁰G = SL^±(2, ℝ)` and `B = SO(2)`, the
+  element `diag(1, −1)` acts on `B` by inversion and on `F_f^B` by `−1`. At `dη = 0`
+  the nondegenerate limit is the representation of `SL^±(2, ℝ)` induced from the limit
+  `D_1^+` of `SL(2, ℝ)`; its character on `B` is that of `D_1^+ ⊕ D_1^−`, which is `0`
+  by Knapp 1986, Corollary 10.13, p. 343 (`n = 1`). S13.1 gives only the existence of a
+  regular character; this item gives its values on `B`, the only values that S14.7
+  uses. *Route.* Harish-Chandra's construction of the invariant
+  eigendistributions `Θ_λ` with these values on `B` and his identification of the
+  discrete series characters among them; the limits by Zuckerman's tensoring functor
+  (D7.2), which continues the formula to the walls of noncompact roots; the passage to
+  finitely many components as in S13.1. Inputs: D7.2, D13.1′, D14.1, D14.2, S6.1′, S6.5,
+  S13.1, S14.1, S14.3. Source: Harish-Chandra 1966, §41, Theorem 16, p. 96 (with the
+  eigendistributions `Θ_λ` of his Theorem 15; connected semisimple groups); Knapp 1986,
+  §XII.3, pp. 436–446 (the formula on the compact Cartan subgroup), §XII.7, pp. 460–466
+  (limits of discrete series), and §XII.8, pp. 467–472 (discrete series of `M`, for the
+  passage to finitely many components); Knapp–Zuckerman 1982, Part II, §12, p. 473
+  (nondegenerate data). Consumers: S14.7 (through `M`).
+- S14.6 `InducedCartanCharacterStatement` (scope *connected real points*): characters of induced
+  representations on Cartan subgroups. Let `P = MAN` be a cuspidal parabolic pair
+  (D6.1′), `δ` a discrete series or nondegenerate limit of discrete series of `M` with a
+  regular character `Θ_δ`, `ν ∈ 𝔞_ℂ^*` with `A_G`-part `χ⁻¹`, and `Θ` a regular
+  character of `π_{δ,ν}` (D6.2, S8.3). (a) `Θ` vanishes almost everywhere on the
+  regular elements of `⁰G` not conjugate into `MA`. (b) For a θ-stable Cartan subgroup
+  `H' ⊆ MA` and almost every regular `h ∈ H'`,
+  `|D_G(h)|^{1/2} Θ(h) = Σ_w |D_{MA}(w·h)|^{1/2} (Θ_δ ⊗ e^ν)(w·h)`, the sum running over
+  `w ∈ W(⁰G, H')/W(MA, H')`, with `D_G` and `D_{MA}` the Weyl discriminants of `G` and
+  `MA` (D13.1). *Route.* Knapp's computation of the character of an induced
+  representation by the integration formula `G = KMAN` and Fubini, written on the
+  Cartan subgroups by S14.2 for `⁰G` and for `MA`. §2.9 cites the distribution form of
+  the formula and does not use it. Inputs: D6.1′, D6.2, D7.2, D13.1, D13.1′, S5.2, S8.3,
+  S14.1, S14.2. Source: Knapp 1986, §X.3, (10.20)–(10.23), pp. 347–349 (connected linear
+  semisimple groups, p. 347). Consumer: S14.7.
+- S14.7 `CartanFourierCoefficientStatement` (scope *connected real points*): let
+  `H = T A_H` be θ-stable of split rank `k`, and `P = MAN` with `MA = Z_G(A)` as in S14.3. (a) For
+  `f ∈ 𝒞(⁰G)` and an irreducible tempered `τ` with a regular character `Θ_τ` (D13.1′),
+  `f Θ_τ` is `μ`-integrable. (b) For every continuous unitary character `η` of `H̃`
+  with `η(1, −1) = −1`, there are finitely many irreducible tempered representations
+  `τ_i` of `G` with `A_G`-character `χ⁻¹`, regular characters `Θ_i` of them and
+  constants `c_i` such that `∫_{H̃} F_f^H η⁻¹ = Σ_i c_i ∫_{⁰G} f Θ_i dμ` for every
+  `f ∈ 𝒞(⁰G)` satisfying the hypothesis of S14.4 (`F_f^H` extended by S14.4). The
+  `τ_i` are the summands (S8.3) of `π_{δ,ν}` for `IsBasicData P δ ν` (D7.2), with `δ` a
+  discrete series or a nondegenerate limit of discrete series of `M` attached to
+  `η|_{T̃}` and `ν` the differential of `η` on `𝔞 ∩ ⁰𝔤` (extended by the `A_G`-character
+  `χ⁻¹`). The sum is empty, and `∫_{H̃} F_f^H η⁻¹ = 0`, when some `w ∈ W(⁰G, H)` with
+  `ε_I(w) = −1` (S14.3 (c)) fixes `η`, the covers identified as in D14.2; this happens
+  when `η|_{T̃}` is singular for a compact root, and may happen otherwise (S14.5 (b)).
+  The characters `η` with `η(1, −1) = 1` give `0`, since `F_f^H` is odd in `z`.
+  *Route.* (a) Tempered characters extend to `𝒞(G)` (Harish-Chandra 1966, Theorem 7 and
+  its Corollary, pp. 38–39), as in S13.2 (a). (b) Apply S14.2 to `f Θ_τ`. By S14.6 (a)
+  the character of `π_{δ,ν}` vanishes on the regular elements of the Cartan subgroups
+  not conjugate into `MA`. On those of split rank greater than `k` the orbital integrals
+  of `f` vanish. The Cartan subgroups of `MA` of split rank `k` are conjugate to `H`. On
+  `H`, S14.6 (b) and S14.5 for `M` give `ε_R Δ Θ` as a combination of the
+  `W(⁰G, H)`-translates of `η` and its companions, with the coefficients `ε_I(w) c_1`
+  of S14.5 (a). If some `w ∈ W(⁰G, H)` with `ε_I(w) = −1` fixes `η`, S14.3 (c) alone
+  gives `∫_{H̃} F_f^H η⁻¹ = −∫_{H̃} F_f^H η⁻¹ = 0`. Otherwise no such `w` lies in
+  `W(M, T) ⊆ W(⁰G, H)`: `N_M(T)` normalizes `H = T A_H` and centralizes `A_H`, and its
+  imaginary signature is that of `M`, since the imaginary roots of `(𝔤_ℂ, 𝔥_ℂ)` are the
+  roots of `(𝔪_ℂ, 𝔱_ℂ)`. So S14.5 (b) for `M` gives a `δ` in which `η|_{T̃}` has a
+  non-zero coefficient, and by S14.3 (c) the pairing with `F_f^H` collapses to a
+  non-zero multiple of the coefficient at `η`. Inputs: D7.2,
+  D13.1′, D14.0–D14.2, S8.3, S13.1, S14.1–S14.6, S6.1′. Source: Shelstad 1979, Lemma 5.3,
+  pp. 40–41 (the stable form: the Fourier transform of the extended function is a
+  multiple of the stable character of the attached tempered parameter; the proof refers
+  to that of Lemma 5.1 for the use of the Weyl integration formula). Consumer: S14.9.
+- S14.8 `CartanFourierUniquenessStatement` (a statement about abelian Lie groups): let
+  `L` be an abelian Lie group with a continuous isomorphism `L ≅ C × ℝ^k`, `C` compact,
+  and `F` a continuous integrable function on `L`. If `∫_L F η⁻¹ = 0` for every
+  continuous unitary character `η` of `L`, then `F = 0`. This is the injectivity of the
+  Fourier transform on `L¹(L)`. For `C × ℝ^k` it follows from the uniqueness of Fourier
+  coefficients on the compact abelian Lie group `C` (a torus times a finite group) and
+  from Fourier inversion on `ℝ^k`. It is applied to `L = H̃ = T̃ × A_H`; the cover splits
+  over the vector group `A_H`. Source: Wallach 1988, 7.A.4, pp. 277–281 (harmonic analysis
+  on tori). Consumer: S14.9.
+- S14.9 `TemperedOrbitalSeparationStatement` (scope *connected real points*): let
+  `f ∈ 𝒞(⁰G)` be such that, for every irreducible tempered `τ` of `G` with
+  `A_G`-character `χ⁻¹` and every regular character `Θ_τ` of `τ`, `f Θ_τ` is
+  `μ`-integrable on `⁰G` and `∫_{⁰G} f Θ_τ dμ = 0`. Then the orbital integral
+  `orbitalIntegralOn` (D13.3) of `f` vanishes at every regular `γ ∈ ⁰G`, for every
+  `OrbitalMeasureData μ γ`. *Route.* Downward induction on the split rank `k`. Suppose
+  the orbital integrals of `f` vanish at the regular points of all Cartan subgroups of
+  split rank greater than `k`, and let `H` have split rank `k`. By S14.4, `F_f^H`
+  extends to `H̃`. By S14.7, its Fourier coefficients are combinations of the vanishing
+  pairings. By S14.8, `F_f^H = 0`. As `|ε_R Δ| = |D|^{1/2} ≠ 0` at regular points, the
+  integrals over `⁰G/H` vanish there. By S14.1 (c), `H_γ` has finite index in
+  `Z_{⁰G}(γ)`, so every `OrbitalMeasureData μ γ` gives a positive multiple of the
+  integral over `⁰G/H_γ`. When `k` is the largest split rank, the hypothesis of S14.4
+  is empty. Inputs: D13.1, D13.1′, D13.3, D14.0–D14.2, S14.1–S14.8. Source: Shelstad
+  1979, Lemma 5.3, pp. 40–41 (the stable form, for `f ∈ 𝒞(G)`); Bouaziz 1994, p. 582 (the
+  non-stable analogue, as the input of Corollary 3.3.2 (c)); Arthur 1978, Corollary (a)
+  of Theorem 2, p. 388 (the statement); Varadarajan 1977, Part II, and Arthur 1984,
+  Theorem 1.1.1 (**missing**). Consumer: S13.4.
+- B14.1 `harrisNormOneFixedMeasureTemperedOrbitalDensity_of_general` —
+  `Bridge.HarrisSimilitude`. Derives the Library's
+  `Langlands.Shimura.KottwitzReal.HarrisNormOneFixedMeasureTemperedOrbitalDensityStatement D C`
+  (module `Langlands.Shimura.PEL.HarrisTemperedOrbitalHaarScaling`) from S13.4 with
+  `c = 0` for `R = harrisSimilitude D C`, which has connected real points (S3.2).
+  (i) *Measures.* Choose a Haar measure `μ` on `G₁ = normOne σ = ⁰G`. For every `γ` with
+  `IsRegularSemisimple D C γ`, choose a right-invariant Haar measure `η` on
+  `sliceCentralizer D γ` and a measure `ν` on `orbitalQuotient D γ` with
+  `IsCompatible`; this is an `OrbitalMeasureData μ (normalized σ γ)` (D13.3).
+  `normalized σ γ` is `γ` divided by a positive central scalar, so it is regular in
+  `⁰G` (the identification of `IsRegular` with `IsRegularSemisimple`, B13.1).
+  (ii) *Closure criterion.* A function `F : X → ℂ` lies in the closure of a subspace `V`
+  of `X → ℂ` for the product topology exactly when every finite combination
+  `Σ_i a_i ev_{f_i}` of evaluations that vanishes on `V` vanishes at `F`. For `X` the
+  space `TestFunction σ χ`, `V` the span of `normOneTemperedTraceFunctions D C χ μ` and
+  `F` the orbital integral at `normalized σ γ`, the traces and the orbital integral are
+  linear in the test. For the orbital integral this holds because the conjugacy class of
+  a regular semisimple element is closed, so the orbital integrals of compactly supported
+  tests converge. Such a combination therefore amounts to the single test
+  `φ = Σ_i a_i f_i`, all of whose tempered traces vanish. (iii) *Central characters.* An
+  irreducible tempered `τ` of `R` with `A_G`-character `χ⁻¹` underlies a
+  `RealRepresentation D C` (S1.9) whose central character agrees with `χ⁻¹` on the
+  positive scalars, so its trace at `φ` is one of the traces in (ii). By D13.1′ (iii)
+  this trace is `∫ φ Θ_τ dμ`, which therefore vanishes. A Harris test
+  (`Langlands.Shimura.KottwitzReal.TestFunction σ χ`) is covariant by `χ` under the
+  positive scalars, which form `A_G`, and is not required to be covariant under the rest
+  of the centre (that is the separate predicate `IsCentrallyCovariant`). So through S1.9
+  it is a test in `TestFunction R χ|_{A_G}`, the space of S13.4. The traces in (ii) are
+  those of tempered representations whose central character agrees with `χ⁻¹` on the
+  positive scalars only, which makes the hypothesis of (ii) at least as strong as that
+  of S13.4. S13.4 with `c = 0` then gives the vanishing of the orbital integral of `φ`.
+  Inputs: S13.4,
+  S1.9, S3.2, D13.3, B13.1 (the identifications of regular elements and of orbital
+  measures), Library `HarrisNormOneFixedMeasureTemperedOrbitalDensityStatement`,
+  `normOneTemperedTraceFunctions`, `NormOneOrbitalInTemperedTraceClosure` (module
+  `Langlands.Shimura.PEL.HarrisTemperedOrbitalHaarScaling`), `TestFunction`,
+  `sliceCentralizer`, `orbitalQuotient`, `normalized` (module
+  `Langlands.Shimura.PEL.HarrisKottwitzRealTests`). Consumer: §5.11.
+
 Order of work: WP1 → WP2 → WP3 → WP4 → WP5 → WP6 → WP7 → WP8 → WP9 → WP10 → WP11 →
-WP12 → WP13, and inside each package the order of the list; each item's inputs precede it.
+WP12 → WP13 (D13.1–S13.3) → WP14 (without B14.1) → S13.4 and the rest of WP13 → B14.1,
+and inside each package the order of the list; each item's inputs precede it.
 Every statement after WP3 is stated for all `R` in its scope, and its instances are
 corollaries through S3.2.
 
@@ -4537,6 +4851,36 @@ of `σ⁻¹` for the shape `σB` and of `σ` for `B`. Forms are conjugate-linear
   non-archimedean `F`, where `K` is open), equates the two iterated integrals.
 - *General results consumed.* S2.10 and S2.11, through B12.8.
 
+### 5.11 `HarrisNormOneFixedMeasureTemperedOrbitalDensityStatement`
+
+Module `Langlands.Shimura.PEL.HarrisTemperedOrbitalHaarScaling`, namespace
+`Langlands.Shimura.KottwitzReal`. For some Haar measure `μ` on `G₁`, and at every `γ`
+with `IsRegularSemisimple D C γ` for some right-invariant Haar measure on
+`sliceCentralizer D γ` with a compatible quotient measure `ν`, it asks the following
+for every continuous `χ : Subgroup.center G →* ℂˣ`. The functional
+`f ↦ orbitalIntegral (normalized σ γ) ν f` on `TestFunction σ χ` lies in the closure,
+for the topology of pointwise convergence, of the span of the trace functions of the
+tempered `RealRepresentation D C` whose central character agrees with `χ⁻¹` on the
+positive scalars (`NormOneOrbitalInTemperedTraceClosure`,
+`normOneTemperedTraceFunctions`).
+
+- *Use in the Library.* The same module proves
+  `harrisNormOneTemperedOrbitalDensity_of_fixedMeasures`: the statement implies
+  `HarrisNormOneTemperedOrbitalDensityStatement`, the same density for every Haar
+  measure and every choice of orbital measures. With
+  `harrisTemperedTraceRegularOrbitalReduction` it also implies
+  `HarrisTemperedTraceRegularOrbitalStatement`
+  (`harrisTemperedTraceRegularOrbitalFixedMeasureReduction`).
+- *General results consumed.* S13.4 with `c = 0` only, and through it S14.9 and WP14.
+  The statement concerns one functional, the orbital integral at a regular point. By the
+  closure criterion of B14.1 (ii) it is equivalent to the separation of orbital integrals
+  by tempered traces. Neither density among all invariant distributions nor Bouaziz
+  1994, Corollary 3.3.2 (a), is needed: for an orbital integral the latter says nothing
+  new.
+- *Bridge B14.1.* `harrisNormOneFixedMeasureTemperedOrbitalDensity_of_general`, through
+  the choice of measures, the closure criterion and the realization of irreducible
+  tempered representations as `RealRepresentation D C` (S1.9).
+
 ## 6. Real rank one
 
 For `n ≥ 2` the real points of the derived group of the similitude group are
@@ -4718,7 +5062,12 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   Proposition 10.5 and Theorem 10.6, p. 336); §X.3, pp. 347–349 ((10.20)–(10.23),
   Lemma 10.15, compared in §2.9, not used); Proposition 10.24 and Theorem 10.25,
   pp. 355–356; Theorem 10.36, p. 372; §X.9 (the Zuckerman tensoring functor); §XII.7,
-  p. 460 (limits of discrete series, Theorem 12.26).
+  p. 460 (limits of discrete series, Theorem 12.26); for WP14, from the table of
+  contents and the pages named: §V.6, pp. 137–141 (Proposition 5.27, the Weyl
+  integration formula, as cited on p. 402); §X.3, pp. 347–353; §XI.4, pp. 401–403
+  (p. 402: the functions `F_f^{G/T}`, Lemma 10.17, the jump formulas (11.36)), with
+  Corollary 10.13, p. 343 (the character of `D_n^+ ⊕ D_n^−`); §XI.6, pp. 407–420; §XI.7, pp. 421–424; §XII.3, pp. 436–446; §XII.4, pp. 447–451; §XII.7,
+  pp. 460–466; §XII.8, pp. 467–472.
 - N. R. Wallach, *Real Reductive Groups I*, Academic Press, 1988,
   `wallach-1988-real-reductive-groups-i` (SHA-256 `c021af2481d3ab479ab1cca0ae66e3e077fcfdec11b77df02b4b91cd31ba8dc9`) (PDF page = printed page + 20): 0.5.1–0.5.3,
   pp. 10–11; 1.3.2, Lemma, p. 23; 1.3.3 (2), p. 24 (Schur orthogonality); 1.4.7–1.4.8, p. 28; 1.8.2, p. 39; introduction to Chapter 2, p. 41; 2.1.1–2.1.8, pp. 42–46;
@@ -4732,7 +5081,11 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   p. 114; Theorem 5.5.6, p. 155 (finitely many irreducible `(𝔤, K)`-modules
   with a given infinitesimal character); Lemma 6.A.4.1 and Theorem 6.A.4.2,
   pp. 220–224 (Harish-Chandra's theorem on infinitesimally unitary modules, for
-  connected `G`).
+  connected `G`); for WP14: §2.3, pp. 56–59
+  (Cartan subgroups); 2.4.4 (§2.4, pp. 60–64, the Weyl integration formula); 7.4.1,
+  p. 243; Theorem 7.4.6, p. 247 (`F_f^T` for a compact Cartan subgroup, continuous from
+  `𝒞(G)`); 7.4.8–7.4.10, pp. 248–250 (`F_f^H` for a general Cartan subgroup, under
+  integrality of `ρ`); 7.A.4, pp. 277–281 (harmonic analysis on tori).
 - L. Clozel and P. Delorme, *Le théorème de Paley-Wiener invariant pour les groupes de
   Lie réductifs II*, Ann. Sci. ÉNS 23 (1990), `clozel-delorme-1990-invariant-paley-wiener-II` (SHA-256 `dd70f4069fdeec6fc31e44557f239080f5c169743dc8aa2de5b69659da594432`)
   (PDF page = printed page − 191): introduction, pp. 193–195 (the hypothesis
@@ -4835,13 +5188,24 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   `2b4b9a2d9f3026ee9da78f72d62db77060ac3a5da66299b88b4fd267b400b309`) (PDF page =
   printed page − 383): p. 384 (`G` the real points of a reductive group over `ℝ`; the
   Schwartz space and tempered invariant distributions); Theorem 2 and its Corollary (a),
-  p. 388.
+  p. 388 (the paper defers the proofs of Theorems 1 and 2 to a later publication,
+  p. 388).
 - A. Bouaziz, *Intégrales orbitales sur les groupes de Lie réductifs*, Ann. Sci. École
   Norm. Sup. (4) 27 (1994), 573–609, `bouaziz-1994-real-group-orbital-integrals` (SHA-256
   `cfbb91a619bf7ca8de4972e9fa4b533bcaa32e52a52aefede77afa4e9d6ed833`) (PDF page =
   printed page − 571): §1.2, p. 576 (the groups treated); Corollary 3.3.2 (c), p. 582;
   §3.2, conditions I1–I4, pp. 579–581, Théorème 3.2.1, p. 581; §6, Théorème 6.2.1,
-  p. 592, for S13.5.
+  p. 592, for S13.5; the orbital integral over `G/Z(G, γH⁰)`, §3.1, p. 579, the
+  imaginary signature (*), p. 581, Théorème 3.3.1 and the
+  attribution of Corollary 3.3.2 (c) to Arthur 1984 and the non-stable analogue of
+  Shelstad 1979, Lemma 5.3, p. 582, for WP14.
+- D. Shelstad, *Characters and inner forms of a quasi-split group over ℝ*, Compositio
+  Math. 39 (1979), 11–45, `shelstad-1979-characters-inner-forms-quasi-split` (SHA-256
+  `cf0552cd8b075b47165a2fa6b466df9b5b13e1a18ed50a2703485de35f29d26b`) (PDF page =
+  printed page − 9): Lemma 5.3 and its proof, pp. 40–41 (for `f ∈ 𝒞(G)`; the proof
+  refers to that of Lemma 5.1 for the use of the Weyl integration formula), and p. 13
+  (the partial order on conjugacy classes of Cartan subgroups by inclusion of their
+  split tori), for WP14.
 
 Sources needed and not readable in the shared literature (**missing**):
 
@@ -4867,6 +5231,11 @@ Sources needed and not readable in the shared literature (**missing**):
 - Harish-Chandra, *Harmonic analysis on real reductive groups I*, J. Funct. Anal. 19
   (1975), 104–204: characters and Schwartz spaces for reductive groups of
   Harish-Chandra's class — for S13.1 and S13.2 beyond the connected semisimple case.
+- V. S. Varadarajan, *Harmonic Analysis on Real Reductive Groups*, Lecture Notes in Math.
+  576, Springer, 1977, Part II (reference [V] of Bouaziz 1994): the invariant integral,
+  its jump relations and the characters of discrete series — for S14.3, S14.4 and S14.9.
+- J. Arthur, *On some problems suggested by the trace formula*, Lecture Notes in Math.
+  1041 (1984), 1–49 (reference [A-2] of Bouaziz 1994), Theorem 1.1.1 — for S14.9.
 - D. Shelstad's transfer and character results for real groups, as cited by Clozel 1991,
   §3.4 ([33]–[35] there): existence of associated functions and determination of stable
   orbital integrals by stable tempered characters — for S11.7 (b).
