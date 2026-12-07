@@ -14,12 +14,16 @@ by the positive scalar torus has cuspidal image and a nonzero trace.
 archimedean kernel. It has the same hypotheses together with a predicate `P` on
 `ArchimedeanGL.SmoothCompactKernel L (r + 1)`. For every `g₀ ∈ GL_{r+1}(L_∞)` some kernel in `P`
 must have nonnegative real values everywhere and positive real part at `g₀`. The conclusion is
-the same with `P a` added for the archimedean kernel `a` of the global test. With it, the
-archimedean kernel on the globalized group can be chosen to match a test on the induced group,
-as the comparison of the two trace formulas requires. `cyclicInductionAuxiliaryKernelGlobalTest`
+the same with `P a` added for the archimedean kernel `a` of the global test. The matching
+conditions in the conclusion concern only the two finite auxiliary places. To obtain an
+archimedean matching test for the kernel of the global test, as the comparison of the two trace
+formulas requires, it suffices to take for `P` a class of kernels that admit matching tests on the
+induced group and to prove the positivity hypothesis for that class. The conclusion `P a` then
+gives a matching test for `a`.
+`cyclicInductionAuxiliaryKernelGlobalTest`
 proves it, and
-`cyclicInductionAuxiliaryGlobalTest` derives the original statement with `P = True`, using
-`exists_nonneg_kernel_pos`.
+`cyclicInductionAuxiliaryGlobalTest` derives `CyclicInductionAuxiliaryGlobalTestStatement` from
+it with `P = True`, using `exists_nonneg_kernel_pos`.
 
 The proof excludes the finite set of ramified places when choosing each
 prime. Primality of the extended ideal implies uniqueness of the upper place

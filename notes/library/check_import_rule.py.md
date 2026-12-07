@@ -41,8 +41,11 @@ BRIDGES = {
     "Nyll": ["Langlands/ClassFieldTheory/"],
     "FontaineWintenberger": ["Langlands/LocalFactor/Ramification/Wintenberger/"],
     "Stacks": ["Langlands/AlgebraicGeometry/DvrAffineReducedFibre/",
-               "Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean"],
-    "Hironaka": [],
+               "Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean",
+               "Langlands/Cohomology/ArtinComparison/ElementaryFibrationProof.lean",
+               "Langlands/AlgebraicGeometry/NormalSurfaceResolutionProof.lean"],
+    "Hironaka": ["Langlands/AlgebraicGeometry/PrincipalizationProof.lean",
+                 "Langlands/AlgebraicGeometry/ResolutionOfSingularitiesProof.lean"],
     "WeilConjectures": [],
 }
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)", re.M)

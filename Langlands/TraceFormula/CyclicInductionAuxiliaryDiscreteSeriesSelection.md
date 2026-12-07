@@ -19,3 +19,25 @@ extracts a single cuspidal presentation with nonzero character on each
 prescribed finite factor. Haar rescaling preserves that nonvanishing for the
 given local measures. At the distinguished place, the component is
 unitarizable and generic, so the selection premise yields the stated twist.
+
+`CyclicInductionAuxiliaryKernelDiscreteSeriesSelectionStatement` is the same
+selection with a prescribed class `A` of archimedean kernels. Its extra
+hypothesis is that for every `g₀ ∈ GL_{r+1}(L_∞)` some smooth compactly
+supported kernel in `A` takes nonnegative real values everywhere and has
+positive real part at `g₀`. Its conclusion also states `A a` for the
+archimedean kernel `a` of the selecting global test. The statement gives no
+archimedean matching by itself: it only transmits membership in `A`. For
+the comparison at infinity, take `A` to be a class of kernels that admit
+matching tests on the induced group, and verify the positivity hypothesis
+for that class. The selected kernel then admits a matching test because
+`A a` holds. The Library result `cyclicInductionInfinitePositiveKernels`
+(module `Langlands.BaseChange.CyclicInductionArchimedeanKernel`) supplies
+products of matched archimedean tests that are nonnegative everywhere and
+positive at any given point.
+`cyclicInductionAuxiliaryKernelDiscreteSeriesSelection` proves it by the
+argument above, with `cyclicInductionAuxiliaryKernelGlobalTest` in place of
+`cyclicInductionAuxiliaryGlobalTest`.
+`CyclicInductionAuxiliaryDiscreteSeriesSelectionStatement` is the case where
+`A` holds for every kernel: `cyclicInductionAuxiliaryDiscreteSeriesSelection`
+derives it from `cyclicInductionAuxiliaryKernelDiscreteSeriesSelection`, with
+`exists_nonneg_kernel_pos` supplying the positivity hypothesis.

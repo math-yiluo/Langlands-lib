@@ -278,6 +278,24 @@ private theorem laurentEvaluation_idempotentPoint_self
     rw [pairedIdempotentPoint_val, pairedIdempotentPoint_val, hi]
   · rfl
 
+/-- Each coefficient of the paired torus orbit of a vector is a Laurent polynomial function
+of the torus parameter. -/
+theorem exists_laurentEval_pairedIdempotent
+    (P : S ⊗[k] A) (hP : P * P = P) (hPQ : Commute P (σ.baseChange S P))
+    (ℓ : S ⊗[k] W →ₗ[S] S) (x : S ⊗[k] W) :
+    ∃ p : S[T;T⁻¹],
+      ∀ u : Sˣ, laurentEval u p = ℓ (ρ.act S (σ.pairedIdempotentPoint P hP hPQ u) x) := by
+  let L := S[T;T⁻¹]
+  let f := IsScalarTower.toAlgHom k S L
+  let t := (LaurentPolynomial.isUnit_T (R := S) 1).unit
+  let g := σ.pairedIdempotentPoint (changeCoefficients f P) (idempotent_map f hP)
+    (idempotentCommute_map σ f hPQ) t
+  refine ⟨coefficient ℓ (ρ.act L g (constantVector x)), fun u => ?_⟩
+  have he := coefficient_act_map ρ (laurentEval u) g x ℓ
+  rw [laurentEvaluation_idempotentPoint_self P hP hPQ u, constantVector_self,
+    coefficient_self] at he
+  exact he.symm
+
 private theorem pairedIdempotentPoint_dualScalarUnit
     (P : S ⊗[k] A) (hP : P * P = P) (hPQ : Commute P (σ.baseChange S P))
     (h : (P - σ.baseChange S P) + σ.baseChange S (P - σ.baseChange S P) =

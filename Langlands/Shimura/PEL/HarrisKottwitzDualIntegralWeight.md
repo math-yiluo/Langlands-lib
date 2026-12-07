@@ -46,3 +46,21 @@ the negative of the sum of the dual weight coordinates. Evaluating where the
 functional is nonzero and using the coefficient's central character
 identifies that power with the central character. Inversion gives the
 stated formula for the inverse character.
+
+The theorem `harrisCoefficientDualMatrixLie_placeIdentity` keeps the
+central character and the product highest-weight vector, fixes a real
+place \(i\), and assumes that every \(u\) on the unit circle comes from a
+central real point of multiplier one whose matrices are \(u\,1\) at \(i\) and
+the identity at every other place. Under these hypotheses, the identity matrix at \(i\) and zero
+elsewhere acts on the whole dual coefficient as the sum of the dual
+weight coordinates at \(i\) times the identity. The point comparison
+above, the central character and the inverse-character formula show that
+each circle point of the paired idempotent torus acts on every vector by
+\(u^{-m}\), where \(m\) is the sum of the dual weight coordinates at \(i\). For a
+vector \(x\) and a functional \(\ell\), `exists_laurentEval_pairedIdempotent`
+gives a Laurent polynomial whose values are the \(\ell\)-coefficients of the
+torus orbit of \(x\). It agrees with \(\ell(x)\,T^{-m}\) on the infinite unit
+circle, hence everywhere. If some unit \(u\) acted otherwise on \(x\), a
+functional nonzero on the difference would contradict this. So every
+torus point acts by \(u^{-m}\), and `tangentDifferential_pairedIdempotent`
+turns this into the tangent action by \(-m\), whose contragredient is \(m\).

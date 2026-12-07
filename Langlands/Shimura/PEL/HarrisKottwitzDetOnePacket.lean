@@ -55,7 +55,11 @@ abbrev HarrisDetOnePacketClasses (μ : Measure S) (k : I → ℤ)
 
 variable {V : Type h} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
-private theorem memLp_harrisDetOneProductRestrict_iff_haar
+/-- For Haar measures, square-integrability of a matrix coefficient of an action of
+`HarrisUnitaryGroup n I d` with a unitary power character on the scalar circles is equivalent
+to square-integrability of the corresponding coefficient of its restriction to the
+determinant-one product. -/
+theorem memLp_harrisDetOneProductRestrict_iff_haar
     (hn : 0 < n) (π : U →* (V →L[ℂ] V)) (k : I → ℤ)
     (hscalar : ∀ z x, π (harrisSignatureCircleScalar n d z) x = harrisScalarPowerCharacter k z • x)
     (hπ : IsContinuousRepresentation π)

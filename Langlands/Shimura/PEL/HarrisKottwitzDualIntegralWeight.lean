@@ -1,6 +1,7 @@
 import Langlands.Shimura.PEL.HarrisKottwitzDualHighestWeight
 import Langlands.Shimura.Coefficients.SimilitudeIdempotentTorus
 import Langlands.Shimura.Unitary.ComplexMatrixInvolution
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 /-!
 # Integral diagonal weights of the Harris contragredient
@@ -333,6 +334,110 @@ theorem inv_centralCharacter_eq_zpow_sum_harrisCoefficientDualHighestWeight
   apply inv_injective
   rw [inv_inv, ← zpow_neg]
   exact Units.ext (mul_right_cancel₀ hx he)
+
+/-- A complex Laurent polynomial is determined by its values on the unit circle. -/
+private theorem laurent_eq_of_eval_circle {p q : LaurentPolynomial ℂ}
+    (h : ∀ u : Circle, AlgebraicCurve.laurentEval (S := ℂ) (Circle.toUnits u) p =
+      AlgebraicCurve.laurentEval (S := ℂ) (Circle.toUnits u) q) :
+    p = q := by
+  have : Infinite (Set.Ioc (-Real.pi) Real.pi) :=
+    (Set.Ioc_infinite (by linarith [Real.pi_pos])).to_subtype
+  have : Infinite Circle :=
+    Infinite.of_injective Circle.argEquiv.symm Circle.argEquiv.symm.injective
+  apply sub_eq_zero.mp
+  obtain ⟨d, r, hr⟩ := LaurentPolynomial.exists_T_pow (p - q)
+  have hr0 : r = 0 := by
+    apply Polynomial.eq_zero_of_infinite_isRoot
+    have hinj : Function.Injective (fun u : Circle => (u : ℂ)) := fun x y hxy =>
+      Circle.coe_injective hxy
+    apply (Set.infinite_range_of_injective hinj).mono
+    rintro _ ⟨u, rfl⟩
+    have he := congrArg (AlgebraicCurve.laurentEval (S := ℂ) (Circle.toUnits u)) hr
+    rw [_root_.map_mul, map_sub, h u, sub_self, zero_mul] at he
+    change LaurentPolynomial.eval₂ (algebraMap ℂ ℂ) (Circle.toUnits u)
+      (Polynomial.toLaurent r) = 0 at he
+    rw [LaurentPolynomial.eval₂_toLaurent, Algebra.algebraMap_self] at he
+    exact he
+  have hm : (p - q) * LaurentPolynomial.T (d : ℤ) = 0 := by
+    rw [← hr, hr0, map_zero]
+  exact (LaurentPolynomial.isUnit_T (R := ℂ) (d : ℤ)).mul_left_eq_zero.mp hm
+
+/-- Suppose that every circle point at one real place is a central real point of
+multiplier one. Then the identity matrix at that place acts on the whole dual coefficient by
+the sum of the dual highest-weight coordinates there. -/
+theorem harrisCoefficientDualMatrixLie_placeIdentity
+    (χ : Subgroup.center ((G).Points ℝ) →* ℂˣ)
+    (hχ : HasCentralCharacter G (D.coefficientRepresentation ρ) χ)
+    (f : Module.Dual ℂ V) (wt : I → Fin n → ℤ)
+    (hf : IsProductHighestWeightVector (harrisCoefficientDualMatrixLie D C ρ)
+      (fun i p => (wt i p : ℂ)) f)
+    (i : I)
+    (hcentre : ∀ u : Circle, ∃ z : Subgroup.center ((G).Points ℝ), multiplier G z.val = 1 ∧
+      ∀ j : I, pointMatrices D C z.val j = if j = i then (u : ℂ) • 1 else 1) :
+    harrisCoefficientDualMatrixLie D C ρ (fun j => if j = i then 1 else 0) =
+      ((∑ p, wt i p : ℤ) : ℂ) • 1 := by
+  let X := placeIdempotent (n := n) i
+  obtain ⟨P, hP, hPc, hT, hChart⟩ :=
+    exists_paired_idempotent_of_matrix_idempotent D C X (placeIdempotent_mul_self i)
+  let Q := towerMap L ℂ P
+  have hQ : Q * Q = Q := by
+    change towerMap L ℂ P * towerMap L ℂ P = towerMap L ℂ P
+    rw [← _root_.map_mul, hP]
+  have hQc : Commute Q (τ Q) := by
+    rw [show τ Q = towerMap L ℂ ((G).baseChange ℂ P) from (towerMap_involution G L ℂ P).symm]
+    exact hPc.map (towerMap L ℂ)
+  have hCircle (u : Circle) (x : V) :
+      ρ.act ℂ (((G).baseChange L).pairedIdempotentPoint Q hQ hQc (Circle.toUnits u)) x =
+        (Circle.toUnits u ^ (-∑ p, wt i p) : ℂˣ) • x := by
+    obtain ⟨z, hν, hz⟩ := hcentre u
+    have hPoint :=
+      pointsMap_eq_pairedIdempotentPoint_of_placeScalar D C z.val hν i u hz P hP hPc hChart
+    have hTower :
+        (G).towerPoints L ℂ ((G).pairedIdempotentPoint P hP hPc (Circle.toUnits u)) =
+          ((G).baseChange L).pairedIdempotentPoint Q hQ hQc (Circle.toUnits u) := by
+      apply Subtype.ext
+      apply Prod.ext
+      · apply Units.ext
+        change towerMap L ℂ (((G).pairedIdempotentPoint P hP hPc (Circle.toUnits u)).val.1 : B) =
+          ((((G).baseChange L).pairedIdempotentPoint Q hQ hQc (Circle.toUnits u)).val.1 : T)
+        rw [pairedIdempotentPoint_val, pairedIdempotentPoint_val, _root_.map_mul, map_add, map_add,
+          _root_.map_one, map_smul, map_smul, towerMap_involution]
+      · rfl
+    have hinv := inv_centralCharacter_eq_zpow_sum_harrisCoefficientDualHighestWeight
+      D C ρ χ hχ f wt hf z hν i u hz
+    rw [← hTower, ← hPoint]
+    change D.coefficientRepresentation ρ z.val x = _
+    rw [hχ z x, zpow_neg, ← hinv, inv_inv, Units.smul_def]
+  have hAll (x : V) (u : ℂˣ) :
+      ρ.act ℂ (((G).baseChange L).pairedIdempotentPoint Q hQ hQc u) x =
+        (u ^ (-∑ p, wt i p) : ℂˣ) • x := by
+    apply sub_eq_zero.mp
+    by_contra hne
+    obtain ⟨ℓ, hℓ⟩ := Module.Projective.exists_dual_ne_zero ℂ hne
+    obtain ⟨q, hq⟩ := exists_laurentEval_pairedIdempotent ρ Q hQ hQc ℓ x
+    have hC (v : ℂˣ) :
+        AlgebraicCurve.laurentEval (S := ℂ) v (LaurentPolynomial.C (ℓ x)) = ℓ x :=
+      LaurentPolynomial.eval₂_C _ _ _
+    have hqC : q = LaurentPolynomial.C (ℓ x) * LaurentPolynomial.T (-∑ p, wt i p) := by
+      apply laurent_eq_of_eval_circle
+      intro w
+      rw [hq, hCircle w x, _root_.map_mul, hC, AlgebraicCurve.laurentEval_T, Units.smul_def,
+        map_smul, smul_eq_mul, mul_comm]
+    apply hℓ
+    rw [map_sub, ← hq u, hqC, _root_.map_mul, hC, AlgebraicCurve.laurentEval_T, Units.smul_def,
+      map_smul, smul_eq_mul, mul_comm, sub_self]
+  have hLie := coefficientLie_chart_eq_pairedTangent D C ρ X P hT
+  apply LinearMap.ext
+  intro g
+  apply LinearMap.ext
+  intro x
+  rw [harrisCoefficientDualMatrixLie_apply]
+  change -g (D.coefficientLie ρ ((D.complexLieChartEquiv C).symm (HarrisLieAlgebra.mk 0 X)) x) = _
+  rw [hLie]
+  rw [tangentDifferential_pairedIdempotent ρ Q hQ hQc (pairedIdempotent_tangent D Q) x
+    (-∑ p, wt i p) (hAll x)]
+  simp only [map_smul, smul_eq_mul, LinearMap.smul_apply, Module.End.one_apply, Int.cast_neg,
+    neg_mul, neg_neg]
 
 /-- The shift by the half-sum of upper triangular positive roots at each real place. -/
 def harrisShiftedWeight (wt : I → Fin n → ℤ) (i : I) (p : Fin n) : ℝ :=

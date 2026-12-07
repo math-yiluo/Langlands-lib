@@ -1,0 +1,93 @@
+# Integrality of the local covers over a function field at almost all places
+
+The module
+`Langlands.Covering.BrylinskiDeligne.FunctionFieldSplitAdelicCoverIntegralLift`
+proves `IntegralLiftStatement` of the module
+`Langlands.Covering.BrylinskiDeligne.FunctionFieldSplitAdelicCover`. It first
+derives it from `IntegralSplittingStatement` of the module
+`Langlands.Covering.BrylinskiDeligne.LocalSplitCoverIntegral`, and then
+supplies the proof `LocalSplitCover.integralSplittingStatement` of that
+statement (module
+`Langlands.Covering.BrylinskiDeligne.LocalSplitCoverIntegralSplittingStatementProof`).
+All declarations are in the namespace
+`Langlands.Covering.BrylinskiDeligne.FunctionFieldSplitAdelicCover`.
+
+## Setting
+
+\(F\) is a function field over a finite field \(k\) containing a primitive
+\(n\)-th root of unity (`hζ`). For a place \(v\) of \(F\), \(F_v\) is the
+completion `curvePlaceCompletion v`, a nonarchimedean local field
+(`curvePlaceCompletion_isNonarchimedeanLocalField`), with valuation ring
+`kpCurveIntegralRings v` and local units `curvePlaceUnits v`. The Steinberg
+symbol `curvePlaceSteinbergSymbol hζ v` is the Hilbert symbol of degree \(n\)
+of \(F_v\) carried back to \(\mu_n(F)\) by the inverse of the isomorphism
+`curvePlaceRootsOfUnityEquiv hζ v` \(:\mu_n(F)\cong\mu_n(F_v)\).
+`S : SteinbergTorusCover q M δ E` is a cover of \(G(F)\) by \(K_2(F)\) for the
+bisector datum \(\delta=(D,\eta)\), and `L` is a family of local data: at each
+place \(v\), a cover `(L v).cover` of \(G(F_v)\) by \(K_2(F_v)\) for the
+base-changed bisector datum `δ.baseChange (L v).pK`. `IntegralLiftStatement`
+says that for almost all places \(v\) the integral subgroup
+`integralLift L (curvePlaceSteinbergSymbol hζ) kpCurveIntegralRings curvePlaceUnits v`
+of the local cover meets \(\mu_n(F)\) trivially.
+
+## Results
+
+- `curvePlaceUnits_le_ker_orderHom`: the local units at a place have order
+  zero. `curvePlaceUnits v` is the unit group of the valuation subring of the
+  normalized valuation of \(F_v\), and an element has order zero exactly when
+  this valuation is \(1\) there (`valuationOrder_eq_zero_iff`).
+- `integralLiftStatement_of_integralSplitting`: `IntegralLiftStatement` holds
+  for all universe levels \(u, v, w\), given `IntegralSplittingStatement` at
+  the universe levels \(u\) of the completions and \(w\) of the local covers,
+  as the hypothesis `hS`. The proof runs as follows.
+  1. The values \(\eta(\alpha_j^\vee)\in F^\times\) at the finitely many simple
+     coroots of \(G\) are local units at almost all places
+     (`eventually_units_map_mem_curvePlaceUnits`, combined over the simple
+     roots by `Filter.eventually_all`). Fix such a place \(v\).
+  2. The local cover at \(v\) is the push-out of `(L v).cover` along
+     `curvePlaceSteinbergSymbol hζ v`. Take
+     \(\theta =\) `curvePlaceRootsOfUnityEquiv hζ v`, which is injective and
+     carries this symbol to the Hilbert symbol of \(F_v\) by definition of
+     `curvePlaceSteinbergSymbol`.
+  3. Every place is tame: \(n\) is invertible in the residue field of \(F_v\)
+     (`curvePlaceCompletionResidueField_natCast_ne_zero`).
+  4. At a simple coroot of the base-changed pinning, the base-changed
+     \(\eta\) is the image in \(F_v^\times\) of the value of \(\eta\) at the
+     corresponding simple coroot of \(G\)
+     (`BisectorDatum.baseChange_eta_simpleCorootBasis`), a local unit by
+     the choice of \(v\), hence of order zero.
+  5. `kpCurveIntegralRings v` is the ring of integers of \(F_v\)
+     (`mem_curvePlaceCompletionIntegers_iff_mem_integer`), and the local units
+     have order zero.
+  6. `LocalSplitCover.comap_inl_integralLift_eq_bot_of_eta_mem_ker` (module
+     `Langlands.Covering.BrylinskiDeligne.LocalSplitCoverIntegralLift`) then
+     gives the conclusion at \(v\). It compares the local cover with the
+     \(n\)-fold cover of \(G(F_v)\) along \(\theta\), takes the splitting over
+     the integral subgroup \(K_v\) with trivial character given by
+     `IntegralSplittingStatement`, and shows that the integral subgroup maps
+     into its image.
+
+- `integralLiftStatement`: `IntegralLiftStatement` holds for all universe
+  levels \(u, v, w\). The proof applies
+  `integralLiftStatement_of_integralSplitting` to
+  `LocalSplitCover.integralSplittingStatement`, which proves
+  `IntegralSplittingStatement` for all universe levels, so no hypothesis
+  remains.
+
+## Sources
+
+- J.-L. Brylinski and P. Deligne, *Central extensions of reductive groups by
+  \(K_2\)*, Publ. Math. IHÉS 94 (2001), §10.7, printed pp. 71–72: at the places
+  where \(\mu_v\) has order prime to the residue characteristic,
+  \(K_2(\mathcal O_v)\) maps trivially to \(\mu_v\), and the local cover has a
+  lifting of \(G(\mathcal O_v)\) meeting \(\mu_v\) trivially. Here \(n\) is
+  prime to the characteristic of \(F\), since \(F\) contains a primitive
+  \(n\)-th root of unity, so the Hilbert symbol of degree \(n\) is tame at
+  every place. The lifting of
+  \(G(\mathcal O_v)\) is replaced by the subgroup generated by the integral root
+  lifts and the lifts of unit values, and the places are restricted to those
+  where \(\eta\) has unit values at the simple coroots.
+- W. T. Gan and F. Gao, *The Langlands–Weissman program for Brylinski–Deligne
+  extensions*, Astérisque 398 (2018), §4 (tame case), printed pp. 207–212;
+  Theorem 4.2 (printed p. 211): the cover splits over \(K\) when \(\eta\) takes
+  values in \(\mathcal O_F^\times\).

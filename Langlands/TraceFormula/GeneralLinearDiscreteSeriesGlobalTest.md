@@ -35,11 +35,13 @@ prescribed class. It takes in addition a predicate `P` on
 `ArchimedeanGL.SmoothCompactKernel K (r + 1)` such that for every `g₀ ∈ GL_{r+1}(K_∞)` some
 kernel in `P` has nonnegative real values everywhere and positive real part at `g₀`. Its
 conclusion additionally states `P a` for the archimedean kernel `a` of the global test. The proof
-below uses the archimedean kernel only through these two properties at the archimedean component
-of the rational element `γ` (step 2), so any such class can be used. For example, the archimedean
-factors can be required to be products of local tests matched under a transfer.
+below uses the archimedean kernel only through these two properties: nonnegativity of its real
+values on the whole archimedean group, and positivity of its real part at the archimedean
+component of the rational element `γ` (step 2). So any such class can be used. For example, `P`
+can be a class of products of local tests matched under a transfer, once the positivity
+hypothesis has been proved for that class.
 `exists_globalTest_trace_ne_zero` is the case `P = True`, where the kernel comes from
-`exists_nonneg_kernel_pos`; its statement is unchanged.
+`exists_nonneg_kernel_pos`.
 
 The proof follows Arthur–Clozel (1989), Chapter 1, proof of Lemma 6.5 (printed pp. 54–55), and
 Henniart–Lemaire (2011), II.6.7–II.6.9 (printed pp. 123–125).

@@ -1,0 +1,9 @@
+# Spherical integrals for adjacent singleton swaps
+
+`singletonSpherical` is the positive section of the singleton induction from trivial characters with real normalized exponents. The logarithmic flat weights give its smoothness and its left transformation law in triangular decomposition. It takes the value one on the compact group and is right invariant under that group.
+
+The real and complex adjacent convergence bounds apply when the real difference of the two exponents is positive. They give a map realizing the integral in the signed Weyl coordinates. The image of the spherical section is constant on the compact group by right invariance of the integral. The left transformation law then determines the image everywhere as a scalar multiple of the spherical section for the permuted exponents.
+
+The signed adjacent chart result, for the given additive Haar measure, is derived in this module from the adjacent convergence bounds `real_adjacent_dominated` and `complex_adjacent_dominated` of the module `Archimedean.AdjacentPresentation` and the landing lemma `exists_adjacentIntertwining` of the module `Archimedean.AdjacentLanding`. Positivity of the scalar is derived by evaluating at the identity: there the image equals the scalar, and it is the integral of an everywhere positive function against the product Haar measure.
+
+Background: in [Knapp (1986), Chapter VII, §5, Proposition 7.4](https://doi.org/10.1515/9781400883974) (the Gindikin–Karpelevič formula, printed pp. 177–178), the integral of the spherical function over a unipotent group factors as a product of such integrals, and the explanation following the proposition identifies this integral with the value at the identity of an intertwining operator applied to the spherical vector. The scalar computed here is the factor of one simple reflection. The module does not use that factorization.

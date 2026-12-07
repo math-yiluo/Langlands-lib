@@ -22,6 +22,11 @@ on the determinant-one group. The result is Haar measure on the matrix
 group, so invariance under Haar rescaling allows the prescribed
 norm-one Haar measure transported by the matrix chart. The scalar
 character has unit norm, so the matrix coefficient test agrees with
-the determinant-one test. At this fixed character, every bounded
+the determinant-one test. In positive dimension `0 < n`, for a jointly
+continuous action of `HarrisUnitaryGroup n I d` on which the scalar
+circles act by the power character, any Haar measure on that group and
+any s-finite Haar measure on the determinant-one product, this
+equivalence of square-integrability is
+`memLp_harrisDetOneProductRestrict_iff_haar`. At this fixed character, every bounded
 intertwiner of the restricted actions intertwines the original
 actions, proving injectivity on classes.

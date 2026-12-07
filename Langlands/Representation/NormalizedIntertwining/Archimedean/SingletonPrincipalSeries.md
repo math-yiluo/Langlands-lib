@@ -1,0 +1,9 @@
+# The scalar principal series of singleton blocks
+
+Let the inducing blocks `π_i` have size one and let `χ_i` be characters of `GL_1(F)` satisfying two hypotheses: every compact-finite vector `v` of `π_i` satisfies `v(g) = χ_i(g) v(1)` (`hχ`), and the function `g ↦ χ_i(g)` belongs to the space of `π_i` (`hχmem`). Under these hypotheses `inducedKFinite_singletons_eq_principalSeries` identifies the compact-finite induced space with the scalar principal series of the same twisted characters. Both spaces are submodules of functions on the same general linear group. This realizes normalized parabolic induction in the singleton case. [Mœglin–Waldspurger, §I.1, p. 607](https://www.numdam.org/articles/10.24033/asens.1595/)
+
+The principal-series characters are `singletonTwistedCharacter χ s`, indexed by natural numbers `k`. For `0 ≤ k < n` its value at `a ∈ Fˣ` is `χ_k` evaluated on the scalar matrix of `a`, multiplied by `|a|_F^{s_k}`, where `|·|_F` is the normalized absolute value. For `k ≥ n` the definition takes the value `1`; the principal series uses only the indices `k < n`.
+
+The singleton unipotent radical is the upper unitriangular subgroup and the singleton Levi maps to the diagonal torus. With zero-based positions, the half modulus exponent in position \(i\) is \((n-1)/2-i\). Thus the block inducing multiplier equals the principal-series multiplier of the characters `singletonTwistedCharacter χ s`.
+
+For the inclusion into the scalar principal series, use the scalar character covariance of an induced vector on the diagonal and upper unitriangular factors. For the reverse inclusion, the smooth scalar principal-series covariance gives membership in the block induced space by the covariance criterion `mem_inducedKFinite_of_character_covariance`; this criterion needs the character function to lie in each block space, which is the hypothesis `hχmem`. Compact finiteness is the same right-translation condition on both carriers.

@@ -6,7 +6,8 @@ import Langlands.TraceFormula.SimpleTraceGeometricExpansionSum
 
 The orbital terms of the rational twisted classes meeting one regular twisted norm fibre of the
 norm-one Harris division group add up to half the total weight of the quadratic idèle norm
-classes of that fibre, times the volume of the rational points of the fibre centralizer. -/
+classes of that fibre, times the volume of the quotient of the fibre centralizer by its
+rational points. -/
 
 noncomputable section
 

@@ -1,12 +1,18 @@
 # Complex rank-one moments
 
-The compact matrix in `ComplexUnitaryCompactChart.chartCompact_val` has entries
+The compact matrix of the complex rank-one chart, described by
+`ComplexUnitary.chartCompact_val` (module `ComplexUnitaryCompactChart`), has entries
 linear in \(1,z,\bar z\), divided by \(\sqrt{1+|z|^2}\). The scalar monomials
 for integration in this chart are \(z^p\bar z^q(1+|z|^2)^d\).
-These integrals give the complex rank-one Gamma factors of
-G. I. Olshanskii, *Intertwining operators and complementary series in the class of
-representations induced from parabolic subgroups of GL(n) over a locally compact
-division algebra*, §5, printed pp. 252–254.
+
+As background: for a pair of characters of \(\mathbb C^\times\), the full rank-one
+Gamma factor of G. I. Olshanskii, *Intertwining operators and complementary series in
+the class of representations induced from parabolic subgroups of GL(n) over a locally
+compact division algebra*, §5.2, printed p. 253, depends on the absolute angular weight
+of the quotient character. The module does not use that factor. Its regularizer
+`chartRegularizer ε u = 1/Γ(u+ε/2)` depends only on the parity \(\epsilon\) of the
+chart degree, and it arises from the radial moment calculation below as a common
+denominator for all monomials of that parity.
 
 The integrability estimate applies \(|z|\le\sqrt{1+|z|^2}\). Polar
 coordinates separate the radial integrand from \(\exp(i(p-q)\theta)\).

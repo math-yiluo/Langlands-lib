@@ -9,7 +9,16 @@ inverse. This gives a point of multiplier one, naturally in the
 coefficient algebra.
 
 The universal unit in the Laurent polynomial ring gives a point for the
-entire curve. Over an infinite field, if the scalar points act on a
+entire curve. Let `S` be a field that is an algebra over the field `k`,
+and let `P` be an idempotent of `S ⊗ A` that commutes with its image under
+the involution. Then `exists_laurentEval_pairedIdempotent` gives, for each
+`S`-linear functional `ℓ` on `S ⊗ W` and each vector `x`, a Laurent
+polynomial over `S` whose value at every unit `u` of `S` is `ℓ` of the
+action of the paired point of parameter `u` on `x`. The polynomial is the
+`ℓ`-coefficient of the universal point applied to `x`. Its values follow
+from naturality of the representation under evaluation at `u`.
+
+Over an infinite field, if the scalar points act on a
 vector by `u^m` for an integer `m`, naturality and separation of
 Laurent polynomials by evaluation at units force every
 scalar action coefficient to be the corresponding multiple of `T^m`.

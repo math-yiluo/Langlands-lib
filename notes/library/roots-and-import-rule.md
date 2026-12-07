@@ -125,11 +125,11 @@ directories whose files may import a copy are:
 | --- | --- |
 | `Nyll/` | the files under `Langlands/ClassFieldTheory/`; those that import the copy now are `Langlands/ClassFieldTheory/Global/Artin/` (seven files), `Langlands/ClassFieldTheory/Local/Artin/` (three files) and `Langlands/ClassFieldTheory/Local/QuadraticNormIndex.lean`, besides two files of `Langlands/ClassFieldTheory/Local/General/` that import only the open zone |
 | `FontaineWintenberger/` | `Langlands/LocalFactor/Ramification/Wintenberger/` (nine of its ten files import the copy) |
-| `StacksCore/`, `StacksFrontier/` | `Langlands/AlgebraicGeometry/DvrAffineReducedFibre/` and `Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean` |
-| `Hironaka/` | none yet; a bridge file adds its row here and its path to `BRIDGES` in the check script |
+| `StacksCore/`, `StacksFrontier/` | `Langlands/AlgebraicGeometry/DvrAffineReducedFibre/`, `Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean`, `Langlands/Cohomology/ArtinComparison/ElementaryFibrationProof.lean` and `Langlands/AlgebraicGeometry/NormalSurfaceResolutionProof.lean` |
+| `Hironaka/` | `Langlands/AlgebraicGeometry/PrincipalizationProof.lean` and `Langlands/AlgebraicGeometry/ResolutionOfSingularitiesProof.lean` |
 | `WeilConjectures` | none |
 
-The two Stacks bridges show the pattern. `Langlands.AlgebraicGeometry.DvrAffineReducedFibre.schemeReducedFibre`
+The first two Stacks bridges show the pattern. `Langlands.AlgebraicGeometry.DvrAffineReducedFibre.schemeReducedFibre`
 (`Langlands/AlgebraicGeometry/DvrAffineReducedFibre/SchemeReducedFibreProof.lean`) proves the
 Library's `SchemeReducedFibreStatement` (Tag 09IL) by the copy's theorem
 `AlgebraicGeometry.exists_finiteExtension_smoothAt_genericPoints_fiber_normalization_pullback`;
@@ -143,6 +143,28 @@ From these two, outside the bridge directories, `Langlands.AlgebraicGeometry.dvr
 proves `DvrAffineReducedFibreStatement` (the affine reduced fibre theorem for a flat algebra of
 finite type over a discrete valuation ring with smooth generic fibre) and
 `Langlands.AlgebraicGeometry.dvrStableNormalization` proves `DvrStableNormalizationStatement`.
+The third, `Langlands/Cohomology/ArtinComparison/ElementaryFibrationProof.lean`, proves the
+Library's `Langlands.Cohomology.ArtinComparison.ArtinElementaryFibrationNeighborhoodStatement`
+(SGA 4, Exposé XI, Proposition 3.3: a complex point of a smooth affine complex scheme has an open
+neighbourhood that is an elementary fibration) by the copy's
+`Stacks.EtaleCohomology.existsElementaryFibrationNeighbourhood`, with
+`AlgebraicGeometry.isProper_of_isProjectiveMorphism` to turn the copy's projective
+compactification into the proper one of `HasRelativeCurveCompactification`.
+The fourth Stacks bridge, `Langlands.AlgebraicGeometry.normalSurfaceResolution`
+(`Langlands/AlgebraicGeometry/NormalSurfaceResolutionProof.lean`), proves the Library's
+`NormalSurfaceResolutionStatement` (Lipman's resolution of a normal surface whose singular points
+are finitely many and have normal completed local rings, Tag 0BGP) by the copy's
+`AlgebraicGeometry.tfae_exists_isAlteration_isRegular`.
+
+The Hironaka bridge `Langlands/AlgebraicGeometry/ResolutionOfSingularitiesProof.lean` proves the
+Library's `Langlands.AlgebraicGeometry.ResolutionOfSingularitiesStatement` (resolution of
+singularities over `ℂ` with a smooth proper model, a consequence of Kollár's Theorem 36 (1)–(3)
+that asserts no functoriality) as
+`Langlands.AlgebraicGeometry.resolutionOfSingularities`. It applies the copy's
+`AlgebraicGeometry.exists_functorial_resolution` to the nonempty affine opens of integral schemes
+of finite type over `ℂ`, which are inputs of the copy's theorem, and glues the resolutions by the
+theorem's commutation with smooth morphisms, applied to the open inclusions, through the Library's
+`SmoothLocusResolution.ofNonemptyAffineOpens` and `resolutionOfSingularities_of_integral`.
 
 **The open zone of `Nyll/`.** Three directories of `Nyll/` are algebra on Mathlib's notions and
 may be imported by any Library file: `Nyll/ValuedFieldTheory/Valuation/`,
@@ -179,7 +201,9 @@ bridge directory nor of the open zone, (3) the files of a copy that import the L
 status is 0 when (2) and (3) are empty, 1 otherwise; `--list` prints every direct import of a
 copy.
 
-On the Library as it is, the check finds 38 Library files that import a copy directly (27 import
-`Nyll/`, 9 `FontaineWintenberger/`, 2 `StacksFrontier/`), no file of a copy that imports the
-Library, and no import outside the bridge directories and the open zone, so that its exit status
-is 0.
+On the Library as it is, the check finds 762 Library files that import a copy directly (682 import
+`WeilConjectures`, 43 `Nyll/`, 34 the Stacks extract, 11 `FontaineWintenberger/` and 2 `Hironaka/`;
+a file may import more than one), no file of a copy that imports the Library, and 1,843 imports
+outside the bridge directories and the open zone (1,774 of `WeilConjectures`, 53 of
+`StacksFrontier/`, 11 of `Nyll/` and 5 of `FontaineWintenberger/`), so that its exit status is 1:
+the rule above does not yet hold.
