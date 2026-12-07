@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers; §5.10 adds a consumer for `GL_N(ℝ)` and `GL_N(ℂ)` outside that route.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with nine exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with ten exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -56,7 +56,9 @@ which that commit does not contain; the names `AnalyticMatrixCoefficientStatemen
 `unnormalizedAdjoint_of_blockMatrixCoefficient` there are proposals, like every other
 proposed name below. Ninth, WP14
 (including B14.1) and §5.11 refer to Library commit
-`088c6aceebc293c074b681af061ff013f3bc0adb`.
+`088c6aceebc293c074b681af061ff013f3bc0adb`. Tenth, S5.7 and the sentence of S2.11 that names it
+refer to Library commit
+`40c613df847a417cc7e01b86fd5bcbbc81e806f1`.
 
 Summary of the decisions:
 
@@ -488,7 +490,7 @@ scopes, written in each item of §4:
 - *inner type* (`hR : R.IsInnerType`): S1.4 (i)–(ii) and the definition D1.8, S1.5, S1.5′, S2.4 (the infinitesimal
   character; the central character needs no hypothesis), S2.4′, S2.5, S2.8, S5.1′,
   S5.2, S5.3,
-  S5.3′, S5.5, S6.1, S6.3–S6.5, S6.7, S7.1, S8.4, S8.5, S9.1, S10.1–S10.3, S10.6,
+  S5.3′, S5.5, S5.7, S6.1, S6.3–S6.5, S6.7, S7.1, S8.4, S8.5, S9.1, S10.1–S10.3, S10.6,
   S13.1–S13.3; S2.7 in addition for connected `G`, S6.1′ and S6.6 in addition for
   connected `⁰G`;
 - *connected real points* (`hR : R.IsConnectedRealPoints`): S5.4, S6.2, S8.0–S8.3,
@@ -1782,7 +1784,9 @@ earlier items and the Library or Mathlib declarations it uses.
   smooth functions of moderate growth with right translation and no topology, and a
   Banach `R₂` containing its `K`-finite functions as smooth vectors would need one growth
   exponent for all of them, which the block's `moderateGrowth` field (one exponent for
-  each function) does not provide; and it says nothing for `GL_n(ℂ)`. B12.8 needs no
+  each function) does not provide; and it says nothing for `GL_n(ℂ)`. The family form,
+  for holomorphic families of induced modules of `R` and of its finite central coverings,
+  is S5.7. B12.8 needs no
   such extension. For a block with admissible `K`-finite module `X`, the form `b(u, ·)`
   restricted to `X` factors through the `K`-isotypic projection `E_τ` of the types `τ`
   of `u`, and `E_τ X` is finite-dimensional, so `b(u, w) = ∑_j a_j (E_τ w)(y_j)` for
@@ -2235,6 +2239,129 @@ earlier items and the Library or Mathlib declarations it uses.
   their embedding into principal series); Wallach 1988, 2.2.3, p. 49, for the split
   component of `GL(n, ℝ)`; Badulescu–Renard 2010, §9.2, (9.1), Remark 9.3 and (9.4),
   p. 1133, for (c).
+- S5.7 `HolomorphicFamilyLiftingStatement` — module
+  `Langlands.Representation.Archimedean.HolomorphicFamilyCasselmanWallachStatement`
+  (scope *inner type*, for `G` and for its finite central coverings): the
+  Casselman–Wallach theorem for holomorphic families of induced Harish-Chandra modules,
+  Bernstein–Krötz 2014, Theorems 11.6 and 11.7. It is the family form of the
+  single-module lifting recorded in S2.11 (*The Casselman–Wallach extension*).
+  *Coverings.* The structure of §1.1 has no covering field (§1.2). A finite central
+  covering of `G` enters as a topological group `G̃` with a surjective homomorphism
+  `p : G̃ →* G` that is a local homeomorphism and whose kernel is finite and central (a
+  predicate `IsFiniteCentralCover p`); `p = id` is the linear case, so the statement for
+  coverings contains the statement for `G`. Through `p`, `G̃` is a Lie group; its
+  subgroups are `K̃ = p⁻¹(K)`, `M̃ = p⁻¹(M)` and the identity components `Ã`, `Ñ` of
+  `p⁻¹(A)` and `p⁻¹(N)`, which `p` maps isomorphically onto the simply connected groups
+  `A` and `N`; derivatives are taken along the lifts `t ↦ exp^~(tX)` of the one-parameter
+  subgroups of `G`. *Data.* A parabolic pair `P` (D6.1) and an irreducible unitary
+  representation `σ` of `M̃` on a Hilbert space `H_σ` whose `K̃ ∩ M̃`-finite vectors form an
+  admissible `(𝔪, K̃ ∩ M̃)`-module: Bernstein–Krötz's irreducible unitarizable
+  Harish-Chandra module `V_σ` of Theorem 11.5 (p. 48), with its smooth globalization
+  `H_σ^∞`. For minimal `P` the group `M̃` is compact and `σ` is any irreducible
+  finite-dimensional representation. For `ν ∈ 𝔞_ℂ^*`, `π_{σ,ν}` is the smooth normalized
+  induced representation `Ind_{M̃ÃÑ}^{G̃}(σ ⊗ e^ν ⊗ 1)` (D6.2, with `G̃` and `M̃ÃÑ` in place
+  of `G` and `MAN`) in its compact picture, whose space does not depend on `ν` (S5.2): the space `I^∞(σ)` of smooth `f : K̃ → H_σ^∞` with
+  `f(km) = σ(m)⁻¹ f(k)` for `m ∈ K̃ ∩ M̃`, a Fréchet space for the supremum norms on `K̃`
+  of all iterated derivatives along `𝔨` (Bernstein–Krötz's `C^∞(V_σ^∞ ×_{K_P} K)`,
+  p. 48), and its `K̃`-finite subspace `I_K(σ)` (their `C[V_σ ×_{K_P} K]`), a
+  `(𝔤, K̃)`-module under every `π_{σ,ν}`. (a) *Holomorphic lifting* (Theorem 11.7,
+  p. 49). Let `(π, E)` be a jointly continuous representation of `G̃` on a complex Banach
+  space and `E^∞` its smooth vectors, with the topology of all iterated derivatives. Let
+  `Ω ⊆ 𝔞_ℂ^*` be open and, for `ν ∈ Ω`, let `T(ν) : I_K(σ) → E^∞` be linear maps that
+  intertwine the `(𝔤, K̃)`-actions of `π_{σ,ν}` and `π`, such that `ν ↦ T(ν) v` is
+  holomorphic on `Ω` for every `v ∈ I_K(σ)`. Then there are continuous linear maps
+  `T^∞(ν) : I^∞(σ) → E^∞`, `G̃`-equivariant from `π_{σ,ν}` to `π`, with `T^∞(ν) = T(ν)` on
+  `I_K(σ)`, such that `ν ↦ T^∞(ν) v` is holomorphic on `Ω` for every `v ∈ I^∞(σ)` and
+  `(ν, v) ↦ T^∞(ν) v` is continuous on `Ω × I^∞(σ)`. (b) *Holomorphic Schwartz
+  preimages* (Theorem 11.6, p. 49, with the vector of Theorem 11.5, p. 48). For every
+  compact `Q ⊆ 𝔞_ℂ^*` there are `ξ_Q ∈ I_K(σ)` and a continuous map
+  `F : Q × I^∞(σ) → 𝒮(G̃)`, holomorphic in `ν` and linear in `v`, with
+  `Π_{σ,ν}(F(ν, v)) ξ_Q = v`, where `Π_{σ,ν}` is the integrated action. The vector depends
+  on `Q`: Theorem 11.5 fixes `Q` before choosing it, and one vector for all of `𝔞_ℂ^*`
+  does not exist in general. For the identity cover of `SL(2, ℝ)`, the upper triangular
+  minimal parabolic and `σ` trivial, the compact picture consists of the even
+  `K`-weights; for even `d` the homogeneous polynomials of degree `d` in `g e₁` span a
+  closed invariant subspace at `ν = −(d + 1)` (with `ρ = 1`) whose restrictions to `K`
+  have exactly the weights `−d, −d + 2, …, d`, and for `Q = {−(d + 1)}`, `d` larger than
+  the weights of a given `K`-finite `ξ`, the integrated action on `ξ` stays in that
+  subspace.
+  Here `𝒮(G̃)` is the Schwartz algebra of Bernstein–Krötz §2.5 (pp. 11–12): the smooth `f` with
+  `s(g)^n L_u R_w f ∈ L¹(G̃)` for all `u, w ∈ U(𝔤)` and `n ∈ ℕ`, for the maximal scale
+  structure `[s]` (§2.1.1, p. 5; for connected reductive groups it is the algebraic one,
+  Lemma 2.1, p. 6). Every representation on a seminormed space is bounded for this
+  scale (Example 2.7 (a), p. 8), so `𝒮(G̃)` acts on `E` and on `E^∞`. *Relations.* (a)
+  follows from (b) and the lifting at one parameter (Proposition 11.2, pp. 46–47): on a
+  relatively compact open `Ω' ⊆ Ω` with closure `Q ⊆ Ω`, set
+  `T^∞(ν) v = Π(F(ν, v)) T(ν) ξ_Q` (proof of Theorem 11.7, p. 50). The extensions defined
+  from two such sets agree on their overlap, since both are continuous and agree with
+  `T(ν)` on the dense subspace `I_K(σ)`. Through the continuity of the action of `𝒮(G̃)`
+  (§2.5), the same formula gives the joint continuity in (a) locally in `ν`, which the
+  statement of Theorem 11.7 does not record. At one
+  parameter the conclusion of (a) is Proposition 11.2 for `I_K(σ)` with `π_{σ,ν}`. The
+  statement of (a) is what the consumer below uses; (b) needs the Schwartz algebra
+  `𝒮(G̃)` as a definition. *Source and coverings.* Bernstein–Krötz assume `G` linear (§1,
+  p. 2 and §4, p. 20). For linear groups, the proof of Theorem 11.5 uses double induction
+  to reduce to minimal principal series (p. 49), then uses a finite-dimensional group
+  representation with the inducing compact type in its unipotent invariants, up to an
+  `A`-character. Appendix A applies the spherical estimates of Theorem 12.3 and the
+  Schwartz construction of Theorem 12.8. For the connected metaplectic double cover of
+  `SL₂(ℝ)`, the complexified differential of a finite-dimensional representation integrates
+  to `SL₂(ℂ)`. Its restriction to `SL₂(ℝ)`, pulled back to the cover, agrees with the
+  original representation by connectedness. The covering kernel therefore acts trivially
+  on the unipotent invariants used in the reduction. The inverse image of `{±I}` in the
+  cover is cyclic of order four and has a character acting by `−1` on the nontrivial
+  kernel element. For this genuine inducing type, the proposed extension to covers
+  requires a Schwartz preimage estimate for genuine principal series or a direct
+  holomorphic lifting result for covering groups. *Overlap.* The Library
+  has the single-parameter lifting for `GL_n(F)` and `p = id` only, in two forms, and no
+  family form. `Langlands.Archimedean.realSmoothCasselmanWallachExtension :
+  RealSmoothCasselmanWallachExtensionStatement` (module
+  `Langlands.Representation.Archimedean.SmoothCasselmanWallachProof`) treats an
+  irreducible admissible module of `GL_(r+1)(ℝ)` realized in a Banach representation
+  (S2.11). The property `Langlands.NormalizedIntertwining.Archimedean.PrincipalSeriesBanachExtension F n χ`
+  (module `Langlands.Representation.NormalizedIntertwining.Archimedean.PrincipalSeriesBanachExtension`)
+  is the conclusion of (a) at one parameter for the minimal principal series of
+  `GL_n(F)`, with `‖T h‖` bounded by finitely many supremum norms on `K` of
+  right-derivative words; it is proved for `GL_(r+1)(ℝ)` by
+  `Langlands.NormalizedIntertwining.Archimedean.RealPrincipalSeriesBanachExtension.principalSeriesBanachExtension_succ`,
+  and for `GL_n(ℂ)` it is `ComplexPrincipalSeriesBanachExtensionStatement` (module
+  `…NormalizedIntertwining.Archimedean.ComplexPrincipalSeriesBanachExtensionStatement`),
+  which that module states and does not prove. The family statement extends these rather
+  than replacing them: its target carrier `E^∞` is the Library's
+  `Langlands.Archimedean.DerivativeSmoothVectors I π` (module
+  `Langlands.Representation.Archimedean.SmoothDerivativeTopology`), defined for every Lie
+  group and Banach representation with the topology of all word derivatives, and for
+  `G = GL_n(F)`, `p = id` and minimal `P` the conclusion of (a) at each `ν ∈ Ω` is to be the
+  property `PrincipalSeriesBanachExtension`, with the constants of its bound uniform for
+  `ν` in compact subsets of `Ω`. *Consumer.* The extension of Bernstein–Lapid's
+  Theorem 2.3 from `K_∞`-finite to smooth sections of finite level, Bernstein–Krötz's
+  Remark 11.8 (p. 50) carried to the adelic quotient. Remark 11.8 applies to a quotient by
+  a discrete subgroup of finite covolume (Example 11.1 (a), p. 46), and the fixed-level
+  quotient of `G(F) \ G(𝔸)` need not have finite volume: for `GL_1` over `ℚ` at level
+  `Ẑ^×` it is `ℝ^× / {±1} ≅ ℝ_{>0}`, of infinite volume for `dt/t`. So the connected split
+  central direction is separated first: `G(𝔸) = A_G × G(𝔸)^1`, with `A_G` the identity
+  component of the real points of the maximal `ℚ`-split central torus of `Res_{F/ℚ} G`,
+  and `G(𝔸)^1` the common kernel of the `|χ|_𝔸` for the rational characters `χ` of `G`
+  (on a covering, through the preimage of `G(𝔸)^1` and the unique lift of the simply
+  connected group `A_G`). At a fixed level the quotient of the norm-one part is a finite union of quotients
+  `Γ_i \ G̃_∞^1` by arithmetic lattices of finite covolume, and the dependence on `A_G` is
+  recovered from `E(ag, φ, λ) = e^{⟨λ, H_P(a)⟩} E(g, φ(a ·), λ)` for `a ∈ A_G` (`ρ_P`
+  vanishes on `H_P(A_G)`), where `φ(a ·)` is again a section. Suppose that on a
+  neighbourhood of a parameter `ν₀`, a product of powers of affine root forms clears
+  the poles for the entire fixed-level inducing family. Suppose also that on each
+  lattice component the cleared `K_∞`-finite series form an intertwining family
+  holomorphic on that neighbourhood into the smooth vectors of a fixed weighted
+  Banach representation `L²_α(Γ_i \ G̃_∞^1)` as in Remark 11.8. Part (a) then extends
+  the cleared family to the smooth inducing space, and division gives the local
+  meromorphic continuation. Theorem 2.3(6) and the §8.6 Corollary of Bernstein–Lapid
+  (2024, pp. 191, 226) fix an inducing section before bounding its poles and growth.
+  The common neighbourhood, clearing factor and Banach target are separate inputs
+  for the family argument. For example, on an algebraic direct sum with basis `e_j`,
+  the family `T(z)e_j = z⁻ʲ` has only the hyperplane `z = 0` as a pole for every section
+  and requires unbounded clearing orders as the section varies. Inputs:
+  D1.1–D1.5, D1.7, D4.1–D4.3, D6.1, D6.1′, D6.2, S5.2. Source:
+  Bernstein–Krötz 2014, Example 11.1 (a), p. 46, Proposition 11.2, pp. 46–47, §11.3, Theorems 11.5–11.7,
+  pp. 48–49, the proof of Theorem 11.7 and Remark 11.8, p. 50.
 
 ### WP7. Tempered representations and discrete series
 
@@ -5176,6 +5303,13 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   `badulescu-renard-2010-unitary-dual` (folder; journal PDF `Badulescu-Renard--Unitary dual of GL(n) at archimedean places and global Jacquet-Langlands--2010.pdf`, SHA-256 `a20178a93ca053f71ecbcd16ad779b74f597169b71208621c6173da2af808c8b`) (PDF page = printed page − 1113): §7.1,
   (7.1)–(7.3), and Theorem 7.2, pp. 1129–1131; Proposition 9.1, p. 1132; §9.2, (9.1),
   Remark 9.3 and (9.4), p. 1133.
+- J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*,
+  Israel J. Math. 199 (2014), 45–111, cited from arXiv:0812.1684v3,
+  `bernstein-kroetz-2014-smooth-frechet-globalizations-arxiv-v3` (SHA-256 `f5f2e79d87532c9ac46389d7eb1606e0301eac0ba7c7972ab628e278e091ca3e`) (PDF page = printed page of the
+  arXiv version): §1, p. 2, and §4, p. 20 (linear reductive groups); §2.1.1–2.1.2 and
+  Lemma 2.1, pp. 5–6 (scale structures); Example 2.7, p. 8; §2.5, pp. 11–12 (`R(G)` and the
+  Schwartz algebra `𝒮(G)`); Example 11.1 (a), p. 46; Proposition 11.2, pp. 46–47; §11.3, Theorems 11.5–11.7,
+  pp. 48–49; the proof of Theorem 11.7 and Remark 11.8, p. 50 (for S5.7).
 
 - J. Arthur, *The characters of discrete series as orbital integrals*, Invent. Math. 32
   (1976), 205–261, `arthur-1976-characters-discrete-series-orbital-integrals` (SHA-256
