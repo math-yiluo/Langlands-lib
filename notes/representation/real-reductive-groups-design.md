@@ -2885,7 +2885,11 @@ on `G` and on `G⁰` agree.
   irreducibility is part of the classical definition and is not implied by D7.1, which
   holds for instance for the sum of two trivial characters of `U(1)`. In this section and
   below, *a discrete series of `G` modulo `A_G`* means an irreducible Hilbert
-  representation of `G` satisfying `IsDiscreteSeries` (D7.1). By S1.4 (i), `G = ⁰G × A_G` with `A_G ⊆ C(G)`,
+  representation of `G` satisfying `IsDiscreteSeries` (D7.1) on which `A_G` acts by a
+  continuous scalar character `A_G → ℂˣ`. By S1.4 (i), `G = ⁰G × A_G`. Every closed
+  `⁰G`-invariant subspace is then `G`-invariant, so the restriction to `⁰G` is
+  irreducible. Conversely, an irreducible discrete series on `⁰G` extends to one on `G`
+  by letting `A_G` act by the trivial character. We have `A_G ⊆ C(G)`,
   so `C(G) = (C(G) ∩ ⁰G) × A_G` and `G/C(G) = ⁰G/(C(G) ∩ ⁰G)`. Here `C(G) ∩ ⁰G` is the
   centre of `⁰G`, which is compact by S1.4 (ii). The central character is unitary, so
   the absolute values of the coefficients are functions on `G/C(G)`. Square
@@ -2897,21 +2901,26 @@ on `G` and on `G⁰` agree.
   integrable (Wallach 1988, 1.3.2, Lemma, p. 23, and its analogue modulo the centre
   with central character, 1.8.2, p. 39), and non-zero `K`-finite vectors exist because
   they are dense. Without unitarity
-  on `G`, the character of `A_G` may have modulus `≠ 1`; then the absolute values of
-  the coefficients are not functions on `G/C(G)`. D7.1 extends the classical notion to
-  that case through `⁰G` (§6 item 3). Source: Borel–Wallach 2000, 0.2.8,
+  on `G`, the character of `A_G` may have modulus `≠ 1`, in which case taking
+  absolute values retains dependence on the split coordinate. The D7.1 integrability
+  condition still uses `⁰G` (§6 item 3). Source: Borel–Wallach 2000, 0.2.8,
   p. 4 (the classical definition modulo the full centre); Kottwitz 1992, (4.1),
   p. 660.
 - S6.1 `DiscreteSeriesExistenceStatement` (scope *inner type*): `G` has discrete series
-  modulo `A_G` (irreducible, with `IsDiscreteSeries`, S6.5) iff `⁰G` has a compact Cartan subgroup, and every discrete series has an
-  infinitesimal character (S2.4). No parametrization is asserted at this scope. For
-  finitely many components the criterion passes from `(⁰G)⁰`: the restriction of an
-  irreducible `π` to `(⁰G)⁰` is a finite sum of irreducibles, all conjugate under `K`
-  (Borel–Wallach 2000, II.5.5, p. 42), whose coefficients are those of `π` on the cosets
-  (introduction to WP7); conversely a discrete series of `(⁰G)⁰` occurs in the
-  restriction of an irreducible summand of its induction to `⁰G`, a finite-index
-  induction. Inputs: D7.1, S1.4, D1.8, S2.4. Source: Borel–Wallach 2000, II.5.1, p. 40
-  (Harish-Chandra's criterion), II.5.4–5.5, pp. 41–42.
+  modulo `A_G` (irreducible, with `IsDiscreteSeries` and a continuous scalar
+  `A_G`-character, S6.5) iff `⁰G` has a compact Cartan subgroup. Every such discrete
+  series has an infinitesimal character (S2.4). The restriction to `⁰G` is unitary
+  and irreducible by D7.1 and S6.5. Harish-Chandra's admissibility and infinitesimal
+  irreducibility theorems apply on `⁰G` (Wallach 1988, Theorems 3.4.10–11, pp. 85–86).
+  The scalar differential of the `A_G`-character extends the infinitesimal
+  character to `𝔤`. For finitely many components the criterion passes from `(⁰G)⁰`.
+  The restriction of an irreducible unitary representation of `⁰G` to `(⁰G)⁰` is a
+  finite sum of irreducibles, all conjugate under `K` (Borel–Wallach 2000, II.5.5,
+  p. 42), and their coefficients inherit the integrability condition. Conversely, a
+  discrete series of `(⁰G)⁰` occurs in the restriction of an irreducible summand of
+  its finite-index induction to `⁰G`. The summand extends to `G` by the trivial
+  `A_G`-character. Inputs: D7.1, S1.4, D1.8, S2.4. Source: Borel–Wallach 2000,
+  II.5.1, p. 40 (Harish-Chandra's criterion), II.5.4–5.5, pp. 41–42.
 - S6.1′ `DiscreteSeriesParametrizationStatement` (scope *inner type*, with the
   additional hypothesis that `⁰G` is connected): the discrete series of `⁰G`
   correspond bijectively to the `W_K`-orbits of regular Harish-Chandra parameters, and
@@ -3114,7 +3123,8 @@ on `G` and on `G⁰` agree.
   Tensoring the local highest weight spaces gives the product line, and the
   local root-sum formulas give the product root-sum formula place by place.
 - S6.7 `DiscreteSeriesCoefficientDecayStatement` (scope *inner type*): let `π` be a
-  discrete series of `G` modulo `A_G` and `v, w` `K`-finite vectors. For every `r ≥ 0`
+  discrete series of `G` modulo `A_G` with a continuous scalar `A_G`-character
+  as in S6.5, and let `v, w` be `K`-finite vectors. For every `r ≥ 0`
   there is `c_r` with `|⟨π(g)v, w⟩| ≤ c_r Ξ(g) (1 + σ(g))^{-r}` for all `g ∈ ⁰G`. Here
   `Ξ` is the spherical function of D7.1 and `σ(k exp X) = |X|` for the Cartan
   decomposition `⁰G = K exp(𝔭 ∩ ⁰𝔤)` of S1.2 and a `K`-invariant norm on `𝔭`. In the
@@ -3338,9 +3348,12 @@ on `G` and on `G⁰` agree.
   `G = ⁰G × A_G` trivially on `⁰G` (S1.4), is a positive character of `G`, and
   `π ⊗ χ₊⁻¹` is unitary on `G`: on `⁰G` it is `π`, and `A_G` acts by the unitary
   character `ω/|ω|` (S1.5). Applying (a) to `π ⊗ χ₊⁻¹` gives
-  `π ≅ normalizedInduction P δ (iy + λ)`, where `λ ∈ 𝔞_G^* ⊆ 𝔞^*` is the real exponent
-  of `χ₊` on `A_G ⊆ A`. So the exponent is imaginary on `𝔞^* ∩ 𝔞_G^⊥` and its real part
-  on `𝔞_G` is dictated by `|ω|`. Inputs: D6.2, D7.1, D7.2, S1.4, S1.5, S2.4, S6.1, S5.4.
+  `π ≅ normalizedInduction P δ ν` with `ν = iy + λ`, where `λ` is the real exponent
+  of `χ₊` on `A_G ⊆ A` extended by zero on `𝔞 ∩ 𝔞_G^⊥`. The perpendicular is taken
+  for `traceForm`, given by the trace of left multiplication by `XY` on `𝔸`.
+  Thus `Re ν(H) = log ‖ω(exp H)‖` for `H ∈ 𝔞_G`, and `Re ν` vanishes on
+  `𝔞 ∩ 𝔞_G^⊥`.
+  Inputs: D6.2, D7.1, D7.2, S1.4, S1.5, S2.4, S6.1, S5.4.
   Source: Clozel–Delorme 1990, §2.1, pp. 198–199 (for an irreducible *unitary* tempered
   representation of `𝐆(ℝ)` there are a cuspidal `P = MAN`, a nondegenerate limit of
   discrete series `δ ∈ M^_L`, fine in the sense of their p. 194, and `ν ∈ i𝔞^*` with
@@ -6002,9 +6015,9 @@ the route could use it.
    neither a single twist of a unitary representation nor a basic representation. The twist description applies only to the *irreducible
    admissible* members of the class of D7.1. By S6.2 (b) each of them is a twist
    `π ⊗ χ₊` of one of the globally unitary representations above by a positive
-   character `χ₊` of `G` trivial on `⁰G`. In terms of exponents, each is a basic representation
-   whose exponent has the real part on `𝔞_G` prescribed by its central character `ω`
-   (through `|ω|`) and is imaginary on `𝔞^* ∩ 𝔞_G^⊥` (S6.2 (b)). Such a twist is
+   character `χ₊` of `G` trivial on `⁰G`. Each is a basic representation with exponent
+   `ν` satisfying `Re ν(H) = log ‖ω(exp H)‖` for `H ∈ 𝔞_G` and `Re ν = 0` on
+   `𝔞 ∩ 𝔞_G^⊥`, with orthogonality for the trace form (S6.2 (b)). Such a twist is
    unitary on `G` only when `χ₊ = 1`. Indeed, `A_G` is central and acts on `π ⊗ χ₊` by
    the character `ω`, and `|ω| = χ₊|_{A_G}` because `π` is unitary. So for `χ₊ ≠ 1`
    the twist is not a discrete series representation in the classical sense. That
