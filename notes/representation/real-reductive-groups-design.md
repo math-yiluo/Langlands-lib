@@ -4075,11 +4075,13 @@ consumer of §5.12 from it.
   `Langlands.Archimedean.VermaCentral.gel n k`, inserted by
   `Langlands.Shimura.KottwitzReal.harrisUnitaryBlockEnvelopingInclusion`, act on `S` by
   `Langlands.Archimedean.VermaShifted.character n (ν τ)`, the lower Verma central
-  character of a weight `ν τ`. In the integral normalization `(n − 1 − p)_p` of the
-  half-sum, the parameter `λ` in the block `τ` is `ℓ τ ∘ e τ`, for a strictly decreasing
+  character of a weight `ν τ`. Replacing the half-sum by its integral normalization
+  `(n − 1 − p)_p` shifts the parameter `λ` by the Weyl-invariant
+  `((n − 1)/2)(1, …, 1)`; the shifted parameter `b = λ + ((n − 1)/2)(1, …, 1)` lies in
+  the chamber of `λ`, and in the block `τ` it is `ℓ τ ∘ e τ`, for a strictly decreasing
   integral weight `ℓ τ` in the orbit of `(ν τ p + p)_p` and a permutation `e τ`. For the
   action `w·ℓ = ℓ ∘ w⁻¹` of permutations on weights, the permutation moving `ℓ τ` to the
-  chamber of `λ` is therefore `(e τ)⁻¹`. The numerator is the `W_K`-alternant of the monomial
+  chamber of `b`, which is that of `λ`, is therefore `(e τ)⁻¹`. The numerator is the `W_K`-alternant of the monomial
   `∏_i y_{τ, (e τ)⁻¹ i}^{ℓ τ i} = ∏_j y_{τ, j}^{ℓ τ (e τ j)}`, of exponents `ℓ τ ∘ e τ`,
   and the Weyl denominator is `harrisWeylDenominator` with the sign `sgn(e)`, the sign
   of the passage from the upper-triangular positive roots to those positive on `λ`. The regular character
@@ -5273,8 +5275,9 @@ the same module proves `HarrisRegularEllipticCharacterSumStatement` from it.
   `(n − 1) − ℓ τ ∘ e τ = m τ ∘ (s⁻¹ e τ)`. `harrisInverseWeylQuotient … E` substitutes
   `y ∘ E⁻¹` into the coefficient monomial, whose exponents become `m ∘ E`, and carries
   the sign `sgn(E)`. So the Weyl element of the consumer is `E τ = s⁻¹ e τ` in the
-  convention of S13.1″, where `λ = ℓ ∘ e` (for the permutation `e′ τ = (e τ)⁻¹` moving
-  `ℓ τ` to the chamber of `λ` it is `s⁻¹ (e′ τ)⁻¹`). The sign in each block is the
+  convention of S13.1″, where the shifted parameter `λ + ((n − 1)/2)(1, …, 1)` is
+  `ℓ ∘ e` (for the permutation `e′ τ = (e τ)⁻¹` moving `ℓ τ` to the chamber of `λ` it is
+  `s⁻¹ (e′ τ)⁻¹`). The sign in each block is the
   reversal sign `(−1)^{n(n−1)/2}` times the chamber sign `sgn(e τ)`, which matches the
   sign `(−1)^{n(n−1)/2}` of the identity above.
 
