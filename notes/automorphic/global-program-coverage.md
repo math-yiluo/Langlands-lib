@@ -4,7 +4,7 @@ This is the initial coverage ledger of the global automorphic program. Its table
 against Library commit `545ccb3366b363dc0fe0a6d000b281a88d7c2407`.
 The program has two required outputs: a general connected-reductive automorphic
 library over number fields, and the global inputs of Henniart's 2000
-local-correspondence construction. Neither track is complete.
+local-correspondence construction. Neither track was complete at that commit.
 
 The registered roadmap
 [`henniart-global-automorphic-roadmap-2026-11-02`](<../../literature/Global roadmap- Henniart's local Langlands correspondence and a modern automorphic library (2 November 2026).md>),
@@ -2296,6 +2296,83 @@ space and the closed packet span. [Whole-group spectrum](../../Langlands/Global/
 [spectral decomposition](../../Langlands/Global/AdelicSpectralDecompositionReduction.md),
 [spectral transform](../../Langlands/Global/AdelicSpectralTransformReduction.md)
 
+### Proofs of L3 statements at Library `07e4967e`
+
+This subsection was checked against Library
+`07e4967e26039c7103a0ef476d42a0889a82c304`. It records proofs of the
+Library's form of Getz–Hahn Theorem 10.5.1 and of the wave-packet and
+transform propositions listed in its table. Each theorem in the table
+proves exactly the listed proposition with no additional premises: the
+hypotheses quantified inside each proposition, including the structural
+data of the decomposition, are those of the proposition. The theorems have
+no universe parameters and depend on no axioms other than `propext`,
+`Classical.choice` and `Quot.sound`.
+
+`Langlands.Global.spectralDecomposition` proves
+`SpectralDecompositionStatement`, the Library's form of Getz–Hahn
+Theorem 10.5.1 on `[G]`. It concerns a maximal compact subgroup `K`, a
+minimal parabolic `P₀` with `P₀(𝔸)K = G(𝔸)` and the presented standard
+parabolics `P ⊇ P₀` for which `K` is an Iwasawa compact. Their spaces
+`parabolicSpectrum`, the closed spans of the wave packets of `P` over
+`i(𝔞_M^G)^*`, are finitely many with dense sum, equal for associate and
+orthogonal for non-associate parabolics, and the space of `G` itself is
+the discrete spectrum. The proof applies `spectralDecomposition_of_reduction` to
+`relativeWavePacketOrthogonality`, `relativeWavePacketAssociation`,
+`relativeWavePacketCompleteness` and `groupParabolicSpectrum`. The three
+relative premises are proved along the routes described above.
+
+`Langlands.Global.spectralTransform` proves `SpectralTransformStatement`,
+the isometry of Arthur 2005, Theorem 7.2 (b), on the full rational quotient
+`G(F) \ G(𝔸_F)`, with the full imaginary parameter spaces `i𝔞_P^*` and a
+closed, `G(𝔸)`-invariant range. Neither proposition identifies the spaces
+`parabolicSpectrum` on `[G]` with the range of a transform defined on
+Weyl-compatible families over `i(𝔞_M^G)^*`. That relative unitary
+transform of Getz–Hahn (10.22)–(10.24) on `[G]` is not part of these two
+propositions; compare the boundaries recorded in the section "Lapid Lemma 10
+and Theorem 2, unitarity, Delorme completeness, Getz–Hahn 10.5.1 and the
+spectral transform".
+
+- `relativeWavePacketOrthogonality` applies
+  `relativeWavePacketOrthogonality_of_innerProduct` to
+  `wavePacketInnerProduct_of_local localWavePacketInnerProduct`,
+  `eisensteinRegularParameter`, `LeftCosetSpace.productQuotientMeasure`
+  and `relativeWavePacketDescent`.
+- `relativeWavePacketAssociation` applies
+  `relativeWavePacketAssociation_of_inputs` to
+  `eisensteinFunctionalEquation`, `intertwiningSquareIntegrableExpansion`
+  and the imaginary-axis inputs that
+  `eisensteinTruncationImaginaryInputs_of_uniformAsymptotics` derives from
+  `localTruncatedEisensteinFamilyUniformAsymptotics`.
+- `wavePacketCompleteness` applies `wavePacketCompleteness_of_reduction` to
+  `spectralWitness` and to proofs of `WavePacketRapidDecayStatement`,
+  `WavePacketOrthogonalTranslationStatement` and
+  `TemperedWavePacketVanishingStatement`.
+  `relativeWavePacketCompleteness` is
+  `relativeWavePacketCompleteness_of_full wavePacketCompleteness wavePacketRapidDecay`.
+
+| Statement | Proof in the Library | File |
+| --- | --- | --- |
+| `Langlands.Global.LocalTruncatedEisensteinFamilyRemainderGeneralPositionStatement` | `Langlands.Global.localTruncatedEisensteinFamilyRemainderGeneralPosition` | [`Langlands/Global/AdelicTruncatedEisensteinFamilyRemainderGeneralPositionProof.lean`](../../Langlands/Global/AdelicTruncatedEisensteinFamilyRemainderGeneralPositionProof.md) |
+| `Langlands.Global.LocalTruncatedEisensteinFamilyUniformAsymptoticsStatement` | `Langlands.Global.localTruncatedEisensteinFamilyUniformAsymptotics` | [`Langlands/Global/AdelicTruncatedEisensteinFamilyUniformAsymptoticsProof.lean`](../../Langlands/Global/AdelicTruncatedEisensteinFamilyUniformAsymptoticsProof.md) |
+| `Langlands.Global.LocalTruncatedEisensteinFamilyUniformInnerProductStatement` | `Langlands.Global.localTruncatedEisensteinFamilyUniformInnerProduct` | [`Langlands/Global/AdelicTruncatedEisensteinUniformAsymptoticsProof.lean`](../../Langlands/Global/AdelicTruncatedEisensteinUniformAsymptoticsProof.md) |
+| `Langlands.Global.LocalWavePacketInnerProductStatement` | `Langlands.Global.localWavePacketInnerProduct` | [`Langlands/Global/AdelicLocalWavePacketProof.lean`](../../Langlands/Global/AdelicLocalWavePacketProof.md) |
+| `Langlands.Global.WavePacketInnerProductStatement` | `Langlands.Global.wavePacketInnerProduct` | [`Langlands/Global/AdelicWavePacketInnerProductProof.lean`](../../Langlands/Global/AdelicWavePacketInnerProductProof.md) |
+| `Langlands.Global.WavePacketIsometryStatement` | `Langlands.Global.wavePacketIsometry` | [`Langlands/Global/AdelicWavePacketIsometryProof.lean`](../../Langlands/Global/AdelicWavePacketIsometryProof.md) |
+| `Langlands.Global.LocalWavePacketNormBoundStatement` | `Langlands.Global.localWavePacketNormBound` | [`Langlands/Global/LocalWavePacketNormBoundProof.lean`](../../Langlands/Global/LocalWavePacketNormBoundProof.md) |
+| `Langlands.Global.BoundedWavePacketStatement` | `Langlands.Global.boundedWavePacket` | [`Langlands/Global/BoundedWavePacketProof.lean`](../../Langlands/Global/BoundedWavePacketProof.md) |
+| `Langlands.Global.EisensteinImaginaryAxisHolomorphyStatement` | `Langlands.Global.eisensteinImaginaryAxisHolomorphy` | [`Langlands/Global/AdelicEisensteinImaginaryHolomorphyProof.lean`](../../Langlands/Global/AdelicEisensteinImaginaryHolomorphyProof.md) |
+| `Langlands.Global.RelativeWavePacketOrthogonalityStatement` | `Langlands.Global.relativeWavePacketOrthogonality` | [`Langlands/Global/AdelicRelativeWavePacketOrthogonalityProof.lean`](../../Langlands/Global/AdelicRelativeWavePacketOrthogonalityProof.md) |
+| `Langlands.Global.RelativeWavePacketAssociationStatement` | `Langlands.Global.relativeWavePacketAssociation` | [`Langlands/Global/AdelicRelativeWavePacketAssociationProof.lean`](../../Langlands/Global/AdelicRelativeWavePacketAssociationProof.md) |
+| `Langlands.Global.WavePacketRapidDecayStatement` | `Langlands.Global.delormeWavePacketRapidDecay` | [`Langlands/Global/AdelicWavePacketRapidDecayProof.lean`](../../Langlands/Global/AdelicWavePacketRapidDecayProof.md) |
+| `Langlands.Global.WavePacketRapidDecayStatement` | `Langlands.Global.wavePacketRapidDecay` | [`Langlands/Global/AdelicRelativeWavePacketCompletenessProof.lean`](../../Langlands/Global/AdelicRelativeWavePacketCompletenessProof.md) |
+| `Langlands.Global.WavePacketOrthogonalTranslationStatement` | `Langlands.Global.wavePacketOrthogonalTranslation` | [`Langlands/Global/AdelicRelativeWavePacketCompletenessProof.lean`](../../Langlands/Global/AdelicRelativeWavePacketCompletenessProof.md) |
+| `Langlands.Global.TemperedWavePacketVanishingStatement` | `Langlands.Global.temperedWavePacketVanishing` | [`Langlands/Global/AdelicTemperedWavePacketVanishingProof.lean`](../../Langlands/Global/AdelicTemperedWavePacketVanishingProof.md) |
+| `Langlands.Global.WavePacketCompletenessStatement` | `Langlands.Global.wavePacketCompleteness` | [`Langlands/Global/AdelicWavePacketCompletenessProof.lean`](../../Langlands/Global/AdelicWavePacketCompletenessProof.md) |
+| `Langlands.Global.RelativeWavePacketCompletenessStatement` | `Langlands.Global.relativeWavePacketCompleteness` | [`Langlands/Global/AdelicRelativeWavePacketCompletenessProof.lean`](../../Langlands/Global/AdelicRelativeWavePacketCompletenessProof.md) |
+| `Langlands.Global.GroupParabolicSpectrumStatement` | `Langlands.Global.groupParabolicSpectrum` | [`Langlands/Global/AdelicGroupParabolicSpectrumProof.lean`](../../Langlands/Global/AdelicGroupParabolicSpectrumProof.md) |
+| `Langlands.Global.SpectralDecompositionStatement` | `Langlands.Global.spectralDecomposition` | [`Langlands/Global/AdelicSpectralDecompositionProof.lean`](../../Langlands/Global/AdelicSpectralDecompositionProof.md) |
+| `Langlands.Global.SpectralTransformStatement` | `Langlands.Global.spectralTransform` | [`Langlands/Global/AdelicSpectralTransformProof.lean`](../../Langlands/Global/AdelicSpectralTransformProof.md) |
+
 ## Cuspidal comparisons and global factor proofs
 
 The declarations in this section were checked in Library
@@ -2715,7 +2792,10 @@ the restricted cyclic candidate theorem and the two conditional candidate
 statements of that section. The Library
 proves each one by a theorem whose type is exactly the statement, at all of
 its universe levels and without hypotheses. The earlier sections remain
-records of the Library commits they name.
+records of the Library commits they name. Proofs of selected L3 statements,
+including `SpectralDecompositionStatement`, are listed in the subsection
+"Proofs of L3 statements at Library `07e4967e`" of the section
+"Lapid's pairing and the spectral decomposition".
 
 | Statement | Proof in the Library | File |
 | --- | --- | --- |
