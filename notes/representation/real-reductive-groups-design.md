@@ -800,8 +800,10 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   and noncompact pictures), §VII.2, printed pp. 169–171 (unitarity for imaginary `ν`,
   continuity, double induction (7.5)); Wallach 1988, §2.2 (parabolic pairs, from 2.2.1, p. 48) and 2.1.6–
   2.1.8, printed pp. 44–46 (minimal parabolic, Iwasawa decomposition);
-  Clozel–Delorme 1990, §1.2–1.3, printed pp. 197–198 (Levi components `M = ⁰M A`,
-  `I_P(δ, ν)` and its compact model `I_P(δ)`).
+  Clozel–Delorme 1990, §1.2–1.3, printed pp. 197–198 (Levi components `M = ⁰M A`, the
+  smooth induced space `I_P^∞(δ, ν)`, its `K`-finite subspace `I_P(δ, ν)` and Hilbert
+  completion `I_P^2(δ, ν)`, and their compact models `I_M^G(δ)^∞`, `I_M^G(δ)`,
+  `I_M^G(δ)^2`).
 - *Lean.* `ParabolicPair R` with the subgroups `Z_G(A)` (`ParabolicPair.leviSubgroup`)
   and `M` (`ParabolicPair.zeroLeviSubgroup`), module `…RealReductive.Parabolic`; the
   subgroups `A = exp 𝔞` (`ParabolicPair.splitSubgroup`) and `N`
@@ -811,14 +813,19 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   `R.ad` (`ParabolicPair.parabolicSubgroup`), module `…RealReductive.ParabolicSubgroups`;
   `P_A` is the subgroup `P.leviSubgroup ⊔ P.nilradicalSubgroup`; the hulls of `Z_G(A)` and
   `M` and the statement S5.1, module `…RealReductive.CentralizerRealReductiveStatement`
-  (names in WP6, S5.1); the constructors `ParabolicPair.leviGroup` and
-  `ParabolicPair.zeroLevi` (the real reductive groups `Z_G(A)` and `M`, whose fields
-  are supplied by S5.1), the induction subgroup `ParabolicPair.inductionSubgroup`
-  (`P_A = Z_G(A) N`) and `ParabolicPair.IsCuspidal`, module
-  `…RealReductive.Levi`; the equality `ParabolicPair.langlandsDecomposition hR`
-  of `P_A` and `P` under `hR : R.IsInnerType` (S5.1′);
-  `normalizedInduction P σ ν : HilbertRepresentation G` and its compact picture
-  `normalizedInductionCompact`, module `…RealReductive.Induction`.
+  (names in WP6, S5.1); the induction subgroup `ParabolicPair.inductionSubgroup`
+  (`P_A = Z_G(A) N`), the Lie algebra `ParabolicPair.zeroLeviLieAlgebra` (`𝔪`) and
+  `ParabolicPair.IsCuspidal`, module `…RealReductive.Levi`; the constructors
+  `ParabolicPair.leviGroup` and `ParabolicPair.zeroLevi` (the real reductive groups
+  `Z_G(A)` and `M`), module `…RealReductive.LeviGroup`, because their fields come from the
+  proof of S5.1; the equality `ParabolicPair.langlandsDecomposition hR`
+  of `P_A` and `P` under `hR : R.IsInnerType` (S5.1′); the smooth vectors
+  `normalizedInductionSmooth`, the space `normalizedInductionSpace`, the left translation
+  action `normalizedInductionTranslation`, the compact picture
+  `normalizedInductionCompact` and the statement `NormalizedInductionStatement`, module
+  `…RealReductive.Induction`; `normalizedInduction P σ ν : HilbertRepresentation G`,
+  built from the proof of `NormalizedInductionStatement`, module
+  `…RealReductive.InducedRepresentation` (D6.2).
 - *Overlap.* The p-adic shape is
   `Langlands.Aubert.General.leviNormalizedInductionFunctor` and
   `Langlands.Aubert.General.normalizedJacquetFunctor` (module
@@ -2082,9 +2089,16 @@ earlier items and the Library or Mathlib declarations it uses.
   closed, `Z ⊔ N ≤ parabolicSubgroup`, and a homeomorphism
   `M × A × N ≃ₜ ↥(Z ⊔ N)` with forward map `(m, a, n) ↦ m a n`.
 - D6.1′ `ParabolicPair.leviGroup`, `ParabolicPair.zeroLevi` (the real reductive groups
-  `Z_G(A)` and `M`, with the hulls and fields of S5.1), `ParabolicPair.inductionSubgroup`
-  (`P_A = Z_G(A) N`, a subgroup by S5.1 (iii)), `ParabolicPair.IsCuspidal` (`zeroLevi`
-  has a compact Cartan subgroup, §2.5) — `Levi`. Inputs: D6.1, S5.1, D1.1.
+  `Z_G(A)` and `M`, with the hulls and fields of S5.1) — `LeviGroup`, a module of its own
+  because these fields come from the proof of S5.1. Inputs: D6.1, S5.1, D1.1. Further
+  `ParabolicPair.inductionSubgroup` (`P_A = Z_G(A) N`, defined as the join of
+  `P.leviSubgroup` and `N`; by S5.1 (iii) the join is the product set `Z_G(A) N`),
+  `ParabolicPair.zeroLeviLieAlgebra` (`𝔪`, defined algebraically as the `X ∈ 𝔤` that
+  commute with `𝔞` and are orthogonal to `𝔞` for the trace form, after Knapp 1986, §V.5,
+  p. 133, (i) and (v): `𝔪 ⊥ 𝔞` and `𝔪 ⊕ 𝔞 = Z_𝔤(𝔞)`; so it does not need the group
+  `zeroLevi`) and `ParabolicPair.IsCuspidal` (a Cartan subalgebra of `𝔪`, in the sense of
+  Mathlib's `LieSubalgebra.IsCartanSubalgebra` as in D14.1, contained in `𝔨`: `M` has a
+  compact Cartan subgroup, §2.5) — `Levi`. Inputs: D6.1, D1.3.
 - S5.1′ `LanglandsDecompositionStatement` (scope *inner type*): `P_A = P`, that is
   `P = MAN` (with `M × A × N → P` a homeomorphism by S5.1 (iii)), `MA = Z_G(A) =
   P ∩ θ(P)`, and the Levi group `MA` is of inner type, resp. has connected real points,
@@ -2100,26 +2114,56 @@ earlier items and the Library or Mathlib declarations it uses.
   represented. Its use for `P = MAN` needs the comparisons of §3.4 (paragraph
   *Levi-compatible decomposition on actual real points*): the topology, a cocharacter
   with `𝐏(ℝ) = P` and `𝐌(ℝ) = MA`, and the prescribed `K`.
-- D6.2 `normalizedInduction P σ ν`, `normalizedInductionCompact`,
-  `normalizedInductionSmooth` — `Induction`. Defined for every `R` as induction from
-  the induction subgroup `P_A = MAN` of D6.1′, by the covariance under the subgroups
-  `M`, `A`, `N` (§2.5). It is not induction from the normalizer `P`; the two differ
-  without inner type (§2.5). Inputs: D4.1, D6.1′. Source: Knapp 1986, §VII.1,
-  pp. 167–169 ((7.2), induction from `MAN`); Wallach 1988, 2.2.6–2.2.7, pp. 50–51
-  (`P_F = M_F N_F`); Clozel–Delorme 1990, §1.3, p. 198. Instance: for the real minimal
+- D6.2 `normalizedInductionSmooth`, `normalizedInductionSpace`,
+  `normalizedInductionTranslation`, `normalizedInductionCompact`,
+  `NormalizedInductionStatement` — `Induction`; `normalizedInduction P σ ν` —
+  `InducedRepresentation`. Defined for every `R` and every Hilbert representation `σ` of
+  `M` as induction from the induction subgroup `P_A = MAN` of D6.1′, by the covariance
+  under the subgroups `M`, `A`, `N` (§2.5). It is not induction from the normalizer `P`;
+  the two differ without inner type (§2.5). Lean model: the smooth vectors
+  `normalizedInductionSmooth` are `inducedSmooth` of `SmoothInduction` at the identity
+  covering `MonoidHom.id G`; `normalizedInductionCompactSmooth` is `compactSmooth` there,
+  the covariant maps `K → σ.Space` that are smooth along `K`. The restrictions to `K` of
+  `normalizedInductionSmooth` lie in `normalizedInductionCompactSmooth`, and for a
+  Hilbert `σ` they can form a proper subspace of it (a vector of `σ` that is smooth under
+  `K ∩ M` need not be smooth under `M`). `normalizedInductionSpace` is the completion of
+  `normalizedInductionSmooth` in the norm `‖F‖² = ∫_K ‖F(k)‖² dk` for the normalized Haar
+  measure `RealReductiveGroup.maximalCompactHaar`, realized as the closure of the
+  restrictions in `L²(K, σ.Space)`; `G` acts on the smooth vectors by `F ↦ F(g⁻¹ ·)`.
+  The compact picture `normalizedInductionCompact` is the closed subspace of the
+  `f ∈ L²(K, σ.Space)` with `f(· m) = σ(m)⁻¹ f` as `L²` classes for each `m ∈ K ∩ M`;
+  restriction to `K` is the isometric inclusion `normalizedInductionToCompact`.
+  `NormalizedInductionStatement`, for every `R` and every Hilbert `σ`, says that this
+  inclusion is onto and that the action extends to a jointly continuous representation on
+  `normalizedInductionSpace`; `normalizedInduction` is that extension, built from the proof
+  of the statement, with the isometric equivalence with the compact picture. Inputs:
+  D4.1, D6.1, `SmoothInduction`. Sources, as models under their own hypotheses: Knapp
+  1986, §VII.1, pp. 167–169 ((7.2), induction from `MAN`; the compact picture, with its
+  dense subspace of continuous covariant functions on `K`, p. 169) and §VII.2, (3), p. 170
+  (continuity, by an estimate that uses that `σ` preserves norms), for a linear connected
+  reductive group and irreducible unitary `σ`; Clozel–Delorme 1990, §1.3, p. 198, for `G`
+  in Harish-Chandra's class and unitary `δ`: on the smooth covariant functions
+  `I_P^∞(δ, ν)`, `I_P(δ, ν)` is the subspace of `K`-finite vectors and `I_P^2(δ, ν)` the
+  Hilbert completion (the counterpart of `normalizedInductionSpace`); the restrictions to
+  `K` of `I_P^∞(δ, ν)`, `I_P(δ, ν)` and `I_P^2(δ, ν)` are the spaces `I_M^G(δ)^∞`,
+  `I_M^G(δ)` and `I_M^G(δ)^2`, independent of `ν`, so the smooth compact space
+  `I_M^G(δ)^∞` is the image of `I_P^∞(δ, ν)` under restriction to `K`; Wallach 1988,
+  2.2.6–2.2.7, pp. 50–51
+  (`P_F = M_F N_F`). Instance: for the real minimal
   parabolic of `GL_n(ℝ)`, the Library's completion
   `Langlands.Archimedean.RealPrincipalSeriesHilbert.Hilbert a e` with
   `RealPrincipalSeriesHilbert.representation a e` (module
   `…Archimedean.RealPrincipalSeriesHilbertAction`, §3.3) is the compact picture of
   `normalizedInduction`, up to the unitary inversion of S5.6 (d).
-- S5.2 `InductionBasicStatement` (scope *inner type*): `normalizedInduction` is a continuous representation,
-  unitary for unitary `σ` and imaginary `ν`, its compact picture is independent of `ν`,
-  induction in stages holds, and for irreducible unitary `σ` and every complex `ν` it is
+- S5.2 `InductionBasicStatement` (scope *inner type*): `normalizedInduction` (a
+  continuous representation by construction from `NormalizedInductionStatement`, whose
+  compact picture is independent of `ν`, D6.2) is
+  unitary for unitary `σ` and imaginary `ν`, induction in stages holds, and for irreducible unitary `σ` and every complex `ν` it is
   admissible with `n_τ ≤ C dim τ`, so that S2.5 applies to it. Inputs: D6.2, S5.1′,
   S1.3, S2.5. Source: Knapp 1986, §VII.2, (1)–(4), pp. 169–171, (7.5); Proposition 8.4,
   p. 207 (the `K`-types of the induced representation are those of `ind_{K∩M}^K σ`,
-  independent of `ν`); Clozel–Delorme 1990, §1.3, p. 198 (the compact model `I_P(δ)`
-  in Harish-Chandra's class). Instances (§3.3, through S5.6 (d)): for the real minimal
+  independent of `ν`); Clozel–Delorme 1990, §1.3, p. 198 (the compact models
+  `I_M^G(δ)^∞` and `I_M^G(δ)^2`, independent of `ν`, in Harish-Chandra's class). Instances (§3.3, through S5.6 (d)): for the real minimal
   parabolic of `GL_n(ℝ)`, continuity is
   `RealPrincipalSeriesHilbert.isContinuousRepresentation`, and the trace class of `π(f)`
   that S2.5 then gives is `RealPrincipalSeriesHilbert.isTraceClass_integrated`. The
@@ -3248,8 +3292,8 @@ on `G` and on `G⁰` agree.
   it, p. 169 (the compact picture: the space does not depend on `ν`, and the action
   contains `σ(μ(g⁻¹k))⁻¹`); proof of Theorem 10.2, (10.1)–(10.2), and Lemmas 10.3–10.4,
   pp. 334–335 (the element of `Z(𝔨_ℂ)` and the summability (10.2), for a compact
-  connected group, here `K⁰`); Clozel–Delorme 1990, §1.3, p. 198 (the compact model
-  `I_P(δ)`). Knapp's induced character formula, §X.3, (10.20)–(10.23), pp. 347–349, is
+  connected group, here `K⁰`); Clozel–Delorme 1990, §1.3, p. 198 (the compact models
+  `I_M^G(δ)^∞` and `I_M^G(δ)^2`). Knapp's induced character formula, §X.3, (10.20)–(10.23), pp. 347–349, is
   not the route: it assumes that the character of the inducing representation is a
   locally integrable function, for connected linear semisimple groups (§X.3, p. 347).
   Clozel–Delorme 1990, Theorem 1, p. 195, and §5.1, pp. 211–212, are not inputs: they
