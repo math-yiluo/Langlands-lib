@@ -123,7 +123,7 @@ directories whose files may import a copy are:
 
 | Copy | Bridge files |
 | --- | --- |
-| `Nyll/` | the files under `Langlands/ClassFieldTheory/`; those that import the copy now are `Langlands/ClassFieldTheory/Global/Artin/` (seven files), `Langlands/ClassFieldTheory/Local/Artin/` (three files) and `Langlands/ClassFieldTheory/Local/QuadraticNormIndex.lean`, besides two files of `Langlands/ClassFieldTheory/Local/General/` that import only the open zone |
+| `Nyll/` | the files under `Langlands/ClassFieldTheory/`; those that import the copy now are `Langlands/ClassFieldTheory/Global/Artin/` (seven files), four files directly under `Langlands/ClassFieldTheory/Global/` (`PrescribedTensorNormClasses.lean`, `QuadraticIdeleNormObstruction.lean`, `RelativeArchimedeanIdele.lean` and `SUnitPowerDetection.lean`), `Langlands/ClassFieldTheory/Local/Artin/` (four files), `Langlands/ClassFieldTheory/Local/NormalSubgroupFiltration.lean` and `Langlands/ClassFieldTheory/Local/QuadraticNormIndex.lean`, besides two files of `Langlands/ClassFieldTheory/Local/General/` that import only the open zone |
 | `FontaineWintenberger/` | `Langlands/LocalFactor/Ramification/Wintenberger/` (nine of its ten files import the copy) |
 | `StacksCore/`, `StacksFrontier/` | `Langlands/AlgebraicGeometry/DvrAffineReducedFibre/`, `Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean`, `Langlands/Cohomology/ArtinComparison/ElementaryFibrationProof.lean` and `Langlands/AlgebraicGeometry/NormalSurfaceResolutionProof.lean` |
 | `Hironaka/` | `Langlands/AlgebraicGeometry/PrincipalizationProof.lean` and `Langlands/AlgebraicGeometry/ResolutionOfSingularitiesProof.lean` |

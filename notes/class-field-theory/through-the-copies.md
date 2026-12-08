@@ -108,6 +108,23 @@ the realization of Hecke characters of finite order through the Artin map
 in the global Galois cohomology (`Langlands.GaloisCohomology.cohomologyOneSUnitsPicardEquiv`, see
 [global Galois cohomology](../galois-cohomology/global.md)).
 
+In `Langlands/ClassFieldTheory/Global/SUnitPowerDetection.lean` (namespace
+`Langlands.ClassFieldTheory.Global.SUnitPowerDetection`), for a number field `K` and a set `S` of
+finite places whose ring of `S`-integers `S.integer K` is a principal ideal ring,
+`supportedAt_sup_principalSubgroup_eq_top` says that every idèle of NYLL's `_root_.IdeleGroup K` is
+a principal idèle times an idèle that is a unit at every finite place outside `S`. With it,
+`exists_pow_eq_of_mem_localPowers` follows NYLL's Kummer and norm-index argument
+(`Nyll/ClassFieldTheory/GlobalClassFieldTheory/GlobalClassFields/SUnitKummerNormCore.lean`) for a
+fixed finite `S`: if `K` contains a primitive `n`-th root of unity, `S.integer K` is principal and
+`n` has valuation one at every finite place outside `S`, then an `S`-unit that is an `n`-th power
+in the completion at every archimedean place and at every place of `S` is the `n`-th power of an
+element of `Kˣ`. From it `Langlands.KazhdanPatterson.kpSUnitPowerDetection`
+(`Langlands/Covering/KazhdanPatterson/KPSUnitPowerDetectionProof.lean`) proves the Library's
+`KPSUnitPowerDetectionStatement` (Kazhdan–Patterson, *Metaplectic forms*, §II.3): over a totally
+complex field containing a primitive `n`-th root of unity, with `S.integer K` principal and every
+finite place outside `S` in `kpNumberFieldTamePlaces n`, an `S`-unit is an `n`-th power of an
+`S`-unit exactly when it is an `n`-th power at each place of `S`.
+
 ## What the Library proves itself
 
 - The uniqueness of a normalized Artin map: `eq_of_hasArithmeticArtinNormalization`
