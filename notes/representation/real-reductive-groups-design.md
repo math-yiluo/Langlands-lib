@@ -2726,8 +2726,9 @@ on `G` and on `G⁰` agree.
   p. 394 (the compact Cartan subgroup `B` as the connected analytic subgroup of the
   identity component, distinct from the full centralizer of its Lie algebra, and
   `W(B : G) = N_G(B)/Z_G(B)`).
-- D7.1‴ `IsInfinitesimalCharacterOfParameter`, `IsDiscreteSeriesOfParameter` —
-  `DiscreteSeriesParameter`.
+- D7.1‴ `IsInfinitesimalCharacterOfParameter`, `compactPartInclusion`,
+  `positiveRootsOfForm`, `IsDiscreteSeriesCharacterFormula`, `IsDiscreteSeriesOfParameter`
+  — `DiscreteSeriesParameter`.
   *Infinitesimal character of a parameter.* For an elliptic Cartan subalgebra `𝔥`
   (D7.1′) with `𝔟 = 𝔥 ∩ 𝔨`, a positive system `Δ⁺` of the roots of `𝔟` (D7.1″), forms
   `λ : 𝔟 → ℂ` and `ν : 𝔞_G → ℂ` (`lieSplitComponent`), and `χ : Z(𝔤_ℂ) → ℂ`
@@ -2755,6 +2756,13 @@ on `G` and on `G⁰` agree.
   `(λ, ν)` if `Z(𝔤_ℂ)` acts on its Harish-Chandra module by such a `χ`. A highest weight
   vector of the finite-dimensional representation of highest weight `λ − ρ` is such a
   `w`, which gives the description of S6.1′ (Borel–Wallach 2000, II.5.1, p. 40).
+  The predicate takes its forms on `𝔟 = 𝔥 ⊓ 𝔨`; `compactPartInclusion 𝔥 : 𝔟 → 𝔥` is the
+  inclusion. For a compact `𝔥` (so `𝔟 = 𝔥`, but the two types differ), a form `λ` and a
+  positive system `Δ⁺` on `𝔥`, the infinitesimal character of `λ` is a `χ` with
+  `IsInfinitesimalCharacterOfParameter 𝔥 ((· ∘ₗ compactPartInclusion 𝔥) '' Δ⁺)
+  (λ ∘ₗ compactPartInclusion 𝔥) 0 χ`; S6.1′, S13.1′ and D7.2 state it in this form, with
+  `Δ⁺ = positiveRootsOfForm 𝔥 λ` (below) in S6.1′ and S13.1′, and with the given positive
+  system making `λ` dominant in D7.2.
   *Discrete series of a parameter.* Let `𝔥` be a compact Cartan subalgebra (D7.1′), so
   `𝔟 = 𝔥`, `𝔞_G = 0` and `B = R.compactCartanSubgroup 𝔥 ⊆ G⁰ ⊆ ⁰G`. For a regular
   Harish-Chandra parameter `λ` (D7.1″), a measure `μ` on `⁰G` and a Hilbert
@@ -2769,9 +2777,14 @@ on `G` and on `G⁰` agree.
 
   `Θ(b) ∏_{α∈Δ⁺} (1 − ξ_{−α}(b)) = (−1)^q Σ_{w∈W(B : G⁰)} det(w) ξ_w(b)`.
 
-  Here `Δ⁺ = {α : ⟨λ, α⟩ > 0}`, `ρ = ρ_{Δ⁺}`, `q = ½ dim(⁰G/K)` and `ξ_{−α}` is the
-  character of `B` on the root space of `−α`. Each `wλ − ρ = w(λ − ρ) + (wρ − ρ)` lies in
-  `dX^*(B)`, so the `ξ_w` exist, and they are unique, as `B` is connected. The Haar
+  Here `Δ⁺ = {α : ⟨λ, α⟩ > 0}` (`positiveRootsOfForm 𝔥 λ`), `ρ = ρ_{Δ⁺}`,
+  `q = ½ dim(⁰G/K)` and `ξ_{−α}` is the character of `B` on the root space of `−α`. The
+  identity for a given function `Θ : ⁰G → ℂ`, with the `ξ_w`, `det(w)` and `ξ_{−α}`
+  quantified inside, is the separate predicate `IsDiscreteSeriesCharacterFormula 𝔥 λ Θ`,
+  and `IsDiscreteSeriesOfParameter` asks it of a regular character function of `δ`. A
+  statement that supplies its own `Θ`, such as S13.1′, uses the separate predicate.
+  Each `wλ − ρ = w(λ − ρ) + (wρ − ρ)` lies in `dX^*(B)`, so the `ξ_w` exist, and they
+  are unique, as `B` is connected. The Haar
   measure is part of the definition because D7.1 and D13.1′ accept any measure: for
   `μ = 0` all integrated operators and integrals vanish, so every `Θ` satisfies the
   trace identity. For `G = U(1)`, the trivial `δ` and `μ = 0`, every `Θ_n(z) = zⁿ` would
@@ -3184,8 +3197,10 @@ on `G` and on `G⁰` agree.
   `μ`, a discrete series `π` of parameter `λ + μ` (`IsDiscreteSeriesOfParameter` for a
   Haar measure, D7.1‴), a finite-dimensional irreducible Hilbert representation `F` of
   `H⁰` with lowest weight `−μ` for `Δ⁺`, and the `χ` with
-  `IsInfinitesimalCharacterOfParameter 𝔥 Δ⁺ λ 0 χ` (D7.1‴; `ν = 0`, the only form, as
-  `H⁰` has no split centre), such that the Harish-Chandra modules of `δ`, `π` and `F`
+  `IsInfinitesimalCharacterOfParameter 𝔥 ((· ∘ₗ compactPartInclusion 𝔥) '' Δ⁺)
+  (λ ∘ₗ compactPartInclusion 𝔥) 0 χ` (D7.1‴: `λ` and `Δ⁺` restricted to `𝔥 ⊓ 𝔨 = 𝔥`,
+  with this `Δ⁺`, the given positive system making `λ` dominant, also for singular `λ`;
+  `ν = 0`, the only form, as `H⁰` has no split centre), such that the Harish-Chandra modules of `δ`, `π` and `F`
   satisfy `IsTensoringImage` (D4.3′): `HC(δ) ≅ p_λ(HC(π) ⊗ HC(F))`. For each
   representation `τ` among `δ`, `π` and `F`, the space of `HC(τ)` is
   `harishChandraSpace R τ.toFrechet` for `R = R_H.identityComponent`. Its actions `ρ`
