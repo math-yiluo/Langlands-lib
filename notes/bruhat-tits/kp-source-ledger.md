@@ -11138,22 +11138,80 @@ the end records the status at an earlier Library snapshot.
       "hypotheses": [
         "O is a Henselian discrete valuation ring with fraction field K and algebraically closed residue field. H is connected reductive over K; Theta is a finite group of K-automorphisms whose order is prime to the residue characteristic, with no restriction when it is zero. G=(H^Theta)^0 and the enlarged buildings retain their central translation factors.",
         "Use the Section 12.4 reduction in which the maximal K-split central torus of G is central in H. Put H'=H_der and G'=(H'^Theta)^0. Let S be a maximal K-split torus of G and S' its maximal subtorus contained in G'.",
-        "x is a Theta-fixed point of enlargedB(Z_{H'}(S)). A is any apartment of that building containing x."
+        "x is a Theta-fixed point of enlargedB(Z_{H'}(S)). A is any apartment of that building containing x.",
+        "Reduced Lean scope for the finite-action descent input: F is a nonarchimedean local field, K is its inertia fixed field, and H and G are affine connected reductive K-group schemes. A finite group Theta of order prime to the residue characteristic acts on H by K-automorphisms. A morphism C -> H represents the fixed points and G -> C is an open immersion. Every central split subtorus of G maps centrally in H. Supply maximal-unramified building data for H and G and a Theta-action on the reduced building of H by compatible chart isomorphisms (MaximalUnramified.IsThetaBuildingAction)."
       ],
-      "conclusion": "For every such apartment A, its Theta-fixed locus is A^Theta=V(S')+x=enlargedB(Z_{H'}(S))^Theta. This describes the entire fixed locus as an affine translation space and retains the specified fixed point and the universal apartment quantifier. It does not replace an enlarged building by a reduced one.",
-      "lean_declarations": [],
-      "modules": [],
+      "conclusion": "For every such apartment A, its Theta-fixed locus is A^Theta=V(S')+x=enlargedB(Z_{H'}(S))^Theta. This describes the entire fixed locus as an affine translation space and retains the specified fixed point and the universal apartment quantifier. The reduced statement ThetaFixedApartmentStatement gives a rational point h of H, a homomorphism f from the chosen maximal split torus S of G to the chosen maximal split torus of H, and an injective affine map a of the two reduced apartments. The composition of f, the torus inclusion into H and conjugation by h is the given map S -> H. The linear part of a is induced by f on real cocharacters modulo the root annihilators. The translated chart of a is equivariant for the normalizer of S. Its image consists of Theta-fixed points and contains every point fixed by both Theta and the character-valuation kernel S(K)^1. The proof identifies the underlying affine slice with the joint fixed locus and uses an affine chart with the same image.",
+      "lean_declarations": [
+        "Langlands.Geometry.Building.ThetaFixedApartmentStatement",
+        "Langlands.Geometry.Building.thetaFixedApartment"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentStatement",
+        "Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof"
+      ],
       "dependencies": [
         "Corrected Section 12.4 setup and 12.3.2; retain the distinction between S and S'. For the apartment argument choose a maximal split torus of Z_{H'}(S), containing S'; the correction's proof phrase about a torus of H' containing S needs interpretation against this distinction",
         "The maximal split central torus Z of Z_{H'}(S) and its derived group are Theta-stable, with (Z^Theta)^0=S'. Parahoric transitivity on apartments through x glues their V(Z) translation actions; use V(Z)^Theta=V(S') and the union of apartments through x",
         "The adjacent corrected 12.4.2 uses a nonempty bounded subset of the intersection of the two fixed loci; 12.7.1 also needs the corrected vertex-to-facet argument",
-        "Release 1 constructions and its representation consumer, then positive-depth acceptance, precede Bundle F implementation. A source-only row is no formal or release acceptance."
+        "The proved status records the reduced descent input. The first publication commits of the statement and proof are listed in that order. Both Lean and Markdown pairs match those commits at 7774f171d546e876b298fb7c60c391e14861e984. Theorem 12.9.2 records the transitive external-code audit at 48659691 through finiteGroupBuilding, which applies finiteGroupBuildingExistenceReduction to thetaFixedApartment and thetaFixedPointTorus."
       ],
-      "consumer_or_regression": "Compare reduced and enlarged buildings for tori and groups with a central split factor; test two apartments through x. This fixed-locus calculation is an input to tame descent, not a general unramified-descent certificate.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "consumer_or_regression": "finiteGroupBuilding uses the reduced chart and its normalizer equivariance for tame descent. The enlarged source formula also specifies the central translations and the equality for every apartment through the given fixed point.",
+      "formal_status": "proved",
+      "publication_commits": [
+        "5e3602fa1d6fe3e43356c4d1e441bb3ff105682a",
+        "bc42d1fa26ea312dd135d0eba2adafc5a300b08e"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.thetaFixedApartment",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean service check at Library commit 7774f171d546e876b298fb7c60c391e14861e984. The type checks as ThetaFixedApartmentStatement at universe u."
+        }
+      ],
+      "external_code": [
+        {
+          "declaration": "Langlands.Geometry.Building.thetaFixedApartment",
+          "audit_source_item": "Theorem 12.9.2",
+          "audit_entry": "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence",
+          "audit_consumer": "Langlands.Geometry.Building.finiteGroupBuilding",
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "upstream_commit": "fe40c03df1b2b195053fdd63305571d97c73ce48",
+          "licence": "Apache License 2.0",
+          "paths_through_declaration": {
+            "dependency_chains": "Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.order_baseUniformizerUnit (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.orderUnits_baseUniformizerUnit > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)"
+          }
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.thetaFixedApartment",
+          "audit_source_item": "Theorem 12.9.2",
+          "audit_entry": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "audit_consumer": "Langlands.Geometry.Building.finiteGroupBuilding",
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "paths_through_declaration": {
+            "dependency_chains": "Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.thetaFixedDisplacement (Langlands.Geometry.Building.TameDescent.ThetaFixedDisplacement) > Langlands.AbelianScheme.genericFibre_map_injective (Langlands.AbelianScheme.RelativeHomNeronExtension) > NeronModelInfra.genericFibreRestrict._proof_2 (Langlands.AnthropicFLT.Definitions.Def_AlgebraicGeometry_NeronModelPropertyBundleCarrier)",
+            "direct_limit_chain": "Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.thetaFixedDisplacement (Langlands.Geometry.Building.TameDescent.ThetaFixedDisplacement) > Langlands.GroupScheme.IntegralModel.invariantNeutralModel (Langlands.Geometry.Building.TameDescent.InvariantNeutralModel) > Langlands.BruhatTits.IntegralModels.RelativeComponentModelData.neutral_geometricallyConnected (Langlands.BruhatTits.IntegralModels.RelativeComponentFunctoriality) > Langlands.GroupScheme.RelativeIdentityComponent.smoothExistence (Langlands.GroupScheme.RelativeIdentityComponent.SmoothExistenceProof) > Langlands.GroupScheme.RelativeIdentityComponent.smoothStructure (Langlands.GroupScheme.RelativeIdentityComponent.SmoothProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness (Langlands.AlgebraicGeometry.SectionComponentOpennessProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness_of_noetherianFiberwise (Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction) > Langlands.AlgebraicGeometry.SectionComponent.nonempty_noetherianSectionModel (Langlands.AlgebraicGeometry.SectionComponentNoetherianModel) > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_section_model > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_flat_model > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.main > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.hasModels_of_isAffine > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.m1_main > Algebra.exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit (Langlands.AnthropicFLT.Theorems.Thm_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit) > IsDirectLimit (Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit)"
+          }
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.thetaFixedApartment",
+          "audit_source_item": "Theorem 12.9.2",
+          "audit_entry": "Langlands.LocalFactor.FML.Valuation",
+          "audit_consumer": "Langlands.Geometry.Building.finiteGroupBuilding",
+          "checked_at_library_commit": "48659691d77541bffd6b12b7c904cb1db7306611",
+          "upstream_commit": "0b4159be50e1bd45ddff1de4280399576a3e2024",
+          "licence": "Apache License 2.0",
+          "paths_through_declaration": {
+            "dependency_chains": "Langlands.Geometry.Building.thetaFixedApartment (Langlands.Geometry.Building.TameDescent.ThetaFixedApartmentProof) > Langlands.Geometry.Building.MaximalUnramified.baseUniformizerUnit (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.GroupScheme.SplitTorusValuation.uniformizerUnit (Langlands.Geometry.Building.SplitTorusValuation) > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)"
+          }
+        }
+      ]
     },
     {
       "source_item": "Theorem 12.9.2",
@@ -25494,7 +25552,23 @@ on apartments through x using parahoric transitivity, and identifies
 `V(Z)^Theta=V(S')`. Its torus step needs a maximal split torus of
 `Z_{H'}(S)` containing S'; the correction's phrase about a torus of
 H' containing S must be interpreted with S and S' distinguished.
-This records a proof obligation, without claiming its formal resolution.
+The universal equality belongs to the enlarged centralizer building.
+
+The statement `ThetaFixedApartmentStatement` and its proof
+`thetaFixedApartment` give the reduced apartment used in descent over
+the inertia fixed field of a nonarchimedean local field. For the supplied
+building data and compatible finite action, the affine chart has linear
+part induced by the cocharacter map on the reduced apartments. It
+intertwines the normalizer actions, has Theta-fixed image and contains the joint
+Theta- and S(K)^1-fixed locus. The Lean proof identifies the auxiliary
+affine slice with that joint fixed locus and retains its image when
+choosing a normalizer-equivariant parametrization. The `proved` status
+of the row records this reduced statement. The external-code field links
+to the audited paths through `thetaFixedApartment` in `finiteGroupBuilding`.
+They reach NYLL through the normalized order on field units, Anthropic FLT
+through the fixed-displacement argument and epsilon_FML through the choice
+of a uniformizer.
+
 The surrounding corrections also delete the indicated sentences in
 Section 12.4, require a nonempty bounded subset of the **intersection**
 of the two fixed loci in 12.4.2, and replace the vertex-to-facet argument
