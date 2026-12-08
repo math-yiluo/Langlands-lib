@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers; §5.10 adds a consumer for `GL_N(ℝ)` and `GL_N(ℂ)` outside that route.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with twelve exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with thirteen exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -84,7 +84,17 @@ D7.2 name the Library's `traceForm` (module
 `IsGKModule` (module `Langlands.Representation.Archimedean.HarishChandraPair`), and the
 D14.1 definitions `IsCartanSubalgebra`, `cartanSubgroup`, `IsThetaStableCartan`,
 `splitRank` and `cartanWeylGroup` (module `…RealReductive.Cartan`), all checked at
-Library commit `b573498f57b624e398698c9198e79b91f877d84c`.
+Library commit `b573498f57b624e398698c9198e79b91f877d84c`. Thirteenth, S13.9 names
+`Langlands.Shimura.exists_signatureUnitary_classCode` (module
+`Langlands.Shimura.Unitary.SignatureUnitaryClassCode`),
+`Langlands.Shimura.KottwitzReal.exists_stableClass_representatives_of_placewise_finite`,
+`Langlands.Shimura.KottwitzReal.nonempty_stableClassMeasures_of_representatives` and
+`Langlands.Shimura.KottwitzReal.harrisKottwitzStableClassMeasures` (module
+`Langlands.Shimura.PEL.HarrisKottwitzStableClassEnumeration`), and
+`Langlands.Shimura.KottwitzReal.exists_normalized_sliceCentralizerHaar` and
+`Langlands.Shimura.KottwitzReal.nonempty_normalized_orbitalMeasures` (module
+`Langlands.Shimura.PEL.HarrisKottwitzCentralizerHaar`), all checked at Library commit
+`94f7871dd180588b55bc5219d47e74891c42570d`. The other new names in S13.9 and S13.10 are proposals.
 
 Summary of the decisions:
 
@@ -4754,6 +4764,15 @@ semisimple descent belong to the proofs.
   Bouaziz 1994, §3.2, conditions I1–I4, pp. 579–581 (I2: smoothness across the walls of
   compact roots; I3: the jump relations across those of noncompact roots), and
   Théorème 3.2.1, p. 581, with the stable version §6, Théorème 6.2.1, p. 592.
+  Proof route (global character expansion instead of jump relations): S13.9 supplies the
+  stable class measures at all regular points; S13.10 at regular non-elliptic points turns
+  the hypothesis into `∫_G f · (φ ∘ χ) dμG = 0` for every continuous `φ` of the characteristic
+  polynomials supported near a non-elliptic regular one; a Casimir operator, which acts on
+  functions of the characteristic polynomials, then gives rapid decay of the coefficients
+  `∫_G f · χ̄_λ` of `f` against the characters of the finite-dimensional representations of
+  `Ḡ`, so that `θ ↦ ∑_λ (∫_G f · χ̄_λ) χ_λ(torusPoint θ)` converges in `C^∞`; S13.10 at
+  `torusPoint θ` with Jacobian `|V(θ)|²` identifies this sum with a constant multiple of
+  `SO_{torusPoint θ}(f)` at regular `θ`.
 - S13.6 `UnitaryOrbitalDerivativeLimitStatement` (scope: D13.4), Harish-Chandra's limit
   formula: for every `f` with `IsTestFunction f`, Haar `μG`, `c > 0`, `θ₀` with
   `z = torusPoint θ₀`,
@@ -4803,6 +4822,51 @@ semisimple descent belong to the proofs.
   D1.6, D13.1–D13.5. Source: the definitions; `G_ℂ = ∏_i GL_n(ℂ)`, where regular semisimple
   means `n` distinct eigenvalues in each factor, and an element of `U(p, q)` with eigenvalue
   `λ` has eigenvalue `λ̄⁻¹` with the same multiplicity.
+- S13.9 `UnitaryRegularStableClassMeasuresStatement` (scope: D13.4): for every Haar measure
+  `μG` on `G`, every `c > 0` and every `γ` with `IsRegularPoint γ`,
+  `StableClassMeasures μG γ c` (D13.5) is nonempty —
+  `UnitaryCartan.StableClassExistence`. Inputs: D13.4, D13.5. Consumer: S13.5 (proof route).
+  Source: derived; it is the analogue for `∏_i U(p_i, n − p_i)` and regular points of the
+  Library's `harrisKottwitzStableClassMeasures` for the real points of a unitary similitude
+  group and semisimple points. Proof route: (a) finiteness — in one factor, two regular
+  elements of the unitary group of `J_{p_i}` with the same characteristic polynomial are
+  conjugate in it iff the signs of `J_{p_i}` on their eigenlines of eigenvalues of modulus one
+  agree (eigenlines of `λ` and `μ` are orthogonal unless `λμ̄ = 1`); this is the case
+  `c = 1` of `exists_signatureUnitary_classCode` for the signature `p_i`, and the
+  representatives are assembled as in `exists_stableClass_representatives_of_placewise_finite`
+  and `nonempty_stableClassMeasures_of_representatives`; (b) normalized measures — the
+  centralizer of a regular point is a closed commutative subgroup whose Lie algebra is a
+  Cartan subalgebra, on which `B(X, Y) = ∑_i Re tr(X_i Y_i)` is nondegenerate, so a Haar
+  measure of `HasTraceDensity` `c` exists, with a compatible quotient measure, as in
+  `exists_normalized_sliceCentralizerHaar` and `nonempty_normalized_orbitalMeasures`.
+- S13.10 `UnitaryStableWeylIntegrationStatement` (scope: D13.4), with
+  `charpolyCoeffs g = χ(g) : ι → Fin n → ℂ` (the coefficients of the characteristic
+  polynomials of the `g_i`) and `unitaryWeylJacobian δ u = |det(1 − Ad(u⁻¹))|` on
+  `𝔤/𝔤_δ`, where `𝔤 = {X : σ_p(X) = −X}`, `𝔤_δ = {X ∈ 𝔤 : Xδ = δX}` and `Ad(g)X = gXg⁻¹`
+  (`0` when `1 − Ad(u⁻¹)` does not preserve `𝔤_δ`): for every Haar `μG`, `c > 0`, `γ₀` with
+  `IsRegularPoint γ₀` and `M₀ : OrbitMeasures μG γ₀ c`, there are a neighbourhood `N` of
+  `χ(γ₀)` and an open neighbourhood `U` of `γ₀` in the centralizer `G_{γ₀}`, consisting of
+  regular points, such that
+  `∫_G f(g) φ(χ(g)) dμG = ∫_U φ(χ(u)) · unitaryWeylJacobian γ₀ u · SO_u(f) dμ₀(u)`, with `μ₀`
+  the Haar measure of `M₀`, for every continuous `φ` vanishing outside `N`, every `f` with
+  `IsTestFunction f` and every choice of `StableClassMeasures μG u c` at the points `u ∈ U` —
+  `UnitaryCartan.StableWeylIntegration`. Inputs: D13.4, D13.5, and the linear Lie group
+  structure of `G` (proposed module `UnitaryCartan.LieStructure`: `unitaryLie`,
+  `isExpLieAlgebra_unitaryLie`, `unitaryCentralizerLie`). Consumer: S13.5 (proof route): at
+  non-elliptic `γ₀` it turns the vanishing of `SO` into the vanishing of
+  `∫_G f · (φ ∘ χ)`, and at `γ₀ = torusPoint θ₀` the Jacobian is `|V(θ)|²` at
+  `u = torusPoint θ`. Source: Harish-Chandra's Weyl integration formula with the transverse
+  Jacobian of conjugation, Wallach 1988, §2.4.4, pp. 63–64, applied on each Cartan subgroup of
+  the stable class of `γ₀` and transported to `G_{γ₀}` by the stable conjugations, which
+  preserve the trace-form densities and the Jacobian; the Weyl group factor cancels because
+  the points of a Cartan subgroup `T_j` with characteristic polynomials `χ(γ₀)` form free
+  orbits of `W(G, T_j)`, one for each conjugacy class of `G` in the stable class. Proof route:
+  the Weyl integration formula for a closed commutative subgroup `H` of a linear Lie group
+  with exponential Lie algebra `𝔥` (proposed module
+  `Langlands.Geometry.Manifold.LinearLieGroup.ConjugationPushforward`,
+  `IsExpLieAlgebra.exists_conjOrbitMap_pushforward`: near `(H g₀, u₀)` with
+  `det(1 − Ad(u₀⁻¹))|_{𝔤/𝔥} ≠ 0` the map `(Hx, u) ↦ x⁻¹ux` pushes `ν ⊗ |det(1 − Ad(u⁻¹))| μH`
+  to the restriction of `μG`), applied to the centralizers of the representatives.
 - B13.1 `harrisNormOneDiscreteSeriesCoefficient_of_general` — `Bridge.HarrisSimilitude`.
   Derives the six statements of the module
   `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction` from S13.1–S13.4
