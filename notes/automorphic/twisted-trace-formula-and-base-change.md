@@ -7,6 +7,10 @@ local matching of test functions near the identity, for cyclic field extensions 
 algebras that are not fields. Both directories hold much else (the discrete spectral comparison of
 Arthur–Clozel, the fundamental lemma and its reductions, globalization), which is only named here.
 
+For the regular unitary and similitude identities, the proof programme starts with the
+quadratic unit case and uses elementary functions and the two simple trace formulas for
+the spherical case. [Regular stable base change for unramified unitary groups](../harmonic-analysis/unitary-stable-base-change-fundamental-lemma.md)
+
 ## The mathematics
 
 Let `G` be a unimodular locally compact group, `Γ` a discrete subgroup, `θ` an automorphism of `G`

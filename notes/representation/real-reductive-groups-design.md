@@ -126,9 +126,8 @@ Summary of the decisions:
 4. The general objects (§2) live in `Langlands/Representation/RealReductive/` with
    namespace `Langlands.RealReductive`; the existing carriers are bridged in
    `Langlands/Representation/RealReductive/Bridge/` (§1.5).
-5. No step of the route needs real rank one modulo the centre: every place where the
-   similitude group's rank one could be used has a general statement with the same
-   proof, and the rank-one cases are specializations (§6).
+5. General statements retain their scopes. WP14 and S13.4 have rank-one forms
+   proved first (D14.3). The other rank-one cases follow by specialization (§6).
 
 ## 1. Setting
 
@@ -4647,9 +4646,8 @@ consumer of §5.12 from it.
   the `U(𝔤_ℂ)`-derivatives of the coefficient, which are again `K`-finite coefficients of
   `π`, or Harish-Chandra 1966, Lemma 65, Corollary 1, p. 77), `f Θ_τ` is `μ`-integrable
   (D13.1′ (ii) for `φ`, S13.2 (a) for `b`), and the orbital integrals of a function in
-  `𝒞(⁰G)` whose pairings with all tempered regular characters vanish vanish at the
-  regular points: this is S14.9, whose proof (WP14) runs on `𝒞(⁰G)`, so that the cases
-  `c = 0` and `c ≠ 0` have one proof. Arthur 1978, Theorem 2 and its Corollary (a),
+  `𝒞(⁰G)` whose pairings with all tempered regular characters vanish are zero at the
+  regular points by S14.9. Arthur 1978, Theorem 2 and its Corollary (a),
   p. 388, states the result for Schwartz functions (the orbital integrals are tempered
   distributions, p. 384) and defers the proofs; for compact tests the corresponding
   density statement is Bouaziz 1994, Corollary 3.3.2 (c), p. 582. Inputs: S6.7,
@@ -4658,7 +4656,7 @@ consumer of §5.12 from it.
   for the product topology exactly when every finitely supported functional vanishing on
   the subspace vanishes on it, and a finite combination of centrally covariant compact
   tests is one. The converse need not hold, since the Harris form only concerns
-  centrally covariant tests. Consumers: B13.1, §5.8, and with `c = 0` B14.1, §5.11.
+  centrally covariant tests. Consumers: B13.1 and §5.8.
 
 *Compact Cartan subgroups of unitary groups: smooth extension and the limit formula.* The
 items D13.4–S13.8 are stated for the finite products `G = ∏_{i∈ι} U(p_i, n − p_i)`, not for
@@ -4869,14 +4867,16 @@ semisimple descent belong to the proofs.
   to the restriction of `μG`), applied to the centralizers of the representatives.
 - B13.1 `harrisNormOneDiscreteSeriesCoefficient_of_general` — `Bridge.HarrisSimilitude`.
   Derives the six statements of the module
-  `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction` from S13.1–S13.4
-  for `R = harrisSimilitude D C` (connected real points, S3.2), and with
+  `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCoefficientReduction` from S13.1–S13.3
+  and the rank-one form of S13.4 for `R = harrisSimilitude D C` (connected real points,
+  S3.2, and the split-rank bound of D14.3), and with
   `harrisRegularPseudoCoefficientOrdinaryOrbitalFromInputs` the consumer of §5.8. The
   identifications: `IsRegular` with `IsRegularSemisimple` and `IsEllipticRegular` with
   `IsElliptic` at regular points (D13.1, D13.2), the Harris regular character functions
   as extensions of those of D13.1′ (its instances), `OrbitalMeasures` as an
   `OrbitalMeasureData` (D13.3), the Harris tests and traces through S1.9, and the
-  Harris density form through S13.4. Inputs: S13.1–S13.4, S1.9, S3.2, Library
+  Harris density form through rank-one S13.4. Inputs: S13.1–S13.3, the rank-one
+  form of S13.4, the Harris instance of D14.3, S1.9, S3.2, Library
   `HarrisNormOneDiscreteSeriesCoefficientStatement` (module
   `Langlands.Shimura.PEL.HarrisRegularPseudoCoefficientOrdinaryOrbitalReduction`) and
   the six statements (§5.8).
@@ -4942,8 +4942,8 @@ form: tempered characters and ordinary orbital integrals take their place. Throu
 
 *Function space.* Shelstad's lemma is stated for `f` in Harish-Chandra's Schwartz space
 `𝒞(G)`. Her induction step uses that the normalized orbital integral "extends to a
-Schwartz function on T" (p. 40). The induction below runs on `𝒞(⁰G)` (D14.0) in the
-same way, so one proof serves both cases of S13.4. A test `φ ∈ TestFunction R χ`
+Schwartz function on T" (p. 40). The induction below runs on `𝒞(⁰G)` (D14.0),
+which contains the whole family `φ + c b` of S13.4. A test `φ ∈ TestFunction R χ`
 restricted to `⁰G` lies in `C_c^∞(⁰G) ⊆ 𝒞(⁰G)`. The coefficient `b` lies in `𝒞(⁰G)`:
 S6.7 applies to its `U(𝔤_ℂ)`-derivatives, which are again `K`-finite coefficients of
 `π`. Beyond the compact case, the coefficient case needs only the Schwartz forms of S14.3
@@ -4996,6 +4996,30 @@ and `MaximalCompactStatement`, and none of these definitions.
   split component `exp 𝔞`, which contains `A_G`. Inputs: D1.1, D1.3, D1.6, D1.7,
   Mathlib `LieSubalgebra.IsCartanSubalgebra`. Source: Wallach 1988, §2.3, pp. 56–59.
   Consumers: S14.1–S14.9.
+- D14.3 `HasSplitRankAtMostOne` — `SplitRankOne`. A linear real reductive group `R`
+  has split rank at most one if `R.splitRank 𝔥 ≤ 1` for every Cartan subalgebra `𝔥`
+  satisfying `R.IsCartanSubalgebra 𝔥` and `R.IsThetaStableCartan 𝔥`. This is a bound
+  on the split dimension after removing `𝔞_G`. The bound uses the θ-stable Cartans
+  of D14.1 and Wallach 1988, §2.3, printed pp. 56–59
+  (`wallach-1988-real-reductive-groups-i`, SHA-256
+  `c021af2481d3ab479ab1cca0ae66e3e077fcfdec11b77df02b4b91cd31ba8dc9`).
+  There are only the split ranks `0` and `1` to consider in S14.1 and S14.2.
+  At rank `1` the attached parabolic is minimal and its `M` is compact, so the
+  descent in S14.3 takes place in a compact group and the Levi characters
+  in S14.6–S14.7 are compact-group characters. In S14.4 each jump from
+  a rank-zero Cartan goes directly to rank `1`, where there are no higher-rank
+  jumps. S14.8 needs compact Fourier
+  uniqueness and at most one real Fourier variable. Thus S14.9 and its
+  application in S13.4 have at most two steps, first rank `1` if it occurs and
+  then rank `0`.
+
+  *Order of proof.* S13.4 and every statement in WP14 retain their general
+  scopes. For each of them, the rank-one form under `HasSplitRankAtMostOne`
+  comes first in the Library as a statement with its proof, followed by the
+  proof of the general form. For S14.8 the rank-one form takes `k ≤ 1`.
+  Rank-one proofs use only rank-one forms of the other statements in this
+  package and S13.4. The bridge to `HarrisNormOneCoefficientOrbitalVanishingStatement`
+  uses the rank-one form of S13.4 and the bound for `harrisSimilitude`.
 - S14.1 `CartanSubgroupStatement` (scope *connected real points*): (a) every Cartan
   subalgebra of `𝔤` is `Ad(⁰G)`-conjugate to a θ-stable one, and there are finitely
   many conjugacy classes; (b) for θ-stable `𝔥`, `H` is abelian, `H = T A_H` with
@@ -5201,47 +5225,12 @@ and `MaximalCompactStatement`, and none of these definitions.
   non-stable analogue, as the input of Corollary 3.3.2 (c)); Arthur 1978, Corollary (a)
   of Theorem 2, p. 388 (the statement); Varadarajan 1977, Part II, and Arthur 1984,
   Theorem 1.1.1 (**missing**). Consumer: S13.4.
-- B14.1 `harrisNormOneFixedMeasureTemperedOrbitalDensity_of_general` —
-  `Bridge.HarrisSimilitude`. Derives the Library's
-  `Langlands.Shimura.KottwitzReal.HarrisNormOneFixedMeasureTemperedOrbitalDensityStatement D C`
-  (module `Langlands.Shimura.PEL.HarrisTemperedOrbitalHaarScaling`) from S13.4 with
-  `c = 0` for `R = harrisSimilitude D C`, which has connected real points (S3.2).
-  (i) *Measures.* Choose a Haar measure `μ` on `G₁ = normOne σ = ⁰G`. For every `γ` with
-  `IsRegularSemisimple D C γ`, choose a right-invariant Haar measure `η` on
-  `sliceCentralizer D γ` and a measure `ν` on `orbitalQuotient D γ` with
-  `IsCompatible`; this is an `OrbitalMeasureData μ (normalized σ γ)` (D13.3).
-  `normalized σ γ` is `γ` divided by a positive central scalar, so it is regular in
-  `⁰G` (the identification of `IsRegular` with `IsRegularSemisimple`, B13.1).
-  (ii) *Closure criterion.* A function `F : X → ℂ` lies in the closure of a subspace `V`
-  of `X → ℂ` for the product topology exactly when every finite combination
-  `Σ_i a_i ev_{f_i}` of evaluations that vanishes on `V` vanishes at `F`. For `X` the
-  space `TestFunction σ χ`, `V` the span of `normOneTemperedTraceFunctions D C χ μ` and
-  `F` the orbital integral at `normalized σ γ`, the traces and the orbital integral are
-  linear in the test. For the orbital integral this holds because the conjugacy class of
-  a regular semisimple element is closed, so the orbital integrals of compactly supported
-  tests converge. Such a combination therefore amounts to the single test
-  `φ = Σ_i a_i f_i`, all of whose tempered traces vanish. (iii) *Central characters.* An
-  irreducible tempered `τ` of `R` with `A_G`-character `χ⁻¹` underlies a
-  `RealRepresentation D C` (S1.9) whose central character agrees with `χ⁻¹` on the
-  positive scalars, so its trace at `φ` is one of the traces in (ii). By D13.1′ (iii)
-  this trace is `∫ φ Θ_τ dμ`, which therefore vanishes. A Harris test
-  (`Langlands.Shimura.KottwitzReal.TestFunction σ χ`) is covariant by `χ` under the
-  positive scalars, which form `A_G`, and is not required to be covariant under the rest
-  of the centre (that is the separate predicate `IsCentrallyCovariant`). So through S1.9
-  it is a test in `TestFunction R χ|_{A_G}`, the space of S13.4. The traces in (ii) are
-  those of tempered representations whose central character agrees with `χ⁻¹` on the
-  positive scalars only, which makes the hypothesis of (ii) at least as strong as that
-  of S13.4. S13.4 with `c = 0` then gives the vanishing of the orbital integral of `φ`.
-  Inputs: S13.4,
-  S1.9, S3.2, D13.3, B13.1 (the identifications of regular elements and of orbital
-  measures), Library `HarrisNormOneFixedMeasureTemperedOrbitalDensityStatement`,
-  `normOneTemperedTraceFunctions`, `NormOneOrbitalInTemperedTraceClosure` (module
-  `Langlands.Shimura.PEL.HarrisTemperedOrbitalHaarScaling`), `TestFunction`,
-  `sliceCentralizer`, `orbitalQuotient`, `normalized` (module
-  `Langlands.Shimura.PEL.HarrisKottwitzRealTests`). Consumer: §5.11.
+- B14.1. The bridge to `HarrisNormOneFixedMeasureTemperedOrbitalDensityStatement` (§5.11)
+  is off the proof route. The regular case of Kottwitz 1992, Lemma 3.1, uses the ordinary
+  orbital formula of §5.8 directly.
 
 Order of work: WP1 → WP2 → WP3 → WP4 → WP5 → WP6 → WP7 → WP8 → WP9 → WP10 → WP11 →
-WP12 → WP13 (D13.1–S13.3) → WP14 (without B14.1) → S13.4 and the rest of WP13 → B14.1,
+WP12 → WP13 (D13.1–S13.3) → WP14 → S13.4 and the rest of WP13,
 and inside each package the order of the list; each item's inputs precede it.
 Every statement after WP3 is stated for all `R` in its scope, and its instances are
 corollaries through S3.2.
@@ -5694,9 +5683,10 @@ centrally covariant, representing the trace on compact tests) such that at every
   series; the Library's modules `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesOrthogonality`
   and `Langlands.Shimura.PEL.HarrisNormOneDiscreteSeriesCharacterPairing` prove Schur
   orthogonality and the pairings with discrete series), S13.3 (a)–(c) (the
-  orbital integrals of `b`), S13.4 (density), and through them S6.7.
+  orbital integrals of `b`), rank-one S13.4 (density), and through them S6.7.
 - *Bridge B13.1.* `harrisNormOneDiscreteSeriesCoefficient_of_general` derives the six
-  statements from S13.1–S13.4 for `R = harrisSimilitude D C`, through S1.9 and S3.2.
+  statements for `R = harrisSimilitude D C`, through S1.9 and S3.2. The
+  `harrisSimilitude` instance of D14.3 supplies the bound for rank-one S13.4.
 
 ### 5.9 `HarrisShelstadWeylNumeratorStatement`
 
@@ -5787,32 +5777,11 @@ of `σ⁻¹` for the shape `σB` and of `σ` for `B`. Forms are conjugate-linear
 ### 5.11 `HarrisNormOneFixedMeasureTemperedOrbitalDensityStatement`
 
 Module `Langlands.Shimura.PEL.HarrisTemperedOrbitalHaarScaling`, namespace
-`Langlands.Shimura.KottwitzReal`. For some Haar measure `μ` on `G₁`, and at every `γ`
-with `IsRegularSemisimple D C γ` for some right-invariant Haar measure on
-`sliceCentralizer D γ` with a compatible quotient measure `ν`, it asks the following
-for every continuous `χ : Subgroup.center G →* ℂˣ`. The functional
-`f ↦ orbitalIntegral (normalized σ γ) ν f` on `TestFunction σ χ` lies in the closure,
-for the topology of pointwise convergence, of the span of the trace functions of the
-tempered `RealRepresentation D C` whose central character agrees with `χ⁻¹` on the
-positive scalars (`NormOneOrbitalInTemperedTraceClosure`,
-`normOneTemperedTraceFunctions`).
-
-- *Use in the Library.* The same module proves
-  `harrisNormOneTemperedOrbitalDensity_of_fixedMeasures`: the statement implies
-  `HarrisNormOneTemperedOrbitalDensityStatement`, the same density for every Haar
-  measure and every choice of orbital measures. With
-  `harrisTemperedTraceRegularOrbitalReduction` it also implies
-  `HarrisTemperedTraceRegularOrbitalStatement`
-  (`harrisTemperedTraceRegularOrbitalFixedMeasureReduction`).
-- *General results consumed.* S13.4 with `c = 0` only, and through it S14.9 and WP14.
-  The statement concerns one functional, the orbital integral at a regular point. By the
-  closure criterion of B14.1 (ii) it is equivalent to the separation of orbital integrals
-  by tempered traces. Neither density among all invariant distributions nor Bouaziz
-  1994, Corollary 3.3.2 (a), is needed: for an orbital integral the latter says nothing
-  new.
-- *Bridge B14.1.* `harrisNormOneFixedMeasureTemperedOrbitalDensity_of_general`, through
-  the choice of measures, the closure criterion and the realization of irreducible
-  tempered representations as `RealRepresentation D C` (S1.9).
+`Langlands.Shimura.KottwitzReal`. This statement is off the proof route for the regular
+case of Kottwitz 1992, Lemma 3.1. The ordinary orbital formula
+`HarrisRegularPseudoCoefficientOrdinaryOrbitalStatement` of §5.8 supplies the orbital
+integrals directly. In the proof route to that formula, B13.1 uses S13.4 on
+`φ + c b`.
 
 ### 5.12 `HarrisMultiplierOneWeylCharacterStatement`
 
@@ -5954,12 +5923,13 @@ the route could use it.
    consumers use, `(n-1, 1)` and `(n, 0)`, in B12.5 and B12.6; the arguments of Clozel
    1991, §3, and of Badulescu–Renard 2010 used in S11.1–S11.7 use no rank-one
    property.
+8. *Separation of regular orbital integrals* (WP14 and S13.4). The rank-one
+   statements and their proofs precede the general proofs, in the order of
+   D14.3. The Harris coefficient application uses the rank-one form of S13.4.
 
-Conclusion: no step needs real rank one modulo the centre. Every statement is phrased
-for an arbitrary `RealReductiveGroup` in its scope (§1.7), with the transports S1.5 and
-S1.5′ for a non-compact centre, and the rank-one cases are obtained by instantiating `R`; where a
-rank-one statement is convenient for a reader (item 1: `k j ≤ 1`), it is a corollary
-`…RankOne` of the general one, proved from it and stated beside it.
+Every general statement is phrased for an arbitrary `RealReductiveGroup` in
+its scope (§1.7), with the transports S1.5 and S1.5′ for a non-compact centre.
+The rank-one cases in items 1–7 follow by instantiating the general results.
 
 ## 7. Feasibility
 

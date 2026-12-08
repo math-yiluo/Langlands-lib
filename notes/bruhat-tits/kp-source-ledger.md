@@ -205,6 +205,19 @@ every automorphism over `F` transporting the points. The row stays
 has no proof at that commit. The axiom report of the added declaration
 is `propext`, `Classical.choice` and `Quot.sound`.
 
+Theorem 13.5.1(1) over a local field and its maximal unramified
+extension is proved by `minimalCongruentMoyPrasadUnramifiedIsomorphism`
+in `KPMinimalCongruentMoyPrasadUnramifiedIsomorphismProof`, first published
+in Library commit `79b7dfb5878bc42fca68680eddbac8dd3a6f1e5c`.
+For each of the three alternatives, it supplies the comparison at
+the chosen unramified apartment lift and the Lie lattices of the
+base-changed depth models. It uses the equivariant families for
+alternatives (1) and (2) and descends the Galois-equivariant torus
+and root-block comparison for alternative (3). The row records the
+axiom report and dependency audit at Library commit `1012dc8f`.
+Finite unramified compatibility requires a further square relating
+the quotients over two base fields through the common upper field.
+
 The rows Theorem 12.9.2 and Proposition 12.9.4 record their Lean
 statements and proofs at Library commit
 `48659691d77541bffd6b12b7c904cb1db7306611`. `tameBuildingDescent`
@@ -7678,7 +7691,8 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.BaseMoyPrasadAgreementStatement",
         "Langlands.Geometry.Building.MoyPrasadAgreementStatement",
         "Langlands.Geometry.Building.moyPrasadAgreement",
-        "Langlands.Geometry.Building.moyPrasadProductEquivariance"
+        "Langlands.Geometry.Building.moyPrasadProductEquivariance",
+        "Langlands.Geometry.Building.minimalCongruentMoyPrasadUnramifiedIsomorphism"
       ],
       "modules": [
         "Langlands.Geometry.Building.KPMoyPrasadIsomorphismStatement",
@@ -7744,9 +7758,12 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.TorusFiltration.TorusMoyPrasadAgreement",
         "Langlands.Geometry.Building.KPMoyPrasadAgreement",
         "Langlands.Geometry.Building.KPMoyPrasadAgreementProof",
-        "Langlands.Geometry.Building.KPMoyPrasadProductEquivarianceProof"
+        "Langlands.Geometry.Building.KPMoyPrasadProductEquivarianceProof",
+        "Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadUnramifiedIsomorphismProof"
       ],
       "dependencies": [
+        "The ambient comparison in Library commit 79b7dfb5878bc42fca68680eddbac8dd3a6f1e5c, minimalCongruentMoyPrasadUnramifiedIsomorphism, has exact type MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement. It uses the supplied MoyPrasadModelStatement to choose the depth models, with supplied parahoric building data satisfying the apartment axioms and the minimal congruent centralizer order condition. At every depth the point inclusion is rationalExtend_mem_moyPrasad_inLift_iff and the Lie inclusion is baseChangeMap_mem_lieLattice_baseChangeUnramified_iff. In alternatives (1) and (2) it reads the compatible surjections from moyPrasadEquivariantFamily with its inputs discharged. In alternative (3) it assembles the Galois-equivariant torus and root-block comparisons over K with unramifiedCentralizerTorusGalois and unramifiedRootBlockGalois. It descends values on F-points by additive class descent and obtains surjectivity by rational coset representatives for the smooth depth-s model with connected special fibre. The depth-s group is the kernel by reflection of membership from K.",
+        "Type-and-value closure of minimalCongruentMoyPrasadUnramifiedIsomorphism at Library commit 1012dc8ff7cd12463c33e898a7318a5ef1179ed9 by Lean's ConstantInfo.getUsedConstantsAsSet. There are 219525 constants, with 7340 modules after excluding Lean, Mathlib and Mathlib's dependencies. Of these, 19 are under Nyll, 14 under StacksFrontier, 203 under Langlands.AnthropicFLT and 7104 under other Langlands namespaces. The combined closures for parts (2) and (3) at 48659691 and for moyPrasadProductEquivariance at bb32a484 already cover 7304 of these modules. Their Lean and Markdown files are identical between bb32a484 and 1012dc8f. The remaining 36 modules were searched for copyright and licence notices and references to imported, copied, ported or adapted code. The matches refer to mathematical statements, internal theorem applications and use of the Mathlib API. The external source inventory and pins for the overlapping modules are recorded in external_code.",
         "Alternative (2): Proposition A.5.19 on the actual congruence models and its functoriality for their morphisms",
         "Alternatives (1)/(3) over K: indivisible-root quotient products, C.5.1 root-model congruence and A.5.19; torus comparison B.6.9 under (1), and possibly nonfunctorial B.10.17 under (3). Resolve 13.2.5's indexing against its cited 7.3.3/7.3.12 construction before relying on it",
         "Descent: Lemma 8.1.4, smooth connected unipotent special fibres from 8.5.14 and perfect-residue H^1 vanishing from 2.4.2, for both group and Lie lattices",
@@ -7791,7 +7808,8 @@ the end records the status at an earlier Library snapshot.
         "cd39b7789e0bc90bca897b3119a1e9543742b103",
         "b7ed1d3c8234cf385ca81604276d1bf47e947877",
         "bc42d1fa26ea312dd135d0eba2adafc5a300b08e",
-        "e9e6ec548e1109eef890312e3e491c8fd0ec7a8c"
+        "e9e6ec548e1109eef890312e3e491c8fd0ec7a8c",
+        "79b7dfb5878bc42fca68680eddbac8dd3a6f1e5c"
       ],
       "axiom_reports": [
         {
@@ -8702,6 +8720,15 @@ the end records the status at an earlier Library snapshot.
             "Quot.sound"
           ],
           "scope": "Lean axiom report at Library commit bb32a48488e7af002b9ca33c0c762e12d03aef0b for the declaration in universe u. Its module's Lean and Markdown files match Library commit e9e6ec548e1109eef890312e3e491c8fd0ec7a8c, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.minimalCongruentMoyPrasadUnramifiedIsomorphism",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 1012dc8ff7cd12463c33e898a7318a5ef1179ed9 for the declaration in universe u. Its module's Lean and Markdown files match Library commit 79b7dfb5878bc42fca68680eddbac8dd3a6f1e5c."
         }
       ],
       "external_code": [

@@ -29,11 +29,23 @@ Sources, with the printed pages used here:
   representability, smoothness and properness are in §5, pp. 389–392. Virtual abelian
   varieties and Honda–Tate theory are in §10, pp. 402–410. Counting fixed points is §16,
   pp. 429–434. The counts (19.5) and (19.6) are on p. 442.
+- [K90] Kottwitz, *Shimura varieties and λ-adic representations*, in *Automorphic Forms,
+  Shimura Varieties, and L-functions*, Part I (1990), 161–209. The invariant of a triple
+  is defined in §2, the global inner form is constructed in §3, pp. 171–172, and its
+  sign product is used in §4, p. 174. Retained source
+  `kottwitz-1990-shimura-varieties-lambda-adic-representations`, SHA-256
+  `f64cd2fe4e3e71b844e9787e12cef417d7df2b3417369fbe2c2ce8a50cc262e7`.
 - [K86] Kottwitz, *Stable trace formula: elliptic singular terms*, Math. Ann. 275
   (1986), 365–399: §6, pp. 381–382 (the assumption `G_der` simply connected on p. 381;
   Lemma 6.3, the definition of `obs(γ)` in 6.5 and Theorem 6.6, with the hypothesis that
   `G_sc` has no factors of type `E₈`, on p. 382), and the calculation ending in (9.6.5)
   on p. 395.
+- [K83] Kottwitz, *Sign changes in harmonic analysis on reductive groups*,
+  Trans. Amer. Math. Soc. 278 (1983), 289–297. The local sign formulas are
+  on pp. 289–290 and 295–297. The product formula is the last proposition on p. 297.
+  Retained source `kottwitz-1983-sign-changes`, SHA-256
+  `9bdbf64858d46793ef9177c0ff542c78c885d4f5519d8dd742fe7418aea3980c`.
+  [Published article](https://doi.org/10.1090/S0002-9947-1983-0697075-6)
 - [SGA 4½] *Rapport sur la formule des traces*, Théorème 3.2, Remarque 3.6 and
   paragraph 3.8, printed pp. 86–88.
 - [Var] Y. Varshavsky, *Lefschetz–Verdier trace formula and a generalization of a
@@ -307,6 +319,63 @@ Kottwitz's Lemma 4.2 (`HarrisKottwitzPseudoStabilizationStatement`), whose proof
 [Inv] p. 661 applies Lemma 4.1 to two test functions with the same stable orbital
 integrals.
 
+## Sign reciprocity for the two centralizers
+
+Let \(L/L_0\) be a quadratic extension of number fields with \(L\) totally
+complex and \(B\) a central simple \(L\)-algebra with involution of the
+second kind. For the unitary group over \(L_0\), the sign at a finite
+place is \((-1)\) to the difference of the split ranks of the quasi-split
+and actual groups, as in `KottwitzLocal.centralizerSign`. At a real place,
+degree \(d\) and actual signature \((a,b)\) give
+\((-1)^{\lfloor d/2\rfloor\lceil d/2\rceil+ab}\). At a complex place of
+\(L_0\) the sign is \(1\). The signs are \(1\) at almost all places and
+their product is \(1\). To obtain the sign of a group of similitudes with
+rational multiplier, use its adjoint factors. For each unitary factor
+over \(L_0\), the sign at a rational place is the product over the places
+of \(L_0\) above it.
+
+For C, original condition (c) in [Inv, p. 662] supplies the central
+character condition used to define \(\alpha(\gamma_0;\gamma,\delta)\)
+in [K90, §2], with the correction in [JAMS, §19]. The vanishing of
+\(\mathfrak K(I_0/\mathbf Q)\) in [Inv, Lemma 2] then makes \(\alpha\)
+trivial. The construction in [K90, §3, pp. 171–172] gives a global inner
+form \(I\) whose localizations are the ordinary centralizer of \(\gamma\)
+away from \(p\), the twisted centralizer of \(\delta\) at \(p\), and the
+inner form compact modulo the split centre at infinity. The latter
+gives `KottwitzReal.compactFormSign`. The product of these signs is \(1\)
+by reciprocity for this \(I\), as in [K90, §4, p. 174]. The enlarged
+elliptic triple sum uses `TripleOrbitalData.sign`, the product of the
+three local factors. Off condition (c), the contribution vanishes
+because \(\mathrm{TO}_{\delta}(\phi_j)=0\).
+
+For D, the unitary factors arise from the centralizer of a rational
+semisimple element. Use the actual real signatures in
+`KottwitzReal.centralizerSign`, as in `KottwitzReal.stableOrbitalIntegral`,
+and the finite factors in `FiniteOrbitalMeasures.sign`. The fixed fields
+of the centre factors can have complex places, whose contributions are
+trivial. In both applications the local group identifications and the
+passage to adjoint factors give the signs attached to the orbital
+integrals.
+
+For CM extensions \(L/L_0\) with \(L_0\) totally real, the Library
+has local formulas for the unitary discriminant algebra in degree
+\(2m\). At a finite place split in \(L\),
+`localInvariant_discriminant_at_split` in `DiscriminantPresentation`
+gives \(m\) times the invariant of the chosen upper factor.
+At a nonsplit finite place with zero upper completed Brauer invariant,
+`localInvariant_discriminant_at_nonsplit` gives the quadratic character
+of the signed Hermitian determinant, with values written as \(0\)
+or \(1/2\). At real places `realLocalInvariant_discriminant` gives
+the signature calculation. Comparing these local invariants with the
+split ranks and signatures gives the local signs in the corresponding
+cases. The odd-degree local signs have even exponent.
+
+For general number fields, including fixed fields with complex
+places, the source for finite support and the sign product is
+Kottwitz's proposition for reductive groups over number fields.
+It applies Brauer reciprocity to the local sign invariants.
+[K83, p. 297](https://doi.org/10.1090/S0002-9947-1983-0697075-6)
+
 ## The reduction
 
 The target follows from A–D, the specialization of the cohomology and of the Hecke
@@ -317,6 +386,10 @@ operators at `v`, and two hypotheses of the target statement:
 primes at which A or the models of the finitely many levels of `h` fail. The target's
 hypothesis `_hdiv` is `D.IsDivision`; the reduction passes it to the properness part of
 A and to D.
+
+The proof programme for the regular semisimple part of the local matching input uses
+cyclic base change for unitary similitudes, followed by the specialization to
+`φ_j` and its Satake image. [Regular stable base change for unramified unitary groups](../harmonic-analysis/unitary-stable-base-change-fundamental-lemma.md)
 
 ## What the copies hold
 
