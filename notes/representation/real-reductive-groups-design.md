@@ -644,8 +644,9 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   is the action of `𝔨`, with `π(k) π(X) = π(Ad(k)X) π(k)`.
 - *Source.* Borel–Wallach 2000, 0.2.5, printed p. 4; Knapp–Vogan 1995, (1.86), printed
   p. 75 (the source of the Library's definition).
-- *Lean.* `R.IsGKModule ρ π := R.harishChandraPair.IsGKModule ρ π`, module
-  `…RealReductive.Pair`. No new notion: `Langlands.Archimedean.HarishChandraPair.IsGKModule`,
+- *Lean.* `R.IsGKModule ρ dπ := R.harishChandraPair.IsGKModule ρ dπ`, in
+  `…RealReductive.HarishChandraModule` (D4.3). The design reuses
+  `Langlands.Archimedean.HarishChandraPair.IsGKModule`,
   `IsUnitarizable`, `cohomology` and `tensorCohomology` (module
   `Langlands.Representation.Archimedean.HarishChandraPair`) and
   `Langlands.Archimedean.IsIrreducibleGKModule`, `IsAdmissibleGKModule` (module
@@ -662,31 +663,40 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
 
 - *Definitions.* `π` is admissible if every irreducible representation of `K` occurs with
   finite multiplicity. The `K`-finite vectors `V_K` are the vectors whose `K`-orbit spans
-  a finite-dimensional space; the Harish-Chandra module of `π` is `V_K ∩ V^∞` with its
-  `(𝔤_ℂ, K)`-structure, defined for every `π`, and for admissible `π` it is all of `V_K`
-  (S2.3). `π` has infinitesimal character
+  a finite-dimensional space. The space of the Harish-Chandra module of `π` is
+  `V_K ∩ V^∞`, and for admissible `π` it is all of `V_K` (S2.3).
+  `π` has infinitesimal character
   `χ : Z(𝔤_ℂ) → ℂ` if `z` acts by `χ(z)` on the Harish-Chandra module.
-- *Source.* Borel–Wallach 2000, 0.2.4–0.2.5, printed pp. 3–4 (admissible, `V_K`, the
-  equality `V_K ∩ V^∞ = V_K` for admissible `V`, infinitesimal character; irreducible
-  admissible `(𝔤, K)`-modules have one); Knapp 1986, §VIII.2, printed p. 205
+- *Source.* Borel–Wallach 2000, 0.2.4–0.2.6, printed pp. 3–4 (admissibility, `V_K`,
+  the equality `V_K ∩ V^∞ = V_K` for admissible `V`, the associated `(𝔤, K)`-module
+  and infinitesimal character); Knapp 1986, §VIII.2, printed p. 205
   (multiplicities `n_τ`, Theorem 8.1: `n_τ ≤ dim τ` for irreducible unitary `π`) and
   §VIII.6, printed p. 223 (infinitesimal character).
-- *Lean.* Reused unchanged for Hilbert and Banach carriers:
-  `Langlands.Archimedean.IsAdmissible π K` (module `…Archimedean.SmoothVectors`); for
-  Fréchet carriers its locally convex formulation `IsAdmissibleLC π K` of §2.1, which it
-  specializes (S2.0). Reused unchanged: `Langlands.Archimedean.kFiniteVectors` (stated
-  for any complex module, hence for every carrier) and, for normed carriers,
-  `kFiniteSmoothVectors` (module `…Archimedean.StandardModule`; for Fréchet carriers
-  D4.3 intersects `kFiniteVectors` with `smoothVectorsFrechet` instead),
-  `Langlands.Archimedean.HasInfinitesimalCharacter` (module
-  `…Archimedean.RealGenericLargeReduction`). New: `R.harishChandraModule π`, the
-  `(𝔤_ℂ, K)`-module on the smooth `K`-finite vectors of a Hilbert or Fréchet
-  representation (D4.3), module
-  `…RealReductive.HarishChandraModule`; statements S2.3 (Harish-Chandra: `V_K ⊆ V^∞` for
-  admissible `π`, Borel–Wallach 0.2.4) and S2.4 (irreducible admissible `π` has a
-  central character, and under `IsInnerType` an infinitesimal character, Borel–Wallach
-  0.2.5 and 0.2.7; without inner type only the `Ad(G)`-invariants of `Z(𝔤_ℂ)` act by
-  scalars, §1.7).
+- *Lean.* For Hilbert and Banach carriers, `Langlands.Archimedean.IsAdmissible π K`
+  (module `…Archimedean.SmoothVectors`) specializes the locally convex formulation
+  `IsAdmissibleLC π K` of §2.1 (S2.0). The normed-carrier construction
+  `kFiniteSmoothVectors` is in `…Archimedean.StandardModule`, and
+  `Langlands.Archimedean.HasInfinitesimalCharacter` is in
+  `…Archimedean.RealGenericLargeReduction`.
+- *D4.3.* In `…RealReductive.HarishChandraModule`, let `ρ_π` be the linear representation
+  underlying `π.action` for `π : FrechetRepresentation G`. Then `harishChandraSpace R π`
+  is the submodule `Langlands.Archimedean.kFiniteVectors ρ_π R.maximalCompact ⊓
+  smoothVectorsFrechet R π`. `IsHarishChandraModuleOf R π ρ dπ` says that on this space
+  `ρ(k)` agrees with `π(k)` for every `k : K`, `dπ(1 ⊗ X)` agrees with
+  `lieDerivativeFrechet R π X` for every `X : R.lieAlgebra`, and
+  `R.IsGKModule ρ dπ` holds. The first two conditions determine the actions on the
+  subspace, since the `1 ⊗ X` span `𝔤_ℂ` over `ℂ`. A Hilbert representation enters
+  through `HilbertRepresentation.toFrechet`.
+- *Statements.* `HarishChandraModuleExistsStatement` (S2.12) asserts existence of
+  `(ρ, dπ)` for every Fréchet `π`. Existence requires proving that the group action
+  and differentiation preserve `V_K ∩ V^∞`, that differentiation gives a Lie algebra
+  action, and that the pair satisfies the module axioms. Statements about the
+  Harish-Chandra module of `π` quantify over the `(ρ, dπ)` satisfying
+  `IsHarishChandraModuleOf R π ρ dπ`. S2.3 asserts `V_K ⊆ V^∞` for admissible `π`
+  (Borel–Wallach 0.2.4) and compares irreducibility. In S2.4 an irreducible admissible
+  `π` has a central character, and under `IsInnerType` an infinitesimal character
+  (Borel–Wallach 0.2.5 and 0.2.7). In general, the scalar action applies to the
+  `Ad(G)`-invariants of `Z(𝔤_ℂ)` (§1.7).
 - *Overlap.* For actual `GL_(r+1)(ℝ)` the Library already has the Harish-Chandra module
   of an irreducible admissible Hilbert representation:
   `Langlands.Archimedean.RealSmoothHilbertHarishChandraModuleStatement` (module
@@ -698,10 +708,10 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   derivatives (`IsRealGKModule`, `IsIrreducibleGKModule`, `IsAdmissibleGKModule`,
   `IsSmoothGKIntertwiner`), and
   `Langlands.Archimedean.realSmoothHilbertHarishChandraModule` (module
-  `…Archimedean.SmoothHarishChandraModuleProof`) proves it. This is D4.3, on the same space
-  `V_K ∩ V^∞`, together with the irreducibility part of S2.3 for the `GL_n(ℝ)`
-  instance. The bridge S2.9 identifies the two modules, and the GL proof then gives
-  S2.3 for that instance; the general proof of S2.3 is not routed through it.
+  `…Archimedean.SmoothHarishChandraModuleProof`) proves it. This gives the corresponding
+  existence result for the general linear construction of `V_K ∩ V^∞`, together with
+  algebraic irreducibility and admissibility. The bridge S2.9 identifies the two modules
+  and transfers the irreducibility conclusion to the `GL_n(ℝ)` instance of S2.3.
 - *Specializations.* `RealRepresentation.admissible`, `.lie`, `.isGKModule` give the
   Harish-Chandra module of the similitude instance through S1.9;
   `HasDualInfinitesimalCharacter` (module `Langlands.Shimura.PEL.HarrisKottwitzRealTests`)
@@ -1616,12 +1626,13 @@ earlier items and the Library or Mathlib declarations it uses.
   `FrechetRepresentation` carriers. Inputs: D1.3, D4.1, Mathlib `Seminorm`,
   `Filter.Tendsto`, `nhdsWithin`, `limUnder`. Source: Borel–Wallach 2000, 0.2.3, p. 3;
   Knapp 1986, §III.3, p. 51.
-- D4.3 `IsGKModule` (alias of the pair's), `harishChandraModule` — `HarishChandraModule`.
-  `harishChandraModule π` is the `(𝔤, K)`-module on the smooth `K`-finite vectors
-  `V_K ∩ V^∞`, defined for every continuous `π`: `𝔤` acts on `V^∞` by differentiation and
-  preserves `V_K ∩ V^∞`; no admissibility is needed. Inputs: D1.5, D4.1, D4.2,
-  `Langlands.Archimedean.kFiniteVectors`. Source: Borel–Wallach 2000, 0.2.4–0.2.6,
-  pp. 3–4.
+- D4.3 `IsGKModule` (alias of the pair's), `harishChandraSpace`,
+  `IsHarishChandraModuleOf` — `HarishChandraModule`. The space is the submodule
+  `V_K ∩ V^∞`. The predicate requires the supplied actions on that submodule to agree
+  with `π(k)` and `lieDerivativeFrechet R π X` on `k ∈ K` and `1 ⊗ X`, respectively,
+  and to satisfy `R.IsGKModule` (§2.3). It uses D1.5, D4.1, D4.2 and
+  `Langlands.Archimedean.kFiniteVectors`. See Borel–Wallach 2000, 0.2.4–0.2.6,
+  printed pp. 3–4.
 - S2.1 `SmoothVectorsAgreeStatement` — `SmoothVectors`: on Banach carriers
   `smoothVectorsFrechet` equals `Langlands.Archimedean.smoothVectors` for the
   exponential charts (as sets); for `v` in this common smooth-vector domain and every
@@ -1633,10 +1644,14 @@ earlier items and the Library or Mathlib declarations it uses.
   Borel–Wallach 2000, 0.2.3, p. 3.
 - S2.2 `GKModuleClassicalStatement`: for `R.harishChandraPair`, `IsGKModule` is the
   classical notion of Borel–Wallach 2000, 0.2.5, p. 4. Inputs: S1.6.
-- S2.3 `AdmissibleFiniteVectorsSmoothStatement`: for admissible `π`, `V_K ⊆ V^∞`, so
-  the space of `harishChandraModule π` (D4.3) is all of `V_K`, and `π` is irreducible iff
-  its Harish-Chandra module is. Inputs: D4.3. Source: Borel–Wallach 2000, 0.2.4, p. 3;
-  Knapp 1986, §VIII.2, p. 205.
+- S2.12 `HarishChandraModuleExistsStatement` — `HarishChandraModuleExists`. For every
+  `R` and every `π : FrechetRepresentation G`, there are `ρ` and `dπ` with
+  `IsHarishChandraModuleOf R π ρ dπ`. It uses D4.3 and S1.6. See Borel–Wallach 2000,
+  0.2.4–0.2.5, printed pp. 3–4.
+- S2.3 `AdmissibleFiniteVectorsSmoothStatement`. For admissible `π`, `V_K ⊆ V^∞`, so
+  `harishChandraSpace R π` is all of `V_K`. For `(ρ, dπ)` satisfying
+  `IsHarishChandraModuleOf R π ρ dπ`, `π` is irreducible iff `(ρ, dπ)` is irreducible.
+  It uses D4.3. See Borel–Wallach 2000, 0.2.4, p. 3, and Knapp 1986, §VIII.2, p. 205.
 - S2.4 `IrreducibleAdmissibleCharactersStatement`: an irreducible admissible `π` has a
   central character (scope *general*) and, if `R.IsInnerType`, an infinitesimal
   character (`Langlands.Archimedean.HasInfinitesimalCharacter`); without inner type,
@@ -1751,9 +1766,10 @@ earlier items and the Library or Mathlib declarations it uses.
   `π(𝔤_ℂ)`), and `b : Langlands.InvariantPositiveForm ρ` a positive definite
   `K`-invariant Hermitian form with `b(π(Y) v, w) + b(v, π(Y) w) = 0` for `Y ∈ 𝔤`, the
   witness of `R.harishChandraPair.IsUnitarizable ρ π`. (a) *Existence.* There are a
-  `HilbertRepresentation` `Π` of `G` with `IsUnitary Π` and a linear isomorphism `e` of
-  `V` onto the space of `R.harishChandraModule Π` (D4.3) intertwining the actions of `K`
-  and of `𝔤_ℂ`, with `⟪e v, e w⟫ = b(v, w)`. (b) *Uniqueness.* For two such pairs
+  `HilbertRepresentation` `Π` of `G` with `IsUnitary Π`, actions `(ρ_Π, dΠ)` satisfying
+  `IsHarishChandraModuleOf R Π.toFrechet ρ_Π dΠ`, and a linear isomorphism `e` of
+  `V` onto `harishChandraSpace R Π.toFrechet` intertwining the actions of `K` and of
+  `𝔤_ℂ`, with `⟪e v, e w⟫ = b(v, w)`. (b) *Uniqueness.* For two such pairs
   `(Π₁, e₁)`, `(Π₂, e₂)` there is a unitary `G`-equivariant isomorphism `U` of the two
   Hilbert spaces with `U ∘ e₁ = e₂`. For irreducible `V` two invariant positive forms are
   proportional (Schur's lemma for irreducible `(𝔤, K)`-modules, Wallach 1988, 3.3.2,
@@ -1827,7 +1843,8 @@ earlier items and the Library or Mathlib declarations it uses.
 - S2.9 `GeneralLinearHarishChandraModuleBridgeStatement` — `Bridge.GeneralLinear`
   (scope *general*, instance `ℝ`): for `glReal (r + 1)` and a representation satisfying
   `Langlands.Archimedean.IsIrreducibleAdmissibleHilbertRepresentation ℝ (r + 1)`, the
-  module `R.harishChandraModule π` of D4.3 and the module on `smoothHilbertKFinite`
+  module with actions `(ρ, dπ)` satisfying `IsHarishChandraModuleOf R π.toFrechet ρ dπ`
+  and the module on `smoothHilbertKFinite`
   given by `Langlands.Archimedean.realSmoothHilbertHarishChandraModule` have the same
   underlying space (both are `V_K ∩ V^∞`), the same action of `O(r+1)` and the same
   action of `𝔤𝔩_(r+1)(ℝ)`; hence the irreducibility in S2.3 for this instance is the
