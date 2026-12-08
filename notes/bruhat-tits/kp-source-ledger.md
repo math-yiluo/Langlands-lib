@@ -1581,6 +1581,29 @@ fourteen `StacksFrontier` extracts in the closure were cut again from
 the same source commit after Library commit `48659691`; the Stacks entry
 describes them at `bb32a484`.
 
+The rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition
+6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section
+7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4
+record 55 further declarations: 15 statements, their 15 proofs and 25
+definitions, each with axiom report `propext`, `Classical.choice` and
+`Quot.sound` at Library commit `40c613df847a417cc7e01b86fd5bcbbc81e806f1`.
+The `external_code` entries were computed against that commit. The
+filtered module inventory of the union of the 55 closures has 4419
+modules, including 57 of `WeilConjectures`, the root of the Lean
+library weil-conjectures that `lean-environment.lock.json` pins as a
+vendored package: `Langlands.Geometry.Building.HenselianExtensionValuation`
+imports `WeilConjectures.RingTheory.FiniteLocalHenselian` for the fact
+that a finite local algebra over a Henselian local ring is Henselian.
+The four dependency entries trace 17 distinct declarations to that
+external theorem through the Library's valuation bridge.
+At that commit, 682 Lean files under `Langlands/` import
+`WeilConjectures`. This corrects the import description in the root
+inventory of `notes/library/roots-and-import-rule.md`, which lists no
+bridge directory for `WeilConjectures`. The closures
+contain no module of `FontaineWintenberger/`, of the Stacks extract or
+of `Hironaka/`, and none of the modules ported from the
+riemann-hypothesis repository.
+
 At Library commit `48659691d77541bffd6b12b7c904cb1db7306611` the rows
 Theorem 12.9.2 and Proposition 12.9.4 record their Lean statements and
 proofs: 40 declarations for tame descent of the building, with the
@@ -1704,7 +1727,9 @@ the source hypothesis with the two specialness premises over
 the maximal unramified field and a finite Galois splitting field.
 The §7.9.2 row records the cocharacter direction, the predicate
 on a scalar-extension map and the proof of the finite Galois case over
-the maximal unramified field. The Proposition 14.8.4 row records
+the maximal unramified field; at Library commit `40c613df` it also
+records the pinning construction for every finite separable extension
+and its proved properties. The Proposition 14.8.4 row records
 adapted-pair existence and the closest-point implication over the
 maximal unramified field with supplied building data. Separate rows
 record the existence of admissible maps for homomorphisms satisfying the
@@ -13033,20 +13058,426 @@ the end records the status at an earlier Library snapshot.
       },
       "hypotheses": [
         "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
-        "Choose a weak Chevalley–Steinberg system for T over the splitting field. Use the root-field coordinates of 2.9.16, transported from the simply connected cover when needed."
+        "Choose a weak Chevalley–Steinberg system for T over the splitting field. Use the root-field coordinates of 2.9.16, transported from the simply connected cover when needed.",
+        "Recorded Lean scope (modules ChevalleySteinbergSystem, QuasiSplitChevalleySteinbergSystemStatement, PinnedChevalleyApartment, GaloisChevalleyOrigin and QuasiSplitChevalleySteinbergValuationStatement): for fields k and K with K/k finite Galois and a group G over k with affine structure morphism, a Galois-compatible pinning P : GaloisCompatiblePinningData k K G is a split pinning of the base change of G to K whose torus descends to k, with a Galois action on the simple roots and compatible pinning vectors. GaloisCompatiblePinningData.IsChevalleySteinbergSystem, with RefinesPinning and IsGaloisStableUpToSign, expresses the conditions of Definitions 2.9.12 and 2.9.15 on a family x of root parametrizations x_α. The first clause of QuasiSplitChevalleySteinbergSystemStatement gives the first assertion of Fact 2.9.13 in terms of root parametrizations. Every Chevalley system refining the weak Chevalley system of the pinning is Galois stable up to sign. The statement also gives Lemma 2.9.14 for that weak system. For each such Chevalley system x there is a Chevalley–Steinberg system y with y_α(1) equal to x_α(1) or its group inverse for every root α, so the corresponding Lie algebra root vectors agree up to sign. It also asserts the existence of a Chevalley–Steinberg system refining the weak system of the pinning. SplitPinning.chevalleyApartmentOrigin constructs the Chevalley origin for a split pinning. GaloisCompatiblePinningData.chevalleyOrigin transports the split origin to the apartment of the base-changed torus. Each definition takes a Chevalley model for the split pinning, an additive valuation ω with at least three values and a real-valued order agreeing with ω on all units. GaloisCompatiblePinningData.galoisAction_chevalleyOrigin proves that the transported root valuation is fixed by the Galois action when ω is Galois invariant. The unique prolongation of the Henselian base valuation used in Construction 6.1.21 satisfies this hypothesis. QuasiSplitChevalleySteinbergValuationStatement takes in addition a surjective integer valuation v of k with Henselian valuation ring, building data B : IntegerValuationBuildingData v G and a pinning whose torus is a closed subgroup representing the centralizer of B.S. For o = B.chevalleyPoint (row Proposition 6.1.19), ω the unique extension of v to K and every Chevalley–Steinberg system x refining the pinning, it asserts the values of Construction 6.1.17: for a relative root a of type R1, a lift α and t ≠ 0 in the field of definition k_α, o.val a g = ω(t) when g ∈ G(k) has image ∏_σ σ(x_α(t)) over representatives σ of Gal(K/k)/Gal(K/k)_α. In type R2, with distinct lifts α and α′ whose sum δ is a root, both products use representatives σ of Gal(K/k)/Gal(K/k)_δ. If g has image ∏_σ σ(x_α′(s′) x_α(s) x_δ(t)), then r ≤ o.val a g if and only if 2r ≤ ω(t) for every real r, with inequalities in WithTop ℝ. If t ≠ 0 and g has image ∏_σ σ(x_δ(t)), then o.val (2a) g = ω(t). These implications quantify over every refinement, lift and representative list under the stated coordinate hypotheses.",
+        "KP state §2.9(c) for a semisimple, simply connected, quasi-split group and §6.1(b) for a quasi-split semisimple group; the Lean statements allow a connected reductive group, because the root groups and the Chevalley–Steinberg conditions come from the simply connected cover of the derived group. Lemma 2.9.14 is stated in the source for every weak Chevalley–Steinberg system and fails in that generality: for SL_2 over a field k of characteristic not two, a nonsquare d and K = k(√d), the parametrizations x_a(c), upper unitriangular with entry c√d, and x_{-a}(c), lower with entry c/√d, form a Chevalley system that is Galois stable up to sign; the root a is of type R1 and fixed by the nontrivial σ, but σ(y_a(1)) = y_a(1)^{-1} for both refinements y_a(1) = x_a(1)^{±1}. The source proof needs the vectors ±X_ã to lie in g_ã(k_ã), which holds for the weak Chevalley system attached to a pinning defined over k (the system of Fact 2.9.13, used afterwards) and fails in the example. The Library therefore states the lemma for that system; the page of QuasiSplitChevalleySteinbergSystemStatement records the counterexample and the corrected argument."
       ],
       "conclusion": "For a root a of type R1, the unadjusted function on U_a(k) is omega of its coordinate in the field of definition of an absolute lift. For a root a of type R2, the trace–norm coordinate (u,v) gives phi_a(u,v)=omega(v)/2 and phi_{2a}(0,v)=omega(v). The functions depend only on the weak system.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+        "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+        "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+        "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+        "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin",
+        "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+        "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+      ],
+      "modules": [
+        "Langlands.GroupScheme.Rational.ChevalleySteinbergSystem",
+        "Langlands.GroupScheme.Rational.QuasiSplitChevalleySteinbergSystemStatement",
+        "Langlands.GroupScheme.Rational.QuasiSplitChevalleySteinbergSystemProof",
+        "Langlands.Geometry.Building.PinnedChevalleyApartment",
+        "Langlands.Geometry.Building.GaloisChevalleyOrigin",
+        "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+        "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationProof"
+      ],
       "dependencies": [
         "Use the Galois-compatible simple-root vectors of a k-pinning and the weak system and sign refinement of 2.9.12–2.9.15. Galois conjugacy compares root lifts and signs preserve omega.",
-        "Use (2.9.2), (2.9.3) and §3.2 for the R1 and R2 coordinate formulas. In the split case the formula is the split Chevalley valuation."
+        "Use (2.9.2), (2.9.3) and §3.2 for the R1 and R2 coordinate formulas. In the split case the formula is the split Chevalley valuation.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. GaloisCompatiblePinningData.IsChevalleySteinbergSystem (module Rational.ChevalleySteinbergSystem, first in Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04) is a definition; quasiSplitChevalleySteinbergSystem (module Rational.QuasiSplitChevalleySteinbergSystemProof, first in Library commit 649f7bd74b15d719df1c8df1234642e3aa544444) proves QuasiSplitChevalleySteinbergSystemStatement (module Rational.QuasiSplitChevalleySteinbergSystemStatement, first in Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed); SplitPinning.chevalleyApartmentOrigin (module PinnedChevalleyApartment, first in Library commit cb8f47443a20d5efeb06662c54b05c78204d9941) is a definition; GaloisCompatiblePinningData.chevalleyOrigin (module GaloisChevalleyOrigin, first in Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336) is a definition; quasiSplitChevalleySteinbergValuation (module QuasiSplitChevalleySteinbergValuationProof, first in Library commit 649f7bd7) proves QuasiSplitChevalleySteinbergValuationStatement (module QuasiSplitChevalleySteinbergValuationStatement, first in Library commit a85691ff). The Lean axiom report at 40c613df of each of the 7 declarations is propext, Classical.choice and Quot.sound.",
+        "quasiSplitChevalleySteinbergValuation compares the root-field coordinates of Construction 2.9.16 with the descent formula by which the Library defines o (row Construction 6.1.21): at the pinned split origin the coordinate-one points of the simple roots have value zero, induction by simple reflections gives value zero at coordinate one on every root, additivity gives ω(t) at coordinate t, and Galois invariance of the split origin carries the values to the conjugate factors. For type R2 the page of its statement shows that rationality forces s' = τs and t + τt = N sτs for τ exchanging the two lifts, so that ω(s') = ω(s), ω(t) ≤ 2ω(s), the value ω(t)/2 does not depend on the order of the two simple factors, and the minimum min(ω(s), ω(s'), ω(t)/2) of the descent formula is ω(t)/2. The row is conditional because the valuation statement takes supplied building data B. QuasiSplitChevalleySteinbergSystemStatement is proved for the given Galois-compatible pinning.",
+        "Type-and-value closures at Library commit 40c613df of the 7 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). The largest, that of quasiSplitChevalleySteinbergValuation, has 129,737 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,562 modules. The external_code entries from the first on, 4 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Construct the unadjusted Chevalley origin used for scalar extension in §7.9.2.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "conditional",
+      "publication_commits": [
+        "de9267f4ea3b265f87d0a695f42d9d233a2dcd04",
+        "a85691ffa54d1754b9953fdc7be3ab51517d02ed",
+        "649f7bd74b15d719df1c8df1234642e3aa544444",
+        "cb8f47443a20d5efeb06662c54b05c78204d9941",
+        "4cd55c2fb0d1553ee91baa5728dd9631230b8336"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed, which first published it."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 649f7bd74b15d719df1c8df1234642e3aa544444, which first published it."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit cb8f47443a20d5efeb06662c54b05c78204d9941, which first published it."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 649f7bd74b15d719df1c8df1234642e3aa544444, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+            "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+            "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+            "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin",
+            "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+            ],
+            "138": [
+              "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+              "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+              "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+              "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+              "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "dependency_chains": {
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem": "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem (Langlands.GroupScheme.Rational.ChevalleySteinbergSystem) > Langlands.GroupScheme.SplitPinning.IsChevalleySystem > Langlands.GroupScheme.SplitPinning.RootParametrization.reflectionRepresentative (Langlands.GroupScheme.Rational.SteinbergRootRepresentatives) > Langlands.GroupScheme.SplitPinning.RootParametrization.oppositeFactorPair > Langlands.GroupScheme.SplitPinning.RootParametrization.oppositeFactorPair._proof_1 > Langlands.GroupScheme.splitPinnedOppositeFactorPairs (Langlands.GroupScheme.Reductive.SplitPinnedOppositeFactorPairs) > Langlands.GroupScheme.hasOppositeFactorPairs_of_rootDatum > Langlands.GroupScheme.exists_oppositeFactorPair_of_rankOne > Langlands.GroupScheme.DynamicConnected.irreducibleSpace_of_smooth (Langlands.GroupScheme.Dynamic.ConnectedProof) > Langlands.GroupScheme.CharacterLatticeProof.isIntegral_of_smooth (Langlands.GroupScheme.Rational.CharacterLatticeProof) > AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk)",
+            "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement": "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement (Langlands.GroupScheme.Rational.QuasiSplitChevalleySteinbergSystemStatement) > Langlands.GroupScheme.SplitPinning.IsChevalleySystem (Langlands.GroupScheme.Rational.ChevalleySteinbergSystem) > Langlands.GroupScheme.SplitPinning.RootParametrization.reflectionRepresentative (Langlands.GroupScheme.Rational.SteinbergRootRepresentatives) > Langlands.GroupScheme.SplitPinning.RootParametrization.oppositeFactorPair > Langlands.GroupScheme.SplitPinning.RootParametrization.oppositeFactorPair._proof_1 > Langlands.GroupScheme.splitPinnedOppositeFactorPairs (Langlands.GroupScheme.Reductive.SplitPinnedOppositeFactorPairs) > Langlands.GroupScheme.hasOppositeFactorPairs_of_rootDatum > Langlands.GroupScheme.exists_oppositeFactorPair_of_rankOne > Langlands.GroupScheme.DynamicConnected.irreducibleSpace_of_smooth (Langlands.GroupScheme.Dynamic.ConnectedProof) > Langlands.GroupScheme.CharacterLatticeProof.isIntegral_of_smooth (Langlands.GroupScheme.Rational.CharacterLatticeProof) > AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk)",
+            "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem": "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem (Langlands.GroupScheme.Rational.QuasiSplitChevalleySteinbergSystemProof) > Langlands.GroupScheme.SplitPinning.IsChevalleySystem (Langlands.GroupScheme.Rational.ChevalleySteinbergSystem) > Langlands.GroupScheme.SplitPinning.RootParametrization.reflectionRepresentative (Langlands.GroupScheme.Rational.SteinbergRootRepresentatives) > Langlands.GroupScheme.SplitPinning.RootParametrization.oppositeFactorPair > Langlands.GroupScheme.SplitPinning.RootParametrization.oppositeFactorPair._proof_1 > Langlands.GroupScheme.splitPinnedOppositeFactorPairs (Langlands.GroupScheme.Reductive.SplitPinnedOppositeFactorPairs) > Langlands.GroupScheme.hasOppositeFactorPairs_of_rootDatum > Langlands.GroupScheme.exists_oppositeFactorPair_of_rankOne > Langlands.GroupScheme.DynamicConnected.irreducibleSpace_of_smooth (Langlands.GroupScheme.Dynamic.ConnectedProof) > Langlands.GroupScheme.CharacterLatticeProof.isIntegral_of_smooth (Langlands.GroupScheme.Rational.CharacterLatticeProof) > AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk)",
+            "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin": "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin (Langlands.Geometry.Building.PinnedChevalleyApartment) > Langlands.GroupScheme.SplitPinning.instMonoSchemeLeftHomOverSpecOfHomGrpMonTRootIndexCharacterLatticeTorusCocharacterLattice > Langlands.GroupScheme.SplitExistence.ChevalleyData.ChevGroup.isMaximalTorus (Langlands.GroupScheme.SplitExistence.Maximal) > Langlands.GroupScheme.SplitExistence.ChevalleyData.ChevGroup.t_closed (Langlands.GroupScheme.SplitExistence.Centralizer) > Langlands.GroupScheme.SplitExistence.ChevalleyData.isClosedSubgroup_torusToGL (Langlands.GroupScheme.SplitExistence.SchemeGroup) > Langlands.GroupScheme.HomImage.isClosedSubgroup_of_mono (Langlands.GroupScheme.HomImageEmbedding) > Langlands.GroupScheme.HomImage.exists_image (Langlands.GroupScheme.HomImage) > Langlands.GroupScheme.smoothConnectedAffineGeometry (Langlands.GroupScheme.SmoothConnectedGeometryProof) > Langlands.GroupScheme.geometricallyConnected_of_connected_affine [private] > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin": "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin (Langlands.Geometry.Building.GaloisChevalleyOrigin) > Langlands.GroupScheme.SplitPinning.chevalleyApartment (Langlands.Geometry.Building.PinnedChevalleyApartment) > Langlands.GroupScheme.SplitPinning.instMonoSchemeLeftHomOverSpecOfHomGrpMonTRootIndexCharacterLatticeTorusCocharacterLattice > Langlands.GroupScheme.SplitExistence.ChevalleyData.ChevGroup.isMaximalTorus (Langlands.GroupScheme.SplitExistence.Maximal) > Langlands.GroupScheme.SplitExistence.ChevalleyData.ChevGroup.t_closed (Langlands.GroupScheme.SplitExistence.Centralizer) > Langlands.GroupScheme.SplitExistence.ChevalleyData.isClosedSubgroup_torusToGL (Langlands.GroupScheme.SplitExistence.SchemeGroup) > Langlands.GroupScheme.HomImage.isClosedSubgroup_of_mono (Langlands.GroupScheme.HomImageEmbedding) > Langlands.GroupScheme.HomImage.exists_image (Langlands.GroupScheme.HomImage) > Langlands.GroupScheme.smoothConnectedAffineGeometry (Langlands.GroupScheme.SmoothConnectedGeometryProof) > Langlands.GroupScheme.geometricallyConnected_of_connected_affine [private] > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement": "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement (Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation": "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation (Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationProof) > Langlands.Geometry.Building.multipliableCoordinateBound [private] > Langlands.Geometry.Building.piece_commute_m_q (Langlands.Geometry.Building.QuasiSplitMultipliablePieces) > Langlands.Geometry.Building.commute_of_no_strict_root_combinations (Langlands.Geometry.Building.QuasiSplitApartmentOpposite) > Langlands.GroupScheme.RelativeRoot.semigroupCommutator (Langlands.GroupScheme.Rational.SemigroupCommutatorProof) > Langlands.GroupScheme.ImageGeneration.pointedImageGeneration (Langlands.GroupScheme.ImageGenerationPointed) > Langlands.GroupScheme.ImageGeneration.exists_mul_productImage > P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral.S17A0.subsingleton_spec_field (Langlands.AnthropicFLT.P2M.Sol.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+            "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+            "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+            "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin",
+            "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+              "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+              "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+              "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+              "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin",
+              "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+            "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+            "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+            "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin",
+            "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation": "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation (Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationProof) > Langlands.Geometry.Building.IntegerValuationBuildingData.hasOppositeFactorPairs (Langlands.Geometry.Building.IntegerRootReflections) > Langlands.GroupScheme.rootRankOneFactorization (Langlands.GroupScheme.Rational.RootRankOneFactorizationProof) > Langlands.GroupScheme.rootRankOneFactorization_of_componentReductivity (Langlands.GroupScheme.Rational.RankOneParabolicCovering) > Langlands.GroupScheme.RelativeRoot.exists_oppositeFactorPair_of_componentReductivity > Langlands.GroupScheme.RelativeRoot.exists_parabolic_mul_normalizer_mul_parabolic > Langlands.GroupScheme.smoothSubgroupQuotientExistence (Langlands.GroupScheme.HomogeneousQuotientProof) > Langlands.GroupScheme.ProjectiveOrbit.quotientOfLineStabilizer (Langlands.GroupScheme.ProjectiveLineStabilizerQuotient) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel (Langlands.GroupScheme.HomogeneousQuotientFromEmbedding) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel._proof_1 > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.exists_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel._proof_1 > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+            "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement",
+            "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+            "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+            "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin",
+            "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.GroupScheme.quasiSplitChevalleySteinbergSystem",
+              "Langlands.Geometry.Building.QuasiSplitChevalleySteinbergValuationStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleySteinbergValuation"
+            ],
+            "14: all except Langlands.GroupScheme.SplitExistence.IntegralBase": [
+              "Langlands.GroupScheme.SplitPinning.chevalleyApartmentOrigin",
+              "Langlands.GroupScheme.GaloisCompatiblePinningData.chevalleyOrigin"
+            ],
+            "12: all except Langlands.GroupScheme.Lie.SmoothOpenSubgroup, Langlands.GroupScheme.SplitExistence.IntegralBase and Langlands.Algebra.GradedAugmentedVanishing": [
+              "Langlands.GroupScheme.GaloisCompatiblePinningData.IsChevalleySteinbergSystem",
+              "Langlands.GroupScheme.QuasiSplitChevalleySteinbergSystemStatement"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Construction 6.1.18",
@@ -13058,20 +13489,321 @@ the end records the status at an earlier Library snapshot.
       "erratum": null,
       "hypotheses": [
         "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
-        "Choose a k-Borel containing S and hence a basis of relative simple roots. For a simple root a of type R2 choose absolute lifts a_tilde, a'_tilde with b_tilde=a_tilde+a'_tilde an absolute root."
+        "Choose a k-Borel containing S and hence a basis of relative simple roots. For a simple root a of type R2 choose absolute lifts a_tilde, a'_tilde with b_tilde=a_tilde+a'_tilde an absolute root.",
+        "Recorded Lean scope (module QuasiSplitAdjustedChevalleyJumpsStatement), for fields k and K with K/k finite Galois, a group G over k with affine structure morphism, a surjective integer valuation v of k (hv) whose valuation ring is Henselian (hH), building data B : IntegerValuationBuildingData v G with maximal split torus B.S, and a Galois-compatible pinning P : GaloisCompatiblePinningData k K G (a split pinning of the base change of G to K whose torus T descends to k, with a Galois action on the simple roots and compatible pinning vectors) whose torus is a closed subgroup (hjc) representing the centralizer of B.S (hj); o = B.chevalleyPoint hv hH P hj hjc is the unadjusted Chevalley point (row Proposition 6.1.19): IsAdjustment w is the condition of Construction 6.1.18 on w ∈ V(S): for each simple relative root a, a(w) = 0 if 2a is not a relative root and a(w) = μ(β, γ)/2 if it is, where β lifts a, γ lifts 2a, γ − β is a root, and μ(β, γ) is the supremum of ω(x) over the x ∈ k_β with x + x̄ = 1 for the nontrivial automorphism of the separable quadratic extension k_β/k_γ, computed for the prolongation ω of the valuation of k as in the remark after Construction 6.1.18. QuasiSplitAdjustedChevalleyJumpsStatement asserts that an adjustment w exists and, for every such w and the adjusted point o' = o − w (Definition 6.1.20), the jump sets of Fact 6.5.1 at o' and the specialness criterion of Proposition 6.4.11 at o and o' (row Fact 6.5.1)."
       ],
       "conclusion": "Specify a translation v in V(S) by a(v)=0 for simple roots of type R1 and a(v)=mu_a/2 for those of type R2, where mu_a is the maximal omega-value of a trace-one coefficient for the quadratic extension k_{a_tilde}/k_{b_tilde}. Subtract v from the unadjusted valuation to obtain the adjusted origin.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+        "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+        "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsProof"
+      ],
       "dependencies": [
         "Use (2.8.1) and Lemma 2.8.1 for the trace-one maximum. Compute it using omega extended from k to the root field. With integer-normalized omega on k, divide the value computed in the root field's integer normalization by that root field's ramification index over k.",
-        "For every relative root b use phi'_b=phi_b-b(v). For an R2 simple root a this subtracts mu_a/2 at a and mu_a at 2a, and adds those amounts at -a and -2a, respectively."
+        "For every relative root b use phi'_b=phi_b-b(v). For an R2 simple root a this subtracts mu_a/2 at a and mu_a at 2a, and adds those amounts at -a and -2a, respectively.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. quasiSplitAdjustedChevalleyJumps (module QuasiSplitAdjustedChevalleyJumpsProof, first in Library commit c4ac0afa4dd134a11eae31adddcf70e04bd30771) proves QuasiSplitAdjustedChevalleyJumpsStatement (module QuasiSplitAdjustedChevalleyJumpsStatement, first in Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04). The Lean axiom report at 40c613df of each of the 2 declarations is propext, Classical.choice and Quot.sound.",
+        "These declarations take B : IntegerValuationBuildingData v G as input.",
+        "Type-and-value closures at Library commit 40c613df of the 2 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). The largest, that of quasiSplitAdjustedChevalleyJumps, has 134,046 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,736 modules. The external_code entries from the first on, 4 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Compute adjusted root jumps, including the nonzero shift for wild quadratic root fields.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "conditional",
+      "publication_commits": [
+        "de9267f4ea3b265f87d0a695f42d9d233a2dcd04",
+        "c4ac0afa4dd134a11eae31adddcf70e04bd30771"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit c4ac0afa4dd134a11eae31adddcf70e04bd30771, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+              "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement": "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement (Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps": "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps (Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsProof) > Langlands.Geometry.Building.chevalleyPoint_isSpecial [private] > Langlands.Geometry.Building.IntegerValuationBuildingData.exists_unitaryChevalleyJumps_of_simpleRoot (Langlands.Geometry.Building.SimpleChevalleyJumpComparison) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+              "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps": "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps (Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsProof) > Langlands.Geometry.Building.chevalleyPoint_isSpecial [private] > Langlands.Geometry.Building.splitRelativeRootGroupProduct (Langlands.Geometry.Building.SplitRelativeRootGroupProductProof) > Langlands.Geometry.Building.SplitRelativeRootGroupProduct.not_mem_cyclicTail_of_ne > Langlands.GroupScheme.rootReducedness (Langlands.GroupScheme.Reductive.RootReducednessProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+              "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Proposition 6.1.19",
@@ -13083,20 +13815,301 @@ the end records the status at an earlier Library snapshot.
       "erratum": null,
       "hypotheses": [
         "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
-        "Use the two root-function families of Constructions 6.1.17–6.1.18."
+        "Use the two root-function families of Constructions 6.1.17–6.1.18.",
+        "Recorded Lean scope (module QuasiSplitChevalleyApartment): for fields k and K with K/k finite Galois, a group G over k with affine structure morphism, a surjective integer valuation v of k (hv) whose valuation ring is Henselian (hH), building data B : IntegerValuationBuildingData v G with maximal split torus B.S, and a Galois-compatible pinning P : GaloisCompatiblePinningData k K G (a split pinning of the base change of G to K whose torus T descends to k, with a Galois action on the simple roots and compatible pinning vectors) whose torus is a closed subgroup (hjc) representing the centralizer of B.S (hj), IntegerValuationBuildingData.chevalleyRootFunctionFamily is the torus-then-field restriction (Construction 6.1.21) of the Galois-fixed split Chevalley valuation of P over K, measured with the unique extension of v. The theorem chevalleyRootFunctionFamily_mem of the same module shows that this family lies in the apartment class of B, whose points are the valuations of the root datum of (G, B.S) compatible with v (the ω-compatibility of the building data), and IntegerValuationBuildingData.chevalleyPoint is the resulting point of B.Apartment. The adjusted family of Construction 6.1.18 is the translate o − w of this point (row Construction 6.1.18) and lies in the apartment because the apartment is stable under V(S)."
       ],
       "conclusion": "The unadjusted and adjusted families are omega-compatible valuations of the relative root datum of (G,S).",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.QuasiSplitChevalleyApartment"
+      ],
       "dependencies": [
         "Use Definition 6.1.2 and shift invariance in Lemma 6.1.6. The Chevalley commutation relations of §2.9(d) prove V 3.",
-        "Use the restriction of scalars of SL_2 or SU_3 for the rank-one tests after passage to the simply connected cover, together with the torus valuation for omega-compatibility."
+        "Use the restriction of scalars of SL_2 or SU_3 for the rank-one tests after passage to the simply connected cover, together with the torus valuation for omega-compatibility.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. IntegerValuationBuildingData.chevalleyPoint (module QuasiSplitChevalleyApartment, first in Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877) is a definition. The Lean axiom report at 40c613df of each of the 1 declarations is propext, Classical.choice and Quot.sound.",
+        "chevalleyRootFunctionFamily_mem places the family in an apartment with torusFieldRestrictedApartmentOfGaloisFixed (row Construction 6.1.21) using quasiSplitMultipliableOpposite and Cartan.restrictionEvaluation_bijective_of_torusCentralizer. It identifies the resulting class with the apartment class of B by uniqueness of the class compatible with the centralizer datum. The closure of chevalleyPoint contains that of chevalleyRootFunctionFamily_mem. These declarations take B : IntegerValuationBuildingData v G as input.",
+        "Type-and-value closure at Library commit 40c613df of the declaration listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). It has 129,637 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,553 modules. The external_code entries from the first on, 4 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Place both origins in the compatible apartment class and recover the valued split and multipliable root-group computations.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "conditional",
+      "publication_commits": [
+        "b7ed1d3c8234cf385ca81604276d1bf47e947877"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint": "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint": "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.BruhatTits.Cartan.restrictionEvaluation_bijective_of_torusCentralizer (Langlands.BruhatTits.Cartan.CentralizerValuationComparisonProof) > Langlands.BruhatTits.Cartan.characterRestrict_injective_finiteIndex_of_torusCentralizer > Langlands.BruhatTits.Cartan.actualCentralizerStructure (Langlands.BruhatTits.Cartan.ActualCentralizerStructureProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Definition 6.1.20",
@@ -13108,19 +14121,299 @@ the end records the status at an earlier Library snapshot.
       "erratum": null,
       "hypotheses": [
         "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
-        "Use phi and the shift v of Constructions 6.1.17–6.1.18."
+        "Use phi and the shift v of Constructions 6.1.17–6.1.18.",
+        "Recorded Lean scope (module QuasiSplitChevalleyPoints): for building data B : IntegerValuationBuildingData v G with v surjective and Henselian, IntegerValuationBuildingData.IsChevalleyPoint x holds for a point x of B.Apartment when x is the unadjusted Chevalley point B.chevalleyPoint (row Proposition 6.1.19) of some Galois-compatible pinning, over some finite Galois extension of k in the same universe, whose torus is a closed subgroup representing the centralizer of B.S. The pinning may have another splitting field and another Borel subgroup than a given one. The adjusted Chevalley valuation is the translate o − w with w as in Construction 6.1.18 (row Construction 6.1.18); it has no separate Lean name."
       ],
       "conclusion": "Call phi a Chevalley valuation and phi-v an adjusted Chevalley valuation.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.QuasiSplitChevalleyPoints"
+      ],
       "dependencies": [
-        "Proposition 6.1.19 verifies the valuation condition for both families."
+        "Proposition 6.1.19 verifies the valuation condition for both families.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. IntegerValuationBuildingData.IsChevalleyPoint (module QuasiSplitChevalleyPoints, first in Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73) is a definition. The Lean axiom report at 40c613df of each of the 1 declarations is propext, Classical.choice and Quot.sound.",
+        "Type-and-value closure at Library commit 40c613df of the declaration listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). It has 129,639 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,554 modules. The external_code entries from the first on, 4 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Use Chevalley valuations for §§7.9.2 and 7.11 and adjusted valuations for the uniform jump calculation.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "definition",
+      "publication_commits": [
+        "bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint": "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyPoints) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint": "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyPoints) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.BruhatTits.Cartan.restrictionEvaluation_bijective_of_torusCentralizer (Langlands.BruhatTits.Cartan.CentralizerValuationComparisonProof) > Langlands.BruhatTits.Cartan.characterRestrict_injective_finiteIndex_of_torusCentralizer > Langlands.BruhatTits.Cartan.actualCentralizerStructure (Langlands.BruhatTits.Cartan.ActualCentralizerStructureProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.IsChevalleyPoint"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Construction 6.1.21",
@@ -13137,20 +14430,298 @@ the end records the status at an earlier Library snapshot.
       },
       "hypotheses": [
         "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
-        "Take a finite Galois splitting extension ell/k of G, as for the minimal splitting extension in §2.6.10. Use the extended valuation and the same weak Chevalley–Steinberg system for the relative and split constructions."
+        "Take a finite Galois splitting extension ell/k of G, as for the minimal splitting extension in §2.6.10. Use the extended valuation and the same weak Chevalley–Steinberg system for the relative and split constructions.",
+        "Recorded Lean scope (module QuasiSplitApartmentAssembly): torusFieldRestrictedApartmentOfGaloisFixed takes a finite Galois extension K/k splitting a closed torus jT : T → G that represents the full centralizer of a maximal split torus i = t ≫ jT of a connected reductive group G with affine, smooth, locally finite type structure map, with T affine and locally of finite type. It takes a surjective integer valuation v of k with Henselian valuation ring and a Galois-fixed point x of a KPApartmentData on the base change j_K for the uniquely extended order. The inclusion j_K has a monic underlying scheme map and presents a split maximal torus with opposite factor pairs. Additional premises are QuasiSplitMultipliableOppositeStatement and bijectivity of Cartan.restrictionEvaluation along t, which evaluates the restricted rational characters of T on the real cocharacter space of the split torus. It returns an apartment class D of i for the integer order of v, a centralizer datum C built from T, jT and t with D and C compatible with v, and the fact that the torus-then-field restriction of x (restriction along the base change of t, then to the rational points of G over k) belongs to D. By mem_torusRestrictedRootDepthSubgroup_iff_coordinate_bounds, cited on the page of QuasiSplitChevalleySteinbergValuationStatement, r is at most the value of the restriction at a and g exactly when m_j r ≤ φ_{b_j}(X_j) for the coordinates X_j of the image of g in the split root groups U_{b_j} with b_j restricting to m_j a, so the factors over 2a carry the doubled threshold 2r of the corrected reading of (6.1.2). The Library defines the unadjusted Chevalley point (row Proposition 6.1.19) through this construction; the identification of A(S) with the Galois-fixed split apartment is QuasiSplitScalarExtensionFixedApartmentStatement (row Section 7.9.2)."
       ],
       "conclusion": "The split Chevalley valuation is Galois fixed. For a nondivisible relative root a, U_{a,phi,r} is the intersection of U_a(k) with the ordered product of split root-group factors U_{b,phi_ell,r} for b restricting to a and U_{b,phi_ell,2r} for b restricting to 2a. This doubled threshold for type R2 corrects the depth-r threshold on those factors in printed (6.1.2). There is a unique V(S)-equivariant affine injection matching the Chevalley valuations that identifies A(S) with the fixed split apartment A(T_ell)^{Gal(ell/k)}.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.QuasiSplitApartmentAssembly"
+      ],
       "dependencies": [
         "Use the factorization in (2.6.1) for R1 and the ordered triples in (2.6.2) for R2. In the minimum formula on p.208 the split sum-root value is halved, so membership at depth r requires that split value to be at least 2r. The listed authors’ corrections concern the adjoint convention. The threshold correction follows directly from the minimum.",
-        "The Galois action on the valuations transports both the root label and the root-group point. Its fixed translation space is V(S), from the invariant cocharacters of T."
+        "The Galois action on the valuations transports both the root label and the root-group point. Its fixed translation space is V(S), from the invariant cocharacters of T.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. torusFieldRestrictedApartmentOfGaloisFixed (module QuasiSplitApartmentAssembly, first in Library commit b304c4f466feb1c522f6ac175d373bc1a9cab490, last changed in e5356777eb833cea4d39b45eec09629b4e0adae3) is a definition. QuasiSplitApartmentAssembly was changed after first publication, as the commits show. The Lean axiom report at 40c613df of each of the 1 declarations is propext, Classical.choice and Quot.sound.",
+        "chevalleyRootFunctionFamily_mem (row Proposition 6.1.19) applies torusFieldRestrictedApartmentOfGaloisFixed to the Galois-fixed split Chevalley origin of a pinning. It uses quasiSplitMultipliableOpposite for the multipliable opposite-pair premise and Cartan.restrictionEvaluation_bijective_of_torusCentralizer for bijectivity. The status is definition: the construction is a Lean definition whose value contains the proofs of the apartment and compatibility properties; the row records no separate theorem.",
+        "Type-and-value closure at Library commit 40c613df of the declaration listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). It has 123,896 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,246 modules. The external_code entries from the first on, 4 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Compare the pinning-induced origin with the fixed split apartment and its restriction of root functions. For quasi-split SU_3 over Q_3 with ell=Q_3(i) and i^2=-1, the trace-zero element (0,3i) of the root group in (2.7.2) has only the split sum-root factor, of value 1. Its relative value at a is 1/2 by Construction 6.1.17, so at r=1 it satisfies the printed factor thresholds and fails the corrected one.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "definition",
+      "publication_commits": [
+        "b304c4f466feb1c522f6ac175d373bc1a9cab490",
+        "e5356777eb833cea4d39b45eec09629b4e0adae3"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module was first published in Library commit b304c4f466feb1c522f6ac175d373bc1a9cab490; its Lean and Markdown files match Library commit e5356777eb833cea4d39b45eec09629b4e0adae3, which last changed them."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed": "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed": "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed._proof_7 > Langlands.GroupScheme.rootRankOneFactorization (Langlands.GroupScheme.Rational.RootRankOneFactorizationProof) > Langlands.GroupScheme.rootRankOneFactorization_of_componentReductivity (Langlands.GroupScheme.Rational.RankOneParabolicCovering) > Langlands.GroupScheme.RelativeRoot.exists_oppositeFactorPair_of_componentReductivity > Langlands.GroupScheme.RelativeRoot.exists_parabolic_mul_normalizer_mul_parabolic > Langlands.GroupScheme.smoothSubgroupQuotientExistence (Langlands.GroupScheme.HomogeneousQuotientProof) > Langlands.GroupScheme.ProjectiveOrbit.quotientOfLineStabilizer (Langlands.GroupScheme.ProjectiveLineStabilizerQuotient) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel (Langlands.GroupScheme.HomogeneousQuotientFromEmbedding) > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.quotientOfMapKernel._proof_1 > Langlands.GroupScheme.HomogeneousQuotientFromEmbedding.exists_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.schemeQuotientOfMapKernel._proof_1 > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+          ],
+          "modules_reached_per_declaration": {
+            "all 14": [
+              "Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other eleven, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these eleven modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Proposition 6.1.22",
@@ -13167,20 +14738,360 @@ the end records the status at an earlier Library snapshot.
       },
       "hypotheses": [
         "k is discretely valued and Henselian, with omega(k^times)=Z in §6.1. Use the unique extension of omega on algebraic extensions. G is quasi-split semisimple, S is maximal k-split and T=Z_G(S) is its maximally split maximal torus.",
-        "Fix a Chevalley valuation phi for T. Let phi' be any valuation of the same relative root datum."
+        "Fix a Chevalley valuation phi for T. Let phi' be any valuation of the same relative root datum.",
+        "Recorded Lean scope (modules QuasiSplitAdjointTorusTranslation, QuasiSplitChevalleyTranslationStatement and QuasiSplitAdjointTorusLatticeStatement), for fields k and K with K/k finite Galois, a group G over k with affine structure morphism, a surjective integer valuation v of k (hv) whose valuation ring is Henselian (hH), building data B : IntegerValuationBuildingData v G with maximal split torus B.S, and a Galois-compatible pinning P : GaloisCompatiblePinningData k K G (a split pinning of the base change of G to K whose torus T descends to k, with a Galois action on the simple roots and compatible pinning vectors) whose torus is a closed subgroup (hjc) representing the centralizer of B.S (hj); o = B.chevalleyPoint hv hH P hj hjc is the unadjusted Chevalley point (row Proposition 6.1.19) and a real cocharacter w : V B.S: IntegerValuationBuildingData.IsAdjointTorusTranslation says that the class of w in V(S_ad), the quotient of V B.S by the common kernel of the relative roots, lies in ω(T_ad(k)), expressed through a Galois-equivariant family c on the simple roots of P with values in K^× whose valuations are the values of the simple relative roots at w (the torus valuation map ω_T(t) = (χ ↦ ω(χ(t))) of the corrected §2.5(b)). QuasiSplitChevalleyTranslationStatement asserts that the translate x of o by the class of w is a Chevalley point (row Definition 6.1.20) exactly when IsAdjointTorusTranslation holds: Proposition 6.1.22 with φ = o. QuasiSplitAdjointTorusLatticeStatement asserts that IsAdjointTorusTranslation is equivalent to IsRootFieldLatticeTranslation, that a(w) is an integer multiple of v_a = henselianValueStep of the field of definition of a lift of a for every nondivisible relative root a: Lemma 6.4.10, used in Remark 6.1.23, and the equivalence of conditions (2) and (3) of Proposition 7.11.4."
       ],
       "conclusion": "The valuation phi' is Chevalley exactly when phi'=phi+v for some v in omega_{T_ad}(T_ad(k)). The translation v is unique and equals -omega_{T_ad}(t) when phi'=t·phi. In particular any two Chevalley valuations are equipollent.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.IntegerValuationBuildingData.IsAdjointTorusTranslation",
+        "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+        "Langlands.Geometry.Building.quasiSplitChevalleyTranslation",
+        "Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeStatement",
+        "Langlands.Geometry.Building.QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.QuasiSplitAdjointTorusTranslation",
+        "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+        "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationProof",
+        "Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeStatement",
+        "Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeProof"
+      ],
       "dependencies": [
         "For a common k-Borel, adjoint torus conjugacy of its k-pinnings gives t. The adjoint torus action translates the apartment by -omega_{T_ad}(t).",
-        "Transport the torus valuation under base change to compare the changes of origin in §7.9.2. Lemma 6.4.10 computes its image lattice."
+        "Transport the torus valuation under base change to compare the changes of origin in §7.9.2. Lemma 6.4.10 computes its image lattice.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. IntegerValuationBuildingData.IsAdjointTorusTranslation (module QuasiSplitAdjointTorusTranslation, first in Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73) is a definition; quasiSplitChevalleyTranslation (module QuasiSplitChevalleyTranslationProof, first in Library commit 01946711ddd87d49aff15e8ce591833a40530b63) proves QuasiSplitChevalleyTranslationStatement (module QuasiSplitChevalleyTranslationStatement, first in Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed); QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice (module QuasiSplitAdjointTorusLatticeProof, first in Library commit a85691ff) proves QuasiSplitAdjointTorusLatticeStatement (module QuasiSplitAdjointTorusLatticeStatement, first in Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04). The Lean axiom report at 40c613df of each of the 5 declarations is propext, Classical.choice and Quot.sound.",
+        "The page of QuasiSplitChevalleyTranslationStatement describes the source proof: two pinnings with a common Borel subgroup differ by t ∈ T_ad(k), and the Chevalley valuations differ by −ω(t) (Lemma 6.1.26(1)), so the displacements form ω(T_ad(k)). The page of QuasiSplitAdjointTorusLatticeStatement describes the proof of Lemma 6.4.10 through the induced torus T_ad. These declarations take B : IntegerValuationBuildingData v G as input.",
+        "Type-and-value closures at Library commit 40c613df of the 5 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). The largest, that of quasiSplitChevalleyTranslation, has 134,128 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,828 modules. The external_code entries from the first on, 4 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Prove independence of the chosen pinning for the scalar-extension map and the orbit criterion of Proposition 7.11.4.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "conditional",
+      "publication_commits": [
+        "bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73",
+        "a85691ffa54d1754b9953fdc7be3ab51517d02ed",
+        "01946711ddd87d49aff15e8ce591833a40530b63",
+        "de9267f4ea3b265f87d0a695f42d9d233a2dcd04"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.IntegerValuationBuildingData.IsAdjointTorusTranslation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitChevalleyTranslation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 01946711ddd87d49aff15e8ce591833a40530b63, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyTranslation"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleyTranslation"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAdjointTorusTranslation, Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeStatement and Langlands.Geometry.Building.QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement": "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement (Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitChevalleyTranslation": "Langlands.Geometry.Building.quasiSplitChevalleyTranslation (Langlands.Geometry.Building.QuasiSplitChevalleyTranslationProof) > Langlands.Geometry.Building.isChevalleyPoint_of_isAdjointTorusTranslation (Langlands.Geometry.Building.ChevalleyPinningRescaling) > Langlands.Geometry.Building.KPApartmentData.eq_of_isMaximalTorus_of_isSplitTorus (Langlands.Geometry.Building.SplitApartmentGaloisFixedPoint) > Langlands.GroupScheme.maximalTorusCentralizer (Langlands.GroupScheme.Absolute.MaximalTorusCentralizerProof) > Langlands.GroupScheme.solvableTorusQuotient (Langlands.GroupScheme.Absolute.SolvableTorusQuotientProof) > Langlands.GroupScheme.triangularDiagonalKernelGeometry (Langlands.GroupScheme.Absolute.TriangularDiagonalKernelGeometryProof) > Langlands.GroupScheme.triangularDiagonalSplitting (Langlands.GroupScheme.Absolute.TriangularDiagonalSplittingAssembly) > Langlands.GroupScheme.affineHomImage (Langlands.GroupScheme.AffineHomImageProof) > HopfAlgebra.faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem (Langlands.AnthropicFLT.Theorems.Thm_HopfAlgebra_faithfullyFlat_subalgebra_of_comul_mem_span_of_antipode_mem)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyTranslation"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleyTranslation"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAdjointTorusTranslation, Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeStatement and Langlands.Geometry.Building.QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice) reach none of the code of this entry.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyTranslation"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAdjointTorusTranslation, Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeStatement and Langlands.Geometry.Building.QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice) reach none of the code of this entry.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.quasiSplitChevalleyTranslation": "Langlands.Geometry.Building.quasiSplitChevalleyTranslation (Langlands.Geometry.Building.QuasiSplitChevalleyTranslationProof) > Langlands.Geometry.Building.isChevalleyPoint_of_isAdjointTorusTranslation (Langlands.Geometry.Building.ChevalleyPinningRescaling) > Langlands.Geometry.Building.KPApartmentData.eq_of_isMaximalTorus_of_isSplitTorus (Langlands.Geometry.Building.SplitApartmentGaloisFixedPoint) > Langlands.GroupScheme.maximalTorusCentralizer (Langlands.GroupScheme.Absolute.MaximalTorusCentralizerProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyTranslation",
+            "Langlands.Geometry.Building.QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.QuasiSplitChevalleyTranslationStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleyTranslation"
+            ],
+            "2: only Langlands.GroupScheme.Rational.CharacterLatticeAlgebra and Langlands.GroupScheme.Dynamic.Uniqueness": [
+              "Langlands.Geometry.Building.QuasiSplitAdjointTorusLattice.quasiSplitAdjointTorusLattice"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAdjointTorusTranslation and Langlands.Geometry.Building.QuasiSplitAdjointTorusLatticeStatement) reach none of the code of this entry.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Fact 6.5.1",
@@ -13192,20 +15103,441 @@ the end records the status at an earlier Library snapshot.
       "erratum": null,
       "hypotheses": [
         "k is discretely valued and Henselian, with an arbitrary real-valued normalization of its discrete valuation omega. Use the same extension of omega on the root fields. G is quasi-split connected reductive with maximally split maximal torus T.",
-        "For a root a of type R1 or R2, let v_a>0 generate the value group of the field of definition of any absolute lift of a. For R2 let e_{a/b} be the ramification index of the associated quadratic root-field extension."
+        "For a root a of type R1 or R2, let v_a>0 generate the value group of the field of definition of any absolute lift of a. For R2 let e_{a/b} be the ramification index of the associated quadratic root-field extension.",
+        "Recorded Lean scope (modules ChevalleyValueLattices, ChevalleyRootJumps, QuasiSplitAdjustedChevalleyJumpsStatement, SplitChevalleyAffineRootsStatement and QuasiSplitChevalleyAffineRootsStatement). henselianValueStep is the positive generator of the value group of the prolongation of v to a finite separable extension, in the normalization ω(k^×) = ℤ. QuadraticChevalleyJumpsStatement assumes a separable quadratic extension L/E, an additive valuation ω on L invariant under quadratic conjugation, and a positive real step v_a generating the value group of L, with the value group of E generated by e · v_a for e ∈ {1, 2}. It gives the type R2 formulas for the full multipliable lattice (v_a/2)ℤ, the quotient lattice v_a ℤ, and the double-root set v_a ℤ for e = 1 and v_a(2ℤ + 1) for e = 2, with the shift −μ/2 and −μ of the trace-one value μ; the equality of value lattices for index one holds with arbitrary residue fields. For fields k and K with K/k finite Galois, a group G over k with affine structure morphism, a surjective integer valuation v of k (hv) whose valuation ring is Henselian (hH), building data B : IntegerValuationBuildingData v G with maximal split torus B.S, and a Galois-compatible pinning P : GaloisCompatiblePinningData k K G (a split pinning of the base change of G to K whose torus T descends to k, with a Galois action on the simple roots and compatible pinning vectors) whose torus is a closed subgroup (hjc) representing the centralizer of B.S (hj); o = B.chevalleyPoint hv hH P hj hjc is the unadjusted Chevalley point (row Proposition 6.1.19), QuasiSplitAdjustedChevalleyJumpsStatement asserts, at the adjusted point o' = o − w of Construction 6.1.18, that an affine functional with derivative a (a nondivisible with lift β) lies in the set Ψ' of Definition 6.3.4 exactly when its value at o' lies in J_a (generated by v_β/2 if 2a is a root, by v_β otherwise) and in Ψ exactly when the value lies in v_β ℤ; with derivative 2a it lies in Ψ exactly when the value lies in v_β ℤ if v_γ = v_β for a lift γ of 2a, and in v_β(2ℤ + 1) otherwise (the ramification index of the compatible quadratic extension is one or two; index one allows a purely inseparable residue extension). It also asserts that o + w' and o' + w' are special exactly when a(w') ∈ J_a for all nondivisible, equivalently all simple, relative roots a (Proposition 6.4.11), so o and o' are special. QuasiSplitChevalleyAffineRootsStatement asserts Fact 6.5.1(1) at o for roots of type R1 (affine roots with derivative a are those with value at o in v_a ℤ) and that o is special. SplitChevalleyAffineRootsStatement takes an affine group over k with a split pinning, a supplied Chevalley model for that pinning, an additive valuation ω with at least three values, and a real-valued order on k^× agreeing with ω on all units. The affine-root levels at the split Chevalley origin are ω(k^×), and the origin is special."
       ],
       "conclusion": "In the adjusted convention, R1 gives J_a=J_{a/2a}=v_a Z. For R2 one has J_a=(v_a/2) Z and J_{a/2a}=v_a Z. The double-root set is J_{2a}=v_a Z for e_{a/b}=1 and J_{2a}=v_a(2Z+1) for e_{a/b}=2.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.henselianValueStep",
+        "Langlands.Geometry.Building.QuadraticChevalleyJumpsStatement",
+        "Langlands.Geometry.Building.quadraticChevalleyJumps",
+        "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+        "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+        "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+        "Langlands.Geometry.Building.splitChevalleyAffineRoots",
+        "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+        "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.ChevalleyValueLattices",
+        "Langlands.Geometry.Building.ChevalleyRootJumps",
+        "Langlands.Geometry.Building.ChevalleyRootJumpsProof",
+        "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+        "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsProof",
+        "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+        "Langlands.Geometry.Building.SplitChevalleyAffineRootsProof",
+        "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+        "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsProof"
+      ],
       "dependencies": [
         "Use §§2.8 and 3.2, Construction 6.1.18 and the quasi-split jump calculation of §6.4, with rescaling as in §6.5. J_{a/2a} indexes jumps on the quotient by U_{2a}, with trivial denominator in type R1.",
-        "In the ramification-index-one case prove the value-lattice calculation even with inseparable residue extension. This case is specified by the ramification index."
+        "In the ramification-index-one case prove the value-lattice calculation even with inseparable residue extension. This case is specified by the ramification index.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. henselianValueStep (module ChevalleyValueLattices, first in Library commit e5356777eb833cea4d39b45eec09629b4e0adae3) is a definition; quadraticChevalleyJumps (module ChevalleyRootJumpsProof, first in Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336) proves QuadraticChevalleyJumpsStatement (module ChevalleyRootJumps, first in Library commit cb8f47443a20d5efeb06662c54b05c78204d9941); quasiSplitAdjustedChevalleyJumps (module QuasiSplitAdjustedChevalleyJumpsProof, first in Library commit c4ac0afa4dd134a11eae31adddcf70e04bd30771) proves QuasiSplitAdjustedChevalleyJumpsStatement (module QuasiSplitAdjustedChevalleyJumpsStatement, first in Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04); splitChevalleyAffineRoots (module SplitChevalleyAffineRootsProof, first in Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c) proves SplitChevalleyAffineRootsStatement (module SplitChevalleyAffineRootsStatement, first in Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877); quasiSplitChevalleyAffineRoots (module QuasiSplitChevalleyAffineRootsProof, first in Library commit 649f7bd74b15d719df1c8df1234642e3aa544444) proves QuasiSplitChevalleyAffineRootsStatement (module QuasiSplitChevalleyAffineRootsStatement, first in Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73). The Lean axiom report at 40c613df of each of the 9 declarations is propext, Classical.choice and Quot.sound.",
+        "quasiSplitAdjustedChevalleyJumps, quasiSplitChevalleyAffineRoots and splitChevalleyAffineRoots prove the apartment forms; quadraticChevalleyJumps proves the coordinate formulas. The source derives the case of the unadjusted point from the adjusted one by checking a(w) ∈ J_a for the adjustment, which for a simple root of type R2 is μ ∈ ω(k_β^×) = 2J_a (Lemma 2.8.1). QuasiSplitAdjustedChevalleyJumpsStatement asserts both cases. The quasi-split apartment theorems use supplied IntegerValuationBuildingData, which makes the row conditional. The split calculation constructs its apartment using the split pinning and Chevalley model. The quadratic calculation uses the two value lattices and conjugation-invariant valuation.",
+        "Type-and-value closures at Library commit 40c613df of the 9 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). The largest, that of quasiSplitAdjustedChevalleyJumps, has 134,046 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,736 modules. The external_code entries from the first on, 4 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Check the two quadratic ramification indices and the rescaling of the lattice used in Propositions 6.4.11 and 7.11.4.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "conditional",
+      "publication_commits": [
+        "e5356777eb833cea4d39b45eec09629b4e0adae3",
+        "cb8f47443a20d5efeb06662c54b05c78204d9941",
+        "4cd55c2fb0d1553ee91baa5728dd9631230b8336",
+        "de9267f4ea3b265f87d0a695f42d9d233a2dcd04",
+        "c4ac0afa4dd134a11eae31adddcf70e04bd30771",
+        "b7ed1d3c8234cf385ca81604276d1bf47e947877",
+        "aed07d3fcc48afdb06ebf794184c9ee9122e4d5c",
+        "bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73",
+        "649f7bd74b15d719df1c8df1234642e3aa544444"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.henselianValueStep",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit e5356777eb833cea4d39b45eec09629b4e0adae3, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuadraticChevalleyJumpsStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit cb8f47443a20d5efeb06662c54b05c78204d9941, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quadraticChevalleyJumps",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit c4ac0afa4dd134a11eae31adddcf70e04bd30771, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.splitChevalleyAffineRoots",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 649f7bd74b15d719df1c8df1234642e3aa544444, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+            "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.splitChevalleyAffineRoots",
+            "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+              "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+              "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+            ],
+            "138": [
+              "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+              "Langlands.Geometry.Building.splitChevalleyAffineRoots"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry. The other declarations of the row (Langlands.Geometry.Building.henselianValueStep, Langlands.Geometry.Building.QuadraticChevalleyJumpsStatement and Langlands.Geometry.Building.quadraticChevalleyJumps) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement": "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement (Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps": "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps (Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsProof) > Langlands.Geometry.Building.chevalleyPoint_isSpecial [private] > Langlands.Geometry.Building.IntegerValuationBuildingData.exists_unitaryChevalleyJumps_of_simpleRoot (Langlands.Geometry.Building.SimpleChevalleyJumpComparison) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement": "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement (Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement) > Langlands.GroupScheme.SplitPinning.chevalleyApartment (Langlands.Geometry.Building.PinnedChevalleyApartment) > Langlands.GroupScheme.SplitPinning.instMonoSchemeLeftHomOverSpecOfHomGrpMonTRootIndexCharacterLatticeTorusCocharacterLattice > Langlands.GroupScheme.SplitExistence.ChevalleyData.ChevGroup.isMaximalTorus (Langlands.GroupScheme.SplitExistence.Maximal) > Langlands.GroupScheme.SplitExistence.ChevalleyData.ChevGroup.t_closed (Langlands.GroupScheme.SplitExistence.Centralizer) > Langlands.GroupScheme.SplitExistence.ChevalleyData.isClosedSubgroup_torusToGL (Langlands.GroupScheme.SplitExistence.SchemeGroup) > Langlands.GroupScheme.HomImage.isClosedSubgroup_of_mono (Langlands.GroupScheme.HomImageEmbedding) > Langlands.GroupScheme.HomImage.exists_image (Langlands.GroupScheme.HomImage) > Langlands.GroupScheme.smoothConnectedAffineGeometry (Langlands.GroupScheme.SmoothConnectedGeometryProof) > Langlands.GroupScheme.geometricallyConnected_of_connected_affine [private] > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.splitChevalleyAffineRoots": "Langlands.Geometry.Building.splitChevalleyAffineRoots (Langlands.Geometry.Building.SplitChevalleyAffineRootsProof) > Langlands.GroupScheme.SplitPinning.chevalleyRootCoordEquiv (Langlands.GroupScheme.SplitExistence.PinnedChevalleyRootCoordinates) > Langlands.GroupScheme.SplitPinning.chevalleyRootParametrization > Langlands.GroupScheme.SplitPinning.chevalleyRootParametrization._proof_1 > Langlands.GroupScheme.HomImage.isClosedSubgroup_of_mono (Langlands.GroupScheme.HomImageEmbedding) > Langlands.GroupScheme.HomImage.exists_image (Langlands.GroupScheme.HomImage) > Langlands.GroupScheme.smoothConnectedAffineGeometry (Langlands.GroupScheme.SmoothConnectedGeometryProof) > Langlands.GroupScheme.geometricallyConnected_of_connected_affine [private] > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement": "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement (Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots": "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots (Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsProof) > Langlands.Geometry.Building.IntegerValuationBuildingData.hasZeroRootValue_chevalleyPoint_of_simple_of_two_mem (Langlands.Geometry.Building.QuasiSplitChevalleyMultipliableZeroValue) > Langlands.GroupScheme.splitPinnedOppositeFactorPairs (Langlands.GroupScheme.Reductive.SplitPinnedOppositeFactorPairs) > Langlands.GroupScheme.hasOppositeFactorPairs_of_rootDatum > Langlands.GroupScheme.exists_oppositeFactorPair_of_rankOne > Langlands.GroupScheme.DynamicConnected.irreducibleSpace_of_smooth (Langlands.GroupScheme.Dynamic.ConnectedProof) > Langlands.GroupScheme.CharacterLatticeProof.isIntegral_of_smooth (Langlands.GroupScheme.Rational.CharacterLatticeProof) > AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_isOpen_irreducibleComponent_of_isDomain_stalk)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+            "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.splitChevalleyAffineRoots",
+            "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+              "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+              "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+              "Langlands.Geometry.Building.splitChevalleyAffineRoots",
+              "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The other declarations of the row (Langlands.Geometry.Building.henselianValueStep, Langlands.Geometry.Building.QuadraticChevalleyJumpsStatement and Langlands.Geometry.Building.quadraticChevalleyJumps) reach none of the code of this entry.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+            "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.splitChevalleyAffineRoots",
+            "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration. The other declarations of the row (Langlands.Geometry.Building.henselianValueStep, Langlands.Geometry.Building.QuadraticChevalleyJumpsStatement and Langlands.Geometry.Building.quadraticChevalleyJumps) reach none of the code of this entry.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots": "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots (Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsProof) > Langlands.Geometry.Building.IntegerValuationBuildingData.hasZeroRootValue_chevalleyPoint_of_simple_of_two_mem (Langlands.Geometry.Building.QuasiSplitChevalleyMultipliableZeroValue) > Langlands.GroupScheme.splitPinnedOppositeFactorPairs (Langlands.GroupScheme.Reductive.SplitPinnedOppositeFactorPairs) > Langlands.GroupScheme.hasOppositeFactorPairs_of_rootDatum > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+            "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+            "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.splitChevalleyAffineRoots",
+            "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+            "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.QuasiSplitAdjustedChevalleyJumpsStatement",
+              "Langlands.Geometry.Building.quasiSplitAdjustedChevalleyJumps",
+              "Langlands.Geometry.Building.QuasiSplitChevalleyAffineRootsStatement",
+              "Langlands.Geometry.Building.quasiSplitChevalleyAffineRoots"
+            ],
+            "14: all except Langlands.GroupScheme.SplitExistence.IntegralBase": [
+              "Langlands.Geometry.Building.SplitChevalleyAffineRootsStatement",
+              "Langlands.Geometry.Building.splitChevalleyAffineRoots"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules. The other declarations of the row (Langlands.Geometry.Building.henselianValueStep, Langlands.Geometry.Building.QuadraticChevalleyJumpsStatement and Langlands.Geometry.Building.quadraticChevalleyJumps) reach none of the code of this entry.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Section 7.9.2",
@@ -13223,32 +15555,90 @@ the end records the status at an earlier Library snapshot.
       "hypotheses": [
         "k is discretely valued and Henselian. G is quasi-split connected reductive over k. The source takes a finite extension ell/k. Definition 7.11.1(2) uses the finite separable cases, including the identity.",
         "T is a maximally split maximal torus of G and S is its maximal k-split subtorus. The target apartment is for the maximal ell-split subtorus of T_ell. The source uses the unique extension of the valuation, with the same values on k.",
-        "The Lean proof galoisScalarExtension treats only finite Galois extensions ell/K of K = F^ur (inertiaFixedField F) for a nonarchimedean local field F, with the normalized valuation MaximalUnramified.valuation F and supplied building data MaximalUnramified.BuildingData F G. It takes a maximal torus T containing the maximal split torus S, a surjective integer-valued valuation v_ell with v_ell(a) = v(a)^e on K, the hypothesis that the base change of T is a maximal split torus of G_ell, and an apartment class of (G_ell, T_ell) for the order function of v_ell."
+        "The Lean proof galoisScalarExtension treats only finite Galois extensions ell/K of K = F^ur (inertiaFixedField F) for a nonarchimedean local field F, with the normalized valuation MaximalUnramified.valuation F and supplied building data MaximalUnramified.BuildingData F G. It takes a maximal torus T containing the maximal split torus S, a surjective integer-valued valuation v_ell with v_ell(a) = v(a)^e on K, the hypothesis that the base change of T is a maximal split torus of G_ell, and an apartment class of (G_ell, T_ell) for the order function of v_ell.",
+        "Recorded Lean scope of the pinning construction (declarations audited against Library commit 40c613df): k carries a surjective integer valuation v with Henselian valuation ring, and ℓ/k is finite separable. henselianExtensionValuation is the integer-normalized prolongation of v to ℓ, with ramification index henselianRamificationIndex; KPApartmentData.scaleEquiv rescales a pinned apartment by a positive factor; GaloisCompatiblePinningData.tower restricts a Galois-compatible pinning over K to an intermediate field ℓ (a k-pinning is an ℓ-pinning); TorusCentralizerTorusData.ofLargestSplitBaseChange gives the centralizer data of the largest split subtorus of a base-changed centralizer torus; QuasiSplitExtensionTorus.reducedDirection is the cocharacter map through V(S_ℓ) on the reduced translation spaces. For prescribed source and target origins o and o_ℓ and a scale e ∈ ℕ, apartmentExtension sends o to o_ℓ and has linear part e • reducedDirection. For a closed inclusion representing the centralizer of the source split torus, extensionBuilding gives the G(k)-equivariant map of reduced buildings under the two hypotheses of OriginComparisons. The affine map must take n • o to n_ℓ • o_ℓ for each source normalizer point n and its scalar extension n_ℓ. For every source relative root a and real r, the filtration at o of depth r must be the pullback along G(k) → G(ℓ) of the torus-restricted root depth subgroup at o_ℓ for the base-changed character of a and depth e r. extensionBuilding_injective further assumes e > 0, common translated apartments in the source and a connected reductive target group. SplitPartBuildingData gives building data over ℓ on the split part of the centralizer torus. For a smooth affine group G of locally finite type with building data B, take a tower k ⊆ ℓ ⊆ K with K/k and K/ℓ finite Galois, and a pinning P whose torus inclusion j is closed and represents the centralizer of B.S. In the supplied target building data C over ℓ for the normalized valuation, a : C.S → T_ℓ presents C.S as the largest split subtorus of the base change of the pinning torus T, and a ≫ j_ℓ = C.i. With these data, quasiSplitFiniteSeparableExtension constructs the §7.9.2 embedding B(G) → B(G_ℓ) into supplied target building data C from the pinning-induced extension pinnedGaloisBuildingExtension to the Galois splitting field K and the transport scalarExtensionThroughIteratedSplitTower along k ⊆ ℓ ⊆ K (scalarExtensionThroughSplitTower and splitReducedExtension give the factorization through a common splitting field and the extension to a finite Galois field splitting the centralizer torus); its linear part on apartments is e(ℓ/k) times the natural cocharacter map (quasiSplitFiniteSeparableExtension_apartmentMap_vadd). quasiSplitFiniteSeparableExtension_chevalleyPoint proves that this embedding sends the unadjusted Chevalley point of P to the unadjusted Chevalley point of P.baseChangeTower ℓ. For quasi-split G and a centralizer torus datum Z for B.S, quasiSplitScalarExtensions chooses pinning and target building data for every finite separable ℓ/k, including the member at k/k. FiniteSeparableBuildingExtension.identity separately constructs an extension at k/k with target B.mapIso and embedding the building comparison along G ≅ G ×_k k.",
+        "QuasiSplitScalarExtensionIndependenceStatement asserts that for two choices (K_i, P_i, C_i) the two embeddings agree after the building comparison C₁ → C₂ determined by an isomorphism of the target maximal split tori that intertwines their inclusions in G_ℓ. This compares the maps for different choices of splitting field, pinning and target building data. QuasiSplitScalarExtensionFixedApartmentStatement uses the same pinning, closed centralizer inclusion and target largest-split-subtorus factorization a ≫ j_ℓ = C.i for a finite Galois ℓ/k. A point y of C.Apartment lies in the image of the apartment of B.S exactly when y_{b′}(σ g) = y_b(g) for all σ ∈ Gal(ℓ/k), g ∈ G(ℓ), characters c of the base-changed pinning torus and b, b′ of S_ℓ, and positive integers n for which c and σc restrict to n b and n b′, respectively. QuasiSplitScalarExtensionComparisonStatement asserts that the identity member of quasiSplitScalarExtensions preserves and reflects specialness, and that for finite Galois ℓ/k and a maximal torus T ⊇ B.S whose base change is a maximal split torus, the member over ℓ is compared with the unique map satisfying IsGaloisScalarExtension. This comparison uses a supplied apartment and centralizer datum of T_ℓ compatible with the target valuation, and the building comparison induced by an isomorphism from the target split torus to T_ℓ that intertwines their inclusions in G_ℓ. The source measures both apartments with the extended valuation; the Library measures the apartment over ℓ with the integer-normalized valuation, which multiplies the linear part by e(ℓ/k)."
       ],
-      "conclusion": "The pinning over k and its base change give unadjusted origins o and o_ell. The injection of reduced translation spaces iota gives o+w ↦ o_ell+iota(w) in the common valuation normalization. With integer normalizations on each field the linear part is e(ell/k) times iota. The map extends to an injective G(k)-equivariant map of buildings, independent of pinning and the chart, and gives the identity for ell=k. For Galois ell/k the image apartment is the fixed apartment. The image of the whole building lies in the fixed building, with possible strict containment in the wild case. The Lean conclusion GaloisScalarExtensionStatement gives exactly one map θ from the reduced building of G to the reduced building of the apartment class with IsGaloisScalarExtension: G(K)-equivariance through rationalExtend, and an affine map of A(S) into the Gal(ell/K)-fixed points of A(T_ell) whose linear part is induced on the root-annihilator quotients by e • scalarExtensionDirection ell s. Every such θ is injective. Non-Galois finite separable extensions, the comparison with the pinning construction and the whole-building fixed locus are outside the Lean statement.",
+      "conclusion": "The pinning over k and its base change give unadjusted origins o and o_ell. The injection of reduced translation spaces iota gives o+w ↦ o_ell+iota(w) in the common valuation normalization. With integer normalizations on each field the linear part is e(ell/k) times iota. The map extends to an injective G(k)-equivariant map of buildings, independent of pinning and the chart, and gives the identity for ell=k. For Galois ell/k the image apartment is the fixed apartment. The image of the whole building lies in the fixed building, with possible strict containment in the wild case. The Lean conclusion GaloisScalarExtensionStatement gives exactly one map θ from the reduced building of G to the reduced building of the apartment class with IsGaloisScalarExtension: G(K)-equivariance through rationalExtend, and an affine map of A(S) into the Gal(ell/K)-fixed points of A(T_ell) whose linear part is induced on the root-annihilator quotients by e • scalarExtensionDirection ell s. Every such θ is injective. Non-Galois finite separable extensions, the comparison with the pinning construction and the whole-building fixed locus are outside the Lean statement. In Lean, quasiSplitFiniteSeparableExtension constructs the pinning map for every finite separable extension with the building, torus and pinning data above. The Library proves its independence of the splitting field, pinning and target building data after identifying the target split tori by an isomorphism intertwining the inclusions. The finite Galois fixed-apartment equality concerns the image of the source apartment. For a finite Galois extension splitting a maximal torus containing the source split torus, the pinning map followed by the compatible target building comparison is the unique map satisfying IsGaloisScalarExtension.",
       "lean_declarations": [
         "Langlands.Geometry.Building.scalarExtensionDirection",
         "Langlands.Geometry.Building.IsGaloisScalarExtension",
         "Langlands.Geometry.Building.GaloisScalarExtensionStatement",
-        "Langlands.Geometry.Building.galoisScalarExtension"
+        "Langlands.Geometry.Building.galoisScalarExtension",
+        "Langlands.Geometry.Building.henselianExtensionValuation",
+        "Langlands.Geometry.Building.KPApartmentData.scaleEquiv",
+        "Langlands.Geometry.Building.QuasiSplitExtensionTorus.reducedDirection",
+        "Langlands.Geometry.Building.QuasiSplitExtensionTorus.apartmentExtension",
+        "Langlands.Geometry.Building.QuasiSplitExtensionTorus.extensionBuilding",
+        "Langlands.Geometry.Building.SplitPartBuildingData",
+        "Langlands.GroupScheme.TorusCentralizerTorusData.ofLargestSplitBaseChange",
+        "Langlands.GroupScheme.GaloisCompatiblePinningData.tower",
+        "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+        "Langlands.Geometry.Building.scalarExtensionThroughSplitTower",
+        "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+        "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension",
+        "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+        "Langlands.Geometry.Building.scalarExtensionThroughIteratedSplitTower",
+        "Langlands.Geometry.Building.FiniteSeparableBuildingExtension.identity",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+        "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+        "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+        "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
       ],
       "modules": [
         "Langlands.Geometry.Building.Admissible.ScalarExtension",
         "Langlands.Geometry.Building.Admissible.ScalarExtensionStatement",
-        "Langlands.Geometry.Building.Admissible.ScalarExtensionProof"
+        "Langlands.Geometry.Building.Admissible.ScalarExtensionProof",
+        "Langlands.Geometry.Building.HenselianExtensionValuation",
+        "Langlands.Geometry.Building.ChevalleyApartmentScaling",
+        "Langlands.Geometry.Building.QuasiSplitExtensionDirection",
+        "Langlands.Geometry.Building.QuasiSplitExtensionApartment",
+        "Langlands.Geometry.Building.QuasiSplitExtensionQuotient",
+        "Langlands.Geometry.Building.SplitPartBuildingData",
+        "Langlands.GroupScheme.Rational.LargestSplitBaseChange",
+        "Langlands.GroupScheme.Rational.GaloisCompatiblePinningTower",
+        "Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension",
+        "Langlands.Geometry.Building.ScalarExtensionTower",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily",
+        "Langlands.Geometry.Building.SplitGaloisExtension",
+        "Langlands.Geometry.Building.PinnedGaloisBuildingExtension",
+        "Langlands.Geometry.Building.TowerGaloisTransport",
+        "Langlands.Geometry.Building.IdentityBuildingExtension",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceProof",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentProof",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+        "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonProof"
       ],
       "dependencies": [
         "Use Construction 6.1.17 and Proposition 6.1.22 to choose and compare origins. Factor cocharacter base change through the maximal ell-split subtorus of T_ell and pass to the reduced translation spaces. Use Proposition 7.6.3 and conjugacy of maximal split tori for the map of buildings.",
         "For a finite Galois extension, use the fixed pinning origin and the fixed cocharacter directions, with the reduced quotient comparison. Over K=F^ur and a finite Galois extension splitting T, compare with the finite Galois construction by identifying the normalized apartment values, including the origin, and using equivariance. For the identity extension the origin and linear part recover the original apartment map, so equivariance gives the identity on the same building.",
         "The Library defines scalarExtensionDirection by postcomposition with S → T followed by cocharacter base change. IsGaloisScalarExtension takes a field algebra ell/k, integer-valued valuations, a natural number e and supplied building and apartment data. It requires factorization of the inclusion of S, equivariance and an affine chart map on the reduced apartments with e-scaled direction and pointwise fixedness under every k-algebra automorphism of ell. Its intended comparison uses the normalized valuations in the finite Galois splitting case.",
-        "galoisScalarExtension does not use the pinning construction. It rescales a Galois-fixed point of the apartment of T_ell by 1/e and restricts its root-datum valuation along S_ell → T_ell, so that the relative roots of S index the resulting family. It then pulls the root-group values back along rational scalar extension G(K) → G_ell(ell). This restriction lands in the given apartment class of S and is injective on Galois-fixed points. Translating one fixed point by e times descended cocharacters shows that it is surjective onto A(S). Inverting this restriction on Galois-fixed apartment points gives the apartment map. Depth-zero root filtrations map into the fixer of the image point, so ApartmentQuotient.lift extends the map equivariantly, and the common-apartments theorem gives injectivity. A competing map induces an endomorphism of A(S) commuting with translations and the normalizer. It is a translation whose offset every relative root annihilates, hence zero in the reduced translation space."
+        "galoisScalarExtension does not use the pinning construction. It rescales a Galois-fixed point of the apartment of T_ell by 1/e and restricts its root-datum valuation along S_ell → T_ell, so that the relative roots of S index the resulting family. It then pulls the root-group values back along rational scalar extension G(K) → G_ell(ell). This restriction lands in the given apartment class of S and is injective on Galois-fixed points. Translating one fixed point by e times descended cocharacters shows that it is surjective onto A(S). Inverting this restriction on Galois-fixed apartment points gives the apartment map. Depth-zero root filtrations map into the fixer of the image point, so ApartmentQuotient.lift extends the map equivariantly, and the common-apartments theorem gives injectivity. A competing map induces an endomorphism of A(S) commuting with translations and the normalizer. It is a translation whose offset every relative root annihilates, hence zero in the reduced translation space.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. henselianExtensionValuation (module HenselianExtensionValuation, first in Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336) is a definition; KPApartmentData.scaleEquiv (module ChevalleyApartmentScaling, first in Library commit 4cd55c2f) is a definition; QuasiSplitExtensionTorus.reducedDirection (module QuasiSplitExtensionDirection, first in Library commit cf007dbec194029c1c36fc677a5acf26fb8b59ce) is a definition; QuasiSplitExtensionTorus.apartmentExtension (module QuasiSplitExtensionApartment, first in Library commit e5356777eb833cea4d39b45eec09629b4e0adae3) is a definition; QuasiSplitExtensionTorus.extensionBuilding (module QuasiSplitExtensionQuotient, first in Library commit 4cd55c2f) is a definition; SplitPartBuildingData (module SplitPartBuildingData, first in Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c) is a definition; TorusCentralizerTorusData.ofLargestSplitBaseChange (module Rational.LargestSplitBaseChange, first in Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877) is a definition; GaloisCompatiblePinningData.tower (module Rational.GaloisCompatiblePinningTower, first in Library commit aed07d3f, last changed in 649f7bd74b15d719df1c8df1234642e3aa544444) is a definition; quasiSplitFiniteSeparableExtension (module QuasiSplitFiniteSeparableExtension, first in Library commit cd39b7789e0bc90bca897b3119a1e9543742b103, last changed in 139a6642ac4f30e68d66620d94f2d3e1cee450a3) is a definition; scalarExtensionThroughSplitTower (module ScalarExtensionTower, first in Library commit b7ed1d3c) is a definition; quasiSplitScalarExtensions (module QuasiSplitScalarExtensionFamily, first in Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73) is a definition; IntegerValuationBuildingData.splitReducedExtension (module SplitGaloisExtension, first in Library commit b7ed1d3c) is a definition; IntegerValuationBuildingData.pinnedGaloisBuildingExtension (module PinnedGaloisBuildingExtension, first in Library commit bc42d1fa26ea312dd135d0eba2adafc5a300b08e) is a definition; scalarExtensionThroughIteratedSplitTower (module TowerGaloisTransport, first in Library commit aed07d3f, last changed in 649f7bd7) is a definition; FiniteSeparableBuildingExtension.identity (module IdentityBuildingExtension, first in Library commit b7ed1d3c) is a definition; quasiSplitScalarExtensionIndependence (module QuasiSplitScalarExtensionIndependenceProof, first in Library commit 649f7bd7) proves QuasiSplitScalarExtensionIndependenceStatement (module QuasiSplitScalarExtensionIndependenceStatement, first in Library commit bb9d95c8); quasiSplitScalarExtensionFixedApartment (module QuasiSplitScalarExtensionFixedApartmentProof, first in Library commit 649f7bd7) proves QuasiSplitScalarExtensionFixedApartmentStatement (module QuasiSplitScalarExtensionFixedApartmentStatement, first in Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04); quasiSplitScalarExtensionComparison (module QuasiSplitScalarExtensionComparisonProof, first in Library commit c4ac0afa4dd134a11eae31adddcf70e04bd30771) proves QuasiSplitScalarExtensionComparisonStatement (module QuasiSplitScalarExtensionComparisonStatement, first in Library commit de9267f4). QuasiSplitFiniteSeparableExtension, Rational.GaloisCompatiblePinningTower and TowerGaloisTransport were changed after first publication, as the commits show. The Lean axiom report at 40c613df of each of the 21 declarations is propext, Classical.choice and Quot.sound.",
+        "quasiSplitScalarExtensionIndependence does not compare Chevalley points directly: it uses that quasiSplitFiniteSeparableExtension factors through a split extension over a Galois splitting field (module ScalarExtensionIndependence.TowerFactorization) and that maps satisfying IsGaloisScalarExtension into a split apartment class are unique (existsUnique_pinnedGaloisBuildingExtension). quasiSplitScalarExtensionComparison shows that the identity member has ramification index one and that its apartment map and the comparison along G ≅ G ×_k k have the same linear part, so they differ by a translation fixed by the normalizer, which is zero in the reduced translation space. For finite Galois ℓ splitting a maximal torus containing the source split torus, the proof compares the member over ℓ with the map of IsGaloisScalarExtension by the target building comparison described in the hypotheses. The row's module Admissible.ScalarExtension gained the lemma scalarExtensionDirection_tmul at Library commit 649f7bd74b15d719df1c8df1234642e3aa544444; the declarations recorded earlier in the row are unchanged. The status stays conditional: the statements quantify over supplied building data.",
+        "Type-and-value closures at Library commit 40c613df of the 21 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the seventh external_code entry). The largest, that of quasiSplitScalarExtensionComparison, has 135,672 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 3,057 modules. The external_code entries from the seventh on, 5 in all, record the code from other projects in these closures."
       ],
-      "consumer_or_regression": "Test a split case, a non-Galois finite separable extension and the Galois splitting comparison used in Proposition 14.8.4. Remark 7.9.3 separates the fixed apartment claim from the wild whole-building case. henselianAdaptedExistence uses galoisScalarExtension for the scalar-extension maps of both groups over its Galois splitting field.",
+      "consumer_or_regression": "Test a split case, a non-Galois finite separable extension and the Galois splitting comparison used in Proposition 14.8.4. Remark 7.9.3 separates the fixed apartment claim from the wild whole-building case. henselianAdaptedExistence uses galoisScalarExtension for the scalar-extension maps of both groups over its Galois splitting field. QuasiSplitAbsolutelySpecialStatement and the absolutely special forms of Proposition 14.8.4 use the family quasiSplitScalarExtensions.",
       "formal_status": "conditional",
       "publication_commits": [
         "99e72b4dfc232ebdcd0a238abde573ed941e80e7",
         "cb8f47443a20d5efeb06662c54b05c78204d9941",
-        "4cd55c2fb0d1553ee91baa5728dd9631230b8336"
+        "4cd55c2fb0d1553ee91baa5728dd9631230b8336",
+        "cf007dbec194029c1c36fc677a5acf26fb8b59ce",
+        "e5356777eb833cea4d39b45eec09629b4e0adae3",
+        "aed07d3fcc48afdb06ebf794184c9ee9122e4d5c",
+        "b7ed1d3c8234cf385ca81604276d1bf47e947877",
+        "649f7bd74b15d719df1c8df1234642e3aa544444",
+        "cd39b7789e0bc90bca897b3119a1e9543742b103",
+        "139a6642ac4f30e68d66620d94f2d3e1cee450a3",
+        "bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73",
+        "bc42d1fa26ea312dd135d0eba2adafc5a300b08e",
+        "de9267f4ea3b265f87d0a695f42d9d233a2dcd04",
+        "c4ac0afa4dd134a11eae31adddcf70e04bd30771"
       ],
       "axiom_reports": [
         {
@@ -13259,6 +15649,195 @@ the end records the status at an earlier Library snapshot.
             "Quot.sound"
           ],
           "scope": "Lean axiom report for the exact theorem at Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.henselianExtensionValuation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.KPApartmentData.scaleEquiv",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitExtensionTorus.reducedDirection",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit cf007dbec194029c1c36fc677a5acf26fb8b59ce, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitExtensionTorus.apartmentExtension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit e5356777eb833cea4d39b45eec09629b4e0adae3, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitExtensionTorus.extensionBuilding",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.SplitPartBuildingData",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c, which first published it."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.TorusCentralizerTorusData.ofLargestSplitBaseChange",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877, which first published it."
+        },
+        {
+          "declaration": "Langlands.GroupScheme.GaloisCompatiblePinningData.tower",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module was first published in Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c; its Lean and Markdown files match Library commit 649f7bd74b15d719df1c8df1234642e3aa544444, which last changed them."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module was first published in Library commit cd39b7789e0bc90bca897b3119a1e9543742b103; its Lean and Markdown files match Library commit 139a6642ac4f30e68d66620d94f2d3e1cee450a3, which last changed them."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.scalarExtensionThroughSplitTower",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit bc42d1fa26ea312dd135d0eba2adafc5a300b08e, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.scalarExtensionThroughIteratedSplitTower",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module was first published in Library commit aed07d3fcc48afdb06ebf794184c9ee9122e4d5c; its Lean and Markdown files match Library commit 649f7bd74b15d719df1c8df1234642e3aa544444, which last changed them."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.FiniteSeparableBuildingExtension.identity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit b7ed1d3c8234cf385ca81604276d1bf47e947877, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 649f7bd74b15d719df1c8df1234642e3aa544444, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 649f7bd74b15d719df1c8df1234642e3aa544444, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit c4ac0afa4dd134a11eae31adddcf70e04bd30771, which first published it."
         }
       ],
       "external_code": [
@@ -13583,6 +16162,451 @@ the end records the status at an earlier Library snapshot.
           "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other fourteen, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these fourteen modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
           "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules. The other declarations of the row (Langlands.Geometry.Building.scalarExtensionDirection, Langlands.Geometry.Building.IsGaloisScalarExtension and Langlands.Geometry.Building.GaloisScalarExtensionStatement) reach none of the code of this entry.",
           "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+            ],
+            "61": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry. The other declarations of the row (Langlands.Geometry.Building.henselianExtensionValuation, Langlands.Geometry.Building.KPApartmentData.scaleEquiv, Langlands.Geometry.Building.QuasiSplitExtensionTorus.reducedDirection, Langlands.Geometry.Building.QuasiSplitExtensionTorus.apartmentExtension, Langlands.Geometry.Building.QuasiSplitExtensionTorus.extensionBuilding, Langlands.Geometry.Building.SplitPartBuildingData, Langlands.GroupScheme.TorusCentralizerTorusData.ofLargestSplitBaseChange, Langlands.GroupScheme.GaloisCompatiblePinningData.tower, Langlands.Geometry.Building.scalarExtensionThroughSplitTower, Langlands.Geometry.Building.scalarExtensionThroughIteratedSplitTower and Langlands.Geometry.Building.FiniteSeparableBuildingExtension.identity) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension": "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions": "Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension": "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension (Langlands.Geometry.Building.SplitGaloisExtension) > Langlands.Geometry.Building.IntegerValuationBuildingData.splitTorusFieldRestriction > Langlands.Geometry.Building.torusFieldRestrictedRootFunctionFamily (Langlands.Geometry.Building.RootValueTorusFieldRestriction) > Langlands.Geometry.Building.torusRestrictedRootFunctionFamily (Langlands.Geometry.Building.RootValueTorusRestriction) > Langlands.Geometry.Building.torusRestrictedRootFunctionFamily._proof_1 > Langlands.Geometry.Building.exists_torusRestrictedRootDepth_threshold > Langlands.GroupScheme.RelativeRoot.mem_subgroup_comp_torusHom_iff_existsUnique_rootPointsProduct (Langlands.GroupScheme.Rational.RootSubgroupTorusProduct) > Langlands.GroupScheme.RelativeRoot.mem_semigroupSubgroup_iff_existsUnique_rootPointsProduct > Langlands.GroupScheme.RelativeRoot.semigroup_orderedRootProduct (Langlands.GroupScheme.Rational.SelectedRootSemigroupProduct) > Langlands.GroupScheme.RelativeRoot.hasOrderedSemigroupProducts_of_unipotent (Langlands.GroupScheme.Rational.DynamicRootProductRayReduction) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension": "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension (Langlands.Geometry.Building.PinnedGaloisBuildingExtension) > Langlands.Geometry.Building.IntegerValuationBuildingData.splitOpposite [private] > Langlands.GroupScheme.rootRankOneFactorization (Langlands.GroupScheme.Rational.RootRankOneFactorizationProof) > Langlands.GroupScheme.rootRankOneFactorization_of_componentReductivity (Langlands.GroupScheme.Rational.RankOneParabolicCovering) > Langlands.GroupScheme.RelativeRoot.exists_oppositeFactorPair_of_componentReductivity > Langlands.GroupScheme.RelativeRoot.exists_parabolic_mul_normalizer_mul_parabolic > Langlands.GroupScheme.AffineLine.exists_extension_of_isProper (Langlands.GroupScheme.Dynamic.ProperAffineExtension) > Langlands.GroupScheme.AffineLine.exists_polynomial_extension_of_isProper > AlgebraicGeometry.Scheme.PartialMap.mem_domain_toRationalMap_of_valuationRing_stalk (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_Scheme_PartialMap_mem_domain_toRationalMap_of_valuationRing_stalk)",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement": "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement (Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence": "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence (Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceProof) > Langlands.Geometry.Building.freshPinning (Langlands.Geometry.Building.ScalarExtensionIndependence.PinnedSplitBuildingData) > Langlands.Geometry.Building.freshPinningData > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement": "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement (Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment": "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment (Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentProof) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement": "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement (Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison": "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison (Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonProof) > Langlands.Geometry.Building.family_galois [private] > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+            ],
+            "6: only Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof, Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient, Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof, Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof, Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness and Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The other declarations of the row (Langlands.Geometry.Building.henselianExtensionValuation, Langlands.Geometry.Building.KPApartmentData.scaleEquiv, Langlands.Geometry.Building.QuasiSplitExtensionTorus.reducedDirection, Langlands.Geometry.Building.QuasiSplitExtensionTorus.apartmentExtension, Langlands.Geometry.Building.QuasiSplitExtensionTorus.extensionBuilding, Langlands.Geometry.Building.SplitPartBuildingData, Langlands.GroupScheme.TorusCentralizerTorusData.ofLargestSplitBaseChange, Langlands.GroupScheme.GaloisCompatiblePinningData.tower, Langlands.Geometry.Building.scalarExtensionThroughSplitTower, Langlands.Geometry.Building.scalarExtensionThroughIteratedSplitTower and Langlands.Geometry.Building.FiniteSeparableBuildingExtension.identity) reach none of the code of this entry.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration. The other declarations of the row (Langlands.Geometry.Building.henselianExtensionValuation, Langlands.Geometry.Building.KPApartmentData.scaleEquiv, Langlands.Geometry.Building.QuasiSplitExtensionTorus.reducedDirection, Langlands.Geometry.Building.QuasiSplitExtensionTorus.apartmentExtension, Langlands.Geometry.Building.QuasiSplitExtensionTorus.extensionBuilding, Langlands.Geometry.Building.SplitPartBuildingData, Langlands.GroupScheme.TorusCentralizerTorusData.ofLargestSplitBaseChange, Langlands.GroupScheme.GaloisCompatiblePinningData.tower, Langlands.Geometry.Building.scalarExtensionThroughSplitTower, Langlands.Geometry.Building.scalarExtensionThroughIteratedSplitTower and Langlands.Geometry.Building.FiniteSeparableBuildingExtension.identity) reach none of the code of this entry.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions": "Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.rootDatumExistence (Langlands.GroupScheme.Reductive.RootDatumExistence) > Langlands.GroupScheme.rootDatumExistence_of_splitWeylRationality > Langlands.GroupScheme.rootReducedness (Langlands.GroupScheme.Reductive.RootReducednessProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+            ],
+            "13: all except Langlands.GroupScheme.Absolute.RationalPointClosureProof and Langlands.GroupScheme.SplitExistence.IntegralBase": [
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules. The other declarations of the row (Langlands.Geometry.Building.henselianExtensionValuation, Langlands.Geometry.Building.KPApartmentData.scaleEquiv, Langlands.Geometry.Building.QuasiSplitExtensionTorus.reducedDirection, Langlands.Geometry.Building.QuasiSplitExtensionTorus.apartmentExtension, Langlands.Geometry.Building.QuasiSplitExtensionTorus.extensionBuilding, Langlands.Geometry.Building.SplitPartBuildingData, Langlands.GroupScheme.TorusCentralizerTorusData.ofLargestSplitBaseChange, Langlands.GroupScheme.GaloisCompatiblePinningData.tower, Langlands.Geometry.Building.scalarExtensionThroughSplitTower, Langlands.Geometry.Building.scalarExtensionThroughIteratedSplitTower and Langlands.Geometry.Building.FiniteSeparableBuildingExtension.identity) reach none of the code of this entry.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_modules": [
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibreImageClopen",
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibrePartLocalization",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorImageOpen",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorIso",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLeadingCoeff",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLocalCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMonic",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMulComplement",
+            "WeilConjectures.LinearAlgebra.IdempotentImageBaseChange",
+            "WeilConjectures.Mathlib.RingTheory.Henselian",
+            "WeilConjectures.Mathlib.RingTheory.Idempotents",
+            "WeilConjectures.RingTheory.AdjoinRootCRTLiftBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTMatrix",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlockAux",
+            "WeilConjectures.RingTheory.AdjoinRootIdempotentCharpolyMap",
+            "WeilConjectures.RingTheory.EtaleLiftCoprimeFactorization",
+            "WeilConjectures.RingTheory.EtaleMakeTensorPairCoprime",
+            "WeilConjectures.RingTheory.EtaleRetractionFiniteProductLocal",
+            "WeilConjectures.RingTheory.EtaleSectionCore",
+            "WeilConjectures.RingTheory.EtaleSectionIdempotentSplitting",
+            "WeilConjectures.RingTheory.EtaleSectionLiftingOfGabberRoots",
+            "WeilConjectures.RingTheory.EtaleSectionLocalization",
+            "WeilConjectures.RingTheory.EtaleSectionNeighbourhoodRefinement",
+            "WeilConjectures.RingTheory.FiniteGabberFlatSplit",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomial",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomialRelation",
+            "WeilConjectures.RingTheory.FiniteGabberSectionModel",
+            "WeilConjectures.RingTheory.FiniteGabberUpstairsRelation",
+            "WeilConjectures.RingTheory.FiniteIdempotentFactorTransfer",
+            "WeilConjectures.RingTheory.FiniteIntegralAwayApproximation",
+            "WeilConjectures.RingTheory.FiniteLocalHenselian",
+            "WeilConjectures.RingTheory.FiniteProjectivePrimeLocalFree",
+            "WeilConjectures.RingTheory.FiniteProjectiveStandardFreeCover",
+            "WeilConjectures.RingTheory.FiniteQuotientComponentQuasiFinite",
+            "WeilConjectures.RingTheory.FiniteTensorFactorLocalization",
+            "WeilConjectures.RingTheory.GabberIntegralSectionFactor",
+            "WeilConjectures.RingTheory.HenselianEtaleRetraction",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionExistence",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionUniqueness",
+            "WeilConjectures.RingTheory.HenselianIntegralIdempotentLifting",
+            "WeilConjectures.RingTheory.HenselianLocalRootLifting",
+            "WeilConjectures.RingTheory.HenselianOfEtaleSectionLifting",
+            "WeilConjectures.RingTheory.IdempotentsDeterminedModuloRadical",
+            "WeilConjectures.RingTheory.IntegralClosureFiniteFibre",
+            "WeilConjectures.RingTheory.IntegralIdempotentAnnihilatingPolynomial",
+            "WeilConjectures.RingTheory.LiftIdempotentUpstairs",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtale",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtaleCore",
+            "WeilConjectures.RingTheory.MonicFactorizationOfIdempotent",
+            "WeilConjectures.RingTheory.QuasiFiniteAtPrime",
+            "WeilConjectures.RingTheory.QuotientSectionFactorTransfer",
+            "WeilConjectures.RingTheory.RootLiftingEtaleRetraction",
+            "WeilConjectures.RingTheory.SeparateImageClosedFromClosed",
+            "WeilConjectures.RingTheory.ZariskiPairFlatIntegralIsomorphism",
+            "WeilConjectures.RingTheory.ZariskiPairRankOnePropagation"
+          ],
+          "local_files": "Not in the Library tree: the Lean files of the package at the path given by each module name under the root WeilConjectures of the pinned weil-conjectures sources (notes/library/roots-and-import-rule.md places them in external/weil-conjectures/); the modules have no pages.",
+          "used_by": [
+            "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+          ],
+          "modules_reached_per_declaration": {
+            "all 57": [
+              "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensions",
+              "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment",
+              "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement",
+              "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), the Lean library pinned by lean-environment.lock.json as the vendored package weil-conjectures with the root WeilConjectures",
+          "upstream_commit": "a25955cde4f85f67bef3149a6efc3efe20c22132",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/WeilConjectures/LICENSE"
+          ],
+          "adaptation": "None. notes/library/roots-and-import-rule.md describes the package as the Lean library weil-conjectures, whole and unchanged, at the pinned commit, compiled with the options of the library's own lakefile. The Lean files of the listed modules contain no occurrence of the word sorry, and the axiom report of every declaration listed in used_by is propext, Classical.choice and Quot.sound.",
+          "use": "Langlands.Geometry.Building.HenselianExtensionValuation, the module of the row's declaration Langlands.Geometry.Building.henselianExtensionValuation, imports a listed module; the closure of that definition itself contains no constant of the package. Within the union of the closures only Langlands.Geometry.Building.HenselianExtensionValuation imports the package, namely WeilConjectures.RingTheory.FiniteLocalHenselian; the other listed modules are imported by it, directly or through other modules of the package. WeilConjectures.RingTheory.FiniteLocalHenselian carries the copyright line of Bin Wu and the Apache 2.0 notice and names Stacks Project, Tag 04GH, part (2), as its source. The theorem henselianExtensionValuation_henselian in Langlands.Geometry.Building.HenselianExtensionValuation proves that the valuation ring of the integer-normalized prolonged valuation of a finite separable extension of a Henselian discretely valued field is Henselian. It applies HenselianLocalRing.finite_local_henselian in WeilConjectures.RingTheory.FiniteLocalHenselian, which proves that a finite local algebra over a Henselian local ring is Henselian. Each declaration listed in used_by has constants of all listed modules in its closure; dependency_chains gives a shortest chain for each, ending with these two theorems. At Library commit 40c613df, 682 Lean files under Langlands/ import modules of WeilConjectures, including Langlands.Geometry.Building.HenselianExtensionValuation. This corrects the import description in the root inventory of notes/library/roots-and-import-rule.md. Its bridge table lists no directory for WeilConjectures. The page of Langlands.Geometry.Building.HenselianExtensionValuation states the Henselian property without naming the package. The other declarations of the row (Langlands.Geometry.Building.henselianExtensionValuation, Langlands.Geometry.Building.KPApartmentData.scaleEquiv, Langlands.Geometry.Building.QuasiSplitExtensionTorus.reducedDirection, Langlands.Geometry.Building.QuasiSplitExtensionTorus.apartmentExtension, Langlands.Geometry.Building.QuasiSplitExtensionTorus.extensionBuilding, Langlands.Geometry.Building.SplitPartBuildingData, Langlands.GroupScheme.TorusCentralizerTorusData.ofLargestSplitBaseChange, Langlands.GroupScheme.GaloisCompatiblePinningData.tower, Langlands.Geometry.Building.scalarExtensionThroughSplitTower, Langlands.Geometry.Building.IntegerValuationBuildingData.splitReducedExtension, Langlands.Geometry.Building.scalarExtensionThroughIteratedSplitTower and Langlands.Geometry.Building.FiniteSeparableBuildingExtension.identity) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension": "Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensions": "Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension": "Langlands.Geometry.Building.IntegerValuationBuildingData.pinnedGaloisBuildingExtension (Langlands.Geometry.Building.PinnedGaloisBuildingExtension) > Langlands.Geometry.Building.normalizedSplitChevalleyOrigin_scale > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement": "Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement (Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceStatement) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence": "Langlands.Geometry.Building.quasiSplitScalarExtensionIndependence (Langlands.Geometry.Building.QuasiSplitScalarExtensionIndependenceProof) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension_embedding_eq_freshPinning (Langlands.Geometry.Building.ScalarExtensionIndependence.SplittingFieldChange) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement": "Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement (Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentStatement) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment": "Langlands.Geometry.Building.quasiSplitScalarExtensionFixedApartment (Langlands.Geometry.Building.QuasiSplitScalarExtensionFixedApartmentProof) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement": "Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement (Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison": "Langlands.Geometry.Building.quasiSplitScalarExtensionComparison (Langlands.Geometry.Building.QuasiSplitScalarExtensionComparisonProof) > Langlands.Geometry.Building.family_galois [private] > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)"
+          },
+          "scope": "Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
         }
       ]
     },
@@ -13596,20 +16620,432 @@ the end records the status at an earlier Library snapshot.
       "erratum": null,
       "hypotheses": [
         "k is discretely valued and Henselian with perfect residue field, with building descent as in Axiom 4.1.27. G is connected reductive over k.",
-        "Take x in the reduced building B(G). For an enlarged point use its reduced projection."
+        "Take x in the reduced building B(G). For an enlarged point use its reduced projection.",
+        "Recorded Lean scope (modules AbsolutelySpecial and UnramifiedScalarExtension): FiniteSeparableBuildingExtension supplies, for one finite separable extension ℓ/k, integer-valued target building data of G_ℓ for a surjective multiplicative integer valuation w and a positive ramification index e, with w(algebraMap k ℓ a) = v(a)^e for all a ∈ k. It supplies an injective map of reduced buildings that is equivariant for extension of rational points. FiniteSeparableBuildingExtensions supplies these data for every finite separable ℓ/k with the building of G fixed. IntegerValuationBuildingData.IsAbsolutelySpecial F x requires the image of x to be special in every target building of the family F, the identity extension included; IsAbsolutelySpecialEnlarged applies it to the reduced projection of an enlarged point. In the quasi-split family quasiSplitScalarExtensions (row Section 7.9.2), QuasiSplitScalarExtensionComparisonStatement proves preservation and reflection of specialness for the chosen member at k/k. For a supplied family F, IsAbsolutelySpecial.isSpecialPoint_of_identity in IdentityBuildingExtension derives ordinary specialness from absolute specialness given F k = FiniteSeparableBuildingExtension.identity hv B. For an affine group scheme G over k, scalarExtensionOfUnramifiedDescent takes compatible towers k ⊆ K ⊆ L and k ⊆ ℓ ⊆ L with K/k normal and ℓ/k finite separable. The valuation v is surjective with Henselian valuation ring. It takes building data B and C for G over k and G_ℓ over ℓ, using the integer-normalized prolongation of v for C, and upper building data BK over K and CL over L. The supplied UnramifiedBuildingFixedLocus data dK and dL identify the two lower reduced buildings with the fixed loci of the semilinear actions in BK and CL, as in Axiom 4.1.27 UR 1. The supplied embedding U from BK to CL on reduced buildings is equivariant for unramifiedScalarPointExtension and intertwines the action of each L/ℓ automorphism with the action of its restriction to K through normality of K/k. The descended embedding is obtained from the composite of dK.embedding with U by factoring through dL.embedding. For an affine connected reductive group over a nonarchimedean local field, exists_unramifiedBuildingFixedLocus_of_localField supplies fixed-locus data over its maximal unramified extension from the descent part of bruhatTitsCompletionCertificate.",
+        "QuasiSplitUnramifiedDescentCompatibilityStatement asserts that the direct embedding of §7.9.2 followed by dL agrees with dK followed by the §7.9.2 embedding of G_K over L and the upper building comparison. It takes affine, smooth, locally finite type group schemes G and G_K and affine upper base changes, and fields k ⊆ ℓ ⊆ L and k ⊆ K ⊆ L with ℓ/k and L/K finite separable, K/k and L/ℓ Galois, and surjective integer valuations on k and K with Henselian valuation rings. The valuation on K restricts to that of k and its integer-normalized prolongation to L restricts to the integer-normalized prolongation from k to ℓ. There are supplied splitting towers k ⊆ ℓ ⊆ K₀ and K ⊆ L ⊆ K₁, finite Galois over both lower fields in each tower. The pinnings P of G over K₀ and P_K of G_K over K₁ are each Galois-compatible over their own base fields k and K. Both horizontal maps take the closed centralizer inclusions and largest-split-subtorus factorizations of Section 7.9.2. The supplied fixed-locus embeddings dK and dL agree on the source apartments with their affine charts via the target apartment maps. The chart target tori are the largest split subtori of the respective base changes of the torus of P, and the target inclusions factor through those base changes. Maps from the base-changed source split tori to the target split tori intertwine their inclusions and induce the linear parts of the charts on the real cocharacter spaces modulo the root annihilators. Each chart satisfies the restricted-character Galois invariance of Section 7.9.2 with Gal(K/k) for dK and Gal(L/ℓ) for dL. For the two upper targets C_L′ and C_L the statement takes an isomorphism τ : C_L′.S ≅ C_L.S satisfying C_L′.i ≫ ι.hom = groupHom τ.hom ≫ C_L.i, where ι is the canonical comparison G_{K,L} ≅ G_{ℓ,L}. This gives the building comparison in the upper horizontal composite."
       ],
       "conclusion": "The point x is absolutely special when its image is special over every finite separable extension ell/k. The identity extension is included, so absolute specialness implies ordinary specialness over k.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.IntegerValuationBuildingData.IsAbsolutelySpecial",
+        "Langlands.Geometry.Building.scalarExtensionOfUnramifiedDescent",
+        "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+        "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.AbsolutelySpecial",
+        "Langlands.Geometry.Building.UnramifiedScalarExtension",
+        "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+        "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCommonFieldProof"
+      ],
       "dependencies": [
         "Use the quasi-split map of §7.9.2 over compatible maximal unramified extensions K=k^ur and L=ell^ur with K⊂L. Restriction identifies Gal(L/ell) with a subgroup of Gal(K/k). Descend the map by equivariance on the fixed buildings and compare with the direct map when G is quasi-split, including the identity extension.",
-        "Over local fields use the descended buildings in the Theorem 9.2.7 row. Ordinary specialness is the test of Proposition 6.4.11 in the quasi-split apartment. Parts (1) and (3) define superspecial and hyperspecial points, respectively."
+        "Over local fields use the descended buildings in the Theorem 9.2.7 row. Ordinary specialness is the test of Proposition 6.4.11 in the quasi-split apartment. Parts (1) and (3) define superspecial and hyperspecial points, respectively.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. IntegerValuationBuildingData.IsAbsolutelySpecial (module AbsolutelySpecial, first in Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336) is a definition; scalarExtensionOfUnramifiedDescent (module UnramifiedScalarExtension, first in Library commit bc42d1fa26ea312dd135d0eba2adafc5a300b08e) is a definition; quasiSplitUnramifiedDescentCompatibility (module QuasiSplitUnramifiedDescentCommonFieldProof, first in Library commit 2eb947251e28849b55f1bd4c250666d11e0f4587) proves QuasiSplitUnramifiedDescentCompatibilityStatement (module QuasiSplitUnramifiedDescentCompatibilityStatement, first in Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04). The Lean axiom report at 40c613df of each of the 4 declarations is propext, Classical.choice and Quot.sound.",
+        "quasiSplitUnramifiedDescentCompatibility (module QuasiSplitUnramifiedDescentCommonFieldProof) embeds the two splitting fields in a common extension, Galois over k and finite over K and L, shows from the linear parts, the Galois invariance of the descent charts and the equivariance of the descent embeddings that the vertical composites satisfy the defining properties of Galois scalar extension, and uses the factorization of each finite separable scalar extension through the split apartment; cancelling the injective lower-right embedding gives the equality. The status is definition: the row records the definitions of absolute specialness and of the descended embedding, with the proved compatibility for quasi-split G.",
+        "Type-and-value closures at Library commit 40c613df of the 4 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). The largest, that of quasiSplitUnramifiedDescentCompatibility, has 133,736 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 2,831 modules. The external_code entries from the first on, 5 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Supply both ordinary specialness premises in the finite Galois splitting case of Proposition 14.8.4.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "formal_status": "definition",
+      "publication_commits": [
+        "4cd55c2fb0d1553ee91baa5728dd9631230b8336",
+        "bc42d1fa26ea312dd135d0eba2adafc5a300b08e",
+        "de9267f4ea3b265f87d0a695f42d9d233a2dcd04",
+        "2eb947251e28849b55f1bd4c250666d11e0f4587"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.IntegerValuationBuildingData.IsAbsolutelySpecial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 4cd55c2fb0d1553ee91baa5728dd9631230b8336, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.scalarExtensionOfUnramifiedDescent",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit bc42d1fa26ea312dd135d0eba2adafc5a300b08e, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit de9267f4ea3b265f87d0a695f42d9d233a2dcd04, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 2eb947251e28849b55f1bd4c250666d11e0f4587, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+              "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAbsolutelySpecial and Langlands.Geometry.Building.scalarExtensionOfUnramifiedDescent) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement": "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement (Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyPoint (Langlands.Geometry.Building.QuasiSplitChevalleyApartment) > Langlands.Geometry.Building.IntegerValuationBuildingData.chevalleyRootFunctionFamily_mem > Langlands.Geometry.Building.torusFieldRestrictedApartmentOfGaloisFixed (Langlands.Geometry.Building.QuasiSplitApartmentAssembly) > Langlands.GroupScheme.IsConnectedReductive.baseChange_of_algebraicExtension (Langlands.GroupScheme.Reductive.AlgebraicExtensionAscent) > Langlands.GroupScheme.connectedSpace_baseChange_of_smooth_affine (Langlands.GroupScheme.GeometricConnectedness) > Langlands.GroupScheme.connectedSpace_baseChange_of_connected > Langlands.GroupScheme.geometricallyConnected_of_connected > GoodReductionJacobian.RelativeGroupLaw.exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent (Langlands.AnthropicFLT.Theorems.Thm_GoodReductionJacobian_RelativeGroupLaw_exists_isOpenImmersion_geometricallyConnected_range_eq_connectedComponent)",
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility": "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility (Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCommonFieldProof) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+              "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAbsolutelySpecial and Langlands.Geometry.Building.scalarExtensionOfUnramifiedDescent) reach none of the code of this entry.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAbsolutelySpecial and Langlands.Geometry.Building.scalarExtensionOfUnramifiedDescent) reach none of the code of this entry.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility": "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility (Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCommonFieldProof) > Langlands.Geometry.Building.KPApartmentData.eq_of_isMaximalTorus_of_isSplitTorus (Langlands.Geometry.Building.SplitApartmentGaloisFixedPoint) > Langlands.GroupScheme.maximalTorusCentralizer (Langlands.GroupScheme.Absolute.MaximalTorusCentralizerProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+              "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAbsolutelySpecial and Langlands.Geometry.Building.scalarExtensionOfUnramifiedDescent) reach none of the code of this entry.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": [
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibreImageClopen",
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibrePartLocalization",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorImageOpen",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorIso",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLeadingCoeff",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLocalCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMonic",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMulComplement",
+            "WeilConjectures.LinearAlgebra.IdempotentImageBaseChange",
+            "WeilConjectures.Mathlib.RingTheory.Henselian",
+            "WeilConjectures.Mathlib.RingTheory.Idempotents",
+            "WeilConjectures.RingTheory.AdjoinRootCRTLiftBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTMatrix",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlockAux",
+            "WeilConjectures.RingTheory.AdjoinRootIdempotentCharpolyMap",
+            "WeilConjectures.RingTheory.EtaleLiftCoprimeFactorization",
+            "WeilConjectures.RingTheory.EtaleMakeTensorPairCoprime",
+            "WeilConjectures.RingTheory.EtaleRetractionFiniteProductLocal",
+            "WeilConjectures.RingTheory.EtaleSectionCore",
+            "WeilConjectures.RingTheory.EtaleSectionIdempotentSplitting",
+            "WeilConjectures.RingTheory.EtaleSectionLiftingOfGabberRoots",
+            "WeilConjectures.RingTheory.EtaleSectionLocalization",
+            "WeilConjectures.RingTheory.EtaleSectionNeighbourhoodRefinement",
+            "WeilConjectures.RingTheory.FiniteGabberFlatSplit",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomial",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomialRelation",
+            "WeilConjectures.RingTheory.FiniteGabberSectionModel",
+            "WeilConjectures.RingTheory.FiniteGabberUpstairsRelation",
+            "WeilConjectures.RingTheory.FiniteIdempotentFactorTransfer",
+            "WeilConjectures.RingTheory.FiniteIntegralAwayApproximation",
+            "WeilConjectures.RingTheory.FiniteLocalHenselian",
+            "WeilConjectures.RingTheory.FiniteProjectivePrimeLocalFree",
+            "WeilConjectures.RingTheory.FiniteProjectiveStandardFreeCover",
+            "WeilConjectures.RingTheory.FiniteQuotientComponentQuasiFinite",
+            "WeilConjectures.RingTheory.FiniteTensorFactorLocalization",
+            "WeilConjectures.RingTheory.GabberIntegralSectionFactor",
+            "WeilConjectures.RingTheory.HenselianEtaleRetraction",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionExistence",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionUniqueness",
+            "WeilConjectures.RingTheory.HenselianIntegralIdempotentLifting",
+            "WeilConjectures.RingTheory.HenselianLocalRootLifting",
+            "WeilConjectures.RingTheory.HenselianOfEtaleSectionLifting",
+            "WeilConjectures.RingTheory.IdempotentsDeterminedModuloRadical",
+            "WeilConjectures.RingTheory.IntegralClosureFiniteFibre",
+            "WeilConjectures.RingTheory.IntegralIdempotentAnnihilatingPolynomial",
+            "WeilConjectures.RingTheory.LiftIdempotentUpstairs",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtale",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtaleCore",
+            "WeilConjectures.RingTheory.MonicFactorizationOfIdempotent",
+            "WeilConjectures.RingTheory.QuasiFiniteAtPrime",
+            "WeilConjectures.RingTheory.QuotientSectionFactorTransfer",
+            "WeilConjectures.RingTheory.RootLiftingEtaleRetraction",
+            "WeilConjectures.RingTheory.SeparateImageClosedFromClosed",
+            "WeilConjectures.RingTheory.ZariskiPairFlatIntegralIsomorphism",
+            "WeilConjectures.RingTheory.ZariskiPairRankOnePropagation"
+          ],
+          "local_files": "Not in the Library tree: the Lean files of the package at the path given by each module name under the root WeilConjectures of the pinned weil-conjectures sources (notes/library/roots-and-import-rule.md places them in external/weil-conjectures/); the modules have no pages.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+          ],
+          "modules_reached_per_declaration": {
+            "all 57": [
+              "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement",
+              "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), the Lean library pinned by lean-environment.lock.json as the vendored package weil-conjectures with the root WeilConjectures",
+          "upstream_commit": "a25955cde4f85f67bef3149a6efc3efe20c22132",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/WeilConjectures/LICENSE"
+          ],
+          "adaptation": "None. notes/library/roots-and-import-rule.md describes the package as the Lean library weil-conjectures, whole and unchanged, at the pinned commit, compiled with the options of the library's own lakefile. The Lean files of the listed modules contain no occurrence of the word sorry, and the axiom report of every declaration listed in used_by is propext, Classical.choice and Quot.sound.",
+          "use": "Transitive dependency only: no module of the row imports a listed module. Within the union of the closures only Langlands.Geometry.Building.HenselianExtensionValuation imports the package, namely WeilConjectures.RingTheory.FiniteLocalHenselian; the other listed modules are imported by it, directly or through other modules of the package. WeilConjectures.RingTheory.FiniteLocalHenselian carries the copyright line of Bin Wu and the Apache 2.0 notice and names Stacks Project, Tag 04GH, part (2), as its source. The theorem henselianExtensionValuation_henselian in Langlands.Geometry.Building.HenselianExtensionValuation proves that the valuation ring of the integer-normalized prolonged valuation of a finite separable extension of a Henselian discretely valued field is Henselian. It applies HenselianLocalRing.finite_local_henselian in WeilConjectures.RingTheory.FiniteLocalHenselian, which proves that a finite local algebra over a Henselian local ring is Henselian. Each declaration listed in used_by has constants of all listed modules in its closure; dependency_chains gives a shortest chain for each, ending with these two theorems. At Library commit 40c613df, 682 Lean files under Langlands/ import modules of WeilConjectures, including Langlands.Geometry.Building.HenselianExtensionValuation. This corrects the import description in the root inventory of notes/library/roots-and-import-rule.md. Its bridge table lists no directory for WeilConjectures. The page of Langlands.Geometry.Building.HenselianExtensionValuation states the Henselian property without naming the package. The other declarations of the row (Langlands.Geometry.Building.IntegerValuationBuildingData.IsAbsolutelySpecial and Langlands.Geometry.Building.scalarExtensionOfUnramifiedDescent) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement": "Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement (Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCompatibilityStatement) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility": "Langlands.Geometry.Building.quasiSplitUnramifiedDescentCompatibility (Langlands.Geometry.Building.QuasiSplitUnramifiedDescentCommonFieldProof) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Proposition 7.11.4",
@@ -13621,21 +17057,408 @@ the end records the status at an earlier Library snapshot.
       "erratum": null,
       "hypotheses": [
         "k is discretely valued and Henselian with perfect residue field, with building descent as in Axiom 4.1.27. G is connected reductive over k.",
-        "G is quasi-split with maximally split maximal torus T. Fix an unadjusted Chevalley valuation o in its apartment. Take x=o+v in that apartment."
+        "G is quasi-split with maximally split maximal torus T. Fix an unadjusted Chevalley valuation o in its apartment. Take x=o+v in that apartment.",
+        "Recorded Lean scope (module QuasiSplitAbsolutelySpecialStatement): for a field k with a surjective integer valuation v whose valuation ring is Henselian, a quasi-split group G over k with affine structure morphism, building data B and a torus Z representing the centralizer of B.S, absolute specialness is IsAbsolutelySpecial (row Definition 7.11.1(2)) for the family quasiSplitScalarExtensions (row Section 7.9.2). For a finite Galois K/k, a pinning P over K whose torus is a closed subgroup representing the centralizer of B.S, o = B.chevalleyPoint and the translate x of o by the class of w : V B.S, QuasiSplitAbsolutelySpecialStatement asserts that the image of x is absolutely special exactly when IsRootFieldLatticeTranslation w holds (a(w) ∈ v_a ℤ for every nondivisible relative root a), and exactly when x is a Chevalley point (IsChevalleyPoint), and that some point of the reduced building is absolutely special: the equivalences (1) ⇔ (2) and (1) ⇔ (4) and the existence assertion. Condition (3) enters through QuasiSplitChevalleyTranslationStatement and QuasiSplitAdjointTorusLatticeStatement (row Proposition 6.1.22), which give (3) ⇔ (4) and (2) ⇔ (3). The statement assumes neither a perfect residue field nor Axiom 4.1.27 and concerns the family quasiSplitScalarExtensions, which depends on choices of splitting fields, pinnings and building data; it does not assert that the family is independent of them."
       ],
       "conclusion": "The following are equivalent. (1) x is absolutely special. (2) a(v) belongs to v_a Z for every nondivisible relative root a, with v_a from Fact 6.5.1. (3) x=t·o for some t in T_ad(k). (4) x is a Chevalley valuation. In particular an absolutely special point exists.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+        "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+        "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialProof"
+      ],
       "dependencies": [
         "For (1)⇒(2), extend to the field of definition of an absolute lift of a, where the lift gives a relative root of type R1. Use Proposition 6.4.11 and its jump lattice v_a Z over that field.",
         "For (2)⇒(3), use the adjoint torus coordinates indexed by Galois orbits of simple absolute roots to realize v as the translation -omega_{T_ad}(t). Use Proposition 6.1.22 for (3)⇒(4).",
-        "For (4)⇒(1), the §7.9.2 map matches the Chevalley points of the pinning and its scalar extension, and Proposition 6.4.11 gives ordinary specialness at each image."
+        "For (4)⇒(1), the §7.9.2 map matches the Chevalley points of the pinning and its scalar extension, and Proposition 6.4.11 gives ordinary specialness at each image.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. quasiSplitAbsolutelySpecial (module QuasiSplitAbsolutelySpecialProof, first in Library commit 139a6642ac4f30e68d66620d94f2d3e1cee450a3) proves QuasiSplitAbsolutelySpecialStatement (module QuasiSplitAbsolutelySpecialStatement, first in Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed). The Lean axiom report at 40c613df of each of the 2 declarations is propext, Classical.choice and Quot.sound.",
+        "quasiSplitAbsolutelySpecial is quasiSplitAbsolutelySpecial_of_chevalleyCriteria applied to quasiSplitChevalleyTranslation and quasiSplitChevalleyAffineRoots (rows Proposition 6.1.22 and Fact 6.5.1). The proof of (2) ⇒ (3) on printed p. 280 takes coordinates of valuation β(v); with the sign of Lemma 6.1.26(1) (printed p. 209), which the 2024 corrections retain, that element moves o to o − v, and its inverse gives x, as the page of QuasiSplitAbsolutelySpecialStatement records. These declarations take B : IntegerValuationBuildingData v G as input.",
+        "Type-and-value closures at Library commit 40c613df of the 2 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the first external_code entry). The largest, that of quasiSplitAbsolutelySpecial, has 141,753 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 3,381 modules. The external_code entries from the first on, 5 in all, record the code from other projects in these closures."
       ],
-      "consumer_or_regression": "Choose an absolutely special source point for adapted-pair existence over a strictly Henselian field. Test the lattice against the ordinary-specialness lattices for SU_3 in Example 7.11.6.",
-      "formal_status": null,
-      "publication_commits": [],
-      "axiom_reports": [],
-      "external_code": []
+      "consumer_or_regression": "Choose an absolutely special source point for adapted-pair existence over a strictly Henselian field. Test the lattice against the ordinary-specialness lattices for SU_3 in Example 7.11.6. henselianAbsolutelySpecialExistence (row Proposition 14.8.4) applies quasiSplitAbsolutelySpecial for its absolutely special source point.",
+      "formal_status": "conditional",
+      "publication_commits": [
+        "a85691ffa54d1754b9953fdc7be3ab51517d02ed",
+        "139a6642ac4f30e68d66620d94f2d3e1cee450a3"
+      ],
+      "axiom_reports": [
+        {
+          "declaration": "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 139a6642ac4f30e68d66620d94f2d3e1cee450a3, which first published it."
+        }
+      ],
+      "external_code": [
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+            "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+          ],
+          "modules_reached_per_declaration": {
+            "140": [
+              "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+              "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. No declaration of the row reaches it.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement": "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement (Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial": "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial (Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialProof) > Langlands.Geometry.Building.quasiSplitAbsolutelySpecial_of_chevalleyCriteria [private] > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": [
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+            "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+          ],
+          "modules_reached_per_declaration": {
+            "all 18": [
+              "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+              "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Each page cites distribution commit 6e837e75. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower and Langlands.AlgebraicGeometry.ProjectiveSpace.Charts); Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+            "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement": "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement (Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.rootDatumExistence (Langlands.GroupScheme.Reductive.RootDatumExistence) > Langlands.GroupScheme.rootDatumExistence_of_splitWeylRationality > Langlands.GroupScheme.rootReducedness (Langlands.GroupScheme.Reductive.RootReducednessProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+            "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+          ],
+          "modules_reached_per_declaration": {
+            "all 15": [
+              "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+              "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other twelve, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these twelve modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules.",
+          "scope": "Not listed: Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_modules": [
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibreImageClopen",
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibrePartLocalization",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorImageOpen",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorIso",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLeadingCoeff",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLocalCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMonic",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMulComplement",
+            "WeilConjectures.LinearAlgebra.IdempotentImageBaseChange",
+            "WeilConjectures.Mathlib.RingTheory.Henselian",
+            "WeilConjectures.Mathlib.RingTheory.Idempotents",
+            "WeilConjectures.RingTheory.AdjoinRootCRTLiftBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTMatrix",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlockAux",
+            "WeilConjectures.RingTheory.AdjoinRootIdempotentCharpolyMap",
+            "WeilConjectures.RingTheory.EtaleLiftCoprimeFactorization",
+            "WeilConjectures.RingTheory.EtaleMakeTensorPairCoprime",
+            "WeilConjectures.RingTheory.EtaleRetractionFiniteProductLocal",
+            "WeilConjectures.RingTheory.EtaleSectionCore",
+            "WeilConjectures.RingTheory.EtaleSectionIdempotentSplitting",
+            "WeilConjectures.RingTheory.EtaleSectionLiftingOfGabberRoots",
+            "WeilConjectures.RingTheory.EtaleSectionLocalization",
+            "WeilConjectures.RingTheory.EtaleSectionNeighbourhoodRefinement",
+            "WeilConjectures.RingTheory.FiniteGabberFlatSplit",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomial",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomialRelation",
+            "WeilConjectures.RingTheory.FiniteGabberSectionModel",
+            "WeilConjectures.RingTheory.FiniteGabberUpstairsRelation",
+            "WeilConjectures.RingTheory.FiniteIdempotentFactorTransfer",
+            "WeilConjectures.RingTheory.FiniteIntegralAwayApproximation",
+            "WeilConjectures.RingTheory.FiniteLocalHenselian",
+            "WeilConjectures.RingTheory.FiniteProjectivePrimeLocalFree",
+            "WeilConjectures.RingTheory.FiniteProjectiveStandardFreeCover",
+            "WeilConjectures.RingTheory.FiniteQuotientComponentQuasiFinite",
+            "WeilConjectures.RingTheory.FiniteTensorFactorLocalization",
+            "WeilConjectures.RingTheory.GabberIntegralSectionFactor",
+            "WeilConjectures.RingTheory.HenselianEtaleRetraction",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionExistence",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionUniqueness",
+            "WeilConjectures.RingTheory.HenselianIntegralIdempotentLifting",
+            "WeilConjectures.RingTheory.HenselianLocalRootLifting",
+            "WeilConjectures.RingTheory.HenselianOfEtaleSectionLifting",
+            "WeilConjectures.RingTheory.IdempotentsDeterminedModuloRadical",
+            "WeilConjectures.RingTheory.IntegralClosureFiniteFibre",
+            "WeilConjectures.RingTheory.IntegralIdempotentAnnihilatingPolynomial",
+            "WeilConjectures.RingTheory.LiftIdempotentUpstairs",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtale",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtaleCore",
+            "WeilConjectures.RingTheory.MonicFactorizationOfIdempotent",
+            "WeilConjectures.RingTheory.QuasiFiniteAtPrime",
+            "WeilConjectures.RingTheory.QuotientSectionFactorTransfer",
+            "WeilConjectures.RingTheory.RootLiftingEtaleRetraction",
+            "WeilConjectures.RingTheory.SeparateImageClosedFromClosed",
+            "WeilConjectures.RingTheory.ZariskiPairFlatIntegralIsomorphism",
+            "WeilConjectures.RingTheory.ZariskiPairRankOnePropagation"
+          ],
+          "local_files": "Not in the Library tree: the Lean files of the package at the path given by each module name under the root WeilConjectures of the pinned weil-conjectures sources (notes/library/roots-and-import-rule.md places them in external/weil-conjectures/); the modules have no pages.",
+          "used_by": [
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+            "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+          ],
+          "modules_reached_per_declaration": {
+            "all 57": [
+              "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement",
+              "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), the Lean library pinned by lean-environment.lock.json as the vendored package weil-conjectures with the root WeilConjectures",
+          "upstream_commit": "a25955cde4f85f67bef3149a6efc3efe20c22132",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/WeilConjectures/LICENSE"
+          ],
+          "adaptation": "None. notes/library/roots-and-import-rule.md describes the package as the Lean library weil-conjectures, whole and unchanged, at the pinned commit, compiled with the options of the library's own lakefile. The Lean files of the listed modules contain no occurrence of the word sorry, and the axiom report of every declaration listed in used_by is propext, Classical.choice and Quot.sound.",
+          "use": "Transitive dependency only: no module of the row imports a listed module. Within the union of the closures only Langlands.Geometry.Building.HenselianExtensionValuation imports the package, namely WeilConjectures.RingTheory.FiniteLocalHenselian; the other listed modules are imported by it, directly or through other modules of the package. WeilConjectures.RingTheory.FiniteLocalHenselian carries the copyright line of Bin Wu and the Apache 2.0 notice and names Stacks Project, Tag 04GH, part (2), as its source. The theorem henselianExtensionValuation_henselian in Langlands.Geometry.Building.HenselianExtensionValuation proves that the valuation ring of the integer-normalized prolonged valuation of a finite separable extension of a Henselian discretely valued field is Henselian. It applies HenselianLocalRing.finite_local_henselian in WeilConjectures.RingTheory.FiniteLocalHenselian, which proves that a finite local algebra over a Henselian local ring is Henselian. Each declaration listed in used_by has constants of all listed modules in its closure; dependency_chains gives a shortest chain for each, ending with these two theorems. At Library commit 40c613df, 682 Lean files under Langlands/ import modules of WeilConjectures, including Langlands.Geometry.Building.HenselianExtensionValuation. This corrects the import description in the root inventory of notes/library/roots-and-import-rule.md. Its bridge table lists no directory for WeilConjectures. The page of Langlands.Geometry.Building.HenselianExtensionValuation states the Henselian property without naming the package.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement": "Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement (Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial": "Langlands.Geometry.Building.quasiSplitAbsolutelySpecial (Langlands.Geometry.Building.QuasiSplitAbsolutelySpecialProof) > Langlands.Geometry.Building.quasiSplitAbsolutelySpecial_of_chevalleyCriteria [private] > Langlands.Geometry.Building.isAbsolutelySpecial_of_chevalley [private] > Langlands.Geometry.Building.isSpecialPoint_extension_of_chevalley [private] > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)"
+          },
+          "scope": "Method and union: as stated in the scope of the first entry of this field."
+        }
+      ]
     },
     {
       "source_item": "Chapter 14 introduction",
@@ -19608,20 +23431,30 @@ the end records the status at an earlier Library snapshot.
         "In the source form, l/k is a finite Galois extension splitting G and H and x_tilde in enlargedB(G) is absolutely special. The extension may be wild. Choose y1_tilde in enlargedB(H_l) with the full stabilizer of the image of x_tilde contained in the full stabilizer of y1_tilde. Let y_tilde be its unique closest point in the embedded enlargedB(H).",
         "The Library form of the closest-point implication over K=F^ur takes F nonarchimedean local. It assumes that the reduced source point x is special in B(G) over K and that its image is special in B(G_l) over the given finite Galois extension l/K splitting the chosen maximally split maximal tori of G and H. It uses §7.9.2 in the form IsGaloisScalarExtension for that extension, with v_l(a) = v_K(a)^e for a in K and ramification index e.",
         "Admissible means equivariant on k-points and affine on apartments with the induced cocharacter translation map (14.0.1). For a closed immersion, the metric is induced from H on the cocharacter spaces before claiming isometry (14.2.2). No isometry between unrelated simple-factor metric normalizations is asserted.",
-        "Recorded Lean scope: henselianAdaptedExistence works over K = F^ur for a closed immersion with supplied MaximalUnramified.BuildingData and the split component of G. henselianAdapted proves HenselianAdaptedStatement under all of its hypotheses: maximal tori T ⊇ S of G and T' ⊇ S' of H whose base changes are maximal split tori over the finite Galois extension ell/K, apartment classes D_G and D_H of the base changes for the normalized valuation of ell, maps θ_G and θ_H satisfying IsGaloisScalarExtension, and building data B_ell, B'_ell of G_ell and H_ell formed from these tori and apartment classes with centralizer data and ω-compatibility. B(H_ell) carries a complete nonpositively curved metric, invariant under H_ell(ell), whose restriction to every apartment is the root distance. The source point x is special in B(G), θ_G x is special in B(G_ell), and for some central coordinates c and c' the full stabilizer of (θ_G x, c) maps into the full stabilizer of (y1, c') under the base change of f."
+        "Recorded Lean scope: henselianAdaptedExistence works over K = F^ur for a closed immersion with supplied MaximalUnramified.BuildingData and the split component of G. henselianAdapted proves HenselianAdaptedStatement under all of its hypotheses: maximal tori T ⊇ S of G and T' ⊇ S' of H whose base changes are maximal split tori over the finite Galois extension ell/K, apartment classes D_G and D_H of the base changes for the normalized valuation of ell, maps θ_G and θ_H satisfying IsGaloisScalarExtension, and building data B_ell, B'_ell of G_ell and H_ell formed from these tori and apartment classes with centralizer data and ω-compatibility. B(H_ell) carries a complete nonpositively curved metric, invariant under H_ell(ell), whose restriction to every apartment is the root distance. The source point x is special in B(G), θ_G x is special in B(G_ell), and for some central coordinates c and c' the full stabilizer of (θ_G x, c) maps into the full stabilizer of (y1, c') under the base change of f.",
+        "Recorded Lean scope of the source form (declarations audited against Library commit 40c613df): HenselianAbsolutelySpecialAdaptedStatement takes a nonarchimedean local field F, affine group schemes G and H over K = F^ur, a closed inclusion f : G ⟶ H, supplied MaximalUnramified.BuildingData B and B′ and a source morphism a_G satisfying IsSplitComponent. It uses the above tori, splitting extension, valuation, apartment and centralizer data, comparison maps, metric and stabilizer inclusion for some central parts. It assumes x is absolutely special for the family quasiSplitScalarExtensions of §7.9.2 associated to a torus datum Z representing the centralizer of the maximal split torus of B. The source group is quasi-split over K = F^ur by MaximalUnramified.isQuasiSplit. The closest-point conclusion is that of HenselianAdaptedStatement.",
+        "HenselianAbsolutelySpecialExistenceStatement takes a nonarchimedean local field F, affine group schemes G and H over K = F^ur with a closed inclusion f : G ⟶ H, supplied MaximalUnramified.BuildingData B and B′ for the two groups, a split component of G and a source centralizer torus datum Z. It asserts an adapted pair (x̃, ỹ) of enlarged points with x̃ absolutely special for the family associated to Z. The proof chooses the auxiliary tori, common splitting extension, valuation, apartment data and comparison maps."
       ],
-      "conclusion": "The pair (x_tilde,y_tilde) is adapted in the full sense of 14.5.1/14.5.2. In particular adapted pairs exist under the section hypotheses. The target of the closest-point projection is the enlarged base building, confirmed visually at PDF p.539; it is not identified with the entire Galois fixed locus for an arbitrary ramified splitting extension. General-k existence uses the separate 14.7 descent step. In Lean, henselianAdaptedExistence gives an adapted pair of enlarged points over K = F^ur, and henselianAdapted gives the unique closest point of B(H) to y1 after §7.9.2 scalar extension together with adaptedness for all central coordinates.",
+      "conclusion": "The pair (x_tilde,y_tilde) is adapted in the full sense of 14.5.1/14.5.2. In particular adapted pairs exist under the section hypotheses. The target of the closest-point projection is the enlarged base building, confirmed visually at PDF p.539; it is not identified with the entire Galois fixed locus for an arbitrary ramified splitting extension. General-k existence uses the separate 14.7 descent step. In Lean, henselianAdaptedExistence gives an adapted pair of enlarged points over K = F^ur, and henselianAdapted gives the unique closest point of B(H) to y1 after §7.9.2 scalar extension together with adaptedness for all central coordinates. In Lean, henselianAbsolutelySpecialAdapted proves the closest-point implication with an absolutely special source point, and henselianAbsolutelySpecialExistence gives an adapted pair whose source point is absolutely special.",
       "lean_declarations": [
         "Langlands.Geometry.Building.HenselianAdaptedExistenceStatement",
         "Langlands.Geometry.Building.HenselianAdaptedStatement",
         "Langlands.Geometry.Building.henselianAdapted",
-        "Langlands.Geometry.Building.henselianAdaptedExistence"
+        "Langlands.Geometry.Building.henselianAdaptedExistence",
+        "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+        "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+        "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+        "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
       ],
       "modules": [
         "Langlands.Geometry.Building.Admissible.HenselianAdaptedExistenceStatement",
         "Langlands.Geometry.Building.Admissible.HenselianAdaptedStatement",
         "Langlands.Geometry.Building.Admissible.HenselianAdaptedProof",
-        "Langlands.Geometry.Building.Admissible.HenselianAdaptedExistenceProof"
+        "Langlands.Geometry.Building.Admissible.HenselianAdaptedExistenceProof",
+        "Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedStatement",
+        "Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedProof",
+        "Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceStatement",
+        "Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceProof"
       ],
       "dependencies": [
         "Adapted data are Definition 14.5.1 and Remark 14.5.2, not just a single-point stabilizer inclusion: retain the normalizer-fixed orbit, the apartment map taking x to y, and the stabilizer inclusion at every translate. In reduced coordinates this is G(k)^1_{x+v} contained in M(k)^1_{y+v} for every v in V(S/A_G); in enlarged coordinates use the equivalent full-stabilizer condition for every v in V(S).",
@@ -19634,7 +23467,10 @@ the end records the status at an earlier Library snapshot.
         "HenselianAdaptedExistenceStatement states existence of an adapted pair in the enlarged buildings for a closed inclusion over K with supplied building data and source split component. HenselianAdaptedStatement gives the unique minimizer in the reduced base building of H measured after §7.9.2 scalar extension. In the enlarged product the reduced coordinate of the closest point is this minimizer. The conclusion gives adaptedness for all central coordinates of the source point and the minimizer.",
         "henselianAdapted writes the image of the source point as g · x0 in a chart of the maximal split torus T_ell of B_ell. Lemma 14.8.1 (stabilizerTorus, row Lemma 14.8.1) gives a maximal split torus of H_ell whose apartment contains y1 and into which the base change of f maps g T_ell g^-1. The split component of G_ell factors through g T_ell g^-1, so its image lies in that torus. This is the torus-locus membership required by the Library form of Lemma 14.8.2. The proof then applies Lemma 14.8.2 (splitAdapted, row Lemma 14.8.2) over ell with the split component of G_ell, and Lemma 14.8.3 (closestPointAdapted, row Lemma 14.8.3) to the resulting upstairs adapted pair.",
         "henselianAdaptedExistence does not use Proposition 7.11.4. It takes a common finite Galois splitting field for the centralizers of the chosen maximal split tori and enlarges it so that the orders of the nonzero elements of the first splitting field are multiples of four in the new normalization. A special point of the source apartment over K then stays special upstairs (isSpecialPoint_scalarExtended_of_divisible_order). The bounded image of its norm-one stabilizer fixes a point of the upper target building, and henselianAdapted with the maps of galoisScalarExtension gives the adapted pair with zero central coordinates.",
-        "The rows Lemma 14.5.6, Proposition 14.7.1, Corollary 14.7.3 and Section 14.8 introduction record the descent of §14.7 over local fields and the resulting existence of admissible maps for closed immersions, which uses henselianAdaptedExistence."
+        "The rows Lemma 14.5.6, Proposition 14.7.1, Corollary 14.7.3 and Section 14.8 introduction record the descent of §14.7 over local fields and the resulting existence of admissible maps for closed immersions, which uses henselianAdaptedExistence.",
+        "Lean declarations audited against Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1, with first-publication commits. The Lean and Markdown files of each module named here are unchanged between the last commit named for it and 40c613df. henselianAbsolutelySpecialAdapted (module Admissible.HenselianAbsolutelySpecialAdaptedProof, first in Library commit 2eb947251e28849b55f1bd4c250666d11e0f4587) proves HenselianAbsolutelySpecialAdaptedStatement (module Admissible.HenselianAbsolutelySpecialAdaptedStatement, first in Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed); henselianAbsolutelySpecialExistence (module Admissible.HenselianAbsolutelySpecialExistenceProof, first in Library commit e9e6ec548e1109eef890312e3e491c8fd0ec7a8c) proves HenselianAbsolutelySpecialExistenceStatement (module Admissible.HenselianAbsolutelySpecialExistenceStatement, first in Library commit a85691ff). The Lean axiom report at 40c613df of each of the 4 declarations is propext, Classical.choice and Quot.sound.",
+        "henselianAbsolutelySpecialAdapted derives the two specialness premises of HenselianAdaptedStatement from absolute specialness and QuasiSplitScalarExtensionComparisonStatement (quasiSplitScalarExtensionComparison, row Section 7.9.2): the identity member gives specialness in B(G), and the member over ℓ, compared with θ_G, gives specialness over ℓ; it then applies henselianAdapted. henselianAbsolutelySpecialExistence takes an absolutely special point from quasiSplitAbsolutelySpecial (row Proposition 7.11.4), a fixed point of its bounded stabilizer over a Galois splitting field built with galoisScalarExtension, and applies henselianAbsolutelySpecialAdapted. The status stays conditional: the building data are supplied.",
+        "Type-and-value closures at Library commit 40c613df of the 4 declarations listed in the provenance entry (Lean's ConstantInfo.getUsedConstantsAsSet; the method is stated in the scope of the seventh external_code entry). The largest, that of henselianAbsolutelySpecialExistence, has 175,813 constants, those of Lean, Mathlib and Mathlib's dependencies included; excluding Lean, Mathlib and Mathlib's dependencies, its constants lie in 4,274 modules. The external_code entries from the seventh on, 7 in all, record the code from other projects in these closures."
       ],
       "consumer_or_regression": "Test all-translate full stabilizers after projection and after unramified descent, the induced metric choice and central-translation nonuniqueness. No arbitrary positive-depth filtration compatibility or canonical functor on all homomorphisms is claimed. admissibleEmbeddingExistence (row Section 14.8 introduction) uses henselianAdaptedExistence.",
       "formal_status": "conditional",
@@ -19642,7 +23478,10 @@ the end records the status at an earlier Library snapshot.
         "99e72b4dfc232ebdcd0a238abde573ed941e80e7",
         "cb8f47443a20d5efeb06662c54b05c78204d9941",
         "b7ed1d3c8234cf385ca81604276d1bf47e947877",
-        "bc42d1fa26ea312dd135d0eba2adafc5a300b08e"
+        "bc42d1fa26ea312dd135d0eba2adafc5a300b08e",
+        "a85691ffa54d1754b9953fdc7be3ab51517d02ed",
+        "2eb947251e28849b55f1bd4c250666d11e0f4587",
+        "e9e6ec548e1109eef890312e3e491c8fd0ec7a8c"
       ],
       "axiom_reports": [
         {
@@ -19662,6 +23501,42 @@ the end records the status at an earlier Library snapshot.
             "Quot.sound"
           ],
           "scope": "Lean axiom report for the exact theorem at Library commit bb9d95c8bedd8aa84ecfd36e3d1ecce7d91c9d73."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit 2eb947251e28849b55f1bd4c250666d11e0f4587, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit a85691ffa54d1754b9953fdc7be3ab51517d02ed, which first published it."
+        },
+        {
+          "declaration": "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "scope": "Lean axiom report at Library commit 40c613df847a417cc7e01b86fd5bcbbc81e806f1 for the declaration. Its module's Lean and Markdown files match Library commit e9e6ec548e1109eef890312e3e491c8fd0ec7a8c, which first published it."
         }
       ],
       "external_code": [
@@ -20029,6 +23904,485 @@ the end records the status at an earlier Library snapshot.
           "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other seventeen, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these seventeen modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
           "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules. The other declarations of the row (Langlands.Geometry.Building.HenselianAdaptedExistenceStatement and Langlands.Geometry.Building.HenselianAdaptedStatement) reach none of the code of this entry.",
           "scope": "Not listed: Langlands.GroupScheme.IntegralModel.Smoothening.Smoothness, which applies the copy in RationalPointClosureProof; Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the first entry of this field."
+        },
+        {
+          "local_module": "Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence",
+          "local_files": [
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+            "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL (https://github.com/n-yamaguchi-0729/NYLL), the class field theory library copied in the Library as the root Nyll/",
+          "upstream_file": "Nyll/ValuedFieldTheory/LocalField/NonarchimedeanLocalField/ValuationExactSequence.lean",
+          "upstream_commit": "fe40c03df1b2b195053fdd63305571d97c73ce48",
+          "upstream_sha256": "f61250f1612fab345fc98341c1de737e9be4cf763f31e374f6d21ad433695a4e",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE"
+          ],
+          "adaptation": "None. The Lean file is the upstream file byte for byte: its SHA-256 at Library commit 40c613df is the upstream SHA-256 recorded under 'Origin of the file' on its paired Markdown. The module lies in Nyll/ValuedFieldTheory/LocalField/, a directory that notes/library/roots-and-import-rule.md ('The open zone of Nyll/') lets any Library file import.",
+          "use": "Transitive dependency only: no module of the row imports it, and within the union of the closures only Langlands.Representation.Plancherel.LocalFieldUnits imports it. Each chain in dependency_chains ends with Langlands.Plancherel.fieldOrderUnits of that module followed by LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom of this module, the normalized valuation on field units. The other declarations of the row (Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement and Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement) reach none of the code of this entry. This is the only module of Nyll/ in any closure of the row.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted": "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedProof) > Langlands.Geometry.Building.henselianAdapted (Langlands.Geometry.Building.Admissible.HenselianAdaptedProof) > Langlands.Geometry.Building.closestPointAdapted (Langlands.Geometry.Building.Admissible.ClosestPointProof) > Langlands.Geometry.Building.MaximalUnramified.exists_order_eq_one (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.order_baseUniformizerUnit > Langlands.Geometry.Building.MaximalUnramified.orderUnits_baseUniformizerUnit > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence": "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceProof) > Langlands.Geometry.Building.exists_absolutelySpecial_adaptedPair [private] > Langlands.Geometry.Building.galoisScalarExtension (Langlands.Geometry.Building.Admissible.ScalarExtensionProof) > Langlands.Geometry.Building.MaximalUnramified.exists_order_eq_one (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.order_baseUniformizerUnit > Langlands.Geometry.Building.MaximalUnramified.orderUnits_baseUniformizerUnit > Langlands.Plancherel.fieldOrderUnits (Langlands.Representation.Plancherel.LocalFieldUnits) > LocalFieldTheory.IsNonarchimedeanLocalField.valuationUnitsMulHom (Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence)"
+          },
+          "scope": "Method: a Lean program run in the Library's Lean service against Library commit 40c613df computes, for each of the 55 declarations audited for the rows Construction 6.1.17, Construction 6.1.18, Proposition 6.1.19, Definition 6.1.20, Construction 6.1.21, Proposition 6.1.22, Fact 6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and Proposition 14.8.4, the transitive closure of the constants occurring in its type and value (Lean's ConstantInfo.getUsedConstantsAsSet) and records the module of every constant outside Lean's core, Mathlib and Mathlib's dependencies (Batteries, Aesop, Qq, Plausible, ProofWidgets, ImportGraph, LeanSearchClient). It identifies the modules whose declarations a declaration depends on, not the lines of text they use; a module that is imported but contributes no constant does not appear. The filtered module inventory of the union of the 55 closures has 4419 modules: 192 modules of Langlands.AnthropicFLT, the module Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence of Nyll, 57 modules of WeilConjectures, the root of the Lean library weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), which lean-environment.lock.json pins at commit a25955cde4f85f67bef3149a6efc3efe20c22132 as a vendored package, and 4169 other modules of Langlands; no module of StacksCore, StacksFrontier, FontaineWintenberger or Hironaka occurs. For each declaration the program also lists which of 195 modules occur in its closure (the 127 modules watched for the rows Theorem 12.9.2 and Proposition 12.9.4, the eleven riemann-hypothesis ports recorded in the Theorem 13.5.1 row and the 57 modules of WeilConjectures in the union), and finds a shortest chain of constants from the declaration to a constant of each of the modules Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.ValuationExactSequence, Langlands.LocalFactor.FML.Valuation, Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit and Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing, of the three riemann-hypothesis ports Langlands.GaloisCohomology.Local.Arithmetic.Extension, Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure and Langlands.GaloisCohomology.Local.Arithmetic.Uniqueness taken together, of the eleven other ports taken together, and of each of the namespaces Langlands.AnthropicFLT, Nyll, FontaineWintenberger, StacksFrontier, StacksCore, Hironaka and WeilConjectures, each constant of a chain occurring in the type or value of the preceding one. In a recorded chain each constant is followed by its module in parentheses when that module differs from the module of the preceding constant. Code from other projects inside the 4169 other Langlands modules was located by searching their .lean and .md files for copyright and licence notices, the FLT commit 6e837e75, the words Apache, Anthropic, 'adapted from', 'ported', 'port of' and 'copied from', web addresses, and sentences that name Mathlib, the Anthropic FLT formalization, NYLL or another Lean project together with a word of copying, adaptation or reuse (adapt, copy, verbatim, port, transcribe, reproduce, taken from, extracted, follows, the pattern, the structure, repeats, as in, the argument of, is Mathlib's, outlined, proposed), and for import lines naming WeilConjectures; every match was read, the source it names was located, and the modules it identifies are those recorded in these fields. 3922 of these modules were searched in this way for the rows Theorem 13.5.1, Section 7.9.2, Chapter 14, Theorem 12.9.2 and Proposition 12.9.4, and none of their .lean or .md files differs between the commits searched there and 40c613df; the other 247 were searched at 40c613df: 245 reached here for the first time, and Langlands.Geometry.Building.Admissible.ClosestPoint.ScalarMetric and Langlands.Geometry.Building.Admissible.ScalarExtension, which changed after their search at Library commit de9267f4. The modules of WeilConjectures have no pages in the Library. No file under licenses/ names a module of the union by file path."
+        },
+        {
+          "local_modules": "Modules of the namespace Langlands.AnthropicFLT, the Library's port of files of the Anthropic FLT distribution. The union of the closures contains 192 of them: 16 under Definitions, 86 under Theorems and 90 under P2M.Sol. The paired Markdown of each cites distribution commit 6e837e75 and records its source file and changes.",
+          "local_files": [
+            "Langlands/AnthropicFLT/"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+          ],
+          "modules_reached_per_declaration": {
+            "192": [
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+            ],
+            "140": [
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "third_party_material": "Of the 192 modules of the union, only Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit corresponds to a file listed in ATTRIBUTION.md: Section 1 lists Definitions/Def_Mathlib_Algebra_IsDirectLimit.lean as a whole-file copy of FLT/Mathlib/Algebra/IsDirectLimit.lean of the Imperial College London FLT project (https://github.com/ImperialCollegeLondon/FLT, branch main as of 2026-05-21; ATTRIBUTION.md records no commit for it), Copyright 2025 Madison Crim, Apache License 2.0. Its paired Markdown reproduces this notice. The Library holds the Apache License 2.0 text of the Imperial College London FLT project in licenses/ImperialCollegeLondon-FLT/LICENSE. Of the row's declarations, Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted and Langlands.Geometry.Building.henselianAbsolutelySpecialExistence reach it; direct_limit_chain gives a shortest chain from one of them.",
+          "adaptation": "Each module's paired Markdown cites distribution commit 6e837e75 and names the distribution file it ports, with the changes made in the port.",
+          "use": "Transitive dependency only: none of the row's modules imports a Langlands.AnthropicFLT module directly; the row's declarations reach these ports through other Library modules, including the adapted modules of the next entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement": "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted": "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedProof) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement": "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.TorusCentralizerTorusData.galoisCompatiblePinningData (Langlands.GroupScheme.Rational.CentralizerCompatiblePinning) > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence": "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceProof) > Langlands.Geometry.Building.exists_absolutelySpecial_adaptedPair [private] > Langlands.Geometry.Building.exists_extensionApartmentData [private] > Langlands.GroupScheme.connectedReductiveFieldExtensionStatement (Langlands.GroupScheme.Reductive.FieldExtensionProof) > Langlands.GroupScheme.algebraicallyClosedRadicalFieldExtensionStatement (Langlands.GroupScheme.Reductive.RadicalFieldExtensionProof) > Langlands.GroupScheme.RadicalFieldExtension.algebraicallyClosedRadicalFieldExtensionStatement_of_rationalSide (Langlands.GroupScheme.Reductive.RadicalFieldExtension.KSide) > Langlands.GroupScheme.RadicalFieldExtension.hasTrivialUnipotentRadical_baseChange > P2MW.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed.GeomIntegralOfIsAlgClosed.isDomain_tensorProduct_of_isAlgClosed (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed)"
+          },
+          "direct_limit_chain": {
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted": "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedProof) > Langlands.Geometry.Building.henselianAdapted (Langlands.Geometry.Building.Admissible.HenselianAdaptedProof) > Langlands.Geometry.Building.closestPointAdapted (Langlands.Geometry.Building.Admissible.ClosestPointProof) > Langlands.Geometry.Building.stabilizerTorus (Langlands.Geometry.Building.Admissible.StabilizerTorusProof) > Langlands.Geometry.Building.exists_pointConjugator_of_smoothPointModel [private] > Langlands.GroupScheme.IntegralModel.exists_integral_conj_factor_of_characterKernel (Langlands.GroupScheme.IntegralModel.BoundedSplitSubtorus) > Langlands.GroupScheme.RelativeIdentityComponent.smoothExistence (Langlands.GroupScheme.RelativeIdentityComponent.SmoothExistenceProof) > Langlands.GroupScheme.RelativeIdentityComponent.smoothStructure (Langlands.GroupScheme.RelativeIdentityComponent.SmoothProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness (Langlands.AlgebraicGeometry.SectionComponentOpennessProof) > Langlands.AlgebraicGeometry.SectionComponent.flatFinitePresentationOpenness_of_noetherianFiberwise (Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction) > Langlands.AlgebraicGeometry.SectionComponent.nonempty_noetherianSectionModel (Langlands.AlgebraicGeometry.SectionComponentNoetherianModel) > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_section_model > Langlands.AlgebraicGeometry.SectionComponent.NoetherianModelAux.exists_flat_model > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.main > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_locallyOfFinitePresentation.MFPb6.hasModels_of_isAffine > AlgebraicGeometry.exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation (Langlands.AnthropicFLT.Theorems.Thm_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.solution (Langlands.AnthropicFLT.P2M.Sol.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation) > P2MW.S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_of_isAffine_of_locallyOfFinitePresentation.m1_main > Algebra.exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit (Langlands.AnthropicFLT.Theorems.Thm_Algebra_exists_finitePresentation_tensorProduct_algEquiv_of_isDirectLimit) > IsDirectLimit (Langlands.AnthropicFLT.Definitions.Def_Mathlib_Algebra_IsDirectLimit)"
+          },
+          "scope": "Recorded by module count, not by module name; the count of each declaration is the number of Langlands.AnthropicFLT modules in its constant closure. Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_modules": [
+            "Langlands.Algebra.GenericIrreducibilityHypersurface",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability",
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf",
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof",
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof",
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof",
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness",
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel",
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction",
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof",
+            "Langlands.CategoryTheory.OverTotalPresheaf",
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf",
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration",
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover",
+            "Langlands.RingTheory.Grassmannian.Charts",
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates",
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent",
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding",
+            "Langlands.RingTheory.Grassmannian.Representability"
+          ],
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+          ],
+          "modules_reached_per_declaration": {
+            "all 22": [
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+            ],
+            "18: all except Langlands.Algebra.GenericIrreducibilityHypersurface, Langlands.AlgebraicGeometry.SectionComponentNoetherianModel, Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction and Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf": [
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Anthropic FLT (Fermat's Last Theorem in Lean 4), Copyright 2026 Anthropic, PBC",
+          "upstream_commit": "6e837e75355538c7f80bab5b956861e86c4eacc2",
+          "upstream_files": {
+            "Langlands.Algebra.GenericIrreducibilityHypersurface": [
+              "P2M/Sol/S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.lean, theorem P2mHypModel.main and the constructions it uses (the page names it through the Library port, P2MW.S_Algebra_exists_monic_irreducible_map_algebraicClosure_hypersurfaceModel_of_forall_isSeparable.P2mHypModel.main)"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorOpenCharts": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorRepresentability": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.lean"
+            ],
+            "Langlands.AlgebraicGeometry.AlgebraFunctorSheaf": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof": [
+              "P2M/Sol/S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_exists_isClosedImmersion_iff_of_forall_affineOpens_chart.lean, namespace GlueClosed2"
+            ],
+            "Langlands.AlgebraicGeometry.EtaleEquivalenceRelationSchemeQuotient": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_quotient_of_forall_exists_quotient_restrict.lean",
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_quotient_baseChange_of_finiteLocallyFree_of_isPullback.lean (sections RestrictPkg, Main, Core and Main56 of the namespace Langlands.AlgebraicGeometry.FppfQuotientGluing)"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeEquivalenceRelationAffineQuotientProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_AlgebraicGeometry_Scheme_exists_affine_quotient_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.FiniteLocallyFreeInvariantRingQuotientProof": [
+              "P2M/Sol/S_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean",
+              "Theorems/Thm_RingHom_isPushout_eqLocus_of_finiteLocallyFree_equivalenceRelation.lean"
+            ],
+            "Langlands.AlgebraicGeometry.Morphisms.GenericFiniteness": [
+              "P2M/Sol/S_Algebra_QuasiFinite_exists_not_mem_finite_awayMap_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_exists_not_mem_isFinite_morphismRestrict_basicOpen_of_mem_minimalPrimes.lean",
+              "P2M/Sol/S_AlgebraicGeometry_LocallyQuasiFinite_of_formallyUnramified_of_locallyOfFiniteType.lean"
+            ],
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.PointComparison": [
+              "P2M/Sol/S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean",
+              "Theorems/Thm_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianModel": [
+              "P2M/Sol/S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation.lean (the page names this proof through its Library port and cites no file or commit)"
+            ],
+            "Langlands.AlgebraicGeometry.SectionComponentNoetherianReduction": [
+              "P2M/Sol/S_AlgebraicGeometry_GeometricallyConnected_descendsAlong_surjective.lean"
+            ],
+            "Langlands.AlgebraicGeometry.SmoothEtaleSourceDescentProof": [
+              "P2M/Sol/S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.lean"
+            ],
+            "Langlands.CategoryTheory.OverTotalPresheaf": [
+              "Definitions/Def_CategoryTheory_OverTotalPresheaf.lean"
+            ],
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf": [
+              "P2M/Sol/S_HopfAlgebra_faithfullyFlat_subalgebra_of_isReduced_of_fg_of_isAlgClosed.lean, section TakK"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartAlgebraGeneration": [
+              "P2M/Sol/S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean",
+              "Theorems/Thm_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ChartOpenCover": [
+              "P2M/Sol/S_Module_Grassmannian_exists_injective_and_bijective_of_span_eq_top.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Charts": [
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.lean",
+              "P2M/Sol/S_Module_Grassmannian_exists_chart_equiv_linearMap.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PluckerCoordinates": [
+              "P2M/Sol/S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.PrincipalDescent": [
+              "P2M/Sol/S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean",
+              "Theorems/Thm_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.ProjectiveEmbedding": [
+              "P2M/Sol/S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents.lean"
+            ],
+            "Langlands.RingTheory.Grassmannian.Representability": [
+              "P2M/Sol/S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean",
+              "Theorems/Thm_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.lean"
+            ]
+          },
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md"
+          ],
+          "adaptation": "These Library modules lie outside the namespace Langlands.AnthropicFLT and contain Lean text adapted from Anthropic FLT files; the Lean header or paired Markdown of each names the adapted source (field upstream_files, paths relative to the FLT distribution). Twenty-one pages cite distribution commit 6e837e75; the page of Langlands.AlgebraicGeometry.SectionComponentNoetherianModel cites no commit and states that its composition, Cartesian-factorization and restriction-of-scalars helpers adapt the implementation of the Library's port of the FLT proof S_AlgebraicGeometry_exists_fg_subalgebra_isPullback_isPullback_comp_eq_of_isProper_of_flat_of_locallyOfFinitePresentation. Every page except that of Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsProof cites licenses/Anthropic-FLT; the Lean header and page of that module name the FLT file, commit 6e837e75 and the Apache License 2.0 without naming a licence file. It adapts the namespace GlueClosed2 of its FLT file: the FLT triviality predicate on pullbacks of a rigidified line bundle becomes an arbitrary predicate, an FLT lemma and a step of the FLT proof become the two hypotheses of the statement, and universe 0 becomes an arbitrary universe. Langlands.Algebra.GenericIrreducibilityHypersurface adapts the hypersurface-model proof P2mHypModel.main of its FLT file, whose statement (lines 123-135) assumes a ground field k. The port's statements differ in two ways. First, they assume directly that the fraction field of the base is separably closed in the fraction field of the algebra; the page states that the ground field and its finite-type hypothesis served only to derive this premise and calls this the only mathematical change. Second, the port's main theorem exists_hypersurfaceModel_uniform_of_separablyClosed_range (module lines 27-39) gives one exponent for all elements: there are q and e, with q an exponential characteristic of the base, such that for every element c of the algebra some m gives (g(z)^m c)^(q^e) in the subalgebra generated by z and w. The FLT theorem states only a positive exponent depending on c, but its proof already constructs the single exponent q^e (lines 557-591 of the FLT file). The port keeps the FLT form of the conclusion as the corollary exists_hypersurfaceModel_of_separablyClosed_range (module lines 495-514). The module's Lean header refers to licenses/Anthropic-FLT/{LICENSE,NOTICE,ATTRIBUTION.md}. Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.SubHopf is the module recorded in the external_code field of the Theorem 8.3.2 row.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row.",
+          "scope": "Not listed: modules of the closures whose pages mention the Anthropic FLT port but use its declarations by import without adapted text (Langlands.GroupScheme.AffineHomImageProof, Langlands.GroupScheme.ImageGenerationFinitePower, Langlands.AlgebraicGeometry.ProjectiveSpace.Charts, Langlands.Algebra.GenericIrreducibilityAffineModel and Langlands.AlgebraicGeometry.NoetherianDvrSpecialization); Langlands.AlgebraicGeometry.GeometricIrreducibilityProof, which has no attribution header and whose page says that the hypersurface model it uses adapts the FLT construction as documented on the model's own page (the listed GenericIrreducibilityHypersurface, reached through its imports); Langlands.AlgebraicGeometry.SmoothPointedGeometricConnectedness, whose page states that one comparison generalizes a calculation of a module of the port; Langlands.Algebra.ArtinReesTensorKernelBoundProof, Langlands.Algebra.ArtinReesTensorKernelBoundStatement, Langlands.Algebra.IdealTensorIntersectionKernelProof, Langlands.Algebra.IdealTensorIntersectionKernelStatement, Langlands.Algebra.IdealTensorKernelSeparationProof, Langlands.Algebra.IdealTensorKernelSeparationStatement and Langlands.Algebra.FiniteColengthTensorInjectivityProof, whose pages name an FLT file only as an implementation lead or as the model of a derived statement and state that no FLT code or proof text was extracted, copied or adapted; Langlands.AbelianScheme.SubalgebraDescentStatements, whose page calls its FLT source an implementation lead, not a proof source; Langlands.AlgebraicGeometry.ClosedLocusFromAffineChartsStatement, which states a derived general form of the gluing step whose proof is the listed ClosedLocusFromAffineChartsProof. Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_module": "Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing",
+          "local_files": [
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.lean",
+            "Langlands/AlgebraicGeometry/AlgebraicSpace/SliceOpenGluing.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "NYLL, Naganori Yamaguchi's class field theory library (snapshot of the repository n-yamaguchi-0729/ClassFieldTheory registered in external-lean-reuse-snapshots-2026-10-21), whose file adapts a file of the Anthropic FLT formalization that in turn descends from a Mathlib file; the module's Lean header keeps the notices of all three",
+          "upstream_files": [
+            "Nyll/SchemeTheory/LocalGeometry/LocalRepresentabilityULift.lean at ClassFieldTheory commit fbd320cd8b1b06487c58227e92eb135794267709 (registered source external-lean-reuse-snapshots-2026-10-21, folder n-yamaguchi-0729--ClassFieldTheory)",
+            "Definitions/Def_AlgebraicGeometry_LocalRepresentabilityULift.lean at Anthropic FLT commit aa2d8b34692b16c70f699536de0d8e75b9a3e9ef (https://github.com/anthropics/fermats-last-theorem), Copyright 2026 Anthropic, PBC",
+            "Mathlib/AlgebraicGeometry/Sites/Representability.lean at Mathlib commit db584cd6d46c92f209a44c0f1c829460d327499d, Copyright (c) 2024 Calle Sönne; authors Calle Sönne, Joël Riou, Ravi Vakil"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/NYLL/LICENSE",
+            "licenses/NYLL/NOTICE",
+            "licenses/Anthropic-FLT/LICENSE",
+            "licenses/Anthropic-FLT/NOTICE",
+            "licenses/Anthropic-FLT/ATTRIBUTION.md",
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "The Lean header carries the Mathlib copyright and author lines, the Anthropic copyright line, links to the FLT file and to the FLT NOTICE and ATTRIBUTION.md at commit aa2d8b34, a link to the earlier Mathlib file, Naganori Yamaguchi's local adaptation notice and the registered snapshot path of the NYLL file. Its page states that the lifted-Yoneda helpers and the comparison argument adapt the NYLL file, which was read in full, to an arbitrary fixed base S and the lifted Yoneda value universe. licenses/NYLL/NOTICE, byte-identical to the NOTICE of the registered ClassFieldTheory snapshot, lists that NYLL file in its section 'Anthropic FLT: SchemeTheory'. The files under licenses/Anthropic-FLT/ were retained for FLT commit 6e837e75; for commit aa2d8b34 the header links the upstream NOTICE and ATTRIBUTION.md.",
+          "use": "Transitive dependency only: no module of the row imports it. Within the union of the closures, Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof and Langlands.AlgebraicGeometry.AlgebraicSpace.OpenSubfunctorLifting import it directly, and Langlands.AlgebraicGeometry.AlgebraicSpace.PointLiftedOpenCharts and Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof import OpenChartGluingProof. The page of OpenChartGluingProof, which has no attribution header, records the same NYLL source for this helper; every declaration listed in used_by also reaches OpenChartGluingProof. dependency_chain gives a shortest chain for one declaration.",
+          "dependency_chain": {
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement": "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.GroupScheme.rootDatumExistence (Langlands.GroupScheme.Reductive.RootDatumExistence) > Langlands.GroupScheme.rootDatumExistence_of_splitWeylRationality > Langlands.GroupScheme.rootReducedness (Langlands.GroupScheme.Reductive.RootReducednessProof) > Langlands.GroupScheme.dynamicCentralizerReductive (Langlands.GroupScheme.Dynamic.CentralizerReductiveProof) > Langlands.GroupScheme.chevalleyUnipotentEnvelope (Langlands.GroupScheme.Absolute.ChevalleyUnipotentEnvelopeProof) > Langlands.GroupScheme.unipotentTorusBorelsToAllBorels (Langlands.GroupScheme.Absolute.UnipotentTorusBorelsToAllBorelsProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverProof) > Langlands.GroupScheme.flagInvariantAffineOpenCover_of_prerequisites (Langlands.GroupScheme.Absolute.FlagInvariantAffineOpenCoverReduction) > Langlands.GroupScheme.exists_invariantAffineOpen_of_dualLines (Langlands.GroupScheme.FlagDualLineNeighbourhood) > Langlands.GroupScheme.ProjectiveOrbit.isClosedImmersion_quotientOrbitMap (Langlands.GroupScheme.ProjectiveQuotientEmbedding) > Langlands.GroupScheme.ProjectiveOrbit.mono_quotientOrbitMap > Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotient.exists_scheme_quotient_of_map_kernel (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientEmbedding) > Langlands.AlgebraicGeometry.AlgebraicSpace.smoothRelationQuotient (Langlands.AlgebraicGeometry.AlgebraicSpace.SmoothRelationQuotientProof) > Langlands.AlgebraicGeometry.etaleEquivalenceRelationAlgebraicSpaceQuotient (Langlands.AlgebraicGeometry.EtaleEquivalenceRelationAlgebraicSpaceQuotientProof) > Langlands.AlgebraicGeometry.LocallyQuasiFiniteDescent.fppfSeparatedLocallyQuasiFiniteDescent (Langlands.AlgebraicGeometry.Descent.LocallyQuasiFiniteDescent.Proof) > Langlands.AlgebraicGeometry.AlgebraicSpace.openChartGluing (Langlands.AlgebraicGeometry.AlgebraicSpace.OpenChartGluingProof) > Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing.exists_representation (Langlands.AlgebraicGeometry.AlgebraicSpace.SliceOpenGluing)"
+          },
+          "scope": "Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_module": "Langlands.LocalFactor.FML.Valuation",
+          "local_files": [
+            "Langlands/LocalFactor/FML/Valuation.lean",
+            "Langlands/LocalFactor/FML/Valuation.md"
+          ],
+          "used_by": [
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+          ],
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "epsilon_FML of Fukuhiro Ueda (https://github.com/fukubillueda-web/epsilon_FML), a Lean formalization of Langlands's First Main Lemma for local epsilon factors",
+          "upstream_commit": "0b4159be50e1bd45ddff1de4280399576a3e2024",
+          "upstream_files": [
+            "LanglandsFirstMainLemma/LocalField/Valuation.lean, lines 20-55, 71-142, 183-209 and 328-335 (SHA-256 d1d40703fde462c5e1023e8aff759ab1956b8111ce1272e8f5c994511a857522)",
+            "LanglandsFirstMainLemma/LocalField/Lattices.lean, lines 67-88 (SHA-256 ff37ebdfbdf904bbcf7d1b0fc0156abe7ca53bc14a63234f23052baf4e063e70)",
+            "LanglandsFirstMainLemma/LocalField/UnitFiltration.lean, lines 19-24 and 67-94 (SHA-256 9421870db84fc04026fa9e90fbdb4c3c94385c14f78c25b9e655ed2ebc79f019)"
+          ],
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "fukubillueda-web--epsilon_FML/source/LICENSE in the registered source external-lean-reuse-snapshots-2026-10-21"
+          ],
+          "adaptation": "The Lean header and page cite the commit and the Apache License 2.0. The port changes the namespace, makes the universe explicit, exposes the normalized multiplicative valuation, combines the needed definitions of the three upstream files, replaces the umbrella Mathlib import by three targeted imports, updates deprecated names and gives new direct proofs of the subgroup constructors. The page links a LICENSE file in its own directory, but Langlands/LocalFactor/FML/ holds no LICENSE file at Library commit 40c613df; the upstream licence text is the LICENSE of the registered snapshot, and the snapshot has no NOTICE file.",
+          "use": "Transitive dependency only: no module of the row imports it; within the union of the closures only Langlands.LocalField.ResidueNormalization imports it. The other declarations of the row (Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement and Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement) reach none of the code of this entry.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted": "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedProof) > Langlands.Geometry.Building.henselianAdapted (Langlands.Geometry.Building.Admissible.HenselianAdaptedProof) > Langlands.Geometry.Building.closestPointAdapted (Langlands.Geometry.Building.Admissible.ClosestPointProof) > Langlands.Geometry.Building.MaximalUnramified.exists_order_eq_one (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.baseUniformizerUnit > Langlands.GroupScheme.SplitTorusValuation.uniformizerUnit (Langlands.Geometry.Building.SplitTorusValuation) > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence": "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceProof) > Langlands.Geometry.Building.exists_absolutelySpecial_adaptedPair [private] > Langlands.Geometry.Building.galoisScalarExtension (Langlands.Geometry.Building.Admissible.ScalarExtensionProof) > Langlands.Geometry.Building.MaximalUnramified.exists_order_eq_one (Langlands.Geometry.Building.MaximalUnramifiedUniformizer) > Langlands.Geometry.Building.MaximalUnramified.baseUniformizerUnit > Langlands.GroupScheme.SplitTorusValuation.uniformizerUnit (Langlands.Geometry.Building.SplitTorusValuation) > Langlands.LocalField.uniformizer (Langlands.LocalField.ResidueNormalization) > Langlands.FML.ord (Langlands.LocalFactor.FML.Valuation)"
+          },
+          "scope": "Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_modules": {
+            "Langlands.GroupScheme.Absolute.RationalPointClosureProof": {
+              "page": "Contains a verbatim copy, under the same name in namespace Langlands.GroupScheme.RationalPointClosure, of the private Mathlib lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed of Mathlib/AlgebraicGeometry/Group/Smooth.lean (Andrew Yang, Apache 2.0); its page calls this copy the only external code of the module.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothProof": {
+              "page": "Its Lean header reads 'Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Adapted from Mathlib's group-scheme smoothness proof.'; its page states that the proof adapts the same private lemma at Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435, replacing the translation automorphisms of a group object by an explicit transitivity hypothesis.",
+              "mathlib_source": "AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed (private), Mathlib/AlgebraicGeometry/Group/Smooth.lean, cited at Mathlib commit 5ed29652; lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Rational.CharacterLatticeAlgebra": {
+              "page": "Its page states that the proof of linearIndepOn_of_comul is an adapted copy of Mathlib's linearIndepOn_isGroupLikeElem.",
+              "mathlib_source": "linearIndepOn_isGroupLikeElem, Mathlib/RingTheory/Coalgebra/GroupLike.lean, line 103 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.TensorRetractionKernelFGProof": {
+              "page": "Its page states that the proof adapts the proof of Mathlib's KaehlerDifferential.ideal_fg in Mathlib/RingTheory/Kaehler/Basic.lean from S ⊗[R] S to S ⊗[R] T.",
+              "mathlib_source": "KaehlerDifferential.ideal_fg, Mathlib/RingTheory/Kaehler/Basic.lean, line 436 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.ProjectiveSpace.Structure": {
+              "page": "Its page states that the module adapts the theorem of Mathlib's ProjectiveSpectrum/Proper.lean to the Library's finite polynomial construction of projective space.",
+              "mathlib_source": "Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.lean (the page names the file, not a declaration)"
+            },
+            "Langlands.AlgebraicGeometry.SchemeEtaleLocus": {
+              "page": "Its page states that the construction and proofs adapt Mathlib's scheme smooth-locus argument to Mathlib's ring étale locus.",
+              "mathlib_source": "the smooth locus AlgebraicGeometry.Scheme.Hom.smoothLocus (line 300) and the lemmas declared at lines 291-320 of Mathlib/AlgebraicGeometry/Morphisms/Smooth.lean at Mathlib commit 56a00585 (the page names the argument, not a declaration)"
+            },
+            "Langlands.GroupScheme.Lie.SmoothOpenSubgroup": {
+              "page": "Its page states that the proof adapts the argument in Mathlib's AlgebraicGeometry.Group.Smooth to a group that is not assumed reduced.",
+              "mathlib_source": "the module Mathlib.AlgebraicGeometry.Group.Smooth, whose argument is the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, lines 39-61 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.SmoothAlgebraDifferentialSliceProof": {
+              "page": "Its page states that the argument of exists_notMem_basis_kaehlerDifferential, which extends a prescribed basis of differentials at a prime to a principal open neighbourhood, 'follows Mathlib's proof of Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, retaining the prescribed functions instead of choosing new ones'.",
+              "mathlib_source": "Algebra.IsSmoothAt.exists_notMem_isStandardSmooth, Mathlib/RingTheory/Smooth/StandardSmoothOfFree.lean, lines 104-150 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Dynamic.Uniqueness": {
+              "page": "Its page states that the proof of ext_of_isSchemeTheoreticallyDominant 'follows the structure of Mathlib's ext_of_isDominant_of_isSeparated', which needs a reduced source and a dominant morphism: both construct the equalizer over the base and cancel its inclusion, and the Library proves that this inclusion is an isomorphism because its ideal sheaf is zero, using scheme-theoretic dominance.",
+              "mathlib_source": "AlgebraicGeometry.ext_of_isDominant_of_isSeparated, Mathlib/AlgebraicGeometry/Morphisms/Separated.lean, lines 285-307 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.SplitExistence.IntegralBase": {
+              "page": "Its page states that the proof 'follows Mathlib's BaseExists file (Mathlib commit 5ed29652)' and 'replaces each step that uses a field with an integral argument': in baseOf_root_subset_baseOf_coroot, where 'Mathlib's argument divides' by the root lengths, the Library multiplies instead; baseOf_root_eq_baseOf_coroot and nonempty_base_int are called the integral versions of RootPairing.baseOf_root_eq_baseOf_coroot and RootPairing.nonempty_base.",
+              "mathlib_source": "RootPairing.baseOf_root_eq_baseOf_coroot_aux (private) and RootPairing.baseOf_root_eq_baseOf_coroot, Mathlib/LinearAlgebra/RootSystem/BaseExists.lean, lines 199-267 and 269-275 at Mathlib commit 56a00585, and RootPairing.nonempty_base, line 322 of that file; the page cites the file at Mathlib commit 5ed29652"
+            },
+            "Langlands.GroupScheme.Reductive.DominantMultipleExterior": {
+              "page": "Its page states that the off-diagonal case of Chevalley.exteriorGL_diagonal, where an element of one index set outside the other gives a zero column of the minor, 'follows the pattern of Mathlib's ιMultiDual_apply_nondiag'.",
+              "mathlib_source": "exteriorPower.ιMultiDual_apply_nondiag, Mathlib/LinearAlgebra/ExteriorPower/Basis.lean, lines 69-81 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentialsUniversalProof": {
+              "page": "Its page states that the proof 'follows the reduction to the identity-functor case outlined in the header of Mathlib's Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean and reuses Mathlib's DifferentialsConstruction.isUniversal''.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585, which outlines the reduction and leaves the general case as a TODO, and DifferentialsConstruction.isUniversal', line 216 of that file, which the proof applies"
+            },
+            "Langlands.AlgebraicGeometry.PresheafRelativeDifferentials": {
+              "page": "Its page states that 'the reduction to the identity-functor case is the one proposed in the header of Mathlib's file', and that the module uses the subrings pullbackSubring φ Y of R.obj Y instead of the left Kan extension of the source presheaf.",
+              "mathlib_source": "the module docstring of Mathlib/Algebra/Category/ModuleCat/Differentials/Presheaf.lean, lines 26-36 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.ReducedSubgroup": {
+              "page": "Its page states that the proof of point_comp_mulRight, that right translation by x⁻¹y sends the point x of a group object to y, 'is Mathlib's computation in AlgebraicGeometry/Group/Smooth.lean'.",
+              "mathlib_source": "the step hα of the private lemma AlgebraicGeometry.smooth_of_grpObj_of_isAlgClosed, Mathlib/AlgebraicGeometry/Group/Smooth.lean, lines 51-56 at Mathlib commit 56a00585"
+            },
+            "Langlands.AbelianScheme.RelativeHomNeronExtension": {
+              "page": "Its page calls the proof of isMonHom_of_map 'the argument of Mathlib's Functor.FullyFaithful.isMonHom_preimage': the images under the monoidal functor of both sides of each monoid-morphism equation agree, and injectivity of the functor on the relevant morphisms concludes.",
+              "mathlib_source": "CategoryTheory.Functor.FullyFaithful.isMonHom_preimage, Mathlib/CategoryTheory/Monoidal/Mon.lean, lines 955-961 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged": {
+              "page": "Its page states that the proof of ev_inv_ofConv 'repeats Mathlib's argument that convolution inverses are given by the antipode'.",
+              "mathlib_source": "the field inv_mul_cancel of the instance AlgHom.convGroup, Mathlib/RingTheory/HopfAlgebra/Convolution.lean, lines 169-183 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.IntegralModel.Smoothening.Hopf": {
+              "page": "Its page states that each bialgebra axiom of instBialgebra, after composition with the inclusion, reduces to the corresponding axiom of the ambient Hopf algebra 'through the coassoc_simps simp set, as in Mathlib's Mathlib/RingTheory/Bialgebra/Quotient.lean'.",
+              "mathlib_source": "the Bialgebra instance on A ⧸ I, Mathlib/RingTheory/Bialgebra/Quotient.lean, lines 58-64 at Mathlib commit 56a00585"
+            },
+            "Langlands.GroupScheme.Lie.SubgroupEqualityAlgebra": {
+              "page": "Its page states that exists_mem_mul_eq_self_of_le_pow obtains P ≤ m • P from the Artin–Rees lemma 'as in Mathlib's proof of the Krull intersection theorem' and then applies Nakayama's lemma; the page also says that its lemmas use Mathlib's APIs directly and are not quoted from a particular source.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.Algebra.GradedAugmentedVanishing": {
+              "page": "Its page states that step 3 of the main proof, which finds one r in m with r n = n for every n in the intersection of the powers of m, 'repeats the proof of the forward direction of Mathlib's Ideal.mem_iInf_smul_pow_eq_bot_iff', whose statement lets r depend on the element.",
+              "mathlib_source": "the forward direction of the proof of Ideal.mem_iInf_smul_pow_eq_bot_iff, Mathlib/RingTheory/Filtration.lean, lines 393-406 at Mathlib commit 56a00585"
+            },
+            "Langlands.AlgebraicGeometry.PointTopology.CompleteHenselianValuedField": {
+              "page": "Its page states that the construction of toAlgebraNorm 'is the one in Mathlib's spectralNorm_unique_field_norm_ext', and that the proof of algebraNorm_eq 'is Mathlib's proof of spectralNorm_unique, with the spectral norm replaced by an arbitrary power-multiplicative norm'.",
+              "mathlib_source": "spectralNorm_unique_field_norm_ext, Mathlib/Analysis/Normed/Unbundled/SpectralNorm.lean, lines 706-720 at Mathlib commit 56a00585; at that commit spectralNorm_unique (lines 699-701 of the same file) applies IsPowMul.unique, Mathlib/Analysis/Normed/Unbundled/IsPowMulUnique.lean, lines 52-60, which proves that two power-multiplicative algebra norms over a complete field are equal"
+            }
+          },
+          "local_files": "The .lean file and paired .md of each listed module, at the path given by its module name.",
+          "used_by": [
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+          ],
+          "modules_reached_per_declaration": {
+            "all 20": [
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+            ],
+            "16: all except Langlands.AbelianScheme.RelativeHomNeronExtension, Langlands.GroupScheme.IntegralModel.FiniteIndexEnlargement.Enlarged, Langlands.GroupScheme.IntegralModel.Smoothening.Hopf and Langlands.AlgebraicGeometry.PointTopology.CompleteHenselianValuedField": [
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "Mathlib (https://github.com/leanprover-community/mathlib4), the Lean library on which the Library is built",
+          "upstream_commit": "The pages of ClosedPointHomogeneousSmoothProof and IntegralBase (as 5ed29652, for the BaseExists file) cite Mathlib commit 5ed2965256430c3649e86755f9576b54eca72435; the other pages name a Mathlib file, declaration or argument without a commit. Library commit 40c613df pins Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679 (lean-environment.lock.json), and the line numbers in the mathlib_source fields refer to that commit.",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/Mathlib/LICENSE"
+          ],
+          "adaptation": "Three listed modules state that they contain copied or adapted Mathlib Lean text: RationalPointClosureProof (a verbatim copy of a private lemma), ClosedPointHomogeneousSmoothProof (an adaptation of the same lemma, with Andrew Yang's copyright line and the Apache 2.0 notice in its Lean header) and CharacterLatticeAlgebra (an adapted copy). For each of the other seventeen, the page states that a proof, construction or reduction adapts, follows, repeats or is a Mathlib proof, argument, computation, pattern or outlined route; the Lean files of these seventeen modules carry no copyright or licence notice. For each module, local_modules quotes the page and mathlib_source names the Mathlib declaration or file.",
+          "use": "Transitive dependency only: none of the listed modules is a module of the row. The full closures include Mathlib constants; the filtered module inventory excludes Mathlib modules, Mathlib being the pinned dependency of the Library, and this entry records Mathlib-derived text inside the reached Library modules.",
+          "scope": "Not listed: Langlands.GroupScheme.IntegralModel.Smoothening.Smoothness, which applies the copy in RationalPointClosureProof; Langlands.AlgebraicGeometry.ClosedPointHomogeneousSmoothStatement, whose page says that its formulation extracts the geometric argument of the same private lemma (the module states a proposition and contains no proof); Langlands.Algebra.TensorRetractionKernelFGStatement, whose page says that it generalizes KaehlerDifferential.ideal_fg and that its informal argument follows the pattern of that Mathlib proof (the module states a proposition and contains no proof); Langlands.GroupScheme.PseudoCompleteDomination, whose page says that one helper sets the option backward.isDefEq.respectTransparency false as Mathlib/AlgebraicGeometry/Stalk.lean does; and modules whose pages say only that they apply or take a fact from named Mathlib declarations. Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
+        },
+        {
+          "local_modules": [
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibreImageClopen",
+            "WeilConjectures.AlgebraicGeometry.IntegralClosureFiniteFibrePartLocalization",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorImageOpen",
+            "WeilConjectures.AlgebraicGeometry.QuotientFirstFactorIso",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLeadingCoeff",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyLocalCharpoly",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMonic",
+            "WeilConjectures.LinearAlgebra.IdempotentCharpolyMulComplement",
+            "WeilConjectures.LinearAlgebra.IdempotentImageBaseChange",
+            "WeilConjectures.Mathlib.RingTheory.Henselian",
+            "WeilConjectures.Mathlib.RingTheory.Idempotents",
+            "WeilConjectures.RingTheory.AdjoinRootCRTLiftBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTMatrix",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlock",
+            "WeilConjectures.RingTheory.AdjoinRootCRTRootBlockAux",
+            "WeilConjectures.RingTheory.AdjoinRootIdempotentCharpolyMap",
+            "WeilConjectures.RingTheory.EtaleLiftCoprimeFactorization",
+            "WeilConjectures.RingTheory.EtaleMakeTensorPairCoprime",
+            "WeilConjectures.RingTheory.EtaleRetractionFiniteProductLocal",
+            "WeilConjectures.RingTheory.EtaleSectionCore",
+            "WeilConjectures.RingTheory.EtaleSectionIdempotentSplitting",
+            "WeilConjectures.RingTheory.EtaleSectionLiftingOfGabberRoots",
+            "WeilConjectures.RingTheory.EtaleSectionLocalization",
+            "WeilConjectures.RingTheory.EtaleSectionNeighbourhoodRefinement",
+            "WeilConjectures.RingTheory.FiniteGabberFlatSplit",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomial",
+            "WeilConjectures.RingTheory.FiniteGabberPolynomialRelation",
+            "WeilConjectures.RingTheory.FiniteGabberSectionModel",
+            "WeilConjectures.RingTheory.FiniteGabberUpstairsRelation",
+            "WeilConjectures.RingTheory.FiniteIdempotentFactorTransfer",
+            "WeilConjectures.RingTheory.FiniteIntegralAwayApproximation",
+            "WeilConjectures.RingTheory.FiniteLocalHenselian",
+            "WeilConjectures.RingTheory.FiniteProjectivePrimeLocalFree",
+            "WeilConjectures.RingTheory.FiniteProjectiveStandardFreeCover",
+            "WeilConjectures.RingTheory.FiniteQuotientComponentQuasiFinite",
+            "WeilConjectures.RingTheory.FiniteTensorFactorLocalization",
+            "WeilConjectures.RingTheory.GabberIntegralSectionFactor",
+            "WeilConjectures.RingTheory.HenselianEtaleRetraction",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionExistence",
+            "WeilConjectures.RingTheory.HenselianEtaleRetractionUniqueness",
+            "WeilConjectures.RingTheory.HenselianIntegralIdempotentLifting",
+            "WeilConjectures.RingTheory.HenselianLocalRootLifting",
+            "WeilConjectures.RingTheory.HenselianOfEtaleSectionLifting",
+            "WeilConjectures.RingTheory.IdempotentsDeterminedModuloRadical",
+            "WeilConjectures.RingTheory.IntegralClosureFiniteFibre",
+            "WeilConjectures.RingTheory.IntegralIdempotentAnnihilatingPolynomial",
+            "WeilConjectures.RingTheory.LiftIdempotentUpstairs",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtale",
+            "WeilConjectures.RingTheory.LiftMonicCoprimeFactorizationEtaleCore",
+            "WeilConjectures.RingTheory.MonicFactorizationOfIdempotent",
+            "WeilConjectures.RingTheory.QuasiFiniteAtPrime",
+            "WeilConjectures.RingTheory.QuotientSectionFactorTransfer",
+            "WeilConjectures.RingTheory.RootLiftingEtaleRetraction",
+            "WeilConjectures.RingTheory.SeparateImageClosedFromClosed",
+            "WeilConjectures.RingTheory.ZariskiPairFlatIntegralIsomorphism",
+            "WeilConjectures.RingTheory.ZariskiPairRankOnePropagation"
+          ],
+          "local_files": "Not in the Library tree: the Lean files of the package at the path given by each module name under the root WeilConjectures of the pinned weil-conjectures sources (notes/library/roots-and-import-rule.md places them in external/weil-conjectures/); the modules have no pages.",
+          "used_by": [
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+          ],
+          "modules_reached_per_declaration": {
+            "all 57": [
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement",
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted",
+              "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement",
+              "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence"
+            ]
+          },
+          "checked_at_library_commit": "40c613df847a417cc7e01b86fd5bcbbc81e806f1",
+          "project": "weil-conjectures (https://github.com/formal-arithmetic-geometry/weil-conjectures), the Lean library pinned by lean-environment.lock.json as the vendored package weil-conjectures with the root WeilConjectures",
+          "upstream_commit": "a25955cde4f85f67bef3149a6efc3efe20c22132",
+          "licence": "Apache License 2.0",
+          "licence_files": [
+            "licenses/WeilConjectures/LICENSE"
+          ],
+          "adaptation": "None. notes/library/roots-and-import-rule.md describes the package as the Lean library weil-conjectures, whole and unchanged, at the pinned commit, compiled with the options of the library's own lakefile. The Lean files of the listed modules contain no occurrence of the word sorry, and the axiom report of every declaration listed in used_by is propext, Classical.choice and Quot.sound.",
+          "use": "Transitive dependency only: no module of the row imports a listed module. Within the union of the closures only Langlands.Geometry.Building.HenselianExtensionValuation imports the package, namely WeilConjectures.RingTheory.FiniteLocalHenselian; the other listed modules are imported by it, directly or through other modules of the package. WeilConjectures.RingTheory.FiniteLocalHenselian carries the copyright line of Bin Wu and the Apache 2.0 notice and names Stacks Project, Tag 04GH, part (2), as its source. The theorem henselianExtensionValuation_henselian in Langlands.Geometry.Building.HenselianExtensionValuation proves that the valuation ring of the integer-normalized prolonged valuation of a finite separable extension of a Henselian discretely valued field is Henselian. It applies HenselianLocalRing.finite_local_henselian in WeilConjectures.RingTheory.FiniteLocalHenselian, which proves that a finite local algebra over a Henselian local ring is Henselian. Each declaration listed in used_by has constants of all listed modules in its closure; dependency_chains gives a shortest chain for each, ending with these two theorems. At Library commit 40c613df, 682 Lean files under Langlands/ import modules of WeilConjectures, including Langlands.Geometry.Building.HenselianExtensionValuation. This corrects the import description in the root inventory of notes/library/roots-and-import-rule.md. Its bridge table lists no directory for WeilConjectures. The page of Langlands.Geometry.Building.HenselianExtensionValuation states the Henselian property without naming the package.",
+          "dependency_chains": {
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement": "Langlands.Geometry.Building.HenselianAbsolutelySpecialAdaptedStatement (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted": "Langlands.Geometry.Building.henselianAbsolutelySpecialAdapted (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialAdaptedProof) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement": "Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)",
+            "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence": "Langlands.Geometry.Building.henselianAbsolutelySpecialExistence (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceProof) > Langlands.Geometry.Building.HenselianAbsolutelySpecialExistenceStatement (Langlands.Geometry.Building.Admissible.HenselianAbsolutelySpecialExistenceStatement) > Langlands.Geometry.Building.quasiSplitScalarExtensions (Langlands.Geometry.Building.QuasiSplitScalarExtensionFamily) > Langlands.Geometry.Building.quasiSplitFiniteSeparableExtension (Langlands.Geometry.Building.QuasiSplitFiniteSeparableExtension) > Langlands.Geometry.Building.henselianExtensionValuation_henselian (Langlands.Geometry.Building.HenselianExtensionValuation) > HenselianLocalRing.finite_local_henselian (WeilConjectures.RingTheory.FiniteLocalHenselian)"
+          },
+          "scope": "Method and union: as stated in the scope of the seventh entry of this field, the first entry for the declarations audited against Library commit 40c613df."
         }
       ]
     }
@@ -21423,6 +25777,40 @@ the given Galois splitting field. Definition 7.11.1(2) tests every
 finite separable extension. Its identity case and its case for
 \(\ell\), via the comparison with the finite Galois map, supply the
 two premises and give the source-form assertion over \(K\).
+
+At Library commit `40c613df` the rows Construction 6.1.17 to Fact
+6.5.1, Section 7.9.2, Definition 7.11.1(2), Proposition 7.11.4 and
+Proposition 14.8.4 record the Lean form of this program. The quasi-split
+apartment theorems use supplied integer-valued building data over a field
+with a surjective discrete valuation and Henselian valuation ring. The unadjusted Chevalley point
+of a Galois-compatible pinning is defined by the descent of
+Construction 6.1.21. The Library proves its values in
+Chevalley–Steinberg coordinates (Construction 6.1.17), the adjustment
+and jump sets of Construction 6.1.18 and Fact 6.5.1, the specialness
+of the unadjusted and adjusted points (Proposition 6.4.11), the
+adjoint-torus criterion of Proposition 6.1.22 and the lattice of
+Lemma 6.4.10. It proves Lemma 2.9.14 for the weak Chevalley system of a
+pinning over the base field; the Construction 6.1.17 row records an
+example over a quadratic extension where the printed generality fails.
+For every finite separable extension and compatible building data the
+Library constructs the §7.9.2 embedding from a pinning and closed
+centralizer inclusion, with the target split torus the largest split
+subtorus of the base-changed pinning torus. It compares choices through a
+target torus isomorphism intertwining the inclusions. The Library proves
+the finite Galois fixed-apartment equality. For a finite Galois
+extension splitting a maximal torus containing the source split torus,
+the pinning map followed by the compatible target building comparison
+is the unique map satisfying `IsGaloisScalarExtension`. Absolute
+specialness is defined for a supplied family of embeddings. For
+quasi-split groups and the pinning family the Library proves the
+equivalences and the existence assertion of Proposition 7.11.4, without
+a perfect residue field, the compatibility of that family with the
+unramified-descent construction of §7.11 for the supplied pinning towers,
+descent charts and upper target comparison, and
+over \(K=F^{\mathrm{ur}}\) the source form of Proposition 14.8.4 with an
+absolutely special source point. The printed proof of (2) ⇒ (3) in
+Proposition 7.11.4 takes the element with the opposite sign to Lemma
+6.1.26(1); its inverse moves the Chevalley point to the given point.
 
 The companion supplement details the pinning, adjusted jumps,
 scalar-extension comparison and unramified descent used in the

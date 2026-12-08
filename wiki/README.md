@@ -87,7 +87,7 @@ results are its Lean declarations.
 
 - [Group-scheme ledger: milestones and algebraic interfaces](../notes/group-schemes/ledger-milestones-interfaces.md) — Index of the eight group-scheme family ledgers: the declarations and status behind the first milestone (`GL_n` and the Deligne torus with finite separable Weil restriction), the field layer (rational structure theorems and the proved relative roots and minimal parabolics of the non-split unitary group `U(1,1)`), the exported algebraic interfaces, the verified field proofs and the integral realization with one full root datum on all field fibres, and the remaining limitations.
 
-- [KP Bruhat–Tits source ledger](../notes/bruhat-tits/kp-source-ledger.md) — Source and Lean declaration map for the descended building certificate, depth-zero reduction, congruence–Lie maps and related comparison statements.
+- [KP Bruhat–Tits source ledger](../notes/bruhat-tits/kp-source-ledger.md) — Source and Lean declaration map for the descended building certificate, Chevalley points, scalar extension, absolute specialness, depth-zero reduction and Moy–Prasad congruence–Lie comparisons.
 
 - [KP Bundle F scalar extension and absolutely special points](../notes/bruhat-tits/kp-bundle-f-scalar-extension.md) — Roadmap for Chevalley origins, finite separable scalar extension, absolute specialness and the closest-point construction of adapted pairs.
 

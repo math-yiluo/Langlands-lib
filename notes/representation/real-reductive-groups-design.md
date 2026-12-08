@@ -27,7 +27,7 @@ describes the directory `Langlands/Representation/RealReductive/` and names the 
 `HarrisPacketSummandCohomologyStatement`, `IsPacketMember`,
 `Langlands.Archimedean.Kostant.IsProductHighestWeightVectorFor`,
 `harrisPacketUnitaryPairInclusion` and `harrisUnitaryCompactLie` as checked at Library
-commit `01946711ddd87d49aff15e8ce591833a40530b63`. Fifth, §5.7 and
+commit `40c613df847a417cc7e01b86fd5bcbbc81e806f1`. Fifth, §5.7 and
 B12.7 name the modules `Langlands.Shimura.PEL.HarrisCommonBasicTraceExpansion`,
 `Langlands.Shimura.PEL.HarrisBasicTraceTestRestriction`,
 `Langlands.Shimura.PEL.HarrisBasicTraceExpansionReduction`,
@@ -2471,19 +2471,57 @@ on `G` and on `G⁰` agree.
   (the case of S10.2 (ii), with `F = ξ^∨`) and `ν` is the `Φ⁺`-highest weight of `F`,
   then `λ = ν + ρ`, and the lowest weight `ν + 2ρ_n` is the weight of
   `Λ^{q₀}𝔭_ℂ ⊗ F` that Borel–Wallach match against it in the proof of II.5.3 (b).
-  *Reduction to the source.* For connected `⁰G` with compact centre the proof of II.5.4,
-  p. 41, writes `⁰G = M'S` with `M'` semisimple and `S` a central torus, and a discrete
-  series as a character of `S` times a discrete series of `M'`; the roots, `ρ` and `ρ_k`
-  vanish on the Lie algebra of `S`. The connected semisimple group `M'` has finite
-  centre and a compact Cartan subgroup, the setting of II.5.1–5.2, where Borel–Wallach
-  pass to the real form `G₀` of the simply connected group with the same Lie algebra.
-  Being linear, `M'` is the identity component of the real points of its Zariski
-  closure, hence a quotient of `G₀` by a finite central subgroup, and its discrete
-  series are discrete series of `G₀`.
+  *Reduction to the source.* For connected `⁰G` with compact centre, the proof of
+  II.5.4, p. 41, writes `⁰G = M'S` with `M'` semisimple and `S` a central torus.
+  The connected linear group `M'` has finite centre and a compact Cartan subgroup.
+  As in II.5.1–5.2, take the finite central cover `G₀ → M'` from the real form
+  of the simply connected complex group. On the compact Cartan of `G₀`, `ρ` is
+  integral because it is the sum of the fundamental weights of the complex root
+  system. Pullback along `G₀ × S → ⁰G` preserves irreducibility by surjectivity
+  and square integrability because Haar measure pushes forward to a constant
+  multiple of Haar measure under this finite cover. The pullback is `π₀ ⊗ χ_S`,
+  where `χ_S` is the scalar character of `S` and `π₀` is an irreducible discrete
+  series of `G₀`. Square integrability of `π₀` follows by integrating the squared
+  coefficients over the compact factor `S`, on which `|χ_S| = 1`.
   Inputs: D4.1, D4.3, D7.1, S1.4, D1.8, S6.5, S6.1′. Borel–Wallach 2000, II.5.1–5.2,
   printed p. 40, state both clauses and credit Schmid 1975 and Wallach 1976. They also
   cite Hecht–Schmid's proof of Blattner's formula.
-  *Proof in the literature.* Wallach 1988, Proposition 6.5.4, printed pp. 192–193, and
+  *Proof in the literature.* Let `λ₀` be the restriction of `λ` to the
+  semisimple compact Cartan on the cover. The finite central cover identifies
+  the root systems and compact Weyl groups. In the discrete-series character
+  formula on the regular compact Cartan, the numerator has exponents `wλ`
+  for `w` in the compact Weyl group. Pullback and removal of the scalar
+  character `χ_S` give the exponents `wλ₀` for `π₀`. Thus the Harish-Chandra
+  parameter of `π₀` is `λ₀` up to the compact Weyl group, with the positive
+  system `Φ⁺` determined by that representative. This identifies the
+  parameter of the representation in Wallach 1976, Theorem 4.1, p. 98.
+
+  The shifted lattice gives torus integrality of `λ₀ − ρ`. Since `ρ` is
+  integral on `G₀`, `λ₀` satisfies Wallach's coroot integrality condition,
+  and it is regular. Theorems 1.1 and 4.5, pp. 82 and 100, identify the
+  compact-finite module of `π₀` with the Enright–Varadarajan quotient
+  `D_{Φ⁺, λ₀ + ρ_n − ρ_k}` for every such parameter.
+  Its indexing weight `λ₀ + ρ_n − ρ_k = (λ₀ − ρ) + 2ρ_n` is torus
+  integral, since `2ρ_n` is a sum of roots. It is compact dominant because
+  `λ₀` and `ρ` each pair to at least one on the compact simple coroots,
+  and `ρ_k` pairs to one. The quotient inherits the compact multiplicity
+  properties (2)–(3) of the introduction, p. 81. Its indexing compact type
+  occurs once, and each occurring highest weight is the indexing weight
+  plus a sum of roots in `Φ⁺`. These are (a) and (b) on `G₀`, since
+  `ρ_n − ρ_k = ρ − 2ρ_k`.
+
+  Let `K₀` be the maximal compact of `G₀` over `K ∩ M'`. Tensor each occurring
+  compact type of `π₀` with `χ_S`. These types descend along `K₀ × S → K`
+  because the finite central kernel acts trivially on the pulled-back
+  representation. Surjectivity identifies the intertwining spaces before and
+  after descent, so the multiplicities agree. The differential of `χ_S`
+  restores the central part of each highest weight and of `λ`. The roots
+  vanish on `Lie(S)`, so the multiplicity-one and root-sum formulas give (a)
+  and (b) for `⁰G`.
+  The source is `wallach-1976-enright-varadarajan-modules` in the shared literature.
+  [Wallach 1976](https://www.numdam.org/articles/10.24033/asens.1304/).
+
+  *Proof using Blattner's formula.* Wallach 1988, Proposition 6.5.4, printed pp. 192–193, and
   §6.7.6, pp. 200–201, prove the lowest type's multiplicity and compute the other
   multiplicities for the constructed discrete series. In the notation of S6.6, a
   nonzero multiplicity at highest weight `γ` requires a nonzero summand in the
@@ -2520,7 +2558,7 @@ on `G` and on `G⁰` agree.
   vector of `S` of weight `μ` annihilated by the compact root vectors positive on `c`
   has `μ − ν − 2ρ_n(c)` in `ℕΦ⁺(c)`, the monoid of sums of roots positive on `c`.
 
-  Between S6.6 and the product statement is the one-place
+  The proposed one-place proposition between S6.6 and the product statement is
   `HarrisDistinguishedDiscreteSeriesLowestKTypeStatement` for the
   `(𝔤𝔩_n(ℂ), U(n − 1) × U(1))`-factor of `S` at the distinguished place. Take a
   continuous irreducible admissible unitary representation of `U(n − 1, 1)` with
@@ -2535,9 +2573,12 @@ on `G` and on `G⁰` agree.
   bridge from S6.6, choose `c` with the strict order of the coordinates of the
   regular Harish-Chandra parameter `λ`. Then `λ = ν + ρ`, where `ρ` is half the sum
   of these positive roots. The bridge uses D4.1 and D4.3 for admissibility and the
-  Harish-Chandra module, D7.1 and S1.9 for square integrability on the
-  multiplier-one group, S6.1′ for `λ`, and the `U(p,q)` instance of §4
-  for the diagonal Cartan and its compact root spaces.
+  Harish-Chandra module, S6.1′ for `λ`, and the `U(p,q)` instance of §4
+  for the diagonal Cartan and its compact root spaces. In the passage from
+  the packet to the product representation, `memLp_harrisSummandAction`
+  transfers square integrability along the open subgroup inclusion
+  `harrisMultiplierOneInclusion` into the norm-one group, with its Haar
+  measure pulled back to the multiplier-one group.
 
   The product reduction uses the realization `harrisSummandAction` on the Hilbert
   closure of `S`. It factors this representation of the multiplier-one group into
@@ -5375,9 +5416,6 @@ Original sources for S6.6 unavailable in the shared literature:
 - W. Schmid, *Some properties of square-integrable representations of semi-simple Lie
   groups*, Ann. of Math. 102 (1975), 535–564 (reference [97] of Borel–Wallach 2000) —
   for S6.6.
-- N. Wallach, *On the Enright–Varadarajan modules, a construction of the discrete
-  series*, Ann. Sci. École Norm. Sup. (4) 9 (1976) (reference [109] of Borel–Wallach
-  2000) — for S6.6.
 - H. Hecht and W. Schmid, *A proof of Blattner's conjecture*, Invent. Math. 31 (1976),
   129–154 (reference [57] of Borel–Wallach 2000) — for S6.6.
 
