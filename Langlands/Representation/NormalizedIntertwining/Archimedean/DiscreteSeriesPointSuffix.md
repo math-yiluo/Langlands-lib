@@ -1,0 +1,7 @@
+# Permutations for extracting a segment suffix
+
+In the inner induction of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)* (1989), Lemma I.8 (ii), pp. 636–637, the suffix of the leading segment is placed in reverse order just after a cut in the original exponent order. `segmentSuffixPosition` encodes this permutation by sorting a tuple of integer keys. The keys increase along the original prefix, decrease along the chosen entries at or after the cut, and increase along the remaining entries. The key ranges distinguish the three classes.
+
+`segmentSuffixTransition_inversion_nonneg` compares two such permutations when the new cut moves to the left of the newly chosen entry and the old cut is to its right. The proof compares the keys of an inverted pair. If the second entry originally preceded the first, the old key inequality forces both entries to be at or after the old cut. Their keys then agree in the old and new tuples, precluding an inversion. The original order of each inverted pair therefore gives the nonnegative real-part inequality for the old permuted parameter whenever the original real parts are weakly decreasing.
+
+`segmentSuffixCut` selects the prefix of exponents at least a given threshold. The two thresholds for adjoining an entry of real exponent \(e\) are \(e+1\) and \(e\). `segmentSuffixStep_inversion_nonneg` applies the transition inequality to these cuts. By `segmentSuffixStep_between`, the original entries between the two cuts have real exponents in \([e,e+1)\), the interval for the exchanges with the enlarged segment on p. 638.

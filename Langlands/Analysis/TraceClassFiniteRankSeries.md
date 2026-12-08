@@ -1,0 +1,5 @@
+# Trace class from finite-rank series
+
+`TraceClassFiniteRankSeriesStatement` concerns an operator-norm sum of bounded operators \(A=\sum_j T_j\) on a complex Hilbert space, with the sum taken over the net of finite partial sums. If every \(T_j\) has finite rank and \(\sum_j\operatorname{rank}(T_j)\|T_j\|\) converges, then \(A\) is trace class in the Hilbert-basis sense of `IsTraceClass`.
+
+The proof `traceClassFiniteRankSeries` uses the left modulus \(M=(AA^*)^{1/2}\). The contractive factorization \(A=MW\) and \(\|A^*x\|=\|Mx\|\) give \(WA^*=M\) by expanding the squared norm of \(Mx-WA^*x\). Taking adjoints gives \(M=AW^*\). For a finite subset of a Hilbert basis, the sum of the diagonal entries of \(AW^*\) is a continuous linear functional of \(A\). Expanding \(T_j\) in an orthonormal basis of its range bounds the corresponding sum by \(\operatorname{rank}(T_j)\|T_j\|\), using Cauchy–Schwarz and Bessel’s inequality for the two coefficient families. Thus a common bound passes to the limit for each finite subset. The modulus has nonnegative real diagonal, so the common bound gives summability of the full diagonal.

@@ -84,7 +84,8 @@ end ChartComparison
 
 variable [MeasurableSpace F] {σ : Equiv.Perm (Fin B.length)}
 
-private theorem inversionChamber_open_nonempty (c : ℝ) :
+/-- Inversion differences with real part greater than `c` define a nonempty open set. -/
+theorem inversionChamber_open_nonempty (c : ℝ) :
     let V : Set (Fin B.length → ℂ) :=
       {t | ∀ ij ∈ permutationInversions B.length σ, c < (t ij.1 - t ij.2).re}
     IsOpen V ∧ V.Nonempty := by
@@ -182,6 +183,18 @@ private theorem normalized_value_ne_zero_of_unnormalized
     ← den_smul_value U hUs, smul_smul] at he
   exact (smul_ne_zero (mul_ne_zero (mul_ne_zero hPs hden) hUs) hne) he.symm
 
+/-- A regular nonzero unnormalized value gives nonvanishing of every regular normalized
+value when the normalizing denominator is nonzero for the block parameters. -/
+theorem normalizedValue_ne_zero_of_unnormalized {s : Fin B.length → ℂ}
+    (hε : ∀ xs ys, Differentiable ℂ (fun z => (S.pairEpsilon xs ys a z : ℂ)))
+    (hden : ∀ ds, IsBlockParameters S π ds → normalizingDenominator S σ ds a s ≠ 0)
+    {U : MeromorphicFamily π (permutedBlocks σ π) id (permutedParameter σ)}
+    (hU : IsUnnormalizedPresentation (S.selfDualMeasure a) σ π U)
+    (hUs : U.IsRegularAt s) (hne : U.value s ≠ 0)
+    (A) (hA : IsNormalizedValue S a σ π s A) : A ≠ 0 := by
+  obtain ⟨P, ⟨ds, U₀, hds, hU₀, h⟩, hPs, rfl⟩ := hA
+  exact normalized_value_ne_zero_of_unnormalized hε hU₀ hU h hPs hUs hne (hden ds hds)
+
 /-- On the strict inversion cone each tempered block family admits a regular unnormalized
 presentation with nonzero value. -/
 def TemperedStrictUnnormalizedNonvanishing (S : ParameterSystem F) : Prop :=
@@ -199,10 +212,10 @@ theorem realTemperedStrictNonvanishing_of_unnormalized
     TemperedStrictNonvanishing realParameterSystem := by
   intro a N B π hπ σ s hs A hA
   obtain ⟨U, hU, hUs, hne⟩ := hU a N B π hπ σ s hs
-  obtain ⟨P, ⟨ds, U₀, hds, hU₀, h⟩, hPs, rfl⟩ := hA
+  refine normalizedValue_ne_zero_of_unnormalized (realPairEpsilon_differentiable a) ?_ hU hUs hne A hA
+  intro ds hds
   have htemp := realBlockParameters_tempered (fun i => (hπ i).1) (fun i => (hπ i).2) hds
-  exact normalized_value_ne_zero_of_unnormalized (realPairEpsilon_differentiable a)
-    hU₀ hU h hPs hUs hne ((realNormalizingFactors_ne_zero_of_tempered σ ds s htemp.2).2 hs a)
+  exact (realNormalizingFactors_ne_zero_of_tempered σ ds s htemp.2).2 hs a
 
 /-- For complex tempered blocks, a regular nonzero unnormalized value on the strict
 inversion cone implies nonvanishing of every regular normalized value there. -/
@@ -211,9 +224,10 @@ theorem complexTemperedStrictNonvanishing_of_unnormalized
     TemperedStrictNonvanishing complexParameterSystem := by
   intro a N B π hπ σ s hs A hA
   obtain ⟨U, hU, hUs, hne⟩ := hU a N B π hπ σ s hs
-  obtain ⟨P, ⟨ds, U₀, hds, hU₀, h⟩, hPs, rfl⟩ := hA
+  refine normalizedValue_ne_zero_of_unnormalized (complexPairEpsilon_differentiable a)
+    ?_ hU hUs hne A hA
+  intro ds hds
   have htemp := complexBlockParameters_tempered (fun i => (hπ i).1) (fun i => (hπ i).2) hds
-  exact normalized_value_ne_zero_of_unnormalized (complexPairEpsilon_differentiable a)
-    hU₀ hU h hPs hUs hne ((complexNormalizingFactors_ne_zero_of_tempered σ ds s htemp.2).2 hs a)
+  exact (complexNormalizingFactors_ne_zero_of_tempered σ ds s htemp.2).2 hs a
 
 end Langlands.NormalizedIntertwining.Archimedean

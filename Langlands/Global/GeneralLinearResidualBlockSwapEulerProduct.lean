@@ -70,30 +70,39 @@ private theorem partialEulerFactor_ne_zero_of_satakeBound {A B : ℝ}
   rw [← hw0, norm_one] at hlt
   exact (lt_irrefl _ hlt)
 
+/-- The partial pair Euler product is nonzero on a right half-plane. -/
+theorem exists_partialEulerProduct_ne_zero :
+    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → partialEulerProduct D D' hD hD' s ≠ 0 := by
+  obtain ⟨A, hA⟩ := exists_hasSatakeBound_presentation T D
+  obtain ⟨B, hB⟩ := exists_hasSatakeBound_presentation T' D'
+  obtain ⟨σ, hσ⟩ := exists_partialEulerFactor_convergence D D' hD hD'
+  refine ⟨max σ (A + B), fun s hs => ?_⟩
+  have hs₀ := lt_of_le_of_lt (le_max_left σ (A + B)) hs
+  have hsum := (hσ s hs₀).1
+  have hfactor (v : {v : FinitePlace F // v ∉ S}) :
+      partialEulerFactor D D' hD hD' v s ≠ 0 :=
+    partialEulerFactor_ne_zero_of_satakeBound D D' hD hD' hA hB
+      (lt_of_le_of_lt (le_max_right σ (A + B)) hs) v
+  have hrewrite (v : {v : FinitePlace F // v ∉ S}) :
+      1 + (partialEulerFactor D D' hD hD' v s - 1) =
+        partialEulerFactor D D' hD hD' v s := by ring
+  have hprod := tprod_one_add_ne_zero_of_summable
+    (fun v => (hrewrite v).symm ▸ hfactor v) hsum
+  simpa only [hrewrite, partialEulerProduct] using hprod
+
 /-- On a right half-plane the product of the local ratios converges to the partial
 pair Euler product ratio, with nonzero denominator. -/
 theorem hasProd_partialBlockSwapScalar :
     ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
       HasProd (fun v => partialEulerFactor D D' hD hD' v s /
         partialEulerFactor D D' hD hD' v (s + 1)) (partialBlockSwapScalar D D' hD hD' s) := by
-  obtain ⟨A, hA⟩ := exists_hasSatakeBound_presentation T D
-  obtain ⟨B, hB⟩ := exists_hasSatakeBound_presentation T' D'
   obtain ⟨σ, hσ⟩ := exists_partialEulerFactor_convergence D D' hD hD'
-  refine ⟨max σ (A + B), fun s hs => ?_⟩
-  have hs₀ := lt_of_le_of_lt (le_max_left σ (A + B)) hs
+  obtain ⟨τ, hτ⟩ := exists_partialEulerProduct_ne_zero D D' hD hD'
+  refine ⟨max σ τ, fun s hs => ?_⟩
+  have hs₀ := lt_of_le_of_lt (le_max_left σ τ) hs
   have hs₁ : s.re < (s + 1).re := by simp [Complex.add_re]
-  obtain ⟨hsum, hprod⟩ := hσ (s + 1) (hs₀.trans hs₁)
-  have hfactor (v : {v : FinitePlace F // v ∉ S}) :
-      partialEulerFactor D D' hD hD' v (s + 1) ≠ 0 :=
-    partialEulerFactor_ne_zero_of_satakeBound D D' hD hD' hA hB
-      ((lt_of_le_of_lt (le_max_right σ (A + B)) hs).trans hs₁) v
-  have hrewrite (v : {v : FinitePlace F // v ∉ S}) :
-      1 + (partialEulerFactor D D' hD hD' v (s + 1) - 1) =
-        partialEulerFactor D D' hD hD' v (s + 1) := by ring
-  have hdenom := tprod_one_add_ne_zero_of_summable
-    (fun v => (hrewrite v).symm ▸ hfactor v) hsum
-  simp_rw [hrewrite] at hdenom
-  exact (hσ s hs₀).2.div₀ hprod hdenom
+  exact (hσ s hs₀).2.div₀ (hσ (s + 1) (hs₀.trans hs₁)).2
+    (hτ (s + 1) (((le_max_right σ τ).trans_lt hs).trans hs₁))
 
 variable {n : ℕ}
 

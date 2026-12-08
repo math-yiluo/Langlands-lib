@@ -16,6 +16,12 @@ Theorem K (printed p. 7).
 
 ## Statement
 
+`DeterminantSlicePseudoCoefficientNormalizationStatement` starts with a
+pseudo-coefficient `f₀` of an irreducible admissible `π` on which the proper
+induced characters vanish (`ProperInducedCharactersVanish`). It gives a
+determinant-slice-normalized pseudo-coefficient of `π` with the same vanishing
+property. Its proof uses the character properties of the compact lift.
+
 `DeterminantSlicePseudoCoefficientReductionStatement.{u, uV}` is the implication
 
 `CuspidalPseudoCoefficientExistenceStatement.{u, uV} →
@@ -44,15 +50,16 @@ and `uV` for the carrier `V` of `π`, the tempered representations in clause (a)
 The module `Langlands.BaseChange.DeterminantSliceEllipticNonvanishing` states the second premise
 and does not prove it; its Markdown explains its origin in HL, II.6.7.
 
-The theorem `determinantSlicePseudoCoefficientReduction` proves the implication. The
-premises are statements in the Library; this module does not prove them.
+The theorem `determinantSlicePseudoCoefficientReduction` applies
+`determinantSlicePseudoCoefficientNormalization` to the pseudo-coefficient
+from the first premise and uses the second premise for orbital nonvanishing.
 
 ## The proof
 
 Write `G = GL_n(F)`, `Z` for its centre, `v` for the normalized valuation of `F`, and
 `O = FML.unitGroup F` for the units of the valuation ring. `L_a h` is the left translate
-`x ↦ h(a⁻¹ x)` (`Hecke.TestFunction.leftTranslate`). Fix `π`, `χ` and `μ`, and let `f₀` be
-given by `CuspidalPseudoCoefficientExistenceStatement`. Only its clauses (a) and (b) are used.
+`x ↦ h(a⁻¹ x)` (`Hecke.TestFunction.leftTranslate`). Fix `π`, `χ` and `μ`, and let `f₀` have
+the pseudo-coefficient and proper induced vanishing properties (a) and (b).
 
 1. **An open subgroup.** `π` is irreducible, so `V` is nontrivial. Choose `v ≠ 0` and an open
    subgroup `K_v` fixing `v` (smoothness, `hπ.1`). The Library theorem

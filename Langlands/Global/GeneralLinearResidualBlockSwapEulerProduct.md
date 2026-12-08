@@ -9,12 +9,15 @@ difference of the two inducing exponents. The ratio is the contribution
 of the unramified places with unit epsilon factors to the scalar in
 *Le spectre résiduel de GL(n)*, §I.1, p. 607 and §II.1, pp. 643–644.
 
-`hasProd_partialBlockSwapScalar` proves convergence of the product of local
-ratios on a right half-plane. The Satake bounds make each polynomial
-factor \(1-\alpha\beta q_v^{-(s+1)}\) nonzero sufficiently far to the
-right. Absolute convergence of the shifted Euler product then gives a
-nonzero denominator. Taking the quotient of the two convergent products
-gives the claimed product.
+`exists_partialEulerProduct_ne_zero` gives a right half-plane on which
+the partial Euler product is nonzero. The Satake bounds make each
+polynomial factor \(1-\alpha\beta q_v^{-s}\) nonzero sufficiently far to
+the right, and the sum of the absolute deviations of the local factors
+from one is finite there.
+
+`hasProd_partialBlockSwapScalar` uses this nonvanishing at \(s+1\)
+and takes the quotient of the two convergent products. The result is
+convergence of the product of local ratios on a right half-plane.
 
 `intertwiningIntegral_blockSwap_eq_partialBlockSwapScalar_mul` uses the
 matrix integrand of the block swap with the covolume-one measure.

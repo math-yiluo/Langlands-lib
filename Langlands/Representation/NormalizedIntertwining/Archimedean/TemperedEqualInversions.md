@@ -12,6 +12,11 @@ vanish on every inversion of \(\sigma\). An inversion \((i,j)\) of
 to `equalInversionCone σ⁻¹`. Closed-cone holomorphy therefore supplies a regular
 value for the inverse permutation.
 
+`normalizedValue_injective_of_equalInversions` applies the argument to a fixed
+irreducible admissible tempered family under `NormalizedCocycleFor` and
+`NormalizedHolomorphicOnReorderings`. The inverse permutation is applied to
+one of these reorderings.
+
 The identity presentation gives a regular value for the product
 \(\sigma^{-1}\sigma=1\). The cocycle at regular values identifies this
 identity operator with the composition of the given value and the value for

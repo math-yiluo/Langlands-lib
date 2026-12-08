@@ -1,0 +1,7 @@
+# Matrix regularity and rational diagonal invariance of Borel cover functions
+
+`isSmoothFunction_generalLinear_iff` compares smoothness of a function on a cover of the adelic points of `GL_r` in the scheme and matrix presentations. The proof transports archimedean slices by the equivariant identification of smooth functions on the archimedean groups. Triviality of the archimedean component is preserved by the same identification of group points, so the two finite-level conditions agree.
+
+`kpBorelRationalLeviLift_eq_diagonal_range` identifies the rational Levi lift for the standard Borel with the rational diagonal matrices lifted to the cover by the given homomorphism. The one-element block Levi has diagonal matrix points, and the comparison of principal adeles and rational points transports the two lifts.
+
+For the cover associated to the tame-level restricted-product cocycle datum, `kpBorelSmoothRationalInvariantFunctions` imposes continuity, archimedean smoothness, finite level and invariance under the rational diagonal lift. Smooth functions invariant under the standard Borel cover subgroup belong to this subspace. With a rational splitting lifting the rational embedding and the local topological and exponent data of the KP section space, `kpEisensteinSections_eq_inf` expresses that section space as the intersection of this subspace with the inducing-law subspace for its power-center character. This is the transformation law for the sections in Kazhdan and Patterson, *Metaplectic Forms*, §II.1, printed pp. 108–109.

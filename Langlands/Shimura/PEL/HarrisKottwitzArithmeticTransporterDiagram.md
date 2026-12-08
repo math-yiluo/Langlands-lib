@@ -1,0 +1,5 @@
+# Arithmetic transporter maps of Harris coefficient diagrams
+
+Fix a transporter of scaled Harris levels. At each exponent, the arithmetic coefficient pullback uses the scaled lattice map and the inverse image along the associated morphism of CM schemes. `cmHarrisArithmeticTransporterNatTrans` assembles these maps into a natural morphism of inverse systems.
+
+The proof uses the coefficient diagram indexed by scaled levels and exponents, expressed in geometric inverse-image coordinates. Restricting this diagram to a fixed level gives the Harris inverse system at that level. For a transition of exponents, the restriction map along the identity level arrow is the published Harris coefficient reduction. The compatibility of the inverse-image comparison with identities gives the same reduction in inverse-image coordinates. Naturality in the exponent then follows from the composition law for the coefficient diagram. The component theorem identifies the map with the arithmetic Galois coefficient diagram at the identity Galois element.

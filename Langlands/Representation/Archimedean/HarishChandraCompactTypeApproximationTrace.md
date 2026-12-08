@@ -1,0 +1,5 @@
+# Trace class from quantitative approximation in finite left types
+
+`HasQuantitativeLeftTypeApproximation` requires a sequence of smooth compactly supported tests \(F_n(u_n)\) approximating a given test \(f\). Each \(F_n\) intertwines a continuous finite-dimensional representation \(\tau_n\) of \(K\) with left translation. For some \(d\), the dimensions of \(\operatorname{Hom}_K(\tau_n,\pi|_K)\) grow at most as \((n+1)^d\), and the Haar \(L^1\) errors are bounded by a constant times \((n+1)^{-d-2}\).
+
+For each Hilbert vector \(v\), the map \(w\mapsto\pi(F_n(w))v\) is a \(K\)-intertwiner by left-translation covariance. Evaluation of these intertwiners at \(u_n\) bounds the rank of \(\pi(F_n(u_n))\) by the dimension of the intertwiner space, which is finite by admissibility. Unitarity gives the estimate \(\|\pi(f)-\pi(F_n(u_n))\|\le\|f-F_n(u_n)\|_{L^1}\) via the vectorwise integral. The theorem `isTraceClass_integratedAction_of_quantitativeLeftTypeApproximation` applies the finite-rank approximation criterion to these operators.

@@ -1,0 +1,7 @@
+# Differentiation of the Harris radical integral
+
+The radical Haar measure is invariant under inversion because the exponential coordinates turn inversion into negation. This gives right invariance from left invariance. Conjugation by a parabolic element is a continuous group automorphism of the radical and transports its Haar measure to a scalar multiple.
+
+For a Harris real representation \(P\), the forward coefficient `harrisNormOneCoefficient` is \(c_{y,x}(g)=\langle y,P(g)x\rangle\) for \(g\) in the signed norm-one real group and \(x,y\) in the \(K_\infty\)-finite part. Its derivative along right multiplication by \(\exp(sY)\) has right vector \(dP(Y)x\).
+
+When \(P\) has a central character and is discrete series for the given Haar measure on the signed norm-one group, the compact-translate majorant for the differentiated coefficient justifies taking the derivative inside the integral against the radical Haar measure from exponential coordinates. For each real positive Witt direction \(Y\) and fixed Witt Levi point \(\ell\), right invariance makes \(\int_N c_{y,x}(n\ell\exp(sY))\,d\mu_N(n)\) constant in \(s\), since \(\ell\) normalizes \(N\). Its derivative at zero gives \(\int_N c_{y,dP(Y)x}(n\ell)\,d\mu_N(n)=0\). Along the curve \(a_s m\) in the standard real split parameter \(s\) with the compact Levi component \(m\) fixed, the derivative of \(\int_N c_{y,x}(n a_s m)\,d\mu_N(n)\) applies the split generator to \(x\).

@@ -52,6 +52,10 @@ Throughout, `s = B.adjacentSwap j h` and `C = B.permute s`.
   where `L = adjacentSwapLevi B F j h` and `dx` is `normalizedHaarMeasure`, the Haar measure
   giving `L(F) \ L(𝔸)` mass one.
 
+  Both sides use the totalized Bochner integral, which is zero for a nonintegrable
+  integrand. The equality represents the classical intertwining integral where the kernel
+  is absolutely integrable.
+
 ## Proof
 
 Write a coordinate of `C` as `C.index i a` (`exists_eq_index`). Its block weight is `-i`
@@ -68,11 +72,13 @@ weights.
 ## Origin
 
 Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, Ann. Sci. ÉNS 22 (1989), introduction,
-printed p. 606 (PDF p. 3), use the intertwining operators of `GL(N)` along paths of adjacent block
-transpositions. At one step, `U' ∩ wUw⁻¹` is the radical of the parabolic in which the two
-exchanged blocks are merged. The intertwining integral then reduces to an integral over the
-radical of a two-block parabolic in the merged `GL(a + b)`. This is the classical reduction of an
-elementary intertwining operator to rank one. Mœglin and Waldspurger, *Spectral decomposition and
-Eisenstein series* (1995), II.1.6, give the general definition. Sources
+printed p. 606 (PDF p. 3), motivate the study of poles of intertwining operators along spectral
+paths. Section I.1, p. 608, factors local normalized operators into elementary symmetries.
+Section III.2, p. 655, uses cancellation for an adjacent symmetry in the global argument.
+Mœglin and Waldspurger, *Spectral decomposition and Eisenstein series* (1995), §II.1.6,
+pp. 87 and 89–90, give the adelic integral and its reduction in the intermediate Levi.
+Section I.1.13, p. 18, specifies the rational covolume-one measure. The block-weight computation
+here identifies the integration subgroup for `GL_N` with the two-block radical inside the
+merged Levi factor `GL(a + b)`. Sources
 `moeglin-waldspurger-1989-residual-spectrum` and
 `moeglin-waldspurger-1995-spectral-decomposition`.

@@ -1,10 +1,11 @@
 # Finite-dimensional ranges in the archimedean compact picture
 
-The module proves three statements about the compact picture of archimedean block induction.
+The module proves the following results about the compact picture of archimedean block induction.
 
 - `compactRestriction_partialEval_mem_KFinite`: for a compact-finite induced vector `f`, a compact element `k`, a block index `i` and a Levi point `m`, the function `x ↦ (compactRestriction f) k (update m i x)` is a compact-finite vector of the inducing block `π i`. No admissibility is needed.
 - `MeromorphicFamily.exists_finiteDimensional_chartNumerator_range`: let `P` be a meromorphic family of intertwining maps from `π` to `π'` whose **target blocks** `π' i` are all admissible. For a fixed compact-finite induced vector `f` at one exponent `s`, there is one finite-dimensional subspace of the compact chart containing `P.chartNumerator t (compactRestriction f)` for every spectral parameter `t`.
 - `MeromorphicFamily.differentiable_comp_chartNumerator`: let `P` go from `π` to `π'` and `Q` from `π'` to `π''`, with the **intermediate blocks** `π' i` admissible, and let `u` be an entire change of spectral parameter. Then for each compact element `k` and Levi point `m`, the evaluation `t ↦ Q.chartNumerator (u t) (P.chartNumerator t (compactRestriction f)) k m` is entire.
+- `inducedRep_isAdmissibleGKModule` proves that induction of compact-admissible blocks is compact-admissible for every exponent.
 
 ## Proofs
 
@@ -13,3 +14,5 @@ The compact block Levi acts on a slice by right translation in the Levi variable
 For the second statement, the change of inducing exponents (`changeExponents` in `CompactWeights`) identifies the compact restriction of the input vector across the parameter space, so each `P.num t` is applied to the same finite-dimensional compact orbit span of `f`, transported to the exponent `θ t`. On this orbit span each partial evaluation of the output is equivariant for the compact group of its block, so its image is compact-finite. Admissibility of `π' i` bounds the span of all such partial evaluations of each basis vector in the orbit span, uniformly in `t`. Summing over the finite basis gives one finite-dimensional space per block. The product of these spaces bounds the Levi functions at the compact identity, and covariance recovers the full chart from these functions and the compact action on the orbit span.
 
 For the third statement, the second applied to `P` (which needs admissibility of the intermediate blocks `π'`) places all `P.chartNumerator t (compactRestriction f)` in one finite-dimensional space. Interpolating there by finitely many evaluations writes each such chart as a finite linear combination of fixed functions whose coefficients are evaluations of `P`'s chart numerator, hence entire in `t`. Applying `Q.chartNumerator (u t)` and evaluating at `(k, m)` gives a finite sum of products of entire scalar functions.
+
+For induction admissibility, fix a continuous finite-dimensional representation of the compact group and vary its intertwiners into the induction. Taking the compact chart of an intertwiner gives a covariant family of Levi slices. The finite-dimensional range argument bounds the charts at each basis vector of the source uniformly over all intertwiners. Compact restriction is injective, so these chart values embed the intertwiner space into a finite product of finite-dimensional spaces.

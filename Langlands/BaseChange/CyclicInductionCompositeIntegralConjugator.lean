@@ -21,8 +21,8 @@ variable (hm : 0 < m)
 
 local notation "B" => cyclicInductionSplitBlockShape m p hm
 
-/-- The change of basis from the restriction coordinates of `E^m` along `b` to the coordinates
-obtained from the restriction coordinates of `E'^{mp}` along `b'` through `c : E ≃ E'^p`. -/
+/-- The columns are the block basis vectors from `b'`, transported to `E^m` through the
+inverse of the block coordinate map and reindexed, written in the basis from `b`. -/
 def compositeConjugator (c : E ≃ₐ[F] (Fin p → E')) (b : Basis (Fin d) F E)
     (b' : Basis (Fin q) F E') (h : m * p * q = m * d) : GeneralLinear (m * d) F :=
   ⟨(algebraRestrictionColumnBasis b m).toMatrix
@@ -33,8 +33,8 @@ def compositeConjugator (c : E ≃ₐ[F] (Fin p → E')) (b : Basis (Fin d) F E)
     Basis.toMatrix_mul_toMatrix_flip _ _, Basis.toMatrix_mul_toMatrix_flip _ _⟩
 
 set_option maxHeartbeats 1500000 in
-/-- `compositeConjugator` conjugates the restriction embedding `GL_m(E) → GL_{md}(F)` along `b`
-to the restriction along `b'` of the block diagonal embedding of the blocks `GL_m(E')^p`. -/
+/-- `compositeConjugator` conjugates the reindexed restriction along `b'` of the block
+diagonal element to the restriction embedding `GL_m(E) → GL_{md}(F)` along `b`. -/
 theorem algebraRestrictionEmbedding_eq_compositeConjugator (c : E ≃ₐ[F] (Fin p → E'))
     (b : Basis (Fin d) F E) (b' : Basis (Fin q) F E') (h : m * p * q = m * d)
     (γ : GeneralLinear m E) :

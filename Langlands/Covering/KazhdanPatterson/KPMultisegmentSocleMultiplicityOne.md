@@ -20,11 +20,12 @@ its topology and \(\varepsilon\) is a faithful character of the \(n\)-th roots o
 representations are genuine for \(\varepsilon\). This is the family called the Hilbert-pairing
 family in the names of the declarations (suffix `_hilbertFamily`).
 
-For an ordering \(d\) of a multisegment (`KPMultisegmentOrdering`, segments
+For a positive-rank ordering \(d\) of a multisegment (`KPMultisegmentOrdering`, segments
 \(\Delta_1, \dots, \Delta_k\)), `d.IsSocleProduct ω P` says that \(P\) is isomorphic to the
 ordered product \((Z(\Delta_1) \times \cdots \times Z(\Delta_k))_\omega\): the normalized
 induction along `d.shape` of a metaplectic tensor product, for the central character \(\omega\),
-of the representations \(Z(\Delta_i)\) (`IsKPSegmentSocle`).
+of the representations \(Z(\Delta_i)\) (`IsKPSegmentSocle`). For the empty ordering in rank zero,
+the predicate gives the one-dimensional product with central character \(\omega\).
 
 ## Declarations
 

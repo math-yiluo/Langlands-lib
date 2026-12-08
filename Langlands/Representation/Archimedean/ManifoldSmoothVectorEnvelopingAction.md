@@ -1,0 +1,5 @@
+# Enveloping algebra action on smooth vectors
+
+For a boundaryless real Lie group, the derivative of a representation acts linearly on its smooth vectors. Differentiating Hilbert matrix coefficients and applying the commutator identity for invariant vector fields proves the Lie bracket law. Complexifying this Lie action gives `envelopingAction`, an algebra homomorphism from the complex enveloping algebra to endomorphisms of the smooth vectors.
+
+The chain rule under right translation gives adjoint covariance on the Lie generators and hence throughout the enveloping algebra. In a unitary representation, differentiating the constant inner product of two orbits gives skew symmetry of the real Lie generators. Formal adjoints then extend by conjugating scalars, reversing products and adding adjoints. As a result, when an enveloping element is fixed by all adjoint transports, its action commutes with the group and has a formal adjoint. Schur's lemma for operators with formal adjoints gives its scalar action on the smooth vectors of a topologically irreducible representation.

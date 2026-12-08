@@ -1,0 +1,7 @@
+# Compact highest weights in the Harris matrix Lie algebra
+
+The module expresses the simultaneous kernel of the positive compact root operators and the diagonal weight eigenspace in matrix coordinates. It uses `harrisRootVector` and `harrisPositiveNoncompactRootSum` from `HarrisDiscreteSeriesLowestKTypeStatement` and the signature-matrix description of `harrisUnitaryCompactLie` from `HarrisArchimedeanPair`.
+
+At the distinguished place, the compact Lie condition is commutation with the diagonal signature matrix. Entrywise, a matrix therefore has zero coefficients between distinct signature blocks. A matrix unit belongs to the compact Lie subalgebra if its place lies outside the distinguished place or its row and column have the same signature there. Consequently `harrisPositiveNoncompactRootSum` vanishes at every other place and agrees at the distinguished place with the corresponding sum for the one-place matrix pair.
+
+For a Lie action `π`, `harrisMatrixCompactHighestWeightSpace π d c wt` imposes the root and diagonal equations on individual matrix units. The basis criterion `mem_harrisMatrixCompactHighestWeightSpace_iff` recovers the equations for arbitrary positive compact matrices and arbitrary diagonal matrices, with the eigenvalue obtained by contracting the diagonal entries with `wt`. The proof expands a matrix family as a finite sum of its entries times the corresponding matrix units. The reverse implication evaluates the equations on these units individually.

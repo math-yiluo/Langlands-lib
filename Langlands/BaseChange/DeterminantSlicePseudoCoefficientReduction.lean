@@ -608,6 +608,40 @@ section Reduction
 attribute [local instance high] leftQuotientMeasurableSpace
 attribute [local instance] leftQuotient_borelSpace
 
+/-- The characters of admissible proper parabolic inductions from irreducible
+admissible representations of the standard Levi subgroups vanish at `f`. -/
+def ProperInducedCharactersVanish {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F] {n : ℕ}
+    [MeasurableSpace (GeneralLinear n F)] [BorelSpace (GeneralLinear n F)]
+    [T2Space (GeneralLinear n F)] [LocallyCompactSpace (GeneralLinear n F)]
+    [TotallyDisconnectedSpace (GeneralLinear n F)]
+    (μ : Measure (GeneralLinear n F)) [μ.IsHaarMeasure]
+    (f : SchwartzBruhat (GeneralLinear n F)) : Prop :=
+  ∀ B : BlockShape n, 2 ≤ B.length →
+    ∀ (X : Type uV) [AddCommGroup X] [Module ℂ X] (Ξ : Representation ℂ (B.Levi F) X),
+      IsAdmissible Ξ → Ξ.IsIrreducible →
+      ∀ h : IsAdmissible (Induction.smoothInduced (B.parabolic F) (Ξ.comp (B.leviProjection F))),
+        Character.distribution μ _ h f = 0
+
+/-- A pseudo-coefficient on which proper induced characters vanish can be normalized on
+determinant slices while preserving both character properties. -/
+def DeterminantSlicePseudoCoefficientNormalizationStatement : Prop :=
+  ∀ (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    (n : ℕ), 0 < n →
+    letI : MeasurableSpace (GeneralLinear n F) := borel _
+    haveI : BorelSpace (GeneralLinear n F) := ⟨rfl⟩
+    haveI := LocalFieldTopology.generalLinear_t2Space F n
+    haveI := LocalFieldTopology.generalLinear_locallyCompactSpace F n
+    haveI := LocalFieldTopology.generalLinear_totallyDisconnectedSpace F n
+    ∀ (μ : Measure (GeneralLinear n F)) [μ.IsHaarMeasure]
+      (V : Type uV) [AddCommGroup V] [Module ℂ V] (π : Representation ℂ (GeneralLinear n F) V)
+      (hπ : IsAdmissible π), π.IsIrreducible →
+    ∀ (χ : Subgroup.center (GeneralLinear n F) →* ℂˣ) (f₀ : SchwartzBruhat (GeneralLinear n F)),
+      IsPseudoCoefficient μ χ π hπ f₀ → ProperInducedCharactersVanish.{u, uV} μ f₀ →
+      ∃ f : SchwartzBruhat (GeneralLinear n F),
+        IsPseudoCoefficient μ χ π hπ f ∧ ProperInducedCharactersVanish.{u, uV} μ f ∧
+          IsDeterminantSliceNormalized χ ⇑f
+
 /-- `DeterminantSlicePseudoCoefficientExistenceStatement` follows from
 `CuspidalPseudoCoefficientExistenceStatement` and `DeterminantSliceEllipticNonvanishingStatement`,
 at the same universe parameters (Henniart–Lemaire 2011, II.5.14, Proposition 2, and II.6.7, for
@@ -617,24 +651,20 @@ def DeterminantSlicePseudoCoefficientReductionStatement : Prop :=
     DeterminantSliceEllipticNonvanishingStatement.{u, uV} →
       DeterminantSlicePseudoCoefficientExistenceStatement.{u, uV}
 
-/-- Proof of `DeterminantSlicePseudoCoefficientReductionStatement`. Take a pseudo-coefficient
-`f₀` with clauses (a) and (b) from `CuspidalPseudoCoefficientExistenceStatement`, an open
-subgroup `K` fixing a nonzero vector of `π` under which `f₀` is left invariant, and the
-slice-normalized average `f` of `exists_sliceNormalized_average`. The characters of `π` and of
-every tempered `π'` with central character `χ` take the same value at `f` and at `f₀`, which
-gives (a); the characters of the proper inductions vanish at the central translates of the
-slice cut-offs of `f₀`, which gives (b); and
-`DeterminantSliceEllipticNonvanishingStatement` gives (d). -/
-theorem determinantSlicePseudoCoefficientReduction :
-    DeterminantSlicePseudoCoefficientReductionStatement.{u, uV} := by
-  intro hC hD F _ _ _ _ _ n hn
+/-- Choose an open subgroup fixing a nonzero vector of `π` and under which `f₀` is
+left invariant. The slice-normalized average preserves the characters with central
+character `χ`. Proper induced characters vanish at every central translate of a
+slice cutoff of `f₀`, so they vanish at the average as well. -/
+theorem determinantSlicePseudoCoefficientNormalization :
+    DeterminantSlicePseudoCoefficientNormalizationStatement.{u, uV} := by
+  intro F _ _ _ _ n hn
   let _ : MeasurableSpace (GeneralLinear n F) := borel _
   have _ : BorelSpace (GeneralLinear n F) := ⟨rfl⟩
   have := LocalFieldTopology.generalLinear_t2Space F n
   have := LocalFieldTopology.generalLinear_locallyCompactSpace F n
   have := LocalFieldTopology.generalLinear_totallyDisconnectedSpace F n
-  intro V _ _ π hπ hirr hsq χ hχ μ _
-  obtain ⟨f₀, ha₀, hb₀, -, -⟩ := hC F n hn V π hπ hirr hsq χ hχ μ
+  intro μ _ V _ _ π hπ hirr χ f₀ ha₀ hb₀
+  have hχ := ha₀.1
   -- an open subgroup fixing a nonzero vector, under which `f₀` is left invariant
   have : Nontrivial V := by
     let := hirr
@@ -659,13 +689,7 @@ theorem determinantSlicePseudoCoefficientReduction :
       exact ha₀.2.1
     · rw [hT1 _ (fun z h => distribution_leftTranslate_of_smul μ π' hπ' z (χ z) (hc z) h)]
       exact ha₀.2.2 V' π' hπ' hi ht hc hne
-  have hb : ∀ B : BlockShape n, 2 ≤ B.length →
-      ∀ (X : Type uV) [AddCommGroup X] [Module ℂ X] (Ξ : Representation ℂ (B.Levi F) X),
-        IsAdmissible Ξ → Ξ.IsIrreducible →
-        ∀ h : IsAdmissible
-            (Induction.smoothInduced (B.parabolic F) (Ξ.comp (B.leviProjection F))),
-          Character.distribution μ
-            (Induction.smoothInduced (B.parabolic F) (Ξ.comp (B.leviProjection F))) h f = 0 := by
+  have hb : ProperInducedCharactersVanish.{u, uV} μ f := by
     intro B hB X _ _ Ξ hΞ hiΞ h
     apply hT2
     intro z j
@@ -673,6 +697,22 @@ theorem determinantSlicePseudoCoefficientReduction :
     rw [distribution_leftTranslate_of_smul μ _ h _ c hc, sliceCut,
       distribution_smoothInduced_degreeWeight_eq_zero μ B Ξ hΞ hiΞ h f₀
         (fun Ξ' a b h' => hb₀ B hB X Ξ' a b h') (sliceWeight n j), mul_zero]
+  exact ⟨f, ha, hb, hnorm⟩
+
+/-- Normalize a cuspidal pseudo-coefficient on determinant slices and apply the elliptic
+nonvanishing premise to the resulting function. -/
+theorem determinantSlicePseudoCoefficientReduction :
+    DeterminantSlicePseudoCoefficientReductionStatement.{u, uV} := by
+  intro hC hD F _ _ _ _ _ n hn
+  let _ : MeasurableSpace (GeneralLinear n F) := borel _
+  have _ : BorelSpace (GeneralLinear n F) := ⟨rfl⟩
+  have := LocalFieldTopology.generalLinear_t2Space F n
+  have := LocalFieldTopology.generalLinear_locallyCompactSpace F n
+  have := LocalFieldTopology.generalLinear_totallyDisconnectedSpace F n
+  intro V _ _ π hπ hirr hsq χ hχ μ _
+  obtain ⟨f₀, ha₀, hb₀, -, -⟩ := hC F n hn V π hπ hirr hsq χ hχ μ
+  obtain ⟨f, ha, hb, hnorm⟩ :=
+    determinantSlicePseudoCoefficientNormalization F n hn μ V π hπ hirr χ f₀ ha₀ hb₀
   exact ⟨f, ha, hb, hnorm, hD F n hn V π hπ hirr hsq χ hχ μ f ha hb hnorm⟩
 
 end Reduction

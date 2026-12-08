@@ -1,0 +1,5 @@
+# Smooth tests in a manifold chart
+
+Fix a compact subset \(L\) of a chart target in a boundaryless manifold. The map `ManifoldTestFunction.ofChartTest` pulls a smooth Euclidean test supported in \(L\) back through the chart and extends it by zero to the manifold. It is linear, and the topological support of its output lies in the image of \(L\) under the inverse chart. This image is compact by continuity of the inverse chart on the chart target. Smoothness follows locally on the chart source and on the open complement of the compact image.
+
+Conversely, `ManifoldTestFunction.toChartTest` takes the coordinates of a manifold test whose topological support lies in that compact image and extends by zero. The chart inverse identities show that pulling the coordinate test back recovers the original test. Within the open chart target, iterated derivatives of the coordinate test agree with the corresponding within-target derivatives in `chartDerivativeSup`. The Euclidean derivative seminorm is bounded by the supremum of these derivative norms on \(L\).

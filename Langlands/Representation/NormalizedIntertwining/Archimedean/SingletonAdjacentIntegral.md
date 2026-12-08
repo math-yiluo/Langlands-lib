@@ -27,6 +27,12 @@ and fix `k` in the compact group.
   then the real statement above
   holds with the regularizer `r`.
 
+`real_adjacentSwapIntegral_eq_angleIntegral` gives the change of variables
+before regularization. A sine-power formula for the real signed chart
+converts the integral over the inversion coordinates to the angle integral
+multiplied by the Haar scalar. Integrability of the angle integrand gives
+integrability in the inversion coordinates.
+
 Thus on `Re(u) > 0` the swap integral converges, and each regularized
 compact evaluation extends from that region to an entire function.
 

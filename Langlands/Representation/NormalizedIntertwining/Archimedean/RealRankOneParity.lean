@@ -1,4 +1,5 @@
 import Langlands.Representation.NormalizedIntertwining.Archimedean.RealRankOneFourier
+import Langlands.Representation.Archimedean.RealBlockMultiplier
 
 /-! # The real rank-one chart with fixed parity -/
 
@@ -263,5 +264,210 @@ theorem exists_differentiable_trigPolyIntegral_of_parity {D ε : ℕ} {F : ℝ �
   intro j hj
   rw [(he j u hu).2, (Finset.mem_filter.mp hj).2]
   ring
+
+/-- The Fourier integral of the real rank-one angle kernel. -/
+def modeIntegral (k : ℤ) (u : ℂ) : ℂ :=
+  ∫ θ in Ioo 0 Real.pi, modeIntegrand k u θ
+
+private theorem integrableOn_mode {u : ℂ} (hu : 0 < u.re) (k : ℤ) :
+    IntegrableOn (modeIntegrand k u) (Ioo 0 Real.pi) := by
+  obtain ⟨_, _, h⟩ := exists_differentiable_modeIntegral k
+  exact (h u hu).1
+
+private theorem hasDerivAt_expMode (k : ℤ) (θ : ℝ) :
+    HasDerivAt (expMode k) (expMode k θ * ((k : ℂ) * Complex.I)) θ := by
+  unfold expMode
+  simpa only [Complex.ofRealCLM_apply, Complex.ofReal_one, mul_one] using
+    ((Complex.ofRealCLM.hasDerivAt (x := θ)).const_mul (k : ℂ) |>.mul_const Complex.I).cexp
+
+private theorem modeAntiderivative_deriv (j : ℤ) {u : ℂ} (hu : u ≠ 0)
+    {θ : ℝ} (hθ : θ ∈ Ioo 0 Real.pi) :
+    HasDerivAt (fun x : ℝ => (Real.sin x : ℂ) ^ u * expMode (j + 1) x)
+      ((u + (j : ℂ) + 1) / 2 * modeIntegrand (j + 2) u θ +
+        (u - (j : ℂ) - 1) / 2 * modeIntegrand j u θ) θ := by
+  have hs := sin_pos_of_mem_Ioo hθ
+  have hsin := (hasDerivAt_ofReal_cpow_const hs.ne' hu).scomp θ (Real.hasDerivAt_sin θ)
+  have h := hsin.mul (hasDerivAt_expMode (j + 1) θ)
+  convert h using 1 <;> try rfl
+  have hpos : expMode 1 θ = (Real.cos θ : ℂ) + (Real.sin θ : ℂ) * Complex.I := by
+    simp only [expMode, Int.cast_one, one_mul, Complex.exp_mul_I, Complex.ofReal_cos,
+      Complex.ofReal_sin]
+  have hneg : expMode (-1) θ = (Real.cos θ : ℂ) - (Real.sin θ : ℂ) * Complex.I := by
+    rw [expMode, Int.cast_neg, Int.cast_one, neg_one_mul, Complex.exp_mul_I, Complex.cos_neg,
+      Complex.sin_neg, Complex.ofReal_cos, Complex.ofReal_sin, neg_mul, sub_eq_add_neg]
+  have hp := congrFun (expMode_add (j + 1) 1) θ
+  have hn := congrFun (expMode_add (j + 1) (-1)) θ
+  simp only [Pi.mul_apply, add_assoc, show (1 : ℤ) + 1 = 2 from rfl, add_neg_cancel,
+    add_zero] at hp hn
+  have hpow : (Real.sin θ : ℂ) ^ u = (Real.sin θ : ℂ) ^ (u - 1) * (Real.sin θ : ℂ) := by
+    calc
+      (Real.sin θ : ℂ) ^ u = (Real.sin θ : ℂ) ^ (u - 1 + 1) := by rw [sub_add_cancel]
+      _ = _ := by
+        rw [Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr hs.ne'), Complex.cpow_one]
+  simp only [modeIntegrand, ← hp, ← hn, hpos, hneg, Int.cast_add, Int.cast_one, Complex.real_smul,
+    Function.comp_apply]
+  rw [hpow]
+  ring
+
+/-- In the right half-plane, the mode integrals obey the rank-one Fourier recurrence. -/
+theorem modeIntegral_recurrence {u : ℂ} (hu : 0 < u.re) (j : ℤ) :
+    modeIntegral (j + 2) u * (u + 1 + (j : ℂ)) =
+      ((j : ℂ) + 1 - u) * modeIntegral j u := by
+  let F (θ : ℝ) := (Real.sin θ : ℂ) ^ u * expMode (j + 1) θ
+  let f (θ : ℝ) := (u + (j : ℂ) + 1) / 2 * modeIntegrand (j + 2) u θ +
+    (u - (j : ℂ) - 1) / 2 * modeIntegrand j u θ
+  have hπ := Real.pi_pos.le
+  have hF : Continuous F :=
+    ((Complex.continuous_ofReal_cpow_const hu).comp Real.continuous_sin).mul (continuous_expMode _)
+  have hu₀ : u ≠ 0 := ne_of_apply_ne Complex.re hu.ne'
+  have hderiv : ∀ θ ∈ Ioo 0 Real.pi, HasDerivAt F (f θ) θ :=
+    fun _ hθ => modeAntiderivative_deriv j hu₀ hθ
+  have h₁ := (integrableOn_mode hu (j + 2)).const_mul ((u + (j : ℂ) + 1) / 2)
+  have h₂ := (integrableOn_mode hu j).const_mul ((u - (j : ℂ) - 1) / 2)
+  have hfi : IntervalIntegrable f volume 0 Real.pi :=
+    (intervalIntegrable_iff_integrableOn_Ioo_of_le hπ).mpr (h₁.add h₂)
+  have hz := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hπ hF.continuousOn hderiv hfi
+  rw [intervalIntegral.integral_of_le hπ, integral_Ioc_eq_integral_Ioo] at hz
+  unfold f at hz
+  rw [integral_add h₁ h₂, integral_const_mul, integral_const_mul] at hz
+  simp only [F, Real.sin_zero, Real.sin_pi, Complex.ofReal_zero, Complex.zero_cpow hu₀, zero_mul,
+    sub_zero] at hz
+  unfold modeIntegral
+  linear_combination 2 * hz
+
+private theorem modeIntegral_zero_eq_moment (u : ℂ) :
+    modeIntegral 0 u = moment 0 (chartExponent 0 u) := by
+  simpa only [modeIntegral, moment, monomial, pow_zero, one_mul, Nat.cast_zero] using
+    (cotan_mode_integral_eq (cotan_positive_mode 0) u).symm
+
+private theorem modeIntegral_one_eq_zero_succ {u : ℂ} (hu : 0 < u.re) :
+    modeIntegral 1 u = Complex.I * modeIntegral 0 (u + 1) := by
+  let d := chartExponent 1 u
+  have h₁ : Integrable (monomial 1 d) := integrable_chartMonomial (by decide) hu
+  have h₀ : Integrable (monomial 0 d) := integrable_chartMonomial (by decide) hu
+  have he (y : ℝ) :
+      ((y : ℂ) + Complex.I) ^ (1 : ℕ) * ((1 + y ^ 2 : ℝ) : ℂ) ^ chartExponent 1 u =
+        monomial 1 d y + Complex.I * monomial 0 d y := by
+    simp [monomial, d, add_mul]
+  have hd : d = chartExponent 0 (u + 1) := by
+    unfold d chartExponent
+    push_cast
+    ring
+  have hc : (∫ y : ℝ, ((y : ℂ) + Complex.I) ^ (1 : ℕ) *
+      ((1 + y ^ 2 : ℝ) : ℂ) ^ chartExponent 1 u) = modeIntegral 1 u :=
+    cotan_mode_integral_eq (cotan_positive_mode 1) u
+  rw [← hc, modeIntegral_zero_eq_moment, ← hd]
+  simp_rw [he]
+  rw [integral_add h₁ (h₀.const_mul Complex.I), integral_const_mul, ← moment, ← moment,
+    moment_odd_eq_zero (by decide : Odd (1 : ℕ)), zero_add]
+
+/-- In the right half-plane, the zeroth mode is the real Gamma quotient. -/
+theorem modeIntegral_zero_eq_gammaReal {u : ℂ} (hu : 0 < u.re) :
+    modeIntegral 0 u = Complex.Gammaℝ u / Complex.Gammaℝ (u + 1) := by
+  let d := chartExponent 0 u
+  have hd : d.re + ((0 : ℕ) : ℝ) < -1 / 2 := by
+    simp only [d, chartExponent, Nat.cast_zero, add_zero, Complex.div_ofNat_re,
+      Complex.neg_re, Complex.add_re, Complex.one_re]
+    linarith
+  have hΓ := moment_even_mul_Gamma 0 hd
+  have hd₁ : -d = (u + 1) / 2 := by
+    simp [d, chartExponent, ← neg_div]
+  have hd₀ : -d - ((0 : ℕ) : ℂ) - 1 / 2 = u / 2 := by
+    rw [hd₁]
+    push_cast
+    ring
+  rw [Nat.mul_zero, hd₀, hd₁, Nat.cast_zero, zero_add, Complex.Gamma_one_half_eq] at hΓ
+  have hΓne : Complex.Gamma ((u + 1) / 2) ≠ 0 := by
+    apply Complex.Gamma_ne_zero_of_re_pos
+    simp only [Complex.div_ofNat_re, Complex.add_re, Complex.one_re]
+    linarith
+  have hπ : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  have hpow : (Real.pi : ℂ) ^ (-u / 2) * (Real.pi : ℂ) ^ ((u + 1) / 2) =
+      (Real.pi : ℂ) ^ ((1 : ℂ) / 2) := by
+    rw [← Complex.cpow_add _ _ hπ, show -u / 2 + (u + 1) / 2 = (1 : ℂ) / 2 by ring]
+  rw [modeIntegral_zero_eq_moment]
+  calc
+    _ = (Real.pi : ℂ) ^ ((1 : ℂ) / 2) * Complex.Gamma (u / 2) / Complex.Gamma ((u + 1) / 2) :=
+      (eq_div_iff hΓne).mpr hΓ
+    _ = _ := by
+      simp only [Complex.Gammaℝ_def, div_eq_mul_inv, mul_inv, ← Complex.cpow_neg]
+      rw [show -(-(u + 1) * (2 : ℂ)⁻¹) = (u + 1) / 2 by ring]
+      simp only [div_eq_mul_inv] at hpow ⊢
+      rw [← hpow]
+      ring
+
+private theorem modeIntegral_neg_nat (m : ℕ) (u : ℂ) :
+    modeIntegral (-(m : ℤ)) u = (-1 : ℂ) ^ m * modeIntegral (m : ℤ) u := by
+  let F (a : ℂ) (y : ℝ) := ((y : ℂ) + a) ^ m * ((1 + y ^ 2 : ℝ) : ℂ) ^ chartExponent m u
+  have hp : (∫ y : ℝ, F Complex.I y) = modeIntegral (m : ℤ) u :=
+    cotan_mode_integral_eq (cotan_positive_mode m) u
+  have hn : (∫ y : ℝ, F (-Complex.I) y) = modeIntegral (-(m : ℤ)) u :=
+    cotan_mode_integral_eq (cotan_negative_mode m) u
+  have h (y : ℝ) : F (-Complex.I) (-y) = (-1 : ℂ) ^ m * F Complex.I y := by
+    unfold F
+    rw [Complex.ofReal_neg, neg_sq, ← neg_add, neg_pow, mul_assoc]
+  have href := (Measure.measurePreserving_neg (volume : Measure ℝ)).integral_comp
+    measurableEmbedding_neg (F (-Complex.I))
+  change (∫ y : ℝ, F (-Complex.I) (-y)) = (∫ y : ℝ, F (-Complex.I) y) at href
+  simp_rw [h, integral_const_mul, hp, hn] at href
+  exact href.symm
+
+open Langlands.Archimedean.RealBlockMultiplier
+
+private theorem modeIntegral_add_twice_eq_genericSeq {u : ℂ} (hu : 0 < u.re) (ε m : ℕ) :
+    modeIntegral ((ε : ℤ) + 2 * (m : ℤ)) u =
+      modeIntegral (ε : ℤ) u * genericSeq u (ε : ℤ) m := by
+  induction m with
+  | zero => simp [genericSeq]
+  | succ m ih =>
+    have h := modeIntegral_recurrence hu ((ε : ℤ) + 2 * (m : ℤ))
+    rw [ih] at h
+    have hr := genericSeq_succ hu (show 0 ≤ (ε : ℤ) by exact_mod_cast Nat.zero_le ε) m
+    have he : (ε : ℤ) + 2 * ((m + 1 : ℕ) : ℤ) = (ε : ℤ) + 2 * (m : ℤ) + 2 := by omega
+    rw [he]
+    have hn : u + 1 + (ε : ℂ) + 2 * (m : ℂ) ≠ 0 := by
+      convert genericSeq_denom_ne_zero hu (show 0 ≤ (ε : ℤ) by exact_mod_cast Nat.zero_le ε) m using 1
+      push_cast
+      ring
+    apply mul_right_cancel₀ hn
+    push_cast at h hr ⊢
+    linear_combination h - modeIntegral (ε : ℤ) u * hr
+
+private theorem modeIntegral_eq_mul_genericMultiplier {u : ℂ} (hu : 0 < u.re)
+    {ε : ℕ} (hε : ε < 2) {k : ℤ} (hk : Even (k - ε)) :
+    modeIntegral k u = modeIntegral (ε : ℤ) u * genericMultiplier u (ε : ℤ) k := by
+  have hpar : k.natAbs % 2 = ε := by
+    rw [Int.even_iff] at hk
+    omega
+  have hindex : (ε : ℤ) + 2 * ((k.natAbs / 2 : ℕ) : ℤ) = (k.natAbs : ℤ) := by omega
+  have hpos := modeIntegral_add_twice_eq_genericSeq hu ε (k.natAbs / 2)
+  rw [hindex] at hpos
+  rcases le_or_gt 0 k with hk₀ | hk₀
+  · have hnat : (k.natAbs : ℤ) = k := by omega
+    rw [hnat] at hpos
+    rw [genericMultiplier, extend_of_nonneg hk₀]
+    exact hpos
+  · have hnat : -(k.natAbs : ℤ) = k := by omega
+    have hI : modeIntegral k u = (-1 : ℂ) ^ k.natAbs * modeIntegral (k.natAbs : ℤ) u := by
+      conv_lhs => rw [← hnat]
+      exact modeIntegral_neg_nat k.natAbs u
+    rw [hI, neg_one_pow_eq_pow_mod_two, hpar, hpos, genericMultiplier, extend_of_neg hk₀]
+    simp only [Int.natAbs_natCast]
+    ring
+
+/-- In the right half-plane, the real rank-one Fourier integral is the generic multiplier
+times the Gamma quotient of the lowest mode of its parity. -/
+theorem modeIntegral_eq_gammaReal_mul_genericMultiplier {u : ℂ} (hu : 0 < u.re)
+    {ε : ℕ} (hε : ε < 2) {k : ℤ} (hk : Even (k - ε)) :
+    modeIntegral k u = (Complex.I ^ ε *
+      (Complex.Gammaℝ (u + (ε : ℂ)) / Complex.Gammaℝ (u + (ε : ℂ) + 1))) *
+      genericMultiplier u (ε : ℤ) k := by
+  rw [modeIntegral_eq_mul_genericMultiplier hu hε hk]
+  congr 1
+  interval_cases ε
+  · simpa only [Nat.cast_zero, add_zero, pow_zero, one_mul] using modeIntegral_zero_eq_gammaReal hu
+  · have hu₁ : 0 < (u + 1).re := by simp only [Complex.add_re, Complex.one_re]; linarith
+    simp only [pow_one, Nat.cast_one]
+    rw [modeIntegral_one_eq_zero_succ hu, modeIntegral_zero_eq_gammaReal hu₁]
 
 end Langlands.NormalizedIntertwining.Archimedean.RealRankOneFourier

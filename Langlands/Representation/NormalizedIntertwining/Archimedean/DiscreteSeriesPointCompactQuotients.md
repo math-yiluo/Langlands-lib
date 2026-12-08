@@ -1,0 +1,5 @@
+# Inducing block quotients on compact slices
+
+For two block families of the same block shape, `compactLeviTensorMap` tensors complex-linear \(K_i\)-equivariant maps of the respective \(K_i\)-finite coefficient spaces to give a compact Levi intertwiner. If the block maps are surjective, each product of target coefficients has a product of source coefficients as a preimage. These products span the target Levi coefficient space.
+
+`CompactInducedQuotientsStatement` gives the resulting lifting for normalized induction over \(\mathbb R\) and \(\mathbb C\). For any source and target complex exponents, every target \(K\)-finite induced vector has a source \(K\)-finite induced vector whose normalized compact Levi slices map pointwise to the target slices by the tensor intertwiner. The proof applies compact range lifting to the surjective coefficient map. This is the lifting step for the induced quotients in the suffix induction of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.8(ii), printed pp. 637–638.

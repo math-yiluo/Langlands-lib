@@ -1,0 +1,5 @@
+# Averaging the away coefficients on a cyclic induction fibre
+
+In the Hecke-weighted comparison, suppose the inducing orbit is injectively indexed by the cyclic group. Each orbit term has its own away coefficient and the local traces on the matched tests are common on the orbit. A nonzero sum of the away coefficients suffices for `HasCyclicInductionCuspidalHeckeComparisonAt`.
+
+The induced Euler polynomials agree on the orbit, so all orbit terms have the same spherical character at each tested place. Replacing the orbit weights by their mean therefore leaves each Hecke-weighted sum unchanged. The mean is nonzero and is a common coefficient for the orbit. `cyclicInductionHeckeComparisonFromFibres` then gives the comparison. The companion lemma `cyclicInduction_commonLocalTraceOnOrbit` obtains the common trace by transport of the local presentations and Galois invariance on matched regular elliptic tests. This expresses the orbit reduction in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Nonarchimedean Fields)*, §§8.10–8.11.

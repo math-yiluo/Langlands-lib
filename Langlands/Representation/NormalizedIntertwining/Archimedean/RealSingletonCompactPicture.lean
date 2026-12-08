@@ -1,7 +1,7 @@
 import Langlands.Representation.NormalizedIntertwining.Archimedean.RealSingletonStrictIntegral
 import Langlands.Representation.Archimedean.RealCartanCompactSupport
 
-/-! # Sign projections and the compact picture of the real principal series -/
+/-! # Sign-weighted sums and the compact picture of the real principal series -/
 
 noncomputable section
 
@@ -37,7 +37,7 @@ theorem boolSign_injective : Function.Injective boolSign := by
   intro a b h
   cases a <;> cases b <;> first | rfl | norm_num [boolSign] at h
 
-/-! ## Sign substitution and sign projection of polynomials -/
+/-! ## Sign substitution and sign-weighted sums of polynomials -/
 
 /-- The polynomial `P(ε_i X_{ij})`, substituting `ε_i X_{ij}` for each variable `X_{ij}`. -/
 def signSubst (ε : Fin n → ℝ) (P : MvPolynomial (Fin n × Fin n) ℂ) :
@@ -63,8 +63,8 @@ theorem signCharacter_mul_self (p : Fin n → ℕ) (b : Fin n → Bool) :
   simp only [signCharacter, ← Finset.prod_mul_distrib, ← mul_pow, ← Complex.ofReal_mul,
     boolSign_mul_self, Complex.ofReal_one, one_pow, Finset.prod_const_one]
 
-/-- The projection `∑_b χ_p(ε_b) P(ε_b X)` of `P` onto the polynomials transforming under the
-row signs by the sign character with exponents `p`. -/
+/-- The sign-weighted sum `∑_b χ_p(ε_b) P(ε_b X)`. Dividing by `2 ^ n` gives the
+projection onto polynomials with the sign character of exponents `p`. -/
 def signProjection (p : Fin n → ℕ) (P : MvPolynomial (Fin n × Fin n) ℂ) :
     MvPolynomial (Fin n × Fin n) ℂ :=
   ∑ b : Fin n → Bool, MvPolynomial.C (signCharacter p b) * signSubst (fun i => boolSign (b i)) P
@@ -76,7 +76,7 @@ theorem eval_signProjection (p : Fin n → ℕ) (P : MvPolynomial (Fin n × Fin 
         MvPolynomial.eval (fun ij => ((boolSign (b ij.1) : ℝ) : ℂ) * Y ij) P := by
   simp only [signProjection, map_sum, map_mul, MvPolynomial.eval_C, eval_signSubst]
 
-/-- The sign projection has the sign parity of every character whose values at the signs are
+/-- The weighted sum has the sign parity of every character whose values at the signs are
 `sgn(x)^{p_l}`. -/
 theorem hasSignParity_signProjection {χ : ℕ → ℝˣ → ℂ} (p : Fin n → ℕ)
     (hpar : ∀ (l : Fin n) (x : ℝˣ), χ l (signUnit x) = ((signReal x : ℝ) : ℂ) ^ p l)
@@ -117,7 +117,8 @@ theorem hasSignParity_signProjection {χ : ℕ → ℝˣ → ℂ} (p : Fin n →
     _ = ∑ b : Fin n → Bool, signCharacter p t * R b :=
       Equiv.sum_comp e (fun b => signCharacter p t * R b)
 
-/-- On the compact group, the sign projection is the average of the sign translates. -/
+/-- On the compact group, the polynomial evaluates to the character-weighted sum of the
+sign translates. -/
 theorem orthogonalEval_signProjection (p : Fin n → ℕ) (P : MvPolynomial (Fin n × Fin n) ℂ)
     (k : Matrix.unitaryGroup (Fin n) ℝ) :
     orthogonalEval (signProjection p P) k =

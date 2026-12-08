@@ -1,0 +1,5 @@
+# Gamma-regularized mixed-size real crossings
+
+`RealMixedPairGammaMap.inducedFirst` and `RealMixedPairGammaMap.characterFirst` compose two Gamma-regularized Frobenius maps for the exchange of a size-two induced block and a character. The maps are weakly analytic on the full parameter line by the finite compact degree bounds. The recurrences and reflection symmetries satisfy the two rank-three landing theorems, so the resulting functions satisfy the induction window in the target.
+
+For either order, write the first difference as `ν` and the second as `ν + p`, with `p` the absolute induction weight. In the closed half-plane `Re(ν + p/2) ≥ 0`, a pole of the first real Gamma factor has `ν = −m` with `0 ≤ 2m ≤ p`. The two parities force the positive integer `p − m` to be a numerator root of the second multiplier. The second crossing then has a finite Fourier cutoff bounded by `p`. The rank-three uncertainty lemma for a finite window adjacent to the target induction window forces the composite to vanish.

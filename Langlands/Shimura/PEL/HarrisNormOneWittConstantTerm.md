@@ -1,0 +1,7 @@
+# The constant-term criterion for non-elliptic Witt orbital integrals
+
+For a function \(b\) on the signed norm-one group, `harrisNormOneWittConstantTerm` is the radical Haar integral of \(n\mapsto b(k^{-1}l n k)\), where \(l\) is in the image of the Witt Levi product and \(k\) is in the right compact factor. `HasHarrisNormOneWittRadicalMajorants` asks for a common integrable bound on \(n\mapsto |b(g n h)|\) as \(g,h\) range over two prescribed compact sets.
+
+The theorem `orbitalValues_of_harrisNormOneWittConstantTerms` gives absolute convergence and zero orbital integral at every regular semisimple non-elliptic point, for any of the supplied orbital measures, when \(b\) is continuous, admits these bounds, and has zero Witt constant terms.
+
+The regular non-elliptic point has a Witt Levi representative. Conjugation transports the centralizer Haar measure and its compatible quotient measure to that representative. The unfolded orbital measure is a positive multiple of product Haar in the variables \(m,n,k\). In those coordinates the left and right translates of the radical variable range over continuous images of compact sets, so the common radical majorant is integrable against the whole product. Fubini then evaluates the radical integral first. The Levi factor \(m^{-1}p m\) of each integrand is in the image of the Levi product homomorphism, so its radical integral is the assumed zero constant term. Conjugation invariance for the transported quotient measure gives the conclusion at the original point.

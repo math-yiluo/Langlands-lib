@@ -43,4 +43,4 @@ Put `s' = shiftedExponent n (k ↦ e_k + s_k)`.
 
 ## Source
 
-Mœglin and Waldspurger define the operators `M(σ, π, ·)` and their normalizations in §I.1, p. 607. On pp. 608–609 they invoke holomorphy and nonvanishing of the normalized operators for tempered blocks on the closed inversion cone. The result here is a derived input for blocks of size one. The article neither states it nor follows this compact-picture argument. [Mœglin–Waldspurger, Le spectre résiduel de GL(n), Ann. Sci. ÉNS 22 (1989), §I.1, pp. 607–609](https://www.numdam.org/articles/10.24033/asens.1595/)
+Mœglin and Waldspurger state holomorphy and nonvanishing of the normalized operators for tempered blocks on the closed inversion cone in §I.1 (2), p. 607. They prove it on pp. 608–609, citing Borel–Wallach for the strictly ordered case. The compact-picture argument here supplies unnormalized nonvanishing for real blocks of size one. [Mœglin–Waldspurger, Le spectre résiduel de GL(n), Ann. Sci. ÉNS 22 (1989), §I.1, pp. 607–609](https://www.numdam.org/articles/10.24033/asens.1595/)

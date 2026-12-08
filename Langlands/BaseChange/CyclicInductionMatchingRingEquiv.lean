@@ -16,7 +16,8 @@ open MeasureTheory Langlands.JacquetLanglands
 
 universe u v u' v'
 
-private theorem residueNormalizedAbsoluteValue_ringEquiv
+/-- Bicontinuous field isomorphisms preserve the residue-normalized absolute value. -/
+theorem residueNormalizedAbsoluteValue_ringEquiv
     {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
     {F' : Type u'} [Field F'] [ValuativeRel F'] [TopologicalSpace F']
     [IsNonarchimedeanLocalField F']

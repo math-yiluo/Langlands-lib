@@ -1,0 +1,5 @@
+# Finite comparison of covering Eisenstein and intertwining operators
+
+`CoverEisensteinCompactComparisonStatement` uses a finite expansion of the source parameter twist for a change from \(K\) to \(L\). Wherever the comparison terms are summable and the comparison intertwining integrands are integrable, the same expansion holds for the actual Eisenstein series and intertwining integrals. The normalized intertwining operator for \(K\) is the corresponding finite combination for \(L\), multiplied by the ratio of target height powers.
+
+The proof `coverEisensteinCompactComparison` passes the finite expansion through the sum and the integral. The constant-term integrands of continuous rationally invariant comparison series are integrable on the compact unipotent quotient. Thus the same finite combination carries through the constant term. After the target height twist, the difference between the constant term and the intertwining operator transforms by the same ratio as the operator. This is the comparison used to change compact subgroup in the covering difference-polynomial equation of Bernstein–Lapid, §8.5.

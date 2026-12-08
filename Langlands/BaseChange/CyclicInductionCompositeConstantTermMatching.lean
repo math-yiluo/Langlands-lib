@@ -144,8 +144,9 @@ attribute [local instance] LocalFieldTopology.generalLinear_t2Space
 
 /-- Composite constant-term matching (Henniart–Herb §7.8). Let `E'/F` be a cyclic extension of
 nonarchimedean local fields of degree `q` and `E ≅ E'^(p+1)` a cyclic `F`-algebra, with
-coordinates compatible with the generators, and let `x` conjugate the restriction embedding of
-`GL_m(E)` to the restriction of the block diagonal embedding. If the test `φ'(g) = φ(x g x⁻¹)`
+coordinates compatible with the generators, and let `x` conjugate the reindexed restriction
+of the block diagonal embedding to the restriction embedding of `GL_m(E)`.
+If the test `φ'(g) = φ(x g x⁻¹)`
 matches the Schwartz–Bruhat test `f'` on `GL_{m(p+1)}(E')` for the weight `ω'(g) = ω(x g x⁻¹)`
 and the cyclic induction factor of `E'/F`, then `φ` matches the normalized constant term of `f'`
 composed with the block coordinates, for the cyclic induction factor of `E/F`. The measure on

@@ -310,9 +310,12 @@ finite adelic points such that
 * for some order `Λ` of `B` stable under `σ` and some `N₀ > 0`, at every level `N > 0`
   divisible by `N₀` the finite measures of the principal congruence subgroups and the trace
   discriminants of the lattices `L_N = 𝔤 ∩ NΛ`, `L'_N = 𝔤' ∩ NΛ` satisfy
-  `μ_f(K_N)² |disc L_N| = μ'_f(K'_N)² |disc L'_N|`, that is,
-  `μ_f(K_N) vol(L'_N) = μ'_f(K'_N) vol(L_N)` for the self-dual measure `vol` of the trace form,
-  for which `vol(L̂) = |disc L|^{-1/2}`. -/
+  `μ_f(K_N)² |disc L_N| = μ'_f(K'_N)² |disc L'_N|`.
+
+When the restricted trace pairings are nondegenerate, the equality compares the Haar
+volumes divided by the self-dual volumes of the corresponding completed Lie lattices.
+For a lattice `L` in this case, its self-dual volume for the standard finite adelic
+character is `vol(L̂) = |disc L|^{-1/2}`. -/
 def AreTraceCompatible [Module.Finite ℚ B] (σ σ' : AlgebraInvolution ℚ B)
     (m : Measure σ.SlicePoints) (m' : Measure σ'.SlicePoints) : Prop :=
   ∃ (μ₁ : Measure σ.realSlice) (μf : Measure σ.FiniteAdelicPoints)

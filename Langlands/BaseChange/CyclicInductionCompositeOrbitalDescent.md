@@ -114,8 +114,8 @@ are the following.
   by `exists_localCyclicProductCoordinates`.
 - \(a_F\) is nonnegative, \(\kappa\) is trivial on the norms from
   \(E'\), and \(\sigma e_0 = (-1)^{m((p+1)q-1)} e_0\).
-- \(x\) conjugates the restriction of \(\gamma\) along \(b\) to the
-  reindexed restriction along \(b'\) of the block diagonal element. Such
+- Conjugating the reindexed restriction along \(b'\) of the block
+  diagonal element by \(x\) gives the restriction of \(\gamma\) along \(b\). Such
   an \(x\) is given by
   `exists_conj_algebraRestrictionEmbedding_composite`.
 - The weight, measure and test on \(\mathrm{GL}_{m(p+1)q}(F)\) are those

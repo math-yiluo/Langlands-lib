@@ -341,9 +341,8 @@ end Continuity
 
 section Irreducibility
 
-/-- A bounded operator intertwining two operators vanishes if it vanishes on a set of
-eigenvectors of the first with dense span whose eigenvalues are not eigenvalues of the
-second. -/
+/-- A bounded intertwiner vanishes when the first operator has a dense span of
+eigenvectors whose eigenvalues have zero eigenspaces for the second operator. -/
 theorem eq_zero_of_mul_eq_mul_of_eigenvectors {A T₁ T₂ : E →L[ℂ] E} (hA : A * T₁ = T₂ * A)
     {S : Set E} (hS : Dense (Submodule.span ℂ S : Set E))
     (hS₁ : ∀ v ∈ S, ∃ c : ℂ, T₁ v = c • v ∧ ∀ w, T₂ w = c • w → w = 0) : A = 0 := by

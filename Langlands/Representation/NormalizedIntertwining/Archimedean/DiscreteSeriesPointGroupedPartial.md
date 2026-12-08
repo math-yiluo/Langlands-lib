@@ -1,0 +1,7 @@
+# Partial slices of a contiguous refinement
+
+`GroupedPartialSliceStatement` takes a right \(K\)-finite vector in the flattened normalized induction of a contiguous refinement at \(s_i+v_{ij}\), with \(s_i\) complex and \(v_{ij}\) real. At a compact point, varying one outer Levi block and fixing the others gives a \(K_i\)-finite vector of the inner induction at \(v_{ij}\). The statement takes a smooth compact Iwasawa factor for the chosen block, supplied by `realCompactFactor` or `complexCompactFactor` over the two archimedean fields.
+
+The embedded inner unipotent radical acts trivially, and the factorization of the normalized character identifies each inner Levi slice with a scalar multiple of a restricted flattened Levi slice. In a product of flattened block coefficients, that restriction evaluates the blocks outside the chosen outer block at the identity. Thus the inner slice lies in the product of the chosen block's fine coefficients. Smoothness follows by left translating the original function and restricting to the chosen block. The right \(K_i\)-translates of the partial slice belong to a linear image of the finite-dimensional span of the original vector's right \(K\)-translates. The smooth finite covariance criterion completes the proof.
+
+This is the blockwise slice calculation for the induction in stages used in Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.8(ii), printed pp. 635–638.

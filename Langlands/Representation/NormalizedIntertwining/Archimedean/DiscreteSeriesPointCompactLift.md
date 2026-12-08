@@ -1,0 +1,7 @@
+# Lifting finite compact slices
+
+`CompactFiniteCoinductionLiftStatement` gives a lifting property for the compact coefficient functions used in induction in stages. Let \(H\) be a compact topological group mapping to a group \(K\), and let \(q\) intertwine two representations of \(H\). A right \(K\)-finite function on \(K\) with left \(H\) covariance and values in the range of \(q\) has a right \(K\)-finite covariant lift if the source coefficient module is locally finite and its orbit maps are weakly continuous.
+
+The proof takes the finite-dimensional orbit module of the function under right translation. Evaluation at the identity intertwines its restricted \(H\)-action with the action on the target coefficients, and its values lie in the range of \(q\). Compact Maschke lifts this evaluation map. The lifted function is the value of a fixed linear map on the original right translates. Its translates span a finite-dimensional space, and applying \(q\) pointwise recovers the original function. The orbit formula also preserves weak continuity of the scalar evaluations when the original orbit map is weakly continuous.
+
+In the suffix induction of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.8(ii), printed pp. 637–638, the range of an operator on a segment is used as a coefficient module for further induction. The lifting property supplies the algebraic compact function step for passing from pointwise membership in such a range to a finite covariant preimage.

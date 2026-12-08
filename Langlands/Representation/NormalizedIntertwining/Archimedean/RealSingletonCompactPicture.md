@@ -1,8 +1,8 @@
-# Sign projections and the compact picture of the real principal series
+# Sign-weighted sums and the compact picture of the real principal series
 
 Polynomials in the matrix entries `X_{ij}` of `O(n)` produce vectors of a real principal series. The construction is `RealGramFunction.gramFunction`, and a polynomial qualifies when it has the sign parity `HasSignParity χ P` of the characters `χ`. Both are defined in `Langlands.Representation.Archimedean.RealGramFunction`. This module, in the namespace `RealCompactPicture`, supplies three tools for the nonvanishing argument of `RealSingletonNonvanishing`:
 
-- a projection of arbitrary polynomials onto those with a prescribed sign parity;
+- a weighted sum of sign translates giving polynomials of prescribed sign parity;
 - row monomials with no common zero on `O(n)`;
 - the upper triangular factor in the decomposition `g = b κ̂(g)`.
 
@@ -15,13 +15,13 @@ Polynomials in the matrix entries `X_{ij}` of `O(n)` produce vectors of a real p
 - `signReal (boolSign b) = boolSign b` (`signReal_boolSign`);
 - injectivity (`boolSign_injective`).
 
-## Sign projection
+## Sign-weighted sums
 
 - `signSubst ε P` substitutes `ε_i X_{ij}` for `X_{ij}`. `eval_signSubst` computes its evaluation.
 - `signCharacter p b = ∏_l boolSign(b_l)^{p_l}`, viewed in `ℂ`. It squares to one (`signCharacter_mul_self`).
-- `signProjection p P = ∑_b signCharacter p b · signSubst (boolSign ∘ b) P`, a sum over all `b : Fin n → Bool`. `eval_signProjection` evaluates it.
+- `signProjection p P = ∑_b signCharacter p b · signSubst (boolSign ∘ b) P`, a sum over all `b : Fin n → Bool`. Division by \(2^n\) gives the projection onto polynomials of the prescribed parity. `eval_signProjection` evaluates the sum without this division.
 - `hasSignParity_signProjection`: let `χ : ℕ → ℝˣ → ℂ` and `p : Fin n → ℕ` satisfy `χ_l(sgn x) = sgn(x)^{p_l}` for all `l : Fin n` and `x ∈ ℝˣ`. Then `signProjection p P` has the sign parity of `χ` for every `P`. The proof reindexes the sum over `b` by `b ↦ b xor t`, where `t` records the signs of the row scalars.
-- `orthogonalEval_signProjection`: on `O(n)`, the sign projection evaluates to `∑_b signCharacter p b · P(diag(boolSign ∘ b) k)`, where `diag(boolSign ∘ b) = signDiagonal (boolSign ∘ b)` and `orthogonalEval` is the evaluation of a polynomial on `O(n)`.
+- On `O(n)`, `orthogonalEval_signProjection` evaluates the weighted sum as `∑_b signCharacter p b · P(diag(boolSign ∘ b) k)`, where `diag(boolSign ∘ b) = signDiagonal (boolSign ∘ b)` and `orthogonalEval` is the evaluation of a polynomial on `O(n)`.
 
 ## Row monomials
 

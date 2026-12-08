@@ -97,10 +97,12 @@ Proposition (a), printed p. 445).
 
 For a product \(Z(\Delta_1)\times\cdots\times Z(\Delta_k)\) of segment representations, take
 \(C\) to group two adjacent segments \(\Delta_j,\Delta_{j+1}\) into one block and leave the
-others alone. When \(Z(\Delta_j)\times Z(\Delta_{j+1})\) has length two, the proposition says
-that an irreducible subrepresentation of the whole product embeds into the product in which
-the pair is replaced by its socle or by its cosocle. This is the exchange step in the proof that
-every irreducible genuine representation is a representation \(Z(\mathfrak m)_\omega\)
+others alone. The proposition gives an irreducible subquotient of the pair product as its
+replacement factor. When the pair product has length two,
+`SmoothRep.isSubrepresentation_or_isQuotient_of_isSubquotient` places the factor among the
+irreducible subrepresentations or irreducible quotients. The linked-pair argument uses the
+additional endpoint information in Proposition 7.4 to identify the irreducible socle of
+a weakly preceding pair. This contributes the local exchange in the exhaustion proof
 (Mínguez–Sécherre, *Représentations banales de GL_m(D)*, Compos. Math. 149 (2013), §5.7,
 printed p. 693–694, following Zelevinsky, *Induced representations of reductive p-adic groups.
 II*, Ann. Sci. ÉNS 13 (1980), §6.7).

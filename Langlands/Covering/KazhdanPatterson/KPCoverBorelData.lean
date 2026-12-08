@@ -19,8 +19,9 @@ Kazhdan–Patterson:
   (`Langlands.Covering.GenuineAutomorphic.borelUnipotentSplitting`) gives a lift
   `kpBorelUnipotentLift` of the adelic unipotent radical, which is a unipotent lift in the sense
   of `Langlands.Covering.CentralCover.IsUnipotentLift` (Mœglin–Waldspurger I.1.3 (3));
-* the preimage of the archimedean standard compact subgroup used by the Kazhdan–Patterson
-  statements is the archimedean part of the standard maximal compact subgroup of `GL_r(𝔸)`.
+* the archimedean standard compact subgroup of the linear group is the preimage of the
+  adelic standard maximal compact subgroup under the inclusion of archimedean points
+  (`kpArchimedeanCompact_eq_comap_ofInfinite`).
 -/
 
 noncomputable section

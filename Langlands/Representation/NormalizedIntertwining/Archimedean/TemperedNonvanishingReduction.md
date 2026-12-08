@@ -5,6 +5,13 @@
 meromorphic cocycle to values at regular parameters. It divides by the three
 nonzero denominators in the identity of linear maps.
 
+`NormalizedHolomorphicOnReorderings` gives the closed-cone holomorphy condition
+for every permutation of a fixed family of blocks, with the Haar measure
+parameter fixed. `normalizedValue_ne_zero_of_longest` uses this condition and
+longest-permutation nonvanishing for the reorderings of an irreducible
+admissible family. This restriction suffices because the sorted families in
+the proof are reorderings of the original family.
+
 `temperedHolomorphyFor_of_longest` assumes the cocycle, holomorphy on the closed
 inversion cone, and nonvanishing of the longest operator at parameters with
 weakly decreasing real parts. To deduce nonvanishing at an arbitrary allowed

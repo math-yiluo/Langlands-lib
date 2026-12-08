@@ -1,0 +1,5 @@
+# Transporter maps of the full Harris coefficient diagrams on trait models
+
+Suppose a scaled Harris transporter has a morphism between smooth proper trait models of its source and target. The models have finite locally constant coefficient sheaves and specified comparisons with the Harris inverse systems on their generic fibres. The model morphism is required to restrict to the given transporter on the generic fibres.
+
+`cmHarrisTransporterGenericSourceIso` compares the generic restriction of the model's pulled-back coefficient diagram with the inverse image of the arithmetic Harris coefficient diagram. It uses the two inverse-image composition isomorphisms along the commuting generic square. This comparison conjugates the natural arithmetic transport map to a natural map on the generic fibre of the source model. Unique extension into the model coefficient stages gives `cmHarrisModelTransporterCoefficientNatTrans`. Its components are the original chosen extensions `cmHarrisModelTransporterCoefficient` used in the specialization theorem.

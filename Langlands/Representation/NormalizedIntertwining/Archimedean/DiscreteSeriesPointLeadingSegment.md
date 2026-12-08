@@ -1,0 +1,5 @@
+# The permutation on the remaining segments
+
+`DiscreteSeriesLeadingSegmentRemainderStatement` formalizes the permutation in Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.8(ii), printed p. 635, that follows the extraction of the first segment. The first segment has maximal upper endpoint, and the fine source has weakly decreasing real parts. The residual permutation fixes each position of the fully extracted segment. Its inversion gaps in the extracted parameter have nonnegative real parts.
+
+The proof compares predecessor sets in the extracted order and the full segment reversal order. Within the first segment, both orders reverse the entries. Both orders place that segment before the remaining entries. The matching predecessor sets give equal positions for the extracted entries. Every inversion of the residual permutation therefore involves two remaining entries, whose extracted order is their fine-source order. The fine-source order gives the claimed sign of their exponent difference.

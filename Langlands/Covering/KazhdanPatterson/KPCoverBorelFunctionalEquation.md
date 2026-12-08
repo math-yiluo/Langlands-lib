@@ -1,0 +1,9 @@
+# The finite-rank functional equation with smooth target sections
+
+`IsKPBorelFunctionalEquationOn` expresses the finite-expansion form of the KP Borel functional equation for a fixed source continuation and a specified subspace of target sections. The parameters are the diagonal exponents. The input intertwining and Eisenstein continuations agree with the corresponding integrals and series in sufficiently regular regions.
+
+`isKPBorelFunctionalEquationOn_of_archimedeanFinite` takes the equation for compact-finite target sections and a compact-finite expansion of the intertwiner. Given the continuous KP target character with real exponent and the covolume-one measure, it yields the finite-expansion equation for arbitrary smooth target sections of that character. The expansion and the Weyl identity are the ones in Bernstein–Lapid, *On the meromorphic continuation of Eisenstein series*, Theorem 2.3 (3) and (4), p. 191.
+
+The inducing spaces use the law of Kazhdan–Patterson, *Metaplectic forms*, §II.1, p. 108. The regular comparison uses their Borel coset sum on p. 109 and the Weyl integral of Proposition II.1.2 on p. 110, with additive Haar measure of covolume one as on pp. 109–110. The intertwining continuation is in flat coordinates with the output height removed.
+
+On a common regular chamber, the coefficient vector of the given expansion maps to a compact-finite section. Project the coefficient space onto the preimage of that section space. The projection fixes the original coefficient vector throughout its holomorphy domain by scalar meromorphic uniqueness. Apply the projection to the coordinate vectors to obtain the compact-finite spanning sections, and use the same finite linear combinations of their given Eisenstein continuations. Strict-chamber linearity proves regular agreement for these new continuations. Applying the compact-finite equation and using the fixed coefficient vector gives the desired identity.

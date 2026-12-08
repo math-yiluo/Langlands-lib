@@ -50,7 +50,9 @@ theorem normalizedHolomorphicAt_of_den_factor {a : Fˣ} {s : Fin B.length → �
     (normalizingNumerator S σ ds t * normalizingDenominator S σ ds a t) • U.num t
   rw [hfactor t, smul_smul, mul_assoc]
 
-private theorem isRealLanglandsParameter_singleton_of_mem (b : Block ℝ 1) (d : RealCharacterData)
+/-- A real determinant character contained in a block space gives a singleton Langlands
+parameter of that block. -/
+theorem isRealLanglandsParameter_singleton_of_mem (b : Block ℝ 1) (d : RealCharacterData)
     (hmem : RealRankOneStandardModule.characterVector d ∈ b.space) :
     IsRealLanglandsParameter b [.character d] := by
   let V := RealRankOneStandardModule.KF d

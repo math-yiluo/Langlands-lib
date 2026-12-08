@@ -1,0 +1,5 @@
+# Normal representatives of semisimple rank-one signature similitudes
+
+`SignatureRankOneNonEllipticNormalRepresentativeStatement` concerns a semisimple complex matrix that scales the Hermitian form of signature \((n-1,1)\) by a nonzero real multiplier. If one eigenvalue has squared modulus different from the multiplier, a change of basis preserving the signature form conjugates the matrix to a Euclidean normal one. The multiplier can have either sign.
+
+The normalized eigenframe supplied by `exists_similitudeFrame` has an orthonormal part and a hyperbolic pair. Its Gram matrix is the identity minus the outer product of the difference of the pair's coordinate vectors with its adjoint. Extending the normalized difference to a Euclidean orthonormal basis identifies this Gram matrix with an ordinary unitary conjugate of the signature matrix. The two frames with the same Gram matrix differ by a signature unitary matrix. In that signature unitary frame, the original similitude is an ordinary unitary conjugate of its diagonal eigenvalue matrix, which proves normality.

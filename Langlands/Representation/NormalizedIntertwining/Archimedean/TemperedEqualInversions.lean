@@ -31,19 +31,20 @@ theorem mem_equalInversionCone_inv {m : ℕ} {σ : Equiv.Perm (Fin m)} {s : Fin 
   simp only [Complex.sub_re] at he ⊢
   linarith
 
-/-- Regularity on the closed inversion cone and the cocycle give injectivity at
-parameters with zero real part on every inverted difference. -/
-theorem temperedInjectivityOnEqualInversions_of_cocycle
-    (hcoc : NormalizedCocycleFor F S) (hhol : TemperedHolomorphyOnClosedCone S) :
-    TemperedInjectivityOnEqualInversions S := by
-  intro a N B π hπ σ s hs A hA
-  have hπ' (i : Fin (permutedShape B σ).length) :=
-    hπ (σ⁻¹ i)
+/-- Regularity for each reordering and the cocycle give injectivity when every inverted
+difference has real part zero. -/
+theorem normalizedValue_injective_of_equalInversions
+    {N : ℕ} {B : BlockShape N} {a : Fˣ} {π : Blocks F B}
+    (hcoc : NormalizedCocycleFor F S)
+    (hπ : ∀ i, (π i).IsIrreducibleAdmissible ∧ IsTemperedBlock S (π i))
+    (hhol : NormalizedHolomorphicOnReorderings S a π)
+    (σ : Equiv.Perm (Fin B.length)) (s : Fin B.length → ℂ)
+    (hs : s ∈ equalInversionCone σ)
+    (A) (hA : IsNormalizedValue S a σ π s A) : Function.Injective A.1 := by
   have hs' : ∀ ij ∈ permutationInversions (permutedShape B σ).length σ⁻¹,
       0 ≤ (permutedParameter σ s ij.1 - permutedParameter σ s ij.2).re :=
     fun ij hij => (mem_equalInversionCone_inv (σ := σ) (s := s) hs ij hij).ge
-  obtain ⟨Q, hQ, hQs⟩ :=
-    hhol a N (permutedShape B σ) (permutedBlocks σ π) hπ' σ⁻¹ (permutedParameter σ s) hs'
+  obtain ⟨Q, hQ, hQs⟩ := hhol σ σ⁻¹ (permutedParameter (B := B) σ s) hs'
   have hD : IsNormalizedValue S a (B := permutedShape B σ) σ⁻¹ (permutedBlocks σ π)
       (permutedParameter σ s) (Q.value (permutedParameter σ s)) :=
     ⟨Q, hQ, hQs, rfl⟩
@@ -62,5 +63,14 @@ theorem temperedInjectivityOnEqualInversions_of_cocycle
   apply hEinj
   rw [hcomp]
   exact congrArg (Q.value (permutedParameter σ s)).1 hfg
+
+/-- Regularity on the closed inversion cone and the cocycle give injectivity at
+parameters with zero real part on every inverted difference. -/
+theorem temperedInjectivityOnEqualInversions_of_cocycle
+    (hcoc : NormalizedCocycleFor F S) (hhol : TemperedHolomorphyOnClosedCone S) :
+    TemperedInjectivityOnEqualInversions S := by
+  intro a N B π hπ
+  exact normalizedValue_injective_of_equalInversions hcoc hπ
+    (fun ρ => hhol a N (permutedShape B ρ) (permutedBlocks ρ π) (fun i => hπ (ρ⁻¹ i)))
 
 end Langlands.NormalizedIntertwining.Archimedean

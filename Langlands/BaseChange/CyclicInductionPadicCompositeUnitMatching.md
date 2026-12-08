@@ -33,8 +33,9 @@ premise of the statement.
   \(c(\sigma x)_j = c(x)_{j+1}\) for \(j < p\) and
   \(c(\sigma x)_p = \tau(c(x)_0)\). If \(\sigma x = \varepsilon x\) for a
   scalar \(\varepsilon \in E\) all of whose coordinates equal
-  \(\varepsilon'\), then \(c(x)_k = \varepsilon'^{\,k} c(x)_0\) and
-  \(\tau(c(x)_0) = \varepsilon'^{\,p+1} c(x)_0\).
+  \(\varepsilon'\), the conclusion is
+  \(\tau(c(x)_0) = \varepsilon'^{\,p+1} c(x)_0\). The proof first obtains
+  \(c(x)_k = \varepsilon'^{\,k} c(x)_0\) by iterating the shift.
 - `compositeCoordinate_eigen`: for \(q > 0\), if
   \(\sigma e_0 = (-1)^{m((p+1)q-1)} e_0\), then
   \(\tau(c(e_0)_0) = (-1)^{m(p+1)(q-1)} c(e_0)_0\). This is the previous
@@ -102,8 +103,8 @@ Proof.
    `Langlands.BaseChange.CyclicInductionCompositeIntegralConjugator`),
    applied with the valuation rings of \(P\) and \(Q\), gives
    \(x \in \mathrm{GL}_{m(p+1)q}(\mathcal O_P)\) conjugating the
-   restriction embedding along \(b\) into the restriction along \(b'\) of
-   the block diagonal embedding.
+   reindexed restriction along \(b'\) of the block diagonal element
+   into the restriction along \(b\).
 3. Since \(Q/P\) is cyclic of degree \(q\), \(q = \dim_P Q > 0\), and
    `compositeCoordinate_eigen` gives
    \(\tau(c(e_0)_0) = (-1)^{m(p+1)(q-1)} c(e_0)_0\).

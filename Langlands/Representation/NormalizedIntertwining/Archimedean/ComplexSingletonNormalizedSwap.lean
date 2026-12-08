@@ -19,7 +19,9 @@ open RealBlockFourierFinite (expMode expMode_add)
 
 set_option backward.isDefEq.respectTransparency false
 
-private theorem isComplexLanglandsParameter_singleton_of_mem (b : Block ℂ 1)
+/-- A complex determinant character contained in a block space gives a singleton Langlands
+parameter of that block. -/
+theorem isComplexLanglandsParameter_singleton_of_mem (b : Block ℂ 1)
     (d : ComplexCharacterData)
     (hmem : (fun g => (d.character (Matrix.GeneralLinearGroup.det g) : ℂ)) ∈ b.space) :
     IsComplexLanglandsParameter b [d] := by

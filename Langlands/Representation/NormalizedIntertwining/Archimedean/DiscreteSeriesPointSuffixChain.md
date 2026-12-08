@@ -1,0 +1,7 @@
+# The chain of suffix extractions
+
+The inner induction in Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.8(ii), printed pp. 635–637, extracts a suffix of the leading segment by adjoining one entry at a time. Assume the real parts of the fine-source parameters are weakly decreasing at the point, as in condition (*) on p. 633. `segmentSuffixEntry` locates an entry in the fine source. `segmentSuffixStage` keeps the prefix with real exponents at least one above the new exponent, places the chosen suffix in reverse fine-source order, and retains the order of the remaining entries.
+
+The empty suffix gives the identity permutation. If the chosen segment has maximal upper endpoint, the cut for the full suffix is zero. The full suffix then comes first in reverse fine-source order, which places its entries in increasing exponent order. The proof compares the stages at indices \(d+1\) and \(d\). Their cuts are the thresholds at \(e\) and \(e+1\), where \(e\) is the real exponent of the entry at \(d\). The cut comparison places every inversion of the transition in the closed tempered inversion cone.
+
+`DiscreteSeriesSuffixStageRegularityFor` takes irreducible admissible tempered blocks and the weakly decreasing fine-source order at the chosen point. The proof applies `TemperedHolomorphyOnClosedCone` to the transition from the old stage. The resulting ambient normalized presentation has nonzero denominator at the old stage's permuted parameter. Pulling it back along the affine parameter map gives a restricted presentation regular at the chosen point.

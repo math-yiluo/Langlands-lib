@@ -71,6 +71,48 @@ private theorem real_chartJacobian (u : ℂ) {θ : ℝ} (hθ : 0 < Real.sin θ) 
   congr 2
   ring
 
+/-- A sine-power formula for the real signed chart identifies its integral over
+the inversion coordinates with the angle integral, scaled by the Haar measure. -/
+theorem real_adjacentSwapIntegral_eq_angleIntegral
+    (hij : (j : ℕ) = (i : ℕ) + 1) (μ : AdditiveHaarMeasure ℝ)
+    (f : Langlands.GeneralLinear n ℝ → ℂ) (g : Langlands.GeneralLinear n ℝ) (u : ℂ)
+    (hchart : ∀ θ ∈ Ioo 0 Real.pi,
+      f (adjacentSignedChart ℝ i j (by omega) (cotan θ) * g) =
+        (Real.sin θ : ℂ) ^ (u + 1) * f (blockRotation n i θ * g))
+    (hW : IntegrableOn (fun θ : ℝ => (Real.sin θ : ℂ) ^ (u - 1) *
+      f (blockRotation n i θ * g)) (Ioo 0 Real.pi)) :
+    Integrable (adjacentSwapIntegrand ℝ i j f g) (Measure.pi fun _ => μ.measure) ∧
+      ∫ x, adjacentSwapIntegrand ℝ i j f g x ∂(Measure.pi fun _ => μ.measure) =
+        (Measure.addHaarScalarFactor μ.measure (volume : Measure ℝ) : ℂ) *
+          ∫ θ in Ioo 0 Real.pi, (Real.sin θ : ℂ) ^ (u - 1) * f (blockRotation n i θ * g) := by
+  let c := Measure.addHaarScalarFactor μ.measure (volume : Measure ℝ)
+  have hμ : μ.measure = c • volume := Measure.isAddLeftInvariant_eq_smul _ _
+  let V := fun z : ℝ => f (adjacentSignedChart ℝ i j (by omega) z * g)
+  let W := fun θ : ℝ => (Real.sin θ : ℂ) ^ (u - 1) * f (blockRotation n i θ * g)
+  have hVW (θ : ℝ) (hθ : θ ∈ Ioo 0 Real.pi) : ((Real.sin θ ^ 2)⁻¹ : ℝ) • V (cotan θ) = W θ := by
+    dsimp only [V, W]
+    rw [hchart θ hθ]
+    exact real_chartJacobian u (sin_pos_of_mem_Ioo hθ) _
+  have hj := integrableOn_image_iff_integrableOn_abs_deriv_smul measurableSet_Ioo
+    (fun θ hθ => (hasDerivAt_cotan (sin_pos_of_mem_Ioo hθ).ne').hasDerivWithinAt)
+    cotan_injOn V
+  rw [cotan_image, integrableOn_univ] at hj
+  have hV : Integrable V := hj.mpr (hW.congr_fun (fun θ hθ => by
+    rw [abs_neg, abs_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
+    exact (hVW θ hθ).symm) measurableSet_Ioo)
+  have hvw : (∫ z, V z) = ∫ θ in Ioo 0 Real.pi, W θ := by
+    rw [integral_eq_integral_cotan]
+    exact setIntegral_congr_fun measurableSet_Ioo hVW
+  have hVμ : Integrable V μ.measure := by
+    rw [hμ]
+    exact hV.smul_measure_nnreal
+  obtain ⟨hI, hI_eq⟩ := adjacentSwapIntegrand_integral hij μ.measure f g hVμ
+  refine ⟨hI, ?_⟩
+  change (∫ x, adjacentSwapIntegrand ℝ i j f g x ∂(Measure.pi fun _ => μ.measure)) =
+    (c : ℂ) * ∫ θ in Ioo 0 Real.pi, W θ
+  rw [hI_eq, hμ, integral_smul_nnreal_measure, NNReal.smul_def, Complex.real_smul]
+  exact congrArg ((c : ℂ) * ·) hvw
+
 /-- An entire regularization of the real angle integral gives an entire
 regularization of the corresponding compact evaluation of the swap integral. -/
 theorem exists_differentiable_real_adjacentSwapIntegral_of_angleIntegral
@@ -95,44 +137,26 @@ theorem exists_differentiable_real_adjacentSwapIntegral_of_angleIntegral
   let g : Langlands.GeneralLinear n ℝ := Unitary.toUnits k
   let φ := fun θ : ℝ => (f 0).val (blockRotation n i θ * g)
   let c := Measure.addHaarScalarFactor μ.measure (volume : Measure ℝ)
-  have hμ : μ.measure = c • volume := Measure.isAddLeftInvariant_eq_smul _ _
   have hu : Differentiable ℂ u := by fun_prop
   change ∃ G : (Fin n → ℂ) → ℂ, Differentiable ℂ G ∧ ∀ s, 0 < (u s).re → _
   refine ⟨fun s => (c : ℂ) * H (u s), (hH.comp hu).const_mul _, fun s hs => ?_⟩
-  let V := fun z : ℝ => (f s).val (adjacentSignedChart ℝ i j (by omega) z * g)
   let W := fun θ : ℝ => (Real.sin θ : ℂ) ^ (u s - 1) * φ θ
   obtain ⟨hW, hH_eq⟩ : IntegrableOn W (Ioo 0 Real.pi) ∧
       H (u s) = r (u s) * ∫ θ in Ioo 0 Real.pi, W θ :=
     hEq (u s) hs
-  have hVW (θ : ℝ) (hθ : θ ∈ Ioo 0 Real.pi) : ((Real.sin θ ^ 2)⁻¹ : ℝ) • V (cotan θ) = W θ := by
-    have hsin := sin_pos_of_mem_Ioo hθ
+  have hWfun : (fun θ : ℝ => (Real.sin θ : ℂ) ^ (u s - 1) *
+      (f s).val (blockRotation n i θ * g)) = W := by
+    funext θ
     have hk : blockRotation n i θ * g ∈ unitaryCompact ℝ n :=
       (unitaryCompact ℝ n).mul_mem (blockRotation_mem_unitaryCompact n i θ) k.2
-    have he := hflat s ⟨_, hk⟩
-    change (f s).val (blockRotation n i θ * g) = _ at he
-    dsimp only [V, W, φ]
-    rw [eval_adjacentSignedChart_real d hχ hij (f s) g hsin, he]
-    exact real_chartJacobian (u s) hsin _
-  have hj := integrableOn_image_iff_integrableOn_abs_deriv_smul measurableSet_Ioo
-    (fun θ hθ => (hasDerivAt_cotan (sin_pos_of_mem_Ioo hθ).ne').hasDerivWithinAt)
-    cotan_injOn V
-  rw [cotan_image, integrableOn_univ] at hj
-  have hV : Integrable V := hj.mpr (hW.congr_fun (fun θ hθ => by
-    rw [abs_neg, abs_of_nonneg (inv_nonneg.mpr (sq_nonneg _))]
-    exact (hVW θ hθ).symm) measurableSet_Ioo)
-  have hvw : (∫ z, V z) = ∫ θ in Ioo 0 Real.pi, W θ := by
-    rw [integral_eq_integral_cotan]
-    exact setIntegral_congr_fun measurableSet_Ioo hVW
-  have hVμ : Integrable V μ.measure := by
-    rw [hμ]
-    exact hV.smul_measure_nnreal
-  obtain ⟨hI, hI_eq⟩ := adjacentSwapIntegrand_integral hij μ.measure (f s).val g hVμ
+    exact congrArg ((Real.sin θ : ℂ) ^ (u s - 1) * ·) (hflat s ⟨_, hk⟩)
+  obtain ⟨hI, hI_eq⟩ := real_adjacentSwapIntegral_eq_angleIntegral hij μ (f s).val g (u s)
+    (fun θ hθ => eval_adjacentSignedChart_real d hχ hij (f s) g (sin_pos_of_mem_Ioo hθ))
+    (hWfun.symm ▸ hW)
   refine ⟨hI, ?_⟩
   change (c : ℂ) * H (u s) = r (u s) *
     ∫ x, adjacentSwapIntegrand ℝ i j (f s).val g x ∂(Measure.pi fun _ => μ.measure)
-  rw [hH_eq, hI_eq, hμ, integral_smul_nnreal_measure, NNReal.smul_def, Complex.real_smul]
-  change _ = _ * ((c : ℂ) * ∫ z, V z)
-  rw [hvw]
+  rw [hH_eq, hI_eq, hWfun]
   ring
 
 /-- Each compact evaluation of the real adjacent-swap integral, multiplied by

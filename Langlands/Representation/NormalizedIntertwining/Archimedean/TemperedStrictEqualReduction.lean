@@ -50,21 +50,27 @@ private theorem rev_sort_inversions_equal {m : ℕ} (r : Fin m → ℝ) (hr : An
   exact le_antisymm (Tuple.monotone_sort r hij.le) (hr hji.le)
 
 set_option maxHeartbeats 450000 in
-/-- Closed-cone holomorphy, the cocycle, strict nonvanishing and equal-inversion injectivity
-imply the tempered holomorphy and nonvanishing assertion. -/
-theorem temperedHolomorphyFor_of_strict_and_equal
-    (hcoc : NormalizedCocycleFor F S) (hhol : TemperedHolomorphyOnClosedCone S)
-    (hstrict : TemperedStrictNonvanishing S)
-    (hequal : TemperedInjectivityOnEqualInversions S) : TemperedHolomorphyFor F S := by
-  apply temperedHolomorphyFor_of_longest hcoc hhol
-  intro a N B π hπ s hs W hW
+/-- Sorting the real parts factors the longest permutation into one whose inversions are
+strict and one whose inversions are equal. A nonzero strict value followed by an
+injective equal-inversion value is nonzero. -/
+theorem normalizedValue_revPerm_ne_zero_of_strict_and_equal
+    {N : ℕ} {B : BlockShape N} {a : Fˣ} {π : Blocks F B}
+    (hcoc : NormalizedCocycleFor F S) (hπ : ∀ i, (π i).IsIrreducibleAdmissible)
+    (hhol : NormalizedHolomorphicOnReorderings S a π)
+    (hstrict : ∀ (σ : Equiv.Perm (Fin B.length)) (s : Fin B.length → ℂ),
+      (∀ ij ∈ permutationInversions B.length σ, 0 < (s ij.1 - s ij.2).re) →
+        ∀ A, IsNormalizedValue S a σ π s A → A ≠ 0)
+    (hequal : ∀ (ρ σ : Equiv.Perm (Fin B.length)) (s : Fin B.length → ℂ),
+      (∀ ij ∈ permutationInversions B.length σ, (s ij.1 - s ij.2).re = 0) →
+        ∀ A, IsNormalizedValue S a (B := permutedShape B ρ) σ
+          (permutedBlocks ρ π) s A → Function.Injective A.1)
+    (s : Fin B.length → ℂ) (hs : Antitone (fun i => (s i).re))
+    (W) (hW : IsNormalizedValue S a Fin.revPerm π s W) : W ≠ 0 := by
   let ρ := Tuple.sort (fun i => (s i).re)
   let q := ρ⁻¹
   let v := (Fin.revPerm : Equiv.Perm (Fin B.length)) * ρ
   let πq := permutedBlocks q π
   let t := permutedParameter (B := B) q s
-  have hπq : ∀ i, (πq i).IsIrreducibleAdmissible ∧ IsTemperedBlock S (πq i) :=
-    fun i => hπ (q⁻¹ i)
   have hq : ∀ ij ∈ permutationInversions B.length q, 0 < (s ij.1 - s ij.2).re := by
     intro ij hij
     rw [Complex.sub_re, sub_pos]
@@ -74,19 +80,19 @@ theorem temperedHolomorphyFor_of_strict_and_equal
     rw [Complex.sub_re, sub_eq_zero]
     change (s (ρ ij.1)).re = (s (ρ ij.2)).re
     exact rev_sort_inversions_equal (fun i => (s i).re) hs hij
-  obtain ⟨P, hP, hPs⟩ := hhol a N B π hπ q s (fun ij hij => (hq ij hij).le)
-  obtain ⟨Q, hQ, hQt⟩ := hhol a N (permutedShape B q) πq hπq v t
+  obtain ⟨P, hP, hPs⟩ := hhol 1 q s (fun ij hij => (hq ij hij).le)
+  obtain ⟨Q, hQ, hQt⟩ := hhol q v t
     (fun ij hij => (hv ij hij).ge)
   have hA : IsNormalizedValue S a (B := B) q π s (P.value s) := ⟨P, hP, hPs, rfl⟩
   have hD : IsNormalizedValue S a (B := permutedShape B q) v πq t (Q.value t) :=
     ⟨Q, hQ, hQt, rfl⟩
-  have hA₀ := hstrict a N B π hπ q s hq (P.value s) hA
-  have hDinj := hequal a N (permutedShape B q) πq hπq v t hv (Q.value t) hD
+  have hA₀ := hstrict q s hq (P.value s) hA
+  have hDinj := hequal q v t hv (Q.value t) hD
   have hprod : v * q = Fin.revPerm := by simp [v, q, mul_assoc]
   suffices h : ∀ ω : Equiv.Perm (Fin B.length), ω = v * q →
       ∀ U, IsNormalizedValue S a (B := B) ω π s U → U ≠ 0 from h _ hprod.symm W hW
   rintro ω rfl U hU rfl
-  have H := normalizedValue_comp (B := B) hcoc (fun i => (hπ i).1) q v s hA hD hU
+  have H := normalizedValue_comp (B := B) hcoc hπ q v s hA hD hU
   apply hA₀
   apply Subtype.ext
   apply LinearMap.ext
@@ -96,5 +102,18 @@ theorem temperedHolomorphyFor_of_strict_and_equal
   have hx := LinearMap.congr_fun H x
   change 0 = (Q.value t).1 ((P.value s).1 x) at hx
   exact hx.symm.trans (map_zero (Q.value t).1).symm
+
+/-- Closed-cone holomorphy, the cocycle, strict nonvanishing and equal-inversion injectivity
+imply the tempered holomorphy and nonvanishing assertion. -/
+theorem temperedHolomorphyFor_of_strict_and_equal
+    (hcoc : NormalizedCocycleFor F S) (hhol : TemperedHolomorphyOnClosedCone S)
+    (hstrict : TemperedStrictNonvanishing S)
+    (hequal : TemperedInjectivityOnEqualInversions S) : TemperedHolomorphyFor F S := by
+  apply temperedHolomorphyFor_of_longest hcoc hhol
+  intro a N B π hπ
+  exact normalizedValue_revPerm_ne_zero_of_strict_and_equal hcoc (fun i => (hπ i).1)
+    (fun ρ => hhol a N (permutedShape B ρ) (permutedBlocks ρ π) (fun i => hπ (ρ⁻¹ i)))
+    (hstrict a N B π hπ)
+    (fun ρ => hequal a N (permutedShape B ρ) (permutedBlocks ρ π) (fun i => hπ (ρ⁻¹ i)))
 
 end Langlands.NormalizedIntertwining.Archimedean

@@ -1,0 +1,7 @@
+# Decay on the multiplier-one Harris group
+
+The multiplier-one chart identifies the multiplier-one subgroup with a product of complex unitary groups. The estimates apply to a coefficient of two \(K_\infty\)-finite vectors when the Harris real representation has a central character and is discrete series for the given Haar measure on the signed norm-one group. At the distinguished place, write \(t\ge 0\) for the radial coordinate of the ball orbit. Each element of the multiplier-one subgroup has a factorization as a boost of parameter \(t\) between two elements of the compact stabilizer.
+
+The two compact translates of the coefficient vectors lie in finite-dimensional subspaces. Expanding in orthonormal bases gives finitely many radial coefficients and bounds the coefficients in the expansion uniformly by the norms of the original vectors. `hasHalfLineExponentialDecay_harrisNormOneRadialCoefficient` gives exponential decay for each normalized radial coefficient. A common positive exponent for this finite family yields the bound \(B e^{-(n-1+\varepsilon)t}\) in `exists_exp_decay_harrisUnitaryChartAction`.
+
+The modulus \(s\) of the last diagonal entry at the distinguished place is \(\cosh t\). The inequality \(1\le s\le e^t\) bounds \(s^{n-1}\), and \(1+\log(s^2)\le 1+2t\). Absorbing the square of this last factor into \(e^{\varepsilon t}\) gives `exists_harrisNormOneCoefficientPositiveDecay`, with weight \((s^2)^{-(n-1)/2}(1+\log(s^2))^{-2}\).

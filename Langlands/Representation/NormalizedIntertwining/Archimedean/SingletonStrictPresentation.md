@@ -6,6 +6,8 @@ Fix an adjacent pair `j = i + 1` and write `u(s) = s_i − s_j + e_i − e_j` fo
 
 `exists_real_adjacentSingleton_strictPresentation` and `exists_complex_adjacentSingleton_strictPresentation` give, for the supplied additive Haar measure `μ`, one family `P` satisfying `IsAdjacentPresentationOnHalfPlane μ e P` whose value `P.value s` is nonzero at every `s` with `Re(u(s)) > 0`.
 
+The theorems with suffix `_with_denominator` also give an entire function \(d\) on \(\mathbb C\), with \(d\) nonzero as a function, such that \(P.\mathrm{den}(s)=d(s_i-s_j)\) for every \(s\). The continuation construction uses the rank-one regularizer at \(u(s)\) for the denominator. Translating the regularizer by \(e_i-e_j\) gives \(d\), and its nonvanishing at an effective difference in the half-plane shows that \(d\) is nonzero.
+
 The real and complex existence theorems use the entire continuation of the regularized compact coefficients. Over \(\mathbb R\), the regularizer uses the product of the two reciprocal Gamma factors for the parities. Over \(\mathbb C\), it uses the reciprocal Gamma factor indexed by the parity of the weight difference. Both regularizers are nonzero on the strict half-plane. The continuation of the compact coefficients constructs a single family of intertwining maps whose values agree with the integral throughout that half-plane.
 
 The pointwise rank-one integral nonvanishing theorems (`RealSingletonStrictIntegral`, `ComplexSingletonStrictIntegral`) give nonzero values of these presentations throughout the same region.

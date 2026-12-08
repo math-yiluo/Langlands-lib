@@ -1,0 +1,7 @@
+# Smooth sections for the rational power-center subgroup
+
+`kpStandardBorelTorusSections` describes smooth standard Borel cover sections in the scheme presentation. It imposes invariance under the lifted adelic radical and rational Levi, smoothness and finite level, archimedean center finiteness, moderate growth, and covariance under the rational power-center subgroup with the scheme half modulus.
+
+For the tame-level restricted-product cocycle datum, `kpStandardBorelTorusSections_eq` identifies this space with the KP section space for the given power-center character. The hypotheses include the local covering topology, the rational splitting, a positive-size closed matrix representation, the archimedean differential data, the centralizer identity for the rational power-center subgroup, and the extension of the KP character with its real exponent. The regularity, growth and covariance of a KP section give the scheme conditions. In the reverse direction, the scheme radical lift contains the block unipotent lifts and the scheme rational Levi lift gives rational diagonal invariance. The half-modulus equality and restriction of the character give the power-center law.
+
+The standard Borel Levi is a split torus. Its adelic preimage is the matrix diagonal preimage. The rational power-center subgroup contains the covering kernel, and the extended character is faithful there when the original coefficient character is faithful. These identifications supply the torus data of Kazhdan and Patterson, *Metaplectic Forms*, §II.1, printed pp. 107–109.

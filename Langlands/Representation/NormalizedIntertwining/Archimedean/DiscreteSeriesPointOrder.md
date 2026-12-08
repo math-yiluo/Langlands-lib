@@ -1,0 +1,7 @@
+# Ordering the segments and entries in a discrete-series diagram
+
+In Mœglin–Waldspurger, *Le spectre résiduel de GL(n)* (1989), §I.6.3, p. 622, segments are ordered by decreasing upper endpoint and then by decreasing lower endpoint. `segmentDominanceSort` obtains that order using a lexicographic sort. The archimedean linkage criterion in §I.7, p. 624, requires the lower and upper endpoints to increase by at least one in the same direction. `SegmentEndpointsSeparated` records that necessary condition.
+
+An inversion of the dominance sort exchanges a segment with a later segment whose upper endpoint is greater or equal. If both endpoints of the later segment exceed the respective endpoints of the earlier segment by at least one, their centers have the same separation. `segmentDominanceSort_inversion_of_centerStrip` excludes this via condition (c), proving the endpoint part of the unlinked exchanges on pp. 634–635. In the ordered fine source, the real parts of the exponents within a segment strictly decrease with its entry index. `strictMono_segmentIndices_of_antitone` uses that decrease to identify the order of those entries.
+
+For the exchange in the suffix induction on p. 638, `segmentSuffixStep_not_endpoints_separated` applies the interval between consecutive cuts. Each remaining singleton in that interval has a real exponent at least the enlarged segment’s upper endpoint and strictly less than that endpoint plus one. The upper endpoint inequalities for linkage fail in both orientations.

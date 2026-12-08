@@ -1,0 +1,7 @@
+# Adjacent normalized holomorphy for real standard models
+
+`RealStandardAdjacentHolomorphy` is the closed-cone holomorphy assertion for an adjacent exchange of canonical real discrete-series blocks in an arbitrary block shape. The parameters use the positive weight convention for the size-two discrete series. The normalization is that of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.1. [Original article](https://www.numdam.org/item/ASENS_1989_4_22_4_605_0.pdf#page=3)
+
+`AdjacentIntegral.normalizedHolomorphicAt_of_pair` pulls the two-block denominator back by the projection to the two exchanged parameters. The local and ambient integrals agree at each compact point by the two-block slice. Their normalizing factors agree because the permutation has only one block inversion. For each fixed point of the target Levi times the compact group, principal-series covariance expresses the ambient chart coefficient as the corresponding compact value times entire factors. Compact chart continuation then gives a presentation regular at the chosen point.
+
+`realStandardAdjacentHolomorphy` assumes unnormalized presentation existence. It applies the rank-one result, the two mixed-size formulas, or the two size-two formula according to the exchanged blocks. The unitary discrete parameters have zero real exponents, so the pair half-plane in those results is exactly the half-plane of the exchanged spectral parameters.

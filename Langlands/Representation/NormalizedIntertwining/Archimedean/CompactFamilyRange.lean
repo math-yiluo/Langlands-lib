@@ -250,6 +250,52 @@ private theorem exists_chartSpace (hadm : ∀ i, IsAdmissibleGKModule (π i).gkR
 
 end FiniteRange
 
+/-- Block induction of compact-admissible blocks is compact-admissible. -/
+theorem inducedRep_isAdmissibleGKModule {π : Blocks F B}
+    (hadm : ∀ i, IsAdmissibleGKModule (π i).gkRep) (s : Fin B.length → ℂ) :
+    IsAdmissibleGKModule (inducedRep π s) := by
+  intro d τ hτ
+  let H := gkIntertwiners (inducedRep π s) d τ
+  let e : Matrix (Fin d) (Fin d) ℂ ≃ₐ[ℂ] Module.End ℂ (Fin d → ℂ) := Matrix.toLinAlgEquiv'
+  let κ : Representation ℂ (Matrix.unitaryGroup (Fin N) F) (Fin d → ℂ) :=
+    e.toMonoidHom.comp τ
+  let E (T : H) : (Fin d → ℂ) →ₗ[ℂ] CompactChart F B := compactRestriction.comp T.val
+  have hκ (v : Fin d → ℂ) (ℓ : (Fin d → ℂ) →ₗ[ℂ] ℂ) : Continuous fun q => ℓ (κ q v) := by
+    change Continuous fun q => ℓ (τ q *ᵥ v)
+    exact ℓ.continuous_of_finiteDimensional.comp (hτ.matrix_mulVec continuous_const)
+  have hK (T : H) (v : Fin d → ℂ) (q : Matrix.unitaryGroup (Fin N) F) (k : unitaryCompact F N) :
+      E T (κ q v) k = E T v (k * compactUnit N q) := by
+    change compactRestriction (T.1 (τ q *ᵥ v)) k = _
+    rw [T.2 q v]
+    exact compactRestriction_inducedRep B q (T.1 v) k
+  have hM (T : H) (v : Fin d → ℂ) (q : ∀ i, unitaryCompact F (B.size i)) (m : B.Levi F) :
+      E T v (compactLeviEmbedding F B q * 1) m = E T v 1 (m * fun i => (q i).val) :=
+    compactRestriction_mul_compactLevi B (T.1 v) q 1 m
+  have hLevi (T : H) (v : Fin d → ℂ) : E T v 1 ∈ leviProduct π :=
+    ((T.1 v).property.1.2 []).2 _
+  let b := Pi.basisFun ℂ (Fin d)
+  choose L hL hchart using fun j => exists_chartSpace B κ E hκ hK hM hLevi hadm (b j)
+  let : ∀ j, FiniteDimensional ℂ (L j) := hL
+  let Φ : H →ₗ[ℂ] (∀ j, L j) := {
+    toFun T j := ⟨E T (b j), hchart j T⟩
+    map_add' T U := by
+      funext j
+      apply Subtype.ext
+      change compactRestriction (T.1 (b j) + U.1 (b j)) = _
+      exact map_add compactRestriction _ _
+    map_smul' c T := by
+      funext j
+      apply Subtype.ext
+      change compactRestriction (c • T.1 (b j)) = _
+      exact map_smul compactRestriction _ _ }
+  refine Module.Finite.of_injective Φ ?_
+  intro T U h
+  apply Subtype.ext
+  apply b.ext
+  intro j
+  apply compactRestriction_injective (π := π) s
+  exact congrArg (fun z : ∀ j, L j => (z j).val) h
+
 /-- Varying one Levi coordinate of the slice at a compact element gives a
 compact-finite vector of the corresponding inducing block. -/
 theorem compactRestriction_partialEval_mem_KFinite {π : Blocks F B} {s : Fin B.length → ℂ}

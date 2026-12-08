@@ -1,0 +1,11 @@
+# Regular elliptic convergence of the Harris coefficients
+
+`harrisNormOneCoefficientEllipticConvergence` proves `HarrisNormOneCoefficientEllipticConvergenceStatement`. Write \(r=n-1\) and let \(c(x)\) be the modulus of the last diagonal entry at the distinguished place. `exists_harrisNormOneCoefficientPositiveDecay` bounds the original discrete-series coefficient on the multiplier-one subgroup by a constant times \((c(x)^2)^{-r/2}(1+\log(c(x)^2))^{-2}\).
+
+For \(y\) in a compact subset of the regular elliptic locus and \(x\) of multiplier one, put \(q=c(x^{-1}yx)^2\). The regular elliptic element \(y\) and its conjugate have multiplier one. `HarrisRegularEllipticFormBound` gives \(c(x)^4\le Bq\) with a uniform \(B\ge 1\). Both \(c(x)\) and \(q\) are at least one. Taking logarithms also gives \(1+\log c(x)\le(1+\log B)(1+\log q)\). These inequalities bound the coefficient by a constant times \(c(x)^{-2r}(1+\log c(x))^{-2}\). The chart `harrisNormOneUnitaryEquiv` transports the pullback of Haar measure on the multiplier-one subgroup to two-sided Haar. `HarrisBallEllipticMajorant` proves that this weight is integrable.
+
+For the full norm-one group, at most two multiplier cosets occur. A representative \(t\) of the second coset, when there is one, changes \(y\) to \(t^{-1}yt\). The union of the compact parameter set with its conjugate stays compact and regular elliptic. Extending the multiplier-one bound by zero and adding its left translate yields an integrable majorant for the entire compact parameter set.
+
+The estimate on a singleton proves absolute convergence. Integration of the majorant bounds the absolute integrals on each compact subset. The regular elliptic locus is open, so a compact neighborhood within that locus is available at each parameter. Continuity of the coefficient and dominated convergence with the neighborhood's majorant give continuity of the conjugacy integral.
+
+Harish-Chandra proves convergence of regular orbital integrals of Schwartz functions in *Discrete series for semisimple Lie groups II*, Theorem 6, printed p. 32. The proof here uses the explicit rank-one growth of the Harris matrices and the radial Haar formula to establish the required elliptic domination directly.

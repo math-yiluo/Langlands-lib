@@ -71,12 +71,16 @@ then of the form `z τ(z)`, and replacing `x` by `z⁻¹ x` makes the conjugator
 
 Kottwitz (1986, §4.1, p. 378) puts the conjugacy classes in the stable conjugacy class of a
 semisimple `γ₀ ∈ G(F)` with connected centralizer `I` in bijection with
-`ker[H¹(F, I) → H¹(F, G)]`. In §6 (p. 381), for `G` with simply connected derived group, he
-constructs an obstruction in the dual of the group `𝔎(I₀/F)` to the existence of an element
-of `G(F)` in a given `G(𝔸)`-conjugacy class stably conjugate to `γ₀`. Kottwitz (1992, §2,
-Lemma 2, p. 658) proves that `𝔎(I₀/ℚ)` is trivial for the unitary similitude groups of a
-division algebra with an involution of the second kind, by passing to an elliptic maximal
-torus that contains `γ₀`.
+`ker[H¹(F, I) → H¹(F, G)]`. The obstruction construction in §6.1 (p. 381) takes
+a connected reductive group with simply connected derived group and no \(E_8\)
+factors in that derived group. It starts with a semisimple reference element
+`γ₀ ∈ G₀(F)` of the quasi-split inner form, an inner twisting `ψ` to `G`, and
+an adelic point geometrically conjugate to `ψ(γ₀)`. The obstruction in the
+dual of `𝔎(I₀/F)` governs rational realization of the adelic conjugacy class.
+Kottwitz (1992, §4, p. 660) adapts this construction to use a reference
+element already in `G(ℚ)`. His Lemma 2 (§2, p. 658) proves triviality of
+`𝔎(I₀/ℚ)` for the division-algebra unitary similitude groups by passing to
+an elliptic maximal torus containing the reference element.
 
 This module states the existence assertion for the unitary group `U = U(B, τ)` over `F`
 acting by conjugation on the similitudes of the fixed multiplier `c`. *Derived* (sketch): the

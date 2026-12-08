@@ -1,0 +1,246 @@
+import Langlands.Shimura.Unitary.SimilitudeAutomorphicArchimedeanUnitarity
+import Langlands.Representation.Twist.SubquotientProof
+import Langlands.Shimura.LevelHeckeAbsoluteIrreducibility
+import Langlands.Shimura.PEL.HarrisKottwitzCompactTraceComparison
+import Langlands.Shimura.PEL.HarrisKottwitzLevelAverage
+import Langlands.Shimura.PEL.HarrisKottwitzSummandHeckeAction
+import Mathlib.LinearAlgebra.TensorProduct.Basis
+
+/-! # The real Hilbert space of a rank-one finite level factor -/
+
+noncomputable section
+
+open CategoryTheory AlgebraicGeometry MeasureTheory MeasureTheory.Measure NumberField
+open scoped CategoryTheory.MonObj TensorProduct Classical
+
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option maxHeartbeats 2400000
+
+namespace Langlands.Shimura.CentralSimpleUnitaryData
+
+open KottwitzGlobal KottwitzReal Langlands.Global Langlands.Global.AdelicGroupPoints
+  Langlands.Global.RestrictionSplitCentre Langlands.GroupScheme Langlands.HarishChandraSchwartz
+open LevelHecke
+
+private theorem exists_tensor_fixedVectors {W U B : Type} [Group B]
+    [AddCommGroup W] [Module ℂ W] [AddCommGroup U] [Module ℂ U]
+    (π : Representation ℂ B U) (K : Subgroup B) (t : W ⊗[ℂ] U)
+    (ht : ∀ k : K, (π k.val).lTensor W t = t) :
+    ∃ z : W ⊗[ℂ] fixedVectors π K, (fixedVectors π K).subtype.lTensor W z = t := by
+  let b := Module.Basis.ofVectorSpace ℂ W
+  let e := TensorProduct.equivFinsuppOfBasisLeft (N := U) b
+  have he (f : U →ₗ[ℂ] U) (z : W ⊗[ℂ] U) (i : Module.Basis.ofVectorSpaceIndex ℂ W) :
+      e (f.lTensor W z) i = f (e z i) := by
+    let c := (Finsupp.lapply i : (Module.Basis.ofVectorSpaceIndex ℂ W →₀ U) →ₗ[ℂ] U).comp
+      e.toLinearMap
+    have hc : c.comp (f.lTensor W) = f.comp c := by
+      apply TensorProduct.ext'
+      intro u v
+      change e (u ⊗ₜ[ℂ] f v) i = f (e (u ⊗ₜ[ℂ] v) i)
+      simp only [e, TensorProduct.equivFinsuppOfBasisLeft_apply_tmul_apply, map_smul]
+    exact LinearMap.congr_fun hc z
+  let v (i : Module.Basis.ofVectorSpaceIndex ℂ W) : fixedVectors π K :=
+    ⟨e t i, fun k => by
+      change π k.val (e t i) = e t i
+      rw [← he, ht k]⟩
+  refine ⟨∑ i ∈ (e t).support, b i ⊗ₜ[ℂ] v i, ?_⟩
+  rw [_root_.map_sum]
+  simpa only [LinearMap.lTensor_tmul, Submodule.subtype_apply, v, e,
+    TensorProduct.equivFinsuppOfBasisLeft_symm_apply, Finsupp.sum] using e.symm_apply_apply t
+
+private theorem exists_rankOneLevelHecke {U B : Type} [Group B] [TopologicalSpace B]
+    [IsTopologicalGroup B] [AddCommGroup U] [Module ℂ U]
+    (π : Representation ℂ B U) (hadm : Langlands.IsAdmissible π) (hirr : π.IsIrreducible)
+    (K : CompactOpenLevel B) (q : fixedVectors π K.subgroup) (hq : q ≠ 0) :
+    ∃ (a : LevelHeckeAlgebra ℂ K.subgroup) (l : Module.Dual ℂ (fixedVectors π K.subgroup)),
+      l q = 1 ∧ ∀ v : fixedVectors π K.subgroup, a • v = l v • q := by
+  let U₀ := fixedVectors π K.subgroup
+  let : Module.Finite ℂ U₀ := hadm.2 K.openSubgroup
+  have hK : U₀ ≠ ⊥ := by
+    intro he
+    have hq₀ : q.val ∈ (⊥ : Submodule ℂ U) := he ▸ q.prop
+    exact hq (Subtype.ext (by simpa using hq₀))
+  let : IsSimpleModule (LevelHeckeAlgebra ℂ K.subgroup) U₀ :=
+    (fixedIrreducibleLevelHecke.{0, 0} (k := ℂ) K).1 π hadm.1 hirr hK
+  let : Module.Projective ℂ U₀ := Module.Projective.of_basis (Module.Basis.ofVectorSpace ℂ U₀)
+  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ hq
+  obtain ⟨a, ha⟩ := surjective_action_of_simple_of_isAlgClosed
+    (k := ℂ) (A := LevelHeckeAlgebra ℂ K.subgroup) (P := U₀) (l.smulRight q)
+  exact ⟨a, l, hl, fun v => LinearMap.congr_fun ha v⟩
+
+variable {E F A : Type} [Field E] [NumberField E] [IsTotallyReal E]
+  [Field F] [NumberField F] [IsTotallyComplex F]
+  [Algebra E F] [Algebra.IsQuadraticExtension E F]
+  [Ring A] [Algebra E A] [Algebra F A] [IsScalarTower E F A]
+  [Algebra ℚ A] [IsScalarTower ℚ E A] [IsScalarTower ℚ F A] [Module.Finite ℚ A]
+  {n : ℕ} (D : CentralSimpleUnitaryData E F A n)
+  {Φ : (E →+* ℝ) → (F →+* ℂ)} (C : HarrisSignatureCharts D.toSecondKindInvolution n Φ)
+
+local notation "s" => D.rationalInvolution
+local notation "G" => D.rationalGroupScheme
+local notation "Ga" => AdelicGroupPoints ℚ G
+local notation "Gf" => (s).FiniteAdelicPoints
+local notation "G₁" => normOne s
+local notation "L₂" => Lp ℂ 2 (canonicalMeasure ℚ G)
+local notation "Z" => Subgroup.center ((s).Points ℝ)
+
+local instance levelColumnFiniteMeasurableSpace : MeasurableSpace Gf := borel _
+local instance levelColumnFiniteBorelSpace : BorelSpace Gf := ⟨rfl⟩
+
+variable {d N : ℕ} {hG : IsConnectedReductive D.rationalGroupScheme}
+  {K₀ : Subgroup (AdelicGroupPoints ℚ D.rationalGroupScheme)}
+  {rho : MatrixRepresentation D.rationalGroupScheme (Fin N)}
+  {hsmooth : SmoothOfRelativeDimension d D.rationalGroupScheme.X.hom}
+  {V : Submodule ℂ (Lp ℂ 2 (canonicalMeasure ℚ D.rationalGroupScheme))}
+  {J : D.JointAutomorphicFormsRealization C hG K₀ rho hsmooth V}
+  (T : D.AutomorphicTensorFactors C J.toForms)
+
+/-- The closed Hilbert subspace generated by a fixed finite tensor vector. -/
+def AutomorphicTensorFactors.hilbertColumn (q : T.finite) : Submodule ℂ L₂ :=
+  (LinearMap.range (T.archimedeanHilbertSlice q)).topologicalClosure
+
+omit [Module.Finite ℚ A] in
+/-- Fixing a nonzero finite vector embeds the archimedean tensor factor. -/
+theorem AutomorphicTensorFactors.columnMap_injective {q : T.finite} (hq : q ≠ 0) :
+    Function.Injective (T.archimedeanHilbertSlice q) := by
+  let : Module.Projective ℂ T.finite :=
+    Module.Projective.of_basis (Module.Basis.ofVectorSpace ℂ T.finite)
+  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one ℂ hq
+  intro u v huv
+  have ht : u ⊗ₜ[ℂ] q = v ⊗ₜ[ℂ] q :=
+    T.realization.injective (Subtype.ext huv)
+  simpa only [LinearMap.lTensor_tmul, TensorProduct.rid_tmul, hl, one_smul] using
+    congrArg (fun t => TensorProduct.rid ℂ T.archimedean (l.lTensor T.archimedean t)) ht
+
+set_option maxHeartbeats 8500000 in
+/-- A rank-one finite Hecke projector cuts out the closed real Hilbert space
+of a nonzero level-fixed finite vector. Its simultaneous compact-finite and
+adelically smooth vectors are precisely the archimedean tensor column. -/
+theorem AutomorphicTensorFactors.hilbertColumn_properties
+    [SecondCountableTopology Gf] (K : CompactOpenLevel Gf) (χ : Z →* ℂˣ)
+    (q : fixedVectors (twist (finiteScaleTwistCharacter s χ)⁻¹ T.finiteAction) K.subgroup)
+    (hq : q ≠ 0) (mf : Measure Gf) [mf.IsHaarMeasure] [mf.IsMulRightInvariant]
+    (hmf : mf (K.subgroup : Set Gf) = 1) (hK₀ : IsCompact (K₀ : Set Ga))
+    (hVc : IsClosed (V : Set L₂))
+    (hVi : ∀ a : Ga, ∀ x ∈ V, canonicalL2BoundedRightAction hG a x ∈ V) :
+    let W := T.hilbertColumn D C q.val
+    W ≤ V ∧
+      (∀ u : G₁, ∀ x ∈ W, D.harrisNormOneRightAction hG u x ∈ W) ∧
+      (∀ k : K.subgroup, ∀ x ∈ W, D.harrisFiniteRightAction hG k.val x = x) ∧
+      W ⊓ canonicalL2FiniteSubmodule hG K₀ = LinearMap.range (T.archimedeanHilbertSlice q.val) := by
+  let θ := finiteScaleTwistCharacter s χ
+  let π := twist θ⁻¹ T.finiteAction
+  have hθinv : θ⁻¹ = finiteScaleTwistCharacter s χ⁻¹ := by
+    apply MonoidHom.ext
+    intro g
+    simp only [θ, MonoidHom.inv_apply, finiteScaleTwistCharacter_apply]
+  have hπ : Langlands.IsAdmissible π := by
+    change Langlands.IsAdmissible (twist θ⁻¹ T.finiteAction)
+    rw [hθinv]
+    exact (isAdmissible_finiteScaleTwist_iff s χ⁻¹ T.finiteAction).mpr T.finiteAdmissible
+  have hπi : π.IsIrreducible :=
+    (isIrreducible_twist_iff θ⁻¹ T.finiteAction).mpr T.finiteIrreducible
+  have hπK (k : K.subgroup) : π k.val = T.finiteAction k.val := by
+    have hθ : θ k.val = 1 := (le_finiteScaleTwistCharacter_ker_of_compact s χ K.isCompact) k.prop
+    ext u
+    change ((θ⁻¹ k.val : ℂˣ) : ℂ) • T.finiteAction k.val u = T.finiteAction k.val u
+    rw [MonoidHom.inv_apply, hθ, inv_one, Units.val_one, one_smul]
+  obtain ⟨a, l, hl, ha⟩ := exists_rankOneLevelHecke π hπ hπi K q hq
+  let φ := toSchwartzBruhat K a
+  have hφ : IsBiInvariant K.subgroup (φ : Gf → ℂ) := isBiInvariant_toComplexFunction a
+  let B := D.harrisFiniteIntegratedAction hG mf χ φ
+  let P := D.harrisFiniteLevelAverage hG K
+  let b := D.harrisFiniteRightAction hG
+  let col := T.archimedeanHilbertSlice q.val
+  let W := T.hilbertColumn D C q.val
+  let Ucol := LinearMap.range col
+  let F₀ := canonicalL2FiniteSubmodule hG K₀
+  change W ≤ V ∧ _ ∧ _ ∧ W ⊓ F₀ = Ucol
+  have he (u : T.archimedean) (v : fixedVectors π K.subgroup) :
+      B (T.realization (u ⊗ₜ[ℂ] v.val)).val = (T.realization (u ⊗ₜ[ℂ] (a • v).val)).val := by
+    change D.harrisFiniteIntegratedAction hG mf χ φ (T.realization (u ⊗ₜ[ℂ] v.val)).val = _
+    rw [harrisFiniteIntegratedAction_apply]
+    exact T.integral_finiteWeightedHecke_smul_realization D C K.openSubgroup.isOpen mf hmf χ a u v
+  have hcolId (u : T.archimedean) : B (col u) = col u := by
+    change B (T.realization (u ⊗ₜ[ℂ] q.val)).val = _
+    rw [he u q, ha q, hl, one_smul]
+    rfl
+  have hBW (x : L₂) (hx : x ∈ W) : B x = x := by
+    refine closure_minimal ?_ (isClosed_eq B.continuous continuous_id) hx
+    rintro _ ⟨u, rfl⟩
+    exact hcolId u
+  have hUcol : Ucol ≤ V ⊓ F₀ := by
+    rintro _ ⟨u, rfl⟩
+    exact (T.realization (u ⊗ₜ[ℂ] q.val)).prop
+  have hWV : W ≤ V := closure_minimal (fun _ hx => (hUcol hx).1) hVc
+  have hUcolW : Ucol ≤ W := subset_closure
+  have hcol (y : L₂) (hy : y ∈ V ⊓ F₀) (hyK : ∀ k : K.subgroup, b k.val y = y) :
+      B y ∈ Ucol := by
+    let t := T.realization.symm ⟨y, hy⟩
+    have hty : (T.realization t).val = y :=
+      congrArg Subtype.val (T.realization.apply_symm_apply ⟨y, hy⟩)
+    have ht (k : K.subgroup) : (π k.val).lTensor T.archimedean t = t := by
+      rw [hπK]
+      apply T.realization.injective
+      apply Subtype.ext
+      rw [← T.finiteTranslation_realization D C k.val t]
+      change b k.val (T.realization t).val = _
+      rw [hty]
+      exact hyK k
+    obtain ⟨z, hz⟩ := exists_tensor_fixedVectors π K.subgroup t ht
+    let lift : (T.archimedean ⊗[ℂ] fixedVectors π K.subgroup) →ₗ[ℂ] L₂ :=
+      (V ⊓ F₀).subtype ∘ₗ T.realization.toLinearMap ∘ₗ
+        (fixedVectors π K.subgroup).subtype.lTensor T.archimedean
+    have hzy : lift z = y := by
+      change (T.realization ((fixedVectors π K.subgroup).subtype.lTensor T.archimedean z)).val = y
+      rw [hz, hty]
+    let contract : (T.archimedean ⊗[ℂ] fixedVectors π K.subgroup) →ₗ[ℂ] T.archimedean :=
+      (TensorProduct.rid ℂ T.archimedean).toLinearMap ∘ₗ l.lTensor T.archimedean
+    have hcomp : B.toLinearMap.comp lift = col.comp contract := by
+      apply TensorProduct.ext'
+      intro u v
+      change B (T.realization (u ⊗ₜ[ℂ] v.val)).val =
+        (T.realization ((l v • u) ⊗ₜ[ℂ] q.val)).val
+      rw [he, ha]
+      exact congrArg (fun t => (T.realization t).val)
+        (TensorProduct.smul_tmul (l v) u q.val).symm
+    refine ⟨contract z, ?_⟩
+    change (col.comp contract) z = B y
+    rw [← hcomp]
+    exact congrArg B hzy
+  have hBK (x : L₂) (k : K.subgroup) : b k.val (B x) = B x :=
+    D.harrisFiniteIntegratedAction_leftFixed hG mf χ φ K.isCompact hφ k x
+  have hBV (x : L₂) (hx : x ∈ V) : B x ∈ W := by
+    have hPx : P x ∈ V := D.harrisFiniteLevelAverage_mem_of_invariant hG K V hVc
+      (fun _ y hy => hVi _ y hy) x hx
+    let S : Set L₂ := {y | y ∈ V ⊓ F₀ ∧ ∀ k : K.subgroup, b k.val y = y}
+    have hPS : P x ∈ closure S := D.mem_closure_finiteSubmodule_levelFixed hG K K₀ hK₀
+      V hVc hVi hPx (fun k => D.harrisFiniteLevelAverage_mem_fixed hG K k x)
+    have him : B '' S ⊆ W := by
+      rintro _ ⟨y, ⟨hy, hyK⟩, rfl⟩
+      exact hUcolW (hcol y hy hyK)
+    have hBP : B (P x) ∈ W := closure_minimal him Ucol.isClosed_topologicalClosure
+      (image_closure_subset_closure_image B.continuous (Set.mem_image_of_mem B hPS))
+    exact (D.harrisFiniteIntegratedAction_comp_levelAverage hG K mf χ φ hφ x) ▸ hBP
+  refine ⟨hWV, ?_, ?_, ?_⟩
+  · intro u x hx
+    let R := D.harrisNormOneRightAction hG u
+    have hRx := hBV (R x) (hVi _ x (hWV hx))
+    have hc : R (B x) = B (R x) := congrArg (fun S : L₂ →L[ℂ] L₂ => S x)
+      (D.harrisFiniteIntegratedAction_commutes_real hG mf χ φ u).eq
+    rw [hBW x hx] at hc
+    exact hc.symm ▸ hRx
+  · intro k x hx
+    rw [← hBW x hx]
+    exact hBK x k
+  · apply le_antisymm
+    · rintro x ⟨hxW, hxF⟩
+      have hxK (k : K.subgroup) : b k.val x = x := by
+        rw [← hBW x hxW]
+        exact hBK x k
+      exact (hBW x hxW) ▸ hcol x ⟨hWV hxW, hxF⟩ hxK
+    · intro x hx
+      exact ⟨hUcolW hx, (hUcol hx).2⟩
+
+end Langlands.Shimura.CentralSimpleUnitaryData

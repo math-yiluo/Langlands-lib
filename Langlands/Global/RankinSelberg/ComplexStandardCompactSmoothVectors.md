@@ -19,7 +19,7 @@ extension varies continuously with the profile. Its inducing covariance
 therefore extends from the dense image of the original standard module.
 Restriction to the unitary group recovers the input profile.
 
-The argument applies the compact realization of Bernstein–Krötz,
-*Smooth Fréchet globalizations of Harish-Chandra modules*, §8.1
+The argument applies the compact realization at the start of §8 (PDF p. 34)
+of Bernstein–Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*
 ([arXiv:0812.1684v3](https://arxiv.org/abs/0812.1684v3)), using the joint
 continuity and restriction identities of `ComplexStandardCompactBanachAction`.

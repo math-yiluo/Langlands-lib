@@ -19,6 +19,12 @@ the real parts at `ρ i` and `ρ j`. Thus `v` has zero real inversion difference
 at `q s`. Since `v q = w`, the cocycle expresses any regular value of `w`
 as the product of the injective value of `v` and the nonzero value of `q`.
 
+`normalizedValue_revPerm_ne_zero_of_strict_and_equal` proves this longest-permutation
+step for a fixed irreducible admissible family with weakly decreasing real parts.
+It uses the normalized cocycle, closed-cone holomorphy for its reorderings, strict
+nonvanishing for the original family, and injectivity on equal inversions for the
+reorderings.
+
 The split into strict and equal factors comes from C. Mœglin and
 J.-L. Waldspurger, *Le spectre résiduel de GL(n)*, Ann. Sci. ÉNS (4) 22
 (1989), §I.1 (2), printed pp. 608–609. The proof uses stable sorting to make

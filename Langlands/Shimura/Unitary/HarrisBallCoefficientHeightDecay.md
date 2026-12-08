@@ -1,0 +1,5 @@
+# Pointwise height decay of square-integrable ball coefficients
+
+`HarrisBallCoefficientHeightDecayStatement` concerns a differentiable unitary action whose vectors in the algebraic model have radially square-integrable coefficients and finite positive Witt coinvariants. Every compact-finite vector also comes from the algebraic model. For compact-finite coefficient pairs the conclusion is a bound by the squared Hilbert–Schmidt height to the power \(-(r+1+\eta)/2\), for one \(\eta>0\) shared by the pairs.
+
+The normalized coefficient estimate supplies the common excess exponent on the boost ray. The compact translates of each vector lie in finite-dimensional subrepresentations. Expanding in orthonormal bases gives a pointwise estimate in the boost coordinate, since the norms of the translated vectors are fixed by unitarity. The last-column signature equation gives the squared modulus of the last entry as \(\cosh^2 t\) at boost radius \(t\), and the height is bounded by a constant times \(e^{2t}\).

@@ -1,0 +1,5 @@
+# Archimedean inversion integrals under refinement
+
+When a permutation of coarse blocks moves each block together with its refined blocks, it induces the same permutation on individual matrix coordinates. The inversion coordinates of both shapes therefore index the same matrix entries. `refinementInversionCoordinatesEquiv` identifies the two coordinate sets by composing the equivalences to their common inversion roots. Reindexing through this equivalence preserves the product of a fixed sigma-finite measure on the archimedean field.
+
+The signed Weyl representatives agree because both are the Tits lift of the common matrix permutation. The two radical integrals are identified by `TransferCombinatorics`, using the equality of matrix permutations from `RefinementWeyl`. Applying these identifications to the function with left multiplication by the inverse Weyl representative and right multiplication by the evaluation point gives `intertwiningIntegral_refinedPermutation`. It gives both the equivalence of absolute convergence and equality of the integrals.

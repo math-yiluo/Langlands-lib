@@ -48,9 +48,9 @@ theorem map_eq_one_of_ker_eq_normSubgroup [FiniteDimensional F E'] (κ : Fˣ →
   rw [← MonoidHom.mem_ker, hκ]
   exact ⟨Units.mk0 y hy0, Units.ext hy⟩
 
-/-- If `σ x = ε x` for a scalar `ε` whose coordinates all equal `ε'`, then the coordinates of
-`x` are `c(x)_k = ε'^k c(x)_0`, and the generator `τ` of `E'` multiplies `c(x)_0` by
-`ε'^(p+1)`. -/
+/-- If `σ x = ε x` and the coordinates of `ε` all equal `ε'`, then
+`τ(c(x)_0) = ε'^(p+1) c(x)_0`. The proof iterates the shift to obtain
+`c(x)_k = ε'^k c(x)_0` and uses the wrap equation at the last coordinate. -/
 theorem compositeCoordinate_wrap {σ : E ≃ₐ[F] E} {τ : E' ≃ₐ[F] E'} {p : ℕ}
     (c : E ≃ₐ[F] (Fin (p + 1) → E'))
     (hshift : ∀ (x : E) (j : Fin p), c (σ x) j.castSucc = c x j.succ)

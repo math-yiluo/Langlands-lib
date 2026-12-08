@@ -8,7 +8,8 @@ Kazhdan–Patterson covers of `GL_s(F)` given by the family of cocycles
 `(K s).pointwiseMul (determinantTwist H c)` with local splitting data `D s`, genuine with respect
 to the faithful character `ε` of `μ_n`. Let `d` be an ordering of a multisegment of rank `N * d₀`
 (`KPMultisegmentOrdering`) whose segments `Δ₁, …, Δ_k` (`k = d.length`) all have cuspidal rank
-`d₀ > 0`. Since the degree of a segment is its length times its cuspidal rank, `N` is the total
+`d₀ > 0`. For the last-factor and tail results, assume `N > 0`.
+Since the degree of a segment is its length times its cuspidal rank, `N` is the total
 number of members of the segments, the number of blocks of the uniform shape `(d₀, …, d₀)`; it is
 not the number `k` of segments. Let `x` be a weak equivalence class (`KPWeakClass`), and assume
 that every segment of `d` ends with a member of class `x`
@@ -23,7 +24,7 @@ component `x.1`, so all segments then have the cuspidal rank `x.1`.
 The main result is the tail condition of Kaplan, Lapid and Zou, Lemma 5.8
 (`KPJacquetTailAvoids`) for an irreducible such `P`:
 
-> **`KPMultisegmentOrdering.kpJacquetTailAvoids_of_isSocleProduct`.** If `P` is irreducible and
+> **`KPMultisegmentOrdering.kpJacquetTailAvoids_of_isSocleProduct`.** If `N > 0`, `P` is irreducible, and
 > `x ∉ T`, then `KPJacquetTailAvoids P T`: no weak cuspidal support of `P` is contained in `T`,
 > and for every composition `(b, t)` of `N * d₀` with positive parts and every subquotient `σ` of
 > the normalized Jacquet module of `P` along `(b, t)` that is a metaplectic tensor product
@@ -75,13 +76,14 @@ with trivial cochains `hcochain`.
   quotient `X`.
 * `KPCuspidalSegment.weakWord_getLast?`: the word of a cuspidal segment ends with the class of its
   last member.
-* `KPMultisegmentOrdering.cuspidalJacquetWord_getLast?_eq`: on the uniform shape `(d₀, …, d₀)`, if
+* `KPMultisegmentOrdering.cuspidalJacquetWord_getLast?_eq`: on the uniform shape `(d₀, …, d₀)`
+  of positive total length `N`, if
   `r(P)` has a nonzero morphism to a metaplectic tensor product of irreducible quasicuspidal
   `π i`, then the last `π i` has class `x`. The word of the `π i` is an interleaving of the segment
   words (`KPMultisegmentOrdering.cuspidalJacquetWord_isWordInterleaving`), each of which ends with
   `x`.
 * `KPMultisegmentOrdering.getLast?_eq_of_kpNormalizedJacquet_hom`: the same for any shape `C` of
-  `N * d₀` all of whose blocks have size `d₀` (such a shape is the uniform one).
+  `N * d₀` with `N > 0` and all blocks of size `d₀` (such a shape is the uniform one).
 * `KPMultisegmentOrdering.isKPWeakCuspidalSupport_eq_of_isSocleProduct`: for an ordering `d` of
   positive rank whose segments have cuspidal rank `d₀` and an irreducible `P`, every weak
   cuspidal support of `P` is the multiset of the classes of the members of the segments of `d`.

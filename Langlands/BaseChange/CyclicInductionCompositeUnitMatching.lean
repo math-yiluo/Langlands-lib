@@ -265,7 +265,7 @@ attribute [local instance] LocalFieldTopology.generalLinear_t2Space
 /-- Composite unit matching (Henniart–Herb §7.8). Let `E'/F` be a cyclic extension of
 nonarchimedean local fields of degree `q` and `E ≅ E'^(p+1)` a cyclic `F`-algebra, with
 coordinates compatible with the generators, and let `x ∈ GL_{m(p+1)q}(𝒪_F)` conjugate the
-restriction embedding of `GL_m(E)` to the restriction of the block diagonal embedding. If the
+reindexed restriction of the block diagonal embedding to the restriction embedding of `GL_m(E)`. If the
 unit of `GL_{m(p+1)q}(F)` matches the unit of `GL_{m(p+1)}(E')` for the weight `κ ∘ det`, the
 cyclic induction factor of `E'/F` and every pair of Haar measures giving the integral points
 volume one, then the unit of `GL_{m(p+1)q}(F)` matches the indicator of the elements of

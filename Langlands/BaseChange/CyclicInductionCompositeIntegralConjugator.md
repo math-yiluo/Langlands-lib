@@ -29,11 +29,10 @@ the integers of \(F\).
 
 ## Results
 
-- `compositeConjugator hm c b b' h`: the change-of-basis matrix in
-  \(\mathrm{GL}_{md}(F)\) from the \(F\)-basis of \(E^m\) given by \(b\) to
-  the image under \(E'^{\,mp} \simeq E^m\) (the inverse of
-  `compositeVectorEquiv hm c`) of the \(F\)-basis of \(E'^{\,mp}\) given by
-  \(b'\), reindexed along \(h\).
+- The columns of `compositeConjugator hm c b b' h` are the block basis
+  vectors from \(b'\), transported to \(E^m\) by the inverse of
+  `compositeVectorEquiv hm c` and reindexed along \(h\), written in the
+  basis from \(b\).
 - `algebraRestrictionEmbedding_eq_compositeConjugator`: for every
   \(\gamma \in \mathrm{GL}_m(E)\),
   \[

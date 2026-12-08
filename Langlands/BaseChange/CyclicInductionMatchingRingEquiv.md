@@ -22,4 +22,5 @@ corresponding field elements. The characteristic polynomial resultants and
 the equations specifying the unit in the second part of the transfer factor
 also transport. The determinant commutes with the entrywise isomorphism,
 so `cyclicInductionMatchingTransport` gives the matching for the pulled-back
-test functions.
+test functions. The absolute-value identity is recorded as
+`residueNormalizedAbsoluteValue_ringEquiv`.

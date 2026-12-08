@@ -1,0 +1,9 @@
+# Exponential decay for square-integrable half-line equations
+
+`HasHalfLineExponentialDecay f` asks for constants \(\varepsilon>0\) and \(M\ge 0\) such that \(\lVert f(t)\rVert\le M e^{-\varepsilon t}\) for \(t\ge 1\). These functions form `halfLineExponentialDecaySubmodule` by taking the smaller of two rates for a sum.
+
+The scalar theorem treats \(w'=\lambda w+g\) with \(w\) square integrable on the ray and \(g\) continuous and exponentially decaying. Integrating the derivative of \(e^{\lambda(t-s)}w(s)\) gives the variation-of-constants formula. If \(\operatorname{Re}\lambda<0\), the formula from \(1\) to \(t\) bounds the solution at any rate sufficiently small compared with both the forcing rate and \(-\operatorname{Re}\lambda\). If \(\operatorname{Re}\lambda\ge 0\), use the formula from \(t\) to arbitrarily distant points at which \(w\) is arbitrarily small. Such points exist by square integrability. This bounds the solution by the integral of the forcing tail.
+
+For a linear family \(w_x\) satisfying \(w_x'=w_{A x}\), `hasHalfLineExponentialDecay_of_finiteDimensional_quotient` assumes exponential decay for vectors in the kernel of a finite-dimensional quotient on which \(A\) induces an endomorphism. The scalar estimate propagates the decay along each generalized eigenspace by induction, with forcing \(w_{(A-\lambda)x}\). The generalized eigenspaces span the quotient, so every vector differs from a decaying lift by a vector in the kernel.
+
+The separate uniform bound `exists_norm_le_of_memLp_two_of_hasDerivAt` assumes square integrability of both a function and its continuous derivative. Integrating the derivative of \(\lVert w(t)\rVert^2\) bounds its increment by the sum of their square norms integrated over the ray. This is the bound used before applying exponential forcing estimates.

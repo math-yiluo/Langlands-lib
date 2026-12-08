@@ -103,29 +103,42 @@ the reduced trace). The factor `n` is common to `σ` and `σ_h`.
     for every `ℤ`-basis `b` of `L_N` and `b'` of `L'_N`,
     `μ_f(K_N)² |det Φ(b)| = μ_f'(K'_N)² |det Φ(b')|`.
 
-The last equation is `μ_f(K_N) vol(L'_N) = μ_f'(K'_N) vol(L_N)`, where `vol` is the self-dual
-measure of `ψ_f ∘ Φ` on `𝔤(𝔸_f)` for the standard character `ψ_f`. That measure gives the
-completion of a lattice with Gram matrix `M` the volume `∏_p |det M|_p^{1/2} = |det M|^{-1/2}`,
-by the product formula.
+When the restricted trace pairings are nondegenerate, the last equation is
+`μ_f(K_N) vol(L'_N) = μ_f'(K'_N) vol(L_N)`, with self-dual volumes for the
+standard finite adelic character `ψ_f` on the respective Lie algebras. The volume
+of a completed lattice with Gram matrix `M` is
+`∏_p |det M|_p^{1/2} = |det M|^{-1/2}` by the product formula. The simple
+algebras in the covolume proposition have nondegenerate regular trace pairings.
+The skew space is nondegenerate by the orthogonal eigenspace decomposition for
+the involution, and adjoining the orthogonal scalar line preserves nondegeneracy.
+The squared equation defining `AreTraceCompatible` also makes sense for degenerate
+pairings.
 
 *Derived*: these conditions express Kottwitz's compatibility of measures on inner forms.
 
-- The Haar measures of `I(ℝ)` whose density at the identity relative to the self-dual measure
-  of `Φ` is `c` are compatible across inner forms, because the inner twist `Ad(d⁻¹)` preserves
-  `Φ` and so carries the self-dual measure of `Φ` on `𝔤` to that on `𝔤'`. Writing a Haar measure
-  of `I(ℝ)` as a fixed Haar measure of `ℝ_{>0}` times one of `I₁`, the density on `𝔤(ℝ)` is the
-  density on the skew elements times a factor depending only on `Φ(1, 1) = dim_ℚ B`. The
-  reason is that `𝔤(ℝ) = ℝ · 1 ⊕ realSkew` is a `Φ`-orthogonal sum, since `Φ(1, X) = 0` for
-  skew `X`.
-- The finite condition holds if and only if `μ_f` and `μ'_f` are compatible, that is, if and
-  only if they factor as products `⊗_p μ_p` and `⊗_p μ'_p` of local Haar measures that are
-  compatible at every `p`. For given factorizations the condition says that the product over `p`
-  of the local density ratios is `1`; it does not fix the individual local factors. For `p`
-  dividing `N` to a high enough power, the `p`-adic exponential is a volume-preserving bijection
-  from the `p`-component of `L_N` onto that of `K_N`. For almost all `p` there is `e ∈ Λ_pˣ`
-  with `σ(e) e = h`, and `x ↦ e⁻¹ x e` carries `K_N`, `L_N` at `p` to `K'_N`, `L'_N` at `p`,
-  for every `N`, and preserves `Φ`. The remaining primes divide `N₀`. So at every `p` the local
-  factor of the two sides differs by the local density ratio.
+- Kottwitz (1988), §1, p. 631, compares local Haar measures using an invariant top form and
+  its pullback by the inner twisting over an algebraic closure. The pulled-back top form
+  descends to the local field. For the real comparison, the inner twisting preserves `Φ`
+  after complexification. Real tangent bases normalized against the respective descended
+  forms therefore have Gram determinants of equal absolute value. The self-dual densities
+  relative to the absolute values of those top forms agree, and the common factor `c` gives
+  compatible Haar measures. Writing a Haar measure of `I(ℝ)` as a fixed Haar measure of
+  `ℝ_{>0}` times one of `I₁`, the density on `𝔤(ℝ)` is the density on the skew elements
+  times a factor depending only on `Φ(1, 1) = dim_ℚ B`, since the scalar line is `Φ`-orthogonal
+  to the skew elements.
+- For the nondegenerate pairings in the covolume proposition, factor the finite
+  Haar measures into local measures `μ_p` and `μ'_p`. When `v_p(N)` is large,
+  the exponential gives a bijection from `L_{N,p}` to `K_{N,p}`. Its Jacobian
+  relative to the tangent-normalized invariant form has absolute value one on
+  a sufficiently small neighborhood. If `c_p` is the density of `μ_p` at the
+  identity relative to the self-dual Lie measure `dX_p`, this gives
+  `μ_p(K_{N,p}) = c_p · dX_p(L_{N,p})`, and likewise for the primed quantities.
+  At almost all primes an integral unit `e` with `σ(e) e = h` gives the
+  conjugation carrying the two group and Lie congruence lattices to their
+  primed counterparts and preserving `Φ` at every level. The remaining primes
+  are included in `N₀`. The finite equation thus compares the products of the
+  local densities. Equality of those products permits rescaling the local
+  factors to achieve placewise compatibility with the same finite product measures.
 - The condition does not depend on the order `Λ`. The statement asks for the condition with
   one order.
 

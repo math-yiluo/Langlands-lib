@@ -39,8 +39,8 @@ following.
   \(c(\sigma x)_p = \tau(c(x)_0)\).
 - \(\kappa\) is a character of \(F^\times\) trivial on the norms from
   \(E'\), and \(\sigma e_0 = (-1)^{m((p+1)q-1)} e_0\).
-- \(x\) conjugates the restriction embedding along \(b\) to the
-  reindexed restriction along \(b'\) of the block diagonal element.
+- Conjugating the reindexed restriction along \(b'\) of the block
+  diagonal element by \(x\) gives the restriction along \(b\).
 - The weight \(\omega'\), the measure \(\mu_{G'}\) and the test
   \(\varphi'\) on \(\mathrm{GL}_{m(p+1)q}(F)\) are \(\omega\), \(\mu_G\)
   and \(\varphi\) on \(\mathrm{GL}_{m((p+1)q)}(F)\) pulled back by

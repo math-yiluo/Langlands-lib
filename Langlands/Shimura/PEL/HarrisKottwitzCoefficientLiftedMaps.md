@@ -1,0 +1,5 @@
+# Natural maps of coefficient systems on a smooth trait model
+
+Suppose two coefficient diagrams are defined on a smooth model over a discrete valuation ring, and the target has finite locally constant stages. A natural morphism between their inverse images on the generic fibre determines a unique model morphism at each stage. The two composites in a naturality square have the same generic restriction by naturality on the generic fibre. Both have finite locally constant target, so uniqueness proves that the square commutes. This gives `finiteLocallyConstantNaturalExtension` and its comparison with any specified lifts of the generic components.
+
+For a natural map of diagrams in a preadditive category, suppose there are reverse maps at each index, and both composites with the forward map are multiplication by the same natural number. The reverse maps multiplied by that number form a natural transformation. Insert the forward map between the two reverse maps, use its naturality, then apply the scalar composite identity on the other side. `weightedReverseNatTrans` records this argument for the coefficient maps of normal Hecke correspondences.

@@ -263,8 +263,8 @@ local notation "B" => cyclicInductionSplitBlockShape m (p + 1) hm
 
 set_option maxHeartbeats 1600000 in
 /-- Composite orbital descent. Let `E ≅ E'^(p+1)` through coordinates `c`, compatible with the
-generators `σ` of `E` and `τ` of `E'`, and let `x` conjugate the restriction embedding of
-`GL_m(E)` to the restriction of the block diagonal embedding `GL_m(E')^(p+1) → GL_{m(p+1)}(E')`.
+generators `σ` of `E` and `τ` of `E'`, and let `x` conjugate the reindexed restriction of
+the block diagonal element of `GL_{m(p+1)}(E')` to the restriction of the element of `GL_m(E)`.
 If the test `φ'(g) = φ(x g x⁻¹)` on `GL_{m(p+1)q}(F)` matches `f'` on `GL_{m(p+1)}(E')` for the
 weight `ω'(g) = ω(x g x⁻¹)` and the cyclic induction factor of `E'/F`, and `f'` and `ψ` satisfy
 the Levi descent identity with the factor `√|N relDisc|`, then `φ` and `ψ ∘ c` match for the
@@ -364,8 +364,8 @@ end Composite
 
 /-- Composite orbital descent (Henniart–Herb §7.8). For an algebra `E ≅ E'^(p+1)` over a cyclic
 field extension `E'/F` of degree `q`, with coordinates compatible with the generators and a
-conjugator `x` from the restriction embedding of `GL_m(E)` to the restriction of the block
-diagonal embedding, a test matching `f'` on `GL_{m(p+1)}(E')` after conjugation by `x`, with
+conjugator `x` from the reindexed restriction of the block diagonal embedding to the restriction
+embedding of `GL_m(E)`, a test matching `f'` on `GL_{m(p+1)}(E')` after pullback by this conjugacy, with
 `f'` and `ψ` related by the Levi descent identity with the factor `√|N relDisc|`, matches
 `ψ ∘ c` on `GL_m(E)` for the cyclic induction factor of `E/F`. -/
 def CyclicInductionCompositeOrbitalDescentStatement : Prop :=

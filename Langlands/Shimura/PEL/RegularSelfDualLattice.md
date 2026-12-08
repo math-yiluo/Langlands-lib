@@ -1,0 +1,5 @@
+# Isometries of self-dual lattices in a regular PEL module
+
+Suppose \(\Lambda\) and \(\Lambda'\) are self-dual for alternating nondegenerate forms \(\psi\) and \(\phi\) with the same adjoint for left multiplication. Given a right multiplication \(x\mapsto xe\) taking \(\Lambda\) onto \(\Lambda'\), pull \(\phi\) back to a form \(\chi\) on the first lattice. This preserves the left adjoint. The regular-module form comparison gives a unit \(s\) fixed by the right adjoint \(\sigma\), with \(\chi(x,y)=\psi(xs,y)\). Since both \(\chi\) and \(\psi\) make \(\Lambda\) self-dual, the duality conditions give \(xs\in\Lambda\) exactly when \(x\in\Lambda\).
+
+If such a unit can be normalized by a lattice-preserving right multiplier \(g\) with \(gs\sigma(g)=1\), then right multiplication by \(ge\) identifies the lattices and their forms. The definition `rightLatticeIsometryOfNormalization` chooses this isometry. The normalization hypothesis is a condition on the right multipliers of the first lattice.

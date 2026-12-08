@@ -1,5 +1,6 @@
 import Langlands.Representation.NormalizedIntertwining.Archimedean.LeviDerivative
 import Langlands.Representation.NormalizedIntertwining.Archimedean.CompactRestriction
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 
 /-! # Gram determinants for the archimedean compact picture -/
 
@@ -15,6 +16,9 @@ set_option backward.isDefEq.respectTransparency false
 variable {F : Type} [RCLike F] {N : ℕ} (B : BlockShape N)
 
 private abbrev blockIndex (i : Fin N) : Fin B.length := (B.indexEquiv.symm i).1
+
+/-- The row indices in blocks at or beyond `r`. -/
+abbrev tailRows (r : ℕ) := {i : Fin N // r ≤ (blockIndex B i).val}
 
 private def paddedTail (r : ℕ) (X : Matrix (Fin N) (Fin N) F) : Matrix (Fin N) (Fin N) F :=
   Matrix.of fun i j =>
@@ -108,6 +112,33 @@ private theorem tailGram_mul_unitary (r : ℕ) (g : GeneralLinear N F) (k : unit
 
 private theorem tailGram_one (r : ℕ) : tailGram B r (1 : GeneralLinear N F) = 1 := by
   simp [tailGram, paddedTail_one]
+
+/-- On a parabolic times unitary factorization, the trailing Gram determinant is the
+squared absolute value of the trailing principal minor of the parabolic factor. -/
+theorem tailGram_parabolic_mul_unitary (r : ℕ) (p : B.parabolic F) (k : unitaryCompact F N) :
+    tailGram B r (p.val * k.val) =
+      (RCLike.normSq (p.val.val.submatrix (Subtype.val : tailRows B r → Fin N)
+        Subtype.val).det : F) := by
+  let s := Finset.univ.filter fun i : Fin N => r ≤ (blockIndex B i).val
+  have hs (i : Fin N) : i ∈ s ↔ r ≤ (blockIndex B i).val := by simp [s]
+  let e : (s : Type) ≃ tailRows B r := Equiv.subtypeEquivRight hs
+  have hrows : paddedTail B r p.val.val =
+      Matrix.of (s.piecewise (paddedTail B r p.val.val).row (1 : Matrix (Fin N) (Fin N) F).row) := by
+    ext i j
+    by_cases hi : r ≤ (blockIndex B i).val
+    · simp [Finset.piecewise, hs, hi]
+    · simp [paddedTail, Finset.piecewise, hs, hi]
+  have hminor : (paddedTail B r p.val.val).det =
+      (p.val.val.submatrix (Subtype.val : tailRows B r → Fin N) Subtype.val).det := by
+    rw [← Matrix.det_submatrix_equiv_self e, hrows, Matrix.det_piecewise_one_eq_submatrix_det]
+    congr 1
+    ext i j
+    have hi := (hs i.val).mp i.property
+    have hj := (hs j.val).mp j.property
+    simp [paddedTail, hi, hj, e]
+  rw [tailGram_mul_unitary]
+  simpa only [mul_one, tailGram_one, hminor] using
+    tailGram_mul_parabolic B r p.property 1
 
 private theorem tailGram_pos (r : ℕ) (g : GeneralLinear N F) :
     0 < RCLike.re (tailGram B r g) := by
@@ -231,6 +262,50 @@ private def exponentCharacter (d : Fin B.length → ℂ) (m : B.Levi F) : ℂ :=
 /-- The change-of-exponent multiplier giving the same restriction to the unitary subgroup. -/
 def exponentWeight (d : Fin B.length → ℂ) (g : GeneralLinear N F) : ℂ :=
   Complex.exp (∑ i, (blockLogWeight B i g : ℂ) * d i)
+
+private theorem sum_index_mul_sub (L : ℕ → ℂ) (m : ℕ) :
+    (∑ i : Fin m, (i.val : ℂ) * (L i.val - L (i.val + 1))) =
+      (∑ i : Fin m, L (i.val + 1)) - (m : ℂ) * L m := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [Fin.sum_univ_castSucc, Fin.sum_univ_castSucc]
+    simp only [Fin.val_castSucc, Fin.val_last, Nat.cast_succ, ih]
+    ring
+
+/-- In the real compact picture, equally spaced nonpositive exponents give a product
+of inverse powers of the trailing Gram determinants. -/
+theorem exponentWeight_neg_two_mul_index (ℓ : ℕ) (g : GeneralLinear N ℝ) :
+    exponentWeight B (fun i => -(2 * (ℓ : ℂ) * (i.val : ℂ))) g =
+      ∏ i : Fin B.length, (Complex.ofReal (tailGram B (i.val + 1) g))⁻¹ ^ ℓ := by
+  have hlast : logTail B B.length g = 0 := by
+    have hpad : paddedTail B B.length (g.val * g.valᴴ) = 1 := by
+      ext i j
+      simp [paddedTail, Nat.not_le_of_lt (blockIndex B i).isLt]
+    change Real.log (paddedTail B B.length (g.val * g.valᴴ)).det = 0
+    rw [hpad, Matrix.det_one, Real.log_one]
+  have hexp : (∑ i : Fin B.length, (blockLogWeight B i g : ℂ) *
+      -(2 * (ℓ : ℂ) * (i.val : ℂ))) =
+      ∑ i : Fin B.length, -((ℓ : ℂ) * (logTail B (i.val + 1) g : ℂ)) := by
+    calc
+      _ = -(ℓ : ℂ) * (∑ i : Fin B.length, (i.val : ℂ) *
+          ((logTail B i.val g : ℂ) - (logTail B (i.val + 1) g : ℂ))) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i _
+        simp only [blockLogWeight, Module.finrank_self, Nat.cast_one, Complex.ofReal_mul,
+          Complex.ofReal_sub, Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat]
+        ring
+      _ = _ := by
+        rw [sum_index_mul_sub (fun r => (logTail B r g : ℂ)), hlast,
+          Complex.ofReal_zero, mul_zero, sub_zero, Finset.mul_sum]
+        exact Finset.sum_congr rfl fun i _ => neg_mul _ _
+  rw [exponentWeight, hexp, Complex.exp_sum]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [Complex.exp_neg, Complex.exp_nat_mul, logTail]
+  have hp : 0 < tailGram B (i.val + 1) g := tailGram_pos B (i.val + 1) g
+  change (Complex.exp ((Real.log (tailGram B (i.val + 1) g) : ℝ) : ℂ) ^ ℓ)⁻¹ = _
+  rw [← Complex.ofReal_exp, Real.exp_log hp, inv_pow]
 
 private theorem normalizedDeterminantAbs_pos {n : ℕ} (g : GeneralLinear n F) :
     0 < (((normalizedDeterminantAbs F n g : ℝ≥0ˣ) : ℝ≥0) : ℝ) := by

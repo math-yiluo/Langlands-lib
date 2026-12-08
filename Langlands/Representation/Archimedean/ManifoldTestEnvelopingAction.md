@@ -1,0 +1,5 @@
+# The left regular enveloping action on manifold tests
+
+On a smooth real Lie group \(G\) with model \(I\), the tests `ManifoldTestFunction I G` are the smooth compactly supported complex-valued functions. The action of \(a\in G\) by \(f(x)\mapsto f(a^{-1}x)\) differentiates in a real Lie algebra direction \(X\) to `leftRegularTestDerivative`. The underlying `leftRegularDirectionalValue` is the derivative at the identity of \(y\mapsto f(y^{-1}x)\) in direction \(X\). It is smooth by transporting the positive right-orbit derivative through inversion. It vanishes off the test's topological support because the orbit function is locally zero there.
+
+The Lie and enveloping actions use a complete real model space and a boundaryless model \(I\). The smooth Lie group structure induces the lower-order structure used for the tangent Lie bracket. The commutator formula for the positive right-orbit derivatives carries over by inversion and gives `leftRegularTestLieAction`. Complexification and the universal property of the enveloping algebra extend this action to `leftRegularTestEnvelopingAction`.
