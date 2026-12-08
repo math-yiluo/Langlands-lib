@@ -5,7 +5,7 @@ import Langlands.Representation.NormalizedIntertwining.Archimedean.UnnormalizedE
 import Langlands.Representation.NormalizedIntertwining.Archimedean.EntireDensity
 import Langlands.Representation.Archimedean.RealPairLFactorRegularityProof
 
-/-! Transfer normalized holomorphy between isomorphic actual real block realizations. -/
+/-! Transfer regular normalized values between isomorphic actual real block realizations. -/
 
 noncomputable section
 
@@ -24,6 +24,44 @@ private local instance (n : ℕ) : MeasurableSpace (unitaryCompact ℝ n) := bor
 private local instance (n : ℕ) : BorelSpace (unitaryCompact ℝ n) := ⟨rfl⟩
 
 variable {N : ℕ} {B : BlockShape N}
+
+namespace IsCommonRealLeviQuotient
+
+variable {χ : RealLeviCharacters B} {Q R : RealLeviDistributions B} {π δ : Blocks ℝ B}
+    {E : ∀ i, (π i).KFinite ≃ₗ[ℂ] (δ i).KFinite}
+
+private theorem swapQuotients (h : IsCommonRealLeviQuotient χ Q R E) :
+    IsCommonRealLeviQuotient χ R Q (fun i => (E i).symm) := by
+  have hR (i) (w : BlockPrincipalSeries χ i) : R.onBlock i w.val ∈ (δ i).KFinite := by
+    rw [h.comparison]
+    exact (E i ⟨_, h.mapsTo i w⟩).2
+  refine ⟨hR, ?_, ?_⟩
+  · intro i v
+    obtain ⟨w, hw⟩ := h.surj i ((E i).symm v)
+    refine ⟨w, ?_⟩
+    rw [h.comparison, (show (⟨_, h.mapsTo i w⟩ : (π i).KFinite) = (E i).symm v
+      from Subtype.ext hw), LinearEquiv.apply_symm_apply]
+  · intro i w
+    have he : (⟨R.onBlock i w.val, hR i w⟩ : (δ i).KFinite) = E i ⟨_, h.mapsTo i w⟩ :=
+      Subtype.ext (h.comparison i w)
+    rw [he, LinearEquiv.symm_apply_apply]
+
+private theorem chartTransport_compactRestriction_injective
+    (h : IsCommonRealLeviQuotient χ Q R E) (s : Fin B.length → ℂ) :
+    Function.Injective (fun f : inducedKFinite π s =>
+      chartTransport (fun i => (E i).toLinearMap) (compactRestriction f)) := by
+  intro f g hfg
+  obtain ⟨x, rfl⟩ := h.left_quotient.toLinearMap_surjective s (singletonParameter B s) rfl f
+  obtain ⟨y, rfl⟩ := h.left_quotient.toLinearMap_surjective s (singletonParameter B s) rfl g
+  have he : compactRestriction (h.right_quotient.toLinearMap s (singletonParameter B s) rfl x) =
+      compactRestriction (h.right_quotient.toLinearMap s (singletonParameter B s) rfl y) := by
+    simpa only [h.compactRestriction_toLinearMap] using hfg
+  apply compactRestriction_injective s
+  exact (h.swapQuotients.compactRestriction_toLinearMap s x).trans
+    ((congrArg (chartTransport fun i => (E i).symm.toLinearMap) he).trans
+      (h.swapQuotients.compactRestriction_toLinearMap s y).symm)
+
+end IsCommonRealLeviQuotient
 
 private theorem isRealLanglandsParameter_of_equiv {n : ℕ} {π δ : Block ℝ n}
     (E : π.KFinite ≃ₗ[ℂ] δ.KFinite)
@@ -106,17 +144,33 @@ def RealNormalizedHolomorphyTransfer : Prop :=
       IsNormalizedHolomorphicAt realParameterSystem a σ π s →
         IsNormalizedHolomorphicAt realParameterSystem a σ δ s
 
-set_option maxHeartbeats 2200000 in
-/-- The two convergent intertwining integrals descend from the same fine integral. The resulting
-fixed linear map on compact coefficients transports a regular normalized denominator. -/
-theorem realNormalizedHolomorphyTransfer (hex : UnnormalizedPresentationExistenceFor ℝ) :
-    RealNormalizedHolomorphyTransfer := by
-  intro a N B π δ hπ hδ E hEK hEX σ s hreg
+/-- Blockwise `(𝔤,K)` equivalences of real inducing models transport regular normalized
+values and preserve their injectivity. -/
+def RealNormalizedValueTransfer : Prop :=
+  ∀ (a : ℝˣ) (N : ℕ) (B : BlockShape N) (π δ : Blocks ℝ B),
+    (∀ i, (π i).IsIrreducibleAdmissible) → (∀ i, (δ i).IsIrreducibleAdmissible) →
+    ∀ E : ∀ i, (π i).KFinite ≃ₗ[ℂ] (δ i).KFinite,
+      (∀ i k v, E i ((π i).gkRep k v) = (δ i).gkRep k (E i v)) →
+      (∀ i (X : Matrix (Fin (B.size i)) (Fin (B.size i)) ℝ) v,
+        E i ((π i).gkLie (1 ⊗ₜ X) v) = (δ i).gkLie (1 ⊗ₜ X) (E i v)) →
+      ∀ (σ : Equiv.Perm (Fin B.length)) (s : Fin B.length → ℂ)
+        {A : InducedMap π s (permutedBlocks σ π) (permutedParameter σ s)},
+        IsNormalizedValue realParameterSystem a σ π s A →
+        ∃ D : InducedMap δ s (permutedBlocks σ δ) (permutedParameter σ s),
+          IsNormalizedValue realParameterSystem a σ δ s D ∧
+            (Function.Injective A.1 → Function.Injective D.1)
+
+set_option maxHeartbeats 3000000 in
+/-- The two convergent intertwining integrals descend from the same fine integral. Transporting
+their compact coefficients gives a regular target value and preserves injectivity. -/
+theorem realNormalizedValueTransfer (hex : UnnormalizedPresentationExistenceFor ℝ) :
+    RealNormalizedValueTransfer := by
+  intro a N B π δ hπ hδ E hEK hEX σ s A hreg
   let S := realParameterSystem
   let μ := S.selfDualMeasure a
   let ρ := singletonPermutation B σ
   let B' := permutedShape B σ
-  obtain ⟨P, ⟨ds, U, hds, hU, hP⟩, hPs⟩ := hreg
+  obtain ⟨P, ⟨ds, U, hds, hU, hP⟩, hPs, rfl⟩ := hreg
   have hds' : IsBlockParameters S δ ds := fun i =>
     isRealLanglandsParameter_of_equiv (E i) (hEK i) (hEX i) (hds i)
   obtain ⟨χ, Q, R, hQ⟩ := exists_commonRealLeviQuotient π δ hπ hδ E hEK hEX
@@ -150,72 +204,138 @@ theorem realNormalizedHolomorphyTransfer (hex : UnnormalizedPresentationExistenc
   have hmajorant (t) (ht : t ∈ C) := hcM t (fun ij hij =>
     ((le_max_right cZ cM).trans (le_max_right _ _)).trans_lt (ht.1 ij hij))
   let b (t : Fin B.length → ℂ) := (P.den t * n₂ t) / (n₁ t * V.den t)
-  apply normalizedHolomorphicAt_of_compactChartContinuation hds' hV (fun i => (hδ (σ⁻¹ i)).2)
-    (realPairEpsilon_differentiable a) hC hCne P.den_differentiable hPs (b := b)
-  swap
-  · intro t ht
+  have hb : ∀ t ∈ C, (normalizingNumerator S σ ds t * V.den t) * b t =
+      P.den t * normalizingDenominator S σ ds a t := by
+    intro t ht
     have hv : V.den t ≠ 0 := (hVright t ht).1
     have hn : n₁ t ≠ 0 := ht.2
     change (n₁ t * V.den t) * ((P.den t * n₂ t) / (n₁ t * V.den t)) = _
     rw [mul_comm, div_mul_cancel₀ _ (mul_ne_zero hn hv)]
-  intro f k m
-  obtain ⟨f₀, hf₀⟩ := hQ.right_quotient.toLinearMap_surjective 0 (singletonParameter B 0) rfl f
-  let fπ := hQ.left_quotient.toLinearMap 0 (singletonParameter B 0) rfl f₀
-  let Λ : CompactChart ℝ B' →ₗ[ℂ] ℂ := (LinearMap.proj m).comp ((LinearMap.proj k).comp W)
-  let G (t : Fin B.length → ℂ) := Λ (P.chartNumerator t (compactRestriction fπ))
-  refine ⟨G, differentiable_chart_linear P (fun i => (hπ (σ⁻¹ i)).2) fπ Λ, ?_⟩
-  intro t ht
-  let sp := singletonParameter B t
-  let tp := permutedParameter σ t
-  let z := borelFlatWeight.shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem
-    (singletonParameter B 0) sp f₀
-  let vπ := hQ.left_quotient.toLinearMap t sp rfl z
-  let vδ := hQ.right_quotient.toLinearMap t sp rfl z
-  have hflatπ : compactRestriction vπ = compactRestriction fπ := by
-    dsimp only [vπ, z, sp, fπ]
-    rw [hQ.left_quotient.toLinearMap_shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem,
-      hQ.left_quotient.compactRestriction_shift]
-  have hflatδ : compactRestriction vδ = compactRestriction f := by
-    dsimp only [vδ, z, sp]
-    rw [hQ.right_quotient.toLinearMap_shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem,
-      hQ.right_quotient.compactRestriction_shift, hf₀]
-  let w := ((Z.value sp).val z)
-  have hwI := fine_value_eq_integral χ μ σ t (hZright t ht).2 z
-  let w' : inducedKFinite (χ.permute σ).fineBlocks (singletonParameter B' tp) := ⟨w.val, by
-    rw [← χ.permuted_fineBlocks σ, ← permutedParameter_singletonParameter B σ t]
-    exact w.2⟩
-  have huval : (U.value t).val vπ =
-      hQ'.left_quotient.toLinearMap tp (singletonParameter B' tp) rfl w' :=
-    Subtype.ext (Q.integral_value_eq χ μ σ π hQ.left_quotient t (hUright t ht).2
-      (le_max_left _ _) (hmajorant t ht) z w.val w.2.1.1 hwI)
-  have hvval : (V.value t).val vδ =
-      hQ'.right_quotient.toLinearMap tp (singletonParameter B' tp) rfl w' :=
-    Subtype.ext (R.integral_value_eq χ μ σ δ hQ.right_quotient t (hVright t ht).2
-      (le_max_right _ _) (hmajorant t ht) z w.val w.2.1.1 hwI)
-  have hvalues : compactRestriction ((V.value t).val vδ) = W (compactRestriction ((U.value t).val vπ)) := by
-    rw [huval, hvval]
-    exact hQ'.compactRestriction_toLinearMap tp w'
-  rw [compactRestriction_value V, compactRestriction_value U, hflatδ, hflatπ, map_smul] at hvalues
-  have hvals := congrArg (fun φ : CompactChart ℝ B' => φ k m) hvalues
-  change (V.den t)⁻¹ * V.chartNumerator t (compactRestriction f) k m =
-    (U.den t)⁻¹ * Λ (U.chartNumerator t (compactRestriction fπ)) at hvals
-  have hnorm := congrArg (fun A : InducedMap π t (permutedBlocks σ π) (permutedParameter σ t) =>
-    compactRestriction (A.val vπ)) (hP t)
-  change compactRestriction ((n₁ t * U.den t) • (P.num t).val vπ) =
-    compactRestriction ((P.den t * n₂ t) • (U.num t).val vπ) at hnorm
-  rw [map_smul, map_smul, P.chart t vπ, U.chart t vπ] at hnorm
-  change (n₁ t * U.den t) • P.chartNumerator t (compactRestriction (s := t) vπ) =
-    (P.den t * n₂ t) • U.chartNumerator t (compactRestriction (s := t) vπ) at hnorm
-  rw [hflatπ] at hnorm
-  have hn := congrArg Λ hnorm
-  rw [map_smul, map_smul] at hn
-  change (n₁ t * U.den t) * G t = (P.den t * n₂ t) * Λ (U.chartNumerator t (compactRestriction fπ)) at hn
-  have hn₀ : n₁ t ≠ 0 := ht.2
-  have hu₀ : U.den t ≠ 0 := (hUright t ht).1
-  have hv₀ : V.den t ≠ 0 := (hVright t ht).1
-  dsimp only [b]
-  field_simp [hn₀, hu₀, hv₀] at hvals ⊢
-  apply mul_left_cancel₀ hu₀
-  linear_combination V.den t * hn - (P.den t * n₂ t) * hvals
+  let F₀ := inducedKFinite χ.fineBlocks (singletonParameter B 0)
+  let leftAtZero (f : F₀) := hQ.left_quotient.toLinearMap 0 (singletonParameter B 0) rfl f
+  let rightAtZero (f : F₀) := hQ.right_quotient.toLinearMap 0 (singletonParameter B 0) rfl f
+  let Λ (k : unitaryCompact ℝ N) (m : B'.Levi ℝ) : CompactChart ℝ B' →ₗ[ℂ] ℂ :=
+    (LinearMap.proj m).comp ((LinearMap.proj k).comp W)
+  let G (f : F₀) (k : unitaryCompact ℝ N) (m : B'.Levi ℝ) (t : Fin B.length → ℂ) :=
+    Λ k m (P.chartNumerator t (compactRestriction (leftAtZero f)))
+  have hGd (f : F₀) (k : unitaryCompact ℝ N) (m : B'.Levi ℝ) : Differentiable ℂ (G f k m) :=
+    differentiable_chart_linear P (fun i => (hπ (σ⁻¹ i)).2) (leftAtZero f) (Λ k m)
+  have hG (f₀ : F₀) (k : unitaryCompact ℝ N) (m : B'.Levi ℝ) :
+      ∀ t ∈ C, G f₀ k m t = b t * V.chartNumerator t (compactRestriction (rightAtZero f₀)) k m := by
+    intro t ht
+    let sp := singletonParameter B t
+    let tp := permutedParameter σ t
+    let z := borelFlatWeight.shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem
+      (singletonParameter B 0) sp f₀
+    let fπ := leftAtZero f₀
+    let fδ := rightAtZero f₀
+    let Lkm := Λ k m
+    let vπ := hQ.left_quotient.toLinearMap t sp rfl z
+    let vδ := hQ.right_quotient.toLinearMap t sp rfl z
+    have hflatπ : compactRestriction vπ = compactRestriction fπ := by
+      dsimp only [vπ, z, sp, fπ, leftAtZero]
+      rw [hQ.left_quotient.toLinearMap_shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem,
+        hQ.left_quotient.compactRestriction_shift]
+    have hflatδ : compactRestriction vδ = compactRestriction fδ := by
+      dsimp only [vδ, z, sp, fδ, rightAtZero]
+      rw [hQ.right_quotient.toLinearMap_shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem,
+        hQ.right_quotient.compactRestriction_shift]
+    let w := ((Z.value sp).val z)
+    have hwI := fine_value_eq_integral χ μ σ t (hZright t ht).2 z
+    let w' : inducedKFinite (χ.permute σ).fineBlocks (singletonParameter B' tp) := ⟨w.val, by
+      rw [← χ.permuted_fineBlocks σ, ← permutedParameter_singletonParameter B σ t]
+      exact w.2⟩
+    have huval : (U.value t).val vπ =
+        hQ'.left_quotient.toLinearMap tp (singletonParameter B' tp) rfl w' :=
+      Subtype.ext (Q.integral_value_eq χ μ σ π hQ.left_quotient t (hUright t ht).2
+        (le_max_left _ _) (hmajorant t ht) z w.val w.2.1.1 hwI)
+    have hvval : (V.value t).val vδ =
+        hQ'.right_quotient.toLinearMap tp (singletonParameter B' tp) rfl w' :=
+      Subtype.ext (R.integral_value_eq χ μ σ δ hQ.right_quotient t (hVright t ht).2
+        (le_max_right _ _) (hmajorant t ht) z w.val w.2.1.1 hwI)
+    have hvalues : compactRestriction ((V.value t).val vδ) = W (compactRestriction ((U.value t).val vπ)) := by
+      rw [huval, hvval]
+      exact hQ'.compactRestriction_toLinearMap tp w'
+    rw [compactRestriction_value V, compactRestriction_value U, hflatδ, hflatπ, map_smul] at hvalues
+    have hvals := congrArg (fun φ : CompactChart ℝ B' => φ k m) hvalues
+    change (V.den t)⁻¹ * V.chartNumerator t (compactRestriction fδ) k m =
+      (U.den t)⁻¹ * Lkm (U.chartNumerator t (compactRestriction fπ)) at hvals
+    have hnorm := congrArg (fun A : InducedMap π t (permutedBlocks σ π) (permutedParameter σ t) =>
+      compactRestriction (A.val vπ)) (hP t)
+    change compactRestriction ((n₁ t * U.den t) • (P.num t).val vπ) =
+      compactRestriction ((P.den t * n₂ t) • (U.num t).val vπ) at hnorm
+    rw [map_smul, map_smul, P.chart t vπ, U.chart t vπ] at hnorm
+    change (n₁ t * U.den t) • P.chartNumerator t (compactRestriction (s := t) vπ) =
+      (P.den t * n₂ t) • U.chartNumerator t (compactRestriction (s := t) vπ) at hnorm
+    rw [hflatπ] at hnorm
+    have hn := congrArg Lkm hnorm
+    rw [map_smul, map_smul] at hn
+    change (n₁ t * U.den t) * G f₀ k m t = (P.den t * n₂ t) * Lkm (U.chartNumerator t (compactRestriction fπ)) at hn
+    have hn₀ : n₁ t ≠ 0 := ht.2
+    have hu₀ : U.den t ≠ 0 := (hUright t ht).1
+    have hv₀ : V.den t ≠ 0 := (hVright t ht).1
+    dsimp only [b]
+    field_simp [hn₀, hu₀, hv₀] at hvals ⊢
+    apply mul_left_cancel₀ hu₀
+    linear_combination V.den t * hn - (P.den t * n₂ t) * hvals
+
+  have hcoef : V.HasEntireCompactContinuationOn C b := by
+    intro f k m
+    obtain ⟨f₀, hf₀⟩ := hQ.right_quotient.toLinearMap_surjective 0 (singletonParameter B 0) rfl f
+    refine ⟨G f₀ k m, hGd f₀ k m, ?_⟩
+    rw [← hf₀]
+    exact hG f₀ k m
+  obtain ⟨T, hT, hTden, hTchart⟩ := exists_normalizedPresentation_of_compactChartContinuation
+    hds' hV (fun i => (hδ (σ⁻¹ i)).2) (realPairEpsilon_differentiable a) hC hCne
+    P.den_differentiable hPs hcoef hb
+  refine ⟨T.value s, ⟨T, hT, ?_, rfl⟩, ?_⟩
+  · rwa [MeromorphicFamily.IsRegularAt, hTden]
+  intro hPinj
+  let sp := singletonParameter B s
+  let tp := permutedParameter σ s
+  let src (z : inducedKFinite χ.fineBlocks sp) := hQ.left_quotient.toLinearMap s sp rfl z
+  let dst (z : inducedKFinite χ.fineBlocks sp) := hQ.right_quotient.toLinearMap s sp rfl z
+  have hcomm (z : inducedKFinite χ.fineBlocks sp) :
+      compactRestriction ((T.value s).val (dst z)) =
+        W (compactRestriction ((P.value s).val (src z))) := by
+    let z₀ := borelFlatWeight.shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem
+      sp (singletonParameter B 0) z
+    have hπ₀ : compactRestriction (leftAtZero z₀) = compactRestriction (src z) := by
+      dsimp only [leftAtZero, z₀, sp, src]
+      rw [hQ.left_quotient.toLinearMap_shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem,
+        hQ.left_quotient.compactRestriction_shift]
+    have hδ₀ : compactRestriction (rightAtZero z₀) = compactRestriction (dst z) := by
+      dsimp only [rightAtZero, z₀, sp, dst]
+      rw [hQ.right_quotient.toLinearMap_shift χ.fineCharacter χ.fineCharacter_apply χ.fineCharacter_mem,
+        hQ.right_quotient.compactRestriction_shift]
+    rw [compactRestriction_value T, compactRestriction_value P, hTden, map_smul, ← hπ₀, ← hδ₀]
+    congr 1
+    funext k m
+    exact hTchart (rightAtZero z₀) k m (G z₀ k m) (hGd z₀ k m) (hG z₀ k m) s
+  intro f g hfg
+  obtain ⟨x, rfl⟩ := hQ.right_quotient.toLinearMap_surjective s sp rfl f
+  obtain ⟨y, rfl⟩ := hQ.right_quotient.toLinearMap_surjective s sp rfl g
+  have he := congrArg (compactRestriction (π := permutedBlocks σ δ) (s := tp)) hfg
+  change compactRestriction ((T.value s).val (dst x)) =
+    compactRestriction ((T.value s).val (dst y)) at he
+  rw [hcomm x, hcomm y] at he
+  have heπ : src x = src y :=
+    hPinj (hQ'.chartTransport_compactRestriction_injective tp he)
+  apply compactRestriction_injective s
+  change compactRestriction (dst x) = compactRestriction (dst y)
+  exact (hQ.compactRestriction_toLinearMap s x).trans
+    ((congrArg (fun f : inducedKFinite π s =>
+      chartTransport (fun i => (E i).toLinearMap) (compactRestriction f)) heπ).trans
+      (hQ.compactRestriction_toLinearMap s y).symm)
+
+/-- Blockwise equivalence of real inducing models preserves normalized holomorphy. -/
+theorem realNormalizedHolomorphyTransfer (hex : UnnormalizedPresentationExistenceFor ℝ) :
+    RealNormalizedHolomorphyTransfer := by
+  intro a N B π δ hπ hδ E hEK hEX σ s hreg
+  obtain ⟨P, hP, hPs⟩ := hreg
+  obtain ⟨_, ⟨T, hT, hTs, _⟩, _⟩ :=
+    realNormalizedValueTransfer hex a N B π δ hπ hδ E hEK hEX σ s (A := P.value s)
+      ⟨P, hP, hPs, rfl⟩
+  exact ⟨T, hT, hTs⟩
 
 end Langlands.NormalizedIntertwining.Archimedean

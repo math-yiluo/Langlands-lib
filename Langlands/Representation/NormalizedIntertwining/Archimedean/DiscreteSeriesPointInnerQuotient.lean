@@ -1,7 +1,7 @@
 import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesPointRefinedQuotientImage
 import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesPointReversalContinuation
 import Langlands.Representation.NormalizedIntertwining.Archimedean.GenericSegmentImageReductionProof
-import Langlands.Representation.NormalizedIntertwining.Archimedean.LanglandsQuotientImageReductionProof
+import Langlands.Representation.NormalizedIntertwining.Archimedean.StrictLanglandsQuotientImage
 
 /-!
 # Factoring each inner reversal through the segment quotient
@@ -44,12 +44,10 @@ abbrev reversedSegmentOffsets (k : Fin m → ℕ) (v : ∀ i, Fin (k i + 1) → 
 
 set_option maxHeartbeats 2400000 in
 /-- The regular inner reversal factors through the specified irreducible
-segment quotient by an injection when the Langlands quotient image
-assertion holds. -/
-def DiscreteSeriesInnerQuotientStatement : Prop :=
-  ∀ (F : Type) [RCLike F] [MeasurableSpace F] (S : ParameterSystem F),
-    LanglandsQuotientImageFor F S →
-    ∀ (a : Fˣ) (m : ℕ) (n k : Fin m → ℕ) (π : ∀ i, Block F (n i + 1)),
+segment quotient by an injection. -/
+def DiscreteSeriesInnerQuotientFor (F : Type) [RCLike F] [MeasurableSpace F]
+    (S : ParameterSystem F) : Prop :=
+  ∀ (a : Fˣ) (m : ℕ) (n k : Fin m → ℕ) (π : ∀ i, Block F (n i + 1)),
     (∀ i, (π i).IsIrreducibleAdmissible ∧ ∃ t : ℝ, IsDiscreteSeriesBlock S (π i) t) →
     ∀ (x : Fin m → ℝ) (J : Blocks F (segmentBlockShape n k)),
     (∀ i, IsSegmentQuotient (J i) (π i) (k i) (n i).succ_pos rfl (x i)) →
@@ -63,18 +61,25 @@ def DiscreteSeriesInnerQuotientStatement : Prop :=
       P.IsRegularAt (fun j => (v i j : ℂ)) ∧ Function.Surjective q.val ∧ Function.Injective T.val ∧
       (P.value (fun j => (v i j : ℂ))).val = T.val.comp q.val
 
+/-- The Langlands quotient image assertion gives the inner reversal factorization. -/
+def DiscreteSeriesInnerQuotientStatement : Prop :=
+  ∀ (F : Type) [RCLike F] [MeasurableSpace F] (S : ParameterSystem F),
+    LanglandsQuotientImageFor F S → DiscreteSeriesInnerQuotientFor F S
+
 set_option maxHeartbeats 3800000 in
-theorem discreteSeriesInnerQuotient : DiscreteSeriesInnerQuotientStatement := by
-  intro F _ _ S hL a m n k π hπ x J hJ v i
+/-- The strictly decreasing segment offsets suffice for the inner reversal factorization. -/
+theorem discreteSeriesInnerQuotientFor_of_strict [MeasurableSpace F] {S : ParameterSystem F}
+    (hL : StrictLanglandsQuotientImageFor F S) : DiscreteSeriesInnerQuotientFor F S := by
+  intro a m n k π hπ x J hJ v i
   let R := segmentRefinement n k i
   let δ := segmentInnerData n k π i
   let t (j : Fin (k i + 1)) := (v i j : ℂ)
-  have ht : Antitone (fun j => (t j).re) := by
+  have ht : StrictAnti (fun j => (t j).re) := by
     intro p q hpq
-    have h : (p.val : ℝ) ≤ (q.val : ℝ) := by exact_mod_cast hpq
-    change (↑(v i q) : ℂ).re ≤ (↑(v i p) : ℂ).re
+    have h : (p.val : ℝ) < (q.val : ℝ) := by exact_mod_cast hpq
+    change (↑(v i q) : ℂ).re < (↑(v i p) : ℂ).re
     simp only [Complex.ofReal_re, v, segmentQuotientOffsets]
-    exact sub_le_sub_left h _
+    exact sub_lt_sub_left h _
   obtain ⟨⟨P, hP, hPreg⟩, hImage⟩ := hL a _ R δ (fun _ => hπ i) t ht
   let A := P.value t
   have hMax := hImage A ⟨P, hP, hPreg, rfl⟩
@@ -117,5 +122,31 @@ theorem discreteSeriesInnerQuotient : DiscreteSeriesInnerQuotientStatement := by
   exact ⟨P, ⟨q, hq⟩, ⟨e, heGK⟩, hP, hPreg, hqs,
     injective_of_isIrreducibleGKModule heGK (hJ i).1.1 heNonzero,
     LinearMap.ext fun f => (he f).symm⟩
+
+theorem discreteSeriesInnerQuotient : DiscreteSeriesInnerQuotientStatement := by
+  intro F _ _ S hL
+  exact discreteSeriesInnerQuotientFor_of_strict fun a N B δ hδ s hs =>
+    hL a N B δ hδ s hs.antitone
+
+/-- The inner factorization identifies each segment quotient with the image of
+the corresponding regular reversal value. -/
+theorem DiscreteSeriesInnerQuotientFor.exists_normalizedValue_isIsomorphicToRange
+    [MeasurableSpace F] {S : ParameterSystem F} (hL : DiscreteSeriesInnerQuotientFor F S)
+    (a : Fˣ) (n k : Fin m → ℕ) (π : ∀ i, Block F (n i + 1))
+    (hπ : ∀ i, (π i).IsIrreducibleAdmissible ∧ ∃ t : ℝ, IsDiscreteSeriesBlock S (π i) t)
+    (x : Fin m → ℝ) (J : Blocks F (segmentBlockShape n k))
+    (hJ : ∀ i, IsSegmentQuotient (J i) (π i) (k i) (n i).succ_pos rfl (x i))
+    (i : Fin m) (s : Fin (k i + 1) → ℂ)
+    (hs : ∀ j, s j = (segmentQuotientOffsets k x i j : ℂ)) :
+    ∃ A, IsNormalizedValue S a (B := segmentRefinement n k i)
+        Fin.revPerm (segmentInnerData n k π i) s A ∧
+      IsIsomorphicToRange (J i).gkRep (J i).gkLie
+        (inducedRep (reversedSegmentInnerData n k π i) (permutedParameter Fin.revPerm s))
+        (inducedLie (reversedSegmentInnerData n k π i) (permutedParameter Fin.revPerm s)) A.val := by
+  obtain rfl : s = fun j => (segmentQuotientOffsets k x i j : ℂ) := funext hs
+  obtain ⟨P, q, T, hP, hReg, hq, hT, hfac⟩ := hL a m n k π hπ x J hJ i
+  exact ⟨P.value _, ⟨P, hP, hReg, rfl⟩, T.val, T.property, hT,
+    (LinearMap.range_comp_of_range_eq_top T.val (LinearMap.range_eq_top.mpr hq)).symm.trans
+      (congrArg LinearMap.range hfac.symm)⟩
 
 end Langlands.NormalizedIntertwining.Archimedean

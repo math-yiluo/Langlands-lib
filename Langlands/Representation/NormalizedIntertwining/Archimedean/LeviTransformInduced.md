@@ -57,6 +57,8 @@ Slices of functions invariant under the unipotent radical.
 
 The transform.
 
+- `slice_leviDistributionTransform_eq_sum_prod` applies the block distributions to the
+  individual factors of a finite product expansion of a compact slice.
 - `slice_leviDistributionTransform_mem D c ν χt χ hD hν hT hχt hχχ s hf hκ`: under the
   hypotheses `hD` (the words `D i j` consist of skew-Hermitian matrices), `hν` (the measures
   `ν i j` are finite) and `hT` (`T_i` maps the `K_i`-finite functions of `PS_i` into the K-finite

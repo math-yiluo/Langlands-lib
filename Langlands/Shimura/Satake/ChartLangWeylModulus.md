@@ -1,0 +1,9 @@
+# Weyl comparison of the Lang determinants
+
+The theorem `chartLangWeylModulus c hp` proves `ChartLangWeylModulusStatement c hp` for every standard unramified chart `c` of the unitary similitude group at the rational prime \(p\), given the hypothesis `hp` that \(p\) is unramified in \(K\). The \(E\)-algebra structure on \(A\) is induced by the tower \(E\to K\to A\). Write \(F=\mathbb{Q}_p\) and \(\lvert\cdot\rvert\) for its normalized absolute value.
+
+The proof applies `chartLangModulus` twice. At `t` it uses the entries \(a_{w,i}\). At `t'` it uses the permuted entries \(a_{w,s_w^{-1}(i)}\), which are again pairwise distinct at each place. This gives the families `D` and `D'` with the required action on the skew height blocks. It also gives the squares of their moduli as the products of \(\lvert 1-a_{w,j}/a_{w,i}\rvert^{f_w}\) over pairs \(i<j\), with \(f_w\) the inertia degree of \(w\).
+
+The residue field of \(F\) has \(p\) elements, so an entry of \(p\)-adic order \(m_{w,i}\) has absolute value \(p^{-m_{w,i}}\). Writing \(1-a_{w,j}/a_{w,i}=(a_{w,i}-a_{w,j})/a_{w,i}\), the product at a place \(w\) is a numerator \(\prod_{i<j}\lvert a_{w,i}-a_{w,j}\rvert^{f_w}\) times \(p\) raised to \(\sum_i f_w\,(n-1-i)\,m_{w,i}\), where \(i\) runs over the zero-based positions and \(n-1-i\) counts the positions above \(i\).
+
+The numerator is unchanged by a permutation of the entries. Its square is the product over all ordered pairs of distinct positions, which a permutation only reindexes, and it is nonnegative. Reindexing the exponent sum by \(s_w\) shows that the exponent for the permuted entries exceeds the original one by `weylExponent s m`. Hence the square of the modulus of `D'` is \(p^{\texttt{weylExponent s m}}\) times the square of the modulus of `D`. Both sides of the claimed equation are nonnegative, so taking square roots gives the factor \(\sqrt{p}^{\,\texttt{weylExponent s m}}\).

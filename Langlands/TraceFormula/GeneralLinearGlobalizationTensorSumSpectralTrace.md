@@ -1,0 +1,5 @@
+# Ordinary trace expansions for sums of compact tensors
+
+The test on the adelic group is a finite linear combination of globalization tensors with one smooth compact archimedean kernel. There is a common finite place where the factors have vanishing constant terms and a common place where their supports are regular elliptic. The supplied cuspidal expansion is the ordinary expansion at the fixed finite level, with the archimedean integral taken for the indicated Haar measure.
+
+`generalLinearGlobalizationTensorSumSpectralTrace` gives the simple geometric expansion and a `HasSum` formula for the same operator trace. The proof uses `generalLinearGlobalizationTensorSumTrace` on the sum and on each tensor, identifies the individual tests with the restricted spectral tests at the original level, and applies trace linearity. The spectral sum contains the archimedean trace and the products of finite local traces for each summand spherical outside the level. This is the ordinary expansion at the selecting test in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Non-Archimedean Fields)*, §§8.7 and 8.9.

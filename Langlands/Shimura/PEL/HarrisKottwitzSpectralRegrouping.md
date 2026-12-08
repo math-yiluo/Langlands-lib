@@ -12,6 +12,8 @@ actions in `automorphicMultiplicitySpace`. The proof checks the
 intertwining identities on pure tensors. Precomposition with the two
 mutually inverse tensor maps gives a linear equivalence of the
 multiplicity spaces, and their complex finranks agree.
+`automorphicMultiplicity_eq_of_finitePartEquiv` compares the multiplicities
+for compact-finite parts in possibly different Hilbert-space universes.
 
 If the common \((\mathfrak g,K_\infty)\)-module is irreducible, both
 representations are unitary on the norm-one group, and their full central

@@ -66,6 +66,26 @@ theorem localFactor_distribution_eq (E : Representation.Equiv (π.comp d.toMonoi
   rw [← hE]
   exact hmap m (localFactor_measure_map d m)
 
+/-- Conjugate the endomorphism by the representation equivalence and transport
+the twisted distribution along the local coordinate isomorphism. -/
+theorem localFactor_twistedDistribution_conj (E : Representation.Equiv (π.comp d.toMonoidHom) ρ)
+    (B : Module.End ℂ X) (f : SchwartzBruhat M) :
+    letI := d.symm.isHaarMeasure_map m
+    twistedDistribution ν ρ hρ (E.toLinearEquiv.conj B) (pull f) =
+      twistedDistribution m π hπ B f := by
+  let : (ν).IsHaarMeasure := d.symm.isHaarMeasure_map m
+  let h := isAdmissible_comp_continuousMulEquiv π d hπ
+  have he := twistedDistribution_eq_of_equivalent ν h hρ E B
+  have hmap (m' : Measure M) [m'.IsHaarMeasure] (hm : (ν).map d = m') :
+      twistedDistribution ν (π.comp d.toMonoidHom) h B (pull f) =
+        twistedDistribution m' π hπ B f := by
+    subst m'
+    let : ((ν).map d).IsHaarMeasure := d.isHaarMeasure_map ν
+    simpa only [localFactor_test_push_pull d f] using
+      twistedDistribution_comp_equiv d ν π hπ h B (pull f)
+  rw [he]
+  exact hmap m (localFactor_measure_map d m)
+
 /-- Compatible local coordinate changes and representation equivalences carry the
 chosen twist and the resulting distribution to the matrix group. -/
 def LocalFactorTwistedTraceCoordinatesStatement : Prop :=
@@ -103,17 +123,48 @@ theorem localFactorTwistedTraceCoordinates :
     change E (E.symm (A (E (E.symm x)))) = A x
     rw [E.apply_symm_apply, E.apply_symm_apply]
   refine ⟨B, fun f => ?_⟩
-  let h := isAdmissible_comp_continuousMulEquiv π d hπ
-  have he := twistedDistribution_eq_of_equivalent ν h hρ E B.toLinearMap
-  rw [hc] at he
-  have hmap (m' : Measure M) [m'.IsHaarMeasure] (hm : (ν).map d = m') :
-      twistedDistribution ν (π.comp d.toMonoidHom) h B.toLinearMap (pull f) =
-        twistedDistribution m' π hπ B.toLinearMap f := by
-    subst m'
-    let : ((ν).map d).IsHaarMeasure := d.isHaarMeasure_map ν
-    simpa only [localFactor_test_push_pull d f] using
-      twistedDistribution_comp_equiv d ν π hπ h B.toLinearMap (pull f)
-  rw [he]
-  exact hmap m (localFactor_measure_map d m)
+  rw [← hc]
+  exact localFactor_twistedDistribution_conj d m ρ hρ π hπ E B.toLinearMap f
+
+/-- Local coordinates transport a nonzero character intertwiner and its
+weighted trace to the equivalent representation on the matrix group. -/
+def LocalFactorWeightedTraceCoordinatesStatement : Prop :=
+  Nonempty (Representation.Equiv (π.comp d.toMonoidHom) ρ) →
+  ∀ (ω : M →* Circle) (A : Module.End ℂ V), A ≠ 0 →
+    (∀ g x, ρ g (A x) = (ω (d g) : ℂ) • A (ρ g x)) →
+    letI := d.symm.isHaarMeasure_map m
+    ∃ B : Module.End ℂ X, B ≠ 0 ∧
+      (∀ g, π g ∘ₗ B = (ω g : ℂ) • (B ∘ₗ π g)) ∧
+      ∀ f : SchwartzBruhat M, twistedDistribution ν ρ hρ A (pull f) =
+        twistedDistribution m π hπ B f
+
+theorem localFactorWeightedTraceCoordinates :
+    LocalFactorWeightedTraceCoordinatesStatement d m ρ hρ π hπ := by
+  intro ⟨E⟩ ω A hA hCov
+  let : (ν).IsHaarMeasure := d.symm.isHaarMeasure_map m
+  let B := E.toLinearEquiv.symm.conj A
+  have hB (x : X) : E (B x) = A (E x) := E.apply_symm_apply _
+  have hE (g : G) (x : X) : E (π (d g) x) = ρ g (E x) :=
+    E.toIntertwiningMap.isIntertwining _ _ g x
+  have hc : E.toLinearEquiv.conj B = A := by
+    ext x
+    change E (B (E.symm x)) = A x
+    rw [hB, E.apply_symm_apply]
+  refine ⟨B, fun h => hA (by rw [← hc, h, map_zero]), ?_, fun f => ?_⟩
+  · intro y
+    ext x
+    let g := d.symm y
+    have hg : d g = y := d.apply_symm_apply y
+    change π y (B x) = (ω y : ℂ) • B (π y x)
+    rw [← hg]
+    apply E.injective
+    calc
+      E (π (d g) (B x)) = ρ g (A (E x)) := (hE g (B x)).trans (congrArg (ρ g) (hB x))
+      _ = (ω (d g) : ℂ) • A (ρ g (E x)) := hCov g (E x)
+      _ = (ω (d g) : ℂ) • E (B (π (d g) x)) :=
+        congrArg (fun z : V => (ω (d g) : ℂ) • z) ((congrArg A (hE g x).symm).trans (hB _).symm)
+      _ = E ((ω (d g) : ℂ) • B (π (d g) x)) := (map_smul E.toLinearEquiv _ _).symm
+  · rw [← hc]
+    exact localFactor_twistedDistribution_conj d m ρ hρ π hπ E B f
 
 end Langlands.TraceFormula

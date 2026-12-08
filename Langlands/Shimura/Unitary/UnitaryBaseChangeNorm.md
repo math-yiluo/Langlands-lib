@@ -1,0 +1,5 @@
+# The norm of linear Iwasawa exponents
+
+The norm used in the Satake description of base change in Clozel, *The fundamental lemma for stable base change*, Duke Math. J. 61 (1990), §1, printed p. 255, has a concrete expression for the multiplier-one unitary group. On the chart exponents it subtracts the coordinate at the conjugate place and reversed position. The result satisfies the unitary cocharacter relation, and the same involution on places and positions gives equivariance for the relative Weyl group.
+
+The pairing `rhoPairing` is additive. Reversing positions negates the coefficient of an exponent in the pairing, and conjugating places preserves their inertia degrees. Reindexing by both involutions therefore shows that the norm doubles `rhoPairing`. The resulting identity of weights compares the unitary fourth-root normalization to the linear square-root normalization in the normalized Satake transform of Cartier, *Representations of p-adic groups: a survey*, Corvallis I (1979), §4.2, printed p. 146.

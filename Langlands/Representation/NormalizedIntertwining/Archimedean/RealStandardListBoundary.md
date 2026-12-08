@@ -1,0 +1,5 @@
+# Boundary injectivity for real tempered standard lists
+
+`RealStandardListBoundaryInjectivity` states the existence of an injective regular value at zero real inversion differences for induction from real standard blocks whose entries have zero real exponents and whose induced discrete entries have positive weights. In `realStandardList_hasInjectiveNormalizedValue_on_equalInversions`, refinement replaces each block by its ordered discrete list. Every inversion of the refined permutation projects to an inversion of the original permutation, and the refined spectral differences are unchanged on these pairs. The singleton standard-model result therefore supplies an injective regular value in the refined induction.
+
+`realStandardList_normalizedValue_of_refinement` descends that value using the equalities of the induced function spaces and the refined scalar factors. Its underlying map is the refined map conjugated by the source and target carrier equivalences, which preserve injectivity. This applies induction in stages to the equal-real-part case of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)* (1989), §I.1 (2).

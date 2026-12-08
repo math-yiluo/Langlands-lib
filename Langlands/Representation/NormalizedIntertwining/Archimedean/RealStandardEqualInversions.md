@@ -1,0 +1,7 @@
+# Injectivity at equal real inversion differences
+
+`NormalizedValueInjectiveOnEqualInversionReorderings` states that for any reordering of the given blocks, every regular exchange value is injective when all real inversion differences vanish.
+
+`normalizedValue_injective_onReorderings_of_adjacent` combines the inversion identities used in `TemperedAdjacentReduction` with the regular-value composition law. Removing an adjacent descent reduces the inversion count by one. The inversion-set identity carries the equal-real-part hypothesis to the remaining permutation in the reordered induction. Closed-cone holomorphy supplies its regular value, and induction gives injectivity. The chosen adjacent value is injective by hypothesis. Every regular value of the full permutation is their composition. For the identity permutation the value is the identity intertwiner.
+
+`realStandardSingleton_hasInjectiveNormalizedValue_on_equalInversions` applies this argument to induction from real unitary discrete blocks in their singleton standard models. The singleton block parameters are tempered, and reordering permutes their list of entries. `RealStandardAdjacentBoundary` supplies injectivity at each adjacent descent. Together with `RealTemperedClosedConeHolomorphy` and real length-additive value composition, this proves the equal-inversion case for these models. This is the boundary case used in the permutation reduction for Mœglin and Waldspurger, *Le spectre résiduel de GL(n)* (1989), §I.1 (2).

@@ -1,0 +1,7 @@
+# Uniform geometric comparison for cyclic induction at finite levels
+
+Assume the field induction fundamental lemma, a cyclic extension and its norm-kernel Hecke character, an integral global basis, and a nonzero transfer scalar with the sign eigenvalue. The finite Haar measures are normalized on the integral groups. At the infinite places the comparison takes the supplied Haar measures. The simple expansions use the quotients by the rational groups and the supplied positive split centres.
+
+`cyclicInductionCompositeGeometricComparisonAtLevels` chooses a finite base level containing the prescribed base places and the projections of prescribed upper places. Outside this level the character and the extension are unramified, spherical matching comes with its induced Satake evaluation, and the unit tests match for all Haar measures normalized on the integral groups. For matching compact tests with simple expansions at any larger level, one positive scalar compares the upper trace to the lower weighted trace with the cyclic degree factor.
+
+The proof combines `cyclicInductionUnitMatchingFiniteLevel` and `cyclicInductionCompositeCofiniteSphericalMatching`. It obtains the product formula for the transfer factors and applies `cyclicInductionUniformTraceFromExpansions` to the resulting level. This is the level-uniform form of the comparison and spherical variation in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Non-Archimedean Fields)*, §§7.7–7.8 and 8.8–8.10.

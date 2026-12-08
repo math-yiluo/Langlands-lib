@@ -1,0 +1,7 @@
+# Arithmetic presentations of an indexed subfamily
+
+An injectively indexed subfamily of closed irreducible cuspidal summands can be given arithmetic presentations without changing its index type. The assumptions are a family of local trace factors and spherical trace characters outside the given level. Each presentation has that level as its exceptional set, equivalent finite local components, and the prescribed Satake characters. The realized representations have unitary central characters and distinct isomorphism classes.
+
+`generalLinearIndexedLevelPresentations` identifies the index type with the image of its inclusion into the set of summands, applies `generalLinearFactoredLevelPresentations` to this image, and pulls the presentations back along the equivalence. This reindexing keeps the coefficients of the factored spectral sums in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Non-Archimedean Fields)*, §§8.9–8.10, on their original index types.
+
+At a finite place, `baseSpectralOrdinaryLocalTrace` identifies the ordinary trace on a factor with the trace on its equivalent arithmetic component. `baseSpectralWeightedLocalTrace` conjugates a nonzero determinant intertwiner by the same representation equivalence and identifies the two weighted traces. Both identities use the Haar measure of integral volume one on the matrix group and its pullback by `localGLHomeomorph`, with the test pulled back by the same map. `baseSpectralLocalUnitarizable` transports a unitary form along the representation and group equivalences.

@@ -65,6 +65,12 @@ All are in the namespace `KPCuspidalSegment`.
 - `support_bidual`: \((\Delta^\vee)^\vee\) has the support of \(\Delta\).
 - `Precedes.contragredient`: if \(\Delta\) precedes \(\Xi\), then
   \(\Xi^\vee\) precedes \(\Delta^\vee\).
+- `IsWeaklyEquivalent.contragredient` carries weak equivalence to the
+  dual segments under uniqueness of the reducibility exponents at
+  \(\varepsilon\).
+- `isWeaklyEquivalent_of_contragredient` reflects weak equivalence from
+  the dual segments under uniqueness of the reducibility exponents at
+  \(\varepsilon^{-1}\) and \((\varepsilon^{-1})^{-1}\).
 - `WeaklyPrecedes.contragredient`: assume
   `KPReducibilityExponentUnique … ε`. If \(\Delta\) weakly precedes \(\Xi\),
   then \(\Xi^\vee\) weakly precedes \(\Delta^\vee\).
@@ -106,6 +112,15 @@ interval on the dual line starting at \(1-a_1-\ell_1\) with length \(\ell_1\)
 presents \(\Delta^\vee\). The inequalities
 \(1-a_2-\ell_2<1-a_1-\ell_1\), \(1-a_2<1-a_1\) and \(1-a_1-\ell_1\le 1-a_2\)
 follow from the original ones.
+
+For weak equivalence, exponent uniqueness gives a finite character
+\(\chi\) identifying the two supports by a determinant twist. The smooth
+dual of a twist by \(\chi\) is the twist of the smooth dual by
+\(\chi^{-1}\), which gives weak equivalence on the dual supports. Applying
+this to weakly equivalent dual segments gives weakly equivalent bidual
+supports. Uniqueness at the bidual character expresses that equivalence
+by a determinant twist, and `support_bidual` identifies the bidual
+supports with the original supports.
 
 **Weak precedence.** Suppose \(\Delta\) is weakly equivalent to \(A\) and
 \(A\) precedes \(\Xi\). By uniqueness, \(A\) has the support of

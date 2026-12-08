@@ -2,10 +2,12 @@
 
 `ComplexAdjacentNormalizedLocalityStatement` compares a normalized adjacent
 swap on an induction of irreducible admissible complex singleton blocks
-with the rank-two swap on the associated pair slice. At a parameter where
-both presentations are regular, their values agree on the compact
-subgroup of the pair, with the ambient output evaluated on the same
-right translate used to form the slice.
+with the rank-two swap on the associated pair slice. Both presentations
+use the same nontrivial additive character \(\psi_a\) and its self-dual
+Haar measure. If the ambient presentation is regular at \(s\) and the
+pair presentation is regular at the associated pair parameter, their
+values agree on the compact subgroup of the pair, with the ambient
+output evaluated on the same right translate used to form the slice.
 
 The only inversion in each transposition is the exchanged pair. The two
 normalizing factors therefore use the same local \(L\)- and epsilon-factor

@@ -1,0 +1,9 @@
+# Fixed finite tests for the inducing orbit
+
+`CyclicInductionFixedFiniteOrbitTestsStatement` gives fixed matching tests at a finite place in the cyclic prime-degree induction argument. It uses the canonical integral Haar measures on the lower group and on the upper factors. The transfer weight is the local determinant character from the unitary Hecke character with norm kernel, and the transfer factor uses the nonzero sign eigenvector for the cyclic generator.
+
+The inputs include the supercuspidal matching and generic unitary nonvanishing lift statements, compactness of the upper additive adelic quotient, and an inducing cuspidal realization with unitary central character and an irreducible admissible local presentation. At the distinguished finite place, a unique upper place carries a supercuspidal component whose class differs from those of the nonidentity Galois conjugates. The finite family of inverse Galois conjugates has the supplied irreducible admissible local components.
+
+The upper matching function is a positive real scalar times the product of Schwartz–Bruhat tests on the upper factors. The ordinary trace of each factor test on each member of the inducing orbit is a positive real multiple of one nonzero complex scalar for that base place. At the distinguished place the lower test and every upper factor test have vanishing constant terms.
+
+`cyclicInductionFixedFiniteOrbitTests` uses `cyclicInductionCuspidalLevelTests` at the distinguished place. At other finite places, `cyclicInductionLocalAlgebras` gives either a cyclic splitting into degree-one factors or a unique place above the base place. The split construction `cyclicInductionSplitOrbitTests` gives positive traces with common scalar one. In the unique-place case `cyclicInductionNonsplitLevelTests` gives a shared nonzero trace on the orbit. These cases implement the fixed-place choices used in the trace comparison of Henniart–Herb, §8.10–8.13.

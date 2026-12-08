@@ -34,6 +34,8 @@ every Schwartz–Bruhat function `f` on `M`
 
 `tr(ρ(f ∘ d) A)` (for `ν`) `= tr(π(f) B)` (for `m`).
 
+`localFactorWeightedTraceCoordinates` uses the same representation equivalence for a character `ω` of `M`. A nonzero endomorphism `A` of `ρ` satisfying `ρ(g) A = ω(d g) A ρ(g)` is conjugated to a nonzero endomorphism `B` of `π` satisfying `π(y) B = ω(y) B π(y)`. The twisted traces agree on the same pair of tests with the same Haar measures. For both twisted identities, `localFactor_twistedDistribution_conj` gives the trace transport for conjugate endomorphisms.
+
 The theorem `localFactorTwistedTraceCoordinates` proves it, with `B = E⁻¹ A E` the
 conjugate of `A` by the equivalence `E` of the hypothesis.
 

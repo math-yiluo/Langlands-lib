@@ -1,0 +1,5 @@
+# Equal-inversion injectivity for complex singleton lists
+
+`ComplexSingletonEqualInversionsInjectivity` applies to irreducible admissible tempered \(\mathrm{GL}_1(\mathbb C)\) blocks, including every reordering of the blocks. For each additive character \(\psi_a\), every regular normalized value for a permutation with \(\operatorname{Re}(s_i-s_j)=0\) at each inversion is injective.
+
+Tempered complex singleton characters are discrete-series blocks in the archimedean parameter system, so their normalized operators are holomorphic on the closed inversion cone. For an adjacent exchange with equal real exponents, `complexSingletonAdjacentBoundaryInjectivity` gives injectivity. The length-additive composition law and the inversion-count induction in `normalizedValue_injective_onReorderings_of_adjacent` then give the result. The induction removes an adjacent inversion and applies the same argument to the shorter exchange on the reordered list. This implements the elementary-exchange reduction of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)* (1989), §I.1 (2), pp. 607–609, on the equal-exponent boundary.

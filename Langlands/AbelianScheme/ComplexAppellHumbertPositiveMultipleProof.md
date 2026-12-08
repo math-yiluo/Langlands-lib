@@ -1,0 +1,7 @@
+# A positive Appell–Humbert form has a multiple carried by an ample line bundle
+
+`complexAppellHumbertPositiveMultiple` proves `ComplexAppellHumbertPositiveMultipleStatement`. Let `A` be an abelian scheme over `ℂ` with exponential `u` and period lattice `Λ`. Let `F` be an integral alternating form on `Λ` whose real form `E` satisfies `E(i x, x) > 0` for every nonzero `x`. Then there are a natural number `N > 0` and an ample line bundle `L` on `A`, together with exponential coordinates `c` for `L`, a form `F'` and a map `α : Λ → ℂ`. These satisfy `c.IsAppellHumbert F' α` and `F'.integralForm = N • F.integralForm`.
+
+The proof applies `complexAppellHumbertPositiveMultiple_of_compactImmersion` from `ComplexAppellHumbertPositiveMultipleReduction` to `compactImmersionZariskiClosed` from `CompactImmersionZariskiClosed`. That theorem is Chow's theorem for images of injective analytic immersions of compact complex manifolds. The reduction builds the theta embedding of the torus given by six times the form, following Lefschetz. It then algebraizes the graph of this embedding with Chow's theorem. The result is a finite morphism to projective space. The pullback of the degree-one twist along this morphism is ample, and its Appell–Humbert data are six times the form with semicharacter `1`.
+
+The argument follows Mumford, *Abelian Varieties*, Chapter I, §3: the theorem of Lefschetz together with the theorem of Chow. The proof uses neither the Riemann polarization statements nor the realization of Riemann forms.

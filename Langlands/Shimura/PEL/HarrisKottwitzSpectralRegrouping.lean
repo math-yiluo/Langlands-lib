@@ -17,7 +17,7 @@ set_option quotPrecheck false
 
 namespace Langlands.Shimura.KottwitzReal
 
-universe u v w h a
+universe u v w h j a
 
 variable {E : Type u} {F : Type v} {A : Type w}
   [Field E] [NumberField E] [NumberField.IsTotallyReal E]
@@ -29,9 +29,12 @@ variable {E : Type u} {F : Type v} {A : Type w}
   {Φ : (E →+* ℝ) → (F →+* ℂ)} {C : HarrisSignatureCharts D.toSecondKindInvolution n Φ}
   {U : Type*} [AddCommGroup U] [Module ℂ U]
   {π : Representation ℂ D.rationalInvolution.FiniteAdelicPoints U}
-  {P Q : RealRepresentation.{u,v,w,h} D C}
 
 attribute [local instance 100] LieRing.ofAssociativeRing
+
+section Multiplicity
+
+variable {P : RealRepresentation.{u,v,w,h} D C} {Q : RealRepresentation.{u,v,w,j} D C}
 
 private def precomposeIntertwiner
     (e : P.finitePart.toSubmodule →ₗ[ℂ] Q.finitePart.toSubmodule)
@@ -52,12 +55,13 @@ private def precomposeIntertwiner
   map_add' Ψ Ξ := Subtype.ext (LinearMap.add_comp _ _ _).symm
   map_smul' c Ψ := Subtype.ext (LinearMap.smul_comp _ _ _).symm
 
-/-- Infinitesimally equivalent real representations give the same Harris multiplicity
-for a fixed finite adelic representation. -/
-theorem RealRepresentation.IsInfinitesimallyEquivalent.automorphicMultiplicity_eq
-    (hPQ : P.IsInfinitesimallyEquivalent Q) :
+/-- A compact-finite intertwining equivalence preserves Harris multiplicity, including
+between real Hilbert realizations in different universes. -/
+theorem automorphicMultiplicity_eq_of_finitePartEquiv
+    (e : P.finitePart.toSubmodule ≃ₗ[ℂ] Q.finitePart.toSubmodule)
+    (hK : ∀ k x, e (P.compactAction k x) = Q.compactAction k (e x))
+    (hL : ∀ X x, e (P.lie X x) = Q.lie X (e x)) :
     automorphicMultiplicity D C P π = automorphicMultiplicity D C Q π := by
-  obtain ⟨e, hK, hL⟩ := hPQ
   let forward := precomposeIntertwiner (π := π) e.toLinearMap hK hL
   let inverse := precomposeIntertwiner (π := π) e.symm.toLinearMap
     (fun k x => e.injective (by
@@ -76,6 +80,18 @@ theorem RealRepresentation.IsInfinitesimallyEquivalent.automorphicMultiplicity_e
         change Ψ.val (e.symm (e x) ⊗ₜ[ℂ] y) = Ψ.val (x ⊗ₜ[ℂ] y)
         rw [e.symm_apply_apply]) }
   exact b.symm.finrank_eq
+
+end Multiplicity
+
+variable {P Q : RealRepresentation.{u,v,w,h} D C}
+
+/-- Infinitesimally equivalent real representations give the same Harris multiplicity
+for a fixed finite adelic representation. -/
+theorem RealRepresentation.IsInfinitesimallyEquivalent.automorphicMultiplicity_eq
+    (hPQ : P.IsInfinitesimallyEquivalent Q) :
+    automorphicMultiplicity D C P π = automorphicMultiplicity D C Q π := by
+  obtain ⟨e, hK, hL⟩ := hPQ
+  exact automorphicMultiplicity_eq_of_finitePartEquiv e hK hL
 
 /-- In the positive-multiplier range, a common irreducible Harris module identifies
 two unitary realizations with the same central character. -/

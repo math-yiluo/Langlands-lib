@@ -320,6 +320,39 @@ variable {r : Fin B.length → ℕ}
   (χt : ∀ p : Fin (singletons N).length, Langlands.GeneralLinear ((singletons N).size p) F →* ℂˣ)
   (χ : Fin B.length → ℕ → Fˣ → ℂ)
 
+/-- A finite product expansion of a compact slice transforms by applying the
+block distribution to each factor. -/
+theorem slice_leviDistributionTransform_eq_sum_prod
+    (hD : ∀ i j, ∀ X ∈ D i j, X.conjTranspose = -X)
+    (hν : ∀ i j, IsFiniteMeasure (ν i j))
+    (s : Fin B.length → ℂ) {f : Langlands.GeneralLinear N F → ℂ}
+    (hfs : ContMDiff (matrixModel F N) 𝓘(ℝ, ℂ) ∞ f)
+    {κ : Langlands.GeneralLinear N F} (hκ : κ ∈ unitaryCompact F N)
+    {T : Type} [Fintype T] (a : T → ℂ) (w : T → ∀ i, Langlands.GeneralLinear (B.size i) F → ℂ)
+    (hw : ∀ t i, ContMDiff (matrixModel F (B.size i)) 𝓘(ℝ, ℂ) ∞ (w t i))
+    (hsum : ∀ m, slice B s f κ m = ∑ t, a t * ∏ i, w t i (m i)) :
+    slice B s (leviDistributionTransform B D c ν f) κ =
+      ∑ t, a t • fun m : B.Levi F =>
+        ∏ i, distributionTransform F (D i) (c i) (ν i) (w t i) (m i) := by
+  let h := Whittaker.rightTranslation ℂ (Langlands.GeneralLinear N F) κ
+    ((blockFlatWeight F B).flat (sliceExponent B s) f)
+  have hh : ContMDiff (matrixModel F N) 𝓘(ℝ, ℂ) ∞ h :=
+    ((blockFlatWeight F B).smooth_flat (sliceExponent B s) hfs).comp contMDiff_mul_right
+  have hprod : ∀ m : B.Levi F, h (B.leviEmbedding F m) = ∑ t, a t * ∏ i, w t i (m i) := by
+    intro m
+    rw [← hsum m, slice_eq_flat s f hκ m]
+    rfl
+  have hQ := leviDistributionTransform_leviEmbedding B D c ν hν hh w hw a hprod
+  have hQh : leviDistributionTransform B D c ν h =
+      Whittaker.rightTranslation ℂ (Langlands.GeneralLinear N F) κ
+        ((blockFlatWeight F B).flat (sliceExponent B s) (leviDistributionTransform B D c ν f)) := by
+    rw [leviDistributionTransform_rightTranslation, leviDistributionTransform_flat B D c ν hD _ _ hfs]
+  funext m
+  rw [slice_eq_flat s _ hκ m, Finset.sum_apply]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  rw [← hQ m, hQh]
+  rfl
+
 /-- The slice at a point of `K` of the Levi product transform of a `K`-finite function of the
 Borel induction lies in `π_1 ⊗ ⋯ ⊗ π_m`. -/
 theorem slice_leviDistributionTransform_mem (hD : ∀ i j, ∀ X ∈ D i j, X.conjTranspose = -X)
@@ -336,30 +369,8 @@ theorem slice_leviDistributionTransform_mem (hD : ∀ i j, ∀ X ∈ D i j, X.co
     slice B s (leviDistributionTransform B D c ν f) κ ∈ leviProduct π := by
   classical
   obtain ⟨T, _, a, w, hw, hsum⟩ := exists_slice_eq_sum_prod χt χ hχt hχχ s hf hκ
-  have hfs : ContMDiff (matrixModel F N) 𝓘(ℝ, ℂ) ∞ f := hf.1.1
-  let h := Whittaker.rightTranslation ℂ (Langlands.GeneralLinear N F) κ
-    ((blockFlatWeight F B).flat (sliceExponent B s) f)
-  have hh : ContMDiff (matrixModel F N) 𝓘(ℝ, ℂ) ∞ h :=
-    ((blockFlatWeight F B).smooth_flat (sliceExponent B s) hfs).comp contMDiff_mul_right
-  have hprod : ∀ m : B.Levi F, h (B.leviEmbedding F m) = ∑ t, a t * ∏ i, w t i (m i) := by
-    intro m
-    rw [← hsum m, slice_eq_flat s f hκ m]
-    rfl
-  have hQ := leviDistributionTransform_leviEmbedding B D c ν hν hh w
-    (fun t i => ((hw t i).1).1) a hprod
-  have hQh : leviDistributionTransform B D c ν h =
-      Whittaker.rightTranslation ℂ (Langlands.GeneralLinear N F) κ
-        ((blockFlatWeight F B).flat (sliceExponent B s) (leviDistributionTransform B D c ν f)) := by
-    rw [leviDistributionTransform_rightTranslation, leviDistributionTransform_flat B D c ν hD _ _ hfs]
-  have hslice : slice B s (leviDistributionTransform B D c ν f) κ =
-      ∑ t, a t • fun m : B.Levi F =>
-        ∏ i, distributionTransform F (D i) (c i) (ν i) (w t i) (m i) := by
-    funext m
-    rw [slice_eq_flat s _ hκ m, Finset.sum_apply]
-    simp only [Pi.smul_apply, smul_eq_mul]
-    rw [← hQ m, hQh]
-    rfl
-  rw [hslice]
+  rw [slice_leviDistributionTransform_eq_sum_prod D c ν hD hν s hf.1.1 hκ a w
+    (fun t i => (hw t i).1.1) hsum]
   refine Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
   exact ⟨fun i => ⟨_, (hT i _ (hw t i)).1⟩, rfl⟩
 

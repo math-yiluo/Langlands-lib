@@ -1,0 +1,5 @@
+# Boundary injectivity for real tempered blocks
+
+`RealTemperedHasInjectiveValueOnEqualInversions` asserts existence of an injective regular normalized exchange value for arbitrary real irreducible admissible tempered blocks when every real inversion difference is zero. Its proof chooses the zero-exponent standard list for each block. `RealStandardListBoundary` gives an injective value in those models. The blockwise equivalences coming from the tempered parameter intertwiners then preserve the value and injectivity by `realNormalizedValueTransfer`.
+
+`realTemperedInjectivityOnEqualInversions` identifies any regular value with the one just constructed. The real tempered parameters agree up to list permutation and the normalizing numerator is nonzero on the closed inversion cone. These facts give uniqueness by the cleared compact coefficient identities. The result gives the equal-inversion injectivity used in the reduction for Mœglin and Waldspurger, *Le spectre résiduel de GL(n)* (1989), §I.1 (2).

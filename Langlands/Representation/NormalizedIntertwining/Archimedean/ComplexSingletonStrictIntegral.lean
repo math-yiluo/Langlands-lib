@@ -170,4 +170,130 @@ theorem exists_complex_adjacentSingleton_intertwiningIntegral_ne_zero (hij : j.v
     (complex_integral_comp_mul μ) fun f g => complex_adjacent_dominated d hχ hij μ hs f g
   exact ⟨A, hA, complex_adjacentSingleton_intertwiningIntegral_ne_zero hij d hχ hχmem hA hs⟩
 
+open ComplexSwapJacquet
+
+/-- The adjacent complex singleton integral admits a compact-flat test section with one radial
+power as its integrand, up to a nonzero constant from the signed Weyl representative. -/
+def ComplexSingletonAdjacentRadialTest : Prop :=
+  ∀ (n : ℕ) (i j : Fin n) (hij : j.val = i.val + 1)
+    (π : Blocks ℂ (singletons n)) (d : Fin n → ComplexCharacterData),
+    (∀ k (v : (π k).KFinite) g, v.val g = (complexSingletonChar d k g : ℂ) * v.val 1) →
+    (∀ k, (fun g => (complexSingletonChar d k g : ℂ)) ∈ (π k).space) →
+    ∃ (f : ∀ t : Fin n → ℂ, inducedKFinite π t) (α : ℂ), α ≠ 0 ∧
+      (∀ t, compactRestriction (f t) = compactRestriction (f 0)) ∧
+      ∀ (t : Fin n → ℂ) (z : ℂ),
+        (f t).val (adjacentSignedChart ℂ i j (by omega) z) =
+          α * Complex.exp ((-1 - (t i - t j + (d i).exponent - (d j).exponent) -
+            (((d i).weight - (d j).weight).natAbs : ℂ) / 2) *
+            (Real.log (1 + ‖z‖ ^ 2) : ℂ))
+
+set_option maxHeartbeats 850000 in
+/-- The minor test vector translated by the adjacent permutation has the required radial
+evaluation. On the compact group its Gram determinants are all one. -/
+theorem complexSingletonAdjacentRadialTest : ComplexSingletonAdjacentRadialTest := by
+  intro n i j hij π d hχ hχmem
+  let ds := complexSingletonStandardParameters d
+  let w := Matrix.GeneralLinearGroup.swap (R := ℂ) i j
+  let f (t : Fin n → ℂ) : Langlands.GeneralLinear n ℂ → ℂ :=
+    fun g => nzFunction n (ds t) (↑(g * w) : Matrix (Fin n) (Fin n) ℂ)
+  have hf (t : Fin n → ℂ) : f t ∈ inducedKFinite π t := by
+    rw [inducedKFinite_complexSingletons_eq_standard d hχ hχmem]
+    exact rightTranslation_mem_kFiniteFunctions_complexStandardModule n _
+      (nzFunction_mem_kFiniteFunctions _) (swap_mem_unitaryCompact i j)
+  let F (t : Fin n → ℂ) : inducedKFinite π t := ⟨f t, hf t⟩
+  let a := adjacentDiagonal ℂ i j (-1) 1
+  let α : ℂ := ∏ l, (complexSingletonChar d l (GeneralLinear.scalar (a l)) : ℂ)
+  have hα : α ≠ 0 := Finset.prod_ne_zero_iff.mpr fun _ _ => Units.ne_zero _
+  have hαt (t : Fin n → ℂ) :
+      characterInducingMultiplier (complexSingletonChar d) t (singletonLevi ℂ a) = α := by
+    rw [characterInducingMultiplier_singletonLevi]
+    refine Finset.prod_congr rfl fun l _ => ?_
+    simp only [singletonCoordinateWeight, a, adjacentDiagonal]
+    split_ifs <;> simp [normalizedAbsUnits_apply]
+  refine ⟨F, α, hα, ?_, ?_⟩
+  · intro t
+    funext k m
+    change (inducingCharacter (singletons n) t m)⁻¹ *
+      (F t).val ((singletons n).leviEmbedding ℂ m * k.val) =
+      (inducingCharacter (singletons n) 0 m)⁻¹ *
+        (F 0).val ((singletons n).leviEmbedding ℂ m * k.val)
+    rw [inducedKFinite_character_covariance (complexSingletonChar d) hχ,
+      inducedKFinite_character_covariance (complexSingletonChar d) hχ]
+    simp only [characterInducingMultiplier, ← mul_assoc,
+      inv_mul_cancel₀ (inducingCharacter_ne_zero t m),
+      inv_mul_cancel₀ (inducingCharacter_ne_zero (0 : Fin n → ℂ) m), one_mul]
+    congr 1
+    have hkw : k.val * w ∈ unitaryCompact ℂ n :=
+      (unitaryCompact ℂ n).mul_mem k.2 (swap_mem_unitaryCompact i j)
+    let M : Matrix (Fin n) (Fin n) ℂ := ↑(k.val * w)
+    have hgram (l : ℕ) : lowGram l M = 1 := by
+      rw [← lowGram_one (n := n) l, ← lowGram_mul_unitary l 1 hkw, Matrix.one_mul]
+    change nzFunction n (ds t) M = nzFunction n (ds 0) M
+    unfold nzFunction
+    refine Finset.prod_congr rfl fun l _ => ?_
+    simp only [nzFactor, minorFactor, hgram, Complex.one_re, Real.log_one, Complex.ofReal_zero,
+      mul_zero, Complex.exp_zero, mul_one]
+    have weights_eq (m : ℕ) (a b : Fin m → ComplexCharacterData)
+        (hab : ∀ l, (a l).weight = (b l).weight) (k : ℕ) :
+        posWeight (List.ofFn a) k = posWeight (List.ofFn b) k := by
+      induction m generalizing k with
+      | zero => simp [posWeight]
+      | succ m ih =>
+        rw [List.ofFn_succ, List.ofFn_succ]
+        cases k with
+        | zero => exact hab 0
+        | succ k => exact ih _ _ (fun l => hab l.succ) k
+    have he (k : ℕ) : posWeight (ds t) k = posWeight (ds 0) k :=
+      weights_eq n (fun l => shiftCharacter (d l) (t l))
+        (fun l => shiftCharacter (d l) 0) (fun _ => rfl) k
+    rw [show nzWeight (ds t) = nzWeight (ds 0) from congrArg tele (funext he)]
+  · intro t z
+    rw [complex_adjacentSignedChart_eq hij, inducedKFinite_character_covariance
+      (complexSingletonChar d) hχ, hαt]
+    congr 1
+    change nzFunction n (ds t)
+      (Matrix.swap ℂ i j * Matrix.transvection i j z * Matrix.swap ℂ i j) = _
+    rw [swap_mul_transvection_mul_swap, nzFunction_transvection hij]
+    congr 2
+    let pre := (ds t).take i.val
+    let post := (ds t).drop (j.val + 1)
+    let x := shiftCharacter (d i) (t i)
+    let y := shiftCharacter (d j) (t j)
+    have hlen : (ds t).length = n := by simp [ds, complexSingletonStandardParameters]
+    have hi : pre.length = i.val := by simp [pre, hlen]
+    have hj : j.val = pre.length + 1 := hij.trans (congrArg (· + 1) hi.symm)
+    have hsplit : ds t = pre ++ x :: y :: post := by
+      have hi' : i.val < (ds t).length := by simpa only [hlen] using i.isLt
+      have hj' : i.val + 1 < (ds t).length := by simpa only [hlen, ← hij] using j.isLt
+      calc
+        ds t = pre ++ (ds t).drop i.val := (List.take_append_drop _ _).symm
+        _ = _ := by
+          rw [List.drop_eq_getElem_cons hi', List.drop_eq_getElem_cons hj']
+          simp [ds, complexSingletonStandardParameters, x, y, post, ← hij]
+    have hw : nzWeight (ds t) j = (d j).weight - (d i).weight := by
+      rw [hj, hsplit]
+      change posWeight _ (pre.length + 1) - posWeight _ pre.length = _
+      rw [posWeight_append_cons_succ, posWeight_append_cons]
+      rfl
+    have he : nzExponent n (ds t) j =
+        -1 - (t i - t j + (d i).exponent - (d j).exponent) := by
+      rw [hj, hsplit]
+      change nzFullExponent n _ (pre.length + 1) - nzFullExponent n _ pre.length = _
+      rw [nzFullExponent, nzFullExponent, posExponent_append_cons_succ, posExponent_append_cons]
+      change (d j).exponent + t j + _ - ((d i).exponent + t i + _) = _
+      push_cast
+      ring
+    have hwt := Int.toNat_add_toNat_neg_eq_natAbs ((d j).weight - (d i).weight)
+    have habs : ((d j).weight - (d i).weight).natAbs =
+        ((d i).weight - (d j).weight).natAbs := by
+      rw [← show -((d i).weight - (d j).weight) = (d j).weight - (d i).weight by ring,
+        Int.natAbs_neg]
+    rw [habs] at hwt
+    have hwtC :
+        ((((d j).weight - (d i).weight).toNat : ℕ) : ℂ) +
+            (((-((d j).weight - (d i).weight)).toNat : ℕ) : ℂ) =
+          (((d i).weight - (d j).weight).natAbs : ℂ) := by
+      exact_mod_cast hwt
+    rw [he, hw, hwtC]
+
 end Langlands.NormalizedIntertwining.Archimedean

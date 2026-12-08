@@ -1,0 +1,5 @@
+# Invariant pairings of discrete series blocks
+
+`realDiscreteSeries_hasSelfPairing` and `complexDiscreteSeries_hasSelfPairing` give a separating invariant sesquilinear pairing of a discrete series block with itself. These lemmas implement the use of unitary discrete series blocks in the argument on p. 638 of Mœglin–Waldspurger (1989), §I.9.
+
+The parameter of a discrete series block consists of one entry of real exponent zero. The nonzero parameter map identifies the block with its standard module. Its kernel and range are stable for the compact group and Lie algebra, so the irreducibility of the standard module and the block gives bijectivity. The real form is the integral form constructed through the block Fourier coefficient chain in `RealTemperedFormProof`. The complex form is the compact integral in `ComplexPermutationKType`. In both Lie identities the derivative of the determinant weight vanishes at exponent zero. The two forms vanish on a diagonal vector only when the vector is zero. Pulling back by the inverse parameter map and flipping the arguments gives the required pairing.

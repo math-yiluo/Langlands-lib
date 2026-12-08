@@ -1,0 +1,7 @@
+# Kottwitz sign reciprocity for unitary groups
+
+`UnitaryKottwitzSignProductFormulaStatement` states the unitary case of Kottwitz's sign product formula for the norm-one group of a central simple algebra over a quadratic extension `K/k` of number fields. The involution acts on `K` by the nonidentity automorphism. The upper field `K` is totally complex. The base `k` may have both real and complex places.
+
+At a finite place the sign uses the split ranks of the actual group and its quasi-split inner form, as in `kottwitzRankSign`. At a real place, an isomorphism of algebras with involution identifies the scalar extension with matrices carrying the standard adjoint of signature `(a,d-a)`. The real sign is `(-1)^((d/2)*(d-d/2)+a*(d-a))`. The first contribution comes from the quasi-split signature, and the second from the actual signature. Adding the two contributions gives the same parity as their difference. At each complex place the sign is `1`. The statement asserts finite support for the nontrivial finite signs and product `1` over all places.
+
+The local formulas and product formula are in Kottwitz, *Sign changes in harmonic analysis on reductive groups*, Trans. Amer. Math. Soc. 278 (1983), 289–297, especially pp. 289–290 and 295–297. The unitary formulation uses the actual norm-one group from `AlgebraInvolution.SchemeModel.unitaryGroupScheme` and real matrix adjoints from `signatureAdjoint`.

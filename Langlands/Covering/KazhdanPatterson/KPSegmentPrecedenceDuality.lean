@@ -202,6 +202,34 @@ private theorem dualClass_twist (χ : Fˣ →* ℂˣ) (hχ : ∀ x, χ x ^ n = 1
 
 set_option maxHeartbeats 1500000 in
 set_option backward.isDefEq.respectTransparency false in
+/-- Smooth duality preserves weak equivalence of cuspidal segments when the
+reducibility exponent of each base is unique. -/
+theorem IsWeaklyEquivalent.contragredient {Δ Ξ : Segment}
+    (hunique : KPReducibilityExponentUnique hn hA K H c D ε)
+    (h : Δ.IsWeaklyEquivalent Ξ) :
+    Δ.contragredient.IsWeaklyEquivalent Ξ.contragredient := by
+  obtain ⟨χ, hχ, he⟩ := h.exists_determinantTwist_support hunique
+  refine isWeaklyEquivalent_of_determinantTwist_support (inverse_character_power hχ) ?_
+  simp only [KPCuspidalSegment.contragredient_val, KPSegment.support_contragredient, he,
+    Set.image_image]
+  exact Set.image_congr (fun x _ => dualClass_twist χ hχ x)
+
+set_option maxHeartbeats 1500000 in
+set_option backward.isDefEq.respectTransparency false in
+/-- Weak equivalence of the smooth duals implies weak equivalence of the
+original segments when the dual and bidual reducibility exponents are
+unique. -/
+theorem isWeaklyEquivalent_of_contragredient {Δ Ξ : Segment}
+    (hunique : KPReducibilityExponentUnique hn hA K H c D ε.inverse)
+    (hunique' : KPReducibilityExponentUnique hn hA K H c D ε.inverse.inverse)
+    (h : Δ.contragredient.IsWeaklyEquivalent Ξ.contragredient) :
+    Δ.IsWeaklyEquivalent Ξ := by
+  obtain ⟨χ, hχ, he⟩ := (h.contragredient hunique).exists_determinantTwist_support hunique'
+  exact isWeaklyEquivalent_of_determinantTwist_support hχ
+    (by simpa only [support_bidual] using he)
+
+set_option maxHeartbeats 1500000 in
+set_option backward.isDefEq.respectTransparency false in
 /-- When steps are unique, weak precedence reverses under smooth duality. Inverse twisting
 of the first dual support makes the two supports a preceding pair on the dual line. -/
 theorem WeaklyPrecedes.contragredient {Δ Ξ : Segment} (hunique : KPReducibilityExponentUnique hn hA K H c D ε)

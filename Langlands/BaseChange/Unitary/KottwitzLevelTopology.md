@@ -1,0 +1,5 @@
+# Topology of Kottwitz's fixed groups
+
+The fixed groups have the topology induced from `A`. The inclusion `G → GE` is a closed embedding because the image in `A` is the equalizer of the continuous automorphism `σ` and the identity in a Hausdorff space. The open subgroup `K` is the preimage of `KE` under this inclusion, so compactness of `KE` gives compactness of `K`. Each integer power of `σ` acts on `GE` by its least nonnegative residue power modulo `l`. This proves continuity of the twist from continuity of `σ`. The stability of `KL` under all powers of `σ` gives stability of `KE` under the twist.
+
+These are the topological consequences of the abstract setting of item U3, used to apply the compact-open orbital integral formulas. R. E. Kottwitz, *Base change for unit elements of Hecke algebras*, Compositio Math. 60 (1986), 237–250, §1, printed p. 240, the fixed groups, intersection subgroups, and quotient spaces. Literature ID `kottwitz-1986-base-change-unit-elements`, SHA-256 `c1fbf6cf746b2d12fd1a0c3e6798f5346faa7d3efbb5dc5e6a8f18fb2376d670`. [Numdam](https://www.numdam.org/item/CM_1986__60_2_237_0/)

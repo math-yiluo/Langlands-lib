@@ -63,23 +63,25 @@ theorem exists_realTemperedStandardBlockEquiv {n : ℕ} {π : Block ℝ n} {ds :
 
 variable {N : ℕ} {B : BlockShape N}
 
-private theorem realStandardList_holomorphicAt (a : ℝˣ) (C : BlockRefinement B)
+/-- A regular normalized value for the discrete refinement of a real tempered standard list
+gives a value on the original list by identifying the induced function spaces. -/
+theorem realStandardList_normalizedValue_of_refinement (a : ℝˣ) (C : BlockRefinement B)
     (x : ∀ i, Fin (C i).length → RealBlock)
     (hx : ∀ i j, (x i j).rank = (C i).size j)
     (ht : ∀ i j, realBlockExponent (x i j) = 0)
     (hp : ∀ i j d, x i j = RealBlock.induced d → 0 < d.weight)
-    (σ : Equiv.Perm (Fin B.length)) (s : Fin B.length → ℂ)
-    (hs : ∀ ij ∈ permutationInversions B.length σ, 0 ≤ (s ij.1 - s ij.2).re) :
-    IsNormalizedHolomorphicAt realParameterSystem a σ
-      (realStandardListBlocks B (fun i => List.ofFn (x i))) s := by
-  let π := realStandardListBlocks B (fun i => List.ofFn (x i))
-  let D := B.flatten C
+    (σ : Equiv.Perm (Fin B.length)) (s : Fin B.length → ℂ) :
+    let D := B.flatten C
+    let y := flattenBlockEntries B C x
+    let δ := realStandardSingletonBlocks D y
+    let τ := refinedPermutation B C σ
+    let t := refinedParameter B C (fun _ _ => 0) s
+    let he := realStandard_refinementCarrierEqualities B C x hx σ
+    ∀ A, IsNormalizedValue realParameterSystem a τ δ t A →
+      IsNormalizedValue realParameterSystem a σ (realStandardListBlocks B (fun i => List.ofFn (x i)))
+        s (A.of_equal_carriers (he s).1 (he s).2) := by
+  intro D y δ τ t he A hval
   let e := B.flattenBlockEquiv C
-  let y := flattenBlockEntries B C x
-  let δ := realStandardSingletonBlocks D y
-  let v : ∀ i, Fin (C i).length → ℝ := fun _ _ => 0
-  let τ := refinedPermutation B C σ
-  let t := refinedParameter B C v s
   let ds₀ := realRefinedListParameters B C x
   have hy (k : Fin D.length) : (y k).rank = D.size k := hx (e.symm k).1 (e.symm k).2
   have hypos (k : Fin D.length) (d) (hd : y k = RealBlock.induced d) : 0 < d.weight :=
@@ -93,23 +95,7 @@ private theorem realStandardList_holomorphicAt (a : ℝˣ) (C : BlockRefinement 
     change IsRealLanglandsParameter (realStandardBlock (D.size k) [y k]) [y k]
     rw [← hy k]
     exact isRealLanglandsParameter_realStandardBlock_singleton (y k) (hypos k)
-  have hdisc (k : Fin D.length) : realParameterSystem.IsDiscrete (y k) := by
-    refine ⟨hytemp k, ?_⟩
-    split
-    · trivial
-    · exact hypos k _ (by assumption)
-  have htcone : ∀ kl ∈ permutationInversions D.length τ, 0 ≤ (t kl.1 - t kl.2).re := by
-    intro kl hkl
-    have hc := (mem_refinedPermutationInversions_iff B C σ (e.symm kl.1) (e.symm kl.2)).mp (by
-      change (e (e.symm kl.1), e (e.symm kl.2)) ∈ _
-      rw [e.apply_symm_apply, e.apply_symm_apply]
-      exact hkl)
-    simpa only [t, refinedParameter, v, Complex.ofReal_zero, add_zero, e] using hs _ hc
-  obtain ⟨P, HP, hPt⟩ := realDiscreteSeriesClosedConeHolomorphy a N D δ
-    (fun k => ⟨hδ k, _, y k, hpar k, hdisc k, rfl⟩) 1 τ t htcone
-  have hval : IsNormalizedValue realParameterSystem a τ δ t (P.value t) := ⟨P, HP, hPt, rfl⟩
-  have he := realStandard_refinementCarrierEqualities B C x hx σ
-  have h := hval.of_equal_carrier_refinement realParameterSystem a he (fun k => (hδ k).2) (by
+  exact hval.of_equal_carrier_refinement realParameterSystem a he (fun k => (hδ k).2) (by
     intro ds hds
     have hds₀ : ds = ds₀ := by
       funext k
@@ -132,7 +118,47 @@ private theorem realStandardList_holomorphicAt (a : ℝˣ) (C : BlockRefinement 
     · intro d hd
       obtain ⟨j, hj⟩ := List.mem_ofFn.mp hd
       exact hp i j d hj)
-  obtain ⟨Q, hQ, hQs, -⟩ := h
+
+private theorem realStandardList_holomorphicAt (a : ℝˣ) (C : BlockRefinement B)
+    (x : ∀ i, Fin (C i).length → RealBlock)
+    (hx : ∀ i j, (x i j).rank = (C i).size j)
+    (ht : ∀ i j, realBlockExponent (x i j) = 0)
+    (hp : ∀ i j d, x i j = RealBlock.induced d → 0 < d.weight)
+    (σ : Equiv.Perm (Fin B.length)) (s : Fin B.length → ℂ)
+    (hs : ∀ ij ∈ permutationInversions B.length σ, 0 ≤ (s ij.1 - s ij.2).re) :
+    IsNormalizedHolomorphicAt realParameterSystem a σ
+      (realStandardListBlocks B (fun i => List.ofFn (x i))) s := by
+  let D := B.flatten C
+  let e := B.flattenBlockEquiv C
+  let y := flattenBlockEntries B C x
+  let δ := realStandardSingletonBlocks D y
+  let τ := refinedPermutation B C σ
+  let t := refinedParameter B C (fun _ _ => 0) s
+  have hy (k : Fin D.length) : (y k).rank = D.size k := hx (e.symm k).1 (e.symm k).2
+  have hδ (k : Fin D.length) : (δ k).IsIrreducibleAdmissible := by
+    change (realStandardBlock (D.size k) [y k]).IsIrreducibleAdmissible
+    rw [← hy k]
+    exact isIrreducibleAdmissible_realStandardBlock_singleton (y k)
+  have hpar (k : Fin D.length) : IsRealLanglandsParameter (δ k) [y k] := by
+    change IsRealLanglandsParameter (realStandardBlock (D.size k) [y k]) [y k]
+    rw [← hy k]
+    exact isRealLanglandsParameter_realStandardBlock_singleton (y k) (hp (e.symm k).1 (e.symm k).2)
+  have hdisc (k : Fin D.length) : realParameterSystem.IsDiscrete (y k) := by
+    refine ⟨ht (e.symm k).1 (e.symm k).2, ?_⟩
+    split
+    · trivial
+    · exact hp (e.symm k).1 (e.symm k).2 _ (by assumption)
+  have htcone : ∀ kl ∈ permutationInversions D.length τ, 0 ≤ (t kl.1 - t kl.2).re := by
+    intro kl hkl
+    have hc := (mem_refinedPermutationInversions_iff B C σ (e.symm kl.1) (e.symm kl.2)).mp (by
+      change (e (e.symm kl.1), e (e.symm kl.2)) ∈ _
+      rw [e.apply_symm_apply, e.apply_symm_apply]
+      exact hkl)
+    simpa only [t, refinedParameter, Complex.ofReal_zero, add_zero, e] using hs _ hc
+  obtain ⟨P, HP, hPt⟩ := realDiscreteSeriesClosedConeHolomorphy a N D δ
+    (fun k => ⟨hδ k, _, y k, hpar k, hdisc k, rfl⟩) 1 τ t htcone
+  have hval : IsNormalizedValue realParameterSystem a τ δ t (P.value t) := ⟨P, HP, hPt, rfl⟩
+  obtain ⟨Q, hQ, hQs, -⟩ := realStandardList_normalizedValue_of_refinement a C x hx ht hp σ s _ hval
   exact ⟨Q, hQ, hQs⟩
 
 /-- Holomorphy of the real normalized operator for all tempered inducing blocks and all
