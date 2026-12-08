@@ -324,8 +324,14 @@ remaining similitude block or free multiplier torus. The chart statement uses
 `Langlands.Shimura.KottwitzLocal.UnramifiedExtensionDatum.SphericalBaseChange` in the
 similitude chart module as interfaces.
 The proved `Langlands.BaseChange.fundamentalLemma` in `Langlands.BaseChange.FundamentalLemma`
-gives the general-linear comparison. S14 uses the resulting matching for the chart
-statements. Residue characteristic \(2\) allows the same induced centre and hyperspecial model.
+handles split \(M\), where the action on one summand and the multiplier identify
+\(\mathrm{GU}(h)(F)\) with \(\mathrm{GL}_n(F)\times F^\times\). The isomorphism
+respects the hyperspecials and the cyclic action. The \(F^\times\) factor uses
+surjectivity of the unramified norm on units and the norm on valuations for the
+Satake map. For a cyclic product, first convolve along the cycle as in S2.
+S10–S13 treat the case where \(M\) is a field, and S14 uses both cases for the
+chart statements. Residue characteristic \(2\) allows the same induced centre
+and hyperspecial model.
 
 ### S2. Cyclic similitude units
 
@@ -469,199 +475,400 @@ residue characteristic \(2\).
 
 ### S10. Global realization on an anisotropic inner form
 
-**Statement form.** Realize S1 at a place \(v_0\) of a totally real field \(k\), on
-the similitude group \(G\) of a degree-\(n\) division algebra with involution of the
-second kind over a CM field \(M/k\). Choose a totally real cyclic \(L/k\) of degree
-\(l\) with the prescribed cyclic algebra at \(v_0\) and write \(\widetilde G\) for
-\(\operatorname{Res}_{L/k}G_L\). Require \(L\) to split at the places where \(G\) is
-an inner form distinct from its quasi-split form, including a CM-split place with
-division index \(n\). This preserves division after extending to \(ML\). Choose an
-auxiliary finite place \(v_1\) where \(G\) is unramified quasi-split, \(M/k\) is inert
-and \(L/k\) is an unramified field extension of degree \(l\). Prescribe the other
-auxiliary places for S11. Require weak approximation at the test places and
-compactness of both adelic quotients modulo their positive split centres.
+**Statement form.** Let the unramified quadratic algebra at the prescribed place
+be a field. Given the local Hermitian similitude group and the cyclic unramified
+étale algebra of degree \(l\) with generator from S1, realize them at a place
+\(v_0\) of a totally real number field \(k\). Take a CM quadratic extension
+\(M/k\) and a degree-\(n\) central division algebra \(B/M\) with an involution of
+the second kind. For its similitude group \(G\) take the definite signature
+at every real place. Take a totally real cyclic field \(L/k\) of degree \(l\)
+with a generator \(\sigma\) realizing the specified action at \(v_0\), and write
+\(\widetilde G=\operatorname{Res}_{L/k}G_L\). At another finite place \(v_1\),
+require \(M/k\) inert, \(G\) unramified quasi-split, and \(L_{v_1}/k_{v_1}\)
+an unramified field extension of degree \(l\). Require \(L\) split wherever
+\(G\) is away from its quasi-split form, in particular at a CM-split place
+\(v_D\) with Brauer invariants \(1/n,-1/n\) at the two places of \(M\).
+Division at the places above \(v_D\) persists over \(ML\). Allow additional
+completely split places for cyclic-product tests. The two adelic quotients
+by rational points and the positive diagonal scalar subgroups are compact.
+Require weak approximation for \(G(k)\) and \(G(L)\) at the finite test places.
 
-**Source and inputs.** This adapts the globalization of Clozel 1990, §6, pp. 282–297,
-and Labesse 1990, §6, pp. 528–529, to the division-algebra setting of Clozel 1991, §4,
-pp. 122–126. Models in the Library are
-`Langlands.Shimura.AlgebraInvolution.SchemeModel.scalarTorus_isSplitComponent` and
-`Langlands.Shimura.AlgebraInvolution.SchemeModel.unitaryGroupScheme_isAnisotropic`
-in `Langlands.Shimura.Unitary.DivisionSimilitudeSplitCentre` and
-`Langlands.Shimura.FiniteUnitary.harrisEvenOnePlaceDatum` in
-`Langlands.Shimura.Unitary.HarrisEvenOnePlaceDatum`. This gives the setting for
-S11 and S12. The prescribed place may lie over \(2\).
+**Construction.** Obtain \(k\) by approximating a monic polynomial with distinct
+real roots and a separable polynomial with the prescribed irreducible factor
+over \(\mathbb Q_p\). Impose irreducibility by an Eisenstein condition at a
+different prime. For \(p=2\) prescribe two distinct irreducible factors giving
+isomorphic completions, one for \(v_0\) and one for a spare dyadic place. Choose
+\(M\) by squareclass approximation, with totally negative defining squareclass,
+the specified unramified quadratic field at \(v_0\), inert unramified at
+\(v_1\), and split at the division and parity places.
+
+For \(n=2m\), the real signatures contribute \([k:\mathbb Q]m\) to the
+parity of the involution invariants, and the division place contributes \(1\).
+Use another CM-split finite place \(v_P\), with \(L\) split there, whose Brauer
+residue \(a_{v_P}\in\{0,1\}\) is \(1+[k:\mathbb Q]m\) modulo \(2\). The pair
+of invariants there is \(a_{v_P}/n,-a_{v_P}/n\). With quasi-split profiles at
+the other finite places this meets the even-rank product condition. In odd
+rank the local profile realization permits these choices without a parity
+condition. Use the local profile realization for the algebra and involution,
+and match the prescribed unramified model at \(v_0\).
+
+For \(L\), prescribe local characters valued in \(\mu_l\). At \(v_0\) the
+specified Frobenius image describes the field factor and its action, including
+when the algebra is a product. At \(v_1\) prescribe an unramified character of
+order \(l\). Prescribe trivial characters at the real places and the finite
+splitting places. In the Grunwald–Wang special case the exceptional set consists
+of dyadic places where the relevant cyclotomic extension has local degree four.
+Choose all prescribed finite places besides \(v_0\) of odd residue characteristic.
+If the exceptional set contains \(v_0\), it also contains the spare place, which
+is left free. A nonempty exceptional set thus always has an unprescribed place.
+For an empty exceptional set the compatibility product is vacuous. The
+character extension has exact order \(l\) and gives totally real \(L\).
+In particular \(M\) and \(L\) are disjoint over \(k\).
+
+For weak approximation, the Cayley chart gives weak approximation in the
+unitary kernel of the multiplier. In odd rank the reduced determinant norm
+equation forces every local multiplier to be a scalar norm, so approximate the
+scalar and unitary factors separately. In even rank every totally positive
+rational multiplier \(\lambda\) lifts. Use the cocentre point
+\((\lambda^{n/2},\lambda)\) in the reduced determinant and multiplier
+coordinates. It lifts locally by triviality of finite-place \(H^1\) for the
+special unitary group and by positivity at the real places. Its fibre is a
+torsor under the special unitary group and the Hasse principle gives a rational
+lift. Approximate the local multipliers by such a \(\lambda\), using local
+sections of the multiplier near the test points, and then approximate in the
+unitary kernel. The same argument applies over \(L\). Compactness modulo the
+positive scalar subgroup follows from division and the anisotropy of the
+quotient by the split centre, over both \(k\) and \(L\).
+
+**Source and inputs.** Clozel 1990, §6.3, pp. 292–294, and Labesse 1990, §6,
+pp. 528–529, give the globalization strategy. Haines 2009, §8.1 and footnote 5,
+p. 44, distinguish the inert stabilizing place from the completely split test
+places. The profile condition uses Clozel 1991, §2.1, (2.2)–(2.3), pp. 102–105,
+and `Langlands.Shimura.FiniteUnitary.unitaryLocalProfileRealization` in
+`Langlands.Shimura.Unitary.UnitaryLocalProfileRealization`. The division-algebra
+model and compact quotient argument are in Clozel 1991, §4, pp. 122–126, and
+`Langlands.Shimura.Unitary.DivisionSimilitudeSplitCentre` identifies the split
+component and proves anisotropy in the Library. The character extension uses
+Artin–Tate, Chapter X, Theorems 1 and 5, pp. 75 and 80. For the special unitary
+Hasse and local inputs use the simply connected cases of Labesse 1999, §§1.6
+and 1.9, pp. 30–35 and 46–48, and Theorem 2.6.3, pp. 64–66.
 
 ### S11. Tests and the two simple trace formulas
 
-**Statement form.** Construct tensor tests \(f,\phi\) with the following local
-conditions and finite regular geometric support. Use product Haar measures on the
-full adelic groups and divide by their positive split centres \(A,\widetilde A\).
-In both cases give the scalar \(r>0\), embedded at every real place and trivial at
-the finite places, measure \(dr/r\). The generator fixes \(\widetilde A\). Write
-\(f^1,\phi^1\) for the corresponding central averages on the norm-one sections of
-the quotients.
+**Statement form.** Use product Haar measures on the adelic groups and let
+\(A\) and \(\widetilde A\) be their positive diagonal scalar subgroups. In each,
+\(r>0\) has measure \(dr/r\) and has trivial finite components. The generator
+fixes \(\widetilde A\). Write \(f^1,\phi^1\) for the central averages of the
+full tests \(f,\phi\) on the norm-one sections, with Haar measures disintegrated
+by these positive-centre measures. The rational points lie in the norm-one
+subgroups.
 
-- At \(v_0\) start with all pairs of S3. Keep the outside tests fixed when applying the
-  trace replacement.
-- At \(v_1\) use the twisted Kottwitz test and the generalized ordinary test
-  \((h^1/h^0)\xi f_{\mathrm{EP}}\) of Labesse 1999, Proposition 3.9.2. Use the
-  split-centre cutoff of §3.9 on both sides. For \(F=k_{v_1}\), \(E=L_{v_1}\),
-  write \(D=G/G_{\mathrm{der}}\) and let \(\xi\) be the sum of characters of
-  \(D(F)/N D(E)\), evaluated on the abelianization of \(g\). Here
-  \(h^0=[D(F):N D(E)]\) and \(h^1=|\ker(H^1(F,D)\to H^1(E,D))|\). Thus the ordinary
-  test is \(h^1 f_{\mathrm{EP}}\) on the abelianized norm subgroup and is zero
-  elsewhere. In S12 the cocentre calculation gives \(h^1=\gcd(2,n,l)\) at this
-  place. Impose local ellipticity modulo the split centre on every term
-  contributing at \(v_1\). The required localization is the injection of both
-  obstruction character groups of S12 at \(v_1\).
-- At a separate regular cutoff place, choose matching tests supported on the regular
-  locus and its twisted norm preimage, with ellipticity there for the elliptic
-  comparison. At auxiliary completely split places use cyclic permutation and
-  convolution, including for any needed elliptic test at a split division place.
-- At the other finitely many exceptional places, use local regular matched bumps with
-  the required nonzero orbital values. At good places use the units of S2. At the real
-  places the cyclic algebra is split, so use cyclic-product tests and vary them to
-  isolate archimedean spectral types.
+- At \(v_0\) start with all regular elementary pairs from S3. Fix a common
+  Iwahori level there and keep all outside tests fixed during trace replacement.
+- At \(v_1\) take a pair of regular elliptic bumps on the ordinary group and
+  the twisted norm preimage. On each regular stable fibre, the ordinary orbital
+  integrals are constant across its rational classes, and the twisted ones are
+  constant across the rational twisted classes. Divide a common desired stable
+  orbital value by the respective fibre sizes to obtain the two constant values.
+  A small regular parameter neighborhood has conjugacy charts on each of its
+  finitely many local sheets.
+  Submersion there supplies compactly supported bumps with the prescribed
+  orbital values, using transported Haar measures. One can start inside the
+  norm locus with \(\delta\) in a local elliptic torus over \(k_{v_1}\), chosen
+  so that \(N_\sigma\delta=\delta^l\) is regular. For extraction take a pair
+  nonzero at the selected elliptic norm. The elliptic regular support at
+  \(v_1\) also serves as the regular cutoff.
+- At the other finitely many exceptional places take local regular matched
+  bumps near chosen norms. Keep a completely split place, which can be \(v_D\),
+  for isolating a single rational stable class by its regular parameter.
+  At a completely split place multiply the cyclic coordinates and transfer by
+  convolution. Use the units of S2 at the good places.
 
-**Source and inputs.** Labesse 1990, §6, pp. 528–529, Labesse 1999, §3.9,
-pp. 92–95, and Haines 2009, §§8.1–8.2, pp. 44–46, give the test-function strategy
-and the need for the auxiliary splitting conditions. Apply the proved
-`Langlands.TraceFormula.groupSchemeCompactQuotientTraceFormula` in
-`Langlands.TraceFormula.GroupSchemeCompactQuotientTraceFormulaProof` and
-`Langlands.TraceFormula.groupSchemeSimpleTwistedTraceFormula` in
-`Langlands.TraceFormula.GroupSchemeSimpleTwistedTraceFormula`, under their character,
-compactness, closed-orbit, finite-support, measure and trace-class hypotheses.
-Establish those hypotheses for the chosen groups and tests, including the convolution
-test form for the ordinary formula and the product measure disintegration along the
-positive split centres. This gives the geometric sums for S12 and S13. At a prescribed
-dyadic place use S3, with auxiliary tests away from it.
+**Archimedean tests and finite spectra.** Write
+\(G(k\otimes\mathbb R)=B_k^+\times K_\infty\), where
+\(B_k^+=(\mathbb R_{>0})^{[k:\mathbb Q]}\) acts through scalar matrices
+and \(K_\infty=\prod_{v\mid\infty}\mathrm U(n)_v\). The positive square root
+of the multiplier gives this product. Write \(B_L^+\) and \(\widetilde K_\infty\)
+for the corresponding factors over \(L\), with the compact factors cyclically
+permuted above each real \(v\). At fixed finite levels, central totally positive
+units congruent to \(1\) in those levels act trivially on the quotient at that
+level. Their images in \(B_k^+/A\) and \(B_L^+/\widetilde A\) are full lattices
+in logarithmic coordinates. Take a \(\sigma\)-invariant level upstairs and unit
+lattices with the upper lattice norm contained in the lower lattice. This can
+be arranged by passing to a finite-index subgroup of the upper units. Dividing
+by the lattices gives compact scalar tori \(C_k^+,C_L^+\), with surjective norm
+map \(C_L^+\to C_k^+\). There are \([k:\mathbb Q]-1\) scalar directions downstairs
+and \([L:\mathbb Q]-1\) upstairs. These compact tori act at the fixed levels
+on the quotients used by the trace formulas.
+
+For a character \(\chi\) of \(C_k^+\) and an irreducible compact type
+\(\tau=\bigotimes_v\tau_v\) of \(K_\infty\), use a compactly supported smooth
+scalar lift of the Fourier projector, whose pushforward to \(C_k^+\) is
+\(\overline\chi\) for probability Haar measure. Tensor it with the central
+compact-group character projector for \(\tau\). Upstairs use a lift of the
+conjugate of \(\chi\circ N\) and the repeated compact types \(\tau_v\) in each
+cycle. The base scalar test is the pushforward of the upper one under the
+archimedean norm, with compatible Haar measures. On the compact factors the
+cycle convolution of repeated character projectors is the base projector.
+More generally, an upper character outside the norm pullbacks has zero
+lower pushforward on the compact scalar tori, so its matched lower test acts
+by zero at the fixed level. Upper compact types that change under the cycle
+permutation have zero twisted trace.
+
+There are finitely many double cosets modulo the entire real group and the
+fixed finite level. Indeed this subgroup is open and the adelic quotient is
+compact. Each orbit of the real group at that level is a quotient of the
+compact group formed from the corresponding scalar torus and compact factors.
+Peter–Weyl and torus Fourier analysis therefore give finite dimension for each
+fixed compact type and scalar character. Each of the projected test pairs
+has finite spectral sums, including the identity with zero base operator in
+an upper sector outside the norm pullbacks. These are the identities used in
+S8. The scalar projector lifts can be made convolutions by taking a lift of
+the conjugate character and convolving it with itself. For general smooth
+matched archimedean tests, decompose into the same sectors. On a repeated
+compact type the trace of the cyclic permutation composed with a tensor
+product of operators is the trace of their product. After division by the
+dimension of the base compact type, this supplies the same scalar multiplier
+of the projected trace on each side. Fourier inversion and Peter–Weyl
+reassemble the projected identities by trace-class summation.
+
+**Trace-formula inputs.** Apply
+`Langlands.TraceFormula.groupSchemeCompactQuotientTraceFormula` and
+`Langlands.TraceFormula.groupSchemeSimpleTwistedTraceFormula` with trivial
+character on the positive split centres. Use the scalar homomorphism in
+`positivePointMap`, check the finite-index condition on restriction of rational
+characters, and use the product disintegration on the norm-one sections.
+For the ordinary convolution input use the finite-level idempotent and the
+archimedean convolutions, with finite sums of convolutions for general smooth
+tests. On the compact quotients the two convolution factors are
+Hilbert–Schmidt. This gives trace class, also after composing with the unitary
+operator induced by \(\sigma\). For the projected tests one also has finite
+rank. For each formula, a compact fundamental set and compact support of the
+central average bound the rational elements appearing in the kernel by a
+compact subset of a discrete rational group. Take one representative of each
+of the resulting ordinary or twisted conjugacy classes. Each is regular by the
+cutoff at \(v_1\). For twisted regular elements, the local class description
+gives closed local orbits. An adelic limit is therefore locally conjugate to
+the original element, and its characteristic-zero stable norm parameter agrees
+with that of the original element at every place. At almost all finite places
+both elements are integral and this common parameter, including the reduced
+characteristic polynomial and the multiplier, has regular semisimple reduction.
+The reduced elements are geometrically twisted conjugate. The conjugator
+torsor under the smooth regular twisted centralizer has a residue-field point
+by Lang's theorem for its connected special fibre. Smooth lifting gives an
+integral twisted conjugator. The local conjugators then assemble adelically.
+Removing the positive diagonal scalar from the conjugator preserves twisted
+conjugacy, giving closed orbits in the norm-one subgroup.
+The ordinary and twisted centralizers are tori with compact rational quotient
+modulo the positive split component. Use the disintegrated compatible Haar and
+counting measures of the two formulas. These checks yield the finite geometric
+sums with finite centralizer volumes and integrable orbit functions.
+
+**Source and inputs.** The constant orbital-value condition is Clozel 1990,
+Lemma 6.5(a), p. 289. The regular charts and isolation of a class use the
+argument of pp. 293 and 295. The integral orbit argument uses the norm parameter
+of Kottwitz 1982, Proposition 5.7, pp. 804–805, and Lang 1956, p. 557. For
+the related ordinary argument see `Langlands.TraceFormula.AdelicRegularConjugacy`.
+For the split convolution use Arthur–Clozel 1989,
+Chapter I, §5, pp. 48–49. The separation of archimedean spectra in Clozel 1990,
+pp. 294–295, and Labesse 1990, pp. 528–529, here uses the positive log section
+of `Langlands.Global.AdelicLogSection` and Fourier inversion on the scalar tori
+as in `Langlands.HarmonicAnalysis.TorusFourierInversion`. The two proved formulas
+are in `Langlands.TraceFormula.GroupSchemeCompactQuotientTraceFormulaProof` and
+`Langlands.TraceFormula.GroupSchemeSimpleTwistedTraceFormula`.
 
 ### S12. Rational classes above an adelic norm class
 
 **Statement form.** Index the two finite regular geometric sums by ordinary
-rational stable classes. For a twisted rational element, descend the field generated
-by its regular ordered norm over \(ML\) by \(\operatorname{Ad}(\delta)\sigma\).
-The result is a field over \(M\), with the involution and the norm element of
-multiplier \(N_{L/k}\nu(\delta)\). Plan its embedding in the base division algebra
-with involution by the field embedding principle of Prasad–Rapinchuk. Use the local
-product at places split in \(L\) and the existence of stable norms on the quasi-split
-group at the other places to obtain the local embeddings.
+rational stable classes. For a regular twisted rational element \(\delta\), its
+ordered norm generates a degree-\(n\) field over \(ML\) in \(B_{ML}\). On this
+field \(\operatorname{Ad}(\delta)\sigma\) has order \(l\) and preserves the
+involution and the norm element. Descend to a field \(P\) over \(M\) with
+involution fixed field \(K\), so \(P=KM\) and \([K:k]=n\). At places where
+\(L\) splits the cyclic-product norm gives a local embedding with involution. At
+the other places use local stable norms in the quasi-split group, with the
+cycle reduction if there are several field factors. The local-global
+embedding theorem gives an embedding of \(P\) with involution into \(B\).
+The norm element then gives a rational stable class of multiplier
+\(N_{L/k}\nu(\delta)\).
 
-For each resulting regular centralizer torus \(T\), use one transported Haar measure
-on \(T(\mathbb A_k)\) and on the corresponding twisted centralizer. Let \(V_1(T)\)
-and \(V_\sigma(T)\) be the respective rational centralizer quotient volumes after
-dividing by the positive split centres, using the measures of S11. Plan the identity
-\(V_\sigma(T)=V_1(T)\) under the torus identification, which identifies the scalar
-subgroups by \(r\mapsto r\). In each adelic class in the image, the rational lift
-count is \(m(T)=|\ker^1(k,T)|\) on both sides, where \(\ker^1\) is the
-everywhere locally trivial subgroup of \(H^1\).
+For a rational regular class \(\gamma\), the same fields \(P,K\) come from
+its centralizer in \(B\). The regular centralizer torus \(T\) has coordinates
+\((x,\lambda)\) with \(N_{P/K}x=\lambda\). Write \(J=G/G_{\mathrm{der}}\)
+and \(\widetilde J=\operatorname{Res}_{L/k}J_L\). Under reduced determinant and
+multiplier, \(J\) has coordinates \((z,\lambda)\) with \(N_{M/k}z=\lambda^n\).
+In odd rank \(J\simeq\operatorname{Res}_{M/k}\mathbb G_m\), using
+\(z\lambda^{-(n-1)/2}\). In even rank \(J\simeq\mathbb G_m\times
+\operatorname{Res}^{1}_{M/k}\mathbb G_m\), using \(\lambda\) and
+\(z\lambda^{-n/2}\). The ambient Hasse kernels for \(G\) and \(\widetilde G\)
+are trivial. Use the cyclic Hasse norm theorem for the cocentres and the
+Hasse principle for the simply connected special unitary groups. In even rank
+one can choose a rational multiplier with prescribed real signs to adjust
+any real cocentre boundary classes in \(H^1\) of the special unitary group.
 
-Use the cocentres \(D\) and \(\widetilde D=\operatorname{Res}_{L/k}D_L\). With
-\(\Gamma=\operatorname{Gal}(\bar k/k)\) define the ordinary and twisted obstruction
-character groups by
+**Cohomology and rational lifts.** The exact sequence with kernel \(T\) uses
 \[
- A_1(T)=\frac{\pi_0(\widehat T^\Gamma)}
-                 {\operatorname{im}\pi_0(\widehat D^\Gamma)},\qquad
- A_\sigma(T)=\frac{\pi_0(\widehat T^\Gamma)}
-                 {\operatorname{im}\pi_0(\widehat{\widetilde D}^{\,\Gamma})}.
+ \operatorname{Res}_{P/k}\mathbb G_m\times\mathbb G_m
+      \longrightarrow \operatorname{Res}_{K/k}\mathbb G_m,
+ \qquad (x,\lambda)\longmapsto N_{P/K}x/\lambda .
 \]
-The second map uses the product of the dual restriction-of-scalars coordinates
-followed by \(\widehat D\hookrightarrow\widehat T\). Show that localization
-has image cut out by the trivial obstruction on each side, using the
-adelic torus cocycles and the ambient Hasse principles. The ordinary and twisted
-indicators of this image are the character averages
-\(|A_j(T)|^{-1}\sum_{\kappa\in A_j(T)}\kappa(\operatorname{obs}_j)\) for
-\(j=1,\sigma\).
-
-Compute \(D\) in the reduced determinant and multiplier coordinates
-\((z,\lambda)\) with \(N_{M/k}z=\lambda^n\). For odd \(n\) it is
-\(\operatorname{Res}_{M/k}\mathbb G_m\). For even \(n\) it is
-\(\mathbb G_m\times\operatorname{Res}^{1}_{M/k}\mathbb G_m\), with second
-coordinate \(z\lambda^{-n/2}\). The derived groups are simply connected.
-Use the Hasse principle for these derived groups and the cyclic Hasse
-norm theorem for the cocentres to obtain \(\ker^1(k,G)=\ker^1(k,\widetilde G)=1\).
-The component group of \(\widehat D^\Gamma\) has order \(d=\gcd(2,n)\).
-Since \(M\) and \(L\) are disjoint over \(k\), the product map from the fixed
-dual of \(\widetilde D\) induces multiplication by \(l\) on these components.
-
-At \(v_1\) check the same ordinary and twisted images in the local dual
-cocentre. The ordinary image is unchanged by CM inertness. For odd \(l\)
-the local product map has full component image. For even \(l\), \(E\) contains
-the local CM field and the fixed dual of the local restriction of scalars is
-connected, giving trivial component image. Local duality and the calculation
-of \(H^1(F,D)\to H^1(E,D)\) give the \(h^1\) of S11. Ellipticity at \(v_1\)
-identifies the identity components of the global and local fixed duals of
-\(T\) with \((\widehat D^\Gamma)^0\). This gives injectivity of localization on
-the quotients \(A_1(T), A_\sigma(T)\). The local sums on the stabilizing tests
-are then character sums on the local rational fibres, with constant orbital
-values. Plan their orthogonality for each nontrivial global character.
-
-After this averaging the weights multiplying the unrestricted adelic stable
-sums for \(f^1,\phi^1\) are
+It identifies \(H^1(k,T)\) with \(K^\times/(N_{P/K}P^\times\cdot k^\times)\),
+with the analogous formula for the local étale algebras. For a torus \(U\)
+write \(\mathcal C_U=U(\mathbb A_{\bar k})/U(\bar k)\), using adeles over
+\(\bar k\) as the direct limit over finite extensions. For a number field \(E\)
+write \(C_E\) for its idèle class group. The same sequence on adelic class
+modules gives
 \[
- W_1(T)=\frac{m(T)V_1(T)}{|A_1(T)|},\qquad
- W_\sigma(T)=\frac{m(T)V_\sigma(T)}{|A_\sigma(T)|}.
+ H^1(k,\mathcal C_T)
+   = C_K/\bigl(N_{P/K}C_P\cdot C_k\bigr)
+   \simeq \mathbb F_2/n\mathbb F_2 .
 \]
-In these quotient measures the twisted-over-ordinary weight ratio is
-\(1/\gcd(d,l)\). Use the reciprocals of the obstruction group orders in this
-ratio, as dictated by the indicator average.
+The induced multiplicative tori have trivial first cohomology on the class
+modules by Hilbert 90 and Brauer–Hasse injectivity. In the displayed quotient
+the quadratic Artin map identifies \(C_K/N_{P/K}C_P\) with \(\mathbb F_2\).
+Restricting the norm sign to idèles from \(k\) multiplies the \(M/k\) sign
+by \([K:k]=n\). In even rank the map to \(H^1(k,\mathcal C_J)\) is the identity
+of signs. Indeed the map of norm equations is induced by \(N_{K/k}\), since
+\[
+ N_{M/k}\bigl(N_{P/M}x\cdot\lambda^{-n/2}\bigr)
+   =N_{K/k}\bigl(N_{P/K}x/\lambda\bigr).
+\]
+On \(H^1(k,\mathcal C_{\widetilde J})\) the map from \(H^1(k,\mathcal C_T)\)
+then uses restriction to \(L\), multiplying the quadratic sign by \(l\).
+In odd rank all these obstruction groups are trivial.
 
-**Source and inputs.** Use Kottwitz 1982, §3, pp. 788–789, Proposition 5.7 and
-Lemma 5.8, pp. 804–806, for class and centralizer descriptions. For the
-rational norm representative use Labesse 1999, Theorem 2.4.2, p. 56, locally,
-and Prasad–Rapinchuk, Theorem 4.1, preprint p. 13. For the Hasse and
-localization steps see Labesse 1999, §§1.6 and 1.9, pp. 30–35 and 46–48,
-and Theorem 2.6.3, pp. 64–66. The regular cocycle and character-average formulas
-are in Clozel 1990, (6.6)–(6.19), pp. 285–290, with the ordinary denominator
-in (6.22), p. 291. The component-group index is the one displayed in (6.21)
-and in Haines 2009, Remark 8.3.2, p. 46. Use Clozel 1990, Lemma 6.5,
-pp. 288–290, and Haines 2009, Lemma 8.4.1, p. 48, for the localization
-method with the cocentre condition verified above.
-Use `Langlands.ClassFieldTheory.Global.cyclicHasseNorm` in
-`Langlands.ClassFieldTheory.Global.CyclicHasseNormProof` for the field norm theorem.
-For the quadratic unitary case the Library proves the fibre-weight identity
-`Langlands.Shimura.HarrisClozel.exists_sum_fibre_twistedOrbitalTerm_eq_half` in
-`Langlands.Shimura.Unitary.HarrisClozelFibreGeometricSum`, using the real sign
-translation, with `Langlands.Shimura.HarrisClozel.regularNormGram_obstruction_eq_one`
-in `Langlands.Shimura.Unitary.HarrisClozelRegularGramObstruction` and
-`Langlands.Shimura.HarrisClozel.isTwistedConjugate_regularNormAdelicFibre_iff`
-in `Langlands.Shimura.Unitary.HarrisClozelAdelicNormObstruction`. The class count
-and ratio for the degree-\(l\) similitude case supply S13's geometric comparison.
-The field norm theorem and localization kernels include the dyadic places.
+For an ordinary adelic class in the stable class of \(\gamma\), its local
+cocycles give an obstruction in \(H^1(k,\mathcal C_T)\). For a twisted adelic
+class with stable norm \(\gamma\), choose a lift of \(\gamma\) in
+\(\operatorname{Res}_{L/k}T_L(\bar k)\) by the torus norm and a twisted
+conjugator to it over \(\mathbb A_{\bar k}\). For each Galois element the
+coboundary of the conjugator is a product of an adelic point of \(T\) and a
+geometric point of \(\operatorname{Res}_{L/k}T_L\). The first factors modulo
+\(T(\bar k)\) give the obstruction cocycle of Clozel, (6.6)–(6.11). This
+construction works for an adelic norm fibre before choosing any rational
+representative in it. The images of the two obstructions in the respective
+ambient cocentre class-module cohomology vanish by the coboundary construction.
+Thus the ordinary obstruction is zero, while the twisted one lies in a
+cyclic group of order \(e=\gcd(2,n,l)\), the kernel of the map to
+\(H^1(k,\mathcal C_{\widetilde J})\).
+
+An adelic class lifts to a rational class exactly when its obstruction
+vanishes. Use the rational cocycle test and the ambient Hasse kernels for
+this criterion. Every class with a lift has exactly
+\(m(T)=|\ker^1(k,T)|\) rational lifts up to rational conjugacy, or twisted
+conjugacy on the upper side. Here \(\ker^1\) denotes the everywhere locally
+trivial subgroup of \(H^1\). Starting from a rational lift, changing a local
+class acts through the kernel of the local map from \(H^1(k_v,T)\) to ambient
+\(H^1\). The rational lifts over the same adelic class then differ by
+\(\ker^1(k,T)\), whose elements all satisfy the ambient condition.
+
+**Cancellation and weights.** The nontrivial case is \(2\mid n\) and
+\(2\mid l\). At \(v_1\) the local CM field is contained in \(L_{v_1}\), so the
+upper cocentre has trivial \(H^1\). The finite-place simply connected input
+there makes the full \(H^1(k_{v_1},T)\) act on the local rational twisted fibre.
+In the norm description, a cohomology class is represented by one quadratic
+norm class for each factor of \(K\otimes_k k_{v_1}\), modulo diagonal scalars.
+The sum of their local Artin signs is the variation of the global obstruction.
+The diagonal scalars contribute \(n\) times the local \(M/k\) sign, which
+vanishes modulo \(2\). Ellipticity gives a factor for which the quadratic
+algebra is a field, so the sum of signs is onto. This gives injectivity of the
+obstruction characters on restriction to the local rational fibre. It is the
+same assertion for the ordinary obstruction with its trivial group. The two
+cosets of the kernel of the local sign map have equal size, and the twisted
+orbital value is constant on the fibre by S11. The nontrivial sign therefore
+sums to zero, including any initial sign of the selected adelic class. The
+surviving indicator averages are \(1\) and \(1/e\) on the two sides. Any
+nonzero adelic contribution can be translated to a class with a rational
+lift while preserving its orbital value and the components away from \(v_1\).
+This reduces finiteness of the unrestricted support to the finite rational
+support and the finite local fibre at \(v_1\). At a definite real place both
+local rational fibres are singletons.
+
+Give \(T(\mathbb A_k)\) and the corresponding twisted centralizer one
+transported Haar measure. Their rational quotient volumes \(V_1(T)\) and
+\(V_\sigma(T)\) modulo the positive split centres are equal, since the
+centralizer isomorphism sends the scalar \(r\) to the scalar \(r\). The
+weights multiplying the unrestricted stable sums of \(f^1,\phi^1\) are
+\[
+ W_1(T)=m(T)V_1(T),\qquad
+ W_\sigma(T)=m(T)V_\sigma(T)/e .
+\]
+The twisted-over-ordinary ratio is \(1/e\). If the adelic twisted fibre is
+empty, the twisted sum is empty. For the locally matched pairs an empty
+fibre also gives zero on the ordinary side, by local matching and the integral
+unit matching used to assemble the restricted product at good places.
+
+**Source and inputs.** For the class description and centralizer transports
+use Kottwitz 1982, §3, pp. 788–789, and Proposition 5.7 and Lemma 5.8,
+pp. 804–806. The rational norm representative uses Labesse 1999, Theorem
+2.4.2, p. 56, and Prasad–Rapinchuk, Theorem 4.1, preprint p. 13. Clozel 1990,
+(6.6)–(6.19), pp. 285–290, gives the cocycles and the local variation argument.
+The twisted indicator in (6.14) and (6.17), pp. 288–289, and the ordinary
+indicator in (6.22), p. 291, each give the reciprocal of their obstruction
+order. Dividing the twisted weight by the ordinary weight gives the ordinary
+obstruction order divided by the twisted order, hence \(1/e\) here. The
+index displayed in (6.21), p. 291, and in Haines 2009, Remark 8.3.2, p. 46,
+is the reciprocal of this weight ratio. Haines 2009, Lemma 8.4.1, p. 48,
+gives the local cancellation argument. The arithmetic realization here uses
+`Langlands.ClassFieldTheory.Global.quadraticIdeleNormObstruction_eq_one_iff`
+and `Langlands.ClassFieldTheory.Global.cyclicHasseNorm`. The quadratic
+unitary calculation in
+`Langlands.Shimura.HarrisClozel.exists_sum_fibre_twistedOrbitalTerm_eq_half`
+in `Langlands.Shimura.Unitary.HarrisClozelFibreGeometricSum` is a model for
+this use of sign translation and the rational norm criterion.
 
 ### S13. Comparison, extraction and calibration
 
-**Statement form.** Deduce the trace identity for the matched elementary tests of
-S11, with the trace operators formed from the full adelic tests on the positive
-split-centre quotients. In the central averages of the surviving stable terms the
-element norm sends \(\widetilde A\to A\) by \(r\mapsto r^l\). Moving a twisted
-test argument by \(r\) moves its ordinary norm argument by \(r^l\). Push forward the
-measure of S11 to get \(l^{-1}\,dr/r\) on \(A\). Thus the planned comparison is
+**Statement form.** For the elementary pairs of S11, use the two finite regular
+sums and S12. Under the ordered norm the positive scalar \(r\) on the upper
+side goes to \(r^l\) on the lower side. This norm respects the norm-one
+sections by the tower law for adelic absolute values. In the central
+averages, substitution \(r\mapsto r^l\) contributes \(1/l\) to the upper
+side. Thus with the specified measures the full-test operators on the
+positive split-centre quotients satisfy
 \[
- \operatorname{tr}(R(\phi)I_\sigma)=c\,\operatorname{tr}(r(f)),
- \qquad
+ \operatorname{tr}(R(\phi)I_\sigma)
+   = c\,\operatorname{tr}(r(f)),\qquad
  c=\frac{1}{l}\frac{W_\sigma(T)}{W_1(T)}
    =\frac{1}{l\,\gcd(2,n,l)} .
 \]
-The ratio is independent of \(T\) and of the tests. Fix the archimedean types and
-other local tests, use the common Iwahori level at \(v_0\) to obtain finite spectral
-sums, and apply S8 to reassemble the trace identity for spherical pairs. Vary the
-auxiliary tests to isolate a rational regular norm class with nonzero orbital
-factors away from \(v_0\). Divide out the weights, the central averaging factor and
-the matched outside terms. Check the conversion to the volume-one local orbital
-measures by repeating the isolated comparison at a nonzero unit pair. In the
-elliptic torus take a regular norm and a lift sufficiently close to the identity
-to lie in the two hyperspecial levels. S2 fixes the remaining local factor to \(1\)
-with the same torus transports. Use weak approximation of norm lifts and
-continuity on the regular locus for the elliptic identities. Use local constant
-terms and descent to Levis for the nonelliptic regular identities. S9 supplies
-the vanishing off norms.
+This scalar is independent of the tests and the class. Vary the elementary
+pairs at \(v_0\) with outside tests fixed. Fix a compact type and a scalar
+Fourier character as in S11 and use the common Iwahori level at \(v_0\) to
+obtain finite spectral sums. Use S8 in each projected identity, including
+upper sectors with zero lower operator. Fourier and compact-type reassembly
+give the comparison with \((b\phi_{v_0},\phi_{v_0})\) and the matched smooth
+archimedean tests.
 
-**Source and inputs.** Clozel 1990, (6.20)–(6.22), p. 291, (6.23), p. 294, and p. 295 at norms,
-Labesse 1990, pp. 528–529, and Haines 2009, §8.3, pp. 46–47. Clozel 1991,
-Lemma 4.6, pp. 125–126, gives a separate quadratic unitary comparison with global
-factor \(1/2\). S14 uses the local matching of S1 obtained from this comparison.
-A prescribed place over \(2\) uses the same unit calibration and continuity.
+For extraction, approximate a given elliptic local regular norm lift at
+\(v_0\) by a rational twisted element using S10, simultaneously keeping its
+norm regular elliptic at \(v_1\). Descend its norm to a rational stable class
+as in S12. Choose the matched outside tests with nonzero orbital factors
+on that class. Shrink the regular parameter support at the completely split
+cutoff place to isolate the class in the finite geometric sums. The stable
+class parameters are rational and their map to parameters at that place is
+injective. Use the trace comparison for those tests and divide by the common
+nonzero outside factors and the central and rational-class weights. The
+Haar conversion at \(v_0\) can differ from volume-one normalization by a
+scalar from the group Haar measures, with the centralizer measures common
+under transport. Calibrate this conversion on a nonzero matched unit pair.
+Take a regular elliptic torus lift near the identity whose norm and lift lie
+in the respective hyperspecial levels. S2 fixes the volume-one factor to
+\(1\). Weak approximation and regular continuity give the elliptic identities
+at all local regular norms, including at a prescribed dyadic place. Normalized
+constant terms and descent to the corresponding Levis give the nonelliptic
+regular identities. S9 gives the vanishing off norms.
+
+**Source and inputs.** The comparison and separation are in Clozel 1990,
+(6.23), p. 294. The coefficient here uses the ratio from (6.14), (6.17)
+and (6.22) derived in S12, together with the scalar Haar factor computed above.
+Use Lemma 6.7 and regular constancy, pp. 291–292, and the neighborhood and
+extraction argument on p. 295 at norms.
+The trace replacement is Labesse 1990, Proposition 9, pp. 527–528, with the
+global argument on pp. 528–529. Haines 2009, §§8.1–8.4, pp. 44–48, gives the
+auxiliary-place and calibration strategy. Clozel 1991, Lemma 4.6,
+pp. 125–126, treats the quadratic unitary comparison. S14 uses the resulting
+relative-place matching from S1.
 
 ### S14. From relative places to chart matchings
 
@@ -801,12 +1008,12 @@ input to the Harris CM tower and includes good dyadic primes under the chart hyp
   `Langlands.Shimura.KottwitzLocal.satakeTransform` uses
   \((\sqrt p)^{-r\,\mathrm{twoRhoPairing}}\), with \(r=1\) on the base side and
   \(r=l\) on the extension side.
-- **Global scalar.** The geometric weights of S12 are \(m(T)V_j(T)/|A_j(T)|\)
-  before converting the central averages of the matching tests. The test
-  averages use \(dr/r\) on both positive scalar centres. The norm on those
-  centres contributes \(1/l\), so the coefficient of the ordinary trace in
-  S13 is \(1/(l\,\gcd(2,n,l))\). The nonzero unit comparison in S13 fixes the
-  conversion to the local volume-one orbital measures.
+- **Global scalar.** In S12 the ordinary weight is \(m(T)V_1(T)\), and the
+  twisted weight is \(m(T)V_\sigma(T)/\gcd(2,n,l)\), with equal transported
+  volumes. The test averages use \(dr/r\) on both positive scalar centres.
+  The norm on those centres contributes \(1/l\), so the coefficient of the
+  ordinary trace in S13 is \(1/(l\,\gcd(2,n,l))\). The nonzero unit comparison
+  in S13 fixes the conversion to the local volume-one orbital measures.
 
 ## Scope of the trace comparison
 
@@ -855,10 +1062,16 @@ the retained sources, with SHA-256 fingerprints of their files.
   `949df4d66b6ff7561ed36de8638a909543a582aa51e2f276e410c6ac624cfa79`.
   [Authors' preprint](https://arxiv.org/abs/0806.0596v5)
 - **Clozel 1991**, *Représentations galoisiennes associées aux représentations
-  automorphes autoduales de GL(n)*, Publ. Math. IHÉS 73, 97–145. The quadratic
-  comparison in §4, pp. 122–126, especially Lemma 4.6 on pp. 125–126.
+  automorphes autoduales de GL(n)*, Publ. Math. IHÉS 73, 97–145. The local
+  invariant condition in §2.1, pp. 102–105, and the quadratic comparison in
+  §4, pp. 122–126, especially Lemma 4.6 on pp. 125–126.
   `clozel-1991-selfdual-galois`,
   `9de7c13c9ae108e481de170327a06e44845cf87a6aabc1d5600176ee695e91ac`.
+- **Artin–Tate 2009**, *Class Field Theory*, AMS Chelsea. The Grunwald–Wang
+  special case and character prescription in Chapter X, Theorems 1 and 5,
+  pp. 75 and 80. `artin-tate-2009-class-field-theory`,
+  `af7ba934904a3c10012e6fd326cea493ffb6200d885d97583277bb45f935c3dd`.
+  [Typeset edition](https://doi.org/10.1090/chel/366)
 - **Lang 1956**, *Algebraic groups over finite fields*, Amer. J. Math. 78, 555–563.
   Corollary to Theorem 1 on p. 557. `lang-1956-algebraic-groups-over-finite-fields`,
   `665286caefaa894cf789f3b4ce3027accdf4d583836e8b13aafeab744373b44d`.

@@ -529,9 +529,9 @@ scopes, written in each item of §4:
   S13.1–S13.3; S2.7 in addition for connected `G`, S6.1′, S6.6 and S13.1′ in addition
   for connected `⁰G`;
 - *connected real points* (`hR : R.IsConnectedRealPoints`): S5.4, S6.2, S8.0–S8.3,
-  S10.4, S10.5, S13.4, S14.1–S14.7, S14.9, whose sources are Clozel–Delorme 1990 (with the
-  Knapp–Zuckerman classification as used there), Vogan 1981, Proposition 6.6.7, or (for
-  S13.4 and WP14) Shelstad 1979, Arthur 1978 and Bouaziz 1994. S14.8 is a statement about
+  S10.3′, S10.4, S10.5, S13.4, S14.1–S14.7, S14.9, whose sources are Clozel–Delorme
+  1990 (with the Knapp–Zuckerman classification as used there), Vogan 1981, Proposition
+  6.6.7, or (for S13.4 and WP14) Shelstad 1979, Arthur 1978 and Bouaziz 1994. S14.8 is a statement about
   abelian Lie groups, not about `R`. The statements of
   WP11 concern `GL_n(ℂ)` and the groups `U(p,q)`, `p + q = n`, only, and the bridges (S1.9, S1.9′,
   S2.9, S5.6, S10.2′, WP12, B13.1–B13.3) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`,
@@ -2229,11 +2229,23 @@ earlier items and the Library or Mathlib declarations it uses.
   `RealPrincipalSeriesHilbert.representation a e` (module
   `…Archimedean.RealPrincipalSeriesHilbertAction`, §3.3) is the compact picture of
   `normalizedInduction`, up to the unitary inversion of S5.6 (d).
-- S5.2 `InductionBasicStatement` (scope *inner type*): `normalizedInduction` (a
-  continuous representation by construction from `NormalizedInductionStatement`, whose
-  compact picture is independent of `ν`, D6.2) is
-  unitary for unitary `σ` and imaginary `ν`, induction in stages holds, and for irreducible unitary `σ` and every complex `ν` it is
-  admissible with `n_τ ≤ C dim τ`, so that S2.5 applies to it. Inputs: D6.2, S5.1′,
+- S5.2 `InductionBasicStatement` (scope *inner type*). The Hilbert action is continuous
+  by construction, and its compact picture is independent of `ν` (D6.2).
+  (a) For unitary `σ` and imaginary `ν`, `normalizedInduction P σ ν` is unitary.
+  (b) Given `P = MAN` and a parabolic pair `Q = M_* A_* N_*` of `M`, there is a
+  refining pair `P_*` of `G` with factors `M_*`, `A_* A` and `N_* N`, where the
+  factors of `Q` are viewed as subgroups of `G` through `M`. The split Lie algebra
+  is `𝔞_* ⊕ 𝔞`, and `ρ_{P_*}` restricts to `ρ_Q` on `𝔞_*` and to `ρ_P` on `𝔞`.
+  For every unitary `σ_*` of `M_*` and arbitrary complex exponents `ν_*` on `𝔞_*`
+  and `ν` on `𝔞`, the iterated induction
+  `normalizedInduction P (normalizedInduction Q σ_* ν_*) ν` is isometrically
+  `G`-equivariantly equivalent to `normalizedInduction P_* σ_* (ν_* ⊕ ν)`,
+  using the same inducing action via the inclusion of `M_*` and the normalized
+  Haar measures of the compact pictures. In the function model the map evaluates
+  the inner function at the identity of `M`.
+  (c) For each irreducible unitary `σ` there is a constant `C` such that for every
+  complex `ν` the induced representation is admissible and its multiplicities
+  satisfy `n_τ ≤ C dim τ` for every `K`-type `τ`, so S2.5 applies. Inputs: D6.2, S5.1′,
   S1.3, S2.5. Source: Knapp 1986, §VII.2, (1)–(4), pp. 169–171, (7.5); Proposition 8.4,
   p. 207 (the `K`-types of the induced representation are those of `ind_{K∩M}^K σ`,
   independent of `ν`); Clozel–Delorme 1990, §1.3, p. 198 (the compact models
@@ -3551,9 +3563,9 @@ on `G` and on `G⁰` agree.
   Harish-Chandra module `π` is an integral combination `∑ n(δ,ν) π_{δ,ν}` of basic
   representations having the infinitesimal character of `π`. The basic representations
   can be taken with fine data (`IsFineBasicData`, D7.2), because S8.0 (c) produces fine
-  data; this is the form used with Clozel–Delorme's Theorem 1 in S10.4–S10.5. No triangularity and no
-  independence is stated (the family satisfies the relations (*) of Clozel–Delorme
-  1990, p. 194, §2.8). Inputs: D9.1, S8.0, S5.3, S5.5, S6.2, S7.1. Source: Clozel–Delorme
+  data. S10.5 combines this form of generation with the trace realization in S10.3′.
+  No triangularity and no independence is stated (the family satisfies the relations
+  (*) of Clozel–Delorme 1990, p. 194, §2.8). Inputs: D9.1, S8.0, S5.3, S5.5, S6.2, S7.1. Source: Clozel–Delorme
   1990, §5.2, p. 212 (generation over `ℤ`, compact centre, equal infinitesimal
   characters; their reference, Vogan's unpublished notes, is **missing**); Vogan 1981,
   Definition 6.6.4, p. 413, Lemma 6.6.6 (a), p. 414, and Proposition 6.6.7 (c),
@@ -3731,7 +3743,7 @@ on `G` and on `G⁰` agree.
   Clozel–Delorme 1990, Theorem 1, p. 195, and §5.1, pp. 211–212, are not inputs: they
   concern `C_c^∞(G, K)` only.
 
-### WP10. `(𝔤, K)`-cohomology, pseudo-coefficients, Euler–Poincaré functions
+### WP10. `(𝔤, K)`-cohomology, invariant Paley–Wiener theorem, pseudo-coefficients, Euler–Poincaré functions
 
 - D10.1 `cohomologyWithCoefficients R π ξ q` (the Library's `tensorCohomology` of
   `R.harishChandraPair`), `eulerPoincare` — `Cohomology`. Inputs: D1.5, D4.3,
@@ -3820,22 +3832,121 @@ on `G` and on `G⁰` agree.
   each cohomology is recovered from its own component-group invariants; the route
   therefore goes through `K⁰`. Inputs: D10.1, D7.1, S1.4, D1.8, S10.1, S10.2. Source: as
   stated in (1)–(3).
+- S10.3′ `InvariantPaleyWienerStatement` (scope *connected real points*) —
+  `InvariantPaleyWienerStatement`. Fix `K = R.maximalCompact`, a minimal parabolic
+  `P_m = M_m A_m N_m` and the standard cuspidal parabolics `P_i = M_i A_i N_i`
+  containing `P_m`, with their Langlands decompositions for the chosen Cartan
+  involution `θ`. Put `𝔞_i = Lie(A_i)` and `𝔞_m = Lie(A_m)`. Fix a symmetric
+  `Ad(G)`-invariant, `θ`-invariant real bilinear form `B` on `𝔤`, positive definite
+  on `𝔭` and negative definite on `𝔨`. The scalar product
+  `⟨X,Y⟩ = −B(X, θY)` gives the norm on `𝔤` and its restrictions to `𝔞_m` and
+  each `𝔞_i`. For `r > 0`, let `B_r(𝔞)` denote the closed ball about zero of
+  radius `r` in the indicated subspace. The scalar space `PW_r(𝔞_i)` consists
+  of the Fourier–Laplace transforms
+  `ν ↦ ∫_{𝔞_i} u(X) exp(ν(X)) dX` of complex smooth `u` supported in `B_r(𝔞_i)`,
+  where `dX` is Lebesgue measure and `ν ∈ (𝔞_i)_ℂ^*`. Equivalently, its members
+  are the entire `F` for which
+  `sup_ν (1 + ‖ν‖)^N exp(−r‖Re ν‖) |F(ν)| < ∞` for every `N ∈ ℕ`, with the dual
+  norms.
+
+  For each `P_i`, the spectral variables are the equivalence classes of fine
+  inducing representations `δ` of `M_i` and the arbitrary complex exponents
+  `ν ∈ (𝔞_i)_ℂ^*`. These are `IsFineBasicData` (D7.2), the family indexed by
+  `(M_i)^L` in Clozel–Delorme 1990, p. 194. The D6.2 right covariance by
+  `δ(m)⁻¹ exp(−(ν + ρ_{P_i})(log a))` and left translation give the normalized
+  induction `π_{δ,ν}` of their §1.3, p. 198.
+
+  For a family `F_i(δ, ν) ∈ ℂ` on these variables and the same fixed `r > 0`, the
+  following are equivalent.
+
+  (a) There exists a bi-`K`-finite `f ∈ C_c^∞(G)` supported in
+  `K exp(B_r(𝔞_m)) K` such that `F_i(δ, ν) = tr π_{δ,ν}(f)` for all `i`, `δ` and `ν`.
+  The traces are of the ordinary integrated operators (D5.1 with `H = G`),
+  for a fixed Haar measure on `G`.
+
+  (b) The family has all four of the following properties.
+
+  1. For each `i`, only finitely many classes `δ` have `F_i(δ, ·)` nonzero.
+  2. For every `i` and `δ`, `F_i(δ, ·) ∈ PW_r(𝔞_i)`.
+  3. If an element of `K` transports `(M_i, A_i, δ, ν)` to
+     `(M_j, A_j, δ', ν')`, then `F_i(δ, ν) = F_j(δ', ν')`. Transport of the
+     representation is up to equivalence, and that of the form is dual to
+     conjugation on the split Lie algebra. In particular, `F_i(wδ, wν) =
+     F_i(δ, ν)` for `w ∈ N_K(A_i)/Z_K(A_i)`.
+  4. For `P_i ⊆ P_j`, set `A_i^j = A_i ∩ M_j`, so that
+     `A_i = A_j × A_i^j` and `𝔞_i = 𝔞_j ⊕ Lie(A_i^j)`. Let `δ_i` and
+     `δ_j^1, …, δ_j^T` be fine inducing data satisfying the decomposition (★).
+
+     `Ind_{P_i∩M_j}^{M_j}(δ_i ⊗ e^0 ⊗ 1) ≅ ⊕_{l=1}^T δ_j^l`.
+
+     Here the induction is normalized inside `M_j`, with
+     `P_i ∩ M_j = M_i A_i^j (N_i ∩ M_j)`, and the finite sum counts
+     multiplicities. For every `ν ∈ (𝔞_j)_ℂ^*`, let `ν̃ ∈ (𝔞_i)_ℂ^*` extend `ν`
+     by zero on `Lie(A_i^j)`. Then `F_i(δ_i, ν̃) = ∑_{l=1}^T F_j(δ_j^l, ν)`.
+     The decomposition in `M_j` gives the corresponding relation in `G` by
+     induction in stages.
+
+  The hypothesis is `G = 𝐆(ℝ)` for a connected reductive algebraic group `𝐆`
+  over `ℝ`, as in §1.7. The centre may be noncompact. Clozel–Delorme also
+  explain passage to connected linear reductive Lie groups by finite central
+  quotients (p. 195).
+
+  In (a) ⇒ (b), the compact picture in S5.2 gives the finitely many `K`-types
+  that enter a trace of a bi-`K`-finite `f`. Finiteness in `δ` uses
+  Harish-Chandra's finiteness of discrete series containing a given compact
+  type and the affiliation of fine limits to discrete series. S9.1 gives
+  entire dependence even for general smooth compactly supported `f`. For
+  the radius bound, Clozel–Delorme 1984, §2.1, p. 432, use Casselman's
+  embedding of the inducing Harish-Chandra module into a single minimal
+  principal series of `M_i`. The stronger embedding input follows from
+  Wallach 1988, Proposition 4.2.3, p. 113, and the filtration of the induced
+  module described in the route to S5.3. The first filtration term with
+  nonzero intersection with the irreducible image contains the image.
+  Since the preceding term has zero intersection with it, the image embeds
+  into the principal series quotient.
+  Induction in stages and the compact picture (S5.2) then realize the trace
+  coefficients inside the minimal principal series of `G`. In the
+  decomposition `𝔞_m = 𝔞_i ⊕ Lie(A_m ∩ M_i)`, the exponent in that series is
+  `ν_1 + ν`, with `ν_1` fixed on `Lie(A_m ∩ M_i)` and both forms extended by
+  zero on the other summand. Lemma 3 of Clozel–Delorme 1984, p. 433, restricts
+  the scalar Paley–Wiener coefficients along this translated inclusion
+  and preserves `r`.
+  Transport gives (b)(iii), and induction in stages and trace additivity
+  (S8.5) give (b)(iv).
+  For (b) ⇒ (a), the tempered classification supplies the fine data (S6.2)
+  and finite tempered decomposition (S5.4). Clozel–Delorme 1990, §2.1–2.2,
+  pp. 198–203, use the Knapp–Zuckerman and Shelstad classifications, affiliation
+  to discrete series and the associated `R`-groups, and §2.3, p. 203, uses the
+  orbits of minimal `K`-types. Section 3, pp. 203–206, glues scalar
+  Paley–Wiener functions along the corresponding subspaces using Appendix C,
+  pp. 217–224. It lifts functions on the minimal `K`-types using Clozel–Delorme
+  1984, Proposition 1, p. 429, and inducts on their length as in 1984, §2.3,
+  p. 435. Appendix D, pp. 224–226, corrects the lemma from Part I used in
+  the lifting argument. The exact support radius uses Cowling 1986,
+  pp. 403–404, as cited in Clozel–Delorme 1990, p. 206.
+  The statement uses D1.1–D1.2, D5.1, D6.1, D6.1′, D6.2 and D7.2.
+  The proof uses S5.2, S5.4, S6.2, S8.5 and S9.1 from the design, together with
+  the minimal principal series embedding above.
+  Clozel–Delorme 1990, pp. 193–195, specify the scope, spaces and relation (★)
+  and state Theorem 1. Clozel–Delorme 1984, §1.5–1.6, p. 431, specify the scalar
+  space and norm. Theorem 1′ of Clozel–Delorme 1990, §5.1, pp. 211–212, gives
+  a formulation on tempered characters with a saturated finite set of
+  `K`-types.
 - S10.4 `PseudoCoefficientStatement` (scope *connected real points*): for a discrete
   series `δ₀` of `G` modulo `A_G` (an irreducible Hilbert representation of `G` with
   `IsDiscreteSeries`, S6.5), with `A_G`-character `χ⁻¹`, there is a bi-`K`-finite
   `f ∈ C_c^∞(G, χ)` with `tr δ₀(f) = 1` and `tr π_{δ,ν}(f) = 0` for every basic
   `π_{δ,ν}` (`IsBasicData`, D7.2, so `δ` is irreducible) with `A_G`-character `χ⁻¹`
   not equivalent to `δ₀`.
-  Inputs: D7.2, D9.1, S9.1, S6.2′, S8.1, S1.5′. Route: Clozel–Delorme 1990, Theorem 1,
-  p. 195, holds for `G = 𝐆(ℝ)` without a compact centre. Its family is the fine one of
-  D7.2: the `(M_i)^_L` at the parabolic subgroups `P_i` containing a fixed minimal one.
-  (1) *The family fed to Theorem 1.* `F_G(δ, ν) = φ(ν)` for `δ` in the `K`-orbit of
+  Inputs: D7.2, D9.1, S10.3′, S9.1, S6.2′, S8.1, S1.5′. Route.
+  (1) *The fine family for S10.3′.* `F_G(δ, ν) = φ(ν)` for `δ` in the `K`-orbit of
   `δ₀|_{⁰G}`, with `φ` a Paley–Wiener function on `𝔞_{G,ℂ}^*` equal to `1` at the
   exponent of `χ⁻¹`, and `F_i = 0` at every other fine datum, in particular at every
   `P_i ≠ G`. Conditions (b)(i)–(iii) are clear. The relations (b)(iv) hold because a
-  discrete series never occurs on the right of a relation (*) (Langlands' disjointness
-  theorem, as in the proof of the Corollary, p. 213). Theorem 1 gives `f₀ ∈ C_c^∞(G)`,
-  bi-`K`-finite, with `tr π_{δ,ν}(f₀) = F_i(δ, ν)` for every fine datum.
+  discrete series never occurs on the right of (★) for a proper inclusion
+  (Langlands' disjointness theorem, as in the proof of the Corollary, p. 213).
+  S10.3′ gives a bi-`K`-finite `f₀ ∈ C_c^∞(G)` with `tr π_{δ,ν}(f₀) = F_i(δ, ν)`
+  for every fine datum.
   (2) *Averaging.* `f = f₀^χ ∈ C_c^∞(G, χ)` (S1.5′) has `tr π(f) = Θ_π(f₀)` for every
   `π` with `A_G`-character `χ⁻¹`. A fine basic `π_{δ,ν}` with that character and
   `F ≠ 0` is `δ₀` itself, and `tr δ₀(f) = φ` at the exponent of `χ⁻¹`, which is `1`.
@@ -3866,13 +3977,13 @@ on `G` and on `G⁰` agree.
   `χ⁻¹` has a left `K_∞`-finite function with non-zero trace), by rescaling. S10.4 gives
   the statement directly, so the design does not need that reduction or its two inputs.
   Source: Clozel–Delorme 1990, p. 194 (the family
-  `(M_i)^_L`), Theorem 1, p. 195, and the Corollary of §5.2 with its proof, p. 213;
+  `(M_i)^L`) and the Corollary of §5.2 with its proof, p. 213;
   Clozel–Delorme 1985, Proposition 1.1, p. 385.
 - S10.5 `EulerPoincareFunctionStatement` (scope *connected real points*): for an
   irreducible finite-dimensional `ξ` with central character `ω_ξ` on `Z(G)`,
   `χ = ω_ξ|_{A_G}`, and closed `K'` with `K⁰ ⊆ K' ⊆ K`, there is a bi-`K`-finite
   `f_ξ ∈ C_c^∞(G, χ)` with `tr π(f_ξ) = ep(⁰𝔤_ℂ, K'; π ⊗ ξ)` for every admissible `π` of
-  finite length with `A_G`-character `χ⁻¹`. Inputs: D7.2, D10.1, S10.1, S10.4, S6.2′,
+  finite length with `A_G`-character `χ⁻¹`. Inputs: D7.2, D10.1, S10.1, S10.3′, S10.4, S6.2′,
   S8.1, S8.5, S5.2, S5.5, S2.4, S2.4′, S1.5′. Route, for `L(π) = ep(⁰𝔤_ℂ, K'; π ⊗ ξ)` on finite-length modules with
   `A_G`-character `χ⁻¹`; this is the proof of Clozel–Delorme 1990, Theorem 3, p. 214,
   with `K'` in place of `𝔨`:
@@ -3914,18 +4025,17 @@ on `G` and on `G⁰` agree.
   data at `P = G`, where `δ ↦ δ ⊗ e^{ν_χ}` is injective, only finitely many `δ` have
   `L(δ ⊗ e^{ν_χ}) ≠ 0`. Clozel–Delorme 1990, Lemma 6 (1), p. 212, is the same
   finiteness for a compact centre and is not used.
-  (6) *The family fed to Theorem 1.* Clozel–Delorme 1990, Proposition 4, p. 212, gives
-  `f` for a compact centre. For `G = 𝐆(ℝ)` with non-compact centre, Theorem 1, p. 195,
-  is applied to the fine family of D7.2 (the `(M_i)^_L` at the parabolic subgroups
-  `P_i` containing a fixed minimal one): `F_i = 0` for `P_i ≠ G`, and
+  (6) *The fine family for S10.3′.* Clozel–Delorme 1990, Proposition 4, p. 212, gives
+  `f` for a compact centre. For `G = 𝐆(ℝ)` with non-compact centre, S10.3′
+  is applied to the fine family of D7.2. Take `F_i = 0` for `P_i ≠ G` and
   `F_G(δ, ν) = φ(ν) L(δ ⊗ e^{ν_χ})`, with `e^{ν_χ} = χ⁻¹` on `A_G` and `φ` the
   Paley–Wiener factor of S10.4 (`φ(ν_χ) = 1`). (b)(i) holds by (3) and (5): only
   finitely many `δ` have an infinitesimal character matching `ξ^∨`. (b)(ii) holds since
   `F_G` is `φ` times a constant in `ν`. (b)(iii) holds because `L` depends only on the
   equivalence class, and `K`-conjugate data give equivalent representations. For
-  (b)(iv), a relation (*) between `P_i ⊂ P_j` has `F_i = 0` on the left. Its right side
+  (b)(iv), a relation (★) between `P_i ⊂ P_j` has `F_i = 0` on the left. Its right side
   is `0` if `P_j ≠ G`. If `P_j = G` it is `∑_l L(δ^l ⊗ e^{ν_χ}) = L(π_{δ_i, ν_χ})`, by
-  (2) applied to (*), and this vanishes by (4). Theorem 1 gives a bi-`K`-finite
+  (2) applied to (★), and this vanishes by (4). S10.3′ gives a bi-`K`-finite
   `f₀ ∈ C_c^∞(G)` with `tr π_{δ,ν}(f₀) = F_i(δ, ν)` on the fine family. Averaging
   gives `f_ξ = f₀^χ ∈ C_c^∞(G, χ)` (S1.5′; Clozel–Delorme 1985, remark on p. 387), with
   `tr π(f_ξ) = Θ_π(f₀)` for `π` with `A_G`-character `χ⁻¹`.
@@ -4483,14 +4593,21 @@ consumer of §5.12 from it.
   admissible `π` is a distribution (Knapp 1986, Theorem 10.2, p. 334), given on the
   regular set by an analytic function (Proposition 10.24 and Theorem 10.25,
   pp. 355–356) that is locally integrable and represents the distribution
-  (Harish-Chandra's regularity theorem, Theorem 10.36, p. 372). The passage to finitely
-  many components is the one of the introduction of WP7, applied to the finitely many
-  irreducible summands of `π|_{G⁰}`, and to `C_c^∞(G, χ)` through S1.5′. The covariance
-  holds almost everywhere by the trace identity, hence on the regular set by continuity,
-  and `Θ` may be redefined on the singular set, which is null. Inputs: D5.1, D7.1,
-  D13.1, D13.1′, S1.4, S1.5′, S2.4, S6.5. Source: Knapp 1986, as above (connected linear
-  groups); Arthur 1976, §1, pp. 207–208 (groups of Harish-Chandra's class, which contain
-  those of inner type); Harish-Chandra 1975, J. Funct. Anal. 19, **missing**.
+  (Harish-Chandra's regularity theorem, Theorem 10.36, p. 372). For the group
+  with finitely many components, use the trace distribution on `⁰G`, with its
+  reductive structure from D1.8. The split component acts by scalars in the
+  product `G = ⁰G × A_G` (S1.4), so the restriction to `⁰G` is irreducible.
+  For this admissible restriction, Wallach 1988, §§8.1.1–8.1.2, pp. 290–292,
+  constructs the trace distribution on the full slice, and §8.1.6, p. 294,
+  relates its infinitesimal character to the action of the enveloping centre
+  on the distribution. Theorem 8.4.1, p. 311, gives its locally integrable
+  representative, analytic on the regular set. The relative tests are
+  integrated on the slice as in S1.5′. The covariance holds almost everywhere
+  by the trace identity, hence on the regular set by continuity. The singular
+  set is null, so choosing the representative to vanish there gives covariance
+  there as well. Inputs: D1.8, D5.1, D7.1, D13.1, D13.1′, S1.4, S1.5′, S2.4,
+  S6.5. Sources: Knapp 1986 and Wallach 1988, as above. Arthur 1976, §1,
+  pp. 207–208, describes Harish-Chandra's class.
   Specialization: `HarrisNormOneDiscreteSeriesRegularCharacterStatement`. Consumers:
   S13.1′, S13.2, S13.4, B13.1, §5.8.
 - S13.1′ `DiscreteSeriesCompactCartanCharacterStatement` (scope *inner type*, with the
@@ -5273,7 +5390,7 @@ Haar measure `μ` on `G₁`, it asks for `f : TestFunction σ χ` with
   depends on the `K'`-types of `π` and is not determined by `ep(⁰𝔤, 𝔨; π ⊗ ξ)` (S10.5
   (1)). Additivity, discreteness and admissibility are proved for it as in
   Clozel–Delorme 1990, p. 214 (S10.5 (2)–(5)). It produces `f ∈ C_c^∞(G, χ|_{A_G})`
-  directly, through S1.5′: Clozel–Delorme's Theorem 1 is applied to the fine family of
+  directly through S1.5′. The trace realization in S10.3′ is applied to the fine family of
   D7.2, and the identity passes to every admissible `π` of finite length through S6.2′,
   S8.1 and S8.5 (S10.5 (6)–(7)). Also used: S5.3′ for the existence of the traces on all
   irreducible admissible Hilbert representations (the subquotient theorem S5.3 and the
@@ -5911,7 +6028,8 @@ the route could use it.
    reductive group and gives the vanishing for the similitude group at once because its
    fundamental parabolic is the group itself (equal rank). The general statement is no
    harder than the rank-one computation. Stated in general.
-6. *Euler–Poincaré functions and pseudo-coefficients* (S10.4, S10.5, B12.1, B12.5).
+6. *Invariant Paley–Wiener theorem, Euler–Poincaré functions and pseudo-coefficients*
+   (S10.3′, S10.4, S10.5, B12.1, B12.5).
    Clozel–Delorme 1985 and 1990 prove them in every rank for the groups of their
    setting (the real points of connected reductive groups, §1.7); rank one plays no
    role. The discrete series at the coefficient that the packet needs (S10.6) exist
@@ -6028,13 +6146,19 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   `𝒞(G)`); 7.4.8–7.4.10, pp. 248–250 (`F_f^H` for a general Cartan subgroup, under
   integrality of `ρ`); 7.A.4, pp. 277–281 (harmonic analysis on tori).
 - L. Clozel and P. Delorme, *Le théorème de Paley-Wiener invariant pour les groupes de
+  Lie réductifs*, Invent. Math. 77 (1984), pp. 427–453,
+  `clozel-delorme-1984-invariant-paley-wiener` (SHA-256 `1c116dc1a70e6fd62ce5f3ccac35bb7d7816cbeb30f14313f17d8c32b5df5ac6`).
+  See Theorem 1, p. 428, Proposition 1, p. 429, §1.5–1.6, p. 431, §2.1, pp. 432–433,
+  and §2.3, p. 435.
+- L. Clozel and P. Delorme, *Le théorème de Paley-Wiener invariant pour les groupes de
   Lie réductifs II*, Ann. Sci. ÉNS 23 (1990), `clozel-delorme-1990-invariant-paley-wiener-II` (SHA-256 `dd70f4069fdeec6fc31e44557f239080f5c169743dc8aa2de5b69659da594432`)
-  (PDF page = printed page − 191): introduction, pp. 193–195 (the hypothesis
-  `G = 𝐆(ℝ)` with `𝐆` connected, p. 193; relation (*), p. 194; Theorem 1, p. 195);
-  §1.2–1.3, pp. 197–198; §2.1, pp. 198–199; §5.1, pp. 211–212; §5.2, pp. 212–214 (Lemma 6,
-  Proposition 4, p. 212; Corollary and Theorem 3, p. 213; proof of Theorem 3, p. 214).
+  (PDF page = printed page − 191). The introduction, pp. 193–195, gives the hypothesis
+  `G = 𝐆(ℝ)` with `𝐆` connected on p. 193, relation (*) on p. 194 and Theorem 1 on p. 195.
+  See §1.2–1.3, pp. 197–198, §2, pp. 198–203, §3, pp. 203–206, §5.1, pp. 211–212,
+  §5.2, pp. 212–214 (Lemma 6 and Proposition 4 on p. 212, the Corollary and Theorem 3 on
+  p. 213, and proof of Theorem 3 on p. 214), and Appendices C–D, pp. 217–226.
 - L. Clozel and P. Delorme, *Pseudo-coefficients et cohomologie des groupes réductifs
-  réels*, C. R. Acad. Sci. 300 (1985), `clozel-delorme-1985-pseudo-coefficients` (SHA-256 `97a143bccf956c469d028a45c51a070d7181d0a4e7fda94885a60fc3cbd6d103`)
+  réels*, C. R. Acad. Sci. 300 (1985), `clozel-delorme-1985-pseudo-coefficients-gallica` (SHA-256 `6ed796ac9bd89ac8762586333683f88f75493d89655f824f48d097d32e1c4ffc`)
   (scanned): Proposition 1.1 and Theorem 1.2, p. 385; remark, p. 387.
 - D. Vogan, *Representations of Real Reductive Lie Groups*, Birkhäuser, 1981,
   `vogan-1981-representations-real-reductive` (SHA-256 `32dd344b307e26f05e45707df8470a223e9791da4ce1c76f0c26f829c447f55f`) (scanned, two printed pages per PDF page):
@@ -6179,7 +6303,7 @@ Sources needed and not readable in the shared literature (**missing**):
   normalization of the transfer intertwiner — for S11.6.
 - Harish-Chandra, *Harmonic analysis on real reductive groups I*, J. Funct. Anal. 19
   (1975), 104–204: characters and Schwartz spaces for reductive groups of
-  Harish-Chandra's class — for S13.1 and S13.2 beyond the connected semisimple case.
+  Harish-Chandra's class — for S13.2 beyond the connected semisimple case.
 - V. S. Varadarajan, *Harmonic Analysis on Real Reductive Groups*, Lecture Notes in Math.
   576, Springer, 1977, Part II (reference [V] of Bouaziz 1994): the invariant integral,
   its jump relations and the characters of discrete series — for S14.3, S14.4 and S14.9.
