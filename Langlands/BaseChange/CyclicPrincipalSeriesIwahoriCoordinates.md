@@ -1,6 +1,6 @@
 # Weyl coordinates on Iwahori-fixed principal series
 
-`Langlands.BaseChange.CyclicPrincipalSeriesIwahoriCoordinatesStatement`
+`Langlands.BaseChange.cyclicPrincipalSeriesIwahoriCoordinates`
 proves that evaluation on inverse permutation matrices is bijective on
 the Iwahori-fixed part of a scalar principal series of
 \(\mathrm{GL}_{m+1}(F)\). The inducing character is trivial on the

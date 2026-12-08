@@ -1,9 +1,11 @@
 # Rotation covariance of the rational simple intertwiner
 
-For \(s=(i,i+1)\), let \(R_s(a)\) be the rational simple operator
-on inverse Weyl coordinates, with source ratio \(a=z_i/z_{i+1}\) and
-target parameters \(z\circ s\). Let \(C_z\) be the coordinate
-operator of the basic Iwahori rotation:
+For \(s=(i,i+1)\), let \(R_s(a)\) be the simple operator formula on inverse
+Weyl coordinates, with source ratio \(a=z_i/z_{i+1}\) and target parameters
+\(z\circ s\). The specialization of Waldspurger's rational operator requires
+\(1-qa\ne 0\). The Lean formula uses \(0^{-1}=0\) in \(\mathbb C\), so
+`normalizedSimple` is the zero operator when \(1-qa=0\). The basic Iwahori
+rotation has coordinate operator \(C_z\) given by
 \[
  (C_z x)(w) = b^{2r-m} z_r x(\tau w),
  \qquad r=w^{-1}(m), \qquad b^2=q,

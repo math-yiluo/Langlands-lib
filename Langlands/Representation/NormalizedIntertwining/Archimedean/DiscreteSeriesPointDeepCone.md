@@ -1,12 +1,16 @@
 # Absolute convergence in a deep inversion region
 
-`InducedDeepConeIntegrabilityStatement` gives the absolute convergence
-used for standard integrals in Mœglin–Waldspurger,
-*Le spectre résiduel de GL(n)*, §I.1, over \(\mathbb R\) and \(\mathbb C\).
-For a fixed family of irreducible admissible blocks, additive Haar
-measure, and permutation, one lower bound on real inversion differences
-ensures absolute convergence for every \(K\)-finite inducing vector and
-every group evaluation point.
+Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.1, printed
+pp. 606–607, set the conventions for normalized induction, the
+unnormalized meromorphic operator and its inversions. The coordinate
+integral is the one in `IsIntertwiningIntegral` in `Basic`.
+`InducedDeepConeIntegrabilityStatement` proves absolute convergence for
+this integral over \(\mathbb R\) and \(\mathbb C\) equipped with their
+Borel \(\sigma\)-algebras. For fixed irreducible admissible blocks,
+additive Haar measure and permutation, a single lower bound on the real
+inversion differences works for every \(K\)-finite inducing vector and
+every group evaluation point. The integral uses the product of the
+given additive Haar measure on the inversion coordinates.
 
 Uniform moderate growth bounds on the block spaces give a bound for
 products of \(K_i\)-finite coefficients. The exponent is the sum of the

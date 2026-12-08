@@ -8,7 +8,7 @@ On the annulus of elements of order \(-k\), for \(k>0\), it has value
 \((q^{-1}a)^k\) by the rank-one Iwasawa exponent formula. The annulus has
 mass \(M(q^k-q^{k-1})\), so its contribution is \(M(1-q^{-1})a^k\).
 
-Adding these contributions gives the finite identity
+Adding these contributions gives the finite identity for \(n\ge 0\)
 \[
 (1-a)\int_{\varpi^{-n}\mathcal O} F_s(c)\,dc
   +M(1-q^{-1})a^{n+1}=M(1-q^{-1}a).

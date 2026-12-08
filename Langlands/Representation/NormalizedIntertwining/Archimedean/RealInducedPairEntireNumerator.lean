@@ -111,15 +111,22 @@ theorem realInducedPairReducedNumerator_differentiable (d e : ComplexCharacterDa
   divideAtZero_differentiable _ ((coarse_ratio_differentiable d e).mul
     (fun z => (entireMap_analytic d e z f (evalAt (expanded e d) g)).differentiableAt))
 
-/-- The same power can be removed from every scalar coefficient of the entire normalized
-numerator. -/
-theorem realInducedPairReducedNumerator_spec {d e : ComplexCharacterData}
+/-- Division removes the common power from each scalar numerator and gives the
+continued four-crossing coefficient times the reduced denominator at the center. -/
+theorem realInducedPairReducedNumerator_spec_of_continuation {d e : ComplexCharacterData}
     (hp : 0 < d.weight.natAbs) (hq : 0 < e.weight.natAbs)
     (hz : 0 ≤ (d.exponent - e.exponent).re)
-    (f : KF 4 (source d e)) (g : Langlands.GeneralLinear 4 ℝ) (z : ℂ) :
-    realInducedPairCoarseGammaRatio d e z * evalAt (expanded e d) g (entireMap d e z f) =
+    {T : ℂ → KF 4 (source d e) →ₗ[ℂ] KF 4 (expanded e d)}
+    (hT : ∀ f, IsWeaklyAnalyticAt (fun z => T z f) 0)
+    (hT_eq : ∀ᶠ z in 𝓝[≠] (0 : ℂ), ∃ hg : IsGenericShift d e z,
+      T z = (realInducedPairCoarseGammaRatio d e z * realInducedPairReciprocalGamma d e 1 z /
+        realInducedPairReciprocalGamma d e 0 z) •
+        RealInducedSwapShifted.rawMap d e (genericFourCrossings hg))
+    (f : KF 4 (source d e)) (g : Langlands.GeneralLinear 4 ℝ) :
+    realInducedPairReducedNumerator d e f g 0 =
+      realInducedPairReducedDenominator d e 0 * evalAt (expanded e d) g (T 0 f) ∧
+    ∀ z, realInducedPairCoarseGammaRatio d e z * evalAt (expanded e d) g (entireMap d e z f) =
       z ^ realInducedPairCharacterPoleOrder d e * realInducedPairReducedNumerator d e f g z := by
-  obtain ⟨T, hT, _, hT_eq⟩ := real_inducedPair_normalized_fourCrossings_analytic d e hp hq hz
   obtain ⟨hD₀, hD⟩ := realInducedPairReducedDenominator_spec hp hq hz
   let E := evalAt (expanded e d) g
   let D := realInducedPairReducedDenominator d e
@@ -139,7 +146,18 @@ theorem realInducedPairReducedNumerator_spec {d e : ComplexCharacterData}
     rw [hD w]
     dsimp only [D] at hwD ⊢
     field_simp [hwD, pow_ne_zero _ hw]
-  exact (divideAtZero_spec _ ((coarse_ratio_differentiable d e).mul
-    fun w => (entireMap_analytic d e w f E).differentiableAt) hH hloc).2 z
+  exact divideAtZero_spec _ ((coarse_ratio_differentiable d e).mul
+    fun w => (entireMap_analytic d e w f E).differentiableAt) hH hloc
+
+/-- The same power can be removed from every scalar coefficient of the entire normalized
+numerator. -/
+theorem realInducedPairReducedNumerator_spec {d e : ComplexCharacterData}
+    (hp : 0 < d.weight.natAbs) (hq : 0 < e.weight.natAbs)
+    (hz : 0 ≤ (d.exponent - e.exponent).re)
+    (f : KF 4 (source d e)) (g : Langlands.GeneralLinear 4 ℝ) (z : ℂ) :
+    realInducedPairCoarseGammaRatio d e z * evalAt (expanded e d) g (entireMap d e z f) =
+      z ^ realInducedPairCharacterPoleOrder d e * realInducedPairReducedNumerator d e f g z := by
+  obtain ⟨T, hT, _, hT_eq⟩ := real_inducedPair_normalized_fourCrossings_analytic d e hp hq hz
+  exact (realInducedPairReducedNumerator_spec_of_continuation hp hq hz hT hT_eq f g).2 z
 
 end Langlands.NormalizedIntertwining.Archimedean

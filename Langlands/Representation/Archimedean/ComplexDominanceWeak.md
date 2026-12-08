@@ -1,0 +1,5 @@
+# Weak Langlands dominance for complex standard modules
+
+The kernel of the quotient map has a nonzero compact-finite annihilator. A compact translate of a nonzero vector in this annihilator has nonzero value at the identity. At any strict exponent drop of the quotient parameter, pair that vector with a compact-finite test vector having nonzero leading block coefficient. Transfer the resulting coefficient to the subquotient presentation.
+
+The normalized coefficient for the quotient parameter converges to its nonzero leading block coefficient along the positive block diagonal. In the subquotient presentation the normalized coefficient is bounded by an arbitrarily small extra power of the scale. Equality of the unnormalized coefficients bounds the inverse-character growth power for the quotient parameter by the corresponding power for the subquotient presentation. After cancellation of the common normalization, the resulting inequality compares lower-tail sums. Equality of the totals gives the prefix inequality at the cut. The prefix-sum concavity lemma extends the inequalities to all positions.

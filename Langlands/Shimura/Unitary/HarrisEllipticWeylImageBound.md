@@ -1,0 +1,7 @@
+# Weyl image inequality for the Harris elliptic Cartan
+
+A point of the elliptic Cartan is given by the diagonal phases at each real place. The angular parameters are restricted to the open interval \((-2\pi,2\pi)\), and the characteristic polynomial is required to be separable at every place. The resulting parameter domain is open because each Weyl discriminant is continuous and detects separability over \(\mathbb C\).
+
+For each choice of row pivots, augment the conjugation map with the phases of those entries of the conjugator. The pivot domain is open, and the phase coordinates change by addition under small left rotations by the elliptic Cartan. The imaginary diagonal Lie generators commute with the Cartan and, by the regular centralizer dimension, give its full tangent space. The weighted Haar image inequality therefore applies to each pivot domain with the product of absolute placewise Weyl discriminants as the Jacobian factor.
+
+Every conjugate of a regular parameter point can be reached with any specified phase in the right-half-plane box. Left multiplication of the conjugator by the elliptic Cartan adjusts the pivots and preserves the conjugate. The finitely many augmented images thus cover the product of the elliptic conjugacy image and the phase box. Integrating a nonnegative measurable function of the conjugate and using the product measure bounds its Haar integral times the positive phase-box volume by the weighted source integral times the number of pivot choices.

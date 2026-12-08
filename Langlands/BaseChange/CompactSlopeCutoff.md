@@ -1,0 +1,9 @@
+# The equal-slope restriction of a test function
+
+Waldspurger uses the restriction to elements whose eigenvalues all have one valuation. The restriction interacts with parabolic constant terms because the characteristic polynomial of a block triangular matrix is the product of those of its diagonal blocks. [Waldspurger, *Sur les germes de Shalika pour les groupes linéaires*, §2.2, pp. 204–205](https://gdz.p.sub.uni-goettingen.de/download/pdf/PPN235181684_0284/LOG_0021.pdf)
+
+The module tests a slope by taking the `b`-th power and multiplying by a scalar `c`. `HasUnitRoots` requires integral coefficients and a unit constant coefficient. In a valuation-compatible diagonalization, extension of scalars preserves the criterion on coefficients. The characteristic polynomial of the rescaled power is then a product of the linear factors `X - C (c * x^b)` indexed by the diagonal entries `x`. The criterion for each factor is `v(c) * v(x)^b = 1`, which specifies a slope when `b` is positive. Conjugation preserves this cutoff because the scalar is central and the characteristic polynomial is conjugation invariant.
+
+For monic factors, Gauss's lemma descends integrality to each factor. The valuation of the product of their constant coefficients is one if and only if every factor has a unit constant coefficient, since all the factors are integral. Applied to the product over the Levi blocks, this gives the block criterion with the same scalar and exponent on every block. The constant characteristic coefficient is the determinant up to sign. Thus on the cutoff, `b * ord(det g) = a * n` when `ord(c) = -a`, with `n` the matrix size.
+
+Continuity of the finitely many characteristic coefficients and the clopen valuation conditions give a clopen cutoff, so `compactSlopeCutoff` restricts a Schwartz–Bruhat function while preserving local constancy and compact support.

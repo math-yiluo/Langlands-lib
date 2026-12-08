@@ -1,0 +1,7 @@
+# Positive traces from small compact correlations
+
+Let a Hausdorff second-countable topological group act strongly continuously by isometries on a nonzero complex Hilbert space. There is an identity neighborhood with the following property. Take a jointly continuous, compactly supported kernel on a Hausdorff parameter space times the group. Suppose one parameter slice is real and nonnegative, is strictly positive at the identity, and vanishes outside the chosen neighborhood. Use an s-finite Borel left Haar measure on the group and an s-finite Borel parameter measure finite on compact sets and positive on nonempty open sets. If a positive real multiple of the averaged autocorrelation integrates to a trace-class operator, its trace is positive real.
+
+The proof chooses a Hilbert basis vector and takes the neighborhood where the real part of its diagonal matrix coefficient is positive. Pairing this vector with the integrated slice against Haar measure gives a complex number with strictly positive real part, by continuity and Haar positivity on open sets. The corresponding kernel vector is therefore nonzero. After rescaling to obtain trace class for the unscaled average, `compactCorrelationTrace` gives a positive real trace. Linearity of the trace under scalar multiples finishes the proof.
+
+This is the small-support application of the compact correlation formula used to obtain nonzero archimedean factors in the trace comparison of Henniart–Herb, *Automorphic Induction for GL(n) (over Local Nonarchimedean Fields)*, §§8.9–8.10.

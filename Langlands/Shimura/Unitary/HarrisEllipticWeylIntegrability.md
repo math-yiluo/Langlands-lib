@@ -1,0 +1,7 @@
+# Weighted Haar integrability on the Harris elliptic conjugacy image
+
+Let the distinguished real place have signature \((m+1,1)\). Write \(H(g)\) for the squared Hilbert–Schmidt norm of its matrix and \(D(g)\) for the product of the absolute placewise Weyl discriminants. The regular elliptic conjugacy image of the bounded angular parameter family has finite Haar integral against \(H(g)^{-(m+1+\eta)/2}/\sqrt{D(g)}\) for every \(\eta>0\).
+
+The Weyl image inequality inserts \(D\) in the source integral. Conjugacy invariance and positivity on the regular locus reduce this to \(\sqrt D\) times the height integral on the conjugators. Haar disintegration gives the ball section followed by a compact factor. Compact conjugation preserves the Hilbert–Schmidt height, so the compact factor contributes its finite measure.
+
+At the distinguished place divide the diagonal phases by the phase on the negative line. This operation preserves the eigenvalue gap product and the height of every conjugate. The square root of the local discriminant is the product of the gaps among the positive-line phases and their gaps to the new negative-line phase \(1\). The ball orbital estimate bounds the height integral multiplied by these gaps uniformly in the regular parameters. At the other real places the diagonal phases have norm one, so each gap is at most two. The bounded angular parameter domain has finite volume, and the positive phase-box volume in the image inequality gives the claimed finite integral.

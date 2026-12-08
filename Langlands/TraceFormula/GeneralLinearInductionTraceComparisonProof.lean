@@ -354,27 +354,89 @@ attribute [local irreducible] normOneSubgroup rationalNormOneSubgroup twistedCen
   Global.AdelicGroupPoints.topologicalSpace haarQuotientL2IntegratedAction
   fullAEL2CuspidalIntegratedAction
 
+/-- The representatives of a geometric expansion at `v` are distinct rational conjugacy
+classes, regular elliptic at `v`, and cover every rational class whose orbit meets the nonzero
+set of `f`. The condition `E` supplies the expansion for the representatives. -/
+def GeneralLinearGeometricExpansionAt (K : Type u) [Field K] [NumberField K] (n : ℕ)
+    (v : Langlands.Global.FinitePlace K) (f : normOneSubgroup K GLₙ → ℂ)
+    (E : ∀ {a : ℕ}, (Fin a → rationalNormOneSubgroup K GLₙ) → Prop) : Prop :=
+  ∃ (a : ℕ) (r : Fin a → rationalNormOneSubgroup K GLₙ),
+    (∀ j k, IsTwistedConjugate (rationalNormOneSubgroup K GLₙ)
+      (MonoidHom.id (normOneSubgroup K GLₙ)) (r j : normOneSubgroup K GLₙ)
+      (r k : normOneSubgroup K GLₙ) → j = k) ∧
+    (∀ j, IsRegularElliptic (FiniteAdelicGL.localProjection K n v
+      (AdelicGL.finite K n (GeneralLinearGroupPoints.adelicHomeomorph K n
+        ((r j : normOneSubgroup K GLₙ) : AdelicGroupPoints K GLₙ))))) ∧
+    (∀ q ∈ rationalNormOneSubgroup K GLₙ,
+      (∃ x : normOneSubgroup K GLₙ, f (x⁻¹ * q * x) ≠ 0) →
+      ∃ j, IsTwistedConjugate (rationalNormOneSubgroup K GLₙ)
+        (MonoidHom.id (normOneSubgroup K GLₙ)) (r j : normOneSubgroup K GLₙ) q) ∧
+    E r
+
+set_option hygiene false in
+local notation "H₁" => normOneSubgroup L Hₘ
+
+set_option hygiene false in
+local notation "G₁" => normOneSubgroup K Gₘₗ
+
+set_option hygiene false in
+local notation "RH" => rationalNormOneSubgroup L Hₘ
+
+set_option hygiene false in
+local notation "RG" => rationalNormOneSubgroup K Gₘₗ
+
+/-- Comparison of ordinary and weighted geometric expansions for cyclic induction. It
+uses the local ellipticity of their representatives and the matching and vanishing
+conditions on the rational terms. -/
+def GeneralLinearInductionFromGeometricExpansionsStatement : Prop :=
+  ∀ (K : Type uK) [Field K] [NumberField K] (L : Type uL) [Field L] [NumberField L]
+    [Algebra K L] [FiniteDimensional K L] (σ : L ≃ₐ[K] L) (l : ℕ), IsCyclicAlgebra σ l →
+  ∀ (b : Module.Basis (Fin l) K L) (m : ℕ)
+    [(Measure.haar : Measure H₁).IsMulRightInvariant]
+    [(Measure.haar : Measure G₁).IsMulRightInvariant]
+    (w : Langlands.Global.FinitePlace L) (v : Langlands.Global.FinitePlace K)
+    (fOne : H₁ → ℂ) (φOne : G₁ → ℂ) (ωOne : G₁ →* Circle) (c tH tG : ℂ),
+    GeneralLinearGeometricExpansionAt L m w fOne (fun r =>
+      SimpleTraceGeometricExpansion RH (MonoidHom.id H₁) Measure.haar fOne tH r) →
+    GeneralLinearGeometricExpansionAt K (m * l) v φOne (fun q =>
+      SimpleWeightedGeometricExpansion RG ωOne Measure.haar φOne tG q) →
+    (∀ r ∈ RH, ∀ q ∈ RG, ∀ (r' : GeneralLinear m L) (q' y : GeneralLinear (m * l) K),
+      GeneralLinearGroupPoints.adelicHomeomorph L m (r : AdelicGroupPoints L Hₘ) =
+        AdelicGL.rational L m r' →
+      GeneralLinearGroupPoints.adelicHomeomorph K (m * l) (q : AdelicGroupPoints K Gₘₗ) =
+        AdelicGL.rational K (m * l) q' →
+      restrictionEmbedding b m r' * y = y * q' →
+      (IsRegularElliptic (FiniteAdelicGL.localProjection L m w
+          (AdelicGL.finite L m (AdelicGL.rational L m r'))) ∨
+        IsRegularElliptic (FiniteAdelicGL.localProjection K (m * l) v
+          (AdelicGL.finite K (m * l) (AdelicGL.rational K (m * l) q')))) →
+      ∀ (d : TwistedGeometricMeasures RH (MonoidHom.id H₁) r Measure.haar)
+        (e : TwistedGeometricMeasures RG (MonoidHom.id G₁) q Measure.haar),
+        d.term fOne = c * e.weightedTerm ωOne φOne) →
+    (∀ q ∈ RG, ∀ q' : GeneralLinear (m * l) K,
+      GeneralLinearGroupPoints.adelicHomeomorph K (m * l) (q : AdelicGroupPoints K Gₘₗ) =
+        AdelicGL.rational K (m * l) q' →
+      IsRegularElliptic (FiniteAdelicGL.localProjection K (m * l) v
+        (AdelicGL.finite K (m * l) (AdelicGL.rational K (m * l) q'))) →
+      (∀ (s : GeneralLinear m L) (y : GeneralLinear (m * l) K),
+        restrictionEmbedding b m s * y ≠ y * q') →
+      ∀ e : TwistedGeometricMeasures RG (MonoidHom.id G₁) q Measure.haar,
+        e.weightedTerm ωOne φOne = 0) →
+    (∀ r ∈ RH, ∀ r' : GeneralLinear m L,
+      GeneralLinearGroupPoints.adelicHomeomorph L m (r : AdelicGroupPoints L Hₘ) =
+        AdelicGL.rational L m r' →
+      ¬ IsRegularSemisimple (restrictionEmbedding b m r') →
+      ∀ x : H₁, fOne (x⁻¹ * r * x) = 0) →
+    tH = (l : ℂ) * c * tG
+
 set_option maxRecDepth 4000 in
 set_option maxHeartbeats 400000 in
-/-- The comparison of the weighted simple trace formula for `GL_{ml}` over `K` with the simple
-trace formula for `GL_m` over `L`: `tr R_H(f) = l · c · tr (R_G(φ) ∘ M)`. -/
-theorem generalLinearInductionTraceComparison :
-    GeneralLinearInductionTraceComparisonStatement.{uK, uL} := by
-  intro K _ _ L _ _ _ _ σ l hσ b m hPDL hPDK hH TH iH hiH _ IH _ eH hcH _
-    hG TG iG hiG _ IG _ eG hcG _ μH μG ω hωc hω1 ωQ hωQ M hM
-    f₁ f₂ hf₁ hf₂ hfP f w hfEll φ₁ φ₂ hφ₁ hφ₂ hφP φ v hφEll fOne φOne ωOne c
-    hMatch hOff hZero
-  dsimp only [μH] at hf₁ hf₂
-  dsimp only [μG] at hφ₁ hφ₂
-  obtain ⟨hf, hClassH, mH, r, hrD, hrReg, hrC, hrSum⟩ :=
-    generalLinearSimpleTraceFormula L m hPDL hH TH iH hiH IH eH hcH f₁ f₂
-      (by with_reducible exact hf₁) (by with_reducible exact hf₂) (fun P x y => hfP P x y) w
-      (by with_reducible exact hfEll)
-  obtain ⟨hφ, hClassG, mG, q, hqD, hqReg, hqC, hqSum⟩ :=
-    generalLinearSimpleWeightedTraceFormula K (m * l) hPDK hG TG iG hiG IG eG hcG ω hωc hω1
-      ωQ hωQ M hM φ₁ φ₂ (by with_reducible exact hφ₁) (by with_reducible exact hφ₂)
-      (fun P x y => hφP P x y) v (by with_reducible exact hφEll)
-  refine ⟨hf, hφ, hClassH, hClassG, ?_⟩
+theorem generalLinearInductionFromGeometricExpansions :
+    GeneralLinearInductionFromGeometricExpansionsStatement.{uK, uL} := by
+  intro K _ _ L _ _ _ _ σ l hσ b m _ _ w v fOne φOne ωOne c tH tG
+    hH hG hMatch hOff hZero
+  obtain ⟨mH, r, hrD, hrReg, hrC, hrSum⟩ := hH
+  obtain ⟨mG, q, hqD, hqReg, hqC, hqSum⟩ := hG
   -- matrix coordinates of the representatives
   have hrCoord (j : Fin mH) : ∃ a : GeneralLinear m L,
       GeneralLinearGroupPoints.adelicHomeomorph L m
@@ -411,17 +473,8 @@ theorem generalLinearInductionTraceComparison :
       (isRegularSemisimple_of_localProjection_rational K (m * l) v (qc k) (hqEll k))
   let dH := fun j => (hdH j).some
   let dG := fun k => (hdG k).some
-  have hBlockH : SimpleTraceGeometricExpansion (rationalNormOneSubgroup L Hₘ)
-      (MonoidHom.id (normOneSubgroup L Hₘ)) Measure.haar fOne
-      (operatorTrace (haarQuotientL2IntegratedAction L Hₘ TH iH hiH IH eH hcH μH f hf)) r :=
-    hrSum
-  have hBlockG : SimpleWeightedGeometricExpansion (rationalNormOneSubgroup K Gₘₗ) ωOne
-      Measure.haar φOne
-      (operatorTrace ((haarQuotientL2IntegratedAction K Gₘₗ TG iG hiG IG eG hcG μG φ hφ).comp M))
-      q :=
-    hqSum
-  rw [(bundledGeometricTraceSum _ _ _ _ _ r hBlockH dH).2,
-    bundledWeightedTraceSum _ _ _ _ _ q hBlockG dG]
+  rw [(bundledGeometricTraceSum _ _ _ _ _ r hrSum dH).2,
+    bundledWeightedTraceSum _ _ _ _ _ q hqSum dG]
   refine sum_eq_mul_sum_of_pairing (fun j => (dH j).term fOne)
     (fun k => (dG k).weightedTerm ωOne φOne) c l
     (fun j k => ∃ y : GeneralLinear (m * l) K, restrictionEmbedding b m (rc j) * y = y * qc k)
@@ -432,9 +485,8 @@ theorem generalLinearInductionTraceComparison :
     · obtain ⟨ρ, hρ⟩ := exists_rationalNormOne_gl (K := K) (n := m * l)
         (restrictionEmbedding b m (rc j))
       obtain ⟨e⟩ := nonempty_geometricMeasures_of_isRegularSemisimple _ hρ hreg
-      have h1 := term_eq_mul_weightedTerm _ _ _ _ _ _ fOne φOne ωOne c
-        (hMatch _ (r j).2 _ ρ.2 (rc j) _ 1 (hrc j) hρ (by rw [mul_one, one_mul])
-          (Or.inl (hrEll j))) (dH j) e
+      have h1 := hMatch _ (r j).2 _ ρ.2 (rc j) _ 1 (hrc j) hρ (by rw [mul_one, one_mul])
+        (Or.inl (hrEll j)) (dH j) e
       have h2 : e.weightedTerm ωOne φOne ≠ 0 := fun h0 => hj (by
         rw [h1, h0, mul_zero])
       obtain ⟨x, hx⟩ := e.exists_ne_zero_of_weightedTerm_ne_zero ωOne φOne h2
@@ -456,9 +508,8 @@ theorem generalLinearInductionTraceComparison :
     group
   · -- related terms match
     rintro j k ⟨y, hy⟩
-    exact term_eq_mul_weightedTerm _ _ _ _ _ _ fOne φOne ωOne c
-      (hMatch _ (r j).2 _ (q k).2 (rc j) (qc k) y (hrc j) (hqc k) hy (Or.inl (hrEll j)))
-      (dH j) (dG k)
+    exact hMatch _ (r j).2 _ (q k).2 (rc j) (qc k) y (hrc j) (hqc k) hy
+      (Or.inl (hrEll j)) (dH j) (dG k)
   · -- a representative of `G` with nonzero term is related to exactly `l` representatives
     intro k hk
     have hQ : IsRegularElliptic (qc k) :=
@@ -467,8 +518,7 @@ theorem generalLinearInductionTraceComparison :
         restrictionEmbedding b m s * y = y * qc k := by
       by_contra hne
       push Not at hne
-      exact right_ne_zero_of_mul hk (weightedTerm_eq_zero _ _ _ φOne ωOne
-        (hOff _ (q k).2 (qc k) (hqc k) (hqEll k) hne) (dG k))
+      exact right_ne_zero_of_mul hk (hOff _ (q k).2 (qc k) (hqc k) (hqEll k) hne (dG k))
     obtain ⟨s₀, y₀, h₀⟩ := hex
     refine card_filter_restrictionEmbedding_conj hσ b rc ?_ hQ ?_ h₀
     · intro j j' z hz
@@ -484,8 +534,8 @@ theorem generalLinearInductionTraceComparison :
       obtain ⟨ρ, hρ⟩ := exists_rationalNormOne_gl (K := L) (n := m) s
       obtain ⟨e⟩ := nonempty_geometricMeasures_of_isRegularSemisimple _ hρ
         (isRegularSemisimple_of_restrictionEmbedding hσ b hsreg)
-      have h1 := term_eq_mul_weightedTerm _ _ _ _ _ _ fOne φOne ωOne c
-        (hMatch _ ρ.2 _ (q k).2 s (qc k) y hρ (hqc k) hy (Or.inr (hqEll k))) e (dG k)
+      have h1 := hMatch _ ρ.2 _ (q k).2 s (qc k) y hρ (hqc k) hy
+        (Or.inr (hqEll k)) e (dG k)
       have h2 : e.term fOne ≠ 0 := by
         rw [h1]
         exact hk
@@ -493,5 +543,34 @@ theorem generalLinearInductionTraceComparison :
       obtain ⟨j, hj⟩ := hrC _ ρ.2 ⟨x, hx⟩
       obtain ⟨z, hz⟩ := exists_conj_coordinates_of_isTwistedConjugate (hrc j) hρ hj
       exact ⟨j, z, hz⟩
+
+set_option maxRecDepth 4000 in
+set_option maxHeartbeats 400000 in
+/-- The comparison of the weighted simple trace formula for `GL_{ml}` over `K` with the simple
+trace formula for `GL_m` over `L`: `tr R_H(f) = l · c · tr (R_G(φ) ∘ M)`. -/
+theorem generalLinearInductionTraceComparison :
+    GeneralLinearInductionTraceComparisonStatement.{uK, uL} := by
+  intro K _ _ L _ _ _ _ σ l hσ b m hPDL hPDK hH TH iH hiH _ IH _ eH hcH _
+    hG TG iG hiG _ IG _ eG hcG _ μH μG ω hωc hω1 ωQ hωQ M hM
+    f₁ f₂ hf₁ hf₂ hfP f w hfEll φ₁ φ₂ hφ₁ hφ₂ hφP φ v hφEll fOne φOne ωOne c
+    hMatch hOff hZero
+  dsimp only [μH] at hf₁ hf₂
+  dsimp only [μG] at hφ₁ hφ₂
+  obtain ⟨hf, hClassH, mH, r, hrD, hrReg, hrC, hrSum⟩ :=
+    generalLinearSimpleTraceFormula L m hPDL hH TH iH hiH IH eH hcH f₁ f₂
+      (by with_reducible exact hf₁) (by with_reducible exact hf₂) (fun P x y => hfP P x y) w
+      (by with_reducible exact hfEll)
+  obtain ⟨hφ, hClassG, mG, q, hqD, hqReg, hqC, hqSum⟩ :=
+    generalLinearSimpleWeightedTraceFormula K (m * l) hPDK hG TG iG hiG IG eG hcG ω hωc hω1
+      ωQ hωQ M hM φ₁ φ₂ (by with_reducible exact hφ₁) (by with_reducible exact hφ₂)
+      (fun P x y => hφP P x y) v (by with_reducible exact hφEll)
+  refine ⟨hf, hφ, hClassH, hClassG,
+    generalLinearInductionFromGeometricExpansions K L σ l hσ b m w v fOne φOne ωOne c _ _
+      ⟨mH, r, hrD, hrReg, hrC, hrSum⟩ ⟨mG, q, hqD, hqReg, hqC, hqSum⟩ ?_ ?_ hZero⟩
+  · intro r hr q hq r' q' y hr' hq' hy hell d e
+    exact term_eq_mul_weightedTerm _ _ _ _ _ _ fOne φOne ωOne c
+      (hMatch r hr q hq r' q' y hr' hq' hy hell) d e
+  · intro q hq q' hq' hell hnone d
+    exact weightedTerm_eq_zero _ _ _ φOne ωOne (hOff q hq q' hq' hell hnone) d
 
 end Langlands.TraceFormula

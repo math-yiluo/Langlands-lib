@@ -1,0 +1,7 @@
+# The integral Harris towers over a place trait
+
+Given integral representability at small tame levels, choose a representing scheme at each level. The representing isomorphisms induce a tower whose maps are the actual integral moduli maps. `cmIntegralTraitTower` pulls this tower back to the place trait, using the CM conjugation that reconciles the prime-local and rational determinant conventions. These moduli problems follow Kottwitz, *Points on some Shimura varieties over finite fields*, §5, pp. 389–392.
+
+The smoothness assertion gives smooth trait models. The properness assertion gives proper models in the division case. The finite étale assertion for tame level maps gives finite étale morphisms of the models by the pullback square of the corresponding level map. The definitions and theorems use these assertions as inputs.
+
+With the generic moduli comparison, the relative dual properties and rational representability, `cmIntegralTraitGenericTowerComparison` identifies the generic fibres with the rational Harris tower at the given hyperspecial product levels. It composes the base-change comparison of the trait with the comparison of representing schemes on the admissible generic bases. The generic inclusion comes from the inverse of this comparison followed by the pullback projection. The inclusion square is a pullback and the inclusions are natural in all tame transporter arrows.

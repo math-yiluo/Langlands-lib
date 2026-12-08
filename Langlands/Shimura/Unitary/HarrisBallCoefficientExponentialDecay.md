@@ -1,6 +1,6 @@
 # Strict decay of square-integrable Harris radial coefficients
 
-Put \(m=r+1\), where the distinguished group has signature \((r+1,1)\). The coefficient \(f_{x,y}(t)\) on the boost curve has radial measure with density asymptotic to a positive multiple of \(e^{2mt}\). By the radial measure comparison, each square-integrable coefficient therefore gives a function \(w_{x,y}(t)=e^{mt}f_{x,y}(t)\) in \(L^2(1,\infty)\).
+Put \(m=r+1\), where the distinguished group has signature \((r+1,1)\). The group action \(U\) preserves the inner product, and `HarrisUnitaryDifferentiates U j π` identifies its derivatives along real exponentials with the given Lie action through \(j\). The coefficient \(f_{x,y}(t)\) on the boost curve has radial measure with density asymptotic to a positive multiple of \(e^{2mt}\). By the radial measure comparison, each square-integrable coefficient therefore gives a function \(w_{x,y}(t)=e^{mt}f_{x,y}(t)\) in \(L^2(1,\infty)\).
 
 The boost derivative gives \(w'_{x,y}=m w_{x,y}-w_{Ax,y}\), where \(A\) is the action of the split infinitesimal generator. The derivative is also square integrable, so `exists_norm_le_of_memLp_two_of_hasDerivAt` makes every normalized coefficient bounded. When a positive Witt matrix unit acts on \(x\), `harrisBallCoefficient_witt_single` replaces the coefficient by one with a new second vector and a factor \(e^{-kt}\), where its positive integral degree \(k\) is at least one. Linear combinations give decay at rate one on the positive coinvariant kernel.
 

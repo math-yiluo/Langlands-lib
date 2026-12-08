@@ -1,0 +1,7 @@
+# Local coordinates for the left split Cartan action
+
+At the distinguished place use homogeneous Siegel rows for the conjugator matrix. The last row is the difference of the last and first signature rows. Left split Cartan multiplication rotates this row by the common phase and scales it by the positive real factor \(e^{-t}\) for split parameter \(t\). The other phase rows rotate by their corresponding angles. Away from the distinguished place use the ordinary matrix rows.
+
+The last entry of the distinguished difference row is nonzero by the negative norm of the last column. Half the negative logarithm of its squared modulus is the logarithmic height of the image of the origin in the Siegel domain. The fractional column formula and the signature identity for the last column give this equality. Left multiplication by a split Cartan point adds its split parameter to this logarithmic height.
+
+At each phase row choose one pivot entry with positive real part and use its argument. These conditions define open pivot domains. In the Cayley coordinates the phase and logarithmic height are differentiable, and sufficiently small left Cartan translations add their parameters to the coordinates. Every conjugator can be translated to prescribed gauge coordinates in the box consisting of the unit split interval and the right-half-plane phase intervals. The box is open and has positive volume.

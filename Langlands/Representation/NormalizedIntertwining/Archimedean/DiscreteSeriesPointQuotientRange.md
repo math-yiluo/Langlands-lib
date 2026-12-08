@@ -1,0 +1,5 @@
+# Range containment from a neighborhood in the compact picture
+
+`MeromorphicFamily.range_le_of_eventually_range_le` extends containment of the numerator image from a neighborhood of one parameter to every parameter. It assumes that the comparison map is given on compact restrictions by one fixed linear map, and that the blocks of the target of the numerator are admissible.
+
+The compact restrictions of the comparison images form a fixed subspace. Changes of exponents preserve restrictions and identify this subspace at each parameter. For a fixed input restriction the finite chart expansion of the numerator makes every scalar linear functional of its class in the quotient by that subspace entire. Each of these functions vanishes near the chosen parameter. The density of the nonzero locus of a nonzero entire function forces all the functions to vanish identically. Linear functionals separate points of the quotient, so the numerator chart lies in the comparison subspace everywhere. Injectivity of compact restriction recovers the containment in the induced models.

@@ -1,0 +1,5 @@
+# Strict-cone nonvanishing for archimedean tempered blocks
+
+The trailing flag minors give compact multipliers that increase every complex inversion gap by at least the chosen integral step. Choosing a step that dominates the convergence threshold and the initial gaps allows the shifted-integral comparison to use a nonzero compact-finite vector in the absolutely convergent region. This proves nonvanishing at every regular complex normalized value with nonzero scalar normalizing denominator. On the strict inversion cone the local pair factors ensure this condition for all inducing parameter lists.
+
+The real and complex strict-cone theorems supply the strict part of the proof of [Mœglin–Waldspurger, §I.1 (2), pp. 607–609](https://www.numdam.org/item/ASENS_1989_4_22_4_605_0.pdf#page=3). To obtain the full closed-cone statement, the normalized cocycle supplies injectivity for permutations whose inverted differences have zero real part. The assembly uses unconditional real closed-cone holomorphy and the complex closed-cone holomorphy that follows from the complex principal-series Banach extension.

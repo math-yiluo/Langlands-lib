@@ -1,0 +1,5 @@
+# Central characters of Harris actions unitary on the norm-one group
+
+`centralCharacterOfUnitaryOnNormOne` gives the character of the full centre for an irreducible Hilbert action of the real similitude group with a prescribed character on the positive real scalars and an inner-product-preserving restriction to the subgroup \(|\nu|=1\). The theorem `centralCharacterOfUnitaryOnNormOne_spec` verifies the scalar action and the restriction to positive real scalars.
+
+The split-centre decomposition `scalarPoint_mul_normalized` writes every operator as a positive-scalar character value times a norm-one operator. A closed invariant subspace for the restriction is therefore invariant for the full group. Every central operator commutes with this irreducible unitary restriction, so `Langlands.Archimedean.exists_eq_scalar_of_unitary_commute` makes it scalar. The group law and invertibility make those scalars a character on the full centre. Evaluation at a nonzero vector shows that this character has the prescribed values on positive scalars.

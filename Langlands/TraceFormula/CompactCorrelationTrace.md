@@ -1,0 +1,7 @@
+# Positive traces from compact averages of autocorrelations
+
+Let a jointly continuous, compactly supported kernel be defined on a Hausdorff parameter space times a Hausdorff second-countable topological group. Use an s-finite Borel left Haar measure on the group and an s-finite Borel parameter measure finite on compact sets and positive on nonempty open sets. Average the autocorrelations in the group variable over the parameter. For a strongly continuous unitary action, the quadratic form of the integrated average is the integral of the squared norms of the vectors obtained by integrating the original kernels. If the integrated average is trace class and one original kernel detects a Hilbert basis vector, its trace is positive real.
+
+Compact support and finiteness of both measures on compact sets give integrability for the Fubini steps. Left invariance of Haar measure and preservation of the inner product identify the resulting two integrals with a squared norm. The family of integrated vectors is continuous and compactly supported. Nonvanishing at one parameter gives a positive integral for the corresponding diagonal coefficient by open positivity. All diagonal coefficients are nonnegative, so the trace-class basis formula gives a positive trace.
+
+The lemma is used with the Levi autocorrelation formula for archimedean cyclic induction tests. It supplies the Hilbert-space positivity needed for the nonzero fixed factors in the trace comparison of Henniart–Herb, *Automorphic Induction for GL(n) (over Local Nonarchimedean Fields)*, §§8.9–8.10.

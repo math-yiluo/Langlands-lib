@@ -1,0 +1,7 @@
+# Inversion inequalities for holomorphy of discrete series intertwiners
+
+`DiscreteSeriesInversionHalfPlaneStatement` gives holomorphy for complex discrete series when each real inversion difference exceeds \(-1\). Over the real field it gives the same implication from regularity for adjacent exchanges on that half-plane. Requiring the bound for every increasing pair implies the inversion condition, as in the regularity assertion of Proposition I.10 for discrete series. [Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §I.10, p. 639](https://www.numdam.org/articles/10.24033/asens.1595/)
+
+The proof uses induction on the inversion count. An adjacent descent gives the first factor, and every inversion of the remaining factor pulls back to an inversion of the original permutation. The parameter inequalities therefore pass to both factors. The identity permutation has an entire identity presentation.
+
+To compose two regular presentations, the proof first composes their underlying unnormalized presentations using the absolutely convergent integrals on a deep inversion region. Their product has a scalar-normalized presentation because its normalizing numerator is nonzero at zero for tempered parameters. The length-additive cleared cocycle identifies this presentation with the composition of the two regular presentations. The latter is regular at the chosen point since its denominator is the product of the original regular denominators. The complex adjacent theorem supplies the base estimates over \(\mathbb C\).

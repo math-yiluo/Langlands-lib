@@ -1,0 +1,5 @@
+# Local Lefschetz operators under refinement
+
+Consider two correspondence legs and a common refinement over the base scheme. If the refined coefficient map is the pullback of the original map with its inverse-image comparisons, the geometric coefficient maps satisfy the same relation. The proof uses the composition law for inverse-image squares on both legs.
+
+At a fixed geometric point of the refinement, the induced comparison of the point coefficient diagrams intertwines the local operators. This follows by composing the inverse images at the point, its image, and the two routes to the base. Taking sections, inverse limits, and coefficient-field scalars gives equality of the local traces. For a finite geometric torsor refining the correspondence, each original fixed point has a fibre of size the order of the deck group. When the refined fixed-point set is finite, summation multiplies the original sum by that order. The coefficient maps, local operators, traces and fixed-point sums also respect multiplication of the correspondence map by a natural number.

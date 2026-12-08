@@ -1,7 +1,8 @@
 # Weyl coordinates for a uniform shift of the inducing parameters
 
-Let \(z\) be a regular tuple of inducing parameters and let \(a\) be a
-permutation such that \(z\circ a^{-1}=\zeta z\). In the common space of
+Take \(b\in\mathbb C^\times\) and \(q=b^2\). Let \(z_i\in\mathbb C^\times\)
+be pairwise distinct with \(z_i\ne qz_j\) for \(i<j\), and let \(a\) be
+a permutation such that \(z\circ a^{-1}=\zeta z\). In the common space of
 compact evaluation coordinates, the normalized Weyl intertwiner from
 \(z\circ a^{-1}\) to \(z\) sends the sign-normalized vector \(e_w\) for
 \(z\) to \(e_{wa}\).

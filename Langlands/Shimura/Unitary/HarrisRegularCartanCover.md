@@ -1,0 +1,3 @@
+# The regular Cartan cover in signature \((r+1,1)\)
+
+Every placewise regular point in the product of unitary groups lies in the conjugacy image of the bounded elliptic angles or in the image of the split Cartan with positive real parameter and bounded angles. This follows from the signature-preserving eigenframes at the real places. At the positive definite places every eigenvalue has modulus one. At the distinguished place the off-circle eigenvalues, if present, form a pair \(\lambda,1/\overline{\lambda}\) with \(|\lambda|>1\). The split coordinates use \(\log|\lambda|\), the shared argument of the pair, and the arguments of the remaining eigenvalues. The product of the local frames supplies the conjugator.

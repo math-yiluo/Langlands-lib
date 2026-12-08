@@ -8,8 +8,9 @@ numerator on a smooth principal-series vector is
        +(1-a)\int\bigl(f(\dot s^{-1}n_{ij}(t)g)
                   -f(g)\phi(\dot s^{-1}n_{ij}(t))\bigr)\,dt .
 \]
-The integrand in parentheses is compactly supported. On any root ball
-containing that support, the spherical truncation identity rewrites
+The integrand in parentheses is compactly supported. On a root ball
+\(\varpi^{-n}\mathcal O\) with \(n\ge 0\) containing that support,
+the spherical truncation identity rewrites
 \(Nf(g)\) as the truncated integral of \(f\), multiplied by \(1-a\),
 plus \(M(1-q^{-1})a^{n+1}f(g)\).
 

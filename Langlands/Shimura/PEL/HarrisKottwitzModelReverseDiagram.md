@@ -1,0 +1,5 @@
+# Weighted reverse maps of the full Harris coefficient diagrams
+
+Take an inclusion of small Harris levels and an admissible scaling exponent \(e\) for its lattice map at the rational coefficient prime \(\ell\). Suppose the two levels have smooth proper trait models with finite locally constant coefficient stages and the prescribed generic comparisons. The morphism of trait models must restrict to the inclusion on their generic fibres.
+
+At each exponent, the arithmetic forward and reverse maps of the inclusion compose to \(\ell^e\) in both orders. The inverse-image comparison carries these identities to the generic restrictions of the model maps. Each identity then holds on the trait model by faithfulness of generic restriction on maps into the finite locally constant target stage. The forward model maps form a natural transformation. Multiplying the model reverse maps by \(\ell^e\) makes them a natural transformation as well, using the two scalar composite identities. This weight can be included in the normalization of the cohomology operator after passing to the coefficient field.

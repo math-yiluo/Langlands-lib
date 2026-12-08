@@ -1,0 +1,7 @@
+# Small archimedean convolution squares and their constant terms
+
+Work over an `RCLike` field with a compact subgroup of the ambient general linear group. Use s-finite Borel Haar measures on the ambient group, the Levi, the radical and the compact subgroup. Assume the ambient measure is invariant under inversion and right translation and equals the pushforward of the product measure by compact, radical, Levi multiplication, scaled by `c > 0`. Given a smooth compact test `α`, the theorem produces its smooth convolution square. The normalized parabolic constant term is smooth on the invertible block tuples and is `c` times the compact average of the autocorrelations of the normalized Levi radical kernel of `α`.
+
+The square is the convolution of the conjugate inverse of `α` with `α`. Inversion invariance gives its autocorrelation formula. Fubini over the radical and compact parameters gives the result from `archimedeanParabolicCorrelation`. A separate lemma chooses `α` so the normalized radical kernel at the two identity compact parameters is nonnegative, positive at the Levi identity and vanishes outside any prescribed Levi identity neighborhood. It uses the closed parabolic embedding to choose the support of the ambient bump and positivity of radical Haar measure on open sets.
+
+These are archimedean test constructions for the cyclic induction matching and nonvanishing steps in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Nonarchimedean Fields)*, §§7.7 and 8.9–8.10.

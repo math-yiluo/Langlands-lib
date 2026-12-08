@@ -1,7 +1,8 @@
 # Simple Hecke action in the sign-normalized Weyl eigenbasis
 
-Let \(e_w\) be the joint torus eigenbasis at distinct parameters \(z_i\)
-such that \(z_i\ne qz_j\) for \(i<j\), with \(q=b^2\).
+Take \(b\in\mathbb C^\times\) and \(q=b^2\) with \(q\ne 1,-1\).
+Let \(e_w\) be the joint torus eigenbasis at pairwise distinct
+parameters \(z_i\in\mathbb C^\times\) with \(z_i\ne qz_j\) for \(i<j\).
 For \(s=(i,j)\) adjacent, put \(u=z_{w^{-1}i}\) and \(v=z_{w^{-1}j}\).
 The matrix of the left simple coordinate operator sends \(e_w\) to
 \[

@@ -3926,9 +3926,13 @@ consumer of §5.12 from it.
 - D13.1 `weylDiscriminantCoefficients`, `weylDiscriminant`, `IsRegular`, `regularSet` —
   `Regular`. For `g ∈ G` write `det((t + 1) − Ad g)` on `𝔤` as `Σ_j D_j(g) t^j`, and
   let `ℓ` be the least `j` for which `D_j` does not vanish identically on `G⁰`. Then
-  `weylDiscriminant g = D_ℓ(g)` and `g` is regular if `D_ℓ(g) ≠ 0`. Inputs: D1.1,
-  D1.3, D1.7 (`adjoint`), Mathlib `Polynomial`, `LinearMap.det`. Source: Knapp 1986,
-  §V.4, p. 130 (the definition), and Theorem 5.22, pp. 130–131 (the regular set).
+  `weylDiscriminant g = D_ℓ(g)` and `g` is regular if `D_ℓ(g) ≠ 0`. On `G⁰` this
+  index is the rank of `𝔤_ℂ`. On other components coefficients below that index can
+  be nonzero. Inputs: D1.1, D1.3, D1.7 (`adjoint`), Mathlib `Polynomial`,
+  `LinearMap.charpoly`. Sources: Wallach 1988, §2.4.4, p. 63 (the shifted polynomial
+  and the rank coefficient in the inner-type setting), and Knapp 1986, §V.4,
+  pp. 130–131 (the connected-case multiplicity criterion and Theorem 5.22 on Cartan
+  subgroups).
   Instances: for `GL_n` and `GU`, `g` is regular exactly when its eigenvalues (at each
   real place) are distinct, the Library's `IsRegularSemisimple` (module
   `Langlands.Shimura.PEL.HarrisPseudoCoefficientStableOrbitalReduction`) for `GU`.

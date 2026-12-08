@@ -1,0 +1,7 @@
+# The full coefficient system on the integral Harris models
+
+Use the conjugated trait models of the prime-local Harris moduli tower, with smooth representability, finite étale level maps and properness in the division case. The generic comparison identifies the same models with the original rational tower. Fix a coefficient prime away from the trait prime.
+
+Each original rational coefficient cover is the normal cover at the kernel of a torsion lattice action. The kernel level is still a product with the fixed hyperspecial factor at the trait prime. The integral normal tame cover therefore extends the exact rational coefficient cover, together with the deck action. The associated sheaf of the lattice reduction gives a finite locally constant model stage with the intended generic restriction and annihilator. The annihilator is a power of the rational coefficient prime and hence is prime to the residue characteristic of the trait.
+
+The coefficient transitions extend by uniqueness on the generic fibre of the smooth model. This constructs `cmIntegralTraitCoefficientModel`, including the comparison of the entire inverse system with the original Harris coefficients. The coefficient sheaves and the correspondence maps can thus be considered on the same integral moduli tower. The lattice-reduction construction follows the coefficient conventions of Harris and Taylor, *The Geometry and Cohomology of Some Simple Shimura Varieties*, §III.2, pp. 94–96.

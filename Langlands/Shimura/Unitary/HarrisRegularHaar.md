@@ -1,0 +1,5 @@
+# The placewise regular Harris unitary set is Haar-conull
+
+In the multiplier-one group with one negative line at the distinguished place and definite signatures at the other places, the locus where some matrix characteristic polynomial has repeated roots has measure zero for every Haar measure. This includes matrices of size one.
+
+The proof uses the real coefficient at degree \(|I|n\) in the characteristic polynomial of the adjoint action minus the identity. Complexifying the Lie model identifies this polynomial with the product of the corresponding polynomials of the real places' complex matrix adjoint maps. Upper triangularization exhibits a factor \(X^n\) at every place, so the coefficient at the combined degree is the product of the matrix Weyl discriminants. A diagonal elliptic element with distinct arguments has nonzero coefficient. The adjoint coefficient is a continuous finite-dimensional matrix coefficient, to which the Haar zero-set theorem applies on the connected multiplier-one group.

@@ -1,0 +1,5 @@
+# Adjacent inversion denominators for real discrete series
+
+`discreteSeriesAdjacentRootPresentation_real` proves `RealDiscreteSeriesAdjacentRootPresentationStatement`. Every adjacent swap of irreducible admissible discrete series blocks over \(\mathbb R\) admits a normalized presentation with an entire denominator in the difference of the exchanged parameters. This supplies a meromorphic presentation input to the segment argument of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.8, printed pp. 633–635, using the inversion normalization of §I.1, printed p. 607.
+
+The discrete-series hypothesis supplies a single real parameter block at each position. The real transfer theorem gives an unnormalized presentation for the self-dual measure with the entire character-crossing denominator of the two exchanged blocks. Each discrete parameter block has real exponent zero. Consequently the numerator of the normalizing factor is nonzero at the origin. The scalar normalization lemma then produces a normalized presentation and retains the dependence of its denominator on the exchanged difference.

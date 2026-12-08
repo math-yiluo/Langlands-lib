@@ -52,7 +52,8 @@ private theorem pairBlocks_parameters (d e : ComplexCharacterData)
       cases hb
       exact he)
 
-private theorem pairBlocks_carrier (d e : ComplexCharacterData) (t : Fin 2 → ℂ) :
+/-- The two-block induction is the standard module of the two moved characters. -/
+theorem realInducedPairBlocks_carrier (d e : ComplexCharacterData) (t : Fin 2 → ℂ) :
     inducedKFinite (realInducedPairBlocks d e) t =
       KF 4 (source (moved d (t 0)) (moved e (t 1))) := by
   rw [realInducedPairBlocks, inducedKFinite_realStandardSingletonBlocks (hx := fun i => by fin_cases i <;> rfl)]
@@ -138,13 +139,19 @@ private theorem differentiable_pair_inducingCharacter
   · exact fun t => inducingCharacter_ne_zero (permutedParameter σ₂ t) m
 
 set_option maxHeartbeats 1300000 in
-/-- For the actual two-block standard model, the convergent integral yields a regular
-normalized presentation at every point with nonnegative real relative exponent. -/
-theorem realInducedPairBlocks_normalizedHolomorphicAt
+/-- On compact group points the value of the continued normalized swap is a
+nonzero scalar times the reduced four-crossing numerator. -/
+theorem realInducedPairBlocks_exists_value_with_compact_formula
     (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ) (d e : ComplexCharacterData)
     (hd : 0 < d.weight) (he : 0 < e.weight) (s : Fin 2 → ℂ)
     (hs : 0 ≤ (d.exponent - e.exponent + (s 0 - s 1)).re) :
-    IsNormalizedHolomorphicAt realParameterSystem a σ₂ (realInducedPairBlocks d e) s := by
+    ∃ A : InducedMap (realInducedPairBlocks d e) s
+        (permutedBlocks σ₂ (realInducedPairBlocks d e)) (permutedParameter σ₂ s),
+      IsNormalizedValue realParameterSystem a σ₂ (realInducedPairBlocks d e) s A ∧
+      ∃ c : ℂ, c ≠ 0 ∧ ∀ (f : inducedKFinite (realInducedPairBlocks d e) s)
+        (k : unitaryCompact ℝ 4),
+        (A.1 f).val k.val = c * realInducedPairReducedNumerator (moved d (s 0)) (moved e (s 1))
+          ⟨f.val, realInducedPairBlocks_carrier d e s ▸ f.2⟩ k.val 0 := by
   let π := realInducedPairBlocks d e
   let μ := realParameterSystem.selfDualMeasure a
   let D := moved d (s 0)
@@ -203,84 +210,151 @@ theorem realInducedPairBlocks_normalizedHolomorphicAt
       ((realPairLFactor [.induced d] [realParameterSystem.dual (.induced e)]).denominator (1 + (t 0 - t 1))),
       realInducedPairCoarseGammaRatio_mul_shift]
   let b (t : Fin 2 → ℂ) := den t * (p t * ε t) * (U.den t)⁻¹
-  apply normalizedHolomorphicAt_of_compactChartContinuation (pairBlocks_parameters d e hd he) hU
-    (fun i => (pairBlocks_admissible d e (σ₂⁻¹ i)).2) (realPairEpsilon_differentiable a)
-    hC hCne hdend hden₀ (b := b)
-  swap
-  · intro t ht
+  have hb (t : Fin 2 → ℂ) (ht : t ∈ C) :
+      (normalizingNumerator realParameterSystem σ₂ ds t * U.den t) * b t =
+        den t * normalizingDenominator realParameterSystem σ₂ ds a t := by
     have htU : U.den t ≠ 0 := (hright t ht).1
     change (normalizingNumerator realParameterSystem σ₂ ds t * U.den t) * b t =
       den t * normalizingDenominator realParameterSystem σ₂ ds a t
     rw [← hnorm t]
     dsimp [b]
     field_simp [htU]
-  intro f k m
-  let f₀ := changeExponents B₂ π 0 s f
-  let fs : KF 4 (source D E) := ⟨f₀.val, pairBlocks_carrier d e s ▸ f₀.2⟩
-  let g := (permutedShape B₂ σ₂).leviEmbedding ℝ m * k.val
-  obtain ⟨aa, u, κ, hκ, hg⟩ := PrincipalSeries.exists_diagonalUnits_mul_upperUnipotent_mul_unitaryCompact g
-  let γ (t : Fin 2 → ℂ) :=
+  let fs (f : inducedKFinite π 0) : KF 4 (source D E) :=
+    let f₀ := changeExponents B₂ π 0 s f
+    ⟨f₀.val, realInducedPairBlocks_carrier d e s ▸ f₀.2⟩
+  let γ (m : (permutedShape B₂ σ₂).Levi ℝ) (t : Fin 2 → ℂ) :=
     (inducingCharacter (permutedShape B₂ σ₂) (permutedParameter σ₂ t) m)⁻¹
-  let χ (t : Fin 2 → ℂ) := principalSeriesCharacter ℝ 4
+  let χ (aa : Fin 4 → ℝˣ) (t : Fin 2 → ℂ) := principalSeriesCharacter ℝ 4
     (realPositionCharacter (expanded (moved e (t 1)) (moved d (t 0)))) aa
   let HaarPhase := realInducedPairHaarPhase μ D E
-  let G (t : Fin 2 → ℂ) := γ t * χ t * ε t * HaarPhase *
-    realInducedPairReducedNumerator D E fs κ (z t)
-  refine ⟨G, ?_, fun t ht => ?_⟩
-  · exact ((((differentiable_pair_inducingCharacter m).mul (differentiated_pair_targetCharacter d e aa)).mul
-      hεd).mul_const HaarPhase).mul ((realInducedPairReducedNumerator_differentiable D E fs κ).comp hzd)
-  change Fin 2 → ℂ at t
-  let ft := changeExponents B₂ π 0 t f
-  let f' : KF 4 (source (moved d (t 0)) (moved e (t 1))) :=
-    ⟨ft.val, pairBlocks_carrier d e t ▸ ft.2⟩
-  have hflat : Set.EqOn f'.val fs.val (unitaryCompact ℝ 4) := by
-    intro j hj
-    have hh := congrFun (congrFun (compactRestriction_changeExponents B₂ π 0 t f) ⟨j, hj⟩) 1
-    have hh₀ := congrFun (congrFun (compactRestriction_changeExponents B₂ π 0 s f) ⟨j, hj⟩) 1
-    simpa [f', fs, ft, f₀, compactRestriction, slice, PrincipalSeries.inducingCharacter_one]
-      using hh.trans hh₀.symm
-  have hconv : 0 < ((chB (moved d (t 0))).exponent - (chA (moved e (t 1))).exponent).re := by
-    have h := (le_max_right (s 0 - s 1).re _).trans_lt ((le_max_right c _).trans_lt ht.1)
-    simp only [chB_exponent, chA_exponent, moved_exponent, moved_weight, Complex.sub_re,
-      Complex.add_re, Complex.div_ofNat_re, Complex.natCast_re] at h ⊢
-    linarith
-  have hz : z t ≠ 0 := by
-    intro hz₀
-    have h := congrArg Complex.re hz₀
-    have hslt := (le_max_left (s 0 - s 1).re _).trans_lt ((le_max_right c _).trans_lt ht.1)
-    simp [z] at h
-    simp only [Complex.sub_re] at hslt
-    linarith
-  have hgap : (moved d (t 0)).exponent - (moved e (t 1)).exponent = D.exponent - E.exponent + z t := by
-    simp only [D, E, z, moved_exponent]
-    ring
-  have hgeneric : IsGenericShift D E (z t) := genericShift_of_im_ne D E (by
-    rw [← hgap]
-    have heq : d.exponent + t 0 - (e.exponent + t 1) = d.exponent - e.exponent + (t 0 - t 1) := by ring
-    simpa only [moved_exponent, heq] using ht.2)
-  let J (g' : Langlands.GeneralLinear 4 ℝ) :=
-    ∫ x : InversionCoordinates B₂ σ₂ → ℝ,
-      f'.val (inversionIntegralArgument (B := B₂) σ₂ x g') ∂(Measure.pi fun _ => μ.measure)
-  have hJ : J g = χ t * J κ := by
-    have hG := (rawMap (moved d (t 0)) (moved e (t 1)) f').2.1.1.2 aa u κ
-    change (rawMap (moved d (t 0)) (moved e (t 1)) f').val _ = χ t * _ at hG
-    unfold J
-    rw [real_inducedPair_integral_eq_rawMap μ _ _ hconv f' g,
-      real_inducedPair_integral_eq_rawMap μ _ _ hconv f' κ, hg, hG]
-    ring
-  have hred := real_inducedPair_reducedCoefficient_eq_integral μ hD hE hcenter
-    (by rfl : (moved d (t 0)).weight = D.weight) (by rfl : (moved e (t 1)).weight = E.weight)
-    hgap hconv hgeneric hz hflat κ hκ
-  have hred' : den t * p t * J κ = HaarPhase * realInducedPairReducedNumerator D E fs κ (z t) := hred
-  have hchart : (U.den t)⁻¹ * U.chartNumerator t (compactRestriction f) k m = γ t * J g := by
-    have h := congrFun (congrFun (U.compactRestriction_value t ft) k) m
-    have hint := ((hright t ht).2 ft g).2
-    change γ t * ((U.value t).1 ft).val g = (U.den t)⁻¹ * U.chartNumerator t (compactRestriction ft) k m at h
-    rw [compactRestriction_changeExponents] at h
-    rw [← h]
-    exact congrArg (fun w : ℂ => γ t * w) hint.symm
-  calc G t = γ t * χ t * ε t * (den t * p t * J κ) := by unfold G; rw [hred']; ring
-    _ = den t * (p t * ε t) * (γ t * J g) := by rw [hJ]; ring
-    _ = b t * U.chartNumerator t (compactRestriction f) k m := by rw [← hchart]; unfold b; ring
+  let G (f : inducedKFinite π 0) (m : (permutedShape B₂ σ₂).Levi ℝ) (aa : Fin 4 → ℝˣ)
+      (κ : Langlands.GeneralLinear 4 ℝ) (t : Fin 2 → ℂ) :=
+    γ m t * χ aa t * ε t * HaarPhase * realInducedPairReducedNumerator D E (fs f) κ (z t)
+  have hGd (f : inducedKFinite π 0) (m : (permutedShape B₂ σ₂).Levi ℝ)
+      (aa : Fin 4 → ℝˣ) (κ : Langlands.GeneralLinear 4 ℝ) :
+      Differentiable ℂ (G f m aa κ) :=
+    ((((differentiable_pair_inducingCharacter m).mul (differentiated_pair_targetCharacter d e aa)).mul
+      hεd).mul_const HaarPhase).mul ((realInducedPairReducedNumerator_differentiable D E (fs f) κ).comp hzd)
+  have hGC (f : inducedKFinite π 0) (k : unitaryCompact ℝ 4)
+      (m : (permutedShape B₂ σ₂).Levi ℝ) (aa : Fin 4 → ℝˣ) (u : upperUnipotent 4 ℝ)
+      (κ : Langlands.GeneralLinear 4 ℝ) (hκ : κ ∈ unitaryCompact ℝ 4)
+      (hg : (permutedShape B₂ σ₂).leviEmbedding ℝ m * k.val =
+        Iwasawa.diagonalUnits aa * u.val * κ) (t : Fin 2 → ℂ) (ht : t ∈ C) :
+      G f m aa κ t = b t * U.chartNumerator t (compactRestriction f) k m := by
+    let g := (permutedShape B₂ σ₂).leviEmbedding ℝ m * k.val
+    change g = _ at hg
+    let ft := changeExponents B₂ π 0 t f
+    let f' : KF 4 (source (moved d (t 0)) (moved e (t 1))) :=
+      ⟨ft.val, realInducedPairBlocks_carrier d e t ▸ ft.2⟩
+    have hflat : Set.EqOn f'.val (fs f).val (unitaryCompact ℝ 4) := by
+      intro j hj
+      have hh := congrFun (congrFun (compactRestriction_changeExponents B₂ π 0 t f) ⟨j, hj⟩) 1
+      have hh₀ := congrFun (congrFun (compactRestriction_changeExponents B₂ π 0 s f) ⟨j, hj⟩) 1
+      simpa [f', fs, ft, compactRestriction, slice, PrincipalSeries.inducingCharacter_one]
+        using hh.trans hh₀.symm
+    have hconv : 0 < ((chB (moved d (t 0))).exponent - (chA (moved e (t 1))).exponent).re := by
+      have h := (le_max_right (s 0 - s 1).re _).trans_lt ((le_max_right c _).trans_lt ht.1)
+      simp only [chB_exponent, chA_exponent, moved_exponent, moved_weight, Complex.sub_re,
+        Complex.add_re, Complex.div_ofNat_re, Complex.natCast_re] at h ⊢
+      linarith
+    have hz : z t ≠ 0 := by
+      intro hz₀
+      have h := congrArg Complex.re hz₀
+      have hslt := (le_max_left (s 0 - s 1).re _).trans_lt ((le_max_right c _).trans_lt ht.1)
+      simp [z] at h
+      simp only [Complex.sub_re] at hslt
+      linarith
+    have hgap : (moved d (t 0)).exponent - (moved e (t 1)).exponent = D.exponent - E.exponent + z t := by
+      simp only [D, E, z, moved_exponent]
+      ring
+    have hgeneric : IsGenericShift D E (z t) := genericShift_of_im_ne D E (by
+      rw [← hgap]
+      have heq : d.exponent + t 0 - (e.exponent + t 1) = d.exponent - e.exponent + (t 0 - t 1) := by ring
+      simpa only [moved_exponent, heq] using ht.2)
+    let J (g' : Langlands.GeneralLinear 4 ℝ) :=
+      ∫ x : InversionCoordinates B₂ σ₂ → ℝ,
+        f'.val (inversionIntegralArgument (B := B₂) σ₂ x g') ∂(Measure.pi fun _ => μ.measure)
+    have hJ : J g = χ aa t * J κ := by
+      have hG := (rawMap (moved d (t 0)) (moved e (t 1)) f').2.1.1.2 aa u κ
+      change (rawMap (moved d (t 0)) (moved e (t 1)) f').val _ = χ aa t * _ at hG
+      unfold J
+      rw [real_inducedPair_integral_eq_rawMap μ _ _ hconv f' g,
+        real_inducedPair_integral_eq_rawMap μ _ _ hconv f' κ, hg, hG]
+      ring
+    have hred := real_inducedPair_reducedCoefficient_eq_integral μ hD hE hcenter
+      (by rfl : (moved d (t 0)).weight = D.weight) (by rfl : (moved e (t 1)).weight = E.weight)
+      hgap hconv hgeneric hz hflat κ hκ
+    have hred' : den t * p t * J κ = HaarPhase * realInducedPairReducedNumerator D E (fs f) κ (z t) := hred
+    have hchart : (U.den t)⁻¹ * U.chartNumerator t (compactRestriction f) k m = γ m t * J g := by
+      have h := congrFun (congrFun (U.compactRestriction_value t ft) k) m
+      have hint := ((hright t ht).2 ft g).2
+      change γ m t * ((U.value t).1 ft).val g = (U.den t)⁻¹ * U.chartNumerator t (compactRestriction ft) k m at h
+      rw [compactRestriction_changeExponents] at h
+      rw [← h]
+      exact congrArg (fun w : ℂ => γ m t * w) hint.symm
+    calc G f m aa κ t = γ m t * χ aa t * ε t * (den t * p t * J κ) := by unfold G; rw [hred']; ring
+      _ = den t * (p t * ε t) * (γ m t * J g) := by rw [hJ]; ring
+      _ = b t * U.chartNumerator t (compactRestriction f) k m := by rw [← hchart]; unfold b; ring
+  have hcoef : U.HasEntireCompactContinuationOn C b := by
+    intro f k m
+    obtain ⟨aa, u, κ, hκ, hg⟩ :=
+      PrincipalSeries.exists_diagonalUnits_mul_upperUnipotent_mul_unitaryCompact
+        ((permutedShape B₂ σ₂).leviEmbedding ℝ m * k.val)
+    exact ⟨G f m aa κ, hGd f m aa κ, hGC f k m aa u κ hκ hg⟩
+  obtain ⟨P, hP, hPden, hPcoef⟩ :=
+    exists_normalizedPresentation_of_compactChartContinuation (pairBlocks_parameters d e hd he) hU
+      (fun i => (pairBlocks_admissible d e (σ₂⁻¹ i)).2) (realPairEpsilon_differentiable a)
+      hC hCne hdend hden₀ hcoef hb
+  have hPregular : P.IsRegularAt s := by rwa [MeromorphicFamily.IsRegularAt, hPden]
+  have hHaar : HaarPhase ≠ 0 := by
+    have hc : ((Measure.addHaarScalarFactor μ.measure (volume : Measure ℝ)) : ℂ) ≠ 0 := by
+      exact_mod_cast (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure μ.measure
+        (volume : Measure ℝ)).ne'
+    have hI : Complex.I ≠ 0 := Complex.I_ne_zero
+    unfold HaarPhase realInducedPairHaarPhase realCharacterSwapPhase
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hc (pow_ne_zero _ hI))
+      (mul_ne_zero hc (pow_ne_zero _ hI))) (mul_ne_zero hc (pow_ne_zero _ hI)))
+      (mul_ne_zero hc (pow_ne_zero _ hI))
+  have hε : ε s ≠ 0 := (realParameterSystem.pairEpsilon
+    (ds 0) ((ds 1).map realParameterSystem.dual) a (s 0 - s 1)).ne_zero
+  refine ⟨P.value s, ⟨P, hP, hPregular, rfl⟩, (den s)⁻¹ * ε s * HaarPhase,
+    mul_ne_zero (mul_ne_zero (inv_ne_zero hden₀) hε) hHaar, ?_⟩
+  intro f k
+  change inducedKFinite π s at f
+  let f₀ : inducedKFinite π 0 := changeExponents B₂ π s 0 f
+  have hf₀ : compactRestriction f₀ = compactRestriction f :=
+    compactRestriction_changeExponents B₂ π s 0 f
+  have hround : changeExponents B₂ π 0 s f₀ = f :=
+    compactRestriction_injective (π := π) s
+      ((compactRestriction_changeExponents B₂ π 0 s f₀).trans hf₀)
+  have hκ : (permutedShape B₂ σ₂).leviEmbedding ℝ 1 * k.val =
+      Iwasawa.diagonalUnits (1 : Fin 4 → ℝˣ) * (1 : upperUnipotent 4 ℝ).val * k.val := by
+    simp only [map_one, OneMemClass.coe_one, one_mul]
+  have hcoeff := hPcoef f₀ k 1 (G f₀ 1 1 k.val) (hGd f₀ 1 1 k.val)
+    (hGC f₀ k 1 1 1 k.val k.2 hκ) s
+  rw [hf₀] at hcoeff
+  have hval : (slice (permutedShape B₂ σ₂) (permutedParameter σ₂ s)
+      ((P.value s).1 f).val k.val) 1 =
+      (P.den s)⁻¹ * P.chartNumerator s (compactRestriction (π := π) (s := s) f) k 1 :=
+    congrFun (congrFun (P.compactRestriction_value s f) k) 1
+  have hvalG := hval.trans (congrArg (fun w : ℂ => (P.den s)⁻¹ * w) hcoeff)
+  have hγ : γ 1 s = 1 := by simp only [γ, PrincipalSeries.inducingCharacter_one, inv_one]
+  have hχ : χ 1 s = 1 := by
+    exact principalSeriesCharacter_one' 4 (fun i => RealLeviSlices.realPositionCharacter_one _ i)
+  have hz : z s = 0 := sub_self _
+  simp only [slice, map_one, one_mul, PrincipalSeries.inducingCharacter_one, inv_one,
+    G, hγ, hχ, hz, fs, hround, hPden] at hvalG
+  exact hvalG.trans (by ring)
+
+/-- For the actual two-block standard model, the convergent integral yields a regular
+normalized presentation at every point with nonnegative real relative exponent. -/
+theorem realInducedPairBlocks_normalizedHolomorphicAt
+    (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ) (d e : ComplexCharacterData)
+    (hd : 0 < d.weight) (he : 0 < e.weight) (s : Fin 2 → ℂ)
+    (hs : 0 ≤ (d.exponent - e.exponent + (s 0 - s 1)).re) :
+    IsNormalizedHolomorphicAt realParameterSystem a σ₂ (realInducedPairBlocks d e) s := by
+  obtain ⟨_, ⟨P, hP, hPs, _⟩, _⟩ :=
+    realInducedPairBlocks_exists_value_with_compact_formula hex a d e hd he s hs
+  exact ⟨P, hP, hPs⟩
 
 end Langlands.NormalizedIntertwining.Archimedean

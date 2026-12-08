@@ -1,10 +1,15 @@
 # Column-invariant vectors and the cyclic row shift
 
-The simple \(q\)-eigenvalue equation at a Weyl index \(w\) gives
+Take an injective parameter tuple on a finite index set over the
+coefficient field, a transposition \(s\) of distinct indices, and
+\(q+1\ne 0\). In Waldspurger, \(q\) is the residue cardinality and the
+coefficient field is \(\mathbb C\). The simple \(q\)-eigenvalue
+equation at a Weyl index \(w\) gives
 \(d(sw)(x(sw)-x(w))=0\), where \(d\) is the off-diagonal simple
 coefficient. The equation at \(sw\) gives the same condition with
-\(d(w)\) and the opposite difference. Since \(d(w)+d(sw)=q+1\),
-the coefficients of a \(q\)-eigenvector are equal at the two indices.
+\(d(w)\) and the opposite difference. A nonzero difference would
+force \(d(w)=d(sw)=0\), contradicting \(d(w)+d(sw)=q+1\ne 0\).
+Thus the coefficients of a \(q\)-eigenvector are equal at the two indices.
 For an interval partition, invariance under the internal simple
 transpositions extends to its Weyl subgroup by removing descents.
 

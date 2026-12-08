@@ -1,9 +1,11 @@
 # Weyl image of block reversal
 
 Partition the ordered index set into consecutive rows, and let \(v\)
-reverse each row. Suppose the inducing parameters satisfy the consecutive
-ratio \(z_{k+1}=qz_k\) within each row. With the usual regularity
-conditions, the coordinate image of the Weyl intertwiner for \(v\) is
+reverse each row. Take \(q=b^2\) with \(b\in\mathbb C^\times\) and
+\(q\ne 1,-1\). The \(z_i\in\mathbb C^\times\) are pairwise distinct
+and satisfy \(z_i\ne qz_j\) for \(i<j\), as well as the consecutive
+ratio \(z_{k+1}=qz_k\) within each row. The coordinate image of the
+normalized Weyl intertwiner for \(v\) is
 the span of the normalized vectors \(e_w\) for which \(w\) decreases
 on each row.
 
@@ -18,10 +20,13 @@ increases on each row. An adjacent left descent of \(wv^{-1}\) must
 therefore cross rows. It is also a left descent of \(w\), since \(v\)
 preserves the rows. The reflected index is still decreasing in every
 row and has smaller inversion count. Its transition to \(w\) is a left
-ascent, so regularity makes the coefficient nonzero. The image criterion
+ascent, so the preimages \(i,j\) of the two reflected values appear in
+the order \(i<j\) in the predecessor. The ordered inequality gives the nonzero
+numerator \(z_i-qz_j\) and distinctness gives the nonzero denominator
+\(z_i-z_j\). The image criterion
 for the finite simple operators now gives the claimed span.
 
 Taking \(w=uv\) with \(u\) increasing in each row gives the indexing of
 the basis in Waldspurger, *Sur les intégrales orbitales tordues pour les
 groupes linéaires, un lemme fondamental*, V.5, block reversal image,
-printed p. 870.
+printed p. 870. The parameter conditions are V.4(1)–(2), p. 869.

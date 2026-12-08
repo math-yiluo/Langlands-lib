@@ -1,0 +1,5 @@
+# Complex tempered holomorphy by distributional descent
+
+`complexTemperedClosedConeHolomorphy_of_banachExtension` proves holomorphy for arbitrary irreducible admissible tempered complex inducing blocks from the Banach extension property of the complex minimal principal series. A chosen Langlands parameter gives a nonzero map from the standard principal series onto each block. Banach extension realizes this map by compactly supported distributions along skew-Hermitian directions. `ComplexLeviQuotientData` records these distributions and their quotient properties. Parabolic induction gives the ambient distribution quotient, which can also be formed from the permuted data.
+
+The fine operators act on singleton blocks attached to the characters of the chosen parameters. Their real character exponents are zero, so the discrete-series holomorphy result applies on the closed cone. Each fine inversion has the gap of its coarse inversion, and both cleared normalizing factors identify under this restriction. The matching Levi quotients and their right-cone majorants allow normalized descent to the actual inducing blocks.

@@ -1,16 +1,28 @@
 # Harris compact traces with equal real stable orbital integrals
 
-`canonicalIntegratedAction_trace_eq_of_stableOrbitalIntegrals` compares the canonical compact
-trace operators obtained from two real tests with the same finite test. Each adelic extension
-has a positive-split-centre average given by the corresponding real test times the
+`canonicalIntegratedAction_trace_eq_of_stableOrbitalIntegrals` compares the
+traces of the canonical compact quotient operators for two real tests and a
+shared finite test. It assumes a division datum with connected reductive
+rational group and either \(3 \le n\) or a real place other than the
+distinguished one. Both integrable adelic tests have positive split centre
+averages equal to the corresponding real test times the
 central-character-weighted finite test.
 
-The compact trace formula evaluates the two traces as rational geometric sums with the same
-canonical Haar measure. Rescaling the ambient measure to the product Haar measure multiplies
-each sum by the same positive scalar. The geometric comparison for this product measure uses
-equality of the real stable orbital integrals, the hermitian-twist covolume comparison, finite
-order independence and the rational representative theorem. Cancelling the rescaling gives
-the trace equality.
+The tests use common Haar factors on the real norm-one and finite adelic
+groups, with the finite factor also right invariant. Their product in
+quotient coordinates is a positive multiple of the canonical Haar measure.
+The signed real stable orbital integrals agree for every semisimple class
+with real measure data at density scale one. The comparison takes
+`UnitarySimilitudeInnerTwistCovolumeStatement`,
+`SimilitudeCongruenceVolumeOrderIndependenceStatement`, and
+`NumberFieldUnitaryConjugateRepresentativesStatement` as hypotheses.
+
+The compact trace formula evaluates the two traces as rational geometric
+sums for the canonical Haar measure. Rescaling to the product Haar measure
+multiplies both sums by the same positive scalar. The geometric comparison
+identifies the resulting sums, and cancelling the scalar gives equality of
+traces. This comparison precedes the finite Hecke isolation in Kottwitz
+(1992), §4, pp. 660–661.
 
 `exists_biinvariant_normOneQuotientPointsProductHaar` supplies a finite Haar factor of volume
 one on a prescribed compact open level. After identifying the quotient Haar with the product

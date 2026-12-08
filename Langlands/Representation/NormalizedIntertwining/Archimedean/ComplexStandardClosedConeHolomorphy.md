@@ -1,0 +1,5 @@
+# Closed-cone holomorphy for complex tempered standard blocks
+
+`complexStandard_closedConeHolomorphy` proves the closed-cone holomorphy of the normalized operators for complex standard block models induced from unitary characters. Each refined block has a Langlands parameter consisting of its individual character, as recorded by `complexRefinedListParameters`. The reciprocal L-factors and the epsilon factors of a coarse inverted pair multiply over its pairs of characters. The inner twists are zero, so every refined inversion has the same gap as its coarse inversion. The two cleared normalizing factors therefore agree with the corresponding products on the refined shape.
+
+The character blocks are discrete-series blocks in the complex parameter system. The discrete-series closed-cone theorem gives regular normalized presentations for their permutations. The scalar function spaces on the coarse and refined shapes agree on both sides, so the normalized refinement theorem pulls the presentations back to the complex standard block models.

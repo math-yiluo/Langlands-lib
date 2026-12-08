@@ -1,0 +1,5 @@
+# The block Jacquet functional and coefficient expansions with equal real exponents
+
+`ComplexDominance.mul_jac_eq_zero_of_expansion` adapts the block induction of `ComplexReverseBlockRecursion.mul_jac_eq_zero` to a coefficient identity between two inducing families with the same real exponents. Each right primal vector is orthogonal to a nonzero stable dual space. In dimension zero all coefficients reduce to evaluations at the identity, and this orthogonality makes the right coefficients vanish.
+
+At a tied final block, the two families have separately irreducible dual block representations. The left block vector gives a product on the block diagonal, and each right dual vector has a finite block diagonal decomposition. The comparison from `ComplexDominanceStrictLimit` transfers the coefficient identity to the smaller group. Its common scalar is absorbed into the restricted right dual vectors. The block pairing preserves the right orthogonality, and the same normalization shifts both sets of real exponents. The induction then gives the vanishing for the original Jacquet functional by its defining block recursion.

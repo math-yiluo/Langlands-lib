@@ -1,0 +1,5 @@
+# Strict exponent dominance for a proper stable submodule
+
+`ComplexDominance.exists_prefix_lt` derives strictness from the weak prefix inequalities. Equality of every prefix sum would give positionwise equality of the real exponents by taking consecutive differences. The quotient's tied block decomposition would therefore also order the inducing exponents of the standard module containing the proper submodule.
+
+The annihilator of the kernel of the quotient map gives a nonzero stable space of left dual vectors. Take a left test vector with nonzero block Jacquet functional and lift its image to the proper submodule. That lift is orthogonal to the nonzero stable dual annihilator of the submodule. `ComplexDominance.exists_transfer` gives a one-term coefficient expansion against the lift for each left dual vector. The block recursion forces the product of evaluation at the identity and the Jacquet value to vanish on the left dual space. Translating a nonzero left dual vector by an element of the compact group gives a nonzero evaluation at the identity, contradicting the choice of test vector.

@@ -1,8 +1,9 @@
 # The final weak class in Jacquet heads of a segment cosocle
 
-For a cuspidal segment \(\Delta=[a,b]_\rho\) of base rank \(r_0\) on a
-Kazhdan–Patterson cover, write \(L(\Delta)_\omega\) for the segment
-cosocle and \([\rho\nu_\rho^b]\) for the weak class of its last member.
+For the Hilbert-pairing Steinberg family with `KPTensorFactorsFor`,
+let \(\Delta=[a,b]_\rho\) be a cuspidal segment of base rank \(r_0\).
+Write \(L(\Delta)_\omega\) for its cosocle and \([\rho\nu_\rho^b]\)
+for the weak class of its last member.
 The multiset of the weak classes of all members is its full weak cuspidal
 support in the sense that every weak cuspidal support equals that multiset.
 In every irreducible two-block Jacquet subquotient presented as a
@@ -10,10 +11,11 @@ metaplectic tensor product of irreducibles, the first factor has
 \([\rho\nu_\rho^b]\) in every weak cuspidal support. Together these
 properties give `KPJacquetHeadContains` for the last class.
 
-The support calculation for a segment socle uses the quasicuspidality of
-its inducing word and the equal-block weak support formula
-`IsKPWeakCuspidalSupport.eq_of_size_eq`. This calculation only requires an
-irreducible quasicuspidal base. Applying it to the cosocle viewed as the
+For a segment socle with an irreducible quasicuspidal base and
+`KPTensorFactorsFor`, any supplied weak cuspidal support equals the
+member multiset, for either sign of the segment step. The proof uses
+quasicuspidality of the inducing word and the equal-block formula
+`IsKPWeakCuspidalSupport.eq_of_size_eq`. Applying it to the cosocle viewed as the
 socle of the reversed segment and reindexing by `Fin.revPerm` gives the
 full support formula for the cosocle.
 

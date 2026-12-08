@@ -1,0 +1,5 @@
+# Weyl image inequality for the Harris split Cartan
+
+The regular split parameters have positive real split coordinate and bounded angular coordinates. On each open row-pivot patch, restrict the logarithmic height of the conjugator to the interval \((0,1)\). The split and phase generators span the regular centralizer tangent space, and the left Cartan action translates the gauge coordinates. Applying the augmented Cayley change of variables inserts the product of absolute placewise Weyl discriminants in the source integral.
+
+Every regular split conjugate can be reached with any gauge in the common box by left translation of its conjugator by the split Cartan. This translation preserves the conjugate, and the first gauge coordinate puts the new conjugator in the logarithmic window. Summing the image inequalities for the finite collection of row-pivot choices bounds the Haar integral on the split conjugacy image times the box volume by the Weyl-weighted integral on the source window times the number of pivot choices.

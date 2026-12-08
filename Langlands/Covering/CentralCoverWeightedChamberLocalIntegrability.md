@@ -1,0 +1,7 @@
+# Local integrability on a covering Siegel chamber
+
+The local \(L^1\) estimate supports the right-convolution step of Bernstein–Lapid, *On the meromorphic continuation of Eisenstein series*, §7.4, Lemma (2), p. 216. This module adapts the linear Siegel chamber argument of `AdelicWeightedChamberLocalIntegrability` and `AdelicLocalFinitenessSmoothing` to the finite central covering, using the lifted fundamental domain and covering Haar measure from `CentralCoverWeightedSiegelMeasure`.
+
+`CoverWeightedChamberLocalIntegrabilityStatement` assumes a continuous real log weight, an open height region meeting every rational orbit, and a measurable function on the lifted rational quotient with finite weighted square integral. The proof translates a point into the chamber and takes a compact neighborhood in an injective chart of the lifted parabolic quotient. The quotient integral bounds the chart integral of the weighted square. The weight has a positive lower bound there, so Cauchy–Schwarz gives local \(L^1\) integrability. Haar left invariance and rational invariance transport this bound back to the original point.
+
+`coverHaar_preimage_eq_zero` only requires a Borel height region. The density is strictly positive in that region, so the part of a weighted null set's inverse image in the chamber and lifted fundamental domain is Haar null. Its countably many rational translates cover the entire inverse image. Applying this to the disagreement set proves `coverHaar_ae_eq_of_automorphic_ae_eq`.

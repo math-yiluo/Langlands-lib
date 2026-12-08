@@ -1,0 +1,7 @@
+# Scalar divisors in opposite real induced-block swaps
+
+The four-character expansion expresses the normalized real induced-block swap using the scalar ratios of reciprocal real Gamma functions and a polynomial from the coarse complex Gamma factors. This calculation concerns the two scalar factors in the swap and the reverse swap at opposite shifts, when the relative central exponent has zero real part.
+
+The pole set of the real Gamma factor is the set of nonpositive even integers, with simple poles. At opposite real gaps with a fixed parity, the change in the sum of reciprocal Gamma orders under translation by one is zero for a nonintegral half-integer gap. At a nonzero integer gap it is minus one if the integer has the given parity and plus one otherwise. At zero gap it is minus two for even parity and zero for odd parity. Summing over the four crossings gives a change of minus two for equal central exponents and equal absolute weights, and zero otherwise.
+
+The two linear factors of the coarse polynomial correspond to the absolute values of the difference and the sum of the signed weights. When the central exponents and absolute weights agree, positivity of the weights in absolute value makes exactly one linear factor vanish at zero in each direction. These two zeros account for the difference between the reciprocal Gamma orders. The proof factors out the common power of the shift using `gammaReal_translate_factor` and divides the remaining analytic factors, both nonzero at zero.

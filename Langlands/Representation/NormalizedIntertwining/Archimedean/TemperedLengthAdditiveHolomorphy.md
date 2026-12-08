@@ -1,5 +1,7 @@
-# Length-additive holomorphy for archimedean discrete series
+# Holomorphy and values of length-additive products
 
 `normalizedHolomorphicAt_mul_of_lengthAdditive` composes regular normalized presentations for a length-additive product. The inversions of the product are the disjoint union of those of the first factor and the transported inversions of the second factor. A right convergence cone for the product therefore supplies both factor cones. Fubini identifies the composed unnormalized presentation with the product integral, and the same inversion decomposition multiplies the cleared normalizing factors.
 
 For tempered real blocks and complex singleton blocks, the Langlands parameter lists agree up to permutation, so the pair factors in the two presentations can use the same lists. Real unnormalized presentation existence and the complex singleton strict-cone presentations supply the product convergence. The adjacent results then give closed-cone normalized holomorphy for every permutation of irreducible admissible discrete-series blocks in either field.
+
+For regular normalized values, the product presentation supplies the unnormalized product witness. The composed presentation and the given product presentation then have a common unnormalized witness and agree after clearing denominators. Analytic continuation cancels the unnormalized denominator. The normalizing numerator is nonzero on the closed inversion cone for tempered blocks, so evaluating gives equality of the normalized values for any regular presentations over either field.

@@ -82,33 +82,37 @@ For a number field `K`, these results use the Library's `mem_rationalNormOneSubg
   `nonempty_twistedGeometricMeasures_of_commutative` applies with
   `isDiscrete_rationalNormOneSubgroup`.
 
-## Proof of `generalLinearInductionTraceComparison`
+## Comparison from geometric expansions
 
-1. **The two trace formulas.** `generalLinearSimpleTraceFormula` (module
-   `Langlands.TraceFormula.GeneralLinearSimpleTraceFormulaProof`), applied to the data of
-   `Hₘ`, `f₁`, `f₂` and `w`, gives the integrability of `f`, the trace class property of `R_H(f)`
-   and representatives `r : Fin mH → rationalNormOneSubgroup L Hₘ`. These are pairwise
-   non-conjugate and regular elliptic at `w`. They cover every rational point whose orbit meets
-   the nonzero set of `f¹`, and the expansion of `tr R_H(f)` holds for them.
-   `generalLinearSimpleWeightedTraceFormula` (module
-   `Langlands.TraceFormula.GeneralLinearSimpleWeightedTraceFormulaProof`), applied to the data
-   of `Gₘₗ`, `ω`, `φ₁`, `φ₂` and `v`, gives the same for `φ`, `R_G(φ) ∘ M` and representatives
-   `q : Fin mG → rationalNormOneSubgroup K Gₘₗ` regular elliptic at `v`. The integrability and
-   trace class statements are the first four components of the conclusion, and the trace
-   identity remains.
-2. **Coordinates and measures.** The proof chooses matrix coordinates `rc j ∈ GL_m(L)` and
+`GeneralLinearGeometricExpansionAt` supplies representatives of distinct
+rational conjugacy classes that are locally regular elliptic and cover every
+rational class on which the test has a nonzero orbit function. Its last
+argument specifies the expansion required for those representatives.
+
+`GeneralLinearInductionFromGeometricExpansionsStatement` takes such
+expansions for two functions on the norm-one groups, with the Haar measures
+on the norm-one groups assumed right invariant. The upper expansion is
+ordinary and the lower expansion is weighted. At related rational elements,
+when either element is regular elliptic at its specified place, the bundled
+terms match with a common scalar. The lower terms vanish off restriction of
+scalars at the specified regular elliptic classes. The upper test vanishes
+on the rational orbits whose restriction is not regular semisimple. The
+conclusion compares the two expansion values with the product of the
+common scalar and the extension degree.
+
+1. **Coordinates and measures.** The proof chooses matrix coordinates `rc j ∈ GL_m(L)` and
    `qc k ∈ GL_{ml}(K)` of the representatives (`mem_rationalNormOneSubgroup_gl_iff`). Their
    images at `w` and `v` are regular elliptic, so they are regular semisimple, and
    `nonempty_geometricMeasures_of_isRegularSemisimple` gives bundled measures `dH j` at `r j`
    and `dG k` at `q k`. By `bundledGeometricTraceSum` and `bundledWeightedTraceSum`,
-   `tr R_H(f) = ∑_j (dH j).term f¹` and `tr (R_G(φ) ∘ M) = ∑_k (dG k).weightedTerm ω¹ φ¹`.
-3. **Pairing.** `sum_eq_mul_sum_of_pairing` is applied with the relation
+   `tH = ∑_j (dH j).term f¹` and `tG = ∑_k (dG k).weightedTerm ω¹ φ¹`.
+2. **Pairing.** `sum_eq_mul_sum_of_pairing` is applied with the relation
    `P j k := ∃ y ∈ GL_{ml}(K), ι(rc j) · y = y · qc k`. Its four hypotheses:
    - *Every nonzero term of `H` is related.* Let `(dH j).term f¹ ≠ 0`. If `ι(rc j)` is not
      regular semisimple, `hZero` makes `f¹` vanish on the class of `r j`, so the term is zero
      (`TwistedGeometricMeasures.term_eq_zero`). Otherwise, let `ρ` be the rational norm-one point
      with coordinate `ι(rc j)` (`exists_rationalNormOne_gl`). Bundled measures `e` exist at `ρ`,
-     and `hMatch` with `y = 1`, through `term_eq_mul_weightedTerm`, gives
+     and matching with `y = 1` gives
      `(dH j).term f¹ = c · e.weightedTerm ω¹ φ¹`. So the weighted term at `ρ` is nonzero, and
      `φ¹` does not vanish at some conjugate of `ρ`. By the covering property of `q`, `ρ` is
      conjugate to some `q k`, and `exists_conj_coordinates_of_isTwistedConjugate` gives
@@ -116,11 +120,11 @@ For a number field `K`, these results use the Library's `mem_rationalNormOneSubg
    - *Uniqueness.* If `P j k` and `P j k'`, then `qc k` and `qc k'` are conjugate in
      `GL_{ml}(K)`. So `q k` and `q k'` are conjugate (`isTwistedConjugate_of_conj_coordinates`),
      and `k = k'` because the `q k` are pairwise non-conjugate.
-   - *Matching.* If `P j k`, `hMatch` (with `rc j` regular elliptic at `w`) and
-     `term_eq_mul_weightedTerm` give `(dH j).term f¹ = c · (dG k).weightedTerm ω¹ φ¹`.
+   - *Matching.* If `P j k`, matching with `rc j` regular elliptic at `w` gives
+     `(dH j).term f¹ = c · (dG k).weightedTerm ω¹ φ¹`.
    - *Count.* Let `c · (dG k).weightedTerm ω¹ φ¹ ≠ 0`. Then `qc k` is regular elliptic over `K`
      (`isRegularElliptic_of_localProjection_rational`). If no `ι(s)` were conjugate to `qc k`,
-     `hOff` and `weightedTerm_eq_zero` would make the weighted term zero, so some `s₀` with
+     the off-image hypothesis would make the weighted term zero, so some `s₀` with
      `ι(s₀) y₀ = y₀ · qc k` exists. `card_filter_restrictionEmbedding_conj` then gives exactly
      `l` related indices `j`. Its hypotheses: the `rc j` are pairwise non-conjugate in
      `GL_m(L)`, because the `r j` are pairwise non-conjugate
@@ -132,7 +136,17 @@ For a number field `K`, these results use the Library's `mem_rationalNormOneSubg
      conjugate of this point, which by the covering property of `r` is conjugate to some `r j`,
      and `exists_conj_coordinates_of_isTwistedConjugate` gives `z⁻¹ (rc j) z = s`.
 
-   The conclusion is `tr R_H(f) = l · c · tr (R_G(φ) ∘ M)`, for every `c`, including `c = 0`.
+   The conclusion is `tH = l · c · tG`, for every `c`, including `c = 0`.
+
+## Proof of `generalLinearInductionTraceComparison`
+
+`generalLinearSimpleTraceFormula` on the upper side and
+`generalLinearSimpleWeightedTraceFormula` on the lower side give
+integrability, the two trace class assertions, and the geometric
+expansions of the two trace values. `term_eq_mul_weightedTerm` and
+`weightedTerm_eq_zero` package the orbital hypotheses for the compatible
+measure triples. `generalLinearInductionFromGeometricExpansions` then
+compares the two trace values.
 
 ## Implementation notes
 

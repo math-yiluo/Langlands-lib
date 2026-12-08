@@ -7,7 +7,12 @@ cardinality \(q\). In the coset sum for the mass-normalized operator,
 every term fixes the vector and there are \(q\) terms, indexed by
 the residue field.
 
-The simple generator formula in the sign-normalized Weyl basis
+For the normalized unramified principal series over the local field,
+let the \(z_i\in\mathbb C^\times\) be its pairwise distinct inducing
+character values at a uniformizer, with \(z_i\ne qz_j\) for \(i<j\).
+Use \(b^2=q\) in the sign-normalized Weyl basis of V.4(1)–(3),
+printed p. 869. The simple generator formula in this basis of the
+inverse permutation evaluation coordinates
 turns this \(q\)-eigenvalue into equality of the coefficients at
 \(w\) and \(sw\). Removing descents inside the blocks extends the
 equality to all left translations by the block Weyl subgroup.

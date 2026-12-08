@@ -1,4 +1,5 @@
 import Langlands.Global.AdelicWeightedSmoothingOperator
+import Langlands.MeasureTheory.Function.L2MeasurableRealization
 import Mathlib.LinearAlgebra.Dimension.LinearMap
 
 /-! # Measurable realizations of the weighted automorphic Hilbert space -/
@@ -15,31 +16,6 @@ open scoped CategoryTheory.MonObj ENNReal
 namespace Langlands.Global.WeightedSiegel
 
 open AdelicGroupPoints Langlands.Automorphic.GroupSchemeFunctions
-
-private theorem exists_measurableLp_section {X : Type u} [MeasurableSpace X] (m : Measure X) :
-    ∃ s : Lp ℂ 2 m →ₗ[ℂ] (X → ℂ), ∀ v, Measurable (s v) ∧ (s v) =ᵐ[m] v := by
-  let V : Submodule ℂ (X → ℂ) := {
-    carrier := {f | Measurable f ∧ MemLp f 2 m}
-    zero_mem' := ⟨measurable_const, MemLp.zero⟩
-    add_mem' := fun hf hg => ⟨hf.1.add hg.1, hf.2.add hg.2⟩
-    smul_mem' := fun z f hf => ⟨hf.1.const_smul z, hf.2.const_smul z⟩ }
-  let q : V →ₗ[ℂ] Lp ℂ 2 m := {
-    toFun := fun f => f.property.2.toLp f.val
-    map_add' := fun f g => MemLp.toLp_add f.property.2 g.property.2
-    map_smul' := fun z f => MemLp.toLp_const_smul z f.property.2 }
-  have hq : Function.Surjective q := by
-    intro v
-    let f := (Lp.aestronglyMeasurable v).mk v
-    have hfv : (v : X → ℂ) =ᵐ[m] f := (Lp.aestronglyMeasurable v).ae_eq_mk
-    have hf : MemLp f 2 m := MemLp.ae_eq hfv (Lp.memLp v)
-    refine ⟨⟨f, (Lp.aestronglyMeasurable v).stronglyMeasurable_mk.measurable, hf⟩, ?_⟩
-    apply Lp.ext
-    exact hf.coeFn_toLp.trans hfv.symm
-  obtain ⟨s, hs⟩ := q.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hq)
-  refine ⟨V.subtype.comp s, fun v => ⟨(s v).property.1, ?_⟩⟩
-  have he : q (s v) = v := DFunLike.congr_fun hs v
-  have hae : (s v).val =ᵐ[m] (q (s v) : X → ℂ) := (s v).property.2.coeFn_toLp.symm
-  rwa [he] at hae
 
 variable {F : Type u} [Field F] [NumberField F]
   {G P : GroupScheme (Spec (CommRingCat.of F))} [IsAffine G.X.left] [IsAffine P.X.left]
@@ -83,7 +59,7 @@ def WeightedHilbertRealizationStatement : Prop :=
 
 theorem weightedHilbertRealization : WeightedHilbertRealizationStatement hK := by
   intro ell hell S₀ T₀ ν₀ B
-  obtain ⟨s, hs⟩ := exists_measurableLp_section ν₀
+  obtain ⟨s, hs⟩ := Langlands.exists_measurableLp_section ν₀
   let rep : B →ₗ[ℂ] (A → ℂ) :=
     ((RationalInvariantFunctions F G).subtype.comp (quotientLinearEquiv F G).toLinearMap).comp s
   have hrep (v : B) : rep v = s v ∘ πG := rfl
@@ -92,31 +68,7 @@ theorem weightedHilbertRealization : WeightedHilbertRealizationStatement hK := b
     change s v (πG (q.val * x)) = s v (πG x)
     rw [LeftCosetSpace.mk_subgroup_mul]
   intro S hS C hC hdom v
-  let ν := automorphicMeasure F p hK ell (domainHeight F p hK ⁻¹' S)
-  let I := chamberSquareIntegral hK ell S (rep v)
-  have hI : I = ∫⁻ x, ‖s v x‖ₑ ^ (2 : ℕ) ∂ν :=
-    chamberSquareIntegral_eq_automorphic hK ell hell S hS (hs v).1
-  have hv₀ : MemLp (v : X → ℂ) 2 ν₀ := Lp.memLp v
-  have hv : MemLp (s v) 2 ν₀ := MemLp.ae_eq (hs v).2.symm hv₀
-  have hv' : MemLp (s v) 2 ν := hv.of_measure_le_smul ENNReal.ofReal_ne_top hdom
-  have hfin : I < ∞ := by
-    rw [hI]
-    have hi := hv'.integrable_enorm_pow (p := 2) (by decide)
-    simpa using hasFiniteIntegral_iff_enorm.mp hi.hasFiniteIntegral
-  have hn : eLpNorm (s v) 2 ν = I ^ (1 / 2 : ℝ) := by
-    rw [hI]
-    simpa only [ENNReal.toReal_ofNat, ENNReal.rpow_two] using
-      eLpNorm_eq_lintegral_rpow_enorm_toReal (p := 2) (by norm_num) (by norm_num)
-        hv'.aestronglyMeasurable
-  have hcmp := eLpNorm_le_of_measure_le_smul hdom (f := s v) (p := (2 : ℝ≥0∞))
-  change eLpNorm (s v) 2 ν ≤ _ at hcmp
-  rw [hn, eLpNorm_congr_ae (hs v).2] at hcmp
-  have htop : ENNReal.ofReal C ^ (1 / (2 : ℝ≥0∞)).toReal * eLpNorm v 2 ν₀ ≠ ∞ :=
-    ENNReal.mul_ne_top (by finiteness) hv₀.eLpNorm_ne_top
-  have hr := ENNReal.toReal_mono htop hcmp
-  rw [ENNReal.toReal_mul, ← ENNReal.toReal_rpow, ← ENNReal.toReal_rpow,
-    ENNReal.toReal_ofReal hC, ← Lp.norm_def] at hr
-  have hexp : (1 / (2 : ℝ≥0∞)).toReal = 1 / (2 : ℝ) := by norm_num
-  exact ⟨hfin, by simpa only [hexp, ← Real.sqrt_eq_rpow] using hr⟩
+  rw [hrep, chamberSquareIntegral_eq_automorphic hK ell hell S hS (hs v).1]
+  exact Langlands.squareIntegral_le_of_measure_le_smul hC hdom (hs v).2
 
 end Langlands.Global.WeightedSiegel

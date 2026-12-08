@@ -269,6 +269,52 @@ theorem MeromorphicFamily.exists_of_compactChartContinuation
   change compactRestriction (num t f) = T t (pr (compactRestriction f))
   rw [hnum_chart, ← compactRestriction_changeExponents B π t 0 f, hpr]
 
+/-- The normalized presentation from entire compact continuation recovers each
+continued scalar coefficient in its numerator chart at every parameter. -/
+theorem exists_normalizedPresentation_of_compactChartContinuation [MeasurableSpace F]
+    {S : ParameterSystem F} {a : Fˣ} {σ : Equiv.Perm (Fin B.length)}
+    {U : MeromorphicFamily π (permutedBlocks σ π) id (permutedParameter σ)}
+    {ds : Fin B.length → List S.Param} (hds : IsBlockParameters S π ds)
+    (hU : IsUnnormalizedPresentation (S.selfDualMeasure a) σ π U)
+    (hadm : ∀ j, IsAdmissibleGKModule ((permutedBlocks σ π) j).gkRep)
+    (hε : ∀ xs ys, Differentiable ℂ (fun z => (S.pairEpsilon xs ys a z : ℂ)))
+    {C : Set (Fin B.length → ℂ)} (hC : IsOpen C) (hCne : C.Nonempty)
+    {den : (Fin B.length → ℂ) → ℂ} (hden : Differentiable ℂ den)
+    {s : Fin B.length → ℂ} (hs : den s ≠ 0) {b : (Fin B.length → ℂ) → ℂ}
+    (hcoef : U.HasEntireCompactContinuationOn C b)
+    (hb : ∀ t ∈ C, (normalizingNumerator S σ ds t * U.den t) * b t =
+      den t * normalizingDenominator S σ ds a t) :
+    ∃ P : MeromorphicFamily π (permutedBlocks σ π) id (permutedParameter σ),
+      IsNormalizedPresentation S a σ π P ∧ P.den = den ∧
+      ∀ (f : inducedKFinite π 0) k m (G : (Fin B.length → ℂ) → ℂ),
+        Differentiable ℂ G →
+        (∀ t ∈ C, G t = b t * U.chartNumerator t (compactRestriction f) k m) →
+        ∀ t, P.chartNumerator t (compactRestriction f) k m = G t := by
+  have hσ (j : Fin (permutedShape B σ).length) : Differentiable ℂ (fun t => permutedParameter σ t j) :=
+    differentiable_apply (σ⁻¹ j)
+  obtain ⟨P, hPden, hPC⟩ :=
+    U.exists_of_compactChartContinuation (B' := permutedShape B σ) hσ hadm hC hCne hden ⟨s, hs⟩ b hcoef
+  refine ⟨P, ⟨ds, U, hds, hU, ?_⟩, hPden, ?_⟩
+  · apply P.weighted_num_eq_of_nonempty_open U
+      ((normalizingNumerator_differentiable σ ds).mul U.den_differentiable)
+      (P.den_differentiable.mul (normalizingDenominator_differentiable σ ds a hε)) hC hCne
+    intro t ht
+    rw [hPC t ht, smul_smul]
+    simp only [Pi.mul_apply, hb t ht, hPden]
+  · intro f k m G hG hGC
+    have he := Langlands.Analysis.eq_of_differentiable_eqOn_open
+      (P.chartNumerator_differentiable (compactRestriction f) k m) hG hC hCne
+      (fun t ht => by
+        let ft := changeExponents B π 0 t f
+        have h := LinearMap.congr_fun (congrArg Subtype.val (hPC t ht)) ft
+        have hc : compactRestriction ((P.num t).1 ft) k m =
+            compactRestriction (b t • (U.num t).1 ft) k m :=
+          congrArg (fun v => compactRestriction v k m) h
+        rw [map_smul, P.chart, U.chart] at hc
+        simpa only [Pi.smul_apply, smul_eq_mul, id_eq, ft, compactRestriction_changeExponents,
+          hGC t ht] using hc)
+    exact congrFun he
+
 /-- If the entire continued coefficients agree with a denominator times the normalized
 integral on a nonempty open set, that denominator witnesses holomorphy where it is nonzero. -/
 theorem normalizedHolomorphicAt_of_compactChartContinuation [MeasurableSpace F]
@@ -285,18 +331,9 @@ theorem normalizedHolomorphicAt_of_compactChartContinuation [MeasurableSpace F]
     (hb : ∀ t ∈ C, (normalizingNumerator S σ ds t * U.den t) * b t =
       den t * normalizingDenominator S σ ds a t) :
     IsNormalizedHolomorphicAt S a σ π s := by
-  have hσ (j : Fin (permutedShape B σ).length) : Differentiable ℂ (fun t => permutedParameter σ t j) :=
-    differentiable_apply (σ⁻¹ j)
-  obtain ⟨P, hPden, hPC⟩ :=
-    U.exists_of_compactChartContinuation (B' := permutedShape B σ) hσ hadm hC hCne hden ⟨s, hs⟩ b hcoef
-  refine ⟨P, ⟨ds, U, hds, hU, ?_⟩, ?_⟩
-  · apply P.weighted_num_eq_of_nonempty_open U
-      ((normalizingNumerator_differentiable σ ds).mul U.den_differentiable)
-      (P.den_differentiable.mul (normalizingDenominator_differentiable σ ds a hε)) hC hCne
-    intro t ht
-    rw [hPC t ht, smul_smul]
-    simp only [Pi.mul_apply, hb t ht, hPden]
-  · rw [MeromorphicFamily.IsRegularAt, hPden]
-    exact hs
+  obtain ⟨P, hP, hPden, _⟩ :=
+    exists_normalizedPresentation_of_compactChartContinuation hds hU hadm hε hC hCne hden hs hcoef hb
+  refine ⟨P, hP, ?_⟩
+  rwa [MeromorphicFamily.IsRegularAt, hPden]
 
 end Langlands.NormalizedIntertwining.Archimedean

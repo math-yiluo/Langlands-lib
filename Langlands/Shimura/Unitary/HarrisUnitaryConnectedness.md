@@ -1,0 +1,3 @@
+# Connectedness of the Harris multiplier-one matrix group
+
+The product of unitary groups with one negative line at the distinguished place and positive definite signature at the other places is connected. The ball trivialization expresses each element as a lift of a point in the negative-line ball times an element of the compact stabilizer. On each component of the stabilizer, the continuous functional calculus on the finite spectrum gives the skew-Hermitian logarithm with values \(i\arg z\). This logarithm commutes with the signature matrix, so the tuple of logarithms belongs to the unitary Lie model. Multiplying the ball section by the exponential gives a continuous surjection from the product of the convex ball and the Lie model, both connected spaces.
