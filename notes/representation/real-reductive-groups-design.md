@@ -1044,9 +1044,10 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   `𝔞' ∩ 𝔪^ℓ` and equal to `ν^ℓ` on `𝔞^ℓ`. For a non-compact centre the statement for `G`
   follows from Vogan's, which does not assume a compact centre; Vogan's groups include
   the real points of reductive groups (Example 0.1.4 (c), printed p. 3).
-- *Lean.* `basicRepresentation` with the predicates `IsLimitOfDiscreteSeries`,
-  `IsNondegenerateLimit`, `IsBasicData`, and `IsFineLimit`, `IsFineBasicData` for
-  Knapp–Zuckerman's finer data, which index Clozel–Delorme's Theorem 1, module
+- *Lean.* The predicates `IsLimitOfDiscreteSeries`, `IsNondegenerateLimit` and
+  `IsFineLimit`, module `…RealReductive.LimitOfDiscreteSeries`; `basicRepresentation`
+  with the predicates `IsBasicData`, and `IsFineBasicData` for Knapp–Zuckerman's finer
+  data, which index Clozel–Delorme's Theorem 1, module
   `…RealReductive.BasicRepresentation` (D7.2, defined before the tempered embedding
   S6.2, which uses it; S6.2′ passes from basic to fine data);
   `standardModule`, `grothendieckGroup R` (free abelian group on irreducible
@@ -3141,7 +3142,10 @@ on `G` and on `G⁰` agree.
   S7.2 uses them.
 - D7.2 `IsLimitOfDiscreteSeries`, `IsNondegenerateLimit`, `IsBasicData P δ ν`,
   `IsFineLimit`, `IsFineBasicData P δ ν`,
-  `basicRepresentation P δ ν` — `BasicRepresentation`. Let `H` be a real reductive group
+  `basicRepresentation P δ ν` — `IsLimitOfDiscreteSeries`, `IsNondegenerateLimit` and
+  `IsFineLimit` in `LimitOfDiscreteSeries`, which does not need the zero Levi group; the
+  three others in `BasicRepresentation`, which imports `LeviGroup` (D6.1′) for `M`. Let
+  `H` be a real reductive group
   with structure `R_H` (used for `H = M`, the zero Levi group of a cuspidal pair) whose
   identity component `H⁰` (`R_H.identityComponent`, D7.1′) has a compact Cartan
   subalgebra `𝔥 = 𝔟 ⊆ 𝔨`, with compact Cartan subgroup `B = exp 𝔟 ⊆ H⁰` (D7.1′). Then `H⁰` has no split centre, and
