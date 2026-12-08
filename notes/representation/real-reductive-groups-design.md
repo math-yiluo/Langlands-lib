@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers; §5.10 adds a consumer for `GL_N(ℝ)` and `GL_N(ℂ)` outside that route.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with eleven exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with twelve exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -75,7 +75,16 @@ refer to Library commit
 `Langlands.Representation.Archimedean.LowerVermaShiftedCharacter`
 (`Langlands.Archimedean.VermaShifted.character`) and
 `Langlands.Representation.RealReductive.UnitaryCartan`, all checked at Library commit
-`7bd9b3b46c2efa8d004ab4a07e7b2e99ea4065fa`.
+`7bd9b3b46c2efa8d004ab4a07e7b2e99ea4065fa`. Twelfth, D4.3′, D7.1′–D7.1‴ and
+D7.2 name the Library's `traceForm` (module
+`Langlands.Representation.RealReductive.Parabolic`), `complexAdjoint` (module
+`…RealReductive.InnerType`), `RealReductiveGroup.cartan` (module `…RealReductive.Basic`),
+`RealReductiveGroup.exp`, `kAlgebra` and `envelopingCenter` (module
+`…RealReductive.LieAlgebra`), and `Langlands.Archimedean.HarishChandraPair` with
+`IsGKModule` (module `Langlands.Representation.Archimedean.HarishChandraPair`), and the
+D14.1 definitions `IsCartanSubalgebra`, `cartanSubgroup`, `IsThetaStableCartan`,
+`splitRank` and `cartanWeylGroup` (module `…RealReductive.Cartan`), all checked at
+Library commit `b573498f57b624e398698c9198e79b91f877d84c`.
 
 Summary of the decisions:
 
@@ -872,6 +881,14 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   class contains twists by positive characters of `G` trivial on `⁰G` (for `GL₁(ℝ)`,
   `x ↦ |x|`); the embedding S6.2 is stated for the globally unitary members and
   reaches the others by factoring off that character.
+- *Compact Cartan subgroups, parameters and limits.* D7.1′–D7.1‴ define the identity
+  component as a real reductive group, the compact Cartan subgroup (the centralizer, in
+  the identity component, of a Cartan subalgebra contained in `𝔨`), the roots and
+  Harish-Chandra parameters, the infinitesimal character of a parameter and the discrete
+  series of a parameter. The last is defined by Harish-Chandra's character on the
+  regular elements of the compact Cartan subgroup. D4.3′ is Zuckerman's tensoring functor on
+  `(𝔤, K)`-modules, and D7.2 defines the limits of discrete series with it, up to
+  infinitesimal equivalence.
 - *Overlap.* Generalizes `Langlands.Shimura.KottwitzReal.RealRepresentation.IsTempered`,
   `IsDiscreteSeries`, `HasLpCoefficients`, `IsUnitaryOnNormOne` and
   `Langlands.Shimura.KottwitzReal.RealRepresentation.isTempered_of_isDiscreteSeries`
@@ -1327,7 +1344,10 @@ series.
 
 Items are listed in dependency order: every input of an item is listed before it, and
 the work packages are taken in the order WP1, …, WP13, except that WP14 comes after
-S13.3 and before S13.4, its consumer. They are grouped into packages
+S13.3 and before S13.4, its consumer. A second exception: the definitions D13.1, D13.1′ and D14.1
+use only items of WP1 and WP5, and they are inputs of D7.1′–D7.1‴ and D7.2 in WP7 (and,
+through them, of S6.1′ and S13.1′). They are listed with their other consumers in WP13
+and WP14, and the items of WP7 that use them are worked after them. They are grouped into packages
 of a size that can be checked as one unit. `D` marks a definition, `S` a statement (a
 `Prop`-valued `def` to be stated and then proved), `B` a consumer bridge. Each item
 gives its Lean name and module (in `Langlands/Representation/RealReductive/`, namespace
@@ -1640,6 +1660,50 @@ earlier items and the Library or Mathlib declarations it uses.
   and to satisfy `R.IsGKModule` (§2.3). It uses D1.5, D4.1, D4.2 and
   `Langlands.Archimedean.kFiniteVectors`. See Borel–Wallach 2000, 0.2.4–0.2.6,
   printed pp. 3–4.
+- D4.3′ `tensorKRepresentation`, `tensorLieAction`, `generalizedEigenspace`,
+  `IsTensoringImage` — `TensoringFunctor`. Zuckerman's tensoring functor, on pairs of
+  actions in the form of the Library's `(𝔤, K)`-modules (`ρ : Representation ℂ K V` and
+  a Lie homomorphism `π : 𝔤_ℂ → End V`, as in `IsGKModule`). For `(ρ_X, π_X)` on `X`
+  and `(ρ_F, π_F)` on a finite-dimensional `F`, `X ⊗ F` carries `ρ_X ⊗ ρ_F`
+  (`tensorKRepresentation`, Mathlib `Representation.tprod`) and
+  `Y ↦ π_X(Y) ⊗ 1 + 1 ⊗ π_F(Y)` (`tensorLieAction`, a Lie homomorphism). This is Knapp's
+  `(·) ⊗ F`. For `χ : Z(𝔤_ℂ) → ℂ` (`envelopingCenter`, D1.4),
+  `generalizedEigenspace π χ` is the subspace of the `v` such that every
+  `z ∈ Z(𝔤_ℂ)` has `(π(z) − χ(z))ⁿ v = 0` for some `n`, with `π` extended to
+  `U(𝔤_ℂ)`. The comparison with Knapp is made in Knapp's setting of §X.9, a connected
+  group `G` (so `K` is connected), where `Ad(k)` fixes `Z(𝔤_ℂ)` for every `k ∈ K`:
+  there the action of `Z(𝔤_ℂ)` commutes with `K`, so on a Harish-Chandra module `V`
+  (finitely generated and admissible) each generalized eigenspace is `K`-stable,
+  `Z(𝔤_ℂ)` acts locally finitely and `V` is the direct sum of these subspaces
+  (Proposition 10.41, p. 375, whose proof uses that commutation); there this block is
+  Knapp's `p_χ V`, a `(𝔤, K)`-module. Without that hypothesis a generalized eigenspace
+  need not be `K`-stable: on the standard complex representation of `O(2)`, the
+  generator `J` of the abelian Lie algebra acts with eigenvalues `i` and `−i`, the
+  character `χ(J) = i` selects one line, and a reflection in `O(2)` exchanges the two
+  lines. For such pairs, and for pairs of actions that are not Harish-Chandra modules,
+  the definition makes sense but is not compared with Knapp.
+  `IsTensoringImage (ρ, π) (ρ_X, π_X) (ρ_F, π_F) χ`
+  says that `(ρ, π)` on `V` is isomorphic to `p_χ(X ⊗ F)`: there is an injective linear
+  map `T : V → X ⊗ F` intertwining the actions of `K` and of `𝔤_ℂ`, with range
+  `generalizedEigenspace χ`. The predicate is stated for any pairs; when the range is
+  not `K`-stable no `T` exists, so it does not assume that stability. Knapp's `ψ`
+  (p. 378) is defined only for parameters `λ` and `μ` with `Re λ` and `μ` dominant for
+  one common positive system, and the comparison carries that hypothesis: if
+  `χ = χ_λ` (the `χ` of parameter `(λ, 0)`, D7.1‴, when `𝔞_G = 0`), `Re λ` and `μ`
+  are dominant for the same positive system, `F` is irreducible with lowest weight `−μ`
+  for that system, `X` is a Harish-Chandra module with the infinitesimal character
+  `χ_{λ+μ}` and `G` is connected, then `p_{λ+μ} X = X` and the image is Knapp's
+  `ψ_λ^{λ+μ}(X) = p_λ[X ⊗ F_{−μ}]p_{λ+μ}`. Without the common dominance the
+  conditions are not Knapp's: for `SU(2)`, `λ = −2ω` and `μ = ω` with `X` trivial
+  and `F` of lowest weight `−ω` for the positive root `2ω` meet the other conditions,
+  but no positive system makes both parameters dominant. D7.2 applies the predicate to
+  the Harish-Chandra modules (D4.3) of a discrete series and of a finite-dimensional
+  representation of the identity component, with `λ` and `μ` dominant for the same
+  positive system; their tensor product is a Harish-Chandra module. Inputs: D1.4, D1.5, `Langlands.Archimedean.HarishChandraPair`,
+  `IsGKModule`, Mathlib `Representation.tprod`, `TensorProduct`,
+  `UniversalEnvelopingAlgebra.lift`. Source: Knapp 1986, §X.9, pp. 374–379
+  (Proposition 10.41, the decomposition of a Harish-Chandra module by generalized
+  infinitesimal characters; p. 378, the functors `p_λ`, `(·) ⊗ F`, `φ` and `ψ`).
 - S2.1 `SmoothVectorsAgreeStatement` — `SmoothVectors`: on Banach carriers
   `smoothVectorsFrechet` equals `Langlands.Archimedean.smoothVectors` for the
   exponential charts (as sets); for `v` in this common smooth-vector domain and every
@@ -2482,6 +2546,295 @@ on `G` and on `G⁰` agree.
   `Tempered`. Inputs: D1.6, D4.1, D4.3, `Langlands.HarishChandraSchwartz.weight`.
   Source: Knapp 1986, §VII.11, p. 198; Borel–Wallach 2000, 0.2.8, p. 4 (the classical
   definition, unitary on `G` and modulo the full centre; compared with D7.1 in S6.5).
+- D7.1′ `identityComponent`, `IsCompactCartan`, `HasCompactCartan`, `compactCartanSubgroup`,
+  `IsEllipticCartan` — `CompactCartan`. *Identity component.* `R.identityComponent`, a
+  `RealReductiveGroup 𝔸 G⁰` with `G⁰ = Subgroup.connectedComponentOfOne G`, is the
+  structure of D1.1 with the `†`, `equations` and `hull` of `R` and the restriction of
+  `toUnits`. The fields `isEmbedding` and `range_le` restrict. `G` is a manifold
+  modelled on `𝔤` (D1.3), hence locally connected, so `G⁰` is open in `G` and its image is
+  open in `hull` (`isOpen_range`). The Cartan involution `θ(g) = (g†)⁻¹` (D1.2, `cartan`)
+  is a continuous automorphism of `G`, so it maps `G⁰` to itself (`dagger_mem_range`).
+  The Lie algebra of `G⁰` is `𝔤`, as a subspace of `𝔸`, since the curves `t ↦ exp(tX)`
+  lie in `G⁰`, and its maximal compact subgroup is `K ∩ G⁰`. Both Lie algebras are Lie
+  subalgebras of `𝔸` (D1.3), the module proves
+  `R.identityComponent.lieAlgebra = R.lieAlgebra`, and objects of the two structures are
+  compared through it (Mathlib `LieSubalgebra.equivOfEq`).
+  *Compact Cartan subalgebras.* For a Lie subalgebra `𝔥 ⊆ 𝔤`, `R.IsCompactCartan 𝔥` is
+  `R.IsCartanSubalgebra 𝔥 ∧ 𝔥 ≤ R.realKAlgebra` (D14.1, D1.3): `𝔥` is a Cartan
+  subalgebra of `𝔤` contained in `𝔨`. It is θ-stable, as θ is `1` on `𝔨`, and has split
+  rank `0` (D14.1). A Cartan subalgebra contains the centre `𝔷` of `𝔤`, so
+  `𝔞_G = 𝔭 ∩ 𝔷` (`lieSplitComponent`) is `0`: a group with a compact Cartan subalgebra
+  has no split centre. `R.HasCompactCartan` is `∃ 𝔥, R.IsCompactCartan 𝔥`; for `M` it is
+  the condition of D6.1′ (a Cartan subalgebra of `𝔪` contained in `𝔨`). "The identity
+  component of `H` has a compact Cartan subgroup" (D7.2) is
+  `R.identityComponent.HasCompactCartan`, equivalently `R.HasCompactCartan`, as the Lie
+  algebras agree.
+  *Compact Cartan subgroup.* `R.compactCartanSubgroup 𝔥 : Subgroup G` is the centralizer of
+  `𝔥` in the identity component, `B = {g ∈ G⁰ : Ad(g) X = X for X ∈ 𝔥}` (`adjoint`,
+  D1.7): Wallach's Cartan subgroup (2.3.6, p. 59) of the connected group `G⁰`, not of
+  `G` or `⁰G`. For a compact Cartan subalgebra `𝔥`, `B` is the analytic subgroup with Lie
+  algebra `𝔥`, a maximal torus of `K ∩ G⁰`. Indeed, by the Cartan decomposition (S1.2)
+  `G⁰ = (K ∩ G⁰) exp 𝔭` with `K ∩ G⁰` connected. For `b = k exp X ∈ B` (`k ∈ K ∩ G⁰`,
+  `X ∈ 𝔭`) the element `θ(b)⁻¹ b = exp 2X` fixes `𝔥`, since θ fixes `𝔥`. As `ad X` is
+  symmetric for the positive form `−Tr(Y θZ)`, `e^{2 ad X} = 1` on `𝔥` gives `ad X = 0`
+  there, so `X ∈ 𝔷_𝔤(𝔥) ∩ 𝔭 = 𝔥 ∩ 𝔭 = 0` (a Cartan subalgebra of the reductive `𝔤` is
+  its own centralizer). So `B = Z_{K∩G⁰}(𝔥)`. Being its own centralizer, `𝔥` is a maximal
+  abelian subalgebra of `𝔨`, so the closure `T` of `exp 𝔥` is a maximal torus of the
+  connected compact group `K ∩ G⁰`, with Lie algebra `𝔥`, and
+  `Z_{K∩G⁰}(𝔥) = Z_{K∩G⁰}(T) = T` (Knapp 1986, Corollary 4.23, as used in §IV.9,
+  p. 101). Hence `B = T = exp 𝔥` is compact, connected and abelian, and it is its own
+  centralizer in `G⁰`: an element centralizing `B` fixes its Lie algebra `𝔥`. It is
+  Knapp's compact Cartan subgroup, the analytic subgroup with Lie algebra `𝔟 = 𝔥`
+  (pp. 310 and 460). `G⁰` lies in `⁰G` (D1.6, `zeroGroup`): a continuous homomorphism
+  `χ : G⁰ → ℝ_{>0}` has a differential vanishing on `[𝔤, 𝔤]`, on `𝔷 ∩ 𝔨` (its values
+  on the compact group `K ∩ G⁰` are `1`) and on `𝔷 ∩ 𝔭 = 0`, so `χ = 1`; in particular
+  `⁰G = G` for connected `G`, and `B ⊆ ⁰G`.
+  *Elliptic Cartan subalgebras.* `R.IsEllipticCartan 𝔥` is
+  `R.IsThetaStableCartan 𝔥 ∧ R.splitRank 𝔥 = 0` (D14.1). Then `𝔥 ∩ 𝔭 = 𝔞_G` and
+  `𝔥 = 𝔟 ⊕ 𝔞_G` with `𝔟 = 𝔥 ∩ 𝔨`. This Lie-algebraic notion carries the infinitesimal
+  character of a parameter with an `A_G`-part (D7.1‴). No group is attached to it here:
+  in the example of §1.7 (the orthogonal group of `J`) `𝔥 = 𝔭 = 𝔞_G` is elliptic, and its
+  centralizer in `⁰G = G` contains the noncompact positive diagonal group. A compact
+  Cartan subalgebra is elliptic, with `𝔟 = 𝔥`, and an elliptic one is compact when
+  `𝔞_G = 0`. For `G` of inner type with `⁰G` connected, `𝔤 = ⁰𝔤 ⊕ 𝔞_G` with `⁰𝔤` the
+  Lie algebra of `⁰G` (S1.4), and `𝔨 ⊆ ⁰𝔤`, as `K ⊆ ⁰G`. So `𝔱 ↦ 𝔱 ⊕ 𝔞_G` maps the
+  compact Cartan subalgebras of `⁰G` (D1.8, `zeroReductive`) onto the elliptic Cartan
+  subalgebras of `𝔤`. `Ad(⁰G)` fixes the central `𝔞_G`, so the compact Cartan subgroup of
+  `𝔱` for `⁰G` is the Cartan subgroup `cartanSubgroup (𝔱 ⊕ 𝔞_G)` of D14.1, as subgroups
+  of `⁰G`. S6.1′, S13.1′ and S14.5 pass between the two descriptions this way.
+  Inputs: D1.1–D1.3, D1.6, D1.7, D14.1, Mathlib `Subgroup.connectedComponentOfOne`,
+  `LieSubalgebra.equivOfEq`. Source: Wallach 1988, 2.1.1, p. 42 (an open subgroup of a
+  real reductive group satisfies the definition), §2.3, pp. 56–59 (θ-stable Cartan
+  subalgebras, and the Cartan subgroup as a centralizer, 2.3.6, p. 59); Knapp 1986,
+  §IV.9, p. 101 (`W(T : G) = N_G(T)/Z_G(T)` and `Z_G(T) = T` for a maximal torus of a
+  compact connected group, Corollary 4.23), p. 310 (`B` the analytic subgroup with Lie
+  algebra `𝔟`) and §XII.7, p. 460 (`rank G = rank K`, a compact Cartan subgroup `B` with
+  Lie algebra `𝔟`).
+- D7.1″ `rootSpace`, `IsRoot`, `IsCompactRoot`, `IsPositiveSystem`, `IsSimpleRoot`, `rho`,
+  `corootVector`, `rootPairing`, `IsDominant`, `IsRegularParameter`, `rootReflection`,
+  `IsCharacterDifferential`, `IsAnalyticallyIntegral`, `IsHarishChandraParameter`,
+  `weylQuotient`, `compactWeylGroup`, `ambientWeylGroup`, `weylAct`, `IsWeylConjugate`,
+  `RegularParameterOrbit`, `IsRealizedReflection` — `HarishChandraParameter`. The roots,
+  positive systems and the pairing are defined for `𝔟 = 𝔥 ∩ 𝔨`, `𝔥` an elliptic Cartan
+  subalgebra (D7.1′); the characters, parameters and Weyl groups for a compact one, with
+  `𝔟 = 𝔥` and `B = R.compactCartanSubgroup 𝔥`. Forms are `ℝ`-linear maps `𝔟 → ℂ`, that
+  is, `ℂ`-linear forms on `𝔟_ℂ`.
+  *Roots.* For a subspace `𝔰 ⊆ 𝔤` and `α : 𝔰 → ℂ`,
+  `rootSpace 𝔰 α = {Y ∈ 𝔤_ℂ : [X, Y] = α(X) Y for X ∈ 𝔰}` (D1.4, `X` acting as
+  `1 ⊗ X`), and `α` is a root (`IsRoot 𝔰 α`) if `α ≠ 0` and its root space is not `0`.
+  For `𝔰 = 𝔟` these are the roots of `(𝔤_ℂ, 𝔥_ℂ)` restricted to `𝔟` (they vanish on the
+  central `𝔞_G`), with one-dimensional root spaces and imaginary values. D14.2 takes the
+  roots of `(𝔤_ℂ, 𝔥_ℂ)` as `IsRoot 𝔥`. A root of `𝔟` is *compact* if its root space lies in
+  `𝔨_ℂ` (`kAlgebra`) and *noncompact* otherwise. θ fixes `𝔟`, so it acts on a root
+  space by `±1`, and a noncompact root space lies in `𝔭_ℂ`.
+  *Positive systems.* The roots of `𝔟` form a finite set, the restrictions to `𝔟` of the
+  roots of `(𝔤_ℂ, 𝔥_ℂ)`. A positive system is a set of roots: `Δ⁺` is a positive system
+  if `Δ⁺ = {α : IsRoot 𝔟 α ∧ Im α(X₀) > 0}` for some `X₀ ∈ 𝔟` with `α(X₀) ≠ 0` for every
+  root `α` (the roots in the Weyl chamber of `X₀`; Knapp 1986, (9.49), p. 310, selects
+  them from `Δ` in the same way). The condition `IsRoot 𝔟 α` matters: the half-space
+  `{α : Im α(X₀) > 0}` of all forms is infinite, and for `SL₂(ℝ)` it contains every
+  positive multiple of the root positive on `X₀`. In Lean `Δ⁺` is a `Finset` of the
+  root subtype (or a set of forms each satisfying `IsRoot 𝔟`), so the sum below is
+  finite. `ρ_{Δ⁺} = ½ Σ_{α∈Δ⁺} α`, and a simple root of `Δ⁺` is an element of `Δ⁺` that is
+  not the sum of two elements of `Δ⁺`.
+  *Pairing.* The trace form `Tr(XY)` (`traceForm`, module `Parabolic`) is invariant, and
+  `−Tr` is positive definite on `𝔨` by the positivity of `†`. For a form `α`,
+  `corootVector α = H_α ∈ 𝔟` is the vector with `−Tr(H_α X) = Im α(X)` for `X ∈ 𝔟`, and
+  `⟨λ, α⟩ = Im λ(H_α)` (`rootPairing`). On the imaginary-valued forms this is the inner
+  product dual to `−Tr`. Knapp's pairing comes from another invariant form that is
+  positive on `𝔨`. `H_α` is orthogonal to the centre and lies in the simple ideal of
+  `α`, and on a simple ideal the two forms differ by a positive factor. So the
+  conditions below, which use only the sign of `⟨λ, α⟩` and the reflections, are
+  Knapp's. `IsDominant Δ⁺ λ` is `⟨λ, α⟩ ≥ 0` for `α ∈ Δ⁺`, `IsRegularParameter λ` is
+  `⟨λ, α⟩ ≠ 0` for every root `α`, and `λ` is singular otherwise.
+  `rootReflection α X = X − 2 (Im α(X)/Im α(H_α)) H_α` is the reflection `s_α` of `𝔟`.
+  *Characters and parameters.* A continuous character `ξ : B → ℂˣ` has differential
+  `ν` (`IsCharacterDifferential ξ ν`) if `ξ(exp X) = e^{ν(X)}` for `X ∈ 𝔟` (`exp` of D1.3;
+  `exp 𝔟 ⊆ B`), and `dX^*(B)` is the set of these differentials
+  (`IsAnalyticallyIntegral`). Every root `α` lies in `dX^*(B)`: `Ad(b)` (`complexAdjoint`,
+  D1.7) commutes with `ad 𝔥`, so it acts on the one-dimensional root space by a scalar
+  `ξ_α(b)`, a character with differential `α`. `IsHarishChandraParameter λ` says that
+  `λ − ρ_{Δ⁺} ∈ dX^*(B)` for some positive system `Δ⁺` making `λ` dominant. Then this
+  holds for every positive system, dominant or not, since `ρ_{Δ⁺} − ρ_{Δ'⁺}` is a sum of roots. Every `λ`
+  is dominant for some positive system, so the parameters are the elements of the shifted
+  lattice `ρ + dX^*(B)` of S6.1′. They take imaginary values, as `B` is compact.
+  *Weyl groups.* For subgroups `S` and `B` of a group, `weylQuotient S B` is
+  `W(B : S) = N_S(B)/Z_S(B)`, the normalizer of `B` in `S` modulo the centralizer, a
+  normal subgroup of it. Two quotients for the same torus `B` are used:
+  `R.compactWeylGroup 𝔥 = W(B : G⁰)` (`S = G⁰`), the Weyl group of Harish-Chandra's
+  formula (D7.1‴, S6.1′), and, for `𝔥` a compact Cartan subalgebra of
+  `R.identityComponent` with torus `B ⊆ G⁰`, `R.ambientWeylGroup 𝔥 = W(B : G)`, the
+  quotient `weylQuotient ⊤ B′` for the image `B′` of `B` in `G` (D7.2, with `G = H`).
+  Since `B` is connected with Lie algebra `𝔥`, `n ∈ G` normalizes `B` iff
+  `Ad(n) 𝔥 = 𝔥`, and centralizes `B` iff `Ad(n)` is `1` on `𝔥`. So `W(B : S)` acts
+  faithfully on `𝔥` by `Ad` (D1.7), and `Z_{G⁰}(B) = B` (D7.1′). An element `n` of
+  `N_G(B)` acts on forms by `(n·λ)(X) = λ(Ad(n)⁻¹X)` (`weylAct`, stated on `N_G(B)`); the
+  action factors through `W(B : G)`, and `det(w) = det(Ad(w)|_𝔟)`. `Ad(n)` maps the root
+  space of `α` to that of `n·α`, so the action permutes the roots. It is conjugation in
+  `𝔸`, so it preserves the trace form, and `⟨n·λ, n·α⟩ = ⟨λ, α⟩`; hence it preserves
+  regularity and maps the positive system of `X₀` to that of `Ad(n)X₀`, one making `λ`
+  dominant to one making `n·λ` dominant. It maps `dX^*(B)` to itself
+  (`ξ ↦ ξ(n⁻¹ · n)`), so it preserves the Harish-Chandra parameters.
+  `IsWeylConjugate λ λ′` is `∃ n ∈ N_{G⁰}(B), λ′ = n·λ`, an equivalence relation, and
+  `RegularParameterOrbit 𝔥` is the quotient of the regular Harish-Chandra parameters by
+  it: the set of `W(B : G⁰)`-orbits of S6.1′ (i).
+  *Comparison with D14.1.* For connected `G`, `⁰G = G` (D7.1′), the Cartan subgroup
+  `cartanSubgroup 𝔥 = Z_{⁰G}(𝔥)` of D14.1 is `B`, and, as `Z_G(B) = B`,
+  `cartanWeylGroup 𝔥 = N_{⁰G}(B)/B` is `W(B : G⁰) = W(B : G)`, with the same action on
+  `𝔥`. For a disconnected group the quotients differ in general: D14.1 centralizes `𝔥`
+  in all of `⁰G`, and the normalizer of `B` in `G` can meet several components.
+  *Realized reflections.* `IsRealizedReflection R′ 𝔥 α`, for a real reductive group `R′`
+  on the same `𝔸` (the ambient group), says that some `h` in the group of `R′` satisfies
+  `h X h⁻¹ = s_α X` in `𝔸` for every `X ∈ 𝔟`. Such an `h` normalizes `B = exp 𝔟`, and
+  the condition says that `s_α` is the image of an element of `W(B : H)`, `H` the group
+  of `R′`. With `R′ = R` it is `s_α ∈ W(B : G)`. D7.2 takes `R` to be
+  `R_H.identityComponent` and `R′ = R_H`, so that the reflection is tested in the full
+  group `H`. Stating the condition by conjugation in `𝔸` lets a root of `H⁰` be compared
+  with the elements of `H`. Every compact root `α` has `s_α ∈ W(B : G⁰)`: for connected
+  `G⁰`, `W(B : G⁰) = W(B : K ∩ G⁰)` is the Weyl group `W_K` of the compact roots (Knapp
+  1986, p. 310, by Theorem 4.41).
+  Inputs: D7.1′, D1.3, D1.4, D1.7, D14.1, Library `traceForm` (module
+  `…RealReductive.Parabolic`), Mathlib `Subgroup.normalizer`, `Subgroup.centralizer`.
+  Source: Harish-Chandra 1966, §1, p. 3 (the characters of `B` as a lattice in the
+  real-valued forms on `(−1)^{1/2} 𝔟`, the roots of `(𝔤, 𝔟)` and their pairing by the
+  Killing form, `W_G = N_G(B)/B` for connected `G`); Knapp 1986, §XII.7, p. 460 (integral
+  forms on `𝔟`, a positive system making `λ` dominant, the `Δ⁺`-simple compact roots),
+  Chapter IX, p. 310 (`W_K = W(B : G)` for connected `G`, `B` the analytic subgroup of
+  `𝔟`), and §IV.9, p. 101 (`W(T : G) = N_G(T)/Z_G(T)`); Knapp–Zuckerman 1982, Part I, §1,
+  p. 394 (the compact Cartan subgroup `B` as the connected analytic subgroup of the
+  identity component, distinct from the full centralizer of its Lie algebra, and
+  `W(B : G) = N_G(B)/Z_G(B)`).
+- D7.1‴ `IsInfinitesimalCharacterOfParameter`, `IsDiscreteSeriesOfParameter` —
+  `DiscreteSeriesParameter`.
+  *Infinitesimal character of a parameter.* For an elliptic Cartan subalgebra `𝔥`
+  (D7.1′) with `𝔟 = 𝔥 ∩ 𝔨`, a positive system `Δ⁺` of the roots of `𝔟` (D7.1″), forms
+  `λ : 𝔟 → ℂ` and `ν : 𝔞_G → ℂ` (`lieSplitComponent`), and `χ : Z(𝔤_ℂ) → ℂ`
+  (`envelopingCenter`, D1.4), `IsInfinitesimalCharacterOfParameter 𝔥 Δ⁺ λ ν χ` says:
+  there are a `𝔤_ℂ`-module `W` and a vector `w ≠ 0` in it, annihilated by the root spaces
+  of `Δ⁺`, on which `X ∈ 𝔟` acts by `(λ − ρ_{Δ⁺})(X)`, `X ∈ 𝔞_G` by `ν(X)`, and
+  `z ∈ Z(𝔤_ℂ)` by `χ(z)`. The positive system is an argument, so that a consumer
+  computes `χ` from one vector for one `Δ⁺`; S6.1′ and S13.1′ use the `Δ⁺` that makes `λ`
+  dominant, the one of the character formula below. The form `ν` is needed because
+  `𝔟_ℂ` is a Cartan subalgebra of `⁰𝔤_ℂ` but not of `𝔤_ℂ` when `𝔞_G ≠ 0`, and without
+  `ν` every `χ_{(λ,ν)}` would qualify. If `𝔞_G = 0`, as for `⁰G` (D1.8, `zeroReductive`)
+  and for every group with a compact Cartan subalgebra (D7.1′), then `𝔥 = 𝔟` is compact
+  and `ν = 0` is the only form. `𝔥_ℂ = 𝔟_ℂ ⊕ 𝔞_{G,ℂ}` is a Cartan
+  subalgebra of `𝔤_ℂ`, the roots of `(𝔤_ℂ, 𝔥_ℂ)` are those of `𝔟` extended by `0` on
+  the central `𝔞_G`, and `z` acts on such a `w` by `γ(z)(λ, ν)`, with `γ` the
+  Harish-Chandra homomorphism: by Knapp 1986, Lemma 8.17 and (8.24)–(8.25),
+  pp. 219–220, `z` lies in `γ′(z) + Σ_{α∈Δ⁺} U(𝔤_ℂ)E_α` and
+  `γ(z)(Λ) = γ′(z)(Λ − ρ)`. The Verma module of highest weight `(λ − ρ_{Δ⁺}, ν)`
+  provides `W` (p. 221). So for every `Δ⁺` exactly one `χ` qualifies,
+  `χ_{(λ,ν)} = γ(·)(λ, ν)`, and it does not depend on `Δ⁺` (Theorem 8.18, p. 220).
+  `Z(𝔤_ℂ)` is `Subalgebra.center ℂ (UniversalEnvelopingAlgebra ℂ R.complexLieAlgebra)`,
+  the centre that `Langlands.Archimedean.HasInfinitesimalCharacter` (module
+  `…Archimedean.RealGenericLargeReduction`) uses for `L = 𝔤_ℂ`, so the two notions meet
+  without a bridge. A representation has the infinitesimal character of parameter
+  `(λ, ν)` if `Z(𝔤_ℂ)` acts on its Harish-Chandra module by such a `χ`. A highest weight
+  vector of the finite-dimensional representation of highest weight `λ − ρ` is such a
+  `w`, which gives the description of S6.1′ (Borel–Wallach 2000, II.5.1, p. 40).
+  *Discrete series of a parameter.* Let `𝔥` be a compact Cartan subalgebra (D7.1′), so
+  `𝔟 = 𝔥`, `𝔞_G = 0` and `B = R.compactCartanSubgroup 𝔥 ⊆ G⁰ ⊆ ⁰G`. For a regular
+  Harish-Chandra parameter `λ` (D7.1″), a measure `μ` on `⁰G` and a Hilbert
+  representation `δ` of `G` (D4.1), `IsDiscreteSeriesOfParameter 𝔥 λ μ δ` says: `μ` is a
+  Haar measure (Mathlib `MeasureTheory.Measure.IsHaarMeasure`; it is non-zero and
+  positive on non-empty open sets), `δ` is irreducible, `IsDiscreteSeries R δ μ` (D7.1),
+  and there are a character `η` of `A_G` and a function `Θ` with
+  `IsRegularCharacterFunction δ η μ Θ` (D13.1′, where this argument is written `χ`; it
+  is not an infinitesimal character), and continuous characters `ξ_w` of `B` with
+  differentials `wλ − ρ` (`w ∈ W(B : G⁰)`, `compactWeylGroup`), such that for every
+  regular `b ∈ B` (D13.1)
+
+  `Θ(b) ∏_{α∈Δ⁺} (1 − ξ_{−α}(b)) = (−1)^q Σ_{w∈W(B : G⁰)} det(w) ξ_w(b)`.
+
+  Here `Δ⁺ = {α : ⟨λ, α⟩ > 0}`, `ρ = ρ_{Δ⁺}`, `q = ½ dim(⁰G/K)` and `ξ_{−α}` is the
+  character of `B` on the root space of `−α`. Each `wλ − ρ = w(λ − ρ) + (wρ − ρ)` lies in
+  `dX^*(B)`, so the `ξ_w` exist, and they are unique, as `B` is connected. The Haar
+  measure is part of the definition because D7.1 and D13.1′ accept any measure: for
+  `μ = 0` all integrated operators and integrals vanish, so every `Θ` satisfies the
+  trace identity. For `G = U(1)`, the trivial `δ` and `μ = 0`, every `Θ_n(z) = zⁿ` would
+  satisfy the formula (`B = G`, no roots, `W` trivial), and the predicate would hold for
+  every parameter `n`. The predicate is used for connected groups: S6.1′ and S13.1′ apply
+  it to connected `⁰G` (through D1.8), and D7.2 to `H⁰`. It is defined for every `R`, but
+  for a disconnected `G` it is not the classification of S6.1′ (see the example of `S₃`
+  there).
+  *Regular elements of `B`.* "Regular" is that of D13.1, for `b` as an element
+  of `⁰G`. `Ad(b)` is `1` on `𝔥_ℂ` and `ξ_α(b)` on the root space of `α`, so
+  `det((t + 1) − Ad b) = t^ℓ ∏_α (t + 1 − ξ_α(b))` with `ℓ = dim 𝔥`, and
+  `D_ℓ(b) = ∏_α (1 − ξ_α(b))`. So `b` is regular iff `ξ_α(b) ≠ 1` for every root, and
+  then the product on the left does not vanish. These elements are dense in `B`: the
+  others form the finite union of the proper closed subgroups `ker ξ_α`. The values of
+  `Θ` there are determined by `δ`: by D13.1′ (i) `Θ` is continuous on the regular
+  elements of `⁰G`, an open set; by (iii) two such functions for `δ` have the same
+  integrals against the test functions, hence agree `μ`-almost everywhere; the set where
+  they differ is then an open `μ`-null subset of the regular set, and it is empty because
+  the Haar measure `μ` is positive on non-empty open sets. Dividing by the product gives
+  the formula of S13.1′,
+  `Θ(b) = (−1)^q Σ_w det(w) ξ_{wλ−ρ}(b) / ∏_{α∈Δ⁺} (1 − ξ_{−α}(b))`, in Knapp's
+  normalization (`ε(λ) = 1` for the positive system of `λ`). Where `ξ_ρ` exists, it is
+  Knapp 1986, Theorem 12.7 (a), p. 436 (the numerator
+  `(−1)^q Σ_{w∈W_K} det(w) ξ_{wλ}` on `B`, with `W(B : G⁰) = W_K`, D7.1″) divided by the
+  Weyl denominator `ξ_ρ ∏_{α∈Δ⁺} (1 − ξ_{−α})`.
+  *A fixed positive system.* For a positive system `Δ₀⁺` with half-sum `ρ₀`, let
+  `S = {β ∈ Δ₀⁺ : ⟨λ, β⟩ < 0}`. Then `Δ⁺ = (Δ₀⁺ ∖ S) ∪ (−S)` and `ρ₀ − ρ = Σ_{β∈S} β`.
+  Since `1 − ξ_β = −ξ_β (1 − ξ_{−β})`,
+  `∏_{α∈Δ⁺} (1 − ξ_{−α}) = (−1)^{|S|} ξ_{ρ₀−ρ} ∏_{α∈Δ₀⁺} (1 − ξ_{−α})`, with
+  `ξ_{ρ₀−ρ} = ∏_{β∈S} ξ_β`. Dividing the defining identity by `ξ_{ρ₀−ρ}` gives
+
+  `Θ(b) ∏_{α∈Δ₀⁺} (1 − ξ_{−α}(b)) = (−1)^q ε₀(λ) Σ_{w∈W(B : G⁰)} det(w) ξ_{wλ−ρ₀}(b)`,
+
+  with `ε₀(λ) = (−1)^{|S|} = sign ∏_{α∈Δ₀⁺} ⟨λ, α⟩` and `ξ_{wλ−ρ₀} = ξ_w ξ_{ρ₀−ρ}⁻¹`,
+  the character with differential `wλ − ρ₀`. This is Harish-Chandra's normalization, with
+  one positive system for all parameters and the sign `ε(λ)` of Theorem 16.
+  *Uniqueness of the parameter.* Let `δ` satisfy the predicate for regular `λ` and `λ′`,
+  with the same `Θ` on the regular elements of `B` (above). The fixed-`Δ₀⁺` form gives
+  `ε₀(λ) Σ_w det(w) ξ_{wλ−ρ₀} = ε₀(λ′) Σ_w det(w) ξ_{wλ′−ρ₀}` on the regular elements
+  of `B`, hence on `B` by density and continuity. Characters of `B` with different
+  differentials are different, hence linearly independent. The `wλ`, `w ∈ W(B : G⁰)`,
+  are distinct: `W(B : G⁰)` acts faithfully on `𝔟` (D7.1″) as a subgroup of the Weyl group
+  of the roots (Knapp 1986, p. 310), in which only `1` fixes a regular form. So both
+  sides are sums of distinct characters with coefficients `±1`, the two sets
+  `{wλ − ρ₀}` and `{wλ′ − ρ₀}` agree, and `λ′ ∈ W(B : G⁰) λ`. Comparing numerators for
+  the two positive systems `Δ⁺(λ)` and `Δ⁺(λ′)` without this change of denominator would
+  not suffice: for `SL(2, ℝ)` the parameters `ρ` and `−ρ` both have numerator `1`.
+  *Equivalence.* Let `T` be a continuous linear isomorphism from the space of `δ` to that
+  of `δ′` with `T δ(g) = δ′(g) T`, both representations unitary on `⁰G` (bounded
+  equivalence). Then `IsDiscreteSeriesOfParameter 𝔥 λ μ δ` implies the same for `δ′`.
+  Irreducibility passes through `T`. `T` and `T*` intertwine the actions of `K`, so they
+  preserve `K`-finite vectors, and `⟨δ′(g)Tv, w⟩ = ⟨δ(g)v, T*w⟩`, so `δ′` has the
+  square-integrable coefficients of D7.1. `δ′(f) = T δ(f) T⁻¹` has the trace of `δ(f)`
+  (D5.1), so the same `η` and `Θ` serve.
+  *Why the character.* The predicate characterizes the discrete series of parameter `λ`
+  by Harish-Chandra's character on the regular elements of `B`. Harish-Chandra 1966,
+  Theorem 16, p. 96, gives, for connected semisimple `G` and each regular `λ`, a unique
+  discrete series `ω(λ)` with `Θ_{ω(λ)} = (−1)^q ε(λ) Θ_λ`. The map `λ ↦ ω(λ)` is
+  surjective, and `ω(λ₁) = ω(λ₂)` iff `λ₁` and `λ₂` are `W_G`-conjugate. On the regular
+  elements of `B`, `Θ_λ` is the quotient of `Σ_{s∈W_G} ε(s) ξ_{sλ}` by the Weyl
+  denominator (S13.1′). For connected `G`, if `δ` satisfies the predicate, then
+  `δ = ω(λ′)` for some `λ′`, which also satisfies it, and the uniqueness above gives
+  `λ′ ∈ W(B : G⁰) λ`, so `δ ≅ ω(λ)`. Conversely `ω(λ)` satisfies it. The passage to
+  connected `⁰G` with compact centre and to the shifted lattice is that of S13.1′. The
+  ρ-cover of D14.2 is not needed: the quotient is written with the integral `wλ − ρ`.
+  The alternative, the infinitesimal character `χ_λ` with the lowest `K`-type
+  `λ + ρ_n − ρ_k` (S6.6), would need a further uniqueness theorem to characterize the
+  representation and is not used.
+  *Consequences.* S6.1′ keeps its content. Every regular parameter has a discrete series
+  of parameter `λ`, and two parameters give equivalent ones iff they are
+  `W(B : G⁰)`-conjugate. Every discrete series of a connected `⁰G` has a parameter, and
+  it has the infinitesimal character of parameter `λ`. For S13.1′ the formula becomes the
+  defining property: it asserts that every discrete series `π` of `G` modulo `A_G`
+  satisfies `IsDiscreteSeriesOfParameter 𝔥 λ μ π` for `⁰G` (`zeroReductive`, D1.8, where
+  `𝔞 = 0`) and some regular `λ`, with the infinitesimal character of parameter `(λ, 0)`.
+  The existence of `λ` is its content. In S14.5 (a) the case of the discrete series of
+  parameter `λ` is this definition multiplied by `ξ_ρ` on the ρ-cover (D14.2), a
+  transcription; S14.5's Cartan subgroup of split rank `0` is `B` by the comparison in
+  D7.1′. The general shape of (a) and the case of limits keep their content.
+  Inputs: D1.4, D4.1, D7.1, D7.1′, D7.1″, D13.1, D13.1′, Mathlib
+  `MeasureTheory.Measure.IsHaarMeasure`. Source: Harish-Chandra 1966, §1, p. 3 (one
+  positive system and the sign `ε`), and §41, Theorem 16, p. 96, and its proof,
+  pp. 96–100; Knapp 1986, Theorem 12.7 (a)–(b), p. 436, Chapter IX, p. 310 (`W_K` and
+  the Weyl group of the roots), and §VIII.5, pp. 218–221 (the Harish-Chandra
+  homomorphism).
 - S2.8 `TemperedLpXiStatement` (scope *inner type*): for irreducible admissible unitary
   `π`, `IsTempered` (all `L^{2+ε}`) iff `IsTemperedXi`. Inputs: D7.1, S2.3. Source:
   Knapp 1986, §VII.11, p. 198, property (1), and Theorem 8.53, §VIII.14, pp. 258–266.
@@ -2540,7 +2893,34 @@ on `G` and on `G⁰` agree.
   that of `ρ`. In general the discrete series with parameter `λ` of a compact group is
   the irreducible representation of highest weight `λ − ρ` (Borel–Wallach 2000, II.5.1,
   p. 40: the infinitesimal character `χ_λ` is that of the finite-dimensional
-  representation of highest weight `λ − ρ`). Inputs: S6.1, S1.4, D1.8.
+  representation of highest weight `λ − ρ`). *Objects.* `T` is the compact Cartan
+  subgroup `B` of D7.1′ for `⁰G` (through D1.8; a compact Cartan subalgebra `𝔱 ⊆ 𝔨` of
+  `⁰𝔤`, and `T` its centralizer in the connected `⁰G`). By D7.1′ it is also the Cartan
+  subgroup of D14.1 of the elliptic Cartan subalgebra `𝔱 ⊕ 𝔞_G` of `𝔤`. The parameters are those of
+  `IsHarishChandraParameter` and `IsRegularParameter` (D7.1″). The discrete series with
+  parameter `λ` is `IsDiscreteSeriesOfParameter`, Harish-Chandra's character on the
+  regular elements of `T`, for a Haar measure of `⁰G`. The infinitesimal character of parameter `λ` is
+  `IsInfinitesimalCharacterOfParameter` (D7.1‴) for `⁰G` (`zeroReductive`, D1.8), with
+  `ν = 0` and the positive system making `λ` dominant. D7.1‴ records what this choice
+  leaves to the statement. *Clauses.* For `⁰G` connected, the statement asserts:
+  (i) every discrete series of `⁰G` is a discrete series of some regular parameter `λ`;
+  two regular parameters of one discrete series are `IsWeylConjugate` (D7.1″, the action
+  of `N_{⁰G}(T)` on `𝔱` by `Ad`, `W(T : ⁰G) = W_K`); every regular parameter has a
+  discrete series; and two discrete series of the same parameter are equivalent. The
+  equivalence is bounded equivalence: a continuous linear isomorphism of the Hilbert
+  spaces intertwining the actions, which `IsDiscreteSeriesOfParameter` respects (D7.1‴).
+  Equivalently, the classes correspond bijectively to `RegularParameterOrbit` (D7.1″).
+  (ii) A discrete series of parameter `λ` has the infinitesimal character of parameter
+  `λ`. (iii) The centre `Z` of `⁰G` lies in `T` and acts in a discrete series of
+  parameter `λ` by `ξ_{λ−ρ}`, the character of `T` with differential `λ − ρ` (unique,
+  as `T` is connected). For (iii): `Ad(z) = 1` for `z ∈ Z`, so `z` lies in `T`, the
+  centralizer of `𝔱` in the connected `⁰G` (D7.1′), `ξ_α(z) = 1` for every root, and
+  `ξ_{wλ−ρ}(z) = ξ_{λ−ρ}(z)` for `w ∈ W(T : ⁰G)`. By Schur's lemma `z` acts by a scalar
+  `ω(z)`, so `Θ(zb) = ω(z)Θ(b)` almost everywhere, hence on the regular set by
+  continuity (as in D7.1‴). The formula of D7.1‴ is not identically `0` on the regular
+  elements of `T` (the characters `ξ_{wλ−ρ}` are distinct for regular `λ`), and
+  comparing gives `ω = ξ_{λ−ρ}` on `Z`. The clause saves the consumers this argument. Inputs: S6.1,
+  S1.4, D1.8, D7.1′–D7.1‴.
   Source: Harish-Chandra 1966, §1, pp. 3–4, and Theorem 16, p. 96 (connected semisimple
   groups); Borel–Wallach 2000, II.5.1, p. 40 (the same parametrization, computed on the
   real form of the simply connected complex group, where `ρ` is integral), and the proof
@@ -2762,24 +3142,58 @@ on `G` and on `G⁰` agree.
 - D7.2 `IsLimitOfDiscreteSeries`, `IsNondegenerateLimit`, `IsBasicData P δ ν`,
   `IsFineLimit`, `IsFineBasicData P δ ν`,
   `basicRepresentation P δ ν` — `BasicRepresentation`. Let `H` be a real reductive group
-  (used for `H = M`, the zero Levi group of a cuspidal pair) whose identity component
-  has a compact Cartan subgroup `B`. A *limit of discrete series* of `H⁰` is
-  `π(λ, Δ⁺) = ψ_{λ+μ}^{λ}(π_{λ+μ})`, Zuckerman's tensoring functor applied to the
-  discrete series with regular parameter `λ + μ`. Here `λ` is a possibly singular
-  parameter in `ρ + dX^*(B)` (as in S6.1′), `Δ⁺` is a positive system making `λ`
-  dominant, and `μ` is dominant integral with `λ + μ` regular. It is *nondegenerate* when
-  `⟨λ, α⟩ ≠ 0` for every `Δ⁺`-simple compact root `α`; then it is non-zero, irreducible
-  and tempered (Theorem 12.26 (a), (b)). This test is weaker than Knapp–Zuckerman's
-  nondegenerate data (`IsFineLimit` below), and S6.2 (a) shows that it does not make the
-  data of a tempered representation unique. For regular `λ` it is the discrete series of
-  parameter `λ`. A representation `δ` of `H` is a nondegenerate limit of discrete series
-  if it is irreducible and its restriction to `H⁰` is a finite sum of nondegenerate
-  limits of discrete series of `H⁰` (Borel–Wallach 2000, II.5.5, for the finite sum).
+  with structure `R_H` (used for `H = M`, the zero Levi group of a cuspidal pair) whose
+  identity component `H⁰` (`R_H.identityComponent`, D7.1′) has a compact Cartan
+  subalgebra `𝔥 = 𝔟 ⊆ 𝔨`, with compact Cartan subgroup `B = exp 𝔟 ⊆ H⁰` (D7.1′). Then `H⁰` has no split centre, and
+  the group that is translated is the connected group `H⁰`, Knapp's setting (a linear
+  connected reductive group with `rank = rank K`); the limits of `H` are assembled from
+  those of `H⁰` below. A *limit of discrete series* of `H⁰` is
+  `π(λ, Δ⁺) = ψ_{λ+μ}^{λ}(π_{λ+μ})` (Knapp writes `ψ_λ^{λ+μ}`), Zuckerman's tensoring
+  functor (D4.3′) applied to the discrete series with regular parameter `λ + μ` (D7.1‴).
+  Here `λ` is a possibly singular Harish-Chandra parameter (D7.1″, the set
+  `ρ + dX^*(B)` of S6.1′), `Δ⁺` is a positive system making `λ` dominant, and
+  `μ ∈ dX^*(B)` is `Δ⁺`-dominant with `λ + μ` regular. As in Knapp, `π(λ, Δ⁺)` is
+  defined up to infinitesimal equivalence, and the choice of `μ` does not matter
+  ((12.59), p. 460). *Lean form.* For a Hilbert representation `δ` of `H⁰`,
+  `IsLimitOfDiscreteSeries 𝔥 λ Δ⁺ δ` (for `R_H.identityComponent`) says that there are such a
+  `μ`, a discrete series `π` of parameter `λ + μ` (`IsDiscreteSeriesOfParameter` for a
+  Haar measure, D7.1‴), a finite-dimensional irreducible Hilbert representation `F` of
+  `H⁰` with lowest weight `−μ` for `Δ⁺`, and the `χ` with
+  `IsInfinitesimalCharacterOfParameter 𝔥 Δ⁺ λ 0 χ` (D7.1‴; `ν = 0`, the only form, as
+  `H⁰` has no split centre), such that the Harish-Chandra modules of `δ`, `π` and `F`
+  satisfy `IsTensoringImage` (D4.3′): `HC(δ) ≅ p_λ(HC(π) ⊗ HC(F))`. For each
+  representation `τ` among `δ`, `π` and `F`, the space of `HC(τ)` is
+  `harishChandraSpace R τ.toFrechet` for `R = R_H.identityComponent`. Its actions `ρ`
+  and `dτ` satisfy `IsHarishChandraModuleOf R τ.toFrechet ρ dτ` (D4.3), so `K` acts
+  by restriction of `τ` and `𝔤_ℂ` by differentiation on its smooth `K`-finite vectors.
+  Lowest weight `−μ` means a non-zero vector of `HC(F)`
+  on which `X ∈ 𝔟` acts by `−μ(X)` and the root spaces of `−α`, `α ∈ Δ⁺`, act by `0`.
+  Knapp's `F_{−μ}` is this representation (p. 378). The data are *nondegenerate* when
+  `⟨λ, α⟩ ≠ 0` for every `Δ⁺`-simple compact root `α`. Then `HC(δ)` is non-zero and
+  irreducible (Theorem 12.26 (a), (b)), and the infinitesimal-equivalence class of `δ`
+  contains an irreducible tempered unitary representation of `H⁰` (Corollary 12.27,
+  p. 461, from Theorems 12.26 and 8.53). `δ` itself need not be unitary in its given
+  norm: for a compact connected `H⁰`, `μ = 0` and `F` trivial, an irreducible
+  representation with an equivalent but non-invariant inner product has the
+  Harish-Chandra module of the unitary discrete series of its parameter and fails the
+  unitarity of D7.1. So `IsLimitOfDiscreteSeries` constrains only the infinitesimal
+  class, and `IsBasicData` below requires the given norm to be unitary. This test is
+  weaker than Knapp–Zuckerman's nondegenerate data (`IsFineLimit` below), and S6.2 (a)
+  shows that it does not make the data of a tempered representation unique. For regular
+  `λ`, `δ` is infinitesimally equivalent to the discrete series of parameter `λ` (Knapp,
+  p. 460). A representation `δ` of `H` is a nondegenerate limit of discrete series
+  (`IsNondegenerateLimit`) if it is irreducible and its restriction to `H⁰` is a finite
+  sum of nondegenerate limits of discrete series of `H⁰`: its space is the internal
+  direct sum of finitely many closed `H⁰`-invariant subspaces, each of which, as a
+  representation of `H⁰`, satisfies `IsLimitOfDiscreteSeries` (for
+  `R_H.identityComponent`) with nondegenerate data
+  (Borel–Wallach 2000, II.5.5, for the finite sum).
   `IsBasicData P δ ν` holds when `P` is cuspidal (D6.1′), `ν ∈ 𝔞_ℂ^*` is arbitrary,
   and `δ` is one of the following:
   - an *irreducible* discrete series representation of `M`: a Hilbert representation
     of `M` (D4.1) that is irreducible (`IsIrreducible`, D4.1), admissible for `K ∩ M`
-    (`IsAdmissibleLC`, D4.1) and satisfies `IsDiscreteSeries` (D7.1). Since `M` has
+    (`IsAdmissibleLC`, D4.1) and satisfies `IsDiscreteSeries` (D7.1) for a Haar measure
+    of `M` (two Haar measures are proportional, so the choice does not matter). Since `M` has
     compact centre, `⁰M = M`, so this is the classical discrete series of `M` (S6.5);
   - a nondegenerate limit of discrete series of `M`, which is irreducible by
     definition, and which is moreover *unitary on all of `M`* in its given Hilbert
@@ -2816,20 +3230,25 @@ on `G` and on `G⁰` agree.
   1990, p. 194, which uses irreducible unitary representations of `M`. For such data `basicRepresentation P δ ν = normalizedInduction P δ ν`,
   also written `π_{δ,ν}`. *Fine data.* A nondegenerate limit `δ` of `H` is *fine*
   (`IsFineLimit δ`) when, for one constituent `π(λ, Δ⁺)` of `δ|_{H⁰}`, every root `α` of
-  `(𝔥_ℂ, 𝔟_ℂ)` with `⟨λ, α⟩ = 0` has its reflection `s_α` outside
-  `W(B : H) = N_H(B)/Z_H(B)`. The constituents are `H`-conjugate, so the choice does not
-  matter. A compact root `α` has `s_α ∈ W(B : H⁰)`, so a fine limit passes the test
-  above, and every discrete series is fine (no root is orthogonal to a regular `λ`).
+  `𝔟` (D7.1″) with `⟨λ, α⟩ = 0` has its reflection `s_α` outside
+  `W(B : H) = N_H(B)/Z_H(B)` (`ambientWeylGroup`, D7.1″): `IsRealizedReflection R_H 𝔥 α`
+  fails, the reflection being tested in the full group `H`, not only in `H⁰`. The
+  constituents are `H`-conjugate, so the choice does not matter. A compact root `α` has
+  `s_α ∈ W(B : H⁰) ⊆ W(B : H)` (D7.1″), so a fine limit passes the test above, and every
+  discrete series is fine (no root is orthogonal to a regular `λ`).
   `IsFineBasicData P δ ν` is `IsBasicData P δ ν` with `δ` fine. The fine data at the
   parabolic subgroups `P_i` containing a fixed minimal one are the family `(M_i)^_L` of
   Clozel–Delorme 1990, p. 194, over which their Theorem 1, p. 195, quantifies. Every
   parabolic subgroup is `K`-conjugate to such a `P_i` (`G = K P₀`), and the trace of
   `π_{δ,ν}` depends only on the Levi data (Clozel–Delorme 1990, p. 194). S6.2′ passes
-  from `IsBasicData` to `IsFineBasicData`. Inputs: D4.1, D6.1′, D6.2, D7.1, S6.1′ (for `H⁰`,
-  the discrete series of parameter `λ + μ`). Source: Knapp 1986, §XII.7, p. 460,
+  from `IsBasicData` to `IsFineBasicData`. Inputs: D4.1, D4.3, D4.3′, D6.1′, D6.2, D7.1,
+  D7.1′–D7.1‴ (for `H⁰`, the discrete series of parameter `λ + μ`). A definition
+  does not take a statement as input; S6.1′ is not one, since the discrete series of
+  parameter `λ + μ` is the predicate of D7.1‴. Source: Knapp 1986, §XII.7, p. 460,
   with Theorem 12.26 there (limits of discrete series, for linear connected groups with
-  simply connected complexification, whose integral forms are these parameters) and the
-  tensoring functor of §X.9; Clozel–Delorme 1990, introduction, p. 194 (basic
+  simply connected complexification, whose integral forms are these parameters),
+  Corollary 12.27, p. 461 (the unitary tempered realization), Chapter IX, p. 310
+  (`W(B : H⁰) = W_K`), and the tensoring functor of §X.9; Clozel–Delorme 1990, introduction, p. 194 (basic
   representations, and the family `(M_i)^_L` of irreducible unitary nondegenerate limits
   "cf. [17], §12"); Knapp–Zuckerman 1982, Part II, §12, p. 473 (nondegenerate data: for
   each root `α` of `(𝔪_ℂ, 𝔟_ℂ)` with `⟨λ, α⟩ = 0`, `p_α ∉ W(B : M)`), with Part I, §1,
@@ -4087,6 +4506,15 @@ consumer of §5.12 from it.
   The values on the other Cartan subgroups and the Weyl integration formula are not part
   of it, and B13.3 uses neither. The trace identity and continuity determine the
   restriction of `Θ` to the regular set.
+  *Objects.* `T` is the compact Cartan subgroup of D7.1′ for `⁰G` (through D1.8), `λ` a
+  regular Harish-Chandra parameter (D7.1″) and the infinitesimal character of parameter
+  `λ` that of D7.1‴ for `⁰G` (D1.8), with `ν = 0` and the `Δ⁺` of the formula. The
+  displayed formula, with `μ` a Haar measure of `⁰G`, is the defining property of
+  `IsDiscreteSeriesOfParameter` (D7.1‴), which also records its form for one fixed
+  positive system, with the sign `ε(λ)` below.
+  So the statement says that `π` is a discrete series of some regular parameter `λ` in
+  that sense, with the infinitesimal character of parameter `λ` on `⁰𝔤_ℂ`, and the
+  existence of `λ` is its content.
   *Sign.* Harish-Chandra fixes one positive system, sets
   `ε(λ) = sign ∏_{α > 0} ⟨α, λ⟩` and proves `Θ_{ω(λ)} = (−1)^q ε(λ) Θ_λ`, where
   `Θ_λ` is the invariant eigendistribution with `Δ Θ_λ = Σ_{s ∈ W_G} ε(s) ξ_{sλ}` on the
@@ -4102,8 +4530,8 @@ consumer of §5.12 from it.
   acceptable as well, so that the half-sum of the positive compact roots is integral
   too. The statement assumes neither: the shifted-lattice calculation above defines the
   quotient on the original torus `T`.
-  Inputs: D13.1, D13.1′, S13.1, S6.1′ (the lattice only, not the bijection), S6.1, S6.5, D7.1, S1.4,
-  S2.4, D1.8.
+  Inputs: D13.1, D13.1′, S13.1, S6.1′ (the lattice only, not the bijection), S6.1, S6.5, D7.1,
+  D7.1′–D7.1‴, S1.4, S2.4, D1.8.
   Source: Harish-Chandra 1966, §41, Theorem 16, p. 96, and its proof, Lemmas 82–83,
   pp. 96–100 (connected semisimple groups, acceptable from §39, p. 90, on; the definition of `Θ_λ` from
   Harish-Chandra's *Discrete series I*, Theorem 3, as recalled on p. 99, and the Weyl
@@ -4586,14 +5014,24 @@ and `MaximalCompactStatement`, and none of these definitions.
   discrete series and of their limits on a compact Cartan subgroup. Let `B` be a
   θ-stable Cartan subgroup of `⁰G` of split rank `0`, `Φ⁺` a positive system, `B̃` the
   ρ-cover (D14.2) and `q = dim(⁰G/K)/2`. Let `δ` be a discrete series of `G` modulo
-  `A_G` (S6.5) or a nondegenerate limit of discrete series (D7.2, with `H = G`), with a
-  regular character `Θ_δ` (D13.1′). (a) On the regular elements of `B`, `Δ Θ_δ` (a
+  `A_G` (S6.5) or a representation of `G` with an `A_G`-character whose restriction to
+  `⁰G` is a nondegenerate limit of discrete series (D7.2 with `H = ⁰G`, through D1.8),
+  with a regular character `Θ_δ` (D13.1′). The tensoring functor of D7.2 translates on
+  the identity component of `⁰G`, whose compact Cartan subalgebra is `𝔟 = 𝔥 ∩ 𝔨` for the
+  Lie algebra `𝔥` of `B` (D7.1′); the `A_G`-character of `δ` is carried separately and
+  is not translated. These groups may coincide: when `𝔞_G = 0`, `⁰G = G`, and when
+  moreover `G` is connected, the identity component of `⁰G` is `G` and the translation
+  is on `G` itself. For `G = SL₂(ℝ)` (Lie centre `0`, compact Cartan subgroup `SO(2)`)
+  these are the translates to `D_1^+` and `D_1^−` of Knapp 1986, §XII.7, p. 460.
+  (a) On the regular elements of `B`, `Δ Θ_δ` (a
   function on `B̃`) is a finite combination `Σ_w c_w η_w` of genuine characters `η_w` of
   `B̃` (`η_w(1, −1) = −1`), where `w` runs over `W(⁰G, B)` and `η_w = w · η_1` (the
   covers identified as in D14.2), with `c_w = ε_I(w) c_1` for the imaginary signature
-  of S14.3 (c). For connected `⁰G` and the discrete series of parameter `λ` (S6.1′) it
+  of S14.3 (c). For connected `⁰G` and the discrete series of parameter `λ` (D7.1‴ for
+  `⁰G`, whose compact Cartan subgroup is `B` by D7.1′) it
   is `(−1)^q Σ_{w∈W(⁰G,B)} ε(w) ξ_{wλ}` when `Φ⁺` is the positive system that makes
-  `λ` dominant; for another `Φ⁺` the sign `ε(λ) = sign ∏_{α∈Φ⁺} ⟨α, λ⟩` of
+  `λ` dominant. For that case this is the defining formula of D7.1‴ multiplied by `ξ_ρ`
+  on `B̃`, a transcription of the definition; for another `Φ⁺` the sign `ε(λ) = sign ∏_{α∈Φ⁺} ⟨α, λ⟩` of
   Harish-Chandra 1966, Theorem 16, p. 96, enters. For the limit `π(λ, Δ⁺)` it is the
   same sum with `Φ⁺ = Δ⁺`. (b) Let `η` be a genuine character of `B̃`. By (a), its
   coefficient in `Δ Θ_δ` is `c_1` times the sum of `ε_I(w)` over the `w` with
@@ -4613,7 +5051,7 @@ and `MaximalCompactStatement`, and none of these definitions.
   eigendistributions `Θ_λ` with these values on `B` and his identification of the
   discrete series characters among them; the limits by Zuckerman's tensoring functor
   (D7.2), which continues the formula to the walls of noncompact roots; the passage to
-  finitely many components as in S13.1. Inputs: D7.2, D13.1′, D14.1, D14.2, S6.1′, S6.5,
+  finitely many components as in S13.1. Inputs: D7.1‴, D7.2, D13.1′, D14.1, D14.2, S6.1′, S6.5,
   S13.1, S14.1, S14.3. Source: Harish-Chandra 1966, §41, Theorem 16, p. 96 (with the
   eigendistributions `Θ_λ` of his Theorem 15; connected semisimple groups); Knapp 1986,
   §XII.3, pp. 436–446 (the formula on the compact Cartan subgroup), §XII.7, pp. 460–466
@@ -5522,8 +5960,10 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   10.2, p. 334, and its proof, (10.1)–(10.2) and Lemmas 10.3–10.4, pp. 334–335;
   Proposition 10.5 and Theorem 10.6, p. 336); §X.3, pp. 347–349 ((10.20)–(10.23),
   Lemma 10.15, compared in §2.9, not used); Proposition 10.24 and Theorem 10.25,
-  pp. 355–356; Theorem 10.36, p. 372; §X.9 (the Zuckerman tensoring functor); §XII.7,
-  p. 460 (limits of discrete series, Theorem 12.26); for WP14, from the table of
+  pp. 355–356; Theorem 10.36, p. 372; §X.9, pp. 374–379 (the Zuckerman tensoring
+  functor: Proposition 10.41, and p. 378, the functors `p_λ`, `(·) ⊗ F`, `φ` and `ψ`);
+  §XII.7, p. 460 (limits of discrete series, (12.59), Theorem 12.26); for D7.1‴: §VIII.5,
+  pp. 218–221 (Lemma 8.17, (8.24)–(8.25), Theorem 8.18, and the Verma module on p. 221); for WP14, from the table of
   contents and the pages named: §V.6, pp. 137–141 (Proposition 5.27, the Weyl
   integration formula, as cited on p. 402); §X.3, pp. 347–353; §XI.4, pp. 401–403
   (p. 402: the functions `F_f^{G/T}`, Lemma 10.17, the jump formulas (11.36)), with
@@ -5544,7 +5984,7 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   p. 114; Theorem 5.5.6, p. 155 (finitely many irreducible `(𝔤, K)`-modules
   with a given infinitesimal character); Lemma 6.A.4.1 and Theorem 6.A.4.2,
   pp. 220–224 (Harish-Chandra's theorem on infinitesimally unitary modules, for
-  connected `G`); for WP14: §2.3, pp. 56–59
+  connected `G`); for WP14 and D7.1′: §2.3, pp. 56–59
   (Cartan subgroups); 2.4.4 (§2.4, pp. 60–64, the Weyl integration formula); 7.4.1,
   p. 243; Theorem 7.4.6, p. 247 (`F_f^T` for a compact Cartan subgroup, continuous from
   `𝒞(G)`); 7.4.8–7.4.10, pp. 248–250 (`F_f^H` for a general Cartan subgroup, under
