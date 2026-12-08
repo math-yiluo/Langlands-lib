@@ -6,8 +6,9 @@ import Langlands.Representation.Classification.SegmentFullJacquetCentral
 /-!
 # Column-invariant vectors and the cyclic row shift
 
-The simple \(q\)-eigenvalue condition forces constant coefficients across
-the corresponding transposition. In the rectangular model, column-invariant
+For injective parameters and \(q+1\ne0\), the simple \(q\)-eigenvalue
+condition forces constant coefficients across the transposition of two
+distinct indices. In the rectangular model, column-invariant
 coefficients supported on row-decreasing permutations are fixed by the
 permutation of the rows.
 -/
@@ -33,8 +34,9 @@ private theorem simpleGenerator_mulVec_apply (q : k) (χ : α → k) (i j : α) 
     Function.comp_apply, Pi.add_apply, Pi.sub_apply]
   rfl
 
-/-- In the specialized Weyl basis the simple \(q\)-eigenspace consists
-exactly of vectors with equal coefficients across the reflection. -/
+/-- For injective parameters, distinct reflected indices and \(q+1\ne0\),
+the simple \(q\)-eigenvectors in the specialized Weyl basis are exactly
+those with equal coefficients across the reflection. -/
 theorem simpleGenerator_mulVec_eq_smul_iff (q : k) {χ : α → k} (hχ : Function.Injective χ)
     {i j : α} (hij : i ≠ j) (hq : q + 1 ≠ 0) (x : W → k) :
     (simpleGenerator q χ i j).mulVec x = q • x ↔

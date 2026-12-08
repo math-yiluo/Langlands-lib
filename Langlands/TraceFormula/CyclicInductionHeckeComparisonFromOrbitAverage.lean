@@ -17,6 +17,7 @@ open MeasureTheory Langlands.HarmonicAnalysis
 open Langlands.Automorphic Langlands.Automorphic.Unramified Langlands.BaseChange
 open Langlands.Global Langlands.Global.AdelicFunctoriality Langlands.JacquetLanglands
 open Langlands.Automorphic.CuspidalOperatorRealization
+open Langlands.Unramified (SpectralSystem)
 open scoped Langlands.Global.AdelicFunctoriality.FiniteExtension
 
 namespace Langlands.TraceFormula
@@ -95,6 +96,120 @@ private local instance : BorelSpace Hw := ⟨rfl⟩
 
 
 open Langlands.Unramified (SphericalHeckeAlgebra Eigenvalues) in
+/-- Separate the Hecke fibre using numerical systems whose Euler polynomials agree
+cofinitely with the arithmetic presentations. Averaging uses the common Hecke
+character of the inducing orbit at every tested place. -/
+def CyclicInductionHeckeComparisonFromNumericalSpectraStatement
+    (hw₁ : ∀ w, w = w₁) (σ : E ≃ₐ[F] E) (hr : r + 1 = (m + 1) * l)
+    {T : CuspidalOperatorRealization E m} (P₁ : CuspidalSpectralPresentation.{uE, uW} T)
+    (κ : Fvˣ →* Circle) (b : Module.Basis (Fin l) Fv Ew) (e₀ : Ew)
+    (μG : Measure Gv) [μG.IsHaarMeasure] (μH : Measure Hw) [μH.IsHaarMeasure] : Prop :=
+  IsCyclicAlgebra σ l →
+  let θ := uniquePlaceCompletionAutEquiv w₁ hw₁ σ
+  let X := CyclicInductionRegularMatchingPair (m := m) w₁ b κ θ e₀ μG μH
+  let ρ : Gv →* GeneralLinear (r + 1) Fv :=
+    (GeneralLinear.reindex (R := Fv) (finCongr hr)).symm.toMonoidHom
+  ∀ (S : Finset (FinitePlace F)) (I : Type uE) (J : Type uF)
+    (U : I → CuspidalOperatorRealization E m)
+    (Q : ∀ i, CuspidalSpectralPresentation.{uE, uW} (U i))
+    (Ξ : J → CuspidalOperatorRealization F r)
+    (D : ∀ j, CuspidalSpectralPresentation.{uF, uV} (Ξ j)),
+    ∀ (Pnum : I → SpectralSystem (FinitePlace E) (m + 1))
+      (Dnum : J → SpectralSystem (FinitePlace F) (r + 1)),
+    (∀ i, (Pnum i).SameEulerPolynomials (Q i).spectralSystem) →
+    (∀ j, (Dnum j).SameEulerPolynomials (D j).spectralSystem) →
+    let V := {p : FinitePlace F // p ∉ S}
+    let H := fun p : V => SphericalHeckeAlgebra (CompletionPadic.padicField p.1) r
+    letI : ∀ p : V, Semiring (H p) := fun _ => inferInstance
+    letI : ∀ p : V, Algebra ℂ (H p) := fun _ => inferInstance
+    ∀ (χ : I ⊕ J → (p : V) → H p →ₐ[ℂ] ℂ)
+      (s : I ⊕ J → V → Eigenvalues (r + 1))
+      (a : I → ℂ) (d : J → ℂ) (ordinary : I → X → ℂ) (twisted : J → X → ℂ) (c : ℂ),
+    (∀ z (p : V), IsSatakeCharacter (CompletionPadic.padicField p.1) r (s z p) (χ z p)) →
+    (∀ i (p : V), ∃ h : ∀ w : FinitePlacesAbove E p.1, w.1 ∉ (Pnum i).exceptional,
+      (s (.inl i) p).eulerPolynomial = (Pnum i).inducedEulerPolynomial p.1 h) →
+    (∀ j (p : V), ∃ h : p.1 ∉ (Dnum j).exceptional,
+      (s (.inr j) p).eulerPolynomial = (Dnum j).eulerPolynomial p.1 h) →
+    (∀ (p : V) (h : H p), ∃ C : ℝ, ∀ z, ‖χ z p h‖ ≤ C) →
+    (∀ (p : V) (h : H p), ∃ h' : H p, ∀ z, χ z p h' = starRingEnd ℂ (χ z p h)) →
+    (∀ (x : X) (T' : Finset V) (h : (p : V) → H p), ∃ A B : ℂ,
+      HasSum (fun i => (a i * ordinary i x) * ∏ p ∈ T', χ (.inl i) p (h p)) A ∧
+      HasSum (fun j => (d j * twisted j x) * ∏ p ∈ T', χ (.inr j) p (h p)) B ∧ A = c * B) →
+    Function.Injective (fun i => (U i).isoClass) →
+    Function.Injective (fun j => (Ξ j).isoClass) →
+    ∀ (i₀ : I) (o : Fin l → I) (aOrbit : Fin l → ℂ),
+      Function.Injective o → (∑ j, aOrbit j) ≠ 0 →
+      (∀ j (p : V), χ (.inl (o j)) p = χ (.inl i₀) p) →
+      (Q i₀).spectralSystem.SameEulerPolynomials P₁.spectralSystem →
+      (∀ j : Fin l, T.isoClass.IsGaloisConjugate ((σ ^ (j : ℕ))⁻¹) (U (o j)).isoClass ∧
+        ((Q (o j)).localComponent w₁.1).IsIrreducible) →
+      ∀ (hQ : ∀ j, IsAdmissible ((Q (o j)).localComponent w₁.1).representation),
+      ∀ (characterTrace : X → ℂ),
+      (∀ j x, Character.distribution μH ((Q (o j)).localComponent w₁.1).representation (hQ j) x.1.2 =
+        characterTrace x) →
+      (∀ j x, a (o j) * ordinary (o j) x = aOrbit j * characterTrace x) →
+      ∀ (hD : ∀ j, IsAdmissible (((D j).localComponent v₁).representation.comp ρ))
+        (A : ∀ j, Module.End ℂ ((D j).localComponent v₁).Space),
+      (∀ j, IsKappaIntertwiner κ (((D j).localComponent v₁).representation.comp ρ) (A j)) →
+      (∀ j x, twisted j x =
+        twistedDistribution μG (((D j).localComponent v₁).representation.comp ρ) (hD j) (A j)
+          x.1.1) →
+      HasCyclicInductionCuspidalHeckeComparisonAt.{uF, uE, uV, uW} w₁ hw₁ σ hr P₁ κ b e₀ μG μH
+
+omit [Module.Finite F E] in
+set_option maxHeartbeats 16000000 in
+theorem cyclicInductionHeckeComparisonFromNumericalSpectra
+    (hw₁ : ∀ w, w = w₁) (σ : E ≃ₐ[F] E) (hr : r + 1 = (m + 1) * l)
+    {T : CuspidalOperatorRealization E m} (P₁ : CuspidalSpectralPresentation.{uE, uW} T)
+    (κ : Fvˣ →* Circle) (b : Module.Basis (Fin l) Fv Ew) (e₀ : Ew)
+    (μG : Measure Gv) [μG.IsHaarMeasure] (μH : Measure Hw) [μH.IsHaarMeasure] :
+    CyclicInductionHeckeComparisonFromNumericalSpectraStatement.{uF, uE, uV, uW}
+      w₁ hw₁ σ hr P₁ κ b e₀ μG μH := by
+  classical
+  intro hcyc θ X ρ S I J U Q Ξ D Pnum Dnum hPnum hDnum V H χ s a d ordinary twisted c
+    hSat hUp hLow hBd hSt hCmp hinjU hinjΞ i₀ o aOrbit ho ha hmem hRef hOrb hQ
+    characterTrace hCharTrace hupper hD A hA htw
+  have hn : 0 < l := Nat.pos_of_ne_zero fun hl => ha (by simp [hl])
+  let a₀ := (∑ j, aOrbit j) / (l : ℂ)
+  let weight (i : I) (x : X) := averageFiniteOrbit o (fun j => a j * ordinary j x) i
+  have hCompare (x : X) (T' : Finset V) (h : (p : V) → H p) : ∃ A B : ℂ,
+      HasSum (fun i => ((1 : ℂ) * weight i x) * ∏ p ∈ T', χ (.inl i) p (h p)) A ∧
+      HasSum (fun j => (d j * twisted j x) * ∏ p ∈ T', χ (.inr j) p (h p)) B ∧ A = c * B := by
+    obtain ⟨A, B, hA, hB, hEq⟩ := hCmp x T' h
+    refine ⟨A, B, ?_, hB, hEq⟩
+    simpa only [one_mul, weight] using hasSum_averageFiniteOrbit hn o ho
+      (fun i => a i * ordinary i x) (fun i => ∏ p ∈ T', χ (.inl i) p (h p))
+      (∏ p ∈ T', χ (.inl i₀) p (h p)) A
+      (fun j => Finset.prod_congr rfl fun p _ => congrFun (congrArg DFunLike.coe (hmem j p)) _) hA
+  have hWeight (j : Fin l) (x : X) : weight (o j) x = a₀ *
+      Character.distribution μH ((Q (o j)).localComponent w₁.1).representation (hQ j) x.1.2 := by
+    simp only [weight, averageFiniteOrbit, Set.mem_range_self, ite_eq_left, hupper,
+      hCharTrace, a₀, ← Finset.sum_mul]
+    ring
+  have hRank : r + 1 = (m + 1) * Module.finrank F E := by rw [hcyc.2.1]; exact hr
+  obtain ⟨_, hcof, hweak, _⟩ := cyclicInductionHeckeFibreExtraction F E r m hRank S I J X
+    Pnum Dnum χ s (fun _ => 1) d weight twisted c hSat hUp hLow hBd hSt hCompare i₀
+  have hPositive : (l : ℂ) ≠ 0 := by exact_mod_cast hn.ne'
+  refine ⟨I, J, V, H, fun _ => inferInstance, fun _ => inferInstance, χ, weight,
+    fun j x => d j * twisted j x, c, hBd, hSt, ?_, i₀, U, Q, Ξ, D, ?_⟩
+  · intro x T' h
+    simpa only [one_mul] using hCompare x T' h
+  intro I₀ J₀
+  refine ⟨fun j => ⟨o j, hmem j⟩, hQ, fun j => hD j.1, fun j => A j.1, a₀, fun j => d j.1,
+    fun i i' h => Subtype.ext (hinjU h), fun j j' h => Subtype.ext (hinjΞ h), ?_, ?_,
+    hOrb, div_ne_zero ha hPositive, hWeight, fun j x => congrArg (d j.1 * ·) (htw j.1 x)⟩
+  · intro i
+    have hRef' := (hPnum i₀).trans hRef
+    filter_upwards [hcof ⟨i.1, i.2⟩, hRef'.eventually_above (F := F),
+      (hPnum i.1).eventually_above (F := F)] with p hp h₀ hi
+    obtain ⟨hP₀, hPi, heq⟩ := hp
+    refine ⟨fun w => (h₀ w).1, fun w => (hi w).1, ?_⟩
+    exact (SpectralSystem.inducedEulerPolynomial_congr p hP₀ _ (fun w => (h₀ w).2 _ _)).symm.trans
+      (heq.trans (SpectralSystem.inducedEulerPolynomial_congr p hPi _ (fun w => (hi w).2 _ _)))
+  · intro j
+    exact ⟨(hweak ⟨j.1, j.2⟩).of_sameEulerPolynomials (hDnum j.1) ((hPnum i₀).trans hRef), hA j.1⟩
+
+open Langlands.Unramified (SphericalHeckeAlgebra Eigenvalues) in
 /-- The away coefficients of the inducing orbit may be averaged when the local traces on
 matched tests are common on that orbit and the sum of the coefficients is nonzero. -/
 def CyclicInductionHeckeComparisonFromOrbitAverageStatement
@@ -162,7 +277,6 @@ theorem cyclicInductionHeckeComparisonFromOrbitAverage
   classical
   intro hcyc θ X ρ S I J U Q Ξ D V H χ s a d ordinary twisted c hSat hUp hLow hBd hSt hCmp
     hinjU hinjΞ i₀ o aOrbit ho ha hU₀ hRef hOrb hQ characterTrace hCharTrace hupper hD A hA htw
-  have hn : 0 < l := Nat.pos_of_ne_zero fun hl => ha (by simp [hl])
   have hmem (j : Fin l) (p : V) : χ (.inl (o j)) p = χ (.inl i₀) p := by
     have hconj : (U i₀).isoClass.IsGaloisConjugate ((σ ^ (j : ℕ))⁻¹) (U (o j)).isoClass := by
       rw [hU₀]
@@ -174,26 +288,11 @@ theorem cyclicInductionHeckeComparisonFromOrbitAverage
     have hs : s (.inl (o j)) p = s (.inl i₀) p :=
       Langlands.Unramified.Eigenvalues.eulerPolynomial_injective (hS₁.trans (hEuler.symm.trans hS₀.symm))
     exact (hSat (.inl (o j)) p).unique (hs.symm ▸ hSat (.inl i₀) p)
-  let a₀ := (∑ j, aOrbit j) / (l : ℂ)
-  let weight (i : I) (x : X) := averageFiniteOrbit o (fun j => a j * ordinary j x) i
-  have hCompare (x : X) (T' : Finset V) (h : (p : V) → H p) : ∃ A B : ℂ,
-      HasSum (fun i => ((1 : ℂ) * weight i x) * ∏ p ∈ T', χ (.inl i) p (h p)) A ∧
-      HasSum (fun j => (d j * twisted j x) * ∏ p ∈ T', χ (.inr j) p (h p)) B ∧ A = c * B := by
-    obtain ⟨A, B, hA, hB, hEq⟩ := hCmp x T' h
-    refine ⟨A, B, ?_, hB, hEq⟩
-    simpa only [one_mul, weight] using hasSum_averageFiniteOrbit hn o ho
-      (fun i => a i * ordinary i x) (fun i => ∏ p ∈ T', χ (.inl i) p (h p))
-      (∏ p ∈ T', χ (.inl i₀) p (h p)) A
-      (fun j => Finset.prod_congr rfl fun p _ => congrFun (congrArg DFunLike.coe (hmem j p)) _) hA
-  have hWeight (j : Fin l) (x : X) : (1 : ℂ) * weight (o j) x = a₀ *
-      Character.distribution μH ((Q (o j)).localComponent w₁.1).representation (hQ j) x.1.2 := by
-    simp only [weight, averageFiniteOrbit, Set.mem_range_self, ite_eq_left, one_mul, hupper,
-      hCharTrace, a₀, ← Finset.sum_mul]
-    ring
-  have hPositive : (l : ℂ) ≠ 0 := by exact_mod_cast hn.ne'
-  exact cyclicInductionHeckeComparisonFromFibres w₁ hw₁ σ hr P₁ κ b e₀ μG μH hcyc
-    S I J U Q Ξ D χ s (fun _ => 1) d weight twisted c hSat hUp hLow hBd hSt hCompare
-    hinjU hinjΞ i₀ o a₀ (div_ne_zero ha hPositive) hU₀ hRef hOrb hQ hWeight hD A hA htw
+  exact cyclicInductionHeckeComparisonFromNumericalSpectra w₁ hw₁ σ hr P₁ κ b e₀ μG μH hcyc
+    S I J U Q Ξ D (fun i => (Q i).spectralSystem) (fun j => (D j).spectralSystem)
+    (fun _ => SpectralSystem.sameEulerPolynomials_refl _) (fun _ => SpectralSystem.sameEulerPolynomials_refl _)
+    χ s a d ordinary twisted c hSat hUp hLow hBd hSt hCmp hinjU hinjΞ i₀ o aOrbit ho ha hmem
+    hRef hOrb hQ characterTrace hCharTrace hupper hD A hA htw
 
 set_option maxHeartbeats 3300000 in
 omit [Module.Finite F E] [CompactSpace (AdeleQuotient F)] in

@@ -1,0 +1,7 @@
+# Archimedean trace detection on cuspidal factors
+
+`cyclicInductionSpectralOrbitData` considers a cyclic degree-\(d\) extension \(L/K\) with generator \(\sigma\) and a generator-compatible complete splitting at every infinite place. The finite-order unitary Hecke character \(\chi\) is trivial on the infinite ideles. The transfer factor uses a nonzero \(e_0\) satisfying \(\sigma(e_0)=(-1)^{(m+1)(d-1)}e_0\). For the given Haar measures, the theorem gives smooth lower local tests matched to upper local tests. Their upper tensor is a smooth compact kernel whose trace on every archimedean factor in the specified finite family of cuspidal summands is a strictly positive real number.
+
+The proof transports second countability and Haar measure through the infinite adelic matrix coordinates. At an infinite place \(p\), the lower weight is the restriction of the adelic determinant character, namely \(\chi_p\circ\det\). The assumption on \(\chi\) makes that weight identically one. The isometric actions on the cuspidal factors then satisfy `cyclicInductionInfiniteTraceDetection`. Each archimedean factor occurs in the full cuspidal space. The proof uses this embedding in `schemeArchimedeanTraceTransport` to obtain trace class for the smooth kernel, so the positive traces are the `archimedeanFactorTrace` terms in the spherical expansion.
+
+This is the cuspidal specialization of simultaneous archimedean detection for the fixed-factor comparison in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Nonarchimedean Fields)*, §§7.7 and 8.9–8.10.

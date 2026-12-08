@@ -1,0 +1,5 @@
+# Tame normal refinements of the Hecke intersection
+
+`cmSmallTameHeckeLevel` forms the intersection \(W=U\cap gUg^{-1}\) in the opposite tame group. `cmSmallTameHeckeRefinement` chooses a compact open \(V\subseteq W\) normal in \(U\), using `CompactOpenLevel.normalRefinement`. Both levels inherit sufficient smallness from \(U\), and \(V\) is normal in \(W\). The forgetting map from \(V\) to \(U\) factors through \(W\). The transporter from \(V\) to \(U\) factors through the same \(W\) via the second leg.
+
+The hyperspecial factor over \(p\) is common to all three product levels. The product transporter has component \(1\) at \(p\), so the Hecke intersection in the full group is the product of that hyperspecial factor with \(W\). Transport by inverse-unop identifies this intersection with the one in the ordinary Hecke action. `cmSmallTameHeckeRefinement_card` then identifies the residual-group cardinal of the cover of the intersection with the relative index used to normalize the trace. The proof uses the invariance of subgroup index under the inverse-opposite isomorphism.

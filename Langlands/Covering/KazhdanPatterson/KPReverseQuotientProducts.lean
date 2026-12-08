@@ -24,8 +24,10 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
 local notation "𝒢" s:max => CentralTwoCocycle.pointwiseMul (K s) (determinantTwist H c)
 local notation "𝓡" s:max => KPGenuineSmoothRep (𝒢 s) (LocalSplitData.topology (D s)) ε
 
-/-- At the character `ω`, the representation `X` embeds into the product of `(A,B)` and
-is a quotient of the product of `(B,A)`. -/
+/-- At the same ambient character `ω`, `X` embeds into an `IsKPInducedProduct` of
+`(A,B)` and is a quotient of an `IsKPInducedProduct` of `(B,A)`. Both factors have
+positive rank. Each product is isomorphic to normalized induction of an irreducible
+metaplectic tensor witness. -/
 def IsKPSubrepresentationAndReverseQuotient
     (hn : (n : F) ≠ 0) (hA : ∀ a : rootsOfUnity n F, a ^ n = 1)
     {a b N : ℕ} (ha : 0 < a) (hb : 0 < b) (h : a + b = N)

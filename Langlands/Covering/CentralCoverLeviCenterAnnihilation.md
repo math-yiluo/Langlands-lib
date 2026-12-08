@@ -1,0 +1,7 @@
+# Levi central annihilators on finite central coverings
+
+`CoverLeviCenterAnnihilationStatement` uses the archimedean Harish-Chandra projection for a parabolic subgroup, its unipotent radical, and its Levi. Given a cofinite ideal in the ambient enveloping center, it produces a cofinite Levi ideal. Its image in the ambient enveloping algebra annihilates the value at the identity of every smooth covering function invariant under the lifted radical and killed by the original ideal.
+
+Restrict a slice at the identity to the lifted infinite adelic radical. Left invariance makes that restriction constant as a germ, so radical Lie generators kill the value at the identity. All enveloping derivatives preserve left invariance. Consequently the entire positive right ideal of the parabolic tangent grading kills the value. The congruence in Harish-Chandra projection then passes the annihilators to the Levi. The projection is finite, and the ideal it generates in the Levi center is cofinite. Products by Levi central elements still kill the value because ambient enveloping derivatives preserve the original central ideal.
+
+`coverConstantTerm_leviCenterAnnihilation` applies this result to a constant term over a compact rational quotient. Differentiation commutes with the constant term, and right translations preserve the same ambient central ideal. The resulting single Levi ideal works for the constant term after every right translation.

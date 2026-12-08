@@ -1,0 +1,7 @@
+# Measure hypotheses for Haar restriction and Cayley integration
+
+`HaarRestrictionUniquenessMeasurableStatement` assumes a group with measurable multiplication and inversion. A finite measure \(\nu\) supported on a measurable region \(U\) is proportional to the restriction of \(\mu\) to \(U\) if its masses of measurable subsets agree under translations within \(U\). The reference measure \(\mu\) is \(s\)-finite, right-translation invariant and inversion invariant, with \(0<\mu(U)<\infty\). The proportionality factor is \(\nu(U)/\mu(U)\). The proof applies `haarRestrictionUniqueness`, which integrates the local invariance of \(\nu\) in the two orders.
+
+`HarrisCayleyBorelHaarMeasureStatement` equips the Harris unitary group with its Borel σ-algebra. For each Haar measure, integration over the image of a sufficiently small Cayley ball becomes integration on the ball against Lebesgue measure times the reciprocal Cayley frame determinant and a positive finite constant. The proof applies `harrisCayleyHaarMeasure` on the Borel group.
+
+`HarrisCayleyBorelProductHaarStatement` uses the Borel group and a σ-finite second measure space. The same density and normalization work on all left translates of one identity chart, with the density on the group coordinate only. The equality holds for measurable extended nonnegative integrands. The proof applies `harrisCayleyProductHaar`, which uses left invariance and Tonelli's theorem.

@@ -32,11 +32,13 @@ subspace (module `Langlands.Representation.Archimedean.StandardModule`).
   \(L^{2+\varepsilon}({}^0G)\) for every \(\varepsilon>0\).
 - `IsDiscreteSeries R π μ`: `IsUnitaryOnZeroGroup R π` and `HasLpCoefficients R π μ 2`.
 
-The inner product of Mathlib is conjugate-linear in its first variable, so
-\(\langle v,\pi(g)w\rangle\) is the complex conjugate of the coefficient
-\(c_{w,v}(g)=(\pi(g)w,v)\) of Borel–Wallach 2000, 0.2.2 (printed pp. 2–3), for an inner
-product linear in the first variable. The two have the same absolute value, so the \(L^p\)
-conditions are the same.
+Borel–Wallach 2000, 0.2.2 (printed pp. 2–3), take as coefficients of a Hilbert
+representation the functions \(c_{v,w}(g)=(\pi(g)v,w)\), with \((\,,\,)\) the scalar product
+on \(V\), and do not say there in which variable it is linear. The inner product of Mathlib is
+conjugate-linear in its first variable and linear in its second. If \((\,,\,)\) is the same
+Hermitian form taken linear in its first variable, then \((x,y)=\langle y,x\rangle\), so
+\(\langle v,\pi(g)w\rangle=(\pi(g)w,v)=c_{w,v}(g)\). In either convention the two have the
+same absolute value, so the \(L^p\) conditions are the same.
 
 Irreducibility and admissibility are not part of the definitions; the predicates are made for
 every Hilbert representation. If \(G\) is compact, then \({}^0G=G\), and every

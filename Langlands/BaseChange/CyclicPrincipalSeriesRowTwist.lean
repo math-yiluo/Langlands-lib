@@ -3,7 +3,9 @@ import Langlands.BaseChange.CyclicPrincipalSeriesWeylIntertwiner
 /-!
 # Weyl coordinates for a uniform shift of the inducing parameters
 
-If inverse permutation of the inducing parameters scales each by `ζ`,
+For pairwise distinct nonzero parameters `z` satisfying `z i ≠ q * z j`
+for `i < j`, where `q = b ^ 2`, suppose inverse permutation scales each by `ζ`.
+Then
 the normalized Weyl intertwiner permutes the sign-normalized eigenbasis
 by right multiplication. The source and target use the same compact
 evaluation coordinates.

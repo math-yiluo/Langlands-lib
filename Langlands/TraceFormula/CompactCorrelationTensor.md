@@ -1,0 +1,7 @@
+# Finite tensors of compact correlation kernels
+
+Let a locally compact second-countable Hausdorff group be continuously isomorphic to a finite product of second-countable Hausdorff groups. Each factor carries a σ-finite Borel Haar measure and a compactly supported continuous kernel depending on a parameter. Each parameter space is Hausdorff and second countable, with a σ-finite Borel measure finite on compact sets. Multiplying the kernels in product group coordinates gives a compactly supported continuous kernel with the product parameter space. With the product parameter measure and any Borel Haar measure on the original group, the product of the local averaged autocorrelations equals a positive constant times the averaged autocorrelation of this tensor kernel. The constant is independent of the group element.
+
+The compact support follows by pulling the product of the individual supports back through the coordinate homeomorphism. The correlation integral for the tensor separates as a product of local correlation integrals by Fubini, first in the group variables and then in the parameter variables. The product Haar measure transported to the original group is a positive scalar multiple of its chosen Haar measure by uniqueness of Haar measure.
+
+This tensor identity assembles the split archimedean correlation kernels for the products of trace factors in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Nonarchimedean Fields)*, §§8.9–8.10.

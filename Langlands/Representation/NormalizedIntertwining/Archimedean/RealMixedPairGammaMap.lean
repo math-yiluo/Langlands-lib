@@ -81,7 +81,8 @@ theorem characterFirst_analytic (w : ℂ) (f : KF 3 (lCD c d)) :
   exact weaklyAnalyticAt_blockFrobMap (characterFirst_dataB c d)
     (fun z => mem_layer_blockFrobMap (characterFirst_dataA c d z) hN) hA (symbol_analytic c (chB d) w)
 
-private theorem inducedFirst_mem (z : ℂ) (f : KF 3 (lDC c d)) :
+/-- The two crossings land in the induced module contained in the expanded target. -/
+theorem inducedFirst_mem (z : ℂ) (f : KF 3 (lDC c d)) :
     (inducedFirst c d z f).val ∈ KF 3 (lCD c d) := by
   let H := blockFrobMap (inducedFirst_dataB c d z) f
   let U := inducedFirst c d z f
@@ -95,7 +96,8 @@ private theorem inducedFirst_mem (z : ℂ) (f : KF 3 (lDC c d)) :
     f.val H.val U.val f.2 (contMDiff_of_mem_realStandardModule H.2.1).continuous
     (contMDiff_of_mem_realStandardModule U.2.1).continuous hB hA
 
-private theorem characterFirst_mem (z : ℂ) (f : KF 3 (lCD c d)) :
+/-- The two crossings land in the induced module contained in the expanded target. -/
+theorem characterFirst_mem (z : ℂ) (f : KF 3 (lCD c d)) :
     (characterFirst c d z f).val ∈ KF 3 (lDC c d) := by
   let H := blockFrobMap (characterFirst_dataA c d z) f
   let U := characterFirst c d z f

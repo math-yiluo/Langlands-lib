@@ -1,0 +1,5 @@
+# Single-place coefficient covers on the point-count trait
+
+The Tate-frame covers used in the coefficient contribution to Kottwitz's fixed-point sum in §5 of *On the λ-adic representations associated to some simple Shimura varieties* (Invent. Math. 108, 1992, pp. 661–662) come from reducing the same lattice modulo positive powers of the maximal ideal at λ. The cover and module diagrams here are the single-place congruence diagrams reindexed by `r ↦ r + 1`, with the covers pulled back to the point-count model along the inverse of `cmConjugatePlaceModelIso`.
+
+Pullback preserves the finite geometric torsor condition. The first projection from each pulled-back cover is an isomorphism because the base morphism is an isomorphism. Composing it with the conjugate-place comparison at the refined level identifies the cover with the corresponding point-count trait model. The cover projection, deck action and reduction transition correspond respectively to the level inclusion, inverse translation and forgetting map. The proofs use the two pullback projections and naturality of the model comparison in the prime-local scheme.

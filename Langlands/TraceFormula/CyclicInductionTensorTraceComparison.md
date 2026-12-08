@@ -131,6 +131,10 @@ nonregular image.
 Applying condition 1 to these data gives the identity for `f₁ * f₂` and `φ₁ * φ₂`, which
 are `∑_k cU k · f_k` and `φ`.
 
+The finite test sum and its evaluation identities also apply to an arbitrary fixed smooth
+archimedean kernel. The support of the sum is contained in the union of the supports of
+its summands.
+
 ## Source
 
 The trace identity is the comparison of Henniart–Herb (1995), 7.7, in the form of

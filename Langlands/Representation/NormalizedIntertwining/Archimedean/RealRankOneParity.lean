@@ -470,4 +470,116 @@ theorem modeIntegral_eq_gammaReal_mul_genericMultiplier {u : ℂ} (hu : 0 < u.re
     simp only [pow_one, Nat.cast_one]
     rw [modeIntegral_one_eq_zero_succ hu, modeIntegral_zero_eq_gammaReal hu₁]
 
+/-- The finite Fourier multiplier obtained after removing the lowest-mode Gamma quotient. -/
+def rotationFourierMultiplier (ε D : ℕ) (F : ℝ → ℂ) (u : ℂ) (φ : ℝ) : ℂ :=
+  (2 * (Real.pi : ℂ))⁻¹ * ∑ k ∈ Finset.Icc (-(D : ℤ)) D,
+    coeff k F * genericMultiplier u (ε : ℤ) k * expMode k φ
+
+/-- The angle integral of a translated trigonometric polynomial of fixed parity is its
+finite Fourier multiplier times the common lowest-mode Gamma quotient. -/
+theorem angleIntegral_translate_eq_fourierMultiplier {D ε : ℕ} {F : ℝ → ℂ}
+    (hF : F ∈ trigPoly D) (hε : ε < 2)
+    (hsign : ∀ θ, F (θ + Real.pi) = (-1 : ℂ) ^ ε * F θ)
+    {u : ℂ} (hu : 0 < u.re) (φ : ℝ) :
+    IntegrableOn (fun θ : ℝ => (Real.sin θ : ℂ) ^ (u - 1) * F (θ + φ)) (Ioo 0 Real.pi) ∧
+      (∫ θ in Ioo 0 Real.pi, (Real.sin θ : ℂ) ^ (u - 1) * F (θ + φ)) =
+        (Complex.I ^ ε * (Complex.Gammaℝ (u + (ε : ℂ)) / Complex.Gammaℝ (u + (ε : ℂ) + 1))) *
+          rotationFourierMultiplier ε D F u φ := by
+  let J := Finset.Icc (-(D : ℤ)) D
+  let a (k : ℤ) := coeff k F * expMode k φ
+  have hsum : (fun θ : ℝ => (Real.sin θ : ℂ) ^ (u - 1) * F (θ + φ)) =
+      fun θ => (2 * (Real.pi : ℂ))⁻¹ * ∑ k ∈ J, a k * modeIntegrand k u θ := by
+    funext θ
+    rw [eq_sum_coeff_of_mem_trigPoly hF, mul_left_comm, Finset.mul_sum]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro k _
+    have hmode : expMode k (θ + φ) = expMode k θ * expMode k φ := by
+      unfold expMode
+      rw [Complex.ofReal_add, mul_add, add_mul, Complex.exp_add]
+    rw [hmode]
+    unfold a modeIntegrand
+    ring
+  have hint (k : ℤ) : IntegrableOn (fun θ => a k * modeIntegrand k u θ) (Ioo 0 Real.pi) :=
+    (integrableOn_mode hu k).const_mul _
+  rw [hsum]
+  refine ⟨(integrable_finsetSum _ (fun k _ => hint k)).const_mul _, ?_⟩
+  rw [integral_const_mul, integral_finsetSum _ (fun k _ => hint k)]
+  simp_rw [integral_const_mul]
+  unfold rotationFourierMultiplier
+  conv_rhs => rw [mul_left_comm, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro k _
+  by_cases hk : k.natAbs % 2 = ε
+  · have heven : Even (k - ε) := by rw [Int.even_iff]; omega
+    change a k * modeIntegral k u = _
+    rw [modeIntegral_eq_gammaReal_mul_genericMultiplier hu hε heven]
+    unfold a
+    ring
+  · simp [a, coeff_eq_zero_of_mismatched_parity hε hsign hk]
+
+/-- Each translated evaluation of the finite multiplier is analytic in the half-plane
+`Re u > -1`, since the denominators of the mode multipliers have positive real part there. -/
+theorem analyticAt_rotationFourierMultiplier (ε D : ℕ) (F : ℝ → ℂ) (φ : ℝ)
+    {u : ℂ} (hu : -1 < u.re) :
+    AnalyticAt ℂ (fun z => rotationFourierMultiplier ε D F z φ) u := by
+  unfold rotationFourierMultiplier
+  refine analyticAt_const.mul (Finset.analyticAt_fun_sum _ fun k _ => ?_)
+  refine (analyticAt_const.mul ?_).mul analyticAt_const
+  have h (m : ℕ) : AnalyticAt ℂ (fun z => genericSeq z (ε : ℤ) m) u := by
+    unfold genericSeq
+    refine Finset.analyticAt_fun_prod _ fun l _ => ?_
+    refine (analyticAt_const.sub analyticAt_id).div
+      (analyticAt_const.add analyticAt_id) ?_
+    intro hz
+    have hr := congrArg Complex.re hz
+    norm_num [Complex.add_re, Complex.mul_re] at hr
+    linarith [Nat.cast_nonneg (α := ℝ) ε, Nat.cast_nonneg (α := ℝ) l]
+  unfold genericMultiplier Langlands.Archimedean.RealBlockMultiplier.extend
+  split_ifs with hk
+  · exact h _
+  · exact analyticAt_const.mul (h _)
+
+private theorem coeff_sum_modes (l : ℤ) (J : Finset ℤ) (a : ℤ → ℂ) :
+    coeff l (∑ k ∈ J, a k • expMode k) = ∑ k ∈ J, a k * coeff l (expMode k) := by
+  induction J using Finset.induction_on with
+  | empty => simp [coeff_zero_fun]
+  | insert k J hk ih =>
+    have hcts : Continuous (∑ j ∈ J, a j • expMode j) := by
+      have hfun : (∑ j ∈ J, a j • expMode j) = fun θ => ∑ j ∈ J, (a j • expMode j) θ := by
+        funext θ
+        rw [Finset.sum_apply]
+      rw [hfun]
+      exact continuous_finsetSum J fun j _ => (continuous_expMode j).const_smul (a j)
+    rw [Finset.sum_insert hk, Finset.sum_insert hk,
+      coeff_add ((continuous_expMode k).const_smul _) hcts l, coeff_smul, ih]
+
+/-- If the finite multiplier vanishes at all angles and its mode factors are nonzero,
+the original trigonometric polynomial vanishes at all angles. -/
+theorem eq_zero_of_rotationFourierMultiplier_eq_zero {D ε : ℕ} {F : ℝ → ℂ}
+    (hF : F ∈ trigPoly D) {u : ℂ} (hne : ∀ k, genericMultiplier u (ε : ℤ) k ≠ 0)
+    (h : (fun φ => rotationFourierMultiplier ε D F u φ) = 0) : F = 0 := by
+  let J := Finset.Icc (-(D : ℤ)) D
+  let a (k : ℤ) := coeff k F * genericMultiplier u (ε : ℤ) k
+  let c := (2 * (Real.pi : ℂ))⁻¹
+  have hπ : 2 * (Real.pi : ℂ) ≠ 0 :=
+    mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+  have hmul : (fun φ => rotationFourierMultiplier ε D F u φ) =
+      c • (∑ k ∈ J, a k • expMode k) := by
+    funext φ
+    simp only [rotationFourierMultiplier, c, J, a, Pi.smul_apply, Finset.sum_apply, smul_eq_mul]
+  rw [hmul] at h
+  have hcoeff (k : ℤ) (hk : k ∈ J) : coeff k F = 0 := by
+    have hzero := congrArg (coeff k) h
+    rw [coeff_zero_fun, coeff_smul, coeff_sum_modes] at hzero
+    simp only [coeff_expMode, mul_ite, mul_zero, Finset.sum_ite_eq', hk, ite_true] at hzero
+    have ha := (mul_eq_zero.mp ((mul_eq_zero.mp hzero).resolve_left (inv_ne_zero hπ))).resolve_right hπ
+    exact (mul_eq_zero.mp (show coeff k F * genericMultiplier u (ε : ℤ) k = 0 from ha)).resolve_right
+      (hne k)
+  funext θ
+  rw [eq_sum_coeff_of_mem_trigPoly hF]
+  change c * (∑ k ∈ J, coeff k F * expMode k θ) = 0
+  rw [Finset.sum_eq_zero (fun k hk => by rw [hcoeff k hk, zero_mul]), mul_zero]
+
 end Langlands.NormalizedIntertwining.Archimedean.RealRankOneFourier

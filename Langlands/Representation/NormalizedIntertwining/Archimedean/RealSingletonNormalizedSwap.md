@@ -1,4 +1,4 @@
-# Holomorphy of the normalized real singleton swap
+# Holomorphy and boundary injectivity of the normalized real singleton swap
 
 `realSingletonAdjacentHolomorphy` proves holomorphy for an adjacent swap of irreducible admissible tempered blocks of size one over \(\mathbb R\), throughout \(\operatorname{Re}(s_i-s_j)\geq 0\). This is the singleton adjacent case of the archimedean holomorphy assertion. [Mœglin–Waldspurger, §I.1 (2), pp. 607–609](https://www.numdam.org/articles/10.24033/asens.1595/)
 
@@ -7,3 +7,7 @@ Each irreducible admissible block of size one has a presentation by a real chara
 On the real compact angle chart, translation by \(\pi\) multiplies the induced vector by the product of the two inducing signs. The sine-power integral therefore has an entire continuation after multiplication by \(\Gamma((u+\varepsilon)/2)^{-1}\), with \(\varepsilon\) their sum modulo two and \(u\) the spectral difference including the character exponents. The continuation of the compact evaluations gives a meromorphic presentation of the unnormalized integral with this denominator.
 
 For the singleton pair the reciprocal local factor is this reciprocal Gamma factor times \(\pi^{(u+\varepsilon)/2}\). Multiplication by this entire power and by the epsilon factor gives the normalized chart numerator. The normalized presentation uses the numerator of the normalizing factor as its denominator. That scalar is nonzero on the closed half-plane for tempered parameters.
+
+`realSingletonAdjacentBoundaryInjectivity` proves that at equal real parts there is a regular normalized value with zero kernel. In the convergence region the signed angle chart and the translated finite Fourier formula in `RealRankOneParity` express each compact coefficient of the unnormalized value as a common Gamma quotient times a rotation multiplier. The two local factors in the normalization cancel this quotient. The remaining scalar is the Haar density times \(i^\varepsilon\) times the epsilon factor.
+
+The proof varies \(s_i\) along a complex line through the point with equal real parts and keeps the input compact restriction fixed. On that line the identity theorem identifies the chart numerator with its Fourier expression throughout the half-plane \(\operatorname{Re}(u)>-1\). At the boundary the presentation denominator and the remaining scalar are nonzero. The rational factors of the finite multiplier are also nonzero because their zeros and poles occur at nonzero real integers and \(u\) has real part zero. A vector killed by the normalized value thus has vanishing rotation polynomial at every compact point by finite Fourier inversion. Its compact restriction vanishes, and the compact picture determines the induced vector.

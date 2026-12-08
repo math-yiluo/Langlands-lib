@@ -1,0 +1,7 @@
+# Spherical characters outside a finite level
+
+`CyclicInductionSphericalTailStatement` concerns a cyclic extension of number fields in a common universe and a finite level of the base field. At every base place outside the level it assumes an unramified fibre and `HasCyclicInductionSphericalMatchingAt` for the supplied transfer data. That predicate provides finite weighted matching sums for the integral-normalized base and product Haar measures, together with their Satake evaluations. Each input family of Satake characters is adjoint compatible and has a bound for each test uniform over its index set.
+
+The result combines the families on the spherical Hecke algebras at the base places outside the level. It induces the upper Euler polynomials using the product over upper places in the fibre, with the variable in each factor raised to the residue degree. It retains the lower spectra and characters. For each lower test, the same finite sum of upper spherical tensors gives both weighted orbital matching and the character evaluation for every upper index.
+
+The proof applies `cyclicInductionSphericalLabelBounds` separately at each base place. The numerical upper system takes its labels at the places outside the lifted level, so `tailPlaceAbove` supplies the label at each point of the fibre. The maximum of the two bounds bounds both families, and the adjoint of the test realizes complex conjugation on both. `cyclicInductionUpperLevel_eq_exceptionalPreimage` identifies the two descriptions of the lifted level by membership.

@@ -1,0 +1,7 @@
+# Realization independence of the standard intertwining integral
+
+`RealizationTransportStatement` is the independence of the standard intertwining integral from the realization of the inducing representation. Mœglin and Waldspurger define the unnormalized operator \(M(\sigma,\pi,s)\) on the abstract normalized induced representation \(I(\pi,s)\), independently of any realization of \(\pi\) on functions. See *Le spectre résiduel de GL(n)*, Ann. Sci. ÉNS (4) 22 (1989), §I.1, printed pp. 606–607. [Original article](https://doi.org/10.24033/asens.1595)
+
+The proposition formulates this comparison in the Library's scalar model for every `RCLike` field and additive Haar measure. Assume that the block modules are admissible and that `ρ` realizes their tensor product by smooth Levi functions, respecting the compact action and right differentiation in each block. The map `A` gives the standard intertwining integral in the scalar model. For a compact-finite section `f`, assume that its transported integrand is absolutely integrable at every group argument. The integral of the transported section then equals `A f` transported into the target realization, at every group argument.
+
+`transportRealization` uses the unique tensor of each compact slice and evaluates its realization in a parabolic–unitary factorization with the normalized inducing character. `permutedRealization` permutes the tensor factors and identifies the two Levi groups by Weyl conjugation, sending the source product realization to the target product realization.

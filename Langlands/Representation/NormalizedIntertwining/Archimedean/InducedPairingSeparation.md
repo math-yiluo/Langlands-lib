@@ -1,0 +1,5 @@
+# Separation of the compact integral pairing
+
+`inducedCompactPairing_separating` lifts separation of a compact Levi invariant form to separation of its integral on the induced modules. It uses finite compact orbit expansions, Iwasawa extension of compact charts, and positivity of integrals of continuous nonnegative functions for measures that are positive on nonempty open sets.
+
+For a nonzero induced vector, injectivity of compact restriction gives a nonzero slice. A pure tensor pairs nontrivially with this slice because the pure tensors span the paired Levi module. Averaging the rank-one operators from the inverse translates of this tensor gives a linear map on Levi functions. Compact Levi invariance and right invariance of the measure give the covariance of the averaged chart, which extends to a compact-finite induced vector. The real part of the resulting integrand is an inner integral of squared absolute values, positive at the chosen slice. A second application of positivity gives a nonzero pairing. Conjugating after interchanging arguments gives separation on the other side.

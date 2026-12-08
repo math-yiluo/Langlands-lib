@@ -89,7 +89,7 @@ section Helpers
 
 /-- The topological support of a finite linear combination lies in the union of the
 topological supports of the summands. -/
-private theorem tsupport_finsetSum_subset {X : Type*} [TopologicalSpace X] {Idx : Type*}
+theorem tsupport_finsetSum_subset {X : Type*} [TopologicalSpace X] {Idx : Type*}
     [Fintype Idx] (c : Idx → ℂ) (g : Idx → X → ℂ) :
     tsupport (fun x => ∑ k, c k * g k x) ⊆ ⋃ k, tsupport (g k) := by
   refine closure_minimal ?_ (isClosed_iUnion_of_finite fun k => isClosed_tsupport _)
@@ -104,12 +104,12 @@ local notation "GLn" => GroupScheme.GeneralLinear.groupScheme (Fin n) (CommRingC
 
 /-- A smooth compactly supported archimedean kernel as a compactly supported continuous
 function. -/
-private def kernelTest (a : ArchimedeanGL.SmoothCompactKernel F n) :
+def kernelTest (a : ArchimedeanGL.SmoothCompactKernel F n) :
     C_c(InfiniteAdelicGL F n, ℂ) :=
   ⟨ArchimedeanGL.kernelToContinuousMap F n a, a.property⟩
 
 /-- A finite linear combination of compactly supported locally constant finite tests. -/
-private def finiteTestSum {Idx : Type*} [Fintype Idx] (c : Idx → ℂ)
+def finiteTestSum {Idx : Type*} [Fintype Idx] (c : Idx → ℂ)
     (b : Idx → CompactFiniteGLTest F n) : CompactFiniteGLTest F n :=
   ⟨∑ k, c k • (b k).val, by
     have h : ((∑ k, c k • (b k).val : LocallyConstant (FiniteAdelicGL F n) ℂ) :
@@ -123,7 +123,7 @@ private def finiteTestSum {Idx : Type*} [Fintype Idx] (c : Idx → ℂ)
     exact (isCompact_iUnion fun k => (b k).property).of_isClosed_subset (isClosed_tsupport _)
       (tsupport_finsetSum_subset c fun k => ((b k).val : FiniteAdelicGL F n → ℂ))⟩
 
-private theorem finiteTestSum_apply {Idx : Type*} [Fintype Idx] (c : Idx → ℂ)
+theorem finiteTestSum_apply {Idx : Type*} [Fintype Idx] (c : Idx → ℂ)
     (b : Idx → CompactFiniteGLTest F n) (x : FiniteAdelicGL F n) :
     (finiteTestSum F n c b).val x = ∑ k, c k * (b k).val x := by
   change (∑ k, c k • (b k).val : LocallyConstant (FiniteAdelicGL F n) ℂ) x = _
@@ -132,7 +132,8 @@ private theorem finiteTestSum_apply {Idx : Type*} [Fintype Idx] (c : Idx → ℂ
   simpa only [LocallyConstant.coeFnAddMonoidHom_apply, Finset.sum_apply,
     LocallyConstant.coe_smul, Pi.smul_apply, smul_eq_mul] using h
 
-private theorem adelicTestTensor_finiteTestSum {Idx : Type*} [Fintype Idx]
+/-- Tensoring with a fixed archimedean kernel distributes over finite test sums. -/
+theorem adelicTestTensor_finiteTestSum {Idx : Type*} [Fintype Idx]
     (a : ArchimedeanGL.SmoothCompactKernel F n) (c : Idx → ℂ)
     (b : Idx → CompactFiniteGLTest F n) (x : AdelicGL F n) :
     adelicTestTensor F n a (finiteTestSum F n c b) x =

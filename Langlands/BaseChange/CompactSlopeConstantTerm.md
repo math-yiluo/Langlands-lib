@@ -1,0 +1,7 @@
+# Equal-slope cutoffs of weighted parabolic constant terms
+
+In the descent in Waldspurger's compact Iwahori argument, restricting to a prescribed eigenvalue valuation also restricts the Levi constant term to blocks of that valuation. In the determinant-weighted setting the factor \(\kappa(\det k)\) occurs in the integral over the maximal compact subgroup. [Waldspurger, *Sur les germes de Shalika pour les groupes linéaires*, §2.2, pp. 204–205](https://gdz.p.sub.uni-goettingen.de/download/pdf/PPN235181684_0284/LOG_0021.pdf) [Waldspurger, *Sur les intégrales orbitales tordues pour les groupes linéaires*, III.1–III.4, pp. 858–861](https://doi.org/10.4153/CJM-1991-049-5)
+
+The test defining `compactSlopeLeviSet` applies the same rescaling to each block. In the constant-term integral, conjugation by \(k\) preserves the cutoff, and the Levi projection of \(xu\) is \(x\) for every \(u\) in the unipotent radical. Thus the indicator is constant throughout the integrals at that Levi point. If it is one, the integral is unchanged. If it is zero, the integral vanishes.
+
+On this locus a block of size \(j\) and determinant order \(t\) satisfies \(bt=aj\) with \(a=-\operatorname{ord}(c)\). When \(r\) divides both \(j\) and \(t\), and \(\gcd(a,b)=1\), cancellation of \(r\) and Euclid's lemma give \(rb\mid j\). This is the numerical condition needed when applying descent to blocks whose sizes and determinant orders are multiples of the twist order.

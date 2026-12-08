@@ -25,7 +25,9 @@ inequality forces equality of the aligned intervals, so the shortened
 interval is contained in \(\Gamma\). The proof for removal of the final
 member uses the same argument with the final class.
 
-Weak linkage is as in Kaplan, Lapid, and Zou, Definition 7.3. The
-shortening lemmas are interval arguments for the reduction of unlinked
-products used in the proof of Theorem 7.5. The comparison with weak
-coordinates uses uniqueness of the positive reducibility exponent.
+Kaplan, Lapid, and Zou define weak linkage in §7.1, p. 1083, in the
+paragraph before Proposition 7.4. Definition 7.3, p. 1082, gives weak
+equivalence. The shortening lemmas are interval arguments for the
+unlinked-product reduction used in the proof of Theorem 7.5. The
+comparison in weak coordinates uses uniqueness of the positive
+reducibility exponent.

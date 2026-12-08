@@ -6,7 +6,9 @@ import Langlands.BaseChange.CyclicPrincipalSeriesRotation
 
 Swapping the inducing parameters before evaluating the rotation gives the
 same coordinate operator as applying the simple intertwiner after the
-rotation for the original parameters.
+rotation for the original parameters. The coordinate formula agrees with
+Waldspurger's rational specialization when `1 - q * a ≠ 0`. At
+`1 - q * a = 0`, `normalizedSimple` is zero by complex inversion at zero.
 -/
 
 noncomputable section
@@ -148,7 +150,8 @@ theorem rotationCoordinates_eq_test
 omit [MeasurableSpace (GeneralLinear (m + 1) F)] [BorelSpace (GeneralLinear (m + 1) F)]
   [μ.IsHaarMeasure] in
 /-- The covariance identity for the actual residue cardinality and its
-positive square root. -/
+positive square root. The specialized rational intertwiner requires
+`1 - q * a ≠ 0`. The formula uses the zero operator at the pole. -/
 theorem rotationCoordinates_mul_normalizedSimple_residue {q : ℕ}
     (hq : IsResidueCardinality (F := F) q) (z : Fin (m + 1) → ℂˣ)
     {i j : Fin (m + 1)} (hij : j.val = i.val + 1) :
@@ -167,8 +170,9 @@ namespace Langlands.BaseChange
 
 open CyclicPrincipalSeriesNormalizedSimple CyclicRotationIntertwiningCovariance
 
-/-- The rational simple coordinate intertwiner commutes with the rotation
-after swapping the inducing parameters. -/
+/-- The simple coordinate formula commutes with the rotation after swapping
+the inducing parameters. It specializes the rational simple intertwiner
+when `1 - q * a ≠ 0` and gives the zero operator at `1 - q * a = 0`. -/
 def CyclicRotationIntertwiningCovarianceStatement : Prop :=
   ∀ (m : ℕ) (b : ℂˣ) (z : Fin (m + 1) → ℂˣ)
     {i j : Fin (m + 1)}, j.val = i.val + 1 →

@@ -1,0 +1,469 @@
+import Langlands.HarmonicAnalysis.UnitConjugation.NilpotentApproximation
+import Mathlib.Analysis.Normed.Group.Ultra
+import Mathlib.Analysis.Normed.Ring.Ultra
+import Mathlib.Algebra.Polynomial.Eval.Degree
+
+/-! # Bounded roots of the power shift in ultrametric normed algebras -/
+
+noncomputable section
+
+namespace Langlands.HarmonicAnalysis.UnitConjugation
+
+open Polynomial Finset Filter _root_.Topology
+
+section Normed
+
+variable {K A : Type*} [NontriviallyNormedField K] [NormedRing A] [NormedAlgebra K A]
+
+/-- Cayley–Hamilton for left multiplication: an element is a root of the characteristic
+polynomial of its left multiplication. -/
+theorem aeval_self_lmul_charpoly [FiniteDimensional K A] (x : A) :
+    aeval x (Algebra.lmul K A x).charpoly = 0 := by
+  apply Algebra.lmul_injective (R := K)
+  rw [← Polynomial.aeval_algHom_apply, LinearMap.aeval_self_charpoly, map_zero]
+
+/-- In an ultrametric algebra, suppose the coefficients of degree below `finrank K A` of the
+characteristic polynomial of left multiplication by `x` have norm at most one, and
+`‖x ^ j‖ ≤ M` for `j < finrank K A`, where `0 ≤ M`. Then `‖x ^ n‖ ≤ M` for every `n`. -/
+theorem norm_pow_le_of_charpoly_coeff [IsUltrametricDist A] [FiniteDimensional K A] (x : A)
+    (hc : ∀ i < Module.finrank K A, ‖(Algebra.lmul K A x).charpoly.coeff i‖ ≤ 1) {M : ℝ}
+    (hM0 : 0 ≤ M) (hM : ∀ j < Module.finrank K A, ‖x ^ j‖ ≤ M) (n : ℕ) : ‖x ^ n‖ ≤ M := by
+  have hdeg : (Algebra.lmul K A x).charpoly.natDegree = Module.finrank K A :=
+    LinearMap.charpoly_natDegree _
+  have hmon : (Algebra.lmul K A x).charpoly.Monic := LinearMap.charpoly_monic _
+  have hCH : x ^ Module.finrank K A = -∑ i ∈ range (Module.finrank K A),
+      (Algebra.lmul K A x).charpoly.coeff i • x ^ i := by
+    have h := aeval_self_lmul_charpoly (K := K) x
+    rw [hmon.as_sum, hdeg] at h
+    simp only [map_add, map_pow, aeval_X, map_sum, map_mul, aeval_C] at h
+    simp only [Algebra.smul_def]
+    exact eq_neg_of_add_eq_zero_left h
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    rcases lt_or_ge n (Module.finrank K A) with hn | hn
+    · exact hM n hn
+    · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
+      rw [pow_add, hCH, neg_mul, norm_neg, Finset.sum_mul]
+      apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hM0
+      intro i hi
+      have hi' : i < Module.finrank K A := mem_range.mp hi
+      rw [smul_mul_assoc, ← pow_add]
+      refine (norm_smul_le _ _).trans ?_
+      calc ‖(Algebra.lmul K A x).charpoly.coeff i‖ * ‖x ^ (i + m)‖ ≤ 1 * M :=
+            mul_le_mul (hc i hi') (ih _ (by omega)) (norm_nonneg _) zero_le_one
+        _ = M := one_mul M
+
+/-- The gauge condition: every product `V ^ a * T ^ b * z` has norm at most `c`. -/
+def PowerGauge (V T : A) (c : ℝ) (z : A) : Prop :=
+  ∀ a b : ℕ, ‖V ^ a * T ^ b * z‖ ≤ c
+
+namespace PowerGauge
+
+variable {V T : A} {c : ℝ} {z w : A}
+
+theorem nonneg (h : PowerGauge V T c z) : 0 ≤ c := (norm_nonneg _).trans (h 0 0)
+
+theorem norm_le (h : PowerGauge V T c z) : ‖z‖ ≤ c := by
+  simpa using h 0 0
+
+theorem add [IsUltrametricDist A] (hz : PowerGauge V T c z) (hw : PowerGauge V T c w) : PowerGauge V T c (z + w) := by
+  intro a b
+  rw [mul_add]
+  exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (hz a b) (hw a b))
+
+theorem neg (hz : PowerGauge V T c z) : PowerGauge V T c (-z) := by
+  intro a b
+  rw [mul_neg, norm_neg]
+  exact hz a b
+
+theorem zero (hc : 0 ≤ c) : PowerGauge V T c 0 := by
+  intro a b
+  rw [mul_zero, norm_zero]
+  exact hc
+
+theorem smul (e : K) (hz : PowerGauge V T c z) : PowerGauge V T (‖e‖ * c) (e • z) := by
+  intro a b
+  rw [mul_smul_comm]
+  exact (norm_smul_le _ _).trans (mul_le_mul_of_nonneg_left (hz a b) (norm_nonneg e))
+
+theorem smul_of_norm_le_one {e : K} (he : ‖e‖ ≤ 1) (hz : PowerGauge V T c z) :
+    PowerGauge V T c (e • z) := fun a b =>
+  ((hz.smul e) a b).trans (mul_le_of_le_one_left hz.nonneg he)
+
+theorem sum [IsUltrametricDist A] {ι : Type*} (s : Finset ι) {f : ι → A} (hc : 0 ≤ c)
+    (hf : ∀ i ∈ s, PowerGauge V T c (f i)) : PowerGauge V T c (∑ i ∈ s, f i) := by
+  intro a b
+  rw [Finset.mul_sum]
+  exact IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg hc fun i hi => hf i hi a b
+
+theorem T_mul (hz : PowerGauge V T c z) : PowerGauge V T c (T * z) := by
+  intro a b
+  rw [← mul_assoc, mul_assoc (V ^ a), ← pow_succ]
+  exact hz a (b + 1)
+
+theorem V_mul (hVT : Commute V T) (hz : PowerGauge V T c z) : PowerGauge V T c (V * z) := by
+  intro a b
+  calc ‖V ^ a * T ^ b * (V * z)‖ = ‖V ^ a * (T ^ b * V) * z‖ := by simp only [mul_assoc]
+    _ = ‖V ^ (a + 1) * T ^ b * z‖ := by
+        rw [← (hVT.pow_right b).eq, pow_succ]; simp only [mul_assoc]
+    _ ≤ c := hz (a + 1) b
+
+theorem V_pow_mul (hVT : Commute V T) (hz : PowerGauge V T c z) (j : ℕ) :
+    PowerGauge V T c (V ^ j * z) := by
+  induction j with
+  | zero => simpa using hz
+  | succ j ih =>
+    rw [pow_succ', mul_assoc]
+    exact ih.V_mul hVT
+
+end PowerGauge
+
+variable (K) in
+/-- The subring of `A` generated by `T` and the scalars `algebraMap K A e` with `‖e‖ ≤ 1`. It
+contains the value at any of its elements of every polynomial whose coefficients have norm at
+most one (`aeval_mem_integralPowers`). -/
+def integralPowers (T : A) : Subring A :=
+  Subring.closure (insert T (Set.range fun e : {e : K // ‖e‖ ≤ 1} => algebraMap K A e))
+
+theorem mem_integralPowers_self (T : A) : T ∈ integralPowers K T :=
+  Subring.subset_closure (Set.mem_insert _ _)
+
+theorem algebraMap_mem_integralPowers (T : A) {e : K} (he : ‖e‖ ≤ 1) :
+    algebraMap K A e ∈ integralPowers K T :=
+  Subring.subset_closure (Set.mem_insert_of_mem _ ⟨⟨e, he⟩, rfl⟩)
+
+theorem smul_mem_integralPowers {T y : A} {e : K} (he : ‖e‖ ≤ 1) (hy : y ∈ integralPowers K T) :
+    e • y ∈ integralPowers K T := by
+  rw [Algebra.smul_def]
+  exact Subring.mul_mem _ (algebraMap_mem_integralPowers T he) hy
+
+theorem aeval_mem_integralPowers {T y : A} (hy : y ∈ integralPowers K T) {E : K[X]}
+    (hE : ∀ i, ‖E.coeff i‖ ≤ 1) : aeval y E ∈ integralPowers K T := by
+  rw [aeval_eq_sum_range]
+  exact Subring.sum_mem _ fun i _ => smul_mem_integralPowers (hE i) (Subring.pow_mem _ hy i)
+
+theorem commute_of_mem_integralPowers {V T y : A} (hVT : Commute V T)
+    (hy : y ∈ integralPowers K T) : Commute V y := by
+  induction hy using Subring.closure_induction with
+  | mem x hx =>
+    rcases hx with rfl | ⟨e, rfl⟩
+    · exact hVT
+    · exact Algebra.commute_algebraMap_right _ _
+  | zero => exact Commute.zero_right V
+  | one => exact Commute.one_right V
+  | add x y _ _ hx hy => exact hx.add_right hy
+  | neg x _ hx => exact hx.neg_right
+  | mul x y _ _ hx hy => exact hx.mul_right hy
+
+theorem PowerGauge.mul_of_mem [IsUltrametricDist A] {V T y z : A} {c : ℝ} (hy : y ∈ integralPowers K T)
+    (hz : PowerGauge V T c z) : PowerGauge V T c (y * z) := by
+  induction hy using Subring.closure_induction generalizing z with
+  | mem x hx =>
+    rcases hx with rfl | ⟨e, rfl⟩
+    · exact hz.T_mul
+    · rw [← Algebra.smul_def]
+      exact hz.smul_of_norm_le_one e.2
+  | zero =>
+    rw [zero_mul]
+    exact PowerGauge.zero hz.nonneg
+  | one => rwa [one_mul]
+  | add x y _ _ hx hy =>
+    rw [add_mul]
+    exact (hx hz).add (hy hz)
+  | neg x _ hx =>
+    rw [neg_mul]
+    exact (hx hz).neg
+  | mul x y _ _ hx hy =>
+    rw [mul_assoc]
+    exact hx (hy hz)
+
+theorem norm_le_of_mem_integralPowers [IsUltrametricDist A] {T y : A} {M : ℝ} (hT : ∀ n, ‖T ^ n‖ ≤ M)
+    (hy : y ∈ integralPowers K T) : ‖y‖ ≤ M := by
+  have h1 : PowerGauge (1 : A) T M 1 := by
+    intro a b
+    simpa using hT b
+  simpa using (PowerGauge.mul_of_mem hy h1).norm_le
+
+theorem PowerGauge.aeval_sub [IsUltrametricDist A] {V T y : A} {c : ℝ} (hVT : Commute V T)
+    (hy : y ∈ integralPowers K T) {E : K[X]} (hE : ∀ i, ‖E.coeff i‖ ≤ 1)
+    (hD : PowerGauge V T c (V - y)) : PowerGauge V T c (aeval V E - aeval y E) := by
+  have hVy : Commute V y := commute_of_mem_integralPowers hVT hy
+  rw [aeval_eq_sum_range, aeval_eq_sum_range, ← Finset.sum_sub_distrib]
+  refine PowerGauge.sum _ hD.nonneg fun i _ => ?_
+  rw [← smul_sub, ← hVy.geom_sum₂_mul, Finset.sum_mul]
+  refine PowerGauge.smul_of_norm_le_one (hE i) (PowerGauge.sum _ hD.nonneg fun j _ => ?_)
+  rw [mul_assoc]
+  exact (PowerGauge.mul_of_mem (Subring.pow_mem _ hy _) hD).V_pow_mul hVT j
+
+/-- Let `‖π‖ ≤ 1`, let the coefficients of `E` have norm at most one, and let `V` commute with
+`T` and satisfy `π • (T - E(V)) = V`, with `‖V ^ n‖ ≤ MV` and `‖T ^ n‖ ≤ MT` for all `n`.
+Then the `n`-th iterate of `y ↦ π • (T - E(y))` from zero lies in `integralPowers K T`, and
+its difference from `V` satisfies the gauge of `V` and `T` with constant
+`‖π‖ ^ n * (MV * MT)`. -/
+theorem iterate_mem_integralPowers_and_gauge [IsUltrametricDist A] {π : K} (hπ : ‖π‖ ≤ 1) {E : K[X]}
+    (hE : ∀ i, ‖E.coeff i‖ ≤ 1) {V T : A} (hVT : Commute V T) (hV : π • (T - aeval V E) = V)
+    {MV MT : ℝ} (hMV : ∀ n, ‖V ^ n‖ ≤ MV) (hMT : ∀ n, ‖T ^ n‖ ≤ MT) (n : ℕ) :
+    (fun y : A => π • (T - aeval y E))^[n] 0 ∈ integralPowers K T ∧
+      PowerGauge V T (‖π‖ ^ n * (MV * MT)) (V - (fun y : A => π • (T - aeval y E))^[n] 0) := by
+  induction n with
+  | zero =>
+    refine ⟨Subring.zero_mem _, ?_⟩
+    have h1 : PowerGauge V T (MV * MT) 1 := by
+      intro a b
+      rw [mul_one]
+      exact (norm_mul_le _ _).trans
+        (mul_le_mul (hMV a) (hMT b) (norm_nonneg _) ((norm_nonneg _).trans (hMV 0)))
+    simpa using h1.V_mul hVT
+  | succ n ih =>
+    obtain ⟨hmem, hgauge⟩ := ih
+    rw [Function.iterate_succ_apply']
+    set x := (fun y : A => π • (T - aeval y E))^[n] 0
+    refine ⟨smul_mem_integralPowers hπ (Subring.sub_mem _ (mem_integralPowers_self T)
+      (aeval_mem_integralPowers hmem hE)), ?_⟩
+    have hsub : V - π • (T - aeval x E) = π • -(aeval V E - aeval x E) := by
+      conv_lhs => rw [← hV]
+      rw [← smul_sub]
+      congr 1
+      abel
+    rw [hsub, pow_succ', mul_assoc]
+    exact ((PowerGauge.aeval_sub hVT hmem hE hgauge).neg).smul π
+
+end Normed
+
+section Polynomial
+
+variable {K : Type*} [NontriviallyNormedField K]
+
+/-- The polynomial `C (μ ^ 2)⁻¹ * ((1 + μ X) ^ r - 1)` with `μ = r π`. For `μ ≠ 0` it is the
+rescaled power shift `((1 + μ X) ^ r - 1) / μ ^ 2`. -/
+def powerShiftScaled (r : ℕ) (π : K) : K[X] :=
+  C (((r : K) * π) ^ 2)⁻¹ * (((1 + X : K[X]) ^ r - 1).comp (C ((r : K) * π) * X))
+
+/-- The difference `powerShiftScaled r π - C π⁻¹ * X` between the rescaled power shift and
+`X / π`. When `(r : K) ≠ 0` and `π ≠ 0`, its constant and linear coefficients vanish and its
+coefficient of degree `j + 2` is `(r choose (j + 2)) (r π) ^ j`. -/
+def powerShiftRemainder (r : ℕ) (π : K) : K[X] :=
+  powerShiftScaled r π - C π⁻¹ * X
+
+theorem norm_coeff_powerShiftRemainder_le_one [IsUltrametricDist K] [CharZero K] {r : ℕ}
+    (hr : r ≠ 0) {π : K} (hπ0 : π ≠ 0) (hπ : ‖π‖ ≤ 1) (i : ℕ) :
+    ‖(powerShiftRemainder r π).coeff i‖ ≤ 1 := by
+  have hr' : (r : K) ≠ 0 := Nat.cast_ne_zero.mpr hr
+  have hμ1 : ‖(r : K) * π‖ ≤ 1 := by
+    rw [norm_mul]
+    exact (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one K r)).trans hπ
+  have hcoeff : ∀ j, (powerShiftRemainder r π).coeff (j + 2) =
+      ((r.choose (j + 2) : ℕ) : K) * ((r : K) * π) ^ j := by
+    intro j
+    simp only [powerShiftRemainder, powerShiftScaled, coeff_sub, coeff_C_mul, comp_C_mul_X_coeff,
+      coeff_one_add_X_pow, coeff_one, coeff_X]
+    simp
+    field_simp
+    ring
+  rcases i with _ | _ | j
+  · have h : (powerShiftRemainder r π).coeff 0 = 0 := by
+      simp only [powerShiftRemainder, powerShiftScaled, coeff_sub, coeff_C_mul, comp_C_mul_X_coeff,
+        coeff_one_add_X_pow, coeff_one, coeff_X]
+      simp
+    rw [h, norm_zero]
+    exact zero_le_one
+  · have h : (powerShiftRemainder r π).coeff 1 = 0 := by
+      simp only [powerShiftRemainder, powerShiftScaled, coeff_sub, coeff_C_mul, comp_C_mul_X_coeff,
+        coeff_one_add_X_pow, coeff_one, coeff_X]
+      simp
+      field_simp
+      ring
+    rw [h, norm_zero]
+    exact zero_le_one
+  · rw [hcoeff, norm_mul, norm_pow]
+    exact (mul_le_of_le_one_left (by positivity) (IsUltrametricDist.norm_natCast_le_one K _)).trans
+      (pow_le_one₀ (norm_nonneg _) hμ1)
+
+variable {A : Type*} [Ring A] [Algebra K A]
+
+theorem aeval_powerShiftScaled (r : ℕ) (π : K) (V : A) :
+    aeval V (powerShiftScaled r π) =
+      (((r : K) * π) ^ 2)⁻¹ • ((1 + ((r : K) * π) • V) ^ r - 1) := by
+  simp [powerShiftScaled, Algebra.smul_def]
+
+theorem smul_sub_aeval_powerShiftRemainder (r : ℕ) {π : K} (hπ0 : π ≠ 0) (V : A) :
+    π • (aeval V (powerShiftScaled r π) - aeval V (powerShiftRemainder r π)) = V := by
+  rw [powerShiftRemainder, map_sub, sub_sub_cancel, map_mul, aeval_C, aeval_X,
+    ← Algebra.smul_def, smul_smul, mul_inv_cancel₀ hπ0, one_smul]
+
+end Polynomial
+
+section Bound
+
+variable {K A : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K]
+  [NormedRing A] [NormedAlgebra K A] [IsUltrametricDist A] [FiniteDimensional K A]
+
+/-- Let `r ≠ 0`, let `π ≠ 0` with `‖π‖ < 1`, and put `μ = r π`. Suppose the left regular
+characteristic coefficients of `μ⁻¹ Y` and of `μ⁻² ((1 + Y) ^ r - 1)` have norm at most one,
+and the powers of the second element below the dimension have norm at most `M`, where
+`0 ≤ M`. Then `‖Y‖ ≤ ‖μ‖ M`, and every element commuting with `(1 + Y) ^ r - 1` commutes
+with `Y`. -/
+theorem powerShift_root_bound {r : ℕ} (hr : r ≠ 0) {π : K} (hπ0 : π ≠ 0) (hπ : ‖π‖ < 1) (Y : A)
+    (hV : ∀ i < Module.finrank K A,
+      ‖(Algebra.lmul K A (((r : K) * π)⁻¹ • Y)).charpoly.coeff i‖ ≤ 1)
+    (hT : ∀ i < Module.finrank K A,
+      ‖(Algebra.lmul K A ((((r : K) * π) ^ 2)⁻¹ • ((1 + Y) ^ r - 1))).charpoly.coeff i‖ ≤ 1)
+    {M : ℝ} (hM0 : 0 ≤ M)
+    (hM : ∀ j < Module.finrank K A, ‖((((r : K) * π) ^ 2)⁻¹ • ((1 + Y) ^ r - 1)) ^ j‖ ≤ M) :
+    ‖Y‖ ≤ ‖(r : K) * π‖ * M ∧ ∀ w : A, Commute w ((1 + Y) ^ r - 1) → Commute w Y := by
+  have hμ : (r : K) * π ≠ 0 := mul_ne_zero (Nat.cast_ne_zero.mpr hr) hπ0
+  set μ : K := (r : K) * π with hμdef
+  set V : A := μ⁻¹ • Y with hVdef
+  set T : A := (μ ^ 2)⁻¹ • ((1 + Y) ^ r - 1) with hTdef
+  have hYV : Y = μ • V := by rw [hVdef, smul_smul, mul_inv_cancel₀ hμ, one_smul]
+  have hTV : aeval V (powerShiftScaled r π) = T := by
+    rw [aeval_powerShiftScaled, ← hμdef, ← hYV]
+  have hVT : Commute V T := by
+    rw [← hTV]
+    simpa using (Commute.all X (powerShiftScaled r π)).map (aeval V)
+  have hfix : π • (T - aeval V (powerShiftRemainder r π)) = V := by
+    rw [← hTV]
+    exact smul_sub_aeval_powerShiftRemainder r hπ0 V
+  have hE := norm_coeff_powerShiftRemainder_le_one hr hπ0 hπ.le
+  set MV : ℝ := ∑ j ∈ range (Module.finrank K A), ‖V ^ j‖
+  have hMV : ∀ n, ‖V ^ n‖ ≤ MV :=
+    norm_pow_le_of_charpoly_coeff V hV (Finset.sum_nonneg fun _ _ => norm_nonneg _)
+      fun j hj => Finset.single_le_sum (f := fun j => ‖V ^ j‖) (fun _ _ => norm_nonneg _)
+        (mem_range.mpr hj)
+  have hMT : ∀ n, ‖T ^ n‖ ≤ M := norm_pow_le_of_charpoly_coeff T hT hM0 hM
+  have key := iterate_mem_integralPowers_and_gauge (K := K) hπ.le hE hVT hfix hMV hMT
+  set x : ℕ → A := fun n => (fun y : A => π • (T - aeval y (powerShiftRemainder r π)))^[n] 0
+  have hx : ∀ n, ‖x n‖ ≤ M := fun n => norm_le_of_mem_integralPowers hMT (key n).1
+  have hD : ∀ n, ‖V - x n‖ ≤ ‖π‖ ^ n * (MV * M) := fun n => (key n).2.norm_le
+  have hlim : Tendsto (fun n : ℕ => ‖π‖ ^ n * (MV * M)) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg π) hπ).mul_const (MV * M)
+  constructor
+  · have hVM : ‖V‖ ≤ M := by
+      have h : ∀ n, ‖V‖ ≤ max M (‖π‖ ^ n * (MV * M)) := by
+        intro n
+        calc ‖V‖ = ‖x n + (V - x n)‖ := by rw [add_sub_cancel]
+          _ ≤ max ‖x n‖ ‖V - x n‖ := IsUltrametricDist.norm_add_le_max _ _
+          _ ≤ max M (‖π‖ ^ n * (MV * M)) := max_le_max (hx n) (hD n)
+      have hl : Tendsto (fun n : ℕ => max M (‖π‖ ^ n * (MV * M))) atTop (𝓝 (max M 0)) :=
+        tendsto_const_nhds.max hlim
+      rw [max_eq_left hM0] at hl
+      exact ge_of_tendsto' hl h
+    rw [hYV]
+    exact (norm_smul_le _ _).trans (mul_le_mul_of_nonneg_left hVM (norm_nonneg _))
+  · intro w hw
+    have hwT : Commute w T := hw.smul_right _
+    have hwx : ∀ n, Commute w (x n) := fun n => commute_of_mem_integralPowers hwT (key n).1
+    have hbound : ∀ n, ‖w * V - V * w‖ ≤ ‖w‖ * (‖π‖ ^ n * (MV * M)) := by
+      intro n
+      have heq : w * V - V * w = w * (V - x n) - (V - x n) * w := by
+        rw [mul_sub, sub_mul, (hwx n).eq]
+        abel
+      rw [heq, sub_eq_add_neg]
+      refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
+      · exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left (hD n) (norm_nonneg _))
+      · rw [norm_neg]
+        refine (norm_mul_le _ _).trans ?_
+        rw [mul_comm]
+        exact mul_le_mul_of_nonneg_left (hD n) (norm_nonneg _)
+    have hl : Tendsto (fun n : ℕ => ‖w‖ * (‖π‖ ^ n * (MV * M))) atTop (𝓝 0) := by
+      simpa using hlim.const_mul ‖w‖
+    have h0 : ‖w * V - V * w‖ ≤ 0 := ge_of_tendsto' hl hbound
+    have hcomm : Commute w V := sub_eq_zero.mp (norm_le_zero_iff.mp h0)
+    rw [hYV]
+    exact hcomm.smul_right μ
+
+end Bound
+
+section Factor
+
+variable {K A : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K]
+  [NormedRing A] [NormedAlgebra K A] [IsUltrametricDist A] [FiniteDimensional K A]
+
+omit [IsUltrametricDist K] [CharZero K] [IsUltrametricDist A] in
+/-- The left regular characteristic coefficients are invariant under conjugation by units. -/
+theorem leftRegularCoefficients_units_conj (γ : Aˣ) (x : A) :
+    leftRegularCoefficients K (((γ⁻¹ : Aˣ) : A) * x * γ) = leftRegularCoefficients K x := by
+  simpa [conjugationHomeomorph_apply] using leftRegularCoefficients_conjugation (F := K) γ⁻¹ x
+
+omit [IsUltrametricDist K] [CharZero K] [IsUltrametricDist A] [FiniteDimensional K A] in
+theorem smul_units_conj (e : K) (γ : Aˣ) (Y : A) :
+    e • (((γ⁻¹ : Aˣ) : A) * Y * γ) = ((γ⁻¹ : Aˣ) : A) * (e • Y) * γ := by
+  rw [mul_smul_comm, smul_mul_assoc]
+
+/-- The power shift commutes with conjugation by units. -/
+theorem units_conj_powerShift {B : Type*} [Ring B] (γ : Bˣ) (Y : B) (r : ℕ) :
+    (1 + ((γ⁻¹ : Bˣ) : B) * Y * γ) ^ r - 1 = ((γ⁻¹ : Bˣ) : B) * ((1 + Y) ^ r - 1) * γ := by
+  have h1 : 1 + ((γ⁻¹ : Bˣ) : B) * Y * γ = ((γ⁻¹ : Bˣ) : B) * (1 + Y) * γ := by
+    rw [mul_add, add_mul, mul_one, Units.inv_mul]
+  rw [h1, Units.conj_pow', mul_sub, sub_mul, mul_one, Units.inv_mul]
+
+/-- Let `K` be complete, `r ≠ 0` and `R : ℝ`. There are a neighborhood `N` of `0` and
+`R' : ℝ` such that, for `Y ∈ N`, every conjugate `γ⁻¹ Y γ` by a unit with
+`‖(1 + γ⁻¹ Y γ) ^ r - 1‖ ≤ R` has norm at most `R'`, and every element commuting with
+`(1 + Y) ^ r - 1` commutes with `Y`. -/
+theorem powerShift_factor_normed [CompleteSpace K] {r : ℕ} (hr : r ≠ 0) (R : ℝ) :
+    ∃ N ∈ 𝓝 (0 : A), ∃ R' : ℝ, ∀ Y ∈ N,
+      (∀ γ : Aˣ, ‖(1 + ((γ⁻¹ : Aˣ) : A) * Y * γ) ^ r - 1‖ ≤ R →
+        ‖((γ⁻¹ : Aˣ) : A) * Y * γ‖ ≤ R') ∧
+      ∀ w : A, Commute w ((1 + Y) ^ r - 1) → Commute w Y := by
+  obtain ⟨π, hπpos, hπ1⟩ := NormedField.exists_norm_lt_one K
+  have hπ0 : π ≠ 0 := norm_pos_iff.mp hπpos
+  set μ : K := (r : K) * π with hμdef
+  set d := Module.finrank K A
+  set c : ℝ := ‖(μ ^ 2)⁻¹‖ * max R 0 with hcdef
+  have hc0 : 0 ≤ c := mul_nonneg (norm_nonneg _) (le_max_right _ _)
+  set M : ℝ := ‖(1 : A)‖ + (1 + c) ^ d with hMdef
+  have hM0 : 0 ≤ M := add_nonneg (norm_nonneg _) (pow_nonneg (by linarith) _)
+  set N : Set A := {Y | ∀ i : Fin d, ‖leftRegularCoefficients K (μ⁻¹ • Y) i‖ < 1 ∧
+    ‖leftRegularCoefficients K ((μ ^ 2)⁻¹ • ((1 + Y) ^ r - 1)) i‖ < 1} with hNdef
+  have h0 : leftRegularCoefficients K (0 : A) = 0 :=
+    (leftRegularCoefficients_eq_zero_iff (F := K) (0 : A)).mpr IsNilpotent.zero
+  have hN : ∀ᶠ Y in 𝓝 (0 : A), ∀ i : Fin d, ‖leftRegularCoefficients K (μ⁻¹ • Y) i‖ < 1 ∧
+      ‖leftRegularCoefficients K ((μ ^ 2)⁻¹ • ((1 + Y) ^ r - 1)) i‖ < 1 := by
+    refine Filter.eventually_all.mpr fun i => Filter.Eventually.and ?_ ?_
+    · have hcont : Continuous fun Y : A => ‖leftRegularCoefficients K (μ⁻¹ • Y) i‖ :=
+        ((continuous_apply i).comp (continuous_leftRegularCoefficients.comp
+          (continuous_const.smul continuous_id))).norm
+      refine Filter.Tendsto.eventually_lt_const ?_ (hcont.tendsto 0)
+      simp [h0]
+    · have hcont : Continuous fun Y : A =>
+          ‖leftRegularCoefficients K ((μ ^ 2)⁻¹ • ((1 + Y) ^ r - 1)) i‖ :=
+        ((continuous_apply i).comp (continuous_leftRegularCoefficients.comp
+          (continuous_const.smul (((continuous_const.add continuous_id).pow r).sub
+            continuous_const)))).norm
+      refine Filter.Tendsto.eventually_lt_const ?_ (hcont.tendsto 0)
+      simp [h0]
+  have hroot : ∀ Y ∈ N, ∀ {M' : ℝ}, 0 ≤ M' →
+      (∀ j < d, ‖((μ ^ 2)⁻¹ • ((1 + Y) ^ r - 1)) ^ j‖ ≤ M') →
+      ‖Y‖ ≤ ‖μ‖ * M' ∧ ∀ w : A, Commute w ((1 + Y) ^ r - 1) → Commute w Y :=
+    fun Y hY _ hM'0 hM' => powerShift_root_bound hr hπ0 hπ1 Y
+      (fun i hi => (hY ⟨i, hi⟩).1.le) (fun i hi => (hY ⟨i, hi⟩).2.le) hM'0 hM'
+  have hconj : ∀ Y ∈ N, ∀ γ : Aˣ, ((γ⁻¹ : Aˣ) : A) * Y * γ ∈ N := by
+    intro Y hY γ i
+    rw [smul_units_conj, leftRegularCoefficients_units_conj, units_conj_powerShift,
+      smul_units_conj, leftRegularCoefficients_units_conj]
+    exact hY i
+  refine ⟨N, hN, ‖μ‖ * M, fun Y hY => ⟨fun γ hγ => ?_, fun w hw => ?_⟩⟩
+  · refine (hroot _ (hconj Y hY γ) hM0 fun j hj => ?_).1
+    set T : A := (μ ^ 2)⁻¹ • ((1 + ((γ⁻¹ : Aˣ) : A) * Y * γ) ^ r - 1)
+    have hT : ‖T‖ ≤ 1 + c := by
+      refine (norm_smul_le _ _).trans ?_
+      have : ‖(μ ^ 2)⁻¹‖ * ‖(1 + ((γ⁻¹ : Aˣ) : A) * Y * γ) ^ r - 1‖ ≤ c :=
+        mul_le_mul_of_nonneg_left (hγ.trans (le_max_left _ _)) (norm_nonneg _)
+      linarith
+    rcases Nat.eq_zero_or_pos j with rfl | hj0
+    · rw [pow_zero]
+      exact le_add_of_nonneg_right (pow_nonneg (by linarith) _)
+    · calc ‖T ^ j‖ ≤ ‖T‖ ^ j := norm_pow_le' T hj0
+        _ ≤ (1 + c) ^ j := pow_le_pow_left₀ (norm_nonneg _) hT j
+        _ ≤ (1 + c) ^ d := pow_le_pow_right₀ (by linarith) hj.le
+        _ ≤ M := le_add_of_nonneg_left (norm_nonneg _)
+  · set T : A := (μ ^ 2)⁻¹ • ((1 + Y) ^ r - 1)
+    refine (hroot Y hY (M' := ∑ j ∈ range d, ‖T ^ j‖)
+      (Finset.sum_nonneg fun _ _ => norm_nonneg _) fun j hj => ?_).2 w hw
+    exact Finset.single_le_sum (f := fun j => ‖T ^ j‖) (fun _ _ => norm_nonneg _)
+      (mem_range.mpr hj)
+
+end Factor
+
+end Langlands.HarmonicAnalysis.UnitConjugation

@@ -1,0 +1,5 @@
+# Opposite real mixed-size crossings
+
+`landedMap` is the Gamma-regularized mixed-size real swap as a linear map into the induced module in the opposite order. The landing conditions for the two character expansions identify this target inside the expanded character module. Extending scalar coordinates along the inclusion gives weak analyticity. Each constituent Frobenius map preserves the compact polynomial degree layer, which also bounds the values in the induced target.
+
+At a generic shift, the multiplier of each crossing is the generic character multiplier times its shifted reciprocal real Gamma factor. The opposite character crossing takes the negative shift. On the source parity class the generic multipliers multiply to one. The other Fourier coefficients vanish. Applying Fourier uniqueness at each of the two cancellations gives `landedMap_opposite`, with the two shifted Gamma products as the remaining scalar. This character calculation implements the generic inverse for the mixed-size case of the equal-real-part reduction in Mœglin–Waldspurger (1989), §I.1 (2).

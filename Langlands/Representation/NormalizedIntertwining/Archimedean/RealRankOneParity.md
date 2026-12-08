@@ -22,3 +22,12 @@ constant term gives `i` times the zeroth mode at `u+1`.
 `modeIntegral_eq_gammaReal_mul_genericMultiplier` combines these base
 values with the recurrence on each parity class. The multiplier for
 parity `ε` is scaled by `i^ε Gammaℝ(u+ε) / Gammaℝ(u+ε+1)`.
+
+`angleIntegral_translate_eq_fourierMultiplier` expands the translated input into
+its finite rotation spectrum. The modes of the opposite parity vanish, so the
+common Gamma quotient factors out of the sum. The remaining finite multiplier is
+analytic for \(\operatorname{Re}(u)>-1\) because all its mode denominators have
+positive real part there. If every mode factor is nonzero, vanishing of the
+multiplier at all angles forces the input to vanish. Taking each Fourier
+coefficient of the output isolates the corresponding input coefficient, and
+finite Fourier inversion recovers the input.

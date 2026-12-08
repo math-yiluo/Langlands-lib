@@ -338,10 +338,9 @@ private theorem groupedLevelTraceComparison
 
 
 set_option maxHeartbeats 3200000 in
-/-- At every finite spherical insertion into the fixed tests, the two cuspidal spectral
-sums are summable and their sums are in the ratio of the cyclic degree times the uniform
-geometric scalar. The upper infinite test is a smooth kernel grouped by base places. -/
-def CyclicInductionSmoothFactoredSpectralComparisonStatement : Prop :=
+private def SmoothFactoredSpectralComparison
+    (lowerKernelCondition :
+      (∀ a : Langlands.Global.InfinitePlace K, C_c(GL (Fin N) a.Completion, ℂ)) → Prop) : Prop :=
   ∀ (DL : Set (Submodule ℂ SL)) [∀ Q : DL, CompleteSpace Q.val] (CL : ∀ Q : DL, FactorsL Q.val)
     (χL : ∀ (_ : {Q : DL // ∀ w : TailL, fixedVectors ((CL Q).ρ w.1) (UL w.1).toSubgroup ≠ ⊥})
       (w : TailL), SphericalHeckeAlgebra (CompletionPadic.padicField w.1) m →ₐ[ℂ] ℂ),
@@ -365,7 +364,7 @@ def CyclicInductionSmoothFactoredSpectralComparisonStatement : Prop :=
   ∀ (bK : ∀ a : Langlands.Global.InfinitePlace K, C_c(GL (Fin N) a.Completion, ℂ))
     (bL : ∀ a : Langlands.Global.InfinitePlace K,
       C_c(GeneralLinear (m + 1) (LocalBaseChangeAlgebra K L (.inl a)), ℂ)),
-  (∀ a, IsSmoothInfiniteLocalTest a (bK a)) →
+  lowerKernelCondition bK →
   ∀ (aL : ArchimedeanGL.SmoothCompactKernel L (m + 1)),
     (∀ x, aL.val.val x = ∏ a, bL a (infiniteLocalGL K L (m + 1) a x)) →
     (∀ a : Langlands.Global.InfinitePlace K,
@@ -416,6 +415,22 @@ def CyclicInductionSmoothFactoredSpectralComparisonStatement : Prop :=
           ∏ p ∈ T, χK Q p (h p)) B ∧
       A = ((l + 1 : ℕ) : ℂ) * (c : ℂ) * B
 
+/-- Finite spherical insertions give summable cuspidal spectra on both sides, with the
+cyclic degree times the uniform geometric scalar relating their sums. The upper archimedean
+kernel is grouped by base places and the lower local tests are smooth. -/
+def CyclicInductionSmoothFactoredSpectralComparisonStatement : Prop :=
+  SmoothFactoredSpectralComparison.{u, uι}
+    K L l b m hPDL hPDK TH iH hiH IH eH hcH TG iG hiG IG eG hcG detChar hdetChar μG μH Δ νK νL s c
+    (fun bK => ∀ a, IsSmoothInfiniteLocalTest a (bK a))
+
+/-- The factored spectral comparison when the lower tensor is supplied as a smooth kernel
+agreeing pointwise with the product of its local factors. -/
+def CyclicInductionKernelFactoredSpectralComparisonStatement : Prop :=
+  SmoothFactoredSpectralComparison.{u, uι}
+    K L l b m hPDL hPDK TH iH hiH IH eH hcH TG iG hiG IG eG hcG detChar hdetChar μG μH Δ νK νL s c
+    (fun bK => ∃ aK : ArchimedeanGL.SmoothCompactKernel K N,
+      ∀ g, aK.val.val g = archimedeanTensorTest K N bK g)
+
 /-- Changing the value of a sum along an equation. -/
 private theorem hasSum_of_eq {β : Type*} {f : β → ℂ} {a a' : ℂ} (hf : HasSum f a) (e : a = a') :
     HasSum f a' :=
@@ -446,7 +461,8 @@ private theorem lowerExpansionAtLevel
       Measure.haar s detChar hdetChar DK CK badK AK cK χK)
     (hνK : νK.IsHaarMeasure)
     (bK : ∀ a : Langlands.Global.InfinitePlace K, C_c(GL (Fin N) a.Completion, ℂ))
-    (hbKs : ∀ a, IsSmoothInfiniteLocalTest a (bK a))
+    (aK : ArchimedeanGL.SmoothCompactKernel K N)
+    (haK : ∀ g, aK.val.val g = archimedeanTensorTest K N bK g)
     (hbK : Integrable ((archimedeanTensorTest K N bK : InfiniteAdelicGL K N → ℂ) ∘ dK) mInfK)
     (fK : ∀ v : s, SchwartzBruhat (FiniteLocalGL K N v)) (T : Finset TailK)
     (h : ∀ p : TailK, SphericalHeckeAlgebra (CompletionPadic.padicField p.1) ((m + 1) * l + m))
@@ -468,11 +484,16 @@ private theorem lowerExpansionAtLevel
       (CK Q).archNorm (CK Q).archMeas _ hbK) := by
     have hocc := (CK Q).archOccurrence
     obtain ⟨j, -, hj⟩ := hocc
-    exact schemeArchimedeanTraceTransport K Gₙ hPDK hGK TG iG hiG IG eG hcG K N
+    have hker : (aK.val.val ∘ dK : InfiniteAdelicGroupPoints K Gₙ → ℂ) =
+        (archimedeanTensorTest K N bK : InfiniteAdelicGL K N → ℂ) ∘ dK :=
+      funext fun g => haK (dK g)
+    have hb := hker.symm ▸ hbK
+    have htc := schemeArchimedeanTraceTransport K Gₙ hPDK hGK TG iG hiG IG eG hcG K N
       (GeneralLinearGroupPoints.adelicHomeomorph K N) dK νK (CK Q).σ (CK Q).archNorm
       (CK Q).archMeas (GeneralLinearGroupPoints.adelicHomeomorph_ofInfinite K N)
       (generalLinearCuspidalArchimedeanTraceClass K ((m + 1) * l + m) hPDK hGK TG iG hiG IG eG
-        hcG) (CK Q).archIrreducible ⟨j, hj⟩ (archimedeanSmoothTensor bK hbKs) hbK
+        hcG) (CK Q).archIrreducible ⟨j, hj⟩ aK hb
+    simpa only [hker] using htc
   have hLower := hasSum_of_eq (hKexp _ hbK hArchK
     (fun p => if hp : p ∈ s then baseSpectralFiniteTest K N p (fK ⟨p, hp⟩) else unitK p) T h
     hφN htcN hcuspN) htrN
@@ -489,7 +510,7 @@ private theorem lowerExpansionAtLevel
 set_option maxHeartbeats 1000000 in
 /-- The expansions of the ordinary cuspidal traces of the upper tensor tests at the places above
 the enlarged level `s ∪ T`, combined with the coefficients of the grouped upper test. -/
-private theorem upperExpansionAtLevel
+theorem upperKernelExpansionAtLevel
     (DL : Set (Submodule ℂ SL)) [∀ Q : DL, CompleteSpace Q.val] (CL : ∀ Q : DL, FactorsL Q.val)
     (χL : ∀ (_ : {Q : DL // ∀ w : TailL, fixedVectors ((CL Q).ρ w.1) (UL w.1).toSubgroup ≠ ⊥})
       (w : TailL), SphericalHeckeAlgebra (CompletionPadic.padicField w.1) m →ₐ[ℂ] ℂ)
@@ -587,13 +608,14 @@ private theorem upperExpansionAtLevel
   exact sum_mul_prod_finsupp_eq T u cU _ _
 
 set_option maxHeartbeats 1000000 in
-theorem cyclicInductionSmoothFactoredSpectralComparison :
-    CyclicInductionSmoothFactoredSpectralComparisonStatement K L l b m hPDL hPDK TH iH hiH IH eH hcH TG iG
+theorem cyclicInductionKernelFactoredSpectralComparison :
+    CyclicInductionKernelFactoredSpectralComparisonStatement.{u, uι} K L l b m hPDL hPDK TH iH hiH IH eH hcH TG iG
       hiG IG eG hcG detChar hdetChar μG μH Δ νK νL s c := by
-  intro DL _ CL χL hLexp DK _ CK badK AK cK χK hKexp hS hνK hνL bK bL hbKs aL
+  intro DL _ CL χL hLexp DK _ CK badK AK cK χK hKexp hS hνK hνL bK bL hAK aL
     hAL hArch fK Idx _ cU fL FU hSum hFin hv₀ hcK hcL heK heL hbK hbL T h u hT
+  obtain ⟨aK, haK⟩ := hAK
   have key := groupedLevelTraceComparison K L l b m hPDL hPDK TH iH hiH IH eH hcH
-    TG iG hiG IG eG hcG detChar hdetChar μG μH Δ s c hS bK bL (archimedeanSmoothTensor bK hbKs) aL (fun _ => rfl)
+    TG iG hiG IG eG hcG detChar hdetChar μG μH Δ s c hS bK bL aK aL haK
     hAL hArch fK cU fL FU hSum hFin hv₀ hcK hcL heK heL T h u hT
   obtain ⟨hfk, hF, z, hpkg, heq⟩ := key
   choose hk hktc hkcusp using hfk
@@ -602,11 +624,19 @@ theorem cyclicInductionSmoothFactoredSpectralComparison :
     (norm_haarQuotientL2BoundedRightAction L Hₙ TH iH hiH IH eH hcH)
     (haarQuotientL2Orbit_aestronglyMeasurable L Hₙ TH iH hiH IH eH hcH Measure.haar)
     (fun k : Idx × (∀ p : T, (u p.1).support) => cU k.1 * ∏ p, u p.1 (k.2 p).1) _ hk hktc hF
-  refine ⟨_, z, upperExpansionAtLevel (hLexp := hLexp) (hνL := hνL) (aL := aL) (hbL := hbL)
+  refine ⟨_, z, upperKernelExpansionAtLevel (hLexp := hLexp) (hνL := hνL) (aL := aL) (hbL := hbL)
       (cU := cU) (fL := fL) (u := u) (hk := hk) (hktc := hktc) (hkcusp := hkcusp),
-    lowerExpansionAtLevel (hKexp := hKexp) (hνK := hνK) (hbKs := hbKs) (hbK := hbK) (fK := fK)
+    lowerExpansionAtLevel (hKexp := hKexp) (hνK := hνK) (aK := aK) (haK := haK) (hbK := hbK) (fK := fK)
       (h := h) (hpkg := hpkg), ?_⟩
   exact hlin.symm.trans heq
+
+theorem cyclicInductionSmoothFactoredSpectralComparison :
+    CyclicInductionSmoothFactoredSpectralComparisonStatement.{u, uι} K L l b m hPDL hPDK TH iH hiH IH eH hcH TG iG
+      hiG IG eG hcG detChar hdetChar μG μH Δ νK νL s c := by
+  intro DL _ CL χL hLexp DK _ CK badK AK cK χK hKexp hS hνK hνL bK bL hbKs
+  exact cyclicInductionKernelFactoredSpectralComparison.{u, uι} K L l b m hPDL hPDK TH iH hiH IH eH hcH
+    TG iG hiG IG eG hcG detChar hdetChar μG μH Δ νK νL s c DL CL χL hLexp DK CK badK AK cK χK
+    hKexp hS hνK hνL bK bL ⟨archimedeanSmoothTensor bK hbKs, fun _ => rfl⟩
 
 end Comparison
 

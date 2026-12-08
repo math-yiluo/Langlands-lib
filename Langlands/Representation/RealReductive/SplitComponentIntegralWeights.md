@@ -1,0 +1,9 @@
+# Integral weights in the split component
+
+The polynomial hull of a one-parameter diagonal group admits the exponent changes coming from additive maps on the real exponents. The proof uses the additive monoid algebra of `ℝ` over `ℝ` to collect terms with equal exponent. The evaluations at `t ↦ exp(t r)` separate its coefficients by linear independence of real exponential functions. An equation that vanishes on the original curve therefore also vanishes after substituting `exp(t f(r))` for an additive map `f`.
+
+The same coefficient argument applied to linear functionals shows that a vector whose coordinates depend only on the exponent lies in the real linear span of the exponential curve.
+
+For an element of the Lie split component, the positive trace form makes left multiplication self-adjoint. In an eigenbasis, a linear left inverse to the left regular representation sends the diagonal exponential curve back to the algebra. The span result preserves the linear equations for diagonal left multiplication, dagger-fixedness and commutation with the Lie algebra under changes of exponents. The polynomial argument keeps each resulting one-parameter subgroup in the hull. Its preimage of the group image is a clopen set containing zero, so connectedness of `ℝ` puts the entire curve in the group image.
+
+The proof takes rational coordinates in a basis of the rational span of the finitely many original rates. It extends those coordinates to additive maps on `ℝ` and clears the denominators of their values on the original rates. The transported directions have integral weights, and their real linear combination recovers the original split direction. `RealReductiveGroup.exists_integralWeightBasis` selects a finite basis from the resulting spanning set. This gives the integral-weight basis used in the character-square construction of `SplitComponentProductStatement`.

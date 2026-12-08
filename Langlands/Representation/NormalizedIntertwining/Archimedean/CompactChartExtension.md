@@ -1,0 +1,5 @@
+# Extending finite compact charts by Iwasawa decomposition
+
+`compactRestriction_compactLevi_mul` gives the covariance of compact restriction under the compact Levi. The inducing character is trivial on the compact Levi, so left multiplication on the compact argument becomes right translation of the Levi slice.
+
+`exists_inducedKFinite_of_finite_chart` extends a chart with this covariance whose values are finite sums of fixed Levi product functions with coefficients \(f(x_i k)\), where \(f\) is smooth and compact-finite. At the point \(g=p(g)k(g)\) the extension evaluates the chart at \(k(g)\) and the Levi component of \(p(g)\), then multiplies by the inducing character. Compact Levi covariance gives the same formula for any parabolic times compact decomposition. The formula gives unipotent invariance and recovers the prescribed slices. Smoothness follows from smoothness of the Iwasawa factors and the finite expansion. Right compact translates lie in the image of the finite orbit span of \(f\) under the linear extension formula. The compact-slice membership criterion then gives an induced vector.

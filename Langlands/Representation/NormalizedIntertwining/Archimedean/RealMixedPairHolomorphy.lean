@@ -1,6 +1,7 @@
 import Langlands.Representation.NormalizedIntertwining.Archimedean.CompactChartContinuation
 import Langlands.Representation.NormalizedIntertwining.Archimedean.RealStandardBlockModel
 import Langlands.Representation.NormalizedIntertwining.Archimedean.RealMixedPairReducedIntegral
+import Langlands.Representation.NormalizedIntertwining.Archimedean.RealMixedPairBoundaryInverse
 import Langlands.Representation.NormalizedIntertwining.Archimedean.UnnormalizedExistence
 
 /-! Closed-cone normalized holomorphy for the actual exchange of a size-two real standard
@@ -17,6 +18,7 @@ namespace RealMixedPair
 open Langlands.GeneralLinear Langlands.Archimedean Langlands.LocalFactor Langlands.LocalFactor.Archimedean
 open LeviTensor RealCharacterInducedSwap RealBlockMultiplierAnalytic
 open RealInducedSwapLieLimit (moved moved_weight moved_exponent)
+open RealExponentDeformation (ext_of_eqOn)
 open GramFormula PrincipalSeries
 
 set_option backward.isDefEq.respectTransparency false
@@ -156,12 +158,17 @@ private theorem differentiable_targetInducingCharacter (b : Bool)
       (NNReal.coe_ne_zero.mpr (normalizedDeterminantAbs ℝ _ (m j)).ne_zero)))
 
 set_option maxHeartbeats 1500000 in
-/-- The normalized exchange of a real character and a size-two standard block, in
-either order, is holomorphic at points in the closed half-plane of the relative exponent. -/
-theorem normalizedHolomorphicAt (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ)
+private theorem exists_value_with_compact_formula
+    (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ)
     (b : Bool) (c : RealCharacterData) (d : ComplexCharacterData) (hd : 0 < d.weight) (s : Fin 2 → ℂ)
     (hs : 0 ≤ (relativeExponent b c d + (s 0 - s 1)).re) :
-    IsNormalizedHolomorphicAt realParameterSystem a blockSwap (blocks b c d) s := by
+    ∃ A : InducedMap (B := shape b) (B' := permutedShape (shape b) blockSwap)
+        (blocks b c d) s (permutedBlocks (B := shape b) blockSwap (blocks b c d))
+        (permutedParameter (B := shape b) blockSwap s),
+      IsNormalizedValue (B := shape b) realParameterSystem a blockSwap (blocks b c d) s A ∧
+      ∃ w : ℂ, w ≠ 0 ∧ ∀ (f : inducedKFinite (B := shape b) (blocks b c d) s) (k : unitaryCompact ℝ 3),
+        (A.1 f).val k.val = w * reducedNumerator b (movedChar b c s) (movedBlock b d s)
+          ⟨f.val, blocks_carrier b c d s ▸ f.2⟩ k.val 0 := by
   let B := shape b
   let π := blocks b c d
   let μ := realParameterSystem.selfDualMeasure a
@@ -220,80 +227,186 @@ theorem normalizedHolomorphicAt (hex : UnnormalizedPresentationExistenceFor ℝ)
         (t 0 - t 1) * ε t
     rw [hratio, add_sub_assoc, ← mul_assoc, coarseRatio_mul_shift]
   let α (t : Fin 2 → ℂ) := den t * (p t * ε t) * (U.den t)⁻¹
-  apply normalizedHolomorphicAt_of_compactChartContinuation (blocks_parameters b c d hd) hU
-    (fun i => (blocks_admissible b c d (blockSwap⁻¹ i)).2) (realPairEpsilon_differentiable a)
-    hC hCne hdend hden₀ (b := α)
-  swap
-  · intro t ht
+  have hα (t : Fin 2 → ℂ) (ht : t ∈ C) :
+      (normalizingNumerator realParameterSystem blockSwap pars t * U.den t) * α t =
+        den t * normalizingDenominator realParameterSystem blockSwap pars a t := by
     have htU : U.den t ≠ 0 := (hright t ht).1
     change (normalizingNumerator realParameterSystem blockSwap pars t * U.den t) * α t =
       den t * normalizingDenominator realParameterSystem blockSwap pars a t
     rw [← hnorm t]
     dsimp [α]
     field_simp [htU]
-  intro f k m
-  let f₀ := changeExponents B π 0 s f
-  let fs : KF 3 (source b cs ds) := ⟨f₀.val, blocks_carrier b c d s ▸ f₀.2⟩
-  let g := (permutedShape B blockSwap).leviEmbedding ℝ m * k.val
-  obtain ⟨aa, u, κ, hκ, hg⟩ := PrincipalSeries.exists_diagonalUnits_mul_upperUnipotent_mul_unitaryCompact g
-  let γ (t : Fin 2 → ℂ) := (inducingCharacter (permutedShape B blockSwap) (permutedParameter blockSwap t) m)⁻¹
-  let χ (t : Fin 2 → ℂ) := principalSeriesCharacter ℝ 3
+  let fs (f : inducedKFinite π 0) : KF 3 (source b cs ds) :=
+    let f₀ := changeExponents B π 0 s f
+    ⟨f₀.val, blocks_carrier b c d s ▸ f₀.2⟩
+  let γ (m : (permutedShape B blockSwap).Levi ℝ) (t : Fin 2 → ℂ) :=
+    (inducingCharacter (permutedShape B blockSwap) (permutedParameter blockSwap t) m)⁻¹
+  let χ (aa : Fin 3 → ℝˣ) (t : Fin 2 → ℂ) := principalSeriesCharacter ℝ 3
     (realPositionCharacter (expandedTarget b (movedChar b c t) (movedBlock b d t))) aa
   let phase := haarPhase μ cs ds
-  let G (t : Fin 2 → ℂ) := γ t * χ t * ε t * phase * reducedNumerator b cs ds fs κ (z t)
-  refine ⟨G, ?_, fun t ht => ?_⟩
-  · exact ((((differentiable_targetInducingCharacter b m).mul (differentiable_targetCharacter b c d aa)).mul
-      hεd).mul_const phase).mul ((reducedNumerator_differentiable b cs ds fs κ).comp hzd)
-  change Fin 2 → ℂ at t
-  let ft := changeExponents B π 0 t f
-  let ct := movedChar b c t
-  let dt := movedBlock b d t
-  let f' : KF 3 (source b ct dt) := ⟨ft.val, blocks_carrier b c d t ▸ ft.2⟩
-  have hflat : Set.EqOn f'.val fs.val (unitaryCompact ℝ 3) := by
-    intro j hj
-    have h := congrFun (congrFun (compactRestriction_changeExponents B π 0 t f) ⟨j, hj⟩) 1
-    have h₀ := congrFun (congrFun (compactRestriction_changeExponents B π 0 s f) ⟨j, hj⟩) 1
-    simpa [f', fs, ft, f₀, compactRestriction, slice, PrincipalSeries.inducingCharacter_one]
-      using h.trans h₀.symm
-  have hpos : 0 < (relativeExponent b ct dt - (dt.weight.natAbs : ℂ) / 2).re := by
-    have h := (le_max_right (s 0 - s 1).re _).trans_lt ((le_max_right K _).trans_lt ht.1)
-    simp only [ct, dt, moved_relative, movedBlock_weight, Complex.sub_re, Complex.add_re,
-      Complex.div_ofNat_re, Complex.natCast_re] at h ⊢
-    linarith
-  have hz : z t ≠ 0 := by
-    intro hz₀
-    have h := congrArg Complex.re hz₀
-    have hlt := (le_max_left (s 0 - s 1).re _).trans_lt ((le_max_right K _).trans_lt ht.1)
-    simp [z] at h
-    simp only [Complex.sub_re] at hlt
-    linarith
-  have hgap : relativeExponent b ct dt = relativeExponent b cs ds + z t := by
-    simp only [ct, dt, cs, ds, moved_relative, z]
-    ring
-  have him : (relativeExponent b ct dt).im ≠ 0 := by simpa only [ct, dt, moved_relative] using ht.2
-  let J (g' : Langlands.GeneralLinear 3 ℝ) :=
-    ∫ x : InversionCoordinates B blockSwap → ℝ,
-      f'.val (inversionIntegralArgument (B := B) blockSwap x g') ∂(Measure.pi fun _ => μ.measure)
-  have hJ : J g = χ t * J κ := by
-    have hG := (entireMap b ct dt 0 f').2.1.1.2 aa u κ
-    change (entireMap b ct dt 0 f').val _ = χ t * _ at hG
-    unfold J
-    rw [integral_eq_entireMap b μ ct dt hpos him f' g, integral_eq_entireMap b μ ct dt hpos him f' κ, hg, hG]
-    ring
-  have hred := reducedCoefficient_eq_integral μ hD hcenter
-    (by rfl : ct.parity = cs.parity) (by rfl : dt.weight = ds.weight)
-    hgap hz hpos him hflat κ hκ
-  have hred' : den t * p t * J κ = phase * reducedNumerator b cs ds fs κ (z t) := hred
-  have hchart : (U.den t)⁻¹ * U.chartNumerator t (compactRestriction f) k m = γ t * J g := by
-    have h := congrFun (congrFun (U.compactRestriction_value t ft) k) m
-    have hint := ((hright t ht).2 ft g).2
-    change γ t * ((U.value t).1 ft).val g = (U.den t)⁻¹ * U.chartNumerator t (compactRestriction ft) k m at h
-    rw [compactRestriction_changeExponents] at h
-    rw [← h]
-    exact congrArg (fun w : ℂ => γ t * w) hint.symm
-  calc G t = γ t * χ t * ε t * (den t * p t * J κ) := by unfold G; rw [hred']; ring
-    _ = den t * (p t * ε t) * (γ t * J g) := by rw [hJ]; ring
-    _ = α t * U.chartNumerator t (compactRestriction f) k m := by rw [← hchart]; unfold α; ring
+  let G (f : inducedKFinite π 0) (m : (permutedShape B blockSwap).Levi ℝ)
+      (aa : Fin 3 → ℝˣ) (κ : Langlands.GeneralLinear 3 ℝ) (t : Fin 2 → ℂ) :=
+    γ m t * χ aa t * ε t * phase * reducedNumerator b cs ds (fs f) κ (z t)
+  have hGd (f : inducedKFinite π 0) (m : (permutedShape B blockSwap).Levi ℝ)
+      (aa : Fin 3 → ℝˣ) (κ : Langlands.GeneralLinear 3 ℝ) :
+      Differentiable ℂ (G f m aa κ) :=
+    ((((differentiable_targetInducingCharacter b m).mul (differentiable_targetCharacter b c d aa)).mul
+      hεd).mul_const phase).mul ((reducedNumerator_differentiable b cs ds (fs f) κ).comp hzd)
+  have hGC (f : inducedKFinite π 0) (k : unitaryCompact ℝ 3)
+      (m : (permutedShape B blockSwap).Levi ℝ) (aa : Fin 3 → ℝˣ) (u : upperUnipotent 3 ℝ)
+      (κ : Langlands.GeneralLinear 3 ℝ) (hκ : κ ∈ unitaryCompact ℝ 3)
+      (hg : (permutedShape B blockSwap).leviEmbedding ℝ m * k.val =
+        Iwasawa.diagonalUnits aa * u.val * κ) (t : Fin 2 → ℂ) (ht : t ∈ C) :
+      G f m aa κ t = α t * U.chartNumerator t (compactRestriction f) k m := by
+    let g := (permutedShape B blockSwap).leviEmbedding ℝ m * k.val
+    change g = _ at hg
+    let ft := changeExponents B π 0 t f
+    let ct := movedChar b c t
+    let dt := movedBlock b d t
+    let f' : KF 3 (source b ct dt) := ⟨ft.val, blocks_carrier b c d t ▸ ft.2⟩
+    have hflat : Set.EqOn f'.val (fs f).val (unitaryCompact ℝ 3) := by
+      intro j hj
+      have h := congrFun (congrFun (compactRestriction_changeExponents B π 0 t f) ⟨j, hj⟩) 1
+      have h₀ := congrFun (congrFun (compactRestriction_changeExponents B π 0 s f) ⟨j, hj⟩) 1
+      simpa [f', fs, ft, compactRestriction, slice, PrincipalSeries.inducingCharacter_one]
+        using h.trans h₀.symm
+    have hpos : 0 < (relativeExponent b ct dt - (dt.weight.natAbs : ℂ) / 2).re := by
+      have h := (le_max_right (s 0 - s 1).re _).trans_lt ((le_max_right K _).trans_lt ht.1)
+      simp only [ct, dt, moved_relative, movedBlock_weight, Complex.sub_re, Complex.add_re,
+        Complex.div_ofNat_re, Complex.natCast_re] at h ⊢
+      linarith
+    have hz : z t ≠ 0 := by
+      intro hz₀
+      have h := congrArg Complex.re hz₀
+      have hlt := (le_max_left (s 0 - s 1).re _).trans_lt ((le_max_right K _).trans_lt ht.1)
+      simp [z] at h
+      simp only [Complex.sub_re] at hlt
+      linarith
+    have hgap : relativeExponent b ct dt = relativeExponent b cs ds + z t := by
+      simp only [ct, dt, cs, ds, moved_relative, z]
+      ring
+    have him : (relativeExponent b ct dt).im ≠ 0 := by simpa only [ct, dt, moved_relative] using ht.2
+    let J (g' : Langlands.GeneralLinear 3 ℝ) :=
+      ∫ x : InversionCoordinates B blockSwap → ℝ,
+        f'.val (inversionIntegralArgument (B := B) blockSwap x g') ∂(Measure.pi fun _ => μ.measure)
+    have hJ : J g = χ aa t * J κ := by
+      have hG := (entireMap b ct dt 0 f').2.1.1.2 aa u κ
+      change (entireMap b ct dt 0 f').val _ = χ aa t * _ at hG
+      unfold J
+      rw [integral_eq_entireMap b μ ct dt hpos him f' g, integral_eq_entireMap b μ ct dt hpos him f' κ, hg, hG]
+      ring
+    have hred := reducedCoefficient_eq_integral μ hD hcenter
+      (by rfl : ct.parity = cs.parity) (by rfl : dt.weight = ds.weight)
+      hgap hz hpos him hflat κ hκ
+    have hred' : den t * p t * J κ = phase * reducedNumerator b cs ds (fs f) κ (z t) := hred
+    have hchart : (U.den t)⁻¹ * U.chartNumerator t (compactRestriction f) k m = γ m t * J g := by
+      have h := congrFun (congrFun (U.compactRestriction_value t ft) k) m
+      have hint := ((hright t ht).2 ft g).2
+      change γ m t * ((U.value t).1 ft).val g = (U.den t)⁻¹ * U.chartNumerator t (compactRestriction ft) k m at h
+      rw [compactRestriction_changeExponents] at h
+      rw [← h]
+      exact congrArg (fun w : ℂ => γ m t * w) hint.symm
+    calc G f m aa κ t = γ m t * χ aa t * ε t * (den t * p t * J κ) := by unfold G; rw [hred']; ring
+      _ = den t * (p t * ε t) * (γ m t * J g) := by rw [hJ]; ring
+      _ = α t * U.chartNumerator t (compactRestriction f) k m := by rw [← hchart]; unfold α; ring
+  have hcoef : U.HasEntireCompactContinuationOn C α := by
+    intro f k m
+    obtain ⟨aa, u, κ, hκ, hg⟩ :=
+      PrincipalSeries.exists_diagonalUnits_mul_upperUnipotent_mul_unitaryCompact
+        ((permutedShape B blockSwap).leviEmbedding ℝ m * k.val)
+    exact ⟨G f m aa κ, hGd f m aa κ, hGC f k m aa u κ hκ hg⟩
+  obtain ⟨P, hP, hPden, hPcoef⟩ :=
+    exists_normalizedPresentation_of_compactChartContinuation (blocks_parameters b c d hd) hU
+      (fun i => (blocks_admissible b c d (blockSwap⁻¹ i)).2) (realPairEpsilon_differentiable a)
+      hC hCne hdend hden₀ hcoef hα
+  have hPregular : P.IsRegularAt s := by rwa [MeromorphicFamily.IsRegularAt, hPden]
+  have hphase : phase ≠ 0 := by
+    have hc : ((Measure.addHaarScalarFactor μ.measure (volume : Measure ℝ)) : ℂ) ≠ 0 := by
+      exact_mod_cast (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure μ.measure
+        (volume : Measure ℝ)).ne'
+    unfold phase haarPhase realCharacterSwapPhase
+    exact mul_ne_zero (mul_ne_zero hc (pow_ne_zero _ Complex.I_ne_zero))
+      (mul_ne_zero hc (pow_ne_zero _ Complex.I_ne_zero))
+  have hε : ε s ≠ 0 := (realParameterSystem.pairEpsilon
+    (pars 0) ((pars 1).map realParameterSystem.dual) a (s 0 - s 1)).ne_zero
+  refine ⟨P.value s, ⟨P, hP, hPregular, rfl⟩, (den s)⁻¹ * ε s * phase,
+    mul_ne_zero (mul_ne_zero (inv_ne_zero hden₀) hε) hphase, ?_⟩
+  intro f k
+  let f₀ : inducedKFinite π 0 := changeExponents B π s 0 f
+  have hf₀ : compactRestriction f₀ = compactRestriction f :=
+    compactRestriction_changeExponents B π s 0 f
+  have hround : changeExponents B π 0 s f₀ = f :=
+    compactRestriction_injective (π := π) s
+      ((compactRestriction_changeExponents B π 0 s f₀).trans hf₀)
+  have hκ : (permutedShape B blockSwap).leviEmbedding ℝ 1 * k.val =
+      Iwasawa.diagonalUnits (1 : Fin 3 → ℝˣ) * (1 : upperUnipotent 3 ℝ).val * k.val := by
+    simp only [map_one, OneMemClass.coe_one, one_mul]
+  have hcoeff := hPcoef f₀ k 1 (G f₀ 1 1 k.val) (hGd f₀ 1 1 k.val)
+    (hGC f₀ k 1 1 1 k.val k.2 hκ) s
+  rw [hf₀] at hcoeff
+  have hval : (slice (permutedShape B blockSwap) (permutedParameter blockSwap s)
+      ((P.value s).1 f).val k.val) 1 =
+      (P.den s)⁻¹ * P.chartNumerator s (compactRestriction (π := π) (s := s) f) k 1 :=
+    congrFun (congrFun (P.compactRestriction_value s f) k) 1
+  have hvalG := hval.trans (congrArg (fun w : ℂ => (P.den s)⁻¹ * w) hcoeff)
+  have hγ : γ 1 s = 1 := by simp only [γ, PrincipalSeries.inducingCharacter_one, inv_one]
+  have hχ : χ 1 s = 1 :=
+    principalSeriesCharacter_one' 3 (fun i => RealLeviSlices.realPositionCharacter_one _ i)
+  have hz : z s = 0 := sub_self _
+  simp only [slice, map_one, one_mul, PrincipalSeries.inducingCharacter_one, inv_one,
+    G, hγ, hχ, hz, fs, hround, hPden] at hvalG
+  exact hvalG.trans (by ring)
+
+/-- The normalized exchange in either source order is holomorphic where the
+shifted relative exponent has nonnegative real part. -/
+theorem normalizedHolomorphicAt (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ)
+    (b : Bool) (c : RealCharacterData) (d : ComplexCharacterData) (hd : 0 < d.weight) (s : Fin 2 → ℂ)
+    (hs : 0 ≤ (relativeExponent b c d + (s 0 - s 1)).re) :
+    IsNormalizedHolomorphicAt realParameterSystem a blockSwap (blocks b c d) s := by
+  obtain ⟨_, ⟨P, hP, hPs, _⟩, _⟩ := exists_value_with_compact_formula hex a b c d hd s hs
+  exact ⟨P, hP, hPs⟩
+
+/-- Existence of an injective regular normalized swap in the given mixed-size real pair. -/
+def HasInjectiveMixedPairValue (a : ℝˣ) (b : Bool) (c : RealCharacterData)
+    (d : ComplexCharacterData) (s : Fin 2 → ℂ) : Prop :=
+  ∃ A : InducedMap (B := shape b) (B' := permutedShape (shape b) blockSwap)
+      (blocks b c d) s (permutedBlocks (B := shape b) blockSwap (blocks b c d))
+      (permutedParameter (B := shape b) blockSwap s),
+    IsNormalizedValue (B := shape b) realParameterSystem a blockSwap (blocks b c d) s A ∧
+      Function.Injective A.1
+
+/-- At equal real parts of the moved central exponents, the normalized swap in
+either source order has an injective regular value. -/
+theorem exists_injective_value (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ)
+    (b : Bool) (c : RealCharacterData) (d : ComplexCharacterData) (hd : 0 < d.weight) (s : Fin 2 → ℂ)
+    (hs : (relativeExponent b c d + (s 0 - s 1)).re = 0) :
+    HasInjectiveMixedPairValue a b c d s := by
+  let cs := movedChar b c s
+  let ds := movedBlock b d s
+  have hD : 0 < ds.weight.natAbs := by
+    simpa [ds, movedBlock_weight] using Int.natAbs_pos.mpr hd.ne'
+  have hcenter : (relativeExponent b cs ds).re = 0 := by
+    simpa [cs, ds, moved_relative] using hs
+  obtain ⟨A, hA, w, hw, hformula⟩ := exists_value_with_compact_formula hex a b c d hd s hs.ge
+  obtain ⟨T, hT⟩ := exists_mixedPairGammaContinuation hD hcenter.ge
+  have hden := (reducedDenominator_spec hD hcenter.ge).1
+  refine ⟨A, hA, ?_⟩
+  intro f g hfg
+  let lift (v : inducedKFinite (blocks b c d) s) : KF 3 (source b cs ds) :=
+    ⟨v.val, blocks_carrier b c d s ▸ v.2⟩
+  have hTfg : T 0 (lift f) = T 0 (lift g) := by
+    apply ext_of_eqOn
+    intro k hk
+    let k' : unitaryCompact ℝ 3 := ⟨k, hk⟩
+    have hcoef := (hformula f k').symm.trans
+      ((congrArg (fun v => v.val k) hfg).trans (hformula g k'))
+    have hred : reducedNumerator b cs ds (lift f) k 0 =
+        reducedNumerator b cs ds (lift g) k 0 := mul_left_cancel₀ hw hcoef
+    rw [hT.reducedNumerator_eq hD hcenter.ge (lift f) k,
+      hT.reducedNumerator_eq hD hcenter.ge (lift g) k] at hred
+    exact mul_left_cancel₀ hden hred
+  have hsource : lift f = lift g := hT.injective_at_wall hD hcenter hTfg
+  exact Subtype.ext (congrArg (fun v : KF 3 (source b cs ds) => v.val) hsource)
 
 end RealMixedPair
 end Langlands.NormalizedIntertwining.Archimedean

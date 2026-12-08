@@ -99,20 +99,26 @@ private theorem num_eq_den_mul_integral {n : ℕ} {C : BlockShape n} (π : Block
   rw [← mul_assoc, mul_inv_cancel₀ hU, one_mul]
 
 set_option maxHeartbeats 1500000 in
-/-- A regular normalized presentation for the two selected real standard blocks gives a
-regular normalized presentation for their adjacent exchange in the ambient shape. -/
-theorem normalizedHolomorphicAt_of_pair (hij : i.val + 1 = j.val)
+/-- At each ambient compact point the normalized value is the normalized two-block
+value of the corresponding slice evaluated at the identity. -/
+theorem exists_normalizedValue_with_pairSlice (hij : i.val + 1 = j.val)
     (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ)
     (x : Fin B.length → RealBlock) (hx : ∀ l, (x l).rank = B.size l)
     (hπ : ∀ l, ((π[x]) l).IsIrreducibleAdmissible)
     (hxParam : IsBlockParameters realParameterSystem (π[x]) (fun l => [x l]))
     (s : Fin B.length → ℂ)
-    (hpair : IsNormalizedHolomorphicAt realParameterSystem a σ₂ (π₂[x]) (pairEntries i j s)) :
-    IsNormalizedHolomorphicAt realParameterSystem a σ (π[x]) s := by
+    {A₂ : InducedMap (B := Q) (B' := permutedShape Q σ₂) (π₂[x]) (pairEntries i j s)
+      (permutedBlocks (B := Q) σ₂ (π₂[x])) (permutedParameter (B := Q) σ₂ (pairEntries i j s))}
+    (hpair : IsNormalizedValue (B := Q) realParameterSystem a σ₂ (π₂[x]) (pairEntries i j s) A₂) :
+    ∃ A : InducedMap (B := B) (B' := permutedShape B σ) (π[x]) s
+      (permutedBlocks (B := B) σ (π[x])) (permutedParameter (B := B) σ s),
+      IsNormalizedValue (B := B) realParameterSystem a σ (π[x]) s A ∧
+      ∀ (f : inducedKFinite (B := B) (π[x]) s) (k : unitaryCompact ℝ N),
+        (A.val f).val k.val = (A₂.val (pairSlice hij x hx s k f)).val 1 := by
   let S := realParameterSystem
   let μ := S.selfDualMeasure a
   let q := pairEntries i j (A := ℂ)
-  obtain ⟨P, ⟨pars₂, V, hpars₂, hV, hnorm₂⟩, hP⟩ := hpair
+  obtain ⟨P, ⟨pars₂, V, hpars₂, hV, hnorm₂⟩, hP, rfl⟩ := hpair
   obtain ⟨U, hU⟩ := hex μ N B (π[x]) hπ σ
   obtain ⟨c, hc⟩ := id hU
   obtain ⟨c₂, hc₂⟩ := hV
@@ -164,84 +170,135 @@ theorem normalizedHolomorphicAt_of_pair (hij : i.val + 1 = j.val)
   have hqd : Differentiable ℂ q := differentiable_pairEntries
   let D := P.den ∘ q
   let b (t : Fin B.length → ℂ) := (D t * n₂ t) / (n₁ t * U.den t)
-  apply normalizedHolomorphicAt_of_compactChartContinuation hpars hU
-    (fun l => (hπ (σ⁻¹ l)).2) (realPairEpsilon_differentiable a)
-    hC hCne (P.den_differentiable.comp hqd) hP (b := b)
-  swap
-  · intro t ht
+  have hb (t : Fin B.length → ℂ) (ht : t ∈ C) : (n₁ t * U.den t) * b t = D t * n₂ t := by
     have hU₀ : U.den t ≠ 0 := (hright t ht).1
     have hn : n₁ t ≠ 0 := ht.2
     change (n₁ t * U.den t) * b t = D t * n₂ t
     dsimp only [b]
     rw [mul_comm, div_mul_cancel₀ _ (mul_ne_zero hn hU₀)]
-  intro f k m
   let B' := permutedShape B σ
   let x' (l : Fin B'.length) := x (σ⁻¹ l)
-  have hx' (l) : (x' l).rank = B'.size l := hx (σ⁻¹ l)
-  obtain ⟨d, v, κ, hκ, hmk⟩ := PrincipalSeries.exists_diagonalUnits_mul_upperUnipotent_mul_unitaryCompact
-    (B'.leviEmbedding ℝ m * k.val)
-  let k₀ : unitaryCompact ℝ N := ⟨κ, hκ⟩
-  let f₂ := pairSlice hij x hx 0 k₀ f
-  let L (t : Fin B.length → ℂ) := P.chartNumerator (q t) (compactRestriction f₂) 1 1
-  let ψ (t : Fin B.length → ℂ) := principalSeriesCharacter ℝ N
+  have hx' (l : Fin B'.length) : (x' l).rank = B'.size l := hx (σ⁻¹ l)
+  let L (f : inducedKFinite (π[x]) 0) (k₀ : unitaryCompact ℝ N) (t : Fin B.length → ℂ) :=
+    P.chartNumerator (q t) (compactRestriction (pairSlice hij x hx 0 k₀ f)) 1 1
+  let ψ (d : Fin N → ℝˣ) (t : Fin B.length → ℂ) := principalSeriesCharacter ℝ N
     (realPositionCharacter (realTwistedList x' (permutedParameter σ t))) d
-  let γ (t : Fin B.length → ℂ) := (inducingCharacter B' (permutedParameter σ t) m)⁻¹
+  let γ (m : B'.Levi ℝ) (t : Fin B.length → ℂ) := (inducingCharacter B' (permutedParameter σ t) m)⁻¹
+  let G (f : inducedKFinite (π[x]) 0) (k₀ : unitaryCompact ℝ N)
+      (m : B'.Levi ℝ) (d : Fin N → ℝˣ) (t : Fin B.length → ℂ) := γ m t * ψ d t * L f k₀ t
   have hσd : Differentiable ℂ (permutedParameter σ : (Fin B.length → ℂ) → Fin B'.length → ℂ) :=
     differentiable_pi.mpr fun l => differentiable_apply (σ⁻¹ l)
-  refine ⟨fun t => γ t * ψ t * L t, ?_, ?_⟩
-  · exact (((differentiable_inv_inducingCharacter m).comp hσd).mul
+  have hGd (f : inducedKFinite (π[x]) 0) (k₀ : unitaryCompact ℝ N)
+      (m : B'.Levi ℝ) (d : Fin N → ℝˣ) : Differentiable ℂ (G f k₀ m d) :=
+    (((differentiable_inv_inducingCharacter m).comp hσd).mul
       ((differentiable_principalSeriesCharacter x' hx' d).comp hσd)).mul
-      ((P.chartNumerator_differentiable (compactRestriction f₂) 1 1).comp hqd)
-  intro t ht
-  let ft := changeExponents B (π[x]) 0 t f
-  let ft₂ := pairSlice hij x hx t k₀ ft
-  let w := (U.num t).val ft
-  have hw : w.val ∈ kFiniteFunctions
-      (realStandardModule N (realTwistedList x' (permutedParameter σ t))) (unitaryCompact ℝ N) := by
-    rw [← inducedKFinite_realStandardSingletonBlocks x' hx']
-    exact w.2
-  have hwChart : U.chartNumerator t (compactRestriction f) k m = γ t * ψ t * w.val κ := by
-    rw [← compactRestriction_changeExponents B (π[x]) 0 t f]
-    change U.chartNumerator t (compactRestriction ft) k m = _
-    calc
-      _ = compactRestriction w k m := congrFun (congrFun (U.chart t ft).symm k) m
-      _ = _ := by
-        change γ t * w.val (B'.leviEmbedding ℝ m * k.val) = _
-        rw [hmk, hw.1.1.2 d v κ, mul_assoc]
-  rw [hwChart]
-  change γ t * ψ t * L t = _
-  suffices h : L t = b t * w.val κ by rw [h]; ring
-  have hf₂ : compactRestriction ft₂ = compactRestriction f₂ := by
-    dsimp only [ft₂, ft, f₂]
-    rw [pairSlice_changeExponents hij x hx, compactRestriction_changeExponents]
-  have hL : L t = ((P.num (q t)).val ft₂).val 1 := by
-    change P.chartNumerator (q t) (compactRestriction f₂) 1 1 = _
-    rw [← hf₂, chartNumerator_one P (q t) ft₂]
+      ((P.chartNumerator_differentiable (compactRestriction (pairSlice hij x hx 0 k₀ f)) 1 1).comp hqd)
+  have hGC (f : inducedKFinite (π[x]) 0) (k k₀ : unitaryCompact ℝ N)
+      (m : B'.Levi ℝ) (d : Fin N → ℝˣ) (v : upperUnipotent N ℝ)
+      (hmk : B'.leviEmbedding ℝ m * k.val = Iwasawa.diagonalUnits d * v.val * k₀.val)
+      (t : Fin B.length → ℂ) (ht : t ∈ C) :
+      G f k₀ m d t = b t * U.chartNumerator t (compactRestriction f) k m := by
+    let κ := k₀.val
+    let f₂ := pairSlice hij x hx 0 k₀ f
+    let ft := changeExponents B (π[x]) 0 t f
+    let ft₂ := pairSlice hij x hx t k₀ ft
+    let w := (U.num t).val ft
+    have hw : w.val ∈ kFiniteFunctions
+        (realStandardModule N (realTwistedList x' (permutedParameter σ t))) (unitaryCompact ℝ N) := by
+      rw [← inducedKFinite_realStandardSingletonBlocks x' hx']
+      exact w.2
+    have hwChart : U.chartNumerator t (compactRestriction f) k m = γ m t * ψ d t * w.val κ := by
+      rw [← compactRestriction_changeExponents B (π[x]) 0 t f]
+      change U.chartNumerator t (compactRestriction ft) k m = _
+      calc
+        _ = compactRestriction w k m := congrFun (congrFun (U.chart t ft).symm k) m
+        _ = _ := by
+          change γ m t * w.val (B'.leviEmbedding ℝ m * k.val) = _
+          rw [hmk, hw.1.1.2 d v κ, mul_assoc]
+    rw [hwChart]
+    change γ m t * ψ d t * L f k₀ t = _
+    suffices h : L f k₀ t = b t * w.val κ by rw [h]; ring
+    have hf₂ : compactRestriction ft₂ = compactRestriction f₂ := by
+      dsimp only [ft₂, ft, f₂]
+      rw [pairSlice_changeExponents hij x hx, compactRestriction_changeExponents]
+    have hL : L f k₀ t = ((P.num (q t)).val ft₂).val 1 := by
+      change P.chartNumerator (q t) (compactRestriction f₂) 1 1 = _
+      rw [← hf₂, chartNumerator_one P (q t) ft₂]
+      rfl
+    let I₁ := ∫ y : InversionCoordinates B σ → ℝ,
+      ft.val (inversionIntegralArgument (B := B) σ y κ) ∂(Measure.pi fun _ => μ.measure)
+    let I₂ := ∫ y : InversionCoordinates Q σ₂ → ℝ,
+      ft₂.val (inversionIntegralArgument (B := Q) σ₂ y 1) ∂(Measure.pi fun _ => μ.measure)
+    have hI : I₁ = I₂ := integral_eq_pairSlice hij μ.measure x hx t k₀ ft
+    have hwval : w.val κ = U.den t * I₁ :=
+      num_eq_den_mul_integral (π[x]) σ μ U t (hright t ht).1 (hright t ht).2 ft κ
+    have hVval : ((V.num (q t)).val ft₂).val 1 = V.den (q t) * I₂ :=
+      num_eq_den_mul_integral (π₂[x]) σ₂ μ V (q t) (hright₂ t ht).1 (hright₂ t ht).2 ft₂ 1
+    have hrel := congrArg (fun M : InducedMap (π₂[x]) (q t) (permutedBlocks σ₂ (π₂[x]))
+      (permutedParameter σ₂ (q t)) => (M.val ft₂).val 1) (hnorm₂ (q t))
+    change (normalizingNumerator S σ₂ pars₂ (q t) * V.den (q t)) * ((P.num (q t)).val ft₂).val 1 =
+      (D t * normalizingDenominator S σ₂ pars₂ a (q t)) * ((V.num (q t)).val ft₂).val 1 at hrel
+    rw [← hn₁ t, ← hn₂ t, ← hL, hVval, ← hI] at hrel
+    have hV₀ : V.den (q t) ≠ 0 := (hright₂ t ht).1
+    have hnum : n₁ t * L f k₀ t = D t * n₂ t * I₁ := by
+      apply mul_right_cancel₀ hV₀
+      linear_combination hrel
+    have hU₀ : U.den t ≠ 0 := (hright t ht).1
+    have hn : n₁ t ≠ 0 := ht.2
+    have hL' : L f k₀ t = (D t * n₂ t * I₁) / n₁ t := (eq_div_iff hn).2 (by rw [mul_comm]; exact hnum)
+    rw [hL', hwval]
+    dsimp only [b]
+    field_simp [hn, hU₀]
+  have hcoef : U.HasEntireCompactContinuationOn C b := by
+    intro f k m
+    obtain ⟨d, v, κ, hκ, hmk⟩ :=
+      PrincipalSeries.exists_diagonalUnits_mul_upperUnipotent_mul_unitaryCompact
+        (B'.leviEmbedding ℝ m * k.val)
+    let k₀ : unitaryCompact ℝ N := ⟨κ, hκ⟩
+    exact ⟨G f k₀ m d, hGd f k₀ m d, hGC f k k₀ m d v hmk⟩
+  obtain ⟨W, hW, hWden, hWcoef⟩ :=
+    exists_normalizedPresentation_of_compactChartContinuation hpars hU
+      (fun l => (hπ (σ⁻¹ l)).2) (realPairEpsilon_differentiable a)
+      hC hCne (P.den_differentiable.comp hqd) hP hcoef hb
+  have hWs : W.IsRegularAt s := by rwa [MeromorphicFamily.IsRegularAt, hWden]
+  refine ⟨W.value s, ⟨W, hW, hWs, rfl⟩, ?_⟩
+  intro f k
+  let f₀ := changeExponents B (π[x]) s 0 f
+  have hf₀ : compactRestriction f₀ = compactRestriction f :=
+    compactRestriction_changeExponents B (π[x]) s 0 f
+  have hmk : B'.leviEmbedding ℝ 1 * k.val =
+      Iwasawa.diagonalUnits (1 : Fin N → ℝˣ) * (1 : upperUnipotent N ℝ).val * k.val := by
+    simp only [map_one, OneMemClass.coe_one, one_mul]
+  have hcoeff := hWcoef f₀ k 1 (G f₀ k 1 1) (hGd f₀ k 1 1)
+    (hGC f₀ k k 1 1 1 hmk) s
+  rw [hf₀, chartNumerator_one W s f k] at hcoeff
+  have hγ : γ 1 s = 1 := by simp only [γ, PrincipalSeries.inducingCharacter_one, inv_one]
+  have hψ : ψ 1 s = 1 :=
+    principalSeriesCharacter_one' N (fun l => RealLeviSlices.realPositionCharacter_one _ l)
+  have hL : L f₀ k s = ((P.num (q s)).val (pairSlice hij x hx s k f)).val 1 := by
+    unfold L
+    rw [pairSlice_changeExponents hij x hx, compactRestriction_changeExponents, chartNumerator_one]
     rfl
-  let I₁ := ∫ y : InversionCoordinates B σ → ℝ,
-    ft.val (inversionIntegralArgument (B := B) σ y κ) ∂(Measure.pi fun _ => μ.measure)
-  let I₂ := ∫ y : InversionCoordinates Q σ₂ → ℝ,
-    ft₂.val (inversionIntegralArgument (B := Q) σ₂ y 1) ∂(Measure.pi fun _ => μ.measure)
-  have hI : I₁ = I₂ := integral_eq_pairSlice hij μ.measure x hx t k₀ ft
-  have hwval : w.val κ = U.den t * I₁ :=
-    num_eq_den_mul_integral (π[x]) σ μ U t (hright t ht).1 (hright t ht).2 ft κ
-  have hVval : ((V.num (q t)).val ft₂).val 1 = V.den (q t) * I₂ :=
-    num_eq_den_mul_integral (π₂[x]) σ₂ μ V (q t) (hright₂ t ht).1 (hright₂ t ht).2 ft₂ 1
-  have hrel := congrArg (fun M : InducedMap (π₂[x]) (q t) (permutedBlocks σ₂ (π₂[x]))
-    (permutedParameter σ₂ (q t)) => (M.val ft₂).val 1) (hnorm₂ (q t))
-  change (normalizingNumerator S σ₂ pars₂ (q t) * V.den (q t)) * ((P.num (q t)).val ft₂).val 1 =
-    (D t * normalizingDenominator S σ₂ pars₂ a (q t)) * ((V.num (q t)).val ft₂).val 1 at hrel
-  rw [← hn₁ t, ← hn₂ t, ← hL, hVval, ← hI] at hrel
-  have hV₀ : V.den (q t) ≠ 0 := (hright₂ t ht).1
-  have hnum : n₁ t * L t = D t * n₂ t * I₁ := by
-    apply mul_right_cancel₀ hV₀
-    linear_combination hrel
-  have hU₀ : U.den t ≠ 0 := (hright t ht).1
-  have hn : n₁ t ≠ 0 := ht.2
-  have hL' : L t = (D t * n₂ t * I₁) / n₁ t := (eq_div_iff hn).2 (by rw [mul_comm]; exact hnum)
-  rw [hL', hwval]
-  dsimp only [b]
-  field_simp [hn, hU₀]
+  simp only [G, hγ, hψ, hL, one_mul] at hcoeff
+  have hden : W.den s = P.den (q s) := congrFun hWden s
+  change (W.den s)⁻¹ * ((W.num s).val f).val k.val =
+    (P.den (q s))⁻¹ * ((P.num (q s)).val (pairSlice hij x hx s k f)).val 1
+  rw [hden, hcoeff]
+
+/-- A regular normalized presentation for the two selected real standard blocks gives a
+regular normalized presentation for their adjacent exchange in the ambient shape. -/
+theorem normalizedHolomorphicAt_of_pair (hij : i.val + 1 = j.val)
+    (hex : UnnormalizedPresentationExistenceFor ℝ) (a : ℝˣ)
+    (x : Fin B.length → RealBlock) (hx : ∀ l, (x l).rank = B.size l)
+    (hπ : ∀ l, ((π[x]) l).IsIrreducibleAdmissible)
+    (hxParam : IsBlockParameters realParameterSystem (π[x]) (fun l => [x l]))
+    (s : Fin B.length → ℂ)
+    (hpair : IsNormalizedHolomorphicAt realParameterSystem a σ₂ (π₂[x]) (pairEntries i j s)) :
+    IsNormalizedHolomorphicAt realParameterSystem a σ (π[x]) s := by
+  obtain ⟨P, HP, hPs⟩ := hpair
+  obtain ⟨_, ⟨W, hW, hWs, _⟩, _⟩ := exists_normalizedValue_with_pairSlice hij hex a x hx hπ hxParam s
+    (A₂ := P.value (pairEntries i j s)) ⟨P, HP, hPs, rfl⟩
+  exact ⟨W, hW, hWs⟩
 
 end AdjacentIntegral
 

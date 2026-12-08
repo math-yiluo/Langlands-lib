@@ -49,9 +49,11 @@ as in the statement `KPExceptionalWhittakerDimensionStatement`.
   (`KTheory.hilbertNormResidue_mul_swap`).
 - `hilbert_forall_unitGroup_eq_one_iff`: for \(n\) prime to the residue characteristic and
   \(\operatorname{ord}a=e\), one has \(H(a,u)=1\) for every integral unit \(u\) exactly when
-  \(n\mid e\). The forward direction is `LocalTorusCover.hilbertPairing_unit_iff`, read through
-  the order: if \(n\) divides the normalized order of \(a\), then \(a=w\,\beta^n\) with \(w\) an
-  integral unit, so \(\operatorname{ord}a=n\operatorname{ord}\beta\). Conversely, if \(e=nm\),
+  \(n\mid e\). For the forward direction, suppose \(H(a,u)=1\) for every integral unit \(u\).
+  By `LocalTorusCover.hilbertPairing_unit_iff`, the normalized order homomorphism sends \(a\) to a
+  multiple \(nk\). With \(\beta\) the \(k\)-th power of the uniformizer `localUniformizer F`,
+  the quotient \(w=a\beta^{-n}\) is then an integral unit, so
+  \(\operatorname{ord}a=n\operatorname{ord}\beta\) and \(n\mid e\). Conversely, if \(e=nm\),
   write \(a=w\beta^n\) with \(\operatorname{ord}\beta=m\) and \(w\) an integral unit. Then
   \(H(a,u)=H(w,u)\,H(\beta,u)^n\): the first factor is \(1\) by `hilbertPairing_unit_iff` for the
   order-zero element \(w\), and the second because \(H\) takes values in \(\mu_n\).
