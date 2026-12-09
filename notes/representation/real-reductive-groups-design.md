@@ -10,7 +10,7 @@ real-place statements of the unitary Shimura route listed in §5 are their first
 consumers; §5.10 adds a consumer for `GL_N(ℝ)` and `GL_N(ℂ)` outside that route.
 
 All claims about the Library refer to Library commit
-`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with thirteen exceptions. First, §5.2 uses two
+`de9267f4ea3b265f87d0a695f42d9d233a2dcd04`, with fourteen exceptions. First, §5.2 uses two
 modules that this commit does not contain: `Langlands.Shimura.PEL.HarrisAnalyticTraceExpansionStatement`
 (the premise `HarrisAnalyticTraceExpansionStatement`) and
 `Langlands.Shimura.PEL.HarrisTemperedTraceDeterminationReduction` (the theorem
@@ -95,6 +95,9 @@ Library commit `b573498f57b624e398698c9198e79b91f877d84c`. Thirteenth, S13.9 nam
 `Langlands.Shimura.KottwitzReal.nonempty_normalized_orbitalMeasures` (module
 `Langlands.Shimura.PEL.HarrisKottwitzCentralizerHaar`), all checked at Library commit
 `94f7871dd180588b55bc5219d47e74891c42570d`. The other new names in S13.9 and S13.10 are proposals.
+Fourteenth, B12.9 and §5.13 name Library declarations checked at Library commit
+`eb821256727b58fcad0091482495ee6331796d4f`; the name `harrisOnePlaceDiscreteSeries_of_general`
+there is a proposal.
 
 Summary of the decisions:
 
@@ -3105,7 +3108,9 @@ on `G` and on `G⁰` agree.
   generators anticommute on that multiplicity space, so no rescaling makes their actions
   commute. For `G` modulo `A_G` the `A_G`-character is needed too (the split-character
   data, S1.5). The Harris existence criterion uses S6.1, and the distinguished-place
-  lowest `K`-type and packet count use the connected parametrization of S6.1′.
+  lowest `K`-type and packet count use the connected parametrization of S6.1′; the
+  packet count `HarrisDiscreteSeriesPacketCountStatement` uses it for the instance
+  `U(n-1,1)` through B12.9 (§5.13).
 - S6.6 `DiscreteSeriesLowestKTypeStatement` (scope *inner type*, with the additional
   hypothesis that `⁰G` is connected, as in S6.1′). Let `π` be a discrete series of `⁰G`
   (irreducible, with `IsDiscreteSeries`, S6.5) with Harish-Chandra parameter `λ`
@@ -4631,6 +4636,17 @@ each of them.
   the `GL_n` pairs with `R.harishChandraPair` (as in S2.9, for `ℝ` and `ℂ`), Library
   `Langlands.NormalizedIntertwining.Archimedean.Block`, `Langlands.InvariantPositiveForm`
   (§5.10).
+- B12.9 `harrisOnePlaceDiscreteSeries_of_general` — `Bridge.HarrisMatrixPacket`: S6.1′
+  for the instances `clozelNoncompactUnitary n`, `n > 0`, implies the Library's
+  `Langlands.Shimura.KottwitzReal.HarrisOnePlaceDiscreteSeriesStatement` (§5.13). The
+  instance is `U(n-1,1)` on the carrier `HarrisUnitaryGroup n Unit ()` of the statement.
+  Inputs: S6.1′, D7.1, D7.1′–D7.1‴, D1.8, S1.7 (iii), S2.3, S2.4, S3.2, Library
+  `clozelNoncompactUnitaryConnectedRealPoints`, `connectedRealPointsInnerType`,
+  `Langlands.Shimura.KottwitzReal.HarrisMatrixRealRepresentation`,
+  `IsHarrisMatrixPacketMember`, `HarrisMatrixPacketClasses`, `HarrisWeylQuotient`,
+  `Langlands.Archimedean.VermaShifted.character` (§5.13). The consumer
+  `HarrisDiscreteSeriesPacketCountStatement` follows from that statement by the Library's
+  `harrisOnePlacePacketCountReduction`, which uses no general result.
 
 ### WP13. The regular set, characters on it, and orbital integrals
 
@@ -5635,7 +5651,8 @@ corollaries through S3.2.
 
 Notation of the Harris modules: `D`, `C` Harris data, `σ = D.rationalInvolution`,
 `G = σ.Points ℝ`, `G₁ = normOne σ = ⁰G`, `K_∞ = D.archimedeanCentralizer C`,
-`R = harrisSimilitude D C` (D3.3). Two facts are used by every bridge below.
+`R = harrisSimilitude D C` (D3.3). Two facts are used by every bridge below except
+B12.9 (§5.13), which uses only an analogue of the second, for `U(n-1,1)` (§5.13 (c)).
 
 - *Cohomology on `⁰G`.* The Library's
   `Langlands.Shimura.KottwitzReal.relativeCohomology D C ρ P i` is relative cohomology
@@ -6212,6 +6229,113 @@ the same module proves `HarrisRegularEllipticCharacterSumStatement` from it.
   `s⁻¹ (e′ τ)⁻¹`). The sign in each block is the
   reversal sign `(−1)^{n(n−1)/2}` times the chamber sign `sgn(e τ)`, which matches the
   sign `(−1)^{n(n−1)/2}` of the identity above.
+
+### 5.13 `HarrisDiscreteSeriesPacketCountStatement`
+
+Module `Langlands.Shimura.PEL.HarrisDiscreteSeriesPacketCountStatement`, namespace
+`Langlands.Shimura.KottwitzReal`. The Library declarations of this section were checked
+at Library commit `eb821256727b58fcad0091482495ee6331796d4f`. The statement assumes
+Harris's rank alternative (`3 ≤ n` or a real place other than `C.distinguished`),
+irreducible `ξ` with central character `χ`, and a Haar measure `μ` on `G₁`. Let
+`packet : Fin m → RealRepresentation D C` be a list of pairwise inequivalent packet
+members (`IsPacketMember D C ρ μ χ`) that contains every member up to
+`RealRepresentation.IsEquivalent`. Then `m = n`. This is Kottwitz's `|Π_∞⁰| = n` for
+the discrete-series L-packet `Π_∞⁰` of `Π_∞` (Kottwitz 1992, printed p. 657; the packet
+is indexed by the cosets of the real Weyl group in the complex Weyl group, printed
+p. 659). `Π_∞` itself (S10.6) also contains members that are not discrete series, such
+as `ξ^∨`.
+
+- *Premise and reduction.* The premise is the Library's
+  `HarrisOnePlaceDiscreteSeriesStatement` (module
+  `Langlands.Shimura.PEL.HarrisOnePlaceDiscreteSeriesStatement`), the count for the
+  single group `HarrisUnitaryGroup n Unit ()`, the unitary group of
+  `signatureAdjoint n (n - 1)`. For `n > 0`, a Haar measure `μ` on it, a nonzero complex
+  space `V₀` with a Lie action `ξ` of `HarrisUnitaryLieAlgebra n Unit`, a character `η`
+  of the centre and an antitone `wt : Fin n → ℤ`, assume that every central element
+  with matrix `t • 1`, `|t| = 1`, acts through `η` by `t ^ ∑ p, wt p`, and that the
+  centre of the enveloping algebra of `𝔤𝔩_n` acts on `V₀`, through
+  `harrisMatrixPlaceLie n Unit ()`, by `VermaShifted.character n (fun p => (wt p.rev : ℂ))`.
+  Then `HarrisMatrixPacketClasses.{0,a,h} n Unit () μ η ξ ≃ HarrisWeylQuotient () hn`.
+  The module `Langlands.Shimura.PEL.HarrisKottwitzOnePlaceReduction` proves
+  `harrisOnePlacePacketCountReduction`: the premise implies the consumer. Its proof uses
+  no general result. It passes from the packet classes to the norm-one classes
+  (`harrisNormOnePacketComparison`) and to the matrix classes on
+  `HarrisUnitaryGroup n I d` (`harrisNormOneMatrixPacketComparison`). It reduces to one
+  class at each compact place (`harrisMatrixPacketDistinguishedBijection_statement`,
+  with the eligible type of the dual coefficient from module
+  `Langlands.Shimura.PEL.HarrisKottwitzCoefficientEligibleType`). It takes the weights
+  `wt` from `harrisMatrixPacketParameters`, and it counts with `harrisWeylQuotientCard`,
+  `harrisArchimedeanFactorReduction` and `harrisKottwitzComponentCount`.
+- *The count for `U(n-1,1)`.* This is S6.1′ for the instance `clozelNoncompactUnitary n`
+  (D3.2), whose carrier `(ClozelRealPlace.noncompactInvolution n).unitary` is by
+  definition `HarrisUnitaryGroup n Unit ()`. Its compact Cartan subgroup `T` is the
+  diagonal torus `U(1)^n`, with `X^*(T) = ℤ^n`, roots `e_p − e_q` and, for the positive
+  system `p < q`, `ρ_p = (n-1)/2 - p` (`p = 0, …, n-1`). Here `W = S_n` and
+  `W_K = S_{n-1} × S_1`, for `K = U(n-1) × U(1)`. The parameter `λ = wt + ρ` is
+  regular, because its coordinates strictly decrease, and `λ − ρ = wt ∈ ℤ^n`, so it lies
+  in the shifted lattice of S6.1′. The parameters with the infinitesimal character of
+  `λ` form the orbit `Wλ`, which lies in `ρ + ℤ^n`, since `ρ − sρ` is a sum of roots.
+  `W` acts freely on `Wλ`, so the map `W_K s ↦ W_K sλ` is a bijection from `W_K \ W`
+  onto the `W_K`-orbits in `Wλ`. By S6.1′ there are therefore `n!/(n-1)! = n` discrete
+  series with this infinitesimal character. `HarrisWeylQuotient () hn`, the right cosets
+  of the stabilizer of the last index in the permutations, is the model of `W_K \ W`.
+- *Bridge B12.9.* `harrisOnePlaceDiscreteSeries_of_general` derives the premise from
+  S6.1′. S6.1′ as stated in WP7 is enough, for three reasons.
+  (a) *Connectedness.* `clozelNoncompactUnitaryConnectedRealPoints` gives connected real
+  points, and `connectedRealPointsInnerType` gives inner type (S1.7 (iii), S3.2). The
+  centre of `U(n-1,1)` is the circle of scalars and is compact, so `𝔞_G = 0` and
+  `⁰G = G`, which is connected. S6.1′ is stated for `⁰G` with its structure
+  `zeroReductive` (D1.8), and the Haar measure lives on the group `⁰G` of that structure.
+  The bridge identifies this group with `G`, as a topological group, and transports
+  Haar measures along the identification.
+  (b) *Central character.* By S6.1′ (iii) the centre acts in a discrete series of
+  parameter `sλ` by `ξ_{sλ−sρ}`, where `sρ` is half the sum of the positive roots that
+  make `sλ` dominant. On `t • 1 ∈ T` this is `t^k` with
+  `k = ∑_p (sλ − sρ)_p = ∑_p wt(p)`, since `sλ − sρ = s · wt` and permuting the
+  coordinates does not change their sum. The premise assumes that `η` is this
+  character, so the central-character condition of the packet removes no class. (For this group (iii) also follows from (ii): the centre is the image
+  of the central line `iℝ · 1` under the exponential.)
+  (c) *Packet predicate and `IsDiscreteSeries`.* `IsHarrisMatrixPacketMember` (module
+  `Langlands.Shimura.PEL.HarrisKottwitzMatrixPacket`) asks for
+  `IsHarrisMatrixDiscreteSeries`: unitarity on all of `HarrisUnitaryGroup n Unit ()`,
+  and square-integrability for `μ` of the coefficients of vectors finite for
+  `harrisUnitaryCompact n Unit ()`. That subgroup is a maximal compact subgroup
+  (`harrisUnitaryCompact_isMaximalCompact`). The maximal compact subgroup of
+  `clozelNoncompactUnitary n` is `harrisUnitaryK n Unit ()`
+  (`clozelNoncompactUnitary_maximalCompact`), and both are `U(n-1) × U(1)`; the bridge
+  proves that they coincide. Since `⁰G = G`, the predicate is D7.1's `IsDiscreteSeries`
+  on `⁰G` with the same Haar measure, without the comparison through `A_G` of S6.5.
+  `HarrisMatrixRealRepresentation` also requires topological irreducibility and
+  admissibility for the compact action. S6.1′ quantifies over irreducible
+  representations, and an irreducible unitary representation is admissible
+  (`RealReductiveGroup.isAdmissible_of_isIrreducible_isUnitary`, module
+  `Langlands.Representation.RealReductive.UnitaryAdmissibility`). The bridge proves the
+  analogue for `U(n-1,1)` of the realization fact of the introduction to §5, in any
+  universe after transport along an isometry of separable Hilbert spaces: every discrete
+  series of S6.1′ underlies a `HarrisMatrixRealRepresentation`, whose Lie action is the
+  differential on `K`-finite vectors, which are smooth by S2.3. Bounded equivalence
+  (`HarrisMatrixRealRepresentation.IsEquivalent`) is the equivalence of S6.1′ (i). The
+  test `HasCommonInfinitesimalCharacter ξ R.lie` compares the scalars of
+  `Z(U(𝔤_ℂ))` on `R` with those on `V₀`, and `V₀ ≠ 0` makes the scalars on `V₀`
+  well defined. By S6.1′ (ii) these scalars on `R` are the infinitesimal character of
+  the parameter of `R`, with the positive system that makes it dominant. Through the
+  index-reversing place, `VermaShifted.character n (fun p => (wt p.rev : ℂ))` is the
+  infinitesimal character of the finite-dimensional representation of highest weight
+  `wt`, the character of parameter `λ = wt + ρ` (Borel–Wallach 2000, II.5.1, p. 40, as
+  in S6.1′). `VermaShifted.character_action` computes the character on a vector of
+  extreme weight, and `VermaShifted.character_eq_iff` (module
+  `Langlands.Representation.Archimedean.LowerVermaShiftedCharacter`) shows that two
+  such characters agree exactly when the shifted weights are permutations of each other.
+  So the parameters of the packet members are the elements of `Wλ`.
+- *Existence.* Under the rank alternative the consumer contains the existence of a
+  packet member. The empty list (`m = 0`) contains every member exactly when there is no
+  member, and then `m = n` fails because `n ≥ 2` (`C.rank_gt_one`). So under the rank
+  alternative `HarrisDiscreteSeriesExistenceStatement` (§5.1) follows from S6.1′, through B12.9 and
+  `harrisOnePlacePacketCountReduction`. The member is the tensor product of a discrete
+  series of `U(n-1,1)` with the eligible type of the compact places
+  (`harrisMatrixProductPacketEmbedding_statement`, module
+  `Langlands.Shimura.PEL.HarrisKottwitzMatrixPacketBijection`), so no other construction
+  of a packet member is needed. Outside the rank alternative existence is S10.6.
 
 ## 6. Real rank one
 
