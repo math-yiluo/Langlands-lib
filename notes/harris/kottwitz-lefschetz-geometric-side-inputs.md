@@ -378,14 +378,66 @@ It applies Brauer reciprocity to the local sign invariants.
 
 ## The reduction
 
-The target follows from A–D, the specialization of the cohomology and of the Hecke
-operators at `v`, and two hypotheses of the target statement:
-`KottwitzReal.HasStableOrbitalValues` (Lemma 3.1) and
-`KottwitzLocal.StableOrbitalMatchingIdentity` (the fundamental lemma for `φ_j`). In
-[Inv] these turn (5.1) into (5.2), p. 663. The finite set `S` of the target contains the
-primes at which A or the models of the finitely many levels of `h` fail. The target's
-hypothesis `_hdiv` is `D.IsDivision`; the reduction passes it to the properness part of
-A and to D.
+The specialization and Lefschetz steps use A and B. The exceptional set includes
+the primes excluded by the integral-model theorem and the primes needed to make the
+finite Hecke support tame. For every compatible unramified chart `c'` at a remaining
+prime, the reduction needs a `HarrisKottwitzPrimeLocalDatum` and a
+`PrimeLocalHyperspecialLevel` with `c'.level = Kp.level.subgroup`. This comparison
+identifies the local level in the target with the lattice stabilizer of the moduli
+problem. The division-algebra hypothesis is used for properness in A.
+
+Apply the normal-refinement Lefschetz formula to each Hecke summand.
+`cmIntegralTameHeckeFixedPointSum_refinement` gives the index of the refinement
+in the Hecke intersection, which is also the denominator in
+`cmHarrisLambdaNormalTrace_comp_transporter`. The local calculation must identify
+the uniformizer reductions of the transporter and weighted reverse maps with
+the refined coefficient map at the Hecke intersection. Cancelling the refinement
+index and the extra scalar of the reverse map leaves the trace normalization
+`traitFixedPointSum / M.transportScalar` used in the point count.
+
+Put \(\theta_{\rm Reflex}=\theta\circ\mathrm{conj}\). Write \(v_c\) for the
+count place selected by \(\theta_{\rm Reflex}\) and \(v_\theta\) for the place
+selected by \(\theta\), both at `C.distinguishedEmbedding`.
+`harrisPlace_conjugatedBase` identifies \(v_\theta\) as the conjugate of
+\(v_c\). With \(f_c=[\kappa(v_c):\mathbf F_p]\) and
+\(d_c=\mathrm{localDegree}(p,\theta_{\rm Reflex},C.\mathrm{hodgeFunction})\),
+the count uses \(j_{\rm Reflex}=f_cj/d_c\).
+`harrisReflexExtensionDegree` gives \(d_cj_{\rm Reflex}=f_cj\).
+The residue fields at \(v_c\) and \(v_\theta\) have the same size, and
+`cmConjugatePlaceClosedModelIso` compares the closed model fibres. An equality
+of fixed-point sums also requires transport of both correspondence legs and
+the coefficient map compatibly with the residue Frobenius on the geometric
+fibres.
+
+The proposed regular-support endpoint
+`CMHarrisKottwitzRegularSupportLefschetzGeometricSideStatement` restricts the
+contributing rational classes to torus centralizers by support at an auxiliary
+place. For each regular class with elliptic real contribution, the proposed
+`HarrisKottwitzRegularPointCountStatement` would use the finite covolume
+\(\operatorname{vol}(T(\mathbb Q)\backslash T(\mathbb A_f))\) of [JAMS] (19.2),
+p. 441, and the relative Hasse-kernel cardinality of the count in (19.5), p. 442.
+The proposed `HarrisKottwitzRegularGeometricSideStatement` would regroup
+\(\Gamma.\mathrm{value}\) with the same weights, using the regular real orbital
+values to cancel the real covolume. This comparison uses compatible centralizer
+measures and quotient measures, with ambient Haar normalized at the compact
+levels and the full moduli Hasse-kernel factor outside the common sum.
+
+Local matching for the count datum identifies its twisted orbital sum with
+the stable orbital sum of its own spherical image at
+\((\theta_{\rm Reflex},j_{\rm Reflex})\). The published target assumes matching
+for the datum at \((\theta,j)\). To use that hypothesis, the proposed
+`CMHarrisKottwitzRegularCountTestComparisonStatement` would need to identify the
+two weighted sums over regular rational stable classes with elliptic real
+contribution. The count uses the twisted orbital sums of its test and the
+target uses the stable orbital sums of its spherical image. The comparison
+must account for the transported triples and the weights from the away test,
+trace character, torus covolume and relative Hasse-kernel cardinality.
+Equality of the Frobenius extension degrees alone leaves this comparison open.
+At a split rank-three prime with \(j=1\), the determinant valuations in the
+same distinguished matrix factor are \(1\) for the count support and \(2\) for
+the target support. A regular class meeting the count support has zero orbital
+integral for the target local test in that class.
+[Comparison of the count and target tests](kottwitz-count-target-test-comparison.md)
 
 The proof programme for the regular semisimple part of the local matching input uses
 cyclic base change for unitary similitudes, followed by the specialization to

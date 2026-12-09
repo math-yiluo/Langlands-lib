@@ -5215,21 +5215,110 @@ and `MaximalCompactStatement`, and none of these definitions.
   Wallach 1988, 7.4.8 (1), p. 249; Harish-Chandra 1966, Theorem 6, p. 32 (convergence
   for `f ∈ 𝒞(G)`), and Lemma 28, p. 37. Consumers: S14.3–S14.5, S14.7, S14.9.
 - S14.3 `InvariantIntegralRegularityStatement` (scope *connected real points*): let `H = T A_H` be
-  θ-stable, `P = MAN` a cuspidal parabolic pair with `A = exp 𝔞` and `MA = Z_G(A)`
-  (D6.1′), and
+  θ-stable, `Φ⁺` a positive system of the roots of `(𝔤_ℂ, 𝔥_ℂ)`, `F_f^H = F_f^{H,Φ⁺}` the
+  invariant integral of D14.2 on the ρ-cover `H̃`, with the quotient measure of D14.2, and
   `f ∈ 𝒞(⁰G)`. (a) The integral defining `F_f^H` converges absolutely at every regular
   `h`. `F_f^H` extends to a smooth function on the open set `H̃''` of the `h̃` with
-  `ξ_α(h) ≠ 1` for every root `α` of `(𝔪_ℂ, 𝔱_ℂ)`, the imaginary roots. It lies in the
+  `ξ_α(h) ≠ 1` for every imaginary root `α` of `(𝔤_ℂ, 𝔥_ℂ)` (D14.2), equivalently every
+  root vanishing on `𝔞 = 𝔥 ∩ 𝔭`. It lies in the
   Schwartz space of `H̃''` (seminorms `sup (1 + log‖h‖)^r |∂(u)F|`), and `f ↦ F_f^H` is
   continuous from `𝒞(⁰G)` to that space. (b) If `f` has compact support, so has `F_f^H`
-  in `H̃`. (c) `F_f^H` extends smoothly across the walls of the compact imaginary roots.
-  For `g ∈ N_{⁰G}(H)`, `F_f^{H,Φ⁺}(g⁻¹hg) = ε_I(g) F_f^{H, g·Φ⁺}(h)`, with the
-  imaginary signature `ε_I : N_{⁰G}(H) → {±1}`, which is trivial on `H`; the covers are
-  identified as in D14.2. Inputs: D6.1′, D14.0–D14.2, S14.1. Source: Wallach 1988,
+  in `H̃`. (c) `F_f^H` extends smoothly across the walls of the compact imaginary roots,
+  to the open set `H̃_{In-reg}` of the `h̃` with `ξ_α(h) ≠ 1` for every noncompact
+  imaginary root `α`. Let `g ∈ N_{⁰G}(H)` and `g·Φ⁺ = {α ∘ Ad(g)⁻¹ : α ∈ Φ⁺}`. Then
+  `F_f^{H,Φ⁺}(g⁻¹hg, z) = F_f^{H,g·Φ⁺}(h, z)` on the ρ-cover of `g·Φ⁺`, and with the
+  covers identified as in D14.2, `F_f^{H,g·Φ⁺} = ε_I(g) ε_{RC} F_f^{H,Φ⁺}`. Here the
+  imaginary signature `ε_I(g) = (−1)^{n_I}`, with `n_I` the number of imaginary roots in
+  `g·Φ⁺ ∖ Φ⁺`, does not depend on `Φ⁺` and is trivial on `H`, and
+  `ε_{RC}(h) = (−1)^{n_C} ∏_α sign ξ_α(h)`, with `n_C` the number of complex roots in
+  `g·Φ⁺ ∖ Φ⁺` and the product over its real roots. Together,
+  `F_f^{H,Φ⁺}(g⁻¹hg, z ξ_{ρ'−ρ}(h)) = ε_I(g) ε_{RC}(h) F_f^{H,Φ⁺}(h, z)` with `ρ'` the half
+  sum of `g·Φ⁺`: Bouaziz's relation (*) in the normalization of D14.2. Bouaziz normalizes
+  the real and complex roots by absolute values, so `ε_{RC}` does not occur there.
+  *Route.* Adapted positive system. Let `A = exp 𝔞`, `P = MAN` a cuspidal parabolic pair
+  with `MA = Z_G(A)` (D6.1′), and `Φ⁺₀` the positive system ordered first by an element of
+  `𝔞` that is regular for `Φ(P, A)` and positive on it, then by `i𝔱`, with half sum `ρ₀`.
+  Its set `Σ` of nonimaginary roots is stable under `α ↦ ᾱ`, the conjugation relative to
+  `𝔤`, which fixes `α|_𝔞`, and `{α|_𝔞 : α ∈ Σ} = Φ(P, A)`: the hypotheses of Wallach 7.4.8. As
+  `ξ_ᾱ(h)` is the complex conjugate of `ξ_α(h)`, the complex roots of `Σ` pair to
+  `|1 − ξ_α(h)⁻¹|²`, and `ε_R` makes the real factors positive. So for `Φ⁺₀`,
+  `ε_R(h) Δ(h̃) = z ∏_{α∈Φ⁺₀ imaginary} (1 − ξ_α(h)⁻¹) |∏_{α∈Σ} (1 − ξ_α(h)⁻¹)|`, which is
+  Wallach's `Δ_H(h)` with `z` for `h^ρ`. Without stability under conjugation this fails: for
+  `SL(2, ℂ)` as a real group, its diagonal Cartan subgroup, `Φ⁺ = {α, −ᾱ}` and
+  `h = diag(e^{iπ/4}, e^{−iπ/4})`, the two factors give `(1 + i)² = 2i`, not `2`. Passage to
+  `Φ⁺`: `1 − ξ_α⁻¹ = −ξ_α⁻¹ (1 − ξ_{−α}⁻¹)` and `ρ − ρ₀ = Σ_{α∈Φ⁺∖Φ⁺₀} α` give
+  `F_f^{H,Φ⁺}(h, z ξ_{ρ−ρ₀}(h)) = (−1)^{n_I + n_C} ∏ sign ξ_α(h) · F_f^{H,Φ⁺₀}(h, z)`, with
+  `n_I`, `n_C` the numbers of imaginary and complex roots in `Φ⁺ ∖ Φ⁺₀` and the product over
+  its real roots; this is the computation behind (c). The factor is locally constant of
+  modulus one, `(h, z) ↦ (h, z ξ_{ρ−ρ₀}(h))` is a diffeomorphism of the ρ-covers over `H`,
+  and `H̃''` and `H̃_{In-reg}` are defined by imaginary roots only. So convergence,
+  smoothness, bounds and supports in (a)–(c) pass from `Φ⁺₀` to `Φ⁺`. (a), smoothness and
+  bounds for `Φ⁺₀`: Wallach reduces to the Levi subgroup. The roots of `(𝔪_ℂ, 𝔱_ℂ)` are, by
+  restriction to `𝔱`, the imaginary roots, so Wallach's `H''` is the image of `H̃''` in `H`.
+  Let `h = ta` with `t ∈ T` and `a ∈ A`, let `ρ_Σ` be the half sum of `Σ` and
+  `ρ_M = ρ₀ − ρ_Σ`. Then `ρ₀ = ρ_P` on `𝔞`, and `ρ_Σ = 0` on `𝔱` since `ᾱ = −α` there.
+  Let `f̄(x) = ∫_K f(k x k⁻¹) dk` be the average over `K`-conjugation (7.4.4 (1), p. 245)
+  and `u_a(m) = (f̄)^P(ma) = a^{−ρ_P} ∫_N f̄(n m a) dn` its constant term (7.2.1, p. 231),
+  which equals `a^{ρ_P} ∫_N f̄(m a n) dn` since `Ad(a)` scales the Haar measure of `N` by
+  `a^{2ρ_P}`. Wallach 7.4.8 (2), which integrates over `K`, the change of variables on `N` of
+  Lemma 7.4.9 and 7.4.10 (1) give `F_f^{H,Φ⁺₀}(ta, z) = c_P ζ F_{u_a}^T(t, z_M)`; Knapp's
+  Lemma 10.17 is the parallel formula. The average is needed: for `SL(2, ℝ)`, `P` upper
+  triangular and `h = diag(2, 1/2)`, a function `f ≥ 0` supported off `P` and positive at
+  `k h k⁻¹`, `k` the rotation through `π/4`, has constant term `0` on `MA` but a positive
+  orbital integral at `h`. Here `F_{u_a}^T` is the invariant integral of D14.2
+  for the compact Cartan subgroup `T` of `⁰M` (for `R' = MA`, as in the Scope paragraph) at
+  `(t, z_M)` with `z_M² = ξ_{2ρ_M}(t)`, `c_P > 0` depends on the compatible quotient
+  measures, and `ζ = z/(a^{ρ_P} z_M)`. Now `ζ² = ξ_{2ρ_Σ}(t)`, where `2ρ_Σ` is a sum of roots
+  vanishing on `𝔱` and `T` is compact. So `ζ`, a continuous function on the fibre product of
+  the two covers, is locally constant of modulus one. Wallach's 7.4.10 (2),
+  `F_f^H(ta) = F_{u_a}^T(t)`, omits `ζ`, which need not be `1` on a disconnected `T`: in
+  `PGL(2, ℝ)` at the class `h` of `diag(−2, 1)`, `z = ±i√2` and
+  `F_f^H(h̃) = (3z/2) ∫ f(ghg⁻¹) dġ`, while `F_{u_a}^T(t, z_M) = z_M u_a(t)` with
+  `z_M = ±1` is real for real `f`. A locally constant factor of modulus one preserves
+  smoothness and the seminorms, so the reduction of 7.4.10 to Theorem 7.4.6 for `T` in `⁰M`
+  stands, and 7.4.10 gives Wallach's `F_f^H` in `𝒞(H'')` for `f ∈ C_c^∞(⁰G)` and the
+  continuous extension `𝒞(⁰G) → 𝒞(H'')`. Wallach assumes `ρ` integral, which holds on a
+  finite covering `p : G₁ → ⁰G` (7.4.5, p. 246). With `H₁ = p⁻¹(H)`, `G₁/H₁ = ⁰G/H` and the
+  orbital integrals of `f ∘ p` are those of `f`. By the displayed equality for `Φ⁺₀`,
+  `F_f^{H,Φ⁺₀}(p(h₁), h₁^ρ)` (D14.2) is Wallach's `F_{f∘p}^{H₁}(h₁)`, and
+  `F_f^H(h, −z) = −F_f^H(h, z)` covers the other sheet, so smoothness and bounds pass to
+  `H̃''`. (a), absolute convergence at a regular `h`, on every component of
+  `⁰G` (written on `⁰G`; Wallach's theorem is applied on `G₁`, which changes no orbital
+  integral): for `φ ∈ C_c^∞(⁰G)` the value `λ_h(φ)` at `h` of Wallach's `F_φ^H` is `Δ_H(h)`
+  times the absolutely convergent orbital integral (7.4.10 (i)), and by (ii)
+  `|λ_h(φ)| ≤ C Σ_{i≤N} p_i(φ)` for finitely many Schwartz seminorms `p_i`, of weights
+  `(1 + σ)^{s_i}`. Let `r > max s_i + 1` and `Ψ = Ξ (1 + σ)^{−r}`. In the Iwasawa
+  decomposition `H(xkg) = H(xκ(kg)) + H(kg)`, so `Ξ(xgy)/Ξ(g)` is bounded above and below
+  for `x`, `y` in a compact set (with `Ξ(g⁻¹) = Ξ(g)`), and
+  `σ(xgy) ≥ σ(g) − σ(x) − σ(y)` (Harish-Chandra 1966, Lemma 10, p. 15, whose proof
+  concerns products `exp X · exp Y` and so applies to `⁰G = K exp 𝔭`). For
+  `0 ≤ φ₀ ∈ C_c^∞(⁰G)` with `∫ φ₀ = 1` put `Φ = φ₀ * Ψ * φ₀` and
+  `Φ_n = φ₀ * (1_{σ≤n} Ψ) * φ₀ ∈ C_c^∞(⁰G)`. Then `Φ ≥ cΨ`, `0 ≤ Φ_n ↑ Φ`, and
+  `p_i(Φ − Φ_n) → 0`, as the derivatives fall on `φ₀`. By monotone convergence
+  `∫ Φ(x⁻¹hx) dν(Hx) = lim |λ_h(Φ_n)|/|Δ_H(h)| < ∞`, the `λ_h(Φ_n)` converging as
+  `(Φ_n)` is Cauchy for the `p_i` (`Φ` need not lie in `𝒞(⁰G)`); as `|f| ≤ C_f Ψ ≤ C Φ` for
+  `f ∈ 𝒞(⁰G)`, the orbital integral of `f` converges absolutely at `h`. By dominated
+  convergence (with `Φ`), `F_f^H` is the continuous extension at the regular points. For an
+  acceptable connected semisimple group the convergence is Harish-Chandra's estimate (1966,
+  Theorem 5). (c), extension: for compactly supported `f` this is Knapp's Proposition 11.8
+  and Bouaziz's I2. For `f ∈ 𝒞(⁰G)` take `f_n ∈ C_c^∞(⁰G)` with `f_n → f` in `𝒞(⁰G)`
+  (Wallach 7.1.1, Theorem (1), p. 227). The derivatives of the extensions `E_n` of
+  `F_{f_n}^H` are continuous on `H̃_{In-reg}`, so their suprema there equal those over the
+  dense subset `H̃''`, which (a) bounds by Schwartz seminorms of `f_n − f_m`. Hence the
+  `E_n` converge with all derivatives, uniformly on `H̃_{In-reg}`, to a smooth extension of
+  `F_f^H`. Inputs: D14.0–D14.2, S14.1 (D6.1′ only for the
+  reduction to `M` in the proof). Source: Wallach 1988,
   Theorem 7.4.6, p. 247 (compact `H`), and 7.4.8–7.4.10, pp. 248–250 (general `H`; the
-  reduction `F_f^H(ta) = F_{u_a}^T(t)` to `M`, 7.4.10 (2)); Knapp 1986, §XI.6,
-  pp. 407–420; Bouaziz 1994, §3.2, conditions I1–I4, pp. 579–581, and (*), p. 581, for
-  the signature; Varadarajan 1977, Part II (**missing**). Consumers: S14.4, S14.5, S14.7.
+  reduction to `M`, 7.4.10 (2), here with the factor `ζ`), 7.4.4 (1), p. 245 (the average
+  over `K`), and 7.2.1, p. 231 (constant term); Knapp 1986, Lemma 10.17, p. 351 (the
+  reduction to `MA` with the integral over `K`); Wallach 1988, 7.1.1,
+  Theorem (1), p. 227 (density of `C_c^∞` in the Schwartz space) and 7.4.5, p. 246
+  (integrality of `ρ` on a covering group); Harish-Chandra 1966, §7, Lemma 10, p. 15
+  (subadditivity of `σ`), and §17, Theorem 5, p. 32 (the regular-orbit estimate for
+  acceptable connected semisimple `G`); Knapp 1986,
+  §XI.6, pp. 407–420; Bouaziz 1994, §3.2, conditions I1–I4, pp. 579–580, and §3.3, (*),
+  p. 581, for the signature; Varadarajan 1977, Part II (**missing**). Consumers: S14.4,
+  S14.5, S14.7.
 - S14.4 `InvariantIntegralExtensionStatement` (scope *connected real points*), the form of the jump
   relations that S14.9 consumes: let `H` be θ-stable of split rank `k` and `f ∈ 𝒞(⁰G)`,
   and suppose that the orbital integrals `∫_{⁰G/H'} f(g h g⁻¹) dġ` vanish at every
