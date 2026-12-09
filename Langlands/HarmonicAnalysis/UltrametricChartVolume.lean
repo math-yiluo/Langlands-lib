@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 /-! # Volumes of lattice images under ultrametric local group charts -/
 

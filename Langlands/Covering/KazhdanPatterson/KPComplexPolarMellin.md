@@ -1,0 +1,7 @@
+# Mellin cancellation for the complex rank-one polar integral
+
+Kazhdan and Patterson, *Metaplectic forms*, Proposition I.6.1, p. 102, regularize the archimedean intertwining integral by multiplying by the reciprocal root Tate factors. In complex rank one the compact angle coordinate yields a radial Mellin weight and an integer angular character. The polar Mellin result treats this analytic kernel with a continuous disk amplitude that has two continuous derivatives near the center.
+
+The angular average `complexAngularAverage` pairs the amplitude with the exponential of integer order `d`. The proof uses two applications of the mean-value inequality to bound the remainder after subtracting the constant and real-linear terms at zero by a constant times the square of the radius. The integral of an exponential of nonzero integer order vanishes over a period. As a result, the constant term of the average can survive only at angular order zero and the linear term can survive only at angular orders one and minus one.
+
+`kpComplexPolarMellinContinuation` applies the divided-difference regularization of `exists_mul_truncatedMellin_extension` to the radial remainder and the two Taylor terms. With Mellin parameter `2u`, the possible Taylor poles are at `u = 0` and `u = -1/2`. The reciprocal factor `Γℂ(n(u + |d|/2))⁻¹` vanishes at each of these points whenever its associated Taylor coefficient is nonzero. The remainder is holomorphic on `Re(u) > -1`, and the continuation agrees with the reciprocal gamma factor times the polar Mellin integral on `Re(u) > 0`.

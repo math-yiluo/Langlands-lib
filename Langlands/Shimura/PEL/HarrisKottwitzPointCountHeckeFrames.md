@@ -17,7 +17,11 @@ In the Harris tower, `cmHarrisPointCountHeckeFrameLevel` specializes this
 construction to a single base level and its congruence kernel modulo the
 \((r+1)\)-st power of the chosen coefficient maximal ideal. This is the
 common refinement for the two frames in the tame Hecke coefficient
-transport. It uses `heckeLevel` and `cmHarrisTameLambdaLevel` to implement
-the level calculation for the Hecke correspondences in Kottwitz's
-*On the \(\lambda\)-adic representations associated to some simple
-Shimura varieties*, Invent. Math. 108 (1992), §§3 and 5.
+transport. The tame transporter \(g\) belongs to the opposite group, and
+its ordinary-group transporter is \((g.\mathrm{unop})^{-1}\).
+
+The intersection and the two legs are those of Kottwitz, *Points on
+some Shimura varieties over finite fields*, J. Amer. Math. Soc. 5
+(1992), §6, pp. 392–393. The trace application uses the correspondences
+in Kottwitz, *On the \(\lambda\)-adic representations associated to some
+simple Shimura varieties*, Invent. Math. 108 (1992), §5, pp. 661–663.

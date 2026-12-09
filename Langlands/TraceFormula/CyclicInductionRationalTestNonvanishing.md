@@ -1,0 +1,5 @@
+# The nonzero geometric term of a rational selecting tensor
+
+Take an upper rational matrix with regular restriction and with a regular elliptic component at one finite place. Suppose a factored upper test has nonzero local orbital integrals at that point at the retained finite places, satisfies the integral coset condition elsewhere, and has nonnegative archimedean real part with positive value there. `cyclicInductionRationalTestNonvanishing` produces a nonzero term for the ordinary simple trace formula on the norm-one group.
+
+The proof represents the rational matrix on that group and chooses compatible geometric measures. The rational restriction gives commutative local centralizers, and regularity gives a closed norm-one conjugacy orbit. The finite coordinate equivalences carry the specified local Haar and quotient measures to the measures used by `cyclicInductionFactoredOrbitalNonvanishing`. The latter computes the nonzero term using the positive real average of the test. This is the local-to-global nonvanishing step in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Non-Archimedean Fields)*, §§8.6–8.7.

@@ -1,0 +1,5 @@
+# Finite tensor expansion with one varying factor
+
+Fix a finite level and a collection of its places with unique upper completions. A grouped upper test is a Schwartz–Bruhat test for each base place in the level. `weilFiniteTensorExpansionVaryingPlace` gives a finite tensor expansion for every replacement of the test at one distinguished completion. The expansion uses the same finite indices and coefficients for every replacement and preserves each individual upper test away from the distinguished completion. At each other retained unique completion the factor is the original grouped test read in completion coordinates.
+
+The proof uses a one-term expansion at the retained places and a finite tensor expansion at every other place. It multiplies these expansions over the base places, then reindexes the local factors by the upper places. This implements the fixed factors outside the distinguished place in the comparison of Henniart–Herb, *Automorphic Induction for GL(n) (over Local Non-Archimedean Fields)*, §§8.9–8.10.

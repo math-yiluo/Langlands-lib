@@ -1,0 +1,7 @@
+# Iterated translation differences and compact additive averages
+
+`iteratedTranslationDifference n f` applies the operator that subtracts the forward shift of a sequence `n` times and evaluates at zero. The result uses the samples with indices between zero and `n` and commutes with integration when the samples are integrable.
+
+For a continuous complex-valued function of integral zero on a compact abelian group, suppose that multiplication by every positive integer is surjective. Then `integral_iteratedTranslationDifference_nsmul` expresses the value at zero as the integral of the differences of samples `j ↦ f (j • x)` against Haar probability measure. Each positive integer multiplication preserves this measure by compact Haar uniqueness. Consequently all positive-index samples have integral zero. The order-`n` difference of their integrals is the zero-index integral, which is `f 0`.
+
+`norm_iteratedTranslationDifference_le` proves a bound for the corresponding order-`n` difference on a real interval for a family of successive derivatives. Taking the derivative of an order-`(n − 1)` difference of translated samples gives the same difference of the derivative samples. The mean-value inequality on the unit interval between the two initial sample points then reduces the estimate to the order-`(n − 1)` estimate for the differentiated function. The initial bound for order zero is evaluation at a single point.

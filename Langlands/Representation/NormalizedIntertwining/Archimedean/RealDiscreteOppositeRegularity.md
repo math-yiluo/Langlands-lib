@@ -1,0 +1,5 @@
+# Cancellation by an injective opposite intertwiner
+
+`realDiscreteAdjacentHolomorphicAt_of_opposite_injective` proves holomorphy of a real normalized adjacent operator when the opposite operator is holomorphic at the exchanged parameters and has an injective value. The argument uses the composition identity of Mœglin–Waldspurger, §I.1(1), together with the scalar denominator in the exchanged parameter difference.
+
+On the affine hyperplane where that difference is fixed, the opposite compact-picture value is constant. Shift invariance therefore transports injectivity wherever the opposite presentation is regular. The cleared inverse identity then forces the forward numerator to vanish on the hyperplane wherever the forward denominator vanishes. Factoring the denominator at the selected difference reduces the proof to repeated entire division by that hyperplane. Each simultaneous division of numerator and denominator preserves the normalized presentation. The last denominator is nonzero at the original parameters.

@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 import Langlands.Representation.Unitary.CompactIsometricAverage
 import Langlands.Representation.Unitary.IsotypicPolynomialIdentity
 

@@ -1,0 +1,5 @@
+# The distinguished term of the covering constant-term formula
+
+For a Weyl conjugation from \((P,M)\) to \((Q,M')\), consider the constant-term summand in which the source and target parabolics are \(P\) and \(Q\) themselves. `CoverConstantTermIdentitySummandStatement` identifies this summand with the covering intertwining integral of the original inducing function.
+
+The proof `coverConstantTermIdentitySummand` first identifies any lifts in the summand with the original unipotent lifts by uniqueness. The sum uses the inner constant term along \(U\), which is the original function by invariance under the lifted \(U(\mathbb A)\) and normalization of the compact rational quotient. The outer rational coset space \(Q(F)\backslash Q(F)\) consists of one point. Its representative acts trivially on the intertwining integral by `coverIntertwiningIntegral_rational_mul`. That lemma uses the rational Levi-radical decomposition, the agreement of the rational and unipotent lifts, and the two covering invariance identities. This identifies the distinguished integral in the constant-term formula used in Bernstein–Lapid, §8.5.

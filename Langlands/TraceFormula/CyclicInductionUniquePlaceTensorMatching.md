@@ -32,7 +32,8 @@ identity through the identity on the lower field and the tensor
 isomorphism on the upper side. The isomorphism intertwines the
 global tensor automorphism and the completed automorphism. The
 absolute value in the adelic factor is the residue-normalized
-absolute value, and the same expression for the transfer factor
+absolute value by `cyclicInductionPlaceAbs_eq_finiteCompletionResidueAbs`.
+The same expression for the transfer factor
 applies in the field and tensor coordinates. This is the
 coordinate form of the matching of Henniart–Herb, *Automorphic
 Induction for GL(n)* (1995), §3.6, for the local factors of the

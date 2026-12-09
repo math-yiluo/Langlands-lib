@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 /-!
 # Families of operators with the commutation relations of the matrix units of `𝔤𝔩_n`

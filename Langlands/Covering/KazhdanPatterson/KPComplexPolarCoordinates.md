@@ -1,0 +1,5 @@
+# The complex rank-one integral in Mellin coordinates
+
+`KPComplexPolarCoordinatesStatement` gives the scalar change of variables for the complex rank-one integral with ordinary area measure. It is the polar-coordinate reduction underlying the complex archimedean rank-one intertwining integral in Kazhdan–Patterson, *Metaplectic forms* (1984), §I.6. For a continuous amplitude \(F\) on the closed unit disk, an integer angular order \(d\), and \(\operatorname{Re}(u)>0\), it identifies the integral of `complexPolarKernel` with the Mellin transform of `complexAngularAverage d F` restricted to \((0,1]\), evaluated at \(2u\).
+
+The proof uses the polar change of variables on \(\mathbb C\), then Fubini's theorem. For polar radius \(\rho>0\), the coordinate \(t=(1+\rho^2)^{-1/2}\) ranges over \((0,1)\) with derivative \(-\rho t^3\). The derivative gives the radial Jacobian, and \(\rho t^{2u+2}\,d\rho=-t^{2u-1}\,dt\). A uniform bound on the disk amplitude and integrability of \(t^{2u-1}\) control the original kernel and justify Fubini. The integer angular weights are \(2\pi\)-periodic, so the angular integration can use \([0,2\pi]\). The radial endpoint has measure zero.

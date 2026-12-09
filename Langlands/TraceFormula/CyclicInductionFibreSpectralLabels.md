@@ -1,0 +1,5 @@
+# Spherical labels for the two families in the cyclic induction trace
+
+At each place outside the chosen level, suppose the extension is unramified and has spherical matching. The upper and lower families are supplied with Satake characters, their adjoint identities, and uniform bounds. `cyclicInductionFibreSpectralLabels` attaches to each upper summand its induced Euler polynomial and to each lower summand its original Euler polynomial. The resulting labels have bounded, adjoint-compatible Satake characters on the disjoint union of the two families.
+
+The proof uses `cyclicInductionSphericalLabelBounds` separately at every place outside the level. It retains the finite linear combination of upper spherical tensors that matches the given lower spherical test and computes the induced character for every upper summand. The uniform bound on the disjoint union is the maximum of the two bounds. These are the common spherical insertions and labels used to separate the two factored trace sums in Henniart–Herb, *Automorphic Induction for GL(n) (over Local Non-Archimedean Fields)*, §§8.9–8.10.

@@ -20,10 +20,11 @@ coordinates, the class of its starting coordinate lies in the intersection of
 the supports. Disjointness forces the second to begin at the first one's
 right endpoint.
 
-The proof takes `U₀` to be the interval of the combined lengths on that
-cuspidal line. Its initial and terminal pieces have the supports of `δ₁` and
-`Δ₂`, and its support is the union because the two adjacent half-open
-intervals concatenate. These equalities give the weak equivalences of the
-pieces to `Δ₁` and `Δ₂`, and of `U₀` to `U`. The result then follows from
+`KPCuspidalSegment.Precedes.exists_juxtaposed_split` takes `U₀` to be the
+interval of the combined lengths on that cuspidal line. Its initial and
+terminal pieces have the supports of `δ₁` and `Δ₂`, and its support is the
+union because the two adjacent half-open intervals concatenate. These
+equalities give the weak equivalences of the pieces to `Δ₁` and `Δ₂`, and
+of `U₀` to `U`. The result then follows from
 `KPProductCalculus.isIrreducibleSocle_of_weaklyEquivalent_split` and the
 degree formula for a disjoint union.

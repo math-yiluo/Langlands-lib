@@ -5,12 +5,12 @@ indices to the pivot column set. In the corresponding square submatrix of
 the Weyl-translated radical element, the rows are signed rows of a principal
 submatrix of an upper unitriangular matrix. Its determinant has square one.
 
-On factoring a point of the translated cell as a parabolic times a compact
-factor, the determinant of its pivot minor factors into the trailing
-determinant of the parabolic factor and the pivot determinant of the compact
-factor multiplied on the right by the inverse of the cell translate. The
-square of the compact pivot determinant is therefore the reciprocal of the
-trailing Gram determinant of the point.
+Write the translated point as `h = wσ⁻¹ n(x) g = p k` with `p` parabolic and `k`
+compact. The pivot determinant of `h g⁻¹ = p (k g⁻¹)` is the product of the
+trailing principal determinant of `p` and the pivot determinant of `k g⁻¹`.
+The square of the pivot determinant of `h g⁻¹` is one by the preceding
+calculation. Thus the square of the pivot determinant of `k g⁻¹` is the
+reciprocal of the trailing Gram determinant of `h`.
 
 `inversionFlagMinorPolynomial` forms the Gram matrix of the trailing compact
 rows after right multiplication by a fixed matrix and restricts it to the

@@ -121,9 +121,10 @@ theorem measure_eq_zero_of_integral_mul_comp_eq_zero
     exact h2 (h3.trans h1)
   exact ae_eq_bot.1 (Filter.eventually_false_iff_eq_bot.1 hfalse)
 
-/-- Polynomial version: if continuous real coordinates `c i` separate the points of the compact
-metrizable space `K` and `∫ H(y) P(c(Ψ y)) dρ = 0` for every complex polynomial `P` in the
-coordinates, then `ρ = 0` (Stone–Weierstrass). -/
+/-- For a continuous injection `Ψ` from a Polish space into the compact metrizable space `K`,
+let `H` be integrable and nonzero almost everywhere for `ρ`. If the real continuous coordinates
+`c i` separate points of `K` and `∫ H(y) P(c(Ψ y)) dρ = 0` for every complex polynomial `P`, then
+`ρ = 0` by Stone–Weierstrass. -/
 theorem measure_eq_zero_of_integral_mul_polynomial_eq_zero
     {ι K Y : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
     [TopologicalSpace.PseudoMetrizableSpace K]

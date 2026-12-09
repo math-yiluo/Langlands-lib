@@ -1,0 +1,7 @@
+# Finite differences along lifted archimedean matrix lines
+
+`matrixDirectionGenerator` composes the inverse of `realLieAlgebraToMatrix` with `realEnvelopingGenerator`. It is the real-linear map from mixed archimedean matrix coordinates into the complex enveloping algebra.
+
+`exists_norm_lifted_archimedeanLine_difference_le` uses a continuous one-parameter subgroup of the cover whose finite projection is the identity and whose archimedean matrix is \(1+tZ\). The difference of order \(n\) at unit intervals on its right orbit is bounded by \(C_n\lVert Z\rVert^n H^d\), where \(H\) bounds the adelic matrix height along the closed time interval \([0,n]\). The exponent \(d\) comes from uniform moderate growth, independently of \(n\), the orbit and its direction. The estimate uses the matrix operator norm in the mixed coordinates.
+
+A smooth slice at time \(t\) computes the orbit derivative using the increment at time \(s-t\). The matrix in these slice coordinates has derivative \(Z\). Applying the local chain rule to each enveloping derivative and using `envelopingDerivative_mul` gives the sequence of derivatives along the orbit. To get constants uniform in \(Z\), expand one generator at a time in a fixed finite real matrix basis. Each coordinate is continuous linear and its operator norm bounds the coefficient by a constant times \(\lVert Z\rVert\). Induction on the order with uniform moderate growth supplies the derivative bound. The unit-spacing mean-value estimate `norm_iteratedTranslationDifference_le` gives the stated difference bound.

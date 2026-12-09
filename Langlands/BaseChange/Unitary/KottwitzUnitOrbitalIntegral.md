@@ -1,0 +1,9 @@
+# Equality of the unit orbital integrals
+
+`kottwitzUnitOrbitalIntegral_eq` uses the topology induced on the two fixed groups. The closed embedding of `G` in `GE` gives local compactness and second countability of `G` and compactness of the pulled-back open level `K`. The continuous twist gives a closed twisted centralizer. The algebraic centralizer isomorphism is continuous because its two directions are restrictions of ambient conjugation by `c` and `c⁻¹`.
+
+The equivariant bijection of fixed cosets induces a bijection of the contributing double cosets. Fix a representative `x` of an ordinary term and choose `y` representing the image of the corresponding fixed coset. The stabilizers are given by the conjugation conditions at `x` and `y`, and equivariance identifies them under the centralizer isomorphism. Pushforward gives equal stabilizer volumes. Compatibility expresses the mass of the twisted double coset using either `y` or the representative chosen by the double-coset quotient, so the inverse-volume terms match for those choices as well. Reindexing gives equality of the extended nonnegative sums.
+
+`unitOrbitFormula_of_compatible` gives the two orbital integrals by conversion through `toReal` and proves integrability on either side exactly when the corresponding sum is finite. It also proves integrability for a finite set of contributing orbits. The vanishing lemma is applied independently on each side when there is no fixed coset. This completes the measured part of item U3.
+
+R. E. Kottwitz, *Base change for unit elements of Hecke algebras*, Compositio Math. 60 (1986), 237–250, §1, printed pp. 240–243, the orbital integrals as sums over fixed coset orbits and the equality for corresponding measures. Literature ID `kottwitz-1986-base-change-unit-elements`, SHA-256 `c1fbf6cf746b2d12fd1a0c3e6798f5346faa7d3efbb5dc5e6a8f18fb2376d670`. [Numdam](https://www.numdam.org/item/CM_1986__60_2_237_0/)

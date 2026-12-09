@@ -1,0 +1,5 @@
+# Character localization on the mirabolic column
+
+The last-column radical of the mirabolic group is the additive group of a finite-dimensional vector space over the local field. For a smooth action of this group, `eq_zero_of_forall_mem_fullRelations` detects a vector by its classes in the twisted coinvariants for the coordinate characters \(c \mapsto \psi(a \cdot c)\), including the zero row. The argument uses the finite lattice-box calculation of `Langlands.AllFieldBZ.Derivative.Mirabolic.eq_zero_of_forall_characterAverage_eq_zero` with only the column group action. Compactness of the dual box gives a common averaging level, and the sum over its finite character quotient recovers the original vector. `map_columnAverage` and `map_columnAverage_eq_zero` give the effect of this averaging under a linear map that transforms by a column character.
+
+This is the column localization used by the mirabolic functors of Bernstein and Zelevinsky, *Induced representations of reductive p-adic groups I*, §3.1–3.2, pp. 450–451, source `bernstein-zelevinsky-1977-induced-i`, SHA-256 `8424600228ab72c5937e45edceefcae410a2a0b8f5ebf282185691542aa89092`.

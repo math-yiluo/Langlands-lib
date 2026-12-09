@@ -61,6 +61,59 @@ theorem KPCuspidalSegment.Precedes.exists_juxtaposed_presentation
   exact ⟨E, ℓ₂, hℓ₂, hE, hE₂⟩
 
 set_option maxHeartbeats 20000 in
+/-- Two juxtaposed cuspidal segments are the initial and terminal pieces of a common
+interval up to equality of support. The common interval has their union as support. -/
+theorem KPCuspidalSegment.Precedes.exists_juxtaposed_split
+    {δ₁ Δ₂ : KPCuspidalSegment.{u, u} hn hA K H c D ε} (hpre : δ₁.Precedes Δ₂)
+    (hJ : δ₁.val.support ∩ Δ₂.val.support = ∅) :
+    ∃ (U₀ : KPCuspidalSegment.{u, u} hn hA K H c D ε) (q : ℕ) (hq : 0 < q)
+      (hqm : q < U₀.val.length),
+      (U₀.initial q hq).val.support = δ₁.val.support ∧
+      (U₀.terminal q hqm).val.support = Δ₂.val.support ∧
+      U₀.val.support = δ₁.val.support ∪ Δ₂.val.support := by
+  have hp := KPCuspidalSegment.Precedes.exists_juxtaposed_presentation
+    (hn := hn) (hA := hA) (K := K) (H := H) (c := c) (D := D) (ε := ε)
+    (δ₁ := δ₁) (Δ₂ := Δ₂) hpre hJ
+  let E := hp.choose
+  let ℓ₂ := hp.choose_spec.choose
+  have hℓ₂ : 0 < ℓ₂ := hp.choose_spec.choose_spec.choose
+  have hE : E.val.support = δ₁.val.support := hp.choose_spec.choose_spec.choose_spec.1
+  have hE₂ : (E.interval (E.val.start + (E.val.length : ℤ)) ℓ₂ hℓ₂).val.support =
+      Δ₂.val.support := hp.choose_spec.choose_spec.choose_spec.2
+  have hL : 0 < E.val.length + ℓ₂ := by omega
+  have hqm : E.val.length < E.val.length + ℓ₂ := by omega
+  let U₀ := E.interval E.val.start (E.val.length + ℓ₂) hL
+  let b := E.val.start + (E.val.length : ℤ)
+  have hΔ₂ : Δ₂.val.support = E.lineClass '' Set.Ico b (b + (ℓ₂ : ℤ)) :=
+    hE₂.symm.trans (KPCuspidalSegment.interval_support_eq_image_Ico E b ℓ₂ hℓ₂)
+  have hT : (U₀.terminal E.val.length hqm).val.support = Δ₂.val.support := by
+    have hlen : E.val.length + ℓ₂ - E.val.length = ℓ₂ := Nat.add_sub_cancel_left _ _
+    exact (KPCuspidalSegment.interval_support_eq_image_Ico E b _ (Nat.sub_pos_of_lt hqm)).trans
+      ((congrArg (fun k : ℕ => E.lineClass '' Set.Ico b (b + (k : ℤ))) hlen).trans hΔ₂.symm)
+  have hEs : E.val.support =
+      E.lineClass '' Set.Ico E.val.start (E.val.start + (E.val.length : ℤ)) :=
+    KPCuspidalSegment.interval_support_eq_image_Ico E _ _ E.val.length_pos
+  have hico : Set.Ico E.val.start b ∪ Set.Ico b (b + (ℓ₂ : ℤ)) =
+      Set.Ico E.val.start (E.val.start + ((E.val.length + ℓ₂ : ℕ) : ℤ)) := by
+    ext x
+    simp only [Set.mem_union, Set.mem_Ico]
+    dsimp only [b]
+    push_cast
+    omega
+  have hU₀ : U₀.val.support = δ₁.val.support ∪ Δ₂.val.support := by
+    calc
+      U₀.val.support = E.lineClass '' Set.Ico E.val.start
+          (E.val.start + ((E.val.length + ℓ₂ : ℕ) : ℤ)) :=
+        KPCuspidalSegment.interval_support_eq_image_Ico E _ _ hL
+      _ = E.lineClass '' (Set.Ico E.val.start b ∪ Set.Ico b (b + (ℓ₂ : ℤ))) :=
+        congrArg (Set.image E.lineClass) hico.symm
+      _ = E.lineClass '' Set.Ico E.val.start b ∪ E.lineClass '' Set.Ico b (b + (ℓ₂ : ℤ)) :=
+        Set.image_union _ _ _
+      _ = δ₁.val.support ∪ Δ₂.val.support :=
+        congrArg₂ Set.union (hEs.symm.trans hE) hΔ₂.symm
+  exact ⟨U₀, E.val.length, E.val.length_pos, hqm, hE, hT, hU₀⟩
+
+set_option maxHeartbeats 20000 in
 /-- Juxtaposed segments (Kaplan, Lapid and Zou, Proposition 7.4, the case of an empty
 intersection). Let `Δ₁` be weakly equivalent to `δ₁`, let `δ₁` precede `Δ₂` with
 `δ₁ ∩ Δ₂ = ∅`, and let `U` be a cuspidal segment with support `δ₁ ∪ Δ₂`. Then
@@ -95,55 +148,19 @@ theorem KPProductCalculus.isIrreducibleSocle_of_precedes_of_inter_eq_empty
           (Eq.ndrec (motive := fun s => 𝓡 s) ZU h).obj.representation := by
   have hdeg := KPCuspidalSegment.degree_union_of_inter_eq_empty hw hU hJ
   refine ⟨hdeg, fun ZU hZU => ?_⟩
-  have hp := KPCuspidalSegment.Precedes.exists_juxtaposed_presentation
-    (hn := hn) (hA := hA) (K := K) (H := H) (c := c) (D := D) (ε := ε)
-    (δ₁ := δ₁) (Δ₂ := Δ₂) hpre hJ
-  let E := hp.choose
-  let ℓ₂ := hp.choose_spec.choose
-  have hℓ₂ : 0 < ℓ₂ := hp.choose_spec.choose_spec.choose
-  have hE : E.val.support = δ₁.val.support := hp.choose_spec.choose_spec.choose_spec.1
-  have hE₂ : (E.interval (E.val.start + (E.val.length : ℤ)) ℓ₂ hℓ₂).val.support =
-      Δ₂.val.support := hp.choose_spec.choose_spec.choose_spec.2
-  have hL : 0 < E.val.length + ℓ₂ := by omega
-  have hqm : E.val.length < E.val.length + ℓ₂ := by omega
-  let U₀ := E.interval E.val.start (E.val.length + ℓ₂) hL
-  have w₁ : Δ₁.IsWeaklyEquivalent (U₀.initial E.val.length E.val.length_pos) :=
-    hw.of_support_eq_right
-      (show δ₁.val.support = (U₀.initial E.val.length E.val.length_pos).val.support from hE.symm)
-  let b := E.val.start + (E.val.length : ℤ)
-  have hΔ₂ : Δ₂.val.support = E.lineClass '' Set.Ico b (b + (ℓ₂ : ℤ)) :=
-    hE₂.symm.trans (KPCuspidalSegment.interval_support_eq_image_Ico E b ℓ₂ hℓ₂)
-  have hT : (U₀.terminal E.val.length hqm).val.support = Δ₂.val.support := by
-    have hlen : E.val.length + ℓ₂ - E.val.length = ℓ₂ := Nat.add_sub_cancel_left _ _
-    exact (KPCuspidalSegment.interval_support_eq_image_Ico E b _ (Nat.sub_pos_of_lt hqm)).trans
-      ((congrArg (fun k : ℕ => E.lineClass '' Set.Ico b (b + (k : ℤ))) hlen).trans hΔ₂.symm)
-  have w₂ : Δ₂.IsWeaklyEquivalent (U₀.terminal E.val.length hqm) :=
-    KPCuspidalSegment.isWeaklyEquivalent_of_support_eq hT.symm
-  have hEs : E.val.support =
-      E.lineClass '' Set.Ico E.val.start (E.val.start + (E.val.length : ℤ)) :=
-    KPCuspidalSegment.interval_support_eq_image_Ico E _ _ E.val.length_pos
-  have hico : Set.Ico E.val.start b ∪ Set.Ico b (b + (ℓ₂ : ℤ)) =
-      Set.Ico E.val.start (E.val.start + ((E.val.length + ℓ₂ : ℕ) : ℤ)) := by
-    ext x
-    simp only [Set.mem_union, Set.mem_Ico]
-    dsimp only [b]
-    push_cast
-    omega
-  have hU₀ : U₀.val.support = δ₁.val.support ∪ Δ₂.val.support := by
-    calc
-      U₀.val.support = E.lineClass '' Set.Ico E.val.start
-          (E.val.start + ((E.val.length + ℓ₂ : ℕ) : ℤ)) :=
-        KPCuspidalSegment.interval_support_eq_image_Ico E _ _ hL
-      _ = E.lineClass '' (Set.Ico E.val.start b ∪ Set.Ico b (b + (ℓ₂ : ℤ))) :=
-        congrArg (Set.image E.lineClass) hico.symm
-      _ = E.lineClass '' Set.Ico E.val.start b ∪ E.lineClass '' Set.Ico b (b + (ℓ₂ : ℤ)) :=
-        Set.image_union _ _ _
-      _ = δ₁.val.support ∪ Δ₂.val.support :=
-        congrArg₂ Set.union (hEs.symm.trans hE) hΔ₂.symm
+  have hs := hpre.exists_juxtaposed_split hJ
+  let U₀ := hs.choose
+  let q := hs.choose_spec.choose
+  have hq : 0 < q := hs.choose_spec.choose_spec.choose
+  have hqm : q < U₀.val.length := hs.choose_spec.choose_spec.choose_spec.choose
+  have hsplit := hs.choose_spec.choose_spec.choose_spec.choose_spec
+  have w₁ : Δ₁.IsWeaklyEquivalent (U₀.initial q hq) := hw.of_support_eq_right hsplit.1.symm
+  have w₂ : Δ₂.IsWeaklyEquivalent (U₀.terminal q hqm) :=
+    KPCuspidalSegment.isWeaklyEquivalent_of_support_eq hsplit.2.1.symm
   have wU : U.IsWeaklyEquivalent U₀ :=
-    KPCuspidalSegment.isWeaklyEquivalent_of_support_eq (hU.trans hU₀.symm)
+    KPCuspidalSegment.isWeaklyEquivalent_of_support_eq (hU.trans hsplit.2.2.symm)
   exact hcalc.isIrreducibleSocle_of_weaklyEquivalent_split
-    (N := Δ₁.val.degree + Δ₂.val.degree) hcrit hfac hUnique U₀ E.val.length E.val.length_pos hqm
+    (N := Δ₁.val.degree + Δ₂.val.degree) hcrit hfac hUnique U₀ q hq hqm
     w₁ w₂ wU hZ₁ hZ₂ rfl hP hdeg hZU
 
 end Calculus

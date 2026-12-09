@@ -1,0 +1,9 @@
+# Weyl invariance of the linear Satake transform
+
+`linearSatake_weylInvariant` shows that the normalized linear Satake polynomial is invariant under independent permutations of the diagonal exponents at each place above \(p\). The theorem assumes that \(p\) is unramified in \(K\) and uses the place embeddings of a geometric chart to compare the canonical valuation rings with the adic completion rings.
+
+A local rational Hecke function gives a complex spherical Hecke function through the normalized level-corner equivalence. Its integral against the normalized spherical section depends only on the multiset of unramified character parameters. The measure gives the level subgroup mass one, so the integral reduces to a sum on its right cosets. This is the local Satake character formula in Cartier, *Representations of \(p\)-adic groups*, Corvallis Part I (1979), §4.2, formula (19) and Theorem 4.1.
+
+The linear coset space is the product of the quotient coset spaces of \(\mathrm{GL}_n(K_w)\). On an Iwasawa representative the product of the spherical sections is the Laurent monomial of its exponent, multiplied by the half-modulus in `linearSatake`. The proof uses the residue cardinality \(p^{f_w}\) and \(\operatorname{ord}_{K_w}(p)=1\) at each place. The Hecke function restricts to a local Hecke function when the other cosets are fixed. Currying the finitely supported sum applies the local permutation identity to each such restriction, and induction gives invariance under all placewise permutations.
+
+`linearMonomial` is the multiplicative character \(\prod_{w,k} z_{w,k}^{b_{w,k}}\) of the parameter tuples for an exponent \(b\). Distinct exponents give distinct characters, as can be seen by evaluating at a tuple with a single coordinate equal to \(2\). Dedekind's linear independence of characters then upgrades equality of evaluations to equality of the finitely supported polynomials. In rank zero the exponent action is the identity.

@@ -131,7 +131,9 @@ theorem restrictionEmbedding_finiteTensorUniqueMatrixEquiv (g : GeneralLinear n 
     (transportedBasis_apply v w hw b) (transportedBasis_repr v w hw b) g
   exact h.trans (by apply Units.ext; apply Matrix.ext; intro i j; rfl)
 
-private theorem residueAbsoluteValue_eq :
+/-- The finite transfer factor uses the residue-normalized absolute value
+for the valuation on the actual finite completion. -/
+theorem cyclicInductionPlaceAbs_eq_finiteCompletionResidueAbs :
     cyclicInductionPlaceAbs (.inr v) =
       (LocalField.residueNormalizedAbsoluteValue Fᵥ : Fᵥ → ℝ) := by
   let P (V : ValuativeRel Fᵥ) : Prop :=
@@ -220,7 +222,7 @@ theorem cyclicInductionUniquePlaceTensorMatching :
       inductionTransferFactor bD κ τ eD := by
     funext x
     unfold cyclicInductionPlaceFactor
-    rw [residueAbsoluteValue_eq v]
+    rw [cyclicInductionPlaceAbs_eq_finiteCompletionResidueAbs v]
     exact algebraInductionTransferFactor_eq_inductionTransferFactor bD κ τ eD x
   rw [hFactor]
   exact hp

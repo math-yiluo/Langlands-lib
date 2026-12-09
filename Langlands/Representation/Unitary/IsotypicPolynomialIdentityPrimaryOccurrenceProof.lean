@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 import Langlands.Algebra.StandardPolynomialUnitization
 import Langlands.Analysis.OperatorAlgebraFiniteOrbit
 import Langlands.Analysis.TracialFiniteness

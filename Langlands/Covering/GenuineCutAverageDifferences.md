@@ -1,0 +1,7 @@
+# Translation differences for averages along lifted cuts
+
+`cutQuotientAddHom` is `matrixQuotientMap` as a continuous additive homomorphism. Its source is a rectangular matrix space over the adeles. Multiplication by a positive integer is surjective on the target because a lift in the source can be divided by that integer over the number field and then reduced modulo the principal adeles.
+
+For a continuous rationally invariant function on the cover, `norm_le_of_blockUnipotentAverage_eq_zero_of_differences` bounds its value at a point where its cut average vanishes. Apply `integral_iteratedTranslationDifference_nsmul` to the continuous integrand of the cut average. Evaluating at the zero class recovers the original function, and the rational invariance of the integrand allows each difference in the resulting integral to be evaluated on any representative of its class. The norm inequality for a probability integral transfers the bound for those differences to the original value.
+
+`norm_iteratedTranslationDifference_blockUnipotentAverage_le` bounds differences of the cut average at a sequence of points. It interchanges the finite differences and the cut integral using integrability of each sample. Independence of representatives and the norm inequality for a probability integral then give a bound in terms of differences of the original function. In both estimates, the set of representatives need only surject onto the additive cut quotient.

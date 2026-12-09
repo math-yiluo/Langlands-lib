@@ -1,0 +1,5 @@
+# The two generating pairs in the cyclic extension
+
+The infinite cyclic semidirect product uses the action `n ↦ σ^n`. Products of words have the form `(xσ^m)(yσ^n) = xσ^m(y)σ^(m+n)`. For two commuting elements, the change of generators uses the integer matrix with columns `(a,l)` and `(b,j)`. Its determinant is `aj − bl = −1` by the Bézout hypothesis `bl − aj = 1`. Its inverse recovers `γ` and `σ` from `γ^aσ^l` and `γ^bσ^j`. Applying this calculation after conjugation gives the words `normWord` and `langWord`, the images of `γ` and `σ` under a witness to the correspondence. The forward and inverse equations are equivalent.
+
+This is the cyclic-extension calculation used in item U3. R. E. Kottwitz, *Base change for unit elements of Hecke algebras*, Compositio Math. 60 (1986), 237–250, §1, printed pp. 241–242, equations (A), (B), (C) and (D). Literature ID `kottwitz-1986-base-change-unit-elements`, SHA-256 `c1fbf6cf746b2d12fd1a0c3e6798f5346faa7d3efbb5dc5e6a8f18fb2376d670`. [Numdam](https://www.numdam.org/item/CM_1986__60_2_237_0/)
