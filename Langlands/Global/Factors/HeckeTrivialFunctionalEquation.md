@@ -1,0 +1,7 @@
+# The completed functional equation of the trivial Hecke character
+
+`HeckeTrivialFunctionalEquationStatement` specializes the global Hecke functional equation to the trivial character. It gives a completed L-function \(\Lambda\) with nonzero meromorphic germ everywhere and an entire, nowhere vanishing scalar \(E\) such that \(\Lambda(s)=E(s)\Lambda(1-s)\) off a closed discrete set. At zero, \(E(0)\) equals the covolume of the integer lattice for ordinary real and twice complex Lebesgue measure.
+
+The proof applies `heckeGlobalFunctionalEquation_proof` to the standard adelic additive character and the trivial archimedean character data. The two completed functions have the same finite Euler product after multiplication by the same archimedean denominator. The identity theorem and the nonzero germ of that denominator identify the two completed functions off a closed discrete set. The nonzero finite Euler product in a right half-plane gives the nonzero meromorphic germ of \(\Lambda\).
+
+The scalar is the product of the actual finite and archimedean epsilon factors. The finite set can be enlarged to include the nonzero additive conductors, since every extra factor is one. The local epsilon factors give entireness and nonvanishing, and `heckeTrivialEpsilonCovolume` identifies the value at zero. This derivation uses the normalization of Tate's thesis in the global Hecke functional equation.

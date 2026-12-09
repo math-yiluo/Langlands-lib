@@ -1,0 +1,7 @@
+# Rescaling diagonal adjoint actions
+
+Let \(G\) be a subgroup of the units of a finite-dimensional complete normed real algebra with exponential Lie algebra \(\mathfrak g\). Suppose a real-linear identification of the ambient algebra with a finite product of complex lines diagonalizes the adjoint actions of \(a_t\) and \(g^{-1}\), with eigenvalues \(e^{kt}\) and \(c\) on each line. Here \(k\) is integral and \(c\) is nonzero. Assume there is a continuous real-linear retraction onto \(\mathfrak g\) that intertwines both actions.
+
+`DiagonalConjugationCoordinatesStatement` gives an open partial homeomorphism \((s,X)\mapsto(s,x)\) from a neighborhood of \((0,0)\) onto an open set containing \((0,g)\). It gives a continuous linear map \(D\) with image fixed by both adjoint actions. On the chart at \(s=e^{-t}\), the element \(a_t x\) is conjugate to \(a_t g\exp(DX)\).
+
+The proof `diagonalConjugationCoordinates` applies `contractedConjugationCoordinates`. On a line of negative weight the two scalar factors are \(c^{-1}\) and \(s^{-k}c^{-1}\). On a line of positive weight they are \(-s^k\) and \(-1\). On a line with \(k=0\) and \(c\ne 1\) both are \((c-1)^{-1}\). On the joint fixed lines both factors vanish and the coefficient of \(D\) is one. The retraction carries these maps into \(\mathfrak g\). At \(s=0\) the resulting linearizations satisfy \(\operatorname{Ad}(g^{-1}) L_0 + D - R_0 = 1\). At \(s=e^{-t}\) the relation is \(\operatorname{Ad}(a_t)L(s,X)=R(s,X)\), which gives the required conjugacy.

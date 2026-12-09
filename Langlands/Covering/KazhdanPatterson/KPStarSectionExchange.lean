@@ -32,32 +32,6 @@ open scoped NNReal ENNReal
 
 attribute [local instance] trivialCoefficientAction
 
-section Continuity
-
-variable {K : Type u} [Field K] [NumberField K] {r : ℕ}
-
-variable {E : Type v} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
-  {p : E →* AdelicGL K r} {s : RationalGL K r →* E} (U : UnipotentLiftFamily p s)
-
-/-- The lift `ñ(Y) = borelUnipotentLift U (weylInversionMatrix w Y)` of the element of `N_w(𝔸_K)`
-with coordinates `Y` depends continuously on `Y`. -/
-theorem continuous_borelUnipotentLift_weylInversionMatrix (w : Equiv.Perm (Fin r)) :
-    Continuous fun Y : permutationInversions r w⁻¹ → Adeles K =>
-      borelUnipotentLift U (weylInversionMatrix w Y) := by
-  have hcol (j : Fin r) :
-      Continuous fun X : Matrix (Fin r) (Fin r) (Adeles K) => borelColumnLift U X j := by
-    refine (U.continuous_lift _).comp (continuous_ofAdd.comp ?_)
-    refine continuous_pi fun a => continuous_pi fun b => ?_
-    change Continuous fun X : Matrix (Fin r) (Fin r) (Adeles K) =>
-      if (b : ℕ) = 0 then X (Fin.castLE j.isLt.le a) j else 0
-    split_ifs
-    · exact (continuous_apply j).comp (continuous_apply _)
-    · exact continuous_const
-  simp only [borelUnipotentLift, List.ofFn_eq_map]
-  exact continuous_list_prod _ fun j _ => (hcol j.rev).comp (continuous_weylInversionMatrix w)
-
-end Continuity
-
 section Integral
 
 variable {K : Type u} [Field K] [NumberField K] {r : ℕ} {E : Type v} [Group E]

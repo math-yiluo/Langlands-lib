@@ -1,0 +1,7 @@
+# Comparison of complex simple-reflection normalizations
+
+For adjacent singleton blocks, `kpComplexSimpleIntegralComparison` compares a convergent standard intertwining integral in the linear induced model with the Kazhdan–Patterson coordinate integral on \(GL_r(\mathbb C)\). It applies when the given scalar section belongs to the principal series with weights \(k\) and exponents \(s\). The signed chart for the Tits lift differs from the permutation chart by left multiplication by the diagonal with \(-1\) at the first position of the pair. The inducing character contributes \((-1)^{k_i}\) and its modulus contribution is one. Evaluation at the unique integration coordinate preserves the product measure. The self-dual measure for the additive character scaled by \(a\) is \(|a|\) times twice Euclidean area, so it contributes \(|a|\) to the integral.
+
+The reciprocal complex Gamma recurrence gives `kpComplexGammaRatioScale`, a cleared comparison of the successive Gamma factors at \(z\) and \(nz\). The common factor of \(\pi\) in the two Kazhdan–Patterson \(L\)-factors cancels in `kpComplexJacquetRootFactor_eq_denominators`. The remaining epsilon factor is \(i^{|k_i-k_j|}\), because Kazhdan–Patterson use its inverse as their epsilon and the Jacquet coefficient inverts it.
+
+The complex coordinate integral and Jacquet factor are those of Kazhdan and Patterson, *Metaplectic forms* (1984), §I.6, pp. 101–105. The signed chart and self-dual measure use the conventions of `SingletonAdjacentGeometry` and `ArchimedeanIntegrals`.

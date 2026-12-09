@@ -1,0 +1,9 @@
+# Haar measure on the selected coordinates of a simple root
+
+Let \(K\) be a number field and let \(S\) be a finite set of finite places. On the archimedean coordinates take Lebesgue measure at the real places and twice Euclidean area at the complex places. On the selected finite coordinates take additive Haar measure giving the local integers mass one. Write \(b\) for the covolume of the integer lattice in the archimedean space with these measures.
+
+`KPSelectedPlaceHaarStatement`, proved by `kpMapSelectedPlaceHaar`, restricts the covolume-one additive adelic measure to the locus integral outside \(S\), then projects to all the archimedean and the selected finite coordinates. The image is \(b^{-1}\) times the specified product measure. Its domain is the space of adelic families indexed by a singleton, as for the inversion of a simple reflection. `kpSetIntegralSelectedPlaceHaar` gives the resulting formula for the integral of a measurable complex-valued function.
+
+The proof uses the finite-adele splitting and the archimedean fundamental parallelepiped from `RectangleTateCore`. In the rank-one coordinates the parallelepiped times the product of the local integer lattices is a fundamental domain for the rational adeles. Haar uniqueness gives a constant relating the measures in the split coordinates. The domain has mass one in the original measure and \(b\) in the product measure by `RectangleTate.archVolume`, with archimedean character parameters equal to one. The omitted integral coordinates have mass one. Evaluation on the sole entry of the family is measure preserving, so the resulting scalar in the projected measure is \(b^{-1}\).
+
+This is the rank-one use of the rectangular Haar comparison for the standard intertwining integral of Kazhdan and Patterson, *Metaplectic forms*, §I.2, journal pp. 62–64. The lattice covolume here is \(2^{r_2}\) times the covolume for ordinary Lebesgue measure on the mixed archimedean space.

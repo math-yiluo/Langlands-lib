@@ -1,0 +1,7 @@
+# Obtuse Jacquet trace vanishing for Iwahori tests
+
+Let \(I\) be the standard Iwahori of \(\mathrm{GL}_{n+1}(F)\) and \(I_M\) its inverse image in a standard Levi \(M\), where \(F\) is a \(p\)-adic field. Assume that the determinant twist is trivial on the standard maximal compact. If the admissible normalized Jacquet representation has zero \(I_M\)-fixed space, then its twisted trace vanishes on the obtuse cutoff of the normalized weighted constant term of every bi-\(I\)-invariant test.
+
+The obtuse condition depends on the block determinant orders. It is invariant under Levi conjugation and under left multiplication by integral Levi elements, whose block determinant orders are zero. Composing the cutoff with the twisted Jacquet trace gives a distribution invariant under integral Levi conjugation. Both the modular factor and the determinant character are one on that compact subgroup. For a left-\(I_M\)-invariant test, its cutoff retains the invariance, so the integrated operator lands in the zero fixed space and its composition with the descended twist is zero. The finite constant-term decomposition then annihilates the weighted constant term against this cutoff distribution.
+
+The calculation applies the compact Jacquet vanishing argument in Waldspurger, *Sur les germes de Shalika pour les groupes linéaires* (1989), §2.2–2.3, to the determinant-weighted trace. The obtuse chamber is the one used in Waldspurger, *Sur les intégrales orbitales tordues pour les groupes linéaires* (1991), I.11 and III.2.

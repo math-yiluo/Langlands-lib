@@ -1,0 +1,11 @@
+# Compact derivative topology on sections of fixed level
+
+`kpSectionsAtLevel` is the submodule of inducing sections invariant under right translation by the purely finite elements of a prescribed set. `kpSectionDerivativeTopology` is induced by the linear map that restricts each selected enveloping derivative to each compact set of a compact exhaustion, with the supremum norm on every restriction. The identity operator recovers the section pointwise, so a coordinate family containing it gives an embedding.
+
+A countable spanning family comes from bases of the finite-dimensional pieces of the enveloping degree filtration, with the identity adjoined. On a finite central cover, properness of the covering projection pulls back a countable compact cover of the second-countable locally compact adelic group. Local homeomorphy gives weak local compactness of the cover, yielding a compact exhaustion.
+
+For a von Neumann bounded set of sections, the inverse image of the open unit ball under each coordinate absorbs the set. This gives a uniform norm bound for each coordinate. Every compact set lies in some member of the exhaustion, and linearity in the enveloping operator extends the bounds to all operators by the spanning property. When the prescribed set is an identity neighborhood, the sections also have a common finite level.
+
+The continuity criterion uses sections invariant under the purely finite elements of an identity neighborhood, a countable spanning family of enveloping operators, and a compact exhaustion of the covering group. The resulting topology is first countable and has continuous addition and scalar multiplication. For a complex linear map into a complex normed space, `continuous_of_isKPBoundedSectionFamily` gives continuity when the map sends every compact-derivative bounded family of fixed level to a norm-bounded set.
+
+For the Kazhdan–Patterson data with finite coefficient group, fix a Weyl element and an output point. Suppose the normalized family uses a covolume-one additive adelic Haar measure and the admissible inducing character has a real exponent and reciprocal ordered root-power Hecke characters with completed L-functions. Then `continuous_kpSectionFlatValue` gives continuity of normalized point evaluation in the section at each parameter in the strip, using the bound in `KPSectionSummation`.

@@ -1,0 +1,5 @@
+# Finite product volumes of similitude congruence subgroups
+
+`IsCongruenceTamagawaFiniteProduct` specializes `IsTamagawaFiniteProduct` to finite adelic similitudes, using the level-one congruence subgroups of a rational order as the base cylinder. For a full order and a positive level, `IsCongruenceTamagawaFiniteProduct.exists_hasProd_congruencePoints` computes the mass of the adelic congruence subgroup as the product of the local masses with convergence factors, divided by the residue.
+
+The local congruence subgroups are compact because each is the image of the compact adelic subgroup under evaluation. An element in the local subgroup lifts with identity components at the other places. Openness follows from the basis coordinates of the completed order and the continuity of the unit and inverse of a similitude. A positive integer level is a local unit at almost every finite place, so the level subgroup there agrees with that at level one. These facts give the compact open cylinder required by the product definition.

@@ -13,8 +13,9 @@ the average commute with the action. Its eigenspace for any eigenvalue
 is closed, nonzero and invariant, so irreducibility forces the average
 to be scalar. The trace of the rank-one operator gives the scalar.
 
-This is the rank-one form of compact Schur averaging used in the
-compact model of induced representations. In the contraction argument
-of Bernstein–Krötz, [*Smooth Fréchet globalizations of Harish-Chandra
-modules*](https://arxiv.org/abs/0812.1684), §12.1.4, it evaluates the
-leading coefficient after averaging along the compact inducing group.
+Bernstein–Krötz use Schur orthogonality for the ambient compact group
+in §12.1.1. Their spherical contraction in §12.1.4 obtains its leading
+scalar from the integral of the seed over the opposite unipotent group.
+The rank-one average here supplies the compact calculation for a
+vector-valued extension with an irreducible unitary inducing representation.
+[*Smooth Fréchet globalizations of Harish-Chandra modules*](https://arxiv.org/abs/0812.1684)

@@ -1,0 +1,7 @@
+# Weighted parabolic constant terms of Iwahori tests
+
+Let \(I\) be the standard Iwahori in a positive-rank general linear group over a nonarchimedean local field, and let \(I_M\) be its inverse image under the embedding of a standard Levi. For a determinant character trivial on the standard maximal compact, `kappaIwahoriConstantTermVanishing` shows that the normalized weighted constant term of a bi-\(I\)-invariant test is annihilated by any Levi distribution invariant under integral Levi conjugation that vanishes on left-\(I_M\)-invariant tests.
+
+The character weight on the compact average is one, so the weighted and ordinary constant terms agree. The compact double-coset sum expresses evaluation on the constant term as a sum of evaluations on unaveraged constant terms of tests conjugated by inverse permutation matrices. Minimal representatives preserve the order of coordinates within each Levi block. Conjugating a Levi Iwahori element by the corresponding permutation matrix preserves integrality and the condition on entries below the diagonal, for the element and its inverse. Each conjugated test is therefore left invariant under the embedded Levi Iwahori. Its unaveraged constant term retains this invariance because the half-modulus is one on integral Levi elements. The distribution kills every term in the sum.
+
+This is the constant-term argument in Waldspurger, *Sur les germes de Shalika pour les groupes linéaires* (1989), §2.2(a), pp. 204–205, in the form used for the compact Jacquet vanishing step of §2.3.

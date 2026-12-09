@@ -1,8 +1,10 @@
 # A reversal-shuffle comparison with one active interval
 
 `DiscreteSeriesPointIntervalShuffleStatement` concerns a refinement of a coarse
-parabolic over \(\mathbb R\) or \(\mathbb C\). A square of regular normalized
-intertwiners compares two paths on one distinguished coarse block. At every
+parabolic over \(\mathbb R\) or \(\mathbb C\) from irreducible admissible
+discrete series in all fine blocks, including the fine blocks of spectators.
+A square of regular normalized intertwiners compares two paths on one
+distinguished coarse block. At every
 other block the two permutations on the comparison path are identities. The
 two flattened normalized values, for the product on the original fine data and
 the last arrow on the permuted fine data, have equal ranges if the first

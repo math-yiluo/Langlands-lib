@@ -1,0 +1,5 @@
+# Local coordinates with a real parameter on a linear Lie group
+
+Let \(G\) be a subgroup of the units of a finite-dimensional normed real algebra \(A\), and let \(\mathfrak g\subset A\) satisfy `IsExpLieAlgebra` for \(G\). For a continuous map \(f\colon\mathbb R\times\mathfrak g\to G\) with \(f(0,0)=g\), suppose that the ambient map \((s,X)\mapsto g^{-1}f(s,X)\) is \(C^1\) at \((0,0)\), with derivative \((s,X)\mapsto X\) followed by inclusion into \(A\). Then `parametricExponentialCoordinates` gives an open partial homeomorphism from a neighborhood of \((0,0)\) to a neighborhood of \((0,g)\), equal on its source to \((s,X)\mapsto (s,f(s,X))\).
+
+The proof uses the product of the identity chart on \(\mathbb R\) and the exponential chart `IsExpLieAlgebra.chart` at \(g\). The derivative of the local logarithm at \(1\) is the identity by `hasFDerivAt_expSymm_one`, and `subspaceProj` is the identity on the Lie subspace. The combined map in coordinates therefore has identity derivative. The \(C^1\) inverse function theorem supplies the local homeomorphism, which the proof restricts to the source of the exponential chart and then composes with the inverse chart.

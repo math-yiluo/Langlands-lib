@@ -1,0 +1,7 @@
+# The exceptional spherical Whittaker identity at a tame finite place
+
+The local comparison realizes the normalized spherical vector and the longest-cell section of the adelic cocycle as vectors in the genuine principal series of the Hilbert completion. The root condition at an exceptional character gives absolute convergence of the longest intertwiner. Tame Hilbert pairing on integral units supplies the rank-one hypotheses used to show that the image of the longest-cell section is fixed by the lifted integral level.
+
+Both sections therefore have spherical images. Their values at the identity are the one-place Whittaker correction for the normalized spherical vector and \(1\) for the longest-cell section. These values determine their ratio because a spherical image takes the same scalar value at every permutation lift and Iwahori-fixed vectors are determined by those values.
+
+The scalar comparison carries this ratio back to the adelic cocycle coordinates. The difference of the spherical vector and the corresponding multiple of the longest-cell section lies in the long-intertwining kernel. The coefficient functional vanishes on that difference, while the Jacquet values of the longest-cell section select the identity torus coset. This proves the tame finite-place identity of Kazhdan and Patterson's *Metaplectic forms* (1984, Theorem I.4.2 and Proposition I.2.4) with the correction factor from their *Corrections* (1985, p. 419).

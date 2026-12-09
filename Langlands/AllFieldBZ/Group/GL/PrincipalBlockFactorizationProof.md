@@ -17,7 +17,10 @@ replacements.
 
 ## Private and anonymous declarations
 
-Private helper declarations ported with the same short names: `isUnit_det_of_congr`, `one_apply_subtype`, `exists_blockLDU`, `indexEquiv_symm_index`, `index_ne`, `one_index_ne`, `one_index_same`, `ext_index`, `eq_one_of_mem_opposite_of_mem_parabolic`, `eq_one_of_mem_levi_of_mem_unipotent`, `leviSubgroup_le_parabolic`, `unipotentSubgroup_le_parabolic`, `mem_leviSubgroup_of_entries`, `mem_oppositeUnipotentSubgroup_of_entries`, `mem_unipotentSubgroup_of_entries`, `ringHom_one_apply`.
+Private helper declarations ported with the same short names: `indexEquiv_symm_index`, `index_ne`, `one_index_ne`, `one_index_same`, `ext_index`, `eq_one_of_mem_opposite_of_mem_parabolic`, `eq_one_of_mem_levi_of_mem_unipotent`, `leviSubgroup_le_parabolic`, `unipotentSubgroup_le_parabolic`, `mem_leviSubgroup_of_entries`, `mem_oppositeUnipotentSubgroup_of_entries`, `mem_unipotentSubgroup_of_entries`, `ringHom_one_apply`.
+
+The block elimination lemmas `isUnit_det_of_congr` and `exists_blockLDU` of the original module do
+not depend on the field; they are public there and are not duplicated here.
 
 ## Systematic changes
 

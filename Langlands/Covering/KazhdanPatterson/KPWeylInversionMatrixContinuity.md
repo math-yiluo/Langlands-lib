@@ -1,3 +1,5 @@
 # Continuity of the Weyl inversion matrix
 
 `continuous_weylInversionMatrix` states that the matrix supported on the inversions of a permutation depends continuously on its coordinates over any topological space with zero. Each matrix entry is either a coordinate projection or the constant zero map.
+
+`continuous_borelUnipotentLift_weylInversionMatrix` states that, for a unipotent lift family `U` with values in a topological group \(E\), the lift \(\tilde n(Y)\) = `borelUnipotentLift U (weylInversionMatrix w Y)` of the element of \(N_w(\mathbb A_K)\) with adelic coordinates \(Y\) depends continuously on \(Y\). `borelUnipotentLift` is the product over the columns \(j\) of `borelColumnLift`, which applies the continuous lift `U.lift` (`U.continuous_lift`) to the column of entries above the diagonal; each such column depends continuously on the matrix, the matrix depends continuously on \(Y\) by the first result, and finite products of continuous maps are continuous (`continuous_list_prod`).

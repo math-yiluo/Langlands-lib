@@ -1,0 +1,7 @@
+# The regular conjugation fibres of a Cartan subgroup
+
+The Weyl-group factor in Wallach, *Real Reductive Groups I* (1988), §2.4.4, printed p. 63, is the reciprocal of the number of points in a regular conjugation fibre. The original zero group and its closed linear realization induce homeomorphic left quotients. Transporting the linear conjugation map gives the continuous map \((Hx,s)\mapsto x^{-1}sx\) on the original group.
+
+Under `R.IsConnectedRealPoints`, a regular element in a Cartan subgroup fixes precisely the associated Cartan subalgebra. The fixed subalgebra transforms equivariantly under conjugation. Thus, if \(y^{-1}ty=x^{-1}sx\) for regular elements of the same Cartan subgroup, \(y x^{-1}\) normalizes that subgroup. For \(N=N_{\,{}^0G}(H)\), the regular fibre is parametrized by \(Hn\in H\backslash N\) via \((Hnx,n s n^{-1})\). The first coordinate determines the second within a fixed fibre, and two parameters have the same first coordinate precisely when they are in the same right coset. Inversion identifies this coset space with \(N/H\), giving the Weyl-group cardinality.
+
+The same fixed-subalgebra argument shows that the regular conjugates from two nonconjugate Cartan subgroups are disjoint. A regular element belongs to the subgroup associated with its fixed Cartan subalgebra, so the union of the regular conjugates from any family covering all Cartan subgroup conjugacy classes is the regular locus.

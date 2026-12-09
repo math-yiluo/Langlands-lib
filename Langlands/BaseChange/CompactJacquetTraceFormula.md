@@ -1,0 +1,7 @@
+# The determinant-twisted compact Jacquet trace formula
+
+`compactJacquetTraceFormula` evaluates the determinant-twisted trace of a Schwartz–Bruhat test restricted to the single-slope locus in \(\mathrm{GL}_{n+1}(F)\) over a \(p\)-adic field. The ambient complex representation is admissible and has a nonzero operator with determinant-character covariance. Each normalized Jacquet representation is assumed admissible and of finite length, with a twisted character density for the descended operator. The ambient and Levi Haar measures give their standard maximal compact subgroups volume one.
+
+The trace equals the sum over block shapes of the Jacquet traces of the determinant-weighted normalized constant terms restricted to their obtuse determinant loci. A shape \(B\) contributes with sign \((-1)^{|\mathrm{cuts}(B)|}\). The theorem `compactJacquetAlternatingTrace` cancels all fine shapes with a cut and leaves an integral for the shape corresponding to the empty cut set. The cut count is the block count minus one, and positive rank gives a positive block count, so this is a one-block shape. The theorem `compactJacquetOneBlockTrace` identifies that integral with the ambient twisted trace.
+
+This is the alternating obtuse Jacquet formula used in Waldspurger, *Sur les intégrales orbitales tordues pour les groupes linéaires* (1991), III.2, equation (1), pp. 859–860. The slope cutoff and cancellation use the compact trace argument in Clozel, *The fundamental lemma for stable base change* (1990), Proposition 2.1 and its corollary, pp. 258–259.

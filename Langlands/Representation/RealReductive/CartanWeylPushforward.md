@@ -1,0 +1,7 @@
+# The Weyl pushforward on the zero group
+
+Wallach, *Real Reductive Groups I* (1988), §2.4.4, printed pp. 63–64, gives the conjugation Jacobian in terms of the rank discriminant. The definition `cartanWeylDensity` takes the absolute discriminant on a Cartan subgroup as an extended nonnegative real. For connected real points and a θ-stable Cartan subalgebra, the pushforward of the compatible quotient measure times the Cartan Haar measure weighted by this density is the restriction of zero-group Haar measure to the regular conjugates of the Cartan subgroup, multiplied by the Weyl-group cardinality.
+
+The linear realization transports the ambient, subgroup, and quotient measures simultaneously. Right invariance of the ambient measure follows by applying compatibility to compactly supported continuous functions and their right translates. The quotient integrals agree by the right invariance of the quotient measure. Compactly supported continuous functions determine the regular Haar measures.
+
+The linear conjugation pushforward theorem applies to a projection onto the Cartan direction. The quotient determinant equals the rank discriminant, and the quotient homeomorphisms transport the count of regular preimages. The product pushforward and a change of variables for the density then give the equality on the original zero group. The regular conjugacy image is measurable because it is a continuous image of a σ-compact space. This space is the open subset of the product of the zero group and the Cartan subgroup with regular second coordinate.

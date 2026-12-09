@@ -1,0 +1,5 @@
+# Compact derivative coordinates of right translations
+
+For a smooth finite-level function on the adelic Kazhdan–Patterson cover, fix an enveloping-algebra element and a compact subset of the cover. The derivative of the right translate, restricted to that subset, varies smoothly in the supremum norm as the translating element varies in a lifted archimedean chart.
+
+The local homeomorphism of the cover supplies a continuous lift of the open matrix chart near the identity. Near each point of the compact subset, decompose the spatial variable into that point, a lifted archimedean element and a small finite element. The finite element commutes with the archimedean translating element and drops out by finite-level invariance. The products of the two archimedean charts give local joint models to which `CompactParameterLocalModels` applies. Finally, right-translation covariance of enveloping derivatives expresses the derivative coordinate by a finite smooth expansion of the conjugate enveloping operator.

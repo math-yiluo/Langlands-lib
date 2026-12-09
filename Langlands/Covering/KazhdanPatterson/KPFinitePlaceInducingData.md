@@ -1,0 +1,5 @@
+# Finite-place inducing data in Bruhat coordinates
+
+The finite-place cover isomorphism transports the adelic inducing subgroup into the covered diagonal Levi. At a tame place where the given subgroup contains the integral torus lifts, the transported subgroup is the canonical tame subgroup of Kazhdan and Patterson, *Metaplectic forms*, §I.1. The proof uses the decomposition of every element of the tame subgroup as a central element times an integral diagonal lift and the maximal commutativity of both subgroups.
+
+The local star character is the restriction of the adelic star character along the one-place embedding. Its kernel is open because it contains the intersection with the lifted integral subgroup. The equality of the local and adelic half moduli follows by expressing both on diagonal coordinates as the product of their normalized absolute values to the half sum of positive roots. This gives the covariance character of the local genuine principal series. Its restriction to the centre is exceptional by the local-component theorem in `KPExceptionalLocalComponentProof`.

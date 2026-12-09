@@ -1,0 +1,5 @@
+# Local additive Haar on the similitude Lie algebra
+
+The completed congruence Lie lattice has integral coordinates at every finite place in the scalar extension of an integral lattice basis. Its image in the ambient adelic algebra consists of the tensors whose local components satisfy both the congruence condition and the similitude Lie equation. A tensor supported at a single place tests these descriptions there. This identifies the coordinate lattice with the inverse image of the local order Lie lattice under `lieBaseChangeEquiv`.
+
+The scalar-extension equivalence is continuous in the module topologies. Transporting additive Haar through this equivalence gives `HasLocalLieTraceNormalization`, which uses the Gram determinant of the base-changed rational trace pairing. In a simple finite-dimensional rational algebra this pairing is nondegenerate on the similitude Lie algebra. The product formula for the local Gram factors gives `measure_completedCongruenceLieLattice_eq_finprod_local` for every full order and every nonzero level.

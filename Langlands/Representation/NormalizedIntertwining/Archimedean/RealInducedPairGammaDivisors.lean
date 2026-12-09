@@ -165,8 +165,9 @@ private theorem pair_middle_poles {d e : ComplexCharacterData}
   have hw : (d.weight.natAbs : ℂ) = (e.weight.natAbs : ℂ) := by linear_combination -2 * hs
   exact_mod_cast hw
 
-/-- The unshifted product has one simple vanishing factor at a character pole, with
-one additional vanishing factor when both middle crossings have poles. -/
+/-- For positive absolute induction weights and `0 ≤ (d.exponent - e.exponent).re`,
+this is the vanishing order at zero of the unshifted reciprocal Gamma product,
+as shown by `realInducedPair_unshiftedGamma_factor`. -/
 def realInducedPairCharacterPoleOrder (d e : ComplexCharacterData) : ℕ :=
   if RealInducedPairCharacterPole d e then
     if RealCharacterFactorPole (chA d) (chA e) ∧ RealCharacterFactorPole (chB d) (chB e)

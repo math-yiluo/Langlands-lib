@@ -1,0 +1,3 @@
+# Transport of away frames by prime-to-\(p\) isomorphisms
+
+The equivalence by localized isogenies in Kottwitz, *Points on Some Shimura Varieties over Finite Fields* (1992), §5, requires the isogeny to transport the tame level. The Lean construction here transports the actual away frames and level orbits. Rational extension of the order action is compatible with the localized isomorphism by linearity on the order basis. Functoriality of the Weil pairing identifies the multiplier with the scalar in the localized polarization equation. Scaling the twist by that scalar gives the frame equivalence, and naturality of the Tate maps along finite étale paths gives transport of the level.

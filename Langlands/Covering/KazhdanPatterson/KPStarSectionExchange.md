@@ -29,12 +29,10 @@ permutation matrix; for \(Y\) in \(\mathbb A_K^{\mathrm{inv}(w_0^{-1})}\) (`perm
 
 ## Results
 
-- `continuous_weylInversionMatrix`: for every permutation \(w\), the matrix with entries \(Y\) at the
-  inversions of \(w^{-1}\) and \(0\) elsewhere depends continuously on \(Y\).
-- `continuous_borelUnipotentLift_weylInversionMatrix`: for a topological group \(E\),
-  \(Y \mapsto\) `borelUnipotentLift U (weylInversionMatrix w Y)` is continuous.
+The continuity of \(Y \mapsto \tilde n(Y)\) used below is
+`continuous_borelUnipotentLift_weylInversionMatrix` (module `KPWeylInversionMatrixContinuity`).
 
-The remaining results concern the number field cover of a cocycle datum `D` over
+The results concern the number field cover of a cocycle datum `D` over
 `adelicTameLinearLevel` with a finite coefficient group \(A\) (`[Finite A]`), the adelic topology
 `D.adelicTopology`, local topologies with `hOpen` and `hπ`, `hA : ∀ a, a ^ n = 1`, a lift \(\sigma\)
 with \(p \circ \sigma\) the inclusion of rational points (`hσ`), \(p\) = `kpNumberFieldAdelicProjection D`,
@@ -76,11 +74,6 @@ On the number field cover \(D_0\) = `kpNumberFieldAdelicCocycleData hζ c hc ρ 
   `borelWhittakerCoefficient U ψ (kpEisensteinSeries D₀ σ (flatBorelFamily p f₀ ν)) 1`.
 
 ## Proofs
-
-**Continuity.** Each entry of `weylInversionMatrix w Y` is a coordinate of \(Y\) or \(0\).
-`borelUnipotentLift` is the product over the columns \(j\) of `borelColumnLift`, which applies the
-continuous lift `U.lift` (`U.continuous_lift`) to the column of entries above the diagonal; finite
-products of continuous maps are continuous (`continuous_list_prod`).
 
 **Integrability of the weight.** Let \(\varphi\) = `flatBorelFamily p 1 (l+ρ)`, the flat family
 through the constant function \(1\). By `flatBorelFamily_eq_borelIwasawaHeightCharacter` and

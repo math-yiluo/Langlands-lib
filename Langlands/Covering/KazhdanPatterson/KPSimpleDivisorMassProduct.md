@@ -1,0 +1,5 @@
+# Product of the local power-class masses at a simple-root divisor
+
+`kpSimpleDivisorMassProduct` combines the limiting local weights for the selected places. It assumes that \(K\) contains a primitive \(n\)th root of unity for the positive covering degree \(n\) and that every finite place outside \(S\) is tame. At a finite place the weight is \(|n|_v/n\). At an infinite place it is \(n\) divided by the number of local power classes. At a real place this gives \(n/2\) for each sign when the covering degree is two. In degree one the two real rays lie in one class, and their masses add.
+
+The finite product formula reduces the product of the finite norms of \(n\) to \(n^{-[K:\mathbb Q]}\), since the excluded finite places have norm one. The archimedean signature identity combines \([K:\mathbb Q]\) with the sign indices. Together the weights give \(n^{-s}\), where \(s\) counts the selected finite places and all infinite places. This is the product used with the coroot class sum in the simple-root calculation of Kazhdan and Patterson, *Metaplectic forms*, § I.6.
