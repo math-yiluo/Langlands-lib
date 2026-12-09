@@ -1139,7 +1139,7 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   (Theorem 1′), give the stronger Paley–Wiener conclusion, but only
   on the bi-`K`-finite space `C_c^∞(G, K)`; they are not used for the entire dependence
   on a general smooth test function, which the consumer of §5.2 requires.
-- *Lean.* `InducedTraceHolomorphyStatement`, module `…RealReductive.InducedTraceHolomorphy`,
+- *Lean.* `InducedTraceHolomorphyStatement`, module `…RealReductive.InducedTraceHolomorphyStatement`,
   with `ν` in `Fin k → ℂ` through a real basis of `𝔞^*` (as in the premise of §5.2).
 - *Overlap.* The analytic tools exist:
   `Langlands.Analysis.SeveralComplex.eqOn_zero_of_realSlice` (module
