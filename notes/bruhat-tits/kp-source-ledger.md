@@ -217,6 +217,17 @@ and root-block comparison for alternative (3). The row records the
 axiom report and dependency audit at Library commit `1012dc8f`.
 Finite unramified compatibility requires a further square relating
 the quotients over two base fields through the common upper field.
+`UpperMoyPrasadFieldIsoStatement` and its proof `upperMoyPrasadFieldIso`
+construct an upper apartment chart under the compatible isomorphisms
+of valued fields and group schemes in the statement. They compare the
+lifted depth subgroups and Lie lattices at points matched by the chart.
+`MinimalCongruentMoyPrasadFiniteUnramifiedIsomorphismStatement`
+specifies the lower square for the canonical coefficient towers of a
+finite unramified extension. It fixes a comparison over the base field,
+then asks for a translated finite-field point whose lift matches the
+base lift in the common upper building. It includes reflection of point
+and Lie membership at every depth and commutation of the induced
+comparison homomorphisms.
 
 The rows Theorem 12.9.2 and Proposition 12.9.4 record their Lean
 statements and proofs at Library commit
@@ -7692,7 +7703,10 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.MoyPrasadAgreementStatement",
         "Langlands.Geometry.Building.moyPrasadAgreement",
         "Langlands.Geometry.Building.moyPrasadProductEquivariance",
-        "Langlands.Geometry.Building.minimalCongruentMoyPrasadUnramifiedIsomorphism"
+        "Langlands.Geometry.Building.minimalCongruentMoyPrasadUnramifiedIsomorphism",
+        "Langlands.Geometry.Building.UpperMoyPrasadFieldIsoStatement",
+        "Langlands.Geometry.Building.upperMoyPrasadFieldIso",
+        "Langlands.Geometry.Building.MinimalCongruentMoyPrasadFiniteUnramifiedIsomorphismStatement"
       ],
       "modules": [
         "Langlands.Geometry.Building.KPMoyPrasadIsomorphismStatement",
@@ -7759,7 +7773,10 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.KPMoyPrasadAgreement",
         "Langlands.Geometry.Building.KPMoyPrasadAgreementProof",
         "Langlands.Geometry.Building.KPMoyPrasadProductEquivarianceProof",
-        "Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadUnramifiedIsomorphismProof"
+        "Langlands.Geometry.Building.KPMinimalCongruentMoyPrasadUnramifiedIsomorphismProof",
+        "Langlands.Geometry.Building.KPUpperMoyPrasadFieldIsoStatement",
+        "Langlands.Geometry.Building.KPUpperMoyPrasadFieldIsoProof",
+        "Langlands.Geometry.Building.KPFiniteUnramifiedMoyPrasadIsomorphismStatement"
       ],
       "dependencies": [
         "The ambient comparison in Library commit 79b7dfb5878bc42fca68680eddbac8dd3a6f1e5c, minimalCongruentMoyPrasadUnramifiedIsomorphism, has exact type MinimalCongruentMoyPrasadUnramifiedIsomorphismStatement. It uses the supplied MoyPrasadModelStatement to choose the depth models, with supplied parahoric building data satisfying the apartment axioms and the minimal congruent centralizer order condition. At every depth the point inclusion is rationalExtend_mem_moyPrasad_inLift_iff and the Lie inclusion is baseChangeMap_mem_lieLattice_baseChangeUnramified_iff. In alternatives (1) and (2) it reads the compatible surjections from moyPrasadEquivariantFamily with its inputs discharged. In alternative (3) it assembles the Galois-equivariant torus and root-block comparisons over K with unramifiedCentralizerTorusGalois and unramifiedRootBlockGalois. It descends values on F-points by additive class descent and obtains surjectivity by rational coset representatives for the smooth depth-s model with connected special fibre. The depth-s group is the kernel by reflection of membership from K.",
@@ -7809,7 +7826,9 @@ the end records the status at an earlier Library snapshot.
         "b7ed1d3c8234cf385ca81604276d1bf47e947877",
         "bc42d1fa26ea312dd135d0eba2adafc5a300b08e",
         "e9e6ec548e1109eef890312e3e491c8fd0ec7a8c",
-        "79b7dfb5878bc42fca68680eddbac8dd3a6f1e5c"
+        "79b7dfb5878bc42fca68680eddbac8dd3a6f1e5c",
+        "0bd3d07344a1b64981d0efd1de99823f63993077",
+        "9df42a0635cd42e2922bc40676f088650b483a8e"
       ],
       "axiom_reports": [
         {
@@ -11064,9 +11083,24 @@ the end records the status at an earlier Library snapshot.
         "Xi=X+g_{x,r+} is degenerate, with X nilpotent in the k-cocharacter sense. Definition 13.4.2 requires a nonempty finite subset of the affine-root set Sigma for an optimal point. A target retaining optimality must explicitly assume nonempty relative roots; this is no restriction on the ambient connected-reductive program. No convention extending optimality to empty roots is supplied or proved here."
       ],
       "conclusion": "The printed first clause asserts an optimal point y and real s>r with the entire coset Xi contained in g_{y,s}. As a universal connected-reductive assertion this is false: G_m over Q_2 has empty affine roots and no optimal point under 13.4.2, although 0+g_{x,1+} is degenerate. Retain the nonempty-relative-root optimal-point version as a proof target. General whole-coset depth raising without optimality and any separately derived empty-root convention or extension need their own statements and proofs. The separate instability clause remains a target: Xi in g_{x,r}/g_{x,r+} is unstable under Gred_x, meaning zero belongs to its algebraic orbit closure. These are Lie-coset targets; the broader dual-coset degeneracy definition does not extend them to dual cosets.",
-      "lean_declarations": [],
-      "modules": [],
+      "lean_declarations": [
+        "Langlands.Geometry.Building.DegenerateLieCosetInDeeperLatticeStatement",
+        "Langlands.Geometry.Building.degenerateLieCosetInDeeperLattice",
+        "Langlands.Geometry.Building.DegenerateLieCosetInOptimalLatticeStatement",
+        "Langlands.Geometry.Building.degenerateLieCosetInOptimalLattice",
+        "Langlands.Geometry.Building.DegenerateLieCosetIsUnstableStatement",
+        "Langlands.Geometry.Building.degenerateLieCosetIsUnstable"
+      ],
+      "modules": [
+        "Langlands.Geometry.Building.KPDegenerateCosetDeeperLatticeStatement",
+        "Langlands.Geometry.Building.KPDegenerateCosetDeeperLatticeProof",
+        "Langlands.Geometry.Building.KPDegenerateCosetOptimalLatticeProof",
+        "Langlands.Geometry.Building.KPDegenerateCosetInstabilityStatement",
+        "Langlands.Geometry.Building.KPDegenerateCosetInstabilityProof"
+      ],
       "dependencies": [
+        "The whole-coset containment proofs use supplied parahoric data satisfying the apartment axioms, an adjoint-compatible periodic Lie filtration and finite generation of the strict-depth lattice. The optimal-point proof also assumes nonempty affine roots.",
+        "The instability proof uses the supplied Moy-Prasad, centralizer and root-group model hypotheses and the minimal congruent order statement. It also uses the apartment axioms, the minimal congruent centralizer order condition, the reductive quotient of the depth-zero special fibre, its compatible graded representation and a uniformizer.",
         "13.6.3 constructs a contracting k-cocharacter compatible with x, using Iwasawa 5.3.4, actual models, perfect-residue unipotent H^1 vanishing and 8.4.19/9.3.2",
         "13.6.4 conjugates it by an element of P_x into the chosen maximal split torus with the chamber inequalities. A small apartment translation raises the finite set of root depths. The subsequent optimal-point reduction 13.4.4 uses a nonempty affine-root subset in its proof and fails for empty roots as stated. Use this reduction only in the nonempty-relative-root target; a general depth-raising proof must handle the empty-root case separately",
         "For instability the compatible cocharacter extends to the actual integral model and reduces to an f-cocharacter contracting the graded vector; use the action of 13.3.4. This is a separate clause and does not require the existence of a literal optimal point",
@@ -11076,8 +11110,12 @@ the end records the status at an earlier Library snapshot.
         "Library status (thirty-seventh update): Definition 13.6.5 for g is published as IsCocharacterNilpotent and IsDegenerateLieCoset (KPNilpotentCoset, recorded in the Proposition 13.7.4 row). Definition 13.4.2 now has the predicate ValuationBuildingData.IsOptimalPoint on the reduced building (KPOptimalPoints, first published at 032961776f43ccd672c6266d265a9c644faeba13); it does not prove existence or Lemma 13.4.4. This row records no statement of Proposition 13.6.7. For the instability clause, KPLieGradedAction acts on graded pieces by a subgroup of G(F), with abstract normal-quotient factorizations under explicit hypotheses; it does not supply the algebraic Gred_x-action."
       ],
       "consumer_or_regression": "After positive-depth acceptance, test full-coset containment, the strict s>r inequality, the G_m/Q_2 zero coset at r=1 (degenerate, no literal optimal point, contained at depth 2, unstable), and the explicit contraction of the printed characteristic-two matrix. Use the k-cocharacter definition; any comparison with Jordan nilpotence needs a separate proof.",
-      "formal_status": null,
-      "publication_commits": [],
+      "formal_status": "conditional",
+      "publication_commits": [
+        "b304c4f466feb1c522f6ac175d373bc1a9cab490",
+        "8ce8e46b45168c027f071ed4d9b4b11e2cbbe204",
+        "0bd3d07344a1b64981d0efd1de99823f63993077"
+      ],
       "axiom_reports": [],
       "external_code": []
     },
@@ -11105,13 +11143,25 @@ the end records the status at an earlier Library snapshot.
         "Langlands.Geometry.Building.DegenerateCosetOfDeeperIntersectionStatement",
         "Langlands.Geometry.Building.IsDegenerateLieCoset",
         "Langlands.Geometry.Building.IsCocharacterNilpotent",
-        "Langlands.Geometry.Building.cocharacterPositiveLie"
+        "Langlands.Geometry.Building.cocharacterPositiveLie",
+        "Langlands.Geometry.Building.degenerateCosetOfDeeperIntersection",
+        "Langlands.Geometry.Building.DegenerateCosetOfDeeperIntersectionOnBuildingStatement",
+        "Langlands.Geometry.Building.degenerateCosetOfDeeperIntersectionOnBuilding",
+        "Langlands.Geometry.Building.LieCosetUnstableIffDegenerateStatement",
+        "Langlands.Geometry.Building.lieCosetUnstableIffDegenerate"
       ],
       "modules": [
         "Langlands.Geometry.Building.KPDegenerateCosetStatement",
-        "Langlands.Geometry.Building.KPNilpotentCoset"
+        "Langlands.Geometry.Building.KPNilpotentCoset",
+        "Langlands.Geometry.Building.KPDegenerateCosetProof",
+        "Langlands.Geometry.Building.KPDegenerateCosetOnBuildingStatement",
+        "Langlands.Geometry.Building.KPDegenerateCosetOnBuildingProof",
+        "Langlands.Geometry.Building.KPDegenerateCosetInstabilityStatement",
+        "Langlands.Geometry.Building.KPLieCosetInstabilityEquivalenceProof"
       ],
       "dependencies": [
+        "The reduced-building proof of part (1) uses common apartments and a periodic, adjoint-compatible Lie filtration on supplied parahoric data.",
+        "The proof of part (2) uses the Lie coset and graded representation of the instability assertion in the Proposition 13.6.7 row, with the same model assumptions and uniformizer. It uses finite-field rational Hilbert-Mumford and lifts a positive-weight representative of the original coset.",
         "Lemma 13.7.3 proves g_{y,s} contained in g_{x,s}+N using an apartment displacement and its root-space decomposition, with N the cocharacter-defined nilpotent set",
         "Use only the separate instability clause of Proposition 13.6.7 for degenerate implies unstable, not its optimal-point assertion or an empty-root use of 13.4.4",
         "For unstable implies degenerate, Kempf's rational cocharacter theorem over perfect f gives a contracting f-cocharacter. Conjugacy of maximal f-split tori and the actual surjection P_x to Gred_x(f) lift it through a split o-torus. A small apartment translation raises the depth, and part (1) applies",
@@ -11120,10 +11170,13 @@ the end records the status at an earlier Library snapshot.
         "Recorded statement (thirty-sixth update, Library commit 5f5d3a91): DegenerateCosetOfDeeperIntersectionStatement (a statement), first in Library commit 5f5d3a914cd43b9dc1cd32c07887a973f561df96; the Definition 13.6.5 predicates IsCocharacterNilpotent and IsDegenerateLieCoset with cocharacterPositiveLie (a definition), first in Library commit b86269dd36757fdbea2e51976499d645ca61a625. The lattices lieFiltrationReal and lieFiltrationPlusReal are recorded in the Section 13.3.1 row. The expected proof follows Lemma 13.7.3 inside one apartment: it splits an element of g_{y,s} into a part in g_{x,s}, hence in g_{x,r+}, and root-space terms that a cocharacter of S near a lift of y - x contracts; the module's Markdown gives the argument, including negative depths. The statement has no proof; the positive-depth gate of the entry above applies to any proof."
       ],
       "consumer_or_regression": "After positive-depth acceptance, test intersection versus containment and distinguish algebraic residue-field orbit closure from valuation-topology G(k)-orbit closure. Preserve the actual reduction surjectivity used in lifting cocharacters.",
-      "formal_status": "statement",
+      "formal_status": "conditional",
       "publication_commits": [
         "5f5d3a914cd43b9dc1cd32c07887a973f561df96",
-        "b86269dd36757fdbea2e51976499d645ca61a625"
+        "b86269dd36757fdbea2e51976499d645ca61a625",
+        "8ce8e46b45168c027f071ed4d9b4b11e2cbbe204",
+        "0bd3d07344a1b64981d0efd1de99823f63993077",
+        "86010b864aa7eacd0667233134fcefc3b22a0876"
       ],
       "axiom_reports": [
         {
@@ -25540,9 +25593,28 @@ some `s > r`, the translate contains a nilpotent element. Under the
 periodicity hypothesis `IsPeriodic`, `g_{x,r+}` lies in `g_{x,r}` and
 the translate is KP's coset in `g_{x,r}/g_{x,r+}`. For arbitrary
 supplied lattices that inclusion can fail, and the statement concerns
-the translate in `Lie(G)`. Part (2) and Proposition 13.6.7 have no Lean
-statement: the Library has no algebraic action of `Gred_x` on the graded
-pieces and no optimal points.
+the translate in `Lie(G)`.
+
+`degenerateCosetOfDeeperIntersectionOnBuilding` proves Proposition
+13.7.4(1) for points of the supplied reduced building with common
+apartments and a periodic, adjoint-compatible Lie filtration.
+`degenerateLieCosetInDeeperLattice` gives the whole-coset containment
+of Proposition 13.6.7 on supplied parahoric data satisfying the
+apartment axioms. It assumes a periodic, adjoint-compatible Lie
+filtration and finite generation of the strict-depth lattice.
+`degenerateLieCosetInOptimalLattice` also obtains an optimal point
+when the affine-root set is nonempty.
+
+`degenerateLieCosetIsUnstable` proves the separate instability
+assertion of Proposition 13.6.7. `lieCosetUnstableIffDegenerate` proves
+Proposition 13.7.4(2) for the corresponding real-depth Lie coset.
+Both use supplied parahoric and model data satisfying the apartment
+axioms and the minimal congruent centralizer order condition. They
+assume a reductive quotient of the specified depth-zero special fibre,
+a representation whose pullback is the graded special-fibre action,
+and an irreducible uniformizer for the depth shift. The converse uses
+rational Hilbert–Mumford over the finite residue field and lifts the
+positive weight part to a representative in the original coset.
 
 These later rows do not extend the propositions to dual cosets, supply
 minimal K-types, or prove supercuspidality. Their implementation remains

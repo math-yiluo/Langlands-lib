@@ -535,7 +535,9 @@ scopes, written in each item of §4:
   S10.3′, S10.4, S10.5, S13.4, S14.1–S14.7, S14.9, whose sources are Clozel–Delorme
   1990 (with the Knapp–Zuckerman classification as used there), Vogan 1981, Proposition
   6.6.7, or (for S13.4 and WP14) Shelstad 1979, Arthur 1978 and Bouaziz 1994. S14.8 is a statement about
-  abelian Lie groups, not about `R`. The statements of
+  abelian Lie groups, not about `R`. The multiplier item S11.0 and the general
+  statement of S11.1 are in the general scope (with an involution `θ` as in WP11), and
+  S10.5′ has the scope `⁰G = G`; the other statements of
   WP11 concern `GL_n(ℂ)` and the groups `U(p,q)`, `p + q = n`, only, and the bridges (S1.9, S1.9′,
   S2.9, S5.6, S10.2′, WP12, B13.1–B13.3) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`,
   `U(p,q)` and `harrisSimilitude D C`, which have connected real points (S3.2). The
@@ -4218,6 +4220,57 @@ on `G` and on `G⁰` agree.
   Theorem 1.2 (ii), p. 385, and Clozel–Delorme 1990, Theorem 3, p. 213; both are stated
   for `ep(𝔤, 𝔨; ·)` only.
   Source: as stated in (1)–(6).
+- S10.5′ `EulerPoincareOrbitalStatement` (scope `⁰G = G`, D1.6, for instance a compact
+  centre; it contains `U(p,q)`): let `K = R.maximalCompact`, `𝔭 = 𝔤/𝔨`, `F` a
+  finite-dimensional continuous representation of `G`, `μ` a Haar measure on `G` and `W`
+  a neighbourhood of `K`. There is a bi-`K`-finite `f ∈ C_c^∞(G)`, with support in `W`,
+  such that simultaneously:
+  (i) `tr π(f) = ep(𝔤, K; π ⊗ F) = ∑_i (-1)^i dim H^i(𝔤, K; π ⊗ F)` for every admissible
+  `π` of finite length;
+  (ii) at every regular `γ` (D13.1) that is not elliptic regular (D13.2), the orbital
+  integral `orbitalIntegralOn` (D13.3) of `f` is `0`, for all orbital measure data;
+  (iii) at every elliptic regular `γ`, `m · O_γ(f) = tr F(γ)` for all orbital measure
+  data whose centralizer measure has total mass `m`; so the value is `tr F(γ)` for the
+  measure of mass one.
+  For `K' = K` and connected real points with compact centre, (i) is S10.5, which is
+  proved by another route (Clozel–Delorme); S10.5′ adds the support condition and the
+  orbital integrals, which S11.7 uses for `U(p,q)`. For compact `G` the function
+  `tr F / μ(G)` has (i)–(iii) (Schur orthogonality; S11.7, route of (a)). Inputs:
+  D10.1, D13.1, D13.2, D13.3, S2.5, S8.5, S10.1, S11.0, and the case `θ = 1` of
+  S11.1′–S11.1‴ for `U(p, q)`. Route, with
+  `μ_F = tr F(k) · det(1 − Ad(k) | 𝔭) dk` on `K` (`dk` of mass one) and `f = (μ_F)_α`
+  (S11.0), `α̂(χ_{F^∨}) = 1`; this is the route of S11.1 with `θ = 1`, `I_ρ = 1`:
+  (i) is Labesse 1991, Proposition 12 and its proof, pp. 615–616, for the identity
+  automorphism (groups of Harish-Chandra's class, not necessarily connected,
+  cohomology relative to `K`); Proposition 11, p. 614, is the case of `𝐆(ℝ)`, `𝐆`
+  semisimple and simply connected, with cohomology relative to `𝔨`, and Proposition 5,
+  p. 611, gives the traces of the regularized measures. The support condition is (M3).
+  (ii), (iii): Clozel–Labesse 1999, Théorème A.1.1, p. 121, with `θ = 1` and trivial
+  coefficients: the orbital integral is the value at `1` of the Euler–Poincaré measure
+  of the centralizer, `0` when the centralizer has no discrete series (a non-compact
+  torus) and `1` for an anisotropic torus with its normalized measure. With
+  coefficients the value is not printed in Labesse 1991 or Clozel–Labesse 1999; steps
+  (1) and (3) of S11.1, with `θ = 1` and commutators `a * b − b * a`, give it, and no
+  available source states them. (iii): an elliptic regular `γ` is conjugate into `K`
+  (it lies in its compact centralizer, so it generates a relatively compact subgroup);
+  for `t ∈ K` elliptic regular, the Lie algebra of the compact centralizer lies in `𝔨`,
+  and `det(1 − Ad(t) | 𝔭) > 0`, as in step (3) of S11.1. (ii): let `γ` be regular with
+  non-compact centralizer, `H` the Cartan subgroup `Z_G(γ)⁰`, and `β` a test function on
+  the regular set of `H` near `γ`; Weyl integration writes
+  `∫_H β(h) |D(h)| O_h(f) dh` as `∫_G f B dμ`, with `B` smooth (the map
+  `H \ G × supp β → G` is a proper submersion, by Harish-Chandra's compactness lemma),
+  which by (M4) tends to `∫_K B dμ_F`. If
+  `k ∈ K` lies in the support of `B`, then `k` is conjugate to a regular `h ∈ H` near
+  `γ`, so `Z_G(k)⁰` is a Cartan subgroup isomorphic to `H`, stable under the Cartan
+  involution because `k ∈ K`, and not compact; its Lie algebra therefore has a non-zero
+  part in `𝔭` (a connected subgroup with Lie algebra in `𝔨` lies in `K`), which
+  `Ad(k)` fixes, so `det(1 − Ad(k) | 𝔭) = 0`. Hence `∫_K B dμ_F = 0`, and step (1) gives
+  `O_h(f) = 0` for every multiplier with `α̂(χ_{F^∨}) = 1`. In the equal-rank case this
+  vanishing of the density is Labesse 1991, Propositions 1 and 6, pp. 609 and 611 (the
+  difference of the spinor characters vanishes on `K ∩ M` for a proper Levi subgroup
+  `M`, and its square is `± det(1 − Ad(t) | 𝔭)`). When `γ` is not conjugate into `K`,
+  `B` vanishes on `K` and the conclusion is the same.
+  Source: as stated in (i)–(iii).
 - S10.6 `DiscreteSeriesAtCoefficientStatement` (scope *inner type*): suppose `⁰G` has a
   compact Cartan subgroup, and let `ξ` be an irreducible finite-dimensional
   representation of `G` with central character `ω_ξ` on `Z(G)`. Then some discrete
@@ -4321,7 +4374,9 @@ are not of inner type. For `G = GL_n(ℂ)` and `θ(g) = σ_{p,q}(g)⁻¹`, `θ(t
 for real `t > 0`, so the generator acts on the Lie algebra by `dθ`, which is `−1` on the
 real scalar line `ℝ · 1 ⊆ 𝔷(𝔤)`. Every automorphism `exp(ad X)` of `𝔤_ℂ` fixes the
 centre pointwise, so `dθ` is not in the group they generate (Clozel 1991, §3.2, p. 110:
-`θ` is the conjugation with respect to a unitary group). The
+`θ` is the conjugation with respect to a unitary group). S11.0 (also for `θ = 1`) and
+the general statement of S11.1 are made for every `G` of the linear class with such a
+`θ`. The other
 statements below concern `G = GL_n(ℂ)` (the Library's `ClozelRealPlace.ComplexGroup n`)
 with `θ(g) = σ_{p,q}(g)⁻¹`, where `σ_{p,q}(X) = J X* J`, `J = diag(1_p, -1_q)`, for every
 signature `p + q = n`, `K = U(n)` (stable under `θ`), and the unitary group
@@ -4352,41 +4407,258 @@ computation before it, p. 117).
   (`compactInvolution n`), the two signatures the consumers use, and more generally
   `s = σ_{p,q}`, so that `θ(x) = σ_{p,q}(x)⁻¹`; then
   `ClozelRealPlace.HasTrace action μ f A t` is `HasTwistedTraceOn`.
-- S11.1 `TwistedEulerPoincareFunctionStatement` (the identity in its own normalization):
-  for every Haar measure `μG` and every extension `θ_ξ` of `ξ` with `θ_ξ² = 1` there is
-  a bi-`U(n)`-finite `φ^EP ∈ C_c^∞(GL_n(ℂ))` such that for every `θ`-stable irreducible
-  admissible `ρ` of finite length and every intertwiner `I_ρ` of `ρ` with `ρ ∘ θ`
-  normalized by `I_ρ² = 1`,
-  `tr(ρ(φ^EP) I_ρ) = ep(θ, ρ ⊗ ξ; I_ρ, θ_ξ) = ∑_i (-1)^i tr(θ^{(i)} | H^i(𝔤, K; ρ ⊗ ξ))`.
-  Here `K = U(n)` is `θ`-stable, so `dθ` preserves `𝔨` and acts on `𝔭 = 𝔤/𝔨`. The
-  operator `θ^{(i)}` is the one induced on cohomology by the cochain operator
-  `c ↦ (I_ρ ⊗ θ_ξ) ∘ c ∘ Λ^i dθ⁻¹` on `C^i = Hom_K(Λ^i 𝔭, ρ ⊗ ξ)`, where `dθ⁻¹ = dθ`
-  since `θ² = 1`. This is Clozel's action `θλ(X) = (I_σ ⊗ θ_ξ)(λ(θX))`, `X ∈ Λ^i 𝔭`
-  (Clozel 1991, §3.2, pp. 110–111). It is a `K`-equivariant cochain map because
-  `θ(K) = K` and `I_ρ ⊗ θ_ξ` intertwines `ρ ⊗ ξ` with `(ρ ⊗ ξ) ∘ θ`. The pullback by
-  `Λ^i dθ⁻¹` is part of the operator. For `n = 1`, trivial `ρ` and `ξ` and
-  `I_ρ = θ_ξ = 1`, `H⁰` and `H¹` are one-dimensional and `dθ = −1` on `𝔭`, the radial
-  direction. So the value is `1 − (−1) = 2`; the coefficient operator alone would give
-  `1 − 1 = 0`.
-  The cohomology is that of the full `𝔤 = Lie(GL_n(ℂ)) ⊗ ℂ`, not of its quotient by the
-  split centre; both sides change sign with `I_ρ`, and with `θ_ξ`. This holds for *all*
-  admissible `ρ`, tempered or not. Inputs: D11.1, D10.1, S10.1, S2.5, S8.5. Source: Clozel 1991,
-  §3.2, pp. 110–111 (the action on cochains), and pp. 114–116: Proposition 3.7 (Wallach, Labesse) states the identity for tempered
-  `ρ`, and its proof gives it for every admissible `(𝔤, K)`-module: the twisted
-  Euler–Poincaré principle, p. 115, `trace(θ; Hom_K(V, W)) = ∫_{K×θ} trace ρ̃(k) ξ_V(k) dk`,
-  is stated for an arbitrary admissible `(ρ, W)`; Arthur's multipliers turn the
-  `K`-distribution into a smooth compactly supported `K`-finite `ψ = a * ψ_V` on
-  `G ⋊ ⟨θ⟩` with `trace ρ̃(ψ) = â(χ_ρ) ep(θ, ρ ⊗ ξ)`. In the convention
-  `H^*(𝔤, K; ρ ⊗ ξ)` used here, Wigner's lemma gives `ep = 0` unless `χ_ρ = χ_{ξ^∨}`,
-  the infinitesimal character of `ξ^∨` (S10.1; Borel–Wallach 2000, I.4.2, p. 15, and
-  I.5.3 (ii), p. 17: `H^*(𝔤, K; U ⊗ V) = 0` for finite-dimensional `U` unless
-  `χ_V = χ_{U^∨}`). So `â` is chosen with `â(χ_{ξ^∨}) = 1`, and this gives the identity
-  (p. 116) with `φ^EP(g) = ψ(g × θ)`. Clozel writes the condition and the
-  normalization at `χ_ξ`. For `n = 1`, `ξ(z) = z/z̄` and `ρ = ξ^∨`, the tensor product
-  `ρ ⊗ ξ` is trivial, so the twisted characteristic is non-zero at `χ_{ξ^∨}`, which
-  differs from `χ_ξ`.
-  The multiplier theorem (J. Arthur, *A Paley–Wiener theorem for real reductive groups*,
-  Acta Math. 150 (1983), reference [2] of Clozel 1991) is **missing**.
+- S11.0 `KFiniteMultiplierStatement` (scope: every `G` of the linear class with `K =
+  R.maximalCompact`, together with `θ = 1` or an involution `θ(g) = s(g)⁻¹` as above,
+  which preserves `K`). Let `R(𝔤, K)` be the convolution algebra of the distributions on
+  `G` with support in `K` that are `K`-finite under left and right translation; it
+  contains the measures `h dk` with `h` a `K`-finite function on `K` (`dk` the Haar
+  measure of mass one) and their convolutions with elements of `U(𝔤)`, and it acts on
+  the `K`-finite vectors of every admissible representation. Let `Ω` be the Casimir
+  element of an invariant symmetric bilinear form `B` on `𝔤` that is `dθ`-invariant,
+  negative definite on `𝔨` and positive definite on `𝔭` (for `GL_n(ℂ)` and `U(p, q)`, the
+  groups of the consumers, `B(X, Y) = Re tr(XY)`); `Ω` is central in `U(𝔤)` and fixed by
+  `dθ`. For an even
+  `h ∈ C_c^∞(ℝ)` with support in `[−r, r]`, its Fourier–Laplace transform
+  `ĥ(z) = ∫ h(x) e^{zx} dx` is even and entire, `ĥ(z) = H_h(z²)` with `H_h` entire; the
+  *Casimir multiplier* `α = α_h` assigns to an infinitesimal character `χ` the number
+  `α̂(χ) = H_h(χ(Ω))`, and its radius is `r(α) = r`. Then there are
+  linear operators `a ↦ a_α`, for every Casimir multiplier `α`, from `R(𝔤, K)` and from
+  the bi-`K`-finite functions in `C_c^∞(G)` (`a ↦ a dg` for the Haar measure `dg`) to
+  the bi-`K`-finite functions in `C_c^∞(G)`, with:
+  (M1) `π(a_α) = α̂(χ_π) π(a)` for every admissible `π` with infinitesimal character
+  `χ_π`;
+  (M2) `(b * a)_α = b * a_α` and `(a * b)_α = a_α * b` for `b ∈ R(𝔤, K)`;
+  `(θ_* a)_α = θ_*(a_α)` for the transport `θ_*` by `θ`; and
+  `a_{α'} = (Ω − w) * a_α` when `α̂'(χ) = (χ(Ω) − w) α̂(χ)` for all `χ`;
+  (M3) for `a ∈ R(𝔤, K)` (supported on `K`), `a_α` is supported in `K · exp(𝔭_{r(α)})`,
+  `𝔭_r ⊂ 𝔭` the closed ball of radius `r` for `B` (a bi-`K`-invariant set, since `Ad(K)`
+  preserves `𝔭_r`); no bound for general functions `a` is needed;
+  (M4) for every `w₀ ∈ ℂ` there are Casimir multipliers `α_j` with `r(α_j) → 0` and
+  `α̂_j(χ) = 1` whenever `χ(Ω) = w₀`, such that `∫_G a_{α_j} B' dg → ∫_K B' da` for every
+  `K`-finite measure `a` on `K` and every smooth `B'` on `G`.
+  A family that also contains compactly supported distributional multipliers (`α̂` the
+  transform of a compactly supported even distribution on `ℝ`, which includes the Dirac
+  measure `δ₀` with `α̂ = 1`) makes (M4) unnecessary: the division of step (1) of S11.1,
+  applied to `α − α̂(χ) δ₀`, gives `∫_G φ_α B' dg = α̂(χ) ∫_K B' dμ` exactly. The item is
+  stated with smooth multipliers and (M4).
+  The family of Casimir multipliers is contained in Arthur's: `ν ↦ H_h(⟨ν, ν⟩ − ⟨ρ, ρ⟩)`
+  is a `W`-invariant Paley–Wiener function on `𝔥*_ℂ` of the same radius, because
+  `|Re √(⟨ν, ν⟩ − ⟨ρ, ρ⟩)| ≤ |Re ν| + |ρ|` for the form induced by `B`, positive definite
+  on `i𝔟 ⊕ 𝔞₀` because `B` is negative definite on `𝔨` and positive definite on `𝔭`, and `χ_ν(Ω) = ⟨ν, ν⟩ − ⟨ρ, ρ⟩`. It is a vector space (`h ↦ α_h` is linear)
+  and is closed under the division used in S11.1, step (1): if `α̂(χ) = 0` whenever
+  `χ(Ω) = w`, then `α̂ = (χ(Ω) − w) α̂'` with `α'` a Casimir multiplier of the same radius
+  (`ĥ(z)/(z² − w)` is again the transform of an even function supported in `[−r, r]`, by
+  the Paley–Wiener theorem of one variable). *Sources, clause by clause.* (M1) for functions
+  and irreducible admissible `π`, with (M3) for functions: Arthur 2005, Theorem 20.4,
+  p. 119, for all of `E(𝔥)^W` and `G(F_∞)`, quoting Arthur 1983, Theorem 4.2; Labesse
+  1991, p. 610, for `C_c^∞(G, K)` and groups of Harish-Chandra's class (p. 607; p. 616:
+  the use of Arthur's multipliers does not require `G` connected). (M1) for the measures
+  `h dk` on `K`, with an `α` coming from a smooth compactly supported density: Labesse
+  1991, Proposition 4, p. 611 (proved by redoing Arthur 1983, Theorem III.4.2). Not
+  stated by any available source: (M1) for distributions with derivatives and for
+  reducible `π` with infinitesimal character, (M2), (M3) for distributions, and (M4);
+  Arthur 1983 and Delorme 1984, which construct the multipliers, are **missing** (§8).
+  The proof routes of S10.5′ and S11.1 use (M1)–(M4) for this family only.
+  Inputs: D1.1, D4.3, D11.1, S2.4. Source: as stated.
+- S11.1 `LefschetzFunctionStatement` and its case `TwistedEulerPoincareFunctionStatement`.
+  The general statement: let `G`, `K`, `θ(g) = s(g)⁻¹` be as in D11.1 and S11.0, `𝔭 =
+  𝔤/𝔨`, `(F, θ_F)` a finite-dimensional continuous representation of `G` with an operator
+  `θ_F` such that `θ_F F(g) θ_F⁻¹ = F(θ g)` and `θ_F² = 1` (a representation of
+  `G ⋊ ⟨θ⟩`), `μG` a Haar measure and `W` a neighbourhood of `K`. There is a
+  bi-`K`-finite `φ ∈ C_c^∞(G)`, with support in `W`, such that
+  (i) for every admissible `ρ` of finite length and every operator `I_ρ` on its space with
+  `I_ρ ρ(g) = ρ(θ g) I_ρ` and `I_ρ² = 1`,
+  `tr(ρ(φ) I_ρ) = ep(θ, ρ ⊗ F; I_ρ, θ_F) = ∑_i (-1)^i tr(θ^{(i)} | H^i(𝔤, K; ρ ⊗ F))`.
+  Here `dθ` preserves `𝔨` and acts on `𝔭`, and `θ^{(i)}` is the operator induced on
+  cohomology by the cochain operator `c ↦ (I_ρ ⊗ θ_F) ∘ c ∘ Λ^i dθ⁻¹` on
+  `C^i = Hom_K(Λ^i 𝔭, ρ ⊗ F)`, where `dθ⁻¹ = dθ` since `θ² = 1`. This is Clozel's action
+  `θλ(X) = (I_σ ⊗ θ_ξ)(λ(θX))`, `X ∈ Λ^i 𝔭` (Clozel 1991, §3.2, pp. 110–111). It is a
+  `K`-equivariant cochain map because `θ(K) = K` and `I_ρ ⊗ θ_F` intertwines `ρ ⊗ F`
+  with `(ρ ⊗ F) ∘ θ`. The pullback by `Λ^i dθ⁻¹` is part of the operator. For `G = ℂ^×`,
+  trivial `ρ` and `F` and `I_ρ = θ_F = 1`, `H⁰` and `H¹` are one-dimensional and
+  `dθ = −1` on `𝔭`, the radial direction. So the value is `1 − (−1) = 2`; the
+  coefficient operator alone would give `1 − 1 = 0`. The cohomology is that of the full
+  `𝔤`, not of its quotient by the split centre; both sides change sign with `I_ρ`, and
+  with `θ_F`. This holds for *all* admissible `ρ` of finite length, tempered or not.
+  `TwistedEulerPoincareFunctionStatement` is the case `G = GL_n(ℂ)`, `θ = θ_{p,q}`,
+  `K = U(n)`, `(F, θ_F) = (ξ, θ_ξ)` for an extension `θ_ξ` of `ξ` with `θ_ξ² = 1`, in which
+  one `φ = φ^EP` has (i) and, simultaneously, with `Nδ = δ θ(δ)`:
+  (ii) at every `δ` with `Nδ` regular semisimple and not elliptic (the Library's
+  `IsRegular` and `IsElliptic` of `σ.twistedNorm δ`), the twisted orbital integral of
+  `φ` is `0`, for every Haar measure on the twisted centralizer;
+  (iii) at every `δ` with `Nδ` regular semisimple and elliptic, the twisted centralizer
+  `I_δ` is compact, and `m · O_{δθ}(φ) = tr(ξ(δ) θ_ξ)` for every Haar measure on `I_δ` of
+  total mass `m` with the compatible quotient measure; so the value is
+  `tr(ξ(δ) θ_ξ)` for the measure of mass one. In the Library's normalization (an
+  `OrbitMeasures` structure, a Haar measure of trace-form density `c`) the mass is
+  `vol_c(I_δ)` and the value is `tr(ξ(δ) θ_ξ) / vol_c(I_δ)`; S11.7 (b) checks that
+  `vol_c` is the same for all these twisted centralizers and all compact tori of `U(p, q)`.
+  The value is the trace of `F = ξ`, not of `F^∨`: the coefficients are those of the
+  trace identity, `H^*(𝔤, K; ρ ⊗ F)`, whose traces live at `χ_{F^∨}`, while the density
+  of `μ` below is `tr(F(k) θ_F)`; the `n = 1` check after S11.7 confirms both this and
+  the sign of the extension.
+  In the generality of D11.1 the vanishing (ii) has two cases: at a `θ`-regular `δ` whose
+  twisted class does not meet `K`, and at a `θ`-regular `δ ∈ K` whose twisted centralizer
+  is not compact; and (iii) is the value `tr(F(δ) θ_F)` at a `θ`-regular `δ ∈ K` whose
+  twisted centralizer is a compact torus `T` of mass one, with `φ` normalized by (i). The
+  second case of (ii) does not occur for `GL_n(ℂ)` with `θ_{p,q}` (for `δ ∈ U(n)` with
+  regular norm, `Nδ ∈ U(n)` is elliptic and `I_δ ≅ T_{Nδ}` is compact) nor for `U(p, q)`
+  with `θ = 1` (a regular element of `K` lies in a compact Cartan subgroup, its
+  centralizer, since `U(p, q)` has equal rank).
+  `θ`-regularity and twisted orbital integrals on a general `G` would need
+  definitions that the note does not have, so (ii) and (iii) are stated for
+  `GL_n(ℂ)`, where the Library's `IsRegular`, `IsElliptic`, `twistedCentralizer` and
+  `twistedOrbitalIntegral` give them. The value in (iii) is invariant under twisted
+  conjugation: `ξ(x⁻¹ δ θ(x)) θ_ξ = ξ(x)⁻¹ ξ(δ) θ_ξ ξ(x)`.
+  *Convention.* Labesse 1991, Proposition 12, p. 615, writes the identity with
+  `H^i(𝔤, K; π ⊗ F̌)`, `F̌` the dual of his `F`; in the convention `H^*(𝔤, K; ρ ⊗ F)`
+  used here the note's `F` is Labesse's `F̌`. Wigner's lemma gives `ep = 0` unless
+  `χ_ρ = χ_{F^∨}`, the infinitesimal character of `F^∨` (S10.1; Borel–Wallach 2000,
+  I.4.2, p. 15, and I.5.3 (ii), p. 17: `H^*(𝔤, K; U ⊗ V) = 0` for finite-dimensional
+  `U` unless `χ_V = χ_{U^∨}`), so the multiplier is normalized by `α̂(χ_{F^∨}) = 1`.
+  Clozel writes the condition and the normalization at `χ_ξ`. For `n = 1`,
+  `ξ(z) = z/z̄` and `ρ = ξ^∨`, the tensor product `ρ ⊗ ξ` is trivial, so the twisted
+  characteristic is non-zero at `χ_{ξ^∨}`, which differs from `χ_ξ`. The sign of the
+  extension enters (i) and (iii) in the same way; the check after S11.7 fixes the
+  normalization for `n = 1`: `μ = 2 dk` on `U(1)`, each ray has orbital integral `1`.
+  Inputs: D11.1, D10.1, S10.1, S2.5, S8.5, S11.0, S11.1′–S11.1‴. Route, with
+  `μ = tr(F(k) θ_F) · det(1 − Ad(k ⋊ θ) | 𝔭) dk` on `K` and `φ_α = μ_α` (S11.0),
+  `α̂(χ_{F^∨}) = 1`:
+  (i) is Labesse 1991, Proposition 12 and its proof, pp. 615–616, for groups of
+  Harish-Chandra's class, not necessarily connected, and an automorphism of finite order
+  preserving `K`: the twisted Euler–Poincaré principle gives
+  `tr(ρ(μ) I_ρ) = ∑ (-1)^i tr(θ | Hom_K(Λ^i 𝔭 ⊗ F^∨, ρ))`, the density of `μ` being
+  `Σ (-1)^i tr(Λ^i Ad(k ⋊ θ)|𝔭) tr(F(k) θ_F)` (Labesse's measure with density
+  `k ↦ conj χ_{P,F}(αk)`, p. 616; `det(1 − A) = Σ (−1)^i tr Λ^i A`, Proposition 1,
+  p. 609, and Clozel–Labesse 1999, p. 121); Proposition 4, p. 611, regularizes `μ`
+  (M1), and Wigner's lemma removes the other infinitesimal characters. Clozel 1991,
+  Proposition 3.7 and its proof, pp. 114–116, is the same argument for `GL_n(ℂ)` (the
+  twisted Euler–Poincaré principle, p. 115, for an arbitrary admissible module). The
+  support condition is (M3) with `r(α)` small, `K` being compact.
+  The orbital integrals: Clozel–Labesse 1999, Théorème A.1.1, p. 121, states (ii) and
+  (iii) for trivial coefficients (twisted orbital integral `0` when the stable twisted
+  centralizer has no discrete series, `1` for an anisotropic torus with its normalized
+  measure). Its proof, pp. 121–122, asserts without argument that the orbital integrals
+  do not depend on the multiplier and passes to `μ` by a transversality of wave front
+  sets. The following steps replace these two points; no available source states them,
+  and the value with coefficients is not printed (Clozel 1991, p. 125, states it up to
+  sign, as a consequence of Lemma 3.10).
+  (1) *Independence of the multiplier.* In `R(𝔤, K)` modulo the twisted commutators
+  `a * b − b * θ_*(a)`, the class of `μ` is the Lefschetz class of `(F^∨, θ)` computed on
+  the relative Koszul resolution `R(𝔤, K) ⊗_{R(K)} (Λ^i 𝔭 ⊗ F^∨)` of `F^∨` (the class of
+  an induced module `R(𝔤, K) ⊗_{R(K)} W` is the measure `tr(k ⋊ θ | W^∨) dk`), and two
+  lifts of an endomorphism to the resolution have the same class. A central `z` acts on
+  `F^∨` by `χ_{F^∨}(z)`, so `(z − χ_{F^∨}(z)) μ` is a finite sum of twisted commutators.
+  A shorter way to the same relation for `z = Ω`, still to be checked in detail: Kuga's
+  formula with the formal adjoint `δ` (Borel–Wallach 2000, II.2.5) is the algebraic
+  identity `dδ + δd = χ_F(Ω) − Ω` on `Hom_K(Λ^• 𝔭, V ⊗ F)`, natural in the
+  `(𝔤, K)`-module `V`; for `V = R(𝔤, K) e` it writes `(Ω − χ_{F^∨}(Ω)) μ` as the
+  supertrace of a supercommutator, with no resolution and no comparison of lifts. If
+  `α̂(χ_{F^∨}) = 0`, then `α̂(χ) = (χ(Ω) − w) α̂'(χ)` with `w = χ_{F^∨}(Ω)` (S11.0), so
+  `μ_α = ((Ω − w) * μ)_{α'}` by (M2), a sum of terms `a * ψ − ψ * θ_*(a)` with
+  `a ∈ R(𝔤, K)` and `ψ ∈ C_c^∞(G)`, again by (M2). A twisted orbital integral vanishes on
+  such a term (the change of variable `x ↦ k x` under the integral over `I_δ \ G`,
+  differentiated for the derivatives in `a`, and `O_{δθ} ∘ θ_* = O_{δθ}`). So the twisted
+  orbital integrals of `φ_α` depend only on `α̂(χ_{F^∨})`; the independence is claimed
+  for the Casimir family only.
+  (2) *Vanishing.* For `GL_n(ℂ)` the twisted class of `δ` meets `K` exactly when `Nδ`
+  is elliptic: if `δ ∈ U(n)`, then `Nδ ∈ U(n)`; conversely, `Nδ = (δ ⋊ θ)²` lies in the
+  twisted centralizer `I_δ` (`(Nδ)⁻¹ δ θ(Nδ) = δ`), which is compact for a regular
+  elliptic norm (Clozel 1991, p. 124: `I_δ ≅ T_{Nδ}`, the elliptic torus), so `δ ⋊ θ`
+  generates a relatively compact subgroup of `G ⋊ ⟨θ⟩`, which is conjugate into its
+  maximal compact subgroup `K ⋊ ⟨θ⟩` by an element of `G`; that is, `δ` is twisted
+  conjugate into `K`. The twisted class of a `θ`-regular `δ` is closed (Clozel–Labesse
+  1999, p. 121, for the `θ`-semisimple classes). If `Nδ` is not elliptic, the class
+  misses `K`, so it has positive distance from `K`; by (M3) a multiplier of small radius
+  gives a function that vanishes on it, and step (1) gives (ii). In the generality of
+  D11.1 this is the first case of (ii); the second follows from it: a `θ`-regular `δ ∈ K`
+  with non-compact twisted centralizer is a limit of regular points of the same twisted
+  Cartan subset whose classes miss `K`, and regular twisted orbital integrals are
+  continuous along it (S11.1′).
+  (3) *Values.* Let `t ∈ K` with `Nt` regular semisimple, so `I_t` is compact. Its Lie
+  algebra `𝔦`, the fixed space of `Ad(t ⋊ θ)` on `𝔤`, lies in `𝔨`: `Ad(t ⋊ θ)` preserves
+  `𝔨` and `𝔭`, and a fixed `X ∈ 𝔭`, `X ≠ 0`, would give the unbounded subgroup
+  `exp(ℝX) ⊂ I_t`. For a test function `β` on a neighbourhood of `t` in a slice of
+  `θ`-regular elements of `K` transversal to the twisted classes, Weyl integration for
+  twisted conjugation on `G` writes `∫ β(t') |det(1 − Ad(t' ⋊ θ) | 𝔤/𝔦)| O_{t'θ}(φ_α) dt'`
+  as `∫_G φ_α B dμG` (S11.1″), with `B` smooth, bounded and invariant under twisted
+  conjugation; `B` is smooth by the properness of S11.1′, which also gives the continuity
+  of `t' ↦ O_{t'θ}(φ_α)` on the regular part. By (M4) the integral tends to `∫_K B dμ`
+  along multipliers `α_j` with `α̂_j(χ_{F^∨}) = 1`, and Weyl integration for twisted
+  conjugation on the compact group `K` (S11.1″) computes it, since twisted conjugates
+  under `G` lying in `K` are twisted conjugates under `K` (S11.1‴; Clozel–Labesse 1999,
+  p. 121), which makes the fibres and the Weyl groups on `G` and on `K` agree. With
+  distributional multipliers (S11.0) the division of step (1) applied to
+  `α − α̂(χ_{F^∨}) δ₀` gives `∫_G φ_α B dμG = α̂(χ_{F^∨}) ∫_K B dμ` exactly, without (M4).
+  The identity holds for almost every `t'`, hence for every `t'` by continuity. The Haar
+  measure `μG` cancels against the normalization of `φ_α` by (i). With `𝔤/𝔦 = 𝔨/𝔦 ⊕ 𝔭`
+  and step (1), the
+  comparison gives `m · O_{tθ}(φ) = tr(F(t) θ_F) · det(1 − Ad(t ⋊ θ) | 𝔭) /
+  |det(1 − Ad(t ⋊ θ) | 𝔭)|`. The determinant is positive: `Ad(t ⋊ θ)` is an orthogonal
+  map of `𝔭` for `B` without fixed vector, its non-real eigenvalues on `𝔭` come in conjugate pairs with product
+  `|1 − λ|² > 0`, the eigenvalue `−1` contributes `2`, and `1` is not an eigenvalue since
+  `𝔦 ⊆ 𝔨`. This is (iii) at `δ = t`, and at every `δ` with regular elliptic norm by step
+  (2) and the invariance of both sides. No wave front set is used. The same computation
+  with trivial `F` is the one printed on p. 121: the Jacobian of `(x, k) ↦ x⁻¹ k θ(x)`
+  is `det(1 − k ⋊ θ | 𝔤/𝔨)`, and the orbital integral is `vol(T \ K) = 1`.
+  (4) *Consumers.* `HasTwistedTracesOfWeight` is (i) with S11.2–S11.4 (§5.5). The value
+  in (iii) depends on `δ` through `tr ξ_U(Nδ)` only (S11.7 (0)), which gives
+  `HasEllipticTwistedOrbitalIntegrals`; the descent uses it for two points with the
+  same regular norm (`realOrbitalIntegral_eq_of_sameRegularNorm` in
+  `Langlands/Shimura/Unitary/HarrisClozelSignOrbitalProduct.lean`). `IsAssociated`
+  compares the two explicit values (S11.7 (b)).
+  Source: as stated in (i)–(4).
+- S11.1′ `TwistedOrbitProperStatement`, S11.1″ `TwistedWeylIntegrationStatement` and
+  S11.1‴ `TwistedConjugacyInKStatement`: the geometric inputs of steps (2) and (3) of
+  S11.1. They are stated for `G = GL_n(ℂ)`, `θ = θ_{p,q}`, `K = U(n)`, where the
+  Library's `IsRegular`, `twistedCentralizer`, `twistedCentralizerLie` and
+  `IsTwistedConjugate` give `θ`-regularity and the twisted torus; the case of `U(p, q)`
+  with `θ = 1`, used by S10.5′, has the same statements and proofs.
+  S11.1′: let `C ⊂ K` be compact with `Nt` regular semisimple for every `t ∈ C` (for
+  instance a compact subset of the regular part of a twisted torus `T δ₀`, `δ₀ ∈ K`
+  `θ`-regular, `T = I_{δ₀}`). Then `{(x, t) ∈ G × C : x⁻¹ t θ(x) ∈ Q}` is compact for
+  every compact `Q ⊂ G`: the map `(x, t) ↦ x⁻¹ t θ(x)` is proper on `G × C`, hence on
+  `T \ G × C` (`T` is compact). So the union of the twisted classes of the points of `C`
+  is closed, and, since the twisted centralizer of every regular `t ∈ T δ₀` is `T`,
+  `t ↦ O_{tθ}(φ)` is continuous on the regular part of `T δ₀` for continuous compactly
+  supported `φ` (dominated convergence on `T \ G`); the module states the properness
+  and the closedness. Route: write `x = k exp(X)`, `k ∈ K`, `X ∈ 𝔭`; then
+  `x⁻¹ t θ(x) = t' exp(−Ad(t'⁻¹) X) exp(dθ X)` with `t' = k⁻¹ t θ(k)` in the compact set
+  `K · C` of twisted `K`-conjugates. The twisted centralizer of `t'` is compact, so its
+  Lie algebra, the fixed space of `Ad(t' ⋊ θ)`, lies in `𝔨` (step (3) of S11.1), and
+  `X ↦ Ad(t'⁻¹) X − dθ X` is injective on `𝔭`, with a lower bound `c |X|` uniform on the
+  compact set. In the symmetric space `G/K`, which has non-positive curvature,
+  `d(exp(Y) o, exp(Z) o) ≥ |Y − Z|`; so the `𝔭`-component of `x⁻¹ t θ(x)` has length at
+  least `c |X|`, and `X` stays bounded when `x⁻¹ t θ(x) ∈ Q`. For `θ = 1` this is
+  Harish-Chandra's compactness lemma for a compact Cartan subgroup; no available source
+  prints the twisted case.
+  S11.1″: for a Haar measure `μG` on `G`, a Haar measure `dt` on `T = I_{δ₀}` (`δ₀ ∈ K`,
+  `θ`-regular) and a continuous `f` with compact support in the set of twisted conjugates
+  of the regular part of `T δ₀`,
+  `dt(T) ∫_G f dμG = ∫_T D(tδ₀) w(tδ₀)⁻¹ ∫_G f(x⁻¹ t δ₀ θ(x)) dμG(x) dt`, with
+  `D(t) = |det(1 − Ad(t ⋊ θ) | 𝔤/𝔱)|` and `w(t)` the number of `s ∈ T` with `s δ₀`
+  twisted conjugate to `t` under `G`; and the same on `K` with a Haar measure of `K`,
+  `𝔨/𝔱` and twisted conjugacy under `K`. The inner integral over `G` is `dt(T)` times
+  the integral over `T \ G` (the integrand is left `T`-invariant because `T` is abelian
+  and fixes `δ₀` under twisted conjugation), so this is the usual form of the Weyl
+  integration formula for the map `T \ G × (T δ₀)^reg → G`. `D(t)` is the absolute value
+  of the coefficient of `X^{dim 𝔱}` in the characteristic polynomial of
+  `1 − Ad(t ⋊ θ)` on `𝔤`, which is semisimple with kernel `𝔱` at regular `t`. Route:
+  the map is a submersion at regular points with Jacobian `D(t)` (the differential of
+  `(x, t) ↦ x⁻¹ t θ(x)` at `(1, t)` is `(X, H) ↦ (Ad(t ⋊ θ) − 1) X + H` in the chart
+  `y ↦ y t`), with finite fibres of cardinality `w(t)` over its image, which is open;
+  the change of variables formula on the covering gives the identity. For `θ = 1` this
+  is the part of Harish-Chandra's integration formula at a compact Cartan subgroup
+  (S13.10 is its unitary form, for stable classes); for the twisted case, Clozel–Labesse
+  1999, p. 121, uses it without proof, and no available source prints it.
+  S11.1‴: if `k, k' ∈ K` and `k' = x⁻¹ k θ(x)` with `x ∈ G`, then `k' = y⁻¹ k θ(y)` with
+  `y ∈ K`. Route: write `x = y exp(X)`, `y ∈ K`, `X ∈ 𝔭`, and `k₁ = y⁻¹ k θ(y) ∈ K`, so
+  `exp(−X) k₁ exp(dθ X) = k'`. The Cartan involution fixes `k₁`, `k'` and commutes with
+  `θ`, so `exp(X) k₁ exp(−dθ X) = k'` as well; equating, `exp(2X) k₁ = k₁ exp(2 dθ X)`,
+  that is `exp(2X) = exp(2 Ad(k₁) dθ X)`, and injectivity of `exp` on `𝔭` gives
+  `Ad(k₁) dθ X = X`; then `exp(−X) k₁ exp(dθ X) = k₁`, so `k' = k₁`. Source:
+  Clozel–Labesse 1999, p. 121, states it for the twisted classes it uses.
+  Inputs: D1.1, D3.2, `Langlands.Shimura.ClozelRealPlace` definitions.
 - S11.2 `ComplexRegularUnitaryStatement`: every unitary irreducible representation `Π`
   of `GL_n(ℂ)` with the infinitesimal character of highest weight `wt`
   (`HasInfinitesimalCharacterOfWeight`) is tempered and is isomorphic to the unique such
@@ -4442,15 +4714,18 @@ computation before it, p. 117).
   `ρ(c⁻¹φ^EP)` formed with `cμG` equals `ρ(φ^EP)` formed with `μG`), the function `φ_I`
   does not depend on `θ_ξ` and is multiplied by `c⁻¹`. For a witness chosen otherwise
   for `cμG`, the function need not be `c⁻¹φ_I`, while its normalized traces are the same.
-  Clozel's construction
-  allows such a choice: take the same multiplier `a` for both signs in `ψ = a * ψ_V`
-  and use the linearity of the construction in the coefficient extension (Clozel 1991,
-  Propositions 3.6–3.7, pp. 114–116). The consumers (B12.5,
-  §5.5) use the explicitly chosen `φ_I` for one fixed `θ_ξ` and `μG`. The scalar between
-  the two normalizations is `ep(θ, π_κ ⊗ ξ; I, θ_ξ)⁻¹ = ±2^{-n}`.
+  The construction of S11.1
+  allows such a choice: the measure `μ` of S11.1 is linear in the extension and changes
+  sign with `θ_ξ`, so one multiplier gives `φ^EP` and `−φ^EP` (Clozel 1991, Propositions
+  3.6–3.7, pp. 114–116, takes the same multiplier `a` for both signs in `ψ = a * ψ_V`).
+  The scalar between the two normalizations is `ep(θ, π_κ ⊗ ξ; I, θ_ξ)⁻¹ = ±2^{-n}`.
+  B12.5 and B12.6 do not use S11.5: S11.7 fixes the scalar of `φ^EP` by explicit
+  orbital integrals, and its `φ` is `φ_{I₀}` for the intertwiner `I₀` named there.
   Inputs: S11.1, S11.4. Source: Clozel 1991, (3.16), and Proposition 3.6 with its proof,
   pp. 113–114.
-- S11.6 `BaseChangeTransferIntertwinerStatement`: let `U = U(p,q)`, `p + q = n`. For
+- S11.6 `BaseChangeTransferIntertwinerStatement` (a statement of real base change,
+  kept with its sources; S11.7, B12.5 and B12.6 do not use it): let `U = U(p,q)`,
+  `p + q = n`. For
   every tempered `L`-packet `p` of `U`, with base change `π_p` (a `θ`-stable tempered
   representation of `GL_n(ℂ)`), there is an intertwiner `I_p^tr` of `π_p` with
   `π_p ∘ θ`, `(I_p^tr)² = 1`, such that for all Haar measures `μG`, `μU` and all
@@ -4468,7 +4743,9 @@ computation before it, p. 117).
   normalization of the transfer intertwiner rest on A. Bouaziz, *Relèvement des
   caractères d'un groupe endoscopique pour le changement de base C/R*, Astérisque
   171–172 (1989), 163–194 (reference [7] there), which is **missing**.
-- S11.6′ `BaseChangeRegularFiberStatement`: let `U = U(p,q)`, `p + q = n`, and let
+- S11.6′ `BaseChangeRegularFiberStatement` (a statement of real base change, kept
+  with its route; S11.7, B12.5 and B12.6 do not use it): let `U = U(p,q)`, `p + q = n`,
+  and let
   `Π_ℝ` be the `L`-packet of discrete series `ρ` of `U` with
   `H^{pq}(𝔲, K; ρ ⊗ ξ_U) ≠ 0`, whose base change is `π_κ` (Clozel 1991, Lemmas 3.8–3.9,
   pp. 116–118). For every tempered `L`-packet `p` of `U` whose base change `π_p` (S11.6)
@@ -4509,94 +4786,132 @@ computation before it, p. 117).
   by (2). So `φ` is conjugate to it, and `p = Π_ℝ` by (1).
   Inputs: S11.2, S11.6. Source: as stated in (1)–(4).
 - S11.7 `UnitaryEulerPoincareAssociationStatement`: let `U = U(p,q)`, `p + q = n`,
-  `Π_ℝ` the `L`-packet of discrete series `ρ` of `U` with `H^{pq}(𝔲, K; ρ ⊗ ξ_U) ≠ 0`
-  (S11.6′),
-  which lifts to `π_κ` by real base change (Clozel 1991, Lemmas 3.8–3.9, pp. 116–118;
-  for `U(n)` it is the single irreducible representation `ξ_U^∨`, the one with
-  `H⁰ ≠ 0`), `N = |Π_ℝ|`, and `I^tr = I_{Π_ℝ}^tr` (S11.6), an intertwiner of `π_κ`. For
-  Haar measures `μG`, `μU` let `f = N⁻¹ ∑_{ρ ∈ Π_ℝ} f_ρ`, with `f_ρ` pseudo-coefficients
-  of S10.4 for `μU` (`tr ρ(f_ρ) = 1`). For compact `U = U(n)` the choice is fixed
-  explicitly: `f = f_{ξ_U^∨} = tr ξ_U / μU(U(n))`. By Schur orthogonality (Knapp 1986,
-  §I.5, pp. 14–23), `tr ρ(f) = μU(U(n))⁻¹ ∫ tr ξ_U(u) tr ρ(u) dμU(u)` is `1` for
-  `ρ ≅ ξ_U^∨` and `0` for every other irreducible `ρ`, so this `f` is a pseudo-coefficient.
-  The traces do not determine the function: on `U(2)`, adding the matrix coefficient
-  `u ↦ u₁₂` to `f` changes no trace (its average over conjugation is `0`). So the
-  choice is part of the statement, and it is the function prescribed in §5.6. Let `φ = φ_{I^tr}` be the twisted
-  pseudo-coefficient of S11.5 for `μG`, so `φ = ep(θ, π_κ ⊗ ξ; I^tr, θ_ξ)⁻¹ φ^EP`, a
-  scalar `±2^{-n}` times the function of S11.1. Then, *for this pair* `(φ, f)` and
-  simultaneously:
-  (a) `trace ρ(f) = ((-1)^{pq} / N) · ep(𝔲, K; ρ ⊗ ξ_U)` for every admissible `ρ` of
-  finite length (Clozel 1991, Corollary 3.11, p. 118);
+  with maximal compact subgroup `K_U = U(p) × U(q)`, `N = binom(n, p)`, Haar measures
+  `μG`, `μU`, and an extension `θ_ξ` of `ξ` with `θ_ξ² = 1`. Write `Nδ = δ θ(δ)` for the
+  norm of `δ ∈ GL_n(ℂ)` (the square of `δ ⋊ θ`; the Library's `σ.twistedNorm δ`), and
+  `ξ_U` also for the holomorphic representation of `GL_n(ℂ) = U(ℂ)` of highest weight
+  `κ`, whose restriction to `U` is `ξ_U`. Let `φ^EP` be any function with (i)–(iii) of
+  S11.1 for `μG` and `(ξ, θ_ξ)`, and `f^EP` any function with (i)–(iii) of S10.5′ for
+  `U`, `μU` and `ξ_U`; for `U = U(n)` take `f^EP = tr ξ_U / μU(U(n))`. Put
+  `f = ((-1)^{pq} / N) f^EP` and `φ = ε (-1)^{pq} 2^{-n} φ^EP`, with `ε` from (0). Then,
+  *for this pair* `(φ, f)` and simultaneously:
+  (0) there is `ε = ε(θ_ξ) ∈ {±1}` with `tr(ξ(δ) θ_ξ) = ε tr ξ_U(Nδ)` for every
+  `δ ∈ GL_n(ℂ)`, and `ε(−θ_ξ) = −ε(θ_ξ)`;
+  (a) `trace ρ(f) = ((-1)^{pq} / N) · ep(𝔲, K_U; ρ ⊗ ξ_U)` for every admissible `ρ` of
+  finite length (the identity of Clozel 1991, Corollary 3.11, p. 118, for Clozel's `f`);
   (b) association, (3.19) and (4.15)(i), in the Library's normalization (`IsAssociated`:
   stable sums `∑_i O_{γ_i}` over complete sets of representatives, orbit measures of one
   common trace-form density `c`): at regular semisimple `γ ∈ U`, `SO_γ(f) = 0` if `γ` is
-  not a norm and `SO_γ(f) = SO_{δθ}(φ)` if `γ = N δ`. Route: Clozel 1991, Lemma 3.10,
-  p. 118, and its proof, pp. 118–119. Some associated `f₀` exists (Bouaziz and Shelstad);
-  for every tempered packet `p`, `∑_{ρ ∈ p} tr ρ(f₀) = tr(π_p(φ) I_p^tr)` (S11.6). For
-  `p ≠ Π_ℝ`, S11.6′ gives `π_p ≇ π_κ`, so the right side is `0` by S11.5 (the twisted
-  trace of `φ` vanishes on tempered `θ`-stable irreducible `ρ ≇ π_κ`); for `p = Π_ℝ`
-  it is `1` (S11.5 with `I = I^tr`). This regular-fiber step is the one the proof of
-  Lemma 3.10 uses ("trace `p(f₀) = 0` si `p` n'est pas `Π_ℝ`", p. 119); `f` has the same
-  stable tempered characters (`N · N⁻¹ = 1`), so `SO(f) = SO(f₀)` by Shelstad's theorem
-  that stable orbital integrals are determined by stable tempered characters. The
-  existence of `f₀` and Shelstad's theorem (references [34], [7] and [33] of Clozel 1991)
-  are **missing**. Both functions are normalized by trace `1`, and the normalized traces
-  do not change when a Haar measure is rescaled. With the coherent choices, namely the
-  witness `a⁻¹φ^EP` of S11.5 when `μG` is replaced by `aμG` and the pseudo-coefficients
-  `b⁻¹f_ρ` (which are pseudo-coefficients for `bμU`) when `μU` is replaced by `bμU`,
-  each function is multiplied by the inverse of the factor of its Haar measure while the
-  quotient measure of each orbit is multiplied by that factor. So for these choices the
-  stable orbital integrals of `φ` and of `f` do not depend on `μG`, `μU`, and a common
-  change of `c` multiplies both by one factor. The identity (b) itself is stated for the
-  given pair and does not use this comparison. The only scalar between the exact
-  identity of S11.1 and the associated function is therefore
-  `ep(θ, π_κ ⊗ ξ; I^tr, θ_ξ)⁻¹`;
+  not a norm and `SO_γ(f) = SO_{δθ}(φ)` if `γ = N δ`; and the twisted orbital integrals
+  of `φ` vanish at `θ`-regular `δ` whose norm is not conjugate to a point of `U`;
   (c) *individual twisted orbital integrals*, for the Library's quotient measures with a
   common trace-form density `c` (`OrbitMeasures`): (c1) `O_{δθ}(φ) = 0` at every
   `θ`-regular `δ` whose norm is not elliptic; (c2) at a `θ`-regular `δ` with elliptic
   norm `γ = Nδ`, `O_{δ'θ}(φ)` takes the same value at every `δ'` in the stable
-  `θ`-class of `δ`, and this value is `2^{-n} SO_{δθ}(φ) = 2^{-n} SO_γ(f)`. Here `2^n`
-  is the number of `θ`-conjugacy classes in the stable `θ`-class, the summands of the
-  Library's unweighted sum `TwistedStableClass.stableOrbitalIntegral`: these classes are
-  parametrized by `H¹(ℝ, I_δ)` (the map to `H¹(ℝ, Res_{ℂ/ℝ} GL_n)` is trivial by Shapiro's
-  lemma), and `I_δ ≅ T_γ ≅ U(1)^n`, the elliptic torus, has `|H¹(ℝ, I_δ)| = 2^n`
-  (Clozel 1991, p. 125, after Kottwitz). Route: Clozel 1991, §4.3, proof of Lemma 4.5,
-  pp. 124–125, which derives from Lemma 3.10 that the twisted orbital integrals of a
-  twisted Euler–Poincaré function vanish at non-elliptic norms and, at elliptic norms,
-  are constant for trivial `ξ` and equal up to sign to the character of `ξ_U` at `Nδ`
-  in general, hence invariant under stable `θ`-conjugacy; Clozel states this only up to
-  a constant, and the constant in the Library's normalization is fixed by the stable
-  matching (b) and the count `2^n`. The individual value is the stable sum divided by
-  `2^n`, not the stable sum: for `n = 1` (the check below) each of the two rays has
-  orbital integral `1/2`;
+  `θ`-class of `δ`, and this value is `2^{-n} SO_{δθ}(φ) = 2^{-n} SO_γ(f)`;
   (d) (4.15)(ii): the twisted orbital integrals of `φ` vanish at `θ`-regular `δ` whose
-  norm does not come from `U`, because such norms are not elliptic (every inner form
-  contains the elliptic tori) and (c) applies (Clozel 1991, (4.15), p. 125, and p. 126:
-  "(ii) est automatiquement vérifié si les fonctions `φ_v`, pour `v | ∞`, sont des
-  fonctions d'Euler-Poincaré tordues");
+  norm does not come from `U` (Clozel 1991, (4.15), p. 125, and p. 126: "(ii) est
+  automatiquement vérifié si les fonctions `φ_v`, pour `v | ∞`, sont des fonctions
+  d'Euler-Poincaré tordues");
   (e) the orbital integrals of `f` and twisted orbital integrals of `φ` at regular points
-  converge absolutely: they are integrals of compactly supported smooth functions over
-  closed orbits (Borel 1991, §9, 9.2, from p. 127, for the closedness of semisimple
-  classes, and the norm map for the twisted classes).
-  The measures in (b)–(e) are corresponding Haar measures on the centralizer `T_γ` and
-  on the twisted centralizer `I_δ`, matched by the canonical isomorphism `I_δ ≅ T_γ` for
-  `γ = Nδ` (Clozel 1991, p. 124); this isomorphism is conjugation in `M_n(ℂ)`, which
-  preserves the trace form `Re tr(XY)`, so the Library's normalization of both
-  measures by one trace-form density `c` (`OrbitMeasures`, `HasTraceDensity`) gives
-  corresponding measures. Inputs: S11.1, S11.2, S11.4, S11.5, S11.6, S11.6′, S10.2, S10.4,
-  S8.5, D10.1. Source: as stated in (a)–(e).
+  converge absolutely.
+  Inputs: D10.1, D11.1, S10.5′, S11.1. Route, clause by clause.
+  (0) As a representation of the real group `GL_n(ℂ)`, `ξ` is the dual of the
+  representation of highest weight `wt = (-w₀κ, κ)` (the first factor of
+  `𝔤𝔩_n × 𝔤𝔩_n` holomorphic, as in the Library's `baseChangeWeight`), so
+  `ξ(g) ≅ ξ_U(g) ⊗ ξ_U^∨(ḡ)`. Since `θ(g) = J (g*)⁻¹ J` and `g ↦ ξ_U(J ḡ^{-T} J)` is
+  isomorphic to `g ↦ ξ_U^∨(ḡ)`, `ξ ≅ ξ_U ⊗ (ξ_U ∘ θ)` on `V ⊗ V`. On this model the
+  operator `T(v ⊗ w) = w ⊗ v` satisfies `T ξ(g) T⁻¹ = ξ(θ g)` and `T² = 1`, so
+  `θ_ξ = ε T` with `ε = ±1` (Schur: `θ_ξ` is unique up to a scalar, and `θ_ξ² = 1`).
+  For operators `X`, `Y` on `V`, `tr((X ⊗ Y) ∘ T) = tr(XY)`, hence
+  `tr(ξ(δ) θ_ξ) = ε tr(ξ_U(δ) ξ_U(θ δ)) = ε tr ξ_U(δ θ(δ))`. This elementary computation
+  is the sentence of Clozel 1991, p. 125: for non-trivial `ξ_v` the twisted orbital
+  integrals of `φ_v` at `η` of regular elliptic norm are, up to sign, the character of
+  the rational representation of `U(F_v)` into which `ξ_v` descends, at `N(η)`.
+  (a) is (i) of S10.5′ multiplied by `(-1)^{pq} / N`. For `U = U(n)` it is Schur
+  orthogonality (Knapp 1986, §I.5, pp. 14–23):
+  `tr ρ(f) = μU(U(n))⁻¹ ∫ tr ξ_U(u) tr ρ(u) dμU(u)` is `1` for `ρ ≅ ξ_U^∨` and `0` for
+  every other irreducible `ρ`, and `ep(𝔲, K_U; ρ ⊗ ξ_U) = dim Hom_{U(n)}(ℂ, ρ ⊗ ξ_U)`
+  is the same number; additivity over composition series gives the finite-length case.
+  The traces do not determine the function: on `U(2)`, adding the matrix coefficient
+  `u ↦ u₁₂` to `f` changes no trace (its average over conjugation is `0`). So the
+  choice is part of the statement, and it is the function prescribed in §5.6. Its
+  orbital integrals are those of (ii), (iii) of S10.5′ by direct computation: at regular
+  `γ`, `O_γ(tr ξ_U / μU(U(n))) = tr ξ_U(γ)` for the centralizer measure of mass one.
+  *Measures.* At a regular `γ ∈ U` with elliptic norm and at a `θ`-regular `δ` with
+  elliptic norm, the centralizer `T_γ` in `U` and the twisted centralizer
+  `I_δ = {x : x⁻¹ δ θ(x) = δ}` are conjugates in `GL_n(ℂ)` of the diagonal torus
+  `U(1)^n`: `T_γ` is the maximal compact subgroup of the centralizer `Z(γ) ≅ (ℂ^×)^n`,
+  and `I_δ` lies in `Z(Nδ)`, because `x ∈ I_δ` commutes with `(δ ⋊ θ)² = Nδ`, and is
+  compact of dimension `n` (Clozel 1991, p. 124: `I_δ ≅ T_{Nδ}`, the elliptic torus).
+  Conjugation preserves the trace form `Re tr(XY)`, so for one density `c` all these
+  centralizer measures (`OrbitMeasures`, `HasTraceDensity`) have the same total mass
+  `m`, and an orbital integral for density `c` is `m⁻¹` times the one for the measure of
+  mass one. The values of S10.5′ (iii) and S11.1 (iii) are stated in this form.
+  *Counts.* The `U`-conjugacy classes in the stable class of a regular elliptic `γ ∈ U`
+  are parametrized by `ker[H¹(ℝ, T_γ) → H¹(ℝ, U)]` (Clozel–Labesse 1999, p. 122, the
+  set `𝔇(I, G; ℝ)`), whose order is `d(U) = binom(n, p) = N` (p. 120, definition of
+  `d(G(ℝ))` for a maximal torus of `K_∞`, and the remark after Corollaire A.1.2, p. 123:
+  `d(I_p(ℝ)) = binom(n, p)` for the unitary group of signature `(n-p, p)`). The
+  `θ`-conjugacy classes in the stable `θ`-class of a `θ`-regular `δ` with elliptic norm
+  are parametrized by `H¹(ℝ, I_δ)` (the map to `H¹(ℝ, Res_{ℂ/ℝ} GL_n)` is trivial by
+  Shapiro's lemma), and `I_δ ≅ U(1)^n` has `|H¹(ℝ, I_δ)| = 2^n` (Clozel 1991, p. 125,
+  after Kottwitz). These are the summands of the Library's unweighted sums
+  `UnitaryStableClass.stableOrbitalIntegral` and `TwistedStableClass.stableOrbitalIntegral`.
+  (b) Let `γ ∈ U` be regular. If `γ` is elliptic, each of its `N` stable conjugates
+  `γ_i` is elliptic regular in `U`, and `tr ξ_U(γ_i) = tr ξ_U(γ)`, so S10.5′ (iii) gives
+  `SO_γ(f) = N · m⁻¹ ((-1)^{pq} / N) tr ξ_U(γ) = m⁻¹ (-1)^{pq} tr ξ_U(γ)`. Every regular
+  `γ ∈ U` is a norm: `γ = δ²` with `δ` in its maximal torus (a product of copies of
+  `U(1)` and `ℂ^×`, in which every element is a square), and `Nδ = δ²` for `δ ∈ U`; so
+  the first matching is vacuous. If `γ = Nδ`, each of the `2^n` representatives `δ_j`
+  of the stable `θ`-class has norm conjugate to `γ`, so S11.1 (iii) and (0) give
+  `SO_{δθ}(φ) = 2^n · m⁻¹ ε (-1)^{pq} 2^{-n} · ε tr ξ_U(γ) = m⁻¹ (-1)^{pq} tr ξ_U(γ)`.
+  If `γ` is not elliptic, its stable conjugates are regular and not elliptic regular in
+  `U`, so `SO_γ(f) = 0` by S10.5′ (ii), and `SO_{δθ}(φ) = 0` by S11.1 (ii). A regular
+  elliptic norm is conjugate to a diagonal unitary matrix, which lies in `U(p,q)`; so a
+  norm not conjugate to a point of `U` is not elliptic, and S11.1 (ii) gives the last
+  clause.
+  (c) (c1) is S11.1 (ii); (c2): by S11.1 (iii) and (0), every `δ'` in the stable class
+  has `O_{δ'θ}(φ) = m⁻¹ (-1)^{pq} 2^{-n} tr ξ_U(γ)`, which by the computation in (b) is
+  `2^{-n} SO_γ(f) = 2^{-n} SO_{δθ}(φ)`. The individual value is the stable sum divided by
+  `2^n`, not the stable sum: for `n = 1` (the check below) each of the two rays has
+  orbital integral `1/2`.
+  (d) is the last clause of (b).
+  (e) The orbital integrals of `f` and `φ` at regular points are integrals of compactly
+  supported smooth functions over closed orbits (Borel 1991, §9, 9.2, from p. 127, for
+  the closedness of semisimple classes, and the norm map for the twisted classes).
+  *The scalar.* `φ = c φ^EP` with `c = ε (-1)^{pq} 2^{-n}` is fixed by the explicit values
+  of (b), so no transfer intertwiner is normalized. With `I₀ = ±I_{π_κ}` chosen by
+  `ep(θ, π_κ ⊗ ξ; I₀, θ_ξ) = c⁻¹` (S11.4), `φ` is the twisted pseudo-coefficient `φ_{I₀}`
+  of S11.5; in Clozel's route `I₀` is the transfer intertwiner `I^tr` of S11.6, which
+  this route does not use. Replacing `θ_ξ` by `−θ_ξ` changes the signs of `ε` and of the
+  admissible `φ^EP`, so the set of pairs `(φ, f)` does not change. With the coherent
+  choices `a⁻¹φ^EP` for `aμG` and `b⁻¹f^EP` for `bμU` (both have (i)–(iii) for the
+  rescaled measures), each function is multiplied by the inverse of the factor of its
+  Haar measure while the quotient measure of each orbit is multiplied by that factor;
+  (b)–(d) are stated for the given pair and do not use this comparison.
+  Source: as stated in (0)–(e). Clozel 1991, Lemma 3.10, p. 118, with its proof,
+  pp. 118–119, and Lemma 4.5 with its proof, pp. 124–125, are Clozel's route to (b) and
+  (c), through S11.6, S11.6′, the existence of an associated function and Shelstad's
+  determination of stable orbital integrals by stable tempered characters; Clozel–Labesse
+  1999, p. 119, states that it proves statements whose proof is incomplete in Clozel
+  1991, and Corollaire A.1.2, p. 123, is the association with trivial coefficients up to
+  a positive constant.
 - *Check of the normalization* (`n = 1`, `κ = 0`, `U = U(1)`, `G = ℂ^×`,
   `θ(z) = z̄⁻¹`): take `μG = dt dα / 2π` for `z = e^{t + iα}` and the probability Haar
   measure on `U(1)`. The prescribed `f` is `1`, with orbital integrals `1`. The twisted
   class of `δ` is the ray `δ ℝ_{>0}` (`x⁻¹ δ θ(x) = δ |x|⁻²`), with twisted centralizer
   `U(1)`, and the stable twisted class over `e^{2iα}` is the union of two opposite rays,
   with orbital integrals `g(α)/2` and `g(α + π)/2` for `g(α) = ∫_ℝ φ(e^{s + iα}) ds`.
-  Association gives `(g(α) + g(α + π))/2 = 1` for all `α`, hence `∫ φ dμG = 1`; S11.5
-  gives `I^tr · ∫ φ dμG = tr(1(φ) I^tr) = 1`, so `I^tr = 1`. The exact identity of S11.1 gives
-  `∫ φ^EP dμG = ep(θ, 1; 1, 1) = 2` (`H⁰` and `H¹` of the radial direction are
-  one-dimensional, and the cochain operator of S11.1 acts on them by `+1` and `-1`,
-  the sign coming from the pullback by `dθ = −1`), so `φ = φ^EP / 2`, as S11.4 and
-  S11.5 predict. Each of the two rays has orbital integral `1/2 = 2^{-1} SO_γ(f)`, as
+  Association gives `(g(α) + g(α + π))/2 = 1` for all `α`, hence `∫ φ dμG = 1`. The
+  exact identity of S11.1 (i) gives `∫ φ^EP dμG = ep(θ, 1; 1, 1) = 2` (`H⁰` and `H¹` of the
+  radial direction are one-dimensional, and the cochain operator of S11.1 acts on them
+  by `+1` and `-1`, the sign coming from the pullback by `dθ = −1`). On the Lefschetz
+  side, `K = U(1)`, `dθ = −1` on `𝔭`, so the measure of S11.1 is
+  `μ = det(1 − (−1)) dk = 2 dk`, and S11.1 (iii) gives each ray of `φ^EP` the orbital
+  integral `tr ξ = 1`; this agrees with (i), since `∫ φ^EP dμG = ∫ g^EP(α) dα / 2π` with
+  `g^EP = 2`. Here `ε = 1` (`ξ` and `θ_ξ` trivial) and `pq = 0`, so S11.7 gives
+  `φ = φ^EP / 2`, and each of the two rays has orbital integral `1/2 = 2^{-1} SO_γ(f)`, as
   S11.7 (c2) states; the stable sum `1` is not the individual value.
 
 ### WP12. Consumer bridges
@@ -4618,13 +4933,16 @@ each of them.
   `HarrisTemperedCohomologyVanishingStatement` (§5.4).
 - B12.5 `noncompactPlacePair_of_general` — `Bridge.ClozelRealPlace`, with the maps
   `Bridge.clozelNoncompactRepresentation` and `Bridge.clozelComplexGroupRepresentation`
-  of §1.5 in the same module. Inputs: D10.1, D11.1, S2.4, S2.5, S10.1, S10.4,
-  S11.1–S11.7, D3.1, D3.2, Library `Langlands.Shimura.ClozelRealPlace.NoncompactPlacePair`,
+  of §1.5 in the same module. Inputs: D10.1, D11.1, S2.4, S2.5, S10.1, S10.5′,
+  S11.1–S11.4, S11.7, D3.1, D3.2, Library
+  `Langlands.Shimura.ClozelRealPlace.NoncompactPlacePair`,
   `NoncompactRepresentation`, `ComplexGroupRepresentation`, `HasTrace`,
-  `IsAssociated`, `HasEllipticTwistedOrbitalIntegrals`, `OrbitMeasures` (§5.5).
+  `IsAssociated`, `HasEllipticTwistedOrbitalIntegrals`, `OrbitMeasures` (§5.5). S11.5,
+  S11.6 and S11.6′ are not inputs.
 - B12.6 `compactPlacePair_of_general` — `Bridge.ClozelRealPlace`. Inputs: D11.1, S10.1,
-  S11.1–S11.5, S11.7, B12.5 (the identifications of the twisted traces), Library
-  `Langlands.Shimura.ClozelRealPlace.CompactPlacePair` (§5.6).
+  S11.1–S11.4, S11.7, B12.5 (the identifications of the twisted traces), Library
+  `Langlands.Shimura.ClozelRealPlace.CompactPlacePair` (§5.6). S11.5, S11.6 and S11.6′
+  are not inputs.
 - B12.7 `harrisCommonBasicTraceExpansion_of_general` — `Bridge.HarrisSimilitude`. Inputs:
   S8.2 (in the form (a)–(c) with one choice of `π_j` and `a_j`), S8.6, S8.3, S8.4, S8.5,
   S9.1, S5.2, S5.5, S5.3′, S2.4, S2.5, S2.6, S1.9, S3.2, Library
@@ -5933,37 +6251,39 @@ measures with one common trace-form density `c`; (iv) is the vanishing at non-el
 norms and the stable invariance at elliptic norms used in Clozel 1991, Lemma 4.5,
 pp. 124–125. Existence of some associated pair and existence of some Euler–Poincaré
 function separately would not give these simultaneous conclusions; the bridge uses the
-specific witnesses of Clozel's §3.4.
+specific witnesses of S11.7, multiples of an Euler–Poincaré function of `U(n-1,1)` and
+of a Lefschetz function of `GL_n(ℂ)`, whose orbital integrals are explicit (S10.5′,
+S11.1; Clozel–Labesse 1999, §A.1).
 
-- *Witnesses*, for the given `μG`, `μU`: `f = N⁻¹ ∑_{ρ ∈ Π_ℝ} f_ρ`, the packet average of
-  the pseudo-coefficients of S10.4 for `μU` (trace `1`), and `φ = φ_{I^tr}`, the twisted
-  pseudo-coefficient of S11.5 for `μG` with the transfer intertwiner `I^tr` of S11.6 (for
-  `ξ` dual to the representation of highest weight `wt`); this is the pair of S11.7 for
-  `(p, q) = (n-1, 1)`, `θ = θ_{n-1,1}` (`noncompactInvolution n`). The
-  scalar relative to the exact Euler–Poincaré function is carried explicitly:
-  `φ = ep(θ, π_κ ⊗ ξ; I^tr, θ_ξ)⁻¹ φ^EP = ±2^{-n} φ^EP` (S11.4, S11.5). No further
-  rescaling is needed: the trace-`1` normalizations absorb the Haar measures, and the
-  matchings of `IsAssociated` hold for every `μG`, `μU` and every common density `c`
-  (S11.7 (b)). Both are bi-finite with compact support: `φ` lies in
-  `C_c^∞(GL_n(ℂ), U(n))` (S11.1), the pseudo-coefficients in `C_c^∞(U(n-1,1), K)`
-  (S10.4, compact centre `U(1)`, `K = harrisUnitaryK n Unit ()`).
+- *Witnesses*, for the given `μG`, `μU`: `f = ((-1)^{n-1} / n) f^EP`, with `f^EP` an
+  Euler–Poincaré function of S10.5′ for `U(n-1,1)`, `μU` and `ξ_U`
+  (`N = binom(n, n-1) = n`, `pq = n-1`), and `φ = ε (-1)^{n-1} 2^{-n} φ^EP`, with `φ^EP`
+  a Lefschetz function of S11.1 for `μG` and an extension `θ_ξ` of `ξ` (dual to the
+  representation of highest weight `wt`), and `ε = ±1` the sign of S11.7 (0) for
+  `θ_ξ`; this is the pair of S11.7 for `(p, q) = (n-1, 1)`, `θ = θ_{n-1,1}`
+  (`noncompactInvolution n`). The scalars are explicit; no intertwiner is normalized by
+  a transfer. No further rescaling is needed: the matchings of `IsAssociated` hold for
+  every `μG`, `μU` and every common density `c` (S11.7 (b)). Both are bi-finite with
+  compact support: `φ` lies in `C_c^∞(GL_n(ℂ), U(n))` (S11.1), `f^EP` in
+  `C_c^∞(U(n-1,1), K)` (S10.5′, compact centre `U(1)`, `K = harrisUnitaryK n Unit ()`).
 - *General results consumed.* (i) For `Π` and `A ≠ 0`: by S11.3, `Π ∘ θ ≅ Π` and
-  `A = c I_Π` with `c ≠ 0`, so by S11.5 (which rests on S11.1, valid for all admissible
-  `Π`) `tr(Π(φ) A) = c · ep(θ, Π ⊗ ξ; I_Π, θ_ξ) / ep(θ, π_κ ⊗ ξ; I^tr, θ_ξ)` (traces
-  exist by S2.5, `A` bounded). If `Π` does not have the infinitesimal character of weight
-  `wt`, this is `0` by Wigner's lemma (S10.1); if it does, `Π ≅ π_κ` by S11.2, tempered
-  and `θ`-stable, and both values of `ep` are `±2^n` (S11.4), so the trace is `±c ≠ 0`.
-  The consumer asks only for non-vanishing at `wt`, which the scalar
-  `ep(θ, π_κ ⊗ ξ; I^tr, θ_ξ)⁻¹ ≠ 0` preserves. Non-tempered unitary `Π` are covered by
-  S11.1 and S11.5, which hold for all admissible `Π`, and by S11.2, which excludes them
-  from the infinitesimal character `wt`. (ii) S11.7 (a): `tr P(f) = ((-1)^{pq} / N)
-  ep(𝔲, K; P ⊗ ξ_U)` for every admissible `P` of finite length, in particular every
-  unitary irreducible `P`, so `c = (-1)^{pq}/N` for every `μU`. (iii) S11.7 (b), (d),
-  (e), with the measures matched as in S11.7. (iv) S11.7 (c): (c1) is the vanishing at
-  non-elliptic norms, and (c2) gives one value `2^{-n} SO_γ(f)` at all stably
-  `θ`-conjugate `δ`, `δ'` for each common density `c`, which is
-  `HasEllipticTwistedOrbitalIntegrals`. All of S11.1–S11.7 are used for
-  `(p, q) = (n-1, 1)`.
+  `A = a I_Π` with `a ≠ 0`, so by S11.1 (i), valid for all admissible `Π`,
+  `tr(Π(φ) A) = ε (-1)^{n-1} 2^{-n} a · ep(θ, Π ⊗ ξ; I_Π, θ_ξ)` (traces exist by S2.5,
+  `A` bounded). If `Π` does not have the infinitesimal character of weight `wt`, this
+  is `0` by Wigner's lemma (S10.1); if it does, `Π ≅ π_κ` by S11.2, tempered and
+  `θ`-stable, and `ep(θ, π_κ ⊗ ξ; I_Π, θ_ξ) = ±2^n` (S11.4), so the trace is
+  `±a ≠ 0`. Non-tempered unitary `Π` are covered by S11.1 (i), which holds for all
+  admissible `Π`, and by S11.2, which excludes them from the infinitesimal character
+  `wt`. S11.5 is not needed: it says that `φ` is the twisted pseudo-coefficient
+  `φ_{I₀}` for the intertwiner `I₀ = ±I_{π_κ}` with
+  `ep(θ, π_κ ⊗ ξ; I₀, θ_ξ) = ε (-1)^{n-1} 2^n`. (ii) S11.7 (a):
+  `tr P(f) = ((-1)^{pq} / N) ep(𝔲, K; P ⊗ ξ_U)` for every admissible `P` of finite
+  length, in particular every unitary irreducible `P`, so `c = (-1)^{n-1}/n` for every
+  `μU`. (iii) S11.7 (b), (d), (e), with the measures matched as in S11.7. (iv) S11.7
+  (c): (c1) is the vanishing at non-elliptic norms, and (c2) gives one value
+  `2^{-n} SO_γ(f)` at all stably `θ`-conjugate `δ`, `δ'` for each common density `c`,
+  which is `HasEllipticTwistedOrbitalIntegrals`. S10.1, S10.5′, S11.1–S11.4 and S11.7
+  are used for `(p, q) = (n-1, 1)`; S11.6 and S11.6′ are not used.
 - *Bridge B12.5.* `noncompactPlacePair_of_general`, through
   `Bridge.clozelNoncompactRepresentation`, `Bridge.clozelComplexGroupRepresentation`
   (§1.5), the identification of `ClozelRealPlace.HasTrace action μ f A t` with the
@@ -5987,15 +6307,20 @@ must satisfy (i) and (iii) of 5.5 with this `f`.
   (`H⁰(𝔲, K; ρ ⊗ ξK) = Hom_{U(n)}(ℂ, ρ ⊗ ξK) ≠ 0` exactly for `ρ ≅ ξK^∨`; `ξ_U = ξK`,
   `N = 1`). The traces alone would not identify it with a given pseudo-coefficient (they
   do not determine the function, S11.7). S11.7 instead chooses exactly
-  `f = tr ξ_U / μU(U(n))` for `U = U(n)`, so its association (b) applies to the prescribed
-  `f` itself, with the witness below.
-- *Witness.* `φ = φ_{I^tr} = ep(θ, π_κ ⊗ ξ; I^tr, θ_ξ)⁻¹ φ^EP` for `μG` (S11.5, S11.6),
-  with no further constant; any other multiple of `φ^EP` violates `IsAssociated` with the
+  `f = tr ξ_U / μU(U(n))` for `U = U(n)` (there `N = 1` and `pq = 0`, so `f` is the
+  Euler–Poincaré function itself), so its association (b) applies to the prescribed `f`
+  itself, with the witness below.
+- *Witness.* `φ = ε 2^{-n} φ^EP` for `μG`, with `φ^EP` a Lefschetz function of S11.1 for
+  `μG` and an extension `θ_ξ`, and `ε = ±1` the sign of S11.7 (0) for `θ_ξ`; with no
+  further constant. Any other multiple of `φ^EP` violates `IsAssociated` with the
   prescribed `f` (for `n = 1` this is the check after S11.7: `φ = φ^EP / 2`).
-- *General results consumed*, for `(p, q) = (n, 0)`. (i) as in 5.5 for `compactInvolution n` (S11.1–S11.5,
-  S10.1): the twisted traces are `c` times `ep(θ, Π ⊗ ξ; I_Π, θ_ξ) / ep(θ, π_κ ⊗ ξ;
-  I^tr, θ_ξ)`, non-zero exactly at `π_κ`. (iii) S11.7 (b), (d), (e) for `U = U(n)`.
-  Source: Clozel 1991, Lemma 3.10, p. 118, with `N = 1`.
+- *General results consumed*, for `(p, q) = (n, 0)`. (i) as in 5.5 for
+  `compactInvolution n` (S11.1 (i), S11.2–S11.4, S10.1): the twisted traces are
+  `ε 2^{-n} a · ep(θ, Π ⊗ ξ; I_Π, θ_ξ)` for `A = a I_Π`, non-zero exactly at `π_κ`.
+  (iii) S11.7 (b), (d), (e) for `U = U(n)`. Source: S11.7, whose route uses the explicit
+  orbital integrals of S11.1 (ii), (iii) and of the character `tr ξ_U`; Clozel 1991,
+  Lemma 3.10, p. 118, with `N = 1`, is the association in Clozel's route, which is not
+  used.
 - *Bridge B12.6.* `compactPlacePair_of_general`, as in 5.5.
 
 ### 5.7 `HarrisCommonBasicTraceExpansionStatement`, the common basic trace expansion
@@ -6467,13 +6792,14 @@ the route could use it.
    setting (the real points of connected reductive groups, §1.7); rank one plays no
    role. The discrete series at the coefficient that the packet needs (S10.6) exist
    once `⁰G` has a compact Cartan subgroup, in any rank. Stated in general.
-7. *Twisted inputs of Clozel's descent* (S11.1–S11.7). Clozel 1991, §3, works with
-   `GL_n(ℂ)` and arbitrary real unitary groups `U(p,q)`; the rank-one group `U(n-1,1)`
-   enters only as the group at the distinguished place. The statements are made for
-   every signature `(p, q)`, as in the source, and specialized to the two signatures the
-   consumers use, `(n-1, 1)` and `(n, 0)`, in B12.5 and B12.6; the arguments of Clozel
-   1991, §3, and of Badulescu–Renard 2010 used in S11.1–S11.7 use no rank-one
-   property.
+7. *Twisted inputs of Clozel's descent* (S10.5′, S11.0–S11.7). Clozel 1991, §3, works
+   with `GL_n(ℂ)` and arbitrary real unitary groups `U(p,q)`; the rank-one group
+   `U(n-1,1)` enters only as the group at the distinguished place. The statements are
+   made for every signature `(p, q)`, as in the source, and specialized to the two
+   signatures the consumers use, `(n-1, 1)` and `(n, 0)`, in B12.5 and B12.6; the
+   arguments of Clozel 1991, §3, of Labesse 1991, of Clozel–Labesse 1999, §A.1, and of
+   Badulescu–Renard 2010 used in S10.5′ and S11.0–S11.7 use no rank-one property, and
+   S11.0, S10.5′ and the general statement of S11.1 are stated for the linear class.
 8. *Separation of regular orbital integrals* (WP14 and S13.4). The rank-one
    statements and their proofs precede the general proofs, in the order of
    D14.3. The Harris coefficient application uses the rank-one form of S13.4.
@@ -6657,7 +6983,30 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   proof with (3.13)–(3.14), pp. 111–113, (3.16),
   Propositions 3.6–3.7 and their proofs, pp. 113–116; §3.3, Lemmas 3.8–3.9,
   pp. 116–118; §3.4, (3.19), Lemma 3.10 and Corollary 3.11, pp. 118–119; §4.3, Lemma
-  4.5 and its proof, pp. 124–125; (4.15), pp. 125–126.
+  4.5 and its proof, pp. 124–125, with the sentence on twisted orbital integrals for
+  non-trivial `ξ_v`, p. 125; (4.15), pp. 125–126.
+- J.-P. Labesse, *Pseudo-coefficients très cuspidaux et K-théorie*, Math. Ann. 291
+  (1991), 607–616, `labesse-1991-pseudo-coefficients-tres-cuspidaux` (SHA-256
+  `dd9de6d6e201eba79be88239c926c698a815a3a1a4712f3308437b153fc7926a`) (PDF page =
+  printed page − 606): the class of groups, p. 607, and §1, p. 608; Proposition 1,
+  p. 609; §3, Arthur's multipliers, p. 610, and Propositions 4 and 5, p. 611;
+  Proposition 6, p. 611; §6, Proposition 11, p. 614; §7, Proposition 12 and its proof,
+  pp. 615–616 — for S10.5′, S11.0 and S11.1.
+- L. Clozel and J.-P. Labesse, *Changement de base pour les représentations
+  cohomologiques de certains groupes unitaires*, Appendice A of J.-P. Labesse,
+  *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999), 119–133,
+  `clozel-labesse-1999-appendix-a-unitary-base-change` (SHA-256
+  `3e5ba5854fd694b2344043845c5aa7bb7e9a5c6af1234fe38c4c30968e3de3e5`) (PDF page =
+  printed page − 117): presentation, p. 119; §A.1, Euler–Poincaré and Lefschetz
+  functions, p. 120; Théorème A.1.1 and its proof, pp. 121–122; Corollaire A.1.2 and
+  the remark after it, p. 123 — for S10.5′, S11.1 and S11.7.
+- J. Arthur, *An introduction to the trace formula*, in *Harmonic Analysis, the Trace
+  Formula, and Shimura Varieties*, Clay Math. Proc. 4 (2005), the article beginning on
+  p. 1,
+  `arthur-ellwood-kottwitz-2005-harmonic-analysis-shimura` (SHA-256
+  `88ba9a23fa62e2f62f14af7a5a2a8ffb062be29fc4590bf39c60c173add0a8a7`): §20,
+  pp. 118–119, with Theorem 20.4, p. 119, the statement of the multiplier theorem quoted
+  from Arthur 1983, Theorem 4.2 — for S11.0.
 - L. Clozel, *Changement de base pour les représentations tempérées des groupes
   réductifs réels*, Ann. Sci. ÉNS (4) 15 (1982), 45–115,
   `clozel-1982-changement-base-temperees-reels` (SHA-256 `6d138d17889eb39fd8f5fbdd37f08d6dd58c8cfd36780711a68b37de613810f4`) (PDF page =
@@ -6728,12 +7077,17 @@ Sources needed and not readable in the shared literature (**missing**):
   II*, unpublished notes, Proposition 6.6.7 — the reference of Clozel–Delorme 1990,
   §5.2; Vogan 1981, Proposition 6.6.7 replaces it.
 - J. Arthur, *A Paley–Wiener theorem for real reductive groups*, Acta Math. 150 (1983)
-  (reference [2] of Clozel 1991): the multipliers used in the proof of Proposition 3.7 —
-  for S11.1.
+  (reference [2] of Clozel 1991 and [A1] of Labesse 1991), Theorem III.4.2, and P.
+  Delorme, *Multipliers for the convolution algebra of left and right K-finite compactly
+  supported smooth functions on a semisimple Lie group*, Invent. Math. 75 (1984)
+  (reference [D] of Labesse 1991): the multiplier theorem. Its statement for functions
+  is quoted in Arthur 2005, Theorem 20.4, and in Labesse 1991, p. 610; the clauses of
+  S11.0 that neither quotation states are marked there.
 - A. Bouaziz, *Relèvement des caractères d'un groupe endoscopique pour le changement de
   base C/R*, Astérisque 171–172 (1989), 163–194 (reference [7] of Clozel 1991): the
   character identities of real base change for every tempered packet and the
-  normalization of the transfer intertwiner — for S11.6.
+  normalization of the transfer intertwiner — for S11.6 only, which B12.5 and B12.6 do
+  not use.
 - Harish-Chandra, *Harmonic analysis on real reductive groups I*, J. Funct. Anal. 19
   (1975), 104–204: characters and Schwartz spaces for reductive groups of
   Harish-Chandra's class — for S13.2 beyond the connected semisimple case.
@@ -6744,4 +7098,5 @@ Sources needed and not readable in the shared literature (**missing**):
   1041 (1984), 1–49 (reference [A-2] of Bouaziz 1994), Theorem 1.1.1 — for S14.9.
 - D. Shelstad's transfer and character results for real groups, as cited by Clozel 1991,
   §3.4 ([33]–[35] there): existence of associated functions and determination of stable
-  orbital integrals by stable tempered characters — for S11.7 (b).
+  orbital integrals by stable tempered characters — for Clozel's proof of Lemma 3.10,
+  which the route of S11.7 does not use; no item of the note needs them.
