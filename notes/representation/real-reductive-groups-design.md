@@ -4292,8 +4292,9 @@ on `G` and on `G⁰` agree.
   `μ_F ≠ 0` for trivial `F`, but `diag(1, −1, −1) ∈ K` is regular with a split centralizer,
   so Assumption 2.1 fails and Proposition 3.3 does not apply there.
   Source: as stated in (i)–(iii).
-- S10.5″ `RegularizedMeasureOrbitalStatement` (scope of S10.5′, with an elliptic regular
-  element): let `φ` be a continuous, `K`-finite class function on `K`, `dk` the Haar
+- S10.5″ `RegularizedMeasureOrbitalStatement` (scope: `R.IsConnectedRealPoints`, `G`
+  connected as a topological space, `⁰G = G`, and an elliptic regular element, that is, a
+  compact Cartan subgroup): let `φ` be a continuous, `K`-finite class function on `K`, `dk` the Haar
   measure of `K` of mass one, `μ` a Haar measure on `G`, and `f` smooth, compactly
   supported and bi-`K`-finite with the traces of `φ dk` on all admissible representations
   of finite length. Then `O_γ(f) = 0` at every regular `γ` that is not elliptic regular,
@@ -4310,10 +4311,20 @@ on `G` and on `G⁰` agree.
   Proposition 3.3 and their proofs; Labesse 1991, Proposition 4; Arthur 1983,
   Theorems III.4.1 (p. 85) and III.4.2 (pp. 86–88). Derived: Assumption 2.1 at every
   regular point of the connected group `K` from the compact Cartan subgroup;
-  `J^G / J^K = det(1 − Ad | 𝔭)`; and the passage from `φ dk` to `f`: for an Arthur
-  multiplier `α`, `f_α` and `(φ dk)_α` have the same traces, hence the same regular
-  orbital integrals (density theorem, as in Lemma 3.2), and `α → δ` gives
-  `O(f) = O(φ dk)`.
+  `J^G / J^K = det(1 − Ad | 𝔭)`; and the passage from `φ dk` to `f`, which does not use
+  the orbital integrals of `φ dk`: for Arthur multipliers `α_ε → δ`, `f_{α_ε}` and
+  `(φ dk)_{α_ε}` have the same traces, hence the same regular orbital integrals (density
+  theorem, as in Lemma 3.2), and supports in a fixed compact set (Arthur 1983,
+  Corollary 4.3, p. 88; the proof of Labesse's Proposition 4 with Theorem III.4.1). They
+  are integrated against `ϕ₀ ψ`, with `ϕ₀` smooth, invariant and supported near a strongly
+  regular orbit and `ψ` a cutoff, by the two integration formulas of the proof of
+  Theorem 2.2 (pp. 109–110). Letting `ε → 0` (`f_{α_ε} → f` in `C_c^∞(G)` by
+  Theorem III.4.1, `(φ dk)_{α_ε} → φ dk` as distributions by the argument of the proof of
+  Lemma 3.2) gives `∫_V D^G(tδ) b(t) O_{tδ}(f) dt = ∫_K φ ϕ₀ ψ dk` for all `b`, with the
+  Haar Jacobian `D^G(tδ) = |det(1 − Ad(tδ) | 𝔤 / 𝔦_δ)|` (positive at strongly regular
+  points, and equal to `J^G(tδ)` on the compact locus), hence the values at strongly
+  regular points (`O_δ(f) = 0` when `δ` has no conjugate in `K`), and at all regular
+  points by continuity.
 - S10.6 `DiscreteSeriesAtCoefficientStatement` (scope *inner type*): suppose `⁰G` has a
   compact Cartan subgroup, and let `ξ` be an irreducible finite-dimensional
   representation of `G` with central character `ω_ξ` on `Z(G)`. Then some discrete
@@ -4426,12 +4437,17 @@ signature `p + q = n`, `K = U(n)` (stable under `θ`), and the unitary group
 `U = U(p,q)` of `σ_{p,q}` (D3.2). They are stated for every signature because the cited
 arguments are: Clozel 1991, §3.3, pp. 116–118, starts from an arbitrary real unitary
 group `U(ℝ) ≅ U(p,q)`, and §3.4, pp. 118–119, keeps that scope; a fixed signature makes
-no step easier. The consumers use `(p, q) = (n-1, 1)`, which is
+no step easier. The Lean statements of S11.2, S11.4 and S11.5 take `σ(X) = J X* J` for
+every Hermitian `J` such that `σ` is an involution, so `J² = 1` and `J = u J_{p,q} u*` with `u`
+unitary; these are the `σ_{p,q}` and their unitary conjugates. S11.3 is stated for every
+real-linear algebra involution `σ` of `M_n(ℂ)` (for instance the transpose), since its argument
+uses only Schur's lemma and `θ² = 1`. The consumers use `(p, q) = (n-1, 1)`, which is
 `ClozelRealPlace.noncompactInvolution n`, and `(p, q) = (n, 0)`, which is
 `compactInvolution n` (B12.5, B12.6). Since `θ_{p,q}` is, up to an inner automorphism of
 `GL_n(ℂ)`, the conjugation with respect to `U(n)`, and inner automorphisms act trivially
 on the cohomology (Clozel 1991, p. 111), S11.1–S11.5 have the same form for every
-`(p, q)`. Throughout, `κ` is strictly decreasing, `wt = baseChangeWeight κ =
+`(p, q)`. Throughout, `κ` is strictly decreasing (S11.7 holds, and its Lean statement is
+made, for every highest weight `κ` of a finite-dimensional representation), `wt = baseChangeWeight κ =
 (-w₀κ, κ)`, `ξ` is the irreducible finite-dimensional representation of `GL_n(ℂ)` (of
 `𝔤𝔩_n × 𝔤𝔩_n`) dual to the one of highest weight `wt`, with an extension `θ_ξ` to
 `G ⋊ ⟨θ⟩` (its highest weight is `θ`-stable), and `ξ_U` is the representation of `U` of
@@ -4744,11 +4760,22 @@ computation before it, p. 117).
   `1 − Ad(t ⋊ θ)` on `𝔤`, which is semisimple with kernel `𝔱` at regular `t`. Route:
   the map is a submersion at regular points with Jacobian `D(t)` (the differential of
   `(x, t) ↦ x⁻¹ t θ(x)` at `(1, t)` is `(X, H) ↦ (Ad(t ⋊ θ) − 1) X + H` in the chart
-  `y ↦ y t`), with finite fibres of cardinality `w(t)` over its image, which is open;
-  the change of variables formula on the covering gives the identity. For `θ = 1` this
-  is the part of Harish-Chandra's integration formula at a compact Cartan subgroup
-  (S13.10 is its unitary form, for stable classes); for the twisted case, Clozel–Labesse
-  1999, p. 121, uses it without proof, and no available source prints it.
+  `y ↦ y t`), with finite fibres of cardinality `w(t)` over its image `Ω`, which is open.
+  The map is proper as a map to `Ω`, not to `G`: over a compact `Q ⊂ Ω` the norms `N(tδ₀)`
+  have characteristic polynomials in the compact set of those of the norms of `Q`, all
+  separable, so the parameters `t` lie in a compact set with regular norms, and S11.1′
+  applies. The change of variables formula on the covering gives the identity. For `θ = 1`
+  this is the part of Harish-Chandra's integration formula at a compact Cartan subgroup
+  (S13.10 is its unitary form, for stable classes). Source: Waldspurger, *La formule des
+  traces locale tordue*, arXiv:1205.1100v2, §4.1, pp. 102–103, prints the twisted Weyl
+  integration formula over local fields of characteristic zero (§1.1, p. 3). With
+  `F = ℝ`, on `GL_n(ℂ)` the action `z ↦ 1/z̄` of `θ` on the torus `T_W ≅ (ℂ^×)^n`
+  centralizing `T` makes `T_W/(1 − θ)T_W` represented by `T δ₀`, and `w(t)` is Waldspurger's
+  `|W^G(T̃)|` at strongly regular points; on `K` the restriction `y ↦ J y J` of `θ` acts
+  trivially on `T`, and right translation by `J` turns twisted conjugation into
+  conjugation, giving Weyl's formula on `U(n)`. Clozel–Labesse 1999, p. 121, uses the
+  change of variables, with normal Jacobian `det(1 − k ⋊ θ | 𝔤/𝔨)`, in the Lefschetz
+  computation.
   S11.1‴: if `k, k' ∈ K` and `k' = x⁻¹ k θ(x)` with `x ∈ G`, then `k' = y⁻¹ k θ(y)` with
   `y ∈ K`. Route: write `x = y exp(X)`, `y ∈ K`, `X ∈ 𝔭`, and `k₁ = y⁻¹ k θ(y) ∈ K`, so
   `exp(−X) k₁ exp(dθ X) = k'`. The Cartan involution fixes `k₁`, `k'` and commutes with
@@ -4757,11 +4784,16 @@ computation before it, p. 117).
   `Ad(k₁) dθ X = X`; then `exp(−X) k₁ exp(dθ X) = k₁`, so `k' = k₁`. Source:
   Clozel–Labesse 1999, p. 121, states it for the twisted classes it uses.
   Inputs: D1.1, D3.2, `Langlands.Shimura.ClozelRealPlace` definitions.
-- S11.2 `ComplexRegularUnitaryStatement`: every unitary irreducible representation `Π`
-  of `GL_n(ℂ)` with the infinitesimal character of highest weight `wt`
-  (`HasInfinitesimalCharacterOfWeight`) is tempered and is isomorphic to the unique such
-  tempered representation `π_κ`, unitarily induced from a unitary character of the
-  diagonal torus; and `π_κ ∘ θ ≅ π_κ` for every `θ = θ_{p,q}`.
+- S11.2 `ComplexRegularUnitaryStatement`: (1) some unitary irreducible representation
+  `π_κ` of `GL_n(ℂ)` has the infinitesimal character of highest weight `wt`
+  (`HasInfinitesimalCharacterOfWeight`); (2) any two such representations are unitarily
+  equivalent; (3) `Π ∘ θ ≅ Π`, by a unitary operator, for every such `Π` and every
+  `θ(g) = σ(g)⁻¹` with `σ(X) = J X* J` as above. The Lean statement consists of (1)–(3).
+  The derivation also shows that `π_κ` is tempered and unitarily induced from a unitary
+  character of the diagonal torus (Clozel 1991, (3.3)–(3.5), p. 109). These two facts are a
+  description of `π_κ` that the Lean statement does not contain, and no item of WP11 uses
+  them. §5.5 and §5.6 use (2), and the vanishing in S11.4 covers every unitary irreducible
+  representation without the infinitesimal character of `wt`.
   Inputs: D7.1, S6.4, S2.4. Source: Badulescu–Renard 2010, §7.1, (7.1)–(7.3), and
   Theorem 7.2, pp. 1129–1130 (Tadić's classification: every unitary irreducible is a
   product of representations `u(δ, k)` and `π(δ, k; α)`, `α ∈ ]0, 1/2[`, with the
@@ -4773,28 +4805,61 @@ computation before it, p. 117).
   (`κ` strictly decreasing, plus `ρ`); so `Π = δ₁ × ⋯ × δ_n` with unitary `δ_i`, and
   integrality forces `δ_i = γ(x_i, -x_i)` with the `x_i` read off from the infinitesimal
   character. The weight `wt` is fixed by `θ`, so `Π ∘ θ` has the same infinitesimal
-  character and is `≅ Π`.
-- S11.3 `TwistedIntertwinerScalarStatement`: for a unitary topologically irreducible
-  `Π` of `GL_n(ℂ)`, every bounded `A` with `A Π(g) = Π(θ g) A` is `0` unless `Π ∘ θ ≅ Π`,
-  and then `A = c I_Π` with `c ∈ ℂ` and a fixed `I_Π` with `I_Π² = 1`. Inputs: D4.1, S2.3.
-  Source: Wallach 1988, 0.5.2–0.5.3, pp. 10–11 (Dixmier's form of Schur's lemma, applied
-  to `I_Π⁻¹ A` on the irreducible Harish-Chandra module, `θ(U(n)) = U(n)`); `I_Π²`
-  intertwines `Π` with itself, hence is a scalar, which is normalized to `1`.
-- S11.4 `TwistedEulerPoincareValueStatement`: for every intertwiner `I` of `π_κ` with
-  `π_κ ∘ θ` with `I² = 1`, `ep(θ, π_κ ⊗ ξ; I, θ_ξ) = ±2^n`; and
-  `ep(θ, ρ ⊗ ξ; I_ρ, θ_ξ) = 0` for every tempered `θ`-stable irreducible `ρ ≇ π_κ`.
+  character and is `≅ Π`. The complexified differential of `θ` is
+  `(A, B) ↦ (-J Bᵀ J, -J̄ Aᵀ J̄)` on `𝔤𝔩_n(ℂ) × 𝔤𝔩_n(ℂ)` (real embedding `X ↦ (X, X̄)`),
+  which exchanges the factors and applies the Chevalley involution and an inner
+  automorphism, so `-w₀` applied to the exchanged weights gives back `wt`.
+- S11.3 `TwistedIntertwinerScalarStatement` (scope: every real-linear algebra involution
+  `σ` of `M_n(ℂ)` and `θ(g) = σ(g)⁻¹`, wider than the signature scope above): for a
+  unitary topologically irreducible `Π` of `GL_n(ℂ)` with a non-zero bounded `A` such that
+  `A Π(g) = Π(θ g) A`, there is a bounded `I_Π` with `I_Π Π(g) = Π(θ g) I_Π` and
+  `I_Π² = 1`, and every bounded `A` with `A Π(g) = Π(θ g) A` is `c I_Π` with `c ∈ ℂ`.
+  Inputs: D4.1, S2.3. Source: Wallach 1988, 1.2.1, pp. 20–21 (Schur's lemma for
+  irreducible unitary representations). Applied to `A*A` and `AA*` it makes `A` a positive
+  multiple of a unitary `U`. Since `θ² = 1`, `U²` intertwines `Π` with itself and is a scalar
+  of modulus `1`, and its inverse square root gives `I_Π`. For every `A`, `I_Π A` commutes
+  with `Π`, so `A = c I_Π`. Clozel 1991, §3.2, p. 110, uses the operator `I_θ` for the
+  conjugation with respect to a real unitary group. Wallach 1988, 0.5.2–0.5.3, p. 11
+  (Dixmier's lemma), gives the same on the Harish-Chandra module when `θ(U(n)) = U(n)`.
+- S11.4 `TwistedEulerPoincareValueStatement`: for every unitary irreducible `Π` of
+  `GL_n(ℂ)` (through a Hilbert representation isomorphic to it, with its Harish-Chandra
+  module) and every intertwiner `I` of `Π` with `Π ∘ θ` with `I² = 1`,
+  `ep(θ, Π ⊗ ξ; I, θ_ξ) = ±2^n` if `Π` has the infinitesimal character of highest weight
+  `wt` (so `Π ≅ π_κ` by S11.2), and `ep(θ, Π ⊗ ξ; I, θ_ξ) = 0` otherwise. The vanishing
+  holds for all unitary irreducible representations, not only for the tempered ones.
   Inputs: D10.1, S10.1, S11.2. Source: Clozel 1991, Proposition 3.5 with (3.10)–(3.12)
-  and its proof, pp. 110–113 (`π_κ = A_𝔟(λ)` by (3.13); for the cohomology of
+  and its proof, pp. 110–113 (for the cohomology of
   `(𝔤/𝔷, K)`, `𝔷` the split centre, the value is `ε 2^{n-1}`, and the Künneth factor
   `ℂ ⊕ ℂ[-1]` of `𝔷`, on which the cochain operator of S11.1 acts by `+1` and `-1`
-  because `dθ = −1` on `𝔷`, multiplies it by `2`), and
-  (3.17), p. 114 (a tempered `ρ` with non-zero cohomology is some `A_𝔟(λ')`, and Wigner's
-  lemma forces `λ' = λ`).
-- S11.5 `TwistedPseudoCoefficientStatement`: for every Haar measure `μG` and every `I` as
-  in S11.4, `φ_I = ep(θ, π_κ ⊗ ξ; I, θ_ξ)⁻¹ φ^EP`, with `φ^EP` of S11.1 for `μG`, is a
-  twisted pseudo-coefficient of `(π_κ, I)`: `tr(π_κ(φ_I) I) = 1`, and `tr(ρ(φ_I) I_ρ) = 0`
-  for every tempered `θ`-stable irreducible `ρ ≇ π_κ`; for every `θ`-stable admissible
-  `ρ` of finite length, `tr(ρ(φ_I) I_ρ) = ep(θ, ρ ⊗ ξ; I_ρ, θ_ξ) / ep(θ, π_κ ⊗ ξ; I, θ_ξ)`.
+  because `dθ = −1` on `𝔷`, multiplies it by `2`). The value follows from (3.13)–(3.15),
+  pp. 112–113, with Clozel's `ξ` taken to be the coefficient whose dual has highest weight
+  `wt`. For `𝔮 = 𝔟₀ × ᵗ𝔟₀` (p. 111) the highest line `H⁰(𝔫, ξ^∨)` is the character
+  `λ_k(z) = (z̄/z)^{κ(n-1-k)}`. Then `χ = λ ρ(𝔫)` has `χ_k(z) = z^{x_k} z̄^{-x_k}`,
+  `x_k = -κ(n-1-k) + (n-1)/2 - k`, and `Ind χ` has the infinitesimal character of `wt`.
+  So `Π ≅ Ind χ ≅ A_𝔮(λ)` by S11.2 and (3.13), and (3.14)–(3.15) with the sign computation
+  on p. 113 give `ε (-1)^R 2^n`. The pair `(m_ι, m_ῑ)` printed in (3.6)–(3.7) for these
+  characters is `wt`, the highest weight of `ξ^∨`, not of `ξ`. For `n = 1`, `κ(0) = 1` it is
+  the character `z̄/z = π_κ`, whose tensor product with `π_κ` has no cohomology. The
+  vanishing follows from Borel–Wallach 2000, I.4.1–4.2, p. 15:
+  `H^q(𝔤, 𝔨; ξ ⊗ Π_K) = 0` when the infinitesimal character of `Π` differs from the one of
+  `ξ^∨`, which has highest weight `wt`. Wallach 1988, 3.4.10–3.4.11, pp. 85–86, makes `Π`
+  admissible with irreducible Harish-Chandra module, and Dixmier's lemma (0.5.2, p. 11)
+  gives it an infinitesimal character. Clozel's tempered vanishing (3.17), p. 114 (a tempered
+  `ρ` with non-zero cohomology is some `A_𝔟(λ')`, and Wigner's lemma forces `λ' = λ`) is
+  the special case of tempered `ρ`.
+- S11.5 `TwistedPseudoCoefficientStatement`: for every Haar measure `μG`, every function
+  `φ` on `GL_n(ℂ)` with the Lefschetz identity `tr(ρ(φ) I_ρ) = ep(θ, ρ ⊗ ξ; I_ρ, θ_ξ)` for
+  all admissible `ρ` of finite length (for instance `φ^EP` of S11.1 for `μG`) and every `I`
+  as in S11.4, the function `φ_I = ep(θ, π_κ ⊗ ξ; I, θ_ξ)⁻¹ φ` satisfies
+  `tr(π_κ(φ_I) I) = 1` and `tr(ρ(φ_I) I_ρ) = 0` for every unitary irreducible `ρ` without
+  the infinitesimal character of `wt` and every `I_ρ` with `I_ρ² = 1`. For every
+  `θ`-stable admissible `ρ` of finite length,
+  `tr(ρ(φ_I) I_ρ) = ep(θ, ρ ⊗ ξ; I_ρ, θ_ξ) / ep(θ, π_κ ⊗ ξ; I, θ_ξ)`. For an arbitrary
+  such `φ` this is a statement about traces only: changing `φ` on a Haar-null set changes
+  no trace, so the identity does not make `φ` smooth. When `φ` is smooth, compactly
+  supported and bi-`K`-finite, as `φ^EP` of S11.1 is, `φ_I` is a twisted pseudo-coefficient
+  of `(π_κ, I)` in the sense of Clozel 1991, (3.16), p. 113. Its vanishing then holds on all
+  unitary irreducibles other than `π_κ`, not only on the tempered ones.
   For a fixed witness `φ^EP`, `φ_{-I} = -φ_I`. The normalized twisted traces
   `tr(ρ(φ_I) I_ρ)`, each formed with the Haar measure `μG` for which `φ_I` is built, are
   the quotients of `ep` values above. Hence they do not depend on `θ_ξ`, because both
@@ -4907,12 +4972,32 @@ computation before it, p. 117).
   `θ`-regular `δ` whose norm is not elliptic; (c2) at a `θ`-regular `δ` with elliptic
   norm `γ = Nδ`, `O_{δ'θ}(φ)` takes the same value at every `δ'` in the stable
   `θ`-class of `δ`, and this value is `2^{-n} SO_{δθ}(φ) = 2^{-n} SO_γ(f)`;
-  (d) (4.15)(ii): the twisted orbital integrals of `φ` vanish at `θ`-regular `δ` whose
-  norm does not come from `U` (Clozel 1991, (4.15), p. 125, and p. 126: "(ii) est
-  automatiquement vérifié si les fonctions `φ_v`, pour `v | ∞`, sont des fonctions
-  d'Euler-Poincaré tordues");
+  (d) the individual form of (4.15)(ii): the twisted orbital integrals of `φ` vanish at
+  `θ`-regular `δ` whose norm does not come from `U` (Clozel 1991, (4.15)(ii), p. 125, asks
+  for the vanishing of the stable twisted orbital integrals there, and p. 126 says: "(ii)
+  est automatiquement vérifié si les fonctions `φ_v`, pour `v | ∞`, sont des fonctions
+  d'Euler-Poincaré tordues"; the individual vanishing comes from S11.1 (ii));
   (e) the orbital integrals of `f` and twisted orbital integrals of `φ` at regular points
   converge absolutely.
+  *Lean form.* The Lean statement takes `J = signatureMatrix n p` and the consumer
+  vocabulary (`OrbitMeasures`, `UnitaryStableClass`, `TwistedStableClass`, `IsAssociated`,
+  `HasEllipticTwistedOrbitalIntegrals`). It assumes of `φ^EP` and `f^EP` only that they
+  are continuous with compact support and have the orbital integrals (ii), (iii) of S11.1
+  and of S10.5′ (hypotheses (L-ii), (L-iii), (E-ii), (E-iii)). Its conclusions are (0)
+  in the form `tr(ξ(δ) θ_ξ) = ε tr ξ_U(γ)` at the `δ` whose norm is conjugate in
+  `GL_n(ℂ)` to a point `γ ∈ U`, which needs no holomorphic extension of `ξ_U`; then (b)
+  with (d) and (e) as `IsAssociated`, (c1) with the first part of (c2) as
+  `HasEllipticTwistedOrbitalIntegrals`, and the value `2^{-n} SO_{δθ}(φ)` of (c2). The
+  form of (0) above for every `δ` is not part of it: for `p = n = 2` and `δ` with rows
+  `(0, 2)` and `(1, 0)`, `Nδ = diag(2, 1/2)` is conjugate to no point of `U(2)`. The
+  orbital integrals use only that restricted form, since a regular elliptic norm is
+  conjugate to a point of `U`. It holds for every `κ`. Clause (a) is not part of it: (a)
+  is (i) of S10.5′ multiplied by the constant `(-1)^{pq}/N`, and §5.5 takes it from
+  S10.5′. Nor is any trace of `φ`: the hypotheses on `φ^EP` concern orbital integrals
+  only, and the identification of `φ` with the twisted pseudo-coefficient of S11.5 (*The
+  scalar* below) needs a witness `φ^EP` of S11.1, smooth, compactly supported,
+  bi-`K`-finite and with the Lefschetz identity (i). §5.5 takes the trace clause from
+  S11.1 (i) and S11.4.
   Inputs: D10.1, D11.1, S10.5′, S11.1. Route, clause by clause.
   (0) As a representation of the real group `GL_n(ℂ)`, `ξ` is the dual of the
   representation of highest weight `wt = (-w₀κ, κ)` (the first factor of
@@ -4922,10 +5007,13 @@ computation before it, p. 117).
   operator `T(v ⊗ w) = w ⊗ v` satisfies `T ξ(g) T⁻¹ = ξ(θ g)` and `T² = 1`, so
   `θ_ξ = ε T` with `ε = ±1` (Schur: `θ_ξ` is unique up to a scalar, and `θ_ξ² = 1`).
   For operators `X`, `Y` on `V`, `tr((X ⊗ Y) ∘ T) = tr(XY)`, hence
-  `tr(ξ(δ) θ_ξ) = ε tr(ξ_U(δ) ξ_U(θ δ)) = ε tr ξ_U(δ θ(δ))`. This elementary computation
-  is the sentence of Clozel 1991, p. 125: for non-trivial `ξ_v` the twisted orbital
-  integrals of `φ_v` at `η` of regular elliptic norm are, up to sign, the character of
-  the rational representation of `U(F_v)` into which `ξ_v` descends, at `N(η)`.
+  `tr(ξ(δ) θ_ξ) = ε tr(ξ_U(δ) ξ_U(θ δ)) = ε tr ξ_U(δ θ(δ))`. For the flip extension of
+  `E ⊗ E` this identity is printed in Clozel–Labesse 2011, §5, pp. 113–114
+  (`trace F(δ) = trace E(γ)` with `γ = N g`). Combined with S11.1 (iii), it gives the
+  sentence of Clozel 1991, p. 125, an application to elliptic orbital integrals: for
+  non-trivial `ξ_v` the twisted orbital integrals of `φ_v` at `η` of regular elliptic
+  norm are, up to sign, the character of the rational representation of `U(F_v)` into
+  which `ξ_v` descends, at `N(η)`.
   (a) is (i) of S10.5′ multiplied by `(-1)^{pq} / N`. For `U = U(n)` it is Schur
   orthogonality (Knapp 1986, §I.5, pp. 14–23):
   `tr ρ(f) = μU(U(n))⁻¹ ∫ tr ξ_U(u) tr ρ(u) dμU(u)` is `1` for `ρ ≅ ξ_U^∨` and `0` for
@@ -5035,10 +5123,12 @@ each of them.
   S11.1–S11.4, S11.7, D3.1, D3.2, Library
   `Langlands.Shimura.ClozelRealPlace.NoncompactPlacePair`,
   `NoncompactRepresentation`, `ComplexGroupRepresentation`, `HasTrace`,
-  `IsAssociated`, `HasEllipticTwistedOrbitalIntegrals`, `OrbitMeasures` (§5.5). S11.5,
-  S11.6 and S11.6′ are not inputs.
+  `IsAssociated`, `HasEllipticTwistedOrbitalIntegrals`, `OrbitMeasures` (§5.5), and the
+  bridge identifications (B1)–(B6) of §5.5, which the bridge proves. S11.5, S11.6 and
+  S11.6′ are not inputs.
 - B12.6 `compactPlacePair_of_general` — `Bridge.ClozelRealPlace`. Inputs: D11.1, S10.1,
-  S11.1–S11.4, S11.7, B12.5 (the identifications of the twisted traces), Library
+  S11.1–S11.4, S11.7, B12.5 (the identifications of the twisted traces), the bridge
+  identifications (B1)–(B3), (B5), (B6) of §5.5 for `compactInvolution n`, Library
   `Langlands.Shimura.ClozelRealPlace.CompactPlacePair` (§5.6). S11.5, S11.6 and S11.6′
   are not inputs.
 - B12.7 `harrisCommonBasicTraceExpansion_of_general` — `Bridge.HarrisSimilitude`. Inputs:
@@ -6370,13 +6460,15 @@ S11.1; Clozel–Labesse 1999, §A.1).
   `A = a I_Π` with `a ≠ 0`, so by S11.1 (i), valid for all admissible `Π`,
   `tr(Π(φ) A) = ε (-1)^{n-1} 2^{-n} a · ep(θ, Π ⊗ ξ; I_Π, θ_ξ)` (traces exist by S2.5,
   `A` bounded). If `Π` does not have the infinitesimal character of weight `wt`, this
-  is `0` by Wigner's lemma (S10.1); if it does, `Π ≅ π_κ` by S11.2, tempered and
-  `θ`-stable, and `ep(θ, π_κ ⊗ ξ; I_Π, θ_ξ) = ±2^n` (S11.4), so the trace is
-  `±a ≠ 0`. Non-tempered unitary `Π` are covered by S11.1 (i), which holds for all
-  admissible `Π`, and by S11.2, which excludes them from the infinitesimal character
-  `wt`. S11.5 is not needed: it says that `φ` is the twisted pseudo-coefficient
+  is `0` by S11.4 (second case, the vanishing for every unitary irreducible `Π`; Wigner's
+  lemma, S10.1); if it does, `Π ≅ π_κ` by S11.2 (2), `θ`-stable by S11.2 (3), and
+  `ep(θ, π_κ ⊗ ξ; I_Π, θ_ξ) = ±2^n` (S11.4), so the trace is `±a ≠ 0`. Non-tempered
+  unitary `Π` need no separate argument: S11.1 (i) holds for all admissible `Π`, and
+  S11.4 covers every unitary irreducible `Π`. The temperedness of `π_κ` is not used.
+  S11.5 is not needed: it says that `φ` is the twisted pseudo-coefficient
   `φ_{I₀}` for the intertwiner `I₀ = ±I_{π_κ}` with
-  `ep(θ, π_κ ⊗ ξ; I₀, θ_ξ) = ε (-1)^{n-1} 2^n`. (ii) S11.7 (a):
+  `ep(θ, π_κ ⊗ ξ; I₀, θ_ξ) = ε (-1)^{n-1} 2^n`. (ii) S11.7 (a), which is S10.5′ (i)
+  multiplied by `(-1)^{pq} / N`:
   `tr P(f) = ((-1)^{pq} / N) ep(𝔲, K; P ⊗ ξ_U)` for every admissible `P` of finite
   length, in particular every unitary irreducible `P`, so `c = (-1)^{n-1}/n` for every
   `μU`. (iii) S11.7 (b), (d), (e), with the measures matched as in S11.7. (iv) S11.7
@@ -6391,7 +6483,35 @@ S11.1; Clozel–Labesse 1999, §A.1).
   character of S2.4, of `NoncompactRepresentation.eulerPoincare` with
   `ep(𝔲, K; P ⊗ ξ_U)` of D10.1 (`ξ_U = (ξK, ξ)` of the consumer), of `IsTestFunction`,
   `IsBiFinite` with smooth compactly supported bi-`K`-finite functions, and of the
-  Library's `OrbitMeasures` with corresponding measures (S11.7).
+  Library's `OrbitMeasures` with corresponding measures (S11.7). The Lean statements
+  S11.1–S11.4 and S11.7 are formulated on the Library's `RealReductiveGroup` structures
+  and Harish-Chandra modules. The bridge supplies the following identifications, which
+  are not stated as separate items:
+  (B1) a structure `R : RealReductiveGroup (MatrixAlgebra n) (ComplexGroup n)` with
+  `toUnits = id` and `dagger = compactInvolution n` (so `K = U(n)`), and the complexified
+  differential `dθ` of `θ`;
+  (B2) a coefficient system `(F, ξF, θ_F)` for `κ`, for example
+  `F = ξ_κ ⊗ (ξ_κ ∘ θ)` on `W ⊗ W` with `θ_F` the flip (S11.7 (0)), from the holomorphic
+  representation `ξ_κ` of `GL_n(ℂ)` with differential `ξ`, its Harish-Chandra module
+  (`HarishChandraModuleExistsStatement`) and the restriction of `θ_F`;
+  (B3) a `ComplexGroupRepresentation n` as a `HilbertRepresentation`. It is admissible
+  (`RealReductiveGroup.isAdmissible_of_isIrreducible_isUnitary`, then `IsAdmissibleLC`) and
+  has a Harish-Chandra module (`HarishChandraModuleExistsStatement`), which is irreducible
+  (Wallach 1988, 3.4.11, pp. 85–86) and hence of finite length. Intertwiners with the
+  twist by `θ` restrict to it because `θ(U(n)) = U(n)`;
+  (B4) for `U(n-1,1)` (`unitaryGroup n (n-1)`), the hypotheses of S10.5′ (connected real
+  points, `⁰G = G`), `ξK` as a `HilbertRepresentation`, the translation of its orbit
+  measures and of elliptic regular elements to `OrbitMeasures` and
+  `IsRegular ∧ IsElliptic`, of its smooth compactly supported bi-`K`-finite functions to
+  `IsTestFunction` and `IsBiFinite (harrisUnitaryK n Unit ())`, and of its traces and
+  `ep(𝔲, K; P ⊗ ξK)` to `HasTrace P.action μU _ 1 _` and `P.eulerPoincare ξK ξ`;
+  (B5) `IsHarrisUnitaryDifferential ξK ξ` as `IsUnitaryDifferential (noncompactInvolution n)
+  ξK ξ`, and `σ(X) = J X* J` with `J = signatureMatrix n (n-1)` for
+  `noncompactInvolution n` and `J = 1` for `compactInvolution n`;
+  (B6) linearity of `HasTrace` in the function and in the operator:
+  `HasTrace action μ φ B t` gives `HasTrace action μ (a φ) (b B) (a b t)`.
+  The module of S11.7 derives `NoncompactPlacePair` and `CompactPlacePair` clause by clause
+  from S11.1–S11.4, S10.5′, S11.7 and (B1)–(B6).
 
 ### 5.6 `Langlands.Shimura.ClozelRealPlace.CompactPlacePair`
 
@@ -7102,6 +7222,13 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   printed page − 117): presentation, p. 119; §A.1, Euler–Poincaré and Lefschetz
   functions, p. 120; Théorème A.1.1 and its proof, pp. 121–122; Corollaire A.1.2 and
   the remark after it, p. 123 — for S10.5′, S11.1 and S11.7.
+- L. Clozel and J.-P. Labesse, *Orbital integrals and distributions*, in *On Certain
+  L-Functions*, Clay Math. Proc. 13 (2011), 107–115,
+  `clozel-labesse-2011-orbital-integrals-distributions` (SHA-256 of the volume PDF
+  `760161175f57a28d2e05de1f5638bc205d33123ae95f67ce4296b4b651fa950b`) (PDF page =
+  printed page + 9): §3, Lemmas 3.1–3.2 and Proposition 3.3, pp. 110–112; §4,
+  pp. 112–113; §5, Theorem 5.1 and the identity `trace F(δ) = trace E(γ)` for
+  `F = E ⊗ E` with the flip, pp. 113–114 — for S10.5′ and S11.7.
 - J. Arthur, *An introduction to the trace formula*, in *Harmonic Analysis, the Trace
   Formula, and Shimura Varieties*, Clay Math. Proc. 4 (2005), the article beginning on
   p. 1,
@@ -7121,6 +7248,11 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   (SHA-256 `0e079bc1880645cd0d66ea6789718cc896cc96d1347740a5c1d9143c56b72db9`) (PDF
   page = printed page − 8): Theorem 3, p. 21 (connected semisimple `G` with finite
   centre) — for S11.0.
+- J.-L. Waldspurger, *La formule des traces locale tordue*, arXiv:1205.1100v2 (2012),
+  `waldspurger-2012-formule-traces-locale-tordue` (SHA-256
+  `1b9968515769449494c58d418cd3ddf79bbeed48f2b8b4ff02d2de8d81abc89d`) (PDF page =
+  printed page): §1.1, p. 3; §4.1, pp. 102–103 (the twisted Weyl integration formula) —
+  for S11.1″.
 - L. Clozel, *Changement de base pour les représentations tempérées des groupes
   réductifs réels*, Ann. Sci. ÉNS (4) 15 (1982), 45–115,
   `clozel-1982-changement-base-temperees-reels` (SHA-256 `6d138d17889eb39fd8f5fbdd37f08d6dd58c8cfd36780711a68b37de613810f4`) (PDF page =
