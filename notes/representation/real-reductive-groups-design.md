@@ -1068,11 +1068,12 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   follows from Vogan's, which does not assume a compact centre; Vogan's groups include
   the real points of reductive groups (Example 0.1.4 (c), printed p. 3).
 - *Lean.* The predicates `IsLimitOfDiscreteSeries`, `IsNondegenerateLimit` and
-  `IsFineLimit`, module `…RealReductive.LimitOfDiscreteSeries`; `basicRepresentation`
-  with the predicates `IsBasicData`, and `IsFineBasicData` for Knapp–Zuckerman's finer
-  data, which index Clozel–Delorme's Theorem 1, module
-  `…RealReductive.BasicRepresentation` (D7.2, defined before the tempered embedding
-  S6.2, which uses it; S6.2′ passes from basic to fine data);
+  `IsFineLimit`, module `…RealReductive.LimitOfDiscreteSeries`; the predicates
+  `IsBasicData`, and `IsFineBasicData` for Knapp–Zuckerman's finer data, which index
+  Clozel–Delorme's Theorem 1, module `…RealReductive.BasicRepresentation`, and
+  `basicRepresentation`, module `…RealReductive.InducedBasicRepresentation` (D7.2,
+  defined before the tempered embedding S6.2, which uses it; S6.2′ passes from basic to
+  fine data);
   `standardModule`, `grothendieckGroup R` (free abelian group on irreducible
   Harish-Chandra modules modulo composition series), `CharacterExpansionStatement`,
   module `…RealReductive.StandardModules`; `CharacterExpansionTraceStatement` (S8.2),
@@ -3339,7 +3340,10 @@ on `G` and on `G⁰` agree.
   `IsFineLimit`, `IsFineBasicData P δ ν`,
   `basicRepresentation P δ ν` — `IsLimitOfDiscreteSeries`, `IsNondegenerateLimit` and
   `IsFineLimit` in `LimitOfDiscreteSeries`, which does not need the zero Levi group; the
-  three others in `BasicRepresentation`, which imports `LeviGroup` (D6.1′) for `M`. Let
+  predicates `IsBasicData` and `IsFineBasicData` in `BasicRepresentation`, which imports
+  `LeviGroup` (D6.1′) for `M`; `basicRepresentation` in `InducedBasicRepresentation`, which
+  imports `BasicRepresentation` and `InducedRepresentation` (D6.2) for
+  `normalizedInduction`. Let
   `H` be a real reductive group
   with structure `R_H` (used for `H = M`, the zero Levi group of a cuspidal pair) whose
   identity component `H⁰` (`R_H.identityComponent`, D7.1′) has a compact Cartan
@@ -3395,7 +3399,10 @@ on `G` and on `G⁰` agree.
     of `M` (D4.1) that is irreducible (`IsIrreducible`, D4.1), admissible for `K ∩ M`
     (`IsAdmissibleLC`, D4.1) and satisfies `IsDiscreteSeries` (D7.1) for a Haar measure
     of `M` (two Haar measures are proportional, so the choice does not matter). Since `M` has
-    compact centre, `⁰M = M`, so this is the classical discrete series of `M` (S6.5);
+    compact centre, `⁰M = M`, so this is the classical discrete series of `M` (S6.5).
+    In Lean this branch is `RealReductiveGroup.IsIrreducibleDiscreteSeries` for
+    `P.zeroLevi`, which asks for `IsDiscreteSeries` for a Haar measure of
+    `⁰M = P.zeroLevi.zeroGroup`;
   - a nondegenerate limit of discrete series of `M`, which is irreducible by
     definition, and which is moreover *unitary on all of `M`* in its given Hilbert
     norm (`IsUnitary`, D4.1).
@@ -3428,8 +3435,12 @@ on `G` and on `G⁰` agree.
   distinct characters, so it would contradict the finite decomposition of S8.3. The
   doubled trivial character would contradict S10.4: its trace is `2` where S10.4 needs
   `0`. With irreducibility, these data are those of the family of Clozel–Delorme
-  1990, p. 194, which uses irreducible unitary representations of `M`. For such data `basicRepresentation P δ ν = normalizedInduction P δ ν`,
-  also written `π_{δ,ν}`. *Fine data.* A nondegenerate limit `δ` of `H` is *fine*
+  1990, p. 194, which uses irreducible unitary representations of `M`. For such data
+  `basicRepresentation P δ ν = normalizedInduction P δ ν`, also written `π_{δ,ν}`. The
+  Lean definition `basicRepresentation` is this induced representation for every Hilbert
+  representation `δ` of `M` and every `ν`, without the hypothesis `IsBasicData`, which
+  consumers state separately; `basicRepresentation_eq` records the equality, which holds
+  by definition. *Fine data.* A nondegenerate limit `δ` of `H` is *fine*
   (`IsFineLimit δ`) when, for one constituent `π(λ, Δ⁺)` of `δ|_{H⁰}`, every root `α` of
   `𝔟` (D7.1″) with `⟨λ, α⟩ = 0` has its reflection `s_α` outside
   `W(B : H) = N_H(B)/Z_H(B)` (`ambientWeylGroup`, D7.1″): `IsRealizedReflection R_H 𝔥 α`
@@ -3437,7 +3448,9 @@ on `G` and on `G⁰` agree.
   constituents are `H`-conjugate, so the choice does not matter. A compact root `α` has
   `s_α ∈ W(B : H⁰) ⊆ W(B : H)` (D7.1″), so a fine limit passes the test above, and every
   discrete series is fine (no root is orthogonal to a regular `λ`).
-  `IsFineBasicData P δ ν` is `IsBasicData P δ ν` with `δ` fine. The fine data at the
+  `IsFineBasicData P δ ν` is `IsBasicData P δ ν` with `δ` fine; in Lean, `δ` is an
+  irreducible discrete series of `M` (`IsIrreducibleDiscreteSeries`) or a fine limit
+  (`IsFineLimit`), so discrete series enter directly. The fine data at the
   parabolic subgroups `P_i` containing a fixed minimal one are the family `(M_i)^_L` of
   Clozel–Delorme 1990, p. 194, over which their Theorem 1, p. 195, quantifies. Every
   parabolic subgroup is `K`-conjugate to such a `P_i` (`G = K P₀`), and the trace of
