@@ -2,7 +2,7 @@
 
 This note records the declarations for Chapters VII and VIII and their
 structural and analytic inputs in Library commit
-`a27c7e2a79a9b964feef30114b944589a914794b`. The earlier chapter-by-chapter
+`dc408dd10acc098d29e431ecd70be127ac6e4090`. The earlier chapter-by-chapter
 source map and actual-point ledger give the preceding constructions and
 original-source locators. [Source map](waldspurger-source-map.md)
 · [Actual-point ledger](actual-point-ledger.md)
@@ -17,7 +17,8 @@ page. [Waldspurger (2003)](https://doi.org/10.1017/S1474748003000082)
 Module names in the proof tables are relative to
 `Langlands.HarmonicAnalysis.HarishChandraSchwartz`. Declaration names with the
 prefixes `CompactData.`, `LeviModel.`, `SourceMeasure.`, `GlobalForm.`,
-`GlobalSynthesis.`, `Association.` or `FourierInversion.` are relative to the
+`GlobalSynthesis.`, `Association.`, `WavePacketPairing.` or `FourierInversion.`
+are relative to the
 `Langlands.HarishChandraSchwartz.RationalSemistandard` namespace.
 
 ## Structure and normalization
@@ -134,16 +135,16 @@ needed for the invariant lift (VII.1.4, p. 317).
 
 | Source | Published statement or proof | Dependencies and scope |
 | --- | --- | --- |
-| VI.3.1 (pp. 302–305) | `RationalSourceComponentContinuityStatement` in `RationalSourceSynthesisInputs` | The module states component continuity into the actual Schwartz space at the common compact. |
+| VI.3.1 (pp. 302–305) | `RationalSourceComponentContinuityStatement` in `RationalSourceSynthesisInputs`; `rationalSourceComponentContinuity` in `RationalSourceComponentContinuityProof` | The module states component continuity into the actual Schwartz space at the common compact, and the proof module proves it. |
 | VI.2.2 (p. 298), VIII.2.2–3 (p. 322) | `rationalSourceProperPacketIntegrability` and `rationalSourceProperOrbitSymmetry` | The first proves the product integrability for the two translated cuspidal tests against proper packets. The second proves the proper-orbit comparisons for inversion via contragredients, complex conjugation and unitary unramified twists, preserving measure, formal degree and density, together with real-valued density. |
-| VII.2.5, second assertion (p. 320) | `RationalSourceSynthesisInverseStatement` in `RationalSourceSynthesisInputs` | The module states the identity of the Fourier family of the synthesis of each invariant section with that section. The isometry reduction takes this identity as a premise. The source invokes VII.2.1–3 and VII.1.4. The proof of VII.2.1 uses VI.4.1. |
+| VII.2.5, second assertion (p. 320) | `RationalSourceSynthesisInverseStatement` in `RationalSourceSynthesisInputs` | The module states the identity of the Fourier family of the synthesis of each invariant section with that section. The isometry reduction takes this identity as a premise. The source invokes VII.2.1–3 and VII.1.4. The proof of VII.2.1 uses VI.4.1. At the source compact, VII.2.1 for the components of invariant families is `RationalSourceInvariantFourierWeylSumStatement` and VII.2.3 is `RationalSourceComponentVanishingStatement`, both in `RationalSourceWavePacketFourier`; `rationalSourceComponentVanishing` (`RationalSourceComponentVanishingProof`) proves the second. The two parts of VI.4.1 are `WavePacketPairing.NonconjugateConstantTermVanishingStatement`, proved by `WavePacketPairing.nonconjugateConstantTermVanishing` (`RationalSemistandardWavePacketConstantTermVanishingProof`), and `WavePacketPairing.CommonLeviConstantTermStatement` (`RationalSemistandardWavePacketConstantTerm`). |
 | VII.2 (1) (p. 319) and VII.2.5, first assertion (p. 320) | `rationalSourceSynthesisIsometryReduction` in `RationalSourceSynthesisIsometryProof` | Product integrability for every component and every Schwartz test follows from the uniform coefficient bound and square-integrable weight. Summing the component pairing gives the global pairing, and substituting the inverse identity gives the isometry. |
-| VII.2.4 (p. 320) | `rationalSourceCoefficientTransport`, `rationalSourcePairingTransport`, and `Association.associationFormula_of_transport` | The first two prove the corresponding equalities along a compact Weyl lift. The association formula also uses fixed-Levi constant agreement, compact and intrinsic quotient Haar compatibility, semistandard dynamic coverage and finite fibers. `RationalSourceDensityTransportStatement` specifies the density comparison it takes as a premise. `Langlands.Plancherel.StandardIntertwining.CommonLeviSplitting.specialCompactSplitsAlong` proves the ordered splitting for two cocharacters of the torus with the same zero roots, from Weyl representatives and parabolic factorization. The change of parabolic in \(j_P\) uses the identity of IV.3 (1), pp. 285–286. |
+| VII.2.4 (p. 320) | `rationalSourceCoefficientTransport`, `rationalSourcePairingTransport`, and `Association.associationFormula_of_transport` | The first two prove the corresponding equalities along a compact Weyl lift. The association formula also uses fixed-Levi constant agreement, compact and intrinsic quotient Haar compatibility, semistandard dynamic coverage and finite fibers. `RationalSourceDensityTransportStatement` specifies the density comparison it takes as a premise, and `rationalSourceDensityTransport` (`RationalSourceDensityTransportProof`) proves it. `RationalSourceAssociationTransportStatement` (`RationalSourceAssociationTransport`) is the conjunction of the three transport statements. `Langlands.Plancherel.StandardIntertwining.CommonLeviSplitting.specialCompactSplitsAlong` proves the ordered splitting for two cocharacters of the torus with the same zero roots, from Weyl representatives and parabolic factorization. The change of parabolic in \(j_P\) uses the identity of IV.3 (1), pp. 285–286. |
 | VIII.2.1 (pp. 321–322) | `sourceProperFourierKernel` in `RationalSourceProperFourierKernelProof` | Vanishing of the proper Fourier family is equivalent to cuspidality, assuming source-normalized Fourier injectivity strictly below the ambient relative rank. The proof compares the translated constant terms with the actual Fourier operators on the proper Levis at the inherited compact and Haar scales. |
-| VIII.4.1 (pp. 327–330) and the VIII.1 induction (pp. 320–321) | `RationalSourceSynthesisReductionStatement` and `RationalSourceRankInductionStatement` | The reduction takes the four wave-packet inputs above and targets both orbit finiteness and source Fourier injectivity below every bound, plus degree-zero operator existence at a special compact and integral closed height. The rank-induction statement takes the positive-rank projected-level step as premise and targets the two rank-indexed results. `rationalRankZeroDiscreteSeriesOrbitFiniteness` and `rationalStrictlyLowerRankSourceFourierInjectivity_one` give the rank-zero cases. `rationalSourceDegreeZeroCentralFiniteReduction` proves central-level finiteness at arbitrary compact Iwasawa pairs and closed heights from the source degree-zero operator existence. |
+| VIII.4.1 (pp. 327–330) and the VIII.1 induction (pp. 320–321) | `RationalSourceSynthesisReductionStatement` and `RationalSourceRankInductionStatement`; `rationalSourceSynthesisReduction` in `RationalSourceSynthesisReductionProof` and `rationalSourceRankInduction` in `RationalSourceRankInductionProof` | The reduction takes the four wave-packet inputs above and targets both orbit finiteness and source Fourier injectivity below every bound, plus degree-zero operator existence at a special compact and integral closed height. The rank-induction statement takes the positive-rank projected-level step as premise and targets the two rank-indexed results. `rationalRankZeroDiscreteSeriesOrbitFiniteness` and `rationalStrictlyLowerRankSourceFourierInjectivity_one` give the rank-zero cases. `rationalSourceDegreeZeroCentralFiniteReduction` proves central-level finiteness at arbitrary compact Iwasawa pairs and closed heights from the source degree-zero operator existence. |
 | VIII.1.2–3 (p. 321) | `rationalDiscreteSeriesOrbitFiniteness_iff_all_rank_bounds`, `finite_rationalSemistandardThetaFixed`, `rationalSemistandardFourierFiniteSupport_of_fixedFinite` | The first relates all rank bounds to the full group orbit-finiteness statement. The second uses actual orbit finiteness on every semistandard Levi, finite spectral geometry and the normal compact level fixed-vector comparison. The last turns finiteness of the compact-fixed index sets into finite support for each Schwartz Fourier family. |
-| VIII.1.1 and VIII.1 (1)–(2) (p. 320) | `RationalSourceSynthesisSurjectivityReductionStatement` and `FourierInversion.synthesisSurjectivity_iff_smoothSections_and_injectivity` | The source reduction states the result from the four wave-packet inputs. The equivalence proves the local assembly with actual Fourier injectivity and smooth finite-support Fourier families, using the inverse identity and covariance. `FourierInversion.fourierInversion_of_synthesisSurjectivity` yields the invariant Fourier lift and reconstruction from surjectivity and the inverse identity. |
-| VIII.1 (3) (p. 320) | `RationalSourceCharacterInversionReductionStatement` and `FourierInversion.characterInversion_of_fourierInversion` | The source reduction states the result from the four wave-packet inputs and the three transports. The local proof uses (1)–(2) and the association formula to turn the packets into the integrals of \(\mu(\omega)d(\omega)\theta^G_\omega(\lambda(g)\check f)\) by VII.1.1 (iii), p. 314. The conclusion quantifies over every choice of representatives, proves orbit-integrand integrability and finite support, and uses the associated coefficient \(c(G\mid M)^{-2}\gamma(G\mid M)^{-1}|\operatorname{Stab}(\mathcal O,M)|^{-1}\). |
+| VIII.1.1 and VIII.1 (1)–(2) (p. 320) | `RationalSourceSynthesisSurjectivityReductionStatement`, proved by `rationalSourceSynthesisSurjectivityReduction` in `RationalSourceSynthesisSurjectivityProof`, and `FourierInversion.synthesisSurjectivity_iff_smoothSections_and_injectivity` | The source reduction states the result from the four wave-packet inputs. The equivalence proves the local assembly with actual Fourier injectivity and smooth finite-support Fourier families, using the inverse identity and covariance. `FourierInversion.fourierInversion_of_synthesisSurjectivity` yields the invariant Fourier lift and reconstruction from surjectivity and the inverse identity. |
+| VIII.1 (3) (p. 320) | `RationalSourceCharacterInversionReductionStatement`, proved by `rationalSourceCharacterInversionReduction` in `RationalSourceCharacterInversionProof`, and `FourierInversion.characterInversion_of_fourierInversion` | The source reduction states the result from the four wave-packet inputs and the three transports. The local proof uses (1)–(2) and the association formula to turn the packets into the integrals of \(\mu(\omega)d(\omega)\theta^G_\omega(\lambda(g)\check f)\) by VII.1.1 (iii), p. 314. The conclusion quantifies over every choice of representatives, proves orbit-integrand integrability and finite support, and uses the associated coefficient \(c(G\mid M)^{-2}\gamma(G\mid M)^{-1}|\operatorname{Stab}(\mathcal O,M)|^{-1}\). |
 
 ## The standard integral compact of \(\mathrm{GL}_n\)
 
@@ -165,3 +166,55 @@ pictures, section comparisons and packet data. The separate proposition
 `GeneralLinearSourcePlancherelReductionStatement` takes the general
 source-compact versions of VI.3.1, the two assertions of VII.2.5, VIII.1.1
 and VIII.1 (3) as its five premises.
+`generalLinearSourcePlancherelReduction` in `GeneralLinearSourcePlancherelProof`
+proves this reduction.
+
+`GeneralLinearSourcePlancherelRealizationStatement` (module
+`GeneralLinearSourcePlancherelRealization`) asserts, for every nonarchimedean
+local field, every \(n\) and every strictly decreasing reference cocharacter
+of the diagonal torus, the existence of source-normalized data
+(`RationalSourceFourierData`) on the diagonal torus with that cocharacter,
+whose compact has underlying subgroup the integral points of
+`standardIntegralModel` and satisfies `WeakExpansion.IsSpecialVertexCompact`,
+together with discrete-series orbit finiteness for \(\mathrm{GL}_n\) and
+`RationalSourceFourierData.PlancherelStatement` on these data: bijectivity of
+the invariant synthesis, the pairing identity, the inverse identity, Fourier
+inversion, character inversion, orbit finiteness on every semistandard Levi
+and finiteness of the compact-fixed spectral index set
+(`rationalSemistandardThetaFixed`) for every compact open subgroup.
+`generalLinearSourcePlancherelRealizationReduction` in
+`GeneralLinearSourcePlancherelRealizationProof` derives it from
+`GeneralLinearSourcePlancherelStatement` and
+`RationalDiscreteSeriesOrbitFinitenessStatement`.
+
+## Assembly
+
+`RationalSourcePlancherelStatement` (module `RationalSourcePlancherelAssembly`)
+is the conjunction of `RationalSourceSynthesisIsometryStatement`,
+`RationalSourceSynthesisInverseStatement`,
+`RationalSourceSynthesisSurjectivityStatement`,
+`RationalSourceCharacterInversionStatement`,
+`RationalFixedCoefficientFinitenessStatement`,
+`RationalDiscreteSeriesOrbitFinitenessStatement`,
+`GeneralLinearSourcePlancherelStatement` and
+`GeneralLinearSourcePlancherelRealizationStatement`.
+`RationalSourcePlancherelReductionStatement` derives it from the VI.3.1
+continuity statement and the VII.2.5 inverse statement.
+
+`rationalSourcePlancherelReduction` in `RationalSourcePlancherelAssemblyProof`
+proves this reduction. With the two premises and
+`rationalSourceProperPacketIntegrability` and
+`rationalSourceProperOrbitSymmetry` it forms
+`RationalSourceSynthesisInputsStatement`, and with the three transport proofs
+`RationalSourceAssociationTransportStatement`. The isometry, surjectivity and
+character inversion reductions give the next three conjuncts. Fixed-coefficient
+finiteness comes from `rationalCuspidalCompactIwasawaFinitenessReduction`
+applied to `rationalIwasawaCompactExistence`, to
+`rationalSourceDegreeZeroCentralFiniteReduction` of the degree-zero operator
+part of `rationalSourceSynthesisReduction`, and to
+`rationalCuspidalFixedCoefficientLifting`; orbit finiteness then follows by
+`RationalFixedCoefficientFinitenessStatement.orbitFiniteness`. The two
+general linear reductions give the last two conjuncts, so the
+\(\mathrm{GL}_n\) realization holds under the same two premises as the
+general framework. Combined with `rationalSourceComponentContinuity`, the
+reduction leaves the VII.2.5 inverse statement as its only premise.

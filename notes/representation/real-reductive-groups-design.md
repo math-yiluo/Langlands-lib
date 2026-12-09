@@ -2191,8 +2191,11 @@ earlier items and the Library or Mathlib declarations it uses.
   on which left multiplication on `𝔸` has integral eigenvalues. By S1.4 (o) it is cut
   out in `𝔸ˣ` by polynomial equations and is `†`-stable; `M = G ∩ H_M`, and `M` is
   open in `H_M`. Under inner type, for the pair `(G, A_G)` one has `Z_G(A_G) = G`
-  (S1.4 (i)), `M = ⁰G` and `H_M = H₀`, so `zeroLevi` of that pair agrees with D1.8
-  for the same choice of basis.
+  (S1.4 (i)) and `M = ⁰G`. So `zeroLevi` of that pair and D1.8 have the same group,
+  realization and involution; their hulls `H_M` and `H₀` and their equations are the
+  character-square constructions for the integral weight bases that the two definitions
+  choose (from S5.1 (ii), resp. S1.4 (o)), and agree when these bases are the same
+  elements of `𝔸`.
   (iii) `Z_G(A)` normalizes `N`, `P_A = Z_G(A) N` is a closed subgroup of `P`, and
   `M × A × N → P_A` is a homeomorphism.
   Route. For (ii), such a basis exists. The operators `L_X`, `X ∈ 𝔞`, commute and are
@@ -2232,7 +2235,11 @@ earlier items and the Library or Mathlib declarations it uses.
   `M × A × N ≃ₜ ↥(Z ⊔ N)` with forward map `(m, a, n) ↦ m a n`.
 - D6.1′ `ParabolicPair.leviGroup`, `ParabolicPair.zeroLevi` (the real reductive groups
   `Z_G(A)` and `M`, with the hulls and fields of S5.1) — `LeviGroup`, a module of its own
-  because these fields come from the proof of S5.1. Inputs: D6.1, S5.1, D1.1. Further
+  because these fields come from the proof of S5.1. Both use the restriction of
+  `R.toUnits` and `R.dagger`; `zeroLevi` chooses an integral weight basis of `𝔞` by S5.1
+  (ii), and `exists_zeroLevi_hull` gives its hull and equations as those of S5.1 (ii) for
+  some such basis. Their maximal compact subgroups are `K ∩ Z_G(A)` and `K ∩ M`
+  (`leviGroup_maximalCompact`, `zeroLevi_maximalCompact`). Inputs: D6.1, S5.1, D1.1. Further
   `ParabolicPair.inductionSubgroup` (`P_A = Z_G(A) N`, defined as the join of
   `P.leviSubgroup` and `N`; by S5.1 (iii) the join is the product set `Z_G(A) N`),
   `ParabolicPair.zeroLeviLieAlgebra` (`𝔪`, defined algebraically as the `X ∈ 𝔤` that
@@ -2278,7 +2285,11 @@ earlier items and the Library or Mathlib declarations it uses.
   `NormalizedInductionStatement`, for every `R` and every Hilbert `σ`, says that this
   inclusion is onto and that the action extends to a jointly continuous representation on
   `normalizedInductionSpace`; `normalizedInduction` is that extension, built from the proof
-  of the statement, with the isometric equivalence with the compact picture. Inputs:
+  of the statement: the extended action `normalizedInductionAction` (the only homomorphism
+  into the bounded operators that agrees with the translations on the smooth vectors, as
+  these are dense), and
+  the isometric equivalence `normalizedInductionCompactEquiv` with the compact picture.
+  Inputs:
   D4.1, D6.1, `SmoothInduction`. Sources, as models under their own hypotheses: Knapp
   1986, §VII.1, pp. 167–169 ((7.2), induction from `MAN`; the compact picture, with its
   dense subspace of continuous covariant functions on `K`, p. 169) and §VII.2, (3), p. 170
@@ -5527,13 +5538,32 @@ and `MaximalCompactStatement`, and none of these definitions.
   character of `π_{δ,ν}` (D6.2, S8.3). (a) `Θ` vanishes almost everywhere on the
   regular elements of `⁰G` not conjugate into `MA`. (b) For a θ-stable Cartan subgroup
   `H' ⊆ MA` and almost every regular `h ∈ H'`,
-  `|D_G(h)|^{1/2} Θ(h) = Σ_w |D_{MA}(w·h)|^{1/2} (Θ_δ ⊗ e^ν)(w·h)`, the sum running over
-  `w ∈ W(⁰G, H')/W(MA, H')`, with `D_G` and `D_{MA}` the Weyl discriminants of `G` and
-  `MA` (D13.1). *Route.* Knapp's computation of the character of an induced
-  representation by the integration formula `G = KMAN` and Fubini, written on the
-  Cartan subgroups by S14.2 for `⁰G` and for `MA`. §2.9 cites the distribution form of
+  `|D_G(h)|^{1/2} Θ(h) = Σ_x |D_{MA}(x)|^{1/2} (Θ_δ ⊗ e^ν)(x)`, the sum running over a
+  set of representatives `x` of the `MA`-conjugacy classes of the elements of `MA` that
+  are `⁰G`-conjugate to `h`, with `D_G` and `D_{MA}` the Weyl discriminants of `G` and
+  `MA` (D13.1). The sum is finite, and its terms do not depend on the representatives:
+  `D_{MA}` and, on the regular set, `Θ_δ ⊗ e^ν` are invariant under conjugation by `MA`.
+  If every Cartan subgroup of `MA` that is `⁰G`-conjugate to `H'` is `MA`-conjugate to
+  `H'`, the representatives can be taken to be the `w⁻¹ h w`, `w` running over
+  representatives in `N_{⁰G}(H')` of `W(⁰G, H')` modulo `W(MA, H')`: Knapp's form of the
+  sum (Knapp 1986, (10.27), p. 352). This holds when `𝔞` is the split part `𝔥' ∩ 𝔭` of
+  the Lie algebra `𝔥'` of `H'`, the case used in S14.7: a Cartan subgroup of `MA`
+  conjugate to `H'` has a split part of the same dimension, so up to conjugation in `MA`
+  it is `T'A` with `T'` a compact Cartan subgroup of `M`, and the compact Cartan
+  subgroups of `M` are conjugate. In general the sum over `W(⁰G, H')/W(MA, H')` alone
+  misses terms: for `G = SL(4, ℝ)` and `P` the upper block-triangular parabolic subgroup
+  with two `2 × 2` blocks, `MA` has four conjugacy classes of Cartan subgroups and `G`
+  three (Knapp 1986, p. 353). The two classes of `MA` with one diagonal block and one
+  block `ℂ^×` are exchanged by the permutation of the blocks, so on such an `H'` the
+  terms of the other class are added. *Route.* Knapp's computation of the character of
+  an induced representation by the integration formula `G = KMAN` and Fubini, written on
+  the Cartan subgroups by S14.2 for `⁰G` and for `MA` ((10.26), p. 350, in the absolute
+  value form, with `|D_{MA}|^{1/2}` times the orbital integral of `f^{(S)}` on `MA` equal
+  to `|D_G|^{1/2}` times that of `f`, Lemma 10.17, p. 351). The Cartan subgroups of `MA`
+  are grouped by their `⁰G`-conjugacy classes, as Knapp 1986, p. 353, prescribes, and
+  the result is compared with S14.2 for `⁰G` on `H'`. §2.9 cites the distribution form of
   the formula and does not use it. Inputs: D6.1′, D6.2, D7.2, D13.1, D13.1′, S5.2, S8.3,
-  S14.1, S14.2. Source: Knapp 1986, §X.3, (10.20)–(10.23), pp. 347–349 (connected linear
+  S14.1, S14.2. Source: Knapp 1986, §X.3, (10.20)–(10.27), pp. 347–353 (connected linear
   semisimple groups, p. 347). Consumer: S14.7.
 - S14.7 `CartanFourierCoefficientStatement` (scope *connected real points*). Let
   `H = T A_H` be θ-stable of split rank `k`, and let `P = MAN` with `MA = Z_G(A)` as in S14.3.

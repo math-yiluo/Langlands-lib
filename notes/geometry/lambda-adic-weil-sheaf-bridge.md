@@ -151,16 +151,20 @@ such `Ω` with `SeparatedFiniteType Ω` objects; the package works with `Algebra
 `ComparisonData` over `Ω = AlgebraicClosure k`) and transfers by
 `GeometricFibreIndependenceStatement`: for two squares `(Ω, pr, s)` and `(Ω', pr', s')`, for every
 `i` the operators `frobeniusOperator i φ` and `frobeniusOperator i φ'` on `K ⊗ lim_n Hⁱ` are
-conjugate by a `K`-linear isomorphism, and for every point `y'` fixed by `Fj'` there is a point
-`y` fixed by `Fj` at which the two `localOperator`s are conjugate. Conjugacy gives equal
-characteristic polynomials and eigenvalues, so the Library's statements for the package's square
-give them for every square: pointwise purity passes from an arbitrary square to the package's
-(fixed points of the latter are matched), and cohomological purity back.
+conjugate by a `K`-linear isomorphism, and the two `localOperator`s are conjugate at
+corresponding fixed points: for every isomorphism `e : Spec Ω' ≅ Spec Ω` over `Spec k` and every
+isomorphism `g : X' ≅ X` of the squares (`g ≫ pr = pr'`, `g ≫ s = s' ≫ e`), at every `y'` fixed
+by `Fj'` and `y` fixed by `Fj` with `y' ≫ g = e ≫ y`. Conjugacy gives equal eigenvalues, and equal
+characteristic polynomials where the spaces are finite-dimensional, so the Library's statements
+for the package's square give them for every square: pointwise purity passes from an arbitrary
+square to the package's (a chosen `e` and `g` match each fixed point `y'` of the package's square
+with the fixed point `e⁻¹ ≫ y' ≫ g` of the other), and cohomological purity back.
 
 *Proof route (new).* A `k`-isomorphism `Ω ≅ Ω'` (`IsAlgClosure.equiv`) induces an isomorphism
 `g : X' ≅ X` with `g ≫ pr = pr'`, intertwining `Fj'` and `Fj` by uniqueness; transport the
 system by `inverseImageSquare`/`inverseImageComp`, the cohomology by `cohomologyPullback` along
-`g`, and fixed points by composition with `g` and the reparametrization of `Spec Ω`. The package's
+`g`, and fixed points by composition with `g` and the reparametrization of `Spec Ω`
+(`EtaleFrobeniusCorrespondenceLefschetz.fixedPointsEquivOfIso`). The package's
 analogue on its own side is `WeilSheaf.cohomologyLinearEquivOfGeometricFiberIso`
 (`WeilSheaf/CohomologyGeometricEquivalence.lean`, constant coefficients); it is not used. Size:
 400–800 lines.
