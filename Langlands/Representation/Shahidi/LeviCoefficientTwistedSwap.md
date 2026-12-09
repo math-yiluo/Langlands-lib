@@ -1,0 +1,7 @@
+# Local coefficients on the reversed twisted inducing pair
+
+Let \(F\) be a p-adic field with its canonical topological data. Fix a parameter \(s\) and put \(\sigma_1=\pi_1|\det|^{s/2}\) and \(\sigma_2=\pi_2|\det|^{-s/2}\). The source is the normalized product of \(\sigma_1,\sigma_2\). The reversed source at \(-s\) has twists \(-s/2,s/2\) in its two factors, so it is naturally equivalent to the normalized product of \(\sigma_2,\sigma_1\) by a map that preserves section values. The group action on the latter product is pulled back along the entry-preserving reindexing of the total rank.
+
+`shahidiTwistedPairSwap` composes `shahidiIntertwinerToReversed` with this equivalence. Suppose both original inducing representations are smooth, the original operator computes the unsigned weak intertwining integral on every section, and \(J,J_r\) compute the Levi-stabilized Jacquet integrals in the two ordered products for the given measures and inducing forms. Then `isLeviLocalCoefficientAt_iff_twistedPairSwap` identifies the coefficient relation at \(s\) with \(c\ne 0\) and \(J_r\circ A=c^{-1}J\). The proof transports \(J_r\) through the section-value-preserving equivalence and applies the reversed-model coefficient equation.
+
+The source and target twists and the functional equation come from Shahidi, *Fourier Transforms of Intertwining Operators and Plancherel Measures for GL(n)*, American Journal of Mathematics 106 (1984), printed pp. 71–72, equations (0.1)–(0.3). The scalar Jacquet integrals here use Levi stabilization.

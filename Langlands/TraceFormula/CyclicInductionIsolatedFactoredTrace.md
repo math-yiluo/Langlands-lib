@@ -12,17 +12,17 @@ agrees with it in all retained factors except possibly one finite factor
 and agrees there above the chosen lower class. The comparison upper tensor
 matches the lower tensor everywhere, with regular support at one finite
 place and with the integral unit matching off the chosen level. The
-central split tori, Haar data and local matching satisfy
-`GeneralLinearInductionGlobalMatchingStatement`: the weight is the
-determinant character of a Hecke character with norm kernel, the factors
+weight is the determinant character of a Hecke character with norm
+kernel. For the supplied split centres and Haar data, the factors
 on the localizations of a regular rational restriction have product one,
 and the infinite factors are invariant under multiplication by square
 scalars.
 
 Choose a rational norm-one representative of the lower characteristic
-polynomial and fix compatible measures there. Global geometric matching
-identifies every comparison term above this class with a single scalar
-times the weighted lower term. The equality of averaged upper tests on
+polynomial and fix compatible measures there. `cyclicInductionRegularTermAtLevel`
+uses the local factors and their Haar measures to identify every comparison
+term above this regular class with a single scalar times the weighted lower
+term. The equality of averaged upper tests on
 these orbits passes this comparison to the selecting tensor. Its simple
 trace expansion thus sums equal nonzero terms over the contributing
 representatives, so its trace is nonzero.

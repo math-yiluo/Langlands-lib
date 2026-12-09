@@ -19,7 +19,9 @@ density represents the trace twisted by the descended endomorphism
 `kappaNormalizedJacquetEnd`. These densities are locally constant at ambient
 and blockwise regular semisimple elements, respectively. Local constancy
 provides the character values used by `compactJacquetChamberIntegral`.
-Each positive block size is written as a successor to use that comparison.
+The single-chamber identity at this Haar normalization is
+`compactJacquetChamberIntegral_of_characterFunctions`, which writes each
+positive block size as a successor to use that comparison.
 `IsTwistedCharacterFunction.apply_haar` transports the density identity to
 any Borel measurable-space instance, in particular the product measurable
 space on the Levi. Local integrability of each density and compact support

@@ -1,0 +1,5 @@
+# Cohomology of twisted analytic direct images from a projective hyperplane
+
+Let \(i:\mathbf P^n_{\mathbf C}\to\mathbf P^{n+1}_{\mathbf C}\) be the projective substitution embedding defined by a coefficient vector and an eliminated coordinate. For any holomorphic module \(G\) on its source and integer \(d\), `complexProjectiveHyperplanePushforwardTwistIso` identifies \((i_*G)(d)\) with \(i_*(G(d))\). The projection formula for a closed quotient of ringed spaces gives the first comparison, and `complexProjectiveHyperplaneAnalyticTwistIso` identifies the pullback of the ambient twisting line with the twisting line on the source.
+
+`ProjectiveHyperplaneTwistedCohomologyStatement` identifies \(H^q((i_*G)(d))\) with \(H^q(G(d))\) for every degree \(q\). This follows from the twist comparison and `complexAnalyticCohomologyClosedPushforwardIso`. These isomorphisms express the cohomology on the ambient space of a twist of a sheaf on the hyperplane in the induction of [Serre, *Géométrie algébrique et géométrie analytique*, no. 16, Lemma 8](https://www.numdam.org/item/AIF_1956__6__1_0/).

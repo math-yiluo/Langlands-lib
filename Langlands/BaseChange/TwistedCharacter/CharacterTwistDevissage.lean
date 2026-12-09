@@ -1,3 +1,5 @@
+import Batteries.Tactic.OpenPrivate
+import Langlands.BaseChange.TwistedLeviJacquetDevissage
 import Langlands.BaseChange.TwistedCharacter.Devissage
 
 /-!
@@ -102,6 +104,34 @@ theorem map_socle_le_of_character_twisted (χ : G → ℂ) (hχ : ∀ g, χ g �
 
 end Socle
 
+open private exists_finite_atom_resolution from Langlands.BaseChange.TwistedLeviJacquetDevissage
+
+/-- A Noetherian semisimple representation has a finite resolution of the identity by
+inclusions of irreducible subrepresentations and equivariant projections. -/
+theorem exists_irreducible_diagonal_resolution (ρ : Representation ℂ G V)
+    [IsNoetherian (MonoidAlgebra ℂ G) ρ.asModule]
+    [IsSemisimpleModule (MonoidAlgebra ℂ G) ρ.asModule] :
+    ∃ (n : ℕ) (S : Fin n → Subrepresentation ρ)
+      (q : ∀ i, ρ.IntertwiningMap (S i).toRepresentation),
+      (∀ i, IsAtom (S i)) ∧
+        ∑ i, (S i).toSubmodule.subtype ∘ₗ (q i).toLinearMap = LinearMap.id :=
+  exists_finite_atom_resolution ρ
+
+/-- Equivariant inclusions and projections preserve scalar covariance on each diagonal
+component of an endomorphism. -/
+theorem characterTwistedEnd_diagonal_covariance {W : Type*} [AddCommGroup W] [Module ℂ W]
+    {ρ : Representation ℂ G V} {π : Representation ℂ G W}
+    (χ : G → ℂ) {T : Module.End ℂ V}
+    (hT : ∀ g, ρ g ∘ₗ T = χ g • (T ∘ₗ ρ g))
+    (j : π.IntertwiningMap ρ) (q : ρ.IntertwiningMap π) (g : G) :
+    π g ∘ₗ (q.toLinearMap ∘ₗ T ∘ₗ j.toLinearMap) =
+      χ g • ((q.toLinearMap ∘ₗ T ∘ₗ j.toLinearMap) ∘ₗ π g) := by
+  apply LinearMap.ext
+  intro w
+  change π g (q (T (j w))) = χ g • q (T (j (π g w)))
+  rw [j.isIntertwining, ← q.isIntertwining, ← map_smul]
+  exact congrArg q (LinearMap.congr_fun (hT g) (j w))
+
 section Semisimple
 
 variable [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [LocallyCompactSpace G]
@@ -122,64 +152,10 @@ theorem twistedDistribution_mem_of_semisimple_character (B : SmoothRep.{0,uG,z} 
       ∀ A : Module.End ℂ D, (∀ g, D.representation g ∘ₗ A = χ g • (A ∘ₗ D.representation g)) →
         twistedDistribution μ D.representation hD A ∈ L) :
     twistedDistribution μ B.representation hB T ∈ L := by
-  classical
-  obtain ⟨s, hind, htop, hs⟩ := IsSemisimpleModule.exists_sSupIndep_sSup_simples_eq_top
-    (MonoidAlgebra ℂ G) B.representation.asModule
-  have hfin : s.Finite := WellFoundedGT.finite_of_sSupIndep hind
-  have := hfin.to_subtype
-  let e₀ := Finite.equivFin s
-  let O := Subrepresentation.subrepresentationSubmoduleOrderIso (ρ := B.representation)
-  let n := Nat.card s
-  let S : Fin n → Subrepresentation B.representation := fun i => O.symm (e₀.symm i).val
-  have hS : ∀ i, IsAtom (S i) := fun i =>
-    (O.symm.isAtom_iff _).mpr (isSimpleModule_iff_isAtom.mp (hs _ (e₀.symm i).property))
-  have hin : iSupIndep S :=
-    (((sSupIndep_iff s).mp hind).comp e₀.symm.injective).map_orderIso O.symm
-  have htop' : ⨆ i, S i = ⊤ := by
-    change ⨆ i, O.symm (e₀.symm i).val = ⊤
-    rw [← O.symm.map_iSup (fun i => (e₀.symm i).val), e₀.symm.iSup_comp (g := fun m : s => m.val),
-      ← sSup_eq_iSup', htop, O.symm.map_top]
-  let W (i : Fin n) : Type z := (S i).toSubmodule
-  let π (i : Fin n) : Representation ℂ G (W i) := (S i).toRepresentation
-  let M := Representation.directSum π
-  have hint : DirectSum.IsInternal (fun i => (S i).toSubmodule) :=
-    DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top
-      (FiniteCharacter.iSupIndep_toSubmodule hin) (by
-        rw [← Langlands.Subrepresentation.toSubmodule_iSup, htop']
-        rfl)
-  let e : M.Equiv B.representation := Representation.Equiv.mk
-    (LinearEquiv.ofBijective (DirectSum.coeLinearMap fun i => (S i).toSubmodule) hint) fun g => by
-      refine DirectSum.linearMap_ext ℂ fun i => LinearMap.ext fun x => ?_
-      change DirectSum.coeLinearMap (fun i => (S i).toSubmodule)
-          (DirectSum.lmap (fun i => π i g) (DirectSum.lof ℂ (Fin n) W i x)) =
-        B.representation g (DirectSum.coeLinearMap (fun i => (S i).toSubmodule)
-          (DirectSum.lof ℂ (Fin n) W i x))
-      rw [DirectSum.lmap_lof, DirectSum.coeLinearMap_lof, DirectSum.coeLinearMap_lof]
-      rfl
+  obtain ⟨n, S, q, hS, hsum⟩ := exists_irreducible_diagonal_resolution B.representation
+  let π (i : Fin n) := (S i).toRepresentation
   let j (i : Fin n) : (π i).IntertwiningMap B.representation :=
     ⟨(S i).toSubmodule.subtype, fun _ => rfl⟩
-  let p (i : Fin n) : M.IntertwiningMap (π i) :=
-    ⟨DirectSum.component ℂ (Fin n) W i, fun _ => rfl⟩
-  let q (i : Fin n) : B.representation.IntertwiningMap (π i) :=
-    (p i).comp e.symm.toIntertwiningMap
-  have hsum : ∑ i, (j i).toLinearMap ∘ₗ (q i).toLinearMap = LinearMap.id := by
-    ext v
-    rw [LinearMap.sum_apply]
-    let x := e.symm v
-    have hx : (∑ i, DirectSum.lof ℂ (Fin n) W i (x i)) = x := by
-      ext i
-      simp [DirectSum.lof_eq_of, DirectSum.of_apply]
-    have he := congrArg e hx
-    rw [map_sum] at he
-    change (∑ i, (j i).toLinearMap ((q i).toLinearMap v)) = v
-    calc
-      (∑ i, (j i).toLinearMap ((q i).toLinearMap v)) =
-          ∑ i, e (DirectSum.lof ℂ (Fin n) W i (x i)) := by
-        refine Finset.sum_congr rfl fun i _ => ?_
-        change (x i : B) = DirectSum.coeLinearMap (fun i => (S i).toSubmodule)
-          (DirectSum.lof ℂ (Fin n) W i (x i))
-        rw [DirectSum.coeLinearMap_lof]
-      _ = v := he.trans (e.apply_symm_apply v)
   have hπ (i : Fin n) : IsAdmissible (π i) :=
     isAdmissible_of_injective (j i) Subtype.val_injective hB
   rw [twistedDistribution_eq_sum_diagonal μ _ hB π hπ j q hsum]
@@ -187,15 +163,9 @@ theorem twistedDistribution_mem_of_semisimple_character (B : SmoothRep.{0,uG,z} 
   intro i _
   have hirr : (π i).IsIrreducible :=
     FiniteIndexRestriction.isIrreducible_toRepresentation_of_isAtom _ (hS i)
-  refine hspan (SmoothRep.of (π i) (hπ i).1) (hπ i) hirr
-    ⟨SmoothRep.ofHom (j i), Subtype.val_injective⟩ _ fun g => ?_
-  apply LinearMap.ext
-  intro w
-  change π i g (q i (T (j i w))) = χ g • q i (T (j i (π i g w)))
-  rw [(j i).isIntertwining, ← (q i).isIntertwining, ← map_smul]
-  congr 1
-  have h := LinearMap.congr_fun (hT g) (j i w)
-  simpa only [LinearMap.comp_apply, LinearMap.smul_apply] using h
+  exact hspan (SmoothRep.of (π i) (hπ i).1) (hπ i) hirr
+    ⟨SmoothRep.ofHom (j i), Subtype.val_injective⟩ _
+    (characterTwistedEnd_diagonal_covariance χ hT (j i) (q i))
 
 end Semisimple
 
@@ -240,27 +210,37 @@ section FiniteLength
 
 open Classification
 
-/-- The twisted distribution of an admissible finite-length representation with a
-`χ`-twisted endomorphism lies in every subspace containing the twisted distributions of all
-`χ`-twisted endomorphisms of its irreducible subquotients. -/
-def CharacterTwistedDistributionConstituentSpanStatement : Prop :=
+/-- A property of admissible representations with scalar-covariant endomorphisms extends
+through the socle filtration of a finite-length representation if it holds for the zero
+module and semisimple subrepresentations of its quotients and passes through extensions. -/
+def CharacterTwistedEndSocleInductionStatement : Prop :=
   ∀ {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-    [LocallyCompactSpace G] [TotallyDisconnectedSpace G] [MeasurableSpace G] [BorelSpace G]
-    (μ : Measure G) [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
-    (χ : G → ℂ), (∀ g, χ g ≠ 0) → ∀ (L : Submodule ℂ (Distribution G))
-    (B : SmoothRep.{0,uG,z} ℂ G) (hB : B.IsAdmissible), B.HasFiniteLength →
-    ∀ T : Module.End ℂ B, (∀ g, B.representation g ∘ₗ T = χ g • (T ∘ₗ B.representation g)) →
-      (∀ (D : SmoothRep.{0,uG,z} ℂ G) (hD : D.IsAdmissible),
-        D.IsIrreducible → SmoothRep.IsSubquotient D B →
-        ∀ A : Module.End ℂ D, (∀ g, D.representation g ∘ₗ A = χ g • (A ∘ₗ D.representation g)) →
-          twistedDistribution μ D.representation hD A ∈ L) →
-      twistedDistribution μ B.representation hB T ∈ L
+    [LocallyCompactSpace G] [TotallyDisconnectedSpace G]
+    (χ : G → ℂ), (∀ g, χ g ≠ 0) →
+    ∀ (B : SmoothRep.{0,uG,z} ℂ G) (hB : B.IsAdmissible), B.HasFiniteLength →
+    ∀ (P : (Q : SmoothRep.{0,uG,z} ℂ G) → Q.IsAdmissible →
+      (T : Module.End ℂ Q) →
+      (∀ g, Q.representation g ∘ₗ T = χ g • (T ∘ₗ Q.representation g)) → Prop),
+      (∀ (Q : SmoothRep.{0,uG,z} ℂ G) hQ T hT, Subsingleton Q → P Q hQ T hT) →
+      (∀ Q hQ, Q.HasFiniteLength →
+        IsSemisimpleModule (MonoidAlgebra ℂ G) Q.representation.asModule →
+        (∃ C, SmoothRep.IsSubrepresentation Q C ∧ SmoothRep.IsQuotient C B) →
+        ∀ T hT, P Q hQ T hT) →
+      (∀ (Q : SmoothRep.{0,uG,z} ℂ G) (hQ : Q.IsAdmissible)
+        (R : Subrepresentation Q.representation)
+        (hU : (Q.subrepresentation R).IsAdmissible) (hC : (Q.quotient R).IsAdmissible)
+        (T : Module.End ℂ Q)
+        (hT : ∀ g, Q.representation g ∘ₗ T = χ g • (T ∘ₗ Q.representation g))
+        (hR : ∀ v ∈ R.toSubmodule, T v ∈ R.toSubmodule),
+        P (Q.subrepresentation R) hU (subrepresentationRestrictEnd R T hR)
+          (subrepresentationRestrictEnd_twisted (hS := hR) χ hT) →
+        P (Q.quotient R) hC (quotientDescendEnd R T hR)
+          (quotientDescendEnd_twisted (hS := hR) χ hT) →
+        P Q hQ T hT) →
+      ∀ T hT, P B hB T hT
 
-/-- Remove the socle of each quotient, which a `χ`-twisted endomorphism maps into itself, and
-use additivity of twisted traces. -/
-theorem twistedDistribution_mem_of_finiteLength_character :
-    CharacterTwistedDistributionConstituentSpanStatement.{uG,z} := by
-  intro G _ _ _ _ _ _ _ _ μ _ _ χ hχ L B hB hfin T hT hspan
+theorem characterTwistedEnd_socle_induction : CharacterTwistedEndSocleInductionStatement.{uG,z} := by
+  intro G _ _ _ _ _ _ χ hχ B hB hfin P hzero hsemisimple hextension
   classical
   have hcofinal (U : OpenSubgroup G) :
       ∃ K : OpenSubgroup G, IsCompact (K : Set G) ∧ K ≤ U := by
@@ -270,27 +250,16 @@ theorem twistedDistribution_mem_of_finiteLength_character :
   let e := Subrepresentation.subrepresentationSubmoduleOrderIso (ρ := B.representation)
   have hWF : WellFounded (fun S T : Subrepresentation B.representation => T < S) :=
     e.dual.toOrderEmbedding.wellFounded hBnoeth.wf
-  have hQ (S : Subrepresentation B.representation) :
-      ∀ (Q : SmoothRep.{0,uG,z} ℂ G) (hQadm : Q.IsAdmissible)
+  have hquotient (S : Subrepresentation B.representation) :
+      ∀ (Q : SmoothRep.{0,uG,z} ℂ G) (hQ : Q.IsAdmissible)
         (p : B.representation.IntertwiningMap Q.representation),
         Function.Surjective p → p.ker = S →
-        ∀ T' : Module.End ℂ Q,
-          (∀ g, Q.representation g ∘ₗ T' = χ g • (T' ∘ₗ Q.representation g)) →
-          twistedDistribution μ Q.representation hQadm T' ∈ L := by
+        ∀ T hT, P Q hQ T hT := by
     induction S using hWF.induction with
     | h S ih =>
-      intro Q hQadm p hp hker T' hT'
+      intro Q hQ p hp hker T hT
       cases subsingleton_or_nontrivial Q with
-      | inl hz =>
-        have hzero : twistedDistribution μ Q.representation hQadm T' = 0 := by
-          apply LinearMap.ext
-          intro f
-          let t := Character.finiteRankIntegratedAction μ Q.representation hQadm f
-          let b : finiteRankEnd Q := ⟨t.val.comp T', t.property.comp_right T'⟩
-          change FiniteRankEnd.trace b = 0
-          have hb : b = 0 := Subtype.ext (LinearMap.ext fun _ => hz.elim _ _)
-          rw [hb, map_zero]
-        exact hzero.symm ▸ L.zero_mem
+      | inl hz => exact hzero Q hQ T hT hz
       | inr hn =>
         have hfQ : Q.HasFiniteLength :=
           hfin.of_surjective (f := Representation.IntertwiningMap.equivLinearMapAsModule _ _ p) hp
@@ -306,27 +275,14 @@ theorem twistedDistribution_mem_of_finiteLength_character :
           change LinearMap.range R.toSubmodule.subtype = LinearMap.ker R.toSubmodule.mkQ
           rw [Submodule.range_subtype, Submodule.ker_mkQ]
         obtain ⟨hU, hC⟩ :=
-          (isAdmissible_iff_of_shortExact hcofinal j q hj hq hseq Q.isSmooth).mp hQadm
-        have hR : ∀ v ∈ R.toSubmodule, T' v ∈ R.toSubmodule := fun v hv =>
-          map_socle_le_of_character_twisted χ hχ T' hT' (Submodule.mem_map_of_mem hv)
-        let TS := subrepresentationRestrictEnd R T' hR
-        let TC := quotientDescendEnd R T' hR
-        have hTS := subrepresentationRestrictEnd_twisted (hS := hR) χ hT'
-        have hTC := quotientDescendEnd_twisted (hS := hR) χ hT'
-        have hT := twistedDistribution_shortExact μ hU hQadm hC j q hj hq hseq
-          TS T' TC (LinearMap.ext fun _ => rfl) (LinearMap.ext fun _ => rfl)
-        rw [hT]
-        apply L.add_mem
-        · have hUfin : U.HasFiniteLength := hfQ.of_injective
+          (isAdmissible_iff_of_shortExact hcofinal j q hj hq hseq Q.isSmooth).mp hQ
+        have hR : ∀ v ∈ R.toSubmodule, T v ∈ R.toSubmodule := fun v hv =>
+          map_socle_le_of_character_twisted χ hχ T hT (Submodule.mem_map_of_mem hv)
+        apply hextension Q hQ R hU hC T hT hR
+        · have hfU : U.HasFiniteLength := hfQ.of_injective
             (f := Representation.IntertwiningMap.equivLinearMapAsModule _ _ j) hj
-          let := (isFiniteLength_iff_isNoetherian_isArtinian.mp hUfin).1
-          let : IsSemisimpleModule (MonoidAlgebra ℂ G) U.representation.asModule :=
-            isSemisimpleModule_socle Q.representation
-          refine twistedDistribution_mem_of_semisimple_character μ χ L U hU TS hTS ?_
-          rintro D hD hirr ⟨i, hi⟩ AD hAD
-          apply hspan D hD hirr _ AD hAD
-          exact CuspidalProductContragredient.isSubquotient_of_injective_of_surjective
-            (i ≫ Q.subtype R) (hj.comp hi) (SmoothRep.ofHom p) hp
+          exact hsemisimple U hU hfU (isSemisimpleModule_socle Q.representation)
+            ⟨Q, ⟨Q.subtype R, hj⟩, ⟨SmoothRep.ofHom p, hp⟩⟩ _ _
         · let p' := q.comp p
           have hlt : S < p'.ker := by
             rw [← hker]
@@ -348,9 +304,61 @@ theorem twistedDistribution_mem_of_finiteLength_character :
               exact (Submodule.Quotient.mk_eq_zero (p := R.toSubmodule)).mpr hv
             have hx0 : p x = 0 := show x ∈ p.ker from heq ▸ hxp
             exact hvne (hx.symm.trans hx0)
-          exact ih p'.ker hlt C hC p' (hq.comp hp) rfl TC hTC
-  exact hQ _ B hB (Representation.IntertwiningMap.id B.representation) Function.surjective_id rfl
-    T hT
+          exact ih p'.ker hlt C hC p' (hq.comp hp) rfl _ _
+  exact hquotient _ B hB (Representation.IntertwiningMap.id B.representation)
+    Function.surjective_id rfl
+
+/-- The twisted distribution of an admissible finite-length representation with a
+`χ`-twisted endomorphism lies in every subspace containing the twisted distributions of all
+`χ`-twisted endomorphisms of its irreducible subquotients. -/
+def CharacterTwistedDistributionConstituentSpanStatement : Prop :=
+  ∀ {G : Type uG} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] [TotallyDisconnectedSpace G] [MeasurableSpace G] [BorelSpace G]
+    (μ : Measure G) [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
+    (χ : G → ℂ), (∀ g, χ g ≠ 0) → ∀ (L : Submodule ℂ (Distribution G))
+    (B : SmoothRep.{0,uG,z} ℂ G) (hB : B.IsAdmissible), B.HasFiniteLength →
+    ∀ T : Module.End ℂ B, (∀ g, B.representation g ∘ₗ T = χ g • (T ∘ₗ B.representation g)) →
+      (∀ (D : SmoothRep.{0,uG,z} ℂ G) (hD : D.IsAdmissible),
+        D.IsIrreducible → SmoothRep.IsSubquotient D B →
+        ∀ A : Module.End ℂ D, (∀ g, D.representation g ∘ₗ A = χ g • (A ∘ₗ D.representation g)) →
+          twistedDistribution μ D.representation hD A ∈ L) →
+      twistedDistribution μ B.representation hB T ∈ L
+
+/-- Remove the socle of each quotient, which a `χ`-twisted endomorphism maps into itself, and
+use additivity of twisted traces. -/
+theorem twistedDistribution_mem_of_finiteLength_character :
+    CharacterTwistedDistributionConstituentSpanStatement.{uG,z} := by
+  intro G _ _ _ _ _ _ _ _ μ _ _ χ hχ L B hB hfin T hT hspan
+  refine characterTwistedEnd_socle_induction χ hχ B hB hfin
+    (fun Q hQ T₀ _ => twistedDistribution μ Q.representation hQ T₀ ∈ L) ?_ ?_ ?_ T hT
+  · intro Q hQ T₀ _ hz
+    have hzero : twistedDistribution μ Q.representation hQ T₀ = 0 := by
+      apply LinearMap.ext
+      intro f
+      let t := Character.finiteRankIntegratedAction μ Q.representation hQ f
+      let b : finiteRankEnd Q := ⟨t.val.comp T₀, t.property.comp_right T₀⟩
+      change FiniteRankEnd.trace b = 0
+      have hb : b = 0 := Subtype.ext (LinearMap.ext fun _ => hz.elim _ _)
+      rw [hb, map_zero]
+    exact hzero.symm ▸ L.zero_mem
+  · rintro Q hQ hlen hsemi ⟨C, ⟨i, hi⟩, ⟨p, hp⟩⟩ T₀ hT₀
+    let := (isFiniteLength_iff_isNoetherian_isArtinian.mp hlen).1
+    let := hsemi
+    refine twistedDistribution_mem_of_semisimple_character μ χ L Q hQ T₀ hT₀ ?_
+    rintro D hD hirr ⟨j, hj⟩ A hA
+    exact hspan D hD hirr
+      (CuspidalProductContragredient.isSubquotient_of_injective_of_surjective
+        (j ≫ i) (hi.comp hj) p hp) A hA
+  · intro Q hQ R hU hC T₀ _ hR hsub hquot
+    let j := SmoothRep.hom (Q.subtype R)
+    let q := SmoothRep.hom (Q.mkQ R)
+    have hseq : LinearMap.range j.toLinearMap = LinearMap.ker q.toLinearMap := by
+      change LinearMap.range R.toSubmodule.subtype = LinearMap.ker R.toSubmodule.mkQ
+      rw [Submodule.range_subtype, Submodule.ker_mkQ]
+    rw [twistedDistribution_shortExact μ hU hQ hC j q (Q.subtype_injective R)
+      (Q.mkQ_surjective R) hseq (subrepresentationRestrictEnd R T₀ hR) T₀
+      (quotientDescendEnd R T₀ hR) (LinearMap.ext fun _ => rfl) (LinearMap.ext fun _ => rfl)]
+    exact L.add_mem hsub hquot
 
 end FiniteLength
 

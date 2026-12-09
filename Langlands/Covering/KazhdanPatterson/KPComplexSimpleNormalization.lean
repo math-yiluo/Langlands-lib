@@ -86,7 +86,23 @@ def KPComplexSimpleNormalizationStatement : Prop :=
             gammaComplex.denominator (complexSimpleGammaArgument n (k j - k i) (s i - s j)) *
               kpComplexIntertwiningIntegral (Equiv.swap i j) (F s) g
 
-theorem kpComplexSimpleNormalization : KPComplexSimpleNormalizationStatement := by
+/-- The normalized simple integral, with its value for coincident angular and radial
+parameters in the two coordinates of the simple root. -/
+def KPComplexSimpleNormalizationWithDivisorStatement : Prop :=
+  ∀ (n : ℕ), 0 < n →
+    ∀ {r : ℕ} {k : Fin r → ℤ} {F : (Fin r → ℂ) → GeneralLinear r ℂ → ℂ},
+      IsKPComplexFlatFamily k F →
+      ∀ {i j : Fin r}, (j : ℕ) = i + 1 → ∀ g : GeneralLinear r ℂ,
+        ∃ N : (Fin r → ℂ) → ℂ,
+          DifferentiableOn ℂ N {s | -1 < (n : ℝ) * (s i - s j).re} ∧
+          (∀ s : Fin r → ℂ, 0 < (s i - s j).re →
+            gammaComplex.denominator (1 + complexSimpleGammaArgument n (k j - k i) (s i - s j)) *
+              N s =
+            gammaComplex.denominator (complexSimpleGammaArgument n (k j - k i) (s i - s j)) *
+              kpComplexIntertwiningIntegral (Equiv.swap i j) (F s) g) ∧
+          (∀ s, k i = k j → s i = s j → N s = (n : ℂ) * (-1 : ℂ) ^ (k i) * F s g)
+
+theorem kpComplexSimpleNormalizationWithDivisor : KPComplexSimpleNormalizationWithDivisorStatement := by
   intro n hn r k F hF i j hj g
   obtain ⟨a, v, κ, hκ, rfl⟩ :=
     PrincipalSeries.exists_diagonalUnits_mul_upperUnipotent_mul_unitaryCompact g
@@ -101,7 +117,8 @@ theorem kpComplexSimpleNormalization : KPComplexSimpleNormalizationStatement := 
       (kpComplexCharacterFamily (k ∘ (Equiv.swap i j).symm) (s ∘ (Equiv.swap i j).symm)) a
   let C : ℂ := 2 * (-1 : ℂ) ^ (k i)
   have hA := complexPolarAmplitude_regularity i.val (by omega) (hF.1 0).1 κ
-  obtain ⟨R, hR, hRval⟩ := kpComplexPolarMellinContinuation n d A hA.1.continuousOn hA.2
+  obtain ⟨R, hR, hRval, hR0⟩ :=
+    kpComplexPolarMellinContinuation_with_value n d A hA.1.continuousOn hA.2
   have hδ : Differentiable ℂ δ := (differentiable_apply i).sub (differentiable_apply j)
   have hB : Differentiable ℂ B := differentiable_complexSeriesCharacter k _ a
   have hH : Differentiable ℂ H :=
@@ -123,21 +140,60 @@ theorem kpComplexSimpleNormalization : KPComplexSimpleNormalizationStatement := 
     simp only [div_eq_mul_inv]
     exact hRD.mul (hH.differentiableOn.inv hHne)
   refine ⟨fun s => B s * (C * (R (δ s) / H s)),
-    hB.differentiableOn.mul (hQ.const_mul C), ?_⟩
-  intro s hs
-  have hsD : s ∈ D := by
-    change -1 < (n : ℝ) * (s i - s j).re
-    have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
-    linarith [mul_pos hn' hs]
-  have hCov := kpComplexIntertwiningIntegral_mem_principalSeries
-    (mem_complexSimpleRegion hj hs) (hF.1 s)
-  calc
-    H s * (B s * (C * (R (δ s) / H s))) =
-        B s * (C * (R (δ s) / H s * H s)) := by ring
-    _ = _ := by
-      rw [div_mul_cancel₀ _ (hHne s hsD), hRval _ hs, hCov.2 a v κ, kpComplexSimplePolar hF hj s hκ hs]
-      change B s * (C * (gammaComplex.denominator (complexSimpleGammaArgument n d (δ s)) * _)) =
-        gammaComplex.denominator (complexSimpleGammaArgument n d (δ s)) * (B s * (C * _))
-      ring
+    hB.differentiableOn.mul (hQ.const_mul C), ?_, ?_⟩
+  · intro s hs
+    have hsD : s ∈ D := by
+      change -1 < (n : ℝ) * (s i - s j).re
+      have hn' : 0 < (n : ℝ) := by exact_mod_cast hn
+      linarith [mul_pos hn' hs]
+    have hCov := kpComplexIntertwiningIntegral_mem_principalSeries
+      (mem_complexSimpleRegion hj hs) (hF.1 s)
+    calc
+      H s * (B s * (C * (R (δ s) / H s))) =
+          B s * (C * (R (δ s) / H s * H s)) := by ring
+      _ = _ := by
+        rw [div_mul_cancel₀ _ (hHne s hsD), hRval _ hs, hCov.2 a v κ, kpComplexSimplePolar hF hj s hκ hs]
+        change B s * (C * (gammaComplex.denominator (complexSimpleGammaArgument n d (δ s)) * _)) =
+          gammaComplex.denominator (complexSimpleGammaArgument n d (δ s)) * (B s * (C * _))
+        ring
+  · intro s hk hs
+    have hd0 : d = 0 := sub_eq_zero.mpr hk.symm
+    have hδ0 : δ s = 0 := sub_eq_zero.mpr hs
+    have hΓ : gammaComplex.denominator 1 = (Real.pi : ℂ) := by
+      change (Complex.Gammaℂ 1)⁻¹ = _
+      rw [Complex.Gammaℂ_one, one_div, inv_inv]
+    have hH0 : H s = (Real.pi : ℂ) := by
+      simpa only [H, hδ0, hd0, complexSimpleGammaArgument, Int.natAbs_zero, Nat.cast_zero,
+        zero_div, add_zero, mul_zero] using hΓ
+    have hDisk : complexDiskCompact 0 = 1 := by
+      apply Units.ext
+      rw [complexDiskCompact_val, Units.val_one]
+      ext l m
+      fin_cases l <;> fin_cases m <;> simp [complexDiskMatrix]
+    have hA0 : A 0 = F 0 κ := by
+      simp [A, complexPolarAmplitude, hDisk]
+    have hswap {β : Type} (f : Fin r → β) (h : f i = f j) :
+        f ∘ (Equiv.swap i j).symm = f := by
+      funext l
+      simp only [Function.comp_apply, Equiv.symm_swap, Equiv.swap_apply_def]
+      split_ifs with hi hj'
+      · rw [hi, h]
+      · rw [hj', h]
+      · rfl
+    have hFval : F s (Iwasawa.diagonalUnits a * (v : GeneralLinear r ℂ) * κ) =
+        B s * F 0 κ := by
+      rw [(hF.1 s).2 a v κ, hF.2 s 0 κ hκ]
+      simp only [B, hswap k hk, hswap s hs]
+    change B s * (C * (R (δ s) / H s)) = _
+    rw [hδ0, hR0 hd0, hH0, hA0, hFval]
+    have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+    dsimp only [C]
+    field_simp [hπ]
+    ring
+
+theorem kpComplexSimpleNormalization : KPComplexSimpleNormalizationStatement := by
+  intro n hn r k F hF i j hj g
+  obtain ⟨N, hN, hval, _⟩ := kpComplexSimpleNormalizationWithDivisor n hn hF hj g
+  exact ⟨N, hN, hval⟩
 
 end Langlands.KazhdanPatterson

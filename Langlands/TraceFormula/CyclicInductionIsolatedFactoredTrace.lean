@@ -1,6 +1,6 @@
 import Langlands.TraceFormula.CyclicInductionAdelicOrbitAgreement
 import Langlands.TraceFormula.CyclicInductionIsolatedTraceNonvanishing
-import Langlands.TraceFormula.CyclicInductionUniformTraceComparison
+import Langlands.TraceFormula.CyclicInductionUniformTraceFromExpansions
 
 /-! # The trace of the selecting tensor on the isolated restriction class -/
 
@@ -136,16 +136,21 @@ term on the lower group, using the matching comparison tensor. -/
 theorem cyclicInductionIsolatedFactoredTrace :
     CyclicInductionIsolatedFactoredTraceStatement b TH iH hiH IH eH hcH := by
   intro TG iG hiG _ IG _ eG hcG _ _ σ hσ χ hχ ω hω S hS μG μH hμ Δ hProd hPos hUnit
-    p w v q₀ hEll φloc locF locG hφloc hlocG hLoc hReg hEqual hKeep φ f g hφ hf facG hint hExp fOne hIso hNV
+    p w v q₀ hEll φloc locF locG hφloc hlocG hLoc _ hEqual hKeep φ f g hφ hf facG hint hExp fOne hIso hNV
   classical
   have hqReg := isRegularSemisimple_of_localProjection_rational K (m * d) v q₀ hEll
   obtain ⟨q, hq⟩ := exists_rationalNormOne_gl (K := K) (n := m * d) q₀
   obtain ⟨Dq⟩ := nonempty_geometricMeasures_of_isRegularSemisimple (K := K) (n := m * d)
     q.val (a := q₀) hq hqReg
-  obtain ⟨c, -, hGM⟩ := generalLinearInductionGlobalMatching K L σ d hσ b m
-    TH iH hiH IH eH hcH TG iG hiG IG eG hcG χ hχ ω hω S hS μG μH hμ Δ hProd hPos hUnit
-  have hmatch := (hGM φloc locG hφloc hlocG hLoc hReg φ g hφ facG w v).1
-  let gOne : H → ℂ := fun x => ∫ a, g (positivePointMap L GLₘ TH iH a * x.val) ∂αH
+  have hωc : Continuous ω := by
+    apply continuous_induced_rng.2
+    change Continuous (fun x => (ω x : ℂ))
+    simp only [hω]
+    exact Units.continuous_val.comp ((χ.adelicDeterminant (m * d)).continuous.comp (EG).continuous)
+  obtain ⟨c, _, hRelated⟩ := cyclicInductionRegularTermAtLevel K L d b m
+    TH iH hiH IH eH hcH TG iG hiG IG eG hcG ω μG μH Δ σ χ S hσ hχ hω hωc hS hμ hProd hPos hUnit
+  have hmatch := hRelated g φ locG φloc hlocG hφloc facG hφ hLoc
+  have hm : 0 < m := pos_of_mul_pos_left (rank_pos_of_isRegularElliptic hEll) (Nat.zero_le d)
   let φOne : G → ℂ := fun x => ∫ a, φ (positivePointMap K GLₙ TG iG a * x.val) ∂αG
   let ωOne := ω.comp (normOneSubgroup K GLₙ).subtype
   let z := (c : ℂ) * Dq.weightedTerm ωOne φOne
@@ -159,7 +164,9 @@ theorem cyclicInductionIsolatedFactoredTrace :
       q₀ hqReg (fun x y hy => hKeep (localPointsEquiv K L m (.inr p) x) y hy)
       r.val r' hr hp x αH
   · intro r r' y hr hy dr
-    exact term_eq_mul_weightedTerm RH RG Measure.haar Measure.haar r.val q.val gOne φOne ωOne (c : ℂ)
-      (hmatch r.val r.property q.val q.property r' q₀ y hr hq hy (Or.inr hEll)) dr Dq
+    have hreg : IsRegularSemisimple (restrictionEmbedding b m r') := by
+      apply (isRegularSemisimple_conj_iff y _).mp
+      rwa [mul_assoc, hy, ← mul_assoc, inv_mul_cancel, one_mul]
+    exact hmatch r.val q.val r' q₀ y hr hq hy hm hreg dr Dq
 
 end Langlands.TraceFormula

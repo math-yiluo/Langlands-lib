@@ -21,46 +21,27 @@ open GeneralLinear HarmonicAnalysis JacquetLanglands MeasureTheory
 
 universe u uV
 
-/-- An irreducible admissible block Levi representation with a determinant-character-covariant
-endomorphism has a twisted character density, locally constant at blockwise regular semisimple
-elements. -/
-def KappaLeviCharacterIrreducibleStatement : Prop :=
+/-- A nonzero determinant-covariant endomorphism of an irreducible admissible
+Levi representation is, in external tensor coordinates, a scalar times the tensor
+of nonzero determinant-covariant factor endomorphisms. -/
+def KappaLeviIntertwinerTensorStatement : Prop :=
   ∀ (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
     [IsNonarchimedeanLocalField F] [CharZero F] (n : ℕ), 0 < n →
-    ∀ (B : BlockShape n) (κ : Fˣ →* Circle),
-    haveI : ∀ i, T2Space (GeneralLinear (B.size i) F) :=
-      fun i => LocalFieldTopology.generalLinear_t2Space F (B.size i)
-    haveI : ∀ i, LocallyCompactSpace (GeneralLinear (B.size i) F) :=
-      fun i => LocalFieldTopology.generalLinear_locallyCompactSpace F (B.size i)
-    haveI : ∀ i, TotallyDisconnectedSpace (GeneralLinear (B.size i) F) :=
-      fun i => LocalFieldTopology.generalLinear_totallyDisconnectedSpace F (B.size i)
-    ∀ {V : Type uV} [AddCommGroup V] [Module ℂ V]
-      (ρ : Representation ℂ (B.Levi F) V) (hρ : IsAdmissible ρ), ρ.IsIrreducible →
-      ∀ A : Module.End ℂ V, (∀ m : B.Levi F,
-        ρ m ∘ₗ A = (leviKappaCharacter κ B m : ℂ) • (A ∘ₗ ρ m)) →
-      ∃ Θ : B.Levi F → ℂ, IsTwistedCharacterFunction ρ hρ A Θ ∧
-        ∀ m : B.Levi F, (∀ i, IsRegularSemisimple (m i)) → ∀ᶠ x in nhds m, Θ x = Θ m
+    ∀ (B : BlockShape n) (κ : Fˣ →* Circle)
+      {V : Type uV} [AddCommGroup V] [Module ℂ V]
+      (ρ : Representation ℂ (B.Levi F) V), IsAdmissible ρ → ρ.IsIrreducible →
+      ∀ A : Module.End ℂ V, A ≠ 0 →
+      (∀ m : B.Levi F, ρ m ∘ₗ A = (leviKappaCharacter κ B m : ℂ) • (A ∘ₗ ρ m)) →
+      ∃ (σ : ∀ i, SmoothRep.{0, u, uV} ℂ (GeneralLinear (B.size i) F)),
+        (∀ i, (σ i).IsIrreducible) ∧ (∀ i, (σ i).IsAdmissible) ∧
+        ∃ (e : ρ.Equiv (FiniteTensor.external fun i => (σ i).representation))
+          (T : ∀ i, Module.End ℂ (σ i)) (a : ℂ),
+          (∀ i, IsKappaIntertwiner κ (σ i).representation (T i)) ∧
+            e.toLinearEquiv.conj A = a • PiTensorProduct.map T
 
-theorem kappaLeviCharacterIrreducible : KappaLeviCharacterIrreducibleStatement.{u, uV} := by
-  intro F _ _ _ _ _ n hn B κ V _ _ ρ hρ hIrrρ A hA
-  have : ∀ i, T2Space (GeneralLinear (B.size i) F) :=
-    fun i => LocalFieldTopology.generalLinear_t2Space F (B.size i)
-  have : ∀ i, LocallyCompactSpace (GeneralLinear (B.size i) F) :=
-    fun i => LocalFieldTopology.generalLinear_locallyCompactSpace F (B.size i)
-  have : ∀ i, TotallyDisconnectedSpace (GeneralLinear (B.size i) F) :=
-    fun i => LocalFieldTopology.generalLinear_totallyDisconnectedSpace F (B.size i)
-  have : ∀ i, SecondCountableTopology (GeneralLinear (B.size i) F) :=
-    fun i => LocalFieldTopology.generalLinear_secondCountableTopology F (B.size i)
-  classical
-  by_cases hA₀ : A = 0
-  · subst A
-    refine ⟨fun _ => 0, ?_, fun _ _ => Filter.Eventually.of_forall fun _ => rfl⟩
-    let _ : MeasurableSpace (B.Levi F) := borel (B.Levi F)
-    have _ : BorelSpace (B.Levi F) := ⟨rfl⟩
-    intro μ _
-    refine ⟨locallyIntegrable_zero, fun f => ?_⟩
-    simpa using congrArg (fun D : Distribution (B.Levi F) => D f)
-      (twistedDistribution_smul μ ρ hρ 0 1)
+set_option maxHeartbeats 1400000 in
+theorem kappaLeviIntertwinerTensor : KappaLeviIntertwinerTensorStatement.{u,uV} := by
+  intro F _ _ _ _ _ n hn B κ V _ _ ρ hρ hIrrρ A hA₀ hA
   have hFac := CuspidalSupport.padicLeviAdmissibleFactorization.{u, uV}
     (CharZeroLocalField.residueChar F) (CharZeroLocalField.padicField F)
     (CharZeroLocalField.topologicalData F) n hn B
@@ -139,16 +120,62 @@ theorem kappaLeviCharacterIrreducible : KappaLeviCharacterIrreducibleStatement.{
       change (T i) ((χᵢ i g : ℂ) • π i g v) = π i g (T i v) at hv
       rw [map_smul] at hv
       exact hv.symm
+  exact ⟨σ, hIrrσ, hAdmσ, e', (fun i => (T i).toLinearMap), a, hT, hConj⟩
+
+/-- An irreducible admissible block Levi representation with a determinant-character-covariant
+endomorphism has a twisted character density, locally constant at blockwise regular semisimple
+elements. -/
+def KappaLeviCharacterIrreducibleStatement : Prop :=
+  ∀ (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
+    [IsNonarchimedeanLocalField F] [CharZero F] (n : ℕ), 0 < n →
+    ∀ (B : BlockShape n) (κ : Fˣ →* Circle),
+    haveI : ∀ i, T2Space (GeneralLinear (B.size i) F) :=
+      fun i => LocalFieldTopology.generalLinear_t2Space F (B.size i)
+    haveI : ∀ i, LocallyCompactSpace (GeneralLinear (B.size i) F) :=
+      fun i => LocalFieldTopology.generalLinear_locallyCompactSpace F (B.size i)
+    haveI : ∀ i, TotallyDisconnectedSpace (GeneralLinear (B.size i) F) :=
+      fun i => LocalFieldTopology.generalLinear_totallyDisconnectedSpace F (B.size i)
+    ∀ {V : Type uV} [AddCommGroup V] [Module ℂ V]
+      (ρ : Representation ℂ (B.Levi F) V) (hρ : IsAdmissible ρ), ρ.IsIrreducible →
+      ∀ A : Module.End ℂ V, (∀ m : B.Levi F,
+        ρ m ∘ₗ A = (leviKappaCharacter κ B m : ℂ) • (A ∘ₗ ρ m)) →
+      ∃ Θ : B.Levi F → ℂ, IsTwistedCharacterFunction ρ hρ A Θ ∧
+        ∀ m : B.Levi F, (∀ i, IsRegularSemisimple (m i)) → ∀ᶠ x in nhds m, Θ x = Θ m
+
+theorem kappaLeviCharacterIrreducible : KappaLeviCharacterIrreducibleStatement.{u, uV} := by
+  intro F _ _ _ _ _ n hn B κ V _ _ ρ hρ hIrrρ A hA
+  have : ∀ i, T2Space (GeneralLinear (B.size i) F) :=
+    fun i => LocalFieldTopology.generalLinear_t2Space F (B.size i)
+  have : ∀ i, LocallyCompactSpace (GeneralLinear (B.size i) F) :=
+    fun i => LocalFieldTopology.generalLinear_locallyCompactSpace F (B.size i)
+  have : ∀ i, TotallyDisconnectedSpace (GeneralLinear (B.size i) F) :=
+    fun i => LocalFieldTopology.generalLinear_totallyDisconnectedSpace F (B.size i)
+  have : ∀ i, SecondCountableTopology (GeneralLinear (B.size i) F) :=
+    fun i => LocalFieldTopology.generalLinear_secondCountableTopology F (B.size i)
+  classical
+  by_cases hA₀ : A = 0
+  · subst A
+    refine ⟨fun _ => 0, ?_, fun _ _ => Filter.Eventually.of_forall fun _ => rfl⟩
+    let _ : MeasurableSpace (B.Levi F) := borel (B.Levi F)
+    have _ : BorelSpace (B.Levi F) := ⟨rfl⟩
+    intro μ _
+    refine ⟨locallyIntegrable_zero, fun f => ?_⟩
+    simpa using congrArg (fun D : Distribution (B.Levi F) => D f)
+      (twistedDistribution_smul μ ρ hρ 0 1)
+  obtain ⟨σ, hIrrσ, hAdmσ, e', T, a, hT, hConj⟩ :=
+    kappaLeviIntertwinerTensor F n hn B κ ρ hρ hIrrρ A hA₀ hA
+  let π (i : Fin B.length) := (σ i).representation
+  let hAdmξ := FiniteTensor.isAdmissible_external π hAdmσ
   have hFactorDensity (i : Fin B.length) :
       ∃ Θ : GeneralLinear (B.size i) F → ℂ,
-        IsTwistedCharacterFunction (π i) (hAdmσ i) (T i).toLinearMap Θ ∧
+        IsTwistedCharacterFunction (π i) (hAdmσ i) (T i) Θ ∧
           ∀ g, IsRegularSemisimple g → ∀ᶠ x in nhds g, Θ x = Θ g :=
     kappaTwistedCharacterLocalIntegrabilityFromDeterminantPreimage.{u, uV}
       determinantPreimageCharacterLocalIntegrability.{u, uV} F (B.size i) κ
-      (π i) (hAdmσ i) (hIrrσ i) (T i).toLinearMap (hT i)
+      (π i) (hAdmσ i) (hIrrσ i) (T i) (hT i)
   choose Θ hΘ hLoc using hFactorDensity
   have hProduct := (isTwistedCharacterFunction_external π hAdmσ
-    (fun i => (T i).toLinearMap) Θ hΘ).smul a
+    T Θ hΘ).smul a
   refine ⟨fun m => a * ∏ i, Θ i (m i), ?_, fun m hm => ?_⟩
   · let _ : MeasurableSpace (B.Levi F) := borel (B.Levi F)
     have _ : BorelSpace (B.Levi F) := ⟨rfl⟩

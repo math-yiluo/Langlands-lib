@@ -30,34 +30,37 @@ local notation "σ" => D.rationalInvolution
 local notation "G" => AlgebraInvolution.Points σ ℝ
 local notation "G₁" => ↥(normOne σ)
 
-/-- It suffices to compare the weighted traces for tests covariant under the full real centre
+/-- The weighted trace comparison for tests covariant under the full real centre
 whose stable orbital integrals agree for measures of density scale one. -/
+def HarrisKottwitzCentrallyCovariantComparison : Prop :=
+  letI : Module.Finite ℚ A := D.finite_rat
+  D.IsDivision → (3 ≤ n ∨ ∃ τ, τ ≠ C.distinguished) → IsIrreducibleCoefficient D ρ →
+  ∀ χ : Subgroup.center G →* ℂˣ, HasCentralCharacter σ (D.coefficientRepresentation ρ) χ →
+  ∀ μ : Measure G₁, IsHaarMeasure μ →
+  (∀ γ : G, IsSemisimple D C γ → Nonempty (StableClassMeasures D C μ γ)) →
+  ∀ {U : Type} [AddCommGroup U] [Module ℂ U]
+    (π : Representation ℂ D.rationalInvolution.FiniteAdelicPoints U),
+    Langlands.IsAdmissible π → π.IsIrreducible →
+  ∀ f₁ f₂ : TestFunction σ χ, IsCentrallyCovariant D f₁ → IsCentrallyCovariant D f₂ →
+  (∀ γ : G, IsSemisimple D C γ → ∀ N : StableClassMeasures D C μ γ, N.densityScale = 1 →
+    stableOrbitalIntegral D C N f₁.toFun = stableOrbitalIntegral D C N f₂.toFun) →
+  (∀ P : RealRepresentation.{u,v,w,h} D C, HasCentralCharacter σ P.linearAction χ⁻¹ →
+    ¬ HasDualInfinitesimalCharacter D C ρ P →
+      P.HasTrace μ f₁.toFun 0 ∧ P.HasTrace μ f₂.toFun 0) →
+  ∀ (r : ℕ) (P : Fin r → RealRepresentation.{u,v,w,h} D C),
+    (Pairwise fun j k => ¬ (P j).IsInfinitesimallyEquivalent (P k)) →
+    (∀ j, (P j).IsUnitaryOnNormOne ∧ HasCentralCharacter σ (P j).linearAction χ⁻¹) →
+    (∀ Q : RealRepresentation.{u,v,w,h} D C, HasCentralCharacter σ Q.linearAction χ⁻¹ →
+      HasDualInfinitesimalCharacter D C ρ Q → automorphicMultiplicity D C Q π ≠ 0 →
+      ∃ j, Q.IsInfinitesimallyEquivalent (P j)) →
+  ∀ t₁ t₂ : Fin r → ℂ, (∀ j, (P j).HasTrace μ f₁.toFun (t₁ j)) →
+    (∀ j, (P j).HasTrace μ f₂.toFun (t₂ j)) →
+    ∑ j, (automorphicMultiplicity D C (P j) π : ℂ) * t₁ j =
+      ∑ j, (automorphicMultiplicity D C (P j) π : ℂ) * t₂ j
+
+/-- It suffices to prove the centrally covariant comparison. -/
 theorem HarrisKottwitzPseudoStabilizationStatement.of_centrallyCovariant
-    (hcompare :
-      letI : Module.Finite ℚ A := D.finite_rat
-      D.IsDivision → (3 ≤ n ∨ ∃ τ, τ ≠ C.distinguished) → IsIrreducibleCoefficient D ρ →
-      ∀ χ : Subgroup.center G →* ℂˣ, HasCentralCharacter σ (D.coefficientRepresentation ρ) χ →
-      ∀ μ : Measure G₁, IsHaarMeasure μ →
-      (∀ γ : G, IsSemisimple D C γ → Nonempty (StableClassMeasures D C μ γ)) →
-      ∀ {U : Type} [AddCommGroup U] [Module ℂ U]
-        (π : Representation ℂ D.rationalInvolution.FiniteAdelicPoints U),
-        Langlands.IsAdmissible π → π.IsIrreducible →
-      ∀ f₁ f₂ : TestFunction σ χ, IsCentrallyCovariant D f₁ → IsCentrallyCovariant D f₂ →
-      (∀ γ : G, IsSemisimple D C γ → ∀ N : StableClassMeasures D C μ γ, N.densityScale = 1 →
-        stableOrbitalIntegral D C N f₁.toFun = stableOrbitalIntegral D C N f₂.toFun) →
-      (∀ P : RealRepresentation.{u,v,w,h} D C, HasCentralCharacter σ P.linearAction χ⁻¹ →
-        ¬ HasDualInfinitesimalCharacter D C ρ P →
-          P.HasTrace μ f₁.toFun 0 ∧ P.HasTrace μ f₂.toFun 0) →
-      ∀ (r : ℕ) (P : Fin r → RealRepresentation.{u,v,w,h} D C),
-        (Pairwise fun j k => ¬ (P j).IsInfinitesimallyEquivalent (P k)) →
-        (∀ j, (P j).IsUnitaryOnNormOne ∧ HasCentralCharacter σ (P j).linearAction χ⁻¹) →
-        (∀ Q : RealRepresentation.{u,v,w,h} D C, HasCentralCharacter σ Q.linearAction χ⁻¹ →
-          HasDualInfinitesimalCharacter D C ρ Q → automorphicMultiplicity D C Q π ≠ 0 →
-          ∃ j, Q.IsInfinitesimallyEquivalent (P j)) →
-      ∀ t₁ t₂ : Fin r → ℂ, (∀ j, (P j).HasTrace μ f₁.toFun (t₁ j)) →
-        (∀ j, (P j).HasTrace μ f₂.toFun (t₂ j)) →
-        ∑ j, (automorphicMultiplicity D C (P j) π : ℂ) * t₁ j =
-          ∑ j, (automorphicMultiplicity D C (P j) π : ℂ) * t₂ j) :
+    (hcompare : HarrisKottwitzCentrallyCovariantComparison.{u,v,w,a,h} D C ρ) :
     HarrisKottwitzPseudoStabilizationStatement.{u,v,w,a,h} D C ρ := by
   intro hdivision hrank hirr χ hχ μ hμ hmeasures U hU hmodule π hadm hπ f₁ f₂
     hf₁ hf₂ hzero r P hdistinct hP hexhaustive t₁ t₂ ht₁ ht₂

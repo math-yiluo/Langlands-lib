@@ -22,7 +22,7 @@ vanishing constant terms and upper orbital windows with elliptic
 lower images. Pull the three windows back along the unique-place
 tensor isomorphisms and apply weak approximation. Under the
 isomorphism to a completion, mapping the restriction basis gives
-the same lower matrix, so lower ellipticity implies upper ellipticity.
+the same lower matrix. With regular semisimple restriction, `isRegularElliptic_uniqueCompletion_iff_of_restriction_regular` identifies ellipticity of the matrix at the unique completion with ellipticity of its restriction.
 Ellipticity of the localization of the restricted rational matrix
 implies ellipticity over the base field.
 

@@ -53,7 +53,9 @@ private theorem exists_succBlockShape (B : BlockShape (n + 1)) :
   exact ⟨B.length, r, hr, BlockShape.ext_of_size rfl hrSize⟩
 
 set_option maxHeartbeats 1600000 in
-private theorem chamber_integral_of_character_functions
+/-- The chamber comparison at volume-one Haar normalization for locally constant
+regular character densities. -/
+theorem compactJacquetChamberIntegral_of_characterFunctions
     (B : BlockShape (n + 1)) (hJ : IsAdmissible (ρJ B))
     (ΘG : GeneralLinear (n + 1) F.Carrier → ℂ) (ΘM : B.Levi F.Carrier → ℂ)
     (hΘG : IsTwistedCharacterFunction ρ hρ A ΘG)
@@ -132,7 +134,7 @@ theorem compactJacquetChamberTrace : CompactJacquetChamberTraceStatement F ρ κ
       have he := integral_sum_measure (hsum ▸ hφ)
       rwa [← hsum] at he
     _ = _ := tsum_congr fun B =>
-      chamber_integral_of_character_functions F ρ κ hκ hρ A hA B (hJ B) ΘG (ΘM B)
+      compactJacquetChamberIntegral_of_characterFunctions F ρ κ hκ hρ A hA B (hJ B) ΘG (ΘM B)
         hΘG (hΘM B) hlocG (hlocM B) f
 
 end Langlands.BaseChange

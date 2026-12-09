@@ -1,0 +1,5 @@
+# Integral lattice preservation by a power at tame level
+
+For the prime-to-\(p\) frames of the PEL moduli problem, `AwayFrame.awayLinearEquiv` restricts tensor linearity to the scalar away adeles. Conjugating right multiplication by a frame gives the tame group action on the actual rational away Tate module. The right multiplication convention is encoded by the opposite group. [Kottwitz, *Points on some Shimura varieties over finite fields*, §5, pp. 390–391](https://doi.org/10.1090/S0894-0347-1992-1124982-1)
+
+`exists_pow_preserving_awayLattice` applies the compact open integral lattice theorem for the geometric Tate module. Preserving the lattice in both directions defines an open subgroup of the compact tame level. To prove openness, choose a finite basis of the integral Tate module over the away profinite integers and use continuity of the action on each basis element, for both the group element and its inverse. The subgroup has finite index, so some positive power of any element belongs to it. This gives the two integral lattice inclusions on the actual Tate module.

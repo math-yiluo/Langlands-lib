@@ -166,7 +166,9 @@ local notation "ρ" => letI := fun i => (D (B.size i)).topology;
 
 set_option maxHeartbeats 900000 in
 include hn hG hskew hrad in
-private theorem nonempty_equiv_twist_blockExternal (χ : Γ →* ℂˣ) (hχ : Ẑ ⊔ N̂ ≤ χ.ker) :
+/-- Under the torus law and radical hypotheses, the external product of genuine block
+representations is invariant under twists trivial on the central and determinant-power tuples. -/
+theorem nonempty_equiv_twist_blockExternal (χ : Γ →* ℂˣ) (hχ : Ẑ ⊔ N̂ ≤ χ.ker) :
     Nonempty ((ρ).Equiv (Langlands.twist χ (ρ))) := by
   classical
   let : ∀ i, TopologicalSpace ((G) (B.size i)).Extension := fun i => (D (B.size i)).topology

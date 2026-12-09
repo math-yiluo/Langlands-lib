@@ -1,0 +1,7 @@
+# Finite order of tame-level automorphisms
+
+`exists_tameCoordinate` expresses the action of a self-isomorphism of a tame-level tuple in a frame representing its tame orbit. The orbit compatibility supplies an element of the compact open level that acts by right multiplication in that frame. This uses the orbit formulation of the prime-to-\(p\) level. [Kottwitz, *Points on some Shimura varieties over finite fields*, §5, pp. 390–391](https://doi.org/10.1090/S0894-0347-1992-1124982-1)
+
+Over an algebraically closed field, `isOfFinOrder_of_tameCoordinate` takes a positive power of the localized automorphism for which both arrows preserve the integral away Tate lattice. The square of this power still preserves the lattice and has a positive rational polarization scalar. Integral lattice reflection gives an actual abelian scheme automorphism. The proof clears positive scalar denominators on the actual polarization numerator of the tuple, then uses degree comparison to show that the automorphism preserves that polarization. Polarized rigidity gives finite order of the actual automorphism. This passes to the prime-localization and implies finite order of the original localized automorphism.
+
+`isOfFinOrder_tameCoordinate` passes finite order back to the tame group. If a positive power acts as the identity, evaluating the framed action at the unit of the scalar-extended algebra shows that the corresponding power of the tame element is the identity.

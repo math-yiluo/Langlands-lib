@@ -1,0 +1,7 @@
+# The determinant of the transported unitary tangent basis
+
+The determinant comparison in item U6 uses a CM-type idempotent from a split presentation of the center over the p-adic algebraic closure. The nontrivial automorphism of the CM extension pairs the embeddings without fixed points. Taking one coordinate from each pair gives an idempotent whose involution is its complement. Its image in the ambient tensor algebra is central.
+
+The reference tangent vectors remain independent after scalar extension. On the skew subspace, a vector killed by the CM-type idempotent is also killed by its complement, by applying the involution. Projecting the reference vectors to the CM type therefore preserves their independence.
+
+At a regular point the geometric commutant is commutative. Two conjugators with the same source and target differ by an element of the reference commutant, so that they act identically on the reference tangent vectors. The matrix comparing a normalized basis with the conjugated reference basis over the base field consequently extends to the specified matrix over the algebraic closure. Its determinant is one by injectivity of scalar extension. This computes the basis comparison in `UnitaryTangentVolume.IsAssociatedHaar`. Kottwitz's orbital-integral comparison uses Haar measures that are compatible under conjugation of the centralizers. [Kottwitz 1986, pp. 239 and 243–244](https://www.numdam.org/item/CM_1986__60_2_237_0/).

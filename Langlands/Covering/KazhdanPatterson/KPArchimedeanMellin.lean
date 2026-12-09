@@ -17,6 +17,69 @@ open NormalizedIntertwining.Archimedean.RealRankOneFourier
 open scoped Topology
 
 /-- An entire multiplier that vanishes at each pole supplied by a nonzero Taylor coefficient
+regularizes the truncated Mellin transform. At a zero of the multiplier at the origin the value
+is its derivative times the constant Taylor coefficient. -/
+theorem exists_mul_truncatedMellin_extension_with_value
+    {N : ℕ} {f : ℝ → ℂ} {a : Fin N → ℂ} {C : ℝ}
+    {D : ℂ → ℂ} (hD : Differentiable ℂ D)
+    (hzero : ∀ j, a j ≠ 0 → D (-(j.val : ℂ)) = 0)
+    (hlocal : LocallyIntegrableOn (TruncatedMellin.remainder f a) (Ioi 0))
+    (hbound : ∀ t ∈ Ioc (0 : ℝ) 1, ‖TruncatedMellin.remainder f a t‖ ≤ C * t ^ N) :
+    ∃ R : ℂ → ℂ, DifferentiableOn ℂ R {s | -(N : ℝ) < s.re} ∧
+      (∀ s : ℂ, 0 < s.re → R s = D s * mellin ((Ioc 0 1).indicator f) s) ∧
+      (∀ hN : 0 < N, D 0 = 0 → R 0 = deriv D 0 * a ⟨0, hN⟩) := by
+  let q (j : Fin N) : ℂ → ℂ := dslope D (-(j.val : ℂ))
+  have hq (j : Fin N) : Differentiable ℂ (q j) := by
+    rw [← differentiableOn_univ]
+    exact (Complex.differentiableOn_dslope Filter.univ_mem).mpr hD.differentiableOn
+  refine ⟨fun s => D s * mellin (TruncatedMellin.remainder f a) s + ∑ j, q j s * a j, ?_, ?_, ?_⟩
+  · exact (hD.differentiableOn.mul
+      (TruncatedMellin.differentiableOn_mellin_remainder hlocal hbound)).add
+      (Differentiable.fun_sum (u := Finset.univ) fun j _ => (hq j).mul_const (a j)).differentiableOn
+  · intro s hs
+    let P := TruncatedMellin.denominator N s
+    have hj (j : Fin N) : s + (j.val : ℂ) ≠ 0 := by
+      intro h
+      have hr := congrArg Complex.re h
+      simp only [Complex.add_re, Complex.natCast_re, Complex.zero_re] at hr
+      exact (add_pos_of_pos_of_nonneg hs (Nat.cast_nonneg j.val)).ne' hr
+    have hP : P ≠ 0 := Finset.prod_ne_zero_iff.mpr fun j _ => hj j
+    have hN := TruncatedMellin.numerator_eq_smul_mellin hlocal hbound hs
+    change TruncatedMellin.numerator f a s = P * mellin ((Ioc 0 1).indicator f) s at hN
+    apply mul_left_cancel₀ hP
+    rw [mul_left_comm P (D s), ← hN]
+    change P * (D s * mellin (TruncatedMellin.remainder f a) s + ∑ j, q j s * a j) =
+      D s * (P * mellin (TruncatedMellin.remainder f a) s +
+        ∑ j, (∏ i ∈ Finset.univ.erase j, (s + (i.val : ℂ))) * a j)
+    rw [mul_add, mul_add, mul_left_comm P, Finset.mul_sum, Finset.mul_sum]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j hj'
+    by_cases ha : a j = 0
+    · simp [ha]
+    have he : (s + (j.val : ℂ)) * q j s = D s := by
+      simpa only [q, sub_neg_eq_add, smul_eq_mul] using sub_smul_dslope_of_zero (hzero j ha) s
+    have hp : P =
+        (∏ i ∈ Finset.univ.erase j, (s + (i.val : ℂ))) * (s + (j.val : ℂ)) :=
+      (Finset.prod_erase_mul _ _ hj').symm
+    rw [hp, mul_assoc _ (s + (j.val : ℂ)), ← mul_assoc (s + (j.val : ℂ)), he, mul_left_comm]
+  · intro hN hD0
+    let j₀ : Fin N := ⟨0, hN⟩
+    change D 0 * mellin (TruncatedMellin.remainder f a) 0 + (∑ j, q j 0 * a j) =
+      deriv D 0 * a j₀
+    rw [hD0, zero_mul, zero_add, Finset.sum_eq_single j₀]
+    · simp [q, j₀, dslope_same]
+    · intro j _ hj
+      by_cases ha : a j = 0
+      · simp [ha]
+      have hj' : j.val ≠ 0 := fun h => hj (Fin.ext h)
+      have hq0 : (j.val : ℂ) * q j 0 = 0 := by
+        simpa only [q, sub_neg_eq_add, zero_add, smul_eq_mul, hD0]
+          using sub_smul_dslope_of_zero (hzero j ha) (0 : ℂ)
+      rw [(mul_eq_zero.mp hq0).resolve_left (Nat.cast_ne_zero.mpr hj'), zero_mul]
+    · simp
+
+/-- An entire multiplier that vanishes at each pole supplied by a nonzero Taylor coefficient
 regularizes the truncated Mellin transform on the half-plane of the Taylor remainder. -/
 theorem exists_mul_truncatedMellin_extension {N : ℕ} {f : ℝ → ℂ} {a : Fin N → ℂ} {C : ℝ}
     {D : ℂ → ℂ} (hD : Differentiable ℂ D)
@@ -25,41 +88,9 @@ theorem exists_mul_truncatedMellin_extension {N : ℕ} {f : ℝ → ℂ} {a : Fi
     (hbound : ∀ t ∈ Ioc (0 : ℝ) 1, ‖TruncatedMellin.remainder f a t‖ ≤ C * t ^ N) :
     ∃ R : ℂ → ℂ, DifferentiableOn ℂ R {s | -(N : ℝ) < s.re} ∧
       ∀ s : ℂ, 0 < s.re → R s = D s * mellin ((Ioc 0 1).indicator f) s := by
-  let q (j : Fin N) : ℂ → ℂ := dslope D (-(j.val : ℂ))
-  have hq (j : Fin N) : Differentiable ℂ (q j) := by
-    rw [← differentiableOn_univ]
-    exact (Complex.differentiableOn_dslope Filter.univ_mem).mpr hD.differentiableOn
-  refine ⟨fun s => D s * mellin (TruncatedMellin.remainder f a) s + ∑ j, q j s * a j, ?_, ?_⟩
-  · exact (hD.differentiableOn.mul
-      (TruncatedMellin.differentiableOn_mellin_remainder hlocal hbound)).add
-      (Differentiable.fun_sum (u := Finset.univ) fun j _ => (hq j).mul_const (a j)).differentiableOn
-  intro s hs
-  let P := TruncatedMellin.denominator N s
-  have hj (j : Fin N) : s + (j.val : ℂ) ≠ 0 := by
-    intro h
-    have hr := congrArg Complex.re h
-    simp only [Complex.add_re, Complex.natCast_re, Complex.zero_re] at hr
-    exact (add_pos_of_pos_of_nonneg hs (Nat.cast_nonneg j.val)).ne' hr
-  have hP : P ≠ 0 := Finset.prod_ne_zero_iff.mpr fun j _ => hj j
-  have hN := TruncatedMellin.numerator_eq_smul_mellin hlocal hbound hs
-  change TruncatedMellin.numerator f a s = P * mellin ((Ioc 0 1).indicator f) s at hN
-  apply mul_left_cancel₀ hP
-  rw [mul_left_comm P (D s), ← hN]
-  change P * (D s * mellin (TruncatedMellin.remainder f a) s + ∑ j, q j s * a j) =
-    D s * (P * mellin (TruncatedMellin.remainder f a) s +
-      ∑ j, (∏ i ∈ Finset.univ.erase j, (s + (i.val : ℂ))) * a j)
-  rw [mul_add, mul_add, mul_left_comm P, Finset.mul_sum, Finset.mul_sum]
-  congr 1
-  apply Finset.sum_congr rfl
-  intro j hj'
-  by_cases ha : a j = 0
-  · simp [ha]
-  have he : (s + (j.val : ℂ)) * q j s = D s := by
-    simpa only [q, sub_neg_eq_add, smul_eq_mul] using sub_smul_dslope_of_zero (hzero j ha) s
-  have hp : P =
-      (∏ i ∈ Finset.univ.erase j, (s + (i.val : ℂ))) * (s + (j.val : ℂ)) :=
-    (Finset.prod_erase_mul _ _ hj').symm
-  rw [hp, mul_assoc _ (s + (j.val : ℂ)), ← mul_assoc (s + (j.val : ℂ)), he, mul_left_comm]
+  obtain ⟨R, hR, hval, _⟩ :=
+    exists_mul_truncatedMellin_extension_with_value hD hzero hlocal hbound
+  exact ⟨R, hR, hval⟩
 
 private theorem differentiable_middleAngleIntegral {F : ℝ → ℂ} (hF : Continuous F) :
     Differentiable ℂ (middleIntegral F) := by
@@ -146,8 +177,16 @@ def KPRealAngleMellinContinuationStatement : Prop :=
         R u = gammaReal.denominator (n * u + p.val) *
           ∫ θ in Ioo 0 Real.pi, angleIntegrand F u θ
 
-/-- Holomorphic continuation on the half-plane of the first-order endpoint remainders. -/
-theorem kpRealAngleMellinContinuation : KPRealAngleMellinContinuationStatement := by
+/-- In even parity, the value at zero is the sum of the two endpoint amplitudes
+times the derivative of the reciprocal real gamma factor. -/
+theorem kpRealAngleMellinContinuation_with_value :
+    ∀ (n : ℕ) (p : Fin 2) (F : ℝ → ℂ), ContDiff ℝ 1 F →
+      (p ≠ 0 → F 0 + F Real.pi = 0) →
+      ∃ R : ℂ → ℂ, DifferentiableOn ℂ R {u | -1 < u.re} ∧
+        (∀ u : ℂ, 0 < u.re →
+          R u = gammaReal.denominator (n * u + p.val) *
+            ∫ θ in Ioo 0 Real.pi, angleIntegrand F u θ) ∧
+        (p = 0 → R 0 = (n : ℂ) / 2 * (F 0 + F Real.pi)) := by
   intro n p F hF hp
   let F' : ℝ → ℂ := fun θ => F (Real.pi - θ)
   have hF' : ContDiff ℝ 1 F' := hF.comp (contDiff_const.sub contDiff_id)
@@ -184,11 +223,12 @@ theorem kpRealAngleMellinContinuation : KPRealAngleMellinContinuationStatement :
     subst p j
     simp only [D, Fin.val_zero, Nat.cast_zero, neg_zero, mul_zero, add_zero]
     exact (gammaReal_isPole 0).mpr ⟨0, by simp⟩
-  obtain ⟨M, hM, hMeq⟩ := exists_mul_truncatedMellin_extension hD hzero haloc hbound
+  obtain ⟨M, hM, hMeq, hM0⟩ :=
+    exists_mul_truncatedMellin_extension_with_value hD hzero haloc hbound
   let Q : ℂ → ℂ := fun u => (1 / 2 : ℂ) ^ u
   have hQ : Differentiable ℂ Q :=
     differentiable_id.const_cpow (Or.inl (by norm_num : (1 / 2 : ℂ) ≠ 0))
-  refine ⟨fun u => D u * middleIntegral F u + Q u * M u, ?_, ?_⟩
+  refine ⟨fun u => D u * middleIntegral F u + Q u * M u, ?_, ?_, ?_⟩
   · exact ((hD.mul (differentiable_middleAngleIntegral hF.continuous)).differentiableOn).add
       (hQ.differentiableOn.mul (by simpa only [Nat.cast_one] using hM))
   · intro u hu
@@ -202,5 +242,39 @@ theorem kpRealAngleMellinContinuation : KPRealAngleMellinContinuationStatement :
       funext fun t => by by_cases ht : t ∈ Ioc (0 : ℝ) 1 <;> simp [A, ht], hm]
     change D u * middleIntegral F u + Q u * _ = D u * (middleIntegral F u + Q u * _)
     ring
+  · intro hp0
+    subst p
+    have hD0 : D 0 = 0 := by
+      simp only [D, Fin.val_zero, Nat.cast_zero, mul_zero, add_zero]
+      exact (gammaReal_isPole 0).mpr ⟨0, by simp⟩
+    have hΓ : gammaReal.denominator 2 = (Real.pi : ℂ) := by
+      change (Complex.Gammaℝ 2)⁻¹ = _
+      rw [Complex.Gammaℝ_def, show (2 : ℂ) / 2 = 1 by norm_num,
+        show -(2 : ℂ) / 2 = -1 by norm_num, Complex.Gamma_one,
+        mul_one, Complex.cpow_neg_one, inv_inv]
+    have hshift := (gammaReal.entire ((n : ℂ) * 0 + 2)).hasDerivAt.comp (0 : ℂ)
+      (((hasDerivAt_id (0 : ℂ)).const_mul (n : ℂ)).add_const 2)
+    have hd := (((hasDerivAt_id (0 : ℂ)).const_mul (n : ℂ)).mul hshift).div_const
+      (2 * (Real.pi : ℂ))
+    have heq : D = fun u => (n : ℂ) * u *
+        gammaReal.denominator ((n : ℂ) * u + 2) / (2 * (Real.pi : ℂ)) := by
+      funext u
+      simpa only [D, Fin.val_zero, Nat.cast_zero, add_zero] using
+        gammaReal_denominator_recurrence ((n : ℂ) * u)
+    have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+    have hderiv : deriv D 0 = (n : ℂ) / 2 := by
+      rw [heq]
+      refine hd.deriv.trans ?_
+      simp [Function.comp_apply, id, hΓ]
+      field_simp [hπ]
+    change D 0 * middleIntegral F 0 + Q 0 * M 0 = _
+    rw [hD0, zero_mul, zero_add, hM0 (by decide) hD0, hderiv]
+    simp [Q, a, A, F', endpointAmplitude_zero]
+
+/-- Holomorphic continuation on the half-plane of the first-order endpoint remainders. -/
+theorem kpRealAngleMellinContinuation : KPRealAngleMellinContinuationStatement := by
+  intro n p F hF hp
+  obtain ⟨R, hR, hval, _⟩ := kpRealAngleMellinContinuation_with_value n p F hF hp
+  exact ⟨R, hR, hval⟩
 
 end Langlands.KazhdanPatterson

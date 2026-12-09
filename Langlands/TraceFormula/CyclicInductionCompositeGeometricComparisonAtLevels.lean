@@ -66,7 +66,8 @@ set_option hygiene false in local notation "Γ" => positiveRationalSubgroup K G 
 set_option hygiene false in local notation "Q" => PositiveRationalQuotient K G TG iG
 set_option hygiene false in local notation "μQ" => positiveRationalQuotientHaarMeasure K G TG iG
 set_option hygiene false in local notation "M" =>
-  (positiveQuotientCharacterMultiplier K G TG iG hiG IG eG hcG ω hΓ hω).toContinuousLinearEquiv.toContinuousLinearMap
+  (positiveQuotientCharacterMultiplier K (cyclicBaseGroup K ((m + 1) * (l + 1)))
+    TG iG hiG IG eG hcG ω hΓ hω).toContinuousLinearEquiv.toContinuousLinearMap
 set_option hygiene false in local notation "Δ" => cyclicInductionPlaceFactor (m := m + 1) b χ hχ σ e₀
 set_option hygiene false in local notation "hGL" => isConnectedReductive_generalLinear L (Fin (m + 1))
 set_option hygiene false in local notation "hGK" => isConnectedReductive_generalLinear K (Fin N)

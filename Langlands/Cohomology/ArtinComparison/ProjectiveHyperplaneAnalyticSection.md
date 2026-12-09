@@ -1,0 +1,5 @@
+# The section defining an analytic projective hyperplane
+
+The homogeneous linear form with coefficient vector \(c\) gives a map `complexProjectiveHyperplaneSection c` from the holomorphic structure module to the analytic twisting line \(\mathcal O(1)\). The construction transports the polynomial section through the projective model isomorphism and then analytifies it.
+
+`ProjectiveHyperplaneAnalyticSectionCokernelStatement` assumes the vanishing-germ comparison for reduced closed immersions. It concludes that the cokernel of the section is a direct image from the analytification of the hyperplane. The proof transports the algebraic cokernel through the projective model isomorphisms. Analytification preserves the cokernel. The vanishing-germ comparison then shows that holomorphic functions in the hyperplane ideal annihilate the analytic cokernel, which gives the direct-image presentation. This is the analytic quotient by the linear equation in [Serre, *Géométrie algébrique et géométrie analytique*, no. 16, Lemma 8](https://www.numdam.org/item/AIF_1956__6__1_0/).

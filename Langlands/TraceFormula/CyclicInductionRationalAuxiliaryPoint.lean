@@ -47,14 +47,15 @@ abbrev HasOrdinaryOrbitalNonvanishingAtCompletion {w : Langlands.Global.FinitePl
 
 set_option maxHeartbeats 1300000 in
 set_option backward.isDefEq.respectTransparency false in
-/-- At a unique upper completion, ellipticity of the restriction implies
-ellipticity in the completion group. -/
-theorem isRegularElliptic_uniqueCompletion_of_restriction
+/-- At a unique upper completion with regular semisimple restriction,
+ellipticity in the completion group and in the restriction are equivalent. -/
+theorem isRegularElliptic_uniqueCompletion_iff_of_restriction_regular
     (p : Langlands.Global.FinitePlace K) (w : FinitePlacesAbove L p) (hw : ∀ q, q = w)
     {σ : L ≃ₐ[K] L} (hσ : IsCyclicAlgebra σ d) (b : Module.Basis (Fin d) K L)
     (g : GeneralLinear m A[p])
-    (hg : IsRegularElliptic (algebraRestrictionEmbedding (localBasis K L b (.inr p)) m g)) :
-    IsRegularElliptic (uniquePlaceTensorGeneralLinearEquiv p w hw m g) := by
+    (hg : IsRegularSemisimple (algebraRestrictionEmbedding (localBasis K L b (.inr p)) m g)) :
+    IsRegularElliptic (algebraRestrictionEmbedding (localBasis K L b (.inr p)) m g) ↔
+      IsRegularElliptic (uniquePlaceTensorGeneralLinearEquiv p w hw m g) := by
   let F := p.adicCompletion K
   let E := w.1.adicCompletion L
   let : w.1.asIdeal.LiesOver p.asIdeal := w.2
@@ -84,7 +85,18 @@ theorem isRegularElliptic_uniqueCompletion_of_restriction
     change restrictionOver c m (uniquePlaceTensorGeneralLinearEquiv p w hw m g) =
       restrictionOver bₚ m g
     simpa only [Matrix.GeneralLinearGroup.map_id, MonoidHom.id_apply] using h
-  exact (isRegularElliptic_restrictionEmbedding_iff hσ₁ c (hι.symm ▸ hg.1)).mp (hι.symm ▸ hg)
+  rw [← hι]
+  exact isRegularElliptic_restrictionEmbedding_iff hσ₁ c (hι.symm ▸ hg)
+
+/-- At a unique upper completion, ellipticity of the restriction implies
+ellipticity in the completion group. -/
+theorem isRegularElliptic_uniqueCompletion_of_restriction
+    (p : Langlands.Global.FinitePlace K) (w : FinitePlacesAbove L p) (hw : ∀ q, q = w)
+    {σ : L ≃ₐ[K] L} (hσ : IsCyclicAlgebra σ d) (b : Module.Basis (Fin d) K L)
+    (g : GeneralLinear m A[p])
+    (hg : IsRegularElliptic (algebraRestrictionEmbedding (localBasis K L b (.inr p)) m g)) :
+    IsRegularElliptic (uniquePlaceTensorGeneralLinearEquiv p w hw m g) :=
+  (isRegularElliptic_uniqueCompletion_iff_of_restriction_regular p w hw hσ b g hg.1).mp hg
 
 set_option maxHeartbeats 1800000 in
 set_option backward.isDefEq.respectTransparency false in

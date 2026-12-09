@@ -1,0 +1,13 @@
+# Fine compact types and their transfer
+
+A `VoganCompactType` is an irreducible finite-dimensional module for the compact group and its complexified Lie algebra. The adjoint action and the tangent relation come from the ambient pair. Occurrence and multiplicity are expressed by compact-group intertwiners.
+
+`VoganCharacterData.IsFineCompactType` tests the reduced restricted roots of the associated minimal pair \(P=TAN\) in the quasi-split real Levi. The association identifies the compact and split components of the character Cartan \(TA\) with those of the minimal pair. A real restricted root is the restriction of an ordinary Levi root that vanishes on the compact Cartan factor. The restriction evaluates the ordinary root on each vector of the common split component. For such a root, choose the normalized rank-one generators \(E\), \(-\theta E\) and their bracket, on which the root has value \(2\). The eigenvalues of the compact type on \(i(E+\theta E)\) belong to \(\{0,1,-1\}\). For a complex restricted root, the infinitesimal action vanishes on the intersection of the compact centralizer of the root hyperplane and the derived Lie algebra of the Levi. `IsFineCompactLabel` also requires the associated fine character \(\delta\) to occur on restriction to \(T\). This describes \(A_L(\delta)\).
+
+`VoganCompactTransfer` uses a compact Cartan of \(L\cap K\) containing the compact factor of the character Cartan. Its complexification maps to a Cartan of the ambient compact Lie algebra. A regular element selects positive roots, including the roots in the compact nilradical. The same element gives the compatible choice inside the Levi. `IsTransfer` adds the trace on the noncompact nilradical to the Levi highest weight. This trace is \(2\rho(\mathfrak u\cap\mathfrak p)\), with weights counted with their multiplicities. An intertwiner also exhibits the Levi compact type twisted by the noncompact nilradical determinant in the restriction of the ambient compact type.
+
+## Source
+
+David A. Vogan, Jr., *Representations of Real Reductive Lie Groups*, Birkhäuser, 1981. Definition 4.1.1, printed pp. 136–137, specifies reduced restricted roots. Notation 4.3.6 and Definitions 4.3.8–4.3.9 and 4.3.15, printed pp. 172–173 and 175, specify the real rank-one generators, fine characters, fine compact types and their inducing labels. Definitions 6.5.1–6.5.2, printed pp. 392–393, give the minimal-parabolic inducing data. Lemma 6.5.4 and Definition 6.5.5, printed pp. 394–396, give the common Cartan, the shifted highest weight and the additional restriction condition.
+
+The Library source is `vogan-1981-representations-real-reductive` at SHA-256 `32dd344b307e26f05e45707df8470a223e9791da4ce1c76f0c26f829c447f55f`.

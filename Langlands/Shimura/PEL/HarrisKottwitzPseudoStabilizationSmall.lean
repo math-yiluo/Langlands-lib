@@ -36,13 +36,12 @@ local notation "Gf" => (σ).FiniteAdelicPoints
 local instance finiteMeasurableSpace : MeasurableSpace Gf := borel _
 local instance finiteBorelSpace : BorelSpace Gf := ⟨rfl⟩
 
-/-- Kottwitz's real trace comparison for small division data and real Hilbert spaces, given
+/-- The centrally covariant comparison for small division data and real Hilbert spaces, given
 inner-twist covolume invariance and finite congruence-volume order independence. -/
-theorem harrisKottwitzPseudoStabilization_small
+theorem harrisKottwitzCentrallyCovariantComparison_small
     (hcovol : UnitarySimilitudeInnerTwistCovolumeStatement)
     (horders : SimilitudeCongruenceVolumeOrderIndependenceStatement) :
-    HarrisKottwitzPseudoStabilizationStatement.{0, 0, 0, _, 0} D C ρ := by
-  refine HarrisKottwitzPseudoStabilizationStatement.of_centrallyCovariant D C ρ ?_
+    HarrisKottwitzCentrallyCovariantComparison.{0, 0, 0, _, 0} D C ρ := by
   intro hD hr hρ χ hχ μ hμ _ U _ _ π hπa hπi f₁ f₂ hf₁ hf₂ hstable hvan r P hsep hP
     hcover t₁ t₂ ht₁ ht₂
   classical
@@ -78,5 +77,14 @@ theorem harrisKottwitzPseudoStabilization_small
     hD hr hχc hπa hπi hfix P hsep hP hcover (fun Q hQ hd => (hvan Q hQ hd).2)
     tr₂ t₂ (fun i => (htr i).2) ht₂
   exact h₁.symm.trans (heq.trans h₂)
+
+/-- Kottwitz's real trace comparison for small division data and real Hilbert spaces, given
+inner-twist covolume invariance and finite congruence-volume order independence. -/
+theorem harrisKottwitzPseudoStabilization_small
+    (hcovol : UnitarySimilitudeInnerTwistCovolumeStatement)
+    (horders : SimilitudeCongruenceVolumeOrderIndependenceStatement) :
+    HarrisKottwitzPseudoStabilizationStatement.{0, 0, 0, _, 0} D C ρ :=
+  HarrisKottwitzPseudoStabilizationStatement.of_centrallyCovariant D C ρ
+    (harrisKottwitzCentrallyCovariantComparison_small D C ρ hcovol horders)
 
 end Langlands.Shimura.KottwitzReal

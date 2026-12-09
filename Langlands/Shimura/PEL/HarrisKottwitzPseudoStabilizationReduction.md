@@ -5,9 +5,11 @@ in the proof of Lemma 4.2 of *On the λ-adic representations associated to some 
 Shimura varieties* (1992, p. 661). The trace formula comparison uses tests covariant
 under the full centre.
 
-`HarrisKottwitzPseudoStabilizationStatement.of_centrallyCovariant` assumes the weighted
-trace comparison for such covariant tests with equal stable orbital integrals at density
-scale one. It reduces the pseudo-stabilization statement to that comparison as follows.
+`HarrisKottwitzCentrallyCovariantComparison` states the weighted trace comparison for
+such covariant tests with equal stable orbital integrals at density scale one. It retains
+the division, signature and spectral hypotheses of the pseudo-stabilization statement.
+`HarrisKottwitzPseudoStabilizationStatement.of_centrallyCovariant` deduces that statement
+from the comparison.
 The stable value formulas for the original tests give equality of their stable orbital
 integrals. On a nonelliptic class both integrals vanish, and on an elliptic class they equal
 the same compact-form expression. The coefficient character is continuous, so one can

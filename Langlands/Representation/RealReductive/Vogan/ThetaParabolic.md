@@ -1,0 +1,13 @@
+# The pairs and functor for a θ-stable parabolic
+
+`VoganThetaParabolic` takes a θ-stable complex Lie subalgebra, the real reductive realization of its normalizer, and a Lie projection to the complexified Lie algebra of the normalizer. The projection splits the inclusion and intertwines the compact adjoint actions. A compact adjoint grading specifies the parabolic geometry. For some real compact Lie algebra element \(Z\), the real eigenspaces of \(\operatorname{ad}(iZ)\) span the complex Lie algebra. The embedded Levi is the zero eigenspace and the embedded projection kernel is the sum of the positive eigenspaces. The splitting makes the parabolic the sum of the nonnegative eigenspaces. Brackets add eigenvalues, so the positive part is nilpotent. This is the eigenspace form of the root signs in Definition 5.2.1, with the functional represented by \(iZ\) in a compact Cartan.
+
+`RealReductiveSubgroup` uses the actual subgroup with its subspace topology, the embedding obtained by restricting the ambient embedding, and the same involution. Its compact group therefore lies in the ambient compact group, and its Lie algebra maps by the complexification of the real Lie algebra inclusion. The pairs on the parabolic and on the ambient complex Lie algebra both use the compact group of the Levi. Their adjoint actions come from the ambient adjoint action. Their compact Lie algebras come from the compact Lie algebra of the Levi, and tangent curves are tested by inclusion in the ambient compact group.
+
+`IsStandardInduction` inflates a module through the Levi projection, twists by the determinant of the complete complex nilradical, and coinduces to the intermediate pair. It takes the degree S right-derived Zuckerman functor from the intermediate pair to the ambient pair, where S is the complex dimension of the intersection of the nilradical with the compact Lie algebra. The character data require connected real points for the initial ambient group. The induction relation can also be used inside its real reductive subgroups.
+
+## Source
+
+David A. Vogan, Jr., *Representations of Real Reductive Lie Groups*, Birkhäuser, 1981. Definition 5.2.1, printed pp. 226–227, gives the compact grading and the real normalizer. Definitions 6.3.1 and 6.5.1–6.5.2, printed pp. 344–345 and 392–393, give the induction and the indicated degree for the standard module. The pair inclusions express the restrictions whose right adjoints occur in this construction.
+
+The Library source is `vogan-1981-representations-real-reductive` at SHA-256 `32dd344b307e26f05e45707df8470a223e9791da4ce1c76f0c26f829c447f55f`.

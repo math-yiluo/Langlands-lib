@@ -107,14 +107,35 @@ def KPRealSimpleNormalizationStatement : Prop :=
             gammaReal.denominator (n * u + parity.val) *
               ∫ y : ℝ, F u (k (Real.pi / 2) * x y * g)
 
-theorem kpRealSimpleNormalization : KPRealSimpleNormalizationStatement (p := p) := by
+/-- The normalized simple integral, with its zero-parameter value in even parity. -/
+def KPRealSimpleNormalizationWithDivisorStatement : Prop :=
+  ∀ (P : ArchimedeanPlaceModel K ℝ) (i : ℕ) (n : ℕ), 0 < n →
+    ∀ (parity : Fin 2) (k x a : ℝ → E) (F : ℂ → E → ℂ) (g : E),
+      Continuous k → k 0 = 1 → (∀ s t, k (s + t) = k s * k t) →
+      (∀ t, p (k t) = P.inclusion r (blockRotation r i t)) →
+      IsArchimedeanSmooth p (F 0) →
+      (∀ θ ∈ Ioo 0 Real.pi, k (Real.pi / 2) * x (cotan θ) =
+        x (-Real.cos θ * Real.sin θ) * (a (Real.log (Real.sin θ)) * k θ)) →
+      (∀ u t y, F u (x t * y) = F u y) →
+      (∀ u t y, F u (a t * y) = Complex.exp ((u + 1) * (t : ℂ)) * F u y) →
+      (∀ u θ, F u (k θ * g) = F 0 (k θ * g)) →
+      (parity ≠ 0 → F 0 g + F 0 (k Real.pi * g) = 0) →
+      ∃ N : ℂ → ℂ, DifferentiableOn ℂ N {u | -1 < (n : ℝ) * u.re} ∧
+        (∀ u, 0 < u.re →
+          gammaReal.denominator (1 + n * u + parity.val) * N u =
+            gammaReal.denominator (n * u + parity.val) *
+              ∫ y : ℝ, F u (k (Real.pi / 2) * x y * g)) ∧
+        (parity = 0 → N 0 = (n : ℂ) / 2 * (F 0 g + F 0 (k Real.pi * g)))
+
+theorem kpRealSimpleNormalizationWithDivisor :
+    KPRealSimpleNormalizationWithDivisorStatement (p := p) := by
   intro P i n hn parity k x a F g hk hk₀ hkadd hkproj hF hchart hU hA hflat hparity
   let B : ℝ → ℂ := fun θ => F 0 (k θ * g)
   have hB : ContDiff ℝ 1 B :=
     (contDiff_coveredRealRotationAmplitude P i hk hk₀ hkadd hkproj hF g).of_le (by simp)
   have hBodd (hp : parity ≠ 0) : B 0 + B Real.pi = 0 := by
     simpa only [B, hk₀, one_mul] using hparity hp
-  obtain ⟨R, hR, hRval⟩ := kpRealAngleMellinContinuation n parity B hB hBodd
+  obtain ⟨R, hR, hRval, hR0⟩ := kpRealAngleMellinContinuation_with_value n parity B hB hBodd
   let D : ℂ → ℂ := fun u => gammaReal.denominator (1 + n * u + parity.val)
   have hD : Differentiable ℂ D :=
     gammaReal.entire.comp
@@ -133,12 +154,26 @@ theorem kpRealSimpleNormalization : KPRealSimpleNormalizationStatement (p := p) 
     have hn' : 1 ≤ (n : ℝ) := by exact_mod_cast hn
     have hle := mul_le_mul_of_nonneg_left h (zero_le_one.trans hn')
     linarith
-  refine ⟨fun u => R u / D u, (hR.mono hsub).div hD.differentiableOn hDne, ?_⟩
-  intro u hu
-  have hu' : -1 < (n : ℝ) * u.re :=
-    neg_one_lt_zero.trans (mul_pos (by exact_mod_cast hn) hu)
-  change D u * (R u / D u) = _
-  rw [mul_div_cancel₀ _ (hDne u hu'), hRval u hu,
-    realRankOneIntegral_eq_angleIntegral k x a F g hchart hU hA hflat]
+  refine ⟨fun u => R u / D u, (hR.mono hsub).div hD.differentiableOn hDne, ?_, ?_⟩
+  · intro u hu
+    have hu' : -1 < (n : ℝ) * u.re :=
+      neg_one_lt_zero.trans (mul_pos (by exact_mod_cast hn) hu)
+    change D u * (R u / D u) = _
+    rw [mul_div_cancel₀ _ (hDne u hu'), hRval u hu,
+      realRankOneIntegral_eq_angleIntegral k x a F g hchart hU hA hflat]
+  · intro hp0
+    have hΓ : gammaReal.denominator 1 = 1 := by
+      change (Complex.Gammaℝ 1)⁻¹ = _
+      simp [Complex.Gammaℝ_one]
+    have hD0 : D 0 = 1 := by simpa [D, hp0] using hΓ
+    change R 0 / D 0 = _
+    rw [hD0, div_one, hR0 hp0]
+    simp [B, hk₀]
+
+theorem kpRealSimpleNormalization : KPRealSimpleNormalizationStatement (p := p) := by
+  intro P i n hn parity k x a F g hk hk₀ hkadd hkproj hF hchart hU hA hflat hparity
+  obtain ⟨N, hN, hval, _⟩ := kpRealSimpleNormalizationWithDivisor P i n hn parity k x a F g
+    hk hk₀ hkadd hkproj hF hchart hU hA hflat hparity
+  exact ⟨N, hN, hval⟩
 
 end Langlands.KazhdanPatterson

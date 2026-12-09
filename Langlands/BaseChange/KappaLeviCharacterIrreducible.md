@@ -14,15 +14,22 @@ determinant-twisted character result of Henniart–Lemaire (2010), §2.7,
 pp. 50–51. The Levi extension uses the irreducible factorization and the
 finite external tensor product formula for character densities.
 
-In the Lean proof a zero endomorphism has zero density. Otherwise the
+`kappaLeviIntertwinerTensor` factors a nonzero determinant-covariant
+endomorphism of an irreducible admissible Levi representation. The
 endomorphism gives an equivalence from the character twist to the original
-representation. The determinant of the block diagonal embedding is the
+representation, which admits a factorization into irreducible admissible
+block representations. The determinant of the block diagonal embedding is the
 product of block determinants. A twist of the external tensor product
 therefore twists each block by its determinant character. The factor
 subquotient theorem and irreducibility give an equivalence from each twisted
 factor to its original factor. Scalar Schur identifies the transported
 endomorphism with a scalar multiple of the tensor product of these
-equivalences. The product of the block densities, multiplied by that scalar,
+equivalences. Each factor is nonzero and covariant for the determinant
+character of its block.
+
+In the density proof a zero endomorphism has zero density. For a nonzero
+endomorphism the product of the block densities, multiplied by the scalar
+from `kappaLeviIntertwinerTensor`,
 represents the twisted distribution by `isTwistedCharacterFunction_external`
 and invariance of the twisted distribution under representation equivalence.
 Continuity of the coordinate projections gives local constancy at every

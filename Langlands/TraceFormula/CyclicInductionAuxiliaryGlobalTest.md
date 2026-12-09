@@ -26,8 +26,8 @@ proves it, and
 it with `P = True`, using `exists_nonneg_kernel_pos`.
 
 The proof excludes the finite set of ramified places when choosing each
-prime. Primality of the extended ideal implies uniqueness of the upper place
-by maximality of nonzero prime ideals of the ring of integers. Apply
+prime. `uniquePlaceAbove_of_prime` obtains uniqueness of the upper place
+from maximality of nonzero prime ideals of the ring of integers. Apply
 `cyclicInductionInertAuxiliaryCompletionTest` at each of the two places
 and prescribe the resulting upper factors with the distinguished test in
 `exists_globalTest_trace_ne_zero_of_kernels` with the class `P`. The latter keeps the three local factors

@@ -45,7 +45,8 @@ BRIDGES = {
                "Langlands/Cohomology/ArtinComparison/ElementaryFibrationProof.lean",
                "Langlands/AlgebraicGeometry/NormalSurfaceResolutionProof.lean"],
     "Hironaka": ["Langlands/AlgebraicGeometry/PrincipalizationProof.lean",
-                 "Langlands/AlgebraicGeometry/ResolutionOfSingularitiesProof.lean"],
+                 "Langlands/AlgebraicGeometry/ResolutionOfSingularitiesProof.lean",
+                 "Langlands/Cohomology/ArtinComparison/HolomorphicStructureCoherence.lean"],
     "WeilConjectures": [],
 }
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)", re.M)

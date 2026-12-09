@@ -22,4 +22,12 @@ by the reciprocal real gamma factor at \(nu+\mathrm{parity}\) applies on
 nonzero on \(n\operatorname{Re}(u)>-1\) since its argument has positive
 real part. Dividing by this factor gives the normalized coefficient.
 
+`KPRealSimpleNormalizationWithDivisorStatement` includes the value at \(u=0\)
+in even parity. In `kpRealSimpleNormalizationWithDivisor`, the denominator
+of the quotient there equals \(1\) by \(\Gamma_{\mathbb R}(1)=1\).
+The even angle continuation gives
+\(N(0)=\tfrac n2(F_0(g)+F_0(k(\pi)g))\), since \(k(0)=1\).
+The two terms are the two angles at the ends of the open cell for the
+specified rotation lift and ordinary Lebesgue measure on the root coordinate.
+
 The starting rank-one integral is in [Kazhdan and Patterson, *Metaplectic forms*](https://www.numdam.org/item/PMIHES_1984__59__35_0/).

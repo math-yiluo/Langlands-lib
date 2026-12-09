@@ -1,0 +1,33 @@
+# Covariance in the real angle chart
+
+For a real place and an adjacent root \((i,j)\), write the root power
+Hecke character in real place coordinates as
+\(\operatorname{sgn}(x)^\varepsilon |x|^z\).
+`kpRealRootExponent_re` identifies \(\operatorname{Re} z\) with
+\(n(\lambda_i-\lambda_j)\) by comparing the norm of the character on the
+idele supported at the place with coordinate \(\exp(1)\).
+
+`kpRealAngleCovariance` gives two transformation laws for sections induced
+from the height twist of the inducing character \(\omega\). Its hypotheses
+require a primitive \(n\)-th root of unity in the number field, a covering
+coefficient group killed by \(n\), and adjacent \(i,j\) whose root power
+Hecke character for \(\omega\) is \(\chi\). At the positive lifted
+coroot \(a(t)\), the root power identity at \(\exp(t/n)\) supplies the
+scalar \(\exp(zt/n)\). The height twist supplies
+\(\exp((\nu_i-\nu_j)t)\) and the Borel half modulus supplies \(\exp(t)\).
+The height twist on the root power element is computed using the
+unramified twist formula on a power coroot with the same diagonal
+projection.
+
+The projected half-turn in the rotation interval is the simple coroot
+at the idele with real coordinate \(-1\) and unit coordinates at the
+other places. In degree one this lifted half-turn is the corresponding
+root power element, so it acts by the parity sign. In degree two the
+root power character has even parity, by `kpRealRootPowerParity`.
+The existence of a primitive \(n\)-th root of unity in a number field
+with a real place gives precisely the two degree cases needed for the
+odd endpoint cancellation.
+
+The root power character and the real rank-one calculation arise from
+[Kazhdan and Patterson, *Metaplectic forms*](https://www.numdam.org/item/PMIHES_1984__59__35_0/),
+§I.6 and §II.1.

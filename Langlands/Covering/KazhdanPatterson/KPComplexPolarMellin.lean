@@ -164,8 +164,16 @@ def KPComplexPolarMellinContinuationStatement : Prop :=
         R u = gammaComplex.denominator ((n : ℂ) * (u + (d.natAbs : ℂ) / 2)) *
           mellin ((Ioc 0 1).indicator (complexAngularAverage d F)) (2 * u)
 
-/-- The constant and linear angular coefficients select orders zero and one respectively. -/
-theorem kpComplexPolarMellinContinuation : KPComplexPolarMellinContinuationStatement := by
+/-- In angular frequency zero, the value at zero is the constant angular average
+times the derivative of the reciprocal complex gamma factor in the Mellin variable. -/
+theorem kpComplexPolarMellinContinuation_with_value :
+    ∀ (n : ℕ) (d : ℤ) (F : ℂ → ℂ), ContinuousOn F (closedBall 0 1) →
+      ContDiffOn ℝ 2 F (closedBall 0 (1 / 2)) →
+      ∃ R : ℂ → ℂ, DifferentiableOn ℂ R {u | -1 < u.re} ∧
+        (∀ u : ℂ, 0 < u.re →
+          R u = gammaComplex.denominator ((n : ℂ) * (u + (d.natAbs : ℂ) / 2)) *
+            mellin ((Ioc 0 1).indicator (complexAngularAverage d F)) (2 * u)) ∧
+        (d = 0 → R 0 = (n : ℂ) / 4 * (2 * (Real.pi : ℂ) * F 0)) := by
   intro n d F hF hF₂
   obtain ⟨L, C, hC⟩ := exists_quadratic_remainder hF hF₂
   let A := complexAngularAverage d F
@@ -232,8 +240,9 @@ theorem kpComplexPolarMellinContinuation : KPComplexPolarMellinContinuationState
         by_contra hn
         exact hj (integral_polarPhase_mul_linear_eq_zero L hn)
       simpa [D, hd] using hγ
-  obtain ⟨G, hG, hGeq⟩ := exists_mul_truncatedMellin_extension hD hzero hAloc hbound
-  refine ⟨fun u => G (2 * u), hG.comp (differentiable_id.const_mul 2).differentiableOn ?_, ?_⟩
+  obtain ⟨G, hG, hGeq, hG0⟩ :=
+    exists_mul_truncatedMellin_extension_with_value hD hzero hAloc hbound
+  refine ⟨fun u => G (2 * u), hG.comp (differentiable_id.const_mul 2).differentiableOn ?_, ?_, ?_⟩
   · intro u hu
     change -((2 : ℕ) : ℝ) < ((2 : ℂ) * u).re
     norm_num [Complex.mul_re]
@@ -246,5 +255,37 @@ theorem kpComplexPolarMellinContinuation : KPComplexPolarMellinContinuationState
     dsimp only [D]
     congr 1
     ring
+  · intro hd0
+    subst d
+    have hD0 : D 0 = 0 := by simpa [D] using hγ
+    have hΓ : gammaComplex.denominator 1 = (Real.pi : ℂ) := by
+      change (Complex.Gammaℂ 1)⁻¹ = _
+      rw [Complex.Gammaℂ_one, one_div, inv_inv]
+    have hlin := ((hasDerivAt_id (0 : ℂ)).const_mul (n : ℂ)).div_const 2
+    have hshift := (gammaComplex.entire ((n : ℂ) * 0 / 2 + 1)).hasDerivAt.comp (0 : ℂ)
+      (hlin.add_const 1)
+    have hd := (hlin.mul hshift).div_const (2 * (Real.pi : ℂ))
+    have heq : D = fun s => (n : ℂ) * s / 2 *
+        gammaComplex.denominator ((n : ℂ) * s / 2 + 1) / (2 * (Real.pi : ℂ)) := by
+      funext s
+      simpa only [D, Int.natAbs_zero, Nat.cast_zero, add_zero] using
+        gammaComplex_denominator_recurrence ((n : ℂ) * s / 2)
+    have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+    have hderiv : deriv D 0 = (n : ℂ) / 4 := by
+      rw [heq]
+      refine hd.deriv.trans ?_
+      simp [Function.comp_apply, id, hΓ]
+      field_simp [hπ]
+      ring
+    change G (2 * 0) = _
+    rw [mul_zero, hG0 (by decide) hD0, hderiv]
+    change (n : ℂ) / 4 * a₀ = _
+    simp [a₀, b, polarPhase, intervalIntegral.integral_const, Complex.real_smul]
+
+/-- The constant and linear angular coefficients select orders zero and one respectively. -/
+theorem kpComplexPolarMellinContinuation : KPComplexPolarMellinContinuationStatement := by
+  intro n d F hF hF₂
+  obtain ⟨R, hR, hval, _⟩ := kpComplexPolarMellinContinuation_with_value n d F hF hF₂
+  exact ⟨R, hR, hval⟩
 
 end Langlands.KazhdanPatterson

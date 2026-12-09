@@ -9,9 +9,9 @@ tangent relation. The inverse satisfies the same conditions.
 Precomposition of the real action retains the Hilbert space. Surjectivity
 identifies invariant closed subspaces. For admissibility, precomposition by
 the inverse centralizer homeomorphism identifies the subspaces of
-intertwiners from each continuous matrix representation. The compact
-orbits are the same sets, hence the finite-vector submodules are identified
-by their common inclusion into the Hilbert space.
+intertwiners from each continuous matrix representation. The two
+archimedean centralizer actions have the same orbit sets, so their
+finite-vector submodules coincide inside the common Hilbert space.
 
 Conjugating the Lie action by this submodule identification and composing
 with the complex Lie isomorphism transports the Lie action. The tangent

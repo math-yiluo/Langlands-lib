@@ -1,0 +1,5 @@
+# Analytic cohomology and stalk generation on zero-dimensional projective space
+
+`ProjectiveSpaceAnalyticVanishingZeroStatement` gives vanishing of every positive-degree cohomology group of a holomorphic module on \(\mathbf P^0(\mathbf C)\). The projective structure morphism is an isomorphism in dimension zero. The complex point functor identifies the underlying space with a single point, and `isZero_ordinaryCohomology_succ_of_discrete` applies to the sheaf of complex vector spaces obtained from the module by restriction of scalars.
+
+`projectiveSpaceAnalyticTwistStalkGeneration_zero` gives a finite family of global sections of the degree-zero twist that generates the stalk of any finite-type holomorphic module. It uses the epimorphism from an analytified free module in `projectiveSpaceAnalyticCoherentQuotientZero`, analytification of free modules, and the degree-zero twist isomorphism. The results supply the dimension-zero case for the hyperplane induction of [Serre, *Géométrie algébrique et géométrie analytique*, no. 16, Lemma 8](https://www.numdam.org/item/AIF_1956__6__1_0/).

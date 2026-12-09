@@ -1,0 +1,5 @@
+# Contraction of a maximal cut inside a block
+
+The square matrix of a cut is obtained by placing the cut matrix in the upper right rectangle. The associated unipotent matrix is one plus this direction. The map `sameBlockCut` keeps the entries whose row and column lie in the same parabolic block. Every other entry joins a strictly earlier block to a strictly later one, since the blocks are consecutive intervals. The entrywise description in `UnipotentEntries` therefore places the removed part in the parabolic radical.
+
+The positive adelic diagonal has finite component one. In mixed archimedean coordinates its diagonal entries are the common real values \(\exp(x_i)\), by the definition of the positive ideles. Conjugation by the inverse diagonal multiplies the \((i,j)\) entry of a matrix direction by \(\exp(x_j-x_i)\). If a retained entry is nonzero, its row and column enclose the adjacent cut and lie in its block by monotonicity of the block index. The crossing inequality in `AdelicGLBlockSiegelBounds` bounds that factor by the exponential of the negative adjacent gap times the chamber constant. Taking row sums gives the bound in the operator matrix norm.

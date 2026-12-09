@@ -1,0 +1,7 @@
+# Finite order of polarized automorphisms over algebraically closed fields
+
+The lemmas apply over an algebraically closed field of arbitrary characteristic. `DualWitness.eq_of_pos_nsmul_transport` treats an isogeny \(\lambda\) to the dual in positive dimension \(g\). If its transport by an actual automorphism satisfies \(m\lambda'=n\lambda\) for positive integers \(m,n\), the two sides have degrees \(m^{2g}\deg(\lambda)\) and \(n^{2g}\deg(\lambda)\). Invariance under the source and dual automorphisms and the positive degree of the isogeny give \(m=n\). Cancellation on actual homomorphisms gives \(\lambda'=\lambda\).
+
+`DualWitness.exists_pos_hasDegreeSquare_double_of_field` computes the degree of \(2\lambda\) for a polarization using the formalized Mumford formula for the ample Poincaré diagonal bundle. The isogeny property makes the square degree positive. The proof transfers the degree through the dual comparison for the identity base change and uses local constancy on the connected dual.
+
+`DualWitness.isOfFinOrder_of_polarization` chooses an invertible torsion order above the bound for cubic polarized rigidity. The torsion rank theorem supplies a full level on \(2\lambda\) over the algebraically closed field. The automorphism permutes the finite torsion group, so some positive power fixes the full level and still preserves \(2\lambda\). The rigidity theorem in `GeometricPointRigidity` for the cubic embedding forces that power to be the identity.

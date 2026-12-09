@@ -1,0 +1,7 @@
+# Ambient constant terms of relatively cuspidal covering functions
+
+`CoverRelativeCuspidalConstantTermStatement` uses a standard parabolic family over a number field and a finite central covering by a topological group with a rational splitting and compatible adelic radical lifts. The function is continuous and invariant on the left under both the lifted rational minimal parabolic and the lifted adelic radical of the standard index. If the function is relatively cuspidal at that index, its ambient maximal constant term vanishes for each omitted simple root in the Levi index.
+
+The constant term at the original index fixes the function because the radical leaves it invariant and the quotient measure is normalized. Composing with the maximal constant term gives the constant term at the intersection of the indices. The omitted root makes that intersection a proper subindex, so relative cuspidality gives zero. To compute the quotient integral, the same covering lift is transported to the adelic image of the representing radical inclusion. The rational points of this image lie in the rational minimal parabolic, and their lift agrees with the rational splitting. The assumed minimal-parabolic invariance gives invariance under those lifted rational radical points.
+
+This is the covering form of the maximal constant-term vanishing in `AdelicRelativeCuspidalConstantTerm`, used for relative cuspidal decay in the boundary compactness argument of Bernstein–Lapid, *On the meromorphic continuation of Eisenstein series*, §7.4.

@@ -112,7 +112,8 @@ def IsCyclicInductionAuxiliaryFactor {m d : ℕ} (p : Global.FinitePlace K)
       (cyclicInductionPlaceFactor b χ hχ σ e₀ (.inr p)) μG (μW.map eH.symm) φ f
 
 omit [NumberField K] [FiniteDimensional K L] in
-private theorem uniquePlaceAbove_of_prime (p : Global.FinitePlace K)
+/-- A prime extension of the base prime ideal has a single place above it. -/
+theorem uniquePlaceAbove_of_prime (p : Global.FinitePlace K)
     (hp : (Ideal.map (algebraMap (𝓞 K) (𝓞 L)) p.asIdeal).IsPrime)
     (w : FinitePlacesAbove L p) : ∀ q : FinitePlacesAbove L p, q = w := by
   have hmax := hp.isMaximal (Ideal.map_ne_bot_of_ne_bot p.ne_bot)

@@ -26,6 +26,11 @@ and the identities
 \]
 Here the powers are finite products of complex representations of \(\widehat N\).
 
+The theorem `nonempty_equiv_twist_blockExternal` applies to the external
+product of any genuine smooth block representations under the same field,
+torus law and radical hypotheses. It gives an isomorphism with each twist
+by a character trivial on \(\widehat Z\widehat N\).
+
 The proof uses scalar lifts and `commutator_scalar_lift` to realize twists of the
 block representations by conjugation. In a block of size \(s\), the characters
 from these lifts evaluate on determinant \(d\) through

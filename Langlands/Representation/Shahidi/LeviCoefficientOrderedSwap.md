@@ -1,0 +1,7 @@
+# The local coefficient on the reversed normalized product
+
+For a p-adic field with its canonical topological data, `shahidiIntertwinerToReversed` expresses an operator from Shahidi's source to his target as an operator into the normalized product of the reversed pair at parameter \(-s\). The target group is pulled back along the entry-preserving rank reindexing from \((m+1)+(n+1)\) to \((n+1)+(m+1)\). The evaluation formula is the precomposition formula for `shahidiTargetReversedSourceEquiv`.
+
+Suppose both inducing representations are smooth and the supplied operator computes the unsigned weak intertwining integral on every source section. Suppose \(J\) and \(J_r\) compute the Levi-stabilized Jacquet integrals of the source and the reversed source, for the supplied measures and inducing forms. Then `isLeviLocalCoefficientAt_iff_reversed` identifies the coefficient relation at \(s\) with \(c\ne 0\) and \(c(J_r\circ A)=J\), where \(A\) is the operator in the ordered models. The proof transports \(J_r\) to Shahidi's target and applies `satisfiesLeviLocalCoefficientEquation_iff_forms` to each section. Smoothness gives uniqueness of the weak integral value, so the operator supplied by the coefficient relation agrees with the given operator. Extensionality then gives the equation of linear maps.
+
+The coefficient relation is equation (0.3) on printed p. 72 of Shahidi, *Fourier Transforms of Intertwining Operators and Plancherel Measures for GL(n)*, American Journal of Mathematics 106 (1984), with Levi-stabilized Jacquet integrals.

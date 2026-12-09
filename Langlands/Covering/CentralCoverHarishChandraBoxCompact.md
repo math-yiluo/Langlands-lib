@@ -1,0 +1,7 @@
+# Compact Harish-Chandra restrictions to covering boundary boxes
+
+`CoverHarishChandraBoxCompactStatement` uses a finite central covering with a rational splitting, a compatible standard radical family, an Iwasawa compact and the split Siegel setup. Its chamber coordinates identify the root coordinates with the simple-root logs divided by fixed positive steps. A zero central coordinate implies that the split-torus height maps to zero on ambient rational characters. For all sufficiently large root and central weight rates, the folded component of a continuous linear Fréchet smoothing family at a fixed covering finite level defines a compact Hilbert–Schmidt operator into \(L^2\) of each weighted orthant box.
+
+The box bounds the root coordinates outside the component index and the signed central coordinates. The chamber log estimates turn those bounds into the complementary log-coordinate bounds for relative cuspidal decay. The weight rates control the log coordinates of the positive-torus height section, so the weighted Iwasawa frame restriction applies to the smooth folded family. The covering frame measure over the box's height set is the restricted covering Siegel measure. Transport through that measure identity preserves the operator and its almost-everywhere evaluation formula.
+
+This adapts the boundary restriction used in Bernstein–Lapid, *On the meromorphic continuation of Eisenstein series*, §7.4, and its linear implementation in `AdelicHarishChandraBoundaryCompact` and `AdelicLocalFinitenessBoxOperators`.
