@@ -28,7 +28,8 @@ def idelePlaceComponent : ∀ v : NumberFieldPlace K, IdeleGroup K →* (placeCo
   | .inl v => (finitePlaceLocalArtinInputMonoidHom v).comp (IdeleGroup.finiteComponent v)
   | .inr w => IdeleGroup.infiniteComponent w
 
-private theorem localArtinInput_mem_finitePlaceUnits (v : HeightOneSpectrum (𝓞 K))
+/-- The comparison of finite-place completions carries integral units to local units. -/
+theorem localArtinInput_mem_finitePlaceUnits (v : HeightOneSpectrum (𝓞 K))
     (x : (v.adicCompletion K)ˣ) (hx : x ∈ (v.adicCompletionIntegers K).units) :
     finitePlaceLocalArtinInputMonoidHom v x ∈ finitePlaceUnits v := by
   rw [mem_finitePlaceUnits_iff]

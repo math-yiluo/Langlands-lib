@@ -4,4 +4,6 @@
 
 Left Haar translation writes the convolution at \(x\) as \(\int f(z)h^\vee(z^{-1}x)\,dz\). For output points in a compact neighborhood of \(x\), all translated kernel supports lie in a single compact set. On that set a finite cover by local archimedean factorizations gives a measurable choice of translated smooth slices for the inverted kernel. For each enveloping operator the smooth slices have a common bound on a compact archimedean neighborhood, and multiplication by \(|f|\) gives an integrable bound. `plotSmoothIntegral` then integrates the slices and all their derivatives. The derivative kernel has support contained in that of \(h\), so the restriction to the compact set can also be removed from the derivative integral. The left finite level of \(h\) gives the right finite level of the convolution.
 
+`integratedCoverSlice` gives the compact averaging step for a continuous family of covering translates over any compact parameter space and an integrable weight. Its archimedean slice has the averaged derivative at the identity for every enveloping operator.
+
 This is the differentiation step for the covering version of the smoothing calculation in Bernstein–Lapid, *On the meromorphic continuation of Eisenstein series*, §7.4, Lemma (2).

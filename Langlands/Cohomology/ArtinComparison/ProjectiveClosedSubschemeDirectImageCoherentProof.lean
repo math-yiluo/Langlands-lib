@@ -1,0 +1,14 @@
+import Langlands.Cohomology.ArtinComparison.ClosedImmersionVanishingGermsProof
+import Langlands.Cohomology.ArtinComparison.ProjectiveClosedSubschemeDirectImageCoherentReduction
+import Langlands.Cohomology.ArtinComparison.ProjectiveSpaceHolomorphicStructureCoherentProof
+
+namespace Langlands.Cohomology.ArtinComparison
+
+/-- The extension by zero of a holomorphic vector bundle on a reduced closed subscheme of complex
+projective space is coherent. -/
+theorem projectiveClosedSubschemeDirectImageCoherent :
+    ProjectiveClosedSubschemeDirectImageCoherentStatement :=
+  projectiveClosedSubschemeDirectImageCoherent_of_oka_of_vanishingGerms
+    projectiveSpaceHolomorphicStructureCoherent closedImmersionVanishingGerms
+
+end Langlands.Cohomology.ArtinComparison

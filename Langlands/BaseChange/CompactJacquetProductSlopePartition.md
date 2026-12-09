@@ -1,0 +1,5 @@
+# Regular slope partition of a product Levi
+
+`compactJacquetProductSlopePartition` proves `CompactJacquetProductSlopePartitionStatement`. For a consecutive block Levi over a nonarchimedean local field, any product of Borel Haar measures on the blocks is the sum of its restrictions to the product slope saturations indexed by block refinements.
+
+Each product saturation is open. If two refinements differ at a block, their saturations in that block are disjoint by `pairwiseDisjoint_compactJacquetSlopeSaturation`. By `regularSemisimpleOpenConull`, almost every element of each block is regular semisimple. The coordinate evaluation maps preserve almost-everywhere properties for the product measure. Since there are finitely many blocks, almost every tuple is regular semisimple in every block. The partition `compactJacquetSlopePartition` then gives an inner shape for each block of the tuple. The product saturations therefore form a disjoint measurable cover of a set of full measure, and `Measure.restrict_iUnion` gives the measure sum.

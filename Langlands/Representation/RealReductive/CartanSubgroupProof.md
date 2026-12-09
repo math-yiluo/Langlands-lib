@@ -1,0 +1,7 @@
+# Structure of Cartan subgroups of a real reductive group
+
+`cartanSubgroupStatement` proves `CartanSubgroupStatement` for linear real reductive groups with connected real points. Wallach, *Real Reductive Groups I* (1988), §2.3, printed pp. 56–59, gives the Cartan structure, §2.4.3, printed p. 62, gives the Weyl groups, and §2.4.4, printed p. 63, gives the regularity convention. The fixed-Cartan, uniqueness and finite-index assertions are deductions from these results. For Cartan subgroup commutativity, compare Knapp, *Representation Theory of Semisimple Groups* (1986), Theorem 5.22(c), printed p. 131, and the extension to connected reductive groups on p. 132.
+
+Connected real points give the inner-type hypothesis used for conjugacy to θ-stable Cartans, finite conjugacy, and finiteness of the Weyl groups. The compact and split factors of a θ-stable Cartan subgroup come from restricting the Cartan polar homeomorphism. The commutativity proof uses regular exponential perturbations and ambient commutation with a regular element's fixed Cartan algebra.
+
+The polynomial discriminant gives openness and full Haar measure of the regular locus. The adjoint difference identifies the Lie Cartan at a regular element. The element fixes that algebra, and self-normalization gives uniqueness of a Cartan whose Cartan subgroup contains it. Commutativity puts the subgroup in the regular centralizer. The centralizer preserves the fixed Cartan algebra, so it lies in the normalizer, and the finite Weyl group bounds the relative index.

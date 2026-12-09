@@ -20,6 +20,6 @@ with the associated sheaf of the integral single-place cover at \(k\).
 The isomorphism composes `cmHarrisTameLambdaStageAssociatedIso` on the full
 cover with the inverse of the cover comparison. Composing with the forward
 cover comparison cancels this inverse, and
-`cmHarrisTameLambdaStageSheafIso_projection` identifies the resulting map out
+`cmIntegralTraitTameLambdaStageSheafIso_projection` identifies the resulting map out
 of the scalar-extended sheaf with the scalar-extension comparison followed
 by the equivariant lattice projection.

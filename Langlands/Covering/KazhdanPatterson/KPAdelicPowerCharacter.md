@@ -14,8 +14,8 @@ cover is the canonical adelic root lift, since the central kernel is killed
 by \(n\).
 
 The local Weyl and coroot words therefore map to the adelic words.
-`exists_kpAdelicCorootLift_family` gives the restricted representative
-of an adelic coroot lift and its evaluations at all places. The
+`exists_kpAdelicWeylRootLift_family` and `exists_kpAdelicCorootLift_family`
+give these restricted representatives and their evaluations at all places. The
 coroot defect is the inverse Hilbert symbol in the level-normalized
 coordinates. On \(n\)-th powers it is trivial by bilinearity and the
 exponent of the coefficient group. Componentwise multiplicativity then

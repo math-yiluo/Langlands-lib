@@ -193,6 +193,74 @@ private theorem coverEnvelopingValue_central_zero_of_zero (hπ : IsFiniteCentral
 
 end Operators
 
+/-- The finite Harish-Chandra projection gives equality of the ambient and Levi
+central derivatives at the identity on radical-invariant covering functions. -/
+def CoverLeviCenterComparisonStatement : Prop :=
+  ∀ (F : Type u) [Field F] [NumberField F]
+    (G Q M V : GroupScheme (Spec (CommRingCat.of F)))
+    [IsAffine G.X.left] [IsAffine M.X.left] [IsAffine V.X.left]
+    (q : Q ⟶ G) (iV : V ⟶ Q) (l : M ⟶ Q),
+    IsConnectedReductive G → IsParabolicSubgroup q →
+    LeviSubgroup.IsGeometricUnipotentRadical iV → IsRationalLeviSubgroup l →
+    IsIso (subgroupMultiplication l iV) →
+    ∀ (d m : ℕ) (hG : SmoothOfRelativeDimension d G.X.hom)
+      (hM : SmoothOfRelativeDimension m M.X.hom)
+      (hcG : AdelicDifferentialCommutator F G hG),
+    ∀ (E : Type v) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+      (π : E →* AdelicGroupPoints F G), IsFiniteCentralCovering π →
+    let R := AdelicSubgroupPoints.adelicPoints F G (SubgroupFunctor.range (iV ≫ q))
+    ∀ (jV : R →* E), Continuous jV → (∀ a, π (jV a) = a.val) →
+    ∃ p : AdelicEnvelopingCenter F G hG →ₐ[ℂ] AdelicEnvelopingCenter F M hM,
+      p.Finite ∧
+      ∀ (φ : E → ℂ) (hφ : IsSmoothFunction π φ),
+        (∀ (a : R) (x : E), φ (jV a * x) = φ x) →
+        ∀ w : AdelicEnvelopingCenter F G hG,
+          coverEnvelopingValue hcG hφ (pointEnvelopingMap F hM hG (l ≫ q) (p w).val) 1 =
+            coverEnvelopingValue hcG hφ w.val 1
+
+theorem coverLeviCenterComparison : CoverLeviCenterComparisonStatement.{u, v} := by
+  intro F _ _ G Q M V _ _ _ q iV l hGr hq hiV hl hiso d m hG hM hcG E _ _ _ π hπ
+    R jV hjV hjVπ
+  let := fun w : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F w
+  let := smoothChartedSpace F G hG
+  let := smoothLieGroup F G hG
+  let : LieGroup 𝓘(ℝ, smoothModel F d) (minSmoothness ℝ 3)
+      (InfiniteAdelicGroupPoints F G) := LieGroup.of_le (n := ∞) (by simp)
+  let := smoothChartedSpace F M hM
+  let := smoothLieGroup F M hM
+  let : LieGroup 𝓘(ℝ, smoothModel F m) (minSmoothness ℝ 3)
+      (InfiniteAdelicGroupPoints F M) := LieGroup.of_le (n := ∞) (by simp)
+  obtain ⟨c, hV⟩ := Langlands.AlgebraicGeometry.smoothConnectedRelativeDimension V.X.left _
+    V.X.hom hiV.1.smooth hiV.1.connectedSpace
+  obtain ⟨hred, H, hspan, hinj, hlevi, hrad⟩ :=
+    parabolicLeviTangentGrading F G Q M V q iV l hGr hq hiV hl hiso hG hM hV
+  let j := complexPointLieDifferential hM hG (l ≫ q)
+  have hj : Function.Injective j := hinj
+  have hRange : ∀ X, X ∈ Set.range j ↔ ⁅H, X⁆ = 0 := fun X => hlevi X
+  obtain ⟨p, hp⟩ := exists_centerProjection j H hspan hj hRange
+  have hpFinite := parabolicCenterProjectionFinite _ _ j H hred hspan hj hRange p hp
+  let A := pointEnvelopingMap F hM hG (l ≫ q)
+  let vMap := (map F V G (iV ≫ q)).toMonoidHom.comp (ofInfinite F V).toMonoidHom
+  let r : InfiniteAdelicGroupPoints F V →* R :=
+    vMap.codRestrict R (fun a => ⟨ofInfinite F V a, rfl⟩)
+  let s := jV.comp r
+  have hs : Continuous s := hjV.comp
+    (((map F V G (iV ≫ q)).continuous.comp (ofInfinite F V).continuous).subtype_mk _)
+  have hsπ (a : InfiniteAdelicGroupPoints F V) :
+      π (s a) = ofInfinite F G
+          (V.affinePointsTarget (iV ≫ q) (CommAlgCat.of F (InfiniteAdeleRing F)) a) := by
+    change π (jV (r a)) = _
+    rw [hjVπ]
+    exact map_ofInfinite (iV ≫ q) a
+  refine ⟨p, hpFinite, fun φ hφ hLeft w => ?_⟩
+  have hDiff : w.val - A (p w).val ∈ positiveRightIdeal H := hp w
+  have hZero :=
+    coverEnvelopingValue_positiveRightIdeal hcG (iV ≫ q) hπ hφ s hs hsπ
+      (fun a x => hLeft (r a) x) H hrad _ hDiff
+  change coverEnvelopingAtOne hcG hφ (w.val - A (p w).val) = 0 at hZero
+  rw [map_sub, sub_eq_zero] at hZero
+  exact hZero.symm
+
 /-- Harish-Chandra projection sends a cofinite ambient central annihilator to
 a cofinite Levi central annihilator for evaluation at the identity of
 radical-invariant smooth covering functions. -/
@@ -223,40 +291,12 @@ def CoverLeviCenterAnnihilationStatement : Prop :=
 theorem coverLeviCenterAnnihilation : CoverLeviCenterAnnihilationStatement.{u, v} := by
   intro F _ _ G Q M V _ _ _ q iV l hGr hq hiV hl hiso d m hG hM hcG E _ _ _ π hπ
     R jV hjV hjVπ J hJ
-  let := fun w : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F w
-  let := smoothChartedSpace F G hG
-  let := smoothLieGroup F G hG
-  let : LieGroup 𝓘(ℝ, smoothModel F d) (minSmoothness ℝ 3)
-      (InfiniteAdelicGroupPoints F G) := LieGroup.of_le (n := ∞) (by simp)
-  let := smoothChartedSpace F M hM
-  let := smoothLieGroup F M hM
-  let : LieGroup 𝓘(ℝ, smoothModel F m) (minSmoothness ℝ 3)
-      (InfiniteAdelicGroupPoints F M) := LieGroup.of_le (n := ∞) (by simp)
-  obtain ⟨c, hV⟩ := Langlands.AlgebraicGeometry.smoothConnectedRelativeDimension V.X.left _
-    V.X.hom hiV.1.smooth hiV.1.connectedSpace
-  obtain ⟨hred, H, hspan, hinj, hlevi, hrad⟩ :=
-    parabolicLeviTangentGrading F G Q M V q iV l hGr hq hiV hl hiso hG hM hV
-  let j := complexPointLieDifferential hM hG (l ≫ q)
-  have hj : Function.Injective j := hinj
-  have hRange : ∀ X, X ∈ Set.range j ↔ ⁅H, X⁆ = 0 := fun X => hlevi X
-  obtain ⟨p, hp⟩ := exists_centerProjection j H hspan hj hRange
-  have hpFinite := parabolicCenterProjectionFinite _ _ j H hred hspan hj hRange p hp
+  obtain ⟨p, hpFinite, hcompare⟩ := coverLeviCenterComparison F G Q M V q iV l hGr hq hiV hl
+    hiso d m hG hM hcG E π hπ jV hjV hjVπ
   let I := J.map p.toRingHom
   let : Module.Finite ℂ (AdelicEnvelopingCenter F G hG ⧸ J) :=
     (Module.Finite.equiv_iff (Submodule.Quotient.restrictScalarsEquiv ℂ J)).mp hJ
   let A := pointEnvelopingMap F hM hG (l ≫ q)
-  let vMap := (map F V G (iV ≫ q)).toMonoidHom.comp (ofInfinite F V).toMonoidHom
-  let r : InfiniteAdelicGroupPoints F V →* R :=
-    vMap.codRestrict R (fun a => ⟨ofInfinite F V a, rfl⟩)
-  let s := jV.comp r
-  have hs : Continuous s := hjV.comp
-    (((map F V G (iV ≫ q)).continuous.comp (ofInfinite F V).continuous).subtype_mk _)
-  have hsπ (a : InfiniteAdelicGroupPoints F V) :
-      π (s a) = ofInfinite F G
-          (V.affinePointsTarget (iV ≫ q) (CommAlgCat.of F (InfiniteAdeleRing F)) a) := by
-    change π (jV (r a)) = _
-    rw [hjVπ]
-    exact map_ofInfinite (iV ≫ q) a
   refine ⟨I, ?_, fun z hz => ?_⟩
   · have hI : Module.Finite ℂ (AdelicEnvelopingCenter F M hM ⧸ I) :=
       Langlands.Algebra.quotientFinite_map p hpFinite J
@@ -267,15 +307,7 @@ theorem coverLeviCenterAnnihilation : CoverLeviCenterAnnihilationStatement.{u, v
   | mem z hz =>
     obtain ⟨w, hw, rfl⟩ := hz
     intro φ hφ hLeft hAnn
-    have hDiff : w.val - A (p w).val ∈ positiveRightIdeal H := hp w
-    have hZero :=
-      coverEnvelopingValue_positiveRightIdeal hcG (iV ≫ q) hπ hφ s hs hsπ
-        (fun a x => hLeft (r a) x) H hrad _ hDiff
-    change coverEnvelopingAtOne hcG hφ (w.val - A (p w).val) = 0 at hZero
-    have hZeroW : coverEnvelopingAtOne hcG hφ w.val = 0 :=
-      congrFun (hAnn w hw) 1
-    rw [map_sub, hZeroW, zero_sub, neg_eq_zero] at hZero
-    exact hZero
+    exact (hcompare φ hφ hLeft w).trans (congrFun (hAnn w hw) 1)
   | zero =>
     intro φ hφ _ _
     change coverEnvelopingAtOne hcG hφ (A 0) = 0

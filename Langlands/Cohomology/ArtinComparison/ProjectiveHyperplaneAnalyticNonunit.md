@@ -1,0 +1,5 @@
+# The hyperplane equation is a nonunit on its zero locus
+
+The map defining a projective hyperplane pulls back to zero on that hyperplane. The algebraic zero scheme of the section agrees with the hyperplane, and the zero morphism on the zero scheme pulls back to zero on the polynomial model of the hyperplane. The projective model comparison and compatibility of analytification with pullback give the analytic vanishing.
+
+At a point on the hyperplane, a unit coefficient in a frame of the twisting line would make the section surjective on the stalk. The unit of the closed pullback and direct image adjunction is an epimorphism, and its composite with the section is zero. Surjectivity of that composite would imply that the zero endomorphism of the restricted twisting line is surjective at the source point. The restricted line has a free stalk of rank one over the nonzero holomorphic local ring. This proves `ProjectiveHyperplaneAnalyticNonunitStatement`, the local condition used in Nakayama's lemma. [Serre, *Géométrie algébrique et géométrie analytique*, no. 16, Lemma 8](https://www.numdam.org/item/AIF_1956__6__1_0/).

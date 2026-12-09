@@ -1,0 +1,9 @@
+# Eventual generation of analytic stalks by twisted global sections
+
+`ProjectiveSpaceAnalyticTwistStalkGenerationEventuallyStatement` gives, at each point, finitely many global sections generating the stalk of each sufficiently large nonnegative twist of a coherent holomorphic module. It assumes finite-dimensionality of analytic cohomology, coherence of the projective scalar units, and the closed-immersion vanishing-germ comparison.
+
+The proof uses induction on projective dimension. For a point, finite type suffices to obtain the generating sections. In positive dimension, choose a hyperplane through the point. The kernel and cokernel of multiplication by the hyperplane equation come from coherent modules on the hyperplane. Their eventual cohomology vanishing, together with finite-dimensionality in degree one, makes the cokernel projections of the iterated transitions eventually surjective on global sections. The induction hypothesis supplies generating sections of the twisted cokernel on the hyperplane, and the closed direct-image construction gives generators at the image point.
+
+The kernel of the quotient map on the stalk consists of multiples of the germ of the hyperplane equation in a frame. The germ is a nonunit at the chosen point. The global sections of the quotient therefore lift to sections that still generate the stalk by Nakayama's lemma. The iteration isomorphism transfers the result to the integer twisting lines.
+
+`projectiveSpaceAnalyticCoherentQuotient_of_analyticInputs` uses one sufficiently large twist per point. Untwisting gives generating maps from analytifications of finite sums of algebraic twisting lines. Compactness gives a finite family of these maps whose sum is the required epimorphism, as in the deduction of the quotient assertion from generation in Serre's GAGA. [Serre, *Géométrie algébrique et géométrie analytique*, Lemma 8 and no. 17](https://www.numdam.org/item/AIF_1956__6__1_0/).

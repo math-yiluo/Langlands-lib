@@ -1,0 +1,5 @@
+# Sum of flattened Jacquet chamber integrals
+
+`compactJacquetFlattenedChamberSum` proves `CompactJacquetFlattenedChamberSumStatement`. Given admissible normalized Jacquet representations and their determinant-twisted character densities, the twisted trace of the outer weighted constant term on a coarse Levi is the sum over its refinements of the integrals of the flattened weighted constant term against the flattened twisted character. Each integral is over the preimage of the product regular slope chamber in the flattened Levi. The one coarse Jacquet representation is required to have finite length.
+
+The proof writes the coarse shape as a `succBlockShape` using positivity of its block sizes. The Levi Haar measure is the product of the spherical Haar measures by `orbitalDescentLeviHaar_eq_pi_sphericalHaar`. The outer test is Schwartz–Bruhat and its product with the character density is integrable. Thus `compactJacquetProductSlopePartition` and `integral_sum_measure` split the trace into integrals over the product slope saturations. The comparison `compactJacquetFlattenedChamberIntegral` gives each summand in its flattened Levi coordinates.

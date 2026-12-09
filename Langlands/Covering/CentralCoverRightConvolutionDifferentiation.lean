@@ -69,7 +69,9 @@ theorem coverRightConvolution_rightInvariant {L : Subgroup E}
   simp only [mul_inv_rev, mul_assoc, hL _ (L.inv_mem hl)]
 
 include hπ in
-private theorem integratedCoverSlice {Ω : Type v} [TopologicalSpace Ω] [CompactSpace Ω]
+/-- A compact weighted average of translates has an archimedean slice whose
+enveloping derivatives at the identity are the averages of the translated derivatives. -/
+theorem integratedCoverSlice {Ω : Type v} [TopologicalSpace Ω] [CompactSpace Ω]
     [MeasurableSpace Ω] [BorelSpace Ω] (ν : Measure Ω)
     (a : Ω → E) (ha : Continuous a) (w : Ω → ℂ) (hw : Integrable w ν)
     (hh : IsSmoothFunction π h) :

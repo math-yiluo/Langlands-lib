@@ -1,0 +1,5 @@
+# The obtuse chamber cutoff for Jacquet traces
+
+The determinant order of each block, divided by its rank, is its slope for the obtuse chamber test. Centering subtracts the total determinant order divided by the total rank. `compactJacquetObtuseOrders` tests for positivity of every strictly interior prefix sum of the centered slopes weighted by the block ranks. The sum over all blocks is zero in positive total rank. These are the prefix tests in the obtuse chamber of the compact Jacquet formula for general linear groups. [Clozel, *The fundamental lemma for stable base change*, §2.1, corollary to Proposition 2.1, p. 259](https://doi.org/10.1215/S0012-7094-90-06112-5)
+
+`compactJacquetObtuseSet` pulls this condition back to the Levi along the coarse determinants and their orders. `isClopen_compactJacquetObtuseSet` proves that this is a clopen set since determinant order is continuous into the discrete integers and a finite product of discrete spaces is discrete. This allows its indicator to cut off a Schwartz–Bruhat test for the flattened chamber sum.

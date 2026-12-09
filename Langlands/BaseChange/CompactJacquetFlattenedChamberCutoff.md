@@ -1,0 +1,9 @@
+# The sum of flattened Jacquet chamber integrals with a determinant cutoff
+
+Fix a finite extension \(F/\mathbb Q_p\), a complex representation \(\rho\) of \(\mathrm{GL}_{n+1}(F)\), a continuous character \(\kappa:F^\times\to S^1\), and a nonzero operator \(A\) satisfying \(\rho(g)A=\kappa(\det g)A\rho(g)\). Assume that every normalized Jacquet representation is admissible and has a supplied character density for its descended intertwiner. Assume finite length for the normalized Jacquet representation of the chosen coarse Levi.
+
+`compactJacquetFlattenedChamberCutoff` expresses the coarse Jacquet twisted trace of a cut-off weighted constant term of a Schwartz–Bruhat test as a sum over refinements. Each Levi Haar measure gives volume one to the product of the standard integral subgroups \(\mathrm{GL}_{d}(\mathcal O_F)\) of its blocks. The cutoff is the clopen pullback of a set of coarse block determinant tuples. In a refinement summand, pull back the product of the regular inner slope chambers to the flattened Levi and restrict by the cutoff at its embedded coarse Levi point. Regularity and slope ordering are tested within each coarse block.
+
+The proof uses the coarse character density and the product slope partition to split the trace into integrals over saturation sets. On each set, `compactJacquetLeviChamber` identifies the integral of the cut-off test with the inner chamber integral. The Jacquet action and determinant twist in stages transport the flattened character density to the product Levi. The normalized Haar comparison transports the integral back to the flattened Levi. The refined determinant cutoff identity and the constant term in stages give the flattened test with the cutoff on the integration region.
+
+The determinant cutoff is of the kind used in Waldspurger (1991), III.2, p. 859. The character comparison on the chambers uses the local calculation in Clozel (1990), §2.1, pp. 258–262.

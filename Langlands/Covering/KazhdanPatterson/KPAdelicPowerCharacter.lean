@@ -128,6 +128,17 @@ private theorem restrictedCorootLift_apply {i j : Fin r} (hij : i ≠ j) (a : Id
     Units.map_neg_one (completionAt v)
   rw [restrictedWeylRootLift_apply, restrictedWeylRootLift_apply, kpLocalCorootLift, h]
 
+/-- The adelic signed Weyl word has a restricted representative given by the signed
+Weyl word at every completion. -/
+theorem exists_kpAdelicWeylRootLift_family (hA : ∀ a : A, a ^ n = 1)
+    {i j : Fin r} (hij : i ≠ j) (a : Ideles K) :
+    ∃ x : D.RestrictedLocalCovers, D.coverMap x = kpAdelicWeylRootLift D hij a ∧
+      ∀ v : V, x v = kpLocalWeylRootLift (D.localCocycle v) n hij
+        (Units.map ((RestrictedProduct.evalRingHom F v).comp
+          (kpNumberFieldAdeleEquiv (K := K)).symm.toRingHom).toMonoidHom a) := by
+  refine ⟨restrictedWeylRootLift D hij a, ?_, restrictedWeylRootLift_apply D hij a⟩
+  simp only [restrictedWeylRootLift, map_mul, coverMap_restrictedRootLift D hA, kpAdelicWeylRootLift]
+
 /-- The adelic coroot has a restricted representative given by the canonical coroot word
 at every place. -/
 theorem exists_kpAdelicCorootLift_family (hA : ∀ a : A, a ^ n = 1)

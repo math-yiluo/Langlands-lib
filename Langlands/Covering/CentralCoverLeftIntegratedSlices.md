@@ -1,0 +1,7 @@
+# Archimedean slices for compact integrals with a left variable
+
+`CoverLeftIntegratedSliceStatement` starts with a smooth covering function \(f\), a continuous map \(a\) from a compact Hausdorff space to the cover, and a continuous scalar weight \(w\). For any finite Borel measure on that space, the integral \(y\mapsto\int w(z) f(y a(z))\,d\nu(z)\) near the identity is represented by a smooth slice in the infinite projection of \(y\). Any enveloping operator whose values at the identity vanish for every right translate \(f(\,\cdot\, a(z))\) also vanishes on that slice at the identity.
+
+On each sufficiently small parameter neighborhood, the right translates have a common description from one archimedean slice of \(f\). The right finite level of \(f\) lets this description apply also to nearby points with varying finite projections. The local description is a jointly smooth family in the infinite variables. Compactness gives a finite cover of the parameter space, and a measurable choice gives a partition subordinate to it. Integrating each smooth family with the measure restricted to its partition set and summing gives the required slice. The compact enveloping integral formula gives the derivative on each piece, where it vanishes by the hypothesis on the right translates.
+
+This local integral is used to transfer annihilators through a parabolic fibre of the transported convolution in Bernstein–Lapid (8.2a).

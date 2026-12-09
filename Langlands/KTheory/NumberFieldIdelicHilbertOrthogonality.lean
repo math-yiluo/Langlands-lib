@@ -24,11 +24,14 @@ universe u
 
 variable {K : Type u} [Field K] [NumberField K]
 
-private theorem mem_powerLocalUnit_of_hilbert
+/-- Trivial pairing with the principal idèles of the supported units forces membership
+in the corresponding idele-class power-local-unit subgroup. -/
+theorem mem_powerLocalUnit_of_hilbert_sUnit
     (n : ℕ+) [NeZero (n : ℕ)] (hn : 1 < (n : ℕ))
     (hζ : (primitiveRoots (n : ℕ) K).Nonempty) (a : IdeleGroup K)
-    (ha : ∀ b : Kˣ, ideleHilbertPairing hζ a (IdeleGroup.principalIdele K b) = 1)
-    (seed : Finset (HeightOneSpectrum (𝓞 K))) :
+    (seed : Finset (HeightOneSpectrum (𝓞 K)))
+    (ha : ∀ b : SUnitGroup (K := K) (sUnitKummerNormSupport (K := K) n seed),
+      ideleHilbertPairing hζ a (IdeleGroup.principalIdele K (b : Kˣ)) = 1) :
     QuotientGroup.mk' (IdeleGroup.principalSubgroup K) a ∈
       ideleClassPowerLocalUnitSubgroup n (sUnitKummerNormSupport n seed) ∅ := by
   classical
@@ -54,8 +57,17 @@ private theorem mem_powerLocalUnit_of_hilbert
       apply (algebraMap E Ω).injective
       rw [map_pow, ← IsScalarTower.algebraMap_apply]
       exact hb
+    have hbpair : ideleHilbertPairing hζ a (IdeleGroup.principalIdele K b.1) = 1 := by
+      obtain ⟨y, hy, z, hz, hyz⟩ := Subgroup.mem_sup.mp b.property
+      obtain ⟨c, rfl⟩ := (mem_unitNthPowersSubgroup_iff n).mp hz
+      have hy' := ha (⟨y, hy⟩ : SUnitGroup (K := K) S)
+      change ideleHilbertPairing hζ a (IdeleGroup.principalIdele K y) = 1 at hy'
+      simp only [← hyz, map_mul, map_pow, hy', one_mul]
+      apply Subtype.ext
+      exact (mem_rootsOfUnity _ _).mp
+        (ideleHilbertPairing hζ a (IdeleGroup.principalIdele K c)).property
     have hχ : kummerCharacter hζ hβ σ = 1 :=
-      (ideleHilbertPairing_principalIdele_eq_kummerCharacter hζ a hβ).symm.trans (ha b.1)
+      (ideleHilbertPairing_principalIdele_eq_kummerCharacter hζ a hβ).symm.trans hbpair
     have hβ₀ : β ≠ 0 := (pow_ne_zero_iff n.ne_zero).mp (hβ ▸
       (_root_.map_ne_zero (algebraMap K E)).2 b.1.ne_zero)
     have he := algebraMap_kummerCharacter hζ hβ σ
@@ -210,7 +222,7 @@ theorem forall_ideleHilbertPairing_principalIdele_eq_one_iff
     obtain ⟨z, hz⟩ := exists_pow_of_forall_approx m (q a) (fun seed => by
       obtain ⟨y, u, hy, hu⟩ :=
         exists_pow_mul_integral_of_mem_powerLocalUnit m (sUnitKummerNormSupport m seed) (q a)
-          (mem_powerLocalUnit_of_hilbert m hm hζ a ha seed)
+          (mem_powerLocalUnit_of_hilbert_sUnit m hm hζ a seed (fun b => ha b))
       exact ⟨y, u, hy, fun v hv => hu v (subset_sUnitKummerNormSupport m seed hv)⟩)
     obtain ⟨x, rfl⟩ := QuotientGroup.mk'_surjective (IdeleGroup.principalSubgroup K) z
     have hx : a / x ^ n ∈ IdeleGroup.principalSubgroup K := by

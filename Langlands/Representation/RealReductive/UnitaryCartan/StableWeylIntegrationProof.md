@@ -28,11 +28,14 @@ The module proves the statement `UnitaryStableWeylIntegrationStatement` of the m
   `UnitaryStableWeylIntegrationStatement` is obtained from it by forgetting these three
   properties.
 
-This is the local Weyl integration formula for a stable family of Cartan subgroups, as used by
-Shelstad (*Orbital integrals, endoscopic groups and L-indistinguishability for real groups*,
-1983, §2) and Harish-Chandra; the proof below is a direct one from the local pushforward
-formula `IsExpLieAlgebra.exists_conjOrbitMap_pushforward` of the module
-`Langlands.Geometry.Manifold.LinearLieGroup.ConjugationPushforward`.
+This local Weyl integration formula for the stable classes near a regular point is derived in the
+Library. Near `γ₀` the integral over `G` splits over the slices through representatives of the
+conjugacy classes in the stable class of `γ₀`. On each slice it is computed by the local
+conjugation pushforward formula `IsExpLieAlgebra.exists_conjOrbitMap_pushforward` (module
+`Langlands.Geometry.Manifold.LinearLieGroup.ConjugationPushforward`), and the results are summed
+over the slices. The orbital integrals over the quotients `H_δ \ G` and their sum over the
+conjugacy classes in a stable class follow Shelstad (*Orbital integrals, endoscopic groups and
+L-indistinguishability for real groups*, 1983, §2.3 and Definition 2.4.2, pp. 2.3–2.5).
 
 ## Lemmas
 

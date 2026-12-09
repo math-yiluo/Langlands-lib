@@ -1,0 +1,7 @@
+# Compact averaging of test kernels on a finite central covering
+
+`CoverCompactKernelAverageStatement` uses a continuous weight and a finite Borel measure on a compact subgroup of the covering group. With the smooth archimedean model and its differential commutator, both averages of a covering test kernel are test kernels. The compact translate sets bound their supports. Integrating local archimedean slices gives smoothness. The left average has the original right finite level, and the compact family of conjugations gives a common smaller left level. Inversion transfers the result to the right average.
+
+For a continuous input, the left average of the kernel corresponds to averaging the convolution output at its right translates. The right average corresponds to averaging the input at its inverse compact translates. The proof uses Fubini with compactly supported integrands. The changes of variables use left invariance of the ambient covering Haar measure and its right invariance along the compact subgroup. The subgroup average itself uses the given finite Borel measure.
+
+On the lifted infinite compact, given a finite left-invariant Borel measure and a continuous weight with finite left translate span, the left kernel average is left compact-finite and the right kernel average is right compact-finite. A left average with any finite Borel measure preserves existing right compact-type finiteness. These facts give the two-sided compact filtering of kernels in the finite convolution model for Bernstein–Lapid (8.2a).

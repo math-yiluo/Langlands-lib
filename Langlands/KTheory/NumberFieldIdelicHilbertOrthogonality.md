@@ -13,6 +13,12 @@ The Kummer norm-range formula then gives, for each finite seed of places, a
 representative of the class with local powers at the enlarged seed and at
 infinity, and integral components elsewhere.
 
+For a fixed seed, `mem_powerLocalUnit_of_hilbert_sUnit` obtains this norm
+subgroup membership from the pairing with the units supported on the
+enlarged seed. Each element of the full Kummer subgroup is such a unit times
+an \(n\)-th power in \(K^\times\). The power factor pairs trivially, so the
+pairing with the supported units suffices to determine the Artin action.
+
 Extracting the prescribed roots gives a power times an everywhere integral
 finite idèle that is \(1\) on the seed. The norms of the root classes agree,
 since the integral factors have norm \(1\) and positive real numbers have unique

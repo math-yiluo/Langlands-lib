@@ -220,23 +220,29 @@ theorem kpAdelicCorootLift_projects {i j : Fin r} (hij : i ≠ j) (a : Ideles K)
   by_cases hi : k = i <;> by_cases hj : k = j <;>
     simp [kpAdelicCorootCoordinates, hi, hj, hij.symm]
 
+/-- At a principal idèle the signed Weyl word is the rational lift of the signed matrix. -/
+theorem kpAdelicWeylRootLift_rational (hA : ∀ a : A, a ^ n = 1)
+    (σ : RationalGL K r →* E) (hσ : ∀ γ, p (σ γ) = AdelicGL.rational K r γ)
+    {i j : Fin r} (hij : i ≠ j) (b : Kˣ) :
+    kpAdelicWeylRootLift D hij (diagonalUnits K b) =
+      σ (Matrix.SpecialLinearGroup.toGL (rootWeylMatrix i j hij b)) := by
+  simp only [kpAdelicWeylRootLift, rootWeylMatrix, map_mul]
+  change kpAdelicTransvectionLift D hij (algebraMap K (Adeles K) (b : K)) *
+    (kpAdelicTransvectionLift D hij.symm (-algebraMap K (Adeles K) (↑(b⁻¹) : K)) *
+      kpAdelicTransvectionLift D hij (algebraMap K (Adeles K) (b : K))) = _
+  rw [← map_neg, kpAdelicTransvectionLift_rational D hA σ hσ,
+    kpAdelicTransvectionLift_rational D hA σ hσ]
+  rfl
+
 theorem kpAdelicCorootLift_rational (hA : ∀ a : A, a ^ n = 1)
     (σ : RationalGL K r →* E) (hσ : ∀ γ, p (σ γ) = AdelicGL.rational K r γ)
     {i j : Fin r} (hij : i ≠ j) (a : Kˣ) :
     kpAdelicCorootLift D hij (diagonalUnits K a) =
       σ (GroupScheme.GeneralLinear.diagonalMatrixUnits K (fun k =>
         if k = i then a else if k = j then a⁻¹ else 1)) := by
-  have hw (b : Kˣ) : kpAdelicWeylRootLift D hij (diagonalUnits K b) =
-      σ (Matrix.SpecialLinearGroup.toGL (rootWeylMatrix i j hij b)) := by
-    simp only [kpAdelicWeylRootLift, rootWeylMatrix, map_mul]
-    change kpAdelicTransvectionLift D hij (algebraMap K (Adeles K) (b : K)) *
-      (kpAdelicTransvectionLift D hij.symm (-algebraMap K (Adeles K) (↑(b⁻¹) : K)) *
-        kpAdelicTransvectionLift D hij (algebraMap K (Adeles K) (b : K))) = _
-    rw [← map_neg, kpAdelicTransvectionLift_rational D hA σ hσ,
-      kpAdelicTransvectionLift_rational D hA σ hσ]
-    rfl
   have hm : diagonalUnits K (-1 : Kˣ) = -1 := Units.map_neg_one (algebraMap K (Adeles K))
-  rw [kpAdelicCorootLift, hw, ← hm, hw, ← map_mul, ← map_mul, toGL_rootWeylMatrix_mul_negOne]
+  rw [kpAdelicCorootLift, kpAdelicWeylRootLift_rational D hA σ hσ, ← hm,
+    kpAdelicWeylRootLift_rational D hA σ hσ, ← map_mul, ← map_mul, toGL_rootWeylMatrix_mul_negOne]
   rfl
 
 /-- The lift of the coroot at the `n`-th power of an idele in the inducing subgroup. -/

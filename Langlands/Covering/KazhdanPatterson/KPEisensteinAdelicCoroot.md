@@ -8,6 +8,9 @@ parameter divided by \(n\) gives the canonical root lift. Rational root
 lifts agree with the rational splitting because it is a homomorphism.
 
 The signed Weyl root word is the product of three lifted transvections.
+The agreement on rational transvections identifies the word at a principal
+idele with the rational splitting of the signed Weyl matrix in
+`kpAdelicWeylRootLift_rational`.
 The coroot lift multiplies the root word at an idele by the word at
 \(-1\). Applying `toGL_rootWeylMatrix_mul_negOne` at every completion
 gives its diagonal projection, with entries \(a\) and \(a^{-1}\) in the

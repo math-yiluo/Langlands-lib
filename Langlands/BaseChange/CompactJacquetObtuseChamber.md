@@ -1,0 +1,5 @@
+# The cut tests for the obtuse cutoff of the regular slope chamber
+
+`compactJacquetObtuseChamber` describes the obtuse cutoff of a flattened regular slope chamber by tests on its fine blocks. Every fine block must be regular semisimple with a single eigenvalue valuation. At removed cuts, the centered determinant slope must decrease across adjacent fine blocks. At retained cuts, the prefix sum of the centered slopes weighted by block size must be positive.
+
+The ordered slope criterion and `compactJacquetChamberRegularity` identify the ordinary regular chamber of each outer block. Matrix reindexing transports block regularity, the single-slope condition, and the determinant order per coordinate. Subtracting the local or global mean has the same effect on slope comparisons within an outer block. Consecutive inner blocks are consecutive in the flattened order, so strict decrease within each outer block is equivalent to the tests at removed cuts. `compactJacquetObtuseRefinement` supplies the retained-cut tests.

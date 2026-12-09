@@ -4,7 +4,8 @@
 real character list into the shape whose blocks all have size one.
 `realCharacterBlocks_inducedKFinite_zero` identifies the compact-finite
 function space of that induction at zero additional twist with the
-compact-finite part of the real standard module for the same ordered list.
+\(\mathrm{O}(n)\)-finite functions in the real standard module for the
+same ordered list.
 Both scalar models have the same position characters and the same
 normalized principal-series covariance.
 

@@ -1,0 +1,5 @@
+# Inversion and boost decay of the Harris spherical weight
+
+The compact–boost–compact decomposition from `HarrisBallCoefficientHeightDecay` and the compact invariance of `harrisBallSphericalWeight` reduce inversion invariance to equality at opposite boosts. The distinguished matrix from `harrisBallBoost_matrix_distinguished` gives the denominator \(\cosh t+\sinh t\,z_0\). Negating the sphere coordinate preserves the polar measure and changes the sign of the boost in that formula.
+
+`harrisBallSphericalDecay` bounds the weight at the boost of radius \(t\ge0\) by \(B_s e^{-st}\) for \(0<s<r+1\), where \(B_s\) is finite. For the negative boost, write \(c=\cosh t\) and \(b=\sinh t\). Since \(|z_0|\le1\), the reverse triangle inequality gives \(|c-bz_0|\ge c-b>0\). Applying the triangle inequality to \(c(1-z_0)=(c-bz_0)-(c-b)z_0\) gives \(|c-bz_0|\ge c|1-z_0|/2\). The bound \(c\ge e^t/2\) now separates the radial exponential from the inverse boundary moment. The latter is finite by `harrisBoundaryCoordinateMoment_lt_top`, and sphere normalization multiplies it by a finite constant.

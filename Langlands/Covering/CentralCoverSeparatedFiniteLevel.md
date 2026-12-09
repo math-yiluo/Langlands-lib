@@ -1,0 +1,7 @@
+# Finite levels normalized over their finite projection
+
+For a connected reductive group over a number field and a finite central covering of its adelic points, `CoverSeparatedFiniteLevelStatement` shrinks any covering finite level to a compact finite level \(L\) whose image lies in a given maximal compact subgroup. The projection of \(L\) to the finite adelic group is open. Every covering element with finite projection in that subgroup normalizes \(L\).
+
+First, compactness of the lifted infinite compact and a covering chart at the identity give one neighborhood where lifts from the finite factor commute with the entire lifted infinite compact. For a fixed finite-factor lift, the infinite points whose lifts commute with it form a clopen set. This uses the open covering projection, discreteness of its kernel at the identity, and centrality to make the condition independent of the lift. The infinite maximal compact meets every connected component, so the chosen small finite level commutes with the full inverse image of the infinite factor.
+
+An element whose finite projection lies in the projection of \(L\) factors as an infinite-factor lift times an element of \(L\). The first factor centralizes \(L\) and the second normalizes it. Openness of the finite projection follows by projecting an identity neighborhood that witnesses the finite-level condition. These properties allow kernels localized over the projected level to act on functions with the same right finite level.

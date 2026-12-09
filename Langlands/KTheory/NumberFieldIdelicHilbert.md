@@ -11,7 +11,8 @@ to the absolute-value completion used by the Hilbert symbol. The comparison
 from the absolute-value completion to the adic completion is isometric.
 An integral unit and its inverse each have norm at most one, so the unit
 has norm one in both models and belongs to
-`finitePlaceUnits`. The restricted product condition gives an integral unit
+`finitePlaceUnits` by `localArtinInput_mem_finitePlaceUnits`.
+The restricted product condition gives an integral unit
 at almost all finite places, and `placeUnits` contains every element at the
 infinite places. Combining this condition for both idèles with
 `eventually_placeSteinbergSymbol_units` gives finite multiplicative support.

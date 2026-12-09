@@ -1,0 +1,5 @@
+# Incidence of regular elements and Cartan subgroups
+
+Every element of the zero group belongs to the subgroup fixing its fixed Lie algebra. Under `R.IsConnectedRealPoints`, this fixed Lie algebra is Cartan at a regular element. Any Cartan subalgebra fixed by the element lies inside the abelian fixed algebra. Every member of the fixed algebra therefore normalizes that Cartan subalgebra, so self-normalization gives equality. A group element centralizing the regular element preserves its fixed algebra and hence normalizes the associated Cartan subgroup. The Cartan subgroup has finite relative index in the regular centralizer by comparison with the normalizer, whose quotient by the Cartan subgroup is the finite Weyl group.
+
+The fixed-Cartan, uniqueness and finite-index assertions are deductions using the rank discriminant in Wallach, *Real Reductive Groups I* (1988), §2.4.4, printed p. 63, the pointwise centralizer definition in §2.3.6, printed p. 59, and the finite Weyl quotient in §2.4.3, printed p. 62.

@@ -10,10 +10,16 @@ absolutely convergent by the singleton strict-cone presentation.
 
 Length-additive multiplication of the inversion cells and Fubini identify
 the integral for the pair permutation with four successive adjacent
-integrals. Each of these equals the character Frobenius map times its
-lowest-mode scalar. The four maps compose to `RealInducedSwapGeneric.rawMap`,
-including the inclusion that forgets the initial two discrete-series
-Fourier conditions.
+integrals. At each crossing, `realCharacterBlocks_inducedKFinite_zero`
+identifies the input in the \(\mathrm{O}(4)\)-finite part of the character
+standard module with a compact-finite input to the singleton integral
+at zero additional twist. Given the Frobenius data for the current
+character order and parity, `realSingletonCellIntegral_adjacent` then
+identifies the adjacent integral with the Frobenius map times its
+lowest-mode scalar as an equality of functions on the full group.
+The four maps compose to `RealInducedSwapGeneric.rawMap`, including
+the initial inclusion that forgets the two discrete-series Fourier
+conditions.
 
 The four-character permutation is the singleton refinement of the exchange
 of two size-two blocks. The refinement preserves the Weyl representative
