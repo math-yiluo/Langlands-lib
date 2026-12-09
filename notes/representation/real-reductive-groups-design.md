@@ -537,7 +537,12 @@ scopes, written in each item of §4:
   6.6.7, or (for S13.4 and WP14) Shelstad 1979, Arthur 1978 and Bouaziz 1994. S14.8 is a statement about
   abelian Lie groups, not about `R`. The multiplier item S11.0 and the general
   statement of S11.1 are in the general scope (with an involution `θ` as in WP11), and
-  S10.5′ has the scope `⁰G = G`; the other statements of
+  S10.5′ and S10.5″ have a narrower scope given by three separate hypotheses: connected
+  real points (`R.IsConnectedRealPoints`, so `G` is the whole group of real points of a
+  connected reductive group, not an open subgroup of it), `G` connected as a topological
+  space (`ConnectedSpace G`, which `IsConnectedRealPoints` does not imply: `GL_n(ℝ)`
+  satisfies the first and not the second), and `⁰G = G`; `U(p,q)` satisfies all three.
+  S10.5″ also assumes a compact Cartan subgroup. The other statements of
   WP11 concern `GL_n(ℂ)` and the groups `U(p,q)`, `p + q = n`, only, and the bridges (S1.9, S1.9′,
   S2.9, S5.6, S10.2′, WP12, B13.1–B13.3) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`,
   `U(p,q)` and `harrisSimilitude D C`, which have connected real points (S3.2). The
@@ -846,9 +851,13 @@ disconnected `⁰G` in general and a non-compact `K_∞`.
   `normalizedInductionSmooth`, the space `normalizedInductionSpace`, the left translation
   action `normalizedInductionTranslation`, the compact picture
   `normalizedInductionCompact` and the statement `NormalizedInductionStatement`, module
-  `…RealReductive.Induction`; `normalizedInduction P σ ν : HilbertRepresentation G`,
-  built from the proof of `NormalizedInductionStatement`, module
-  `…RealReductive.InducedRepresentation` (D6.2).
+  `…RealReductive.Induction`; the jointly continuous extension `normalizedInductionRep` of
+  the translation action, module `…RealReductive.InductionRepresentation`;
+  `normalizedInduction P σ ν : HilbertRepresentation G`, with space
+  `normalizedInductionSpace` and action `normalizedInductionRep`, module
+  `…RealReductive.InducedRepresentation` (D6.2); the isometric equivalence
+  `normalizedInductionCompactEquiv` with the compact picture, built from the proof of
+  `NormalizedInductionStatement`, module `…RealReductive.InductionCompactPicture`.
 - *Overlap.* The p-adic shape is
   `Langlands.Aubert.General.leviNormalizedInductionFunctor` and
   `Langlands.Aubert.General.normalizedJacquetFunctor` (module
@@ -2286,11 +2295,15 @@ earlier items and the Library or Mathlib declarations it uses.
   restriction to `K` is the isometric inclusion `normalizedInductionToCompact`.
   `NormalizedInductionStatement`, for every `R` and every Hilbert `σ`, says that this
   inclusion is onto and that the action extends to a jointly continuous representation on
-  `normalizedInductionSpace`; `normalizedInduction` is that extension, built from the proof
-  of the statement: the extended action `normalizedInductionAction` (the only homomorphism
-  into the bounded operators that agrees with the translations on the smooth vectors, as
-  these are dense), and
-  the isometric equivalence `normalizedInductionCompactEquiv` with the compact picture.
+  `normalizedInductionSpace`. The extension is `normalizedInductionRep` of
+  `InductionRepresentation`: each translation extends from the dense smooth vectors to a
+  bounded operator, and these operators are jointly continuous by an operator-norm bound on
+  compact sets. It is the only homomorphism into the bounded operators that agrees with the
+  translations on the smooth vectors (`eq_normalizedInductionRep`, as these are dense), and
+  `normalizedInduction` (`InducedRepresentation`) has space `normalizedInductionSpace` and
+  action `normalizedInductionRep` by definition. The isometric equivalence
+  `normalizedInductionCompactEquiv` with the compact picture (`InductionCompactPicture`) is
+  built from the proof of the statement, which gives that the inclusion is onto.
   Inputs:
   D4.1, D6.1, `SmoothInduction`. Sources, as models under their own hypotheses: Knapp
   1986, §VII.1, pp. 167–169 ((7.2), induction from `MAN`; the compact picture, with its
@@ -4220,8 +4233,9 @@ on `G` and on `G⁰` agree.
   Theorem 1.2 (ii), p. 385, and Clozel–Delorme 1990, Theorem 3, p. 213; both are stated
   for `ep(𝔤, 𝔨; ·)` only.
   Source: as stated in (1)–(6).
-- S10.5′ `EulerPoincareOrbitalStatement` (scope `⁰G = G`, D1.6, for instance a compact
-  centre; it contains `U(p,q)`): let `K = R.maximalCompact`, `𝔭 = 𝔤/𝔨`, `F` a
+- S10.5′ `EulerPoincareOrbitalStatement` (scope: `G = 𝐆(ℝ)` the real points of a connected
+  reductive group, `R.IsConnectedRealPoints`, connected as a topological space, with
+  `⁰G = G`; it contains `U(p,q)`): let `K = R.maximalCompact`, `𝔭 = 𝔤/𝔨`, `F` a
   finite-dimensional continuous representation of `G`, `μ` a Haar measure on `G` and `W`
   a neighbourhood of `K`. There is a bi-`K`-finite `f ∈ C_c^∞(G)`, with support in `W`,
   such that simultaneously:
@@ -4235,42 +4249,71 @@ on `G` and on `G⁰` agree.
   For `K' = K` and connected real points with compact centre, (i) is S10.5, which is
   proved by another route (Clozel–Delorme); S10.5′ adds the support condition and the
   orbital integrals, which S11.7 uses for `U(p,q)`. For compact `G` the function
-  `tr F / μ(G)` has (i)–(iii) (Schur orthogonality; S11.7, route of (a)). Inputs:
-  D10.1, D13.1, D13.2, D13.3, S2.5, S8.5, S10.1, S11.0, and the case `θ = 1` of
-  S11.1′–S11.1‴ for `U(p, q)`. Route, with
-  `μ_F = tr F(k) · det(1 − Ad(k) | 𝔭) dk` on `K` (`dk` of mass one) and `f = (μ_F)_α`
-  (S11.0), `α̂(χ_{F^∨}) = 1`; this is the route of S11.1 with `θ = 1`, `I_ρ = 1`:
+  `tr F / μ(G)` has (i)–(iii) (Schur orthogonality; S11.7, route of (a)). Clauses (ii) and
+  (iii) are also the instance `φ = tr F · det(1 − Ad | 𝔭)` of S10.5″. Inputs: D10.1,
+  D13.1, D13.2, D13.3, S11.0. Route, with `μ_F = tr F(k) · det(1 − Ad(k) | 𝔭) dk` on `K`
+  (`dk` of mass one) and `f = (μ_F)_α` (S11.0), `α̂(χ_{F^∨}) = 1`:
   (i) is Labesse 1991, Proposition 12 and its proof, pp. 615–616, for the identity
-  automorphism (groups of Harish-Chandra's class, not necessarily connected,
-  cohomology relative to `K`); Proposition 11, p. 614, is the case of `𝐆(ℝ)`, `𝐆`
-  semisimple and simply connected, with cohomology relative to `𝔨`, and Proposition 5,
-  p. 611, gives the traces of the regularized measures. The support condition is (M3).
-  (ii), (iii): Clozel–Labesse 1999, Théorème A.1.1, p. 121, with `θ = 1` and trivial
-  coefficients: the orbital integral is the value at `1` of the Euler–Poincaré measure
-  of the centralizer, `0` when the centralizer has no discrete series (a non-compact
-  torus) and `1` for an anisotropic torus with its normalized measure. With
-  coefficients the value is not printed in Labesse 1991 or Clozel–Labesse 1999; steps
-  (1) and (3) of S11.1, with `θ = 1` and commutators `a * b − b * a`, give it, and no
-  available source states them. (iii): an elliptic regular `γ` is conjugate into `K`
-  (it lies in its compact centralizer, so it generates a relatively compact subgroup);
-  for `t ∈ K` elliptic regular, the Lie algebra of the compact centralizer lies in `𝔨`,
-  and `det(1 − Ad(t) | 𝔭) > 0`, as in step (3) of S11.1. (ii): let `γ` be regular with
-  non-compact centralizer, `H` the Cartan subgroup `Z_G(γ)⁰`, and `β` a test function on
-  the regular set of `H` near `γ`; Weyl integration writes
-  `∫_H β(h) |D(h)| O_h(f) dh` as `∫_G f B dμ`, with `B` smooth (the map
-  `H \ G × supp β → G` is a proper submersion, by Harish-Chandra's compactness lemma),
-  which by (M4) tends to `∫_K B dμ_F`. If
-  `k ∈ K` lies in the support of `B`, then `k` is conjugate to a regular `h ∈ H` near
-  `γ`, so `Z_G(k)⁰` is a Cartan subgroup isomorphic to `H`, stable under the Cartan
-  involution because `k ∈ K`, and not compact; its Lie algebra therefore has a non-zero
-  part in `𝔭` (a connected subgroup with Lie algebra in `𝔨` lies in `K`), which
-  `Ad(k)` fixes, so `det(1 − Ad(k) | 𝔭) = 0`. Hence `∫_K B dμ_F = 0`, and step (1) gives
-  `O_h(f) = 0` for every multiplier with `α̂(χ_{F^∨}) = 1`. In the equal-rank case this
-  vanishing of the density is Labesse 1991, Propositions 1 and 6, pp. 609 and 611 (the
-  difference of the spinor characters vanishes on `K ∩ M` for a proper Levi subgroup
-  `M`, and its square is `± det(1 − Ad(t) | 𝔭)`). When `γ` is not conjugate into `K`,
-  `B` vanishes on `K` and the conclusion is the same.
+  automorphism (groups of Harish-Chandra's class, not necessarily connected, cohomology
+  relative to `K`; real points of connected groups are of inner type,
+  `connectedRealPointsInnerType`), with Labesse's coefficient `E = F^∨`; Proposition 4,
+  p. 611, is the regularization. The support condition is (M3).
+  (ii), (iii) are Clozel–Labesse 2011 (Clay Math. Proc. 13, pp. 107–115), Lemma 3.2 and
+  Proposition 3.3, pp. 111–112, with `θ = 1`, for the real points of a connected reductive
+  group over `ℝ` and irreducible `F`, with no connectedness of centralizers;
+  Clozel–Labesse 1999, Théorème A.1.1, p. 121, is the earlier form, for trivial
+  coefficients and connected stable centralizers. Derived steps. Reduction to irreducible
+  `F`: (i)–(iii) are additive in `F` by the long exact cohomology sequence of finite-dimensional
+  spaces and the identity `tr F(γ) = tr F₁(γ) + tr F₂(γ)`. For each composition factor `F_i`,
+  choose the multiplier for `f_i` with `α̂(χ_{F_i^∨}) = 1`. The sum `f = ∑_i f_i` is again
+  bi-`K`-finite with support in `W` and satisfies (i)–(iii).
+  For `G = 𝐆(ℝ)`, `D_ℓ(γ) ≠ 0` exactly when `γ` is regular semisimple in `𝐆`. In the Jordan
+  decomposition `γ = s u`, the generalized `1`-eigenspace of `Ad(γ)` is the fixed space
+  `𝔤^s` of `Ad(s)`. Since `s` lies in a maximal torus, `𝔤^s` contains a Cartan subalgebra.
+  When `D_ℓ(γ) ≠ 0`, `𝔤^s` is itself a Cartan subalgebra and `u` lies in the identity component
+  of the algebraic centralizer of `s`, a torus, so `u = 1`. The stable centralizer
+  `I_γ = 𝐓(ℝ)` has finite index in `Z_G(γ)`, and
+  `m · O_γ(f)` is the same for both groups. Assumption 2.1 (p. 108: every regular `δ ∈ K`
+  has a compact stable centralizer in `K`) when `μ_F ≠ 0`: the printed proof of Lemma 3.1
+  argues pointwise; with `G` connected, `K` is connected, every element of `K` is
+  conjugate into a maximal torus `T_K`, `μ_F ≠ 0` forces `𝔭^{T_K} = 0`, so `𝔱_K` is a Cartan
+  subalgebra of `𝔤` and the centralizer of a regular `t ∈ T_K` is `Z_K(t)`, compact in `K`.
+  Under Assumption 2.1 a regular `γ` is conjugate into `K` exactly when it is elliptic
+  regular, and with `vol(K) = 1`, `vol(I_γ) · O_γ(f) = tr F(γ)` there and `O_γ(f) = 0`
+  otherwise. If `μ_F = 0`, then `f = 0`, the Euler–Poincaré numbers vanish, and so does
+  `tr F` at elliptic regular points (`det(1 − Ad(t) | 𝔭) ≠ 0` there).
+  The hypotheses are needed. For `G = SL₂(ℝ) × C`,
+  `C = {(a, b) ∈ O(2)² : det a = det b}` (linear class, `⁰G = G`, not the real points of a
+  connected group), and `γ = (1, r)` with `r` a pair of reflections, `D_3(γ) ≠ 0` while the
+  centralizer `SL₂(ℝ) × Z_C(r)` is not compact; a function with (i) for trivial `F` has at
+  `γ`, for suitable measures, the orbital integral `g(1)` of a function `g` on `SL₂(ℝ)`
+  with the Euler–Poincaré traces of `SL₂(ℝ)`, and `g(1) ≠ 0` (Clozel–Labesse 2011, §4,
+  p. 112). For the full group of real points of `SO(2, 1)` (two components, `⁰G = G`),
+  `μ_F ≠ 0` for trivial `F`, but `diag(1, −1, −1) ∈ K` is regular with a split centralizer,
+  so Assumption 2.1 fails and Proposition 3.3 does not apply there.
   Source: as stated in (i)–(iii).
+- S10.5″ `RegularizedMeasureOrbitalStatement` (scope of S10.5′, with an elliptic regular
+  element): let `φ` be a continuous, `K`-finite class function on `K`, `dk` the Haar
+  measure of `K` of mass one, `μ` a Haar measure on `G`, and `f` smooth, compactly
+  supported and bi-`K`-finite with the traces of `φ dk` on all admissible representations
+  of finite length. Then `O_γ(f) = 0` at every regular `γ` that is not elliptic regular,
+  and `m · det(1 − Ad(k) | 𝔭) · O_k(f) = φ(k)` at every elliptic regular `k ∈ K`, for all
+  orbital measure data with centralizer mass `m` (the determinant written as
+  `det_𝔤(1 − Ad(k) ∘ P)`, `P` the projection onto `𝔭` along `𝔨`). The hypothesis on `f`
+  is the trace consequence of a Casimir identity modulo commutators for the class of
+  `φ dk` (step (1) of S11.1), which the Library cannot yet state. Instances:
+  `φ = tr F · det(1 − Ad | 𝔭)` gives (ii), (iii) of S10.5′; for a group with a Hermitian
+  grading `𝔤_ℂ = 𝔨_ℂ ⊕ 𝔭⁺ ⊕ 𝔭⁻`, the index density
+  `φ = ∑_i (−1)^i conj tr(Λ^i 𝔭⁻ ⊗ E')` of Labesse 1991, §2, gives
+  `m · O_k(f) = conj tr E'(k) / det(1 − Ad(k) | 𝔭⁻)`. Sources: Clozel–Labesse 2011,
+  Theorem 2.2, p. 109 (printed for a general density `χ`), with Lemma 3.2 and
+  Proposition 3.3 and their proofs; Labesse 1991, Proposition 4; Arthur 1983,
+  Theorems III.4.1 (p. 85) and III.4.2 (pp. 86–88). Derived: Assumption 2.1 at every
+  regular point of the connected group `K` from the compact Cartan subgroup;
+  `J^G / J^K = det(1 − Ad | 𝔭)`; and the passage from `φ dk` to `f`: for an Arthur
+  multiplier `α`, `f_α` and `(φ dk)_α` have the same traces, hence the same regular
+  orbital integrals (density theorem, as in Lemma 3.2), and `α → δ` gives
+  `O(f) = O(φ dk)`.
 - S10.6 `DiscreteSeriesAtCoefficientStatement` (scope *inner type*): suppose `⁰G` has a
   compact Cartan subgroup, and let `ξ` be an irreducible finite-dimensional
   representation of `G` with central character `ω_ξ` on `Z(G)`. Then some discrete
@@ -4454,11 +4497,20 @@ computation before it, p. 117).
   1991, p. 610, for `C_c^∞(G, K)` and groups of Harish-Chandra's class (p. 607; p. 616:
   the use of Arthur's multipliers does not require `G` connected). (M1) for the measures
   `h dk` on `K`, with an `α` coming from a smooth compactly supported density: Labesse
-  1991, Proposition 4, p. 611 (proved by redoing Arthur 1983, Theorem III.4.2). Not
-  stated by any available source: (M1) for distributions with derivatives and for
-  reducible `π` with infinitesimal character, (M2), (M3) for distributions, and (M4);
-  Arthur 1983 and Delorme 1984, which construct the multipliers, are **missing** (§8).
-  The proof routes of S10.5′ and S11.1 use (M1)–(M4) for this family only.
+  1991, Proposition 4, p. 611 (proved by redoing Arthur 1983, Theorem III.4.2). The
+  construction itself: Arthur 1983, Theorem III.4.2 and its proof, pp. 86–88 (for every
+  `W`-invariant compactly supported distribution on `𝔥` and `f ∈ C_c^∞(G, K)`, groups
+  satisfying Harish-Chandra's axioms of §I.1, p. 8), with Corollary 4.3, p. 88 (the
+  support bound (M3) for `K`-finite test functions), Corollary 4.4, p. 88 (`α ↦ (f ↦
+  f_α)` is an algebra homomorphism from `E(𝔥)^W` to `End_{𝒰(G)}(C_c^∞(G, K))`, in
+  Arthur's notation), and the
+  Paley–Wiener theorem it rests on, Theorem III.4.1, p. 85; Delorme 1984, Theorem 3,
+  p. 21, gives the elementary construction for connected semisimple `G` with finite
+  centre (so not for the centre of `GL_n(ℂ)`). Not stated by any available source:
+  (M1) for measures on `K` other than `h dk` with a smooth compactly supported density
+  `α`, for distributions with derivatives and for reducible `π` with infinitesimal
+  character, (M2), (M3) for distributions, and (M4). The proof routes of S10.5′ and
+  S11.1 use (M1)–(M4) for this family only.
   Inputs: D1.1, D4.3, D11.1, S2.4. Source: as stated.
 - S11.1 `LefschetzFunctionStatement` and its case `TwistedEulerPoincareFunctionStatement`.
   The general statement: let `G`, `K`, `θ(g) = s(g)⁻¹` be as in D11.1 and S11.0, `𝔭 =
@@ -4521,7 +4573,23 @@ computation before it, p. 117).
   characteristic is non-zero at `χ_{ξ^∨}`, which differs from `χ_ξ`. The sign of the
   extension enters (i) and (iii) in the same way; the check after S11.7 fixes the
   normalization for `n = 1`: `μ = 2 dk` on `U(1)`, each ray has orbital integral `1`.
-  Inputs: D11.1, D10.1, S10.1, S2.5, S8.5, S11.0, S11.1′–S11.1‴. Route, with
+  Inputs: D11.1, D10.1, S10.1, S2.5, S8.5, S11.0, S11.1′–S11.1‴. Reduction to irreducible
+  `F`: (i)–(iii) are additive along `θ_F`-stable filtrations of `F` (the long exact
+  cohomology sequence commutes with the twisted operators, the alternating sum of the
+  traces of an endomorphism of an exact sequence of finite-dimensional spaces is `0`, and
+  twisted traces add), and the socle filtration is `θ_F`-stable. On a graded piece, an
+  isotypic component of an irreducible `F_i ≅ F_i ∘ θ` splits into copies of
+  `(F_i, ±θ_i)` with `θ_i² = 1`, and a pair of isotypic components exchanged by `θ_F`
+  contributes `0` to both sides. So `φ` is a signed sum of the functions of irreducible
+  `(F_i, θ_i)`, each with one infinitesimal character. (A `θ_F`-stable filtration alone
+  does not give one infinitesimal character: for `G = ℝ_{>0}`, `θ(t) = t⁻¹`,
+  `F(t) = diag(t, t⁻¹)` and `θ_F` the swap, `F` has no proper `θ_F`-stable submodule and
+  two infinitesimal characters. For the trace clause (i) with the support condition no
+  reduction is needed: a multiplier normalized at all the infinitesimal characters of the
+  constituents of `F^∨`, which exists with any exponential type (a `W`-invariant polynomial
+  times the transform of a concentrated `W`-invariant density), makes Labesse's argument
+  work for every `F`, along a composition series of `ρ` as a `G ⋊ ⟨θ⟩`-module; this is the
+  route of `LefschetzFunctionStatement`.) For irreducible `F`, route, with
   `μ = tr(F(k) θ_F) · det(1 − Ad(k ⋊ θ) | 𝔭) dk` on `K` and `φ_α = μ_α` (S11.0),
   `α̂(χ_{F^∨}) = 1`:
   (i) is Labesse 1991, Proposition 12 and its proof, pp. 615–616, for groups of
@@ -4535,14 +4603,34 @@ computation before it, p. 117).
   Proposition 3.7 and its proof, pp. 114–116, is the same argument for `GL_n(ℂ)` (the
   twisted Euler–Poincaré principle, p. 115, for an arbitrary admissible module). The
   support condition is (M3) with `r(α)` small, `K` being compact.
-  The orbital integrals: Clozel–Labesse 1999, Théorème A.1.1, p. 121, states (ii) and
-  (iii) for trivial coefficients (twisted orbital integral `0` when the stable twisted
+  Groups of the linear class outside Harish-Chandra's class (not `R.IsInnerType`, for
+  instance `O(J, ℝ)` of §1.7): (i) is derived from Proposition 12 for the identity
+  component `G⁰`, which is connected and of Harish-Chandra's class. With `K⁰ = K ∩ G⁰` and
+  `Γ = K / K⁰ = G / G⁰`, `H^*(𝔤, K; ρ ⊗ F)` is the image of the averaging projection over
+  `Γ` on `H^*(𝔤, K⁰; ρ ⊗ F)`, which commutes with the twisted operator; each coset `γ`
+  contains `k_γ` with `k_γ ⋊ θ` of finite order, and `γ T` is the twisted operator of the
+  finite-order automorphism `β_γ = Ad(k_γ) ∘ θ` of `G⁰`; splitting `ρ` and `F` under the
+  central element `(k_γ ⋊ θ)^{m_γ}` gives twisted functions `f_γ` on `G⁰`, and
+  `φ(g) = |Γ|⁻¹ f_γ(g k_γ⁻¹)` on `G⁰ k_γ` (the module `LefschetzFunctionStatement.md`
+  gives the details).
+  The orbital integrals: Clozel–Labesse 2011 (*Orbital integrals and distributions*, Clay
+  Math. Proc. 13, pp. 107–115) states (ii) and (iii) for irreducible `θ`-stable
+  coefficients with a chosen extension and no connectedness of centralizers: Theorem 2.2,
+  p. 109 (orbital integrals of a measure on `K ⋊ θ` with a general density, under
+  Assumption 2.1, p. 108), Lemma 3.2, p. 111 (independence of the multiplier, by the
+  density theorem of Kottwitz–Rogawski with Delorme–Mezo), Proposition 3.3, p. 112
+  (`vol(I_{δ₁} \ K) tr F(δ₁)` if `δ` is twisted conjugate to `δ₁ ∈ K ⋊ θ`, `0` otherwise),
+  and Theorem 5.1, pp. 113–114, for `F = E ⊗ E` with `g` acting by `E(g) ⊗ E(θ(g))` and
+  the flip as extension. Clozel–Labesse 1999, Théorème A.1.1, p. 121, is the earlier
+  form, for trivial coefficients (twisted orbital integral `0` when the stable twisted
   centralizer has no discrete series, `1` for an anisotropic torus with its normalized
-  measure). Its proof, pp. 121–122, asserts without argument that the orbital integrals
-  do not depend on the multiplier and passes to `μ` by a transversality of wave front
-  sets. The following steps replace these two points; no available source states them,
-  and the value with coefficients is not printed (Clozel 1991, p. 125, states it up to
-  sign, as a consequence of Lemma 3.10).
+  measure); its proof, pp. 121–122, asserts without argument that the orbital integrals do
+  not depend on the multiplier, and §4 of the paper of 2011 corrects its signs at singular
+  elements. Clozel 1991, p. 125, states the value with coefficients up to sign. The
+  Library's route to the independence is step (1) below (Casimir multipliers and twisted
+  commutators in `R(𝔤, K)`, no density theorem); Lemma 3.2 of 2011 is the printed
+  alternative, which needs the density theorem. Steps (2) and (3) follow Proposition 3.3
+  in the generality of D11.1.
   (1) *Independence of the multiplier.* In `R(𝔤, K)` modulo the twisted commutators
   `a * b − b * θ_*(a)`, the class of `μ` is the Lefschetz class of `(F^∨, θ)` computed on
   the relative Koszul resolution `R(𝔤, K) ⊗_{R(K)} (Λ^i 𝔭 ⊗ F^∨)` of `F^∨` (the class of
@@ -4553,7 +4641,17 @@ computation before it, p. 117).
   formula with the formal adjoint `δ` (Borel–Wallach 2000, II.2.5) is the algebraic
   identity `dδ + δd = χ_F(Ω) − Ω` on `Hom_K(Λ^• 𝔭, V ⊗ F)`, natural in the
   `(𝔤, K)`-module `V`; for `V = R(𝔤, K) e` it writes `(Ω − χ_{F^∨}(Ω)) μ` as the
-  supertrace of a supercommutator, with no resolution and no comparison of lifts. If
+  supertrace of a supercommutator, with no resolution and no comparison of lifts. The
+  Library inputs of this step are `wignerHomotopy_identity` and
+  `wignerHomotopy_mem_relativeCochains` (module
+  `Langlands.Representation.Archimedean.WignerLemma`; `EquivariantWignerStatement`, proved
+  in `EquivariantWignerProof`), and the twisted cocentre of an algebra with an
+  automorphism, the twisted Hattori–Stallings trace of an endomorphism of a finitely
+  generated projective module with its trace property, idempotent corners, and the
+  vanishing of the twisted trace of the alternating sum of a null-homotopic endomorphism
+  of a bounded complex; those algebraic items are stated outside this note. The relation
+  "`(Ω − χ_{F^∨}(Ω)) μ` is a finite sum of twisted commutators in `R(𝔤, K)`" is a WP11
+  item of its own, to be stated when `R(𝔤, K)` is in the Library. If
   `α̂(χ_{F^∨}) = 0`, then `α̂(χ) = (χ(Ω) − w) α̂'(χ)` with `w = χ_{F^∨}(Ω)` (S11.0), so
   `μ_α = ((Ω − w) * μ)_{α'}` by (M2), a sum of terms `a * ψ − ψ * θ_*(a)` with
   `a ∈ R(𝔤, K)` and `ψ ∈ C_c^∞(G)`, again by (M2). A twisted orbital integral vanishes on
@@ -6265,7 +6363,9 @@ S11.1; Clozel–Labesse 1999, §A.1).
   a transfer. No further rescaling is needed: the matchings of `IsAssociated` hold for
   every `μG`, `μU` and every common density `c` (S11.7 (b)). Both are bi-finite with
   compact support: `φ` lies in `C_c^∞(GL_n(ℂ), U(n))` (S11.1), `f^EP` in
-  `C_c^∞(U(n-1,1), K)` (S10.5′, compact centre `U(1)`, `K = harrisUnitaryK n Unit ()`).
+  `C_c^∞(U(n-1,1), K)` (S10.5′: `U(n-1,1)` is the connected group of real points of a connected reductive
+  group, with compact centre `U(1)`;
+  `K = harrisUnitaryK n Unit ()`).
 - *General results consumed.* (i) For `Π` and `A ≠ 0`: by S11.3, `Π ∘ θ ≅ Π` and
   `A = a I_Π` with `a ≠ 0`, so by S11.1 (i), valid for all admissible `Π`,
   `tr(Π(φ) A) = ε (-1)^{n-1} 2^{-n} a · ep(θ, Π ⊗ ξ; I_Π, θ_ξ)` (traces exist by S2.5,
@@ -6799,7 +6899,9 @@ the route could use it.
    signatures the consumers use, `(n-1, 1)` and `(n, 0)`, in B12.5 and B12.6; the
    arguments of Clozel 1991, §3, of Labesse 1991, of Clozel–Labesse 1999, §A.1, and of
    Badulescu–Renard 2010 used in S10.5′ and S11.0–S11.7 use no rank-one property, and
-   S11.0, S10.5′ and the general statement of S11.1 are stated for the linear class.
+   S11.0 and the general statement of S11.1 are stated for the linear class. S10.5′ assumes
+   `R.IsConnectedRealPoints`, `ConnectedSpace G` and `⁰G = G`. Its entry gives a
+   counterexample for disconnected groups.
 8. *Separation of regular orbital integrals* (WP14 and S13.4). The rank-one
    statements and their proofs precede the general proofs, in the order of
    D14.3. The Harris coefficient application uses the rank-one form of S13.4.
@@ -7007,6 +7109,18 @@ Registered sources (identifiers of the shared literature, with the SHA-256 finge
   `88ba9a23fa62e2f62f14af7a5a2a8ffb062be29fc4590bf39c60c173add0a8a7`): §20,
   pp. 118–119, with Theorem 20.4, p. 119, the statement of the multiplier theorem quoted
   from Arthur 1983, Theorem 4.2 — for S11.0.
+- J. Arthur, *A Paley–Wiener theorem for real reductive groups*, Acta Math. 150 (1983),
+  1–89 (reference [2] of Clozel 1991 and [A1] of Labesse 1991),
+  `arthur-1983-paley-wiener-real-reductive` (SHA-256
+  `0d882738d96405b7e715a1c74ac8307ad61c922fa7a18fe05358faa258093238`) (PDF page =
+  printed page): §I.1, p. 8 (the groups treated); Theorem III.4.1, p. 85; Theorem
+  III.4.2 and its proof, pp. 86–88; Corollaries 4.3 and 4.4, p. 88 — for S11.0.
+- P. Delorme, *Multipliers for the convolution algebra of left and right K-finite
+  compactly supported smooth functions on a semi-simple Lie group*, Invent. Math. 75
+  (1984), 9–23 (reference [D] of Labesse 1991), `delorme-1984-multipliers-k-finite`
+  (SHA-256 `0e079bc1880645cd0d66ea6789718cc896cc96d1347740a5c1d9143c56b72db9`) (PDF
+  page = printed page − 8): Theorem 3, p. 21 (connected semisimple `G` with finite
+  centre) — for S11.0.
 - L. Clozel, *Changement de base pour les représentations tempérées des groupes
   réductifs réels*, Ann. Sci. ÉNS (4) 15 (1982), 45–115,
   `clozel-1982-changement-base-temperees-reels` (SHA-256 `6d138d17889eb39fd8f5fbdd37f08d6dd58c8cfd36780711a68b37de613810f4`) (PDF page =
@@ -7076,13 +7190,6 @@ Sources needed and not readable in the shared literature (**missing**):
 - D. Vogan, *The algebraic structure of the representations of semi-simple Lie groups
   II*, unpublished notes, Proposition 6.6.7 — the reference of Clozel–Delorme 1990,
   §5.2; Vogan 1981, Proposition 6.6.7 replaces it.
-- J. Arthur, *A Paley–Wiener theorem for real reductive groups*, Acta Math. 150 (1983)
-  (reference [2] of Clozel 1991 and [A1] of Labesse 1991), Theorem III.4.2, and P.
-  Delorme, *Multipliers for the convolution algebra of left and right K-finite compactly
-  supported smooth functions on a semisimple Lie group*, Invent. Math. 75 (1984)
-  (reference [D] of Labesse 1991): the multiplier theorem. Its statement for functions
-  is quoted in Arthur 2005, Theorem 20.4, and in Labesse 1991, p. 610; the clauses of
-  S11.0 that neither quotation states are marked there.
 - A. Bouaziz, *Relèvement des caractères d'un groupe endoscopique pour le changement de
   base C/R*, Astérisque 171–172 (1989), 163–194 (reference [7] of Clozel 1991): the
   character identities of real base change for every tempered packet and the
