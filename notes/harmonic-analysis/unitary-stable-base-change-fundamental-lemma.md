@@ -689,8 +689,7 @@ elliptic element apply the abelianized norm criterion and a norm-trivial charact
 The character is unramified by unit norm surjectivity on the torus. The Satake
 norm image is invariant under twisting by that character, giving vanishing at a
 point detected by it and thus on its stable class. For nonelliptic regular elements
-use compatibility with normalized constant terms and the elliptic criterion in the
-appropriate Levi.
+use S9a and the elliptic criterion in the appropriate Levi.
 
 **Source and inputs.** Labesse 1999, Proposition 2.5.3, pp. 61–62, Lemme 3.7.1,
 pp. 90–91, and Proposition 3.7.2 and its remark, p. 91. For the class description
@@ -699,6 +698,88 @@ use the U5 Gram and twisted-centralizer data, and the field-algebra model
 `Langlands.BaseChange.RegularNormCentralizerAlgebra` for the general linear group.
 S13 uses the vanishing to complete S1. The local abelianization argument includes
 residue characteristic \(2\).
+
+### S9a. Normalized constant terms and regular descent to Levis
+
+**Statement form.** Let \(P=M'U\) be a standard parabolic over \(F\), with
+standard Levi \(M'\) and unipotent radical \(U\). Give \(K\), \(K\cap M'(F)\)
+and \(K\cap U(F)\) volume one in their respective groups. For a compactly
+supported locally constant function on \(G(F)\), set
+\[
+ f^{(P)}(m)=\delta_P(m)^{1/2}
+     \int_{U(F)}\int_K f(k^{-1}mu k)\,dk\,du,\qquad
+ \delta_P(m)=|\det(\operatorname{Ad}(m)\mid\operatorname{Lie}U)|_F .
+\]
+If \(\gamma\in M'(F)\) is regular semisimple in \(G\), its centralizer is the
+same in \(G\) and \(M'\). Use the same centralizer Haar measure in both
+quotients. With
+\[
+ D_{G/M'}(\gamma)=
+    \det(1-\operatorname{Ad}(\gamma^{-1})\mid
+              \operatorname{Lie}G/\operatorname{Lie}M'),
+\]
+the unnormalized orbital integrals satisfy
+\[
+ O^G_\gamma(f)=|D_{G/M'}(\gamma)|_F^{-1/2}\,
+                  O^{M'}_\gamma(f^{(P)}) .
+\]
+For the \(\sigma\)-stable parabolic over \(L\), use the volume-one measures
+on the upper hyperspecial subgroups and the upper modulus \(\delta_{P(L)}\).
+In the twisted formula, \(\phi^{(P)}\) is the corresponding constant term
+with \(k^{-1}mu\,\sigma(k)\) in the integrand. If
+\(\delta\in M'(L)\) has regular norm class \(\gamma\) in the Levi, the
+twisted centralizer is the same in \(G\) and \(M'\). With the same twisted
+centralizer Haar measure in both quotients, the formula is
+\[
+ \operatorname{TO}^{G}_{\delta,\sigma}(\phi)
+   = |D_{G/M'}(\gamma)|_F^{-1/2}
+       \operatorname{TO}^{M'}_{\delta,\sigma}(\phi^{(P)}) .
+\]
+The twisted Jacobian on the unipotent radical uses the determinant over
+\(F\) of \(\sigma-\operatorname{Ad}(\delta^{-1})\) on
+\(\operatorname{Lie}U(L)\). Its absolute value is
+\(|D_{G/M'}(\gamma)|_F^{1/2}\delta_{P(L)}(\delta)^{-1/2}\).
+The formula uses the norm class in \(M'\) to evaluate the relative
+discriminant. For cyclic products the determinant calculation uses the
+cyclic composition of the linear maps on the factors of \(L\).
+
+For spherical \(\phi\), the twisted and ordinary compact averages agree in
+the upper constant term by bi-invariance. The normalized constant terms are
+spherical for the Levi hyperspecials. The Levi contains the same standard
+torus as \(G\), and transitivity of normalized constant terms identifies the
+Satake transforms of the two constant terms with the corresponding
+transforms for \(G\). The torus norm is the same for \(M'\) and \(G\), giving
+\[
+ \operatorname{IsNormPair}^{G}(f,\phi)\ \Longrightarrow\
+   \operatorname{IsNormPair}^{M'}(f^{(P)},\phi^{(P)}).
+\]
+
+**Use in S1.** For a nonelliptic regular \(\gamma\), the centralizer of the
+maximal \(F\)-split subtorus of \(G_\gamma\) is a proper Levi in which
+\(\gamma\) is elliptic. Conjugate the Levi to a standard one. The rational
+classes in the selected stable class in \(M'\) map bijectively to those
+in the stable class in \(G\) by injectivity of
+\(H^1(F,M')\to H^1(F,G)\). Every twisted class in the regular ambient norm
+fibre has a representative in \(M'(L)\) with norm stably conjugate in \(M'\)
+to \(\gamma\), and the twisted cohomology comparison identifies the two
+fibres of classes. Thus both sums descend with the same relative
+discriminant factor. Apply the elliptic identity in the proper Levi at a
+norm and the Levi's off-norm vanishing when the fibre is empty.
+
+**Source and inputs.** Clozel 1990, Lemma 2.12 and its proof, pp. 267–268,
+and §6.3, pp. 291–292, give the regular Levi reduction. Clozel's reference
+[24], identified on p. 301, is Kottwitz 1980, *Orbital Integrals on
+\(\mathrm{GL}_3\)*, §8, pp. 374–383. Lemma 8.4 on p. 375 gives constant
+term compatibility for \(\mathrm{GL}_3\), and Lemma 8.5 on pp. 375–376
+computes the twisted descent and its Jacobian. The retained journal scan is
+`/home/taskhub/central-library/Kottwitz--Orbital integrals on GL3--1980.pdf`.
+The general descent formulas with hyperspecial
+level are the case of one parabolic–compact double coset in Haines 2009,
+§§4.3–4.4, pp. 22–24, especially (4.4.4)–(4.4.5). The identification of
+the norm and class fibres uses §§4.1–4.2, pp. 20–21. Equation (3.3.2) and
+Corollary 3.3.2, pp. 16–17, give the constant term normalization and
+its compatibility with base change. For cyclic products use the cycle norm
+of Arthur–Clozel 1989, Chapter I, §5, pp. 48–49.
 
 ### S10. Global realization on an anisotropic inner form
 
@@ -1083,8 +1164,8 @@ Take a regular elliptic torus lift near the identity whose norm and lift lie
 in the respective hyperspecial levels. S2 fixes the volume-one factor to
 \(1\). Weak approximation and regular continuity give the elliptic identities
 at all local regular norms, including at a prescribed dyadic place. Normalized
-constant terms and descent to the corresponding Levis give the nonelliptic
-regular identities. S9 gives the vanishing off norms.
+constant terms and descent to the corresponding Levis in S9a give the
+nonelliptic regular identities. S9 gives the vanishing off norms.
 
 **Source and inputs.** The comparison and separation are in Clozel 1990,
 (6.23), p. 294. The coefficient here uses the ratio from (6.14), (6.17)
@@ -1259,6 +1340,12 @@ germs belong to the separate extension beyond the regular locus.
 The page numbers below are printed locators in the cited editions. The identifiers name
 the retained sources, with SHA-256 fingerprints of their files.
 
+- **Kottwitz 1980**, *Orbital Integrals on \(\mathrm{GL}_3\)*, Amer. J. Math.
+  102, 327–384. Section 8 on pp. 374–383, constant term compatibility in
+  Lemma 8.4 on p. 375, and twisted descent in Lemma 8.5 on pp. 375–376.
+  `kottwitz-1980-orbital-integrals-gl3`,
+  `2934818b98540af9c9fbb73c14b4f4902a471a1e7ae335e2fe7c0697ca8e0944`.
+  [Journal article](https://doi.org/10.2307/2374243)
 - **Kottwitz 1986**, *Base change for unit elements of Hecke algebras*, Compositio Math.
   60, 237–250. Matching on pp. 237–239, §1 on pp. 239–244, the torus description in
   §2 on pp. 244–245, and the central reduction in §4 on pp. 249–250.
@@ -1266,8 +1353,10 @@ the retained sources, with SHA-256 fingerprints of their files.
   `c1fbf6cf746b2d12fd1a0c3e6798f5346faa7d3efbb5dc5e6a8f18fb2376d670`.
   [Numdam](https://archive.numdam.org/item/CM_1986__60_2_237_0/)
 - **Clozel 1990**, *The fundamental lemma for stable base change*, Duke Math. J. 61,
-  255–302. Theorem 1.1 on p. 256, §6 on pp. 282–297, and the scope boundary in §7
-  on pp. 297–301. `clozel-1990-fundamental-lemma-stable-base-change`,
+  255–302. Theorem 1.1 on p. 256, regular Levi descent in Lemma 2.12 and §6.3
+  on pp. 267–268 and 291–292, §6 on pp. 282–297, and the scope boundary in §7
+  on pp. 297–301. The entry for [24] is on p. 301.
+  `clozel-1990-fundamental-lemma-stable-base-change`,
   `05ca039ff13a9b502d218e542e582ff192d6d46ba34546623bef7d017f6800b8`.
   [Journal article](https://doi.org/10.1215/S0012-7094-90-06112-5)
 - **Labesse 1990**, *Fonctions élémentaires et lemme fondamental pour le changement
@@ -1383,9 +1472,11 @@ the retained sources, with SHA-256 fingerprints of their files.
   product. `arthur-clozel-1989-base-change`,
   `c2e47ee562810367ebcacd3f1c242eda40b9e78b271668e36d99ce31001f9a19`.
 - **Haines 2009**, *The base change fundamental lemma for central elements in
-  parahoric Hecke algebras*, author's preprint arXiv:0808.3426v3. The auxiliary
-  places and trace comparison in §§8.1–8.4, pp. 44–48, including Remark 8.3.2 on
-  the global constant on p. 46. `haines-2009-base-change-fl-central-parahoric`,
+  parahoric Hecke algebras*, author's preprint arXiv:0808.3426v3. Constant
+  term compatibility in §3.3.2, pp. 16–17, and descent in §§4.1–4.4,
+  pp. 20–24. The auxiliary places and trace comparison are in §§8.1–8.4,
+  pp. 44–48, including Remark 8.3.2 on the global constant on p. 46.
+  `haines-2009-base-change-fl-central-parahoric`,
   `d5cb521318261b0bdc2a9026eb4333dff56e5aab33cc09d96c7e9f1eba6ff865`.
   [Author's preprint](https://arxiv.org/abs/0808.3426v3)
 - **Kottwitz 1992**, *On the \(\lambda\)-adic representations associated to some simple
