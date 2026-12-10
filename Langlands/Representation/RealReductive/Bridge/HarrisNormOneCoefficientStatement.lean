@@ -28,12 +28,12 @@ variable {E : Type u} {F : Type v} {A : Type w}
   {n : ℕ} (D : CentralSimpleUnitaryData E F A n)
   {Φ : (E →+* ℝ) → (F →+* ℂ)} (C : HarrisSignatureCharts D.toSecondKindInvolution n Φ)
   {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
-  {W : Type a} [AddCommGroup W] [Module L W] [FiniteDimensional L W]
-  (ρ : (D.rationalInvolution.baseChange L).AlgebraicRepresentation W)
+  {W : Type a} [AddCommGroup W] [Module L W]
 
 /-- The restricted algebraic coefficient admits a finite-dimensional Hilbert
 realization. Its Harish-Chandra space is the whole representation space. -/
-def HarrisNormOneCoefficientStatement : Prop :=
+def HarrisNormOneCoefficientStatement [FiniteDimensional L W]
+    (ρ : (D.rationalInvolution.baseChange L).AlgebraicRepresentation W) : Prop :=
   letI : Module.Finite ℚ A := D.finite_rat
   let R := harrisSimilitude D C
   let S := harrisNormOneRealReductive D C

@@ -1,4 +1,4 @@
-# The unramified twist of the tame finite-place inducing character
+# The unramified twist of finite-place sections
 
 `KPFinitePlaceSphericalTwistStatement` relates the local and adelic twists
 at a tame finite place of a number field containing the required roots of
@@ -10,6 +10,14 @@ tame inducing character whose central character is the pullback of the
 adelic character along `kpFinitePlaceAdelicCenterToPowerCenter`. For every
 complex tuple the local twist stays canonical tame. Its central character
 is unramified and is the pullback of `kpEisensteinTwist` along the same map.
+
+`KPFinitePlaceFlatTwistStatement` identifies the same central character
+after twisting at any finite place with the supplied local splitting data
+and agreement of the original central characters. For a fixed local vector,
+`unramifiedSectionEquiv` multiplies its scalar value at \(y\) by the one-place
+adelic height at the inverse image of \(y\) under `kpFinitePlaceCoverEquiv`.
+The multiplier follows from `kpFinitePlaceUnramifiedHeight` and invariance
+of the projection under that equivalence.
 
 The local torus twist is the Iwasawa multiplier of the diagonal projection.
 This multiplier is one on integral points, which preserves triviality on the

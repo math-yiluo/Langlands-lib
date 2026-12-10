@@ -7,7 +7,8 @@ of the original Lie direction. Exponential coordinates of the second
 kind give the product in the base group. Local injectivity of the
 cover gives the product identity near the identity on the cover.
 
-The derivative of the finite product is obtained by telescoping the
+`hasDerivAt_orbitProduct` differentiates the increment of a normed-space-valued
+function along such a product in a topological group. Its proof telescopes the
 increments in its individual time coordinates. A mean-value estimate
 uses the continuity of the pointwise orbit derivative to control the
 first-order error even when the initial point of the orbit varies.

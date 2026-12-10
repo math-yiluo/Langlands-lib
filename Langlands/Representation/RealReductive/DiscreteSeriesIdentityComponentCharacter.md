@@ -1,0 +1,7 @@
+# Comparison of regular characters on the identity component of ⁰G
+
+`weylDiscriminant_identityComponent` compares the coefficients of the characteristic polynomial of the adjoint action. The Lie algebra is the same on the identity component, so the two coefficient families and the least indices with a nonzero coefficient there agree. The character comparison uses `isRegular_identityComponent_iff` to identify the regular loci.
+
+`exists_identityComponent_character_sum` compares a regular character on ⁰G with the regular character of an invariant closed subspace on its identity component. It assumes that the restriction to ⁰G is irreducible and unitary. A smooth compactly supported test on the identity component extends by zero to ⁰G and then by split equivariance to the ambient group. Conjugating this test gives the tests for the constituent traces. The norm-one subgroup of the identity component is the entire identity component, so its inclusion pushes the pulled-back measure forward to the measure used for those tests. The integrated comparison from `SubgroupIntegratedTrace` then gives equality of the tested characters with the same scalar for every test and choice of coset representatives. Separation by smooth tests gives almost-everywhere equality, and continuity on the open regular locus gives pointwise equality there.
+
+This is the character comparison from finite-index restriction and the trace realization of regular characters. The sum over all cosets includes the multiplicity from the stabilizer of the chosen constituent.

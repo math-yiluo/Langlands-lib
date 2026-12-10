@@ -43,15 +43,37 @@ private def complexCartanEquiv (𝔱 : LieSubalgebra ℝ R.lieAlgebra) :
 
 local notation "H" => R.complexCartanSubalgebra 𝔱
 
-private def complexCartanOne (X : 𝔱) : H :=
+/-- The image of `X` in the complexified Cartan. -/
+def complexCartanOne (X : 𝔱) : H :=
   R.complexCartanEquiv 𝔱 ((1 : ℂ) ⊗ₜ[ℝ] X)
 
-private def complexCartanForm (α : 𝔱 →ₗ[ℝ] ℂ) : H →ₗ[ℂ] ℂ :=
+/-- The complex-linear extension of a complex-valued form on the real Cartan. -/
+def complexCartanForm (α : 𝔱 →ₗ[ℝ] ℂ) : H →ₗ[ℂ] ℂ :=
   α.liftBaseChange ℂ ∘ₗ (R.complexCartanEquiv 𝔱).symm.toLinearEquiv.toLinearMap
 
-private theorem complexCartanForm_one (α : 𝔱 →ₗ[ℝ] ℂ) (X : 𝔱) :
+theorem coe_complexCartanOne (X : 𝔱) :
+    (R.complexCartanOne X : R.complexLieAlgebra) = (1 : ℂ) ⊗ₜ[ℝ] (X : R.lieAlgebra) :=
+  rfl
+
+theorem complexCartanForm_one (α : 𝔱 →ₗ[ℝ] ℂ) (X : 𝔱) :
     R.complexCartanForm α (R.complexCartanOne X) = α X := by
   simp [complexCartanForm, complexCartanOne]
+
+/-- Complex-linear maps on the complex Cartan agree if they agree on the real Cartan. -/
+theorem complexCartan_ext {V : Type*} [AddCommGroup V] [Module ℂ V] {f g : H →ₗ[ℂ] V}
+    (h : ∀ X : 𝔱, f (R.complexCartanOne X) = g (R.complexCartanOne X)) : f = g := by
+  let e := (R.complexCartanEquiv 𝔱).toLinearEquiv
+  have he : f.comp e.toLinearMap = g.comp e.toLinearMap := by
+    apply TensorProduct.AlgebraTensorModule.ext
+    intro z Z
+    rw [show z ⊗ₜ[ℝ] Z = z • ((1 : ℂ) ⊗ₜ[ℝ] Z) by
+      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]]
+    simp only [map_smul]
+    exact congrArg (z • ·) (h Z)
+  apply LinearMap.ext
+  intro Y
+  obtain ⟨y, rfl⟩ := e.surjective Y
+  exact LinearMap.congr_fun he y
 
 private theorem complexCartanForm_injective :
     Function.Injective (R.complexCartanForm (𝔱 := 𝔱)) := by
@@ -83,7 +105,7 @@ private theorem mem_complexCartanSubalgebra_of_zeroRoot (h𝔱 : R.IsCartanSubal
   obtain ⟨X₁, X₂, rfl⟩ := R.exists_cartan_parts_of_mem_zeroRootSpace h𝔱 hY
   exact ⟨(1 : ℂ) ⊗ₜ[ℝ] X₁ + Complex.I ⊗ₜ[ℝ] X₂, map_add _ _ _⟩
 
-private theorem isLieAbelian_complexCartan (h𝔱 : R.IsCartanSubalgebra 𝔱) : IsLieAbelian H := by
+theorem isLieAbelian_complexCartan (h𝔱 : R.IsCartanSubalgebra 𝔱) : IsLieAbelian H := by
   let : IsLieAbelian 𝔱 := R.isLieAbelian_of_isCartanSubalgebra h𝔱
   constructor
   intro x y
@@ -105,9 +127,14 @@ private theorem isLieAbelian_complexCartan (h𝔱 : R.IsCartanSubalgebra 𝔱) :
   | tmul c Z => rw [LieAlgebra.ExtendScalars.bracket_tmul, trivial_lie_zero 𝔱 𝔱, TensorProduct.tmul_zero]
   | add z z' hz hz' => rw [lie_add ((1 : ℂ) ⊗ₜ[ℝ] Y) z z', hz, hz', add_zero]
 
-private theorem exists_sortedWeightBasis (h𝔱 : R.IsCompactCartan 𝔱)
+/-- A Cartan root-space basis ordered by a regular chamber element, with every root represented. -/
+theorem exists_sortedWeightBasis (h𝔱 : R.IsCompactCartan 𝔱)
     (X₀ : 𝔱) (hX₀ : R.IsRegularElement 𝔱 X₀) :
-    Nonempty (SortedWeightBasis H (-Complex.I • R.complexCartanOne X₀)) := by
+    ∃ (S : SortedWeightBasis H (-Complex.I • R.complexCartanOne X₀))
+      (α : Fin S.n → 𝔱 →ₗ[ℝ] ℂ),
+      (∀ i, S.w i = R.complexCartanForm (α i)) ∧
+      (∀ i, S.b i ∈ R.cartanRootSpace 𝔱 (α i)) ∧
+      ∀ β, R.IsRoot 𝔱 β → ∃ i, α i = β := by
   classical
   let W := R.cartanRootSpace 𝔱
   have hInternal := DirectSum.isInternal_submodule_of_iSupIndep_of_iSup_eq_top
@@ -131,7 +158,7 @@ private theorem exists_sortedWeightBasis (h𝔱 : R.IsCompactCartan 𝔱)
     b.ne_zero i (by simpa [h] using hm i)
   have he (i : Fin n) : (wt i (-Complex.I • R.complexCartanOne X₀)).re = ((f i).1 X₀).im := by
     simp [wt, map_smul, R.complexCartanForm_one, Complex.mul_re]
-  refine ⟨⟨n, b, fun i => wt i, ?_, ?_, ?_, ?_⟩⟩
+  refine ⟨⟨n, b, fun i => wt i, ?_, ?_, ?_, ?_⟩, fun i => (f i).1, fun _ => rfl, hm, ?_⟩
   · intro i
     exact (mem_weightSpace _ _).mpr (R.lie_eq_complexCartanForm (hm i))
   · intro i j hij
@@ -167,6 +194,12 @@ private theorem exists_sortedWeightBasis (h𝔱 : R.IsCompactCartan 𝔱)
     congr 1
     change Module.finrank ℂ (W α) = 1 at hdim
     exact Fin.ext (by omega)
+  · intro β hβ
+    have hdim := R.finrank_cartanRootSpace_eq_one h𝔱.isThetaStableCartan hβ
+    let j : J := ⟨β, ⟨0, by simp [W, hdim]⟩⟩
+    refine ⟨f.symm j, ?_⟩
+    change (f (f.symm j)).1 = β
+    rw [f.apply_symm_apply]
 
 /-- Every form on a compact Cartan has an infinitesimal character in the
 highest-weight sense at the chosen positive system. -/
@@ -209,7 +242,7 @@ theorem exists_infinitesimalCharacterOfCompactCartanParameter
         rw [hrestrict]
         exact hβ
   let X := -Complex.I • R.complexCartanOne X₀
-  obtain ⟨B⟩ := R.exists_sortedWeightBasis h𝔱 X₀ hX₀
+  obtain ⟨B, -, -, -, -⟩ := R.exists_sortedWeightBasis h𝔱 X₀ hX₀
   obtain ⟨W, _, _, π, w, χ, hw, hkill, hweight, hcentral⟩ :=
     B.exists_highestWeightModule (R.isLieAbelian_complexCartan h𝔱.1)
       (R.complexCartanForm (lam - rho Δ))

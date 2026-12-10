@@ -178,6 +178,15 @@ private theorem leftEnveloping_eq_rightEnveloping_transpose_at (u : U) (f : Test
       rw [leftRegularDirectionalValue_eq_neg_right, rightRegularTestEnvelopingAction_ι_tmul,
         smul_neg]
 
+/-- On central elements fixed by the adjoint action, the left test action is
+the right test action of the enveloping transpose. -/
+theorem leftEnveloping_eq_rightEnveloping_transpose_of_central
+    (hInner : HasInnerComplexAdjoint (G := G) I) (z : U) (hz : ∀ a, Commute z a) (f : Test) :
+    L z f = R (tr z) f := by
+  apply Subtype.ext
+  funext g
+  rw [leftEnveloping_eq_rightEnveloping_transpose_at, adjointEnveloping_fixes_center I hInner _ _ hz]
+
 variable [MeasurableSpace G] [BorelSpace G] (μ : Measure G)
 
 section HaarPairing
@@ -253,11 +262,7 @@ theorem harishChandraCentralTestTransposition :
   intro hRight hFinite hInner z hz f h
   let := hRight
   let := hFinite
-  have heq : L z h = R (tr z) h := by
-    apply Subtype.ext
-    funext g
-    rw [leftEnveloping_eq_rightEnveloping_transpose_at, adjointEnveloping_fixes_center I hInner _ _ hz]
-  rw [heq]
+  rw [leftEnveloping_eq_rightEnveloping_transpose_of_central hInner z hz h]
   symm
   change testHaarPairing μ f (R (tr z) h) = testHaarPairing μ (R z f) h
   have hswap (p q : Test) : testHaarPairing μ p q = testHaarPairing μ q p := by

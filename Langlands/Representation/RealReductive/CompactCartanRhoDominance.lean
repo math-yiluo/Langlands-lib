@@ -72,16 +72,16 @@ private theorem lie_tmul_cartan_eq_zero (h𝔱 : R.IsCartanSubalgebra 𝔱) (X Y
   change (1 * 1 : ℂ) ⊗ₜ[ℝ] (0 : R.lieAlgebra) = 0
   rw [TensorProduct.tmul_zero]
 
-/-- The embedded coroot vector is a bracket of vectors in the two opposite root spaces. -/
-theorem exists_bracket_eq_corootVector (h𝔱 : R.IsCompactCartan 𝔱)
-    {α : 𝔱 →ₗ[ℝ] ℂ} (hα : R.IsRoot 𝔱 α) :
+/-- The embedded coroot of an imaginary root is a bracket of opposite root vectors. -/
+theorem exists_bracket_eq_corootVector_of_isImaginaryCartanRoot
+    (h𝔱 : R.IsThetaStableCartan 𝔱) {α : 𝔱 →ₗ[ℝ] ℂ} (hα : R.IsImaginaryCartanRoot 𝔱 α) :
     ∃ E ∈ R.cartanRootSpace 𝔱 α, ∃ F ∈ R.cartanRootSpace 𝔱 (-α),
       ⁅E, F⁆ = (1 : ℂ) ⊗ₜ[ℝ] (R.corootVector 𝔱 α : R.lieAlgebra) := by
-  obtain ⟨E, hE, hE0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hα.2
+  obtain ⟨E, hE, hE0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hα.1.2
   change E ∈ R.cartanRootSpace 𝔱 α at hE
   have hd (Y : R.lieAlgebra) (hY : Y ∈ 𝔱) : R.daggerLie Y ∈ 𝔱 := by
     have hθ : R.lieCartan Y ∈ 𝔱.toSubmodule.map R.lieCartan := ⟨Y, hY, rfl⟩
-    rw [h𝔱.isThetaStableCartan.2] at hθ
+    rw [h𝔱.2] at hθ
     exact 𝔱.toSubmodule.neg_mem_iff.mp hθ
   let D := R.complexDagger E
   obtain ⟨hD, hED⟩ := complexDagger_mem_neg_and_ne_zero hd hE hE0
@@ -107,7 +107,7 @@ theorem exists_bracket_eq_corootVector (h𝔱 : R.IsCompactCartan 𝔱)
       simpa only [R.lieAlgebraTraceForm_apply, regularTrace_apply, traceForm, H] using hH Y
     have himaginary : α Y = -(R.lieAlgebraTraceForm H Y : ℂ) * Complex.I := by
       apply Complex.ext
-      · rw [(compactCartanRootNegation R 𝔱 h𝔱 α hα).1 Y]
+      · rw [hα.2 Y]
         simp [Complex.mul_re]
       · simpa [Complex.mul_im] using hdual.symm
     change R.complexTraceForm (⁅E, D⁆ - c • Hc) Yc = 0
@@ -118,6 +118,14 @@ theorem exists_bracket_eq_corootVector (h𝔱 : R.IsCompactCartan 𝔱)
     ring
   refine ⟨E, hE, c⁻¹ • D, (R.cartanRootSpace 𝔱 (-α)).smul_mem _ hD, ?_⟩
   rw [lie_smul (R := ℂ) c⁻¹ E D, heq, smul_smul, inv_mul_cancel₀ hc, one_smul]
+
+/-- On a compact Cartan, the embedded coroot is a bracket of opposite root vectors. -/
+theorem exists_bracket_eq_corootVector (h𝔱 : R.IsCompactCartan 𝔱)
+    {α : 𝔱 →ₗ[ℝ] ℂ} (hα : R.IsRoot 𝔱 α) :
+    ∃ E ∈ R.cartanRootSpace 𝔱 α, ∃ F ∈ R.cartanRootSpace 𝔱 (-α),
+      ⁅E, F⁆ = (1 : ℂ) ⊗ₜ[ℝ] (R.corootVector 𝔱 α : R.lieAlgebra) :=
+  R.exists_bracket_eq_corootVector_of_isImaginaryCartanRoot h𝔱.isThetaStableCartan
+    ⟨hα, (compactCartanRootNegation R 𝔱 h𝔱 α hα).1⟩
 
 /-- Distinct weights for a Cartan subalgebra have independent root spaces. -/
 theorem iSupIndep_cartanRootSpace (h𝔱 : R.IsCartanSubalgebra 𝔱) :

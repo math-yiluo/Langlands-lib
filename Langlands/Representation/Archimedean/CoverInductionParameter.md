@@ -3,7 +3,9 @@
 For functions smooth along given one-parameter subgroups, the product rule
 assigns each derivative in a word to either the scalar function or the
 vector-valued function. `IsSmoothAlong.smul` sums these terms and uses the
-ordinary derivative product rule.
+ordinary derivative product rule. Uniqueness of each derivative identifies
+this sum with the canonical right derivative in
+`IsSmoothAlong.iteratedRightDerivative_smul`.
 
 `RealReductiveGroup.isSmoothAlong_of_locally_comp_cover` takes the time-zero
 derivatives of \(B(g\exp(tX))\) on the base for a local representative \(B\).

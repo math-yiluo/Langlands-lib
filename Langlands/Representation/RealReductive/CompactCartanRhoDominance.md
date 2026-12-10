@@ -11,10 +11,12 @@ root, using the trace form normalization of `rootPairing`.
 `iSupIndep_cartanRootSpace` gives independence of the simultaneous
 eigenspaces of the commuting Cartan adjoint operators.
 
-For a simple root \(\alpha\), the bracket of a nonzero root vector and its
+For an imaginary root \(\alpha\), the bracket of a nonzero root vector and its
 image under the conjugate-linear involution is a nonzero scalar times the
 embedded coroot vector. The proof compares their trace pairings with the
 Cartan subalgebra and rescales the opposite root vector to obtain
+`exists_bracket_eq_corootVector_of_isImaginaryCartanRoot`.
+On a compact Cartan, every root is imaginary, giving
 `exists_bracket_eq_corootVector`.
 
 The sum of positive root spaces outside the real line through \(\alpha\)

@@ -15,13 +15,15 @@ open scoped ContDiff InnerProductSpace Manifold Pointwise TensorProduct Topology
 
 set_option autoImplicit false
 
-namespace Langlands.Archimedean.IrreducibleUnitaryHilbertRepresentation
+namespace Langlands.Archimedean
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   {G : Type*} [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]
-  [ChartedSpace H G] [LieGroup I ∞ G] [MeasurableSpace G] [BorelSpace G] {K : Subgroup G}
-  (π : IrreducibleUnitaryHilbertRepresentation G K) (μ : Measure G) [μ.IsHaarMeasure]
+  [ChartedSpace H G] [LieGroup I ∞ G] [MeasurableSpace G] [BorelSpace G]
+  {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  (π : G →* (V →L[ℂ] V)) (hπ : IsContinuousRepresentation π)
+  (μ : Measure G) [IsFiniteMeasureOnCompacts μ] [μ.IsMulLeftInvariant]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : LieGroup I (minSmoothness ℝ 3) G := LieGroup.of_le (n := ∞) (by simp)
@@ -52,12 +54,12 @@ private theorem hasDerivAt_leftTranslatedTest (X : 𝔤) (f : ManifoldTestFuncti
 
 set_option backward.isDefEq.respectTransparency false in
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space G] [SecondCountableTopology G] [LieGroup I ∞ G]
-  [MeasurableSpace G] [BorelSpace G] in
-private theorem hasDerivAt_representation_curve (X : 𝔤) {w : π.Space}
-    (hw : IsSmoothVector I π.action w) {γ : ℝ → G} (h0 : γ 0 = 1)
+  [MeasurableSpace G] [BorelSpace G] [CompleteSpace V] in
+private theorem hasDerivAt_representation_curve (X : 𝔤) {w : V}
+    (hw : IsSmoothVector I π w) {γ : ℝ → G} (h0 : γ 0 = 1)
     (hγ : IsMIntegralCurve γ (mulInvariantVectorField X)) :
-    HasDerivAt (fun t => π.action (γ t) w) (lieDerivative I π.action X w) 0 := by
-  let F := orbitMap π.action w
+    HasDerivAt (fun t => π (γ t) w) (lieDerivative I π X w) 0 := by
+  let F := orbitMap π w
   have h := ((hw.mdifferentiableAt (x := γ 0) (by simp)).hasMFDerivAt.comp 0
     (hγ 0)).hasFDerivAt.hasDerivAt
   have hfield : mulInvariantVectorField X (1 : G) = X := by
@@ -65,41 +67,41 @@ private theorem hasDerivAt_representation_curve (X : 𝔤) {w : π.Space}
     change mfderiv I I (fun x : G => 1 * x) 1 X = X
     rw [hleft, mfderiv_id]
     rfl
-  have hEq : mfderiv I 𝓘(ℝ, π.Space) F (γ 0)
+  have hEq : mfderiv I 𝓘(ℝ, V) F (γ 0)
       (((1 : ℝ →L[ℝ] ℝ).smulRight (mulInvariantVectorField X (γ 0))) 1) =
-        lieDerivative I π.action X w := by
+        lieDerivative I π X w := by
     rw [ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
-    let F' : G → π.Space := fun g => mfderiv I 𝓘(ℝ, π.Space) F g (mulInvariantVectorField X g)
+    let F' : G → V := fun g => mfderiv I 𝓘(ℝ, V) F g (mulInvariantVectorField X g)
     change F' (γ 0) = _
     rw [h0]
-    change mfderiv I 𝓘(ℝ, π.Space) F 1 (mulInvariantVectorField X 1) = _
+    change mfderiv I 𝓘(ℝ, V) F 1 (mulInvariantVectorField X 1) = _
     rw [hfield]
     rfl
-  change HasDerivAt (fun t => π.action (γ t) w) _ 0 at h
+  change HasDerivAt (fun t => π (γ t) w) _ 0 at h
   exact h.congr_deriv hEq
 
 /-- Differentiating a test by the left regular action differentiates the
 smooth output of its integrated action. -/
-theorem integratedAction_leftRegularTestDerivative (X : 𝔤)
-    (f : ManifoldTestFunction I G) (v : π.Space) :
-    π.integratedAction I μ (leftRegularTestDerivative I X f) v =
-      lieDerivative I π.action X (π.integratedAction I μ f v) := by
+theorem integratedManifoldTestAction_leftRegularTestDerivative (X : 𝔤)
+    (f : ManifoldTestFunction I G) (v : V) :
+    integratedManifoldTestAction I π hπ μ (leftRegularTestDerivative I X f) v =
+      lieDerivative I π X (integratedManifoldTestAction I π hπ μ f v) := by
   let : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
   obtain ⟨γ, h0, _, hγ, _⟩ := exists_oneParameterSubgroup_isMIntegralCurve X
-  let w := π.integratedAction I μ f v
+  let w := integratedManifoldTestAction I π hπ μ f v
   let D := leftRegularDirectionalValue I X (f : G → ℂ)
-  let Φ (t : ℝ) (x : G) := (f : G → ℂ) ((γ t)⁻¹ * x) • π.action x v
-  let Φ' (t : ℝ) (x : G) := D ((γ t)⁻¹ * x) • π.action x v
+  let Φ (t : ℝ) (x : G) := (f : G → ℂ) ((γ t)⁻¹ * x) • π x v
+  let Φ' (t : ℝ) (x : G) := D ((γ t)⁻¹ * x) • π x v
   have hΦdiff (x : G) (t : ℝ) : HasDerivAt (fun r => Φ r x) (Φ' t x) t :=
-    (hasDerivAt_leftTranslatedTest I X f hγ t x).smul_const (π.action x v)
-  have hcont : Continuous (fun x : G => π.action x v) :=
-    π.continuous_action.comp (continuous_id.prodMk continuous_const)
+    (hasDerivAt_leftTranslatedTest I X f hγ t x).smul_const (π x v)
+  have hcont : Continuous (fun x : G => π x v) :=
+    hπ.comp (continuous_id.prodMk continuous_const)
   have hΦc (t : ℝ) : Continuous (Φ t) :=
     (f.contMDiff.continuous.comp (continuous_const.mul continuous_id)).smul hcont
   have hD : Continuous D := (contMDiff_leftRegularDirectionalValue I X f.contMDiff).continuous
   have hΦ'c (t : ℝ) : Continuous (Φ' t) :=
     (hD.comp (continuous_const.mul continuous_id)).smul hcont
-  have hΦ₀ : Φ 0 = fun x => (f : G → ℂ) x • π.action x v := by
+  have hΦ₀ : Φ 0 = fun x => (f : G → ℂ) x • π x v := by
     funext x
     simp only [Φ, h0, inv_one, one_mul]
   have hΦi : Integrable (Φ 0) μ := hΦ₀ ▸
@@ -108,11 +110,9 @@ theorem integratedAction_leftRegularTestDerivative (X : 𝔤)
   have hSc : IsCompact S :=
     ((isCompact_closedBall _ _).image hγ.continuous).mul f.hasCompactSupport
   obtain ⟨B, hB⟩ := (f.hasCompactSupport.image hD).isBounded.exists_norm_le
-  let C := max B 0 * ‖v‖
-  have hC : 0 ≤ C := mul_nonneg (le_max_right _ _) (norm_nonneg _)
-  have hnorm (x : G) : ‖π.action x v‖ = ‖v‖ := by
-    rw [norm_eq_sqrt_re_inner (𝕜 := ℂ) (π.action x v), π.unitary x v v,
-      ← norm_eq_sqrt_re_inner (𝕜 := ℂ) v]
+  obtain ⟨Bv, hBv⟩ := (hSc.image hcont).isBounded.exists_norm_le
+  let C := max B 0 * max Bv 0
+  have hC : 0 ≤ C := mul_nonneg (le_max_right _ _) (le_max_right _ _)
   have hbound (x : G) (t : ℝ) (ht : t ∈ Metric.ball (0 : ℝ) 1) :
       ‖Φ' t x‖ ≤ S.indicator (fun _ => C) x := by
     by_cases hx : (γ t)⁻¹ * x ∈ tsupport (f : G → ℂ)
@@ -120,12 +120,13 @@ theorem integratedAction_leftRegularTestDerivative (X : 𝔤)
         ⟨γ t, ⟨t, Metric.ball_subset_closedBall ht, rfl⟩, (γ t)⁻¹ * x, hx,
           mul_inv_cancel_left _ _⟩
       rw [indicator_of_mem hS]
-      change ‖D ((γ t)⁻¹ * x) • π.action x v‖ ≤ C
-      rw [norm_smul, hnorm]
-      exact mul_le_mul_of_nonneg_right ((hB _ ⟨_, hx, rfl⟩).trans (le_max_left _ _)) (norm_nonneg _)
+      change ‖D ((γ t)⁻¹ * x) • π x v‖ ≤ C
+      rw [norm_smul]
+      exact mul_le_mul ((hB _ ⟨_, hx, rfl⟩).trans (le_max_left _ _))
+        ((hBv _ ⟨x, hS, rfl⟩).trans (le_max_left _ _)) (norm_nonneg _) (le_max_right _ _)
     · have hz : D ((γ t)⁻¹ * x) = 0 := image_eq_zero_of_notMem_tsupport
         (fun h => hx (tsupport_leftRegularDirectionalValue_subset I X f h))
-      change ‖D ((γ t)⁻¹ * x) • π.action x v‖ ≤ _
+      change ‖D ((γ t)⁻¹ * x) • π x v‖ ≤ _
       rw [hz, zero_smul, norm_zero]
       exact indicator_nonneg (fun _ _ => hC) x
   have hCi : Integrable (S.indicator (fun _ => C)) μ :=
@@ -135,59 +136,92 @@ theorem integratedAction_leftRegularTestDerivative (X : 𝔤)
     (Eventually.of_forall fun t => (hΦc t).aestronglyMeasurable) hΦi
     (hΦ'c 0).aestronglyMeasurable (ae_of_all _ hbound) hCi
     (ae_of_all _ fun x t _ => hΦdiff x t)).2
-  have hEq : (fun t => ∫ x, Φ t x ∂μ) = fun t => π.action (γ t) w := by
+  have hEq : (fun t => ∫ x, Φ t x ∂μ) = fun t => π (γ t) w := by
     funext t
-    exact DFunLike.congr_fun (π.integratedAction_leftTranslate I μ (γ t) f) v
+    exact DFunLike.congr_fun (integratedManifoldTestAction_leftTranslate I π hπ μ (γ t) f) v
   rw [hEq] at hI
-  have hRep := π.hasDerivAt_representation_curve I X (π.isSmoothVector_integratedAction I μ f v) h0 hγ
+  have hRep := hasDerivAt_representation_curve I π X (isSmoothVector_integratedManifoldTestAction I π hπ μ f v) h0 hγ
   have h := hI.unique hRep
-  simpa only [Φ', h0, inv_one, one_mul, integratedAction_apply, leftRegularTestDerivative_apply, D]
+  simpa only [Φ', h0, inv_one, one_mul, integratedManifoldTestAction_apply, leftRegularTestDerivative_apply, D]
     using h
 
-omit [I.Boundaryless] in
-private theorem integratedAction_add_test (f q : ManifoldTestFunction I G) (v : π.Space) :
-    π.integratedAction I μ (f + q) v = π.integratedAction I μ f v + π.integratedAction I μ q v :=
-  DFunLike.congr_fun (map_add (π.integratedActionLinear I μ) f q) v
-
-omit [I.Boundaryless] in
-private theorem integratedAction_smul_test (c : ℂ) (f : ManifoldTestFunction I G) (v : π.Space) :
-    π.integratedAction I μ (c • f) v = c • π.integratedAction I μ f v :=
-  DFunLike.congr_fun (map_smul (π.integratedActionLinear I μ) c f) v
+/-- Integrating a test at a fixed vector as a linear map into the smooth vectors. -/
+def smoothIntegratedManifoldTestActionLinear (v : V) :
+    ManifoldTestFunction I G →ₗ[ℂ] smoothVectors I π where
+  toFun f := smoothIntegratedManifoldTestAction I π hπ μ f v
+  map_add' f q :=
+    Subtype.ext (DFunLike.congr_fun (map_add (integratedManifoldTestAction I π hπ μ) f q) v)
+  map_smul' c f :=
+    Subtype.ext (DFunLike.congr_fun (map_smul (integratedManifoldTestAction I π hπ μ) c f) v)
 
 /-- The integrated action intertwines the enveloping actions on tests and on smooth vectors. -/
-theorem smoothIntegratedAction_enveloping_apply (z : 𝔘) (f : ManifoldTestFunction I G)
-    (v : π.Space) :
-    π.smoothIntegratedAction I μ (leftRegularTestEnvelopingAction I z f) v =
-      SmoothVectorManifold.envelopingAction I π.action z (π.smoothIntegratedAction I μ f v) := by
+theorem smoothIntegratedManifoldTestAction_enveloping_apply (z : 𝔘) (f : ManifoldTestFunction I G)
+    (v : V) :
+    smoothIntegratedManifoldTestAction I π hπ μ (leftRegularTestEnvelopingAction I z f) v =
+      SmoothVectorManifold.envelopingAction I π z (smoothIntegratedManifoldTestAction I π hπ μ f v) := by
   induction z using Langlands.Archimedean.InfinitesimalCharacter.envInduction generalizing f with
   | algebraMap c =>
     rw [AlgHom.commutes, AlgHom.commutes]
-    apply Subtype.ext
-    change π.integratedAction I μ (c • f) v = c • π.integratedAction I μ f v
-    exact π.integratedAction_smul_test I μ c f v
+    exact map_smul (smoothIntegratedManifoldTestActionLinear I π hπ μ v) c f
   | «ι» Z =>
     revert f
     induction Z using TensorProduct.inductionOn with
     | tmul c X =>
       intro f
+      rw [leftRegularTestEnvelopingAction_ι_tmul]
+      have h := map_smul (smoothIntegratedManifoldTestActionLinear I π hπ μ v) c
+        (leftRegularTestDerivative I X f)
+      change smoothIntegratedManifoldTestAction I π hπ μ (c • leftRegularTestDerivative I X f) v =
+        c • smoothIntegratedManifoldTestAction I π hπ μ (leftRegularTestDerivative I X f) v at h
+      rw [h]
       apply Subtype.ext
-      rw [coe_smoothIntegratedAction_apply, leftRegularTestEnvelopingAction_ι_tmul,
-        SmoothVectorManifold.envelopingAction_ι_tmul, π.integratedAction_smul_test I μ,
-        π.integratedAction_leftRegularTestDerivative I μ]
-      rfl
+      simp only [Submodule.coe_smul, coe_smoothIntegratedManifoldTestAction_apply,
+        SmoothVectorManifold.envelopingAction_ι_tmul,
+        integratedManifoldTestAction_leftRegularTestDerivative]
     | add Z W hZ hW =>
       intro f
       apply Subtype.ext
-      simp only [map_add, LinearMap.add_apply, coe_smoothIntegratedAction_apply,
-        π.integratedAction_add_test I μ, Submodule.coe_add]
+      simp only [map_add, LinearMap.add_apply, coe_smoothIntegratedManifoldTestAction_apply,
+        Submodule.coe_add]
       exact congrArg₂ (· + ·) (congrArg Subtype.val (hZ f)) (congrArg Subtype.val (hW f))
   | mul Z W hZ hW =>
     rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, hZ, hW]
   | add Z W hZ hW =>
     apply Subtype.ext
-    simp only [map_add, LinearMap.add_apply, coe_smoothIntegratedAction_apply,
-      π.integratedAction_add_test I μ, Submodule.coe_add]
+    simp only [map_add, LinearMap.add_apply, coe_smoothIntegratedManifoldTestAction_apply,
+      Submodule.coe_add]
     exact congrArg₂ (· + ·) (congrArg Subtype.val (hZ f)) (congrArg Subtype.val (hW f))
+
+end Langlands.Archimedean
+
+namespace Langlands.Archimedean.IrreducibleUnitaryHilbertRepresentation
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
+  {G : Type*} [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]
+  [ChartedSpace H G] [LieGroup I ∞ G] [MeasurableSpace G] [BorelSpace G] {K : Subgroup G}
+  (π : IrreducibleUnitaryHilbertRepresentation G K) (μ : Measure G) [μ.IsHaarMeasure]
+
+private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+private local instance : LieGroup I (minSmoothness ℝ 3) G := LieGroup.of_le (n := ∞) (by simp)
+
+local notation "𝔤" => GroupLieAlgebra I G
+local notation "𝔘" => UniversalEnvelopingAlgebra ℂ (ℂ ⊗[ℝ] 𝔤)
+
+/-- Differentiating a test by the left regular action differentiates the
+smooth output of its integrated action. -/
+theorem integratedAction_leftRegularTestDerivative (X : 𝔤)
+    (f : ManifoldTestFunction I G) (v : π.Space) :
+    π.integratedAction I μ (leftRegularTestDerivative I X f) v =
+      lieDerivative I π.action X (π.integratedAction I μ f v) :=
+  integratedManifoldTestAction_leftRegularTestDerivative I π.action π.continuous_action μ X f v
+
+/-- The integrated action intertwines the enveloping actions on tests and on smooth vectors. -/
+theorem smoothIntegratedAction_enveloping_apply (z : 𝔘) (f : ManifoldTestFunction I G)
+    (v : π.Space) :
+    π.smoothIntegratedAction I μ (leftRegularTestEnvelopingAction I z f) v =
+      SmoothVectorManifold.envelopingAction I π.action z (π.smoothIntegratedAction I μ f v) :=
+  smoothIntegratedManifoldTestAction_enveloping_apply I π.action π.continuous_action μ z f v
 
 /-- On trace-class tests, the trace has the scalar eigenvalue of any
 adjoint-invariant enveloping algebra element. -/

@@ -63,27 +63,67 @@ private def antipodeGenerators : L →ₗ⁅ℂ⁆ Uᵐᵒᵖ where
     simp only [LieRing.of_associative_ring_bracket, LieHom.map_lie, ← MulOpposite.op_mul,
       ← MulOpposite.op_sub, neg_mul_neg, neg_sub]
 
-private def antipode : U →ₐ[ℂ] Uᵐᵒᵖ :=
+/-- The enveloping algebra antipode, sending Lie generators to their negatives
+in the opposite algebra. -/
+def vermaAntipode : U →ₐ[ℂ] Uᵐᵒᵖ :=
   UniversalEnvelopingAlgebra.lift ℂ antipodeGenerators
 
-private theorem antipode_ι (x : L) : antipode (ι x) = MulOpposite.op (-ι x) :=
+theorem vermaAntipode_ι (x : L) : vermaAntipode (ι x) = MulOpposite.op (-ι x) :=
   UniversalEnvelopingAlgebra.lift_ι_apply ℂ antipodeGenerators x
+
+private theorem antipode_unop_involutive :
+    Function.Involutive (fun a : U => (vermaAntipode a).unop) := by
+  let e := (AlgEquiv.opOp ℂ U).symm
+  let ψ := e.toAlgHom.comp ((AlgHom.op (vermaAntipode (L := L))).comp vermaAntipode)
+  have hψ : ψ = AlgHom.id ℂ U := by
+    apply UniversalEnvelopingAlgebra.hom_ext
+    apply LieHom.ext
+    intro x
+    change (vermaAntipode (vermaAntipode (ι x)).unop).unop = ι x
+    rw [vermaAntipode_ι, MulOpposite.unop_op, map_neg, vermaAntipode_ι,
+      MulOpposite.unop_neg, MulOpposite.unop_op, neg_neg]
+  exact fun a => DFunLike.congr_fun hψ a
 
 private theorem commutatorMap_unop_antipode_eq_zero
     (z : Subalgebra.center ℂ U) (x : L) :
-    commutatorMap x (antipode (z : U)).unop = 0 := by
+    commutatorMap x (vermaAntipode (z : U)).unop = 0 := by
   have hz : (ι x) * (z : U) = (z : U) * (ι x) := (Subalgebra.mem_center_iff.mp z.property) _
-  have ht := congrArg (fun a : U => (antipode a).unop) hz
-  simp only [map_mul, MulOpposite.unop_mul, antipode_ι, MulOpposite.unop_op, mul_neg,
+  have ht := congrArg (fun a : U => (vermaAntipode a).unop) hz
+  simp only [map_mul, MulOpposite.unop_mul, vermaAntipode_ι, MulOpposite.unop_op, mul_neg,
     neg_mul, neg_inj] at ht
   exact sub_eq_zero.mpr ht.symm
 
 /-- The left enveloping action on the mirror Verma quotient. It acts through
-right multiplication by the antipode, with the right ideal at parameter `-ν`. -/
+right multiplication by the vermaAntipode, with the right ideal at parameter `-ν`. -/
 def highestWeightVermaAction (H : LieSubalgebra ℂ L) (X : H) (ν : H →ₗ[ℂ] ℂ) :
     U →ₐ[ℂ] Module.End ℂ (U ⧸ vermaIdeal H X (-ν)) :=
   (rightQuotientAction (vermaIdeal H X (-ν))
-    (fun _ ha b => vermaIdeal_mul_mem X (-ν) ha b)).comp antipode
+    (fun _ ha b => vermaIdeal_mul_mem X (-ν) ha b)).comp vermaAntipode
+
+/-- On quotient classes the left action multiplies on the right by the antipode. -/
+theorem highestWeightVermaAction_apply_mk (H : LieSubalgebra ℂ L) (X : H)
+    (ν : H →ₗ[ℂ] ℂ) (u a : U) :
+    highestWeightVermaAction H X ν u ((vermaIdeal H X (-ν)).mkQ a) =
+      (vermaIdeal H X (-ν)).mkQ (a * (vermaAntipode u).unop) :=
+  rfl
+
+variable {H : LieSubalgebra ℂ L} {X : H}
+
+private theorem SortedWeightBasis.exists_highestWeightScalar
+    (B : SortedWeightBasis H X) (hab : IsLieAbelian H) (ν : H →ₗ[ℂ] ℂ)
+    (z : Subalgebra.center ℂ U) :
+    ∃ c : ℂ, (vermaAntipode (z : U)).unop - algebraMap ℂ U c ∈ vermaIdeal H X (-ν) := by
+  obtain ⟨P, hP⟩ := exists_polynomial_sub_mem_basisVermaIdeal B.b B.w B.lie_eq X B.zero
+    B.antitone (vermaAntipode (z : U)).unop (fun h => commutatorMap_unop_antipode_eq_zero z h)
+    (B.param (-ν)) 0
+  refine ⟨P.eval 0, ?_⟩
+  rw [← B.basisVermaIdeal_eq hab]
+  simpa only [zero_smul, add_zero] using hP 0
+
+private def SortedWeightBasis.highestWeightScalar
+    (B : SortedWeightBasis H X) (hab : IsLieAbelian H) (ν : H →ₗ[ℂ] ℂ)
+    (z : Subalgebra.center ℂ U) : ℂ :=
+  (B.exists_highestWeightScalar hab ν z).choose
 
 /-- The mirror Verma quotient, with negative right multiplication on the Lie
 generators, contains a highest-weight vector with scalar action of the center. -/
@@ -109,22 +149,13 @@ theorem SortedWeightBasis.exists_highestWeightModule
     change UniversalEnvelopingAlgebra.lift ℂ π (ι x) = T (ι x)
     rw [UniversalEnvelopingAlgebra.lift_ι_apply]
     rfl
-  have happly (a : U) : T a w = J.mkQ (antipode a).unop := by
-    change rightQuotientMul J hJ (antipode a).unop (J.mkQ 1) = _
+  have happly (a : U) : T a w = J.mkQ (vermaAntipode a).unop := by
+    change rightQuotientMul J hJ (vermaAntipode a).unop (J.mkQ 1) = _
     rw [rightQuotientMul_mk, one_mul]
   have hg (x : L) : π x w = J.mkQ (-ι x) := by
     change T (ι x) w = _
-    rw [happly, antipode_ι, MulOpposite.unop_op]
-  have hscalar (z : Subalgebra.center ℂ U) :
-      ∃ s : ℂ, (antipode (z : U)).unop - algebraMap ℂ U s ∈ J := by
-    obtain ⟨P, hP⟩ := exists_polynomial_sub_mem_basisVermaIdeal B.b B.w B.lie_eq X B.zero
-      B.antitone (antipode (z : U)).unop (fun h => commutatorMap_unop_antipode_eq_zero z h)
-      (B.param (-ν)) 0
-    refine ⟨P.eval 0, ?_⟩
-    change (antipode (z : U)).unop - algebraMap ℂ U (P.eval 0) ∈ vermaIdeal H X (-ν)
-    rw [← B.basisVermaIdeal_eq hab]
-    simpa only [zero_smul, add_zero] using hP 0
-  choose χ hχ using hscalar
+    rw [happly, vermaAntipode_ι, MulOpposite.unop_op]
+  let χ := B.highestWeightScalar hab ν
   refine ⟨U ⧸ J, inferInstance, inferInstance, π, w, χ, ?_, ?_, ?_, ?_⟩
   · intro hw
     have hmem : algebraMap ℂ U 1 ∈ J := by
@@ -153,6 +184,93 @@ theorem SortedWeightBasis.exists_highestWeightModule
       rw [Algebra.algebraMap_eq_smul_one, map_smul]]
     apply sub_eq_zero.mp
     rw [← map_sub]
-    exact (Submodule.Quotient.mk_eq_zero J).mpr (hχ z)
+    exact (Submodule.Quotient.mk_eq_zero J).mpr (B.exists_highestWeightScalar hab ν z).choose_spec
+
+private theorem SortedWeightBasis.lift_apply_eq_highestWeightScalar_smul
+    (B : SortedWeightBasis H X) (hab : IsLieAbelian H) (ν : H →ₗ[ℂ] ℂ)
+    {V : Type*} [AddCommGroup V] [Module ℂ V] (π : L →ₗ⁅ℂ⁆ Module.End ℂ V) (w : V)
+    (hkill : ∀ x ∈ positiveRootSubmodule H X, π x w = 0)
+    (hweight : ∀ h : H, π h w = ν h • w) (z : Subalgebra.center ℂ U) :
+    UniversalEnvelopingAlgebra.lift ℂ π z w = B.highestWeightScalar hab ν z • w := by
+  let T := UniversalEnvelopingAlgebra.lift ℂ π
+  let a := (MulOpposite.opLinearEquiv (R := ℂ) (M := U)).symm.toLinearMap.comp vermaAntipode.toLinearMap
+  let f := LinearMap.applyₗ (R := ℂ) w ∘ₗ T.toLinearMap ∘ₗ a
+  have hf (u : U) : f u = T (vermaAntipode u).unop w := rfl
+  have hfι (x : L) : f (ι x) = -(π x w) := by
+    rw [hf, vermaAntipode_ι, MulOpposite.unop_op, map_neg, LinearMap.neg_apply]
+    change -(UniversalEnvelopingAlgebra.lift ℂ π (ι x) w) = _
+    rw [UniversalEnvelopingAlgebra.lift_ι_apply]
+  have hfscalar (c : ℂ) : f (algebraMap ℂ U c) = c • w := by
+    rw [hf, AlgHom.commutes, MulOpposite.algebraMap_apply, MulOpposite.unop_op,
+      AlgHom.commutes, Module.algebraMap_end_apply]
+  have hright : ∀ u ∈ f.ker, ∀ b : U, u * b ∈ f.ker := by
+    intro u hu b
+    rw [LinearMap.mem_ker, hf] at hu ⊢
+    rw [map_mul, MulOpposite.unop_mul, map_mul, Module.End.mul_apply, hu, map_zero]
+  have hk : ∀ x ∈ positiveRootSubmodule H X, 1 * ι x ∈ f.ker := by
+    intro x hx
+    rw [one_mul, LinearMap.mem_ker, hfι, hkill x hx, neg_zero]
+  have hw : ∀ h : H, 1 * (ι (h : L) - algebraMap ℂ U ((-ν) h)) ∈ f.ker := by
+    intro h
+    rw [one_mul, LinearMap.mem_ker, map_sub, hfι, hfscalar, hweight, LinearMap.neg_apply,
+      neg_smul, sub_self]
+  have hr := mul_mem_of_mem_vermaIdeal X (-ν) f.ker hright 1 hk hw
+    (B.exists_highestWeightScalar hab ν z).choose_spec
+  have hz : (vermaAntipode (vermaAntipode (z : U)).unop).unop = (z : U) :=
+    antipode_unop_involutive (z : U)
+  rw [one_mul, LinearMap.mem_ker, map_sub, hfscalar, sub_eq_zero, hf, hz] at hr
+  exact hr
+
+/-- The central character attached to the highest weight for the chosen chamber. -/
+def SortedWeightBasis.highestWeightCharacter
+    (B : SortedWeightBasis H X) (hab : IsLieAbelian H) (ν : H →ₗ[ℂ] ℂ) :
+    Subalgebra.center ℂ U →ₐ[ℂ] ℂ := by
+  let χ := B.highestWeightScalar hab ν
+  have hlaws :
+      χ 1 = 1 ∧ (∀ z y, χ (z * y) = χ z * χ y) ∧ χ 0 = 0 ∧
+      (∀ z y, χ (z + y) = χ z + χ y) ∧ ∀ c, χ (algebraMap ℂ _ c) = algebraMap ℂ ℂ c := by
+    obtain ⟨V, _, _, π, w, -, hw, hkill, hweight, -⟩ := B.exists_highestWeightModule hab ν
+    let T := UniversalEnvelopingAlgebra.lift ℂ π
+    have hact (z : Subalgebra.center ℂ U) : T z w = χ z • w :=
+      B.lift_apply_eq_highestWeightScalar_smul hab ν π w hkill hweight z
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · apply smul_left_injective ℂ hw
+      change χ 1 • w = (1 : ℂ) • w
+      rw [← hact]
+      simp
+    · intro z y
+      apply smul_left_injective ℂ hw
+      change χ (z * y) • w = (χ z * χ y) • w
+      rw [← hact, Subalgebra.coe_mul, map_mul, Module.End.mul_apply, hact y, map_smul,
+        hact z, smul_smul, mul_comm]
+    · apply smul_left_injective ℂ hw
+      change χ 0 • w = (0 : ℂ) • w
+      rw [← hact]
+      simp
+    · intro z y
+      apply smul_left_injective ℂ hw
+      change χ (z + y) • w = (χ z + χ y) • w
+      rw [← hact, Subalgebra.coe_add, map_add, LinearMap.add_apply, hact, hact, add_smul]
+    · intro c
+      apply smul_left_injective ℂ hw
+      change χ (algebraMap ℂ _ c) • w = (algebraMap ℂ ℂ c) • w
+      rw [← hact]
+      simp [T, AlgHom.commutes, Module.algebraMap_end_apply]
+  exact {
+    toFun := χ
+    map_one' := hlaws.1
+    map_mul' := hlaws.2.1
+    map_zero' := hlaws.2.2.1
+    map_add' := hlaws.2.2.2.1
+    commutes' := hlaws.2.2.2.2 }
+
+/-- Every highest-weight vector with this weight has the same scalar action of the center. -/
+theorem SortedWeightBasis.lift_apply_eq_highestWeightCharacter_smul
+    (B : SortedWeightBasis H X) (hab : IsLieAbelian H) (ν : H →ₗ[ℂ] ℂ)
+    {V : Type*} [AddCommGroup V] [Module ℂ V] (π : L →ₗ⁅ℂ⁆ Module.End ℂ V) (w : V)
+    (hkill : ∀ x ∈ positiveRootSubmodule H X, π x w = 0)
+    (hweight : ∀ h : H, π h w = ν h • w) (z : Subalgebra.center ℂ U) :
+    UniversalEnvelopingAlgebra.lift ℂ π z w = B.highestWeightCharacter hab ν z • w :=
+  B.lift_apply_eq_highestWeightScalar_smul hab ν π w hkill hweight z
 
 end Langlands.Algebra.HarishChandra

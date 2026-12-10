@@ -28,7 +28,7 @@ local notation "σ₂" => realInducedPairSwap
 private def pairData (d e : ComplexCharacterData) : Fin 2 → RealBlock :=
   ![.induced d, .induced e]
 
-/-- The actual smooth standard blocks of the two inducing characters of nonzero weight. -/
+/-- The smooth singleton standard modules for the two induced real blocks. -/
 def realInducedPairBlocks (d e : ComplexCharacterData) : Blocks ℝ B₂ :=
   realStandardSingletonBlocks B₂ (pairData d e)
 
@@ -52,7 +52,8 @@ private theorem pairBlocks_parameters (d e : ComplexCharacterData)
       cases hb
       exact he)
 
-/-- The two-block induction is the standard module of the two moved characters. -/
+/-- The compact-finite two-block induction equals the `O(4)`-finite submodule of the
+standard module of the two moved characters, as a submodule of scalar functions. -/
 theorem realInducedPairBlocks_carrier (d e : ComplexCharacterData) (t : Fin 2 → ℂ) :
     inducedKFinite (realInducedPairBlocks d e) t =
       KF 4 (source (moved d (t 0)) (moved e (t 1))) := by

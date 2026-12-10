@@ -5,7 +5,7 @@ import Langlands.Covering.KazhdanPatterson.KPEisensteinTwist
 import Langlands.Covering.KazhdanPatterson.KPIntertwinerNonvanishing
 import Langlands.Covering.KazhdanPatterson.KPNumberFieldFiniteTopologies
 
-/-! # The unramified twist of the tame finite-place inducing character -/
+/-! # The unramified twist of finite-place inducing characters and scalar sections -/
 
 noncomputable section
 
@@ -104,6 +104,48 @@ private theorem kpFinitePlace_centerTwist_eq_height (ν : Fin (m + 1) → ℂ) (
   rw [kpFinitePlace_torusTwist_eq_multiplier]
   exact h.symm
 
+/-- The unramified twist with finite height parameters multiplies each local scalar value
+by the one-place adelic height, and it preserves agreement with the adelic central character. -/
+def KPFinitePlaceFlatTwistStatement (B : LocalSplitData (projection Cᵥ))
+    {ε : FaithfulCoefficientCharacter (rootsOfUnity n Fᵥ)} (P : KPPrincipalSeriesCharacter Cᵥ B ε)
+    (ω : kpPowerCenterPreimage D₀ c →* ℂˣ) : Prop :=
+  P.centralCharacter = kpFinitePlaceAdelicCenterCharacter hζ c hc ρ hcoeff hJ s hs v ω →
+  ∀ ν : Fin (m + 1) → ℂ,
+    let z := fun i => kpFiniteHeightParameter v (ν i)
+    let Pν := KPPrincipalSeriesCharacter.unramifiedTwist hϖᵥ Cᵥ B P z
+    Pν.centralCharacter = kpFinitePlaceAdelicCenterCharacter hζ c hc ρ hcoeff hJ s hs v
+      (kpEisensteinTwist D₀ c ν ω) ∧
+    letI := B.topology
+    ∀ (f : (P.principalSeries hnᵥ).obj) (y : (Cᵥ).Extension),
+      Pν.scalarValue hnᵥ (P.unramifiedSectionEquiv hϖᵥ hnᵥ z f) y =
+        kpLocalHeightCharacter D₀ ν (.inl v) ((eᵥ).symm y) * P.scalarValue hnᵥ f y
+
+set_option maxRecDepth 1500 in
+set_option maxHeartbeats 1000000 in
+theorem kpFinitePlaceFlatTwist (B : LocalSplitData (projection Cᵥ))
+    {ε : FaithfulCoefficientCharacter (rootsOfUnity n Fᵥ)} (P : KPPrincipalSeriesCharacter Cᵥ B ε)
+    (ω : kpPowerCenterPreimage D₀ c →* ℂˣ) :
+    KPFinitePlaceFlatTwistStatement hζ c hc ρ hcoeff hJ s hs v B P ω := by
+  intro hcenter ν z Pν
+  constructor
+  · apply MonoidHom.ext
+    intro t
+    let j := kpFinitePlaceAdelicCenterToPowerCenter hζ c hc ρ hcoeff hJ s hs v t
+    apply Units.ext
+    change (P.centralCharacter t : ℂ) * (kpUnramifiedTorusCharacter hϖᵥ Cᵥ z t.val : ℂ) =
+      (kpEisensteinTwist D₀ c ν ω j : ℂ)
+    rw [hcenter, kpEisensteinTwist_apply,
+      kpFinitePlace_centerTwist_eq_height hζ c hc ρ hcoeff hJ s hs v ν t]
+    rfl
+  · let : TopologicalSpace (Cᵥ).Extension := B.topology
+    intro f y
+    rw [P.unramifiedSectionEquiv_scalarValue]
+    change (kpUnramifiedIwasawaMultiplier hϖᵥ z y.right : ℂ) * P.scalarValue hnᵥ f y =
+      kpLocalHeightCharacter D₀ ν (.inl v) ((eᵥ).symm y) * P.scalarValue hnᵥ f y
+    have h := kpFinitePlaceUnramifiedHeight v D₀ ν ((eᵥ).symm y)
+    rw [kpFinitePlaceCoverEquiv_symm_right hζ c hc ρ hJ s hs v] at h
+    rw [h]
+
 set_option maxHeartbeats 1000000 in
 theorem kpFinitePlaceSphericalTwist
     {ε : FaithfulCoefficientCharacter (rootsOfUnity n Fᵥ)} (P : KPPrincipalSeriesCharacter Cᵥ Bᵥ ε)
@@ -121,20 +163,10 @@ theorem kpFinitePlaceSphericalTwist
     change P.character t * kpUnramifiedTorusCharacter hϖᵥ Cᵥ z t.val = 1
     rw [hP.2 t ht, kpFinitePlace_torusTwist_eq_multiplier,
       kpUnramifiedMultiplier_eq_one_of_integral hϖᵥ z ht', mul_one]
-  refine ⟨hcan, ?_, ?_⟩
-  · apply MonoidHom.ext
-    intro t
-    let j := kpFinitePlaceAdelicCenterToPowerCenter hζ c hc ρ hcoeff hJ s hs v t
-    apply Units.ext
-    change (P.centralCharacter t : ℂ) *
-      (kpUnramifiedTorusCharacter hϖᵥ Cᵥ (fun i => kpFiniteHeightParameter v (ν i)) t.val : ℂ) =
-        (kpEisensteinTwist D₀ c ν ω j : ℂ)
-    rw [hcenter, kpEisensteinTwist_apply,
-      kpFinitePlace_centerTwist_eq_height hζ c hc ρ hcoeff hJ s hs v ν t]
-    rfl
-  · intro t ht
-    apply hcan.2
-    exact sectionMap_diagonalUnits_mem_range Cᵥ Bᵥ hnᵥ hB
-      (fun i => (FML.unitGroup Fᵥ).pow_mem (ht i) n)
+  refine ⟨hcan, (kpFinitePlaceFlatTwist hζ c hc ρ hcoeff hJ s hs v Bᵥ P ω hcenter ν).1, ?_⟩
+  intro t ht
+  apply hcan.2
+  exact sectionMap_diagonalUnits_mem_range Cᵥ Bᵥ hnᵥ hB
+    (fun i => (FML.unitGroup Fᵥ).pow_mem (ht i) n)
 
 end Langlands.KazhdanPatterson.WeilHilbertSymbol

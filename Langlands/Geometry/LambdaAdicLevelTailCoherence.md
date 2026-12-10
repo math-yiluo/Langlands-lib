@@ -1,0 +1,5 @@
+# Composition of the finite-level pullback comparison after universe lift
+
+`liftedEtalePullbackData` records the étale pullbacks with lifted coefficients and their identity and composition isomorphisms. `levelTailComparison` is the inverse of `levelTailUpperStarIso`, from the pullback of a value of `levelTail` to the value of `levelTail` on the étale pullback.
+
+The proof of `levelTailComparison_respectsComposition` uses the adjunction defining `levelTailUpperStarIso`. The comparison for the right adjoints is a composite of two maps. For passage to discrete coefficients and relabeling, the comparison is the identity on sections. On both paths in its composition equation the only section map is restriction along the pro-étale pullback composition isomorphism. For the comparison-site pushforward, the equation is `ProEtale.lowerStarCompComparisonLowerStarIso_inv_app_comp`. Pasting the two equations and transferring back along the adjunctions gives the composition equation for the inverse images.

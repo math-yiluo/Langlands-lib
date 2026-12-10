@@ -1,0 +1,5 @@
+# Testing locally integrable functions with compact averages
+
+`leftTranslatePairing μ ψ Φ k` integrates the product of the test `g ↦ ψ(k⁻¹g)` with `Φ` against `μ`. For a continuous compactly supported test and a locally integrable function, this pairing is continuous in the compact subgroup parameter `k`. All translates are supported in the compact product of the subgroup and the support of the test. Cutting the locally integrable function down to this product supplies an integrable bound for continuity and Fubini's theorem.
+
+Suppose two such test pairings agree after averaging each test by every finite left translation type. If these weights separate points, they are dense by `exists_isLeftFinite_dist_lt`. Fubini's theorem then shows that the difference of the two continuous functions of the compact parameter pairs to zero with every continuous weight. Pairing with its complex conjugate shows that the difference is zero if the averaging measure is positive on open sets. Evaluating at the identity gives equality of the original pairings.

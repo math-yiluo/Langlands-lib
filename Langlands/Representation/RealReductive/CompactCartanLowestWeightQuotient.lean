@@ -134,22 +134,25 @@ private theorem quotient_irreducible_of_isCoatom
     change x ∈ U.toSubmodule ↔ Submodule.Quotient.mk x = 0
     rw [hU, Submodule.Quotient.mk_eq_zero]
 
-/-- An irreducible quotient of a finite-dimensional orbit span preserves the
-eigenvector equations and the nonzeroness of the generating vector. -/
-theorem exists_irreducibleQuotientOfOrbitSpan
+/-- An irreducible quotient of a finite-dimensional orbit span comes with a
+surjective Lie intertwiner on which the generating vector survives. -/
+theorem exists_irreducibleQuotientOfOrbitSpan_withMap
     {V : Type s} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {ρ : Representation ℂ G V} (d : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V)
     (hc : ∀ (x : V) (ℓ : Module.Dual ℂ V), Continuous fun g => ℓ (ρ g x))
     (hd : ∀ (X : R.lieAlgebra) (x : V) (ℓ : Module.Dual ℂ V),
       HasDerivAt (fun t : ℝ => ℓ (ρ (R.exp (t • X)) x)) (ℓ (d ((1 : ℂ) ⊗ₜ[ℝ] X) x)) 0)
     (f : V) (hf : f ≠ 0) :
+    let S := FiniteVectors.orbitSubrepresentation ρ f
     ∃ (W : Type s) (_ : AddCommGroup W) (_ : Module ℂ W) (_ : FiniteDimensional ℂ W)
-      (ρW : Representation ℂ G W) (dW : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ W) (fW : W),
+      (ρW : Representation ℂ G W) (dW : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ W)
+      (p : S.toSubmodule →ₗ[ℂ] W),
       ρW.IsIrreducible ∧
       (∀ (z : W) (ℓ : Module.Dual ℂ W), Continuous fun g => ℓ (ρW g z)) ∧
       (∀ (X : R.lieAlgebra) (z : W) (ℓ : Module.Dual ℂ W),
         HasDerivAt (fun t : ℝ => ℓ (ρW (R.exp (t • X)) z)) (ℓ (dW ((1 : ℂ) ⊗ₜ[ℝ] X) z)) 0) ∧
-      fW ≠ 0 ∧ ∀ Y (c : ℂ), d Y f = c • f → dW Y fW = c • fW := by
+      p ⟨f, FiniteVectors.self_mem_orbitSpan ρ f⟩ ≠ 0 ∧ Function.Surjective p ∧
+      ∀ Y x, p (R.subrepresentationLieActionOfExpDerivative d hd S Y x) = dW Y (p x) := by
   let S := FiniteVectors.orbitSubrepresentation ρ f
   let z : S.toSubmodule := ⟨f, FiniteVectors.self_mem_orbitSpan ρ f⟩
   have hz : z ≠ 0 := fun h => hf (congrArg Subtype.val h)
@@ -162,7 +165,8 @@ theorem exists_irreducibleQuotientOfOrbitSpan
         (R.hasDerivAt_subrepresentation_coefficient d hd S) T X x hx
   let dW := quotientLieAction dS T.toSubmodule hdT
   refine ⟨↥S.toSubmodule ⧸ T.toSubmodule, inferInstance, inferInstance, inferInstance,
-    T.quotient, dW, Submodule.Quotient.mk z, quotient_irreducible_of_isCoatom T hT, ?_, ?_, ?_, ?_⟩
+    T.quotient, dW, T.toSubmodule.mkQ, quotient_irreducible_of_isCoatom T hT, ?_, ?_, ?_,
+    Submodule.Quotient.mk_surjective T.toSubmodule, fun _ _ => rfl⟩
   · intro y ℓ
     obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective T.toSubmodule y
     exact continuous_subrepresentation_coefficient hc S x (ℓ.comp T.toSubmodule.mkQ)
@@ -183,11 +187,31 @@ theorem exists_irreducibleQuotientOfOrbitSpan
     | zero => exact T.toSubmodule.zero_mem
     | add x y _ _ hx hy => exact T.toSubmodule.add_mem hx hy
     | smul a x _ hx => exact T.toSubmodule.smul_mem a hx
-  · intro Y c hY
-    have h : dS Y z = c • z := Subtype.ext hY
-    change T.toSubmodule.mkQ (dS Y z) = _
-    rw [h, map_smul]
-    rfl
+
+/-- In the irreducible quotient, the generating vector is nonzero and retains
+its Lie eigenvector equations. -/
+theorem exists_irreducibleQuotientOfOrbitSpan
+    {V : Type s} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+    {ρ : Representation ℂ G V} (d : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V)
+    (hc : ∀ (x : V) (ℓ : Module.Dual ℂ V), Continuous fun g => ℓ (ρ g x))
+    (hd : ∀ (X : R.lieAlgebra) (x : V) (ℓ : Module.Dual ℂ V),
+      HasDerivAt (fun t : ℝ => ℓ (ρ (R.exp (t • X)) x)) (ℓ (d ((1 : ℂ) ⊗ₜ[ℝ] X) x)) 0)
+    (f : V) (hf : f ≠ 0) :
+    ∃ (W : Type s) (_ : AddCommGroup W) (_ : Module ℂ W) (_ : FiniteDimensional ℂ W)
+      (ρW : Representation ℂ G W) (dW : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ W) (fW : W),
+      ρW.IsIrreducible ∧
+      (∀ (z : W) (ℓ : Module.Dual ℂ W), Continuous fun g => ℓ (ρW g z)) ∧
+      (∀ (X : R.lieAlgebra) (z : W) (ℓ : Module.Dual ℂ W),
+        HasDerivAt (fun t : ℝ => ℓ (ρW (R.exp (t • X)) z)) (ℓ (dW ((1 : ℂ) ⊗ₜ[ℝ] X) z)) 0) ∧
+      fW ≠ 0 ∧ ∀ Y (c : ℂ), d Y f = c • f → dW Y fW = c • fW := by
+  obtain ⟨W, _, _, _, ρW, dW, p, hi, hcW, hdW, hpz, _, hp⟩ :=
+    R.exists_irreducibleQuotientOfOrbitSpan_withMap d hc hd f hf
+  let S := FiniteVectors.orbitSubrepresentation ρ f
+  let z : S.toSubmodule := ⟨f, FiniteVectors.self_mem_orbitSpan ρ f⟩
+  refine ⟨W, inferInstance, inferInstance, inferInstance, ρW, dW, p z, hi, hcW, hdW, hpz, ?_⟩
+  intro Y c hY
+  have h : R.subrepresentationLieActionOfExpDerivative d hd S Y z = c • z := Subtype.ext hY
+  rw [← hp, h, map_smul]
 
 /-- The orbit span of the negative-root wedge has an irreducible quotient in
 which its image is a nonzero lowest weight vector of weight `-2ρ`. The Lie

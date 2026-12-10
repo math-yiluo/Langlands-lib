@@ -2,6 +2,7 @@
 
 `HarrisNormOneCoefficientStatement` equips the restricted complex
 coefficient representation with a finite-dimensional Hilbert realization.
+The coefficient space \(W\) is assumed finite-dimensional over \(L\).
 The intertwining linear isomorphism identifies its action with the
 restriction of the algebraic coefficient to the slice $|\nu|=1$.
 Under `3 ≤ n ∨ ∃ τ, τ ≠ C.distinguished`, the slice is the multiplier

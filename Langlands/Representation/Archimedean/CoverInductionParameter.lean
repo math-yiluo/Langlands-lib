@@ -13,7 +13,8 @@ open scoped Manifold ContDiff Topology
 
 namespace Langlands.RealReductive
 
-private def productDerivativeWords {ι : Type*} : List ι → List (List ι × List ι)
+/-- Assign each direction of a word to either factor in the product rule. -/
+def productDerivativeWords {ι : Type*} : List ι → List (List ι × List ι)
   | [] => [([], [])]
   | i :: w => (productDerivativeWords w).flatMap (fun uv =>
       [(uv.1, i :: uv.2), (i :: uv.1, uv.2)])
@@ -24,12 +25,19 @@ variable {H : Type*} [Group H] [TopologicalSpace H] {ι : Type*}
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   {γ : ι → Multiplicative ℝ →* H}
 
-/-- Smoothness along one-parameter subgroups is preserved by pointwise scalar multiplication. -/
-theorem IsSmoothAlong.smul {c : H → ℂ} {f : H → V}
-    (hc : IsSmoothAlong γ c) (hf : IsSmoothAlong γ f) :
-    IsSmoothAlong γ (fun g => c g • f g) := by
-  obtain ⟨C, hC₀, hCc, hCd⟩ := hc
-  obtain ⟨D, hD₀, hDc, hDd⟩ := hf
+private theorem productDerivativeWords_spec {c : H → ℂ} {f : H → V}
+    (C : List ι → H → ℂ) (D : List ι → H → V)
+    (hC₀ : C [] = c) (hD₀ : D [] = f)
+    (hCc : ∀ w, Continuous (C w)) (hDc : ∀ w, Continuous (D w))
+    (hCd : ∀ i w g, HasDerivAt (fun t : ℝ => C w (g * γ i (Multiplicative.ofAdd t)))
+      (C (i :: w) g) 0)
+    (hDd : ∀ i w g, HasDerivAt (fun t : ℝ => D w (g * γ i (Multiplicative.ofAdd t)))
+      (D (i :: w) g) 0) :
+    let U (w : List ι) (g : H) :=
+      ((productDerivativeWords w).map fun uv => C uv.1 g • D uv.2 g).sum
+    U [] = (fun g => c g • f g) ∧ (∀ w, Continuous (U w)) ∧
+      ∀ i w g, HasDerivAt (fun t : ℝ => U w (g * γ i (Multiplicative.ofAdd t)))
+        (U (i :: w) g) 0 := by
   let term (uv : List ι × List ι) (g : H) : V := C uv.1 g • D uv.2 g
   let sumTerms (L : List (List ι × List ι)) (g : H) : V :=
     (L.map (fun uv => term uv g)).sum
@@ -37,9 +45,9 @@ theorem IsSmoothAlong.smul {c : H → ℂ} {f : H → V}
     induction L with
     | nil => exact continuous_const
     | cons uv L ih => exact ((hCc uv.1).smul (hDc uv.2)).add ih
-  refine ⟨fun w => sumTerms (productDerivativeWords w), ?_, fun w => hcont _, ?_⟩
+  refine ⟨?_, fun w => hcont _, ?_⟩
   · funext g
-    simp [sumTerms, term, productDerivativeWords, hC₀, hD₀]
+    simp [productDerivativeWords, hC₀, hD₀]
   · intro i w g
     let split (uv : List ι × List ι) := [(uv.1, i :: uv.2), (i :: uv.1, uv.2)]
     have hsum (L : List (List ι × List ι)) :
@@ -56,6 +64,44 @@ theorem IsSmoothAlong.smul {c : H → ℂ} {f : H → V}
           Pi.add_def, Pi.smul_def] using
           hprod.fun_add ih
     exact hsum (productDerivativeWords w)
+
+/-- Smoothness along one-parameter subgroups is preserved by pointwise scalar multiplication. -/
+theorem IsSmoothAlong.smul {c : H → ℂ} {f : H → V}
+    (hc : IsSmoothAlong γ c) (hf : IsSmoothAlong γ f) :
+    IsSmoothAlong γ (fun g => c g • f g) := by
+  obtain ⟨C, hC₀, hCc, hCd⟩ := hc
+  obtain ⟨D, hD₀, hDc, hDd⟩ := hf
+  exact ⟨fun w g => ((productDerivativeWords w).map fun uv => C uv.1 g • D uv.2 g).sum,
+    productDerivativeWords_spec C D hC₀ hD₀ hCc hDc hCd hDd⟩
+
+omit [TopologicalSpace H] in
+/-- Every derivative witness is equal to the iterated right derivative. -/
+theorem iteratedRightDerivative_eq_witness
+    {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
+    (γ : ι → Multiplicative ℝ →* H) {f : H → B} (D : List ι → H → B) (h₀ : D [] = f)
+    (hd : ∀ i w g, HasDerivAt (fun t : ℝ => D w (g * γ i (Multiplicative.ofAdd t)))
+      (D (i :: w) g) 0) (w : List ι) :
+    iteratedRightDerivative γ w f = D w := by
+  induction w with
+  | nil => exact h₀.symm
+  | cons i w ih =>
+      funext g
+      simpa only [iteratedRightDerivative, RealReductive.rightDerivative, ih] using (hd i w g).deriv
+
+/-- The iterated product rule for scalar multiplication of smooth functions. -/
+theorem IsSmoothAlong.iteratedRightDerivative_smul {c : H → ℂ} {f : H → V}
+    (hc : IsSmoothAlong γ c) (hf : IsSmoothAlong γ f) (w : List ι) (g : H) :
+    iteratedRightDerivative γ w (fun x => c x • f x) g =
+      ((productDerivativeWords w).map fun uv =>
+        iteratedRightDerivative γ uv.1 c g • iteratedRightDerivative γ uv.2 f g).sum := by
+  obtain ⟨C, hC₀, hCc, hCd⟩ := hc
+  obtain ⟨D, hD₀, hDc, hDd⟩ := hf
+  obtain ⟨h₀, _, hd⟩ := productDerivativeWords_spec C D hC₀ hD₀ hCc hDc hCd hDd
+  let U (w : List ι) (g : H) :=
+    ((productDerivativeWords w).map fun uv => C uv.1 g • D uv.2 g).sum
+  simpa only [iteratedRightDerivative_eq_witness γ C hC₀ hCd,
+    iteratedRightDerivative_eq_witness γ D hD₀ hDd, U] using
+    congrFun (iteratedRightDerivative_eq_witness γ U h₀ hd w) g
 
 end Product
 
@@ -181,24 +227,30 @@ variable {𝔸 : Type*} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ �
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   (σ : P.coverM p →* (V →L[ℂ] V))
 
+/-- The scalar multiplier for a minimal parameter twist is smooth on the cover. -/
+theorem isSmoothAlong_coverSplitExp (hp : IsFiniteCentralCover p)
+    (hP : IsMinimalParabolicPair P) (ℓ : P.ComplexDual) :
+    IsSmoothAlong (R.coverOneParameter p)
+      (fun g => Complex.exp (ℓ (P.coverSplitCoordinate p hp hP g))) := by
+  let := moduleNormedRing 𝔸
+  let := moduleNormedAlgebra 𝔸
+  let := R.expChartedSpace
+  obtain ⟨B, hB, h⟩ := P.exists_coverSplitCoordinate_base p hp hP
+  rw [h]
+  let L : P.splitPart →L[ℝ] ℂ :=
+    (show P.splitPart →ₗ[ℝ] ℂ from ℓ).toContinuousLinearMap
+  have hL : ContMDiff 𝓘(ℝ, P.splitPart) 𝓘(ℝ, ℂ) ∞ L := L.contDiff.contMDiff
+  have hexp : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ Complex.exp :=
+    Complex.contDiff_exp.contMDiff
+  exact R.isSmoothAlong_comp_cover p hp (hexp.comp (hL.comp hB))
+
 set_option backward.isDefEq.respectTransparency false in
 /-- Change the parameter of a minimal normalized induction by a scalar exponential. -/
 noncomputable def twistInducedSection (hp : IsFiniteCentralCover p) (hP : IsMinimalParabolicPair P)
     (ν ν' : P.ComplexDual) : P.inducedSmooth p σ ν →ₗ[ℂ] P.inducedSmooth p σ ν' where
   toFun F := ⟨fun g => Complex.exp ((ν - ν') (P.coverSplitCoordinate p hp hP g)) • F.val g, by
     constructor
-    · apply IsSmoothAlong.smul _ F.property.1
-      let := moduleNormedRing 𝔸
-      let := moduleNormedAlgebra 𝔸
-      let := R.expChartedSpace
-      obtain ⟨B, hB, h⟩ := P.exists_coverSplitCoordinate_base p hp hP
-      rw [h]
-      let ℓ : P.splitPart →L[ℝ] ℂ :=
-        (show P.splitPart →ₗ[ℝ] ℂ from ν - ν').toContinuousLinearMap
-      have hℓ : ContMDiff 𝓘(ℝ, P.splitPart) 𝓘(ℝ, ℂ) ∞ ℓ := ℓ.contDiff.contMDiff
-      have hexp : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ Complex.exp :=
-        Complex.contDiff_exp.contMDiff
-      exact R.isSmoothAlong_comp_cover p hp (hexp.comp (hℓ.comp hB))
+    · exact (isSmoothAlong_coverSplitExp p P hp hP (ν - ν')).smul F.property.1
     · intro g m X n
       simp only [P.coverSplitCoordinate_mul p hp hP, F.property.2, map_smul, smul_smul,
         ← Complex.exp_add]

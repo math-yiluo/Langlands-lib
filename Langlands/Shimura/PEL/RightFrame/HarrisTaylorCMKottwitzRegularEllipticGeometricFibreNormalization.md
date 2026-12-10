@@ -1,0 +1,5 @@
+# Common normalization on an elliptic geometric fibre
+
+`regularEllipticGeometricFibreNormalization` compares the regular geometric terms at a fixed rational stable class and ordinary away class. The hypotheses fix the compact real reference slice, its finite covolume, the geometric lifts with their rational quotient masses, and the regular elliptic real orbital values of the test.
+
+The proof uses the real and \(p\)-adic indexing of the adelic fibre. At one fixed real index it takes the \(p\)-components of the lifts as ordinary representatives. The prescribed centralizer and quotient measures extend from these representatives to their stable locus, retaining the common reference tangent volume at each representative. Ordinary conjugation with the reference Haar transport gives a single away orbital integral and identifies the \(p\)-integral of each lift with that of its representative. The real conjugacy averages then sum to the coefficient trace. The finite reference covolume and relative Hasse multiplicity are common to the fibre.

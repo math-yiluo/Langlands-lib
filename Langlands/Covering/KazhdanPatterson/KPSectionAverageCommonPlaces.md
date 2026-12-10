@@ -1,0 +1,5 @@
+# A common set of places for two star averages
+
+`kpSectionAverageCommonPlaces` proves `KPSectionAverageCommonPlacesStatement`. Given two continuous star characters on adelic products of local maximal abelian subgroups, it chooses a finite set of finite places. Together with all archimedean places, this set contains a prescribed finite set of places. Each omitted place satisfies the tail conditions for both star characters, and the two given restricted representatives lie in their lifted levels there. The additive and multiplicative conductors vanish at all omitted finite places. The additive component family is assumed to have finite conductor support.
+
+The proof uses `eventually_kpSectionAverageTailConditions` for each star character and the restricted product condition for each representative. It takes the union of their finite exceptional set with the prescribed set, then adjoins the supplied additive conductor support and the multiplicative conductor support from `exists_finset_conductor_eq_zero`. This permits the use of `KPSectionAverageFixedEuler` at one set of places for both directions of an intertwining calculation.

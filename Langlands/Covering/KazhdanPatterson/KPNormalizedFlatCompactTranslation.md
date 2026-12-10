@@ -1,0 +1,7 @@
+# Compact translation of untwisted normalized flat values
+
+`KPNormalizedFlatCompactTranslationStatement` gives two properties of the untwisted normalized intertwining value on the normalization strip. The value is finite under the inverse image of the infinite standard compact if the input section is finite under that subgroup. Also, every right period of the input in the product of the lifted levels away from a set of places is a period of the untwisted value. In particular, a finite set outside which the input has lifted-level invariance can be kept for every parameter in the strip.
+
+The Iwasawa norms are invariant under right translation by the standard compact. The proof uses this for both the source height twist and the target height untwist, and then applies `flatValue_rightTranslation` to the normalized flat value. This proves equivariance under each lift of a standard compact element. A restricted family of lifted-level elements projects into the standard compact, so equivariance gives the right-period assertion.
+
+For compact-finiteness, the span of the input's compact translates lies in the source section space because right translation preserves that space. The proof forms a linear map by multiplying each normalized point evaluation `flatValueEval` by the untwisting height at that point. Equivariance places the compact translates of the untwisted value in the image of the finite-dimensional source orbit span. Its orbit span is therefore finite-dimensional.

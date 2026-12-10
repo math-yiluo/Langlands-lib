@@ -1,0 +1,9 @@
+# The away centralizer of a regular Harris triple
+
+The matching condition away from \(p\) in Kottwitz’s formula (5.1) in *On the λ-adic representations associated to some simple Shimura varieties*, Inventiones Mathematicae 108 (1992), pp. 661–662, gives geometric conjugators at the finite places away from \(p\).
+
+A regular rational centralizer in the division algebra is generated over the centre by the rational entry. Evaluating a basis expressed in its powers at the away entry gives a linear map on the prime-to-\(p\) adelic tensor product. At each geometric completion it is the ordinary centralizer inclusion followed by conjugation by the matching element. The base-change basis also shows that the geometric evaluations jointly separate points on the adelic tensor product.
+
+The regular trace of the ambient algebra gives a nondegenerate pairing on the rational centralizer. For a nonzero centralizer element, pairing with its inverse gives the trace of \(1\), which is the dimension of the ambient algebra over \(\mathbb Q\). The trace-dual basis recovers adelic coordinates from pairings with its images under the map. At a geometric completion, invariance of the regular trace under conjugation shows that these coordinates give the inverse on the local commutant. The centralizer commutes with scalar extension by `baseChangeElementCentralizer`, and joint separation proves the inverse equations over the adeles.
+
+Conjugation by a similitude respects the involution because its multiplier is central. This proves involution compatibility on the adelic algebras and gives the map on similitudes with the same multiplier. The inverse on points uses the adelic linear inverse on the unit and its inverse. The module topology makes the linear maps continuous, so the units and subgroup topologies give the continuous multiplicative equivalence in `hasRegularAwayCentralizerEquiv`.

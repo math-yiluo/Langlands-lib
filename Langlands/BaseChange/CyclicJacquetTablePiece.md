@@ -1,0 +1,5 @@
+# Jacquet table pieces as products of normalized inductions
+
+`CyclicJacquetTablePieceStatement` identifies the geometric-lemma piece for a minimal double-coset representative when the normalized Jacquet action in each source block is given as an external tensor. The factors meeting a fixed target block form the inducing tensor in that block. The piece is the external tensor of those block inductions.
+
+This is the product description of the local geometric-lemma pieces in Waldspurger, *Sur les intégrales orbitales tordues pour les groupes linéaires. Un lemme fondamental*, Canadian Journal of Mathematics 43 (1991), III.5 and V.12. The Lean proof starts with `geometricPieceCoefficientEquiv` to express the coefficient as a pullback along inverse permutation conjugation. It then applies `sourceTableJacquetEquiv` and `tableTensorTransportEquiv` to arrange the Jacquet factors by target block. The resulting equivalence passes through the half-modulus twist and smooth induction. `refinedInductionTensor` identifies that induction with the external tensor of normalized block inductions.

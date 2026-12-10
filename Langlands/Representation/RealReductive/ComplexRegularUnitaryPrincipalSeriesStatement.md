@@ -1,0 +1,9 @@
+# Principal-series model at the regular integral character
+
+Let \(\kappa\) be a strictly decreasing integral \(n\)-tuple and let \(P\) be a unitary irreducible representation of \(\mathrm{GL}_n(\mathbb C)\) with the infinitesimal character of \((-w_0\kappa,\kappa)\). Write \(\rho_i=(n-1)/2-i\) with indices starting at zero. The statement identifies the \(U(n)\)-finite vectors of \(P\) with those of the normalized minimal principal series induced from the characters
+\[
+\chi_i(z)=(z/|z|)^{2(-w_0\kappa+\rho)_i}.
+\]
+The linear equivalence intertwines \(U(n)\) by identifying the matrices in the two presentations of the group. It intertwines the real infinitesimal action of \(X\) via \(1\otimes X\) on the principal series and \((X,\overline X)\) on \(P\). These identities determine the complexified Lie algebra action by complex linearity.
+
+The unitary dual description in Badulescu–Renard, *Unitary dual of \(\mathrm{GL}(n)\) at archimedean places and global Jacquet–Langlands correspondence* (2010), Theorem 7.2 and Proposition 9.1, printed pp. 1130 and 1132, gives the inducing parameters. Each factor of length greater than one contributes consecutive entries spaced by one to the holomorphic Harish-Chandra parameter, whereas the entries of \(-w_0\kappa+\rho\) have gaps of at least two. A complementary pair of length one contributes two entries at distance \(2\alpha\) for \(0<\alpha<1/2\), which is also excluded. The remaining factors are unitary characters. The holomorphic parameters then determine them because the antiholomorphic parameter of each unitary character is the negative of its real holomorphic parameter. Clozel, *Représentations galoisiennes associées aux représentations automorphes autoduales de \(\mathrm{GL}(n)\)* (1991), (3.3)–(3.5), printed p. 109, gives the unitary inducing characters in the base-change setting.

@@ -26,7 +26,8 @@ local notation "Q" => G ⧸ H
 local notation "P" => PiLp 2 (fun _ : Q => E)
 local notation "σ" => finiteIndexInducedAction H π
 
-private theorem finiteIndexInducedAction_apply_subgroup (h : H) (x : P) (q : Q) :
+/-- On the inducing subgroup, the action in each coordinate is conjugation by its representative. -/
+theorem finiteIndexInducedAction_apply_subgroup (h : H) (x : P) (q : Q) :
     σ (h : G) x q = π (MulAut.conjNormal q.out h) (x q) := by
   have hq : QuotientGroup.mk' H (h : G) = 1 := (QuotientGroup.eq_one_iff _).mpr h.property
   have hc : finiteIndexInductionCocycle H q (h : G) = MulAut.conjNormal q.out h := by
@@ -88,11 +89,13 @@ private theorem norm_le_sum_norm_include_of_commute [DecidableEq (G ⧸ H)]
         (mul_le_mul_of_nonneg_left (PiLp.norm_apply_le x q) (norm_nonneg _))
     _ = (∑ q : Q, ‖A (includeCoordinate q e)‖) * ‖x‖ := (Finset.sum_mul ..).symm
 
-private theorem not_strictMono_finiteIndexInducedAction
+/-- The restriction of a finite-index induced action to the inducing subgroup has
+no infinite strictly increasing sequence of closed invariant subspaces. -/
+theorem not_strictMono_restrict_finiteIndexInducedAction
     (hunit : ∀ (h : H) (x y : E), ⟪π h x, π h y⟫_ℂ = ⟪x, y⟫_ℂ)
     (hirr : IsTopologicallyIrreducible π)
     (W : ℕ → Submodule ℂ P) (hclosed : ∀ n, IsClosed (W n : Set P))
-    (hstable : ∀ n g x, x ∈ W n → σ g x ∈ W n) :
+    (hstable : ∀ n (h : H) x, x ∈ W n → σ (h : G) x ∈ W n) :
     ¬ StrictMono W := by
   classical
   let : Nontrivial E := hirr.1
@@ -103,11 +106,14 @@ private theorem not_strictMono_finiteIndexInducedAction
   let (n : ℕ) : CompleteSpace (W n) := (hclosed n).completeSpace_coe
   let T (n : ℕ) : P →L[ℂ] P := (W (n + 1)).starProjection - (W n).starProjection
   have hT (n : ℕ) (h : H) (x : P) : T n (σ (h : G) x) = σ (h : G) (T n x) := by
+    let σH := (σ).comp H.subtype
+    have hunitH (g : H) (x y : P) : ⟪σH g x, σH g y⟫_ℂ = ⟪x, y⟫_ℂ :=
+      inner_finiteIndexInducedAction H π hunit g x y
     change (W (n + 1)).starProjection (σ (h : G) x) - (W n).starProjection (σ (h : G) x) = _
-    rw [starProjection_commutes_of_invariant σ _ (hclosed (n + 1)) (hstable (n + 1))
-      (inner_finiteIndexInducedAction H π hunit),
-      starProjection_commutes_of_invariant σ _ (hclosed n) (hstable n)
-        (inner_finiteIndexInducedAction H π hunit), ← map_sub]
+    change (W (n + 1)).starProjection (σH h x) - (W n).starProjection (σH h x) =
+      σH h (T n x)
+    rw [starProjection_commutes_of_invariant σH _ (hclosed (n + 1)) (hstable (n + 1)) hunitH,
+      starProjection_commutes_of_invariant σH _ (hclosed n) (hstable n) hunitH, ← map_sub]
     rfl
   have hpoint (x : P) : Tendsto (fun n => T n x) atTop (𝓝 0) := by
     have hlim := Submodule.starProjection_tendsto_closure_iSup W hmono.monotone x
@@ -137,6 +143,17 @@ private theorem not_strictMono_finiteIndexInducedAction
   rw [hTy] at hle
   exact (not_le_of_gt (by
     simpa only [one_mul] using mul_lt_mul_of_pos_right hnorm (norm_pos_iff.mpr hyne))) hle
+
+/-- The finite-index induced action has no infinite strictly increasing sequence
+of closed invariant subspaces. -/
+theorem not_strictMono_finiteIndexInducedAction
+    (hunit : ∀ (h : H) (x y : E), ⟪π h x, π h y⟫_ℂ = ⟪x, y⟫_ℂ)
+    (hirr : IsTopologicallyIrreducible π)
+    (W : ℕ → Submodule ℂ P) (hclosed : ∀ n, IsClosed (W n : Set P))
+    (hstable : ∀ n g x, x ∈ W n → σ g x ∈ W n) :
+    ¬ StrictMono W :=
+  not_strictMono_restrict_finiteIndexInducedAction H π hunit hirr W hclosed
+    (fun n h => hstable n h)
 
 /-- Inducing an irreducible unitary representation along a normal subgroup of
 finite index yields a closed irreducible constituent. -/

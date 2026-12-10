@@ -70,7 +70,9 @@ private theorem hasDerivAt_rightIncrement {H V : Type*} [Group H] [TopologicalSp
     dsimp [e]
     abel
 
-private theorem hasDerivAt_orbitProduct {H V ι : Type*} [Group H] [TopologicalSpace H]
+/-- Differentiate the increment along a finite ordered product of one-parameter
+subgroups, with a starting point varying continuously at time zero. -/
+theorem hasDerivAt_orbitProduct {H V ι : Type*} [Group H] [TopologicalSpace H]
     [IsTopologicalGroup H] [NormedAddCommGroup V] [NormedSpace ℝ V]
     (γ : ι → Multiplicative ℝ →* H) (hγ : ∀ i, Continuous (γ i))
     {u : H → V} {d : ι → H → V} (hdc : ∀ i, Continuous (d i))

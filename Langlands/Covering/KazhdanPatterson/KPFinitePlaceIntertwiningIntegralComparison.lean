@@ -79,6 +79,22 @@ private theorem kpLocalUpperUnipotentLift_transport (u : upperUnipotent R Fv) :
       fun t => (he _).trans (projection_kpLocalUpperUnipotentLift D hA q t)⟩
   exact congrArg (fun s => s.val u) (spl.uniq transported)
 
+include he in
+/-- Transport a finite factor of the flat integrand to the local inversion coordinates. -/
+theorem kpFinitePlaceIntertwiningLocalFactor_eq
+    (ν : Fin R → ℂ) (w : Equiv.Perm (Fin R)) (a x : D.RestrictedLocalCovers)
+    (Φ : (D.localCocycle q).Extension → ℂ) (Ψ : C.Extension → ℂ)
+    (hΨ : ∀ z, kpLocalHeightCharacter D ν q z * Φ z = Ψ (e z))
+    (b : permutationInversions R w⁻¹ → Fv) :
+    kpIntertwiningLocalFactor D hA ν w a x q Φ b =
+      Ψ (e (a q) * kpInversionLift C hn w (fun i => b (inversionEquiv w i)) * e (x q)) := by
+  unfold kpIntertwiningLocalFactor
+  dsimp only
+  rw [hΨ, map_mul, map_mul]
+  erw [kpLocalUpperUnipotentLift_transport D hA v C hn e he,
+    kpInversionLift, ← borelMatrixUpperUnipotent_weylInversionMatrix (F := Fv)]
+  rfl
+
 /-- In the coordinates and product measure of a finite-place factor of the
 adelic intertwining integral, the local integrand agrees with the integrand
 on the lifted radical intersection after transporting the scalar section. -/
@@ -114,13 +130,8 @@ theorem kpFinitePlaceIntertwiningIntegralComparison :
     funext b
     change kpIntertwiningLocalFactor D hA ν w a x q Φ b =
       Ψ (g⁻¹ * kpInversionLift C hn w (fun i => b (inversionEquiv w i)) * e (x q))
-    unfold kpIntertwiningLocalFactor
-    dsimp only
-    rw [hΨ, map_mul, map_mul]
-    erw [kpLocalUpperUnipotentLift_transport D hA v C hn e he,
-      kpInversionLift, ← borelMatrixUpperUnipotent_weylInversionMatrix (F := Fv)]
-    simp only [g, inv_inv]
-    rfl
+    simpa only [g, inv_inv] using
+      kpFinitePlaceIntertwiningLocalFactor_eq D hA v C hn e he ν w a x Φ Ψ hΨ b
   constructor
   · rw [integrable_kpInversionMeasure_iff hg μ f', hcomp]
     exact hmeasure.integrable_comp_emb reindex.measurableEmbedding

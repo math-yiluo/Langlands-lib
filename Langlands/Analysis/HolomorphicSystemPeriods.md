@@ -1,0 +1,7 @@
+# Period translations of a holomorphic first-order system
+
+The coordinatewise exponential sends the product of left half-planes \(\operatorname{Re} w_i<r_i\) onto the product of punctured discs of radii \(e^{r_i}\). Two points have the same image exactly when they differ by a vector with coordinates in \(2\pi i\mathbb Z\). The proofs use the principal logarithm for surjectivity and the one-variable description of the fibers of the complex exponential.
+
+Precomposition by a translation sends solutions of a first-order system to solutions when the translation preserves the domain and its coefficients. The chain rule gives the same derivative formula at the translated point. In particular, when the coefficients are pulled back under the coordinatewise exponential, each period acts linearly on solution restrictions. Addition of periods gives composition, so these maps commute, and translation by the opposite period is inverse. For continuous coefficients and a finite-dimensional value space, convexity of the product of half-planes and injectivity of evaluation give a finite-dimensional space on which these actions operate.
+
+This is the construction of the monodromy maps in logarithmic coordinates for the punctured-disc directions of Casselman and Miličić, *Asymptotic behavior of matrix coefficients of admissible representations*, Appendix A.1, pp. 920–921. Here all directions are punctured-disc directions.

@@ -1,0 +1,7 @@
+# Rational representatives for prescribed local unitary classes
+
+For a Harris division algebra over a CM field with totally real subfield \(E\), `finiteCompletionUnit` evaluates a unit in the rational finite adelic tensor algebra at a finite place of \(E\). It first identifies the rational and \(E\)-linear descriptions of the finite adelic tensor algebra, then evaluates the coefficients in the completion.
+
+The local family uses the real completion projections of a given real similitude and the finite completion projections of a given finite adelic similitude. Equal rationally induced multipliers yield the common norm at every place. At a real place, dividing by the original real rational point gives a unitary point, and hence a unitary projection. At a finite place, the scalar equivalence and evaluation preserve the involution.
+
+`exists_rationalRepresentative_of_localUnitaryClasses` applies `numberFieldUnitaryConjugateRepresentatives` when the prescribed units are ambient conjugates at every place and unitary conjugates at almost every finite place. The resulting rational ambient conjugate has the original multiplier and defines a rational similitude. Its unitary conjugators at the real completions combine into a real conjugator. The conclusion retains the finite unitary conjugacies one place at a time. This is the arithmetic step in producing rational representatives in Kottwitz, *On the λ-adic representations associated to some simple Shimura varieties*, Invent. Math. 108 (1992), p. 658.

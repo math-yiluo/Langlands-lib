@@ -1,0 +1,7 @@
+# Evaluation and bounds for solutions of a holomorphic first-order system
+
+The homogeneous system on a subset of a finite product of complex lines prescribes the partial derivatives by \(\partial_i F(z)=A_i(z)F(z)\). In `systemDerivative` the partial derivatives are assembled into the complex Fréchet derivative. The solutions, and their restrictions to the set where the system is imposed, form complex vector spaces.
+
+On a real segment the chain rule gives a one-variable derivative bounded in norm by the product of the coefficient bound, the length in the coordinate supremum norm, the number of coordinates, and the norm of the solution. Grönwall's inequality gives exponential control by the value at the start of the segment. Continuous coefficients are bounded on each compact segment. On a convex set the estimate applied to the difference of two solutions proves injectivity of evaluation at any point. Hence the space of solution restrictions is finite dimensional when the space of values is finite dimensional.
+
+These are convex-domain versions of the evaluation and growth steps in Casselman and Miličić, *Asymptotic behavior of matrix coefficients of admissible representations*, Appendix A.1. Lemma A.1.1 uses evaluation to determine solutions, and the proof of Theorem A.1.4 (pp. 922–923) controls growth in logarithmic coordinates. The segment estimate gives the exponential bound used in those coordinates.

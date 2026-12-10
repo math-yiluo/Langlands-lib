@@ -1,0 +1,5 @@
+# Local matching on a regular count fibre with its prescribed measures
+
+`regularCountFibreStableSum` identifies the ordinary orbital sum at \(p\) with the sum of twisted orbital integrals in a fixed rational stable and ordinary away fibre of regular count triples. It uses the regular stable matching identity, the regular sign comparison, centralizer models that are inner forms of a common quasi-split group, and the normalization of both families of measures by a common tangent volume.
+
+The proof uses `regularTripleNormOrbitals` to replace the norm representatives from the matching identity by the actual twisted entries of the triples. The resulting compatible family retains their prescribed centralizer and quotient measures. The tangent normalization of the triple measures therefore supplies the corresponding normalization on the chosen representatives. The stable matching identity gives equality of the signed sums, the sign comparison removes the weights, and the equivalence with the triple fibre reindexes the twisted sum.

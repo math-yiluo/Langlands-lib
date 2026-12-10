@@ -1,0 +1,5 @@
+# Boundary denominator for the determinant-character swap
+
+`CharacterPairBoundaryPresentationStatement` gives an unnormalized swap presentation for two determinant-character blocks of ranks `r + 1` and `t + 1`. It assumes an initial presentation for the chosen Haar measure and admissibility of the target blocks. The new denominator is `segmentPairRegularizer D r t` evaluated at the difference of the two inducing parameters, where `D` is the reciprocal singleton factor for the inducing characters.
+
+This is the passage from scalar determinant integrals to the unnormalized operator in the character case of the archimedean endpoint calculation of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §I.7. The Lean proof uses `characterPairOpenCell` and `segmentPairProductFlatIntegral` for the continuous families of signed intertwining integrals. It restricts those scalar families to target Levi times compact arguments and applies `discreteSeriesSegmentPairContinuation`. The adjacent swap has the single inversion `(0, 1)`. Temperedness gives nonvanishing of the reciprocal singleton factor on the open right half-plane.

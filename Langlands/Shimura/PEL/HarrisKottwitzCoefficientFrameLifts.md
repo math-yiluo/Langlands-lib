@@ -1,0 +1,5 @@
+# Framed lifts along the Harris coefficient tower
+
+`exists_cmFieldFramedSublevelMap` turns a representative of the coarse class into a finer-level point over an algebraically closed field. The geometric fundamental group of the field at the identity point is trivial, so any pulled-back finer orbit gives a level structure. The represented lift has the prescribed coarse projection by the pointed sublevel comparison.
+
+`cmHarrisCoefficientFrameLifts` uses the same frame at every exponent of the original coefficient tower. It returns a coarse subgroup element and a family of lifts together with the coarse projection, level compatibility and deck action identities. The identity transporters give compatibility with the forgetting maps. If a field automorphism fixes the coarse point on the base of the representative, its monodromy translates the frame by the chosen coarse subgroup element. At every exponent, the residual class of this single element gives the inverse-right deck action that cancels precomposition by the field automorphism.

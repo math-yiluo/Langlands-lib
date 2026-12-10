@@ -1,0 +1,5 @@
+# Cuspidal parabolics from Cartan subalgebras
+
+The split part of a θ-stable Cartan is the intersection of the Cartan with the self-adjoint subspace. Every vector in the split centre of its centralizer commutes with the Cartan, so self-normalization puts the vector in that intersection. To see that a split-regular vector determines the same centralizer as the whole split part, decompose the complexified Lie algebra into Cartan root spaces. A root that vanishes on the chosen vector vanishes on the whole split part. The adjoint operator of each split vector therefore factors through the adjoint operator of the chosen vector by scalar ratios on the root spaces.
+
+The compact part of the Cartan lies in the zero Levi Lie algebra because it commutes with the split part and is trace-orthogonal to it. Its normalizer in the zero Levi Lie algebra also normalizes the entire Cartan and hence belongs to it. The split summand of that normalizer element has trace square zero by orthogonality. Positivity on the split part forces that summand to vanish, leaving the compact part as an abelian, self-normalizing subalgebra of the zero Levi Lie algebra.

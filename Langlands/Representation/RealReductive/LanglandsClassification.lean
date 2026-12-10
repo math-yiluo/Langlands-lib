@@ -1,3 +1,4 @@
+import Langlands.Analysis.CompactGroupAverage
 import Langlands.Representation.RealReductive.LanglandsClassification.Data
 import Langlands.Representation.RealReductive.InnerType
 
@@ -12,6 +13,7 @@ noncomputable section
 namespace Langlands.RealReductive
 
 open Langlands.Archimedean MeasureTheory
+open scoped InnerProductSpace
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
@@ -70,8 +72,10 @@ def LanglandsQuotientUniqueStatement (R : RealReductiveGroup 𝔸 G) : Prop :=
            ∃ (F : P.normalizedInductionSmooth σ ν) (F' : P'.normalizedInductionSmooth σ ν),
              P.normalizedInductionEmbed σ ν F = x.val ∧
              P'.normalizedInductionEmbed σ ν F' = (j x).val ∧
-             ∀ g : G, Integrable (fun n : N => F.val (g * (n : G))) μ ∧
-               F'.val g = ∫ n : N, F.val (g * (n : G)) ∂μ) ∧
+             ∀ (g : G) (z : σ.Space),
+               Langlands.Analysis.IsOrbitFinite (σ.action.comp P.zeroLevi.maximalCompact.subtype) z →
+               Integrable (fun n : N => ⟪z, F.val (g * (n : G))⟫_ℂ) μ ∧
+               ⟪z, F'.val g⟫_ℂ = ∫ n : N, ⟪z, F.val (g * (n : G))⟫_ℂ ∂μ) ∧
       (∃ W : GKStableSubspaces X.compactAction X.lieAction,
         W.val = LinearMap.ker j ∧ W < ⊤ ∧
         ∀ U : GKStableSubspaces X.compactAction X.lieAction, U < ⊤ → U ≤ W) ∧

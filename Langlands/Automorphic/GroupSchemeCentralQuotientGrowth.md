@@ -27,6 +27,10 @@ times the parameter norm and applying the polynomial bound for its exponential g
 the uniform height exponent. The product decomposition starts the ray at a norm-one
 point with the same finite component.
 
+`basisEval` and `basisMultiplication` express the coordinate operations for this
+argument. `norm_one_le_of_linearODE` gives the time-one bound independently of
+the adelic realization.
+
 Borel–Jacquet, *Automorphic forms and automorphic representations* (1979),
 §1.6(1), printed p. 191 (PDF p. 186), uses the positive split central factor
 and the finite-codimensional annihilator of §1.3(c), printed p. 190 (PDF
