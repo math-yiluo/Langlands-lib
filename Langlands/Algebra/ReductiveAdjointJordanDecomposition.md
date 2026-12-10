@@ -1,0 +1,7 @@
+# Adjoint Jordan decomposition in a reductive Lie algebra
+
+Let \(L\) be finite-dimensional over a perfect field and suppose the Killing form on \(L/Z(L)\) is nondegenerate. For \(x\in L\), `adjointJordanSemisimpleElement` chooses an element \(s\) of the derived ideal inducing the semisimple part of the adjoint endomorphism of the derived projection of \(x\). The semisimple part is a derivation and is inner because the derived ideal has nondegenerate Killing form.
+
+The inclusions of the center and the derived ideal intertwine Jordan components. The central inclusion carries the zero operator, and the derived inclusion carries the adjoint operator of the derived projection. Thus \(\operatorname{ad}s\) is the semisimple part of \(\operatorname{ad}x\) on all of \(L\), and the remainder \(n=x-s\) has nilpotent adjoint action. The commutator \([s,n]\) lies in both the center and the derived ideal and therefore vanishes. The semisimple adjoint part is zero exactly when \(\operatorname{ad}x\) is nilpotent.
+
+The remainder \(n\) includes the central component of \(x\). In Wallach, *Real Reductive Groups I*, §8.3.12, the semisimple summand includes this component and the nilpotent summand belongs to the derived ideal of the semisimple centralizer. The adjoint endomorphisms are the same with either assignment of the central component, and the centralizer is determined by the semisimple adjoint endomorphism.

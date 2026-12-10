@@ -1,0 +1,5 @@
+# Squaring in the regular centralizer
+
+Evaluation identifies each matrix commutant with the algebra obtained by adjoining a root of the separable characteristic polynomial. Its unit group has the topology of a finite product of local field unit groups. The square quotient and the kernel of squaring are finite in each field. Squaring is open by the open mapping theorem applied to its open image. The product and the centralizer inherit these three properties.
+
+For a fixed unit, choose a fixed representative of its ambient square class and a square root of the ratio. The adjoint of the root divided by the root is a unit of order dividing two. Equal ambient classes and equal values of this ratio give a fixed square root for the quotient of the original units. This bounds the number of fixed square classes. For the local square root result, first choose a neighborhood in which two roots of the same element agree, by excluding nonidentity elements in the finite kernel from its differences. Openness of squaring then gives a small root whose adjoint also lies in this neighborhood. Uniqueness makes that root fixed by the adjoint.

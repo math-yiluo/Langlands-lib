@@ -1,0 +1,7 @@
+# Adelic spherical convergence on the inversion-root domain
+
+`KPAdelicSphericalConvergenceStatement` gives integrability of the Borel intertwining integrand of the positive spherical weight of exponent \(\lambda+\rho\) on the adelic linear group. For every inversion \(i<j\) with \(w(j)<w(i)\), it assumes \(\lambda_i-\lambda_j>1\). The root coordinates carry the product of the covolume-one additive adelic Haar measure, and the group argument is arbitrary.
+
+The proof uses induction on the inversion count. At a right descent, write \(w=a s\) with \(s\) an adjacent transposition and the length additive. The inverted adjacent pair meets the adjacent convergence criterion. The inversion-set formula for a length-additive product shows that the transported exponent \(s\lambda\) meets the criterion for \(a\).
+
+Multiplication of the conjugate pattern for \(s\) and the inversion pattern for \(a\) preserves the product coordinate measures. In these coordinates the inner slices are the spherical integrands for \(s\). The integral of their norms is the real part of their spherical intertwining integral, since the weight is positive. The spherical covariance formula evaluates it as a scalar times the transported weight, whose outer integral is finite by induction. The product integrability criterion then gives the result in the original coordinates. The identity permutation has an empty product of coordinates with total measure one.

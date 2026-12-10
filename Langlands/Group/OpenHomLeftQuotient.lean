@@ -68,7 +68,8 @@ theorem isOpenEmbedding_kerInComap (f : G →* D) (Δ : Subgroup D)
   exact hpreimage.symm ▸ hopen
 
 /-- If the elements of `Δ` attained by `f` come from `Γ`, the quotient of
-`f⁻¹(Δ)` by `Γ` identifies with the quotient of the kernel by `Γ ∩ ker f`. -/
+`H = f⁻¹(Δ)` by `Γ ∩ H` identifies with the quotient of the kernel by `Γ ∩ ker f`.
+Each intersection is viewed as a subgroup of the corresponding ambient group. -/
 def leftQuotientKerHomeomorph (f : G →* D) (Δ : Subgroup D) (Γ : Subgroup G)
     (hf : Continuous f) [DiscreteTopology Δ]
     (hlift : ∀ y : Δ.comap f, ∃ x : Γ, f x = f y) :

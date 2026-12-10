@@ -6,9 +6,9 @@ import Mathlib.Tactic.NoncommRing
 /-!
 # Quadratic actions on distributions
 
-The quadratic multiplier, the constant-coefficient operator for the inverse
-form, and Euler differentiation shifted by half the dimension satisfy the
-`sl₂` commutation identities.
+The quadratic multiplier, the constant-coefficient operator with reciprocals of
+the diagonal weights, and Euler differentiation shifted by half the dimension
+satisfy the `sl₂` commutation identities for nonzero weights.
 -/
 
 noncomputable section
@@ -71,18 +71,17 @@ variable [FiniteDimensional ℝ E]
 def quadraticMultiplierOnTests (b : Basis ι ℝ E) (w : ι → ℝ) : TestOperators :=
   ∑ i, w i • M[(b.coord i).toContinuousLinearMap] ^ 2
 
-/-- The constant-coefficient second-order test operator for the inverse
-diagonal form. -/
+/-- Second-order differentiation in the basis directions with reciprocal
+diagonal weights. Each zero weight contributes zero. -/
 def quadraticDifferentialOnTests (b : Basis ι ℝ E) (w : ι → ℝ) : TestOperators :=
   ∑ i, (w i)⁻¹ • D[b i] ^ 2
 
-/-- The raising action is multiplication by negative one quarter of the
+/-- The transpose of multiplication by negative one quarter of the diagonal
 quadratic form. -/
 def quadraticRaisingDistributionAction (b : Basis ι ℝ E) (w : ι → ℝ) : End ℂ Distr :=
   distributionTestAction ((-1 / 4 : ℝ) • quadraticMultiplierOnTests b w)
 
-/-- The lowering action is the constant-coefficient operator associated to
-the inverse form. -/
+/-- The transpose of the second-order test operator with reciprocal weights. -/
 def quadraticLoweringDistributionAction (b : Basis ι ℝ E) (w : ι → ℝ) : End ℂ Distr :=
   distributionTestAction (quadraticDifferentialOnTests b w)
 

@@ -22,8 +22,8 @@ private def gammaMultiplierFactor (ν : ℂ) (ε : ℤ) (z : ℂ) : ℂ :=
   | none => gammaReal.denominator (a + z)
   | some _ => dslope gammaReal.denominator a (a + z)
 
-/-- The generic multiplier times the shifted reciprocal real Gamma factor, with its
-finite value at each removed multiplier denominator. -/
+/-- On the source parity class `Even (j - ε)`, the entire extension of the generic
+multiplier times the shifted reciprocal real Gamma factor. The other modes give zero. -/
 def realGammaRegularizedMultiplier (ν : ℂ) (ε : ℤ) (j : ℤ) : ℂ :=
   gammaMultiplierFactor ν ε 0 * multiplier ν ε (choice ν ε) 0 j
 

@@ -1,0 +1,5 @@
+# Reindexing the selected rectangle boundary sum
+
+Assume there is a primitive \(n\)-th root of unity in the number field and that the selected set includes all nontame places. A rectangle with a unit-ball coordinate has zero boundary mass. Every other rectangle specifies one local power class at each selected place. The product of its masses is \(n^{-d}\), where \(d\) counts the selected finite places and all infinite places.
+
+At parameter zero and the zero inverse-coordinate tuple, the coefficient on such a rectangle is the weighted coroot value of the inverse of the idèle assembled from its representatives. When these values descend to the supported idèle quotient, the sum equals \(n^{-d}\) times the sum on that quotient. The proof restricts the sum to all-tail labels, writes each coefficient as the corresponding quotient value, and reindexes via the local power-class equivalence and inversion. This combines the rank-one boundary terms from Kazhdan and Patterson, *Metaplectic forms*, § I.2 and § I.6, with the selected-place mass product.

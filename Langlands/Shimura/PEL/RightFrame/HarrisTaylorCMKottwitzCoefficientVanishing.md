@@ -1,0 +1,7 @@
+# Vanishing of the Harris coefficients at the residue prime
+
+`CMHarrisCoefficientModel.residuePrimeCoefficientsIsoZero` identifies the coefficient diagram of a smooth proper trait model with the zero diagram when its generic stages are annihilated by powers of the residue prime. In `CMHarrisCoefficientModel.isZero_obj_of_residuePrime`, injectivity of generic restriction on maps into the model stage implies that the power killing the generic stage also kills the model stage. The annihilator supplied with the model is coprime to this power. Bézout's identity in the additive endomorphism group then makes the identity endomorphism zero.
+
+`isPointwisePure_of_isZero` follows from the definition of pointwise purity. Inverse image and sections carry zero objects to zero objects. The resulting stalk diagram has zero limit, and both scalar extensions of that limit are zero. Consequently the stalk Frobenius operator has no eigenvalues.
+
+In the Harris system, the coefficient at index \(r\) is associated to the action on the lattice quotient by the \(r\)-th power of the coefficient prime. The lemma `cmHarrisCoefficientSystem_nsmul_id_eq_zero` passes this annihilation through the associated-sheaf construction. At a place above the coefficient prime, `cmHarrisCoefficientPointwisePure_of_residuePrime` applies the vanishing argument to the model and pulls it back to the closed fibre. This gives the case of `CMHarrisCoefficientPointwisePurityStatement` in which the residue characteristic equals the coefficient prime.

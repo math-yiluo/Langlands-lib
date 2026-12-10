@@ -1,0 +1,7 @@
+# Power classes and weights of the inverse coordinates
+
+For a number field \(K\), take all infinite completions and the completions at a finite set \(S\) of finite places. Let \(x\) belong to a rectangle with either the closed norm unit ball or an \(n\)-th-power tail at each coordinate. The idèle \(b\) has inverse coordinates on the tails and value one elsewhere. `kpSelectedRectangleIdele_eq_pow_mul` proves that \(b\) differs from the idèle of the chosen inverse representatives by an idelic \(n\)-th power. It uses local class membership on each tail and assembles the local powers by extension by one.
+
+For positive \(n\), `KPSelectedCutCorootStatement` evaluates the coroot weight \(|b|_{\mathbb A}^{1+z/n}\). At \(z=nt\) for real \(t\), the weight equals the rectangle density. For arbitrary complex \(z\), its norm equals the rectangle density at \(t=\operatorname{Re}(z)/n\). The idelic absolute value factors over the selected places, with degree two at a complex place and degree one at the other places. Taking \(1+t\) powers and using \(\|x_v^{-1}\|=\|x_v\|^{-1}\) gives \(\|x_v\|^{-d_v-d_vt}\) on each tail and one on each ball. The positive real base gives the claimed absolute value for complex exponents.
+
+These are norm and class identities for the rank-one integral decompositions in Kazhdan and Patterson, *Metaplectic forms*, § I.2, pp. 64–66, and § I.6, Lemma I.6.2, pp. 102–103.

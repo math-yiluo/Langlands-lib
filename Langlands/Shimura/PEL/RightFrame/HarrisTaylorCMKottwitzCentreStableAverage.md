@@ -17,10 +17,11 @@ under the two factors. `hasTrace_centralAverageTestFunction_iff` uses
 the identity of integrated operators for probability \(\nu\) and
 central character \(\chi^{-1}\).
 
-`hasStableOrbitalValues_centralAverageTestFunction` assumes that
+`hasStableOrbitalValuesAt_centralAverageTestFunction` assumes that
 \(\nu\) is a probability measure and that the complex coefficient
-representation has central character \(\chi\). It proves that the
-averaged test satisfies the same stable orbital formula as \(f\).
+representation has central character \(\chi\). The stable orbital
+formula at every compact central translate of a point implies the
+formula at that point for the averaged test.
 For each semisimple representative, write \(j\) for the closed
 embedding of its orbital quotient into \(G_1\) and \(F\) for the
 corresponding multiplier slice of \(f\). The joint integrand at
@@ -37,13 +38,20 @@ For an elliptic class, compact central translation preserves the
 compact-form sign and the compact centralizer volume. The coefficient
 trace acquires the factor \(\chi(z)\), which cancels the integration
 weight. The integral of the resulting constant equals that constant
-because \(\nu\) is a probability measure. Individual orbital integrability
-of the averaged test follows from its smoothness and compact support on
-the norm-one group.
+because \(\nu\) is a probability measure.
 
-This compact-centre projection preserves the stable orbital values
-of Kottwitz's Lemma 3.1 in *On the λ-adic representations associated
-to some simple Shimura varieties*, Invent. Math. 108 (1992),
-printed p. 659. Lemma 3.2 there gives the trace of the packet average
-for the inverse central character. Equation (4.1) and Lemma 4.1 on
-printed p. 660 give the trace formula and its regrouping by stable classes.
+`hasStableOrbitalValues_centralAverageTestFunction` applies the pointwise
+result on the whole semisimple locus, which compact central translation
+preserves. Individual orbital integrability follows from smoothness and
+compact support on the norm-one group.
+
+## Source
+
+R. E. Kottwitz, *On the λ-adic representations associated to some simple
+Shimura varieties*, Invent. Math. 108 (1992), 653–665, registered as
+`kottwitz-1992-lambda-adic-simple-shimura`, SHA-256
+`749af5541a59187e6f9d1089dec9a0e591a2059173da739c7384ff3a7d0dd799`.
+Section 3 gives covariance under the positive split centre on printed p. 658,
+and the stable orbital and packet-average trace formulas in Lemmas 3.1–3.2
+on p. 659. Equation (4.1) and Lemma 4.1 on p. 660 give the trace formula
+and its regrouping by stable classes. [Original article](https://doi.org/10.1007/BF02100620)

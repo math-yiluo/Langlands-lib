@@ -19,5 +19,5 @@ sum antisymmetric in the coordinate indices. The accompanying products
 are symmetric after adding the two terms from the product rule, so the
 sum vanishes. Transposition transfers this equality to distributions.
 Taking the Killing form and infinitesimal adjoint fields of the derived
-summand gives the invariance calculation in Wallach,
-*Real Reductive Groups I*, §8.3.8.
+summand gives infinitesimal adjoint invariance for the quadratic operators
+used in Wallach, *Real Reductive Groups I*, §8.3.8.

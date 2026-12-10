@@ -1,0 +1,5 @@
+# Length-additive products of normalized flat intertwining values
+
+`KPNormalizedFlatLengthAdditiveStatement` compares the normalized value for \(ab\) with the outer integral for \(a\) applied to the normalized value for \(b\), multiplied by the outer normalization factor at the \(b\)-transported parameter. It assumes length additivity and membership of the untwisted inner values in the conjugate inducing space on the source strip. It gives the identity on the outer convergence domain at ordered-root regular parameters.
+
+Length additivity transports the outer inversions into source inversions, so the full dominant chamber lies inside the outer convergence domain. There the compatible lift of the adelic upper unipotent group gives the absolutely convergent composition formula. The scalar from the inner normalization leaves the outer integral by linearity, and the scalar cocycle supplies the normalization factor for the product. The holomorphy of the varying outer integral and meromorphy of the transported scalar factor continue this identity across the convex outer convergence domain.

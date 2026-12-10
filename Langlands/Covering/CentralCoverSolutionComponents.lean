@@ -93,7 +93,9 @@ private theorem isUnipotentLift_cast {U V : SubgroupFunctor G} (h : U = V)
   exact hl
 
 include hπ hσ in
-private theorem coverSubgroupConstantTerm_eq_constantTerm {H : GroupScheme (Spec (CommRingCat.of F))}
+/-- A represented radical with the standard range gives the same constant term
+as the standard radical of the covering family. -/
+theorem coverSubgroupConstantTerm_eq_constantTerm {H : GroupScheme (Spec (CommRingCat.of F))}
     [IsAffine H.X.left] (u : H ⟶ G) [IsClosedImmersion u.hom.hom.left]
     (J : Idx) (h : SubgroupFunctor.range u = U[J])
     (l : adelicPoints F G (SubgroupFunctor.range u) →* E)

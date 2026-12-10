@@ -1,0 +1,5 @@
+# Pointwise purity of positive reductions at one coefficient factor
+
+`isPointwisePure_factorPowerReduction` transfers pointwise purity for coefficients over a product ring to the positive \(\pi\)-power reductions of the coefficients at one factor. The coefficient field receives the map from the product ring through the chosen factor. The power-cokernel and associated-power hypotheses give the comparison between the two systems at that factor.
+
+At each geometric point fixed by a lift of Frobenius, the section functors on point coefficients satisfy the hypotheses of `factorPowerReductionLimit_intertwines`. The compatibility is `pointSectionsFactorProjectionIso_frobenius`. The comparison gives an equivalence of the two eigenvalue predicates after extension to the coefficient field and then to \(\mathbf C\). The identity-leg formula `localOperator_eq_pointFrobenius` makes these the operators in `IsPointwisePure`, so the original Weil-weight condition holds for every eigenvalue of the projected reductions.

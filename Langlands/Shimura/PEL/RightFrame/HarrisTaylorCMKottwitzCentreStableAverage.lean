@@ -1,5 +1,6 @@
 import Langlands.Shimura.PEL.RightFrame.HarrisTaylorCMKottwitzCentreMeasures
 import Langlands.Shimura.PEL.HarrisKottwitzClosedOrbits
+import Langlands.Shimura.PEL.HarrisPseudoCoefficientStableOrbitalReduction
 
 /-! # Stable orbital values of the compact central average -/
 
@@ -177,16 +178,15 @@ variable {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
     {W : Type*} [AddCommGroup W] [Module L W]
     (ρ : (D.rationalInvolution.baseChange L).AlgebraicRepresentation W)
 
-/-- Averaging over the compact real centre with inverse character weight preserves
-the stable orbital formula for coefficients with that central character. -/
-theorem hasStableOrbitalValues_centralAverageTestFunction [IsProbabilityMeasure ν]
+/-- If the stable orbital formula holds at each compact central translate of `γ`,
+it holds at `γ` for the averaged test. -/
+theorem hasStableOrbitalValuesAt_centralAverageTestFunction [IsProbabilityMeasure ν]
     (hρ : HasCentralCharacter σ (D.coefficientRepresentation ρ) χ)
-    {μ : Measure G₁} (hf : HasStableOrbitalValues D C ρ μ f.toFun) :
-    HasStableOrbitalValues D C ρ μ (centralAverageTestFunction D C ν hχ f).toFun := by
-  intro γ hγ P
+    {μ : Measure G₁} {γ : G}
+    (hf : ∀ z : Z₁, HasStableOrbitalValuesAt D C ρ μ f.toFun (z.val * γ)) :
+    HasStableOrbitalValuesAt D C ρ μ (centralAverageTestFunction D C ν hχ f).toFun γ := by
+  intro P
   let avg := centralAverageTestFunction D C ν hχ f
-  refine ⟨fun i => integrable_orbitalTest_of_isSemisimple D C avg
-    _ (P.semisimple i) (P.orbital i), ?_⟩
   let weight : Z₁ → ℂ := fun z => (((χ (centreNormOneToCentre D z))⁻¹ : ℂˣ) : ℂ)
   let B (i : Fin P.size) (z : Z₁) := weight z *
     orbitalIntegral (normalized σ (P.representatives i)) (P.orbital i).quotient
@@ -215,7 +215,7 @@ theorem hasStableOrbitalValues_centralAverageTestFunction [IsProbabilityMeasure 
   refine ⟨fun he => ?_, fun he => ?_⟩
   · have hzero (z : Z₁) :
         stableOrbitalIntegral D C (P.centreTranslate D C z) f.toFun = 0 :=
-      (hf _ (isSemisimple_centreNormOne_mul D C z hγ) (P.centreTranslate D C z)).2.1
+      (hf z (P.centreTranslate D C z)).1
         (fun e => he ((isElliptic_centreNormOne_mul_iff D C z γ).mp e))
     rw [havg]
     simp_rw [hzero, mul_zero, integral_zero]
@@ -236,10 +236,22 @@ theorem hasStableOrbitalValues_centralAverageTestFunction [IsProbabilityMeasure 
       have hunit : weight z * (χ (centreNormOneToCentre D z) : ℂ) = 1 := by
         dsimp only [weight]
         rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-      rw [(hf _ (isSemisimple_centreNormOne_mul D C z hγ) (P.centreTranslate D C z)).2.2 e,
+      rw [(hf z (P.centreTranslate D C z)).2 e,
         compactFormSign_centreNormOne_mul D C, hvol, hact, map_smul, smul_eq_mul]
       rw [← mul_div_assoc, mul_left_comm, ← mul_assoc (weight z), hunit, one_mul]
     rw [havg]
     simp_rw [hvalue, integral_const, probReal_univ, one_smul]
+
+/-- Averaging with inverse central character weight preserves the stable orbital formula
+on semisimple stable classes. -/
+theorem hasStableOrbitalValues_centralAverageTestFunction [IsProbabilityMeasure ν]
+    (hρ : HasCentralCharacter σ (D.coefficientRepresentation ρ) χ)
+    {μ : Measure G₁} (hf : HasStableOrbitalValues D C ρ μ f.toFun) :
+    HasStableOrbitalValues D C ρ μ (centralAverageTestFunction D C ν hχ f).toFun := by
+  apply hasStableOrbitalValues_of_hasStableOrbitalValuesAt D C ρ
+  intro γ hγ
+  apply hasStableOrbitalValuesAt_centralAverageTestFunction D C ν hχ f ρ hρ
+  intro z P
+  exact (hf _ (isSemisimple_centreNormOne_mul D C z hγ) P).2
 
 end Langlands.Shimura.KottwitzReal

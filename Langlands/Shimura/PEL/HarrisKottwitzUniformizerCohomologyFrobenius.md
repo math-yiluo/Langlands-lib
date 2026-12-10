@@ -1,0 +1,5 @@
+# Frobenius on the cohomology of uniformizer reductions
+
+`cmHarrisUniformizerCohomologyFrobenius_intertwines` compares two cohomology diagrams on the geometric special fibre. One uses the original product coefficients. The other uses the positive uniformizer reductions at a chosen place, formed on the closed fibre and pulled back to the geometric fibre. The comparison identifies the projected limit of the first diagram with the limit of the second, intertwining the operators `frobeniusOperator`.
+
+The proof first expresses the relative Frobenius pullback with its canonical coefficient map by the pullback along the residue-field automorphism. The latter is étale, so the uniformizer cohomology stage maps commute with its pullback. Their compatibility passes to the limit by `cmHarrisUniformizerCohomologyLimitIso_intertwines`. The inverse-image isomorphism for uniformizer reductions identifies the reductions formed before and after pullback to the geometric fibre. Naturality and the coefficient comparison over the closed fibre transport the residue action across this isomorphism to the relative Frobenius operator on the closed-fibre reductions.

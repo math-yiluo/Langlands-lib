@@ -1,12 +1,14 @@
 # Jacobian-normalized distributions in open domains
 
-Let a smooth partial chart have target in an open ambient set \(A\)
-and smooth inverse. A continuous linear equivalence \(L\) between the source and
-target model spaces fixes the absolute Jacobian \(\lvert\det(L^{-1} \circ De)\rvert\).
-A test supported in an open subset of the chart source is divided by this Jacobian, transported to the
+Let \(e\) be a smooth partial chart between finite-dimensional real
+normed spaces \(E\) and \(X\), with smooth inverse and target in an open
+ambient set \(A\subseteq X\). Fix a continuous linear equivalence
+\(L:E\to X\). A real smooth compactly supported test in an open subset
+of the chart source is divided by the Jacobian
+\(J_L(x)=\lvert\det(L^{-1}\circ De(x))\rvert\), transported to the
 ambient coordinates, and extended by zero inside \(A\). Precomposing
-a distribution on \(A\) with this continuous linear map gives its
-Jacobian-normalized restriction.
+a distribution on \(A\) valued in a normed real vector space with this
+continuous linear map gives its Jacobian-normalized restriction.
 
 The open transport has the same underlying test function as full
 ambient transport. The negative divergence-corrected derivative for

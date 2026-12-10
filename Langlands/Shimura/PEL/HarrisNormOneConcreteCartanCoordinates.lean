@@ -140,7 +140,8 @@ theorem harrisNormOneBoost_diagonal (t : ℝ) :
   · rw [ite_eq_right hv, harrisBallBoost_matrix_of_ne t (re v) (fun h => hv (re.injective h))]
     simp [rankOneVandermondeWeights, hv, diagonal_one]
 
-/-- The split generators are indexed with the real direction in coordinate zero. -/
+/-- The real split direction is indexed by the inverse image of the distinguished
+first matrix coordinate. It occupies coordinate zero when `e₀` sends zero there. -/
 def harrisNormOneSplitGenerator {m : ℕ} (e₀ : Fin (m + 1) ≃ J × Fin n) :
     (Fin (m + 1) → ℝ) →ₗ[ℝ] 𝔧 :=
   (j).comp ((harrisSplitCartanLie r J dist').comp (harrisCartanParameterReindex e₀).toLinearMap)

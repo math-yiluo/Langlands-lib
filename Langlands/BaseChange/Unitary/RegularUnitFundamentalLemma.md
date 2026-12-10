@@ -1,0 +1,7 @@
+# The unramified unitary regular unit fundamental lemma
+
+The theorem proves the regular semisimple specialization of the unit-element theorem and its corollary in Kottwitz, *Base change for unit elements of Hecke algebras*, Compositio Math. 60 (1986), §1, pp. 243–244. The published statement specifies the unramified unitary datum, the ordinary and twisted stable fibres of a regular reference element, and the normalization of all three kinds of measures.
+
+The regular centralizer supplies finite square classes of self-adjoint units, which bound the number of ordinary and twisted conjugacy classes in those fibres. The ordinary double-coset support is finite for each representative. The proof uses compactness of the characteristic-polynomial fibre inside the level and openness of its level-conjugacy orbits there. The unit orbit formula then gives ordinary integrability.
+
+The completed Frobenius model realizes the ordinary and twisted groups as the fixed groups of Frobenius and its square. Kottwitz's correspondence pairs the representative classes that meet the levels. The ambient regular centralizer is commutative, which identifies the centralizer measure transport of the correspondence with the transports from the common reference measure. With the compatible quotient measures, each pair has equal orbital integrals and the twisted orbit function is integrable. The other classes have zero orbit functions, so the equality of stable sums follows by reindexing along the pairing.

@@ -1,0 +1,7 @@
+# Adelic and idelic coordinates of a selected cut rectangle
+
+For a number field \(K\), take all infinite places and a finite set \(S\) of finite places. The product coordinates can be written in the corresponding completions of the cover by the finite-completion ring equivalences and the identities at infinity. The associated adele has the specified coordinates and vanishes at the omitted finite places. The selected Bruhat coordinates agree with the result of inverting the tail coordinates in the product and then expressing them in the completions of the cover.
+
+For any natural exponent \(n\), choose at each selected place the closed norm unit ball or the part of an \(n\)-th-power class of norm greater than one. `KPSelectedCutCoordinatesStatement` evaluates the idèle assembled from a point in this rectangle. In cover coordinates its value on a tail is the inverse of the corresponding coordinate of the assembled adele. Its value on the compact coordinates and at the omitted places is one. The proof evaluates the sum of single-place adeles, uses the finite-completion comparison and applies the component formulas for selected idèles. The norm on a tail supplies the nonvanishing needed to form its inverse as a unit.
+
+These are coordinate identities for the selected-place form of the simple-root Bruhat calculation. The finite and archimedean rank-one calculations are in Kazhdan and Patterson, *Metaplectic forms*, § I.2, pp. 64–66, and § I.6, Lemma I.6.2, pp. 102–103.

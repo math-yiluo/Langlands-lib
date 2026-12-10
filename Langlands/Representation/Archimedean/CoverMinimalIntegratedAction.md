@@ -10,8 +10,8 @@ space. The operator `coverMinimalIntegratedAction` on
 \]
 
 Joint continuity and compact support give Bochner integrability for a
-Borel measure finite on compact sets. For each \(g\), the supremum of
-the normalized split weight on \(g^{-1}\widetilde K\) bounds
+Borel measure finite on compact sets. For each \(g\), the supremum of the
+modulus of the normalized split weight on \(g^{-1}\widetilde K\) bounds
 \(\|\pi_\nu(g)\|\). This supremum is continuous in \(g\), so its product
 with \(|b(g)|\) is integrable and its integral bounds the operator norm
 of \(\Pi_\nu(b)\). Evaluation at \(k\) commutes with the integral.

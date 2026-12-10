@@ -1,0 +1,5 @@
+# The ambient Frobenius group of an unramified unitary datum
+
+The completed matrix factors implement Kottwitz's ambient group construction in [Base change for unit elements of Hecke algebras](https://www.numdam.org/item/CM_1986__60_2_237_0/), §1, pp. 240–243. At a fixed index the base field is the fixed field of coefficient conjugation. At an exchanged pair it is the field at the chosen representative. The form maps to an integral matrix in each completion. At a fixed index it is Hermitian for arithmetic Frobenius, and at an exchanged pair arithmetic Frobenius fixes it.
+
+The product has the topology of its completed matrix factors and carries the Hermitian or exchange Frobenius on each factor. Its level is the image of the product of integral matrix groups. Intertwining and surjectivity of the integral Lang maps give the level conditions. The embedded linear group is the fixed subgroup of Frobenius squared, with its induced topology, and Frobenius restricts to the twist. The inverse images of the completed integral matrices are exactly the integral matrices over the datum fields, which identifies the linear level.

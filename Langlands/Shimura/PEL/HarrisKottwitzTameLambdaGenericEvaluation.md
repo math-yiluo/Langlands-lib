@@ -1,0 +1,5 @@
+# Single-place projection in a rational Harris frame
+
+For a map \(d:Z\to Y\) to the rational Harris scheme and an étale chart \(Q\) over \(Z\), `cmIntegralTraitTameLambdaGenericFrameLift` sends a rational full-cover frame on \(Q\) to the pullback of the integral single-place cover through the generic inclusion. Naturality of `etaleObjectPullbackComp` identifies it with the projection of the lift along the composite.
+
+When \(d\) is étale, `cmIntegralTraitTameLambdaGenericProjection_sectionEvaluation` computes the projection on this frame after the scalar extension unit. It uses the division-case integral coefficient model at residue characteristic \(p\), a coefficient prime away from \(p\), an irreducible uniformizer \(\pi\) at the coefficient place, and the positive exponent `i.unop + 1`. Precomposition with the full generic coefficient comparison gives the twice-restricted quotient projection on the integral full cover. The evaluation of that projection is the adjoint coefficient map on the chart. The full generic frame evaluation and the inverse image composition formula transport the identity to the rational and single-place evaluations.

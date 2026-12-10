@@ -1,0 +1,5 @@
+# Derived Euler differentiation in nilpotent adjoint coordinates
+
+This module writes the infinitesimal dilation of the derived ideal as `derivedEulerField` on the real normed model of a finite-dimensional Lie algebra with nondegenerate Killing form on its central quotient. The field vanishes on the center. It commutes with each infinitesimal adjoint endomorphism because the bracket takes values in the derived ideal and removing a central component does not affect a bracket.
+
+The theorem `fderiv_adjointNormalSliceWithCenter_normalEuler` computes the derivative of the slice chart along the derived normal dilation, with the orbit and central variables fixed. The resulting vector is the derived Euler vector minus the infinitesimal adjoint action of the transported half Cartan element. The calculation uses the adjoint equivariance of the derived projection and the Cartan weight identity on the derived normal space. This is the Euler comparison used in Wallach, *Real Reductive Groups I*, §§8.3.7–8.3.8, applied to the derived directions of the slice.

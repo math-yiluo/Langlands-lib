@@ -1,0 +1,5 @@
+# Nilpotent adjoint coordinates with central parameters
+
+For a finite-dimensional real Lie group whose Lie algebra has Killing quotient by its center, this module parametrizes an adjoint slice by an orbit complement, the center, and a normal complement in the derived ideal. The linear map `centerAdjoinedSliceParameters` combines the center and derived normal variable into the ambient normal variable. Precomposing the chart from `NilpotentAdjointCoordinates` with this equivalence yields `exists_adjointNormalSliceWithCenter_chart`.
+
+The theorem `exists_nilpotentAdjointSliceWithCenter_chart` starts with normal Euler data at the derived projection of an adjoint-nilpotent point. On a product neighborhood, membership in the adjoint nilpotent set of rank at most that of the point is equivalent to the vanishing of the derived normal variable. The proof uses invariance under the adjoint action and the reduction of adjoint rank and nilpotence to the derived ideal. This is the coordinate splitting for the nilpotent analysis in Wallach, *Real Reductive Groups I*, §§8.3.7–8.3.8, with the center carried as a parameter.
