@@ -1,0 +1,7 @@
+# Interior estimates on covering spaces with fixed compact profiles
+
+`CoverFixedProfileInteriorStatement` concerns smooth functions on a finite central covering of a connected reductive adelic group over a number field. It fixes a right finite level, profiles on the lift of an infinite maximal compact, and a cofinite ideal of the ambient enveloping center. For each enveloping operator, a single compact set and a single constant bound its value at any point in terms of the supremum of the function on the left translate of that set.
+
+The adapted Casimir expresses the full tangent square sum as the central Casimir plus the compact contribution. The central operator satisfies a monic polynomial modulo the specified ideal, and the compact contribution satisfies one on the prescribed profile space. Their commutation gives a monic polynomial of the full tangent square sum. In the word algebra this is elliptic because its top symbol is a power of a sum of squares of a spanning family.
+
+The covering chart pulls the functions back to an identity neighborhood of the infinite group. At each point their local representatives satisfy the same word equation by the enveloping slice calculation. The local elliptic estimate in that neighborhood controls the derivative on the cover. The projected compact set has bounded adelic height, so submultiplicativity also gives uniform derivative bounds with the same nonnegative exponent as a pointwise height bound.

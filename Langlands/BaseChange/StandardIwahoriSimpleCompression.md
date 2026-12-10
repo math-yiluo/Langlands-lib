@@ -1,0 +1,5 @@
+# Injectivity of a simple Iwahori compression
+
+For a smooth complex representation of \(\mathrm{GL}_{m+1}(F)\) over a nonarchimedean local field, `standardIwahoriSimpleCompression` proves that acting by a permutation matrix for adjacent coordinates and then averaging over the standard Iwahori is injective on the Iwahori fixed vectors.
+
+The proof uses `averageMap_rho_eq_sum` and the residue-field representatives from `simpleCosetEquiv` to express the average as a finite mean. Write \(s\) for the adjacent transposition and \(u(a)\) for the upper unipotent representative. For \(a\ne0\), reduction of \(s u(a)s u(-a^{-1})s\) is upper triangular, so \(s u(a)s\) lies in the Iwahori double coset of \(s\). If compression kills a fixed vector, apply the action of \(s\) followed by averaging to the resulting zero sum. Every summand for \(a\ne0\) vanishes by the double-coset identity. The term for \(a=0\) is the original vector, by \(u(0)=1\) and \(s^2=1\). This gives the kernel consequence of the rank-one Hecke quadratic relation.

@@ -21,3 +21,11 @@ integrability of each factor when the exponent shifted by the real part of
 the parameter is dominant. Fubini and integration of the finite sum then give
 the announced factorization with the measure normalization from
 `AdeleHaarProduct`.
+
+`kpBorelIntertwiningIntegral_eq_sum_fixedLevelProfiles` also factors an integral
+when the finite coefficients come from test sections in a common fixed-level
+slice expansion. The input section bounds the archimedean integral, while the
+test sections bound the finite integrals in `kpFixedLevelFiniteCoefficientIntegral`.
+The result uses integrability of the two separated weights directly.
+`integrable_kpIntertwiningSeparatedWeights_of_integrable` obtains these two
+conditions from any integrable spherical weight on the adelic inversion coordinates.

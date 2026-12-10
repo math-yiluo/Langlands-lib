@@ -1,9 +1,9 @@
 # Vandermonde weighting of the quadratic radial expression
 
-The weighted angular function multiplies the Lie orbital group
-integral by the linear Vandermonde. The calculation uses Haar measure
-on the product unitary group and a smooth compactly supported test on
-the ambient matrix algebra.
+The weighted angular function multiplies the restriction of a
+conjugation-invariant function to the imaginary diagonal by the
+linear Vandermonde. The invariant function is smooth at the regular
+diagonal point.
 
 At regular angles the angle Laplacian of the product has three
 contributions. The term differentiating the Vandermonde twice
@@ -15,8 +15,8 @@ roots. This follows from the first derivative formula and contraction
 with the coordinate directions.
 
 Adding these terms identifies the angle Laplacian of the weighted
-integral with the negative-trace quadratic expression applied to the
-ambient orbital average at the corresponding imaginary diagonal,
-multiplied by the same Vandermonde. This is the weighting step in the
-quadratic case of the radial differentiation formula.
+restriction with the ambient negative-trace quadratic expression at
+the corresponding imaginary diagonal, multiplied by the same
+Vandermonde. A Haar orbital average of a smooth compactly supported
+test gives the weighted orbital integral as a special case.
 [Harish-Chandra, *Fourier Transforms on a Semisimple Lie Algebra I*, Theorem 3, p. 225](https://doi.org/10.2307/2372680)

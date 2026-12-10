@@ -173,14 +173,16 @@ def compactTestJetPolarOperator (K : Compacts W) (q N : ℕ) (B : ℝ × ℝ →
   polarAmplitudeNumerator N (fun p => compactTestJetPointEval K q (B p))
 
 /-- The polar numerator is holomorphic in operator norm. Applying it to a jet
-recovers the cleared integral of the associated kernel on the chamber. -/
-theorem compactTestJetPolarOperator_spec (K : Compacts W) (q N : ℕ)
+recovers the cleared integral of an almost everywhere strongly measurable
+kernel with the prescribed polar amplitude. -/
+theorem compactTestJetPolarOperator_spec_of_aestronglyMeasurable (K : Compacts W) (q N : ℕ)
     (hq : N + 1 < q) {B : ℝ × ℝ → W} (hB : Continuous B)
     (hBS : ContDiffOn ℝ (N + 1) B (Ioo (-1 : ℝ) 1 ×ˢ (univ : Set ℝ))) :
     DifferentiableOn ℂ (compactTestJetPolarOperator (F := F) K q N B)
       {u | -((N + 1 : ℕ) : ℝ) < (2 * u).re} ∧
       ∀ {u : ℂ}, 0 < u.re → ∀ (j : compactTestJetSpace (F := F) K q) {f : ℂ → F},
-        Continuous f → HasPolarAmplitude f (fun p => compactTestJetEval K q (B p) j) u →
+        AEStronglyMeasurable f volume →
+        HasPolarAmplitude f (fun p => compactTestJetEval K q (B p) j) u →
         Integrable f ∧ compactTestJetPolarOperator K q N B u j =
           denominator (N + 1) (2 * u) • ∫ z, f z := by
   let L := CompactTestJetOperator (F := F) K q F
@@ -207,13 +209,31 @@ theorem compactTestJetPolarOperator_spec (K : Compacts W) (q N : ℕ)
   intro u hu j f hf h
   let e := applyJetOperator K q j
   have h' : HasPolarAmplitude f (e ∘ A) u := h
-  have hi := h'.integrable hf (e.continuous.comp hA) hu
+  have hi := h'.integrable_of_aestronglyMeasurable hf (e.continuous.comp hA) hu
   have hs : 0 < (2 * u).re := by simpa using hu
   refine ⟨hi, ?_⟩
   change e (polarAmplitudeNumerator N A u) = _
   rw [polarAmplitudeNumerator, endpointNumerator_eq_smul_mellin N hSm hAvg.continuousOn hs,
-    map_smul, map_mellin_polarAverage e hA hs, ← h'.integral_eq_mellin hf hi,
+    map_smul, map_mellin_polarAverage e hA hs,
+    ← h'.integral_eq_mellin_of_continuous_amplitude (e.continuous.comp hA) hi,
     complexToReal_eq (E := F)]
+
+/-- The polar numerator recovers the cleared integral of a continuous kernel
+in the convergence half-plane. -/
+theorem compactTestJetPolarOperator_spec (K : Compacts W) (q N : ℕ)
+    (hq : N + 1 < q) {B : ℝ × ℝ → W} (hB : Continuous B)
+    (hBS : ContDiffOn ℝ (N + 1) B (Ioo (-1 : ℝ) 1 ×ˢ (univ : Set ℝ))) :
+    DifferentiableOn ℂ (compactTestJetPolarOperator (F := F) K q N B)
+      {u | -((N + 1 : ℕ) : ℝ) < (2 * u).re} ∧
+      ∀ {u : ℂ}, 0 < u.re → ∀ (j : compactTestJetSpace (F := F) K q) {f : ℂ → F},
+        Continuous f → HasPolarAmplitude f (fun p => compactTestJetEval K q (B p) j) u →
+        Integrable f ∧ compactTestJetPolarOperator K q N B u j =
+          denominator (N + 1) (2 * u) • ∫ z, f z := by
+  obtain ⟨hD, hI⟩ :=
+    compactTestJetPolarOperator_spec_of_aestronglyMeasurable (F := F) K q N hq hB hBS
+  refine ⟨hD, ?_⟩
+  intro u hu j f hf h
+  exact hI hu j hf.aestronglyMeasurable h
 
 end ComplexRankOne
 

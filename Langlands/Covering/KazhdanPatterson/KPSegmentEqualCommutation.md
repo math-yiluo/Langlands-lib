@@ -6,9 +6,9 @@ Module `Langlands.Covering.KazhdanPatterson.KPSegmentEqualCommutation`.
 
 Kaplan, Lapid and Zou prove the two-segment product formulas (Proposition 7.4 of *Classification
 of irreducible representations of metaplectic covers of the general linear group over a
-non-archimedean local field*, Represent. Theory 27 (2023), p. 1083) for segments that are not
-linked by the argument of Lapid and Mínguez, Lemma A.7 (Selecta Math. 2016, Appendix A), an
-induction on the sum of the lengths. The first case in the proof of Lemma A.7 is that of two equal
+non-archimedean local field*, Represent. Theory 27 (2023), p. 1083) in the absence of weak linkage
+by the length induction of Lapid and Mínguez, Lemma A.7 (Selecta Math. 2016, Appendix A).
+The first case in the proof of Lemma A.7 is that of two equal
 segments `Δ₁ = Δ₂ = [a, b]_ρ` with `a < b`: with `b(Δᵢ)` the first member `ρν^a` and `⁻Δᵢ` the
 segment `[a + 1, b]_ρ`, `Z(Δ₁) × Z(Δ₂)` embeds in `b(Δ₁) × b(Δ₂) × Z(⁻Δ₁) × Z(⁻Δ₂)` and is a
 quotient of `Z(⁻Δ₁) × Z(⁻Δ₂) × b(Δ₁) × b(Δ₂)`. The products `b(Δ₁) × b(Δ₂)` and

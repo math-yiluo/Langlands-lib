@@ -43,22 +43,17 @@ private theorem injective_imaginaryDiagonal (θ : Angles) (hθ : ∀ i, Injectiv
   intro i a b he
   exact hθ i (Complex.ofReal_injective (mul_right_cancel₀ Complex.I_ne_zero he))
 
-private theorem iteratedFDeriv_unitaryLieTorusOrbitGroupIntegral
-    (μ : Measure G) [IsHaarMeasure μ] {F : A → ℂ} (hF : ContDiff ℝ ∞ F) (hS : HasCompactSupport F)
-    (θ : Angles) (hθ : ∀ i, Injective fun k => θ (i, k)) (j : ℕ) (w : Fin j → Angles) :
-    iteratedFDeriv ℝ j (unitaryLieTorusOrbitGroupIntegral μ F) θ w =
-      iteratedFDeriv ℝ j (unitaryLieMatrixOrbitGroupIntegral μ F) (torusAngleMap ι n θ)
+private theorem iteratedFDeriv_torusAngleMap_comp
+    {f : A → ℂ} (θ : Angles) (j : ℕ)
+    (hf : ContDiffAt ℝ (j : ℕ∞ω) f (torusAngleMap ι n θ)) (w : Fin j → Angles) :
+    iteratedFDeriv ℝ j (f ∘ torusAngleMap ι n) θ w =
+      iteratedFDeriv ℝ j f (torusAngleMap ι n θ)
         (fun k => torusAngleMap ι n (w k)) := by
   let L := (torusAngleMap ι n).toContinuousLinearMap
-  let f := unitaryLieMatrixOrbitGroupIntegral μ F
-  let d (i : ι) (a : Fin n) : ℂ := (θ (i, a) : ℂ) * Complex.I
-  have hf : ContDiffAt ℝ (j : ℕ∞ω) f (L θ) :=
-    (contDiffAt_and_iteratedFDeriv_unitaryLieMatrixOrbitGroupIntegral μ hF hS d
-      (injective_imaginaryDiagonal θ hθ)).1.of_le (by exact_mod_cast le_top)
-  obtain ⟨s, hs, hfs⟩ := hf.contDiffOn le_rfl (by simp)
-  obtain ⟨u, hus, huo, hLt⟩ := mem_nhds_iff.mp hs
+  obtain ⟨u, huo, hLt, hfs⟩ := hf.contDiffOn' le_rfl (by simp)
+  rw [Set.insert_eq_of_mem (Set.mem_univ _), Set.univ_inter] at hfs
   have hopen := huo.preimage L.continuous
-  have hchain := L.iteratedFDerivWithin_comp_right (hfs.mono hus) huo.uniqueDiffOn
+  have hchain := L.iteratedFDerivWithin_comp_right hfs huo.uniqueDiffOn
     hopen.uniqueDiffOn hLt (i := j) le_rfl
   have hθu : θ ∈ L ⁻¹' u := hLt
   have hl := iteratedFDerivWithin_of_isOpen (𝕜 := ℝ) (f := f ∘ L) j hopen hθu
@@ -70,25 +65,34 @@ private theorem iteratedFDeriv_unitaryLieTorusOrbitGroupIntegral
       congrArg (fun M : Angles [×j]→L[ℝ] ℂ => M w) hchain
     _ = _ := congrArg (fun M : A [×j]→L[ℝ] ℂ => M (fun k => L (w k))) hr
 
-private theorem orbital_hessian_of_commutators
+private theorem iteratedFDeriv_unitaryLieTorusOrbitGroupIntegral
     (μ : Measure G) [IsHaarMeasure μ] {F : A → ℂ} (hF : ContDiff ℝ ∞ F) (hS : HasCompactSupport F)
-    {θ : Angles} (hθ : ∀ i, Injective fun k => θ (i, k))
-    {B U H : A} (hB : productUnitaryInvolution ι n p B = -B) {d c : ℝ} (hd : d ≠ 0)
-    (hDU : unitaryLieCommutator B (torusAngleMap ι n θ) = d • U)
+    (θ : Angles) (hθ : ∀ i, Injective fun k => θ (i, k)) (j : ℕ) (w : Fin j → Angles) :
+    iteratedFDeriv ℝ j (unitaryLieTorusOrbitGroupIntegral μ F) θ w =
+      iteratedFDeriv ℝ j (unitaryLieMatrixOrbitGroupIntegral μ F) (torusAngleMap ι n θ)
+        (fun k => torusAngleMap ι n (w k)) := by
+  let d (i : ι) (a : Fin n) : ℂ := (θ (i, a) : ℂ) * Complex.I
+  have hf := (contDiffAt_and_iteratedFDeriv_unitaryLieMatrixOrbitGroupIntegral μ hF hS d
+    (injective_imaginaryDiagonal θ hθ)).1
+  exact iteratedFDeriv_torusAngleMap_comp θ j (hf.of_le (by simp)) w
+
+private theorem invariant_hessian_of_commutators
+    {f : A → ℂ} (hinv : ∀ (g : G) X, f (unitaryLieMatrixConjugation g X) = f X)
+    {D B U H : A} (hf : ContDiffAt ℝ ∞ f D)
+    (hB : productUnitaryInvolution ι n p B = -B) {d c : ℝ} (hd : d ≠ 0)
+    (hDU : unitaryLieCommutator B D = d • U)
     (hUH : unitaryLieCommutator B U = c • H) :
-    let f := unitaryLieMatrixOrbitGroupIntegral μ F
-    let D := torusAngleMap ι n θ
     iteratedFDeriv ℝ 2 f D (fun _ => U) = (-c / d) • fderiv ℝ f D H := by
-  let f := unitaryLieMatrixOrbitGroupIntegral μ F
-  let D := torusAngleMap ι n θ
   let w : Fin 1 → A := fun _ => U
-  let e (i : ι) (a : Fin n) : ℂ := (θ (i, a) : ℂ) * Complex.I
+  have hf₁ := hf.of_le (by simp : (1 : ℕ∞ω) ≤ ∞)
+  have hz : ∀ᶠ X in 𝓝 D, fderiv ℝ f X (unitaryLieCommutator B X) = 0 :=
+    (hf₁.eventually (by simp)).mono fun _ hX =>
+      fderiv_apply_unitaryLieCommutator_eq_zero hinv (hX.differentiableAt (by simp)) hB
   have h : iteratedFDeriv ℝ 2 f D (Fin.snoc w (unitaryLieCommutator B D)) =
       - ∑ i : Fin 1, iteratedFDeriv ℝ 1 f D (update w i (unitaryLieCommutator B (w i))) :=
-    iteratedFDeriv_unitaryLieMatrixOrbitGroupIntegral_snoc_commutator μ hF hS e
-      (injective_imaginaryDiagonal θ hθ) hB w
-  rw [show unitaryLieCommutator B D = d • U from hDU, Fin.sum_univ_one, iteratedFDeriv_one_apply,
-    Function.update_self] at h
+    iteratedFDeriv_snoc_eq_of_fderiv_linear_eq_zero
+      (unitaryLieCommutator B) (hf.of_le (by simp)) hz w
+  simp only [hDU, Fin.sum_univ_one, iteratedFDeriv_one_apply, Function.update_self] at h
   change iteratedFDeriv ℝ 2 f D (Fin.snoc w (d • U)) =
     -fderiv ℝ f D (unitaryLieCommutator B U) at h
   let J := (iteratedFDeriv ℝ 2 f D).curryRight w
@@ -102,10 +106,10 @@ private theorem orbital_hessian_of_commutators
       rw [smul_smul, inv_mul_cancel₀ hd, one_smul]
     _ = _ := by rw [h, smul_smul, div_eq_mul_inv, mul_comm]
 
-private theorem orbital_hessian_root_plane
-    (μ : Measure G) [IsHaarMeasure μ] {F : A → ℂ} (hF : ContDiff ℝ ∞ F) (hS : HasCompactSupport F)
-    {θ : Angles} (hθ : ∀ i, Injective fun k => θ (i, k)) (i : ι) {a b : Fin n} (hab : a ≠ b) :
-    let f := unitaryLieMatrixOrbitGroupIntegral μ F
+private theorem invariant_hessian_root_plane
+    {f : A → ℂ} (hinv : ∀ (g : G) X, f (unitaryLieMatrixConjugation g X) = f X)
+    {θ : Angles} (hf : ContDiffAt ℝ ∞ f (torusAngleMap ι n θ))
+    (hθ : ∀ i, Injective fun k => θ (i, k)) (i : ι) {a b : Fin n} (hab : a ≠ b) :
     let D := torusAngleMap ι n θ
     let d := θ (i, a) - θ (i, b)
     let U := unitaryLieRootDirection p i a b 1
@@ -113,7 +117,6 @@ private theorem orbital_hessian_root_plane
     (unitaryLieRootSign (p i) a b / 2) •
       (iteratedFDeriv ℝ 2 f D (fun _ => U) + iteratedFDeriv ℝ 2 f D (fun _ => V)) =
     (2 / d) • fderiv ℝ f D (torusAngleMap ι n (Pi.single (i, a) 1 - Pi.single (i, b) 1)) := by
-  let f := unitaryLieMatrixOrbitGroupIntegral μ F
   let D := torusAngleMap ι n θ
   let d := θ (i, a) - θ (i, b)
   let s := unitaryLieRootSign (p i) a b
@@ -138,9 +141,9 @@ private theorem orbital_hessian_root_plane
     rw [neg_smul, ← hUV]
     change V * U - U * V = -(U * V - V * U)
     rw [neg_sub]
-  have hUU := orbital_hessian_of_commutators μ hF hS hθ
+  have hUU := invariant_hessian_of_commutators hinv hf
     (unitaryLieRootDirection_skew (p := p) i a b Complex.I) (neg_ne_zero.mpr hd) hDV hUV
-  have hVV := orbital_hessian_of_commutators μ hF hS hθ
+  have hVV := invariant_hessian_of_commutators hinv hf
     (unitaryLieRootDirection_skew (p := p) i a b 1) hd hDU hVU
   change (s / 2) • (iteratedFDeriv ℝ 2 f D (fun _ => U) +
     iteratedFDeriv ℝ 2 f D (fun _ => V)) = (2 / d) • fderiv ℝ f D H
@@ -151,8 +154,32 @@ private theorem orbital_hessian_root_plane
       _ = _ := by rw [unitaryLieRootSign_sq (p i) a b, mul_one]
   rw [hscalar]
 
-/-- At regular angles, the ambient quadratic expression of the orbital
-integral equals the angle Laplacian plus the root drift. -/
+/-- On a regular diagonal, the quadratic radial expression of an invariant
+function is the angle Laplacian plus the root drift. -/
+theorem unitaryLieTraceLaplacian_invariant_radial
+    {f : A → ℂ} (hinv : ∀ (g : G) X, f (unitaryLieMatrixConjugation g X) = f X)
+    (θ : Angles) (hθ : ∀ i, Injective fun k => θ (i, k))
+    (hf : ContDiffAt ℝ ∞ f (torusAngleMap ι n θ)) :
+    let Φ := f ∘ torusAngleMap ι n
+    unitaryLieTraceLaplacian p f (torusAngleMap ι n θ) =
+      unitaryAngleLaplacian Φ θ + ∑ i : ι, ∑ a : Fin n, ∑ b : Fin n,
+        if a < b then (2 / (θ (i, a) - θ (i, b))) •
+          fderiv ℝ Φ θ (Pi.single (i, a) 1 - Pi.single (i, b) 1) else 0 := by
+  dsimp only [unitaryLieTraceLaplacian, unitaryAngleLaplacian]
+  refine congrArg₂ (· + ·) ?_ ?_
+  · exact Finset.sum_congr rfl fun k _ =>
+      (iteratedFDeriv_torusAngleMap_comp θ 2 (hf.of_le (by simp)) (fun _ => Pi.single k 1)).symm
+  · refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a _ =>
+      Finset.sum_congr rfl fun b _ => ?_
+    split_ifs with hab
+    · rw [invariant_hessian_root_plane hinv hf hθ i hab.ne]
+      have h := iteratedFDeriv_torusAngleMap_comp θ 1 (hf.of_le (by simp))
+        (fun _ => Pi.single (i, a) 1 - Pi.single (i, b) 1)
+      simp only [iteratedFDeriv_one_apply] at h
+      exact congrArg ((2 / (θ (i, a) - θ (i, b))) • ·) h.symm
+    · rfl
+
+/-- The quadratic radial expression for a Haar orbital integral. -/
 theorem unitaryLieTraceLaplacian_orbital_radial
     (μ : Measure G) [IsHaarMeasure μ] {F : A → ℂ} (hF : ContDiff ℝ ∞ F) (hS : HasCompactSupport F)
     (θ : Angles) (hθ : ∀ i, Injective fun k => θ (i, k)) :
@@ -161,19 +188,11 @@ theorem unitaryLieTraceLaplacian_orbital_radial
       unitaryAngleLaplacian Φ θ + ∑ i : ι, ∑ a : Fin n, ∑ b : Fin n,
         if a < b then (2 / (θ (i, a) - θ (i, b))) •
           fderiv ℝ Φ θ (Pi.single (i, a) 1 - Pi.single (i, b) 1) else 0 := by
-  dsimp only [unitaryLieTraceLaplacian, unitaryAngleLaplacian]
-  refine congrArg₂ (· + ·) ?_ ?_
-  · exact Finset.sum_congr rfl fun k _ =>
-      (iteratedFDeriv_unitaryLieTorusOrbitGroupIntegral μ hF hS θ hθ 2 (fun _ => Pi.single k 1)).symm
-  · refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun a _ =>
-      Finset.sum_congr rfl fun b _ => ?_
-    split_ifs with hab
-    · rw [orbital_hessian_root_plane μ hF hS hθ i hab.ne]
-      have h := iteratedFDeriv_unitaryLieTorusOrbitGroupIntegral μ hF hS θ hθ 1
-        (fun _ => Pi.single (i, a) 1 - Pi.single (i, b) 1)
-      simp only [iteratedFDeriv_one_apply] at h
-      exact congrArg ((2 / (θ (i, a) - θ (i, b))) • ·) h.symm
-    · rfl
+  let d (i : ι) (a : Fin n) : ℂ := (θ (i, a) : ℂ) * Complex.I
+  have hf := (contDiffAt_and_iteratedFDeriv_unitaryLieMatrixOrbitGroupIntegral μ hF hS d
+    (injective_imaginaryDiagonal θ hθ)).1
+  exact unitaryLieTraceLaplacian_invariant_radial
+    (unitaryLieMatrixOrbitGroupIntegral_conj μ F) θ hθ hf
 
 end
 

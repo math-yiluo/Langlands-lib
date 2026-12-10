@@ -58,8 +58,9 @@ private def monomialVariable {σ : Type*} {P : MvPolynomial σ ℂ} {j : ℕ}
     (hP : P.IsHomogeneous j) (d : P.support) (r : Fin j) : σ :=
   d.val.toMultiset.toList.get (r.cast (monomialLength hP d).symm)
 
-private theorem prod_monomialVariable {σ : Type*} {P : MvPolynomial σ ℂ} {j : ℕ}
-    (hP : P.IsHomogeneous j) (d : P.support) (z : σ → ℂ) :
+private theorem prod_monomialVariable {σ M : Type*} [CommMonoid M]
+    {P : MvPolynomial σ ℂ} {j : ℕ}
+    (hP : P.IsHomogeneous j) (d : P.support) (z : σ → M) :
     (∏ r, z (monomialVariable hP d r)) = d.val.prod (fun a m => z a ^ m) := by
   let L := d.val.toMultiset.toList
   calc
@@ -158,6 +159,33 @@ def unitaryLieDualCharpolyDerivative (i : ι) (k : Fin n) (f : Dual → ℂ) (�
   unitaryLieCutoffHomogeneousDerivative (unitaryLieDualCharpolySymbol_isHomogeneous k)
     (unitaryLieEntryCovector i) f ℓ
 
+/-- The characteristic equations allow any derivative directions agreeing
+with the entry covectors on the positive cone. -/
+theorem unitaryLieCutoffHomogeneousDerivative_charpoly_eq_zero
+    (μ : Measure G) [IsHaarMeasure μ] (w : UnitaryWeylGroup ι n)
+    {θ : TorusAngles ι n} (hw : θ ∈ unitaryLieAngleChamber w) (hθ : θ ∈ unitaryLiePositiveAngles p)
+    (φ : ScalarTests) (ℓ : Dual) (hℓ : ℓ ∈ unitaryLiePositiveDualCone p)
+    (i : ι) (k : Fin n) (v : EntryPart → Dual)
+    (hv : ∀ a, EqOn (v a) (unitaryLieEntryCovector i a) (unitaryLiePositiveCone p)) :
+    unitaryLieCutoffHomogeneousDerivative (unitaryLieDualCharpolySymbol_isHomogeneous k) v
+      (unitaryLieChamberCutoffTransform μ w φ) ℓ = 0 := by
+  obtain ⟨H, hH⟩ := exists_unitaryLieCutoffAmplitudeTest φ ℓ hℓ
+    (contDiff_const (c := (1 : ℂ))) (n - (k : ℕ))
+  let F := unitaryLieCharpolyMultiplierTest i k H
+  have hF : EqOn F (fun X => MvPolynomial.eval (fun ab => (v ab X : ℂ))
+      (unitaryLieDualCharpolySymbol n k) * iteratedDeriv (n - (k : ℕ)) φ (ℓ X))
+      (unitaryLiePositiveCone p) := by
+    intro X hX
+    change unitaryLieCharpolyCoeff i k X * H X = _
+    rw [hH hX]
+    dsimp only
+    rw [one_mul, ← eval_unitaryLieDualCharpolySymbol]
+    exact congrArg (fun z : EntryPart → ℂ => MvPolynomial.eval z
+      (unitaryLieDualCharpolySymbol n k) * iteratedDeriv (n - (k : ℕ)) φ (ℓ X))
+      (funext fun a => congrArg Complex.ofReal (hv a hX).symm)
+  rw [unitaryLieCutoffHomogeneousDerivative_eq μ w hw hθ φ ℓ hℓ _ _ F hF]
+  exact unitaryLieChamberCollisionValue_charpolyMultiplierTest μ w i k H
+
 /-- Nonleading characteristic-coefficient operators annihilate the cutoff
 transform in a sign-aligned chamber. -/
 theorem unitaryLieDualCharpolyDerivative_cutoffTransform_eq_zero
@@ -165,21 +193,9 @@ theorem unitaryLieDualCharpolyDerivative_cutoffTransform_eq_zero
     {θ : TorusAngles ι n} (hw : θ ∈ unitaryLieAngleChamber w) (hθ : θ ∈ unitaryLiePositiveAngles p)
     (φ : ScalarTests) (ℓ : Dual) (hℓ : ℓ ∈ unitaryLiePositiveDualCone p)
     (i : ι) (k : Fin n) :
-    unitaryLieDualCharpolyDerivative i k (unitaryLieChamberCutoffTransform μ w φ) ℓ = 0 := by
-  obtain ⟨H, hH⟩ := exists_unitaryLieCutoffAmplitudeTest φ ℓ hℓ
-    (contDiff_const (c := (1 : ℂ))) (n - (k : ℕ))
-  let F := unitaryLieCharpolyMultiplierTest i k H
-  have hF : EqOn F (fun X => MvPolynomial.eval (fun ab => (unitaryLieEntryCovector i ab X : ℂ))
-      (unitaryLieDualCharpolySymbol n k) * iteratedDeriv (n - (k : ℕ)) φ (ℓ X))
-      (unitaryLiePositiveCone p) := by
-    intro X hX
-    change unitaryLieCharpolyCoeff i k X * H X = _
-    rw [hH hX]
-    dsimp only
-    rw [one_mul, eval_unitaryLieDualCharpolySymbol]
-  unfold unitaryLieDualCharpolyDerivative
-  rw [unitaryLieCutoffHomogeneousDerivative_eq μ w hw hθ φ ℓ hℓ _ _ F hF]
-  exact unitaryLieChamberCollisionValue_charpolyMultiplierTest μ w i k H
+    unitaryLieDualCharpolyDerivative i k (unitaryLieChamberCutoffTransform μ w φ) ℓ = 0 :=
+  unitaryLieCutoffHomogeneousDerivative_charpoly_eq_zero μ w hw hθ φ ℓ hℓ i k
+    (unitaryLieEntryCovector i) (fun _ _ _ => rfl)
 
 end
 

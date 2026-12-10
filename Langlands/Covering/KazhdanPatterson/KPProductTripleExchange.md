@@ -6,11 +6,10 @@ Module `Langlands.Covering.KazhdanPatterson.KPProductTripleExchange`.
 
 Lapid and Mínguez (*On parabolic induction on inner forms of the general linear group over a
 non-archimedean local field*, Selecta Math. 2016, Appendix A, Lemma A.7) prove the
-irreducibility of \(Z(\Delta_1)\times Z(\Delta_2)\) for unlinked segments by induction. In the
-induction step they write \(Z(A)\hookrightarrow \rho\times Z({}^-A)\) for the first member
-\(\rho\) of \(A\). They then show that \(Z(A)\times Z(B)\) and \(Z(B)\times Z(A)\) both embed in
-\(\rho\times Z({}^-A)\times Z(B)\) and are quotients of the reversed product, and that
-\(\rho\otimes Z({}^-A)\otimes Z(B)\) has multiplicity one in the corresponding Jacquet module.
+irreducibility of \(Z(\Delta_1)\times Z(\Delta_2)\) for unlinked segments by induction. They
+write \(Z(A)\hookrightarrow \rho\times Z({}^-A)\) for the first member \(\rho\) of \(A\).
+In the final case they apply Lemma A.8 to \(\rho\) and the irreducible
+product \(Z({}^-A)\times Z(B)\), using the multiplicity at this two-block Levi.
 Kaplan, Lapid and Zou (*Classification of irreducible representations of metaplectic covers of
 the general linear group over a non-archimedean local field*, Represent. Theory 27 (2023),
 Proposition 7.4, p. 1083) use the same argument for the covers. Their Corollary 5.5 (p. 1070)
@@ -18,11 +17,12 @@ is the irreducibility criterion: a nonzero subrepresentation of \(\mathrm{Ind}(\
 a quotient of the reversed induction is irreducible when \(\tau\) has multiplicity one in the
 Jacquet module of \(\mathrm{Ind}(\tau)\).
 
-The Library's `KPProductCalculus.exchange` (module `KPProductExchangeStep`) formalizes this step
-with a two-block multiplicity hypothesis for \((\rho, Z({}^-A)\times Z(B))\). This module proves
-the same conclusion from the three-block multiplicity hypothesis used by Lapid and Mínguez. That
-hypothesis holds in configurations where the two-block one is not available, for instance when
-\(\rho\) is weakly equivalent to a member of \(B\) (module `KPTripleSupportMatrix`).
+`KPProductCalculus.exchange` in `KPProductExchangeStep` uses the two-block multiplicity
+hypothesis for \((\rho, Z({}^-A)\times Z(B))\). `KPProductCalculus.exchangeTriple` uses Corollary
+5.5 with a separate three-block multiplicity-one hypothesis for
+\(\rho\otimes Z({}^-A)\otimes Z(B)\). The segment application in `KPSegmentTriplePeel`
+verifies that hypothesis under a condition on the first member of \(B\), using the three-block
+support criterion in `KPTripleSupportMatrix`.
 
 Products are taken in the sense of `IsKPInducedProduct`, for a family of cocycles with
 `KPProductCalculus`. `𝓡 s` denotes the genuine smooth representations of the cover

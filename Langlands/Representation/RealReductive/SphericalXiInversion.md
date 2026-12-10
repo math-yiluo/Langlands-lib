@@ -12,5 +12,7 @@ desired equality. The integral formula for \(\Xi\) is the specialization
 at spectral parameter zero of Wallach, *Real Reductive Groups I*
 (1988), §3.6.1(3), with the same \(A\)-factor in \(NAK\) and \(ANK\)
 coordinates. Knapp, *Representation Theory of Semisimple Groups*
-(1986), §VII.8, (7.40)–(7.41), obtains the symmetry from the realization
-of \(\Xi\) as a coefficient of a unitary principal series representation.
+(1986), §VII.8, (7.40)–(7.41), identifies \(\Xi\) with the diagonal
+coefficient of the unitary principal series at parameter zero. Unitarity
+gives conjugation under inversion, and the integral formula makes the
+coefficient real.

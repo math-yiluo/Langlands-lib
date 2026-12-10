@@ -1,0 +1,7 @@
+# Compact twisted trace vanishing for Iwahori tests
+
+Let \(\rho\) be an admissible, finitely generated complex representation of \(G=\mathrm{GL}_{n+1}(F)\) for a \(p\)-adic field \(F\), and let \(A\) intertwine the continuous determinant twist \(\kappa\circ\det\) with \(\rho\) in the convention of `IsKappaIntertwiner`. Suppose \(\rho\) has zero standard Iwahori fixed space and that \(\kappa\circ\det\) is trivial on the standard maximal compact. For Haar measure giving the standard maximal compact volume one, `kappaIwahoriCompactTraceVanishing` gives zero \(A\)-twisted trace on the single-slope cutoff of each bi-Iwahori invariant test.
+
+Admissibility and finite generation give admissible finite-length normalized Jacquet modules. Determinant covariance gives the twisted character densities needed for the compact Jacquet formula. Apply that formula to express the trace as a signed sum of normalized Jacquet traces with obtuse cutoffs. The Jacquet fixed-vector comparison makes each Levi Iwahori fixed space zero. The Iwahori constant-term vanishing with the obtuse cutoff then makes each summand zero.
+
+This is the compact trace vanishing argument in Waldspurger, *Sur les germes de Shalika pour les groupes linéaires* (1989), §2.3, p. 205, applied to the determinant-twisted compact trace formula of Waldspurger, *Sur les intégrales orbitales tordues pour les groupes linéaires* (1991), III.2, pp. 859–860. The latter paper uses the analogous argument in III.4.

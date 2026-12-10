@@ -39,10 +39,8 @@ private def torusTransfer (φ : T → ℂ) (x : T) : ℂ :=
 
 variable {d R}
 
-private theorem finite_torusTransfer_support {φ : T → ℂ}
-    (hφ : φ ∈ kpTorusInducedFunctions p T H d.H_le χ') (x : T) :
-    (Function.support fun q : Q => φ (ιR q.out * x)).Finite := by
-  obtain ⟨F, hF⟩ := d.exists_finset_support hφ.2.1 hφ.2.2
+private theorem finite_torusTransfer_cosets (F : Finset T) (x : T) :
+    {q : Q | ∃ y ∈ F, (((ιR q.out * x) * y⁻¹ : T) : E) ∈ H}.Finite := by
   -- Left cosets of `H` are represented by the inverses in this right quotient.
   let j (q : Q) : T ⧸ H.subgroupOf T := QuotientGroup.mk ((ιR q.out * x)⁻¹)
   have hj : Function.Injective j := by
@@ -58,11 +56,16 @@ private theorem finite_torusTransfer_support {φ : T → ℂ}
       (QuotientGroup.eq_iff_div_mem (N := B)).mpr hr
   refine Set.Finite.of_finite_image ((F.finite_toSet.image fun y : T =>
     (QuotientGroup.mk y⁻¹ : T ⧸ H.subgroupOf T)).subset ?_) hj.injOn
-  rintro _ ⟨q, hq, rfl⟩
-  obtain ⟨y, hy, h⟩ := hF _ hq
+  rintro _ ⟨q, ⟨y, hy, h⟩, rfl⟩
   refine ⟨y, hy, (QuotientGroup.eq.mpr ?_).symm⟩
   change (((ιR q.out * x)⁻¹⁻¹ * y⁻¹ : T) : E) ∈ H
   simpa only [inv_inv] using h
+
+private theorem finite_torusTransfer_support {φ : T → ℂ}
+    (hφ : φ ∈ kpTorusInducedFunctions p T H d.H_le χ') (x : T) :
+    (Function.support fun q : Q => φ (ιR q.out * x)).Finite := by
+  obtain ⟨F, hF⟩ := d.exists_finset_support hφ.2.1 hφ.2.2
+  exact (finite_torusTransfer_cosets (d := d) (R := R) F x).subset fun q hq => hF _ hq
 
 private theorem torusTransfer_term_eq (hR : ∀ b, χ₀ (R b) = 1) {φ : T → ℂ}
     (hφ : ∀ (m : H) (x : T), φ (⟨m, d.H_le m.2⟩ * x) = (χ' m : ℂ) * φ x)
@@ -75,6 +78,24 @@ private theorem torusTransfer_term_eq (hR : ∀ b, χ₀ (R b) = 1) {φ : T → 
   rw [← hkb, map_mul, mul_assoc]
   change φ (⟨((⟨R k, hk⟩ : H) : E), d.H_le hk⟩ * (ιR b' * x)) = _
   rw [hφ, hχ, Units.val_one, one_mul]
+
+/-- The rational-torus inverse of section averaging is a sum on a common finite
+set of rational cosets for a family with fixed inducing character and level. -/
+def KPSectionAverageUniformInverseStatement [MeasurableSpace (H ⧸ S.subgroupOf H)]
+    (μ : Measure (H ⧸ S.subgroupOf H)) (α : Type*) [IsTopologicalGroup E]
+    [BorelSpace (H ⧸ S.subgroupOf H)] [CompactSpace (H ⧸ S.subgroupOf H)]
+    [IsProbabilityMeasure μ] [SMulInvariantMeasure H (H ⧸ S.subgroupOf H) μ] : Prop :=
+  ∀ (_hp : Continuous p) (_hTT : T ≤ borelTorusPreimage p) (hT : T ≤ borelPreimage p),
+    (∀ b, χ₀ (R b) = 1) →
+    (∀ s : S, ∃ b : Γ, ∃ z ∈ P, (s : E) = (R b : E) * z) →
+    (∀ b : Γ, borelHalfModulus p ⟨(ιR b : E), hT (ιR b).2⟩ = 1) →
+    ∀ f : α → E → ℂ,
+      (∀ᶠ u in 𝓝 (1 : E), AdelicGL.infinite K r (p u) = 1 →
+        ∀ i g, f i (g * u) = f i g) →
+      (∀ i (s : S) g, f i (s * g) = kpSectionFactor p S (d.S_le.trans hT) χ₀ s * f i g) →
+      ∀ g, let term (i : α) (q : Q) :=
+        kpSectionAverage p H S (d.H_le.trans hT) χ' μ (f i) ((ιR q.out : E) * g)
+      ∃ F : Finset Q, ∀ i, (∀ q ∉ F, term i q = 0) ∧ (∑ q ∈ F, term i q) = f i g
 
 variable [IsTopologicalGroup E]
 
@@ -235,6 +256,53 @@ private theorem hasSum_torusAverage (hR : ∀ b, χ₀ (R b) = 1)
   have hval : torusTransfer d R φ x = f x := congrFun (congrArg Subtype.val hEq) x
   rw [← hval]
   exact (summable_of_hasFiniteSupport (hfin x)).hasSum
+
+theorem kpSectionAverageUniformInverse (α : Type*) :
+    KPSectionAverageUniformInverseStatement (d := d) (R := R) μ α := by
+  intro hp hTT hT hR hS hδ f hfl hf g term
+  let φ (i : α) := kpSectionTorusSlice p T hT (f i) g
+  let ψ (i : α) := kpTorusAverage T H S d.H_le χ' μ (φ i)
+  have hφS (i : α) (s : S) (x : T) : φ i (⟨s, d.S_le s.2⟩ * x) = (χ₀ s : ℂ) * φ i x :=
+    kpSectionTorusSlice_mul_left p hT d.S_le χ₀ (hf i) g s x
+  have hφfl : ∀ᶠ u : T in 𝓝 (1 : T), AdelicGL.infinite K r (p u) = 1 →
+      ∀ i (x : T), φ i (x * u) = φ i x :=
+    kpSectionTorusSlice_eventually_rightInvariant p hp hTT hT f hfl g
+  have hφ (i : α) : φ i ∈ kpTorusInducedFunctions p T S d.S_le χ₀ := by
+    have hlev : HasFiniteLevel (p.comp T.subtype) (φ i) :=
+      hφfl.mono fun _ hy hu x => hy hu i x
+    refine ⟨d.continuous_of_hasFiniteLevel hlev ?_, hlev, hφS i⟩
+    intro a ha x
+    have heq := hφS i ⟨a, d.P_le_S ha⟩ x
+    rw [d.agree _ (d.P_le_S ha) (d.P_le_H ha)] at heq
+    exact heq
+  obtain ⟨U, hU, hUφ⟩ := eventually_iff_exists_mem.mp hφfl
+  have hψU (i : α) (u : T) (hu : u ∈ U) (hinf : AdelicGL.infinite K r (p u) = 1)
+      (x : T) : ψ i (x * u) = ψ i x := by
+    unfold ψ kpTorusAverage
+    congr 1
+    funext q
+    simp only [kpTorusAverageIntegrand, ← mul_assoc, hUφ u hu hinf i]
+  obtain ⟨F, hF⟩ := d.exists_finset_of_rightInvariant U hU
+  have hfin := finite_torusTransfer_cosets (d := d) (R := R) F 1
+  let F' := hfin.toFinset
+  have hzero (i : α) (q : Q) (hq : q ∉ F') : ψ i (ιR q.out * 1) = 0 := by
+    by_contra hnz
+    exact hq (hfin.mem_toFinset.mpr (hF (ψ i) (d.average_mem μ (hφ i)).2.2 (hψU i) _ hnz))
+  have hterm (i : α) (q : Q) : ψ i (ιR q.out * 1) = term i q := by
+    rw [mul_one]
+    change kpTorusAverage T H S d.H_le χ' μ (kpSectionTorusSlice p T hT (f i) g) (ιR q.out) =
+      term i q
+    rw [kpTorusAverage_kpSectionTorusSlice, hδ, Units.val_one, inv_one, one_mul]
+  have hφone (i : α) : φ i 1 = f i g := by
+    change kpSectionTorusSlice p T hT (f i) g 1 = f i g
+    have h1 : borelHalfModulus p ⟨((1 : T) : E), hT (1 : T).2⟩ = 1 :=
+      map_one (borelHalfModulus p)
+    rw [kpSectionTorusSlice_apply, h1, Units.val_one, inv_one, one_mul, OneMemClass.coe_one, one_mul]
+  refine ⟨F', fun i => ⟨fun q hq => (hterm i q).symm.trans (hzero i q hq), ?_⟩⟩
+  have hsum : (∑' q : Q, ψ i (ιR q.out * 1)) = φ i 1 :=
+    (hasSum_torusAverage (d := d) (R := R) μ hR hS (hφ i) 1).tsum_eq
+  rw [tsum_eq_sum (hzero i)] at hsum
+  simpa only [hterm, hφone] using hsum
 
 end Torus
 

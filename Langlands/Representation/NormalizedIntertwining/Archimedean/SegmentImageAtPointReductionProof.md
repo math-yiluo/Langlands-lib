@@ -6,7 +6,9 @@ repeat it in every copy of its segment. The two coarse permutations lift to
 permutations of the flattened blocks. The bounds on the shifts give the refined
 source gap and the bound on the refined segment centres.
 
-`refinedImageAtPoint` obtains the inclusion between the two refined images by
+`segmentImageAtPointFor_of_cocycle_inputs` uses the discrete-series cocycle on the
+refined side and the length-additive cocycle on the coarse side.
+`refinedImageAtPoint_of_discreteSeriesCocycle` obtains the inclusion between the two refined images by
 factoring the operators through grouped order, applying the discrete-series
 point inclusion in that order, and composing with the same return arrow. It also
 gives regularity for the three refined arrows that compare with the three coarse
@@ -15,7 +17,9 @@ refinement with successive permutations. The normalized cocycle with the
 identity and cancellation of denominators show that the supplied restricted
 values of the coarse operators are values of the full operators at the point.
 
-The coarse cocycle gives the opposite inclusion. The refinement squares allow
+`segmentReversal_mul_length_of_parameter_gap` shows that the coarse product is
+length-additive by condition (a) and `ε ≤ 1`. The coarse composition gives the
+opposite inclusion. The refinement squares allow
 different compact identifications of the common target. Their compatibility
 with the two inclusions gives an injective compact endomorphism of the image of
 the reversal whose values lie in the image of the full operator. Induction of

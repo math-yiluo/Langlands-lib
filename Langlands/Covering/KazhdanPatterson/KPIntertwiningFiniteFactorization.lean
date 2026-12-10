@@ -1,4 +1,5 @@
 import Langlands.Covering.KazhdanPatterson.KPIntertwiningSeparatedKernels
+import Langlands.Covering.KazhdanPatterson.KPFixedLevelFiniteSliceExpansion
 import Langlands.Covering.KazhdanPatterson.KPEisensteinFlatBorelExpansion
 import Langlands.Covering.KazhdanPatterson.KPPlaceSetWhittakerHolomorphyProof
 import Langlands.Covering.KazhdanPatterson.KPSectionIntertwiningMajorant
@@ -99,24 +100,25 @@ private theorem integrable_factors_of_positive {X Y : Type*} [MeasurableSpace X]
     (integrable_const_mul_iff (isUnit_iff_ne_zero.mpr (hP x).ne') _).mp hx⟩
 
 include hOpen hπ in
-/-- In the dominant chamber the spherical majorant is integrable on each of
-the two separated spaces of inversion coordinates. -/
-theorem integrable_kpIntertwiningSeparatedWeights [NeZero μArch] [NeZero μFin]
+/-- An integrable spherical majorant on adelic inversion coordinates gives an integrable
+majorant on each of the two separated coordinate spaces. -/
+theorem integrable_kpIntertwiningSeparatedWeights_of_integrable [NeZero μArch] [NeZero μFin]
     (σ : RationalGL K r →* E) (hσ : ∀ γ, p (σ γ) = AdelicGL.rational K r γ)
     (a b : D.RestrictedLocalCovers)
     (ha : D.coverMap a = (σ (GroupScheme.GeneralLinear.permGL K w))⁻¹)
-    (hμ : IsCovolumeOneAdeleHaar μ) {c : ℝ≥0} (hc : 0 < c)
+    {c : ℝ≥0} (hc : 0 < c)
     (hSplit : μ.map (adeleCoordinateSplit K) = c • μArch.prod μFin)
-    (l : Fin r → ℝ) (hl : IsKPEisensteinDominant l) :
+    (l : Fin r → ℝ)
+    (hF : Integrable (fun Y : Roots → Adeles K => W l
+      ((σ (GroupScheme.GeneralLinear.permGL K w))⁻¹ *
+        borelUnipotentLift (liftFamily σ hA hσ) (weylInversionMatrix w Y) * D.coverMap b)) μa) :
     Integrable (fun x => W l (B∞ a b x).val) μα ∧ Integrable (fun y => W l (Bf a b y)) μf := by
-  let _ : CompactSpace (AdeleQuotient K) := compactSpace_adeleQuotient K
   let _ : NeZero μα := pi_neZero μArch
   let _ : NeZero μf := pi_neZero μFin
   let U := liftFamily σ hA hσ
   let F : (Roots → Adeles K) → ℝ := fun Y => W l
     ((σ (GroupScheme.GeneralLinear.permGL K w))⁻¹ *
       borelUnipotentLift U (weylInversionMatrix w Y) * D.coverMap b)
-  have hF : Integrable F μa := integrable_pulledBackWeight w μ U (D.coverMap b) hμ l hl
   let e := adeleCoordinatesSplit K Roots
   have he : MeasurePreserving e μa (c ^ Fintype.card Roots • Measure.prod μα μf) :=
     ⟨e.measurable, map_adeleCoordinatesSplit_eq_smul_prod μ μArch μFin hSplit⟩
@@ -136,6 +138,22 @@ theorem integrable_kpIntertwiningSeparatedWeights [NeZero μArch] [NeZero μFin]
   rw [heq] at hprod
   exact integrable_factors_of_positive (fun _ => iwasawaWeight_pos K r _ _)
     (fun _ => iwasawaWeight_pos K r _ _) hprod
+
+include hOpen hπ in
+/-- In the dominant chamber the spherical majorant is integrable on each of
+the two separated spaces of inversion coordinates. -/
+theorem integrable_kpIntertwiningSeparatedWeights [NeZero μArch] [NeZero μFin]
+    (σ : RationalGL K r →* E) (hσ : ∀ γ, p (σ γ) = AdelicGL.rational K r γ)
+    (a b : D.RestrictedLocalCovers)
+    (ha : D.coverMap a = (σ (GroupScheme.GeneralLinear.permGL K w))⁻¹)
+    (hμ : IsCovolumeOneAdeleHaar μ) {c : ℝ≥0} (hc : 0 < c)
+    (hSplit : μ.map (adeleCoordinateSplit K) = c • μArch.prod μFin)
+    (l : Fin r → ℝ) (hl : IsKPEisensteinDominant l) :
+    Integrable (fun x => W l (B∞ a b x).val) μα ∧ Integrable (fun y => W l (Bf a b y)) μf := by
+  let _ : CompactSpace (AdeleQuotient K) := compactSpace_adeleQuotient K
+  exact integrable_kpIntertwiningSeparatedWeights_of_integrable D hOpen hπ hA w μ μArch μFin
+    σ hσ a b ha hc hSplit l
+    (integrable_pulledBackWeight w μ (liftFamily σ hA hσ) (D.coverMap b) hμ l hl)
 
 private theorem mul_translate_bound {M C a b d v : ℝ} (hM : 0 ≤ M) (ha : 0 ≤ a)
     (hv : v ≤ M * d) (hd : d ≤ C * b) : a * v ≤ (M * C) * (b * a) := by
@@ -215,6 +233,93 @@ def kpFiniteCoefficientIntegral (a b : D.RestrictedLocalCovers) {m : ℕ} (f : E
     (ν : Fin r → ℂ) : ℂ :=
   ∫ y, H ν (Bf a b y) * kpFiniteSliceCoefficients D f t d (Bf a b y) j ∂μf
 
+/-- Integrating separated profiles and coefficients gives a product formula whenever
+the factors are individually integrable. -/
+theorem kpBorelIntertwiningIntegral_eq_sum_profiles_of_integrable
+    (σ : RationalGL K r →* E) (hσ : ∀ γ, p (σ γ) = AdelicGL.rational K r γ)
+    (a b : D.RestrictedLocalCovers)
+    (ha : D.coverMap a = (σ (GroupScheme.GeneralLinear.permGL K w))⁻¹)
+    {c : ℝ≥0} (hSplit : μ.map (adeleCoordinateSplit K) = c • μArch.prod μFin)
+    {m : ℕ} (f : E → ℂ) (t : Fin m → E) (q : E → Fin m → ℂ)
+    (hExp : ∀ e : E, AdelicGL.infinite K r (p e) = 1 → ∀ u : kpPureArchimedeanSubgroup D,
+      f (u.val * e) = ∑ j, q e j * f (u.val * t j))
+    (ν : Fin r → ℂ)
+    (hP : ∀ j, Integrable (fun x => H ν (B∞ a b x).val * f ((B∞ a b x).val * t j)) μα)
+    (hQ : ∀ j, Integrable (fun y => H ν (Bf a b y) * q (Bf a b y) j) μf) :
+    borelIntertwiningIntegral (liftFamily σ hA hσ) μ w (flatBorelFamily p f ν) (D.coverMap b) =
+      (c ^ Fintype.card Roots : ℝ≥0) • ∑ j,
+        kpArchimedeanProfileIntegral D hA w μArch a b f (t j) ν *
+          ∫ y, H ν (Bf a b y) * q (Bf a b y) j ∂μf := by
+  let X := Roots → InfiniteAdeles K
+  let Y := Roots → FiniteAdeles K
+  let U := liftFamily σ hA hσ
+  let P (j : Fin m) (x : X) := H ν (B∞ a b x).val * f ((B∞ a b x).val * t j)
+  let Q (j : Fin m) (y : Y) := H ν (Bf a b y) * q (Bf a b y) j
+  let e := adeleCoordinatesSplit K Roots
+  have he : MeasurePreserving e μa (c ^ Fintype.card Roots • Measure.prod μα μf) :=
+    ⟨e.measurable, map_adeleCoordinatesSplit_eq_smul_prod μ μArch μFin hSplit⟩
+  let F := borelIntertwiningIntegrand U w (flatBorelFamily p f ν) (D.coverMap b)
+  have hF : (fun z : X × Y => F (e.symm z)) = fun z => ∑ j, P j z.1 * Q j z.2 := by
+    funext z
+    have hz : e.symm z = fun i => (z.1 i, z.2 i) :=
+      funext (adeleCoordinatesSplit_symm_apply z.1 z.2)
+    rw [hz]
+    exact kpIntertwiningKernel_flat_split D hA w hOpen hπ σ hσ f t q hExp a b ha ν z.1 z.2
+  change (∫ z, F z ∂μa) = (c ^ Fintype.card Roots : ℝ≥0) •
+    ∑ j, (∫ x, P j x ∂μα) * ∫ y, Q j y ∂μf
+  rw [← he.symm.integral_comp' F, integral_smul_nnreal_measure, hF,
+    integral_finsetSum _ (fun j _ => (hP j).mul_prod (hQ j))]
+  exact congrArg (fun z : ℂ => (c ^ Fintype.card Roots : ℝ≥0) • z)
+    (Finset.sum_congr rfl fun j _ => integral_prod_mul (P j) (Q j))
+
+/-- The finite integral of a coefficient recovered from fixed test sections. -/
+def kpFixedLevelFiniteCoefficientIntegral (a b : D.RestrictedLocalCovers) {m : ℕ}
+    (d : Fin m → kpPureArchimedeanSubgroup D) (test : Fin m → E → ℂ)
+    (C : Matrix (Fin m) (Fin m) ℂ) (j : Fin m) (ν : Fin r → ℂ) : ℂ :=
+  ∫ y, H ν (Bf a b y) * kpFixedLevelFiniteSliceCoefficients D d test C (Bf a b y) j ∂μf
+
+/-- A fixed-level expansion gives the same finite coefficient integrals for every input
+section of the given level and inducing character. The archimedean and finite weights
+bound the slices of the input and the slices of the test sections, respectively. -/
+theorem kpBorelIntertwiningIntegral_eq_sum_fixedLevelProfiles
+    (σ : RationalGL K r →* E) (hσ : ∀ γ, p (σ γ) = AdelicGL.rational K r γ)
+    (a b : D.RestrictedLocalCovers)
+    (ha : D.coverMap a = (σ (GroupScheme.GeneralLinear.permGL K w))⁻¹)
+    {c : ℝ≥0} (hSplit : μ.map (adeleCoordinateSplit K) = c • μArch.prod μFin)
+    {m : ℕ} {f : E → ℂ} (hf : Continuous f) {l : Fin r → ℝ}
+    (hbound : HasKPEisensteinSphericalBound D l f) (t : Fin m → E)
+    (d : Fin m → kpPureArchimedeanSubgroup D) (test : Fin m → E → ℂ)
+    (htest : ∀ i, Continuous (test i) ∧ HasKPEisensteinSphericalBound D l (test i))
+    (C : Matrix (Fin m) (Fin m) ℂ)
+    (hExp : ∀ e : E, AdelicGL.infinite K r (p e) = 1 → ∀ u : kpPureArchimedeanSubgroup D,
+      f (u.val * e) = ∑ j, kpFixedLevelFiniteSliceCoefficients D d test C e j * f (u.val * t j))
+    (ν : Fin r → ℂ)
+    (hWArch : Integrable (fun x => W (fun i => l i + (ν i).re) (B∞ a b x).val) μα)
+    (hWFin : Integrable (fun y => W (fun i => l i + (ν i).re) (Bf a b y)) μf) :
+    borelIntertwiningIntegral (liftFamily σ hA hσ) μ w (flatBorelFamily p f ν) (D.coverMap b) =
+      (c ^ Fintype.card Roots : ℝ≥0) • ∑ j,
+        kpArchimedeanProfileIntegral D hA w μArch a b f (t j) ν *
+          kpFixedLevelFiniteCoefficientIntegral D hA w μFin a b d test C j ν := by
+  apply kpBorelIntertwiningIntegral_eq_sum_profiles_of_integrable D hOpen hπ hA w μ μArch μFin
+    σ hσ a b ha hSplit f t (kpFixedLevelFiniteSliceCoefficients D d test C) hExp ν
+  · intro j
+    exact integrable_kpHeight_mul_rightTranslate D hOpen hπ
+      (continuous_kpArchimedeanIntertwiningArgument D hA w hOpen hπ σ hσ a b) hf hbound ν (t j) hWArch
+  · intro j
+    have heq (y : Roots → FiniteAdeles K) :
+        H ν (Bf a b y) * kpFixedLevelFiniteSliceCoefficients D d test C (Bf a b y) j =
+          ∑ i, C j i * (H ν (Bf a b y) * test i (Bf a b y * (d i).val)) := by
+      have hcomm (i : Fin m) : (d i).val * Bf a b y = Bf a b y * (d i).val :=
+        (kpCommute_archimedean_finite D _ _ (d i).property
+          (infinite_projection_kpFiniteIntertwiningArgument D hA w a b y)).eq
+      simp only [kpFixedLevelFiniteSliceCoefficients, Finset.mul_sum, hcomm]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [funext heq]
+    exact integrable_finsetSum _ fun i _ =>
+      (integrable_kpHeight_mul_rightTranslate D hOpen hπ
+        (continuous_kpFiniteIntertwiningArgument D hA w hOpen hπ σ hσ a b)
+        (htest i).1 (htest i).2 ν (d i).val hWFin).const_mul _
+
 /-- The flat intertwining integral in the dominant chamber is a finite sum of
 products of archimedean profile integrals and finite coefficient integrals. -/
 theorem kpBorelIntertwiningIntegral_eq_sum_separated [NeZero μArch] [NeZero μFin]
@@ -235,7 +340,6 @@ theorem kpBorelIntertwiningIntegral_eq_sum_separated [NeZero μArch] [NeZero μF
         kpFiniteCoefficientIntegral D hA w μFin a b f t d j ν := by
   let X := Roots → InfiniteAdeles K
   let Y := Roots → FiniteAdeles K
-  let U := liftFamily σ hA hσ
   let P (j : Fin m) (x : X) := H ν (B∞ a b x).val * f ((B∞ a b x).val * t j)
   let Q (j : Fin m) (y : Y) := H ν (Bf a b y) * kpFiniteSliceCoefficients D f t d (Bf a b y) j
   obtain ⟨hWArch, hWFin⟩ := integrable_kpIntertwiningSeparatedWeights D hOpen hπ hA w
@@ -258,21 +362,7 @@ theorem kpBorelIntertwiningIntegral_eq_sum_separated [NeZero μArch] [NeZero μF
       (integrable_kpHeight_mul_rightTranslate D hOpen hπ
         (continuous_kpFiniteIntertwiningArgument D hA w hOpen hπ σ hσ a b)
         hf hbound ν (d i).val hWFin).const_mul _
-  let e := adeleCoordinatesSplit K Roots
-  have he : MeasurePreserving e μa (c ^ Fintype.card Roots • Measure.prod μα μf) :=
-    ⟨e.measurable, map_adeleCoordinatesSplit_eq_smul_prod μ μArch μFin hSplit⟩
-  let F := borelIntertwiningIntegrand U w (flatBorelFamily p f ν) (D.coverMap b)
-  have hF : (fun z : X × Y => F (e.symm z)) = fun z => ∑ j, P j z.1 * Q j z.2 := by
-    funext z
-    have hz : e.symm z = fun i => (z.1 i, z.2 i) :=
-      funext (adeleCoordinatesSplit_symm_apply z.1 z.2)
-    rw [hz]
-    exact kpIntertwiningKernel_flat_split D hA w hOpen hπ σ hσ f t _ hExp a b ha ν z.1 z.2
-  change (∫ z, F z ∂μa) = (c ^ Fintype.card Roots : ℝ≥0) •
-    ∑ j, (∫ x, P j x ∂μα) * ∫ y, Q j y ∂μf
-  rw [← he.symm.integral_comp' F, integral_smul_nnreal_measure, hF,
-    integral_finsetSum _ (fun j _ => (hP j).mul_prod (hQ j))]
-  simp_rw [integral_prod_mul]
-  rfl
+  exact kpBorelIntertwiningIntegral_eq_sum_profiles_of_integrable D hOpen hπ hA w μ μArch μFin
+    σ hσ a b ha hSplit f t (kpFiniteSliceCoefficients D f t d) hExp ν hP hQ
 
 end Langlands.KazhdanPatterson

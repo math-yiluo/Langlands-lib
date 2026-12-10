@@ -1,0 +1,9 @@
+# Matrix coordinates for the multiplier-one Lie algebra
+
+The module uses `harrisAmbientMatrices` from `HarrisIdentityComponentData` and the complexification of the signature-skew matrix space from `HarrisNormOneTemperedComplexification`. Write \(S^\circ\) for the real reductive group obtained by taking the zero group of the identity component of the Harris similitude group.
+
+The second coordinate of an ambient exponential is the real exponential of the second coordinate. The proof maps the Banach algebra exponential by the second projection. The Lie algebra of \(S^\circ\) is therefore the subspace of the similitude Lie algebra with second coordinate zero. In one direction the exponential at time one has multiplier one, and injectivity of the real exponential gives the zero coordinate. In the other direction the exponential at every real time lies in the identity component and has multiplier one.
+
+`mem_harrisLie_matrices_iff` transports this Lie algebra description through the splitting. At each real place the signature adjoint of the matrix is its negative. The real chart `harrisIdentityComponentRealLieEquiv` sends a Lie algebra element to that tuple. Its inverse takes the real splitting inverse on the tuple and sets the second coordinate to zero. The ambient adjoint `dagger` acts by conjugate transpose on the matrix blocks and preserves the second coordinate. The group Cartan involution has differential \(X \mapsto -X^\dagger\) on the Lie algebra.
+
+`harrisIdentityComponentComplexLieEquiv` extends the real chart to a complex Lie equivalence with the product of full matrix algebras with commutator bracket. The proof checks the bracket on pure tensors using multiplicativity of the ambient matrix homomorphism, then extends by additivity in both arguments. The real and complex adjoint actions are conjugation by the matrix tuple of the group element. The complex action follows by tensor induction from conjugation in the real ambient algebra.

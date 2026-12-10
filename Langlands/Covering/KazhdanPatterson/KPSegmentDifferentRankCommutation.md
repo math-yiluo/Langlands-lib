@@ -1,10 +1,11 @@
 # Commutation of segments whose bases have different ranks
 
-Kaplan, Lapid and Zou, Proposition 7.4 (printed p. 1083), says that for unlinked cuspidal
-segments `Δ₁`, `Δ₂` the products `Z(Δ₁) × Z(Δ₂)` and `Z(Δ₂) × Z(Δ₁)` are irreducible and
-isomorphic. Their proof follows Lapid and Mínguez, Appendix A, Lemma A.7. Two segments whose bases
-`ρ₁`, `ρ₂` are representations of covers of `GL_{d₁}(F)` and `GL_{d₂}(F)` with `d₁ ≠ d₂` lie on
-different cuspidal lines and are never linked. This module proves the commutation in that case.
+Kaplan, Lapid and Zou, Proposition 7.4 (p. 1083), gives the irreducibility of the products of
+segment socles when the segments are not weakly linked. Proposition 5.2(5) (p. 1069) gives
+the isomorphism of the two product orders once one order is irreducible. Two segments with
+cuspidal bases on covers of `GL_{d₁}(F)` and `GL_{d₂}(F)` with `d₁ ≠ d₂` are never weakly
+linked. This module proves the commutation in that case using the length induction of
+Lapid and Mínguez, Appendix A, Lemma A.7.
 
 The induction is on the sum of the lengths, peeling off the first member of a segment of length
 at least two. The peeling step of the module `KPSegmentPeelStep`

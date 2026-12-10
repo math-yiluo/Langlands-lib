@@ -1,0 +1,7 @@
+# Lie action in the compact-centre product
+
+The connected centre is contained in the compact Cartan when the full centre is. `restrictCartanCharacterToCentre` restricts the Cartan character by this inclusion. Central exponentiation is surjective, so equality of Cartan character differentials on the Lie centre implies equality of their restrictions.
+
+The derived inclusion commutes with the exponential map, which makes the difference quotients in derived directions agree in the common Hilbert space. Complex linearity extends the intertwining to the complexified derived Lie algebra. For the central directions, the parametrization input supplies the hypothesis that the connected centre acts by the restriction of the given Cartan character `ξ`, whose differential is `ν`. The orbit of `v` at `exp(tX)` is then `exp(tν(X))v`, and its derivative gives the scalar Lie action. The positive roots pull back from the derived Cartan, so their half sum vanishes on the centre. When the character differential is `lam − ρ`, the scalar on the complementary summand is `centralCartanForm lam`. Adding the derived and central derivatives gives the Cartan action under `harishChandraSpaceEquiv`.
+
+The Lie algebra comparison implements the representation restriction in Borel–Wallach (2000), II.5.1 and the proof of II.5.4, printed pp. 40–41, using derivatives along one-parameter subgroups as in Knapp (1986), (3.8b), printed p. 52.

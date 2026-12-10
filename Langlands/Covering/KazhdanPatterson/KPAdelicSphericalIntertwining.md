@@ -1,0 +1,5 @@
+# The adelic spherical intertwining integral
+
+`KPAdelicSphericalIntertwiningStatement` states that the Borel intertwining integral of the spherical weight of exponent \(\lambda+\rho\) on the adelic linear group is its value at the identity times the spherical weight of exponent \(w\lambda+\rho\). The root coordinates carry the product of the covolume-one additive adelic Haar measure. The equality uses Bochner integrals with their usual total convention.
+
+The proof uses Iwasawa decomposition to write the group argument as an upper unitriangular element, a diagonal and an element of the standard compact subgroup. The input weight is right invariant under the standard compact and left invariant under the upper unitriangular subgroup. Its integral inherits both invariances from the coordinate integral and `borelIntertwiningIntegral_lift_mul`. For the diagonal, `borelIntertwiningIntegral_diagonal_mul` supplies the Jacobian on the inversion coordinates. Reindexing the exponent by the Weyl permutation and applying `prod_rpow_borelRho_comp_perm_mul` incorporates the Jacobian into the half-modulus.

@@ -5,12 +5,16 @@ chart. For positive radius $s$ and $-\pi<\theta<\pi$, `HasPolarAmplitude` expres
 kernel as $(1+s^2)^{-u-1} B((1+s^2)^{-1/2},\theta)$. The angular average uses Lebesgue
 measure on $(-\pi,\pi)$ without a normalization factor.
 
-For a continuous kernel and a continuous amplitude satisfying `HasPolarAmplitude`,
+For an almost everywhere strongly measurable kernel and a continuous amplitude
+satisfying `HasPolarAmplitude`,
 the kernel is integrable when $\operatorname{Re}u>0$. The proof bounds the amplitude on
-$[0,1]\times[-\pi,\pi]$ and uses the zeroth moment from `ComplexRankOneMoments`. For a
-continuous integrable kernel satisfying the polar identity, the polar Jacobian and
-Fubini reduce its integral to the radial formula in `ComplexRadialMellin`. This gives
-the Mellin transform of the angular average at $2u$.
+$[0,1]\times[-\pi,\pi]$ and uses the zeroth moment from `ComplexRankOneMoments`.
+For an integrable kernel satisfying the polar identity, the polar Jacobian and
+Fubini reduce its integral to the radial formula in `ComplexRadialMellin` when
+the Jacobian-weighted pullback is almost everywhere strongly measurable on the
+polar target. This gives the Mellin transform of the angular average at $2u$.
+Continuity of the amplitude supplies the pullback measurability because the
+polar identity identifies it on the target with a continuous function.
 
 Continuity of the amplitude gives continuity of the average. Smoothness of the
 amplitude on $(-1,1)\times\mathbb R$ permits differentiation under the angular integral

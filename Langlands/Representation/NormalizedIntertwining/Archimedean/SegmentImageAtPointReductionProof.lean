@@ -3,6 +3,7 @@ import Langlands.Representation.NormalizedIntertwining.Archimedean.RefinedSegmen
 import Langlands.Representation.NormalizedIntertwining.Archimedean.SegmentRefinementAlignment
 import Langlands.Representation.NormalizedIntertwining.Archimedean.RefinedRangeSquare
 import Langlands.Representation.NormalizedIntertwining.Archimedean.NormalizedRestrictionValue
+import Langlands.Representation.NormalizedIntertwining.Archimedean.SegmentImageAtPointLengthAdditive
 
 /-! # Proof of the reduction for the archimedean segment image inclusion -/
 
@@ -108,11 +109,13 @@ private theorem refinementRangeSquare_permuted {N : ℕ} {B E : BlockShape N}
   h
 
 set_option maxHeartbeats 4200000 in
-/-- The normalized cocycle and the three refinement squares transfer the refined
+/-- Length-additive composition and the three refinement squares transfer the refined
 comparison to the values of the restricted coarse arrows. -/
 private theorem restricted_image_le_of_refined {N : ℕ} {B E : BlockShape N}
-    {π : Blocks F B} {D : Blocks F E} {a : Fˣ} (hC : NormalizedCocycleFor F S)
+    {π : Blocks F B} {D : Blocks F E} {a : Fˣ} (hC : LengthAdditiveNormalizedCocycleFor F S)
     (hπ : ∀ i, (π i).IsIrreducibleAdmissible) (σ τ : Equiv.Perm (Fin B.length))
+    (hlen : permutationInversionCount B.length (τ * σ) =
+      permutationInversionCount B.length τ + permutationInversionCount B.length σ)
     (ξ W : Equiv.Perm (Fin E.length)) {κ : Type} [Fintype κ]
     (θ : (κ → ℂ) → Fin B.length → ℂ) (hθ : Differentiable ℂ θ) (x : κ → ℂ)
     (t : Fin E.length → ℂ) (hreg : RegularRangeComparison S a D t ξ W) :
@@ -137,14 +140,21 @@ private theorem restricted_image_le_of_refined {N : ℕ} {B E : BlockShape N}
   have hπ₂ (i : Fin B₂.length) : (π₂ i).IsIrreducibleAdmissible := hπ (σ⁻¹ i)
   have hθ₂ : Differentiable ℂ θ₂ :=
     differentiable_pi.2 fun _ => (differentiable_pi.1 hθ) _
+  have hidentity (u : Equiv.Perm (Fin B.length)) :
+      permutationInversionCount B.length (1 * u) =
+        permutationInversionCount B.length 1 + permutationInversionCount B.length u := by
+    rw [one_mul, permutationInversionCount_one, zero_add]
   have hN₂ : IsNormalizedValue S a (B := B₂) τ π₂ (θ₂ x) A₂ :=
-    isNormalizedValue_of_restricted (B := B₂) (π := π₂) (a := a) (σ := τ) hC hπ₂
+    isNormalizedValue_of_restricted_of_identity_cocycle (B := B₂) (π := π₂) (a := a) (σ := τ)
+      (hC a N B₂ π₂ hπ₂ τ 1 (hidentity τ))
       hθ₂ x h₂ hs₂.1
   have hN₃ : IsNormalizedValue S a (B := B) (τ * σ) π (θ x) A₃ :=
-    isNormalizedValue_of_restricted (B := B) (π := π) (a := a) (σ := τ * σ) hC hπ
+    isNormalizedValue_of_restricted_of_identity_cocycle (B := B) (π := π) (a := a) (σ := τ * σ)
+      (hC a N B π hπ (τ * σ) 1 (hidentity (τ * σ)))
       hθ x h₃ hs₃.1
   obtain ⟨P₁, hP₁, hr₁⟩ := hs₁.1
-  have hcomp := normalizedValue_comp (B := B) (π := π) (a := a) hC hπ σ τ (θ x)
+  have hcomp := normalizedValue_compAt (B := B) (π := π) (a := a)
+    (hC a N B π hπ σ τ hlen) (θ x)
     (A := P₁.value (θ x)) (D := A₂) (E := A₃) ⟨P₁, hP₁, hr₁, rfl⟩ hN₂ hN₃
   have hcoarse : LinearMap.range A₃.1 ≤ LinearMap.range A₂.1 := by
     rw [hcomp]
@@ -160,13 +170,15 @@ private theorem restricted_image_le_of_refined {N : ℕ} {B E : BlockShape N}
     hadm A₂ A₃ T₂ T₃ b₂.1 b₃ hcoarse hrange₂ hrange₃ hFlat g
 
 set_option maxHeartbeats 4200000 in
-/-- The refinement argument for MW §I.11 (ii) in either archimedean field. -/
-theorem segmentImageAtPointFor_of_inputs (hS : ∀ x, S.IsDiscrete x → S.exponentRe x = 0)
-    (hC : NormalizedCocycleFor F S) (hT : TemperedHolomorphyOnClosedCone S)
+/-- The coarse composition is length-additive and the refined compositions are
+on discrete series blocks. These two forms of the cocycle suffice for MW §I.11 (ii). -/
+theorem segmentImageAtPointFor_of_cocycle_inputs (hS : ∀ x, S.IsDiscrete x → S.exponentRe x = 0)
+    (hC : LengthAdditiveNormalizedCocycleFor F S) (hDC : DiscreteSeriesNormalizedCocycleFor F S)
+    (hT : TemperedHolomorphyOnClosedCone S)
     (hDh : DiscreteSeriesHolomorphyFor F S) (hD : DiscreteSeriesSegmentDiagramAtPointFor F S)
     (hE : SegmentQuotientExistenceFor F S) (hR : RefinedIntertwiningAtPointFor F S) :
     SegmentImageAtPointFor F S := by
-  intro a m n k π hπ ε _ hprod w' s
+  intro a m n k π hπ ε hε hprod w' s
   dsimp only
   intro ha hc
   classical
@@ -194,7 +206,12 @@ theorem segmentImageAtPointFor_of_inputs (hS : ∀ x, S.IsDiscrete x → S.expon
   have hap : ∀ i j : Fin E.length, i < j → -1 < (t i - t j).re :=
     copyParameter_gap k v s p ε hv ha
   have hreg : RegularRangeComparison S a D t ξ W :=
-    refinedImageAtPoint k δ v s hS hC hT hDh hD hE a hδ p ε hv hc hap
+    refinedImageAtPoint_of_discreteSeriesCocycle k δ v s hS hDC hT hDh hD hE a hδ p ε hv hc hap
+  have hlen := segmentReversal_mul_length_of_parameter_gap k s w' hε (by
+    intro i j hij
+    have hg := ha i j hij
+    change -ε < (segmentParameter k s ((w'⁻¹)⁻¹ i) - segmentParameter k s ((w'⁻¹)⁻¹ j)).re at hg
+    simpa only [inv_inv] using hg)
   obtain ⟨hξ, hWξ, hW⟩ := lifted_segment_permutations k (C := C) w'
   have halign := permuted_copyData_heq k δ v s p w' ξ hξ
   have hs₁ := segment_refinement_range_square k v s hR a π δ hπ₀ hδ₀ hpres p w'
@@ -209,9 +226,18 @@ theorem segmentImageAtPointFor_of_inputs (hS : ∀ x, S.IsDiscrete x → S.expon
     simp only [lam', permutedParameter, segmentParameter]
     fun_prop
   exact restricted_image_le_of_refined (B := permutedShape B₀ p) (E := E) (π := π') (D := D) (a := a)
-    hC (fun i => hπ₀ ((segmentPosition k).symm (p⁻¹ i)).1) w' w ξ W lam' hlam' s t hreg hs₁
+    hC (fun i => hπ₀ ((segmentPosition k).symm (p⁻¹ i)).1) w' w hlen ξ W lam' hlam' s t hreg hs₁
     (refinementRangeSquare_permuted (B := B₀) (π := π₀) (D := D₂)
       (segmentParameter k s) t₂ p w' w W hs₂) hs₃
+
+/-- The refinement argument for MW §I.11 (ii) from the full normalized cocycle. -/
+theorem segmentImageAtPointFor_of_inputs (hS : ∀ x, S.IsDiscrete x → S.exponentRe x = 0)
+    (hC : NormalizedCocycleFor F S) (hT : TemperedHolomorphyOnClosedCone S)
+    (hDh : DiscreteSeriesHolomorphyFor F S) (hD : DiscreteSeriesSegmentDiagramAtPointFor F S)
+    (hE : SegmentQuotientExistenceFor F S) (hR : RefinedIntertwiningAtPointFor F S) :
+    SegmentImageAtPointFor F S :=
+  segmentImageAtPointFor_of_cocycle_inputs hS (fun a N B π hπ σ τ _ => hC a N B π hπ σ τ)
+    (fun a N B π hπ => hC a N B π (fun i => (hπ i).1)) hT hDh hD hE hR
 
 /-- The archimedean point image inclusion follows from the six inputs of the
 refinement argument. -/

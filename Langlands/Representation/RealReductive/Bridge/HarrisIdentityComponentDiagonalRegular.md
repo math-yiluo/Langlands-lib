@@ -1,0 +1,5 @@
+# Regular diagonal points of the multiplier-one Harris group
+
+The Weyl discriminant uses the first characteristic coefficient of \(\operatorname{Ad}(g)-1\) that is nonzero somewhere on the identity component. Extend the real adjoint action to the complex numbers and transport it by the Harris matrix chart. It acts by conjugation by the matrix tuple \(P(g)\). The generalized \(1\)-eigenspace of that conjugation equals the generalized \(0\)-eigenspace of the commutator with \(P(g)\), since conjugation minus the identity is the commutator followed by an invertible, commuting right multiplication.
+
+Thus the trailing degree of the characteristic polynomial of \(\operatorname{Ad}(g)-1\) is the sum of the zero multiplicities of the block commutators. The rank of the product of matrix algebras gives the lower bound \(\sum_\tau n\) at every point. If each block is diagonal with distinct entries, its commutator has zero multiplicity exactly \(n\). This exhibits a nonzero coefficient at the lower bound. The multiplier-one group is connected, so that coefficient is the Weyl discriminant. This proves `harrisIdentityComponent_isRegular_of_diagonal`.

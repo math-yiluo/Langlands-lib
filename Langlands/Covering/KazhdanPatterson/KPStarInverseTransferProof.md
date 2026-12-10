@@ -43,6 +43,30 @@ support. The product formula identifies the slice of its adelic transfer with
 the torus transfer of the slice. Evaluating the torus identities at \(t=1\)
 gives the claimed formulas at \(g\).
 
+## A common finite inverse sum
+
+`KPSectionAverageUniformInverseStatement` treats any family of functions with
+the same left inducing law on \(S\) and a common finite level on the ambient
+topological group. It assumes the torus datum, an invariant probability measure on
+\(H/(S\cap H)\) with its compact quotient topology and Borel sets, and a
+homomorphism \(R\) into \(S\) whose image generates \(S\) together with \(P\).
+The inducing character and the half-modulus must be trivial on the image of
+\(R\). At each point \(g\), the inverse is a sum of the section averages at
+rational translates of \(g\), with a single finite set of cosets of
+\(R^{-1}(H)\) covering the support for every family member.
+
+`kpSectionAverageUniformInverse` uses the common finite level of the torus
+slices at \(g\) and obtains their continuity from the inducing law on the central
+subgroup \(P\). The torus averages inherit the common level and all transform
+under \(H\) by the same character. The uniform support bound
+`IsKPTorusStoneVonNeumannDatum.exists_finset_of_rightInvariant` puts their support
+in finitely many left \(H\)-cosets. The rational cosets inject into the left
+\(H\)-cosets of \(T\), so only a common finite set occurs in the inverse.
+The torus inversion and the trivial half-modulus on \(R\) give the asserted
+finite section sum. The uniformity follows from this finite-level argument
+applied to the inverse sum of Kazhdan and Patterson (*Metaplectic forms*,
+1984, §II.1, p. 109).
+
 ## Source
 
 D. A. Kazhdan and S. J. Patterson, *Metaplectic forms*, Publ. Math. IHÉS 59

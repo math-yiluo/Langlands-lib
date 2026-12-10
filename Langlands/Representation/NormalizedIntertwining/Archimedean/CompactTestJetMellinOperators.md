@@ -22,8 +22,10 @@ holomorphy on \(\operatorname{Re}(2u)>-(N+1)\). On
 \(\operatorname{Re}u>0\), a real kernel related to the jet by
 `HasCotangentAmplitude` is integrable. Applying the operator to that jet
 gives the integral multiplied by \(\prod_{j=0}^N(u+j)\). The corresponding
-complex claim applies to a continuous kernel related to the jet by
-`HasPolarAmplitude`, with denominator \(\prod_{j=0}^N(2u+j)\).
+complex claim applies to an almost everywhere strongly measurable kernel
+related to the jet by `HasPolarAmplitude`, with denominator
+\(\prod_{j=0}^N(2u+j)\). The continuous-kernel specification follows by
+strong measurability of continuous functions.
 Evaluation at a fixed jet is continuous linear in the operator and
 commutes with the integrals in both formulas.
 

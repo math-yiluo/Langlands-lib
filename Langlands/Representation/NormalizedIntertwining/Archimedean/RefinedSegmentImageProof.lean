@@ -1,4 +1,5 @@
 import Langlands.Representation.NormalizedIntertwining.Archimedean.RefinedDiscreteImageAtPoint
+import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesPointQuotientImage
 import Langlands.Representation.NormalizedIntertwining.Archimedean.TemperedNonvanishingReduction
 
 /-! # The image comparison for the flattened segment operators -/
@@ -53,8 +54,8 @@ variable {N : ℕ} {B : BlockShape N} {D : Blocks F B} {a : Fˣ} (s : Fin B.leng
 set_option maxHeartbeats 12000000 in
 /-- At a regular point the two factorizations through the same last arrow transfer
 the grouped range inclusion to the two normalized operators on the copy order. -/
-private theorem range_le_of_grouped_composition (hcoc : NormalizedCocycleFor F S)
-    (hD : ∀ i, (D i).IsIrreducibleAdmissible) :
+private theorem range_le_of_grouped_composition (hcoc : DiscreteSeriesNormalizedCocycleFor F S)
+    (hD : ∀ i, (D i).IsIrreducibleAdmissible ∧ ∃ x : ℝ, IsDiscreteSeriesBlock S (D i) x) :
     let ν := V * ξ
     let D₂ := permutedBlocks ξ D
     let s₂ := permutedParameter (B := B) ξ s
@@ -84,13 +85,15 @@ private theorem range_le_of_grouped_composition (hcoc : NormalizedCocycleFor F S
   have hAW : IsNormalizedValue S a (B := permutedShape B ξ) (R * V) D₂ s₂ AW := ⟨PW, hPW, hPWr, rfl⟩
   have hAQ : IsNormalizedValue S a (R * ν) D s AQ := ⟨PQ, hPQ, hPQr, rfl⟩
   have hAT : IsNormalizedValue S a (B := permutedShape B (R * ν)) T Du su AT := ⟨PT, hPT, hPTr, rfl⟩
-  have hD₂ (j : Fin B.length) : (D₂ j).IsIrreducibleAdmissible := hD (ξ⁻¹ j)
-  have hW := normalizedValue_comp (B := permutedShape B ξ) (π := D₂) (a := a)
-    hcoc hD₂ V R s₂ (A := AV) (D := AR) (E := AW) hAV hAR hAW
-  have hleft := normalizedValue_comp (B := permutedShape B ξ) (π := D₂) (a := a)
-    hcoc hD₂ (R * V) T s₂ (A := AW) (D := AT) (E := A₂) hAW hAT h₂
-  have hright := normalizedValue_comp (B := B) (π := D) (a := a)
-    hcoc hD (R * ν) T s (A := AQ) (D := AT) (E := A₃) hAQ hAT h₃
+  have hD₂ (j : Fin B.length) :
+      (D₂ j).IsIrreducibleAdmissible ∧ ∃ x : ℝ, IsDiscreteSeriesBlock S (D₂ j) x := hD (ξ⁻¹ j)
+  have hW := normalizedValue_compAt (B := permutedShape B ξ) (π := D₂) (a := a)
+    (hcoc a N (permutedShape B ξ) D₂ hD₂ V R) s₂ (A := AV) (D := AR) (E := AW) hAV hAR hAW
+  have hleft := normalizedValue_compAt (B := permutedShape B ξ) (π := D₂) (a := a)
+    (hcoc a N (permutedShape B ξ) D₂ hD₂ (R * V) T) s₂
+    (A := AW) (D := AT) (E := A₂) hAW hAT h₂
+  have hright := normalizedValue_compAt (B := B) (π := D) (a := a)
+    (hcoc a N B D hD (R * ν) T) s (A := AQ) (D := AT) (E := A₃) hAQ hAT h₃
   intro y hy
   obtain ⟨g, rfl⟩ := hy
   have hmem : AR.1 (AV.1 g) ∈ LinearMap.range AQ.1 := hgroup AR AQ hAR hAQ ⟨AV.1 g, rfl⟩
@@ -102,7 +105,7 @@ private theorem range_le_of_grouped_composition (hcoc : NormalizedCocycleFor F S
 set_option maxHeartbeats 8500000 in
 /-- The cocycle and the three inversion bounds suffice once the grouped reversal
 image is known and the initial parameters satisfy the discrete-series gap. -/
-private theorem refined_range_of_regrouping (hcoc : NormalizedCocycleFor F S)
+private theorem refined_range_of_regrouping (hcoc : DiscreteSeriesNormalizedCocycleFor F S)
     (hT : TemperedHolomorphyOnClosedCone S) (hDhol : DiscreteSeriesHolomorphyFor F S)
     (hd : ∀ j, (D j).IsIrreducibleAdmissible ∧ ∃ x : ℝ, IsDiscreteSeriesBlock S (D j) x)
     (htemp : ∀ j, IsTemperedBlock S (D j)) (ν : Equiv.Perm (Fin B.length)) (hν : V * ξ = ν)
@@ -144,7 +147,7 @@ private theorem refined_range_of_regrouping (hcoc : NormalizedCocycleFor F S)
   have h₂ : IsNormalizedValue S a (B := permutedShape B ξ) W Dr tr A₂ := ⟨P₂, hP₂, hP₂r, rfl⟩
   have h₃ : IsNormalizedValue S a (B := B) (W * ξ) D s A₃ := ⟨P₃, hP₃, hP₃r, rfl⟩
   exact ⟨A₂, A₃, h₂, h₃, range_le_of_grouped_composition (B := B) (D := D) (a := a)
-    s ξ V R T hcoc (fun j => (hd j).1) hVhol hRhol hRVhol hIr hThol hGroup A₂ A₃ h₂ h₃⟩
+    s ξ V R T hcoc hd hVhol hRhol hRVhol hIr hThol hGroup A₂ A₃ h₂ h₃⟩
 
 end Composition
 
@@ -156,8 +159,8 @@ variable {m : ℕ} {n : Fin m → ℕ} (k : Fin m → ℕ) {C : ∀ i, BlockShap
 set_option maxHeartbeats 2500000 in
 /-- For the flattened data satisfying the refined bounds, both arrows are regular,
 and the image of the reversal in copy order lies in the image of the full operator. -/
-theorem refinedImageAtPoint (hS : ∀ x, S.IsDiscrete x → S.exponentRe x = 0)
-    (hcoc : NormalizedCocycleFor F S) (hT : TemperedHolomorphyOnClosedCone S)
+theorem refinedImageAtPoint_of_discreteSeriesCocycle (hS : ∀ x, S.IsDiscrete x → S.exponentRe x = 0)
+    (hcoc : DiscreteSeriesNormalizedCocycleFor F S) (hT : TemperedHolomorphyOnClosedCone S)
     (hDhol : DiscreteSeriesHolomorphyFor F S) (hD : DiscreteSeriesSegmentDiagramAtPointFor F S)
     (hE : SegmentQuotientExistenceFor F S) (a : Fˣ)
     (hδ : ∀ i l, (δ i l).IsIrreducibleAdmissible ∧ ∃ x : ℝ, IsDiscreteSeriesBlock S (δ i l) x)
@@ -187,6 +190,27 @@ theorem refinedImageAtPoint (hS : ∀ x, S.IsDiscrete x → S.exponentRe x = 0)
   have h := refined_range_of_regrouping (B := E) (D := D) (a := a) t ξ V R T
     hcoc hT hDhol hd htemp ν hν ha hVb hRb hTb hGroup
   exact h
+
+/-- The refined comparison obtained from the cocycle on all irreducible admissible blocks. -/
+theorem refinedImageAtPoint (hS : ∀ x, S.IsDiscrete x → S.exponentRe x = 0)
+    (hcoc : NormalizedCocycleFor F S) (hT : TemperedHolomorphyOnClosedCone S)
+    (hDhol : DiscreteSeriesHolomorphyFor F S) (hD : DiscreteSeriesSegmentDiagramAtPointFor F S)
+    (hE : SegmentQuotientExistenceFor F S) (a : Fˣ)
+    (hδ : ∀ i l, (δ i l).IsIrreducibleAdmissible ∧ ∃ x : ℝ, IsDiscreteSeriesBlock S (δ i l) x)
+    (p : Equiv.Perm (Fin (∑ i, (k i + 1)))) (ε : ℝ)
+    (hv : ∀ i l, |v i l| < 1 / 2 ∧ ε ≤ 1 - 2 * |v i l|)
+    (hc : ∀ i j : Fin m, i < j → -ε < (s i - s j).re) :
+    let E := flatShape k C p
+    let D := copyBlocks k δ p
+    let t := copyParameter k v s p
+    let ξ := toCopies k C p
+    let ν := toGrouped k C p
+    let R := groupedReversal k C p
+    let W := (ξ * ν⁻¹) * R * (ν * ξ⁻¹)
+    (∀ i j : Fin E.length, i < j → -1 < (t i - t j).re) →
+    RegularRangeComparison S (B := E) a D t ξ W :=
+  refinedImageAtPoint_of_discreteSeriesCocycle k δ v s hS
+    (fun a N B D hD => hcoc a N B D (fun i => (hD i).1)) hT hDhol hD hE a hδ p ε hv hc
 
 end SegmentRefinement
 

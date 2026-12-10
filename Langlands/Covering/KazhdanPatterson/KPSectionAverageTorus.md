@@ -69,8 +69,10 @@ A section `f ∈ 𝓕₀(ω)` satisfies `f(m e) = ω(m) δ_B^{1/2}(m) f(e)` for 
 - `kpEisensteinSections_mul_of_mem` (theorem): let `Hs` be a subgroup of the preimage of the Borel
   subgroup containing `H̃_{n,𝔸} Z̃_𝔸`, and `χ` a character of `Hs` equal to `ω` on
   `H̃_{n,𝔸} Z̃_𝔸` and equal to `1` at the elements `σ(diag(t))`, `t` rational. Then
-  `f(s e) = χ(s) δ_B^{1/2}(s) f(e)` for `f ∈ 𝓕₀(ω)` and `s ∈ Hs ∩ H*_k H̃_{n,𝔸} Z̃_𝔸`. The proof
-  writes `s = σ(diag(t)) m` and uses that `δ_B^{1/2}(σ(diag(t))) = 1`.
+  `f(s e) = χ(s) δ_B^{1/2}(s) f(e)` for `f ∈ 𝓕₀(ω)` and `s ∈ Hs ∩ H*_k H̃_{n,𝔸} Z̃_𝔸`.
+- `kp_mul_of_mem_rationalPowerCenterSubgroup` (theorem): the preceding law holds for any
+  rational-torus invariant function with the inducing law on the power center. Write
+  `s = σ(diag(t)) m` with `t` rational and use triviality of `χ` and `δ_B^{1/2}` at `σ(diag(t))`.
 - `kpEisensteinSections_mul_of_mem_star` (theorem): the case `Hs = H̃_{*,𝔸}` with `χ = ω_*` a
   character as in `IsKPStarCharacter`.
 - `kpEisensteinSections_mul_of_mem_rational` (theorem): the case `Hs = H*_k H̃_{n,𝔸} Z̃_𝔸` with

@@ -120,14 +120,17 @@ def kpGaussFiniteHeckeLFunction (χ : HeckeCharacter K) : ℂ → ℂ :=
     principal, `ε` is injective and `ψ` is the character `e₀`, which satisfies
     `IsKPRankTwoGaussAdditiveCharacter ψ S`. In that setting
     `KPRankTwoGaussSumWellDefinedStatement` asserts the facts that make each term independent
-    of `T` and of the choice of modulus in its class. The value is then the source value when
-    the terms are summable and the finite `L`-factor is regular at `1`. -/
+    of `T` and of the choice of modulus in its class.
+    The finite `L`-factor is `L_f(1 - n, χ⁻¹)`, the factor used in the proof of
+    Theorem II.3.3 on pp. 139–140. It differs from the factor `L_f(1, χ)` printed on p. 131.
+    The value is the source value when the terms are summable and the finite `L`-factor is
+    regular at `1 - n`. -/
 def kpGaussDirichletSeries (hζ : (primitiveRoots n K).Nonempty)
     (ε : rootsOfUnity n K →* ℂˣ) (ψ : AddChar (Adeles K) Circle)
     (X : R[K, S]) (φ : KPGaussSeriesCharacter K S n)
     (T : KPGaussRepresentativeFamily ψ S n X)
     (χ : {χ : HeckeCharacter K // φ.IsHeckeExtension χ}) : ℂ :=
   (∑' c : KPGaussModulusClass K S n, kpGaussDirichletTerm hζ ε ψ X φ T c) *
-    kpGaussFiniteHeckeLFunction χ.val 1
+    kpGaussFiniteHeckeLFunction χ.val⁻¹ (1 - (n : ℂ))
 
 end Langlands.KazhdanPatterson

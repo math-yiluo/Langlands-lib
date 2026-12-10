@@ -6,9 +6,9 @@ Module `Langlands.Covering.KazhdanPatterson.KPSegmentUnlinkedInduction`.
 
 Kaplan, Lapid and Zou prove the two-segment product formulas (Proposition 7.4 of *Classification
 of irreducible representations of metaplectic covers of the general linear group over a
-non-archimedean local field*, Represent. Theory 27 (2023), p. 1083) for segments that are not
-linked by the argument of Lapid and Mínguez, Lemma A.7 (Selecta Math. 2016, Appendix A): an
-induction on the sum of the lengths of the two segments. This module carries out that induction
+non-archimedean local field*, Represent. Theory 27 (2023), p. 1083) in the absence of weak linkage
+by the length induction of Lapid and Mínguez, Lemma A.7 (Selecta Math. 2016, Appendix A).
+This module carries out that induction
 for pairs of segments of the same rank one of which is weakly contained in the other, for all
 coefficient characters at once, and combines it with the separated case to treat all pairs of the
 same rank that are not weakly linked. Two inputs are hypotheses of the theorems here: the base

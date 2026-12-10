@@ -6,6 +6,17 @@ Write \(T\) for the covered adelic torus, \(P\) for the power-center preimage, a
 
 The Weil-symbol form of Lemma II.1.1 makes \(S\) maximal abelian in \(T\). The centralizer computation for a restricted family of local maximal abelian subgroups gives the corresponding maximality of its adelic product. The commutators in \(T\) lie in the finite central image of the roots of unity, on which the prescribed character detects the identity by faithfulness of \(\varepsilon\). These algebraic facts and continuity of the factorizable character provide the character and commutation hypotheses of `IsKPTorusStoneVonNeumannDatum`.
 
+`KPAdelicStarDatumStatement` isolates the passage from these subgroup and
+character facts to the Stone–von Neumann datum. It assumes maximal abelianity
+of \(S\), centrality of \(P\), and the tame decomposition of an element
+centralizing the lifted integral torus into a power-center element times a
+lifted integral element. It also assumes the factorizable subgroup and its
+star character, a compatible rational extension, the rational-lift
+projection law, a faithful character of the finite coefficient group, and the same
+local topology hypotheses as the global comparison. The proof
+`kpAdelicStarDatum` uses the adelic centralizer identity for the factorizable
+subgroup and the coset bound `kpAdelicTorus_support` to construct the datum.
+
 The local projection and open-level hypotheses give the small subgroup property and openness of the adelic factorizable subgroup. The tame local centralizer decomposition gives the finite-coset bound for elements commuting with a finite-level neighborhood of that subgroup. Together with compactness of the tame lifted diagonal levels and the local power indices, the same decomposition gives compactness of the averaging quotient. Normalized Haar measure supplies an invariant probability measure on its Borel sets.
 
 For any invariant probability measure on the quotient, the abstract comparison applies to the two finite-level induced spaces. The quotient integrands are locally constant and integrable, and averaging commutes with right translation. The proof of injectivity uses the orthogonality of the commutator characters in the finite sums arising from local constancy. The average has nonzero image, and irreducibility of the space induced from the factorizable subgroup makes the average surjective. The resulting linear equivalence transfers irreducibility to the space induced from \(S\). Its underlying map is the integral `kpTorusAverage` from the statement.

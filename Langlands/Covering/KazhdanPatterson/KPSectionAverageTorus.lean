@@ -276,6 +276,39 @@ theorem exists_eq_mul_of_mem_kpRationalPowerCenterSubgroup {x : D.cocycle.Extens
       exact ⟨1, m, hm, by simp⟩
   exact hle hx
 
+include hσ in
+/-- The transformation law on the rational power-center subgroup follows from
+rational torus invariance and the inducing law on the power center. -/
+theorem kp_mul_of_mem_rationalPowerCenterSubgroup (ω : kpPowerCenterPreimage D c →* ℂˣ)
+    (Hs : Subgroup D.cocycle.Extension) (hc : kpPowerCenterPreimage D c ≤ Hs)
+    (hB : Hs ≤ borelPreimage (kpNumberFieldAdelicProjection D)) (χ : Hs →* ℂˣ)
+    (hχ : ∀ m : kpPowerCenterPreimage D c, χ ⟨m, hc m.2⟩ = ω m)
+    (hχσ : ∀ (t : Fin r → Kˣ) (h : Hs),
+      (h : D.cocycle.Extension) = σ (GroupScheme.GeneralLinear.diagonalMatrixUnits K t) →
+        χ h = 1)
+    {f : D.cocycle.Extension → ℂ} (hfRat : f ∈ rationalTorusInvariantFunctions σ)
+    (hf : ∀ (m : kpPowerCenterPreimage D c) e, f (m * e) =
+      (ω m : ℂ) * (borelHalfModulus (kpNumberFieldAdelicProjection D)
+        ⟨m, kpPowerCenterPreimage_le_borelPreimage D c m.2⟩ : ℂ) * f e) (s : Hs)
+    (hs : (s : D.cocycle.Extension) ∈ kpRationalPowerCenterSubgroup D c σ)
+    (e : D.cocycle.Extension) :
+    f (s * e) = kpSectionFactor (kpNumberFieldAdelicProjection D) Hs hB χ s * f e := by
+  obtain ⟨t, m, hm, hsm⟩ := exists_eq_mul_of_mem_kpRationalPowerCenterSubgroup D c σ hσ hs
+  set y := σ (GroupScheme.GeneralLinear.diagonalMatrixUnits K t)
+  have hmH : m ∈ Hs := hc hm
+  have hyH : y ∈ Hs := by
+    have : y = s * m⁻¹ := by rw [hsm, mul_inv_cancel_right]
+    rw [this]
+    exact Hs.mul_mem s.2 (Hs.inv_mem hmH)
+  have hs' : s = ⟨y, hyH⟩ * ⟨m, hmH⟩ := Subtype.ext hsm
+  rw [hs', kpSectionFactor_mul, Subgroup.coe_mul, mul_assoc]
+  rw [hfRat t (m * e), hf ⟨m, hm⟩ e]
+  have hy1 : kpSectionFactor (kpNumberFieldAdelicProjection D) Hs hB χ ⟨y, hyH⟩ = 1 := by
+    rw [kpSectionFactor_apply, hχσ t ⟨y, hyH⟩ rfl,
+      borelHalfModulus_eq_one_of_map_eq_rational _ t (hσ _)]
+    simp
+  rw [hy1, one_mul, kpSectionFactor_apply, ← hχ ⟨m, hm⟩]
+
 variable [∀ v, TopologicalSpace (D.localCocycle v).Extension]
   [∀ v, IsTopologicalGroup (D.localCocycle v).Extension]
   (hOpen : ∀ᶠ v in Filter.cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
@@ -296,22 +329,9 @@ theorem kpEisensteinSections_mul_of_mem (ω : kpPowerCenterPreimage D c →* ℂ
     {f : D.cocycle.Extension → ℂ} (hf : f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω) (s : Hs)
     (hs : (s : D.cocycle.Extension) ∈ kpRationalPowerCenterSubgroup D c σ)
     (e : D.cocycle.Extension) :
-    f (s * e) = kpSectionFactor (kpNumberFieldAdelicProjection D) Hs hB χ s * f e := by
-  obtain ⟨t, m, hm, hsm⟩ := exists_eq_mul_of_mem_kpRationalPowerCenterSubgroup D c σ hσ hs
-  set y := σ (GroupScheme.GeneralLinear.diagonalMatrixUnits K t)
-  have hmH : m ∈ Hs := hc hm
-  have hyH : y ∈ Hs := by
-    have : y = s * m⁻¹ := by rw [hsm, mul_inv_cancel_right]
-    rw [this]
-    exact Hs.mul_mem s.2 (Hs.inv_mem hmH)
-  have hs' : s = ⟨y, hyH⟩ * ⟨m, hmH⟩ := Subtype.ext hsm
-  rw [hs', kpSectionFactor_mul, Subgroup.coe_mul, mul_assoc]
-  rw [hf.2 t (m * e), hf.1.2.2.2.1 ⟨m, hm⟩ e]
-  have hy1 : kpSectionFactor (kpNumberFieldAdelicProjection D) Hs hB χ ⟨y, hyH⟩ = 1 := by
-    rw [kpSectionFactor_apply, hχσ t ⟨y, hyH⟩ rfl,
-      borelHalfModulus_eq_one_of_map_eq_rational _ t (hσ _)]
-    simp
-  rw [hy1, one_mul, kpSectionFactor_apply, ← hχ ⟨m, hm⟩]
+    f (s * e) = kpSectionFactor (kpNumberFieldAdelicProjection D) Hs hB χ s * f e :=
+  kp_mul_of_mem_rationalPowerCenterSubgroup D c σ hσ ω Hs hc hB χ hχ hχσ hf.2
+    hf.1.2.2.2.1 s hs e
 
 include hσ in
 /-- The transformation law of `f ∈ 𝓕₀(ω)` under `H̃_{*,𝔸} ∩ H*_k H̃_{n,𝔸} Z̃_𝔸`: for `ω_*` as in

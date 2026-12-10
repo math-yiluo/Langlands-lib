@@ -1,0 +1,5 @@
+# Local-global lifting of the reduced norm and multiplier
+
+Let \(E/F\) be a quadratic extension of number fields, let \(B\) be central simple over \(E\), and let \(\tau\) be a unitary involution. Given \(c\in F^\times\) and \(z\in E^\times\), `HasLocalNormMultiplierLifts` asks for a unit at every completion of \(F\) with multiplier \(c\) and reduced norm \(z\). The theorem `exists_normMultiplier_of_local` proves that this condition suffices for a unit in \(B\) with the prescribed data.
+
+The local lifts exhibit the scalar \(c\) as an involution product at every completion. The theorem `numberFieldLandherr` gives \(g\in B^\times\) with \(g\tau(g)=c\). Left multiplication by \(g_v^{-1}\) turns each local lift into a unitary element of reduced norm \(\operatorname{Nrd}(g)^{-1}z\). The lemma `relativeNorm_includeRight` identifies the evaluated reduced norm with the scalar extension of the rational one. The theorem `numberFieldUnitaryNorm` gives a unitary element \(x\) of \(B\) with this corrected norm. Multiplying \(g\) by \(x\) gives the desired similitude.

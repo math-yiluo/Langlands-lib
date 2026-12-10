@@ -7,8 +7,8 @@ import Langlands.Covering.KazhdanPatterson.KPSegmentSingletonBaseStatement
 /-! # The induction on lengths for unlinked segments
 
 Lapid and Mínguez prove their Lemma A.7 (for two segments) by induction on the sum of the
-lengths; Kaplan, Lapid and Zou use the same argument for Proposition 7.4 when the segments are
-not linked. Here the induction runs over weakly nested pairs `Δ₂ ⊆ Δ₁` of the same rank, for all
+lengths; Kaplan, Lapid and Zou use the same argument for Proposition 7.4 in the absence of weak
+linkage. Here the induction runs over weakly nested pairs `Δ₂ ⊆ Δ₁` of the same rank, for all
 coefficient characters at once. The peeling of `KPProductCalculus.segmentsCommute_of_isWeaklyContainedIn`
 reduces a nested pair to the near configurations, in which, after the offset `k`, `Δ₂ = [c, d]`
 satisfies `a ≤ c + k ≤ a + 1` and `b - 1 ≤ d + k ≤ b` inside `Δ₁ = [a, b]`. These are treated as

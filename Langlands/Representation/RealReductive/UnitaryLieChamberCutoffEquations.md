@@ -26,4 +26,6 @@ degree \(n-k\) in these variables. This uses homogeneity of the
 coefficients of the universal polynomial and the linearity of the
 substitution. The characteristic multiplier annihilates the chamber
 collision distribution, so the corresponding differential operator
-annihilates \(L_\phi\) on the positive dual cone.
+annihilates \(L_\phi\) on the positive dual cone. The same equation
+holds for any family of directions whose covectors agree with the
+entry covectors on the positive cone, where the pairing is computed.

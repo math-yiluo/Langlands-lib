@@ -37,8 +37,10 @@ private theorem continuous_complexPolarCoord_symm : Continuous Complex.polarCoor
 
 /-- A continuous polar amplitude on the compact radial and angular ranges gives an
 integrable kernel in the initial half-plane. -/
-theorem HasPolarAmplitude.integrable {f : ℂ → E} {B : ℝ × ℝ → E} {u : ℂ}
-    (h : HasPolarAmplitude f B u) (hf : Continuous f) (hB : Continuous B) (hu : 0 < u.re) :
+theorem HasPolarAmplitude.integrable_of_aestronglyMeasurable
+    {f : ℂ → E} {B : ℝ × ℝ → E} {u : ℂ}
+    (h : HasPolarAmplitude f B u) (hf : AEStronglyMeasurable f volume)
+    (hB : Continuous B) (hu : 0 < u.re) :
     Integrable f := by
   obtain ⟨C, hC⟩ := (isCompact_Icc.prod isCompact_Icc).exists_bound_of_continuousOn
     (s := Icc (0 : ℝ) 1 ×ˢ Icc (-π) π) hB.continuousOn
@@ -48,7 +50,7 @@ theorem HasPolarAmplitude.integrable {f : ℂ → E} {B : ℝ × ℝ → E} {u :
     linarith)
   have hwC := (hw.mul_const (C : ℂ)).hasFiniteIntegral
   rw [hasFiniteIntegral_iff_enorm, ← Complex.lintegral_comp_polarCoord_symm] at hwC
-  refine ⟨hf.aestronglyMeasurable, ?_⟩
+  refine ⟨hf, ?_⟩
   rw [hasFiniteIntegral_iff_enorm, ← Complex.lintegral_comp_polarCoord_symm]
   refine lt_of_le_of_lt (setLIntegral_mono' Complex.polarCoord.open_target.measurableSet ?_) hwC
   rintro ⟨s, θ⟩ ⟨hs, hθ⟩
@@ -65,14 +67,22 @@ theorem HasPolarAmplitude.integrable {f : ℂ → E} {B : ℝ × ℝ → E} {u :
     ((hC (radialParameter s, θ) ⟨ht, Ioo_subset_Icc_self hθ⟩).trans (le_abs_self C))
     (norm_nonneg _)
 
+theorem HasPolarAmplitude.integrable {f : ℂ → E} {B : ℝ × ℝ → E} {u : ℂ}
+    (h : HasPolarAmplitude f B u) (hf : Continuous f) (hB : Continuous B) (hu : 0 < u.re) :
+    Integrable f :=
+  h.integrable_of_aestronglyMeasurable hf.aestronglyMeasurable hB hu
+
 /-- Polar coordinates and Fubini identify an integrable kernel with the Mellin
 transform of its angular average at `2 * u`. -/
-theorem HasPolarAmplitude.integral_eq_mellin {f : ℂ → E} {B : ℝ × ℝ → E} {u : ℂ}
-    (h : HasPolarAmplitude f B u) (hf : Continuous f) (hi : Integrable f) :
+theorem HasPolarAmplitude.integral_eq_mellin_of_chart_measurable
+    {f : ℂ → E} {B : ℝ × ℝ → E} {u : ℂ}
+    (h : HasPolarAmplitude f B u)
+    (hf : AEStronglyMeasurable (fun p : ℝ × ℝ => p.1 • f (Complex.polarCoord.symm p))
+      (volume.restrict Complex.polarCoord.target)) (hi : Integrable f) :
     (∫ z, f z) = mellin ((Ioc 0 1).indicator (polarAmplitudeAverage B)) (2 * u) := by
   have hp : IntegrableOn (fun p : ℝ × ℝ => p.1 • f (Complex.polarCoord.symm p))
       Complex.polarCoord.target := by
-    refine ⟨(continuous_fst.smul (hf.comp continuous_complexPolarCoord_symm)).aestronglyMeasurable, ?_⟩
+    refine ⟨hf, ?_⟩
     rw [hasFiniteIntegral_iff_enorm]
     calc
       _ = ∫⁻ p in Complex.polarCoord.target, ENNReal.ofReal p.1 • ‖f (Complex.polarCoord.symm p)‖ₑ := by
@@ -91,6 +101,34 @@ theorem HasPolarAmplitude.integral_eq_mellin {f : ℂ → E} {B : ℝ × ℝ →
     s • (((1 + s ^ 2 : ℝ) : ℂ) ^ (-u - 1) • polarAmplitudeAverage B (radialParameter s))
   rw [polarAmplitudeAverage, ← integral_smul, ← integral_smul]
   exact setIntegral_congr_fun measurableSet_Ioo (fun θ hθ => congrArg (s • ·) (h s hs θ hθ))
+
+theorem HasPolarAmplitude.integral_eq_mellin {f : ℂ → E} {B : ℝ × ℝ → E} {u : ℂ}
+    (h : HasPolarAmplitude f B u) (hf : Continuous f) (hi : Integrable f) :
+    (∫ z, f z) = mellin ((Ioc 0 1).indicator (polarAmplitudeAverage B)) (2 * u) :=
+  h.integral_eq_mellin_of_chart_measurable
+    (continuous_fst.smul (hf.comp continuous_complexPolarCoord_symm)).aestronglyMeasurable hi
+
+/-- Continuity of the polar amplitude suffices for the change of variables
+when the kernel is integrable and may have a jump across the cut. -/
+theorem HasPolarAmplitude.integral_eq_mellin_of_continuous_amplitude
+    {f : ℂ → E} {B : ℝ × ℝ → E} {u : ℂ}
+    (h : HasPolarAmplitude f B u) (hB : Continuous B) (hi : Integrable f) :
+    (∫ z, f z) = mellin ((Ioc 0 1).indicator (polarAmplitudeAverage B)) (2 * u) := by
+  let g (p : ℝ × ℝ) : E :=
+    p.1 • (((1 + p.1 ^ 2 : ℝ) : ℂ) ^ (-u - 1) • B (radialParameter p.1, p.2))
+  have hr : Continuous (fun p : ℝ × ℝ => radialParameter p.1) :=
+    (Real.continuous_sqrt.comp (continuous_const.add (continuous_fst.pow 2))).inv₀
+      (fun p => (Real.sqrt_pos.2 (by positivity : 0 < 1 + p.1 ^ 2)).ne')
+  have hw : Continuous (fun p : ℝ × ℝ => ((1 + p.1 ^ 2 : ℝ) : ℂ) ^ (-u - 1)) :=
+    (Complex.continuous_ofReal.comp (continuous_const.add (continuous_fst.pow 2))).cpow
+      continuous_const (fun p =>
+        Complex.ofReal_mem_slitPlane.mpr (by positivity : 0 < 1 + p.1 ^ 2))
+  have hg : Continuous g := continuous_fst.smul (hw.smul (hB.comp (hr.prodMk continuous_snd)))
+  apply h.integral_eq_mellin_of_chart_measurable _ hi
+  apply hg.aestronglyMeasurable.congr
+  refine (ae_restrict_iff' Complex.polarCoord.open_target.measurableSet).mpr
+    (ae_of_all _ fun p hp => ?_)
+  exact congrArg (p.1 • ·) (h p.1 hp.1 p.2 hp.2).symm
 
 private theorem polarAmplitudeAverage_eq_intervalIntegral (B : ℝ × ℝ → E) :
     polarAmplitudeAverage B = fun t => ∫ θ in -π..π, B (t, θ) := by

@@ -1,0 +1,14 @@
+# Holomorphy of the quotient operators in the archimedean segment diagram
+
+`segmentQuotientHolomorphy` proves `SegmentQuotientHolomorphyStatement`, the conjunction of `SegmentQuotientHolomorphyFor` for \(\mathrm{GL}_N(\mathbb R)\) and for \(\mathrm{GL}_N(\mathbb C)\). In the notation of that definition, assume that \(\sigma\) preserves the order within each segment (condition (b) of Mœglin–Waldspurger, §I.11 (ii)), that \(A_2 = N(w, w'\pi', w'\lambda'(\cdot))\) is holomorphic everywhere, that \(A_1\), \(A_3\) and \(A_5\) are holomorphic at \(s\), and that at \(s\) the image of every value of \(A_2\) lies in the image of every value of \(A_3\). Then \(A_4 = N(\sigma w, w'\pi', w'\lambda'(\cdot))\) is holomorphic at \(s\). Moreover, let \(E\) be a family of injective maps from the induced representation of the segment block, given in the compact picture by one fixed linear map and with the same range as every value of \(A_2\) at each parameter. Then the composite of \(N_\sigma = A_6 = N(\sigma, ww'\pi', ww'\lambda'(\cdot))\) with \(E\) is holomorphic at \(s\): a family \(Q\) with denominator nonzero at \(s\) satisfies the cleared identity \(P_6.\mathrm{den}\cdot Q.\mathrm{num} = Q.\mathrm{den}\cdot (P_6.\mathrm{num}\circ E)\) for some restricted normalized presentation \(P_6\) of \(A_6\).
+
+The proof applies `segmentQuotientHolomorphy_of_inputs` from `SegmentQuotientHolomorphyReduction`. That theorem proves `SegmentQuotientHolomorphyReductionStatement`, which derives the statement from four inputs. Each input is a Library result:
+
+- the restricted cocycle `RestrictedCocycleStatement`, obtained as `restrictedCocycle_of_normalizedCocycle` (from `RestrictedCocycleReduction`) applied to `normalizedCocycle` (from `NormalizedCocycleProof`), the proof of the full cocycle `NormalizedCocycleStatement` of Mœglin–Waldspurger, §I.1 (1), p. 607;
+- `inversionDenominator` (from `InversionDenominatorProof`), which gives normalized presentations whose denominators are products over the inversions of the permutation;
+- `inducedAdmissibility` (from `InducedAdmissibility`), admissibility of block induction;
+- segment realization, obtained as `segmentRealization_of_realLanglandsQuotientUnique` (from `SegmentRealizationReductionProof`) applied to the universe-`0` instance of `Langlands.Archimedean.realLanglandsQuotientUnique` (from `RealLanglandsQuotientUniqueProof`).
+
+None of these inputs uses `SegmentDiagramAtPointStatement` or `SegmentDiagramStatement`, so the theorem can serve as an input to the full segment diagram.
+
+The argument behind the reduction is the right-inverse step of Mœglin–Waldspurger, §I.8, p. 634, applied to the diagram of §I.11 (ii), pp. 641–643 ([Mœglin–Waldspurger 1989](https://www.numdam.org/articles/10.24033/asens.1595/)). The Markdown page of `SegmentQuotientHolomorphyReduction` describes how the Lean proof implements it.

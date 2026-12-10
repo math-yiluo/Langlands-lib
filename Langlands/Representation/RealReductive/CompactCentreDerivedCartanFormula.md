@@ -1,0 +1,7 @@
+# Restricting the discrete series formula to the derived Cartan
+
+`derivedSliceInclusion` includes the derived zero-group slice in the ambient slice. The finite central product data identify regularity on the derived slice with regularity at its image. If `Θ` satisfies the ambient compact-Cartan formula at `lam` and `ΘD d = Θ (P.derivedSliceInclusion d)` for every regular `d`, then `isDiscreteSeriesCharacterFormula_of_restriction` gives the compact-Cartan formula for `ΘD` at `lam.comp C.inclusion`.
+
+The root characters restrict along the Cartan subgroup inclusion. Equivariance and injectivity of the complexified Lie inclusion transfer their action on root spaces. Pullback by the Cartan projection bijects the positive root sets, so the root half sum restricts to the derived half sum and the denominator product reindexes along the same bijection. The numerator characters restrict along the Cartan inclusion and reindex along the compact Weyl group equivalence. The Weyl differential and determinant comparisons identify their weights and signs. Both split Lie components vanish and the two `pSpace` dimensions agree, giving the same power of minus one.
+
+The finite central product is the reduction used in Borel–Wallach (2000), proof of II.5.4, printed pp. 40–41. The formula being restricted is the compact-Cartan expression of Harish-Chandra, *Discrete series for semisimple Lie groups II* (1966), §1, printed p. 3, and §41, Theorem 16, printed p. 96, in the form recorded in `DiscreteSeriesParameter`.

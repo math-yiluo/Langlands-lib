@@ -131,6 +131,28 @@ private theorem unitaryLieVandermonde_cross_term (Φ : Angles → ℂ) (θ : Ang
         exact congrArg D (sum_basis_gap_smul_rootDirection r)
       rw [hv]
 
+/-- Multiplication by the Vandermonde intertwines the ambient quadratic
+expression on invariant functions and the angle Laplacian on the regular set. -/
+theorem unitaryAngleLaplacian_weightedInvariant
+    {f : A → ℂ} (hinv : ∀ (g : G) X, f (unitaryLieMatrixConjugation g X) = f X)
+    (θ : Angles) (hθ : ∀ i, Injective fun k => θ (i, k))
+    (hf : ContDiffAt ℝ ∞ f (torusAngleMap ι n θ)) :
+    unitaryAngleLaplacian (fun y => unitaryLieVandermonde y * f (torusAngleMap ι n y)) θ =
+      unitaryLieVandermonde θ * unitaryLieTraceLaplacian p f (torusAngleMap ι n θ) := by
+  let Φ := f ∘ torusAngleMap ι n
+  let L : Angles →L[ℝ] A := (torusAngleMap ι n).toContinuousLinearMap
+  have hL : ContDiffAt ℝ ∞ L θ := L.contDiff.contDiffAt
+  have hΦ : ContDiffAt ℝ ∞ Φ θ := hf.comp θ hL
+  have hrad := unitaryLieTraceLaplacian_invariant_radial hinv θ hθ hf
+  dsimp only at hrad
+  change unitaryAngleLaplacian (fun y => unitaryLieVandermonde y * Φ y) θ = _
+  rw [unitaryAngleLaplacian_mul contDiff_lieVandermonde.contDiffAt hΦ,
+    unitaryAngleLaplacian_unitaryLieVandermonde, zero_mul, zero_add,
+    unitaryLieVandermonde_cross_term _ θ hθ, hrad, mul_add]
+  congr 1
+  simp only [collisionRoots, Pi.zero_apply, and_true, Finset.sum_filter, Fintype.sum_prod_type,
+    rootDirection, Φ]
+
 /-- On the regular set the angle Laplacian of the weighted orbital
 integral is the weighted ambient quadratic expression of the orbital average. -/
 theorem unitaryAngleLaplacian_weightedLieOrbital
@@ -140,25 +162,12 @@ theorem unitaryAngleLaplacian_weightedLieOrbital
     unitaryAngleLaplacian (unitaryWeightedLieOrbital μ F) θ =
       unitaryLieVandermonde θ *
         unitaryLieTraceLaplacian p (unitaryLieMatrixOrbitGroupIntegral μ F) (torusAngleMap ι n θ) := by
-  let Φ := unitaryLieTorusOrbitGroupIntegral μ F
   let d (i : ι) (a : Fin n) : ℂ := (θ (i, a) : ℂ) * Complex.I
   have hd (i : ι) : Injective (d i) := fun _ _ he =>
     hθ i (Complex.ofReal_injective (mul_right_cancel₀ Complex.I_ne_zero he))
-  let ψ := unitaryLieMatrixOrbitGroupIntegral μ F
-  let L : Angles →L[ℝ] A := (torusAngleMap ι n).toContinuousLinearMap
-  have hψ : ContDiffAt ℝ ∞ ψ (L θ) :=
-    (contDiffAt_and_iteratedFDeriv_unitaryLieMatrixOrbitGroupIntegral μ hF hS d hd).1
-  have hL : ContDiffAt ℝ ∞ L θ := L.contDiff.contDiffAt
-  have hΦ : ContDiffAt ℝ ∞ Φ θ := hψ.comp θ hL
-  have hrad := unitaryLieTraceLaplacian_orbital_radial μ hF hS θ hθ
-  dsimp only at hrad
-  change unitaryAngleLaplacian (fun y => unitaryLieVandermonde y * Φ y) θ = _
-  rw [unitaryAngleLaplacian_mul contDiff_lieVandermonde.contDiffAt hΦ,
-    unitaryAngleLaplacian_unitaryLieVandermonde, zero_mul, zero_add,
-    unitaryLieVandermonde_cross_term _ θ hθ, hrad, mul_add]
-  congr 1
-  simp only [collisionRoots, Pi.zero_apply, and_true, Finset.sum_filter, Fintype.sum_prod_type,
-    rootDirection, Φ]
+  have hf := (contDiffAt_and_iteratedFDeriv_unitaryLieMatrixOrbitGroupIntegral μ hF hS d hd).1
+  exact unitaryAngleLaplacian_weightedInvariant
+    (unitaryLieMatrixOrbitGroupIntegral_conj μ F) θ hθ hf
 
 end
 

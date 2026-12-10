@@ -51,16 +51,26 @@ def CoverLeftIntegratedSliceStatement : Prop :=
         (Act D g).val 1 = 0
 
 set_option maxHeartbeats 800000 in
-theorem coverLeftIntegratedSlice : CoverLeftIntegratedSliceStatement hπ hsmooth hcalc ν := by
-  intro a wgt f hf
+/-- Integrating right translates differentiates under the integral at the identity
+when the translated derivative values are given by a continuous function. -/
+theorem coverLeftIntegratedSlice_evaluation
+    (a : C(Ω, E)) (wgt : C(Ω, ℂ)) (f : E → ℂ) (hf : IsSmoothFunction π f) :
+    ∃ g : S,
+      (∀ᶠ y in 𝓝 (1 : E), (∫ z, wgt z * f (y * a z) ∂ν) = g.val (infinite F G (π y))) ∧
+      ∀ (D : U) (v : C(Ω, ℂ)),
+        (∀ z, coverEnvelopingValue hcalc (hf.rightTranslate hπ (a z)) D 1 = v z) →
+        (Act D g).val 1 = ∫ z, wgt z * v z ∂ν := by
   by_cases hΩ : Nonempty Ω
   swap
   · let : IsEmpty Ω := not_nonempty_iff.mp hΩ
-    refine ⟨0, ?_, fun D _ => by simp⟩
-    filter_upwards with y
-    rw [show (fun z => wgt z * f (y * a z)) = fun _ => 0 from funext fun z => isEmptyElim z,
-      integral_zero]
-    rfl
+    refine ⟨0, ?_, fun D v _ => ?_⟩
+    · filter_upwards with y
+      rw [show (fun z => wgt z * f (y * a z)) = fun _ => 0 from funext fun z => isEmptyElim z,
+        integral_zero]
+      rfl
+    · rw [show (fun z => wgt z * v z) = fun _ => 0 from funext fun z => isEmptyElim z,
+        integral_zero, map_zero]
+      rfl
   let := hΩ
   let := fun p : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F p
   let := smoothChartedSpace F G hsmooth
@@ -118,7 +128,7 @@ theorem coverLeftIntegratedSlice : CoverLeftIntegratedSliceStatement hπ hsmooth
     exact hloc b z (he ▸ (hkV z).2) y (mem_iInter₂.mp hy b hb)
   let g (b : Ω) := compactIntegralPlotSmooth (H := smoothModel F d) hsmooth (ν.restrict (piece b))
     wgt j (family b) (hFam b)
-  refine ⟨∑ b ∈ J, g b, ?_, fun D hD => ?_⟩
+  refine ⟨∑ b ∈ J, g b, ?_, fun D v hD => ?_⟩
   · filter_upwards [hW] with y hy
     simp only [Submodule.coe_sum, Finset.sum_apply]
     change (∫ z, wgt z * f (y * a z) ∂ν) =
@@ -133,10 +143,16 @@ theorem coverLeftIntegratedSlice : CoverLeftIntegratedSliceStatement hπ hsmooth
         refine Finset.sum_congr rfl fun b hb => setIntegral_congr_fun (hmeas b) fun z hz => ?_
         rw [hglue hb hz hy]
   · simp only [map_sum, Submodule.coe_sum, Finset.sum_apply]
-    refine Finset.sum_eq_zero fun b hb => ?_
+    have hint : Integrable (fun z => wgt z * v z) ν :=
+      (wgt.continuous.mul v.continuous).integrable_of_hasCompactSupport
+        (HasCompactSupport.of_compactSpace _)
+    have hsum := integral_biUnion_finset J (fun b _ => hmeas b) hdisj
+      (fun _ _ => hint.integrableOn)
+    rw [hcover, Measure.restrict_univ] at hsum
+    rw [hsum]
+    refine Finset.sum_congr rfl fun b hb => ?_
     rw [compactIntegralPlotSmooth_enveloping (H := smoothModel F d)]
-    apply integral_eq_zero_of_ae
-    filter_upwards [ae_restrict_mem (hmeas b)] with z hz
+    refine setIntegral_congr_fun (hmeas b) fun z hz => ?_
     let t := plotSmoothFamilySlice (H := smoothModel F d) hsmooth (family b) (hFam b) (j z)
     have ht : IsArchimedeanSlice π (fun y => f (y * a z)) 1 t.val :=
       IsArchimedeanSlice.of_eventually_apply_infinite (by
@@ -144,7 +160,13 @@ theorem coverLeftIntegratedSlice : CoverLeftIntegratedSliceStatement hπ hsmooth
         change f (1 * y * a z) = family b (α y, j z)
         rw [one_mul]
         exact hglue hb hz hy)
-    change wgt z * (Act D t).val 1 = 0
-    rw [← coverEnvelopingValue_of_slice hcalc hπ (hf.rightTranslate hπ (a z)) D ht, hD z, mul_zero]
+    change wgt z * (Act D t).val 1 = wgt z * v z
+    rw [← coverEnvelopingValue_of_slice hcalc hπ (hf.rightTranslate hπ (a z)) D ht, hD z]
+
+theorem coverLeftIntegratedSlice : CoverLeftIntegratedSliceStatement hπ hsmooth hcalc ν := by
+  intro a wgt f hf
+  obtain ⟨g, hg, hD⟩ := coverLeftIntegratedSlice_evaluation hπ hsmooth hcalc ν a wgt f hf
+  refine ⟨g, hg, fun D hz => ?_⟩
+  simpa only [ContinuousMap.zero_apply, mul_zero, integral_zero] using hD D 0 hz
 
 end Langlands.Covering.CentralCover

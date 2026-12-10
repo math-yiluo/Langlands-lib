@@ -52,8 +52,21 @@ def KPComplexSimpleIntegralComparisonStatement : Prop :=
 
 set_option maxHeartbeats 1400000 in
 set_option backward.isDefEq.respectTransparency false in
-theorem kpComplexSimpleIntegralComparison : KPComplexSimpleIntegralComparisonStatement := by
-  intro m i j hij a π k s A hA f hf g
+/-- The chart comparison also allows different presentations of the inducing
+character in the standard induced model and in the scalar principal series. -/
+theorem kpComplexSimpleIntegralComparison_of_mem (m : ℕ) {i j : Fin (m + 1)}
+    (hij : j.val = i.val + 1) (a : ℂˣ) (π : Blocks ℂ (singletons (m + 1)))
+    (k : Fin (m + 1) → ℤ) (s t : Fin (m + 1) → ℂ)
+    (A : InducedMap (B := singletons (m + 1)) π s
+      (permutedBlocks (B := singletons (m + 1)) (Equiv.swap i j) π)
+      (permutedParameter (B := singletons (m + 1)) (Equiv.swap i j) s))
+    (hA : IsIntertwiningIntegral (B := singletons (m + 1))
+      (complexSelfDualMeasure a) (Equiv.swap i j) π s A)
+    (f : inducedKFinite (B := singletons (m + 1)) π s)
+    (hf : f.val ∈ principalSeries ℂ (m + 1) (kpComplexCharacterFamily k t))
+    (g : GeneralLinear (m + 1) ℂ) :
+    (A.val f).val g = (‖(a : ℂ)‖ : ℂ) * (-1 : ℂ) ^ k i *
+      kpComplexIntertwiningIntegral (Equiv.swap i j) f.val g := by
   have hn : i ≠ j := by omega
   let chart (x : ℂ) := f.val (adjacentSignedChart ℂ i j hn x * g)
   let μ := complexSelfDualMeasure a
@@ -93,6 +106,11 @@ theorem kpComplexSimpleIntegralComparison : KPComplexSimpleIntegralComparisonSta
         kpComplexIntertwiningIntegral_simpleReflection hij.symm]
       simp only [coe_nnnorm, mul_assoc]
       rfl
+
+set_option backward.isDefEq.respectTransparency false in
+theorem kpComplexSimpleIntegralComparison : KPComplexSimpleIntegralComparisonStatement := by
+  intro m i j hij a π k s A hA f hf g
+  exact kpComplexSimpleIntegralComparison_of_mem m hij a π k s s A hA f hf g
 
 /-- Scaling the complex Gamma argument by the power on the coroot multiplies
 the ratio of successive reciprocal factors by that power. -/

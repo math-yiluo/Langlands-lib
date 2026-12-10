@@ -5,11 +5,11 @@ import Langlands.Covering.KazhdanPatterson.KPProductExchangeStep
 The exchange step `KPProductCalculus.exchange` (module `KPProductExchangeStep`) obtains the
 irreducibility of `π₁ × π₂` and `π₂ × π₁`, and an isomorphism between them, from multiplicity one
 of `ρ ⊗ (Y × π₂)` in the Jacquet module of `ρ × (Y × π₂)`. Here `π₁ ⊂ ρ × Y` and `Y × ρ ↠ π₁`.
-`KPProductCalculus.exchangeTriple` replaces that hypothesis by multiplicity one of the
-three-block tensor product `ρ ⊗ Y ⊗ π₂` in the Jacquet module of `ρ × Y × π₂` along the shape
-`(p, q, t)`. This is the form needed in the induction step of Lapid and Mínguez, Appendix A,
-Lemma A.7, when the cuspidal support of `ρ` meets that of `π₂`: the three-block support matrices
-are then still diagonal, while the two-block ones for `(ρ, Y × π₂)` need not be.
+Lapid and Mínguez use this grouped calculation in Appendix A, Lemma A.7.
+`KPProductCalculus.exchangeTriple` assumes multiplicity one of the three-block tensor
+product `ρ ⊗ Y ⊗ π₂` in the Jacquet module of `ρ × Y × π₂` along the shape `(p, q, t)`.
+The segment application in `KPSegmentTriplePeel` gives a sufficient criterion using
+the weak class at the start of the second segment.
 
 The step uses Corollary 5.5 of Kaplan, Lapid and Zou for three factors
 (`KPProductIrreducibilityCriterionFor.triple`). That in turn uses the reversal of the three-block

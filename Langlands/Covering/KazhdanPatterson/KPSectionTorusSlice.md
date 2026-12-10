@@ -62,6 +62,12 @@ For a subgroup `H ≤ T` (`hH`), a subgroup `S`, a character `χ` of `H` and a m
 
 ## Slices of induced functions
 
+- `kpSectionTorusSlice_mul_left` gives the character transformation law of a slice when the
+  original function transforms by the character times the half-modulus.
+- `kpSectionTorusSlice_eventually_rightInvariant` applies the finite-level argument to an entire
+  family. At fixed \(g\), pull the common level neighbourhood back along \(y \mapsto g^{-1}yg\)
+  and intersect with the neighbourhood on which the half-modulus is trivial on elements with
+  trivial archimedean projection. Each slice is invariant under the resulting elements.
 - `kpSectionTorusSlice_mem_kpTorusInducedFunctions` (theorem): let `E` be a topological group,
   `p` continuous, `T` contained in the preimages of the diagonal torus and of the Borel subgroup,
   `M ≤ T` a subgroup and `χ` a character of `M`. If `f` is continuous, of finite level

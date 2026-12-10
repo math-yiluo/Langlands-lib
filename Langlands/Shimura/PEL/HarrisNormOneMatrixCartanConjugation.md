@@ -1,0 +1,5 @@
+# Conjugation coordinates in a diagonal Harris Cartan basis
+
+`HarrisNormOneMatrixCartanConjugationStatement` takes norm-one points \(a_t\) and \(g\) with a simultaneous diagonal matrix basis at every real place. If the diagonal entries of \(a_t\) are \(e^{k_i t}\) with integral \(k_i\), the theorem gives an open partial homeomorphism \((s,X)\mapsto(s,x)\) with source containing \((0,0)\) and target containing \((0,g)\). It gives a continuous linear map \(L\) on the real Lie model such that \(LX\) commutes with the matrix realization of \(a_1 g\). At \(s=e^{-t}\) on the chart, \(a_t g\exp(LX)\) and \(a_t x\) are conjugate in the norm-one group.
+
+The proof applies `harrisNormOneDiagonalConjugationCoordinates` to the entries in the chosen bases. At the matrix coordinate \(ij\) the split weight is \(k_i-k_j\), and the adjoint eigenvalue of \(g^{-1}\) is \(z_i^{-1}z_j\), where \(z_i\) is the corresponding diagonal entry of \(g\). Invertibility forces each \(z_i\) to be nonzero. The two fixed-point identities for \(LX\) give commutation with \(a_1\) and with \(g\), hence with their product.

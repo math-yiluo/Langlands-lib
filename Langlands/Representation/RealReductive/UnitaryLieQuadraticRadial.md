@@ -15,10 +15,14 @@ each second derivative along one of them into
 direction. Summing both directions and multiplying by \(s/2\) gives
 \(2/(\theta_a-\theta_b)\), since \(s^2=1\).
 
-For the Haar orbital integral of a smooth compactly supported test,
-restriction to the linear imaginary diagonal gives the angular
-integral. The ambient derivative formula thus becomes the coordinate
-Laplacian of the angular integral plus the sum of these first-order
-root terms. This is the quadratic expression before weighting by the
-linear Vandermonde in the radial differentiation formula.
+For a conjugation-invariant function smooth at the regular diagonal,
+differentiating along conjugation by a one-parameter subgroup gives
+the vanishing derivative in its commutator direction. Differentiating
+this identity once more gives the Hessian identity above. The
+coordinate Laplacian on the diagonal and the sum of the first-order
+root terms therefore give the ambient derivative formula. For a Haar
+orbital integral of a smooth compactly supported test, restriction to
+the imaginary diagonal is the angular integral. The same formula
+applies by conjugation invariance and local smoothness of that orbital
+integral.
 [Harish-Chandra, *Fourier Transforms on a Semisimple Lie Algebra I*, Theorem 3, p. 225](https://doi.org/10.2307/2372680)

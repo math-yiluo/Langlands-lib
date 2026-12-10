@@ -172,7 +172,49 @@ theorem kpTorusAverageIntegrand_kpSectionTorusSlice_one (T H S : Subgroup E)
   rw [h1]
   simp only [Units.val_one, inv_one, one_mul, OneMemClass.coe_one]
 
+/-- Dividing out the half-modulus in the slice leaves the inducing character on the left. -/
+theorem kpSectionTorusSlice_mul_left {T M : Subgroup E} (hT : T ≤ borelPreimage p)
+    (hM : M ≤ T) (χ : M →* ℂˣ) {f : E → ℂ}
+    (hf : ∀ (m : M) (e : E), f (m * e) = kpSectionFactor p M (hM.trans hT) χ m * f e)
+    (g : E) (m : M) (x : T) :
+    kpSectionTorusSlice p T hT f g (⟨m, hM m.2⟩ * x) =
+      (χ m : ℂ) * kpSectionTorusSlice p T hT f g x := by
+  rw [kpSectionTorusSlice_apply, kpSectionTorusSlice_apply, borelHalfModulus_subgroup_mul,
+    Subgroup.coe_mul, mul_assoc]
+  change _ * f ((m : E) * ((x : E) * g)) = _
+  rw [hf m, kpSectionFactor_apply]
+  have hδm : (⟨(((⟨m, hM m.2⟩ : T) : E)), hT (hM m.2)⟩ : borelPreimage p) =
+      ⟨m, (hM.trans hT) m.2⟩ := rfl
+  rw [hδm]
+  have h₁ : (borelHalfModulus p ⟨m, (hM.trans hT) m.2⟩ : ℂ) ≠ 0 := Units.ne_zero _
+  have h₂ : (borelHalfModulus p ⟨x, hT x.2⟩ : ℂ) ≠ 0 := Units.ne_zero _
+  field_simp
+
 variable [TopologicalSpace E] [IsTopologicalGroup E]
+
+/-- A common finite level for a family of functions gives a common finite level
+for their torus slices at any fixed point. -/
+theorem kpSectionTorusSlice_eventually_rightInvariant (hp : Continuous p) {T : Subgroup E}
+    (hTT : T ≤ borelTorusPreimage p) (hT : T ≤ borelPreimage p) {α : Type*}
+    (f : α → E → ℂ)
+    (hf : ∀ᶠ y in 𝓝 (1 : E), AdelicGL.infinite K r (p y) = 1 → ∀ i e, f i (e * y) = f i e)
+    (g : E) :
+    ∀ᶠ y : T in 𝓝 (1 : T), AdelicGL.infinite K r (p y) = 1 → ∀ i (x : T),
+      kpSectionTorusSlice p T hT (f i) g (x * y) = kpSectionTorusSlice p T hT (f i) g x := by
+  have hφ : Continuous fun y : T => g⁻¹ * (y : E) * g :=
+    (continuous_const.mul continuous_subtype_val).mul continuous_const
+  have hφ1 : (fun y : T => g⁻¹ * (y : E) * g) 1 = 1 := by simp
+  have hf' := (hφ.tendsto' 1 1 hφ1).eventually hf
+  filter_upwards [hf', eventually_borelHalfModulus_eq_one hp hTT hT] with y h1 h2 hinf i x
+  have hinf' : AdelicGL.infinite K r (p (g⁻¹ * (y : E) * g)) = 1 := by
+    rw [map_mul, map_mul, map_mul, map_mul, hinf, mul_one, map_inv, map_inv, inv_mul_cancel]
+  have hδy : (borelHalfModulus p ⟨y, hT y.2⟩ : ℂ) = 1 := by
+    rw [h2 hinf, Units.val_one]
+  have hfy := h1 hinf' i ((x : E) * g)
+  have hxyg : (x : E) * g * (g⁻¹ * (y : E) * g) = (x : E) * y * g := by group
+  rw [hxyg] at hfy
+  rw [kpSectionTorusSlice_apply, kpSectionTorusSlice_apply, borelHalfModulus_subgroup_mul, hδy,
+    mul_one, Subgroup.coe_mul, hfy]
 
 /-- The slice of a continuous function of finite level that transforms on the left under a
 subgroup `M ≤ T` by `χ δ_B^{1/2}` is induced from `χ`, when `T` lies in the preimage of the
@@ -182,37 +224,13 @@ theorem kpSectionTorusSlice_mem_kpTorusInducedFunctions (hp : Continuous p) (T M
     {f : E → ℂ} (hfc : Continuous f) (hfl : HasFiniteLevel p f)
     (hf : ∀ (m : M) (e : E), f (m * e) = kpSectionFactor p M (hM.trans hT) χ m * f e) (g : E) :
     kpSectionTorusSlice p T hT f g ∈ kpTorusInducedFunctions p T M hM χ := by
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, kpSectionTorusSlice_mul_left p hT hM χ hf g⟩
   · have hδ := continuous_borelHalfModulus_of_le_borelTorusPreimage hp hTT hT
     exact (hδ.inv₀ fun t => Units.ne_zero _).mul
       (hfc.comp (continuous_subtype_val.mul continuous_const))
-  · have hφ : Continuous fun y : T => g⁻¹ * (y : E) * g :=
-      (continuous_const.mul continuous_subtype_val).mul continuous_const
-    have hφ1 : (fun y : T => g⁻¹ * (y : E) * g) 1 = 1 := by simp
-    have hfl' := (hφ.tendsto' 1 1 hφ1).eventually hfl
-    filter_upwards [hfl', eventually_borelHalfModulus_eq_one hp hTT hT] with y h1 h2 hinf x
-    have hinf' : AdelicGL.infinite K r (p (g⁻¹ * (y : E) * g)) = 1 := by
-      simp only [MonoidHom.comp_apply, Subgroup.coe_subtype] at hinf
-      rw [map_mul, map_mul, map_mul, map_mul, hinf, mul_one, map_inv, map_inv, inv_mul_cancel]
-    have hδy : (borelHalfModulus p ⟨y, hT y.2⟩ : ℂ) = 1 := by
-      rw [h2 (by simpa only [MonoidHom.comp_apply, Subgroup.coe_subtype] using hinf),
-        Units.val_one]
-    have hfy := h1 hinf' ((x : E) * g)
-    have hxyg : (x : E) * g * (g⁻¹ * (y : E) * g) = (x : E) * y * g := by group
-    rw [hxyg] at hfy
-    rw [kpSectionTorusSlice_apply, kpSectionTorusSlice_apply, borelHalfModulus_subgroup_mul, hδy,
-      mul_one, Subgroup.coe_mul, hfy]
-  · intro m x
-    rw [kpSectionTorusSlice_apply, kpSectionTorusSlice_apply, borelHalfModulus_subgroup_mul,
-      Subgroup.coe_mul, mul_assoc]
-    change _ * f ((m : E) * ((x : E) * g)) = _
-    rw [hf m, kpSectionFactor_apply]
-    have hδm : (⟨(((⟨m, hM m.2⟩ : T) : E)), hT (hM m.2)⟩ : borelPreimage p) =
-        ⟨m, (hM.trans hT) m.2⟩ := rfl
-    rw [hδm]
-    have h₁ : (borelHalfModulus p ⟨m, (hM.trans hT) m.2⟩ : ℂ) ≠ 0 := Units.ne_zero _
-    have h₂ : (borelHalfModulus p ⟨x, hT x.2⟩ : ℂ) ≠ 0 := Units.ne_zero _
-    field_simp
+  · have h := kpSectionTorusSlice_eventually_rightInvariant p hp hTT hT
+      (fun _ : Unit => f) (hfl.mono fun _ hy hinf _ e => hy hinf e) g
+    exact h.mono fun _ hy hinf x => hy hinf () x
 
 end Slice
 

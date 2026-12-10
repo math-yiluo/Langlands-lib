@@ -11,9 +11,11 @@ already an inversion of the first factor or is an inversion of the second factor
 on the ordered pair obtained after the first factor. The discrete-series gap gives
 holomorphy of the operators from the permuted source.
 
-At the point, the cocycle factors the value of the refined reversal through
+At the point, the discrete-series cocycle factors the value of the refined reversal through
 `N(R)` and then `N(T)`. The I.8 image inclusion places the image of `N(R)` inside
 that of `N(Rν)`. A second use of the cocycle identifies the image of `N(T)N(Rν)`
-with the image of the full refined operator. `refinedImageAtPoint` chooses the two
-values from their regular presentations and supplies the inclusion for that pair.
+with the image of the full refined operator. `refinedImageAtPoint_of_discreteSeriesCocycle`
+chooses the two values from their regular presentations and supplies the inclusion
+for that pair. `refinedImageAtPoint` obtains the same result from the cocycle on
+all irreducible admissible blocks.
 This uses the regrouping of MW §I.11, printed pp. 641–643.

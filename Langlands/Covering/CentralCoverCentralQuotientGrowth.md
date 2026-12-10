@@ -1,0 +1,7 @@
+# Growth from the norm-one fibre of a finite central covering
+
+`CoverCentralQuotientGrowthStatement` fixes a connected reductive adelic group over a number field, a finite central covering, a smooth archimedean model, a right finite level, a closed matrix representation of positive size and a cofinite ideal in the ambient enveloping center. For functions of that level annihilated by the ideal, a bound on finitely many central derivatives on the lifted norm-one subgroup bounds the function everywhere by the same bound times a uniform power of the adelic height and a fixed constant.
+
+A basis of the center quotient supplies the central derivatives. The positive central decomposition below the cover gives a smooth logarithmic ray from a norm-one point to the projection of the point in question. Lift the ray through the covering identity and choose its starting point above the norm-one point so that its endpoint is the given covering point.
+
+Along the lifted ray the evaluated basis derivatives solve a finite system of linear differential equations, with coefficient matrix given by multiplication by the class of the tangent generator in the center quotient. The derivative computation uses smooth archimedean slices at the ray points. The operator norm is bounded linearly by the logarithmic parameter norm. The time-one ODE estimate and the polynomial height bound for its exponential give the asserted height exponent. The basis coordinates of the identity recover the function at the endpoint.

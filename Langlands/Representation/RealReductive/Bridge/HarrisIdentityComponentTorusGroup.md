@@ -1,0 +1,7 @@
+# The diagonal subgroup of the multiplier-one Harris group
+
+`harrisIdentityComponentMatrixUnit` is the group embedding into ambient units followed by the matrix chart at one real place. Since the ambient chart is an algebra homomorphism, the unit chart respects multiplication and inversion. Applying the same algebra homomorphism to a Lie algebra exponential gives the matrix exponential. On the diagonal Lie algebra the resulting diagonal entries are \(e^{i t_{\tau,a}}\).
+
+The exponential of each diagonal Lie algebra element fixes that Lie algebra under conjugation by its matrices. It lies in the identity component and hence in the compact Cartan subgroup. Conversely, an element of the compact Cartan subgroup commutes with the diagonal Lie algebra in matrix coordinates. Commuting with the blockwise diagonal of the imaginary coordinate indices forces all off-diagonal entries to vanish.
+
+A diagonal multiplier-one point has unit-modulus entries. The proof uses the signature similitude identity at each real place and cancels the corresponding diagonal entry of the signature matrix. Each diagonal entry has a real angle, and the blockwise torus exponential constructed from these angles equals the original point by injectivity of the chart. Thus `mem_harrisIdentityComponent_compactCartanSubgroup_iff` identifies the compact Cartan subgroup with the diagonal points, and `harrisIdentityComponent_exists_exp_angles` gives its exponential parametrization.
