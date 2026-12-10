@@ -46,16 +46,19 @@ theorem continuous_splitCharacter_of_action (π : HilbertRepresentation.{v, w} G
     rw [mul_div_assoc, div_self hxx, mul_one]
   exact (hinv.inv₀ fun a => inv_ne_zero (χ a).ne_zero).congr fun a => inv_inv _
 
-/-- **Harish-Chandra's regularity theorem gives the regular character of a discrete series.**
-The theorem is applied to `⁰G`, a Lie group of Harish-Chandra's class for the exponential
-charts of `R.zeroReductive hR` (`RealReductiveGroup.isHarishChandraClass`), to its maximal
-compact subgroup, and to the restriction of the representation to `⁰G`, which is unitary,
-irreducible and admissible. Restrictions of tests in `TestFunction R χ` are tests on `⁰G`,
-regular elements of `G` in `⁰G` are regular in the sense of Harish-Chandra, and central
-elements of `G` in `⁰G` are central in `⁰G`. -/
-theorem discreteSeriesRegularCharacterReduction :
-    DiscreteSeriesRegularCharacterReductionStatement.{u, v, w} := by
-  intro 𝔸 _ _ _ _ _ G _ _ _ R _ _ hHC hR μ hμ π χ ωz hirr hds hχ hω
+/-- Harish-Chandra regularity on `⁰G` gives a regular character on that group
+when the restricted representation is irreducible and unitary. -/
+theorem exists_regularCharacter_of_isIrreducible_isUnitary_restrict
+    [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
+    (hHC : HarishChandraRegularCharacterStatement.{u, u, v, w})
+    (hR : R.IsInnerType) (μ : Measure R.zeroGroup) (hμ : μ.IsHaarMeasure)
+    (π : HilbertRepresentation.{v, w} G) (χ : R.splitComponent →* ℂˣ)
+    (hirr : (π.restrict R.zeroGroup).IsIrreducible)
+    (hunit : (π.restrict R.zeroGroup).IsUnitary) :
+    ∃ Θ : R.zeroGroup → ℂ, IsRegularCharacterFunction π χ μ Θ ∧
+      ∀ (z : Subgroup.center R.zeroGroup) (c : ℂ),
+        (∀ x : π.Space, π.action ((z : R.zeroGroup) : G) x = c • x) →
+        ∀ g : R.zeroGroup, Θ ((z : R.zeroGroup) * g) = c * Θ g := by
   let S := R.zeroReductive hR
   let := moduleNormedRing 𝔸
   let := moduleNormedAlgebra 𝔸
@@ -68,30 +71,23 @@ theorem discreteSeriesRegularCharacterReduction :
     inferInstanceAs (SecondCountableTopology (Fin _ → Fin _ → ℂ))
   have : SecondCountableTopology R.zeroGroup :=
     S.isEmbedding_complexMatrixRealization.secondCountableTopology
-  have hχ' : ∀ (a : R.splitComponent) (x : π.Space), π.action (a : G) x = (χ a : ℂ)⁻¹ • x := by
-    intro a x
-    rw [hχ, Units.val_inv_eq_inv_val]
-  have : Nontrivial π.Space := hirr.1
-  obtain ⟨⟨hSinner, -, -, -⟩, -, hb, hc1, -, -⟩ := compactCentreTraceTransfer.{u, v, w} 𝔸 G R hR χ
-    (continuous_splitCharacter_of_action π χ hχ')
-  have hirr0 : (π.restrict R.zeroGroup).IsIrreducible := ((hb π hχ').1).mp hirr
-  have hunit0 : (π.restrict R.zeroGroup).IsUnitary := fun g x y => hds.1 g x y
+  have hSinner := R.zeroReductive_isInnerType hR
   let π' : IrreducibleUnitaryHilbertRepresentation.{v, w} R.zeroGroup S.maximalCompact :=
     { Space := π.Space
       action := (π.restrict R.zeroGroup).action
       continuous_action := (π.restrict R.zeroGroup).continuous_action
-      unitary := hunit0
-      irreducible := hirr0
-      admissible := S.isAdmissible_of_isIrreducible_isUnitary _ hirr0 hunit0 }
+      unitary := hunit
+      irreducible := hirr
+      admissible := S.isAdmissible_of_isIrreducible_isUnitary _ hirr hunit }
   have htest (f : G → ℂ) (hf : f ∈ TestFunction R χ) :
       (fun g : R.zeroGroup => f g) ∈ manifoldTestFunctions 𝓘(ℝ, S.lieAlgebra) R.zeroGroup := by
-    obtain ⟨hs, -, -⟩ := hc1 ⟨f, hf⟩
+    obtain ⟨hs, -, -⟩ := R.restrict_mem_testFunction hR χ hf
     exact ⟨hs, hf.2.1⟩
   have := hμ
   obtain ⟨Θ, hΘc, hΘz, hΘt⟩ := hHC S.lieAlgebra S.lieAlgebra 𝓘(ℝ, S.lieAlgebra) R.zeroGroup
     (S.isHarishChandraClass hSinner) S.maximalCompact S.isCompact_maximalCompact
     S.isMaximalCompact.2 μ π'
-  refine ⟨Θ, ⟨?_, fun f hf => (hΘt ⟨_, htest f hf⟩).1, fun f hf => ?_⟩, fun z hz g => ?_⟩
+  refine ⟨Θ, ⟨?_, fun f hf => (hΘt ⟨_, htest f hf⟩).1, fun f hf => ?_⟩, hΘz⟩
   · exact hΘc.mono fun g hg =>
       S.isHarishChandraRegular_of_isRegular hSinner ((R.isRegular_zeroReductive_iff hR g).mpr hg)
   · obtain ⟨-, htc, htr⟩ := hΘt ⟨_, htest f hf⟩
@@ -101,7 +97,20 @@ theorem discreteSeriesRegularCharacterReduction :
       π.continuous_action.comp (continuous_subtype_val.prodMk continuous_const)
     exact ((htest f hf).1.continuous.smul hv).integrable_of_hasCompactSupport
       (htest f hf).2.smul_right
-  · exact hΘz ⟨⟨z, hz⟩, Subgroup.mem_center_iff.mpr fun h =>
-      Subtype.ext (Subgroup.mem_center_iff.mp z.2 h)⟩ (ωz z) (fun v => hω z v) g
+
+/-- Harish-Chandra regularity gives the regular character of a discrete series.
+Its restriction to `⁰G` is unitary and irreducible. Elements of the centre
+of `G` that belong to `⁰G` are central in `⁰G`. -/
+theorem discreteSeriesRegularCharacterReduction :
+    DiscreteSeriesRegularCharacterReductionStatement.{u, v, w} := by
+  intro 𝔸 _ _ _ _ _ G _ _ _ R _ _ hHC hR μ hμ π χ ωz hirr hds hχ hω
+  have hχ' (a : R.splitComponent) (x : π.Space) :
+      π.action (a : G) x = (χ a : ℂ)⁻¹ • x := by
+    rw [hχ, Units.val_inv_eq_inv_val]
+  obtain ⟨Θ, hΘ, hΘz⟩ := exists_regularCharacter_of_isIrreducible_isUnitary_restrict
+    hHC hR μ hμ π χ ((R.isIrreducible_iff_restrict hR χ π hχ').mp hirr) hds.1
+  refine ⟨Θ, hΘ, fun z hz g => ?_⟩
+  exact hΘz ⟨⟨z, hz⟩, Subgroup.mem_center_iff.mpr fun h =>
+    Subtype.ext (Subgroup.mem_center_iff.mp z.2 h)⟩ (ωz z) (fun x => hω z x) g
 
 end Langlands.RealReductive

@@ -295,23 +295,34 @@ private theorem contragredientKroneckerFin_mulVec (σ : K →* Matrix ι ι ℂ)
   simp only [Equiv.symm_apply_apply, Fintype.sum_prod_type, Finset.mul_sum]
   exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun l _ => by ring
 
-theorem continuous_contragredientKroneckerFin [TopologicalSpace K] (σ : K →* Matrix ι ι ℂ)
-    {d m : ℕ} (τ : K →* Matrix (Fin d) (Fin d) ℂ) (e : ι × Fin d ≃ Fin m)
-    (hσ : Continuous σ) (hσu : ∀ k, σ k ∈ Matrix.unitaryGroup ι ℂ) (hτ : Continuous τ) :
-    Continuous (contragredientKroneckerFin σ τ e) := by
+private theorem continuous_inv_map_of_unitary [TopologicalSpace K] (σ : K →* Matrix ι ι ℂ)
+    (hσ : Continuous σ) (hσu : ∀ k, σ k ∈ Matrix.unitaryGroup ι ℂ) :
+    Continuous fun k => σ k⁻¹ := by
   have hinv : (fun k => σ k⁻¹) = fun k => star (σ k) := by
     funext k
     have h1 : σ k⁻¹ * σ k = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
     calc σ k⁻¹ = σ k⁻¹ * (σ k * star (σ k)) := by
           rw [Matrix.mem_unitaryGroup_iff.mp (hσu k), mul_one]
       _ = star (σ k) := by rw [← mul_assoc, h1, one_mul]
-  have hσ' : Continuous fun k => σ k⁻¹ := by
-    rw [hinv]
-    exact hσ.matrix_conjTranspose
+  rw [hinv]
+  exact hσ.matrix_conjTranspose
+
+theorem continuous_contragredientKroneckerFin_of_continuous_inv [TopologicalSpace K]
+    (σ : K →* Matrix ι ι ℂ) {d m : ℕ}
+    (τ : K →* Matrix (Fin d) (Fin d) ℂ) (e : ι × Fin d ≃ Fin m)
+    (hσInv : Continuous fun k => σ k⁻¹) (hτ : Continuous τ) :
+    Continuous (contragredientKroneckerFin σ τ e) := by
   refine continuous_pi fun p => continuous_pi fun q => ?_
   change Continuous fun k => σ k⁻¹ (e.symm q).1 (e.symm p).1 * τ k (e.symm p).2 (e.symm q).2
-  exact ((continuous_apply _).comp ((continuous_apply _).comp hσ')).mul
+  exact ((continuous_apply _).comp ((continuous_apply _).comp hσInv)).mul
     ((continuous_apply _).comp ((continuous_apply _).comp hτ))
+
+theorem continuous_contragredientKroneckerFin [TopologicalSpace K] (σ : K →* Matrix ι ι ℂ)
+    {d m : ℕ} (τ : K →* Matrix (Fin d) (Fin d) ℂ) (e : ι × Fin d ≃ Fin m)
+    (hσ : Continuous σ) (hσu : ∀ k, σ k ∈ Matrix.unitaryGroup ι ℂ) (hτ : Continuous τ) :
+    Continuous (contragredientKroneckerFin σ τ e) :=
+  continuous_contragredientKroneckerFin_of_continuous_inv σ τ e
+    (continuous_inv_map_of_unitary σ hσ hσu) hτ
 
 end Admissible
 
@@ -322,7 +333,7 @@ variable [TopologicalSpace G]
 omit [DecidableEq ι] in
 /-- The coordinates of an intertwiner into the tensor product, reassembled as a map from
 `ι × Fin d`-tuples, enumerated by `e`, into `E`. -/
-private def tensorIntertwinerMap {d m : ℕ} (e : ι × Fin d ≃ Fin m) :
+def tensorIntertwinerMap {d m : ℕ} (e : ι × Fin d ≃ Fin m) :
     ((Fin d → ℂ) →ₗ[ℂ] H) →ₗ[ℂ] ((Fin m → ℂ) →ₗ[ℂ] E) where
   toFun T := ∑ a, (PiLp.proj 2 (fun _ : ι => E) a).toLinearMap ∘ₗ T ∘ₗ
     LinearMap.funLeft ℂ ℂ (fun j => e (a, j))
@@ -332,14 +343,14 @@ private def tensorIntertwinerMap {d m : ℕ} (e : ι × Fin d ≃ Fin m) :
     simp only [LinearMap.smul_comp, LinearMap.comp_smul, Finset.smul_sum, RingHom.id_apply]
 
 omit [DecidableEq ι] in
-private theorem tensorIntertwinerMap_apply {d m : ℕ} (e : ι × Fin d ≃ Fin m)
+theorem tensorIntertwinerMap_apply {d m : ℕ} (e : ι × Fin d ≃ Fin m)
     (T : (Fin d → ℂ) →ₗ[ℂ] H) (y : Fin m → ℂ) :
     tensorIntertwinerMap e T y = ∑ a, T (fun j => y (e (a, j))) a := by
   simp [tensorIntertwinerMap, LinearMap.sum_apply]
   rfl
 
 omit [DecidableEq ι] in
-private theorem tensorIntertwinerMap_injective {d m : ℕ} (e : ι × Fin d ≃ Fin m) :
+theorem tensorIntertwinerMap_injective {d m : ℕ} (e : ι × Fin d ≃ Fin m) :
     Function.Injective (tensorIntertwinerMap (E := E) e) := by
   classical
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -357,17 +368,17 @@ private theorem tensorIntertwinerMap_injective {d m : ℕ} (e : ι × Fin d ≃ 
   rw [Finset.sum_eq_single a (fun b _ hb => by simp [hb]) (by simp)] at h
   simpa using h
 
-/-- Admissibility passes to the tensor product with a continuous unitary matrix action. -/
-theorem isAdmissible_matrixTensorAction (K : Subgroup G) (hσ : Continuous σ)
-    (hσu : ∀ g, σ g ∈ Matrix.unitaryGroup ι ℂ) (hadm : IsAdmissible π K) :
+/-- Admissibility passes to the tensor product if the contragredient matrix action on
+the subgroup is continuous. -/
+theorem isAdmissible_matrixTensorAction_of_continuous_inv (K : Subgroup G)
+    (hσInv : Continuous fun k : K => σ (k⁻¹ : K)) (hadm : IsAdmissible π K) :
     IsAdmissible (matrixTensorAction σ π) K := by
   intro d τ hτ
   let e : ι × Fin d ≃ Fin (Fintype.card (ι × Fin d)) := Fintype.equivFin _
   let σK : K →* Matrix ι ι ℂ := σ.comp K.subtype
   let τ' := contragredientKroneckerFin σK τ e
   have hτ' : Continuous τ' :=
-    continuous_contragredientKroneckerFin σK τ e (hσ.comp continuous_subtype_val)
-      (fun k => hσu k) hτ
+    continuous_contragredientKroneckerFin_of_continuous_inv σK τ e hσInv hτ
   have := hadm _ τ' hτ'
   have hmaps : ∀ T ∈ intertwiners (matrixTensorAction σ π) K d τ,
       tensorIntertwinerMap e T ∈ intertwiners π K _ τ' := by
@@ -404,6 +415,13 @@ theorem isAdmissible_matrixTensorAction (K : Subgroup G) (hσ : Continuous σ)
       _ (fun T => hmaps T T.2)
   exact FiniteDimensional.of_injective Ψ fun S T h =>
     Subtype.ext (tensorIntertwinerMap_injective e (congrArg Subtype.val h))
+
+/-- Admissibility passes to the tensor product with a continuous unitary matrix action. -/
+theorem isAdmissible_matrixTensorAction (K : Subgroup G) (hσ : Continuous σ)
+    (hσu : ∀ g, σ g ∈ Matrix.unitaryGroup ι ℂ) (hadm : IsAdmissible π K) :
+    IsAdmissible (matrixTensorAction σ π) K :=
+  isAdmissible_matrixTensorAction_of_continuous_inv σ π K
+    ((continuous_inv_map_of_unitary σ hσ hσu).comp continuous_subtype_val) hadm
 
 end AdmissibleAction
 

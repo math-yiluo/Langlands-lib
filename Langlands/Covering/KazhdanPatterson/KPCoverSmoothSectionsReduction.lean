@@ -7,14 +7,18 @@ import Langlands.Covering.KazhdanPatterson.KPCoverBorelRootHyperplanes
 import Langlands.Covering.KazhdanPatterson.KPCoverBorelSmoothSections
 import Langlands.Covering.KazhdanPatterson.KPCoverBorelTorusWeyl
 import Langlands.Covering.KazhdanPatterson.KPCoverFiniteCentralCovering
+import Langlands.Covering.KazhdanPatterson.KPCoverSmoothTorus
 import Langlands.Covering.KazhdanPatterson.KPAdelicTorusMaximalAbelianProof
 
 /-! # Smooth Bernstein–Lapid continuation for KP Borel sections
 
-The main result is `kpCoverSmoothSections_of_cover`: the compact-finite instance
-`KPCoverEisensteinInstanceStatement` and the smooth theorem on finite central coverings
-`CoverSmoothEisensteinTheoremStatement` imply `KPCoverSmoothSectionsStatement`. The implication
-is recorded as `KPCoverSmoothSectionsReductionStatement`. -/
+The main result is `kpCoverSmoothSections_of_torus`: the compact-finite instance
+`KPCoverEisensteinInstanceStatement` and the split torus parts of the smooth theorem at the
+Kazhdan–Patterson cover, `KPCoverSmoothTorusStatement`, imply `KPCoverSmoothSectionsStatement`.
+The implication is recorded as `KPCoverSmoothSectionsTorusReductionStatement`. Its consequence
+`kpCoverSmoothSections_of_cover` takes the smooth theorem on all finite central coverings,
+`CoverSmoothEisensteinTheoremStatement`, instead; that implication is recorded as
+`KPCoverSmoothSectionsReductionStatement`. -/
 
 noncomputable section
 
@@ -151,8 +155,10 @@ variable {N d : ℕ} (rho : MatrixRepresentation (kpLinearScheme K r) (Fin N))
   (hcalc : AdelicDifferentialCommutator K (kpLinearScheme K r) hsmooth)
 
 set_option maxHeartbeats 2200000 in
-private theorem kpBorel_smoothSeries_of_cover
-    (hBL : CoverSmoothEisensteinSeriesStatement.{u, max u w})
+omit [Finite A] in
+private theorem kpBorel_smoothSeries_of_torus
+    (hBL : letI := D.adelicTopology; letI := D.adelic_isTopologicalGroup hOpen
+      CoverSmoothEisensteinSeriesTorusFor K G E π σ₀)
     (hσ : ∀ x, p (σ x) = AdelicGL.rational K r x)
     (hmax : kpAdelicTorusPreimage D ⊓ Subgroup.centralizer (H : Set E) = H)
     {ε : A →* ℂˣ} (hε : Function.Injective ε)
@@ -166,12 +172,11 @@ private theorem kpBorel_smoothSeries_of_cover
       CoverSmoothRootHyperplaneSingularitiesFor Rpr hA hT (F₀ hσ ω : Set (E → ℂ)) Eis := by
   let := D.adelicTopology
   let := D.adelic_isTopologicalGroup hOpen
-  have h := (hBL K G P M U A₀ pStd uStd lStd aStd Rpr hA hT (fam).connectedReductive
-    ((fam).isUnipotentRadical b) E π σ₀ j₀ (isFiniteCentralCovering_kpCoverProjection D hOpen hπ)
-    (isRationalLift_kpCoverRationalLift D σ hσ)
+  have h := hBL P M U A₀ pStd uStd lStd aStd Rpr hA hT (fam).connectedReductive
+    ((fam).isUnipotentRadical b) j₀
     (isUnipotentLift_kpStandardBorelUnipotentLift D hpowers hOpen hπ σ hσ)
     Kstd hK rho hN hrho hsmooth hcalc
-    (AdelicBlockEisensteinGeometry.standardCompactPoints_isMaximalCompact K r)).2 H χ
+    (AdelicBlockEisensteinGeometry.standardCompactPoints_isMaximalCompact K r) H χ
       (kpBorel_inducingCharacter D c σ hmax hε hω hχ hχc)
   have hS : coverSmoothTorusSections hsmooth hcalc rho π Γ hK H χ = (F₀ hσ ω : Set (E → ℂ)) :=
     kpStandardBorelTorusSections_eq D c σ hOpen hπ hpowers rho hsmooth hcalc hσ hN hrho
@@ -185,8 +190,10 @@ private theorem kpBorel_smoothSeries_of_cover
 end Series
 
 set_option maxHeartbeats 2200000 in
-private theorem kpBorel_smoothEisenstein_family_of_cover
-    (hBL : CoverSmoothEisensteinSeriesStatement.{u, max u w})
+omit [Finite A] in
+private theorem kpBorel_smoothEisenstein_family_of_torus
+    (hBL : letI := D.adelicTopology; letI := D.adelic_isTopologicalGroup hOpen
+      CoverSmoothEisensteinSeriesTorusFor K G E π σ₀)
     (hσ : ∀ x, p (σ x) = AdelicGL.rational K r x)
     (hmax : kpAdelicTorusPreimage D ⊓ Subgroup.centralizer (H : Set E) = H)
     {ε : A →* ℂˣ} (hε : Function.Injective ε)
@@ -209,7 +216,7 @@ private theorem kpBorel_smoothEisenstein_family_of_cover
   let hc := adelicDifferentialCommutator_of_smooth K G hs
   obtain ⟨N₀, rho₀, hN₀, hrho₀⟩ := kpBorel_positive_closed_representation (K := K) (r := r)
   obtain ⟨E₀, D₀, hE₀⟩ :=
-    (kpBorel_smoothSeries_of_cover D c σ hOpen hπ hpowers rho₀ hN₀ hrho₀ hs hc
+    (kpBorel_smoothSeries_of_torus D c σ hOpen hπ hpowers rho₀ hN₀ hrho₀ hs hc
       hBL hσ hmax hε hω hl hχ hχc).1
   refine ⟨fun f ν => E₀ f (e ν), e ⁻¹' D₀, fun f hf => ?_⟩
   have hE₀c := (isKPEisensteinContinuation_iff_character D c σ hOpen hπ hpowers hσ hf _).mpr
@@ -217,7 +224,7 @@ private theorem kpBorel_smoothEisenstein_family_of_cover
   have hE₀m g := ((hE₀ f hf).1.1 g).2 r e
   refine ⟨hE₀c, hE₀m, fun rho hN hrho hsmooth hcalc => ?_⟩
   obtain ⟨Eρ, Dρ, hEρ⟩ :=
-    (kpBorel_smoothSeries_of_cover D c σ hOpen hπ hpowers rho hN hrho hsmooth hcalc
+    (kpBorel_smoothSeries_of_torus D c σ hOpen hπ hpowers rho hN hrho hsmooth hcalc
       hBL hσ hmax hε hω hl hχ hχc).1
   have hEρc := (isKPEisensteinContinuation_iff_character D c σ hOpen hπ hpowers hσ hf _).mpr
     (hEρ f hf).1.2
@@ -300,8 +307,10 @@ variable {N d : ℕ} (rho : MatrixRepresentation (kpLinearScheme K r) (Fin N))
 
 set_option maxHeartbeats 2400000 in
 include rho hN hrho hsmooth hcalc in
-private theorem kpBorel_smoothIntertwining_of_cover
-    (hBL : CoverSmoothIntertwiningStatement.{u, max u w})
+omit [Finite A] in
+private theorem kpBorel_smoothIntertwining_of_torus
+    (hBL : letI := D.adelicTopology; letI := D.adelic_isTopologicalGroup hOpen
+      CoverSmoothIntertwiningTorusFor K G E π σ₀)
     (hσ : ∀ x, p (σ x) = AdelicGL.rational K r x)
     (hmax : kpAdelicTorusPreimage D ⊓ Subgroup.centralizer (H : Set E) = H)
     {ε : A →* ℂˣ} (hε : Function.Injective ε)
@@ -345,14 +354,12 @@ private theorem kpBorel_smoothIntertwining_of_cover
     rw [ht]
     group
   have hj := isUnipotentLift_kpStandardBorelUnipotentLift D hpowers hOpen hπ σ hσ
-  have h := (hBL K G P M U P M U A₀ A₀ pStd uStd lStd aStd Rpr hA hT
+  have h := hBL P M U P M U A₀ A₀ pStd uStd lStd aStd Rpr hA hT
     pStd uStd lStd aStd Rpr hA hT (kpBorelLeviProjection K r) wPoint (kpBorelLeviWeylMap K r s)
     (fam).connectedReductive ((fam).isUnipotentRadical b) ((fam).isUnipotentRadical b)
     ((fam).isIso_subgroupMultiplication_levi_radical b) (levi_comp_kpBorelLeviProjection K r)
-    (isWeylConjugation_kpBorelLeviWeylMap K r s) E π σ₀ j₀ j₀
-    (isFiniteCentralCovering_kpCoverProjection D hOpen hπ)
-    (isRationalLift_kpCoverRationalLift D σ hσ) hj hj Kstd hK hK rho hsmooth hcalc
-    (AdelicBlockEisensteinGeometry.standardCompactPoints_isMaximalCompact K r) hrho).2 H H χ χ'
+    (isWeylConjugation_kpBorelLeviWeylMap K r s) j₀ j₀ hj hj Kstd hK hK rho hsmooth hcalc
+    (AdelicBlockEisensteinGeometry.standardCompactPoints_isMaximalCompact K r) hrho H H χ χ'
       (kpBorel_inducingCharacter D c σ hmax hε hω hχ hχc)
       (kpBorel_inducingCharacter D c σ hmax hε hω' hχ' hχ'c) hH hCov
   let S := coverSmoothTorusSections hsmooth hcalc rho π Γ hK H χ
@@ -419,13 +426,14 @@ private theorem kpBorel_smoothFunctionalEquation_from_cover
   exact hFE f hf (e ν) _ hEP _ hM _ hEQ
 
 set_option maxHeartbeats 3200000 in
-/-- The compact-finite KP instance and the smooth Bernstein–Lapid theorem on finite central
-coverings give the instance for all KP Borel sections. -/
-theorem kpCoverSmoothSections_of_cover (hFinite : KPCoverEisensteinInstanceStatement.{u})
-    (hBL : CoverSmoothEisensteinTheoremStatement.{u, u}) :
+/-- The compact-finite KP instance and the split torus parts of the smooth Bernstein–Lapid
+theorem at the Kazhdan–Patterson cover give the instance for all KP Borel sections. -/
+theorem kpCoverSmoothSections_of_torus (hFinite : KPCoverEisensteinInstanceStatement.{u})
+    (hTorus : KPCoverSmoothTorusStatement.{u}) :
     KPCoverSmoothSectionsStatement.{u} := by
   intro K _ _ n _ hζ r c hc ρ J hJ spl hs hcoeff hTor _ _ hOpen hπ ε haar hε hhaar
   classical
+  have hBL := hTorus K n hζ r c hc ρ J hJ spl hs hcoeff hTor hOpen hπ
   let D := WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ spl hs
   let σ := WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ c hc ρ hJ spl hs hcoeff hTor
   let hpowers (a : rootsOfUnity n K) : a ^ n = 1 :=
@@ -465,7 +473,7 @@ theorem kpCoverSmoothSections_of_cover (hFinite : KPCoverEisensteinInstanceState
     by_cases h : ∃ f ∈ F₀' ω, f ≠ 0
     · obtain ⟨f, hf, hn⟩ := h
       obtain ⟨χ, hχ, hχc⟩ := hext hω hf hn
-      exact kpBorel_smoothEisenstein_family_of_cover D c σ hOpen hπ hpowers
+      exact kpBorel_smoothEisenstein_family_of_torus D c σ hOpen hπ hpowers
         hBL.1 hσ hmax hε hω hl hχ hχc
     · refine ⟨fun _ _ => 0, Set.univ, fun f hf => ?_⟩
       have hf₀ : f = 0 := by by_contra hn; exact h ⟨f, hf, hn⟩
@@ -479,7 +487,7 @@ theorem kpCoverSmoothSections_of_cover (hFinite : KPCoverEisensteinInstanceState
     · obtain ⟨f, hf, hn⟩ := h
       obtain ⟨χ, hχ, hχc⟩ := hext hω hf hn
       obtain ⟨M', Dom, hM⟩ :=
-        (kpBorel_smoothIntertwining_of_cover D c σ hOpen hπ hpowers rho₀ hN₀ hrho₀ hsm hca
+        (kpBorel_smoothIntertwining_of_torus D c σ hOpen hπ hpowers rho₀ hN₀ hrho₀ hsm hca
           hBL.2 hσ hmax hε hω hl hχ hχc s hConj).1
       exact ⟨fun ψ ν => M' ψ (e₀ ν), e₀ ⁻¹' Dom, fun ψ hψ =>
         ⟨fun g => ((hM ψ hψ).1.1 g).2 r e₀, fun ν hν => (hM ψ hψ).2 (e₀ ν) hν,
@@ -499,7 +507,7 @@ theorem kpCoverSmoothSections_of_cover (hFinite : KPCoverEisensteinInstanceState
       rw [hE ⟨hν.1, Set.mem_univ _⟩, hM ⟨hν.2, Set.mem_univ _⟩,
         hQ ⟨hwν, Set.mem_univ _⟩]
     · obtain ⟨χ, hχ, hχc⟩ := hext hω hf hn
-      have hFE := (kpBorel_smoothIntertwining_of_cover D c σ hOpen hπ hpowers
+      have hFE := (kpBorel_smoothIntertwining_of_torus D c σ hOpen hπ hpowers
         rho₀ hN₀ hrho₀ hsm hca hBL.2 hσ hmax hε hω hl hχ hχc s hConj).2.1
       exact kpBorel_smoothFunctionalEquation_from_cover D c σ hOpen hπ hpowers hσ s haar hhaar
         hFE hf EP DP hEPm hEPc M' DM hMm hMs hMc EQ DQ hEQm hEQc ν hν hwν
@@ -512,7 +520,7 @@ theorem kpCoverSmoothSections_of_cover (hFinite : KPCoverEisensteinInstanceState
       · obtain ⟨χ, hχ, hχc⟩ := hext hω hf hn
         let ω' := kpEisensteinWeylCharacter D c σ hσ s ω
         have hConj := (isConjugateCharacter_iff_kpEisensteinWeylCharacter D c σ hσ s ω ω').mpr rfl
-        have hRoot := (kpBorel_smoothIntertwining_of_cover D c σ hOpen hπ hpowers
+        have hRoot := (kpBorel_smoothIntertwining_of_torus D c σ hOpen hπ hpowers
           rho₀ hN₀ hrho₀ hsm hca hBL.2 hσ hmax hε hω hl hχ hχc s hConj).2.2
         exact kpBorel_rootHyperplanes_from_cover hRoot hf M' DM
           (kpBorel_intertwiningContinuation_to_cover D c σ hOpen hπ hpowers hσ s hf
@@ -525,10 +533,31 @@ theorem kpCoverSmoothSections_of_cover (hFinite : KPCoverEisensteinInstanceState
         have hE := hEPc.eqOn hEzero hEPm hMerZero
         exact isKPRootHyperplaneBounded_of_eqOn_zero (fun _ hν => hE ⟨hν, Set.mem_univ _⟩)
       · obtain ⟨χ, hχ, hχc⟩ := hext hω hf hn
-        have hRoot := (kpBorel_smoothSeries_of_cover D c σ hOpen hπ hpowers rho₀ hN₀ hrho₀ hsm hca
+        have hRoot := (kpBorel_smoothSeries_of_torus D c σ hOpen hπ hpowers rho₀ hN₀ hrho₀ hsm hca
           hBL.1 hσ hmax hε hω hl hχ hχc).2
         exact kpBorel_rootHyperplanes_from_cover hRoot hf EP DP
           (kpBorel_eisensteinContinuation_to_cover D c σ hOpen hπ hpowers hσ hf EP DP hEPm hEPc)
+
+/-- The compact-finite KP instance and the smooth Bernstein–Lapid theorem on finite central
+coverings give the instance for all KP Borel sections. -/
+theorem kpCoverSmoothSections_of_cover (hFinite : KPCoverEisensteinInstanceStatement.{u})
+    (hBL : CoverSmoothEisensteinTheoremStatement.{u, u}) :
+    KPCoverSmoothSectionsStatement.{u} :=
+  kpCoverSmoothSections_of_torus hFinite (kpCoverSmoothTorus_of_cover hBL)
+
+/-- The compact-finite Kazhdan–Patterson instance and the split torus parts of the smooth
+Bernstein–Lapid theorem at the Kazhdan–Patterson cover imply the instance for all
+Kazhdan–Patterson Borel sections:
+`KPCoverEisensteinInstanceStatement → KPCoverSmoothTorusStatement →
+KPCoverSmoothSectionsStatement`. -/
+def KPCoverSmoothSectionsTorusReductionStatement : Prop :=
+  KPCoverEisensteinInstanceStatement.{u} → KPCoverSmoothTorusStatement.{u} →
+    KPCoverSmoothSectionsStatement.{u}
+
+/-- `KPCoverEisensteinInstanceStatement` and `KPCoverSmoothTorusStatement` imply
+`KPCoverSmoothSectionsStatement`. -/
+theorem kpCoverSmoothSectionsTorusReduction : KPCoverSmoothSectionsTorusReductionStatement.{u} :=
+  kpCoverSmoothSections_of_torus
 
 /-- The compact-finite Kazhdan–Patterson instance and the smooth Bernstein–Lapid theorem on
 finite central coverings imply the instance for all Kazhdan–Patterson Borel sections:

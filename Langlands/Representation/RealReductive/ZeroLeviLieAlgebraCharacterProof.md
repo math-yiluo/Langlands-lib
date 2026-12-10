@@ -1,0 +1,5 @@
+# The Lie algebra of the zero Levi
+
+For a Lie algebra vector of the full Levi, membership of its exponential in `M` says that every continuous real character has zero logarithm of its absolute value on that exponential. Each such logarithm is linear in the vector. A trace-orthogonal vector decomposes into its self-adjoint and skew-adjoint parts. The self-adjoint part is in the derived Lie algebra of the full Levi, and the skew-adjoint part exponentiates into its maximal compact subgroup. Both parts have zero character logarithms.
+
+Conversely, differentiating commutation of the one-parameter subgroup with the split part gives commutation of its generator with that part. Subtracting the split projection gives a trace-orthogonal vector with zero character logarithms. Linearity then gives zero character logarithms on the split projection itself. Its exponential lies in `M`, so the projection is zero by the trivial intersection of `M` with the split component. This proves the description of the Lie algebra of `M` in Knapp, *Representation Theory of Semisimple Groups* (1986), Chapter V, §5, printed p. 133, properties (i) and (v) and equation (5.7).

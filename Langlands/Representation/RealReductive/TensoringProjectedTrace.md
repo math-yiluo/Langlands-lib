@@ -1,0 +1,5 @@
+# The trace of a projected integrated action
+
+`harishChandraOperator` restricts a bounded operator with image in the Harish-Chandra space to an algebraic endomorphism of that space. Suppose an injective Harish-Chandra intertwiner \(A\) realizes one module inside another, and \(P\) is an idempotent Harish-Chandra endomorphism with image equal to the image of \(A\). For a test \(f\) whose integrated operators take values in the Harish-Chandra spaces, the integrated operators intertwine \(A\) and commute with \(P\) by `integratedOperator_intertwines_harishChandra`. Thus the projected operator on the larger module has image inside \(A\) applied to the image of the integrated \(f\)-operator on the smaller module.
+
+If that smaller image is finite-dimensional, both traces can be computed on it. The embeddings into the Hilbert spaces send this finite-dimensional subspace to closed subspaces, so density extends the range inclusions from the Harish-Chandra spaces to the Hilbert spaces. The actions on the finite-dimensional images are conjugate by \(A\). This gives `operatorTrace_integratedOperator_of_projector` when a second test \(q\) realizes the projected operator.

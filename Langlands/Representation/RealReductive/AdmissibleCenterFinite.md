@@ -2,6 +2,7 @@
 
 Let `R : RealReductiveGroup 𝔸 G` be a linear real reductive group, `K = R.maximalCompact`,
 `𝔤_ℂ = R.complexLieAlgebra`, and `(ρ, π)` a `(𝔤_ℂ, K)`-module on `V` (`R.IsGKModule ρ π`).
+The ambient algebra, the group and the representation space may lie in independent universes.
 The main theorem is
 
 ```

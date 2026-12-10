@@ -1,0 +1,5 @@
+# Divisibility and degree of polynomials alternating across hyperplanes
+
+Let \(p\) be a multivariate polynomial over a characteristic-zero field. For each degree-one polynomial \(\ell_i\), suppose the substitution \(r_i\) fixes each coordinate modulo \((\ell_i)\) and sends \(p\) to \(-p\). The quotient homomorphism and its composition with \(r_i\) agree on the coordinate generators, so they agree on \(p\). Its image in the quotient is equal to its negative and vanishes because \(2\) is invertible. This proves \(\ell_i\mid p\).
+
+Degree-one polynomials over a field are irreducible. If the \(\ell_i\) are pairwise nonassociated, unique factorization gives divisibility by their product. The polynomial ring is a domain, so a nonzero multiple has degree at least the number of factors. Consequently `eq_zero_of_totalDegree_lt_of_isAlternatingUnderSubstitution` gives vanishing below this degree. This is the degree argument for polynomials alternating under reflections through distinct root hyperplanes.

@@ -19,6 +19,13 @@ The height twist on the root power element is computed using the
 unramified twist formula on a power coroot with the same diagonal
 projection.
 
+`kpRealCorootCovariance` gives the laws for any distinct pair \(i,j\).
+In the positive coroot formula the Borel half modulus is
+\(\exp((\rho_i-\rho_j)t)\), from the diagonal root power formula.
+For odd parity, any lift of the coroot at \(-1\) acts by negation.
+The adjacent case uses \(\rho_i-\rho_j=1\) and identifies the projection
+of the half-turn with this negative unit coroot.
+
 The projected half-turn in the rotation interval is the simple coroot
 at the idele with real coordinate \(-1\) and unit coordinates at the
 other places. In degree one this lifted half-turn is the corresponding

@@ -1,0 +1,5 @@
+# Conjugate compression of an integrated operator
+
+Let a representation of a measurable normal subgroup act on a Hilbert space with an intertwining inclusion into the ambient representation and a continuous linear retraction. The conjugate compression of an ambient operator composes it with the translated inclusion and retraction. For trace-class operators, cyclicity of the trace identifies the compressed trace with the trace of the ambient operator composed with the translated projection.
+
+For a test supported in the subgroup, left and right invariance carry its ambient integral through conjugation. Moving the retraction and inverse action through the vectorwise integral then gives the action on the constituent with the conjugated test. Normality keeps the support inside the subgroup, so restriction of the integral gives the formula with the pullback measure on the subgroup. The proof uses bounded splitting maps and applies both to orthogonal summands and to closed summands with a bounded retraction.

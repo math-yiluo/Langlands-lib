@@ -24,9 +24,10 @@ and multiplying by the entire common height restore the adelic
 evaluation.
 
 `kpComplexPlaceRootWeights` supplies the complex Hecke character
-presentation. The absolute value of this character on the one-place
-idele of the positive unit \(2\) identifies the real part of its
-exponent with \(n(\lambda_i-\lambda_j)\). Its weight identifies the
+presentation. The theorem `kpComplexRootExponent_re` uses the absolute
+value of this character on the one-place idele of the positive unit \(2\)
+to identify the real part of its exponent with \(n(\lambda_i-\lambda_j)\).
+Its weight identifies the
 absolute angular order in the reciprocal gamma arguments.
 
 This is the complex-place simple-reflection contribution to the

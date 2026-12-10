@@ -1,0 +1,7 @@
+# Precomposition of represented framed Harris sublevel lifts
+
+`representedCMPointedHomEquiv_transport` compares evaluations of a represented morphism at two geometric points of a connected admissible base. Compatibility of the geometric family identifies the two normalized classes through path transport.
+
+`representedCMDirectFramedSublevelMap` realizes the direct finer lift along a composite as a morphism to the represented smaller level. The direct lift uses the frame at the successively composed point and its finer orbit after reassociating the point map. The orbit must be fixed on the final base. The resulting representative also satisfies the positive and numerical conditions of the CM tower.
+
+`representedCMFramedSublevelMap_precomp` compares precomposition of the represented framed finer lift with this direct construction. Pointed evaluation computes precomposition by actual pullback. Changing the intermediate point first transports the lift to the second point, where the representative is the framed lift of the transported frame by `framedSublevelPointLift_transport`. The direct and successive lifts have the same normalized class by `framedSublevelPointLift_comp_related`. Injectivity of pointed evaluation gives equality of the represented morphisms. The finer orbits in the three lifts are assumed fixed at their respective base points. These comparisons are derived from polarized Tate base change and the representability equivalence.

@@ -1,0 +1,5 @@
+# Joint continuation of integrals with compact support
+
+`differentiableOn_integral_of_commonCompactSupport` proves joint holomorphy of a two-parameter integral on an open set. The integrand is pointwise holomorphic in the parameters, its norm is jointly continuous there, and its measurable slices vanish outside a fixed compact set. The proof bounds the norm on the product of a small closed parameter ball and the common support. The indicator of the support times that bound is integrable because the measure is finite on compact sets. The result then follows from `differentiableAt_integral_of_integrable_bound_on_ball`.
+
+`differentiable_of_entireSlices` takes a jointly holomorphic family on \(\mathbb C\times\{\operatorname{Re}z>\sigma\}\) together with entire extensions in the second variable. It translates each first parameter to the center of the disk in `compactParameterJointEntireContinuation`. The one-variable identity theorem identifies the local joint extension with the given entire slices, proving joint holomorphy on \(\mathbb C^2\).

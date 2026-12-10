@@ -1,0 +1,5 @@
+# The finite center action on a tensor Harish-Chandra space
+
+The Harish-Chandra center acts by restricting the lifted Lie action. In a connected real reductive group, the adjoint action of the maximal compact subgroup fixes this center. For an admissible representation, each vector of the Harish-Chandra space therefore has a finite-dimensional central orbit. If the Harish-Chandra space is generated over the enveloping algebra by finitely many vectors, the center image embeds by evaluation into the product of those finite-dimensional orbits.
+
+A continuous finite-dimensional tensor factor preserves admissibility because its inverse matrix action is continuous. The Harish-Chandra equivalence from the algebraic tensor to the Hilbert tensor intertwines the enveloping actions, as checked on products and sums of Lie algebra generators. The algebraic tensor is finitely generated when the original module is finitely generated. Transferring its generators across the equivalence gives the finite-dimensional center image needed for the central projection in Knapp's tensoring construction (1986, §X.9).

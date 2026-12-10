@@ -11,11 +11,10 @@ a distribution on \(A\) valued in a normed real vector space with this
 continuous linear map gives its Jacobian-normalized restriction.
 
 The open transport has the same underlying test function as full
-ambient transport. The negative divergence-corrected derivative for
-a globally smooth ambient field depends pointwise on the test and
-its derivative. The full-space intertwining equality therefore also
-holds for tests on \(A\) and for the corresponding distribution
-actions.
+ambient transport. The pointwise transport formula of
+`ChartDivergenceTransport` therefore gives the intertwining identity for
+the negative divergence-corrected derivative of every field smooth on
+\(A\). Precomposition gives the corresponding distribution actions.
 
 The transported test has support in the chart image of its original
 support, and restricting to a smaller coordinate open commutes with

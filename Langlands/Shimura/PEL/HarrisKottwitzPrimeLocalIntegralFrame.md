@@ -1,0 +1,3 @@
+# Integral lifts of finite Harris level markings
+
+The comparison with ordinary full level in Lan, *Arithmetic Compactifications of PEL-Type Shimura Varieties*, Proposition 1.4.3.3, uses a finite marking together with an integral adelic lift. Here a Harris frame is integral when it takes the reference lattice onto the rational image of the actual away Tate group and identifies the Weil form using a basis of the integral twist. Its lattice realization can then use the identity isomorphism. The frame lifts an ordered full level if the reductions of the ordered residue basis give the specified torsion points. Two such lifts agree on the whole residue module by linearity, so the criterion for equality of reduced frames gives equality of their principal congruence orbits.

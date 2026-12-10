@@ -1,5 +1,6 @@
 import Langlands.Analysis.BoundarylessManifoldWeightedIntegral
-import Langlands.Representation.Archimedean.HarishChandraTemperedCharacterDensity
+import Langlands.Representation.Archimedean.CompactSupportIntegratedAction
+import Langlands.Representation.Archimedean.HarishChandraRegularCharacterNormalization
 import Mathlib.Geometry.Manifold.BumpFunction
 import Mathlib.Topology.Algebra.Group.Compact
 
@@ -8,39 +9,75 @@ import Mathlib.Topology.Algebra.Group.Compact
 noncomputable section
 
 open Filter Function Langlands.Analysis MeasureTheory Set TopologicalSpace
-open scoped ContDiff Manifold Pointwise Topology
+open scoped CompactlySupported ContDiff Manifold Pointwise Topology
 
 set_option autoImplicit false
 
-namespace Langlands.Archimedean.IrreducibleUnitaryHilbertRepresentation
+namespace Langlands.Archimedean
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   {G : Type*} [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]
-  [ChartedSpace H G] [LieGroup I ∞ G] [MeasurableSpace G] [BorelSpace G] {K : Subgroup G}
-  (π : IrreducibleUnitaryHilbertRepresentation G K) (μ : Measure G) [μ.IsHaarMeasure]
+  [ChartedSpace H G] [LieGroup I ∞ G] [MeasurableSpace G] [BorelSpace G]
 
+section JointAction
+
+variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  (π : G →* (V →L[ℂ] V)) (hπ : IsContinuousRepresentation π)
+  (μ : Measure G) [IsFiniteMeasureOnCompacts μ]
+
+/-- A jointly continuous Hilbert action integrates smooth compactly supported tests. -/
+def integratedManifoldTestAction :
+    ManifoldTestFunction I G →ₗ[ℂ] (V →L[ℂ] V) :=
+  (integratedCompactSupportAction π hπ μ).comp
+    { toFun := fun f => ⟨⟨f.val, f.contMDiff.continuous⟩, f.hasCompactSupport⟩
+      map_add' f q := CompactlySupportedContinuousMap.ext fun _ => rfl
+      map_smul' c f := by
+        apply CompactlySupportedContinuousMap.ext
+        intro x
+        rw [RingHom.id_apply, CompactlySupportedContinuousMap.smul_apply]
+        rfl }
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space G] [SecondCountableTopology G]
+  [LieGroup I ∞ G] in
+@[simp]
+theorem integratedManifoldTestAction_apply (f : ManifoldTestFunction I G) (v : V) :
+    integratedManifoldTestAction I π hπ μ f v = ∫ g, (f : G → ℂ) g • π g v ∂μ := rfl
+
+variable [μ.IsMulLeftInvariant]
+
+omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space G] [SecondCountableTopology G] in
+/-- Integrating a left translate follows integration by the group action. -/
+theorem integratedManifoldTestAction_leftTranslate (g : G) (f : ManifoldTestFunction I G) :
+    integratedManifoldTestAction I π hπ μ (leftTranslateManifoldTest I g f) =
+      (π g).comp (integratedManifoldTestAction I π hπ μ f) := by
+  let : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
+  ext v
+  have hv : Continuous (fun x : G => π x v) :=
+    hπ.comp (continuous_id.prodMk continuous_const)
+  have hi : Integrable (fun x => (f : G → ℂ) x • π x v) μ :=
+    (f.contMDiff.continuous.smul hv).integrable_of_hasCompactSupport f.hasCompactSupport.smul_right
+  simp only [ContinuousLinearMap.comp_apply, integratedManifoldTestAction_apply,
+    leftTranslateManifoldTest_apply]
+  rw [← (π g).integral_comp_comm hi,
+    ← integral_mul_left_eq_self (fun x => (f : G → ℂ) (g⁻¹ * x) • π x v) g]
+  apply integral_congr_ae
+  exact Eventually.of_forall fun x => by
+    simp only [inv_mul_cancel_left, map_mul, mul_apply_eq_comp, map_smul]
+
+omit [SecondCountableTopology G] in
 /-- Every integrated smooth test sends the Hilbert space into the smooth vectors. -/
-theorem isSmoothVector_integratedAction (f : ManifoldTestFunction I G) (v : π.Space) :
-    IsSmoothVector I π.action (π.integratedAction I μ f v) := by
+theorem isSmoothVector_integratedManifoldTestAction (f : ManifoldTestFunction I G) (v : V) :
+    IsSmoothVector I π (integratedManifoldTestAction I π hπ μ f v) := by
   let : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : LocallyCompactSpace G := ChartedSpace.locallyCompactSpace H G
-  let w : C(G, π.Space) := ⟨fun x => π.action x v,
-    π.continuous_action.comp (continuous_id.prodMk continuous_const)⟩
-  have hi : Integrable (fun x => (f : G → ℂ) x • w x) μ :=
-    (f.contMDiff.continuous.smul w.continuous).integrable_of_hasCompactSupport
-      f.hasCompactSupport.smul_right
-  have heq : orbitMap π.action (π.integratedAction I μ f v) =
+  let w : C(G, V) := ⟨fun x => π x v, hπ.comp (continuous_id.prodMk continuous_const)⟩
+  have heq : orbitMap π (integratedManifoldTestAction I π hπ μ f v) =
       fun p => ∫ x, (f : G → ℂ) (p⁻¹ * x) • w x ∂μ := by
     funext p
-    change π.action p (∫ x, (f : G → ℂ) x • w x ∂μ) = _
-    rw [← (π.action p).integral_comp_comm hi,
-      ← integral_mul_left_eq_self (fun x => (f : G → ℂ) (p⁻¹ * x) • w x) p]
-    apply integral_congr_ae
-    refine Eventually.of_forall fun x => ?_
-    simp only [inv_mul_cancel_left, map_smul, w, ContinuousMap.coe_mk, map_mul, mul_apply_eq_comp]
-  change ContMDiff I 𝓘(ℝ, π.Space) ∞ (orbitMap π.action (π.integratedAction I μ f v))
+    exact (DFunLike.congr_fun (integratedManifoldTestAction_leftTranslate I π hπ μ p f) v).symm
+  change ContMDiff I 𝓘(ℝ, V) ∞ (orbitMap π (integratedManifoldTestAction I π hπ μ f v))
   rw [heq]
   intro p₀
   obtain ⟨D, hDc, hD⟩ := exists_compact_mem_nhds p₀
@@ -70,6 +107,29 @@ theorem isSmoothVector_integratedAction (f : ManifoldTestFunction I G) (v : π.S
     by_contra hne
     exact hx (mem_mul.mpr ⟨p, hp, p⁻¹ * x, subset_tsupport _ hne, mul_inv_cancel_left p x⟩)
   rw [hz, zero_smul]
+
+/-- The integrated action of a smooth test into the smooth vectors of a jointly continuous action. -/
+def smoothIntegratedManifoldTestAction (f : ManifoldTestFunction I G) :
+    V →ₗ[ℂ] smoothVectors I π :=
+  (integratedManifoldTestAction I π hπ μ f).toLinearMap.codRestrict _
+    (isSmoothVector_integratedManifoldTestAction I π hπ μ f)
+
+@[simp]
+theorem coe_smoothIntegratedManifoldTestAction_apply (f : ManifoldTestFunction I G) (v : V) :
+    (smoothIntegratedManifoldTestAction I π hπ μ f v : V) =
+      integratedManifoldTestAction I π hπ μ f v := rfl
+
+end JointAction
+
+namespace IrreducibleUnitaryHilbertRepresentation
+
+variable {K : Subgroup G} (π : IrreducibleUnitaryHilbertRepresentation G K)
+  (μ : Measure G) [μ.IsHaarMeasure]
+
+/-- Every integrated smooth test sends the Hilbert space into the smooth vectors. -/
+theorem isSmoothVector_integratedAction (f : ManifoldTestFunction I G) (v : π.Space) :
+    IsSmoothVector I π.action (π.integratedAction I μ f v) :=
+  isSmoothVector_integratedManifoldTestAction I π.action π.continuous_action μ f v
 
 /-- The integrated action of a smooth test, with codomain the smooth vectors. -/
 def smoothIntegratedAction (f : ManifoldTestFunction I G) :
@@ -145,4 +205,6 @@ theorem dense_smoothVectors : Dense (smoothVectors I π.action : Set π.Space) :
   rintro _ ⟨f, rfl⟩
   exact π.isSmoothVector_integratedAction I μ f v
 
-end Langlands.Archimedean.IrreducibleUnitaryHilbertRepresentation
+end IrreducibleUnitaryHilbertRepresentation
+
+end Langlands.Archimedean

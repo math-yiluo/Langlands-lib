@@ -1,0 +1,5 @@
+# Simultaneous vanishing of negative maximal constant terms
+
+On a finite central covering, suppose each maximal relative constant term of an automorphic function at a standard parabolic \(R\) is a finite sum of relatively cuspidal exponent components. If every nonzero component has negative real exponent on the corresponding complementary simple coroot, all these constant terms vanish. The function is assumed invariant under the lifted rational points of \(P_R\).
+
+Each negative component is bounded on the relative chamber. Subtracting a maximal constant term produces a function with zero constant term at that index, and the finitely many remainders share a derivative-growth exponent. Single-root estimates therefore bound the original function on the chamber. Relative Siegel reduction transfers the bound to the parabolic height fibres, where the negative-exponent vanishing criterion applies. This combines the boundedness and vanishing steps of [Bernstein–Lapid, §6.4](https://doi.org/10.1090/jams/1020).

@@ -46,8 +46,40 @@ section Divergence
 
 variable [FiniteDimensional ℝ X]
 
-/-- Open chart transport intertwines the divergence-corrected derivatives
-of a smooth ambient vector field and its coordinate expression. -/
+/-- Open chart transport intertwines the divergence-corrected derivatives of an ambient
+vector field smooth on the ambient test domain and its coordinate expression. -/
+theorem jacobianNormalizedOpenChartTestCLM_comp_vectorFieldDivergenceTest_of_contDiffOn
+    {V : X → X} (hV : ContDiffOn ℝ ∞ V A) :
+    let hW : ContDiffOn ℝ ∞ (chartVectorField e V) e.source :=
+      contDiffOn_chartVectorField he hei (hV.mono hA)
+    (jacobianNormalizedOpenChartTestCLM he hei L hU hA).comp
+      (vectorFieldDivergenceTest (hW.mono hU)) =
+    (vectorFieldDivergenceTest hV).comp
+      (jacobianNormalizedOpenChartTestCLM he hei L hU hA) := by
+  apply ContinuousLinearMap.ext
+  intro f
+  ext x
+  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
+  rw [congrFun (coe_jacobianNormalizedOpenChartTestCLM he hei L hU hA _) x,
+    vectorFieldDivergenceTest_apply, coe_jacobianNormalizedOpenChartTestCLM]
+  exact jacobianNormalizedChartTestCLM_vectorFieldDivergenceTest_apply
+    he hei L hU (hV.mono hA) f x
+
+/-- Distributional vector-field derivatives commute with normalized open-chart restriction. -/
+theorem jacobianNormalizedOpenChartDistribution_comp_vectorFieldDivergenceTest_of_contDiffOn
+    (D : 𝓓'(A, F)) {V : X → X} (hV : ContDiffOn ℝ ∞ V A) :
+    let hW : ContDiffOn ℝ ∞ (chartVectorField e V) e.source :=
+      contDiffOn_chartVectorField he hei (hV.mono hA)
+    (jacobianNormalizedOpenChartDistribution he hei L hU hA D).comp
+      (vectorFieldDivergenceTest (hW.mono hU)) =
+    jacobianNormalizedOpenChartDistribution he hei L hU hA
+      (D.comp (vectorFieldDivergenceTest hV)) := by
+  apply DFunLike.ext
+  intro f
+  exact congrArg D (DFunLike.congr_fun
+    (jacobianNormalizedOpenChartTestCLM_comp_vectorFieldDivergenceTest_of_contDiffOn
+      he hei L hU hA hV) f)
+
 theorem jacobianNormalizedOpenChartTestCLM_comp_vectorFieldDivergenceTest
     {V : X → X} (hV : ContDiff ℝ ∞ V) :
     let hW : ContDiffOn ℝ ∞ (chartVectorField e V) e.source :=
@@ -55,25 +87,9 @@ theorem jacobianNormalizedOpenChartTestCLM_comp_vectorFieldDivergenceTest
     (jacobianNormalizedOpenChartTestCLM he hei L hU hA).comp
       (vectorFieldDivergenceTest (hW.mono hU)) =
     (vectorFieldDivergenceTest hV.contDiffOn).comp
-      (jacobianNormalizedOpenChartTestCLM he hei L hU hA) := by
-  let hW := (contDiffOn_chartVectorField he hei hV.contDiffOn).mono hU
-  let T := jacobianNormalizedOpenChartTestCLM he hei L hU hA
-  let S := jacobianNormalizedChartTestCLM he hei L hU
-  change T.comp (vectorFieldDivergenceTest hW) = (vectorFieldDivergenceTest hV.contDiffOn).comp T
-  apply ContinuousLinearMap.ext
-  intro f
-  ext x
-  have h := DFunLike.congr_fun
-    (jacobianNormalizedChartTestCLM_comp_vectorFieldDivergenceTest he hei L hU hV) f
-  have hx : S (vectorFieldDivergenceTest hW f) x =
-      vectorFieldDivergenceTest hV.contDiffOn (S f) x :=
-    DFunLike.congr_fun h x
-  change T (vectorFieldDivergenceTest hW f) x =
-    vectorFieldDivergenceTest hV.contDiffOn (T f) x
-  rw [congrFun (coe_jacobianNormalizedOpenChartTestCLM he hei L hU hA _) x,
-    vectorFieldDivergenceTest_apply, coe_jacobianNormalizedOpenChartTestCLM]
-  rw [vectorFieldDivergenceTest_apply] at hx
-  exact hx
+      (jacobianNormalizedOpenChartTestCLM he hei L hU hA) :=
+  jacobianNormalizedOpenChartTestCLM_comp_vectorFieldDivergenceTest_of_contDiffOn
+    he hei L hU hA hV.contDiffOn
 
 theorem jacobianNormalizedOpenChartDistribution_comp_vectorFieldDivergenceTest
     (D : 𝓓'(A, F)) {V : X → X} (hV : ContDiff ℝ ∞ V) :
@@ -82,11 +98,9 @@ theorem jacobianNormalizedOpenChartDistribution_comp_vectorFieldDivergenceTest
     (jacobianNormalizedOpenChartDistribution he hei L hU hA D).comp
       (vectorFieldDivergenceTest (hW.mono hU)) =
     jacobianNormalizedOpenChartDistribution he hei L hU hA
-      (D.comp (vectorFieldDivergenceTest hV.contDiffOn)) := by
-  apply DFunLike.ext
-  intro f
-  exact congrArg D (DFunLike.congr_fun
-    (jacobianNormalizedOpenChartTestCLM_comp_vectorFieldDivergenceTest he hei L hU hA hV) f)
+      (D.comp (vectorFieldDivergenceTest hV.contDiffOn)) :=
+  jacobianNormalizedOpenChartDistribution_comp_vectorFieldDivergenceTest_of_contDiffOn
+    he hei L hU hA D hV.contDiffOn
 
 end Divergence
 

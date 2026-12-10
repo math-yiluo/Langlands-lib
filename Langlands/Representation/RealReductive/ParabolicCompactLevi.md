@@ -1,0 +1,106 @@
+# Elements of `K` normalizing a parabolic subalgebra centralize its split component
+
+Let `R` be a linear real reductive group with Lie algebra `𝔤`, maximal compact
+subgroup `K = R.maximalCompact` and positive involution `†`, and let `P` be a
+parabolic pair with split part `𝔞`, regular element `H₀ ∈ 𝔞`, Levi algebra
+`𝔩 = P.leviLie = Z_𝔤(𝔞)`, nilradical `𝔫 = P.nilradical` and parabolic
+subalgebra `𝔭 = P.parabolicSubalgebra`. The main result is
+
+* `ParabolicPair.mem_leviSubgroup_of_mem_maximalCompact`: if
+  `AdjointTorusCentralizerStatement` holds and `R` is of inner type, then every
+  `k ∈ K` in the parabolic subgroup `P.parabolicSubgroup` (that is, with
+  `Ad(k) 𝔭 = 𝔭`) lies in the Levi subgroup `P.leviSubgroup`, i.e. `Ad(k)`
+  fixes `𝔞` pointwise.
+
+In the notation of Knapp, *Representation Theory of Semisimple Groups* (1986),
+§V.5, printed p. 133, this is the inclusion `K ∩ P ⊆ Z_G(A)`, the step that
+places the compact part of the parabolic subgroup in its Levi factor.
+
+Throughout, `B(x, y) = involutionTraceForm R.dagger x y` is the positive
+definite trace form of `†` on the ambient algebra `𝔸`.
+
+## Facts about `Ad(k)` for `k ∈ K`
+
+In the namespace `RealReductiveGroup`: `Ad(g)` is multiplicative on `𝔸`
+(`ad_map_mul`) and preserves `𝔤` (`ad_mem_lieAlgebra_of_mem`); for `k ∈ K`,
+`k† = k⁻¹` in `𝔸` (`dagger_toUnits_of_mem_maximalCompact`), so `Ad(k)`
+commutes with `†` (`ad_dagger_of_mem_maximalCompact`) and is a `B`-isometry
+(`involutionTraceForm_ad_of_mem_maximalCompact`). Also
+`eq_zero_of_involutionTraceForm_self_le`: `B(x, x) ≤ 0` forces `x = 0`.
+
+## `𝔭 ∩ 𝔭† = 𝔩`, and `Ad(k)` preserves `𝔩`, `𝔫` and `𝔞`
+
+* `rootSpace_zero_eq_leviLie` and `parabolicSubalgebra_eq`: the zero root space
+  is `𝔩`, so `𝔭 = 𝔩 ⊔ 𝔫`.
+* `involutionTraceForm_nilradical_leviLie` and
+  `involutionTraceForm_nilradical_dagger`: `B(𝔫, 𝔩) = 0` and `B(𝔫, 𝔫†) = 0`.
+  Both come from the contraction-space orthogonality lemmas
+  `involutionTraceForm_eq_zero_of_commute` and
+  `involutionTraceForm_eq_zero_of_contraction`, applied to the regular unit of
+  `P`. These need the normed-algebra instances `moduleNormedRing`,
+  `moduleNormedAlgebra` and `moduleNormedRing_completeSpace`, declared as local
+  instances of low priority in a section.
+* `mem_leviLie_of_mem_parabolicSubalgebra`: if `x ∈ 𝔭` and `x† ∈ 𝔭`, then
+  `x ∈ 𝔩`. Write `x = l + n` and `x† = l' + n'` with `l, l' ∈ 𝔩` and
+  `n, n' ∈ 𝔫`. Then `n - n'† = l'† - l` lies in `𝔩` and is `B`-orthogonal to
+  `𝔩` (as `B(𝔫, 𝔩) = 0` and `B(𝔫†, 𝔩) = 0`), so `l'† = l` and `n = n'†`.
+  Then `B(n, n) = B(n, n'†) = 0`, so `n = 0`.
+* For `k ∈ K ∩ P`: `ad_mem_leviLie` (`Ad(k) 𝔩 ⊆ 𝔭 ∩ 𝔭† = 𝔩`, since `Ad(k)`
+  commutes with `†` and `𝔩† = 𝔩`); `ad_mem_nilradical_of_mem_compact_parabolic` (the `𝔩`-component of
+  `Ad(k) n` is orthogonal to `Ad(k) n`, because `Ad(k⁻¹) 𝔩 ⊆ 𝔩` and `Ad(k)` is
+  an isometry, and to the `𝔫`-component, so it vanishes); and
+  `ad_mem_splitPart` (`Ad(k) H` is `†`-fixed and commutes with everything that
+  commutes with `𝔞`, because `Ad(k⁻¹)` preserves `𝔩`, so it lies in `𝔞` by
+  `ParabolicPair.mem_splitPart`).
+
+## A fixed point in the positive cone
+
+`exists_fixed_mem_cone`: for `k ∈ K ∩ P` there is `H̄ ∈ 𝔞` with
+`B(n, n) ≤ B([H̄, n], n)` for all `n ∈ 𝔫` and `Ad(k) H̄ = H̄`.
+
+* The map `S = ad H₀` is `B`-symmetric, because `H₀† = H₀`. The nilradical `𝔫`
+  is a sum of eigenspaces of `S` for the positive values `α(H₀)` of the
+  positive roots. `exists_pos_mul_le_of_isSymmetric` (module
+  `PositiveFormFixedPoint`) gives `c > 0` with `c B(n, n) ≤ B([H₀, n], n)` on
+  `𝔫`, so `c⁻¹ H₀` lies in the cone
+  `C = {H ∈ 𝔞 | B(n, n) ≤ B([H, n], n) for all n ∈ 𝔫}`.
+* `C` is cut out of the subspace `𝔞` by the closed half-spaces
+  `B(n, n) ≤ B([H, n], n)`, indexed by `n ∈ 𝔫`. `Ad(k)` maps `C` into itself:
+  `Ad(k)` preserves `𝔞`, `Ad(k⁻¹)` preserves `𝔫`, and `Ad(k)` is an isometry.
+  It is also a `B`-isometry of `𝔸`.
+* `exists_fixed_mem_of_isometry` (module `PositiveFormFixedPoint`) gives a
+  fixed point `H̄` of `Ad(k)` in `C`.
+
+`mem_leviLie_of_commute`: if `H̄ ∈ C` and `X ∈ 𝔤` commutes with `H̄`, then
+`X ∈ 𝔩`. The proof writes `X = a + z + b†`, with `a, b` in the Iwasawa
+nilpotent space of `H₀` and `z` in the zero eigenspace of `ad H₀`, by
+`RealReductiveGroup.iwasawaNilpotentSpace_sup_zero_sup_dagger_eq_top`. Here
+`a, b ∈ 𝔫` (`iwasawaNilpotentSpace_le_nilradical`) and `z ∈ 𝔩`. Since `ad H̄`
+preserves `𝔫` (`lie_mem_nilradical`) and commutes with `z`, `[H̄, X] = 0`
+gives `[H̄, a] = [H̄, b]†`, an element of `𝔫 ∩ 𝔫†`. Since `B(𝔫, 𝔫†) = 0`, it
+vanishes, so `[H̄, a] = [H̄, b] = 0`. The cone inequality then gives
+`B(a, a) ≤ 0` and `B(b, b) ≤ 0`, hence `a = b = 0`.
+
+## The main result
+
+For `k ∈ K ∩ P`, take `H̄` as above. `Ad(k)` on `𝔤_ℂ` lies in the adjoint group
+(`R` is of inner type) and commutes with `ad (1 ⊗ H̄)`
+(`RealReductiveGroup.complexAdjoint_mul_ad_eq` from `LeviInnerType`).
+`AdjointTorusCentralizerStatement` with `𝒜 = {H̄}` places it in the group
+generated by the `exp (ad Y)` with `[Y, 1 ⊗ H̄] = 0`. Each real `Z ∈ 𝔤`
+commuting with `H̄` lies in `𝔩` (`mem_leviLie_of_commute`) and so commutes with
+every `H ∈ 𝔞`. By `lie_one_tmul_eq_zero_of_imp`, every such `Y` commutes with
+`1 ⊗ H`. Hence `Ad(k)` fixes `1 ⊗ H` (`apply_eq_self_of_mem_closure`), so
+`Ad(k) H = H` (`RealReductiveGroup.ad_eq_of_complexAdjoint_eq`), which is
+membership in `P.leviSubgroup`.
+
+## Sources
+
+Knapp, *Representation Theory of Semisimple Groups* (1986), §V.5, (5.7) and
+(i)–(iii), printed p. 133, and Clozel–Delorme, *Le théorème de Paley–Wiener
+invariant pour les groupes de Lie réductifs. II* (1990), §1.2, printed p. 197,
+for the Langlands decomposition `P = MAN` with `M A = Z_G(A)`. The input
+`AdjointTorusCentralizerStatement` is a form of Borel, *Linear Algebraic
+Groups*, second enlarged edition (1991), Corollary 11.12, printed p. 152. The
+fixed-point argument through the point of least norm of an invariant convex
+cone is the proof implemented here; the sources argue differently.

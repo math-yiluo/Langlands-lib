@@ -39,8 +39,9 @@ private theorem transfer_eq_self {s : Fin B.length → ℂ}
     tensorOp_id_on_leviSpan (D.slice_mem_of_mem_compact hf (κ.part_mem g)),
     apply_eq_slice_part s κ (D.invariant f hf) g]
 
-/-- Induction of the actual singleton standard blocks agrees, as a scalar function space,
-with the standard module of the twisted list. -/
+/-- When the ranks match the block sizes, the compact-finite normalized induction of the
+singleton standard blocks equals the `O(N)`-finite submodule of the real standard module
+of the twisted list, as a complex submodule of scalar functions on `GL_N(ℝ)`. -/
 theorem inducedKFinite_realStandardSingletonBlocks (x : Fin B.length → RealBlock)
     (hx : ∀ i, (x i).rank = B.size i) (s : Fin B.length → ℂ) :
     inducedKFinite (realStandardSingletonBlocks B x) s =

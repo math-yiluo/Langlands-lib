@@ -1,0 +1,5 @@
+# Proof by projection to the highest line
+
+The matrix units shift the grading eigenvalue by real differences of diagonal entries. The sum of eigenspaces with eigenvalues differing from the highest one by a real number is invariant under the matrix units, hence exhausts the irreducible module. The extremal eigenspace theorem gives the highest line and eliminates the eigenspaces of larger grade.
+
+On the quotient by the lower eigenspaces choose a functional sending the image of the highest vector to \(1\). Every matrix of strictly negative grade has image in the lower eigenspaces. Diagonal matrices preserve those eigenspaces and have the given action on the highest line. Composing with the quotient map gives a functional killed by the opposite raising operators and with negative diagonal weight under the contragredient action. The argument uses the grading version of the cyclic highest-weight decomposition in Humphreys, *Introduction to Lie Algebras and Representation Theory* (1972), §20.2, printed pp. 108–109.

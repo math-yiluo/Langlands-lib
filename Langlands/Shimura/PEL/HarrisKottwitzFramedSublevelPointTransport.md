@@ -1,0 +1,5 @@
+# Path transport of framed Harris sublevel lifts
+
+`transportedFramedSublevelPointLift` forms the framed lift of a Harris representative at one point and transports its fine orbit along a finite étale path to a second point. The smaller-level orbit at the first point is assumed fixed by the fundamental group of the new base. `framedSublevelPointLift_transport` identifies this result with the lift defined at the second point by transporting the coarse representative and its specified frame along the pushforward of the path. Forming the latter lift uses the fixedness of the smaller-level orbit at the second point.
+
+The first projections of the two representatives are the same pulled-back polarized action. The second projections are fixed orbits. Their equality reduces to equality of the two frame orbits, using the definition of fixed-orbit path transport. The frame equality is the inverse base-change square `weilAdelicFrameBaseChange_symm_transport`, which follows from base change and path transport on the rational Tate module. This comparison is derived from the definitions of the framed lift and of Tate transport.

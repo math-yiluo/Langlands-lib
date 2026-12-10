@@ -1,0 +1,5 @@
+# The source Jacquet tensor in table coordinates
+
+Suppose that the normalized Jacquet module of each inducing block in a source intersection is an external tensor of representations on its refined blocks. Then the normalized refined Jacquet module of the whole inducing representation is the external tensor of all those factors in the order of the flattened source refinement. This derives the source tensor used in the Jacquet summands of Waldspurger III.5. [Waldspurger, *Sur les intégrales orbitales tordues pour les groupes linéaires. Un lemme fondamental*, Canadian Journal of Mathematics 43 (1991), 852–896](https://doi.org/10.4153/CJM-1991-049-5)
+
+The proof uses `RefinedJacquetTensor.jacquetEquiv` to compute the normalized Jacquet module of the tensor. It applies the given equivalences on each inducing block and uses `FiniteTensor.glRefinementEquiv` in the source coordinates to flatten the result. The rank casts cancel at each cell by the inverse law for `BlockShape.flattenBlockEquiv`.

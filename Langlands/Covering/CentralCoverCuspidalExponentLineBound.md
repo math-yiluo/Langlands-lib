@@ -1,0 +1,5 @@
+# Negative cuspidal exponents in a relative chamber
+
+Let \(R=Q\cup\{\beta\}\) at the level of simple roots. A relatively cuspidal automorphic function on a finite central covering with one unnormalized split exponent at \(Q\) is bounded on the relative chamber at \(R\) when the real part of its exponent pairs negatively with \(\beta^\vee\). The chamber restricts the forms annihilating the coroots of \(R\) and the compact factors as in the statement.
+
+The proof projects \(\beta^\vee\) onto the split directions of \(Q\). The lifted logarithmic section evaluates the polynomial part of the exponent on that line. At each interpolation node the \(Q\)-root inequalities and the bounded complementary forms allow the relative chamber bound for the cuspidal component. The negative exponential controls the resulting polynomial on the half-line determined by the chamber inequalities. This is the single-exponent step of the boundedness argument in [Bernstein–Lapid, §6.4](https://doi.org/10.1090/jams/1020).

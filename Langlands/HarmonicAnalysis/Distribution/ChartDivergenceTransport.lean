@@ -1,3 +1,4 @@
+import Langlands.HarmonicAnalysis.Distribution.ChartTestExtensionDerivative
 import Langlands.HarmonicAnalysis.Distribution.NormalizedChartDistribution
 import Langlands.HarmonicAnalysis.Distribution.VectorFieldDivergenceTest
 
@@ -80,22 +81,20 @@ def jacobianNormalizedChartTestCLM : 𝓓(Ω, ℝ) →L[ℝ] 𝓓((⊤ : Opens X
   (chartTestToFullCLM e hei).comp ((TestFunction.monoCLM ℝ).comp
     (localScalarMultiplierCLM (contDiffOn_inv_chartAbsJacobian he hei L hΩ)))
 
-/-- Jacobian-normalized test transport intertwines the negative
-divergence-corrected derivatives of corresponding vector fields. -/
-theorem jacobianNormalizedChartTestCLM_comp_vectorFieldDivergenceTest
-    {V : X → X} (hV : ContDiff ℝ ∞ V) :
+/-- The pointwise transpose transport formula for a field smooth on the chart target. -/
+theorem jacobianNormalizedChartTestCLM_vectorFieldDivergenceTest_apply
+    {V : X → X} (hV : ContDiffOn ℝ ∞ V e.target) (f : 𝓓(Ω, ℝ)) (y : X) :
     let hW : ContDiffOn ℝ ∞ (chartVectorField e V) e.source :=
-      contDiffOn_chartVectorField he hei hV.contDiffOn
-    (jacobianNormalizedChartTestCLM he hei L hΩ).comp
-      (vectorFieldDivergenceTest (hW.mono hΩ)) =
-    (vectorFieldDivergenceTest hV.contDiffOn).comp
-      (jacobianNormalizedChartTestCLM he hei L hΩ) := by
+      contDiffOn_chartVectorField he hei hV
+    let g := jacobianNormalizedChartTestCLM he hei L hΩ f
+    jacobianNormalizedChartTestCLM he hei L hΩ (vectorFieldDivergenceTest (hW.mono hΩ) f) y =
+      -(fderiv ℝ g y (V y) + g y * vectorFieldDivergence V y) := by
   let W := chartVectorField e V
-  let hW : ContDiffOn ℝ ∞ W e.source := contDiffOn_chartVectorField he hei hV.contDiffOn
+  let hW : ContDiffOn ℝ ∞ W e.source := contDiffOn_chartVectorField he hei hV
   let J := chartAbsJacobian L e
   let hJi := contDiffOn_inv_chartAbsJacobian he hei L hΩ
   let hV' : ContDiffOn ℝ ∞ (vectorFieldDivergence V) e.target :=
-    contDiffOn_vectorFieldDivergence (Ω := chartTarget e) hV.contDiffOn
+    contDiffOn_vectorFieldDivergence (Ω := chartTarget e) hV
   let hT : ContDiffOn ℝ ∞ (vectorFieldDivergence V ∘ e) e.source :=
     hV'.comp he (fun _ hx => e.map_source hx)
   let S : 𝓓(Ω, ℝ) →L[ℝ] 𝓓(chartSource e, ℝ) :=
@@ -105,8 +104,6 @@ theorem jacobianNormalizedChartTestCLM_comp_vectorFieldDivergenceTest
         ((TestFunction.monoCLM ℝ (localScalarMultiplierCLM hJi f) :
           𝓓(chartSource e, ℝ)) : E → ℝ) = localScalarMultiplierCLM hJi f from by simp [hΩ]) x
     exact h.trans (localScalarMultiplierCLM_apply _ _ _)
-  apply ContinuousLinearMap.ext
-  intro f
   have hff : (f : E → ℝ) = (S f : E → ℝ) * J := by
     funext x
     change f x = S f x * J x
@@ -127,7 +124,7 @@ theorem jacobianNormalizedChartTestCLM_comp_vectorFieldDivergenceTest
       have hdf := hSf.mul hJ
       change HasFDerivAt ((S f : E → ℝ) * J) _ x at hdf
       rw [← hff] at hdf
-      have hJd := fderiv_chartAbsJacobian_chartVectorField he hei L hV.contDiffOn (hΩ hx)
+      have hJd := fderiv_chartAbsJacobian_chartVectorField he hei L hV (hΩ hx)
       rw [hS, vectorFieldDivergenceTest_apply, hdf.fderiv]
       have hfx : f x = S f x * J x := congrFun hff x
       have hJd' : fderiv ℝ J x (W x) =
@@ -147,22 +144,38 @@ theorem jacobianNormalizedChartTestCLM_comp_vectorFieldDivergenceTest
         (vectorFieldDivergenceTest (hW.mono hΩ) f).zero_on_compl hx
       simp only [hS, hgx, fderiv_of_notMem_tsupport ℝ hn, zero_apply, hfx, zero_mul,
         add_zero, neg_zero]
-  change chartTestToFullCLM e hei (S (vectorFieldDivergenceTest (hW.mono hΩ) f)) =
-    vectorFieldDivergenceTest hV.contDiffOn (chartTestToFullCLM e hei (S f))
-  rw [hψ, map_neg, map_add,
-    chartTestToFullCLM_smoothVectorFieldDerivativeTest e hei hV hW]
-  ext y
-  rw [vectorFieldDivergenceTest_apply]
-  change -(fderiv ℝ (chartTestToFullCLM e hei (S f)) y (V y) +
-    chartTestToFullCLM e hei (localScalarMultiplierCLM hT (S f)) y) =
+  change chartTestToFullCLM e hei (S (vectorFieldDivergenceTest (hW.mono hΩ) f)) y =
     -(fderiv ℝ (chartTestToFullCLM e hei (S f)) y (V y) +
       chartTestToFullCLM e hei (S f) y * vectorFieldDivergence V y)
+  rw [hψ, map_neg, map_add, neg_apply, add_apply]
   by_cases hy : y ∈ e.target
-  · rw [chartTestToFullCLM_apply_of_mem e hei _ hy,
-      chartTestToFullCLM_apply_of_mem e hei (S f) hy, localScalarMultiplierCLM_apply]
-    simp only [Function.comp_apply, e.right_inv hy]
-  · rw [chartTestToFullCLM_apply_of_notMem e hei _ hy,
-      chartTestToFullCLM_apply_of_notMem e hei (S f) hy, zero_mul]
+  · rw [chartTestToFullCLM_apply_of_mem e hei _ hy, smoothVectorFieldDerivativeTest_apply,
+      chartTestToFullCLM_apply_of_mem e hei _ hy, chartTestToFullCLM_apply_of_mem e hei (S f) hy,
+      localScalarMultiplierCLM_apply, fderiv_chartTestToFullCLM e hei (S f) hy]
+    simp only [Function.comp_apply, ContinuousLinearMap.comp_apply, W, chartVectorField, e.right_inv hy]
+  · have hn : y ∉ tsupport (chartTestToFullCLM e hei (S f) : X → ℝ) := by
+      intro hs
+      obtain ⟨x, hx, rfl⟩ := tsupport_chartTestToFullCLM_subset e hei (S f) hs
+      exact hy (e.map_source ((S f).tsupport_subset hx))
+    simp only [chartTestToFullCLM_apply_of_notMem e hei _ hy,
+      fderiv_of_notMem_tsupport ℝ hn, zero_apply, zero_mul, add_zero]
+
+/-- Jacobian-normalized test transport intertwines the negative
+divergence-corrected derivatives of corresponding vector fields. -/
+theorem jacobianNormalizedChartTestCLM_comp_vectorFieldDivergenceTest
+    {V : X → X} (hV : ContDiff ℝ ∞ V) :
+    let hW : ContDiffOn ℝ ∞ (chartVectorField e V) e.source :=
+      contDiffOn_chartVectorField he hei hV.contDiffOn
+    (jacobianNormalizedChartTestCLM he hei L hΩ).comp
+      (vectorFieldDivergenceTest (hW.mono hΩ)) =
+    (vectorFieldDivergenceTest hV.contDiffOn).comp
+      (jacobianNormalizedChartTestCLM he hei L hΩ) := by
+  apply ContinuousLinearMap.ext
+  intro f
+  ext y
+  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, vectorFieldDivergenceTest_apply]
+  exact jacobianNormalizedChartTestCLM_vectorFieldDivergenceTest_apply
+    he hei L hΩ hV.contDiffOn f y
 
 /-- The corresponding derivatives of distributions commute with
 restriction to a Jacobian-normalized chart. -/

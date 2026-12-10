@@ -58,7 +58,8 @@ private theorem realCharacter_sign :
   rw [(dᵥ).character_eq]
   simp
 
-private theorem inclusion_realAngleHalfTurn {i j : Fin r} (hij : j.val = i.val + 1) :
+/-- The projected half-turn is the adjacent real coroot at `-1`. -/
+theorem inclusion_realAngleHalfTurn {i j : Fin r} (hij : j.val = i.val + 1) :
     (Pᵥ).inclusion r (blockRotation r i Real.pi) = kpCorootMatrix i j ((Pᵥ).unitIdele.toMonoidHom (-1)) := by
   have hp : (i : ℕ) + 1 < r := hij ▸ j.isLt
   have hi : RealBlockRotation.ia hp = i := Fin.ext rfl
@@ -131,7 +132,7 @@ private theorem height_rootPowerElement (hA : ∀ a : A, a ^ n = 1) {i j : Fin r
 private theorem rootPowerElement_action [TopologicalSpace E]
     {σ : RationalGL K r →* E} (U : UnipotentLiftFamily p σ) {i j : Fin r} {ω : M →* ℂˣ}
     (hA : ∀ a : A, a ^ n = 1)
-    (hij : j.val = i.val + 1) (hχ : IsKPRootPowerHeckeCharacter D c ω i j χ)
+    (hij : i ≠ j) (hχ : IsKPRootPowerHeckeCharacter D c ω i j χ)
     (ν : Fin r → ℂ) {f : E → ℂ}
     (hf : IsBorelInducedLaw p U M (kpPowerCenterPreimage_le_borelPreimage D c)
       (kpEisensteinTwist D c ν ω) f) (x : Ideles K) (g : E) :
@@ -139,16 +140,15 @@ private theorem rootPowerElement_action [TopologicalSpace E]
       (χ.onIdeles x : ℂ) *
         Complex.exp ((n : ℂ) * (ν i - ν j) *
           (Real.log ((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) : ℂ)) *
-        ((((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) ^ (n : ℝ) : ℝ) : ℂ) * f g := by
-  have hne : i ≠ j := by omega
+        ((((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) ^
+          ((n : ℝ) * (borelRho r i - borelRho r j)) : ℝ) : ℂ) * f g := by
   let m := kpRootPowerElement D c hA i j x
   have hp : p m = diag ((Pi.mulSingle i x * Pi.mulSingle j x⁻¹ : Fin r → Ideles K) ^ n) := by
     rw [projection_rootPowerElement D c hA, kpCorootMatrix, MonoidHom.comp_apply, map_pow,
       kpCorootTuple_apply]
-  rw [hf.1 m g, kpEisensteinTwist_apply, height_rootPowerElement D c hA hne,
+  rw [hf.1 m g, kpEisensteinTwist_apply, height_rootPowerElement D c hA hij,
     ← hχ.onIdeles_eq D c hA, HeckeCharacter.normPower_apply, IdeleAbsoluteValue.ideleClass_class,
-    borelHalfModulus_of_map_eq_diagonal _ hp, prod_full_rpow_rootPower (borelRho r) hne,
-    borelRho_sub_of_succ r hij, mul_one]
+    borelHalfModulus_of_map_eq_diagonal _ hp, prod_full_rpow_rootPower (borelRho r) hij]
 
 private theorem realCharacter_sign_degreeTwo (hn : n = 2) (hA : ∀ a : A, a ^ n = 1)
     {i j : Fin r} {ω : M →* ℂˣ} (hχ : IsKPRootPowerHeckeCharacter D c ω i j χ) :
@@ -185,9 +185,78 @@ theorem kpRealRootExponent_re {i j : Fin r} {ω : M →* ℂˣ}
   simp only [Complex.ofReal_one, mul_one, one_mul] at h
   exact Real.exp_injective h
 
-/-- In the real angle chart a positive coroot acts on a twisted section by its local inducing
-exponent together with the height twist and the Borel half modulus. A section with odd root
-character has opposite values at the two ends of the rotation interval. -/
+/-- A positive real coroot acts by the local root exponent, height twist and full
+coroot contribution to the Borel half modulus. A lift of the negative unit coroot
+acts by negation when the root power character is odd. -/
+def KPRealCorootCovarianceStatement (hv : v.IsReal) (χ : HeckeCharacter K)
+    {i j : Fin r} {ω : M →* ℂˣ} [TopologicalSpace E]
+    {σ : RationalGL K r →* E} (U : UnipotentLiftFamily p σ) : Prop :=
+  (primitiveRoots n K).Nonempty → (∀ a : A, a ^ n = 1) →
+  i ≠ j → IsKPRootPowerHeckeCharacter D c ω i j χ →
+  let P := ArchimedeanPlaceModel.ofIsReal hv
+  let d := realCompletionCharacterData hv (χ.infiniteComponent v)
+  (∀ (a : ℝ → E), a 0 = 1 → (∀ s t, a (s + t) = a s * a t) →
+    (∀ t, p (a t) = P.inclusion r (realAnglePositiveCoroot i j t)) →
+    ∀ (ν : Fin r → ℂ) (f : E → ℂ),
+      IsBorelInducedLaw p U M (kpPowerCenterPreimage_le_borelPreimage D c)
+        (kpEisensteinTwist D c ν ω) f →
+      ∀ (t : ℝ) (g : E), f (a t * g) =
+        Complex.exp ((d.exponent / (n : ℂ) + (ν i - ν j) +
+          ((borelRho r i - borelRho r j : ℝ) : ℂ)) * (t : ℂ)) * f g) ∧
+  (∀ d₀ : E, p d₀ = kpCorootMatrix i j (P.unitIdele.toMonoidHom (-1)) →
+    ∀ (ν : Fin r → ℂ) (f : E → ℂ),
+      IsBorelInducedLaw p U M (kpPowerCenterPreimage_le_borelPreimage D c)
+        (kpEisensteinTwist D c ν ω) f →
+      d.parity ≠ 0 → ∀ g : E, f g + f (d₀ * g) = 0)
+
+theorem kpRealCorootCovariance [TopologicalSpace E]
+    {σ : RationalGL K r →* E} (U : UnipotentLiftFamily p σ) {i j : Fin r} {ω : M →* ℂˣ} :
+    KPRealCorootCovarianceStatement D c hv χ U (i := i) (j := j) (ω := ω) := by
+  intro hζ hA hij hχ
+  constructor
+  · intro a ha₀ hadd hproj ν f hf t g
+    have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
+    have hscale : (n : ℝ) * (t / n) = t := mul_div_cancel₀ _ hn
+    have helem : (kpRootPowerElement D c hA i j ((Pᵥ).unitIdele.toMonoidHom (expUnit (t / n))) : E) =
+        a t :=
+      (kpRealPositiveCorootPower D c hA Pᵥ hij a ha₀ hadd hproj (t / n)).trans
+        (congrArg a hscale)
+    let ρ := borelRho r i - borelRho r j
+    have hmod : ((Real.exp (t / n) ^ ((n : ℝ) * ρ) : ℝ) : ℂ) =
+        Complex.exp ((ρ : ℂ) * (t : ℂ)) := by
+      rw [← Real.exp_mul, ← mul_assoc, mul_comm (t / n), hscale, Complex.ofReal_exp,
+        Complex.ofReal_mul, mul_comm]
+    rw [← helem, rootPowerElement_action χ D c U hA hij hχ ν hf, realCharacter_exp hv χ,
+      full_realPlaceIdele_exp hv, Real.log_exp, hmod, ← Complex.exp_add, ← Complex.exp_add]
+    congr 2
+    dsimp only [ρ]
+    push_cast
+    have hn' : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
+    field_simp
+  · intro d₀ hd₀ ν f hf hodd g
+    have hparity : (dᵥ).parity.val = 1 := by
+      have hlt := (dᵥ).parity.isLt
+      have hnonzero : (dᵥ).parity.val ≠ 0 := fun h => hodd (Fin.ext h)
+      omega
+    have hnorm : ((IdeleAbsoluteValue.full K ((Pᵥ).unitIdele.toMonoidHom (-1)) : ℝ≥0) : ℝ) = 1 := by
+      rw [full_realPlaceIdele hv]
+      simp
+    rcases eq_one_or_eq_two_of_isReal hζ hv with hn | hn
+    · let x : Ideles K := (Pᵥ).unitIdele.toMonoidHom (-1)
+      obtain ⟨b, hb⟩ := kpNumberFieldAdelicProjection_surjective D (kpSignMatrix K i)
+      have helem : (kpRootPowerElement D c hA i j x : E) = d₀ := by
+        change kpRootPowerLift D (kpSignMatrix K i) (kpCorootMatrix i j x) = _
+        change p d₀ = kpCorootMatrix i j x at hd₀
+        rw [← hb, ← hd₀, kpRootPowerLift_eq D hA]
+        simp [hn]
+      rw [← helem, rootPowerElement_action χ D c U hA hij hχ ν hf,
+        show x = (Pᵥ).unitIdele.toMonoidHom (-1) from rfl, realCharacter_sign hv χ, hparity, hnorm]
+      simp
+    · exact (hodd (kpRealRootParity_eq_zero_of_degree_two hv χ D c hn hA hχ)).elim
+
+/-- In the real angle chart a positive coroot acts by its local inducing exponent,
+the height twist and the simple Borel half modulus. In odd parity the two angular
+endpoint values sum to zero. -/
 def KPRealAngleCovarianceStatement (hv : v.IsReal) (χ : HeckeCharacter K)
     {i j : Fin r} {ω : M →* ℂˣ} [TopologicalSpace E]
     {σ : RationalGL K r →* E} (U : UnipotentLiftFamily p σ) : Prop :=
@@ -213,42 +282,8 @@ theorem kpRealAngleCovariance [TopologicalSpace E]
     KPRealAngleCovarianceStatement D c hv χ U (i := i) (j := j) (ω := ω) := by
   intro hζ hA hij hχ
   have hne : i ≠ j := by omega
-  constructor
-  · intro a ha₀ hadd hproj ν f hf t g
-    have hn : (n : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne n
-    have hscale : (n : ℝ) * (t / n) = t := mul_div_cancel₀ _ hn
-    have helem : (kpRootPowerElement D c hA i j ((Pᵥ).unitIdele.toMonoidHom (expUnit (t / n))) : E) =
-        a t :=
-      (kpRealPositiveCorootPower D c hA Pᵥ hne a ha₀ hadd hproj (t / n)).trans
-        (congrArg a hscale)
-    have hmod : ((Real.exp (t / n) ^ (n : ℝ) : ℝ) : ℂ) = Complex.exp (t : ℂ) := by
-      rw [← Real.exp_mul, mul_comm (t / n), hscale, Complex.ofReal_exp]
-    rw [← helem, rootPowerElement_action χ D c U hA hij hχ ν hf, realCharacter_exp hv χ,
-      full_realPlaceIdele_exp hv, Real.log_exp, hmod, ← Complex.exp_add, ← Complex.exp_add]
-    congr 2
-    push_cast
-    have hn' : (n : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne n
-    field_simp
-  · intro k hk ν f hf hodd g
-    have hparity : (dᵥ).parity.val = 1 := by
-      have hlt := (dᵥ).parity.isLt
-      have hnonzero : (dᵥ).parity.val ≠ 0 := fun h => hodd (Fin.ext h)
-      omega
-    have hnorm : ((IdeleAbsoluteValue.full K ((Pᵥ).unitIdele.toMonoidHom (-1)) : ℝ≥0) : ℝ) = 1 := by
-      rw [full_realPlaceIdele hv]
-      simp
-    rcases eq_one_or_eq_two_of_isReal hζ hv with hn | hn
-    · let x : Ideles K := (Pᵥ).unitIdele.toMonoidHom (-1)
-      have hp := hk.trans (inclusion_realAngleHalfTurn hv hij)
-      obtain ⟨b, hb⟩ := kpNumberFieldAdelicProjection_surjective D (kpSignMatrix K i)
-      have helem : (kpRootPowerElement D c hA i j x : E) = k Real.pi := by
-        change kpRootPowerLift D (kpSignMatrix K i) (kpCorootMatrix i j x) = _
-        change p (k Real.pi) = kpCorootMatrix i j x at hp
-        rw [← hb, ← hp, kpRootPowerLift_eq D hA]
-        simp [hn]
-      rw [← helem, rootPowerElement_action χ D c U hA hij hχ ν hf,
-        show x = (Pᵥ).unitIdele.toMonoidHom (-1) from rfl, realCharacter_sign hv χ, hparity, hnorm]
-      simp
-    · exact (hodd (kpRealRootParity_eq_zero_of_degree_two hv χ D c hn hA hχ)).elim
+  obtain ⟨hpos, hsign⟩ := kpRealCorootCovariance hv χ D c U hζ hA hne hχ
+  refine ⟨?_, fun k hk => hsign (k Real.pi) (hk.trans (inclusion_realAngleHalfTurn hv hij))⟩
+  simpa only [borelRho_sub_of_succ r hij, Complex.ofReal_one] using hpos
 
 end Langlands.KazhdanPatterson

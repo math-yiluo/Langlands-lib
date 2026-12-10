@@ -1,0 +1,5 @@
+# Table transport of a tensor of block representations
+
+Attach a smooth representation to each flattened source factor of a table refinement. In the actual target intersection Levi, the transported external tensor is equivalent to the nested tensor that groups these factors by table row. Each row factor uses the source representation of its cell, transported along the equality of the source and target matrix ranks. This is the regrouping of Jacquet factors in the summands of Waldspurger III.5. [Waldspurger, *Sur les intégrales orbitales tordues pour les groupes linéaires. Un lemme fondamental*, Canadian Journal of Mathematics 43 (1991), 852–896](https://doi.org/10.4153/CJM-1991-049-5)
+
+The proof uses the matrix formula for inverse intersection conjugation on the flattened Levis. Composing with the inverse flattening of the target identifies this group map with the inverse of `BlockShape.leviRefinementEquiv` for the table ordering. At each factor the matrix entry is the same after the two rank casts. The rank-aware `FiniteTensor.glRefinementEquiv` then gives the representation equivalence.

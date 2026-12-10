@@ -2,22 +2,33 @@
 
 ## Declarations
 
-- `Langlands.KazhdanPatterson.kpCoverSmoothSections_of_cover` proves that
+- `Langlands.KazhdanPatterson.kpCoverSmoothSections_of_torus` proves that
   `KPCoverEisensteinInstanceStatement.{u}` (the compact-finite Kazhdan–Patterson instance)
-  and `CoverSmoothEisensteinTheoremStatement.{u, u}` (Bernstein–Lapid, Theorem 2.3, for
-  finite central covers and all smooth inducing sections) together imply
-  `KPCoverSmoothSectionsStatement.{u}`, the instance for the Kazhdan–Patterson cover of the
-  general linear group, the standard Borel and all smooth inducing sections.
-- `Langlands.KazhdanPatterson.KPCoverSmoothSectionsReductionStatement` is this implication
-  as a proposition: `KPCoverEisensteinInstanceStatement.{u} →
+  and `KPCoverSmoothTorusStatement.{u}` (module `KPCoverSmoothTorus`: the split torus parts
+  `CoverSmoothTorusFor` of Bernstein–Lapid, Theorem 2.3, for all smooth inducing sections, at
+  the Kazhdan–Patterson cover) together imply `KPCoverSmoothSectionsStatement.{u}`, the
+  instance for the Kazhdan–Patterson cover of the general linear group, the standard Borel and
+  all smooth inducing sections.
+- `Langlands.KazhdanPatterson.KPCoverSmoothSectionsTorusReductionStatement` is this
+  implication as a proposition: `KPCoverEisensteinInstanceStatement.{u} →
+  KPCoverSmoothTorusStatement.{u} → KPCoverSmoothSectionsStatement.{u}`.
+  `Langlands.KazhdanPatterson.kpCoverSmoothSectionsTorusReduction` proves it.
+- `Langlands.KazhdanPatterson.kpCoverSmoothSections_of_cover` proves the same conclusion from
+  `KPCoverEisensteinInstanceStatement.{u}` and `CoverSmoothEisensteinTheoremStatement.{u, u}`
+  (Bernstein–Lapid, Theorem 2.3, for all finite central covers and all smooth inducing
+  sections), through `kpCoverSmoothTorus_of_cover`.
+- `Langlands.KazhdanPatterson.KPCoverSmoothSectionsReductionStatement` is this second
+  implication as a proposition: `KPCoverEisensteinInstanceStatement.{u} →
   CoverSmoothEisensteinTheoremStatement.{u, u} → KPCoverSmoothSectionsStatement.{u}`.
-- `Langlands.KazhdanPatterson.kpCoverSmoothSectionsReduction` proves it.
+  `Langlands.KazhdanPatterson.kpCoverSmoothSectionsReduction` proves it.
 
-This file proves the implication and none of its three statements.
+This file proves the two implications and none of the four statements they connect.
 
 ## Proof
 
-For the standard Borel of the split general linear group, the rational
+The proof uses only the split torus parts of the smooth theorem, at the
+Kazhdan–Patterson cover and its standard Borel, for every closed matrix
+representation. For the standard Borel of the split general linear group, the rational
 power-center subgroup is a maximal abelian subgroup of the torus preimage.
 Its extended inducing character agrees with the KP character on the
 power-center preimage, is trivial on the lifted rational diagonal and is
@@ -34,7 +45,7 @@ conjugates the two Weyl actions. Thus the continuations in the functional
 equation give values in the three scheme continuation sets at the
 corresponding parameters.
 
-The smooth covering theorem supplies one scalar holomorphy domain for all
+`KPCoverSmoothTorusStatement` supplies one scalar holomorphy domain for all
 sections of the given inducing character. Different closed matrix
 representations can give different scalar representatives and Fréchet
 realizations. The scalar identity theorem identifies the representatives

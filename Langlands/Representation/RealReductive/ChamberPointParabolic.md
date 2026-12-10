@@ -1,0 +1,7 @@
+# Parabolic pairs determined by points of a minimal split component
+
+For a minimal parabolic pair with split component \(\mathfrak a_0\), `chamberPointParabolic` takes a point \(H_0\in\mathfrak a_0\) as its regular element. Its split component consists of the elements of \(\mathfrak a_0\) centralizing every element of the Lie algebra that commutes with \(H_0\). Any dagger-fixed element of this centre commutes with \(\mathfrak a_0\), so minimality places it in \(\mathfrak a_0\). Conversely, \(H_0\) itself belongs to the new split component, which verifies the required centralizer equality.
+
+If \(H_0\) is in the closed positive chamber of \(\mathfrak a_0\), a positive root \(\alpha\) of the minimal split component has two possible restrictions to the new split component. When \(\alpha(H_0)=0\), a nonzero vector in the \(\alpha\)-root space centralizes \(H_0\), so the restriction vanishes. When \(\alpha(H_0)>0\), the same vector witnesses a nonzero root space for the restricted form and its value at the new regular element is positive. Consequently `chamberPointParabolic_open_to_closed` maps the new open positive chamber into the original closed one.
+
+This construction supplies the parabolic pair attached to a chamber face in the passage to a face expansion in Langlands, *On the classification of irreducible representations of real algebraic groups*, §4 and Lemma 4.10. [Langlands, UBC typeset edition](https://sunsite.ubc.ca/DigitalMathArchive/Langlands/pdf/irred-ps.pdf)

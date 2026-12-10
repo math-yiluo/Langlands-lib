@@ -1,0 +1,5 @@
+# Haar normalization from geometric transport of twisted centralizers
+
+`regularTwistedGeometricHaarTransport` identifies the pushforward of a reference Haar measure with an associated twisted Haar measure. Its hypotheses are chart regularity of the ordinary reference, geometric conjugacy to the ordered Frobenius norm, and a continuous group isomorphism whose action on points is the same geometric conjugation.
+
+The proof uses the geometric tangent correspondence to choose a twisted basis. Injectivity of transport and compatibility with base-field linear combinations give the basis property and the identity matrix for the determinant condition. The Cayley equations agree after transport. In either finite-dimensional coefficient algebra, the two equations imply that the denominator is a unit. The multiplier root is nonzero and multiplying the denominator on the left by the unit coordinate plus the root gives the invertible scalar twice the root. Thus the group isomorphism identifies the Cayley boxes, and the pushforward has the reference volume on every sufficiently small box.

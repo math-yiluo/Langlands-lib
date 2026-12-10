@@ -1,0 +1,5 @@
+# Combining single-root bounds in a relative chamber
+
+A moderate-growth function on a finite central covering is bounded on a relative chamber when, for each simple root of the Levi, it differs by a bounded function from a smooth function whose corresponding maximal relative constant term vanishes. The smooth functions are invariant under the lifted minimal rational parabolic and the relevant lifted radical. Their derivative words have a common height exponent. The chamber controls the simple roots from below and bounds complementary real forms in the torus logarithm, with compact left and right factors as specified in the statement.
+
+The height of the positive torus factor is at most exponential in the largest nonnegative simple-root logarithm. When this logarithm comes from a root, a sufficiently high derivative order in that root's single-root estimate compensates for the height growth. When all the logarithms are nonpositive, the height is bounded directly. This proves the chamber estimate used in the boundedness argument of [Bernstein–Lapid, §6.4 and §8.4](https://doi.org/10.1090/jams/1020).

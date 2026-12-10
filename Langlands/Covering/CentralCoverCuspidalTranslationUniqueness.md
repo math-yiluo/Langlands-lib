@@ -1,0 +1,5 @@
+# Uniqueness for the regular cuspidal translation equations
+
+For sufficiently regular inducing parameters, an automorphic function on a finite central covering that satisfies the homogeneous cuspidal translation equations is zero. The equations test every standard constant term against intrinsic cuspidal functions on the covering Levi and use the polynomial whose roots are the competing Weyl exponents.
+
+The embedded real offsets of the competing exponents form one finite set for all standard indices. Weyl chamber separation therefore gives a single regularity threshold above which each competing exponent is nonleading. At an index whose proper lower constant terms vanish, cuspidal detection and the translation equations force the nonzero split exponents to lie among those competing labels. Leading constant-term injectivity then gives vanishing of the automorphic function. This is the regular uniqueness argument for the cuspidal equations in [Bernstein–Lapid, §§6.5 and 6.10](https://doi.org/10.1090/jams/1020).

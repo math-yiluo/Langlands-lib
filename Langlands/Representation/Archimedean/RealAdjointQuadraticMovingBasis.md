@@ -1,0 +1,3 @@
+# Invariant bilinear forms in a moving adjoint basis
+
+Let \(B\) be an invariant bilinear form on a finite-dimensional real Lie algebra. The proof of `exp_continuousRealLieAdjoint_preserves_bilinForm` differentiates \(B(e^{t\,\operatorname{ad}a}x,e^{t\,\operatorname{ad}a}y)\). Invariance cancels the two contributions from the inner derivation, so the pairing is constant and equals \(B(x,y)\) at \(t=0\). Induction on the ordered product gives `adjointParameterProduct_preserves_bilinForm`. The structure `realAdjointParameterBilinIsometry` equips this product with its form-preservation property. Applying the isometry to both a basis and its \(B\)-dual preserves all their pairings.

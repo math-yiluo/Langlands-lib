@@ -11,6 +11,13 @@ Each finite adelic additive measure in a ratio denominator has the corresponding
 normalization: the squared mass of every completed full Lie lattice times the
 absolute value of its rational Gram determinant is one.
 
+`measure_localOrderLieLattice_eq_localGramVolumeFactor` identifies the Gram
+determinant by expressing the local order Lie lattice in the scalar extension
+of a rational integral basis. The determinant is the image of a single rational
+number under each completion map. For a simple algebra the determinant is
+nonzero, so its local absolute values are one at almost all places. This gives
+`eventually_measure_localOrderLieLattice_eq_one`.
+
 The proof multiplies the group products by the opposite additive products using
 `HasProd.mul`. Each additive product has finitely many factors different from
 one, since its factors are square roots of local absolute values of a single

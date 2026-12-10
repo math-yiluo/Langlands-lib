@@ -1,0 +1,5 @@
+# Joint eigenspaces of a real Cartan subalgebra
+
+`cartanAdjointEndomorphism` sends a real Cartan element \(X\) to \(\operatorname{ad}(1\otimes X)\) on the complexified Lie algebra. The ambient left multiplication operator for \(X\) is semisimple by `isSemisimple_lmul_of_mem_cartan`. Semisimplicity passes to the ambient commutator by `isSemisimple_adjointEndomorphism` and to its restriction to the real Lie algebra. The real adjoint operator has separable minimal polynomial. Extending its coefficients to \(\mathbb C\) yields a separable annihilating polynomial for the complex operator and proves `isSemisimple_cartanAdjoint`.
+
+The real Cartan is abelian, so its adjoint operators commute. The simultaneous decomposition into joint generalized eigenspaces thus gives a decomposition into ordinary joint eigenspaces. On a nonzero joint eigenvector, the scalar eigenvalue function is real-linear by bilinearity of the bracket. `iSup_cartanRootSpace_eq_top` identifies the sum of those joint eigenspaces with the sum of the spaces `cartanRootSpace`, including the zero weight, and shows that it spans the complex Lie algebra.

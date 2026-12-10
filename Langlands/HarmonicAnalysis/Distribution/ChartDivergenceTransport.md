@@ -13,8 +13,10 @@ the derivative of the inverse chart.
 
 `jacobianNormalizedChartTestCLM` divides a coordinate test by \(J\)
 and uses the inverse chart to transport it to the ambient space.
-The product derivative and the Jacobian identity show that this
-transport intertwines the two negative divergence-corrected derivatives.
-Precomposition gives the corresponding identity for distributions.
+The product derivative and the Jacobian identity give the pointwise
+transport formula `jacobianNormalizedChartTestCLM_vectorFieldDivergenceTest_apply`
+for fields smooth on the chart target. Outside that target the transported
+test and its derivative vanish. For globally smooth fields, precomposition
+gives the corresponding identity for full-space distributions.
 This is the pullback convention used in Nolan R. Wallach,
 *Real Reductive Groups I*, §§8.A.3 and 8.3.7.

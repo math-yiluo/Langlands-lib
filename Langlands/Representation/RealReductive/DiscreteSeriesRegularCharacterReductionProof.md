@@ -15,51 +15,40 @@ theorem to the group `⁰G`; the module does not prove the regularity theorem it
 component `A_G` acts on a nonzero Hilbert representation `π` by the scalars
 `(χ a)⁻¹`, then `a ↦ χ a` is continuous. For a fixed nonzero vector `x`, the
 function `a ↦ ⟪x, π(a) x⟫ = (χ a)⁻¹ ⟪x, x⟫` is continuous, because the action
-of `π` is jointly continuous; dividing by `⟪x, x⟫ ≠ 0` and taking inverses gives
-the claim. This supplies the continuity hypothesis of
-`Langlands.RealReductive.compactCentreTraceTransfer` for the character `χ` of a
-discrete series.
+of `π` is jointly continuous. Dividing by `⟪x, x⟫ ≠ 0` and taking inverses gives
+the claim.
 
-## The proof of the reduction
+## An irreducible unitary restriction
 
-Fix `R` of inner type (`hR : R.IsInnerType`), a Haar measure `μ` on `⁰G`, and an
-irreducible discrete series `π` modulo `A_G` with `A_G`-character `χ⁻¹` and
-central character `ω`. Write `S = R.zeroReductive hR`, the real reductive structure
-on `⁰G` (module `Langlands.Representation.RealReductive.ZeroReductive`).
+`exists_regularCharacter_of_isIrreducible_isUnitary_restrict` takes a group `R`
+of inner type, a Haar measure `μ` on `⁰G`, and a Hilbert representation `π`
+whose restriction to `⁰G` is irreducible and unitary. Write
+`S = R.zeroReductive hR` for the real reductive structure on `⁰G`.
 
 1. **`⁰G` as a Lie group.** `⁰G` carries the exponential charts
    `S.expChartedSpace` modelled on `S.lieAlgebra`, and is a smooth Lie group by
    `S.lieGroup`. It is Hausdorff and second countable, since the complex matrix
    realization `S.complexMatrixRealization` is a topological embedding
    (`S.isEmbedding_complexMatrixRealization`).
-2. **Inputs from `compactCentreTraceTransfer`.** The theorem
-   `compactCentreTraceTransfer` of the module
-   `Langlands.Representation.RealReductive.CompactCentreTraceTransferProof`,
-   applied to `R`, `hR` and `χ`, gives that `S` is of inner type, that `π` is
-   irreducible if and only if its restriction `π.restrict R.zeroGroup` to `⁰G` is,
-   and that the restriction to `⁰G` of every function of `TestFunction R χ` is
-   smooth for the exponential charts of `S`.
-3. **The representation of `⁰G`.** The restriction of `π` to `⁰G` is unitary
-   (a discrete series is unitary on `⁰G`: `IsUnitaryOnZeroGroup`, the first clause
-   of `IsDiscreteSeries`) and
-   irreducible by step 2, hence admissible for the maximal compact subgroup
+2. **The representation of `⁰G`.** The hypothesis that the restriction is
+   irreducible and unitary implies admissibility for the maximal compact subgroup
    `S.maximalCompact` by `RealReductiveGroup.isAdmissible_of_isIrreducible_isUnitary`.
    These data form an `IrreducibleUnitaryHilbertRepresentation` of `⁰G` with
    respect to `S.maximalCompact`.
-4. **Test functions.** For `f` in `TestFunction R χ`, the restriction of `f` to
-   `⁰G` is smooth by step 2 and has compact support by the definition of
-   `TestFunction`, so it lies in `manifoldTestFunctions 𝓘(ℝ, S.lieAlgebra) R.zeroGroup`.
-5. **Applying the regularity theorem.** The hypothesis is applied to the model
+3. **Test functions.** `restrict_mem_testFunction` gives smoothness of the
+   restriction of `f ∈ TestFunction R χ` to `⁰G`. The restricted function
+   has compact support by the definition of `TestFunction`.
+4. **Applying the regularity theorem.** The hypothesis is applied to the model
    `S.lieAlgebra`, the group `⁰G`, the Harish-Chandra class property
    `S.isHarishChandraClass` (module
    `Langlands.Representation.RealReductive.RealReductiveHarishChandraClass`), the
    compact subgroup `S.maximalCompact`, which is compact
    (`S.isCompact_maximalCompact`) and maximal (`S.isMaximalCompact`), the Haar
-   measure `μ` and the representation of step 3. It gives a function
+   measure `μ` and the representation of step 2. It gives a function
    `Θ : ⁰G → ℂ` continuous on the Harish-Chandra regular set, covariant under
    the centre of `⁰G`, and representing the traces of the integrated operators of
    smooth compactly supported functions.
-6. **The regular character.** The three clauses of `IsRegularCharacterFunction`
+5. **The regular character.** The three clauses of `IsRegularCharacterFunction`
    follow.
    - Continuity on `{g ∈ ⁰G | R.IsRegular g}`: an element of `⁰G` regular for the
      Weyl discriminant of `R` is regular for that of `S`
@@ -70,14 +59,18 @@ on `⁰G` (module `Langlands.Representation.RealReductive.ZeroReductive`).
    - Integrability of `f Θ` for `f` in `TestFunction R χ` is the integrability
      clause of the regularity theorem for the restriction of `f` (step 4).
    - The trace identity: the operator witnessing `HasTraceOn` is the integrated
-     operator of the restricted test function in the representation of step 3. It
+     operator of the restricted test function in the representation of step 2. It
      is trace class with trace `∫ f Θ dμ` by the regularity theorem. Its value at
      a vector `x` is the Bochner integral of `g ↦ f(g) π(g) x` over `⁰G`; this
      function is integrable because it is continuous with compact support.
-7. **Central covariance.** An element `z` of the centre of `G` lying in `⁰G` is
-   central in `⁰G`, and it acts in `π` by the scalar `ω(z)` by the
-   central-character hypothesis. The covariance clause of the regularity theorem
-   then gives `Θ(zg) = ω(z) Θ(g)`.
+
+## Application to a discrete series
+
+The restriction of a discrete series to `⁰G` is unitary by the definition
+of `IsDiscreteSeries`. Because the split component acts by scalars,
+`isIrreducible_iff_restrict` shows that the restriction is irreducible.
+An element of the centre of `G` in `⁰G` is central in `⁰G`. The regularity
+theorem gives `Θ(zg) = ω(z) Θ(g)` because `z` acts by the scalar `ω(z)`.
 
 ## Sources
 

@@ -1,0 +1,5 @@
+# Central factors in an elliptic Cartan
+
+The subgroup `cartanCentralSubgroup` is the pullback of the centre of `⁰G` to a Cartan subgroup. An element of an elliptic Cartan subgroup has the same adjoint action as a Cartan exponential. For connected real points, the quotient of the two elements is central. This gives a product decomposition by `cartanCentralSubgroup` and the identity component of the Cartan.
+
+The proof uses the root system of the complexified derived Lie algebra. The simple roots form a basis of the dual of its Cartan. Their unit-circle character values at the given element prescribe imaginary logarithms. The real part with respect to the real derived Cartan still has those prescribed root values, since the elliptic roots take purely imaginary values there. Lifting that real part to `𝔥 ∩ ⁰𝔤` and exponentiating gives the desired adjoint action on the positive and negative simple-root vectors. These vectors generate the derived Lie algebra, and both Cartan elements fix the Lie algebra centre. The adjoint kernel theorem then identifies the central factor.

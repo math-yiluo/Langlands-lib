@@ -1,0 +1,5 @@
+# Entire cuspidal row values for a finite sum of Eisenstein series
+
+For finitely many inducing sections on a finite central covering, take the product of their competing translation polynomials, with each factor retaining its original multiplicity. On the common regular region, the cuspidal row values of a finite weighted sum of their Eisenstein series equal the same polynomial applied to the weighted sum of the tested nested inducing terms. Each original equation still holds after multiplying its polynomial by the other factors.
+
+The right sides are entire in linear parameter coordinates when the weights are entire. Indeed, the tested nested inducing term is a fixed test pairing times the external height power in the nested case, and zero otherwise. The proof uses integrability of the radical and Levi test integrands to move the finite weighted sum through the two integrals. These are the cuspidal equations of [Bernstein–Lapid, §6.10 and §8.4](https://doi.org/10.1090/jams/1020) for weighted inducing families.

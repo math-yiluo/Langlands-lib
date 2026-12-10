@@ -46,7 +46,9 @@ private theorem mem_complexPlaceSimpleRegion {i j : Fin r} (hij : j.val = i.val 
   · have hh : j.val < i.val := by simpa only [ha, hb, Fin.lt_def] using hab
     omega
 
-private theorem complexRootExponent_re {η : M →* ℂˣ} {l : Fin r → ℝ}
+/-- The real exponent of a complex Hecke root character equals the covering degree
+times the corresponding gap of the adelic inducing exponent. -/
+theorem kpComplexRootExponent_re {η : M →* ℂˣ} {l : Fin r → ℝ}
     (hl : IsKPEisensteinExponent D c η l) {i j : Fin r} (hij : i ≠ j)
     {χ : HeckeCharacter K} (hχ : IsKPRootPowerHeckeCharacter D c η i j χ)
     {d : ComplexCharacterData} (hd : IsComplexCharacterPresentation hv (χ.infiniteComponent v) d) :
@@ -114,7 +116,7 @@ theorem kpComplexPlaceSimpleNormalization : KPComplexPlaceSimpleNormalizationSta
     omega
   obtain ⟨k, e, hdiag, hflat⟩ := kpComplexPlaceFlatRestriction D c hv U η hA hη s hs hsc
   obtain ⟨d, hd, hweight, hexp⟩ := kpComplexPlaceRootWeights D c hv hA s hs η k e hdiag i j χ hχ
-  have hreal := complexRootExponent_re D c hv hl hne hχ hd
+  have hreal := kpComplexRootExponent_re D c hv hl hne hχ hd
   have he : (e i - e j).re = l i - l j := by
     rw [hexp, Complex.mul_re, Complex.natCast_re, Complex.natCast_im, zero_mul, sub_zero] at hreal
     exact mul_left_cancel₀ (Nat.cast_ne_zero.mpr (NeZero.ne n)) hreal

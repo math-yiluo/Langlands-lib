@@ -38,6 +38,74 @@ private local instance (s : AlgebraInvolution ℚ B) (v : V) :
     MeasurableSpace (GroupV s v) := borel _
 attribute [local instance] finiteLieBorel finiteAdelicBorel
 
+/-- A local order Lie lattice has the Gram mass of its rational integral basis. -/
+theorem measure_localOrderLieLattice_eq_localGramVolumeFactor
+    (σ : AlgebraInvolution ℚ B)
+    (a : ∀ v : V, Measure (LieV σ v)) (ha : ∀ v, σ.HasLocalLieTraceNormalization v (a v))
+    (Λ : Subring B) (hfg : Λ.toAddSubgroup.FG) (hspan : Submodule.span ℚ (Λ : Set B) = ⊤)
+    {N : ℕ} (hN : N ≠ 0) (v : V) :
+    let M := σ.congruenceLieLatticeInLie Λ N
+    letI : Submodule.IsLattice ℚ M := σ.congruenceLieLatticeInLie_isLattice Λ hfg hspan hN
+    let b := finBasis ℤ M
+    a v (L σ v Λ N) =
+      localGramVolumeFactor v (σ.lieAlgebraTraceForm.toMatrix (b.extendOfIsLattice ℚ)).det := by
+  classical
+  intro M b
+  let : Submodule.IsLattice ℚ M := σ.congruenceLieLatticeInLie_isLattice Λ hfg hspan hN
+  let D := σ.lieAlgebraTraceForm
+  let d := (D.toMatrix (b.extendOfIsLattice ℚ)).det
+  let : TopologicalSpace (K v ⊗[ℚ] σ.lieAlgebra) := moduleTopology (K v) _
+  let : MeasurableSpace (K v ⊗[ℚ] σ.lieAlgebra) := borel _
+  let : BorelSpace (K v ⊗[ℚ] σ.lieAlgebra) := ⟨rfl⟩
+  let : BorelSpace (LieV σ v) := ⟨rfl⟩
+  let e := σ.localLieBaseChangeEquiv v
+  let μ := (a v).map e.symm
+  let C := (b.extendOfIsLattice ℚ).baseChange (K v)
+  have hpre : μ (localCoordinateLattice v C) = a v (L σ v Λ N) := by
+    rw [(σ.preimage_localOrderLieLattice_eq v Λ hfg hspan hN b).symm]
+    change (a v).map e.symm (e ⁻¹' (L σ v Λ N)) = _
+    calc
+      _ = a v (e.symm ⁻¹' (e ⁻¹' (L σ v Λ N))) :=
+        e.symm.toHomeomorph.toMeasurableEquiv.map_apply _
+      _ = _ := by
+        congr 1
+        ext x
+        simp
+  have hdet : ((D.baseChange (K v)).toMatrix C).det = algebraMap ℚ (K v) d := by
+    change _ = algebraMap ℚ (K v) (D.toMatrix (b.extendOfIsLattice ℚ)).det
+    rw [RingHom.map_det]
+    congr 1
+    ext i j
+    simp [C, LinearMap.BilinForm.toMatrix_apply, Algebra.smul_def]
+  rw [← hpre, (ha v).2 _ C, hdet]
+  rfl
+
+/-- In the regular trace normalization, a fixed order Lie lattice has unit mass
+at almost all finite places. -/
+theorem eventually_measure_localOrderLieLattice_eq_one [IsSimpleRing B]
+    (σ : AlgebraInvolution ℚ B)
+    (a : ∀ v : V, Measure (LieV σ v)) (ha : ∀ v, σ.HasLocalLieTraceNormalization v (a v))
+    (Λ : Subring B) (hfg : Λ.toAddSubgroup.FG) (hspan : Submodule.span ℚ (Λ : Set B) = ⊤)
+    {N : ℕ} (hN : N ≠ 0) : ∀ᶠ v : V in Filter.cofinite, a v (L σ v Λ N) = 1 := by
+  classical
+  let M := σ.congruenceLieLatticeInLie Λ N
+  let : Submodule.IsLattice ℚ M := σ.congruenceLieLatticeInLie_isLattice Λ hfg hspan hN
+  let b := finBasis ℤ M
+  let D := σ.lieAlgebraTraceForm
+  let d := (D.toMatrix (b.extendOfIsLattice ℚ)).det
+  have hd : d ≠ 0 := (LinearMap.BilinForm.nondegenerate_iff_det_ne_zero
+    (b.extendOfIsLattice ℚ)).mp σ.lieAlgebraTraceForm_nondegenerate
+  let norm (v : V) : ℝ := ‖algebraMap ℚ (K v) d‖
+  let e : V ≃ NumberField.FinitePlace ℚ := NumberField.FinitePlace.equivHeightOneSpectrum.symm
+  have hfin : (mulSupport norm).Finite :=
+    (NumberField.FinitePlace.hasFiniteMulSupport hd).preimage e.injective.injOn
+  have hone : ∀ᶠ v in Filter.cofinite, norm v = 1 := Filter.eventually_cofinite.mpr hfin
+  filter_upwards [hone] with v hv
+  rw [show a v (L σ v Λ N) = localGramVolumeFactor v d from
+    σ.measure_localOrderLieLattice_eq_localGramVolumeFactor a ha Λ hfg hspan hN v]
+  change ENNReal.ofReal (Real.sqrt (norm v)) = 1
+  rw [hv, Real.sqrt_one, ENNReal.ofReal_one]
+
 private theorem hasProd_completedCongruenceLieLattice [IsSimpleRing B]
     (σ : AlgebraInvolution ℚ B) (η : Measure (LieF σ)) (hη : σ.HasFiniteLieTraceNormalization η)
     (a : ∀ v : V, Measure (LieV σ v)) (ha : ∀ v, σ.HasLocalLieTraceNormalization v (a v))
@@ -53,44 +121,14 @@ private theorem hasProd_completedCongruenceLieLattice [IsSimpleRing B]
   let d := (D.toMatrix (b.extendOfIsLattice ℚ)).det
   have hd : d ≠ 0 := (LinearMap.BilinForm.nondegenerate_iff_det_ne_zero
     (b.extendOfIsLattice ℚ)).mp σ.lieAlgebraTraceForm_nondegenerate
-  have hmass (v : V) : a v (L σ v Λ N) = localGramVolumeFactor v d := by
-    let : TopologicalSpace (K v ⊗[ℚ] σ.lieAlgebra) := moduleTopology (K v) _
-    let : MeasurableSpace (K v ⊗[ℚ] σ.lieAlgebra) := borel _
-    let : BorelSpace (K v ⊗[ℚ] σ.lieAlgebra) := ⟨rfl⟩
-    let : BorelSpace (LieV σ v) := ⟨rfl⟩
-    let e := σ.localLieBaseChangeEquiv v
-    let μ := (a v).map e.symm
-    let C := (b.extendOfIsLattice ℚ).baseChange (K v)
-    have hpre : μ (localCoordinateLattice v C) = a v (L σ v Λ N) := by
-      rw [(σ.preimage_localOrderLieLattice_eq v Λ hfg hspan hN b).symm]
-      change (a v).map e.symm (e ⁻¹' (L σ v Λ N)) = _
-      calc
-        _ = a v (e.symm ⁻¹' (e ⁻¹' (L σ v Λ N))) :=
-          e.symm.toHomeomorph.toMeasurableEquiv.map_apply _
-        _ = _ := by
-          congr 1
-          ext x
-          simp
-    have hdet : ((D.baseChange (K v)).toMatrix C).det = algebraMap ℚ (K v) d := by
-      change _ = algebraMap ℚ (K v) (D.toMatrix (b.extendOfIsLattice ℚ)).det
-      rw [RingHom.map_det]
-      congr 1
-      ext i j
-      simp [C, LinearMap.BilinForm.toMatrix_apply, Algebra.smul_def]
-    rw [← hpre, (ha v).2 _ C, hdet]
-    rfl
   let f (v : V) := a v (L σ v Λ N)
-  let norm (v : V) : ℝ := ‖algebraMap ℚ (K v) d‖
-  let e : V ≃ NumberField.FinitePlace ℚ := NumberField.FinitePlace.equivHeightOneSpectrum.symm
-  have hfin : (mulSupport norm).Finite :=
-    (NumberField.FinitePlace.hasFiniteMulSupport hd).preimage e.injective.injOn
+  have hmass (v : V) : f v = localGramVolumeFactor v d :=
+    σ.measure_localOrderLieLattice_eq_localGramVolumeFactor a ha Λ hfg hspan hN v
+  have hfin : (mulSupport f).Finite := Filter.eventually_cofinite.mp
+    (σ.eventually_measure_localOrderLieLattice_eq_one a ha Λ hfg hspan hN)
   let s := hfin.toFinset
-  have hone (v : V) (hv : v ∉ s) : f v = 1 := by
-    have hvn : norm v = 1 :=
-      notMem_mulSupport.mp (fun h => hv (hfin.mem_toFinset.mpr h))
-    rw [show f v = localGramVolumeFactor v d from hmass v]
-    change ENNReal.ofReal (Real.sqrt (norm v)) = 1
-    rw [hvn, Real.sqrt_one, ENNReal.ofReal_one]
+  have hone (v : V) (hv : v ∉ s) : f v = 1 :=
+    notMem_mulSupport.mp fun h => hv (hfin.mem_toFinset.mpr h)
   have hprod := σ.measure_completedCongruenceLieLattice_eq_finprod_local η hη a ha Λ hfg hspan hN
   change η (completedIntegralLattice M) = ∏ᶠ v, f v at hprod
   rw [finprod_eq_prod_of_mulSupport_subset f (s := s)

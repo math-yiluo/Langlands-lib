@@ -24,8 +24,10 @@ namespace Langlands.RealReductive
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-variable {𝔸 : Type} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸] [TopologicalSpace 𝔸]
-  [IsModuleTopology ℝ 𝔸] {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+universe u v w
+
+variable {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸] [TopologicalSpace 𝔸]
+  [IsModuleTopology ℝ 𝔸] {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (R : RealReductiveGroup 𝔸 G)
 
 /-- The adjoint action of `K` in the Harish-Chandra pair of `R` is the complexified adjoint
@@ -36,7 +38,7 @@ theorem pairAdjoint_eq_complexAdjoint (k : R.maximalCompact) (x : R.complexLieAl
   | tmul z X => rfl
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-variable {V : Type} [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ R.maximalCompact V}
+variable {V : Type w} [AddCommGroup V] [Module ℂ V] {ρ : Representation ℂ R.maximalCompact V}
   {π : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V}
 
 /-- The linear automorphism `ρ(k)`. -/

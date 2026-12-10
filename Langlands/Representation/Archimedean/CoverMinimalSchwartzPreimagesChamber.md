@@ -1,0 +1,5 @@
+# Holomorphic Schwartz preimages for a minimal pair
+
+`ambientRegularPairRepresentation` regards the original representation as inducing data on the same lifted Levi for the ambient-regular pair. Regularization preserves the nilradical and the normalization weight. At each parameter the equality of the smooth induced submodules identifies their vectors as functions on the cover. At parameter zero the compact restriction ranges agree. The map `ambientRegularPairCompactPicture` on these ranges is continuous because the same restricted Lie derivatives define the two quotient topologies.
+
+The compact translation action on the restriction functions is unchanged, so the compact-finite generator transfers along the inverse identification. Precomposing the Schwartz preimage operators with the continuous linear map preserves joint continuity and weak holomorphy. The same induced functions give the integrated action identities. The result `hasHolomorphicSchwartzPreimages_of_minimal` therefore gives the minimal case of Bernstein–Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Theorems 11.5–11.6, on finite central covers.

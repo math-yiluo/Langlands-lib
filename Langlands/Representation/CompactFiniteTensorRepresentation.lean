@@ -21,7 +21,8 @@ def HasContinuousFiniteOrbits (ρ : _root_.Representation ℂ G V) : Prop :=
 variable {ρ : _root_.Representation ℂ G V} {σ : _root_.Representation ℂ G W}
 
 omit [TopologicalSpace G] in
-private theorem exists_orbit_expansion (v : V) (hv : IsFiniteVector ρ v) :
+/-- A finite orbit span gives a finite expansion with algebraic coefficient functionals. -/
+theorem exists_orbit_expansion (v : V) (hv : IsFiniteVector ρ v) :
     ∃ (n : ℕ) (u : Fin n → V) (l : Fin n → V →ₗ[ℂ] ℂ),
       ∀ g, ρ g v = ∑ i, l i (ρ g v) • u i := by
   let U := orbitSpan ρ v
