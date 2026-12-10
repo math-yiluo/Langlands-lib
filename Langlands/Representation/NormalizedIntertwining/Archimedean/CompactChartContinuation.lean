@@ -101,8 +101,8 @@ private theorem flatLie_affine (π : Blocks F B) (t : Fin B.length → ℂ)
 
 variable {π : Blocks F B} {π' : Blocks F B'}
 
-/-- Every fixed compact coefficient of the scalar-weighted numerator has an entire
-continuation from the set `C`. -/
+/-- For each fixed zero-exponent K-finite input, compact group point, and target Levi
+point, the scalar-weighted numerator coefficient has an entire continuation from `C`. -/
 def MeromorphicFamily.HasEntireCompactContinuationOn
     {θ' : (Fin B.length → ℂ) → Fin B'.length → ℂ}
     (U : MeromorphicFamily π π' id θ') (C : Set (Fin B.length → ℂ))
@@ -112,10 +112,10 @@ def MeromorphicFamily.HasEntireCompactContinuationOn
       ∀ t ∈ C, G t = a t * U.chartNumerator t (compactRestriction f) k m
 
 set_option maxHeartbeats 1200000 in
-/-- Suppose a scalar multiple of the compact chart of a meromorphic family has entire
-continuations on all fixed compact inputs. For admissible target blocks, the continued
-coefficients give a new meromorphic family with any supplied entire denominator that
-is nonzero somewhere. Its numerator recovers the prescribed multiple on the open set. -/
+/-- Entire continuation of the weighted compact chart from a nonempty open set gives
+a new meromorphic family for admissible target blocks and a coordinatewise entire
+target exponent map. The supplied entire denominator must be nonzero somewhere.
+The new numerator agrees with the prescribed multiple on the open set. -/
 theorem MeromorphicFamily.exists_of_compactChartContinuation
     {θ' : (Fin B.length → ℂ) → Fin B'.length → ℂ} (hθ' : ∀ j, Differentiable ℂ (fun t => θ' t j))
     (U : MeromorphicFamily π π' id θ') (hadm : ∀ j, IsAdmissibleGKModule (π' j).gkRep)
@@ -315,8 +315,10 @@ theorem exists_normalizedPresentation_of_compactChartContinuation [MeasurableSpa
           hGC t ht] using hc)
     exact congrFun he
 
-/-- If the entire continued coefficients agree with a denominator times the normalized
-integral on a nonempty open set, that denominator witnesses holomorphy where it is nonzero. -/
+/-- With a self-dually measured unnormalized presentation, compatible block parameters,
+admissible target blocks, and entire epsilon factors, entire compact continuation with
+the cleared normalization identity on a nonempty open set gives holomorphy where the
+prescribed entire denominator is nonzero. -/
 theorem normalizedHolomorphicAt_of_compactChartContinuation [MeasurableSpace F]
     {S : ParameterSystem F} {a : Fˣ} {σ : Equiv.Perm (Fin B.length)}
     {U : MeromorphicFamily π (permutedBlocks σ π) id (permutedParameter σ)}

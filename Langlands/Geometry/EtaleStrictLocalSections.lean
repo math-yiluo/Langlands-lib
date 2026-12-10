@@ -25,7 +25,9 @@ variable {R : Type u} [CommRing R]
 local notation "I[" f "]" => inverseImage f R
 local notation "C[" X "]" => constantSheaf (Scheme.smallEtaleTopology X) (ModuleCat R)
 
-private theorem isIso_constantSectionsUnit (A : Type u) [CommRing A] [IsStrictlyHenselianLocalRing A]
+/-- The unit identifies a coefficient module with the global sections of its
+constant sheaf on the spectrum of a strictly henselian local ring. -/
+theorem isIso_constantSectionsUnit (A : Type u) [CommRing A] [IsStrictlyHenselianLocalRing A]
     (M : ModuleCat.{u} R) :
     IsIso ((constantSheafΓAdj (Spec (CommRingCat.of A)).smallEtaleTopology
       (ModuleCat.{u} R)).unit.app M) := by

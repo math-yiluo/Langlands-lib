@@ -14,6 +14,8 @@ induction parameters. It first chooses a determinant-localization power
 at the identity is unchanged. The kernel contraction estimate applied
 to this prelocalized seed gives a second power \(N\) with positive mass
 and a leading scalar bounded away from zero throughout the parameter set.
+`exists_coverSplitApproximateIdentity_bounds_with_lower_bound` allows a
+prescribed lower bound for the second power \(N\).
 
 The kernel uses any smooth induced section with compact restriction given
 by the total power \(J+N\). Its mass normalization uses \(N\), and its

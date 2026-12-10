@@ -10,7 +10,12 @@ linear operator on \(C(K,E)\) given by
 
 The Bochner integral exists by continuity on the compact group. The
 operator norm is bounded by \(\int_K|\psi|\,d\mu\) since left translation
-is a supremum-norm isometry. The operator preserves right covariance
+is a supremum-norm isometry. `compactLeftConvolutionCLM` also makes the
+dependence on \(\psi\) continuous linear in operator norm. Linearity
+follows by evaluating the integrals at each \(k\), and the bound
+\(\|P_\psi f\|_\infty \leq
+\mu(K)\|\psi\|_\infty\|f\|_\infty\) follows from the pointwise integrand
+bound. The operator preserves right covariance
 \(f(km)=Af(k)\) for any fixed \(m\in K\) and continuous linear operator
 \(A\) on \(E\).
 

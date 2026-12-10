@@ -60,7 +60,9 @@ private theorem contMDiff_from_realization
   simpa only [heq] using
     (R.contMDiff_rangeEquiv_and_symm ∞).2.contMDiffAt.comp x h
 
-private theorem isTraceClass_of_integrated_hilbertSchmidt
+/-- Dixmier–Malliavin factorization gives trace class for smooth tests when the
+integrated actions of continuous compactly supported weights are Hilbert–Schmidt. -/
+theorem isTraceClass_of_integrated_hilbertSchmidt
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (π : G →* (H →L[ℂ] H)) (hπ : IsContinuousRepresentation π)
     [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure]

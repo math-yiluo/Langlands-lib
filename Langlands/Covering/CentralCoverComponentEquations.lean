@@ -159,6 +159,77 @@ private theorem integrable_constantTerm_translate (J : Idx) {f : E → ℂ} (hf 
   exact hF₀.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 include hπ hσ in
+/-- On a nested constant term, a Levi-normalizing shift of the larger term
+induces the same shift of the smaller term. -/
+theorem constantTerm_leftTranslate_of_le {Q P : Idx} (hQP : Q ≤ P)
+    {b : E} (hb : IsLiftedLeviNormalizingPoint (π := π) P b)
+    {f : E → ℂ} (hf : Continuous f) (hΛ : IsLeftInvariantUnder Λ f) :
+    j.constantTerm Q (fun x => j.constantTerm P f (b * x)) =
+      fun x => j.constantTerm Q f (b * x) := by
+  have hcomp : j.constantTerm Q (j.constantTerm P f) = j.constantTerm Q f := by
+    rw [j.coverStandardConstantTermComposition hπ hσ Q P f hf hΛ]
+    exact congrArg (fun J => j.constantTerm J f) (Subtype.ext (inter_eq_left.mpr hQP))
+  obtain ⟨hInv, hU⟩ := j.constantTerm_invariant hπ hσ P hf.measurable hΛ
+  have hg := invariant_sup _ _ _ hInv hU
+  rw [← hcomp]
+  funext x
+  refine integral_congr_ae (Eventually.of_forall fun y => ?_)
+  exact j.componentShift_swap hπ hσ hQP b hb hg (Quotient.out y) x
+
+variable {Q P : StandardIndex F G 𝓕.i 𝓕.ν} (B : Set E) (f : E → ℂ)
+
+local notation "Vtr" => Submodule.span ℂ ((fun b x => j.constantTerm P f (b * x)) '' B)
+
+/-- Nested constant terms act linearly on the span of Levi-normalizing shifts
+of a standard constant term and send generators to the corresponding shifted
+smaller constant terms. -/
+def CoverNestedSplitConstantTermStatement : Prop :=
+  have := hπ
+  have := hσ
+  have := ‹IsTopologicalGroup E›
+  Q ≤ P → Continuous f → IsLeftInvariantUnder Λ f →
+  (∀ b ∈ B, IsLiftedLeviNormalizingPoint (π := π) P b) →
+    ∃ T : Vtr →ₗ[ℂ] (E → ℂ), (∀ g : Vtr, T g = j.constantTerm Q g.val) ∧
+      ∀ b (hb : b ∈ B), T ⟨_, Submodule.subset_span ⟨b, hb, rfl⟩⟩ =
+        fun x => j.constantTerm Q f (b * x)
+
+set_option maxHeartbeats 1500000 in
+theorem coverNestedSplitConstantTerm :
+    j.CoverNestedSplitConstantTermStatement hπ hσ (Q := Q) (P := P) B f := by
+  intro hQP hf hΛ hNorm
+  obtain ⟨hInv, hU⟩ := j.constantTerm_invariant hπ hσ P hf.measurable hΛ
+  have hG := invariant_sup _ _ _ hInv hU
+  have hReg (g : E → ℂ) (hg : g ∈ Vtr) : Continuous g ∧ IsLeftInvariantUnder Λ g := by
+    induction hg using Submodule.span_induction with
+    | mem g hg =>
+      obtain ⟨b, hb, rfl⟩ := hg
+      refine ⟨(j.continuous_constantTerm P hf hΛ).comp (continuous_const.mul continuous_id), ?_⟩
+      intro y hy x
+      have h := j.conj_mem_coverCosetSubgroup hπ hσ P b (hNorm b hb)
+        ((show Λ ≤ j.coverCosetSubgroup P from le_sup_left) hy)
+      change j.constantTerm P f (b * (y * x)) = j.constantTerm P f (b * x)
+      rw [show b * (y * x) = (b * y * b⁻¹) * (b * x) by group, hG _ h]
+    | zero => exact ⟨continuous_const, fun _ _ _ => rfl⟩
+    | add x y _ _ hx hy =>
+      exact ⟨hx.1.add hy.1, fun p hp z => congrArg₂ (· + ·) (hx.2 p hp z) (hy.2 p hp z)⟩
+    | smul c x _ hx =>
+      exact ⟨continuous_const.mul hx.1, fun p hp z => congrArg (c * ·) (hx.2 p hp z)⟩
+  let T : Vtr →ₗ[ℂ] (E → ℂ) :=
+    { toFun := fun g => j.constantTerm Q g.val
+      map_add' := fun g h => by
+        funext x
+        obtain ⟨hgc, hg⟩ := hReg g.val g.property
+        obtain ⟨hhc, hh⟩ := hReg h.val h.property
+        exact integral_add (j.integrable_constantTerm_translate Q hgc hg x)
+          (j.integrable_constantTerm_translate Q hhc hh x)
+      map_smul' := fun c g => by
+        funext x
+        change (∫ y : X[Q], c * g.val (j.lift Q (Quotient.out y) * x) ∂ν[Q]) = _
+        exact integral_const_mul _ _ }
+  refine ⟨T, fun _ => rfl, fun b hb => ?_⟩
+  exact j.constantTerm_leftTranslate_of_le hπ hσ hQP (hNorm b hb) hf hΛ
+
+include hπ hσ in
 /-- A polynomial translation equation for the term at \(P\) descends to
 the term at every standard index \(Q \le P\). -/
 theorem isCoverTranslationPolynomialSolution_constantTerm_of_le {Q P : Idx} (hQP : Q ≤ P)

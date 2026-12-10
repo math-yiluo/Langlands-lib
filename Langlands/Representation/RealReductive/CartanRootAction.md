@@ -1,0 +1,7 @@
+# The adjoint action on a Cartan root space
+
+The map `cartanExponential` sends the additive Lie subspace \(\mathfrak h\cap{}^0\mathfrak g\) into the Cartan subgroup of \(^{0}G\). Its values fix \(\mathfrak h\) under the adjoint action because elements of the Cartan Lie algebra commute. The exponential addition law for commuting elements makes this a homomorphism, and the continuous path \(t\mapsto\exp(tY)\) in the Cartan connects each value to the identity.
+
+For a root of a \(\theta\)-stable Cartan subalgebra, `CartanRootMultiplicity` gives a one-dimensional complex root space. Each endomorphism of this line is scalar multiplication, and its determinant equals that scalar. Applying this to `cartanRootAction` gives the adjoint action by the determinant character of `InvariantIntegral`.
+
+For \(Y\) in the Cartan subalgebra and \(Z\) of weight \(\alpha\), `complexAdjoint_exp_eq_weight_smul` proves \(\operatorname{Ad}(\exp Y)Z=e^{\alpha(Y)}Z\). Given a complex-linear functional \(\varphi\), differentiate \(f(t)=\varphi(\operatorname{Ad}(\exp(tY))Z)\) using `AdjointExponential` on the real and imaginary parts of \(Z\). The Cartan direction \(Y\) is fixed along the exponential subgroup, so the weight identity gives \(f'(t)=\alpha(Y) f(t)\). The derivative of \(e^{-t\alpha(Y)}f(t)\) vanishes. Evaluating at \(0\) and \(1\) and using separation by linear functionals gives the vector identity. Comparing the two action formulas on a nonzero root vector computes the determinant character of an exponential.

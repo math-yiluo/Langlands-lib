@@ -1,6 +1,10 @@
 # The cuspidal bottom piece of a covered mirabolic representation
 
-The theorem `kpWhittakerCuspidalPiece` proves `KPWhittakerCuspidalPieceStatement`. It restricts the smooth representation to the preimage of the mirabolic group. The open projection and the conjugation law of the canonical upper unipotent splitting give the hypotheses for `MirabolicRank.exists_translatesInCuts`. The given Whittaker form has the required transformation law because the canonical lift projects to the original upper unipotent matrix.
+The theorem `kpWhittakerCuspidalPiece` proves `KPWhittakerCuspidalPieceStatement`. It restricts
+the smooth representation to the preimage of the mirabolic group. `kpMirabolicCover` packages
+the open projection and the conjugation law of the canonical upper unipotent splitting for
+`MirabolicRank.exists_translatesInCuts`. `kpMirabolicCover_isWhittakerForm` gives the required
+transformation law because the canonical lift projects to the original upper unipotent matrix.
 
 The rank induction gives a vector with nonzero Whittaker value whose translates lie in the ambient relation space for every two-block radical. The proof takes the span of the mirabolic orbit of that vector. Each radical lies in the mirabolic preimage and is a limit of compact subgroups. Exactness for smooth coinvariants then expresses every vector in the span as a combination of relations with both vector entries in the span itself.
 

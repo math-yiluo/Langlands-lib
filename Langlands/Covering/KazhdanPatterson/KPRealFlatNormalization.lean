@@ -24,7 +24,9 @@ universe u w
 
 variable {K : Type u} [Field K] [NumberField K] {r : ℕ}
 
-private theorem iwasawaNorm_inclusion_mul {P : ArchimedeanPlaceModel K ℝ}
+/-- Left multiplication by a one-place orthogonal matrix preserves the
+Iwasawa norm when the component at that place is orthogonal. -/
+theorem iwasawaNorm_inclusion_mul_of_mem_unitaryCompact {P : ArchimedeanPlaceModel K ℝ}
     {x : GeneralLinear r ℝ} {y : AdelicGL K r}
     (hx : x ∈ unitaryCompact ℝ r) (hy : P.component y ∈ unitaryCompact ℝ r) (i : Fin r) :
     iwasawaNorm K r i (P.inclusion r x * y) = iwasawaNorm K r i y := by
@@ -108,7 +110,7 @@ theorem kpRealFlatNormalization : KPRealFlatNormalizationStatement D c hv χ U i
   have hrot (ν : V) (θ : ℝ) : flatBorelFamily p f ν (k θ * g) = B ν * f (k θ * g) := by
     rw [flatBorelFamily_eq_borelIwasawaHeightCharacter, map_mul, hkproj]
     simp only [B, borelIwasawaHeightCharacter,
-      iwasawaNorm_inclusion_mul (blockRotation_mem_unitaryCompact r i θ) hg]
+      iwasawaNorm_inclusion_mul_of_mem_unitaryCompact (blockRotation_mem_unitaryCompact r i θ) hg]
   have hFrot (s : ℂ) (θ : ℝ) : F s (k θ * g) = f (k θ * g) := by
     simp only [F, hrot, ← mul_assoc, inv_mul_cancel₀ (hB _), one_mul]
   have hF₀ : IsArchimedeanSmooth p (F 0) :=

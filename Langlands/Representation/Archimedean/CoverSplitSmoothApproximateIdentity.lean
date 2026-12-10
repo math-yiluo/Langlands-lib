@@ -106,13 +106,14 @@ local notation "q" => P.compactSmoothLeftSeminorm p σ hp b
 local notation "split" => P.coverSplitSmoothApproximateIdentity p hp hP μ
 
 include η hσc hσ hirr in
-/-- On a compact parameter set, a common localization gives uniform bounds
-for the split approximate identity in every compact left seminorm. The error
-bound decays exponentially in `s` and uses the next seminorm of the input. -/
-theorem exists_coverSplitSmoothApproximateIdentity_bounds
+/-- On a compact parameter set, a localization power at least `Nmin` gives
+uniform bounds for the split approximate identity in every compact left
+seminorm. The error decays exponentially in `s` and uses the next seminorm
+of the input. -/
+theorem exists_coverSplitSmoothApproximateIdentity_bounds_with_lower_bound
     (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
-    (seed : C(K, V)) (hseed : seed 1 ≠ 0) :
-    ∃ J N : ℕ, N ≠ 0 ∧ 0 < mass N ∧
+    (seed : C(K, V)) (hseed : seed 1 ≠ 0) (Nmin : ℕ) :
+    ∃ J N : ℕ, Nmin ≤ N ∧ N ≠ 0 ∧ 0 < mass N ∧
       ∃ B ≥ (0 : ℝ), ∃ C ≥ (0 : ℝ), ∃ δ > (0 : ℝ), ∃ β > (0 : ℝ),
         ∀ (ν : P.ComplexDual), ν ∈ Q →
           β ≤ ‖b₀ ν (loc seed J) N‖ ∧
@@ -120,11 +121,12 @@ theorem exists_coverSplitSmoothApproximateIdentity_bounds
             (∀ k : K, F.val (k : E) = loc seed (J + N) k) →
             ∀ m u, q m (split F (loc seed J) N s u) ≤ B * q m u ∧
               q m (split F (loc seed J) N s u - u) ≤ C * Real.exp (-s * δ) * q (m + 1) u := by
-  obtain ⟨J, N, hN, hMass, j, X, D, hD, A, hA, B, hB, δ, hδ, β, hβ, hb⟩ :=
-    P.exists_coverSplitApproximateIdentity_bounds p hp hP μ η hσc hσ hirr hr hQ seed hseed
+  obtain ⟨J, N, hmin, hN, hMass, j, X, D, hD, A, hA, B, hB, δ, hδ, β, hβ, hb⟩ :=
+    P.exists_coverSplitApproximateIdentity_bounds_with_lower_bound
+      p hp hP μ η hσc hσ hirr hr hQ seed hseed Nmin
   obtain ⟨C, hC, hTransfer⟩ :=
     P.exists_compactSmoothLeftSeminorm_error_le p σ hp b X hD
-  refine ⟨J, N, hN, hMass, B, hB, C * A, mul_nonneg hC hA, δ, hδ, β, hβ, ?_⟩
+  refine ⟨J, N, hmin, hN, hMass, B, hB, C * A, mul_nonneg hC hA, δ, hδ, β, hβ, ?_⟩
   intro ν hν
   refine ⟨(hb ν hν).1, ?_⟩
   intro s hs F hF m u
@@ -138,5 +140,23 @@ theorem exists_coverSplitSmoothApproximateIdentity_bounds
   apply hTransfer T U hU (mul_nonneg hA (Real.exp_pos _).le) _ m u
   intro v hv
   exact hErr v hv.1 fun k z => hv.2 k z (ιM z).property z.property
+
+include η hσc hσ hirr in
+/-- Uniform split approximate identity estimates in all compact left seminorms. -/
+theorem exists_coverSplitSmoothApproximateIdentity_bounds
+    (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
+    (seed : C(K, V)) (hseed : seed 1 ≠ 0) :
+    ∃ J N : ℕ, N ≠ 0 ∧ 0 < mass N ∧
+      ∃ B ≥ (0 : ℝ), ∃ C ≥ (0 : ℝ), ∃ δ > (0 : ℝ), ∃ β > (0 : ℝ),
+        ∀ (ν : P.ComplexDual), ν ∈ Q →
+          β ≤ ‖b₀ ν (loc seed J) N‖ ∧
+          ∀ s ≥ (0 : ℝ), ∀ (F : P.inducedSmooth p σ ν),
+            (∀ k : K, F.val (k : E) = loc seed (J + N) k) →
+            ∀ m u, q m (split F (loc seed J) N s u) ≤ B * q m u ∧
+              q m (split F (loc seed J) N s u - u) ≤ C * Real.exp (-s * δ) * q (m + 1) u := by
+  obtain ⟨J, N, _, hN⟩ :=
+    P.exists_coverSplitSmoothApproximateIdentity_bounds_with_lower_bound
+      p hp hP μ η hσc hσ hirr b hr hQ seed hseed 0
+  exact ⟨J, N, hN⟩
 
 end Langlands.RealReductive.ParabolicPair

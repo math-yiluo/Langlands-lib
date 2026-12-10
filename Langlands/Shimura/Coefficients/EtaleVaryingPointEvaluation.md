@@ -1,0 +1,7 @@
+# Evaluation in compatible frames on varying finite étale torsors
+
+A frame over an étale chart is a lift of that chart to the torsor. Evaluating an associated section in the frame gives a section of the constant coefficient sheaf on the chart. The same construction applies to a diagram of torsors when the chosen frames commute with its transition maps.
+
+The associated transition reduces coefficients on the source cover and then inverts the cover comparison. At the chosen source frame, the cover comparison evaluates the section in the image frame on the target cover. This is the chosen target frame by compatibility. The reduction map, evaluated in the source frame, acts by the constant-sheaf map of the coefficient transition. These two equalities give naturality of the stage evaluations. Each evaluation is an isomorphism by the finite geometric torsor splitting in its chosen frame, so the evaluations form a natural isomorphism of section diagrams.
+
+For inverse image along \(p \colon Z \to X\), the inverse-image comparison identifies the pulled-back associated diagram with the associated diagram of the base-changed torsors. Global sections identify with sections on the terminal étale object of \(Z\). When compatible frames are given on that object, their evaluations identify the global sections of the inverse-image diagram with the constant coefficient sections stage by stage. The formula for each component follows from naturality of the terminal-object comparison.

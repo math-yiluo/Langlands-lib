@@ -53,18 +53,31 @@ private theorem averagedPower_mem_coverSchwartz (hB : (B : E → ℂ) ∈ S) (j 
   | succ j ih =>
       exact R.compactTestConvolution_mem_coverSchwartz p hp μ B (Powers j) hB ih
 
-private def averagedSchwartzPower (hB : (B : E → ℂ) ∈ S) (j : ℕ) : S :=
+/-- The \((j + 1)\)-st convolution power of the compactly averaged
+smoothing test, viewed in the cover Schwartz space. -/
+def coverMinimalSchwartzSmoothingPower (hB : (B : E → ℂ) ∈ S) (j : ℕ) : S :=
   ⟨Powers j, averagedPower_mem_coverSchwartz p hp μ η ψ b hB j⟩
+
+theorem hasCompactSupport_coverMinimalSchwartzSmoothingPower
+    (hB : (B : E → ℂ) ∈ S) (j : ℕ) :
+    HasCompactSupport (coverMinimalSchwartzSmoothingPower p hp μ η ψ b hB j).val :=
+  (Powers j).hasCompactSupport
 
 variable [FiniteDimensional ℂ
   (LinearMap.range (ContinuousLinearMap.toLinearMap (compactLeftConvolution (E := V) η ψ)))]
 
-local notation "Pw" => averagedSchwartzPower p hp μ η ψ b
+local notation "Pw" => coverMinimalSchwartzSmoothingPower p hp μ η ψ b
 local notation "d" => Module.finrank ℂ F
 
 /-- The Cayley–Hamilton smoothing test as a value of the cover Schwartz space. -/
 def coverMinimalSchwartzSmoothingTest (hB : (B : E → ℂ) ∈ S) (ν : P.ComplexDual) : S :=
   ∑ j ∈ Finset.range d, cayleyHamiltonPositivePowerCoefficient (L ν) j • Pw hB j
+
+theorem coverMinimalSchwartzSmoothingTest_eq_sum
+    (hB : (B : E → ℂ) ∈ S) (ν : P.ComplexDual) :
+    P.coverMinimalSchwartzSmoothingTest p hp hP μ (V := V) η ψ b hB ν =
+      ∑ j ∈ Finset.range d, cayleyHamiltonPositivePowerCoefficient (L ν) j • Pw hB j :=
+  rfl
 
 /-- The Schwartz-valued smoothing test has the same underlying function as
 the compactly supported Cayley–Hamilton test. -/

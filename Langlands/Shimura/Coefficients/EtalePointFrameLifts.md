@@ -1,0 +1,7 @@
+# Evaluation in frames obtained from lifts of a scheme point
+
+A lift of a scheme point \(p : Z \to X\) to an étale object \(V \to X\) defines a frame of the pulled-back cover on the terminal étale chart of \(Z\). Its two projections are the lift composed with the chart structure morphism and the chart structure morphism itself. The projections show that the construction commutes with transitions between étale objects, so compatible scheme lifts yield compatible frames.
+
+For a diagram of finite geometric torsors and a strictly henselian local source \(Z\), these frames give coordinates on the point section diagram of the associated system. Let \(g\) be an étale endomorphism over \(X\). If the stage lift precomposed with \(g\) and then translated by \(a\) equals the original lift, the induced pullback on that stage acts by \(a\) on the coefficient module. The first fibre projection and the structure map of the comparison chart turn the scheme lift equation into the frame condition for `pointSectionsPullback_varyingEvaluation_app`.
+
+When the deck elements at all stages satisfy the lift equations and are compatible with the group transitions, equivariance makes their coefficient actions an endomorphism of the module diagram. The component identities intertwine the two diagram endomorphisms. Taking inverse limits and extending scalars to a field over the coefficient ring gives a linear conjugacy of their induced actions.

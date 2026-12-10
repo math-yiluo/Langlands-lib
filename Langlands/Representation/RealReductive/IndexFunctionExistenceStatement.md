@@ -57,9 +57,13 @@ need not be irreducible. The support condition `tsupport f ⊆ W` is the one of
   the trace. The `f` of the Lean statement is already in the convention that integrates
   `f(g) π(g)`: it plays the part of `conj f_{P,γ}`, and `φ_E` that of `conj χ_{P,γ}`. The
   statement is Proposition 5 in the Dolbeault form of the index. For the chamber `P_n` of
-  the roots in `𝔭⁺` and `γ = E ⊗ e^{−ρ_n}` (`ρ_n` half the sum of `P_n`), Labesse's printed
-  half-spin character on p. 609 gives `[S⁺] − [S⁻] = e^{ρ_n} ∑_i (−1)^i [Λ^i 𝔭⁻]`, so
-  `I(π; P_n, γ) = I(V; E)` with no sign; the derivation is in the Markdown of
+  the roots in `𝔭⁺` and the genuine coefficient `γ = E ⊗ e^{−ρ_n}` on the spin double
+  cover `K̃` (`ρ_n` half the sum of `P_n`), Labesse's printed half-spin character on the
+  inverse image of a maximal torus (p. 609) gives `[S⁺] − [S⁻] = e^{ρ_n} ∑_i (−1)^i
+  [Λ^i 𝔭⁻]` on `K̃`, so `I(π; P_n, γ) = I(V; E)` with no sign, for the half-spin labels
+  fixed by the printed product. With the even and odd labels of `Λ 𝔭⁺` (Labesse's adjacent
+  exterior display read with the grading's `𝔭⁺`), the index carries the factor
+  `(−1)^{dim 𝔭⁻}`. The derivation is in the Markdown of
   `Langlands.Representation.RealReductive.IndexDensity`. Source ID
   `labesse-1991-pseudo-coefficients-tres-cuspidaux`.
 - The statement is item S10.5‴ (X5) of the design note

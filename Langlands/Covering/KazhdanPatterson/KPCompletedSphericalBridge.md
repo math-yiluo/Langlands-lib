@@ -21,6 +21,8 @@ coefficient in absolute value by a number strictly less than one.
 
 On the common half-plane of absolute convergence, the finite Euler product
 outside \(S\) equals \(\Lambda(s)D_S(s)\) by splitting off the factors in \(S\).
-Taking the quotient at \(s\) and \(s+1\) proves the identity. This is the
-one-root Euler product comparison for the normalizing factors in Kazhdan and
-Patterson, *Metaplectic forms*, Proposition I.2.4 and Proposition II.1.2.
+`kpPartialSphericalFactor_completion_of_hasProd` takes the Euler product for
+prescribed archimedean presentations and proves the comparison by taking the
+quotient at \(s\) and \(s+1\). This is the one-root Euler product comparison for
+the normalizing factors in Kazhdan and Patterson, *Metaplectic forms*,
+Proposition I.2.4 and Proposition II.1.2.

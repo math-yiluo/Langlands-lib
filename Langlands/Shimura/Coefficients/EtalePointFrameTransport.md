@@ -1,0 +1,5 @@
+# Transport of point sections evaluated in frames
+
+Restriction along a map of étale charts commutes with evaluation in a frame. The graph of the restricted frame factors through the graph of the original frame, using the product with the torsor. Translating a frame by a deck element acts by that element on the evaluated coefficients. This follows by applying diagonal invariance to the section over the torsor and restricting to the translated graph.
+
+Consider a commuting triangle with maps \(p \colon Z \to X\), \(g \colon T \to Z\), and \(q \colon T \to X\), where \(g\) is étale. A frame on the torsor pulled back along \(q\) induces a frame on the iterated pullback. If its projection agrees with the frame over \(Z\) along \(g\), pullback on associated sections followed by evaluation agrees with evaluation followed by pullback on constant sections. The proof uses the composition comparison for inverse image of the associated sheaf. Étale restriction then identifies the two evaluations through the projected frame and the constant-sheaf comparison.

@@ -12,6 +12,12 @@ For complete coefficients whose real action agrees with restriction of the
 complex action, `contDiffOn_compactTestJetSlice` proves real smoothness in the
 norm controlling all derivatives through the chosen order.
 
+`compactTestJetSliceFinite` defines the same slice jet under joint regularity
+through its order \(n\). On an open parameter domain, joint \(C^{m+n}\)
+regularity gives \(C^m\) regularity in the order-\(n\) jet norm, as stated by
+`contDiffOn_compactTestJetSliceFinite`. The smooth result applies this estimate
+at each finite order.
+
 The chain rule for the affine insertion of the second variable expresses each
 partial iterated derivative as the corresponding joint derivative restricted to
 second-variable directions. `CompactSliceSmoothness` gives smoothness of these

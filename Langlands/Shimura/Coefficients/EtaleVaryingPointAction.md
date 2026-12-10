@@ -1,0 +1,5 @@
+# The point action on a coefficient diagram in compatible frames
+
+On a strictly henselian local spectrum, the constant-sheaf unit identifies each coefficient module with the sections of its constant sheaf. Evaluating at the terminal étale object gives the same identification. The unit is compatible with pullback, so étale pullback followed by the constant-sheaf comparison acts as the identity on those sections.
+
+Take a diagram of finite geometric torsors and frames on their pullbacks to the strictly henselian local spectrum \(Z\) that commute with the transition maps. Evaluation in these frames identifies the section diagram of the associated system with the coefficient module diagram. Let \(g\) be an étale endomorphism of \(Z\) over \(p : Z \to X\). At a given stage, suppose the projection of the frame translated by a deck element \(a\), precomposed with \(g\) on the terminal chart, equals the projection of the chosen frame. The pullback and evaluation formula identifies pullback in the chosen frame with evaluation in the translated frame. Diagonal invariance on the cover then gives the action of \(a\) on the coefficient module.

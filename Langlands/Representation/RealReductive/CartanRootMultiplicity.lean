@@ -37,7 +37,8 @@ private theorem complex_lie_smul (z : ℂ) (X Y : R.complexLieAlgebra) :
     ⁅X, z • Y⁆ = z • ⁅X, Y⁆ :=
   lie_smul (R := ℂ) z X Y
 
-private theorem exists_cartan_parts_of_mem_zeroRootSpace (hh : R.IsCartanSubalgebra h)
+/-- A vector in the zero root space is the sum of a real and an imaginary Cartan vector. -/
+theorem exists_cartan_parts_of_mem_zeroRootSpace (hh : R.IsCartanSubalgebra h)
     {Z : R.complexLieAlgebra} (hZ : Z ∈ R.cartanRootSpace h 0) :
     ∃ U V : h, Z = (1 : ℂ) ⊗ₜ[ℝ] (U : R.lieAlgebra) +
       Complex.I ⊗ₜ[ℝ] (V : R.lieAlgebra) := by
@@ -77,11 +78,13 @@ private theorem complexTraceForm_lie_left_complex (D X Z : R.complexLieAlgebra) 
     map_smul, LinearMap.smul_apply, map_add, map_smul, R.complexTraceForm_lie_left,
     R.complexTraceForm_lie_left, smul_neg, neg_add]
 
-private theorem complexTraceForm_lie_cyclic (X Y Z : R.complexLieAlgebra) :
+/-- The complex trace form is invariant under the complex Lie bracket. -/
+theorem complexTraceForm_lie_cyclic (X Y Z : R.complexLieAlgebra) :
     R.complexTraceForm ⁅X, Y⁆ Z = R.complexTraceForm X ⁅Y, Z⁆ := by
   rw [← lie_skew, map_neg, LinearMap.neg_apply, R.complexTraceForm_lie_left_complex, neg_neg]
 
-private theorem lie_mem_cartanRootSpace_add {α β : h →ₗ[ℝ] ℂ}
+/-- Bracketing vectors in two Cartan root spaces adds their weights. -/
+theorem lie_mem_cartanRootSpace_add {α β : h →ₗ[ℝ] ℂ}
     {X Z : R.complexLieAlgebra} (hX : X ∈ R.cartanRootSpace h α)
     (hZ : Z ∈ R.cartanRootSpace h β) : ⁅X, Z⁆ ∈ R.cartanRootSpace h (α + β) := by
   rw [mem_cartanRootSpace] at hX hZ ⊢

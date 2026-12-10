@@ -15,7 +15,9 @@ integrated operators for continuous compactly supported weights. Commutation
 of bounded linear equivalences with the Bochner integral and the
 Hilbert–Schmidt ideal laws transfer this conclusion to the original action.
 
-Dixmier–Malliavin factorization writes a smooth compactly supported weight as
+`isTraceClass_of_integrated_hilbertSchmidt` gives the smooth-test conclusion
+for any jointly continuous representation whose continuous compactly supported
+weights act by Hilbert–Schmidt operators. Dixmier–Malliavin factorization writes a smooth compactly supported weight as
 a finite sum of convolutions of smooth compactly supported weights. The
 closed linear realization and its exponential charts furnish the hypotheses
 of the factorization theorem. Integration carries each convolution to the

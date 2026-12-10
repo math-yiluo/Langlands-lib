@@ -1,7 +1,7 @@
 # Orbital matching for split similitude tensors
 
-`SplitConcordantTensor` consists of a continuous compactly supported test
-function on each general linear factor on both sides, with general linear
+`SplitConcordantTensor` consists of a compactly supported locally constant
+complex function on each general linear factor on both sides, with general linear
 concordance in each rank. The functions on the similitude group are the
 products of the two test functions in the split chart.
 

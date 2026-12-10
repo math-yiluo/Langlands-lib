@@ -130,20 +130,29 @@ def HasKPPartialSphericalCompletion (χ : HeckeCharacter K) (Λ : ℂ → ℂ) (
         (kpSphericalComplementDenominator χ dR dC S s /
           kpSphericalComplementDenominator χ dR dC S (s + 1))
 
-/-- Complete the Euler product outside `S` by the local factors at `S` and the infinite places. -/
-theorem exists_kpPartialSphericalFactor_completion
-    {χ : HeckeCharacter K} {Λ : ℂ → ℂ} (hΛ : χ.IsCompletedLFunction Λ) {β : ℝ}
+/-- Complete the partial spherical factor with prescribed archimedean presentations
+and a completed Euler product for those presentations. -/
+theorem kpPartialSphericalFactor_completion_of_hasProd
+    {χ : HeckeCharacter K} {Λ : ℂ → ℂ} {β B₀ : ℝ}
     (hχ : ∀ x : Ideles K,
-      ‖(χ.onIdeles x : ℂ)‖ = ((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) ^ β) :
-    HasKPPartialSphericalCompletion χ Λ β := by
+      ‖(χ.onIdeles x : ℂ)‖ = ((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) ^ β)
+    {dR : {v : InfinitePlace K // v.IsReal} → RealCharacterData}
+    {dC : {v : InfinitePlace K // v.IsComplex} → ComplexCharacterData}
+    (hfull : by
+      classical
+      exact ∀ s : ℂ, B₀ < s.re →
+        HasProd (fun v => lFactor (topologicalData v) (χ.finiteComponent v) s)
+          (Λ s * ((∏ v, (dR v).lFactor.denominator s) * ∏ v, (dC v).lFactor.denominator s))) :
+    ∃ B : ℝ, ∀ S s, B < s.re → Λ s ≠ 0 ∧
+      Λ (s + 1) * kpPartialSphericalFactor χ S s = Λ s *
+        (kpSphericalComplementDenominator χ dR dC S s /
+          kpSphericalComplementDenominator χ dR dC S (s + 1)) := by
   classical
-  obtain ⟨-, B₀, dR, dC, hR, hC, hfull⟩ := hΛ
   obtain ⟨B₁, hpartial⟩ := exists_hasProd_lFactor_subtype χ
   obtain ⟨B₂, hratio⟩ := exists_hasProd_kpPartialSphericalFactor χ
   let B := max (max B₀ B₁) (max B₂ (-β))
   let D := kpSphericalComplementDenominator χ dR dC
-  refine ⟨dR, dC, B, hR, hC,
-    fun S _ hs => kpSphericalComplementDenominator_ne_zero_of_norm_onIdeles hχ hR hC S hs, ?_⟩
+  refine ⟨B, ?_⟩
   have heuler (S : Finset (FinitePlace K)) (t : ℂ) (ht : B < t.re) :
       HasProd (fun v : {v : FinitePlace K // v ∉ S} =>
         lFactor (topologicalData v.1) (χ.finiteComponent v.1) t) (Λ t * D S t) ∧
@@ -182,5 +191,16 @@ theorem exists_kpPartialSphericalFactor_completion
   refine ⟨left_ne_zero_of_mul h₀ne, ?_⟩
   change Λ (s + 1) * kpPartialSphericalFactor χ S s = Λ s * (D S s / D S (s + 1))
   rw [hquot, mul_div_mul_comm, ← mul_assoc, mul_div_cancel₀ _ (left_ne_zero_of_mul h₁ne)]
+
+/-- Complete the Euler product outside `S` by the local factors at `S` and the infinite places. -/
+theorem exists_kpPartialSphericalFactor_completion
+    {χ : HeckeCharacter K} {Λ : ℂ → ℂ} (hΛ : χ.IsCompletedLFunction Λ) {β : ℝ}
+    (hχ : ∀ x : Ideles K,
+      ‖(χ.onIdeles x : ℂ)‖ = ((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) ^ β) :
+    HasKPPartialSphericalCompletion χ Λ β := by
+  obtain ⟨-, B₀, dR, dC, hR, hC, hfull⟩ := hΛ
+  obtain ⟨B, hB⟩ := kpPartialSphericalFactor_completion_of_hasProd hχ hfull
+  exact ⟨dR, dC, B, hR, hC,
+    fun S _ hs => kpSphericalComplementDenominator_ne_zero_of_norm_onIdeles hχ hR hC S hs, hB⟩
 
 end Langlands.KazhdanPatterson

@@ -1,0 +1,7 @@
+# Projecting to a central character of a finite-dimensional algebra
+
+`characterPrimarySubmodule` is the intersection of the generalized eigenspaces for the eigenvalues prescribed by an algebra character. If a commutative algebra acts on a vector space through a finite-dimensional image, `exists_characterProjector_of_finiteDimensional_range` supplies an algebra element whose action is an idempotent with that submodule as its range. The element takes value one at the prescribed character and zero at each distinct member of a given finite family of characters.
+
+The proof adjoins the character values to the action map before passing to the quotient by its kernel. The resulting finite-dimensional commutative algebra is Artinian. Its quotient by the nilradical is a product of fields indexed by maximal ideals. The element with coordinate one at the kernel of the prescribed character and zero elsewhere lifts to an idempotent. Multiplication by this idempotent takes the character kernel into the nilradical. The complementary idempotent tests membership in the generalized eigenspace, while evaluation at any distinct character in the family annihilates the idempotent.
+
+This is the idempotent description of the primary component used in Knapp, *Representation Theory of Semisimple Groups* (1986), §X.9, Proposition 10.41. The proof uses the Artinian product theorem and idempotent lifting for the nilradical.

@@ -4,7 +4,7 @@ import Langlands.Representation.Whittaker.TopDerivativeCoinvariantComparison
 import Langlands.Representation.Jacquet.RelationsRestriction
 import Langlands.Representation.Smooth.Transfer.PullbackProof
 
-/-! # The rank step for a vector in the cuspidal bottom piece -/
+/-! # Character averaging in the covered mirabolic rank induction -/
 
 noncomputable section
 
@@ -100,6 +100,13 @@ private theorem exists_nontrivial_on_coordinate (ψ : UnitaryAdditiveCharacter F
   exact fun h => ht (Subtype.ext h)
 
 end RowCharacters
+
+/-- A form transforming by the entrywise character under the split upper unipotent group. -/
+abbrev IsWhittakerForm {F : Type u} [Field F] [TopologicalSpace F] {r : ℕ}
+    {E : Type u} [Group E] [TopologicalSpace E]
+    {V : Type v} [AddCommGroup V] [Module ℂ V] (C : Cover F r E)
+    (ρ : Representation ℂ E V) (ψ : UnitaryAdditiveCharacter F) (ℓ : Module.Dual ℂ V) : Prop :=
+  ∀ u v, ℓ (ρ (C.lift u) v) = (entrywiseCharacter ψ.complex (r + 1) u : ℂ) • ℓ v
 
 section Actions
 
@@ -329,6 +336,52 @@ private abbrev averageOnBox (hcol : IsSmooth (columnAction C ρ)) (M : ℤ) : V 
     (radicalBox (fieldData F) k M) (isCompact_radicalBox (fieldData F) k M)
 
 omit [IsTopologicalGroup E] in
+private theorem exists_whittakerColumnAverage (hρ : IsSmooth ρ) (x : V) :
+    ∃ y : V, (∀ ℓ, IsWhittakerForm C ρ ψ ℓ → ℓ y = ℓ x) ∧
+      ∀ g : E, ∃ (a : ℂ) (p : C.predecessorSubgroup),
+        ∀ ℓ, IsWhittakerForm C ρ ψ ℓ → ℓ (ρ g y) = a • ℓ (ρ p.val x) := by
+  obtain ⟨M, hM⟩ := exists_row_cutoff C ρ ψ hρ x
+  have hcol : IsSmooth (columnAction C ρ) := isSmooth_comp C.column C.continuous_column hρ
+  let y := averageOnBox C ρ ψ hcol M x
+  have hcolumn (ℓ : Module.Dual ℂ V) (hℓ : IsWhittakerForm C ρ ψ ℓ)
+      (d : radical (k + 1) F) (v : V) :
+      ℓ (ρ (C.column d) v) = (rowCharacter ψ (standardRow k F) d : ℂ) • ℓ v := by
+    rw [rowCharacter_standard]
+    exact hℓ (radicalToUpperUnipotent d) v
+  refine ⟨y, fun ℓ hℓ => map_columnAverage _ _ _ _ _ _ ℓ x (fun d _ => hcolumn ℓ hℓ d x), ?_⟩
+  intro g
+  let b := lastRow (C.linearPart g)
+  have htranslate (ℓ : Module.Dual ℂ V) (hℓ : IsWhittakerForm C ρ ψ ℓ)
+      (d : radical (k + 1) F) (v : V) :
+      (ℓ.comp (ρ g)) (columnAction C ρ d v) =
+        (rowCharacter ψ b d : ℂ) • (ℓ.comp (ρ g)) v := by
+    have h := map_column_after_translate C ρ ψ ℓ (standardRow k F) (hcolumn ℓ hℓ) g d v
+    rwa [← lastRow_mul_eq_vecMul, one_mul] at h
+  by_cases hb : b - standardRow k F ∈ latticeBox (fieldData F) (k + 1)
+      ((fieldData F).additiveConductor ψ - M)
+  · obtain ⟨z, hzfix, hzrow⟩ := hM b hb
+    have hrow : lastRow (C.linearPart (g * z⁻¹)) = standardRow k F := by
+      rw [map_mul, map_inv, lastRow_mul_eq_vecMul, show lastRow (C.linearPart g) =
+        lastRow (C.linearPart z) from hzrow.symm, ← lastRow_mul_eq_vecMul, mul_inv_cancel]
+    obtain ⟨d, p, hp⟩ := C.factor_lastRow_stabilizer _ hrow
+    have hg : g = C.column d * p.val * z := calc
+      g = (g * z⁻¹) * z := by group
+      _ = _ := by rw [hp]
+    refine ⟨rowCharacter ψ (standardRow k F) d, p, fun ℓ hℓ => ?_⟩
+    have havg : (ℓ.comp (ρ g)) y = (ℓ.comp (ρ g)) x :=
+      map_columnAverage _ _ _ _ _ _ (ℓ.comp (ρ g)) x (fun e he => by
+        have hchar : rowCharacter ψ b e = rowCharacter ψ (standardRow k F) e :=
+          coordinateCharacter_eq_of_sub_mem (fieldData F) ψ k hb e he
+        rw [htranslate ℓ hℓ, hchar])
+    change ℓ (ρ g y) = ℓ (ρ g x) at havg
+    rw [havg, hg, map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, hzfix,
+      hcolumn ℓ hℓ]
+  · obtain ⟨d, hd, hne⟩ := exists_character_ne_on_box ψ b (standardRow k F) M hb
+    refine ⟨0, 1, fun ℓ hℓ => ?_⟩
+    rw [zero_smul]
+    exact map_columnAverage_eq_zero _ _ _ _ _ _ (ℓ.comp (ρ g)) x (htranslate ℓ hℓ) hd hne
+
+omit [IsTopologicalGroup E] in
 private theorem average_translate_mem_cut (hcol : IsSmooth (columnAction C ρ)) (M : ℤ)
     (x : V) (hx : TranslatesInCuts (predecessorAction C ρ ψ) C.predecessor
       ((columnRelations C ρ ψ).mkQ x))
@@ -380,6 +433,46 @@ private theorem average_translate_mem_cut (hcol : IsSmooth (columnAction C ρ)) 
     exact map_columnAverage_eq_zero _ _ _ _ _ _ p x hp hd hne
 
 end Actions
+
+/-- Preserve the Whittaker evaluations of a vector and make every mirabolic translate
+proportional under those evaluations. The scalar for a translate is independent of the
+Whittaker form. -/
+theorem exists_whittakerOrbitVector {F : Type u} [Field F] [TopologicalSpace F] [ValuativeRel F]
+    [IsNonarchimedeanLocalField F] (ψ : UnitaryAdditiveCharacter F) (r : ℕ) :
+    ∀ {E : Type u} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+      {V : Type v} [AddCommGroup V] [Module ℂ V]
+      (C : Cover F r E) (ρ : Representation ℂ E V) (_ : IsSmooth ρ),
+      (∀ g, C.proj g = 1 → ∃ a : ℂ, ∀ v, ρ g v = a • v) →
+      ∀ x : V, ∃ y : V, (∀ ℓ, IsWhittakerForm C ρ ψ ℓ → ℓ y = ℓ x) ∧
+        ∀ g : E, ∃ a : ℂ, ∀ ℓ, IsWhittakerForm C ρ ψ ℓ → ℓ (ρ g y) = a • ℓ x := by
+  induction r with
+  | zero =>
+    intro E _ _ _ V _ _ C ρ _ hscalar x
+    refine ⟨x, fun _ _ => rfl, fun g => ?_⟩
+    obtain ⟨a, ha⟩ := hscalar g (rankOne_eq_one _)
+    exact ⟨a, fun ℓ _ => by rw [ha, map_smul]⟩
+  | succ k ih =>
+    intro E _ _ _ V _ _ C ρ hρ hscalar x
+    let ρ' := ρ.comp C.predecessorSubgroup.subtype
+    have hρ' : IsSmooth ρ' := isSmooth_comp C.predecessorSubgroup.subtype continuous_subtype_val hρ
+    have hscalar' (g : C.predecessorSubgroup) (hg : C.predecessor.proj g = 1) :
+        ∃ a : ℂ, ∀ v, ρ' g v = a • v := by
+      apply hscalar g.val
+      rw [← C.successor_predecessor_proj, hg, map_one]
+    have hpredecessor (ℓ : Module.Dual ℂ V) (hℓ : IsWhittakerForm C ρ ψ ℓ) :
+        IsWhittakerForm C.predecessor ρ' ψ ℓ := by
+      intro u v
+      change ℓ (ρ (C.lift (Whittaker.UpperUnipotentCharacter.successorUnipotent k u)) v) =
+        (entrywiseCharacter ψ.complex (k + 1) u : ℂ) • ℓ v
+      rw [hℓ, entrywiseCharacter_successor]
+    obtain ⟨z, hz, htranslate⟩ := ih C.predecessor ρ' hρ' hscalar' x
+    obtain ⟨y, hy, hfactor⟩ := exists_whittakerColumnAverage C ρ ψ hρ z
+    refine ⟨y, fun ℓ hℓ => (hy ℓ hℓ).trans (hz ℓ (hpredecessor ℓ hℓ)), ?_⟩
+    intro g
+    obtain ⟨a, p, ha⟩ := hfactor g
+    obtain ⟨b, hb⟩ := htranslate p
+    refine ⟨a * b, fun ℓ hℓ => ?_⟩
+    rw [ha ℓ hℓ, show ρ p.val z = ρ' p z from rfl, hb ℓ (hpredecessor ℓ hℓ), smul_smul]
 
 /-- A smooth action with a nonzero Whittaker form has a vector on which the form is nonzero
 and whose translates vanish in the ordinary coinvariants for every proper cut. -/

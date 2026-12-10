@@ -50,7 +50,8 @@ private def expDiagonal (y : Fin (m + 1) → ℝ) (i : Fin (m + 1)) : ℝˣ :=
 private theorem torus_eq_diagonalUnits (y : Fin (m + 1) → ℝ) :
     torus y = Iwasawa.diagonalUnits (expDiagonal y) := Units.ext rfl
 
-private theorem blockRotation_quarterTurn (hij : j.val = i.val + 1) :
+/-- The positive quarter turn is the adjacent permutation with a sign at its second column. -/
+theorem blockRotation_quarterTurn (hij : j.val = i.val + 1) :
     blockRotation (m + 1) i (Real.pi / 2) =
       permutation (m + 1) ℝ (Equiv.swap i j) *
         Iwasawa.diagonalUnits (fun a => if a = j then -1 else 1) := by
@@ -75,6 +76,27 @@ private theorem blockRotation_quarterTurn (hij : j.val = i.val + 1) :
       · subst b
         simp [Equiv.swap_apply_of_ne_of_ne hai haj, hai, haj]
       · simp [Equiv.swap_apply_of_ne_of_ne hai haj, hai, haj, hab]
+
+/-- The negative quarter turn is the adjacent permutation with a sign at its first column. -/
+theorem blockRotation_neg_quarterTurn (hij : j.val = i.val + 1) :
+    blockRotation (m + 1) i (-(Real.pi / 2)) =
+      permutation (m + 1) ℝ (Equiv.swap i j) *
+        Iwasawa.diagonalUnits (fun a => if a = i then -1 else 1) := by
+  let s := Equiv.swap i j
+  let d : Fin (m + 1) → ℝˣ := fun a => if a = j then -1 else 1
+  have hsinv : s⁻¹ = s := Equiv.symm_swap i j
+  have hd : d⁻¹ = d := by
+    funext a
+    by_cases h : a = j <;> simp [d, h]
+  have hs : (fun a => if s⁻¹ a = i then (-1 : ℝˣ) else 1) = d := by
+    funext a
+    have hsj : s j = i := Equiv.swap_apply_right i j
+    rw [hsinv]
+    simp only [d, ← hsj, s.injective.eq_iff]
+  rw [blockRotation_neg, blockRotation_quarterTurn hij]
+  change (permutation (m + 1) ℝ s * Iwasawa.diagonalUnits d)⁻¹ =
+    permutation (m + 1) ℝ s * Iwasawa.diagonalUnits (fun a => if a = i then -1 else 1)
+  rw [mul_inv_rev, ← map_inv, hd, permutation_inv, hsinv, permutation_mul_diagonalUnits, hs]
 
 private theorem monomial_conj_torus (s : Equiv.Perm (Fin (m + 1))) (d : Fin (m + 1) → ℝˣ)
     (y : Fin (m + 1) → ℝ) :

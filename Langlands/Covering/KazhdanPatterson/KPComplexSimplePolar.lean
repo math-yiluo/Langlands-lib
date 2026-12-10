@@ -144,6 +144,17 @@ theorem complexPolarAmplitude_regularity {r : ℕ} (p : ℕ) (hp : p + 2 ≤ r)
   · exact ((contDiffOn_unitsExtension hf).of_le (by norm_num)).comp hM₂ fun y _ => hu y
 
 set_option maxHeartbeats 500000 in
+/-- The pointwise polar kernel for a fixed principal-series section and any right argument. -/
+theorem kpComplexSimplePolar_eval {r : ℕ} {k : Fin r → ℤ} {s : Fin r → ℂ}
+    {f : GeneralLinear r ℂ → ℂ} (hf : f ∈ principalSeries ℂ r (kpComplexCharacterFamily k s))
+    {i j : Fin r} (hj : (j : ℕ) = i + 1) (g : GeneralLinear r ℂ) (x : ℂ) :
+    f (chart i j hj x * g) =
+      (-1 : ℂ) ^ (k i) * complexPolarKernel (k j - k i)
+        (complexPolarAmplitude i.val (by omega) f g) (s i - s j) x := by
+  rw [chart_eq_polarBlock hj x, mul_assoc, hf.2, principalSeriesCharacter_polarChart k s hj x]
+  unfold complexPolarKernel complexPolarAmplitude
+  ring
+
 private theorem flat_eval_polarKernel {r : ℕ} {k : Fin r → ℤ}
     {F : (Fin r → ℂ) → GeneralLinear r ℂ → ℂ} (hF : IsKPComplexFlatFamily k F)
     {i j : Fin r} (hj : (j : ℕ) = i + 1) (s : Fin r → ℂ)
@@ -157,17 +168,9 @@ private theorem flat_eval_polarKernel {r : ℕ} {k : Fin r → ℤ}
     (unitaryCompact ℂ r).mul_mem
       (ComplexBlock.block_mem_unitaryCompact _ _
         (complexDiskCompact_mem_unitary (complexPolarArgument_norm_le_one x))) hg
-  have hchart : chart i j hj x * g =
-      Iwasawa.diagonalUnits (chartTorus i j (complexPolarChartUnit x)) *
-        (chartUnipotent i j hj x).val * (κ * g) := by
-    rw [chart_eq_polarBlock hj x]
-    exact mul_assoc _ _ _
-  rw [hchart, (hF.1 s).2 _ _ (κ * g), hF.2 s 0 _ hκ, principalSeriesCharacter_polarChart k s hj x]
+  rw [kpComplexSimplePolar_eval (hF.1 s) hj g x]
   unfold complexPolarKernel complexPolarAmplitude
-  change (-1 : ℂ) ^ (k i) * polarPhase (k j - k i) (Complex.arg x) *
-      (complexPolarRadius ‖x‖ : ℂ) ^ (2 * (s i - s j) + 2) * F 0 (κ * g) =
-    (-1 : ℂ) ^ (k i) * (_ * (_ * F 0 (κ * g)))
-  ring
+  rw [hF.2 s 0 _ hκ]
 
 /-- For a flat family at a unitary argument, the simple-reflection integral is a
 Mellin transform of a fixed compact-picture amplitude in the convergence half-plane. -/

@@ -20,6 +20,9 @@ mass of the opposite density of power \(N\) is positive, and the normalizing
 scalar evaluated on the seed localized to power \(J\), with mass power \(N\),
 has norm bounded below on the parameter set. Both claims are independent of
 the choice of an induced section.
+`exists_coverSplitSmoothApproximateIdentity_bounds_with_lower_bound`
+additionally allows a prescribed lower bound for \(N\). For example, \(N\)
+can be chosen above the threshold for holomorphy of the opposite-chart mass.
 
 At each parameter in the set, take a smooth induced section whose compact
 restriction is the seed localized to power \(J+N\). For the normalized kernel

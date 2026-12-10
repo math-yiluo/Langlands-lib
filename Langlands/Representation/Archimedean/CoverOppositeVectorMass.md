@@ -35,6 +35,10 @@ A e^{-s\delta}(\|v\|_\infty+D).
 Here \(c\) is the lifted compact coordinate of the opposite exponential,
 and the Hermitian product is linear in its second slot.
 
+`exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le_with_lower_bound`
+also takes a lower bound for \(N\). The choice from eventual localization
+can be made beyond both this bound and the moment integrability threshold.
+
 For any finite Borel measure on the lifted compact group,
 `exists_coverOppositeMatrixSeed_moment_le` bounds the integral of any
 prescribed polynomial moment of the localized seed uniformly on a compact

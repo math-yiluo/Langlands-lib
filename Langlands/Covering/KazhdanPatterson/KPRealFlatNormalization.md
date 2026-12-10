@@ -9,6 +9,8 @@ Conjugating a rotation by that component gives another orthogonal matrix.
 The rotation can therefore be moved to the right of the projected base
 point as an adelic standard compact element. Right compact invariance of the
 Iwasawa norms makes the flat height constant along the rotation orbit.
+`iwasawaNorm_inclusion_mul_of_mem_unitaryCompact` proves this invariance
+for left multiplication by any orthogonal matrix at the chosen place.
 
 `kpRealFlatNormalization` uses the real cotangent chart with a lift of the
 upper root subgroup and the corresponding positive torus and rotation

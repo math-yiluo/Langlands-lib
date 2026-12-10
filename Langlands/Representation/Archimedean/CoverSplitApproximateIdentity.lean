@@ -54,12 +54,13 @@ variable [FiniteDimensional ℂ V]
   (hirr : IsTopologicallyIrreducible σ)
 
 include η hσc hσ hirr in
-/-- A common localized seed gives a uniformly bounded family of approximate
-identities with an exponentially small error controlled by first derivatives. -/
-theorem exists_coverSplitApproximateIdentity_bounds [CompactSpace K]
+/-- A common localized seed with a determinant power at least `Nmin` gives
+a uniformly bounded family of approximate identities with an exponentially
+small error controlled by first derivatives. -/
+theorem exists_coverSplitApproximateIdentity_bounds_with_lower_bound [CompactSpace K]
     (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
-    (seed : C(K, V)) (hseed : seed 1 ≠ 0) :
-    ∃ J N : ℕ, N ≠ 0 ∧ 0 < mass N ∧
+    (seed : C(K, V)) (hseed : seed 1 ≠ 0) (Nmin : ℕ) :
+    ∃ J N : ℕ, Nmin ≤ N ∧ N ≠ 0 ∧ 0 < mass N ∧
       ∃ (d : ℕ) (X : Fin d → R.realKAlgebra), ∃ D ≥ (0 : ℝ), ∃ A ≥ (0 : ℝ),
         ∃ B ≥ (0 : ℝ), ∃ δ > (0 : ℝ), ∃ β > (0 : ℝ),
         ∀ (ν : P.ComplexDual), ν ∈ Q →
@@ -75,11 +76,12 @@ theorem exists_coverSplitApproximateIdentity_bounds [CompactSpace K]
     P.exists_coverNormalizedSplitSectionL1_le p hp hP μ η hσ hr hQ seed
   let seed₀ := loc seed J
   have hseed₀ : seed₀ 1 ≠ 0 := by simpa only [seed₀, coverLocalizedCompactSection_one] using hseed
-  obtain ⟨N, hN, hMass, d, X, D, hD, A, hA, δ, hδ, β, hβ, hError⟩ :=
-    P.exists_coverNormalizedSplitKernel_sub_le p hp hP μ η hσc hσ hirr hr hQ seed₀ hseed₀
+  obtain ⟨N, hmin, hN, hMass, d, X, D, hD, A, hA, δ, hδ, β, hβ, hError⟩ :=
+    P.exists_coverNormalizedSplitKernel_sub_le_with_lower_bound
+      p hp hP μ η hσc hσ hirr hr hQ seed₀ hseed₀ Nmin
   let L₀ := ‖seed₀ 1‖ * L / mass N
   have hL₀ : 0 ≤ L₀ := div_nonneg (mul_nonneg (norm_nonneg _) hL) hMass.le
-  refine ⟨J, N, hN, hMass, d, X, D, hD, β⁻¹ * A, by positivity, β⁻¹ * L₀, by positivity,
+  refine ⟨J, N, hmin, hN, hMass, d, X, D, hD, β⁻¹ * A, by positivity, β⁻¹ * L₀, by positivity,
     δ, hδ, β, hβ, fun ν hν => ⟨(hError ν hν).1, ?_⟩⟩
   intro s hs F hF
   have hTotal : J + N ≠ 0 := Nat.ne_of_gt (Nat.lt_of_lt_of_le (Nat.pos_of_ne_zero hN) (Nat.le_add_left _ _))
@@ -111,5 +113,27 @@ theorem exists_coverSplitApproximateIdentity_bounds [CompactSpace K]
         (‖u‖ + D * ∑ j, ‖R.coverCompactRightDerivative p u hu (X j)‖)) :=
       mul_le_mul hzinv hR (norm_nonneg _) (by positivity)
     _ = _ := by ring
+
+include η hσc hσ hirr in
+/-- Uniform operator norm and first-derivative error for split approximate identities. -/
+theorem exists_coverSplitApproximateIdentity_bounds [CompactSpace K]
+    (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
+    (seed : C(K, V)) (hseed : seed 1 ≠ 0) :
+    ∃ J N : ℕ, N ≠ 0 ∧ 0 < mass N ∧
+      ∃ (d : ℕ) (X : Fin d → R.realKAlgebra), ∃ D ≥ (0 : ℝ), ∃ A ≥ (0 : ℝ),
+        ∃ B ≥ (0 : ℝ), ∃ δ > (0 : ℝ), ∃ β > (0 : ℝ),
+        ∀ (ν : P.ComplexDual), ν ∈ Q →
+          β ≤ ‖P.coverOppositeKernelScalar p hp hP μ ν (loc seed J) N‖ ∧
+          ∀ s ≥ (0 : ℝ), ∀ (F : P.inducedSmooth p σ ν),
+            (∀ k : K, F.val (k : E) = loc seed (J + N) k) →
+            ‖P.coverSplitApproximateIdentity p hp hP μ F (loc seed J) N s‖ ≤ B ∧
+            ∀ (u : C(K, V)) (hu : IsSmoothAlong γ u),
+              (∀ (k : K) (m : P.coverM p), u (k * ιM m) = σ m⁻¹ (u k)) →
+              ‖P.coverSplitApproximateIdentity p hp hP μ F (loc seed J) N s u - u‖ ≤
+                A * Real.exp (-s * δ) * (‖u‖ + D * ∑ j, ‖R.coverCompactRightDerivative p u hu (X j)‖) := by
+  obtain ⟨J, N, _, hN⟩ :=
+    P.exists_coverSplitApproximateIdentity_bounds_with_lower_bound
+      p hp hP μ η hσc hσ hirr hr hQ seed hseed 0
+  exact ⟨J, N, hN⟩
 
 end Langlands.RealReductive.ParabolicPair

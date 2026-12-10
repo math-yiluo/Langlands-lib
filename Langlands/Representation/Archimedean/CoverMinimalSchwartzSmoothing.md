@@ -8,8 +8,9 @@ convolution \(D\) on continuous functions on the lifted maximal compact
 subgroup, with a continuous scalar kernel and a finite Borel measure
 there. The range of \(D\) is finite-dimensional. The input test is
 continuous and compactly supported, and its compact left average belongs
-to the Schwartz space. Each positive convolution power is Schwartz by
-closure of the compactly supported Schwartz tests under convolution.
+to the Schwartz space. `coverMinimalSchwartzSmoothingPower` gives the
+positive convolution powers in the Schwartz space by closure under
+convolution. Each power is compactly supported.
 The underlying function agrees with `coverMinimalSmoothingTest`, so its
 integrated compact action is the identity on the convolution range
 where the compressed action is invertible.

@@ -31,6 +31,25 @@ private theorem contDiff_slice_right {f : V × W → F} {s : Set V} {x : V} {m :
   have he : ContDiff ℝ m (fun y : W => (x, y)) := contDiff_const.prodMk contDiff_id
   exact hf.comp he.contDiffOn (fun y _ => ⟨hx, mem_univ y⟩)
 
+/-- The finite jet of a slice of a finitely differentiable function,
+set to zero outside the parameter domain. -/
+def compactTestJetSliceFinite (K : Compacts W) (n : ℕ) {s : Set V} {f : V × W → F}
+    (hf : ContDiffOn ℝ n f (s ×ˢ univ))
+    (hK : ∀ x ∈ s, EqOn (fun y => f (x, y)) 0 (K : Set W)ᶜ) (x : V) :
+    compactTestJetSpace (F := F) K n := by
+  classical
+  exact if hx : x ∈ s then
+    compactTestJet K n ⟨fun y => f (x, y), contDiff_slice_right hf hx, hK x hx⟩
+    else 0
+
+@[simp]
+theorem compactTestJetEval_sliceFinite (K : Compacts W) (n : ℕ) {s : Set V} {f : V × W → F}
+    (hf : ContDiffOn ℝ n f (s ×ˢ univ))
+    (hK : ∀ x ∈ s, EqOn (fun y => f (x, y)) 0 (K : Set W)ᶜ) {x : V} (hx : x ∈ s) (y : W) :
+    compactTestJetEval K n y (compactTestJetSliceFinite K n hf hK x) = f (x, y) := by
+  simp [compactTestJetSliceFinite, hx]
+  rfl
+
 /-- The finite jet of a slice, set to zero outside the parameter domain. -/
 def compactTestJetSlice (K : Compacts W) (n : ℕ) {s : Set V} {f : V × W → F}
     (hf : ContDiffOn ℝ ∞ f (s ×ˢ univ))
@@ -51,17 +70,18 @@ theorem compactTestJetEval_slice (K : Compacts W) (n : ℕ) {s : Set V} {f : V �
 
 omit [NormedSpace ℂ F] [SMulCommClass ℝ ℂ F] in
 private theorem contDiffOn_iteratedFDeriv_slice_right {s : Set V} (hs : IsOpen s)
-    {f : V × W → F} (hf : ContDiffOn ℝ ∞ f (s ×ˢ univ)) (i : ℕ) :
-    ContDiffOn ℝ ∞ (fun p : V × W => iteratedFDeriv ℝ i (fun y => f (p.1, y)) p.2)
+    {f : V × W → F} {m n : ℕ∞ω} (hf : ContDiffOn ℝ n f (s ×ˢ univ))
+    (i : ℕ) (hmi : m + i ≤ n) :
+    ContDiffOn ℝ m (fun p : V × W => iteratedFDeriv ℝ i (fun y => f (p.1, y)) p.2)
       (s ×ˢ univ) := by
   let inr := ContinuousLinearMap.inr ℝ V W
   let restrict := ContinuousMultilinearMap.compContinuousLinearMapL (F := F)
     (fun _ : Fin i => inr)
   have hopen : IsOpen (s ×ˢ (univ : Set W)) := hs.prod isOpen_univ
-  have hD : ContDiffOn ℝ ∞ (iteratedFDeriv ℝ i f) (s ×ˢ univ) :=
-    fun p hp => ((hf p hp).contDiffAt (hopen.mem_nhds hp)).iteratedFDeriv_right (by simp)
+  have hD : ContDiffOn ℝ m (iteratedFDeriv ℝ i f) (s ×ˢ univ) :=
+    fun p hp => ((hf p hp).contDiffAt (hopen.mem_nhds hp)).iteratedFDeriv_right hmi
       |>.contDiffWithinAt
-  have hc : ContDiff ℝ ∞ (⇑restrict) := restrict.contDiff
+  have hc : ContDiff ℝ m (⇑restrict) := restrict.contDiff
   apply (hc.comp_contDiffOn hD).congr
   rintro ⟨x, y⟩ hp
   let a : V × W := (x, 0)
@@ -75,11 +95,12 @@ private theorem contDiffOn_iteratedFDeriv_slice_right {s : Set V} (hs : IsOpen s
     change y ∈ inr ⁻¹' u
     rw [hpre]
     trivial
-  have hshift : ContDiffOn ℝ ∞ (fun p => f (a + p)) u :=
+  have hshift : ContDiffOn ℝ n (fun p => f (a + p)) u :=
     hf.comp (contDiff_const.add contDiff_id).contDiffOn (mapsTo_preimage _ _)
   have huniq : UniqueDiffOn ℝ (inr ⁻¹' u) := hpre.symm ▸ uniqueDiffOn_univ
+  have hi : (i : ℕ∞ω) ≤ n := (le_add_of_nonneg_left bot_le).trans hmi
   have hcomp := inr.iteratedFDerivWithin_comp_right hshift hu.uniqueDiffOn huniq hin (i := i)
-    (by simp)
+    hi
   rw [hpre, iteratedFDerivWithin_univ, iteratedFDerivWithin_of_isOpen i hu hin,
     iteratedFDeriv_comp_add_left] at hcomp
   simpa [a, inr, restrict, Function.comp_def] using hcomp
@@ -134,26 +155,30 @@ private def compactTestJetRestrict (K : Compacts W) (n : ℕ) [CompactSpace K] :
         rw [compactTestJetCoordinates_apply, φ.iteratedFDeriv_zero_on_compl hy, Pi.zero_apply, norm_zero]
         positivity
 
-/-- A jointly smooth amplitude with fixed compact support in the second variable
-is smooth as a family of finite jets of the second-variable slices. -/
-theorem contDiffOn_compactTestJetSlice [CompleteSpace F] (K : Compacts W) (n : ℕ)
-    {s : Set V} (hs : IsOpen s) {f : V × W → F} (hf : ContDiffOn ℝ ∞ f (s ×ˢ univ))
+/-- Joint regularity of order `m + n` gives order `m` regularity in the
+norm of the order `n` jets of the second-variable slices. -/
+theorem contDiffOn_compactTestJetSliceFinite [CompleteSpace F] (K : Compacts W) (m n : ℕ)
+    {s : Set V} (hs : IsOpen s) {f : V × W → F} (hf : ContDiffOn ℝ (m + n : ℕ) f (s ×ˢ univ))
     (hK : ∀ x ∈ s, EqOn (fun y => f (x, y)) 0 (K : Set W)ᶜ) :
-    ContDiffOn ℝ ∞ (compactTestJetSlice K n hf hK) s := by
+    ContDiffOn ℝ m (compactTestJetSliceFinite K n
+      (hf.of_le (by exact_mod_cast Nat.le_add_left n m)) hK) s := by
   let : CompactSpace K := isCompact_iff_compactSpace.mp K.isCompact
   let r := compactTestJetRestrict (F := F) K n
+  let J := compactTestJetSliceFinite K n (hf.of_le (by exact_mod_cast Nat.le_add_left n m)) hK
   have hComplete : CompleteSpace (compactTestJetSpace (F := F) K n) :=
     (isClosed_compactTestJetSpace (F := F) K n).isComplete.completeSpace_coe
-  have hrestr : ContDiffOn ℝ ∞ (fun x => r (compactTestJetSlice K n hf hK x)) s := by
+  have hrestr : ContDiffOn ℝ m (fun x => r (J x)) s := by
     apply contDiffOn_pi.mpr
     intro i
     let g (p : V × W) := iteratedFDeriv ℝ i.val (fun y => f (p.1, y)) p.2
-    have hg : ContDiffOn ℝ ∞ g (s ×ˢ univ) := contDiffOn_iteratedFDeriv_slice_right hs hf i.val
-    apply (contDiffOn_top_compactSlice hs isOpen_univ (subset_univ (K : Set W)) hg).congr
+    have hg : ContDiffOn ℝ m g (s ×ˢ univ) :=
+      contDiffOn_iteratedFDeriv_slice_right hs hf i.val (by
+        exact_mod_cast Nat.add_le_add_left (Nat.le_of_lt_succ i.isLt) m)
+    apply (contDiffOn_compactSlice m hs isOpen_univ (subset_univ (K : Set W)) hg).congr
     intro x hx
     refine ContinuousMap.ext fun y => ?_
     rw [compactSlice_apply (subset_univ (K : Set W)) hg.continuousOn hx]
-    simp only [compactTestJetSlice, dite_eq_left hx]
+    simp only [J, compactTestJetSliceFinite, dite_eq_left hx]
     change (compactTestJetCoordinates K n _ i : W → _) y = _
     rw [compactTestJetCoordinates_apply]
     rfl
@@ -171,14 +196,23 @@ theorem contDiffOn_compactTestJetSlice [CompleteSpace F] (K : Compacts W) (n : �
   let : NormedSpace ℝ p :=
     { toModule := p.module
       norm_smul_le := fun c j => norm_smul_le c j.val }
-  let φ (x : ULift.{max v w} V) : p := rLift.equivRange (compactTestJetSlice K n hf hK (e x))
-  have hφ : ContDiffOn ℝ ∞ φ (e ⁻¹' s) := by
-    apply contDiffOn_infty_of_closedSubmodule (F := B) (p := p) (f := φ) hp (hs.preimage e.continuous)
-    change ContDiffOn ℝ ∞ (⇑b.symm ∘ (fun x => r (compactTestJetSlice K n hf hK x)) ∘ ⇑e) _
+  let φ (x : ULift.{max v w} V) : p := rLift.equivRange (J (e x))
+  have hφ : ContDiffOn ℝ m φ (e ⁻¹' s) := by
+    apply contDiffOn_nat_of_closedSubmodule (F := B) (p := p) (f := φ) hp (hs.preimage e.continuous)
+    change ContDiffOn ℝ m (⇑b.symm ∘ (fun x => r (J x)) ∘ ⇑e) _
     exact b.symm.contDiff.comp_contDiffOn (hrestr.comp e.contDiff.contDiffOn (mapsTo_preimage _ _))
   have hLift := rLift.equivRange.symm.contDiff.comp_contDiffOn hφ
   have hMaps : MapsTo e.symm s (e ⁻¹' s) := fun x hx => by simpa using hx
   simpa only [Function.comp_def, φ, LinearIsometryEquiv.symm_apply_apply,
-    LinearIsometryEquiv.apply_symm_apply] using hLift.comp e.symm.contDiff.contDiffOn hMaps
+    LinearIsometryEquiv.apply_symm_apply, J] using hLift.comp e.symm.contDiff.contDiffOn hMaps
+
+/-- A jointly smooth amplitude with fixed compact support in the second variable
+is smooth as a family of finite jets of the second-variable slices. -/
+theorem contDiffOn_compactTestJetSlice [CompleteSpace F] (K : Compacts W) (n : ℕ)
+    {s : Set V} (hs : IsOpen s) {f : V × W → F} (hf : ContDiffOn ℝ ∞ f (s ×ˢ univ))
+    (hK : ∀ x ∈ s, EqOn (fun y => f (x, y)) 0 (K : Set W)ᶜ) :
+    ContDiffOn ℝ ∞ (compactTestJetSlice K n hf hK) s :=
+  contDiffOn_infty.mpr fun m => contDiffOn_compactTestJetSliceFinite K m n hs
+    (hf.of_le (by simp)) hK
 
 end Langlands.Analysis

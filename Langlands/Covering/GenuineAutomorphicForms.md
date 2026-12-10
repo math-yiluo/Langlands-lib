@@ -150,7 +150,7 @@ The conditions follow the adelic definitions of automorphic forms:
   Definition 2.3 (smooth automorphic forms, with uniform moderate growth, printed p. 18, PDF
   p. 22). Registered source `cogdell-2003-fields-lectures-www`.
 - S. Takeda, “Remarks on metaplectic tensor products for covers of GL_r,” Pacific J. Math. 290
-  (2017), 199–230, §2, p. 204 (PDF p. 6): automorphic forms on the covers of `GL_r(𝔸)` are taken
+  (2017), 199–230, §2, p. 204 (PDF p. 7): automorphic forms on the covers of `GL_r(𝔸)` are taken
   to be smooth automorphic forms in Cogdell's sense, and a form is genuine when it transforms
   by the embedding of the roots of unity into `ℂˣ`. Registered source
   `takeda-2017-remarks-metaplectic-tensor-products`.

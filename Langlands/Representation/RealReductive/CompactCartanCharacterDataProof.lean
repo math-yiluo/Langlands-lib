@@ -74,7 +74,11 @@ private theorem finite_roots : Set.Finite {α : 𝔱 →ₗ[ℝ] ℂ | R.IsRoot 
   apply Subtype.ext
   exact b.ext fun i => congrArg Subtype.val (congrFun h i)
 
-private theorem exists_coroot (h𝔱 : R.IsCartanSubalgebra 𝔱) (α : 𝔱 →ₗ[ℝ] ℂ) :
+namespace RealReductiveGroup
+
+/-- Every form on a Cartan subalgebra has a coroot vector for the negative trace form. -/
+theorem exists_corootVector_of_isCartanSubalgebra (h𝔱 : R.IsCartanSubalgebra 𝔱)
+    (α : 𝔱 →ₗ[ℝ] ℂ) :
     ∃ H, R.IsCorootVector 𝔱 α H := by
   let B : 𝔱 →ₗ[ℝ] Module.Dual ℝ 𝔱 :=
     -(R.lieAlgebraTraceForm.comp 𝔱.incl.toLinearMap 𝔱.incl.toLinearMap)
@@ -98,15 +102,24 @@ private theorem exists_coroot (h𝔱 : R.IsCartanSubalgebra 𝔱) (α : 𝔱 →
   rw [hB, R.lieAlgebraTraceForm_apply] at h
   exact h
 
+/-- Symmetry of the trace form lets the root pairing be computed on the vector of the parameter. -/
+theorem rootPairing_eq_im_apply_corootVector (h𝔱 : R.IsCartanSubalgebra 𝔱)
+    (lam α : 𝔱 →ₗ[ℝ] ℂ) :
+    R.rootPairing 𝔱 lam α = (α (R.corootVector 𝔱 lam)).im := by
+  have hlam := R.isCorootVector_corootVector 𝔱
+    (R.exists_corootVector_of_isCartanSubalgebra 𝔱 h𝔱 lam)
+  have hα := R.isCorootVector_corootVector 𝔱
+    (R.exists_corootVector_of_isCartanSubalgebra 𝔱 h𝔱 α)
+  unfold rootPairing
+  rw [← hlam (R.corootVector 𝔱 α), ← hα (R.corootVector 𝔱 lam), traceForm_comm]
+
+end RealReductiveGroup
+
 private theorem positive_system_of_regular_parameter (h𝔱 : R.IsCartanSubalgebra 𝔱)
     {lam : 𝔱 →ₗ[ℝ] ℂ} (hlam : R.IsRegularParameter 𝔱 lam) :
     R.IsPositiveSystem 𝔱 (R.positiveRootsOfForm 𝔱 lam) := by
   let X := R.corootVector 𝔱 lam
-  have hX := R.isCorootVector_corootVector 𝔱 (exists_coroot R 𝔱 h𝔱 lam)
-  have hpair (α : 𝔱 →ₗ[ℝ] ℂ) : R.rootPairing 𝔱 lam α = (α X).im := by
-    have hα := R.isCorootVector_corootVector 𝔱 (exists_coroot R 𝔱 h𝔱 α)
-    unfold RealReductiveGroup.rootPairing
-    rw [← hX (R.corootVector 𝔱 α), ← hα X, traceForm_comm]
+  have hpair := R.rootPairing_eq_im_apply_corootVector 𝔱 h𝔱 lam
   refine ⟨X, ?_, ?_⟩
   · intro α hα he
     exact hlam α hα (by rw [hpair, he, Complex.zero_im])

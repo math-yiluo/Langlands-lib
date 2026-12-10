@@ -86,7 +86,7 @@ theorem dolbeaultInfinitesimalCharacter_of_vanishing
   exact h5 G σK σ hσK z u χ hz hAd hu
     (G.lift_eq_smul_of_sub_mem πF σ j hj hjσ hann z u χ hχ hu.2.2) ρ π hcov hbij
 
-/-- **The infinitesimal character of `V` and the scalar of the `𝔨`-part on the `𝔭⁻`-invariants**:
+/-- **The scalar of `z` on the `𝔭⁻`-invariants and Dolbeault vanishing**:
 `DolbeaultInfinitesimalCharacterStatement`. -/
 theorem dolbeaultInfinitesimalCharacter :
     DolbeaultInfinitesimalCharacterStatement.{uK, uL, uV, uE, uF} :=

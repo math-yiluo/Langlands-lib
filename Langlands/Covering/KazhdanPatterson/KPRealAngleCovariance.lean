@@ -156,6 +156,24 @@ private theorem realCharacter_sign_degreeTwo (hn : n = 2) (hA : ∀ a : A, a ^ n
   subst n
   exact kpRealRootPowerParity D c hA hχ v
 
+/-- A degree-two root power Hecke character has even real Tate parity. -/
+theorem kpRealRootParity_eq_zero_of_degree_two (hn : n = 2) (hA : ∀ a : A, a ^ n = 1)
+    {i j : Fin r} {ω : M →* ℂˣ} (hχ : IsKPRootPowerHeckeCharacter D c ω i j χ) :
+    (dᵥ).parity = 0 := by
+  have hneg : (Pᵥ).unitIdele.toMonoidHom (-1) = infiniteIdeleInclusion K v (-1) :=
+    congrArg (infiniteIdeleInclusion K v)
+      (Units.map_neg_one (NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal hv).symm)
+  have hs := congrArg (fun z : ℂˣ => (z : ℂ))
+    (realCharacter_sign_degreeTwo χ D c hn hA hχ (v := v))
+  rw [← hneg, realCharacter_sign hv χ] at hs
+  by_contra hparity
+  have hval : (dᵥ).parity.val = 1 := by
+    have hlt := (dᵥ).parity.isLt
+    have hnonzero : (dᵥ).parity.val ≠ 0 := fun h => hparity (Fin.ext h)
+    omega
+  rw [hval] at hs
+  norm_num at hs
+
 /-- The real part of the exponent of the local root power character is the real root gap
 multiplied by the degree of the cover. -/
 theorem kpRealRootExponent_re {i j : Fin r} {ω : M →* ℂˣ}
@@ -231,12 +249,6 @@ theorem kpRealAngleCovariance [TopologicalSpace E]
       rw [← helem, rootPowerElement_action χ D c U hA hij hχ ν hf,
         show x = (Pᵥ).unitIdele.toMonoidHom (-1) from rfl, realCharacter_sign hv χ, hparity, hnorm]
       simp
-    · have hneg : (Pᵥ).unitIdele.toMonoidHom (-1) = infiniteIdeleInclusion K v (-1) :=
-        congrArg (infiniteIdeleInclusion K v)
-          (Units.map_neg_one (NumberField.InfinitePlace.Completion.ringEquivRealOfIsReal hv).symm)
-      have hs := congrArg (fun z : ℂˣ => (z : ℂ))
-        (realCharacter_sign_degreeTwo χ D c hn hA hχ (v := v))
-      rw [← hneg, realCharacter_sign hv χ, hparity] at hs
-      norm_num at hs
+    · exact (hodd (kpRealRootParity_eq_zero_of_degree_two hv χ D c hn hA hχ)).elim
 
 end Langlands.KazhdanPatterson

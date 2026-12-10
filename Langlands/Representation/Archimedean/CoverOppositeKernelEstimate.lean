@@ -133,15 +133,16 @@ local notation "jM" => MonoidHom.codRestrict
   (P.coverM p) Subtype.property
 
 include η hσc hσ hirr in
-/-- The exact identity scalar is bounded away from zero uniformly on a
-compact parameter set. The normalized kernel differs from that scalar
-operator by an exponentially decaying first compact derivative bound. -/
-theorem exists_coverNormalizedSplitKernel_sub_le
+/-- Choose a localization power at least `Nmin` for which the identity scalar
+is bounded away from zero on a compact parameter set. The normalized kernel
+differs from that scalar operator by an exponentially decaying first compact
+derivative bound. -/
+theorem exists_coverNormalizedSplitKernel_sub_le_with_lower_bound
     (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
-    (seed : C(K, V)) (hseed : seed 1 ≠ 0) :
+    (seed : C(K, V)) (hseed : seed 1 ≠ 0) (Nmin : ℕ) :
     letI : CompactSpace K :=
       isCompact_iff_compactSpace.mp (hp.isProperMap.isCompact_preimage R.isCompact_maximalCompact)
-    ∃ N : ℕ, N ≠ 0 ∧ 0 < mass N ∧
+    ∃ N : ℕ, Nmin ≤ N ∧ N ≠ 0 ∧ 0 < mass N ∧
       ∃ (d : ℕ) (X : Fin d → R.realKAlgebra), ∃ D ≥ (0 : ℝ), ∃ A ≥ (0 : ℝ),
         ∃ δ > (0 : ℝ), ∃ β > (0 : ℝ), ∀ ν ∈ Q,
           β ≤ ‖P.coverOppositeKernelScalar p hp hP μ ν seed N‖ ∧
@@ -164,10 +165,10 @@ theorem exists_coverNormalizedSplitKernel_sub_le
   have hw : 0 < ‖w‖ := norm_pos_iff.mpr hseed
   obtain ⟨d, X, ρ, hρ, D, hD, hDiff⟩ :=
     P.exists_norm_coverCompactSection_mul_inv_opposite_sub_le p hp hP (V := V)
-  obtain ⟨N, hN, hMass, A, hA, δ, hδ, hEstimate⟩ :=
-    P.exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le p hp hP μ η hσ hr hQ
-      seed ρ hρ (‖w‖ / 2) (by positivity)
-  refine ⟨N, hN, hMass, d, X, D, hD, A * ‖w‖, by positivity, δ, hδ,
+  obtain ⟨N, hmin, hN, hMass, A, hA, δ, hδ, hEstimate⟩ :=
+    P.exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le_with_lower_bound
+      p hp hP μ η hσ hr hQ seed ρ hρ (‖w‖ / 2) (by positivity) Nmin
+  refine ⟨N, hmin, hN, hMass, d, X, D, hD, A * ‖w‖, by positivity, δ, hδ,
     ‖w‖ ^ 2 / (2 * (Module.finrank ℂ V : ℝ)), by positivity, fun ν hν => ⟨?_, ?_⟩⟩
   · let z := P.coverOppositeVectorMass p hp hP μ ν seed N
     have hsmall : ‖inner ℂ w (z - w)‖ ≤ ‖w‖ * (‖w‖ / 2) :=
@@ -251,5 +252,30 @@ theorem exists_coverNormalizedSplitKernel_sub_le
   have hb : ‖e‖ * ‖e‖ ≤ B * ‖e‖ := by
     simpa [e, inner_self_eq_norm_sq_to_K, norm_pow, pow_two] using hPair e
   exact le_of_mul_le_mul_right hb (norm_pos_iff.mpr he)
+
+include η hσc hσ hirr in
+/-- Uniform scalar lower bound and compact first-derivative error for the split kernel. -/
+theorem exists_coverNormalizedSplitKernel_sub_le
+    (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
+    (seed : C(K, V)) (hseed : seed 1 ≠ 0) :
+    letI : CompactSpace K :=
+      isCompact_iff_compactSpace.mp (hp.isProperMap.isCompact_preimage R.isCompact_maximalCompact)
+    ∃ N : ℕ, N ≠ 0 ∧ 0 < mass N ∧
+      ∃ (d : ℕ) (X : Fin d → R.realKAlgebra), ∃ D ≥ (0 : ℝ), ∃ A ≥ (0 : ℝ),
+        ∃ δ > (0 : ℝ), ∃ β > (0 : ℝ), ∀ ν ∈ Q,
+          β ≤ ‖P.coverOppositeKernelScalar p hp hP μ ν seed N‖ ∧
+          ∀ (s : ℝ), 0 ≤ s → ∀ (F : P.inducedSmooth p σ ν) (u : C(K, V))
+            (hu : IsSmoothAlong γ u),
+            (∀ k : K, F.val (k : E) = coverLocalizedCompactSection p P hp seed N k) →
+            (∀ (k : K) (m : P.coverM p), u (k * ιM m) = σ m⁻¹ (u k)) →
+            ‖P.coverNormalizedSplitKernel p hp hP μ F (seed 1) N s u -
+              P.coverOppositeKernelScalar p hp hP μ ν seed N • u‖ ≤
+              A * Real.exp (-s * δ) * (‖u‖ + D * ∑ j, ‖R.coverCompactRightDerivative p u hu (X j)‖) := by
+  let : CompactSpace K :=
+    isCompact_iff_compactSpace.mp (hp.isProperMap.isCompact_preimage R.isCompact_maximalCompact)
+  obtain ⟨N, _, hN⟩ :=
+    P.exists_coverNormalizedSplitKernel_sub_le_with_lower_bound
+      p hp hP μ η hσc hσ hirr hr hQ seed hseed 0
+  exact ⟨N, hN⟩
 
 end Langlands.RealReductive.ParabolicPair

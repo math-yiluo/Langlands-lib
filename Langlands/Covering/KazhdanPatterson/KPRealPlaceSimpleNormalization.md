@@ -28,6 +28,13 @@ orthogonal argument. A further diagonal rescaling passes from the
 lifted quarter turn to any lift of a monomial representative of the
 same transposition.
 
+`blockRotation_quarterTurn` and `blockRotation_neg_quarterTurn` express
+the opposite quarter turns as the adjacent permutation followed by a
+diagonal sign. The positive turn has the sign at the second column
+and the negative turn has the sign at the first. The first formula
+follows from the entries of the rotation matrix. Inverting it and
+commuting the sign past the permutation gives the second formula.
+
 The cotangent continuation implements the real rank-one calculation
 in Kazhdan and Patterson,
 [*Metaplectic forms*](https://www.numdam.org/item/PMIHES_1984__59__35_0/),

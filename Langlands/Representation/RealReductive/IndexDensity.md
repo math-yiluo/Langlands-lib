@@ -73,37 +73,52 @@ property and the `K`-finiteness of `φ_E` on `K`, in the design note
 ## Sources
 
 - J.-P. Labesse, *Pseudo-coefficients très cuspidaux et K-théorie*, Math. Ann. 291 (1991),
-  607–616, §2, p. 609. There `ϕ_{P,γ}` is the Haar measure of `K` times the virtual
-  character `χ_{P,γ} = tr(γ ⊗ ([S⁺] − [S⁻]))`, where `S⁺` and `S⁻` are the two canonical
-  spin representations of the spin double cover `K̃` of `K` attached to a choice `P_n` of
-  positive noncompact roots, `γ` is a virtual spinor representation of `K̃`, and
-  `I(π; P, γ) = tr π(conj ϕ_{P,γ})`. Labesse prints the character of the difference on
-  p. 609, before Proposition 1: for `t = exp H` in the maximal torus `T`,
-  `tr S⁺(t) − tr S⁻(t) = ∏_{α ∈ P_n} (e^{α(H)/2} − e^{−α(H)/2})`.
+  607–616, §§1–2, pp. 608–609. There `ϕ_{P,γ}` is the Haar measure of `K` times the
+  virtual character `χ_{P,γ} = tr(γ ⊗ ([S⁺] − [S⁻]))`, where `S⁺` and `S⁻` are the two
+  half-spin representations of the spin double cover `K̃` of `K` attached to a choice `P_n`
+  of positive noncompact roots of a maximal torus `T ⊂ K`, `γ` is a genuine virtual
+  representation of `K̃`, and `I(π; P, γ) = tr π(conj ϕ_{P,γ})`. Labesse first displays the
+  spin module as an exterior algebra, `S = Λ𝔭⁺ = S⁺ ⊕ S⁻` with `S⁺` and `S⁻` its even and
+  odd parts, and then prints the character of the difference (p. 609, before
+  Proposition 1): for `t̃ = exp_{K̃} H` in the inverse image `T̃` of `T` in `K̃`,
+  `tr S⁺(t̃) − tr S⁻(t̃) = ∏_{α ∈ P_n} (e^{α(H)/2} − e^{−α(H)/2})`. The values are those of
+  genuine characters of `K̃`: they change sign with the lift of `t ∈ T`.
 
-  The density here is the Dolbeault form of `conj χ_{P,γ}` for one chamber. A Hermitian
-  grading forces `rank G = rank K`, and the roots of `T` in `𝔭⁺` are the noncompact roots
-  of a positive system. Take `P_n` to be this set and let `ρ_n` be half their sum. The
-  weights of `T` on `𝔭⁻` are the `−α`, `α ∈ P_n`, so
+  *The labels used here.* The comparison below uses the half-spin labels fixed by the
+  printed product. A Hermitian grading forces `rank G = rank K`, and the roots of `T` in
+  the grading's `𝔭⁺` are the noncompact roots of a positive system. Take `P_n` to be this
+  set, `ρ_n` half their sum and `d = dim 𝔭⁻ = |P_n|`. Let `e^{ρ_n}` be the genuine character
+  of `K̃` whose square is the pullback of the character `det(Ad | 𝔭⁺)` of `K` (its weight
+  on `T̃` is `ρ_n`). The weights of `T` on `𝔭⁻` are the `−α`, `α ∈ P_n`, so on `T̃`
   `∏_{α ∈ P_n} (e^{α/2} − e^{−α/2}) = e^{ρ_n} ∏_{α ∈ P_n} (1 − e^{−α}) =
-  e^{ρ_n} ∑_i (−1)^i ch Λ^i 𝔭⁻`, that is,
-  `[S⁺] − [S⁻] = e^{ρ_n} · ∑_i (−1)^i [Λ^i 𝔭⁻]` as virtual representations of `K̃`, where
-  `e^{ρ_n}` is the character of `K̃` of weight `ρ_n` (a square root of the character
-  `det(Ad | 𝔭⁺)` of `K`; compare the two sides on `T`, `K` being connected in the setting
-  of p. 608). With the spinor representation `γ = E ⊗ e^{−ρ_n}`,
-  `γ ⊗ ([S⁺] − [S⁻]) = ∑_i (−1)^i [Λ^i 𝔭⁻ ⊗ E]` as virtual representations of `K`. So,
-  for continuous `σ_K`, `conj χ_{P,γ} = φ_E` on `K` and `I(π; P, E ⊗ e^{−ρ_n}) = tr π(φ_E dk)`, with no sign.
-  The trace form pairs `𝔭⁺` and `𝔭⁻` `K`-invariantly, so
-  `Λ^i 𝔭⁻ ≅ Λ^{d−i} 𝔭⁺ ⊗ Λ^d 𝔭⁻` (`d = dim 𝔭⁻`), and `Λ^d 𝔭⁻` has weight `−2ρ_n`. With the
-  chamber `P_n` above this gives
-  `[S⁺] − [S⁻] = (−1)^d e^{−ρ_n} ([Λ^{ev} 𝔭⁺] − [Λ^{odd} 𝔭⁺])`. So for odd `d` the spin
-  representation `S⁺` is a twist of `Λ^{odd} 𝔭⁺`, not of `Λ^{ev} 𝔭⁺`, and no single
-  character twists `Λ^{ev/odd} 𝔭⁺` into `S^±` with the parity kept. For the opposite
-  chamber `−P_n` the printed product changes by `(−1)^d`, so
-  `I(π; −P_n, E ⊗ e^{−ρ_n}) = (−1)^d tr π(φ_E dk)`.
-  Check on `U(1, 1)` (`d = 1`, `𝔭⁺` of weight `z`, `𝔭⁻` of weight `z⁻¹`): the printed
-  product is `z^{1/2} − z^{−1/2} = z^{1/2} (1 − z⁻¹)`, the alternating character of `Λ 𝔭⁻`
-  times `e^{ρ_n} = z^{1/2}`. Source ID `labesse-1991-pseudo-coefficients-tres-cuspidaux`.
+  e^{ρ_n} ∑_i (−1)^i ch Λ^i 𝔭⁻`. Every element of `K̃` is conjugate into `T̃`, because
+  every element of `K` is conjugate into `T` (`K` is connected in the setting of p. 608).
+  Hence `[S⁺] − [S⁻] = e^{ρ_n} · ([Λ^{ev} 𝔭⁻] − [Λ^{odd} 𝔭⁻])` as genuine virtual
+  representations of `K̃`, with `Λ 𝔭⁻` pulled back to `K̃`: the printed labels are the even
+  and odd exterior degrees of the negative-root polarization `𝔭⁻`, twisted by `e^{ρ_n}`. With
+  the genuine coefficient `γ = E ⊗ e^{−ρ_n}`, the product
+  `γ ⊗ ([S⁺] − [S⁻]) = ∑_i (−1)^i [Λ^i 𝔭⁻ ⊗ E]` is trivial on the kernel of `K̃ → K` and
+  descends to a virtual representation of `K`. So `χ_{P,γ}` is a character of `K`, and, for
+  continuous `σ_K`, `conj χ_{P,γ} = φ_E` on `K` and
+  `I(π; P_n, E ⊗ e^{−ρ_n}) = tr π(φ_E dk)`, with no sign.
+
+  *The exterior display read with `𝔭⁺`.* If the exterior algebra of Labesse's display is
+  read as `Λ` of the grading's `𝔭⁺` (the positive-root space for `P_n`), with the genuine
+  twist `S^± = e^{−ρ_n} Λ^{ev/odd} 𝔭⁺`, then on `T̃` the difference is
+  `e^{−ρ_n} ∏_{α ∈ P_n} (1 − e^{α}) = (−1)^d ∏_{α ∈ P_n} (e^{α/2} − e^{−α/2})`. The same
+  identity follows from `Λ^i 𝔭⁻ ≅ Λ^{d−i} 𝔭⁺ ⊗ Λ^d 𝔭⁻` (the trace form pairs `𝔭⁺` and `𝔭⁻`
+  `K`-invariantly, and `Λ^d 𝔭⁻` has weight `−2ρ_n`). So in odd dimension these labels swap
+  relative to the printed product, and with them the index carries the factor `(−1)^d`:
+  `I(π; P_n, E ⊗ e^{−ρ_n}) = (−1)^d tr π(φ_E dk)`. For the opposite chamber `−P_n` the
+  printed product also changes by `(−1)^d`.
+
+  *Check on `U(1, 1)`* (`d = 1`, `𝔭⁺` of weight `z`, `𝔭⁻` of weight `z⁻¹`). The printed
+  product is `z^{1/2} − z^{−1/2} = z^{1/2} (1 − z⁻¹)`, the alternating character of
+  `Λ 𝔭⁻` times `e^{ρ_n} = z^{1/2}`; at `z = −1` its two lifts give `2i` and `−2i`. For trivial
+  `E` and trivial `π`, `γ = z^{−1/2}` gives index `1` with the labels of the printed product,
+  which is the Dolbeault index `dim Hom_K(ℂ, ℂ) − dim Hom_K(𝔭⁻, ℂ) = 1 − 0`, and index `−1`
+  with the exterior labels of `Λ 𝔭⁺`. Source ID
+  `labesse-1991-pseudo-coefficients-tres-cuspidaux`.
 - The definition of `IsKTypeDifferential` follows the conditions of a `(𝔤, K)`-module in
   A. W. Knapp, D. A. Vogan, *Cohomological induction and unitary representations*,
   Princeton University Press, 1995, p. 75, (1.86), restricted to `K` and `𝔨`.

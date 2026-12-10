@@ -120,16 +120,16 @@ variable [T2Space E] [SecondCountableTopology E]
   (hσ : ∀ (m : P.coverM p) (w : V), ‖σ m w‖ = ‖w‖)
 
 include η hσ in
-/-- On a compact parameter set, choose one positive power so that the
+/-- On a compact parameter set, choose a positive power at least `Nmin` so that the
 vector mass is close to the seed at the identity. The normalized coefficient
 approaches its exact mass pairing at a uniform exponential rate for tests
 with a local linear difference bound on the ball of radius `ρ`. -/
-theorem exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le
+theorem exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le_with_lower_bound
     (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
-    (seed : C(K, V)) (ρ : ℝ) (hρ : 0 < ρ) (ε : ℝ) (hε : 0 < ε) :
+    (seed : C(K, V)) (ρ : ℝ) (hρ : 0 < ρ) (ε : ℝ) (hε : 0 < ε) (Nmin : ℕ) :
     letI : CompactSpace K :=
       isCompact_iff_compactSpace.mp (hp.isProperMap.isCompact_preimage R.isCompact_maximalCompact)
-    ∃ N : ℕ, N ≠ 0 ∧ 0 < mass N ∧ ∃ A ≥ (0 : ℝ), ∃ δ > (0 : ℝ),
+    ∃ N : ℕ, Nmin ≤ N ∧ N ≠ 0 ∧ 0 < mass N ∧ ∃ A ≥ (0 : ℝ), ∃ δ > (0 : ℝ),
       ∀ ν ∈ Q, ‖P.coverOppositeVectorMass p hp hP μ ν seed N - seed 1‖ < ε ∧
         ∀ (s : ℝ), 0 ≤ s → ∀ (F : P.inducedSmooth p σ ν) (v : C(K, V)) (D : ℝ), 0 ≤ D →
           (∀ k : K, F.val (k : E) = coverLocalizedCompactSection p P hp seed N k) →
@@ -159,18 +159,20 @@ theorem exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le
   have hQ' : IsCompact (seedParam '' Q) := hQ.image P.continuous_seedParam
   obtain ⟨N₁, hmass, _, hInt, hLoc⟩ :=
     P.coverOppositeTwistedSection_localizes p hp hP seed μ hQ' (m + 1)
-  obtain ⟨j, hj, hjLoc⟩ := ((eventually_ge_atTop (N₀ + 1)).and (hLoc ε hε)).exists
+  obtain ⟨j, hj, hjLoc⟩ := ((eventually_ge_atTop (max Nmin (N₀ + 1))).and (hLoc ε hε)).exists
   let N := N₁ + j
   have hjN : j ≤ N := Nat.le_add_left _ _
-  have hNN₀ : N₀ ≤ N := (Nat.le_succ N₀).trans (hj.trans hjN)
-  have hN : N ≠ 0 := (lt_of_lt_of_le (Nat.zero_lt_succ N₀) (hj.trans hjN)).ne'
+  have hmin : Nmin ≤ N := (le_max_left _ _).trans (hj.trans hjN)
+  have hsucc : N₀ + 1 ≤ N := (le_max_right _ _).trans (hj.trans hjN)
+  have hNN₀ : N₀ ≤ N := (Nat.le_succ N₀).trans hsucc
+  have hN : N ≠ 0 := (lt_of_lt_of_le (Nat.zero_lt_succ N₀) hsucc).ne'
   have hMass : 0 < mass N := hmass j
   let a := (mass N)⁻¹
   have ha : 0 ≤ a := inv_nonneg.mpr hMass.le
   obtain ⟨B, hB, δ, hδ, hError⟩ := P.exists_norm_integral_inner_oppositeDilation_sub_le (V := V)
   let A := B ^ (m + 1) * C * (a * M)
   have hA : 0 ≤ A := by dsimp [A]; positivity
-  refine ⟨N, hN, hMass, A, hA, δ, hδ, fun ν hν => ⟨?_, ?_⟩⟩
+  refine ⟨N, hmin, hN, hMass, A, hA, δ, hδ, fun ν hν => ⟨?_, ?_⟩⟩
   · simp only [coverOppositeVectorMass, P.coverOppositeMatrixSeed_eq_twisted]
     exact hjLoc (seedParam ν) (mem_image_of_mem _ hν)
   intro s hs F v D hD hF hCov htest
@@ -222,5 +224,30 @@ theorem exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le
     _ ≤ B ^ (m + 1) * Real.exp (-s * δ) * (C * vNorm) * (a * M) := by
       exact mul_le_mul_of_nonneg_left hMbound (by positivity)
     _ = _ := by dsimp [A, vNorm]; ring
+
+include η hσ in
+/-- A positive localization power with uniform vector mass and coefficient estimates. -/
+theorem exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le
+    (hr : P.IsAmbientRegular) {Q : Set P.ComplexDual} (hQ : IsCompact Q)
+    (seed : C(K, V)) (ρ : ℝ) (hρ : 0 < ρ) (ε : ℝ) (hε : 0 < ε) :
+    letI : CompactSpace K :=
+      isCompact_iff_compactSpace.mp (hp.isProperMap.isCompact_preimage R.isCompact_maximalCompact)
+    ∃ N : ℕ, N ≠ 0 ∧ 0 < mass N ∧ ∃ A ≥ (0 : ℝ), ∃ δ > (0 : ℝ),
+      ∀ ν ∈ Q, ‖P.coverOppositeVectorMass p hp hP μ ν seed N - seed 1‖ < ε ∧
+        ∀ (s : ℝ), 0 ≤ s → ∀ (F : P.inducedSmooth p σ ν) (v : C(K, V)) (D : ℝ), 0 ≤ D →
+          (∀ k : K, F.val (k : E) = coverLocalizedCompactSection p P hp seed N k) →
+          (∀ (k : K) (u : P.coverM p),
+            v (k * Subgroup.inclusion (P.coverM_le_coverMaximalCompact_of_minimal p hP) u) =
+              σ u⁻¹ (v k)) →
+          (∀ Y : W, ‖Y‖ ≤ ρ → ‖v (c Y) - v 1‖ ≤ D * ‖Y‖) →
+          ‖P.coverNormalizedSplitMatrixCoefficient p hp hP μ F v N s -
+            inner ℂ (v 1) (P.coverOppositeVectorMass p hp hP μ ν seed N)‖ ≤
+            A * Real.exp (-s * δ) * (‖v‖ + D) := by
+  let : CompactSpace K :=
+    isCompact_iff_compactSpace.mp (hp.isProperMap.isCompact_preimage R.isCompact_maximalCompact)
+  obtain ⟨N, _, hN⟩ :=
+    P.exists_coverNormalizedSplitMatrixCoefficient_sub_vectorMass_le_with_lower_bound
+      p hp hP μ η hσ hr hQ seed ρ hρ ε hε 0
+  exact ⟨N, hN⟩
 
 end Langlands.RealReductive.ParabolicPair

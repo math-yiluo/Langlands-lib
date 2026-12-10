@@ -3,8 +3,10 @@
 The kernel clause for successive reduction maps implies that both stalks
 have the same reduction modulo the maximal ideal. In the finite free models,
 this reduction is the tuple space over the residue field, whose dimension
-recovers the rank. The argument is the rank comparison for compatible free
-reductions in [Bhatt–Scholze, Proposition 6.8.4](https://arxiv.org/pdf/1309.1198v2#page=59).
+recovers the rank. This residue-field argument supplies the equal ranks
+needed for a compatible trivialization in the setting of Bhatt and
+Scholze's reduction equivalence, Proposition 6.8.4(1).
+[The pro-étale topology for schemes](https://arxiv.org/pdf/1309.1198v2#page=59)
 
 `etaleRestrictionStalkIso` identifies the stalk of an étale restriction with
 the stalk at the image point. The proof uses the étale inverse image

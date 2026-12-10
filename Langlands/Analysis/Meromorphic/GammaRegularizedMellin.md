@@ -1,0 +1,5 @@
+# Gamma regularization of Mellin families
+
+Write \(u(x)=Lx+b\), where \(L\) is continuous and complex-linear on a complex normed space and \(b\in\mathbb C\). For each \(N\geq 0\), suppose the scalar numerator \(F_N\) is holomorphic where \(\operatorname{Re}u(x)>-(N+1)\) and satisfies \(F_N(x)=\bigl(\prod_{j=0}^{N}(u(x)+j)\bigr) f(x)\) where \(\operatorname{Re}u(x)>0\). The product is the Taylor denominator in `TruncatedMellinNumerator`. Under these hypotheses, `GammaRegularizedMellinStatement` gives an entire function that agrees with \(f(x)/\Gamma(u(x))\) on the positive half-plane preimage.
+
+The proof forms the holomorphic products \(F_N(x)/\Gamma(u(x)+N+1)\) on their respective domains, using the entire reciprocal Gamma function. The Gamma recurrence and the numerator identity give \(f(x)/\Gamma(u(x))\) for each product where \(\operatorname{Re}u(x)>0\). The complex identity theorem makes the products agree on the convex overlaps, and each point has a neighborhood in one of the expanding domains. If the positive half-plane has empty preimage, the zero function satisfies the vacuous agreement condition.

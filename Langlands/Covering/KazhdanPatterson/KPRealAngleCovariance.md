@@ -23,7 +23,9 @@ The projected half-turn in the rotation interval is the simple coroot
 at the idele with real coordinate \(-1\) and unit coordinates at the
 other places. In degree one this lifted half-turn is the corresponding
 root power element, so it acts by the parity sign. In degree two the
-root power character has even parity, by `kpRealRootPowerParity`.
+root power character has even parity.
+`kpRealRootParity_eq_zero_of_degree_two` derives this even parity from
+`kpRealRootPowerParity` by evaluating the real character at \(-1\).
 The existence of a primitive \(n\)-th root of unity in a number field
 with a real place gives precisely the two degree cases needed for the
 odd endpoint cancellation.

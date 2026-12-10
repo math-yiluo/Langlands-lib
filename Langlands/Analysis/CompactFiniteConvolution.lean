@@ -62,6 +62,45 @@ def compactLeftConvolution (ψ : C(K, ℂ)) : C(K, E) →L[ℂ] C(K, E) :=
   ((ContinuousMap.evalCLM ℂ k).integral_comp_comm
     (integrable_compactLeftConvolution μ ψ f)).symm.trans (by simp)
 
+/-- Compact left convolution as a bounded bilinear map in the weight and input. -/
+def compactLeftConvolutionCLM : C(K, ℂ) →L[ℂ] C(K, E) →L[ℂ] C(K, E) := by
+  let T : C(K, ℂ) →ₗ[ℂ] C(K, E) →L[ℂ] C(K, E) :=
+    { toFun := compactLeftConvolution μ
+      map_add' := fun ψ χ => by
+        ext f k
+        change compactLeftConvolution μ (ψ + χ) f k =
+          compactLeftConvolution μ ψ f k + compactLeftConvolution μ χ f k
+        simp only [compactLeftConvolution_apply]
+        change (∫ x, (ψ x + χ x) • f (x⁻¹ * k) ∂μ) =
+          (∫ x, ψ x • f (x⁻¹ * k) ∂μ) + ∫ x, χ x • f (x⁻¹ * k) ∂μ
+        simp only [add_smul]
+        exact integral_add (integrable_compactLeftConvolution_evaluation μ ψ f k)
+          (integrable_compactLeftConvolution_evaluation μ χ f k)
+      map_smul' := fun c ψ => by
+        ext f k
+        change compactLeftConvolution μ (c • ψ) f k = c • compactLeftConvolution μ ψ f k
+        simp only [compactLeftConvolution_apply]
+        change (∫ x, (c * ψ x) • f (x⁻¹ * k) ∂μ) = c • ∫ x, ψ x • f (x⁻¹ * k) ∂μ
+        simp only [mul_smul, integral_smul] }
+  refine T.mkContinuous (μ.real Set.univ) fun ψ => ?_
+  change ‖compactLeftConvolution (E := E) μ ψ‖ ≤ μ.real Set.univ * ‖ψ‖
+  apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+  intro f
+  apply (ContinuousMap.norm_le _ (by positivity)).2
+  intro k
+  rw [compactLeftConvolution_apply]
+  calc
+    _ ≤ (‖ψ‖ * ‖f‖) * μ.real Set.univ := by
+      apply norm_integral_le_of_norm_le_const
+      exact Filter.Eventually.of_forall fun x => by
+        rw [norm_smul]
+        exact mul_le_mul (ψ.norm_coe_le_norm _) (f.norm_coe_le_norm _)
+          (norm_nonneg _) (norm_nonneg _)
+    _ = _ := by ring
+
+@[simp] theorem compactLeftConvolutionCLM_apply (ψ : C(K, ℂ)) (f : C(K, E)) :
+    compactLeftConvolutionCLM μ ψ f = compactLeftConvolution μ ψ f := rfl
+
 /-- Left convolution preserves right covariance with respect to a continuous
 linear operator on the coefficients. -/
 theorem compactLeftConvolution_covariant (ψ : C(K, ℂ)) (f : C(K, E))

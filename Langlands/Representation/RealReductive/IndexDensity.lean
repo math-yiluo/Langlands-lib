@@ -15,7 +15,11 @@ extended by `0` off `K`. It is the alternating sum of the characters of the
 representations `Λ^i 𝔭⁻ ⊗ E` of `K`, evaluated at `k⁻¹`. When `σ_K` is continuous, these
 values are the complex conjugates of the characters at `k` (averaging over the compact group
 `K` makes the action unitary), and `φ_E` is the Dolbeault form of the conjugate of the
-density `ϕ_{P,γ}` of Labesse 1991, §2, p. 609. The module also defines the predicate
+density `ϕ_{P,γ}` of Labesse 1991, §2, p. 609: for the chamber `P_n` of the roots in `𝔭⁺`,
+the half-spin labels fixed by Labesse's printed character product on the spin cover, and
+the genuine coefficient `γ = E ⊗ e^{−ρ_n}`, with no sign. With the even and odd labels of
+`Λ 𝔭⁺` instead, the index carries the factor `(−1)^{dim 𝔭⁻}` (see the Markdown). The module
+also defines the predicate
 `IsKTypeDifferential`:
 a Lie algebra map `σ : 𝔨_ℂ → End E` is the differential of `σ_K`.
 -/

@@ -8,7 +8,14 @@
 scalar factor of the complexification. The real and imaginary functionals
 extract the two real vectors in `X = 1 ⊗ U + i ⊗ V`. Applying them to
 the equations for the zero root space shows that both vectors centralize
-the real Cartan subalgebra. Self-normalization then puts both in it.
+the real Cartan subalgebra. Self-normalization then puts both in it,
+as recorded in `exists_cartan_parts_of_mem_zeroRootSpace`.
+
+`complexTraceForm_lie_cyclic` gives the invariant trace form identity
+\(B([X,Y],Z)=B(X,[Y,Z])\) on the complexified Lie algebra.
+`lie_mem_cartanRootSpace_add` uses the Jacobi identity to show that
+the bracket of two Cartan root vectors lies in the space of the sum
+of their weights.
 
 The proof uses the complex trace form and the conjugate-linear involution
 from `CartanRootCharacterDuality`. Given a nonzero root vector `X`, its

@@ -31,6 +31,10 @@ A e^{-s\delta}\left(\|u\|_\infty+D\sum_j\|D_{X_j}u\|_\infty\right)
 All constants and compact directions are independent of the test, the
 split time and the parameter.
 
+`exists_coverNormalizedSplitKernel_sub_le_with_lower_bound` lets the user
+prescribe a lower bound for the determinant power. It passes that bound
+through the vector mass estimate before choosing the Schur normalization.
+
 The first derivative bound at the identity applies at any compact basepoint
 by left translation, and reversing the translation bounds the test with the
 inverse compact coordinate. Averaging the kernel test along the Levi leaves
