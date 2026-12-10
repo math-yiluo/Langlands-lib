@@ -537,12 +537,14 @@ scopes, written in each item of §4:
   6.6.7, or (for S13.4 and WP14) Shelstad 1979, Arthur 1978 and Bouaziz 1994. S14.8 is a statement about
   abelian Lie groups, not about `R`. The multiplier item S11.0 and the general
   statement of S11.1 are in the general scope (with an involution `θ` as in WP11), and
-  S10.5′ and S10.5″ have a narrower scope given by three separate hypotheses: connected
+  S10.5′, S10.5″ and S10.5‴ have a narrower scope given by three separate hypotheses: connected
   real points (`R.IsConnectedRealPoints`, so `G` is the whole group of real points of a
   connected reductive group, not an open subgroup of it), `G` connected as a topological
   space (`ConnectedSpace G`, which `IsConnectedRealPoints` does not imply: `GL_n(ℝ)`
   satisfies the first and not the second), and `⁰G = G`; `U(p,q)` satisfies all three.
-  S10.5″ also assumes a compact Cartan subgroup. The other statements of
+  S10.5″ also assumes a compact Cartan subgroup; S10.5‴ assumes a Hermitian grading
+  (its reduction to S10.5″ takes an elliptic regular element as a hypothesis, and its
+  trace identity `IndexMeasureTraceStatement` holds for every `R`). The other statements of
   WP11 concern `GL_n(ℂ)` and the groups `U(p,q)`, `p + q = n`, only, and the bridges (S1.9, S1.9′,
   S2.9, S5.6, S10.2′, WP12, B13.1–B13.3) concern the instances `GL_n(ℝ)`, `GL_n(ℂ)`,
   `U(p,q)` and `harrisSimilitude D C`, which have connected real points (S3.2). The
@@ -4318,8 +4320,8 @@ on `G` and on `G⁰` agree.
   `φ dk` (step (1) of S11.1), which the Library cannot yet state. Instances:
   `φ = tr F · det(1 − Ad | 𝔭)` gives (ii), (iii) of S10.5′; for a group with a Hermitian
   grading `𝔤_ℂ = 𝔨_ℂ ⊕ 𝔭⁺ ⊕ 𝔭⁻`, the index density
-  `φ = ∑_i (−1)^i conj tr(Λ^i 𝔭⁻ ⊗ E')` of Labesse 1991, §2, gives
-  `m · O_k(f) = conj tr E'(k) / det(1 − Ad(k) | 𝔭⁻)`. Sources: Clozel–Labesse 2011,
+  `φ = ∑_i (−1)^i conj tr(Λ^i 𝔭⁻ ⊗ E)` (S10.5‴; Labesse 1991, §2, in Dirac form) gives
+  `m · O_k(f) = conj tr E(k) / det(1 − Ad(k) | 𝔭⁻)`. Sources: Clozel–Labesse 2011,
   Theorem 2.2, p. 109 (printed for a general density `χ`), with Lemma 3.2 and
   Proposition 3.3 and their proofs; Labesse 1991, Proposition 4; Arthur 1983,
   Theorems III.4.1 (p. 85) and III.4.2 (pp. 86–88). Derived: Assumption 2.1 at every
@@ -4338,6 +4340,129 @@ on `G` and on `G⁰` agree.
   points, and equal to `J^G(tδ)` on the compact locus), hence the values at strongly
   regular points (`O_δ(f) = 0` when `δ` has no conjugate in `K`), and at all regular
   points by continuity.
+- S10.5‴ `IndexFunctionStatement`, the index functions (scope of S10.5′:
+  `R.IsConnectedRealPoints`, `G` connected as a topological space, `⁰G = G`; together
+  with a Hermitian grading, as for `U(p, q)`). It is the second instance of S10.5″, next to
+  S10.5′. *Data.* (X1) The pair of `R` is the Library's `R.harishChandraPair`
+  (`𝔤_ℂ = R.complexLieAlgebra`, `K = R.maximalCompact`, `𝔨_ℂ = R.kAlgebra`, `Ad =
+  R.pairAdjoint`). The Harish-Chandra module `(ρ, dπ)` of a representation
+  (`IsHarishChandraModuleOf`) is a module over this pair as it stands, so no new
+  definition is needed. A Hermitian grading of `R` is a `HermitianGrading` of this pair
+  (`Langlands/Representation/Archimedean/HermitianGrading.lean`). It consists of an
+  `Ad(K)`-fixed `H ∈ 𝔤_ℂ` with `𝔨_ℂ = ker ad H` and `𝔤_ℂ = 𝔨_ℂ ⊕ 𝔭⁺ ⊕ 𝔭⁻`, where
+  `𝔭^± = ker(ad H ∓ 1)`. Write `d = dim 𝔭⁻`. The coefficient `E` is a finite-dimensional
+  representation `σ_K` of `K` together with a Lie algebra map `σ : 𝔨_ℂ → End E`
+  (`R.IsKTypeDifferential σ_K σ`). This predicate says that the matrix coefficients
+  `k ↦ ℓ(σ_K(k) e)` are continuous, and that along every curve `γ` of `K` tangent to
+  `X ∈ 𝔨_ℂ` (`R.IsPairTangent`) the derivative of `t ↦ ℓ(σ_K(γ(t)) e)` at `0` is
+  `ℓ(σ(X) e)`, so that `σ` is the differential of `σ_K`. `σ` enters through the
+  `𝔨`-condition of the Dolbeault cochains
+  `C^q(V; E) = Hom_K(Λ^q 𝔭⁻ ⊗ E, V)` (`HermitianGrading.dolbeaultCochains`), and
+  `I(V; E) = ∑_{q ≤ d} (−1)^q dim C^q(V; E)` (`HermitianGrading.dolbeaultIndex`).
+  (X2) The index density `R.indexDensity Hg σ_K : G → ℂ` is
+  `φ_E(k) = ∑_{i ≤ d} (−1)^i tr(Λ^i Ad(k⁻¹)|_{𝔭⁻} ⊗ σ_K(k⁻¹))` on `K` and `0` off `K`.
+  `IndexDensityStatement` states `φ_E(k) = tr σ_K(k⁻¹) · det(1 − Ad(k⁻¹) | 𝔭⁻)` (the
+  complex determinant). It also states that for continuous `σ_K` the function `φ_E` is
+  continuous on `K`, a class function and `K`-finite, which are the hypotheses of S10.5″
+  on `φ`. The identity is `∑_i (−1)^i tr Λ^i A = det(1 − A)` together with
+  `tr(A ⊗ B) = tr A · tr B`. Since `conj χ_τ(k) = χ_τ(k⁻¹)` for a representation `τ` of
+  the compact group `K`, `φ_E = ∑_i (−1)^i conj χ_{Λ^i 𝔭⁻ ⊗ E}`.
+  (X3) `IndexMeasureTraceStatement` holds for every `R` and assumes no finite length. Let
+  `π` be an admissible Hilbert representation with Harish-Chandra module `(ρ, dπ)`. Then
+  every `C^q(V; E)` is finite-dimensional, and `∫_K φ_E(k) π(k) dk` (`dk` of mass one)
+  has trace `I(V; E)` (`HasTraceOn`). Route: for a finite-dimensional representation `τ`
+  of `K`, `∫_K conj χ_τ(k) π(k) dk` has finite rank and trace `dim Hom_K(τ, π)` (Schur
+  orthogonality and admissibility). Take `τ = Λ^q 𝔭⁻ ⊗ E`. A `K`-map `τ → π` has image
+  in the `K`-finite vectors and satisfies the `𝔨`-condition by differentiation
+  (`IsHarishChandraModuleOf`, `IsKTypeDifferential`), so `Hom_K(τ, π) = C^q(V; E)`.
+  This is the identity `I(π; P, γ) = tr π(conj ϕ_{P,γ}) = dim Hom_K(γ ⊗ S⁺, π) −
+  dim Hom_K(γ ⊗ S⁻, π)` of Labesse 1991, §2, p. 609, in Dolbeault form.
+  (X4) `IndexFunctionStatement`: for every Haar measure `μ` on `G` and every
+  neighbourhood `W` of `K` there is a smooth, compactly supported, bi-`K`-finite `f` with
+  support in `W` such that
+  (i) `tr π(f) = I(V; E)` for every admissible `π` whose Harish-Chandra module has finite
+  length;
+  (ii) `O_γ(f) = 0` at every regular `γ` that is not elliptic regular, for all orbital
+  measure data;
+  (iii) `m · det(1 − Ad(k) | 𝔭⁻) · O_k(f) = tr σ_K(k⁻¹)` at every elliptic regular
+  `k ∈ K`, for all orbital measure data with centralizer mass `m`. The determinant is the
+  complex determinant of `Hg.minusAd k` on `𝔭⁻`.
+  (X5) `IndexFunctionExistenceStatement` is X4 with clause (i) alone.
+  `IndexFunctionReductionStatement` says that X3, X5 and S10.5″ imply X4 when a Hermitian
+  grading of `R` yields an elliptic regular element. Route: apply S10.5″ to `φ = φ_E`
+  (X2 gives its hypotheses) and to the `f` of X5, whose traces are those of `φ_E dk` by
+  X3. Then (ii) is S10.5″ (ii). For (iii), `𝔭_ℂ = 𝔭⁺ ⊕ 𝔭⁻` gives
+  `det_ℝ(1 − Ad(k) | 𝔭) = det(1 − Ad(k) | 𝔭⁺) · det(1 − Ad(k) | 𝔭⁻)`. Next, `H` is
+  central in `𝔨_ℂ`. Write `H = A + iB` with `A, B` central in `𝔨₀`. Then `ad A` and
+  `ad B` commute and have imaginary eigenvalues on `𝔭_ℂ`, while those of `ad H` are
+  `±1`. So `ad A = 0` on `𝔭_ℂ`, and the conjugation of `𝔤_ℂ` along `𝔤` maps `H` to an
+  element acting as `−ad H` on `𝔭_ℂ`. This conjugation commutes with `Ad(k)` and
+  exchanges `𝔭⁺` and `𝔭⁻`, so the eigenvalues of `Ad(k)` on `𝔭⁻` are the conjugates
+  `z̄_j` of its eigenvalues `z_j` on `𝔭⁺`, all of modulus one. Hence
+  `det(1 − Ad(k⁻¹) | 𝔭⁻) = ∏_j (1 − z_j) = det(1 − Ad(k) | 𝔭⁺)`. With X2, S10.5″ (iii)
+  reads `m · det(1 − Ad(k) | 𝔭⁺) · det(1 − Ad(k) | 𝔭⁻) · O_k(f) = tr σ_K(k⁻¹) ·
+  det(1 − Ad(k) | 𝔭⁺)`, and `det(1 − Ad(k) | 𝔭⁺) ≠ 0`. Indeed, a nonzero `X ∈ 𝔭` fixed by
+  `Ad(k)` would give the non-compact one-parameter group `exp(tX)` in the centralizer of
+  `k` in `⁰G = G`. The elliptic regular element is a hypothesis of the reduction. Its
+  derivation goes as follows: `H` lies in a Cartan subalgebra of `𝔨_ℂ`, which is one of
+  `𝔤_ℂ` because `ker ad H = 𝔨_ℂ`, and the regular elements of the corresponding compact
+  torus are elliptic regular. This needs Cartan subalgebras and the Weyl discriminant,
+  which the Library does not have in this form.
+  (X6) Where X5 comes from, as for S10.5′. Let `Ω = R.casimir Y s` be the Casimir element
+  of the trace form, with `Y` orthonormal for `R.lieTraceForm` and adapted to `𝔨₀ ⊕ 𝔭`
+  (`exists_adapted_orthonormal_basis`); this is the `Ω` of S11.0.
+  `RegularizedMeasureExistenceStatement` (scope of S10.5′) takes `φ`, a continuous,
+  `K`-finite class function on `K`, and `c ∈ ℂ`, and assumes that `∫_K φ(k) π(k) dk` has
+  trace `0` for every admissible `π` whose Harish-Chandra module is irreducible and on
+  which `dπ(Ω)` is a scalar different from `c`. It then gives, for every Haar measure `μ`
+  and every neighbourhood `W` of `K`, a smooth, compactly supported, bi-`K`-finite `f`
+  with support in `W` whose traces on the admissible representations of finite length are
+  those of `φ dk`. `Ω` must be the Casimir element of a nondegenerate form. For `Ω = 0`
+  and `c = 0` the hypothesis would be empty, while the trace of `φ dk` on a principal series
+  `I(σ, λ)` does not depend on `λ` and so is not a Paley–Wiener function of `λ` unless it
+  vanishes. Route: `f = (φ dk)_α` for a Casimir multiplier `α` of S11.0 with `α̂(χ) = 1`
+  whenever `χ(Ω) = c` (M4), and with radius `r` such that `K · exp(𝔭_r) ⊆ W` (M3). Such
+  an `r` exists because `K` is compact. By (M1), `tr π(f) = α̂(χ_π) tr π(φ dk)` for
+  irreducible `π`, which equals `tr π(φ dk)` both when `χ_π(Ω) = c` and, by the
+  hypothesis, when it does not. For finite length, both traces are additive along a
+  composition series. X5 follows from X6, X3 and `DolbeaultCasimirVanishingStatement`
+  (`Langlands/Representation/Archimedean`). Take the Casimir data
+  `(a, b) = (s_j (1 ⊗ Y_j), 1 ⊗ Y_j)_j`. It is symmetric, invariant and `K`-invariant,
+  and `casimirOperator a b dπ = dπ(Ω)`. For irreducible `E`, `σ(casimirKPart a b)`
+  commutes with `σ_K` (by `K`-invariance), so it is a scalar `c_E` (Schur). On an
+  irreducible `π` on which `dπ(Ω)` is a scalar `≠ c_E`, the operator `dπ(Ω) − c_E` is
+  bijective, so `I(V; E) = 0`, and this is the trace of `φ_E dk` (X3). This is the place
+  of Labesse's Proposition 2, which uses the whole infinitesimal character (Atiyah–Schmid).
+  A reducible `E` is a direct sum of irreducible `E_j` because `K` is compact. Then
+  `φ_E = ∑_j φ_{E_j}` and `I(V; E) = ∑_j I(V; E_j)` (the cochains are additive in `E`),
+  so `f = ∑_j f_j`. The statement X6 needs no Lean form of S11.0, but its proof does.
+  *Conventions.* For one-dimensional `E = χ`,
+  `φ_E(k) = χ(k)⁻¹ ∑_i (−1)^i tr Λ^i Ad(k⁻¹)|_{𝔭⁻}`, and the trace of `φ_E dk` on `π` is
+  `∑_i (−1)^i dim Hom_K(Λ^i 𝔭⁻ ⊗ χ, π)`. This is `I(V; χ)`, with no conjugation left over.
+  For `U(1, 1)`, `K = {k = diag(a, b)}` and `H = diag(1/2, −1/2)`, so `𝔭⁺ = ℂ E₁₂` with
+  eigenvalue `z = a b̄` of `Ad(k)`, and `𝔭⁻ = ℂ E₂₁` with eigenvalue `z̄`. The element `k` is
+  elliptic regular when `a ≠ b`. For trivial `E`, `φ_E(k) = 1 − z` and
+  `det_ℝ(1 − Ad(k) | 𝔭) = |1 − z|²`, so S10.5″ gives `m (1 − z̄) O_k(f) = 1`, which is (iii).
+  As a check against the trivial representation (index `1 − 0 = 1`), the Weyl integration
+  formula with `vol(T) = 1` gives `∫_G f = ∫_T |1 − z|² (1 − z̄)⁻¹ dt = ∫_T (1 − z) dt = 1`,
+  the split Cartan subgroup contributing `0` by (ii).
+  *Dictionary with Labesse 1991.* The trace form pairs `𝔭⁺` and `𝔭⁻` `K`-invariantly, so
+  `Λ^i 𝔭⁻ ≅ Λ^{d−i} 𝔭⁺ ⊗ Λ^d 𝔭⁻` as representations of `K`, and
+  `∑_i (−1)^i [Λ^i 𝔭⁻ ⊗ E] = (−1)^d ([Λ^{ev} 𝔭⁺] − [Λ^{odd} 𝔭⁺]) ⊗ [E ⊗ Λ^d 𝔭⁻]`.
+  Labesse's `S^± = Λ^{ev/odd} 𝔭⁺` are representations of the spin double cover `K̃`
+  (p. 609). They differ from the representations of `K` on `Λ^{ev/odd} 𝔭⁺` by one
+  character of `K̃`. So `I(V; E) = (−1)^d I(π; P, γ)`, where `P` is the set of
+  noncompact roots in `𝔭⁺` and `γ` is the spinor representation `E ⊗ Λ^d 𝔭⁻` twisted by
+  the inverse of that character. The Hermitian form keeps everything on `K` itself.
+  Inputs: D13.1, D13.2, D13.3, S10.5″, S11.0. Sources: Labesse 1991, Math. Ann. 291:
+  §2, p. 609 (the density `ϕ_{P,γ}` and `I(π; P, γ)` as a difference of `K`-multiplicities),
+  p. 610 (Proposition 2, vanishing off one infinitesimal character, from Atiyah–Schmid
+  (4.20); the formula `I(π; P, γ) = ∫_K Θ_π conj χ_{P,γ} dk` for finite length), p. 611
+  (Proposition 4, the regularization; Proposition 5, `tr π(f_{P,γ}) = I(π; P, γ)` for
+  admissible `π` of finite length, the *fonction-indice*). Clauses (ii) and (iii) come
+  through S10.5″ (Clozel–Labesse 2011, Theorem 2.2). Derived: the Dolbeault form of the
+  density and the index, the passage to the complex determinant on `𝔭⁻` in (iii), the
+  Casimir form of the vanishing, and the reducible `E`.
 - S10.6 `DiscreteSeriesAtCoefficientStatement` (scope *inner type*): suppose `⁰G` has a
   compact Cartan subgroup, and let `ξ` be an irreducible finite-dimensional
   representation of `G` with central character `ω_ξ` on `Z(G)`. Then some discrete
