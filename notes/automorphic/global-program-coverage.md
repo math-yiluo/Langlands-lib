@@ -91,7 +91,7 @@ checked result below supplies a narrower result in the Library.
 | L2: function-space meromorphy | BL §2.3, §§3.1–3.2 and Appendix A; MW95 I–II | Build the function-space topology and local common denominators, then actual Eisenstein and intertwining constructions. Pointwise scalar continuation is insufficient. |
 | L2: continuation identities | BL Lemma 6.10 and Corollary 8.6; GH 10.2.3 and 10.3.2; source-qualified MW95 IV.1.8, IV.1.10 | Constant-term formulae, functional equations, cocycles/composition, root-hyperplane singularities and Fréchet continuation, with exact convergence and normalization hypotheses. Imaginary-axis holomorphy is a separate L3 result, not a conclusion assigned to BL alone. |
 | L3: isometry and regularity | Lapid 2011 Proposition 2, Theorem 2, p.314, and Proposition 6, pp.329–330; its Working Hypothesis p.312 | Arthur truncation, Langlands' combinatorial lemma, `(G,M)`-families, Schwartz estimates and direct integrals must be constructed. Prove L² wave packets, the Weyl-compatible isometry with weight `\|P(M_P)\|⁻¹`, imaginary-axis holomorphy and source-qualified unitarity. |
-| L3: completeness | Delorme 2023 Theorem 7.9, p.33; GH 10.5.1, (10.22)–(10.24) | Surjectivity requires BL/Lapid and explicit accounts of Lapid 2013, Bernstein Plancherel support and Franke temperedness. Inducing data range over the discrete spectrum, not only cuspidal data. The actual unitary transform remains required. |
+| L3: completeness | Delorme 2023 Theorem 7.9, p.33; GH 10.5.1, (10.22)–(10.24) | Surjectivity requires BL/Lapid and explicit accounts of Lapid 2013, Bernstein Plancherel support and Franke temperedness. Inducing data range over the discrete spectrum, not only cuspidal data. The actual unitary transform on `[G]` is required; for its proof see the subsection "The unitary spectral transform on `[G]`". |
 | L4: inducing data and isobaric objects | GH 10.7.2, JS-II 4.4; GH 10.7.5–10.7.6 | The checked `CuspidalSpectralRigidityStatement` supplies mixed-rank trace independence and numerical recovery as unproved propositions (the Library now derives it from `CuspidalPairPoleStatement`, by `cuspidalSpectralRigidityLandauReduction` with the proved `cuspidalPairAbsoluteConvergence`). It supplies no general induced/isobaric realization bridge. Isobaric sums require the correct irreducible quotients; arbitrary automorphic subquotients of cuspidal induction are not all isobaric. |
 | L4: Whittaker and multiplicity | GH 11.3.6, 11.4.3; GH's general-rank citation to Cogdell 2007 | Whittaker expansion and cuspidal multiplicity one remain required. The roadmap records Cogdell 2007 as missing; acquire and register it before relying on it. |
 | L4: pair factors and global analysis | GH 11.5.2, 11.7.1; JPSS; Shahidi 1981 Theorem 4.1; Jacquet 2009 for archimedean theory | Local unitary regularity and global continuation, poles, functional equation and growth remain distinct obligations. The roadmap also records Barthel–Ramakrishnan 1994 as missing. No Ramanujan hypothesis is silently imposed. |
@@ -1058,7 +1058,10 @@ is stated. Completeness is stated for the packets of all presented
 parabolics, including non-standard ones, while 10.5.1 uses standard ones;
 the proof of 10.5.1 must bridge this. The comparison of `inducedHilbertSpace` with Arthur's `H_P` and of
 `parabolicSpectrum` with the range of the transform are explanatory, not
-proved.
+proved. The transform on `[G]` over `i(𝔞_M^G)^*`, whose range is
+`parabolicSpectrum`, is recorded in the subsection "The unitary spectral
+transform on `[G]`" of the section "Lapid's pairing and the spectral
+decomposition".
 
 
 | Exact target | Recorded route or obstacle | Proof in the Library |
@@ -2330,7 +2333,8 @@ Weyl-compatible families over `i(𝔞_M^G)^*`. That relative unitary
 transform of Getz–Hahn (10.22)–(10.24) on `[G]` is not part of these two
 propositions; compare the boundaries recorded in the section "Lapid Lemma 10
 and Theorem 2, unitarity, Delorme completeness, Getz–Hahn 10.5.1 and the
-spectral transform".
+spectral transform". It is stated and proved separately; see the subsection
+"The unitary spectral transform on `[G]`" below.
 
 - `relativeWavePacketOrthogonality` applies
   `relativeWavePacketOrthogonality_of_innerProduct` to
@@ -2372,6 +2376,68 @@ spectral transform".
 | `Langlands.Global.GroupParabolicSpectrumStatement` | `Langlands.Global.groupParabolicSpectrum` | [`Langlands/Global/AdelicGroupParabolicSpectrumProof.lean`](../../Langlands/Global/AdelicGroupParabolicSpectrumProof.md) |
 | `Langlands.Global.SpectralDecompositionStatement` | `Langlands.Global.spectralDecomposition` | [`Langlands/Global/AdelicSpectralDecompositionProof.lean`](../../Langlands/Global/AdelicSpectralDecompositionProof.md) |
 | `Langlands.Global.SpectralTransformStatement` | `Langlands.Global.spectralTransform` | [`Langlands/Global/AdelicSpectralTransformProof.lean`](../../Langlands/Global/AdelicSpectralTransformProof.md) |
+
+### The unitary spectral transform on `[G]`
+
+This subsection was checked against Library
+`8cb6e28d2428ddb8de722ccfdd0a722afe382381`. The module
+`Langlands.Global.AdelicRelativeSpectralTransformStatement`, with the
+spaces of `Langlands.Global.AdelicRelativeSpectralTransformSpaces`, states
+the unitary spectral transform of Getz–Hahn (10.22)–(10.24) and
+Theorem 10.5.1 (Arthur 2005, Theorem 7.2 (b)) on
+`[G] = A_G G(F) \ G(𝔸)`, with parameters in `i(𝔞_M^G)^*`, as three
+propositions. The Library proves each by a theorem whose type is exactly
+the proposition. The theorems have no universe parameters and depend on no
+axioms other than `propext`, `Classical.choice` and `Quot.sound`.
+
+- `RelativeSpectralTransformStatement`. Take a nonempty finite family of
+  pairwise associate standard parabolics `P i` above a minimal parabolic.
+  Take coordinates `eG` of `𝔞_G^*` in which the Haar measure of `A_G` is
+  `κ` times Lebesgue measure for a scalar `κ ≠ 0` (`IsSplitCentreChart`),
+  coordinates of `(𝔞_{M i}^G)^*` and of `𝔞_{P i}^*` adapted to `eG`
+  (`IsRelativeParameterChart`) and measure-preserving coordinate forms of
+  the Weyl maps. Let `n_i = ∑_{i'} |Ω(P i, P i')|`, and take imaginary
+  intertwining operators. Then there is a linear isometry from the
+  Weyl-compatible families (`relativeSymmetricFamilySpace`) into
+  `L²([G])`. The smooth compactly supported families span a dense
+  subspace. On such a family the isometry is almost everywhere
+  `∑_i n_i⁻¹ ∫ E(F_i(λ), λ) dλ`, with `dλ = κ • spectralMeasure`, for
+  every choice of Eisenstein continuations. Its range is
+  `parabolicSpectrum` of each `P i`, the space that
+  `SpectralDecompositionStatement` attaches to `P i`.
+- `RelativeSpectralTransformScaleStatement`: the same data without `eG`
+  and the two chart hypotheses, so with arbitrary coordinates of
+  `𝔞_{P i}^*` and `(𝔞_{M i}^G)^*` (the coordinate forms of the Weyl maps
+  still preserve Lebesgue measure), and with `dλ = spectralMeasure`. Then
+  the integral is a positive multiple of a linear isometry with the same
+  density and range.
+- `RelativeSpectralChartExistenceStatement`: for every such family,
+  coordinates `eG` with a scalar `κ ≠ 0`, adapted relative coordinates and
+  measure-preserving coordinate forms of the Weyl maps exist. So the
+  coordinate hypotheses of the first proposition can always be met.
+
+`relativeSpectralTransform` takes the Eisenstein continuations from
+`eisensteinTruncationImaginaryInputs_of_uniformAsymptotics
+localTruncatedEisensteinFamilyUniformAsymptotics`. On smooth compactly
+supported families the transform preserves inner products
+(`relativeTransformSum_gram`), and these families are dense
+(`relativeSmoothCompactFamily_dense`).
+`exists_linearIsometry_of_wavePackets_submodule` extends the transform to an
+isometry, and `range_eq_parabolicSpectrum_of_core` identifies its range.
+`relativeSpectralChartExistence` obtains `κ` from the uniqueness of Haar
+measure, applied to the image of the Haar measure of `A_G` under the
+coordinates of `H_G`. In each association class it transports one basis of
+`(𝔞_M^G)^*` along Weyl maps. `relativeSpectralTransformScale` rescales the
+given coordinates to compatible ones and applies
+`relativeSpectralTransform` (`relativeSpectralTransformScale_of_transport`).
+It computes the change of inner product from the Weyl symmetry of the
+transform.
+
+| Statement | Proof in the Library | File |
+| --- | --- | --- |
+| `Langlands.Global.RelativeSpectralTransformStatement` | `Langlands.Global.relativeSpectralTransform` | [`Langlands/Global/AdelicRelativeSpectralTransformProof.lean`](../../Langlands/Global/AdelicRelativeSpectralTransformProof.md) |
+| `Langlands.Global.RelativeSpectralTransformScaleStatement` | `Langlands.Global.relativeSpectralTransformScale` | [`Langlands/Global/AdelicRelativeSpectralTransformScaleProof.lean`](../../Langlands/Global/AdelicRelativeSpectralTransformScaleProof.md) |
+| `Langlands.Global.RelativeSpectralChartExistenceStatement` | `Langlands.Global.relativeSpectralChartExistence` | [`Langlands/Global/AdelicRelativeSpectralChartExistenceProof.lean`](../../Langlands/Global/AdelicRelativeSpectralChartExistenceProof.md) |
 
 ## Cuspidal comparisons and global factor proofs
 
@@ -2795,7 +2861,9 @@ its universe levels and without hypotheses. The earlier sections remain
 records of the Library commits they name. Proofs of selected L3 statements,
 including `SpectralDecompositionStatement`, are listed in the subsection
 "Proofs of L3 statements at Library `07e4967e`" of the section
-"Lapid's pairing and the spectral decomposition".
+"Lapid's pairing and the spectral decomposition"; the proofs of the
+unitary spectral transform on `[G]` are listed in the subsection "The
+unitary spectral transform on `[G]`" that follows it.
 
 | Statement | Proof in the Library | File |
 | --- | --- | --- |

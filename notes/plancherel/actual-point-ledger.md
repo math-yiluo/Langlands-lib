@@ -929,3 +929,26 @@ printed p. 320 (PDF p. 86).
   [Semistandard index](../../Langlands/GroupScheme/Rational/SemistandardSpectralIndex.md)
   [Source constants](../../Langlands/HarmonicAnalysis/HarishChandraSchwartz/RationalSemistandardSourceConstants.md)
   [Orbit transport](../../Langlands/HarmonicAnalysis/HarishChandraSchwartz/RationalSemistandardOrbitIntegralTransport.md)
+
+## Closure of the main chain
+
+The [source-compact proof map](source-compact-proof-map.md) records the
+proofs that close the chains above at the normalization of the source.
+Those proofs cover VI.3.1, both parts of VI.4.1, VII.2.1 for invariant
+families, VII.2.3, the transports of VII.2.4, the proper-Levi cuspidality
+criterion of VIII.2.1 below the ambient rank, the rank induction and
+VIII.4.1 reduction, and the invariant finite-support Fourier lift. The
+theorem `rationalSourcePlancherel` (module `RationalSourcePlancherelProof`)
+proves `RationalSourcePlancherelStatement` with no hypotheses. That
+statement collects both assertions of VII.2.5, VIII.1.1, VIII.1 (3),
+fixed-coefficient finiteness, VIII.1.2, and the \(\mathrm{GL}_n\)
+specialization and realization at the integral points of
+`standardIntegralModel`. In its general conjuncts the premises on the
+compact (`IsSourceCompactAt`, `SpecialCompactProperties`,
+`WeakExpansion.IsSpecialVertexCompact` and the Iwasawa pair) and the
+\(L^2\) weight condition of Lemma II.1.5 remain hypotheses; the proof map
+names the displayed premises that proved theorems discharge in general. The
+\(\mathrm{GL}_n\) conjuncts discharge the compact premises and the weight
+condition. Where an obligation listed
+above names a statement among these inputs, this paragraph supersedes its
+status as recorded at the earlier commit.

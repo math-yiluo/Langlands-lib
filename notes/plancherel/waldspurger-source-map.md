@@ -93,6 +93,37 @@ The standard-Levi measure transport and valuation-index obligations remain
 explicit. This note records no proof of the full VI.3.1 conclusions, of the literal
 source-topology comparison or of the standing Plancherel theorem.
 
+## Proofs at the source compact
+
+The item rows below keep their original scope. The
+[source-compact proof map](source-compact-proof-map.md) records the later
+proofs at the normalization of the source, at a special vertex compact on
+the actual rational points:
+
+- VI.3.1: `rationalSourceComponentContinuity`.
+- VI.4.1: `WavePacketPairing.nonconjugateConstantTermVanishing` and
+  `WavePacketPairing.commonLeviConstantTerm`.
+- VII.1.4: `rationalSemistandardFourierCovariance_of_fiberTransport`.
+- VII.2.1 for invariant families: `rationalSourceInvariantFourierWeylSum`.
+- VII.2.3: `rationalSourceComponentVanishing`.
+- VII.2.4: the coefficient, pairing and density transports and
+  `Association.associationFormula_of_transport`.
+- The main targets above: both assertions of VII.2.5, VIII.1.1,
+  VIII.1 (1)–(3), VIII.1.2 and the \(\mathrm{GL}_n\) realization. They are
+  collected in `RationalSourcePlancherelStatement` and proved with no
+  hypotheses by `rationalSourcePlancherel` (module
+  `RationalSourcePlancherelProof`).
+
+Here `WavePacketPairing.` and `Association.` abbreviate
+`Langlands.HarishChandraSchwartz.RationalSemistandard.WavePacketPairing.` and
+`Langlands.HarishChandraSchwartz.RationalSemistandard.Association.`, and the
+other names are in `Langlands.HarishChandraSchwartz`. A row below that says
+"none" for one of these items, or calls it open, describes only the generic
+coverage of that row. The proof map also gives the dependency closure of
+`rationalSourcePlancherel`. It gives the declaration-level reuse audit for
+Haar measures and moduli, Schwartz–Bruhat test functions, square-integrable
+and tempered coefficients, and Jacquet exponents.
+
 ## Source
 
 J.-L. Waldspurger, *La formule de Plancherel pour les groupes p-adiques
@@ -1454,8 +1485,9 @@ specialization of the general targets to `GL_n` may reuse them.
   `OppositeJacquetSubquotientInheritanceStatement` (III.3.1),
   `ExtractedCoefficientL2ObstructionStatement` (III.1).
 
-This list records which modules cite which items. It is not the
-declaration-level reuse audit of condition 7, which remains open.
+This list records which modules cite which items. It is not a
+declaration-level reuse audit; the source-compact proof map gives one for
+the dependency closure of `rationalSourcePlancherel`.
 
 ## Dependency chains to the main targets
 

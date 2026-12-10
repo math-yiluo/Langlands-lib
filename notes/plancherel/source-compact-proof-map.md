@@ -2,7 +2,9 @@
 
 This note records the declarations for Chapters VII and VIII and their
 structural and analytic inputs in Library commit
-`dc408dd10acc098d29e431ecd70be127ac6e4090`. The earlier chapter-by-chapter
+`dc408dd10acc098d29e431ecd70be127ac6e4090`. The row for the second assertion
+of VII.2.5, the end of the Assembly section and the dependency audit were
+checked at Library commit `8cb6e28d2428ddb8de722ccfdd0a722afe382381`. The earlier chapter-by-chapter
 source map and actual-point ledger give the preceding constructions and
 original-source locators. [Source map](waldspurger-source-map.md)
 · [Actual-point ledger](actual-point-ledger.md)
@@ -137,7 +139,7 @@ needed for the invariant lift (VII.1.4, p. 317).
 | --- | --- | --- |
 | VI.3.1 (pp. 302–305) | `RationalSourceComponentContinuityStatement` in `RationalSourceSynthesisInputs`; `rationalSourceComponentContinuity` in `RationalSourceComponentContinuityProof` | The module states component continuity into the actual Schwartz space at the common compact, and the proof module proves it. |
 | VI.2.2 (p. 298), VIII.2.2–3 (p. 322) | `rationalSourceProperPacketIntegrability` and `rationalSourceProperOrbitSymmetry` | The first proves the product integrability for the two translated cuspidal tests against proper packets. The second proves the proper-orbit comparisons for inversion via contragredients, complex conjugation and unitary unramified twists, preserving measure, formal degree and density, together with real-valued density. |
-| VII.2.5, second assertion (p. 320) | `RationalSourceSynthesisInverseStatement` in `RationalSourceSynthesisInputs` | The module states the identity of the Fourier family of the synthesis of each invariant section with that section. The isometry reduction takes this identity as a premise. The source invokes VII.2.1–3 and VII.1.4. The proof of VII.2.1 uses VI.4.1. At the source compact, VII.2.1 for the components of invariant families is `RationalSourceInvariantFourierWeylSumStatement` and VII.2.3 is `RationalSourceComponentVanishingStatement`, both in `RationalSourceWavePacketFourier`; `rationalSourceComponentVanishing` (`RationalSourceComponentVanishingProof`) proves the second. The two parts of VI.4.1 are `WavePacketPairing.NonconjugateConstantTermVanishingStatement`, proved by `WavePacketPairing.nonconjugateConstantTermVanishing` (`RationalSemistandardWavePacketConstantTermVanishingProof`), and `WavePacketPairing.CommonLeviConstantTermStatement` (`RationalSemistandardWavePacketConstantTerm`). |
+| VII.2.5, second assertion (p. 320) | `RationalSourceSynthesisInverseStatement` in `RationalSourceSynthesisInputs`; `rationalSourceSynthesisInverse` in `RationalSourceSynthesisInverseProof` | The module states the identity of the Fourier family of the synthesis of each invariant section with that section, and the proof module proves it. The isometry reduction takes this identity as a premise. The source invokes VII.2.1–3 and VII.1.4. `RationalSemistandard.SourceSynthesisInverse.rationalSourceSynthesisInverse_of_inputs` (`RationalSourceSynthesisInverseAssembly`) derives the identity from VII.2.1 for the components of invariant families, VII.2.3 and the coverage of rational conjugacy of semistandard Levis by the relative Weyl group; it takes VII.1.4 from `rationalSemistandardFourierCovariance_of_fiberTransport`. At the source compact, VII.2.1 for the components of invariant families is `RationalSourceInvariantFourierWeylSumStatement` and VII.2.3 is `RationalSourceComponentVanishingStatement`, both in `RationalSourceWavePacketFourier`; `rationalSourceInvariantFourierWeylSum` (`RationalSourceInvariantFourierWeylSumProof`) and `rationalSourceComponentVanishing` (`RationalSourceComponentVanishingProof`) prove them, and `Langlands.GroupScheme.semistandardWeylConjugacyCoverage` (module `Langlands.GroupScheme.Rational.SemistandardWeylConjugacyCoverageProof`) proves the coverage. The two parts of VI.4.1 are `WavePacketPairing.NonconjugateConstantTermVanishingStatement`, proved by `WavePacketPairing.nonconjugateConstantTermVanishing` (`RationalSemistandardWavePacketConstantTermVanishingProof`), and `WavePacketPairing.CommonLeviConstantTermStatement` (`RationalSemistandardWavePacketConstantTerm`), proved by `WavePacketPairing.commonLeviConstantTerm` (`RationalSemistandardWavePacketConstantTermProof`) from `WavePacketPairing.commonLeviWeakIntegral` and `WavePacketPairing.commonLeviWeakIntegralIdentity`. The proof of VII.2.1 uses the second part. |
 | VII.2 (1) (p. 319) and VII.2.5, first assertion (p. 320) | `rationalSourceSynthesisIsometryReduction` in `RationalSourceSynthesisIsometryProof` | Product integrability for every component and every Schwartz test follows from the uniform coefficient bound and square-integrable weight. Summing the component pairing gives the global pairing, and substituting the inverse identity gives the isometry. |
 | VII.2.4 (p. 320) | `rationalSourceCoefficientTransport`, `rationalSourcePairingTransport`, and `Association.associationFormula_of_transport` | The first two prove the corresponding equalities along a compact Weyl lift. The association formula also uses fixed-Levi constant agreement, compact and intrinsic quotient Haar compatibility, semistandard dynamic coverage and finite fibers. `RationalSourceDensityTransportStatement` specifies the density comparison it takes as a premise, and `rationalSourceDensityTransport` (`RationalSourceDensityTransportProof`) proves it. `RationalSourceAssociationTransportStatement` (`RationalSourceAssociationTransport`) is the conjunction of the three transport statements. `Langlands.Plancherel.StandardIntertwining.CommonLeviSplitting.specialCompactSplitsAlong` proves the ordered splitting for two cocharacters of the torus with the same zero roots, from Weyl representatives and parabolic factorization. The change of parabolic in \(j_P\) uses the identity of IV.3 (1), pp. 285–286. |
 | VIII.2.1 (pp. 321–322) | `sourceProperFourierKernel` in `RationalSourceProperFourierKernelProof` | Vanishing of the proper Fourier family is equivalent to cuspidality, assuming source-normalized Fourier injectivity strictly below the ambient relative rank. The proof compares the translated constant terms with the actual Fourier operators on the proper Levis at the inherited compact and Haar scales. |
@@ -216,5 +218,60 @@ part of `rationalSourceSynthesisReduction`, and to
 `RationalFixedCoefficientFinitenessStatement.orbitFiniteness`. The two
 general linear reductions give the last two conjuncts, so the
 \(\mathrm{GL}_n\) realization holds under the same two premises as the
-general framework. Combined with `rationalSourceComponentContinuity`, the
-reduction leaves the VII.2.5 inverse statement as its only premise.
+general framework. Applied to `rationalSourceComponentContinuity` and
+`rationalSourceSynthesisInverse`, the reduction proves
+`RationalSourcePlancherelStatement` with no hypotheses. This is
+`rationalSourcePlancherel` in `RationalSourcePlancherelProof`, which uses only
+the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+The first six conjuncts are the general framework results. They hold for
+every connected reductive group over a nonarchimedean local field and every
+choice of source data, under the premises displayed in each statement. Some
+of these premises follow in general from proved Library theorems. Spectral
+fiber finiteness is `Langlands.GroupScheme.semistandardSpectralFiberFiniteness`.
+Schwartz membership of the weighted synthesis follows from the VI.3.1
+continuity `rationalSourceComponentContinuity` by
+`GlobalSynthesis.schwartzMembership_of_componentContinuity`. The tempered
+coefficient premise of character inversion follows from
+`SpecialCompactProperties`, the Iwasawa pair and the closed embedding by
+`RationalSemistandard.temperedInductionAt`. The premises on the compact are
+hypotheses of the general conjuncts: `IsSourceCompactAt`,
+`SpecialCompactProperties`, `WeakExpansion.IsSpecialVertexCompact` and the
+Iwasawa pair. So is the \(L^2\) weight condition of Lemma II.1.5 (p. 252).
+`rationalXiSquareIntegrable_of_upperBound`, applied to `rationalXiUpperBound`,
+derives it from two external structural inputs at one compact open subgroup:
+Renard's simultaneous standard basis (V.5.2) and the covering clause of the
+Cartan decomposition (V.5.1 (4)). The seventh conjunct,
+`GeneralLinearSourcePlancherelStatement`, is the \(\mathrm{GL}_n\) instance at
+the integral points of `standardIntegralModel`, where
+`generalLinearPacketCompact` and `generalLinearIntegralCompact` discharge the
+compact premises. `generalLinearPacketCompact` also supplies the basis and
+the covering, hence the \(L^2\) weight condition. The eighth,
+`GeneralLinearSourcePlancherelRealizationStatement`, also asserts that the
+source data exist. It is the unconditional \(\mathrm{GL}_n\) theorem.
+
+## Dependency closure and reuse audit
+
+The theorem `rationalSourcePlancherel` keeps both universe parameters, `u`
+for the field and `uV` for the representation carriers. Its dependency
+closure was computed in Lean at Library commit
+`8cb6e28d2428ddb8de722ccfdd0a722afe382381`, starting from the theorem itself.
+The traversal followed the constants in the type and the value of every
+declaration reached, and the constructors of every inductive type. The
+closure has 268,665 declarations. Of these, 127,677 are Library declarations
+from 10,031 modules, and the rest come from Mathlib, Batteries and the Lean
+core. The theorem has no hypotheses and uses
+only the three standard axioms. Every proposition its proof uses as a
+premise is therefore discharged by a proof inside the closure. A
+statement-only proposition appears there only as a definition, never as an
+assumption.
+
+The four reused areas below name declarations that are in this closure.
+Names without a namespace are relative to `Langlands.HarishChandraSchwartz`.
+
+| Area | Earlier Library and Mathlib declarations | Adapters at the source compact |
+| --- | --- | --- |
+| Haar measures and moduli | Mathlib's `MeasureTheory.Measure.IsHaarMeasure`, `MeasureTheory.Measure.modularCharacter` and `MeasureTheory.mulEquivHaarChar`; `Langlands.HaarModulus.closedRestrictCharacter`, the modulus of conjugation on a closed subgroup restricted to a subgroup normalizing it, used as \(\delta_U\); `Langlands.Haar.subgroupCompactOpenHaar` and `Langlands.Haar.compactOpenHaarAlong`, Haar measures on a subgroup giving mass one to the inverse image of a common ambient compact open. | `Langlands.Plancherel.RationalDynamicSource.ambientHaar`, `RationalSemistandard.LeviModel.sourceQuotientHaar` and `RationalSemistandard.LeviModel.sourceQuotientHaar_isInvInvariant`. `rationalMinimalModulus_eq_modularCharacter` and `modularCharacter_standardParabolicPoints` identify the radical moduli with Mathlib's modular character. They use `Langlands.Aubert.General.RationalPointFamily.RationalParabolicModulusStatement`, which `Langlands.Aubert.General.RationalPointFamily.rationalParabolicModulus_of_reductiveUnimodularity` proves. |
+| Schwartz–Bruhat test functions | `Langlands.HarmonicAnalysis.SchwartzBruhat`, the locally constant compactly supported functions, and its operations in the namespace `Langlands.Hecke.TestFunction` (characteristic functions, subgroup indicators, convolution, bi-invariant parts). They enter through `Langlands.Hecke.HeckeAlgebra.toTestFunction` and the compact averages `Langlands.BruhatTits.SpecialCompact.averageTestFunctional` of Jacquet modules. | The Schwartz space of the theorem is `RationalSchwartzSpace` (module `RationalWeights`), defined by the weights `rationalXi` and `rationalHeight`. The embedding `rationalSchwartzOfTestFunction` of test functions into it is not in the closure. |
+| Square-integrable and tempered coefficients | `Langlands.Plancherel.IsSquareIntegrableModCentralSubgroup`, `Langlands.IsSquareIntegrableModCenter`, `HasTemperedCoefficients` and `SquareIntegrableWeight`. | `RationalSemistandard.orbitRepresentative_isSquareIntegrable`, `isUnitarizable_of_isSquareIntegrableModCentralSubgroup`, `hasXiBoundedCoefficients_of_rationalSquareIntegrable`, `rationalXiSquareIntegrable_of_upperBound` with `rationalXiUpperBound`, `hasTemperedCoefficients_normalizedInduction_of_tempered`, and `RationalSemistandard.temperedInductionAt`. |
+| Jacquet exponents | In the namespace `Langlands.Aubert.General.RepresentedParabolic`: `jacquetFunctor`, `IsNormalizedJacquetExponent`, `IsNormalizedExponentTempered` and `squareIntegrableNormalizedTempered`. The last proves that a representation square integrable modulo the center satisfies the normalized-exponent temperedness condition at every actual rational parabolic (Renard, VII.2.1, Remark 2). Also `Langlands.Aubert.General.RationalPointFamily.HasStrictNormalizedJacquetExponents`. | `RationalSemistandard.inducedJacquetTemperedExponentBound` treats the normalized inductions of the unitary unramified orbit of a representation square integrable modulo the split component. For a central element contracting the radical, every central exponent \(\chi\) of their Jacquet modules satisfies \(|\chi(z)|\le 1\), with a bound \(r<1\) uniform along the orbit whenever \(|\chi(z)|<1\). |
