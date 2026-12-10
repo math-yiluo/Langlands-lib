@@ -1,0 +1,11 @@
+# Regular unit orbital matching on unitary charts
+
+`unitaryRegularUnitFundamentalLemma_of_core` proves `UnitaryChartRegularUnitReduction`. It applies the local regular unit fundamental lemma to `chartUnitaryDatum` at the image of the regular unitary point.
+
+The ordinary stable class and twisted norm fibre correspond to the two sets in the local statement by the regular conjugacy comparisons. The group isomorphisms preserve ordinary and twisted conjugacy, so they transport finite systems of representatives in both directions with the same indices. In the direction toward the local datum they push forward the ambient Haar measures and preserve the volume-one normalization of both levels. `isCompatible_map_twistedOrbit` gives compatibility for the pushed-forward centralizer and quotient measures at every point.
+
+`exists_transportedHaar_of_regular` supplies the ordinary reference centralizer measure associated to the given tangent volume. Push it forward to the local ordinary centralizer. For each ordinary or twisted representative, the composite of chart conjugation and the centralizer isomorphism agrees with the composite of the reference isomorphism and local conjugation. Both composites act by the same conjugation in the linear group. Functoriality of `Measure.map` therefore identifies the transported centralizer measures with those required by the local statement.
+
+Evaluation of the Hecke unit on a coset is the indicator of the level, since its coefficients are supported at the identity coset with value one. The two indicators pull back under the group isomorphisms to the corresponding chart test functions. `integrable_and_twistedOrbitalIntegral_map_equiv` then carries integrability and the termwise integral values back to the chart. The signed sums here have all signs equal to one, so the local equality gives equality of the chart sums. If the norm fibre is empty, the twisted representatives have empty index type and both sums vanish.
+
+This is the chart reduction in item U7 of `notes/harmonic-analysis/unitary-stable-base-change-fundamental-lemma.md`. The local input is the regular unit version of Kottwitz's base-change identity. [Robert E. Kottwitz, *Base change for unit elements of Hecke algebras*, Compositio Mathematica 60 (1986), pp. 238–239 and 243–244](https://www.numdam.org/item/CM_1986__60_2_237_0/).

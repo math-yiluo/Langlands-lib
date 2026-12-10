@@ -14,7 +14,8 @@ of a length-three interval shares its midpoint and has an earlier final
 coordinate, so `isIrreducible_centeredSegmentHeadPair` applies. Each of these
 three computations starts with the singleton as the first factor.
 Commutation of an irreducible product identifies it with the reverse
-product at the same outer central character.
+product at the same outer central character. `kpHeadSingletonBase` gives
+these three commutation cases in the form `KPHeadSingletonBaseFor`.
 
 `kpNearNestedHeadCommuteFor_of_singletonBase` uses these cases and the common
 Jacquet cut. `kpSegmentHeadsCommute_of_not_isWeaklyLinked_of_near` also uses

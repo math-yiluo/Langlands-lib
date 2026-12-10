@@ -1,0 +1,5 @@
+# Affine slices for the adjoint action of real Lie algebras
+
+For an affine slice \(w\mapsto s+jw\), the map `realAdjointAffineSlice` sends \((p,w)\) to \(A(p)(s+jw)\), where \(A(p)\) is the real adjoint exponential product. The derivative in directions \((u,v)\) is the sum of \(A(p)jv\) and \([c(p,u),A(p)(s+jw)]\). The chain rule and the orbit derivative of the exponential product give this formula. If the differential at \((0,z)\) is a continuous linear equivalence, the inverse function theorem gives a smooth local chart. Its source is restricted to the open set where the differential is invertible and the image lies in the prescribed open set.
+
+For semisimple \(\operatorname{ad}s\), its range is complementary to its kernel, the adjoint centralizer. With orbit directions taken from a basis of the range, `realAdjointCentralizerSliceEquiv` realizes the differential at \((0,z)\) by the negative restriction of \(\operatorname{ad}(s+z)\) to the range and the inclusion of the centralizer. The invertibility hypothesis on that restriction is the transverse condition of Wallach, *Real Reductive Groups I*, §8.3.12.

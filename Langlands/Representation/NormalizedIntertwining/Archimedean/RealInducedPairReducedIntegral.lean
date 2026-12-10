@@ -35,8 +35,9 @@ private theorem pair_parameters_eq (hd : d'.weight = d.weight) (he : e'.weight =
   simp only [chA_exponent, chB_exponent, hd, he]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linear_combination hgap
 
-/-- The generic composite on compact functions depends on the weights and the relative
-exponent, with the shifted argument recovered by changing the inducing exponents. -/
+/-- Under `IsGenericShift d e z`, matching the weights and shifting the relative exponent
+by `z` identifies the ordinary primed composite with the shifted base composite on `O(4)`
+for inputs that agree there. -/
 theorem real_inducedPair_genericRawMap_eqOn (hd : d'.weight = d.weight) (he : e'.weight = e.weight)
     (hgap : d'.exponent - e'.exponent = d.exponent - e.exponent + z) (hg : IsGenericShift d e z)
     {f : KF 4 (source d e)} {f' : KF 4 (source d' e')}
@@ -130,8 +131,11 @@ private theorem pair_reciprocalGamma_ne_zero (h : 0 < ((chB d).exponent - (chA e
       Int.cast_natCast, Complex.add_re, Complex.sub_re, Complex.div_ofNat_re, Complex.natCast_re]
     linarith
 
-/-- On the right convergence region, the reduced numerator gives the compact coefficient
-of the integral times the coarse Gamma ratio and the reduced denominator. -/
+/-- For nonzero base weights and a base relative exponent in the closed right half-plane,
+take matching weights, a nonzero generic shift of the relative exponent, and a primed
+first crossing gap with positive real part. On compact-finite inputs agreeing on `O(4)`,
+the reduced numerator times the Haar phase equals the compact coefficient of the
+primed integral times the coarse Gamma ratio and the reduced denominator. -/
 theorem real_inducedPair_reducedCoefficient_eq_integral (μ : AdditiveHaarMeasure ℝ)
     (hp : 0 < d.weight.natAbs) (hq : 0 < e.weight.natAbs)
     (hcenter : 0 ≤ (d.exponent - e.exponent).re)

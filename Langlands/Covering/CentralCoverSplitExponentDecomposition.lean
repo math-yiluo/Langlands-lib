@@ -88,6 +88,18 @@ def HasCoverSplitExponent (lam : ComplexCharacterParameter F P) (f : E → ℂ) 
     f (s (ofAdd ℓ) * e) * Complex.exp (-complexParameterPairing F P lam ℓ)) ∈
       polynomialFunctions (RealCharacterDual F P) k
 
+/-- The polynomial orbit condition with a specified degree bound. -/
+def HasCoverSplitExponentOfDegree (lam : ComplexCharacterParameter F P) (k : ℕ) (f : E → ℂ) : Prop :=
+  ∀ e : E, (fun ℓ : RealCharacterDual F P =>
+    f (s (ofAdd ℓ) * e) * Complex.exp (-complexParameterPairing F P lam ℓ)) ∈
+      polynomialFunctions (RealCharacterDual F P) k
+
+omit [TopologicalSpace E] in
+/-- Increasing the bound preserves the polynomial orbit condition. -/
+theorem HasCoverSplitExponentOfDegree.mono {lam : ComplexCharacterParameter F P} {k d : ℕ} {f : E → ℂ}
+    (h : HasCoverSplitExponentOfDegree s lam k f) (hkd : k ≤ d) :
+    HasCoverSplitExponentOfDegree s lam d f := fun e => polynomialFunctions_mono hkd (h e)
+
 /-- A continuous function with a finite-dimensional orbit under the
 homomorphic lift of the split component is a sum of generalized exponents. -/
 def CoverSplitExponentDecompositionStatement (f : E → ℂ) : Prop :=

@@ -17,7 +17,8 @@ The Levi translation formula gives the half-modulus factor and
 transfers integrability to the source translates. Removing the
 exponent from the resulting target orbit leaves the integral of a
 family of polynomials in the transported logarithm. Pointwise
-integrability preserves the polynomial degree bound.
+integrability preserves the polynomial degree bound, as recorded by
+`coverIntertwiningExponentTransportOfDegree`.
 
 The exponent convention and its use for the geometric expansion are
 from Bernstein and Lapid, *On the meromorphic continuation of

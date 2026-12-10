@@ -76,9 +76,9 @@ variable {Ω : Type u} [Field Ω]
 
 local notation "Z" => Spec (CommRingCat.of Ω)
 
-/-- At a point fixed by a power of absolute Frobenius, the canonical
-Frobenius structure acts by pullback along the inverse Frobenius on the
-point source. -/
+/-- At a point fixed by the `n`-th iterate of absolute Frobenius, the
+canonical Frobenius structure acts by pullback along a supplied inverse
+of the same iterate on the point source, over the point. -/
 theorem pointFrobeniusOperator_eq_inverseFrobenius (S : ℕᵒᵖ ⥤ ModuleSheaf X R)
     {p : ℕ} (hp : p.Prime) (hX : (p : Γ(X, ⊤)) = 0) (hZ : (p : Γ(Z, ⊤)) = 0)
     (n : ℕ) (x : Z ⟶ X) (hx : x = x ≫ X.iterateFrobenius hp hX n)

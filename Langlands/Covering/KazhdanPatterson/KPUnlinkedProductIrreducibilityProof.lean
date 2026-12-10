@@ -133,7 +133,9 @@ local notation "Seg₀" η:max => KPCuspidalSegment.{u, u} hn hA K₀ H c D η
 include hH hψ in
 set_option maxHeartbeats 400000 in
 set_option maxRecDepth 160 in
-private theorem headSingletonBase : KPHeadSingletonBaseFor H hn hA c hc ψ D := by
+/-- The two endpoint cases in length two and the middle case in length three
+give the singleton base for segment cosocle commutation. -/
+theorem kpHeadSingletonBase : KPHeadSingletonBaseFor H hn hA c hc ψ D := by
   intro ε A i hsmall
   let calcFor (η : FaithfulCoefficientCharacter (rootsOfUnity n F)) :
       KPProductCalculus hn hA K₀ H c D η :=
@@ -172,7 +174,7 @@ private theorem unlinkedHeadPairIrreducibility : KPUnlinkedHeadPairIrreducibilit
   intro F _ _ _ _ n _ hζ hn hA H hH c hc ψ hψ
   dsimp only
   intro D ε
-  have hbase := headSingletonBase hζ H hH hn hA c hc ψ hψ D
+  have hbase := kpHeadSingletonBase hζ H hH hn hA c hc ψ hψ D
   have hnear := kpNearNestedHeadCommuteFor_of_singletonBase hζ H hH hn hA c hc ψ hψ D hbase
   exact hasIrreducibleUnlinkedHeadPairs_of_commute
     (kpSegmentHeadsCommute_of_not_isWeaklyLinked_of_near hζ H hH hn hA c hc ψ hψ D hnear ε)

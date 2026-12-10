@@ -435,6 +435,98 @@ theorem kpSimpleSelectedBruhat : KPSimpleSelectedBruhatStatement D := by
   · rw [← hx, ← D.coverMap_restrictIn_mul_restrictIn_compl (S : Set V) x, hfac, map_mul, map_mul,
       coverMap_rootFamily D hA, hc, kpSimpleSelectedBruhatRemainder]
 
+section TameSlice
+
+open scoped Classical
+
+omit [NeZero n] in
+/-- The embedding of a local lifted level at a place outside the selected set
+belongs to the complementary adelic lifted level. -/
+theorem kpLocalEmbedding_mem_liftedLevelAway (S : Finset V) {q : V} (hq : q ∉ S)
+    {z : (D.localCocycle q).Extension} (hz : z ∈ D.liftedLevel q) :
+    D.localEmbedding q z ∈ D.liftedLevelAway (S : Set V) := by
+  classical
+  refine D.mem_liftedLevelAway_iff.mpr ⟨RestrictedProduct.mulSingle D.liftedLevel q z, ?_, ?_, rfl⟩
+  · intro j
+    by_cases hj : j = q
+    · subst j
+      rwa [RestrictedProduct.mulSingle_eq_same]
+    · rw [RestrictedProduct.mulSingle_eq_of_ne _ _ hj]
+      exact one_mem _
+  · intro j hj
+    exact RestrictedProduct.mulSingle_eq_of_ne _ _ (fun h => hq (h ▸ hj))
+
+omit [NeZero n] in
+/-- The coroot word of an integral unit is in the lifted tame level. -/
+theorem kpSimpleLocalCorootLift_mem_liftedLevel (v : V) (hv : v ∈ kpNumberFieldTamePlaces n)
+    {i j : Fin r} (hij : i ≠ j) (a : (F v)ˣ) (ha : a ∈ (O v).toSubmonoid.units) :
+    kpLocalCorootLift (D.localCocycle v) n hij a ∈ D.liftedLevel v := by
+  have hw (b : (F v)ˣ) (hb : b ∈ (O v).toSubmonoid.units) :
+      kpLocalWeylRootLift (D.localCocycle v) n hij b ∈ D.liftedLevel v :=
+    mul_mem (root_mem_liftedLevel D v hv hij hb.1)
+      (mul_mem (root_mem_liftedLevel D v hv hij.symm ((O v).neg_mem hb.2))
+        (root_mem_liftedLevel D v hv hij hb.1))
+  exact mul_mem (hw a ha) (hw (-1) ⟨(O v).neg_mem (O v).one_mem, by simp⟩)
+
+omit [NeZero n] in
+/-- The remainder supported on the selected set commutes with any lift from a
+place outside that set. -/
+theorem kpSimpleSelectedBruhatRemainder_commute_localEmbedding
+    {i j : Fin r} (hij : i ≠ j) (S : Finset V) (T : Set V)
+    (x : ∀ v : S, F v.1) {q : V} (hq : q ∉ S) (z : (D.localCocycle q).Extension) :
+    Commute (D.localEmbedding q z) (kpSimpleSelectedBruhatRemainder D hij S T x) := by
+  classical
+  change Commute (D.coverMap (RestrictedProduct.mulSingle D.liftedLevel q z))
+    (D.coverMap (selectedBruhatFamily D hij S T x))
+  refine Commute.map ?_ D.coverMap
+  apply RestrictedProduct.ext
+  intro v
+  change RestrictedProduct.mulSingle D.liftedLevel q z v * selectedBruhatAt D hij S T x v =
+    selectedBruhatAt D hij S T x v * RestrictedProduct.mulSingle D.liftedLevel q z v
+  by_cases hv : v = q
+  · subst v
+    simp [selectedBruhatAt, hq]
+  · simp [RestrictedProduct.mulSingle_eq_of_ne _ _ hv]
+
+omit [NeZero n] in
+/-- Inserting a tame place in the inverted chart appends a lower root lift at
+the inverse coordinate. If that coordinate is integral, the new factor is in
+the lifted level away from the original selected set. -/
+theorem kpSimpleSelectedBruhatRemainder_insert_integral
+    {i j : Fin r} (hij : i ≠ j) (S : Finset V) {q : V} (hq : q ∉ S)
+    (hqTame : q ∈ kpNumberFieldTamePlaces n) (t t₀ : Adeles K)
+    (ht : ∀ v ∈ S, kpAdeleEval v t = kpAdeleEval v t₀)
+    (hInv : (kpAdeleEval q t)⁻¹ ∈ O q) :
+    ∃ k ∈ D.liftedLevelAway (S : Set V),
+      kpSimpleSelectedBruhatRemainder D hij (insert q S) {q}
+        (kpSimpleSelectedBruhatCoordinates (insert q S) {q} t) =
+      kpSimpleSelectedBruhatRemainder D hij S ∅ (kpSimpleSelectedBruhatCoordinates S ∅ t₀) * k := by
+  classical
+  let z := kpLocalPowerRootLift (D.localCocycle q) n hij.symm (kpAdeleEval q t)⁻¹
+  refine ⟨D.localEmbedding q z, kpLocalEmbedding_mem_liftedLevelAway D S hq
+    (root_mem_liftedLevel D q hqTame hij.symm hInv), ?_⟩
+  change D.coverMap (selectedBruhatFamily D hij (insert q S) {q}
+        (kpSimpleSelectedBruhatCoordinates (insert q S) {q} t)) =
+    D.coverMap (selectedBruhatFamily D hij S ∅ (kpSimpleSelectedBruhatCoordinates S ∅ t₀)) *
+      D.coverMap (RestrictedProduct.mulSingle D.liftedLevel q z)
+  rw [← map_mul]
+  apply congrArg D.coverMap
+  apply RestrictedProduct.ext
+  intro v
+  change selectedBruhatAt D hij (insert q S) {q}
+      (kpSimpleSelectedBruhatCoordinates (insert q S) {q} t) v =
+    selectedBruhatAt D hij S ∅ (kpSimpleSelectedBruhatCoordinates S ∅ t₀) v *
+      RestrictedProduct.mulSingle D.liftedLevel q z v
+  by_cases hv : v = q
+  · subst v
+    simp [selectedBruhatAt, kpSimpleSelectedBruhatCoordinates, hq, z]
+  · rw [RestrictedProduct.mulSingle_eq_of_ne _ _ hv, mul_one]
+    by_cases hvS : v ∈ S
+    · simp [selectedBruhatAt, kpSimpleSelectedBruhatCoordinates, hv, hvS, ht v hvS]
+    · simp [selectedBruhatAt, hv, hvS]
+
+end TameSlice
+
 section Integrand
 
 variable [TopologicalSpace D.cocycle.Extension] {σ : RationalGL K r →* D.cocycle.Extension}
@@ -487,6 +579,62 @@ theorem borelIntertwiningIntegrand_eq_selectedBruhat
     _ = f (B * g) := by
       rw [mul_assoc, ← borelUnipotentLift_single_eq_kpAdelicTransvectionLift D U hA hlt]
       exact hfupper _ _
+
+open scoped Classical in
+/-- At a complementary tame place, an integral coordinate contributes the
+empty-chart value. A nonintegral coordinate with integral inverse contributes
+only the coroot of that inverse at the place. -/
+def KPSimpleTameSliceStatement : Prop :=
+  ∀ (U : UnipotentLiftFamily p σ), (∀ γ, p (σ γ) = AdelicGL.rational K r γ) →
+  (∀ a : A, a ^ n = 1) → ∀ {i j : Fin r} (hij : i.val + 1 = j.val)
+  (hne : i ≠ j) (S : Finset V), (∀ v ∉ S, v ∈ kpNumberFieldTamePlaces n) →
+  ∀ (f : E → ℂ) (g : E),
+    (∀ (b : Fin r → Kˣ) (z : E), f (σ (diagonalMatrixUnits K b) * z) = f z) →
+    (∀ (X : Matrix (Fin r) (Fin r) (Adeles K)) (z : E), f (borelUnipotentLift U X * z) = f z) →
+    (∀ (x k : E), k ∈ D.liftedLevelAway (S : Set V) → f (x * k * g) = f (x * g)) →
+    ∀ q ∉ S, ∀ (Y : permutationInversions r (Equiv.swap i j)⁻¹ → Adeles K),
+    let t := Y (kpAdjacentInversionUnique hij).default
+    (∀ v ∉ insert q S, kpAdeleEval v t ∈ O v) →
+    let R := kpSimpleSelectedBruhatRemainder D hne S ∅ (kpSimpleSelectedBruhatCoordinates S ∅ t)
+    let value := borelIntertwiningIntegrand U (Equiv.swap i j) f g Y
+    (kpAdeleEval q t ∈ O q → value = f (R * g)) ∧
+    ((kpAdeleEval q t)⁻¹ ∈ O q → ∀ a : Ideles K,
+      kpAdeleEval q (a : Adeles K) = (kpAdeleEval q t)⁻¹ →
+      (∀ w ≠ q, kpAdeleEval w (a : Adeles K) = 1) →
+      value = f (kpAdelicCorootLift D hne a * R * g))
+
+set_option maxHeartbeats 650000 in
+/-- Remove the extra tame root or opposite root factor by right invariance. -/
+theorem kpSimpleTameSlice : KPSimpleTameSliceStatement D (σ := σ) := by
+  intro U hσ hA i j hij hne S hS f g hdiag hupper hright q hq Y t hInt R value
+  classical
+  refine ⟨?_, ?_⟩
+  · intro hqInt
+    have ht (v : V) (hv : v ∉ S) : kpAdeleEval v t ∈ O v := by
+      by_cases h : v = q
+      · exact h ▸ hqInt
+      · exact hInt v (fun hv' => (Finset.mem_insert.mp hv').elim h hv)
+    have he := borelIntertwiningIntegrand_eq_selectedBruhat D U hσ hA hij S hS ∅
+      (Set.empty_subset _) f g hdiag hupper hright Y 1 ht (by simp) (fun v _ => by simp)
+    have hone : kpAdelicCorootLift D hne (1 : Ideles K) = 1 := by
+      simpa only [inv_mul_cancel, inv_one] using
+        (kpAdelicWeylRootLift_inv_mul D hA hne (1 : Ideles K)).symm
+    simpa only [hone, one_mul] using he
+  · intro hInv a haq haOff
+    have hS' (v : V) (hv : v ∉ insert q S) : v ∈ kpNumberFieldTamePlaces n :=
+      hS v (fun h => hv (Finset.mem_insert_of_mem h))
+    have hright' (x k : E) (hk : k ∈ D.liftedLevelAway ((insert q S : Finset V) : Set V)) :
+        f (x * k * g) = f (x * g) := by
+      apply hright x k
+      obtain ⟨y, hy, hy', rfl⟩ := D.mem_liftedLevelAway_iff.mp hk
+      exact D.mem_liftedLevelAway_iff.mpr ⟨y, hy, fun w hw => hy' w (Finset.mem_insert_of_mem hw), rfl⟩
+    have hT : ({q} : Set V) ⊆ ((insert q S : Finset V) : Set V) := by simp
+    have he := borelIntertwiningIntegrand_eq_selectedBruhat D U hσ hA hij (insert q S) hS' {q}
+      hT f g hdiag hupper hright' Y a hInt (fun w hw => (Set.mem_singleton_iff.mp hw).symm ▸ haq) haOff
+    obtain ⟨k, hk, hR⟩ := kpSimpleSelectedBruhatRemainder_insert_integral D hne S hq (hS q hq)
+      t t (fun _ _ => rfl) hInv
+    change value = f (kpAdelicCorootLift D hne a * R * g)
+    rw [show value = _ from he, hR, ← mul_assoc, hright _ k hk]
 
 end Integrand
 

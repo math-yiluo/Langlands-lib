@@ -11,8 +11,8 @@ measures. The split hyperspecial membership criterion in `SimilitudeSplitLevel`
 identifies the image of the hyperspecial group with the product of the two
 integral subgroups. The product measure gives that set mass one by the rectangle
 formula, so uniqueness of normalized Haar gives the comparison. The integer
-rings in the base and upper factors are characterized by compactness of the set
-of powers.
+rings in the base and upper factors consist of elements whose nonnegative powers
+lie in a compact subset of the coefficient algebra.
 
 Over the upper coefficient algebra, `UnramifiedEtaleCoordinates.integralLinearHaar_eq_pi`
 uses the entrywise equivalence with the product of general linear groups over the

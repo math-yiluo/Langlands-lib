@@ -13,6 +13,9 @@ For each component, removing the exponential of its complex character
 parameter leaves a polynomial in the logarithmic variable at every
 evaluation point.
 
+`HasCoverSplitExponentOfDegree` records a bound on the degree of these
+polynomials, which can be increased without changing the exponent.
+
 The proof uses a basis of the rational character lattice to identify the
 logarithmic action with translations in real coordinate space. The finite
 translation decomposition gives exponential polynomials there, and the dual

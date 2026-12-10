@@ -1,0 +1,5 @@
+# The Frobenius action after specializing fixed-point sections
+
+`fixedPointGenericSections` applies to a smooth place model with finite locally constant étale coefficients. It identifies the section diagram of the local operator at a geometric Frobenius fixed point of the closed fibre with the generic coefficient section diagram at a point over the algebraic closure of the finite-place completion. The isomorphism intertwines the local operator and pullback along the same power of geometric Frobenius on the generic point field.
+
+The proof uses `equivariantFixedPointLift` to choose a common point over the strictly henselian valuation ring. Restriction from this point gives the specialization isomorphism. The ring map of the local geometric Frobenius on the residue field inverts the cardinality-power Frobenius. The local operator therefore becomes the residue point action under `localOperator_frobeniusCoefficient_eq_pointSectionsPullback`. The generic point factors through the generic fibre by the pullback property. The comparisons for sections at composite points and naturality in the coefficient diagram transport the action to the given generic coefficients.

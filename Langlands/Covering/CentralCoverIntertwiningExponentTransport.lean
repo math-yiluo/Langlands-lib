@@ -82,9 +82,20 @@ def CoverIntertwiningExponentTransportStatement : Prop :=
         (intertwiningIntegral hK π σ (fam.iU I) radJ jJ w φ lam)
 
 set_option maxHeartbeats 2600000 in
-theorem coverIntertwiningExponentTransport :
-    CoverIntertwiningExponentTransportStatement hW hpr hπ hσ hjI hjJ hK sI₀ sJ₀ sI sJ := by
-  intro hIInv hJMem hJLog hIProj hJProj φ hφ hφU ν lam hν hint
+include hW hpr hπ hσ hjI hjJ in
+/-- The same polynomial degree bound holds after Weyl transport. -/
+theorem coverIntertwiningExponentTransportOfDegree
+    (hIInv : ∀ x ∈ fam.positiveSplitComponent I, sI₀ (ofAdd (characterLog F (fam.P I) x)) = x)
+    (hJMem : ∀ a, sJ₀ a ∈ fam.positiveSplitComponent J)
+    (hJLog : ∀ a, characterLog F (fam.P J) (sJ₀ a) = a.toAdd)
+    (hIProj : ∀ a, π (sI a) = map F (fam.P I) G (fam.p I) (sI₀ a))
+    (hJProj : ∀ a, π (sJ a) = map F (fam.P J) G (fam.p J) (sJ₀ a))
+    (φ : E → ℂ) (hφ : Continuous φ) (hφU : ∀ n e, φ (jI n * e) = φ e)
+    (ν lam : ComplexCharacterParameter F (fam.P I)) (k : ℕ)
+    (hk : HasCoverSplitExponentOfDegree sI ν k φ)
+    (hint : ∀ e, Integrable (intertwiningIntegrand hK π σ (fam.iU I) radJ jJ w φ lam e) μ) :
+    HasCoverSplitExponentOfDegree sJ (δJ + weyl (ν + (lam - δI))) k
+      (intertwiningIntegral hK π σ (fam.iU I) radJ jJ w φ lam) := by
   let hG := fam.connectedReductive
   let hP := (fam.isCompatible I).parabolic
   let hQ := (fam.isCompatible J).parabolic
@@ -167,9 +178,8 @@ theorem coverIntertwiningExponentTransport :
     refine hEq.trans ?_
     simp only [factor, parameterPower, hJLog, hlog, toAdd_ofAdd, map_add, LinearMap.add_apply,
       weylParameter_pairing, Complex.exp_add, L, term]
-  obtain ⟨k, hk⟩ := hν
   let : FiniteDimensional ℝ DQ := (fam.standardPositiveLog J).1
-  refine ⟨k, fun e => ?_⟩
+  intro e
   let f (z : LeftCosetSpace Γ) (X : DQ) :=
     Complex.exp (-complexParameterPairing F (fam.P I) ν (L X)) * inner (shift X) lam e z
   have hPoly (z : LeftCosetSpace Γ) : f z ∈ polynomialFunctions DQ k := by
@@ -203,5 +213,12 @@ theorem coverIntertwiningExponentTransport :
     ring
   rw [hEq]
   exact exponentPolynomialIntegral k f μ hPoly hInt
+
+theorem coverIntertwiningExponentTransport :
+    CoverIntertwiningExponentTransportStatement hW hpr hπ hσ hjI hjJ hK sI₀ sJ₀ sI sJ := by
+  intro hIInv hJMem hJLog hIProj hJProj φ hφ hφU ν lam hν hint
+  obtain ⟨k, hk⟩ := hν
+  exact ⟨k, coverIntertwiningExponentTransportOfDegree hW hpr hπ hσ hjI hjJ hK sI₀ sJ₀ sI sJ
+    hIInv hJMem hJLog hIProj hJProj φ hφ hφU ν lam k hk hint⟩
 
 end Langlands.Covering.CentralCover
