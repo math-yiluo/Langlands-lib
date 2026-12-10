@@ -4473,20 +4473,30 @@ on `G` and on `G⁰` agree.
   the split Cartan subgroup contributing `0` by (ii).
   *Dictionary with Labesse 1991.* Labesse's `S⁺` and `S⁻` are the two half-spin
   representations of the spin double cover `K̃` attached to a set `P_n` of positive
-  noncompact roots of a compact Cartan subgroup `T`. On `T̃` he prints
-  `tr S⁺ − tr S⁻ = ∏_{α ∈ P_n} (e^{α/2} − e^{−α/2})` (p. 609, before Proposition 1). Take
-  `P_n` to be the roots of `T` in `𝔭⁺`, `ρ_n` half their sum and `d = dim 𝔭⁻`. The weights
-  of `T` on `𝔭⁻` are the `−α`, so the product is `e^{ρ_n} ∏_{α ∈ P_n} (1 − e^{−α})`, and
-  `[S⁺] − [S⁻] = e^{ρ_n} ∑_i (−1)^i [Λ^i 𝔭⁻]` as virtual representations of `K̃`, where
-  `e^{ρ_n}` is the character of `K̃` of weight `ρ_n`, a square root of `det(Ad | 𝔭⁺)`.
-  With the spinor representation `γ = E ⊗ e^{−ρ_n}`,
-  `γ ⊗ ([S⁺] − [S⁻]) = ∑_i (−1)^i [Λ^i 𝔭⁻ ⊗ E]`, so `conj χ_{P,γ} = φ_E` for continuous
-  `σ_K` and `I(V; E) = I(π; P_n, E ⊗ e^{−ρ_n})`, with no sign. The `K`-invariant pairing of
-  `𝔭⁺` and `𝔭⁻` by the trace form gives `Λ^i 𝔭⁻ ≅ Λ^{d−i} 𝔭⁺ ⊗ Λ^d 𝔭⁻`, hence
-  `[S⁺] − [S⁻] = (−1)^d e^{−ρ_n} ([Λ^{ev} 𝔭⁺] − [Λ^{odd} 𝔭⁺])`: for odd `d`, `S⁺` is a
-  twist of `Λ^{odd} 𝔭⁺`. The opposite chamber `−P_n` changes the product by `(−1)^d`. For
-  `U(1, 1)` (`d = 1`, `𝔭⁺` of weight `z`) the product is `z^{1/2} − z^{−1/2} =
-  z^{1/2} (1 − z⁻¹)`. The Hermitian form keeps everything on `K` itself.
+  noncompact roots of a compact Cartan subgroup `T`. He first displays the spin module as an
+  exterior algebra, `S = Λ𝔭⁺ = S⁺ ⊕ S⁻` (even and odd parts), and then prints, for
+  `t̃ = exp_{K̃} H` in the inverse image `T̃` of `T`,
+  `tr S⁺(t̃) − tr S⁻(t̃) = ∏_{α ∈ P_n} (e^{α(H)/2} − e^{−α(H)/2})` (p. 609, before
+  Proposition 1), values of genuine characters of `K̃`. The dictionary uses the half-spin
+  labels fixed by this printed product. Take `P_n` to be the roots of `T` in `𝔭⁺`, `ρ_n`
+  half their sum and `d = dim 𝔭⁻`, and let `e^{ρ_n}` be the genuine character of `K̃` whose
+  square is the pullback of `det(Ad | 𝔭⁺)`. The weights of `T` on `𝔭⁻` are the `−α`, so the
+  product is `e^{ρ_n} ∏_{α ∈ P_n} (1 − e^{−α})`, and
+  `[S⁺] − [S⁻] = e^{ρ_n} ∑_i (−1)^i [Λ^i 𝔭⁻]` as genuine virtual representations of `K̃`.
+  With the genuine coefficient `γ = E ⊗ e^{−ρ_n}`, the product
+  `γ ⊗ ([S⁺] − [S⁻]) = ∑_i (−1)^i [Λ^i 𝔭⁻ ⊗ E]` descends to `K`, so `conj χ_{P,γ} = φ_E`
+  for continuous `σ_K` and `I(V; E) = I(π; P_n, E ⊗ e^{−ρ_n})`, with no sign. If instead the
+  exterior algebra of the display is read as `Λ` of the grading's `𝔭⁺`, with
+  `S^± = e^{−ρ_n} Λ^{ev/odd} 𝔭⁺`, the difference on `T̃` is
+  `e^{−ρ_n} ∏_{α ∈ P_n} (1 − e^{α}) = (−1)^d ∏_{α ∈ P_n} (e^{α/2} − e^{−α/2})`
+  (equivalently, `Λ^i 𝔭⁻ ≅ Λ^{d−i} 𝔭⁺ ⊗ Λ^d 𝔭⁻` by the `K`-invariant pairing of `𝔭⁺` and
+  `𝔭⁻` by the trace form): for odd `d` these labels swap relative to the printed product,
+  and with them the index carries the factor `(−1)^d`. The opposite chamber `−P_n` also
+  changes the product by `(−1)^d`. For `U(1, 1)` (`d = 1`, `𝔭⁺` of weight `z`) the product
+  is `z^{1/2} − z^{−1/2} = z^{1/2} (1 − z⁻¹)`; for trivial `E` and trivial `π`,
+  `γ = z^{−1/2}` gives index `1` with the printed labels (the Dolbeault index `1 − 0`) and
+  `−1` with the exterior labels of `Λ 𝔭⁺`. The Hermitian form keeps everything on `K`
+  itself.
   Inputs: D13.1, D13.2, D13.3, S10.5″, S11.0. Sources: Labesse 1991, Math. Ann. 291:
   §2, p. 609 (the density `ϕ_{P,γ}` and `I(π; P, γ)` as a difference of `K`-multiplicities),
   p. 610 (Proposition 2, vanishing off one infinitesimal character, from Atiyah–Schmid
