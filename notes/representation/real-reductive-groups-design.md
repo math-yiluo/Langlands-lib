@@ -23,11 +23,13 @@ used. Second, S2.5 names two later modules,
 modules checked at that commit, `Langlands.Shimura.PEL.HarrisEulerPoincareFunctionReduction`,
 `Langlands.Shimura.PEL.HarrisEulerPoincareFunctionInputs` and
 `Langlands.Shimura.PEL.HarrisDiscreteSeriesPseudoCoefficientReduction`. Fourth, S6.6
-describes the directory `Langlands/Representation/RealReductive/` and names the Library's
+names the Library's
 `HarrisPacketSummandCohomologyStatement`, `IsPacketMember`,
 `Langlands.Archimedean.Kostant.IsProductHighestWeightVectorFor`,
 `harrisPacketUnitaryPairInclusion` and `harrisUnitaryCompactLie` as checked at Library
-commit `40c613df847a417cc7e01b86fd5bcbbc81e806f1`. Fifth, §5.7 and
+commit `40c613df847a417cc7e01b86fd5bcbbc81e806f1`. The one-place statement and the
+lowest compact type reductions in S6.6 are in Library commit
+`636b575982b5369176291c8dfe0dcf316237c4da`. Fifth, §5.7 and
 B12.7 name the modules `Langlands.Shimura.PEL.HarrisCommonBasicTraceExpansion`,
 `Langlands.Shimura.PEL.HarrisBasicTraceTestRestriction`,
 `Langlands.Shimura.PEL.HarrisBasicTraceExpansionReduction`,
@@ -3219,11 +3221,7 @@ on `G` and on `G⁰` agree.
   The source is `wallach-1988-real-reductive-groups-i` in the shared literature.
   Specializations: `U`; `GU` through its multiplier-one group, as below.
 
-  *Harris matrix specialization.* At Library commit `40c613df847a417cc7e01b86fd5bcbbc81e806f1`
-  the directory `Langlands/Representation/RealReductive/` contains `Basic`, `LieAlgebra`,
-  `CartanDecomposition`, `MaximalCompactStatement`, `SplitComponent`, the instances
-  `GeneralLinear`, `Unitary` and `Similitude`, and the Harris lowest `K`-type statement
-  described below. The Library's `HarrisPacketSummandCohomologyStatement` (module
+  *Harris matrix specialization.* The Library's `HarrisPacketSummandCohomologyStatement` (module
   `Langlands.Shimura.PEL.HarrisPacketCohomologyReduction`) is the Harris summand
   calculation of S10.2 (i)–(ii) behind §5.3: the cohomology of a summand vanishes
   outside the middle degree and is one-dimensional in it. Its lowest `K`-type input is
@@ -3243,13 +3241,16 @@ on `G` and on `G⁰` agree.
   vector of `S` of weight `μ` annihilated by the compact root vectors positive on `c`
   has `μ − ν − 2ρ_n(c)` in `ℕΦ⁺(c)`, the monoid of sums of roots positive on `c`.
 
-  The proposed one-place proposition between S6.6 and the product statement is
-  `HarrisDistinguishedDiscreteSeriesLowestKTypeStatement` for the
-  `(𝔤𝔩_n(ℂ), U(n − 1) × U(1))`-factor of `S` at the distinguished place. Take a
-  continuous irreducible admissible unitary representation of `U(n − 1, 1)` with
-  square-integrable compact-finite matrix coefficients, and its Harish-Chandra module
-  with the infinitesimal character of an irreducible finite-dimensional coefficient
-  module `F` at that place. Its conclusion uses the diagonal weights and the matrix
+  The one-place proposition between S6.6 and the product statement is
+  `Bridge.HarrisDistinguishedDiscreteSeriesLowestKTypeStatement` (module
+  `Langlands.Representation.RealReductive.Bridge.HarrisDistinguishedDiscreteSeriesLowestKTypeStatement`)
+  for the `(𝔤𝔩_n(ℂ), U(n − 1) × U(1))`-factor of `S` at the distinguished place. Take a
+  continuous irreducible admissible unitary representation of `U(n − 1, 1)`
+  (`HarrisMatrixRealRepresentation n Unit ()`) with square-integrable compact-finite
+  matrix coefficients for a Haar measure (`IsHarrisMatrixDiscreteSeries`), and a nonzero
+  finite-dimensional Lie module `F` of `𝔤𝔩_n(ℂ)` with the same scalar infinitesimal
+  character as its Harish-Chandra module (`HasCommonInfinitesimalCharacter`). Its
+  conclusion uses the diagonal weights and the matrix
   units `E_ab` of the product statement, with compact Lie algebra the diagonal
   blocks of sizes `n − 1` and `1`. There is an injective integral grading `c` such
   that, for the corresponding highest weight `ν` of `F`, the compact highest weight
@@ -3276,6 +3277,29 @@ on `G` and on `G⁰` agree.
   to the infinitesimal character and a one-dimensional highest weight space.
   Tensoring the local highest weight spaces gives the product line, and the
   local root-sum formulas give the product root-sum formula place by place.
+
+  The Library proves this chain as three implications and their composite, in
+  modules under `Langlands.Representation.RealReductive.Bridge`. The module
+  `HarrisMatrixUnitaryLowestKType` proves
+  `harrisDistinguishedDiscreteSeriesLowestKType_of_general`: S6.6 and S6.1′ for
+  `clozelNoncompactUnitary n` (the instance `U(n − 1, 1)`) imply the one-place
+  statement. The module `HarrisMatrixLowestKTypeFromDistinguished` proves
+  `harrisMatrixDiscreteSeriesLowestKType_of_distinguished`: the one-place statement
+  implies the matrix statement `HarrisMatrixDiscreteSeriesLowestKTypeStatement n d`,
+  with any finite type `I` of places and distinguished place `d`. The module
+  `HarrisPacketLowestKTypeMatrixReduction` proves
+  `harrisDiscreteSeriesLowestKType_of_matrix`: the matrix statement implies
+  `HarrisDiscreteSeriesLowestKTypeStatement D C coeff`. The module
+  `HarrisDiscreteSeriesLowestKTypeFromGeneral` composes the three in
+  `harrisDiscreteSeriesLowestKType_of_general`: S6.6 and S6.1′ for
+  `clozelNoncompactUnitary n` imply `HarrisDiscreteSeriesLowestKTypeStatement D C coeff`.
+  In turn, `discreteSeriesLowestKTypeReduction` (module
+  `Langlands.Representation.RealReductive.DiscreteSeriesLowestKTypeReductionProof`)
+  derives S6.6 for `R` from S6.1′, `SemisimpleDiscreteSeriesLowestKTypeStatement`
+  for every linear structure on the derived group of `⁰G`, and, when `R` is of inner
+  type, `CompactCentreDerivedProductStatement` for `⁰G` with its structure
+  `R.zeroReductive`. These modules do not prove S6.1′ or those two statements, so
+  they prove the Harris statement from them, not unconditionally.
 - S6.7 `DiscreteSeriesCoefficientDecayStatement` (scope *inner type*): let `π` be a
   discrete series of `G` modulo `A_G` with a continuous scalar `A_G`-character
   as in S6.5, and let `v, w` be `K`-finite vectors. For every `r ≥ 0`
@@ -4365,8 +4389,9 @@ on `G` and on `G⁰` agree.
   complex determinant). It also states that for continuous `σ_K` the function `φ_E` is
   continuous on `K`, a class function and `K`-finite, which are the hypotheses of S10.5″
   on `φ`. The identity is `∑_i (−1)^i tr Λ^i A = det(1 − A)` together with
-  `tr(A ⊗ B) = tr A · tr B`. Since `conj χ_τ(k) = χ_τ(k⁻¹)` for a representation `τ` of
-  the compact group `K`, `φ_E = ∑_i (−1)^i conj χ_{Λ^i 𝔭⁻ ⊗ E}`.
+  `tr(A ⊗ B) = tr A · tr B`. Since `conj χ_τ(k) = χ_τ(k⁻¹)` for a continuous
+  finite-dimensional representation `τ` of the compact group `K` (unitary for an averaged
+  inner product), `φ_E = ∑_i (−1)^i conj χ_{Λ^i 𝔭⁻ ⊗ E}` when `σ_K` is continuous.
   (X3) `IndexMeasureTraceStatement` holds for every `R` and assumes no finite length. Let
   `π` be an admissible Hilbert representation with Harish-Chandra module `(ρ, dπ)`. Then
   every `C^q(V; E)` is finite-dimensional, and `∫_K φ_E(k) π(k) dk` (`dk` of mass one)
@@ -4385,8 +4410,8 @@ on `G` and on `G⁰` agree.
   (ii) `O_γ(f) = 0` at every regular `γ` that is not elliptic regular, for all orbital
   measure data;
   (iii) `m · det(1 − Ad(k) | 𝔭⁻) · O_k(f) = tr σ_K(k⁻¹)` at every elliptic regular
-  `k ∈ K`, for all orbital measure data with centralizer mass `m`. The determinant is the
-  complex determinant of `Hg.minusAd k` on `𝔭⁻`.
+  `k ∈ K`, for all orbital measure data with centralizer mass `m`. The factor is the
+  complex determinant of `1 − Hg.minusAd k` on `𝔭⁻`.
   (X5) `IndexFunctionExistenceStatement` is X4 with clause (i) alone.
   `IndexFunctionReductionStatement` says that X3, X5 and S10.5″ imply X4 when a Hermitian
   grading of `R` yields an elliptic regular element. Route: apply S10.5″ to `φ = φ_E`
@@ -4446,20 +4471,31 @@ on `G` and on `G⁰` agree.
   As a check against the trivial representation (index `1 − 0 = 1`), the Weyl integration
   formula with `vol(T) = 1` gives `∫_G f = ∫_T |1 − z|² (1 − z̄)⁻¹ dt = ∫_T (1 − z) dt = 1`,
   the split Cartan subgroup contributing `0` by (ii).
-  *Dictionary with Labesse 1991.* The trace form pairs `𝔭⁺` and `𝔭⁻` `K`-invariantly, so
-  `Λ^i 𝔭⁻ ≅ Λ^{d−i} 𝔭⁺ ⊗ Λ^d 𝔭⁻` as representations of `K`, and
-  `∑_i (−1)^i [Λ^i 𝔭⁻ ⊗ E] = (−1)^d ([Λ^{ev} 𝔭⁺] − [Λ^{odd} 𝔭⁺]) ⊗ [E ⊗ Λ^d 𝔭⁻]`.
-  Labesse's `S^± = Λ^{ev/odd} 𝔭⁺` are representations of the spin double cover `K̃`
-  (p. 609). They differ from the representations of `K` on `Λ^{ev/odd} 𝔭⁺` by one
-  character of `K̃`. So `I(V; E) = (−1)^d I(π; P, γ)`, where `P` is the set of
-  noncompact roots in `𝔭⁺` and `γ` is the spinor representation `E ⊗ Λ^d 𝔭⁻` twisted by
-  the inverse of that character. The Hermitian form keeps everything on `K` itself.
+  *Dictionary with Labesse 1991.* Labesse's `S⁺` and `S⁻` are the two half-spin
+  representations of the spin double cover `K̃` attached to a set `P_n` of positive
+  noncompact roots of a compact Cartan subgroup `T`. On `T̃` he prints
+  `tr S⁺ − tr S⁻ = ∏_{α ∈ P_n} (e^{α/2} − e^{−α/2})` (p. 609, before Proposition 1). Take
+  `P_n` to be the roots of `T` in `𝔭⁺`, `ρ_n` half their sum and `d = dim 𝔭⁻`. The weights
+  of `T` on `𝔭⁻` are the `−α`, so the product is `e^{ρ_n} ∏_{α ∈ P_n} (1 − e^{−α})`, and
+  `[S⁺] − [S⁻] = e^{ρ_n} ∑_i (−1)^i [Λ^i 𝔭⁻]` as virtual representations of `K̃`, where
+  `e^{ρ_n}` is the character of `K̃` of weight `ρ_n`, a square root of `det(Ad | 𝔭⁺)`.
+  With the spinor representation `γ = E ⊗ e^{−ρ_n}`,
+  `γ ⊗ ([S⁺] − [S⁻]) = ∑_i (−1)^i [Λ^i 𝔭⁻ ⊗ E]`, so `conj χ_{P,γ} = φ_E` for continuous
+  `σ_K` and `I(V; E) = I(π; P_n, E ⊗ e^{−ρ_n})`, with no sign. The `K`-invariant pairing of
+  `𝔭⁺` and `𝔭⁻` by the trace form gives `Λ^i 𝔭⁻ ≅ Λ^{d−i} 𝔭⁺ ⊗ Λ^d 𝔭⁻`, hence
+  `[S⁺] − [S⁻] = (−1)^d e^{−ρ_n} ([Λ^{ev} 𝔭⁺] − [Λ^{odd} 𝔭⁺])`: for odd `d`, `S⁺` is a
+  twist of `Λ^{odd} 𝔭⁺`. The opposite chamber `−P_n` changes the product by `(−1)^d`. For
+  `U(1, 1)` (`d = 1`, `𝔭⁺` of weight `z`) the product is `z^{1/2} − z^{−1/2} =
+  z^{1/2} (1 − z⁻¹)`. The Hermitian form keeps everything on `K` itself.
   Inputs: D13.1, D13.2, D13.3, S10.5″, S11.0. Sources: Labesse 1991, Math. Ann. 291:
   §2, p. 609 (the density `ϕ_{P,γ}` and `I(π; P, γ)` as a difference of `K`-multiplicities),
   p. 610 (Proposition 2, vanishing off one infinitesimal character, from Atiyah–Schmid
   (4.20); the formula `I(π; P, γ) = ∫_K Θ_π conj χ_{P,γ} dk` for finite length), p. 611
-  (Proposition 4, the regularization; Proposition 5, `tr π(f_{P,γ}) = I(π; P, γ)` for
-  admissible `π` of finite length, the *fonction-indice*). Clauses (ii) and (iii) come
+  (Proposition 4, the regularization by a multiplier that is the transform of a smooth,
+  compactly supported, Weyl-invariant density on the Cartan space, after Arthur 1983;
+  Proposition 5, `tr π(conj f_{P,γ}) = I(π; P, γ)` for admissible `π` of finite length,
+  the *fonction-indice*). Labesse conjugates the measure in the trace, and the `f` of X4
+  and X5 is already in the convention that integrates `f(g) π(g)`. Clauses (ii) and (iii) come
   through S10.5″ (Clozel–Labesse 2011, Theorem 2.2). Derived: the Dolbeault form of the
   density and the index, the passage to the complex determinant on `𝔭⁻` in (iii), the
   Casimir form of the vanishing, and the reducible `E`.
