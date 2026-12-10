@@ -1,0 +1,7 @@
+# Infinitesimal invariance on an adjoint slice
+
+A smooth chart field annihilates the Jacobian-normalized restriction of an infinitesimally invariant distribution if its pushforward is an ambient infinitesimal symmetry with a smoothly varying parameter. Expanding that parameter in a fixed basis gives a smooth linear combination of pulled-back linear fields. Divergence transport and the product rule for the divergence-corrected derivative then give the annihilation identity.
+
+Suppose the chart distribution factors through integration over an orbit box. To test its slice factor, insert an orbit test of integral one. A linear field on the slice lifts to a field with zero orbit component. Its divergence is the divergence of its slice component, by the trace formula for a block diagonal map. Both the derivative and the divergence term act on the slice test while leaving the orbit test as a scalar factor. The inserted orbit test therefore transfers the annihilation identity to the slice factor.
+
+For an affine adjoint slice, the chart map applies a smoothly varying bracket-preserving transformation to an affine parametrization. The derivative in a slice direction is the transformation applied to the affine linear part of that direction. Bracket preservation identifies the pushforward of each lifted infinitesimal symmetry. This is the infinitesimal invariance step in Lie-algebra semisimple descent, as in Wallach, *Real Reductive Groups I*, §8.3.12.

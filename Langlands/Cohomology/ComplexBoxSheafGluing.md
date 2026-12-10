@@ -18,4 +18,4 @@ the finitely many coefficients expressing an overlap section. Taking the
 same combination of the generators on each side gives two sections whose
 difference restricts to the prescribed section.
 
-[Cartan, exposé 19, §2, step (d)](https://numdam.org/item/SHC_1951-1952__4__A19_0/)
+[Cartan, exposé 19, §2, printed pp. 19-6–19-8](https://numdam.org/item/SHC_1951-1952__4__A19_0/)

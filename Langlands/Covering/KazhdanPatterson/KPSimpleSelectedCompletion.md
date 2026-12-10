@@ -1,0 +1,7 @@
+# Completion of the complementary trivial Euler quotient
+
+For a number field \(K\), let \(\Lambda\) satisfy `HeckeCharacter.IsCompletedLFunction` for the trivial Hecke character. Given a set \(S\) of finitely many finite places, the complementary spherical quotient for a simple root uses the Euler factors outside \(S\) with multiplier \(L_v(z)/L_v(z+1)\). `KPSimpleSelectedCompletionStatement` proves that on a right half-plane independent of \(S\), multiplying this quotient by \(\Lambda(1+z)\) gives \(\Lambda(z)\) times the product of \(L_v(1+z)/L_v(z)\) over \(S\) and all infinite places. The same half-plane gives \(\Lambda(z)\ne 0\).
+
+The proof uses uniqueness of the Euler product to separate the selected finite factors from their complement. The reciprocal Gamma factors in any presentation of the trivial infinite characters agree with the unshifted ones by the shift formulas with twist zero. The reciprocal finite factors are \(1-N(v)^{-z}\). Dividing the products at \(z\) and \(z+1\) gives the completed identity after cancelling the nonzero factor at \(z+1\). Reindexing the real and complex Gamma factors by the infinite places identifies the remaining quotient with `kpSelectedEulerProductRatio`.
+
+This is the completion of the partial quotient in Kazhdan and Patterson, *Metaplectic forms*, Proposition II.1.2 and the normalization on pp. 110–111, for the trivial root character.

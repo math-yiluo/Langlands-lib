@@ -1,0 +1,5 @@
+# Sections of locally constant systems over strictly henselian spectra
+
+Pulling a finite locally constant étale module sheaf back to a strictly henselian local spectrum makes it constant. An étale chart trivializing the sheaf at the closed point has a section over the spectrum, which pulls the chart's constant sheaf back to the whole spectrum. The unit identifies the sections of a constant sheaf with its coefficient module there, since a covering sieve of the terminal object contains the identity.
+
+The map `modelSectionsPullback` is the pullback of sections followed by the coefficient comparison for a commuting triangle over a fixed model. It respects composition. When both sources are strictly henselian local spectra and the coefficients form a diagram of finite locally constant sheaves, the map gives `modelSectionsStrictLocalIso`. The isomorphism comes from the canonical restriction map. It therefore compares the generic and closed section diagrams through a common strictly henselian local spectrum and is compatible with pullbacks in commuting diagrams.

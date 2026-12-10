@@ -1,0 +1,5 @@
+# Real adjoint parameters from exponentials of inner derivations
+
+The norm and the normed space structure are pulled back from finite real coordinate space along the coordinate map of `Module.finBasis`. The exponential of an inner derivation of a finite-dimensional real Lie algebra preserves brackets. For a fixed inner derivation, the bracket of two exponential curves solves the linear differential equation for that derivation by the Leibniz identity. Multiplying a solution by the inverse exponential makes it constant. Thus the bracket curve equals the exponential applied to the bracket of the initial vectors.
+
+For a finite family \(b_i\), `adjointParameterProduct` is the ordered product \(A(p)\) of the operators \(\exp(p_i\operatorname{ad} b_i)\). The product is invertible, preserves brackets and equals the identity at zero. The derivative in direction \(v\) sends \(y\) to \([c(p,v),A(p)y]\). The parameter \(c(p,v)\) is obtained by adding \(v_0 b_0\) to the parameter of the tail product transported by the first exponential. It is smooth in \(p\) and equals \(\sum_i v_i b_i\) at zero.

@@ -1,0 +1,5 @@
+# Frobenius-equivariant lifts of smooth closed points
+
+A point of the closed fibre of a smooth model over the degree-\(j\) residue extension lifts over a finite étale extension of the completed integers by `exists_unramified_smooth_lift`. Choose an embedding of the degree-\(j\) field into the residue field of the strictly henselian valuation ring in an algebraic closure of the finite-place completion \(F_v\). The induced residue point of the finite étale spectrum admits a unique lift over that strictly henselian valuation ring.
+
+The \(j\)-th power of geometric Frobenius fixes the image of the degree-\(j\) residue field. Its inverse acts by the cardinality power on the residue closure, and this power is the identity on the finite subfield. The Galois action fixes the completed base and commutes with the residue map. Thus the translate of the unique étale lift has the same base and residue point. Composing with the smooth lift gives `exists_equivariant_localPointLift`. The generic and residue spectrum inclusions both commute with the corresponding Galois maps.

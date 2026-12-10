@@ -61,8 +61,10 @@ finite complex of finite-dimensional spaces with no cohomology has Euler charact
   effective spinorial representation `γ` of `K̃` is defined as
   `dim Hom_K(γ ⊗ S⁺, π) − dim Hom_K(γ ⊗ S⁻, π)`. Proposition 2, printed p. 610, proved there by
   a citation of Atiyah and Schmid, states that for irreducible `π` and `γ` this index is nonzero
-  only if the infinitesimal character of `π` is `j_𝔟^*(λ_γ + ρ_K)`, with `λ_γ` the dominant
-  weight of `γ`.
+  only if `j_𝔱^*(λ_γ + ρ_K)` is the infinitesimal character of `π`. Here `λ_γ` is the
+  `P_K`-dominant weight of `γ`; `𝔱 = Lie(T)` for the compact Cartan subgroup `T ⊂ K` chosen in
+  §1, printed p. 608, with `P_K` the positive compact roots of `T`; and, for a Cartan subalgebra
+  `𝔥` of `𝔤`, `j_𝔥 : Z(𝔤_ℂ) → S(𝔥_ℂ)^W` is the Harish-Chandra isomorphism (printed p. 610).
   The statement here is the analogous vanishing for the Dolbeault complex on the single
   eigenspace `𝔭⁻` with a coefficient `E`. It is derived, not taken from Labesse; identifying the
   Dirac index with a Dolbeault index would have to account for the spinorial coefficient and
