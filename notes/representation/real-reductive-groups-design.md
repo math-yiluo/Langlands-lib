@@ -2362,29 +2362,26 @@ earlier items and the Library or Mathlib declarations it uses.
   subquotient of the Harish-Chandra module of a principal series
   `normalizedInduction P_min σ ν`, with `(P_min, A_min)` a minimal parabolic pair,
   `σ` a finite-dimensional irreducible representation of `M_min` and
-  `ν ∈ 𝔞_{min,ℂ}^*`. Route: Wallach 1988, Proposition 4.2.3, p. 113, for every real
-  reductive group in the sense of his 2.1.1 (Chapter 4 begins, 4.1.1, p. 108, with an
-  arbitrary real reductive group, with no connectedness). It embeds every finitely
-  generated admissible `(𝔤, K)`-module `V` into the `K`-finite induced module `X^σ` of a
-  finite-dimensional representation `σ` of `P_min`, through the finite parabolic
-  quotients `V/𝔫^k V`, finite-dimensional `(𝔭, M_min)`-modules (Theorem 4.2.1, p. 112,
-  finite length; Lemma 4.2.2, p. 113, Frobenius reciprocity); their duals are the stages
-  of the Jacquet module `j(V)` (§3.6). A composition series of `σ` has irreducible
-  subquotients `σ_j`. `N` acts trivially on each `σ_j`: the `N`-invariants are non-zero
-  because `N` acts unipotently, and they are `P_min`-stable because `N` is normal. `A`,
-  central in `M_min A`, acts by a character. So `σ_j = σ'_j ⊗ e^{ν_j + ρ} ⊗ 1` with `σ'_j`
-  irreducible on `M_min`. Induction is exact on finite-dimensional representations of
-  `P_min`, since as `K`-modules the induced modules are the `K`-finite vectors of
-  `Ind_{M_min}^K` (Wallach 1988, 4.2.2, p. 112; S5.2). So `X^σ` has a filtration by
-  `(𝔤, K)`-submodules with the principal series of the `σ_j` as subquotients, and an
-  irreducible submodule of `X^σ` is a subquotient of one of them (an irreducible
-  subquotient of `A ⊕ B` is one of `A` or of `B`). Wallach's Theorem 3.5.6, pp. 87–91
-  (Lepowsky's proof of the subquotient theorem), assumes `G` connected and is not used.
-  Inputs: D4.3, S2.3, D6.1, D6.1′, D6.2, S5.1, S5.2, S1.3. Source: Wallach 1988,
-  4.1.4–4.1.5, pp. 110–111, Theorem 4.2.1, p. 112, Lemma 4.2.2 and Proposition 4.2.3,
-  p. 113; Knapp 1986, §VIII.9, p. 238 (the subrepresentation theorem for connected
+  `ν ∈ 𝔞_{min,ℂ}^*`. Route: by Wallach 1988, Theorem 3.4.12, p. 86, the
+  Harish-Chandra module `V` of an irreducible admissible Hilbert representation is
+  irreducible as a `(𝔤, K)`-module. The closure of a non-zero submodule is
+  `G`-invariant, because its `K`-finite vectors are analytic (3.4.9, p. 85),
+  Proposition 1.6.6, pp. 34–35, gives invariance under `G⁰`, and `G = K G⁰` (S1.2).
+  So the closure is the whole space, and the continuous `K`-isotypic projections show
+  that the submodule is all of `V`. Then the algebraic subquotient theorem S5.3c, for
+  any minimal pair, makes `V` a quotient of a `(𝔤, K)`-submodule of the
+  Harish-Chandra module of a principal series `normalizedInduction P_min σ ν`. This
+  route does not use Casselman's theorem. Wallach's Proposition 4.2.3, p. 113, also
+  proves S5.3, for every real reductive group in the sense of his 2.1.1 (4.1.1,
+  p. 108), through the finite parabolic quotients `V/𝔫^k V` (Theorem 4.2.1, p. 112,
+  and Lemma 4.2.2, p. 113). It needs these quotients to be non-zero, that is
+  `V ≠ 𝔫V`, which is Casselman's theorem (3.8.3, pp. 98–100). S5.3a proves that
+  theorem through S5.3c, so the route through 4.2.3 is not used. Inputs: D4.3, S2.3,
+  D6.1, D6.2, S5.1, S5.2, S1.2, S2.10, S5.3c. Source: Wallach 1988, 1.6.6,
+  pp. 34–35, 3.4.9 and 3.4.12, pp. 85–86, Theorem 3.5.6, pp. 88–91, and 3.9.4,
+  p. 100; Knapp 1986, §VIII.9, p. 238 (the subrepresentation theorem for connected
   groups). Instances: `RealPrincipalSeriesSubquotientStatement` (`ℝ`). Overlap: for
-  `GL_n(ℝ)`, the first finite parabolic quotient `V/𝔫V` (`k = 1`) of the route is
+  `GL_n(ℝ)`, the first finite parabolic quotient `V/𝔫V` (`k = 1`) of Wallach's route is
   already in the Library. `Langlands.Archimedean.RealJacquetFiniteDimensionalStatement`
   (module `Langlands.Representation.Archimedean.RealJacquetFiniteDimensional`) states
   that it is finite-dimensional, and
@@ -2410,7 +2407,43 @@ earlier items and the Library or Mathlib declarations it uses.
   the full `K`, so the quotient map gives a nonzero map to the principal
   series, necessarily injective. The structural inputs are D4.3, S1.2–S1.3,
   S1.7, D6.1–D6.2 and S5.1–S5.1′. This route uses the
-  first parabolic quotient and the compact picture.
+  first parabolic quotient and the compact picture. The non-vanishing of `V/𝔫V`
+  (3.8.3) follows the coefficient method of Casselman–Miličić 1982, 8.16–8.21,
+  pp. 912–914, not Wallach's proof. Let `X ≠ 0` be finitely generated and
+  admissible with `𝔫X = X`. A maximal proper submodule (finite generation and
+  Zorn's lemma) gives an irreducible quotient `Q` with `Q = 𝔫^k Q` for every `k`.
+  By S5.3c and S5.3d, `Q` is the Harish-Chandra module of an admissible Hilbert
+  representation `π` on which `K` acts unitarily. Let `P₀` be the opposite pair
+  (`ParabolicPair.opposite`), so that `𝔫` is the sum of the root spaces of the
+  negative restricted roots of `P₀`. For `v ∈ Q` and a `K`-finite smooth vector `x`
+  of the Hilbert contragredient, `f_{x,v}(g) = ⟨π(g)v, x⟩` is `Z(𝔤)`-finite and
+  `K`-bifinite (`isEnvelopingCenterFiniteFunction_coefficient`,
+  `isKBifiniteFunction_coefficient`). So `CoefficientAsymptoticsStatement` gives
+  its expansion on the open chamber of `P₀`, with finitely many leading exponents
+  and the growth criterion. Write `v = Σ_I Y_I w_I` with `w_I ∈ Q` and `Y_I` a
+  product of `k` root vectors of negative roots `-β_{I,1}, …, -β_{I,k}`. As
+  `Ad(exp H)` multiplies a vector of `𝔤_{-β}` by `e^{-β(H)}`, moving the `Y_I` to
+  `x` gives `f_{x,v}(exp H) = Σ_I e^{-β_I(H)} f_{x_I,w_I}(exp H)`, with `β_I` a sum
+  of `k` positive roots and `x_I` again `K`-finite. The split centre acts on `Q` by
+  a character. On the derived part `‖π(exp H)‖ ≤ M^{⌈‖H‖⌉}`, with `M ≥ 1` a bound
+  of `‖π‖` on `exp` of the unit ball, and `‖H‖ ≤ c ρ(H)` on the closed chamber. So
+  `‖π(exp H)‖ ≤ C e^{η(H)}` on the closed chamber for a linear `η`. As `K` acts
+  unitarily, every `f_{x_I,w_I}` satisfies the bound of the growth criterion with
+  this `η`, so its leading exponents `μ` satisfy `Re μ(H) ≤ η(H) + ρ(H)` there. At
+  `k₁ = k₂ = 1` the uniqueness of expansions S5.3e compares the expansion of
+  `f_{x,v}` with the sum of the shifted expansions of the `f_{x_I,w_I}`. Every
+  exponent `ν` of `f_{x,v}` there is `μ - β_I - γ` with `γ` a sum of positive roots,
+  so `Re ν(H₀) ≤ η(H₀) + ρ(H₀) - k m` at a fixed `H₀` of the open chamber, where
+  `m > 0` is the least value of a positive root at `H₀`. The expansion of `f_{x,v}`
+  does not depend on `k`, so `f_{x,v}` vanishes on the open chamber. With `x = v`,
+  which is `K`-finite for the contragredient since `K` acts unitarily,
+  `f_{v,v}(1) = ‖v‖² ≠ 0` contradicts continuity at the identity. Wallach's proof
+  of 3.8.3, pp. 98–100, inducts on the split rank through the Levi factors of
+  maximal parabolics, with the holomorphy of 3.8.1, p. 97, and 2.4.2, p. 61. It
+  needs those Levi factors as real reductive groups of inner type, while the
+  coefficient route uses no group other than `G`. Its further inputs are S2.10,
+  S5.3c–S5.3e and `CoefficientAsymptoticsStatement` (module
+  `Langlands.Representation.RealReductive.CoefficientAsymptoticsStatement`).
 - S5.3b `MinimalPrincipalSeriesFiniteGenerationStatement` (scope *inner type*).
   For a minimal pair, irreducible finite-dimensional unitary `σ` of `M`
   and arbitrary complex `ν`, the smooth `K`-finite principal series is
@@ -2434,6 +2467,59 @@ earlier items and the Library or Mathlib declarations it uses.
   S1.2–S1.4, S5.1–S5.1′, the compact admissibility in S5.2(c), and the
   analytic and intertwining arguments just specified. The inducing module
   in this proof is a single compact-group irreducible.
+- S5.3c `AlgebraicSubquotientTheoremStatement` (scope *inner type*). For a
+  minimal parabolic pair `P`, every irreducible algebraic `(𝔤, K)`-module `X` is a
+  subquotient of the smooth `K`-finite module of a principal series of `P`, induced
+  from an irreducible finite-dimensional unitary `σ` of `M` and some `ν ∈ 𝔞_ℂ^*`:
+  some `(𝔤, K)`-module `W` has an injective intertwiner into that module and a
+  surjective intertwiner onto `X`. The statement reuses `MinimalPrincipalSeriesData`
+  and its `HarishChandraModule` from the module of S5.3a. Unlike S5.3a, it specifies
+  no infinitesimal character, and its conclusion is a subquotient, not a submodule.
+  `X` is admissible by Wallach 1988, 3.4.7–3.4.8, pp. 84–85. Route: Lepowsky's
+  proof, Wallach 1988, Theorem 3.5.6, statement p. 88, proof pp. 88–91, written for
+  connected `G`. The connectedness of `K` enters in 3.5.2, p. 87, through
+  `V(γ) = {v : I_γ v = 0}`. Wallach 3.9.4, p. 100, extends the theorem to groups of
+  inner type. The Hecke algebra `H(𝔤, K) = U(𝔤) ⊗_{U(𝔨)} H(K)` of 3.9.7,
+  pp. 101–102, and the inner-type forms 3.9.8–3.9.9, p. 103, of 3.5.3–3.5.4 carry
+  the argument over. Inputs: D4.3, D6.1–D6.2, S1.2–S1.3, S5.1–S5.1′ and the compact
+  admissibility of S5.2 (c). S5.3 and S5.3a use it.
+- S5.3d `SubquotientGlobalizationStatement` (scope *inner type*). Let `π` be an
+  admissible Hilbert representation of `G` on which `K` acts unitarily, with its
+  Harish-Chandra module. If a `(𝔤, K)`-module `W` has an injective intertwiner
+  into that module and a surjective intertwiner onto `X`, then `X` is equivalent to
+  the Harish-Chandra module of an admissible Hilbert representation on which `K` acts
+  unitarily. Route: let `U` be the image of `W` and `U₀` the image of the kernel.
+  The closures of `U₀ ⊆ U` are `G`-invariant. Their `K`-finite vectors are
+  `Z(𝔤)`-finite by admissibility, so their matrix coefficients are analytic and
+  determined by the `(𝔤, K)`-action (S2.10; Wallach 1988, 3.4.9, p. 85). This
+  gives invariance under `G⁰` (Proposition 1.6.6, pp. 34–35), and `G = K G⁰`. The
+  quotient of the closures is realized on the orthogonal complement of the closure
+  of `U₀` in the closure of `U`, which is `K`-stable since `K` acts unitarily. The
+  continuous `K`-isotypic projections give `cl(U)(γ) = U(γ)` and
+  `cl(U₀)(γ) = U₀(γ)`, both finite-dimensional. So the Harish-Chandra module of the
+  quotient is `U/U₀ ≅ X`, and it is admissible. This is the closure argument of
+  Wallach 1988, 3.4.10–3.4.12, pp. 85–86, as used in the proof of 3.8.3,
+  pp. 98–99. For a principal series, admissibility is
+  `normalizedInductionAdmissible` and the unitarity of `K` is
+  `normalizedInductionCompactUnitary`. Inputs: D4.2–D4.3, S1.2, S2.10. S5.3a uses
+  it after S5.3c.
+- S5.3e `ChamberExpansionVanishingStatement` (scope *inner type*). For a minimal
+  pair `P`, let `p_ν` (`ν ∈ 𝔞_ℂ^*`) be the coefficient polynomials of a
+  `CoefficientExpansion` at one argument (they have bounded degree). Suppose every
+  `ν` with `p_ν ≠ 0` lies in `S - ℕΔ⁺` for a finite set `S`, where `ℕΔ⁺` is the
+  additive monoid generated by the positive restricted roots. If
+  `Σ_ν p_ν(H) e^{(ν - ρ)(H)}` converges absolutely with sum `0` at every `H` of
+  the open positive chamber, then every `p_ν` is zero. This is the uniqueness of
+  the expansions of `CoefficientAsymptoticsStatement` (module
+  `Langlands.Representation.RealReductive.CoefficientAsymptoticsStatement`).
+  S5.3a uses it to compare one expansion with a finite sum of shifted ones. Route:
+  peel off the exponents of largest real part at a generic point `H₀` along the
+  rays `H + tH₀`, `t → ∞`. Absolute convergence near `H` and the degree bound
+  dominate the other terms by `e^{-δt}` times a polynomial in `t`, and an
+  exponential polynomial in `t` with imaginary exponents that tends to zero
+  vanishes. Source: Casselman–Miličić 1982, Lemma 5.1, p. 888, and Theorem 5.6,
+  p. 891, whose uniqueness rests on Lemma A.1.7, p. 924 (proof pp. 925–927).
+  Inputs: D6.1 and the definitions of `CoefficientAsymptoticsStatement`.
 - S5.3′ `IrreducibleTraceClassStatement` (scope *inner type*): every irreducible
   admissible Hilbert representation `π` of `G` has `K`-type multiplicities
   `n_τ ≤ dim τ`. Hence S2.5 applies to it: `π(f)` is trace class for every
