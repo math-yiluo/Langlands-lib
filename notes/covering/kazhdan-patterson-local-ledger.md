@@ -43,6 +43,18 @@ a reduction derives a statement from other named statements.
   Literature ID `chinta-offen-2013-metaplectic-casselman-shalika`. SHA-256
   `e39d36a3395f14ba6302d7f6d2c65dcb06b9122707ba6ac62622cd8bb96ec6d6`.
   [DOI 10.1353/ajm.2013.0013](https://doi.org/10.1353/ajm.2013.0013)
+- Y. Z. Flicker, *On the symmetric square. Unit elements*, Pacific J.
+  Math. 175 (1996), pp. 507–526, with the Appendix "On the transfer sign
+  of endo-lifting", pp. 520–522.
+  Literature ID `flicker-1996-symmetric-square-unit-elements`. SHA-256
+  `87b98ac68777f1e675b8ed898ccef004728ae7b0cb810a0b46d7d0acf4e18662`.
+  [DOI 10.2140/pjm.1996.175.507](https://doi.org/10.2140/pjm.1996.175.507)
+- Y. Z. Flicker and D. A. Kazhdan, *Metaplectic correspondence*, Publ.
+  Math. IHÉS 64 (1986), pp. 53–110. The PDF page is the printed page
+  minus 52.
+  Literature ID `flicker-kazhdan-1986-metaplectic-correspondence`. SHA-256
+  `483c6fb2042bf9bb85348d7442a70ec99ab7d1e197a63b500a599785179c3144`.
+  [DOI 10.1007/BF02699192](https://doi.org/10.1007/BF02699192)
 - E. Kaplan and D. Szpruch, *A note on the representation theory of
   central extensions of reductive p-adic groups*, Comm. Algebra 51
   (2023), pp. 4363–4371.
@@ -56,6 +68,12 @@ a reduction derives a statement from other named statements.
   Literature ID `kaplan-lapid-zou-2023-classification`. SHA-256
   `5441db142174fa200d1f75497283923a5f3121b9f900e537d18e4867d760c9d6`.
   [DOI 10.1090/ert/659](https://doi.org/10.1090/ert/659)
+- D. A. Kazhdan and S. J. Patterson, *Towards a generalized Shimura
+  correspondence*, Adv. Math. 60 (1986), pp. 161–234. The PDF page is
+  the printed page minus 160.
+  Literature ID `kazhdan-patterson-1986-generalized-shimura`. SHA-256
+  `41f866bb205453cb19f238de19ea194a99fd131fcb0234c468f53b4be11bbc0a`.
+  [DOI 10.1016/0001-8708(86)90009-3](https://doi.org/10.1016/0001-8708(86)90009-3)
 - H. Matsumoto, *Sur les sous-groupes arithmétiques des groupes
   semi-simples déployés*, Ann. Sci. École Norm. Sup. (4) 2 (1969),
   pp. 1–62. The PDF page is the printed page plus one.
@@ -95,6 +113,12 @@ a reduction derives a statement from other named statements.
   Literature ID `zelevinsky-1980-induced-ii`. SHA-256
   `663c79f2ee236626385d242d83107410c1a3291ba5584d4b8abee9cf8af428ac`.
   [DOI 10.24033/asens.1379](https://doi.org/10.24033/asens.1379)
+- J. Zou, *Local metaplectic correspondence and applications*, Math. Z.
+  305 (2023), article 43, 33 pp. Pages are cited by the article's
+  labels "Page k of 33", which are the PDF pages.
+  Literature ID `zou-2023-local-metaplectic-correspondence`. SHA-256
+  `5f32bb9251dba0101fcdde81f49e265924e6993c30a9c69f578c33768918e69a`.
+  [DOI 10.1007/s00209-023-03368-6](https://doi.org/10.1007/s00209-023-03368-6)
 
 ## Hilbert symbol convention
 
@@ -467,3 +491,28 @@ Whittaker expression.
 | Kazhdan–Patterson Theorem II.3.3, printed p. 134 (PDF p. 101), and the finite \(L\)-factor in its proof, pp. 139–140 (PDF pp. 106–107); \(\omega^{(1)}\) on p. 131 (PDF p. 98); Lemma II.3.4 a), p. 135 (PDF p. 102). | `IsKPRankTwoGaussArgument ψ 𝔄 X` is the local form of \(X\in\mathfrak A^{-1}\mathfrak D^{-1}\). `HasKPRankTwoWhittakerGaussExpansion` is a predicate on supplied data. When the support condition holds it asserts that `kpRankTwoFiniteWhittakerCoefficient` equals \([U(\mathfrak A):U_n(\mathfrak A)]\,N(\mathfrak A)^{-1}|D_K|^{-1/2}\) times the inverse of the supplied archimedean Weyl weight times `kpGaussDirichletSeries` with \(\varepsilon^{-1}\), and otherwise that the coefficient vanishes. It does not test that the local factors belong to the translate, nor any relation between the cocycle datum and the characters. Theorem II.3.3 at \(c=0\) is its specialization to the cocycle datum and rational lift of `KPRankTwoWhittakerExtensionStatement`, \(\omega\) satisfying `IsKPRankTwoWhittakerCharacter` with an extension satisfying `IsKPRankTwoWhittakerExtension`, test sections satisfying `IsKPRankTwoWhittakerTestFamily` that are equivariant under the inducing torus, \(\chi=\omega_\alpha^n\), \(\varphi=\omega^{(1)}\) and its Hecke extension \(\varphi_1^n\). |
 | Kazhdan–Patterson §II.3, printed pp. 131–132 (PDF pp. 98–99): the series, its Hecke character and the exponent \(\sigma(\varphi)\); printed p. 134 (PDF p. 101): the continuation and the residue recurrence after Theorem II.3.3; printed pp. 139–140 (PDF pp. 106–107): the finite \(L\)-factor in the proof of Theorem II.3.3. | `kpGaussLocalNormTwist a s` is \(|a|^{-s}\) for the product \(|a|\) of the normalized absolute values at \(S\) and at infinity. `kpGaussDirichletSeriesNormTwist` evaluates the series at the norm twist \(\varphi_s=\varphi|\cdot|^{-s}\): it twists each `kpGaussDirichletTerm` and takes the finite factor \(L_f(1-n+ns,\chi^{-1})\), the factor of `kpGaussDirichletSeries` for the Hecke extension \(\chi|\cdot|_{\mathbb A}^{-ns}\) of \(\varphi_s\). At \(s=0\) its value is that of `kpGaussDirichletSeries`. `KPRankTwoGaussDirichletContinuationStatement` assumes the setting of `KPRankTwoGaussDirichletConvergenceStatement`, an injective \(\varepsilon\), \(\psi\) satisfying `IsKPRankTwoGaussAdditiveCharacter ψ S` and \(X\ne0\). On the norm line through each \(\varphi\) it asserts a function, meromorphic in normal form on \(\mathbf C\), that equals the twisted series where \(\sigma+\operatorname{Re}s>3/2\). Where \(\sigma+\operatorname{Re}s>1\) its order is at least \(-1\), and a pole occurs only where \(\varphi_s=|\cdot|^{-(1+1/n)}\). This exponent corrects the sign of the pole character printed on p. 134 and is the one in the residue recurrence there. Dependence on \(\varphi\) transverse to the norm lines is not asserted. |
 | Kazhdan–Patterson Theorem II.3.3, printed p. 134 (PDF p. 101); the levels and their Kubota lifts, p. 128 (PDF p. 95); Lemma II.3.4, pp. 135–137 (PDF pp. 102–104); the volume constant in the proof, p. 138 (PDF p. 105). | `KPRankTwoWhittakerGaussExpansionStatement` applies `KPRankTwoWhittakerGaussExpansionAt` to the Weil-symbol adelic cocycle datum with \(c=0\) and its rational splitting, over a totally imaginary number field with a primitive \(n\)th root of unity, and asserts `HasKPRankTwoWhittakerGaussExpansion` for \(\sigma(\varphi)>3/2\). `IsKPRankTwoKubotaLevel` makes the splittings of the levels at the places of \(S\) the Kubota lifts of p. 128: the upper and lower unipotent elements with entries in \(\mathfrak A\mathcal O_v\), and the products \(m_1^nm_2^n\) for lifts \(m_1,m_2\) of \(\operatorname{diag}(\alpha,1)\), \(\operatorname{diag}(1,\beta)\) with \(\alpha^n,\beta^n\in1+\mathfrak A\mathcal O_v\), lie in the image of the splitting. The self-dual measures are assumed to satisfy \(\prod_{v\in S}\mu_v(\mathcal O_v)=\lvert D_K\rvert^{-1/2}\). Under this hypothesis the constant \(N(\mathfrak A)^{-1}\lvert D_K\rvert^{-1/2}\) of p. 138 is correct. It holds for \(\psi_{\mathbb Q}\circ\operatorname{Tr}_{K/\mathbb Q}\) when \(S\) contains the primes that ramify in \(K/\mathbb Q\). |
+
+## Unramified transfer and the metaplectic correspondence
+
+The statements of this section compare the Kazhdan–Patterson cover
+\(\tilde G\) of \(\mathrm{GL}_r(F)\), for a nonarchimedean local field
+\(F\) of characteristic zero containing a primitive \(n\)-th root of
+unity, with \(\mathrm{GL}_r(F)\). The cover is given by the factor set
+`(steinbergKPCocycle hc ψ n hn hA H 0).pointwiseMul (determinantTwist H c)`
+with \(H\) the Hilbert symbol or its inverse. The relation "\(\tilde\pi\)
+lifts to \(\pi\)" is `IsKPCharacterLift` of the module `KPCharacterLift`,
+the character identity (26.1) of Flicker–Kazhdan and (3.2) of Zou. Its
+star map `kpTwistedStarMap` carries a determinant correction so that
+\(x^*=s(x^n)\) for diagonal \(x\) on the cover with twist \(c\). The six
+local statement modules give these propositions without proofs. The final
+row lists definitions for the adelic discrete spectrum over a number field.
+
+| Source locator | Library declarations and hypotheses |
+| --- | --- |
+| Kazhdan–Patterson 1986, §3, printed pp. 191–195 (PDF pp. 31–35), Theorems 3.3 and 3.4 on p. 194. | `KPSphericalHeckeTransferStatement` assumes \(\lvert n\rvert_F=1\), splitting data with `IsKPNormalizedIntegralSplitData`, a faithful \(\varepsilon\) and a character \(\tilde\chi\) of the centre of the cover that is genuine and trivial on the centre of the lifted maximal compact subgroup, with \(\chi(z)=\tilde\chi(s(z^n))\). It asserts the existence of the double coset functions `IsSphericalCosetFunction` at \(\mathrm{diag}(a)\) and at \(t(a)=s(\mathrm{diag}(a)^n)\) with values given by `kpDiagonalHalfModulus`, that those at the \(t(a)\) span the genuine spherical functions (`IsSphericalHeckeFunction`), that `sphericalConvolution` of genuine spherical functions is commutative, and that a linear map sending the function at \(\mathrm{diag}(a)\) to the one at \(t(a)\) for dominant \(a\) is a convolution-preserving bijection from the spherical functions of \(\mathrm{GL}_r(F)\) with central character \(\chi\) onto the genuine ones with central character \(\tilde\chi\). |
+| Kazhdan–Patterson 1986, §5, Proposition 5.1, printed p. 209 (PDF p. 49), and Corollary 5.4, printed p. 211 (PDF p. 51), with its proof on p. 213. | `KPHeckeIntegralStatement`, in the setting of `KPSphericalHeckeTransferStatement`. `KPHeckeIntegralIdentity` is the identity \(\Delta(\xi^n)\Phi(\xi^*,\tilde\varphi)=\Delta(\xi)\Phi(\xi,\varphi)\) for the orbital integrals `coverOrbitalIntegral` and `Langlands.TraceFormula.orbitalIntegral` over every regular right-invariant measure on the quotient by the centralizer, with \(\Delta\) = `kpWeylDiscriminantFactor` and \(\xi^*\) = `kpTwistedStarMap`. The statement asserts it for diagonal \(\xi\) with \(\xi^n\) regular semisimple, every spherical \(\varphi\) with central character \(\chi\) and its image under every linear map sending the double coset function at \(\mathrm{diag}(a)\) to the one at \(t(a)\) for every dominant \(a\) (Proposition 5.1), and, when \(n\) is prime to the least common multiple of the composite integers at most \(r\), for the unit elements at every \(\xi\) with \(\xi^n\) regular semisimple (Corollary 5.4). |
+| Flicker–Kazhdan 1986, §26, Definition and Theorem, printed pp. 95–96 (PDF pp. 43–44); Zou 2023, Proposition 3.6 ("Page 11 of 33") and Definition 3.7 ("Page 12 of 33"); Flicker 1996, Appendix, pp. 520–522. | `KPMetaplecticCorrespondenceStatement` fixes a character \(\omega\) of \(F^\times\) and a genuine character \(\tilde\omega\) of the centre of the cover with \(\tilde\omega(s(z^n))=\omega(z)\), where \(s(z^n)\) is `scalarPowerLift G n z`. It asserts that `IsKPCharacterLift` is a bijection between the irreducible essentially square-integrable representations of \(\mathrm{GL}_r(F)\) with central character \(\omega\), up to equivalence, and the irreducible genuine representations of the cover (objects of `KPGenuineSmoothRep`) that are essentially square-integrable modulo the centre and have central character \(\tilde\omega\), up to isomorphism. No condition relates \(n\) and \(r\): Flicker–Kazhdan prove their trace-formula results for \((n,N)=1\), \(N\) the least common multiple of the composite integers at most \(r\), and Flicker's Appendix explains how the transfer of unit elements is obtained in general. |
+| Zou 2023, Proposition 3.16 ("Page 17 of 33") and its proof ("Page 18 of 33"); Lemma 3.15, from Kaplan–Lapid–Zou Proposition 7.2. | `KPSegmentHeadCorrespondenceStatement`, in the setting of `KPSegmentEssentialSquareIntegrabilityStatement`. Let \(\pi\) satisfy `IsSegmentHead` for a segment of \(\mathrm{GL}\) with base \(\rho\) of rank \(R\) and length \(m\), let the central character \(\omega\) of \(\pi\) be trivial on \(\mu_n(F)\), and let \(s\) be the order of the restriction of the central character of \(\rho\) to \(\mu_n(F)\). Then a quasicuspidal genuine lift forces \(s=m\); for \(s=m\) every genuine essentially square-integrable lift is quasicuspidal; and for a cuspidal segment on the cover with start \(0\) and length \(m'\), \(m's=m\), whose base has rank \(sR\) and lifts to the segment head of length \(s\), the cosocle `IsKPSegmentHead` exists for every genuine \(\tilde\omega\) with \(\tilde\omega(s(z^n))=\omega(z)\), and every such cosocle lifts to \(\pi\). Conversely every genuine essentially square-integrable representation is isomorphic to such a cosocle. |
+| Zou 2023, Proposition 3.17 and Lemmas 3.18–3.19 ("Pages 18–19 of 33"); Flicker–Kazhdan 1986, Proposition 27, printed p. 98. | `KPTemperedClassificationStatement`: every product `IsKPInducedProduct` of genuine square-integrable representations is tempered; for \(r>0\) every genuine irreducible tempered representation is such a product; two products are isomorphic exactly when their central characters agree and their factors match up to a permutation of the blocks and weak equivalence (`IsKPWeaklyEquivalent`, twists by \(\chi\circ\det\) with \(\chi^n=1\)). |
+| Zou 2023, Proposition 3.20 and the remark after its proof ("Page 19 of 33"); Remark 3.2 ("Page 10 of 33"). | `KPTemperedCorrespondenceStatement`, with \(\omega\), \(\tilde\omega\) as in `KPMetaplecticCorrespondenceStatement`: every metic irreducible essentially tempered representation of \(\mathrm{GL}_r(F)\) with central character \(\omega\) (a product of essentially square-integrable representations whose central characters are trivial on \(\mu_n(F)\)) is the lift of a genuine irreducible essentially tempered representation with central character \(\tilde\omega\), unique up to isomorphism, and every such genuine representation lifts to some metic one. Uniqueness of the metic lift is not asserted, following Zou's remark. |
+| Flicker–Kazhdan 1986, §18, printed p. 81 (PDF p. 29), and §28, printed p. 104 (PDF p. 52). | `KPAdelicDiscreteSpectrum` defines, for an adelic cover over a number field and a homomorphism `σ` from the rational points, `kpSplitCentreLift` (the subgroup generated by the \(n\)-th powers of lifts of the positive real scalars), the quotient `KPAutomorphicQuotient`, right invariance of a measure on it (`IsKPQuotientRightInvariant`), the right regular representation `kpL2RightAction` on \(L^2\), its genuine part `kpGenuineL2`, `IsKPDiscreteAutomorphicRepresentation` (a closed irreducible invariant subspace of the genuine part) and `IsKPL2RightTranslationIsotypic`, the occurrence of a local representation along a homomorphism into the adelic cover. |
