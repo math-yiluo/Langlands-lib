@@ -64,7 +64,10 @@ open Classical in
 /-- For a compactly supported tensor whose retained factor at a unique
 finite place is elliptically supported, cutting this factor by lower
 characteristic coefficients singles out the selected rational restriction class. -/
-def CyclicInductionFactoredOrbitIsolationStatement : Prop :=
+def CyclicInductionFactoredOrbitIsolationStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] {m d : ℕ} (T : CommGroupScheme (Spec (CommRingCat.of L)))
+    (i : T.toGrp ⟶ GLₘ) [(characterRestrict i).range.FiniteIndex] : Prop :=
   ∀ (σ : L ≃ₐ[K] L), IsCyclicAlgebra σ d → 0 < m →
   ∀ (b : Module.Basis (Fin d) K L) (p : FinitePlace K) (w : FinitePlacesAbove L p)
     (hw : ∀ q, q = w) (S : Finset (Place K)), (Sum.inr p : Place K) ∈ S →

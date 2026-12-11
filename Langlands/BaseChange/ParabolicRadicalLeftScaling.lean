@@ -39,7 +39,10 @@ variable [MeasurableSpace (B.unipotentRadical F)] [BorelSpace (B.unipotentRadica
 
 /-- Haar measure on the radical is multiplied by the inverse determinant factor
 under upper-block left multiplication. This is the change of variables in IV.4. -/
-def ParabolicRadicalLeftScalingStatement : Prop :=
+def ParabolicRadicalLeftScalingStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {n : ℕ} (B : BlockShape n) [MeasurableSpace (B.unipotentRadical F)]
+    [BorelSpace (B.unipotentRadical F)] : Prop :=
   ∀ (ℓ : B.Levi F) (μ : Measure (B.unipotentRadical F)) [μ.IsHaarMeasure],
     μ.map (radicalLeftScale B ℓ) = (radicalLeftDeterminantAbs B ℓ)⁻¹ • μ
 

@@ -29,8 +29,10 @@ outside it, with `∫ a = 1` and `∫ ‖a‖ = 1`. Let `act : Y → X → Y` sa
 and let `𝒱` be a finite-dimensional space of complex functions on `Y` that contains
 `y ↦ s (act y x)` for all `s ∈ 𝒱` and `x ∈ X`, such that `x ↦ s (act y x)` is continuous.
 Then there is `b ∈ 𝒲` with `∫ b(x) s(act y x) dμ(x) = s(y)` for all `s ∈ 𝒱` and `y ∈ Y`. -/
-def CompactWeightFiniteIdentityStatement (μ : Measure X) (x₀ : X) (𝒲 : Submodule ℂ C(X, ℂ))
-    (act : Y → X → Y) (𝒱 : Submodule ℂ (Y → ℂ)) : Prop :=
+def CompactWeightFiniteIdentityStatement
+    {X : Type uX} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]
+    {Y : Type uY} (μ : Measure X) (x₀ : X) (𝒲 : Submodule ℂ C(X, ℂ)) (act : Y → X → Y)
+    (𝒱 : Submodule ℂ (Y → ℂ)) : Prop :=
   IsProbabilityMeasure μ →
   (∀ U ∈ 𝓝 x₀, ∃ a ∈ closure (𝒲 : Set C(X, ℂ)), (∀ x, a x ≠ 0 → x ∈ U) ∧
       (∫ x, a x ∂μ) = 1 ∧ (∫ x, ‖a x‖ ∂μ) = 1) →

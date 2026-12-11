@@ -42,7 +42,10 @@ set_option maxHeartbeats 1300000 in
 finitely many terms. If its total coefficient is nonzero and the test
 traces are constant on the Galois orbit, the same sums are obtained on
 the entire orbit with a common nonzero coefficient. -/
-def CyclicInductionFibreOrbitCoefficientsStatement : Prop :=
+def CyclicInductionFibreOrbitCoefficientsStatement
+    {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+    [CompactSpace (AdeleQuotient L)] {r : ℕ} (T : CuspidalOperatorRealization L r)
+    (P : CuspidalSpectralPresentation.{0, 0} T) (hP : HasIrreducibleAdmissibleComponents P) : Prop :=
   ∀ [Finite (L ≃ₐ[K] L)] (X : Type uX)
     (trace : ∀ {U : CuspidalOperatorRealization L r} (Q : CuspidalSpectralPresentation.{0, 0} U),
       HasIrreducibleAdmissibleComponents Q → X → ℂ),

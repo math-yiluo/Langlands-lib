@@ -385,6 +385,8 @@ private theorem weilEvaluation_torusPoint_action
 /-- Two Weil roots with the same restriction to the original maximal split torus
 are conjugate by precomposition with an induced torus action. -/
 def WeilRootFiberStatement : Prop :=
+  have := ‹Infinite k›;
+  have := ‹IsGalois k l›;
   IsConnectedReductive G → IsTorus Z.toGrp →
   ∀ (w : T.toGrp ⟶ H), IsSplitTorus T.toGrp →
     ∀ (j : Z.toGrp ⟶ G) (s : S ⟶ Z) (f : S ⟶ T),

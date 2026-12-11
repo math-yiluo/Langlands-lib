@@ -106,6 +106,8 @@ private theorem coverSupportMeasure_le_of_base (ell : RealCharacterDual F P → 
 exponent for a fixed weight. The exponent is uniform over compact
 kernel supports and compact sets of finite components of the base points. -/
 def CoverWeightedPointwiseConvolutionStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   ∀ (n : ℕ) (rho : GroupScheme.MatrixRepresentation G (Fin n)),
   0 < n → GroupScheme.IsClosedSubgroup rho →
   ∀ (ell : RealCharacterDual F P → ℝ), Continuous ell →

@@ -212,6 +212,7 @@ def rightEnvelopingEvaluation (a : G) (f : Test) : U →ₗ[ℂ] ℂ where
 /-- Evaluation at `a` on a conjugation-invariant germ satisfies the twisted
 trace relation with the twist `Ad(a)`. -/
 def HarishChandraRadialConjugationTraceStatement : Prop :=
+  have := ‹T2Space G›;
   ∀ (a : G) (f : Test), IsConjugationInvariantNear (f : G → ℂ) a →
     ∀ (Z : 𝔤ℂ) (u : U),
       rightEnvelopingEvaluation a f (ι Z * u) =

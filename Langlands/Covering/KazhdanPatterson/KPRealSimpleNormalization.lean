@@ -89,7 +89,9 @@ private theorem den_gammaReal_ne_zero_of_re_pos {z : ℂ} (hz : 0 < z.re) :
 
 /-- A flat real rank-one coefficient in lifted angle coordinates has a holomorphic normalized
 integral on the root strip. Odd parity requires cancellation of the two limiting amplitudes. -/
-def KPRealSimpleNormalizationStatement : Prop :=
+def KPRealSimpleNormalizationStatement
+    {K : Type u} [Field K] [NumberField K] {r : ℕ} {E : Type w} [Group E] [TopologicalSpace E]
+    [IsTopologicalGroup E] {p : E →* AdelicGL K r} : Prop :=
   ∀ (P : ArchimedeanPlaceModel K ℝ) (i : ℕ) (n : ℕ), 0 < n →
     ∀ (parity : Fin 2) (k x a : ℝ → E) (F : ℂ → E → ℂ) (g : E),
       Continuous k → k 0 = 1 → (∀ s t, k (s + t) = k s * k t) →
@@ -108,7 +110,9 @@ def KPRealSimpleNormalizationStatement : Prop :=
               ∫ y : ℝ, F u (k (Real.pi / 2) * x y * g)
 
 /-- The normalized simple integral, with its zero-parameter value in even parity. -/
-def KPRealSimpleNormalizationWithDivisorStatement : Prop :=
+def KPRealSimpleNormalizationWithDivisorStatement
+    {K : Type u} [Field K] [NumberField K] {r : ℕ} {E : Type w} [Group E] [TopologicalSpace E]
+    [IsTopologicalGroup E] {p : E →* AdelicGL K r} : Prop :=
   ∀ (P : ArchimedeanPlaceModel K ℝ) (i : ℕ) (n : ℕ), 0 < n →
     ∀ (parity : Fin 2) (k x a : ℝ → E) (F : ℂ → E → ℂ) (g : E),
       Continuous k → k 0 = 1 → (∀ s t, k (s + t) = k s * k t) →

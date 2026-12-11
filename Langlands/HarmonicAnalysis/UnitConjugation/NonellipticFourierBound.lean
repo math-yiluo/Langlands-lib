@@ -22,8 +22,11 @@ variable (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F]
 /-- The weighted bound for a regular nonelliptic orbit follows from the regular
 orbital bounds in smaller semisimple algebras. -/
 def NonellipticFourierBoundStatement
-    (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B)
-    (μ : AdditiveHaarMeasure A) (x : A) : Prop :=
+    (F : Type u) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    [CharZero F] {A : Type v} [Ring A] [Algebra F A] [FiniteDimensional F A] [IsSemisimpleRing A]
+    [TopologicalSpace A] [IsModuleTopology F A] [IsTopologicalRing A] [MeasurableSpace A]
+    [BorelSpace A] [MeasurableSpace Aˣ] [BorelSpace Aˣ] (ψ : UnitaryAdditiveCharacter F)
+    (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B) (μ : AdditiveHaarMeasure A) (x : A) : Prop :=
   RegularOrbitalBoundsBelow.{u,v} F (finrank F A) →
   x ∈ regularSet F A → ¬ IsEllipticElement x →
   ∀ [MeasurableSpace (LeftQuotient (conjugationCentralizer x))]

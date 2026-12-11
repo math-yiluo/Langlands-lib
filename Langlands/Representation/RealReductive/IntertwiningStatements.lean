@@ -212,7 +212,11 @@ every continuous representation `σ` of `M̃` on a finite-dimensional complex sp
 (`ParabolicPair.IntertwiningConvergence`), continue meromorphically
 (`ParabolicPair.IntertwiningMeromorphicContinuation`) and compose when the lengths add
 (`ParabolicPair.IntertwiningComposition`), with the Borel structure on `Gcov`. -/
-def RealIntertwiningStatements : Prop :=
+def RealIntertwiningStatements
+    {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸] [TopologicalSpace 𝔸]
+    [IsModuleTopology ℝ 𝔸] {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    (R : RealReductiveGroup 𝔸 G) {Gcov : Type u₁} [Group Gcov] [TopologicalSpace Gcov]
+    [IsTopologicalGroup Gcov] (p : Gcov →* G) : Prop :=
   letI : MeasurableSpace Gcov := borel Gcov
   haveI : BorelSpace Gcov := ⟨rfl⟩
   ∀ (P : ParabolicPair R) (E : Type u₂) [NormedAddCommGroup E] [NormedSpace ℂ E]

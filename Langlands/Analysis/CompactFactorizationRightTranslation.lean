@@ -20,7 +20,10 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2S
 
 /-- In exact product coordinates `P K`, normalized or unnormalized integration over `K`
 is right invariant on functions which transform by the modular character on the left. -/
-def CompactFactorizationRightTranslationStatement : Prop :=
+def CompactFactorizationRightTranslationStatement
+    {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    {P K : Subgroup G} [LocallyCompactSpace P] : Prop :=
   ∀ (e : P × K ≃ₜ G), (∀ z, e z = (z.1 : G) * (z.2 : G)) →
     IsClosed (P : Set G) → IsCompact (K : Set G) →
     ∀ (μ : Measure G) [IsHaarMeasure μ] [IsMulRightInvariant μ]

@@ -150,6 +150,8 @@ variable (k) in
 /-- The two fixed-vector properties for irreducible smooth representations at a compact open
 level over a characteristic-zero field. -/
 def FixedIrreducibleLevelHeckeStatement : Prop :=
+  have := ‹IsTopologicalGroup G›;
+  have := ‹CharZero k›;
   (∀ {V : Type v} [AddCommGroup V] [Module k V] (ρ : Representation k G V),
     IsSmooth ρ → Representation.IsIrreducible ρ → fixedVectors ρ K.subgroup ≠ ⊥ →
       IsSimpleModule ℋ (fixedVectors ρ K.subgroup)) ∧

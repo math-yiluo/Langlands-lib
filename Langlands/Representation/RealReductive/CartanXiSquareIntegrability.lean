@@ -132,6 +132,7 @@ variable {E : Type z} [NormedAddCommGroup E]
 negative on the nonzero closed Cartan chamber of `⁰G` is a square-integrable bound. -/
 def CartanXiBoundMemLpTwoStatement {n : ℕ} (α : Fin n → Module.Dual ℝ d.split)
     (μ : Measure R.zeroGroup) (f : R.zeroGroup → E) : Prop :=
+  have := ‹BorelSpace R.zeroGroup›;
   R.IsInnerType → μ.IsHaarMeasure →
   (∃ b : Module.Basis (Fin n) ℝ 𝔫,
     (∀ i, 0 < α i d.direction) ∧

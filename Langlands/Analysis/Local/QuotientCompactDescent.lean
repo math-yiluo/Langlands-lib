@@ -91,7 +91,19 @@ variable [T2Space G] [LocallyCompactSpace G] [SecondCountableTopology G]
 
 /-- A compactly supported weight transfers all compact quotient integrands whose
 support projects into a subset of the outer quotient on which the weight has average one. -/
-def QuotientCompactDescentStatement (hZH : Z ≤ H) : Prop :=
+def QuotientCompactDescentStatement
+    {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {Z H : Subgroup G}
+    [T2Space G] [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G]
+    [BorelSpace G] [MeasurableSpace Z] [BorelSpace Z] [MeasurableSpace H] [BorelSpace H]
+    [MeasurableSpace (Z.subgroupOf H)] [BorelSpace (Z.subgroupOf H)]
+    [MeasurableSpace (LeftQuotient Z)] [BorelSpace (LeftQuotient Z)]
+    [MeasurableSpace (LeftQuotient H)] [BorelSpace (LeftQuotient H)]
+    [MeasurableSpace (LeftQuotient (Z.subgroupOf H))] [BorelSpace (LeftQuotient (Z.subgroupOf H))]
+    {μG : Measure G} [IsFiniteMeasureOnCompacts μG] {μH : Measure H} [IsFiniteMeasureOnCompacts μH]
+    [μH.IsMulRightInvariant] {μZ : Measure Z} [μZ.IsMulRightInvariant]
+    [IsFiniteMeasureOnCompacts μZ] [μZ.IsOpenPosMeasure] {μZH : Measure (Z.subgroupOf H)}
+    [μZH.IsMulRightInvariant] [IsFiniteMeasureOnCompacts μZH] {νZ : Measure (LeftQuotient Z)}
+    {νH : Measure (LeftQuotient H)} {νZH : Measure (LeftQuotient (Z.subgroupOf H))} (hZH : Z ≤ H) : Prop :=
   IsClosed (Z : Set G) → IsClosed (H : Set G) →
   Measure.map (HaarModulus.VectorFiltration.subgroupOfContinuousMulEquiv hZH) μZH = μZ →
   IsCompatible Z μG μZ νZ → IsCompatible H μG μH νH →

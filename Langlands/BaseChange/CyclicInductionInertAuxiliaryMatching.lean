@@ -163,8 +163,10 @@ set_option backward.isDefEq.respectTransparency false in
 /-- In the completed tensor coordinates at an unramified inert place, there are compact
 matching cuspidal tests with regular elliptic support and a nonzero upper orbital integral. -/
 def CyclicInductionInertPlaceAuxiliaryMatchingStatement
-    (b : Module.Basis (Fin d) K L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary)
-    (σ : L ≃ₐ[K] L) (e₀ : L) : Prop :=
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    (p : Langlands.Global.FinitePlace K) [FiniteDimensional K L] {m d : ℕ}
+    (b : Module.Basis (Fin d) K L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary) (σ : L ≃ₐ[K] L)
+    (e₀ : L) : Prop :=
   let ι := algebraRestrictionEmbedding
     (show Module.Basis (Fin d) Fᵥ Dᵥ from b.baseChange Fᵥ) m
   ∀ (μG : Measure (GeneralLinear (m * d) Fᵥ)) [μG.IsHaarMeasure]

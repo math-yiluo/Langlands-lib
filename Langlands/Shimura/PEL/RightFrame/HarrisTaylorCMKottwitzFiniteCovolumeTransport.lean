@@ -71,6 +71,7 @@ private theorem finiteDiagonal_closedEmbedding [CompactSpace σ.realSlice] :
 /-- Counting-normalized finite quotient masses agree under transport of the
 finite adelic measure from a centralizer with compact real slice. -/
 abbrev FiniteCentralizerCovolumeTransportStatement : Prop :=
+  have := ‹Nontrivial A›;
   ∀ [CompactSpace σ.realSlice]
     (μ : Measure σ.FiniteAdelicPoints) (μ' : Measure τ.FiniteAdelicPoints),
     μ.map (e Af) = μ' →

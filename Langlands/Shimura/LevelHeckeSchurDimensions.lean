@@ -28,6 +28,9 @@ local notation "Q" => fixedVectors τ J.subgroup
 /-- Schur's dimension formula at compact open level `J` for a source with nonzero fixed
 vectors. Both representations are irreducible and admissible. -/
 def FixedVectorsHeckeHomDimensionStatement : Prop :=
+  have := ‹IsTopologicalGroup G›;
+  have := ‹IsAlgClosed k›;
+  have := ‹CharZero k›;
   IsAdmissible π → IsAdmissible τ → π.IsIrreducible → τ.IsIrreducible → P ≠ ⊥ →
     (Nonempty (π.Equiv τ) → Module.finrank k (P →ₗ[H] Q) = 1) ∧
     (¬ Nonempty (π.Equiv τ) → Module.finrank k (P →ₗ[H] Q) = 0)

@@ -49,7 +49,22 @@ variable (r : ParabolicRootPresentation p l a)
 Eisenstein series satisfies a monic polynomial equation for left translation
 in any lifted positive torus direction commuting with the target Levi. The
 roots form a fixed finite family of nonvanishing entire functions. -/
-def CoverStandardRegularConstantTermPolynomialStatement : Prop :=
+def CoverStandardRegularConstantTermPolynomialStatement
+    {F : Type u} [Field F] [NumberField F] {G P M U Q M' V : GroupScheme (Spec (CommRingCat.of F))}
+    {A : CommGroupScheme (Spec (CommRingCat.of F))} [IsAffineHom G.X.hom] [IsAffine G.X.left]
+    [LocallyOfFiniteType G.X.hom] [IsAffine P.X.left] [IsAffine Q.X.left] [IsAffine V.X.left]
+    {p : P ⟶ G} [IsClosedImmersion p.hom.hom.left] {iU : U ⟶ P} {l : M ⟶ P} {a : A.toGrp ⟶ M}
+    {q : Q ⟶ G} [IsClosedImmersion q.hom.hom.left] {iV : V ⟶ Q} {l' : M' ⟶ Q}
+    [IsClosedImmersion (iV ≫ q).hom.hom.left] {E : Type v} [Group E] [TopologicalSpace E]
+    [IsTopologicalGroup E] {π : E →* AdelicGroupPoints F G} {σ : rationalSubgroup F G →* E}
+    {jU : parabolicUnipotentImage F p iU →* E}
+    {jV : AdelicSubgroupPoints.adelicPoints F G (SubgroupFunctor.range (iV ≫ q)) →* E}
+    {K : Subgroup (AdelicGroupPoints F G)} {N d : ℕ} {rho : MatrixRepresentation G (Fin N)}
+    {hsmooth : SmoothOfRelativeDimension d G.X.hom}
+    {hcalc : AdelicDifferentialCommutator F G hsmooth} (r : ParabolicRootPresentation p l a)
+    [Mono r.data.i.hom.hom.left] [Fintype (relativeWeylGroup r.data.i)]
+    [Mono (CommGroupScheme.groupHom r.data.f).hom.hom.left] (hA : IsSplitTorus A.toGrp)
+    (hT : IsSplitTorus r.data.T.toGrp) (hK : IsIwasawaCompact p K) (φ : E → ℂ) : Prop :=
   have := ‹IsTopologicalGroup E›
   have := ‹IsAffineHom G.X.hom›
   IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →

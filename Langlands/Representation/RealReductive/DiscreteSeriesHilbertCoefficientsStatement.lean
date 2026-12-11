@@ -20,6 +20,7 @@ variable {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ �
 satisfies the discrete-series test precisely when it is unitary and all its
 Hilbert-space coefficients are square integrable. -/
 def DiscreteSeriesHilbertCoefficientsStatement : Prop :=
+  have := ‹BorelSpace R.zeroGroup›;
   R.zeroGroup = ⊤ →
   ∀ (μ : Measure G), μ.IsHaarMeasure →
     ∀ (π : HilbertRepresentation.{v, w} G), π.IsIrreducible →

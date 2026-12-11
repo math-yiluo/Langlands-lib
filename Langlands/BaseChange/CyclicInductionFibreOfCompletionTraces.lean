@@ -63,6 +63,14 @@ set_option maxRecDepth 4400 in
 Use the same lower conjugation in the pulled-back tests and in the measure on
 the prescribed group. The trace sums and selection then give the prescribed fibre. -/
 def CyclicInductionFibreOfCompletionTracesStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    [CharZero F] {E : Type v} [Field E] [ValuativeRel E] [TopologicalSpace E]
+    [IsNonarchimedeanLocalField E] [Algebra F E] [FiniteDimensional F E] [IsModuleTopology F E]
+    {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+    [CompactSpace (AdeleQuotient K)] [CompactSpace (AdeleQuotient L)] {r n d : ℕ}
+    (p : FinitePlace K) (w : FinitePlacesAbove L p) (hw : ∀ q : FinitePlacesAbove L p, q = w)
+    (φ : p.adicCompletion K ≃+* F) (ψ : p.adicCompletion K ⊗[K] L ≃+* E) (hn : n + 1 = (r + 1) * d)
+    (σ : L ≃ₐ[K] L) (σ₀ : E ≃ₐ[F] E) (κ : Fˣ →* Circle) (b : Module.Basis (Fin d) F E) (e₀ : E)
     {W : Type uW} [AddCommGroup W] [Module ℂ W] (τ : Representation ℂ H W) : Prop :=
   IsCyclicAlgebra σ d → IsCyclicAlgebra σ₀ d →
   ∀ (hφ : Continuous φ) (hφ' : Continuous φ.symm),

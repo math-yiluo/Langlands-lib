@@ -144,6 +144,7 @@ private theorem complexCoefficientPoint_mem_center (z : Subgroup.center G) :
 /-- A finite-dimensional algebraic coefficient irreducible over `ℂ` has a scalar
 character on the full real centre. -/
 def HarrisKottwitzCoefficientCentreStatement : Prop :=
+  have := ‹IsScalarTower E F A›;
   ∀ [FiniteDimensional L W], IsIrreducibleCoefficient D ρ →
     ∃ χ : Subgroup.center G →* ℂˣ, HasCentralCharacter σ (D.coefficientRepresentation ρ) χ
 

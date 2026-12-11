@@ -107,6 +107,7 @@ private theorem eq_angle_of_flat
 twice the initial value on the common quadratic real strip at an orthogonal
 base point. The first continuation must give the second amplitude on the slice. -/
 def KPRealQuadraticFlatSliceInverseStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots 2 K).Nonempty → (∀ a : A, a ^ 2 = 1) → IsCoveringMap p →
   ∀ (hij : j.val = i.val + 1) (k x a : ℝ → E),
     Continuous k → k 0 = 1 → (∀ s t, k (s + t) = k s * k t) →

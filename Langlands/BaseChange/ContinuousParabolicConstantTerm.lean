@@ -115,6 +115,9 @@ variable [LocallyCompactSpace (GeneralLinear n F)] [SigmaCompactSpace (GeneralLi
 orbital descent for continuous compact tests. The scalar from the ambient
 Haar product is independent of the test. -/
 def ContinuousParabolicOrbitalDescentStatement : Prop :=
+  have := ‹SecondCountableTopology (B.unipotentRadical F × K)›;
+  have := ‹SigmaCompactSpace (GeneralLinear n F)›;
+  have := ‹LocallyCompactSpace (GeneralLinear n F)›;
   ∀ (d : M), IsRegularSemisimple (B.leviEmbedding F d) →
     ∀ (hC : H[d] ≤ B.leviSubgroup F)
     [MeasurableSpace (LeftQuotient A[d])] [BorelSpace (LeftQuotient A[d])]

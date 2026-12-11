@@ -77,6 +77,7 @@ omit [Module.Finite ℚ A] in
 /-- The exact Harris conclusion follows from individual tests at one measure
 for its coefficient character. -/
 def HarrisKottwitzRealTestsReductionStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   letI : Module.Finite ℚ A := D.finite_rat
   (IsIrreducibleCoefficient D ρ →
     ∀ χ : Subgroup.center G →* ℂˣ, HasCentralCharacter σ (D.coefficientRepresentation ρ) χ →

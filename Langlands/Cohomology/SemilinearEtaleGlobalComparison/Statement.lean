@@ -148,6 +148,7 @@ def globalDerivedComparison [HasDerivedCategory.{wRep} SR] [HasDerivedCategory.{
 sections after restriction compute ordinary étale cohomology on a
 paracompact base. -/
 def SemilinearEtaleParacompactGlobalComparisonStatement : Prop :=
+  have := ‹IsTopologicalGroup G›;
   ParacompactSpace (underlyingSpaceFunctor.obj X₀) →
     haveI := ordinaryHasSheafify.{u, v, z, w} Y R
     haveI := ordinaryEnoughInjectives.{u, v, z, w} Y R

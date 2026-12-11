@@ -85,6 +85,11 @@ def SliceAverageFourierSupportStatement (ψ : UnitaryAdditiveCharacter F)
     (L : LinearMap.BilinForm F B) (hL : IsInvariantPairing L) (ν : AdditiveHaarMeasure B)
     (μ : Measure A) (μG : Measure Aˣ) [μG.IsHaarMeasure]
     (ρ : Measure Q) (h : SchwartzBruhat A) : Prop :=
+  have := ‹SecondCountableTopology B›;
+  have := ‹LocallyCompactSpace B›;
+  have := ‹SecondCountableTopology Aˣ›;
+  have := ‹TotallyDisconnectedSpace Aˣ›;
+  have := ‹LocallyCompactSpace Aˣ›;
   IsClosed (B : Set A) → ∀ hU : IsClopen U, IsClosed Ω →
   IsOpenMap (fun p : Aˣ × U => conjugationHomeomorph p.1 p.2.val.val) →
   (∀ (m : Bˣ) (y : B), y ∈ U → conjugationHomeomorph m y ∈ U) →

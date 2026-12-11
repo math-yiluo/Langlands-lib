@@ -308,6 +308,8 @@ open FourierRegularityReduction in
 saturation for a single algebra and fixed Fourier data. -/
 def InvariantFourierBoundForStatement (ψ : UnitaryAdditiveCharacter F)
     (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B) (μ : AdditiveHaarMeasure A) : Prop :=
+  have := ‹IsSemisimpleRing A›;
+  have := ‹CharZero F›;
   (∀ (D : Set A) (R : Distribution A), R ∈ regularOrbitals F D →
     HasWeightedDensity μ.measure wη (distributionFourier ψ hB.isSymm hB.nondegenerate μ R)) →
   ∀ (ω : Set A), IsCompact ω → ∀ T ∈ invariantSupportedIn ω,

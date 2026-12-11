@@ -75,7 +75,12 @@ set_option maxHeartbeats 3200000 in
 /-- The field fundamental lemma followed by a normalized constant term gives
 spherical matching for a cyclic algebra presented as a product of an unramified
 field. The intermediate Hecke homomorphism has the prescribed Satake evaluation. -/
-def CyclicInductionPadicCompositeSphericalMatchingStatement : Prop :=
+def CyclicInductionPadicCompositeSphericalMatchingStatement
+    {ℓ : ℕ} [Fact ℓ.Prime] (P : PadicField.{u} ℓ) (Q : PadicField.{v} ℓ)
+    [Algebra P.Carrier Q.Carrier] [IsScalarTower (Padic ℓ) P.Carrier Q.Carrier]
+    [FiniteDimensional P.Carrier Q.Carrier] [IsModuleTopology P.Carrier Q.Carrier] {E : Type w}
+    [CommRing E] [TopologicalSpace E] [IsTopologicalRing E] [Algebra P.Carrier E] (m p q r : ℕ)
+    (hn : r + 1 = (m + 1) * ((p + 1) * q)) [MeasurableSpace H] [BorelSpace H] : Prop :=
   CyclicInductionFundamentalLemmaStatement.{u, v} →
   ∀ (σ : E ≃ₐ[P.Carrier] E) (τ : Q.Carrier ≃ₐ[P.Carrier] Q.Carrier),
     IsCyclicAlgebra σ ((p + 1) * q) → IsCyclicAlgebra τ q →

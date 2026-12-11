@@ -165,8 +165,10 @@ set_option hygiene false in local notation "μH" => finiteWeilProductHaar K L (m
 /-- At an unramified unique place, the spherical induction map matches for the
 adelic transfer factor and the normalized measures on the actual local groups. -/
 def CyclicInductionInertSphericalTensorMatchingStatement
-    (σ : L ≃ₐ[K] L) (b : Module.Basis (Fin (l + 1)) K L) (e₀ : L)
-    (χ : HeckeCharacter K) (hχ : χ.IsUnitary) : Prop :=
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    (v : Langlands.Global.FinitePlace K) [FiniteDimensional K L] [IsGalois K L]
+    [IsCyclic (L ≃ₐ[K] L)] (w : FinitePlacesAbove L v) (hw : ∀ q, q = w) {l m : ℕ} (σ : L ≃ₐ[K] L)
+    (b : Module.Basis (Fin (l + 1)) K L) (e₀ : L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary) : Prop :=
   CyclicInductionFundamentalLemmaStatement.{u,u} →
   IsCyclicAlgebra σ (l + 1) → χ.HasNormKernel L → w.1.asIdeal.ramificationIdx (𝓞 K) = 1 →
   r + 1 < CompletionPadic.residuePrime v →

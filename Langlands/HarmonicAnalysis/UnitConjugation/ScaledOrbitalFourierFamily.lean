@@ -123,11 +123,16 @@ def normalizedDilatedOrbital (s : Fˣ) : Distribution A :=
 /-- Normalized regular orbital Fourier distributions along a compact scalar family
 have uniformly bounded coefficients on any fixed compact test region. -/
 def ScaledOrbitalFourierExpansionStatement
-    (μG : Measure Aˣ)
+    {F : Type u} [Field F] {A : Type v} [Ring A] [Algebra F A] [TopologicalSpace A]
+    [FiniteDimensional F A] [IsTopologicalRing A] [MeasurableSpace Aˣ] [BorelSpace Aˣ]
+    [ContinuousConstSMul F A] (x : A) [MeasurableSpace (LeftQuotient (conjugationCentralizer x))]
+    [BorelSpace (LeftQuotient (conjugationCentralizer x))]
+    (ν : Measure (LeftQuotient (conjugationCentralizer x))) (hconv : OrbitalIntegralConverges x ν)
+    [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F] [CharZero F]
+    [IsSemisimpleRing A] [IsModuleTopology F A] [MeasurableSpace A] [BorelSpace A] (μG : Measure Aˣ)
     (μH : Measure (conjugationCentralizer x)) [μH.IsMulRightInvariant]
-    (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A)
-    (hs : B.IsSymm) (hn : B.Nondegenerate) (μ : AdditiveHaarMeasure A)
-    (S : Set F) (K : Set A) : Prop :=
+    (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hs : B.IsSymm)
+    (hn : B.Nondegenerate) (μ : AdditiveHaarMeasure A) (S : Set F) (K : Set A) : Prop :=
   x ∈ regularSet F A → μG.IsHaarMeasure → μH.IsHaarMeasure →
   IsCompatible (conjugationCentralizer x) μG μH ν →
   IsCompact S → IsCompact K →

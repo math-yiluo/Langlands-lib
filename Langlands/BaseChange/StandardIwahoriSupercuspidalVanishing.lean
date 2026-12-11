@@ -26,6 +26,7 @@ local notation "S" => BlockShape.singletons (m + 2)
 /-- In rank at least two, a supercuspidal complex representation has
 zero fixed space under the standard Iwahori. -/
 def StandardIwahoriSupercuspidalVanishingStatement (ρ : Representation ℂ G V) : Prop :=
+  have := ‹IsNonarchimedeanLocalField F›;
   IsSupercuspidal ρ → fixedVectors ρ (J0 F (blkOf S)) = ⊥
 
 set_option maxHeartbeats 850000 in

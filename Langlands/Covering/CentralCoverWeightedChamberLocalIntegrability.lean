@@ -98,6 +98,8 @@ private theorem measurable_coverChamberDensity (ell : RealCharacterDual F P → 
 representative of finite weighted square integral pulls back to a locally
 integrable function for the Haar measure used in covering convolution. -/
 def CoverWeightedChamberLocalIntegrabilityStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   ∀ (ell : RealCharacterDual F P → ℝ), Continuous ell →
   ∀ (S : Set (RealCharacterDual F P)), IsOpen S →
   (∀ a : A, ∃ r : rationalSubgroup F G, hK.height (r.val * a) ∈ S) →

@@ -135,6 +135,7 @@ local notation "hΓ" => adelicUnitaryDeterminant_trivial_positiveRational F n χ
 /-- The actual determinant weight admits the quotient function and multiplier used in
 the trace comparison and is trivial on the adelic radicals used in the cuspidal expansion. -/
 def GeneralLinearDeterminantTraceWeightStatement : Prop :=
+  have := ‹(characterRestrict i).range.FiniteIndex›;
   (∀ g ∈ Γ, ω g = 1) ∧ (∀ (P : ProperRationalParabolic G) (a : U P), ω (a : A) = 1) ∧
     ∃ (ωQ : Q → ℂ) (M : Lp ℂ 2 μQ →L[ℂ] Lp ℂ 2 μQ),
       (∀ g : A, ωQ (LeftCosetSpace.mk Γ g) = (ω g : ℂ)) ∧

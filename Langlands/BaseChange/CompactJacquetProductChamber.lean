@@ -36,7 +36,15 @@ attribute [local instance] LocalFieldTopology.t2Space LocalFieldTopology.general
 
 /-- Block chamber identities for all tests extend to the product chamber identity
 for arbitrary Levi tests, with integrability on both product regions. -/
-def CompactJacquetProductChamberStatement : Prop :=
+def CompactJacquetProductChamberStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {n : ℕ} (B : BlockShape n) (S : BlockRefinement B) (κ : Fˣ →* Circle) (hκ : Continuous κ)
+    [∀ i : Fin B.length, MeasurableSpace (GeneralLinear (B.size i) F)]
+    [∀ i : Fin B.length, BorelSpace (GeneralLinear (B.size i) F)]
+    [∀ i, MeasurableSpace ((S i).Levi F)]
+    (μ : ∀ i : Fin B.length, Measure (GeneralLinear (B.size i) F)) (ν : ∀ i, Measure ((S i).Levi F))
+    [∀ i, SigmaFinite (μ i)] [∀ i, SigmaFinite (ν i)]
+    (Θ : ∀ i : Fin B.length, GeneralLinear (B.size i) F → ℂ) (Ξ : ∀ i, (S i).Levi F → ℂ) : Prop :=
   (∀ (i : Fin B.length) (g : SchwartzBruhat (GeneralLinear (B.size i) F)),
     let L (x : GeneralLinear (B.size i) F) := g x * Θ i x
     let R (m : (S i).Levi F) := kappaParabolicConstantTerm F (S i) κ hκ g m * Ξ i m

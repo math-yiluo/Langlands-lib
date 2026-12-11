@@ -30,7 +30,15 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
 transfer-compatible selecting test can be replaced by a regularly
 supported matching pair which keeps the selecting values above one
 regular lower conjugacy class. -/
-def CyclicInductionDistinguishedRegularTransferStatement : Prop :=
+def CyclicInductionDistinguishedRegularTransferStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    [CharZero F] {E : Type v} [Field E] [Algebra F E] [FiniteDimensional F E] [TopologicalSpace E]
+    [IsTopologicalRing E] [IsModuleTopology F E] {Fp : Type uK} [Field Fp] [TopologicalSpace Fp]
+    [IsTopologicalRing Fp] {A : Type uK} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
+    {m d : ℕ} [MeasurableSpace (GeneralLinear (m * d) F)] [BorelSpace (GeneralLinear (m * d) F)]
+    [MeasurableSpace (GeneralLinear m E)] [BorelSpace (GeneralLinear m E)]
+    [MeasurableSpace (GeneralLinear (m * d) Fp)] [BorelSpace (GeneralLinear (m * d) Fp)]
+    [MeasurableSpace (GeneralLinear m A)] [BorelSpace (GeneralLinear m A)] : Prop :=
   ∀ (σ : E ≃ₐ[F] E), IsCyclicAlgebra σ d →
     ∀ (κ : Fˣ →* Circle), κ.ker = LocalClassField.normSubgroup F E →
     ∀ (b : Module.Basis (Fin d) F E) (e₀ : E), e₀ ≠ 0 →

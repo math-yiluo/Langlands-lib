@@ -255,6 +255,7 @@ omit [FiniteDimensional L W] in
 /-- The norm-one centre is compact, and every irreducible coefficient
 character is continuous and unitary on this subgroup. -/
 def HarrisKottwitzCentreNormalizationStatement : Prop :=
+  have := ‹IsScalarTower E F A›;
   CompactSpace Z₁ ∧
     (∀ [FiniteDimensional L W], IsIrreducibleCoefficient D ρ →
       ∀ (χ : Subgroup.center G →* ℂˣ), HasCentralCharacter σ (D.coefficientRepresentation ρ) χ →

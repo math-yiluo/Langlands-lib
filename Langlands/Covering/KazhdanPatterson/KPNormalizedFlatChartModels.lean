@@ -74,6 +74,7 @@ include hOpen hπ hA hσ
 /-- In a lifted archimedean chart, the untwisted normalized flat values on a
 compact subset of the strip have a smooth model valued in continuous functions. -/
 def KPNormalizedFlatChartModelsStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (w : Equiv.Perm (Fin r)) {f : E → ℂ} (_hf : f ∈ S ω₀)
     {s : Set M} (_hs : IsOpen s) (_hs1 : (1 : M) ∈ s) (_hsu : s ⊆ matrixUnitDomain K r)
     {lift : M → E} (_hLift : ContinuousOn lift s) (_hLift1 : lift 1 = 1)

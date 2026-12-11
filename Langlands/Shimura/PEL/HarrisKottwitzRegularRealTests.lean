@@ -43,6 +43,7 @@ pseudo-coefficients `f i` with `HasRegularStableOrbitalValues`, whose average ha
 `HasRegularStableOrbitalValues` and the trace `ep(P) / (m · componentCount σ)` on every
 irreducible admissible `P` with central character `χ⁻¹`. -/
 def HarrisKottwitzRegularRealTestsStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   letI : Module.Finite ℚ A := D.finite_rat
   IsIrreducibleCoefficient D ρ →
   Finite (ConnectedComponents (adjointQuotient σ)) ∧ 0 < componentCount σ ∧

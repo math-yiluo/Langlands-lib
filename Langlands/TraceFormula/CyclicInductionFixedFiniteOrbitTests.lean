@@ -66,7 +66,15 @@ set_option maxHeartbeats 4200000 in
 upper test. The traces on the inducing orbit are positive real multiples of a
 common nonzero scalar, and both tests have vanishing constant terms at the
 supercuspidal place. -/
-def CyclicInductionFixedFiniteOrbitTestsStatement : Prop :=
+def CyclicInductionFixedFiniteOrbitTestsStatement
+    {F E : Type u} [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] [CompactSpace (AdeleQuotient E)] {l m : ℕ}
+    (σ : E ≃ₐ[F] E) (b : Module.Basis (Fin (l + 1)) F E) (χ : HeckeCharacter F) (hχ : χ.IsUnitary)
+    (e₀ : E) {v₀ : FinitePlace F} (w₀ : FinitePlacesAbove E v₀)
+    (T : CuspidalOperatorRealization E m) (P₀ : CuspidalSpectralPresentation.{u,w} T)
+    (R : Fin (l + 1) → CuspidalOperatorRealization E m)
+    (P : ∀ j, CuspidalSpectralPresentation.{u,w} (R j))
+    (hIA : ∀ j, HasIrreducibleAdmissibleComponents (P j)) (p : FinitePlace F) : Prop :=
   CyclicInductionSupercuspidalCuspFormMatchingStatement.{u,u,u} →
   CyclicInductionGenericUnitaryNonvanishingLiftStatement.{u,u,u,u} →
   (l + 1).Prime → IsCyclicAlgebra σ (l + 1) → χ.HasNormKernel E →

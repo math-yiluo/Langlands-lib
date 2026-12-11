@@ -50,8 +50,9 @@ private theorem commute_realLift (hp : IsCoveringMap p) (e : E)
 /-- In the lifted adelic real chart, replacing the representative by the opposite
 quarter-turn shifts the rotation factor by `-π`, with the same upper root and
 positive coroot factors. -/
-def KPRealOppositeAngleChartStatement (P : ArchimedeanPlaceModel K ℝ)
-    (i j : Fin r) : Prop :=
+def KPRealOppositeAngleChartStatement
+    {K : Type u} [Field K] [NumberField K] {r : ℕ} {E : Type w} [Group E] [TopologicalSpace E]
+    [IsTopologicalGroup E] {p : E →* AdelicGL K r} (P : ArchimedeanPlaceModel K ℝ) (i j : Fin r) : Prop :=
   IsCoveringMap p → ∀ (hij : j.val = i.val + 1) (k x a : ℝ → E),
     k 0 = 1 → (∀ s t, k (s + t) = k s * k t) →
     p (k π) = P.inclusion r (blockRotation r i π) →

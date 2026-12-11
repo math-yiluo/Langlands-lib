@@ -72,6 +72,7 @@ private theorem coverEnvelopingValue_congr_restriction
 /-- Fixed-level smooth parabolic functions with a common ambient cofinite central annihilator
 restrict to rational-invariant moderate-growth functions with one cofinite Levi annihilator. -/
 def CoverParabolicLeviRestrictionStatement : Prop :=
+  have := ‹IsAffine U.X.left›;
   have := ‹IsTopologicalGroup E›
   have := hπ
   have := hjU

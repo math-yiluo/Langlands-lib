@@ -58,6 +58,9 @@ square root of the absolute discriminant. -/
 def HarrisShelstadRankOneQuotientNormalizationStatement (μG : Measure (U r)) [μG.IsHaarMeasure]
     (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant] [μH.Regular] (ν : Measure Q)
     (hc : IsClosed (rankOneOrbit r p)) : Prop :=
+  have := bQ;
+  have := bM;
+  have := bU;
   ∀ (_ : 0 < ρ) (_ : s ≠ 0)
     (_ : (rankOneUnitaryExp r).HasExponentialDensity μG
       (rankOneRealTraceForm.restrict (rankOneUnitaryLie r)) 1)

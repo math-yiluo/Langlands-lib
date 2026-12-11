@@ -78,7 +78,11 @@ variable {E : Type v} [Field E] [ValuativeRel E] [TopologicalSpace E]
 A split diagonalization with increasing block valuations supplies the cofinal
 Iwahori contractions. The local values may be taken at an ambient conjugate
 and at its Levi representative. -/
-def KappaJacquetSlopeCharacterStatement (ρ : Representation ℂ (GeneralLinear (n + 1) F) V)
+def KappaJacquetSlopeCharacterStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {V : Type uV} [AddCommGroup V] [Module ℂ V] {E : Type v} [Field E] [ValuativeRel E]
+    [TopologicalSpace E] [IsNonarchimedeanLocalField E] {n : ℕ} (B : BlockShape (n + 1))
+    [LocallyCompactSpace (B.Levi F)] (ρ : Representation ℂ (GeneralLinear (n + 1) F) V)
     (κ : Fˣ →* Circle) (φ : F →+* E) : Prop :=
   IsClosedEmbedding φ →
   ∀ (_hκ : Continuous κ) (hρ : IsAdmissible ρ) (A : Module.End ℂ V)

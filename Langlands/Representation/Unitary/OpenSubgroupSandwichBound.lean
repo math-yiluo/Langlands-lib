@@ -64,6 +64,7 @@ private theorem integratedCompactSupportAction_apply_eq_coset_sum (hH : IsOpen (
 /-- A bound for fixed compact smoothings on an open subgroup of index at most two
 gives the same bound on the ambient group for families lying in the subgroup. -/
 def OpenSubgroupSandwichBoundStatement [μ.IsMulRightInvariant] : Prop :=
+  have := topGroup;
   ∀ (hH : IsOpen (H : Set G)),
     letI : IsFiniteMeasureOnCompacts (ν) := IsFiniteMeasureOnCompacts.comap' μ
       continuous_subtype_val hH.isOpenEmbedding_subtypeVal.measurableEmbedding

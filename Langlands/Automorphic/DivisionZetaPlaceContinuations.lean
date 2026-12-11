@@ -35,6 +35,9 @@ private local instance algebraBorel : MeasurableSpace B := placeBorel p
 fixed test and coefficient of a finite-place irreducible admissible model has direct and dual
 rational continuations for the prescribed additive Haar measure. -/
 def DivisionZetaPlaceContinuationsStatement : Prop :=
+  have := ‹IsSimpleRing A›;
+  have := ‹Algebra.IsCentral F A›;
+  have := ‹FiniteDimensional F A›;
   NonsplitAbsolutelyCuspidalZetaDataStatement → IdempotentInductionZetaDataStatement →
   ∀ (ψ : UnitaryAdditiveCharacter K) (μ : Measure B), IsPlaceAddHaarMeasure p μ →
   ∀ (V : Type) [AddCommGroup V] [Module ℂ V] (π : Representation ℂ Bˣ V),

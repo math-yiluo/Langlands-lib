@@ -75,6 +75,16 @@ slice when the ambient distribution has a locally integrable density. -/
 def SliceWeightedDensityStatement (U : Set B)
     (μ : Measure A) (μG : Measure Aˣ) [IsFiniteMeasureOnCompacts μG]
     (ν : Measure B) (θ : A → ℂ) : Prop :=
+  have := ‹BorelSpace (Subalgebra.centralizer F (Set.singleton S))›;
+  have := ‹IsModuleTopology F (Subalgebra.centralizer F (Set.singleton S))›;
+  have := ‹BorelSpace Aˣ›;
+  have := ‹SecondCountableTopology Aˣ›;
+  have := ‹TotallyDisconnectedSpace Aˣ›;
+  have := ‹LocallyCompactSpace Aˣ›;
+  have := ‹LocallyCompactSpace A›;
+  have := ‹SecondCountableTopology A›;
+  have := ‹TotallyDisconnectedSpace A›;
+  have := ‹IsModuleTopology F A›;
   ∀ hU : IsClopen U, IsOpen (conjugationSaturation (Subtype.val '' U : Set A)) →
   IsCompl (B).toSubmodule W →
   (∀ y ∈ U, Injective (sliceIntertwiner y y)) →

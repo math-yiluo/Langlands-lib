@@ -182,6 +182,7 @@ theorem hasStableOrbitalValues_of_unitDensity {f : G → ℂ}
 /-- The stable orbital formula at unit density implies the full stable
 orbital formula, for every ambient measure and function. -/
 def HarrisKottwitzUnitDensityReductionStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   ∀ (ν : Measure G₁) (f : G → ℂ),
     HasStableOrbitalValuesAtUnitDensity D C ρ ν f → HasStableOrbitalValues D C ρ ν f
 

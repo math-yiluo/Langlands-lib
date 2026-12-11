@@ -121,7 +121,10 @@ def ConjugationSliceMeasureStatement
 
 /-- The unit coordinates in the conjugation chart can be confined to a
 prescribed neighborhood of the identity. -/
-def ConjugationSliceMeasureWithinStatement : Prop :=
+def ConjugationSliceMeasureWithinStatement
+    (F : Type u) [NontriviallyNormedField F] [ProperSpace F] (A : Type v) [NormedRing A]
+    [NormedAlgebra F A] [FiniteDimensional F A] [IsUltrametricDist A] [MeasurableSpace A]
+    [BorelSpace A] : Prop :=
   ∀ (C : Submodule F A) (x : C) (U : Set C), U ∈ 𝓝 x →
     ∀ N : Set A, N ∈ 𝓝 (1 : A) →
     LinearMap.range (adjointEndomorphism F (x : A)) ⊔ C = ⊤ →

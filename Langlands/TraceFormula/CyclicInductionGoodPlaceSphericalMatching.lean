@@ -192,7 +192,11 @@ private theorem sphericalMatching_inert
 
 /-- At an unramified good place of a prime degree cyclic extension, the matching
 and Satake identities hold in either decomposition type. -/
-def CyclicInductionGoodPlaceSphericalMatchingStatement : Prop :=
+def CyclicInductionGoodPlaceSphericalMatchingStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)]
+    (v : Langlands.Global.FinitePlace K) {l m : ℕ} (σ : L ≃ₐ[K] L)
+    (b : Module.Basis (Fin (l + 1)) K L) (e₀ : L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary) : Prop :=
   CyclicInductionFundamentalLemmaStatement.{u,u} →
   (l + 1).Prime → IsCyclicAlgebra σ (l + 1) → χ.HasNormKernel L →
   r + 1 < CompletionPadic.residuePrime v →
@@ -219,7 +223,10 @@ theorem cyclicInductionGoodPlaceSphericalMatching :
 /-- A finite level containing prescribed base and upper places can be chosen
 so that spherical test matching and its Satake evaluation hold everywhere
 outside the base level. -/
-def CyclicInductionCofiniteSphericalMatchingStatement : Prop :=
+def CyclicInductionCofiniteSphericalMatchingStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] [IsGalois K L] [IsCyclic (L ≃ₐ[K] L)] {l m : ℕ} (σ : L ≃ₐ[K] L)
+    (b : Module.Basis (Fin (l + 1)) K L) (e₀ : L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary) : Prop :=
   CyclicInductionFundamentalLemmaStatement.{u,u} →
   (l + 1).Prime → IsCyclicAlgebra σ (l + 1) → χ.HasNormKernel L →
   e₀ ≠ 0 → σ e₀ = (-1) ^ ((m + 1) * ((l + 1) - 1)) * e₀ →

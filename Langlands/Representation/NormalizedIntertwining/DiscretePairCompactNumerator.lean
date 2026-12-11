@@ -174,6 +174,8 @@ set_option backward.isDefEq.respectTransparency.types false in
 /-- Multiplication by the evaluated cut polynomial makes the standard compact
 operator polynomial on every region where the integral has full domain. -/
 def DiscretePairCompactNumeratorStatement : Prop :=
+  have := ‹μF.IsAddHaarMeasure›;
+  have := ‹BorelSpace F.Carrier›;
   ∀ (π : Blocks.{uF, max uF uV} T B) (hB : B.length = 2)
     (Δ : Fin B.length → Segment.{max uF uV, uF} T)
     (hΔ : ∀ i, (Δ i).degree = B.size i),

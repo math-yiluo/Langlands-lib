@@ -38,7 +38,12 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
   (ν : Measure (LeftQuotient H))
 
 /-- Weil's formula on a measurable product with an injective quotient section. -/
-def QuotientLocalProductVolumeStatement : Prop :=
+def QuotientLocalProductVolumeStatement
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
+    (H : Subgroup G) [MeasurableSpace H] [BorelSpace H] [MeasurableSpace (LeftQuotient H)]
+    [BorelSpace (LeftQuotient H)] (μG : Measure G) [IsFiniteMeasureOnCompacts μG] (μH : Measure H)
+    [μH.IsMulRightInvariant] [IsFiniteMeasureOnCompacts μH] (ν : Measure (LeftQuotient H)) : Prop :=
   IsClosed (H : Set G) → IsCompatible H μG μH ν →
   ∀ (A : Set H) (S : Set G), InjOn (leftQuotientMap H) S →
     MeasurableSet A → MeasurableSet (quotientLocalProduct H A S) →

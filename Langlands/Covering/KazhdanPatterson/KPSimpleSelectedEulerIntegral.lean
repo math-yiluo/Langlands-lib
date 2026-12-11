@@ -50,6 +50,8 @@ variable [∀ v : KTheory.NumberFieldPlace K, TopologicalSpace (D.localCocycle v
 /-- On the right half-plane the integrand is integrable. The Euler-normalized
 right limit is the sum of the rectangle boundary values weighted by their masses. -/
 def KPSimpleSelectedEulerIntegralStatement {σ : RationalGL K r →* E} : Prop :=
+  have := ‹∀ v, (ν v).IsAddHaarMeasure›;
+  have := ‹∀ v : KTheory.NumberFieldPlace K, IsTopologicalGroup (D.localCocycle v).Extension›;
   letI := D.adelicTopology
   ∀ (U : UnipotentLiftFamily p σ), (∀ γ, p (σ γ) = AdelicGL.rational K r γ) →
     (∀ a : A, a ^ n = 1) → i.val + 1 = j.val →

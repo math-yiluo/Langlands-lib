@@ -45,7 +45,9 @@ private theorem matrix_charpoly_conj (ρ : G →* (V → Matrix N N ℂ)) (x y :
 parameter, nearby slice parameters distinguish conjugacy classes. A function
 depending only on those parameters is conjugation invariant among points of
 the chart over a sufficiently small product neighborhood. -/
-def MatrixConjugationChartProfilesStatement : Prop :=
+def MatrixConjugationChartProfilesStatement
+    {G O S V N : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace O] [TopologicalSpace S]
+    [Fintype V] [Fintype N] [DecidableEq N] : Prop :=
   ∀ (ρ : G →* (V → Matrix N N ℂ)), Injective ρ →
     ∀ (e : OpenPartialHomeomorph (O × S) G) (a : O → G) (b : S → G)
       (c : V → N → S → ℂ) (z : S),

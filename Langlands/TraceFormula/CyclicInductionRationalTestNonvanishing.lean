@@ -56,7 +56,13 @@ set_option maxHeartbeats 4500000 in
 /-- The nonzero local orbital integrals of the selecting tensor and
 positivity of its infinite factors give a nonzero rational geometric
 term in the ordinary simple trace expansion. -/
-def CyclicInductionRationalTestNonvanishingStatement : Prop :=
+def CyclicInductionRationalTestNonvanishingStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] {m d : ℕ} (b : Module.Basis (Fin d) K L)
+    (TH : CommGroupScheme (Spec (CommRingCat.of L))) (iH : TH.toGrp ⟶ GLₘ)
+    (hiH : Function.Injective (characterRestrict iH)) [(characterRestrict iH).range.FiniteIndex]
+    (IH : Type u) [Fintype IH] (eH : TH.toGrp ≅ splitTorus (Spec (CommRingCat.of L)) IH)
+    (hcH : IsCentral iH) [(Measure.haar : Measure H).IsMulRightInvariant] : Prop :=
   ∀ (S : Finset (Place K)), (∀ v : InfinitePlace K, (Sum.inl v : Place K) ∈ S) →
   ∀ (μloc : ∀ i : Place K, Measure M[i]), (∀ i ∈ S, (μloc i).IsHaarMeasure) →
   ∀ (x : GeneralLinear m L) (w : FinitePlace L),

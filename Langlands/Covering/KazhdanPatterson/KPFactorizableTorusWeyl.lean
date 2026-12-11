@@ -141,6 +141,7 @@ private theorem rationalWeylLift_mem_normalizer_torus
 /-- The rational Weyl conjugate of a factorizable torus subgroup is again the
 restricted product of a local maximal abelian family. -/
 def KPFactorizableTorusWeylStatement (rationalLift : RationalGL K r →* D.cocycle.Extension) : Prop :=
+  have := ‹NeZero n›;
   ∀ (w : Equiv.Perm (Fin r)) (H : ∀ q : V, Subgroup (D.localCocycle q).Extension),
     IsKPLocalMaximalAbelianFamily D H →
       ∃ H' : ∀ q : V, Subgroup (D.localCocycle q).Extension,

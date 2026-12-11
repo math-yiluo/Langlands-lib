@@ -85,6 +85,8 @@ fixed-point traces of the Frobenius-twisted correspondences of a Hecke element e
 the signed orbital sum over elliptic Kottwitz triple classes with the Hasse-kernel
 multiplicity of the full moduli scheme. -/
 def HarrisKottwitzPointCountStatement : Prop :=
+  have := ‹Module.Finite Kcoeff Vcoeff›;
+  have := ‹IsCMField F₀›;
   ∀ (hD : D.IsDivision),
   Representation.IsIrreducible (LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp
     (ρ.act (AlgebraicClosure Kcoeff))) →

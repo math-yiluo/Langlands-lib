@@ -162,6 +162,9 @@ def SubgroupDensityRecoveryStatement [T2Space K] [LocallyCompactSpace K]
     [TotallyDisconnectedSpace K] [SecondCountableTopology K] (ν : Measure K)
     [IsFiniteMeasureOnCompacts ν] [ν.IsOpenPosMeasure] [SigmaFinite ν] (ρ : Measure S)
     [ρ.IsAddHaarMeasure] (D : Distribution K) : Prop :=
+  have := ‹BorelSpace (adjointFixedAlgebra α)›;
+  have := ‹SecondCountableTopology R›;
+  have := ‹TotallyDisconnectedSpace R›;
   ∀ hK : IsOpen (K : Set Rˣ),
   ∀ (P : SchwartzBruhat (K × UK) →ₗ[ℂ] SchwartzBruhat K) (T : Distribution UK)
     (T₀ : Distribution S) (C W : Set S),

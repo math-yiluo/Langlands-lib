@@ -105,6 +105,10 @@ outside all central translates of nilpotents. -/
 def EllipticFourierBoundOffCenterStatement
     (ψ : UnitaryAdditiveCharacter F) (B : LinearMap.BilinForm F A) (hB : IsInvariantPairing B)
     (μ : AdditiveHaarMeasure A) (x : A) : Prop :=
+  have := ‹BorelSpace (Aˣ ⧸ Subgroup.center Aˣ)›;
+  have := ‹MeasurableSpace (Aˣ ⧸ Subgroup.center Aˣ)›;
+  have := ‹IsSemisimpleRing A›;
+  have := ‹CharZero F›;
   RegularOrbitalBoundsBelow.{u, v} F (finrank F A) →
   x ∈ regularSet F A → IsEllipticElement x →
   ∀ [MeasurableSpace (LeftQuotient (conjugationCentralizer x))]

@@ -21,7 +21,13 @@ variable {X Y : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
 
 /-- If a density pulls back through the test pushforward to a locally integrable
 density, the latter agrees almost everywhere with the ordinary composition. -/
-def VolumeDensityComparisonStatement (θ : Y → ℂ) (σ : X → ℂ) : Prop :=
+def VolumeDensityComparisonStatement
+    {X Y : Type*} [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]
+    [TotallyDisconnectedSpace X] [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]
+    [TopologicalSpace Y] [T2Space Y] [LocallyCompactSpace Y] [TotallyDisconnectedSpace Y]
+    [SecondCountableTopology Y] [MeasurableSpace Y] [BorelSpace Y] (μ : Measure X)
+    [IsFiniteMeasureOnCompacts μ] (ν : Measure Y) [IsFiniteMeasureOnCompacts ν] [ν.IsOpenPosMeasure]
+    (p : X → Y) (P : SchwartzBruhat X →ₗ[ℂ] SchwartzBruhat Y) (θ : Y → ℂ) (σ : X → ℂ) : Prop :=
   Continuous p → SchwartzBruhat.IsTestPushforward μ ν p P →
   LocallyIntegrable θ ν → LocallyIntegrable σ μ →
   (∀ a : SchwartzBruhat X,

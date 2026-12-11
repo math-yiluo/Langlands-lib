@@ -505,6 +505,10 @@ conjugation by the units of `S` lying in `K`, and agreeing with `T` on tests sup
 `C`. -/
 def SubgroupSemisimpleDescentStatement (μ : Measure Rˣ) [IsFiniteMeasureOnCompacts μ]
     (ν : Measure S) (D : Distribution K) : Prop :=
+  have := ‹TotallyDisconnectedSpace R›;
+  have := ‹LocallyCompactSpace R›;
+  have := ‹SecondCountableTopology R›;
+  have := ‹IsUltrametricDist R›;
   have := ‹IsUltrametricDist F›;
   have := ‹BorelSpace (adjointFixedAlgebra α)›;
   have := ‹BorelSpace Rˣ›;

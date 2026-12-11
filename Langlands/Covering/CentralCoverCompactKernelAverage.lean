@@ -216,7 +216,13 @@ theorem coverRightConvolution_rightCompactKernelAverage (a : C(B, ℂ)) {h f : E
     _ = _ := by simp only [coverRightConvolution, shifted, integral_const_mul]
 
 /-- Left and right compact averages preserve the covering test functions. -/
-def CoverCompactKernelAverageStatement : Prop :=
+def CoverCompactKernelAverageStatement
+    {F : Type u} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom] {E : Type v} [Group E] [TopologicalSpace E]
+    [IsTopologicalGroup E] {π : E →* AdelicGroupPoints F G} (hπ : IsFiniteCentralCovering π)
+    (B : Subgroup E) [CompactSpace B] [MeasurableSpace B] [BorelSpace B] (measure : Measure B)
+    [IsFiniteMeasure measure] {d : ℕ} (hsmooth : SmoothOfRelativeDimension d G.X.hom)
+    (hcalc : AdelicDifferentialCommutator F G hsmooth) : Prop :=
   have := hπ
   have := hsmooth
   have := hcalc

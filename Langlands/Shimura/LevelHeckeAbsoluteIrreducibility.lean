@@ -234,7 +234,10 @@ theorem isIrreducible_baseChange_of_absolute (hadm : IsAdmissible ρ)
 
 /-- Absolute irreducibility gives the full endomorphism algebra on nonzero fixed vectors and
 irreducibility of the representation over any coefficient field extension. -/
-def LevelHeckeAbsoluteIrreducibilityStatement : Prop :=
+def LevelHeckeAbsoluteIrreducibilityStatement
+    {k G V : Type*} [Field k] [CharZero k] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [AddCommGroup V] [Module k V] (K : CompactOpenLevel G) (ρ : Representation k G V) (M : Type*)
+    [Field M] [Algebra k M] : Prop :=
   IsAdmissible ρ →
   Representation.IsIrreducible (baseChangeRepresentation (AlgebraicClosure k) ρ) →
   fixedVectors ρ K.subgroup ≠ ⊥ →

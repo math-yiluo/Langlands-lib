@@ -66,6 +66,7 @@ local notation "V" => (Fin r → ℂ)
 has a holomorphic local normalization on the adjacent strip at every point with orthogonal
 component at the given place. -/
 def KPRealFlatNormalizationStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots n K).Nonempty → (∀ a : A, a ^ n = 1) →
   j.val = i.val + 1 → IsKPRootPowerHeckeCharacter D c ω i j χ →
   ∀ (k x a : ℝ → E), Continuous k → k 0 = 1 →

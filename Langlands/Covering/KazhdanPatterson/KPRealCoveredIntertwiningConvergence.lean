@@ -69,6 +69,7 @@ private theorem isCompact_realOrthogonal :
 integrals converge absolutely for every inverse Weyl lift and every evaluation point at a real
 place. The section is invariant under the canonical local upper lift. -/
 def KPRealCoveredIntertwiningConvergenceStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   IsLocalHomeomorph p → ∀ (hA : ∀ a : A, a ^ n = 1),
   let W := (Pᵥ).coveredFactor p
   let q := (Pᵥ).coveredFactorProjection p

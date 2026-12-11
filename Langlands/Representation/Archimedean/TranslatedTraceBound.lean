@@ -120,6 +120,10 @@ private theorem exists_integratedAction_product_sum
 /-- Bounds for sandwich operators on a given family of translates imply the same
 weight bound on traces against each fixed smooth compactly supported test. -/
 def TranslatedTraceBoundStatement : Prop :=
+  have := ‹FiniteDimensional ℝ 𝔸›;
+  have := ‹CompleteSpace 𝔸›;
+  have := ‹LocallyCompactSpace G›;
+  have := ‹IsTopologicalGroup G›;
   LinearLieGroup.IsClosedLinearRealization I ρ →
   (∀ f : Test, IsTraceClass (op f)) →
   ∀ (ι : Type*) (a : ι → G) (w : ι → ℝ),

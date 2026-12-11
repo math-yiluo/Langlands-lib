@@ -33,6 +33,10 @@ include hτ hPK hlog hP hK hπ in
 /-- Under modular norm covariance the compact exponential family admits
 jointly continuous unitary Hilbert realizations at imaginary parameters. -/
 def CoinducedExponentialTwistUnitaryRealizationStatement : Prop :=
+  have := ‹BorelSpace P›;
+  have := ‹BorelSpace G›;
+  have := ‹SecondCountableTopology G›;
+  have := ‹LocallyCompactSpace G›;
   ∀ (μG : Measure G) [μG.IsHaarMeasure] [μG.IsMulRightInvariant]
     (μP : Measure P) [μP.IsHaarMeasure],
   (∀ (p : P) (v : V), ‖π p v‖ ^ 2 = (modularCharacter p : ℝ) * ‖v‖ ^ 2) →

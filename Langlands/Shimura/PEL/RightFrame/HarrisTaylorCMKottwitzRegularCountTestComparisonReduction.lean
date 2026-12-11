@@ -134,7 +134,6 @@ abbrev CMHarrisKottwitzRegularCountTestComparisonReductionStatement : Prop :=
        μext (T.extensionSubgroup : Set T.ExtensionPoints) = 1 → μext.IsMulRightInvariant)) →
   CMHarrisKottwitzRegularCountTestComparisonStatement D C ρ
 
-omit [Module.Finite Kcoeff Vcoeff] in
 set_option maxHeartbeats 4200000 in
 theorem regularCountTestComparisonReduction :
     CMHarrisKottwitzRegularCountTestComparisonReductionStatement D C ρ := by

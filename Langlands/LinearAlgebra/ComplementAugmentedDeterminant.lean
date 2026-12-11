@@ -25,7 +25,9 @@ private theorem abs_det_of_involutive {X : Type*} [AddCommGroup X] [Module ℝ X
 /-- In the augmented map, the auxiliary input fills the kernel of `D`,
 and `B` reads the corresponding coordinates. Its absolute determinant is
 the transverse determinant of `D` with the identity on the kernel. -/
-def ComplementAugmentedDeterminantStatement : Prop :=
+def ComplementAugmentedDeterminantStatement
+    {E V : Type*} [AddCommGroup E] [Module ℝ E] [Module.Finite ℝ E] [AddCommGroup V] [Module ℝ V]
+    [Module.Finite ℝ V] : Prop :=
   ∀ (D : Module.End ℝ E) (h : IsCompl D.ker D.range) (e : V ≃ₗ[ℝ] D.ker)
     (B : E →ₗ[ℝ] V),
     let T := D.ker.subtype.comp e.toLinearMap

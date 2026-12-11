@@ -96,6 +96,9 @@ to a field `M` and on any Hecke module `N` modelled on `M ⊗ B i`, it projects 
 Hecke-linear endomorphism onto the trace of composition on `Hom(π_M^K, N)` and kills every
 simple Hecke submodule of `N` not isomorphic to `π_M^K`. -/
 def IsolatingLevelHeckeElementStatement : Prop :=
+  have := ‹Finite ι›;
+  have := ‹IsTopologicalGroup G›;
+  have := ‹CharZero k›;
   IsAdmissible π → Representation.IsIrreducible (baseChangeRepresentation (AlgebraicClosure k) π) →
   Pπ ≠ ⊥ → (∀ i, Module.Finite k (B i)) → (∀ i, IsSemisimpleModule H (B i)) →
   ∃ h : H, LinearMap.trace k Pπ (DistribSMul.toLinearMap k Pπ h) = 1 ∧
@@ -222,6 +225,8 @@ variable {X : Type*} [AddCommGroup X] [Module L X] (ρ : Representation L G X) (
 representation over `L` gives a Hecke-compatible model `M ⊗[k] B ≃ (M ⊗[L] X)^{K}` for every
 field extension `M` of `L`. -/
 def HeckeModelBaseChangeStatement : Prop :=
+  have := ‹TopologicalSpace G›;
+  have := ‹IsScalarTower k L M›;
   ∀ e : L ⊗[k] B ≃ₗ[L] fixedVectors ρ Kc,
     (∀ (a : LevelHeckeAlgebra k Kc) (t : L ⊗[k] B),
       e ((DistribSMul.toLinearMap k B a).baseChange L t) =
@@ -277,6 +282,7 @@ variable (B : Type*) [AddCommGroup B] [Module k B] [Module (LevelHeckeAlgebra k 
 /-- `HeckeModelBaseChangeStatement` for a smooth representation with a commuting action of
 `Γ`, with the extended fixed vectors written through `extendScalarsActionFunctor`. -/
 def HeckeModelExtendScalarsStatement : Prop :=
+  have := ‹IsScalarTower k L M›;
   ∀ e : L ⊗[k] B ≃ₗ[L] fixedVectors X.V.representation Kc,
     (∀ (a : LevelHeckeAlgebra k Kc) (t : L ⊗[k] B),
       e ((DistribSMul.toLinearMap k B a).baseChange L t) =

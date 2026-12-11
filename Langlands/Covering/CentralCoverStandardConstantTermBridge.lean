@@ -95,6 +95,7 @@ theorem existsUnique_standardUnipotentLift (hG : IsConnectedReductive G)
 /-- The folded standard average agrees with the normalized quotient constant
 term on a measurable function invariant under the lifted rational minimal parabolic. -/
 def CoverStandardConstantTermBridgeStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   IsFiniteCentralCovering π → IsConnectedReductive G → IsMaximalSplitTorus i → IsGenericCocharacter i ν →
   ∀ (J : Set (characterLattice T)), J ⊆ simpleRelativeRoots i ν →
     ∀ (j : V[J] →* E), IsUnipotentLift π σ V[J] j →

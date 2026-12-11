@@ -100,6 +100,8 @@ private theorem pullbackGerm_eq_of_coverLevi_lift (j : M ⟶ G)
 /-- Every ambient central operator annihilating the input also annihilates the
 smooth transported convolution on the radical-invariant covering quotient. -/
 def CoverTwistedConvolutionCenterStatement : Prop :=
+  have := ‹IsAffine V.X.left›;
+  have := ‹IsAffine M.X.left›;
   IsConnectedReductive G → IsParabolicSubgroup p →
   LeviSubgroup.IsGeometricUnipotentRadical iV → IsRationalLeviSubgroup l →
   IsIso (subgroupMultiplication l iV) →

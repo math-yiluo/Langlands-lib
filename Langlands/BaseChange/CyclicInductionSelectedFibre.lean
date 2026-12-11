@@ -53,7 +53,9 @@ variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
 /-- In a trace expansion for an invariant selecting test, equality of
 induced Euler polynomials makes the trace constant on each Hecke fibre.
 A nonzero expansion therefore selects a fibre of nonzero total weight. -/
-def CyclicInductionSelectedFibreStatement : Prop :=
+def CyclicInductionSelectedFibreStatement
+    {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
+    [CompactSpace (AdeleQuotient L)] {r : ℕ} : Prop :=
   ∀ (I : Type uI) (X : Type uX) (label : I → X)
     (T : I → CuspidalOperatorRealization L r)
     (P : ∀ i, CuspidalSpectralPresentation.{0, 0} (T i))

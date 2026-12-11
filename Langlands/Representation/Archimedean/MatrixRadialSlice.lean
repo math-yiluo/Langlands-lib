@@ -101,6 +101,7 @@ product Vandermonde radial identity on the germ of each locally invariant test. 
 def MatrixRadialSliceStatement
     (e : 𝔤ℂ ≃ₗ⁅ℂ⁆ M) (χ : F → G) (hχ : ContMDiff J I ∞ χ)
     (a : G) (x : F) (c : B → Fin n → ℂ) (d : B → Fin n → ℂ ⊗[ℝ] F) : Prop :=
+  have := ‹T2Space G›;
   let L := matrixSliceWeight e χ
   let coordinate := fun v i => matrixSliceCoordinate (L v i) (c v i)
   let A := fun v i => matrixSliceCoordinateGerm x (L v i) (c v i)

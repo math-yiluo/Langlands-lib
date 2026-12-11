@@ -122,7 +122,11 @@ variable {Φ : (E →+* ℝ) → (F →+* ℂ)} (C : HarrisSignatureCharts D.toS
 
 /-- For a division datum the rational left quotient of the actual normalized real
 group times the finite adelic group is compact. -/
-def HarrisNormalizedAdelicCompactnessStatement : Prop :=
+def HarrisNormalizedAdelicCompactnessStatement
+    {E F A : Type} [Field E] [NumberField E] [IsTotallyReal E] [Field F] [NumberField F]
+    [IsTotallyComplex F] [Algebra E F] [_root_.Algebra.IsQuadraticExtension E F] [Ring A]
+    [Algebra F A] [Algebra E A] [Algebra ℚ A] [IsScalarTower ℚ E A] [IsScalarTower ℚ F A]
+    [IsScalarTower E F A] {n : ℕ} (D : CentralSimpleUnitaryData E F A n) : Prop :=
   D.IsDivision → CompactSpace (LeftCosetSpace D.normalizedRationalDiagonal.range)
 
 include C in

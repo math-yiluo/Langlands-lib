@@ -31,6 +31,8 @@ local notation "V[" ij "]" => Matrix (Fin (B.size ij.1.1)) (Fin (B.size ij.1.2))
 /-- The nonarchimedean radical displacement scales the measure in the upper block
 coordinates by the inverse residue-normalized determinant of its linear part. -/
 def NonarchimedeanRadicalDisplacementStatement (m : B.Levi F) (μ : ∀ ij : B.UpperPair, Measure (V[ij])) : Prop :=
+  have := ‹BorelSpace (B.unipotentRadical F)›;
+  have := ‹BorelSpace F›;
   (∀ ij, (μ ij).IsAddHaarMeasure) → (parabolicRadicalDisplacementLinearPart B m).det ≠ 0 →
   ((Measure.pi μ).map point).map (parabolicRadicalDisplacement B m) =
     (residueAbsoluteNNReal F (parabolicRadicalDisplacementLinearPart B m).det)⁻¹ •

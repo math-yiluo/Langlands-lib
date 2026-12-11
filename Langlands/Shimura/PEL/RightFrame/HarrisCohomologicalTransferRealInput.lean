@@ -40,7 +40,6 @@ def HasRegularLefschetzRealInput : Prop :=
         HasCentralCharacter σ P.linearAction χ⁻¹ →
         P.HasTrace μ (packetAverage D f) (eulerPoincare D C ρ P / (N : ℂ))
 
-omit [FiniteDimensional K W] in
 /-- The regular packet tests provide the averaged test with the packet denominator. -/
 theorem regularLefschetzRealInput_of_regularTests
     (h : HarrisKottwitzRegularRealTestsStatement.{0, 0, 0, 0, 0} D C ρ)

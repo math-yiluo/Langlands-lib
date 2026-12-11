@@ -189,6 +189,7 @@ pushing left Haar measure forward by a Levi element multiplies it by the
 reciprocal of the parabolic modulus. -/
 def ArchimedeanLeviRadicalScalingStatement [SecondCountableTopology F]
     [BorelSpace F] [BorelSpace U] : Prop :=
+  have := ‹FiniteDimensional ℝ F›;
   ∀ (m : M) (ν : Measure U) [ν.IsHaarMeasure],
     ν.map (B.leviAction F m) = ENNReal.ofReal ((archimedeanLeviHalfModulus B m ^ 2)⁻¹) • ν
 

@@ -82,7 +82,8 @@ private theorem compact_in_exp_range (k : K) : ∃ Y : S, harrisUnitaryExp N I d
     (fun _ => FiniteDimensional.complete ℂ A) Y j).trans (hExp j)
 
 /-- The multiplier-one matrix group with one negative line is connected. -/
-def HarrisUnitaryConnectednessStatement : Prop := ConnectedSpace G
+def HarrisUnitaryConnectednessStatement : Prop :=
+  have := ‹Fintype I›; ConnectedSpace G
 
 theorem harrisUnitaryConnectedness : HarrisUnitaryConnectednessStatement (r := r) (I := I) (d := d) := by
   let B := HarrisNegativeBall r

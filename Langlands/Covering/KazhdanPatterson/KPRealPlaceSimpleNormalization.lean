@@ -145,6 +145,7 @@ def kpRealPlaceSimpleRootLift (hA : ∀ a : A, a ^ n = 1) (hij : i.val + 1 = j.v
 /-- The real-place simple-reflection integral of an adelic flat family admits a
 holomorphic local normalization at every evaluation point. -/
 def KPRealPlaceSimpleNormalizationStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots n K).Nonempty → IsCoveringMap p → ∀ (hA : ∀ a : A, a ^ n = 1),
   ∀ (hij : j.val = i.val + 1), IsKPRootPowerHeckeCharacter D c ω i j χ →
   ∀ (f : E → ℂ), IsArchimedeanSmooth p f →

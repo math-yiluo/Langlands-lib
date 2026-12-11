@@ -209,6 +209,7 @@ local instance harrisUnitaryIsotypicBorelSpace : BorelSpace G := ⟨rfl⟩
 
 /-- The Harris compact subgroup has isotypic polynomial identities in the norm-one group. -/
 def HarrisUnitaryIsotypicIdentityStatement : Prop :=
+  have := ‹Fintype I›;
   ∀ μ : Measure G, Analysis.HasIsotypicPolynomialIdentities.{uE} μ K
 
 /-- Apply the matrix criterion to the block-diagonal realization of the signature factors. -/

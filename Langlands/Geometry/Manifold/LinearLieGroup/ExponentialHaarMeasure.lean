@@ -26,6 +26,9 @@ local notation "X" => (Fin d → ℝ)
 Changing basis in the single exponential chart multiplies the density
 by the absolute determinant of the change of coordinates. -/
 def ExponentialHaarVolumeLimitsStatement (b : Module.Basis (Fin d) ℝ 𝔤) : Prop :=
+  have := ‹IsHaarMeasure μ›;
+  have := ‹BorelSpace G›;
+  have := ‹FiniteDimensional ℝ 𝔸›;
   ∃ k : ℝ, 0 < k ∧
     Tendsto (fun ε : ℝ =>
       μ.real (h.prodExp (⇑b) '' ball (0 : X) ε) / (2 * ε) ^ d)

@@ -100,6 +100,7 @@ theorem hasStableOrbitalValues_of_one_unitDensity_package {f : G → ℂ}
 measures satisfying Kottwitz's formula at each semisimple point gives the full
 stable orbital formula. -/
 def HarrisKottwitzOnePackageReductionStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   ∀ (ν : Measure G₁), IsHaarMeasure ν → ∀ f : G → ℂ,
     (∀ δ : G, IsSemisimple D C δ → ∃ M : StableClassMeasures D C ν δ,
       M.densityScale = 1 ∧

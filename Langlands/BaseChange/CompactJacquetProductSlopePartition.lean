@@ -32,7 +32,11 @@ variable {n : ℕ} (B : BlockShape n)
   [∀ i, (μ i).IsHaarMeasure]
 
 /-- Product Haar measure is the sum of its restrictions to the product slope saturations. -/
-def CompactJacquetProductSlopePartitionStatement : Prop :=
+def CompactJacquetProductSlopePartitionStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {n : ℕ} (B : BlockShape n) [∀ i : Fin B.length, MeasurableSpace (GeneralLinear (B.size i) F)]
+    [∀ i : Fin B.length, BorelSpace (GeneralLinear (B.size i) F)]
+    (μ : ∀ i : Fin B.length, Measure (GeneralLinear (B.size i) F)) [∀ i, (μ i).IsHaarMeasure] : Prop :=
   Measure.pi μ = Measure.sum (fun S : BlockRefinement B =>
     (Measure.pi μ).restrict (compactJacquetProductSaturation B S))
 

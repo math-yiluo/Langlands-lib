@@ -123,6 +123,7 @@ private theorem adjointComponent_eq_of_multiplier_eq (g h : G)
 /-- The actual adjoint quotient in the real trace formula has finitely many
 connected components and a positive component count. -/
 def HarrisKottwitzComponentsStatement : Prop :=
+  have := ‹IsScalarTower E F A›;
   Finite (ConnectedComponents (adjointQuotient σ)) ∧ 0 < componentCount σ
 
 include C in

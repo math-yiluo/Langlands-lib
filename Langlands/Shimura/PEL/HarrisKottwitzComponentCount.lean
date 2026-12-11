@@ -28,6 +28,7 @@ local notation "G" => AlgebraInvolution.Points σ ℝ
 /-- In the Harris rank range the quotient of the real group by its centre has one
 connected component. -/
 def HarrisKottwitzComponentCountStatement : Prop :=
+  have := ‹IsScalarTower E F A›;
   (3 ≤ n ∨ ∃ τ, τ ≠ C.distinguished) → componentCount σ = 1
 
 theorem harrisKottwitzComponentCount : HarrisKottwitzComponentCountStatement D C := by

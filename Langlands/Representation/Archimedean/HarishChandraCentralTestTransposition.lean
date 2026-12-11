@@ -252,6 +252,8 @@ end HaarPairing
 /-- For a central enveloping element, the right action on a smooth compact test is
 the bilinear Haar transpose of the left action on a smooth compact test. -/
 def HarishChandraCentralTestTranspositionStatement : Prop :=
+  have := ‹BorelSpace G›;
+  have := ‹T2Space G›;
   μ.IsMulRightInvariant → IsFiniteMeasureOnCompacts μ → HasInnerComplexAdjoint (G := G) I →
   ∀ (z : U), (∀ a, Commute z a) → ∀ (f h : Test),
     (∫ g, (R z f : G → ℂ) g * (h : G → ℂ) g ∂μ) =

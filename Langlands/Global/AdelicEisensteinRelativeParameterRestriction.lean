@@ -80,6 +80,7 @@ inducing function, evaluation on the norm-one subgroup is unchanged by removing 
 coordinate of an imaginary parameter. The resulting Eisenstein value is invariant under the
 positive split centre. -/
 def EisensteinRelativeParameterRestrictionStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   ∀ hG : IsConnectedReductive G,
     ∀ φ : H → ℂ, IsSplitComponentEquivariant p l φ →
     ∀ (E : Λ → H → ℂ) (D : Set Λ), range (imaginaryParameter F P) ⊆ D →

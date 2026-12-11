@@ -150,6 +150,8 @@ def CompactJacquetTestClearingStatement
     (p : RationalOperatorContinuationData Ω A) (ev : W →ₗ[ℂ] E)
     (N : Subgroup G) (ρ : X → Representation ℂ G V)
     (c : unramifiedRegularFunctions ν) (v : V) (hDΩ : D ⊆ Ω) : Prop :=
+  have := ‹IsFiniteMeasureOnCompacts measure›;
+  have := ‹OpensMeasurableSpace Y›;
   IsOpen D → D.Nonempty →
   (∀ z (hz : z ∈ D) (n : N) (w : V),
     ev (A ⟨z, hDΩ hz⟩ (ρ z n w)) = ev (A ⟨z, hDΩ hz⟩ w)) →

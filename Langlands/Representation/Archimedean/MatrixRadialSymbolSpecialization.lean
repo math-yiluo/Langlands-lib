@@ -166,7 +166,11 @@ def matrixRadialDifferentialSequence (f : V) : ℕ → Fin n → V
 
 /-- With the Euler product rules on Cartan variables and invertible root differences,
 the scalar recursion is evaluation of the polynomial symbol in the commuting operators. -/
-def MatrixRadialSymbolSpecializationStatement [CharZero k] : Prop :=
+def MatrixRadialSymbolSpecializationStatement
+    {k R V : Type*} [Field k] [CommRing R] [Algebra k R] [AddCommGroup V] [Module k V] [Module R V]
+    [IsScalarTower k R V] {n : ℕ} (a : Fin n → R) (D : Fin n → Derivation k R R)
+    (P : Fin n → Module.End k V) (b : Fin n → Fin n → R) (hc : ∀ i j, Commute (P i) (P j))
+    [CharZero k] : Prop :=
   (∀ i j, IsUnit (a i - a j) ∨ i = j) →
     (∀ i j, b i j * (a i - a j) = if i = j then 0 else a i) →
     (∀ i, b i i = 0) →

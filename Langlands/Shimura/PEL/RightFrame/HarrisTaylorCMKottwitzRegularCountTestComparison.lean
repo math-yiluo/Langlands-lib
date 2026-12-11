@@ -154,6 +154,8 @@ away Hecke element. Both use the matching for the count datum at the conjugated
 reflex embedding. The common finite and real centralizer Haar factors determine
 the counting-normalized covolumes and the orbital quotient measures. -/
 def CMHarrisKottwitzRegularCountTestComparisonStatement : Prop :=
+  have := ‹Module.Finite Kcoeff Vcoeff›;
+  have := ‹IsCMField F₀›;
   D.IsDivision →
   (3 ≤ n ∨ ∃ u, u ≠ C.distinguished) →
   Representation.IsIrreducible (LinearEquiv.automorphismGroup.toLinearMapMonoidHom.comp

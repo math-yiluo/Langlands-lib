@@ -122,6 +122,8 @@ theorem constantTerm_eq_zero_of_properParabolicPositivePeriod_ae_zero
 /-- A compact continuous convolution has a continuous quotient representative with
 pointwise zero constant term along the fixed parabolic. -/
 def GroupSchemeSingleParabolicL2SmoothingStatement : Prop :=
+  have := ‹(Measure.haar : Measure (normOneSubgroup F G)).IsMulRightInvariant›;
+  have := ‹(characterRestrict i).range.FiniteIndex›;
   ∀ (k : C_c(A, ℂ)) (v : V), period v =ᵐ[μG₁] 0 →
     ∃ f : C(Q, ℂ), (∀ a, f (LeftCosetSpace.mk Γ a) = positiveQuotientLpSmoothing T i k v a) ∧
       ∀ a, ct (positiveQuotientContinuousPullback F G T i f) a = 0

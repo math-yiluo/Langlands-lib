@@ -44,6 +44,8 @@ local notation "monic[" n "," z "," κ "]" => (κ ^ n • (1 : Z) + ∑ j : Fin 
 /-- For a fixed proper inducing parabolic and a finite family, one monic central
 equation holds for all the continued series on their common holomorphy domain. -/
 def FiniteContinuedEisensteinCenterEquationStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹LocallyOfFiniteType G.X.hom›;
   have := ‹IsAffineHom G.X.hom›
   have := hsM
   IsConnectedReductive G → SubgroupFunctor.range p ≠ ⊤ →

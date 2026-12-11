@@ -58,7 +58,6 @@ abbrev CMHarrisKottwitzRegularCountTestComparisonFromInputsStatement : Prop :=
       RegularFibreInnerFormModels T ((σ).diagonalPoints (BaseField p) γ)) →
   CMHarrisKottwitzRegularCountTestComparisonStatement D C ρ
 
-omit [Module.Finite Kcoeff Vcoeff] in
 theorem regularCountTestComparisonFromInputs :
     CMHarrisKottwitzRegularCountTestComparisonFromInputsStatement D C ρ := by
   intro hmul hmodels

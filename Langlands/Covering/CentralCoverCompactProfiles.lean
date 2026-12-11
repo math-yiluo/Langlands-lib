@@ -112,6 +112,7 @@ local notation "inverse[" b "," f "]" => fun x : E => ∫ k : K̃, b k * f (x * 
 /-- Finite left-invariant compact profiles give two finite-type weights reproducing all
 functions with those profiles. Direct averaging always lands in the prescribed profile space. -/
 def CoverCompactProfileWeightsStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   have := hπ
   have := ‹LocallyOfFiniteType G.X.hom›
   have := ‹CompactSpace K̃›

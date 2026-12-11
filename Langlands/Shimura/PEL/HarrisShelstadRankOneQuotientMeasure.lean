@@ -81,6 +81,7 @@ instance rankOneQuotientFiberMeasure_regular : (rankOneQuotientFiberMeasure hc).
 
 /-- Regularity, invariance, and the criterion for nonzero mass on a closed rank-one orbit. -/
 def HarrisShelstadRankOneQuotientFiberStatement : Prop :=
+  have := ‹BorelSpace (LeftQuotient (rankOneCentralizer r p))›;
   (rankOneQuotientFiberMeasure hc).Regular ∧
   (∀ g : U r, MeasurePreserving (rightTranslate (rankOneCentralizer r p) g)
     (rankOneQuotientFiberMeasure hc) (rankOneQuotientFiberMeasure hc)) ∧

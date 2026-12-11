@@ -52,7 +52,11 @@ open LinearLieGroup
 
 /-- For a compact subgroup chart with a positive Haar density, the packing bound
 has a factor equal to a fixed constant times the product of the coordinate scales. -/
-def CompactChartPackingStatement {n : ℕ} (ψ : (Fin n → ℝ) → K) : Prop :=
+def CompactChartPackingStatement
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G] (K : Subgroup G)
+    [MeasurableSpace K] [BorelSpace K] (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
+    (ν : Measure K) [ν.IsMulLeftInvariant] [SFinite ν] {n : ℕ} (ψ : (Fin n → ℝ) → K) : Prop :=
   IsCompact (univ : Set K) → Continuous ψ →
     ∀ (r : ℝ) (ρ : (Fin n → ℝ) → ℝ), 0 < r → Continuous ρ →
       (∀ x ∈ ball 0 r, 0 < ρ x) → InjOn ψ (ball 0 r) →

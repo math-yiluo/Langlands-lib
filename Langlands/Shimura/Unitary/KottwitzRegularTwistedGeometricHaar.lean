@@ -115,6 +115,7 @@ private theorem isCayleyPoint_transportTangent_iff {S : Type*} [Field S] [Algebr
 pushes the reference Haar measure to the associated twisted normalization. -/
 abbrev RegularTwistedGeometricHaarTransportStatement (gamma : G) (δ : D.ExtensionPoints)
     (R : ReferenceCentralizerHaar gamma) : Prop :=
+  have := ‹Module.Finite ℚ A›;
   letI := D.extension.localData.topology
   ∀ (e : C gamma ≃ₜ* twistedCentralizer D.twist δ) (g : Geo),
     (∀ w, (chartEquiv c.charts (gamma.1.1 : P Fp) w).charpoly.Separable) →

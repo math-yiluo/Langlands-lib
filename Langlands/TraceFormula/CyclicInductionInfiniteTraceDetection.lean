@@ -63,8 +63,16 @@ set_option hygiene false in local notation "A[" μ "," j "," f "," hf "]" =>
 /-- Smooth matched tests whose upper tensor has positive trace in every
 trace-class action from a finite family of nonzero unitary representations. -/
 def CyclicInductionInfiniteTraceDetectionStatement
-    (b : Module.Basis (Fin d) K L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary)
-    (σ : L ≃ₐ[K] L) (e₀ : L) (ϖ : ∀ p : I, (Gᵥ p) →* Circle) : Prop :=
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] {m d : ℕ} [∀ p : I, MeasurableSpace (Gᵥ p)] [∀ p : I, BorelSpace (Gᵥ p)]
+    [∀ p : I, MeasurableSpace (Hᵥ p)] [∀ p : I, BorelSpace (Hᵥ p)] {G : Type uG} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] [SecondCountableTopology G]
+    [MeasurableSpace G] [BorelSpace G] (e : G ≃ₜ* InfiniteAdelicGL L m) {J : Type uI} [Finite J]
+    {V : J → Type uV} [∀ j, NormedAddCommGroup (V j)] [∀ j, InnerProductSpace ℂ (V j)]
+    [∀ j, CompleteSpace (V j)] (π : ∀ j, G →* (V j →L[ℂ] V j)) (hn : ∀ j g x, ‖π j g x‖ = ‖x‖)
+    (hπ : ∀ j (x : V j), Continuous (fun g => π j g x)) (b : Module.Basis (Fin d) K L)
+    (χ : HeckeCharacter K) (hχ : χ.IsUnitary) (σ : L ≃ₐ[K] L) (e₀ : L)
+    (ϖ : ∀ p : I, (Gᵥ p) →* Circle) : Prop :=
   0 < m → IsCyclicAlgebra σ d → χ.HasPrescribedInfinityComponent 1 →
   (∀ p : I, ∃ t : (Eᵥ p) ≃ₐ[Fᵥ p] (Fin d → Fᵥ p),
     ∀ z, t (tensorFactorAut (Fᵥ p) σ z) = splitCyclicShift (Fᵥ p) d (t z)) →

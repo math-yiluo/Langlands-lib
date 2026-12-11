@@ -44,7 +44,10 @@ clopen restriction coefficient cutoff. If an adelic test supported in
 that bound satisfies the cutoff, the surviving rational norm-one orbits
 of its positive average have the selected restriction characteristic
 polynomial over the base field. -/
-def CyclicInductionAdelicOrbitIsolationStatement : Prop :=
+def CyclicInductionAdelicOrbitIsolationStatement
+    {K L : Type u} [Field K] [Field L] [NumberField L] [Algebra K L] {m d : ℕ}
+    (T : CommGroupScheme (Spec (CommRingCat.of L))) (i : T.toGrp ⟶ GLₘ)
+    [(characterRestrict i).range.FiniteIndex] : Prop :=
   ∀ (σ : L ≃ₐ[K] L), IsCyclicAlgebra σ d → 0 < m →
     ∀ (b : Module.Basis (Fin d) K L)
       (F : Type v) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]

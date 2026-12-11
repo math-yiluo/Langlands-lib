@@ -65,7 +65,9 @@ variable {n : ℕ} {G : Fin n → Type w} [∀ i, Group (G i)] [∀ i, Topologic
 /-- A test function on a nonempty finite product of groups that is bi-invariant under
 product subgroups is a finite sum of products of bi-invariant test functions on the
 factors. -/
-def BiInvariantPiTensorExpansionStatement : Prop :=
+def BiInvariantPiTensorExpansionStatement
+    {n : ℕ} {G : Fin n → Type w} [∀ i, Group (G i)] [∀ i, TopologicalSpace (G i)]
+    [∀ i, T2Space (G i)] : Prop :=
   0 < n → ∀ {K L : ∀ i, Subgroup (G i)} (f : SchwartzBruhat (∀ i, G i)),
     f ∈ biInvariant (Subgroup.pi Set.univ K) (Subgroup.pi Set.univ L) →
     ∃ (N : ℕ) (α : Fin N → ∀ i, biInvariant (K i) (L i)),

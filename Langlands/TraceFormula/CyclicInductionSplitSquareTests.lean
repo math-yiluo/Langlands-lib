@@ -63,6 +63,7 @@ positive multiple of a compact average of correlations. The original upper
 kernel at the identity compact parameters is nonnegative, detects the identity,
 and vanishes outside a prescribed neighborhood. -/
 def CyclicInductionSplitSquareTestsStatement : Prop :=
+  have := ‹CompactSpace (unitaryCompact A (m * d))›;
   ∀ (μG : Measure G) [μG.IsHaarMeasure] (μH : Measure H) [μH.IsHaarMeasure],
   ∀ (W : Set H), W ∈ 𝓝 (1 : H) →
   ∃ (φ : C_c(G, ℂ)) (f : C_c(H, ℂ)) (β : C_c(Q × H, ℂ)) (κ : Measure K) (s : ℝ),

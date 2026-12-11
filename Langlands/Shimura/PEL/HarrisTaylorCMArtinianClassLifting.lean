@@ -199,6 +199,7 @@ rational action over `Spec R` satisfying the determinant condition lifts to `Spe
 reduction equivariantly rationally isometric to the given one. This is the body of
 `DivisionCMPolarizedActionArtinianLiftingStatement` without its hypothesis `D.IsDivision`. -/
 def CMPolarizedActionArtinianLiftingStatement : Prop :=
+  have := ‹IsCMField L›;
   letI := auxiliaryStarRing D C
   ∀ (R' R : Type) [CommRing R'] [CommRing R] [IsLocalRing R'] [IsLocalRing R]
     [IsArtinianRing R'] [IsArtinianRing R] (φ : R' →+* R), Function.Surjective φ →

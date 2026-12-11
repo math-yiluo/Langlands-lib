@@ -28,6 +28,7 @@ model of its enveloping derivative in the matrix variable. After any continuous
 linear scalar evaluation, the model computes the derivative of a smooth section
 whose germ agrees with the evaluated family. -/
 def ArchimedeanParameterEnvelopingModelsStatement : Prop :=
+  have := ‹IsScalarTower ℝ ℂ B›;
   ∀ (s : Set X) (t : Set M), IsOpen s → IsOpen t →
     ∀ (F : X × M → B), ContDiffOn ℝ ∞ F (s ×ˢ t) →
       ∀ d : U, ∃ H : X × M → B, ContDiffOn ℝ ∞ H (s ×ˢ t) ∧

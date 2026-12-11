@@ -155,6 +155,12 @@ computes the cokernel on geometric points and Lie algebras. -/
 def AffineCokernelGeometricComparisonStatement
     (f : H ⟶ G) (f' : H' ⟶ G')
     (eH : baseChanged k L H ≅ H') (eG : baseChanged k L G ≅ G') : Prop :=
+  have := ‹IsCommMonObj G'.X›;
+  have := ‹Smooth G.X.hom›;
+  have := ‹Smooth H.X.hom›;
+  have := ‹IsAffineHom G.X.hom›;
+  have := ‹IsAffineHom H.X.hom›;
+  have := ‹IsAlgClosed L›;
   (GroupScheme.baseChange b).map f ≫ eG.hom = eH.hom ≫ f' →
   ConnectedSpace H'.X.left → ConnectedSpace G'.X.left → Smooth (kernel f').X.hom →
   ∃ (Q₀ : GroupScheme (Spec (CommRingCat.of k))) (q₀ : G ⟶ Q₀)

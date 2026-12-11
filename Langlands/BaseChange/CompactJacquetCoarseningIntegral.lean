@@ -55,7 +55,10 @@ variable {r : ℕ} (C : BlockShape (r + 1))
 
 /-- After integrating the signed coarsening indicators, the only surviving fine
 shape is the single block, with its regular single-slope locus. -/
-def CompactJacquetCoarseningIntegralStatement : Prop :=
+def CompactJacquetCoarseningIntegralStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {r : ℕ} (C : BlockShape (r + 1)) [MeasurableSpace (C.Levi F)] [BorelSpace (C.Levi F)]
+    (μ : Measure (C.Levi F)) : Prop :=
   letI : Fintype (BlockShape (r + 1)) := Fintype.ofFinite _
   ∀ (g : C.Levi F → ℂ), Integrable g μ →
     (∑ B : {B : BlockShape (r + 1) // B.cuts ⊆ C.cuts},

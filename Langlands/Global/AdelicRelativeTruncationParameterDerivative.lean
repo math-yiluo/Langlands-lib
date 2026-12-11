@@ -152,6 +152,7 @@ theorem hasDerivAt_relativeTruncation_of_continuousOn {P : Finset Roots}
 /-- On the full group, compact radical averaging and finite cutoff support
 commute with differentiation in the input family. -/
 def TruncationParameterDerivativeStatement : Prop :=
+  have := ‹IsAffine G.X.left›;
     ∀ (Tp : V T) (x : Points) {f f' : ℝ → Points → ℂ} {t₀ r : ℝ}, 0 < r →
     (∀ t ∈ Metric.ball t₀ r, Continuous (f t)) → Continuous (f' t₀) →
     ContinuousOn (fun z : ℝ × Points => f' z.1 z.2) (Metric.closedBall t₀ r ×ˢ Set.univ) →

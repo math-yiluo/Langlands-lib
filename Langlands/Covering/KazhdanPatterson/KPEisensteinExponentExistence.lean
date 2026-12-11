@@ -81,6 +81,7 @@ local notation "diag" => GroupScheme.GeneralLinear.diagonalMatrixUnits (Adeles K
 has a real exponent, provided the projection is locally homeomorphic and the
 covering coefficients have exponent dividing the degree. -/
 def KPEisensteinExponentExistenceStatement : Prop :=
+  have := ‹∀ v, IsTopologicalGroup (D.localCocycle v).Extension›;
   (∀ a : C, a ^ n = 1) →
   (∀ x, p (σ x) = AdelicGL.rational K r x) →
   (∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension)) →

@@ -71,6 +71,8 @@ set_option Elab.async false in
 /-- Two equal-cuspidal-rank segment quotients with unit-modulus centered
 uniformizer scalars have an unnormalized presentation with the cut denominator. -/
 def DiscretePairUnnormalizedCentralPresentationStatement : Prop :=
+  have := ‹μF.IsAddHaarMeasure›;
+  have := ‹BorelSpace F.Carrier›;
   ∀ {N : ℕ} (B : BlockShape N) (π : Blocks.{uF, max uF uV} T B)
     (hB : B.length = 2) (Δ : Fin B.length → Segment.{max uF uV, uF} T)
     (hΔ : ∀ i, (Δ i).degree = B.size i),

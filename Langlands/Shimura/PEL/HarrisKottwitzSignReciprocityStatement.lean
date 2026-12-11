@@ -78,6 +78,7 @@ local notation "Gf" => AlgebraInvolution.FiniteAdelicPoints σ
 /-- At the diagonal rational point, the product of the finite signs and the
 actual real sign of a semisimple centralizer is one. -/
 def HarrisKottwitzRationalCentralizerSignStatement : Prop :=
+  have := ‹IsScalarTower ℚ K A›;
   ∀ (hD : D.IsDivision) (γ : (σ).similitudes),
     KottwitzReal.IsSemisimple D C ((σ).diagonalPoints ℝ γ) →
     letI := D.similitudeSubfieldField γ hD

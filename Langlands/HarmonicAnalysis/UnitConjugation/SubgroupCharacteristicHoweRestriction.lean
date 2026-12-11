@@ -325,7 +325,10 @@ variable {F A : Type*} [NontriviallyNormedField F] [NormedRing A] [NormedAlgebra
 characteristic cone agrees, on the tests invariant under an enlarged lattice, with a
 `Γ`-invariant distribution supported in the closure of the conjugation saturation of a compact
 set. -/
-def SubgroupCharacteristicHoweRestrictionStatement (Γ : Subgroup Aˣ) (d : F) : Prop :=
+def SubgroupCharacteristicHoweRestrictionStatement
+    {F A : Type*} [NontriviallyNormedField F] [NormedRing A] [NormedAlgebra F A]
+    [FiniteDimensional F A] [CompleteSpace F] [IsUltrametricDist F] [ProperSpace A]
+    [IsUltrametricDist A] (Γ : Subgroup Aˣ) (d : F) : Prop :=
   (∃ ω : Set A, IsCompact ω ∧ {x | characteristicSize F x ≤ 1} ⊆ conjugationSaturation ω) →
   SubgroupCharacteristicConicFiniteness Γ F → 1 < ‖d‖ →
   ∃ δ > (0 : ℝ), ∀ (L : AddSubgroup A) (hLo : IsOpen (L : Set A)) (hLc : IsCompact (L : Set A)),

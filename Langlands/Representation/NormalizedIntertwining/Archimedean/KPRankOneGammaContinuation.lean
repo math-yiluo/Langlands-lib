@@ -38,6 +38,7 @@ local notation "hM" => kpPowerCenterPreimage_le_borelPreimage D c
 /-- At a real place, the rank-one integral converges absolutely for `0 < re u`, and
 its value multiplied by `1 / Γ(u)` agrees there with an entire function of the flat parameter. -/
 def KPRealRankOneGammaContinuationStatement : Prop :=
+  have := ‹∀ v, IsTopologicalGroup (D.localCocycle v).Extension›;
   ∀ (hOpen : ∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
     (hπ : ∀ v, IsLocalHomeomorph (projection (D.localCocycle v)))
     (hA : ∀ a : A, a ^ n = 1) (w : {w : NumberField.InfinitePlace K // w.IsReal})
@@ -83,6 +84,7 @@ theorem kpRealRankOneGammaContinuation : KPRealRankOneGammaContinuationStatement
 /-- At a complex place, the rank-one integral converges absolutely for `0 < re u`, and
 its value multiplied by `1 / Γ(2u)` agrees there with an entire function of the flat parameter. -/
 def KPComplexRankOneGammaContinuationStatement : Prop :=
+  have := ‹∀ v, IsTopologicalGroup (D.localCocycle v).Extension›;
   ∀ (hOpen : ∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
     (hπ : ∀ v, IsLocalHomeomorph (projection (D.localCocycle v)))
     (hA : ∀ a : A, a ^ n = 1) (w : {w : NumberField.InfinitePlace K // w.IsComplex})
@@ -137,6 +139,7 @@ theorem kpComplexRankOneGammaContinuation : KPComplexRankOneGammaContinuationSta
 
 /-- Both archimedean rank-one integral formulas admit entire Gamma regularizations. -/
 def KPRankOneGammaContinuationStatement : Prop :=
+  have := ‹∀ v, IsTopologicalGroup (D.localCocycle v).Extension›;
   KPRealRankOneGammaContinuationStatement D c ∧ KPComplexRankOneGammaContinuationStatement D c
 
 theorem kpRankOneGammaContinuation : KPRankOneGammaContinuationStatement D c :=

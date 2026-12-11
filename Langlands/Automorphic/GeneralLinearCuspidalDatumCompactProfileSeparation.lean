@@ -35,6 +35,7 @@ local notation "tests" => compactPolynomialTests F n
 /-- Projected height profiles and polynomial angular tests detect a continuous
 coefficient on the product of the height space and the standard compact subgroup. -/
 def GeneralLinearCuspidalDatumCompactProfileSeparationStatement : Prop :=
+  have := ‹BorelSpace (AdelicGL F n)›;
   ∀ {m k : ℕ} (Φ : EuclideanSpace ℝ (Fin m) →ₗ[ℝ] (Fin k → ℝ)), Function.Injective Φ →
     ∀ (μ : Measure (EuclideanSpace ℝ (Fin m))) [IsLocallyFiniteMeasure μ] [μ.IsOpenPosMeasure]
       (ν : Measure K) [IsFiniteMeasure ν] [ν.IsOpenPosMeasure]

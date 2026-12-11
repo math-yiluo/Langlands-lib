@@ -17,7 +17,9 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F] {n : ℕ} (B : BlockShape n)
 
 /-- In the slope chamber, ambient regularity is equivalent to regularity of each block. -/
-def CompactJacquetChamberRegularityStatement : Prop :=
+def CompactJacquetChamberRegularityStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {n : ℕ} (B : BlockShape n) : Prop :=
   ∀ m : B.Levi F, m ∈ compactJacquetSlopeChamber B →
     (IsRegularSemisimple (B.leviEmbedding F m) ↔ ∀ i, IsRegularSemisimple (m i))
 

@@ -72,8 +72,13 @@ orbital integral times the ambient local character and absolute discriminant
 is the corresponding Levi product for the weighted constant term and the
 normalized Jacquet character, times the ambient volume of the standard
 maximal compact subgroup. -/
-def KappaJacquetChamberWeylStatement (ρ : Representation ℂ (GeneralLinear (n + 1) F) V)
-    (κ : Fˣ →* Circle) (φ : F →+* E) : Prop :=
+def KappaJacquetChamberWeylStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {E : Type v} [Field E] [ValuativeRel E] [TopologicalSpace E] [IsNonarchimedeanLocalField E]
+    {V : Type uV} [AddCommGroup V] [Module ℂ V] {n : ℕ} (B : BlockShape (n + 1))
+    [LocallyCompactSpace (B.Levi F)] [MeasurableSpace (GeneralLinear (n + 1) F)]
+    [BorelSpace (GeneralLinear (n + 1) F)] [MeasurableSpace (B.Levi F)] [BorelSpace (B.Levi F)]
+    (ρ : Representation ℂ (GeneralLinear (n + 1) F) V) (κ : Fˣ →* Circle) (φ : F →+* E) : Prop :=
   IsClosedEmbedding φ →
   (∀ a b, ValuativeRel.vle (φ a) (φ b) ↔ ValuativeRel.vle a b) →
   ∀ (hκ : Continuous κ) (hρ : IsAdmissible ρ) (A : Module.End ℂ V)

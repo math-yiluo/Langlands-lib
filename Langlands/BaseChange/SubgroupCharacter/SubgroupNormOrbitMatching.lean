@@ -179,8 +179,15 @@ variable {F : Type u} {A : Type v} {B : Type w}
 
 /-- Compact slice interaction on a norm congruence level of an open subgroup `KB` of `Bˣ`
 implies that the projection of a frequency of the level belongs to the slice frequency orbit. -/
-def SubgroupSliceNormOrbitMatchingStatement (KB : Subgroup Bˣ) (j : A →ₐ[F] B) (p : B →+ A)
-    {eA : A → A → ℂ} {eB : B → B → ℂ} (heA : IsSelfDualBicharacter eA)
+def SubgroupSliceNormOrbitMatchingStatement
+    {F : Type u} {A : Type v} {B : Type w} [NontriviallyNormedField F] [ProperSpace F]
+    [IsUltrametricDist F] [CharZero F] [NormedRing A] [NormedAlgebra F A] [ProperSpace A]
+    [FiniteDimensional F A] [IsUltrametricDist A] [NormedRing B] [NormedAlgebra F B] [ProperSpace B]
+    [FiniteDimensional F B] [IsUltrametricDist B] [SecondCountableTopology A]
+    [SecondCountableTopology B] [CompactOpenExhaustion A] [CompactOpenExhaustion B]
+    [MeasurableSpace A] [BorelSpace A] [MeasurableSpace Aˣ] [BorelSpace Aˣ] [MeasurableSpace B]
+    [BorelSpace B] [MeasurableSpace Bˣ] [BorelSpace Bˣ] (KB : Subgroup Bˣ) (j : A →ₐ[F] B)
+    (p : B →+ A) {eA : A → A → ℂ} {eB : B → B → ℂ} (heA : IsSelfDualBicharacter eA)
     (heB : IsSelfDualBicharacter eB) : Prop :=
   Continuous p → (∀ x y, eA (p x) y = eB x (j y)) →
   ∃ εA > (0 : ℝ), ∃ εB > (0 : ℝ),
@@ -262,7 +269,11 @@ variable {F : Type u} {A : Type v}
 
 /-- A conjugate intertwiner between compact types of two norm congruence levels of an open
 subgroup `K` makes their frequency orbits meet after the adjoint of the conjugating element. -/
-def SubgroupConjugateNormOrbitMatchingStatement (K : Subgroup Aˣ) {e : A → A → ℂ}
+def SubgroupConjugateNormOrbitMatchingStatement
+    {F : Type u} {A : Type v} [NontriviallyNormedField F] [ProperSpace F] [IsUltrametricDist F]
+    [CharZero F] [NormedRing A] [NormedAlgebra F A] [ProperSpace A] [FiniteDimensional F A]
+    [IsUltrametricDist A] [SecondCountableTopology A] [CompactOpenExhaustion A] [MeasurableSpace A]
+    [BorelSpace A] [MeasurableSpace Aˣ] [BorelSpace Aˣ] (K : Subgroup Aˣ) {e : A → A → ℂ}
     (he : IsSelfDualBicharacter e) : Prop :=
   ∃ ε > (0 : ℝ), ∀ (r : ℝ) (hr : 0 < r) (hr₁ : r < 1) (s : ℝ) (hs : 0 < s) (hs₁ : s < 1),
     r ≤ ε → s ≤ ε →
@@ -324,7 +335,11 @@ theorem subgroupConjugateNormOrbitMatching (K : Subgroup Aˣ) {e : A → A → �
 /-- Nonzero fixed vectors of a compact type of a norm congruence level of `K` on a conjugate
 intersection place an adjoint translate of the second level's dual lattice in its frequency
 orbit. -/
-def SubgroupConjugateNormFixedOrbitStatement (K : Subgroup Aˣ) {e : A → A → ℂ}
+def SubgroupConjugateNormFixedOrbitStatement
+    {F : Type u} {A : Type v} [NontriviallyNormedField F] [ProperSpace F] [IsUltrametricDist F]
+    [CharZero F] [NormedRing A] [NormedAlgebra F A] [ProperSpace A] [FiniteDimensional F A]
+    [IsUltrametricDist A] [SecondCountableTopology A] [CompactOpenExhaustion A] [MeasurableSpace A]
+    [BorelSpace A] [MeasurableSpace Aˣ] [BorelSpace Aˣ] (K : Subgroup Aˣ) {e : A → A → ℂ}
     (he : IsSelfDualBicharacter e) : Prop :=
   ∃ ε > (0 : ℝ), ∀ (r : ℝ) (hr : 0 < r) (hr₁ : r < 1) (s : ℝ) (hs : 0 < s) (hs₁ : s < 1),
     r ≤ ε → s ≤ ε →

@@ -66,7 +66,10 @@ variable [IsTopologicalRing B]
 
 /-- Every restriction of a conjugate of one ambient test to the slice, extended by zero,
 is a combination of translates by one slice unit of a fixed finite family of slice tests. -/
-def SliceAverageTestFamilyStatement (h : SchwartzBruhat A) : Prop :=
+def SliceAverageTestFamilyStatement
+    {F : Type u} [Field F] {A : Type v} [Ring A] [Algebra F A] [TopologicalSpace A]
+    [IsTopologicalRing A] [LocallyCompactSpace Aˣ] (B : Subalgebra F A) (U : Set B) [T2Space A]
+    [IsTopologicalRing B] (h : SchwartzBruhat A) : Prop :=
   IsClosed (B : Set A) → IsClopen U →
   IsClosed (conjugationSaturation (Subtype.val '' U : Set A)) →
   IsOpenMap (fun p : Aˣ × U => conjugationHomeomorph p.1 p.2.val.val) →

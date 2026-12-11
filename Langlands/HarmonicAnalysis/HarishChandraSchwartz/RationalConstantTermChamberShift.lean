@@ -82,7 +82,11 @@ variable [LocallyOfFiniteType G.X.hom]
 /-- An offset at most linear in matrix height takes every Levi-dominant uniformizer point
 into the full constant-term threshold region. All further positive powers of the same shift
 preserve the threshold. -/
-def RationalConstantTermChamberShiftStatement : Prop :=
+def RationalConstantTermChamberShiftStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))} {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] {i : S.toGrp ⟶ G} {ν : cocharacterLattice S} (hG : IsConnectedReductive G)
+    (hi : IsMaximalSplitTorus i) (hν : IsGenericCocharacter i ν) [LocallyOfFiniteType G.X.hom] : Prop :=
   ∀ {N : ℕ} [Nonempty (Fin N)] (ρ : MatrixRepresentation G (Fin N)), IsClosedSubgroup ρ →
   ∀ {J : Set (characterLattice S)} {ζ : cocharacterLattice S}, IsStandardCocharacter i ν J ζ →
   ∀ (τ : Fˣ), Tendsto (fun n : ℕ => (τ : F) ^ n) atTop (𝓝 0) →

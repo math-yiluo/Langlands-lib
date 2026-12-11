@@ -110,6 +110,8 @@ omit [Module.Finite ℚ A] in
 `τ(G)` times the sum over rational semisimple stable conjugacy classes, with
 the orbital integrals using the ambient Haar of the geometric side. -/
 def HarrisKottwitzLemma41Statement : Prop :=
+  have := ‹Module.Finite ℚ A›;
+  have := ‹IsScalarTower ℚ F A›;
   letI : Module.Finite ℚ A := D.finite_rat
   ∀ (hD : D.IsDivision) (K : CompactOpenLevel Gf) (μ₁ : Measure G₁)
       (μH : Measure (QuotientPoints σD)),

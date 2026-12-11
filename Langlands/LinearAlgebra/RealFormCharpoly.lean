@@ -81,7 +81,9 @@ theorem basisComplex_apply (b : Module.Basis ι ℝ S) (i : ι) :
 
 /-- A complex-linear endomorphism extending a real-linear endomorphism of
 a finite-dimensional real form has the scalar-extended characteristic polynomial. -/
-def CharpolyOfRealFormStatement [FiniteDimensional ℝ S] [FiniteDimensional ℂ M] : Prop :=
+def CharpolyOfRealFormStatement
+    {S M : Type*} [AddCommGroup S] [Module ℝ S] [AddCommGroup M] [Module ℝ M] [Module ℂ M]
+    [IsScalarTower ℝ ℂ M] (P : ComplexRealForm S M) [FiniteDimensional ℝ S] [FiniteDimensional ℂ M] : Prop :=
   ∀ (T : Module.End ℝ S) (L : Module.End ℂ M), (∀ x, L (P.incl x) = P.incl (T x)) →
     L.charpoly = T.charpoly.map (algebraMap ℝ ℂ)
 
