@@ -15,3 +15,5 @@ prime-local unit whose rescaled pairing on the frame lattice has integral
 values. The away Weil integrality criterion lifts the rescaled localized map
 to an actual homomorphism. Positivity identifies it as a polarization, and
 invertibility after prime localization gives its prime-to-`p` isogeny property.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

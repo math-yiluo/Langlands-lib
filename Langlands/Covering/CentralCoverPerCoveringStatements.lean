@@ -264,7 +264,11 @@ def CoverSmoothIntertwiningTorusFor : Prop :=
 /-- `CoverTorusEisensteinCommonDomainStatement` for the covering `π` with rational lift `σ`:
 one domain of holomorphy for the Eisenstein series of all compact-finite torus sections of
 every finite level. -/
-def CoverTorusEisensteinCommonDomainStatementFor : Prop :=
+def CoverTorusEisensteinCommonDomainStatementFor
+    (F : Type u) [Field F] [NumberField F]
+    (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom] [IsAffine G.X.left]
+    (E : Type v) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+    (π : E →* AdelicGroupPoints F G) (σ : rationalSubgroup F G →* E) : Prop :=
   ∀ (P M U : GroupScheme (Spec (CommRingCat.of F)))
     (A : CommGroupScheme (Spec (CommRingCat.of F)))
     [IsAffine P.X.left] [LocallyOfFiniteType P.X.hom]
@@ -290,7 +294,11 @@ def CoverTorusEisensteinCommonDomainStatementFor : Prop :=
 /-- `CoverTorusIntertwiningCommonDomainStatement` for the covering `π` with rational lift `σ`:
 one domain of holomorphy for the intertwining operators of all compact-finite torus sections of
 every finite level, with values among the smooth sections for the conjugate character. -/
-def CoverTorusIntertwiningCommonDomainStatementFor : Prop :=
+def CoverTorusIntertwiningCommonDomainStatementFor
+    (F : Type u) [Field F] [NumberField F]
+    (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom] [IsAffine G.X.left]
+    (E : Type v) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+    (π : E →* AdelicGroupPoints F G) (σ : rationalSubgroup F G →* E) : Prop :=
   ∀ [LocallyOfFiniteType G.X.hom]
     (P M U Q M' V : GroupScheme (Spec (CommRingCat.of F)))
     (A A' : CommGroupScheme (Spec (CommRingCat.of F)))
@@ -345,11 +353,19 @@ def CoverSmoothTorusFor : Prop :=
 /-- `CoverSmoothEisensteinTheoremStatement` for the covering `π` with rational lift `σ`:
 Bernstein–Lapid, Theorem 2.3 (1), (3), (4) and (6), for smooth sections of fixed level and
 for split torus inducing data. -/
-def CoverSmoothEisensteinTheoremStatementFor : Prop :=
+def CoverSmoothEisensteinTheoremStatementFor
+    (F : Type u) [Field F] [NumberField F]
+    (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom] [IsAffine G.X.left]
+    (E : Type v) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+    (π : E →* AdelicGroupPoints F G) (σ : rationalSubgroup F G →* E) : Prop :=
   CoverSmoothFixedLevelFor F G E π σ ∧ CoverSmoothTorusFor F G E π σ
 
 /-- `CoverTorusCommonDomainStatement` for the covering `π` with rational lift `σ`. -/
-def CoverTorusCommonDomainStatementFor : Prop :=
+def CoverTorusCommonDomainStatementFor
+    (F : Type u) [Field F] [NumberField F]
+    (G : GroupScheme (Spec (CommRingCat.of F))) [IsAffineHom G.X.hom] [IsAffine G.X.left]
+    (E : Type v) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+    (π : E →* AdelicGroupPoints F G) (σ : rationalSubgroup F G →* E) : Prop :=
   CoverTorusEisensteinCommonDomainStatementFor F G E π σ ∧
     CoverTorusIntertwiningCommonDomainStatementFor F G E π σ
 

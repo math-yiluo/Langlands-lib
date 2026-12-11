@@ -47,7 +47,9 @@ private theorem lift_comp_complexAdjoint {V : Type w} [AddCommGroup V] [Module �
   simp only [lift_ι_apply, LieHom.comp_apply, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom,
     envelopingAdjoint_ι, LieEquiv.coe_toLieHom]
 
-private theorem isInfinitesimalCharacterOfParameter_cartanConj
+/-- In an inner-type group, conjugating the compact Cartan and its parameter
+preserves the infinitesimal character. -/
+theorem isInfinitesimalCharacterOfParameter_cartanConj
     (hR : R.IsInnerType) (h𝔱 : R.IsCompactCartan 𝔱) (h𝔱' : R.IsCompactCartan 𝔱')
     {Δ : Set (𝔱 →ₗ[ℝ] ℂ)} {lam : 𝔱 →ₗ[ℝ] ℂ} {χ : R.envelopingCenter → ℂ}
     (hχ : R.IsInfinitesimalCharacterOfParameter 𝔱

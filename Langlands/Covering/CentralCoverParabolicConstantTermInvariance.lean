@@ -52,13 +52,17 @@ theorem isUnipotentLift_coverRepresentedRadicalLift :
 local notation "lift" => coverRepresentedRadicalLift iU jU
 
 omit [IsTopologicalGroup E] in
-include hπ hσ hjU in
-private theorem constantTerm_rational_parabolic (hU : LeviSubgroup.IsGeometricUnipotentRadical iU)
-    {f : E → ℂ} (hf : IsLeftInvariantUnder σ.range f)
-    (b : AdelicGroupPoints.rationalSubgroup F G) (r : RationalGroupPoints F P)
-    (hr : b.val = AdelicGroupPoints.map F P G p (AdelicGroupPoints.rational F P r)) :
-    ∀ x : E, coverSubgroupConstantTerm rad lift f (σ b * x) = coverSubgroupConstantTerm rad lift f x := by
-  let hj := isUnipotentLift_coverRepresentedRadicalLift iU jU hjU
+include hπ hσ in
+/-- Rational parabolic invariance passes through the radical constant term. -/
+theorem coverSubgroupConstantTerm_rational_parabolic_mul
+    (hU : LeviSubgroup.IsGeometricUnipotentRadical iU)
+    {jR : R →* E} (hj : IsUnipotentLift π σ R jR)
+    {f : E → ℂ} (hf : ∀ b : AdelicGroupPoints.rationalSubgroup F G, b.val ∈ rationalImage F p →
+      ∀ e, f (σ b * e) = f e)
+    (b : AdelicGroupPoints.rationalSubgroup F G) (hb : b.val ∈ rationalImage F p) :
+    ∀ x : E, coverSubgroupConstantTerm rad jR f (σ b * x) = coverSubgroupConstantTerm rad jR f x := by
+  obtain ⟨r, hr'⟩ := hb
+  have hr := hr'.symm
   let hG := hU.isGeometricUnipotentRadical
   let : CompactSpace Q := compactSpace_rationalQuotient_range_unipotent F rad hG.2.1 hG.2.2.1 hG.2.2.2.1
   let : IsClosed (R : Set (AdelicGroupPoints F G)) := isClosed_adelicPoints_range F G rad
@@ -72,26 +76,31 @@ private theorem constantTerm_rational_parabolic (hU : LeviSubgroup.IsGeometricUn
   let : Smooth U.X.hom := hU.1.smooth
   have hPower : Function.Surjective (fun u : R => u ^ Nat.card π.ker) :=
     pow_surjective_adelicImage_of_isUnipotent rad hU.1.isUnipotent inferInstance _ Nat.card_pos
-  let a := (MulAut.conj (σ b)).toMonoidHom.comp lift
-  let d := MonoidHom.comp lift c.toMonoidHom
+  let a := (MulAut.conj (σ b)).toMonoidHom.comp jR
+  let d := MonoidHom.comp jR c.toMonoidHom
   have hProj : π.comp a = π.comp d := by
     apply MonoidHom.ext
     intro u
-    change π (σ b * lift u * (σ b)⁻¹) = π (lift (c u))
+    change π (σ b * jR u * (σ b)⁻¹) = π (jR (c u))
     rw [map_mul, map_mul, map_inv, hj.lift, hj.lift, hσ, hr]
     rfl
-  have hLift (u : R) : σ b * lift u * (σ b)⁻¹ = lift (c u) :=
+  have hLift (u : R) : σ b * jR u * (σ b)⁻¹ = jR (c u) :=
     DFunLike.congr_fun (hπ.eq_of_comp_eq_of_power_surjective hPower hProj) u
   intro x
-  let J := coverConstantTermIntegrand rad hj hf
-  have hInt (y : E) : coverSubgroupConstantTerm rad lift f y = ∫ s : Q, J y s ∂ν :=
+  have hRat (r₀ : ΓU) (u : R) (y : E) : f (jR (r₀.val * u) * y) = f (jR u * y) := by
+    have hr₀ := rationalImage_comp_le iU p ((mem_rationalSubgroup_range_iff rad r₀.val).mp r₀.2)
+    have hb' := rationalImage_le_rationalSubgroup p hr₀
+    rw [map_mul, hj.rational _ hb', mul_assoc]
+    exact hf _ hr₀ _
+  let J (y : E) := LeftCosetSpace.lift ΓU (fun u : R => f (jR u * y)) (fun r₀ u => hRat r₀ u y)
+  have hInt (y : E) : coverSubgroupConstantTerm rad jR f y = ∫ s : Q, J y s ∂ν :=
     integral_congr_ae (Filter.Eventually.of_forall fun s => congrArg (J y) (Quotient.out_eq s))
   have hComp : J (σ b * x) ∘ C = J x := by
     funext y
     obtain ⟨u, rfl⟩ := LeftCosetSpace.mk_surjective ΓU y
-    change f (lift (c u) * (σ b * x)) = f (lift u * x)
-    rw [← hLift u, show σ b * lift u * (σ b)⁻¹ * (σ b * x) = σ b * (lift u * x) by group]
-    exact hf _ ⟨b, rfl⟩ _
+    change f (jR (c u) * (σ b * x)) = f (jR u * x)
+    rw [← hLift u, show σ b * jR u * (σ b)⁻¹ * (σ b * x) = σ b * (jR u * x) by group]
+    exact hf b ⟨r, hr'⟩ _
   rw [hInt, hInt]
   exact (hC.integral_comp C.measurableEmbedding (J (σ b * x))).symm.trans
     (congrArg (fun h : Q → ℂ => ∫ y, h y ∂ν) hComp)
@@ -148,6 +157,8 @@ theorem coverParabolicConstantTermInvariance :
     let r' := M.affinePointsTarget l (CommAlgCat.of F F) r
     have hb' : b.val = AdelicGroupPoints.map F P G p (AdelicGroupPoints.rational F P r') := by
       rw [← hr, map_comp_apply_of_hom, map_rational l]
-    exact constantTerm_rational_parabolic hπ hσ iU jU hjU hU hRat b r' hb'
+    exact coverSubgroupConstantTerm_rational_parabolic_mul hπ hσ iU hU
+      (isUnipotentLift_coverRepresentedRadicalLift iU jU hjU)
+      (fun a _ => hRat _ ⟨a, rfl⟩) b ⟨r', hb'.symm⟩
 
 end Langlands.Covering.CentralCover

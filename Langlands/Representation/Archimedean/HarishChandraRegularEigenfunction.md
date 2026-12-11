@@ -17,7 +17,9 @@ The proof uses `hasSmoothLocalHaarDensityOn_regular` to obtain a smooth density.
 Equality against tests supported in the neighborhood yields almost everywhere
 equality with the given representative. Continuity and positivity of Haar
 measure on nonempty open sets give pointwise equality. Multiplication by a
-cutoff gives the compact test.
+cutoff gives the compact test. `HasSmoothLocalHaarDensityOn.exists_test_eqOn`
+applies this localization to any set carrying the local densities and a
+continuous representative.
 
 For each central element, `harishChandraCentralTestTransposition` moves the
 right action on the compact test to the left action on a second test supported
@@ -25,3 +27,5 @@ in the neighborhood. Locality keeps this second test within the neighborhood
 after differentiation. The distribution equation then gives equality of the
 pairings with the right derivative and with the eigenvalue times the compact
 test. The same uniqueness argument gives the pointwise equation.
+`eqOn_rightRegularTestEnvelopingAction_of_local_pairing` also applies when the
+pairing after the central action represents a different continuous function.

@@ -15,3 +15,6 @@ The compact-picture intertwining formula with the Haar scalar \(c>0\) then
 gives \(c A_f = J T_f Q\), where \(T_f\) is the integrated induced action,
 \(J\colon S\hookrightarrow L^2(K,\delta.\mathrm{Space})\) is the inclusion,
 and \(Q\colon L^2(K,\delta.\mathrm{Space})\to S\) is the orthogonal projection.
+
+`exists_pos_map_and_comp_compactSupportInductionAction_orthogonalProjection`
+gives the forward Haar pushforward with this value of \(c\).

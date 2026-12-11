@@ -183,4 +183,79 @@ theorem eq_of_twistedTrace_eqOn_fixedGenerators
   rw [map_sub, LinearMap.sub_apply, LinearMap.sub_apply, hEq hy.1, sub_self, sub_zero, sub_eq_zero] at h
   exact h
 
+section Range
+
+variable {A D : Type*} [CommRing A] [CommRing D] [Algebra k A] [Algebra k D]
+  (φ : A →ₐ[k] D) (q₀ : I → A) (T : UniversalEnvelopingAlgebra k L →ₗ[k] D)
+
+private theorem trace_word_mul
+    (hT : ∀ i (z : U), T (gen (b i) * z) = φ (q₀ i) * T (z * gen (b i)))
+    (l : List I) (z : U) :
+    T (word b l * z) = φ ((l.map q₀).prod) * T (z * word b l) := by
+  induction l generalizing z with
+  | nil => simp [word]
+  | cons i l ih =>
+    change T ((gen (b i) * word b l) * z) =
+      φ (q₀ i * (l.map q₀).prod) * T (z * (gen (b i) * word b l))
+    rw [mul_assoc, hT, mul_assoc (word b l) z, ih, map_mul φ,
+      mul_assoc (φ (q₀ i)), mul_assoc z]
+
+private theorem trace_generator_mul_mem_range
+    (hT : ∀ i (z : U), T (gen (b i) * z) = φ (q₀ i) * T (z * gen (b i)))
+    (i : I) (hi : IsUnit (1 - q₀ i)) (z : U)
+    (hz : T (z * gen (b i) - gen (b i) * z) ∈ φ.range) :
+    T (gen (b i) * z) ∈ φ.range := by
+  have h : φ (1 - q₀ i) * T (gen (b i) * z) =
+      φ (q₀ i) * T (z * gen (b i) - gen (b i) * z) := by
+    simp only [map_sub, map_one, sub_mul, one_mul, mul_sub]
+    rw [← hT]
+  obtain ⟨r, hr⟩ := hz
+  obtain ⟨u, hu⟩ := hi
+  change φ r = _ at hr
+  refine ⟨(↑u⁻¹ : A) * (q₀ i * r), ?_⟩
+  change φ _ = _
+  rw [map_mul φ, map_mul φ, hr, ← h, ← mul_assoc, ← map_mul φ, ← hu, Units.inv_mul,
+    map_one, one_mul]
+
+/-- A twisted trace takes values in the image of the algebra that supplies its
+twist factors if this holds on fixed words and each other factor differs from
+one by a unit. -/
+theorem twistedTrace_mem_range_of_fixed_words
+    (hQ : ∀ i, q₀ i = 1 ∨ IsUnit (1 - q₀ i))
+    (hT : ∀ i (z : U), T (gen (b i) * z) = φ (q₀ i) * T (z * gen (b i)))
+    (hfixed : ∀ l : List I, (∀ i ∈ l, q₀ i = 1) →
+      T ((l.map fun i => gen (b i)).prod) ∈ φ.range)
+    (z : U) : T z ∈ φ.range := by
+  let P := φ.range.toSubmodule.comap T
+  have hle (d : ℕ) : degreeFiltration k L d ≤ P := by
+    induction d using Nat.strong_induction_on with
+    | h d ih =>
+      refine (degreeFiltration_le_span_boundedWords b d).trans (Submodule.span_le.mpr ?_)
+      rintro _ ⟨l, hl, rfl⟩
+      change T (word b l) ∈ φ.range
+      by_cases h : ∀ i ∈ l, q₀ i = 1
+      · exact hfixed l h
+      · push Not at h
+        obtain ⟨i, hi, hne⟩ := h
+        obtain ⟨p, t, rfl⟩ := List.append_of_mem hi
+        have hlt : (t ++ p).length < d := by
+          simp only [List.length_append, List.length_cons] at hl ⊢
+          omega
+        have hcomm : word b (t ++ p) * gen (b i) - gen (b i) * word b (t ++ p) ∈
+            degreeFiltration k L (t ++ p).length := by
+          rw [← neg_sub]
+          exact (degreeFiltration k L _).neg_mem
+            (commutator_degreeOne_mem k L (generator_mem_degreeOne k L (b i))
+              (word_mem_degree b (t ++ p)))
+        rw [word_append, trace_word_mul b φ q₀ T hT]
+        change φ ((p.map q₀).prod) * T ((gen (b i) * word b t) * word b p) ∈ φ.range
+        rw [mul_assoc (gen (b i)), ← word_append]
+        exact φ.range.mul_mem ⟨_, rfl⟩
+          (trace_generator_mul_mem_range b φ q₀ T hT i ((hQ i).resolve_left hne) _
+            (ih _ hlt hcomm))
+  obtain ⟨d, hd⟩ := exists_mem_degreeFiltration k L z
+  exact hle d hd
+
+end Range
+
 end Langlands.Algebra.UniversalEnveloping

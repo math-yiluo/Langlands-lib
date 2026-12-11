@@ -52,18 +52,21 @@ theorem isTraceClass_compactSupportInductionAction_sliceTest
     (P.isHilbertSchmidt_compactSupportInductionAction δ ν μ μL μN) _
 
 /-- With finite-dimensional unitary inducing coefficients, the trace of the integrated
-induced action is the integral of the diagonal kernel trace, times the Haar scalar. -/
-theorem exists_pos_hasTraceOn_inducedCompactPictureKernel (hR : R.IsInnerType) (hδ : δ.IsUnitary) :
+induced action is the integral of the diagonal kernel trace times the scalar of the
+forward Haar formula. -/
+theorem exists_pos_map_and_hasTraceOn_inducedCompactPictureKernel (hR : R.IsInnerType)
+    (hδ : δ.IsUnitary) :
     ∃ c : ℝ≥0, 0 < c ∧
+      μ = c • Measure.map P.inducingSliceCompactMul ((μL.prod μN).prod R.maximalCompactHaar) ∧
       ∀ {χ : R.splitComponent →* ℂˣ} (f : TestFunction R χ),
         let w := globalTestWeight (R.zeroReductive hR) (globalTestFunction_restrictToZeroGroup hR f)
         let B := P.inducedCompactPictureKernel δ ν μL μN w
         Integrable (fun k => operatorTrace (B (k, k))) R.maximalCompactHaar ∧
           HasTraceOn (P.normalizedInduction δ ν).action R.zeroGroup μ f
             (((c : ℝ) : ℂ) * ∫ k, operatorTrace (B (k, k)) ∂R.maximalCompactHaar) := by
-  obtain ⟨c, hc, h⟩ :=
-    P.exists_pos_comp_compactSupportInductionAction_orthogonalProjection δ ν μL μN μ hδ
-  refine ⟨c, hc, fun {χ} f => ?_⟩
+  obtain ⟨c, hc, hμ, h⟩ :=
+    P.exists_pos_map_and_comp_compactSupportInductionAction_orthogonalProjection δ ν μL μN μ hδ
+  refine ⟨c, hc, hμ, fun {χ} f => ?_⟩
   let w := globalTestWeight (R.zeroReductive hR) (globalTestFunction_restrictToZeroGroup hR f)
   let B := P.inducedCompactPictureKernel δ ν μL μN w
   let A := finiteDimensionalKernelOperator R.maximalCompactHaar B
@@ -96,6 +99,20 @@ theorem exists_pos_hasTraceOn_inducedCompactPictureKernel (hR : R.IsInnerType) (
       d * ∫ k, operatorTrace (B (k, k)) ∂R.maximalCompactHaar
     rw [heq, ← hdiag, ← operatorTrace_smul d A hA]
     exact hcyc.symm
+
+/-- With finite-dimensional unitary inducing coefficients, the trace of the integrated
+induced action is the integral of the diagonal kernel trace times a positive Haar scalar. -/
+theorem exists_pos_hasTraceOn_inducedCompactPictureKernel (hR : R.IsInnerType) (hδ : δ.IsUnitary) :
+    ∃ c : ℝ≥0, 0 < c ∧
+      ∀ {χ : R.splitComponent →* ℂˣ} (f : TestFunction R χ),
+        let w := globalTestWeight (R.zeroReductive hR) (globalTestFunction_restrictToZeroGroup hR f)
+        let B := P.inducedCompactPictureKernel δ ν μL μN w
+        Integrable (fun k => operatorTrace (B (k, k))) R.maximalCompactHaar ∧
+          HasTraceOn (P.normalizedInduction δ ν).action R.zeroGroup μ f
+            (((c : ℝ) : ℂ) * ∫ k, operatorTrace (B (k, k)) ∂R.maximalCompactHaar) := by
+  obtain ⟨c, hc, _, h⟩ :=
+    P.exists_pos_map_and_hasTraceOn_inducedCompactPictureKernel δ ν μ μL μN hR hδ
+  exact ⟨c, hc, fun f => h f⟩
 
 end ParabolicPair
 

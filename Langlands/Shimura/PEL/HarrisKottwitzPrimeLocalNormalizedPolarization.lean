@@ -41,6 +41,7 @@ variable {E K A : Type}
     {j : L →+* K} {τ₀ : L →+* ℂ}
     {C : HarrisSignatureCharts D.toSecondKindInvolution n (harrisCMSection E j τ₀)}
     {p : ℕ} [Fact p.Prime] {Dat : HarrisKottwitzPrimeLocalDatum D C p}
+    [Dat.ReferenceLattice]
 
 local notation "R" => Global.PrimeToFiniteAdeles p
 local notation "R₀" => Global.primeToIntegralFiniteAdeles p
@@ -128,6 +129,7 @@ def AwayFrame.TwistNormalizes (r : ℚˣ) : Prop :=
     ∃ b : B, ∀ x y, r.val • X.awayWeil hAway compatibility a (η.1 x) (η.1 y) =
       awayAdeleBasisOf hAway b (ψ x y)
 
+omit [Dat.ReferenceLattice] in
 /-- There is a unique positive rational prime-local unit with integral
 twist trivialization for the scaled away pairing. -/
 theorem AwayFrame.existsUnique_twistNormalizes : ∃! r : ℚˣ, η.TwistNormalizes r := by

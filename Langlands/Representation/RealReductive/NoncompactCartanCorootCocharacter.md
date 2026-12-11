@@ -11,12 +11,13 @@ complex points determined by
 The exponential on the right is formed in the complexified ambient
 algebra. Its values lie in the complex hull.
 
-To prove the period of \(H\), the proof uses the left multiplication
-representation on the complexified ambient algebra. Left multiplication
-by \(T\) is semisimple over \(\mathbb R\). The proof maps its separable
-minimal polynomial to \(\mathbb C\), then uses the resulting separable
-annihilating polynomial for the complexified endomorphism. Scalar
-multiplication gives semisimplicity of left multiplication by \(H\).
+`complexExp_sl2_period_of_cartan` proves the period for any diagonal
+element \(H\) of an \(\mathfrak{sl}_2\) triple that is a complex multiple
+of a real Cartan vector \(T\). Left multiplication by \(T\) is semisimple
+over \(\mathbb R\). The proof maps its separable minimal polynomial to
+\(\mathbb C\) to obtain a separable annihilating polynomial for the
+complexified endomorphism. Scaling gives semisimplicity of left
+multiplication by \(H\).
 
 For an eigenvector of \(H\) of weight \(a\), successive applications of
 the raising operator give weights \(a+2n\) until the vector vanishes.

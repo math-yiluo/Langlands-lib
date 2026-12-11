@@ -1,11 +1,14 @@
 # The half-modulus factor for covering intertwining integrals
 
-Let \(w\) give a Weyl conjugation from the target Levi to the source Levi
-of an intertwining integral. Write \(x_Q\) for the target parabolic
-point determined by a Levi element and \(x_P\) for its source conjugate.
-For a lift \(b\) of the target point, translating the external argument
-by \(b\) gives the source translate of the inducing function by the
-conjugate of \(b\) through the rational lift of \(w\). The scalar is
+Work on a finite central covering with a rational splitting \(\sigma\)
+and compatible source and target radical lifts. Let \(w\) send the source
+Levi to the target Levi. Write \(x_Q\) for the point of the target
+parabolic determined by a Levi element and \(x_P=w^{-1}x_Qw\) for its
+source conjugate in the ambient group. For a lift \(b\) of \(x_Q\) and a
+continuous inducing function invariant under left translation by the
+lifted source radical, translating the external argument by \(b\) gives
+the source translate of the inducing function by
+\(\sigma(w)^{-1}b\sigma(w)\). The scalar is
 \(x_Q^{\rho_Q}x_P^{\lambda-\rho_P}\).
 
 `CoverIntertwiningLeviOffsetStatement` also gives equivalence of
@@ -15,6 +18,7 @@ computes its Haar factor using the linear closed-stabilizer modulus.
 Moving the height twist across the conjugate of the Levi point supplies
 the factor \(x_P^\lambda\).
 
-The intertwining integral is the covering form of the one defined by
-Bernstein and Lapid, *On the meromorphic continuation of Eisenstein
-series*, §2.2. [Journal article](https://doi.org/10.1090/jams/1020)
+The intertwining integral and the half-modulus change of variables
+correspond to Bernstein and Lapid, *On the meromorphic continuation
+of Eisenstein series*, §2.2 and equation (6.5).
+[Journal article](https://doi.org/10.1090/jams/1020)

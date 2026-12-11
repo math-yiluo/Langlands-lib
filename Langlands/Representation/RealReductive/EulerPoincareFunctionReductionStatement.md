@@ -13,7 +13,8 @@ and does not prove it. It is the first half of the entry S11.0d of the design no
 `EulerPoincareFunctionReductionStatement R` is the implication: if
 `KFiniteMultiplierStatement R` (the Casimir multipliers) and
 `EulerPoincarePrincipleStatement R` (the Euler–Poincaré principle for the measure
-`tr F(k) det(1 − Ad(k⁻¹) | 𝔭_ℂ) dk` on `K`) hold, then for
+`tr F(k) det(1 − Ad(k⁻¹) | 𝔭_ℂ) dk` on `K`) hold and `G` is of inner type (`R.IsInnerType`:
+`Ad(g)` is an inner automorphism of `𝔤_ℂ` for every `g ∈ G`), then for
 
 - every finite-dimensional Hilbert representation `F` of `G` with Harish-Chandra module
   `(ρF, dF)`,
@@ -27,9 +28,20 @@ module `(ρ, dπ)` has finite length, `HasTraceOn V.action ⊤ μ f (R.eulerPoin
 `π(f) = ∫_G f(g) π(g) dμ(g)` is trace class with trace `ep(𝔤, K; π ⊗ F)`.
 
 The conclusion is clause (i), with the properties of `f` before it, of
-`EulerPoincareOrbitalStatement`, for every group of the linear class and a Haar measure on `G`
-(that statement assumes `G` connected, the real points of a connected group, and `⁰G = G`, and
-uses a Haar measure on `⁰G`). The universes are those of the two hypotheses: `V` in the third
+`EulerPoincareOrbitalStatement`, for every group of the linear class of inner type and a Haar
+measure on `G` (that statement assumes `G` connected, the real points of a connected group,
+and `⁰G = G`, and uses a Haar measure on `⁰G`; connected real points give the inner type,
+`connectedRealPointsInnerType`).
+
+The hypothesis of inner type is the setting of the sources, which work in Harish-Chandra's
+class (`Ad(G) ⊆ Int(𝔤_ℂ)`). The argument needs it: clause (M1) of
+`KFiniteMultiplierStatement` computes `tr π((μ_F)_α)` only for modules on which the whole
+centre `Z(𝔤_ℂ)` of `U(𝔤_ℂ)` acts by scalars (`HasSpecifiedInfinitesimalCharacter`), and
+without inner type an irreducible admissible representation need not have this property.
+For example, `G = O(2) ⊂ GL₂(ℝ)` is of the linear class but not of inner type (`𝔤_ℂ` is
+abelian, so its inner automorphisms are trivial, while a reflection acts on `𝔤` by `−1`).
+There `Z(𝔤_ℂ) = ℂ[X]`, and `X` acts on each two-dimensional irreducible representation with
+the two eigenvalues `±in`, `n ≥ 1`. The universes are those of the two hypotheses: `V` in the third
 universe parameter `w`, `F` in the fourth, `w₂`.
 
 ## Route of a proof

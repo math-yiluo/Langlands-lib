@@ -190,6 +190,8 @@ local notation "D" => LeftCosetSpace.fundamentalDomain (parabolicRationalNormOne
 vanishes for a continuous lifted parabolic-rational-invariant function with
 vanishing covering radical constant term. -/
 def CoverParabolicPeriodVanishingStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹LocallyOfFiniteType U.X.hom›;
   have := ‹IsTopologicalGroup E›
   have := hσ
   have := hjU

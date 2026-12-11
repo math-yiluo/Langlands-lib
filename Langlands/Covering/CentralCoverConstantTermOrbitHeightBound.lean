@@ -68,7 +68,23 @@ theorem coverEisensteinGlobalMajorant
 /-- In the regular convergence region an absolute sum over covering Eisenstein
 terms along a lifted radical orbit is bounded by a nonnegative power of the
 height of its base point. The bound is uniform on the whole orbit. -/
-def CoverConstantTermOrbitHeightBoundStatement : Prop :=
+def CoverConstantTermOrbitHeightBoundStatement
+    {F : Type u} [Field F] [NumberField F]
+    {G P M U : GroupScheme (Spec (CommRingCat.of F))}
+    {A : CommGroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [IsAffine P.X.left]
+    {p : P ⟶ G} [IsClosedImmersion p.hom.hom.left] {iU : U ⟶ P} {l : M ⟶ P}
+    {a : A.toGrp ⟶ M} (r : ParabolicRootPresentation p l a)
+    [Mono r.data.i.hom.hom.left] [Fintype (relativeWeylGroup r.data.i)]
+    [Mono (CommGroupScheme.groupHom r.data.f).hom.hom.left]
+    (hA : IsSplitTorus A.toGrp) (hT : IsSplitTorus r.data.T.toGrp)
+    {E : Type v} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
+    {π : E →* AdelicGroupPoints F G} {σ : rationalSubgroup F G →* E}
+    (hπ : IsFiniteCentralCovering π) (hσ : IsRationalLift π σ)
+    {jU : parabolicUnipotentImage F p iU →* E} (hjU : IsUnipotentLift π σ _ jU)
+    {K : Subgroup (AdelicGroupPoints F G)} (hK : IsIwasawaCompact p K)
+    {N : ℕ} (rho : MatrixRepresentation G (Fin N)) (hN : 0 < N) (hrho : IsClosedSubgroup rho)
+    {φ : E → ℂ} : Prop :=
   have := ‹IsTopologicalGroup E›
   have := hπ
   have := hσ

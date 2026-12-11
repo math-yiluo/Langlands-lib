@@ -14,8 +14,9 @@ normalizes the Cartan subgroup with `Ad(n) 𝔥 ⊆ 𝔥`, and `P' = n · P`, th
 
 The proof is a determinant computation on `𝔤_ℂ = 𝔥_ℂ ⊕ N`, `N` the sum of the root spaces:
 
-* `det_complexAdjoint_eq_one`: `det Ad(n) = 1` on `𝔤_ℂ`. `Ad(g)` preserves the nondegenerate
-  form `T = complexTraceForm`, so `det(Ad g)² = 1`; `g ↦ det Ad(g)` is continuous and `⁰G` is
+* `det_complexAdjoint_eq_one_of_mem_connectedComponentOfOne`: `det Ad(n) = 1` on `𝔤_ℂ`.
+  `Ad(g)` preserves the nondegenerate form `T = complexTraceForm`, so `det(Ad g)² = 1`;
+  `g ↦ det Ad(g)` is continuous and the identity component of `⁰G` is
   connected.
 * `det_complexAdjoint_restrict_complexCartan`: on `𝔥_ℂ`, `Ad(n)` is the complexification of
   `Ad(n)|_𝔥`, with the same determinant.
@@ -164,24 +165,32 @@ theorem continuous_det_complexAdjoint :
   simp only [LinearMap.toMatrix_apply]
   exact R.continuous_apply_complexAdjoint (b.coord i) (b j)
 
-/-- **`det Ad(n) = 1` on `𝔤_ℂ`** for `n` in a connected group `⁰G`. -/
-theorem det_complexAdjoint_eq_one (hc : ConnectedSpace R.zeroGroup) (n : R.zeroGroup) :
+/-- The determinant of `Ad(n)` on `𝔤_ℂ` is one for `n` in the identity component of `⁰G`. -/
+theorem det_complexAdjoint_eq_one_of_mem_connectedComponentOfOne (n : R.zeroGroup)
+    (hn : n ∈ Subgroup.connectedComponentOfOne R.zeroGroup) :
     LinearMap.det (R.complexAdjoint (n : G)).toLinearEquiv.toLinearMap = 1 := by
-  have h := (isPreconnected_univ (α := R.zeroGroup)).eq_one_or_eq_neg_one_of_sq_eq
+  have h := (isPreconnected_connectedComponent (x := (1 : R.zeroGroup))).eq_one_or_eq_neg_one_of_sq_eq
     (f := fun m : R.zeroGroup => LinearMap.det (R.complexAdjoint (m : G)).toLinearEquiv.toLinearMap)
     ((R.continuous_det_complexAdjoint.comp continuous_subtype_val).continuousOn)
     (fun m _ => by
       simp only [Pi.pow_apply, Pi.one_apply, sq]
       exact det_complexAdjoint_mul_self _)
   rcases h with h | h
-  · exact h (Set.mem_univ n)
+  · exact h hn
   · exfalso
-    have h1 := h (Set.mem_univ (1 : R.zeroGroup))
+    have h1 := h (Subgroup.one_mem (Subgroup.connectedComponentOfOne R.zeroGroup))
     have h2 : ((1 : R.complexLieAlgebra ≃ₗ⁅ℂ⁆ R.complexLieAlgebra).toLinearEquiv :
         Module.End ℂ R.complexLieAlgebra) = LinearMap.id := LinearMap.ext fun _ => rfl
     simp only [OneMemClass.coe_one, map_one] at h1
     rw [h2, LinearMap.det_id] at h1
     norm_num at h1
+
+/-- The determinant of `Ad(n)` on `𝔤_ℂ` is one when `⁰G` is connected. -/
+theorem det_complexAdjoint_eq_one (hc : ConnectedSpace R.zeroGroup) (n : R.zeroGroup) :
+    LinearMap.det (R.complexAdjoint (n : G)).toLinearEquiv.toLinearMap = 1 := by
+  apply R.det_complexAdjoint_eq_one_of_mem_connectedComponentOfOne
+  rw [connectedComponentOfOne_eq_top]
+  exact Subgroup.mem_top n
 
 /-! ### `Ad(n)` on `𝔥_ℂ` -/
 
@@ -360,12 +369,13 @@ theorem isCompl_complexCartan_span (hh : R.IsThetaStableCartan 𝔥) {P : Finset
 
 open Classical in
 /-- **`det(Ad n|_𝔥) = (-1)^{#(n·P \ P)}`** for a θ-stable Cartan subalgebra `𝔥`, a positive
-system `P` of its roots, and `n` in a connected `⁰G` with `Ad(n) 𝔥 ⊆ 𝔥`. On
+system `P` of its roots, and `n` in the identity component of `⁰G` with `Ad(n) 𝔥 ⊆ 𝔥`. On
 `𝔤_ℂ = 𝔥_ℂ ⊕ N`, `det Ad(n) = 1`, and on `N` the matrix of `Ad(n)` in a basis of root vectors
 `e_α ∈ 𝔤_α`, `f_α ∈ 𝔤_{-α}` with `T(e_α, f_α) = 1` is monomial with coefficient product `1`. -/
-theorem det_adjoint_restrict_eq_neg_one_pow (hc : ConnectedSpace R.zeroGroup)
+theorem det_adjoint_restrict_eq_neg_one_pow_of_mem_connectedComponentOfOne
     (hh : R.IsThetaStableCartan 𝔥) {P : Finset (𝔥 →ₗ[ℝ] ℂ)} (hP : R.IsCartanPositiveSystem 𝔥 P)
-    (n : R.zeroGroup) (hn : ∀ X ∈ 𝔥.toSubmodule, R.adjoint (n : G) X ∈ 𝔥.toSubmodule) :
+    (n : R.zeroGroup) (hn₀ : n ∈ Subgroup.connectedComponentOfOne R.zeroGroup)
+    (hn : ∀ X ∈ 𝔥.toSubmodule, R.adjoint (n : G) X ∈ 𝔥.toSubmodule) :
     ((LinearMap.det ((R.adjoint (n : G)).toLinearMap.restrict hn) : ℝ) : ℂ) =
       (-1) ^ (P.image (R.cartanRootTransport (conjSubalgebra_eq_of_mapsTo hn)) \ P).card := by
   have hg := conjSubalgebra_eq_of_mapsTo hn
@@ -418,7 +428,7 @@ theorem det_adjoint_restrict_eq_neg_one_pow (hc : ConnectedSpace R.zeroGroup)
     exact hle hx
   have hdet := det_eq_det_restrict_mul_det_restrict T (isCompl_complexCartan_span hh hP hv hv0)
     (complexAdjoint_mem_complexCartan hn) hN
-  have hdet1 : LinearMap.det T = 1 := det_complexAdjoint_eq_one hc n
+  have hdet1 : LinearMap.det T = 1 := R.det_complexAdjoint_eq_one_of_mem_connectedComponentOfOne n hn₀
   have hdet2 : LinearMap.det (T.restrict (complexAdjoint_mem_complexCartan hn)) =
       ((LinearMap.det ((R.adjoint (n : G)).toLinearMap.restrict hn) : ℝ) : ℂ) :=
     det_complexAdjoint_restrict_complexCartan hn
@@ -433,6 +443,35 @@ theorem det_adjoint_restrict_eq_neg_one_pow (hc : ConnectedSpace R.zeroGroup)
   linear_combination (-(-1 : ℂ) ^ (P.image (R.cartanRootTransport hg) \ P).card) * hdet -
     ((LinearMap.det ((R.adjoint (n : G)).toLinearMap.restrict hn) : ℝ) : ℂ) * hs
 
+open Classical in
+/-- The determinant formula for Weyl elements of a connected norm-one group. -/
+theorem det_adjoint_restrict_eq_neg_one_pow (hc : ConnectedSpace R.zeroGroup)
+    (hh : R.IsThetaStableCartan 𝔥) {P : Finset (𝔥 →ₗ[ℝ] ℂ)} (hP : R.IsCartanPositiveSystem 𝔥 P)
+    (n : R.zeroGroup) (hn : ∀ X ∈ 𝔥.toSubmodule, R.adjoint (n : G) X ∈ 𝔥.toSubmodule) :
+    ((LinearMap.det ((R.adjoint (n : G)).toLinearMap.restrict hn) : ℝ) : ℂ) =
+      (-1) ^ (P.image (R.cartanRootTransport (conjSubalgebra_eq_of_mapsTo hn)) \ P).card :=
+  R.det_adjoint_restrict_eq_neg_one_pow_of_mem_connectedComponentOfOne hh hP n (by
+    rw [connectedComponentOfOne_eq_top]
+    exact Subgroup.mem_top n) hn
+
+open Classical in
+/-- For a representative in the identity component of `⁰G`, the imaginary signature of an
+elliptic Cartan Weyl element is the determinant of its adjoint action on the Cartan. -/
+theorem ellipticCartanWeylSign_of_mem_connectedComponentOfOne (h𝔥 : R.IsEllipticCartan 𝔥)
+    {P P' : Finset (𝔥 →ₗ[ℝ] ℂ)} (hP : R.IsCartanPositiveSystem 𝔥 P)
+    (n : R.zeroGroup) (hn₀ : n ∈ Subgroup.connectedComponentOfOne R.zeroGroup)
+    (hn : ∀ X ∈ 𝔥.toSubmodule, R.adjoint (n : G) X ∈ 𝔥.toSubmodule)
+    (hP' : R.IsConjugatePositiveSystem 𝔥 n P P') :
+    R.imaginarySignature 𝔥 P P' =
+      ((LinearMap.det ((R.adjoint (n : G)).toLinearMap.restrict hn) : ℝ) : ℂ) := by
+  have hg := conjSubalgebra_eq_of_mapsTo hn
+  obtain rfl := (isConjugatePositiveSystem_iff_eq_image hg P P').1 hP'
+  rw [R.det_adjoint_restrict_eq_neg_one_pow_of_mem_connectedComponentOfOne h𝔥.1 hP n hn₀ hn,
+    imaginarySignature, Finset.filter_true_of_mem]
+  intro α hα
+  obtain ⟨β, hβ, rfl⟩ := Finset.mem_image.1 (Finset.mem_sdiff.1 hα).1
+  exact h𝔥.isImaginaryCartanRoot ((isCartanRoot_transport_iff hg β).2 (hP.isCartanRoot hβ))
+
 end RealReductiveGroup
 
 open RealReductiveGroup in
@@ -443,12 +482,8 @@ Cartan subalgebra are imaginary, so `ε_I(P, n·P) = (-1)^{#(n·P \ P)}`, which 
 theorem ellipticCartanWeylSign (R : RealReductiveGroup 𝔸 G) : EllipticCartanWeylSignStatement R := by
   classical
   intro hc 𝔥 h𝔥 P hP n _ hn P' hP'
-  have hg := conjSubalgebra_eq_of_mapsTo hn
-  obtain rfl := (isConjugatePositiveSystem_iff_eq_image hg P P').1 hP'
-  rw [det_adjoint_restrict_eq_neg_one_pow hc h𝔥.1 hP n hn, imaginarySignature,
-    Finset.filter_true_of_mem]
-  intro α hα
-  obtain ⟨β, hβ, rfl⟩ := Finset.mem_image.1 (Finset.mem_sdiff.1 hα).1
-  exact h𝔥.isImaginaryCartanRoot ((isCartanRoot_transport_iff hg β).2 (hP.isCartanRoot hβ))
+  apply R.ellipticCartanWeylSign_of_mem_connectedComponentOfOne h𝔥 hP n ?_ hn hP'
+  rw [connectedComponentOfOne_eq_top]
+  exact Subgroup.mem_top n
 
 end Langlands.RealReductive

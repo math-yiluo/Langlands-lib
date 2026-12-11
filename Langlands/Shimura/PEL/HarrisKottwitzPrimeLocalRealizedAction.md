@@ -15,3 +15,5 @@ that the integer-order inclusion generates the prime-local order by
 localization. This is the order-action step in the lattice normalization of
 Lan, *Arithmetic compactifications of PEL-type Shimura varieties* (2008),
 Proposition 1.4.3.3.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

@@ -21,6 +21,10 @@ This module defines
 
 * `projection_kpStarMap`, `kpStarLiftRatio` and `inl_kpStarQuotient`: `x*` lies over `xⁿ`, so for
   `tⁿ = xⁿ` the quotient `x*/t*` is a root of unity;
+* `kpDeterminantStarCorrection`, `kpTwistedStarMap`, `projection_kpTwistedStarMap` and
+  `kpTwistedStarLiftRatio`: the star map of the cover `K · (det, det)^c`, corrected by the
+  determinant factor `H(det x, det x)^{-c n(n-1)/2}` so that `x* = s(xⁿ)` for diagonal `x`, as
+  Flicker–Kazhdan (1986), §4, require;
 * `kpWeylDiscriminantFactor`: `Δ(g) = |D(g)|_F^{1/2}` with the adjoint Weyl discriminant `D(g)`;
 * `kpLocalDegreeFactor`, `kpCenterDegree` and `kpCharacterLiftConstant`: `d_F(m) = m |m|_F^{-1/2}`,
   `d_r = gcd(n, r - 1 + 2rc)` and `d_F(d_r) |n|_F^{r/2}`;
@@ -71,6 +75,52 @@ theorem inl_kpStarQuotient (hn : (n : F) ≠ 0)
 
 end StarQuotient
 
+section TwistedStar
+
+variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+  {r n : ℕ}
+
+/-- The correction `H(det x, det x)^{-c n(n-1)/2}` of the star map on the cover
+`K · (det, det)^c`. On that cover `s(x)ⁿ = s(xⁿ) ∏_{0<k<n} σ(xᵏ, x)`, and the determinant factor
+of the cocycle contributes `∏_{0<k<n} H(det xᵏ, det x)^c = H(det x, det x)^{c n(n-1)/2}` to this
+product; this element removes it. It is `1` for odd `n`, and the quadratic symbol
+`(det x, -1)₂^c` for even `n` when `H` is the Hilbert symbol or its inverse. -/
+def kpDeterminantStarCorrection (H : Fˣ →* Fˣ →* rootsOfUnity n F) (c : ℤ)
+    (x : GeneralLinear r F) : rootsOfUnity n F :=
+  H (GeneralLinear.determinant x) (GeneralLinear.determinant x) ^
+    (-(c * ((n * (n - 1) / 2 : ℕ) : ℤ)))
+
+/-- The star map `x ↦ x*` of Flicker–Kazhdan (1986), §4, and Zou (2023), §3.1, on the cover
+`K · (det, det)^c` of `GL_r(F)`: `x* = H(det x, det x)^{-c n(n-1)/2} u(x) s(x)ⁿ`, with
+`u(x) s(x)ⁿ` the map `kpStarMap` of Kazhdan–Patterson (1986), §4 (`u = 1` for odd `n`).
+Flicker and Kazhdan define `u` as the class function with `x* = s(xⁿ)` for diagonal `x`, and
+display the formula of Kazhdan–Patterson (1986), Theorem 2.1, which does not involve `c`. When
+`K` is the Kazhdan–Patterson cocycle, that formula gives `u(x) s₀(x)ⁿ = s₀(xⁿ)` for diagonal `x`
+on the untwisted cover; on the twisted cover the determinant factor `kpDeterminantStarCorrection`
+restores this normalization. For `c` even or `n` odd the correction is trivial. -/
+def kpTwistedStarMap (hn : (n : F) ≠ 0)
+    (K : CentralTwoCocycle (GeneralLinear r F) (rootsOfUnity n F))
+    (H : Fˣ →* Fˣ →* rootsOfUnity n F) (c : ℤ) (x : GeneralLinear r F) :
+    (K.pointwiseMul (determinantTwist H c)).Extension :=
+  inl (K.pointwiseMul (determinantTwist H c)) (kpDeterminantStarCorrection H c x) *
+    kpStarMap hn (K.pointwiseMul (determinantTwist H c)) x
+
+/-- The corrected star map also lies over the `n`-th power map. -/
+theorem projection_kpTwistedStarMap (hn : (n : F) ≠ 0)
+    (K : CentralTwoCocycle (GeneralLinear r F) (rootsOfUnity n F))
+    (H : Fˣ →* Fˣ →* rootsOfUnity n F) (c : ℤ) (x : GeneralLinear r F) :
+    projection (K.pointwiseMul (determinantTwist H c)) (kpTwistedStarMap hn K H c x) = x ^ n := by
+  rw [kpTwistedStarMap, map_mul, NormalizedTwoCocycle.Extension.projection_inl, one_mul,
+    projection_kpStarMap]
+
+/-- The coefficient `x*/t*` for the corrected star map: the first coordinate of `x* (t*)⁻¹`. -/
+def kpTwistedStarLiftRatio (hn : (n : F) ≠ 0)
+    (K : CentralTwoCocycle (GeneralLinear r F) (rootsOfUnity n F))
+    (H : Fˣ →* Fˣ →* rootsOfUnity n F) (c : ℤ) (x t : GeneralLinear r F) : rootsOfUnity n F :=
+  (kpTwistedStarMap hn K H c x * (kpTwistedStarMap hn K H c t)⁻¹).left
+
+end TwistedStar
+
 section Normalizations
 
 variable (F : Type*) [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
@@ -107,7 +157,8 @@ variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchim
 /-- The relation "`π̃` lifts to `π`" of Zou (2023), §3.1, (3.2), for the full group `GL_r(F)`
 and the cover `K · (det, det)^c` of `GL_r(F)` with the topology of `D`: `π̃` is irreducible and
 genuine (the coefficients act through the faithful character `ε`), `π` is irreducible, both are
-admissible, and for every `x` with `xⁿ` regular semisimple the characters have values `θ_π̃(x*)`
+admissible, and for every `x` with `xⁿ` regular semisimple the characters have values `θ_π̃(x*)`,
+with `x*` the corrected star map `kpTwistedStarMap`,
 and `θ_π(t)` at `x*` and at the `t` with `tⁿ = xⁿ` satisfying
 `Δ(xⁿ) θ_π̃(x*) = (d_F(d_r) |n|_F^{r/2})⁻¹ ∑_{tⁿ = xⁿ} Δ(t) θ_π(t) ε(x*/t*)`. -/
 def IsKPCharacterLift (hn : (n : F) ≠ 0)
@@ -134,13 +185,13 @@ def IsKPCharacterLift (hn : (n : F) ≠ 0)
     ∃ (hπt : IsAdmissible πt) (hπ : IsAdmissible π),
       ∀ x : GeneralLinear r F, IsRegularSemisimple (x ^ n) →
         ∃ (a : ℂ) (b : GeneralLinear r F → ℂ),
-          HasCharacterValue πt hπt (kpStarMap hn (K.pointwiseMul (determinantTwist H c)) x) a ∧
+          HasCharacterValue πt hπt (kpTwistedStarMap hn K H c x) a ∧
           (∀ t : GeneralLinear r F, t ^ n = x ^ n → HasCharacterValue π hπ t (b t)) ∧
           (kpWeylDiscriminantFactor (x ^ n) : ℂ) * a =
             ((kpCharacterLiftConstant F r n c)⁻¹ : ℂ) *
               ∑ᶠ (t : GeneralLinear r F) (_ : t ^ n = x ^ n),
                 (kpWeylDiscriminantFactor t : ℂ) * b t *
-                  (ε.val (kpStarLiftRatio hn (K.pointwiseMul (determinantTwist H c)) x t) : ℂ)
+                  (ε.val (kpTwistedStarLiftRatio hn K H c x t) : ℂ)
 
 end Relation
 

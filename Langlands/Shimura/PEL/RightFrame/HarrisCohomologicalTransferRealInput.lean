@@ -55,7 +55,6 @@ theorem regularLefschetzRealInput_of_regularTests
   refine ⟨χ, μ, m, f, m * componentCount σ, hμ, hχ, hm, Nat.mul_pos hm hcount, hvalues, ?_⟩
   exact fun P hP => (htrace P hP).2
 
-omit [FiniteDimensional K W] in
 /-- The second index test gives the average of a one-element family with denominator `n`. -/
 theorem regularLefschetzRealInput_of_indexTests
     (h : HarrisKottwitzIndexRealTestsStatement.{0, 0, 0, 0, 0} D C ρ)

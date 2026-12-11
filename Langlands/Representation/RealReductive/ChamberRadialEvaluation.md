@@ -1,0 +1,7 @@
+# Evaluation of chamber radial words
+
+The evaluation calculation in Casselman–Miličić, *Asymptotic behavior of matrix coefficients of admissible representations*, Theorem 3.1, pp. 880–882, moves the two compact factors of a radial word to the coefficient space of a spherical function. Here the coefficient at a point is the evaluation functional on the finite-dimensional space of compact translates.
+
+The inclusion `compactTranslateSmoothInclusion` embeds the translates in the smooth scalar functions. Conjugation of the left compact generator by the inverse of the evaluation point turns the right exponential curve into a left exponential curve. Commutation of the smooth right action with left pullback transfers that derivative to the translate argument. Repeating the identity reverses composition for the left compact block. The right compact block acts in its written order. The split exponential product law identifies a right split derivative on the restriction with ordinary directional differentiation in the split Lie algebra.
+
+`ParabolicPair.eval_chamberRadialWord` combines these identities. The remaining split word acts on the restriction evaluated at the translate argument transformed by the two compact blocks. `ParabolicPair.chamberRadialEvaluation_mem_filtration` extends the identity by linearity to the radial filtration. The resulting span has the same bound on split derivative order and the same scalar coefficient algebra as in `ChamberRadialEnveloping`.

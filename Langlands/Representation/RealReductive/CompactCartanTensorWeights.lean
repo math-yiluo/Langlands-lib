@@ -61,7 +61,8 @@ theorem exists_basis_of_compactCartanWeightSpaces_span
   choose wt hwt using hb
   exact ⟨T, Fintype.ofFinite T, b, wt, hwt⟩
 
-private theorem mem_compactCartanWeightSpace_root_apply
+/-- The action of a root vector adds its root to a Cartan weight. -/
+theorem mem_compactCartanWeightSpace_root_apply
     {d : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ F}
     {η α : 𝔱 →ₗ[ℝ] ℂ} {f : F} {Y : R.complexLieAlgebra}
     (hf : f ∈ R.compactCartanWeightSpace d η) (hY : Y ∈ R.rootSpace 𝔱 α) :

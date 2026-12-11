@@ -23,3 +23,5 @@ Fubini then separates the Levi and nilradical integrals. The diagonal
 trace theorem gives the trace of the integrated smooth slice test as
 the iterated integral over \(K\), \(MA\cap{}^{0}G\), and \(N\), multiplied
 by the Haar scalar from the compact-picture formula.
+`exists_pos_map_and_hasTraceOn_inducedCompactPictureTraceIntegrand` gives
+this scalar together with its forward Haar pushforward identity.

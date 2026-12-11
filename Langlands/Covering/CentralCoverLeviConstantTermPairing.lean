@@ -74,10 +74,24 @@ def CoverLeviConstantTermPairingStatement : Prop :=
         let integrand := coverLeviConstantTermPairingIntegrand hσ iU l jU ψ t (value f)
         Integrable integrand quotientMeasure ∧ T f = ∫ x, integrand x ∂quotientMeasure
 
-set_option maxHeartbeats 800000 in
-theorem coverLeviConstantTermPairing :
-    CoverLeviConstantTermPairingStatement hπ hσ iU l jU rho hN hrho hsmooth hcalc R L := by
-  intro hjU hM hU hR S hS ψ hψ hψInv hDecay t
+/-- The scalar pairing also acts on growth spaces with a negative exponent. -/
+def CoverLeviConstantTermPairingAnyExponentStatement : Prop :=
+  IsUnipotentLift π σ _ jU → IsConnectedReductive M →
+  LeviSubgroup.IsGeometricUnipotentRadical iU →
+  ∀ (S : Set E₁),
+    (∀ x : coverNormOneSubgroup πM,
+      ∃ r : rationalNormOneSubgroup F M, (coverNormOneRationalLift hσM r * x).val ∈ S) →
+    ∀ (ψ : E₁ → ℂ), Continuous ψ → IsLeftInvariantUnder (MonoidHom.range σM) ψ →
+      (∀ m : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ S, ‖ψ x‖ * heightM (πM x) ^ m ≤ C) →
+      ∀ t : E, ∃ T : V →L[ℂ] ℂ, ∀ f : V,
+        let quotientMeasure := measure
+        let integrand := coverLeviConstantTermPairingIntegrand hσ iU l jU ψ t (value f)
+        Integrable integrand quotientMeasure ∧ T f = ∫ x, integrand x ∂quotientMeasure
+
+set_option maxHeartbeats 1300000 in
+theorem coverLeviConstantTermPairing_anyExponent :
+    CoverLeviConstantTermPairingAnyExponentStatement hπ hσ iU l jU rho hN hrho hsmooth hcalc R L := by
+  intro hjU hM hU S hS ψ hψ hψInv hDecay t
   let hj := isUnipotentLift_coverRepresentedRadicalLift iU jU hjU
   let radRange := SubgroupFunctor.range rad
   let Qrad := AdelicSubgroupPoints.RationalQuotient F G radRange
@@ -119,31 +133,42 @@ theorem coverLeviConstantTermPairing :
     change height (AdelicGroupPoints.map F M G q (πM x)) = _
     simp only [adelicHeight, adelicMatrix_restrict]
   let derivative := weightedDerivativeCLM hsmooth hcalc rho π σ hN hrho R L hπ.isCoveringMap 1
-  have hPoint (f : V) (x : E) : ‖value f x‖ ≤ ‖derivative f‖ * height (π x) ^ R := by
-    have hPos := adelicSourceNorm_pos F G rho hN (π x)
-    have hSource : adelicSourceNorm F G rho (π x) ≤ height (π x) := by
-      rw [adelicHeight_eq_scalar_mul_sourceNorm]
-      exact le_mul_of_one_le_left hPos.le (one_le_pow₀ (by exact_mod_cast hN))
-    have hPow := Real.rpow_pos_of_pos hPos R
-    rw [toFun_apply_eq_weight_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hPow,
-      mul_comm]
-    exact mul_le_mul (lp.norm_apply_le_norm ENNReal.top_ne_zero (derivative f) x)
-      (Real.rpow_le_rpow hPos.le hSource hR) hPow.le (norm_nonneg _)
-  obtain ⟨A, hA, hBoundCt⟩ := coverConstantTermHeightBound rad rho hQrad hN lift hj R hR
-  let T₀ := A * height (π t) ^ R
+  let R' := max R 0
+  have hR' : 0 ≤ R' := le_max_right _ _
+  let scale : ℝ := (N : ℝ) ^ (∑ v : NumberField.InfinitePlace F, v.mult)
+  have hscale : 0 < scale := pow_pos (by exact_mod_cast hN) _
+  let factor := scale ^ (-R)
+  have hfactor : 0 ≤ factor := (Real.rpow_pos_of_pos hscale _).le
   have h₀ (x : AdelicGroupPoints F G) : 0 ≤ height x :=
     zero_le_one.trans (one_le_adelicHeight F G rho hN x)
-  have hT₀ : 0 ≤ T₀ := mul_nonneg hA.le (Real.rpow_nonneg (h₀ _) _)
-  have hBoundFiber (f : V) (x : E₁) : ‖fiber f x‖ ≤ ‖derivative f‖ * T₀ * heightM (πM x) ^ R := by
+  have hPower (x : AdelicGroupPoints F G) : adelicSourceNorm F G rho x ^ R ≤ factor * height x ^ R' := by
+    have hsource : adelicSourceNorm F G rho x = height x / scale := by
+      apply (eq_div_iff hscale.ne').mpr
+      rw [adelicHeight_eq_scalar_mul_sourceNorm]
+      exact mul_comm _ _
+    rw [hsource, Real.div_rpow (h₀ x) hscale.le, div_eq_mul_inv, ← Real.rpow_neg hscale.le, mul_comm]
+    exact mul_le_mul_of_nonneg_left
+      (Real.rpow_le_rpow_of_exponent_le (one_le_adelicHeight F G rho hN x) (le_max_left _ _)) hfactor
+  have hPoint (f : V) (x : E) : ‖value f x‖ ≤ (‖derivative f‖ * factor) * height (π x) ^ R' := by
+    have hPos := adelicSourceNorm_pos F G rho hN (π x)
+    have hPow := Real.rpow_pos_of_pos hPos R
+    rw [toFun_apply_eq_weight_mul, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hPow,
+      mul_comm, mul_assoc]
+    exact mul_le_mul (lp.norm_apply_le_norm ENNReal.top_ne_zero (derivative f) x)
+      (hPower _) hPow.le (norm_nonneg _)
+  obtain ⟨A, hA, hBoundCt⟩ := coverConstantTermHeightBound rad rho hQrad hN lift hj R' hR'
+  let T₀ := factor * A * height (π t) ^ R'
+  have hT₀ : 0 ≤ T₀ := mul_nonneg (mul_nonneg hfactor hA.le) (Real.rpow_nonneg (h₀ _) _)
+  have hBoundFiber (f : V) (x : E₁) : ‖fiber f x‖ ≤ ‖derivative f‖ * T₀ * heightM (πM x) ^ R' := by
     change ‖ct f (aM x * t)‖ ≤ _
     calc
-      _ ≤ ‖derivative f‖ * A * height (π (aM x * t)) ^ R :=
-        hBoundCt (value f) (hRat f) _ (norm_nonneg _) (hPoint f) _
-      _ ≤ ‖derivative f‖ * A * (height (π (aM x)) * height (π t)) ^ R := by
+      _ ≤ (‖derivative f‖ * factor) * A * height (π (aM x * t)) ^ R' :=
+        hBoundCt (value f) (hRat f) _ (mul_nonneg (norm_nonneg _) hfactor) (hPoint f) _
+      _ ≤ (‖derivative f‖ * factor) * A * (height (π (aM x)) * height (π t)) ^ R' := by
         rw [map_mul]
         exact mul_le_mul_of_nonneg_left
-          (Real.rpow_le_rpow (h₀ _) (adelicHeight_mul_le F G rho hN _ _) hR)
-          (mul_nonneg (norm_nonneg _) hA.le)
+          (Real.rpow_le_rpow (h₀ _) (adelicHeight_mul_le F G rho hN _ _) hR')
+          (mul_nonneg (mul_nonneg (norm_nonneg _) hfactor) hA.le)
       _ = _ := by
         rw [Real.mul_rpow (h₀ _) (h₀ _), hHeight]
         unfold T₀
@@ -161,7 +186,7 @@ theorem coverLeviConstantTermPairing :
   obtain ⟨B, hB, hBoundIntegral⟩ :=
     exists_bound_coverNormOnePairingIntegrand (π := πM) (σ := σM)
       hπM hσM (rho.restrict q) hN S hS hψInv hDecay
-      (isCompact_singleton (x := (1 : E₁))) hR
+      (isCompact_singleton (x := (1 : E₁))) hR'
   have hEst (f : V) (x : Q₁) : ‖integrand f x‖ ≤ T₀ * B * ‖derivative f‖ := by
     change ‖coverNormOnePairingIntegrand hσM (fiber f) ψ 1 x‖ ≤ _
     refine (hBoundIntegral (fiber f) (hFiberInv f) _ (mul_nonneg (norm_nonneg _) hT₀)
@@ -212,5 +237,10 @@ theorem coverLeviConstantTermPairing :
     ‖linear (g - f)‖ ≤ C * ‖derivative (g - f)‖ := hnorm _
     _ < C * (ε / C) := mul_lt_mul_of_pos_left hg hC
     _ = ε := by rw [← mul_div_assoc, mul_div_cancel_left₀ _ hC.ne']
+
+theorem coverLeviConstantTermPairing :
+    CoverLeviConstantTermPairingStatement hπ hσ iU l jU rho hN hrho hsmooth hcalc R L := by
+  intro hjU hM hU _
+  exact coverLeviConstantTermPairing_anyExponent hπ hσ iU l jU rho hN hrho hsmooth hcalc R L hjU hM hU
 
 end Langlands.Covering.CentralCover

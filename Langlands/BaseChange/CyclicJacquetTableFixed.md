@@ -1,0 +1,5 @@
+# Irreducible twist-fixed grades of a cyclic Steinberg Jacquet module
+
+Let \(\zeta\) be a primitive \(r\)-th root of complex norm one. The \(r\) source rows have phases \(1,\zeta,\ldots,\zeta^{r-1}\), as in Waldspurger 1991, II.1 and III.5. Each table grade is the external tensor of the normalized products in its target blocks. Under the phase hypothesis these products are admissible and irreducible. Admissible Schur's lemma gives scalar endomorphisms in each block, so the external tensor is irreducible.
+
+The twist is induced by the unramified character with uniformizer value \(\zeta\), composed with the determinant. On the Levi it is the product of the block twists. An equivalence with the twist gives a nonzero intertwiner at each coordinate of the external tensor. Schur's lemma makes each such map an equivalence. Uniqueness of cuspidal support gives invariance under the phase rotation in each block. Primitivity forces the cut lengths to be constant across all \(r\) source rows. The prescribed margins then give \(r\mid C_i\) for each target block size \(C_i\), and the common entry \(C_i/r\) identifies the equal-row table.

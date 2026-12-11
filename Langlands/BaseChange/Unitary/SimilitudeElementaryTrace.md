@@ -30,12 +30,19 @@ parameter and the product over field factors. For a field extension of
 degree \(l\) the upper residue cardinality is \(q^l\).
 
 The two detection statements use an irreducible admissible
-representation. They express the parahoric hypothesis by identifying
-the actual Levi points with connected reductive rational point factors
-and transporting the chosen level to their parahorics in the sense of
-`ParahoricBuildingData`. A nonzero elementary trace implies the
-representation is a subquotient of normalized smooth induction from
-the actual upper Borel. The inducing character is inflated from an
+representation. Their level hypothesis is stated in the coordinates of
+the model: the Levi part of the level, its intersection with the
+block-diagonal Levi, contains a conjugate, by an element of that Levi,
+of the standard Iwahori subgroup `leviIwahori` of the Levi from
+`SimilitudeIwahori` (block-diagonal elements of the hyperspecial level
+whose entries below the diagonal lie in the maximal ideal of every
+coefficient factor). The levels of the Levi that are parahoric for the
+integral structure of the model are examples, among them the Levi part
+of the hyperspecial level itself (`leviIwahori_le_K`). The hypothesis
+asks for containment, not equality: vectors fixed by the Levi part of
+the level are then fixed by the conjugated Iwahori subgroup. A nonzero
+elementary trace implies the representation is a subquotient of
+normalized smooth induction from the actual upper Borel. The inducing character is inflated from an
 unramified torus character and multiplied by the positive half-modulus.
 The torus character is trivial on its intersection with the hyperspecial.
 

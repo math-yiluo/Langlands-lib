@@ -95,6 +95,58 @@ def similitudeHaarInChart {r : ℝ} {hr : 0 ≤ r} {hr₁ : r < 1}
     (μ : Measure σ.similitudeLieAlgebra) : Measure (σ.normSimilitudeCongruence hr hr₁) :=
   (μ.comap (Subtype.val : closedBall (0 : σ.similitudeLieAlgebra) r → σ.similitudeLieAlgebra)).map e
 
+/-- Transporting additive Haar on an ultrametric ball gives group Haar when the chart
+preserves distances to the underlying units and those units have distance less than one
+from the identity. -/
+theorem isHaarMeasure_map_comap_closedBall_of_normCongruence
+    {X H C : Type*} [NormedAddCommGroup X] [IsUltrametricDist X] [ProperSpace X]
+    [MeasurableSpace X] [BorelSpace X]
+    [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
+    [NormedRing C] [IsUltrametricDist C] {r : ℝ} (hr : 0 < r)
+    (e : closedBall (0 : X) r ≃ₜ H) (u : H →* Cˣ)
+    (hu : ∀ k, ‖(u k : C) - 1‖ < 1)
+    (hDist : ∀ x y, dist (u (e x) : C) (u (e y) : C) = dist x y)
+    (μ : Measure X) [μ.IsAddHaarMeasure] :
+    ((μ.comap (Subtype.val : closedBall (0 : X) r → X)).map e).IsHaarMeasure := by
+  let D := closedBall (0 : X) r
+  let m := μ.comap (Subtype.val : D → X)
+  let ν := m.map e
+  have he : Measurable e := e.continuous.measurable
+  have hMass : ν univ = μ D := by
+    change (m.map e) univ = _
+    rw [map_apply he MeasurableSet.univ, preimage_univ]
+    have hj := MeasurableEmbedding.subtype_coe
+      (isClosed_closedBall (x := (0 : X)) (ε := r)).measurableSet
+    rw [hj.comap_apply, image_univ, Subtype.range_coe]
+  let : ν.IsMulLeftInvariant := ⟨fun k => by
+    let g (v : H) : C := u v
+    have hmul (a b : H) : g (a * b) = g a * g b :=
+      congrArg Units.val (_root_.map_mul u a b)
+    let T₀ : D ≃ D := (e.toEquiv.trans (Equiv.mulLeft k)).trans e.symm.toEquiv
+    have hT (x : D) : e (T₀ x) = k * e x := e.apply_symm_apply _
+    let T : D ≃ᵢ D := ⟨T₀, Isometry.of_dist_eq fun x y => calc
+      dist (T₀ x) (T₀ y) = dist (g (e (T₀ x))) (g (e (T₀ y))) := (hDist _ _).symm
+      _ = dist (g (e x)) (g (e y)) := by
+        rw [hT, hT, hmul, hmul, dist_eq_norm, dist_eq_norm, ← mul_sub]
+        exact norm_mul_eq_of_norm_sub_one_lt_one (hu k) _
+      _ = dist x y := hDist _ _⟩
+    have hfun : (k * · : H → H) ∘ e = e ∘ T := funext fun x => (hT x).symm
+    change (m.map e).map (k * · : H → H) = m.map e
+    rw [Measure.map_map (measurable_const_mul k) he, hfun,
+      ← Measure.map_map he T.continuous.measurable,
+      map_comap_closedBall_of_isometryEquiv μ hr.le T]⟩
+  have hD : IsCompact D := isCompact_closedBall _ _
+  have hH : IsCompact (univ : Set H) := by
+    let : CompactSpace D := isCompact_iff_compactSpace.mp hD
+    rw [← e.surjective.range_eq]
+    exact isCompact_range e.continuous
+  refine isHaarMeasure_of_isCompact_nonempty_interior ν univ hH (by simp) ?_ ?_
+  · rw [hMass]
+    exact (IsUltrametricDist.isOpen_closedBall (0 : X) hr.ne').measure_ne_zero μ
+      ⟨0, mem_closedBall_self hr.le⟩
+  · rw [hMass]
+    exact hD.measure_lt_top.ne
+
 variable [FiniteDimensional F A] [ProperSpace F]
 
 private theorem isHaarMeasure_similitudeHaarInChart {r : ℝ} (hr : 0 < r) (hr₁ : r < 1)
@@ -103,48 +155,11 @@ private theorem isHaarMeasure_similitudeHaarInChart {r : ℝ} (hr : 0 < r) (hr�
       dist x y) (μ : Measure σ.similitudeLieAlgebra) [μ.IsAddHaarMeasure] :
     (σ.similitudeHaarInChart e μ).IsHaarMeasure := by
   let L := σ.similitudeLieAlgebra
-  let D := closedBall (0 : L) r
-  let K := σ.normSimilitudeCongruence hr.le hr₁
-  let m := μ.comap (Subtype.val : D → L)
-  let ν := σ.similitudeHaarInChart e μ
   let : IsUltrametricDist L := IsUltrametricDist.subtype (· ∈ L)
   let : ProperSpace L := FiniteDimensional.proper F L
-  have he : Measurable e := e.continuous.measurable
-  have hMass : ν univ = μ D := by
-    change (m.map e) univ = _
-    rw [map_apply he MeasurableSet.univ, preimage_univ]
-    have hj := MeasurableEmbedding.subtype_coe
-      (isClosed_closedBall (x := (0 : L)) (ε := r)).measurableSet
-    rw [hj.comap_apply, image_univ, Subtype.range_coe]
-  let : ν.IsMulLeftInvariant := ⟨fun k => by
-    let g (v : K) : A := σ.underlyingUnit v.val
-    have hmul (a b : K) : g (a * b) = g a * g b :=
-      congrArg Units.val (_root_.map_mul σ.underlyingUnit a.val b.val)
-    let T₀ : D ≃ D := (e.toEquiv.trans (Equiv.mulLeft k)).trans e.symm.toEquiv
-    have hT (x : D) : e (T₀ x) = k * e x := e.apply_symm_apply _
-    let T : D ≃ᵢ D := ⟨T₀, Isometry.of_dist_eq fun x y => calc
-      dist (T₀ x) (T₀ y) = dist (g (e (T₀ x))) (g (e (T₀ y))) := (hDist _ _).symm
-      _ = dist (g (e x)) (g (e y)) := by
-        rw [hT, hT, hmul, hmul, dist_eq_norm, dist_eq_norm, ← mul_sub]
-        exact norm_mul_eq_of_norm_sub_one_lt_one
-          ((show ‖g k - 1‖ ≤ r from k.property).trans_lt hr₁) _
-      _ = dist x y := hDist _ _⟩
-    have hfun : (k * · : K → K) ∘ e = e ∘ T := funext fun x => (hT x).symm
-    change (m.map e).map (k * · : K → K) = m.map e
-    rw [Measure.map_map (measurable_const_mul k) he, hfun,
-      ← Measure.map_map he T.continuous.measurable,
-      map_comap_closedBall_of_isometryEquiv μ hr.le T]⟩
-  have hD : IsCompact D := isCompact_closedBall _ _
-  have hK : IsCompact (univ : Set K) := by
-    let : CompactSpace D := isCompact_iff_compactSpace.mp hD
-    rw [← e.surjective.range_eq]
-    exact isCompact_range e.continuous
-  refine isHaarMeasure_of_isCompact_nonempty_interior ν univ hK (by simp) ?_ ?_
-  · rw [hMass]
-    exact (IsUltrametricDist.isOpen_closedBall (0 : L) hr.ne').measure_ne_zero μ
-      ⟨0, mem_closedBall_self hr.le⟩
-  · rw [hMass]
-    exact hD.measure_lt_top.ne
+  exact isHaarMeasure_map_comap_closedBall_of_normCongruence hr e
+    (σ.underlyingUnit.comp (σ.normSimilitudeCongruence hr.le hr₁).subtype)
+    (fun k => (show ‖(σ.underlyingUnit k.val : A) - 1‖ ≤ r from k.property).trans_lt hr₁) hDist μ
 
 variable [CharZero F] [IsUltrametricDist F] [Nontrivial A]
 

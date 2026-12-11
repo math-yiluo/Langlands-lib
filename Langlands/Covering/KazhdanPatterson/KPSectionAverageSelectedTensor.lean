@@ -22,6 +22,7 @@ open Filter Function _root_.MeasureTheory NumberField _root_.Topology
 open Langlands.Global Langlands.Covering.GenuineAutomorphic
 open Langlands.Global.PrimitiveAdelicHeight
 open Langlands.Global.RankinSelbergGlobal.GaugeDescent
+open Langlands.NormalizedIntertwining.Archimedean
 open NormalizedTwoCocycle.Extension (projection sectionMap)
 open scoped Classical RestrictedProduct
 
@@ -304,6 +305,75 @@ private theorem compactSpace_kpFiniteCompactPreimage [Finite A] :
   exact (kpNumberFieldAdelicProjection_isProperMap D hOpen hπ).isCompact_preimage
     ((FiniteAdelicGL.isCompact_standardIntegral K r).image (AdelicGL.ofFinite K r).continuous)
 
+omit [∀ v, IsTopologicalGroup (E v)] in
+private theorem kpSectionAverage_padPlaces {f : G → ℂ} {S : Finset V}
+    {φ : (∀ q : S, E q.val) → ℂ} {Φ : ∀ q, E q → ℂ}
+    (hΦ : ∀ q ∉ S, Φ q 1 = 1)
+    (hφ : ∀ z : D.RestrictedLocalCovers,
+      avg f (D.coverMap z) =
+        φ (fun q => z q.val) * ∏ᶠ q : {q // q ∉ S}, Φ q.val (z q.val))
+    (y : ∀ q : S, E q.val) : avg f (D.coverMap (padPlaces D S y)) = φ y := by
+  rw [hφ, show (fun q : S => padPlaces D S y q.val) = y from
+    funext (padPlaces_apply_mem D y)]
+  rw [finprod_congr (fun q => by rw [padPlaces_apply_notMem D y q.property, hΦ q.val q.property]),
+    finprod_one, mul_one]
+
+include hOpen hπ hσ in
+private theorem finiteDimensional_kpSectionAverageSliceSpan [Finite A] [CompactSpace Q]
+    [IsFiniteMeasure μ] [SMulInvariantMeasure (kpAdelicLocalProduct D H) Q μ]
+    (hH : IsKPLocalMaximalAbelianFamily D H) (hχ : IsKPStarCharacter D c σ _ hc ω χ)
+    {f : G → ℂ} (hf : f ∈ Γ ω) (S : Finset V) (q : S)
+    (hfinite : ∀ v : NumberField.InfinitePlace K, q.val = .inr v → IsInfiniteCompactFinite π f)
+    (φ : (∀ q : S, E q.val) → ℂ) (hφ : ∀ y, avg f (D.coverMap (padPlaces D S y)) = φ y) :
+    FiniteDimensional ℂ (kpSelectedPlaceSliceSpan φ q) := by
+  let U := kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ
+  have hlaw := isBorelInducedLaw_kpSectionAverage D c hOpen hπ hA σ hσ H hT χ μ hH hχ hf
+  let P : Set (E q.val) :=
+    Set.range fun p : (kpLocalLiftedUnipotent D hA q.val) × H q.val => p.1.val * p.2.val
+  let C : Set (E q.val) := kpSelectedPlaceCompact D q.val
+  let η (p : P) : ℂ :=
+    kpSectionFactor π (kpAdelicLocalProduct D H) hB χ
+      ⟨_, localEmbedding_mem_kpAdelicLocalProduct D H q.val (Classical.choose p.property).2.property⟩
+  let T := kpLocalTorusPreimage D q.val
+  let L := Quotient (QuotientGroup.rightRel ((H q.val).subgroupOf T))
+  let : Finite L := finite_kpLocalTorusCosets D hH hA q.val
+  let : Fintype L := Fintype.ofFinite L
+  let R : Finset (E q.val) := Finset.univ.image fun a : L => (Quotient.out a : T).val
+  let : FiniteDimensional ℂ (kpSelectedPlaceRightSpan φ q C) := by
+    rcases q with ⟨v | v, hv⟩
+    · let B := kpFiniteCompactPreimage D
+      let : CompactSpace B := compactSpace_kpFiniteCompactPreimage D hOpen hπ
+      have hBfinite (k : B) : AdelicGL.infinite K r (π k) = 1 := by
+        obtain ⟨_, _, hk⟩ := k.property
+        rw [← hk]
+        exact AdelicGL.infinite_ofFinite K r _
+      exact finiteDimensional_kpSectionAverageRightSpan D hOpen hπ c hA σ hσ H hT χ μ hH hχ
+        hf S ⟨.inl v, hv⟩ _ B (fun _ hk => localEmbedding_mem_finiteCompactPreimage D v hk)
+        (finiteDimensional_rightSpan_of_finiteLevel D hOpen hf.1.2.2.1 B hBfinite) φ hφ
+    · exact finiteDimensional_kpSectionAverageRightSpan D hOpen hπ c hA σ hσ H hT χ μ hH hχ
+        hf S ⟨.inr v, hv⟩ _ (infiniteCompactPreimage π)
+        (fun _ hk => localEmbedding_mem_infiniteCompactPreimage D v hk) (hfinite v rfl) φ hφ
+  apply finiteDimensional_kpSelectedPlaceSliceSpan φ q P C η R
+  · intro x
+    obtain ⟨u, hu, t, ht, k, hk, hx⟩ := exists_unipotent_mul_torus_mul_selectedCompact D hA q.val x
+    let c₀ : L := Quotient.mk'' (⟨t, ht⟩ : T)
+    let a : E q.val := (Quotient.out c₀ : T).val
+    have hta : t * a⁻¹ ∈ H q.val := rightRel_subgroupOf_mul_inv_out_mem (⟨t, ht⟩ : T)
+    have ha : a ∈ R := Finset.mem_image.mpr ⟨c₀, Finset.mem_univ _, rfl⟩
+    refine ⟨⟨u * (t * a⁻¹), ⟨(⟨u, hu⟩, ⟨t * a⁻¹, hta⟩), rfl⟩⟩, ⟨a, ha⟩, ⟨k, hk⟩, ?_⟩
+    change x = u * (t * a⁻¹) * a * k
+    rw [hx]
+    group
+  · intro p y x
+    rw [← hφ (update y q (p.val * x)), ← hφ (update y q x),
+      padPlaces_update, padPlaces_update, ← D.localEmbedding_mul_coverMap_replaceAt]
+    let uh := Classical.choose p.property
+    have hp : uh.1.val * uh.2.val = p.val := Classical.choose_spec p.property
+    rw [← hp, map_mul, mul_assoc]
+    rw [apply_localEmbedding_mul_of_mem_kpLocalLiftedUnipotent D hA U.lift U.isUnipotentLift
+      hlaw.2 q.val uh.1.property]
+    exact hlaw.1 ⟨_, localEmbedding_mem_kpAdelicLocalProduct D H q.val uh.2.property⟩ _
+
 /-- A compact-finite Eisenstein section's selected factor in a star average is a finite
 sum of products of functions in the corresponding one-place slice spans. -/
 def KPSectionAverageSelectedTensorStatement : Prop :=
@@ -328,57 +398,71 @@ theorem kpSectionAverageSelectedTensor :
   let : CompactSpace Q := hQ
   let : IsFiniteMeasure μ := hμ
   let : SMulInvariantMeasure (kpAdelicLocalProduct D H) Q μ := hμinv
-  have hφpad (y : ∀ q : S, E q.val) : avg f (D.coverMap (padPlaces D S y)) = φ y := by
-    rw [hφ, show (fun q : S => padPlaces D S y q.val) = y from
-      funext (padPlaces_apply_mem D y)]
-    rw [finprod_congr (fun q => by rw [padPlaces_apply_notMem D y q.property, hΦ q.val q.property]),
-      finprod_one, mul_one]
-  let U := kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ
-  have hlaw := isBorelInducedLaw_kpSectionAverage D c hOpen hπ hA σ hσ H hT χ μ hH hχ hf
-  let P (q : S) : Set (E q.val) :=
-    Set.range fun p : (kpLocalLiftedUnipotent D hA q.val) × H q.val => p.1.val * p.2.val
-  let C (q : S) : Set (E q.val) := kpSelectedPlaceCompact D q.val
-  let η (q : S) (p : P q) : ℂ :=
-    kpSectionFactor π (kpAdelicLocalProduct D H) hB χ
-      ⟨_, localEmbedding_mem_kpAdelicLocalProduct D H q.val (Classical.choose p.property).2.property⟩
-  let T (q : S) := kpLocalTorusPreimage D q.val
-  let L (q : S) := Quotient (QuotientGroup.rightRel ((H q.val).subgroupOf (T q)))
-  let (q : S) : Finite (L q) := finite_kpLocalTorusCosets D hH hA q.val
-  let (q : S) : Fintype (L q) := Fintype.ofFinite (L q)
-  let R (q : S) : Finset (E q.val) := Finset.univ.image fun a : L q => (Quotient.out a : T q).val
-  refine kpSelectedPlaceTensorExpansion φ P C η R ?_ ?_ ?_
-  · intro q x
-    obtain ⟨u, hu, t, ht, k, hk, hx⟩ := exists_unipotent_mul_torus_mul_selectedCompact D hA q.val x
-    let c₀ : L q := Quotient.mk'' (⟨t, ht⟩ : T q)
-    let a : E q.val := (Quotient.out c₀ : T q).val
-    have hta : t * a⁻¹ ∈ H q.val := rightRel_subgroupOf_mul_inv_out_mem (⟨t, ht⟩ : T q)
-    have ha : a ∈ R q := Finset.mem_image.mpr ⟨c₀, Finset.mem_univ _, rfl⟩
-    refine ⟨⟨u * (t * a⁻¹), ⟨(⟨u, hu⟩, ⟨t * a⁻¹, hta⟩), rfl⟩⟩, ⟨a, ha⟩, ⟨k, hk⟩, ?_⟩
-    change x = u * (t * a⁻¹) * a * k
-    rw [hx]
-    group
-  · intro q p y x
-    rw [← hφpad (update y q (p.val * x)), ← hφpad (update y q x),
-      padPlaces_update, padPlaces_update, ← D.localEmbedding_mul_coverMap_replaceAt]
-    let uh := Classical.choose p.property
-    have hp : uh.1.val * uh.2.val = p.val := Classical.choose_spec p.property
-    rw [← hp, map_mul, mul_assoc]
-    rw [apply_localEmbedding_mul_of_mem_kpLocalLiftedUnipotent D hA U.lift U.isUnipotentLift
-      hlaw.2 q.val uh.1.property]
-    exact hlaw.1 ⟨_, localEmbedding_mem_kpAdelicLocalProduct D H q.val uh.2.property⟩ _
-  · intro q
-    rcases q with ⟨v | v, hv⟩
-    · let B := kpFiniteCompactPreimage D
-      let : CompactSpace B := compactSpace_kpFiniteCompactPreimage D hOpen hπ
-      have hBfinite (k : B) : AdelicGL.infinite K r (π k) = 1 := by
-        obtain ⟨_, _, hk⟩ := k.property
-        rw [← hk]
-        exact AdelicGL.infinite_ofFinite K r _
-      exact finiteDimensional_kpSectionAverageRightSpan D hOpen hπ c hA σ hσ H hT χ μ hH hχ
-        hf S ⟨.inl v, hv⟩ _ B (fun _ hk => localEmbedding_mem_finiteCompactPreimage D v hk)
-        (finiteDimensional_rightSpan_of_finiteLevel D hOpen hf.1.2.2.1 B hBfinite) φ hφpad
-    · exact finiteDimensional_kpSectionAverageRightSpan D hOpen hπ c hA σ hσ H hT χ μ hH hχ
-        hf S ⟨.inr v, hv⟩ _ (infiniteCompactPreimage π)
-        (fun _ hk => localEmbedding_mem_infiniteCompactPreimage D v hk) hfcompact φ hφpad
+  let (q : S) : FiniteDimensional ℂ (kpSelectedPlaceSliceSpan φ q) :=
+    finiteDimensional_kpSectionAverageSliceSpan D hOpen hπ c hA σ hσ H hT χ μ hH hχ hf S q
+      (fun _ _ => hfcompact) φ (kpSectionAverage_padPlaces D c σ H hT χ μ hΦ hφ)
+  exact exists_grid_interpolation (kpSelectedPlaceSliceSpan φ) φ (mem_kpSelectedPlaceSliceSpan φ)
+
+/-- The finite selected coordinates of a star average admit simultaneous
+interpolation with all the other coordinates kept as parameters. -/
+def KPSectionAverageFinitePlaceTensorStatement : Prop :=
+  Finite A → CompactSpace Q → IsFiniteMeasure μ → SMulInvariantMeasure (kpAdelicLocalProduct D H) Q μ →
+  IsKPLocalMaximalAbelianFamily D H →
+  ∀ (hcH : kpPowerCenterPreimage D c ≤ kpAdelicLocalProduct D H)
+    (ω : kpPowerCenterPreimage D c →* ℂˣ), IsKPStarCharacter D c σ _ hcH ω χ →
+  ∀ f ∈ Γ ω, ∀ (S T : Finset V) (hTS : T ⊆ S),
+    (∀ q ∈ T, ∃ v : Global.FinitePlace K, q = .inl v) →
+    ∀ (φ : (∀ q : S, E q.val) → ℂ) (Φ : ∀ q, E q → ℂ),
+      (∀ q ∉ S, Φ q 1 = 1) →
+      (∀ z : D.RestrictedLocalCovers,
+        avg f (D.coverMap z) = φ (fun q => z q.val) * ∏ᶠ q : {q // q ∉ S}, Φ q.val (z q.val)) →
+      ∃ (s : Finset (∀ q : T, E q.val)) (e : ∀ q : T, E q.val → E q.val → ℂ),
+        (∀ q x, e q x ∈ kpSelectedPlaceSliceSpan φ ⟨q.val, hTS q.property⟩) ∧
+        ∀ y, φ y = ∑ z ∈ s,
+          φ (fun q => if h : q.val ∈ T then z ⟨q.val, h⟩ else y q) *
+            ∏ q : T, e q (z q) (y ⟨q.val, hTS q.property⟩)
+
+set_option maxHeartbeats 800000 in
+theorem kpSectionAverageFinitePlaceTensor :
+    KPSectionAverageFinitePlaceTensorStatement D hOpen hπ c hA σ hσ H hT χ μ := by
+  intro hAfinite hQ hμ hμinv hH hcH ω hχ f hf S T hTS hTfinite φ Φ hΦ hφ
+  let : Finite A := hAfinite
+  let : CompactSpace Q := hQ
+  let : IsFiniteMeasure μ := hμ
+  let : SMulInvariantMeasure (kpAdelicLocalProduct D H) Q μ := hμinv
+  let i (q : T) : S := ⟨q.val, hTS q.property⟩
+  let W (q : T) := kpSelectedPlaceSliceSpan φ (i q)
+  let (q : T) : FiniteDimensional ℂ (W q) :=
+    finiteDimensional_kpSectionAverageSliceSpan D hOpen hπ c hA σ hσ H hT χ μ hH hχ hf S (i q)
+      (fun v hv => by
+        obtain ⟨v', hv'⟩ := hTfinite q.val q.property
+        exact (Sum.inl_ne_inr (hv'.symm.trans hv)).elim) φ
+      (kpSectionAverage_padPlaces D c σ H hT χ μ hΦ hφ)
+  choose R e he hint using fun q : T => exists_finset_interpolation (W q)
+  refine ⟨Fintype.piFinset R, e, he, fun y => ?_⟩
+  let b (z : ∀ q : T, E q.val) (q : S) : E q.val :=
+    if h : q.val ∈ T then z ⟨q.val, h⟩ else y q
+  have hupdate (q : T) (z : ∀ v : T, E v.val) (x : E q.val) :
+      b (update z q x) = update (b z) (i q) x := by
+    funext v
+    by_cases hv : v = i q
+    · subst v
+      simp [b, i, q.property]
+    · have hval : v.val ≠ q.val := fun h => hv (Subtype.ext h)
+      rw [update_of_ne hv]
+      by_cases h : v.val ∈ T
+      · simp [b, h, update_of_ne (show (⟨v.val, h⟩ : T) ≠ q from
+          fun heq => hval (congrArg Subtype.val heq))]
+      · simp [b, h]
+  have hφy (q : T) (z : ∀ v : T, E v.val) :
+      (fun x => φ (b (update z q x))) ∈ W q := by
+    simp_rw [hupdate]
+    exact mem_kpSelectedPlaceSliceSpan φ (i q) (b z)
+  have hb : b (fun q => y (i q)) = y := by
+    funext q
+    by_cases h : q.val ∈ T <;> simp [b, i, h]
+  change φ y = ∑ z ∈ Fintype.piFinset R, φ (b z) * ∏ q : T, e q (z q) (y (i q))
+  simpa only [hb] using
+    grid_interpolation W R e hint (fun z => φ (b z)) hφy (fun q => y (i q))
 
 end Langlands.KazhdanPatterson

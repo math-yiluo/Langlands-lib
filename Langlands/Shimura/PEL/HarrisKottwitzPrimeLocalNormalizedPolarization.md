@@ -18,3 +18,5 @@ The normalized pairing takes values in the integral twist on the transported
 lattice. The integral-pairing criterion for a lattice realization therefore
 produces an actual prime-to-\(p\) polarization, whose localized map is the
 positive scalar multiple of the transported polarization.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

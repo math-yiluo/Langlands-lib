@@ -1,17 +1,19 @@
 import Langlands.Representation.RealReductive.EllipticCartanConnectedFormulaExtension
+import Langlands.Representation.RealReductive.IrreducibleAdmissibleCharactersProof
 import Langlands.Representation.RealReductive.RegularCharacterInnerConjugation
 
 /-! # The Weyl formula of an identity-component constituent -/
 
 noncomputable section
 
-open MeasureTheory
+open MeasureTheory Langlands.Archimedean
 
 set_option autoImplicit false
 
 namespace Langlands.RealReductive.RealReductiveGroup
 
 attribute [local instance 100] LieRing.ofAssociativeRing
+attribute [local instance] connectedComponentNormal
 
 universe u v w
 
@@ -98,6 +100,45 @@ theorem exists_identityComponentCartanAlternant_of_regularCharacter
 
 include hconn hell hP in
 set_option maxHeartbeats 900000 in
+/-- A compact Cartan formula for one constituent gives the ambient Weyl expansion
+when its conjugate character sum is a nonzero multiple of the ambient character. -/
+theorem exists_weylAlternatingExpansion_of_compactCartan_character_sum
+    {δ : HilbertRepresentation.{v, w} G} {χ : R.splitComponent →* ℂˣ} (hχ : Continuous χ)
+    {μ : Measure R.zeroGroup} [μ.IsHaarMeasure] {Θ : R.zeroGroup → ℂ}
+    (hΘ : IsRegularCharacterFunction δ χ μ Θ)
+    (C : Submodule ℂ δ.Space) (hC : IsClosed (C : Set δ.Space))
+    (hstab : ∀ g ∈ H, ∀ x ∈ C, (δ.restrict R.zeroGroup).action g x ∈ C)
+    {θ : (S).zeroGroup → ℂ}
+    (hθ : IsRegularCharacterFunction ((δ.restrict R.zeroGroup).subrepresentation H C hC hstab)
+      (1 : (S).splitComponent →* ℂˣ) ((R.zeroGroupIdentityComponentMeasure μ).comap
+        (S).zeroGroup.subtype) θ)
+    (ω : ZB →* ℂˣ)
+    (hω : ∀ (z : ZB) y, (δ.restrict R.zeroGroup).action ((z : R.cartanSubgroup 𝔥) :
+      R.zeroGroup) y = (ω z : ℂ) • y)
+    (c : ℂ) (hc : c ≠ 0)
+    (hsum : ∀ (r : R.zeroGroup ⧸ H → R.zeroGroup), (∀ q, QuotientGroup.mk (r q) = q) →
+      ∀ x : H, R.IsRegular ((x : R.zeroGroup) : G) →
+        normalSubgroupCharacterSum H r (θ ∘ point) x = c * Θ (x : R.zeroGroup))
+    {lam : 𝔱 →ₗ[ℝ] ℂ} {Δ : Set (𝔱 →ₗ[ℝ] ℂ)} (hΔ : (S).IsPositiveSystem 𝔱 Δ)
+    (hformula : (S).IsCompactCartanCharacterFormula 𝔱 lam Δ θ) :
+    ∃ (η : R.rhoCover 𝔥 P →* ℂˣ) (c : ℂ),
+      R.IsGenuineRhoCoverCharacter 𝔥 P η ∧ R.IsWeylAlternatingExpansion 𝔥 P Θ η c := by
+  let μH := R.zeroGroupIdentityComponentMeasure μ
+  let ν := μH.comap (S).zeroGroup.subtype
+  let : μH.IsHaarMeasure := R.isHaarMeasure_zeroGroupIdentityComponentMeasure hI μ
+  let : ν.IsHaarMeasure := by
+    have hopen : IsOpen ((S).zeroGroup : Set H) := by
+      rw [R.zeroGroup_identityComponent_zeroReductive hI, Subgroup.coe_top]
+      exact isOpen_univ
+    let := R.secondCountableTopology_zeroGroup
+    exact Measure.IsHaarMeasure.comap (f := (S).zeroGroup.subtype) (mH := inferInstance) μH
+      hopen.isOpenEmbedding_subtypeVal
+  obtain ⟨η, d, hηc, hηs, hf⟩ := exists_identityComponentCartanAlternant_of_regularCharacter
+    hI hconn hell hP (ν := ν) hθ ω (fun z _ y => Subtype.ext (hω z y.1)) hΔ hformula
+  exact exists_weylAlternatingExpansion_of_identityComponent_character_sum hconn hell hP hI
+    hχ hΘ C hC hstab θ hθ ω hω c hc hsum η hηc hηs d hf
+
+include hconn hell hP in
 /-- For an irreducible unitary restriction to `⁰G`, the compact Cartan character formula
 of one constituent gives the ambient Weyl expansion. -/
 theorem exists_weylAlternatingExpansion_of_compactCartan_constituent
@@ -115,23 +156,55 @@ theorem exists_weylAlternatingExpansion_of_compactCartan_constituent
     (hformula : (S).IsCompactCartanCharacterFormula 𝔱 lam Δ θ) :
     ∃ (η : R.rhoCover 𝔥 P →* ℂˣ) (c : ℂ),
       R.IsGenuineRhoCoverCharacter 𝔥 P η ∧ R.IsWeylAlternatingExpansion 𝔥 P Θ η c := by
-  let μH := R.zeroGroupIdentityComponentMeasure μ
-  let ν := μH.comap (S).zeroGroup.subtype
-  let : μH.IsHaarMeasure := R.isHaarMeasure_zeroGroupIdentityComponentMeasure hI μ
-  let : ν.IsHaarMeasure := by
-    have hopen : IsOpen ((S).zeroGroup : Set H) := by
-      rw [R.zeroGroup_identityComponent_zeroReductive hI, Subgroup.coe_top]
-      exact isOpen_univ
-    let := R.secondCountableTopology_zeroGroup
-    exact Measure.IsHaarMeasure.comap (f := (S).zeroGroup.subtype) (mH := inferInstance) μH
-      hopen.isOpenEmbedding_subtypeVal
   let iZ : ZB →* R.zeroGroup := (R.cartanSubgroup 𝔥).subtype.comp (ZB).subtype
-  obtain ⟨ω₁, hω⟩ := (δ.restrict R.zeroGroup).exists_circle_character hirr hunit iZ
+  obtain ⟨ω, hω⟩ := (δ.restrict R.zeroGroup).exists_circle_character hirr hunit iZ
     (fun z g => (Subgroup.mem_center_iff.mp z.2 g).symm)
-  let ω := Circle.toUnits.comp ω₁
-  obtain ⟨η, c, hηc, hηs, hf⟩ := exists_identityComponentCartanAlternant_of_regularCharacter
-    hI hconn hell hP (ν := ν) hθ ω (fun z _ y => Subtype.ext (hω z y.1)) hΔ hformula
-  exact exists_weylAlternatingExpansion_of_identityComponent_constituent hconn hell hP hI
-    hχ hΘ hunit hirr C hC hne hstab θ hθ η hηc hηs c hf
+  obtain ⟨c, hc, hsum⟩ := R.exists_identityComponent_character_sum
+    hconn hI hχ hΘ hunit hirr C hC hne hstab θ hθ
+  have hc₀ : c ≠ 0 := by
+    rintro rfl
+    exact (not_le_of_gt (zero_lt_one : (0 : ℝ) < 1)) (by simpa only [Complex.zero_re] using hc)
+  exact exists_weylAlternatingExpansion_of_compactCartan_character_sum hI hconn hell hP hχ hΘ
+    C hC hstab hθ (Circle.toUnits.comp ω) hω c hc₀ hsum hΔ hformula
+
+include hconn hell hP in
+set_option maxHeartbeats 900000 in
+/-- For a representation with scalar commutant whose restriction to the identity
+component is a finite internal sum, compact Cartan formulas for the summands give
+the Weyl expansion of the ambient character. -/
+theorem exists_weylAlternatingExpansion_of_compactCartan_internalSum
+    {δ : HilbertRepresentation.{v, w} G} [Nontrivial δ.Space]
+    {χ : R.splitComponent →* ℂˣ} (hχ : Continuous χ)
+    {μ : Measure R.zeroGroup} [μ.IsHaarMeasure] {Θ : R.zeroGroup → ℂ}
+    (hΘ : IsRegularCharacterFunction δ χ μ Θ)
+    (hscalar : HasScalarCommutantLC (δ.restrict R.zeroGroup).action)
+    {ι : Type*} [Fintype ι] [DecidableEq ι] (C : ι → Submodule ℂ δ.Space)
+    (hC : ∀ j, IsClosed (C j : Set δ.Space)) (hinternal : DirectSum.IsInternal C)
+    (hstab : ∀ j g, g ∈ H → ∀ x ∈ C j, (δ.restrict R.zeroGroup).action g x ∈ C j)
+    (hformula : ∀ j, ∃ (θ : (S).zeroGroup → ℂ) (lam : 𝔱 →ₗ[ℝ] ℂ) (Δ : Set (𝔱 →ₗ[ℝ] ℂ)),
+      IsRegularCharacterFunction
+        ((δ.restrict R.zeroGroup).subrepresentation H (C j) (hC j) (hstab j))
+        (1 : (S).splitComponent →* ℂˣ)
+        ((R.zeroGroupIdentityComponentMeasure μ).comap (S).zeroGroup.subtype) θ ∧
+      (S).IsPositiveSystem 𝔱 Δ ∧ (S).IsCompactCartanCharacterFormula 𝔱 lam Δ θ) :
+    ∃ (η : R.rhoCover 𝔥 P →* ℂˣ) (c : ℂ),
+      R.IsGenuineRhoCoverCharacter 𝔥 P η ∧ R.IsWeylAlternatingExpansion 𝔥 P Θ η c := by
+  let : Finite (R.zeroGroup ⧸ H) := (compactCartanIdentityComponent R₀).2.2.1
+  let ρ := δ.restrict R.zeroGroup
+  let : Nontrivial ρ.Space := inferInstanceAs (Nontrivial δ.Space)
+  obtain ⟨j, c, hc, htrace⟩ := exists_internalSum_conjugateCompressionTraceSum_eq_mul
+    ρ.action H C hC hinternal hstab hscalar
+  obtain ⟨θ, lam, Δ, hθ, hΔ, hformula'⟩ := hformula j
+  have hsum (r : R.zeroGroup ⧸ H → R.zeroGroup) (hr : ∀ q, QuotientGroup.mk (r q) = q) :=
+    R.identityComponent_character_sum_of_compressionTraceSum hconn hI hχ hΘ (C j) (hC j)
+      (hstab j) (internalSumProjection C hC hinternal j)
+      (internalSumProjection_coe C hC hinternal j) θ hθ r c (htrace r hr)
+  let iZ : ZB →* R.zeroGroup := (R.cartanSubgroup 𝔥).subtype.comp (ZB).subtype
+  have hiZ : Continuous iZ := continuous_subtype_val.comp continuous_subtype_val
+  let : Nontrivial ρ.toFrechet.Space := inferInstanceAs (Nontrivial δ.Space)
+  obtain ⟨ω, _, hω⟩ := ρ.toFrechet.exists_units_character_of_scalar_commutant hscalar iZ hiZ
+    (fun z g => (Subgroup.mem_center_iff.mp z.2 g).symm)
+  exact exists_weylAlternatingExpansion_of_compactCartan_character_sum hI hconn hell hP hχ hΘ
+    (C j) (hC j) (hstab j) hθ ω hω c hc hsum hΔ hformula'
 
 end Langlands.RealReductive.RealReductiveGroup

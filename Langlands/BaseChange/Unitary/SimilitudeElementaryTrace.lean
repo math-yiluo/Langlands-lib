@@ -1,7 +1,7 @@
 import Langlands.BaseChange.Unitary.SimilitudeElementaryFunctions
+import Langlands.BaseChange.Unitary.SimilitudeIwahori
 import Langlands.BaseChange.Unitary.SimilitudeLocalTopology
 import Langlands.Correspondence.UnramifiedNormalization
-import Langlands.Geometry.Building.KPParahoric
 import Langlands.Group.GL.BlockIwahoriDefinitions
 import Langlands.Representation.Aubert.General.Parabolic
 import Langlands.Representation.Jacquet.ElementaryTrace
@@ -14,8 +14,6 @@ set_option autoImplicit false
 
 open AlgebraicGeometry MeasureTheory Topology
 open Langlands.Aubert.General (IsSemidirectDecomposition)
-open Langlands.Geometry.Building (ParahoricBuildingData)
-open Langlands.GroupScheme (IsConnectedReductive rationalPoints)
 open Langlands.Shimura (CompactOpenLevel)
 open scoped BigOperators CategoryTheory.MonObj
 
@@ -167,21 +165,6 @@ def IsUnramifiedPrincipalSeriesSubquotient {V : Type*} [AddCommGroup V] [Module 
 
 end SimilitudeModel
 
-/-- A Levi level is parahoric via its identification with the rational points
-of the connected reductive Levi factors over the multiplier field factors. -/
-def IsSimilitudeLeviParahoric {I : Type*} (E : I → Type*) [∀ i, Field (E i)]
-    [∀ i, TopologicalSpace (E i)] [∀ i, ValuativeRel (E i)] [∀ i, IsNonarchimedeanLocalField (E i)]
-    {H : Type*} [Group H] [TopologicalSpace H] (K : Subgroup H) : Prop :=
-  ∃ (M : ∀ i, GroupScheme (Spec (CommRingCat.of (E i)))) (hM : ∀ i, IsConnectedReductive (M i)),
-    let : ∀ i, IsAffineHom (M i).X.hom := fun i => (hM i).isAffineHom
-    let : ∀ i, IsAffine (M i).X.left := fun i => isAffine_of_isAffineHom (M i).X.hom
-    let : ∀ i, TopologicalSpace (rationalPoints (M i)) := fun i =>
-      Langlands.AlgebraicGeometry.PointTopology.rationalPointTopology (E i) (M i).X
-    ∃ (e : H ≃ₜ* (∀ i, rationalPoints (M i))) (P : ∀ i, ParahoricBuildingData (M i))
-      (Q : ∀ i, Subgroup (rationalPoints (M i))),
-      (∀ i, (P i).IsParahoricSubgroup (Q i)) ∧
-        K = (Subgroup.pi Set.univ Q).comap e.toMonoidHom
-
 attribute [local instance high] SimilitudeModel.borelMeasurableSpace
 attribute [local instance] SimilitudeModel.borelSpace
 
@@ -235,19 +218,24 @@ def UnramifiedSimilitudeTwistedElementaryTrace (KL JL : CompactOpenLevel D.upper
       p.upper.rootDensity * LinearMap.trace ℂ _
         (twistedElementaryJacquetAction ρ NL p.leviL hML JL.subgroup A hσN hσM hσJ p.upper.centralLevi)
 
-/-- A nonzero ordinary elementary trace at a parahoric Levi level detects a
-subquotient of normalized unramified principal series. -/
+/-- A nonzero ordinary elementary trace detects a subquotient of normalized unramified
+principal series, when the Levi part of the level contains a conjugate, by an element of
+the Levi, of the standard Iwahori subgroup of the Levi. The levels of the Levi that are
+parahoric for the integral structure of the model are examples. -/
 def UnramifiedSimilitudeElementaryTraceDetection (KF JF : CompactOpenLevel D.base.G)
     (ρ : Representation ℂ D.base.G V) (hρ : IsAdmissible ρ) : Prop :=
   ρ.IsIrreducible →
   IsElementaryTraceLevel KF JF NF p.leviF NbarF p.base.t.val 1 →
-  IsSimilitudeLeviParahoric (fun _ : Unit => F) (KF.subgroup.comap p.leviF.subtype) →
+  (∃ m : p.leviF, (D.base.leviIwahori p.base.shape).map (MulAut.conj m).toMonoidHom ≤
+      KF.subgroup.comap p.leviF.subtype) →
   ∀ hopen : IsOpen (elementarySupport KF p.leviF p.base.t.val 1),
     Character.distribution D.base.normalizedHaar ρ hρ (elementaryFunction p KF hopen) ≠ 0 →
       D.base.IsUnramifiedPrincipalSeriesSubquotient ρ
 
-/-- Twisted parahoric detection for an irreducible upper representation with
-a cyclic intertwiner. -/
+/-- A nonzero twisted elementary trace of an irreducible upper representation with a
+cyclic intertwiner detects a subquotient of normalized unramified principal series of the
+upper group, when the Levi part of the level contains a conjugate, by an element of the
+upper Levi, of the standard Iwahori subgroup of that Levi. -/
 def UnramifiedSimilitudeTwistedElementaryTraceDetection (KL JL : CompactOpenLevel D.upper.G)
     (ρ : Representation ℂ D.upper.G V) (hρ : IsAdmissible ρ)
     (A : ρ.Equiv (ρ.comp D.action.toMonoidHom)) : Prop :=
@@ -256,7 +244,8 @@ def UnramifiedSimilitudeTwistedElementaryTraceDetection (KL JL : CompactOpenLeve
   (∀ g, D.action g ∈ JL.subgroup ↔ g ∈ JL.subgroup) →
   (∀ g, D.action g ∈ NbarL ↔ g ∈ NbarL) →
   (∀ g, D.action g ∈ NL ↔ g ∈ NL) → (∀ g, D.action g ∈ p.leviL ↔ g ∈ p.leviL) →
-  IsSimilitudeLeviParahoric D.extension.B (KL.subgroup.comap p.leviL.subtype) →
+  (∃ m : p.leviL, (D.upper.leviIwahori p.upper.shape).map (MulAut.conj m).toMonoidHom ≤
+      KL.subgroup.comap p.leviL.subtype) →
   ∀ (hσ : Continuous D.action) (hopen : IsOpen (elementarySupport KL p.leviL p.upper.t.val D.action)),
     twistedDistribution D.upper.normalizedHaar ρ hρ A.toLinearMap
         (twistedElementaryFunction p KL hσ hopen) ≠ 0 →

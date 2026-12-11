@@ -22,7 +22,7 @@ variable {E : Type u} {F : Type v} {A : Type w}
   {n : ℕ} (D : CentralSimpleUnitaryData E F A n)
   {Φ : (E →+* ℝ) → (F →+* ℂ)} (C : HarrisSignatureCharts D.toSecondKindInvolution n Φ)
   {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
-  {W : Type a} [AddCommGroup W] [Module L W] [FiniteDimensional L W]
+  {W : Type a} [AddCommGroup W] [Module L W]
   (ρ : (D.rationalInvolution.baseChange L).AlgebraicRepresentation W)
 
 local notation "σ" => D.rationalInvolution
@@ -33,7 +33,7 @@ local notation "G₁" => ↥(normOne σ)
 Both have Kottwitz's stable orbital values. The first has integer traces at the dual
 infinitesimal character and the second has trace `ep / n`. Both vanish spectrally off the dual
 infinitesimal character on representations with the inverse central character. -/
-def HarrisKottwitzIndexRealTestsStatement : Prop :=
+def HarrisKottwitzIndexRealTestsStatement [FiniteDimensional L W] : Prop :=
   letI : Module.Finite ℚ A := D.finite_rat
   IsIrreducibleCoefficient D ρ → (3 ≤ n ∨ ∃ τ, τ ≠ C.distinguished) →
   ∃ χ : Subgroup.center G →* ℂˣ,

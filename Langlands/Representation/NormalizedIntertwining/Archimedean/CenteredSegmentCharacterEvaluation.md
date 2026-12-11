@@ -1,0 +1,5 @@
+# Character evaluation on centered rank-one segment quotients
+
+`centeredSegmentCharacterEvaluation` gives the determinant-character transformation rule for every compact-finite vector of a centered rank-one segment quotient over ℝ or ℂ. For a segment of length \(k+1\), the inducing positions run from \(k/2\) to \(-k/2\) in steps of one.
+
+Induction in stages identifies the descending segment induction with a principal series whose position characters have the corresponding Borel half-modulus twists. Over ℝ the real determinant-character functional supplies a nonzero scalar quotient. Over ℂ evaluation at the identity on the determinant-character block gives the scalar functional from the complex principal-series quotient. The kernel of either functional is a proper compact and Lie stable subspace, so it lies in the largest proper submodule of the descending induction. This largest submodule is the kernel of the quotient map to the given irreducible block. The scalar compact and Lie equations therefore descend to every compact-finite vector of the block. The polar-decomposition evaluation formula gives the transformation rule on the full group.

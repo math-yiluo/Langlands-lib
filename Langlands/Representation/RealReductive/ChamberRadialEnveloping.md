@@ -1,0 +1,5 @@
+# Radial words on the open chamber
+
+For a minimal parabolic pair, every element of the enveloping filtration has a radial expression on the open positive chamber, with split and total lengths at most its filtration degree. The scalar coefficients extend holomorphically to the unit polydisc in the simple-root exponentials. This is the chamber spanning result of Casselman and Miličić, Theorem 2.4 and Proposition 2.6 (printed pp. 877–879), in the coordinates of §4 (printed p. 886).
+
+The real positive-root, split and compact directions span by the Iwasawa decomposition and the root-space description of the nilradical. The corresponding complexified generators span by linearity in the tensor factors. After complexifying the root identity, the two coefficients are the radial inverse denominator and its product with the negative root monomial. Both extend to the polydisc. Applying the filtered radial word reduction gives the enveloping expression. A positive-root generator times an element of degree at most \(d\) has split length at most \(d\), with total length at most \(d+1\).

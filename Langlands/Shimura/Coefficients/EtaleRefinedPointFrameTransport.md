@@ -1,0 +1,7 @@
+# Evaluation of a refined coefficient transport at a point
+
+For an associated sheaf on \(X\), a lift of a map \(f:T\to X\) to the covering scheme gives `inverseImageAssociatedLiftEvaluation`. It evaluates in the frame that the lift defines on the terminal étale chart of \(T\). If \(f\) is étale, `inverseImageAssociatedFrameEvaluation_ofLift_etale` identifies its component on an étale chart of \(T\) with evaluation in the lift composed to a chart of \(X\). The proof compares the first projection of the two lifts into the original cover.
+
+Let \(a,b:C\to X\) be correspondence legs and \(d:T\to C\) a common refinement. Suppose that a stage of the coefficient map from the second leg to the first, pulled back to \(T\) by \(d\), evaluates in the two chosen frames by a module map \(m\). Then `correspondencePointSectionsMap_refinedEvaluation_app` gives the same \(m\) on the coefficient sections at a map \(Z\to C\) equipped with a lift \(s:Z\to T\). The section evaluations use the two original frame lifts precomposed by \(s\).
+
+The proof applies `inverseImageAssociatedFrameEvaluation_comp` to pull the framed equation back by \(s\). The projections of the pulled-back frame are computed in the composite pullback. The comparison `inverseImageComp_assoc` reexpresses the inverse image of the coefficients using \(s\mathbin{\gg} d\). Naturality of the comparisons for inverse image and constant sheaves then identifies the two pulled-back sheaf maps. Applying sections and `sectionsIso` gives the stated equation with the terminal chart evaluations.

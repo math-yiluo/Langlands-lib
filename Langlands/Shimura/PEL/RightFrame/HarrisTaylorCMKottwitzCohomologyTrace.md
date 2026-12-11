@@ -4,6 +4,7 @@
 identity for the automorphic cohomology of one copy of the complex Shimura
 variety. It assumes that the central simple algebra of the Harris datum is a
 division algebra and uses the ordinary level \(K_U\) associated to \(U\).
+The coefficient representation is on a finite-dimensional \(K\)-vector space.
 
 Let \(h=\sum_{g\in s}c(g)[K_UgK_U]\), with \(c(g)\in K\). At the split level
 \(K_U=L_p\times K^{p_0}\) let \(f\) be a rational Hecke element of level \(L_p\).

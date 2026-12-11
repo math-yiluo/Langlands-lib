@@ -1,0 +1,5 @@
+# Root directions in the infinitesimal Cartan decomposition
+
+Casselman and Miličić express a positive-root direction using compact and conjugated compact directions in Lemma 2.2 (printed p. 877). If \(X\) is a vector of weight \(\alpha\), then \(X-X^\dagger\) is compact. Conjugation by \(\exp(-H)\) acts by \(q_\alpha=\exp(-\alpha(H))\) on \(X\) and by \(q_\alpha^{-1}\) on \(X^\dagger\). Subtracting \(q_\alpha\) times the conjugated compact vector from the compact vector therefore gives \((1-q_\alpha^2)X\). The root spaces span the nilradical, so the Iwasawa splitting for a minimal pair gives the spanning conclusion of Corollary 2.3.
+
+The coordinates of §4 (printed p. 886) are the simple-root exponentials \(z_i=\exp(-\alpha_i(H))\). Each \(q_\alpha\) becomes a monomial with nonnegative exponents, with at least one exponent positive. On a closed polydisc of common radius \(r<1\), its norm is at most \(r\). Thus the reciprocal of \(1-q_\alpha^2\) is holomorphic on the unit polydisc and bounded by \(1/(1-r^2)\) on that smaller polydisc.

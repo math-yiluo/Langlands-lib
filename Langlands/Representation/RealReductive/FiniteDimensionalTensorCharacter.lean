@@ -172,6 +172,13 @@ private theorem contMDiff_finiteDimensionalMatrix (i j : Fin (Module.finrank ℂ
   rw [he]
   exact contMDiff_orbitCoefficientFrechet hv coord []
 
+/-- The pointwise trace of a finite-dimensional representation is smooth. -/
+theorem contMDiff_trace_finiteDimensionalMatrix :
+    ContMDiff 𝓘(ℝ, R.lieAlgebra) 𝓘(ℝ, ℂ) ∞
+      (fun g => Matrix.trace (F.finiteDimensionalMatrix g)) := by
+  simpa only [Matrix.trace, Matrix.diag_apply] using
+    contMDiff_finsetSum (t := Finset.univ) (fun i _ => R.contMDiff_finiteDimensionalMatrix F i i)
+
 /-- For full-slice tests, tensoring with a finite-dimensional Hilbert representation
 multiplies the regular character by its pointwise matrix trace. -/
 theorem isRegularCharacterFunction_tensorFiniteDimensional

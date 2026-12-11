@@ -25,3 +25,5 @@ is precisely the condition for equality of the principal congruence
 orbits. This is the finite marking step in the proof of Lan,
 *Arithmetic Compactifications of PEL-Type Shimura Varieties* (2008),
 Proposition 1.4.3.3.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

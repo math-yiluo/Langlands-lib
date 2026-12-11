@@ -1,0 +1,5 @@
+# Finite adelic transport by local unitary conjugators
+
+`HasCofiniteIntegralUnitaryConjugators` asserts that at almost every finite place of the totally real field one can choose a local unitary conjugator whose coordinates and inverse coordinates are integral in the scalar-extended basis of the Harris algebra.
+
+The proof of `isConj_finiteAdelic_of_localUnitary_of_cofiniteIntegral` selects the integral conjugators where they exist and uses the supplied unitary conjugacy at the other places. `unitsOfCoordinates` assembles a finite adelic unit from the local values and inverses. Transport back to the rational tensor algebra preserves the involution. Evaluation at every finite place verifies unitarity and the conjugacy of the underlying adelic units. Equality of the multipliers then gives conjugacy of the similitudes. This is the restricted product step for the local conjugacies in Kottwitz, *On the λ-adic representations associated to some simple Shimura varieties*, Invent. Math. 108 (1992), p. 658.

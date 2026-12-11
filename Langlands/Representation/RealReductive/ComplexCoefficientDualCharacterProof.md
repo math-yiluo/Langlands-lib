@@ -1,0 +1,5 @@
+# Dual infinitesimal character in upper triangular order
+
+The functional on the original highest line is a highest vector for the opposite Borel in the dual. Precomposition by the two reversing permutation matrices puts this vector in the upper triangular convention and replaces each diagonal coordinate by its reverse. Conjugation acts trivially on the enveloping center, so the resulting representation and the contragredient have the same central scalars.
+
+A finite basis transports the representation to a finite-dimensional coordinate space by conjugation of the endomorphisms. That transport preserves irreducibility, the highest vector conditions and each central scalar. The resulting coordinate representation witnesses the infinitesimal character. The opposite weight is obtained from the cyclic highest-weight decomposition in Humphreys, *Introduction to Lie Algebras and Representation Theory* (1972), §20.2, printed pp. 108–109. The matrix calculation applies to the two factors used for the coefficient system of Clozel (1991), (3.6), printed p. 109.

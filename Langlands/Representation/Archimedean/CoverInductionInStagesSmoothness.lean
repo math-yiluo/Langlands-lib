@@ -95,12 +95,13 @@ theorem sectionRightWord_spec {ν : P.ComplexDual} (F : P.inducedSmooth p τ ν)
   have h := iteratedRightDerivative_eq_witness (R.coverOneParameter p) D h₀ hd
   exact ⟨fun w => h w ▸ hc w, fun X w g => by simpa only [h] using hd X w g⟩
 
-/-- Take a full right derivative word on normalized sections and then restrict
-it to the lifted maximal compact. -/
-def coverInducedSectionRightWord (ν : P.ComplexDual) (w : List ↥R.lieAlgebra) :
-    P.inducedSmooth p τ ν →ₗ[ℂ] C(R.coverMaximalCompact p, W) where
-  toFun F := ⟨fun k => iteratedRightDerivative (R.coverOneParameter p) w F.val k.val,
-    ((sectionRightWord_spec p P τ F).1 w).comp continuous_subtype_val⟩
+/-- Take a full right derivative word on normalized sections and pull it back
+along a continuous map into the cover. -/
+def coverInducedSectionRightWordAlong {K : Type*} [TopologicalSpace K] {j : K → E}
+    (hj : Continuous j) (ν : P.ComplexDual) (w : List ↥R.lieAlgebra) :
+    P.inducedSmooth p τ ν →ₗ[ℂ] C(K, W) where
+  toFun F := ⟨fun k => iteratedRightDerivative (R.coverOneParameter p) w F.val (j k),
+    ((sectionRightWord_spec p P τ F).1 w).comp hj⟩
   map_add' F F' := by
     let γ := R.coverOneParameter p
     have h (u : List ↥R.lieAlgebra) :
@@ -114,7 +115,7 @@ def coverInducedSectionRightWord (ν : P.ComplexDual) (w : List ↥R.lieAlgebra)
           exact (((sectionRightWord_spec p P τ F).2 X u g).add
             ((sectionRightWord_spec p P τ F').2 X u g)).deriv
     ext k
-    exact congrFun (h w) k.val
+    exact congrFun (h w) (j k)
   map_smul' c F := by
     let γ := R.coverOneParameter p
     have h (u : List ↥R.lieAlgebra) :
@@ -126,7 +127,13 @@ def coverInducedSectionRightWord (ν : P.ComplexDual) (w : List ↥R.lieAlgebra)
           simp only [iteratedRightDerivative, RealReductive.rightDerivative, ih, Pi.smul_apply, γ]
           exact (((sectionRightWord_spec p P τ F).2 X u g).const_smul c).deriv
     ext k
-    exact congrFun (h w) k.val
+    exact congrFun (h w) (j k)
+
+/-- Take a full right derivative word on normalized sections and then restrict
+it to the lifted maximal compact. -/
+def coverInducedSectionRightWord (ν : P.ComplexDual) (w : List ↥R.lieAlgebra) :
+    P.inducedSmooth p τ ν →ₗ[ℂ] C(R.coverMaximalCompact p, W) :=
+  coverInducedSectionRightWordAlong p P τ continuous_subtype_val ν w
 
 end CompactWords
 

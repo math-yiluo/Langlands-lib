@@ -61,6 +61,8 @@ local notation "μ₁" => stabilizerMeasure F p (iV ≫ q) wA
 the stabilizer integral. It is continuous, has moderate growth, and is
 invariant under the lifted rational target parabolic and adelic target radical. -/
 def CoverBruhatPiecePropertiesStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := hπ
   have := hσ
   have := hjU

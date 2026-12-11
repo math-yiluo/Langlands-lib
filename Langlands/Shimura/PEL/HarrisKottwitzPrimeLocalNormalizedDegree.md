@@ -20,3 +20,5 @@ The degree is locally constant and the dual abelian scheme is connected
 over a connected test. The square-degree formula supplies a positive square
 root, prime to \(p\), from any normalized realization. When degree one
 already works for every realization, the common index is one.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

@@ -18,4 +18,11 @@ estimate bounds the pairing by a multiple of the order-zero weighted derivative
 seminorm. Point evaluation of the constant term gives linearity under the quotient
 integral, and the seminorm bound gives continuity. These functionals give the
 scalar evaluations used for covering cuspidal tests.
+
+`coverLeviConstantTermPairing_anyExponent` gives the same functional for
+every real growth exponent \(R\). It bounds the source norm to the
+power \(R\) by a fixed multiple of the submultiplicative height to the
+power \(\max(R,0)\), and uses that nonnegative height power throughout
+the quotient integral estimate.
+
 [Bernstein–Lapid, §6.2, (6.7)–(6.8), and §8.4, (8.2b)](https://doi.org/10.1090/jams/1020)

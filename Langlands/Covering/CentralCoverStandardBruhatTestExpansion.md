@@ -20,6 +20,10 @@ moderate growth pass to the translated covering Levi fibre, where cusp
 decay makes the test integrable. Linearity of integration gives the
 identity for the finite sum.
 
+`coverLeviTestIntegrand_integrable_of_moderateGrowth` isolates the
+integrability argument for a continuous, moderately growing section
+invariant under the lifted rational parabolic.
+
 These are the norm-one tests of Bernstein and Lapid,
 *On the meromorphic continuation of Eisenstein series*, §6.2,
 equation (6.8), applied to their geometric expansion (6.17) in §6.10.

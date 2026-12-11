@@ -12,8 +12,9 @@ with `n ≠ 0` in `F`, `G̃` is an `n`-fold cover of `G = GL_r(F)` with coeffici
 
 for every `x ∈ G` with `xⁿ` regular semisimple. Here `π` is an irreducible representation of
 `G`, `π̃` is a genuine irreducible representation of `G̃` (on which `μ_n(F)` acts through `ε`),
-`θ` denotes Harish-Chandra characters, `x ↦ x*` is the star map `kpStarMap` of the module
-`MetaplecticStarMap`, and the other symbols are defined below. When it holds, Zou says that
+`θ` denotes Harish-Chandra characters, `x ↦ x*` is the star map `kpTwistedStarMap` (the map
+`kpStarMap` of the module `MetaplecticStarMap`, corrected by a determinant factor on the twisted
+cover; see below), and the other symbols are defined below. When it holds, Zou says that
 `π̃` *lifts to* `π`, and that `π` is a *lift* of `π̃`.
 
 The module treats the full group `GL_r(F)`, which is the case `β = (r)` of Zou's relation for a
@@ -30,6 +31,40 @@ proves that when `tⁿ = xⁿ` the element `x* (t*)⁻¹` lies over `1`. In that
 `inl σ ζ` of `ζ = kpStarLiftRatio hn σ x t`, so `x* = ζ t*`. This `ζ` is the root of unity
 `x*/t*` of (3.2). For other `t` the definition has no meaning, and the relation only uses it at
 `t` with `tⁿ = xⁿ`.
+
+## The star map of the twisted cover
+
+Flicker and Kazhdan (§4, p. 60) define `x* = s(x)ⁿ` for odd `n` and `x* = u(x) s(x)ⁿ` for even
+`n`, where `u` is "a class function which has the property that `x* = s(xⁿ)` for any diagonal
+`x`", and they display the formula of Kazhdan–Patterson (1986), Theorem 2.1, for `u`. Zou (§3.1,
+p. 9) takes `u` "exactly as in" Flicker–Kazhdan. Kazhdan–Patterson (1986), §4, define the same
+map `t = t₀ u` on the cover `G̃^(c)` and state `t(h) = s(hⁿ)` for diagonal `h` (Theorem 4.1 (iii),
+p. 201). The displayed `u` depends only on the characteristic polynomial, not on `c`. It realizes
+the property on the untwisted cover: there `s₀(x)ⁿ = s₀(xⁿ) ∏_{i<j}(x_i, x_j)_n^{n(n−1)/2}` for
+diagonal `x`, and for even `n` the formula gives `u(x) = ∏_{i<j}(x_i, x_j)₂`, the same sign.
+
+On the cover with cocycle `σ = K · (det, det)^c`, `s(x)ⁿ = s(xⁿ) ∏_{0<k<n} σ(xᵏ, x)`, and the
+determinant factor contributes `∏_{0<k<n} H(det xᵏ, det x)^c = H(d, d)^{c n(n−1)/2}` with
+`d = det x`. This is `1` for odd `n`. For even `n` and `H` the Hilbert symbol or its inverse it is
+the quadratic symbol `(d, −1)₂^c`, which need not be `1` when `c` is odd. Example: `F = ℚ₃`,
+`n = 2`, `c = 1`, `r = 1`. The cover is given by the quadratic Hilbert symbol, `u = 1` in rank one,
+and `s(3)² = (3, 3)₂ s(9) = −s(9)`. With the uncorrected star map, the relation would force every
+lift `π̃` of the trivial character of `ℚ₃ˣ` to take the value `−1` at `s(9)`, while the
+central-character condition `ω̃(s(zⁿ)) = ω(z)` of Zou's (3.1) asks for `ω̃(s(9)) = 1`.
+
+The Library therefore uses the star map with the defining property of Flicker and Kazhdan:
+
+- `kpDeterminantStarCorrection H c x = H(det x, det x)^{−c n(n−1)/2}`, an element of `μ_n(F)`;
+- `kpTwistedStarMap hn K H c x = kpDeterminantStarCorrection H c x · kpStarMap hn σ x`, for the
+  cocycle `σ = K · (det, det)^c`. With `K` the Kazhdan–Patterson cocycle `σ^(0)`, this gives
+  `x* = s(xⁿ)` for diagonal `x`, by the two computations above;
+- `projection_kpTwistedStarMap`: the corrected `x*` still lies over `xⁿ`;
+- `kpTwistedStarLiftRatio hn K H c x t`, the first coordinate of `x* (t*)⁻¹` for the corrected
+  map, which is the root of unity `x*/t*` when `tⁿ = xⁿ`, as for `kpStarLiftRatio`.
+
+The correction is trivial when `n` is odd or `c` is even. It multiplies `x*` by a character of
+`det x`, so the corrected map is still equivariant under conjugation, and it is compatible with
+products over the blocks of a Levi subgroup, as in Zou's Lemma 3.5.
 
 ## The factor `Δ`
 
@@ -81,10 +116,12 @@ the faithful character `ε`, a representation `π̃` of `G̃` and a representati
    genuine with respect to `ε`, as in Zou's `Irr_ε(G̃)`.
 2. `π` is irreducible.
 3. Both are admissible (which in the Library includes smoothness). For every `x ∈ GL_r(F)` with
-   `xⁿ` regular semisimple there are a value `a` of the character of `π̃` at `x*` and values
+   `xⁿ` regular semisimple there are a value `a` of the character of `π̃` at
+   `x* = kpTwistedStarMap hn K H c x` and values
    `b t` of the character of `π` at each `t` with `tⁿ = xⁿ`, in the sense of
    `Langlands.JacquetLanglands.HasCharacterValue`, such that
-   `Δ(xⁿ) · a = (d_F(d_r) |n|_F^{r/2})⁻¹ · ∑_{tⁿ = xⁿ} Δ(t) · b t · ε(x*/t*)`.
+   `Δ(xⁿ) · a = (d_F(d_r) |n|_F^{r/2})⁻¹ · ∑_{tⁿ = xⁿ} Δ(t) · b t · ε(x*/t*)`, with
+   `x*/t* = kpTwistedStarLiftRatio hn K H c x t`.
 
 The character values are unique when they exist (`HasCharacterValue.unique`), so `a` is
 `θ_π̃(x*)` and `b t` is `θ_π(t)`. By making the values exist, the relation also asserts that both
@@ -95,7 +132,7 @@ The sum is a `finsum` over `{t | tⁿ = xⁿ}`. This set is finite. As shown abo
 in the commutative étale algebra `F[xⁿ]`, which is a finite product of fields, and `tⁿ = xⁿ` has
 at most `n` solutions in each factor.
 
-For even `n`, `kpStarMap` has its intended meaning (`x* = u(x) s(x)ⁿ`) on the regular semisimple
+For even `n`, `kpStarMap`, and hence `kpTwistedStarMap`, has its intended meaning (`x* = u(x) s(x)ⁿ`) on the regular semisimple
 `x` with `R(x) = ∏_{i<j}(x_i + x_j) ≠ 0`. Every `x` used here satisfies this. If `xⁿ` is regular
 semisimple then the `x_i` are distinct, and `x_i = −x_j` with `i ≠ j` would give `x_iⁿ = x_jⁿ` for
 even `n`. The same holds for each `t` with `tⁿ = xⁿ`.
@@ -120,8 +157,9 @@ Library's statements about Kazhdan–Patterson covers, for example
   restriction, and checks that his (3.2) agrees with their form when the condition holds.
 - The statements about the relation: the correspondence between essentially square-integrable
   classes (the theorem of Flicker–Kazhdan, §26, and Zou's Proposition 3.6 and Definition 3.7).
-  This file defines the relation and proves only `projection_kpStarMap` and
-  `inl_kpStarQuotient`.
+  This file defines the relation and proves only `projection_kpStarMap`,
+  `inl_kpStarQuotient` and `projection_kpTwistedStarMap`. It does not prove that
+  `kpTwistedStarMap` equals `s(xⁿ)` on diagonal `x`; that is the computation explained above.
 
 ## Sources and provenance
 
@@ -135,6 +173,12 @@ Library's statements about Kazhdan–Patterson covers, for example
 - Y. Z. Flicker and D. A. Kazhdan, *Metaplectic correspondence*, Publ. Math. IHÉS 64 (1986),
   53–110. Source `flicker-kazhdan-1986-metaplectic-correspondence`. §26, printed pp. 95–96: the
   definition of "`π̃` corresponds, or lifts, to `π`" by the character relation (26.1), and the
-  theorem on square-integrable representations.
+  theorem on square-integrable representations. §2, printed p. 58: the covers `G̃_m` with cocycle
+  `σ(g, g') (det g, det g')^m`. §4, printed p. 60: the star map and the property `x* = s(xⁿ)` for
+  diagonal `x`.
+- D. A. Kazhdan and S. J. Patterson, *Towards a generalized Shimura correspondence*, Adv. Math.
+  60 (1986). Printed p. 163: `char(F) = 0` and `G̃ = G̃^(c)`. §2, printed pp. 181–182: the
+  function `u` and Theorem 2.1.
+  §4, printed pp. 200–201: `t₀(g) = s(g)ⁿ`, `t = t₀ u` and Theorem 4.1.
 - G. Henniart and B. Lemaire, II.2.10, for the discriminant `D_G`, as recorded in the docstring of
   `Langlands.BaseChange.weylDiscriminant`.

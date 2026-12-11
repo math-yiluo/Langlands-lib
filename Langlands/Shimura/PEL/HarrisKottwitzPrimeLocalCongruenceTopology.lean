@@ -35,6 +35,7 @@ variable {E K A : Type}
     {j : L →+* K} {τ₀ : L →+* ℂ}
     {C : HarrisSignatureCharts D.toSecondKindInvolution n (harrisCMSection E j τ₀)}
     {p : ℕ} [Fact p.Prime] (Dat : HarrisKottwitzPrimeLocalDatum D C p)
+    [Dat.ReferenceLattice]
 
 local notation "R" => PrimeToFiniteAdeles p
 local notation "R₀" => primeToIntegralFiniteAdeles p

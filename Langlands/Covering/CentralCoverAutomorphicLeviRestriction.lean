@@ -39,6 +39,7 @@ local notation "Γ" => parabolicCoverSubgroup σ iU l jU
 restrict to automorphic functions on the induced Levi covering. One maximal
 archimedean compact of the Levi works for all these restrictions. -/
 def CoverAutomorphicLeviRestrictionStatement : Prop :=
+  have := ‹IsAffine U.X.left›;
   have := ‹IsTopologicalGroup E›
   have := hπ
   IsConnectedReductive G → IsParabolicSubgroup p →

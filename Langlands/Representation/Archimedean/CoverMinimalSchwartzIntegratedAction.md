@@ -14,7 +14,9 @@ given measure. For a complete coefficient space, the space of
 continuous compact sections is complete and the product has a Bochner
 integral there. Its integral norm is bounded by the weighted
 \(L^1\) coordinate of the empty derivative word, times a constant
-depending on the chosen orbit. This bound gives a continuous
+depending on the chosen orbit. `coverSchwartzWeightedNorm_integrable_and_eq`
+identifies that coordinate with the integral of the weighted absolute value.
+This bound gives a continuous
 complex-linear map from Schwartz functions to the continuous compact
 picture. Evaluation at a compact point commutes with integration.
 The continuous compact action identifies the integrand with the

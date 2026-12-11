@@ -1,0 +1,7 @@
+# The Cartan involution on a cyclic weight quotient
+
+`IsCartanInvolutionOn d J` says that \(J\) is a complex-linear involution and that \(Jd(X)=d(\theta X)J\). Suppose a continuous finite-dimensional group action differentiates to \(d\) and its compact Cartan weight basis labels the weight of the cyclic generator exactly once. If \(J\) also intertwines the group action with its Cartan twist, the cyclic orbit span has an irreducible quotient carrying an involution for its quotient Lie action. The image of the generator is a nonzero eigenvector of this involution with eigenvalue of square one.
+
+The compact Cartan is fixed by \(\theta\), so its weight filter isolates the generator line and shows that \(J\) preserves the line. The filter preserves every group subrepresentation by naturality under restriction of the derivative. If a proper subrepresentation of the cyclic span had a nonzero projection to the line, it would contain the generator. Hence each proper subrepresentation lies in the filter kernel. A maximal subrepresentation and its transform under \(J\) have a proper sum, so maximality makes the subrepresentation invariant under \(J\). The quotient map intertwines the involution and the derivative, and the coefficient equations descend along this surjective map.
+
+This is a weight-space argument for obtaining the involution needed to separate the compact and noncompact mixed tensor terms in the Casimir computation of Knapp, *Representation Theory of Semisimple Groups* (1986), p. 464.

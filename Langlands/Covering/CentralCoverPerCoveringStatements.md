@@ -27,9 +27,21 @@ statement over all coverings, and it takes exactly the arguments `F G E π σ`:
 - a number field \(F\) (`Field F`, `NumberField F`) in universe `u`;
 - a group scheme \(G\) over \(F\) with `IsAffineHom G.X.hom` and
   `IsAffine G.X.left`;
-- a topological group \(E\) in universe `v`;
+- a group \(E\) with a topology in universe `v`, a topological group where
+  noted below;
 - homomorphisms \(\pi : E \to G(\mathbb A_F)\) (`AdelicGroupPoints F G`) and
   \(\sigma : G(F) \to E\) (`rationalSubgroup F G`).
+
+`CoverTorusEisensteinCommonDomainStatementFor`,
+`CoverTorusIntertwiningCommonDomainStatementFor`,
+`CoverSmoothEisensteinTheoremStatementFor` and
+`CoverTorusCommonDomainStatementFor` write these arguments in their
+signatures, with the instances `Field F`, `NumberField F`,
+`IsAffineHom G.X.hom`, `IsAffine G.X.left`, `Group E`, `TopologicalSpace E`
+and `IsTopologicalGroup E`. The other per-covering propositions take the
+arguments from the section and, as definitions, keep only the instances their
+bodies use; they take `Group E` and `TopologicalSpace E` but not
+`IsTopologicalGroup E`.
 
 The hypotheses `IsFiniteCentralCovering π` and `IsRationalLift π σ` are not
 part of the per-covering propositions. The statements over all coverings and
@@ -193,6 +205,65 @@ by the lifted archimedean compact commutes with \(T_P(\lambda)\) and
 Iwasawa compact, and it commutes with \(I_w\) as every right translation
 does. Averages over that compact therefore commute with the intertwining
 operator, which the route below uses.
+
+## What a proof of the fixed-level parts needs
+
+This module states `CoverSmoothFixedLevelFor` and
+`CoverSmoothIntertwiningFrechetFixedLevelFor`, and the statements
+`CoverSmoothFixedLevelStatement` and
+`CoverSmoothIntertwiningFrechetFixedLevelStatement` over all coverings, and
+does not prove them. They enter
+`coverSmoothEisensteinTheoremStatementFor_of_torusReduction` and
+`coverSmoothEisensteinTheorem_of_torusReduction` as hypotheses. A proof by
+archimedean holomorphic lifting, along the route of the previous section and
+of the section on archimedean holomorphic lifting in the Markdown of
+`CentralCoverSmoothEisensteinStatements`, needs three inputs that the printed
+sources do not supply for genuine coverings.
+
+1. *Lifting for inducing data of finite length.* Bernstein–Krötz,
+   Theorem 11.6, constructs holomorphic Schwartz preimages \(f(\lambda,v)\)
+   with \(\Pi_{\sigma,\lambda}(f(\lambda,v))\xi=v\) for the compact-finite
+   seed \(\xi\) of Theorem 11.5. Theorem 11.5 assumes that the inducing
+   Harish-Chandra module \(V_\sigma\) of the Levi factor is irreducible and
+   unitarizable. The Library's form of Theorem 11.6,
+   `HolomorphicSchwartzPreimagesStatement`, accordingly assumes
+   `IsAdmissibleUnitaryInducingData`: a continuous, topologically
+   irreducible, admissible representation on a Hilbert space that preserves
+   the norm. As a representation of the archimedean covering group, the space
+   of sections of one finite level annihilated by one ideal of finite
+   codimension is induced from a space of automorphic forms on the covering
+   of the Levi factor, of a corresponding level and annihilated by an ideal
+   of finite codimension. This inducing module has finite length, but in
+   general it is neither irreducible nor unitarizable. A proof needs the
+   theorem of Bernstein–Krötz for inducing data of finite length that are
+   neither irreducible nor unitarizable, on the archimedean covering group.
+2. *The archimedean group as a real reductive group.* Bernstein–Krötz state
+   Theorems 11.5–11.7 for a linear real reductive group. The Library states
+   them (`HolomorphicSchwartzPreimagesStatement`,
+   `HolomorphicFamilyLiftingStatement`) for a finite central cover of a group
+   with a `RealReductiveGroup` structure, with a `ParabolicPair` and the
+   compact picture of induction. A proof needs an identification of the
+   archimedean part of `AdelicGroupPoints F G`, and of its preimage in the
+   covering \(E\), with such a group and such a cover. The identification
+   carries the parabolic, the maximal compact and the fixed-level sections to
+   the parabolic pair, the maximal compact of the cover and the compact
+   picture. `RealReductiveGroup` asks for a linear realization whose image is
+   stable under a positive involution \(\dagger\). The matrix representation
+   `rho : MatrixRepresentation G (Fin N)` of the statements, with
+   `IsClosedSubgroup rho`, need not have this property. A conjugate
+   realization stable under the transpose comes from Mostow's theorem on
+   self-adjoint groups. This module contains no such identification.
+3. *The two conditions of the route.* These are the holomorphic preimages for
+   the transported action \(\Pi_P(\lambda)\) on the adelic fixed-level space,
+   and the continuity of the operators \(\Pi_Q(\mu)(F)\) on the Fréchet
+   spaces `UniformGrowthFrechetSpace` of one level, locally uniformly in
+   \(\mu\) and in the Schwartz seminorms of \(F\). Both are named in the
+   previous section. The first is the lifting of the first input, for the
+   actual covered family and after the identification of the second input,
+   written for the transported action.
+
+The module states none of these inputs in Lean. The fixed-level
+propositions carry them.
 
 ## The common domain for one covering
 
@@ -442,8 +513,8 @@ This module does not carry it out.
   SHA256 `6acbe78adf3a7ddff4be0caa92b169f0e609d1245f674a71fbc6989d6aef9268`.
   [Journal article](https://doi.org/10.1090/jams/1020)
 - J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of
-  Harish-Chandra modules*, arXiv:0812.1684v3, §11.3, Theorem 11.6,
-  pp.48–49, in arXiv pagination.
+  Harish-Chandra modules*, arXiv:0812.1684v3, §11.3, Theorems 11.5 and
+  11.6, pp.48–49, in arXiv pagination.
   `bernstein-kroetz-2014-smooth-frechet-globalizations-arxiv-v3`,
   SHA256 `f5f2e79d87532c9ac46389d7eb1606e0301eac0ba7c7972ab628e278e091ca3e`.
   [ArXiv v3](https://arxiv.org/abs/0812.1684v3)

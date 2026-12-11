@@ -52,7 +52,8 @@ private theorem continuous_kpSelectedPlaceAdele (S : Finset (FinitePlace K)) :
     (continuous_kpAdeleSingle q.1).comp ((continuous_apply q).comp
       (continuous_kpSelectedCoverCoordinates S))
 
-private theorem kpAdeleEval_kpSelectedPlaceAdele (S : Finset (FinitePlace K))
+/-- At a selected place, the inserted adele has the specified local coordinate. -/
+theorem kpAdeleEval_kpSelectedPlaceAdele (S : Finset (FinitePlace K))
     (b : RootFirst(S)) (q : kpSelectedCoverPlaces S) :
     kpAdeleEval q.1 (kpSelectedPlaceAdele S b) = kpSelectedCoverCoordinates S b q := by
   rw [kpSelectedPlaceAdele, map_sum, Finset.sum_eq_single q]
@@ -142,6 +143,7 @@ private theorem continuous_kpIntertwiningSelectedFactor
 /-- On the adelic unit restrictions the selected intertwining integral is the product integral
 in the local inversion coordinates, with one inverse covolume per inversion. -/
 def KPSelectedIntertwiningIntegralStatement : Prop :=
+  have := ‹∀ q, IsTopologicalGroup (D.localCocycle q).Extension›
   letI := D.adelicTopology
   ∀ (S : Finset (FinitePlace K)) (μ : Measure (Adeles K)), IsCovolumeOneAdeleHaar μ →
   ∀ (μloc : ∀ q : S, Measure (FiniteCompletion K q.val)) [∀ q, (μloc q).IsAddHaarMeasure],

@@ -170,7 +170,26 @@ theorem inducedCompactPictureKernel_trace_diagonal (f : C_c(R.zeroGroup, ℂ))
   rfl
 
 /-- In the finite-dimensional unitary compact picture, the trace of the integrated action
-is a Haar-scaled scalar integral over the compact, Levi, and nilradical factors. -/
+is a scalar integral over the compact, Levi, and nilradical factors, multiplied by the
+scalar of the forward Haar formula. -/
+theorem exists_pos_map_and_hasTraceOn_inducedCompactPictureTraceIntegrand
+    (μ : Measure R.zeroGroup) [IsHaarMeasure μ] (hR : R.IsInnerType) (hδ : δ.IsUnitary) :
+    ∃ c : ℝ≥0, 0 < c ∧
+      μ = c • Measure.map P.inducingSliceCompactMul ((μL.prod μN).prod R.maximalCompactHaar) ∧
+      ∀ {χ : R.splitComponent →* ℂˣ} (f : TestFunction R χ),
+        let w := globalTestWeight (R.zeroReductive hR) (globalTestFunction_restrictToZeroGroup hR f)
+        let I := P.inducedCompactPictureTraceIntegrand δ ν w
+        Integrable I (R.maximalCompactHaar.prod (μL.prod μN)) ∧
+          HasTraceOn (P.normalizedInduction δ ν).action R.zeroGroup μ f
+            (((c : ℝ) : ℂ) * ∫ k, ∫ z, ∫ n, I (k, z, n) ∂μN ∂μL ∂R.maximalCompactHaar) := by
+  obtain ⟨c, hc, hμ, h⟩ :=
+    P.exists_pos_map_and_hasTraceOn_inducedCompactPictureKernel δ ν μ μL μN hR hδ
+  refine ⟨c, hc, hμ,
+    fun {χ} f => ⟨P.integrable_inducedCompactPictureTraceIntegrand δ ν μL μN _, ?_⟩⟩
+  simpa only [P.inducedCompactPictureKernel_trace_diagonal δ ν μL μN] using (h f).2
+
+/-- The compact-picture trace is a Haar-scaled scalar integral over the compact,
+Levi, and nilradical factors. -/
 theorem exists_pos_hasTraceOn_inducedCompactPictureTraceIntegrand
     (μ : Measure R.zeroGroup) [IsHaarMeasure μ] (hR : R.IsInnerType) (hδ : δ.IsUnitary) :
     ∃ c : ℝ≥0, 0 < c ∧
@@ -180,8 +199,8 @@ theorem exists_pos_hasTraceOn_inducedCompactPictureTraceIntegrand
         Integrable I (R.maximalCompactHaar.prod (μL.prod μN)) ∧
           HasTraceOn (P.normalizedInduction δ ν).action R.zeroGroup μ f
             (((c : ℝ) : ℂ) * ∫ k, ∫ z, ∫ n, I (k, z, n) ∂μN ∂μL ∂R.maximalCompactHaar) := by
-  obtain ⟨c, hc, h⟩ := P.exists_pos_hasTraceOn_inducedCompactPictureKernel δ ν μ μL μN hR hδ
-  refine ⟨c, hc, fun {χ} f => ⟨P.integrable_inducedCompactPictureTraceIntegrand δ ν μL μN _, ?_⟩⟩
-  simpa only [P.inducedCompactPictureKernel_trace_diagonal δ ν μL μN] using (h f).2
+  obtain ⟨c, hc, _, h⟩ :=
+    P.exists_pos_map_and_hasTraceOn_inducedCompactPictureTraceIntegrand δ ν μL μN μ hR hδ
+  exact ⟨c, hc, fun f => h f⟩
 
 end Langlands.RealReductive.ParabolicPair

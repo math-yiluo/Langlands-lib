@@ -33,6 +33,7 @@ variable {E K A : Type}
     {j : L →+* K} {τ₀ : L →+* ℂ}
     {C : HarrisSignatureCharts D.toSecondKindInvolution n (harrisCMSection E j τ₀)}
     {p : ℕ} [Fact p.Prime] {Dat : HarrisKottwitzPrimeLocalDatum D C p}
+    [Dat.ReferenceLattice]
     {P : Prerequisites.{0}} {S T : Scheme.{0}} [IsLocallyNoetherian S] [IsLocallyNoetherian T]
     {s : S ⟶ Spec (CommRingCat.of (PrimeLocalRingOfIntegers K p))}
     {t : T ⟶ Spec (CommRingCat.of (PrimeLocalRingOfIntegers K p))}

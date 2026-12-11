@@ -34,6 +34,7 @@ variable {E K A : Type}
     {j : L →+* K} {τ₀ : L →+* ℂ}
     {C : HarrisSignatureCharts D.toSecondKindInvolution n (harrisCMSection E j τ₀)}
     {p : ℕ} [Fact p.Prime] {Dat : HarrisKottwitzPrimeLocalDatum D C p}
+    [Dat.ReferenceLattice]
     {P : Prerequisites.{0}} {S T : Scheme.{0}} [IsLocallyNoetherian S] [IsLocallyNoetherian T]
     {s : S ⟶ Spec (CommRingCat.of (PrimeLocalRingOfIntegers K p))}
     {t : T ⟶ Spec (CommRingCat.of (PrimeLocalRingOfIntegers K p))}
@@ -70,6 +71,7 @@ def awayFrameBaseChangeEquiv (X : HarrisKottwitzPrimeLocalTuple Dat P s) (b : T 
 variable {X : HarrisKottwitzPrimeLocalTuple Dat P s} {b : T ⟶ S} {hb : b ≫ s = t}
     {a : HarrisGeometricPoint T} (η : X.AwayFrame hAway compatibility (a.comp b))
 
+omit [Dat.ReferenceLattice] in
 @[simp] theorem awayFrameBaseChangeEquiv_apply :
     X.awayFrameBaseChangeEquiv b hb a η = η.pullbackOver (hb := hb) := rfl
 
@@ -81,6 +83,7 @@ local notation "f" => X.awayTateComparison b hb a
 local notation "iBC" => integralBaseChange b X.abelian.toGrp (Over.mk a.hom) Away
 local notation "lBC(" k ")" => levelBaseChange b X.abelian.toGrp (Over.mk a.hom) k
 
+omit [Dat.ReferenceLattice] in
 @[simp] theorem awayTateComparison_pullbackOver_apply (x : R ⊗[ℚ] A) :
     f ((η').1 x) = η.1 x := (f).apply_symm_apply (η.1 x)
 
@@ -90,7 +93,7 @@ private theorem mem_lattice_pullbackOver_iff (w : (X').AwayTate a) :
     (∃ x ∈ Dat.awayReferenceLattice, η.1 x = f w)
   simp only [← η.awayTateComparison_pullbackOver_apply (hb := hb), (f).injective.eq_iff]
 
-omit [IsLocallyNoetherian S] in
+omit [IsLocallyNoetherian S] [Dat.ReferenceLattice] in
 private theorem mem_image_pullbackOver_iff (w : (X').AwayTate a) :
     (∃ x : Tate.AwayAt (X').abelian a.hom p, toRational _ (Over.mk a.hom) Away x = w) ↔
       (∃ x : Tate.AwayAt X.abelian (a.comp b).hom p,
@@ -106,6 +109,7 @@ private theorem mem_image_pullbackOver_iff (w : (X').AwayTate a) :
       ((congrArg (toRational X.abelian.toGrp (Over.mk (a.comp b).hom) Away)
         ((iBC).apply_symm_apply x)).trans hx)
 
+omit [Dat.ReferenceLattice] in
 private theorem twistNormalizes_pullbackOver_iff (r : ℚˣ) :
     (η').TwistNormalizes r ↔ η.TwistNormalizes r := by
   have hWeil (x y : R ⊗[ℚ] A) :

@@ -35,6 +35,7 @@ variable {E K A : Type}
     {j : L →+* K} {τ₀ : L →+* ℂ}
     {C : HarrisSignatureCharts D.toSecondKindInvolution n (harrisCMSection E j τ₀)}
     {p : ℕ} [Fact p.Prime] {Dat : HarrisKottwitzPrimeLocalDatum D C p}
+    [Dat.ReferenceLattice]
     {P : Prerequisites.{0}} {S : Scheme.{0}} [QuasiSeparatedSpace S]
     {s : S ⟶ Spec (CommRingCat.of (PrimeLocalRingOfIntegers K p))}
     {X : HarrisKottwitzPrimeLocalTuple Dat P s}
@@ -74,6 +75,7 @@ private def integralTwistPath :
 local notation "twistPath" => TateTwist.Geometry.sectionPrimeToFiniteAdeleTransport hAway
   (hμfin := muFinite s) (hμet := muEtale s) γ
 
+omit [Dat.ReferenceLattice] in
 private theorem awayWeil_path (x y : X.AwayTate a) :
     X.awayWeil hAway compatibility b (X.awayPath γ x) (X.awayPath γ y) =
       twistPath (X.awayWeil hAway compatibility a x y) := by

@@ -38,22 +38,30 @@ def rhoCoverProjectionToIdentityComponent (x : Btilde₀) : H :=
   ⟨(proj x.1 : R.zeroGroup), x.2⟩
 
 set_option maxHeartbeats 600000 in
-/-- For an irreducible unitary restriction to `⁰G`, the Weyl formula of one identity-component
-constituent yields a Weyl formula for the ambient character on the entire elliptic Cartan. -/
-theorem exists_weylAlternatingExpansion_of_identityComponent_constituent
+/-- The local alternant of an identity-component constituent transfers to the whole elliptic
+Cartan when the central Cartan elements act by a common scalar and the constituent's
+conjugate character sum is a nonzero multiple of the ambient character. -/
+theorem exists_weylAlternatingExpansion_of_identityComponent_character_sum
     (hconn : R.IsConnectedRealPoints) (hell : R.IsEllipticCartan 𝔥)
     (hP : R.IsCartanPositiveSystem 𝔥 P) (hI : R.IsInnerType)
     {δ : HilbertRepresentation.{v, w} G} {χ : R.splitComponent →* ℂˣ} (hχ : Continuous χ)
     {μ : Measure R.zeroGroup} [μ.IsHaarMeasure] {Θ : R.zeroGroup → ℂ}
     (hΘ : IsRegularCharacterFunction δ χ μ Θ)
-    (hunit : (δ.restrict R.zeroGroup).IsUnitary) (hirr : (δ.restrict R.zeroGroup).IsIrreducible)
-    (C : Submodule ℂ δ.Space) (hC : IsClosed (C : Set δ.Space)) (hne : C ≠ ⊥)
+    (C : Submodule ℂ δ.Space) (hC : IsClosed (C : Set δ.Space))
     (hstab : ∀ g ∈ H, ∀ x ∈ C, (δ.restrict R.zeroGroup).action g x ∈ C)
     (θ : (R.zeroReductive hI).identityComponent.zeroGroup → ℂ)
     (hθ : let S := (R.zeroReductive hI).identityComponent
       IsRegularCharacterFunction ((δ.restrict R.zeroGroup).subrepresentation H C hC hstab)
         (1 : S.splitComponent →* ℂˣ) ((R.zeroGroupIdentityComponentMeasure μ).comap
           S.zeroGroup.subtype) θ)
+    (ω : ZB →* ℂˣ)
+    (hω : ∀ (z : ZB) y, (δ.restrict R.zeroGroup).action ((z : R.cartanSubgroup 𝔥) :
+      R.zeroGroup) y = (ω z : ℂ) • y)
+    (c : ℂ) (hc₀ : c ≠ 0)
+    (hsum : ∀ (r : R.zeroGroup ⧸ H → R.zeroGroup), (∀ q, QuotientGroup.mk (r q) = q) →
+      ∀ x : H, R.IsRegular ((x : R.zeroGroup) : G) →
+        normalSubgroupCharacterSum H r (θ ∘ R.zeroGroupIdentityComponentPoint hI) x =
+          c * Θ (x : R.zeroGroup))
     (η₀ : Btilde₀ →* ℂˣ) (hηc : Continuous η₀)
     (hηs : η₀ ⟨rhoCoverSign R 𝔥 P, rhoCoverSign_mem_rhoCoverOnIdentityComponent⟩ = -1)
     (d : ℂ) (hlocal : ∀ x : Btilde₀, x.1 ∈ reg →
@@ -81,15 +89,7 @@ theorem exists_weylAlternatingExpansion_of_identityComponent_constituent
   have hΦ (g : H) : Φ (g : R.zeroGroup) = θ (R.zeroGroupIdentityComponentPoint hI g) :=
     extendIdentityComponentByZero_coe _ g
   let iZ : ZB →* R.zeroGroup := (R.cartanSubgroup 𝔥).subtype.comp (ZB).subtype
-  obtain ⟨ω₁, hω⟩ := (δ.restrict R.zeroGroup).exists_circle_character hirr hunit iZ
-    (fun z g => (Subgroup.mem_center_iff.mp z.2 g).symm)
-  let ω := Circle.toUnits.comp ω₁
   choose r hr using R.surjective_cartanNormalizerComponentMap hI hell
-  obtain ⟨c, hc, hsum⟩ := R.exists_identityComponent_character_sum
-    hconn hI hχ hΘ hunit hirr C hC hne hstab θ hθ
-  have hc₀ : c ≠ 0 := by
-    rintro rfl
-    exact (not_le_of_gt (zero_lt_one : (0 : ℝ) < 1)) (by simpa only [Complex.zero_re] using hc)
   have hreg {x : Btilde} (hx : x ∈ reg) : R.IsRegular ((proj x : R.zeroGroup) : G) :=
     R.isRegular_of_mem_rhoCoverRegularSet hconn hell.1 hP
       (fun _ => R.finrank_cartanRootSpace_eq_one hell.1) hx
@@ -108,7 +108,9 @@ theorem exists_weylAlternatingExpansion_of_identityComponent_constituent
         (r q) x).1.1 : R.zeroGroup)) = _
       rw [coe_rhoCoverWeylHom, weylConjHom_apply, coe_cartanConj]
       rfl
-    simp only [he, hΦ, hsum r₀ hr₀ x₀ (hreg hrx), inv_mul_cancel_left₀ hc₀]
+    have hsum' := hsum r₀ hr₀ x₀ (hreg hrx)
+    simp only [normalSubgroupCharacterSum, Function.comp_apply] at hsum'
+    simp only [he, hΦ, hsum', inv_mul_cancel_left₀ hc₀]
     rfl
   · intro z hz x hx hrx
     let zH : H := ⟨iZ z, hz⟩
@@ -136,5 +138,40 @@ theorem exists_weylAlternatingExpansion_of_identityComponent_constituent
   · intro z x hx
     exact R.regularCharacterFunction_mul_of_mem_center hI hχ hΘ (iZ z)
       (R.mem_center_of_mem_center_zeroGroup hI z.2) (ω z : ℂ) (hω z) (proj x) (hreg hx)
+
+/-- For an irreducible unitary restriction to `⁰G`, the Weyl formula of one identity-component
+constituent yields a Weyl formula for the ambient character on the entire elliptic Cartan. -/
+theorem exists_weylAlternatingExpansion_of_identityComponent_constituent
+    (hconn : R.IsConnectedRealPoints) (hell : R.IsEllipticCartan 𝔥)
+    (hP : R.IsCartanPositiveSystem 𝔥 P) (hI : R.IsInnerType)
+    {δ : HilbertRepresentation.{v, w} G} {χ : R.splitComponent →* ℂˣ} (hχ : Continuous χ)
+    {μ : Measure R.zeroGroup} [μ.IsHaarMeasure] {Θ : R.zeroGroup → ℂ}
+    (hΘ : IsRegularCharacterFunction δ χ μ Θ)
+    (hunit : (δ.restrict R.zeroGroup).IsUnitary) (hirr : (δ.restrict R.zeroGroup).IsIrreducible)
+    (C : Submodule ℂ δ.Space) (hC : IsClosed (C : Set δ.Space)) (hne : C ≠ ⊥)
+    (hstab : ∀ g ∈ H, ∀ x ∈ C, (δ.restrict R.zeroGroup).action g x ∈ C)
+    (θ : (R.zeroReductive hI).identityComponent.zeroGroup → ℂ)
+    (hθ : let S := (R.zeroReductive hI).identityComponent
+      IsRegularCharacterFunction ((δ.restrict R.zeroGroup).subrepresentation H C hC hstab)
+        (1 : S.splitComponent →* ℂˣ) ((R.zeroGroupIdentityComponentMeasure μ).comap
+          S.zeroGroup.subtype) θ)
+    (η₀ : Btilde₀ →* ℂˣ) (hηc : Continuous η₀)
+    (hηs : η₀ ⟨rhoCoverSign R 𝔥 P, rhoCoverSign_mem_rhoCoverOnIdentityComponent⟩ = -1)
+    (d : ℂ) (hlocal : ∀ x : Btilde₀, x.1 ∈ reg →
+      Δ x.1 * θ (R.zeroGroupIdentityComponentPoint hI (rhoCoverProjectionToIdentityComponent x)) =
+        d * ∑ᶠ j : J, cartanWeylSignature hconn hell.1 (P := P) j *
+          (η₀ (rhoCoverWeylMapOnIdentityComponent hconn hell hP j x) : ℂ)) :
+    ∃ (η : Btilde →* ℂˣ) (D : ℂ),
+      R.IsGenuineRhoCoverCharacter 𝔥 P η ∧ R.IsWeylAlternatingExpansion 𝔥 P Θ η D := by
+  let iZ : ZB →* R.zeroGroup := (R.cartanSubgroup 𝔥).subtype.comp (ZB).subtype
+  obtain ⟨ω₁, hω⟩ := (δ.restrict R.zeroGroup).exists_circle_character hirr hunit iZ
+    (fun z g => (Subgroup.mem_center_iff.mp z.2 g).symm)
+  obtain ⟨c, hc, hsum⟩ := R.exists_identityComponent_character_sum
+    hconn hI hχ hΘ hunit hirr C hC hne hstab θ hθ
+  have hc₀ : c ≠ 0 := by
+    rintro rfl
+    exact (not_le_of_gt (zero_lt_one : (0 : ℝ) < 1)) (by simpa only [Complex.zero_re] using hc)
+  exact exists_weylAlternatingExpansion_of_identityComponent_character_sum hconn hell hP hI
+    hχ hΘ C hC hstab θ hθ (Circle.toUnits.comp ω₁) hω c hc₀ hsum η₀ hηc hηs d hlocal
 
 end Langlands.RealReductive.RealReductiveGroup

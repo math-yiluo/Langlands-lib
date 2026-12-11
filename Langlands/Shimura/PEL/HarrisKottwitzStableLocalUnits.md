@@ -1,0 +1,5 @@
+# Ambient units of locally stable Harris similitudes
+
+`finiteCompletionTensorMap` maps the rational local tensor algebra into the tensor algebra over a place of the totally real field above the rational place. Compatibility with finite adelic evaluation follows from the pure-tensor formula for `finiteAdeleTensorEquiv`.
+
+`multiplier_eq_and_isConj_units_of_stableLocalComponents` extracts two consequences of stable local conjugacy. The multipliers agree because conjugacy preserves the multiplier and the embeddings into the extension fields are injective. The underlying units are conjugate over each of the original local fields by `isConj_of_isConj_tensorProduct`. The real completion projections and the finite completion tensor maps take these conjugacies to the local tensor algebras over the totally real field. These are the ambient conjugacies for the arithmetic lifting of local classes in Kottwitz, *On the λ-adic representations associated to some simple Shimura varieties*, Invent. Math. 108 (1992), p. 658.

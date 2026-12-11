@@ -102,6 +102,7 @@ variable {E K A : Type}
     {j : L →+* K} {τ₀ : L →+* ℂ}
     {C : HarrisSignatureCharts D.toSecondKindInvolution n (harrisCMSection E j τ₀)}
     [Fact p.Prime] (Dat : HarrisKottwitzPrimeLocalDatum D C p)
+    [Dat.ReferenceLattice]
 
 local notation "V" => R ⊗[ℚ] A
 local notation "Λ" => Dat.awayReferenceLattice

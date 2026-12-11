@@ -1,0 +1,5 @@
+# Automorphic line jets in uniform moderate growth
+
+`coverAutomorphicLineJets` represents finite linear combinations of line derivatives of a weakly holomorphic family in a covering uniform-growth Fréchet space. The domain in the parameter coordinates is open and preconnected, and the values are automorphic on a nonempty open part of it. The representing element is automorphic, and each continuous linear form on the Fréchet space reads the corresponding combination of scalar derivatives.
+
+The proof uses evaluation on right translates and evaluation of central derivatives as two families of continuous linear forms. Their spans have finite dimension where the original values are automorphic. Holomorphy gives a uniform rank bound on the connected domain for each family, and differentiation along the line preserves finite rank. The weak Taylor theorem supplies the Fréchet representatives of the derivatives. The rank bounds give compact finiteness and center finiteness for those representatives. The covering automorphic submodule then contains their finite linear combination.

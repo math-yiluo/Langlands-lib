@@ -1,0 +1,5 @@
+# Reduction of the cyclic Steinberg Jacquet trace to the equal-row summand
+
+The trace reduction in Waldspurger 1991, III.5, starts with the Jacquet filtration of the cyclically twisted Steinberg induction. The character with kernel given by an order congruence is the unramified character of its primitive uniformizer value. This identifies the covariance of the descended operator with the twist used to classify the irreducible constituents.
+
+If a Levi block size is indivisible by the character order, there are no twist-fixed constituents and the twisted distribution vanishes. For divisible block sizes, the central-character projection onto the equal-row summand commutes with the descended operator. The twist-fixed constituents all have the isomorphism class of that summand and occur with multiplicity one, so trace additivity and vanishing on the quotient give the twisted distribution of the restricted operator. The statement also gives the equivalence of the summand with the tensor product of the shifted centered cyclic products.

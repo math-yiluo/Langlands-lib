@@ -61,6 +61,8 @@ variable [IsAffine U.X.left] [LocallyOfFiniteType U.X.hom]
 proper parabolic series is integrable against the cusp test and its integral
 over the covering norm-one rational quotient vanishes. -/
 def CoverProperEisensteinTestVanishingStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹LocallyOfFiniteType U.X.hom›;
   have := ‹IsTopologicalGroup E›
   have := hjU
   IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →

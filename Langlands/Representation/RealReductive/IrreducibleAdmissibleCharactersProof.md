@@ -11,16 +11,21 @@ Each orbit map on the \(K\)-finite subspace takes values in a finite-dimensional
 Hausdorff orbit span. Restricting an algebraic linear functional to that span
 makes the resulting scalar orbit map continuous.
 
-For \(z\) in the group centre, its action restricts to an endomorphism of the
-\(K\)-finite subspace commuting with \(K\). The compact-action eigenvector
+Every continuous operator commuting with the action restricts to an endomorphism
+of the \(K\)-finite subspace commuting with \(K\). The compact-action eigenvector
 lemma `InfinitesimalCharacter.exists_eigenvector_of_commute` gives an eigenvalue
 and a nonzero eigenvector on that subspace. The eigenspace in the Fréchet
-space is the kernel of a continuous linear map. It is \(G\)-invariant by
-centrality and equals the whole space by topological irreducibility. Evaluating
-at a fixed nonzero vector shows that the scalars are nonzero and multiplicative.
+space is the kernel of a continuous linear map. Commutation makes it \(G\)-invariant,
+so topological irreducibility makes it the whole space. This proves
+`hasScalarCommutantLC_of_admissible`.
+
+The action of the centre therefore consists of scalar operators. Evaluating at a
+fixed nonzero vector shows that the scalars are nonzero and multiplicative.
 The map sending a scalar to its multiple of that vector is a topological
 embedding, so continuity of the orbit map gives continuity of the character
-into \(\mathbb C^\times\).
+into \(\mathbb C^\times\). The same proof gives a continuous character for any
+continuous homomorphism with central image acting in a nonzero representation
+with scalar commutant.
 
 ## Infinitesimal character
 

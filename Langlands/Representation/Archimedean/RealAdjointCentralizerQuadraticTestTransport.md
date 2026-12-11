@@ -1,0 +1,7 @@
+# Quadratic test transport on a real adjoint centralizer chart
+
+Let \(e(q,z)=A(q)(s+z)\) be a smooth partial chart with smooth inverse. Assume that \(\operatorname{ad}s\) is semisimple and that the transverse action at \(s+z\) is invertible throughout the chart source. A symmetric invariant nondegenerate form on the ambient Lie algebra restricts to nondegenerate forms on the centralizer and transverse range. The proof joins their bases and dual bases using their orthogonal direct sum.
+
+The theorem `eval_jacobianNormalizedRealAdjointCentralizer_bilinFormLaplacianTest` compares the ambient quadratic operator on a transported test with the quadratic operator applied to the chart test. After evaluation by an infinitesimally invariant ambient distribution, the result on the chart is the vertical quadratic operator of the restricted form plus the divergence-corrected derivative in the vertical drift field.
+
+The adjoint isometry moves the joined dual pair. The moving-basis identity expresses the ambient operator as compositions of two divergence-corrected derivatives minus the derivative in the basis-variation field. Normalized chart transport commutes with each first-order derivative. Terms with an outer transverse derivative vanish by infinitesimal invariance. Centralizer fields lift to constant vertical vectors, so their two negative derivative signs cancel. The basis-variation field plus the moved vertical drift is transverse. Its derivative vanishes as well, leaving the positive contribution of the drift to the transposed formula.

@@ -1,3 +1,4 @@
+import Langlands.Representation.RealReductive.CartanInvolutionQuotient
 import Langlands.Representation.RealReductive.CompactCartanLowestWeightHilbert
 import Langlands.Representation.RealReductive.CompactCartanWeightSubquotient
 
@@ -30,11 +31,10 @@ def HasPositiveRootShiftWeights {V : Type w} [AddCommGroup V] [Module ℂ V]
     ∀ η : 𝔱 →ₗ[ℝ] ℂ, R.compactCartanWeightSpace d η ≠ ⊥ →
       ∃ roots : List (𝔱 →ₗ[ℝ] ℂ), (∀ α ∈ roots, α ∈ Δ) ∧ η = η₀ + roots.sum
 
-/-- The finite-dimensional irreducible Hilbert factor has a one-dimensional
-weight space of weight `-2ρ` spanned by a vector killed by the negative root
-spaces. Its compact Cartan weight spaces span its Harish-Chandra module, with
-every weight equal to `-2ρ` plus a sum of positive roots. -/
-theorem exists_hilbertLowestWeightRepresentation_with_weights
+/-- The finite-dimensional irreducible Hilbert factor has compact Cartan
+weights at positive-root shifts of `-2ρ`. A compatible linear Cartan
+involution preserves its lowest weight line. -/
+theorem exists_hilbertLowestWeightRepresentation_with_weights_and_involution
     (h𝔱 : R.IsCompactCartan 𝔱) (hΔ : R.IsPositiveSystem 𝔱 Δ) :
     ∃ F : HilbertRepresentation.{v, w} G, FiniteDimensional ℂ F.Space ∧ F.IsIrreducible ∧
       ∃ (ρ : Representation ℂ R.maximalCompact (harishChandraSpace R F.toFrechet))
@@ -43,7 +43,9 @@ theorem exists_hilbertLowestWeightRepresentation_with_weights
         ∃ f : harishChandraSpace R F.toFrechet, f ≠ 0 ∧
           R.HasPositiveRootShiftWeights Δ (-(2 • rho Δ)) d ∧
           R.compactCartanWeightSpace d (-(2 • rho Δ)) = ℂ ∙ f ∧
-          ∀ α ∈ Δ, ∀ Y ∈ R.rootSpace 𝔱 (-α), d Y f = 0 := by
+          (∀ α ∈ Δ, ∀ Y ∈ R.rootSpace 𝔱 (-α), d Y f = 0) ∧
+          ∃ (J : Module.End ℂ (harishChandraSpace R F.toFrechet)) (ε : ℂ),
+            R.IsCartanInvolutionOn d J ∧ ε * ε = 1 ∧ J f = ε • f := by
   classical
   let q := (R.positiveRootsFinset h𝔱 hΔ).card
   let η₀ := -(2 • rho Δ)
@@ -54,9 +56,15 @@ theorem exists_hilbertLowestWeightRepresentation_with_weights
   let S := FiniteVectors.orbitSubrepresentation ρ f
   let z : S.toSubmodule := ⟨f, FiniteVectors.self_mem_orbitSpan ρ f⟩
   let dS := R.subrepresentationLieActionOfExpDerivative d hd S
-  obtain ⟨V, _, _, _, ρV, dV, p, hi, hcV, hdV, hpz, hp, hpLie⟩ :=
-    R.exists_irreducibleQuotientOfOrbitSpan_withMap d
-      (R.continuous_exteriorAdjoint_coefficient q) hd f hf
+  obtain ⟨ι, _, b, wt, hb, hshift, hbottom⟩ := R.exists_exteriorAdjointWeightBasis h𝔱 hΔ
+  let : FiniteDimensional ℂ (⋀[ℂ]^q R.complexLieAlgebra) := Module.Finite.of_basis b
+  have hJ : R.IsCartanInvolutionOn d (R.exteriorCartan q) :=
+    ⟨R.exteriorCartan_involutive q, R.exteriorCartan_exteriorAdjointLieHom q⟩
+  have hfw₀ : f ∈ R.compactCartanWeightSpace d η₀ := R.mem_compactCartanWeightSpace.mpr hw
+  obtain ⟨V, _, _, _, ρV, dV, p, JV, ε, hi, hcV, hdV, hpz, hp, hpLie, hJV, hε, hJVz⟩ :=
+    R.exists_irreducibleQuotientOfOrbitSpan_withCartanInvolution b wt h𝔱 d
+      (R.continuous_exteriorAdjoint_coefficient q) hd (R.exteriorCartan q) hJ
+      (R.exteriorCartan_exteriorAdjoint q) hb hbottom f hf hfw₀
   obtain ⟨F, hF, hirr, e, _, he⟩ := R.exists_hilbertModelOfFiniteDimensionalAction ρV hi dV hcV hdV
   let dF := harishChandraLieAction R F.toFrechet
   let pF := e.toLinearMap.comp p
@@ -68,7 +76,6 @@ theorem exists_hilbertLowestWeightRepresentation_with_weights
   have hS (X : 𝔱) (x : ⋀[ℂ]^q R.complexLieAlgebra) (hx : x ∈ S.toSubmodule) :
       d ((1 : ℂ) ⊗ₜ[ℝ] (X : R.lieAlgebra)) x ∈ S.toSubmodule :=
     (dS ((1 : ℂ) ⊗ₜ[ℝ] (X : R.lieAlgebra)) ⟨x, hx⟩).2
-  obtain ⟨ι, _, b, wt, hb, hshift, hbottom⟩ := R.exists_exteriorAdjointWeightBasis h𝔱 hΔ
   obtain ⟨hspan, himage⟩ := R.compactCartanWeightSpaces_of_subquotient b wt hb hS pF
     (e := dF) hpF (fun X x => hpFLie ((1 : ℂ) ⊗ₜ[ℝ] (X : R.lieAlgebra)) x)
   let fF := pF z
@@ -79,7 +86,7 @@ theorem exists_hilbertLowestWeightRepresentation_with_weights
     rw [show fF = pF z from rfl, ← hpFLie, show
       dS ((1 : ℂ) ⊗ₜ[ℝ] (X : R.lieAlgebra)) z = η₀ X • z from Subtype.ext (hw X), map_smul]
   refine ⟨F, hF, hirr, _, dF, isHarishChandraModuleOf_harishChandra R F.toFrechet,
-    fF, hfF, ⟨?_, ?_⟩, ?_, ?_⟩
+    fF, hfF, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · apply top_unique
     rw [← hspan]
     exact iSup_le fun i => le_iSup (fun η => R.compactCartanWeightSpace dF η) (wt i)
@@ -104,7 +111,6 @@ theorem exists_hilbertLowestWeightRepresentation_with_weights
         obtain rfl := Set.mem_singleton_iff.mp hx
         exact ⟨j, hj, rfl⟩
     let : FiniteDimensional ℂ (harishChandraSpace R F.toFrechet) := e.finiteDimensional
-    let : FiniteDimensional ℂ (⋀[ℂ]^q R.complexLieAlgebra) := Module.Finite.of_basis b
     let : AddCommGroup S.toSubmodule := S.toSubmodule.addCommGroup
     let : Module ℂ S.toSubmodule := S.toSubmodule.module
     let : FiniteDimensional ℂ S.toSubmodule :=
@@ -128,5 +134,37 @@ theorem exists_hilbertLowestWeightRepresentation_with_weights
   · intro α hα Y hY
     change dF Y (pF z) = 0
     rw [← hpFLie, show dS Y z = 0 from Subtype.ext (hn α hα Y hY), map_zero]
+  · let JF := e.toLinearMap.comp (JV.comp e.symm.toLinearMap)
+    refine ⟨JF, ε, ⟨?_, ?_⟩, hε, ?_⟩
+    · intro x
+      change e (JV (e.symm (e (JV (e.symm x))))) = x
+      rw [e.symm_apply_apply, hJV.1 (e.symm x), e.apply_symm_apply]
+    · intro X x
+      have he' : e.symm (dF X x) = dV X (e.symm x) := by
+        apply e.injective
+        rw [e.apply_symm_apply, he, e.apply_symm_apply]
+      change e (JV (e.symm (dF X x))) = dF (R.complexLieCartan X) (e (JV (e.symm x)))
+      rw [he', hJV.2, he]
+    · change e (JV (e.symm (e (p z)))) = ε • e (p z)
+      rw [e.symm_apply_apply]
+      exact (congrArg e hJVz).trans (e.map_smul ε (p z))
+
+/-- The finite-dimensional irreducible Hilbert factor has a one-dimensional
+weight space of weight `-2ρ` spanned by a vector killed by the negative root
+spaces. Its compact Cartan weight spaces span its Harish-Chandra module, with
+every weight equal to `-2ρ` plus a sum of positive roots. -/
+theorem exists_hilbertLowestWeightRepresentation_with_weights
+    (h𝔱 : R.IsCompactCartan 𝔱) (hΔ : R.IsPositiveSystem 𝔱 Δ) :
+    ∃ F : HilbertRepresentation.{v, w} G, FiniteDimensional ℂ F.Space ∧ F.IsIrreducible ∧
+      ∃ (ρ : Representation ℂ R.maximalCompact (harishChandraSpace R F.toFrechet))
+        (d : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R F.toFrechet)),
+        IsHarishChandraModuleOf R F.toFrechet ρ d ∧
+        ∃ f : harishChandraSpace R F.toFrechet, f ≠ 0 ∧
+          R.HasPositiveRootShiftWeights Δ (-(2 • rho Δ)) d ∧
+          R.compactCartanWeightSpace d (-(2 • rho Δ)) = ℂ ∙ f ∧
+          ∀ α ∈ Δ, ∀ Y ∈ R.rootSpace 𝔱 (-α), d Y f = 0 := by
+  obtain ⟨F, hF, hirr, ρ, d, hHC, f, hf, hweights, hline, hnegative, _⟩ :=
+    R.exists_hilbertLowestWeightRepresentation_with_weights_and_involution h𝔱 hΔ
+  exact ⟨F, hF, hirr, ρ, d, hHC, f, hf, hweights, hline, hnegative⟩
 
 end Langlands.RealReductive.RealReductiveGroup

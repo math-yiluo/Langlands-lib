@@ -24,3 +24,5 @@ Tate images, so reflection from the Tate module makes the comparison an actual
 isomorphism. These steps implement the away lattice part of the normalization
 in Lan, *Arithmetic compactifications of PEL-type Shimura varieties* (2008),
 Proposition 1.4.3.3.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

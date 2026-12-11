@@ -118,15 +118,12 @@ private theorem isSemisimple_lmul_complexCartan (hh : R.IsCartanSubalgebra h) (T
   apply Module.End.isSemisimple_of_squarefree_aeval_eq_zero (hp.map (f := algebraMap ℝ ℂ)).squarefree
   rw [Polynomial.aeval_algHom_apply, hj, map_zero]
 
-/-- The diagonal member of the normalized root triple has period `2πi` in the
-ambient group exponential. -/
-theorem noncompactCorootVector_exp_period (hh : R.IsCartanSubalgebra h)
-    (hUV : R.IsNoncompactCartanRootPlane α U V)
-    (hT : (α T).im = 1) (hBracket : ⁅U, V⁆ = (T : R.lieAlgebra)) :
-    R.complexExp ((2 * Real.pi * Complex.I : ℂ) • R.noncompactCorootVector T) = 1 := by
-  let H := R.noncompactCorootVector T
-  let E : R.complexLieAlgebra := (1 : ℂ) ⊗ₜ[ℝ] U + Complex.I ⊗ₜ[ℝ] V
-  let F : R.complexLieAlgebra := (1 : ℂ) ⊗ₜ[ℝ] U - Complex.I ⊗ₜ[ℝ] V
+/-- The diagonal member of an `sl₂` triple on a complexified real Cartan line
+has period `2πi` in the ambient group exponential. -/
+theorem complexExp_sl2_period_of_cartan (hh : R.IsCartanSubalgebra h) (T : h)
+    {z : ℂ} {H E F : R.complexLieAlgebra} (ht : IsSl2Triple H E F)
+    (hH : H = z • ((1 : ℂ) ⊗ₜ[ℝ] (T : R.lieAlgebra))) :
+    R.complexExp ((2 * Real.pi * Complex.I : ℂ) • H) = 1 := by
   let l : R.complexLieAlgebra →ₗ[ℂ] Module.End ℂ B :=
     (Algebra.lmul ℂ B).toLinearMap.comp R.complexLieToAmbient
   have hl (X Y : R.complexLieAlgebra) : l ⁅X, Y⁆ = ⁅l X, l Y⁆ := by
@@ -134,8 +131,6 @@ theorem noncompactCorootVector_exp_period (hh : R.IsCartanSubalgebra h)
     rw [complexLieToAmbient, complexLieInclusion_lie, map_sub, map_mul, map_mul,
       LieRing.of_associative_ring_bracket]
     rfl
-  have ht : IsSl2Triple H E F :=
-    (R.normalizedNoncompactCartanRootPlane_sl2 hUV hT hBracket).1
   have hinj : Function.Injective l :=
     Algebra.lmul_injective.comp R.complexLieToAmbient_injective
   have ht' : IsSl2Triple (l H) (l E) (l F) :=
@@ -143,12 +138,12 @@ theorem noncompactCorootVector_exp_period (hh : R.IsCartanSubalgebra h)
       by rw [← hl, ht.lie_e_f],
       by rw [← hl, ht.lie_h_e_nsmul, map_nsmul],
       by rw [← hl, ht.lie_h_f_nsmul, map_neg, map_nsmul]⟩
-  have hH : l H = ((-2 : ℂ) * Complex.I) • Algebra.lmul ℂ B (j ((T : R.lieAlgebra) : A)) := by
-    dsimp only [l, H, noncompactCorootVector, LinearMap.comp_apply, AlgHom.toLinearMap_apply]
-    rw [complexLieToAmbient_tmul, Algebra.TensorProduct.includeRight_apply,
-      ← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+  have hlH : l H = z • Algebra.lmul ℂ B (j ((T : R.lieAlgebra) : A)) := by
+    rw [hH, map_smul]
+    dsimp only [l, LinearMap.comp_apply, AlgHom.toLinearMap_apply]
+    rw [complexLieToAmbient_tmul, Algebra.TensorProduct.includeRight_apply]
   have hs : (l H).IsSemisimple := by
-    rw [hH]
+    rw [hlH]
     exact Module.End.IsSemisimple_smul _ (R.isSemisimple_lmul_complexCartan hh T)
   let c : ℂ := 2 * Real.pi * Complex.I
   let X := R.complexLieToAmbient (c • H)
@@ -172,6 +167,16 @@ theorem noncompactCorootVector_exp_period (hh : R.IsCartanSubalgebra h)
   rw [LinearMap.mem_ker, LinearMap.sub_apply, LinearMap.id_apply, sub_eq_zero] at he
   change NormedSpace.exp X * (1 : B) = 1 at he
   simpa only [mul_one] using he
+
+/-- The diagonal member of the normalized root triple has period `2πi` in the
+ambient group exponential. -/
+theorem noncompactCorootVector_exp_period (hh : R.IsCartanSubalgebra h)
+    (hUV : R.IsNoncompactCartanRootPlane α U V)
+    (hT : (α T).im = 1) (hBracket : ⁅U, V⁆ = (T : R.lieAlgebra)) :
+    R.complexExp ((2 * Real.pi * Complex.I : ℂ) • R.noncompactCorootVector T) = 1 := by
+  refine R.complexExp_sl2_period_of_cartan hh T (z := -2 * Complex.I)
+    (R.normalizedNoncompactCartanRootPlane_sl2 hUV hT hBracket).1 ?_
+  rw [noncompactCorootVector, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
 private def complexLineExp (H : R.complexLieAlgebra) : Multiplicative ℂ →* Bˣ where
   toFun z := R.complexExp (z.toAdd • H)

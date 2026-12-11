@@ -1,0 +1,7 @@
+# The split principal symbol of a chamber radial operator
+
+Casselman and Miličić, *Asymptotic Behavior of Matrix Coefficients of Admissible Representations* (1982), §3, Proposition 3.4 and Corollary 3.5, identifies the top split differential order by projecting the enveloping symbol onto the split component. The construction below implements that projection in an arbitrary real basis of the split component.
+
+`chamberSplitProjection` extends the real trace projection to the complexified Lie algebra. Split vectors are fixed by the projection. A compact vector is trace-orthogonal to the split component because the involution negates the compact vector and fixes the split vectors. If an element centralizes the split component, its bracket with any vector also has zero split projection by cyclicity of the trace. Applying this to the parabolic regular element shows that the projection kills the positive root vectors.
+
+`chamberSplitLinearSymbol` expresses the projection as a linear polynomial. `chamberSplitLift` substitutes the commuting enveloping generators attached to the split basis for the variables. The two maps recover the original enveloping generator on each real split vector. `constant_sub_chamberSplitLift_radialPrincipalSymbol_mem` applies `EnvelopingRadialSymbol` for a minimal parabolic pair. For an enveloping element of degree at most \(d+1\), subtracting the lift of its degree-\(d+1\) split symbol leaves a radial expression of split order at most \(d\) and total word length at most \(d+1\).

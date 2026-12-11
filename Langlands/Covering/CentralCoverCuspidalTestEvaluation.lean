@@ -119,10 +119,19 @@ def CoverCuspidalTestEvaluationStatement : Prop :=
     IsCoverCuspidal πL σL ψ → ∃ T : E → V →L[ℂ] ℂ, ∀ e f,
       Integrable (integrand ψ e (CT (value f))) μL ∧ T e f = pair ψ (CT (value f)) e
 
+/-- The cuspidal test defines a continuous linear evaluation for every real growth exponent. -/
+def CoverCuspidalTestEvaluationAnyExponentStatement : Prop :=
+  have := hjJ
+  have := ‹IsTopologicalGroup E›
+  ∀ H : Subgroup (InfiniteAdelicGroupPoints F ML), CompactIwasawa.IsMaximalCompact H →
+  ∀ ψ : EL → ℂ, IsCoverAutomorphicFunctionOn (fam.leviSmooth J) C πL (σL).range H (rho.restrict qL) ψ →
+    IsCoverCuspidal πL σL ψ → ∃ T : E → V →L[ℂ] ℂ, ∀ e f,
+      Integrable (integrand ψ e (CT (value f))) μL ∧ T e f = pair ψ (CT (value f)) e
+
 set_option maxHeartbeats 2300000 in
-theorem coverCuspidalTestEvaluation : CoverCuspidalTestEvaluationStatement
+theorem coverCuspidalTestEvaluation_anyExponent : CoverCuspidalTestEvaluationAnyExponentStatement
     hπ hσ hjJ rho hN hrho hsmooth hcalc R L := by
-  intro hR H hH ψ hψ hc
+  intro H hH ψ hψ hc
   classical
   let hM := (fam.isCompatible J).levi.isConnectedReductive
   let : IsAffineHom (fam.M J).X.hom := hM.isAffineHom
@@ -135,8 +144,8 @@ theorem coverCuspidalTestEvaluation : CoverCuspidalTestEvaluationStatement
     have hl := isUnipotentLift_coverRepresentedRadicalLift (fam.iU J) jU hjU
     have he := unipotentLift_eq_of_le hπ rad hU.1.isUnipotent le_rfl hl.lift hjJ.lift
     exact he.trans (MonoidHom.ext fun _ => rfl)
-  choose T hT using coverLeviConstantTermPairing hπ hσ (fam.iU J) (fam.l J) jU rho hN hrho
-    hsmooth hcalc R L hjU hM hU hR S hS ψ hψ.2.1.1 hψ.1
+  choose T hT using coverLeviConstantTermPairing_anyExponent hπ hσ (fam.iU J) (fam.l J) jU rho hN hrho
+    hsmooth hcalc R L hjU hM hU S hS ψ hψ.2.1.1 hψ.1
     (hrapid H hH ψ hψ (hc.isCuspidalAlong_top (coverPullback qL hπ) liftL famL lifts))
   refine ⟨T, fun e f => ?_⟩
   have h := hT e f
@@ -144,6 +153,11 @@ theorem coverCuspidalTestEvaluation : CoverCuspidalTestEvaluationStatement
   unfold coverLeviConstantTermPairingIntegrand at h
   rw [hjEq] at h
   exact h
+
+theorem coverCuspidalTestEvaluation : CoverCuspidalTestEvaluationStatement
+    hπ hσ hjJ rho hN hrho hsmooth hcalc R L := by
+  intro _
+  exact coverCuspidalTestEvaluation_anyExponent hπ hσ hjJ rho hN hrho hsmooth hcalc R L
 
 end Evaluation
 

@@ -36,7 +36,7 @@ variable {E F A : Type}
   (C : HarrisSignatureCharts D.toSecondKindInvolution n
     (harrisCMSection E (algebraMap L F) τ₀))
   {K : Type} [Field K] [NumberField K]
-  {W : Type} [AddCommGroup W] [Module K W] [Module.Finite K W]
+  {W : Type} [AddCommGroup W] [Module K W]
   [Algebra K ℂ] (ρ : (D.rationalInvolution.baseChange K).AlgebraicRepresentation W)
   (U : SmallCMLevel D)
 
@@ -58,7 +58,7 @@ set_option linter.unusedVariables false in
 trace `ep(P ⊗ ξ) / N` in the required central character, the alternating trace of `h ∘ f`
 on the `K_U`-fixed automorphic cohomology equals `N` times the geometric side. The Hecke
 test has coefficients from `K` embedded in `ℂ` via `R`. -/
-def CMHarrisKottwitzAutomorphicCohomologyTraceStatement : Prop :=
+def CMHarrisKottwitzAutomorphicCohomologyTraceStatement [Module.Finite K W] : Prop :=
   D.IsDivision →
   ∀ (s : Finset D.rationalInvolution.FiniteAdelicPoints)
     (c : D.rationalInvolution.FiniteAdelicPoints → K)

@@ -106,7 +106,9 @@ local notation "O" => coverSchwartzOrbitDerivative R p μ
 
 omit [CompactSpace (R.coverMaximalCompact p)] [IsTopologicalGroup E] [BorelSpace E]
   [SecondCountableTopology E] in
-private theorem integrable_weighted_norm (f : S) (m : ℕ) :
+/-- The weighted absolute value is integrable and its integral is the
+zeroth derivative Schwartz seminorm of the given weight. -/
+theorem coverSchwartzWeightedNorm_integrable_and_eq (f : S) (m : ℕ) :
     Integrable (fun g : E => scale g ^ m * ‖f.val g‖) μ ∧
       (∫ g, scale g ^ m * ‖f.val g‖ ∂μ) = ‖L [] m f‖ := by
   have h (g : E) : ‖W m (O f []) g‖ = scale g ^ m * ‖f.val g‖ := by
@@ -122,7 +124,8 @@ private theorem integrable_weighted_norm (f : S) (m : ℕ) :
 
 omit [CompactSpace (R.coverMaximalCompact p)] [IsTopologicalGroup E] [BorelSpace E]
   [SecondCountableTopology E] in
-private theorem continuous_schwartzValue (f : S) : Continuous f.val := by
+/-- The continuous orbit witness restricts to the value of the Schwartz test. -/
+theorem continuous_coverSchwartzValue (f : S) : Continuous f.val := by
   have h := ((coverSchwartzOrbitDerivative_spec R p μ f).1 []).comp
     ((continuous_const (y := (1 : E))).prodMk (continuous_id : Continuous (id : E → E)))
   simpa only [comp_def, id_eq, coverSchwartzOrbitDerivative, iteratedRightDerivative,
@@ -139,12 +142,12 @@ theorem coverMinimalSchwartz_integrable_and_le (ν : P.ComplexDual) (v : C(K, V)
   have he : Continuous (fun g : E => (ν, g, v)) :=
     continuous_const.prodMk (continuous_id.prodMk continuous_const)
   have horbit := (P.continuous_coverMinimalCompactAction (V := V) p hp hP).comp he
-  have hval : Continuous f.val := continuous_schwartzValue p μ f
+  have hval : Continuous f.val := continuous_coverSchwartzValue p μ f
   have hF := hval.smul horbit
   have hmeas : AEStronglyMeasurable (fun g : E => f.val g • π ν g v) μ := by
     change AEStronglyMeasurable (f.val • (fun g : E => π ν g v)) μ
     simpa only [comp_def] using hF.aestronglyMeasurable
-  obtain ⟨hi, hI⟩ := integrable_weighted_norm p μ f m
+  obtain ⟨hi, hI⟩ := coverSchwartzWeightedNorm_integrable_and_eq p μ f m
   have hmajor (g : E) : ‖f.val g • π ν g v‖ ≤
       (C * ‖v‖) * (scale g ^ m * ‖f.val g‖) := by
     rw [norm_smul]

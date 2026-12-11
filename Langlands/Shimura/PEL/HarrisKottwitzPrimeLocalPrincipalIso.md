@@ -26,3 +26,5 @@ This is the integral comparison in the passage to principal tame level
 in K.-W. Lan, *Arithmetic compactifications of PEL-type Shimura varieties*,
 Ph.D. thesis, Harvard University, 2008, Proposition 1.4.3.3. The proof uses
 actual torsion and integral Tate images over the test scheme.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

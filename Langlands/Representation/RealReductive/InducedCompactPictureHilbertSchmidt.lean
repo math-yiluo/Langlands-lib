@@ -56,17 +56,18 @@ variable [FiniteDimensional ℂ δ.Space]
   (μN : Measure P.nilradicalSubgroup) [IsHaarMeasure μN]
 
 /-- The bounded integrated action intertwines with the compact-picture kernel operator
-through the inclusion into `L²(K)`. The Haar scalar is independent of the weight. -/
-theorem exists_pos_comp_compactSupportInductionAction :
+through the inclusion into `L²(K)`, with the scalar of the forward Haar formula. -/
+theorem exists_pos_map_and_comp_compactSupportInductionAction :
     ∃ c : ℝ≥0, 0 < c ∧
+      μ = c • Measure.map P.inducingSliceCompactMul ((μL.prod μN).prod R.maximalCompactHaar) ∧
       ∀ f : C_c(R.zeroGroup, ℂ),
         (P.normalizedInductionSpace δ ν).subtypeL.comp
             (P.compactSupportInductionAction δ ν μ f) =
           ((c : ℝ) : ℂ) • (finiteDimensionalKernelOperator R.maximalCompactHaar
             (P.inducedCompactPictureKernel δ ν μL μN f)).comp
               (P.normalizedInductionSpace δ ν).subtypeL := by
-  obtain ⟨c, hc, h⟩ := P.exists_pos_integral_inducedCompactPictureKernel δ ν μL μN μ
-  refine ⟨c, hc, fun f => ?_⟩
+  obtain ⟨c, hc, hμ, h⟩ := P.exists_pos_map_and_integral_inducedCompactPictureKernel δ ν μL μN μ
+  refine ⟨c, hc, hμ, fun f => ?_⟩
   apply ContinuousLinearMap.ext
   apply congrFun ((P.denseRange_normalizedInductionEmbed δ ν).equalizer
     (ContinuousLinearMap.continuous _) (ContinuousLinearMap.continuous _) ?_)
@@ -90,6 +91,19 @@ theorem exists_pos_comp_compactSupportInductionAction :
   apply integral_congr_ae
   filter_upwards [P.coeFn_normalizedInductionRestrict δ ν F] with k' hk'
   rw [hk']
+
+/-- The integrated action intertwines with the compact-picture kernel operator after
+multiplication by a positive Haar scalar independent of the weight. -/
+theorem exists_pos_comp_compactSupportInductionAction :
+    ∃ c : ℝ≥0, 0 < c ∧
+      ∀ f : C_c(R.zeroGroup, ℂ),
+        (P.normalizedInductionSpace δ ν).subtypeL.comp
+            (P.compactSupportInductionAction δ ν μ f) =
+          ((c : ℝ) : ℂ) • (finiteDimensionalKernelOperator R.maximalCompactHaar
+            (P.inducedCompactPictureKernel δ ν μL μN f)).comp
+              (P.normalizedInductionSpace δ ν).subtypeL := by
+  obtain ⟨c, hc, _, h⟩ := P.exists_pos_map_and_comp_compactSupportInductionAction δ ν μ μL μN
+  exact ⟨c, hc, h⟩
 
 include μL μN in
 /-- With finite-dimensional inducing coefficients, every continuous compactly supported

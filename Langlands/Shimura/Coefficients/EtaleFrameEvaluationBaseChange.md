@@ -1,0 +1,7 @@
+# Evaluation in a frame under base change
+
+Let \(f:S\to X\) be a morphism of schemes, \(Y\) an étale cover with a group action over \(X\), and \(M\) a coefficient module with an action of the same group. A frame over \(S\) is a morphism from a terminal étale object to the pullback of \(Y\). It defines a sheaf map from the inverse image of the associated sheaf to the constant sheaf with value the underlying module of \(M\).
+
+`inverseImageAssociatedFrameEvaluation` forms this map by including the associated sheaf into the product sheaf, using `inverseImageConstantProductMap`, and restricting to the frame. The terminal product is identified with the constant sheaf. On an étale chart \(Q\), `inverseImageAssociatedFrameEvaluation_hom_app` identifies the component with the section evaluation at the induced map from \(Q\) to the pulled-back cover. Its proof uses `inverseImageConstantAssociatedMap_inclusion` and composes the two graph restrictions.
+
+For \(s:T\to S\), `inverseImageAssociatedFrameEvaluation_comp` compares inverse image of evaluation along \(s\) with evaluation for \(s\mathbin{\gg} f\). The frame for the composite must agree with the pullback of the original frame under `etaleObjectPullbackComp`. Naturality of restriction and the terminal case of `inverseImageProductSheafMap` transport the two restriction maps. Then `inverseImageConstantProductMap_comp` compares the product maps and cover restriction composes along the equality of frames.

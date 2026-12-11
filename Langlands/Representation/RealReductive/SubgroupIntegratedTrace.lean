@@ -1,5 +1,5 @@
 import Langlands.Representation.Archimedean.FiniteIndexCompressionTrace
-import Langlands.Representation.RealReductive.SubgroupIntegratedCompression
+import Langlands.Representation.RealReductive.FiniteIndexInternalSumTrace
 
 /-! # Integrated traces on a finite-index normal subgroup -/
 
@@ -68,7 +68,65 @@ theorem measurePreserving_normalSubgroupConjugation
       (Measure.map_map hb.measurable hval.measurable).symm
     _ = ν.map (Subtype.val : H → G) := by rw [hmap, hres.map_eq]
 
-variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+/-- The sum of the translates of a subgroup character by the inverse coset representatives. -/
+def normalSubgroupCharacterSum (H : Subgroup G) [H.Normal]
+    (r : G ⧸ H → G) (Θ : H → ℂ) (h : H) : ℂ :=
+  ∑ᶠ q, Θ ((normalSubgroupConjugation H (r q)).symm h)
+
+variable {V E : Type*}
+  [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+  [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+
+/-- Integrating the conjugate character sum against a subgroup-supported test gives
+the sum of the traces of the ambient operator compressed along a retraction. -/
+theorem integral_normalSubgroupCharacterSum_eq_traceSum
+    (H : Subgroup G) [H.Normal] [Finite (G ⧸ H)] (hH : MeasurableSet (H : Set G))
+    (μ : Measure G) [IsMulLeftInvariant μ] [IsMulRightInvariant μ]
+    (ρ : G →* (V →L[ℂ] V)) (σ : H →* (E →L[ℂ] E))
+    (i : E →L[ℂ] V) (p : V →L[ℂ] E) (hpi : ∀ x : E, p (i x) = x)
+    (hi : ∀ (h : H) (x : E), ρ (h : G) (i x) = i (σ h x))
+    (Θ : H → ℂ) (r : G ⧸ H → G)
+    (f : G → ℂ) (hf : ∀ g ∉ H, f g = 0) (T : V →L[ℂ] V)
+    (hT : ∀ v : V, Integrable (fun g : G => f g • ρ g v) μ ∧
+      T v = ∫ g : G, f g • ρ g v ∂μ)
+    (htrace : ∀ q, Integrable (fun h : H => f (r q * (h : G) * (r q)⁻¹) * Θ h)
+        (μ.comap Subtype.val) ∧
+      ∃ U : E →L[ℂ] E,
+        operatorTrace U = (∫ h : H, f (r q * (h : G) * (r q)⁻¹) * Θ h
+          ∂(μ.comap Subtype.val)) ∧
+        ∀ x : E, U x = ∫ h : H, f (r q * (h : G) * (r q)⁻¹) • σ h x
+          ∂(μ.comap Subtype.val)) :
+    (∫ h : H, f h * normalSubgroupCharacterSum H r Θ h ∂(μ.comap Subtype.val)) =
+      conjugateCompressionTraceSum ρ i p H r T := by
+  classical
+  let ν : Measure H := μ.comap Subtype.val
+  let a (q : G ⧸ H) := normalSubgroupConjugation H (r q)
+  let F (q : G ⧸ H) (h : H) := f h * Θ ((a q).symm h)
+  have hpres (q : G ⧸ H) : MeasurePreserving (a q) ν ν :=
+    measurePreserving_normalSubgroupConjugation H hH μ (r q)
+  have hme (q : G ⧸ H) : MeasurableEmbedding (a q) :=
+    (a q).isOpenEmbedding.measurableEmbedding
+  have hcomp (q : G ⧸ H) (h : H) :
+      F q (a q h) = f (r q * (h : G) * (r q)⁻¹) * Θ h := by
+    simp only [F, Homeomorph.symm_apply_apply, a, normalSubgroupConjugation_coe]
+  have hInt (q : G ⧸ H) : Integrable (F q) ν :=
+    ((hpres q).integrable_comp_emb (hme q)).mp
+      ((htrace q).1.congr (ae_of_all _ fun h => (hcomp q h).symm))
+  have hEq (q : G ⧸ H) :
+      (∫ h : H, F q h ∂ν) = operatorTrace (conjugateCompressionAlong ρ i p T (r q)) := by
+    obtain ⟨U, htr, hU⟩ := (htrace q).2
+    have hcompU : conjugateCompressionAlong ρ i p T (r q) = U := by
+      apply ContinuousLinearMap.ext
+      intro x
+      exact (conjugateCompressionAlong_integral ρ i p H hH μ σ hpi hi f hf T hT (r q) x).2.trans
+        (hU x).symm
+    rw [hcompU, htr, ← (hpres q).integral_comp (hme q) (F q)]
+    exact integral_congr_ae (ae_of_all _ (hcomp q))
+  let : Fintype (G ⧸ H) := Fintype.ofFinite _
+  simp only [normalSubgroupCharacterSum, conjugateCompressionTraceSum,
+    finsum_eq_sum_of_fintype, Finset.mul_sum]
+  rw [integral_finsetSum Finset.univ (fun q _ => hInt q)]
+  exact Finset.sum_congr rfl fun q _ => hEq q
 
 /-- For a test supported in the normal subgroup, integrating the sum of the conjugates
 of a constituent character gives a fixed positive-real-part multiple of the ambient
@@ -103,34 +161,9 @@ theorem exists_integral_sum_conjugates_eq_smul_trace
   obtain ⟨c, hc, hsum⟩ :=
     Langlands.Archimedean.exists_sum_conjugateCompression_trace_eq_smul ρ C hρ hirr H hC hne
   refine ⟨c, hc, fun r hr f hf T hTtr hT htrace => ?_⟩
-  let ν : Measure H := μ.comap Subtype.val
-  let a (q : G ⧸ H) := normalSubgroupConjugation H (r q)
-  let F (q : G ⧸ H) (h : H) := f h * Θ ((a q).symm h)
-  have hpres (q : G ⧸ H) : MeasurePreserving (a q) ν ν :=
-    measurePreserving_normalSubgroupConjugation H hH μ (r q)
-  have hme (q : G ⧸ H) : MeasurableEmbedding (a q) :=
-    (a q).isOpenEmbedding.measurableEmbedding
-  have hcomp (q : G ⧸ H) (h : H) :
-      F q (a q h) = f (r q * (h : G) * (r q)⁻¹) * Θ h := by
-    simp only [F, Homeomorph.symm_apply_apply, a, normalSubgroupConjugation_coe]
-  have hInt (q : G ⧸ H) : Integrable (F q) ν :=
-    ((hpres q).integrable_comp_emb (hme q)).mp
-      ((htrace q).1.congr (ae_of_all _ fun h => (hcomp q h).symm))
-  have hEq (q : G ⧸ H) :
-      (∫ h : H, F q h ∂ν) =
-        operatorTrace (Langlands.Archimedean.conjugateCompression ρ C T (r q)) := by
-    obtain ⟨U, htr, hU⟩ := (htrace q).2
-    have hcompU : Langlands.Archimedean.conjugateCompression ρ C T (r q) = U := by
-      apply ContinuousLinearMap.ext
-      intro x
-      exact (conjugateCompressionAlong_integral ρ C.subtypeL C.orthogonalProjectionOnto
-        H hH μ σ C.orthogonalProjectionOnto_mem_subspace_eq_self hσ f hf T hT (r q) x).2.trans
-          (hU x).symm
-    rw [hcompU, htr, ← (hpres q).integral_comp (hme q) (F q)]
-    exact integral_congr_ae (ae_of_all _ (hcomp q))
-  let : Fintype (G ⧸ H) := Fintype.ofFinite _
-  simp only [finsum_eq_sum_of_fintype, Finset.mul_sum]
-  rw [integral_finsetSum Finset.univ (fun q _ => hInt q)]
-  simpa only [hEq, finsum_eq_sum_of_fintype] using hsum r hr T hTtr
+  refine (integral_normalSubgroupCharacterSum_eq_traceSum H hH μ ρ σ
+    C.subtypeL C.orthogonalProjectionOnto C.orthogonalProjectionOnto_mem_subspace_eq_self
+    hσ Θ r f hf T hT htrace).trans ?_
+  exact hsum r hr T hTtr
 
 end Langlands.RealReductive

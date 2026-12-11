@@ -9,7 +9,7 @@ The finiteness hypothesis over the finite field at the degree of the ample bundl
 ## Axiom check
 
 ```text
-'_private.Langlands.AbelianVariety.FiniteField.TateFiniteFieldSurjectivity.0.Langlands.AbelianVariety.rationalTateFrobenius_eq_monodromy' depends on axioms: [propext,
+'Langlands.AbelianVariety.rationalTateFrobenius_eq_monodromy' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 '_private.Langlands.AbelianVariety.FiniteField.TateFiniteFieldSurjectivity.0.Langlands.AbelianVariety.rationalTateIntertwiner_commutes_galois' depends on axioms: [propext,

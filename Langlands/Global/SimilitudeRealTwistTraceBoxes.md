@@ -1,0 +1,5 @@
+# Matching real trace boxes under hermitian twisting
+
+The original and twisted central skew spaces coincide inside the real tensor algebra. The transported basis `realTwistCentralTraceBasis` has the same underlying vectors, so the two restricted regular trace pairings give the same Gram matrix. This equality identifies the central density factors in the real exponential volume ratios. [Real split trace forms](SimilitudeRealSplitTraceForm.md) [Real kernel density](SimilitudeRealKernelDensity.md)
+
+The common basis identifies the central coordinate boxes at any radius. The central exponential has the same norm-multiplier value for each input vector with either involution. Since the special unitary exponentials lie in the kernels of the respective maps, the split boxes also have the same image in the common target. For sufficiently small radii the central boxes lie within the neighborhood where the original norm-multiplier coordinates are injective. The common basis and the pointwise equality of the norm-multiplier values transfer injectivity to the twisted box. [Real exponential product](SimilitudeRealExponentialProduct.md)

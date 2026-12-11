@@ -142,8 +142,9 @@ private theorem parity_A : pairParity c (chA d) = (((d.weight.natAbs + 1 + c.par
   congr 1
   omega
 
-/-- A pole in the first unshifted character factor is canceled by the size-two window
-when the induced block comes first. -/
+/-- For a positive absolute induction weight and a nonnegative real block exponent
+difference, a pole in the first unshifted character factor forces the induced-first
+composite to vanish at zero shift. -/
 theorem inducedFirst_zero_of_pole (hp : 0 < d.weight.natAbs)
     (hgap : 0 ≤ (d.exponent - c.exponent).re)
     (h : RealCharacterFactorPole (chB d) c) (f : KF 3 (lDC c d)) :
@@ -175,8 +176,9 @@ theorem inducedFirst_zero_of_pole (hp : 0 < d.weight.natAbs)
     rw [blockFourierCoefficient_blockFrobMap (inducedFirst_dataA c d 0) _ hg j, hfin' j hj, zero_mul]
   exact Subtype.ext (congrArg (fun w : KF 3 (lCD c d) => w.val) hz)
 
-/-- A pole in the first unshifted character factor is canceled by the size-two window
-when the character comes first. -/
+/-- For a positive absolute induction weight and a nonnegative real block exponent
+difference, a pole in the first unshifted character factor forces the character-first
+composite to vanish at zero shift. -/
 theorem characterFirst_zero_of_pole (hp : 0 < d.weight.natAbs)
     (hgap : 0 ≤ (c.exponent - d.exponent).re)
     (h : RealCharacterFactorPole c (chA d)) (f : KF 3 (lCD c d)) :

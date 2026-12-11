@@ -1,0 +1,7 @@
+# Smooth finite-place slices of a selected star average
+
+`KPSectionAverageFinitePlaceSlicesStatement` says that the one-place slice span of a selected factor of a star average consists of smooth local induced functions at each finite selected place. The character is `kpLocalSphericalCharacter`, which includes the restriction of the adelic Borel half modulus. The statement assumes an invariant measure for the star average and the local maximal-abelian and star-character hypotheses of its inducing law.
+
+The proof pads the other coordinates by the identity outside the selected set. Since the tail functions have value one there, each generator of the slice span is the restriction of the star average along a single varying coordinate. The identities in `PureTensorLocalLaws` transfer multiplication in that coordinate to multiplication in the adelic cover. The left law follows from `isBorelInducedLaw_kpSectionAverage` and the compatibility of the local lifted unipotent with adelic block lifts.
+
+The right stabilizer consists of local elements whose adelic images stabilize the original section. At a finite place these images have trivial archimedean component, so continuity of the embedding and the finite-level condition give a neighborhood of the identity in the stabilizer. Right invariance passes through the star average. Both laws extend to the slice span by linearity, using the same open subgroup for every generator.

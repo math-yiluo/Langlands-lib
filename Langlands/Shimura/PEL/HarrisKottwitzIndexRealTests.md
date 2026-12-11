@@ -3,10 +3,11 @@
 `Langlands.Shimura.KottwitzReal.HarrisKottwitzIndexRealTestsStatement` is the
 real-place input for two trace comparisons of Kottwitz. The algebraic
 coefficient \(\xi\) is the complexification of the finite-dimensional
-representation `ρ` and is irreducible on complex points. The rank alternative
-is \(n\ge 3\) or the presence of a real place other than the distinguished
-one. The statement supplies a character \(\chi\) of the full real centre acting
-on \(\xi\) and works for every Haar measure \(\mu\) on the slice
+representation `ρ` and is irreducible on complex points.
+The statement assumes `[FiniteDimensional L W]` on the coefficient space \(W\).
+The rank alternative is \(n\ge 3\) or the presence of a real place other than
+the distinguished one. The statement supplies a character \(\chi\) of the full
+real centre acting on \(\xi\) and works for every Haar measure \(\mu\) on the slice
 \(G_1=\{g\in G(\mathbb R):|\nu(g)|=1\}\). It supplies compatible measures for
 every semisimple stable class and two smooth tests \(f_1,f_2\) with compact
 support on \(G_1\) and covariance by \(\chi\) under positive real scalars.

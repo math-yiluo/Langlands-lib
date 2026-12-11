@@ -30,3 +30,11 @@ satisfies the twisted relation on the matrix unit \(E_{ij}\) with
 \(a_{ij}=z_i/z_j\) by trace cyclicity and conjugation by \(z\). When the diagonal
 entries are distinct, the generators fixed by the twist are precisely the diagonal
 matrix units.
+
+The same induction gives a range criterion for a trace with values in a
+commutative algebra \(D\). Suppose the twist factors come from a commutative
+algebra \(A\) under a homomorphism \(\phi:A\to D\). Each factor in \(A\) is
+either one or has unit difference from one. If the trace of each fixed word
+belongs to the image of \(\phi\), then the entire trace has values in that
+image. Cycling a nonfixed letter reduces to the trace of a commutator of
+lower degree multiplied by a factor from \(A\).

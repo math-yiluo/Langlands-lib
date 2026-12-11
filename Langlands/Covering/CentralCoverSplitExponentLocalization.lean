@@ -82,6 +82,7 @@ theorem exists_coverSplitParameterSeparatingLog (nu : Λ) (S : Finset Λ) (hn : 
 component has one of the proposed exponent labels. -/
 def CoverSplitExponentLocalizationStatement {Idx : Type w} (R : Finset Idx) (lab : Idx → Λ)
     (m : Idx → ℕ) (S : Finset Λ) (parts : Λ → E → ℂ) : Prop :=
+  have := ‹NumberField F›;
   (∀ mu ∈ S, HasCoverSplitExponent s mu (parts mu)) →
   (∀ a : D, aeval (leftTranslationEnd (s (ofAdd a))) (∏ i ∈ R, (X - C (root a (lab i))) ^ (m i + 1))
     (∑ mu ∈ S, parts mu) = 0) →

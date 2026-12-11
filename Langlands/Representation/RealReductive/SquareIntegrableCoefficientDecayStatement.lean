@@ -31,7 +31,7 @@ universe u v w
 
 variable {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸] [TopologicalSpace 𝔸]
   [IsModuleTopology ℝ 𝔸] {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-  (R : RealReductiveGroup 𝔸 G) [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
+  (R : RealReductiveGroup 𝔸 G) [MeasurableSpace R.zeroGroup]
 
 /-- Let `π` be a Hilbert representation of `G` whose restriction to `K` preserves the inner
 product, and let `dπ` be an action of `𝔤_ℂ` on the smooth `K`-finite vectors that agrees with
@@ -40,7 +40,7 @@ vector whose span under `Z(𝔤_ℂ)` is finite-dimensional. If the coefficient
 `g ↦ ⟪x, π(g) y⟫` is square integrable on `⁰G`, it obeys the order-zero Harish-Chandra
 Schwartz estimates on `⁰G`. The seminorm includes the weight `Ξ⁻¹ (1 + σ)^r`, for `Ξ` the
 spherical function and `σ` the Cartan length. -/
-def SquareIntegrableCoefficientDecayStatement : Prop :=
+def SquareIntegrableCoefficientDecayStatement [BorelSpace R.zeroGroup] : Prop :=
   R.IsInnerType →
   ∀ (d : R.IwasawaCoordinates) (μ : Measure R.zeroGroup), μ.IsHaarMeasure →
   ∀ (π : HilbertRepresentation.{v, w} G),

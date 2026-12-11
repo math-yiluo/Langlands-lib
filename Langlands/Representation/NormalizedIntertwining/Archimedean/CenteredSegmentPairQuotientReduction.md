@@ -1,0 +1,5 @@
+# The pair irreducibility criterion from decreasing fine quotients
+
+This reduction concerns the unseparated endpoint condition in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §I.7, used in the proof of Lemma I.8 (ii). It derives irreducibility of the product of two centered segment quotients from surjectivity of the decreasing fine induction for each such pair.
+
+The proof sorts the fine exponents by decreasing real part. To obtain the opposite quotient, it reflects the two centers by negative complex conjugation and reverses the sorted positions. Reversal inside each segment identifies the reflected exponents and preserves their inducing blocks. Under reflection a lower endpoint becomes the negative upper endpoint, so the two systems of separation inequalities exchange. Nonvanishing of the normalized internal reversal and the realization of its image imply that the coarse induced module is nonzero. The two surjections then give irreducibility by `centeredSegmentOppositeQuotients`.

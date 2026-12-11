@@ -263,6 +263,7 @@ theorem isCoverTranslationPolynomialSolution_constantTerm_of_le {Q P : Idx} (hQP
 /-- Every folded component whose index lies below \(P\) inherits the
 translation polynomial of the term at \(P\). -/
 def CoverComponentEquationStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   IsFiniteCentralCovering π → ∀ (hs : IsRationalLift π σ),
     ∀ (P : Idx) (S : Finset (characterLattice 𝓕.T)), 𝓕.finsetIndex S ≤ P →
     ∀ (b : E), IsLiftedLeviNormalizingPoint (π := π) P b →

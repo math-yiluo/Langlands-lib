@@ -1,0 +1,5 @@
+# Cancellation under a negative imaginary Weyl stabilizer
+
+A continuous extension of the invariant integral has zero Fourier coefficient at a genuine character if the transferred character on the imaginary-root cover has a negative imaginary Weyl stabilizer. The imaginary signature is the sign in Bouaziz, *Intégrales orbitales sur les groupes de Lie réductifs*, §3.3, equation (*) on printed page 581.
+
+The extension and the genuine character both change sign under the deck transformation, so their product with the inverse character descends continuously to the Cartan. At regular elements, the adapted denominator phase identifies this product with the expression on the imaginary-root cover, up to a constant sign. The normalizer preserves the full denominator norm and the orbital integral, fixes the transferred character, and negates the imaginary denominator. The descended product therefore changes sign under the normalizer element, first at regular points and then everywhere by continuity. The pushforward of cover Haar measure is Cartan Haar measure and is invariant under that normalizer element, so the integral vanishes.

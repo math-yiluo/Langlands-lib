@@ -1,5 +1,9 @@
+import Langlands.Representation.RealReductive.FiniteDimensionalTensorCharacter
+import Langlands.Representation.RealReductive.FullSliceEnvelopingTrace
 import Langlands.Representation.RealReductive.HarishChandraIntegratedIntertwiner
+import Langlands.Representation.RealReductive.HarishChandraModuleEquivalence
 import Langlands.Representation.RealReductive.HarishChandraSpaceDense
+import Langlands.Representation.RealReductive.TensoringCharacterProjector
 import Langlands.TraceFormula.IsotypicTrace.OccurrenceTrace
 
 /-! # The trace of a projected integrated action -/
@@ -30,7 +34,9 @@ private theorem operatorTrace_eq_trace_of_dense_range
   have hclass : IsTraceClass D := (operatorTrace_finite_compression M.subtypeL C).1
   exact operatorTrace_eq_trace_of_range D hclass J hJ W L hrange hact
 
-universe u v w
+universe u v w i
+
+section ProjectedTrace
 
 variable {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸]
   [TopologicalSpace 𝔸] [IsModuleTopology ℝ 𝔸] {G : Type v} [Group G] [TopologicalSpace G]
@@ -117,5 +123,102 @@ theorem operatorTrace_integratedOperator_of_projector
       rw [hq']
       rw [hAint, hPfix])
   exact htrQ.trans htrS.symm
+
+end ProjectedTrace
+
+namespace TensoringCharacterProjector
+
+open Langlands.Archimedean UniversalEnvelopingAlgebra
+open scoped Matrix
+
+attribute [local instance 100] LieRing.ofAssociativeRing
+
+variable {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ 𝔸]
+  [TopologicalSpace 𝔸] [IsModuleTopology ℝ 𝔸] {G : Type v} [Group G] [TopologicalSpace G]
+  [IsTopologicalGroup G] {R : RealReductiveGroup 𝔸 G}
+  {δ π F : HilbertRepresentation.{v, w} G} [FiniteDimensional ℂ F.Space]
+  [MeasurableSpace G] [BorelSpace G] [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
+  {μ : Measure R.zeroGroup} [μ.IsHaarMeasure] {χ : R.splitComponent →* ℂˣ}
+
+variable {ρδ : Representation ℂ R.maximalCompact (harishChandraSpace R δ.toFrechet)}
+  {dδ : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R δ.toFrechet)}
+  {ζ : R.envelopingCenter →ₐ[ℂ] ℂ} {J : Type i} {ψ : J → R.envelopingCenter →ₐ[ℂ] ℂ}
+  (p : TensoringCharacterProjector (R := R) (π := π) (F := F) ρδ dδ ζ ψ)
+
+local notation "T" => F.tensorFiniteDimensional π
+local notation "T₀" => HilbertRepresentation.toFrechet T
+
+set_option backward.isDefEq.respectTransparency false in
+/-- On full slices, a tensoring projector realizes the trace on its image by
+enveloping differentiation of the test on the Hilbert tensor product. -/
+theorem operatorTrace_fullSliceEnvelopingTest
+    (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ) (f : TestFunction R χ)
+    (hS : (integratedOperator δ μ f).toLinearMap.range ≤ harishChandraSpace R δ.toFrechet)
+    (hT : (integratedOperator T μ f).toLinearMap.range ≤ harishChandraSpace R T₀)
+    (hfin : FiniteDimensional ℂ (integratedOperator δ μ f).toLinearMap.range) :
+    operatorTrace (integratedOperator T μ (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f)) =
+      operatorTrace (integratedOperator δ μ f) := by
+  let z := p.centerElement
+  let P := harishChandraCenterAction R T₀ z
+  have hcan := isHarishChandraModuleOf_harishChandra R δ.toFrechet
+  refine operatorTrace_integratedOperator_of_projector δ T μ f _ p.admissible_image
+    p.admissible_tensor hS hT hfin p.embedding p.injective ?_ ?_ P p.idempotent p.range_eq ?_ ?_ ?_
+  · intro k x
+    rw [← show ρδ k x = harishChandraKAction R δ.toFrechet k x from
+      Subtype.ext ((hδ.1 k x).trans (hcan.1 k x).symm)]
+    exact p.compact_intertwines k x
+  · intro X x
+    rw [← hδ.lieAction_eq hcan]
+    exact p.lie_intertwines X x
+  · intro k x
+    have h := rep_lift_eq R (isGKModule_harishChandra R T₀) k z.val x
+    rw [innerTypeEnvelopingCenter 𝔸 G R hR (k : G) z.val z.property] at h
+    exact h.symm
+  · intro X x
+    let D := lift ℂ (harishChandraLieAction R T₀)
+    have hz : Commute z.val (ι ℂ X) := ((Subalgebra.mem_center_iff.mp z.property) _).symm
+    have h := congrArg (fun A : Module.End ℂ (harishChandraSpace R T₀) => A x)
+      ((hz.map D).eq)
+    change D z.val (harishChandraLieAction R T₀ X x) =
+      harishChandraLieAction R T₀ X (D z.val x)
+    simpa only [D, Module.End.mul_apply, lift_ι_apply] using h
+  · intro x y he
+    exact R.integratedOperator_envelopingTest_apply_of_fullSlice T μ h₀ hs z.val f x.val y he
+
+set_option backward.isDefEq.respectTransparency false in
+/-- For a test in a finite continuous left compact type, the trace on the
+tensoring image is the integral of the differentiated test against the tensor character. -/
+theorem hasTraceOn_of_leftType
+    (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ)
+    {Θ : R.zeroGroup → ℂ} (hΘ : IsRegularCharacterFunction π χ μ Θ)
+    {d : ℕ} (a : R.maximalCompact →* Matrix (Fin d) (Fin d) ℂ) (ha : Continuous a)
+    (L : (Fin d → ℂ) →ₗ[ℂ] TestFunction R χ)
+    (hL : ∀ (k : R.maximalCompact) (u : Fin d → ℂ) (g : R.zeroGroup),
+      (L (a k *ᵥ u)).val g = (L u).val ((k : G)⁻¹ * g)) (u : Fin d → ℂ) :
+    HasTraceOn δ.action R.zeroGroup μ (L u).val
+      (∫ g : R.zeroGroup, (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val (L u)).val g *
+        (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) ∂μ) := by
+  let q := R.fullSliceEnvelopingTest h₀ hs p.centerElement.val (L u)
+  obtain ⟨hfin, hδrange⟩ :=
+    integratedOperator_range_of_leftType δ μ a L hL ha p.admissible_image u
+  have hTrange := (integratedOperator_range_of_leftType T μ a L hL ha p.admissible_tensor u).2
+  have ht := p.operatorTrace_fullSliceEnvelopingTest hR h₀ hs hδ (L u) hδrange hTrange hfin
+  have hΘT := R.isRegularCharacterFunction_tensorFiniteDimensional F h₀ hs hΘ
+  have hq := (hasTraceOn_iff_integratedOperator T μ q _).mp (hΘT.2.2 q.val q.property)
+  apply (hasTraceOn_iff_integratedOperator δ μ (L u) _).mpr
+  refine ⟨?_, ht.symm.trans hq.2⟩
+  let B := integratedOperator δ μ (L u)
+  let W := B.toLinearMap.range
+  let : FiniteDimensional ℂ W := hfin
+  let : CompleteSpace W := FiniteDimensional.complete ℂ W
+  let D := B.codRestrict W (fun x => ⟨x, rfl⟩)
+  have hB : W.subtypeL.comp D = B := by ext x; rfl
+  change IsTraceClass B
+  rw [← hB]
+  exact (operatorTrace_finite_compression W.subtypeL D).1
+
+end TensoringCharacterProjector
 
 end Langlands.RealReductive

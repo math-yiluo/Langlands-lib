@@ -87,6 +87,7 @@ local notation "ν" => stabilizerMeasure F p j wA
 external weight gives absolute integrability and a continuous integral. -/
 def CoverStabilizerContinuityStatement
     (hπ : IsFiniteCentralCovering π) (hjV : IsUnipotentLift π σ _ jV) : Prop :=
+  have := ‹IsTopologicalGroup E›;
   have := hπ
   have := hjV
   ∀ (Φ : E → ℂ), Continuous Φ →

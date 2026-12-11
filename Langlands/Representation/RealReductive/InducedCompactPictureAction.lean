@@ -133,10 +133,11 @@ private theorem integrable_inducedKernel_section [FiniteDimensional ℂ δ.Space
   rw [h0, zero_smul]
 
 /-- In the compact picture, the tested orbit integral of a smooth induced vector is given by
-the compact kernel, multiplied by the positive scalar of Haar disintegration. -/
-theorem exists_pos_integral_inducedCompactPictureKernel [FiniteDimensional ℂ δ.Space]
+the compact kernel, with the same positive scalar as the forward Haar formula. -/
+theorem exists_pos_map_and_integral_inducedCompactPictureKernel [FiniteDimensional ℂ δ.Space]
     (μ : Measure R.zeroGroup) [IsHaarMeasure μ] [IsHaarMeasure μL] [IsHaarMeasure μN] :
     ∃ c : ℝ≥0, 0 < c ∧
+      μ = c • Measure.map P.inducingSliceCompactMul ((μL.prod μN).prod R.maximalCompactHaar) ∧
       ∀ (f : C_c(R.zeroGroup, ℂ)) (F : P.normalizedInductionSmooth δ ν) (k : R.maximalCompact),
         (∫ g : R.zeroGroup, f g • F.1 ((g : G)⁻¹ * k) ∂μ) =
           (c : ℝ) • ∫ k', P.inducedCompactPictureKernel δ ν μL μN f (k, k') (F.1 k')
@@ -159,7 +160,7 @@ theorem exists_pos_integral_inducedCompactPictureKernel [FiniteDimensional ℂ �
   let : R.maximalCompactHaar.IsInvInvariant :=
     Langlands.HarmonicAnalysis.Distribution.RenardHecke.isInvInvariant_of_compact _
   obtain ⟨c, hc, hμ, -⟩ := P.exists_pos_eq_smul_map_inducingSliceCompactMul μ μL μN
-  refine ⟨c, hc, ?_⟩
+  refine ⟨c, hc, hμ, ?_⟩
   intro f F k
   let e (k' : R.maximalCompact) : R.zeroGroup := R.maximalCompactZeroGroupEquiv k'
   let W (g : R.zeroGroup) := f g • F.1 ((g : G)⁻¹ * k)
@@ -218,5 +219,17 @@ theorem exists_pos_integral_inducedCompactPictureKernel [FiniteDimensional ℂ �
       let ev := ContinuousLinearMap.apply ℂ δ.Space (F.1 k')
       have hI := P.integrable_inducedKernel_section δ ν μL μN f k k'
       exact ev.integral_comp_comm hI
+
+/-- In the compact picture, the tested orbit integral is the compact kernel integral
+multiplied by a positive Haar scalar. -/
+theorem exists_pos_integral_inducedCompactPictureKernel [FiniteDimensional ℂ δ.Space]
+    (μ : Measure R.zeroGroup) [IsHaarMeasure μ] [IsHaarMeasure μL] [IsHaarMeasure μN] :
+    ∃ c : ℝ≥0, 0 < c ∧
+      ∀ (f : C_c(R.zeroGroup, ℂ)) (F : P.normalizedInductionSmooth δ ν) (k : R.maximalCompact),
+        (∫ g : R.zeroGroup, f g • F.1 ((g : G)⁻¹ * k) ∂μ) =
+          (c : ℝ) • ∫ k', P.inducedCompactPictureKernel δ ν μL μN f (k, k') (F.1 k')
+            ∂R.maximalCompactHaar := by
+  obtain ⟨c, hc, _, h⟩ := P.exists_pos_map_and_integral_inducedCompactPictureKernel δ ν μL μN μ
+  exact ⟨c, hc, h⟩
 
 end Langlands.RealReductive.ParabolicPair

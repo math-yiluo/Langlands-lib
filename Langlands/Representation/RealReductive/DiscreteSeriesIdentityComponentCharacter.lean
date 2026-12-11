@@ -57,6 +57,17 @@ def zeroGroupIdentityComponentPoint (hI : R.IsInnerType) (x : H) :
     (R.zeroReductive hI).identityComponent.zeroGroup :=
   ⟨x, by rw [R.zeroGroup_identityComponent_zeroReductive hI]; exact Subgroup.mem_top x⟩
 
+/-- The norm-one subgroup of the identity component of `⁰G` is the entire component. -/
+def zeroGroupIdentityComponentHomeomorph (hI : R.IsInnerType) :
+    (R.zeroReductive hI).identityComponent.zeroGroup ≃ₜ H where
+  toEquiv :=
+    { toFun := Subtype.val
+      invFun := R.zeroGroupIdentityComponentPoint hI
+      left_inv := fun _ => Subtype.ext rfl
+      right_inv := fun _ => rfl }
+  continuous_toFun := continuous_subtype_val
+  continuous_invFun := Continuous.subtype_mk continuous_id _
+
 private theorem mem_testFunction_of_splitComponent_eq_bot
     (hA : R.splitComponent = ⊥) {f : G → ℂ}
     (hs : letI := moduleNormedRing A; letI := moduleNormedAlgebra A; letI := R.expChartedSpace
@@ -67,27 +78,29 @@ private theorem mem_testFunction_of_splitComponent_eq_bot
   have ha : (a : G) = 1 := Subgroup.mem_bot.mp (hA ▸ a.property)
   simp [ha]
 
-/-- On the regular part of the identity component of `⁰G`, the sum of the conjugates of
-one constituent character, over all component cosets, is a fixed nonzero scalar times
-the ambient character. The scalar is independent of the choice of representatives. -/
-theorem exists_identityComponent_character_sum
+/-- The compressed trace identity for a coset section gives the pointwise character
+identity on the regular part of the identity component of `⁰G`. -/
+theorem identityComponent_character_sum_of_compressionTraceSum
     (hconn : R.IsConnectedRealPoints) (hI : R.IsInnerType)
     {δ : HilbertRepresentation.{v, w} G} {χ : R.splitComponent →* ℂˣ} (hχ : Continuous χ)
     {μ : Measure R.zeroGroup} [μ.IsHaarMeasure] {Θ : R.zeroGroup → ℂ}
     (hΘ : IsRegularCharacterFunction δ χ μ Θ)
-    (hunit : (δ.restrict R.zeroGroup).IsUnitary) (hirr : (δ.restrict R.zeroGroup).IsIrreducible)
-    (C : Submodule ℂ δ.Space) (hC : IsClosed (C : Set δ.Space)) (hne : C ≠ ⊥)
+    (C : Submodule ℂ δ.Space) (hC : IsClosed (C : Set δ.Space))
     (hstab : ∀ g ∈ H, ∀ x ∈ C, (δ.restrict R.zeroGroup).action g x ∈ C)
+    (p : δ.Space →L[ℂ] C) (hpi : ∀ x : C, p x = x)
     (θ : (R.zeroReductive hI).identityComponent.zeroGroup → ℂ)
     (hθ : let S := (R.zeroReductive hI).identityComponent
       IsRegularCharacterFunction ((δ.restrict R.zeroGroup).subrepresentation H C hC hstab)
         (1 : S.splitComponent →* ℂˣ) ((R.zeroGroupIdentityComponentMeasure μ).comap
-          S.zeroGroup.subtype) θ) :
-    ∃ c : ℂ, 1 ≤ c.re ∧
-      ∀ (r : R.zeroGroup ⧸ H → R.zeroGroup), (∀ q, QuotientGroup.mk (r q) = q) →
-        ∀ x : H, R.IsRegular ((x : R.zeroGroup) : G) →
-          (∑ᶠ q, θ (R.zeroGroupIdentityComponentPoint hI
-            ((normalSubgroupConjugation H (r q)).symm x))) = c * Θ (x : R.zeroGroup) := by
+          S.zeroGroup.subtype) θ)
+    (r : R.zeroGroup ⧸ H → R.zeroGroup) (c : ℂ)
+    (hsum : letI := hC.completeSpace_coe
+      ∀ (T : δ.Space →L[ℂ] δ.Space), IsTraceClass T →
+        conjugateCompressionTraceSum (δ.restrict R.zeroGroup).action C.subtypeL p H r T =
+          c * operatorTrace T) :
+    ∀ x : H, R.IsRegular ((x : R.zeroGroup) : G) →
+      normalSubgroupCharacterSum H r (θ ∘ R.zeroGroupIdentityComponentPoint hI) x =
+        c * Θ (x : R.zeroGroup) := by
   classical
   let R₀ := R.zeroReductive hI
   let S := R₀.identityComponent
@@ -106,14 +119,7 @@ theorem exists_identityComponent_character_sum
     rw [htop]
     exact Subgroup.mem_top _
   have hH := R₀.isOpen_connectedComponentOfOne
-  let e : S.zeroGroup ≃ₜ H :=
-    { toEquiv :=
-        { toFun := Subtype.val
-          invFun := R.zeroGroupIdentityComponentPoint hI
-          left_inv := fun _ => Subtype.ext rfl
-          right_inv := fun _ => rfl }
-      continuous_toFun := continuous_subtype_val
-      continuous_invFun := Continuous.subtype_mk continuous_id _ }
+  let e : S.zeroGroup ≃ₜ H := R.zeroGroupIdentityComponentHomeomorph hI
   have hme : MeasurableEmbedding (Subtype.val : S.zeroGroup → H) :=
     e.isOpenEmbedding.measurableEmbedding
   have hνmap : MeasurePreserving (Subtype.val : S.zeroGroup → H) ν μH := by
@@ -126,9 +132,6 @@ theorem exists_identityComponent_character_sum
   let : IsMulRightInvariant μ := R.isMulRightInvariant_zeroGroup_haar hI μ
   let : CompleteSpace C := hC.completeSpace_coe
   let : μH.IsHaarMeasure := R.isHaarMeasure_zeroGroupIdentityComponentMeasure hI μ
-  obtain ⟨c, hc, hsum⟩ := exists_integral_sum_conjugates_eq_smul_trace (V := δ.Space)
-    H hH.measurableSet μ ρ.action hunit hirr C hstab hne σ.action (fun _ _ => rfl) θH
-  refine ⟨c, hc, fun r hr => ?_⟩
   let := moduleNormedRing A
   let := moduleNormedAlgebra A
   let : T2Space G := R.t2Space
@@ -142,7 +145,7 @@ theorem exists_identityComponent_character_sum
   let := S.expChartedSpace
   let := S.isManifold ∞
   let a (q : R.zeroGroup ⧸ H) := normalSubgroupConjugation H (r q)
-  let Ψ (x : H) := ∑ᶠ q, θH ((a q).symm x)
+  let Ψ (x : H) := normalSubgroupCharacterSum H r θH x
   have hχ' : Continuous (fun t : R.splitComponent => (χ t : ℂ)) :=
     Units.continuous_val.comp hχ
   have hlocΘ : LocallyIntegrable (fun x : H => Θ (x : R.zeroGroup)) μH :=
@@ -158,7 +161,7 @@ theorem exists_identityComponent_character_sum
         (continuous_const : Continuous (fun _ : S.splitComponent => (1 : ℂ)))) ν hθ.2.1
   let : Fintype (R.zeroGroup ⧸ H) := Fintype.ofFinite _
   have hlocΨ : LocallyIntegrable Ψ μH := by
-    simp only [Ψ, finsum_eq_sum_of_fintype]
+    simp only [Ψ, normalSubgroupCharacterSum, finsum_eq_sum_of_fintype]
     apply locallyIntegrable_finsetSum
     intro q _
     apply (locallyIntegrable_map_homeomorph (a q).symm (f := θH) (μ := μH)).mp
@@ -223,7 +226,9 @@ theorem exists_identityComponent_character_sum
           rw [← integral_subtype_comap hH.measurableSet]
           simp only [f, extendIdentityComponentByZero_coe]
           rfl
-    have hcomp := hsum r hr f hf0 T hT hTrep hqtr
+    have hcomp := (integral_normalSubgroupCharacterSum_eq_traceSum H hH.measurableSet μ
+      ρ.action σ.action C.subtypeL p hpi (fun _ _ => rfl) θH r f hf0 T hTrep hqtr).trans
+      (hsum T hT)
     change (∫ x : H, f x * Ψ x ∂μH) = c * operatorTrace T at hcomp
     rw [htrH, ← integral_const_mul] at hcomp
     simpa only [f, extendIdentityComponentByZero_coe, bC, Complex.real_smul, Pi.smul_apply,
@@ -231,7 +236,7 @@ theorem exists_identityComponent_character_sum
   have hopen : IsOpen {x : H | R.IsRegular ((x : R.zeroGroup) : G)} :=
     R.isOpen_regularSet.preimage (continuous_subtype_val.comp continuous_subtype_val)
   have hcontΨ : ContinuousOn Ψ {x : H | R.IsRegular ((x : R.zeroGroup) : G)} := by
-    simp only [Ψ, finsum_eq_sum_of_fintype]
+    simp only [Ψ, normalSubgroupCharacterSum, finsum_eq_sum_of_fintype]
     apply continuousOn_finsetSum
     intro q _
     have hcont : Continuous (fun x : H => R.zeroGroupIdentityComponentPoint hI ((a q).symm x)) :=
@@ -249,5 +254,35 @@ theorem exists_identityComponent_character_sum
     continuousOn_const.mul (hΘ.1.comp continuous_subtype_val.continuousOn (fun _ hx => hx))
   intro x hx
   exact Measure.eqOn_open_of_ae_eq (ae_restrict_of_ae hae) hopen hcontΨ hcontΘ hx
+
+/-- In the irreducible unitary case, each nonzero closed invariant subspace gives a
+character sum equal to a fixed nonzero scalar times the ambient regular character. -/
+theorem exists_identityComponent_character_sum
+    (hconn : R.IsConnectedRealPoints) (hI : R.IsInnerType)
+    {δ : HilbertRepresentation.{v, w} G} {χ : R.splitComponent →* ℂˣ} (hχ : Continuous χ)
+    {μ : Measure R.zeroGroup} [μ.IsHaarMeasure] {Θ : R.zeroGroup → ℂ}
+    (hΘ : IsRegularCharacterFunction δ χ μ Θ)
+    (hunit : (δ.restrict R.zeroGroup).IsUnitary) (hirr : (δ.restrict R.zeroGroup).IsIrreducible)
+    (C : Submodule ℂ δ.Space) (hC : IsClosed (C : Set δ.Space)) (hne : C ≠ ⊥)
+    (hstab : ∀ g ∈ H, ∀ x ∈ C, (δ.restrict R.zeroGroup).action g x ∈ C)
+    (θ : (R.zeroReductive hI).identityComponent.zeroGroup → ℂ)
+    (hθ : let S := (R.zeroReductive hI).identityComponent
+      IsRegularCharacterFunction ((δ.restrict R.zeroGroup).subrepresentation H C hC hstab)
+        (1 : S.splitComponent →* ℂˣ) ((R.zeroGroupIdentityComponentMeasure μ).comap
+          S.zeroGroup.subtype) θ) :
+    ∃ c : ℂ, 1 ≤ c.re ∧
+      ∀ (r : R.zeroGroup ⧸ H → R.zeroGroup), (∀ q, QuotientGroup.mk (r q) = q) →
+        ∀ x : H, R.IsRegular ((x : R.zeroGroup) : G) →
+          (∑ᶠ q, θ (R.zeroGroupIdentityComponentPoint hI
+            ((normalSubgroupConjugation H (r q)).symm x))) = c * Θ (x : R.zeroGroup) := by
+  let : Finite (R.zeroGroup ⧸ H) := (compactCartanIdentityComponent (R.zeroReductive hI)).2.2.1
+  let : CompleteSpace C := hC.completeSpace_coe
+  obtain ⟨c, hc, hsum⟩ :=
+    Langlands.Archimedean.exists_sum_conjugateCompression_trace_eq_smul (V := δ.Space)
+      (δ.restrict R.zeroGroup).action C hunit hirr H hstab hne
+  refine ⟨c, hc, fun r hr => ?_⟩
+  exact R.identityComponent_character_sum_of_compressionTraceSum hconn hI hχ hΘ C hC
+    hstab C.orthogonalProjectionOnto C.orthogonalProjectionOnto_mem_subspace_eq_self θ hθ r c
+    (hsum r hr)
 
 end Langlands.RealReductive.RealReductiveGroup

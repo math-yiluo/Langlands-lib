@@ -1,0 +1,7 @@
+# The fine operator precomposed with a segment quotient embedding
+
+`SegmentQuotientCoarseCompositionStatement` gives a presentation of the normalized fine operator precomposed with the source segment-quotient embedding over \(\mathbb R\) and \(\mathbb C\). The coarse operator permutes the segment quotients. The fine operator moves each segment as a block of its original inducing data. Given a coarse normalized presentation \(P\) and a restricted fine normalized presentation \(G\), the theorem constructs \(Q\) with the same denominator as \(P\). The numerator of \(Q\) is the numerator of \(P\) followed by the target embedding and multiplied by a nowhere zero scalar.
+
+The comparison is derived from the induction-in-stages square of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §I.10. `SegmentQuotientComparisonFor` supplies the equality of the unnormalized integrals in that square and identifies the entire factors in their normalization. The source embedding has the range of the internal reversal whenever that reversal has a regular value.
+
+The proof postcomposes on the fixed compact charts. Admissibility of the coarse target blocks gives the differentiability of the resulting chart evaluations. The proof transfers the coarse normalization equation to the unnormalized presentation in the integral square. The scalar identities give the cleared equation between \(Q\) and the precomposition of \(G\) on an open set where the common factors are nonzero. Uniqueness for entire chart evaluations extends it to the full segment slice.

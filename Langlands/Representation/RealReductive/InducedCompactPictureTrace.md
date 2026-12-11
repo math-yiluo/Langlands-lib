@@ -22,3 +22,5 @@ kernel trace theorem gives
 
 The diagonal trace is integrable. The Haar scalar is fixed by the choice of
 measures and works for every covariant test.
+`exists_pos_map_and_hasTraceOn_inducedCompactPictureKernel` identifies it
+by the forward Haar pushforward for \((z,n,k)\mapsto znk\).

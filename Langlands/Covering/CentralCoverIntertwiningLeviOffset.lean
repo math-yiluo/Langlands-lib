@@ -50,6 +50,7 @@ point introduces the ratio of half-moduli and the inducing character power.
 The translated integrand is integrable exactly when the corresponding
 source translate is integrable. -/
 def CoverIntertwiningLeviOffsetStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   have := hW
   have := hπ
   have := hσ

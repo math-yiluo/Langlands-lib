@@ -41,10 +41,20 @@ private theorem isAdmissibleGKModule_of_submodule
   exact Subtype.ext (LinearMap.ext fun x =>
     Subtype.val_injective (congrArg (fun q : Q => q.val x) h))
 
-private theorem center_acts_scalar (π : FrechetRepresentation.{v, w} G) {K : Subgroup G}
+/-- For a representation with scalar commutant, every continuous linear map
+commuting with the action is a complex multiple of the identity. -/
+def HasScalarCommutantLC {V : Type w} [AddCommGroup V] [Module ℂ V] [TopologicalSpace V]
+    [ContinuousConstSMul ℂ V] (ρ : G →* (V →L[ℂ] V)) : Prop :=
+  ∀ T : V →L[ℂ] V, (∀ g, Commute T (ρ g)) →
+    ∃ c : ℂ, T = c • ContinuousLinearMap.id ℂ V
+
+/-- In an irreducible Fréchet representation admissible for `K`, a nonzero `K`-finite
+vector suffices to show that the commutant consists of scalars. -/
+theorem hasScalarCommutantLC_of_admissible (π : FrechetRepresentation.{v, w} G) {K : Subgroup G}
     (hirr : IsTopologicallyIrreducibleLC π.action) (hadm : IsAdmissibleLC π.action K)
-    {v : kFiniteVectors π.linearRepresentation K} (hv : v ≠ 0) (z : Subgroup.center G) :
-    ∃ c : ℂ, ∀ x : π.Space, π.linearRepresentation (z : G) x = c • x := by
+    {v : kFiniteVectors π.linearRepresentation K} (hv : v ≠ 0) :
+    HasScalarCommutantLC π.action := by
+  intro L hL
   let ρ₀ : Representation ℂ K π.Space := π.linearRepresentation.comp K.subtype
   let ρK := FiniteVectors.representation ρ₀
   have hfin (x : kFiniteVectors π.linearRepresentation K) : FiniteVectors.IsFiniteVector ρK x :=
@@ -60,7 +70,8 @@ private theorem center_acts_scalar (π : FrechetRepresentation.{v, w} G) {K : Su
       π.continuous_action.comp (continuous_subtype_val.prodMk continuous_const)
     have horbit : Continuous orbit := (hambient.subtype_mk _).subtype_mk _
     exact (ℓ.comp F.subtype).continuous_of_finiteDimensional.comp horbit
-  let T := Representation.IntertwiningMap.centralMul π.linearRepresentation (z : G) z.property
+  let T : π.linearRepresentation.IntertwiningMap π.linearRepresentation :=
+    ⟨L.toLinearMap, fun g => LinearMap.ext fun x => DFunLike.congr_fun (hL g).eq x⟩
   let TK : ρ₀.IntertwiningMap ρ₀ :=
     ⟨T.toLinearMap, fun k => T.isIntertwining' (k : G)⟩
   let S := FiniteVectors.map TK
@@ -69,24 +80,66 @@ private theorem center_acts_scalar (π : FrechetRepresentation.{v, w} G) {K : Su
   obtain ⟨c, x, hx, hcx⟩ := InfinitesimalCharacter.exists_eigenvector_of_commute
     ρK hfin hcont (isAdmissibleGKModule_of_submodule ρK (fun _ _ => rfl) hadm)
     S.toLinearMap hS hv
-  let D := π.action (z : G) - c • ContinuousLinearMap.id ℂ π.Space
-  have hker (y : π.Space) : y ∈ D.ker ↔ π.action (z : G) y = c • y := by
+  let D := L - c • ContinuousLinearMap.id ℂ π.Space
+  have hker (y : π.Space) : y ∈ D.ker ↔ L y = c • y := by
     simp [D, sub_eq_zero]
   have hxker : (x : π.Space) ∈ D.ker :=
     (hker x).mpr (congrArg Subtype.val hcx)
   have hstable (g : G) (y : π.Space) (hy : y ∈ D.ker) : π.action g y ∈ D.ker := by
     apply (hker _).mpr
-    change π.linearRepresentation (z : G) (π.linearRepresentation g y) =
-      c • π.linearRepresentation g y
-    have hT : π.linearRepresentation (z : G) (π.linearRepresentation g y) =
-        π.linearRepresentation g (π.linearRepresentation (z : G) y) :=
-      Representation.IntertwiningMap.isIntertwining _ _ T g y
-    rw [hT, show π.linearRepresentation (z : G) y = c • y from (hker y).mp hy, map_smul]
+    change (L * π.action g) y = c • π.action g y
+    rw [(hL g).eq, mul_apply_eq_comp, (hker y).mp hy, map_smul]
   have htop : D.ker = ⊤ := (hirr.2 D.ker D.isClosed_ker hstable).resolve_left fun hbot => by
     apply hx
     apply Subtype.ext
     simpa [hbot] using hxker
-  exact ⟨c, fun y => (hker y).mp (htop ▸ Submodule.mem_top)⟩
+  refine ⟨c, ContinuousLinearMap.ext fun y => ?_⟩
+  exact (hker y).mp (htop ▸ Submodule.mem_top)
+
+/-- A continuous homomorphism acting by scalars in a nonzero Fréchet representation
+acts through a continuous character to `ℂˣ`. -/
+theorem FrechetRepresentation.exists_units_character_of_scalar
+    (π : FrechetRepresentation.{v, w} G) [Nontrivial π.Space]
+    {Z : Type*} [Group Z] [TopologicalSpace Z] (i : Z →* G) (hi : Continuous i)
+    (hscalar : ∀ a : Z, ∃ c : ℂ, ∀ x, π.action (i a) x = c • x) :
+    ∃ χ : Z →* ℂˣ, Continuous χ ∧ ∀ a x, π.action (i a) x = (χ a : ℂ) • x := by
+  classical
+  choose c hc using hscalar
+  obtain ⟨x, hx⟩ := exists_ne (0 : π.Space)
+  have hc₀ (a : Z) : c a ≠ 0 := by
+    intro hz
+    apply hx
+    calc
+      x = π.action (i (a⁻¹ * a)) x := by simp
+      _ = π.action (i a⁻¹) (π.action (i a) x) := by
+        rw [map_mul, map_mul, mul_apply_eq_comp]
+      _ = 0 := by rw [hc a, hz, zero_smul, map_zero]
+  have hemb := (isClosedEmbedding_smul_left (𝕜 := ℂ) hx).isEmbedding
+  let χ : Z →* ℂˣ :=
+    { toFun := fun a => Units.mk0 (c a) (hc₀ a)
+      map_one' := Units.ext (hemb.injective (by simpa using (hc 1 x).symm))
+      map_mul' := fun a b => Units.ext (hemb.injective (by
+        change c (a * b) • x = (c a * c b) • x
+        rw [← hc (a * b), map_mul, map_mul, mul_apply_eq_comp, hc b,
+          map_smul, hc a, ← mul_smul, mul_comm])) }
+  refine ⟨χ, Units.isEmbedding_val₀.continuous_iff.mpr (hemb.continuous_iff.mpr ?_), hc⟩
+  have h : Continuous fun a : Z => π.action (i a) x :=
+    π.continuous_action.comp (hi.prodMk continuous_const)
+  convert h using 1
+  exact funext fun a => (hc a x).symm
+
+/-- A continuous homomorphism with central image acts through a continuous character
+on a nonzero Fréchet representation with scalar commutant. -/
+theorem FrechetRepresentation.exists_units_character_of_scalar_commutant
+    (π : FrechetRepresentation.{v, w} G) [Nontrivial π.Space]
+    (hπ : HasScalarCommutantLC π.action)
+    {Z : Type*} [Group Z] [TopologicalSpace Z] (i : Z →* G) (hi : Continuous i)
+    (hcentral : ∀ a b, Commute (i a) b) :
+    ∃ χ : Z →* ℂˣ, Continuous χ ∧ ∀ a x, π.action (i a) x = (χ a : ℂ) • x := by
+  apply π.exists_units_character_of_scalar i hi
+  intro a
+  obtain ⟨c, hc⟩ := hπ (π.action (i a)) fun b => (hcentral a b).map π.action
+  exact ⟨c, fun x => DFunLike.congr_fun hc x⟩
 
 variable [IsTopologicalGroup G]
   (R : RealReductiveGroup 𝔸 G) (π : FrechetRepresentation.{v, w} G)
@@ -97,31 +150,10 @@ private theorem centralCharacter_of_nonzero_kFiniteVector
     {v : kFiniteVectors π.linearRepresentation R.maximalCompact} (hv : v ≠ 0) :
     ∃ χ : Subgroup.center G →* ℂˣ, Continuous χ ∧
       HasCentralCharacter R π.linearRepresentation χ := by
-  classical
-  choose c hc using center_acts_scalar π hirr hadm hv
-  have hv₀ : (v : π.Space) ≠ 0 := fun h => hv (Subtype.ext h)
-  have hc₀ (z : Subgroup.center G) : c z ≠ 0 := by
-    intro hz
-    apply hv₀
-    calc
-      (v : π.Space) = π.linearRepresentation (↑(z⁻¹ * z) : G) v := by simp
-      _ = π.linearRepresentation (z⁻¹ : Subgroup.center G)
-            (π.linearRepresentation (z : G) v) := by
-        rw [Subgroup.coe_mul, map_mul, Module.End.mul_apply]
-      _ = 0 := by rw [hc z, hz, zero_smul, map_zero]
-  have hemb := (isClosedEmbedding_smul_left (𝕜 := ℂ) hv₀).isEmbedding
-  let χ : Subgroup.center G →* ℂˣ :=
-    { toFun := fun z => Units.mk0 (c z) (hc₀ z)
-      map_one' := Units.ext (hemb.injective (by simpa using (hc 1 v).symm))
-      map_mul' := fun z z' => Units.ext (hemb.injective (by
-        change c (z * z') • (v : π.Space) = (c z * c z') • (v : π.Space)
-        rw [← hc (z * z'), Subgroup.coe_mul, map_mul, Module.End.mul_apply, hc z, hc z',
-          mul_smul])) }
-  refine ⟨χ, Units.isEmbedding_val₀.continuous_iff.mpr (hemb.continuous_iff.mpr ?_), hc⟩
-  have h : Continuous fun z : Subgroup.center G => π.action (z : G) (v : π.Space) :=
-    π.continuous_action.comp (continuous_subtype_val.prodMk continuous_const)
-  convert h using 1
-  exact funext fun z => (hc z v).symm
+  let : Nontrivial π.Space := hirr.1
+  exact π.exists_units_character_of_scalar_commutant
+    (hasScalarCommutantLC_of_admissible π hirr hadm hv) (Subgroup.center G).subtype
+    continuous_subtype_val fun a b => (Subgroup.mem_center_iff.mp a.property b).symm
 
 private theorem centralCharacter_of_kFinite_dense
     (hirr : IsTopologicallyIrreducibleLC π.action)

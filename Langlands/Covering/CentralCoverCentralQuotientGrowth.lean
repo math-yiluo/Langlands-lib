@@ -59,6 +59,7 @@ private theorem exists_coverRealOneParameterLift (c : ℝ → AdelicGroupPoints 
 /-- Values of finitely many central derivatives on the lifted norm-one fibre
 control the whole fixed-level function by a polynomial of uniform degree. -/
 def CoverCentralQuotientGrowthStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   0 < N → IsConnectedReductive G → IsClosedSubgroup rho →
   ∀ (J : Ideal Z), Module.Finite ℂ (Z ⧸ J.restrictScalars ℂ) →
     ∃ (m : ℕ) (z : Fin m → Z) (C : ℝ) (k : ℕ), 0 < C ∧

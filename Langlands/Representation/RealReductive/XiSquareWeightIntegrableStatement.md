@@ -5,8 +5,9 @@ Module `Langlands.Representation.RealReductive.XiSquareWeightIntegrableStatement
 
 ## Statement
 
-Let `R : RealReductiveGroup 𝔸 G` be a real reductive group with `⁰G = R.zeroGroup`, carrying
-a Borel σ-algebra (the variables `[MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]`).
+Let `R : RealReductiveGroup 𝔸 G` be a real reductive group with `⁰G = R.zeroGroup`.
+The instance parameter `[BorelSpace R.zeroGroup]` requires `[MeasurableSpace R.zeroGroup]`
+to be the Borel σ-algebra of the topology on `⁰G`.
 For every choice `dI : R.IwasawaCoordinates` of Iwasawa coordinates and every Haar measure
 `μ` on `⁰G` there is a real number `r₀` such that for every `r ≥ r₀` the function
 

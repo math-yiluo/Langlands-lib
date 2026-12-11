@@ -24,3 +24,5 @@ proof uses the equality of orbits to express the transported frame as a
 right translate of the frame at the target. For a loop this proves the
 monodromy invariance used in Lan's thesis (2008), proof of Proposition
 1.4.3.3, printed p. 161.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

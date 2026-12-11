@@ -9,6 +9,10 @@ representatives and the continuous pairing bound for uniform growth.
 Uniqueness of the radical lift identifies the represented constant term
 in the bound with the constant term used by the translation equations.
 
+`coverCuspidalTestEvaluation_anyExponent` gives these evaluations for
+every real growth exponent, using the bound in
+`coverLeviConstantTermPairing_anyExponent`.
+
 For nested parabolics the pairing of the twisted inducing constant term
 factors into the untwisted pairing and the height power at the external
 argument. The height power is invariant under the smaller adelic radical

@@ -1,0 +1,5 @@
+# Pullback between Harris coefficient point frames
+
+`PointCountLevelCoefficients.PointLiftEvaluationPullbackStatement` concerns two points \(q_1,q_2\) of the Harris trait model on a strictly henselian local spectrum \(Z\), with an étale map \(f:Z\to Z\) satisfying \(q_1\circ f=q_2\). At a reduction stage, lifts \(l_1,l_2\) to the coefficient cover define point frames. If precomposing \(l_1\) by \(f\) and then applying the deck operator for \(u\) gives \(l_2\), pullback between the framed point sections acts by the coefficient operator for \(u\).
+
+`PointCountLevelCoefficients.pointLiftEvaluation_pullback` passes from the lift equality to an equality of projections from the terminal étale chart. The global evaluation pullback formula then compares evaluation in \(l_2\) with evaluation in the translated first frame. Pullback on constant terminal sections is the identity. The associated-sheaf translation formula and naturality of the terminal-section isomorphism give the coefficient action in the original first frame.

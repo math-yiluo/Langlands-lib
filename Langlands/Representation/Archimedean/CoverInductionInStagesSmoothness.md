@@ -16,6 +16,11 @@ the smoothness witnesses for the induced section. The bound of the
 extension gives `refinedLeviSectionQuotient_smooth_bound`, with each
 induced derivative controlled by the norm of the differentiated tuple.
 
+`coverInducedSectionRightWordAlong` takes a linear right derivative
+coordinate by pulling back the resulting continuous function. Taking
+the inclusion of the lifted maximal compact gives
+`coverInducedSectionRightWord`.
+
 `refinedLeviInducedMap` combines this smoothness with the normalized
 parabolic transformation law. This is the smooth-section map in double
 induction in Bernstein–Krötz, §11.3, proof of Theorem 11.5.

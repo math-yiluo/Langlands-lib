@@ -12,8 +12,8 @@ cover with its Borel structure and measurable multiplication. Left
 invariance justifies the change of variables in the weighted \(L^1\)
 estimate.
 
-The norm of the inverse adjoint applied to a Lie vector is bounded by the
-norm of the vector times the square of the algebraic scale. The proof uses
+The estimate `norm_adjoint_cover_le` bounds the inverse adjoint of a Lie vector
+by the norm of the vector times the square of the algebraic scale. The proof uses
 the two factors in conjugation and then bounds each basis coordinate by
 the operator norm of its coordinate functional. Iterating the expansion
 and applying the triangle inequality gives finite bounds using only

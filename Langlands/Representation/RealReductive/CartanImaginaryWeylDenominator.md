@@ -1,0 +1,5 @@
+# Weyl transformation of the imaginary-root denominator
+
+Let \(P\) be a positive system for a \(\theta\)-stable Cartan subalgebra and \(P_I\) its imaginary roots. The denominator on the \(\rho\)-cover defined by \(P_I\) transforms by the imaginary signature of a Cartan normalizer element. This is the denominator factor in the imaginary Weyl transformation used by Bouaziz, *Intégrales orbitales sur les groupes de Lie réductifs*, §3.3, equation (*) on printed page 581.
+
+The normalizer transports \(P_I\) to the imaginary roots in the transported positive system. Negation pairs the two differences of these imaginary systems. This pairing shows that multiplying the second coordinate by the root characters of the newly positive roots preserves the square relation on the cover. Each newly positive root then contributes a minus sign, by the identity \(\xi_\alpha(1-\xi_\alpha^{-1})=-(1-\xi_{-\alpha}^{-1})\). Applying the same product argument to the full root systems proves Weyl invariance of the full denominator norm. The square relation also makes that norm constant on each fiber.

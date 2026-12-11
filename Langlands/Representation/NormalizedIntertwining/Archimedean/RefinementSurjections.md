@@ -1,0 +1,9 @@
+# Surjections under induction in stages
+
+Removing the highest exponent in a decreasing induction, as in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §I.5 (i), calls for inducing a surjection on the remaining factors. The two results apply over ℝ and ℂ to the K-finite Harish–Chandra modules of normalized inductions.
+
+Fix a coarse block shape and a contiguous refinement with admissible fine coefficient modules. Let \(v_{ij}\) be arbitrary complex inner shifts. If each inner \(K_i\)-finite induction at \(v_i\) surjects by a Harish–Chandra map onto its corresponding coarse coefficient module, then at each complex outer parameter \(s\) there is a surjective Harish–Chandra map from the flattened induction with exponents \(s_i+v_{ij}\) to the coarse induction at \(s\).
+
+For two contiguous refinements of the same coarse shape, assume all fine coefficient modules in both refinements are admissible. Suppose each inner \(K_i\)-finite induction at \(v_i\) surjects by a Harish–Chandra map onto the corresponding inner \(K_i\)-finite induction of the second refinement at \(v'_i\). Then the flattened induction with exponents \(s_i+v_{ij}\) surjects by a Harish–Chandra map onto the second flattened induction with exponents \(s_i+v'_{ij}\), for the same arbitrary complex outer parameter \(s\).
+
+The proof uses `complexNormalizedInductionStages` to identify a grouped induction with its flattened form by the identity on scalar functions. The identity commutes with compact translation and right derivatives. The inner maps become maps of coefficient blocks via `normalizedInductionBlockEquiv`. Exactness of `inducedBlockCoefficientMap` then gives the surjection onto the coarse induction. If each target coefficient is itself an induction, the same flattening equivalence identifies the coarse target with the refined target.

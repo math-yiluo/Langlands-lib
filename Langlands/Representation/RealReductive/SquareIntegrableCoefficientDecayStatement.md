@@ -12,7 +12,8 @@ proposition and does not prove it.
 
 Let `R` be a linear real reductive group of inner type, with maximal compact
 subgroup \(K\) (`R.maximalCompact`), Iwasawa coordinates \(d\) and a Haar
-measure \(\mu\) on \(^{0}G\). Let \(\pi\) be a Hilbert representation of
+measure \(\mu\) on \(^{0}G\). The measurable structure on \(^{0}G\) is its
+Borel structure. Let \(\pi\) be a Hilbert representation of
 \(G\) and assume:
 
 1. each \(\pi(k)\), \(k\in K\), preserves the inner product;

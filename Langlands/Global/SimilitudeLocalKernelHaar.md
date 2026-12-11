@@ -1,0 +1,5 @@
+# Haar measure in a local similitude kernel chart
+
+Let \(f\) be a homomorphism from a local similitude group and let \(P\) be a linear subspace of its Lie algebra. Suppose a norm congruence chart detects \(\ker f\) by membership in \(P\). Then `normSimilitudeKernelChart` identifies the ball in \(P\) with the open norm congruence subgroup of \(\ker f\). The homeomorphism is the restriction of the original chart, with the subtypes identified by their underlying values.
+
+If \(P\) is proper and the original chart preserves distances between underlying units, the restricted chart transports additive Haar on the ball in \(P\) to Haar on the kernel congruence subgroup. Its distances satisfy the same condition because the subspace norm is inherited. The unit-valued homomorphism on this subgroup lands in the radius-\(r\) ball about \(1\), where \(0<r<1\). These facts give `isHaarMeasure_normSimilitudeKernelHaarInChart` by the isometry argument for [Haar measure in the local similitude exponential chart](../Shimura/Unitary/SimilitudeLocalExponentialHaar.md).

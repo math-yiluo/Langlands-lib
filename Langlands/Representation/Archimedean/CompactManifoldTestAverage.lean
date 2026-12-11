@@ -1,7 +1,7 @@
 import Langlands.Analysis.BoundarylessManifoldWeightedIntegral
 import Langlands.Analysis.CompactSubgroupAverageDuality
 import Langlands.Representation.Archimedean.CompactWeightedOrbit
-import Langlands.Representation.Archimedean.HarishChandraRegularCharacterNormalization
+import Langlands.Representation.Archimedean.HarishChandraIntegratedSmoothVectors
 import Langlands.Representation.CompactRepresentativeWeights
 
 /-! # Compact left averages of smooth tests -/
@@ -70,22 +70,23 @@ theorem leftAverageManifoldTest_leftRegular [ν.IsMulLeftInvariant]
 
 /-- Integrating a left-averaged test applies the compact weighted orbit
 operator to the output of the original integrated test. -/
-theorem IrreducibleUnitaryHilbertRepresentation.integratedAction_leftAverageManifoldTest
-    (μ : Measure G) [μ.IsHaarMeasure] (π : IrreducibleUnitaryHilbertRepresentation G K)
+theorem integratedManifoldTestAction_leftAverageManifoldTest
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
+    (π : G →* (V →L[ℂ] V)) (hπ : IsContinuousRepresentation π) (μ : Measure G) [μ.IsHaarMeasure]
     (f : ManifoldTestFunction I G) (a : C(K, ℂ)) :
-    π.integratedAction I μ (leftAverageManifoldTest I ν f a) =
-      (compactWeightedOrbit ν π.action π.continuous_action
-        ⟨Subtype.val, continuous_subtype_val⟩ a).comp (π.integratedAction I μ f) := by
+    integratedManifoldTestAction I π hπ μ (leftAverageManifoldTest I ν f a) =
+      (compactWeightedOrbit ν π hπ ⟨Subtype.val, continuous_subtype_val⟩ a).comp
+        (integratedManifoldTestAction I π hπ μ f) := by
   let : IsTopologicalGroup G := topologicalGroup_of_lieGroup I ∞
   let : LocallyCompactSpace H := I.locallyCompactSpace
   let : LocallyCompactSpace G := ChartedSpace.locallyCompactSpace H G
   ext v
-  let F (x : G) (k : K) : π.Space := (a k * (f : G → ℂ) ((k : G)⁻¹ * x)) • π.action x v
+  let F (x : G) (k : K) : V := (a k * (f : G → ℂ) ((k : G)⁻¹ * x)) • π x v
   have hi : Integrable (uncurry F) (μ.prod ν) := by
     apply Continuous.integrable_of_hasCompactSupport
     · exact ((a.continuous.comp continuous_snd).mul (f.contMDiff.continuous.comp
         ((continuous_subtype_val.comp continuous_snd).inv.mul continuous_fst))).smul
-        (π.continuous_action.comp (continuous_fst.prodMk continuous_const))
+        (hπ.comp (continuous_fst.prodMk continuous_const))
     · apply HasCompactSupport.intro
         (((isCompact_iff_compactSpace.mpr (inferInstance : CompactSpace K)).mul
           f.hasCompactSupport).prod isCompact_univ)
@@ -98,14 +99,24 @@ theorem IrreducibleUnitaryHilbertRepresentation.integratedAction_leftAverageMani
   simp only [ContinuousLinearMap.comp_apply, compactWeightedOrbit_apply]
   calc
     _ = ∫ x, ∫ k, F x k ∂ν ∂μ := by
-      rw [π.integratedAction_apply I μ]
+      rw [integratedManifoldTestAction_apply]
       apply integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
       rw [leftAverageManifoldTest_apply, ← integral_smul_const]
     _ = ∫ k, ∫ x, F x k ∂μ ∂ν := integral_integral_swap hi
     _ = _ := by
       apply integral_congr_ae (Filter.Eventually.of_forall fun k ↦ ?_)
       simp only [F, mul_smul, integral_smul, ← leftTranslateManifoldTest_apply I]
-      rw [← π.integratedAction_apply I μ, π.integratedAction_leftTranslate I μ]
+      rw [← integratedManifoldTestAction_apply I π hπ μ,
+        integratedManifoldTestAction_leftTranslate I π hπ μ]
       simp only [ContinuousLinearMap.comp_apply, ContinuousMap.coe_mk]
+
+/-- The compact left averaging identity for an irreducible unitary representation. -/
+theorem IrreducibleUnitaryHilbertRepresentation.integratedAction_leftAverageManifoldTest
+    (μ : Measure G) [μ.IsHaarMeasure] (π : IrreducibleUnitaryHilbertRepresentation G K)
+    (f : ManifoldTestFunction I G) (a : C(K, ℂ)) :
+    π.integratedAction I μ (leftAverageManifoldTest I ν f a) =
+      (compactWeightedOrbit ν π.action π.continuous_action
+        ⟨Subtype.val, continuous_subtype_val⟩ a).comp (π.integratedAction I μ f) :=
+  integratedManifoldTestAction_leftAverageManifoldTest I ν π.action π.continuous_action μ f a
 
 end Langlands.Archimedean

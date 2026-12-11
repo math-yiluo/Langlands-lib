@@ -34,3 +34,6 @@ of an operator on \(F(k')\) then give the formula. This is the kernel
 calculation underlying Knapp, *Representation Theory of Semisimple
 Groups: An Overview Based on Examples* (1986), Chapter X, §3,
 pp. 347–350.
+
+`exists_pos_map_and_integral_inducedCompactPictureKernel` gives both the
+orbit integral and the forward Haar formula for the same scalar \(c\).

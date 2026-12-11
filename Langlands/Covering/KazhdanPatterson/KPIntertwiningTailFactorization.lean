@@ -70,7 +70,8 @@ private theorem kpIntertwiningSelectedFactor_translate (S : Finset V) (f : E →
     · rw [kpAdeleEval_kpAdeleSingle, Pi.single_eq_of_ne ht, mul_zero]
   simp only [kpIntertwiningSelectedFactor, smul_add, hzero, add_zero]
 
-private theorem kpIntertwiningUnipotentFamily_apply_coordinates (w : W) (q : V)
+/-- The intertwining lift evaluates to the local unipotent lift in the local inversion coordinates. -/
+theorem kpIntertwiningUnipotentFamily_apply_coordinates (w : W) (q : V)
     (y : I(w) → Adeles K) :
     kpIntertwiningUnipotentFamily D hA w y q =
       kpLocalUpperUnipotentLift D hA q

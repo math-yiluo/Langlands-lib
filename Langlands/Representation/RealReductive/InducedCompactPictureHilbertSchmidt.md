@@ -25,3 +25,7 @@ induced Hilbert space. Composing with orthogonal projection expresses
 \(T_f\) as a scalar multiple of the compression of \(A_f\). The
 Hilbert–Schmidt property of \(A_f\) and the ideal laws give the same property
 for \(T_f\).
+
+`exists_pos_map_and_comp_compactSupportInductionAction` records the forward
+Haar pushforward alongside the operator equality, with the same \(c\) in
+both identities.

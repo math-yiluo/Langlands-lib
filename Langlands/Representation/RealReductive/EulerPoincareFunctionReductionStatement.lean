@@ -26,17 +26,25 @@ variable {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ �
   [IsModuleTopology ℝ 𝔸] {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- **Euler–Poincaré functions from the multipliers** (design item S11.0d). If the Casimir
-multipliers exist (`KFiniteMultiplierStatement`) and the Euler–Poincaré principle holds
-(`EulerPoincarePrincipleStatement`), then for every finite-dimensional continuous
-representation `F` of `G` with Harish-Chandra module `(ρF, dF)`, every Haar measure `μ` on `G`
-and every neighbourhood `W` of `K`, there is a smooth, compactly supported, bi-`K`-finite
-`f : G → ℂ` with support in `W` such that for every admissible Hilbert representation `π`
-whose Harish-Chandra module `(ρ, dπ)` has finite length, `π(f) = ∫ f(g) π(g) dμ(g)` is trace
-class with trace `ep(𝔤, K; π ⊗ F)`. This is clause (i) of `EulerPoincareOrbitalStatement`,
-for every group of the linear class. -/
+multipliers exist (`KFiniteMultiplierStatement`), the Euler–Poincaré principle holds
+(`EulerPoincarePrincipleStatement`) and `G` is of inner type (`R.IsInnerType`), then for every
+finite-dimensional continuous representation `F` of `G` with Harish-Chandra module
+`(ρF, dF)`, every Haar measure `μ` on `G` and every neighbourhood `W` of `K`, there is a
+smooth, compactly supported, bi-`K`-finite `f : G → ℂ` with support in `W` such that for every
+admissible Hilbert representation `π` whose Harish-Chandra module `(ρ, dπ)` has finite
+length, `π(f) = ∫ f(g) π(g) dμ(g)` is trace class with trace `ep(𝔤, K; π ⊗ F)`. This is
+clause (i) of `EulerPoincareOrbitalStatement`, for every group of the linear class of inner
+type.
+
+The inner type is the setting of the sources (Harish-Chandra's class). It is needed because
+clause (M1) of `KFiniteMultiplierStatement` computes traces only on modules on which the
+whole centre of `U(𝔤_ℂ)` acts by scalars, and without inner type an irreducible admissible
+representation need not have this property: for `G = O(2)` the centre is `ℂ[X]`, and `X` acts
+on each two-dimensional irreducible representation with the two eigenvalues `±in`, `n ≥ 1`. -/
 def EulerPoincareFunctionReductionStatement (R : RealReductiveGroup 𝔸 G)
     [MeasurableSpace (⊤ : Subgroup G)] [BorelSpace (⊤ : Subgroup G)] : Prop :=
   KFiniteMultiplierStatement.{u, v, w} R → EulerPoincarePrincipleStatement.{u, v, w, w₂} R →
+  R.IsInnerType →
   ∀ (F : HilbertRepresentation.{v, w₂} G), FiniteDimensional ℂ F.Space →
   ∀ (ρF : Representation ℂ R.maximalCompact (harishChandraSpace R F.toFrechet))
     (dF : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R F.toFrechet)),

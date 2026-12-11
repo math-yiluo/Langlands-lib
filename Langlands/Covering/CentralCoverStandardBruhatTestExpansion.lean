@@ -131,7 +131,9 @@ variable {N : ℕ} (rho : MatrixRepresentation G (Fin N)) (hN : 0 < N)
 
 set_option maxHeartbeats 1200000 in
 include hN in
-private theorem integrable_fullCoverPiecePairing (f : E → ℂ) (hf : Continuous f)
+/-- A continuous, moderately growing section invariant under the lifted rational
+parabolic is integrable against a cuspidal norm-one test. -/
+theorem coverLeviTestIntegrand_integrable_of_moderateGrowth (f : E → ℂ) (hf : Continuous f)
     (hInv : ∀ a : rationalSubgroup F G, a.val ∈ rationalImage F (fam.p J) → ∀ e, f (σ a * e) = f e)
     (hGrow : HasModerateGrowth rho π f)
     {H : Subgroup (InfiniteAdelicGroupPoints F ML)} (hH : CompactIwasawa.IsMaximalCompact H)
@@ -309,7 +311,7 @@ theorem coverStandardBruhatTestExpansion :
         apply (hProp w).2.2.2.1 a _ e
         change a.val ∈ rationalImage F ((pc w).target.inclusion ≫ fam.p J)
         rwa [(pc w).target.inclusion_comp, hw]
-      exact ⟨integrable_fullCoverPiecePairing hπ hσ rho hN Pint[w, lam] (hProp w).2.1
+      exact ⟨coverLeviTestIntegrand_integrable_of_moderateGrowth hπ hσ rho hN Pint[w, lam] (hProp w).2.1
         hInv (hProp w).2.2.1 hH ψ hψ hCusp y, fun h => (h hw).elim⟩
     · have hlt : target w < J := lt_of_le_of_ne ((fam.le_iff_range_le _ _).mpr
         (SubgroupFunctor.range_le_of_factor (pc w).target.inclusion (pc w).target.inclusion_comp)) hw

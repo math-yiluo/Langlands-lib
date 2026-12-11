@@ -4859,8 +4859,9 @@ computation before it, p. 117).
   (`ξ_V((kθ)⁻¹)`). They do not use S11.0.
 - S11.0d `EulerPoincareFunctionReductionStatement` and
   `LefschetzFunctionReductionStatement`: S11.0 with S11.0c gives the existence clause (i)
-  of `EulerPoincareOrbitalStatement` (for a Haar measure on `G`, without its hypotheses on
-  `G`), and S11.0 with the twisted form gives `LefschetzFunctionStatement`: `φ = μ_α`
+  of `EulerPoincareOrbitalStatement` (for a Haar measure on `G` and `G` of inner type,
+  without its other hypotheses on `G`), and S11.0 with the twisted form gives
+  `LefschetzFunctionStatement`: `φ = μ_α`
   with `α̂(χ_{F^∨}) = 1` and small radius, Wigner's lemma (`EquivariantWignerStatement`)
   removing the other infinitesimal characters along a composition series. Source: as in
   S11.1.

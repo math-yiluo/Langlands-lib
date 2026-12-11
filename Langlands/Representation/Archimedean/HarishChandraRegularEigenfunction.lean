@@ -80,7 +80,9 @@ private theorem eqOn_of_test_integrals_eq {V : Set G} (hV : IsOpen V)
 
 omit [FiniteDimensional ℝ E] [Group G] [T2Space G] [SecondCountableTopology G]
   [LieGroup I ∞ G] [BorelSpace G] [μ.IsHaarMeasure] in
-private theorem integral_test_eq_of_eqOn {V : Set G} {a b : G → ℂ} (h : EqOn a b V)
+/-- A compact test supported in `V` gives the same pairing with two functions
+that agree on `V`. -/
+theorem integral_test_eq_of_eqOn {V : Set G} {a b : G → ℂ} (h : EqOn a b V)
     (φ : Test) (hφ : tsupport (φ : G → ℂ) ⊆ V) :
     (∫ g, φ.val g * a g ∂μ) = ∫ g, φ.val g * b g ∂μ := by
   apply integral_congr_ae
@@ -90,16 +92,23 @@ private theorem integral_test_eq_of_eqOn {V : Set G} {a b : G → ℂ} (h : EqOn
   · rw [h hg]
   · rw [image_eq_zero_of_notMem_tsupport (fun hmem ↦ hg (hφ hmem)), zero_mul, zero_mul]
 
-theorem harishChandraRegularEigenfunction : HarishChandraRegularEigenfunctionStatement
-    (E := E) μ := by
-  intro hG hright T Θ hT hΘ hrep x hx
+/-- A continuous representative on an open set with smooth local Haar densities
+agrees near each point with a smooth compact test. -/
+theorem HasSmoothLocalHaarDensityOn.exists_test_eqOn
+    {T : Test →ₗ[ℂ] ℂ} {S : Set G} (hT : HasSmoothLocalHaarDensityOn I T μ S)
+    {Θ : G → ℂ} (hΘ : ContinuousOn Θ S)
+    (hrep : ∀ φ : Test, tsupport (φ : G → ℂ) ⊆ S →
+      Integrable (fun g ↦ φ.val g * Θ g) μ ∧ T φ = ∫ g, φ.val g * Θ g ∂μ)
+    {x : G} (hx : x ∈ S) :
+    ∃ V : Opens G, x ∈ V ∧ (V : Set G) ⊆ S ∧ ∃ f : Test, EqOn (f : G → ℂ) Θ V := by
   let : LocallyCompactSpace E := ModelWithCorners.locallyCompactSpace I
   let : LocallyCompactSpace G := ChartedSpace.locallyCompactSpace E G
-  obtain ⟨V, hxV, hVReg, v, hvs, hvrep⟩ := hT.hasSmoothLocalHaarDensityOn_regular I hG μ x hx
+  obtain ⟨V, hxV, hVS, v, hvs, hvrep⟩ := hT x hx
   have hEq : EqOn v Θ V := by
-    apply eqOn_of_test_integrals_eq (E := E) μ V.isOpen hvs.continuousOn (hΘ.mono hVReg)
+    apply eqOn_of_test_integrals_eq (E := E) μ V.isOpen hvs.continuousOn (hΘ.mono hVS)
     intro φ hφ
-    exact ⟨(hvrep φ hφ).1, (hrep φ).1, (hvrep φ hφ).2.symm.trans (hrep φ).2⟩
+    exact ⟨(hvrep φ hφ).1, (hrep φ (hφ.trans hVS)).1,
+      (hvrep φ hφ).2.symm.trans (hrep φ (hφ.trans hVS)).2⟩
   obtain ⟨K, hKx, hKV, hK⟩ := local_compact_nhds (V.isOpen.mem_nhds hxV)
   have hxK : ({x} : Set G) ⊆ interior K :=
     singleton_subset_iff.mpr (mem_interior_iff_mem_nhds.mpr hKx)
@@ -128,26 +137,56 @@ theorem harishChandraRegularEigenfunction : HarishChandraRegularEigenfunctionSta
     change χ g • v g = Θ g
     have hχg : χ g = 1 := (hWVχ hg).2
     rw [hχg, one_smul, hEq (hWV hg)]
-  refine ⟨⟨W, hWo⟩, hxW, hWV.trans hVReg, f, hfEq, fun z c hz hc ↦ ?_⟩
-  apply eqOn_of_test_integrals_eq (E := E) μ hWo (R z f).contMDiff.continuous.continuousOn
-    (continuous_const.mul f.contMDiff.continuous).continuousOn
+  exact ⟨⟨W, hWo⟩, hxW, hWV.trans hVS, f, hfEq⟩
+
+/-- Local test pairings against a left central derivative determine the right
+central derivative of a smooth representative. -/
+theorem eqOn_rightRegularTestEnvelopingAction_of_local_pairing
+    (hright : μ.IsMulRightInvariant) (hinner : HasInnerComplexAdjoint (G := G) I)
+    {V : Set G} (hV : IsOpen V) (f : Test) {Ψ : G → ℂ} (hΨ : ContinuousOn Ψ V)
+    (z : U) (hz : ∀ a, Commute z a)
+    (hpair : ∀ φ : Test, tsupport (φ : G → ℂ) ⊆ V →
+      Integrable (fun g ↦ φ.val g * Ψ g) μ ∧
+      (∫ g, (L z φ).val g * f.val g ∂μ) = ∫ g, φ.val g * Ψ g ∂μ) :
+    EqOn (R z f : G → ℂ) Ψ V := by
+  let : LocallyCompactSpace E := ModelWithCorners.locallyCompactSpace I
+  let : LocallyCompactSpace G := ChartedSpace.locallyCompactSpace E G
+  apply eqOn_of_test_integrals_eq (E := E) μ hV (R z f).contMDiff.continuous.continuousOn hΨ
   intro φ hφ
-  have supportL : tsupport (L z φ : G → ℂ) ⊆ W :=
-    (tsupport_leftRegularTestEnvelopingAction_subset I z φ).trans hφ
-  have hInt (b : G → ℂ) (hb : Continuous b) :
-      Integrable (fun g ↦ φ.val g * b g) μ :=
-    (φ.contMDiff.continuous.mul hb).integrable_of_hasCompactSupport φ.hasCompactSupport.mul_right
-  refine ⟨hInt _ (R z f).contMDiff.continuous, hInt _ (continuous_const.mul f.contMDiff.continuous),
-    ?_⟩
+  have hcont := φ.contMDiff.continuous.mul (R z f).contMDiff.continuous
+  have hi := hcont.integrable_of_hasCompactSupport (μ := μ) φ.hasCompactSupport.mul_right
+  refine ⟨hi, (hpair φ hφ).1, ?_⟩
   calc
     (∫ g, φ.val g * (R z f).val g ∂μ) = ∫ g, (R z f).val g * φ.val g ∂μ := by
       simp only [mul_comm]
     _ = ∫ g, f.val g * (L z φ).val g ∂μ :=
-      harishChandraCentralTestTransposition μ hright inferInstance hG.2.2.1 z hz f φ
-    _ = T (L z φ) := by
+      harishChandraCentralTestTransposition μ hright inferInstance hinner z hz f φ
+    _ = ∫ g, (L z φ).val g * f.val g ∂μ := by simp only [mul_comm]
+    _ = ∫ g, φ.val g * Ψ g ∂μ := (hpair φ hφ).2
+
+theorem harishChandraRegularEigenfunction : HarishChandraRegularEigenfunctionStatement
+    (E := E) μ := by
+  intro hG hright T Θ hT hΘ hrep x hx
+  let hlocal := hT.hasSmoothLocalHaarDensityOn_regular I hG μ
+  obtain ⟨V, hxV, hVReg, f, hfEq⟩ :=
+    hlocal.exists_test_eqOn μ hΘ (fun φ _ ↦ hrep φ) hx
+  refine ⟨V, hxV, hVReg, f, hfEq, fun z c hz hc ↦ ?_⟩
+  let : LocallyCompactSpace E := ModelWithCorners.locallyCompactSpace I
+  let : LocallyCompactSpace G := ChartedSpace.locallyCompactSpace E G
+  have hcont : Continuous (fun g => c * f.val g) :=
+    continuous_const.mul f.contMDiff.continuous
+  apply eqOn_rightRegularTestEnvelopingAction_of_local_pairing μ hright hG.2.2.1
+    V.isOpen f hcont.continuousOn z hz
+  intro φ hφ
+  have supportL : tsupport (L z φ : G → ℂ) ⊆ V :=
+    (tsupport_leftRegularTestEnvelopingAction_subset I z φ).trans hφ
+  have hi := (φ.contMDiff.continuous.mul hcont).integrable_of_hasCompactSupport
+    (μ := μ) φ.hasCompactSupport.mul_right
+  refine ⟨hi, ?_⟩
+  calc
+    (∫ g, (L z φ).val g * f.val g ∂μ) = T (L z φ) := by
       rw [(hrep (L z φ)).2]
-      simp only [mul_comm (f.val _) ((L z φ).val _)]
-      exact integral_test_eq_of_eqOn (E := E) μ hfEq (L z φ) supportL
+      exact integral_test_eq_of_eqOn μ hfEq (L z φ) supportL
     _ = c * T φ := hc φ
     _ = ∫ g, φ.val g * (c * f.val g) ∂μ := by
       rw [(hrep φ).2, ← integral_const_mul]

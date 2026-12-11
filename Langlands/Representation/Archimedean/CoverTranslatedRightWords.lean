@@ -26,7 +26,9 @@ variable {𝔸 : Type*} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ �
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 omit [TopologicalSpace E] [IsTopologicalGroup E] in
-private theorem hasDerivAt_rightCurve {u d : E → V} (γ : Multiplicative ℝ →* E)
+/-- A right-translation derivative at zero at every base point gives the
+derivative at each time along a right-translation curve. -/
+theorem hasDerivAt_rightCurve {u d : E → V} (γ : Multiplicative ℝ →* E)
     (hd : ∀ g, HasDerivAt (fun s : ℝ => u (g * γ (ofAdd s))) (d g) 0)
     (g : E) (t : ℝ) :
     HasDerivAt (fun s : ℝ => u (g * γ (ofAdd s))) (d (g * γ (ofAdd t))) t := by

@@ -1,0 +1,5 @@
+# Descent of conjugacy in a finite-dimensional algebra
+
+For two elements \(x,y\) of an algebra over a field, `unitIntertwinerMap` sends \(a\) to \(xa-ay\). Conjugacy of units is the existence of an invertible element in the kernel.
+
+The proof of `exists_unit_intertwiner_of_tensorProduct` takes the coefficients of an invertible scalar-extended intertwiner in a basis of the extension field. Each coefficient satisfies the intertwining equations over the ground field. The determinant of left multiplication by a polynomial linear combination of these coefficients is nonzero, since specialization at the basis elements recovers the invertible intertwiner. Over an infinite field this polynomial has a nonzero value at a tuple of ground-field scalars. The resulting linear combination is invertible and satisfies the intertwining equations. This is the determinant specialization argument of `Langlands.LinearAlgebra.MatrixConjugacyDescent`, with the left regular representation providing the determinant for a general finite-dimensional algebra.

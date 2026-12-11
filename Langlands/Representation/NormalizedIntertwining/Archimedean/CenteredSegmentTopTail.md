@@ -1,0 +1,5 @@
+# Removing the highest entry of the first centered segment
+
+Lower the first segment's length by one and its center by \(1/2\). The `Fin` cast identifies the surviving labels with the successor positions of the original list. The surviving entries keep their segment labels and their complex parameters. If the removed endpoint is maximal, prefixing its entry to a decreasing order of the surviving parameters yields a decreasing order of the original parameters.
+
+The endpoint lemma uses the inequalities in `SegmentEndpointsSeparated`, which are the endpoint part of the archimedean linkage condition in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §I.7, printed pp. 624–625. Removing the highest entry keeps the lower endpoint and reduces the upper endpoint by one. Separation in the direction of the shortened segment would already have held before removal. Separation in the opposite direction would require equal original upper endpoints and a strictly smaller lower endpoint for the chosen segment, contradicting the tie rule. This is a finite-ordering lemma for the induction on segment lengths.

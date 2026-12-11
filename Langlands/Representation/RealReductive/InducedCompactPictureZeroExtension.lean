@@ -94,18 +94,20 @@ theorem finiteDimensionalKernelOperator_eq_zero_of_mem_orthogonal (hδ : δ.IsUn
 
 variable (μ : Measure R.zeroGroup) [IsHaarMeasure μ]
 
-/-- After Haar normalization, the kernel operator on the full `L²` space is the
-extension by zero of the integrated action on the induced Hilbert space. -/
-theorem exists_pos_comp_compactSupportInductionAction_orthogonalProjection (hδ : δ.IsUnitary) :
+/-- The kernel operator on the full `L²` space is the extension by zero of the
+integrated action after multiplication by the scalar of the forward Haar formula. -/
+theorem exists_pos_map_and_comp_compactSupportInductionAction_orthogonalProjection
+    (hδ : δ.IsUnitary) :
     ∃ c : ℝ≥0, 0 < c ∧
+      μ = c • Measure.map P.inducingSliceCompactMul ((μL.prod μN).prod R.maximalCompactHaar) ∧
       ∀ f : C_c(R.zeroGroup, ℂ),
         (P.normalizedInductionSpace δ ν).subtypeL.comp
             ((P.compactSupportInductionAction δ ν μ f).comp
               (P.normalizedInductionSpace δ ν).orthogonalProjectionOnto) =
           ((c : ℝ) : ℂ) • finiteDimensionalKernelOperator R.maximalCompactHaar
             (P.inducedCompactPictureKernel δ ν μL μN f) := by
-  obtain ⟨c, hc, h⟩ := P.exists_pos_comp_compactSupportInductionAction δ ν μ μL μN
-  refine ⟨c, hc, fun f => ?_⟩
+  obtain ⟨c, hc, hμ, h⟩ := P.exists_pos_map_and_comp_compactSupportInductionAction δ ν μ μL μN
+  refine ⟨c, hc, hμ, fun f => ?_⟩
   let S := P.normalizedInductionSpace δ ν
   let A := finiteDimensionalKernelOperator R.maximalCompactHaar
     (P.inducedCompactPictureKernel δ ν μL μN f)
@@ -119,5 +121,19 @@ theorem exists_pos_comp_compactSupportInductionAction_orthogonalProjection (hδ 
   rw [map_sub, sub_eq_zero] at hzero
   rw [← hzero] at hv
   exact hv
+
+/-- After Haar normalization, the kernel operator on the full `L²` space is the
+extension by zero of the integrated action on the induced Hilbert space. -/
+theorem exists_pos_comp_compactSupportInductionAction_orthogonalProjection (hδ : δ.IsUnitary) :
+    ∃ c : ℝ≥0, 0 < c ∧
+      ∀ f : C_c(R.zeroGroup, ℂ),
+        (P.normalizedInductionSpace δ ν).subtypeL.comp
+            ((P.compactSupportInductionAction δ ν μ f).comp
+              (P.normalizedInductionSpace δ ν).orthogonalProjectionOnto) =
+          ((c : ℝ) : ℂ) • finiteDimensionalKernelOperator R.maximalCompactHaar
+            (P.inducedCompactPictureKernel δ ν μL μN f) := by
+  obtain ⟨c, hc, _, h⟩ :=
+    P.exists_pos_map_and_comp_compactSupportInductionAction_orthogonalProjection δ ν μL μN μ hδ
+  exact ⟨c, hc, h⟩
 
 end Langlands.RealReductive.ParabolicPair

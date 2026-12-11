@@ -1,4 +1,5 @@
 import Langlands.AbelianVariety.FiniteField.TateLagrangianRanges
+import Langlands.AbelianVariety.FiniteField.RationalFrobeniusMonodromy
 import Langlands.AbelianVariety.FiniteField.TateSplitSurjectivity
 import Langlands.AbelianScheme.Tate.InvariantRationalPairingProof
 
@@ -38,25 +39,6 @@ local notation "intAct" h => monodromy sₖ (geometricFiberFinite sₖ)
   torsionFiniteEtale A ℓ (primePower_isUnit ℓ h)
 local notation "ratAct" h => rationalMonodromy sₖ (geometricFiberFinite sₖ)
   torsionFiniteEtale A ℓ (primePower_isUnit ℓ h)
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem rationalTateFrobenius_eq_monodromy [Fintype k]
-    (hℓ : (ℓ : k) ≠ 0) (hℓu : IsUnit (ℓ : Γ(Sₖ, ⊤))) :
-    π = ((ratAct hℓu) (galoisToFundamentalGroup
-      (FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k)))).toLinearMap := by
-  let σ := FiniteField.frobeniusAlgEquivOfAlgebraic k (AlgebraicClosure k)
-  have hint : integralTateFrobenius A ℓ =
-      ((intAct hℓu) (galoisToFundamentalGroup σ)).toLinearMap := by
-    apply LinearMap.ext
-    intro x
-    apply (tateModuleEquiv A.X ℓ).injective
-    change tateModuleEquiv A.X ℓ (integralTateFrobenius A ℓ x) =
-      tateModuleEquiv A.X ℓ (abelianSchemeGaloisRepresentation A.X ℓ hℓ σ x)
-    rw [tateModuleEquiv_galois]
-    exact (tateModuleEquiv_map ℓ (frobenius A.X) x).trans
-      (congrArg (fun (t : Module.End ℤ_[ℓ] (tateModule ℓ A.X)) =>
-        t (tateModuleEquiv A.X ℓ x)) tateModuleMap_frobenius_eq_galoisRepresentation)
-  exact congrArg (LinearMap.baseChange ℚ_[ℓ]) hint
 
 set_option backward.isDefEq.respectTransparency false in
 private theorem rationalTateIntertwiner_commutes_galois

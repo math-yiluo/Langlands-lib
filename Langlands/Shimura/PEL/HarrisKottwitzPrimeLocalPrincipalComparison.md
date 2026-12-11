@@ -37,3 +37,5 @@ This is the principal-level comparison in K.-W. Lan,
 Proposition 1.4.3.3, and R. Kottwitz, *Points on some Shimura varieties over
 finite fields* (1992), §5. The integral lift condition expresses the marking
 with respect to the reference lattice and form.
+
+Declarations that involve the reference lattice take an arbitrary `ReferenceLattice` instance on the datum (module `HarrisKottwitzPrimeLocalReferenceLattice`), and the reference lattice is the lattice of that instance. When no other instance is supplied, it is `defaultReferenceLattice`.

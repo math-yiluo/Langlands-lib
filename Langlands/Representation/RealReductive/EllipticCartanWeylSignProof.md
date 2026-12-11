@@ -1,15 +1,16 @@
 # The imaginary signature of a Weyl group element of an elliptic Cartan subalgebra
 
-The theorem `ellipticCartanWeylSign` proves `EllipticCartanWeylSignStatement R` for every `R`.
-Assume `⁰G` is connected and `𝔥` is an elliptic Cartan subalgebra with a positive system `P`.
-Let `n ∈ ⁰G` normalize the Cartan subgroup, with `Ad(n) 𝔥 ⊆ 𝔥`, and let `P' = n · P`. Then
-`ε_I(P, P') = det(Ad(n)|_𝔥)`.
+Let `𝔥` be an elliptic Cartan subalgebra with a positive system `P`, and let `n` lie in the
+identity component of `⁰G` with `Ad(n) 𝔥 ⊆ 𝔥`. If `P' = n · P`, then
+`ε_I(P, P') = det(Ad(n)|_𝔥)` by `ellipticCartanWeylSign_of_mem_connectedComponentOfOne`.
+When `⁰G` is connected, this yields `ellipticCartanWeylSign`, which proves
+`EllipticCartanWeylSignStatement R` for every `R`.
 
 The proof computes determinants on `𝔤_ℂ`. It does not use the structure of the Weyl group as a
 reflection group. Its inputs are the following:
 
 * `Ad(n) 𝔥 ⊆ 𝔥`;
-* the connectedness of `⁰G`;
+* membership of `n` in the identity component of `⁰G`;
 * the θ-stability of `𝔥`;
 * the one-dimensionality of root spaces (`finrank_cartanRootSpace_eq_one`).
 
@@ -25,9 +26,10 @@ of `ℂ ⊗ 𝔥`. On functionals, `β ↦ n·β = β ∘ Ad(n)⁻¹` is `cartan
 `T(X, τ X) ≠ 0` for `X ≠ 0` (`eq_zero_of_complexTraceForm_complexDagger`). Hence
 `det(Ad g)² = 1` (`det_complexAdjoint_mul_self`, using `det_mul_det_eq_one_of_pairing`). The
 matrix entries of `Ad(g)` in a fixed basis are continuous in `g` (`continuous_apply_complexAdjoint`),
-so `g ↦ det Ad(g)` is continuous (`continuous_det_complexAdjoint`). On the connected group `⁰G`
-it therefore takes the constant value `1`, its value at the identity (`det_complexAdjoint_eq_one`,
-via `IsPreconnected.eq_one_or_eq_neg_one_of_sq_eq`).
+so `g ↦ det Ad(g)` is continuous (`continuous_det_complexAdjoint`). On the identity component of
+`⁰G` it therefore takes the constant value `1`, its value at the identity
+(`det_complexAdjoint_eq_one_of_mem_connectedComponentOfOne`, via
+`IsPreconnected.eq_one_or_eq_neg_one_of_sq_eq`).
 
 ## Step 2: the decomposition `𝔤_ℂ = 𝔥_ℂ ⊕ N`
 

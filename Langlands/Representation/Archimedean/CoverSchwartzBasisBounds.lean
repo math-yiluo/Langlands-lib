@@ -142,7 +142,8 @@ theorem coverSchwartzDerivative_append_basis (f : S) (l : List Dir) (i : Dir)
   exact Finset.sum_congr rfl fun j _ => Algebra.mul_smul_comm _ _ _
 
 omit [TopologicalSpace E] [IsTopologicalGroup E] [MeasurableSpace E] in
-private theorem norm_adjoint_cover_le (a : E) (X : R.lieAlgebra) :
+/-- The inverse adjoint costs at most two powers of the algebraic scale. -/
+theorem norm_adjoint_cover_le (a : E) (X : R.lieAlgebra) :
     ‖R.adjoint (p a⁻¹) X‖ ≤ A a ^ 2 * ‖X‖ := by
   let u := R.toUnits (p a)
   have hu : ‖(u : 𝔸)‖ ≤ A a := (le_max_left _ _).trans (le_max_right _ _)

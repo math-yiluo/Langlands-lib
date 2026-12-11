@@ -75,6 +75,7 @@ open scoped Classical in
 /-- A single split-translation polynomial retains only terms whose absolute-value
 characters on the larger split component agree with the selected character. -/
 def CoverNestedSplitFilterStatement : Prop :=
+  have := ‹Fintype Idx›;
   have := hπ
   have := hσ
   have := ‹IsTopologicalGroup E›

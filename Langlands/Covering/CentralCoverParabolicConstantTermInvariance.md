@@ -16,3 +16,8 @@ the radical lift. The two homomorphisms have the same projection, and
 surjectivity of positive powers on the adelic unipotent image gives their
 equality. Changing variables in the quotient integral then applies the
 rational invariance of the original function.
+
+`coverSubgroupConstantTerm_rational_parabolic_mul` gives the rational
+translation identity under invariance of the original function on the
+rational parabolic alone. Conjugation and descent use only that invariance
+on the parabolic and its rational radical.

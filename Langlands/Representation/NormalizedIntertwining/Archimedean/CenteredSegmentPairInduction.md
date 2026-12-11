@@ -1,0 +1,5 @@
+# Induction on the lengths of two centered segments
+
+A surjective map from each swapped product of unseparated centered segment quotients to the original product suffices to construct the products as quotients of their decreasing fine inductions.
+
+The proof inducts on the sum of the segment lengths. If the first segment has the lexicographically maximal pair of upper and lower endpoints, the proof either uses the concatenated order when this segment is a singleton, or deletes its highest entry. In the singleton case the full concatenation is decreasing and exactness induces the two defining segment quotients. Otherwise the shortened endpoints stay unseparated and `centeredSegmentPairTopExtension` restores the deleted entry. If the lexicographic maximum is the second segment, the proof relabels the segment owners in the fine order while keeping the positions in that order. It then composes the quotient of the swapped product with the given surjective map. This organizes the highest-exponent argument of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §I.7, using ordinary surjections of Harish–Chandra modules.

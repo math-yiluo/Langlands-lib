@@ -1,0 +1,7 @@
+# Half sums at compact coroots
+
+`compactCartanReflectionInversions` selects the roots in a finite positive root set whose reflections leave that set. `compactCartanCorootEvaluation_sum_eq_sum_inversions` computes the coroot evaluation of the root sum by summing over these inversions. The other roots cancel in pairs under the reflection.
+
+The full and compact half sums evaluate to one on a compact root simple in the respective positive system. The proof chooses an inversion \(\beta\ne\alpha\) of least chamber value. The inversion \(-s_\alpha\beta\) has at least that value. Its sign and the positive coroot evaluation of \(\beta\) give a smaller inversion \(\beta-\alpha\). For the compact system the lowering bracket lies in the compact Lie algebra and spans the new root space. Simplicity and reducedness exclude this smaller inversion, leaving only \(\alpha\).
+
+A compact positive root \(\alpha=\beta+\gamma\) decomposable in the full positive system evaluates the full half sum to at least two. The Cartan integers of \(\beta,\gamma\) sum to two. If one is at least two, its root contributes that much to the inversion sum. Otherwise both integers are one and both roots contribute. This gives another two in addition to the contribution of \(\alpha\). These comparisons apply to the weight \(\lambda+\rho-2\rho_K\) in Knapp, *Representation Theory of Semisimple Groups* (1986), pp. 462–464.

@@ -24,7 +24,7 @@ variable {E : Type u} {F : Type v} {A : Type w}
   {n : ℕ} (D : CentralSimpleUnitaryData E F A n)
   {Φ : (E →+* ℝ) → (F →+* ℂ)} (C : HarrisSignatureCharts D.toSecondKindInvolution n Φ)
   {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
-  {W : Type a} [AddCommGroup W] [Module L W]
+  {W : Type a} [AddCommGroup W] [Module L W] [FiniteDimensional L W]
   (ρ : (D.rationalInvolution.baseChange L).AlgebraicRepresentation W)
 
 local notation "σ" => D.rationalInvolution

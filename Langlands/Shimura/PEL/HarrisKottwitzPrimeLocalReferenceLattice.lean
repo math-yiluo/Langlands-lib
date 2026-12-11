@@ -156,24 +156,46 @@ private theorem exists_referenceLattice :
     ← Int.cast_natCast, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul]
   exact IsLocalization.isInteger_smul (hDen ⟨x, hx⟩ ⟨y, hy⟩)
 
-/-- A full lattice preserved by the integer order, with integer trace form and given `p`-adic span. -/
+/-- A reference lattice for the datum: a full lattice in `A`, preserved by left multiplication
+by the integer order, on which the rational Harris trace form takes integer values. The
+constructions built on the reference lattice use only these three properties. -/
+class ReferenceLattice : Type where
+  /-- The reference lattice. -/
+  lattice : Submodule ℤ A
+  /-- The reference lattice is a full lattice. -/
+  isLattice : Submodule.IsLattice ℚ lattice
+  /-- The integer order preserves the reference lattice. -/
+  integerOrder_le : Dat.integerOrder ≤ PEL.latticeStabilizer lattice
+  /-- The rational Harris trace form is integral on the reference lattice. -/
+  isInteger : ∀ x y : lattice, IsLocalization.IsInteger ℤ (D.harrisHodgePELForm C x y)
+
+/-- The default reference lattice: a full lattice preserved by the integer order, with integer
+trace form and with the lattice of the datum as its `p`-adic span. It is the instance used
+whenever no other reference lattice is supplied. -/
+instance (priority := low) defaultReferenceLattice : Dat.ReferenceLattice where
+  lattice := Dat.exists_referenceLattice.choose
+  isLattice := Dat.exists_referenceLattice.choose_spec.1
+  integerOrder_le := Dat.exists_referenceLattice.choose_spec.2.2.1
+  isInteger := Dat.exists_referenceLattice.choose_spec.2.2.2
+
+section Reference
+
+variable [Dat.ReferenceLattice]
+
+/-- The reference lattice supplied by the `ReferenceLattice` instance. -/
 def referenceLattice : Submodule ℤ A :=
-  Dat.exists_referenceLattice.choose
+  ReferenceLattice.lattice (Dat := Dat)
 
 instance referenceLattice_isLattice : Submodule.IsLattice ℚ Dat.referenceLattice :=
-  Dat.exists_referenceLattice.choose_spec.1
-
-theorem referenceLattice_padicSpan :
-    padicSpan p rationalToPadic.toLinearMap Dat.referenceLattice = Dat.lattice :=
-  Dat.exists_referenceLattice.choose_spec.2.1
+  ReferenceLattice.isLattice
 
 theorem integerOrder_le_referenceLatticeStabilizer :
     Dat.integerOrder ≤ PEL.latticeStabilizer Dat.referenceLattice :=
-  Dat.exists_referenceLattice.choose_spec.2.2.1
+  ReferenceLattice.integerOrder_le
 
 theorem referenceLattice_isInteger (x y : Dat.referenceLattice) :
     IsLocalization.IsInteger ℤ (D.harrisHodgePELForm C x y) :=
-  Dat.exists_referenceLattice.choose_spec.2.2.2 x y
+  ReferenceLattice.isInteger x y
 
 /-- The integer restriction of the rational Harris trace form on the reference lattice. -/
 def referenceLatticePairing : LinearMap.BilinForm ℤ Dat.referenceLattice :=
@@ -189,6 +211,13 @@ theorem referenceLatticePairing_isAlt : Dat.referenceLatticePairing.IsAlt :=
 theorem referenceLatticePairing_nondegenerate : Dat.referenceLatticePairing.Nondegenerate :=
   PEL.integerPairing_nondegenerate _ _ _ (Submodule.IsLattice.span_eq_top (A := ℚ))
     (D.harrisHodgePELForm_nondegenerate C)
+
+end Reference
+
+/-- The default reference lattice has the lattice of the datum as its `p`-adic span. -/
+theorem referenceLattice_padicSpan :
+    padicSpan p rationalToPadic.toLinearMap Dat.referenceLattice = Dat.lattice :=
+  Dat.exists_referenceLattice.choose_spec.2.1
 
 #print axioms exists_pairingDenominator_isPadicUnit
 #print axioms span_range_rationalToPadic
