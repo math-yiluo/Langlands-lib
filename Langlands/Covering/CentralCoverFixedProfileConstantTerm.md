@@ -1,5 +1,10 @@
 # Constant terms preserve fixed profiles on a finite central covering
 
+`coverFixedProfileConstantTerm_of_rationalParabolic` gives the same
+fixed-profile map on sections invariant under the lifted rational
+points of the parabolic. The quotient integrand is well-defined by
+invariance under the rational radical.
+
 `CoverFixedProfileConstantTermStatement` concerns a geometric unipotent
 radical over a number field and its lift on a finite central adelic
 covering with a compatible rational splitting. On a rational-invariant

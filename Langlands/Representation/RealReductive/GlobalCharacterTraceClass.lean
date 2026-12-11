@@ -60,13 +60,14 @@ private theorem contMDiff_from_realization
   simpa only [heq] using
     (R.contMDiff_rangeEquiv_and_symm ∞).2.contMDiffAt.comp x h
 
-/-- Dixmier–Malliavin factorization gives trace class for smooth tests when the
-integrated actions of continuous compactly supported weights are Hilbert–Schmidt. -/
-theorem isTraceClass_of_integrated_hilbertSchmidt
+/-- Dixmier–Malliavin factorization gives trace class for smooth tests when
+their integrated actions are Hilbert–Schmidt. -/
+theorem isTraceClass_of_integrated_smooth_hilbertSchmidt
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (π : G →* (H →L[ℂ] H)) (hπ : IsContinuousRepresentation π)
     [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure]
-    (hHS : ∀ f, IsHilbertSchmidt (integratedCompactSupportAction π hπ μ f))
+    (hHS : ∀ f : GlobalTestFunction R,
+      IsHilbertSchmidt (integratedCompactSupportAction π hπ μ (globalTestWeight R f)))
     (f : GlobalTestFunction R) :
     IsTraceClass (integratedCompactSupportAction π hπ μ (globalTestWeight R f)) := by
   let := moduleNormedRing 𝔸
@@ -99,7 +100,18 @@ theorem isTraceClass_of_integrated_hilbertSchmidt
     (globalTestWeight R (w (gardingKernelConvolution μ (φ i) (ψ i)))))
   rw [integratedCompactSupportAction_convolution π hπ μ
     (globalTestWeight R (w (φ i))) (globalTestWeight R (w (ψ i))) _ (fun x => rfl)]
-  exact hilbertSchmidtProductTraceClass H H _ _ (hHS _) (hHS _)
+  exact hilbertSchmidtProductTraceClass H H _ _ (hHS (w (ψ i))) (hHS (w (φ i)))
+
+/-- Trace class for smooth tests follows from the Hilbert–Schmidt bound for
+all continuous compactly supported weights. -/
+theorem isTraceClass_of_integrated_hilbertSchmidt
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (π : G →* (H →L[ℂ] H)) (hπ : IsContinuousRepresentation π)
+    [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsHaarMeasure]
+    (hHS : ∀ f, IsHilbertSchmidt (integratedCompactSupportAction π hπ μ f))
+    (f : GlobalTestFunction R) :
+    IsTraceClass (integratedCompactSupportAction π hπ μ (globalTestWeight R f)) :=
+  isTraceClass_of_integrated_smooth_hilbertSchmidt R π hπ μ (fun a => hHS (globalTestWeight R a)) f
 
 private theorem isHilbertSchmidt_of_compact_types (π : HilbertRepresentation G)
     {C : ℝ} (hC : HasKTypeMultiplicityBound R π C)

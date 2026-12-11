@@ -1,0 +1,5 @@
+# The associated graded map of Cartan PBW projection
+
+The map `cartanSymmetricRestriction` is the homomorphism of symmetric algebras induced by projection onto the Cartan along the root spaces. In each degree, the component of the Cartan PBW projection is obtained by restricting the PBW symbol in that degree and using the polynomial coordinates of the chosen basis. The proof compares both maps on the PBW basis. A basis monomial has a single degree, and both maps send it to the commutative product of its projected generators in that degree.
+
+The resulting degree bound shows that the Cartan PBW projection preserves the enveloping degree filtration. On the normalized symmetrization of a homogeneous symmetric element, its top-degree component equals the Cartan restriction of that element. For a generator product, symmetrization differs from the ordered word by an element of smaller degree. The PBW symbol of the ordered word gives the original product of the symbols of the generators. Linearity extends the identity to the homogeneous span.

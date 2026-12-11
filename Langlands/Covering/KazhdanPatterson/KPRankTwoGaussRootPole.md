@@ -1,0 +1,5 @@
+# Clearing the rank-two finite Whittaker pole
+
+In Corollary II.2.4 of Kazhdan and Patterson's *Metaplectic forms*, the finite root factor for \(\mathrm{GL}_2\) is the completed Hecke \(L\)-function of the single positive root, times the reciprocal Tate gamma factors at the complex places. The spectral variable is \(n(\nu_0-\nu_1)\). At a point where the shifted root character is the idele norm, the completed factor has a simple pole. Its value multiplied by the spectral difference agrees on the analytic locus with a holomorphic function that is nonzero at the base point. The reciprocal gamma factors are entire with isolated zeros. This gives eventual nonvanishing of the finite root factor on the analytic domain and a finite limit after multiplication by the root coordinate difference.
+
+The open-cell construction gives complex flat families whose Jacquet values at the base parameters have nonzero product. For such a choice, multiply the finite-\(L\)-normalized limit in Corollary II.2.4 by the cleared finite factor and divide by the fixed Jacquet product. This yields a finite limit for the cleared Whittaker coefficient, hence a local bound on its dense domain.

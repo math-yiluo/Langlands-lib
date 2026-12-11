@@ -11,8 +11,10 @@ of copies of a sigma-finite additive translation-invariant measure on \(F\).
 For a length-additive product \(w_1w_2\), the coordinate map used in the proof
 sends \((a_2,a_1)\) to \(w_1a_2w_1^{-1}a_1\) and preserves the product measures.
 Conjugation compatibility of the upper-unipotent splitting lifts this equality
-to the cover. Fubini's theorem then expresses the integral using the inverse
-Weyl lifts in the order \(b_2b_1\), with the integral for \(w_2\) taken first.
+to the cover. `KPCoveredLocalInversionArgumentMultiplicationStatement` gives
+the pointwise equality of the lifted arguments under this coordinate map.
+Fubini's theorem then expresses the integral using the inverse Weyl lifts
+in the order \(b_2b_1\), with the integral for \(w_2\) taken first.
 
 The composition is the inversion-coordinate form of Kazhdan–Patterson,
 *Metaplectic forms* (1984), Proposition I.2.3(a). The proof uses

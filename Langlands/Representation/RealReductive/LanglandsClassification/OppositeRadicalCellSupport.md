@@ -1,0 +1,3 @@
+# A compression determinant detecting the opposite cell
+
+The determinant criterion of `CoverOppositePeakCompression` gives an ambient factorization of \(g\) into an opposite contracting factor and a factor in the convergent subalgebra. Conjugate the first by powers of the regular split exponential. Its convergence to \(1\) shows that a cluster point of the compact factors lies in the convergent subalgebra. By compactness and ambient regularity, the cluster point centralizes the split component. The open neighborhood of its coset given by `OppositeRadicalCell` then contains a split translate of the original coset. The Levi normalizes the opposite radical, so the translate belongs to the chart exactly when the original coset does.

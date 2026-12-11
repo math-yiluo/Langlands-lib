@@ -59,6 +59,18 @@ def localCentralTraceChartImage
   (σ.baseChange K).similitudeLieChartImage hr hr₁ e
     ((σ.baseChange K).similitudeLieSubmoduleBall ((Z σ).baseChange K) hr)
 
+/-- The central trace box is compact. -/
+theorem isCompact_localCentralTraceChartImage
+    (e : D σ r ≃ₜ (σ.baseChange K).normSimilitudeCongruence hr.le hr₁) :
+    IsCompact (σ.localCentralTraceChartImage v hr hr₁ e) := by
+  let : ProperSpace (L σ) := FiniteDimensional.proper K (L σ)
+  let P := (Z σ).baseChange K
+  have hP : IsClosed (P : Set A) := P.closed_of_finiteDimensional
+  have hball : IsCompact ((σ.baseChange K).similitudeLieSubmoduleBall P hr : Set (L σ)) :=
+    (isCompact_closedBall _ _).inter_left (hP.preimage continuous_subtype_val)
+  exact ((isClosed_closedBall.isClosedEmbedding_subtypeVal.isCompact_preimage hball).image
+    e.continuous).image continuous_subtype_val
+
 variable [Nontrivial B] [IsSimpleRing B]
 
 /-- The image of the special unitary Lie ball in the finite-place similitude chart. -/
@@ -116,7 +128,8 @@ private theorem isLocalNormMultiplierTraceBox {T : Type*} [Group T]
     σ.measure_localTraceExponential_split v hr hr₁ e he⟩, hdist⟩
 
 omit [Nontrivial B] [IsSimpleRing B] in
-private theorem mem_localCentralTraceChartImage
+/-- The underlying unit of a central box point is the exponential of a central Lie vector. -/
+theorem mem_localCentralTraceChartImage
     (e : D σ r ≃ₜ (σ.baseChange K).normSimilitudeCongruence hr.le hr₁)
     (he : ∀ x, ((e x).val.1.1 : A) = NormedSpace.exp (x.val : A))
     (g : G σ) (hg : g ∈ σ.localCentralTraceChartImage v hr hr₁ e) :
@@ -127,7 +140,8 @@ private theorem mem_localCentralTraceChartImage
     x.property, he x⟩
 
 omit [Nontrivial B] in
-private theorem exists_mem_localCentralTraceChartImage
+/-- Every central Lie vector in the radius ball gives a point in the central trace box. -/
+theorem exists_mem_localCentralTraceChartImage
     (e : D σ r ≃ₜ (σ.baseChange K).normSimilitudeCongruence hr.le hr₁)
     (he : ∀ x, ((e x).val.1.1 : A) = NormedSpace.exp (x.val : A))
     {z : A} (hz : z ∈ (Z σ).baseChange K) (hb : z ∈ closedBall (0 : A) r) :
@@ -190,7 +204,8 @@ theorem exists_isometricLocalTwistTraceBoxes
       (e : D σ r ≃ₜ (σ.baseChange K).normSimilitudeCongruence hr.le hr₁)
       (e' : D σ' r ≃ₜ ((σ').baseChange K).normSimilitudeCongruence hr.le hr₁),
       σ.IsIsometricLocalNormMultiplierTraceBox v hr hr₁ e (σ.rationalNormMultiplierMap hσ K) ∧
-      (σ').IsIsometricLocalNormMultiplierTraceBox v hr hr₁ e' (σ.rationalTwistNormMultiplierMap hσ K a ha) ∧
+      (σ').IsIsometricLocalNormMultiplierTraceBox v hr hr₁ e'
+        (σ.rationalTwistNormMultiplierMap hσ K a ha) ∧
       σ.rationalNormMultiplierMap hσ K '' σ.localCentralTraceChartImage v hr hr₁ e =
         σ.rationalTwistNormMultiplierMap hσ K a ha '' (σ').localCentralTraceChartImage v hr hr₁ e' ∧
       localSubspaceTraceVolume v (Z σ) σ.rationalCentralSimilitudeTraceForm_nondegenerate

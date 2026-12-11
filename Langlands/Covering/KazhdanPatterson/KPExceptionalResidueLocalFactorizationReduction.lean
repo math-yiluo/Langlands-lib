@@ -1,7 +1,7 @@
 import Langlands.Global.AdelicEisensteinContinuationLocalFrechet
 import Langlands.Covering.KazhdanPatterson.KPExceptionalLongResidueLocalFactorizationStatement
 import Langlands.Covering.KazhdanPatterson.KPExceptionalGlobalKernelStatement
-import Langlands.Covering.KazhdanPatterson.KPEisensteinContinuationStatement
+import Langlands.Covering.KazhdanPatterson.KPLongIntertwiningContinuation
 import Langlands.Covering.AdeleCovolumeHaar
 import Langlands.Global.AdeleQuotientCompactProof
 
@@ -25,10 +25,9 @@ The first fact is `KPExceptionalLongResidueLocalFactorizationStatement` (module
 same spanning assertion with `θ` replaced by a limit `Ĩ` of the continued long intertwining
 integral, normalized as the residues (`IsKPExceptionalResidue`). The second fact is the last
 conjunct of `KPExceptionalGlobalKernelStatement`: `θ f = 0 ↔ Ĩ f = 0` for `f ∈ 𝓕₀(ω)`.
-`KPEisensteinContinuationStatement` supplies a continued long intertwining integral with an open
-dense domain of holomorphy, to which both statements apply. This module proves that the three
-statements imply `KPExceptionalResidueLocalFactorizationStatement`; it does not prove any of
-the three.
+`KPLongIntertwiningContinuationProperties` supplies a continued long intertwining integral
+with an open dense domain of holomorphy, to which both statements apply.
+`KPEisensteinContinuationStatement` supplies these continuation properties.
 
 It proves
 
@@ -44,7 +43,7 @@ set_option autoImplicit false
 
 namespace Langlands.KazhdanPatterson
 
-open Filter MeasureTheory Langlands.Global Langlands.Covering.GenuineAutomorphic
+open Filter _root_.MeasureTheory Langlands.Global Langlands.Covering.GenuineAutomorphic
 open Langlands.GeneralLinear Langlands.Automorphic NumberField Langlands.Analysis.Meromorphic
 open IsDedekindDomain KTheory GlobalClassFieldTheory.Reciprocity
 open GeneralLinear (BlockShape)
@@ -102,69 +101,43 @@ variable [∀ v, TopologicalSpace ((D₀).localCocycle v).Extension]
   (ε : rootsOfUnity n K →* ℂˣ) (hε : Function.Injective ε)
   (μA : @Measure (Adeles K) (borel (Adeles K)))
 
-/-- **Reduction of the local factorization of the residue map.** For the supplied cover data, lift
-`σ` of the rational points and measure `μA` on `𝔸_K`, with `𝔸_K / K` compact: the global kernel
-properties (`KPExceptionalGlobalKernelProperties`), the continuation properties
-(`KPEisensteinContinuationProperties`) and the local factorization of the normalized long
-operator (`KPExceptionalLongResidueLocalFactorizationProperties`) imply
-`KPExceptionalResidueLocalFactorizationProperties`. -/
-theorem kpExceptionalResidueLocalFactorizationProperties_of_inputs
+set_option maxHeartbeats 600000 in
+/-- The kernel comparison and the continuation and local factorization of the longest
+intertwining integral imply local factorization of the exceptional residue. -/
+theorem kpExceptionalResidueLocalFactorizationProperties_of_longContinuation
     [CompactSpace (AdeleQuotient K)]
     (hK : KPExceptionalGlobalKernelProperties D₀ c hOpen hπ
       (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) σ hσ ε μA)
-    (hC : KPEisensteinContinuationProperties D₀ c hOpen hπ
+    (hC : KPLongIntertwiningContinuationProperties D₀ c hOpen hπ
       (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) σ hσ ε μA)
     (hN : KPExceptionalLongResidueLocalFactorizationProperties hζ c hc ρ hJ s hs hOpen hπ σ hσ ε hε
       μA) :
     KPExceptionalResidueLocalFactorizationProperties hζ c hc ρ hJ s hs hOpen hπ σ hσ ε hε := by
   intro ω l hω hl hexc χ hχ Λ hΛ Eis U hEis hEisMer θ hθ v Dv hDv P hP g hg
-  obtain ⟨Eis', Mw, U₀, hC'⟩ := hC
-  have hdom := (hC' ω l hω hl).1
-  have hmer := (hC' ω l hω hl).2.1
+  obtain ⟨Iw, U₀, hIwdom, hmer⟩ := hC ω l hω hl
   have h0 : (0 : (D₀).cocycle.Extension → ℂ) ∈ kpEisensteinSections D₀ c σ hOpen hπ
       (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) hσ ω :=
     Submodule.zero_mem _
   have hUo : IsOpen U := (hEisMer 0 h0 1).1
   have hUd : Dense U := (hEisMer 0 h0 1).2.1
-  have hU₀o : IsOpen (U₀ ω) := ((hmer 0 h0 1).2 Fin.revPerm).1
-  have hU₀d : Dense (U₀ ω) := ((hmer 0 h0 1).2 Fin.revPerm).2.1
-  have hU'o : IsOpen (U ∩ U₀ ω) := hUo.inter hU₀o
-  have hU'd : Dense (U ∩ U₀ ω) := hUd.inter_of_isOpen_left hU₀d hUo
-  have hIwdom : ∀ ν : Fin r → ℂ, IsKPEisensteinDominant (fun i => l i + (ν i).re) →
-      ∀ f ∈ kpEisensteinSections D₀ c σ hOpen hπ
-        (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) hσ ω,
-      ∀ F : (Fin r → ℂ) → (D₀).cocycle.Extension → ℂ,
-        IsFlatBorelFamily (kpNumberFieldAdelicProjection D₀) f F →
-        ∀ (x : (D₀).cocycle.Extension) (t : Fin r → Ideles K),
-          IsBorelIwasawaDiagonal (kpNumberFieldAdelicProjection D₀ x) t →
-          letI := (D₀).adelicTopology
-          borelIntertwiningIntegral (kpNumberFieldUnipotentLiftFamily D₀ hOpen hπ σ
-              (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) hσ) μA
-              Fin.revPerm (F ν) x =
-            borelHeightCharacter (fun i => ν (Fin.rev i)) t * Mw Fin.revPerm ω ν f x := by
-    intro ν hν f hf F hF x t ht
-    have h := (hdom ν hν f hf F hF).2 Fin.revPerm x t ht
-    have hrev : (fun i => ν ((Fin.revPerm : Equiv.Perm (Fin r))⁻¹ i)) =
-        fun i => ν (Fin.rev i) := by
-      funext i
-      rfl
-    rw [hrev] at h
-    exact h
+  have hU₀o : IsOpen U₀ := (hmer 0 h0 1).1
+  have hU₀d : Dense U₀ := (hmer 0 h0 1).2.1
+  have hU'o : IsOpen (U ∩ U₀) := hUo.inter hU₀o
+  have hU'd : Dense (U ∩ U₀) := hUd.inter_of_isOpen_left hU₀d hUo
   have hIwMer : ∀ f ∈ kpEisensteinSections D₀ c σ hOpen hπ
         (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) hσ ω,
       ∀ x : (D₀).cocycle.Extension,
-        IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Mw Fin.revPerm ω ν f x) (U ∩ U₀ ω) :=
-    fun f hf x => Langlands.Analysis.Meromorphic.IsMeromorphicOn.mono_of_isOpen_of_dense ((hmer f hf x).2 Fin.revPerm) hU'o hU'd
-      Set.inter_subset_right
-  have hK' := hK ω l hω hl hexc χ hχ Λ hΛ Eis (Mw Fin.revPerm ω) (U ∩ U₀ ω)
+        IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Iw ν f x) (U ∩ U₀) :=
+    fun f hf x => (hmer f hf x).mono_of_isOpen_of_dense hU'o hU'd Set.inter_subset_right
+  have hK' := hK ω l hω hl hexc χ hχ Λ hΛ Eis Iw (U ∩ U₀)
     (fun ν hν f hf F hF => ⟨hEis ν hν f hf F hF, hIwdom ν hν f hf F hF⟩)
     (fun f hf x => ⟨Langlands.Analysis.Meromorphic.IsMeromorphicOn.mono_of_isOpen_of_dense (hEisMer f hf x) hU'o hU'd Set.inter_subset_left,
       hIwMer f hf x⟩)
   have hker := hK'.2
   refine hK'.1.elim fun Ĩ hĨ => ?_
-  have hθ' := isKPExceptionalResidue_of_subset hθ (Set.inter_subset_left (t := U₀ ω))
+  have hθ' := isKPExceptionalResidue_of_subset hθ (Set.inter_subset_left (t := U₀))
   intro U' μ hμ I hI
-  have h2 := hN ω l hω hl hexc χ hχ Λ hΛ (Mw Fin.revPerm ω) (U ∩ U₀ ω) hIwdom hIwMer Ĩ hĨ
+  have h2 := hN ω l hω hl hexc χ hχ Λ hΛ Iw (U ∩ U₀) hIwdom hIwMer Ĩ hĨ
     v Dv hDv P hP g hg μ hμ
   -- The two statements elaborate the field structure of the completion at `v` with different
   -- (definitionally equal) proof arguments. Unifying the types of `I` at default transparency
@@ -178,6 +151,20 @@ theorem kpExceptionalResidueLocalFactorizationProperties_of_inputs
   refine ⟨?_, fun x hx => ?_⟩
   · with_reducible exact hT1
   · with_reducible exact ((hker θ Ĩ hθ' hĨ (T x) (hTx x)).2.2).mpr (hT2 x hx)
+
+/-- The local factorization reduction using the general Eisenstein continuation properties. -/
+theorem kpExceptionalResidueLocalFactorizationProperties_of_inputs
+    [CompactSpace (AdeleQuotient K)]
+    (hK : KPExceptionalGlobalKernelProperties D₀ c hOpen hπ
+      (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) σ hσ ε μA)
+    (hC : KPEisensteinContinuationProperties D₀ c hOpen hπ
+      (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) σ hσ ε μA)
+    (hN : KPExceptionalLongResidueLocalFactorizationProperties hζ c hc ρ hJ s hs hOpen hπ σ hσ ε hε
+      μA) :
+    KPExceptionalResidueLocalFactorizationProperties hζ c hc ρ hJ s hs hOpen hπ σ hσ ε hε :=
+  kpExceptionalResidueLocalFactorizationProperties_of_longContinuation hζ c hc ρ hJ s hs
+    hOpen hπ σ hσ ε hε μA hK
+    (kpLongIntertwiningContinuationProperties_of_continuation D₀ c hOpen hπ _ σ hσ ε μA hC) hN
 
 end Properties
 

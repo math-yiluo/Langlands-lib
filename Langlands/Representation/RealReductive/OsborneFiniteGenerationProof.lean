@@ -6,6 +6,7 @@ import Langlands.Representation.RealReductive.MinimalIwasawaCurve
 import Langlands.Representation.RealReductive.ParabolicIwasawa
 import Langlands.Representation.RealReductive.ParabolicCompactLevi
 import Langlands.Algebra.EnvelopingModuleSymbolQuotient
+import Langlands.Algebra.RankOneMatrixPositiveCoinvariants
 
 /-! # Osborne's finite generation over the nilradical of a minimal parabolic -/
 
@@ -112,6 +113,24 @@ theorem sub_sum_mem (P : ParabolicPair R) (hP : P.IsMinimal) {r : ℕ}
 
 end ParabolicPair
 
+private theorem symbolTracePower_eq_zero_of_center_stable
+    {V : Type w} [AddCommGroup V] [Module ℂ V]
+    (π : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V) (W : Submodule ℂ V)
+    (hW : ∀ z ∈ R.envelopingCenter, ∀ w ∈ W,
+      UniversalEnvelopingAlgebra.lift ℂ π z w ∈ W)
+    {N : ℕ} {Y : Module.Basis (Fin N) ℝ R.lieAlgebra} {s : Fin N → ℝ}
+    (hY : InfinitesimalBound.IsAdapted Y s) (m : ℕ) :
+    moduleSymmetricAction (L := R.complexLieAlgebra)
+      (UniversalEnvelopingAlgebra.lift ℂ π) W
+      (RealReductiveGroup.symbolTracePower (Y : Fin N → R.lieAlgebra) s (m + 1)) = 0 := by
+  have hz := RealReductiveGroup.tracePowerElement_mem_envelopingCenter hY (m + 1)
+  refine moduleSymmetricAction_trace_pow_eq_zero_of_mem _ W
+    (RealReductiveGroup.generatorTraceMatrix (Y : Fin N → R.lieAlgebra) s)
+    (Nat.le_add_left 1 m) fun n v hv => ?_
+  rw [← RealReductiveGroup.envelopingTraceMatrix_eq_map]
+  exact central_mem_moduleFiltration _ W
+    (fun a => (Subalgebra.mem_center_iff.mp hz a).symm) (hW _ hz) n hv
+
 namespace GKModule
 
 /-- When the generating subspace is stable under the centre `Z(𝔤_ℂ)`, the symbols `tr(Ω̂ᵐ)`,
@@ -124,14 +143,8 @@ theorem moduleSymmetricAction_symbolTracePower_eq_zero_of_stable (X : GKModule.{
     (hY : InfinitesimalBound.IsAdapted Y s) (m : ℕ) :
     moduleSymmetricAction (L := R.complexLieAlgebra)
       (UniversalEnvelopingAlgebra.lift ℂ X.lieAction) W.toSubmodule
-      (RealReductiveGroup.symbolTracePower (Y : Fin N → R.lieAlgebra) s (m + 1)) = 0 := by
-  have hz := RealReductiveGroup.tracePowerElement_mem_envelopingCenter hY (m + 1)
-  refine moduleSymmetricAction_trace_pow_eq_zero_of_mem _ W.toSubmodule
-    (RealReductiveGroup.generatorTraceMatrix (Y : Fin N → R.lieAlgebra) s)
-    (Nat.le_add_left 1 m) fun n v hv => ?_
-  rw [← RealReductiveGroup.envelopingTraceMatrix_eq_map]
-  exact central_mem_moduleFiltration _ W.toSubmodule
-    (fun a => (Subalgebra.mem_center_iff.mp hz a).symm) (hW _ hz) n hv
+      (RealReductiveGroup.symbolTracePower (Y : Fin N → R.lieAlgebra) s (m + 1)) = 0 :=
+  symbolTracePower_eq_zero_of_center_stable X.lieAction W.toSubmodule hW hY m
 
 /-- In inner type, an admissible finitely generated `(𝔤_ℂ, K)`-module is generated over
 `U(𝔤_ℂ)` by a finite-dimensional subspace stable under `K` and under `Z(𝔤_ℂ)`. -/
@@ -193,36 +206,62 @@ theorem exists_center_stable_generates (hR : R.IsInnerType) (X : GKModule.{u, v,
     rw [eq_top_iff, ← hgen]
     exact Submodule.span_mono hW₀S
 
-/-- **Osborne's finite generation** for an admissible finitely generated `(𝔤_ℂ, K)`-module of a
-group of inner type and a minimal parabolic pair. -/
-theorem isNilradicalFinitelyGenerated (hR : R.IsInnerType) (P : ParabolicPair R)
-    (hP : P.IsMinimal) (X : GKModule.{u, v, w} R) (hadm : X.IsAdmissible)
-    (hX : X.IsFinitelyGenerated) : X.IsNilradicalFinitelyGenerated P := by
+end GKModule
+
+namespace ParabolicPair
+
+/-- The subspace `𝔫_ℂ V` of a Lie algebra module for a parabolic pair. -/
+noncomputable def nilradicalActionSpan (P : ParabolicPair R)
+    {V : Type w} [AddCommGroup V] [Module ℂ V]
+    (π : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V) : Submodule ℂ V :=
+  lieActionSpan (π.comp P.complexNilradical.incl)
+
+set_option maxHeartbeats 600000 in
+/-- A finite-dimensional generating subspace stable under `𝔨_ℂ` and `Z(𝔤_ℂ)` gives finite
+generation over `U(𝔫_ℂ)` for a minimal parabolic pair. -/
+theorem finite_nilradicalEnveloping_of_stable_generators (P : ParabolicPair R) (hP : P.IsMinimal)
+    {V : Type w} [AddCommGroup V] [Module ℂ V]
+    (π : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V) (W : Submodule ℂ V)
+    [FiniteDimensional ℂ W]
+    (hZW : ∀ z ∈ R.envelopingCenter, ∀ w ∈ W,
+      UniversalEnvelopingAlgebra.lift ℂ π z w ∈ W)
+    (hKW : ∀ x ∈ R.kAlgebra, ∀ w ∈ W, π x w ∈ W)
+    (hgen : letI : Module 𝔘 V := Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ π).toRingHom
+      Submodule.span 𝔘 (W : Set V) = ⊤) :
+    letI : Module (UniversalEnvelopingAlgebra ℂ P.complexNilradical) V :=
+      Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ (π.comp P.complexNilradical.incl)).toRingHom
+    Module.Finite (UniversalEnvelopingAlgebra ℂ P.complexNilradical) V := by
   classical
-  obtain ⟨W, hW, hZW, hgen⟩ := X.exists_center_stable_generates hR hadm hX
   obtain ⟨N, Y, s, hY⟩ := InfinitesimalBound.IsAdapted.exists (R := R)
-  let ρ := UniversalEnvelopingAlgebra.lift ℂ X.lieAction
-  let Φ := X.gradedSymmetricAction W
+  let ρ := UniversalEnvelopingAlgebra.lift ℂ π
+  let Vgr := FilteredModule.Graded (moduleFiltration R.complexLieAlgebra ρ W)
+  let : AddCommGroup Vgr := inferInstanceAs
+    (AddCommGroup (FilteredModule.Graded (moduleFiltration R.complexLieAlgebra ρ W)))
+  let : Module ℂ Vgr := inferInstanceAs
+    (Module ℂ (FilteredModule.Graded (moduleFiltration R.complexLieAlgebra ρ W)))
+  let Φ := moduleSymmetricAction (L := R.complexLieAlgebra) ρ W
   let 𝔫 := P.complexNilradical.toSubmodule
-  have hker : Ideal.span (ιS '' (R.kAlgebra : Set R.complexLieAlgebra)) ≤ RingHom.ker Φ :=
-    X.kAlgebraIdeal_le_ker_moduleSymmetricAction W
+  have hker (x : R.complexLieAlgebra) (hx : x ∈ R.kAlgebra) : Φ (ιS x) = 0 := by
+    refine moduleSymmetricAction_ι_eq_zero_of_stable ρ W fun w hw => ?_
+    rw [UniversalEnvelopingAlgebra.lift_ι_apply]
+    exact hKW x hx w hw
   have hz : ∀ m, Φ (RealReductiveGroup.symbolTracePower (Y : Fin N → R.lieAlgebra) s (m + 1)) =
-      0 := fun m => X.moduleSymmetricAction_symbolTracePower_eq_zero_of_stable W hZW hY m
-  let : Module 𝕊 (X.gradedSpace W) := Module.compHom _ Φ.toRingHom
-  have : IsScalarTower ℂ 𝕊 (X.gradedSpace W) := ⟨fun c a g => by
+      0 := symbolTracePower_eq_zero_of_center_stable π W hZW hY
+  let : Module 𝕊 Vgr := Module.compHom _ Φ.toRingHom
+  have : IsScalarTower ℂ 𝕊 Vgr := ⟨fun c a g => by
     change Φ (c • a) g = c • Φ a g
     rw [map_smul]
     rfl⟩
-  have : Module.Finite 𝕊 (X.gradedSpace W) := X.finite_gradedSymmetricAction W
-  let NS : Submodule 𝕊 (X.gradedSpace W) :=
-    { carrier := {g : X.gradedSpace W | g ∈ symbolSpan ρ W.toSubmodule 𝔫}
-      add_mem' := fun hg hg' => (symbolSpan ρ W.toSubmodule 𝔫).add_mem hg hg'
-      zero_mem' := (symbolSpan ρ W.toSubmodule 𝔫).zero_mem
-      smul_mem' := fun b _ hg => moduleSymmetricAction_mem_symbolSpan ρ W.toSubmodule 𝔫 b hg }
-  let Q := X.gradedSpace W ⧸ NS
+  have : Module.Finite 𝕊 Vgr := finite_moduleSymmetricModule (L := R.complexLieAlgebra) ρ W
+  let NS : Submodule 𝕊 Vgr :=
+    { carrier := {g : Vgr | g ∈ symbolSpan ρ W 𝔫}
+      add_mem' := fun hg hg' => (symbolSpan ρ W 𝔫).add_mem hg hg'
+      zero_mem' := (symbolSpan ρ W 𝔫).zero_mem
+      smul_mem' := fun b _ hg => moduleSymmetricAction_mem_symbolSpan ρ W 𝔫 b hg }
+  let Q := Vgr ⧸ NS
   have : Algebra.FiniteType ℂ 𝕊 := Algebra.FiniteType.equiv inferInstance
     (SymmetricAlgebra.equivMvPolynomial (Module.finBasis ℂ R.complexLieAlgebra)).symm
-  have hQ0 : ∀ b : 𝕊, (∀ g : X.gradedSpace W, Φ b g ∈ symbolSpan ρ W.toSubmodule 𝔫) →
+  have hQ0 : ∀ b : 𝕊, (∀ g : Vgr, Φ b g ∈ symbolSpan ρ W 𝔫) →
       Algebra.lsmul ℂ ℂ Q b = 0 := by
     intro b hb
     refine LinearMap.ext fun q => ?_
@@ -232,9 +271,7 @@ theorem isNilradicalFinitelyGenerated (hR : R.IsInnerType) (P : ParabolicPair R)
       rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
       exact hb g
   have hQk : ∀ u ∈ R.kAlgebra, Algebra.lsmul ℂ ℂ Q (ιS u) = 0 := fun u hu =>
-    hQ0 _ fun g => by
-      rw [RingHom.mem_ker.mp (hker (Ideal.subset_span ⟨u, hu, rfl⟩)), LinearMap.zero_apply]
-      exact zero_mem _
+    hQ0 _ fun g => by rw [hker u hu, LinearMap.zero_apply]; exact zero_mem _
   have hQn : ∀ u ∈ 𝔫, Algebra.lsmul ℂ ℂ Q (ιS u) = 0 := fun u hu =>
     hQ0 _ fun g => Submodule.subset_span ⟨u, hu, g, rfl⟩
   have hzQ : ∀ m, Algebra.lsmul ℂ ℂ Q
@@ -288,10 +325,39 @@ theorem isNilradicalFinitelyGenerated (hR : R.IsInnerType) (P : ParabolicPair R)
           (c i) * f ^ (i : ℕ)) = 0 := hrel
     rw [← heq, hrel', map_zero, map_zero]
   have : FiniteDimensional ℂ Q := finiteDimensional_of_isIntegral_lsmul hint
-  have : FiniteDimensional ℂ W.toSubmodule := hW
-  obtain ⟨d, hd⟩ := exists_moduleFiltration_succ_le ρ W.toSubmodule 𝔫
+  obtain ⟨d, hd⟩ := exists_moduleFiltration_succ_le ρ W 𝔫
     (NS.mkQ.restrictScalars ℂ) fun g hg => (Submodule.Quotient.mk_eq_zero NS).mp hg
-  exact finite_of_moduleFiltration_succ_le W.toSubmodule X.lieAction P.complexNilradical hgen hd
+  exact finite_of_moduleFiltration_succ_le W π P.complexNilradical hgen hd
+
+/-- The minimal nilradical coinvariant space of a Lie algebra module with stable
+finite-dimensional generators is finite-dimensional. -/
+theorem finiteDimensional_nilradicalCoinvariants_of_stable_generators
+    (P : ParabolicPair R) (hP : P.IsMinimal)
+    {V : Type w} [AddCommGroup V] [Module ℂ V]
+    (π : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V) (W : Submodule ℂ V)
+    [FiniteDimensional ℂ W]
+    (hZW : ∀ z ∈ R.envelopingCenter, ∀ w ∈ W,
+      UniversalEnvelopingAlgebra.lift ℂ π z w ∈ W)
+    (hKW : ∀ x ∈ R.kAlgebra, ∀ w ∈ W, π x w ∈ W)
+    (hgen : letI : Module 𝔘 V := Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ π).toRingHom
+      Submodule.span 𝔘 (W : Set V) = ⊤) :
+    FiniteDimensional ℂ (V ⧸ P.nilradicalActionSpan π) :=
+  finite_lieCoinvariants (π.comp P.complexNilradical.incl)
+    (P.finite_nilradicalEnveloping_of_stable_generators hP π W hZW hKW hgen)
+
+end ParabolicPair
+
+namespace GKModule
+
+/-- **Osborne's finite generation** for an admissible finitely generated `(𝔤_ℂ, K)`-module of a
+group of inner type and a minimal parabolic pair. -/
+theorem isNilradicalFinitelyGenerated (hR : R.IsInnerType) (P : ParabolicPair R)
+    (hP : P.IsMinimal) (X : GKModule.{u, v, w} R) (hadm : X.IsAdmissible)
+    (hX : X.IsFinitelyGenerated) : X.IsNilradicalFinitelyGenerated P := by
+  obtain ⟨W, hW, hZW, hgen⟩ := X.exists_center_stable_generates hR hadm hX
+  let : FiniteDimensional ℂ W.toSubmodule := hW
+  exact P.finite_nilradicalEnveloping_of_stable_generators hP X.lieAction W.toSubmodule hZW
+    (fun _ hx _ hw => X.lieAction_mem_of_mem_kAlgebra W hx hw) hgen
 
 end GKModule
 

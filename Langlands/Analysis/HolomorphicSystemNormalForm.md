@@ -4,9 +4,11 @@ The normal form in Appendix A.1 of Casselman and Miličić,
 *Asymptotic behavior of matrix coefficients of admissible
 representations*, Duke Mathematical Journal 49 (1982), 869–930,
 recovers a solution from a holomorphic amplitude and the logarithmic
-powers of commuting monodromy maps. Here the coefficients of the
-logarithmic system are pulled back from a punctured polydisc and are
-uniformly bounded there.
+powers of commuting monodromy maps. The coefficients of the logarithmic
+system are pulled back from a polydisc by coordinatewise exponentiation.
+The normal form follows from uniform bounds on the punctured polydisc or
+from continuity on the full polydisc, which gives bounds on each smaller
+closed polydisc.
 
 `HasLogarithmicMonodromyNormalForm` expresses the resulting formula for
 one solution in a joint block. A single coordinate monomial clears the

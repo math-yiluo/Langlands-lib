@@ -11,10 +11,11 @@ spaces of continuous functions. The intertwiner extends to the closure
 of the range of this tuple. The translated right word formula
 differentiates each coordinate of the tuple in the supremum norm.
 Difference quotients show that every resulting word derivative lies in
-the closed range. Applying the extended map to the derivatives supplies
-the smoothness witnesses for the induced section. The bound of the
-extension gives `refinedLeviSectionQuotient_smooth_bound`, with each
-induced derivative controlled by the norm of the differentiated tuple.
+the closed range. The general lemma `exists_derivatives_of_bounded_composition`
+applies the extended map to these derivatives to supply smoothness
+witnesses. The bound of the extension gives
+`refinedLeviSectionQuotient_smooth_bound`, with each induced derivative
+controlled by the norm of the differentiated tuple.
 
 `coverInducedSectionRightWordAlong` takes a linear right derivative
 coordinate by pulling back the resulting continuous function. Taking

@@ -13,6 +13,11 @@ weight by its natural multi-index. Multiplication by the
 logarithmic polynomial and the base exponential preserves
 absolute summability at each fixed logarithmic coordinate.
 
+`hasAbsoluteLogarithmicSeries_on_polydisc_of_solution` applies this
+construction on the entire polydisc when the coefficients are continuous
+there. The common growth rate on inner domains gives the same pole
+clearing monomial on every smaller polydisc.
+
 The solution is a finite sum of its components in joint generalized
 eigenspaces. The series is indexed by the product of those finitely
 many components and all natural multi-indices. The series of norms

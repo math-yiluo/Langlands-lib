@@ -129,11 +129,28 @@ def CoverFixedProfileConstantTermStatement : Prop :=
       (∀ f : S, HasCoverCompactProfiles K W (C f).val) ∧
       (∀ f : S, HasModerateGrowth rho π (C f).val)
 
+include hσ hjU in
 set_option maxHeartbeats 2500000 in
-theorem coverFixedProfileConstantTerm :
-    CoverFixedProfileConstantTermStatement hπ hσ iU l jU hjU hsmooth hcalc rho := by
+/-- The fixed-profile constant-term map only uses invariance under rational
+points of its parabolic. -/
+theorem coverFixedProfileConstantTerm_of_rationalParabolic
+    (hU : LeviSubgroup.IsGeometricUnipotentRadical iU) (hN : 0 < N)
+    (L : Subgroup E) (hL : IsFiniteLevelSubgroup π L)
+    (K : Subgroup (InfiniteAdelicGroupPoints F G)) (J : Ideal Z)
+    (W : Submodule ℂ (infiniteSubgroupPreimage π K → ℂ)) (hW : FiniteDimensional ℂ W)
+    (S : Submodule ℂ (coverSmoothLevel π L))
+    (hRat : ∀ f ∈ S, ∀ b : AdelicGroupPoints.rationalSubgroup F G, b.val ∈ rationalImage F p →
+      ∀ e, f.val (σ b * e) = f.val e)
+    (hAnn : ∀ f ∈ S, ∀ z ∈ J, act hL z.val f = 0)
+    (hProf : ∀ f ∈ S, HasCoverCompactProfiles K W f.val)
+    (hGrowth : ∀ f ∈ S, HasModerateGrowth rho π f.val) :
+    ∃ C : S →ₗ[ℂ] coverSmoothLevel π L,
+      (∀ f : S, (C f).val = CT f.val.val) ∧
+      (∀ f : S, IsLeftInvariantUnder (parabolicCoverSubgroup σ iU l jU) (C f).val) ∧
+      (∀ f : S, ∀ z ∈ J, act hL z.val (C f) = 0) ∧
+      (∀ f : S, HasCoverCompactProfiles K W (C f).val) ∧
+      (∀ f : S, HasModerateGrowth rho π (C f).val) := by
   classical
-  intro hU hN L hL K J W hW S hRat hAnn hProf hGrowth
   let hj := isUnipotentLift_coverRepresentedRadicalLift iU jU hjU
   let hG := hU.isGeometricUnipotentRadical
   let hClosed : IsClosed (R : Set A) := isClosed_adelicPoints_range F G rad
@@ -143,24 +160,24 @@ theorem coverFixedProfileConstantTerm :
   let : BorelSpace Q := rationalQuotientBorelSpace F G Urad
   let : IsProbabilityMeasure ν := normalizedRationalQuotientHaarMeasure_isProbabilityMeasure F G Urad
   let : FiniteDimensional ℂ W := hW
-  let I (f : S) (x : E) := coverConstantTermIntegrand rad hj (hRat f.val f.property) x
+  have hInv (f : S) (b : ΓU) (x : E) : f.val.val (lift b.val * x) = f.val.val x := by
+    have hb := rationalImage_comp_le iU p ((mem_rationalSubgroup_range_iff rad b.val).mp b.property)
+    rw [hj.rational b.val (rationalImage_le_rationalSubgroup p hb)]
+    exact hRat f.val f.property _ hb x
+  let I (f : S) (x : E) := LeftCosetSpace.lift ΓU (fun u : R => f.val.val (lift u * x))
+    (fun b u => by rw [map_mul, mul_assoc]; exact hInv f b _)
   have hI (f : S) (x : E) : CT f.val.val x = ∫ y : Q, I f x y ∂ν :=
     integral_congr_ae (Filter.Eventually.of_forall fun y => congrArg (I f x) (Quotient.out_eq y))
   have hInt (f : S) (x : E) : Integrable (I f x) ν := by
-    have hCont := continuous_coverConstantTermIntegrand rad hj (hRat f.val f.property) f.val.property.1 x
+    have hCont : Continuous (I f x) := (LeftCosetSpace.continuous_iff ΓU).mpr
+      (f.val.property.1.comp (hj.continuous.mul continuous_const))
     exact hCont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hSmooth (f : S) :
       ∃ hf : IsSmoothFunction π (CT f.val.val),
         ∀ D : AdelicEnvelopingAlgebra F G hsmooth, coverEnvelopingValue hcalc hf D =
           CT (coverEnvelopingValue hcalc (isSmoothFunction_of_coverSmoothLevel hL f.val) D) := by
-    have hInv (b : ΓU) (x : E) : f.val.val (lift b.val * x) = f.val.val x := by
-      have hb : b.val.val ∈ AdelicGroupPoints.rationalSubgroup F G := by
-        obtain ⟨r, hr⟩ := b.property
-        exact ⟨r.val, congrArg Subtype.val hr⟩
-      rw [hj.rational b.val hb]
-      exact hRat f.val f.property _ ⟨_, rfl⟩ x
     obtain ⟨hf, hD, _⟩ := coverConstantTermDifferentiation F G U rad inferInstance E π d hsmooth hcalc
-      hπ lift hj.continuous f.val.val (isSmoothFunction_of_coverSmoothLevel hL f.val) hInv
+      hπ lift hj.continuous f.val.val (isSmoothFunction_of_coverSmoothLevel hL f.val) (hInv f)
     exact ⟨hf, hD⟩
   choose hf hD using hSmooth
   have hFix (f : S) : IsRightInvariantUnder L (CT f.val.val) := by
@@ -195,7 +212,7 @@ theorem coverFixedProfileConstantTerm :
         rfl }
   refine ⟨C, fun _ => rfl, ?_, ?_, ?_, ?_⟩
   · intro f
-    exact coverParabolicConstantTermInvariance hπ hσ iU l jU hjU hU f.val.val f.val.property.1
+    exact coverParabolicConstantTermInvariance_of_rationalParabolic hπ hσ iU l jU hjU hU f.val.val f.val.property.1
       (hRat f.val f.property)
   · intro f z hz
     have hAnn₀ : coverEnvelopingValue hcalc (isSmoothFunction_of_coverSmoothLevel hL f.val) z.val = 0 := by
@@ -264,5 +281,11 @@ theorem coverFixedProfileConstantTerm :
       _ ≤ C₀ * (b * height (π x)) ^ r :=
         mul_le_mul_of_nonneg_left (Real.rpow_le_rpow (h0 _) hProd hr) hC.le
       _ = _ := by rw [Real.mul_rpow hb.le (h0 _), mul_assoc]
+
+theorem coverFixedProfileConstantTerm :
+    CoverFixedProfileConstantTermStatement hπ hσ iU l jU hjU hsmooth hcalc rho := by
+  intro hU hN L hL K J W hW S hRat hAnn hProf hGrowth
+  exact coverFixedProfileConstantTerm_of_rationalParabolic hπ hσ iU l jU hjU hsmooth hcalc rho
+    hU hN L hL K J W hW S (fun f hf b _ => hRat f hf _ ⟨b, rfl⟩) hAnn hProf hGrowth
 
 end Langlands.Covering.CentralCover

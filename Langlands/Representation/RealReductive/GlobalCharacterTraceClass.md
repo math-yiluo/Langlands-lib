@@ -15,15 +15,18 @@ integrated operators for continuous compactly supported weights. Commutation
 of bounded linear equivalences with the Bochner integral and the
 Hilbert–Schmidt ideal laws transfer this conclusion to the original action.
 
-`isTraceClass_of_integrated_hilbertSchmidt` gives the smooth-test conclusion
-for any jointly continuous representation whose continuous compactly supported
-weights act by Hilbert–Schmidt operators. Dixmier–Malliavin factorization writes a smooth compactly supported weight as
-a finite sum of convolutions of smooth compactly supported weights. The
+`isTraceClass_of_integrated_smooth_hilbertSchmidt` gives the trace-class
+conclusion for any jointly continuous representation whose smooth compactly
+supported weights act by Hilbert–Schmidt operators. Dixmier–Malliavin
+factorization writes a smooth compactly supported weight as a finite sum of
+convolutions of smooth compactly supported weights. The
 closed linear realization and its exponential charts furnish the hypotheses
 of the factorization theorem. Integration carries each convolution to the
 composition of two Hilbert–Schmidt operators. The product theorem makes
 these compositions trace class, and the trace-class ideal is closed
-under finite sums.
+under finite sums. `isTraceClass_of_integrated_hilbertSchmidt` applies
+this result when all continuous compactly supported weights have
+Hilbert–Schmidt integrated action.
 
 `isTraceClass_integrated_sliceTest` assumes inner type and uses the linear
 real reductive structure `zeroReductive` on \(^{0}G\). Its inclusion into

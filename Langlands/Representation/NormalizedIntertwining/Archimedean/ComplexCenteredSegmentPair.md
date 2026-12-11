@@ -1,0 +1,7 @@
+# The complex discrete-series segment diagram at a point
+
+`ComplexDiscreteSeriesSegmentDiagramAtPointStatement` is the complex case of the image equality and holomorphy at the point in Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, Annales scientifiques de l’École Normale Supérieure 22 (1989), Lemma I.8 (ii), printed pp. 634–638. The statement has the fine-source strip bound, the increasing order on each segment and the coarse center bound from `DiscreteSeriesSegmentDiagramAtPointFor`.
+
+A discrete-series block over ℂ has a singleton Langlands parameter. Its parameter length is the rank of the block, so the block has rank one. For two centered segments with unseparated shifted endpoints, `centeredCharacterSegmentSwapIsomorphism` provides a regular normalized swap with bijective value. Taking the inverse of that value as a `(𝔤, K)`-isomorphism gives the surjection `complexCenteredSegmentPairReverseSwap`.
+
+The length induction gives a surjection from the decreasing fine induction onto the centered product. `centeredSegmentPairQuotientReduction` uses the ordinary quotient and its conjugate-opposite counterpart to give `complexDiscreteSeriesEndpointPairIrreducibility`. The endpoint reduction supplies the reverse image inclusion for a decreasing fine source. `complexDiscreteSeriesPointReduction` then gives the image equality and the holomorphy of the restricted quotient operator at the point.

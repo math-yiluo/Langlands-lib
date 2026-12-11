@@ -66,6 +66,17 @@ private theorem baseChange_rationalSpecialUnitaryLie_le :
   have h := (σ.similitudeLieSumEquiv K (0, ⟨x, hx⟩)).property
   simpa only [SetLike.mem_coe, coe_similitudeLieSumEquiv, Submodule.coe_zero, zero_add] using h
 
+/-- The kernel congruence subgroup is compact in the special unitary chart. -/
+theorem isCompact_normSimilitudeKernelCongruence (e : D ≃ₜ C)
+    (hker : ∀ x : D, f (e x).val = 1 ↔ (x.val : A) ∈ P) :
+    IsCompact (J : Set f.ker) := by
+  let eK := normSimilitudeKernelChart (F := K) («A» := A) τ f hr hr₁
+    (σ.baseChange_rationalSpecialUnitaryLie_le v) e hker
+  let : CompactSpace (closedBall (0 : P) r) :=
+    isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
+  let : CompactSpace J := eK.compactSpace
+  exact isCompact_iff_compactSpace.mpr inferInstance
+
 /-- Haar on a local norm-multiplier kernel with trace normalization on the
 special unitary Lie space. -/
 def localSpecialUnitaryTraceHaar (e : D ≃ₜ C)
@@ -149,12 +160,7 @@ theorem localSpecialUnitaryTraceHaar_eq (e : D ≃ₜ C)
   have hsr : s ≤ r := min_le_left _ _
   have hsr' : s ≤ r' := min_le_right _ _
   let J₀ := normSimilitudeKernelCongruence τ f hs (hsr.trans_lt hr₁)
-  let eK := normSimilitudeKernelChart (F := K) («A» := A) τ f hr hr₁
-    (σ.baseChange_rationalSpecialUnitaryLie_le v) e hker
-  let : CompactSpace (closedBall (0 : P) r) :=
-    isCompact_iff_compactSpace.mp (isCompact_closedBall _ _)
-  let : CompactSpace J := eK.compactSpace
-  have hJ : IsCompact (J : Set f.ker) := isCompact_iff_compactSpace.mpr inferInstance
+  have hJ := σ.isCompact_normSimilitudeKernelCongruence v f hr hr₁ e hker
   have hsub : (J₀ : Set f.ker) ⊆ J := fun g hg =>
     (show ‖((τ).underlyingUnit g.val : A) - 1‖ ≤ s from hg).trans hsr
   let K₀ : PositiveCompacts f.ker :=

@@ -45,7 +45,9 @@ abbrev kpArchimedeanJointMeasure (wR : R → W) (wC : C → W) :
   (Measure.pi fun q : R => Measure.pi fun _ : InversionRoot (wR q) => (volume : Measure ℝ)).prod
     (Measure.pi fun q : C => Measure.pi fun _ : InversionRoot (wC q) => complexStandardMeasure.measure)
 
-private theorem integrable_sphericalWeight_inversionCoordinates {F : Type} [RCLike F]
+/-- Local spherical weights are integrable along inversion coordinates when
+the inducing exponents are strictly decreasing. -/
+theorem integrable_sphericalWeight_inversionCoordinates {F : Type} [RCLike F]
     [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
     (μ : Measure F) [μ.IsAddHaarMeasure] (w : W) (l : Fin r → ℝ)
     (hl : ∀ i j : Fin r, i < j → l j < l i) (y : GeneralLinear r F) :
@@ -69,7 +71,8 @@ private theorem integrable_sphericalWeight_inversionCoordinates {F : Type} [RCLi
   rw [hasFiniteIntegral_iff_ofReal (ae_of_all _ fun x => (sphericalWeight_pos e (g x)).le)]
   exact positiveIntegral_spherical_lt_top μ w hre y
 
-private theorem isIntegralOutside_of_finite_eq_one {p : AdelicGL K r}
+/-- Trivial finite projection implies integrality at every finite place. -/
+theorem isIntegralOutside_of_finite_eq_one {p : AdelicGL K r}
     (hp : AdelicGL.finite K r p = 1) : IsIntegralOutside ∅ p := by
   intro q _
   have hq : finiteComponent q p = 1 := by

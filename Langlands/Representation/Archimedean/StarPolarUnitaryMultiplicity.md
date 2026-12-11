@@ -1,0 +1,7 @@
+# Compact-type multiplicities in star-polar groups
+
+`finrank_intertwiners_le_of_isStarPolar` bounds the dimension of the space of intertwiners from a continuous irreducible type of the unitary preimage to an irreducible unitary representation. It gives finite dimensionality and an upper bound by the dimension of the type.
+
+For an occurring type, choose an intertwiner `T` and a column vector `x` whose image `v = T x` is nonzero. The weight `k ↦ ⟪π(k)v, v⟫` belongs to the space of coefficients obtained by varying `x` in the first entry. This space is invariant under right translation by the intertwining law, and its dimension is bounded by the dimension of the type. The associated Haar average `Q` is self-adjoint by unitarity, so `finiteDimensional_range_compactAverage_of_isStarPolar` bounds its rank. The real part of `⟪v, Qv⟫` is the integral of a squared absolute value, positive because the coefficient is nonzero at the identity.
+
+Averaging the action of the type on `x` with this weight gives a column vector `y` such that `S y = Q (S x)` for every intertwiner `S`. In particular `T y` is nonzero. Evaluation at `y` thus maps the intertwiner space into the range of `Q`, and the invariant kernel of any intertwiner vanishing at `y` must be the whole type by irreducibility. The rank bound follows by this injection. This is a compact-coefficient proof of the linear bound that uses the polynomial identity method of Knapp (1986, Theorem 8.1 and Lemmas 8.2–8.3).

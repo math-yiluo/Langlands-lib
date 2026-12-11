@@ -1,0 +1,5 @@
+# The square-root weighted quadratic action on a real adjoint slice
+
+The affine slice weight `realAdjointCentralizerSliceWeight` is \(\delta(z)=|\det(\operatorname{ad}(s+z)|_P)|^{1/2}\) with \(P=\operatorname{im}\operatorname{ad}s\). This function is smooth and positive wherever the transverse action is invertible. Differentiating it in the slice direction gives half the weight times the pairing with the drift. The proof uses the logarithmic determinant derivative and the fact that interchanging the transverse basis and its dual gives a dual pair again for a symmetric form.
+
+With the restricted bilinear form on the centralizer, write \(\Box_Z\) for its quadratic operator. The square-root multiplication intertwines the radial action on distributions with the centralizer quadratic action minus multiplication by \(q=(\Box_Z\delta)/\delta\). The test-map equality is `realAdjointCentralizerRadialTestCLM_comp_sliceWeight`. Precomposition gives `realAdjointCentralizerWeightedSliceFactor_eigen`, which preserves the eigenvalue in the weighted equation.

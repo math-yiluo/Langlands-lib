@@ -1,0 +1,9 @@
+# Finite weak approximation for unitary similitudes
+
+Let \(P/k\) be a quadratic extension of number fields and let \(A\) be a central simple \(P\)-algebra with a \(k\)-linear involution restricting to the nontrivial automorphism of \(P\). The statement asserts density of the diagonal \(k\)-points of its similitude group in the product of the actual local point spaces at any finite set of finite places of \(k\). The basis specifies the affine group scheme model.
+
+The statement is derived from weak approximation and the Hasse principle for simply connected groups. If \(m\) is the degree of \(A\) over \(P\), the map given by reduced norm and multiplier has kernel the special unitary group. Its quotient is the torus of pairs \((a,t)\) satisfying \(N_{P/k}(a)=t^m\). For even \(m\) one replaces \(a\) by \(a t^{-m/2}\), obtaining the product of the norm-one torus and the multiplicative group. For odd \(m\) one replaces \(a\) by \(a t^{-(m-1)/2}\), obtaining the restriction of scalars of the multiplicative group. These tori are rational, using the Cayley parameter on the quadratic norm-one torus. One can approximate in the quotient torus while keeping its real components in the open local images of the similitude group. Local cohomology and the Hasse principle for the special unitary kernel then give a global lift. Smoothness provides local lifts near the specified points, and weak approximation in the kernel gives density in the original group.
+
+The weak approximation input is Platonov and Rapinchuk, *Algebraic Groups and Number Theory* (1994), §7.3, Theorem 7.8, p. 415. Labesse, *Cohomologie, stabilisation et changement de base* (1999), §1.6, Theorems 1.6.6 and 1.6.9, gives the finite-place vanishing and the Hasse principle used in the lifting argument.
+
+The Lean statement is `Langlands.BaseChange.Unitary.SimilitudeFiniteWeakApproximationStatement`.

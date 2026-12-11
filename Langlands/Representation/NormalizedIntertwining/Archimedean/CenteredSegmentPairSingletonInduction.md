@@ -1,0 +1,7 @@
+# Induction on centered segment lengths using singleton swaps
+
+`centeredSegmentPairSingletonInduction` derives the centered pair quotient used in the reduction of Mœglin–Waldspurger I.8 (ii). It gives a surjection from each decreasing fine induction onto the given ordered product of two centered segment quotients with unseparated endpoints. The hypothesis is the reverse swap in the two singleton endpoint bands of `CenteredSingletonSegmentReverseSwapFor`.
+
+The proof uses strong induction on the sum of the segment lengths. The four-way endpoint choice selects a highest or lowest entry so that deleting it preserves nonseparation, with ties handled by the other endpoint. For a segment of length greater than one it applies the induction hypothesis to the shortened pair and restores the entry by top or bottom fusion. If restoration moves the entry across the intact segment, the corresponding singleton swap is available from the endpoint gap. Reindexing the fine labels keeps the coarse product in its given order when the second segment is shortened.
+
+If the chosen segment is a singleton, exactness in stages gives a quotient from the concatenated fine order with that singleton at the extremal position. A swap in the relevant band moves it across the intact segment when required by the coarse order. The intertwiner between decreasing fine orders then supplies the quotient for every such order.

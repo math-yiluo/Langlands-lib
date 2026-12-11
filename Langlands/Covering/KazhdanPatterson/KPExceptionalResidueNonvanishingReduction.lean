@@ -1,6 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.KPExceptionalResidueNonvanishingStatement
 import Langlands.Covering.KazhdanPatterson.KPExceptionalGlobalKernelStatement
-import Langlands.Covering.KazhdanPatterson.KPEisensteinContinuationStatement
+import Langlands.Covering.KazhdanPatterson.KPLongIntertwiningContinuation
 import Langlands.Covering.KazhdanPatterson.KPExceptionalLongIntertwinerNonvanishingStatement
 import Langlands.Covering.AdeleCovolumeHaar
 import Langlands.Global.AdeleQuotientCompactProof
@@ -22,7 +22,7 @@ set_option autoImplicit false
 
 namespace Langlands.KazhdanPatterson
 
-open Filter MeasureTheory Langlands.Global Langlands.Covering.GenuineAutomorphic
+open Filter _root_.MeasureTheory Langlands.Global Langlands.Covering.GenuineAutomorphic
 open Langlands.GeneralLinear NumberField Langlands.Analysis.Meromorphic
 open KTheory GlobalClassFieldTheory.Reciprocity
 open NormalizedTwoCocycle.Extension (projection)
@@ -57,13 +57,11 @@ variable {K : Type u} [Field K] [NumberField K] [CompactSpace (AdeleQuotient K)]
   (hσ : ∀ γ, kpNumberFieldAdelicProjection D (σ γ) = AdelicGL.rational K r γ)
   (ε : A →* ℂˣ) (μ : @Measure (Adeles K) (borel (Adeles K)))
 
-/-- On the cover given by `D`, the comparison of the residue with the normalized long intertwining
-operator, the meromorphic continuation of the intertwining integrals and the nonvanishing of the
-normalized long intertwining operator give, for every residue `θ` of the continued Eisenstein
-series at an exceptional quasicharacter `ω`, a section `f ∈ 𝓕₀(ω)` with `θ f ≠ 0`. -/
-theorem exists_ne_zero_of_isKPExceptionalResidue
+/-- The kernel comparison and the continuation and nonvanishing of the longest intertwining
+integral give a section `f ∈ 𝓕₀(ω)` with `θ f ≠ 0`. -/
+theorem exists_ne_zero_of_isKPExceptionalResidue_of_longContinuation
     (hGK : KPExceptionalGlobalKernelProperties D c hOpen hπ hA σ hσ ε μ)
-    (hCont : KPEisensteinContinuationProperties D c hOpen hπ hA σ hσ ε μ)
+    (hCont : KPLongIntertwiningContinuationProperties D c hOpen hπ hA σ hσ ε μ)
     (hNV : KPExceptionalLongIntertwinerNonvanishingProperties D c hOpen hπ hA σ hσ ε μ)
     (ω : kpPowerCenterPreimage D c →* ℂˣ) (l : Fin r → ℝ)
     (hω : IsKPEisensteinCharacter D c σ ε ω) (hl : IsKPEisensteinExponent D c ω l)
@@ -83,42 +81,55 @@ theorem exists_ne_zero_of_isKPExceptionalResidue
     (θ : (D.cocycle.Extension → ℂ) → D.cocycle.Extension → ℂ)
     (hθ : IsKPExceptionalResidue D (kpEisensteinSections D c σ hOpen hπ hA hσ ω) Λ Eis U θ) :
     ∃ f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω, θ f ≠ 0 := by
-  obtain ⟨_EisC, Mw, UC, hC⟩ := hCont
-  obtain ⟨hCch, hCmero, -⟩ := hC ω l hω hl
+  obtain ⟨Iw, UC, hch, hCmero⟩ := hCont ω l hω hl
   obtain ⟨hUCo, hUCd, -⟩ :=
-    (hCmero 0 (kpEisensteinSections D c σ hOpen hπ hA hσ ω).zero_mem 1).2 Fin.revPerm
+    hCmero 0 (kpEisensteinSections D c σ hOpen hπ hA hσ ω).zero_mem 1
   have hθ' : IsKPExceptionalResidue D (kpEisensteinSections D c σ hOpen hπ hA hσ ω) Λ Eis
-      (U ∩ UC ω) θ := fun f hf g =>
+      (U ∩ UC) θ := fun f hf g =>
     (hθ f hf g).mono_left (nhdsWithin_mono _ fun ν hν => ⟨hν.1.1, hν.2⟩)
-  have hch : ∀ ν : Fin r → ℂ, IsKPEisensteinDominant (fun i => l i + (ν i).re) →
-      ∀ f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω,
-      ∀ F : (Fin r → ℂ) → D.cocycle.Extension → ℂ,
-        IsFlatBorelFamily (kpNumberFieldAdelicProjection D) f F →
-          ∀ (g : D.cocycle.Extension) (t : Fin r → Ideles K),
-            IsBorelIwasawaDiagonal (kpNumberFieldAdelicProjection D g) t →
-            letI := D.adelicTopology
-            borelIntertwiningIntegral (kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ) μ
-                Fin.revPerm (F ν) g =
-              borelHeightCharacter (fun i => ν (Fin.rev i)) t * Mw Fin.revPerm ω ν f g := by
-    intro ν hν f hf F hF g t ht
-    have h := (hCch ν hν f hf F hF).2 Fin.revPerm g t ht
-    simpa [Equiv.Perm.inv_def, Fin.revPerm_symm] using h
   have hmeroE : ∀ f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω, ∀ g : D.cocycle.Extension,
-      IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν f g) (U ∩ UC ω) := fun f hf g =>
+      IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν f g) (U ∩ UC) := fun f hf g =>
     isMeromorphicOn_inter_of_isOpen_dense (hmero f hf g) hUCo hUCd
   have hmeroI : ∀ f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω, ∀ g : D.cocycle.Extension,
-      IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Mw Fin.revPerm ω ν f g) (U ∩ UC ω) := by
+      IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Iw ν f g) (U ∩ UC) := by
     intro f hf g
     obtain ⟨hUo, hUd, -⟩ := hmero f hf g
     rw [Set.inter_comm]
-    exact isMeromorphicOn_inter_of_isOpen_dense ((hCmero f hf g).2 Fin.revPerm) hUo hUd
+    exact isMeromorphicOn_inter_of_isOpen_dense (hCmero f hf g) hUo hUd
   obtain ⟨⟨Ĩ, hĨ⟩, hcomp⟩ :=
-    hGK ω l hω hl hexc χ hχ Λ hΛ Eis (Mw Fin.revPerm ω) (U ∩ UC ω)
+    hGK ω l hω hl hexc χ hχ Λ hΛ Eis Iw (U ∩ UC)
       (fun ν hν f hf F hF => ⟨hEis ν hν f hf F hF, hch ν hν f hf F hF⟩)
       (fun f hf g => ⟨hmeroE f hf g, hmeroI f hf g⟩)
   obtain ⟨f, hf, hne⟩ :=
-    hNV ω l hω hl hexc χ hχ Λ hΛ (Mw Fin.revPerm ω) (U ∩ UC ω) hch hmeroI Ĩ hĨ
+    hNV ω l hω hl hexc χ hχ Λ hΛ Iw (U ∩ UC) hch hmeroI Ĩ hĨ
   exact ⟨f, hf, fun hθf => hne ((hcomp θ Ĩ hθ' hĨ f hf).2.2.1 hθf)⟩
+
+/-- The nonvanishing reduction using the general Eisenstein continuation properties. -/
+theorem exists_ne_zero_of_isKPExceptionalResidue
+    (hGK : KPExceptionalGlobalKernelProperties D c hOpen hπ hA σ hσ ε μ)
+    (hCont : KPEisensteinContinuationProperties D c hOpen hπ hA σ hσ ε μ)
+    (hNV : KPExceptionalLongIntertwinerNonvanishingProperties D c hOpen hπ hA σ hσ ε μ)
+    (ω : kpPowerCenterPreimage D c →* ℂˣ) (l : Fin r → ℝ)
+    (hω : IsKPEisensteinCharacter D c σ ε ω) (hl : IsKPEisensteinExponent D c ω l)
+    (hexc : IsKPAdelicExceptionalCharacter D c ω) (χ : Fin r → Fin r → HeckeCharacter K)
+    (hχ : ∀ i j : Fin r, i < j → IsKPRootPowerHeckeCharacter D c ω i j (χ i j))
+    (Λ : Fin r → Fin r → ℂ → ℂ)
+    (hΛ : ∀ i j : Fin r, i < j → (χ i j).IsCompletedLFunction (Λ i j))
+    (Eis : (Fin r → ℂ) → (D.cocycle.Extension → ℂ) → D.cocycle.Extension → ℂ)
+    (U : Set (Fin r → ℂ))
+    (hEis : ∀ ν : Fin r → ℂ, IsKPEisensteinDominant (fun i => l i + (ν i).re) →
+      ∀ f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω,
+      ∀ F : (Fin r → ℂ) → D.cocycle.Extension → ℂ,
+        IsFlatBorelFamily (kpNumberFieldAdelicProjection D) f F →
+          Eis ν f = kpEisensteinSeries D σ (F ν))
+    (hmero : ∀ f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω, ∀ g : D.cocycle.Extension,
+      IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν f g) U)
+    (θ : (D.cocycle.Extension → ℂ) → D.cocycle.Extension → ℂ)
+    (hθ : IsKPExceptionalResidue D (kpEisensteinSections D c σ hOpen hπ hA hσ ω) Λ Eis U θ) :
+    ∃ f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω, θ f ≠ 0 :=
+  exists_ne_zero_of_isKPExceptionalResidue_of_longContinuation D c hOpen hπ hA σ hσ ε μ hGK
+    (kpLongIntertwiningContinuationProperties_of_continuation D c hOpen hπ hA σ hσ ε μ hCont)
+    hNV ω l hω hl hexc χ hχ Λ hΛ Eis U hEis hmero θ hθ
 
 end Properties
 

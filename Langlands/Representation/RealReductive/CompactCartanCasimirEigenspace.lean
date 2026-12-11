@@ -38,6 +38,30 @@ theorem compactCartanCentralCharacter_traceCasimir (h𝔱 : R.IsCompactCartan �
   R.traceCasimir_value_of_compactCartanParameter h𝔱 hΔ hlam
     (R.isInfinitesimalCharacterOfParameter_compactCartanCentralCharacter h𝔱 hΔ lam)
 
+/-- Equality of trace Casimir values forces a positive-root shift of an imaginary
+dominant parameter to be the empty shift. -/
+theorem eq_nil_of_traceCasimir_eq_of_add_sum_positive
+    (h𝔱 : R.IsCompactCartan 𝔱) (hΔ : R.IsPositiveSystem 𝔱 Δ)
+    {lam : 𝔱 →ₗ[ℝ] ℂ} (hlam : ∀ X, (lam X).re = 0) (hdom : R.IsDominant 𝔱 Δ lam)
+    {roots : List (𝔱 →ₗ[ℝ] ℂ)} (hroots : ∀ α ∈ roots, α ∈ Δ)
+    (heval : R.compactCartanCentralCharacter h𝔱 hΔ (lam + roots.sum) R.traceCasimir =
+      R.compactCartanCentralCharacter h𝔱 hΔ lam R.traceCasimir) : roots = [] := by
+  by_contra hne
+  have hlt := R.rootPairing_self_lt_add_sum_positive h𝔱 hΔ hdom roots hroots hne
+  have hsum (X : 𝔱) : ((lam + roots.sum) X).re = 0 := by
+    let evalRe : (𝔱 →ₗ[ℝ] ℂ) →ₗ[ℝ] ℝ := Complex.reLm ∘ₗ LinearMap.applyₗ X
+    suffices evalRe roots.sum = 0 by simpa [evalRe, hlam]
+    rw [map_list_sum]
+    apply List.sum_eq_zero
+    intro r hr
+    obtain ⟨α, hα, rfl⟩ := List.mem_map.mp hr
+    exact (compactCartanRootNegation R 𝔱 h𝔱 α (hΔ.isRoot R 𝔱 (hroots α hα))).1 X
+  rw [R.compactCartanCentralCharacter_traceCasimir h𝔱 hΔ hsum,
+    R.compactCartanCentralCharacter_traceCasimir h𝔱 hΔ hlam] at heval
+  have heq := congrArg Complex.re heval
+  simp only [compactCartanCasimirValue, Complex.ofReal_re, sub_left_inj] at heq
+  exact hlt.ne heq.symm
+
 /-- For an imaginary dominant parameter, the trace Casimir value distinguishes
 its generalized central character space from all nonempty positive-root shifts. -/
 theorem maxGenEigenspace_traceCasimir_eq_generalizedEigenspace
@@ -54,25 +78,8 @@ theorem maxGenEigenspace_traceCasimir_eq_generalizedEigenspace
   apply maxGenEigenspace_center_eq_generalizedEigenspace d hfin R.traceCasimir
   intro γ hγ heval
   obtain ⟨roots, hroots, rfl⟩ := hspectrum γ hγ
-  change R.compactCartanCentralCharacter h𝔱 hΔ (lam + roots.sum) =
-    R.compactCartanCentralCharacter h𝔱 hΔ lam
-  suffices roots = [] by simp only [this, List.sum_nil, add_zero]
-  by_contra hne
-  have hlt := R.rootPairing_self_lt_add_sum_positive h𝔱 hΔ hdom roots hroots hne
-  have hsum (X : 𝔱) : ((lam + roots.sum) X).re = 0 := by
-    let evalRe : (𝔱 →ₗ[ℝ] ℂ) →ₗ[ℝ] ℝ := Complex.reLm ∘ₗ LinearMap.applyₗ X
-    suffices evalRe roots.sum = 0 by simpa [evalRe, hlam]
-    rw [map_list_sum]
-    apply List.sum_eq_zero
-    intro r hr
-    obtain ⟨α, hα, rfl⟩ := List.mem_map.mp hr
-    exact (compactCartanRootNegation R 𝔱 h𝔱 α (hΔ.isRoot R 𝔱 (hroots α hα))).1 X
-  change R.compactCartanCentralCharacter h𝔱 hΔ (lam + roots.sum) R.traceCasimir =
-    R.compactCartanCentralCharacter h𝔱 hΔ lam R.traceCasimir at heval
-  rw [R.compactCartanCentralCharacter_traceCasimir h𝔱 hΔ hsum,
-    R.compactCartanCentralCharacter_traceCasimir h𝔱 hΔ hlam] at heval
-  have heq := congrArg Complex.re heval
-  simp only [compactCartanCasimirValue, Complex.ofReal_re, sub_left_inj] at heq
-  exact hlt.ne heq.symm
+  have hnil := R.eq_nil_of_traceCasimir_eq_of_add_sum_positive h𝔱 hΔ hlam hdom hroots heval
+  simp only [hnil, List.sum_nil, add_zero]
+  rfl
 
 end Langlands.RealReductive.RealReductiveGroup

@@ -1,3 +1,4 @@
+import Langlands.Shimura.PEL.HarrisKottwitzRegularAdelicRegrouping
 import Langlands.Shimura.PEL.HarrisKottwitzRegularGeometricIndex
 import Langlands.Shimura.PEL.HarrisKottwitzRegularGeometricTermInvariance
 import Langlands.Shimura.PEL.HarrisKottwitzRegularSliceCovolume

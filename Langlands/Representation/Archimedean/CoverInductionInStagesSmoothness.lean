@@ -15,7 +15,9 @@ namespace Langlands.Archimedean
 open Function Filter Multiplicative Langlands.RealReductive
 open scoped _root_.Topology
 
-private theorem exists_derivatives_of_bounded_composition
+/-- A linear map bounded by a normed coordinate map extends to the closure of
+the coordinate range and carries the derivative witnesses into the target. -/
+theorem exists_derivatives_of_bounded_composition
     {H ι A B V : Type*} [Group H] [TopologicalSpace H]
     [AddCommGroup A] [Module ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B]

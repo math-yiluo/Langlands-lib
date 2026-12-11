@@ -1,0 +1,5 @@
+# Discrete-series character formulas on a full norm-one slice
+
+For a connected group that equals its norm-one subgroup, inclusion identifies the compact Cartan subgroups and their normalizers. It also identifies the pointwise centralizers of the compact Cartan subgroups. The description of the conjugation kernel in `weylConjugation_ker` therefore gives `zeroCartanFullSliceWeylEquiv` on the compact Weyl quotients.
+
+The formula for the restricted parameter gives the ambient formula by pulling back its characters along the inverse compact Cartan equivalence. The Cartan Lie algebra inclusion intertwines the Weyl actions on forms, and `ZeroReductiveCompactCartan` compares the determinants of normalizer representatives and the dimensions in the sign exponent. The complexified Lie algebra inclusion is surjective and intertwines the adjoint actions on corresponding root spaces. These identities reindex the denominator product over positive roots and the numerator sum over the Weyl quotient. The result transports the character formula in `DiscreteSeriesParameter`, whose sources are Harish-Chandra (1966), §41, Theorem 16, and Knapp (1986), Theorem 12.7.

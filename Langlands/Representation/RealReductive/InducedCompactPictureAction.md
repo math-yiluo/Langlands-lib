@@ -29,8 +29,11 @@ The proof uses the forward Haar formula in
 Left invariance translates this formula by \(k\), and inversion of the compact
 factor gives \(g=kzn{k'}^{-1}\). Thus \(g^{-1}k=k'(zn)^{-1}\), and inducing
 covariance gives \(F(g^{-1}k)=I(zn)F(k')\), where \(I\) is the
-inducing representation. Fubini's theorem and continuous evaluation
-of an operator on \(F(k')\) then give the formula. This is the kernel
+inducing representation. `exists_pos_map_and_integral_inducingSliceVector`
+uses Fubini's theorem to express this vector integral with the Levi and
+nilradical integrals inside the compact integral for arbitrary inducing
+dimension. In finite dimension, continuous evaluation of an operator on
+\(F(k')\) then gives the kernel formula. This is the kernel
 calculation underlying Knapp, *Representation Theory of Semisimple
 Groups: An Overview Based on Examples* (1986), Chapter X, §3,
 pp. 347–350.

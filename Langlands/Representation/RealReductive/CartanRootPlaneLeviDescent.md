@@ -1,0 +1,5 @@
+# Descent of a noncompact imaginary root plane to the zero Levi
+
+The inverse Cayley construction in Shelstad's *Orbital integrals, endoscopic groups and L-indistinguishability for real groups*, §3.7, uses the compact part of a transformed Cartan in a larger zero Levi. `zeroLeviIdentityCartanRootRestriction` restricts a form on an attaching Cartan to that compact part, viewed in the identity component of the zero Levi.
+
+`noncompactCartanRootPlane_zeroLeviIdentity` transports a normalized plane for an imaginary root along this restriction. Imaginary roots vanish on the split part of the Cartan, so the two generators commute with it. If \(T\) is the normalized Cartan direction, the generators are \([T,V]\) and \([T,-U]\). Invariance of the trace form and commutativity of the Cartan show that both are trace-orthogonal to the split part. They therefore lie in the zero Levi. The compact Cartan and its comparison with the ambient Cartan come from `CartanLevi` and `CartanLeviRoots`. The Lie algebra identification for the identity component preserves the generator brackets and the root value at \(T\).

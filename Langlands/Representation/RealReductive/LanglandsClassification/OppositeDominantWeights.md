@@ -1,0 +1,5 @@
+# Dominant weights on the opposite radical
+
+Extend the original real parameter and half sum to the split part of a minimal refinement by orthogonal projection. For a sufficiently small positive \(\varepsilon\), both the extended real parameter and the refined half sum remain dominant after subtracting \(\varepsilon\) times the extended original half sum. The choice uses the finite set of positive roots and the fact that their restrictions are either positive or zero.
+
+The split weights for these two dominant forms decrease along the positive ray on the opposite radical with a fixed compact zero Levi element on the right. The ray commutes with that compact factor and contracts the radical to the identity, so the weights tend to zero. Subtracting the inequalities gives the exponent estimate used for dominated convergence in Wallach, *Real Reductive Groups I* (1988), §5.3.4, printed pp. 147–148. A separate estimate bounds the change in a linear split weight under multiplication by a fixed element by the maximum over its translate of the compact subgroup.

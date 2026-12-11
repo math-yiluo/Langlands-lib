@@ -1,0 +1,9 @@
+# The column normalization on the balanced Jacquet summand
+
+Waldspurger (1991), III.5, identifies the operator on the equal-row Jacquet summand with a tensor of block operators. V.12 (1)–(2) applies these operators to products of parahoric order slices. `CyclicJacquetBalancedNormalizationStatement` gives the product trace of the column-normalized operator on the normalized Jacquet module when every Levi block rank is divisible by the character order \(r\). The Levi measure is the product of the spherical-normalized block Haar measures.
+
+The proof uses `cyclicJacquetTraceReduction` to restrict the trace to the equal-row summand. In a block of rank \(N\) it takes the normalized operator and a nonzero column-parahoric fixed vector from `cyclicSteinbergOrderSliceAtRank` at row length \(N/r\). The common determinant-power shift is trivial on the column parahoric, so the vector stays fixed after twisting. The product of the block determinant characters is the restriction of the ambient determinant character, which gives covariance of the tensor operator.
+
+The nonzero pure tensor of the chosen block vectors is fixed by the column-parahoric intersection with the Levi. Its preimage in the equal-row summand is fixed by the restricted Jacquet operator by `cyclicJacquetColumnFixed`. The equal-row representation is irreducible by `cyclicJacquetTableFixed` and `cyclicJacquetBalancedBlocks`. The difference of the transported Jacquet operator and the tensor operator is a covariant endomorphism with a nonzero kernel, so it is zero.
+
+Transport of twisted distributions and `twistedDistribution_external_piTensor` give the blockwise product. A determinant-power shift \(s\) multiplies the factor at determinant order \(j\) by \((q^{-j})^s\), since the determinant power is constant on the support of that order slice. The remaining factor is the full order-slice trace of the centered cyclic Steinberg product.

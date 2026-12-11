@@ -38,7 +38,9 @@ def secondArgument (sizeTwoFirst : Bool) (c : RealCharacterData) (d : ComplexCha
 def reciprocalGamma (b : Bool) (c : RealCharacterData) (d : ComplexCharacterData) (z : ℂ) : ℂ :=
   gammaReal.denominator (firstArgument b c d + z) * gammaReal.denominator (secondArgument b c d + z)
 
-/-- In the closed half-plane only the first unshifted Gamma factor can have a pole. -/
+/-- Tests for a pole in the first unshifted Gamma factor. For positive absolute
+induction weight and nonnegative real relative exponent, this is the vanishing
+order at zero of `reciprocalGamma`. -/
 def poleOrder (b : Bool) (c : RealCharacterData) (d : ComplexCharacterData) : ℕ :=
   if gammaReal.IsPole (firstArgument b c d) then 1 else 0
 
@@ -67,11 +69,14 @@ private theorem entireMap_zero_of_pole {b : Bool} {c : RealCharacterData} {d : C
   · exact RealMixedPairGammaMap.characterFirst_zero_of_pole c d hd hz hp f
   · exact RealMixedPairGammaMap.inducedFirst_zero_of_pole c d hd hz hp f
 
-/-- The unshifted reciprocal Gamma product with the zero at the center divided out. -/
+/-- The `poleOrder`-fold divided slope at zero of the unshifted reciprocal Gamma
+product. For positive absolute induction weight and nonnegative real relative
+exponent, `reducedDenominator_spec` proves that this factors out the full
+vanishing order at zero. -/
 def reducedDenominator (b : Bool) (c : RealCharacterData) (d : ComplexCharacterData) : ℂ → ℂ :=
   divideAtZero (poleOrder b c d) (reciprocalGamma b c d)
 
-/-- The numerator coefficient after division by the same power as the denominator. -/
+/-- The `poleOrder`-fold divided slope at zero of a scalar numerator coefficient. -/
 def reducedNumerator (b : Bool) (c : RealCharacterData) (d : ComplexCharacterData)
     (f : KF 3 (source b c d)) (g : Langlands.GeneralLinear 3 ℝ) : ℂ → ℂ :=
   divideAtZero (poleOrder b c d) (fun z => coarseGammaRatio b c d z *

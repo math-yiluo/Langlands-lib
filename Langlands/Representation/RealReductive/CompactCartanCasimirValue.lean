@@ -29,7 +29,8 @@ local notation "H" => R.complexCartanSubalgebra 𝔱
 def compactCartanCasimirValue (Δ : Set (𝔱 →ₗ[ℝ] ℂ)) (lam : 𝔱 →ₗ[ℝ] ℂ) : ℂ :=
   ((R.rootPairing 𝔱 lam lam - R.rootPairing 𝔱 (rho Δ) (rho Δ) : ℝ) : ℂ)
 
-private theorem rho_re_eq_zero (h𝔱 : R.IsCompactCartan 𝔱) (hΔ : R.IsPositiveSystem 𝔱 Δ)
+/-- The half sum of positive compact Cartan roots is imaginary valued. -/
+theorem rho_re_eq_zero (h𝔱 : R.IsCompactCartan 𝔱) (hΔ : R.IsPositiveSystem 𝔱 Δ)
     (Z : 𝔱) : (rho Δ Z).re = 0 := by
   let evalRe : (𝔱 →ₗ[ℝ] ℂ) →ₗ[ℝ] ℝ := Complex.reLm ∘ₗ LinearMap.applyₗ Z
   have h : evalRe (2 • rho Δ) = 0 := by

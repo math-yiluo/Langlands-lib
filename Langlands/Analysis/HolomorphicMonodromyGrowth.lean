@@ -116,6 +116,34 @@ def HasLogarithmicExponentialGrowth {E : Type*} [Norm E] (r : ι → ℝ)
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup E] [NormedSpace ℂ E]
 
+/-- On the bounded imaginary strip, the complex powers in the monodromy amplitude
+increase the growth rate by a constant determined by the period operators. -/
+theorem exists_norm_logarithmicMonodromyAmplitude_le
+    (ev : (ι → ℂ) → V →L[ℂ] E) (χ : ι → ℂ) (N : ι → V →L[ℂ] V) (d : ι → ℕ)
+    (hcomm : ∀ i j, Commute (N i) (N j)) :
+    ∃ D a : ℝ, 0 ≤ D ∧ ∀ w : ι → ℂ, (∀ i, |(w i).im| ≤ Real.pi) →
+      ‖logarithmicMonodromyAmplitude ev χ N d hcomm w‖ ≤
+        ‖ev w‖ * (D * Real.exp (a * ∑ i, |(w i).re|)) := by
+  obtain ⟨D, L, hD, hL, htuple⟩ := exists_norm_monodromyTuplePower_le χ N d hcomm
+  let τ : ℂ := 2 * Real.pi * Complex.I
+  let a := L / ‖τ‖
+  refine ⟨D * Real.exp (a * Real.pi), a, mul_nonneg hD (Real.exp_pos _).le, fun w him => ?_⟩
+  let S := ∑ i, |(w i).re|
+  have ht : ‖monodromyTuplePower χ N d hcomm (-logarithmicPeriodParameter w)‖ ≤
+      D * Real.exp (a * (S + Real.pi)) := by
+    refine (htuple _).trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hD)
+    rw [norm_neg, div_mul_eq_mul_div, mul_div_assoc]
+    exact mul_le_mul_of_nonneg_left (norm_logarithmicPeriodParameter_le w him) hL
+  calc
+    ‖logarithmicMonodromyAmplitude ev χ N d hcomm w‖ ≤
+        ‖ev w‖ * ‖monodromyTuplePower χ N d hcomm (-logarithmicPeriodParameter w)‖ :=
+      (ev w).opNorm_comp_le _
+    _ ≤ ‖ev w‖ * (D * Real.exp (a * (S + Real.pi))) :=
+      mul_le_mul_of_nonneg_left ht (norm_nonneg _)
+    _ = ‖ev w‖ * ((D * Real.exp (a * Real.pi)) * Real.exp (a * S)) := by
+      rw [mul_add, Real.exp_add]
+      ring
+
 /-- If evaluation has at most exponential growth on the logarithmic strip, the
 periodic amplitude extends holomorphically after multiplication by a monomial. -/
 theorem exists_holomorphic_logarithmicMonodromyAmplitude [DecidableEq ι]
@@ -133,31 +161,18 @@ theorem exists_holomorphic_logarithmicMonodromyAmplitude [DecidableEq ι]
         (monodromyTuplePower χ N d hcomm (logarithmicPeriodParameter w)) =
           coordinateMonomial m (coordinateExp w) • ev w := by
   obtain ⟨C, K, hC, hgrowth⟩ := hgrowth
-  obtain ⟨D, L, hD, hL, htuple⟩ := exists_norm_monodromyTuplePower_le χ N d hcomm
-  let τ : ℂ := 2 * Real.pi * Complex.I
-  let a := L / ‖τ‖
+  obtain ⟨D, a, hD, htuple⟩ := exists_norm_logarithmicMonodromyAmplitude_le ev χ N d hcomm
   let F := logarithmicMonodromyAmplitude ev χ N d hcomm
   have hperiod : ∀ w ∈ logarithmicDomain r, ∀ n : ι → ℤ, F (w + logarithmicPeriod n) = F w :=
     fun _ hw n => logarithmicMonodromyAmplitude_periodic hcomm hN htranslate hw n
   have hbound w (hw : w ∈ logarithmicDomain r) (him : ∀ i, |(w i).im| ≤ Real.pi) :
-      ‖F w‖ ≤ (C * D * Real.exp (a * Real.pi)) *
-        Real.exp ((K + a) * ∑ i, |(w i).re|) := by
-    let S := ∑ i, |(w i).re|
-    have ht : ‖monodromyTuplePower χ N d hcomm (-logarithmicPeriodParameter w)‖ ≤
-        D * Real.exp (a * (S + Real.pi)) := by
-      refine (htuple _).trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) hD)
-      rw [norm_neg, div_mul_eq_mul_div, mul_div_assoc]
-      exact mul_le_mul_of_nonneg_left (norm_logarithmicPeriodParameter_le w him) hL
-    have hcomp := (ev w).opNorm_comp_le
-      (monodromyTuplePower χ N d hcomm (-logarithmicPeriodParameter w))
-    refine (hcomp.trans (mul_le_mul (hgrowth w hw him) ht
-      (norm_nonneg _) (mul_nonneg hC (Real.exp_pos _).le))).trans_eq ?_
-    change (C * Real.exp (K * S)) * (D * Real.exp (a * (S + Real.pi))) =
-      C * D * Real.exp (a * Real.pi) * Real.exp ((K + a) * S)
-    rw [mul_add, add_mul, Real.exp_add, Real.exp_add]
+      ‖F w‖ ≤ C * D * Real.exp ((K + a) * ∑ i, |(w i).re|) := by
+    refine ((htuple w him).trans (mul_le_mul_of_nonneg_right (hgrowth w hw him)
+      (mul_nonneg hD (Real.exp_pos _).le))).trans_eq ?_
+    rw [add_mul, Real.exp_add]
     ring
   obtain ⟨m, Q, hQ, hQeq⟩ := exists_holomorphic_monomial_logarithmicDescent hr
-    (mul_nonneg (mul_nonneg hC hD) (Real.exp_pos _).le)
+    (mul_nonneg hC hD)
     (differentiableOn_logarithmicMonodromyAmplitude hcomm hev) hperiod hbound
   refine ⟨m, Q, hQ, fun w hw => ?_⟩
   rw [hQeq (mapsTo_coordinateExp r hw)]

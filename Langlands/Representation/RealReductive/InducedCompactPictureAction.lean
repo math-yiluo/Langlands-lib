@@ -132,16 +132,20 @@ private theorem integrable_inducedKernel_section [FiniteDimensional ℂ δ.Space
   change f (t x) • P.inducingRep δ ν (P.inducingSubgroupCoordinate x) = 0
   rw [h0, zero_smul]
 
-/-- In the compact picture, the tested orbit integral of a smooth induced vector is given by
-the compact kernel, with the same positive scalar as the forward Haar formula. -/
-theorem exists_pos_map_and_integral_inducedCompactPictureKernel [FiniteDimensional ℂ δ.Space]
+/-- The tested orbit integral in inducing coordinates, evaluated on a vector
+before taking the inner integral. -/
+theorem exists_pos_map_and_integral_inducingSliceVector
     (μ : Measure R.zeroGroup) [IsHaarMeasure μ] [IsHaarMeasure μL] [IsHaarMeasure μN] :
     ∃ c : ℝ≥0, 0 < c ∧
       μ = c • Measure.map P.inducingSliceCompactMul ((μL.prod μN).prod R.maximalCompactHaar) ∧
       ∀ (f : C_c(R.zeroGroup, ℂ)) (F : P.normalizedInductionSmooth δ ν) (k : R.maximalCompact),
         (∫ g : R.zeroGroup, f g • F.1 ((g : G)⁻¹ * k) ∂μ) =
-          (c : ℝ) • ∫ k', P.inducedCompactPictureKernel δ ν μL μN f (k, k') (F.1 k')
-            ∂R.maximalCompactHaar := by
+          (c : ℝ) • ∫ k', ∫ x : P.leviSlice × P.nilradicalSubgroup,
+            f ((R.maximalCompactZeroGroupEquiv k : R.zeroGroup) *
+              (P.inducingSliceHomeomorph x : R.zeroGroup) *
+              (R.maximalCompactZeroGroupEquiv k' : R.zeroGroup)⁻¹) •
+            P.inducingRep δ ν (P.inducingSubgroupCoordinate x) (F.1 k')
+              ∂(μL.prod μN) ∂R.maximalCompactHaar := by
   let := R.t2Space
   let := R.locallyCompactSpace_zeroGroup
   let := R.secondCountableTopology_zeroGroup
@@ -211,14 +215,29 @@ theorem exists_pos_map_and_integral_inducedCompactPictureKernel [FiniteDimension
     _ = (c : ℝ) • ∫ k', ∫ x, A (x, k'⁻¹) ∂m ∂dk := by
       rw [integral_inv_eq_self (fun k' => ∫ x, A (x, k') ∂m) dk]
     _ = _ := by
-      congr 1
-      apply integral_congr_ae
-      filter_upwards with k'
       simp_rw [hcov]
-      rw [P.inducedCompactPictureKernel_apply δ ν μL μN]
-      let ev := ContinuousLinearMap.apply ℂ δ.Space (F.1 k')
-      have hI := P.integrable_inducedKernel_section δ ν μL μN f k k'
-      exact ev.integral_comp_comm hI
+      rfl
+
+/-- In the compact picture, the tested orbit integral of a smooth induced vector is given by
+the compact kernel, with the same positive scalar as the forward Haar formula. -/
+theorem exists_pos_map_and_integral_inducedCompactPictureKernel [FiniteDimensional ℂ δ.Space]
+    (μ : Measure R.zeroGroup) [IsHaarMeasure μ] [IsHaarMeasure μL] [IsHaarMeasure μN] :
+    ∃ c : ℝ≥0, 0 < c ∧
+      μ = c • Measure.map P.inducingSliceCompactMul ((μL.prod μN).prod R.maximalCompactHaar) ∧
+      ∀ (f : C_c(R.zeroGroup, ℂ)) (F : P.normalizedInductionSmooth δ ν) (k : R.maximalCompact),
+        (∫ g : R.zeroGroup, f g • F.1 ((g : G)⁻¹ * k) ∂μ) =
+          (c : ℝ) • ∫ k', P.inducedCompactPictureKernel δ ν μL μN f (k, k') (F.1 k')
+            ∂R.maximalCompactHaar := by
+  obtain ⟨c, hc, hμ, h⟩ := P.exists_pos_map_and_integral_inducingSliceVector δ ν μL μN μ
+  refine ⟨c, hc, hμ, fun f F k => ?_⟩
+  rw [h f F k]
+  congr 1
+  apply integral_congr_ae
+  filter_upwards with k'
+  rw [P.inducedCompactPictureKernel_apply δ ν μL μN]
+  let ev := ContinuousLinearMap.apply ℂ δ.Space (F.1 k')
+  have hI := P.integrable_inducedKernel_section δ ν μL μN f k k'
+  exact ev.integral_comp_comm hI
 
 /-- In the compact picture, the tested orbit integral is the compact kernel integral
 multiplied by a positive Haar scalar. -/

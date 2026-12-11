@@ -1,0 +1,5 @@
+# The unshifted Cartan projection in ordered PBW coordinates
+
+For a sorted weight basis, `cartanLieProjection` is the linear map to the Cartan subalgebra that fixes the Cartan and kills the nonzero root spaces. `cartanPBWProjection` extends this construction linearly from ordered Poincaré–Birkhoff–Witt monomials in the enveloping algebra to Cartan polynomials in the symmetric algebra. A monomial in Cartan letters maps to their commutative product. Any monomial containing a root letter maps to zero.
+
+For an element commuting with the Cartan, every monomial in its PBW support has total real weight zero. If any letter has strictly negative real weight, some letter has strictly positive real weight. The mirror Verma projection kills monomials with a positive letter and evaluates Cartan monomials at the parameter. Checking these two cases on the PBW support gives `sub_eval_cartanPBWProjection_mem_vermaIdeal`. Thus evaluation of the Cartan polynomial gives the scalar congruence of the original element modulo the mirror Verma right ideal.

@@ -1,0 +1,3 @@
+# The trace maximum on a compact orbit of a split vector
+
+For two split vectors in the same closed chamber of a minimal parabolic pair, the trace pairing attains its maximum over the compact orbit at the original vectors. For open-chamber vectors, the first and second variations put a maximizer in the closed chamber. Its conjugator preserves the zero and positive root subspaces, so it normalizes the parabolic and centralizes the split subspace by the inner-type centralizer theorem. Adding positive multiples of the regular element and passing to the limit gives the estimate on the walls. This supplies the trace estimate for the split-coordinate monotonicity used in Wallach, *Real Reductive Groups I* (1988), §3.A.2, printed pp. 104–106.

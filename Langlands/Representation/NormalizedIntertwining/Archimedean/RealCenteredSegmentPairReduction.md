@@ -1,0 +1,7 @@
+# Real centered segment pairs with a rank-two discrete series
+
+`RealRankTwoCenteredSegmentPairReverseSwap` asks for a surjective intertwiner from the swapped induction of two real centered segment quotients onto their original induction. The shifted endpoints are unseparated and at least one of the two inducing discrete-series blocks has rank two.
+
+A real discrete-series block has a singleton Langlands parameter. Its rank is therefore the rank of the parameter entry, which is one for a real character and two for an induced complex character. If both blocks have rank one, the normalized character-segment swap is regular and bijective at unseparated endpoints by `centeredCharacterSegmentSwapIsomorphism`. The inverse of its value supplies the required surjection. The rank-two premise supplies the reverse swap in the other cases.
+
+The length induction for centered pairs turns these swaps into ordinary surjections from the decreasing fine inductions. The quotient reduction gives the real endpoint irreducibility criterion, which gives the real point assertions through `discreteSeriesPointEndpointReduction`. Together with `complexDiscreteSeriesSegmentDiagramAtPoint`, this proves `RealCenteredSegmentPairReductionStatement`. The mathematical inputs are the real character case of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, Annales scientifiques de l’École Normale Supérieure 22 (1989), §I.7, printed pp. 625–626, and the reductions for Lemma I.8 (ii), printed pp. 634–638.

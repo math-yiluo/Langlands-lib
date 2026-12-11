@@ -1,0 +1,5 @@
+# Holomorphy on the half-plane of convergence
+
+`kpGaussUnnormalizedDirichletSeriesNormTwist` is the Gauss coefficient sum in `kpGaussDirichletSeriesNormTwist`, before multiplication by the finite Hecke factor. For a character of absolute exponent \(\sigma\), both sums are holomorphic at every point \(s\) with \(\sigma+\operatorname{Re}s>3/2\).
+
+The proof uses absolute convergence from §II.3 of Kazhdan and Patterson's *Metaplectic forms*, together with the exponential expression for the norm twist. The absolute value of a modulus is the norm of its integral divisor outside \(S\) and is at least one. For each point \(s\) in the convergence half-plane, choose a real \(r<\operatorname{Re}s\) with \(\sigma+r>3/2\). The summand norms at \(r\) dominate those on \(\operatorname{Re}z>r\). Absolute convergence at \(r\) and the uniform limit theorem for complex differentiable functions give holomorphy of the sum near \(s\). The finite Hecke factor is holomorphic there, so multiplying by it gives the normalized result.

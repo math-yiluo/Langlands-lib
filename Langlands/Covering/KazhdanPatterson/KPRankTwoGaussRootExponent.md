@@ -1,0 +1,5 @@
+# The real exponent of the Gauss root character
+
+In the normalization of §II.3 of Kazhdan and Patterson's *Metaplectic forms*, \(|\varphi(a)|=|a|^{-\sigma}\). Principality of the \(S\)-integers allows an arbitrary idele to be moved by a principal idele to one with unit components away from \(S\). Those components contribute one to the idele norm. On the other components the \(n\)-th power map changes the norm to its \(n\)-th power, so the Hecke extension has absolute value \(|\cdot|^{-n\sigma}\) on all ideles.
+
+The corresponding root character is the inverse extension times \(|\cdot|^{-n}\), hence has real exponent \(n(\sigma-1)\). Comparing its absolute value on an idele whose norm differs from one with the absolute value from the inducing exponents gives \(l_0-l_1=\sigma-1\). After a parameter shift \(\nu\), the difference is \(\sigma+\operatorname{Re}(\nu_0-\nu_1)-1\). This places the region where \(\sigma+\operatorname{Re}(\nu_0-\nu_1)>1\) in the positive chamber of Corollary II.2.4.

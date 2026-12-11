@@ -68,6 +68,35 @@ theorem rationalNormMultiplierMap_cofiniteHermitianTwistPointsEquiv
 
 set_option backward.isDefEq.respectTransparency false in
 set_option backward.isDefEq.respectTransparency.types false in
+/-- An order-preserving intertwiner preserves the completed order level-one condition. -/
+theorem cofiniteHermitianTwistPointsEquiv_mem_order_one
+    (σ : AlgebraInvolution ℚ B) (hσ : σ.IsSecondKind)
+    (a : Bˣ) (ha : σ (a : B) = a) (v : V)
+    (he : ∀ x, σ.cofiniteHermitianTwistIntertwiner hσ a ha v
+        ((σ.hermitianTwist a ha).baseChange (K v) x) =
+      σ.baseChange (K v) (σ.cofiniteHermitianTwistIntertwiner hσ a ha v x))
+    (Λ : Subring B) (hΛ : ∀ x, σ.cofiniteHermitianTwistIntertwiner hσ a ha v x ∈
+        localCompletedOrder Λ v ↔ x ∈ localCompletedOrder Λ v)
+    (g : (σ.hermitianTwist a ha).Points (K v)) :
+    σ.cofiniteHermitianTwistPointsEquiv hσ a ha v he g ∈
+        (σ.baseChange (K v)).orderCongruenceSubgroup (localCompletedOrder Λ v) 1 ↔
+      g ∈ ((σ.hermitianTwist a ha).baseChange (K v)).orderCongruenceSubgroup
+        (localCompletedOrder Λ v) 1 := by
+  let e := σ.cofiniteHermitianTwistIntertwiner hσ a ha v
+  let τ := σ.hermitianTwist a ha
+  let E := σ.cofiniteHermitianTwistPointsEquiv hσ a ha v he
+  have hsub (x : τ.Points (K v)) :
+      ((σ.baseChange (K v)).underlyingUnit (E x) : Bv v) - 1 =
+        e (((τ.baseChange (K v)).underlyingUnit x : Bv v) - 1) := by
+    rw [_root_.map_sub, _root_.map_one]
+    rfl
+  change E g ∈ _ ↔ g ∈ _
+  rw [mem_orderCongruenceSubgroup, mem_orderCongruenceSubgroup, ← _root_.map_inv E g, hsub, hsub]
+  simp only [Nat.cast_one, one_smul, SetLike.mem_coe]
+  exact and_congr (hΛ _) (hΛ _)
+
+set_option backward.isDefEq.respectTransparency false in
+set_option backward.isDefEq.respectTransparency.types false in
 /-- The norm-multiplier images of the two completed order level-one subgroups
 agree at almost every finite place. -/
 theorem eventually_rationalNormMultiplierMap_image_localCompletedOrder_one
@@ -81,22 +110,13 @@ theorem eventually_rationalNormMultiplierMap_image_localCompletedOrder_one
         (((σ.hermitianTwist a ha).baseChange (K v)).orderCongruenceSubgroup
           (localCompletedOrder Λ v) 1 : Set _) := by
   filter_upwards [σ.cofiniteHermitianTwistIntertwiner_eventually hσ a ha Λ hfg hspan] with v hv
-  let e := σ.cofiniteHermitianTwistIntertwiner hσ a ha v
   let τ := σ.hermitianTwist a ha
   let E := σ.cofiniteHermitianTwistPointsEquiv hσ a ha v hv.1
   let O := localCompletedOrder Λ v
-  have hsub (g : τ.Points (K v)) :
-      ((σ.baseChange (K v)).underlyingUnit (E g) : Bv v) - 1 =
-        e (((τ.baseChange (K v)).underlyingUnit g : Bv v) - 1) := by
-    rw [_root_.map_sub, _root_.map_one]
-    rfl
   have hmem (g : τ.Points (K v)) :
       E g ∈ (σ.baseChange (K v)).orderCongruenceSubgroup O 1 ↔
-        g ∈ (τ.baseChange (K v)).orderCongruenceSubgroup O 1 := by
-    rw [mem_orderCongruenceSubgroup, mem_orderCongruenceSubgroup, ← _root_.map_inv E g,
-      hsub, hsub]
-    simp only [Nat.cast_one, one_smul, SetLike.mem_coe]
-    exact and_congr (hv.2 _) (hv.2 _)
+        g ∈ (τ.baseChange (K v)).orderCongruenceSubgroup O 1 :=
+    σ.cofiniteHermitianTwistPointsEquiv_mem_order_one hσ a ha v hv.1 Λ hv.2 g
   have hnorm (g : τ.Points (K v)) :
       σ.rationalNormMultiplierMap hσ (K v) (E g) =
         σ.rationalTwistNormMultiplierMap hσ (K v) a ha g :=

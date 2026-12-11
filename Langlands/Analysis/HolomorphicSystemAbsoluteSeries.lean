@@ -86,12 +86,12 @@ local instance absoluteSeriesSolutionAddCommGroup
     AddCommGroup (logarithmicSystemSolutionSpace A r) :=
   Submodule.addCommGroup _
 
-/-- A solution of a bounded periodic logarithmic system has an absolutely summable
-exponential-polynomial series on the logarithmic half-planes. -/
-theorem hasAbsoluteLogarithmicSeries_of_solution
-    (A : ι → (ι → ℂ) → E →L[ℂ] E) {r : ι → ℝ} (hr : ∀ i, r i ≤ 0) {M : ℝ} (hM : 0 ≤ M)
+private theorem hasAbsoluteLogarithmicSeries_of_jointBlocks
+    (A : ι → (ι → ℂ) → E →L[ℂ] E) {r : ι → ℝ}
     (hA : ∀ i, ContinuousOn (A i) (puncturedPolydisc r))
-    (hb : ∀ z ∈ puncturedPolydisc r, ∀ i, ‖A i z‖ ≤ M)
+    (hform : ∀ (χ : ι → ℂ), logarithmicSystemJointBlock A r χ ≠ ⊥ →
+      ∀ f : logarithmicSystemJointBlock A r χ,
+        HasLogarithmicMonodromyNormalForm r χ (f.val : logarithmicDomain r → E))
     (F : logarithmicSystemSolutionSpace A r) :
     HasAbsoluteLogarithmicSeries r (F : logarithmicDomain r → E) := by
   classical
@@ -109,8 +109,7 @@ theorem hasAbsoluteLogarithmicSeries_of_solution
       intro hz
       apply Finsupp.mem_support_iff.mp χ.property
       simpa only [hz, Submodule.mem_bot] using hf χ
-    obtain ⟨μ, hμ⟩ := (hasLogarithmicMonodromyNormalForm_of_mem_jointBlock (A := A) (χ := χ.val)
-      hr hM hA hb hne ⟨f χ, hf χ⟩).exists_exponentialPolynomialForm
+    obtain ⟨μ, hμ⟩ := (hform χ hne ⟨f χ, hf χ⟩).exists_exponentialPolynomialForm
     exact ⟨μ, hμ.exists_absoluteSeries⟩
   choose μ d c h using hblock
   refine ⟨f.support, μ, d, c, fun w hw => ?_⟩
@@ -132,5 +131,26 @@ theorem hasAbsoluteLogarithmicSeries_of_solution
   change HasSum term (ev F)
   rw [← heq]
   exact hsum
+
+/-- A solution of a bounded periodic logarithmic system has an absolutely summable
+exponential-polynomial series on the logarithmic half-planes. -/
+theorem hasAbsoluteLogarithmicSeries_of_solution
+    (A : ι → (ι → ℂ) → E →L[ℂ] E) {r : ι → ℝ} (hr : ∀ i, r i ≤ 0) {M : ℝ} (hM : 0 ≤ M)
+    (hA : ∀ i, ContinuousOn (A i) (puncturedPolydisc r))
+    (hb : ∀ z ∈ puncturedPolydisc r, ∀ i, ‖A i z‖ ≤ M)
+    (F : logarithmicSystemSolutionSpace A r) :
+    HasAbsoluteLogarithmicSeries r (F : logarithmicDomain r → E) :=
+  hasAbsoluteLogarithmicSeries_of_jointBlocks A hA
+    (fun _ hχ f => hasLogarithmicMonodromyNormalForm_of_mem_jointBlock hr hM hA hb hχ f) F
+
+/-- Coefficients continuous on the full polydisc give an absolutely summable
+exponential-polynomial series on the entire logarithmic domain. -/
+theorem hasAbsoluteLogarithmicSeries_on_polydisc_of_solution
+    (A : ι → (ι → ℂ) → E →L[ℂ] E) {r : ι → ℝ} (hr : ∀ i, r i ≤ 0)
+    (hA : ∀ i, ContinuousOn (A i) (logarithmicPolydisc r))
+    (F : logarithmicSystemSolutionSpace A r) :
+    HasAbsoluteLogarithmicSeries r (F : logarithmicDomain r → E) :=
+  hasAbsoluteLogarithmicSeries_of_jointBlocks A (fun i => (hA i).mono fun _ hz j => (hz j).2)
+    (fun _ hχ f => hasLogarithmicMonodromyNormalForm_of_mem_jointBlock_on_polydisc hr hA hχ f) F
 
 end Langlands.Analysis

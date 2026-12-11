@@ -21,3 +21,5 @@ weighted terms have finite support.
 and the reference covolume factorization. It takes as input the
 identification of the cardinality with the relative Hasse multiplicity
 at a stably conjugate reference.
+
+`HarrisKottwitzRegularAdelicRegrouping` gives the regrouping with rational lifts and the relative Hasse multiplicity as explicit inputs.

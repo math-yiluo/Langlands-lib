@@ -1,5 +1,5 @@
 import Langlands.Analysis.HolomorphicSystemBlocks
-import Langlands.Analysis.HolomorphicSystemEvaluation
+import Langlands.Analysis.HolomorphicSystemFullPolydisc
 
 /-! # The holomorphic normal form on a joint monodromy block -/
 
@@ -34,12 +34,11 @@ local instance solutionAddCommGroup : AddCommGroup (logarithmicSystemSolutionSpa
 local instance blockAddCommGroup : AddCommGroup (logarithmicSystemJointBlock A r χ) :=
   Submodule.addCommGroup _
 
-/-- On each nonzero block the regular-singular growth estimate makes a monomial
-multiple of its monodromy amplitude holomorphic on the polydisc. -/
-theorem hasLogarithmicMonodromyNormalForm_of_mem_jointBlock
-    [FiniteDimensional ℂ E] (hr : ∀ i, r i ≤ 0) {M : ℝ} (hM : 0 ≤ M)
+private theorem hasLogarithmicMonodromyNormalForm_of_mem_jointBlock_of_growth
+    [FiniteDimensional ℂ E] (hr : ∀ i, r i ≤ 0)
     (hA : ∀ i, ContinuousOn (A i) (puncturedPolydisc r))
-    (hbound : ∀ z ∈ puncturedPolydisc r, ∀ i, ‖A i z‖ ≤ M)
+    (hgrowth : ∀ (n : ℕ) (φ : (Fin n → ℂ) →ₗ[ℂ] logarithmicSystemSolutionSpace A r),
+      HasUniformLogarithmicGrowthRate r (restrictedSystemEvaluation φ))
     (hχ : logarithmicSystemJointBlock A r χ ≠ ⊥) (f : logarithmicSystemJointBlock A r χ) :
     HasLogarithmicMonodromyNormalForm r χ (f.val : logarithmicDomain r → E) := by
   let : FiniteDimensional ℂ (logarithmicSystemSolutionSpace A r) :=
@@ -74,13 +73,37 @@ theorem hasLogarithmicMonodromyNormalForm_of_mem_jointBlock
       (↑(φ (b (logarithmicSystemBlockPeriod A r χ i (b.symm v)))) : logarithmicDomain r → E) ⟨w, hw⟩
     simp only [φ, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
     rfl
-  obtain ⟨m, Q, hQ, hQeq⟩ := exists_holomorphic_logarithmicMonodromyAmplitude hr hcomm hd
+  obtain ⟨m, Q, hQ, hQeq⟩ :=
+    exists_holomorphic_logarithmicMonodromyAmplitude_of_uniformGrowth hr hcomm hd
     (differentiableOn_restrictedSystemEvaluation φ) htranslate
-    (hasLogarithmicExponentialGrowth_restrictedSystemEvaluation hM hbound φ)
+    (hgrowth n φ)
   refine ⟨n, m, d, N, hcomm, b f, Q, hd, hQ, fun w hw => ?_⟩
   have h := DFunLike.congr_fun (hQeq w hw) (b f)
   simpa only [ContinuousLinearMap.comp_apply, smul_apply, Submodule.subtype_apply,
     restrictedSystemEvaluation_apply φ hw, φ, LinearMap.comp_apply, LinearEquiv.coe_coe,
     LinearEquiv.symm_apply_apply] using h
+
+/-- Bounded coefficients on the punctured polydisc give the holomorphic
+normal form on each nonzero joint block. -/
+theorem hasLogarithmicMonodromyNormalForm_of_mem_jointBlock
+    [FiniteDimensional ℂ E] (hr : ∀ i, r i ≤ 0) {M : ℝ} (hM : 0 ≤ M)
+    (hA : ∀ i, ContinuousOn (A i) (puncturedPolydisc r))
+    (hbound : ∀ z ∈ puncturedPolydisc r, ∀ i, ‖A i z‖ ≤ M)
+    (hχ : logarithmicSystemJointBlock A r χ ≠ ⊥) (f : logarithmicSystemJointBlock A r χ) :
+    HasLogarithmicMonodromyNormalForm r χ (f.val : logarithmicDomain r → E) := by
+  refine hasLogarithmicMonodromyNormalForm_of_mem_jointBlock_of_growth hr hA (fun _ φ => ?_) hχ f
+  obtain ⟨C, K, hC, hbound⟩ := hasLogarithmicExponentialGrowth_restrictedSystemEvaluation hM hbound φ
+  exact ⟨K, fun _ hs => ⟨C, hC, fun w hw => hbound w (fun i => (hw i).trans (hs i))⟩⟩
+
+/-- Continuity of the coefficients on the full polydisc suffices for the
+holomorphic normal form. The growth estimate uses strictly smaller polydiscs. -/
+theorem hasLogarithmicMonodromyNormalForm_of_mem_jointBlock_on_polydisc
+    [FiniteDimensional ℂ E] (hr : ∀ i, r i ≤ 0)
+    (hA : ∀ i, ContinuousOn (A i) (logarithmicPolydisc r))
+    (hχ : logarithmicSystemJointBlock A r χ ≠ ⊥) (f : logarithmicSystemJointBlock A r χ) :
+    HasLogarithmicMonodromyNormalForm r χ (f.val : logarithmicDomain r → E) :=
+  hasLogarithmicMonodromyNormalForm_of_mem_jointBlock_of_growth hr
+    (fun i => (hA i).mono fun _ hz j => (hz j).2)
+    (fun _ φ => hasUniformLogarithmicGrowthRate_restrictedSystemEvaluation hr hA φ) hχ f
 
 end Langlands.Analysis

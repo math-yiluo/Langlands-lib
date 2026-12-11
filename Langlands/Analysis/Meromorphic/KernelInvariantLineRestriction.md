@@ -1,0 +1,7 @@
+# Restriction and local pole bounds for kernel-invariant meromorphic functions
+
+Let \(f\) be meromorphic in several complex variables with dense open holomorphy domain \(D\), and let \(\ell\) be a linear form. Suppose that for each translation in \(\ker\ell\), \(f\) and its translate agree on a nonempty open patch wherever both are holomorphic. The meromorphic identity theorem extends the equality to their common holomorphy domain. The local clearing theorem for kernel-invariant functions then gives a meromorphic restriction of the regularization to any line \(z\mapsto zv\) with \(\ell(v)\ne 0\).
+
+`normalFormLineRestriction` takes the one-variable meromorphic normal form of this restriction. If a local holomorphic function agrees with \(f\) on the part of its neighborhood in \(D\), it supplies clearing data with denominator \(1\), so its restriction is the analytic germ of the normal form at the line point. This applies even when the point lies outside \(D\).
+
+If a continuous multiple \(qf\) is bounded near a line point on \(D\), continuity on the regular domain and density transfer the bound to the regularization. The regularization takes value zero outside that domain. The product with \(q\) on the punctured line therefore has nonnegative order, since a negative meromorphic order would force its norm to tend to infinity. For \(q(x)=\ell(x-z_0v)\), the restriction of \(q\) has order one at \(z_0\) and the restriction of \(f\) has at most a simple pole there.

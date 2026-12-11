@@ -1,0 +1,5 @@
+# Discrete-series parameter existence on a full norm-one slice
+
+Let the norm-one subgroup of a connected inner-type group be the whole group. `fullSliceHilbertExtension` pulls back a representation of the norm-one subtype along the inverse inclusion. Its restriction recovers the original representation on the same Hilbert space.
+
+The regular-parameter existence clause of `DiscreteSeriesParametrizationStatement` applies to the restricted Cartan and parameter, with the Haar measure carried to the norm-one subtype by the inverse of `fullSliceEquiv`. The resulting representation extends to the original group. The restriction lemmas carry irreducibility, unitarity, square-integrability of the \(K\)-finite coefficients and the regular character trace identity across the inclusions. `FullSliceDiscreteSeriesCharacterFormula` transports the resulting character formula for the restricted parameter to the ambient one. This proves regular-parameter existence on the full slice given discrete-series parametrization on the norm-one subgroup.

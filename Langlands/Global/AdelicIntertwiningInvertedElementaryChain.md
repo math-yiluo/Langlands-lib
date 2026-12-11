@@ -23,6 +23,13 @@ compare its use in `intertwiningRootFactorization_of_inputs`). Combined with it,
 the form in which Bernstein–Lapid §8.6 locate the singularities of `M(w, λ)`: on hyperplanes
 `⟨λ, β^∨⟩ = c` with `β ∈ Φ_P` and `wβ < 0`.
 
+`IntertwiningInvertedElementaryChainGeometryStatement` extracts the geometric
+data used by both the linear and covering operators. It records the
+one-simple-root Levi containing each step representative, the transport of
+the inverted root forms, and the rational source-Levi element relating the
+given representative to the last partial composite. The linear chain applies
+parameter-shift invariance and change of representative to these data.
+
 ## Sources
 
 - J. Bernstein and E. Lapid, *On the meromorphic continuation of Eisenstein series*, J. Amer.

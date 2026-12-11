@@ -1,0 +1,9 @@
+# The trace at a represented Harris fixed point
+
+Let a geometric fixed point of a tame Hecke correspondence be represented by an integral tuple equipped with its virtual Frobenius isomorphism. Choose an away frame whose orbit is the level of the representative. The module identifies the normalized local trace with the trace of the coefficient representation at virtual Frobenius in that frame.
+
+`PointCountHeckeCoefficients.fixedPointLatticeEvaluationIso` uses the first-leg lifts of the representative in the chosen frame. Their compatibility with transitions gives an isomorphism from the local section diagram to the diagram of positive-power reductions of the coefficient lattice. `fixedPointLatticeEvaluationIso_hom_app` compares its components with the point-lift evaluations used to compute the local operators.
+
+`PointCountHeckeCoefficients.exists_fixedPointTrace_eq` uses the single deck element `u` of the coarse compact open that gives the Frobenius deck relation at every stage. For Hecke transporter `g`, the ordinary away action of virtual Frobenius in the frame is right multiplication by `((g * u.1)⁻¹).unop`. This follows by precomposing the frame equation with right multiplication by the inverse of `g.unop`. Each evaluated operator is the reduction of the lattice endomorphism for `g * u.1` scaled by the Hecke transport scalar. Completeness of the lattice identifies the trace on the inverse limit with the trace of the scalar-extended endomorphism. Linearity of trace and nonvanishing of the scalar give the normalized formula.
+
+The local trace calculation is the coefficient part of Kottwitz's fixed-point argument in *Points on Some Shimura Varieties over Finite Fields*, JAMS 5 (1992), §16, pp. 429–430 and 433–434. The frame equation and the positive-power reduction diagram express this calculation for the integral Harris tower.

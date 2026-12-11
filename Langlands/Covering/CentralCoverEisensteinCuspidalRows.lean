@@ -1,5 +1,6 @@
 import Langlands.Covering.CentralCoverWeightedCuspidalValues
 import Langlands.Covering.CentralCoverEisensteinCompactCutoffs
+import Langlands.Covering.CentralCoverIntertwiningRangeTransport
 import Langlands.Global.AdelicEisensteinFamilyStandardSource
 import Langlands.Global.AdelicEisensteinStandardizationReduction
 import Langlands.Global.FinitePlaceIwasawaProof
@@ -49,7 +50,9 @@ local notation "value[" R "," L "]" => UniformGrowthFrechetSpace.toFun hG hcalc 
 local notation "Ki" => K.comap (ContinuousMonoidHom.toMonoidHom (ofInfinite F G))
 
 omit [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] [TopologicalSpace E] [IsTopologicalGroup E] in
-private theorem coverEisensteinSeries_restrict_range {P' : GroupScheme (Spec (CommRingCat.of F))}
+/-- Aligned parabolic presentations give the same covering Eisenstein series after
+restricting the parameter. -/
+theorem coverEisensteinSeries_restrict_range {P' : GroupScheme (Spec (CommRingCat.of F))}
     [IsAffine P'.X.left] {p' : P' ⟶ G} [IsClosedImmersion p'.hom.hom.left]
     (hK' : IsIwasawaCompact p' K) (f : P' ⟶ P) (hf : f ≫ p = p')
     (hrange : SubgroupFunctor.range p' = SubgroupFunctor.range p) (lam : PI) :
@@ -57,11 +60,7 @@ private theorem coverEisensteinSeries_restrict_range {P' : GroupScheme (Spec (Co
   have hRat : parabolicRationalSubgroup F p = parabolicRationalSubgroup F p' := by
     unfold parabolicRationalSubgroup
     rw [← rationalImage_eq_map, ← rationalImage_eq_map, rationalImage_eq_of_range_eq _ _ hrange]
-  have hTwist : parameterTwist hK π φ lam = parameterTwist hK' π φ (parameterRestrict f lam) := by
-    funext y
-    have h := congrFun (hK.parameterTwist_restrict_of_comp_eq hK' f hf (fun _ => 1) lam) (π y)
-    simp only [AdelicGroupPoints.IsIwasawaCompact.parameterTwist, one_mul] at h
-    exact congrArg (fun z => φ y * z) h
+  have hTwist := coverParameterTwist_restrict_of_comp_eq hK hK' π f hf φ lam
   let series (H : Subgroup (rationalSubgroup F G)) (tw : E → ℂ) (y : E) :=
     ∑' x : LeftCosetSpace H, tw (σ (Quotient.out x) * y)
   change series (parabolicRationalSubgroup F p) (parameterTwist hK π φ lam) =

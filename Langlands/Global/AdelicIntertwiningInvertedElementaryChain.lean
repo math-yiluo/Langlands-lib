@@ -237,10 +237,61 @@ def IntertwiningInvertedElementaryChainStatement : Prop :=
               (hK I).intertwiningOperator (hK _) (fam.iU I) (fam.l I) (fam.iU _)
                 (C (Fin.last m)) (πs (Fin.last m)) (W (Fin.last m)) ψ mu g
 
-/-- **Decomposition into elementary symmetries with inverted step roots** (Bernstein–Lapid §8.6;
-Mœglin–Waldspurger I.1.8, II.1.6). -/
-theorem intertwiningInvertedElementaryChain : IntertwiningInvertedElementaryChainStatement.{u} := by
-  intro F _ _ G _ _ _ fam _ _ _ K hK I I' n c π _ hw hπ
+/-- The geometric data of an inverted elementary chain. Each step belongs to
+the Levi obtained by adding one simple root to its source. Its root form pulls
+back along the partial Weyl conjugation to the direction of a source root
+inverted by `n`. The last partial representative is `n` times a rational
+point of the original source Levi. -/
+def IntertwiningInvertedElementaryChainGeometryStatement : Prop :=
+  ∀ (F : Type u) [Field F] [NumberField F] (G : GroupScheme (Spec (CommRingCat.of F)))
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    (fam : StandardParabolicFamily F G) [Fintype (relativeWeylGroup fam.i)]
+    [∀ J, IsClosedImmersion (fam.p J).hom.hom.left]
+    [∀ J, Mono (CommGroupScheme.groupHom (fam.f J)).hom.hom.left]
+    (I I' : StandardIndex F G fam.i fam.ν)
+    (n : normalizerPoints fam.i) (c : fam.M I' ⟶ fam.M I),
+    IsWeylConjugation (fam.p I) (fam.l I) (fam.p I') (fam.l I') n.val c →
+    ∃ (m : ℕ) (J : Fin m → StandardIndex F G fam.i fam.ν)
+      (ws : Fin m → (Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X))
+      (cs : ∀ t : Fin m,
+        fam.M ((Fin.cons I J : Fin (m + 1) → StandardIndex F G fam.i fam.ν) t.succ) ⟶
+          fam.M ((Fin.cons I J : Fin (m + 1) → StandardIndex F G fam.i fam.ν) t.castSucc))
+      (W : Fin (m + 1) → (Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X))
+      (C : ∀ t : Fin (m + 1), fam.M ((Fin.cons I J : Fin (m + 1) → StandardIndex F G fam.i fam.ν) t)
+        ⟶ fam.M I)
+      (proj : ∀ t : Fin (m + 1),
+        fam.P ((Fin.cons I J : Fin (m + 1) → StandardIndex F G fam.i fam.ν) t) ⟶
+          fam.M ((Fin.cons I J : Fin (m + 1) → StandardIndex F G fam.i fam.ν) t)),
+      let L : Fin (m + 1) → StandardIndex F G fam.i fam.ν := Fin.cons I J
+      L (Fin.last m) = I' ∧ W 0 = 1 ∧ C 0 = 𝟙 (fam.M I) ∧
+      (∀ t : Fin m, W t.succ = ws t * W t.castSucc ∧ C t.succ = cs t ≫ C t.castSucc) ∧
+      (∀ t, fam.l (L t) ≫ proj t = 𝟙 _) ∧
+      (∀ t, IsIso (subgroupMultiplication (fam.l (L t)) (fam.iU (L t)))) ∧
+      (∀ t : Fin m, IsWeylConjugation
+        (fam.p (L t.castSucc)) (fam.l (L t.castSucc))
+        (fam.p (L t.succ)) (fam.l (L t.succ)) (ws t) (cs t)) ∧
+      (∀ t : Fin m,
+        ∃ (a : characterLattice fam.T) (S : StandardIndex F G fam.i fam.ν),
+        a ∈ simpleRelativeRoots fam.i fam.ν ∧ a ∉ (L t.castSucc).val ∧
+        S.val = insert a (L t.castSucc).val ∧ (L t.succ).val ⊆ S.val ∧
+        ws t ∈ standardLeviPoints fam.i fam.ν S.val ∧
+        ∃ β ∈ fam.invertedRoots I n,
+          ∀ nu : ComplexCharacterParameter F (fam.P I),
+            (fam.rootPresentation I).rootFunctional
+              (fam.isCompatible I).splitComponent.isCentralSplitTorus.1.1
+              fam.maximalSplit.isSplitSubtorus.1 β nu = 0 →
+            (fam.rootPresentation (L t.castSucc)).rootFunctional
+              (fam.isCompatible (L t.castSucc)).splitComponent.isCentralSplitTorus.1.1
+              fam.maximalSplit.isSplitSubtorus.1 (fam.f (L t.castSucc) ≫ a)
+              (weylParameter (fam.l I) (C t.castSucc) (proj t.castSucc) nu) = 0) ∧
+      ∃ z : Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ (fam.M I).X,
+        W (Fin.last m) = n.val * (z ≫ (fam.l I ≫ fam.p I).hom.hom)
+
+/-- **Geometric decomposition into elementary symmetries with inverted step
+roots** (Bernstein–Lapid §8.6, Mœglin–Waldspurger I.1.8, II.1.6). -/
+theorem intertwiningInvertedElementaryChainGeometry :
+    IntertwiningInvertedElementaryChainGeometryStatement.{u} := by
+  intro F _ _ G _ _ _ fam _ _ _ I I' n c hw
   classical
   -- The Coxeter system of the relative Weyl group.
   obtain ⟨-, hfinB, CM, cs, h⟩ := relativeWeylCoxeter F G fam.connectedReductive fam.T fam.i
@@ -387,7 +438,7 @@ theorem intertwiningInvertedElementaryChain : IntertwiningInvertedElementaryChai
   -- Assembly.
   refine ⟨m, J, fun t => (ns t).val, cst, fun t => (Wn t).val, C,
     fun t => πr ((Fin.cons I J : Fin (m + 1) → StandardIndex F G fam.i fam.ν) t), hlastI, rfl,
-    rfl, fun t => ⟨rfl, rfl⟩, fun t => hπr _, fun t => hmult _, hcst, fun t => ?_, ?_⟩
+    rfl, fun t => ⟨rfl, rfl⟩, fun t => hπr _, fun t => hmult _, hcst, fun t => ?_, ⟨z, hWz⟩⟩
   · have ha := (as t).property
     have haK : (as t).val ∉
         ((Fin.cons I J : Fin (m + 1) → StandardIndex F G fam.i fam.ν) t.castSucc).val := by
@@ -403,9 +454,7 @@ theorem intertwiningInvertedElementaryChain : IntertwiningInvertedElementaryChai
         S.val := by
       rw [hval]
       exact (rootSet_subset_iff fam.i fam.ν _ _).mpr (hstep t).1.2.1
-    refine ⟨_, fam.restrict_simple_mem_unipotentRoots ha haK, ⟨0, fun mu nu _ _ hnu ψ g =>
-      fam.intertwiningOperator_add_of_rootFunctional_eq_zero hK ha hS hL'S (hns t) (hcst t)
-        (hπr _) ψ mu nu hnu g⟩, ?_⟩
+    refine ⟨(as t).val, S, ha, haK, hS, hL'S, hns t, ?_⟩
     -- The step root pulls back to a root inverted by `n`.
     have hmk : (QuotientGroup.mk ⟨(Wn t.castSucc).val, (Wn t.castSucc).property⟩ :
         relativeWeylGroup fam.i) = xs t.castSucc := hWnmk t.castSucc
@@ -431,7 +480,30 @@ theorem intertwiningInvertedElementaryChain : IntertwiningInvertedElementaryChai
       omega
     exact fam.exists_invertedRoot_weylParameter n (Wn t.castSucc).property (hWC t.castSucc)
       (hπr _) (hmaps t.castSucc) ha haK hustab hpos hinv
-  · exact ⟨0, fun mu _ ψ hψ g => fam.intertwiningOperator_eq_of_eq_mul_levi hK hlastI.symm hw
-      (hWC (Fin.last m)) hπ (hπr _) z hWz ψ hψ mu g⟩
+
+/-- **Decomposition into elementary symmetries with inverted step roots** (Bernstein–Lapid §8.6,
+Mœglin–Waldspurger I.1.8, II.1.6). -/
+theorem intertwiningInvertedElementaryChain : IntertwiningInvertedElementaryChainStatement.{u} := by
+  intro F _ _ G _ _ _ fam _ _ _ K hK I I' n c proj _ hw hproj
+  obtain ⟨m, J, ws, cs, W, C, projs, hlast, hW0, hC0, hrec, hret, hmuls, hws, hsteps, z, hz⟩ :=
+    intertwiningInvertedElementaryChainGeometry F G fam I I' n c hw
+  let L : Fin (m + 1) → StandardIndex F G fam.i fam.ν := Fin.cons I J
+  have hWC (t : Fin (m + 1)) : IsWeylConjugation (fam.p I) (fam.l I)
+      (fam.p (L t)) (fam.l (L t)) (W t) (C t) := by
+    induction t using Fin.induction with
+    | zero =>
+      rw [hW0, hC0]
+      exact isWeylConjugation_one_id
+    | succ t ih =>
+      rw [(hrec t).1, (hrec t).2]
+      exact ih.comp (hws t)
+  refine ⟨m, J, ws, cs, W, C, projs, hlast, hW0, hC0, hrec, hret, hmuls, hws, ?_, ?_⟩
+  · intro t
+    obtain ⟨a, S, ha, haL, hS, hL'S, hwS, hinv⟩ := hsteps t
+    exact ⟨_, fam.restrict_simple_mem_unipotentRoots ha haL, ⟨0, fun mu nu _ _ hnu ψ g =>
+      fam.intertwiningOperator_add_of_rootFunctional_eq_zero hK ha hS hL'S hwS (hws t)
+        (hret _) ψ mu nu hnu g⟩, hinv⟩
+  · exact ⟨0, fun mu _ ψ hψ g => fam.intertwiningOperator_eq_of_eq_mul_levi hK hlast.symm hw
+      (hWC (Fin.last m)) hproj (hret _) z hz ψ hψ mu g⟩
 
 end Langlands.Global

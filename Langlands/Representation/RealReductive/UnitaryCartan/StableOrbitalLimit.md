@@ -1,0 +1,5 @@
+# Shelstad's stable orbital integral limit on the unitary compact Cartan
+
+`unitaryStableOrbitalLimit` proves `UnitaryStableOrbitalLimitStatement` for every finite index type with decidable equality, rank, and signature function. It applies `unitaryStableOrbitalLimit_of_smoothExtension_and_derivativeLimit` to `unitaryStableSmoothExtension` and `unitaryOrbitalDerivativeLimit` for the same unitary group. Shelstad states the limit in *Orbital integrals, endoscopic groups and L-indistinguishability for real groups*, manuscript pp. 2.19–2.21.
+
+The reduction replaces the stable sum on the regular Cartan by a Weyl sum of ordinary integrals with a common Vandermonde. At the limiting point, the stabilizer ratios and the signs of the ordinary limits give the signed stable sum with the compact-form volume. Comparing collision derivatives on the dense regular set identifies this value with that of the smooth stable extension. Continuity of the extension gives the estimate uniformly over the regular stable-class measure packages.

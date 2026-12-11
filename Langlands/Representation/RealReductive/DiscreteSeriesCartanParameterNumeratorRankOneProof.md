@@ -2,12 +2,8 @@
 
 Module: `Langlands.Representation.RealReductive.DiscreteSeriesCartanParameterNumeratorRankOneProof`.
 
-## Statements proved
+## Statement proved
 
-- `cartanRootSpaceFinrank R : CartanRootSpaceFinrankStatement R`: for every θ-stable Cartan
-  subalgebra `𝔥` of `𝔤` and every root `α` of `(𝔤_ℂ, 𝔥_ℂ)`, the root space `(𝔤_ℂ)_α` is
-  one-dimensional over `ℂ`. The statement `CartanRootSpaceFinrankStatement` is defined in
-  `Langlands.Representation.RealReductive.DiscreteSeriesCartanParameterReductionStatement`.
 - `discreteSeriesCartanParameterNumeratorRankOne R :
   DiscreteSeriesCartanParameterNumeratorRankOneStatement.{u, v, w} R`, for every
   `R : RealReductiveGroup 𝔸 G`: if every θ-stable Cartan subalgebra of `R` has split rank at most
@@ -21,10 +17,6 @@ Module: `Langlands.Representation.RealReductive.DiscreteSeriesCartanParameterNum
 
 ## The proof
 
-`cartanRootSpaceFinrank` is `RealReductiveGroup.finrank_cartanRootSpace_eq_one`
-(module `Langlands.Representation.RealReductive.CartanRootMultiplicity`), applied to each
-θ-stable Cartan subalgebra and each root.
-
 `discreteSeriesCartanParameterNumeratorRankOne` applies the theorem
 `discreteSeriesCartanParameterNumeratorReduction R`
 (module `Langlands.Representation.RealReductive.DiscreteSeriesCartanParameterReductionProof`).
@@ -35,12 +27,15 @@ about `R`. Each hypothesis is supplied by a theorem that holds for every `R`:
 | --- | --- | --- |
 | `EllipticCartanSubgroupExpStatement R` | `ellipticCartanSubgroupExp R` | `…RealReductive.EllipticCartanSubgroupExpProof` |
 | `EllipticCartanWeylSignStatement R` | `ellipticCartanWeylSign R` | `…RealReductive.EllipticCartanWeylSignProof` |
-| `CartanRootSpaceFinrankStatement R` | `cartanRootSpaceFinrank R` | this file |
+| `CartanRootSpaceFinrankStatement R` | `cartanRootSpaceFinrank R` | `…RealReductive.CartanRootSpaceFinrankProof` |
 
 The first says that, when `⁰G` is connected, the Cartan subgroup of an elliptic Cartan subalgebra
 `𝔥` is the image of the exponential map on `𝔥 ∩ ⁰𝔤`. The second says that, when `⁰G` is connected,
 the imaginary signature `ε_I(P, n · P)` equals `det(Ad(n)|_𝔥)` for `n` in the normalizer of
-that Cartan subgroup in `⁰G`. The third is the multiplicity-one statement above.
+that Cartan subgroup in `⁰G`. The third says that for every θ-stable Cartan subalgebra `𝔥` of
+`𝔤` and every root `α` of `(𝔤_ℂ, 𝔥_ℂ)`, the root space `(𝔤_ℂ)_α` is one-dimensional over `ℂ`;
+`cartanRootSpaceFinrank` obtains it from `RealReductiveGroup.finrank_cartanRootSpace_eq_one`
+(module `Langlands.Representation.RealReductive.CartanRootMultiplicity`).
 
 The hypothesis `R.HasSplitRankAtMostOne` is not used. The three inputs and the reduction hold
 for every `R`, whatever its split rank.

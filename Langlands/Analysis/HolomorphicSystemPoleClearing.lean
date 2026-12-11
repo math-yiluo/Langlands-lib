@@ -103,16 +103,15 @@ theorem differentiableOn_extendVanishingPolydisc {P : (ι → ℂ) → E} {r : �
         hbound'.trans_isLittleO (isLittleO_pow_sub_sub a (m := 2) one_lt_two)
     exact hd.differentiableAt.differentiableWithinAt
 
-/-- Exponential growth in the real logarithmic coordinates gives a bounded function
-after multiplication by a monomial on the punctured polydisc. -/
-theorem exists_norm_monomial_smul_logarithmicDescent_le {F : (ι → ℂ) → E} {r : ι → ℝ}
-    (hr : ∀ i, r i ≤ 0) {C K : ℝ} (hC : 0 ≤ C)
+/-- Any integer degree at least the logarithmic growth exponent yields a bounded
+monomial multiple of the descent on the punctured polydisc. -/
+theorem norm_monomial_smul_logarithmicDescent_le {F : (ι → ℂ) → E} {r : ι → ℝ}
+    (hr : ∀ i, r i ≤ 0) {C K : ℝ} (hC : 0 ≤ C) {m : ℕ} (hm : K ≤ m)
     (hF : ∀ w ∈ logarithmicDomain r, (∀ i, |(w i).im| ≤ Real.pi) →
       ‖F w‖ ≤ C * Real.exp (K * ∑ i, |(w i).re|)) :
-    ∃ m : ℕ, ∀ z ∈ puncturedPolydisc r,
+    ∀ z ∈ puncturedPolydisc r,
       ‖coordinateMonomial m z • logarithmicDescent F z‖ ≤ C := by
-  obtain ⟨m, hm⟩ := exists_nat_ge K
-  refine ⟨m, fun z hz => ?_⟩
+  intro z hz
   let w : ι → ℂ := fun i => Complex.log (z i)
   let S : ℝ := ∑ i, Real.log ‖z i‖
   have hw : w ∈ logarithmicDomain r := fun i => by
@@ -148,6 +147,17 @@ theorem exists_norm_monomial_smul_logarithmicDescent_le {F : (ι → ℂ) → E}
     _ ≤ C := by
       simpa only [Real.exp_zero, mul_one] using mul_le_mul_of_nonneg_left
         (Real.exp_le_exp.mpr (mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.mpr hm) hS)) hC
+
+/-- Exponential growth in the real logarithmic coordinates gives a bounded function
+after multiplication by a monomial on the punctured polydisc. -/
+theorem exists_norm_monomial_smul_logarithmicDescent_le {F : (ι → ℂ) → E} {r : ι → ℝ}
+    (hr : ∀ i, r i ≤ 0) {C K : ℝ} (hC : 0 ≤ C)
+    (hF : ∀ w ∈ logarithmicDomain r, (∀ i, |(w i).im| ≤ Real.pi) →
+      ‖F w‖ ≤ C * Real.exp (K * ∑ i, |(w i).re|)) :
+    ∃ m : ℕ, ∀ z ∈ puncturedPolydisc r,
+      ‖coordinateMonomial m z • logarithmicDescent F z‖ ≤ C := by
+  obtain ⟨m, hm⟩ := exists_nat_ge K
+  exact ⟨m, norm_monomial_smul_logarithmicDescent_le hr hC hm hF⟩
 
 /-- A periodic holomorphic function of at most exponential growth on a bounded imaginary
 strip has a holomorphic monomial multiple after descent. -/

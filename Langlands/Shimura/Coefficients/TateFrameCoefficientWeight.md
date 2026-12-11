@@ -1,0 +1,5 @@
+# Coefficient weight from a Frobenius power in a Tate frame
+
+`AlgebraicRepresentation.isWeilNumber_of_pointPolynomial_pow` starts with a rational Weil polynomial of \(a^d\), where \(a\) is a similitude, \(d>0\), and the roots have weight one for \(q^d\). Over the complex numbers, the same polynomial gives semisimplicity in the faithful left regular action and weight one for its eigenvalues. The involution gives weight two for the multiplier. An algebraic representation of scalar weight \(w\) therefore gives weight \(w\) for the action of \(a^d\). This is the \(d\)-th power of the coefficient action of \(a\), so its eigenvalue weights descend from \(q^d\) to \(q\).
+
+`AlgebraicRepresentation.isWeilNumber_of_tateFrobenius_frame_pow` obtains the polynomial from an abelian scheme over a finite field \(k\). It uses `TateFrobeniusFrameAgreement` for the power \(m>0\) of Tate Frobenius and the similitude \(a^d\). If \(|k|^m=q^d\), the theorem gives weight \(w\) for the eigenvalues of \(a\) after scalar extension to the complex numbers.

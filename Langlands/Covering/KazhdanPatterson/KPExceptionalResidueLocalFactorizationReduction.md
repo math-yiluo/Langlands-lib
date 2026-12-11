@@ -20,24 +20,27 @@ about it.
 * On `𝓕₀(ω)` it has the same kernel as `θ`. This is the last conjunct of
   `KPExceptionalGlobalKernelStatement`: `θ f = 0 ↔ Ĩ f = 0` for `f ∈ 𝓕₀(ω)`.
 
-Both statements are about a continued long intertwining integral `Iw` with a domain of
-holomorphy `U`. `KPEisensteinContinuationStatement` supplies one.
+Both statements use a continued longest intertwining integral `Iw` with a common holomorphy
+domain. `KPLongIntertwiningContinuationProperties` supplies this continuation and its
+chamber formula. It follows from `KPEisensteinContinuationProperties` by specialization to
+the longest permutation.
 
-This module proves that the three statements imply
-`KPExceptionalResidueLocalFactorizationStatement`. It does not prove any of the three.
+The kernel comparison, continuation and local factorization of the longest integral
+together imply `KPExceptionalResidueLocalFactorizationStatement`.
 
 ## Declarations
 
-- `kpExceptionalResidueLocalFactorizationProperties_of_inputs`: for the cover
+- `kpExceptionalResidueLocalFactorizationProperties_of_longContinuation` assumes, for the cover
   `D = WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs`, a lift `σ` of the
   rational points, the character `ε` and an additive measure `μA` on `𝔸_K`, with `𝔸_K / K` compact,
-  the properties `KPExceptionalGlobalKernelProperties`, `KPEisensteinContinuationProperties` and
-  `KPExceptionalLongResidueLocalFactorizationProperties` imply
-  `KPExceptionalResidueLocalFactorizationProperties`.
-- `kpExceptionalResidueLocalFactorizationStatement_of_inputs`:
-  `KPExceptionalGlobalKernelStatement`, `KPEisensteinContinuationStatement` and
-  `KPExceptionalLongResidueLocalFactorizationStatement` imply
-  `KPExceptionalResidueLocalFactorizationStatement`.
+  the properties `KPExceptionalGlobalKernelProperties`, `KPLongIntertwiningContinuationProperties`
+  and `KPExceptionalLongResidueLocalFactorizationProperties`. It proves
+  `KPExceptionalResidueLocalFactorizationProperties` for those data.
+- `kpExceptionalResidueLocalFactorizationProperties_of_inputs` derives the same result
+  with `KPEisensteinContinuationProperties` as the continuation hypothesis.
+- `kpExceptionalResidueLocalFactorizationStatement_of_inputs` derives
+  `KPExceptionalResidueLocalFactorizationStatement` from `KPExceptionalGlobalKernelStatement`,
+  `KPEisensteinContinuationStatement` and `KPExceptionalLongResidueLocalFactorizationStatement`.
 
 Two private lemmas shrink domains. A function meromorphic with domain of holomorphy `U` is
 meromorphic with every smaller open dense domain (`IsMeromorphicOn`). A residue in the sense of
@@ -50,20 +53,17 @@ Fix the data of `KPExceptionalResidueLocalFactorizationProperties`: `ω`, `l`, `
 continued Eisenstein series `Eis` with domain `U`, its residue `θ`, and the local data `v`, `D_v`,
 `P`, `g`, `μ` and `I`.
 
-1. `KPEisensteinContinuationProperties` gives functions `Mw w ω` and a domain `U₀ ω`. In the
-   dominant region, `I_w (F ν) g = borelHeightCharacter (fun i => ν (w⁻¹ i)) t * Mw w ω ν f g` for
-   every permutation `w`. For `f ∈ 𝓕₀(ω)` and every `g`, `ν ↦ Mw w ω ν f g` is meromorphic with
-   domain `U₀ ω`. Take `Iw = Mw w₀ ω` for `w₀ = Fin.revPerm`. Since `w₀⁻¹ i = Fin.rev i`, the
-   identity in the dominant region is the one required of `Iw` by
-   `KPExceptionalGlobalKernelProperties` and `KPExceptionalLongResidueLocalFactorizationProperties`.
-2. `U` and `U₀ ω` are open and dense: they are the domains of the meromorphic functions
-   `ν ↦ Eis ν 0 1` and `ν ↦ Mw w₀ ω ν 0 1`. So `U ∩ U₀ ω` is open and dense, and both `Eis` and `Iw`
-   are meromorphic with domain `U ∩ U₀ ω`.
-3. `KPExceptionalGlobalKernelProperties`, applied to `Eis`, `Iw` and `U ∩ U₀ ω`, gives a limit `Ĩ`
-   of `Iw` at `0` normalized as the residues along `U ∩ U₀ ω`. For every residue of `Eis` along
-   `U ∩ U₀ ω` it also gives `θ f = 0 ↔ Ĩ f = 0` on `𝓕₀(ω)`. The residue `θ` along `U` is one along
-   `U ∩ U₀ ω`.
-4. `KPExceptionalLongResidueLocalFactorizationProperties`, applied to `Iw`, `U ∩ U₀ ω`, `Ĩ` and
+1. `KPLongIntertwiningContinuationProperties` gives `Iw` and a domain `U₀`. For `w₀ = Fin.revPerm`,
+   it gives `I_w₀ (F ν) g = borelHeightCharacter (fun i => ν (Fin.rev i)) t * Iw ν f g` in the
+   dominant region. For every section `f ∈ 𝓕₀(ω)` and every `g`, the function `ν ↦ Iw ν f g`
+   is meromorphic with holomorphy domain `U₀`.
+2. `U` and `U₀` are open and dense by applying meromorphicity to `ν ↦ Eis ν 0 1` and
+   `ν ↦ Iw ν 0 1`. Both families are therefore meromorphic with domain `U ∩ U₀`.
+3. `KPExceptionalGlobalKernelProperties`, applied to `Eis`, `Iw` and `U ∩ U₀`, gives a limit `Ĩ`
+   of `Iw` at `0` normalized as the residues along `U ∩ U₀`. For every residue of `Eis` along
+   `U ∩ U₀` it also gives `θ f = 0 ↔ Ĩ f = 0` on `𝓕₀(ω)`. The residue `θ` along `U` is one along
+   `U ∩ U₀`.
+4. `KPExceptionalLongResidueLocalFactorizationProperties`, applied to `Iw`, `U ∩ U₀`, `Ĩ` and
    the local data, bounds `𝓕₀(ω)` by the supremum of the ranges of the intertwining maps `T` with
    `I x = 0 → Ĩ (T x) = 0`. Each such `T` takes values in `𝓕₀(ω)`, so by step 3 it also satisfies
    `I x = 0 → θ (T x) = 0`. The supremum over the larger family of the target is therefore larger

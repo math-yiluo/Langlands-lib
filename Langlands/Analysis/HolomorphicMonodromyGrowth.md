@@ -18,6 +18,8 @@ parameter is bounded by a constant times \(1+\sum_i|\operatorname{Re}w_i|\).
 `HasLogarithmicExponentialGrowth` states that a function has at most
 exponential growth in this sum, uniformly on the strip. If evaluation
 satisfies this bound, so does its composition with the opposite powers.
+`exists_norm_logarithmicMonodromyAmplitude_le` bounds the factor contributed
+by the opposite powers independently of the size of the evaluation.
 Periodic descent and the monomial extension theorem now give
 `exists_holomorphic_logarithmicMonodromyAmplitude`. Its identity
 recovers the monomial multiple of the original evaluation by composing

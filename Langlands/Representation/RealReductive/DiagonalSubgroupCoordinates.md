@@ -1,0 +1,7 @@
+# Character coordinates for a connected diagonal subgroup
+
+Let \(H\) be a subgroup of a finite product of complex unit groups. If \(H\) is connected and a nonzero integer multiple \(na\) of an exponent vector is a relation on \(H\), the character \(x\mapsto x^a\) maps \(H\) continuously into the finite group of \(|n|\)-th roots of unity. The image is connected and contains \(1\), so the character is trivial on \(H\). Thus the quotient of the exponent lattice by `diagonalRelations H` is torsion-free. It is also finitely generated, hence free over \(\mathbb Z\).
+
+Given a basis of this quotient, `diagonalSubgroupParam` constructs the associated monomial map into the ambient product. Its \(i\)-th coordinate evaluates the integer coordinates of the image of the \(i\)-th standard character in the chosen quotient basis. Evaluation of a monomial on this parametrization is evaluation of its quotient class on the basis coordinates. Conversely, monomial evaluation on a point of \(H\) gives a homomorphism on the quotient because it kills the relations. Evaluating that homomorphism on the chosen basis recovers the parameters.
+
+The theorem `exists_diagonalSubgroupCoordinates` applies when membership in \(H\) is equivalent to killing its monomial relations, as furnished for a polynomial locus by `mem_iff_diagonalRelations`. The resulting injective parametrization has range \(H\). It and its inverse on \(H\) are given by integral monomials, with inverse exponents obtained by lifting the quotient basis.

@@ -1,0 +1,7 @@
+# Local trace density for a connected limit of discrete series
+
+`IsLocalTensorCharacterDerivative` gives a right central derivative of the seed character times the finite-dimensional trace as a germ at each regular point. A smooth compactly supported representative of the product determines this germ on a regular open neighborhood.
+
+`exists_limitLocalRegularTraceDensity` applies the tensoring construction in `IsLimitOfDiscreteSeries` on a connected group with a compact Cartan subalgebra. It uses `compactCartanCentralCharacter` to identify the prescribed infinitesimal character and `TensoringCharacterProjector.exists_isLocalRegularTraceDensity` to compute the trace of the tensoring image under the trace-class hypothesis. The seed character is carried to the given Haar measure by `IsRegularCharacterFunction.of_isHaarMeasure`. The compact Cartan forces the split component to be trivial, so the seed and limit use the same test space. The regular seed formula and lowest-weight data are retained, and the central element can separate the limit character from any finite family of other central characters chosen using those data.
+
+The result implements the distributional differentiation step of the tensoring argument in Knapp, *Representation Theory of Semisimple Groups* (1986), §XII.7, printed pp. 460–467. It gives the local derivative before its evaluation on the compact Cartan subgroup.

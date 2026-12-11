@@ -117,10 +117,16 @@ def CoverParabolicConstantTermInvarianceStatement : Prop :=
     IsLeftInvariantUnder (parabolicCoverSubgroup σ iU l jU)
       (coverSubgroupConstantTerm rad lift f)
 
+include hπ hσ hjU in
 set_option maxHeartbeats 850000 in
-theorem coverParabolicConstantTermInvariance :
-    CoverParabolicConstantTermInvarianceStatement hπ hσ iU l jU hjU := by
-  intro hU f hf hRat
+/-- Invariance under the rational points of the parabolic suffices for
+invariance of its constant term under the lifted radical and rational Levi. -/
+theorem coverParabolicConstantTermInvariance_of_rationalParabolic
+    (hU : LeviSubgroup.IsGeometricUnipotentRadical iU) (f : E → ℂ) (hf : Continuous f)
+    (hRat : ∀ b : AdelicGroupPoints.rationalSubgroup F G, b.val ∈ rationalImage F p →
+      ∀ e, f (σ b * e) = f e) :
+    IsLeftInvariantUnder (parabolicCoverSubgroup σ iU l jU)
+      (coverSubgroupConstantTerm rad lift f) := by
   let g := coverSubgroupConstantTerm rad lift f
   let Fix : Subgroup E :=
     { carrier := {x | ∀ y, g (x * y) = g y}
@@ -141,11 +147,9 @@ theorem coverParabolicConstantTermInvariance :
       let h := hU.isGeometricUnipotentRadical
       exact compactSpace_rationalQuotient_range_unipotent F rad h.2.1 h.2.2.1 h.2.2.2.1
     have hR (a : ΓU) (x : E) : f (lift a.val * x) = f x := by
-      have ha : a.val.val ∈ AdelicGroupPoints.rationalSubgroup F G := by
-        obtain ⟨r, hr⟩ := a.property
-        exact ⟨r.val, congrArg Subtype.val hr⟩
-      rw [hj.rational a.val ha]
-      exact hRat _ ⟨_, rfl⟩ _
+      have ha := rationalImage_comp_le iU p ((mem_rationalSubgroup_range_iff rad a.val).mp a.property)
+      rw [hj.rational a.val (rationalImage_le_rationalSubgroup p ha)]
+      exact hRat _ ha _
     have hInv := (coverConstantTermContinuity F G U rad hQ E lift hj.continuous f hf hR).2
     let u' : R := ⟨u.val, by obtain ⟨v, hv⟩ := u.property; exact ⟨v, hv⟩⟩
     have hu : lift u' = jU u := congrArg jU (Subtype.ext rfl)
@@ -159,6 +163,12 @@ theorem coverParabolicConstantTermInvariance :
       rw [← hr, map_comp_apply_of_hom, map_rational l]
     exact coverSubgroupConstantTerm_rational_parabolic_mul hπ hσ iU hU
       (isUnipotentLift_coverRepresentedRadicalLift iU jU hjU)
-      (fun a _ => hRat _ ⟨a, rfl⟩) b ⟨r', hb'.symm⟩
+      hRat b ⟨r', hb'.symm⟩
+
+theorem coverParabolicConstantTermInvariance :
+    CoverParabolicConstantTermInvarianceStatement hπ hσ iU l jU hjU := by
+  intro hU f hf hRat
+  exact coverParabolicConstantTermInvariance_of_rationalParabolic hπ hσ iU l jU hjU hU f hf
+    (fun b _ => hRat _ ⟨b, rfl⟩)
 
 end Langlands.Covering.CentralCover

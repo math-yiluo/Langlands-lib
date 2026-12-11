@@ -1,5 +1,9 @@
 # Parabolic invariance of a covering constant term
 
+`coverParabolicConstantTermInvariance_of_rationalParabolic` only assumes
+invariance under the rational points of the parabolic. The proof uses
+this invariance on the rational radical and on the rational Levi.
+
 `CoverParabolicConstantTermInvarianceStatement` concerns a geometric
 unipotent radical of a parabolic over a number field and its lift on a
 finite central adelic covering with a compatible rational splitting.

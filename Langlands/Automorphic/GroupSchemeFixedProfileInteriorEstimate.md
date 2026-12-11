@@ -10,7 +10,7 @@ the function and every compact profile belongs to the prescribed space, the
 derivative is bounded by the constant times a bound for the function on the
 corresponding left translate of the compact set.
 
-`FixedProfileAnnihilatingPolynomials` provides the lemmas `monic_evaluation_mem_cofinite_ideal`
+The algebraic steps are available as `monic_evaluation_mem_cofinite_ideal`
 and `commonPolynomial_add`. The latter constructs an annihilating monic
 polynomial for the sum of two commuting endomorphisms on the intersection
 of their prescribed polynomial kernels.

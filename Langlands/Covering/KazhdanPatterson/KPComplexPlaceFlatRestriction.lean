@@ -33,7 +33,9 @@ private theorem complexUnit_exists_pow_eq {n : ℕ} [NeZero n] (a : ℂˣ) :
   rw [← Complex.exp_nat_mul, show (n : ℂ) * z = Complex.log (a : ℂ) from
     mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr (NeZero.ne n)), Complex.exp_log a.ne_zero]
 
-private theorem contMDiff_comp_placeLift {K : Type u} [Field K] [NumberField K]
+/-- Restriction to a continuous complex place splitting is smooth at any right multiplier
+with trivial projection at that place. -/
+theorem contMDiff_comp_complexPlaceLift {K : Type u} [Field K] [NumberField K]
     {n r : ℕ} [NeZero n] (P : ArchimedeanPlaceModel K ℂ)
     {E : Type w} [Group E] [TopologicalSpace E] {p : E →* AdelicGL K r}
     (hc : p.ker ≤ Subgroup.center E) (hk : ∀ z ∈ p.ker, z ^ n = 1)
@@ -210,7 +212,7 @@ theorem kpComplexPlaceFlatRestriction : KPComplexPlaceFlatRestrictionStatement D
     have hSmooth : ContMDiff (matrixModel ℂ r) 𝓘(ℝ, ℂ) ∞
         (fun x => B⁻¹ * F (s x * g)) :=
       ((B⁻¹ • ContinuousLinearMap.id ℂ ℂ).restrictScalars ℝ).contDiff.contMDiff.comp
-        (contMDiff_comp_placeLift P (kpNumberFieldAdelicProjection_ker_le_center D)
+        (contMDiff_comp_complexPlaceLift P (kpNumberFieldAdelicProjection_ker_le_center D)
           (fun a ha => kpNumberFieldAdelicProjection_ker_pow D hA a ha) s hs hsc
           (hf.flatBorelFamily ν) g hg)
     refine ⟨hSmooth, fun a u x => ?_⟩
