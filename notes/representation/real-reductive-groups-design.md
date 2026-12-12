@@ -3663,6 +3663,365 @@ on `G` and on `G⁰` agree.
   induction in stages, as in S8.0 (c); Clozel–Delorme 1990, p. 194 (the trace depends
   only on the Levi data).
 
+### WP7A. Constructing and recognizing the discrete series
+
+This package goes inside WP7, before S6.1, S6.1′ and S6.6. Take the definitions
+of WP13 and the regularity part S13.1 first. In particular S13.1′ and the
+occurrence and separation arguments of WP14 cannot be inputs. The letters
+A1–A10 below denote proposed statements in the modules of their own names.
+All are for the linear class of §1. A route or a proposed item here records a
+proof obligation, with no assertion that the indicated proof has been formalized.
+
+#### Choice of proof
+
+Use Wallach's fundamental series for construction, including its **whole**
+compact multiplicity formula. That extra calculation pays twice. It gives the
+lowest type directly, and on the regular compact Cartan it gives the trace by
+restriction to `K`. To exhaust the discrete series use Wallach's cusp form
+argument. The derivative at one sees only regular Fourier modes. A coefficient
+with nonzero value at one must see some such mode, and the constructed member
+for that mode must be equivalent to the original representation by Schur
+orthogonality. This also proves necessity of a compact Cartan, independently
+of the construction. Use the parameter `ρ` for sufficiency.
+
+Here is the comparison behind the choice. Library names refer to the inventory
+at `33b876f0bf0da97fff8b44240c7721daaad6aa9d`. A gap in this comparison means
+that the indicated theorem was not found there in the required generality.
+
+* Harish-Chandra I (1965), Theorem 3, p. 289, constructs the unique invariant
+  eigendistribution with prescribed infinitesimal character, bounded
+  `|D|^{1/2} Θ` and the compact alternant. II (1966), pp. 90, 96, 99–100,
+  Theorems 13 and 16, uses square-integrable projections, expansion in these
+  distributions, the count at fixed infinitesimal character and positivity of
+  formal degrees. These are gaps, including the passage from bounded
+  eigendistributions to characters. In particular `globalCharacter` proves a
+  trace-distribution theorem for representations. The converse construction
+  and the formal-degree calculation do not follow from it. This route would
+  still need a separate lowest-type theorem.
+* Knapp (1986), Theorem 9.20 and proof, pp. 310–311, gives precisely the two
+  compact-type conclusions along with the infinitesimal character. It uses
+  duality and descent. Theorem 12.7 and Lemma 12.8, pp. 436–438, use the
+  bounded-numerator and uniqueness theorems for eigendistributions and the
+  comparison of global and compact characters. The duality construction,
+  the global uniqueness theorem and this restriction theorem are gaps. Retain
+  the descent argument and the restriction theorem. Only an elliptic trace
+  comparison is needed with the full multiplicities in hand.
+* Flensted-Jensen (1980), Theorem 1.1 and introduction, pp. 253–255, treats
+  positive equal ranks for symmetric spaces and explains the group case
+  `(G × G)/diag G`. The duality isomorphism, eigenfunction integrals and
+  square-integrability estimates for sufficiently regular parameters are gaps.
+  This is attractive for sufficiency alone. It leaves the other parameters,
+  character calculation and exhaustion. Likewise `exists_isPacketMember_of_rank`
+  in `HarrisDiscreteSeriesPositiveMultiplier` uses the holomorphic ball model
+  for the Harris setting. The factor `ballFactor_mul` there belongs to the
+  geometry of the negative-line ball. Knapp p. 311 even gives groups with
+  discrete series and no holomorphic ones.
+* Wallach (1976), pp. 81–82, properties (1)–(5) and Theorem 1.1, uses the
+  Enright–Varadarajan module and its simple quotient. Its construction and
+  identification with the representation of the specified character are gaps.
+  The identification as stated uses Harish-Chandra's series. Schmid (1975),
+  pp. 535–537, Theorems (1.3)–(1.4), would suffice after character classification
+  via occurrence and the Blattner upper bound. Both results are gaps. Excluding
+  weights strictly below the bottom in (1.3) alone leaves incomparable weights.
+* Knapp–Vogan (1995), pp. 730–732, (11.174)–(11.177), uses cohomological
+  induction from a stable Borel, irreducibility, unitarity and the minimal
+  type theorem. These are gaps. Their Theorem 11.178 there omits the proof of
+  square integrability and exhaustion. The `tensorCohomology` of WP10 computes
+  relative Lie algebra cohomology with coefficients and does not construct
+  that induced module. Wallach (1988), pp. 192–193, 200–203, supplies the
+  multiplicities, positivity and translation argument needed here. There are
+  still substantial gaps in derived functors, signature calculations and
+  translation of Jacquet characters. The advantage is the point at which the
+  algebraic argument can hand its output to `unitaryGlobalization`.
+
+More precisely the Library proves `irreducibleUnitaryMultiplicity`,
+`irreducibleAdmissibleCharacters`, `analyticMatrixCoefficient`,
+`harishChandraSpace_eq_kFiniteVectors`, `unitaryGlobalization` and
+`jacquetModuleExactness`. `jacquetModuleFiniteLengthReduction` takes
+`CasselmanNilradicalQuotientStatement`, `SplitCartanOfReductiveStatement`,
+`HarishChandraIsomorphismStatement`, `RootReflectionGroupFiniteStatement` and
+`InvariantEvaluationStatement`. `casselmanNilradicalQuotientReduction` takes
+`osborneFiniteGeneration`, `AlgebraicSubquotientTheoremStatement`,
+`subquotientGlobalization`, `chamberExpansionVanishing` and
+`CoefficientAsymptoticsStatement`. The last is the chamber and face expansion
+problem for centre-finite bifinite functions. For quotient **finiteness** use
+`finiteDimensional_nilradicalCoinvariants_of_stable_generators` directly.
+Neither the subquotient theorem (`realPrincipalSeriesSubquotient` in the
+archimedean setting) nor WP8's Langlands quotients give strict inequalities
+for the specific modules constructed here. `temperedLpXi` only addresses
+temperedness. A4 below can use the differential estimate of Wallach §4.3
+without a classification or the converse square-integrability criterion.
+
+On the analytic side `discreteSeriesRegularCharacterReduction` takes just
+`Langlands.Archimedean.HarishChandraRegularCharacterStatement` for S13.1.
+`normOneRegularCharacter` gives uniqueness on the regular set.
+`discreteSeriesCoefficientDecayReduction` takes S6.1 and
+`SquareIntegrableCoefficientDecayStatement`. Use only the latter estimate
+and obtain centre finiteness directly from `irreducibleAdmissibleCharacters`
+via `discreteSeriesInfinitesimalCharacterReduction`. The mixed derivative
+argument in `schwartzSpace_normalizedInverseCoefficient` then applies with
+`Langlands.HarishChandraSchwartz.nu`. The proof of
+`harrisNormOneDiscreteSeriesCoefficientReduction` illustrates the choice of
+vector and formal degree. Its integrability, vanishing, convergence and
+density premises for the Harris group do not supply A9–A10.
+`compactCartanInvariantIntegralOfParametric` takes
+`ParametricCompactCartanInvariantIntegralStatement`, with connected-real-points
+scope, and `cartanFourierUniqueness` gives Fourier uniqueness. Neither gives
+the cusp limit at one or eliminates the singular frequencies. The general
+cusp limit and elliptic pairing below are gaps. In particular avoid using
+`DiscreteSeriesCoefficientOrbitalStatement` through its reduction, which
+takes S6.1, S6.7, `RegularOrbitalWeightIntegrableStatement`,
+`EllipticOrbitalWeightStatement` and `SquareIntegrableCoefficientSelbergStatement`.
+
+#### Objects and construction
+
+In the following, *connected* means `ConnectedSpace G`, hence inner by
+`isInnerType_of_connectedSpace`. *Full* means `R.zeroGroup = ⊤`. A connected
+group with a compact Cartan is full by `zeroGroup_eq_top_of_isCompactCartan`.
+Every Haar measure below uses arbitrary Borel measurable structures. The
+ambient algebra, group and representation universes `u,v,w` are independent.
+Use D7.1′–D7.1‴. For each compact `𝔱`, write `T` for its subgroup, `W` for
+`compactWeylGroup` and take `λ` satisfying both `IsHarishChandraParameter`
+and `IsRegularParameter`. Write `P = positiveRootsOfForm 𝔱 λ`, `C` for its
+compact roots, `N = P ∖ C`, `ρ,ρₖ` for the two half sums, `ρₙ = ρ − ρₖ`.
+These conventions apply to every occurrence of a regular shifted parameter.
+
+* D7A.1 — `BlattnerModel`. `RealReductiveGroup.blattnerPartitions N β` counts
+  multisets in `N` summing to `β` (`Nat.card`, finite by a strictly positive
+  height). `HasBlattnerSpectrum 𝔱 λ d` for any complex Lie action `d` requires
+  finite-dimensional `compactCartanHighestWeightSpace C d ν` at **every**
+  form `ν`, zero off the compact dominant integral weights and, on them,
+  complex dimension given in `ℤ` by
+
+  `Σ_{s∈W} det(s) p_N(s(ν + ρₖ) − (λ + ρₙ))`.
+
+  Specify the action and integral signs through all normalizer representatives
+  as in D7.1‴. `GKModule.HasStrictCoinvariants` says for every minimal pair
+  `P₀`, every nonzero linear functional killing `𝔫_ℂ X` and transforming under
+  `d(H)` by `η(H)` for all `H ∈ 𝔞₀`, one has `Re η(H) > ρ₀(H)` on the
+  **closed** positive chamber minus zero (`ρ₀ = P₀.rho`). These are unnormalized
+  quotient weights. `RealReductiveGroup.IsBlattnerModel 𝔱 λ X` asks that the
+  `GKModule` be irreducible, admissible, unitarizable, have those strict
+  coinvariants and that spectrum, and have scalar action of the enveloping
+  centre by an algebra character of parameter `λ` in D7.1‴ with split form
+  zero. Internal definitions after Wallach §§4.3.5, 5.1.1, 6.7.6, pp. 116,
+  138, 200–201. Inputs also D4.3, `nilradicalPower`, `ParabolicPair.IsMinimal`
+  and `IsCompactCartanDominantIntegralWeight`. Used by A1, A3–A6.
+* **A1 `IntegralBlattnerConstructionStatement`** (connected). For every
+  compact `𝔱` and regular shifted `λ` with `ρ` analytically integral there
+  exists a Blattner model in `Type w`. Use Wallach §§6.7.6–6.8.2, pp. 200–203.
+  Construct the derived module there, including its invariant positive form.
+  `isCompactCartanDominantIntegralWeight_lowestKTypeWeight` checks the
+  integrality and dominance hypothesis. For strictness translate by dominant
+  weights, use unitarity along the ray to get weak inequalities, tensor far
+  out with the twisted endomorphism representation to get square integrability,
+  and transfer strict inequalities back by constancy of Jacquet character
+  coefficients. The auxiliary finite-dimensional representations can be used
+  on a further cover. The simultaneous D7A.1 conclusion is derived here,
+  including descent to an arbitrary carrier universe by countable dimension
+  (finite generation over an enveloping algebra on finitely many generators).
+  Inputs D7A.1, S2.11 and the algebraic estimates above. Consumer A3 and the
+  two assemblies using models.
+* D7A.2 — `CompactCartanIntegralCover`. `IsCompactCartanCover R S 𝔱 𝔰 p e`
+  means `p : H →* G` is an `IsFiniteCentralCover` between the two linear
+  groups (`S` on `H`), `p⁻¹ K = K_H` and the real linear equivalence
+  `e : 𝔰 ≃ 𝔱` intertwines exponentiation under `p`. Internal definition from
+  Knapp p. 311 and D7.1′. Used by A2–A3.
+* **A2 `CompactCartanIntegralCoverStatement`** (connected). For each compact
+  `𝔱` there exist a connected linear `S` in the same ambient and group
+  universes, compact `𝔰` and D7A.2 data. For **every** regular shifted `λ`
+  its pullback `λ ∘ e` is regular shifted with integral half sum upstairs.
+  Knapp pp. 310–311 and Borel–Wallach (2000), II.5.1, p. 40, give the
+  semisimple route. Use the real form in the simply connected complex group
+  and, for compact centre, multiply by the connected central torus as on
+  Borel–Wallach p. 41 (`CompactCentreDerivedProductStatement`). This yields
+  an acceptable cover in the semisimple case. Only integrality on this
+  Cartan enters A1. The linear realization, compatibility of maximal compacts
+  and the uniform formulation are derived obligations. Take matrix models
+  with Cartan involution given by adjoint inverse, using invariant metrics
+  on a compact real form. Pull back `λ − ρ` and use the unchanged roots.
+  Consumer A3. This is a cover of groups, distinct from D14.2.
+* **A5 `BlattnerBottomWeightStatement`** (general). For every compact `𝔱`,
+  regular shifted `λ` and Lie action with D7A.1 spectrum, the highest space
+  at `b = λ + ρ − 2ρₖ` has dimension one. Each nonzero highest space is at
+  `ν = b + Σ L` for a list `L` in `P`. Wallach pp. 192–193, 201 and
+  Borel–Wallach p. 40. Compact dominance makes `ν + ρₖ − s(ν + ρₖ)` a sum
+  in `C`. Add the partition in a nonzero summand. At `b` both sums vanish
+  and only the identity and the empty partition contribute. The version
+  for an arbitrary action is a derived root calculation. Consumers A3 and
+  the lowest-type reduction.
+* **A3 `BlattnerModelDescentStatement`** (connected on both sides). Given
+  D7A.2 for compact Cartans, a regular shifted `λ` downstairs with regular
+  shifted pullback and **any** model for the latter, there is a model below
+  and a complex linear equivalence from the upper model intertwining the
+  compact actions via `p`. Integral `ρ` is unnecessary for this implication.
+  Derived from Knapp p. 311. The kernel lies in the upper torus and kills
+  the type in A5 since `b = (λ − ρ) + 2ρₙ` pulls back from below. Irreducibility
+  gives trivial kernel action throughout. Transport the Lie action by `dp`.
+  It identifies the nilradicals and the compact and noncompact roots, and
+  coroot tests preserve the chambers even if the ambient trace forms differ.
+  Transport the witness of D7.1‴ by the complexified isomorphism. Inputs
+  D7A.1–2 and A5. Consumers are the two assemblies using models.
+* **A4 `StrictCoinvariantSquareIntegrabilityStatement`** (inner type, full).
+  For every irreducible unitary Hilbert representation, every Harish-Chandra
+  action on it satisfying `HasStrictCoinvariants` and every Haar measure on
+  `⁰G`, `IsDiscreteSeries` holds. Derived from Wallach pp. 116, 138–139,
+  154–155. On a unitary module the contragredient is the complex conjugate.
+  Thus the maximum of **negative** real parts in §4.3.5 on each fundamental
+  ray is strictly below `−ρ₀`. Polynomial losses are absorbed by the strict
+  margin on finitely many rays. Cartan integration gives `L²`. Inputs D7A.1,
+  WP2 integration and S2.11 for the application. Consumers are both model
+  assemblies.
+
+#### Traces and exhaustion
+
+* **A6 `BlattnerCartanTraceStatement`** (connected). For each compact `𝔱`,
+  regular shifted `λ`, Haar measure on `⁰G`, irreducible unitary Hilbert `π`,
+  Harish-Chandra action with `HasBlattnerSpectrum 𝔱 λ` and regular character
+  `Θ` of `π` with trivial split character, `IsDiscreteSeriesCharacterFormula
+  𝔱 λ Θ` holds. Derived from Wallach pp. 295, 323–325, §§8.2.2, 8.7.2–3,
+  Knapp pp. 436–438. Compute the distribution on `K` by Weyl integration.
+  Multiply the partition expansion by the finite product cancelling its
+  geometric series before restricting to the regular torus. This calculation
+  uses distributions, since the original series need not converge pointwise.
+  Each factor `1 − e^α` for a positive noncompact root contributes `−e^α`
+  relative to `1 − e^{−α}`. Thus the sign is `(-1)^q`, `q = dim 𝔭 / 2`,
+  and cancellation of the half sums gives the integral `sλ − ρ`. The compact
+  character agrees with the global one on this regular set by Lemma 12.8
+  (or test the trace locally as in §8.2.2). Inputs D7A.1, WP5, D13.1′.
+  Consumers are both model assemblies.
+* **A7 `CompactCartanFormulaOrbitStatement`** (general). For any compact
+  `𝔱` and two regular shifted parameters, any two functions on `⁰G` satisfying
+  their D7.1‴ formulas agree on its regular points in `T` iff the parameters
+  are `IsWeylConjugate`. This derived comparison uses no representation.
+  Use the fixed positive system computation in D7.1‴ for the forward
+  implication. Conversely the sign change of the denominator cancels the
+  determinant in reindexing the alternant. Inputs `compactCartanCharacterData`,
+  `compactCartanExponential`, `finite_compactWeylGroup` and the root
+  character calculation of D7.1‴. Compare Harish-Chandra II pp. 96, 99
+  and Knapp pp. 310, 436. Consumers are both model assemblies.
+* D7A.3 — `CuspidalCartanMoment`. `RealReductiveGroup.IsFullGroupCuspForm f`
+  for `f : G → ℂ` requires fullness, Schwartz membership on `⁰G` for some
+  Iwasawa coordinates and, for every parabolic pair with nonzero nilradical,
+  all `x,y ∈ G` and every Haar measure on its `N`, integrability and vanishing
+  integral of `n ↦ f(xny)`. For `h : ⁰G = G`, compact `𝔱`, Haar `μ` on `⁰G`
+  and probability Haar `τ` on `T`, `cartanMoment h 𝔱 μ τ f Θ` is
+
+  `M(f,Θ) = ∫_{T reg} |weylDiscriminant(t)| Θ(t) (∫_{⁰G} f(x⁻¹tx) dμ(x)) dτ(t)`.
+
+  Identify `t` with its lift by `fullSliceEquiv h`. There is no conjugation
+  of `Θ` and no Weyl order divisor. These internal definitions use D13.1,
+  `schwartzSpace`, WP6 and Wallach pp. 233, 322–325. Used by A8–A10.
+* **A8 `DiscreteCoefficientCuspidalityStatement`** (inner type, full).
+  For each Haar `μ` on `⁰G`, irreducible `π` with `IsDiscreteSeries R π μ`
+  and all `K`-finite `x,y`, the function `g ↦ ⟪x,π(g⁻¹)y⟫` is a D7A.3 cusp
+  form. Inputs are the independent decay and infinitesimal character
+  arguments above. Apply Wallach §§7.2.2 and 7.7.1, pp. 233, 259, to the
+  conjugate coefficient. Consumers A9 in the existence and parametrization
+  reductions.
+* **A9 `CuspidalRegularMomentStatement`** (inner type, full). For every
+  D7A.3 cusp form `f` with `f(1) ≠ 0` there is a compact Cartan subalgebra.
+  If `G` is connected, for **each** compact `𝔱` and `μ,τ` as in D7A.3 there
+  are a regular shifted `λ` and a function `Θ` satisfying its D7.1‴ formula
+  with `M(f,Θ) ≠ 0`. No character or representation is required. Derived
+  from Wallach §§7.6.1, 7.7.2, 8.7.3, pp. 254–255, 259–260, 325. For the
+  first assertion use the zero cusp space in the absence of compact Cartans.
+  For the second, on the torus cover multiply the orbital integral by the
+  Weyl denominator `D`. Its smooth extension for cusp forms and the identity
+  limit express `f(1)` as a nonzero constant times the Fourier sum weighted
+  by the product of the root derivatives. Thus some regular coefficient is
+  nonzero. On the cover `D O_f` is genuine, so only genuine frequencies,
+  precisely the shifted lattice, contribute. Since `|weylDiscriminant| = |D|²`,
+  the moment pairs `conj(D) O_f` with the alternant. Choose the frequency
+  with the corresponding sign. All Weyl translates contribute equally after
+  their determinants. Changing positive system only changes the denominator
+  sign on the common cover. Extend the quotient by zero off the regular
+  torus. The precise D7A.3 formulation is internal, including the shifted
+  version of the limit argument. Consumers are the existence and
+  parametrization reductions.
+* **A10 `DiscreteEllipticOrthogonalityStatement`** (connected, full).
+  For every compact `𝔱`, `μ,τ` as in D7A.3, irreducible discrete series
+  `π,σ` at `μ`, nonzero `K`-finite `x` of `π` and regular character `Θ` of
+  `σ` with trivial split character, take `f(g) = ⟪x,π(g⁻¹)x⟫`. Then
+  `M(f,Θ) ≠ 0 ↔ π.IsEquivalent σ`. Derived from Wallach §§1.3.3, 8.6.4 and
+  8.7.3–4, pp. 23–24, 322–325. Apply the elliptic integration formula for
+  the tempered trace on the cusp form of A8. For probability torus measure
+  the full conjugation integral absorbs the quotient normalization, and
+  division by `|W|` gives the trace. Schur orthogonality makes it zero for
+  inequivalent representations and `‖x‖² / d_π` otherwise, where `d_π > 0`
+  is the formal degree for `μ`. The statement needs no formal degree choice.
+  Inputs D7A.3, A8, WP5, D13.1′. Consumers are both model assemblies.
+
+#### Assemblies and order of proof
+
+The three named reduction statements below are internal implications. No
+source states them with these premises. All the premises are on `R` except
+A1, which ranges over **all** linear groups in universes `u,v` with the same
+representation universe `w`. A3 quantifies over upper groups in those
+universes. Take S13.1 for each Borel structure on `R.zeroGroup`.
+
+* `SemisimpleDiscreteSeriesParametrizationReductionStatement` takes A1–A4,
+  A6–A10 and S13.1. Use A2, A1, A3 to obtain a model for each parameter.
+  Globalize by S2.11. Irreducibility follows by taking compact-finite vectors
+  of a closed invariant subspace and its orthogonal complement. A4 gives
+  discrete series, S13.1 supplies `Θ` (central scalars by Schur), and A6 gives
+  the label. For any discrete series use a nonzero compact-finite vector,
+  A8 and A9. A7 identifies the moment with that of the constructed member
+  at the detected parameter, so A10 gives equivalence. Transfer the trace by
+  `hasTraceOn_of_continuousLinearEquiv`. Two labelled members with conjugate
+  parameters give equal torus traces by A7, hence are equivalent by A10
+  applied also to the self pairing. Conversely equivalent members give the
+  same regular trace by `normOneRegularCharacter` and hence conjugate labels
+  by A7. Transfer the scalar centre of the enveloping algebra from the
+  model of the given parameter by differentiating an intertwiner. Use
+  `discreteSeriesParameterCentreAction` with `compactCartanExponential` for
+  the group centre. Compare Wallach pp. 323–325 and Harish-Chandra II p. 96.
+* `SemisimpleDiscreteSeriesExistenceReductionStatement` takes the semisimple
+  parametrization, A8 and A9. Semisimplicity kills `lieSplitComponent`, hence
+  fullness by `connectedComponentOfOne_le_zeroGroup_of_lieSplitComponent_eq_bot`.
+  Use `discreteSeriesHilbertCoefficients` with the comapped Haar measure.
+  A8 and A9 applied to the inverse diagonal coefficient give necessity. For
+  sufficiency choose a positive system (`exists_isDominant_positiveRootsOf`
+  at zero). Its half sum is regular by `isStrictlyDominant_two_rho` and
+  shifted by the trivial character, also for the empty root system.
+  Compare Harish-Chandra II p. 90 and Wallach p. 259.
+* `SemisimpleDiscreteSeriesLowestKTypeReductionStatement` takes A1–A7, A10
+  and S13.1. Construct at the given label as above and identify by the self
+  pairing and A7, A10. Transport the compact highest spaces under the
+  intertwiner on smooth compact-finite vectors for every Harish-Chandra
+  action. Apply A5. Compare Borel–Wallach p. 40 and Knapp pp. 310–311.
+
+The final items are the unchanged statements, all on connected linear groups
+with trivial Lie radical and finite centre.
+
+* `SemisimpleDiscreteSeriesParametrizationStatement` is `parametrizationOnSlice`
+  for every Borel structure, Haar measure and compact Cartan, with all five
+  clauses of S6.1′. Its input is the first assembly. It feeds the second and
+  `discreteSeriesParametrizationReduction` together with the central product
+  and compact Cartan exponentials.
+* `SemisimpleDiscreteSeriesExistenceStatement` gives the equivalence for all
+  Haar measures on `G` and all Hilbert coefficients from the second assembly.
+  It feeds `discreteSeriesConnectedReduction` with `CompactCentreTemperedStatement`
+  and `CompactCentreDerivedProductStatement`.
+* `SemisimpleDiscreteSeriesLowestKTypeStatement` takes the parameter predicate
+  (which includes Haar) to `hasLowestKType` from the third assembly. It feeds
+  `discreteSeriesLowestKTypeReduction` together with S6.1′ and the central
+  product. Sources for these endpoints are those of the corresponding
+  assemblies.
+
+Organize proofs in parallel by subject. Start A2 (group structure), A5 and
+A7 (compact roots), A1 (algebraic construction and translation), A4 (chamber
+estimate), A6 (compact character comparison), A8 (cusp coefficients) and A9
+(cusp limit and Fourier calculation) independently. Follow A5 with A3 and
+A8 with A10. Prove the two model assemblies together to share globalization,
+trace and equivalence transport. The existence assembly is independent once
+its three inputs are treated as hypotheses. Apply the reductions in the
+order parametrization, existence, with lowest type independent of those two.
+The connected compact-centre arguments include `U(p,q)` and the relevant
+connected norm-one groups. The final items apply to their semisimple derived
+groups. For general linear and similitude groups use the WP7 reductions with
+their stated slice and component hypotheses.
+
 ### WP8. The Langlands classification
 
 - D8.1 `IsLanglandsData P σ ν` (`P` a parabolic pair, `σ` irreducible tempered on `M`,
