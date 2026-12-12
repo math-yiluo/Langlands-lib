@@ -43,6 +43,12 @@ a reduction derives a statement from other named statements.
   Literature ID `chinta-offen-2013-metaplectic-casselman-shalika`. SHA-256
   `e39d36a3395f14ba6302d7f6d2c65dcb06b9122707ba6ac62622cd8bb96ec6d6`.
   [DOI 10.1353/ajm.2013.0013](https://doi.org/10.1353/ajm.2013.0013)
+- Y. Z. Flicker, *Automorphic forms on covering groups of GL(2)*,
+  Invent. Math. 57 (1980), pp. 119–182. The PDF page is the printed page
+  minus 118.
+  Literature ID `flicker-1980-covering-groups-gl2`. SHA-256
+  `ae4892286494572ea18a512b802c66f7d83af68c1e3dd603d7283e6e63a35d3b`.
+  [DOI 10.1007/BF01390092](https://doi.org/10.1007/BF01390092)
 - Y. Z. Flicker, *On the symmetric square. Unit elements*, Pacific J.
   Math. 175 (1996), pp. 507–526, with the Appendix "On the transfer sign
   of endo-lifting", pp. 520–522.
@@ -68,18 +74,49 @@ a reduction derives a statement from other named statements.
   Literature ID `kaplan-lapid-zou-2023-classification`. SHA-256
   `5441db142174fa200d1f75497283923a5f3121b9f900e537d18e4867d760c9d6`.
   [DOI 10.1090/ert/659](https://doi.org/10.1090/ert/659)
+- D. Kazhdan, *Cuspidal geometry of p-adic groups*, J. Analyse Math. 47
+  (1986), pp. 1–36. The PDF page is the printed page.
+  Literature ID `kazhdan-1986-cuspidal-geometry`. SHA-256
+  `06821a391bee5ae07e42cd1c5dfacb0a040f1e6bf0a636c88401309a35b3a886`.
+  [DOI 10.1007/BF02792530](https://doi.org/10.1007/BF02792530)
 - D. A. Kazhdan and S. J. Patterson, *Towards a generalized Shimura
   correspondence*, Adv. Math. 60 (1986), pp. 161–234. The PDF page is
   the printed page minus 160.
   Literature ID `kazhdan-patterson-1986-generalized-shimura`. SHA-256
   `41f866bb205453cb19f238de19ea194a99fd131fcb0234c468f53b4be11bbc0a`.
   [DOI 10.1016/0001-8708(86)90009-3](https://doi.org/10.1016/0001-8708(86)90009-3)
+- W.-W. Li, *La formule des traces pour les revêtements de groupes
+  réductifs connexes. II. Analyse harmonique locale*, Ann. Sci. Éc.
+  Norm. Supér. (4) 45 (2012), pp. 787–859. The PDF page is the printed
+  page minus 785.
+  Literature ID `li-2012-trace-formula-coverings-II`. SHA-256
+  `418999db4c10b5ef96cc03845418e334f9818555e7e64a852d7b9d23da745a61`.
+  [DOI 10.24033/asens.2178](https://doi.org/10.24033/asens.2178)
+- W.-W. Li, *La formule des traces pour les revêtements de groupes
+  réductifs connexes. IV. Distributions invariantes*, Ann. Inst.
+  Fourier 64 (2014), pp. 2379–2448. The PDF page is the printed page
+  minus 2377.
+  Literature ID `li-2014-trace-formula-coverings-IV`. SHA-256
+  `5e29a8778fda5dd7c8a2502b093e2c66ea1ad183312e76a43d7ab38f3cbf3185`.
+  [DOI 10.5802/aif.2915](https://doi.org/10.5802/aif.2915)
 - H. Matsumoto, *Sur les sous-groupes arithmétiques des groupes
   semi-simples déployés*, Ann. Sci. École Norm. Sup. (4) 2 (1969),
   pp. 1–62. The PDF page is the printed page plus one.
   Literature ID `matsumoto-1969-sous-groupes-arithmetiques`. SHA-256
   `4ac51e1290e2ab3c633d5a55378eb078f88d824bb3d28aac3585fce0595db5ca`.
   [DOI 10.24033/asens.1174](https://doi.org/10.24033/asens.1174)
+- P. Mezo, *Comparisons of general linear groups and their metaplectic
+  coverings II*, Represent. Theory 5 (2001), pp. 524–580. The PDF page
+  is the printed page minus 523.
+  Literature ID `mezo-2001-comparisons-metaplectic-II`. SHA-256
+  `51e9a97c6b1a71a617487b57629ff6f4976a365054eb3c7f777aa6dea6554996`.
+  [DOI 10.1090/S1088-4165-01-00122-6](https://doi.org/10.1090/S1088-4165-01-00122-6)
+- P. Mezo, *Comparisons of general linear groups and their metaplectic
+  coverings I*, Canad. J. Math. 54 (2002), pp. 92–137. The PDF page is
+  the printed page minus 91.
+  Literature ID `mezo-2002-comparisons-metaplectic-I`. SHA-256
+  `eb7ddf0346f3d268e5289345533f6ad773f427faecb6806eb2b63332973d1b04`.
+  [DOI 10.4153/CJM-2002-004-8](https://doi.org/10.4153/CJM-2002-004-8)
 - P. Mezo, *Metaplectic tensor products for irreducible representations*,
   Pacific J. Math. 215 (2004), pp. 85–96.
   Literature ID `mezo-2004-metaplectic-tensor-product`. SHA-256
@@ -516,3 +553,47 @@ row lists definitions for the adelic discrete spectrum over a number field.
 | Zou 2023, Proposition 3.17 and Lemmas 3.18–3.19 ("Pages 18–19 of 33"); Flicker–Kazhdan 1986, Proposition 27, printed p. 98. | `KPTemperedClassificationStatement`: every product `IsKPInducedProduct` of genuine square-integrable representations is tempered; for \(r>0\) every genuine irreducible tempered representation is such a product; two products are isomorphic exactly when their central characters agree and their factors match up to a permutation of the blocks and weak equivalence (`IsKPWeaklyEquivalent`, twists by \(\chi\circ\det\) with \(\chi^n=1\)). |
 | Zou 2023, Proposition 3.20 and the remark after its proof ("Page 19 of 33"); Remark 3.2 ("Page 10 of 33"). | `KPTemperedCorrespondenceStatement`, with \(\omega\), \(\tilde\omega\) as in `KPMetaplecticCorrespondenceStatement`: every metic irreducible essentially tempered representation of \(\mathrm{GL}_r(F)\) with central character \(\omega\) (a product of essentially square-integrable representations whose central characters are trivial on \(\mu_n(F)\)) is the lift of a genuine irreducible essentially tempered representation with central character \(\tilde\omega\), unique up to isomorphism, and every such genuine representation lifts to some metic one. Uniqueness of the metic lift is not asserted, following Zou's remark. |
 | Flicker–Kazhdan 1986, §18, printed p. 81 (PDF p. 29), and §28, printed p. 104 (PDF p. 52). | `KPAdelicDiscreteSpectrum` defines, for an adelic cover over a number field and a homomorphism `σ` from the rational points, `kpSplitCentreLift` (the subgroup generated by the \(n\)-th powers of lifts of the positive real scalars), the quotient `KPAutomorphicQuotient`, right invariance of a measure on it (`IsKPQuotientRightInvariant`), the right regular representation `kpL2RightAction` on \(L^2\), its genuine part `kpGenuineL2`, `IsKPDiscreteAutomorphicRepresentation` (a closed irreducible invariant subspace of the genuine part) and `IsKPL2RightTranslationIsotypic`, the occurrence of a local representation along a homomorphism into the adelic cover. |
+
+## Local harmonic analysis on the covers
+
+The statements of this section concern the Kazhdan–Patterson cover
+\(\tilde G\) of \(\mathrm{GL}_r(F)\) for a nonarchimedean local field
+\(F\) of characteristic zero containing a primitive \(n\)-th root of
+unity. They are the local inputs of the simple trace formula of
+Flicker–Kazhdan. Li proves the first two, and derives the fourth, for
+finite central covers of connected reductive groups. Each module states
+its theorem and does not prove it.
+
+| Source locator | Library declarations and hypotheses |
+| --- | --- |
+| Li 2012, Théorème 4.3.2, printed pp. 820–821 (PDF pp. 35–36), and Corollaire 4.3.3, printed p. 821 (PDF p. 36). | `KPCharacterLocalIntegrabilityStatement`: the distribution character of an irreducible admissible representation of the cover is given by a locally integrable function; that function gives the character value at every element over a regular semisimple element of \(\mathrm{GL}_r(F)\), and its product with \(\lvert D\rvert^{1/2}\) is locally bounded. |
+| Li 2012, Théorème 5.8.10, printed p. 855 (PDF p. 70); Kazhdan 1986, Theorem 0, printed p. 2. | `IsGoodCoverElement` defines the good elements of a central extension. `KPKazhdanDensityStatement`: for an anti-genuine Schwartz–Bruhat function \(f\) on the cover, four conditions are equivalent: \(f\) is a combination of differences of functions and their conjugates; the orbital integrals of \(f\) at good regular semisimple elements vanish; the characters of the irreducible genuine representations vanish at \(f\); the characters of the irreducible genuine tempered representations vanish at \(f\). |
+| Flicker–Kazhdan 1986, formula (14.1), printed p. 73 (PDF p. 21), and its application in §15, printed pp. 73–74 (PDF pp. 21–22). | `KPWeylIntegrationFormulaStatement`: the integral over \(\tilde G\) of a product \(\chi f\) of a genuine conjugation-invariant function \(\chi\) and an anti-genuine function \(f\) is a sum, over the conjugacy classes of maximal tori \(T\) of \(\mathrm{GL}_r(F)\), of integrals over their preimages \(\tilde T\) in \(\tilde G\); only the good elements of \(\tilde T\) contribute. |
+| Flicker–Kazhdan 1986, §24, printed pp. 93–94 (PDF pp. 41–42), Proposition 25, printed p. 94 (PDF p. 42), and §25.1, printed p. 95 (PDF p. 43); Kazhdan 1986, Theorem K, printed p. 7; Li 2012, Remarque 5.8.11, printed p. 856 (PDF p. 71). | `KPEllipticOrthogonalityStatement`: for irreducible genuine square-integrable representations \(\rho\), \(\pi\) of the cover, the set of elliptic tori in a set of representatives is finite, the integrands \(\lvert D(t)\rvert\,\lvert W(T)\rvert^{-1}\,\Theta_\rho(t)\,\overline{\Theta_\pi(t)}\) on the good regular elements of \(\tilde T/\tilde Z\) exist and are integrable, and Flicker–Kazhdan's elliptic inner product \(\langle\chi_\rho,\chi_\pi\rangle\) is \(1\) if \(\rho\) and \(\pi\) are equivalent and \(0\) otherwise. |
+
+## Trace formulas and the global correspondence
+
+The statements of this section concern the number field cover
+\(\tilde G(\mathbb A_K)\) of \(\mathrm{GL}_r(\mathbb A_K)\) of Kazhdan
+and Patterson, with the objects of `KPAdelicDiscreteSpectrum`, and the
+local rank-two statement on which the global rank-two statement rests.
+The global lifting relation `IsKPFinitePlaceGlobalLift` of the module
+`KPGlobalLiftStatement` asks for Zou's character relation (3.2) between
+the local components at a finite place. The global statements about a
+cuspidal representation \(\pi\) of \(\mathrm{GL}_r(\mathbb A_K)\)
+assume that \(\pi\) is trivial on the split centre and spherical at the
+infinite places (`IsCuspidalRealizationSphericalAtInfinity`); the three
+global correspondence statements also assume that \(\pi\) is metic at
+every finite place (`IsKPMeticLocalComponent`). They fix a faithful
+character of \(\mu_n(K)\) and a nonzero finite right-invariant measure
+on the automorphic quotient. Each module states its theorem and does not
+prove it.
+
+| Source locator | Library declarations and hypotheses |
+| --- | --- |
+| Flicker–Kazhdan 1986, §18, Theorem and formula (18.1), printed p. 81 (PDF p. 29), and the Remark, printed p. 82 (PDF p. 30). | `KPSimpleTraceFormulaStatement`: for a test function on \(\bar G=\tilde G(\mathbb A_K)/\tilde A\) that is a convolution of two functions cuspidal at a finite place \(u_0\) and is supported on the elements whose component at a finite place \(u_1\) is regular elliptic, the operator on \(L^2\) is trace class and its trace is a finite sum of volumes times orbital integrals at rational regular elliptic elements. The module proves that \(\tilde A\) is normal (`kpSplitCentreLift_normal`) and acts trivially on \(L^2\) (`kpL2RightAction_eq_one_of_mem_splitCentreLift`), and defines the right regular representation `kpSplitCentreQuotientAction` of \(\bar G\). |
+| Flicker–Kazhdan 1986, §20, the Proposition and identity (20.1), printed pp. 85–86 (PDF pp. 33–34), and the Corollary of §18, printed p. 82 (PDF p. 30). | `KPTraceComparisonStatement`: for a cuspidal automorphic representation \(\pi\) of \(\mathrm{GL}_r(\mathbb A_K)\) and a finite set \(V\) of finite places outside which \(\pi\) is unramified and \(n\) is a unit, there are a nonzero constant \(C\) and genuine discrete automorphic representations \(\tilde\pi_i\) of the cover, each lifting \(\pi\) at the finite places outside \(V\), with \(\prod_{v\in V}\mathrm{tr}\,\pi_v(f_v)=C\sum_i\prod_{v\in V}\mathrm{tr}\,\tilde\pi_{i,v}(\tilde f_v)\) for matching test functions satisfying the conditions of the Corollary of §18 at two places \(u_0\), \(u_1\). The module defines the central averages `glCentralAverage` and `centerAverage`, matching through central averages (`AreKPCentralAverageMatching`), and the local conditions `IsGLSupercuspForm`, `IsCoverSupercuspForm`, `HasVanishingNonEllipticOrbitalIntegrals` and `HasVanishingNonEllipticCoverOrbitalIntegrals`. |
+| Flicker–Kazhdan 1986, §28, the Theorem, printed pp. 104–106 (PDF pp. 52–54); §26, printed pp. 95–96 (PDF pp. 43–44); §27.3, printed p. 103 (PDF p. 51). | `KPGlobalLiftStatement`, for \(r\ge 2\) and every twist \(c\): if \(\pi\) is moreover essentially square-integrable at three distinct finite places and supercuspidal at one of them, some genuine discrete automorphic representation \(V\) of the cover lifts to \(\pi\) at every finite place, and every genuine discrete automorphic representation that lifts to \(\pi\) at almost all finite places and has elliptic components (`IsKPFinitePlaceEllipticComponent`) at two of the three places equals \(V\). The module defines the local and global lifting relations `IsKPFinitePlaceLocalLift` and `IsKPFinitePlaceGlobalLift`, the twisted local covers (`kpFinitePlaceTwistedCocycle`, `kpFinitePlaceTwistedCoverEquiv`, `kpFinitePlaceTwistedAdelicEmbedding`), local components of cuspidal realizations (`IsCuspidalRealizationLocalComponent`) and metic representations (`IsKPMeticRepresentation`, `IsKPMeticLocalComponent`). |
+| Mezo 2001, Theorem 13.1 (iii), §13, printed pp. 573–574 (PDF pp. 50–51), and Assumption 1, §2, printed pp. 526–527 (PDF pp. 3–4); Mezo 2002, §3.1, printed p. 103 (PDF p. 12). | `KPMezoAssumptionOne n r c` is Mezo's Assumption 1: for every \(1<i\le r\), \(n\) is prime to \(i\) and to \(i(1+2c)-1\). `IsKPL2UnitarilyEquivalent` says that two closed subspaces of \(L^2\) are equivalent unitary representations of the adelic cover. `KPCuspidalGlobalCorrespondenceStatement`, for \(r\ge 2\) under `KPMezoAssumptionOne`: some genuine discrete automorphic representation \(V\) lifts to \(\pi\) at every finite place, and every genuine discrete automorphic representation that lifts to \(\pi\) at almost all finite places is unitarily equivalent to \(V\). Mezo's Assumption 2 is not a premise. |
+| Flicker 1980, §5.2, the Theorem and its Corollary, printed pp. 174–175 (PDF pp. 56–57), with Definition 1 of §5.0, printed pp. 171–172 (PDF pp. 53–54). | `KPRankTwoLocalCorrespondenceStatement`, for the cover of \(\mathrm{GL}_2(F)\) with twist \(0\), where "corresponds" is Zou's character relation (3.2) together with \(\tilde\omega(s(z^n))=\omega(z)\) for the central characters: every irreducible admissible genuine representation corresponds to some representation of \(\mathrm{GL}_2(F)\); representations corresponding to equivalent ones are isomorphic; every irreducible supercuspidal representation of \(\mathrm{GL}_2(F)\) whose central character is trivial on \(\mu_n(F)\) corresponds to a quasicuspidal genuine one; for odd \(n\) a quasicuspidal genuine representation corresponds only to supercuspidal ones. |
+| Flicker 1980, §5.3, the Theorem, its remarks and part (a) of its Corollary, printed pp. 179–180 (PDF pp. 61–62), with Definition 2 of §5.0, printed p. 172 (PDF p. 54). | `KPRankTwoGlobalCorrespondenceStatement`, for \(r=2\) and twist \(0\), with no condition relating \(n\) and the rank: some genuine discrete automorphic representation \(V\) of the cover lifts to \(\pi\) at every finite place, and every genuine discrete automorphic representation that lifts to \(\pi\) at almost all finite places equals \(V\). |
