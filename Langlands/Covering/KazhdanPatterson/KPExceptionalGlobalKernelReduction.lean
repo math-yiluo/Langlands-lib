@@ -72,6 +72,7 @@ continued series (`KPEisensteinLocalRegularizationStatement`) and its detection 
 constant term (`KPEisensteinConstantTermDetectionStatement`), together with
 `meas(𝔸_K / K) = 1` for `μ`, imply `KPExceptionalGlobalKernelProperties`. -/
 def KPExceptionalGlobalKernelReduction : Prop :=
+  have := ‹Finite A›
   KPEisensteinUniformHolomorphyProperties D c hOpen hπ hA σ hσ ε →
   KPContinuedConstantTermProperties D c hOpen hπ hA σ hσ ε →
   KPNormalizedIntertwiningHolomorphyProperties D c hOpen hπ hA σ hσ ε →

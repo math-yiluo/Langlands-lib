@@ -50,6 +50,7 @@ terms satisfy the hypotheses of `KPExceptionalWeylSumLimit`, and whose longest t
 abbrev KPExceptionalBorelConstantTermLimit (U : UnipotentLiftFamily p s)
     (l : upperUnipotent r (Adeles K) →* E) (μ : @Measure (Adeles K) (borel (Adeles K))) :
     Prop :=
+  have := ‹ContinuousMul E›
   IsCovolumeOneAdeleHaar μ → Continuous l → IsCompatibleBorelLift U l →
   (∀ a : upperUnipotent r K, l (rationalUpperUnipotent a) = s a.val) →
   ∀ (L : Filter (Fin r → ℂ)), L.NeBot → L ≤ 𝓝 0 →
