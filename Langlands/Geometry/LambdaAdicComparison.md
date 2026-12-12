@@ -45,8 +45,12 @@ unit of \(Lf^*\dashv Rf_*\), the proper isomorphism \(Rf_!\simeq Rf_*\),
 and composition of compactly supported pushforwards. For the finite
 geometric étale torsor projection, `cohomologyTrace` compares
 `inverseImageTrace` with `proEtaleTrace` after the inverse of `pullbackIso`.
-The latter trace uses the counit of the étale adjunction \(Rf_!\dashv Lf^*\)
-and composition of compactly supported pushforwards.
+For a torsor `Q` with proof `hQ`, `proEtaleTrace ℓ X Q hQ M` specializes
+`proEtaleGaloisTrace` to the action `a ↦ deck Q a⁻¹`. It identifies compactly
+supported cohomology on the total space with that of \(Rf_! Lf^* M\),
+uses \(Rf_!\simeq Rf_*\) for the finite projection and applies the Galois
+covering trace \(Rf_* Lf^* M\to M\). Inversion accounts for the order of
+composition of deck transformations.
 
 For \(x:\operatorname{Spec}\Omega'\to X\) with \(\Omega'\) separably closed,
 `etaleStalk` takes sections after étale inverse image to the point. These

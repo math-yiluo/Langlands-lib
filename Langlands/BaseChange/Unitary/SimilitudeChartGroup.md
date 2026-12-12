@@ -1,7 +1,8 @@
 # Regular comparisons for common-multiplier charts
 
 `SimilitudeChartDatum` has a cyclic unramified étale scalar algebra \(E_0/F_0\)
-and a finite family of relative similitude data over \(F_i\). Its equivariant
+and a family of relative similitude data over \(F_i\). The three chart comparison
+statements use a finite nonempty index type for this family. The equivariant
 tensor coordinates identify \(F_i\otimes_{F_0}E_0\) with the scalar extension
 algebra of each factor. They include the split quadratic algebra, with the
 exchange action. The ordinary and extension point groups \(P_0,P_E\) are the

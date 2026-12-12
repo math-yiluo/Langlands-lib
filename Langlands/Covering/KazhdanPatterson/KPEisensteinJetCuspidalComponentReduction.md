@@ -10,7 +10,9 @@ KPEisensteinJetCuspidalComponentStatement`
 
 (universes `u`, `w`), and proves the reduction statement: the theorem
 `kpEisensteinJetCuspidalComponentReduction` applies `kpEisensteinJetCuspidalComponent_of_inputs`,
-which takes the two hypotheses as arguments. The module does not prove either hypothesis.
+which applies the continuation hypothesis to the chosen section and invokes
+`kpEisensteinJetCuspidalComponent_of_section_continuation`. The latter theorem uses the
+Fréchet continuation of that section with the convergence-chamber vanishing hypothesis.
 `KPCoverFrechetContinuationStatement` is stated in
 `Langlands.Covering.KazhdanPatterson.KPEisensteinLocalRegularizationInputs`. The conclusion
 `KPEisensteinJetCuspidalComponentStatement` is stated in
@@ -164,11 +166,12 @@ lift of `G(k)`, which is the situation of the cover `E` with the lift `σ`.
   is a topological additive group because `π` is a covering map
   (`UniformGrowthFrechetSpace.isTopologicalAddGroup`).
 
-- `kpEisensteinJetCuspidalComponent_of_inputs`. Fix the data and hypotheses of the target: the
-  continued series `Eis` on the open dense set `U`, equal to `kpEisensteinSeries D σ (F ν)` in the
-  dominant range for flat families `F`; a section `f`; `W` open, `d` and `G` holomorphic on `W`
-  with `d ν * Eis ν f g = G ν g` on `W ∩ U`; all line jets `lineJet G ν e j` (`ν ∈ W`) smooth
-  metaplectic forms. Fix `ν₀ ∈ W`, a direction `e`, `j`, a shape `P` other than the Borel shape,
+- `kpEisensteinJetCuspidalComponent_of_section_continuation`. Fix a section `f` and its
+  continued series `Eis` on the open dense set `U`. It equals `kpEisensteinSeries D σ (F ν)` in
+  the dominant range for flat families `F` through `f`. Let `W` be open, with `d` and `G`
+  holomorphic on `W` and `d ν * Eis ν g = G ν g` on `W ∩ U`. Assume all line jets
+  `lineJet G ν e j` (`ν ∈ W`) are smooth metaplectic forms.
+  Fix `ν₀ ∈ W`, a direction `e`, `j`, a shape `P` other than the Borel shape,
   `μ`, `F₀` and a test function `χ` with the weighted finiteness condition, and put
   `θ = genuineEisensteinSeries σ P χ`.
   1. If `r = 0` there is only one block shape (a shape of `0` has no blocks), so `P` is the Borel
@@ -187,8 +190,8 @@ lift of `G(k)`, which is the situation of the cover `E` with the lift `σ`.
      `ψ ν = 0`. The dominant range is open and nonempty (`isOpen_setOf_isKPEisensteinDominant`,
      `nonempty_setOf_isKPEisensteinDominant`).
   5. Every `t : ℂʳ` lies in the domain of a local numerator chart of `ψ`.
-     `KPCoverFrechetContinuationStatement` gives a meromorphic family `F'` with values in a
-     Fréchet space, equal to `Eis · f` on its domain of holomorphy `S`.
+     The continuation hypothesis for `f` gives a meromorphic family `F'` with values in a
+     Fréchet space, equal to `Eis` on its domain of holomorphy `S`.
      `exists_holomorphicNumerator_of_isMeromorphicOn` gives a connected open `W_t ∋ t`, a scalar
      `q` not identically zero near `t` and `k` with `q • F' = k` on `S ∩ W_t`. Then
      `(W_t, q, Λ ∘ k, image of S)` is a chart, by step 3 and the density of `S` given by the flat

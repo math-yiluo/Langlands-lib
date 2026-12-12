@@ -249,7 +249,10 @@ theorem compactRestriction_toLinearMap (s : Fin B.length → ℂ)
 
 end IsCommonRealLeviQuotient
 
-/-- Isomorphic real blocks admit common principal-series quotient distributions. -/
+/-- Two families of irreducible admissible real Levi blocks admit distribution quotients
+from the same principal-series characters if their compact-finite modules are identified
+blockwise by complex-linear isomorphisms intertwining the orthogonal group and real Lie
+algebra actions. -/
 theorem exists_commonRealLeviQuotient (π δ : Blocks ℝ B)
     (hπ : ∀ i, (π i).IsIrreducibleAdmissible) (hδ : ∀ i, (δ i).IsIrreducibleAdmissible)
     (E : ∀ i, (π i).KFinite ≃ₗ[ℂ] (δ i).KFinite)

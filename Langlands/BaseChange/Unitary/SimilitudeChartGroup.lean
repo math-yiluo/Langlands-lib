@@ -226,7 +226,7 @@ end Classes
 section RelativeComparisons
 
 variable {F₀ : Type*} [Field F₀] [CharZero F₀] [TopologicalSpace F₀] [ValuativeRel F₀]
-  [IsNonarchimedeanLocalField F₀] {I : Type*} [Finite I] [Nonempty I]
+  [IsNonarchimedeanLocalField F₀] {I : Type*}
   {F : I → Type*} [∀ i, Field (F i)] [∀ i, CharZero (F i)] [∀ i, Algebra F₀ (F i)]
   [∀ i, TopologicalSpace (F i)] [∀ i, ValuativeRel (F i)]
   [∀ i, IsNonarchimedeanLocalField (F i)]
@@ -236,7 +236,7 @@ variable {F₀ : Type*} [Field F₀] [CharZero F₀] [TopologicalSpace F₀] [Va
 /-- On the regular locus the relative norms and the common scalar norm describe the
 chart fibre. Every eligible ambient twisted class can be represented at a chosen
 preimage of the multiplier, and the two quotient groups index finite chart fibres. -/
-def ChartNormFibreComparison : Prop :=
+def ChartNormFibreComparison [Finite I] [Nonempty I] : Prop :=
   (∀ s : D.extension.Lˣ, D.scalarNorm (D.scalarsₑ s) = D.scalars₀ (D.commonNorm s)) ∧
   (D.Qₑ c).map D.scalarNorm ≤ D.Q₀ c ∧
   D.Bₑ ⊓ D.scalarNorm.ker = D.Bₑ.map D.coboundary ∧
@@ -296,13 +296,15 @@ attribute [local instance high] SimilitudeModel.borelMeasurableSpace
 attribute [local instance] SimilitudeModel.borelSpace
 
 variable {F₀ : Type*} [Field F₀] [CharZero F₀] [TopologicalSpace F₀] [ValuativeRel F₀]
-  [IsNonarchimedeanLocalField F₀] {I : Type*} [Fintype I] [Nonempty I]
-  {F : I → Type*} [∀ i, Field (F i)] [∀ i, CharZero (F i)] [∀ i, Algebra F₀ (F i)]
+  [IsNonarchimedeanLocalField F₀] {I : Type*}
+
+namespace SimilitudeChartDatum
+
+variable [Fintype I] {F : I → Type*} [∀ i, Field (F i)] [∀ i, CharZero (F i)]
+  [∀ i, Algebra F₀ (F i)]
   [∀ i, TopologicalSpace (F i)] [∀ i, ValuativeRel (F i)]
   [∀ i, IsNonarchimedeanLocalField (F i)]
   {n : ℕ} [NeZero n] (D : SimilitudeChartDatum (F₀ := F₀) F n)
-
-namespace SimilitudeChartDatum
 
 /-- Products of the diagonal tori and upper unipotent radicals. -/
 abbrev T₀ := ∀ i, (D.relative i).base.T
@@ -399,10 +401,15 @@ def IsChartNormPair (c : ChartMultiplierConstraint)
 
 end SimilitudeChartDatum
 
+variable {F : I → Type*} [∀ i, Field (F i)] [∀ i, CharZero (F i)] [∀ i, Algebra F₀ (F i)]
+  [∀ i, TopologicalSpace (F i)] [∀ i, ValuativeRel (F i)]
+  [∀ i, IsNonarchimedeanLocalField (F i)]
+  {n : ℕ} [NeZero n] (D : SimilitudeChartDatum (F₀ := F₀) F n)
+
 /-- Chart Cartan double cosets extend to the product with the same cocharacters.
 The normalized coefficients agree along the chart lattice, and the relative
 torus norm respects this lattice and the common scalar norm. -/
-def ChartSatakeComparison (c : ChartMultiplierConstraint) : Prop :=
+def ChartSatakeComparison [Fintype I] [Nonempty I] (c : ChartMultiplierConstraint) : Prop :=
   AmbientDoubleCosetRestricts (D.J₀ c) D.K₀ ∧
   AmbientDoubleCosetRestricts (D.Jₑ c) D.Kₑ ∧
   (∀ x : D.J₀ c, ∃ t : D.T₀, D.torusι₀ t ∈ D.J₀ c ∧
@@ -623,7 +630,7 @@ set_option synthInstance.maxHeartbeats 150000
 set_option maxHeartbeats 1800000
 
 variable {F₀ : Type*} [Field F₀] [CharZero F₀] [TopologicalSpace F₀] [ValuativeRel F₀]
-  [IsNonarchimedeanLocalField F₀] {I : Type*} [Finite I] [Nonempty I]
+  [IsNonarchimedeanLocalField F₀] {I : Type*}
   {F : I → Type*} [∀ i, Field (F i)] [∀ i, CharZero (F i)] [∀ i, Algebra F₀ (F i)]
   [∀ i, TopologicalSpace (F i)] [∀ i, ValuativeRel (F i)]
   [∀ i, IsNonarchimedeanLocalField (F i)]
@@ -658,7 +665,7 @@ def ChartAssociatedCentralizerMeasures (c : ChartMultiplierConstraint)
 /-- Disintegration of both regular product orbital integrals into chart sums.
 The multiplier identities identify the scalar support and the unit pieces of
 quotient mass one. -/
-def ChartQuotientMeasureComparison (c : ChartMultiplierConstraint) : Prop :=
+def ChartQuotientMeasureComparison [Finite I] [Nonempty I] (c : ChartMultiplierConstraint) : Prop :=
   letI : MeasurableSpace D.P₀ := borel D.P₀
   letI : BorelSpace D.P₀ := ⟨rfl⟩
   letI : MeasurableSpace D.Pₑ := borel D.Pₑ

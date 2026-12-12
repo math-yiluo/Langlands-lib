@@ -70,7 +70,8 @@ lisse system `S` on `X`. Put `T = π^* S` (via `D.pull`) and `M = D.realize X S`
   (`inverseImageTrace`);
 - `p'` for the pro-étale pullback `proEtalePullback ℓ π M` followed by
   `D.pullbackCoefficient π (𝟙 T)`, and `t'` for the inverse of the pullback isomorphism of `D`
-  followed by `proEtaleTrace ℓ π M`, both after `pointGrade ℓ Ω i`.
+  followed by the Galois covering trace `proEtaleTrace ℓ X Q hQ M`, both after
+  `pointGrade ℓ Ω i`. Here `hQ` is the finite geometric torsor hypothesis.
 
 The proof uses the standard derived categories.
 

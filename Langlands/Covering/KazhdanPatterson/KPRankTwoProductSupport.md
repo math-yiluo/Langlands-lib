@@ -1,0 +1,7 @@
+# Support on the rational torus in rank two
+
+The expansion in Kazhdan and Patterson, *Metaplectic forms*, §II.2, p. 120, requires control of the sum over rational diagonal elements. `finite_support` derives the compact-set finiteness hypothesis of `exists_kpRationalTorusNormSum_le_iwasawaWeight` for the rank-two inducing torus, assuming the tame centralizer decomposition and the inclusion of the rational scalar-power subgroup in the quotient kernel.
+
+At almost all finite places the integral diagonal lifts lie in the inducing torus since unit exponents vanish. Fix a nonzero value of the section. Outside a finite set its argument has component in the lifted level, so moving an integral diagonal lift to the right shows that its left scalar equals one. At any contributing value remove the local level component on the right. Commuting the remaining torus lift past an integral diagonal lift changes the value by the genuine character of the commutator. Right invariance and nonvanishing show this character value is one. Injectivity gives commutation.
+
+The tame centralizer decomposition now writes the diagonal tuple as a scalar-power tuple times units. The same exceptional set works throughout a compact set of ideles by the compact containment in S-unit ideles. The exponent calculation and finite image theorem used in `KPStarSectionSelmerSupport` then give the required finiteness. This argument needs no maximality hypothesis at exceptional places.

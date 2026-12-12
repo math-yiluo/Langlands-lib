@@ -1,0 +1,5 @@
+# The corrected star lift on scalar translates
+
+`Langlands.KazhdanPatterson.EllipticStar.star_scalar` proves the scalar invariance needed to compare the terms of the character transfer formula on the elliptic locus. It assumes a nonzero root-sum discriminant and the specified torus restriction of the twisted cocycle. The scalar is an $n$th root of unity. This is the scalar-root case relevant to Zou, Remark 3.3.
+
+For odd $n$ the existing scalar translation identity suffices. For even $n$, raising the Hilbert pairing to $\binom n2$ gives the quadratic symbol since $n-1$ is odd. The section of the scalar raised to the $n$th power therefore gives one quadratic self-pairing per index pair and the inverse of the scalar determinant correction. The commutator with the section of the matrix raised to the same binomial exponent contributes the quadratic pairing with the determinant to the power $r-1$. The class-two power formula combines these two factors. The scalar sign formula from `KPEllipticStarSign` and multiplicativity of the determinant correction then cancel them in the corrected lift.

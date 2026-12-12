@@ -1,0 +1,5 @@
+# The uniform equal-rank comparison for a supercuspidal second block
+
+In the Levi-stabilized version of Shahidi, *Fourier transforms of intertwining operators and Plancherel measures for GL(n)* (1984), Proposition 3.1, the uniform equal-rank measures can be chosen using the unitary supercuspidal case. The real determinant twist that unitarizes the second block preserves genericity and supercuspidality. It also preserves the value of the second central character at minus one, since the determinant norm of the scalar matrix minus one is one.
+
+The local coefficient of the twisted pair is obtained by rescaling the spectral variable. The smooth contragredient of the unramified twist is equivalent to the inverse unramified twist of the smooth contragredient. The gamma-factor transport therefore makes the same spectral substitution as the local coefficient, and that substitution fixes the central-character scalar in the comparison. Applying the inverse twist proves `leviUniformSupercuspidalEqualRank` with the original intertwining measure and the two self-dual Jacquet measures.

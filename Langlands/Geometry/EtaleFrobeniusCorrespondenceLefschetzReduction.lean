@@ -136,9 +136,9 @@ theorem frobeniusCorrespondenceLefschetz_of_comparison :
   let v' : S.obj ⋙ inverseImage c₂' 𝒪 ⟶ S.obj ⋙ inverseImage P.V.hom 𝒪 :=
     correspondenceCoefficient (pr := pr) (prC := prC) (L := L) hC.w.symm hc₂ v
   let 𝒦 := (B.realization.realize XΩ).obj S
-  let c := packageCorrespondence s P hc₂' hFjΩ B.realization S φ v'
+  let c := packageCorrespondence s P hP hc₂' hFjΩ B.realization S φ v'
   let points : c.FixedRationalPoints ≃ fixedPoints s P.V.hom c₂' Fj :=
-    packageFixedPointsEquiv s P hc₂' hFjΩ _ _
+    packageFixedPointsEquiv s P hP hc₂' hFjΩ _ _
   let : IsProper c.C.hom := inferInstanceAs (IsProper (P.V.hom ≫ s))
   let : IsProper c.c₂.left := by
     change IsProper (c₂' ≫ Fj)

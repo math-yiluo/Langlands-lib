@@ -1,0 +1,7 @@
+# Unimodularity of the centralizer of a lift
+
+The semisimple descent argument in W.-W. Li, *La formule des traces pour les revêtements de groupes réductifs connexes II*, §4.2, pp. 818–820, uses orbital measures in centralizers. The following derived measure comparison applies to a finite central cover whenever the centralizer projection to the units of the fixed algebra is continuous and open.
+
+For an open continuous homomorphism between second countable locally compact Hausdorff groups with compact kernel, `isMulRightInvariant_of_openMap_compact_ker` transfers unimodularity from the target to the source. Restrict the codomain to the open image. The resulting surjection is proper by `compactKernelProperMap`, so it pushes Haar measure forward to Haar measure. Restricting the target Haar measure to the same open subgroup gives a right invariant Haar measure. Haar uniqueness up to scale gives right invariance of the pushforward as well. Right translation upstairs scales Haar measure by the modular character. Pushing this identity forward and comparing Haar scalar factors shows that character is trivial.
+
+For `kpCentralizerUnits`, the map `kpCentralizerKernelCoefficient` records the coefficient coordinate on the kernel. The other coordinate equals one there, so this map is injective. For a finite coefficient group the kernel is thus finite and compact. Applying the transfer lemma proves `kpCentralizer_isMulRightInvariant` under unimodularity of the fixed unit group, with no regularity assumption on the chosen lift.

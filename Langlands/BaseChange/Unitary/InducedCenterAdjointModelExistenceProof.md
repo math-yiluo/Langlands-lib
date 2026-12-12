@@ -1,0 +1,7 @@
+# The adjoint model for an unramified group with induced centre
+
+The construction takes the adjoint quotient of the reductive integral group and the compatible images of its Borel and maximal torus. It uses their generic fibres and rational points for the adjoint Borel model. The induced centre gives the torus surjectivity used in the adjoint comparison, and the integral torus quotient supplies the comparison at the compact open level.
+
+A maximal split torus in the Borel torus supplies a cocharacter lattice. The proof chooses an integral basis from a splitting of that torus and uses it to form the valuation and root coordinates. The root model identifies the coordinates with the actual Borel weights, uses `multipliableRelativeRootMultiplicity` to compare a root with its double, and takes the opposite Borel from the opposite cocharacter.
+
+Labesse, *Fonctions élémentaires et lemme fondamental pour le changement de base stable*, §5, p. 525, uses surjectivity onto the adjoint group in the adjoint-type reduction. Li, *Some results on the unramified principal series of p-adic groups*, Corollary 2.6, p. 754, treats the semisimple adjoint case. The integral construction uses the reductive models discussed by Tits, *Reductive groups over local fields*, §3.8.1, p. 55. The relative roots, Borel sign and Weyl action follow Borel–Tits, *Groupes réductifs*, §5, pp. 95–101. [Borel–Tits](https://www.numdam.org/article/PMIHES_1965__27__55_0.pdf)

@@ -79,8 +79,10 @@ theorem wordLength_le (Q : RealLeviDistributions B) (p : ∀ i, Fin (Q.order i))
   Finset.le_sup (f := fun p : (∀ i, Fin (Q.order i)) => (leviWord B (fun i => Q.words i (p i))).length)
     (Finset.mem_univ p)
 
-/-- If the fine and coarse integrals converge, the coarse value on a quotient vector is the
-permuted quotient of the fine integral, with the integrability justified by the Levi majorants. -/
+/-- Suppose `Q` gives a Levi quotient, `L` bounds its derivative word lengths, and the Levi
+majorants are integrable through order `L`. If `A` realizes the coarse intertwining integral
+and the fine integral of `f` is a smooth function `w`, then `A` on the quotient of `f`
+equals the permuted distribution transform of `w`. -/
 theorem integral_value_eq (Q : RealLeviDistributions B) (χ : RealLeviCharacters B)
     (μ : AdditiveHaarMeasure ℝ) (σ : Equiv.Perm (Fin B.length)) (π : Blocks ℝ B)
     (hQ : IsLeviQuotient B π χ.fineBlocks Q.words Q.coeff Q.measures)

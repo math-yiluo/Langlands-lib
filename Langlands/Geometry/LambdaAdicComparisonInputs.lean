@@ -118,7 +118,6 @@ structure CohomologyStalkComparison (D : RealizationData P (Ω := Ω)) where
     letI : IsFinite Q.V.hom := hQ.2.1
     let Y := torsorTotal X Q
     let f := torsorProjection X Q
-    letI : Etale f.left := Q.V.prop
     letI : IsProper Y.base.hom :=
       inferInstanceAs (IsProper (Q.V.hom ≫ X.base.hom))
     (extendedLambdaModules P).map (Functor.whiskerLeft S.obj (inverseImageTrace Q 𝒪 hQ i)) ≫
@@ -127,7 +126,7 @@ structure CohomologyStalkComparison (D : RealizationData P (Ω := Ω)) where
         (pointGrade ℓ Ω i).map
           ((boundedConstructibleLowerShriek ℓ (toPoint Y.base)).map
               ((D.pullbackIso f).inv.app S) ≫
-            proEtaleTrace ℓ f ((D.realize X).obj S))
+            proEtaleTrace ℓ X Q hQ ((D.realize X).obj S))
   stalkIso (X : SeparatedFiniteType Ω) {Ω' : Type u} [Field Ω'] [IsSepClosed Ω']
     [Fact (ringChar Ω' ≠ ℓ)] (x : Spec (.of Ω') ⟶ X.base.left) :
     etaleStalk P x ≅ D.realize X ⋙ proEtaleStalk ℓ x 0

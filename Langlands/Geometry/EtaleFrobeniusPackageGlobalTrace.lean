@@ -45,7 +45,7 @@ def PackageGlobalComparisonStatement
     let XΩ := SeparatedFiniteType.of (Over.mk s)
     letI : IsProper XΩ.base.hom := ‹IsProper s›
     let 𝒦 := (B.realization.realize XΩ).obj S
-    let c := packageCorrespondence s P hc₂' hFjΩ B.realization S φ v
+    let c := packageCorrespondence s P hP hc₂' hFjΩ B.realization S φ v
     letI : IsProper c.c₂.left := by
       change IsProper (c₂' ≫ Fj)
       have : IsProper ((c₂' ≫ Fj) ≫ s) := by
@@ -100,11 +100,11 @@ theorem packageGlobalComparison
   let XΩ := SeparatedFiniteType.of (Over.mk s)
   have : IsProper XΩ.base.hom := ‹IsProper s›
   let 𝒦 := (B.realization.realize XΩ).obj S
-  let c := packageCorrespondence s P hc₂' hFjΩ B.realization S φ v
+  let c := packageCorrespondence s P hP hc₂' hFjΩ B.realization S φ v
   have : IsProper c.c₂.left := inferInstanceAs (IsProper (c₂' ≫ Fj))
   let R := (boundedConstructibleLowerShriek ℓ (toPoint XΩ.base)).obj 𝒦
   let : HasRightDual R := (nonempty_hasRightDual_point ℓ Ω R).some
-  refine ⟨⟨packageFixedPointsEquiv s P hc₂' hFjΩ _ _⟩,
+  refine ⟨⟨packageFixedPointsEquiv s P hP hc₂' hFjΩ _ _⟩,
     packageCohomologyComparison s P hP B S hc₂' hFjΩ φ v, ?_⟩
   obtain ⟨N, hN⟩ := B.eventuallyZero XΩ S
   refine ⟨N, hN, ?_⟩

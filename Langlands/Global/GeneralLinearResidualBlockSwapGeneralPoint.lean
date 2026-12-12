@@ -3,6 +3,8 @@ import Langlands.Global.AdelicIntertwiningIntegrability
 import Langlands.Global.AdelicIntertwiningFiniteSpanProof
 import Langlands.Global.GeneralLinearResidualBlockSwapMatrixIntegral
 import Langlands.Global.FiniteAdelicGL.RestrictedProduct
+import Langlands.Global.GeneralLinearStandardFamilyBlockCharacters
+import Langlands.Global.AdelicIntertwiningStandardizationProof
 
 /-! # The two-block swap at every adelic point
 
@@ -535,5 +537,90 @@ theorem exists_integrable_blockSwapTwistedKernel_of_any
     (z • lineParameter F r t) g (hR _ (hσ z hz) g)
   exact h.congr (Filter.Eventually.of_forall fun Y =>
     blockSwapMatrixIntegrand_eq_blockSwapTwistedKernel φ z g Y)
+
+section StandardFamily
+
+open GeneralLinearStandardFamily (family blockIndex parabolicIso parabolicIso_hom_comp
+  leviIso leviIso_hom_comp range_iU_comp_p_blockIndex isIwasawaCompact_p_blockIndex)
+
+local notation "fam" => family F N
+local notation "I" => blockIndex F N B
+local notation "J" => blockIndex F N C
+
+private local instance : IsAffineHom (G).X.hom :=
+  isAffineHom_groupScheme (n := Fin N) (R := 𝕜)
+
+attribute [local instance] StandardParabolicFamily.isClosedImmersion_p
+
+/-- The direction of the two-block spectral line in the standard parabolic family. -/
+def blockSwapLineFamilyParameter : ComplexCharacterParameter F ((fam).P I) :=
+  parameterRestrict (parabolicIso F B).hom (lineParameter F r t)
+
+omit [NumberField F] in
+private theorem leviIso_comp_blockLeviInclusion (E : BlockShape N) :
+    (leviIso F E).hom ≫ blockLeviInclusion F E =
+      (fam).l (blockIndex F N E) ≫ (parabolicIso F E).hom := by
+  let e := blockParabolicHom (Fin N) 𝕜 (blockShapeWeight E)
+  let : Mono e.hom.hom := Over.mono_of_mono_left _
+  let : Mono e := (Grp.forget _).mono_of_mono_map (f := e) (by change Mono e.hom.hom; infer_instance)
+  apply (cancel_mono e).mp
+  simp only [e, Category.assoc, parabolicIso_hom_comp, leviIso_hom_comp]
+
+omit [NumberField F] in
+private theorem blockIndex_radical_range (E : BlockShape N) :
+    SubgroupFunctor.range
+        (blockUnipotentInclusion F E ≫ blockParabolicHom (Fin N) 𝕜 (blockShapeWeight E)) =
+      SubgroupFunctor.range ((fam).iU (blockIndex F N E) ≫ (fam).p (blockIndex F N E)) := by
+  rw [range_iU_comp_p_blockIndex, blockUnipotentInclusion_comp,
+    (isRepresentedBy_blockUnipotent (Fin N) 𝕜 _).2, blockUnipotent_blockShapeWeight]
+
+set_option maxHeartbeats 1500000 in
+/-- The two-block line operator is the ordinary Weyl operator of the standard
+parabolic family for the block-swap point and the transported parameter. -/
+theorem exists_blockSwapIntertwiningOperatorOnLine_eq_family :
+    ∃ (c : (fam).M J ⟶ (fam).M I) (ret : (fam).P J ⟶ (fam).M J),
+      IsWeylConjugation ((fam).p I) ((fam).l I) ((fam).p J) ((fam).l J) w c ∧
+      (fam).l J ≫ ret = 𝟙 ((fam).M J) ∧
+      ∀ (φ : AdelicGL F N → ℂ) (z : ℂ),
+        (isIwasawaCompact_p_blockIndex F N B).intertwiningOperator
+          (isIwasawaCompact_p_blockIndex F N C) ((fam).iU I) ((fam).l I) ((fam).iU J)
+          c ret w (blockSwapSchemeSection F r t φ) (z • blockSwapLineFamilyParameter F r t) =
+        blockSwapIntertwiningOperatorOnLine F r t φ z := by
+  let eI := parabolicIso F B
+  let eJ := parabolicIso F C
+  let kI := leviIso F B
+  let kJ := leviIso F C
+  let c := kJ.hom ≫ cSwap ≫ kI.inv
+  let ret := eJ.hom ≫ π' ≫ kJ.inv
+  have hw : IsWeylConjugation p (blockLeviInclusion F B) q l' w cSwap :=
+    isWeylConjugation_of_blockPermutation F B C (blockSwap_same_levi_partition r t)
+  let : IsIso cSwap := hw.isIso
+  refine ⟨c, ret, ⟨by dsimp only [c]; infer_instance, ?_⟩, ?_, ?_⟩
+  · rw [← leviIso_hom_comp F B, ← Category.assoc ((fam).l J), ← leviIso_hom_comp F C]
+    simp only [c, kI, kJ, Category.assoc, Iso.inv_hom_id_assoc, hw.comp_eq]
+  · change (fam).l J ≫ eJ.hom ≫ π' ≫ kJ.inv = 𝟙 ((fam).M J)
+    rw [← Category.assoc ((fam).l J), ← leviIso_comp_blockLeviInclusion F r t C]
+    simp only [kJ, Category.assoc, ← Category.assoc l' π', blockSwap_targetRetraction F r t,
+      Category.id_comp, Iso.hom_inv_id]
+  · intro φ z
+    have hI : kI.inv ≫ (fam).l I ≫ eI.hom = blockLeviInclusion F B := by
+      rw [← leviIso_comp_blockLeviInclusion F r t B]
+      exact Iso.inv_hom_id_assoc kI _
+    have hW : ret ≫ c ≫ (fam).l I ≫ eI.hom =
+        eJ.hom ≫ π' ≫ cSwap ≫ blockLeviInclusion F B := by
+      simp only [ret, c, Category.assoc, Iso.inv_hom_id_assoc, hI]
+    have hclosed := blockSwap_targetRadical_isClosedImmersion F r t
+    funext g
+    rw [blockSwapIntertwiningOperatorOnLine, blockSwapLineFamilyParameter, ← map_smul]
+    exact ((isIwasawaCompact_blockParabolic F B).intertwiningOperator_eq_of_transport
+      (isIwasawaCompact_blockParabolic F C)
+      (isIwasawaCompact_p_blockIndex F N B) (isIwasawaCompact_p_blockIndex F N C)
+      (blockUnipotentInclusion F B) (blockLeviInclusion F B) iV cSwap π'
+      ((fam).iU I) ((fam).l I) ((fam).iU J) c ret
+      eI.hom (parabolicIso_hom_comp F B) eJ.hom (parabolicIso_hom_comp F C)
+      (blockIndex_radical_range F r t B) (blockIndex_radical_range F r t C) hW
+      w (blockSwapSchemeSection F r t φ) (z • lineParameter F r t) g).symm
+
+end StandardFamily
 
 end Langlands.Global.GeneralLinearResidual

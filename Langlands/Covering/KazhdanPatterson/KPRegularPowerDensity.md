@@ -1,0 +1,5 @@
+# Density of regular powers
+
+`Langlands.KazhdanPatterson.EllipticStar.exists_regular_power` supplies a point in any neighborhood in the general linear group over a characteristic-zero nonarchimedean local field. For a specified positive exponent the point has regular semisimple power and nonvanishing root-sum discriminant.
+
+As in `Langlands.BaseChange.TwistedCharacter.RegularLine`, join the given matrix to a diagonal matrix with entries $1,\ldots,r$ by a polynomial line. Take the product of the resultant of the characteristic polynomial of the power with its derivative and the determinant of the skew derivation of the original matrix. The resultant criterion follows the computation in `Langlands.BaseChange.RegularLocusPolynomial`. Evaluation commutes with both factors. At the diagonal endpoint the powers of the entries are distinct and each pair has nonzero sum. Thus only finitely many parameters are excluded by the product. Near zero, continuity ensures invertibility and membership in the prescribed neighborhood, and the punctured neighborhood filter avoids the finite exceptional set.

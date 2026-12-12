@@ -1,6 +1,5 @@
 import Langlands.Geometry.EtaleFirstLegFrobeniusContraction
 import Langlands.Geometry.LambdaAdicComparison
-import WeilConjectures.SmoothPurity.EtaleUpperShriek
 import WeilConjectures.TraceFormula.PointDualizable
 import WeilConjectures.TraceFormula.PointTrace
 
@@ -45,7 +44,7 @@ abbrev packageFrobenius (Fj : X ⟶ X) (hFj : Fj ≫ s = s) : Over.mk s ⟶ Over
 
 section Correspondence
 
-variable [hFinite : IsFinite P.V.hom] [LocallyOfFiniteType (Over.mk s).hom]
+variable [Fintype Γ] (hP : IsFiniteGeometricTorsor X P) [hFinite : IsFinite P.V.hom] [LocallyOfFiniteType (Over.mk s).hom]
   [QuasiCompact (Over.mk s).hom] [IsSeparated (Over.mk s).hom]
 
 local instance : LocallyOfFiniteType (packageSupport s P).hom :=
@@ -69,13 +68,15 @@ local notation "pullback[" f "]" =>
   boundedConstructibleUpperStar (Profinite.padicAlgClRingObj ℓ) ℓ f
 
 /-- The twisted correspondence from the pro-étale pullback maps for Frobenius and
-the second leg. Étale purity identifies the target with the exceptional pullback. -/
+the second leg. The mate of the Galois trace maps to the exceptional pullback. -/
 def packageCorrespondenceOfPullbackMaps
     (φ : (pullback[packageFrobenius s Fj hFj]).obj 𝒦 ⟶ 𝒦)
     (v : (pullback[packageUntwistedSecondLeg s P c₂' hc₂']).obj 𝒦 ⟶
       (pullback[packageFirstLeg s P]).obj 𝒦) :
     Correspondence ℓ 𝒦 := by
   haveI : Etale (packageFirstLeg s P).left := P.V.prop
+  haveI : IsFinite (packageFirstLeg s P).left := hP.2.1
+  haveI : Surjective (packageFirstLeg s P).left := ⟨hP.2.2.1⟩
   let d := packageUntwistedSecondLeg s P c₂' hc₂'
   let F := packageFrobenius s Fj hFj
   exact
@@ -84,7 +85,8 @@ def packageCorrespondenceOfPullbackMaps
       c₂ := d ≫ F
       u := (boundedConstructibleUpperStarComp (Profinite.padicAlgClRingObj ℓ) ℓ d F).hom.app 𝒦 ≫
         (pullback[d]).map φ ≫ v ≫
-        (boundedConstructibleUpperStarIsoUpperShriekOfEtale ℓ (packageFirstLeg s P)).hom.app 𝒦 }
+        (torsorUpperStarToUpperShriek ℓ (packageFirstLeg s P) (deck_inv_comp P)
+          (deck_inv_comp_deck_inv P) (isGaloisAction_deck_inv P hP)).app 𝒦 }
 
 /-- A fixed rational point in the over category is a Library fixed point, with its
 structure triangle given by the rational point's commutativity condition. -/
@@ -92,7 +94,7 @@ def packageFixedPointsEquiv
     (φ : (pullback[packageFrobenius s Fj hFj]).obj 𝒦 ⟶ 𝒦)
     (v : (pullback[packageUntwistedSecondLeg s P c₂' hc₂']).obj 𝒦 ⟶
       (pullback[packageFirstLeg s P]).obj 𝒦) :
-    (packageCorrespondenceOfPullbackMaps s P hc₂' hFj φ v).FixedRationalPoints ≃
+    (packageCorrespondenceOfPullbackMaps s P hP hc₂' hFj φ v).FixedRationalPoints ≃
       fixedPoints s P.V.hom c₂' Fj where
   toFun y :=
     ⟨y.1.left, Over.w y.1, by
@@ -122,7 +124,7 @@ def packageCorrespondence
     Correspondence ℓ ((D.realize (SeparatedFiniteType.of (Over.mk s))).obj S) := by
   let XΩ := SeparatedFiniteType.of (Over.mk s)
   let YΩ := SeparatedFiniteType.of (packageSupport s P)
-  exact packageCorrespondenceOfPullbackMaps s P hc₂' hFj
+  exact packageCorrespondenceOfPullbackMaps s P hP hc₂' hFj
     (D.pullbackCoefficient (X := XΩ) (Y := XΩ) (S := S) (T := S)
       (packageFrobenius s Fj hFj) (ObjectProperty.homMk φ))
     (D.pullbackMap (X := XΩ) (Y := XΩ) (Z := YΩ) (S := S) (T := S)
@@ -183,9 +185,9 @@ def FrobeniusCorrespondencePackageStatement : Prop :=
     let v' : S.obj ⋙ inverseImage c₂' 𝒪 ⟶ S.obj ⋙ inverseImage P.V.hom 𝒪 :=
       correspondenceCoefficient (pr := pr) (prC := prC) (L := L) hC.w.symm hc₂ v
     let 𝒦 := (B.realization.realize XΩ).obj S
-    let c := packageCorrespondence s P hc₂' hFjΩ B.realization S φ v'
+    let c := packageCorrespondence s P hP hc₂' hFjΩ B.realization S φ v'
     let points : c.FixedRationalPoints ≃ fixedPoints s P.V.hom c₂' Fj :=
-      packageFixedPointsEquiv s P hc₂' hFjΩ _ _
+      packageFixedPointsEquiv s P hP hc₂' hFjΩ _ _
     letI : IsProper c.c₂.left := by
       change IsProper (c₂' ≫ Fj)
       have : IsProper ((c₂' ≫ Fj) ≫ s) := by

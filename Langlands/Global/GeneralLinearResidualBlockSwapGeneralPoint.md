@@ -83,6 +83,24 @@ operator at every point \(g\). Multiplying by the entire function \(\exp(zc)\)
 cancels the target height factor and gives the continuation of the standard
 block-swap integral.
 
+## The standard parabolic family
+
+`blockSwapLineFamilyParameter` restricts the direction \(\lambda_1\) along
+the isomorphism from the standard parabolic of the source block index to
+the scheme block parabolic. The target uses the block index with reversed
+block sizes. The Levi isomorphisms transport the conjugation by the
+block-swap point and the projection onto the target Levi. The composite
+that defines the Weyl transport of a character commutes with the parabolic
+isomorphisms, and the two pairs of radical embeddings have the same images
+in \(\mathrm{GL}_{r+t+2}\).
+
+`exists_blockSwapIntertwiningOperatorOnLine_eq_family` uses these identities
+and `IsIwasawaCompact.intertwiningOperator_eq_of_transport` to compare the
+operators at every parameter on the line. In the compact-height Gram
+formula of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §II.2, this
+gives the untwisted block-swap operator for a Weyl term presented by this
+point and the transported Levi data.
+
 ## Origin
 
 The module specializes absolute convergence, finite-dimensionality and

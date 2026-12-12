@@ -259,7 +259,7 @@ theorem CohomologyPullbackComparison.cohomologyTrace_eq {D : RealizationData P (
         (pointGrade ℓ Ω i).map
           ((boundedConstructibleLowerShriek ℓ (toPoint (torsorTotal X Q).base)).map
               ((D.pullbackIso (torsorProjection X Q)).inv.app S) ≫
-            proEtaleTrace ℓ (torsorProjection X Q) ((D.realize X).obj S)) := by
+            proEtaleTrace ℓ X Q hQ ((D.realize X).obj S)) := by
   let : HasDerivedCategory (ModuleSheaf X.base.left 𝒪) := HasDerivedCategory.standard _
   let : HasDerivedCategory (ModuleSheaf (torsorTotal X Q).base.left 𝒪) :=
     HasDerivedCategory.standard _
@@ -282,7 +282,7 @@ theorem CohomologyPullbackComparison.cohomologyTrace_eq {D : RealizationData P (
   let p' := G.map (proEtalePullback ℓ (torsorProjection X Q) M ≫
     RY.map (D.pullbackCoefficient (torsorProjection X Q) (𝟙 T)))
   let t' := G.map (RY.map ((D.pullbackIso (torsorProjection X Q)).inv.app S) ≫
-    proEtaleTrace ℓ (torsorProjection X Q) M)
+    proEtaleTrace ℓ X Q hQ M)
   change t ≫ eX.hom.app S = eY.hom.app T ≫ t'
   -- proper pullback along the torsor projection
   have h1 : p ≫ eY.hom.app T = eX.hom.app S ≫ p' :=

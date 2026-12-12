@@ -4,8 +4,11 @@ The geometric torsor \(P\) supplies the support over the geometric base
 point and the exceptional leg \(c_1'\). The ordinary leg is \(F^j\circ
 c_2'\). `packageCorrespondenceOfPullbackMaps` uses the ordinary pullback
 composition isomorphism and applies \(c_2'^*\) to the Frobenius
-coefficient map, then the second-leg coefficient map and étale purity
-for \(c_1'\). In Varshavsky's convention this twists the first leg of
+coefficient map, then the second-leg coefficient map. Its final factor
+`torsorUpperStarToUpperShriek` is the mate of the Galois covering trace
+under \(R c_{1!}'\dashv R c_1'^!\). The finite geometric torsor gives
+the Galois action by inverse deck transformations as in
+`ProEtaleTorsorGaloisAction`. In Varshavsky's convention this twists the first leg of
 an ordinary-to-exceptional coefficient map. [Varshavsky, §§1.1.1, 1.1.6 and 2.2.1](https://arxiv.org/abs/math/0505564v2)
 
 `packageFixedPointsEquiv` uses the commutative triangle of a rational

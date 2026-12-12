@@ -1,0 +1,7 @@
+# Matrix coordinates on block similitudes over test schemes
+
+For a test scheme $T$ over $\operatorname{Spec}R$, write $S$ for its global sections as an $R$-algebra. `AdjointPattern.matrixPoints` identifies points of the supported similitude scheme with similitudes in the same pattern over the family $S\otimes_R E_w$. It first applies the global sections description of the corepresented group and then the equivariant entrywise scalar-extension equivalence.
+
+`matrixPoints_inclusion` computes the map between these coordinates for nested supports. Compatibility of the algebra inclusion with scalar extension follows on pure tensors by reading the entries, then by additivity. Consequently `mem_range_inclusionHom_iff` tests membership in the image by vanishing of the excluded entries in the smaller support. The lifting argument applies to any injective equivariant algebra map. If $x$ lifts the matrix of a similitude of multiplier $m$, then $\sigma(x)m^{-1}$ lifts its inverse, by the similitude equation. Injectivity gives the inverse identities and the similitude equation upstairs.
+
+For block upper triangular matrices, `mem_range_unitriangularHom_iff` identifies the kernel image on every $T$ by the two conditions that all diagonal entries are one and the multiplier is one. The proof uses the kernel's point description, preservation of the multiplier, and the formula for diagonal projection after scalar extension, again proved by tensor induction. A diagonal similitude with these coordinates is the identity since the remaining entries vanish by its support.

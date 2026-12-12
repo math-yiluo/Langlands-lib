@@ -1,0 +1,7 @@
+# Central tests on refined Jacquet modules of metaplectic tensors
+
+`unitDisc_refinedCoveredFineJacquet` concerns a refinement of a covered Levi and a metaplectic tensor product on the original Levi. Suppose the inner normalized Jacquet operators satisfy `DiscInduction` for a tuple whose projected determinants are $n$-th powers. The conclusion bounds every eigenvalue of any central element of the refined Levi projecting to the block diagonal tuple.
+
+First take the lift obtained from the comparison map on the power subgroup. The nonzero intertwiner in the tensor product definition induces `blockJacquetTensorMap` with the identity on the relative coinvariants. The Jacquet equivalences identify its image with that of the relative coinvariant map. By `span_blockTensorRelativeCoinvariantMap`, translates of the image span the relative Jacquet space, using irreducibility of the inducing Levi representation. Centrality makes each translated map intertwine the test operators. Thus `tensorImage_mem_of_disc` and `unitDisc_of_submodules` give the bound on the entire space.
+
+The given lift and the comparison lift differ by an element of the kernel of projection. This kernel is the image of the central roots of unity, so the comparison lift is also central in the refined Levi. Genuineness gives the scalar action of the discrepancy on coinvariants. Its $n$-th power is one and hence its norm is one. Removing this scalar preserves the eigenvalue bound, which transfers across `refinedCoveredJacquetCoinvariantEquiv`.

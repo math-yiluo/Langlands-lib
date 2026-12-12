@@ -30,34 +30,39 @@ variable {Ω : Type u} [Field Ω] {ℓ : ℕ} [Fact ℓ.Prime] [Fact (ringChar �
   [Fact (ringChar Ω ≠ ℓ)] {X Y : SeparatedFiniteType Ω}
 
 set_option maxHeartbeats 600000 in
-private theorem etaleCounit_toPoint (f : Y.base ⟶ X.base) [Etale f.left]
+private theorem etaleCounit_toPoint (f : Y.base ⟶ X.base) [IsFinite f.left] [Etale f.left]
+    [Surjective f.left] {Γ : Type u} [Group Γ] [Fintype Γ] {ρ : Γ → (Y.base.left ⟶ Y.base.left)}
+    (hρ : ∀ i, ρ i ≫ f.left = f.left) (hmul : ∀ a b, ρ a ≫ ρ b = ρ (a * b))
+    (hgal : ProEtale.IsGaloisAction f.left ρ)
     (M : Realized ℓ X.base.left) :
     (boundedConstructibleLowerShriek ℓ (toPoint Y.base)).map
-        ((boundedConstructibleUpperStarIsoUpperShriekOfEtale ℓ f).hom.app M) ≫
+        ((torsorUpperStarToUpperShriek ℓ f hρ hmul hgal).app M) ≫
       (boundedConstructibleLowerShriekCompToPoint ℓ f).inv.app _ ≫
       (boundedConstructibleLowerShriek ℓ (toPoint X.base)).map
         ((boundedConstructibleUpperShriekAdjunction ℓ f).counit.app M) =
-    proEtaleTrace ℓ f M := by
+    proEtaleGaloisTrace ℓ f hρ hmul hgal M := by
   have hn := (boundedConstructibleLowerShriekCompToPoint ℓ f).inv.naturality
-    ((boundedConstructibleUpperStarIsoUpperShriekOfEtale ℓ f).hom.app M)
+    ((torsorUpperStarToUpperShriek ℓ f hρ hmul hgal).app M)
   simp only [Functor.comp_map] at hn
-  rw [reassoc_of% hn, proEtaleTrace, boundedConstructibleEtaleLowerShriekUpperStarAdjunction]
-  simp only [Adjunction.ofNatIsoRight_counit, Iso.symm_inv,
-    NatTrans.comp_app, Functor.whiskerRight_app, Functor.map_comp]
+  rw [reassoc_of% hn, proEtaleGaloisTrace, ← Functor.map_comp,
+    lowerShriek_map_torsorUpperStarToUpperShriek_comp_counit]
 
 set_option maxHeartbeats 900000 in
 private theorem globalOperatorMk_comp_of_etale (f d : Y.base ⟶ X.base)
-    (F : X.base ⟶ X.base) [Etale f.left] [IsProper d.left] [IsProper F.left]
+    (F : X.base ⟶ X.base) [IsFinite f.left] [Etale f.left] [Surjective f.left]
+    {Γ : Type u} [Group Γ] [Fintype Γ] {ρ : Γ → (Y.base.left ⟶ Y.base.left)}
+    (hρ : ∀ i, ρ i ≫ f.left = f.left) (hmul : ∀ a b, ρ a ≫ ρ b = ρ (a * b))
+    (hgal : ProEtale.IsGaloisAction f.left ρ) [IsProper d.left] [IsProper F.left]
     [IsProper (d ≫ F).left] {M : Realized ℓ X.base.left}
     (φ : (ordinaryPullback ℓ F).obj M ⟶ M)
     (v : (ordinaryPullback ℓ d).obj M ⟶ (ordinaryPullback ℓ f).obj M) :
     Correspondence.globalOperatorMk M Y.base f (d ≫ F)
       ((boundedConstructibleUpperStarComp (Profinite.padicAlgClRingObj ℓ) ℓ d F).hom.app M ≫
         (ordinaryPullback ℓ d).map φ ≫ v ≫
-        (boundedConstructibleUpperStarIsoUpperShriekOfEtale ℓ f).hom.app M) =
+        (torsorUpperStarToUpperShriek ℓ f hρ hmul hgal).app M) =
     (proEtalePullback ℓ F M ≫ (boundedConstructibleLowerShriek ℓ (toPoint X.base)).map φ) ≫
       (proEtalePullback ℓ d M ≫ (boundedConstructibleLowerShriek ℓ (toPoint Y.base)).map v) ≫
-      proEtaleTrace ℓ f M := by
+      proEtaleGaloisTrace ℓ f hρ hmul hgal M := by
   let pushY := boundedConstructibleLowerShriek ℓ (toPoint Y.base)
   let e := boundedConstructibleUpperStarComp (Profinite.padicAlgClRingObj ℓ) ℓ d F
   have hpull :
@@ -75,7 +80,7 @@ private theorem globalOperatorMk_comp_of_etale (f d : Y.base ⟶ X.base)
   calc
     _ = proEtalePullback ℓ (d ≫ F) M ≫
         pushY.map (e.hom.app M ≫ (ordinaryPullback ℓ d).map φ ≫ v ≫
-          (boundedConstructibleUpperStarIsoUpperShriekOfEtale ℓ f).hom.app M) ≫
+          (torsorUpperStarToUpperShriek ℓ f hρ hmul hgal).app M) ≫
         (boundedConstructibleLowerShriekCompToPoint ℓ f).inv.app _ ≫
         (boundedConstructibleLowerShriek ℓ (toPoint X.base)).map
           ((boundedConstructibleUpperShriekAdjunction ℓ f).counit.app M) := by
@@ -108,7 +113,7 @@ def PackageCohomologyComparisonStatement
     (i : ℕ) : Prop :=
     let XΩ := SeparatedFiniteType.of (Over.mk s)
     letI : IsProper XΩ.base.hom := ‹IsProper (Over.mk s).hom›
-    let c := packageCorrespondence s P hc₂' hFjΩ B.realization S φ v
+    let c := packageCorrespondence s P hP hc₂' hFjΩ B.realization S φ v
     letI : IsProper c.c₂.left := inferInstanceAs (IsProper (c₂' ≫ Fj))
     let e := (B.cohomologyIso XΩ i).hom.app S
     (extendedLambdaModules A).map (globalOperator P hP i φ v) ≫ e =
@@ -144,6 +149,8 @@ theorem packageCohomologyComparison
   have : IsProper F.left := ‹IsProper Fj›
   have : IsProper (d ≫ F).left := inferInstanceAs (IsProper (c₂' ≫ Fj))
   have : Etale f.left := P.V.prop
+  have : IsFinite f.left := hP.2.1
+  have : Surjective f.left := ⟨hP.2.2.1⟩
   let _ : HasDerivedCategory.{wX} (ModuleSheaf XΩ.base.left 𝒪) :=
     ‹HasDerivedCategory.{wX} (ModuleSheaf X 𝒪)›
   let _ : HasDerivedCategory.{wC} (ModuleSheaf YΩ.base.left 𝒪) :=
@@ -154,7 +161,7 @@ theorem packageCohomologyComparison
   let M := (B.realization.realize XΩ).obj S
   let pushX := boundedConstructibleLowerShriek ℓ (toPoint XΩ.base)
   let pushY := boundedConstructibleLowerShriek ℓ (toPoint YΩ.base)
-  let c := packageCorrespondence s P hc₂' hFjΩ B.realization S φ v
+  let c := packageCorrespondence s P hP hc₂' hFjΩ B.realization S φ v
   have : IsProper c.c₂.left := ‹IsProper (d ≫ F).left›
   let gF := Functor.whiskerLeft S.obj (cohomologyPullback Fj 𝒪 i) ≫
     Functor.whiskerRight φ (cohomology X 𝒪 i)
@@ -163,7 +170,7 @@ theorem packageCohomologyComparison
   let gf := Functor.whiskerLeft S.obj (inverseImageTrace P 𝒪 hP i)
   let uF := proEtalePullback ℓ F M ≫ pushX.map (B.realization.pullbackCoefficient F a)
   let ud := proEtalePullback ℓ d M ≫ pushY.map (B.realization.pullbackCoefficient d b)
-  let uf := pushY.map ((B.realization.pullbackIso f).inv.app S) ≫ proEtaleTrace ℓ f M
+  let uf := pushY.map ((B.realization.pullbackIso f).inv.app S) ≫ proEtaleTrace ℓ XΩ P hP M
   have hetale : globalOperator P hP i φ v = gF ≫ gd ≫ gf := by
     simp only [globalOperator, gF, gd, gf, Category.assoc]
   have hpro : c.globalOperator = uF ≫ ud ≫ uf := by
@@ -171,8 +178,9 @@ theorem packageCohomologyComparison
     calc
       _ = uF ≫
           (proEtalePullback ℓ d M ≫ pushY.map (B.realization.pullbackMap d f b)) ≫
-          proEtaleTrace ℓ f M :=
+          proEtaleTrace ℓ XΩ P hP M :=
         globalOperatorMk_comp_of_etale f d F
+          (deck_inv_comp P) (deck_inv_comp_deck_inv P) (isGaloisAction_deck_inv P hP)
           (B.realization.pullbackCoefficient F a) (B.realization.pullbackMap d f b)
       _ = _ := by
         simp only [uF, ud, uf, RealizationData.pullbackMap, Functor.map_comp, Category.assoc]

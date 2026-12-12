@@ -1,0 +1,9 @@
+# Regularity on the affine slice of a semisimple unit
+
+Write $S$ for the fixed algebra of conjugation by a unit $g$ of a finite-dimensional normed algebra $R$ over a perfect nontrivially normed field $F$. Assume left multiplication by $g$ is semisimple. Suppose $V\subseteq S$ has the property that the centralizer in $R$ of every $g(1+x)$ for $x\in V$ lies in $S$. Suppose also that the conjugacy saturation of these affine values has nonempty interior. Then `kpAffineSlice_regular` takes any $x\in V$ regular in $S$ to a regular element $g(1+x)$ of $R$.
+
+This is the affine version of the comparison in `SliceRegularSet`, derived for the descent of orbital integrals in Li, *La formule des traces pour les revêtements de groupes réductifs connexes II*, §4.2, pp. 818–820. Regularity is measured by the multiplicity of zero in the characteristic polynomial of the adjoint endomorphism.
+
+* `kpFixedBaseUnit` realizes $g$ as a central unit of $S$. For a central unit $t$, the $n$-th power of $\operatorname{ad}(t(1+x))$ is the $n$-th power of $\operatorname{ad}(x)$ followed by multiplication by $t^n$. Thus the generalized zero eigenspaces agree. `LinearMap.finrank_maxGenEigenspace_zero_eq` gives equality of the multiplicities.
+* The image of $\operatorname{ad}(g)$ complements $S$ by semisimplicity. The centralizer hypothesis makes the adjoint of the affine value injective on that image. By `natTrailingDegree_charpoly_adjoint_slice`, the zero multiplicities for this value in $S$ and $R$ agree. Combining the comparisons gives `kpAffineSlice_trailingDegree`.
+* Density yields a regular element in the interior of the saturation. Conjugate it to an affine value. Comparing its multiplicity with the rank of $S$ bounds that rank by the rank of $R$. The given regular parameter in $S$ gives the opposite inequality, hence regularity of its affine value.

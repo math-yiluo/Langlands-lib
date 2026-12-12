@@ -80,7 +80,9 @@ the fields of `ComparisonData` that are not part of the realization and not
 among the predicates above. These are `cohomologyIso`, `cohomologyPullback`,
 `cohomologyEndomorphism`, `cohomologyTrace`, `stalkIso` and `stalkPullback`.
 Each has the type of the field of `ComparisonData` with the same name, with
-`realization` replaced by `D`.
+`realization` replaced by `D`. In particular `cohomologyTrace` compares
+`inverseImageTrace` with the Galois covering trace `proEtaleTrace ℓ X Q hQ`
+for the given finite geometric torsor `Q`.
 
 `CoherentComparison P Ω` assumes `PreservesLisse 𝒪`, `LevelUnitsIso P Ω` and
 `AmbientBounded P Ω`. It asserts that some `D : RealizationData P` has a

@@ -55,15 +55,18 @@ private local instance : IsScalarTower E F C where
 private local instance : FiniteDimensional F C :=
   FiniteDimensional.of_injective (CF).val.toLinearMap Subtype.val_injective
 
+/-- Over `R`, the norm centralizer embeds into the scalar extension of the
+division datum with compatible involutions and CM scalars. -/
+def HasRegularNormUnitaryEmbeddingAt (R : Type u) [CommRing R] [Algebra E R] : Prop :=
+  ∃ j : R ⊗[E] C →ₐ[R] R ⊗[E] A,
+    Function.Injective j ∧
+    (∀ x : F, j ((1 : R) ⊗ₜ[E] algebraMap F C x) = (1 : R) ⊗ₜ[E] algebraMap F A x) ∧
+    ∀ y, j ((c).baseChange R y) = (s).baseChange R (j y)
+
 /-- At every completion, the norm centralizer admits an
 involution-preserving embedding into the original division datum. -/
 def HasLocalRegularNormUnitaryEmbeddings : Prop :=
-  ∀ v : Place E,
-    let R := placeCompletion E v
-    ∃ j : R ⊗[E] C →ₐ[R] R ⊗[E] A,
-      Function.Injective j ∧
-      (∀ x : F, j ((1 : R) ⊗ₜ[E] algebraMap F C x) = (1 : R) ⊗ₜ[E] algebraMap F A x) ∧
-      ∀ y, j ((c).baseChange R y) = (s).baseChange R (j y)
+  ∀ v : Place E, HasRegularNormUnitaryEmbeddingAt σ δ (placeCompletion E v)
 
 /-- The norm can be conjugated into the given unitary group at each completion
 of the field of the involution. -/
@@ -108,7 +111,8 @@ private def asFirstKind {B : Type u} [Ring B] [Algebra E B]
     (τ : AlgebraInvolution E B) : FirstKindInvolution E B :=
   ⟨τ.linear, τ.map_one, τ.map_mul, τ.involutive⟩
 
-private theorem normCentralizerInvolution_onCM (x : F) :
+/-- The norm centralizer involution acts on the CM scalars by conjugation. -/
+theorem normCentralizerInvolution_onCM (x : F) :
     c (algebraMap F C x) = algebraMap F C (cmConjugation E F x) := by
   apply Subtype.ext
   change δ.val * s (algebraMap F A x) * (δ⁻¹ : Aˣ).val = algebraMap F A (cmConjugation E F x)
@@ -157,15 +161,14 @@ private theorem commute_tensorScalar {R : Type u} [CommRing R] [Algebra E R]
   | tmul r y => exact (Commute.one_left r).tmul (Algebra.commutes x y)
   | add y z hy hz => exact hy.add_right hz
 
-/-- Local conjugation of the regular norm into the unitary group carries
-the whole norm centralizer field into the algebra with compatible involution. -/
-theorem hasLocalRegularNormUnitaryEmbeddings_of_locallyUnitary
-    (h : IsLocallyUnitaryTwistedNorm σ δ) : HasLocalRegularNormUnitaryEmbeddings σ δ := by
-  intro v
-  let R := placeCompletion E v
+/-- Conjugation of the extended regular norm into the unitary group carries
+the whole norm centralizer into the algebra with compatible involution. -/
+theorem hasRegularNormUnitaryEmbeddingAt_of_unitaryConj (R : Type u) [CommRing R]
+    [Algebra E R] [Module.Flat E R] (x : (R ⊗[E] A)ˣ)
+    (hx : x⁻¹ * baseChangeUnit R a * x ∈ ((s).baseChange R).unitary) :
+    HasRegularNormUnitaryEmbeddingAt σ δ R := by
   let sR := (s).baseChange R
   let aR := baseChangeUnit (k := E) R a
-  obtain ⟨x, hx⟩ := h v
   let γ := x⁻¹ * aR * x
   let i := Algebra.TensorProduct.map (AlgHom.id R R) (C).val
   let j := UnitaryEmbeddingReduction.conjugateHom x⁻¹ i
@@ -244,6 +247,14 @@ theorem hasLocalRegularNormUnitaryEmbeddings_of_locallyUnitary
       rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
     simp only [baseChange_tmul, he, map_smul]
     exact congrArg (r • ·) (hall z)
+
+/-- Conjugation into the unitary group at each completion gives
+an involution-preserving embedding there. -/
+theorem hasLocalRegularNormUnitaryEmbeddings_of_locallyUnitary
+    (h : IsLocallyUnitaryTwistedNorm σ δ) : HasLocalRegularNormUnitaryEmbeddings σ δ := by
+  intro v
+  obtain ⟨x, hx⟩ := h v
+  exact hasRegularNormUnitaryEmbeddingAt_of_unitaryConj σ δ (placeCompletion E v) x hx
 
 /-- If the regular norm centralizer embeds with its involution at every
 completion, the norm is conjugate by a rational unit to a rational unitary point. -/

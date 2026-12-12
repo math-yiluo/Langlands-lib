@@ -89,9 +89,8 @@ def ProEtaleTorsorTracePullback : Prop :=
     (Q : Action X.base.left.Etale Γ) (hQ : IsFiniteGeometricTorsor X.base.left Q)
     (M : Realized ℓ X.base.left),
     letI : IsFinite Q.V.hom := hQ.2.1
-    letI : Etale (torsorProjection X Q).left := Q.V.prop
     letI : IsProper (torsorProjection X Q).left := inferInstanceAs (IsProper Q.V.hom)
-    proEtaleTrace ℓ (torsorProjection X Q) M ≫ proEtalePullback ℓ (torsorProjection X Q) M =
+    proEtaleTrace ℓ X Q hQ M ≫ proEtalePullback ℓ (torsorProjection X Q) M =
       ∑ γ : Γ, proEtalePullback ℓ (torsorDeck X Q γ)
           ((ordinaryPullback ℓ (torsorProjection X Q)).obj M) ≫
         (boundedConstructibleLowerShriek ℓ (toPoint (torsorTotal X Q).base)).map

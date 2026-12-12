@@ -1,0 +1,7 @@
+# The standard Levi associated with an absolute value
+
+The construction implements the choice of Levi in Labesse, Duke Math. J. 61 (1990), Proposition 8, pp. 525–526. It works in the full similitude group or inside a given standard Levi.
+
+`StandardLeviShape.IsLevelParameter` requires real parameters to change sign under conjugation and reversal and to be nonincreasing inside each ambient block. The label of a coordinate is the pair of its ambient block number and its parameter. Each label occurs on an interval, by monotonicity of both the block number and the parameter within a block. `levelShape` forms the consecutive blocks of equal labels using `BlockShape.ofLabels`. The sign change and the reversal of ambient blocks preserve equality of labels on reversing conjugate coordinates. This proves the reversal condition for the new shape. Its blocks refine the ambient ones.
+
+For an antidominant character with matrix root data, `MatrixChart.isLevelParameter_lambda` verifies these conditions using the inequalities on positive entries from `SimilitudeRootSigns`. A Weyl element stabilizing the absolute value has a monomial representative whose permutation preserves the parameter. In the Levi case the permutation also preserves the ambient blocks. Thus the representative belongs to the new Levi. Applying `mk_mem_range_weylMap` proves the inclusion of the absolute stabilizer in the image of the smaller Weyl group, in both ambient cases with $2$ invertible.

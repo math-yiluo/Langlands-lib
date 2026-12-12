@@ -319,6 +319,8 @@ namespace Langlands.KazhdanPatterson
 open Langlands.Global Langlands.Covering.GenuineAutomorphic
 open Langlands.GeneralLinear NumberField Langlands.Analysis.Meromorphic
 open Langlands.GroupScheme
+open Langlands.Automorphic.GroupSchemeFunctions (AdelicDifferentialCommutator)
+open AlgebraicGeometry
 open NormalizedTwoCocycle.Extension (projection inl)
 
 attribute [local instance] trivialCoefficientAction
@@ -373,16 +375,49 @@ private theorem blockShape_zero_eq (P Q : BlockShape 0) : P = Q := by
   rfl
 
 set_option maxHeartbeats 1600000 in
-/-- The Fréchet form of the meromorphic continuation (`KPCoverFrechetContinuationStatement`) and
-the vanishing of the non-Borel cuspidal components of the Eisenstein series in the range of
-absolute convergence (`KPEisensteinSeriesCuspidalComponentStatement`) imply
-`KPEisensteinJetCuspidalComponentStatement`. -/
-theorem kpEisensteinJetCuspidalComponent_of_inputs
-    (h₁ : KPCoverFrechetContinuationStatement.{u, w})
-    (h₂ : KPEisensteinSeriesCuspidalComponentStatement.{u, w}) :
-    KPEisensteinJetCuspidalComponentStatement.{u, w} := by
-  intro K _ _ _ n _ r A _ _ D c _ _ hOpen hπ hA σ hσ ε ω l hchar hexp Eis U hdom hmer f hf W d G
-    hWo hd hGd hGE hGsm ν₀ hν₀ e j P hP μ hμ F₀ hF₀ χ hχ hdec
+/-- The cuspidal component of a regularized Eisenstein jet vanishes along every non-Borel
+standard block parabolic subgroup when the series of the chosen section admits Fréchet
+meromorphic continuation and vanishes against the cuspidal tests in the convergence chamber. -/
+theorem kpEisensteinJetCuspidalComponent_of_section_continuation
+    (hVanishing : KPEisensteinSeriesCuspidalComponentStatement.{u, w})
+    (K : Type u) [Field K] [NumberField K] [CompactSpace (AdeleQuotient K)] (n : ℕ) [NeZero n]
+    (r : ℕ) (A : Type w) [CommGroup A] [Finite A]
+    (D : RestrictedProductCocycleData (adelicTameLinearLevel (kpNumberFieldIntegralRings (K := K))
+      (kpNumberFieldTamePlaces (K := K) n) r) A) (c : ℤ)
+    [∀ v, TopologicalSpace (D.localCocycle v).Extension]
+    [∀ v, IsTopologicalGroup (D.localCocycle v).Extension]
+    (hOpen : ∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
+    (hπ : ∀ v, IsLocalHomeomorph (projection (D.localCocycle v)))
+    (hA : ∀ a : A, a ^ n = 1) (σ : RationalGL K r →* D.cocycle.Extension)
+    (hσ : ∀ γ, kpNumberFieldAdelicProjection D (σ γ) = AdelicGL.rational K r γ)
+    (ε : A →* ℂˣ) (ω : kpPowerCenterPreimage D c →* ℂˣ) (l : Fin r → ℝ)
+    (hchar : IsKPEisensteinCharacter D c σ ε ω) (hexp : IsKPEisensteinExponent D c ω l)
+    (Eis : (Fin r → ℂ) → D.cocycle.Extension → ℂ) (U : Set (Fin r → ℂ))
+    (f : D.cocycle.Extension → ℂ) (hf : f ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω)
+    (hdom : ∀ ν : Fin r → ℂ, IsKPEisensteinDominant (fun i => l i + (ν i).re) →
+      ∀ F : (Fin r → ℂ) → D.cocycle.Extension → ℂ,
+        IsFlatBorelFamily (kpNumberFieldAdelicProjection D) f F →
+          Eis ν = kpEisensteinSeries D σ (F ν))
+    (hmer : ∀ g : D.cocycle.Extension,
+      IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν g) U)
+    (hContinuation :
+      letI := D.adelicTopology
+      ∀ {N d : ℕ} (rho : MatrixRepresentation (kpLinearScheme K r) (Fin N)) (hN : 0 < N)
+        (hrho : IsClosedSubgroup rho)
+        (hsmooth : SmoothOfRelativeDimension d (kpLinearScheme K r).X.hom)
+        (hcalc : AdelicDifferentialCommutator K (kpLinearScheme K r) hsmooth),
+        IsKPFrechetMeromorphic rho hN hrho hsmooth hcalc (kpCoverProjection D)
+          (kpCoverRationalLift D σ) Eis (fun _ => True)) :
+    ∀ (W : Set (Fin r → ℂ)) (d : (Fin r → ℂ) → ℂ)
+      (G : (Fin r → ℂ) → D.cocycle.Extension → ℂ),
+      IsOpen W → DifferentiableOn ℂ d W →
+      (∀ g : D.cocycle.Extension, DifferentiableOn ℂ (fun ν => G ν g) W) →
+      (∀ g : D.cocycle.Extension, ∀ ν ∈ W ∩ U, d ν * Eis ν g = G ν g) →
+      (∀ ν ∈ W, ∀ (e : Fin r → ℂ) (j : ℕ),
+        IsKPSmoothMetaplecticForm D σ ε (lineJet G ν e j)) →
+      ∀ ν ∈ W, ∀ (e : Fin r → ℂ) (j : ℕ) (P : BlockShape r), P ≠ BlockShape.singletons r →
+        KPHasVanishingCuspidalComponent D hOpen hπ hA σ hσ P (lineJet G ν e j) := by
+  intro W d G hWo hd hGd hGE hGsm ν₀ hν₀ e j P hP μ hμ F₀ hF₀ χ hχ hdec
   letI := D.adelicTopology
   letI : MeasurableSpace D.cocycle.Extension := borel _
   have : BorelSpace D.cocycle.Extension := ⟨rfl⟩
@@ -458,21 +493,20 @@ theorem kpEisensteinJetCuspidalComponent_of_inputs
           lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
       _ < ∞ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hdec k)
   -- The pairing of the continued series with `θ`, and its vanishing in the dominant chamber.
-  set ψ : (Fin r → ℂ) → ℂ := fun ν => ∫ g in F₀, Eis ν f g * θ g ∂μ with hψ_def
+  set ψ : (Fin r → ℂ) → ℂ := fun ν => ∫ g in F₀, Eis ν g * θ g ∂μ with hψ_def
   have hψdom : ∀ ν ∈ {ν : Fin r → ℂ | IsKPEisensteinDominant (fun i => l i + (ν i).re)},
       ψ ν = 0 := by
     intro ν hν
     have hF := isFlatBorelFamily_flatBorelFamily p f
-    have h := h₂ K n r A D c hOpen hπ hA σ hσ ε ω l hchar hexp ν hν f hf _ hF P hP μ hμ F₀ hF₀ χ
-      hχ hdec
-    simp only [ψ, hdom ν hν f hf _ hF]
+    have h := hVanishing K n r A D c hOpen hπ hA σ hσ ε ω l hchar hexp ν hν f hf _ hF P hP μ hμ
+      F₀ hF₀ χ hχ hdec
+    simp only [ψ, hdom ν hν _ hF]
     exact h.2
   -- Every chart of the Fréchet continuation gives a local numerator of `ψ`.
   have hcov : ∀ t : Fin r → ℂ, ∃ (Wt : Set (Fin r → ℂ)) (qt Φt : (Fin r → ℂ) → ℂ)
       (St : Set (Fin r → ℂ)), t ∈ Wt ∧ IsLocalNumeratorChart ψ Wt qt Φt St := by
     intro t
-    obtain ⟨B, htB, R, L, -, F', S, hF', hF'eq⟩ := h₁ K n r A D c hOpen hπ hA σ hσ ε ω l hchar
-      hexp Eis U hdom hmer f hf rho hN hrho hsmooth hcalc t
+    obtain ⟨B, htB, R, L, -, F', S, hF', hF'eq⟩ := hContinuation rho hN hrho hsmooth hcalc t
     obtain ⟨Λ, hΛx⟩ := hΛ R L
     obtain ⟨q, hq0, Wt, hWto, hWtc, htW, hWB, hq, k, hk, hqk⟩ :=
       exists_holomorphicNumerator_of_isMeromorphicOn hF' ⟨t, htB⟩
@@ -486,8 +520,8 @@ theorem kpEisensteinJetCuspidalComponent_of_inputs
       rw [map_smul, smul_eq_mul, hΛx, (hF'eq s hsS).1] at h1
       exact h1
   -- The chart at `ν₀`.
-  obtain ⟨B₀, hν₀B, R₀, L₀, -, F'₀, S₀, hF'₀, hF'eq₀⟩ := h₁ K n r A D c hOpen hπ hA σ hσ ε ω l
-    hchar hexp Eis U hdom hmer f hf rho hN hrho hsmooth hcalc ν₀
+  obtain ⟨B₀, hν₀B, R₀, L₀, -, F'₀, S₀, hF'₀, hF'eq₀⟩ :=
+    hContinuation rho hN hrho hsmooth hcalc ν₀
   obtain ⟨Λ₀, hΛ₀⟩ := hΛ R₀ L₀
   obtain ⟨q₀, hq₀0, W₀, hW₀o, hW₀c, hν₀W₀, hW₀B, hq₀, k₀, hk₀, hqk₀⟩ :=
     exists_holomorphicNumerator_of_isMeromorphicOn hF'₀ ⟨ν₀, hν₀B⟩
@@ -513,8 +547,8 @@ theorem kpEisensteinJetCuspidalComponent_of_inputs
   set Ω := W ∩ W₀ with hΩ_def
   have hΩo : IsOpen Ω := hWo.inter hW₀o
   have hν₀Ω : ν₀ ∈ Ω := ⟨hν₀, hν₀W₀⟩
-  have hUo : IsOpen U := (isMeromorphicOn_iff.mp (hmer f hf 1)).1
-  have hUd : Dense U := (isMeromorphicOn_iff.mp (hmer f hf 1)).2.1
+  have hUo : IsOpen U := (isMeromorphicOn_iff.mp (hmer 1)).1
+  have hUd : Dense U := (isMeromorphicOn_iff.mp (hmer 1)).2.1
   have hrel : ∀ g, ∀ ν ∈ Ω, q₀ ν * G ν g = d ν * toF₀ (k₀ ν) g := by
     intro g
     have hdense : Ω ⊆ closure ((Ω ∩ U) ∩ Subtype.val '' S₀) := fun x hx =>
@@ -527,7 +561,7 @@ theorem kpEisensteinJetCuspidalComponent_of_inputs
       have h2 := congrArg (fun x => toF₀ x g) (hqk₀ s hsS hνΩ.2)
       simp only [toF₀, Covering.CentralCover.UniformGrowthFrechetSpace.toFun_smul, Pi.smul_apply,
         smul_eq_mul, (hF'eq₀ s hsS).1] at h2
-      rw [show toF₀ (k₀ s) g = q₀ s * Eis s f g from h2.symm]
+      rw [show toF₀ (k₀ s) g = q₀ s * Eis s g from h2.symm]
       ring
     · exact (hq₀.mono inter_subset_right).continuousOn.mul
         ((hGd g).mono inter_subset_left).continuousOn
@@ -670,6 +704,19 @@ theorem kpEisensteinJetCuspidalComponent_of_inputs
   refine ⟨hint_of_bound _ hjetc Cj kj fun g => ?_, hjet⟩
   have := hCjb g
   rwa [hone] at this
+
+/-- The Fréchet form of the meromorphic continuation (`KPCoverFrechetContinuationStatement`) and
+the vanishing of the non-Borel cuspidal components of the Eisenstein series in the range of
+absolute convergence (`KPEisensteinSeriesCuspidalComponentStatement`) imply
+`KPEisensteinJetCuspidalComponentStatement`. -/
+theorem kpEisensteinJetCuspidalComponent_of_inputs
+    (h₁ : KPCoverFrechetContinuationStatement.{u, w})
+    (h₂ : KPEisensteinSeriesCuspidalComponentStatement.{u, w}) :
+    KPEisensteinJetCuspidalComponentStatement.{u, w} := by
+  intro K _ _ _ n _ r A _ _ D c _ _ hOpen hπ hA σ hσ ε ω l hchar hexp Eis U hdom hmer f hf
+  exact kpEisensteinJetCuspidalComponent_of_section_continuation h₂ K n r A D c hOpen hπ hA σ hσ
+    ε ω l hchar hexp (fun ν => Eis ν f) U f hf (fun ν hν => hdom ν hν f hf) (hmer f hf)
+    (h₁ K n r A D c hOpen hπ hA σ hσ ε ω l hchar hexp Eis U hdom hmer f hf)
 
 /-- **Reduction of the cuspidal components of the Eisenstein jets.** The Fréchet form of the
 meromorphic continuation (`KPCoverFrechetContinuationStatement`) and the vanishing of the

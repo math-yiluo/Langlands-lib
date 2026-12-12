@@ -8,6 +8,8 @@ universe parameters of the λ-adic formula.
 
 The proof `frobeniusCorrespondenceLefschetz_of_comparison` chooses a coefficient
 presentation and realizes the lisse system and the correspondence. The
+torsor hypothesis supplies the Galois action used both for the trace
+in the comparison data and for its mate in the correspondence. The
 model Frobenius over the algebraic closure is constructed by the pullback universal property.
 Its positive iterate agrees with the specified twist by composition with the
 two pullback projections.

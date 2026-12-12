@@ -1,5 +1,6 @@
 import Langlands.Geometry.LambdaAdicRealization
-import WeilConjectures.SmoothPurity.EtaleUpperShriek
+import Langlands.Geometry.ProEtaleGaloisTrace
+import Langlands.Geometry.ProEtaleTorsorGaloisAction
 import WeilConjectures.TraceFormula.PointTrace
 
 namespace Langlands.Geometry.LambdaAdicRealization
@@ -69,16 +70,6 @@ noncomputable def proEtalePullback {X Y : SeparatedFiniteType Ω} (f : Y.base �
     (boundedConstructibleLowerShriek ℓ (toPoint X.base)).map
       ((boundedConstructibleLowerShriekIsoLowerStar_padicAlgCl ℓ f).inv.app _) ≫
     (boundedConstructibleLowerShriekCompToPoint ℓ f).hom.app _
-
-variable (ℓ) in
-/-- The pro-étale trace for an étale map is the counit of `Rf_! ⊣ Lf*`, pushed to the point. -/
-noncomputable def proEtaleTrace {X Y : SeparatedFiniteType Ω} (f : Y.base ⟶ X.base)
-    [Etale f.left] (M : Realized ℓ X.base.left) :
-    (boundedConstructibleLowerShriek ℓ (toPoint Y.base)).obj ((ordinaryPullback ℓ f).obj M) ⟶
-      (boundedConstructibleLowerShriek ℓ (toPoint X.base)).obj M :=
-  (boundedConstructibleLowerShriekCompToPoint ℓ f).inv.app _ ≫
-    (boundedConstructibleLowerShriek ℓ (toPoint X.base)).map
-      ((boundedConstructibleEtaleLowerShriekUpperStarAdjunction ℓ f).counit.app M)
 
 end Geometry
 
@@ -198,6 +189,30 @@ noncomputable abbrev torsorProjection (X : SeparatedFiniteType Ω) {Γ : Type u}
     (Q : Action X.base.left.Etale Γ) [IsFinite Q.V.hom] : (torsorTotal X Q).base ⟶ X.base :=
   Over.homMk Q.V.hom
 
+variable (ℓ) in
+/-- The compactly supported trace for a finite geometric torsor is the Galois covering
+trace for the action by inverse deck transformations. -/
+noncomputable def proEtaleTrace (X : SeparatedFiniteType Ω) {Γ : Type u} [Group Γ] [Fintype Γ]
+    (Q : Action X.base.left.Etale Γ) (hQ : IsFiniteGeometricTorsor X.base.left Q)
+    (M : Realized ℓ X.base.left) :
+    letI : IsFinite Q.V.hom := hQ.2.1
+    let Y := torsorTotal X Q
+    letI : LocallyOfFiniteType Y.base.hom := Y.locallyOfFiniteType
+    letI : QuasiCompact Y.base.hom := Y.quasiCompact
+    letI : IsSeparated Y.base.hom := Y.isSeparated
+    (boundedConstructibleLowerShriek ℓ (toPoint Y.base)).obj
+      ((ordinaryPullback ℓ (torsorProjection X Q)).obj M) ⟶
+      (boundedConstructibleLowerShriek ℓ (toPoint X.base)).obj M :=
+  letI : IsFinite Q.V.hom := hQ.2.1
+  letI : IsFinite (torsorProjection X Q).left := hQ.2.1
+  letI : Etale (torsorProjection X Q).left := Q.V.prop
+  letI : LocallyOfFiniteType (torsorTotal X Q).base.hom := (torsorTotal X Q).locallyOfFiniteType
+  letI : QuasiCompact (torsorTotal X Q).base.hom := (torsorTotal X Q).quasiCompact
+  letI : IsSeparated (torsorTotal X Q).base.hom := (torsorTotal X Q).isSeparated
+  letI : Surjective (torsorProjection X Q).left := ⟨hQ.2.2.1⟩
+  proEtaleGaloisTrace ℓ (torsorProjection X Q) (deck_inv_comp Q) (deck_inv_comp_deck_inv Q)
+    (isGaloisAction_deck_inv Q hQ) M
+
 /-- The square for proper pullback followed by an actual map of coefficient systems. -/
 def CohomologyPullbackCompatible (D : RealizationData P (Ω := Ω)) {X Y : SeparatedFiniteType Ω}
     [IsProper X.base.hom] [IsProper Y.base.hom] (f : Y.base ⟶ X.base) [IsProper f.left]
@@ -252,7 +267,6 @@ structure ComparisonData where
     letI : IsFinite Q.V.hom := hQ.2.1
     let Y := torsorTotal X Q
     let f := torsorProjection X Q
-    letI : Etale f.left := Q.V.prop
     letI : IsProper Y.base.hom :=
       inferInstanceAs (IsProper (Q.V.hom ≫ X.base.hom))
     (extendedLambdaModules P).map (Functor.whiskerLeft S.obj (inverseImageTrace Q 𝒪 hQ i)) ≫
@@ -261,7 +275,7 @@ structure ComparisonData where
         (pointGrade ℓ Ω i).map
           ((boundedConstructibleLowerShriek ℓ (toPoint Y.base)).map
               ((realization.pullbackIso f).inv.app S) ≫
-            proEtaleTrace ℓ f ((realization.realize X).obj S))
+            proEtaleTrace ℓ X Q hQ ((realization.realize X).obj S))
   stalkIso (X : SeparatedFiniteType Ω) {Ω' : Type u} [Field Ω'] [IsSepClosed Ω']
     [Fact (ringChar Ω' ≠ ℓ)] (x : Spec (.of Ω') ⟶ X.base.left) :
     etaleStalk P x ≅ realization.realize X ⋙ proEtaleStalk ℓ x 0

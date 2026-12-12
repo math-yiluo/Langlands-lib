@@ -12,15 +12,16 @@ map on that fibre. It compares the exceptional restriction with the
 composition isomorphisms of ordinary pullback after restricting the support
 to an open.
 
-`restrictedStalkMap_eq_ordinaryLocalOperator` assumes this equality and
-expands the two maps. The normalization replaces the exceptional tail of
+`restrictedStalkMap_eq_ordinaryLocalOperator` allows any map
+\(\tau:f^*M\to f^!M\) and assumes the same normalization on the chosen
+point fibre for that map. The normalization replaces the exceptional tail of
 the composite. Associativity of pullback composition and naturality move the
 ordinary pullbacks past the two coefficient maps. The resulting formula
 identifies the endomorphisms along the equality between the two
 parenthesizations of the point composed with the first leg.
 
 `restrictedTwist` assembles the coefficient map for the open restriction
-from the two ordinary pullback maps and the étale purity comparison.
+from the two ordinary pullback maps and \(\tau\).
 `package_restrictSupport_eq_restrictedTwist` identifies this construction
-with the support restriction of `packageCorrespondenceOfPullbackMaps` by
-unfolding the two constructions.
+for the mate of the torsor's Galois trace with the support restriction of
+`packageCorrespondenceOfPullbackMaps` by unfolding the two constructions.

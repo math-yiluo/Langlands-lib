@@ -1,0 +1,9 @@
+# Closed inclusions of block similitude group schemes
+
+Let $R$ be a commutative ring and let $E_w$ be a finite family of commutative $R$-algebras equipped with finite bases. Suppose that the coefficient maps from partner factors make conjugation on the product involutive. The multiplier belongs to the base ring after scalar extension and is common to the family. An `AdjointPattern` consists of reflexive, transitive entry relations preserved by antidiagonal transpose from the partner factor. For a family of block shapes reversed at partner indices, the block diagonal, block upper triangular (upper triangular within diagonal blocks), and diagonal supports satisfy these conditions by the reversal calculation in `BlockPatternAlgebra`.
+
+`AdjointPattern.group` uses the basis of permitted entries and the restricted involution to construct the affine similitude scheme. For nested patterns, `inclusionHom` uses the equivariant algebra inclusion. Cutting away the additional entries gives a linear left inverse, so `isClosedSubgroup_mapHom` gives a closed immersion. This also proves closedness of the composite from diagonal to block similitudes.
+
+For the triangular support antisymmetry makes diagonal projection multiplicative. It commutes with the adjoint, giving `diagonalHom`, and `unitriangularHom` is its scheme kernel inclusion. The projection preserves the multiplier, so the kernel requires multiplier one as well as identity diagonal. The product algebra equivalence `diagonalEquiv` implies that diagonal matrices still commute after arbitrary scalar extension. Applying this to the global sections of each test scheme proves commutativity of `diagonalGroup`.
+
+These constructions follow from the support equations. They impose no étaleness hypothesis and make no geometric Borel or maximal torus assertion.

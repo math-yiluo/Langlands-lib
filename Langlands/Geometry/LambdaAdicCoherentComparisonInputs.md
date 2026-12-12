@@ -53,6 +53,8 @@ and a field `Ω` whose characteristic is a prime different from `ℓ`.
 * `CohomologyComparison P D` is a structure with the fields
   `cohomologyIso`, `cohomologyPullback`, `cohomologyEndomorphism` and
   `cohomologyTrace` of `CohomologyStalkComparison P D`, with the same types.
+  The trace field uses `proEtaleTrace ℓ X Q hQ` for the action by inverse
+  deck transformations on the finite geometric torsor `Q`.
   `StalkComparison P D` has the fields `stalkIso` and `stalkPullback`.
   Together they have exactly the fields of `CohomologyStalkComparison P D`.
 * `CanonicalCohomologyComparison P Ω`: for all realization data `D` with

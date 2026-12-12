@@ -1,0 +1,5 @@
+# Comparison of elliptic character values
+
+`Langlands.KazhdanPatterson.EllipticStar.common_value` compares two instances of `IsKPCharacterLift` for the same cover representation, at a regular elliptic element $x$ with $x^n$ regular semisimple and $R(x)\ne 0$. It uses the torus restriction of the cocycle, either orientation of the Hilbert pairing, and a common linear scalar character trivial on $\mu_n(F)$.
+
+The proof specializes the transfer equation of Zou (2023), (3.2), as encoded in `KPCharacterLift`. The fiber of $x^n$ is finite by `eq_scalar_mul_of_pow_eq` and contains $x$. On it, `star_scalar` makes the lift ratio trivial. Scalar translation preserves the Weyl discriminant and acts trivially on each linear character value. Replacing the two nested finite-support sums by ordinary sums over the fiber gives its cardinality times the Weyl factor and the character value at $x$. The two cover values agree by uniqueness. The Weyl differential gives nonvanishing of the discriminant at $x$, and positivity of the center degree and the absolute values gives positivity of the transfer constant. Cancelling these common factors proves the comparison.

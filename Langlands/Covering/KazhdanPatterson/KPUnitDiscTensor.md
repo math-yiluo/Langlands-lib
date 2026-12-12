@@ -1,0 +1,7 @@
+# Propagating eigenvalue bounds through a tensor image
+
+`DiscInduction A` is a vector induction principle. A property holding at zero and passing from $(A-a)v$ to $v$ for each $|a|\le 1$ holds everywhere. For an operator with a monic annihilator and eigenvalues in the closed unit disc this follows by splitting the annihilator over the complex numbers. Remove one linear factor at a time. For a root outside the disc the corresponding operator is injective, so that factor can be discarded.
+
+Conversely, to rule out an eigenvalue $b$ outside the disc, use the subspace of vectors annihilated by some polynomial nonzero at $b$. Products of polynomials handle addition and multiplication by $X-a$ gives the required implication for $|a|\le 1$. If this subspace is the whole space, a nonzero $b$-eigenvector gives a contradiction. This proves `unitDisc_of_submodules`.
+
+`tensorImage_mem_of_disc` treats an intertwiner from the external tensor product to an operator $A$. For any subspace with the stated implication, the multilinear map on pure tensors takes values in that subspace. The proof inducts on the finite set of free slots, applying `DiscInduction` to the newly inserted slot. Expanding that slot by multilinearity replaces the scalar accumulated so far by its product with the new scalar. The product stays in the closed disc. Linear extension gives the assertion for all tensors. This argument needs no finite dimensionality of the target.

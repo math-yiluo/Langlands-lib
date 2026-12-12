@@ -1,0 +1,9 @@
+# Finite field models for a split semiabelian presentation
+
+Let $k$ be algebraic over a finite field $F$. Suppose a commutative group scheme $J$ over $k$ has a split semiabelian presentation and an identification with the base change of a smooth quasi-compact quasi-separated group $H$ over $F$.
+
+`hasFiniteFieldTateActions` obtains `HasFiniteFieldTateActions` for any prime $\ell$. There is a finite intermediate field $M$ and an abelian scheme over $M$ modelling the quotient. Use the standard split torus over $M$ to model the torus. For some further finite intermediate field $L$ of $k/M$, both the toric inclusion and quotient map on rational Tate modules intertwine the model actions of every endomorphism of $\operatorname{Spec} k$ over $L$. The middle action is the one defined by the original model over $F$. The two lifts of the test endomorphism to the categories over $F$ and $M$ have the same underlying map.
+
+The comparison follows from associativity of pullbacks. `extendModelIso` uses the composition isomorphism to view the same geometric group as a pullback of the extended model. In `modelProjection_extendModelIso`, projection to the extended model followed by projection to the original one equals the original projection. This follows by cancellation against the inverse composition isomorphism. Consequently precomposition on points of the extended model projects to precomposition on points of the original model. Injectivity of the original identification of sections with points gives equality on sections and hence `modelTateAction_extendModelIso` on rational Tate modules.
+
+Apply `exists_finiteFieldModel` to the abelian quotient with the empty set of prescribed elements. Extend $H$ to the resulting $M$. Its three hypotheses are stable under base change, so `hasCompatibleTateActions` gives $L$ and the two intertwining identities. Replacing the middle action by the comparison just proved gives the stated result.

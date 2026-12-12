@@ -3,7 +3,8 @@
 `PackageGlobalComparisonStatement` gives the three global clauses of
 `FrobeniusCorrespondencePackageStatement` for the coefficient system on the
 geometric fibre. The packaged correspondence has the fixed rational points
-of the geometric twist. Its global operator intertwines degreewise with
+of the geometric twist. Its exceptional leg uses the mate of the Galois
+trace of the torsor. Its global operator intertwines degreewise with
 the scalar extension of the λ-adic operator, and its categorical trace is
 the scalar image of a finite alternating sum of λ-adic traces.
 

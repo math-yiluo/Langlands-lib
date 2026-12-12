@@ -16,8 +16,11 @@ of `Correspondence.globalOperator` on the pro-étale side.
 
 The proof `packageCohomologyComparison` uses composition and naturality
 of proper pullback on compactly supported cohomology to separate
-pullback along \(F\) from pullback along \(d\). The counit comparison
-for étale purity identifies the final map with the trace for \(f\).
+pullback along \(F\) from pullback along \(d\). Naturality of the
+composition isomorphism for compact supports moves the mate of the
+Galois trace inside the direct image along \(f\). The counit identity
+`lowerShriek_map_torsorUpperStarToUpperShriek_comp_counit` then recovers
+the Galois trace for the action by inverse deck transformations.
 The realized coefficient map between the two pullbacks contributes an
 inverse pullback comparison at \(f\). The trace compatibility square
 includes that inverse, so the endomorphism, proper pullback, and trace
