@@ -170,6 +170,10 @@ include hOpen hπ hA hσ in
 /-- If the normalized flat values untwist to sections, right compact kernel averaging
 commutes with the normalized operator on its holomorphy strip. -/
 def KPNormalizedFlatCompactAverageStatement : Prop :=
+  have := ‹Finite A›;
+  have := ‹IsFiniteMeasure m›;
+  have := ‹BorelSpace B›;
+  have := ‹CompactSpace B›;
   ∀ (w : W) {f : E → ℂ}, f ∈ S ω → avg f ∈ S ω →
     (∀ ν ∈ sourceStrip n l, kpNormalizedFlatSection D N w (flatBorelFamily P f) ν ∈ S ω') →
     ∀ ν ∈ sourceStrip n l, N w (flatBorelFamily P (avg f) ν) = avg (N w (flatBorelFamily P f ν))

@@ -2,7 +2,7 @@
 
 Write \(K_0\) for the maximal compact subgroup viewed in \({}^{0}G\).
 Given Iwasawa coordinates \(d\), a finite family \((\alpha_i)\) of linear
-forms on the split subspace and a measure \(\mu\) on \({}^{0}G\),
+forms on the split subspace and a Borel Haar measure \(\mu\) on \({}^{0}G\),
 `CartanTubeVolumeStatement` is the following estimate. For every fixed
 compact set \(D\subset{}^{0}G\), there is a finite constant \(C\)
 such that

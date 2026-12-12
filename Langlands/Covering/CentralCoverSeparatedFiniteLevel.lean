@@ -118,6 +118,8 @@ local notation "K̃" => infiniteSubgroupPreimage π Kinf
 /-- Every finite level contains a compact finite level mapping into the maximal compact
 and normalized by every element projecting over its own finite projection. -/
 def CoverSeparatedFiniteLevelStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
+  have := ‹LocallyOfFiniteType G.X.hom›;
   have _ := hπ
   have _ := hmax
   IsConnectedReductive G →

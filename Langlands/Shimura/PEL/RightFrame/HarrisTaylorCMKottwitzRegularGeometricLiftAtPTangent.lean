@@ -44,6 +44,7 @@ is associated with the common reference tangent volume. -/
 abbrev RegularGeometricLiftAtPTangentStatement
     (M : RegularStableCentralizerMeasures D a p)
     (R : ReferenceCentralizerHaar (diag M.reference)) : Prop :=
+  have := ‹IsScalarTower E K A›;
   D.IsDivision → IsRegularRational D M.reference →
     (σ).IsGeometricallyConjugate M.reference ζ →
     R.measure = M.finite.atP.map (incl M.reference) →

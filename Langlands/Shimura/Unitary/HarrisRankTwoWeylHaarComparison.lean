@@ -168,7 +168,8 @@ variable [MeasurableSpace (HarrisUnitaryGroup 2 I d)]
 variable (d) in
 /-- On rank-two Harris unitary matrices, the Haar average of the weighted inverse
 square root of the discriminant cannot increase after left multiplication by the swap. -/
-def HarrisRankTwoWeylHaarComparisonStatement : Prop :=
+def HarrisRankTwoWeylHaarComparisonStatement [BorelSpace (HarrisUnitaryGroup 2 I d)] : Prop :=
+  have := ‹Fintype I›;
   ∀ (μ : Measure U), μ.IsHaarMeasure → ∀ (W : ℝ → ℝ≥0∞), Measurable W →
     (∫⁻ g : U, harrisRankTwoWeylWeight W (harrisRankTwoSwap * M g) ∂μ) ≤
       ∫⁻ g : U, harrisRankTwoWeylWeight W (M g) ∂μ

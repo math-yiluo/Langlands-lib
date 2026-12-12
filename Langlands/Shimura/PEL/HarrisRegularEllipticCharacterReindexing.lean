@@ -88,6 +88,7 @@ variable {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
 representatives can be replaced by the diagonal orders. The sum in the
 single-place rank-two case has one term. -/
 def HarrisRegularEllipticCharacterReindexingStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   letI : Module.Finite ℚ A := D.finite_rat
   IsIrreducibleCoefficient D ρ →
   ∀ χ : Subgroup.center G →* ℂˣ, HasCentralCharacter σ (D.coefficientRepresentation ρ) χ →

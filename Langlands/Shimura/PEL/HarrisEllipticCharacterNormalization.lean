@@ -59,6 +59,7 @@ def HarrisMultiplierOneDiagonalCharacterSumStatement : Prop :=
 /-- Multiplier-one diagonal identities imply the regular elliptic sum over the
 ordinary representatives supplied with a stable class. -/
 abbrev HarrisEllipticCharacterNormalizationStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   HarrisMultiplierOneDiagonalCharacterSumStatement.{u,v,w,a,h} D C ρ →
     HarrisRegularEllipticCharacterSumStatement.{u,v,w,a,h} D C ρ
 

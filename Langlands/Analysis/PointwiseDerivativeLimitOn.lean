@@ -12,7 +12,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 
 /-- Pointwise limits identify the derivative on an open set when the limit function is
 continuously differentiable and the limit of the derivatives is continuous there. -/
-def PointwiseDerivativeLimitOnStatement : Prop :=
+def PointwiseDerivativeLimitOnStatement
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] : Prop :=
   ∀ (s : Set ℝ), IsOpen s → ∀ (f : ℕ → ℝ → E) (g h : ℝ → E),
     (∀ n, ContDiffOn ℝ 1 (f n) s) → ContDiffOn ℝ 1 g s → ContinuousOn h s →
     (∀ x ∈ s, Tendsto (fun n => f n x) atTop (𝓝 (g x))) →

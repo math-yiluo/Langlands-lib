@@ -6,8 +6,8 @@ p. 655. On p. 657 he compares the infinitesimal character of a discrete-series
 representation with that of the dual coefficient. The following criterion
 applies to the complex matrix Lie algebras of those factors.
 
-`HarrisMatrixInfinitesimalCharacterPlacewiseStatement` compares two complex Lie
-actions on possibly different modules. They have a common infinitesimal
+For a finite set of places, `HarrisMatrixInfinitesimalCharacterPlacewiseStatement` compares
+two complex Lie actions on possibly different modules. They have a common infinitesimal
 character on the product if and only if their restrictions along
 `harrisMatrixPlaceLie` have a common infinitesimal character at each place. The
 place inclusion reverses the matrix indices to use the lower Verma convention.

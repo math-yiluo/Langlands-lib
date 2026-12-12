@@ -59,6 +59,7 @@ local notation "Auto" => IsCoverAutomorphicFunctionOn hsmooth hcalc π σ.range 
 /-- Finite linear combinations of line jets of a weakly holomorphic family in a uniform-growth
 space are automorphic if the family is automorphic on a nonempty open part of the domain. -/
 def CoverAutomorphicLineJetsStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   IsFiniteCentralCovering π → IsFiniteLevelSubgroup π L →
   ∀ (n : ℕ) (f : (Fin n → ℂ) → V) (B O : Set (Fin n → ℂ)),
     IsOpen B → IsPreconnected B → IsOpen O → (B ∩ O).Nonempty →

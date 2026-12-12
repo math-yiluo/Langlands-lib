@@ -182,7 +182,7 @@ private theorem harrisSummandTrace_swap
 
 /-- The multiplier-one restriction of a rank-two packet trace is the sum of the
 traces of one irreducible summand on the test and on its swap-conjugated test. -/
-def HarrisRankTwoTraceRestrictionStatement (μ : Measure G₁) : Prop :=
+def HarrisRankTwoTraceRestrictionStatement (μ : Measure G₁) [μ.IsHaarMeasure] : Prop :=
   ∃ (S : Submodule ℂ P.finitePart.toSubmodule)
     (hK : ∀ k x, x ∈ S → P.compactAction k x ∈ S)
     (hL : ∀ X x, x ∈ S → P.lie X x ∈ S),

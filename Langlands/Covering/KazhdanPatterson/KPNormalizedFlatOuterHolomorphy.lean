@@ -85,6 +85,7 @@ variable (hN : IsKPNormalizedIntertwiningFamily D c hOpen hπ hA σ hσ ε μ N)
 the normalized value is in the source strip and the conjugate exponent satisfies the
 outer inversion-root inequalities. -/
 def KPNormalizedFlatOuterHolomorphyStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (a b : W) {f : E → ℂ}, f ∈ S ω₀ →
     ∀ {F : V → E → ℂ}, IsFlatBorelFamily P f F →
       (∀ ν ∈ sourceStrip n l, kpNormalizedFlatSection D N b F ν ∈ S (ωw b ω₀)) →

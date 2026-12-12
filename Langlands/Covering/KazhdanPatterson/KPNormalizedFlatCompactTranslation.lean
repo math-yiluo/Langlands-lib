@@ -142,6 +142,7 @@ theorem kpNumberFieldAdelicProjection_mem_standardCompact_of_mem_liftedLevelAway
 /-- The normalized flat map on the strip preserves infinite compact-finiteness
 and right invariance under any subgroup of lifted levels away from a set of places. -/
 def KPNormalizedFlatCompactTranslationStatement : Prop :=
+  have := ‹Finite A›;
   IsCovolumeOneAdeleHaar μ →
   IsKPNormalizedIntertwiningFamily D c hOpen hπ hA σ hσ ε μ N →
   IsKPEisensteinCharacter D c σ ε ω → IsKPEisensteinExponent D c ω l →

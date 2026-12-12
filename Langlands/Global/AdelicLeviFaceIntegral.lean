@@ -601,6 +601,7 @@ data on the Levi index `L = I` of the intrinsic family of `M_Q`, for every split
 every `S`, the lower regularized cone integrals at `Tp` are integrable on the split shell of `Q`
 between `Tp` and `Tp + S`, and their integral is the relative face integral of `d` along `Q`. -/
 def LeviFaceIntegralStatement : Prop :=
+  have := ‹NumberField F›;
   ∀ (d : fam.UnitaryPairingExpansion I) (E : (A → ℝ) → (low).UnitaryPairingExpansion L),
     d.IsRegular → (∀ y, (E y).IsRegular) →
     (∀ y c, (E y).eval c = d.eval (fam.nestedRelativeSplitAdd hIQ (y, c))) →

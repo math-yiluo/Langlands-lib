@@ -118,6 +118,10 @@ private theorem productCayley_setLIntegral (μ : Measure X) {ε : ℝ} (k : ℝ�
 /-- A Jacobian bound in product Cayley coordinates bounds the integral on
 the image by its weighted source integral with respect to product Haar. -/
 def HarrisCayleyImageBoundStatement : Prop :=
+  have := ‹IsAddHaarMeasure (volume : Measure E)›;
+  have := ‹BorelSpace E›;
+  have := ‹FiniteDimensional ℝ E›;
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 1) I d)›;
   ∀ (μ : Measure G), μ.IsHaarMeasure →
     ∃ ε : ℝ, 0 < ε ∧ Metric.ball (0 : F) ε ⊆ domain ∧
       ∀ (q q' : G) (T : X → X) (s : Set X) (A : V → V) (D : V → V →L[ℝ] V)

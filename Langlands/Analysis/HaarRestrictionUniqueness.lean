@@ -16,7 +16,8 @@ variable {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [Measura
 /-- A finite measure supported on a region and invariant under translations
 between subsets of that region is proportional to the restriction of a
 bi-invariant Haar measure of finite positive mass on the region. -/
-def HaarRestrictionUniquenessStatement : Prop :=
+def HaarRestrictionUniquenessStatement
+    {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G] : Prop :=
   ∀ (μ : Measure G) [SFinite μ] [IsMulRightInvariant μ] [IsInvInvariant μ],
   ∀ (ν : Measure G) [IsFiniteMeasure ν] (U : Set G),
     MeasurableSet U → 0 < μ U → μ U < ∞ → ν.restrict U = ν →

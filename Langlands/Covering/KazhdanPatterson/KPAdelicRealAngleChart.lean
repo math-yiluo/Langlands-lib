@@ -73,8 +73,10 @@ private theorem blockUnipotent_single_val {R : Type*} [CommRing R] {b e : ℕ}
 
 /-- At a real place, the lift of the adjacent upper root from `U` extends to the lifted
 cotangent factorization. The rotation and positive coroot start at the identity. -/
-def KPAdelicRealAngleChartStatement (P : ArchimedeanPlaceModel K ℝ)
-    (U : UnipotentLiftFamily p σ) (i j : Fin r) : Prop :=
+def KPAdelicRealAngleChartStatement
+    {K : Type u} [Field K] [NumberField K] {r : ℕ} {E : Type w} [Group E] [TopologicalSpace E]
+    [IsTopologicalGroup E] {p : E →* AdelicGL K r} {σ : RationalGL K r →* E}
+    (P : ArchimedeanPlaceModel K ℝ) (U : UnipotentLiftFamily p σ) (i j : Fin r) : Prop :=
   IsCoveringMap p → ∀ (_hij : (j : ℕ) = i + 1),
   ∃ (k x a : ℝ → E), Continuous k ∧ k 0 = 1 ∧ (∀ s t, k (s + t) = k s * k t) ∧
     (∀ t, p (k t) = P.inclusion r (blockRotation r i t)) ∧

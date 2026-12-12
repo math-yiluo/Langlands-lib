@@ -75,6 +75,8 @@ set_option maxHeartbeats 3200000 in
 outside one finite level. A common positive scalar compares the trace
 formula tests at every enlargement of that level. -/
 def CyclicInductionGeometricComparisonAtLevelsStatement : Prop :=
+  have := ‹IsCyclic (L ≃ₐ[K] L)›;
+  have := ‹IsGalois K L›;
   CyclicInductionFundamentalLemmaStatement.{u,u} →
   (l + 1).Prime → IsCyclicAlgebra σ (l + 1) →
   e₀ ≠ 0 → σ e₀ = (-1) ^ ((m + 1) * ((l + 1) - 1)) * e₀ →

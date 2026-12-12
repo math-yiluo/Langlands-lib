@@ -207,6 +207,7 @@ theorem eqOn_of_regularCharacter_test_integrals_eq (hirr : IsIrreducibleCoeffici
 /-- The pointwise value of a regular character function is determined by
 its operator trace and its central covariance. -/
 def HarrisRegularCharacterLocalizationStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   ∀ (_hirr : IsIrreducibleCoefficient D ρ) {χ : Subgroup.center G →* ℂˣ}
     (_hχ : HasCentralCharacter σ (D.coefficientRepresentation ρ) χ)
     (μ : Measure G₁) [IsHaarMeasure μ] (P : RealRepresentation.{u,v,w,h} D C)

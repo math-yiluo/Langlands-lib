@@ -172,6 +172,7 @@ include hOpen hπ hA hσ in
 /-- A holomorphic normalization of the standard integral of a star average
 is the conjugate star average of the normalized flat value, with its height restored. -/
 def KPNormalizedFlatStarAverageStatement : Prop :=
+  have := ‹Finite A›;
   KPFactorizableSectionsProperties D c hOpen hπ hA σ hσ ε →
   ∀ (w : W) (H H' : ∀ v, Subgroup (D.localCocycle v).Extension),
     IsKPLocalMaximalAbelianFamily D H → IsKPLocalMaximalAbelianFamily D H' →

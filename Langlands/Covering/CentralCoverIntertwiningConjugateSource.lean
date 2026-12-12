@@ -105,6 +105,10 @@ variable [IsAffine Q.X.left] {q : Q ⟶ G} [IsClosedImmersion q.hom.hom.left]
 and compact fixed. The resulting operator on the left-translated section is
 the original operator times a scalar source height power. -/
 def CoverIntertwiningConjugateSourceStatement : Prop :=
+  have := ‹IsClosedImmersion p₁.hom.hom.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P₁.X.left›;
+  have := ‹IsAffine P.X.left›;
   ∀ (iU : U ⟶ P) (iU₁ : U₁ ⟶ P₁) (l : M ⟶ P) (l₁ : M₁ ⟶ P₁)
     (l' : M' ⟶ Q) (c : M' ⟶ M) (π' : Q ⟶ M')
     (s w : Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X)

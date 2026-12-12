@@ -61,6 +61,7 @@ include hOpen hπ hA hσ
 /-- A normalized flat-value identity on a neighborhood of one parameter in the
 common strip determines the cocycle throughout that strip. -/
 def KPNormalizedFlatCocycleIdentityTheoremStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (a b : W), IsConjugateCharacter (σ (GroupScheme.GeneralLinear.permGL K b)) ω₀ ω₁ →
     ∀ {f : E → ℂ}, f ∈ S ω₀ → ∀ {F : V → E → ℂ}, IsFlatBorelFamily P f F →
     (∀ ν ∈ sourceStrip n l, kpNormalizedFlatSection D N b F ν ∈ S ω₁) →

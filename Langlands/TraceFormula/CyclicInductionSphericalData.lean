@@ -132,7 +132,10 @@ variable [ν.IsHaarMeasure]
 set_option maxHeartbeats 4200000 in
 /-- Ordinary spherical expansion at a fixed level for the scalar split centre,
 together with its arithmetic presentations and Satake labels. -/
-def SplitCentreCuspidalSphericalDataStatement : Prop :=
+def SplitCentreCuspidalSphericalDataStatement
+    (F : Type u) [Field F] [NumberField F] [CompactSpace (AdeleQuotient F)] (r : ℕ)
+    (mInf : Measure (InfiniteAdelicGroupPoints F G)) (ν : Measure (AdelicGroupPoints F G))
+    (s : Finset (FinitePlace F)) [ν.IsHaarMeasure] : Prop :=
   mInf.IsHaarMeasure →
   ∃ (D : Set (Submodule ℂ S)) (complete : ∀ Q : D, CompleteSpace Q.val), letI := complete
     ∃ (C : ∀ Q : D, Factors Q.val) (χ : Spherical[C] → (p : Tail) → H[p] →ₐ[ℂ] ℂ),
@@ -173,6 +176,7 @@ set_option maxHeartbeats 5200000 in
 The arithmetic presentations and Satake labels belong to the summands fixed by the
 determinant multiplier. -/
 def SplitCentreDeterminantSphericalDataStatement : Prop :=
+  have := ‹ν.IsHaarMeasure›;
   mInf.IsHaarMeasure →
   detChar.HasPrescribedInfinityComponent 1 →
   (∀ p ∉ s, detChar.IsUnramifiedAt p) →

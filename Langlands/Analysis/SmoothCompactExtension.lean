@@ -19,7 +19,9 @@ variable {X : Type u} [TopologicalSpace X]
 
 /-- A compactly supported function with local smooth extensions around the image of its
 support admits a single smooth compactly supported extension in the ambient space. -/
-def SmoothCompactExtensionStatement (e : X → V) (f : X → ℂ) : Prop :=
+def SmoothCompactExtensionStatement
+    {X : Type u} [TopologicalSpace X] {V : Type v} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [FiniteDimensional ℝ V] (e : X → V) (f : X → ℂ) : Prop :=
   Continuous e → HasCompactSupport f →
   (∀ x ∈ tsupport f, ∃ (U : Set V) (F : V → ℂ),
     IsOpen U ∧ e x ∈ U ∧ ContDiffOn ℝ ∞ F U ∧ (∀ y : X, e y ∈ U → f y = F (e y))) →

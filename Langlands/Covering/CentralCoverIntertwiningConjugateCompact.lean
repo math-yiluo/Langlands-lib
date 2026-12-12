@@ -34,6 +34,8 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- In the compact conjugated by \(\pi(b)^{-1}\), the original operator is recovered
 from the right translated input and output by two height factors. -/
 def CoverIntertwiningConjugateCompactStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   ∀ (b : E) (φ : E → ℂ) (lam : ComplexCharacterParameter F P) (e : E),
     let hP' := hP.conjInv (π b)
     let hQ' := hQ.conjInv (π b)

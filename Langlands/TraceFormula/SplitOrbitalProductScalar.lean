@@ -33,6 +33,17 @@ product test with a compact open tail equals the product of the local
 orbital integrals times a fixed positive scalar. The global Haar and
 centralizer measures may be arbitrary compatible normalizations. -/
 def SplitOrbitalProductScalarStatement : Prop :=
+  have := ‹SecondCountableTopology X›;
+  have := ‹LocallyCompactSpace X›;
+  have := ‹T2Space X›;
+  have := ‹BorelSpace J›;
+  have := ‹SecondCountableTopology J›;
+  have := ‹LocallyCompactSpace J›;
+  have := ‹T2Space J›;
+  have := ‹IsTopologicalGroup J›;
+  have := ‹∀ i, SecondCountableTopology (H i)›;
+  have := ‹∀ i, LocallyCompactSpace (H i)›;
+  have := ‹∀ i, T2Space (H i)›;
   ∀ (μ : ∀ i, Measure (H i)) [∀ i, (μ i).IsHaarMeasure] [∀ i, (μ i).IsMulRightInvariant]
     (μC : ∀ i, Measure C[(D.symm δ).1 i])
     [∀ i, (μC i).IsHaarMeasure] [∀ i, (μC i).IsMulRightInvariant]

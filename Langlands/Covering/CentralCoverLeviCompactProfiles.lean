@@ -75,6 +75,7 @@ private theorem coverLevi_conj_mem_radical (hU : LeviSubgroup.IsGeometricUnipote
 /-- Fixed finite-dimensional ambient compact profiles give fixed finite-dimensional Levi
 profiles at each translate lying over the ambient maximal compact. -/
 def CoverLeviCompactProfilesStatement : Prop :=
+  have := ‹IsAffine U.X.left›;
   have := ‹IsTopologicalGroup E›
   have := hπ
   have := hjU

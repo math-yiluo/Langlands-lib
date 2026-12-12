@@ -56,6 +56,7 @@ include hOpen hπ hA hσ in
 /-- At each pair of permutations and each common-strip parameter, the cocycle
 identity on archimedean compact-finite sections implies the identity on all sections. -/
 def KPNormalizedFlatCompactFiniteCocycleStatement : Prop :=
+  have := ‹Finite A›;
   ∀ ⦃ω : Ω⦄ ⦃l : Fin r → ℝ⦄, IsKPEisensteinCharacter D c σ ε ω →
     IsKPEisensteinExponent D c ω l → ∀ (a b : W) {ν : V}, ν ∈ sourceStrip n l →
     kpWeylParameter b ν ∈ sourceStrip n (fun i => l (b⁻¹ i)) →

@@ -112,6 +112,7 @@ variable [MeasurableSpace (HarrisUnitaryGroup (r + 1) I d)]
 /-- On a sufficiently small Cayley ball, Haar measure is a positive finite
 multiple of Lebesgue measure with the reciprocal frame determinant density. -/
 def HarrisCayleyHaarMeasureStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 1) I d)›;
   ∀ (μ : Measure G), IsHaarMeasure μ →
   ∃ (ε : ℝ) (k : ℝ≥0∞), 0 < ε ∧ 0 < k ∧ k < ∞ ∧ Metric.closedBall (0 : F) ε ⊆ domain ∧
     ∀ f : G → ℝ≥0∞, Measurable f →

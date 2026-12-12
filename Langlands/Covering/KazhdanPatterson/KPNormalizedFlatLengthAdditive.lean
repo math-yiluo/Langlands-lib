@@ -66,6 +66,7 @@ variable (hN : IsKPNormalizedIntertwiningFamily D c hOpen hπ hA σ hσ ε μ N)
 /-- In a length-additive product, the normalized product value is the normalized outer
 integral of the inner value on the outer convergence domain at regular parameters. -/
 def KPNormalizedFlatLengthAdditiveStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (a b : W), permutationInversionCount r (a * b) =
     permutationInversionCount r a + permutationInversionCount r b →
     ∀ {f : E → ℂ}, f ∈ S ω → ∀ {F : V → E → ℂ}, IsFlatBorelFamily P f F →

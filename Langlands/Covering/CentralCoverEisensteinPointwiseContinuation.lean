@@ -35,6 +35,8 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- A finite family of covering Eisenstein series has pointwise meromorphic
 continuations with a common holomorphy domain in all linear coordinates. -/
 def CoverEisensteinPointwiseContinuationStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := ‹IsTopologicalGroup E›
   have := ‹IsAffineHom G.X.hom›
   have := hN

@@ -71,6 +71,7 @@ local notation "Jet" => compactTestJetSpace (F := ℂ)
 evaluates the reciprocal-gamma-normalized simple integral as a jet in the right
 variable. The input jet records the section on the compact rotation interval. -/
 def KPRealPlaceRightJetNormalizationStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots n K).Nonempty → IsCoveringMap p → ∀ (hA : ∀ a : A, a ^ n = 1),
   ∀ (hij : j.val = i.val + 1), IsKPRootPowerHeckeCharacter D c ω i j χ →
   ∀ (Kθ : Compacts ℝ) (Kx : Compacts X) (qθ qx : ℕ), 1 < qθ →

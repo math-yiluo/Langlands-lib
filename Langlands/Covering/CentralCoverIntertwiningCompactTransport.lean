@@ -45,6 +45,8 @@ variable {F : Type u} [Field F] [NumberField F]
 covering intertwiner is a finite sum of intertwiners computed using the
 second compact, with entire scalar factors and fixed pointwise cutoffs. -/
 def CoverIntertwiningCompactTransportStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := ‹IsAffineHom G.X.hom›
   have := ‹IsTopologicalGroup E›
   IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →

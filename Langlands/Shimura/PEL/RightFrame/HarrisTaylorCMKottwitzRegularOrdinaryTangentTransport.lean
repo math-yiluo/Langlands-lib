@@ -134,6 +134,9 @@ private theorem transportTangent_conjugator {c : UnramifiedChart D.toSecondKindI
 /-- The \(p\)-component of rational centralizer transport preserves the common
 tangent normalization of the ordinary orbital factor. -/
 abbrev RegularOrdinaryTangentTransportStatement (R : ReferenceCentralizerHaar (x γ)) : Prop :=
+  have := ‹Module.Finite ℚ A›;
+  have := ‹IsScalarTower ℚ K A›;
+  have := ‹IsScalarTower E K A›;
   D.IsDivision → IsRegularRational D γ → (σ).IsGeometricallyConjugate γ η →
     R.volume.AssociatedOrdinaryHaar (x η) (R.measure.map (e.ordinaryAtPEquiv (p := p)))
 

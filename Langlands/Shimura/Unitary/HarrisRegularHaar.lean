@@ -202,6 +202,8 @@ variable [MeasurableSpace (HarrisUnitaryGroup (r + 1) I d)]
 
 /-- The nonregular locus in the multiplier-one group has Haar measure zero. -/
 def HarrisRegularHaarStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 1) I d)›;
+  have := ‹Fintype I›;
   ∀ (μ : Measure G) [μ.IsHaarMeasure], μ (harrisUnitaryRegularSet N I d)ᶜ = 0
 
 theorem harrisRegularHaar : HarrisRegularHaarStatement (r := r) (I := I) (d := d) := by

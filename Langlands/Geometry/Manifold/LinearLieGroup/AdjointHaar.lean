@@ -156,7 +156,10 @@ variable [MeasurableSpace G] [BorelSpace G]
 
 /-- Existence of two-sided Haar with exponential density prescribed by a
 nondegenerate adjoint-invariant real bilinear form. -/
-def NormalizedInvariantHaarStatement : Prop :=
+def NormalizedInvariantHaarStatement
+    {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [FiniteDimensional ℝ 𝔸]
+    {G : Subgroup 𝔸ˣ} {𝔤 : Submodule ℝ 𝔸} (h : IsExpLieAlgebra G 𝔤) [MeasurableSpace G]
+    [BorelSpace G] : Prop :=
   ∀ (B : LinearMap.BilinForm ℝ 𝔤), B.Nondegenerate →
     (∀ (g : G) (X Y : 𝔤), B (h.adjoint g X) (h.adjoint g Y) = B X Y) →
     ∃ μ : Measure G, IsHaarMeasure μ ∧ IsMulRightInvariant μ ∧ h.HasExponentialDensity μ B 1

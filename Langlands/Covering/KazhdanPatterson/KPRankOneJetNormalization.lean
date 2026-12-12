@@ -46,7 +46,10 @@ private theorem complexToReal_eq {E : Type*} [NormedAddCommGroup E]
 
 /-- In the cotangent chart, a holomorphic operator on compact jets evaluates the
 gamma-normalized real root integral on jets satisfying the endpoint condition. -/
-def KPRealRankOneJetNormalizationStatement [CompleteSpace F] : Prop :=
+def KPRealRankOneJetNormalizationStatement
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [NormedSpace ℂ F] [SMulCommClass ℝ ℂ F] [IsScalarTower ℝ ℂ F]
+    [CompleteSpace F] : Prop :=
   ∀ (K : Compacts W) (q : ℕ) (B : ℝ → W) (n : ℕ) (p : Fin 2),
     1 < q → ContDiff ℝ 1 B →
       ∃ T : ℂ → CompactTestJetOperator (F := F) K q F, DifferentiableOn ℂ T U ∧
@@ -102,7 +105,10 @@ theorem kpRealRankOneJetNormalization_spec [CompleteSpace F] :
 /-- In the polar chart, a holomorphic operator on compact jets evaluates the
 gamma-normalized complex root integral whenever the jet's angular average is
 the specified Fourier average of a smooth disk amplitude. -/
-def KPComplexRankOneJetNormalizationStatement [CompleteSpace F] : Prop :=
+def KPComplexRankOneJetNormalizationStatement
+    {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W] {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℝ F] [NormedSpace ℂ F] [SMulCommClass ℝ ℂ F] [IsScalarTower ℝ ℂ F]
+    [CompleteSpace F] : Prop :=
   ∀ (K : Compacts W) (q : ℕ) (B : ℝ × ℝ → W) (n : ℕ) (d : ℤ),
     2 < q → Continuous B → ContDiffOn ℝ 2 B (Ioo (-1 : ℝ) 1 ×ˢ (univ : Set ℝ)) →
       ∃ T : ℂ → CompactTestJetOperator (F := F) K q F, DifferentiableOn ℂ T U ∧

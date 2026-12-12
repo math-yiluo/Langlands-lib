@@ -39,6 +39,7 @@ variable {Ω : Type w} [TopologicalSpace Ω] [T2Space Ω] [CompactSpace Ω]
 /-- A compact weighted integral of right translates admits a smooth slice at the
 identity, killed there by each enveloping operator killing all the translated slices. -/
 def CoverLeftIntegratedSliceStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   have _ := hπ
   have _ := ‹T2Space Ω›
   have _ := ‹CompactSpace Ω›

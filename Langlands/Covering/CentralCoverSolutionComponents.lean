@@ -134,6 +134,7 @@ local notation "roots[" S "]" => (fun β : Δ => Subtype.val β ∈ Subtype.val 
 /-- The two groups of polynomial equations of the covering system imply
 zero residuals for all folded components and orthant shifts. -/
 def CoverSolutionResidualStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   IsFiniteCentralCovering π → ∀ (hs : IsRationalLift π σ), X.IsAdmissible π →
     ∀ (s : W) (f : E → ℂ), Continuous f → IsLeftInvariantUnder Λ f →
       (∀ α, IsCoverTranslationPolynomialSolution (D.a α) (X.D α s)

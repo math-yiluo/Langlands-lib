@@ -44,6 +44,7 @@ theorem normOneSmoothCompactExtension : NormOneSmoothCompactExtensionStatement �
 /-- Averaging the conjugates of a smooth compactly supported function on the norm-one section
 against a continuous compactly supported real weight gives a smooth function. -/
 def ConjugationAverageSmoothStatement : Prop :=
+  have := ‹Module.Finite ℚ A›;
   ∀ (μ : Measure G₁) [IsFiniteMeasureOnCompacts μ] (b : G₁ → ℝ), Continuous b →
     HasCompactSupport b →
   ∀ f : G₁ → ℂ, IsSmoothOnNormOne σ f → HasCompactSupport f →

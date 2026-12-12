@@ -84,7 +84,8 @@ local notation "Iwahori" => fun n =>
 /-- At a regular point of the slope `a / b` in rank `brs`, the determinant-weighted
 orbital integral on Iwahori tests has unique coefficients in the compact
 partition traces. The partition intertwiners are fixed across all such slopes. -/
-def CyclicCompactGermExpansionStatement : Prop := open Classical in
+def CyclicCompactGermExpansionStatement : Prop :=
+  have := ‹BorelSpace F.Carrier›; open Classical in
   ∀ [IsModuleTopology F.Carrier E.Carrier]
     (σ : E.Carrier ≃ₐ[F.Carrier] E.Carrier) {m s r b : ℕ},
     IsCyclicAlgebra σ r →

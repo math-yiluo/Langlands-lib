@@ -84,7 +84,18 @@ open scoped Classical in
 set_option maxHeartbeats 2000000 in
 /-- The determinant-weighted trace is a sum of products on the fixed cuspidal summands.
 Their local factors, intertwiners and scalar coefficients are chosen independently of the test. -/
-def GeneralLinearDeterminantCuspidalSpectralExpansionStatement : Prop :=
+def GeneralLinearDeterminantCuspidalSpectralExpansionStatement
+    (F : Type u) [Field F] [NumberField F] (n : ℕ) (χ : HeckeCharacter F) (hχ : χ.HasFiniteOrder)
+    (hPD : ParabolicDynamicStatement.{u}) (T : CommGroupScheme (Spec (CommRingCat.of F)))
+    (i : T.toGrp ⟶ G) (hi : Function.Injective (characterRestrict i))
+    [(characterRestrict i).range.FiniteIndex] (I : Type u) [Fintype I]
+    (e : T.toGrp ≅ splitTorus (Spec (CommRingCat.of F)) I) (hc : IsCentral i)
+    [(Measure.haar : Measure (normOneSubgroup F G)).IsMulRightInvariant]
+    [∀ p : Places, MeasurableSpace (Gv p)] [∀ p : Places, BorelSpace (Gv p)]
+    [∀ p : Places, LocallyCompactSpace (Gv p)] [∀ p : Places, TotallyDisconnectedSpace (Gv p)]
+    (U : ∀ p : Places, OpenSubgroup (Gv p)) (m : ∀ p : Places, Measure (Gv p))
+    [∀ p, (m p).IsHaarMeasure] (mInf : Measure (InfiniteAdelicGroupPoints F G)) (ν : Measure Adelic)
+    [ν.IsHaarMeasure] (hUc : ∀ p, IsCompact (U p : Set (Gv p))) : Prop :=
   mInf.IsHaarMeasure →
   χ.HasPrescribedInfinityComponent 1 →
   IsUniformlyIntegral F G (extendFinite F G fun p => (U p).toSubgroup) →

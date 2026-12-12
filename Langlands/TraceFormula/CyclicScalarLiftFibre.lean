@@ -228,7 +228,19 @@ local notation "DF[" Q "]" => fun (p : Vf) (f : SchwartzBruhat (PlaceGroupPoints
 
 /-- The selected lower cusp has a unique matching upper summand when a single matched norm test
 has a nonzero finite product and the archimedean factors are positive at the selected index. -/
-def CyclicScalarLiftFibreStatement (Q₀ : D.ordinary) : Prop :=
+def CyclicScalarLiftFibreStatement
+    (K L : Type u) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] (r : ℕ) (σ : L ≃ₐ[K] L)
+    (mF : ∀ a : InfinitePlace K, Measure (GeneralLinear n a.Completion))
+    (mL : ∀ a : InfinitePlace L, Measure (GeneralLinear n a.Completion))
+    (D : CyclicScalarCuspidalSpectra K L r σ) [CompactSpace (AdeleQuotient K)]
+    [CompactSpace (AdeleQuotient L)] (C : CyclicScalarFactoredSpectra K L r σ mF mL D) (l : ℕ)
+    (A : MatchedAdelicArchimedeanConvolution K L n σ l mF mL)
+    (hUF : ∀ p, IsCompact (UF p : Set (PlaceGroupPoints K G (.inr p))))
+    (hUE : ∀ p, IsCompact (UE p : Set (PlaceGroupPoints K W (.inr p))))
+    (hbF : Integrable ((bF : InfiniteAdelicGL K n → ℂ) ∘ dF) μ∞F)
+    (hbE : Integrable ((bE : InfiniteAdelicGL L n → ℂ) ∘ dE) μ∞E) (H : CyclicLocalHaarData K L n)
+    (s : Finset Vf) (c : ℝ) (Q₀ : D.ordinary) : Prop :=
   IsCyclicAlgebra σ l → CyclicFiniteHaarNormalization K L r H → 0 < c →
   (∀ p : Tail, ∀ q : FinitePlacesAbove L p.1, q.1.asIdeal.ramificationIdx (𝓞 K) = 1) →
   (∀ t : Finset Vf, s ⊆ t → ∀ P : CyclicMatchedFiniteTests K L r σ l H t,

@@ -78,6 +78,7 @@ private theorem rootLift_eq_of_block
 local normalizations on any rotation slice with a signed swap representative,
 after pulling back the parameter and removing the base-point height. -/
 def KPRealQuadraticPlaceNormalizationStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots 2 K).Nonempty → IsCoveringMap p → ∀ (hA : ∀ a : A, a ^ 2 = 1),
   ∀ (hij : j.val = i.val + 1) {ω : M →* ℂˣ}, IsKPRootPowerHeckeCharacter D c ω i j χ →
   ∀ (k x : ℝ → E) (δ : ℝ) (d : Fin (m + 1) → ℝˣ),

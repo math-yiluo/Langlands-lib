@@ -103,6 +103,8 @@ omit [IsTopologicalGroup E] in
 /-- At sufficiently regular parameters, covering intertwining operators preserve the
 inducing function's moderate growth property, and satisfy the lifted target invariances. -/
 def CoverIntertwiningInvarianceGrowthStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := hπ
   have := hσ
   have := hjU

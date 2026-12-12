@@ -80,6 +80,7 @@ local notation "coords[" e "]" => (chamberCoords hK e ∘ π)
 Fréchet smoothing family have compact restrictions to the orthant boundary boxes. -/
 def CoverHarishChandraBoxCompactStatement
     (dT : V ≃L[ℝ] H₀) (e : H₀ ≃L[ℝ] ((Δ → ℝ) × (Fin r → ℝ))) (step : Δ → ℝ) : Prop :=
+  have := ‹DecidableEq (simpleRelativeRoots 𝓕.i 𝓕.ν)›;
   ∀ (hσ : IsRationalLift π σ),
   IsConnectedReductive G → IsSiegelAlgebraicSetup F G 𝓕.T 𝓕.i 𝓕.ν T₀ rT →
   (∀ h, dT h = realCharacterDualMap F 𝓕.T.toGrp P₀ t₀ h) →

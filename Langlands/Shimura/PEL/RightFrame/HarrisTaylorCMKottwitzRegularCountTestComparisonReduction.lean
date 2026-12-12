@@ -114,6 +114,7 @@ set_option maxHeartbeats 2400000 in
 commutative-centralizer sign formula, the real ellipticity criterion, and
 the compatibility of Hasse multiplicities, local models and extension Haar measures. -/
 abbrev CMHarrisKottwitzRegularCountTestComparisonReductionStatement : Prop :=
+  have := ‹IsCMField K›;
   HarrisKottwitzRegularGeometricSideStatement D →
   CommutativeCentralizerSignStatement.{0, 0, 0, 0} →
   (∀ γ, IsRegularRational D γ →

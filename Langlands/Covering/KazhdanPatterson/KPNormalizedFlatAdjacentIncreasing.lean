@@ -128,6 +128,7 @@ local notation "ωw" => kpEisensteinWeylCharacter D c σ hσ
 
 /-- The normalized flat-value cocycle for a length-increasing right adjacent step. -/
 def KPNormalizedFlatAdjacentIncreasingStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (a : W) {i j : Fin r}, j.val = i.val + 1 → a i < a j →
     ∀ {f : E → ℂ}, f ∈ S ω → ∀ {F : V → E → ℂ}, IsFlatBorelFamily P f F →
       (∀ ν ∈ sourceStrip n l,

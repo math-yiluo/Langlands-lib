@@ -105,6 +105,11 @@ def CoverRegularConstantTermPolynomialStatement
     (hK : IsIwasawaCompact p K)
     (jV : AdelicSubgroupPoints.adelicPoints F G (SubgroupFunctor.range (iV ≫ q)) →* E)
     (b : E) {Ix : Type w} (φ : Ix → E → ℂ) : Prop :=
+  have := ‹IsAffine Q.X.left›;
+  have := ‹IsAffine V.X.left›;
+  have := ‹IsClosedImmersion q.hom.hom.left›;
+  have := ‹IsTopologicalGroup E›;
+  have := ‹IsClosedImmersion (iV ≫ q).hom.hom.left›;
   ∃ (R : ℝ) (k : ℕ) (root : Fin k → ComplexCharacterParameter F P → ℂ),
     (∀ m lam, root m lam ≠ 0) ∧
     (∀ (m : Fin k) (n : ℕ) (e : (Fin n → ℂ) ≃ₗ[ℂ] ComplexCharacterParameter F P),

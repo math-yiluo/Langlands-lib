@@ -191,6 +191,7 @@ local notation "wA" => innerAdelicPoint F G w
 /-- A nested constant term of the covering stabilizer integral is the
 stabilizer integral for the larger radical when their rational cosets agree. -/
 def CoverStabilizerIntegralTransitivityStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   CompactSpace (AdelicSubgroupPoints.RationalQuotient F G (SubgroupFunctor.range u')) →
   CompactSpace (AdelicSubgroupPoints.RationalQuotient F G (SubgroupFunctor.range v')) →
   ∀ (liftU : U₁ →* E) (liftV : V₁ →* E), IsUnipotentLift π σ _ liftU → IsUnipotentLift π σ _ liftV →

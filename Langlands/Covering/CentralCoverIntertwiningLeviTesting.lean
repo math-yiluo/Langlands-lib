@@ -55,6 +55,11 @@ def coverIntertwiningLeviIntegrand (φ : E → ℂ) (lam : ComplexCharacterParam
 /-- Compactly supported tests on a chart of the target Levi give integrable products
 with the normalized source restrictions of a covering intertwining integral. -/
 def CoverIntertwiningLeviTestingStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
+  have := ‹IsClosedImmersion q.hom.hom.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹LocallyOfFiniteType Q.X.hom›;
+  have := ‹IsAffine Q.X.left›;
   have := hK'
   have := hπ
   have := hσ

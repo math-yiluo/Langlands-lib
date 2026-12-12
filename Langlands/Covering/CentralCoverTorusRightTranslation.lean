@@ -127,6 +127,8 @@ theorem IsCoverTorusInducingCharacter.le_parabolicRange
 any second Iwasawa compact for the same parabolic. -/
 def CoverSmoothTorusRightTranslationStatement
     (hK : IsIwasawaCompact p K) (hL : IsIwasawaCompact p L) : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsTopologicalGroup E›;
   IsConnectedReductive G → IsFiniteCentralCovering π →
     ∀ (Γ H : Subgroup E) (χ : H →* ℂˣ),
       H ≤ ((map F P G p).toMonoidHom.range).comap π →

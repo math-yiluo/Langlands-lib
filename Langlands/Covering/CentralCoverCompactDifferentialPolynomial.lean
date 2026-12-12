@@ -106,6 +106,7 @@ private theorem hasDerivAt_coverCompactCurve (X : smoothModel F d) (c : ℝ → 
 /-- Fixed finite-dimensional compact profiles give a uniform polynomial for
 the sum of squares in the compact tangent directions. -/
 def CoverCompactDifferentialPolynomialStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   letI := fun v : NumberField.InfinitePlace F => InfinitePlaceGroupPoints.completionRCLike F v
   letI := smoothChartedSpace F G hsmooth
   ∀ {n : ℕ} (X : Fin n → smoothModel F d) (I : Finset (Fin n)) (W : Submodule ℂ (H → ℂ)),

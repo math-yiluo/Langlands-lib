@@ -97,6 +97,7 @@ local notation "Jet" => compactTestJetSpace (F := ℂ)
 reciprocal-gamma multiple of each real local intertwiner continues in finite jets
 throughout the common root strip. -/
 def KPRealCoveredIntertwiningJetContinuationStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots n K).Nonempty → IsCoveringMap p → ∀ (hA : ∀ a : A, a ^ n = 1),
   let W := (Pᵥ).coveredFactor p
   let q := (Pᵥ).coveredFactorProjection p

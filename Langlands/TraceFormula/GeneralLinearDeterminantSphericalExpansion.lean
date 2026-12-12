@@ -101,6 +101,7 @@ set_option maxHeartbeats 4000000 in
 insertions multiply the term on each everywhere spherical tail by its ordinary Hecke
 eigenvalues. The index set and all local factors are uniform in the tests. -/
 def GeneralLinearDeterminantSphericalExpansionStatement : Prop :=
+  have := ‹ν.IsHaarMeasure›;
   mInf.IsHaarMeasure →
   detChar.HasPrescribedInfinityComponent 1 →
   (∀ p ∉ s, detChar.IsUnramifiedAt p) →

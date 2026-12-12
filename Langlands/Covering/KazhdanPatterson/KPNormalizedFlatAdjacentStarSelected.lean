@@ -118,6 +118,7 @@ include hOpen hπ hA hσ in
 /-- Compare the conjugate star average of an adjacent normalized flat value with a
 holomorphic selected-place value multiplied by the selected Hecke epsilon factor. -/
 def KPNormalizedFlatAdjacentStarSelectedStatement : Prop :=
+  have := ‹Finite A›;
   (∀ x : K, ψ (diagonal K x) = 1) →
   (∀ v, IsFiniteAdditiveComponent ψ v (ψf v)) →
   (∀ v, IsRealAdditiveComponent ψ v.1 v.2 (aR v)) →

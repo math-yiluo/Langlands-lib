@@ -1,9 +1,9 @@
 # Weighted counts of free finite-level orbits
 
-Let \(\Lambda\) be a discrete subgroup of a locally compact group \(G\),
+Let \(\Lambda\) be a discrete subgroup of a second-countable locally compact Hausdorff group \(G\),
 and let \(K\) be a compact open subgroup of \(G\). Give \(K\) mass one
 and use counting measure on \(\Lambda\) in the compatible quotient
-measure on \(\Lambda\backslash G\). Suppose a left \(\Lambda\)-invariant
+measure on \(\Lambda\backslash G\) with its Borel σ-algebra. Suppose a left \(\Lambda\)-invariant
 and right \(K\)-invariant complex function is nonzero on finitely many
 double cosets. If \(K\) has trivial stabilizer at each of those cosets
 in \(\Lambda\backslash G\), the descended function is integrable and

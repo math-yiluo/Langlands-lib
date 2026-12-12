@@ -60,7 +60,7 @@ private theorem isotypicEvaluation_product (a : A) (k : K) (x : H) :
 
 /-- A topologically irreducible representation that is unitary on `K` is a Hilbert sum
 of copies of a nonzero `K`-type multiplicity space, with the displayed product action. -/
-def IsotypicHilbertEvaluationStatement : Prop :=
+def IsotypicHilbertEvaluationStatement [CompleteSpace E] : Prop :=
   (∀ (k : K) (v w : E), ⟪π k v, π k w⟫_ℂ = ⟪v, w⟫_ℂ) →
   (∀ k, τ k ∈ Matrix.unitaryGroup (Fin d) ℂ) →
   (∀ W : Submodule ℂ (Fin d → ℂ), (∀ k, ∀ v ∈ W, τ k *ᵥ v ∈ W) → W = ⊥ ∨ W = ⊤) →

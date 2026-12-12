@@ -66,6 +66,7 @@ include hOpen hπ hA hσ
 /-- The composite normalized evaluation is continuous wherever the source and
 Weyl-conjugate parameters are both in their strips. -/
 def KPNormalizedFlatCompositionContinuityStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (a b : W), IsConjugateCharacter (σ (GroupScheme.GeneralLinear.permGL K b)) ω₀ ω₁ →
     ∀ {f : E → ℂ}, f ∈ S ω₀ → ∀ {F : V → E → ℂ}, IsFlatBorelFamily P f F →
     (∀ ν ∈ sourceStrip n l, kpNormalizedFlatSection D N b F ν ∈ S ω₁) →

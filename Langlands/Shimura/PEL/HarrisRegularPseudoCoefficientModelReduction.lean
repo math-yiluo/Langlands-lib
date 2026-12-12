@@ -106,6 +106,7 @@ variable {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
 /-- The inverse character of one packet member, summed over the ordinary classes of
 a regular elliptic stable class, gives the signed trace of the coefficient. -/
 def HarrisRegularEllipticCharacterSumStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   letI : Module.Finite ℚ A := D.finite_rat
   IsIrreducibleCoefficient D ρ →
   ∀ χ : Subgroup.center G →* ℂˣ, HasCentralCharacter σ (D.coefficientRepresentation ρ) χ →

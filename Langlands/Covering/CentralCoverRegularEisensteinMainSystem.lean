@@ -45,6 +45,8 @@ variable {F : Type u} [Field F] [NumberField F]
 one admissible homogeneous system of convolution and translation equations,
 with a fixed compact finite level and common growth on bounded parameter sets. -/
 def CoverRegularEisensteinMainSystemStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := ‹IsTopologicalGroup E›
   have := ‹IsAffineHom G.X.hom›
   IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →

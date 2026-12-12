@@ -101,6 +101,7 @@ set_option maxHeartbeats 6500000 in
 elliptic place. The resulting selecting trace is nonzero and the same finite
 expansion works when the distinguished test is replaced. -/
 def CyclicInductionIsolatedSelectingTestStatement : Prop :=
+  have := ‹(Measure.haar : Measure G).IsMulRightInvariant›;
   IsCyclicAlgebra σ d → ε ≠ 0 → σ ε = (-1) ^ (rank * (d - 1)) * ε → detChar.HasNormKernel L →
   (∀ i ∈ S, (μG i).IsHaarMeasure ∧ (μH i).IsHaarMeasure) →
   (∀ p : V, (Sum.inr p : Place K) ∉ S →

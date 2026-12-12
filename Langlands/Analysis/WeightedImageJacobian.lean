@@ -16,7 +16,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 /-- Integrating a nonnegative measurable weight on the image of a
 differentiable map is bounded by the Jacobian integral in the source. -/
-def WeightedImageJacobianStatement : Prop :=
+def WeightedImageJacobianStatement
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E]
+    [BorelSpace E] (μ : Measure E) [IsAddHaarMeasure μ] : Prop :=
   ∀ (s : Set E) (f : E → E) (D : E → E →L[ℝ] E),
     MeasurableSet s → Measurable f → (∀ x ∈ s, HasFDerivWithinAt f (D x) s x) →
     ∀ g : E → ℝ≥0∞, Measurable g →

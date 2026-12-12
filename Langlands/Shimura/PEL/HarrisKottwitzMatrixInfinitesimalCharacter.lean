@@ -40,7 +40,7 @@ private theorem lift_comp_harrisMatrixPlaceLie (ξ : L₁ →ₗ⁅ℂ⁆ Module
 
 /-- Two actions of the Harris matrix Lie algebra share an infinitesimal
 character exactly when their restrictions to all reversed places do. -/
-def HarrisMatrixInfinitesimalCharacterPlacewiseStatement
+def HarrisMatrixInfinitesimalCharacterPlacewiseStatement [Fintype I]
     (ξ : L₁ →ₗ⁅ℂ⁆ Module.End ℂ V) (ξ' : L₁ →ₗ⁅ℂ⁆ Module.End ℂ V') : Prop :=
   HasCommonInfinitesimalCharacter ξ ξ' ↔
     ∀ i : I, HasCommonInfinitesimalCharacter (ξ.comp (harrisMatrixPlaceLie n I i))

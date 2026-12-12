@@ -72,6 +72,8 @@ theorem continuous_coverIntertwiningIntegrand
 covering intertwining integrands for all inducing functions it dominates.
 The threshold is independent of the particular dominated function. -/
 def CoverIntertwiningIntegralMajorantStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := hσ
   have := hjV
   have := hN

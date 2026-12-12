@@ -108,6 +108,7 @@ variable {d : ℕ}
 /-- Left translation transports a smooth induced section when the inducing
 subgroups and their normalized character laws are transported by conjugation. -/
 def CoverSmoothTorusLeftTranslationStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   ∀ (x : E) {Γ Γ' H H' : Subgroup E} (χ : H →* ℂˣ) (χ' : H' →* ℂˣ),
     (∀ g ∈ Γ', x * g * x⁻¹ ∈ Γ) →
     (∀ t' : H', ∃ t : H, (t : E) = x * t' * x⁻¹ ∧

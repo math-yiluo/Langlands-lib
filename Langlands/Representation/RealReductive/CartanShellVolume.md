@@ -7,7 +7,7 @@ maximal compact subgroup \(K_0\). The exponent lies in the split
 subspace of the Lie algebra of \({}^{0}G\) and satisfies
 \(\alpha_i(H)\ge 0\) for each \(i\) and \(j\le \rho(H)\le j+1\).
 
-`CartanShellVolumeStatement` asserts that these shells are compact,
+For a Borel Haar measure \(\mu\) on \({}^{0}G\), `CartanShellVolumeStatement` asserts that these shells are compact,
 cover \({}^{0}G\), and for each \(a>2\) satisfy
 \[
   \mu(\operatorname{cartanShell}(d,\alpha,j))\le C_a e^{aj}

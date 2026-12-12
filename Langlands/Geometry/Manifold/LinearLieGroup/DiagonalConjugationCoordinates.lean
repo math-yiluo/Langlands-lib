@@ -126,7 +126,9 @@ private abbrev conjugate (g : G) (X : 𝔸) : 𝔸 :=
 
 /-- Diagonal adjoint actions with integral real split weights admit local
 conjugacy coordinates at the contracted parameter `exp (-t)`. -/
-def DiagonalConjugationCoordinatesStatement : Prop :=
+def DiagonalConjugationCoordinatesStatement
+    {ι : Type*} [Fintype ι] {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸]
+    [FiniteDimensional ℝ 𝔸] {G : Subgroup 𝔸ˣ} {𝔤 : Submodule ℝ 𝔸} (h : IsExpLieAlgebra G 𝔤) : Prop :=
   ∀ (a : ℝ → G) (g : G) (E : 𝔸 ≃ₗ[ℝ] (ι → ℂ)) (k : ι → ℤ) (c : ι → ℂ)
     (P : 𝔸 →L[ℝ] 𝔤),
     (∀ X : 𝔤, P X = X) → (∀ j, c j ≠ 0) →

@@ -93,6 +93,7 @@ local notation "p" => kpNumberFieldAdelicProjection (K := K) (n := n) (r := r) (
 /-- On the families integral outside the selected places, the simple intertwining integral
 is the integral in the selected coordinates times the reciprocal lattice covolume. -/
 def KPSimpleSelectedIntegralStatement [∀ v : V, TopologicalSpace (D.localCocycle v).Extension]
+    [∀ v : V, IsTopologicalGroup (D.localCocycle v).Extension]
     {σ : RationalGL K r →* E} : Prop :=
   letI := D.adelicTopology
   ∀ (U : UnipotentLiftFamily p σ), (∀ γ, p (σ γ) = AdelicGL.rational K r γ) →

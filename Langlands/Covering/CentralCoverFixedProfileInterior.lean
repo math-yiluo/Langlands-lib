@@ -40,6 +40,7 @@ local notation "act" => coverSmoothLevelEnvelopingAction hπ hsmooth hcalc hL
 /-- Every fixed enveloping derivative of the functions with a common central ideal
 and compact profiles is controlled by one compact supremum of right translates. -/
 def CoverFixedProfileInteriorStatement : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsConnectedReductive G → CompactIwasawa.IsMaximalCompact Kinf →
   ∀ (J : Ideal Z), Module.Finite ℂ (Z ⧸ J.restrictScalars ℂ) →
   ∀ (W : Submodule ℂ (infiniteSubgroupPreimage π Kinf → ℂ)), FiniteDimensional ℂ W →

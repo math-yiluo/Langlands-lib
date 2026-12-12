@@ -62,6 +62,8 @@ variable [μ.IsMulRightInvariant]
 with a nonzero bounded intertwiner into the right regular representation
 on `L²` is square-integrable. -/
 def RightRegularSquareIntegrabilityStatement : Prop :=
+  have := ‹SFinite μ›;
+  have := ‹SecondCountableTopology G›;
   ∀ [μ.IsMulLeftInvariant] [μ.IsInvInvariant]
     (π : HilbertRepresentation.{v, w} G) (T : π.Space →L[ℂ] Lp ℂ 2 μ),
     π.IsIrreducible → π.IsUnitary → T ≠ 0 →

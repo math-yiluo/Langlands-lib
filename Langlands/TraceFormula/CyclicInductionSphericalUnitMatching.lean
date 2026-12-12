@@ -301,6 +301,8 @@ private theorem sphericalUnitMatching_at
 characteristic functions of the two integral subgroups match at any mass-one
 Haar normalization. -/
 def CyclicInductionSphericalUnitMatchingStatement : Prop :=
+  have := ‹IsCyclic (L ≃ₐ[K] L)›;
+  have := ‹IsGalois K L›;
   CyclicInductionFundamentalLemmaStatement.{u,u} →
   (l + 1).Prime → IsCyclicAlgebra σ (l + 1) → χ.HasNormKernel L →
   e₀ ≠ 0 → σ e₀ = (-1) ^ ((m + 1) * ((l + 1) - 1)) * e₀ →

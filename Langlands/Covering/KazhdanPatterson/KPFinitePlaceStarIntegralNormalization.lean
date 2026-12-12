@@ -74,6 +74,7 @@ variable [∀ b, TopologicalSpace ((D₀).localCocycle b).Extension]
 /-- In the adelic local cover, the regularized finite-place integral of a
 smooth section of the star inducing character has an entire continuation. -/
 def KPFinitePlaceStarIntegralNormalizationStatement : Prop :=
+  have := ‹∀ b, IsTopologicalGroup ((D₀).localCocycle b).Extension›;
   letI : MeasurableSpace Fᵥ := borel _
   Function.Injective ε → IsKPLocalMaximalAbelianFamily D₀ H →
   ∀ (ω : kpPowerCenterPreimage D₀ c →* ℂˣ) (l : Fin r → ℝ),

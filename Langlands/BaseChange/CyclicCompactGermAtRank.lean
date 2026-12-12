@@ -77,6 +77,7 @@ private theorem exists_cyclicAlgebra_of_unramified [IsGalois F.Carrier E.Carrier
 /-- A regular point of the prescribed slope for an unramified Galois
 extension has a normalized compact expansion in its given rank. -/
 def CyclicCompactGermAtRankStatement : Prop :=
+  have := ‹IsScalarTower (Padic p) F.Carrier E.Carrier›;
   ∀ [IsGalois F.Carrier E.Carrier] [MeasurableSpace F.Carrier] [BorelSpace F.Carrier],
     (T).ramificationIndex = E.canonicalTopologicalData.ramificationIndex →
     ∀ (κ : F.Carrierˣ →* Circle), Continuous κ →

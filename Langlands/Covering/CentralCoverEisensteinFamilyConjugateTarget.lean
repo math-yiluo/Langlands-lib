@@ -124,6 +124,8 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- Conjugating the target parabolic by a rational point preserves the covering
 family comparison when the representative is multiplied on the left by that point. -/
 def CoverEisensteinFamilyConjugateTargetStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := ‹IsTopologicalGroup E›
   have := ‹IsAffineHom G.X.hom›
   IsWeylConjugation p l q l' n c → LeviSubgroup.IsGeometricUnipotentRadical iU →

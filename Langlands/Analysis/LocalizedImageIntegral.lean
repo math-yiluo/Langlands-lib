@@ -19,7 +19,9 @@ variable {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
 
 /-- Local bounds on the weighted integral over images imply the same bound
 on the full measurable source, even if the image is covered more than once. -/
-def LocalizedImageIntegralStatement : Prop :=
+def LocalizedImageIntegralStatement
+    {X Y : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
+    [HereditarilyLindelofSpace X] [MeasurableSpace Y] (μ : Measure X) (ν : Measure Y) : Prop :=
   ∀ (T : X → Y) (s : Set X) (g : Y → ℝ≥0∞) (w : X → ℝ≥0∞), MeasurableSet s →
     (∀ x ∈ s, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
       ∀ a ⊆ s ∩ U, MeasurableSet a →

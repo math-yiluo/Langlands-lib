@@ -326,6 +326,8 @@ theorem compactSpace_chartUnitaryLattice (hD : D.IsDivision) (U : CompactOpenLev
 /-- A division datum has finitely many normalized adelic charts at each compact open
 level, with discrete and cocompact unitary stabilizers. -/
 def HarrisCompactArithmeticComponentsStatement : Prop :=
+  have := ‹IsScalarTower E F A›;
+  have := ‹IsScalarTower ℚ F A›;
   D.IsDivision → ∀ U : CompactOpenLevel Gf,
     Finite (D.NormalizedChartIndex U) ∧ ∀ (s : G₁) (g : Gf),
       DiscreteTopology (D.chartUnitaryLattice C U (C.realSimilitudesHomeomorph s.val) g) ∧

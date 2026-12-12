@@ -205,8 +205,10 @@ private theorem degree_eq_of_shifted_euler
 variable [DecidableEq σ]
 
 /-- Nonresonance on the integral exponents implies a constant rational kernel. -/
-def RationalEulerKernelStatement (_ : MonomialOrder σ)
-    (D : σ → Derivation F K K) (ω : σ → F) : Prop :=
+def RationalEulerKernelStatement
+    {σ F : Type*} [Field F] {K : Type*} [Field K] [Algebra F K] [Algebra (MvPolynomial σ F) K]
+    [IsScalarTower F (MvPolynomial σ F) K] [Fintype σ] [IsFractionRing (MvPolynomial σ F) K]
+    [DecidableEq σ] (_ : MonomialOrder σ) (D : σ → Derivation F K K) (ω : σ → F) : Prop :=
   (∀ i j, D i (algebraMap (MvPolynomial σ F) K (X j)) =
     if j = i then algebraMap (MvPolynomial σ F) K (X j) else 0) →
   (∀ e : σ → ℤ, (∑ i, ((e i : F) ^ 2 + ω i * (e i : F))) = 0 → e = 0) →

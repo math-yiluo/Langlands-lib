@@ -17,7 +17,9 @@ variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸]
 
 /-- A family with the identity infinitesimal coordinate at its base point has
 local coordinates which preserve the parameter. -/
-def ParametricExponentialCoordinatesStatement (_h : IsExpLieAlgebra G 𝔤) : Prop :=
+def ParametricExponentialCoordinatesStatement
+    {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [FiniteDimensional ℝ 𝔸]
+    {G : Subgroup 𝔸ˣ} {𝔤 : Submodule ℝ 𝔸} (_h : IsExpLieAlgebra G 𝔤) : Prop :=
   ∀ (g : G) (f : ℝ × 𝔤 → G), Continuous f → f 0 = g →
     let m (p : ℝ × 𝔤) : 𝔸 := ((g⁻¹ * f p : G) : 𝔸ˣ)
     ContDiffAt ℝ 1 m 0 →

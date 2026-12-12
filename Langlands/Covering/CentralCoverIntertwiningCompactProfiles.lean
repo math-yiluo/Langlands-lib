@@ -86,6 +86,9 @@ private theorem coverIntertwiningIntegrand_compact_right (φ : E → ℂ)
 for the inducing function work for the whole family of intertwining operators, with
 profile preservation at every parameter of absolute convergence. -/
 def CoverIntertwiningCompactProfilesStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := hπ
   IsMaximalCompactSubgroup F G K →
   ∀ (φ : E → ℂ), IsSmoothFunction π φ →

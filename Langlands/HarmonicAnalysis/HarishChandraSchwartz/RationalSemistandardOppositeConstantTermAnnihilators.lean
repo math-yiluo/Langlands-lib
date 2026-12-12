@@ -91,7 +91,19 @@ local notation "cq" => dynamicCocharPoint χq τ
 
 /-- The normalized constant terms in a fixed smooth orbit section have uniform split
 annihilators for right translation by the opposite contracting point. -/
-def OppositeConstantTermUniformAnnihilatorsStatement : Prop :=
+def OppositeConstantTermUniformAnnihilatorsStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    {S : CommGroupScheme (Spec (CommRingCat.of F))} {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [LocallyOfFiniteType G.X.hom] {i : S.toGrp ⟶ G}
+    {hG : IsConnectedReductive G}
+    {T : SemistandardSpectralIndex i → CommGroupScheme (Spec (CommRingCat.of F))}
+    {a : ∀ p, (T p).toGrp ⟶ (chosenLeviModel p).scheme} {ha : ∀ p, IsSplitComponent (a p)}
+    [∀ p, ((chosenLeviModel p).splitCenter (a p)).Normal]
+    [∀ p, MeasurableSpace (levi p ⧸ (chosenLeviModel p).splitCenter (a p))]
+    {mu : ∀ p, Measure (levi p ⧸ (chosenLeviModel p).splitCenter (a p))} [∀ p, (mu p).IsHaarMeasure]
+    {d : ∀ p : SemistandardSpectralIndex i, CompactData p}
+    (C : WeylSectionComparisonData.{u, uV} a ha mu d hG)
+    [∀ p, BorelSpace (levi p ⧸ (chosenLeviModel p).splitCenter (a p))] : Prop :=
   IsMaximalSplitTorus i → ∀ (τ : Fˣ), Tendsto (fun n : ℕ => (τ : F) ^ n) atTop (𝓝 0) →
   ∀ (t : Theta) (q : SemistandardSpectralIndex i) (Y : Sections t),
     letI := hG.smooth

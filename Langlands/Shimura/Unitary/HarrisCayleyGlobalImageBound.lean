@@ -187,6 +187,10 @@ variable [MeasureSpace E] [BorelSpace E] [IsAddHaarMeasure (volume : Measure E)]
 /-- A bound for the centered Jacobian on an open source controls the
 product Haar integral on its image. -/
 def HarrisCayleyGlobalImageBoundStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 1) I d)›;
+  have := ‹IsAddHaarMeasure (volume : Measure E)›;
+  have := ‹BorelSpace E›;
+  have := ‹FiniteDimensional ℝ E›;
   ∀ (μ : Measure G), μ.IsHaarMeasure → ∀ (T : X → X) (s : Set X)
     (L : X → V →L[ℝ] V) (J : X → ℝ≥0∞), IsOpen s → ContinuousOn T s →
     (∀ y ∈ s, HasFDerivAt (harrisCenteredCayleyMap T y) (L y) (0, y.2) ∧

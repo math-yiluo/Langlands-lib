@@ -33,7 +33,7 @@ local notation "e" => (MulEquiv.subgroupMap (MulAut.conj a) H : H ≃* H')
 
 /-- A star character transports to the conjugate subgroup and extends the Weyl
 conjugate of its restriction to the power-center subgroup. -/
-def KPStarWeylCharacterStatement : Prop :=
+def KPStarWeylCharacterStatement [∀ q, IsTopologicalGroup (D.localCocycle q).Extension] : Prop :=
   ∀ (hc : M ≤ H) (ω : M →* ℂˣ) (χ : H →* ℂˣ),
     IsKPStarCharacter D c σ H hc ω χ →
     ∃ (hc' : M ≤ H') (χ' : H' →* ℂˣ),

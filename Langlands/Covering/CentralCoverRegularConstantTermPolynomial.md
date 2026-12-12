@@ -2,7 +2,9 @@
 
 `CoverRegularConstantTermPolynomialStatement` gives a simultaneous left-translation
 equation for the constant terms of a finite family of regular covering Eisenstein
-series. The proof assumes a family of geometric-lemma summands representing the
+series. The target parabolic and its unipotent radical are affine and embed into the
+ambient group by closed immersions, and the covering group is a topological group.
+The proof assumes a family of geometric-lemma summands representing the
 parabolic double cosets. The translating element lies over a positive real point
 of the split torus, and it commutes with the preimage of the target Levi. At a
 common regularity threshold the annihilator is a monic polynomial with a fixed

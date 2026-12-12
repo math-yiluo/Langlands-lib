@@ -93,6 +93,7 @@ set_option maxHeartbeats 4000000 in
 integral fixed spaces outside the fixed level. Inserting a spherical test multiplies
 each summand's unit-tail weight by its local spherical eigenvalue. -/
 def GeneralLinearCuspidalSphericalExpansionStatement : Prop :=
+  have := ‹ν.IsHaarMeasure›;
   mInf.IsHaarMeasure →
   ∃ (D : Set (Submodule ℂ S)) (complete : ∀ Q : D, CompleteSpace Q.val), letI := complete
     ∃ C : ∀ Q : D, Factors Q.val,

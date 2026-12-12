@@ -168,6 +168,7 @@ private theorem twisted_geometric_adjoint {gamma : G} {δ : D.ExtensionPoints}
 of a chart-regular reference and a Frobenius norm. -/
 abbrev RegularTwistedGeometricTangentTransportStatement (gamma : G) (δ : D.ExtensionPoints)
     (g : GeometricPoints σ p) : Prop :=
+  have := ‹IsScalarTower E K A›;
   (∀ w, (chartEquiv c.charts (gamma.1.1 : P Fp) w).charpoly.Separable) →
   g * baseGeometricPoints gamma * g⁻¹ = D.extensionGeometricPoints (D.norm δ) →
   (∀ a : P Fp × Fp, IsCentralizerTangent (AlgHom.id ℚ Fp) gamma a →

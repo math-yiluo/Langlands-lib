@@ -28,7 +28,8 @@ variable {F : Type u} [NontriviallyNormedField F] [ProperSpace F] [CompleteSpace
 
 /-- The Lie algebra conjugation submersion pushes product tests to tests for the specified
 additive Haar measure, using unit-group Haar and slice additive Haar at the source. -/
-def LieSliceVolumePushforwardStatement (μ : Measure A) (ν : Measure B) (μG : Measure Aˣ) : Prop :=
+def LieSliceVolumePushforwardStatement (μ : Measure A) [μ.IsAddHaarMeasure] (ν : Measure B)
+    [ν.IsAddHaarMeasure] (μG : Measure Aˣ) [μG.IsHaarMeasure] : Prop :=
   have := ‹CompleteSpace F›
   have := ‹ProperSpace F›
   have := ‹FiniteDimensional F A›

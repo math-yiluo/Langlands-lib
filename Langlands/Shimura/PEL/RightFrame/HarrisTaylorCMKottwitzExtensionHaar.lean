@@ -40,6 +40,8 @@ private local instance (F : PadicField.{0} p) : CharZero F.Carrier :=
 /-- Every left Haar measure on the similitude group over the Frobenius
 extension in the test datum is right invariant. -/
 abbrev ExtensionHaarRightInvariantStatement : Prop :=
+  have := ‹Module.Finite ℚ A›;
+  have := ‹IsScalarTower E K A›;
   letI := T.extension.localData.topology
   letI := T.extension.localData.valuativeRel
   letI := T.extension.localData.localField

@@ -2,7 +2,7 @@
 
 Mœglin and Waldspurger define the determinant twists, the unnormalized intertwining integral \(M\), the inversion product \(r\), and the normalization \(N=r^{-1}M\) in *Le spectre résiduel de GL(n)*, §I.1, printed pp. 606–607. Their integral uses the field measure self-dual for the chosen additive character. [Mœglin–Waldspurger](https://www.numdam.org/item/ASENS_1989_4_22_4_605_0/)
 
-`FlatNormalizedComparisonStatement` uses the block parameters, the unnormalized presentation for the self-dual measure, and the cleared identity from `IsNormalizedPresentation`. The theorem `flatNormalizedComparison` holds for an archimedean `ParameterSystem` with the Borel measurable structure, in particular `realParameterSystem` and `complexParameterSystem`.
+For the field with its Borel measurable structure, `FlatNormalizedComparisonStatement` uses the block parameters, the unnormalized presentation for the self-dual measure, and the cleared identity from `IsNormalizedPresentation`. The theorem `flatNormalizedComparison` holds for an archimedean `ParameterSystem` with the Borel measurable structure, in particular `realParameterSystem` and `complexParameterSystem`.
 
 The unnormalized presentation supplies a chamber where \(P_0.\mathrm{den}(s)\) is nonzero and \(P_0.\mathrm{value}(s)\) equals the integral for the self-dual measure. If the field measure is multiplied by \(\kappa>0\), its product over the inversion coordinates is multiplied by \(\kappa^d\), where \(d\) is the cardinality of those coordinates. The proof applies this measure identity to each section and group element. It cancels \(P_0.\mathrm{den}(s)\) in the cleared normalization identity to obtain
 

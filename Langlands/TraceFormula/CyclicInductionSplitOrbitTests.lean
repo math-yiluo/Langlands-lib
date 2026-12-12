@@ -69,7 +69,14 @@ variable {I : Type uI} [Fintype I] (V : W → I → Type uV)
 set_option maxHeartbeats 2500000 in
 /-- At a cyclically split finite place there is a matching pair with a decomposable
 upper test whose factors have positive real trace on a prescribed finite family. -/
-def CyclicInductionSplitOrbitTestsStatement : Prop :=
+def CyclicInductionSplitOrbitTestsStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] [IsGalois K L] {l m : ℕ} (v : FinitePlace K) (σ : L ≃ₐ[K] L)
+    (b : Module.Basis (Fin (l + 1)) K L) (e₀ : L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary)
+    {I : Type uI} [Fintype I] (V : W → I → Type uV) [∀ q j, AddCommGroup (V q j)]
+    [∀ q j, Module ℂ (V q j)] [∀ q j, Nontrivial (V q j)]
+    (ρ : ∀ q j, Representation ℂ (H q.1) (V q j)) (hρ : ∀ q j, IsAdmissible (ρ q j))
+    (c : Eᵥ ≃ₐ[Fᵥ] (Fin (l + 1) → Fᵥ)) : Prop :=
   IsCyclicAlgebra σ (l + 1) → χ.HasNormKernel L →
   e₀ ≠ 0 → σ e₀ = (-1) ^ ((m + 1) * ((l + 1) - 1)) * e₀ →
   (∀ x, c (tensorFactorAut Fᵥ σ x) = splitCyclicShift Fᵥ (l + 1) (c x)) →

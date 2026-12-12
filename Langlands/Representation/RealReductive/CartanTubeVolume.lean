@@ -64,7 +64,8 @@ private theorem continuous_orderedExp {n : ℕ} :
 bounded by a constant times `exp (2 * rho H)`. The constant may depend on the fixed
 compact set on the right. -/
 def CartanTubeVolumeStatement {n : ℕ} (α : Fin n → Module.Dual ℝ d.split)
-    [MeasurableSpace R.zeroGroup] (μ : Measure R.zeroGroup) : Prop :=
+    [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup] (μ : Measure R.zeroGroup)
+    [μ.IsHaarMeasure] : Prop :=
   ∀ D : Set R.zeroGroup, IsCompact D → ∃ C : ℝ≥0∞, C < ∞ ∧
     ∀ (H : d.split), (∀ i, 0 ≤ α i H) → ∀ h : R.exp (H : R.lieAlgebra) ∈ R.zeroGroup,
       μ ((K₀ : Set R.zeroGroup) * ((⟨R.exp (H : R.lieAlgebra), h⟩ : R.zeroGroup) • D)) ≤

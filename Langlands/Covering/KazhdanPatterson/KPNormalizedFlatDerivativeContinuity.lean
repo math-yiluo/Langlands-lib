@@ -76,6 +76,7 @@ include hOpen hπ hA hσ
 /-- Restricting any enveloping derivative of the untwisted normalized values to
 compact cover sets gives a continuous family in the supremum norm. -/
 def KPNormalizedFlatDerivativeContinuityStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (w : Equiv.Perm (Fin r)) {f : E → ℂ} (_hf : f ∈ S ω₀)
     (Q : Compacts V) (_hQ : (Q : Set V) ⊆ derivativeStrip n l)
     (hsec : ∀ ν : Q, kpNormalizedFlatSection D N w (flatBorelFamily P f) (ν : V) ∈ S ω₁)

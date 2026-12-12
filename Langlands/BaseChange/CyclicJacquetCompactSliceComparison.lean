@@ -126,6 +126,8 @@ def CyclicJacquetCompactSliceComparisonStatement
     (ν : Measure (GeneralLinear (n + 1) L)) [ν.IsHaarMeasure]
     (A : Module.End ℂ _) (_hA : IsKappaIntertwiner κ ρF A)
     (hρF : IsAdmissible ρF) (hρE : IsAdmissible ρE) : Prop :=
+  have := ‹BorelSpace E.Carrier›;
+  have := ‹BorelSpace F.Carrier›;
   Continuous κ →
   (∀ a, κ a = 1 ↔ (r : ℤ) ∣ (T).ord (a : K)) →
   (U).residueCardinality = (T).residueCardinality ^ r →

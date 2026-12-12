@@ -39,6 +39,7 @@ private theorem subset_kpSelectedCoverPlaces (T : Finset V) (S : Finset F)
 supports and the omitted-place exceptions for both star averages and both
 restricted representatives. -/
 def KPSectionAverageCommonPlacesStatement : Prop :=
+  have := ‹NeZero n›;
   (∀ᶠ q in cofinite, IsOpen (D.liftedLevel q : Set (D.localCocycle q).Extension)) →
   ∀ (H H' : ∀ q, Subgroup (D.localCocycle q).Extension),
     IsKPLocalMaximalAbelianFamily D H → IsKPLocalMaximalAbelianFamily D H' →

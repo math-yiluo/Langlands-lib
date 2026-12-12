@@ -79,7 +79,11 @@ variable {B I : Type*} [Fintype I] {X : I → Type*}
 /-- If each coordinate measure's mass on every neighborhood of a point tends
 to its limiting total mass, then a bounded jointly converging integrand against
 their product has limit given by its point value times the product of masses. -/
-def ConcentratingProductIntegralStatement : Prop :=
+def ConcentratingProductIntegralStatement
+    {B I : Type*} [Fintype I] {X : I → Type*} [∀ i, TopologicalSpace (X i)]
+    [∀ i, MeasurableSpace (X i)] [∀ i, OpensMeasurableSpace (X i)] (l : Filter B)
+    (μ : B → ∀ i, Measure (X i)) [∀ b i, IsFiniteMeasure (μ b i)] (f : B → (∀ i, X i) → ℂ)
+    (p : ∀ i, X i) (m : I → ℝ) (z : ℂ) : Prop :=
   (∀ i, Tendsto (fun b => (μ b i).real univ) l (𝓝 (m i))) →
   (∀ i (U : Set (X i)), IsOpen U → p i ∈ U →
     Tendsto (fun b => (μ b i).real U) l (𝓝 (m i))) →

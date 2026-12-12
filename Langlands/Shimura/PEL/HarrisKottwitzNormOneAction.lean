@@ -112,7 +112,7 @@ theorem hasCentralCharacter_extendNormOneAction_iff
       ← Units.val_mul, ← map_mul, mul_inv_cancel_left]
 
 /-- Restriction and extension for continuous irreducible actions at a fixed central character. -/
-def NormOneActionExtensionStatement (χ : Subgroup.center G →* ℂˣ) : Prop :=
+def NormOneActionExtensionStatement [Module.Finite ℚ A] (χ : Subgroup.center G →* ℂˣ) : Prop :=
   (∀ π : G →* End, HasCentralCharacter σ ((asLinear).comp π) χ →
     extendNormOneAction σ χ (π.comp (normOne σ).subtype) = π) ∧
   ∀ π : G₁ →* End,

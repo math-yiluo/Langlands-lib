@@ -22,8 +22,11 @@ variable {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- Every value of a continuous map of finite-dimensional span is a weighted integral of
 that map over the compact subgroup, for a finite measure positive on nonempty open sets. -/
-def CompactOrbitReproductionStatement (ν : Measure K) [IsFiniteMeasure ν]
-    [ν.IsOpenPosMeasure] : Prop :=
+def CompactOrbitReproductionStatement
+    {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+    [SecondCountableTopology G] [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]
+    {K : Subgroup G} [CompactSpace K] [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+    [CompleteSpace E] (ν : Measure K) [IsFiniteMeasure ν] [ν.IsOpenPosMeasure] : Prop :=
   ∀ (F : C(K, E)), FiniteDimensional ℂ (Submodule.span ℂ (Set.range F)) →
     ∀ k : K, ∃ a : C(K, ℂ), (∫ l, a l • F l ∂ν) = F k
 

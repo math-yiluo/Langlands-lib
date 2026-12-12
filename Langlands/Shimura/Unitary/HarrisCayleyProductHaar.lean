@@ -89,6 +89,8 @@ variable {E : Type*} [MeasureSpace E] [SigmaFinite (volume : Measure E)]
 /-- The same Cayley density holds after left translation and taking the product
 with another measure space. -/
 def HarrisCayleyProductHaarStatement : Prop :=
+  have := ‹SigmaFinite (volume : Measure E)›;
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 1) I d)›;
   ∀ (μ : Measure G), μ.IsHaarMeasure →
     ∃ (ε : ℝ) (k : ℝ≥0∞), 0 < ε ∧ 0 < k ∧ k < ∞ ∧ Metric.ball (0 : F) ε ⊆ domain ∧
       ∀ (q : G) (f : G × E → ℝ≥0∞), Measurable f →

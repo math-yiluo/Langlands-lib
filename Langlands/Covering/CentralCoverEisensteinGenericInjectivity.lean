@@ -38,6 +38,8 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- On an open dense set, a linear relation among continued covering
 Eisenstein series gives the corresponding relation among the inducing sections. -/
 def CoverEisensteinGenericInjectivityStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := ‹IsTopologicalGroup E›
   have := ‹IsAffineHom G.X.hom›
   IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →

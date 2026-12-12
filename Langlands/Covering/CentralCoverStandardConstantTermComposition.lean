@@ -211,6 +211,7 @@ private theorem standardUnipotent_le_of_le {R Q : Idx} (h : R ≤ Q) : U[Q] ≤ 
 /-- Composition of two standard constant terms on the covering is the
 constant term of the intersection index. -/
 def CoverStandardConstantTermCompositionStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   IsFiniteCentralCovering π → IsRationalLift π σ →
     ∀ (R Q : Idx) (f : E → ℂ), Continuous f → IsLeftInvariantUnder Λ f →
       j.constantTerm R (j.constantTerm Q f) = j.constantTerm (𝓕.interIndex R Q) f

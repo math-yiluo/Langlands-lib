@@ -125,6 +125,7 @@ weighted by the upper determinant is dominated by ambient additive Haar measure.
 def IdempotentParabolicCartanVolumeStatement (he : IsIdempotentElem e) (K : OpenSubgroup Aˣ)
     (μG : Measure Aˣ) (μM : Measure Leviˣ) (α : Measure Levi) (β : Measure A)
     (υ : Measure Upper) : Prop :=
+  have := ‹CharZero F›;
   have := ‹IsSemisimpleRing A›
   have := ‹ProperSpace F›
   have := ‹IsModuleTopology F A›

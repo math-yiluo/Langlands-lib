@@ -143,6 +143,7 @@ private theorem multiplierOneSwap_inv
 /-- A connected Weyl character formula for the multiplier-one summands
 implies the regular elliptic character sum with the full-group measures. -/
 abbrev HarrisEllipticCharacterWeylReductionStatement : Prop :=
+  have := ‹FiniteDimensional L V₀›;
   HarrisMultiplierOneWeylCharacterStatement.{u,v,w,a,h} D C ρ →
     HarrisRegularEllipticCharacterSumStatement.{u,v,w,a,h} D C ρ
 

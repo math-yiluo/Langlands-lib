@@ -39,7 +39,8 @@ theorem isClosed_holomorphicPullbackSubmodule (q : ℂ → X) {U : Set ℂ} (hU 
 
 /-- A continuous curve with values in `C(X, ℂ)` is holomorphic on an open set
 when each scalar point evaluation of the curve is holomorphic there. -/
-def CompactCoordinateHolomorphyStatement : Prop :=
+def CompactCoordinateHolomorphyStatement
+    {X : Type*} [TopologicalSpace X] [CompactSpace X] : Prop :=
   ∀ (U : Set ℂ), IsOpen U → ∀ f : ℂ → C(X, ℂ),
     ContinuousOn f U → (∀ x, DifferentiableOn ℂ (fun z => f z x) U) →
     DifferentiableOn ℂ f U

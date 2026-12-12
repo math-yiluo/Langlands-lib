@@ -53,7 +53,9 @@ variable [MeasurableSpace F] [BorelSpace F]
 
 /-- In a finite completion the limit of the inverse Euler tail on each neighborhood
 of zero is the degree's adelic absolute value divided by the degree. -/
-def KPFiniteCompletionTailStatement : Prop :=
+def KPFiniteCompletionTailStatement
+    {K : Type u} [Field K] [NumberField K] (v : Langlands.Global.FinitePlace K) [MeasurableSpace F]
+    [BorelSpace F] : Prop :=
   ∀ (n : ℕ) [NeZero n], (primitiveRoots n K).Nonempty →
     ∀ {ϖ : Fˣ} (hϖ : IsUniformizingElement (ValuativeRel.valuation F) ϖ) (ξ : Fˣ)
       (μ : Measure F) [μ.IsAddHaarMeasure],

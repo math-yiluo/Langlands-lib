@@ -2,7 +2,7 @@
 
 `HarrisRankTwoWeylHaarComparisonStatement` compares two nonnegative integrals on
 the Harris unitary matrix group of signature `(1, 1)` at the distinguished
-place. Given a measurable nonnegative weight \(W\), the integrand at a matrix
+place; the set of places is finite and the group carries its Borel σ-algebra. Given a measurable nonnegative weight \(W\), the integrand at a matrix
 \(x\) is \(W(H(x))/\sqrt{|D(x)|}\), where \(H\) is the squared Hilbert–Schmidt
 height and \(D\) is the ordinary Weyl discriminant. The first integral evaluates
 this function at the distinguished matrix multiplied on the left by the swap.

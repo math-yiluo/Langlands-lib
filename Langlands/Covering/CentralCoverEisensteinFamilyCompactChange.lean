@@ -48,6 +48,8 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- The finite-family regular comparison is invariant under a finite change of
 maximal compact with fixed infinite projection. -/
 def CoverEisensteinFamilyCompactChangeStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := ‹IsTopologicalGroup E›
   have := ‹IsAffineHom G.X.hom›
   have := hN

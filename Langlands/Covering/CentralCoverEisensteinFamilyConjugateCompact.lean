@@ -149,6 +149,8 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- The regular family comparison passes to an archimedean conjugate
 of the Iwasawa compact using a lift of the conjugating element. -/
 def CoverEisensteinFamilyConjugateCompactStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   have := ‹IsTopologicalGroup E›
   have := hN
   IsFiniteCentralCovering π → IsConnectedReductive G →

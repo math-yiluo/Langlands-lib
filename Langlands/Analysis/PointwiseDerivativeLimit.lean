@@ -18,7 +18,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 /-- If continuously differentiable functions converge pointwise to a continuously
 differentiable function and their derivatives converge pointwise to a continuous
 function, the latter limit is the derivative of the former. -/
-def PointwiseDerivativeLimitStatement : Prop :=
+def PointwiseDerivativeLimitStatement
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] : Prop :=
   ∀ (f : ℕ → ℝ → E) (g h : ℝ → E),
     (∀ n, ContDiff ℝ 1 (f n)) → ContDiff ℝ 1 g → Continuous h →
     (∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) →

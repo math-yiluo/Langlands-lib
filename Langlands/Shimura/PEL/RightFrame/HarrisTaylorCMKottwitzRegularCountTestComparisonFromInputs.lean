@@ -47,6 +47,7 @@ private local instance (priority := high) (v : Langlands.Global.FinitePlace ℚ)
 /-- Stable Hasse multiplicity constancy and local inner-form models imply
 the regular count comparison at the conjugated reflex embedding. -/
 abbrev CMHarrisKottwitzRegularCountTestComparisonFromInputsStatement : Prop :=
+  have := ‹IsCMField K›;
   (∀ γ ζ, IsRegularRational D γ → (σ).IsGeometricallyConjugate γ ζ →
     relativeHasseMultiplicity D ζ = relativeHasseMultiplicity D γ) →
   (∀ (p : ℕ) [Fact p.Prime], IsUnramifiedAt (rationalPrimePlace p) K →

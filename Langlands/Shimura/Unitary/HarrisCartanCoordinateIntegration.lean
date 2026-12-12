@@ -128,6 +128,10 @@ variable [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E]
 /-- The weighted Haar image inequality for an open family of regular Cartan
 points and conjugators with equivariant coordinates for the left Cartan action. -/
 def HarrisCartanCoordinateIntegrationStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 1) I d)›;
+  have := ‹IsAddHaarMeasure (volume : Measure E)›;
+  have := ‹BorelSpace E›;
+  have := ‹FiniteDimensional ℝ E›;
   ∀ (μ : Measure G), μ.IsHaarMeasure →
     ∀ (τ : E → G) (U : E →L[ℝ] S) (ρ : G → E) (s : Set (G × E)),
       IsOpen s → ContinuousOn (harrisAugmentedConjugation τ ρ) s →

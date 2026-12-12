@@ -71,6 +71,9 @@ theorem coverEisensteinSeries_restrict_range {P' : GroupScheme (Spec (CommRingCa
 regular parameters the actual Eisenstein series gives their inhomogeneous values and
 the homogeneous equations have zero automorphic kernel. -/
 def CoverEisensteinCuspidalRowsStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
+  have := ‹LocallyOfFiniteType G.X.hom›;
   have := ‹IsTopologicalGroup E›
   have := hπ
   have := hσ

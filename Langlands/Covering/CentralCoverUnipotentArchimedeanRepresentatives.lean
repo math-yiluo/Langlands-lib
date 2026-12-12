@@ -65,6 +65,8 @@ local notation "H" => adelicPoints F G (SubgroupFunctor.range i)
 /-- In a compact finite slice, finite-level unipotent translates can be
 represented by a fixed compact set of archimedean unipotent points. -/
 def CoverUnipotentArchimedeanRepresentativesStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
+  have := ‹LocallyOfFiniteType G.X.hom›;
   IsFiniteCentralCovering π → IsClosedSubgroup i →
     Smooth U.X.hom → ConnectedSpace U.X.left → IsUnipotent U →
     ∀ (l : H →* E), IsUnipotentLift π σ H l →

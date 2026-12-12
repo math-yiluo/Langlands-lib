@@ -294,6 +294,7 @@ theorem exists_harrisEllipticOrbitalBound (μ : Measure G) [μ.IsHaarMeasure] (�
 /-- On the regular elliptic conjugacy image, the height power divided by the
 square root of the Weyl discriminant has finite Haar integral. -/
 def HarrisEllipticWeylIntegrabilityStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (m + 2) I d)›;
   ∀ (μ : Measure G), μ.IsHaarMeasure → ∀ η : ℝ, 0 < η →
     (∫⁻ y in harrisEllipticRegularImage r I d,
       harrisUnitaryWeylWeight (-(((m : ℝ) + 1 + η) / 2)) y ∂μ) < ∞

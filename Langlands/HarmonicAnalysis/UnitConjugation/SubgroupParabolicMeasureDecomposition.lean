@@ -117,8 +117,11 @@ variable [MeasurableSpace A] [MeasurableSpace Aˣ] [BorelSpace Aˣ]
 
 /-- Restriction to the admissible parabolic coordinates decomposes into a
 finite sum of translated product measures. -/
-def SubgroupParabolicMeasureDecompositionStatement (νM : Measure Q) (ν : Measure Upper)
-    (μG : Measure Aˣ) : Prop :=
+def SubgroupParabolicMeasureDecompositionStatement [SecondCountableTopology Aˣ]
+    (νM : Measure Q) [SFinite νM] (ν : Measure Upper) [SFinite ν]
+    (μG : Measure Aˣ) [μG.IsHaarMeasure] [μG.IsMulRightInvariant] : Prop :=
+  have := ‹BorelSpace Aˣ›;
+  have := ‹BorelSpace (LeftQuotient (conjugationCentralizer X))›;
   commutator Aˣ ≤ Γ → Γ.FiniteIndex →
   ∃ (ι : Type v) (k : ι → K) (m : ι → Leviˣ),
     Finite ι ∧

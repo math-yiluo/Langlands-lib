@@ -124,6 +124,8 @@ variable {M Q Q₁ M' M'₁ : GroupScheme (Spec (CommRingCat.of F))}
 /-- The normalized operator with a conjugate target and independently presented radical
 differs by the target height factor at the rational conjugating point. -/
 def CoverIntertwiningConjugateTargetPresentationStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   ∀ (l : M ⟶ P) (l' : M' ⟶ Q) (l'₁ : M'₁ ⟶ Q₁) (c : M' ⟶ M)
     (π' : Q ⟶ M') (π₁ : Q₁ ⟶ M'₁)
     (s w : Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X) (f : Q₁ ⟶ Q) (k : M'₁ ≅ M'),

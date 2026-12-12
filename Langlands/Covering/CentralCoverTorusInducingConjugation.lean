@@ -127,6 +127,9 @@ variable {d N : ℕ} (hsmooth : SmoothOfRelativeDimension d G.X.hom)
 /-- Rational conjugation transports the normalized inducing law, smooth sections and
 right compact finiteness. The left invariance subgroup is transported by the same lift. -/
 def CoverTorusInducingConjugationStatement : Prop :=
+  have := ‹IsClosedImmersion p₁.hom.hom.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsTopologicalGroup E›;
   ∀ (s : Over.mk (𝟙 (Spec (CommRingCat.of F))) ⟶ G.X) (j : P₁ ≅ P) (k : M₁ ≅ M),
     j.hom ≫ p ≫ (G.innerIso s).hom = p₁ →
     l₁ ≫ j.hom = k.hom ≫ l →

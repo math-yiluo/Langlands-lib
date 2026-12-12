@@ -224,6 +224,8 @@ set_option maxHeartbeats 8500000 in
 supply the scalar-weighted spectral comparison on the prescribed local fibre. -/
 def CyclicInductionFibreAtSphericalLevelStatement
     {W : Type uW} [AddCommGroup W] [Module ℂ W] (τ : Representation ℂ H W) : Prop :=
+  have := ‹CharZero F›;
+  have := ‹IsGalois K L›;
   IsCyclicAlgebra σ (l + 1) → IsCyclicAlgebra σ₀ (l + 1) →
   ∀ (hφ : Continuous φ) (hφ' : Continuous φ.symm),
   (∀ a : p₀.1.adicCompletion K, ψ (a ⊗ₜ[K] (1 : L)) = algebraMap F E (φ a)) →

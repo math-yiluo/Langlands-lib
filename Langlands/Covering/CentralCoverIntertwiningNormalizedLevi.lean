@@ -45,6 +45,8 @@ local notation "wi" => σ (rationalInnerPoint F G w)
 of the normalized inducing restriction through its Weyl-conjugate lift. The integral of
 the norm of the restricted integrand has the corresponding product of norm factors. -/
 def CoverIntertwiningNormalizedLeviStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   have := hπ
   have := hσ
   have := hjU

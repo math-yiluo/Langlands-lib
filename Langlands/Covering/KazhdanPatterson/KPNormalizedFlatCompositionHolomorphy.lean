@@ -148,6 +148,7 @@ include hOpen hπ hA hσ
 /-- Successive normalized flat values are holomorphic along parameter curves
 in the intersection of the source and Weyl-conjugate strips. -/
 def KPNormalizedFlatCompositionHolomorphyStatement : Prop :=
+  have := ‹Finite A›;
   ∀ (a b : W), IsConjugateCharacter (σ (GroupScheme.GeneralLinear.permGL K b)) ω₀ ω₁ →
     ∀ {f : E → ℂ}, f ∈ S ω₀ → ∀ {F : V → E → ℂ}, IsFlatBorelFamily P f F →
     (∀ ν ∈ sourceStrip n l, kpNormalizedFlatSection D N b F ν ∈ S ω₁) →

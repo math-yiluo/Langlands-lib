@@ -176,7 +176,8 @@ def cartanShell {n : ℕ} (α : Fin n → Module.Dual ℝ d.split) (j : ℕ) : S
 /-- The Cartan shells are compact, cover `⁰G`, and satisfy a Haar mass bound
 with every exponential rate strictly greater than two. -/
 def CartanShellVolumeStatement {n : ℕ} (α : Fin n → Module.Dual ℝ d.split)
-    [MeasurableSpace R.zeroGroup] (μ : Measure R.zeroGroup) : Prop :=
+    [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup] (μ : Measure R.zeroGroup)
+    [μ.IsHaarMeasure] : Prop :=
   (∀ j, IsCompact (d.cartanShell α j)) ∧ (⋃ j, d.cartanShell α j = univ) ∧
     ∀ a : ℝ, 2 < a → ∃ C : ℝ, 0 ≤ C ∧
       ∀ j, μ (d.cartanShell α j) ≤ ENNReal.ofReal (C * Real.exp (a * j))

@@ -30,6 +30,9 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- At one imaginary translate of the parameter, the actual covering Eisenstein
 series of a finite independent family have an invertible evaluation matrix. -/
 def CoverEisensteinRegularInjectivityAnchorStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsAffine G.X.left›;
   have := ‹IsTopologicalGroup E›
   have := ‹IsAffineHom G.X.hom›
   have := r

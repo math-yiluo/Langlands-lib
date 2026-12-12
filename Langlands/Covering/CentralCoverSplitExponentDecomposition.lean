@@ -102,7 +102,7 @@ theorem HasCoverSplitExponentOfDegree.mono {lam : ComplexCharacterParameter F P}
 
 /-- A continuous function with a finite-dimensional orbit under the
 homomorphic lift of the split component is a sum of generalized exponents. -/
-def CoverSplitExponentDecompositionStatement (f : E → ℂ) : Prop :=
+def CoverSplitExponentDecompositionStatement [IsTopologicalGroup E] (f : E → ℂ) : Prop :=
   Module.Free ℤ (rationalCharacters P) → Module.Finite ℤ (rationalCharacters P) →
   Continuous s → Continuous f →
   let W := Submodule.span ℂ (Set.range fun a : Multiplicative (RealCharacterDual F P) =>

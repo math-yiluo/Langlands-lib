@@ -49,6 +49,7 @@ theorem preservesSmoothFiniteRank_of_commutes_on_openSubgroup
 /-- An intertwiner for a character with open kernel preserves smooth finite rank. -/
 def CharacterIntertwinerSmoothFiniteRankStatement
     (ρ : Representation ℂ Gv V) (χ : Gv →* ℂˣ) : Prop :=
+  have := ‹IsTopologicalGroup Gv›;
   IsOpen (χ.ker : Set Gv) →
     ∀ Aρ : V ≃ₗ[ℂ] V, (∀ g x, ρ g (Aρ x) = (χ g : ℂ) • Aρ (ρ g x)) →
       PreservesSmoothFiniteRank ρ Aρ

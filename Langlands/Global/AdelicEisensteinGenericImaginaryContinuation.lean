@@ -36,6 +36,8 @@ local notation "RealParam" => RealCharacterParameter F P
 /-- An ordinary Eisenstein series has a pointwise meromorphic continuation whose
 holomorphy domain meets the imaginary parameters in an open dense set. -/
 def EisensteinGenericImaginaryContinuationStatement : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   IsConnectedReductive G → LeviSubgroup.IsGeometricUnipotentRadical iU →
   ∀ {N d : ℕ} (rho : MatrixRepresentation G (Fin N)), 0 < N → IsClosedSubgroup rho →
     ∀ (hsmooth : SmoothOfRelativeDimension d G.X.hom)

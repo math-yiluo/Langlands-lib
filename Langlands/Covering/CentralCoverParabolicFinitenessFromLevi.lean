@@ -64,6 +64,7 @@ local notation "Γ" => parabolicCoverSubgroup σ iU l jU
 /-- For a fixed parabolic, rational finiteness on its Levi implies finiteness for
 the smooth spaces on the lifted parabolic quotient with fixed profiles. -/
 def CoverParabolicFinitenessFromLeviStatement : Prop :=
+  have := ‹IsAffine U.X.left›;
   have := ‹IsTopologicalGroup E›
   have := hσ
   have := hjU

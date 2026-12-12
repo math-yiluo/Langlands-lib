@@ -2,7 +2,8 @@
 
 Let \(H\) be a subgroup of the adelic Kazhdan–Patterson cover containing the
 power-center preimage \(M\), and let \(\chi\) be a star character of \(H\) extending
-\(\omega\) on \(M\). For the rational lift \(a=\sigma(P_w)\) of the permutation
+\(\omega\) on \(M\). Assume the local covers are topological groups. For the rational lift
+\(a=\sigma(P_w)\) of the permutation
 matrix of \(w\), `KPStarWeylCharacterStatement` asserts that \(aHa^{-1}\) contains
 \(M\) and has a star character extending
 `kpEisensteinWeylCharacter D c σ hσ w ω`. Its value at \(aha^{-1}\) equals \(\chi(h)\).

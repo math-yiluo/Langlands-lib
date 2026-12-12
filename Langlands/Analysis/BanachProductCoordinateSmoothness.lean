@@ -20,7 +20,11 @@ variable {ι : Type*} {F : ι → Type*}
 /-- On an open parameter domain, a continuous linear map to a Banach space
 sends a family smooth in each normed coordinate to a smooth family. The
 coordinate map induces the topology on the source of the linear map. -/
-def BanachProductCoordinateSmoothnessStatement : Prop :=
+def BanachProductCoordinateSmoothnessStatement
+    {ι : Type*} {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)]
+    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G] {V : Type*}
+    [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] : Prop :=
   ∀ (e : V →L[ℝ] ∀ i, F i), IsInducing e →
     ∀ (L : V →L[ℝ] G) (f : E → V) (s : Set E), IsOpen s →
       (∀ i, ContDiffOn ℝ ∞ (fun x => e (f x) i) s) →

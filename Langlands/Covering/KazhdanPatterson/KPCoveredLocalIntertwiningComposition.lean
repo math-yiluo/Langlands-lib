@@ -43,7 +43,12 @@ variable {n : ℕ} (hn : (n : F) ≠ 0) {q : W →* GeneralLinear r F} (hq : Fun
 /-- Under length additivity and absolute convergence, composition at a local place uses the
 product of the inverse Weyl lifts in reverse order. The unipotent lift is the canonical splitting
 in the central cover. -/
-def KPCoveredLocalIntertwiningCompositionStatement : Prop :=
+def KPCoveredLocalIntertwiningCompositionStatement
+    {F : Type u} [Field F] [TopologicalSpace F] [IsTopologicalRing F] {r : ℕ} {W : Type v} [Group W]
+    {E : Type w} [Group E] [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F] {n : ℕ}
+    (hn : (n : F) ≠ 0) {q : W →* GeneralLinear r F} (hq : Function.Surjective q)
+    (hc : q.ker ≤ Subgroup.center W) (hk : ∀ z ∈ q.ker, z ^ n = 1) (μ : Measure F) [SigmaFinite μ]
+    [μ.IsAddLeftInvariant] : Prop :=
   let L := (glUpperUnipotentSplitting n hn q hq hc hk).default.val
   ∀ (ι : W →* E) (w₁ w₂ : Equiv.Perm (Fin r)),
     permutationInversionCount r (w₁ * w₂) =

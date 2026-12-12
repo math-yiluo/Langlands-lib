@@ -26,7 +26,10 @@ local notation "π" => levelProjection fam.connectedReductive fam.maximalSplit f
 /-- The diagonal face integral equals the ordinary integral of the expansion over the
 strict split shell. The face has no negative directions, so the equality holds for all
 exponents, including those with zero coroot values. -/
-def DiagonalLeviFaceIntegralStatement : Prop :=
+def DiagonalLeviFaceIntegralStatement
+    {F : Type} [Field F] [NumberField F] {G : GroupScheme (Spec (CommRingCat.of F))}
+    [IsAffineHom G.X.hom] [IsAffine G.X.left] [LocallyOfFiniteType G.X.hom]
+    (fam : StandardParabolicFamily F G) (Q : StandardIndex F G fam.i fam.ν) : Prop :=
   ∀ (d : fam.UnitaryPairingExpansion Q) (Tp S : V fam.T), Tp ∈ fam.coroots.realCorootSpan →
     d.relativeFaceIntegral (le_rfl : Q ≤ Q) Tp S =
       ∫ y in fam.characteristicCorootSplitShell Q Tp S, d.eval y

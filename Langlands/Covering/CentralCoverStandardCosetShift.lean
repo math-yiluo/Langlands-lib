@@ -192,6 +192,7 @@ theorem conj_mem_coverCosetSubgroup (J : Idx) (b : E)
 /-- Positive torus points trivial on the Levi roots give translations on the
 quotient by the lifted rational minimal parabolic and adelic radical. -/
 def CoverPositiveTorusCosetShiftStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   IsFiniteCentralCovering π → IsRationalLift π σ →
   ∀ (J : Idx) (t : AdelicGroupPoints F 𝓕.T.toGrp),
     t ∈ PositiveRealTorus.intrinsicSubgroup F 𝓕.T →

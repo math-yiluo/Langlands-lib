@@ -143,6 +143,7 @@ variable [MeasurableSpace (HarrisUnitaryGroup (r + 1) I d)]
 /-- The Haar integral on the elliptic conjugacy image, multiplied by the gauge
 box volume, is at most the finite-patch multiple of the weighted source integral. -/
 def HarrisEllipticWeylImageBoundStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 1) I d)›;
   ∀ (μ : Measure G), μ.IsHaarMeasure → ∀ (f : G → ℝ≥0∞), Measurable f →
     (∫⁻ y in harrisEllipticRegularImage r I d, f y ∂μ) * (volume : Measure E) B ≤
       (Fintype.card K : ℝ≥0∞) * ∫⁻ x in univ ×ˢ harrisEllipticRegularParameters r I d,

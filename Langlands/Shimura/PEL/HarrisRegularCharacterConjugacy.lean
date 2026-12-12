@@ -194,6 +194,7 @@ variable {L : Type} [Field L] [Algebra ℚ L] [Algebra L ℂ]
 /-- A regular trace character with the specified coefficient central character
 is constant on full real conjugacy classes in the regular semisimple locus. -/
 def HarrisRegularCharacterConjugacyStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   ∀ (_hirr : IsIrreducibleCoefficient D ρ) {χ : Subgroup.center G →* ℂˣ}
     (_hχ : HasCentralCharacter σ (D.coefficientRepresentation ρ) χ)
     (μ : Measure G₁) [IsHaarMeasure μ] (P : RealRepresentation.{u,v,w,h} D C)

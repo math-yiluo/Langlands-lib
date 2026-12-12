@@ -140,6 +140,7 @@ theorem eqOn_zero_of_integral_normOneTest_eq_zero
 
 /-- Local uniqueness of densities tested by smooth Harris functions on the norm-one group. -/
 def HarrisNormOneTestSeparationStatement : Prop :=
+  have := ‹IsScalarTower E F A›;
   ∀ (χ : Subgroup.center G →* ℂˣ)
     (_ : Continuous fun r : ℝˣ => (χ (scalarCentral σ r) : ℂ))
     (μ : Measure G₁) [IsFiniteMeasureOnCompacts μ] [μ.IsOpenPosMeasure]

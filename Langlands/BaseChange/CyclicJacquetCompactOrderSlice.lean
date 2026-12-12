@@ -163,6 +163,8 @@ def CyclicJacquetCompactOrderSliceStatement
     (μ : Measure (GeneralLinear (m + 1) K)) [μ.IsHaarMeasure]
     (hJ : ∀ B : BlockShape (m + 1), IsAdmissible (J B))
     (Θ : ∀ B : BlockShape (m + 1), B.Levi K → ℂ) : Prop :=
+  have := ‹μF.IsAddHaarMeasure›;
+  have := ‹BorelSpace K›;
   Continuous κ →
   (∀ a, κ a = 1 ↔ (r : ℤ) ∣ (T).ord (a : K)) →
   μF.real (𝒪[K] : Set K) = 1 →

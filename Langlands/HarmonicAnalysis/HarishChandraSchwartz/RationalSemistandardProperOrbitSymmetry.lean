@@ -150,6 +150,7 @@ def ProperOrbitTwistComparisonStatement : Prop :=
 /-- The portion of density reality needed for complex conjugation of the
 proper orbit integrals. -/
 def ProperOrbitDensityRealStatement : Prop :=
+  have := ‹∀ t, BorelSpace (levi t ⧸ (chosenLeviModel t).splitCenter (a t))›;
   ∀ (t : Theta), t.1.IsProper → ∀ omega : GlobalForm.OrbitPoint a ha muM t,
     conj (density t omega) = density t omega
 

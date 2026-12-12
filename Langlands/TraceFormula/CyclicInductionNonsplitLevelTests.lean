@@ -84,7 +84,12 @@ set_option hygiene false in local notation "orbitTrace" =>
 
 /-- The supercuspidal pair at the distinguished place has canonical Haar normalizations
 and the upper factor has one common nonzero trace on the cuspidal Galois orbit. -/
-def CyclicInductionCuspidalLevelTestsStatement : Prop :=
+def CyclicInductionCuspidalLevelTestsStatement
+    {F E : Type u} [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] {v : FinitePlace F} (w : FinitePlacesAbove E v)
+    (σ : E ≃ₐ[F] E) {l m : ℕ} (b : Module.Basis (Fin l) F E) (χ : HeckeCharacter F)
+    (hχ : χ.IsUnitary) (e₀ : E) [CompactSpace (AdeleQuotient E)]
+    (T : CuspidalOperatorRealization E m) (P : CuspidalSpectralPresentation.{u,uW} T) : Prop :=
   (∀ q : FinitePlacesAbove E v, q = w) →
   CyclicInductionSupercuspidalCuspFormMatchingStatement.{u,u,u} →
   IsCyclicAlgebra σ l → χ.HasNormKernel E →
@@ -125,7 +130,12 @@ theorem cyclicInductionCuspidalLevelTests :
 
 /-- At another unique upper place, the regular matched pair from local nonvanishing gives
 an adelic finite-level test whose upper factor has nonzero trace on all conjugates. -/
-def CyclicInductionNonsplitLevelTestsStatement : Prop :=
+def CyclicInductionNonsplitLevelTestsStatement
+    {F E : Type u} [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
+    [FiniteDimensional F E] [IsGalois F E] {v : FinitePlace F} (w : FinitePlacesAbove E v)
+    (σ : E ≃ₐ[F] E) {l m : ℕ} (b : Module.Basis (Fin l) F E) (χ : HeckeCharacter F)
+    (hχ : χ.IsUnitary) (e₀ : E) [CompactSpace (AdeleQuotient E)]
+    (T : CuspidalOperatorRealization E m) (P : CuspidalSpectralPresentation.{u,uW} T) : Prop :=
   (∀ q : FinitePlacesAbove E v, q = w) →
   CyclicInductionGenericUnitaryNonvanishingLiftStatement.{u,u,u,u} →
   IsCyclicAlgebra σ l → χ.HasNormKernel E →

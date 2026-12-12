@@ -122,6 +122,7 @@ omit hΦP in
 /-- Unfolding the covering constant term of the stabilizer coset sum gives the
 covering stabilizer integral, with the same normalized Haar measure. -/
 def CoverStabilizerCosetUnfoldingStatement : Prop :=
+  have := ‹IsTopologicalGroup E›;
   ∀ (lift : AdelicSubgroupPoints.adelicPoints F G (SubgroupFunctor.range (iV ≫ q)) →* E),
     IsUnipotentLift π σ _ lift → Continuous Φ →
     (∀ a : rationalSubgroup F G, a.val ∈ rationalImage F p → ∀ e, Φ (σ a * e) = Φ e) →

@@ -21,8 +21,13 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Sp
 /-- In the counting-normalized quotient by a discrete subgroup, a free orbit
 of a compact open subgroup of mass one has mass one. The integral of an
 invariant function supported on finitely many free orbits is its weighted count. -/
-def FreeFiniteLevelOrbitCountStatement (μ : Measure G) (ν : Measure (LeftQuotient Λ))
-    (K : OpenSubgroup G) (f : G → ℂ) : Prop :=
+def FreeFiniteLevelOrbitCountStatement (μ : Measure G) [μ.IsHaarMeasure]
+    (ν : Measure (LeftQuotient Λ)) (K : OpenSubgroup G) (f : G → ℂ) : Prop :=
+  have := ‹T2Space G›;
+  have := ‹LocallyCompactSpace G›;
+  have := ‹SecondCountableTopology G›;
+  have := ‹DiscreteTopology Λ›;
+  have := ‹BorelSpace (LeftQuotient Λ)›;
   IsCompatible Λ μ Measure.count ν →
   IsCompact (K : Set G) →
   μ (K : Set G) = 1 →

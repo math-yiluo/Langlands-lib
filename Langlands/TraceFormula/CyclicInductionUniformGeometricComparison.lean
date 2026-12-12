@@ -100,6 +100,8 @@ variable (σ : L ≃ₐ[K] L) (κ : HeckeCharacter K)
 levels containing `S₀`. The local measures and matching functions at the enlarged levels use
 the same Haar normalization and the same unit matching outside `S₀`. -/
 def CyclicInductionUniformGeometricComparisonStatement (S₀ : Finset (Place K)) : Prop :=
+  have := ‹(Measure.haar : Measure (normOneSubgroup K Gₘₗ)).IsMulRightInvariant›;
+  have := ‹(Measure.haar : Measure (normOneSubgroup L Hₘ)).IsMulRightInvariant›;
   0 < m → IsCyclicAlgebra σ l → κ.HasNormKernel L →
   (∀ g : AG, (ω g : ℂ) =
     (κ.adelicDeterminant (m * l) (GeneralLinearGroupPoints.adelicHomeomorph K (m * l) g) : ℂ)) →

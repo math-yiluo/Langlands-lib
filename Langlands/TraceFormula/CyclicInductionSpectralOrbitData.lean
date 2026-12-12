@@ -69,7 +69,17 @@ set_option hygiene false in local notation "ωloc[" p "]" =>
 set_option maxHeartbeats 4200000 in
 /-- A single family of smooth matched tests gives strictly positive real archimedean
 factor traces on a finite family of cuspidal summands. -/
-def CyclicInductionSpectralOrbitDataStatement : Prop :=
+def CyclicInductionSpectralOrbitDataStatement
+    {K L : Type u} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+    [FiniteDimensional K L] (d m : ℕ) (hPD : ParabolicDynamicStatement.{u})
+    (TH : CommGroupScheme (Spec (CommRingCat.of L))) (iH : TH.toGrp ⟶ H)
+    (hiH : Function.Injective (characterRestrict iH)) [(characterRestrict iH).range.FiniteIndex]
+    (IH : Type u) [Fintype IH] (eH : TH.toGrp ≅ splitTorus (Spec (CommRingCat.of L)) IH)
+    (hcH : IsCentral iH) [(Measure.haar : Measure (normOneSubgroup L H)).IsMulRightInvariant]
+    (νL : Measure (InfiniteAdelicGL L n)) {DL : Set (Submodule ℂ SL)}
+    [∀ Q : DL, CompleteSpace Q.val] (CL : ∀ Q : DL, FactorsL Q.val) {J : Type uι} [Finite J]
+    (Qj : J → DL) (b : Module.Basis (Fin d) K L) (χ : HeckeCharacter K) (hχ : χ.IsUnitary)
+    (hχFin : χ.HasFiniteOrder) (σ : L ≃ₐ[K] L) (e₀ : L) : Prop :=
   IsCyclicAlgebra σ d → χ.HasPrescribedInfinityComponent 1 →
   (∀ p : InfinitePlace K, IsCyclicShiftSplit K L p.Completion σ d) →
   e₀ ≠ 0 → σ e₀ = (-1) ^ (n * (d - 1)) * e₀ →

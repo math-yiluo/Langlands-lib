@@ -272,6 +272,7 @@ private theorem abs_det_cayley_augmentation (D : Module.End ℝ S) (h : IsCompl 
 coordinates, the augmented map has absolute centered Jacobian equal to the
 product of the absolute real-place Weyl discriminants. -/
 def HarrisAugmentedConjugationJacobianStatement : Prop :=
+  have := ‹FiniteDimensional ℝ E›;
   ∀ (τ : E → G) (U : E →L[ℝ] S) (ρ : G → E) (g : G) (a : E) (B : F →L[ℝ] E),
     (∀ δ, τ (δ + a) = expG (U δ) * τ a) →
     HasFDerivAt (fun x => ρ (g * p x)) B 0 →

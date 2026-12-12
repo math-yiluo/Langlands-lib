@@ -39,6 +39,8 @@ private local instance (x : G) : BorelSpace (S x) := Subtype.borelSpace _
 /-- Every supplied Haar measure at an ordinary regular point determines a
 reference tangent volume with the same centralizer measure. -/
 abbrev ReferenceCentralizerHaarWithMeasureStatement (γ : G) (μ : Measure (S γ)) : Prop :=
+  have := ‹Module.Finite ℚ A›;
+  have := ‹IsScalarTower E K A›;
   μ.IsHaarMeasure →
   (∀ w, (chartEquiv c.charts (γ.1.1 : F ⊗[ℚ] A) w).charpoly.Separable) →
   ∃ R : ReferenceCentralizerHaar γ, R.measure = μ
@@ -75,6 +77,7 @@ variable {D : CentralSimpleUnitaryData E K A n}
 /-- The \(p\)-factor of a regular rational reference's finite Haar measure,
 viewed on the ordinary centralizer, determines the reference tangent volume. -/
 abbrev RegularReferenceTangentVolumeStatement (M : RegularStableCentralizerMeasures D a p) : Prop :=
+  have := ‹IsScalarTower E K A›;
   IsRegularRational D M.reference →
   ∃ R : ReferenceCentralizerHaar (D.rationalInvolution.diagonalPoints (BaseField p) M.reference),
     R.measure =

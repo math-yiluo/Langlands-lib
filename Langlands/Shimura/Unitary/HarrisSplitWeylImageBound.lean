@@ -94,6 +94,7 @@ variable [MeasurableSpace (HarrisUnitaryGroup (r + 2) I d)]
 /-- The Haar integral on the regular split conjugacy image, multiplied by the gauge
 box volume, is bounded by the Weyl-weighted source integral on the unit height window. -/
 def HarrisSplitWeylImageBoundStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 2) I d)›;
   ∀ (μ : Measure G), μ.IsHaarMeasure → ∀ (f : G → ℝ≥0∞), Measurable f →
     (∫⁻ y in harrisSplitRegularImage r I d, f y ∂μ) * (volume : Measure E) B ≤
       (Fintype.card K : ℝ≥0∞) * ∫⁻ x in harrisSplitConjugatorWindow ×ˢ harrisSplitRegularParameters r I d,

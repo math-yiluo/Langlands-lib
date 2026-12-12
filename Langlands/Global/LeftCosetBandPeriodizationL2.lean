@@ -45,7 +45,7 @@ private theorem measurable_complexPeriodization {f : H → ℂ} (hf : Measurable
 
 /-- Periodization on a band decreases the weighted `L²` seminorm when the
 weight counts the cosets in that band. -/
-def ComplexPeriodizationBandL2Statement : Prop :=
+def ComplexPeriodizationBandL2Statement [μ.IsMulLeftInvariant] : Prop :=
   ∀ (B : Set H), MeasurableSet B → (∀ l ∈ Λ, ∀ x, l * x ∈ B ↔ x ∈ B) →
     (∀ x, nonnegativePeriodization Λ Γ (B.indicator fun _ => 1) x ≠ ∞) →
     ∀ f : H → ℂ, Measurable f → (∀ l ∈ Λ, ∀ x, f (l * x) = f x) →

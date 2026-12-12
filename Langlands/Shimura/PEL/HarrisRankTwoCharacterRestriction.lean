@@ -197,7 +197,8 @@ local notation "c" => harrisRankTwoMultiplierOneSwap hone
 /-- On the regular multiplier-one locus the full rank-two character is the
 sum of one summand character and its swap conjugate, whenever the summand
 character represents the restricted trace. -/
-def HarrisRankTwoCharacterRestrictionStatement (μ : Measure G₁₂) (Θ : G₂ → ℂ) : Prop :=
+def HarrisRankTwoCharacterRestrictionStatement (μ : Measure G₁₂) [μ.IsHaarMeasure] (Θ : G₂ → ℂ) :
+    Prop :=
   ∃ (S : Submodule ℂ P.finitePart.toSubmodule)
     (hK : ∀ k x, x ∈ S → P.compactAction k x ∈ S)
     (hL : ∀ X x, x ∈ S → P.lie X x ∈ S),

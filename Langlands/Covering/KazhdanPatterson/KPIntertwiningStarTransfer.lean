@@ -49,6 +49,7 @@ local notation "diag" => σ.comp (diagonalMatrixUnits K)
 is a finite sum of the standard integrals of one flat star average evaluated at
 rational torus translates. -/
 def KPIntertwiningStarTransferStatement : Prop :=
+  have := ‹Finite A›;
   letI := D.adelicTopology
   KPAdelicStoneVonNeumannProperties D c hOpen σ hσ ε →
   KPFactorizableSectionsProperties D c hOpen hπ hA σ hσ ε →

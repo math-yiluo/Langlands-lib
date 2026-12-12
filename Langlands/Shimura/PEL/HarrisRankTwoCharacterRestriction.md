@@ -12,7 +12,8 @@ multiplying by a positive central scalar \(t \neq 1\) changes the
 multiplier to \(t^2\) and the test value by a unit, so a test vanishing
 on the whole full group outside multiplier one would be zero.
 
-For an irreducible coefficient with the specified central character and
+For a Haar measure on the norm-one group, an irreducible coefficient with the specified
+central character and
 a rank-two packet representation with one real place, choose the
 compact-finite summand from `harrisRankTwoTraceRestriction`. If \(\Psi\)
 represents its multiplier-one trace, then the given full-group character

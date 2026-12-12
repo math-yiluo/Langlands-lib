@@ -27,7 +27,10 @@ private theorem smul_eq_zero_of_basis {n : ℕ} (b : Module.Basis (Fin n) k Q) (
 /-- If `Q` is finite-dimensional over `k` and semisimple over `R`, `j : P → Q` is injective and
 `R`-linear, and `P = R ∙ u`, then `u` has a lift: a `k`-linear map `σ : P → R` with
 `σ x • u = x`, which is `R`-linear up to the annihilator of `Q`. -/
-def CyclicLiftStatement (j : P →ₗ[R] Q) (u : P) : Prop :=
+def CyclicLiftStatement
+    {k R : Type*} [Field k] [Ring R] [Algebra k R] {P Q : Type*} [AddCommGroup P] [Module k P]
+    [Module R P] [IsScalarTower k R P] [AddCommGroup Q] [Module k Q] [Module R Q]
+    [IsScalarTower k R Q] (j : P →ₗ[R] Q) (u : P) : Prop :=
   Module.Finite k Q → IsSemisimpleModule R Q → Function.Injective j →
     (∀ x : P, ∃ a : R, a • u = x) →
     ∃ σ : P →ₗ[k] R, (∀ x, σ x • u = x) ∧ ∀ (a : R) (x : P) (z : Q), (σ (a • x) - a * σ x) • z = 0

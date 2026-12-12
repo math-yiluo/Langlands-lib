@@ -105,7 +105,8 @@ private theorem powerClassSet_mul_pow (n : ℕ) (ξ b : Fˣ) :
 
 /-- The finite unit-ball cutoff tail is open and has finite Euler-scaled inverse
 measures. Their mass on a neighborhood of zero tends to `|n|ᵥ / n`. -/
-def KPFiniteUnitBallEulerTailStatement : Prop :=
+def KPFiniteUnitBallEulerTailStatement
+    {K : Type u} [Field K] [NumberField K] (v : FinitePlace K) [MeasurableSpace F] [BorelSpace F] : Prop :=
   ∀ (n : ℕ) [NeZero n], (primitiveRoots n K).Nonempty →
     ∀ (μ : Measure F) [μ.IsAddHaarMeasure],
       μ (v.adicCompletionIntegers K : Set F) = 1 →

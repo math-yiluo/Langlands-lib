@@ -85,6 +85,7 @@ private theorem realTorus_mem_powerCenter (y : Fin r → ℝ) {a : E}
 /-- The local integral at a real place, for any inverse Weyl lift and any right
 argument, continues on the common root strip after reciprocal-factor normalization. -/
 def KPRealPlaceIntertwiningNormalizationStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots n K).Nonempty → IsCoveringMap p → ∀ (hA : ∀ a : A, a ^ n = 1),
   let W := (Pᵥ).coveredFactor p
   let q := (Pᵥ).coveredFactorProjection p

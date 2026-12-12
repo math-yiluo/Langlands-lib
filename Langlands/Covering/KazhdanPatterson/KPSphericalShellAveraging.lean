@@ -25,7 +25,9 @@ variable {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarch
 /-- The spherical shell formula holds for an integrable function whose
 negative shells of orders not divisible by the degree have a nontrivial unit
 covariance. Such a covariance forces the integral of each of these shells to vanish. -/
-def KPSphericalShellAveragingStatement : Prop :=
+def KPSphericalShellAveragingStatement
+    {F : Type u} [Field F] [ValuativeRel F] [TopologicalSpace F] [IsNonarchimedeanLocalField F]
+    [MeasurableSpace F] [BorelSpace F] (μ : Measure F) [μ.IsAddHaarMeasure] : Prop :=
   ∀ (ϖ : Fˣ), FML.ord F (ϖ : F) = 1 →
   ∀ (n : ℕ), 0 < n → ∀ (φ : F → ℂ) (S l : ℂ), Integrable φ μ → ‖l‖ < 1 →
     (∀ x, (0 : WithTop ℤ) ≤ FML.ord F x → φ x = S) →

@@ -230,6 +230,7 @@ private theorem lintegral_splitParameter_decay (η : ℝ) (hη : 0 < η) :
 /-- On the regular split conjugacy image, the height power divided by the
 square root of the Weyl discriminant has finite Haar integral. -/
 def HarrisSplitWeylIntegrabilityStatement : Prop :=
+  have := ‹BorelSpace (HarrisUnitaryGroup (r + 2) I d)›;
   ∀ (μ : Measure G), μ.IsHaarMeasure → ∀ η : ℝ, 0 < η →
     (∫⁻ y in harrisSplitRegularImage r I d,
       harrisUnitaryWeylWeight (-(((r : ℝ) + 1 + η) / 2)) y ∂μ) < ∞

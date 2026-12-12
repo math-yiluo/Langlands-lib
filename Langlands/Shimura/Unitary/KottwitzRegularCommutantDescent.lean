@@ -62,7 +62,8 @@ private theorem exists_changeCoefficients_eq_of_galois_fixed [IsGalois S L]
 
 /-- Conjugation of two units over a Galois extension descends on the source commutant
 when the geometric commutant is commutative. -/
-abbrev RegularCommutantConjugacyDescentStatement (x y : (P S)ˣ) (g : (P L)ˣ) : Prop :=
+abbrev RegularCommutantConjugacyDescentStatement [IsGalois S L] (x y : (P S)ˣ) (g : (P L)ˣ) :
+    Prop :=
   uMap y = g * uMap x * g⁻¹ →
   (∀ a b : P L, Commute a (ιA (x : P S)) → Commute b (ιA (x : P S)) → Commute a b) →
   ∀ z : P S, Commute z (x : P S) →

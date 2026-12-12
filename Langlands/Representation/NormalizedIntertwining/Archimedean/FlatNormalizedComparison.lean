@@ -17,7 +17,7 @@ variable {F : Type} [RCLike F] [MeasurableSpace F] {N : ℕ} {B : BlockShape N}
 /-- The cleared comparison for every Haar normalization and the entire numerator on each
 flat family in the compact picture. The real and complex places use their respective
 Langlands parameter systems. -/
-def FlatNormalizedComparisonStatement (S : ParameterSystem F) : Prop :=
+def FlatNormalizedComparisonStatement [BorelSpace F] (S : ParameterSystem F) : Prop :=
   ∀ (N : ℕ) (B : BlockShape N) (a : Fˣ) (σ : Equiv.Perm (Fin B.length)) (π : Blocks F B)
     (ds : Fin B.length → List S.Param)
     (P₀ P : MeromorphicFamily π (permutedBlocks σ π) id (permutedParameter σ)),
