@@ -105,9 +105,9 @@ theorem operatorTrace_fullSliceLeftAverage
   exact (p.operatorTrace_fullSliceEnvelopingTest hR h₀ hs hδ (L u) hδrange hTrange hfin).symm
 
 set_option backward.isDefEq.respectTransparency false in
-/-- If the image's integrated test is trace class, its trace is given by the
-central derivative of the test paired with the regular tensor character. -/
-theorem hasTraceOn_of_traceClass
+/-- The image's integrated test and the tensor's integrated central derivative
+have equal traces when both operators are trace class. -/
+theorem operatorTrace_eq_of_traceClass
     {δ π F : HilbertRepresentation.{v, w} G} [FiniteDimensional ℂ F.Space]
     [MeasurableSpace G] [BorelSpace G] [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
     {μ : Measure R.zeroGroup} [μ.IsHaarMeasure]
@@ -117,11 +117,12 @@ theorem hasTraceOn_of_traceClass
     (p : TensoringCharacterProjector (R := R) (π := π) (F := F) ρδ dδ ζ ψ)
     (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
     (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ)
-    {Θ : R.zeroGroup → ℂ} (hΘ : IsRegularCharacterFunction π χ μ Θ)
-    (f : TestFunction R χ) (hf : IsTraceClass (integratedOperator δ μ f)) :
-    HasTraceOn δ.action R.zeroGroup μ f.val
-      (∫ g : R.zeroGroup, (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f).val g *
-        (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) ∂μ) := by
+    (f : TestFunction R χ) (hf : IsTraceClass (integratedOperator δ μ f))
+    (hq : IsTraceClass (integratedOperator (F.tensorFiniteDimensional π) μ
+      (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f))) :
+    operatorTrace (integratedOperator δ μ f) =
+      operatorTrace (integratedOperator (F.tensorFiniteDimensional π) μ
+        (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f)) := by
   let : T2Space G := R.isEmbedding.t2Space
   let ν : Measure Kc := Measure.haarMeasure ⊤
   let : ν.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
@@ -138,13 +139,11 @@ theorem hasTraceOn_of_traceClass
     (mem_finiteWeights _).mpr (((mem_finiteWeights _).mp
       (pow_mem hw (2 * ((n + 1) ^ 5)))).smul _)
   let q := R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f
-  have hΘT := R.isRegularCharacterFunction_tensorFiniteDimensional F h₀ hs hΘ
   let tensor := F.tensorFiniteDimensional π
-  have hq := (hasTraceOn_iff_integratedOperator tensor μ q _).mp (hΘT.2.2 q.val q.property)
   have hδlim := operatorTrace_compactWeightedOrbit_tendsto I ν δ.action δ.continuous_action
     a ha _ hf
   have hTlim := operatorTrace_compactWeightedOrbit_tendsto I ν tensor.action tensor.continuous_action
-    a ha _ hq.1
+    a ha _ hq
   have hEq (n : ℕ) :
       operatorTrace ((compactWeightedOrbit ν δ.action δ.continuous_action
         ⟨Subtype.val, continuous_subtype_val⟩ (a n)).comp (integratedOperator δ μ f)) =
@@ -157,7 +156,31 @@ theorem hasTraceOn_of_traceClass
         (R.fullSliceLeftAverage ν h₀ hs f (a n)) from
       (R.fullSliceEnvelopingTest_leftAverage ν hR h₀ hs p.centerElement f (a n)).symm]
     exact p.operatorTrace_fullSliceLeftAverage ν hR h₀ hs hδ f (a n) (hfinite n)
-  have ht := tendsto_nhds_unique (hδlim.congr hEq) hTlim
+  exact tendsto_nhds_unique (hδlim.congr hEq) hTlim
+
+set_option backward.isDefEq.respectTransparency false in
+/-- For a regular tensor character the image's trace is its pairing with the
+central derivative of the test. -/
+theorem hasTraceOn_of_traceClass
+    {δ π F : HilbertRepresentation.{v, w} G} [FiniteDimensional ℂ F.Space]
+    [MeasurableSpace G] [BorelSpace G] [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
+    {μ : Measure R.zeroGroup} [μ.IsHaarMeasure]
+    {ρδ : Representation ℂ Kc (harishChandraSpace R δ.toFrechet)}
+    {dδ : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R δ.toFrechet)}
+    {ζ : R.envelopingCenter →ₐ[ℂ] ℂ} {J : Type i} {ψ : J → R.envelopingCenter →ₐ[ℂ] ℂ}
+    (p : TensoringCharacterProjector (R := R) (π := π) (F := F) ρδ dδ ζ ψ)
+    (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ)
+    {Θ : R.zeroGroup → ℂ} (hΘ : IsRegularCharacterFunction π χ μ Θ)
+    (f : TestFunction R χ) (hf : IsTraceClass (integratedOperator δ μ f)) :
+    HasTraceOn δ.action R.zeroGroup μ f.val
+      (∫ g : R.zeroGroup, (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f).val g *
+        (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) ∂μ) := by
+  let q := R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f
+  let tensor := F.tensorFiniteDimensional π
+  have hΘT := R.isRegularCharacterFunction_tensorFiniteDimensional F h₀ hs hΘ
+  have hq := (hasTraceOn_iff_integratedOperator tensor μ q _).mp (hΘT.2.2 q.val q.property)
+  have ht := p.operatorTrace_eq_of_traceClass hR h₀ hs hδ f hf hq.1
   exact (hasTraceOn_iff_integratedOperator δ μ f _).mpr ⟨hf, ht.trans hq.2⟩
 
 end TensoringCharacterProjector

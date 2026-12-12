@@ -123,6 +123,67 @@ end RealReductiveGroup
 namespace TensoringCharacterProjector
 
 set_option backward.isDefEq.respectTransparency false in
+/-- The local trace of a tensoring image is obtained by right central differentiation
+of a tensor character germ, using only local traces of the seed. -/
+theorem exists_isLocalRegularTraceDensity_of_localCharacter
+    [μ.IsHaarMeasure] {δ π F : HilbertRepresentation.{v, w} G} [FiniteDimensional ℂ F.Space]
+    {ρδ : Representation ℂ R.maximalCompact (harishChandraSpace R δ.toFrechet)}
+    {dδ : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R δ.toFrechet)}
+    {ζ : R.envelopingCenter →ₐ[ℂ] ℂ} {J : Type i} {ψ : J → R.envelopingCenter →ₐ[ℂ] ℂ}
+    (p : TensoringCharacterProjector (R := R) (π := π) (F := F) ρδ dδ ζ ψ)
+    (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ) {θ : R.zeroGroup → ℂ}
+    (hθ : ∀ x ∈ R.regularSet, ∃ U : Opens G, x ∈ U ∧
+      ∀ f : TestFunction R χ, tsupport f.val ⊆ U →
+        Integrable (fun g : R.zeroGroup => f.val g * θ g) μ ∧
+          HasTraceOn π.action R.zeroGroup μ f.val (∫ g : R.zeroGroup, f.val g * θ g ∂μ))
+    (hGerm : ∀ x ∈ R.regularSet, ∃ U : Opens G, x ∈ U ∧ (U : Set G) ⊆ R.regularSet ∧ ∃ q : Test,
+      ∀ g : R.zeroGroup, (g : G) ∈ U →
+        q.val g = θ g * Matrix.trace (F.finiteDimensionalMatrix g))
+    (hTrace : ∀ f : TestFunction R χ, IsTraceClass (integratedOperator δ μ f)) :
+    ∃ Θ : G → ℂ, IsLocalRegularTraceDensity (R := R) δ χ μ Θ ∧
+      ∀ x ∈ R.regularSet, ∃ U : Opens G, x ∈ U ∧ (U : Set G) ⊆ R.regularSet ∧ ∃ q : Test,
+        (∀ g : R.zeroGroup, (g : G) ∈ U →
+          q.val g = θ g * Matrix.trace (F.finiteDimensionalMatrix g)) ∧
+        EqOn Θ (R.fullSliceRightEnvelopingTest (χ := χ) h₀ hs p.centerElement q).val U := by
+  let := R.t2Space
+  let : MeasurableSpace G := borel G
+  let : BorelSpace G := ⟨rfl⟩
+  choose V hxV hθV using fun x : R.regularSet => hθ x x.property
+  choose U hxU hU q hq using fun x : R.regularSet => hGerm x x.property
+  let W (x : R.regularSet) := U x ⊓ V x
+  let a (x : R.regularSet) := R.fullSliceRightEnvelopingTest (χ := χ) h₀ hs p.centerElement (q x)
+  have ha (x : R.regularSet) : Continuous (a x).val :=
+    ((R.mem_testFunction_of_fullSlice h₀ hs).mp (a x).property).1.continuous
+  have htrace (x : R.regularSet) (f : TestFunction R χ) (hf : tsupport f.val ⊆ W x) :
+      Integrable (fun g : R.zeroGroup => f.val g * (a x).val g) μ ∧
+        HasTraceOn δ.action R.zeroGroup μ f.val
+          (∫ g : R.zeroGroup, f.val g * (a x).val g ∂μ) := by
+    have hfcont := ((R.mem_testFunction_of_fullSlice h₀ hs).mp f.property).1.continuous
+    have hfcomp := ((mem_testFunction R).mp f.property).2.1
+    refine ⟨((hfcont.comp continuous_subtype_val).mul
+      ((ha x).comp continuous_subtype_val)).integrable_of_hasCompactSupport hfcomp.mul_right, ?_⟩
+    let b := R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f
+    have hb : tsupport b.val ⊆ V x :=
+      (tsupport_leftRegularTestEnvelopingAction_subset I _ (R.fullSliceManifoldTest h₀ hs f)).trans
+        (hf.trans inter_subset_right)
+    have hTensor := R.hasTraceOn_tensorFiniteDimensional_of_tsupport_subset F h₀ hs
+      (hθV x) b hb
+    have hT := (hasTraceOn_iff_integratedOperator (F.tensorFiniteDimensional π) μ b _).mp hTensor.2
+    have he := p.operatorTrace_eq_of_traceClass hR h₀ hs hδ f (hTrace f) hT.1
+    apply (hasTraceOn_iff_integratedOperator δ μ f _).mpr
+    refine ⟨hTrace f, he.trans (hT.2.trans ?_)⟩
+    exact R.integral_fullSliceEnvelopingTest_mul_of_eqOn μ hR h₀ hs p.centerElement
+      f (q x) (hq x) (hf.trans inter_subset_left)
+  obtain ⟨Θ, hΘ, hΘa⟩ := R.exists_isLocalRegularTraceDensity (μ := μ) (χ := χ) h₀ hs W
+    (fun x => ⟨hxU x, hxV x⟩) (fun x => inter_subset_left.trans (hU x))
+    (fun x => (a x).val) (fun x => (ha x).continuousOn) htrace
+  refine ⟨Θ, hΘ, fun x hx => ?_⟩
+  let y : R.regularSet := ⟨x, hx⟩
+  exact ⟨W y, ⟨hxU y, hxV y⟩, inter_subset_left.trans (hU y), q y,
+    fun g hg => hq y g hg.1, hΘa y⟩
+
+set_option backward.isDefEq.respectTransparency false in
 /-- A tensoring image with trace-class integrated actions has a regular local trace
 density given by right central differentiation of the tensor character. -/
 theorem exists_isLocalRegularTraceDensity
@@ -141,27 +202,9 @@ theorem exists_isLocalRegularTraceDensity
         (∀ g : R.zeroGroup, (g : G) ∈ U →
           q.val g = θ g * Matrix.trace (F.finiteDimensionalMatrix g)) ∧
         EqOn Θ (R.fullSliceRightEnvelopingTest (χ := χ) h₀ hs p.centerElement q).val U := by
-  let := R.t2Space
-  let : MeasurableSpace G := borel G
-  let : BorelSpace G := ⟨rfl⟩
-  choose U hxU hU q hq using fun x : R.regularSet =>
-    R.exists_fullSliceTensorCharacterGerm hR h₀ hs hirr hunit hθ F x.property
-  let a (x : R.regularSet) := R.fullSliceRightEnvelopingTest (χ := χ) h₀ hs p.centerElement (q x)
-  have ha (x : R.regularSet) : Continuous (a x).val :=
-    ((R.mem_testFunction_of_fullSlice h₀ hs).mp (a x).property).1.continuous
-  have htrace (x : R.regularSet) (f : TestFunction R χ) (hf : tsupport f.val ⊆ U x) :
-      Integrable (fun g : R.zeroGroup => f.val g * (a x).val g) μ ∧
-        HasTraceOn δ.action R.zeroGroup μ f.val
-          (∫ g : R.zeroGroup, f.val g * (a x).val g ∂μ) := by
-    have hfcont := ((R.mem_testFunction_of_fullSlice h₀ hs).mp f.property).1.continuous
-    have hfcomp := ((mem_testFunction R).mp f.property).2.1
-    exact ⟨((hfcont.comp continuous_subtype_val).mul
-      ((ha x).comp continuous_subtype_val)).integrable_of_hasCompactSupport hfcomp.mul_right,
-      p.hasTraceOn_of_localTensorCharacter hR h₀ hs hδ hθ f (hTrace f) (q x) hf (hq x)⟩
-  obtain ⟨Θ, hΘ, hΘa⟩ := R.exists_isLocalRegularTraceDensity (μ := μ) (χ := χ)
-    h₀ hs U hxU hU (fun x => (a x).val) (fun x => (ha x).continuousOn) htrace
-  exact ⟨Θ, hΘ, fun x hx => ⟨U ⟨x, hx⟩, hxU ⟨x, hx⟩, hU ⟨x, hx⟩,
-    q ⟨x, hx⟩, hq ⟨x, hx⟩, hΘa ⟨x, hx⟩⟩⟩
+  exact p.exists_isLocalRegularTraceDensity_of_localCharacter hR h₀ hs hδ
+    (fun x _ => ⟨⊤, Set.mem_univ x, fun f _ => ⟨hθ.2.1 f.val f.property, hθ.2.2 f.val f.property⟩⟩)
+    (fun _ hx => R.exists_fullSliceTensorCharacterGerm hR h₀ hs hirr hunit hθ F hx) hTrace
 
 end TensoringCharacterProjector
 

@@ -1,0 +1,5 @@
+# Lie multiplicities of a relative root and its double
+
+Let \(G\) be a connected reductive group over a field \(k\). Let \(S\) be a maximal split torus whose scheme-theoretic centralizer is a maximal torus of \(G\). If \(a\) and \(2a\) are roots of \(S\) in \(G\), the \(a\)-weight space in \(\operatorname{Lie}(G)\) has twice the dimension of the \(2a\)-weight space. `MultipliableRelativeRootMultiplicityStatement` expresses this equality using `relativeRoots` and `weightSpace` for the inclusion of \(S\).
+
+The relative roots arise from the nonzero weights of \(S\) on the Lie algebra, as in Borel–Tits, *Groupes réductifs*, §5.1–5.2, pp. 95–96. The dimension ratio comes from the rank-one unitary model in Kaletha–Prasad, *Bruhat–Tits Theory: A New Approach*, §2.7 and Fact 2.7.1, pp. 108–110, with the quasi-split restriction-of-scalars reduction in the proof of Proposition 7.1.1, p. 239. In those coordinates the weight \(a\) uses the quadratic extension and the weight \(2a\) uses its trace-zero subspace. Restriction of scalars multiplies both dimensions by the same degree. [Borel–Tits](https://www.numdam.org/article/PMIHES_1965__27__55_0.pdf)

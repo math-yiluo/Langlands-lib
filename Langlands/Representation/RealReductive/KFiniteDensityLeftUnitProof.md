@@ -1,0 +1,5 @@
+# Proof of the compact density convolution identity
+
+Let \(W\) be the span of the functions \(k\mapsto h(a k)\) for \(a\in K\). The coefficient map from the linear dual of \(W\) to functions of \(x\) sends a functional \(\ell\) to \(x\mapsto \ell(k\mapsto h(x^{-1}k))\). Evaluation at \(k\) shows that the span \(Q\) of the functions \(x\mapsto h(x^{-1}k)\) lies in the range of this map. Thus \(Q\) is finite-dimensional. It consists of continuous functions and is preserved by left translation.
+
+On the conjugate space \(\overline Q\), the complex linear map \(p\mapsto (q\mapsto\int_K p(x)q(x)\,dk)\) has zero kernel. If \(p\ne 0\), testing against \(\bar p\) gives a positive integral, since Haar measure assigns positive mass to nonempty open sets. Equal dimensions make the pairing surjective onto the dual of \(Q\). Take \(p\) to represent evaluation at the identity. Its left translates belong to \(\overline Q\), and the pairing gives \(\int_K p(x) h(x^{-1}k)\,dk=h(k)\). Left invariance of Haar measure and Fubini then give the claimed equality of convolution operators on each test function.

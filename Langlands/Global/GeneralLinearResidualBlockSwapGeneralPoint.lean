@@ -1,5 +1,6 @@
 import Langlands.Global.GeneralLinearResidualBlockSwapLineContinuation
 import Langlands.Global.AdelicIntertwiningIntegrability
+import Langlands.Global.AdelicIntertwiningFiniteSpanProof
 import Langlands.Global.GeneralLinearResidualBlockSwapMatrixIntegral
 import Langlands.Global.FiniteAdelicGL.RestrictedProduct
 
@@ -15,6 +16,10 @@ For a cuspidal-pair section on `GL_{r+t+2}` and the ordinary two-block swap:
   rectangle measure.
 * `exists_integrable_blockSwapTwistedKernel_of_any`: on a right half-plane of the line `z λ₁`
   the twisted kernel `Y ↦ φ_z(w u'(Y) g)` is integrable at every adelic point `g`.
+* `blockSwapIntertwiningOperatorOnLine_eq_exp_mul` compares the ordinary intertwining operator
+  in the target untwisted model with the block-swap integral at every adelic point.
+* `exists_finiteDimensional_blockSwapIntertwiningLineSpan` gives a right half-plane on which
+  the values of the ordinary intertwining operator span a finite-dimensional space.
 * `exists_meromorphic_blockSwapStandardIntegral_of_any`: at every adelic point `g` the standard
   block-swap integral on the line `z λ₁` has a meromorphic continuation.
 
@@ -299,6 +304,128 @@ private theorem blockSwapTargetRadical_range :
     rw [blockSwap_target_weight, blockSwap_target_weight] at hij
     omega
 
+private def blockSwapLeviConjugation :=
+  (blockLeviIsoOfPermutation 𝕜 (blockSwap_same_levi_partition r t)).hom
+
+local notation "cSwap" => blockSwapLeviConjugation F r t
+
+omit [NumberField F] in
+private theorem blockSwap_targetRetraction : l' ≫ π' = 𝟙 _ := by
+  have hl : l' = blockLeviToParabolic (Fin N) 𝕜 (blockShapeWeight C) := by
+    apply (isRepresentedBy_blockParabolic (Fin N) 𝕜 (blockShapeWeight C)).hom_ext
+    rw [blockLeviInclusion_comp, blockLeviToParabolic_comp]
+  rw [hl]
+  exact blockLeviToParabolic_comp_blockLimitHom _ _ _
+
+omit [NumberField F] in
+private theorem blockSwap_targetMul_isIso : IsIso (subgroupMultiplication l' iV) :=
+  Dynamic.isIso_subgroupMultiplication
+    (isRepresentedBy_parabolic_diagonalCocharacter (Fin N) 𝕜 (blockShapeWeight C))
+    (isRepresentedBy_centralizer_diagonalCocharacter (Fin N) 𝕜 (blockShapeWeight C))
+    (isRepresentedBy_unipotent_diagonalCocharacter (Fin N) 𝕜 (blockShapeWeight C))
+    l' iV (blockLeviInclusion_comp F C) (blockUnipotentInclusion_comp F C)
+
+omit [NumberField F] in
+private theorem blockSwap_targetRadical_isClosedImmersion :
+    IsClosedImmersion (iV ≫ q).hom.hom.left := by
+  rw [blockUnipotentInclusion_comp]
+  infer_instance
+
+/-- The pairing of the transported line direction `w λ₁` with the target height at `g`. -/
+def blockSwapLineTargetHeight (g : AdelicGroupPoints F G) : ℂ :=
+  complexParameterPairing F Q
+    (weylParameter (blockLeviInclusion F B) cSwap π' (lineParameter F r t))
+    ((isIwasawaCompact_blockParabolic F C).height g)
+
+/-- The ordinary two-block intertwining operator in the target untwisted model, at `z λ₁`. -/
+def blockSwapIntertwiningOperatorOnLine (φ : AdelicGL F N → ℂ) (z : ℂ) :
+    AdelicGroupPoints F G → ℂ :=
+  letI := blockSwap_targetRadical_isClosedImmersion F r t
+  (isIwasawaCompact_blockParabolic F B).intertwiningOperator (isIwasawaCompact_blockParabolic F C)
+    (blockUnipotentInclusion F B) (blockLeviInclusion F B) iV cSwap π' w
+    (blockSwapSchemeSection F r t φ) (z • lineParameter F r t)
+
+/-- Removing the target parameter twist from the ordinary block-swap integral gives the
+intertwining operator. At each point the twist is the exponential of a linear function of `z`. -/
+theorem blockSwapIntertwiningOperatorOnLine_eq_exp_mul
+    (φ : AdelicGL F N → ℂ) (z : ℂ) (g : AdelicGroupPoints F G) :
+    blockSwapIntertwiningOperatorOnLine F r t φ z g =
+      Complex.exp (-(z * blockSwapLineTargetHeight F r t g)) *
+        blockSwapStandardIntegral F r t (blockSwapSchemeSection F r t φ)
+          (z • lineParameter F r t) g := by
+  let hKP := isIwasawaCompact_blockParabolic F B
+  let hKQ := isIwasawaCompact_blockParabolic F C
+  have hclosed := blockSwap_targetRadical_isClosedImmersion F r t
+  have hheight : hKQ.heightPower
+      (-weylParameter (blockLeviInclusion F B) cSwap π' (z • lineParameter F r t)) g =
+      Complex.exp (-(z * blockSwapLineTargetHeight F r t g)) := by
+    simp only [IsIwasawaCompact.heightPower, map_neg, map_smul, LinearMap.neg_apply,
+      LinearMap.smul_apply, smul_eq_mul, blockSwapLineTargetHeight]
+  rw [blockSwapIntertwiningOperatorOnLine, IsIwasawaCompact.intertwiningOperator, hheight,
+    blockSwapStandardIntegral]
+  congr 1
+  exact hKP.intertwiningIntegral_eq_of_range_eq_of_twist hKP
+    (blockUnipotentInclusion F B) (blockUnipotentInclusion F B) (iV ≫ q)
+    (blockUnipotentHom (Fin N) 𝕜 (twoBlockWeight (hba_blockSwap r t)))
+    rfl (blockSwapTargetRadical_range F r t) w (blockSwapSchemeSection F r t φ)
+    (z • lineParameter F r t) (z • lineParameter F r t) rfl g
+
+/-- The span of the ordinary two-block intertwining values on the half-plane `σ < Re z`,
+in the target untwisted model. -/
+def blockSwapIntertwiningLineSpan (φ : AdelicGL F N → ℂ) (σ : ℝ) :
+    Submodule ℂ (AdelicGroupPoints F G → ℂ) :=
+  Submodule.span ℂ (Set.range fun z : {z : ℂ // σ < z.re} =>
+    blockSwapIntertwiningOperatorOnLine F r t φ z.val)
+
+theorem blockSwapIntertwiningOperatorOnLine_mem_span {φ : AdelicGL F N → ℂ} {σ : ℝ}
+    {z : ℂ} (hz : σ < z.re) :
+    blockSwapIntertwiningOperatorOnLine F r t φ z ∈ blockSwapIntertwiningLineSpan F r t φ σ :=
+  Submodule.subset_span ⟨⟨z, hz⟩, rfl⟩
+
+theorem blockSwapIntertwiningLineSpan_anti (φ : AdelicGL F N → ℂ) {σ τ : ℝ} (h : σ ≤ τ) :
+    blockSwapIntertwiningLineSpan F r t φ τ ≤ blockSwapIntertwiningLineSpan F r t φ σ := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨⟨z, hz⟩, rfl⟩
+  exact blockSwapIntertwiningOperatorOnLine_mem_span F r t (h.trans_lt hz)
+
+set_option maxHeartbeats 1500000 in
+/-- The ordinary two-block intertwining values of a cuspidal-pair section span a
+finite-dimensional space on a sufficiently far right half-plane of the line `z λ₁`. -/
+theorem exists_finiteDimensional_blockSwapIntertwiningLineSpan
+    [CompactSpace (AdeleQuotient F)] {T : CuspidalOperatorRealization F r}
+    {T' : CuspidalOperatorRealization F t} {φ : AdelicGL F N → ℂ}
+    (hφ : IsSection T T' φ) :
+    ∃ σ : ℝ, FiniteDimensional ℂ (blockSwapIntertwiningLineSpan F r t φ σ) := by
+  have hG := isConnectedReductive_generalLinear F (Fin N)
+  have hs := hG.smoothDimension_spec
+  have hcalc := adelicDifferentialCommutator_of_smooth F G hs
+  have hrho : IsClosedSubgroup (MatrixRepresentation.standard (Fin N) 𝕜) := by
+    change IsClosedImmersion (𝟙 (G).X.left)
+    infer_instance
+  have hw : IsWeylConjugation p (blockLeviInclusion F B) q l' w cSwap :=
+    isWeylConjugation_of_blockPermutation F B C (blockSwap_same_levi_partition r t)
+  have hclosed := blockSwap_targetRadical_isClosedImmersion F r t
+  obtain ⟨k, ψ, _, R, hR⟩ := intertwiningFiniteSpan F G P _ _ Q _ _ _ p
+    (blockUnipotentInclusion F B) (blockLeviInclusion F B) _ (D).root (D).splitComponent
+    (D).splitTorus q iV l' π' w cSwap hG
+    (blockUnipotentInclusion_isLeviGeometricUnipotentRadical F B)
+    (blockParabolic_isParabolicSubgroup F C)
+    (blockUnipotentInclusion_isLeviGeometricUnipotentRadical F C)
+    (blockLeviInclusion_isRationalLeviSubgroup F C) (blockSwap_targetMul_isIso F r t)
+    (blockSwap_targetRetraction F r t) hw _
+    (isIwasawaCompact_blockParabolic F B) (isIwasawaCompact_blockParabolic F C)
+    (MatrixRepresentation.standard (Fin N) 𝕜) hs hcalc (blockSwapSchemeSection F r t φ)
+    (standardCompactPoints_isMaximalCompact F N) hrho
+    (isAutomorphicFunctionOn_of_isSection hφ hs hcalc)
+  obtain ⟨σ, hσ⟩ := exists_isRegularParameter_lineParameter F r t R
+  let : FiniteDimensional ℂ (Submodule.span ℂ (Set.range ψ)) :=
+    FiniteDimensional.span_of_finite ℂ (Set.finite_range ψ)
+  have hle : blockSwapIntertwiningLineSpan F r t φ σ ≤ Submodule.span ℂ (Set.range ψ) := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨⟨z, hz⟩, rfl⟩
+    exact hR _ (hσ z hz)
+  exact ⟨σ, FiniteDimensional.of_injective _ (Submodule.inclusion_injective hle)⟩
+
 set_option maxHeartbeats 1500000 in
 /-- At every adelic point `g` of `GL_{r+t+2}`, the ordinary two-block integral of a
 cuspidal-pair section has meromorphic continuation on the line `z λ₁`. -/
@@ -316,23 +443,9 @@ theorem exists_meromorphic_blockSwapStandardIntegral_of_any
   have hrho : IsClosedSubgroup (MatrixRepresentation.standard (Fin N) 𝕜) := by
     change IsClosedImmersion (𝟙 (G).X.left)
     infer_instance
-  let c := (blockLeviIsoOfPermutation 𝕜 (blockSwap_same_levi_partition r t)).hom
-  have hw : IsWeylConjugation p (blockLeviInclusion F B) q l' w c :=
+  have hw : IsWeylConjugation p (blockLeviInclusion F B) q l' w cSwap :=
     isWeylConjugation_of_blockPermutation F B C (blockSwap_same_levi_partition r t)
-  have hπ : l' ≫ π' = 𝟙 _ := by
-    have hl : l' = blockLeviToParabolic (Fin N) 𝕜 (blockShapeWeight C) := by
-      apply (isRepresentedBy_blockParabolic (Fin N) 𝕜 (blockShapeWeight C)).hom_ext
-      rw [blockLeviInclusion_comp, blockLeviToParabolic_comp]
-    rw [hl]
-    exact blockLeviToParabolic_comp_blockLimitHom _ _ _
-  have hmul := Dynamic.isIso_subgroupMultiplication
-    (isRepresentedBy_parabolic_diagonalCocharacter (Fin N) 𝕜 (blockShapeWeight C))
-    (isRepresentedBy_centralizer_diagonalCocharacter (Fin N) 𝕜 (blockShapeWeight C))
-    (isRepresentedBy_unipotent_diagonalCocharacter (Fin N) 𝕜 (blockShapeWeight C))
-    l' iV (blockLeviInclusion_comp F C) (blockUnipotentInclusion_comp F C)
-  have hclosed : IsClosedImmersion (iV ≫ q).hom.hom.left := by
-    rw [blockUnipotentInclusion_comp]
-    infer_instance
+  have hclosed := blockSwap_targetRadical_isClosedImmersion F r t
   let hKP := isIwasawaCompact_blockParabolic F B
   let hKQ := isIwasawaCompact_blockParabolic F C
   have hline : IsTransverseRegularParameterLine (D).root (D).splitComponent (D).splitTorus
@@ -340,34 +453,25 @@ theorem exists_meromorphic_blockSwapStandardIntegral_of_any
     ⟨fun β hβ => rootFunctional_lineParameter_ne_zero F r t hβ,
       exists_isRegularParameter_lineParameter F r t⟩
   obtain ⟨σ, hσ⟩ := exists_meromorphic_intertwiningOperator_on_line (D).root
-    (D).splitComponent (D).splitTorus q iV l' π' w c hG
+    (D).splitComponent (D).splitTorus q iV l' π' w cSwap hG
     (blockUnipotentInclusion_isLeviGeometricUnipotentRadical F B)
     (blockParabolic_isParabolicSubgroup F C)
     (blockUnipotentInclusion_isLeviGeometricUnipotentRadical F C)
-    (blockLeviInclusion_isRationalLeviSubgroup F C) hmul hπ hw hKP hKQ
+    (blockLeviInclusion_isRationalLeviSubgroup F C) (blockSwap_targetMul_isIso F r t)
+    (blockSwap_targetRetraction F r t) hw hKP hKQ
     (MatrixRepresentation.standard (Fin N) 𝕜) hs hcalc (blockSwapSchemeSection F r t φ)
     (standardCompactPoints_isMaximalCompact F N) hrho
     (isAutomorphicFunctionOn_of_isSection hφ hs hcalc) (lineParameter F r t) hline
   refine ⟨σ, fun g => ?_⟩
   obtain ⟨Mline, hM, hEq⟩ := hσ g
-  let cst : ℂ := complexParameterPairing F Q
-    (weylParameter (blockLeviInclusion F B) c π' (lineParameter F r t)) (hKQ.height g)
+  let cst := blockSwapLineTargetHeight F r t g
   refine ⟨fun z => Mline z * Complex.exp (z * cst), fun x => (hM x).mul
     (analyticAt_id.mul analyticAt_const).cexp'.meromorphicAt,
     fun z hz => ?_⟩
-  have hheight : hKQ.heightPower
-      (-weylParameter (blockLeviInclusion F B) c π' (z • lineParameter F r t)) g =
-      Complex.exp (-(z * cst)) := by
-    simp only [IsIwasawaCompact.heightPower, map_neg, map_smul, LinearMap.neg_apply,
-      LinearMap.smul_apply, smul_eq_mul, cst]
-  change Mline z * Complex.exp (z * cst) = _
-  rw [hEq z hz, IsIwasawaCompact.intertwiningOperator, hheight, mul_right_comm,
-    ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, one_mul, blockSwapStandardIntegral]
-  exact hKP.intertwiningIntegral_eq_of_range_eq_of_twist hKP
-    (blockUnipotentInclusion F B) (blockUnipotentInclusion F B) (iV ≫ q)
-    (blockUnipotentHom (Fin N) 𝕜 (twoBlockWeight (hba_blockSwap r t)))
-    rfl (blockSwapTargetRadical_range F r t) w (blockSwapSchemeSection F r t φ)
-    (z • lineParameter F r t) (z • lineParameter F r t) rfl g
+  have heq : Mline z = blockSwapIntertwiningOperatorOnLine F r t φ z g := hEq z hz
+  change Mline z * Complex.exp (z * blockSwapLineTargetHeight F r t g) = _
+  rw [heq, blockSwapIntertwiningOperatorOnLine_eq_exp_mul, mul_right_comm,
+    ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, one_mul]
 
 private local instance blockSwapGeneralMatMeasurable :
     MeasurableSpace (Matrix (Fin (t + 1)) (Fin (r + 1)) (Adeles F)) := borel _

@@ -1,0 +1,3 @@
+# Measures on translated regular similitude orbits
+
+On a patch of translations by a regular twisted stabilizer, `eventually_integrable_eq_mul_orbit_of_regularNorm` gives integrability and constant integral of the tests descended to a common quotient. The stabilizers on this patch equal the original stabilizer. The homeomorphism of their coset spaces sends each coset to the coset of the same group element. Consequently the descended family is the pullback of the orbital test at the translated representative. Changing variables for the pushed-forward quotient measure proves integrability and equality with the original orbital integral.

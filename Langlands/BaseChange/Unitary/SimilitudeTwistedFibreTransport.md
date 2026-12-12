@@ -1,0 +1,5 @@
+# Transport of twisted regular similitude classes
+
+Fix a regular base parameter and one ambient norm frame for each twisted conjugacy class above it. Let a base centralizer point translate the parameter by its degree power, and suppose the translated parameter is regular. Translation by the lifted centralizer point in each frame then gives a complete set of representatives above the new parameter, with the original index set.
+
+The ordered norm is equivariant under twisted conjugation. A twisted conjugator therefore conjugates the framed norm matrices. Removing the two frames gives a matrix in the commutant of the regular base-changed matrix. This commutant is commutative, so the same conjugator also conjugates the framed lifts of the centralizer point. This proves that the twist equation holds before translation exactly when it holds after translation. To obtain coverage, translate any new representative back using the inverse centralizer point in its own frame. The matrix projections of the two lifts are inverse, so translation in that frame restores the original representative.

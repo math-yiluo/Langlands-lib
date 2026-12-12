@@ -1,0 +1,3 @@
+# Proof of separation of test functions by scalar infinitesimal characters
+
+Transport Haar measure on the top subgroup to the full group. Every continuous adjoint-compatible matrix representation acts on the associated Euclidean space by bounded linear maps, and the conjugate transpose condition gives the Hilbert-space adjoint condition of `scalarCharacterIntegralSeparation`. That theorem gives zero integrated action. Applying a coordinate projection to the integrated action on a coordinate vector gives a zero matrix entry integral. `starMatrixCoefficientSeparation` then shows that the original test function vanishes.

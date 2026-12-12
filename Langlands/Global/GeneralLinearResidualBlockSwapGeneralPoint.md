@@ -51,6 +51,25 @@ beyond \(R\) for large \(\operatorname{Re} z\). The transfer above and
 `blockSwapMatrixIntegrand_eq_blockSwapTwistedKernel` convert to the twisted
 kernel.
 
+## The operator in the untwisted model
+
+`blockSwapIntertwiningOperatorOnLine` specializes the adelic intertwining operator
+to the source `blockShape r t`, the swapped target and the parameter \(z\lambda_1\).
+In `blockSwapIntertwiningOperatorOnLine_eq_exp_mul`, its value at \(g\) is the
+standard block-swap integral times \(\exp(-zc)\), where
+`blockSwapLineTargetHeight` is the pairing \(c\) of \(w\lambda_1\) with the
+target height of \(g\). The proof uses linearity of the transported parameter
+and its height pairing, and transports the integral between radicals with the
+same range.
+
+`blockSwapIntertwiningLineSpan` is the complex span of the operator values
+on \(\operatorname{Re} z>\sigma\). It decreases when \(\sigma\) increases.
+For a cuspidal-pair section, `exists_finiteDimensional_blockSwapIntertwiningLineSpan`
+gives a \(\sigma\) for which this span is finite dimensional. The proof applies
+`intertwiningFiniteSpan` to the cuspidal-pair section and uses
+`exists_isRegularParameter_lineParameter` to enter the regular region. The
+span embeds in the span of the finite family given by `intertwiningFiniteSpan`.
+
 ## Meromorphic continuation
 
 `exists_meromorphic_blockSwapStandardIntegral_of_any` has the same hypotheses
@@ -59,22 +78,15 @@ meromorphic \(M\) with \(M(z)\) equal to the standard block-swap integral
 `blockSwapStandardIntegral` of the section at \((z\lambda_1,g)\) for
 \(\operatorname{Re} z>\sigma\).
 
-The proof is that of `exists_meromorphic_blockSwapStandardIntegral` with one
-change. `exists_meromorphic_intertwiningOperator_on_line` continues the
-intertwining operator at every point \(g\). The operator is the height power
-\(m_Q(g)^{-w(z\lambda_1)}\) times the intertwining integral. By linearity of
-`weylParameter` and `complexParameterPairing`, the height power equals
-\(\exp(-zc)\), where \(c\) is the pairing of \(w\lambda_1\) with the height of
-\(g\). The continuation of the integral is therefore the continuation of the
-operator times the entire function \(\exp(zc)\). The integral transport for
-equal radical ranges then gives the standard block-swap integral, as in the
-compact case.
+`exists_meromorphic_intertwiningOperator_on_line` continues the intertwining
+operator at every point \(g\). Multiplying by the entire function \(\exp(zc)\)
+cancels the target height factor and gives the continuation of the standard
+block-swap integral.
 
 ## Origin
 
-Absolute convergence and meromorphic continuation of intertwining operators
-at every point of \(G(\mathbb A)\): Bernstein and Lapid, *On the meromorphic
-continuation of Eisenstein series*, J. Amer. Math. Soc. 37 (2024), §2.2 and
-Theorem 2.3 (3) (`bernstein-lapid-2024-meromorphic-continuation-eisenstein`).
-This module specializes those results to the two-block swap on the line
-\(z\lambda_1\).
+The module specializes absolute convergence, finite-dimensionality and
+meromorphic continuation of intertwining operators to the two-block swap on the
+line \(z\lambda_1\). See Bernstein and Lapid, *On the meromorphic continuation of
+Eisenstein series*, J. Amer. Math. Soc. 37 (2024), §2.2, Theorem 2.3 (3) and §8.2
+(`bernstein-lapid-2024-meromorphic-continuation-eisenstein`).

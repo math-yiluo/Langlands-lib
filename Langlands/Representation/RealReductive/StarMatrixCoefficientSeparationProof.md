@@ -1,0 +1,3 @@
+# Proof of separation by adjoint-compatible matrix coefficients
+
+`starMatrixCoefficientSeparation` takes the complex span of the matrix coefficients restricted to the compact support of the function. The trivial representation supplies constants. Tensor products and entrywise conjugation make the span a star subalgebra. The faithful matrix representation separates points, so Stone–Weierstrass makes the span dense. The continuous functional given by integration against the original function vanishes on the span and hence on the conjugate function. The integral of the squared norm is zero. Continuity and positivity of the measure on nonempty open sets give pointwise vanishing.

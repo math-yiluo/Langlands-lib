@@ -1,0 +1,5 @@
+# A real parabolic refinement inside the merged complex Levi
+
+The equal-parameter argument in Mœglin–Waldspurger I.7, printed p. 628, uses degree-zero ordinary induction inside a merged complex Levi. Vogan, *Representations of Real Reductive Lie Groups*, Proposition 6.3.5, printed pp. 348–349, gives that comparison for a real parabolic. `blockRealParallelComplexRefinement` describes a choice of refinement with this geometry. The two conjugate halves carry the same internal grade order, with separated grade ranges.
+
+On the merged real Levi, the upper block condition is then the ordinary upper block condition on the first complex half and its conjugate on the matching half. The compact part of the nilradical in the ambient Lie algebra is the same as for the coarse parabolic. Inside either half, a positive entry and its Cartan partner have opposite signs of their grade differences, so the Cartan-fixed condition forces both to vanish. Between the two halves, the separated grade ranges give exactly the coarse upper block condition.

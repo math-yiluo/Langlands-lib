@@ -13,7 +13,7 @@ noncomputable section
 
 set_option autoImplicit false
 
-open Langlands.Algebra Langlands.Archimedean
+open Langlands.Algebra Langlands.Algebra.UniversalEnveloping Langlands.Archimedean
 open scoped TensorProduct
 
 namespace Langlands.RealReductive
@@ -101,13 +101,12 @@ private theorem map_generalizedEigenspace
     rwa [e.apply_symm_apply]
 
 set_option backward.isDefEq.respectTransparency false in
-/-- For a connected group with compact Cartan, the regular discrete-series module
-has finite center image on its finite-dimensional Hilbert tensor. The primary projection
-on this space has the prescribed tensoring image. -/
-theorem nonempty_tensoringCharacterProjector [ConnectedSpace G] {ι : Type i} [Finite ι]
-    {𝔱 : LieSubalgebra ℝ R.lieAlgebra} {lam : 𝔱 →ₗ[ℝ] ℂ}
-    [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup] {μ : MeasureTheory.Measure R.zeroGroup}
-    (hdisc : R.IsDiscreteSeriesOfParameter 𝔱 lam μ π)
+/-- A finitely generated admissible Harish-Chandra module has finite center image
+on its finite-dimensional Hilbert tensor, giving the primary projector. -/
+theorem nonempty_tensoringCharacterProjector_of_moduleFinite [ConnectedSpace G]
+    {ι : Type i} [Finite ι] (hadm : IsAdmissibleLC π.action K)
+    (hgen : letI := representationModule dπ
+      Module.Finite (UniversalEnvelopingAlgebra ℂ L) (harishChandraSpace R π.toFrechet))
     (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ)
     (hπ : IsHarishChandraModuleOf R π.toFrechet ρπ dπ)
     (hF : IsHarishChandraModuleOf R F.toFrechet ρF dF)
@@ -116,14 +115,6 @@ theorem nonempty_tensoringCharacterProjector [ConnectedSpace G] {ι : Type i} [F
       (X := ↥(harishChandraSpace R π.toFrechet)) (F := ↥(harishChandraSpace R F.toFrechet))
       ρδ dδ ρπ dπ ρF dF (fun z => χ z)) :
     Nonempty (TensoringCharacterProjector (R := R) (δ := δ) (π := π) (F := F) ρδ dδ χ ψ) := by
-  have hunit : π.IsUnitary := fun g => hdisc.2.2.2.2.2.1.1 ⟨g, by
-    rw [R.zeroGroup_eq_top_of_isCompactCartan hdisc.1]
-    trivial⟩
-  have hadm : IsAdmissibleLC π.action K :=
-    R.isAdmissible_of_isIrreducible_isUnitary π hdisc.2.2.2.2.1 hunit
-  have hirrModule : IsIrreducibleGKModule ρπ dπ :=
-    (isTopologicallyIrreducibleLC_iff_isIrreducibleGKModule hadm hπ).mp hdisc.2.2.2.2.1
-  have hgen := moduleFinite_of_isIrreducibleGKModule hπ.2.2 hirrModule
   have hc : FiniteDimensional ℂ (C).range :=
     finiteDimensional_range_tensorHarishChandraCenterAction
       (R := R) (π := π) (F := F) hπ hF hadm hgen
@@ -148,5 +139,30 @@ theorem nonempty_tensoringCharacterProjector [ConnectedSpace G] {ι : Type i} [F
     hadmt fun _ _ => rfl
   exact ⟨⟨B.toLinearMap, hB, B.isIntertwining, hBt, p, hp, hrB, hχ, hψ,
     isAdmissibleLC_of_admissible_harishChandra R δ.toFrechet hδ.1 (hK.of_injective B hB), hadmt⟩⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- The discrete-series module gives the primary projection on its finite
+Hilbert tensor. -/
+theorem nonempty_tensoringCharacterProjector [ConnectedSpace G] {ι : Type i} [Finite ι]
+    {𝔱 : LieSubalgebra ℝ R.lieAlgebra} {lam : 𝔱 →ₗ[ℝ] ℂ}
+    [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup] {μ : MeasureTheory.Measure R.zeroGroup}
+    (hdisc : R.IsDiscreteSeriesOfParameter 𝔱 lam μ π)
+    (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ)
+    (hπ : IsHarishChandraModuleOf R π.toFrechet ρπ dπ)
+    (hF : IsHarishChandraModuleOf R F.toFrechet ρF dF)
+    (χ : Z →ₐ[ℂ] ℂ) (ψ : ι → Z →ₐ[ℂ] ℂ)
+    (himage : IsTensoringImage («K» := ↥K) («L» := L) («V» := ↥V)
+      (X := ↥(harishChandraSpace R π.toFrechet)) (F := ↥(harishChandraSpace R F.toFrechet))
+      ρδ dδ ρπ dπ ρF dF (fun z => χ z)) :
+    Nonempty (TensoringCharacterProjector (R := R) (δ := δ) (π := π) (F := F) ρδ dδ χ ψ) := by
+  have hunit : π.IsUnitary := fun g => hdisc.2.2.2.2.2.1.1 ⟨g, by
+    rw [R.zeroGroup_eq_top_of_isCompactCartan hdisc.1]
+    trivial⟩
+  have hadm : IsAdmissibleLC π.action K :=
+    R.isAdmissible_of_isIrreducible_isUnitary π hdisc.2.2.2.2.1 hunit
+  have hirrModule : IsIrreducibleGKModule ρπ dπ :=
+    (isTopologicallyIrreducibleLC_iff_isIrreducibleGKModule hadm hπ).mp hdisc.2.2.2.2.1
+  exact nonempty_tensoringCharacterProjector_of_moduleFinite hadm
+    (moduleFinite_of_isIrreducibleGKModule hπ.2.2 hirrModule) hδ hπ hF χ ψ himage
 
 end Langlands.RealReductive

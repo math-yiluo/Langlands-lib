@@ -23,7 +23,9 @@ that `C.normalizedHaar` is right invariant once some unit `s` of `S` has scalar 
 modular character is trivial on the hyperspecial level, on the diagonal torus (via the
 longest Weyl element and entrywise conjugation) and on the unipotent radical (by contraction
 under a torus element), hence everywhere by the Iwasawa decomposition
-`SimilitudeModel.exists_mul_mem_B`.
+`SimilitudeModel.exists_mul_mem_B`. For the classical local-field decomposition, see
+J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33, Part 1
+(1979), §3.3.2, p. 51.
 
 The theorem takes such units for the two models of the datum:
 `UnramifiedSimilitudeDatum.exists_tendsto_base_scalar_pow` gives one for `D.base` (an element

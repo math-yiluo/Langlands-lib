@@ -1,0 +1,5 @@
+# Local Frobenius powers for a good abelian model
+
+`localGoodReductionFrobeniusPowers` acts by local geometric Frobenius on the finite set of embeddings of a finite extension of the completion. Let `d₀` be the order of the permutation for the `j`-th Frobenius power and `e` the residue degree. The exponent `d₀ * e` fixes the chosen embedding and pairs with the exponent `j * d₀` on Frobenius of the residue field. The equality of the cardinality powers follows from the residue degree formula.
+
+`tateFrobeniusPowerComparison_of_localGoodReduction` uses these exponents for an abelian model over a local ring embedded in the valuation ring of the algebraic closure of the completion. The arithmetic Frobenius actions on the geometric residue fields are the same cardinality power under the embedding, so their inverses agree as well. The generic-point square and the residue-point square then give the inputs of `tateFrobeniusPowerComparison_of_goodReduction` for the specialization step in Kottwitz, *Points on some Shimura varieties over finite fields*, §16.

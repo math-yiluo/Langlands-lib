@@ -1,0 +1,3 @@
+# Choice of frames for translated regular similitude fibres
+
+Multiplying the base parameter by a degree power in its regular centralizer preserves that centralizer wherever the resulting parameter is regular. The ordinary and twisted transport constructions preserve the indexing sets of the rational classes. Each new representative also keeps the original ambient frame. Distinctness of conjugacy classes makes this assignment unambiguous, and every remaining element of the fibre admits a frame by its defining relation. The reference Haar measure is carried along the topological group equivalence of the equal base centralizers.

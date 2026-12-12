@@ -179,6 +179,42 @@ theorem contMDiff_trace_finiteDimensionalMatrix :
   simpa only [Matrix.trace, Matrix.diag_apply] using
     contMDiff_finsetSum (t := Finset.univ) (fun i _ => R.contMDiff_finiteDimensionalMatrix F i i)
 
+/-- The finite tensor character identity holds on tests supported in any set
+where the seed has a trace density. -/
+theorem hasTraceOn_tensorFiniteDimensional_of_tsupport_subset
+    (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    {π : HilbertRepresentation.{v, w} G} {χ : R.splitComponent →* ℂˣ}
+    [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
+    {μ : Measure R.zeroGroup} {Θ : R.zeroGroup → ℂ} {V : Set G}
+    (hΘ : ∀ f : TestFunction R χ, tsupport f.val ⊆ V →
+      Integrable (fun g : R.zeroGroup => f.val g * Θ g) μ ∧
+        HasTraceOn π.action R.zeroGroup μ f.val (∫ g : R.zeroGroup, f.val g * Θ g ∂μ))
+    (f : TestFunction R χ) (hf : tsupport f.val ⊆ V) :
+    Integrable (fun g : R.zeroGroup => f.val g *
+      (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G)))) μ ∧
+      HasTraceOn (F.tensorFiniteDimensional π).action R.zeroGroup μ f.val
+        (∫ g : R.zeroGroup, f.val g * (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) ∂μ) := by
+  let weighted (i j : Fin (Module.finrank ℂ F.Space)) : TestFunction R χ := by
+    obtain ⟨hf₁, hf₂⟩ := (R.mem_testFunction_of_fullSlice h₀ hs).mp f.property
+    refine ⟨fun g => f.val g * F.finiteDimensionalMatrix g i j, ?_⟩
+    exact (R.mem_testFunction_of_fullSlice h₀ hs).mpr ⟨
+      contDiff_mul.comp_contMDiff (hf₁.prodMk_space (R.contMDiff_finiteDimensionalMatrix F i j)),
+      hf₂.mul_right⟩
+  have hw (i j : Fin (Module.finrank ℂ F.Space)) :
+      tsupport (weighted i j).val ⊆ V := tsupport_mul_subset_left.trans hf
+  have hsum (g : R.zeroGroup) :
+      f.val g * (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) =
+        ∑ i, (weighted i i).val g * Θ g := by
+    change f.val g * (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) =
+      ∑ i, (f.val g * F.finiteDimensionalMatrix (g : G) i i) * Θ g
+    simp only [Matrix.trace, Matrix.diag, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun _ _ => by ring
+  simp_rw [hsum]
+  have hi (i : Fin (Module.finrank ℂ F.Space)) := (hΘ (weighted i i) (hw i i)).1
+  refine ⟨integrable_finsetSum _ fun i _ => hi i, ?_⟩
+  rw [integral_finsetSum _ fun i _ => hi i]
+  exact hasTraceOn_matrixTensorAction _ _ _ _ _ _ fun i j => (hΘ (weighted i j) (hw i j)).2
+
 /-- For full-slice tests, tensoring with a finite-dimensional Hilbert representation
 multiplies the regular character by its pointwise matrix trace. -/
 theorem isRegularCharacterFunction_tensorFiniteDimensional
@@ -188,30 +224,13 @@ theorem isRegularCharacterFunction_tensorFiniteDimensional
     {μ : Measure R.zeroGroup} {Θ : R.zeroGroup → ℂ} (hΘ : IsRegularCharacterFunction π χ μ Θ) :
     IsRegularCharacterFunction (F.tensorFiniteDimensional π) χ μ
       (fun g => Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) := by
-  have hc : Continuous (fun g : R.zeroGroup => Matrix.trace (F.finiteDimensionalMatrix (g : G))) := by
-    unfold Matrix.trace Matrix.diag
-    exact continuous_finsetSum _ fun i _ => (continuous_apply i).comp
-      ((continuous_apply i).comp (F.continuous_finiteDimensionalMatrix.comp continuous_subtype_val))
-  refine ⟨hΘ.1.mul hc.continuousOn, ?_⟩
-  have hweighted (f : G → ℂ) (hf : f ∈ TestFunction R χ) (i j : Fin (Module.finrank ℂ F.Space)) :
-      (fun g => f g * F.finiteDimensionalMatrix g i j) ∈ TestFunction R χ := by
-    obtain ⟨hf₁, hf₂⟩ := (R.mem_testFunction_of_fullSlice h₀ hs).mp hf
-    exact (R.mem_testFunction_of_fullSlice h₀ hs).mpr
-      ⟨contDiff_mul.comp_contMDiff (hf₁.prodMk_space (R.contMDiff_finiteDimensionalMatrix F i j)),
-        hf₂.mul_right⟩
-  have hsum (f : G → ℂ) (g : R.zeroGroup) :
-      f (g : G) * (Θ g * Matrix.trace (F.finiteDimensionalMatrix (g : G))) =
-        ∑ i, (f (g : G) * F.finiteDimensionalMatrix (g : G) i i) * Θ g := by
-    simp only [Matrix.trace, Matrix.diag, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun _ _ => by ring
-  constructor
-  · intro f hf
-    simp_rw [hsum]
-    exact integrable_finsetSum _ fun i _ => hΘ.2.1 _ (hweighted f hf i i)
-  · intro f hf
-    simp_rw [hsum]
-    rw [integral_finsetSum _ fun i _ => hΘ.2.1 _ (hweighted f hf i i)]
-    exact hasTraceOn_matrixTensorAction _ _ _ _ _ _ fun i j => hΘ.2.2 _ (hweighted f hf i j)
+  have hc : Continuous (fun g : R.zeroGroup => Matrix.trace (F.finiteDimensionalMatrix (g : G))) :=
+    (R.contMDiff_trace_finiteDimensionalMatrix F).continuous.comp continuous_subtype_val
+  have htrace (f : TestFunction R χ) :=
+    R.hasTraceOn_tensorFiniteDimensional_of_tsupport_subset F h₀ hs (V := Set.univ)
+      (fun q _ => ⟨hΘ.2.1 q.val q.property, hΘ.2.2 q.val q.property⟩) f (Set.subset_univ _)
+  exact ⟨hΘ.1.mul hc.continuousOn, fun f hf => (htrace ⟨f, hf⟩).1,
+    fun f hf => (htrace ⟨f, hf⟩).2⟩
 
 end RealReductiveGroup
 

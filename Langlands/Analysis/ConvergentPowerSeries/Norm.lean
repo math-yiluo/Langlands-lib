@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 /-!
 # Weighted `ℓ¹` norms of multivariate power series over `ℂ`

@@ -33,6 +33,12 @@ characters come from the discrete-series formula. The character of the
 tensoring image is the result of the right central differentiation, giving
 the stated formula even when the image is zero.
 
+`isCompactCartanCharacterFormula_of_tensorGerms` performs the radial
+calculation from a local tensor character representative at each regular
+point and the values of the central projector on the shifted weights.
+`IsLimitOfDiscreteSeries.compactCartanCharacter` obtains these
+representatives by comparing the trace pairings of the regular characters.
+
 This implements the tensoring step in Knapp, *Representation Theory of
 Semisimple Groups* (1986), Proposition 10.44 (b), printed pp. 379–381, and
 the proof of Theorem 12.26 (a), printed pp. 460–466.

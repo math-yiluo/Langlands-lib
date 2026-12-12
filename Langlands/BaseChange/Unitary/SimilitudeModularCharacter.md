@@ -18,6 +18,11 @@ factor: on `C.K` because it is compact, on `C.N` because conjugation by a contra
 element moves any element of `C.N` into `C.K`, and on `C.T` by an argument with the longest
 Weyl element.
 
+The local-field Iwasawa decomposition is given in J. Tits,
+*Reductive groups over local fields*, Proc. Sympos. Pure Math. 33, Part 1 (1979),
+§3.3.2, p. 51. The Library proves the decomposition for these matrix models
+componentwise in `Langlands.BaseChange.Unitary.SimilitudeIwasawa`.
+
 ## General facts
 
 For a locally compact topological group `G`:

@@ -1,0 +1,5 @@
+# Compact Cartan formula for a local trace density of a limit
+
+`IsCompactCartanLocalTraceCharacter` combines two properties of a function on the group. It represents the traces of tests supported sufficiently near each regular point, and its restriction to the zero group satisfies `IsCompactCartanCharacterFormula` for the specified parameter and positive system.
+
+`IsLimitOfDiscreteSeries.exists_compactCartanLocalTraceCharacter` starts with a connected limit and trace-class slice operators. The full-slice equivalence and `exists_limitLocalRegularTraceDensity` give a local density by applying the right central derivative to the tensor character of the regular seed. The proof chooses the projector using the central characters of the finite factor's shifted weights. The local tensor character agrees near each regular point with a smooth compact test and is invariant under conjugation there. The common compact Cartan calculation `isCompactCartanCharacterFormula_of_tensorGerms` then retains the lowest-weight term in every Weyl summand of the regular numerator.
