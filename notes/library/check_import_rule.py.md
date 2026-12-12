@@ -4,24 +4,23 @@ This page holds the script `check_import_rule.py` as it is, in the code block be
 
 ```python
 #!/usr/bin/env python3
-"""Check the import rule of the Library's roots.
-
-The repository has the Library (`Langlands/`) and copies of outside libraries that stay libraries of their
-own: `Nyll/`, `FontaineWintenberger/`, `StacksCore/`, `StacksFrontier/`, `Hironaka/`, and the dependency
-`WeilConjectures`. A file of the Library reaches a copy only through a bridge: a file in one of the bridge
-directories below, which states and proves, in the Library's notions, what is taken from the copy. The open
-zone of `Nyll/` (`ValuedFieldTheory/Valuation`, `ValuedFieldTheory/LocalField`,
-`ClassFieldTheory/LubinTate/FormalModule`) may be imported anywhere. A copy never imports
-the Library.
-
-usage: python3 check_import_rule.py <root of the repository> [--list]
-exit status 0 when the rule holds, 1 when it does not; --list prints every direct import of a copy."""
+"""Report direct imports, enforce the two bridge rules and check the reverse direction."""
+import argparse
 import os
 import re
 import sys
+from pathlib import Path
 
-root = sys.argv[1]
-show = "--list" in sys.argv[2:]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("root", type=Path)
+parser.add_argument("--list", action="store_true", help="list every direct import of a copy")
+parser.add_argument("--weil-root", type=Path, help="source directory of a separate weil-conjectures package")
+args = parser.parse_args()
+root = args.root
+if not (root / "Langlands").is_dir():
+    parser.error("the repository root must contain Langlands/")
+if args.weil_root and not (args.weil_root / "WeilConjectures").is_dir():
+    parser.error("--weil-root must contain WeilConjectures/")
 
 COPIES = {
     "Nyll": "Nyll",
@@ -36,72 +35,109 @@ OPEN = [
     r"^Nyll\.ValuedFieldTheory\.(Valuation|LocalField)(\.|$)",
     r"^Nyll\.ClassFieldTheory\.LubinTate\.FormalModule(\.|$)",
 ]
-# directories of the Library whose files may import a copy directly
+# Only these two copies require bridges.
 BRIDGES = {
-    "Nyll": ["Langlands/ClassFieldTheory/"],
-    "FontaineWintenberger": ["Langlands/LocalFactor/Ramification/Wintenberger/"],
-    "Stacks": ["Langlands/AlgebraicGeometry/DvrAffineReducedFibre/",
-               "Langlands/CommutativeAlgebra/CompleteLocalNormalizationFinitenessProof.lean",
-               "Langlands/Cohomology/ArtinComparison/ElementaryFibrationProof.lean",
-               "Langlands/AlgebraicGeometry/NormalSurfaceResolutionProof.lean"],
-    "Hironaka": ["Langlands/AlgebraicGeometry/PrincipalizationProof.lean",
-                 "Langlands/AlgebraicGeometry/ResolutionOfSingularitiesProof.lean",
-                 "Langlands/Cohomology/ArtinComparison/HolomorphicStructureCoherence.lean"],
-    "WeilConjectures": [],
+    "Nyll": "Langlands/ClassFieldTheory/",
+    "FontaineWintenberger": "Langlands/LocalFactor/Ramification/Wintenberger/",
 }
 IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)", re.M)
 
 
-def lean_files(top):
-    for d, dirs, names in os.walk(os.path.join(root, top)):
-        dirs[:] = [x for x in dirs if x != ".lake"]
-        for n in names:
-            if n.endswith(".lean"):
-                yield os.path.relpath(os.path.join(d, n), root).replace(os.sep, "/")
+def lean_files(base, top):
+    entry = base / (top + ".lean")
+    if entry.is_file():
+        yield entry
+    for directory, dirs, names in os.walk(base / top):
+        dirs[:] = [d for d in dirs if d != ".lake"]
+        for name in names:
+            if name.endswith(".lean"):
+                yield Path(directory) / name
 
 
-def imports(rel):
-    text = open(os.path.join(root, rel), encoding="utf-8", errors="replace").read()
-    head = text.split("\n/-", 1)[0] if text.lstrip().startswith("import") else text
-    return IMPORT.findall(head) or IMPORT.findall(text[:20000])
+def imports(path):
+    # Only read the module header. Ignore comments, including nested module documentation.
+    depth = 0
+    with path.open(encoding="utf-8-sig") as source:
+        for line in source:
+            if depth or "/-" in line or "--" in line:
+                out = []
+                i = 0
+                while i < len(line):
+                    if line.startswith("/-", i):
+                        depth += 1
+                        out.append(" ")
+                        i += 2
+                    elif depth and line.startswith("-/", i):
+                        depth -= 1
+                        i += 2
+                    elif not depth and line.startswith("--", i):
+                        break
+                    else:
+                        if not depth:
+                            out.append(line[i])
+                        i += 1
+                line = "".join(out)
+            line = line.strip()
+            if not line or line in {"module", "prelude"}:
+                continue
+            match = IMPORT.match(line)
+            if not match:
+                break
+            yield match.group(1)
 
 
-direct = []          # (library file, copy, imported module)
+direct = []
 violations = []
-for rel in lean_files("Langlands"):
-    for m in imports(rel):
-        top = m.split(".")[0]
-        if top not in COPIES:
+for path in lean_files(root, "Langlands"):
+    rel = path.relative_to(root).as_posix()
+    for m in imports(path):
+        copy = COPIES.get(m.split(".")[0])
+        if copy is None:
             continue
-        copy = COPIES[top]
         direct.append((rel, copy, m))
-        if any(re.search(p, m) for p in OPEN):
-            continue
-        if not any(rel.startswith(b) for b in BRIDGES[copy]):
+        if copy in BRIDGES and not rel.startswith(BRIDGES[copy]) and not any(re.search(p, m) for p in OPEN):
             violations.append((rel, copy, m))
+
 back = []
-for top in ("Nyll", "FontaineWintenberger", "StacksCore", "StacksFrontier", "Hironaka"):
-    if not os.path.isdir(os.path.join(root, top)):
+sources = [(root, top) for top in COPIES if top != "WeilConjectures"]
+weil_roots = [root, root / "external" / "weil-conjectures"]
+if args.weil_root:
+    weil_roots.append(args.weil_root)
+seen = set()
+for base in weil_roots:
+    if base.resolve() in seen:
         continue
-    for rel in lean_files(top):
-        for m in imports(rel):
+    if (base / "WeilConjectures").is_dir() or (base / "WeilConjectures.lean").is_file() or (base / "Weil").is_dir():
+        seen.add(base.resolve())
+        sources.extend((base, top) for top in ("WeilConjectures", "Weil"))
+if not seen:
+    print("Reverse imports unchecked for weil-conjectures (supply --weil-root).")
+for base, top in sources:
+    if not (base / top).is_dir() and not (base / (top + ".lean")).is_file():
+        if top != "Weil":
+            print("Reverse imports unchecked for %s (source absent)." % top)
+        continue
+    for path in lean_files(base, top):
+        for m in imports(path):
             if m.split(".")[0] == "Langlands":
-                back.append((rel, m))
+                back.append((path.relative_to(base).as_posix(), m))
 
 by = {}
 for rel, copy, m in direct:
     key = (copy, "/".join(rel.split("/")[:3]))
     by.setdefault(key, set()).add(rel)
 print("Library files that import a copy directly: %d" % len(set(r for r, _, _ in direct)))
+for group in sorted(set(COPIES.values())):
+    print("  %s direct imports: %d" % (group, sum(c == group for _, c, _ in direct)))
 for (copy, d), files in sorted(by.items()):
     print("  %-22s %-50s %d files" % (copy, d, len(files)))
-if show:
+if args.list:
     for rel, copy, m in sorted(direct):
         print("    %s  <-  %s" % (rel, m))
-print("imports outside the bridge directories and the open zone: %d" % len(violations))
+print("restricted imports outside the bridge directories and the open zone: %d" % len(violations))
 for rel, copy, m in sorted(violations):
     print("  %s imports %s" % (rel, m))
-print("files of a copy that import the Library: %d" % len(back))
+print("files of a copy that import the Library: %d" % len({f for f, _ in back}))
 for rel, m in sorted(back)[:40]:
     print("  %s imports %s" % (rel, m))
 sys.exit(1 if violations or back else 0)
