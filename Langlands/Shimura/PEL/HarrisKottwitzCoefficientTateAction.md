@@ -22,3 +22,9 @@ the completed lattice equivalence gives the action on
 of \(g\) after passage from the opposite group. The inverse prime Tate
 action formula identifies this same element in the abelian scheme's
 rational Tate module.
+
+`cmHarrisCoefficientPointKernelSimilitude` treats the case where point pullback
+is the identity on the coefficient section diagram. The limit functor and scalar
+extension preserve the identity, and the intertwining equivalence is surjective.
+Thus the similitude giving inverse Tate monodromy belongs to the kernel of the
+coefficient representation over \(K_\lambda\).

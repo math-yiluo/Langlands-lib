@@ -1,0 +1,7 @@
+# Base change for the étale purity comparison
+
+The restriction of a cohomological correspondence uses the exceptional base change map for the exceptional leg, as in Varshavsky, *Lefschetz–Verdier trace formula and a generalization of a theorem of Fujiwara*, §1.1.9. When the fibre is a point, `pointFibreCounit_eq_upperShriekBaseChange` identifies the point-fibre counit with exceptional base change followed by the identity comparison for exceptional pullback. Both maps transpose the inverse of compact-support base change followed by the pulled-back counit. The proof identifies the inverse of the component with the component of the inverse.
+
+`EtalePurityBaseChangeStatement` expresses the compatibility of the purity comparison in a cartesian square with étale vertical maps, conditional on compatibility of the normalized orientations at the tensor unit. The equality proved by `etalePurity_baseChange_of_unit` expands purity as the inverse right unitor, the tensor product with the orientation, and the exceptional purity tensor map. The projection formula base-change identity moves the tensor map across the exceptional comparison. Naturality of the pullback tensor structure and its right unit law then apply the equality at the unit.
+
+`openPurity_baseChange` gives the base-change equality for the open-immersion comparison. The mate of compact-support base change is ordinary pullback base change through the adjunctions for extension by zero. The proof uses the conjugate isomorphisms from those adjunctions and cancels the comparison with its inverse.

@@ -22,8 +22,10 @@ The proof uses `moduleNormedRing` and `moduleNormedAlgebra` on the ambient
 finite-dimensional algebra with its given module topology. Since `γ t` is in
 `K`, the Cartan fixed-point equation gives `g(t)† = g(t)⁻¹`. The involution is a
 continuous real-linear map, so the inverse curve has derivative `Y†`.
-Differentiating `g(t)⁻¹ g(t) = 1` at `0` gives `Y† + Y = 0`. Therefore
-`Y ∈ R.realKAlgebra`, and `1 ⊗ Y ∈ R.kAlgebra` by base change. Conversely, for
+Differentiating `g(t)⁻¹ g(t) = 1` at `0` gives `Y† + Y = 0`.
+This shows `Y ∈ R.realKAlgebra`, and `1 ⊗ Y ∈ R.kAlgebra` by base change.
+It also gives `isPairTangent_inv`, which identifies the tangent of the inverse
+curve with `-(1 ⊗ Y)`. Conversely, for
 each `Y ∈ R.realKAlgebra`, `isPairTangent_maximalCompactOneParameter` realizes
 `1 ⊗ Y` as the derivative vector of `t ↦ exp (t • Y)` in `K`. These vectors
 span `R.kAlgebra` by `kAlgebra_toSubmodule_eq_span`.

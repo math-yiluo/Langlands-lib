@@ -27,12 +27,14 @@ closed kernel is the inverse image of the ambient adelic order level and is
 also compact and open. These facts give the hypotheses of
 `Langlands.measure_cylinder_mul_prod`. Consequently, with adelic Haar
 measure \(m\), local Haar measures \(\nu_v\), local kernel order levels
-\(J_v\), and open kernel subgroups \(U_v=J_v\) outside a finite set \(S\),
+\(J_v\), and open subsets \(U_v=J_v\) outside a finite set \(S\),
 the corresponding kernel cylinders satisfy
 \[
 m(C_U)\prod_{v\in S}\nu_v(J_v)
   = m(C_J)\prod_{v\in S}\nu_v(U_v).
 \]
+For open subgroups \(U_v\), this gives the same formula on the subgroup
+`finiteLocalCylinderKernelLevel`.
 The finite-coordinate lift comes from the same insertion construction.
 These results derive from the affine point comparison, the order-level
 compactness and the finite-cylinder Haar formula.

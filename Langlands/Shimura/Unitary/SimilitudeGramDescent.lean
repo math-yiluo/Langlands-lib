@@ -105,6 +105,53 @@ structure SimilitudeGramDescent (ξ : Cocycle G (GaloisCocycle.cover k L)) where
 variable [FiniteDimensional k L] [IsGalois k L]
 
 set_option maxHeartbeats 650000 in
+/-- The cocycle equations for the unit and multiplier coordinates descend the
+Gram unit associated to the given primitives. -/
+theorem exists_similitudeGramDescent_of_primitives (ξ : Cocycle G (GaloisCocycle.cover k L))
+    (p : (L ⊗[k] A)ˣ) (a : Lˣ)
+    (hp : ∀ s : L ≃ₐ[k] L, (cocyclePair(ξ,s)).1 = p * (changeUnit s.toAlgHom p)⁻¹)
+    (ha : ∀ s : L ≃ₐ[k] L,
+      (cocyclePair(ξ,s)).2 = a * (Units.map s.toMonoidHom a)⁻¹) :
+    ∃ d : SimilitudeGramDescent b σ ξ, d.primitive = p ∧ d.multiplierPrimitive = a := by
+  let : Module.Finite k A := Module.Finite.of_basis b
+  let c (s : L ≃ₐ[k] L) := cocyclePair(ξ,s)
+  change ∀ s, (c s).1 = _ at hp
+  change ∀ s, (c s).2 = _ at ha
+  let T := p⁻¹ * (σL).units p⁻¹ * scalarUnits a
+  have hfixed (s : L ≃ₐ[k] L) : coefficientConjugate k L A s T.val = T.val := by
+    have hpinv : changeUnit s.toAlgHom p⁻¹ = p⁻¹ * (c s).1 := by
+      rw [_root_.map_inv, hp, ← mul_assoc, inv_mul_cancel, one_mul]
+    have hscale : (c s).1 * (σL).units (c s).1 = scalarUnits (c s).2 :=
+      ((σL).mem_similitudes_iff_units _).mp
+        (affinePointsEquiv b σ (Test(L)) (GaloisCocycle.value ξ s)).prop
+    have hscalar : (c s).2 * Units.map s.toMonoidHom a = a :=
+      eq_mul_inv_iff_mul_eq.mp (ha s)
+    change (changeUnit s.toAlgHom T).val = T.val
+    apply congrArg Units.val
+    calc
+      _ = p⁻¹ * scalarUnits (c s).2 * (σL).units p⁻¹ * scalarUnits (Units.map s.toMonoidHom a) := by
+        change changeUnit s.toAlgHom (p⁻¹ * (σL).units p⁻¹ * scalarUnits a) = _
+        rw [_root_.map_mul, _root_.map_mul, changeUnit_scalar,
+          changeUnit_involution, hpinv, units_mul]
+        simp only [mul_assoc, ← hscale]
+        rfl
+      _ = T := by
+        rw [mul_assoc p⁻¹ (scalarUnits (c s).2), (scalarUnits_commute _ _).eq]
+        simp only [T, mul_assoc]
+        rw [← (scalarUnits (R := L) (A := L ⊗[k] A)).map_mul, hscalar]
+  obtain ⟨g, hg⟩ := UnitaryAlgebra.exists_unit_of_fixed T hfixed
+  have hsym : σ (g : A) = g := by
+    apply Algebra.TensorProduct.includeRight_injective (A := L) (algebraMap k L).injective
+    change (1 : L) ⊗ₜ[k] σ g = (1 : L) ⊗ₜ[k] (g : A)
+    rw [← baseChange_tmul, hg]
+    change ((σL).units T).val = T.val
+    apply congrArg Units.val
+    rw [show (σL).units T = scalarUnits a * (p⁻¹ * (σL).units p⁻¹) by
+      simp only [T, units_mul, units_units, units_scalarUnits]]
+    exact (scalarUnits_commute _ _).eq
+  exact ⟨⟨p, a, g, hsym, hp, ha, hg⟩, rfl, rfl⟩
+
+set_option maxHeartbeats 650000 in
 /-- Hilbert 90 for the ambient algebra units and for the multiplier gives a
 Galois-invariant symmetric Gram unit. -/
 theorem exists_similitudeGramDescent [Infinite k] (ξ : Cocycle G (GaloisCocycle.cover k L)) :
@@ -131,39 +178,76 @@ theorem exists_similitudeGramDescent [Infinite k] (ξ : Cocycle G (GaloisCocycle
     eq_mul_inv_of_mul_eq (hp₀ ⟨s, Subgroup.mem_top s⟩)
   have ha (s : L ≃ₐ[k] L) : (c s).2 = a * (Units.map s.toMonoidHom a)⁻¹ :=
     eq_mul_inv_of_mul_eq (ha₀ ⟨s, Subgroup.mem_top s⟩)
-  let T := p⁻¹ * (σL).units p⁻¹ * scalarUnits a
-  have hfixed (s : L ≃ₐ[k] L) : coefficientConjugate k L A s T.val = T.val := by
-    have hpinv : changeUnit s.toAlgHom p⁻¹ = p⁻¹ * (c s).1 := by
-      rw [_root_.map_inv, hp, ← mul_assoc, inv_mul_cancel, one_mul]
-    have hscale : (c s).1 * (σL).units (c s).1 = scalarUnits (c s).2 :=
-      ((σL).mem_similitudes_iff_units _).mp
-        (affinePointsEquiv b σ (Test(L)) (GaloisCocycle.value ξ s)).prop
-    have hscalar : (c s).2 * Units.map s.toMonoidHom a = a :=
-      ha₀ ⟨s, Subgroup.mem_top s⟩
-    change (changeUnit s.toAlgHom T).val = T.val
-    apply congrArg Units.val
+  obtain ⟨d, _, _⟩ := exists_similitudeGramDescent_of_primitives b σ ξ p a hp ha
+  exact ⟨d⟩
+
+set_option maxHeartbeats 650000 in
+/-- A factorization of the descended Gram unit over the base field gives a
+similitude primitive on the original finite Galois cover. -/
+theorem SimilitudeGramDescent.isTrivial_of_gram_factor
+    {ξ : Cocycle G (GaloisCocycle.cover k L)} (d : SimilitudeGramDescent b σ ξ)
+    (x : Aˣ) (c : kˣ) (hx : d.gram = x * σ.units x * scalarUnits c) :
+    ξ.IsTrivial := by
+  let j := Units.map (Algebra.TensorProduct.includeRight : A →ₐ[k] L ⊗[k] A).toMonoidHom
+  let i := Units.map (algebraMap k L).toMonoidHom
+  have hj (z : Aˣ) : j (σ.units z) = (σL).units (j z) :=
+    Units.ext (σ.baseChange_tmul L 1 z.val).symm
+  have hc : j (scalarUnits c) = scalarUnits (i c) := by
+    apply Units.ext
+    change (Algebra.TensorProduct.includeRight : A →ₐ[k] L ⊗[k] A)
+        (algebraMap k A (c : k)) = algebraMap L (L ⊗[k] A) (algebraMap k L c)
+    rw [AlgHom.commutes, IsScalarTower.algebraMap_apply k L]
+  have hg : j d.gram = (d.primitive)⁻¹ * (σL).units (d.primitive)⁻¹ *
+      scalarUnits d.multiplierPrimitive := Units.ext d.tensor_gram
+  let y := d.primitive * j x
+  let a := d.multiplierPrimitive * (i c)⁻¹
+  have hy : y * (σL).units y = scalarUnits a := by
+    have h := congrArg j hx
+    rw [_root_.map_mul, _root_.map_mul, hj, hc] at h
+    have h' := (eq_mul_inv_iff_mul_eq.mpr h.symm :
+      j x * (σL).units (j x) = j d.gram * (scalarUnits (i c))⁻¹)
     calc
-      _ = p⁻¹ * scalarUnits (c s).2 * (σL).units p⁻¹ * scalarUnits (Units.map s.toMonoidHom a) := by
-        change changeUnit s.toAlgHom (p⁻¹ * (σL).units p⁻¹ * scalarUnits a) = _
-        rw [_root_.map_mul, _root_.map_mul, changeUnit_scalar,
-          changeUnit_involution, hpinv, units_mul]
-        simp only [mul_assoc, ← hscale]
-        rfl
-      _ = T := by
-        rw [mul_assoc p⁻¹ (scalarUnits (c s).2), (scalarUnits_commute _ _).eq]
-        simp only [T, mul_assoc]
-        rw [← (scalarUnits (R := L) (A := L ⊗[k] A)).map_mul, hscalar]
-  obtain ⟨g, hg⟩ := UnitaryAlgebra.exists_unit_of_fixed T hfixed
-  have hsym : σ (g : A) = g := by
-    apply Algebra.TensorProduct.includeRight_injective (A := L) (algebraMap k L).injective
-    change (1 : L) ⊗ₜ[k] σ g = (1 : L) ⊗ₜ[k] (g : A)
-    rw [← baseChange_tmul, hg]
-    change ((σL).units T).val = T.val
-    apply congrArg Units.val
-    rw [show (σL).units T = scalarUnits a * (p⁻¹ * (σL).units p⁻¹) by
-      simp only [T, units_mul, units_units, units_scalarUnits]]
-    exact (scalarUnits_commute _ _).eq
-  exact ⟨⟨p, a, g, hsym, hp, ha, hg⟩⟩
+      _ = d.primitive * (j x * (σL).units (j x)) * (σL).units d.primitive := by
+        simp only [y, units_mul, mul_assoc]
+      _ = scalarUnits a := by
+        rw [h', hg, ← _root_.map_inv, mul_assoc (d.primitive⁻¹ * (σL).units d.primitive⁻¹),
+          ← (scalarUnits (A := L ⊗[k] A)).map_mul]
+        simp only [mul_assoc, units_inv]
+        rw [(scalarUnits_commute a ((σL).units d.primitive)).eq]
+        group
+  let z : (σL).similitudes := ⟨(y, a), ((σL).mem_similitudes_iff_units _).mpr hy⟩
+  let f := (affinePointsEquiv b σ (Test(L))).symm z
+  have hf : pointInProduct b σ L f = (y, a) :=
+    congrArg Subtype.val ((affinePointsEquiv b σ (Test(L))).apply_symm_apply z)
+  refine (GaloisCocycle.isTrivial_iff ξ).mpr ⟨f, fun s => ?_⟩
+  apply ((Subtype.val_injective.comp (affinePointsEquiv b σ (Test(L))).injective) :
+    Function.Injective (pointInProduct b σ L))
+  have hs : pointInProduct b σ L (GaloisPoint.conjugate k L G s f) =
+      changePair s.toAlgHom (pointInProduct b σ L f) := pointInProduct_naturality b σ s.toAlgHom f
+  have hjx : changeUnit s.toAlgHom (j x) = j x := by
+    apply Units.ext
+    change changeCoefficients s.toAlgHom ((1 : L) ⊗ₜ[k] (x : A)) = _
+    rw [changeCoefficients_tmul, _root_.map_one]
+    rfl
+  have hci : Units.map s.toMonoidHom (i c) = i c := Units.ext (s.commutes (c : k))
+  change (pointInProduct b σ L) (GaloisCocycle.value ξ s) =
+    (pointInProduct b σ L) (f * (GaloisPoint.conjugate k L G s f)⁻¹)
+  rw [_root_.map_mul, _root_.map_inv, hs, hf]
+  apply Prod.ext
+  · change (cocyclePair(ξ,s)).1 = y * (changeUnit s.toAlgHom y)⁻¹
+    rw [d.unit_coboundary, show changeUnit s.toAlgHom y =
+      changeUnit s.toAlgHom d.primitive * j x by
+        dsimp only [y]
+        rw [_root_.map_mul, hjx]]
+    dsimp only [y]
+    group
+  · change (cocyclePair(ξ,s)).2 = a * (Units.map s.toMonoidHom a)⁻¹
+    rw [d.multiplier_coboundary, show Units.map s.toMonoidHom a =
+      Units.map s.toMonoidHom d.multiplierPrimitive * (i c)⁻¹ by
+      dsimp only [a]
+      rw [_root_.map_mul, _root_.map_inv, hci]]
+    dsimp only [a]
+    group
 
 section Local
 

@@ -3,6 +3,9 @@
 `realCoordinateInclusion` embeds the real coordinate space into its complex
 coordinate space as a continuous real-linear map. Its image is the real slice.
 
+`eqOn_of_realCoordinateInclusion` gives uniqueness for analytic functions
+agreeing on the real slice of a preconnected open domain that meets the slice.
+
 `exists_holomorphicSystemSolution_of_real` extends a real solution of a
 first-order homogeneous linear system on the real slice of a convex open
 complex domain. The domain contains a real point and the coefficients are

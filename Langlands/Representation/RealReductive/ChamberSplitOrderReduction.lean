@@ -161,11 +161,12 @@ end Lift
 
 /-- Sufficiently high homogeneous split operators reduce to smaller split order on the
 compact translate evaluation. -/
-theorem exists_chamberSplitLift_mem_evaluationFiltration [Fintype I] [FiniteDimensional ℂ W]
-    (hP : P.IsMinimal)
-    (hR : R.IsInnerType) (hz : IsEnvelopingCenterFiniteFunction R f) :
+theorem exists_chamberSplitLift_mem_evaluationFiltration_on [Fintype I] [FiniteDimensional ℂ W]
+    {V : Set (P.simpleRestrictedRoots → ℂ)} (hV : V ⊆ P.radialRootRegularDomain)
+    (hP : P.IsMinimal) (hR : R.IsInnerType) (hz : IsEnvelopingCenterFiniteFunction R f) :
     ∃ N : ℕ, ∀ {d : ℕ} {p : MvPolynomial I ℂ}, N ≤ d → p.IsHomogeneous (d + 1) →
-      P.chamberRadialEvaluation hf (fun _ : Ω => lift p) ∈ P.chamberSplitEvaluationFiltration hf d := by
+      P.chamberRadialEvaluation hf (fun _ : Ω => lift p) ∈
+        P.chamberSplitEvaluationFiltrationOn hf V d := by
   classical
   let A := P.chamberGradingData hP
   let l := (Finset.univ : Finset A.ι).toList
@@ -220,14 +221,21 @@ theorem exists_chamberSplitLift_mem_evaluationFiltration [Fintype I] [FiniteDime
     intro w
     rw [P.chamberRadialEvaluation_apply hf, show D Y (B w) = 0 from hA w]
     rfl
-  have hred := P.constant_sub_chamberSplitLift_radialPrincipalSymbol_mem b hP A.basis hl hall
+  have hred := P.constant_sub_chamberSplitLift_radialPrincipalSymbol_mem_on b hV hP A.basis hl hall
     (Submodule.sum_mem _ fun i _ => hY i : Y ∈ F (d + 1))
   change (fun _ : Ω => Y - lift (σ (d + 1) Y)) ∈ _ at hred
   rw [hSY] at hred
-  have hev := P.chamberRadialEvaluation_mem_filtration hf hred
+  have hev := P.chamberRadialEvaluation_mem_filtration_on hf hred
   change P.chamberRadialEvaluation hf ((fun _ : Ω => Y) - (fun _ : Ω => lift p)) ∈ _ at hev
   rw [map_sub, hzero, zero_sub] at hev
-  exact (P.chamberSplitEvaluationFiltration hf d).neg_mem_iff.mp hev
+  exact (P.chamberSplitEvaluationFiltrationOn hf V d).neg_mem_iff.mp hev
+
+theorem exists_chamberSplitLift_mem_evaluationFiltration [Fintype I] [FiniteDimensional ℂ W]
+    (hP : P.IsMinimal) (hR : R.IsInnerType) (hz : IsEnvelopingCenterFiniteFunction R f) :
+    ∃ N : ℕ, ∀ {d : ℕ} {p : MvPolynomial I ℂ}, N ≤ d → p.IsHomogeneous (d + 1) →
+      P.chamberRadialEvaluation hf (fun _ : Ω => lift p) ∈ P.chamberSplitEvaluationFiltration hf d :=
+  P.exists_chamberSplitLift_mem_evaluationFiltration_on hf b
+    P.unitPolydisc_subset_radialRootRegularDomain hP hR hz
 
 end ParabolicPair
 end Langlands.RealReductive

@@ -159,4 +159,38 @@ def cmHarrisCoefficientPointTateIntertwiner :
       (hμfin := (X).property.muFinite) (hμet := (X).property.muEtale)
       p (repr).2.val gamma i.1 i.2.property.1 x
 
+private theorem linearEquiv_eq_one_of_intertwines_id {L V W : Type} [Field L]
+    [AddCommGroup V] [Module L V] [AddCommGroup W] [Module L W]
+    (e : V ≃ₗ[L] W) {T : Module.End L V} {a : W ≃ₗ[L] W}
+    (hT : T = LinearMap.id) (h : e.toLinearMap ∘ₗ T = a.toLinearMap ∘ₗ e.toLinearMap) :
+    a = 1 := by
+  subst T
+  apply LinearEquiv.ext
+  intro y
+  obtain ⟨x, rfl⟩ := e.surjective y
+  exact (DFunLike.congr_fun h x).symm
+
+set_option maxHeartbeats 8000000 in
+/-- Trivial point pullback on the coefficient section diagram puts the inverse
+Tate monodromy similitude in the kernel of the local coefficient representation. -/
+def cmHarrisCoefficientPointKernelSimilitude
+    (htrivial : pointSectionsPullback (system) s σ.hom hσ = 𝟙 _) :
+    letI := auxiliaryStarRing D C
+    {a : (coeffAction).ker //
+      ∀ x : FiniteCompletion ℚ p ⊗[ℚ] A,
+        (TateAction) gamma⁻¹ ((coordinateEquiv) x) =
+          (coordinateEquiv) (x * (a.val.val.1 : _))} := by
+  let := auxiliaryStarRing D C
+  let i := cmHarrisCoefficientPointTateIntertwiner D C preservation composition unitCoherence
+    associativity comparison symmetry stability square universality dualityNaturality
+    polarizationStability compatibility h htor q U ρ p existence geometry hRigid s hs σ hσ lam
+  refine ⟨⟨i.1, ?_⟩, i.2.property.2⟩
+  change (coeffAction) i.1 = 1
+  have hoperator :
+      (limMap (pointSectionsPullback (system) s σ.hom hσ)).hom.baseChange Klam = LinearMap.id := by
+    have hid : limMap (𝟙 (sectionsAt)) = 𝟙 (limit (sectionsAt)) :=
+      (lim : (ℕᵒᵖ ⥤ ModuleCat Rcoeff) ⥤ _).map_id (sectionsAt)
+    rw [htrivial, hid, ModuleCat.hom_id, LinearMap.baseChange_id]
+  exact linearEquiv_eq_one_of_intertwines_id i.2.val hoperator i.2.property.1
+
 end Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel

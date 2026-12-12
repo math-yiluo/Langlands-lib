@@ -40,3 +40,7 @@ odd endpoint cancellation.
 The root power character and the real rank-one calculation arise from
 [Kazhdan and Patterson, *Metaplectic forms*](https://www.numdam.org/item/PMIHES_1984__59__35_0/),
 §I.6 and §II.1.
+
+`kpRealLinearCorootCovariance` gives the negative unit coroot scalar for
+both real Tate parities in degree one, using the root power lift and the
+unit norm of the sign idele.

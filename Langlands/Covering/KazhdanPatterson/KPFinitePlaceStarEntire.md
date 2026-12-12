@@ -1,0 +1,5 @@
+# Entire regularization of finite-place star sections
+
+The scalar Laurent continuation of Kazhdan–Patterson, *Metaplectic Forms*, Proposition I.2.3(b), applies to smooth sections at any finite place. For a star section, each factor multiplying the integral is the reciprocal finite Tate factor of the corresponding root-power Hecke character at the twisted parameter.
+
+The local cover equivalence transports the inducing subgroup and its character to a local principal series. The local half-modulus comparison then realizes the input function as a principal series scalar value. Restriction to the torus center agrees with the power-center character, and the unramified height twist preserves this comparison. Evaluation on the power coroot identifies the twisted root character with the finite component of the Hecke character times its norm twist. The strict chamber inequalities bound the uniformizer values in norm by one. The scalar continuation then supplies the entire function, and the finite Tate identity replaces each regularizing factor with \(1-\operatorname{coeff}_v(\chi,n(\nu_i-\nu_j))\).

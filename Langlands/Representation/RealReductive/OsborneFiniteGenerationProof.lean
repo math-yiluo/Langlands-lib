@@ -217,20 +217,18 @@ noncomputable def nilradicalActionSpan (P : ParabolicPair R)
   lieActionSpan (π.comp P.complexNilradical.incl)
 
 set_option maxHeartbeats 600000 in
-/-- A finite-dimensional generating subspace stable under `𝔨_ℂ` and `Z(𝔤_ℂ)` gives finite
-generation over `U(𝔫_ℂ)` for a minimal parabolic pair. -/
-theorem finite_nilradicalEnveloping_of_stable_generators (P : ParabolicPair R) (hP : P.IsMinimal)
+/-- The degree filtration from finite-dimensional stable vectors is eventually generated
+from each preceding piece by the minimal nilradical. -/
+theorem exists_moduleFiltration_succ_le_of_stable_submodule (P : ParabolicPair R) (hP : P.IsMinimal)
     {V : Type w} [AddCommGroup V] [Module ℂ V]
     (π : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V) (W : Submodule ℂ V)
     [FiniteDimensional ℂ W]
     (hZW : ∀ z ∈ R.envelopingCenter, ∀ w ∈ W,
       UniversalEnvelopingAlgebra.lift ℂ π z w ∈ W)
-    (hKW : ∀ x ∈ R.kAlgebra, ∀ w ∈ W, π x w ∈ W)
-    (hgen : letI : Module 𝔘 V := Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ π).toRingHom
-      Submodule.span 𝔘 (W : Set V) = ⊤) :
-    letI : Module (UniversalEnvelopingAlgebra ℂ P.complexNilradical) V :=
-      Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ (π.comp P.complexNilradical.incl)).toRingHom
-    Module.Finite (UniversalEnvelopingAlgebra ℂ P.complexNilradical) V := by
+    (hKW : ∀ x ∈ R.kAlgebra, ∀ w ∈ W, π x w ∈ W) :
+    let F := moduleFiltration R.complexLieAlgebra (UniversalEnvelopingAlgebra.lift ℂ π) W
+    ∃ d, ∀ m, d ≤ m → F (m + 1) ≤ F m ⊔
+      Submodule.span ℂ {v | ∃ y ∈ P.complexNilradical, ∃ u ∈ F m, v = π y u} := by
   classical
   obtain ⟨N, Y, s, hY⟩ := InfinitesimalBound.IsAdapted.exists (R := R)
   let ρ := UniversalEnvelopingAlgebra.lift ℂ π
@@ -325,9 +323,27 @@ theorem finite_nilradicalEnveloping_of_stable_generators (P : ParabolicPair R) (
           (c i) * f ^ (i : ℕ)) = 0 := hrel
     rw [← heq, hrel', map_zero, map_zero]
   have : FiniteDimensional ℂ Q := finiteDimensional_of_isIntegral_lsmul hint
-  obtain ⟨d, hd⟩ := exists_moduleFiltration_succ_le ρ W 𝔫
-    (NS.mkQ.restrictScalars ℂ) fun g hg => (Submodule.Quotient.mk_eq_zero NS).mp hg
-  exact finite_of_moduleFiltration_succ_le W π P.complexNilradical hgen hd
+  simpa only [ρ, 𝔫, UniversalEnvelopingAlgebra.lift_ι_apply, LieSubalgebra.mem_toSubmodule] using
+    exists_moduleFiltration_succ_le ρ W 𝔫 (NS.mkQ.restrictScalars ℂ)
+      (fun g hg => (Submodule.Quotient.mk_eq_zero NS).mp hg)
+
+/-- A finite-dimensional generating subspace stable under `𝔨_ℂ` and `Z(𝔤_ℂ)` gives finite
+generation over `U(𝔫_ℂ)` for a minimal parabolic pair. -/
+theorem finite_nilradicalEnveloping_of_stable_generators (P : ParabolicPair R) (hP : P.IsMinimal)
+    {V : Type w} [AddCommGroup V] [Module ℂ V]
+    (π : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ V) (W : Submodule ℂ V)
+    [FiniteDimensional ℂ W]
+    (hZW : ∀ z ∈ R.envelopingCenter, ∀ w ∈ W,
+      UniversalEnvelopingAlgebra.lift ℂ π z w ∈ W)
+    (hKW : ∀ x ∈ R.kAlgebra, ∀ w ∈ W, π x w ∈ W)
+    (hgen : letI : Module 𝔘 V := Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ π).toRingHom
+      Submodule.span 𝔘 (W : Set V) = ⊤) :
+    letI : Module (UniversalEnvelopingAlgebra ℂ P.complexNilradical) V :=
+      Module.compHom V (UniversalEnvelopingAlgebra.lift ℂ (π.comp P.complexNilradical.incl)).toRingHom
+    Module.Finite (UniversalEnvelopingAlgebra ℂ P.complexNilradical) V := by
+  obtain ⟨d, hd⟩ := P.exists_moduleFiltration_succ_le_of_stable_submodule hP π W hZW hKW
+  refine finite_of_moduleFiltration_succ_le W π P.complexNilradical (d := d) hgen ?_
+  simpa only [UniversalEnvelopingAlgebra.lift_ι_apply, LieSubalgebra.mem_toSubmodule] using hd
 
 /-- The minimal nilradical coinvariant space of a Lie algebra module with stable
 finite-dimensional generators is finite-dimensional. -/

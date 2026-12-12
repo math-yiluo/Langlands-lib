@@ -19,10 +19,14 @@ by \(\eta(x)\) and
 are the exponent and parity of the real component of the Hecke character
 for the pulled-back root.
 
-The proof curries the joint jet and applies `kpRealCotangentJetNormalization`.
-The covered coroot law supplies the odd endpoint cancellation and the positive
-coroot weight in the cotangent chart. The quarter-turn comparison then
-recovers the specified lift \(b_1\). Length-additive composition identifies
-the iterated integral with the integral for \(\tau s\). This implements
+`kpRealCoveredCotangentStep` constructs the continuous lifted rotation
+with \(k(0)=1\) and \(k(x+y)=k(x)k(y)\). The covered coroot law supplies
+the degree-one half-turn scalar and the positive coroot weight in the cotangent
+chart. The quarter-turn comparison recovers the specified lift \(b_1\).
+Length-additive composition then gives the integral for \(\tau s\) as the
+cotangent-weighted integral of angular evaluations of the shorter integral.
+
+The jet proof curries the joint jet and applies `kpRealCotangentJetNormalization`
+using that comparison and the odd endpoint cancellation from the half-turn law. This implements
 the simple-reflection reduction in Proposition I.6.1 of Kazhdan and Patterson,
 *Metaplectic forms* (1984), p. 102, on jets in the right variable.

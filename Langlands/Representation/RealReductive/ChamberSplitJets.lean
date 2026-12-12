@@ -101,8 +101,8 @@ private theorem splitWordPolynomial_isHomogeneous (t : List P.splitPart) :
 
 local notation "Idx[" N "]" => BoundedSplitMonomial I N × J
 
-private def splitJetCombination (N : ℕ) :
-    (Idx[N] → P.chamberRadialCoefficients.toSubmodule) →ₗ[ℂ] Ω → ℂ where
+private def splitJetCombination (V : Set (P.simpleRestrictedRoots → ℂ)) (N : ℕ) :
+    (Idx[N] → (P.chamberRadialCoefficientsOn V).toSubmodule) →ₗ[ℂ] Ω → ℂ where
   toFun k H := ∑ m, (k m : Ω → ℂ) H * jet m.1.1 (c m.2) H.1
   map_add' k l := by
     funext H
@@ -115,12 +115,12 @@ private def splitJetCombination (N : ℕ) :
         jet m.1.1 (c m.2) H.1) = q * ∑ m : Idx[N], _
     simp only [mul_assoc, Finset.mul_sum]
 
-private theorem smul_chamberSplitJet_mem_range {N : ℕ}
-    (m : Idx[N]) (k : P.chamberRadialCoefficients.toSubmodule) :
+private theorem smul_chamberSplitJet_mem_range {V : Set (P.simpleRestrictedRoots → ℂ)} {N : ℕ}
+    (m : Idx[N]) (k : (P.chamberRadialCoefficientsOn V).toSubmodule) :
     (fun H : Ω => (k : Ω → ℂ) H * jet m.1.1 (c m.2) H.1) ∈
-      (P.splitJetCombination (f := f) hf b c N).range := by
+      (P.splitJetCombination (f := f) hf b c V N).range := by
   classical
-  let d : Idx[N] → P.chamberRadialCoefficients.toSubmodule := Pi.single m k
+  let d : Idx[N] → (P.chamberRadialCoefficientsOn V).toSubmodule := Pi.single m k
   refine ⟨d, ?_⟩
   funext H
   change (∑ n : Idx[N], (d n : Ω → ℂ) H * jet n.1.1 (c n.2) H.1) = _
@@ -133,15 +133,16 @@ private theorem smul_chamberSplitJet_mem_range {N : ℕ}
   · simp
 
 /-- Evaluations of bounded split order are linear combinations of the bounded jet
-coordinates with holomorphic chamber coefficients. -/
-theorem exists_eq_sum_chamberSplitJets {N : ℕ} {F : Ω → W →ₗ[ℂ] ℂ}
-    (hF : F ∈ P.chamberSplitEvaluationFiltration (f := f) hf N) (w : W) :
-    ∃ k : Idx[N] → P.chamberRadialCoefficients.toSubmodule, ∀ H : Ω,
+coordinates with the same coefficient domain. -/
+theorem exists_eq_sum_chamberSplitJets_on {V : Set (P.simpleRestrictedRoots → ℂ)}
+    {N : ℕ} {F : Ω → W →ₗ[ℂ] ℂ}
+    (hF : F ∈ P.chamberSplitEvaluationFiltrationOn (f := f) hf V N) (w : W) :
+    ∃ k : Idx[N] → (P.chamberRadialCoefficientsOn V).toSubmodule, ∀ H : Ω,
       F H w = ∑ m : Idx[N], (k m : Ω → ℂ) H * jet m.1.1 (c m.2) H.1 := by
   classical
   let ev : (Ω → W →ₗ[ℂ] ℂ) →ₗ[ℂ] Ω → ℂ :=
     LinearMap.pi fun H => (LinearMap.applyₗ w).comp (LinearMap.proj H)
-  let C := P.splitJetCombination (f := f) hf b c N
+  let C := P.splitJetCombination (f := f) hf b c V N
   have hspan : F ∈ C.range.comap ev := by
     refine (Submodule.span_le.mpr ?_) hF
     rintro _ ⟨k, t, A, ht, rfl⟩
@@ -149,8 +150,8 @@ theorem exists_eq_sum_chamberSplitJets {N : ℕ} {F : Ω → W →ₗ[ℂ] ℂ}
     have hdegree (a : I →₀ ℕ) (ha : a ∈ p.support) : a.degree ≤ N := by
       have h := (P.splitWordPolynomial_isHomogeneous b t).degree_eq_sum_deg_support ha
       simpa only [Finsupp.degree_apply, ← h] using ht
-    let q (a : I →₀ ℕ) (j : J) : P.chamberRadialCoefficients.toSubmodule :=
-      (p.coeff a * c.repr (A w) j) • (k : P.chamberRadialCoefficients.toSubmodule)
+    let q (a : I →₀ ℕ) (j : J) : (P.chamberRadialCoefficientsOn V).toSubmodule :=
+      (p.coeff a * c.repr (A w) j) • (k : (P.chamberRadialCoefficientsOn V).toSubmodule)
     have hsum : (∑ a ∈ p.support, ∑ j : J, fun H : Ω =>
         (q a j : Ω → ℂ) H * jet a (c j) H.1) ∈ C.range :=
       Submodule.sum_mem _ fun a ha => Submodule.sum_mem _ fun j _ =>
@@ -184,19 +185,27 @@ theorem exists_eq_sum_chamberSplitJets {N : ℕ} {F : Ω → W →ₗ[ℂ] ℂ}
   obtain ⟨k, hk⟩ := hspan
   exact ⟨k, fun H => (congrFun hk H).symm⟩
 
+theorem exists_eq_sum_chamberSplitJets {N : ℕ} {F : Ω → W →ₗ[ℂ] ℂ}
+    (hF : F ∈ P.chamberSplitEvaluationFiltration (f := f) hf N) (w : W) :
+    ∃ k : Idx[N] → P.chamberRadialCoefficients.toSubmodule, ∀ H : Ω,
+      F H w = ∑ m : Idx[N], (k m : Ω → ℂ) H * jet m.1.1 (c m.2) H.1 :=
+  P.exists_eq_sum_chamberSplitJets_on (f := f) hf b c hF w
+
 /-- For a centre-finite input, the bounded split jets satisfy a finite first-order
-system whose coefficients extend holomorphically in the simple-root exponentials. -/
-theorem exists_chamberSplitJetSystem (hP : P.IsMinimal)
+system whose coefficients extend holomorphically in the simple-root exponentials
+on the domain of nonvanishing denominators. -/
+theorem exists_chamberSplitJetSystem_on {V : Set (P.simpleRestrictedRoots → ℂ)}
+    (hV : V ⊆ P.radialRootRegularDomain) (hP : P.IsMinimal)
     (hR : R.IsInnerType) (hz : IsEnvelopingCenterFiniteFunction R f) :
-    ∃ N : ℕ, ∃ M : I → Idx[N] → Idx[N] → P.chamberRadialCoefficients,
+    ∃ N : ℕ, ∃ M : I → Idx[N] → Idx[N] → P.chamberRadialCoefficientsOn V,
       ∀ (i : I) (m : Idx[N]) (H : Ω),
         HasDerivAt (fun s : ℝ => jet m.1.1 (c m.2) (H.1 + s • b i))
           (∑ n : Idx[N], (M i m n : Ω → ℂ) H * jet n.1.1 (c n.2) H.1) 0 := by
   classical
   let : FiniteDimensional ℂ W := c.finiteDimensional_of_finite
-  obtain ⟨N, hN⟩ := P.exists_chamberSplitLift_mem_evaluationFiltration hf b hP hR hz
+  obtain ⟨N, hN⟩ := P.exists_chamberSplitLift_mem_evaluationFiltration_on hf b hV hP hR hz
   have hm (i : I) (m : Idx[N]) :
-      ∃ k : Idx[N] → P.chamberRadialCoefficients.toSubmodule, ∀ H : Ω,
+      ∃ k : Idx[N] → (P.chamberRadialCoefficientsOn V).toSubmodule, ∀ H : Ω,
         jet (Finsupp.single i 1 + m.1.1) (c m.2) H.1 =
           ∑ n : Idx[N], (k n : Ω → ℂ) H * jet n.1.1 (c n.2) H.1 := by
     let a := Finsupp.single i 1 + m.1.1
@@ -207,7 +216,7 @@ theorem exists_chamberSplitJetSystem (hP : P.IsMinimal)
       omega
     by_cases h : a.degree ≤ N
     · let n : Idx[N] := (⟨a, h⟩, m.2)
-      let one : P.chamberRadialCoefficients := 1
+      let one : P.chamberRadialCoefficientsOn V := 1
       obtain ⟨k, hk⟩ := P.smul_chamberSplitJet_mem_range (f := f) hf b c n one
       refine ⟨k, fun H => ?_⟩
       have hkH := (congrFun hk H).symm
@@ -215,12 +224,20 @@ theorem exists_chamberSplitJetSystem (hP : P.IsMinimal)
       rw [one_mul] at hkH
       exact hkH
     · have hlast : a.degree = N + 1 := by omega
-      exact P.exists_eq_sum_chamberSplitJets (f := f) hf b c
+      exact P.exists_eq_sum_chamberSplitJets_on (f := f) hf b c
         (hN le_rfl (isHomogeneous_monomial (1 : ℂ) hlast)) (c m.2)
   choose M hM using hm
   refine ⟨N, M, fun i m H => ?_⟩
   rw [← hM i m H]
   exact P.hasDerivAt_chamberSplitJet (f := f) hf b i m.1.1 (c m.2) H.1
+
+theorem exists_chamberSplitJetSystem (hP : P.IsMinimal)
+    (hR : R.IsInnerType) (hz : IsEnvelopingCenterFiniteFunction R f) :
+    ∃ N : ℕ, ∃ M : I → Idx[N] → Idx[N] → P.chamberRadialCoefficients,
+      ∀ (i : I) (m : Idx[N]) (H : Ω),
+        HasDerivAt (fun s : ℝ => jet m.1.1 (c m.2) (H.1 + s • b i))
+          (∑ n : Idx[N], (M i m n : Ω → ℂ) H * jet n.1.1 (c n.2) H.1) 0 :=
+  P.exists_chamberSplitJetSystem_on hf b c P.unitPolydisc_subset_radialRootRegularDomain hP hR hz
 
 end ParabolicPair
 end Langlands.RealReductive

@@ -95,4 +95,69 @@ theorem tensorLift_kill_of_envelopingAnnihilator_le (dM : L →ₗ⁅ℂ⁆ Modu
   rw [tensorBasisCoord_map, map_zero, Finsupp.zero_apply]
   exact LinearMap.congr_fun (RingHom.mem_ker.mp (hker (hm i))) v
 
+private theorem tensorEvaluation_map_lmul (d : L →ₗ⁅ℂ⁆ Module.End ℂ M)
+    (m : M) (a : U) (t : U ⊗[ℂ] F) :
+    TensorProduct.map (envelopingEvaluation d m) LinearMap.id
+        (TensorProduct.map (Algebra.lmul ℂ U a) LinearMap.id t) =
+      TensorProduct.map (lift ℂ d a) LinearMap.id
+        (TensorProduct.map (envelopingEvaluation d m) LinearMap.id t) := by
+  have h : (envelopingEvaluation d m).comp (Algebra.lmul ℂ U a) =
+      (lift ℂ d a).comp (envelopingEvaluation d m) := by
+    ext u
+    change lift ℂ d (a * u) m = lift ℂ d a (lift ℂ d u m)
+    rw [map_mul, Module.End.mul_apply]
+  rw [TensorProduct.map_map, TensorProduct.map_map, LinearMap.id_comp, h]
+
+private theorem tensorEvaluation_sum_mul (d : L →ₗ⁅ℂ⁆ Module.End ℂ M)
+    (dF : L →ₗ⁅ℂ⁆ Module.End ℂ F) {I : Type*} (s : Finset I) (a u : I → U)
+    (m : M) (f : F) :
+    TensorProduct.map (envelopingEvaluation d m) LinearMap.id
+        (∑ i ∈ s, TensorProduct.map (Algebra.lmul ℂ U (a i)) LinearMap.id
+          (lift ℂ (tensorLieAction leftRegularLieAction dF) (u i) (1 ⊗ₜ[ℂ] f))) =
+      (∑ i ∈ s, TensorProduct.map (lift ℂ d (a i)) LinearMap.id *
+        lift ℂ (tensorLieAction d dF) (u i) : Module.End ℂ (M ⊗[ℂ] F)) (m ⊗ₜ[ℂ] f) := by
+  simp only [map_sum, LinearMap.sum_apply, tensorEvaluation_map_lmul,
+    tensorEvaluation_lift, Module.End.mul_apply]
+
+/-- A polynomial expression in actions on the first factor and diagonal actions
+that vanishes on a jointly faithful family vanishes on every first factor. -/
+theorem tensorLift_sum_mul_eq_zero_of_faithful_family
+    {J : Type*} {M' : J → Type*} [∀ j, AddCommGroup (M' j)] [∀ j, Module ℂ (M' j)]
+    (dM : ∀ j, L →ₗ⁅ℂ⁆ Module.End ℂ (M' j))
+    (hfaith : ∀ a : U, (∀ j, lift ℂ (dM j) a = 0) → a = 0)
+    (dV : L →ₗ⁅ℂ⁆ Module.End ℂ V) (dF : L →ₗ⁅ℂ⁆ Module.End ℂ F)
+    {I : Type*} (s : Finset I) (a u : I → U)
+    (hkill : ∀ j, ∑ i ∈ s,
+      TensorProduct.map (lift ℂ (dM j) (a i)) LinearMap.id *
+        lift ℂ (tensorLieAction (dM j) dF) (u i) = 0) :
+    ∑ i ∈ s, TensorProduct.map (lift ℂ dV (a i)) LinearMap.id *
+      lift ℂ (tensorLieAction dV dF) (u i) = 0 := by
+  classical
+  let b := Module.Free.chooseBasis ℂ F
+  apply TensorProduct.ext'
+  intro v f
+  let t : U ⊗[ℂ] F := ∑ i ∈ s, TensorProduct.map (Algebra.lmul ℂ U (a i)) LinearMap.id
+    (lift ℂ (tensorLieAction leftRegularLieAction dF) (u i) (1 ⊗ₜ[ℂ] f))
+  have hCoeff (i : Module.Free.ChooseBasisIndex ℂ F) :
+      TensorProduct.equivFinsuppOfBasisRight b t i = 0 := by
+    apply hfaith
+    intro j
+    apply LinearMap.ext
+    intro m
+    change envelopingEvaluation (dM j) m (TensorProduct.equivFinsuppOfBasisRight b t i) = 0
+    have h := tensorEvaluation_sum_mul (dM j) dF s a u m f
+    rw [hkill j, LinearMap.zero_apply] at h
+    change TensorProduct.map (envelopingEvaluation (dM j) m) LinearMap.id t = 0 at h
+    have he := congrArg (fun y : M' j ⊗[ℂ] F => TensorProduct.equivFinsuppOfBasisRight b y i) h
+    simpa only [tensorBasisCoord_map, map_zero, Finsupp.zero_apply] using he
+  have ht : t = 0 := by
+    apply (TensorProduct.equivFinsuppOfBasisRight b).injective
+    ext i
+    rw [hCoeff, map_zero, Finsupp.zero_apply]
+  change (∑ i ∈ s, TensorProduct.map (lift ℂ dV (a i)) LinearMap.id *
+    lift ℂ (tensorLieAction dV dF) (u i) : Module.End ℂ (V ⊗[ℂ] F)) (v ⊗ₜ[ℂ] f) = 0
+  rw [← tensorEvaluation_sum_mul dV dF s a u v f]
+  change TensorProduct.map (envelopingEvaluation dV v) LinearMap.id t = 0
+  rw [ht, map_zero]
+
 end Langlands.RealReductive

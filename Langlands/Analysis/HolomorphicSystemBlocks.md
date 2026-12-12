@@ -7,6 +7,9 @@ uses commuting period maps on the finite-dimensional solution space.
 On a joint generalized eigenspace, a period map splits as a nonzero
 scalar times a unipotent operator.
 
+The constructions specialize `HolomorphicPeriodBlocks` to the coordinate
+translations of a logarithmic differential system.
+
 `logarithmicSystemJointBlock` intersects the generalized eigenspaces
 for one tuple of eigenvalues. The basic period maps commute, so each
 preserves the intersection. In finite dimension, the simultaneous

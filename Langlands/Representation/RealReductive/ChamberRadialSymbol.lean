@@ -178,6 +178,20 @@ theorem chamberSplitLinearSymbol_eq_zero {X : 𝔤ℂ}
   · simp [chamberSplitLinearSymbol, P.chamberSplitProjection_compact hX]
 
 /-- Subtracting the lifted split symbol of a chamber radial operator lowers its split order. -/
+theorem constant_sub_chamberSplitLift_radialPrincipalSymbol_mem_on
+    {s : Set (P.simpleRestrictedRoots → ℂ)} (hs : s ⊆ P.radialRootRegularDomain)
+    (hP : P.IsMinimal) {J : Type x} [Fintype J] [DecidableEq J] (a : Module.Basis J ℂ 𝔤ℂ)
+    {l : List J} (hl : l.Nodup) (hall : ∀ j, j ∈ l) {d : ℕ} {Y : U}
+    (hY : Y ∈ degreeFiltration ℂ 𝔤ℂ (d + 1)) :
+    (fun _ : Ω => Y - P.chamberSplitLift b
+      (radialPrincipalSymbol a hl hall (P.chamberSplitLinearSymbol b) (d + 1) Y)) ∈
+        P.chamberRadialFiltrationOn s (d + 1) d :=
+  constant_sub_lift_radialPrincipalSymbol_mem a hl hall (P.chamberSplitLinearSymbol b)
+    P.chamberRadialAdjoint (P.chamberRadialCoefficientsOn s) P.splitRadialGenerators
+    R.compactRadialGenerators P.positiveRadialGenerators (P.span_radialGenerators_eq_top hP)
+    (P.hasRadialGeneratorReductionOn hs) (fun _ => P.chamberSplitLinearSymbol_eq_zero b)
+    (P.chamberSplitLift b) (fun _ => P.chamberSplitLift_linearSymbol b) hY
+
 theorem constant_sub_chamberSplitLift_radialPrincipalSymbol_mem
     (hP : P.IsMinimal) {J : Type x} [Fintype J] [DecidableEq J] (a : Module.Basis J ℂ 𝔤ℂ)
     {l : List J} (hl : l.Nodup) (hall : ∀ j, j ∈ l) {d : ℕ} {Y : U}
@@ -185,10 +199,7 @@ theorem constant_sub_chamberSplitLift_radialPrincipalSymbol_mem
     (fun _ : Ω => Y - P.chamberSplitLift b
       (radialPrincipalSymbol a hl hall (P.chamberSplitLinearSymbol b) (d + 1) Y)) ∈
         P.chamberRadialFiltration (d + 1) d :=
-  constant_sub_lift_radialPrincipalSymbol_mem a hl hall (P.chamberSplitLinearSymbol b)
-    P.chamberRadialAdjoint P.chamberRadialCoefficients P.splitRadialGenerators
-    R.compactRadialGenerators P.positiveRadialGenerators (P.span_radialGenerators_eq_top hP)
-    P.hasRadialGeneratorReduction (fun _ => P.chamberSplitLinearSymbol_eq_zero b)
-    (P.chamberSplitLift b) (fun _ => P.chamberSplitLift_linearSymbol b) hY
+  P.constant_sub_chamberSplitLift_radialPrincipalSymbol_mem_on b
+    P.unitPolydisc_subset_radialRootRegularDomain hP a hl hall hY
 
 end Langlands.RealReductive.ParabolicPair

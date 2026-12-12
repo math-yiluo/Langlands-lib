@@ -14,19 +14,16 @@ The proof first destructures the hypotheses on `ω_*`, on `ω` and `ε`, and on 
 - the local data in a `SectionData` (`KPRankTwoGaussExpansionSetting`). The genuineness of `ωStar` comes from the extension property of `ω_*` and the character condition on `ω`. The projections of the unipotent elements `u v x` come from `projection_of_mem_localUnipotent`. The Weyl lifts lie over the Weyl permutation matrix by the test family hypothesis at `v ∈ S` and by `hw₀` outside `S`;
 - the arithmetic data `ω`, `χ`, `φ`, `σ(φ)` in an `ArithData` (`KPRankTwoGaussExpansionFibre`), with `σ(φ) > 1` from `σ(φ) > 3/2`.
 
-By definition, `kpRankTwoFiniteWhittakerCoefficient` is `(inverseEulerProduct χ 1)⁻¹` times the sum over `(Fin 2 → Kˣ) ⧸ P` of `theta` at the representatives (`KPRankTwoGaussExpansionTheta`). The proof records this as a definitional equality. Further facts used in both cases:
+By definition, `kpRankTwoFiniteWhittakerCoefficient` is `(inverseEulerProduct χ 1)⁻¹` times the sum over `(Fin 2 → Kˣ) ⧸ P` of `theta` at the representatives (`KPRankTwoGaussExpansionTheta`). The proof records this as a definitional equality. The measures `μ v` are additive Haar measures.
 
-- the measures `μ v` are additive Haar measures, and outside `S` they give `𝒪_v` volume one (`vol_zero_eq_one`);
-- at `v ∈ S`, the Jacquet factor of every term is the local weight of `g_v` times the integral of `ψ_v(-x)` over the lattice of order `e_v + ord_v(X)`, with `e_v = idealOrder 𝔄 v` (`jacquetFactor_of_mem_S`, Lemma II.3.4 a)).
+At `v ∈ S`, the Jacquet factor of every term is the local weight of `g_v` times the integral of `ψ_v(-x)` over the lattice of order `e_v + ord_v(X)`, with `e_v = idealOrder 𝔄 v` (`jacquetFactor_of_mem_S`, Lemma II.3.4 a)).
 
 ## The argument case
 
-- `X` is integral outside `S` (`valuation_le_one_of_argument`), so `X ∈ R[S]`. At `v ∈ S`, `ψ_v` is trivial on the lattice of order `e_v + ord_v(X)` (`localAddChar_eq_one_of_argument`).
-- A family `s'` over the Weyl element is chosen by surjectivity of the covering map.
-- `relIndex_rationalPowerCenter` gives `[Q : P] = (kpGaussModulusUnits S n).index ≠ 0`. `P ≤ Q` because the power center lies in the inducing torus.
-- `tsum_theta_eq` (`KPRankTwoGaussExpansionAssembly`) rewrites the sum of the terms as `[Q : P]` times the sum over the classes `C` of `κ · kpGaussDirichletTerm hζ ε⁻¹ ψ X φ T C`, with `κ = expansionConstant μ e W = ∏_{v ∈ S} q_v^{-e_v} μ_v(𝒪_v) · W⁻¹`.
-- `κ = N(𝔄)⁻¹ |D_K|^{-1/2} W⁻¹`: `∏_{v ∈ S} q_v^{e_v} = N(𝔄)` by `absNorm_eq_prod_idealOrder`, and `∏_{v ∈ S} μ_v(𝒪_v) = |D_K|^{-1/2}` is a hypothesis of the statement.
-- `kpGaussDirichletSeries` is the sum of the Gauss sum terms times `kpGaussFiniteHeckeLFunction χφ⁻¹ (1 - n)`. By `kpGaussFiniteHeckeLFunction_heckeExtension` this value is `(inverseEulerProduct χ 1)⁻¹`, the factor in front of the Whittaker sum. The two sides then agree by ring arithmetic.
+`X` is integral outside `S` by `valuation_le_one_of_argument`, so `X ∈ R[S]`.
+The proof applies `finiteWhittakerCoefficient_eq_gaussSeries_of_gaussArgument`
+from `KPRankTwoGaussMeasuredExpansion` and uses the stated normalization
+\(\prod_{v\in S}\mu_v(\mathcal O_v)=|D_K|^{-1/2}\).
 
 ## The other case
 
@@ -34,7 +31,15 @@ If the argument condition fails, `exists_of_not_argument` gives a finite place `
 
 ## Module structure
 
-The helper modules are listed here in an order compatible with their imports: `LocalAlgebra`, `LocalCover`, `LocalWeight`, `LocalSections`, `WeilTorus`, `ShellIntegrals`, `PlaceField`, `LocalIntegral`, `WeilLocal`, `ShellSums`, `ShellValues`, `RootPower`, `Exponent`, `WeilBound`, `Setting`, `PlaceS`, `GlobalLift`, `GlobalDiag`, `QInvariance`, `Theta`, `Pieces`, `Fibre`, `Phi`, `Coefficient`, `GoodPlaces`, `Support`, `Euler`, `Moduli`, `FibreSum`, `Range`, `Sums`, `Assembly`, `Index`, `LFunction`, `Hecke`, `Vanishing`, `Ideal`, `LocalData` and `PlaceData`, each with the prefix `KPRankTwoGaussExpansion`.
+The helper modules with prefix `KPRankTwoGaussExpansion` are
+`LocalAlgebra`, `LocalCover`, `LocalWeight`, `LocalSections`, `WeilTorus`,
+`ShellIntegrals`, `PlaceField`, `LocalIntegral`, `WeilLocal`, `ShellSums`,
+`ShellValues`, `RootPower`, `Exponent`, `WeilBound`, `Setting`, `PlaceS`,
+`GlobalLift`, `GlobalDiag`, `QInvariance`, `Theta`, `Pieces`, `Fibre`,
+`Phi`, `Coefficient`, `GoodPlaces`, `Support`, `Euler`, `Moduli`, `FibreSum`,
+`Range`, `Sums`, `Assembly`, `Index`, `LFunction`, `Hecke`, `Vanishing`,
+`Ideal`, `LocalData` and `PlaceData`. `KPRankTwoGaussMeasuredExpansion`
+combines the coefficient calculation with the finite Haar masses.
 
 ## Reference
 

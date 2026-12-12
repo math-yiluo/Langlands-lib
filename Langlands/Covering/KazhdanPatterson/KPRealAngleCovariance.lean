@@ -185,6 +185,30 @@ theorem kpRealRootExponent_re {i j : Fin r} {ω : M →* ℂˣ}
   simp only [Complex.ofReal_one, mul_one, one_mul] at h
   exact Real.exp_injective h
 
+/-- At degree one the lifted negative unit coroot acts by the real Tate sign. -/
+theorem kpRealLinearCorootCovariance [TopologicalSpace E]
+    {σ : RationalGL K r →* E} (U : UnipotentLiftFamily p σ) {i j : Fin r} {ω : M →* ℂˣ}
+    (hn : n = 1) (hA : ∀ a : A, a ^ n = 1)
+    (hij : i ≠ j) (hχ : IsKPRootPowerHeckeCharacter D c ω i j χ)
+    (d₀ : E) (hd₀ : p d₀ = kpCorootMatrix i j ((Pᵥ).unitIdele.toMonoidHom (-1)))
+    (ν : Fin r → ℂ) {f : E → ℂ}
+    (hf : IsBorelInducedLaw p U M (kpPowerCenterPreimage_le_borelPreimage D c)
+      (kpEisensteinTwist D c ν ω) f) (g : E) :
+    f (d₀ * g) = (-1 : ℂ) ^ (dᵥ).parity.val * f g := by
+  have hnorm : ((IdeleAbsoluteValue.full K ((Pᵥ).unitIdele.toMonoidHom (-1)) : ℝ≥0) : ℝ) = 1 := by
+    rw [full_realPlaceIdele hv]
+    simp
+  let x : Ideles K := (Pᵥ).unitIdele.toMonoidHom (-1)
+  obtain ⟨b, hb⟩ := kpNumberFieldAdelicProjection_surjective D (kpSignMatrix K i)
+  have helem : (kpRootPowerElement D c hA i j x : E) = d₀ := by
+    change kpRootPowerLift D (kpSignMatrix K i) (kpCorootMatrix i j x) = _
+    change p d₀ = kpCorootMatrix i j x at hd₀
+    rw [← hb, ← hd₀, kpRootPowerLift_eq D hA]
+    simp [hn]
+  rw [← helem, rootPowerElement_action χ D c U hA hij hχ ν hf,
+    show x = (Pᵥ).unitIdele.toMonoidHom (-1) from rfl, realCharacter_sign hv χ, hnorm]
+  simp
+
 /-- A positive real coroot acts by the local root exponent, height twist and full
 coroot contribution to the Borel half modulus. A lift of the negative unit coroot
 acts by negation when the root power character is odd. -/
@@ -238,19 +262,8 @@ theorem kpRealCorootCovariance [TopologicalSpace E]
       have hlt := (dᵥ).parity.isLt
       have hnonzero : (dᵥ).parity.val ≠ 0 := fun h => hodd (Fin.ext h)
       omega
-    have hnorm : ((IdeleAbsoluteValue.full K ((Pᵥ).unitIdele.toMonoidHom (-1)) : ℝ≥0) : ℝ) = 1 := by
-      rw [full_realPlaceIdele hv]
-      simp
     rcases eq_one_or_eq_two_of_isReal hζ hv with hn | hn
-    · let x : Ideles K := (Pᵥ).unitIdele.toMonoidHom (-1)
-      obtain ⟨b, hb⟩ := kpNumberFieldAdelicProjection_surjective D (kpSignMatrix K i)
-      have helem : (kpRootPowerElement D c hA i j x : E) = d₀ := by
-        change kpRootPowerLift D (kpSignMatrix K i) (kpCorootMatrix i j x) = _
-        change p d₀ = kpCorootMatrix i j x at hd₀
-        rw [← hb, ← hd₀, kpRootPowerLift_eq D hA]
-        simp [hn]
-      rw [← helem, rootPowerElement_action χ D c U hA hij hχ ν hf,
-        show x = (Pᵥ).unitIdele.toMonoidHom (-1) from rfl, realCharacter_sign hv χ, hparity, hnorm]
+    · rw [kpRealLinearCorootCovariance hv χ D c U hn hA hij hχ d₀ hd₀ ν hf g, hparity]
       simp
     · exact (hodd (kpRealRootParity_eq_zero_of_degree_two hv χ D c hn hA hχ)).elim
 

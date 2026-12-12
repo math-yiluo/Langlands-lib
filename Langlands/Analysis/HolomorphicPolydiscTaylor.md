@@ -24,3 +24,8 @@ at a time shows that the same coefficients give an absolutely
 summable series at every point in the polydisc of holomorphy. For
 each point the proof takes integration radii strictly between the
 coordinate norms and the boundary radii.
+
+For a jointly holomorphic family, each Cauchy integral preserves
+holomorphy in the parameters and the remaining coordinates.
+Iterating this fact gives holomorphic Taylor coefficients on the
+open parameter domain.

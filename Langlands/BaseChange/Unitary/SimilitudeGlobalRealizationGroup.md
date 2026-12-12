@@ -1,0 +1,3 @@
+# Base change of the similitude group scheme
+
+`similitudeBaseChangeIso` identifies the pullback of the finite-basis similitude group scheme with the similitude group scheme of the extended algebra and involution. The adjunction for pullback first expresses points over a test scheme in terms of its sections over the original base. The tensor-tower equivalence then sends \(t\otimes b\) to \(t\otimes(1\otimes b)\), intertwines the involutions and preserves the scalar multiplier. Both point models restrict along the same maps on sections, so the natural equivalence gives an isomorphism of group schemes by Yoneda.

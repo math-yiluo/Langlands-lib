@@ -77,7 +77,9 @@ private theorem borelHeightCharacter_ne_zero (ν : Fin r → ℂ) (t : Fin r →
   rw [borelHeightCharacter_eq_exp_sum]
   exact Complex.exp_ne_zero _
 
-private theorem flatBorelFamily_inducedLaw_iff [TopologicalSpace E]
+/-- The Iwasawa height twist transports the inducing law to the twisted
+power-center character. -/
+theorem flatBorelFamily_inducedLaw_iff [TopologicalSpace E]
     (U : UnipotentLiftFamily p σ) (ω : M →* ℂˣ)
     (ν : Fin r → ℂ) (f : E → ℂ) :
     IsBorelInducedLaw p U M hM (kpEisensteinTwist D c ν ω) (flatBorelFamily p f ν) ↔

@@ -168,16 +168,43 @@ def KPRealCoveredCorootCovarianceStatement : Prop :=
         (∀ d₀ : W, q d₀ = blockRotation (m + 1) i Real.pi → (dᵥ).parity ≠ 0 →
           ∀ g : E, I s b f g + I s b f (ι d₀ * g) = 0)
 
+/-- An absolutely convergent real covered integral retains upper invariance. Its covariance
+along an adjacent coroot uses the input root pulled back by the inverse permutation and the
+output simple half modulus. In degree one a half-turn acts by the real Tate sign. -/
+def KPRealCoveredCorootCovarianceWithSignStatement : Prop :=
+  let L := (glUpperUnipotentSplitting n hn q hq hc hk).default.val
+  let I := kpCoveredLocalIntertwiningIntegral volume L ι
+  (primitiveRoots n K).Nonempty → (∀ a : A, a ^ n = 1) →
+  (∀ a : W, p (ι a) = (Pᵥ).inclusion (m + 1) (q a)) →
+  ∀ (ω : M →* ℂˣ) (ν : Fin (m + 1) → ℂ) (f : E → ℂ),
+    IsBorelInducedLaw p U M (kpPowerCenterPreimage_le_borelPreimage D c)
+      (kpEisensteinTwist D c ν ω) f →
+    (∀ u g, f (ι (L u) * g) = f g) →
+    (∀ (s : Equiv.Perm (Fin (m + 1))) (b : W), q b = (permutation (m + 1) ℝ s)⁻¹ →
+      ∀ g, Integrable (kpCoveredLocalIntertwiningIntegrand L ι s b f g)
+        (Measure.pi fun _ : InversionRoot s => volume)) →
+    ∀ (s : Equiv.Perm (Fin (m + 1))) (b : W), q b = (permutation (m + 1) ℝ s)⁻¹ →
+      ∀ (i j : Fin (m + 1)), j.val = i.val + 1 →
+        IsKPRootPowerHeckeCharacter D c ω (s.symm i) (s.symm j) χ →
+        (∀ u g, I s b f (ι (L u) * g) = I s b f g) ∧
+        (∀ (a : ℝ → W), a 0 = 1 → (∀ x y, a (x + y) = a x * a y) →
+          (∀ t, q (a t) = realAnglePositiveCoroot i j t) →
+          ∀ (t : ℝ) (g : E), I s b f (ι (a t) * g) =
+            Complex.exp (((dᵥ).exponent / (n : ℂ) + (ν (s.symm i) - ν (s.symm j)) + 1) *
+              (t : ℂ)) * I s b f g) ∧
+        (∀ d₀ : W, q d₀ = blockRotation (m + 1) i Real.pi → n = 1 →
+          ∀ g : E, I s b f (ι d₀ * g) = (-1 : ℂ) ^ (dᵥ).parity.val * I s b f g)
+
 set_option maxHeartbeats 1500000 in
-theorem kpRealCoveredCorootCovariance :
-    KPRealCoveredCorootCovarianceStatement D c hv χ U hn hq hc hk ι := by
+theorem kpRealCoveredCorootCovarianceWithSign :
+    KPRealCoveredCorootCovarianceWithSignStatement D c hv χ U hn hq hc hk ι := by
   intro hζ hA hι ω ν f hf hU hInt s b hb i j hij hχ
   have hne : i ≠ j := by omega
   let i' := s.symm i
   let j' := s.symm j
   have hne' : i' ≠ j' := s.symm.injective.ne hne
   have hlaw := kpRealCoveredBorelLaw hn hq hc hk ι f hU hInt s b hb
-  obtain ⟨hpos, hsign⟩ := kpRealCorootCovariance hv χ D c U hζ hA hne' hχ
+  obtain ⟨hpos, _⟩ := kpRealCorootCovariance hv χ D c U hζ hA hne' hχ
   have hconj (d : W) (x : ℝˣ) (hd : q d = Iwasawa.diagonalUnits (kpCorootTuple i j x)) :
       q (b * d * b⁻¹) = Iwasawa.diagonalUnits (kpCorootTuple i' j' x) := by
     rw [map_mul, map_mul, map_inv, hb, inv_inv, hd, permutation_inv_mul_diagonalUnits_mul,
@@ -213,16 +240,33 @@ theorem kpRealCoveredCorootCovariance :
     rw [add_mul, Complex.exp_add, mul_assoc, mul_comm _ (J : ℂ), hjac, ← Complex.exp_add]
     congr 1
     ring
-  · intro d₀ hd₀ hodd g
+  · intro d₀ hd₀ hn₁ g
     have hd := hd₀.trans (halfTurn_eq_diagonal hij)
     have hd' : p (ι (b * d₀ * b⁻¹)) = kpCorootMatrix i' j' ((Pᵥ).unitIdele.toMonoidHom (-1)) := by
       rw [hι, hconj d₀ (-1) hd, inclusion_diagonal_coroot hv]
-    have hs (y : E) : f (ι (b * d₀ * b⁻¹) * y) = (-1 : ℂ) * f y := by
-      have hy := hsign _ hd' ν f hf hodd y
-      linear_combination hy
+    have hs (y : E) : f (ι (b * d₀ * b⁻¹) * y) = (-1 : ℂ) ^ (dᵥ).parity.val * f y :=
+      kpRealLinearCorootCovariance hv χ D c U hn₁ hA hne' hχ _ hd' ν hf y
     have hj : kpRealInversionJacobian s (kpCorootTuple i j (-1 : ℝˣ)) = 1 := by
       simpa using inversionJacobian_coroot s hne (-1 : ℝˣ)
     rw [hlaw.2 _ d₀ hd _ hs g, hj]
     simp
+
+/-- In odd real Tate parity the two half-turn values cancel. -/
+theorem kpRealCoveredCorootCovariance :
+    KPRealCoveredCorootCovarianceStatement D c hv χ U hn hq hc hk ι := by
+  intro hζ hA hι ω ν f hf hU hInt s b hb i j hij hχ
+  obtain ⟨hupper, hpos, hsign⟩ :=
+    kpRealCoveredCorootCovarianceWithSign D c hv χ U hn hq hc hk ι hζ hA hι
+      ω ν f hf hU hInt s b hb i j hij hχ
+  refine ⟨hupper, hpos, ?_⟩
+  intro d₀ hd₀ hodd g
+  rcases eq_one_or_eq_two_of_isReal hζ hv with hn₁ | hn₂
+  · have hparity : (dᵥ).parity.val = 1 := by
+      have hlt := (dᵥ).parity.isLt
+      have hne : (dᵥ).parity.val ≠ 0 := fun h => hodd (Fin.ext h)
+      omega
+    rw [hsign d₀ hd₀ hn₁ g, hparity]
+    simp
+  · exact (hodd (kpRealRootParity_eq_zero_of_degree_two hv χ D c hn₂ hA hχ)).elim
 
 end Langlands.KazhdanPatterson

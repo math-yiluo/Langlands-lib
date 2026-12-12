@@ -35,10 +35,10 @@ local notation "gen" => (UniversalEnvelopingAlgebra.ι ℂ (L := R.complexLieAlg
 local notation "Ω" => Subtype (fun H : P.splitPart => H ∈ P.openPositiveChamber)
 local notation "Q" => P.simpleRestrictedRoots → ℂ
 
-/-- Scalar functions on the open chamber that extend holomorphically to the unit
-polydisc in the simple-root exponentials. -/
-def chamberRadialCoefficients : Subalgebra ℂ (Ω → ℂ) where
-  carrier := {f | ∃ b : Q → ℂ, DifferentiableOn ℂ b {z | ‖z‖ < 1} ∧
+/-- Scalar functions on the open chamber represented by functions of the
+simple-root exponentials that are complex differentiable on `s`. -/
+def chamberRadialCoefficientsOn (s : Set Q) : Subalgebra ℂ (Ω → ℂ) where
+  carrier := {f | ∃ b : Q → ℂ, DifferentiableOn ℂ b s ∧
     f = fun H => b (P.simpleRootExponential H.1)}
   add_mem' := by
     rintro _ _ ⟨b, hb, rfl⟩ ⟨c, hc, rfl⟩
@@ -49,6 +49,11 @@ def chamberRadialCoefficients : Subalgebra ℂ (Ω → ℂ) where
   algebraMap_mem' := fun c => ⟨fun _ => c, differentiableOn_const c, rfl⟩
   zero_mem' := ⟨fun _ => 0, differentiableOn_const 0, rfl⟩
   one_mem' := ⟨fun _ => 1, differentiableOn_const 1, rfl⟩
+
+/-- Scalar functions on the open chamber that extend holomorphically to the unit
+polydisc in the simple-root exponentials. -/
+def chamberRadialCoefficients : Subalgebra ℂ (Ω → ℂ) :=
+  P.chamberRadialCoefficientsOn {z | ‖z‖ < 1}
 
 /-- A real root vector viewed in the ambient Lie algebra. -/
 def rootLieMap (α : Module.Dual ℝ P.splitPart) : P.rootSpace α →ₗ[ℝ] R.lieAlgebra :=
@@ -105,17 +110,17 @@ private theorem tmul_real_smul (t : ℝ) (Z : R.lieAlgebra) :
   rw [← TensorProduct.smul_tmul, TensorProduct.smul_tmul',
     Complex.real_smul, smul_eq_mul]
 
-theorem hasRadialGeneratorReduction :
+theorem hasRadialGeneratorReductionOn {s : Set Q} (hs : s ⊆ P.radialRootRegularDomain) :
     HasRadialGeneratorReduction ℂ R.complexLieAlgebra P.chamberRadialAdjoint
-      P.chamberRadialCoefficients R.compactRadialGenerators P.positiveRadialGenerators := by
+      (P.chamberRadialCoefficientsOn s) R.compactRadialGenerators P.positiveRadialGenerators := by
   rintro _ ⟨α, X, rfl⟩
   let V := (P.compactRootDirection X : R.lieAlgebra)
-  let q : P.chamberRadialCoefficients :=
+  let q : P.chamberRadialCoefficientsOn s :=
     ⟨fun H => P.radialRootMonomial α (P.simpleRootExponential H.1),
       ⟨_, (P.differentiable_radialRootMonomial α).differentiableOn, rfl⟩⟩
-  let b : P.chamberRadialCoefficients :=
+  let b : P.chamberRadialCoefficientsOn s :=
     ⟨fun H => P.radialRootInverse α (P.simpleRootExponential H.1),
-      ⟨_, P.differentiableOn_radialRootInverse α, rfl⟩⟩
+      ⟨_, (P.differentiableOn_radialRootInverse_regularDomain α).mono hs, rfl⟩⟩
   refine ⟨(1 : ℂ) ⊗ₜ[ℝ] V, ⟨P.compactRootDirection X, rfl⟩, -(b * q), b, fun H => ?_⟩
   let a := (P.splitPartExp (-H.1) : G)
   let t := Real.exp (-α.val H.1)
@@ -138,25 +143,50 @@ theorem hasRadialGeneratorReduction :
     TensorProduct.tmul_sub, tmul_real_smul, map_smul, map_sub, map_smul, smul_sub,
     smul_smul, sub_eq_add_neg, neg_smul, add_comm]
 
-/-- Radial words on the chamber with given total and split degree bounds. -/
+theorem hasRadialGeneratorReduction :
+    HasRadialGeneratorReduction ℂ R.complexLieAlgebra P.chamberRadialAdjoint
+      P.chamberRadialCoefficients R.compactRadialGenerators P.positiveRadialGenerators :=
+  P.hasRadialGeneratorReductionOn P.unitPolydisc_subset_radialRootRegularDomain
+
+/-- Radial words with given total and split degree bounds and coefficients
+represented by complex differentiable functions on `s`. -/
+def chamberRadialFiltrationOn (s : Set Q) (n d : ℕ) : Submodule ℂ (Ω → U) :=
+  radialWordFiltration ℂ R.complexLieAlgebra P.chamberRadialAdjoint
+    (P.chamberRadialCoefficientsOn s) P.splitRadialGenerators R.compactRadialGenerators n d
+
+/-- Radial words on the chamber with given total and split degree bounds and
+coefficients holomorphic on the unit polydisc. -/
 def chamberRadialFiltration (n s : ℕ) : Submodule ℂ (Ω → U) :=
-  radialWordFiltration ℂ R.complexLieAlgebra P.chamberRadialAdjoint P.chamberRadialCoefficients
-    P.splitRadialGenerators R.compactRadialGenerators n s
+  P.chamberRadialFiltrationOn {z | ‖z‖ < 1} n s
+
+theorem constant_mem_chamberRadialFiltrationOn {s : Set Q}
+    (hs : s ⊆ P.radialRootRegularDomain) (hP : P.IsMinimal) {d : ℕ} {Y : U}
+    (hY : Y ∈ degreeFiltration ℂ R.complexLieAlgebra d) :
+    (fun _ : Ω => Y) ∈ P.chamberRadialFiltrationOn s d d :=
+  degreeFiltration_le_comap_radialWordFiltration ℂ R.complexLieAlgebra P.chamberRadialAdjoint
+    (P.chamberRadialCoefficientsOn s) P.splitRadialGenerators R.compactRadialGenerators
+    P.positiveRadialGenerators (P.span_radialGenerators_eq_top hP) (P.hasRadialGeneratorReductionOn hs)
+    d hY
 
 theorem constant_mem_chamberRadialFiltration (hP : P.IsMinimal) {d : ℕ} {Y : U}
     (hY : Y ∈ degreeFiltration ℂ R.complexLieAlgebra d) :
     (fun _ : Ω => Y) ∈ P.chamberRadialFiltration d d :=
-  degreeFiltration_le_comap_radialWordFiltration ℂ R.complexLieAlgebra P.chamberRadialAdjoint
-    P.chamberRadialCoefficients P.splitRadialGenerators R.compactRadialGenerators
-    P.positiveRadialGenerators (P.span_radialGenerators_eq_top hP) P.hasRadialGeneratorReduction d hY
+  P.constant_mem_chamberRadialFiltrationOn P.unitPolydisc_subset_radialRootRegularDomain hP hY
+
+theorem constant_root_mul_mem_chamberRadialFiltrationOn {s : Set Q}
+    (hs : s ⊆ P.radialRootRegularDomain) (hP : P.IsMinimal) {d : ℕ} {x : R.complexLieAlgebra}
+    (hx : x ∈ P.positiveRadialGenerators) {Y : U} (hY : Y ∈ degreeFiltration ℂ R.complexLieAlgebra d) :
+    (fun _ : Ω => gen x * Y) ∈ P.chamberRadialFiltrationOn s (d + 1) d :=
+  constant_root_mul_mem_radialWordFiltration ℂ R.complexLieAlgebra P.chamberRadialAdjoint
+    (P.chamberRadialCoefficientsOn s) P.splitRadialGenerators R.compactRadialGenerators
+    P.positiveRadialGenerators (P.hasRadialGeneratorReductionOn hs)
+    (fun _ hY => P.constant_mem_chamberRadialFiltrationOn hs hP hY) hx hY
 
 theorem constant_root_mul_mem_chamberRadialFiltration (hP : P.IsMinimal) {d : ℕ} {x : R.complexLieAlgebra}
     (hx : x ∈ P.positiveRadialGenerators) {Y : U} (hY : Y ∈ degreeFiltration ℂ R.complexLieAlgebra d) :
     (fun _ : Ω => gen x * Y) ∈ P.chamberRadialFiltration (d + 1) d :=
-  constant_root_mul_mem_radialWordFiltration ℂ R.complexLieAlgebra P.chamberRadialAdjoint
-    P.chamberRadialCoefficients P.splitRadialGenerators R.compactRadialGenerators
-    P.positiveRadialGenerators P.hasRadialGeneratorReduction
-    (fun _ hY => P.constant_mem_chamberRadialFiltration hP hY) hx hY
+  P.constant_root_mul_mem_chamberRadialFiltrationOn
+    P.unitPolydisc_subset_radialRootRegularDomain hP hx hY
 
 end ParabolicPair
 end Langlands.RealReductive

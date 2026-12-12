@@ -1,5 +1,4 @@
-import Langlands.Covering.KazhdanPatterson.KPRankTwoWhittakerGaussExpansionStatement
-import Langlands.Covering.KazhdanPatterson.KPRankTwoGaussExpansionPlaceData
+import Langlands.Covering.KazhdanPatterson.KPRankTwoGaussMeasuredExpansion
 
 /-! # Theorem II.3.3: proof of the Gauss sum expansion of the rank-two Whittaker expression -/
 
@@ -48,7 +47,6 @@ theorem kpRankTwoWhittakerGaussExpansion : KPRankTwoWhittakerGaussExpansionState
   have hHaar : ∀ v : FinitePlace K,
       letI : MeasurableSpace (KTheory.placeCompletion K (.inl v)) := borel _;
       (μ v).IsAddHaarMeasure := fun v => (hμ v).1
-  have hμO : ∀ v ∉ S, vol μ v 0 = 1 := fun v hv => vol_zero_eq_one ψ hψ μ hv (hμ v)
   have hjac := fun γ v hv => jacquetFactor_of_mem_S hζ hc ρ hJ s hs hcoeff hTor P ψ μ y t U h𝔄
     hS𝔄 hIdeal hLpow (fun v => (hSw v).2.2) (fun v => (hSw v).2.1)
     (fun v x hx => ((hKub v).1 x hx).1) hHaar hy γ v hv
@@ -73,63 +71,12 @@ theorem kpRankTwoWhittakerGaussExpansion : KPRankTwoWhittakerGaussExpansionState
   · have hXS : ((t 0 : K) / (t 1 : K)) ∈ Set.integer (R := 𝓞 K) (S : Set (FinitePlace K)) K :=
       fun v hv => valuation_le_one_of_argument ψ hψ h𝔄 hS𝔄 hArg hv
     refine ⟨hXS, fun T => ?_⟩
-    have hlX : ∀ v : FinitePlace K, FML.ord (KTheory.placeCompletion K (.inl v))
-        (algebraMap K (KTheory.placeCompletion K (.inl v)) ((t 0 : K) / (t 1 : K))) =
-          ((lElt t v : ℤ) : WithTop ℤ) := fun v => by
-      rw [ord_algebraMap' v hX0, valuation_ratio_eq, WithZero.log_exp, neg_neg]
-    have hψS : ∀ v ∈ S, ∀ x ∈ FML.lattice (KTheory.placeCompletion K (.inl v))
-        ((idealOrder 𝔄 v : ℤ) + lElt t v), localAddChar ψ v (-x) = 1 :=
-      fun v _ x hx => localAddChar_eq_one_of_argument ψ h𝔄 hArg v (hlX v) x hx
-    have : Nonempty (KTheory.NumberFieldPlace K) := ⟨Sum.inr (Classical.arbitrary _)⟩
-    obtain ⟨s', hs'⟩ := (WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ 0 hc ρ hJ s
-      hs).coverMap_surjective (WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ 0 hc ρ hJ s hs
-        hcoeff hTor (GeneralLinear.permutation 2 K Fin.revPerm))
-    have hXs0 : (⟨_, hXS⟩ : Set.integer (R := 𝓞 K) (S : Set (FinitePlace K)) K) ≠ 0 :=
-      fun h => hX0 (congrArg Subtype.val h)
-    obtain ⟨hidx, hidx0⟩ := relIndex_rationalPowerCenter hζ hc ρ hJ s hs hcoeff hTor hS
-      (fun v hv => L.tameAway v hv) hle
-    have : ((kpRationalPowerCenterTorus
-        (WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ 0 hc ρ hJ s hs) 0
-        (WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ 0 hc ρ hJ s hs hcoeff hTor)).subgroupOf
-          (rationalTorus (WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ 0 hc ρ hJ s hs) S
-            (WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ 0 hc ρ hJ s hs hcoeff
-              hTor))).FiniteIndex := ⟨hidx0⟩
-    have hsum := tsum_theta_eq hζ hc ρ hJ s hs hcoeff hTor P ψ μ y t A hψ hHaar hμO
-      (fun v => (idealOrder 𝔄 v : ℤ)) hjac hy hs' hω hω' hS hψS hXS wInf hwInf W hW ⟨_, hXS⟩ rfl
-      hXs0 T h32 (P' := kpRationalPowerCenterTorus
-        (WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ 0 hc ρ hJ s hs) 0
-        (WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ 0 hc ρ hJ s hs hcoeff hTor))
-      (fun q hq => hle hq)
-    have hκ : ((∏ v ∈ S, (Ideal.absNorm v.asIdeal : ℝ) ^ (-((idealOrder 𝔄 v : ℕ) : ℤ)) *
-        vol μ v 0 : ℝ) : ℂ) = (Ideal.absNorm 𝔄 : ℂ)⁻¹ *
-          ((Real.sqrt ((NumberField.discr K).natAbs : ℝ) : ℝ) : ℂ)⁻¹ := by
-      rw [Finset.prod_mul_distrib]
-      have h1 : ∏ v ∈ S, vol μ v 0 = (Real.sqrt ((NumberField.discr K).natAbs : ℝ))⁻¹ := by
-        rw [← hvolS]
-        refine Finset.prod_congr rfl fun v _ => ?_
-        let _ : MeasurableSpace (KTheory.placeCompletion K (.inl v)) := borel _
-        have hlat : (FML.lattice (KTheory.placeCompletion K (.inl v)) 0 :
-            Set (KTheory.placeCompletion K (.inl v))) =
-            (kpNumberFieldIntegralRings (K := K) (.inl v) :
-              Set (KTheory.placeCompletion K (.inl v))) := by
-          ext x
-          exact (mem_integralRing_iff_mem_lattice' v x).symm
-        unfold vol
-        rw [measureReal_def, hlat]
-      have h2 : ∏ v ∈ S, (Ideal.absNorm v.asIdeal : ℝ) ^ (-((idealOrder 𝔄 v : ℕ) : ℤ)) =
-          ((Ideal.absNorm 𝔄 : ℕ) : ℝ)⁻¹ := by
-        rw [absNorm_eq_prod_idealOrder h𝔄 hS𝔄, Nat.cast_prod, ← Finset.prod_inv_distrib]
-        refine Finset.prod_congr rfl fun v _ => ?_
-        rw [zpow_neg, zpow_natCast, Nat.cast_pow]
-      rw [h1, h2]
-      push_cast
-      ring
-    rw [hthetaLHS, hsum, hidx]
-    unfold kpGaussDirichletSeries expansionConstant
-    rw [kpGaussFiniteHeckeLFunction_heckeExtension hζ hc ρ hJ s hs hcoeff P A hS χφ, tsum_mul_left]
-    simp only []
-    rw [hκ]
-    ring
+    have h := finiteWhittakerCoefficient_eq_gaussSeries_of_gaussArgument hζ hc ρ hJ s hs
+      hcoeff hTor P ψ μ y t A hψ hμ h𝔄 hS𝔄 hjac hy hω hω' hS wInf hwInf W hW
+      ⟨_, hXS⟩ rfl hArg T h32 χφ
+    change kpGaussFiniteIntegerMass S μ = _ at hvolS
+    rw [finiteGaussExpansionConstant, hvolS, Complex.ofReal_inv] at h
+    exact h
   · obtain ⟨v, a, ha, z, hz, hne⟩ := exists_of_not_argument ψ hArg
     have hlev : P.u v (Multiplicative.ofAdd
         (algebraMap K (KTheory.placeCompletion K (.inl v)) ((t 0 : K) / (t 1 : K) * ((a : 𝓞 K) : K)) *

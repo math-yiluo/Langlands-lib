@@ -196,11 +196,17 @@ theorem eval_chamberRadialWord (l : List R.realKAlgebra) (t : List P.splitPart)
   rfl
 
 /-- The span of split derivatives of order at most `s`, with chamber coefficients
-and constant endomorphisms of the compact translate space. -/
-def chamberSplitEvaluationFiltration (s : ℕ) : Submodule ℂ (Ω → W →ₗ[ℂ] ℂ) :=
-  Submodule.span ℂ {F | ∃ b : P.chamberRadialCoefficients, ∃ t : List P.splitPart,
+represented by complex differentiable functions on `V` and constant endomorphisms
+of the compact translate space. -/
+def chamberSplitEvaluationFiltrationOn (V : Set (P.simpleRestrictedRoots → ℂ))
+    (s : ℕ) : Submodule ℂ (Ω → W →ₗ[ℂ] ℂ) :=
+  Submodule.span ℂ {F | ∃ b : P.chamberRadialCoefficientsOn V, ∃ t : List P.splitPart,
     ∃ A : Module.End ℂ W, t.length ≤ s ∧ F = fun H => b.val H •
       P.chamberSplitWordEvaluation hf t A H}
+
+/-- The split evaluation filtration with coefficients holomorphic on the unit polydisc. -/
+def chamberSplitEvaluationFiltration (s : ℕ) : Submodule ℂ (Ω → W →ₗ[ℂ] ℂ) :=
+  P.chamberSplitEvaluationFiltrationOn hf {z | ‖z‖ < 1} s
 
 private theorem exists_list_map_eq_of_mem_range {X Y : Type*} (e : X → Y) (l : List Y)
     (hl : ∀ x ∈ l, x ∈ Set.range e) : ∃ t : List X, t.map e = l := by
@@ -211,10 +217,10 @@ private theorem exists_list_map_eq_of_mem_range {X Y : Type*} (e : X → Y) (l :
     obtain ⟨t, rfl⟩ := ih fun y hy => hl y (List.mem_cons_of_mem _ hy)
     exact ⟨a :: t, rfl⟩
 
-theorem chamberRadialEvaluation_mem_filtration {n s : ℕ} {Y : Ω → U}
-    (hY : Y ∈ P.chamberRadialFiltration n s) :
-    P.chamberRadialEvaluation hf Y ∈ P.chamberSplitEvaluationFiltration hf s := by
-  change Y ∈ (P.chamberSplitEvaluationFiltration hf s).comap (P.chamberRadialEvaluation hf)
+theorem chamberRadialEvaluation_mem_filtration_on {V : Set (P.simpleRestrictedRoots → ℂ)}
+    {n s : ℕ} {Y : Ω → U} (hY : Y ∈ P.chamberRadialFiltrationOn V n s) :
+    P.chamberRadialEvaluation hf Y ∈ P.chamberSplitEvaluationFiltrationOn hf V s := by
+  change Y ∈ (P.chamberSplitEvaluationFiltrationOn hf V s).comap (P.chamberRadialEvaluation hf)
   refine (Submodule.span_le.mpr ?_) hY
   rintro _ ⟨b, l, t, r, hl, ht, hr, _, hsplit, rfl⟩
   obtain ⟨l', rfl⟩ := exists_list_map_eq_of_mem_range compactLetter l hl
@@ -231,6 +237,11 @@ theorem chamberRadialEvaluation_mem_filtration {n s : ℕ} {Y : Ω → U}
     congr 1
     rw [← P.chamberRadialEvaluation_apply hf]
     exact congrArg (fun L : W →ₗ[ℂ] ℂ => L w) (P.eval_chamberRadialWord hf l' t' r' H)
+
+theorem chamberRadialEvaluation_mem_filtration {n s : ℕ} {Y : Ω → U}
+    (hY : Y ∈ P.chamberRadialFiltration n s) :
+    P.chamberRadialEvaluation hf Y ∈ P.chamberSplitEvaluationFiltration hf s :=
+  P.chamberRadialEvaluation_mem_filtration_on hf hY
 
 end ParabolicPair
 end Langlands.RealReductive

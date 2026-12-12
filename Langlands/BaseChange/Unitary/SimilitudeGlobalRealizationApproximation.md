@@ -1,0 +1,5 @@
+# Weak approximation in the realized similitude groups
+
+The finite weak approximation proposition applies to the original algebra with its second-kind involution. Over the cyclic field, the extended center is a quadratic field by the tensor-product dimension formula. Reassociation transports finite dimensionality and centrality from scalar extension over the original center. The extended algebra is simple because it is a division algebra. On a pure tensor of the extended center, applying the extended involution applies CM conjugation to the second factor. The inclusion of the original center into the tensor product is injective, so this action is nontrivial.
+
+The weak approximation proposition therefore also applies to the model formed from the extended basis and involution. The base-change isomorphism identifies its rational points and the finite products of its local point spaces with those of the pullback. The rational-point map and projections to completions commute with these identifications, and the local identifications are homeomorphisms, so density passes to the pullback.

@@ -24,12 +24,14 @@ coefficients for each filtration generator. The range of the map from
 coefficient families to jet combinations is a complex submodule, which
 extends the result to the full filtration.
 
-`exists_chamberSplitJetSystem` chooses the order bound from
-`exists_chamberSplitLift_mem_evaluationFiltration`. Raising a jet exponent
+`exists_chamberSplitJetSystem_on` chooses the order bound from
+`exists_chamberSplitLift_mem_evaluationFiltration_on`. Raising a jet exponent
 either gives another bounded jet or gives a monomial of order one above
 the bound. The split-order reduction puts the latter evaluation back
 in the bounded filtration. The resulting coefficient functions extend
-holomorphically to the unit polydisc in the simple-root exponentials.
+holomorphically in the simple-root exponentials wherever the radial
+denominators are nonzero. `exists_chamberSplitJetSystem` gives the
+unit-polydisc specialization.
 
 Source: Casselman and Miličić, *Asymptotic behavior of matrix coefficients
 of admissible representations*, pp. 886–887, following Theorem 4.1.

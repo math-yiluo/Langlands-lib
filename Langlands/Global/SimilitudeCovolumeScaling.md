@@ -23,3 +23,13 @@ factor cancels in the comparison of the total masses. Consequently a single
 pair of trace-compatible Haar measures with equal quotient masses, expressed by
 `HasEqualTraceCovolumes`, suffices to obtain the equality for all compatible
 pairs.
+
+For equal involutions, `AreTraceCompatible.measure_eq` identifies the real
+factors by density uniqueness and the finite factors by applying the same
+normalization at the common level with the same Lie lattice basis.
+The slice product measures then agree, as do the quotient measures by
+counting quotient uniqueness.
+`AreTraceCompatible.covolume_eq_of_central_twist` applies this comparison
+to a symmetric central unit. Its conjugation acts trivially, so the two
+involutions agree. In particular every Hermitian twist of a commutative
+simple rational algebra falls under this comparison.

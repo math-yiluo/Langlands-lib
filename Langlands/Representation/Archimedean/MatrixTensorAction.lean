@@ -368,18 +368,14 @@ theorem tensorIntertwinerMap_injective {d m : ℕ} (e : ι × Fin d ≃ Fin m) :
   rw [Finset.sum_eq_single a (fun b _ hb => by simp [hb]) (by simp)] at h
   simpa using h
 
-/-- Admissibility passes to the tensor product if the contragredient matrix action on
-the subgroup is continuous. -/
-theorem isAdmissible_matrixTensorAction_of_continuous_inv (K : Subgroup G)
-    (hσInv : Continuous fun k : K => σ (k⁻¹ : K)) (hadm : IsAdmissible π K) :
-    IsAdmissible (matrixTensorAction σ π) K := by
-  intro d τ hτ
-  let e : ι × Fin d ≃ Fin (Fintype.card (ι × Fin d)) := Fintype.equivFin _
+/-- Moving the finite matrix factor to the source by its contragredient embeds
+the compact intertwiner space into one for the original action. -/
+def tensorIntertwinerEmbedding (K : Subgroup G) {d m : ℕ}
+    (τ : K →* Matrix (Fin d) (Fin d) ℂ) (e : ι × Fin d ≃ Fin m) :
+    intertwiners (matrixTensorAction σ π) K d τ →ₗ[ℂ]
+      intertwiners π K m (contragredientKroneckerFin (σ.comp K.subtype) τ e) := by
   let σK : K →* Matrix ι ι ℂ := σ.comp K.subtype
   let τ' := contragredientKroneckerFin σK τ e
-  have hτ' : Continuous τ' :=
-    continuous_contragredientKroneckerFin_of_continuous_inv σK τ e hσInv hτ
-  have := hadm _ τ' hτ'
   have hmaps : ∀ T ∈ intertwiners (matrixTensorAction σ π) K d τ,
       tensorIntertwinerMap e T ∈ intertwiners π K _ τ' := by
     intro T hT k y
@@ -410,11 +406,28 @@ theorem isAdmissible_matrixTensorAction_of_continuous_inv (K : Subgroup G)
           refine Finset.sum_congr rfl fun b _ => ?_
           simp only [← Matrix.mul_apply, ← map_mul, inv_mul_cancel, map_one, Matrix.one_apply,
             ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
-  let Ψ : intertwiners (matrixTensorAction σ π) K d τ →ₗ[ℂ] intertwiners π K _ τ' :=
+  exact
     ((tensorIntertwinerMap e).comp (intertwiners (matrixTensorAction σ π) K d τ).subtype).codRestrict
       _ (fun T => hmaps T T.2)
-  exact FiniteDimensional.of_injective Ψ fun S T h =>
+
+theorem tensorIntertwinerEmbedding_injective (K : Subgroup G) {d m : ℕ}
+    (τ : K →* Matrix (Fin d) (Fin d) ℂ) (e : ι × Fin d ≃ Fin m) :
+    Function.Injective (tensorIntertwinerEmbedding σ π K τ e) :=
+  fun _ _ h =>
     Subtype.ext (tensorIntertwinerMap_injective e (congrArg Subtype.val h))
+
+/-- Admissibility passes to the tensor product if the contragredient matrix action on
+the subgroup is continuous. -/
+theorem isAdmissible_matrixTensorAction_of_continuous_inv (K : Subgroup G)
+    (hσInv : Continuous fun k : K => σ (k⁻¹ : K)) (hadm : IsAdmissible π K) :
+    IsAdmissible (matrixTensorAction σ π) K := by
+  intro d τ hτ
+  let e : ι × Fin d ≃ Fin (Fintype.card ι * d) :=
+    (Fintype.equivFin _).trans (finCongr (by simp))
+  have h := continuous_contragredientKroneckerFin_of_continuous_inv
+    (σ.comp K.subtype) τ e hσInv hτ
+  letI := hadm _ _ h
+  exact FiniteDimensional.of_injective _ (tensorIntertwinerEmbedding_injective σ π K τ e)
 
 /-- Admissibility passes to the tensor product with a continuous unitary matrix action. -/
 theorem isAdmissible_matrixTensorAction (K : Subgroup G) (hσ : Continuous σ)

@@ -1,0 +1,5 @@
+# Reductivity of the similitude group
+
+After extending to the quadratic center, the identity and CM conjugation give two tensor evaluations. Their product is bijective. To prove surjectivity, choose an element moved by conjugation and interpolate in its two distinct values. The dimension formula for scalar extension gives injectivity. The two evaluations interchange under conjugation, so the first coordinate idempotent is central in the extended algebra and is exchanged with its complement.
+
+Multiplication by this idempotent gives a linear multiplicative lift for the first projection of the extended algebra. The scalar balancing identity follows from evaluation on the split center. Together with the multiplier, this projection identifies the similitude group over the center with the product of the algebra unit group and the multiplicative group. The comparison extends to test algebras and commutes with coefficient maps, giving a group-scheme isomorphism. The factors are connected reductive, and connected reductivity descends along the field extension.

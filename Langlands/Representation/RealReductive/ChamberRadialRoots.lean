@@ -105,6 +105,22 @@ coordinates. -/
 def radialRootInverse (α : P.positiveRoots) (z : P.simpleRestrictedRoots → ℂ) : ℂ :=
   (1 - P.radialRootMonomial α z ^ 2)⁻¹
 
+/-- The domain of the simple-root exponentials on which every radial denominator
+is nonzero. -/
+def radialRootRegularDomain : Set (P.simpleRestrictedRoots → ℂ) :=
+  {z | ∀ α : P.positiveRoots, 1 - P.radialRootMonomial α z ^ 2 ≠ 0}
+
+theorem isOpen_radialRootRegularDomain : IsOpen P.radialRootRegularDomain := by
+  let : Fintype P.positiveRoots := P.positiveRoots_finite.fintype
+  rw [show P.radialRootRegularDomain =
+    ⋂ α : P.positiveRoots, {z | 1 - P.radialRootMonomial α z ^ 2 ≠ 0} by
+      ext z
+      simp [radialRootRegularDomain]]
+  exact isOpen_iInter_of_finite fun α =>
+    isOpen_ne_fun
+      (continuous_const.sub ((P.differentiable_radialRootMonomial α).continuous.pow 2))
+      continuous_const
+
 theorem radialRootDenominator_ne_zero (α : P.positiveRoots) {z : P.simpleRestrictedRoots → ℂ}
     (hz : ‖z‖ < 1) : 1 - P.radialRootMonomial α z ^ 2 ≠ 0 := by
   have hq := (P.norm_radialRootMonomial_le α hz.le le_rfl).trans_lt hz
@@ -114,12 +130,21 @@ theorem radialRootDenominator_ne_zero (α : P.positiveRoots) {z : P.simpleRestri
   have hlt := pow_lt_one₀ (norm_nonneg _) hq (by decide : (2 : ℕ) ≠ 0)
   exact hlt.ne he.symm
 
-theorem differentiableOn_radialRootInverse (α : P.positiveRoots) :
-    DifferentiableOn ℂ (P.radialRootInverse α) {z | ‖z‖ < 1} := by
+theorem unitPolydisc_subset_radialRootRegularDomain :
+    {z : P.simpleRestrictedRoots → ℂ | ‖z‖ < 1} ⊆ P.radialRootRegularDomain :=
+  fun _ hz α => P.radialRootDenominator_ne_zero α hz
+
+theorem differentiableOn_radialRootInverse_regularDomain (α : P.positiveRoots) :
+    DifferentiableOn ℂ (P.radialRootInverse α) P.radialRootRegularDomain := by
   have hconst : DifferentiableOn ℂ (fun _ : P.simpleRestrictedRoots → ℂ => (1 : ℂ))
-      {z | ‖z‖ < 1} := differentiableOn_const _
+      P.radialRootRegularDomain := differentiableOn_const _
   exact (hconst.sub ((P.differentiable_radialRootMonomial α).differentiableOn.pow 2)).inv
-    fun _ hz => P.radialRootDenominator_ne_zero α hz
+    fun _ hz => hz α
+
+theorem differentiableOn_radialRootInverse (α : P.positiveRoots) :
+    DifferentiableOn ℂ (P.radialRootInverse α) {z | ‖z‖ < 1} :=
+  (P.differentiableOn_radialRootInverse_regularDomain α).mono
+    P.unitPolydisc_subset_radialRootRegularDomain
 
 theorem norm_radialRootInverse_le (α : P.positiveRoots) {r : ℝ} (hr : r < 1)
     {z : P.simpleRestrictedRoots → ℂ} (hz : ‖z‖ ≤ r) :

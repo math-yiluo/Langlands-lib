@@ -1,0 +1,5 @@
+# Entire reciprocal Tate normalization of the complex intertwiner
+
+For a compact-finite flat family of complex principal series sections, this module regularizes the unsigned intertwining integral of Kazhdan–Patterson, §I.6.1. The factor at an inversion \((i,j)\) is the reciprocal of \(\Gamma_{\mathbb C}\) at \(n(s_i-s_j+|k_i-k_j|/2)\). The resulting function is entire and agrees with the normalized integral throughout the strict convergence cone.
+
+The compact-finite sections are identified with the induction of singleton blocks carrying the angular characters. Equality of compact restrictions identifies the flat family with exponent transport from its value at zero. The singleton presentation gives the reciprocal Euler Gamma factor at \(s_i-s_j+|k_i-k_j|/2\) for each inversion. The unsigned numerator comparison preserves the product of the standard complex additive measures. Multiplying the resulting numerator by the entire scaling ratio at each inversion gives the reciprocal Tate normalization.

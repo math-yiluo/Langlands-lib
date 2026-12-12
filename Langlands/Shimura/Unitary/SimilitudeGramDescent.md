@@ -8,6 +8,14 @@ the primitives are \(p\) and \(a\), the similitude equation makes
 \(p^{-1}\sigma(p^{-1})a\) Galois invariant. Fixed-unit descent supplies its
 symmetric antecedent in the base algebra.
 
+`exists_similitudeGramDescent_of_primitives` starts with prescribed
+coboundary primitives for the unit and multiplier coordinates and descends
+their Gram unit. If that unit has the form \(x\sigma(x)c\) over the base field,
+`SimilitudeGramDescent.isTrivial_of_gram_factor` combines \(x,c\) with the
+primitives \(p,a\) to give a similitude primitive with coordinates \(px,a/c\).
+The descended factors are fixed by Galois, so the two coboundary coordinates
+are preserved.
+
 `SimilitudeGramDescent.gramAt_of_trivialPullback` works over a characteristic-zero
 field extending the base field. Triviality on the full base-changed cover
 supplies a similitude primitive over a common finite Galois extension. Its

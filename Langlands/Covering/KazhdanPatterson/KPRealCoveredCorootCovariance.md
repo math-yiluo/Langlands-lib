@@ -21,3 +21,7 @@ inversion-coordinate form of the intertwining law in Kazhdan–Patterson,
 *Metaplectic forms* (1984), Proposition I.2.3(a), printed pp. 62–63. The
 half-turn identity supplies the cancellation for the real archimedean
 normalization in Proposition I.6.1, printed p. 102.
+
+`kpRealCoveredCorootCovarianceWithSign` retains the degree-one half-turn
+scalar in both parities. The sign of the conjugate negative unit coroot
+passes through the shorter integral because the inversion Jacobian is one.

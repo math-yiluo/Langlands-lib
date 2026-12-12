@@ -3,7 +3,7 @@ import Langlands.Shimura.PEL.HarrisKottwitzLefschetzResidueFields
 import WeilConjectures.AlgebraicGeometry.Sites.StrictlyHenselianLift
 import WeilConjectures.ZetaSeries
 
-/-! # Frobenius-equivariant lifts of smooth closed points -/
+/-! # Galois-equivariant lifts of smooth closed points -/
 
 noncomputable section
 
@@ -46,6 +46,24 @@ def localIntegerSpectrumMap (g : LocalGroup v) : Spec[A] ⟶ Spec[A] :=
 /-- The local Galois action on the spectrum of the geometric residue field. -/
 def localResidueSpectrumMap (g : LocalGroup v) : Spec[κ] ⟶ Spec[κ] :=
   sp[(localResidueAction v g).toRingHom]
+
+theorem localResidueSpectrumMap_eq_id_of_mem_inertia {g : LocalGroup v}
+    (hg : g ∈ localInertia v) : localResidueSpectrumMap v g = 𝟙 _ := by
+  have hg' : localResidueAction v g = 1 := hg
+  rw [localResidueSpectrumMap, hg']
+  exact Spec.map_id _
+
+/-- An integral point is fixed by all local Galois elements stabilizing the specified
+residue-field point. -/
+def IsFixedByResidueStabilizer {T X : Scheme.{u}} (r : Spec[κ] ⟶ T)
+    (a : Spec[A] ⟶ X) : Prop :=
+  ∀ g : LocalGroup v, localResidueSpectrumMap v g ≫ r = r →
+    localIntegerSpectrumMap v g ≫ a = a
+
+theorem IsFixedByResidueStabilizer.of_mem_inertia {T X : Scheme.{u}} {r : Spec[κ] ⟶ T}
+    {a : Spec[A] ⟶ X} (ha : IsFixedByResidueStabilizer v r a)
+    {g : LocalGroup v} (hg : g ∈ localInertia v) : localIntegerSpectrumMap v g ≫ a = a :=
+  ha g (by rw [localResidueSpectrumMap_eq_id_of_mem_inertia v hg, Category.id_comp])
 
 theorem localIntegerSpectrumMap_closedGeometricPoint (g : LocalGroup v) :
     Scheme.closedGeometricPoint A ≫ localIntegerSpectrumMap v g =
@@ -115,20 +133,19 @@ private theorem completedIntegersToLocalClosure_residue :
   exact hx
 
 private theorem exists_fixed_local_etale_lift {B : Type u} [CommRing B] [Algebra Oc B]
-    [Algebra.Etale Oc B] (g : LocalGroup v) (z : Spec[κ] ⟶ Spec[B])
+    [Algebra.Etale Oc B] (z : Spec[κ] ⟶ Spec[B])
     (hz : z ≫ Spec.algebraMap Oc B =
-      Scheme.closedGeometricPoint A ≫ sp[completedIntegersToLocalClosure v])
-    (hzg : localResidueSpectrumMap v g ≫ z = z) :
+      Scheme.closedGeometricPoint A ≫ sp[completedIntegersToLocalClosure v]) :
     ∃ b : Spec[A] ⟶ Spec[B],
       b ≫ Spec.algebraMap Oc B = sp[completedIntegersToLocalClosure v] ∧
-      Scheme.closedGeometricPoint A ≫ b = z ∧ localIntegerSpectrumMap v g ≫ b = b := by
+      Scheme.closedGeometricPoint A ≫ b = z ∧ IsFixedByResidueStabilizer v z b := by
   have : IsStrictlyHenselianLocalRing A := localClosureIntegers_isStrictlyHenselian v
   have : Etale (Spec.algebraMap Oc B) :=
     (HasRingHomProperty.Spec_iff (P := @Etale)).2 (RingHom.etale_algebraMap.mpr inferInstance)
   obtain ⟨b, ⟨hb, hbz⟩, huniq⟩ :=
     Scheme.existsUnique_lift_of_isStrictlyHenselianLocalRing
       sp[completedIntegersToLocalClosure v] (Spec.algebraMap Oc B) z hz
-  refine ⟨b, hb, hbz, huniq _ ⟨?_, ?_⟩⟩
+  refine ⟨b, hb, hbz, fun g hzg => huniq _ ⟨?_, ?_⟩⟩
   · rw [Category.assoc, hb]
     change sp[(localClosureIntegerAut v g).toRingHom] ≫ sp[completedIntegersToLocalClosure v] = _
     rw [← specMap_comp, completedIntegersToLocalClosure_fixed]
@@ -151,6 +168,54 @@ private theorem geometricFrobenius_fixes_finite_point {j : ℕ} (hj : j ≠ 0)
   simpa only [← AlgEquiv.mul_apply, ← map_mul, mul_inv_cancel, map_one, AlgEquiv.one_apply] using he.symm
 
 set_option maxHeartbeats 1500000 in
+/-- A finite residue-field point of a smooth place model lifts to an integral point
+fixed by every local Galois element that fixes the chosen residue-field embedding. -/
+theorem exists_residueStabilizer_fixed_localPointLift {X : Scheme.{u}} (f : X ⟶ Spec[O])
+    [Smooth f] {E : Type u} [Field E] [Finite E] [Algebra k E]
+    (e : letI := placeClosedResidueAlgebra v; E →ₐ[k] κ) (x : Spec[E] ⟶ X)
+    (hx : x ≫ f = sp[(algebraMap k E).comp (residue O)]) :
+    letI := placeClosedResidueAlgebra v
+    ∃ a : Spec[A] ⟶ X,
+      a ≫ f = sp[valuationSubringToLocalClosureIntegers v] ∧
+      Scheme.closedGeometricPoint A ≫ a = sp[e.toRingHom] ≫ x ∧
+      IsFixedByResidueStabilizer v sp[e.toRingHom] a := by
+  let := placeClosedResidueAlgebra v
+  obtain ⟨B, _, _, _, _, _, _, hetale, π, _, a, hπ, ha, hax⟩ :=
+    exists_unramified_smooth_lift v f x hx
+  let : Algebra.Etale Oc B := hetale
+  let z : Spec[κ] ⟶ Spec[B] := sp[e.toRingHom.comp π]
+  have hz : z ≫ Spec.algebraMap Oc B =
+      Scheme.closedGeometricPoint A ≫ sp[completedIntegersToLocalClosure v] := by
+    change sp[e.toRingHom.comp π] ≫ sp[algebraMap Oc B] =
+      sp[residue A] ≫ sp[completedIntegersToLocalClosure v]
+    rw [← specMap_comp, ← specMap_comp, RingHom.comp_assoc, hπ,
+      completedIntegersToLocalClosure_residue, completedResidueMap]
+    exact congrArg (fun h => sp[h]) (RingHom.ext fun t =>
+      e.commutes ((completionResidueEquiv v).symm (residue Oc t)))
+  obtain ⟨b, hb, hbz, hbg⟩ := exists_fixed_local_etale_lift v z hz
+  refine ⟨b ≫ a, ?_, ?_, ?_⟩
+  · rw [Category.assoc, ha, ← Category.assoc, hb, ← specMap_comp,
+      completedIntegersToLocalClosure_comp]
+  · rw [← Category.assoc, hbz]
+    change sp[e.toRingHom.comp π] ≫ a = _
+    rw [specMap_comp, Category.assoc, hax]
+  · intro g hg
+    rw [← Category.assoc, hbg g]
+    change localResidueSpectrumMap v g ≫ sp[e.toRingHom.comp π] = sp[e.toRingHom.comp π]
+    rw [specMap_comp, ← Category.assoc, hg]
+
+/-- The `j`-th power of geometric Frobenius fixes the spectrum map from the chosen
+embedding of the degree-`j` residue extension. -/
+theorem localResidueSpectrumMap_frobenius_pow_comp {j : ℕ} (hj : j ≠ 0)
+    (e : letI := placeClosedResidueAlgebra v; E[j] →ₐ[k] κ) :
+    letI := placeClosedResidueAlgebra v
+    localResidueSpectrumMap v gF[j] ≫ sp[e.toRingHom] = sp[e.toRingHom] := by
+  let := placeClosedResidueAlgebra v
+  change sp[(localResidueAction v gF[j]).toRingHom] ≫ sp[e.toRingHom] = _
+  rw [← specMap_comp]
+  exact congrArg (fun h => sp[h]) (RingHom.ext fun t =>
+    geometricFrobenius_fixes_finite_point v hj e t)
+
 /-- A point of the closed fibre of a smooth place model over the degree-`j`
 residue extension lifts to the valuation ring in the algebraic closure of
 the finite-place completion. The lift reduces to the point through the
@@ -164,31 +229,8 @@ theorem exists_equivariant_localPointLift {X : Scheme.{u}} (f : X ⟶ Spec[O]) [
       a ≫ f = sp[valuationSubringToLocalClosureIntegers v] ∧
       Scheme.closedGeometricPoint A ≫ a = sp[e.toRingHom] ≫ x ∧
       localIntegerSpectrumMap v gF[j] ≫ a = a := by
-  let := placeClosedResidueAlgebra v
   let : Finite (E[j]) := Module.finite_of_finite k
-  obtain ⟨B, _, _, _, _, _, _, hetale, π, _, a, hπ, ha, hax⟩ :=
-    exists_unramified_smooth_lift v f x hx
-  let : Algebra.Etale Oc B := hetale
-  let z : Spec[κ] ⟶ Spec[B] := sp[e.toRingHom.comp π]
-  have hz : z ≫ Spec.algebraMap Oc B =
-      Scheme.closedGeometricPoint A ≫ sp[completedIntegersToLocalClosure v] := by
-    change sp[e.toRingHom.comp π] ≫ sp[algebraMap Oc B] =
-      sp[residue A] ≫ sp[completedIntegersToLocalClosure v]
-    rw [← specMap_comp, ← specMap_comp, RingHom.comp_assoc, hπ,
-      completedIntegersToLocalClosure_residue, completedResidueMap]
-    exact congrArg (fun h => sp[h]) (RingHom.ext fun t =>
-      e.commutes ((completionResidueEquiv v).symm (residue Oc t)))
-  have hzg : localResidueSpectrumMap v gF[j] ≫ z = z := by
-    change sp[(localResidueAction v gF[j]).toRingHom] ≫ sp[e.toRingHom.comp π] = _
-    rw [← specMap_comp]
-    exact congrArg (fun h => sp[h]) (RingHom.ext fun t =>
-      geometricFrobenius_fixes_finite_point v hj e (π t))
-  obtain ⟨b, hb, hbz, hbg⟩ := exists_fixed_local_etale_lift v gF[j] z hz hzg
-  refine ⟨b ≫ a, ?_, ?_, by rw [← Category.assoc, hbg]⟩
-  · rw [Category.assoc, ha, ← Category.assoc, hb, ← specMap_comp,
-      completedIntegersToLocalClosure_comp]
-  · rw [← Category.assoc, hbz]
-    change sp[e.toRingHom.comp π] ≫ a = _
-    rw [specMap_comp, Category.assoc, hax]
+  obtain ⟨a, ha, hax, hfix⟩ := exists_residueStabilizer_fixed_localPointLift v f e x hx
+  exact ⟨a, ha, hax, hfix _ (localResidueSpectrumMap_frobenius_pow_comp v hj e)⟩
 
 end Langlands.Shimura.PEL.HarrisKottwitz

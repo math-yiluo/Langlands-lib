@@ -1,0 +1,9 @@
+# Compact Cartan character formulas under equivalence of linear realizations
+
+Let `R` and `S` be real reductive groups realized in the same ambient algebra. Suppose a continuous multiplicative equivalence `e` identifies their maps to the ambient units. The resulting Lie algebra equivalence takes a Cartan subalgebra `𝔱` of `R` to its image in `S`.
+
+`compactWeylEquivOfToUnitsEquiv` identifies the compact Weyl quotients for these two subalgebras. The group equivalence identifies the identity components and the compact Cartan subgroups. It therefore takes the normalizer of the compact Cartan in the identity component to the corresponding normalizer, and it identifies the centralizers that form the kernels of conjugation on the compact Cartan.
+
+`isCompactCartanCharacterFormula_toUnitsEquiv` transports the formula `IsCompactCartanCharacterFormula` when the two Cartan involutions agree, `𝔱` is compact, and the norm-one group of `R` is all of `R`. The input formula on the norm-one group of `R` uses the pullback of a function on `S` along `e`. The output formula applies on the norm-one group of `S` with the transported parameter and transported root set.
+
+The proof transports continuous Cartan characters by precomposition with the inverse Cartan equivalence. The adjoint intertwining identity for equivalent linear realizations gives compatibility with the Weyl action on forms and the action on the complex root spaces. Conjugacy of the restricted real adjoint maps preserves their determinants. The Lie algebra equivalence identifies the two minus eigenspaces of the Cartan involution, and both split Lie algebras vanish by compactness, so the powers of `−1` agree. Invariance of the Weyl discriminant transfers the regularity hypothesis. Reindexing the denominator product by the equivalence on forms and the numerator sum by the Weyl equivalence gives the formula.

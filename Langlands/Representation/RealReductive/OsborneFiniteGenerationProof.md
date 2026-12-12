@@ -5,9 +5,11 @@ real reductive group of inner type, a minimal parabolic pair `P` with split part
 nilradical `𝔫`, and an admissible `(𝔤_ℂ, K)`-module `X` that is finitely generated over `U(𝔤_ℂ)`.
 Then `X` is finitely generated over `U(𝔫_ℂ)` (`GKModule.IsNilradicalFinitelyGenerated`).
 
-`ParabolicPair.finite_nilradicalEnveloping_of_stable_generators` gives the Lie algebra
-argument independently of the compact group action. It assumes a finite-dimensional
-`U(𝔤_ℂ)`-generating subspace preserved by `𝔨_ℂ` and `Z(𝔤_ℂ)`.
+`ParabolicPair.exists_moduleFiltration_succ_le_of_stable_submodule` gives the
+degree filtration recurrence for a finite-dimensional subspace preserved by
+`𝔨_ℂ` and `Z(𝔤_ℂ)`. When the subspace generates the module over `U(𝔤_ℂ)`,
+`ParabolicPair.finite_nilradicalEnveloping_of_stable_generators` deduces finite
+generation over `U(𝔫_ℂ)`.
 The resulting finite generation over `U(𝔫_ℂ)` makes the quotient by
 `ParabolicPair.nilradicalActionSpan` finite-dimensional. The images of the enveloping
 generators span the quotient over `ℂ` since all `𝔫_ℂ` operators have zero image there
@@ -80,7 +82,10 @@ here follows the same mechanism: elements of `U(𝔤_ℂ)` are integral over `Z(
   step 4.
 - `GKModule.moduleSymmetricAction_symbolTracePower_eq_zero_of_stable`: step 2.
 - `GKModule.exists_center_stable_generates`: step 1.
-- `ParabolicPair.finite_nilradicalEnveloping_of_stable_generators`: steps 2–6.
+- `ParabolicPair.exists_moduleFiltration_succ_le_of_stable_submodule`: the recurrence
+  \(F_{m+1}\subseteq F_m+\mathfrak n_{\mathbf C} F_m\) for all sufficiently large \(m\).
+- `ParabolicPair.finite_nilradicalEnveloping_of_stable_generators`: finite generation
+  from the recurrence in step 6.
 - `ParabolicPair.finiteDimensional_nilradicalCoinvariants_of_stable_generators`: the dimension
   bound on `V / 𝔫_ℂ V`.
 - `GKModule.isNilradicalFinitelyGenerated`: the theorem for one module.

@@ -1,0 +1,9 @@
+# The fields in a regular similitude centralizer
+
+`similitudeRegularCentralizerFieldsExistence` proves the existence of the number fields and the pushout in `SimilitudeRegularCentralizerFieldsExistence`. These are the field coordinates for the regular similitude centralizer in Clozel, *The fundamental lemma for stable base change*, Duke Math. J. 61 (1990), §6.2, printed pp. 285–287.
+
+The local torus test says that the completed centralizer points commute. Rational points inject into the completed affine point group because regular-function evaluation is compatible with the coefficient embedding. This gives commutativity of rational similitudes that centralize the representative.
+
+For a skew element \(x\) of the ambient algebra centralizer, the Cayley transform \((1+x)(1-x)^{-1}\) is a unitary point of the same centralizer. Both denominators for the transform and its inverse are units in the division algebra. Commuting with the transform is equivalent to commuting with \(x\), since the transform plus one equals \(2(1-x)^{-1}\). Thus the skew elements commute. The CM centre contains a nonzero central skew scalar. For every element \(z\), both \(z-\sigma(z)\) and the product of that scalar with \(z+\sigma(z)\) are skew. These two expressions recover \(z\), so the centralizer algebra is commutative.
+
+The centralizer is already a division ring, which makes it a field \(P\). It contains the underlying unit of the similitude, hence every element that commutes with \(P\) belongs to \(P\). The dimension formula for a self-centralizing subfield gives \([P:M]=n\). The restricted involution is nontrivial on \(M\), so its fixed field \(K\) has \([P:K]=2\). The fixed-field tensor equivalence identifies \(P\) with \(M\otimes_k K\) by multiplication and gives both the pushout and \([K:k]=n\). The norm formula is the product over the two automorphisms of \(P/K\), the identity and the restricted involution.

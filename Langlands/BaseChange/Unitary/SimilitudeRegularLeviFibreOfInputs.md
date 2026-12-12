@@ -1,0 +1,5 @@
+# Regular Levi fibre reduction from block Gram realization
+
+`SimilitudeRegularLeviFibreReductionOfInputs E` gives the published regular Levi fibre reduction under `SimilitudeModel.SimilitudeBlockGramRealization` for the base and upper models of `E`. The conclusion retains the regular class description hypothesis, the minimality condition on the chosen proper standard Levi and the two rational class correspondences.
+
+The class description puts the ordinary and twisted Gram parameters in the regular commutant. For a parameter in a standard Levi, that commutant is block diagonal. Realizing the same Gram matrix by a block-diagonal frame then places the presented class in the Levi by a rational conjugation. This isolates the linear algebra in the descent argument of Clozel, *The fundamental lemma for stable base change*, Duke Math. J. 61 (1990), Lemma 2.12, pp. 267–268, using the class parameters of Labesse, *Cohomologie, stabilisation et changement de base*, Astérisque 257 (1999), Proposition 2.5.3, pp. 61–62.

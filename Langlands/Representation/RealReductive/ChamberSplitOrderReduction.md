@@ -21,11 +21,12 @@ multiplicativity of principal symbols. Applying this lift to the
 homogeneous multipliers produces an operator in the left annihilator
 with the prescribed split symbol.
 
-`exists_chamberSplitLift_mem_evaluationFiltration` then subtracts the lift
+`exists_chamberSplitLift_mem_evaluationFiltration_on` then subtracts the lift
 of that symbol. The radial remainder has split order at most one less
 than the degree of the input polynomial. Since the operator in the
 annihilator has zero radial evaluation, the lifted polynomial has
-evaluation in that smaller filtration.
+evaluation in that smaller filtration. The coefficient domain passes
+from the radial remainder to the evaluation filtration.
 
 This is the degree reduction in the proof of Theorem 4.1 of Casselman and
 Miličić, *Asymptotic behavior of matrix coefficients of admissible

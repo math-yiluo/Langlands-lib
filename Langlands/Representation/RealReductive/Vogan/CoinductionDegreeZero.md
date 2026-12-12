@@ -1,0 +1,3 @@
+# Derived coinduction after a degree-zero stage
+
+The comparison in Mœglin–Waldspurger I.7, printed p. 628, includes an intermediate induction concentrated in degree zero. `coinductionDegreeZero` gives the resolution-level comparison when the intermediate right-adjoint complex is exact in positive degrees. The degree-zero cohomology map is an isomorphism from the kernel of the first differential since there are no boundaries at degree zero. Its inverse, followed by the inclusion of that kernel, augments the intermediate complex into an injective resolution. Applying the next right adjoint gives the same cochain complex as applying the two right adjoints successively to the original resolution.

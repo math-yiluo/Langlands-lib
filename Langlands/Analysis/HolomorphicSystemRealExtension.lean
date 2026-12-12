@@ -82,6 +82,19 @@ private theorem eqOn_zero_of_coordinateInclusion [FiniteDimensional ℂ E]
   filter_upwards [hnear] with z hmem
   exact (hundo z) ▸ hz (down z) hmem
 
+/-- Two analytic functions on a preconnected open coordinate domain that
+agree on its real slice agree everywhere in the domain. -/
+theorem eqOn_of_realCoordinateInclusion [FiniteDimensional ℂ E]
+    {U : Set (ι → ℂ)} (hU : IsOpen U) (hc : IsPreconnected U)
+    {a : ι → ℝ} (ha : realCoordinateInclusion a ∈ U)
+    {F G : (ι → ℂ) → E} (hF : AnalyticOnNhd ℂ F U) (hG : AnalyticOnNhd ℂ G U)
+    (hreal : ∀ x : ι → ℝ, realCoordinateInclusion x ∈ U →
+      F (realCoordinateInclusion x) = G (realCoordinateInclusion x)) :
+    EqOn F G U := by
+  have hzero := eqOn_zero_of_coordinateInclusion hU hc ha (hF.sub hG)
+    (fun x hx => sub_eq_zero.mpr (hreal x hx))
+  exact fun z hz => sub_eq_zero.mp (hzero (x := z) hz)
+
 variable [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E] [CompleteSpace E]
 
 private theorem realPath_eq_linearPathSolution (B : C(I, E →L[ℂ] E)) (g : ℝ → E)

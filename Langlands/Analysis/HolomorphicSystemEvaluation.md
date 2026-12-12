@@ -10,8 +10,9 @@ from the solutions they evaluate.
 linearly by a finite-dimensional complex normed space. On the solution
 domain, Lean decomposes evaluation into rank-one operators given by
 basis evaluations and their coordinate functionals. Each basis evaluation
-is differentiable because it solves the system. The finite sum is
-differentiable as an operator-valued function.
+is differentiable because it solves the system.
+`differentiableOn_continuousLinearMap_of_apply` abstracts the finite-basis
+argument to operator-valued functions with differentiable vector evaluations.
 
 For evaluation along a segment, the vector-valued Grönwall bound applies
 to every solution in the family. Lean bounds its initial value by the

@@ -18,9 +18,10 @@ function in a translated exponential chart. The split exponential
 addition law identifies this chart expression with the jet on the split
 part.
 
-`exists_chamberLogarithmicJetSystem` transports the directional equations
+`exists_chamberLogarithmicJetSystem_on` transports the directional equations
 from `ChamberSplitJets` to the coordinate vectors. Each matrix entry has
-a holomorphic representative on the unit polydisc in the simple-root
-exponentials. The finite matrix action assembles these entries into
+a holomorphic representative in the simple-root exponentials on the
+nonvanishing domain of the radial denominators. The finite matrix action assembles these entries into
 holomorphic endomorphisms of the jet space. Expanding a real direction
 in the coordinate basis gives the full Fréchet derivative equation.
+`exists_chamberLogarithmicJetSystem` specializes the result to the unit polydisc.

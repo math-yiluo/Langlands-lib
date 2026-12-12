@@ -2,7 +2,6 @@ import Langlands.Covering.GenuineArchimedeanSeries
 import Langlands.Geometry.Manifold.SmoothLocalParametricIntegral
 
 /-! # Archimedean differentiation of adelic integrals -/
-/-! # Locally uniform archimedean differentiation of adelic series -/
 
 noncomputable section
 
@@ -86,19 +85,18 @@ def integralLeftTranslations {Ω : Type w} [MeasurableSpace Ω]
     (a : Ω → E) (μ : MeasureTheory.Measure Ω) (φ : E → ℂ) : E → ℂ :=
   fun e => ∫ x, φ (a x * e) ∂μ
 
-/-- Integrating left translates of an archimedean-smooth function preserves
-archimedean smoothness if all enveloping derivatives admit integrable bounds
-uniform over compact sets of evaluation points. -/
-theorem archimedeanSmooth_integral_of_dominated_envelopingDerivatives
+/-- Integrating weighted left translates preserves archimedean smoothness given
+integrable bounds on their enveloping derivatives, uniform on compact sets. -/
+theorem archimedeanSmooth_weightedIntegral_of_dominated_envelopingDerivatives
     {Ω : Type w} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
-    (a : Ω → E) (hp : IsLocalHomeomorph p) {φ : E → ℂ}
+    (a : Ω → E) (weight : Ω → ℂ) (hp : IsLocalHomeomorph p) {φ : E → ℂ}
     (hφ : IsArchimedeanSmooth p φ)
     (hmeas : ∀ D (e : E), MeasureTheory.AEStronglyMeasurable
-      (fun x => envelopingDerivative p D φ (a x * e)) μ)
+      (fun x => weight x * envelopingDerivative p D φ (a x * e)) μ)
     (hdom : ∀ D (C : Set E), IsCompact C → ∃ b : Ω → ℝ,
       MeasureTheory.Integrable b μ ∧ ∀ x e, e ∈ C →
-        ‖envelopingDerivative p D φ (a x * e)‖ ≤ b x) :
-    IsArchimedeanSmooth p (integralLeftTranslations a μ φ) := by
+        ‖weight x * envelopingDerivative p D φ (a x * e)‖ ≤ b x) :
+    IsArchimedeanSmooth p (fun e => ∫ x, weight x * φ (a x * e) ∂μ) := by
   intro g
   obtain ⟨o, ho, hp'⟩ := hp (1 : E)
   let v (z : G∞) := AdelicGL.ofInfinite K r ((coords).symm z)
@@ -117,22 +115,27 @@ theorem archimedeanSmooth_integral_of_dominated_envelopingDerivatives
   have hpLift (z : G∞) (hz : z ∈ U) : p (lift z) = v z :=
     (congrFun hp' _).trans (o.right_inv hz)
   let F (D : EnvelopingAlgebra K r) (x : Ω) (z : G∞) :=
-    envelopingDerivative p D φ (a x * g * lift z)
-  have hlift (x : Ω) := archimedeanLift_tsum_smooth (fun _ : Unit => φ) hp.isOpenMap
-    (fun _ => hφ) (fun D C hC => by
+    weight x * envelopingDerivative p D φ (a x * g * lift z)
+  have hlift (x : Ω) := archimedeanLift_tsum_smooth (fun _ : Unit => weight x • φ) hp.isOpenMap
+    (fun _ => hφ.smul (weight x)) (fun D C hC => by
       obtain ⟨b, _, hbound⟩ := hdom D _ (hC.image (continuous_const.mul continuous_id :
         Continuous (fun y : E => (a x)⁻¹ * y)))
       refine ⟨fun _ => b x, Summable.of_finite, fun _ y hy => ?_⟩
-      simpa only [mul_inv_cancel_left] using hbound x ((a x)⁻¹ * y) ⟨y, hy, rfl⟩)
+      rw [envelopingDerivative_smul hp.isOpenMap D (weight x) hφ]
+      simpa only [Pi.smul_apply, smul_eq_mul, mul_inv_cancel_left] using
+        hbound x ((a x)⁻¹ * y) ⟨y, hy, rfl⟩)
     hU hLift hpLift (a x * g)
+  have hsum (D : EnvelopingAlgebra K r) (x : Ω) (z : G∞) :
+      (∑' _ : Unit, envelopingDerivative p D (weight x • φ) (a x * g * lift z)) = F D x z := by
+    simp only [F, tsum_fintype, Finset.univ_unique, Finset.sum_singleton,
+      envelopingDerivative_smul hp.isOpenMap D (weight x) hφ, Pi.smul_apply, smul_eq_mul]
   have hs (D : EnvelopingAlgebra K r) (x : Ω) :
       ContMDiffOn 𝓘∞ 𝓘(ℝ, ℂ) ∞ (F D x) U := by
-    simpa only [F, tsum_fintype, Finset.univ_unique, Finset.sum_singleton] using (hlift x).1 D
+    simpa only [hsum] using (hlift x).1 D
   have hder (D : EnvelopingAlgebra K r) (x : Ω) (X : GroupLieAlgebra 𝓘∞ G∞)
       (z : G∞) (hz : z ∈ U) :
       groupDirectionalValue 𝓘∞ X (F D x) z = F (realGenerator X * D) x z := by
-    simpa only [F, tsum_fintype, Finset.univ_unique, Finset.sum_singleton] using!
-      (hlift x).2 D X hz
+    simpa only [hsum] using! (hlift x).2 D X hz
   have hmeas' (D : EnvelopingAlgebra K r) (z : G∞) :
       MeasureTheory.AEStronglyMeasurable (fun x => F D x z) μ := by
     simpa only [F, mul_assoc] using hmeas D (g * lift z)
@@ -146,7 +149,7 @@ theorem archimedeanSmooth_integral_of_dominated_envelopingDerivatives
     simpa only [F, mul_assoc] using hbound x (g * lift y) ⟨y, hy, rfl⟩
   have hloc := contMDiffOn_integral_of_dominated_invariantDerivatives hU F
     (fun X D => realGenerator X * D) hs hder (fun D z _ => hmeas' D z) hdom' 1
-  have hloc' : ContMDiffOn 𝓘∞ 𝓘(ℝ, ℂ) ∞ (fun z => ∫ x, φ (a x * (g * lift z)) ∂μ) U := by
+  have hloc' : ContMDiffOn 𝓘∞ 𝓘(ℝ, ℂ) ∞ (fun z => ∫ x, weight x * φ (a x * (g * lift z)) ∂μ) U := by
     simpa only [F, envelopingDerivative_one hp.isOpenMap hφ, mul_assoc] using hloc
   obtain ⟨h, hh⟩ := exists_smooth_extension_near_one hU h1 hloc'
   refine ⟨h, ?_⟩
@@ -161,8 +164,25 @@ theorem archimedeanSmooth_integral_of_dominated_envelopingDerivatives
     change o.symm (AdelicGL.ofInfinite K r ((coords).symm (t y))) = y
     rw [htz, ContinuousMulEquiv.symm_apply_apply, ← hz, show p y = o y from congrFun hp' y]
     exact o.left_inv hy
-  change h.val ((coords).symm (t y)) = ∫ x, φ (a x * (g * lift (t y))) ∂μ at hhy
+  change h.val ((coords).symm (t y)) = ∫ x, weight x * φ (a x * (g * lift (t y))) ∂μ at hhy
   rw [hly, htz, ContinuousMulEquiv.symm_apply_apply] at hhy
   exact hhy.symm
+
+/-- Integrating left translates preserves archimedean smoothness given integrable
+bounds on their enveloping derivatives, uniform on compact sets. -/
+theorem archimedeanSmooth_integral_of_dominated_envelopingDerivatives
+    {Ω : Type w} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+    (a : Ω → E) (hp : IsLocalHomeomorph p) {φ : E → ℂ}
+    (hφ : IsArchimedeanSmooth p φ)
+    (hmeas : ∀ D (e : E), MeasureTheory.AEStronglyMeasurable
+      (fun x => envelopingDerivative p D φ (a x * e)) μ)
+    (hdom : ∀ D (C : Set E), IsCompact C → ∃ b : Ω → ℝ,
+      MeasureTheory.Integrable b μ ∧ ∀ x e, e ∈ C →
+        ‖envelopingDerivative p D φ (a x * e)‖ ≤ b x) :
+    IsArchimedeanSmooth p (integralLeftTranslations a μ φ) := by
+  change IsArchimedeanSmooth p (fun e => ∫ x, φ (a x * e) ∂μ)
+  simpa only [one_mul] using
+    archimedeanSmooth_weightedIntegral_of_dominated_envelopingDerivatives (μ := μ) a (fun _ => 1) hp hφ
+      (by simpa only [one_mul] using hmeas) (by simpa only [one_mul] using hdom)
 
 end Langlands.Covering.GenuineAutomorphic

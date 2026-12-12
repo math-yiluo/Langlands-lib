@@ -123,6 +123,30 @@ theorem logarithmicMonodromyAmplitude_comp (hN : ∀ i, N i ^ d i = 0) (w : ι �
     monodromyTuplePower_neg_mul hcomm hN]
   rfl
 
+/-- Evaluation with fixed period operators gives a descended monodromy amplitude
+that is jointly holomorphic with respect to the remaining parameters. -/
+theorem exists_logarithmicParameterMonodromyAmplitude [DecidableEq ι]
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] {U : Set X}
+    {ev : X × (ι → ℂ) → V →L[ℂ] E} (hU : IsOpen U) (hN : ∀ i, N i ^ d i = 0)
+    (hev : DifferentiableOn ℂ ev (U ×ˢ logarithmicDomain r))
+    (hshift : ∀ p ∈ U, ∀ w ∈ logarithmicDomain r, ∀ i : ι,
+      ev (p, w + logarithmicPeriod (Pi.single i 1)) =
+        (ev (p, w)).comp (monodromyBlockPower (χ i) (N i) (d i) 1)) :
+    ∃ Q : X × (ι → ℂ) → V →L[ℂ] E, DifferentiableOn ℂ Q (U ×ˢ puncturedPolydisc r) ∧
+      ∀ p ∈ U, ∀ w ∈ logarithmicDomain r,
+        Q (p, coordinateExp w) =
+          logarithmicMonodromyAmplitude (fun t => ev (p, t)) χ N d hcomm w := by
+  let F (q : X × (ι → ℂ)) :=
+    logarithmicMonodromyAmplitude (fun t => ev (q.1, t)) χ N d hcomm q.2
+  have hF : DifferentiableOn ℂ F (U ×ˢ logarithmicDomain r) :=
+    hev.clm_comp (((differentiable_monodromyTuplePower χ N d hcomm).comp
+      (differentiable_logarithmicPeriodParameter.neg.comp differentiable_snd)).differentiableOn)
+  have hperiod : ∀ p ∈ U, ∀ w ∈ logarithmicDomain r, ∀ n : ι → ℤ,
+      F (p, w + logarithmicPeriod n) = F (p, w) :=
+    fun p hp w hw n => logarithmicMonodromyAmplitude_periodic hcomm hN (hshift p hp) hw n
+  exact ⟨logarithmicParameterDescent F, differentiableOn_logarithmicParameterDescent hU hF hperiod,
+    fun _ hp _ hw => logarithmicParameterDescent_coordinateExp hperiod hp hw⟩
+
 end Amplitude
 
 end Langlands.Analysis

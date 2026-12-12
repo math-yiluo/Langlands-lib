@@ -226,6 +226,56 @@ theorem AreTraceCompatible.covolume_eq_iff [IsSimpleRing B]
     Measure.coe_nnreal_smul_apply, Measure.coe_nnreal_smul_apply]
   exact ENNReal.mul_right_inj (ENNReal.coe_ne_zero.mpr ha.ne') ENNReal.coe_ne_top
 
+/-- Two trace-compatible Haar measures for one involution agree. -/
+theorem AreTraceCompatible.measure_eq [IsSimpleRing B]
+    {m m' : Measure σ.SlicePoints} (hm : AreTraceCompatible σ σ m m') : m = m' := by
+  obtain ⟨μ₁, μf, μ₁', μf', c, hm, hm', hd, hd', Λ, hΛ, N, hN, hvolume⟩ := hm
+  let : μ₁.IsHaarMeasure := hm.slice_haar
+  let : μ₁'.IsHaarMeasure := hm'.slice_haar
+  let : μf.IsHaarMeasure := hm.finite_haar
+  let : μf'.IsHaarMeasure := hm'.finite_haar
+  have hreal : μ₁' = μ₁ := hd.haar_eq hd'
+  let : Module.IsTorsionFree ℤ B := Module.IsTorsionFree.trans_faithfulSMul ℤ ℚ B
+  let : Module.Finite ℤ (σ.congruenceLieLattice Λ N) :=
+    Module.Finite.of_fg (congruenceLieLattice_fg σ _ hΛ.fg hΛ.span hN)
+  let b := Module.finBasis ℤ (σ.congruenceLieLattice Λ N)
+  have hfinite : μf' = μf :=
+    σ.haar_eq_of_finiteCongruenceTraceVolume_eq μf μf' hΛ.fg hΛ.span hN.ne' b
+      (hvolume N hN (dvd_refl N) b b).symm
+  have h := hm.eq_smul_of_factors hm' (a := 1) (b := 1)
+    (by simpa only [one_smul] using hreal) (by simpa only [one_smul] using hfinite)
+  simpa only [one_mul, one_smul] using h.symm
+
+/-- Counting quotient masses for equal involutions agree under trace compatibility. -/
+theorem AreTraceCompatible.covolume_eq_of_involution_eq [IsSimpleRing B]
+    {m : Measure σ.SlicePoints} {m' : Measure τ.SlicePoints}
+    {ν : Measure (LeftQuotient σ.rationalSliceSubgroup)}
+    {ν' : Measure (LeftQuotient τ.rationalSliceSubgroup)}
+    (hm : AreTraceCompatible σ τ m m') (hστ : σ = τ)
+    (hν : IsCompatible σ.rationalSliceSubgroup m Measure.count ν)
+    (hν' : IsCompatible τ.rationalSliceSubgroup m' Measure.count ν') :
+    ν Set.univ = ν' Set.univ := by
+  subst τ
+  have h := sliceQuotient_eq_smul hν hν' (a := 1)
+    (by simpa only [one_smul] using hm.measure_eq.symm)
+  have hν'ν : ν' = ν := by simpa only [one_smul] using h
+  rw [hν'ν]
+
+/-- A central Hermitian twist preserves the covolume for trace-compatible measures. -/
+theorem AreTraceCompatible.covolume_eq_of_central_twist [IsSimpleRing B]
+    {h : Bˣ} {hh : σ (h : B) = h} (hc : (h : B) ∈ Subring.center B)
+    {m : Measure σ.SlicePoints} {m' : Measure (σ.hermitianTwist h hh).SlicePoints}
+    {ν : Measure (LeftQuotient σ.rationalSliceSubgroup)}
+    {ν' : Measure (LeftQuotient (σ.hermitianTwist h hh).rationalSliceSubgroup)}
+    (hm : AreTraceCompatible σ (σ.hermitianTwist h hh) m m')
+    (hν : IsCompatible σ.rationalSliceSubgroup m Measure.count ν)
+    (hν' : IsCompatible (σ.hermitianTwist h hh).rationalSliceSubgroup m' Measure.count ν') :
+    ν Set.univ = ν' Set.univ := by
+  have hστ : σ.hermitianTwist h hh = σ := ext_of_apply_eq fun x => by
+    rw [hermitianTwist_apply, mul_assoc, Subring.mem_center_iff.mp hc (σ x),
+      ← mul_assoc, Units.inv_mul, one_mul]
+  exact hm.covolume_eq_of_involution_eq hστ.symm hν hν'
+
 /-- A trace-compatible choice of Haar measures with equal rational quotient masses. -/
 def HasEqualTraceCovolumes (σ τ : Shimura.AlgebraInvolution ℚ B) : Prop :=
   ∃ (m : Measure σ.SlicePoints) (m' : Measure τ.SlicePoints)

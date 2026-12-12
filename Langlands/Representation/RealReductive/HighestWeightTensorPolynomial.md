@@ -1,0 +1,5 @@
+# Central polynomials for shifted tensor weights
+
+The polynomial `weightShiftPolynomial` has one factor \(T-p(\Lambda-\eta_i)\) for each weight \(\eta_i\) in a finite indexed family. Here \(p\) belongs to the symmetric algebra of the Cartan subalgebra and \(\Lambda\) is a point of its dual. If \(p\) and the weight family are Weyl invariant, each coefficient is invariant. Simultaneously reflecting \(\Lambda\) and the weights leaves the factors unchanged up to reindexing.
+
+The Harish–Chandra isomorphism lifts these coefficients to the enveloping center. For the mirror Verma convention, the center of the left action is evaluated by first applying `vermaCenterAntipode` and then evaluating the Harish–Chandra image at \(-(\nu+\rho)\). The scalar on the nonzero Verma generator agrees with `SortedWeightBasis.highestWeightCharacter`. The resulting center polynomial specializes at the character of highest weight \(\nu\) to the product with roots equal to the central scalars at \(\nu+\eta_i\). This is `exists_centerPolynomial_map_highestWeightCharacter`.

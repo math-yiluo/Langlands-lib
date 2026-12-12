@@ -11,6 +11,13 @@ It agrees with the product times the absolutely convergent integral where all
 the shifted real root gaps are positive. Each coordinate uses twice Euclidean
 area.
 
+`kpComplexPlaceIntertwiningEntire` assumes compact finiteness of the adelic
+section and gives the same agreement on the region of convergence with an
+entire function. Flat restriction carries the adelic compact orbit span to
+a finite-dimensional space containing the local compact translates. The
+proof uses the full angular-weight normalization of the compact-finite
+complex intertwiner.
+
 The proof applies `kpComplexPlaceFlatRestriction` at the point obtained by
 removing the complex component of the original evaluation point. It then
 evaluates the complex intertwiner at that component. The comparison of weights

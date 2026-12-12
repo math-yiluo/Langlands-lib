@@ -110,6 +110,35 @@ private def finConsLinear : ((Fin n → ℂ) × ℂ) →L[ℂ] (Fin (n + 1) → 
   (ContinuousLinearMap.snd ℂ _ _).finCons (M := fun _ : Fin (n + 1) => ℂ)
     (ContinuousLinearMap.fst ℂ _ _)
 
+/-- The iterated Cauchy coefficients of a jointly holomorphic function
+are holomorphic in the parameters. -/
+theorem differentiableOn_polydiscTaylorCoeff_parameter
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimensional ℂ X]
+    {U : Set X} (hU : IsOpen U) {ρ R : Fin n → ℝ} (hρ : ∀ i, 0 < ρ i)
+    (hρR : ∀ i, ρ i < R i) {f : X × (Fin n → ℂ) → ℂ}
+    (hf : DifferentiableOn ℂ f (U ×ˢ polydisc R)) (k : Fin n → ℕ) :
+    DifferentiableOn ℂ (fun p => polydiscTaylorCoeff ρ (fun z => f (p, z)) k) U := by
+  induction n with
+  | zero =>
+    exact hf.comp (differentiable_id.prodMk (differentiable_const 0)).differentiableOn
+      (fun p hp => ⟨hp, fun i => Fin.elim0 i⟩)
+  | succ n ih =>
+    let g (q : (X × (Fin n → ℂ)) × ℂ) := f (q.1.1, Fin.cons q.2 q.1.2)
+    have hmap : Differentiable ℂ (fun q : (X × (Fin n → ℂ)) × ℂ =>
+        (q.1.1, finConsLinear (q.1.2, q.2))) :=
+      (differentiable_fst.comp differentiable_fst).prodMk
+        (finConsLinear.differentiable.comp
+          ((differentiable_snd.comp differentiable_fst).prodMk differentiable_snd))
+    have hg : DifferentiableOn ℂ g ((U ×ˢ polydisc (Fin.tail R)) ×ˢ ball 0 (R 0)) :=
+      hf.comp hmap.differentiableOn
+        (fun _ hq => ⟨hq.1.1, mem_polydisc_cons hq.2 hq.1.2⟩)
+    have ht := SeveralComplex.differentiableOn_taylorCoeff
+      (hU.prod (isOpen_polydisc (Fin.tail R))) (hρ 0) (hρR 0) (hρR 0)
+      (f := g) (fun w hw => hg.comp
+        (differentiable_id.prodMk (differentiable_const w)).differentiableOn
+        (fun _ hq => ⟨hq, hw⟩)) hg.continuousOn (k 0)
+    exact ih (fun i => hρ i.succ) (fun i => hρR i.succ) ht (Fin.tail k)
+
 private theorem differentiableOn_firstTaylorCoeff {ρ R : Fin (n + 1) → ℝ}
     (hρ : 0 < ρ 0) (hρR : ρ 0 < R 0)
     {f : (Fin (n + 1) → ℂ) → ℂ} (hf : DifferentiableOn ℂ f (polydisc R)) (k : ℕ) :

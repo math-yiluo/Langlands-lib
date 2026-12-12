@@ -27,6 +27,9 @@ of exponent dividing \(n\). Uniqueness of the upper unitriangular lift
 transfers the inducing invariance. The squared complex norm is the
 adelic norm of the inserted idele, so the half modulus and the height
 twist give the principal-series character at \(z\).
+The diagonal computation is `kpComplexPlaceDiagonalTwistedWeight`,
+which applies to any character with the stated complex diagonal
+parameters and shifts its exponents by the twist.
 
 The local principal-series flat functions and their standard integral
 appear in Kazhdan and Patterson,

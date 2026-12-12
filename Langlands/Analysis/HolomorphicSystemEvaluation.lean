@@ -12,8 +12,29 @@ set_option autoImplicit false
 
 namespace Langlands.Analysis
 
-variable {ι E V : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℂ E]
+variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+
+/-- In finite dimension, differentiability of an operator-valued function follows
+from differentiability after evaluation on each vector. -/
+theorem differentiableOn_continuousLinearMap_of_apply
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X]
+    {F : X → V →L[ℂ] E} {s : Set X}
+    (hF : ∀ v, DifferentiableOn ℂ (fun z => F z v) s) :
+    DifferentiableOn ℂ F s := by
+  let b := Module.finBasis ℂ V
+  let coord i : V →L[ℂ] ℂ := LinearMap.toContinuousLinearMap (b.coord i)
+  let term i (z : X) := ContinuousLinearMap.smulRightL ℂ V E (coord i) (F z (b i))
+  have hterm (i : Fin (Module.finrank ℂ V)) : DifferentiableOn ℂ (term i) s :=
+    (ContinuousLinearMap.smulRightL ℂ V E (coord i)).differentiable.comp_differentiableOn (hF (b i))
+  refine (DifferentiableOn.fun_sum (u := Finset.univ) (fun i _ => hterm i)).congr ?_
+  intro z _
+  ext v
+  simp only [sum_apply, term, ContinuousLinearMap.smulRightL_apply_apply]
+  change F z v = ∑ i, (b.repr v i) • F z (b i)
+  simpa only [map_sum, map_smul] using congrArg (F z) (b.sum_repr v).symm
+
+variable {ι : Type*} [Fintype ι]
   {A : ι → (ι → ℂ) → E →L[ℂ] E} {U : Set (ι → ℂ)}
 
 /-- Evaluation of a linear family of solutions, extended by zero off the solution domain. -/
@@ -35,29 +56,15 @@ theorem restrictedSystemEvaluation_apply
 theorem differentiableOn_restrictedSystemEvaluation
     (φ : V →ₗ[ℂ] restrictedHolomorphicSystemSolutions A U) :
     DifferentiableOn ℂ (restrictedSystemEvaluation φ) U := by
-  classical
-  let b := Module.finBasis ℂ V
-  let coord i : V →L[ℂ] ℂ := LinearMap.toContinuousLinearMap (b.coord i)
-  let term i (z : ι → ℂ) := ContinuousLinearMap.smulRightL ℂ V E (coord i)
-    (restrictedSystemEvaluation φ z (b i))
-  have hterm (i : Fin (Module.finrank ℂ V)) : DifferentiableOn ℂ (term i) U := by
-    have hpoint : DifferentiableOn ℂ (fun z => restrictedSystemEvaluation φ z (b i)) U := by
-      obtain ⟨F, hF, hφ⟩ := (φ (b i)).property
-      have hdiff : DifferentiableOn ℂ F U := fun z hz =>
-        (hF z hz).differentiableAt.differentiableWithinAt
-      refine hdiff.congr ?_
-      intro z hz
-      rw [restrictedSystemEvaluation_apply φ hz, ← hφ]
-      rfl
-    exact (ContinuousLinearMap.smulRightL ℂ V E (coord i)).differentiable.comp_differentiableOn hpoint
-  refine (DifferentiableOn.fun_sum (u := Finset.univ) (fun i _ => hterm i)).congr ?_
-  intro z _
-  ext v
-  simp only [sum_apply, term, ContinuousLinearMap.smulRightL_apply_apply]
-  change restrictedSystemEvaluation φ z v =
-    ∑ i, (b.repr v i) • restrictedSystemEvaluation φ z (b i)
-  simpa only [map_sum, map_smul] using
-    congrArg (restrictedSystemEvaluation φ z) (b.sum_repr v).symm
+  apply differentiableOn_continuousLinearMap_of_apply
+  intro v
+  obtain ⟨F, hF, hφ⟩ := (φ v).property
+  have hdiff : DifferentiableOn ℂ F U := fun z hz =>
+    (hF z hz).differentiableAt.differentiableWithinAt
+  refine hdiff.congr ?_
+  intro z hz
+  rw [restrictedSystemEvaluation_apply φ hz, ← hφ]
+  rfl
 
 variable [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E]
 

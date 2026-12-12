@@ -1,0 +1,5 @@
+# The definite division algebra for the global realization
+
+The split-place invariants and real signatures use the local profile realization theorem. The parity residue is chosen in \(\{0,1\}\) to compensate for the division-place contribution and the number of real embeddings. At each CM place over the division place, the invariant has order equal to the degree of the algebra. Local division follows, and injectivity of multiplication descends through the completion. For degree one, the CM center with its conjugation gives the real and finite models by the one-by-one matrix chart, with trivial Brauer invariants.
+
+At the division place, evaluation at one cyclic split factor gives a map from the cyclic field to the real base field's finite completion. Together with the CM center it embeds the composite field in the corresponding CM completion. Tensoring that embedding with the algebra gives an injection into the same local division algebra. Finite-dimensionality makes injective multiplication surjective, proving division after scalar extension.

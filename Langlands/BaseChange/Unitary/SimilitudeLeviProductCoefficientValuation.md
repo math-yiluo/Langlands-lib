@@ -1,0 +1,7 @@
+# Valuations on the coefficient fields of a standard Levi
+
+The leading general linear blocks of a standard Levi are defined over the coefficient algebra. When the base coefficient algebra is a field, `coefficientFieldEquiv` identifies it with its unique component by a homeomorphic ring isomorphism. The theorem `discreteValuation_componentExtend_of_isField` shows that each upper coefficient field has ramification index one over that field.
+
+At an upper index exchanged by conjugation, the proof extends a component element by zero and adds its conjugate. The sum is fixed, so it comes from the multiplier algebra. This gives a continuous lift of evaluation. Evaluation factors through one multiplier component, and the lift supplies the continuous inverse to that field isomorphism. The normalized valuation on ground-field scalars follows from the unramified multiplier data. At fixed indices the proof uses the fixed-field comparison in `SimilitudeScalarValuation`.
+
+The coefficient extension is continuous componentwise by inserting the source variable at its own index and evaluating the extension. It carries a ground-field uniformizer to elements of normalized value \(\exp(-1)\) on both sides. A continuous field homomorphism sends integers to integers, so it preserves value one by applying integrality to an element and its inverse. Dividing a nonzero element by a power of the uniformizer reduces the full valuation comparison to that case.

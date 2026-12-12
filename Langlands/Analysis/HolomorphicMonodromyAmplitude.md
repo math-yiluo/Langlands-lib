@@ -20,3 +20,9 @@ invariant under all periods.
 Composition with the tuple power at the positive parameter recovers
 evaluation by the inverse identity. The amplitude is differentiable on
 the logarithmic domain whenever evaluation is differentiable there.
+
+For joint holomorphic evaluation with fixed basic period operators,
+`exists_logarithmicParameterMonodromyAmplitude` cancels the periods at
+each parameter and uses `logarithmicParameterDescent`. Its amplitude
+is holomorphic in the parameters and the active exponential coordinates
+together.

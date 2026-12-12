@@ -97,6 +97,15 @@ private theorem exponents_of_weightedAffineRayPolynomial_ne_zero {X : Type x}
     exact hν ⟨a, T + t • H, hn⟩
   simp [weightedAffineRayPolynomial, hz]
 
+/-- An affine ray in a strictly positive direction eventually lies in the open chamber. -/
+theorem eventually_affineRay_mem_openPositiveChamber (T H : P.splitPart)
+    (hH : H ∈ P.openPositiveChamber) :
+    ∀ᶠ t : ℝ in atTop, T + t • H ∈ P.openPositiveChamber :=
+  P.positiveRoots_finite.eventually_all.mpr fun α hα =>
+    (eventually_gt_atTop (-α T / α H)).mono fun t ht => by
+      rw [map_add, map_smul, smul_eq_mul]
+      linarith [(div_lt_iff₀ (hH α hα)).mp ht]
+
 private theorem eventually_shiftedAffineRayExpansion
     (E : CoefficientExpansion P (R.maximalCompact × R.maximalCompact)) {f : G → ℂ}
     (hE : E.IsChamberExpansion f) (a : R.maximalCompact × R.maximalCompact) (T H : P.splitPart)
@@ -108,12 +117,7 @@ private theorem eventually_shiftedAffineRayExpansion
       HasSum (fun ν => (p ν).eval (t : ℂ) * Complex.exp (z ν * (t : ℂ)))
         (Complex.exp ((P.rho (T + t • H) : ℂ) - (m : ℂ) * (t : ℂ)) *
           f ((a.1 : G) * (P.splitPartExp (T + t • H) : G) * (a.2 : G))) := by
-  have hopen : ∀ᶠ t : ℝ in atTop, T + t • H ∈ P.openPositiveChamber :=
-    P.positiveRoots_finite.eventually_all.mpr fun α hα =>
-      (eventually_gt_atTop (-α T / α H)).mono fun t ht => by
-        rw [map_add, map_smul, smul_eq_mul]
-        linarith [(div_lt_iff₀ (hH α hα)).mp ht]
-  filter_upwards [hopen] with t ht
+  filter_upwards [eventually_affineRay_mem_openPositiveChamber T H hH] with t ht
   obtain ⟨habs, hs⟩ := hE (T + t • H) ht a
   let c := Complex.exp ((P.rho (T + t • H) : ℂ) - (m : ℂ) * (t : ℂ))
   have hterm (ν : P.ComplexDual) :
@@ -200,9 +204,18 @@ def ChamberExpansionExponentComparisonStatement : Prop :=
       ∀ ν ∈ F.leadingExponents, ∀ H ∈ P.closedPositiveChamber, (ν H).re ≤ lam H
 
 set_option maxHeartbeats 600000 in
-theorem chamberExpansionExponentComparison : ChamberExpansionExponentComparisonStatement (P := P) := by
+/-- Decay of the shifted function on open-chamber affine rays bounds every leading exponent
+on the closed chamber. -/
+theorem leadingExponents_le_of_affineRay_tendsto_zero
+    (F : CoefficientExpansion P (R.maximalCompact × R.maximalCompact)) {f : G → ℂ}
+    (hF : F.IsChamberExpansion f) (hfin : F.HasFiniteLeadingExponents)
+    (lam : Module.Dual ℝ P.splitPart)
+    (hdecay : ∀ T H : P.splitPart, H ∈ P.openPositiveChamber →
+      ∀ (a : R.maximalCompact × R.maximalCompact) (m : ℝ), lam H < m →
+      Tendsto (fun t : ℝ => Complex.exp ((P.rho (T + t • H) : ℂ) - (m : ℂ) * (t : ℂ)) *
+        f ((a.1 : G) * (P.splitPartExp (T + t • H) : G) * (a.2 : G))) atTop (𝓝 0)) :
+    ∀ ν ∈ F.leadingExponents, ∀ H ∈ P.closedPositiveChamber, (ν H).re ≤ lam H := by
   classical
-  intro E F f hE hF hfin lam hbound
   have hlinear (ν : P.ComplexDual) :
       Continuous (fun H : P.splitPart => (ν H).re) :=
     Complex.continuous_re.comp (LinearMap.continuous_of_finiteDimensional
@@ -219,37 +232,13 @@ theorem chamberExpansionExponentComparison : ChamberExpansionExponentComparisonS
     let m := (μ H).re
     have hm (η : P.ComplexDual) (hη : η ∈ F.leadingExponents) : (η H).re ≤ m :=
       hmax η (hfin.1.mem_toFinset.mpr hη)
-    have hgap : 0 < m - lam H := sub_pos.mpr (hlt.trans_le (hm ν hν))
     obtain ⟨a, T, hne⟩ := hμ.1
     let z (η : P.ComplexDual) := η H - (m : ℂ)
-    let p (η : P.ComplexDual) := weightedAffineRayPolynomial E η a T H
     let q (η : P.ComplexDual) := weightedAffineRayPolynomial F η a T H
     let g (t : ℝ) := Complex.exp ((P.rho (T + t • H) : ℂ) - (m : ℂ) * (t : ℂ)) *
       f ((a.1 : G) * (P.splitPartExp (T + t • H) : G) * (a.2 : G))
-    have hsumE := eventually_shiftedAffineRayExpansion E hE a T H hH m
     have hsumF := eventually_shiftedAffineRayExpansion F hF a T H hH m
-    let A : Set P.ComplexDual := {η | p η ≠ 0}
-    let term (t : ℝ) (η : P.ComplexDual) := (p η).eval (t : ℂ) * Complex.exp (z η * (t : ℂ))
-    obtain ⟨s, hs⟩ := eventually_atTop.mp hsumE
-    have htail : Tendsto (fun t : ℝ => ∑' η : A, term t η) atTop (𝓝 0) :=
-      Langlands.Analysis.tendsto_tsum_exponentialPolynomialTail
-        (fun η : A => p η.val) (fun η => z η.val) E.degreeBound s hgap
-        (fun η => natDegree_weightedAffineRayPolynomial_le E η.val a T H)
-        (fun η => by
-          change (η.val H - (m : ℂ)).re ≤ -(m - lam H)
-          rw [Complex.sub_re, Complex.ofReal_re]
-          linarith [hbound _ (exponents_of_weightedAffineRayPolynomial_ne_zero E η.property) H hH])
-        (fun k => ((hs (s + (k.val : ℝ)) (by simp)).1).subtype A)
-    have hg₀ : Tendsto g atTop (𝓝 0) := by
-      apply htail.congr'
-      filter_upwards [hsumE] with t ht
-      have hsupp : Function.support (term t) ⊆ A := by
-        intro η hη
-        by_contra hzero
-        exact hη (by simp [term, show p η = 0 from not_ne_iff.mp hzero])
-      change (∑' η : A, term t η) = g t
-      rw [tsum_subtype_eq_of_support_subset hsupp]
-      exact ht.2.tsum_eq
+    have hg₀ : Tendsto g atTop (𝓝 0) := hdecay T H hH a m (hlt.trans_le (hm ν hν))
     let B : Set P.ComplexDual := {η ∈ F.leadingExponents | (η H).re = m}
     obtain ⟨δ, hδ, hδgap⟩ := realPart_gap_below_maximum F hfin hH hm
     have hq := Langlands.Analysis.exponentialPolynomialLeadingVanishing q z F.degreeBound g
@@ -281,5 +270,35 @@ theorem chamberExpansionExponentComparison : ChamberExpansionExponentComparisonS
     exact hn' (hgood H' hH' hg ν hν)
   intro H hH
   exact (closure_minimal hC hclosed) (mem_closure_openPositiveChamber hH)
+
+set_option maxHeartbeats 600000 in
+theorem chamberExpansionExponentComparison : ChamberExpansionExponentComparisonStatement (P := P) := by
+  classical
+  intro E F f hE hF hfin lam hbound
+  apply F.leadingExponents_le_of_affineRay_tendsto_zero hF hfin lam
+  intro T H hH a m hm
+  let z (η : P.ComplexDual) := η H - (m : ℂ)
+  let p (η : P.ComplexDual) := weightedAffineRayPolynomial E η a T H
+  let A : Set P.ComplexDual := {η | p η ≠ 0}
+  let term (t : ℝ) (η : P.ComplexDual) := (p η).eval (t : ℂ) * Complex.exp (z η * (t : ℂ))
+  have hsum := eventually_shiftedAffineRayExpansion E hE a T H hH m
+  obtain ⟨s, hs⟩ := eventually_atTop.mp hsum
+  have htail : Tendsto (fun t : ℝ => ∑' η : A, term t η) atTop (𝓝 0) :=
+    Langlands.Analysis.tendsto_tsum_exponentialPolynomialTail
+      (fun η : A => p η.val) (fun η => z η.val) E.degreeBound s (sub_pos.mpr hm)
+      (fun η => natDegree_weightedAffineRayPolynomial_le E η.val a T H)
+      (fun η => by
+        change (η.val H - (m : ℂ)).re ≤ -(m - lam H)
+        rw [Complex.sub_re, Complex.ofReal_re]
+        linarith [hbound _ (exponents_of_weightedAffineRayPolynomial_ne_zero E η.property) H hH])
+      (fun k => ((hs (s + (k.val : ℝ)) (by simp)).1).subtype A)
+  apply htail.congr'
+  filter_upwards [hsum] with t ht
+  have hsupp : Function.support (term t) ⊆ A := by
+    intro η hη
+    by_contra hzero
+    exact hη (by simp [term, show p η = 0 from not_ne_iff.mp hzero])
+  rw [tsum_subtype_eq_of_support_subset hsupp]
+  exact ht.2.tsum_eq
 
 end Langlands.RealReductive.CoefficientExpansion

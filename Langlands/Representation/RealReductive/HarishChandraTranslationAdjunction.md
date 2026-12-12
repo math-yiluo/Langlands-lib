@@ -1,0 +1,5 @@
+# The adjoint map for Harish-Chandra translation
+
+The tensor product and the joint generalized central eigenspace carry their usual compact and Lie actions, packaged by `GKModule.tensor` and `GKModule.generalizedCentralBlock`. The Lie action commutes with the centre, and the compact action does so in inner type by `rep_lift_eq`. Naturality of the central projection for both actions gives `GKModule.isIntertwiner_generalizedEigenspaceProjection`.
+
+`GKModule.exists_injective_intertwiner_of_translation` formalizes the adjoint embedding used in Knapp, *Representation Theory of Semisimple Groups* (1986), Lemma 10.49 and the proof of Theorem 10.50, printed pp. 382–383. A nonzero intertwiner out of the translated block extends by the central projection. The finite-dimensional tensor–Hom adjunction preserves both actions and carries this extension to a nonzero map into the target tensored with the dual finite factor. The map intertwines the centre, so its image lies in the block at the source's infinitesimal character. Its kernel is stable under both actions, so irreducibility of the source makes the map injective.

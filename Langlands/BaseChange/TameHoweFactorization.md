@@ -39,6 +39,11 @@ The same conclusion is the theorem `exists_howeFactorization`.
 `TameHoweFactorizationPowerStatement` adds an exponent `N : ℕ` invertible
 in `𝒪[F]` with `δ^N` in the image of `F` in `K`.
 The theorem `exists_howeFactorization_pow_mem_base` gives this choice.
+`exists_howeFactorization_rootOfUnity` gives the equation
+`δ^n = π_F^{a'} ζ` with `n > 0`, `gcd(a', n) = 1`, `n` a unit in `𝒪[F]`,
+and `ζ` a root of unity of order dividing a unit exponent in `𝒪[F]`. It
+identifies `n` with the ramification index of `F(δ)/F` and `a'` with the
+normalized order of `δ` in `F(δ)`.
 
 ## Proof
 
@@ -117,7 +122,7 @@ Let `g = gcd(a, e)`, `n = e / g` and `a' = a / g`. Then `gcd(a', n) = 1` and `a 
 `q - 1` is `-1` in the residue field of `𝔬_K`, so it is a unit of `𝔬_K` and hence of `𝒪[F]`.
 In `E = F(δ)` the element `ζ = δ^n π_F^{-a'}` lies in `E`, and the generator `δ` of `F(δ)`
 generates it as an `F`-algebra (power basis). The minimality criterion applied in `F(δ)` gives
-condition 3.
+condition 3 together with the ramification index and the normalized order.
 
 Since `n` divides `e`, it is invertible in `𝒪[F]`. Taking `N = n(q - 1)` gives
 `δ^N = (π_F^{a'})^{q - 1}` in `K`. This is the power relation used to
@@ -139,8 +144,8 @@ The Lean statement takes for `K` any finite extension of `F` with `e(K/F)` prime
 characteristic. It factors every `γ ∈ K^×`, including elements that do not generate `K`. For
 `K = F(γ)` this is conditions (i)–(iii) of VII 1. The construction from a Teichmüller root of
 unity and a uniformizer whose `e`-th power is a root of unity times a uniformizer of `F` is the
-standard one for tame extensions. The proof also shows that `e(F(δ)/F) = e(K/F) / gcd(a, e(K/F))`,
-where `a = v_K(γ)`, but the statement does not record this.
+standard one for tame extensions. In this construction
+`e(F(δ)/F) = e(K/F) / gcd(a, e(K/F))`, where `a = v_K(γ)`.
 
 ## Sources
 

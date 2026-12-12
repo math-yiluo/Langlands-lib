@@ -119,6 +119,54 @@ private theorem full_complexPlaceIdele (a : ℂˣ) :
   change ‖(Pᵥ).ringEquiv.symm (a : ℂ)‖ ^ 2 = _
   rw [(Pᵥ).isometry_ringEquiv_symm.norm_map_of_map_zero (map_zero _) a.val]
 
+omit [TopologicalSpace D.cocycle.Extension] in
+/-- On the split complex diagonal, the normalized adelic weight of the twisted
+character is the complex principal-series character at the shifted exponents. -/
+theorem kpComplexPlaceDiagonalTwistedWeight
+    (s : GeneralLinear r ℂ →* E) (hs : ∀ x, p (s x) = (Pᵥ).inclusion r x)
+    (k : Fin r → ℤ) (e ν : V)
+    (hdiag : ∀ a : Fin r → ℂˣ, (η (kpComplexPlaceDiagonalLift D c hv s hs a) : ℂ) =
+      ∏ i, kpComplexCharacter (k i) (e i) (a i))
+    (a : Fin r → ℂˣ) :
+    (kpEisensteinTwist D c ν η (kpComplexPlaceDiagonalLift D c hv s hs a) : ℂ) *
+      (borelHalfModulus p ⟨kpComplexPlaceDiagonalLift D c hv s hs a,
+        kpPowerCenterPreimage_le_borelPreimage D c
+          (kpComplexPlaceDiagonalLift D c hv s hs a).property⟩ : ℂ) =
+    principalSeriesCharacter ℂ r (kpComplexCharacterFamily k (e + ν)) a := by
+  let P := (Pᵥ)
+  let δ := kpComplexPlaceDiagonalLift D c hv s hs
+  have hproj : p (δ a) = GroupScheme.GeneralLinear.diagonalMatrixUnits (Adeles K)
+      (fun i => P.unitIdele.toMonoidHom (a i)) := by
+    change p (s (Iwasawa.diagonalUnits a)) = _
+    rw [hs, inclusion_diagonal hv]
+  have hcoords : kpPowerCenterCoordinates D c (δ a) = fun i => P.unitIdele.toMonoidHom (a i) := by
+    have hp' := (kpPowerCenterCoordinates_spec D c (δ a)).trans hproj
+    funext i
+    apply Units.ext
+    simpa only [GroupScheme.GeneralLinear.diagonalMatrixUnits_val, Matrix.diagonal_apply_eq]
+      using congrArg (fun g : AdelicGL K r => g.val i i) hp'
+  change (kpEisensteinTwist D c ν η (δ a) : ℂ) * _ = _
+  rw [kpEisensteinTwist_apply, hdiag, hcoords,
+    borelHalfModulus_of_map_eq_diagonal _ hproj, borelHeightCharacter]
+  have hFull (i : Fin r) :
+      ((IdeleAbsoluteValue.full K (P.unitIdele.toMonoidHom (a i)) : ℝ≥0) : ℝ) =
+        ‖(a i : ℂ)‖ ^ 2 := full_complexPlaceIdele hv (a i)
+  simp only [hFull, Complex.ofReal_prod, principalSeriesCharacter,
+    Complex.finrank_real_complex, ← Finset.prod_mul_distrib]
+  apply Finset.prod_congr rfl
+  intro i _
+  rw [kpComplexCharacterFamily_apply]
+  simp only [Complex.ofReal_cpow (by positivity : 0 ≤ ‖(a i : ℂ)‖ ^ 2), borelRho]
+  have hRho : (((r : ℝ) - 1 - 2 * (i.val : ℝ)) / 2 : ℝ) =
+      ((r : ℝ) - 1) / 2 - i.val := by ring
+  rw [hRho]
+  simp only [kpComplexCharacter, mul_assoc]
+  have hne : ((‖(a i : ℂ)‖ ^ 2 : ℝ) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (pow_ne_zero _ (norm_ne_zero_iff.mpr (a i).ne_zero))
+  rw [← mul_assoc (((‖(a i : ℂ)‖ ^ 2 : ℝ) : ℂ) ^ e i), ← Complex.cpow_add _ _ hne]
+  push_cast
+  rfl
+
 /-- Removing the common height at the argument away from the complex place gives the
 local flat family with its starting diagonal exponents. -/
 def kpComplexPlaceFlatFamily (s : GeneralLinear r ℂ →* E) (g : E)
@@ -192,18 +240,6 @@ theorem kpComplexPlaceFlatRestriction : KPComplexPlaceFlatRestrictionStatement D
     change p (s u.val) = p (L.val (P.upperUnipotentInclusion u))
     rw [hs, L.property]
     rfl
-  have hproj (a : Fin r → ℂˣ) :
-      p (δ a) = GroupScheme.GeneralLinear.diagonalMatrixUnits (Adeles K)
-        (fun i => P.unitIdele.toMonoidHom (a i)) := by
-    change p (s (Iwasawa.diagonalUnits a)) = _
-    rw [hs, inclusion_diagonal hv]
-  have hcoords (a : Fin r → ℂˣ) :
-      kpPowerCenterCoordinates D c (δ a) = fun i => P.unitIdele.toMonoidHom (a i) := by
-    have hp' := (kpPowerCenterCoordinates_spec D c (δ a)).trans (hproj a)
-    funext i
-    apply Units.ext
-    simpa only [GroupScheme.GeneralLinear.diagonalMatrixUnits_val, Matrix.diagonal_apply_eq]
-      using congrArg (fun g : AdelicGL K r => g.val i i) hp'
   refine ⟨?_, ?_⟩
   · intro z
     let ν := z - e
@@ -220,27 +256,8 @@ theorem kpComplexPlaceFlatRestriction : KPComplexPlaceFlatRestrictionStatement D
         (kpEisensteinTwist D c ν η (δ a) : ℂ) *
           (borelHalfModulus p ⟨δ a, kpPowerCenterPreimage_le_borelPreimage D c (δ a).property⟩ : ℂ) =
         principalSeriesCharacter ℂ r (kpComplexCharacterFamily k z) a := by
-      rw [kpEisensteinTwist_apply, hdiag, hcoords,
-        borelHalfModulus_of_map_eq_diagonal _ (hproj a), borelHeightCharacter]
-      have hFull (i : Fin r) :
-          ((IdeleAbsoluteValue.full K (P.unitIdele.toMonoidHom (a i)) : ℝ≥0) : ℝ) =
-            ‖(a i : ℂ)‖ ^ 2 := full_complexPlaceIdele hv (a i)
-      simp only [hFull, Complex.ofReal_prod, principalSeriesCharacter,
-        Complex.finrank_real_complex, ← Finset.prod_mul_distrib]
-      apply Finset.prod_congr rfl
-      intro i _
-      rw [kpComplexCharacterFamily_apply]
-      simp only [Complex.ofReal_cpow (by positivity : 0 ≤ ‖(a i : ℂ)‖ ^ 2), borelRho]
-      have hRho : (((r : ℝ) - 1 - 2 * (i.val : ℝ)) / 2 : ℝ) =
-          ((r : ℝ) - 1) / 2 - i.val := by ring
-      rw [hRho]
-      simp only [kpComplexCharacter, mul_assoc]
-      have hne : ((‖(a i : ℂ)‖ ^ 2 : ℝ) : ℂ) ≠ 0 :=
-        Complex.ofReal_ne_zero.mpr (pow_ne_zero _ (norm_ne_zero_iff.mpr (a i).ne_zero))
-      rw [← mul_assoc (((‖(a i : ℂ)‖ ^ 2 : ℝ) : ℂ) ^ e i), ← Complex.cpow_add _ _ hne,
-        show e i + ν i = z i by simp [ν, Pi.sub_apply]]
-      push_cast
-      rfl
+      rw [← show e + ν = z by simp [ν]]
+      exact kpComplexPlaceDiagonalTwistedWeight D c hv η s hs k e ν hdiag a
     have hleft (y : E) : F (s (Iwasawa.diagonalUnits a) * y) =
         principalSeriesCharacter ℂ r (kpComplexCharacterFamily k z) a * F y := by
       change flatBorelFamily p f ν ((δ a : E) * y) = _

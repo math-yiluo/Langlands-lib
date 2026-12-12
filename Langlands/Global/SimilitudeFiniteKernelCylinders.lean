@@ -147,6 +147,14 @@ def finiteLocalKernelContinuousMap (v : V) : p.ker →ₜ* (pᵥ v).ker where
   toMonoidHom := σ.finiteLocalKernelMap p pᵥ hker v
   continuous_toFun := ((σ.finiteLocalMap v).continuous.comp continuous_subtype_val).subtype_mk _
 
+theorem coe_finiteLocalCylinderKernelLevel (U : ∀ v : V, Subgroup (pᵥ v).ker) :
+    (σ.finiteLocalCylinderKernelLevel p pᵥ hker U : Set p.ker) =
+      {x | ∀ v : V, σ.finiteLocalKernelContinuousMap p pᵥ hker v x ∈ U v} := by
+  ext x
+  simp only [finiteLocalCylinderKernelLevel, SetLike.mem_coe, Subgroup.mem_iInf,
+    Subgroup.mem_comap, Set.mem_ofPred_eq]
+  rfl
+
 private theorem exists_finiteLocalKernel_insert
     (hdetect : ∀ g : σ.FiniteAdelicPoints,
       (∀ v : V, pᵥ v (σ.finiteLocalMap v g) = 1) → g ∈ p.ker)
@@ -207,19 +215,21 @@ local instance (v : V) : MeasurableSpace (pᵥ v).ker := borel (pᵥ v).ker
 local instance (v : V) : BorelSpace (pᵥ v).ker := ⟨rfl⟩
 
 set_option maxHeartbeats 850000 in
-/-- In the finite adelic kernel the mass of a cylinder relative to the order
+/-- In the finite adelic kernel the mass of an open cylinder relative to the order
 cylinder is given by the local masses at the finitely many altered places. -/
-theorem measure_finiteLocalCylinderKernelLevel_mul_prod
+theorem measure_finiteLocalKernelCylinder_mul_prod
     (hc : IsClosed (p.ker : Set σ.FiniteAdelicPoints))
     (hcᵥ : ∀ v : V, IsClosed ((pᵥ v).ker : Set (σ.Points (K v))))
     (hdetect : ∀ g : σ.FiniteAdelicPoints,
       (∀ v : V, pᵥ v (σ.finiteLocalMap v g) = 1) → g ∈ p.ker)
     (s : Finset V) (m : Measure p.ker) [m.IsHaarMeasure]
     (ν : ∀ v : V, Measure (pᵥ v).ker) [∀ v : V, (ν v).IsHaarMeasure]
-    (U : ∀ v : V, Subgroup (pᵥ v).ker) (hU : ∀ v, IsOpen (U v : Set (pᵥ v).ker))
-    (hUbase : ∀ v, v ∉ s → U v = J v) :
-    m (σ.finiteLocalCylinderKernelLevel p pᵥ hker U) * (∏ v : s, ν v (JSet v)) =
-      m (σ.finiteLocalCylinderKernelLevel p pᵥ hker fun v => J v) * (∏ v : s, ν v (U v)) := by
+    (U : ∀ v : V, Set (pᵥ v).ker) (hU : ∀ v, IsOpen (U v))
+    (hUbase : ∀ v, v ∉ s → U v = JSet v) :
+    m {x | ∀ v : V, σ.finiteLocalKernelContinuousMap p pᵥ hker v x ∈ U v} *
+        (∏ v : s, ν v (JSet v)) =
+      m {x | ∀ v : V, σ.finiteLocalKernelContinuousMap p pᵥ hker v x ∈ J v} *
+        (∏ v : s, ν v (U v)) := by
   let : ∀ v : V, LocallyCompactSpace (K v) := fun v =>
     AdelicSpaceLevelTopologyProof.finiteCompletion_locallyCompactSpace ℚ v
   let : ∀ v : V, SecondCountableTopology (K v) := finiteCompletion_secondCountableTopology ℚ
@@ -238,16 +248,24 @@ theorem measure_finiteLocalCylinderKernelLevel_mul_prod
         ∀ v : V, v ∉ s → σ.finiteLocalKernelContinuousMap p pᵥ hker v x ∈ J v := by
     obtain ⟨x, hx, hout⟩ := σ.exists_finiteLocalKernel_insert p pᵥ hker hdetect s g
     exact ⟨x, hx, fun v hv => (hout v hv).symm ▸ (J v).one_mem⟩
-  have hlevel (L : ∀ v : V, Subgroup (pᵥ v).ker) :
-      (σ.finiteLocalCylinderKernelLevel p pᵥ hker L : Set p.ker) =
-        {x | ∀ v : V, σ.finiteLocalKernelContinuousMap p pᵥ hker v x ∈ L v} := by
-    ext x
-    simp only [finiteLocalCylinderKernelLevel, SetLike.mem_coe, Subgroup.mem_iInf,
-      Subgroup.mem_comap, Set.mem_ofPred_eq]
-    rfl
-  rw [hlevel U, hlevel (fun v => J v)]
   exact Langlands.measure_cylinder_mul_prod (σ.finiteLocalKernelContinuousMap p pᵥ hker)
-    (fun v => J v) hK hbaseC hbaseO s hlift m ν (fun v => U v) hU
+    (fun v => J v) hK hbaseC hbaseO s hlift m ν U hU hUbase
+
+/-- The cylinder mass identity specialized to open local subgroups. -/
+theorem measure_finiteLocalCylinderKernelLevel_mul_prod
+    (hc : IsClosed (p.ker : Set σ.FiniteAdelicPoints))
+    (hcᵥ : ∀ v : V, IsClosed ((pᵥ v).ker : Set (σ.Points (K v))))
+    (hdetect : ∀ g : σ.FiniteAdelicPoints,
+      (∀ v : V, pᵥ v (σ.finiteLocalMap v g) = 1) → g ∈ p.ker)
+    (s : Finset V) (m : Measure p.ker) [m.IsHaarMeasure]
+    (ν : ∀ v : V, Measure (pᵥ v).ker) [∀ v : V, (ν v).IsHaarMeasure]
+    (U : ∀ v : V, Subgroup (pᵥ v).ker) (hU : ∀ v, IsOpen (U v : Set (pᵥ v).ker))
+    (hUbase : ∀ v, v ∉ s → U v = J v) :
+    m (σ.finiteLocalCylinderKernelLevel p pᵥ hker U) * (∏ v : s, ν v (JSet v)) =
+      m (σ.finiteLocalCylinderKernelLevel p pᵥ hker fun v => J v) * (∏ v : s, ν v (U v)) := by
+  rw [σ.coe_finiteLocalCylinderKernelLevel, σ.coe_finiteLocalCylinderKernelLevel]
+  exact σ.measure_finiteLocalKernelCylinder_mul_prod p pᵥ hker Λ hfg hspan
+    hc hcᵥ hdetect s m ν (fun v => U v) hU
     (fun v hv => congrArg (fun L : Subgroup (pᵥ v).ker => (L : Set (pᵥ v).ker)) (hUbase v hv))
 
 end Cylinder

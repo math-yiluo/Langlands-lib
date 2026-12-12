@@ -104,19 +104,21 @@ private theorem matrixAction_apply {K : Type*} [Fintype K]
   rfl
 
 /-- The real logarithmic derivative is determined by the matrices of a
-first-order system with holomorphic entries in the simple-root exponentials. -/
-theorem exists_chamberLogarithmicJetSystem (hR : R.IsInnerType)
+first-order system with entries holomorphic in the simple-root exponentials
+where the radial denominators are nonzero. -/
+theorem exists_chamberLogarithmicJetSystem_on {V : Set (Δ → ℂ)}
+    (hV : V ⊆ P.radialRootRegularDomain) (hR : R.IsInnerType)
     (hz : IsEnvelopingCenterFiniteFunction R f) :
     ∃ (N : ℕ) (A : Axes → (Δ → ℂ) → (Idx[N] → ℂ) →L[ℂ] Idx[N] → ℂ),
-      (∀ i, DifferentiableOn ℂ (A i) {z | ‖z‖ < 1}) ∧
+      (∀ i, DifferentiableOn ℂ (A i) V) ∧
       ∀ (x : Axes → ℝ), (∀ j : Δ, x (Sum.inr j) < 0) → ∀ v : Axes → ℝ,
         fderiv ℝ (P.chamberLogarithmicJets hP e hf c N) x v =
           ∑ i, v i • A i (fun j => (Real.exp (x (Sum.inr j)) : ℂ))
             (P.chamberLogarithmicJets hP e hf c N x) := by
   classical
-  obtain ⟨N, M, hM⟩ := P.exists_chamberSplitJetSystem hf b c hP hR hz
+  obtain ⟨N, M, hM⟩ := P.exists_chamberSplitJetSystem_on hf b c hV hP hR hz
   have hcoeff (i : Axes) (m n : Idx[N]) :
-      ∃ a : (Δ → ℂ) → ℂ, DifferentiableOn ℂ a {z | ‖z‖ < 1} ∧
+      ∃ a : (Δ → ℂ) → ℂ, DifferentiableOn ℂ a V ∧
         (M i m n).val = fun H => a (P.simpleRootExponential H.1) :=
     (M i m n).property
   choose coeff hcoeff hval using hcoeff
@@ -161,5 +163,16 @@ theorem exists_chamberLogarithmicJetSystem (hR : R.IsInnerType)
     rw [← hz']
     conv_lhs => rw [← (Pi.basisFun ℝ Axes).sum_repr v, map_sum]
     simp only [Pi.basisFun_repr, Pi.basisFun_apply, map_smul, hsingle]
+
+theorem exists_chamberLogarithmicJetSystem (hR : R.IsInnerType)
+    (hz : IsEnvelopingCenterFiniteFunction R f) :
+    ∃ (N : ℕ) (A : Axes → (Δ → ℂ) → (Idx[N] → ℂ) →L[ℂ] Idx[N] → ℂ),
+      (∀ i, DifferentiableOn ℂ (A i) {z | ‖z‖ < 1}) ∧
+      ∀ (x : Axes → ℝ), (∀ j : Δ, x (Sum.inr j) < 0) → ∀ v : Axes → ℝ,
+        fderiv ℝ (P.chamberLogarithmicJets hP e hf c N) x v =
+          ∑ i, v i • A i (fun j => (Real.exp (x (Sum.inr j)) : ℂ))
+            (P.chamberLogarithmicJets hP e hf c N x) :=
+  P.exists_chamberLogarithmicJetSystem_on hP e hf c
+    P.unitPolydisc_subset_radialRootRegularDomain hR hz
 
 end Langlands.RealReductive.ParabolicPair

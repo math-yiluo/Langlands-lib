@@ -26,7 +26,9 @@ the Jacobian. The multiplier is entire in the flat parameter, and
 `kpRealFlatNormalization` gives the needed continuation at the
 orthogonal argument. A further diagonal rescaling passes from the
 lifted quarter turn to any lift of a monomial representative of the
-same transposition.
+same transposition. The matrix identity `blockRotation_quarterTurn`
+expresses that rotation as the transposition followed by a sign on the
+second coordinate of the simple root.
 
 `blockRotation_quarterTurn` and `blockRotation_neg_quarterTurn` express
 the opposite quarter turns as the adjacent permutation followed by a

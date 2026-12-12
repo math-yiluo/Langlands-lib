@@ -1,8 +1,5 @@
-import Langlands.Algebra.CommutingDimensionPrimary
+import Langlands.Analysis.HolomorphicPeriodBlocks
 import Langlands.Analysis.HolomorphicSystemPeriods
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.LinearAlgebra.Eigenspace.Pi
-import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 
 /-! # Joint generalized eigenspaces of the periods of a logarithmic system -/
 
@@ -34,7 +31,7 @@ def logarithmicSystemBasicPeriod (i : ι) : Module.End ℂ (logarithmicSystemSol
 
 /-- The common generalized eigenspace for the basic periods with eigenvalues `χ`. -/
 def logarithmicSystemJointBlock (χ : ι → ℂ) : Submodule ℂ (logarithmicSystemSolutionSpace A r) :=
-  ⨅ i, (logarithmicSystemBasicPeriod A r i).maxGenEigenspace (χ i)
+  periodJointBlock (logarithmicSystemBasicPeriod A r) χ
 
 local instance logarithmicSystemJointBlockAddCommGroup (χ : ι → ℂ) :
     AddCommGroup (logarithmicSystemJointBlock A r χ) :=
@@ -46,99 +43,45 @@ private theorem logarithmicSystemBasicPeriod_commute (i j : ι) :
 
 theorem iSup_logarithmicSystemJointBlock [FiniteDimensional ℂ (logarithmicSystemSolutionSpace A r)] :
     ⨆ χ, logarithmicSystemJointBlock A r χ = ⊤ :=
-  Module.End.iSup_iInf_maxGenEigenspace_eq_top_of_iSup_maxGenEigenspace_eq_top_of_commute
-    (logarithmicSystemBasicPeriod A r) (fun i j _ => logarithmicSystemBasicPeriod_commute A r i j)
-    (fun i => (logarithmicSystemBasicPeriod A r i).iSup_maxGenEigenspace_eq_top)
+  iSup_periodJointBlock _ (logarithmicSystemBasicPeriod_commute A r)
 
 theorem exists_logarithmicSystemJointBlock_decomposition
     [FiniteDimensional ℂ (logarithmicSystemSolutionSpace A r)]
     (v : logarithmicSystemSolutionSpace A r) :
     ∃ f : (ι → ℂ) →₀ logarithmicSystemSolutionSpace A r,
       (∀ χ, f χ ∈ logarithmicSystemJointBlock A r χ) ∧ f.sum (fun _ x => x) = v :=
-  (Submodule.mem_iSup_iff_exists_finsupp _ _).mp
-    (by rw [iSup_logarithmicSystemJointBlock A r]; exact Submodule.mem_top)
+  exists_periodJointBlock_decomposition _ (logarithmicSystemBasicPeriod_commute A r) v
 
 variable (χ : ι → ℂ)
 
-private theorem logarithmicSystemJointBlock_le (i : ι) :
-    logarithmicSystemJointBlock A r χ ≤ (logarithmicSystemBasicPeriod A r i).maxGenEigenspace (χ i) :=
-  iInf_le _ i
-
 theorem logarithmicSystemJointBlock_eigenvalue_ne_zero
-    (hχ : logarithmicSystemJointBlock A r χ ≠ ⊥) (i : ι) : χ i ≠ 0 := by
-  intro hi
-  apply hχ
-  refine le_antisymm (fun v hv => ?_) bot_le
-  let M := logarithmicSystemBasicPeriod A r i
-  have hv' : v ∈ M.maxGenEigenspace 0 := by
-    rw [← hi]
-    exact logarithmicSystemJointBlock_le A r χ i hv
-  obtain ⟨k, hk⟩ := (M.mem_maxGenEigenspace 0 v).mp hv'
-  have hk' : (M ^ k) v = 0 := by
-    rw [zero_smul, sub_zero] at hk
-    exact hk
-  have hinj : Function.Injective M := (logarithmicSolutionPeriodEquiv A r (Pi.single i 1)).injective
-  exact (Submodule.mem_bot (R := ℂ)).mpr (hinj.iterate k (a₁ := v) (a₂ := 0) (by
-    rw [← Module.End.pow_apply, ← Module.End.pow_apply, map_zero]
-    exact hk'))
-
-private theorem mapsTo_logarithmicSystemJointBlock (i : ι) :
-    MapsTo (logarithmicSystemBasicPeriod A r i)
-      (logarithmicSystemJointBlock A r χ) (logarithmicSystemJointBlock A r χ) := by
-  intro v hv
-  change logarithmicSystemBasicPeriod A r i v ∈ logarithmicSystemJointBlock A r χ
-  exact (Submodule.mem_iInf _).mpr fun j =>
-    Module.End.mapsTo_maxGenEigenspace_of_comm (logarithmicSystemBasicPeriod_commute A r j i)
-      (χ j) (logarithmicSystemJointBlock_le A r χ j hv)
+    (hχ : logarithmicSystemJointBlock A r χ ≠ ⊥) (i : ι) : χ i ≠ 0 :=
+  periodJointBlock_eigenvalue_ne_zero (logarithmicSystemBasicPeriod A r) χ
+    (logarithmicSolutionPeriodEquiv A r (Pi.single i 1)).injective hχ
 
 /-- A basic period restricted to the common generalized eigenspace. -/
 def logarithmicSystemBlockPeriod (i : ι) :
     Module.End ℂ (logarithmicSystemJointBlock A r χ) :=
-  (logarithmicSystemBasicPeriod A r i).restrict (mapsTo_logarithmicSystemJointBlock A r χ i)
-
-private theorem logarithmicSystemBlockPeriod_commute (i j : ι) :
-    Commute (logarithmicSystemBlockPeriod A r χ i) (logarithmicSystemBlockPeriod A r χ j) := by
-  apply LinearMap.ext
-  intro v
-  apply Subtype.ext
-  exact DFunLike.congr_fun (logarithmicSystemBasicPeriod_commute A r i j).eq v.val
+  periodBlockOperator (logarithmicSystemBasicPeriod A r) χ
+    (logarithmicSystemBasicPeriod_commute A r) i
 
 /-- The nilpotent part after dividing a period by its eigenvalue on the block. -/
 def logarithmicSystemBlockNilpotent (i : ι) :
     Module.End ℂ (logarithmicSystemJointBlock A r χ) :=
-  (χ i)⁻¹ • (logarithmicSystemBlockPeriod A r χ i -
-    algebraMap ℂ (Module.End ℂ (logarithmicSystemJointBlock A r χ)) (χ i))
+  periodBlockNilpotent (logarithmicSystemBasicPeriod A r) χ
+    (logarithmicSystemBasicPeriod_commute A r) i
 
 theorem logarithmicSystemBlockNilpotent_commute (i j : ι) :
-    Commute (logarithmicSystemBlockNilpotent A r χ i) (logarithmicSystemBlockNilpotent A r χ j) := by
-  have h := Langlands.CommutingDimension.commute_shift ℂ
-    (E := Module.End ℂ (logarithmicSystemJointBlock A r χ)) (logarithmicSystemBlockPeriod A r χ) χ
-    (logarithmicSystemBlockPeriod_commute A r χ) i j
-  exact (h.smul_left _).smul_right _
+    Commute (logarithmicSystemBlockNilpotent A r χ i) (logarithmicSystemBlockNilpotent A r χ j) :=
+  periodBlockNilpotent_commute _ χ (logarithmicSystemBasicPeriod_commute A r) i j
 
 theorem isNilpotent_logarithmicSystemBlockNilpotent
     [FiniteDimensional ℂ (logarithmicSystemSolutionSpace A r)] (i : ι) :
-    IsNilpotent (logarithmicSystemBlockNilpotent A r χ i) := by
-  let M := logarithmicSystemBasicPeriod A r i
-  let D := M - algebraMap ℂ (Module.End ℂ (logarithmicSystemSolutionSpace A r)) (χ i)
-  have hD : MapsTo D (logarithmicSystemJointBlock A r χ) (logarithmicSystemJointBlock A r χ) := by
-    intro v hv
-    exact (logarithmicSystemJointBlock A r χ).sub_mem
-      (mapsTo_logarithmicSystemJointBlock A r χ i hv)
-      ((logarithmicSystemJointBlock A r χ).smul_mem (χ i) hv)
-  have hnil := Module.End.isNilpotent_restrict_of_le (hp := hD)
-    (logarithmicSystemJointBlock_le A r χ i)
-    (M.isNilpotent_restrict_maxGenEigenspace_sub_algebraMap (χ i))
-  have heq : logarithmicSystemBlockPeriod A r χ i -
-      algebraMap ℂ (Module.End ℂ (logarithmicSystemJointBlock A r χ)) (χ i) = D.restrict hD := by
-    ext
-    rfl
-  rw [logarithmicSystemBlockNilpotent, heq]
-  exact hnil.smul _
+    IsNilpotent (logarithmicSystemBlockNilpotent A r χ i) :=
+  isNilpotent_periodBlockNilpotent _ χ (logarithmicSystemBasicPeriod_commute A r) i
 
 theorem smul_one_add_logarithmicSystemBlockNilpotent (i : ι) (hi : χ i ≠ 0) :
-    χ i • (1 + logarithmicSystemBlockNilpotent A r χ i) = logarithmicSystemBlockPeriod A r χ i := by
-  rw [logarithmicSystemBlockNilpotent, smul_add, smul_inv_smul₀ hi, Algebra.algebraMap_eq_smul_one]
-  abel
+    χ i • (1 + logarithmicSystemBlockNilpotent A r χ i) = logarithmicSystemBlockPeriod A r χ i :=
+  smul_one_add_periodBlockNilpotent _ χ (logarithmicSystemBasicPeriod_commute A r) i hi
 
 end Langlands.Analysis

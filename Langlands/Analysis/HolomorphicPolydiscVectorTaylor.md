@@ -15,3 +15,9 @@ continuous coordinate functionals of a finite basis. Reconstruct
 each coefficient by a finite basis sum. The sum of the vector series
 is the function, and the triangle inequality bounds the norm of
 each term by the finite sum of the norms of its basis components.
+
+For a jointly holomorphic family on an open parameter domain times
+a polydisc, the scalar Cauchy coefficients are holomorphic in the
+parameters. The same finite basis sum gives holomorphic vector
+coefficients and an absolutely summable Taylor expansion at every
+point of the product.

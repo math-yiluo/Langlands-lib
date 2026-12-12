@@ -1,3 +1,4 @@
+import Langlands.Shimura.PEL.HarrisKottwitzUnramifiedFixedPointSections
 import Langlands.Geometry.EtaleFrobeniusOperatorTransport
 import Langlands.LinearAlgebra.IntertwiningEigenvalues
 import Langlands.Shimura.PEL.HarrisKottwitzCoefficientModel
@@ -44,12 +45,13 @@ def genericPointFrobeniusOperator {Y : Scheme} (D : ℕᵒᵖ ⥤ ModuleSheaf Y 
 set_option maxHeartbeats 2500000 in
 /-- The closed system of a smooth proper coefficient model is pointwise pure
 if the corresponding local geometric Frobenius powers have the required
-Weil eigenvalues on the generic coefficient sections. -/
-theorem coefficientModel_isPointwisePure_of_genericPointFrobenius
+Weil eigenvalues at generic points with unramified coefficient sections. -/
+theorem coefficientModel_isPointwisePure_of_unramifiedGenericPointFrobenius
     {Y : Over Spec[F]} {D : ℕᵒᵖ ⥤ ModuleSheaf Y.left R}
     (M : CMHarrisCoefficientModel v Y D) (K : Type) [Field K] [Algebra R K] (w : ℤ)
     (hGeneric : ∀ (j : ℕ), 0 < j → ∀ (x : Spec[Ω] ⟶ Y.left),
       x ≫ Y.hom = tF →
+      HasUnramifiedPointSections v D x →
       ∀ (hx : sp[RingEquiv.toRingHom (AlgEquiv.toRingEquiv (geometricFrobeniusLift v ^ j))] ≫ x = x)
         (ι : K →+* ℂ),
         letI := ι.toAlgebra
@@ -75,15 +77,35 @@ theorem coefficientModel_isPointwisePure_of_genericPointFrobenius
   have hc : c ≫ f = f₀ ≫ t₀ := pullback.condition
   have hpr : pr ≫ f₀ = s ≫ sp[localGeometricResidueMap v] :=
     placeGeometricSpecialToClosedFibre_snd v f
-  let a := fixedPointGenericSections v f f₀ c hc pr s hpr M.genericInclusion Y.hom
+  let a := fixedPointGenericSectionsWithInertia v f f₀ c hc pr s hpr M.genericInclusion Y.hom
     M.genericPullback M.coefficients M.finiteLocallyConstant D M.genericComparison
     hj.ne' hFj y
   let T₀ := localOperator (S := T) φ (𝟙 _) y.1 y.2.2
   let Tη := pointSectionsPullback D a.1.1 _ a.1.2.2
-  obtain ⟨e, he⟩ := exists_linearEquiv_conj_of_intertwines K a.2.1 T₀ Tη a.2.2
+  obtain ⟨e, he⟩ := exists_linearEquiv_conj_of_intertwines K a.2.1 T₀ Tη a.2.2.1
   have hzη := (hasEigenvalue_baseChange_iff ℂ e (f := (limMap T₀).hom.baseChange K)
     (g := (limMap Tη).hom.baseChange K) (fun x => DFunLike.congr_fun he x) z).mp hz
   rw [placeResidueField_card]
-  exact hGeneric j hj a.1.1 a.1.2.1 a.1.2.2 ι z hzη
+  exact hGeneric j hj a.1.1 a.1.2.1 a.2.2.2 a.1.2.2 ι z hzη
+
+/-- Purity follows from the required Weil eigenvalues of the generic point
+Frobenius operators over the finite-place completion. -/
+theorem coefficientModel_isPointwisePure_of_genericPointFrobenius
+    {Y : Over Spec[F]} {D : ℕᵒᵖ ⥤ ModuleSheaf Y.left R}
+    (M : CMHarrisCoefficientModel v Y D) (K : Type) [Field K] [Algebra R K] (w : ℤ)
+    (hGeneric : ∀ (j : ℕ), 0 < j → ∀ (x : Spec[Ω] ⟶ Y.left),
+      x ≫ Y.hom = tF →
+      ∀ (hx : sp[RingEquiv.toRingHom (AlgEquiv.toRingEquiv (geometricFrobeniusLift v ^ j))] ≫ x = x)
+        (ι : K →+* ℂ),
+        letI := ι.toAlgebra
+        ∀ z : ℂ, Module.End.HasEigenvalue
+          ((genericPointFrobeniusOperator v D x (geometricFrobeniusLift v ^ j) hx K).baseChange ℂ) z →
+          IsWeilNumber (residueCardinality v ^ j) w z) :
+    IsPointwisePure (placeClosedFibreStructure v M.model.hom)
+      (placeGeometricSpecialToClosedFibre v M.model.hom)
+      (placeGeometricSpecialToResidueClosure v M.model.hom)
+      (M.coefficients ⋙ inverseImage (pullback.fst M.model.hom t₀) R) K w :=
+  coefficientModel_isPointwisePure_of_unramifiedGenericPointFrobenius v M K w
+    (fun j hj x hbase _ => hGeneric j hj x hbase)
 
 end Langlands.Shimura.PEL.HarrisTaylorCMWeilLevel

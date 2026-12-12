@@ -53,6 +53,14 @@ private theorem tangent_skew_and_hasDerivAt_inv (γ : ℝ → R.maximalCompact)
     eq_neg_of_add_eq_zero_left (hprod.unique (hasDerivAt_const (0 : ℝ) (1 : 𝔸)))
   exact ⟨R.mem_realKAlgebra.mpr hskew, hskew ▸ hInv⟩
 
+/-- Inverting a tangent curve in the maximal compact negates its tangent vector. -/
+theorem isPairTangent_inv {γ : ℝ → R.maximalCompact} {X : R.complexLieAlgebra}
+    (h : R.IsPairTangent γ X) : R.IsPairTangent (fun t => (γ t)⁻¹) (-X) := by
+  obtain ⟨hγ, Y, rfl, hY⟩ := h
+  refine ⟨by simp [hγ], -Y, by rw [TensorProduct.tmul_neg], ?_⟩
+  change HasDerivAt (fun t => (R.toUnits ((γ t : G)⁻¹) : 𝔸)) (-(Y : 𝔸)) 0
+  simpa only [map_inv] using (R.tangent_skew_and_hasDerivAt_inv γ Y hγ hY).2
+
 /-- The derivative of real conjugation by a curve in `K` through `1` is the
 commutator with its tangent vector, computed in the ambient algebra. -/
 private theorem hasDerivAt_maximalCompactAdjoint (γ : ℝ → R.maximalCompact)
