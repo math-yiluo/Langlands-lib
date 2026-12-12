@@ -76,7 +76,7 @@ extension; the hypothesis `[IsSepClosure K Ω]` is that of the statement.
 ## Literature
 
 - Jürgen Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer (1999), file
-  `/srv/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
+  `/home/taskhub/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
   `4f4406e097cf7cc4bfcc3eb818153d8361c5b0d8f5fb9848053d68d6c6239210`): Chapter II, §4,
   Theorem (4.8), printed p. 131, with its proof on p. 132. A valuation of a complete field
   extends uniquely to any algebraic extension; for a finite extension the proof shows that
@@ -85,7 +85,7 @@ extension; the hypothesis `[IsSepClosure K Ω]` is that of the statement.
   `K` complete is this unique extension; the statement here is for the infinite
   extension `Ω` directly.
 - Jean-Pierre Serre, *Local Fields*, GTM 67, Springer (1979), file
-  `/srv/central-library/Serre--Local Fields--1979.pdf` (SHA-256
+  `/home/taskhub/central-library/Serre--Local Fields--1979.pdf` (SHA-256
   `109b461d42915da70771c70c4b551a363fc1f33412331ae2671c5c85be433112`): Chapter II, §2,
   Proposition 3, printed p. 28, and Corollaries 2 and 3, p. 29. For a complete discrete
   valuation and a *finite* extension, the integral closure is a discrete valuation ring,

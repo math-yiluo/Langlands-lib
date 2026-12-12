@@ -1,11 +1,19 @@
 # Shahidi's Theorem 5.1: the local coefficient is a JPSS gamma factor
 
+> **Superseded for general ranks.** Stabilization over all sufficiently large compact open
+> additive subgroups fails in ranks `(2, 1)`. See the [counterexample and the Levi condition](LeviJacquetIntegral.md).
+> In ranks `(1, 1)` the two stabilization conditions agree.
+> Use the [Levi-stabilized statements](LeviLocalCoefficientGammaStatement.md) for the following results.
+>
+> | Earlier statement | Replacement |
+> | --- | --- |
+> | `LocalCoefficientGammaStatement` | `LeviLocalCoefficientGammaStatement` |
+
 This module states Theorem 5.1 of F. Shahidi, *Fourier transforms of
 intertwining operators and Plancherel measures for GL(n)*, American Journal of
 Mathematics 106 (1984), 67–111, printed page 103. The statement includes the
 measure normalization of pages 75–77. The main declaration is the Prop-valued
-definition `Langlands.Shahidi.LocalCoefficientGammaStatement`. The theorem is
-neither proved nor assumed; its proof is a separate obligation. The module
+definition `Langlands.Shahidi.LocalCoefficientGammaStatement`. The general comparison is pursued in the Levi-stabilized formulation linked above. The module
 also defines the representation-independent part of the pages 75–77 normalization,
 `IsEqualRankGeometricNormalized`, and proves how it relates to the published
 full normalization.

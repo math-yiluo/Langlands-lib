@@ -1,5 +1,19 @@
 # Pinned local coefficients of pairs of generic representations
 
+> **Superseded for general ranks.** Stabilization over all sufficiently large compact open
+> additive subgroups fails in ranks `(2, 1)`. See the [counterexample and the Levi condition](LeviJacquetIntegral.md).
+> In ranks `(1, 1)` the two stabilization conditions agree.
+> Use the [Levi-stabilized statements](LeviPinnedLocalCoefficientStatements.md) for the following results.
+>
+> | Earlier statement | Replacement |
+> | --- | --- |
+> | `UniformLocalCoefficientGammaStatement` | `LeviUniformLocalCoefficientGammaStatement` |
+> | `PinnedLocalCoefficientGammaStatement` | `LeviPinnedLocalCoefficientGammaStatement` |
+> | `PinnedLocalCoefficientEvaluationStatement` | `LeviPinnedLocalCoefficientEvaluationStatement` |
+> | `PinnedLocalCoefficientReductionStatement` | `LeviPinnedLocalCoefficientReductionStatement` |
+>
+> The reduction is an implication. Its validity alone cannot supply its hypotheses.
+
 Module `Langlands.Representation.Shahidi.PinnedLocalCoefficientStatements`, namespace
 `Langlands.Shahidi`. The module states four propositions and proves one implication,
 `localCoefficientGamma_of_uniform`. It proves none of the four propositions.

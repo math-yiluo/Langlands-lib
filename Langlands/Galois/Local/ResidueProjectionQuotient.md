@@ -76,7 +76,7 @@ On the class of `σ` the first sends it to `residueHom K Ω σ` and the second a
 ## Literature
 
 - Jean-Pierre Serre, *Local Fields*, GTM 67, Springer (1979), file
-  `/srv/central-library/Serre--Local Fields--1979.pdf` (SHA-256
+  `/home/taskhub/central-library/Serre--Local Fields--1979.pdf` (SHA-256
   `109b461d42915da70771c70c4b551a363fc1f33412331ae2671c5c85be433112`): Chapter I, §7,
   Proposition 20, printed p. 21 (finite case: `D/T ≅ G(l/k)`); Chapter III, §5,
   Corollary 1 to Theorem 3, printed pp. 54–55 (`G(K_nr/K) = G(k_s/k)`, and for a finite
@@ -84,7 +84,7 @@ On the class of `σ` the first sends it to `residueHom K Ω σ` and the second a
   maximal unramified extension, which is `G/I`, with that of `k_s/k`; for `k` finite,
   `k_s` is an algebraic closure. The topological statement is not made there.
 - Jürgen Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer (1999), file
-  `/srv/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
+  `/home/taskhub/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
   `4f4406e097cf7cc4bfcc3eb818153d8361c5b0d8f5fb9848053d68d6c6239210`): Chapter II, §9,
   Proposition (9.9), printed p. 172 (the exact sequence `1 → I_w → G_w → G(λ|κ) → 1` for an
   infinite Galois extension) and printed p. 173 (Definition (9.10), the isomorphism
@@ -92,7 +92,7 @@ On the class of `σ` the first sends it to `residueHom K Ω σ` and the second a
   `G(T|K) ≅ G(κ̄_s|κ)` with `T = K_nr`). Over a complete `K`, `G_w` is the whole group.
 - J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Thompson / Academic
   Press (1967), file
-  `/srv/central-library/Cassels-Frohlich--Algebraic Number Theory--1967/Cassels-Frohlich--Algebraic Number Theory--1967.pdf`
+  `/home/taskhub/central-library/Cassels-Frohlich--Algebraic Number Theory--1967/Cassels-Frohlich--Algebraic Number Theory--1967.pdf`
   (SHA-256 `01259375a6275b726e836ce209cee40ed6f98a5cefe1aa5ad40f2ad07a63169e`): Chapter I
   (A. Fröhlich, "Local Fields"), §7, Corollary 2, printed p. 28: the Galois group
   `Γ(K_nr/K)` is isomorphic *as a topological group* with the Galois group `Γ(k^s/k)` of

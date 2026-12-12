@@ -51,7 +51,7 @@ In words, for a finite group `G`:
 ## Literature
 
 Jean-Pierre Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
-Springer, 1977 (`/srv/central-library/Serre--Linear Representations of Finite Groups--1977.pdf`):
+Springer, 1977 (`/home/taskhub/central-library/Serre--Linear Representations of Finite Groups--1977.pdf`):
 
 - §2.5, Theorem 6 (printed p. 19): the irreducible characters form an orthonormal basis of the space
   of class functions — clause 2 (the Library states the spanning; orthonormality is

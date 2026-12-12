@@ -93,7 +93,7 @@ residue of `a` (this holds by `rfl`). The Library's `residueClosureEquiv_base` s
 ## Literature
 
 - Jürgen Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer (1999), file
-  `/srv/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
+  `/home/taskhub/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
   `4f4406e097cf7cc4bfcc3eb818153d8361c5b0d8f5fb9848053d68d6c6239210`): Chapter II, §7,
   Proposition (7.5), printed p. 154, and the paragraph after it: the residue class field
   of the maximal unramified extension `K_nr` of a henselian field is the separable closure
@@ -105,7 +105,7 @@ residue of `a` (this holds by `rfl`). The Library's `residueClosureEquiv_base` s
   closure. The Library's proof does not pass through `K_nr`: it shows directly that the
   residue field of `Ω` is separably closed.
 - Jean-Pierre Serre, *Local Fields*, GTM 67, Springer (1979), file
-  `/srv/central-library/Serre--Local Fields--1979.pdf` (SHA-256
+  `/home/taskhub/central-library/Serre--Local Fields--1979.pdf` (SHA-256
   `109b461d42915da70771c70c4b551a363fc1f33412331ae2671c5c85be433112`): Chapter III, §5,
   Corollary 1 to Theorem 3, printed pp. 54–55 (`K_nr` is Galois over `K` with residue field
   `k_s`); Chapter V, §4, proof of Lemma 7, printed p. 89 ("The residue field of `K_nr` is

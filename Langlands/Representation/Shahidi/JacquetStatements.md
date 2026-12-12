@@ -1,5 +1,18 @@
 # Jacquet stabilization and local coefficient existence
 
+> **Superseded for general ranks.** Stabilization over all sufficiently large compact open
+> additive subgroups fails in ranks `(2, 1)`. See the [counterexample and the Levi condition](LeviJacquetIntegral.md).
+> In ranks `(1, 1)` the two stabilization conditions agree.
+> Use the [Levi-stabilized statements](LeviJacquetStatements.md) for the following results.
+>
+> | Earlier statement | Replacement |
+> | --- | --- |
+> | `ShahidiJacquetStabilizationStatement` | `LeviShahidiJacquetStabilizationStatement` |
+> | `ShahidiLocalCoefficientExistenceStatement` | `LeviShahidiLocalCoefficientExistenceStatement` |
+> | `ShahidiJacquetAndCoefficientStatement` | `LeviShahidiJacquetAndCoefficientStatement` |
+>
+> The multiplicity-one statement is unchanged. It also occurs in the Levi-stabilized conjunction.
+
 This module states the analytic obligations connecting the actual induced
 Jacquet integrals to Shahidi's rational local coefficient. It also proves the
 algebraic inverse-scalar step under explicit multiplicity-one and nonzero

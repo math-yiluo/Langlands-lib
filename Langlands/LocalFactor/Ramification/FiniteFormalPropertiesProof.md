@@ -174,7 +174,7 @@ hypothesis), `ρ : Representation ℂ (F.Carrier ≃ₐ[K] F.Carrier) V`, `σ` o
 ## Literature
 
 Jean-Pierre Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979
-(`/srv/central-library/Serre--Local Fields--1979.pdf`; PDF page = printed page + 7 in
+(`/home/taskhub/central-library/Serre--Local Fields--1979.pdf`; PDF page = printed page + 7 in
 Chapter VI), Chapter VI, §2:
 
 - printed p. 99: the Artin function `a_G` and `f(φ) = (φ, a_G)`; the remark
@@ -187,7 +187,7 @@ Chapter VI), Chapter VI, §2:
 
 Pierre Deligne, *Les constantes des équations fonctionnelles des fonctions L*, in *Modular
 Functions of One Variable II*, Lecture Notes in Mathematics 349, Springer, 1973, 501–597
-(`/srv/central-library/Deligne--Les constantes des equations fonctionnelles des fonctions L--1973.pdf`;
+(`/home/taskhub/central-library/Deligne--Les constantes des equations fonctionnelles des fonctions L--1973.pdf`;
 PDF page = printed page − 500), §4.5, printed pp. 537–538, formula (4.5.4):
 `a(V) = sw(V) + dim V − dim V^I`. The Swan expression is the Library's positive-index tail of the
 Artin sum, which is the same decomposition; the vanishing and tame statements for Swan are read

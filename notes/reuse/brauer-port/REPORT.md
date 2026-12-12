@@ -196,7 +196,7 @@ an old module are the seven old block modules themselves, which the port removes
 ## Literature
 
 Cited in the pages, read on the page images of Serre, *Linear Representations of Finite Groups*
-(GTM 42, 1977), in `/srv/central-library`. PDF page = printed page + 8, checked on the pages cited.
+(GTM 42, 1977), in `/home/taskhub/central-library`. PDF page = printed page + 8, checked on the pages cited.
 
 - §7.1: Proposition 19 and remark (3), p.55.
 - §7.2: the definition of `Ind_H^G(f)`, p.55; Proposition 20, p.56; Remark (3) and Exercise 7.2,

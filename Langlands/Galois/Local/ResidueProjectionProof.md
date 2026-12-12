@@ -103,7 +103,7 @@ quotient (`ResidueProjectionQuotient.md`: Serre III §5, Corollary 1, pp. 54–5
 p. 28). For the finiteness of the residue field (clause 2): Serre, *Local Fields*, II §1,
 Proposition 1, printed p. 27 (a field complete under a discrete valuation is locally
 compact exactly when its residue field is finite); file
-`/srv/central-library/Serre--Local Fields--1979.pdf`. The sources treat finite extensions,
+`/home/taskhub/central-library/Serre--Local Fields--1979.pdf`. The sources treat finite extensions,
 or the maximal unramified extension, of a complete discretely valued field; the statement
 proved here is the derived statement for a separable closure, with the Library's
 objects.

@@ -228,7 +228,7 @@ of the integers of `E` into those of `Ω`.
 ## Literature
 
 - Jean-Pierre Serre, *Local Fields*, GTM 67, Springer (1979), file
-  `/srv/central-library/Serre--Local Fields--1979.pdf` (SHA-256
+  `/home/taskhub/central-library/Serre--Local Fields--1979.pdf` (SHA-256
   `109b461d42915da70771c70c4b551a363fc1f33412331ae2671c5c85be433112`): Chapter I, §7,
   definition of the decomposition and inertia groups and Proposition 20, printed p. 21
   (for a finite Galois extension of the field of fractions of a Dedekind domain, reduction
@@ -238,7 +238,7 @@ of the integers of `E` into those of `Ω`.
   the commutativity of the residue square of this diagram). Serre's statements are finite;
   over a complete `K` the decomposition group is the whole Galois group.
 - Jürgen Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer (1999), file
-  `/srv/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
+  `/home/taskhub/central-library/Neukirch--Algebraic number theory (book)--1999.pdf` (SHA-256
   `4f4406e097cf7cc4bfcc3eb818153d8361c5b0d8f5fb9848053d68d6c6239210`): Chapter II, §9,
   Definition (9.3), printed p. 168 (the inertia group is the set of `σ` in the
   decomposition group with `σx ≡ x mod 𝔓` for all integers `x`, clause 14; these
@@ -249,7 +249,7 @@ of the integers of `E` into those of `Ω`.
   compactness, which is the route of the Library's `residueHom_surjective`).
 - J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Thompson / Academic
   Press (1967), file
-  `/srv/central-library/Cassels-Frohlich--Algebraic Number Theory--1967/Cassels-Frohlich--Algebraic Number Theory--1967.pdf`
+  `/home/taskhub/central-library/Cassels-Frohlich--Algebraic Number Theory--1967/Cassels-Frohlich--Algebraic Number Theory--1967.pdf`
   (SHA-256 `01259375a6275b726e836ce209cee40ed6f98a5cefe1aa5ad40f2ad07a63169e`): Chapter I
   (A. Fröhlich, "Local Fields"), §7 "Non-ramified Extensions", Theorem 2, printed p. 27
   (definition of the inertia group `Γ₀` of a finite normal extension as
