@@ -1,0 +1,5 @@
+# Comparison of orbital sums with a middle block
+
+`MatchesProjectedSums` asks for representatives of the norm fibre and equality of the ordinary and twisted projected sums computed from a common reference Haar measure at a regular element. Regular stable matching implies this property. Choose the representative families provided by the two projected sums, choose the geometric frames from fibre membership, and use regular stable matching to obtain compatible measures and equality for them. The ambient images of these measures satisfy the normalization predicates in the projected sums.
+
+`leviSum_eq_of_middle` assumes regular stable matching for norm pairs on the smaller similitude group, regularity of the references, and a common positive product scale. The Library's leading separation theorem gives a norm pair of middle tests through `isNormPair_middleTests`. Project the supplied Levi sums to these tests using `ordinaryMiddle_sum` and `twistedMiddle_sum`. The projected sums agree by the preceding implication, so canceling their common positive scale proves equality of the two Levi sums. This argument also applies when the leading norm fibre is empty.

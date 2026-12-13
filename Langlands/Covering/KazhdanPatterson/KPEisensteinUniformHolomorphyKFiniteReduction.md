@@ -50,3 +50,8 @@ on the numerator.
 The two regular domains are obtained by intersecting `U` with the open dense sets of
 analyticity of the respective factors. All these estimates concern the chosen section and
 use no equivariance of the residue under translations.
+
+The proof is stated first for a fixed cover and character in
+`kpEisensteinUniformHolomorphyKFinite_of_scalar_on_cover`. Only scalar holomorphy
+for that same cover and character enters the argument. This permits its use when
+scalar holomorphy has been deduced from divisor pairing in a particular rank.

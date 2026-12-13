@@ -1,0 +1,5 @@
+# Inducedness of the restricted diagonal similitude group
+
+Let $R$ be a finite free étale $A$-algebra and let the partner coefficient rings be finite free étale over $R$. Assume the conjugation is involutive, the trace and norm are scalar, and a specified coefficient ring is nonzero. `DiagonalParameter.isInducedTorus` proves that after restriction from $R$ to $A$, the diagonal similitude group has induced torus fibres over all fields over $A$.
+
+The algebra `Coeff R E n` of independent entries is formally étale over $R$ by the criterion for finite products. The binary product of the entries and the optional scalar is written as a dependent product indexed by `Bool` for this criterion. Transitivity gives formal étaleness over $A$. The given bases supply finiteness and freeness, so `DiagonalParameter.weilIso` and `AffineWeil.isInducedTorus_baseChange_of_weilGm` give the result. The same calculation applies with the number of blocks in place of the matrix size for the diagonal group of block scalars.

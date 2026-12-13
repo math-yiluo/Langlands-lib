@@ -42,14 +42,61 @@ def KPEisensteinUniformHolomorphyKFiniteReductionStatement : Prop :=
   KPEisensteinHolomorphyKFiniteStatement.{u} →
     KPEisensteinUniformHolomorphyKFiniteStatement.{u}
 
+open KTheory GlobalClassFieldTheory.Reciprocity
+open NormalizedTwoCocycle.Extension (projection)
+
 set_option maxHeartbeats 1600000 in
 /-- The residue hypothesis in `KPEisensteinUniformHolomorphyKFiniteStatement` provides scalar bounds
 for extending the exceptional normalization holomorphically with compact uniformity. -/
-theorem kpEisensteinUniformHolomorphyKFinite_of_holomorphy :
-    KPEisensteinUniformHolomorphyKFiniteReductionStatement.{u} := by
+theorem kpEisensteinUniformHolomorphyKFinite_of_scalar_on_cover :
+  ∀ (K : Type u) [Field K] [NumberField K] (n : ℕ) [NeZero n]
+    (hζ : (primitiveRoots n K).Nonempty) (r : ℕ) (c : ℤ)
+    (hc : ∀ v : KTheory.NumberFieldPlace K,
+      (typeASteinbergProjection r (placeCompletion K v)).ker ≤
+        Subgroup.center (TypeASteinbergGroup r (placeCompletion K v)))
+    (ρ : ∀ v : KTheory.NumberFieldPlace K,
+      (typeASteinbergProjection r (placeCompletion K v)).ker →* rootsOfUnity n K)
+    (J : ∀ v : KTheory.NumberFieldPlace K,
+      Subgroup (Matrix.SpecialLinearGroup (Fin (r + 1)) (placeCompletion K v)))
+    (hJ : ∀ v ∈ kpNumberFieldTamePlaces (K := K) n,
+      J v = integralSpecialLinear (r + 1) (kpNumberFieldIntegralRings v))
+    (s : ∀ v : KTheory.NumberFieldPlace K,
+      J v →* (steinbergPushoutCocycle (hc v) (ρ v)).Extension)
+    (hs : ∀ v (x : J v), (s v x).right = x.val)
+    (hcoeff : ∀ v : KTheory.NumberFieldPlace K, ∀ (α : TypeARoot (r + 1))
+      (a b : (placeCompletion K v)ˣ),
+      ρ v (typeASteinbergDefect α a b) =
+        (WeilHilbertSymbol.kpNumberFieldPlacePairing hζ v a b)⁻¹)
+    (hTor : Function.Injective (typeATorusQuotientProjection r K))
+    [∀ v, TopologicalSpace
+      ((WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs).localCocycle
+        v).Extension]
+    [∀ v, IsTopologicalGroup
+      ((WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs).localCocycle
+        v).Extension]
+    (hOpen : ∀ᶠ v in cofinite,
+      IsOpen ((WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs).liftedLevel v :
+        Set ((WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs).localCocycle
+          v).Extension))
+    (hπ : ∀ v, IsLocalHomeomorph
+      (projection ((WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs).localCocycle
+        v)))
+    (ε : rootsOfUnity n K →* ℂˣ), Function.Injective ε →
+    KPEisensteinHolomorphyKFiniteProperties
+      (WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs) c hOpen hπ
+      (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property))
+      (WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ c hc ρ hJ s hs hcoeff hTor)
+      (WeilHilbertSymbol.kpNumberFieldAdelicProjection_rationalLift hζ c hc ρ hJ s hs hcoeff hTor)
+      ε →
+    KPEisensteinUniformHolomorphyKFiniteProperties
+      (WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs) c hOpen hπ
+      (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property))
+      (WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ c hc ρ hJ s hs hcoeff hTor)
+      (WeilHilbertSymbol.kpNumberFieldAdelicProjection_rationalLift hζ c hc ρ hJ s hs hcoeff hTor)
+      ε := by
   have hCover : KPCoverEisensteinInstanceStatement.{u} :=
     kpCoverEisensteinInstance_of_cover coverEisensteinTheorem
-  intro hHol K _ _ n _ hζ r c hc ρ J hJ s hs hcoeff hTor _ _ hOpen hπ ε hε
+  intro K _ _ n _ hζ r c hc ρ J hJ s hs hcoeff hTor _ _ hOpen hπ ε hε hHol
   let D := WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ c hc ρ hJ s hs
   let σ := WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ c hc ρ hJ s hs hcoeff hTor
   let := D.adelicTopology
@@ -121,7 +168,7 @@ theorem kpEisensteinUniformHolomorphyKFinite_of_holomorphy :
     have hpoint (g : D.cocycle.Extension) :
         ∃ M : ℝ, ∀ᶠ ν in 𝓝[D₁] ν₀, ‖c₁ ν * Eis ν f g‖ ≤ M := by
       obtain ⟨B, hB, G, hG, heqG⟩ :=
-        (hHol K n hζ r c hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hε ω l hω hl).2
+        (hHol ω l hω hl).2
           χ hχ Λ hΛ Eis U hEis hmer f hf g ν₀ hdom hT
       have hbd := (tendsto_order.mp (hG.differentiableAt hB).continuousAt.norm.tendsto).2
         (‖G ν₀‖ + 1) (by linarith)
@@ -157,5 +204,12 @@ theorem kpEisensteinUniformHolomorphyKFinite_of_holomorphy :
       exact ⟨‖θ f g‖ + 1, hbd.mono fun _ h => h.le⟩
     exact isLocallyUniformHolomorphicAt_of_fraction hWo h0W hD₀o hD₀d (fun _ h => h.1)
       ha hane hΦc hH hbound hnum hC analyticAt_const hfrac hpoint
+
+theorem kpEisensteinUniformHolomorphyKFinite_of_holomorphy :
+    KPEisensteinUniformHolomorphyKFiniteReductionStatement.{u} := by
+  intro hHol K _ _ n _ hζ r c hc ρ J hJ s hs hcoeff hTor _ _ hOpen hπ ε hε
+  exact kpEisensteinUniformHolomorphyKFinite_of_scalar_on_cover
+    K n hζ r c hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hε
+    (hHol K n hζ r c hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hε)
 
 end Langlands.KazhdanPatterson

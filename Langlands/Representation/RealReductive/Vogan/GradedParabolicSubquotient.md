@@ -1,0 +1,7 @@
+# Recovering a parabolic subquotient by a grading
+
+This is the linear algebra behind the occurrence of the inflated Levi representation in the restriction of the translation coefficient in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 630, in the proof of (12). For a two-block upper parabolic one uses the grading that gives the nilradical degree one and the Levi degree zero.
+
+`GradedParabolicEmbedding` takes two modules $E,Z$ for the same Harish-Chandra pair and a compact-equivariant injection $i:Z\to E$. A linear operator $D$ on $E$ commutes with the compact action and kills $i(Z)$. For every Lie algebra element the action on $E$ splits as $l+n$, where $l$ commutes with $D$ and acts on the copy of $Z$ as prescribed by its Lie action, while $[D,n]=n$. The choices of $l,n$ may depend on the element.
+
+`gradedParabolicSubquotient` realizes $Z$ as a quotient of the submodule $i(Z)+S$, where $S$ is the sum of all positive integral eigenspaces of $D$. Independence of eigenspaces makes $i$ injective modulo $S$. A linear left inverse modulo $S$ gives a retraction which kills $S$. Compact operators and the degree-zero parts preserve each eigenspace. The degree-one parts raise eigenvalues by one and thus send $i(Z)$ into $S$ and preserve $S$. This proves stability of the sum and equivariance of the restricted retraction. The proof uses no diagonalizability hypothesis on the whole space.

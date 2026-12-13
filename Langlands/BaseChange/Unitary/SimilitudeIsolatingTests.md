@@ -1,0 +1,7 @@
+# Tensor tests isolating one rational fibre
+
+`SimilitudeIsolatingTests D g` collects sufficient test data for the geometric extraction at the rational parameter $g$. It includes the trace and twist normalizations, the diagonal Haar comparison, two tensor tests, finite matching away from the prescribed place and matching in the specified real charts. The two support conditions concern rational norm-one elements contributing after the positive central average and ordinary or twisted conjugation. Each such element must belong to the corresponding adelic fibre of $g$. The ordinary real average and the finite stable factors away from the prescribed place must be nonzero in the sense used in `SimilitudeOutsideFactors`.
+
+The definition groups the hypotheses of `exists_prescribedFactorization_of_isolated_trace` and `exists_prescribed_sums_eq_of_factorization`. It imposes no local equality of the prescribed orbital sums. It also leaves both trace expansions and the trace identity as separate hypotheses.
+
+`SimilitudeIsolatingTests.prescribed_sums_eq` assumes the geometric comparison, a regular trace parameter, an adelic norm lift, the trace inputs and the trace identity for these tests. The proof first obtains the two factorized adelic values with ratio $1/l$ in the form $b=a/l$, then cancels the nonzero outside factors. The resulting equality uses some choice of ordinary and twisted representatives and the given finite measures. The theorem is conditional on the existence of tests with the stated properties.

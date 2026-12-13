@@ -1,0 +1,7 @@
+# Cancellation of the outside orbital factors
+
+`similitudeFiniteStableFactor` denotes the sum of ordinary orbital integrals in the local stable fibre of a rational point. It takes the test, orbital measures and list of representatives as arguments. This is the ordinary finite factor in `SimilitudePrescribedOrbitalFactorization`.
+
+`exists_prescribed_sums_eq_of_factorization` assumes that factorization for two complex values $a,b$ satisfying $b=a/l$, the relation obtained by `exists_prescribedFactorization_of_isolated_trace`. Assume also that the real orbital integral of the positive central average is nonzero for every compatible choice of real orbital measures, and that at each other finite place the ordinary stable factor is nonzero with the given measures for every list of representatives.
+
+The proof uses the finite set supplied by the factorization. On this set its auxiliary measures equal the given measures, so each factor away from the prescribed place is nonzero. The nonvanishing criterion of the factorization then gives a nonzero common outside factor $c$. The prescribed place belongs to the retained set, hence its two measures also agree with the given ones. For the supplied representatives the two prescribed sums $u,w$ satisfy $a=cu$ and $b=(c/l)w$. Cancelling $c/l$ proves $u=w$, including the case when both sums vanish. No nonvanishing hypothesis is needed at the prescribed place.

@@ -1,0 +1,11 @@
+# Growth of the normalized global block swap
+
+`HasBlockSwapArchimedeanQuotientGrowth P` imposes a scalar estimate at each infinite place. Transport any fixed vector from parameter zero along the balanced line, apply the open-cell numerator of the family, restrict to the compact picture and evaluate at any fixed pair of arguments. Multiply this scalar by the inverse of the local denominator. The resulting function must satisfy `HasRightQuotientGrowth`. Thus after multiplication by some nonzero entire function of exponential growth on vertical strips, it agrees off a discrete set with a function of exponential growth on strips $0\leq\Re s\leq b$. The multiplier may depend on the vector and evaluation. The condition makes no assertion of uniformity in those variables.
+
+`hasRightQuotientGrowth_blockSwapGlobalNormalizedValue` proves the same quotient estimate for the global normalized value at any fixed adelic point and any given finite expansion. It assumes the archimedean condition above and admissibility of the permuted archimedean blocks. The archimedean estimate is a hypothesis throughout.
+
+## Derivation
+
+The definition isolates the local scalar estimates needed by `quotient_sum_jointTransport_of_isQuotientCombination` in `GeneralLinearResidualJointGrowth`. At each finite place, `balancedNormalizedValue_quotientCombination` gives a finite expansion with controlled coefficients on the flat shift. The fixed linear flip preserves this expansion. At an infinite place the holomorphic compact pictures from `GeneralLinearResidualBlockSwapNormalizedHolomorphy` supply the finite-dimensional ranges. Scale each by the inverse denominator and use the assumed scalar estimates. Applying joint transport and `blockSwapNormalizedJointSum_smul` gives growth for the flat normalized sum multiplied by all inverse archimedean denominators.
+
+The remaining finite denominator is an entire product of regular evaluations on the balanced line. Its strip bound follows from `hasStripExponentialGrowth_regularEval_balanced`, so `HasRightQuotientGrowth.div_entire` permits division by it. The determinant twists and height power are exponentials of linear functions. Multiplying by these and the constant measure and normalization factors gives the stated result by the formula for `blockSwapGlobalNormalizedValue`.

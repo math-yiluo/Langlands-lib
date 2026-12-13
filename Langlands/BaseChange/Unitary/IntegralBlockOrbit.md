@@ -1,0 +1,7 @@
+# Integral block groups over one multiplier factor
+
+`IntegralBlockOrbit A n` packages the data for one factor of the multiplier algebra. It gives a finite free étale $A$-algebra $R$, a finite family of finite free étale coefficient algebras over $R$, and partner maps inducing an involution with fixed ring the scalars. A distinguished coefficient algebra is a domain into which $R$ injects and at which some coefficient tuple differs from its conjugate. The block shapes have a common length and reverse under the partner operation.
+
+The group schemes `ambient`, `triangular` and `diag` are the restrictions from $R$ to $A$ of the corresponding pattern groups. The maps `incl`, `embed` and `proj` come from the diagonal inclusion, triangular inclusion and diagonal projection. `scalarHom` repeats one diagonal entry per block and restricts this map to $A$.
+
+The fixed ring condition implies scalar trace and norm, so `DiagonalParameter.isInducedTorus` proves `induced` for every field fibre of `diag`, including `scalars` where the diagonal size is the number of blocks. Under a splitting of $R$ and the distinguished coefficient algebra over a flat domain containing $A$, `factors` is `PartnerProjection.closedWeilFactors` with the diagonal inclusion written as a composite. When the splitting domain is finite étale over $A$, `PartnerProjection.weilCenter` proves that `scalarHom` represents the centre functor.

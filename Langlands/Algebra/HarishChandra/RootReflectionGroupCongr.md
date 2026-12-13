@@ -1,0 +1,5 @@
+# Transport of root reflection groups
+
+Suppose a complex Lie algebra isomorphism restricts to a linear equivalence $T$ of the specified Lie subalgebras. `rootReflectionGroupCongr` is the group isomorphism induced by pushing forms forward along $T$, that is, by composing them with $T^{-1}$. The evaluation identity `rootReflectionGroupCongr_apply` works simultaneously for every form. In particular one can use the same indexing for a regular parameter and its translate across a Cayley transform, as needed in the Weyl numerator argument of Knapp, *Representation Theory of Semisimple Groups* (1986), pp. 434–436 and 462.
+
+This is a direct consequence of the definition of the group by generators. For each normalized coroot, its opposite root vectors and bracket transport by the given Lie isomorphism. The transported reflection intertwines the action on forms. Subgroup closure induction gives this property for every group element. Transport in the opposite direction is inverse because the two pullbacks cancel on every form. Evaluating products on transported forms gives multiplicativity.

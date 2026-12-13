@@ -1,0 +1,5 @@
+# Projection onto the middle similitude group
+
+`HasOrdinarySum` and `HasTwistedSum` specialize `HasOrbitalSum` to the stable and norm fibres with transport from a regular reference. The projected sums use the normalized Haar measures of the smaller similitude datum.
+
+For a regular Levi element with a middle block, assume the reference measure is a scalar times the product of the leading reference and a sigma-finite middle reference. Given the field and middle regularity conditions, `ordinaryMiddle_sum` and `twistedMiddle_sum` project the realized Levi sums to sums of the corresponding middle tests, multiplying each value by that scalar. The proofs apply `RealizesOrbitalSum.project` using the Levi Haar product identities, the representative projections and the spherical slice formulas. The twisted assertion assumes existence of representatives in the middle norm fibre. If the leading norm fibre is empty, the product norm criterion makes the full twisted fibre empty, and `leadingFunctional_prod_eq_zero` kills each upper middle coefficient. Thus both sums are zero in that case.

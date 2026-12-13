@@ -38,16 +38,45 @@ def KPRankTwoWhittakerResidueKFiniteReduction : Prop :=
     KPFiniteWhittakerContinuationKFiniteStatement.{u} → KPExceptionalResidueKFiniteStatement.{u} →
     KPThetaFiniteComponentKFiniteStatement.{u} → KPRankTwoWhittakerResidueStatement.{u}
 
+open Filter
+open scoped NumberField
+
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 6000000 in
-/-- In the compact-finite reduction, local factorization alone can replace finite component
-isotypy because the chosen residue form supplies a witness whenever it is nonzero. -/
-theorem kpRankTwoWhittakerResidue_of_component_or_factorization :
-    KPEisensteinContinuationKFiniteStatement.{u} →
-    KPFiniteWhittakerContinuationKFiniteStatement.{u} → KPExceptionalResidueKFiniteStatement.{u} →
-    (KPThetaFiniteComponentKFiniteStatement.{u} ∨ KPExceptionalResidueLocalFactorizationKFiniteStatement.{u}) →
+/-- The Whittaker continuation and isotypy or factorization inputs need only hold on
+rank-two covers with parameter zero. -/
+theorem kpRankTwoWhittakerResidue_of_rankTwoInputs :
+    KPEisensteinContinuationKFiniteStatement.{u} → KPExceptionalResidueKFiniteStatement.{u} →
+    (∀ (K : Type u) [Field K] [NumberField K] [NumberField.IsTotallyComplex K]
+    [CompactSpace (AdeleQuotient K)]
+    (n : ℕ) [NeZero n] (hζ : (primitiveRoots n K).Nonempty)
+    (hc : ∀ v : KTheory.NumberFieldPlace K, (typeASteinbergProjection 2 (placeCompletion K v)).ker ≤
+      Subgroup.center (TypeASteinbergGroup 2 (placeCompletion K v)))
+    (ρ : ∀ v : KTheory.NumberFieldPlace K,
+      (typeASteinbergProjection 2 (placeCompletion K v)).ker →* rootsOfUnity n K)
+    (J : ∀ v : KTheory.NumberFieldPlace K, Subgroup (Matrix.SpecialLinearGroup (Fin 3) (placeCompletion K v)))
+    (hJ : ∀ v ∈ kpNumberFieldTamePlaces (K := K) n,
+      J v = integralSpecialLinear 3 (kpNumberFieldIntegralRings v))
+    (s : ∀ v : KTheory.NumberFieldPlace K, J v →* (steinbergPushoutCocycle (hc v) (ρ v)).Extension)
+    (hs : ∀ v (x : J v), (s v x).right = x.val)
+    (hcoeff : ∀ (v : KTheory.NumberFieldPlace K) (α : TypeARoot 3) (a b : (placeCompletion K v)ˣ),
+      ρ v (typeASteinbergDefect α a b) = (WeilHilbertSymbol.kpNumberFieldPlacePairing hζ v a b)⁻¹)
+    (hTor : Function.Injective (typeATorusQuotientProjection 2 K)),
+    let D := WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ 0 hc ρ hJ s hs
+    let σ := WeilHilbertSymbol.kpNumberFieldAdelicRationalLift hζ 0 hc ρ hJ s hs hcoeff hTor
+    let hσ := WeilHilbertSymbol.kpNumberFieldAdelicProjection_rationalLift hζ 0 hc ρ hJ s hs hcoeff hTor
+    ∀ [∀ v, TopologicalSpace (D.localCocycle v).Extension]
+      [∀ v, IsTopologicalGroup (D.localCocycle v).Extension]
+      (hOpen : ∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
+      (hπ : ∀ v, IsLocalHomeomorph (projection (D.localCocycle v)))
+      (ε : rootsOfUnity n K →* ℂˣ) (hε : Function.Injective ε)
+      (j : KPComplexPlaceLiftFamily D), IsKPComplexPlaceSplitting D j →
+      KPFiniteWhittakerContinuationKFiniteProperties D 0 hOpen hπ
+        (fun a => Subtype.ext ((mem_rootsOfUnity n (a : Kˣ)).mp a.property)) σ hσ ε j ∧
+      (KPThetaFiniteComponentKFiniteProperties hζ 0 hc ρ hJ s hs hOpen hπ σ hσ ε hε ∨
+       KPExceptionalResidueLocalFactorizationKFiniteProperties hζ 0 hc ρ hJ s hs hOpen hπ σ hσ ε hε)) →
     KPRankTwoWhittakerResidueStatement.{u} := by
-  intro hEisenstein hContinue hResidue hComponent
+  intro hEisenstein hResidue hInputs
     K _ _ _ n _ hζ hc ρ J hJ s hs hcoeff hTor
   have : CompactSpace (AdeleQuotient K) := compactSpace_adeleQuotient K
   let D := WeilHilbertSymbol.kpNumberFieldAdelicCocycleData hζ 0 hc ρ hJ s hs
@@ -108,7 +137,8 @@ theorem kpRankTwoWhittakerResidue_of_component_or_factorization :
     U ω hω.2.1.1 χ hχ
   have hProd : KPRankTwoEisensteinWhittakerProductAt D σ ε :=
     kpRankTwoEisensteinWhittakerProductStatement K n hζ hc ρ J hJ s hs hcoeff hTor ε hω.1
-  have hCor := hContinue K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε j hω.1 hj
+  have hPair := hInputs K n hζ hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hω.1 j hj
+  obtain ⟨hCor, hComponent⟩ := hPair
   have hL := isOpen_kpRankTwoWhittakerLocalLevel D L hπ hA h𝔄 hI
   have hle := WeilHilbertSymbol.torusScalarPowerSubgroup_le_kpRationalPowerCenterTorus
     hζ 0 hc ρ hJ s hs σ.property
@@ -155,12 +185,12 @@ theorem kpRankTwoWhittakerResidue_of_component_or_factorization :
   have hisoW (v : FinitePlace K) :
       IsKPFinitePlaceExceptionalIsotypic hζ 0 hc ρ hJ s hs ε hω.1 ω v W := by
     rcases hComponent with hiso | hfac
-    · have h := hiso K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hω.1 ω l hω.2.1 hl
+    · have h := hiso ω l hω.2.1 hl
         hωex χ hχ Λ (fun i j _ => hΛ i j) (Eis ω) (Ω ω) heq' hmer' θ hθ'
       unfold IsKPFinitePlaceExceptionalIsotypic W V σ D
       with_reducible exact h v
     intro Dv hDv P hP g hg U' μ' hμ' I hI'
-    have h := hfac K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hω.1 ω l hω.2.1 hl
+    have h := hfac ω l hω.2.1 hl
       hωex χ hχ Λ (fun i j _ => hΛ i j) (Eis ω) (Ω ω) heq' hmer' θ hθ' v Dv hDv P hP g hg μ' hμ'
     let _ := Dv.topology
     refine isRightTranslationIsotypic_of_factorization _ _ I I.toLinearMap.rangeRestrict
@@ -214,6 +244,22 @@ theorem kpRankTwoWhittakerResidue_of_component_or_factorization :
     rw [mul_assoc, ← hc'.eq, ← mul_assoc]
     exact (congrFun (hθright f hf ⟨m, hm'⟩) (g * e)).symm.trans
       (congrArg (fun q => θ q (g * e)) (funext (hinv v hv x' hx)))
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 6000000 in
+/-- In the compact-finite reduction, local factorization alone can replace finite component
+isotypy because the chosen residue form supplies a witness whenever it is nonzero. -/
+theorem kpRankTwoWhittakerResidue_of_component_or_factorization :
+    KPEisensteinContinuationKFiniteStatement.{u} →
+    KPFiniteWhittakerContinuationKFiniteStatement.{u} → KPExceptionalResidueKFiniteStatement.{u} →
+    (KPThetaFiniteComponentKFiniteStatement.{u} ∨ KPExceptionalResidueLocalFactorizationKFiniteStatement.{u}) →
+    KPRankTwoWhittakerResidueStatement.{u} := by
+  intro hE hW hR hC
+  refine kpRankTwoWhittakerResidue_of_rankTwoInputs hE hR ?_
+  intro K _ _ _ _ n _ hζ hc ρ J hJ s hs hcoeff hTor D σ hσ _ _ hOpen hπ ε hε j hj
+  refine ⟨hW K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε j hε hj, ?_⟩
+  exact hC.imp (fun h => h K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hε)
+    (fun h => h K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hε)
 
 /-- The rank-two assertion follows from the Eisenstein product and compact-finite continuation,
 finite Whittaker continuation, and the residue and finite component theorems. -/

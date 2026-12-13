@@ -1,0 +1,7 @@
+# A Levi embedding in a real parabolic module
+
+`realParabolicSubquotient` is a version of the Levi restriction argument in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 630, for the pair of a real parabolic. The statement includes the character shift used in `realParabolicCoefficient`, so it also applies when the split character of the embedded copy is nonzero.
+
+Let $H$ belong to the split part and act by one on the nilradical under the adjoint action. Let $E$ be a parabolic pair module, $W$ a zero Levi pair module, and $\nu$ a split parameter. Assume an injection $i:W\to E$ intertwines the compact group and the real zero Levi directions, and that each split direction $Y$ acts on its image by $\nu(Y)+\rho(Y)$. Then the parabolic coefficient of $W$ at $\nu$, with zero nilradical action, occurs as a quotient of a pair submodule of $E$. There is no nilradical condition on $i$.
+
+The proof uses $A$ for the image of $H$ in the complexified parabolic. On the zero Levi and split directions $\operatorname{ad} A$ vanishes. It fixes the nilradical pointwise as a linear operator. By the spanning result `complexParabolicLie_le_of_directions`, this gives an idempotent and $X-[A,X]$ acts on the copy of $W$ by the prescribed coefficient action of $X$. Subtracting the scalar $\nu(H)+\rho(H)$ from the action of $A$ gives a grading operator killing the copy. Compact covariance and the Lie bracket identity give the hypotheses of `gradedParabolicSubquotient` for the two parts $X-[A,X]$ and $[A,X]$.

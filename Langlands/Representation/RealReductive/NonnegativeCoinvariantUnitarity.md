@@ -1,0 +1,9 @@
+# Infinitesimal unitarity from weak inequalities on minimal coinvariants
+
+For a Harish-Chandra module $X$ and parabolic pair $P$, `GKModule.HasWeakCoinvariantsAt` tests a nonzero linear functional vanishing on the image of the nilradical. If the functional intertwines the split action with a scalar weight $\eta$, the required inequality is $\operatorname{Re}\eta(H)\ge\rho_P(H)$ on nonzero closed positive chamber directions. This is the weak version of the inequality in `GKModule.HasStrictCoinvariants`, localized at one pair.
+
+`nonnegative_of_weakCoinvariantsAt` deduces nonnegativity of each normalized ordinary exponent $\nu$. A nonzero functional killing the relations for $\nu$ pulls back to a nonzero functional on $X$ with unnormalized weight $\nu+\rho_P$. Apply the weak bound and cancel the real half-sum. At the zero direction the inequality holds by linearity.
+
+`temperedModel_of_nonnegative_exponents` combines the existing realization results in inner type. The Casselman quotient reduction uses Osborne finite generation, the algebraic subquotient theorem, globalization of subquotients, chamber expansion vanishing and coefficient asymptotics. The strict exponent discrete-series realization on each zero Levi follows from the same asymptotics and the subquotient theorem. Together with temperedness of unitary induction these give the hypotheses of `temperedRealizationFromDiscreteSeriesInputs`.
+
+For irreducible admissible $X$ with this weak bound at one minimal pair and with the zero group equal to the full group, `isUnitarizable_of_weakCoinvariantsAt` takes the tempered model above. Its action is unitary everywhere. Pull its restricted Hilbert inner product back along the equivalence of modules. Compact intertwining makes the form invariant, while Lie intertwining transports `hilbertForm_skew` on the real form.

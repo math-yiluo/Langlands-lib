@@ -1,0 +1,9 @@
+# Prescribed orbital sums at a rational norm parameter
+
+A rational trace parameter $g$ has a regular elliptic component at the stabilizing place. Suppose a rational upper point $δ$ has adelic norm class $g$ and a matrix point $x$ is a stable norm of the inverse image of the prescribed component of $δ$. The realized image of $x$ and the prescribed component of $g$ then belong to the same stable class. This lets one use the local factors indexed by $g$ in the matrix comparison at $x$.
+
+`realized_rational_regular` first translates the matrix norm by `realized_stableNorm_iff`. Both diagonal images are stably conjugate to the ordered norm of the same point. `stablyConjugate_weilUnit_iff` reflects this conjugacy back to the base group. Regularity passes from the stabilizing place to the prescribed place by `isSimilitudeRegularAt_of_rational` and then along this stable conjugacy by `IsSimilitudeRegularAt.of_stablyConjugate`, using centrality of the scalar torus.
+
+The auxiliary definition `SimilitudeFibreRepresentatives.congrFibre` changes the predicate describing a fibre using a pointwise equivalence. Membership and covering transport in opposite directions. The indices, points and distinctness proof remain unchanged, which proves `sum_congrFibre` for any complex valued function.
+
+`realized_rational_fibreSums` assumes regular semisimplicity of $x$, the two ambient measure identities, the two test pullback identities and local measure compatibility as in `SimilitudeLocalTestsMatch` with arbitrary comparison and stabilizing flags. Stable conjugacy identifies the ordinary predicates, and mapping it along the diagonal identifies the norm predicates. The proof transfers both representative sums to the image of $x$, extracts both centralizer transports at that regular point and applies `realized_fibreSums`. This gives integrability and both changes of coordinates with common reference measure even when the comparison flag is false.

@@ -1,0 +1,5 @@
+# Induced tori from finite étale algebras
+
+`WeilGm.isInducedTorus_of_formallyEtale` proves that the group of units of a finite, formally étale algebra over a field is induced. The algebra is finitely presented since the base is a field and the algebra is finite. The decomposition `Algebra.Etale.iff_exists_algEquiv_prod` identifies it with a finite product of finite separable field extensions, so `WeilGm.isInducedTorus_pi_of_finite_separable` applies after transport by the algebra isomorphism.
+
+`AffineWeil.isInducedTorus_baseChange_of_weilGm` treats a tower $A\to R\to P$ with all three algebra extensions finite projective and $P$ formally étale over $A$. Suppose an affine commutative group scheme locally of finite type over $R$ is isomorphic to the group of units of $P$ over $R$. Restrict it to $A$ and then pull it back to any field $k$ over $A$. Transitivity of Weil restriction and `WeilGm.algebraBaseChangeIso` identify the resulting group with the units of $k\otimes_A P$ over $k$. Formal étaleness and finiteness persist under base change, so the first result proves inducedness.

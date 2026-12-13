@@ -1,0 +1,14 @@
+# Cyclic valuation coordinates of the similitude torus
+
+`UnramifiedSimilitudeDatum.exists_pullback_of_invariant` shows that every generator-invariant unramified character of the upper torus is the norm pullback of a base unramified character, given valuation coordinates for the base torus. This supplies the character descent step in the spherical trace comparison of Labesse (1990, Proposition 9). The proof constructs the upper coordinates required by `PrincipalSeriesNormCharacters` directly from the antidiagonal form.
+
+## Independent coordinates
+
+`LeadingPositions n` consists of the positions $i$ with $i<i^{\mathrm{rev}}$. Retain the orders in each such position in every coefficient field. At a position and its reversed conjugate, the orders sum to the order of the scalar multiplier. Thus it suffices to add coordinates detecting the multiplier orders and any middle orders. `hasCyclicValuations_of_aux` formalizes this reduction. For surjectivity, first realize the additional coordinates. Then multiply by a point of multiplier one using `latticePoint` with exponents supported in the leading positions. This changes their orders arbitrarily while preserving all middle orders.
+
+* When a middle position exists, its coefficient can be any unit $m$ of the coefficient algebra. The product $m\bar m$ and its inverse are fixed by conjugation, so they descend to mutually inverse scalars by injectivity of the scalar embedding. Use this scalar as multiplier, with its image at the leading positions and one at the trailing positions. Uniformizer powers in the middle realize all middle orders independently. Vanishing of those orders implies vanishing of the multiplier orders by the conjugate-pair relation.
+* When there is no middle position, use the multiplier orders in the components of the cyclic algebra. Base uniformizer powers in those components give arbitrary orders by unramifiedness. Every multiplier is realized by the same construction without a middle entry. To compare vanishing of orders before and after the scalar embedding, the proof uses the compactness of the powers of a unit and of its inverse, preserved and reflected by a closed embedding.
+
+## Generator action and descent
+
+Each component of the coefficient automorphism factors through evaluation at a component, followed by a field homomorphism. Surjectivity makes this a field isomorphism. Continuity in both directions gives preservation of the normalized order, so the generator acts on the diagonal orders by a change of component. For the multiplier, the corresponding calculation is `UnramifiedEtaleCoordinates.ord_map_apply`. These coordinates are additive on products, detect the hyperspecial level and are closed under precomposition by the generator. Applying `exists_pullback_of_cyclicValuations` in either case gives the claimed descent.

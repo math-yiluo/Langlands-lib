@@ -1,0 +1,9 @@
+# Trace comparison with an exceptional split pair
+
+`IsMatchingFiniteFamily` collects the finite hypotheses for a set of rational primes. The division functions at the CM places over this set and the unitary functions at the real subfield's finite places over it must be locally constant and compactly supported. At each selected rational prime, `IsMatchingAbove` requires stable matching at every factor.
+
+`exists_split_trace_multiplier` assumes the geometric hypotheses of `exists_signature_trace_multiplier`, including the CM section, rank or extra real place condition, quasi-split condition at nonsplit places, connected reductivity, coverage of the bad places and compatibility of the levels. It uses Haar measures on the factors and fixes a split factor at a selected prime with a division chart, a Haar measure on the chart group and an admissible representation there. For one nonzero complex scalar, the trace identity holds for all signature tests and matching finite families realizing an exceptional pair for this representation. The restricted tests are adelic test functions and integrable. The trace of the twisted division action is the scalar times the trace of the unitary action.
+
+## Origin and proof
+
+The result specializes the uniform trace identity in `HarrisClozelSignatureComparison`. `finiteProducts_matching` gives the Haar measures at rational primes and turns the matching conditions above them into the matching required at those primes. The unitary functions combine by `finiteUnitaryProduct_regular`. The restricted factorizations allow `regularSupport_of_splitChartPair` to supply both regularity hypotheses from the exceptional pair. Thus the same multiplier works as the coefficient system and tests vary. The construction assumes matching and the exceptional pair and makes no spectral nonvanishing assertion.

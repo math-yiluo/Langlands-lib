@@ -1,0 +1,7 @@
+# Reference data for leading orbital integrals
+
+`leadingReferenceBlocks` takes the leading blocks of the Levi reference. Their matrices in the coefficient field have separable characteristic polynomials by the block separability theorem. `leadingFieldOrbits` chooses centralizer and compatible quotient measures at these regular elements by the field orbit existence theorem. `leadingRank` subtracts one from each positive block size to index the spherical Hecke algebras.
+
+`exists_leadingReference_scale` compares the supplied Haar measure on the ambient reference centralizer with a product of the leading reference measures and a two-sided Haar measure on the last group in given product coordinates. The regular reference centralizer is abelian, so its Haar measure is right invariant and the product comparison gives a positive scalar.
+
+`leviSum_eq_middle_of_smaller` applies these constructions to a proper Levi with a middle block and a spherical norm pair written as finite double coset combinations. Choose a Haar measure on the regular middle centralizer. The block has strictly smaller rank and the same coefficient field, so the smaller-rank matching hypothesis applies. The product reference scale and the regularity of the leading and middle blocks now give equality of the realized Levi sums by `leviSum_eq_of_middle`. These results are derived from the corresponding Library facts on leading field orbits, centralizers and middle projection.

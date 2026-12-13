@@ -1,0 +1,7 @@
+# Ordered floors of eigenvalue slopes
+
+Let the diagonalizing field map preserve and reflect the valuative relation, and let `w` be the multiplicative valuation of the image of a uniformizer. For a diagonal tuple `d`, `HasSlopeFloors` requires that the valuation of each entry in block `i` lie in the interval `(w^(k i + 1), w^(k i)]`.
+
+`exists_ordered_slope_floor` refines the block floors of `Jacquet.exists_blockFloor` for regular slope chambers. Write the determinant valuation of a block of size `s` as the uniformizer valuation to exponent `a`. The valuations of the diagonal entries in this block agree. Their product in the extension equals `w^a` by `map_det_eq_prod_of_conj` and compatibility of valuations. Comparing `s`th powers and using Euclidean division gives the half-open interval for `k = a / s`. Strict ordering across blocks forces these floors to be weakly decreasing. `block_floor` gives integrality of the scaled characteristic polynomial and a lower bound for the scaled determinant valuation.
+
+`translate_slope_floors` replaces the floors `k` by any weakly decreasing tuple `p` where ties imply ties in `k`. Multiply block `i` by the uniformizer to exponent `p i − k i`. Where the new floors differ, the translated half-open intervals are disjoint and ordered. Where they agree, both blocks have undergone the same scaling, preserving strict separation. `IsRegularSlopeChamber.translate` now gives the claimed regular chamber.
