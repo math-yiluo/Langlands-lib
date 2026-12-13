@@ -1,0 +1,5 @@
+# The finite Cartan character of a compact type
+
+For the finite compact Weyl numerator we need a formal sum of the weights with their multiplicities. The argument works in any irreducible finite-dimensional complex representation of the compact Lie algebra complexification. It uses the common eigenvector theorem of `RootKernelEigenvector` for the commuting Cartan operators. Applying a functional taking the chosen vector to one gives the linear form of its eigenvalues. The sum of the joint weight spaces is stable under every member of a root basis by the weight shift formula, hence is the entire representation by irreducibility. Extracting a basis from their union gives `exists_compactNumerator_basis`.
+
+For any such basis the coordinate functionals are Cartan eigenfunctionals under precomposition. Thus a weight vector has zero coordinate at each index with a different label. Restricting the basis to a given label now gives a basis of that weight space, so `compactNumerator_coeff` identifies its dimension with the coefficient in `FormalCharacter.charSum`.

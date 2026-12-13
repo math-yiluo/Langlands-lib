@@ -1,0 +1,7 @@
+# Continuation at a unitary stabilizer
+
+`unramifiedUniformSelfIntertwinerExistence` applies `unramifiedUniformSelfIntertwinerExistence_of_groupoid` to the normalized family `unramifiedIntertwiningGroupoid`, using Borel Iwasawa decomposition and the hyperspecial chamber properties. For a stabilizer element \(w\), the source and target character coincide. Restricting the operator to this case gives an endomorphism. It preserves the property of being standard spherical, so its value on each standard spherical vector equals that vector by equality on the level and Iwasawa decomposition.
+
+To witness normalization one chooses a representative in the level and a strictly positive radial direction. The compact picture extends a section along this direction while leaving its values on the level unchanged. The positive twists lie in the convergence cone and the spherical coefficient is nonzero there. The groupoid limit also holds for every permitted representative, direction and extension. It uses Haar measure of mass one on the level of the intertwining radical and divides the integral by `RootData.c` before taking the limit from positive parameters.
+
+See Keys, *Reducibility of unramified unitary principal series and class-1 representations*, §2, printed p. 398, for the normalized continuation and Casselman, *The unramified principal series of p-adic groups I. The spherical function*, Theorem 3.1, printed p. 397, for the spherical factor.

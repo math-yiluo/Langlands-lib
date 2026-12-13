@@ -1,9 +1,9 @@
 import Langlands.BaseChange.Unitary.SimilitudeGlobalDatum
 import Langlands.BaseChange.CompletionRelativeFieldInvariants
+import Langlands.ClassFieldTheory.Local.NormEmbedding
 import Langlands.ClassFieldTheory.Local.UnramifiedNormMembershipProof
 import Langlands.Global.AdelicFunctoriality.UnramifiedUnitNorm
 import Langlands.Global.AdelicFunctoriality.CompletedTensorComparisonProof
-import Nyll.ClassFieldTheory.LocalClassFieldTheory.Finite.Existence.OrderReversal
 
 /-! # Embeddings at a common unramified place -/
 
@@ -26,7 +26,7 @@ open FiniteExtension in
 private theorem norm_mem_iff_dvd_ord (q : Langlands.Global.FinitePlace M)
     [q.asIdeal.LiesOver v.asIdeal] (hu : Algebra.IsUnramifiedAt (𝓞 k) q.asIdeal)
     (x : (FiniteCompletion k v)ˣ) :
-    x ∈ LocalFieldTheory.localNormSubgroup (FiniteCompletion k v) (FiniteCompletion M q) ↔
+    x ∈ LocalClassField.normSubgroup (FiniteCompletion k v) (FiniteCompletion M q) ↔
       (Module.finrank (FiniteCompletion k v) (FiniteCompletion M q) : ℤ) ∣
         (topologicalData v).ord x.val := by
   let : Algebra (Padic (residuePrime v)) (padicField v).Carrier := padicAlgebra v
@@ -53,10 +53,8 @@ theorem nonempty_completion_embedding_of_unramified
   let := completion_isAbelianGalois v w
   let := FiniteExtension.local_finite v q
   let := FiniteExtension.local_finite v w
-  let := (topologicalData v).valuativeRel
-  let := (topologicalData v).topology
-  let := (topologicalData v).localField
-  apply LocalClassFieldTheory.nonempty_algHom_of_normSubgroup_le
+  refine ⟨ClassFieldTheory.Local.algHomOfNormSubgroupLE (padicField v)
+    (FiniteCompletion M q) (FiniteCompletion L w) ?_⟩
   intro x hx
   rw [norm_mem_iff_dvd_ord q hq]
   exact dvd_trans (Int.natCast_dvd_natCast.mpr hd) ((norm_mem_iff_dvd_ord w hw x).mp hx)

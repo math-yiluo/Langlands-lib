@@ -1,6 +1,6 @@
 import Langlands.ClassFieldTheory.Global.QuadraticIdeleNormObstruction
 import Langlands.ClassFieldTheory.Global.PrescribedTensorNormClasses
-import Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.LocalGlobalArtinCompatibility.Factorization
+import Langlands.ClassFieldTheory.Global.Artin.FiniteArtinUnramified
 
 /-! # A common scalar for local quadratic tensor norms -/
 
@@ -62,14 +62,9 @@ theorem quadratic_place_kernel (v : Place F) (x : (placeCompletion F v)ˣ) :
   · change arithmeticGlobalNormResidueMonoidHom F L (IdeleGroup.infinitePlaceIdeleClass v x) = 1 ↔ _
     rw [arithmeticGlobalNormResidueMonoidHom_apply, inv_eq_one, globalNormResidueMonoidHom_eq_one_iff]
     exact infinitePlaceIdeleClass_mem_ideleClassNorm_range_iff (K := F) (L := L) v x
-  · change arithmeticGlobalNormResidueMonoidHom F L (IdeleGroup.finitePlaceIdeleClass v x) = 1 ↔ _
-    rw [arithmeticGlobalNormResidueMonoidHom_apply, inv_eq_one]
-    have he := DFunLike.congr_fun
-      (globalNormResidueMonoidHom_comp_finitePlaceIdeleClass (K := F) (L := L) v) x
-    change globalNormResidueMonoidHom F L (IdeleGroup.finitePlaceIdeleClass v x) = chosenFinitePlaceArtinMonoidHom (K := F) (L := L) v x at he
-    rw [he, chosenFinitePlaceArtinMonoidHom_eq_one_iff_chosenLocalNorm,
-      ← finitePlaceLocalTensorNorm_range_eq_chosenLocalNormSubgroup (K := F) (L := L) v]
-    rfl
+  · have h := Artin.arithmeticFiniteArtin_finiteClassInclusion_eq_one_iff (K := F) (L := L) v x
+    rw [Artin.arithmeticFiniteArtin_apply, Artin.nyllIdeleClassEquiv_symm_finiteClassInclusion] at h
+    exact h
 
 open scoped Classical in
 /-- Evenly many failures of local norm membership in a finitely supported family

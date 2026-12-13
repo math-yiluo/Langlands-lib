@@ -1,0 +1,9 @@
+# A common infinitesimal character projection for induced representations
+
+`RealInducedProjectionStatement` is a sufficient condition for the two point conclusions in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, Lemma I.8(ii). It combines the argument using (12) in I.7, p. 630, with `realLatticeUpperWeightedReduction`.
+
+The condition `RealUpperSingletonCommonProjection` concerns a longer segment followed by a singleton over the reals, with at least one rank-two discrete series. It applies on the lattice when the singleton lies zero or one half above the first upper endpoint and the largest cross distance is at least $1+|t_0-t_1|$. For each such pair it asks for a module $H$ and a character $\chi$ of the enveloping center. The central projection of $H$ at $\chi$ must be irreducible, and both orders of the normalized induction must occur as nonzero subquotients of $H$ with that character. The statement assumes these occurrences and the projection.
+
+`realInducedPairModule` retains the space of compact-finite vectors. It composes the compact action with the map to unitary matrices and the Lie action with the complexified inclusion. The smoothness and differentiation properties of right translation give the pair module axioms. `realInducedPairModule_intertwines` recovers the original intertwining relations by lifting unitary matrices to the maximal compact subgroup and checking the Lie relation on pure tensors, using that every real matrix belongs to the Lie algebra of the general linear group. Composition gives the converse.
+
+The isomorphism from `realSegmentProjectedSubquotientSwap` therefore supplies a bijective `InducedMap` from the swapped induction to the original one. `realInducedProjection` applies the weighted reduction with this map to deduce image equality and holomorphy at the point.

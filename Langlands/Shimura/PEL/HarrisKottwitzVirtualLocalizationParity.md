@@ -14,11 +14,19 @@ that multiplying the one-place idèles for \(v\in S\) gives precisely the
 family \(x\).
 
 `quadratic_place_kernel` identifies the kernel of the quadratic Artin
-symbol on a one-place idèle. At a finite place the proof uses the chosen
-local Artin map and equality of its norm subgroup with the tensor norm
-range. At an infinite place it uses the one-place idèle class norm
-criterion. Inverting the Artin map for the arithmetic convention preserves
-both kernels. The resulting sign on the product is \((-1)^m\), where
+symbol on a one-place idèle. At a finite place,
+`Artin.arithmeticFiniteArtin_finiteClassInclusion_eq_one_iff` from
+`Langlands.ClassFieldTheory.Global.Artin.FiniteArtinUnramified` gives
+exactly the range of the norm on \((F_v\otimes_F L)^\times\).
+`Artin.arithmeticFiniteArtin_apply` and
+`Artin.nyllIdeleClassEquiv_symm_finiteClassInclusion` identify the symbol
+on `finiteClassInclusion F v x` with `quadraticIdeleNormObstruction`
+on the idèle supported at \(v\). Both use the inverse of the geometric
+norm-residue symbol. At an infinite place the proof removes this inverse
+in the equality to one and applies the one-place idèle class norm
+criterion.
+
+The resulting sign on the product is \((-1)^m\), where
 \(m\) counts the failures. Evenness gives trivial Artin symbol, so
 `quadraticIdeleNormObstruction_eq_one_iff` expresses \(x\) as a principal
 idèle times a norm. Take for \(d\) the inverse of the principal factor's

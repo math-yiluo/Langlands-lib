@@ -1,0 +1,5 @@
+# Orbital sums on the multiplier
+
+`HasBaseMultiplierSum` records a sum for the identity action at a fixed base multiplier. `HasUpperMultiplierSum` uses the generator on the upper units and the whole scalar norm fibre. Both use the volume-one level Haar measure. The centralizer image is the prescribed measure on base units or its pushforward under scalar extension.
+
+For a Levi with no middle block and a regular reference with regular field blocks, suppose the ambient reference is a common scalar times a product of the leading reference and a sigma-finite measure on base units. `ordinaryMultiplier_sum` and `twistedMultiplier_sum` project the realized orbital sums to the multiplier tests with the original values scaled by this scalar. The proofs use the product description of the fibres, the Levi Haar formula and the multiplier slice identities. The twisted result assumes that the scalar norm fibre admits representatives. If a leading norm is missing, the Levi norm fibre is empty and `leadingFunctional_prod_eq_zero` annihilates each upper multiplier coefficient. This gives the same formula in that case by the empty-fibre rule.

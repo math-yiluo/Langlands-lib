@@ -1,0 +1,5 @@
+# The cocycle on the stabilizer
+
+`unramifiedUniformSelfIntertwinerCocycle` uses `unramifiedUniformSelfIntertwinerCocycle_of_groupoid` and `unramifiedIntertwiningGroupoid`. With Borel Iwasawa decomposition and the hyperspecial chamber properties, each groupoid map at a stabilizer element satisfies the uniform normalization. For each of the three given operators, `eq_of_isNormalizedSelfIntertwiner_of_isUniformly` compares its witnessing radial limit with the groupoid limit along the same deformation. The measures on the intertwining radical have the same level normalization, and the scalar in both limits is the inverse of `RootData.c`. Uniqueness of limits and determination by restriction to the level give equality of operators.
+
+After these identifications, groupoid composition gives \(A''=A\circ A'\), with the factor for \(v\) applied first and that for \(w\) applied second. This is the operator law of Keys, *Reducibility of unramified unitary principal series and class-1 representations*, §2, printed p. 398, with the spherical normalization of Casselman, *The unramified principal series of p-adic groups I. The spherical function*, Theorem 3.1, printed p. 397.

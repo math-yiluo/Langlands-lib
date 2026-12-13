@@ -1,0 +1,9 @@
+# Local continuity of discriminant-weighted orbital integrals
+
+Let the inner type group be topologically connected and equal to its zero group. Fix a theta-stable Cartan algebra $\mathfrak h$ and compatible measures on the group, the Cartan subgroup and the left quotient. `fullExp` views the exponential in the zero group. In the notation of `WeylIntegrationStatement`, `weylOrbitalExp` is
+$$W_f(X)=|D(\exp X)|\, O_{\exp X}(f),\qquad X\in\mathfrak h,$$
+where $D$ is the Weyl discriminant and $O$ is the unnormalized quotient integral. This is the integrand before multiplication by the reciprocal Weyl group order.
+
+`LocalCartanOrbitalContinuityStatement` asks for a radius $\delta>0$ with the following property. For Schwartz functions $g_k,f$ in common Iwasawa coordinates, assume that every mixed Schwartz seminorm of $f-g_k$ tends to zero. On the part of $\|X\|<\delta$ where no root vanishes, each $W_{g_k}-W_f$ is smooth, and for each finite order the norms of its Fréchet derivatives through that order tend uniformly to zero. No continuity at root walls or convergence of derivatives there is stipulated.
+
+This is a local variant of the Schwartz estimates for the invariant integral in Wallach, *Real Reductive Groups I*, Theorem 7.4.10, printed pp. 249–250. In the regular exponential chart the passage from the normalized invariant integral to this Weyl integrand leaves a smooth denominator factor and locally constant signs. On a sufficiently small ball the only regularity exclusions should be the linear root walls. The formulation uses the topological connectedness and full zero group appropriate to this chart. `InvariantIntegralRegularityStatement` instead assumes `IsConnectedRealPoints`, which includes an algebraicity condition. The local variant is stated here for use in approximating a Schwartz function by compact tests.

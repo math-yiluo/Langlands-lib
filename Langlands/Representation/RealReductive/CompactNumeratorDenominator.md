@@ -1,0 +1,7 @@
+# The compact denominator and its shifted norm
+
+This is the finite support argument for the denominator in Wallach, *Real Reductive Groups I* (1988), §§2.5.2–3, pp. 65–67. Write $C$ for the compact positive system and $r$ for its half sum. The formal product $Q$ uses unshifted exponents, so its factors are $1-e^{-\alpha}$.
+
+For a simple root $\alpha$, the sum of the $\alpha$-coroot evaluations over the inversions of its reflection is two by `CompactCartanRhoPairing`. Each summand is positive, and $\alpha$ already contributes two. Hence the reflection permutes the remaining positive roots. By `coeff_reflect` the coefficients of $Q$ times an invariant sum alternate under $\nu\mapsto s_\alpha(\nu+r)-r$. Lattice support follows by closure under subtracting roots.
+
+`lap_compactDenom` proves that every exponent of $Q$ with nonzero coefficient has $\|\nu+r\|^2=\|r\|^2$. Among exceptions maximize chamber height. A negative shifted simple pairing would give an exception of larger height by reflection invariance of the norm. A zero pairing would force the coefficient to equal its negative. Coroot integrality and the simple evaluations of $r$ then give dominance of $\nu$. Pairing with $\nu+r$ is strictly positive on $C$, so `coeff_of_upper` applied to the constant one shows that a nonzero such $\nu$ pairs negatively with $\nu+r$. This contradicts positive definiteness on imaginary forms and dominance. The comparison lemma `compactNumerator_norm_lt` expands the norm of a shifted weight after addition of a nonzero integral difference.

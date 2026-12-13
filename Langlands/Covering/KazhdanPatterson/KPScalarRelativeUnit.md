@@ -1,0 +1,5 @@
+# The scalar case of the relative unit comparison
+
+`KPScalarRelativeUnit` treats the unweighted case of `RelativeUnitComparison` in which the first matrix is \(g=zI\cdot u\) and \(zI\) belongs to the subgroup \(J\) defining the test function. Assume that \(n\) is a valuation unit, \(g^n\) is regular semisimple and \(u^{q^j}\to 1\) for some positive \(q\) coprime to \(n\). Then the unit orbital integrals of \(u\) and \(g\), with respective coefficients \(\Delta(g^n)\) and \(\Delta(g)\), agree for every common quotient measure in `RelativeUnitComparison`.
+
+This is the scalar subcase in the factor reduction of the Kazhdan–Patterson unit identity. The proof of `RelativeUnitComparison.central` uses centrality to pull the scalar out of conjugation. Since it belongs to \(J\), the indicators agree pointwise. To handle the coefficients, `kpScalarRelativeUnit` first removes the scalar from the regularity hypothesis using `BaseChange.isRegularSemisimple_scalar_mul` with the inverse scalar. It uses `BaseChange.weylDiscriminant_scalar_mul` twice and applies `kpWeylDiscriminantFactor_pow_eq_of_tendsto_coprime` to \(u\).

@@ -1,0 +1,7 @@
+# Separating a character from a tensor filtration
+
+Let $m$ have highest weight $\nu$ for a chamber element $X$ and let $b_i$ be a weight basis of another representation with weights $\eta_i$. Write $S(s)$ for the enveloping span of $m\otimes b_i$ with $i$ in a finite set $s$. Suppose $s$ contains all basis indices of strictly higher real grade $\Re\eta_j(X)$ than any of its members. Suppose also that $\chi$ is distinct from each highest-weight character at $\nu+\eta_i$ for $i\in s$.
+
+`exists_center_killing_highestWeightTensorSpan` gives a central element annihilating $S(s)$ whose value at $\chi$ is one. The argument refines the filtration computation in `HighestWeightTensorFiltration`. For a minimal-grade index $i\in s$, write $\psi$ for the character at $\nu+\eta_i$. Choose a central element $z$ on which $\chi$ and $\psi$ differ. The affine expression `normalizedCentralDifference` subtracts $\psi(z)$ and divides by $\chi(z)-\psi(z)$, so the resulting element $e$ has values one at $\chi$ and zero at $\psi$.
+
+Removing $i$ leaves an upper set $r$. By the central action formula modulo higher weights, $e$ takes $m\otimes b_i$ into $S(r)$. It preserves $S(r)$ and commutes with the Lie action, so it takes all of $S(s)$ into $S(r)$. Multiplication by the element constructed inductively for $r$ finishes the proof. The empty set uses the unit. This argument allows repeated characters among the indices in $s$.

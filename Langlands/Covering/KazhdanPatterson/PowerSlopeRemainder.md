@@ -1,0 +1,5 @@
+# Bounded remainders for ordered block exponents
+
+For positive `n` and a weakly decreasing integer tuple `k` of length `r`, `exists_power_slope_remainder` writes `k = n t + p` coordinatewise. Both `t` and `p` are weakly decreasing. The tuple `p` lies in the finite box `slopeRemainderBox n r` with bounds zero and `r n`. If two coordinates of `p` agree then the corresponding coordinates of `t` agree.
+
+This elementary decomposition is designed for the ordered integer exponents of `Jacquet.slopeFloor`. It extracts powers of degree `n` while retaining positive gaps. The proof proceeds from the last coordinate, where ordinary Euclidean division suffices even for negative integers. At each step split the gap `g` to the next coordinate. For a zero gap take both increments zero. For a positive gap divide `g − 1` by `n` and add one to its remainder. This gives a residual increment between one and `n`, so it takes at most `r n` to bound the sum of residual increments and the last remainder. If the residual coordinates agree across several steps, monotonicity forces every intervening residual increment to vanish, hence also the quotient increments.

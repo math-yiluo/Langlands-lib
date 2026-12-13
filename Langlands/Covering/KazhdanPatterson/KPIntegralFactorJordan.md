@@ -1,0 +1,9 @@
+# Jordan decomposition in torsion centralizer coordinates
+
+`KPIntegralFactorJordan` describes the matrices \(G_i,U_i\) over the factor fields \(L_i\) that arise in `KPIntegralFactorComparisons`. Write \(p\) for the residue characteristic of the original field \(F\), and \(r\) for the ambient rank. The data include integral matrices \(S_i,U_i\) giving the topological Jordan decomposition of \(G_i\) at \(p\). Each \(G_i^n\) is regular semisimple and \(S_i^n=x_i I\).
+
+The theorem `kpIntegralFactorJordan` derives these properties from the coordinate hypotheses and the composite lcm condition of `KPHeckeIntegralStatement`. This is a local algebraic reduction for the unit comparison in Corollary 5.4 of Kazhdan and Patterson, *Towards a generalized Shimura correspondence* (1986), §5.
+
+The proof takes the image of the original finite-order factor in each coordinate of the centralizer of its power. Convergence of the unipotent powers holds in that subgroup by the induced topology, then passes to each coordinate by continuity. Closedness of the integral subgroup and the chart's integral membership equivalence give integrality. Evaluating the chart on vectors supported in one coordinate proves the scalar-power identity. Regularity descends by `BaseChange.regularSemisimple_scalarCoordinate`.
+
+By `kpScalarPowerRank_product`, at most one \(x_i\) lacks an \(n\)th root over \(L_i\). In that case the characteristic polynomial of \(S_i\) is irreducible, \([L_i:F]=1\), and its size is a prime divisor of \(n\) greater than \(r/2\). In the split alternative a root exists and the Hilbert weight is trivial. Indeed, the first argument of the pairing is an \(n\)th power in the unit group of the field and the values have exponent dividing \(n\). This reduction makes no assertion about equality of the weighted orbital integrals.

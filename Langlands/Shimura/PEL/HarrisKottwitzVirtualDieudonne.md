@@ -1,0 +1,7 @@
+# Dieudonné duality on the specified towers
+
+The $p$-adic comparison in `IsVirtualFrame` uses the Cartier dual constructed with an exactness theorem. The general `DieudonneRealization.CompatibleWithDual` permits any tower whose inclusion diagram is identified with that dual diagram. `VirtualDieudonne.ofDuality` passes from the general form to the specified one while preserving the original contravariant realization and its cotangent comparison. This supplies the duality data used for the crystalline part of the virtual comparison in Kottwitz, *Points on some Shimura varieties over finite fields* (1992), §§15 and 18, pp. 423–429 and 439–440.
+
+Choose the towers $T(G)$ and equivalences from `CompatibleWithDual`. The comparison of inclusion diagrams induces an isomorphism $i_G:T(G)\to G^D$ of towers, since natural transformations of the inclusions respect transfers. Here $G^D$ uses `finiteCartierDualExactness`. Pull along $i_G$ and compose with the given duality equivalence. Both maps intertwine Frobenius and Verschiebung. For $f:G\to H$ the dual map between the chosen towers is $i_G^{-1} f^D i_H$. Composing with $i_G$ and using contravariant functoriality gives naturality on the specified towers.
+
+`nonempty_of_finite` applies `pDivisibleDieudonneTangentOfFinite` and this construction. Its hypothesis is `FiniteDieudonneStatement` in universe zero. The result gives the realization and duality data over each perfect field of characteristic $p$. Comparing a particular abelian tower and producing the frame remain separate assertions.

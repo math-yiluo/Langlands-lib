@@ -1,0 +1,9 @@
+# Trace comparison in the signature charts
+
+`attachRealMeasure` combines the measure at the unique infinite place of ℚ with a family at the finite primes. The combined family is Haar on the selected set if its entries there are Haar.
+
+`exists_signature_trace_multiplier` fixes the signature charts, archimedean measures, finite indexing, a finite set of rational primes covering the bad places together with infinity, compatible levels and the finite Haar measures on the selected primes. Under the connected reductivity, CM section, rank or extra real place, and quasi-split hypotheses, there is a nonzero complex scalar independent of the coefficient system and tests. The theorem uses archimedean pairs in `HarrisClozelArchimedeanTests` and locally constant, compactly supported finite factors at the selected places. It assumes finite matching after regrouping, regular twisted norm support in a division chart and regularity of contributing unitary points. Both restricted tests are adelic test functions and integrable for the respective Haar measures. The twisted division operator trace equals the scalar times the unitary operator trace.
+
+## Origin and proof
+
+This is a specialization of `exists_trace_multiplier` in `HarrisClozelTraceFamily`. The chart invariance results of `HarrisClozelSignatureHaar` supply right invariance at infinity. Attaching the real measures allows the scalar to be chosen before the tests. The restricted tests factor by `restrictedTest_factorization`. The factor regularity criterion `isAdelicTestFunction_of_factorization` applies using the given division levels and the unitary good levels. Continuity and compact support give integrability. The signature tests furnish association, ellipticity and matching at infinity. `isAdelicFactorization_regroupDivisionTest_iff` regroups the division test without changing its values, so the hypotheses at finite primes finish the matching argument.
