@@ -1,0 +1,7 @@
+# The Hopf subalgebra given by the image of Verschiebung
+
+Let $A$ be a finite-dimensional commutative and cocommutative Hopf algebra over a perfect field $k$ of prime characteristic $p$. Then the image $U$ of coordinate Verschiebung is a Hopf subalgebra. `verschiebungImageInclusion` is its inclusion as a bialgebra homomorphism.
+
+The ring homomorphism `coordinateVerschiebungRingHom` has image stable under scalars because the scalar twist is bijective. To see coproduct stability, write $\Delta a$ as a sum of pure tensors and apply Verschiebung to both factors of each term. Pairing the resulting tensor with $\xi\otimes\eta$ amounts to evaluating $\xi^p\otimes\eta^p$ on $\Delta a$ and applying inverse Frobenius to the result. Since convolution is commutative, this yields the pairing with $\Delta(V_A a)$. The antipode preserves the image because the dual antipode respects $p$-th powers. The subalgebra construction in `IntegralModel.FiniteIndexEnlargement.SubHopf` now gives the Hopf structure. Cocommutativity descends by injectivity of the tensor inclusion.
+
+If the augmentation ideal of $A^*$ consists of nilpotents, Noetherianity gives a common exponent $p^m$ killing each element of that ideal. If $m=n+1$, then $p^n$ kills each element in the augmentation ideal of $U^*$. Indeed, extend a functional on $U$ killing $1$ to one on $A$. Evaluating its $p^n$-th convolution power at $V_A a$ gives the inverse Frobenius of its $p^{n+1}$-st power evaluated at $a$.

@@ -1,0 +1,5 @@
+# The centre after restriction of scalars
+
+`AffineWeil.center_represented` works with a splitting algebra for which the embedding evaluation map is bijective and the associated morphism of spectra is fpqc. If the pullback of a homomorphism to every embedding factor is a scheme-theoretic centre inclusion, its Weil restriction represents the full centre. The proof uses the natural product comparison on the splitting algebra, the centre criterion for products and fpqc reflection of centre representatives.
+
+For block similitudes with $m$ blocks in each shape, `PartnerProjection.weilBlockScalarHom` restricts the inclusion of the size-$m$ diagonal similitude group. `PartnerProjection.weilCenter` proves that this map represents the centre under the stated étale, splitting and scalar trace hypotheses. For each embedding of the multiplier ring, extension to an injective map from the chosen coefficient ring yields a partner projection after scalar extension. The block scalar square identifies the pulled-back inclusion with the split centre inclusion. The general restriction result then applies.

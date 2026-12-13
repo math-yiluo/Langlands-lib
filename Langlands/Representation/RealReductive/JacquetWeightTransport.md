@@ -1,0 +1,7 @@
+# A common Cartan identification for finite-dimensional shifts
+
+`exists_jacquet_identification` compares two split Cartans in the same complex Lie algebra at parameters giving the same highest-weight parameter character. It constructs one Lie automorphism mapping the first Cartan to the second. Pullback sends the second parameter to the first, preserves parameter characters, and transports every finite weight basis indexed by a small finite type to a basis with the pulled-back weights. The vector space universe is arbitrary.
+
+The proof strengthens the exponential construction of `CartanModuleTransport` by choosing each Lie automorphism before considering the representation. Exponential conjugacy of Cartans then gives a common change of Cartan fixing the enveloping center. On the second Cartan, equality of parameter characters gives a Weyl element. The lift of that Weyl element provides the remaining Lie automorphism. For any given finite weight basis the Weyl element permutes the weights with multiplicities by `exists_perm_weightBasis`. Reindexing and applying the inverse intertwiner for the exponential transport gives the desired basis.
+
+`jacquet_opposite_chamber` transports a real-regular vector and reverses its sign. The weight basis tests regularity, and the defining root brackets transport strict positivity on positive coroots to nonnegativity on the coroots negative for this opposite chamber. This sign lets the transpose argument use the original highest weight as a minimum.

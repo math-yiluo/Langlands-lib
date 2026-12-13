@@ -1,0 +1,5 @@
+# Generation by cuts of the spherical vector
+
+For an Iwasawa decomposition with Borel subgroup $P$ and level $K$, let $J$ be any open subgroup contained in $K$. The vector `levelCut` is the spherical vector multiplied by the indicator of $PJ$. On $K$ its values are exactly that indicator, as `eval_levelCut` shows.
+
+`zero_of_levelCuts` proves that an intertwining map from the principal series vanishes if it kills all these cuts. This is an elementary consequence of Iwasawa decomposition and smoothness. Given a section, choose $J$ fixing it by right translation. Its values on $K$ are constant on each $P,J$ double coset there, since the inducing character with the half modulus is trivial on $P\cap K$. Only finitely many of the cosets meet $K$, by local constancy and compactness. For each representative $x\in K$, the translate by $x^{-1}$ of the cut for $xJx^{-1}$ restricts to the indicator of $PxJ$ on $K$. Summing these translates with the original values as coefficients recovers the section, since restriction to $K$ is injective.

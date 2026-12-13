@@ -1,0 +1,7 @@
+# Separation by coefficients with scalar Casimir
+
+`eq_of_casimirCoefficient` proves equality of two continuous compactly supported functions from their integrals against finite-dimensional coefficients. The representations used as probes have scalar Casimir equal to the evaluation of the Casimir under some character of the enveloping center. This criterion applies without an inner type assumption.
+
+This is a variant of the argument in `ScalarCharacterTestSeparationProof`. The complexified regular matrices of `CartanLengthConjugation` give a faithful representation in which the Cartan involution followed by inversion acts by adjoint. The star matrix separation theorem reduces vanishing of the difference to its integrals against matrix entries of representations with this adjoint law. Entries are coefficients on Euclidean space. The adjoint law makes the orthogonal complement of any invariant subspace invariant, so induction on dimension reduces each integral to the irreducible case.
+
+In this last case `CasimirTensorInvariance` gives invariance of the Casimir under the group. Together with centrality this allows Schur's lemma on the associated Harish-Chandra module to give scalar action. The nonzero finite-dimensional module has a nonzero generalized central character space by `GeneralizedCentralCharacterDecomposition`. On that space the character takes the prescribed scalar value on the Casimir. No simultaneous scalar action of the entire center is needed.

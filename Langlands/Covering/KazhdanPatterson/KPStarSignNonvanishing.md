@@ -1,0 +1,7 @@
+# Nonvanishing of the entries of the quadratic star sign
+
+`KPStarSignNonvanishingStatement` concerns an invertible matrix $x$ over a field $F$ of characteristic zero and a positive even integer $n$ such that $x^n$ is regular semisimple. The root-sum discriminant $R(x)$ is nonzero. Moreover, for every root $u$ of the characteristic polynomial $\chi$ in any finite field extension of $F$, both $u$ and $(-1)^r\chi(-u)/(2u)$ are nonzero. These are precisely the nonvanishing conditions used for stability of the quadratic symbol entries in `kpStarSign`.
+
+The proof of `kpStarSignNonvanishing` uses the diagonalization method of `KPStarSignScalarLawProof`. Regularity descends from $x^n$ to $x$ by `kpRegular_of_regular_pow`. After diagonalizing $x$ over an algebraic closure, the $n$-th powers of its eigenvalues are pairwise distinct by separability. Opposite eigenvalues would have equal powers, and a nonzero eigenvalue cannot be its own negative in characteristic zero. All pair sums are therefore nonzero. The defining determinant commutes with extension of scalars and is invariant under conjugation, so the diagonal formula gives $R(x)\ne 0$. Embedding the given extension into the algebraic closure shows that $u$ is a nonzero eigenvalue and $-u$ is not an eigenvalue, proving the remaining assertions.
+
+`continuous_kpRootSumDiscriminant` also proves continuity of the defining determinant over topological fields by continuity of each entry.

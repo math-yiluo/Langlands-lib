@@ -1,0 +1,7 @@
+# Highest functionals with a prescribed split exponent
+
+`JacquetTranslation.exists_parameter` starts from a nonzero functional annihilating the first nilradical power, with a prescribed transpose eigenvalue on one split direction. Assume that the quotient is finite dimensional and that the center acts by a scalar character.
+
+Take a Cartan through the parabolic regular element and perturb the latter to a real-regular vector preserving its positive roots. The Cartan normalizes the nilradical. The simultaneous subspace of the dual annihilating the first power and retaining the chosen eigenvalue is finite dimensional and nonzero. As in `JacquetModuleHighestWeight`, the transposed Cartan operators commute and the root operators satisfy the transpose commutator identity. A positive root vector of strictly positive value at the parabolic element is in the nilradical and acts by zero on the subspace. At zero value it commutes with the split direction and normalizes the nilradical, so it preserves the subspace as well.
+
+`exists_rootKernel_eigenvector` now yields a Cartan eigenfunctional of weight $ν$ killed by all the positive root spaces. `MirrorTensor.central_eq` identifies the scalar character with the parameter $Λ=ν-ρ$. The chamber calculation in `JacquetTranslationChamber` identifies $ρ$ on the split direction with the parabolic half-sum. Thus the original eigenvalue is the value of $Λ+ρ$ on that direction.

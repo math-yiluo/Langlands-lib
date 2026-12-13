@@ -1,0 +1,9 @@
+# The good covering term on the linear orbit space
+
+Let $x\in\mathrm{GL}_r(K)$ be regular elliptic and let $x^n$ be regular semisimple. Write $\delta$ for the image of the rational lift of $aI\cdot x^n$ modulo the lifted positive real center. Assume the lift is good. For the covering projection to the determinant norm one group write $P$, and let $C_x$ denote the centralizer of the diagonal image of $x$ there.
+
+For a function $f$ on the covering quotient, `kpTraceProjectedOrbit` transports its orbital integrand at $\delta$ to the linear orbit space via the inverse of `kpTraceOrbitHomeomorph`. Its value at $C_xP(z)$ is $f(z^{-1}\delta z)$ by `kpTraceProjectedOrbit_mk`.
+
+`kpTrace_good_term` gives the full geometric term of `TwistedGeometricMeasures` on the covering side as the integral of `kpTraceProjectedOrbit` against `kpTraceWeightedMeasure` on the linear side. It allows arbitrary compatible measures on both sides, with the linear ambient measure given by the pushforward of the covering ambient measure. The proof uses `kpTraceWeightedMeasure_map`, the centralizer and rational intersection identities of `KPTraceSplitCentralizer`, and compactness of the rational centralizer quotient of $x$. The integral comparison follows by change of variables under the resulting measure preserving homeomorphism. The formula uses the total Bochner integral and imposes no integrability hypothesis on $f$.
+
+Here the coefficient group is finite of exponent dividing $n$, the rational splitting projects to the diagonal embedding, the lifted levels are open almost everywhere and each local projection is a local homeomorphism. The norm one projection is proper and surjective under these hypotheses. Accordingly `kpTraceProjection_haar` shows that pushing forward a two-sided Haar measure yields a two-sided Haar measure. These results put both integrals on one space. They do not assert any matching relation between test functions.

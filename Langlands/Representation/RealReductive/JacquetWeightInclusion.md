@@ -1,0 +1,5 @@
+# Lifting a Jacquet weight from a submodule
+
+`exists_jacquetWeight_of_inclusion` applies the exactness theorem in `JacquetModuleExactnessProof` to an embedding into a module finitely generated over the nilradical. The transpose weight of a nilradical normalizer on the Jacquet module of the submodule occurs on the ambient Jacquet module.
+
+Exactness extends a nonzero eigenfunctional to an ambient Jacquet functional. Choose a nilradical power it kills. `GKModuleMaximalQuotient` and `JacquetModuleWeights` give finite dimensionality of the annihilator of this power. In the annihilator take the subspace of functionals restricting to solutions of the original eigenvalue equation. The transpose operator minus the weight preserves this subspace by normalization and intertwining. Its image restricts to zero, whereas the extension restricts to a nonzero functional. The endomorphism is therefore not surjective and has a nonzero kernel. A kernel vector gives the weight, possibly at a higher nilradical power than the original functional.

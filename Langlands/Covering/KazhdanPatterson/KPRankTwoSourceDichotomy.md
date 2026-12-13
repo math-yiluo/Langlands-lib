@@ -1,0 +1,5 @@
+# Reduction to exceptional ratios for genuine rank-two sources
+
+`IsRankTwoExceptionalSource` means that the genuine representation embeds in a principal series for which the ratio of the two ordinary parameter characters is the normalized absolute value or its inverse. The definition allows the full induced representation as a subrepresentation.
+
+`rankTwo_source_dichotomy` is an internal reduction for the untwisted rank-two cover in characteristic zero. It applies `exists_rankTwo_principal_embedding` to an irreducible nonquasicuspidal source. If the parameter ratio is exceptional, the embedding itself supplies the second alternative. Otherwise `KPPrincipalSeriesCharacter.rankTwo_irreducible` gives irreducibility on the cover. The embedding is nonzero since its domain is irreducible, hence it is an equivalence by Schur's lemma. Smoothness of the parameter and `rankTwoLinearPrincipal_irreducible` give ordinary irreducibility as well. These are precisely the two requirements of `IsRankTwoPrincipalSource`.

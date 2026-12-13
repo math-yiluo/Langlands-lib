@@ -1,0 +1,7 @@
+# Lie ranks from integral characteristic polynomials
+
+For an abelian scheme $A$ over $\operatorname{Spec} k$ with an order action $\alpha$, `CM.fieldAction` is the ring action on the global sections of the Lie module considered as a $k$-vector space. It applies `moduleSpecΓFunctor` to the action `lieOrderAction`. The lemma `range_rank` identifies the image dimension with the finrank in `lieSectionOrderAction` over the ring of global functions on the spectrum. In fact the additive groups of the images are identical and the scalars correspond by `Scheme.ΓSpecIso`, so `rank_eq_of_equiv_equiv` applies.
+
+In `special_rank`, $k$ is the residue field of a characteristic-zero DVR $R$, of residue characteristic $p$. The hypotheses give a map $\rho$ from $R$ into $\overline{\mathbb Q}_p$ with integral image, an action of $\mathcal O_L$ on $A$, and finite-dimensionality of the Lie space over $k$. For $x\in\mathcal O_L$ with $p\mid x^2-x$, suppose an integral polynomial over $R$ reduces to the characteristic polynomial of $x$ on this Lie space and maps under $\rho$ to the product of linear factors with roots $\theta(\sigma(x))$ over a CM type $\Phi$.
+
+Applying the ring action to the divisibility relation gives an idempotent since $p$ acts as zero. After `range_rank`, the lemma `rank_idempotent` identifies its rank with the multiplicity of one. Substituting the reduced polynomial and applying `residue_multiplicity` gives exactly the embedding count in `CMTypeIntegralModelStatement`. This is the specialization step, conditional on the two polynomial comparisons.

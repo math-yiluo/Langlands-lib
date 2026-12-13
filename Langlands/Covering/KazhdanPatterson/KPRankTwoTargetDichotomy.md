@@ -1,0 +1,10 @@
+# The ordinary principal series dichotomy in rank two
+
+`IsRankTwoExceptionalTarget` means that an ordinary representation embeds into the normalized induction of two smooth characters whose ratio is the normalized absolute value or its inverse. This definition concerns embeddings and allows the entire induction.
+
+The following internal argument proves `rankTwo_target_dichotomy` over a nonarchimedean local field of characteristic zero.
+
+* A proper standard parabolic in rank two has two positive block sizes summing to two. The standard Jacquet criterion for supercuspidality therefore gives nonzero upper unipotent coinvariants for an admissible nonsupercuspidal representation.
+* Realize the field as a finite extension of a $p$-adic field. Use `jacquetModuleEquiv` to pass to the model of the Jacquet module on which normalized first adjointness is stated. The normalized Jacquet module of an irreducible admissible representation is finitely generated and admissible. It admits a simple quotient by `CuspidalEmbedding.exists_irreducible_quotient_of_finite`. Admissibility descends since every open subgroup of the Levi contains a compact open subgroup.
+* The Levi is a product of two copies of $\mathrm{GL}_1$. Every element is a block scalar, so `exists_blockScalarCharacter` describes the entire action of the quotient. Restrict its character to each coordinate to get two smooth characters. The external tensor product of the corresponding lines has the same scalar action by `blockTensor_blockScalarLevi`. A linear functional taking value one on a chosen nonzero vector, followed by the identification of the ground field with its tensor square, gives a nonzero intertwiner into this tensor product.
+* Composition with the quotient map preserves nonvanishing. First adjointness gives a nonzero map into normalized induction, hence an injection by irreducibility. This proves `exists_rankTwo_linear_embedding`. Outside the two exceptional ratios, `rankTwoLinearPrincipal_irreducible` makes the injection an equivalence. In the remaining case the injection witnesses `IsRankTwoExceptionalTarget`.

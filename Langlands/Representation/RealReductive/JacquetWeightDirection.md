@@ -1,0 +1,5 @@
+# The compact direction for a split exponent
+
+`JacquetTranslation.exists_direction` takes a Lie automorphism sending a nonzero split element to a point $Z$ of the complexified compact Cartan. Write $Z=b+ic$ with $b,c$ in the real compact Cartan. The vector $T=-c$ satisfies $\operatorname{Re}\nu_{\mathbb C}(Z)=\operatorname{Im}\nu(T)$ for every analytically integral form $\nu$, since these forms are imaginary on the compact Cartan.
+
+To see that a root detects $T$, the adjoint of the split element has a nonzero real eigenvalue. Indeed the real Lie algebra is spanned by real eigenvectors, and if all eigenvalues vanished, the element would belong to the central split component, which vanishes in the presence of a compact Cartan. Complexify a corresponding eigenvector and transport it by the Lie automorphism. A nonzero coordinate in a compact Cartan weight basis gives a root with that eigenvalue at $Z$. All roots of this compact Cartan take imaginary values on the real Cartan. Thus the imaginary part of the root at $T$ is nonzero. Negate the root if necessary to make that part negative.

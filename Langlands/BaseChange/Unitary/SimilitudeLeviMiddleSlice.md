@@ -1,0 +1,5 @@
+# Spherical orbital slices on the middle similitude group
+
+`leadingLevelHaar` is the product of the linear Haar measures giving volume one to the leading levels. For a regular reference in a Levi with a middle block, fix the leading field orbital measures and a sigma-finite reference on the middle centralizer. Suppose the ambient reference is a common scalar times their product in the reference coordinates.
+
+`ordinaryMiddle_slice` and `twistedMiddle_slice` identify the slices with `baseMiddleTest` and `upperMiddleTest`, including the product normalization of the orbit centralizer measures. They assume the corresponding transport identities for the ambient and middle measures, a stable or norm fibre condition, and regularity for the field and middle references. The proof chooses a block frame and uses the leading orbital evaluations. The middle transport formulas identify the image of the product reference under the given ambient frame. The double coset product identity then gives the slice formula by `orbitalSliceEvaluation_of_reference`. All these identities are consequences of the Library's product coordinates and orbital evaluation results.

@@ -1,0 +1,7 @@
+# Regrouping geometric sums by the regular elliptic power class
+
+The class parametrization in `KPTraceClassParameters` gives two ways to index the terms of a trace comparison. For a regular elliptic power class $X$, `kpTraceRoots X` consists of the ordinary conjugacy classes with $n$th power in $X$. The map `kpTraceRootIndex` forgets $X$. It is injective because conjugation commutes with powers. Each root class admits a representative whose power is regular elliptic, by invariance under conjugation. In characteristic zero such a root is regular elliptic by the diagonalization and irreducibility lemmas in `KPEllipticStarScalarProof` and separability of irreducible polynomials.
+
+`kpTrace_geometric_sum` compares summable complex functions on conjugacy classes under two support conditions. The linear function is supported on the image of the root index and the other on the image of `kpTraceClassOfParameter`. Reindex by these injections and interchange the scalar and power coordinates in the second sum. Summation over a dependent pair on the linear side and over a product on the other side reduces the equality to the assumed equality over each $X$.
+
+`kpTraceRoots.tsum_const` computes the linear inner sum when its values are constant. For nonzero $n$ and a primitive $n$th root of unity, `kpTracePowerClasses.card_roots` gives the finite cardinality $n$, hence the sum is $n$ times the common value. These are deductions from the class parametrization. The support and inner sum hypotheses still require verification for any particular trace formulas.

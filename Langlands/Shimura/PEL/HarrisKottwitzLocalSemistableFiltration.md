@@ -1,0 +1,7 @@
+# Local Frobenius powers and the semistable Tate filtration
+
+`HasLocalPointFiltration` asks for a local inertia element such that, if it fixes the point, its inverse loop and the inverse of the given geometric Frobenius loop admit the uniform Tate filtration with parameter $q^j$. Here $q$ is the residue cardinality at the original place and $j$ is the exponent of geometric Frobenius.
+
+`hasLocalPointFiltration_of_semistable` derives this for a fixed point of a positive power, assuming potential semistable reduction at the point and a Tate prime invertible in the residue field. The latter condition gives a unit in the base integers by passage to the geometric residue field, hence in the integers of the semistable extension.
+
+Choose the inertia element given by the semistable point filtration over the extension. Restrict its inverse to the original local group, using compatibility of the residue actions. If this element fixes the point, take a further positive power $d$ of the given Frobenius that preserves the chosen field embedding and satisfies $q^{jd}=q_L^m$ for a positive integer $m$. Its inverse lifts to the extension with arithmetic residue action of exponent $q_L^m$. Thus the semistable theorem gives the filtration for the powered loop. Composition of point automorphisms identifies this loop with the required power, and descent of the uniform filtration from a positive power finishes the proof.

@@ -1,0 +1,7 @@
+# Simultaneous geometric conjugacy in affine coordinates
+
+For a finite extension $L/k$ and an affine group $G$ locally of finite type over $k$, `similitudeWeilCoordinates` identifies the $K$-points of the Weil restriction of $G_L$ with $G(K\otimes_k L)$. It composes the point adjunction with the symmetry of the tensor product. The naturality proof transports the point map through the adjunction and checks that the two coefficient maps agree after exchanging factors.
+
+For the similitude group of a second-kind involution on $B$, `exists_baseAffineIntertwiner_iff` and `exists_upperAffineIntertwiner_iff` test simultaneous geometric conjugacy of arbitrary families of points over $K$. Write $S=K$ in the ordinary case and $S=K\otimes_k L$ for the Weil restriction. In either case the criterion requires equal multipliers for each pair and one unit in $S\otimes_k B$ intertwining the underlying units of every pair.
+
+These are applications of `exists_geometricIntertwiner_iff`. Transport the equations by the affine point equivalence, using the Weil coordinates first in the restricted case. Naturality identifies the images of the geometric point map. For the algebraic closure $\Omega$ of $K$, the needed scalar identifications are the right unit isomorphism $\Omega\otimes_K K\simeq\Omega$ and the cancellation isomorphism $\Omega\otimes_K(K\otimes_k L)\simeq\Omega\otimes_k L$. Tensor induction verifies the latter on the coefficient inclusion.
