@@ -1,0 +1,5 @@
+# The uniform pairing in the standard mirabolic
+
+The pairing of two Whittaker vectors on the smaller upper-unipotent quotient can use the upper-left inclusion in the last-row mirabolic. For any right-invariant reference measure on that quotient that is positive on nonempty open sets and finite on compact sets, one positive rescaling gives the Kirillov pairing for every supercuspidal representation whose form satisfies the fixed Whittaker normalization.
+
+The proof uses the longest-Weyl conjugate of inverse transpose. It sends the standard mirabolic to the reflected mirabolic, takes the upper-left inclusion to the reflected lower-right inclusion, and changes the standard Whittaker character to its inverse. Pushforward by the corresponding group and quotient homeomorphisms transports the Whittaker pairing and the reference measure. Pulling back the uniform reflected normalization gives the claimed scalar with the original additive character. This is the standard-mirabolic version of the pairing used in §§1 and 4 of Shahidi, *Fourier transforms of intertwining operators and Plancherel measures for GL(n)* (1984).

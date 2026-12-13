@@ -1,0 +1,3 @@
+# Invariance of the quadratic expression for a Casimir form
+
+An adapted basis \(Y_i\) for a symmetric form \(B\) has the signed dual basis \(s_iY_i\). Expand the second entry of each quadratic term in that basis after applying a form isometry \(D\). The coefficient indexed by \(j\) in the resulting sum collapses to \(s_jY_j\) in the first entry, by moving \(D\) to the other slot as \(D^{-1}\) and applying the same dual-basis identity. The resulting quadratic expression is therefore invariant in any target real algebra under a linear map from the Lie algebra. This is the bilinear-form construction of the Casimir element used in the Casimir relation for the Lefschetz density.

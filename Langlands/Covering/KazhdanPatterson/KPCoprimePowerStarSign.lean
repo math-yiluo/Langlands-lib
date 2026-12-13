@@ -38,9 +38,9 @@ theorem valuation_one_add_eq_one_of_even {F Γ : Type*} [Field F]
 def HasUnitPairwiseSums {ι E : Type*} [NormedField E] (d : ι → E) : Prop :=
   ∀ i j, ‖d i + d j‖ = 1
 
-section LocalField
+section TameUnits
 
-variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
+variable {F : Type*} [Field F] [ValuativeRel F] [TopologicalSpace F]
   [IsNonarchimedeanLocalField F]
 
 private theorem residue_natCast_ne_zero_of_valuation_eq_one {m : ℕ}
@@ -64,6 +64,13 @@ theorem hilbertNormResidue_eq_one_of_valuation_eq_one {n : ℕ} [NeZero n]
   rw [hilbertNormResidue_tame (residue_natCast_ne_zero_of_valuation_eq_one hn) hζ]
   change tameResiduePower _ _ ((Units.map _ (tameSymbol v (A a ha) (A b hb)))⁻¹) = 1
   rw [tameSymbol_unitGroup_unitGroup, map_one, inv_one, map_one]
+
+end TameUnits
+
+section LocalField
+
+variable {F : Type} [Field F] [ValuativeRel F] [TopologicalSpace F]
+  [IsNonarchimedeanLocalField F]
 
 /-- The quadratic Hilbert symbol is trivial on two valuation units when two is a unit. -/
 theorem hilbertSymbol_eq_one_of_valuation_eq_one [NeZero (2 : F)]

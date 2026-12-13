@@ -183,6 +183,8 @@ def IdempotentParabolicOrbitalIntegralStatement [IsModuleTopology F A]
     (νG : Measure QG) (νM : Measure Q) (ν : Measure Upper) [IsFiniteMeasureOnCompacts ν]
     (μK : Measure K) [IsFiniteMeasureOnCompacts μK] (c : ℝ≥0∞)
     (hνG : OrbitalIntegralConverges (X : A) νG) : Prop :=
+  have := ‹BorelSpace (LeftQuotient (conjugationCentralizer X))›;
+  have := ‹BorelSpace (LeftQuotient (conjugationCentralizer (X : A)))›;
   ∃ hνM : OrbitalIntegralConverges X νM, ∀ f : SchwartzBruhat A,
     orbitalDistribution X νM hνM
       (parabolicConstantTerm F he ν (compactConjugationAverage (K : Set Aˣ) hK μK f)) =

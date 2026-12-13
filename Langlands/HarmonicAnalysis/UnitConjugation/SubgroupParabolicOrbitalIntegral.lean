@@ -64,6 +64,11 @@ def SubgroupParabolicOrbitalIntegralStatement (hK : IsCompact (K : Set Aˣ))
     (νG : Measure QG) (νM : Measure Q) (ν : Measure Upper) [IsFiniteMeasureOnCompacts ν]
     (μG : Measure Aˣ) [μG.IsHaarMeasure] (c : ℝ≥0∞)
     (hνG : OrbitalIntegralConverges (X : A) νG) (hνM : OrbitalIntegralConverges X νM) : Prop :=
+  have := ‹FiniteDimensional F A›;
+  have := ‹SecondCountableTopology A›;
+  have := ‹SecondCountableTopology Aˣ›;
+  have := ‹BorelSpace (LeftQuotient (conjugationCentralizer X))›;
+  have := ‹BorelSpace (LeftQuotient (conjugationCentralizer (X : A)))›;
   let μ₀ := μG.comap (Subtype.val : K₀ → Aˣ)
   let : μ₀.IsHaarMeasure := Measure.IsHaarMeasure.comap (mH := inferInstance)
     (f := (K₀).toSubgroup.subtype) μG (K₀).isOpen.isOpenEmbedding_subtypeVal

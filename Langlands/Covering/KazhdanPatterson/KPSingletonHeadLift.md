@@ -1,0 +1,5 @@
+# Linear lifts at one covering position
+
+The singleton step of Zou's Proposition 3.16 can occur at a translated position. Suppose the covering base lifts to a head for a linear segment $Δ$ and the scalar character of that head is trivial on $μ_n$. Under the cuspidal twist hypothesis and `KPProductCalculus`, `kpSingletonHeadLift` lifts the singleton head to any head of $Δ$ translated by $nt$, where $t$ is the exponent of its member's twist. The twist hypothesis gives the lift of the member itself. After rank transport, weak equivalence with the singleton head gives the assertion by `IsKPCharacterLift.of_weak`.
+
+For use in the cut formula, `exists_trivial_scalarCharacter_twist` assumes the scalar formula for linear heads and that the base character to the power $\operatorname{length}(Δ)$ is trivial on $μ_n$. It represents the translated base by the determinant twist of the original representative. The determinant norm of a scalar root of unity is one, since its $n$th power is one and its value is positive. Thus the twist contributes no factor there, and the scalar formula gives triviality for the translated head.

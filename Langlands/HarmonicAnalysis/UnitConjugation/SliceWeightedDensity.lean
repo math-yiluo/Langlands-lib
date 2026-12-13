@@ -75,6 +75,7 @@ slice when the ambient distribution has a locally integrable density. -/
 def SliceWeightedDensityStatement (U : Set B)
     (μ : Measure A) (μG : Measure Aˣ) [IsFiniteMeasureOnCompacts μG]
     (ν : Measure B) (θ : A → ℂ) : Prop :=
+  have := ‹BorelSpace A›;
   have := ‹BorelSpace (Subalgebra.centralizer F (Set.singleton S))›;
   have := ‹IsModuleTopology F (Subalgebra.centralizer F (Set.singleton S))›;
   have := ‹BorelSpace Aˣ›;

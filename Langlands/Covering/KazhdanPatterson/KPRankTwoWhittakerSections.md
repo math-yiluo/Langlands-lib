@@ -1,0 +1,7 @@
+# Whittaker sections and the rational torus sum
+
+`exists_kpRankTwoWhittakerSections` constructs the pair of adelic sections used in the Eisenstein series approach to Theorem II.3.1 of Kazhdan and Patterson, *Metaplectic forms*. It is a consequence of the local test function laws, the stated separation, level and group hypotheses, and the general rational torus summation theorem.
+
+The extension of the inducing character agrees on the central roots of unity with the given genuine character. At parameter zero the finite transformation rule loses its norm factor. The complex flat families at their initial parameters belong to the required principal series. `exists_kpRankTwoWhittakerTensor` therefore gives an induced section with the required right invariance and initial product decomposition. The flat deformation lemma propagates this decomposition along the root line.
+
+Sum this section over the rational torus modulo the rational power center. The unipotent lift family agrees with the canonical one by uniqueness. For local finiteness the finite test functions are normalized and right invariant on the lifted levels away from the exceptional places, and separation by an integral torus element gives vanishing off the inducing torus on diagonal lifts. Thus `kpRankTwoWhittakerTensor_locallyFinite` applies. The commutation hypothesis and the star character property now give membership of the sum in the Eisenstein section space by `tsum_rationalTorus_mem_kpEisensteinSections`.

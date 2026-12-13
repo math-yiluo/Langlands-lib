@@ -1,8 +1,8 @@
 import Langlands.BaseChange.Unitary.UnramifiedCompletionFrobeniusEmbeddingStatement
 import Langlands.ClassFieldTheory.Global.Artin.ArtinUniqueness
+import Langlands.ClassFieldTheory.Global.Artin.CompletionResidueComparison
 import Langlands.Global.AdelicFunctoriality.CompletedRamification
 import Langlands.Global.AdelicFunctoriality.LocalDegree
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Completion.IntegerRingComparison
 
 /-! # Arithmetic Frobenius in a finite unramified completion -/
 
@@ -66,39 +66,6 @@ private theorem exists_embedding (p : FinitePlace K) (q : FinitePlace L)
   rw [← IsGalois.card_aut_eq_finrank F B]
   exact orderOf_eq_card_of_forall_mem_powers hgen
 
-private def completionIntegerEquiv (p : FinitePlace K) :
-    p.adicCompletionIntegers K ≃+* 𝒪[FiniteCompletion K p] :=
-  RingEquiv.subringCongr (by
-    ext x
-    change (Valued.v x : ℤᵐ⁰) ≤ 1 ↔ ValuativeRel.valuation (FiniteCompletion K p) x ≤ 1
-    rw [← (ValuativeRel.valuation (FiniteCompletion K p)).vle_one_iff]
-    simpa only [map_one] using (FiniteCompletion.valuativeRel_vle p x 1).symm)
-
-private def globalIntegerMap (p : FinitePlace K) : (𝓞 K) →+* 𝒪[FiniteCompletion K p] :=
-  (completionIntegerEquiv p).toRingHom.comp
-    ((finitePlaceCompletionIntegerRingEquiv p).toRingHom.comp (finitePlaceIntegerToCompletion p))
-
-private theorem globalIntegerMap_coe (p : FinitePlace K) (x : 𝓞 K) :
-    (globalIntegerMap p x : FiniteCompletion K p) =
-      algebraMap K (FiniteCompletion K p) (x : K) := by
-  change finitePlaceCompletionRingEquiv p
-    (algebraMap K (ChosenFinitePlaceBaseCompletion (K := K) p) (x : K)) = _
-  exact finitePlaceCompletionRingEquiv_toCompletion p x
-
-private def completionResidueEquiv (p : FinitePlace K) :
-    (𝓞 K ⧸ p.asIdeal) ≃+* 𝓀[FiniteCompletion K p] :=
-  (finitePlaceIdealResidueEquivCompletion p).trans
-    (ResidueField.mapEquiv ((finitePlaceCompletionIntegerRingEquiv p).trans
-      (completionIntegerEquiv p)))
-
-private theorem completionResidueEquiv_mk (p : FinitePlace K) (x : 𝓞 K) :
-    completionResidueEquiv p (Ideal.Quotient.mk p.asIdeal x) =
-      residue (𝒪[FiniteCompletion K p]) (globalIntegerMap p x) := by
-  simp only [completionResidueEquiv, RingEquiv.trans_apply,
-    finitePlaceIdealResidueEquivCompletion_apply_mk, ResidueField.mapEquiv_apply,
-    ResidueField.map_residue]
-  rfl
-
 section Residue
 
 variable {F B : Type*} [Field F] [ValuativeRel F] [TopologicalSpace F]
@@ -138,6 +105,7 @@ private theorem residue_eq_pow_of_frobenius {x y : 𝒪[B]} (h : c (x : B) = (y 
 
 end Residue
 
+open Langlands.ClassFieldTheory.Global.Artin in
 private theorem restrictNormal_isArithFrobAt (p : FinitePlace K) (q : FinitePlace L)
     [FiniteDimensional K L] [IsGalois K L] [q.asIdeal.LiesOver p.asIdeal]
     {c : FiniteCompletion L q ≃ₐ[FiniteCompletion K p] FiniteCompletion L q}

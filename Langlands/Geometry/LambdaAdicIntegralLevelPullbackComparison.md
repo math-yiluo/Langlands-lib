@@ -1,0 +1,5 @@
+# Pullback of integral cohomology at one étale level
+
+The morphism `integralLevelInverseImageHom` identifies the derived inverse image of an integral level with the integral realization of the étale inverse image, using both levels in degree zero. The theorem `integralLevelCohomologyMap_pullback` proves compatibility of the integral level comparison with this inverse image and with any ensuing morphism of coefficient sheaves.
+
+The proof first passes to abelian pro-étale cohomology through the Ext comparison. On the étale side it uses compatibility of the cohomology-to-Ext isomorphism with inverse image and then inverse image in the étale to pro-étale comparison. On the integral side it uses pullback of the regular module and compatibility of the maps on Ext with forgetting scalars. The pullback square for the map from the discrete level to the integral level identifies the resulting abelian maps. The comparison to abelian cohomology is injective, so the equality holds on integral level cohomology. Naturality in the coefficient morphism gives the square for an arbitrary map after inverse image.

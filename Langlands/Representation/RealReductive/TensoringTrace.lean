@@ -2,6 +2,7 @@ import Langlands.Representation.Archimedean.CompactPolynomialConcentration
 import Langlands.Representation.Archimedean.CompactWeightedTraceApproximation
 import Langlands.Representation.RealReductive.FullSliceCompactAverage
 import Langlands.Representation.RealReductive.TensoringProjectedTrace
+import Langlands.Representation.RealReductive.InfinitesimalCharacterFiniteLengthStatement
 
 noncomputable section
 
@@ -54,26 +55,19 @@ private theorem continuous_subMatrix_leftRegular
   exact ((Module.finBasis ℂ S.toSubmodule).coord i).continuous_of_finiteDimensional.comp
     (hS (Module.finBasis ℂ S.toSubmodule j))
 
-namespace TensoringCharacterProjector
-
 set_option backward.isDefEq.respectTransparency false in
-/-- Averaging with a finite weight gives equal traces on the image and on the
-tensor product with its test differentiated by the central projector. -/
-theorem operatorTrace_fullSliceLeftAverage
-    {δ π F : HilbertRepresentation.{v, w} G} [FiniteDimensional ℂ F.Space]
+/-- A finite weight on the compact group gives a finite-rank averaged test
+whose integrated range consists of Harish-Chandra vectors. -/
+theorem integratedOperator_range_fullSliceLeftAverage
     [MeasurableSpace G] [BorelSpace G] [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
-    {μ : Measure R.zeroGroup} [μ.IsHaarMeasure]
-    {ρδ : Representation ℂ Kc (harishChandraSpace R δ.toFrechet)}
-    {dδ : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R δ.toFrechet)}
-    {ζ : R.envelopingCenter →ₐ[ℂ] ℂ} {J : Type i} {ψ : J → R.envelopingCenter →ₐ[ℂ] ℂ}
-    (p : TensoringCharacterProjector (R := R) (π := π) (F := F) ρδ dδ ζ ψ)
+    (π : HilbertRepresentation.{v, w} G) (μ : Measure R.zeroGroup) [μ.IsHaarMeasure]
     (ν : Measure Kc) [IsFiniteMeasure ν] [ν.IsMulLeftInvariant]
-    (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
-    (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ) (f : TestFunction R χ)
+    (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    (hadm : IsAdmissibleLC π.action R.maximalCompact) (f : TestFunction R χ)
     (a : C(Kc, ℂ)) (ha : a ∈ finiteWeights) :
-    operatorTrace (integratedOperator δ μ (R.fullSliceLeftAverage ν h₀ hs f a)) =
-      operatorTrace (integratedOperator (F.tensorFiniteDimensional π) μ
-        (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val (R.fullSliceLeftAverage ν h₀ hs f a))) := by
+    FiniteDimensional ℂ (integratedOperator π μ (R.fullSliceLeftAverage ν h₀ hs f a)).toLinearMap.range ∧
+      (integratedOperator π μ (R.fullSliceLeftAverage ν h₀ hs f a)).toLinearMap.range ≤
+        harishChandraSpace R π.toFrechet := by
   let S := orbitSubrepresentation leftRegular a
   let : FiniteDimensional ℂ S.toSubmodule := (mem_finiteWeights a).mp ha
   let b := Module.finBasis ℂ S.toSubmodule
@@ -96,13 +90,92 @@ theorem operatorTrace_fullSliceLeftAverage
     change R.fullSliceLeftAverage ν h₀ hs f (b.equivFun.symm (b.equivFun s)).val = _
     rw [b.equivFun.symm_apply_apply]
   have hcont := continuous_subMatrix_leftRegular (R := R) S
-  obtain ⟨hfin, hδrange⟩ :=
-    integratedOperator_range_of_leftType δ μ (KFiniteDual.subMatrix S) L hL hcont p.admissible_image u
-  have hTrange :=
-    (integratedOperator_range_of_leftType (F.tensorFiniteDimensional π) μ (KFiniteDual.subMatrix S) L hL hcont
-      p.admissible_tensor u).2
   rw [← he]
-  exact (p.operatorTrace_fullSliceEnvelopingTest hR h₀ hs hδ (L u) hδrange hTrange hfin).symm
+  exact integratedOperator_range_of_leftType π μ (KFiniteDual.subMatrix S) L hL hcont hadm u
+
+/-- Approximate the identity by finite weights on the maximal compact subgroup. -/
+theorem exists_finiteWeights_chartTail [T2Space G] [MeasurableSpace G] [BorelSpace G]
+    (ν : Measure Kc) [ν.IsHaarMeasure]
+    [IsProbabilityMeasure ν] :
+    ∃ (a : ℕ → C(Kc, ℂ)) (r D : ℝ), HasUnitMassChartTail I ν a r D ∧
+      ∀ n, a n ∈ finiteWeights := by
+  obtain ⟨r, weight, _, hw, hprob, htail⟩ := exists_normalizedEvenPower_chartTail I Kc ν
+  let a (n : ℕ) := normalizedEvenPower ν weight ((n + 1) ^ 5)
+  obtain ⟨D, hD, hbound⟩ := htail 1
+  have ha : HasUnitMassChartTail I ν a r D :=
+    ⟨hD.le, fun n => (hprob _).1, fun n => (hprob _).2,
+      fun n k hk => by simpa only [pow_one] using hbound n k hk⟩
+  have hfinite (n : ℕ) : a n ∈ finiteWeights :=
+    (mem_finiteWeights _).mpr (((mem_finiteWeights _).mp
+      (pow_mem hw (2 * ((n + 1) ^ 5)))).smul _)
+  exact ⟨a, r, D, ha, hfinite⟩
+
+set_option backward.isDefEq.respectTransparency false in
+/-- On a full slice the central derivative of the integrated operator is
+scalar whenever the Harish-Chandra module has the specified character. -/
+theorem integratedOperator_fullSliceEnvelopingTest_eq_smul
+    [MeasurableSpace G] [BorelSpace G] [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
+    (π : HilbertRepresentation.{v, w} G) (μ : Measure R.zeroGroup) [μ.IsHaarMeasure]
+    (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    (hadm : IsAdmissibleLC π.action R.maximalCompact) (ξ : R.envelopingCenter →ₐ[ℂ] ℂ)
+    (hξ : HasSpecifiedInfinitesimalCharacter R (harishChandraLieAction R π.toFrechet) ξ)
+    (z : R.envelopingCenter) (f : TestFunction R χ) :
+    integratedOperator π μ (R.fullSliceEnvelopingTest h₀ hs z.val f) =
+      ξ z • integratedOperator π μ f := by
+  let : T2Space G := R.isEmbedding.t2Space
+  let ν : Measure Kc := Measure.haarMeasure ⊤
+  let : ν.IsHaarMeasure := Measure.isHaarMeasure_haarMeasure _
+  let : IsProbabilityMeasure ν := ⟨by
+    simpa only [TopologicalSpace.PositiveCompacts.coe_top] using
+      Measure.haarMeasure_self (K₀ := (⊤ : TopologicalSpace.PositiveCompacts Kc))⟩
+  obtain ⟨a, _, _, ha, hfinite⟩ := exists_finiteWeights_chartTail (R := R) ν
+  let q := R.fullSliceEnvelopingTest h₀ hs z.val f
+  ext x
+  have hlim (p : TestFunction R χ) :
+      Tendsto (fun n => integratedOperator π μ (R.fullSliceLeftAverage ν h₀ hs p (a n)) x)
+        atTop (𝓝 (integratedOperator π μ p x)) := by
+    simp_rw [R.integratedOperator_fullSliceLeftAverage ν π μ h₀ hs p]
+    simpa only [ContinuousLinearMap.comp_apply, compactWeightedOrbit_apply, ContinuousMap.coe_mk,
+      map_one, one_apply_eq_self] using tendsto_integral_smul_of_chartTail I ν
+        (fun g => π.action g (integratedOperator π μ p x))
+        (π.continuous_action.comp (continuous_id.prodMk continuous_const)) a ha
+  refine tendsto_nhds_unique ((hlim q).congr ?_) ((hlim f).const_smul (ξ z))
+  intro n
+  let t := R.fullSliceLeftAverage ν h₀ hs f (a n)
+  have hy : integratedOperator π μ t x ∈ harishChandraSpace R π.toFrechet :=
+    (integratedOperator_range_fullSliceLeftAverage π μ ν h₀ hs hadm f (a n) (hfinite n)).2 ⟨x, rfl⟩
+  change integratedOperator π μ (R.fullSliceLeftAverage ν h₀ hs q (a n)) x = ξ z • integratedOperator π μ t x
+  unfold q
+  rw [← R.fullSliceEnvelopingTest_leftAverage ν hR h₀ hs z f (a n),
+    R.integratedOperator_envelopingTest_apply_of_fullSlice π μ h₀ hs z.val t x ⟨_, hy⟩ rfl,
+    hξ z, Module.algebraMap_end_apply]
+  rfl
+
+namespace TensoringCharacterProjector
+
+set_option backward.isDefEq.respectTransparency false in
+/-- Averaging with a finite weight gives equal traces on the image and on the
+tensor product with its test differentiated by the central projector. -/
+theorem operatorTrace_fullSliceLeftAverage
+    {δ π F : HilbertRepresentation.{v, w} G} [FiniteDimensional ℂ F.Space]
+    [MeasurableSpace G] [BorelSpace G] [MeasurableSpace R.zeroGroup] [BorelSpace R.zeroGroup]
+    {μ : Measure R.zeroGroup} [μ.IsHaarMeasure]
+    {ρδ : Representation ℂ Kc (harishChandraSpace R δ.toFrechet)}
+    {dδ : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R δ.toFrechet)}
+    {ζ : R.envelopingCenter →ₐ[ℂ] ℂ} {J : Type i} {ψ : J → R.envelopingCenter →ₐ[ℂ] ℂ}
+    (p : TensoringCharacterProjector (R := R) (π := π) (F := F) ρδ dδ ζ ψ)
+    (ν : Measure Kc) [IsFiniteMeasure ν] [ν.IsMulLeftInvariant]
+    (hR : R.IsInnerType) (h₀ : R.zeroGroup = ⊤) (hs : R.lieSplitComponent = ⊥)
+    (hδ : IsHarishChandraModuleOf R δ.toFrechet ρδ dδ) (f : TestFunction R χ)
+    (a : C(Kc, ℂ)) (ha : a ∈ finiteWeights) :
+    operatorTrace (integratedOperator δ μ (R.fullSliceLeftAverage ν h₀ hs f a)) =
+      operatorTrace (integratedOperator (F.tensorFiniteDimensional π) μ
+        (R.fullSliceEnvelopingTest h₀ hs p.centerElement.val (R.fullSliceLeftAverage ν h₀ hs f a))) := by
+  obtain ⟨hfin, hδrange⟩ :=
+    integratedOperator_range_fullSliceLeftAverage δ μ ν h₀ hs p.admissible_image f a ha
+  have hTrange := (integratedOperator_range_fullSliceLeftAverage (F.tensorFiniteDimensional π)
+    μ ν h₀ hs p.admissible_tensor f a ha).2
+  exact (p.operatorTrace_fullSliceEnvelopingTest hR h₀ hs hδ _ hδrange hTrange hfin).symm
 
 set_option backward.isDefEq.respectTransparency false in
 /-- The image's integrated test and the tensor's integrated central derivative
@@ -129,15 +202,7 @@ theorem operatorTrace_eq_of_traceClass
   let : IsProbabilityMeasure ν := ⟨by
     simpa only [TopologicalSpace.PositiveCompacts.coe_top] using
       Measure.haarMeasure_self (K₀ := (⊤ : TopologicalSpace.PositiveCompacts Kc))⟩
-  obtain ⟨r, weight, _, hw, hprob, htail⟩ := exists_normalizedEvenPower_chartTail I Kc ν
-  let a (n : ℕ) := normalizedEvenPower ν weight ((n + 1) ^ 5)
-  obtain ⟨D, hD, hbound⟩ := htail 1
-  have ha : HasUnitMassChartTail I ν a r D :=
-    ⟨hD.le, fun n => (hprob _).1, fun n => (hprob _).2,
-      fun n k hk => by simpa only [pow_one] using hbound n k hk⟩
-  have hfinite (n : ℕ) : a n ∈ finiteWeights :=
-    (mem_finiteWeights _).mpr (((mem_finiteWeights _).mp
-      (pow_mem hw (2 * ((n + 1) ^ 5)))).smul _)
+  obtain ⟨a, _, _, ha, hfinite⟩ := exists_finiteWeights_chartTail (R := R) ν
   let q := R.fullSliceEnvelopingTest h₀ hs p.centerElement.val f
   let tensor := F.tensorFiniteDimensional π
   have hδlim := operatorTrace_compactWeightedOrbit_tendsto I ν δ.action δ.continuous_action

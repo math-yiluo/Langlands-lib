@@ -1,0 +1,5 @@
+# Fixed vectors in the adjacent-rank target truncation
+
+On a compact open target truncation, contract the larger inducing factor against its Whittaker functional. The resulting integral is a vector of the smaller factor. A block symmetry of determinant norm one that fixes the last row preserves the phase and the Haar measure. When it also preserves the truncation and the right translate of the section, the contracted integral is fixed by that symmetry. Two linear forms on the smaller factor that agree on these fixed vectors therefore give the same scalar integral.
+
+The proof uses the normalized target covariance and keeps the left target block and the conjugated right source block explicit. For the actual weak intertwining integral, right translation by the Weyl element undoes the initial translation of the section. Uniqueness identifies the translated weak integral with the typed target intertwiner. This gives the replacement on the swapped Jacquet truncation in the coordinates of §4 of Shahidi, *Fourier transforms of intertwining operators and Plancherel measures for GL(n)* (1984).

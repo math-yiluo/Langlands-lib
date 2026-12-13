@@ -1,0 +1,9 @@
+# Eigenvalues of compression in a contracting direction
+
+For an admissible representation satisfying `WeakJacquetBounds`, `WeakBlock.norm_eigenvalue_le_sqrt_leviModulus` bounds every eigenvalue of the compression of a strictly contracting block scalar $g$ to $K$-fixed vectors by $\delta_P(g)^{1/2}$ in absolute value. The subgroup $K$ must be compact open and have the block Iwahori factorization for $P$.
+
+The proof adapts the argument in `Langlands.Representation.Exponents.WeakCartanCoefficientBound`. Admissibility of the normalized Jacquet representation follows from `Langlands.AllField.Parabolic.normalizedJacquetAdmissibility`, applied to the underlying field and its local field data. Equality of the two presentations of the representation follows on quotient generators by the inverse half-modulus formula, as in `Langlands.Representation.Exponents.JacquetEigenvectorProof`.
+
+Take a nonzero eigenvector for an eigenvalue $\mu$. The bound for $\mu=0$ is immediate. Otherwise the Jacquet projection of the vector is nonzero. Indeed `blockPowerKernel_eq_jacquetKernel` would force some power of the compression to kill it if its projection vanished. By `blockCompressedAction_mk`, the projection is an eigenvector for the normalized action with eigenvalue $c=\delta_P(g)^{-1/2}\mu$.
+
+Choose an open Levi subgroup fixing this projection. Its fixed space is finite dimensional and stable under every block scalar, since those scalars are central in the Levi. Intersect with the $c$-eigenspace. The commuting endomorphisms on this nonzero intersection have a common eigenvector, giving a character $\chi$. Smoothness of the restriction to the scalar torus makes its kernel open. The common eigenvector witnesses the generalized exponent condition. Applying the assumed weak inequality gives $|c|=|\chi(g)|\leq 1$, where $\chi(g)$ uses the tuple defining $g$. This proves the claimed compression bound.

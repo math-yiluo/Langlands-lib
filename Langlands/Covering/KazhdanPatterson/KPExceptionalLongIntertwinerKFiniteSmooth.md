@@ -1,0 +1,10 @@
+# A smooth section with nonzero normalized long value
+
+The construction uses the second realization of the induced representation, as in the exceptional factorization of Kazhdan and Patterson, *Metaplectic forms*, §II.1, pp. 113–114. The goal here is a smooth section on which the holomorphic normalized family is nonzero at the exceptional point.
+
+The proof follows `KPExceptionalStarFactorizationProof` in extending the inducing character to a star character. A rational extension exists by the adelic Stone–von Neumann properties. Its continuity and the centrality of the power center in the covered torus give a continuous character on a product of local maximal abelian subgroups. The spherical test tensor for this character has a nonzero restricted Jacquet integral. In particular the tensor itself is nonzero. The source star isomorphism gives a smooth section $f$ mapping to it.
+
+* In `LongKFinite.smooth_smallRank`, the index set has at most one element. Reversal is the identity and the strip conditions are vacuous. The identity law for the normalized family returns $f$ at zero. Its star average is the nonzero tensor.
+* In `LongKFinite.smooth_succ`, the rank is at least two. The inverse of the lift used for the test integral, together with the identity evaluation point, needs no extra finite places beyond the tensor's selected set. At zero the restricted long integral there equals the nonzero trivial Jacquet integral. The theorem `exists_kpExceptionalStarTensorLongComparison` gives a coefficient holomorphic throughout the positive chamber, nonzero at zero, with the completed product identity on a far right open set. The exceptional exponent gaps put zero inside the chamber.
+
+For the latter case the proof transports the star subgroup and character by reversal, as in `KPExceptionalStarFactorizationAssembly`. The target quotient is compact and carries invariant probability measure. The identity `kpNormalizedIntertwining_kpSectionAverage` identifies the integral on the tensor with the target average of the integral on $f$. Thus the coefficient satisfies the hypotheses of `LongKFinite.ne_zero_of_average`, giving the required nonvanishing.

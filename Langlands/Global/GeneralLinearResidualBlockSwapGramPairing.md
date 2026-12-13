@@ -14,9 +14,10 @@ half-plane. At a compact point, slicing the target inducing test gives
 a Levi cusp form. The pairing with the automorphic intertwining output
 is therefore absolutely convergent on that half-plane.
 
-The continuation theorem applies the operator pole profile on a common
-right half-plane. Every linear functional on the span over the smaller
-half-plane extends to the original span by a linear left inverse of the
-inclusion. This allows the absolutely convergent Levi pairing to use
-the original pole bounds. The pairing appears in Mœglin–Waldspurger,
+`HasBlockSwapIntertwiningLinePoleProfile.of_le` restricts the profile to
+a smaller right half-plane. Every linear functional on the span over
+that half-plane extends to the original span by a linear left inverse
+of the inclusion. The continuation theorem uses this restriction to
+choose a common half-plane where the Levi pairing converges absolutely.
+The pairing appears in Mœglin–Waldspurger,
 *Le spectre résiduel de GL(n)*, §II.2.

@@ -1,0 +1,7 @@
+# Similitude covolumes from special unitary fundamental domains
+
+`IsSpecialUnitaryBasisMeasure` and `IsTwistSpecialUnitaryBasisMeasure` describe the adelic measures on the two special unitary groups over the fixed field. Each is a product formed in a rational basis of the corresponding Lie algebra. The finite part has the cylinder normalization `IsSpecialUnitaryBasisFiniteProduct`, and the real part uses `realSpecialUnitaryBasisHaar`. The definitions use `finBasis` for the auxiliary coordinates on the ambient algebra.
+
+The product of real basis Haar and finite kernel Haar is Haar. Indeed, the finite kernel is closed in a locally compact second countable group, so its Haar measure is sigma-finite. The real identification, inverse product equivalence and identification of the slice kernel with the adelic group are continuous group isomorphisms, which preserve the Haar property under pushforward.
+
+`unitarySimilitudeInnerTwistCovolume_of_unitFundamentalDomain` is conditional on the existence of fundamental domains of measure one for the rational subgroups with these basis measures. It uses `exists_basisFiniteProduct` for the two Lie spaces to realize the full trace products. By `exists_compatible_count_of_unitFundamentalDomain` the assumed domains give compatible counting quotients of mass one. Equality of their masses is precisely the input to `unitarySimilitudeInnerTwistCovolume_of_fullSpecialUnitaryTrace`. This argument leaves the unit volumes as a separate hypothesis.

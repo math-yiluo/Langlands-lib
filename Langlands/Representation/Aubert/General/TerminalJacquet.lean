@@ -44,6 +44,8 @@ def supportObjects (I : Finset ι) :
 /-- The support-theoretic prerequisite for applying the full-Levi cuspidal
 cokernel construction to the Jacquet module in the erratum. -/
 def JacquetCuspidalStatement : Prop :=
+  have := ‹LinearOrder ι›;
+  have := ‹Fintype ι›;
   ∀ (I : Finset ι) (E : SmoothRep.{0, uG, max uI uG uV} ℂ G),
     supportObjects P M U h hclosed IsAssociate hM hLevi I E →
       IsLeviCuspidal P M U hclosed I (hM I) (hLevi I)

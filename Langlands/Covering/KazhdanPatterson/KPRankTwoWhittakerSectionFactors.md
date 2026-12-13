@@ -1,0 +1,7 @@
+# The finite factor in the rational torus sum
+
+For the application of Corollary II.2.4 in the proof of Theorem II.3.1 of Kazhdan and Patterson, *Metaplectic forms*, the finite function in the section factorization must remain fixed as the archimedean vectors vary. `exists_kpRankTwoWhittakerFiniteFactor` proves this directly for the rational torus sums of the Whittaker tensors.
+
+For a rational diagonal and a finite adelic argument, choose a restricted family lifting their product in the cover. At each infinite place its projection is precisely the rational diagonal in that completion, so this component belongs to the local inducing torus. Form a coefficient from the finite product of the prescribed factors in the restricted product sense and the product of the local inducing weights at infinity. Sum these coefficients over the chosen representatives modulo the rational power center. This construction is independent of the complex test vectors.
+
+Multiplying the representative by the family of complex lifts leaves its finite components unchanged. The product decomposition has finite multiplicative support by the normalization off a finite set. Each complex factor evaluates to the inducing weight times the value of the complex vector by the torus transformation rule and the splitting formula. Taking out the common product of these values from the sum proves the claimed factorization.

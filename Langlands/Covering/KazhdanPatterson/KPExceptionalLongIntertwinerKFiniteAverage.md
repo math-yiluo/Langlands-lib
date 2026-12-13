@@ -1,0 +1,7 @@
+# Detecting nonvanishing by compact-finite sections
+
+`IsKPNormalizedIntertwiningFamily.exists_compactFinite_ne_zero` applies to any Weyl element and any parameter in the strip of holomorphy. It assumes covolume one, existence of the ordered root characters and the coroot commutator identity used to normalize the family. If the normalized operator on a flat family takes a nonzero value there, some archimedean compact-finite section also gives a nonzero value.
+
+The argument uses the isotypic averages in `KPNormalizedFlatCompactFiniteCocycle`. Let $B$ be the full preimage of the standard compact subgroup at infinity, embedded with trivial finite component. Properness of the cover projection makes $B$ compact. Give it Haar probability measure. The normalized output is continuous since removing its target height gives a smooth section, and restoring that height preserves continuity.
+
+Suppose all compact-finite inputs give zero. Average the original smooth input over $B$ on the right against an isotypic weight. The compact averaging theorem for smooth sections keeps the average in the same section space. The translates of the weight span a finite-dimensional space, so the averaged section is compact-finite. The commutation formula `flatValue_coverRightCompactKernelAverage` then makes the corresponding average of the output zero. This holds for every isotypic weight. Separation of continuous functions by these averages forces the original output to vanish.

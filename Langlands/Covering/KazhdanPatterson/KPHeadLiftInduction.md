@@ -1,0 +1,7 @@
+# Induction on the covering length
+
+`kpHeadLift_of_length` proves the lifting assertion for heads starting at zero in Zou's Proposition 3.16, conditional on the fixed-character correspondence, maximal Jacquet and cuspidal twist hypotheses, linear segment classification and covering product calculus. Let $Δ₀$ be the linear segment for the lift of the covering base. Assume that the scalar character of its base raised to $s=\operatorname{length}(Δ₀)$ is trivial on $μ_n$. The linear scalar formula gives triviality there for the head of $Δ₀$.
+
+The induction is on the covering length $m$. Zero contradicts positivity. For one position the member has twist exponent zero. `kpSingletonHeadLift` and identification by base and length give the desired lift.
+
+For $m=q+1$ with $q>0$, cut after $q$ positions. The terminal singleton lifts to the translated segment of length $s$ given by `kpSingletonHeadLift`. The induction hypothesis lifts the initial head to a segment with the original base and length $qs$. The linear existence clause and the covering socle and head theorem supply the representations used at this cut. The terminal linear character is trivial on $μ_n$ by the twist calculation, and the initial one by raising the trivial $s$th power to $q$. The degrees agree by multiplication of ranks. `kpHeadLift_of_cut` gives the lift to any prescribed head with the original base and length $s+qs$.

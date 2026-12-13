@@ -1,0 +1,5 @@
+# The initial rank-two Whittaker section
+
+`exists_kpRankTwoWhittakerTensor` constructs the section for the extended torus character used in the Eisenstein product formula of the rank-two residue argument of Kazhdan–Patterson, *Metaplectic forms*, §II.3. The inputs include a finite test family with the inducing laws at zero, openness of its finite levels, and complex principal-series functions with the prescribed diagonal characters. For any finite set of places containing the exceptional and infinite places the result provides an induced section, its factorization on every restricted lift, and right invariance under the lifted levels away from that set.
+
+The construction is the restricted tensor of the finite functions and the genuine extensions of the complex functions. The local laws give descent to the adelic extension, as well as right invariance away from the specified places. Smooth complex slices and finite level together imply continuity. The normalized torus law and unipotent invariance pass from the local functions to the restricted product by the tensor laws of `KPPlaceSetTensorLaws`.

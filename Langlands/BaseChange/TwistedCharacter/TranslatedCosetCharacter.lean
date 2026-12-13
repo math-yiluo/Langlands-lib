@@ -145,8 +145,12 @@ variable [T2Space G] [TotallyDisconnectedSpace G] [TotallyDisconnectedSpace H]
 
 /-- Invariance of the restricted ordinary character under the translated action
 of the subgroup. -/
-def TranslatedCosetCharacterStatement (ν : Measure H) [IsFiniteMeasureOnCompacts ν]
+def TranslatedCosetCharacterStatement (ν : Measure H) [ν.IsHaarMeasure] [IsFiniteMeasureOnCompacts ν]
     [ν.IsMulLeftInvariant] (π : Representation ℂ H W) (hπ : IsAdmissible π) : Prop :=
+  have := ‹IsTopologicalGroup G›;
+  have := ‹LocallyCompactSpace G›;
+  have := ‹SecondCountableTopology H›;
+  have := ‹BorelSpace G›;
   (ν.comap i).IsMulRightInvariant → ∀ (a : G) (e : G ≃ₜ G),
     (∀ x, translatedCosetEmbedding i s (e x) =
       Distribution.conjugationHomeomorph (i a) (translatedCosetEmbedding i s x)) →

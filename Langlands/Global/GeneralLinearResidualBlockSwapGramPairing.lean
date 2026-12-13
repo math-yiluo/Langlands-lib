@@ -93,6 +93,27 @@ theorem blockSwapLeviPairingOnLine_eq_family
     blockSwapIntertwiningOperatorOnLine_eq_family_of_class F r t n hn c ret hw hret φ hφ]
   rfl
 
+/-- The operator pole profile restricts to any smaller right half-plane. -/
+theorem HasBlockSwapIntertwiningLinePoleProfile.of_le
+    {φ : AdelicGL F N → ℂ} {σ s : ℝ} {cond : Prop}
+    (hp : HasBlockSwapIntertwiningLinePoleProfile F r t φ σ cond) (hle : σ ≤ s) :
+    HasBlockSwapIntertwiningLinePoleProfile F r t φ s cond := by
+  let j : W φ s →ₗ[ℂ] W φ σ :=
+    Submodule.inclusion (blockSwapIntertwiningLineSpan_anti F r t φ hle)
+  obtain ⟨b, hb⟩ := j.exists_leftInverse_of_injective
+    (LinearMap.ker_eq_bot.mpr (Submodule.inclusion_injective _))
+  intro f ℓ hf
+  let g (z : ℂ) : ℂ := if hz : σ < z.re then
+    (ℓ.comp b) ⟨O φ z, blockSwapIntertwiningOperatorOnLine_mem_span F r t hz⟩ else 0
+  have hg := hp g (ℓ.comp b) (fun z hz => dite_eq_left hz)
+  apply hg.congr_right (σ := s)
+  intro z hz
+  simp only [g, dite_eq_left (hle.trans_lt hz), hf z hz]
+  have hbj (u : W φ s) : b (j u) = u := LinearMap.ext_iff.mp hb u
+  let u : W φ s := ⟨O φ z, blockSwapIntertwiningOperatorOnLine_mem_span F r t hz⟩
+  change ℓ (b (j u)) = ℓ u
+  exact congrArg ℓ (hbj u)
+
 section Convergence
 
 set_option maxHeartbeats 2000000
@@ -157,22 +178,8 @@ theorem blockSwapLeviPairingOnLine_hasContinuationWithPoleProfile
     HasContinuationWithPoleProfile (blockSwapLeviPairingOnLine F r t φ test k.val) cond := by
   obtain ⟨τ, hτ⟩ := exists_integrable_blockSwapLeviPairingOnLine F r t rho hsmooth hrho hφ hψ hψcusp
   let s := max σ τ
-  let j : W φ s →ₗ[ℂ] W φ σ :=
-    Submodule.inclusion (blockSwapIntertwiningLineSpan_anti F r t φ (le_max_left σ τ))
-  obtain ⟨b, hb⟩ := j.exists_leftInverse_of_injective
-    (LinearMap.ker_eq_bot.mpr (Submodule.inclusion_injective _))
-  have hs : HasBlockSwapIntertwiningLinePoleProfile F r t φ s cond := by
-    intro f ℓ hf
-    let g (z : ℂ) : ℂ := if hz : σ < z.re then
-      (ℓ.comp b) ⟨O φ z, blockSwapIntertwiningOperatorOnLine_mem_span F r t hz⟩ else 0
-    have hg := hp g (ℓ.comp b) (fun z hz => dite_eq_left hz)
-    apply hg.congr_right (σ := s)
-    intro z hz
-    simp only [g, dite_eq_left ((le_max_left σ τ).trans_lt hz), hf z hz]
-    have hbj (u : W φ s) : b (j u) = u := LinearMap.ext_iff.mp hb u
-    let u : W φ s := ⟨O φ z, blockSwapIntertwiningOperatorOnLine_mem_span F r t hz⟩
-    change ℓ (b (j u)) = ℓ u
-    exact congrArg ℓ (hbj u)
+  have hs : HasBlockSwapIntertwiningLinePoleProfile F r t φ s cond :=
+    HasBlockSwapIntertwiningLinePoleProfile.of_le F r t hp (le_max_left σ τ)
   exact HasBlockSwapIntertwiningLinePoleProfile.inducingLeviPairingAt r t F hs (fam) J test k.val
     (fun z hz => hτ z ((le_max_right σ τ).trans_lt hz) k)
 

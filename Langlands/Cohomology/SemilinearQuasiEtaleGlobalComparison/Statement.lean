@@ -188,6 +188,7 @@ def globalDerivedComparison [HasDerivedCategory.{wRep} SR] [HasDerivedCategory.{
 right derived functors of ordinary sections after restriction compute the model's
 ordinary quasi-étale cohomology on a paracompact Hausdorff base. -/
 def SemilinearQuasiEtaleParacompactGlobalComparisonStatement : Prop :=
+  have := ‹IsTopologicalGroup G›;
   T2Space (underlyingSpaceFunctor.obj X) → ParacompactSpace (underlyingSpaceFunctor.obj X) →
   IsContinuousSemilinearAction ρ →
     haveI := ordinaryHasSheafify.{u, v, max z w} (X := X) R

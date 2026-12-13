@@ -20,8 +20,11 @@ If an integer maps to a unit, its inverse belongs to the source integer ring by
 `FrobeniusFieldEmbedding.mem_integers_iff`. Under the residue map the action of
 `c` is the power by the base residue cardinality, as follows from
 `residue_arithmeticFrobenius`. Normality of `L/K` restricts `c` to `L`.
-The residue comparison in
-`Nyll.ClassFieldTheory.AlgebraicNumberTheory.Completion.IntegerRingComparison`
-transfers the power formula to the quotient of `𝓞 L` by `q`. Uniqueness of
-arithmetic Frobenius at an unramified prime identifies this restriction with
-`arithFrobAt`.
+
+The comparison in `Langlands.ClassFieldTheory.Global.Artin.CompletionResidueComparison`
+identifies the quotient by each prime with the canonical residue field of
+its completion. At `p`, `completionResidueEquiv` identifies the cardinalities
+that determine the exponent. At `q`, `completionResidueEquiv_mk` and
+`globalIntegerMap_coe` transfer the power formula to the quotient of `𝓞 L`
+by `q` using the embedding of `L` into `L_q`. Uniqueness of arithmetic
+Frobenius at an unramified prime identifies the restriction with `arithFrobAt`.

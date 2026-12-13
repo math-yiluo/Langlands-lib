@@ -42,6 +42,7 @@ local notation "ε" => (-1 : ℂ) ^ (n - 1)
 /-- The diagonal character identity on multiplier one, including the sum
 over diagonal orders and the single-place rank-two identity. -/
 def HarrisMultiplierOneDiagonalCharacterSumStatement : Prop :=
+  have := ‹FiniteDimensional L W›;
   letI : Module.Finite ℚ A := D.finite_rat
   IsIrreducibleCoefficient D ρ →
     ∀ χ : Subgroup.center G →* ℂˣ, HasCentralCharacter σ (D.coefficientRepresentation ρ) χ →

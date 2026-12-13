@@ -5,10 +5,9 @@
 `X` is an analytic space over a complete ultrametric field in
 `SpaceOverField`, and `ρ : G →* Aut X` is a homomorphism from a group `G`
 with a topology. `smoothCohomology`, `globalRepComparison`,
-`globalDerivedComparison` and the two compact propositions also assume that
-`G` is a topological group (`IsTopologicalGroup G`); the two
-restricted-cohomology declarations and the paracompact proposition take
-only the topology. Automorphisms
+`globalDerivedComparison`, the paracompact proposition and the two compact
+propositions also assume that `G` is a topological group (`IsTopologicalGroup G`).
+The two restricted-cohomology declarations take only the topology. Automorphisms
 in `SpaceOverField` may act on the ground field, so the action is
 semilinear. The coefficients are module sheaves over an arbitrary
 commutative ring `R` in the universe `max (u + 1) (v + 1) z w`, which
@@ -136,7 +135,8 @@ ordinary site over `X` into the twisted site.
 ## Statements
 
 `SemilinearQuasiEtaleParacompactGlobalComparisonStatement` assumes that
-`X` is Hausdorff and paracompact and that the action is continuous. It
+`G` is a topological group, `X` is Hausdorff and paracompact, and the action
+is continuous. It
 states that in every degree `q` the canonical comparison
 \[
 R^q(\Gamma_X \circ b^*) \;\longrightarrow\; (R^q\Gamma_X) \circ b^*

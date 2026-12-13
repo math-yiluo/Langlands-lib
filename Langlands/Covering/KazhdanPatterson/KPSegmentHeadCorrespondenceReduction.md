@@ -1,0 +1,9 @@
+# Reduction of the correspondence for segment heads
+
+`kpSegmentHeadCorrespondence_of_inputs` proves `KPSegmentHeadCorrespondenceReductionStatement`, the conditional form of Zou, *Local metaplectic correspondence and applications*, Proposition 3.16, pp. 17–18. It assumes the fixed-character metaplectic correspondence, uniqueness of the linear lift, the maximal Jacquet formula for lifts, the cuspidal exponent and twist statement, and the linear square-integrable segment classification.
+
+For a linear segment with base character $ω_ρ$, put $s=\operatorname{ord}(ω_ρ|_{μ_n})$. The two cuspidality assertions follow from `kpCuspidalHeadCriterion`.
+
+For a covering segment of length $m'$ starting at zero, suppose the base lifts to the head of the initial linear segment of length $s$. The order identity gives $ω_ρ(ζ)^s=1$ for every $ζ\in μ_n$. With the product calculus obtained from associativity and the one-block theorem, `kpHeadLift_of_length` identifies the lift of every such covering head with the given linear head of length $m's$. The linear square-integrability assertion and scalar action survive rank transport. Consequently `exists_kpHead_of_lift` supplies a head at every compatible genuine character. The lifting assertion just proved applies to each of those heads.
+
+Finally `kpEssentiallySquareIntegrableSegmentHead` realizes any genuine irreducible essentially square-integrable representation in positive rank as a head, possibly with nonzero starting index. Recenter the segment on its first member using `recenter 0`. Its rank and length are unchanged, and `recenter_support` gives the same support. By `constituents_of_support_eq` the same representation with the same central character is a head of the recentered segment. Its start is zero, so the original equality of isomorphism classes gives the required realization.

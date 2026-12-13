@@ -1,0 +1,3 @@
+# Additive character for the finite Whittaker expression
+
+This lemma reconciles the character in Kazhdan–Patterson, *Metaplectic forms*, §II.3, with the normalization at infinity in the finite Whittaker continuation. Use the adelic trace character. Its component at a complex place is the standard complex character by the complex component formula at scale one. After embedding the given circle-valued character into the complex numbers, its continuity, nontriviality and triviality on the ground field let us apply `EqualAnalytic.exists_eq_standardCharacter_mul` on the compact adelic quotient. This gives a nonzero rational scale. Injectivity of the inclusion of the circle gives equality as circle-valued characters.
