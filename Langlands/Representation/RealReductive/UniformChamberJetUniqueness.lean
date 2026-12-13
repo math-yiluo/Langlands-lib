@@ -95,6 +95,7 @@ private theorem zero_of_finite_system {J : Type*} [Fintype J]
 /-- For a fixed cofinite central ideal, finitely many split jet orders at a
 single point determine the chamber restrictions of all compact translates. -/
 def UniformChamberJetUniquenessStatement : Prop :=
+  have := ‹Fintype I›;
   P.IsMinimal → ∀ A : Ideal R.envelopingCenter,
     Module.Finite ℂ (R.envelopingCenter ⧸ A) →
     ∃ N : ℕ, ∀ {f : G → ℂ}

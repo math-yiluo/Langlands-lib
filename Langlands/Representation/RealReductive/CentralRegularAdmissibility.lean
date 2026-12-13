@@ -226,6 +226,8 @@ private theorem smooth_average_mem_and_toLp
 central annihilator is admissible. -/
 def CentralRegularAdmissibilityStatement (P : ParabolicPair R)
     (A : Ideal R.envelopingCenter) {n : ℕ} (k : Fin n → K) (c : K → Fin n → ℂ) : Prop :=
+  have := ‹μ.IsHaarMeasure›;
+  have := ‹SigmaFinite μ›;
   P.IsMinimal → Module.Finite ℂ (R.envelopingCenter ⧸ A) → ∀ hR : R.IsInnerType,
     IsAdmissibleLC (R.centralRegularRepresentation μ A k c hR).action K
 

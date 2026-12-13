@@ -74,6 +74,10 @@ variable [MeasurableSpace G] [BorelSpace G] [R1Space G]
 /-- On a smooth \(L^2\) input, the pointwise compact right average represents
 the Bochner average of the right regular orbit. -/
 def SmoothCompactRightAverageStatement : Prop :=
+  have := ‹R1Space G›;
+  have := ‹SigmaFinite μ›;
+  have := ‹IsLocallyFiniteMeasure μ›;
+  have := ‹μ.InnerRegularCompactLTTop›;
   ∀ (f : S) (hf : MemLp (f : G → ℂ) 2 μ),
     ∃ hp : MemLp (R.smoothScalarRightAverage ν a j f : G → ℂ) 2 μ,
       hp.toLp _ = ∫ s, a s • compactRightRegular μ (j s) (hf.toLp f) ∂ν

@@ -37,6 +37,8 @@ right Lie covariance gives an equivariant map into its Harish-Chandra space,
 provided the regular model is admissible. -/
 def CentralRegularHarishChandraMapStatement
     (A : Ideal R.envelopingCenter) {n : ℕ} (k : Fin n → K) (c : K → Fin n → ℂ) : Prop :=
+  have := ‹μ.IsHaarMeasure›;
+  have := ‹SigmaFinite μ›;
   ∀ (hR : R.IsInnerType),
     let σ := R.centralRegularRepresentation μ A k c hR
     let J : σ.Space →ₗᵢ[ℂ] Lp ℂ 2 μ := (R.centralRegularSubspace μ A k c).subtypeₗᵢ

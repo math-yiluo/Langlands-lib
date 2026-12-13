@@ -65,6 +65,7 @@ theorem subfieldMaximalIdeal_iff_valuation_lt_one [FiniteDimensional L A]
 has a nonzero shifted part with the same simple field. In every factorization
 of the shifted part as a scale times a principal unit, the scale is noncentral. -/
 def CyclicInductionPrincipalUnitFactorStatement : Prop :=
+  have := ‹IsScalarTower (Padic p) F.Carrier K.Carrier›;
   ∀ (z : Aˣ), (z : A) ∉ Set.range (algebraMap L A) → valuation A ((z : A) - 1) < 1 →
     ∃ (η : Lˣ) (x : Aˣ), valuation L ((η : L) - 1) < 1 ∧ valuation A ((x : A)) < 1 ∧
       (z : A) = algebraMap L A (η : L) * (1 + (x : A)) ∧ L⟮(x : A)⟯ = L⟮(z : A)⟯ ∧
