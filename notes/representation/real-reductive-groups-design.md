@@ -5490,18 +5490,23 @@ computation before it, p. 117).
   description of `π_κ` that the Lean statement does not contain, and no item of WP11 uses
   them. §5.5 and §5.6 use (2), and the vanishing in S11.4 covers every unitary irreducible
   representation without the infinitesimal character of `wt`.
-  Inputs: D7.1, S6.4, S2.4. Source: Badulescu–Renard 2010, §7.1, (7.1)–(7.3), and
-  Theorem 7.2, pp. 1129–1130 (Tadić's classification: every unitary irreducible is a
-  product of representations `u(δ, k)` and `π(δ, k; α)`, `α ∈ ]0, 1/2[`, with the
-  hypotheses U(0)–U(4) established for `A = ℂ` as discussed on pp. 1130–1131), and
-  Proposition 9.1, p. 1132 (for `A = ℂ`, `δ = γ(x, y) : z ↦ z^x z̄^y` and `ν_δ = ν`).
-  The exponents of `u(δ, k)` with `k ≥ 2` form strings with consecutive differences `1`,
-  those of `π(δ, k; α)` contain the non-integral difference `2α`, while the
-  infinitesimal character of `wt` has all differences of exponents integral and `≥ 2`
-  (`κ` strictly decreasing, plus `ρ`); so `Π = δ₁ × ⋯ × δ_n` with unitary `δ_i`, and
-  integrality forces `δ_i = γ(x_i, -x_i)` with the `x_i` read off from the infinitesimal
-  character. The weight `wt` is fixed by `θ`, so `Π ∘ θ` has the same infinitesimal
-  character and is `≅ Π`. The complexified differential of `θ` is
+  The proof in `ComplexRegularUnitaryProof` puts `λ = −w₀κ + ρ`. For (1),
+  `complexUnitaryPrincipalSeriesModel` gives a unitary irreducible Hilbert model
+  for the principal series whose inducing characters have exponent zero and weights
+  `2λ_i`. The two central characters give the required infinitesimal character.
+  For (2), apply the Langlands classification to the Harish-Chandra module of `Π`.
+  The infinitesimal character determines the two lists of parameters up to permutation.
+  A nontrivial relative permutation would violate Parthasarathy’s Dirac inequality
+  on the lowest `U(n)`-type, since consecutive entries of `λ` differ by at least two.
+  Thus the inducing characters are those of (1) up to order. The tempered standard
+  module is irreducible, and reordering gives an isomorphic module
+  (`complexRegularUnitaryPrincipalSeries`). The equivalence on `U(n)`-finite vectors
+  yields a unitary equivalence by `exists_unitary_equiv_of_gk`.
+  See Knapp (1994), Theorems 4–5, Vogan (1986), Theorems 4.9 and 6.4, and
+  Borel–Wallach (2000), II.6.11–6.12. Badulescu–Renard (2010), Theorem 7.2 and
+  Proposition 9.1, give another description via the classification of the unitary dual.
+  For (3), `Π ∘ θ` is unitary irreducible with the same infinitesimal character,
+  so (2) applies. The complexified differential of `θ` is
   `(A, B) ↦ (-J Bᵀ J, -J̄ Aᵀ J̄)` on `𝔤𝔩_n(ℂ) × 𝔤𝔩_n(ℂ)` (real embedding `X ↦ (X, X̄)`),
   which exchanges the factors and applies the Chevalley involution and an inner
   automorphism, so `-w₀` applied to the exchanged weights gives back `wt`.
