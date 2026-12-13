@@ -1,0 +1,11 @@
+# Laurent variation on compact restrictions
+
+`Laurent` means a finite sum of scalar multiples of character values on the torus. This module develops the linear algebra and real analytic uniqueness needed to extend the simple integral of Casselman, *The unramified principal series of p-adic groups I. The spherical function*, §3, printed pp. 397–399, to the finite row formulation in `UnramifiedPolynomialIntertwining`. The arguments here are derived for that formulation.
+
+Sums and products of Laurent expressions use disjoint unions and Cartesian products of the finite index sets. For a family of linear forms, `FlatLaurent` tests Laurent variation on sections with constant restriction to the compact level. Given Iwasawa decomposition and the integral torus projection property, `FlatLaurent.row` produces one row valid on all sections whose compact restrictions are invariant on the right by the intersection with a specified open subgroup.
+
+Indeed, a finite open cover gives a finite set of evaluation points determining such a section. The proof eliminates these samples by induction. If vanishing at all other samples forces vanishing at the chosen point, discard it. Otherwise take a section nonzero there and zero on the remaining samples. `CompactSections.extend` transfers its compact restriction to all characters. Subtract the evaluation at the chosen point times the value of the form on this section divided by the nonzero sample. The resulting forms are Laurent on constant restrictions and vanish on invariant sections vanishing at the remaining samples. Induction and addition of the subtracted row finish the proof. `FlatLaurent.translate` then uses a common open stabilizer and the Iwasawa evaluation formula to cover right translations of the input.
+
+`Laurent.extend` continues identities from a single simple convergence cone. Twist the character by the real exponential of minus the parameter times the root evaluated on the torus valuation. The pairing with the coroot is two, so all sufficiently large parameters give convergence. Both sides are finite sums of real analytic exponential functions. The identity principle on the real line gives equality at parameter zero.
+
+Source `casselman-1980-unramified-principal-series-spherical-function`, SHA-256 `60da50f9b423c9dec869196e01eefaf3c1745522795bdb0f0e3042db48c21cc1`.

@@ -1,0 +1,5 @@
+# Spherical trace on a principal series subrepresentation
+
+`BorelData.SphericalTrace` concerns a locally compact Hausdorff totally disconnected group with Borel data satisfying the Iwasawa decomposition at the given level. Suppose an admissible representation embeds into the unramified principal series of a character $\chi$. Take a bi-invariant test at this level and a Haar measure for which the test acts by $a$ on the fixed vectors of the principal series. For any endomorphism fixing every level-fixed vector of the subrepresentation, the twisted distribution on the test equals $a$ if the subrepresentation has a nonzero fixed vector and zero otherwise. The identity endomorphism gives the ordinary case.
+
+This is the linear algebra step in the passage to spherical functions in Labesse, *Fonctions élémentaires et lemme fondamental pour le changement de base stable* (1990), Proposition 9, pp. 527–528. It isolates the consequence of the spherical eigenvalue formula using the finite-rank trace and the injectivity of evaluation at the identity on the fixed space.

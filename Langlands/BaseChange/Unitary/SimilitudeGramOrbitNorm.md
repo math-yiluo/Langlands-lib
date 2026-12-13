@@ -1,0 +1,5 @@
+# Taking the cyclic norm of a Gram coordinate
+
+`fixedOrbitNorm` takes the determinant norm in the cyclic factor after permuting the tensor factors. After extension it is the product over the Galois orbit. This identifies its value on a point from downstairs with the degree power and gives compatibility with changes of the coefficient algebra. On an element in the image of the resolution, take the norms of the two ambient components. The result resolves to the norm of the original element.
+
+The equation for a coordinate $a$ is $q(w)j(a)=d/d_0$ with $q$ the resolution, $j$ extension of coefficients and $d_0$ extended from the rational reference. Applying the cyclic norm and passing to the quotient by the resolution gives $[a]^l=[N(d)]/[N(d_0)]$. This is `fixedOrbitNorm_coordinate`. Naturality of the determinant norm along the fixed field shows that it commutes with the cyclic norm by taking the norm of each term of the orbit product. These are the algebraic identities for the degree power in the upper obstruction of Clozel, *The fundamental lemma for stable base change*, Duke Math. J. **61** (1990), pp. 285–286.

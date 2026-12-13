@@ -1,0 +1,10 @@
+# Selected archimedean inverses for the Weil cover
+
+`WeilHilbertSymbol.kpArchimedeanSelectedInverse` treats an adjacent swap and a compact-finite genuine smooth induced function on the adelic Weil cover. Suppose the pullback is a joint function of the selected places times local factors away from them, each equal to one at the identity. At each infinite place there is one open dense set of parameters on which the entire slice span of the joint function has the inverse property `IsKPSelectedLocalInverse` in the shifted strip. The shift is $n(l_i-l_j)$ for the inducing exponent $l$. The denominators use the canonical real presentations and any given complex presentations of the root character, with their inverses for the reverse operation.
+
+The proof uses `kpSelectedRepresentative_projection` to evaluate the projected inverse permutation matrix in each completion. Applying either archimedean coordinate isomorphism preserves its entries.
+
+* At a real place, `kpWeilRealQuarterTurnAmplitude` gives the rotation law on the original function. By `kpRealSelectedSliceLift` every slice in the span lifts to a smooth induced function with that law. The height twist preserves the required inducing law by `flatBorelFamily_inducedLaw_iff`. Now `kpRealSelectedContinuationPair` applies throughout the strip and returns the scale $n$.
+* At a complex place the kernel character is trivial by `kpComplexPlaceKernelCharacter`. The resulting splitting and the complex completion isomorphism give product coordinates. `kpComplexSelectedSliceRealization` provides common polar parameters. Evaluating the two presentations on the same complex units identifies their weights and exponents by `ComplexCharacterData.weight_eq_neg_and_exponent_eq_neg_of_inv` applied to the inverse of one presentation. Thus `kpComplexSelectedContinuationPair` supplies a single open dense set for all slices and the scale $n^2$.
+
+In each case the corresponding root exponent lemma identifies the real part of the exponent with the prescribed shift. The scales equal `kpSelectedLocalInverseScale` by the local multiplicities.

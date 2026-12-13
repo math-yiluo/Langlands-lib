@@ -1,0 +1,5 @@
+# Twisted conjugacy and the norm-one group
+
+The fibre calculation of Clozel, *The fundamental lemma for stable base change*, Duke Math. J. **61** (1990), pp. 285–286, uses classes of algebraic group points. To work with the norm-one subgroup in the adelic trace formula, `twistedConjugate_normOne_iff` removes the positive scalar from a conjugator. The decomposition comes from the restricted scalar torus and `similitudeRestrictedTraceNormalization`. The scalar is central and the coefficient action fixes it because it comes through the Weil unit. Its two occurrences therefore cancel in the twisted conjugacy equation.
+
+`upperGramPoints_adelicTwist_iff` transports this equivalence to the concrete algebra coordinates. `upperGramPoints_rationalTwist_iff` uses the same transport over the ground field. A rational conjugator maps to the principal subgroup and every principal conjugator lifts. Injectivity and naturality of the principal map transfer its twisted conjugacy equation back to the ground field.

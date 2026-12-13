@@ -1,0 +1,3 @@
+# Regular elliptic powers
+
+`diagonalUnitSimilitude` takes a diagonal tuple of norm-one elements to a similitude of multiplier one. The entrywise involution gives an explicit inverse. In the maximal-Witt chart, choose a Hermitian basis and a tuple whose prescribed positive powers are distinct. If a matrix commutes with the powered diagonal, equality of its two products at position $(i,j)$ forces the off-diagonal entry to vanish. Conjugating back identifies the commutant with the entire diagonal algebra. Applying `isSimilitudeRegular_of_diagonalCentralizer` proves `exists_regularElliptic_power` for the affine point of this power.

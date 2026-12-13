@@ -1,0 +1,3 @@
+# The relative Gram parameter over a Galois extension
+
+`HasGramBoundary` records the change of basis over the extended coefficient algebra, its cyclic and Gram equations, and its Galois boundary. In `hasGramBoundary_iff`, $x$ and $d$ are the relative cyclic lift and Gram parameter of two trivializations over the base field. The unit $a$ is their residual Gram parameter. The theorem applies `cyclicBoundary_iff` after extending the comparison to the larger field. Naturality of the resolution and the cyclic action gives both equations there. The extension fixes the comparison under the Galois action, and `descendAmbient` descends invariant pairs. This identifies the boundary condition with equality of the two residual norm classes.

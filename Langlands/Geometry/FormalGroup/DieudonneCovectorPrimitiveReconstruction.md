@@ -1,0 +1,9 @@
+# Affine point reconstruction for vanishing Verschiebung
+
+Let $k$ be a perfect field of characteristic $p$, $A$ a commutative $k$-bialgebra, and $B$ a commutative $k$-algebra of characteristic $p$. A Witt-linear map $g$ from primitive covectors of $A$ to full covectors of $B$ that commutes with Verschiebung determines `primitiveRestriction`, a $k$-linear map from the ordinary primitives of $A$ to $B$.
+
+The construction uses `single_mem_primitives_iff` from `DieudonneCovectorVerschiebungKernel`. A primitive element gives a primitive covector supported in degree zero. Its image under $g$ is killed by Verschiebung, so it too is supported in degree zero. Take this coefficient. Additivity follows from the additive embedding `Full.single`, and linearity follows by lifting scalars to Teichmüller representatives. If $g$ also commutes with Frobenius, then the assignment respects $p$-th powers by the coordinate formula for Frobenius.
+
+Suppose further that $A$ is finite-dimensional and cocommutative, and the $p$-th convolution power of every linear functional vanishing at $1$ is zero. Then `singlePrimitive_surjective` shows that every primitive covector is supported in degree zero. Indeed, by `verschiebung_coeff_eq_coordinateVerschiebung` and `coordinateVerschiebung_pairing`, each positive coordinate is killed by all such functionals. It is therefore a scalar, and its counit vanishes.
+
+By `adjoin_primitive_eq_top` from `PrimitiveGeneration` the ordinary primitives generate $A$. Applying `existsUnique_algHom_of_primitive` from `PrimitiveExtension` gives the unique algebra map extending the restriction. Surjectivity of `singlePrimitive` identifies evaluation by this algebra map with $g$ on all primitive covectors. Applied to the coordinate algebra of a finite commutative group of $p$-power exponent, this proves `hasAffinePointReconstruction_of_dual_pow_zero` under the stated convolution hypothesis.

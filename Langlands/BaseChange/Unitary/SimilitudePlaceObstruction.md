@@ -1,0 +1,5 @@
+# Detecting the obstruction by localization
+
+A continuous character that kills every single component of an idèle kills the idèle. As in `AdelicGroupPoints.tendsto_truncate`, the partial products converge on the restricted product with integrality imposed on the cofinite set where the target is integral. Applying this also to inverses gives convergence in the units topology.
+
+For the norm obstruction, injectivity of the cocentre reduces the assertion to its defining formula. In odd rank it is immediate. In even rank, `numberFieldAdeleTensorNormUnits_eq` identifies the argument of the Artin map as the tensor norm of the adelic representative. When the local class vanishes, extend a preimage under the local resolution by one via `exists_ambient_atPlace`. Its adelic resolution has trivial class. Naturality of both the resolution and the tensor norm shows that this gives exactly the desired single component of the norm. Continuity of the Artin map now applies. Taking quotients of two representatives gives `obstruction_eq_of_local`.

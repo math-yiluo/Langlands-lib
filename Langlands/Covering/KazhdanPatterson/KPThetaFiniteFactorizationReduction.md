@@ -30,3 +30,10 @@ restricted tensor product using the surjective map induced by the local identiti
 A number field has a finite place because its ring of integers is not a field. Single-place
 isotypy at such a place supplies a nonzero vector in the residue space, so among the
 spanning intertwiners from the restricted tensor product there is a nonzero one.
+
+`translationOn` is the action on a translation-stable subspace of functions.
+`iSup_range_translationOn` and `isRightTranslationIsotypic_of_iSup_range`
+pass between the function-space formulation of isotypy and the supremum of
+intertwiner ranges in that subspace, with nonvanishing supplied separately
+in the reverse direction. `exists_ne_zero_mem_of_isRightTranslationIsotypic`
+extracts this nonvanishing from the function-space formulation.

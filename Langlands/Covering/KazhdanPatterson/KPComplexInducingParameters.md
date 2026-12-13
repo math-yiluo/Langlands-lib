@@ -1,0 +1,7 @@
+# Common complex inducing parameters
+
+`HasKPComplexInducingParameters` expresses simultaneous membership in local principal series. For each infinite place there is one integral weight and one complex parameter vector valid for all compact-finite Eisenstein sections and all base points. The restriction sends $x$ to $f(j_v(x)g)$, with the local lift embedded in the adelic group.
+
+`exists_kpComplexInducingParameters` establishes this property over a totally imaginary number field for an Eisenstein character and continuous complex splittings. Apply `kpComplexPlaceFlatRestriction` to the composite of each splitting with the local embedding. The induced law extends to the flat family by the torus twist formula. For a base point $g$ with complex component $a$, first use $g_0=j_v(a)^{-1}g$, whose component is trivial. Evaluating at the parameter of the inducing character makes the shift zero, so both the height normalization and the flat twist disappear. Right translation by $a$ preserves smoothness and the left principal series law and restores $g$.
+
+`exists_kpComplexPlaceLiftFamily` supplies the splittings for the Weil cover in arbitrary rank under the local projection and Steinberg defect hypotheses. The kernel character is trivial at a complex place by `kpComplexPlaceKernelCharacter`. Compose the resulting homomorphic splitting with the inverse matrix identification. The power neighborhood property of the complex general linear group and the central kernel of bounded exponent imply continuity of this lift through the local homeomorphism.

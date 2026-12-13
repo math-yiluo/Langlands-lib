@@ -1,0 +1,3 @@
+# The Gram class of the geometric cocycle
+
+`IsTwistedGramCoordinate.geometricInvariant_iff` starts with two coordinates for the same reference pair. Their relative comparison has residual parameter $a/a'$. The geometric invariant is equivalent by `TwistedGramWitness.geometricGramInvariant_iff` and `hasGramBoundary_iff` to equality of the class of this parameter with the class of the prescribed norm $u$. A scalar in the centralizer over the fixed algebra has norm its square, since the centralizer extension is quadratic. Hence every quotient class is its own inverse, and the second class is the first multiplied by the class of $u$.

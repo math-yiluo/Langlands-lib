@@ -1,0 +1,9 @@
+# Maps on derived right adjoint values
+
+`DerivedPresentation` records the choices in `IsDerivedRightAdjointValue` for a fixed degree. It keeps both complexes, the augmentation, the termwise counits, and the surjection from cycles to the cohomology module. The two action identities on the surjection are expressed together as intertwining on the kernel module. `DerivedPresentation.nonempty` obtains these choices from any witness of the derived value.
+
+For fixed presentations, `Lifts` says that a linear map on the outputs is induced by a comparison on the inputs. More precisely, a cochain map extends the input map, a second cochain map is compatible with the first through the counits, and the output map takes each cycle class to the class of its image under the second comparison.
+
+`DerivedComparisonStatement` asserts that each intertwiner on the inputs has such an intertwining lift. The proof uses `Comparison.extend` and `Comparison.rightAdjoint`. The second comparison preserves cycles and boundaries, so its restriction to cycles followed by projection kills the kernel of the source projection. Factoring through the surjection gives the output map. Its two intertwining identities can be checked on cycle representatives by surjectivity.
+
+Composition of the two comparison maps gives `Lifts.comp`, and the two identities give `lifts_id`. For endomorphisms of a single presentation, `Lifts.unique` follows from `cochainNullHomotopy`. The difference of comparisons is zero on the augmentation. The null homotopy equation transfers to the right adjoint complex by `HasNullHomotopyInDegree.of_termwise_rightAdjoint`. Thus the images of every cycle differ by a boundary, so the two output maps are equal. This argument requires a fixed presentation and makes no existence assertion about injective resolutions.

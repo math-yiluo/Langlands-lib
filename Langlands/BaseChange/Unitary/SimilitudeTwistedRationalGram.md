@@ -1,0 +1,7 @@
+# Rational realization of twisted Gram coordinates
+
+`GramReference.realize_rational` proves the local-to-global realization step for twisted conjugacy in the setting of Clozel, *The fundamental lemma for stable base change*, Duke Math. J. **61** (1990), pp. 285–286, (6.6)–(6.11). It uses the cyclic descent hypotheses over the ground field and assumes that $L\otimes_k M$ is a field. Given a rational coordinate whose image is realized by an adelic point, it constructs a rational point with this coordinate.
+
+For a representative $a$ of the rational coordinate, let $b$ be the reference Gram parameter multiplied by the image of $a$ over $L\otimes_k k$. The cyclic coordinate equations show that the image of $b$ and the Gram parameter of the adelic witness agree modulo the image of the resolution. Thus `exists_scaledGram_of_normQuotient_eq` factors the image of $b$ as a Gram times a scalar.
+
+The right tensor unit equivalence transports $b$ to a parameter over $L$. Its image in the algebra is symmetric. The inclusion of $L$ into $L\otimes_k\mathbb A_k$ factors through the coefficient map from $L\otimes_k k$, so `extendedGramFactor` applies. Mapping the resulting factors back to $L\otimes_k k$ gives a Gram factorization of $b$ up to a scalar $c$. Multiplication by the inverse scalar leaves the norm quotient unchanged. `GramReference.realize` applied to this corrected parameter produces the desired point.

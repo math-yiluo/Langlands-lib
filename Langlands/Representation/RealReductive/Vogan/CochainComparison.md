@@ -1,0 +1,7 @@
+# Comparison of resolutions of pair modules
+
+`CochainComparisonStatement` is the comparison lemma for the injective resolutions in `CohomologicalInduction`. Given resolutions of $X$ and $Y$, choose an injective augmentation of $X$ onto the degree-zero cycles and a map of $Y$ onto the degree-zero cycles of the second resolution. Every intertwiner $r:X\to Y$ extends to a map of complexes that makes the augmentation square commute. The second specified augmentation need only have the stated image.
+
+This follows directly from pair-module injectivity. Extend the composite from $X$ into the zeroth injective of the second resolution. A component $f_n$ taking cycles to cycles makes $d f_n$ zero on $\ker d$. Thus `IsInjective.extend_from_range` extends the resulting map on $\operatorname{im} d$ to $f_{n+1}$ on the next term. Exactness in the source and $d^2=0$ in the target show that this component takes cycles to cycles too. Recursion gives `Comparison.extend` and hence `cochainComparison`.
+
+`Comparison.rightAdjoint` transports a comparison through termwise right adjoints. The components come from `IsRightAdjointValue.lift_intertwiner`. The two sides of the cochain equation agree after composition with the counit, so uniqueness gives the equation. `maps_cycles` and `maps_boundaries` record the two inclusions needed to pass to cohomology, with the zero boundary space treated separately in degree zero.

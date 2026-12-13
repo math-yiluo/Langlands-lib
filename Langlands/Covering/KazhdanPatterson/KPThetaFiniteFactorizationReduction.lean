@@ -31,12 +31,12 @@ variable {G X V : Type*} [Group G] [Group X] [AddCommGroup V] [Module ℂ V]
   (j : G →* X) (W : Submodule ℂ (X → ℂ))
   (hstable : ∀ g : G, ∀ x ∈ W, Whittaker.rightTranslation ℂ X (j g) x ∈ W)
 
-private def translationOn : Representation ℂ G W :=
+def translationOn : Representation ℂ G W :=
   ({ toSubmodule := W
      apply_mem_toSubmodule := hstable } :
     Subrepresentation ((Whittaker.rightTranslation ℂ X).comp j)).toRepresentation
 
-private theorem iSup_range_translationOn
+theorem iSup_range_translationOn
     (ρ : Representation ℂ G V) (π : Representation ℂ G W)
     (hπ : ∀ g x, (π g x : X → ℂ) = Whittaker.rightTranslation ℂ X (j g) (x : X → ℂ))
     (hisotypic : IsRightTranslationIsotypic ρ j W) :
@@ -59,7 +59,7 @@ private theorem iSup_range_translationOn
   obtain ⟨y, hy, heq⟩ := hrange (hisotypic.2 x.property)
   rwa [show y = x from Subtype.ext heq] at hy
 
-private theorem isRightTranslationIsotypic_of_iSup_range
+theorem isRightTranslationIsotypic_of_iSup_range
     (ρ : Representation ℂ G V) (hne : ∃ x ∈ W, x ≠ 0)
     (hspan : ⨆ f : ρ.IntertwiningMap (translationOn j W hstable), LinearMap.range f.toLinearMap = ⊤) :
     IsRightTranslationIsotypic ρ j W := by
@@ -111,7 +111,7 @@ private theorem isRightTranslationIsotypic_comp_equiv
       exact ⟨hW, fun g v => hT (e g) v⟩
   simp only [isRightTranslationIsotypic_iff, heq]
 
-private theorem exists_ne_zero_mem_of_isRightTranslationIsotypic
+theorem exists_ne_zero_mem_of_isRightTranslationIsotypic
     (ρ : Representation ℂ G V) (hiso : IsRightTranslationIsotypic ρ j W) :
     ∃ x ∈ W, x ≠ 0 := by
   obtain ⟨T, hT, hT0⟩ := ((isRightTranslationIsotypic_iff ρ j W).mp hiso).1

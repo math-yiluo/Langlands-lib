@@ -1,0 +1,7 @@
+# Stabilization of the adjacent column integral
+
+`adjacentColumnBox` is the lattice of columns of length $m+1$ whose entries are in the additive lattice indexed by $c+j$, where $c$ is the additive conductor of $\psi$. It is chosen to match the character in `adjacentExchangeColumnIntegral` and the principal level $j>0$.
+
+The cancellation in `adjacentColumnIntegral_stable` follows from valuation arithmetic and translation invariance. Choose $z$ in the lattice of index $c+1$ with $\psi(z)\ne1$. Translation by $Y=-z e_{m+1}$ preserves the box and any additive subgroup containing it. For each column $X$ outside the box choose a coordinate $X_i$ outside the scalar lattice. The quotient $-z/X_i$ belongs to the lattice of index $-j$ by `MirabolicFiniteLength.div_mem_additiveLattice`. Thus the perturbation of the identity by $(-z/X_i)E_{m+1,i}$ lies in the principal congruence subgroup and sends $X$ to $X+Y$. The principal matrix can vary with $X$ while the translating column is fixed.
+
+Consequently a function invariant under this principal level is unchanged by the translation off the box. Its product with the inverse character of the last entry acquires the factor $\psi(z)$. Translation invariance of the measure forces the integral over the difference to vanish. Integrability on the larger subgroup then yields equality of the two integrals. This lemma takes the level invariance and integrability of the column function as hypotheses.

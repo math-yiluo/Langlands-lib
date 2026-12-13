@@ -1,0 +1,3 @@
+# Local twisted conjugacy and the norm quotient
+
+The projection to a completion commutes with the upper group model by `upperGramPoints_map`. Applying `IsTwistedGramCoordinate.map` therefore projects the adelic Gram coordinate to the corresponding local quotient. `resolutionDescent_field` applies at both archimedean and finite places. The equivalence `IsTwistedGramCoordinate.isTwistedConjugate_iff`, transported back along the upper group model, identifies local twisted conjugacy with equality of the projected coordinates. Restricting to places away from the stabilizing place gives `sameAwayFromStabilizer_iff`.

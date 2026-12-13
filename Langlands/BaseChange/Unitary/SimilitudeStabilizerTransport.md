@@ -1,0 +1,3 @@
+# Transport of geometric stabilizer equations
+
+`stabilizer_equations_iff` compares the conjugator equations for scheme points with `HasGeometricGramInvariant`. An elementary transport lemma changes variables through the two group equivalences and replaces membership in the ordinary centralizer by its conjugacy equation. The algebra coordinate maps commute with the unit of restriction of scalars, the cyclic generator and maps on test algebras. Thus they also transport the ordered norm, the two geometric points and the action of the Galois group. The principal rational parameter becomes its diagonal image in the algebra model.

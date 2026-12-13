@@ -1,0 +1,9 @@
+# Counting rational lifts in the twisted fibre
+
+`similitudeTwistedLiftCount` proves `SimilitudeTwistedLiftCount`, the upper counting part of the stable norm analysis in Clozel, *The fundamental lemma for stable base change*, Duke Math. J. **61** (1990), pp. 285–290, (6.6)–(6.19).
+
+For a nonempty adelic fibre, take a rational reference for the ambient norm equation by `exists_twistedGramReference`. Its Gram parameter need not be realized by a rational conjugator. The rational and adelic class coordinates relative to this reference give injections into the corresponding norm quotients, with realization above each adelic point. Define the obstruction by dividing the adelic coordinate by the principal classes.
+
+To see why it takes values in the upper kernel, `fixedOrbitNorm_coordinate` writes the degree power of the coordinate as the cyclic norm of the actual Gram parameter divided by a principal class coming from the reference. The determinant norm of the Gram parameter is a norm from the CM centre by `exists_tensorNorm_eq_of_ordinaryGram` applied over the extended adeles. The two determinant norms commute by `tensorNorm_fixedOrbitNorm`. Thus the cyclic norm of the Gram parameter has trivial obstruction by `normObstructionQuotient_eq_one_of_tensorNorm`. The principal denominator also has trivial obstruction. This proves `upperCocentre_twistedGram` using the degree power formula for the upper cocentre map.
+
+`HasTwistedObstruction` records the class coordinates, their relation to representatives, the resulting obstruction and the count. The class localization fibre is equivalent to the corresponding norm localization fibre, so `SimilitudeClassNormCoordinates.rationalLifts_count` gives the required count. The empty adelic fibre admits the constant identity obstruction and the counting assertion is vacuous there.

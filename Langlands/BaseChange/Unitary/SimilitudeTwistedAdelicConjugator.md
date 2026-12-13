@@ -1,0 +1,7 @@
+# Adelic conjugacy after extension of the ground field
+
+`isConj_extended_of_local` proves the algebra unit conjugacy needed to describe the twisted classes in Clozel, *The fundamental lemma for stable base change*, Duke Math. J. **61** (1990), pp. 285–286, (6.6)–(6.11). Here $L\otimes_k B$ is a division algebra and the original rational similitude has field centralizer. For a unit over $L\otimes_k\mathbb A_k$ the hypothesis is conjugacy to the given rational unit after projection to $L\otimes_k k_v$ at every place of $k$.
+
+First consider a division algebra $A$ over $k$ and a unit with commutative centralizer. The centre $E$ is a number field and $A$ is central simple over $E$. The minimal polynomial over $E$ is irreducible since $A$ has no zero divisors, hence separable in characteristic zero. The change from $\mathbb A_k\otimes_k A$ to $\mathbb A_E\otimes_E A$ respects projection at a place of $E$ over a place of $k$. Applying `adelicRegularUnitConjugacy` with a finite Galois splitting chart over $E$ and transporting back gives a single adelic conjugator.
+
+The equivalence `reorderAlgebra` moves a coefficient ring $R$ to the front of $(L\otimes_k R)\otimes_k B$. It commutes with coefficient changes, so the first argument applies to $A=L\otimes_k B$. To see that the extended centralizer is commutative, reduce to nonzero elements, which are units by the division hypothesis. Then `gramCentralizerUnits` identifies the centralizing units with the units of a commutative algebra.

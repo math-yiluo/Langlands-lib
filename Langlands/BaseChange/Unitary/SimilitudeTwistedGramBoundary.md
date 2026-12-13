@@ -1,0 +1,3 @@
+# Twisted conjugators and the boundary of the Gram comparison
+
+`TwistedGramWitness.hasGramBoundary_iff` compares two witnesses $W,V$ over the ground field after extending coefficients. It applies the conjugator comparison with an extra predicate on $WhV^{-1}$ and the multiplier of $h$. For each Galois element $\rho$, the two witnesses are fixed, so the boundary of the transported unit is $W h \rho(h)^{-1} W^{-1}$. The centralizer inclusion is injective and commutes with coefficient change. Consequently this boundary and the multiplier condition give precisely the pair of equations for the boundary of the cyclic comparison, using the given centralizer lift and multiplier one.

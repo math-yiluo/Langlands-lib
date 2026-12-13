@@ -1,0 +1,5 @@
+# The unitary bound on ordinary coinvariants
+
+For an irreducible admissible unitarizable module over a connected linear real reductive group, take a minimal parabolic and `H` in its closed positive chamber. Every eigenvalue `c` of `H` on the ordinary nilradical quotient satisfies `0 ≤ Re c`. The test uses a nonzero eigenfunctional, with the transpose sign convention `f(H x) = c f(x)`. There is no normalization by the parabolic half sum.
+
+This is the bounded coefficient case of Wallach, *Real Reductive Groups I* (1988), §5.5.2, printed pp. 152–153, using §4.3.5, p. 116, as in §6.8.1, p. 202. A unitary realization gives bounded coefficients, so the upper growth exponent is zero. In §4.3.5 the growth parameter takes the maximum of **negative** real parts on the contragredient quotient. For a unitary module conjugation to the contragredient preserves real parts. Passing to a single chamber direction uses the commuting split actions on a finite dimensional quotient. Split central directions can be separated off since they act by imaginary scalars. The statement includes the boundary rays and asserts only the weak bound at zero.

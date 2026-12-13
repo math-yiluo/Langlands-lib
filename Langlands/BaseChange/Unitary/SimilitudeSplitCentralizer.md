@@ -1,0 +1,3 @@
+# The multiplier on a split quadratic centralizer
+
+Suppose the centralizer algebra $P$ of the underlying unit has fixed field $K$ and the involution gives the quadratic norm on $P$. A map $P\to K\otimes_k F$ over $K$ supplies a splitting over every $F$-algebra $R$. Apply `splitNormSection` to $1\otimes x$ for $x\in R^\times$. The Gram formula for the centralizer shows that the resulting unit paired with $x$ is a similitude. The inclusion of the centralizer gives commutation with the original element, and naturality of the splitting and of this inclusion proves compatibility with coefficient change. This constructs a section of the multiplier on the centralizer for use in the ellipticity argument.

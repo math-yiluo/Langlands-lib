@@ -1,0 +1,5 @@
+# Spherical eigenvalues for the similitude group
+
+`PrincipalSeriesSatake C` states the scalar action of a hyperspecial bi-invariant test function on the hyperspecial fixed vectors of each normalized unramified principal series of the similitude model $C$, assuming that $2$ is a unit in the multiplier ring. The scalar is `C.satakeTransform` evaluated at the inducing character. The Haar measures on the group, the diagonal torus and the radical give their corresponding compact open levels volume one.
+
+This is the principal series calculation underlying the passage from character coefficients to Satake values in Labesse (1990), Proposition 9, pp. 527–528. In Iwasawa coordinates $g=tuk$ with torus element $t$, radical element $u$ and compact element $k$, evaluation of a fixed vector gives $\delta_B^{1/2}(t)\chi(t)$ times its value at one. Thus evaluating the integrated action at one yields the normalized Satake integral. The statement concerns the full principal series and makes no irreducibility assumption.

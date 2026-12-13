@@ -1,0 +1,7 @@
+# Descent for the dual words of standard products
+
+`WordPermLT` restricts strict lexicographic comparison to words with the same multiset of letters. Every nonempty set has a minimal element for this relation. Pick any member and minimize in the finite set of its permutations that also belong to the given set. By transitivity of permutation, every potential predecessor is covered by this minimization.
+
+`KPMultisegmentOrdering.DualWordLT` pulls this relation back along concatenation of the head words of the contragredient multisegment. Letters are weak cuspidal classes with the reverse of the order used to compare segment members. This gives a well-founded relation even when the underlying alphabet has descending chains.
+
+The comparison theorem uses the sorted dual products of `KPMultisegmentCosocleUniqueness` and the asymmetric Jacquet comparison of `KPHeadWordSubquotient`. For a common irreducible embedded in the first dual product and occurring as a subquotient of the second, the first word interleaves the second family of words and hence permutes their concatenation. Segment words increase internally for the reversed order, and sorting makes the concatenation lexicographically maximal among interleavings. Strict inequality yields descent. In the case of equality the sorted nonempty increasing runs recover the segment words, which recover the weak segment labels and thus the original weak multisegment.
