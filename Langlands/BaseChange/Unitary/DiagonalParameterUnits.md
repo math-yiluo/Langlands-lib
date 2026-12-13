@@ -1,0 +1,5 @@
+# Independent units for diagonal similitudes
+
+`entries` and `tuples` read diagonal entries with the matrix index first. `relation_iff` then identifies the similitude equation with the reversed diagonal relation for units of the coefficient product. With an injective scalar map and scalar norms, `unitsEquiv` is the multiplicative equivalence obtained by retaining the first member of each reversal orbit and the free multiplier when there is no middle entry. Injectivity and surjectivity follow from `DiagonalParameter.injective` and `DiagonalParameter.lift`.
+
+`testEquiv` applies this computation over the global sections of an arbitrary test scheme. The coefficient bases and a nontrivial coefficient factor give scalar injectivity after base change. Scalar trace and scalar norm give the required norm identity after tensoring. `testEquiv_entry` and `testEquiv_scalar` prove compatibility with restriction of test points, using the pure tensor formula for the matrix coordinates and the naturality of the multiplier.

@@ -3,6 +3,10 @@
 `Langlands.KazhdanPatterson.kpCuspidalGlobalCorrespondence_of_inputs`
 proves `KPCuspidalGlobalCorrespondenceReductionStatement`. It assumes the
 local existence and global trace statements in that implication.
+It applies `kpCuspidalGlobalCorrespondence_of_restricted_local`, which
+only requires local existence under Mezo's Assumption 1 for cuspidal
+realizations trivial on the split centre. The unrestricted local premise
+implies this restricted one by ignoring those two hypotheses.
 
 ## Topologies and local lifts
 
@@ -15,8 +19,8 @@ local homeomorphism property of the projection. The proof uses
 data and composes the two homeomorphisms.
 
 Fix a finite set `V` containing the exceptional set in the trace statement.
-For each place in `V` apply `KPMeticLocalComponentLiftStatement` using the
-transported data. The character relation supplies irreducibility and
+For each place in `V` apply the restricted local premise using the
+transported data and the two hypotheses from the global statement. The character relation supplies irreducibility and
 admissibility. Apply `KPCuspidalLiftedTraceIdentityStatement` with these
 lifts and Haar measures on the local covers.
 

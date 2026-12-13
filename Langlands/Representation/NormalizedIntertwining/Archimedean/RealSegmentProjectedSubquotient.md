@@ -1,0 +1,7 @@
+# Subquotients of a translated segment pair
+
+This algebraic consequence of the central projection explains how to pass from the two occurrences in (12) of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 630, to an isomorphism when the translated summand is irreducible. The result assumes those occurrences and irreducibility.
+
+Let $A$ be an irreducible pair module realized in $H$ by `RealSegmentCentralProjection` for the character $\chi$. Here `RealSegmentCharacterSubquotient` means a nonzero pair module $Y$ with actual infinitesimal character $\chi$ and a diagram $H\leftarrow W\to Y$ of pair maps with the first injective and the second surjective. Then `realSegmentProjectedSubquotient` gives an isomorphism $A\to Y$. Applying this twice and inverting the first map gives `realSegmentProjectedSubquotientSwap`, a bijective intertwiner between any two such subquotients.
+
+Write $i,q$ for the two maps from $W$, and $a,b$ for the inclusion and projection of $A$ in $H$. Put $p=bi$. If $p(w)=0$, then $ab$ kills $i(w)$. Since $ab$ acts by a central element $z$ with $\chi(z)=1$, injectivity of $i$ gives $zw=0$, so $q(w)=q(zw)=0$. Thus $\ker p\subseteq\ker q$. As $q$ is nonzero, the stable image of $p$ is nonzero and hence all of $A$. A linear section of $p$ gives a map $T:A\to Y$ satisfying $Tp=q$. This identity implies equivariance and surjectivity. Its kernel is stable and proper, so irreducibility makes it zero.

@@ -1,0 +1,7 @@
+# Scalar orbits of regular elliptic powers
+
+This gives the multiplicity calculation needed when summing over rational scalars in the geometric comparison. Write $A$ for the subgroup of $K^\times$ defined by `kpTraceCentralScalars`. The map `kpTraceClassPower` raises conjugacy classes to powers. `kpTraceScalarOrbit` uses translations by $A$, and `kpTraceLinearOrbit` uses translations by all of $K^\times$.
+
+Suppose $K$ has characteristic zero and contains a primitive $n$th root of unity, with $n>0$. Let $x^n$ be regular elliptic. If $a\in A$ and $a x^n$ is conjugate to $y^n$, then there is a unique $u\in K^\times$ with $u^n=a$ and $ux$ conjugate to $y$. Indeed `traceDeterminantScalar_mk` and invariance of the determinant under conjugation give $a=v^n$. Now $(vx)^n$ is regular elliptic. The equivalence `ellipticPowerClassEquiv` selects a unique $n$th root of unity $z$ with $zvx$ conjugate to $y$. Taking $u=zv$ gives `kpTrace_unique_scalar_lift`.
+
+Consequently the inverse image of the scalar orbit of $x^n$ under the power map is the linear orbit of $x$. Applying uniqueness with $y=x$ shows that raising scalars to the $n$th power induces a bijection of the two stabilizers, giving `kpTrace_stabilizer_card`. For positive rank $r$ the linear stabilizer embeds in the $r$th roots of unity by the determinant identity and contains the identity. Its natural cardinality is therefore positive.

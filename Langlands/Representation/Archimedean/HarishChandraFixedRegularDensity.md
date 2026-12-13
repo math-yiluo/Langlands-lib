@@ -1,0 +1,9 @@
+# Extension in a fixed Lie algebra with its inherited norm
+
+For an element $a$ whose adjoint difference has complementary range and kernel, let $F$ be the fixed Lie algebra. The slice uses its norm as a subspace of the model vector space. `HasBoundedFixedSliceNormalization` requires $|v(y)|\sqrt{D_F(y)}$ to be locally bounded throughout the given open set when $y$ ranges over regular points, with $D_F$ the absolute adjoint discriminant of $F$.
+
+Assume the group is of Harish-Chandra class with boundaryless model and the slice distribution satisfies the invariant constant quadratic eigen-equation. If a measurable function vanishes outside the regular locus, has the stated bound and represents the distribution on tests supported in the regular locus, `fixedSliceDensity` gives local integrability and the integral formula for all tests on the domain.
+
+The proof uses the fixed form and the change of norm from `HarishChandraFixedEigenUniqueness`. The fixed algebra has central radical, and its restricted form is invariant, symmetric and nondegenerate. The identity between the basis norm and the inherited norm intertwines the adjoint divergence tests and the quadratic test operator. Push the given additive Haar measure to the basis norm and transport the regular test formula using the integral of a mapped measure. Apply `isLocallyIntegrableRealTestDensity_of_quadraticEigen` in that norm. The measurable embedding formula for integrability at a filter and surjectivity of the test equivalence give both conclusions back in the original norm.
+
+`fixedSliceDensityNear` only needs a bound near zero and agreement on regular tests supported in a neighborhood of zero. Restricting to a smaller open neighborhood inside both regions preserves the eigen-equation and gives the local density conclusion there.

@@ -1,8 +1,11 @@
 # Matrix coefficient polynomials and the infinitesimal action
 
-`HilbertCoefficientFamily` packages a choice of full expansions of the
-matrix coefficients of smooth $K$-finite vectors, with finite leading sets
-and the growth and integrability criteria. Its lemmas provide the analytic
+`HilbertCoefficientFamily` packages chamber expansions of the matrix
+coefficients of smooth $K$-finite vectors, with finite leading sets and
+the growth criterion. It carries an integrability condition `C` on each
+expansion and coefficient. The default is `IntegrabilityCriterion`.
+For square integrability one can use just the sufficient condition at
+$p=2$. The polynomial comparison works for any `C` and provides the analytic
 part of the comparison in Borel–Wallach (2000), IV.2.5, pp. 79–80, and
 IV.3.2, p. 81.
 

@@ -1,0 +1,7 @@
+# Pulling back representations and transporting the Casimir
+
+`SmoothKAutomorphism.pullRepresentation` composes the representation action with a smooth automorphism preserving the maximal compact subgroup. On finite-dimensional representations the action of a transported distribution equals the original distribution action in the pulled back representation. Indeed the pullback of a test equal to a coefficient near the compact subgroup agrees there with the new coefficient, and the identity is fixed. For an involution, `integral_comp_symm_mul` also changes variables in test pairings, using the modulus formula of `InvolutiveHaarCharacter`.
+
+The transport rule for generators from `KFiniteDensityOperatorCalculus` sends each summand of the test Casimir to the corresponding summand formed using the differential of the automorphism. Preservation of the form implies injectivity by expansion in the adapted basis. Finite dimensionality gives an inverse, so tensor invariance in `CasimirTensorInvariance` identifies the two sums.
+
+Finally, `finiteDistributionAction_casimir` identifies the operator recovered from test pairings with the enveloping action on Harish-Chandra vectors. The local derivative formula of `CasimirCoefficientCutoff` at the identity proves this after applying every functional. Thus a scalar Casimir on the Harish-Chandra space remains scalar with the same eigenvalue after pullback whenever transport fixes the test Casimir.

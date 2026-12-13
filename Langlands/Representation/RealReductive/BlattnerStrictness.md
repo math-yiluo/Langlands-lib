@@ -1,0 +1,7 @@
+# Strictness by dominant translation
+
+The construction first uses the parameter chamber and the dominance theorem for the lowest compact type. Adding the integral half-sum to the shifted parameter gives an analytically integral regular weight λ. The fundamental series supplies the module and its central character. Osborne finite generation gives a finite-dimensional minimal coinvariant quotient, as required for Jacquet weight translation.
+
+Fix a nonzero closed-chamber element and an exponent of that quotient. Write its real value as the parabolic half-sum evaluated there plus `Im λ(T)` using the Jacquet weight premise. Suppose `Im λ(T) ≤ 0`. Choose a root α with negative imaginary value there and take a large natural multiple of α to outweigh the parabolic half-sum. Adding a sufficiently large natural multiple of λ makes the shift dominant, since there are finitely many positive roots and each pairs strictly positively with λ. This addition cannot increase the value at T. Both summands are analytically integral.
+
+The translated module supplied by the fundamental series now has a Jacquet eigenfunctional of strictly negative real weight. The filtration bound excludes this because the translation is irreducible, admissible and unitarizable. This gives strictness even on walls. The argument adapts Wallach, *Real Reductive Groups I* (1988), §§6.8.1–2, printed pp. 202–203, using translations in the chosen root direction.

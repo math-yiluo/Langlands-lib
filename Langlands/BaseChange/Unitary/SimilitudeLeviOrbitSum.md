@@ -1,0 +1,5 @@
+# Realizations of Levi orbital sums
+
+`RealizesOrbitalSum` asserts the existence of representatives and compatible measures giving a specified sum, with integrability and a normalization predicate at the representatives. `RealizesOrbitalSum.project` applies the Library's product projection result when the leading slices have a common value and the centralizer normalizations split. `RealizesOrbitalSum.empty` handles an empty fibre and a zero test on the last group. Both conclusions use `HasOrbitalSum`, which gives an equality for all normalized measure families with the chosen projected representatives.
+
+`OrdinaryLeviSum` and `TwistedLeviSum` specialize the realization predicate using transport of the reference measure in the ambient group. For the representative and measure identifications in regular Levi matching, the specializations follow by composing the two subgroup inclusions and applying the ambient transport identities. The continuity of `leviAction` follows by restricting the upper action.

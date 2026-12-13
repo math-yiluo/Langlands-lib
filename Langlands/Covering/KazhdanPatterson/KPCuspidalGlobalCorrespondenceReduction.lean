@@ -159,12 +159,43 @@ private theorem eq_of_single_span {H E ι : Type} [Monoid H] [NormedAddCommGroup
 open MeasureTheory.Measure
 
 set_option maxHeartbeats 3000000 in
-/-- Deduce the correspondence by applying product character separation on every sufficiently
-large finite set of places. -/
-theorem kpCuspidalGlobalCorrespondence_of_inputs :
-    KPCuspidalGlobalCorrespondenceReductionStatement := by
+/-- The trace argument uses local lifting only under Assumption 1 and triviality on the
+split centre of the given cuspidal representation. -/
+theorem kpCuspidalGlobalCorrespondence_of_restricted_local
+    (hlocal :
+      ∀ (K : Type) [Field K] [NumberField K] [CompactSpace (AdeleQuotient K)] (n : ℕ) [NeZero n]
+        (hζ : (primitiveRoots n K).Nonempty) (r' : ℕ), 0 < r' →
+      ∀ (c : ℤ), KPMezoAssumptionOne n (r' + 1) c →
+      ∀ (hc : ∀ v : KTheory.NumberFieldPlace K,
+          (typeASteinbergProjection (r' + 1) (placeCompletion K v)).ker ≤
+            Subgroup.center (TypeASteinbergGroup (r' + 1) (placeCompletion K v)))
+        (ρ : ∀ v : KTheory.NumberFieldPlace K,
+          (typeASteinbergProjection (r' + 1) (placeCompletion K v)).ker →* rootsOfUnity n K)
+        (_hcoeff : ∀ v : KTheory.NumberFieldPlace K, ∀ (α : TypeARoot (r' + 1 + 1))
+          (a b : (placeCompletion K v)ˣ),
+          ρ v (typeASteinbergDefect α a b) =
+            (WeilHilbertSymbol.kpNumberFieldPlacePairing hζ v a b)⁻¹)
+        (v : HeightOneSpectrum (𝓞 K)) (ε : rootsOfUnity n K →* ℂˣ) (hε : Function.Injective ε)
+        (ev : FiniteCompletion K v ≃+* (HeightOneSpectrum.adicAbv K v).Completion),
+        Continuous ev → Continuous ev.symm →
+        (∀ x : K, ev (algebraMap K (FiniteCompletion K v) x) =
+          algebraMap K (HeightOneSpectrum.adicAbv K v).Completion x) →
+      ∀ S : CuspidalOperatorRealization K r', CuspidalPairPoles.IsTrivialOnSplitCentre S →
+        IsKPMeticLocalComponent n S v ev →
+      ∀ D : LocalSplitData (projection (kpFinitePlaceTwistedCocycle hζ v c hc ρ)),
+      ∃ (W : Type) (_ : AddCommGroup W) (_ : Module ℂ W)
+        (τ : Representation ℂ (GeneralLinear (r' + 1) (HeightOneSpectrum.adicAbv K v).Completion) W)
+        (Wt : Type) (_ : AddCommGroup Wt) (_ : Module ℂ Wt)
+        (τt : Representation ℂ (kpFinitePlaceTwistedCocycle hζ v c hc ρ).Extension Wt),
+        IsCuspidalRealizationLocalComponent S v
+          (MonoidHom.comp τ (Matrix.GeneralLinearGroup.map ev.toRingHom)) ∧
+        IsKPCharacterLift (kpFinitePlace_natCast_ne_zero v)
+          (WeilHilbertSymbol.kpFinitePlaceLocalCocycle hζ v 0 hc ρ)
+          (WeilHilbertSymbol.kpFinitePlaceHilbertPairing hζ v) c D
+          (kpFinitePlaceCoefficientCharacter hζ v ε hε) τt τ)
+    (htrace : KPCuspidalLiftedTraceIdentityStatement) : KPCuspidalGlobalCorrespondenceStatement := by
   classical
-  intro hlocal htrace K _ _ _ n _ hζ r' hr c hA hc ρ J hJ s hs hcoeff hTor _ _ hopen hloc
+  intro K _ _ _ n _ hζ r' hr c hA hc ρ J hJ s hs hcoeff hTor _ _ hopen hloc
     ε hε e he heK ν hν hne hfin S hS hsph hmetic
   obtain ⟨V₀, hV₀⟩ := htrace K n hζ r' hr c hA hc ρ J hJ s hs hcoeff hTor hopen hloc
     ε hε e he heK ν hν hne hfin S hS hsph hmetic
@@ -180,8 +211,8 @@ theorem kpCuspidalGlobalCorrespondence_of_inputs :
   let G := fun v : V => (kpFinitePlaceTwistedCocycle hζ v.1 c hc ρ).Extension
   choose D hD using fun v : V => twistedSplit hζ c hc ρ hJ s hs v.1 (hloc (.inl v.1))
   choose W gW mW τ Wt gWt mWt τt hτ ht using fun v : V =>
-    hlocal K n hζ r' hr c hc ρ hcoeff v.1 ε hε (e v.1) (he v.1).1 (he v.1).2 (heK v.1)
-      S (hmetic v.1) (D v)
+    hlocal K n hζ r' hr c hA hc ρ hcoeff v.1 ε hε (e v.1) (he v.1).1 (he v.1).2 (heK v.1)
+      S hS (hmetic v.1) (D v)
   let : ∀ v, TopologicalSpace (G v) := fun v => (D v).topology
   have : ∀ v, IsTopologicalGroup (G v) := fun v => (D v).isTopologicalGroup
   have : ∀ v, T2Space (G v) := fun v => (D v).t2Space
@@ -206,5 +237,14 @@ theorem kpCuspidalGlobalCorrespondence_of_inputs :
     exact ⟨Wt v, W v, gWt v, mWt v, gW v, mW v, τt v, τ v,
       isotypic_equiv ν hν E ((hX i).2.2 v).1, hτ v, D v, hD v, ht v⟩
   · exact (hX i).2.1 w hw
+
+/-- Deduce the correspondence by applying product character separation on every sufficiently
+large finite set of places. -/
+theorem kpCuspidalGlobalCorrespondence_of_inputs :
+    KPCuspidalGlobalCorrespondenceReductionStatement := by
+  intro hlocal htrace
+  refine kpCuspidalGlobalCorrespondence_of_restricted_local ?_ htrace
+  intro K _ _ _ n _ hζ r' hr c _ hc ρ hcoeff v ε hε ev he he' heK S _
+  exact hlocal K n hζ r' hr c hc ρ hcoeff v ε hε ev he he' heK S
 
 end Langlands.KazhdanPatterson

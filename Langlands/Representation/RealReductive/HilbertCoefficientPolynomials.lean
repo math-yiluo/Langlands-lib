@@ -18,20 +18,24 @@ variable {𝔸 : Type u} [Ring 𝔸] [Algebra ℝ 𝔸] [FiniteDimensional ℝ �
   {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   {R : RealReductiveGroup 𝔸 G}
 
-/-- A choice of chamber expansions for the smooth compact-finite matrix coefficients. -/
-structure HilbertCoefficientFamily (P : ParabolicPair R) (π : HilbertRepresentation.{v, w} G) where
+/-- A choice of chamber expansions for the smooth compact-finite matrix coefficients.
+The comparison lemmas work with any integrability condition on the expansions. -/
+structure HilbertCoefficientFamily (P : ParabolicPair R) (π : HilbertRepresentation.{v, w} G)
+    (C : CoefficientExpansion P (R.maximalCompact × R.maximalCompact) → (G → ℂ) → Prop :=
+      CoefficientExpansion.IntegrabilityCriterion) where
   expansion : harishChandraSpace R π.toFrechet → harishChandraSpace R π.toFrechet →
     CoefficientExpansion P (R.maximalCompact × R.maximalCompact)
   chamber : ∀ x y, (expansion x y).IsChamberExpansion (coefficient π x y)
   finite : ∀ x y, (expansion x y).HasFiniteLeadingExponents
   growth : ∀ x y, (expansion x y).GrowthCriterion (coefficient π x y)
-  integrability : ∀ x y, (expansion x y).IntegrabilityCriterion (coefficient π x y)
+  integrability : ∀ x y, C (expansion x y) (coefficient π x y)
 
 namespace HilbertCoefficientFamily
 variable {P : ParabolicPair R} {π : HilbertRepresentation.{v, w} G}
   {ρ : Representation ℂ R.maximalCompact (harishChandraSpace R π.toFrechet)}
   {dπ : R.complexLieAlgebra →ₗ⁅ℂ⁆ Module.End ℂ (harishChandraSpace R π.toFrechet)}
-  (F : HilbertCoefficientFamily P π)
+  {C : CoefficientExpansion P (R.maximalCompact × R.maximalCompact) → (G → ℂ) → Prop}
+  (F : HilbertCoefficientFamily P π C)
 
 local notation "V" => harishChandraSpace R π.toFrechet
 local notation "Pol" => MvPolynomial (Fin (Module.finrank ℝ P.splitPart)) ℂ

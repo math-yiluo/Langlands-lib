@@ -10,7 +10,8 @@ product and to test ordinary coinvariants for the original parabolic.
 For an admissible Hilbert realization with unitary compact action,
 `exists_family` uses admissibility to obtain finiteness under the enveloping
 center. Compact unitarity gives bifiniteness for smooth compact-finite
-vectors. The assumed coefficient asymptotics thus apply to every such pair.
+vectors. Together with continuity, these properties allow the given
+chamber expansion theorem to be applied to every such pair.
 
 `HilbertCoefficientFamily.dominated_by_splitCoinvariantExponent` takes an
 exponent of one expansion and uses `exists_maximal_polynomial` to bound its
@@ -25,10 +26,14 @@ $\partial_H+(\mu+\rho)(H)$. Extracting a top-degree coefficient on the
 finite-dimensional ordinary coinvariants gives the normalized character
 $\mu$ by `mem_splitCoinvariantExponents_of_polynomial`.
 
-`memLp_coefficient_of_strict_exponents` applies the integrability criterion
-at $p=2$, as in IV.1.7, p. 77. A chamber vector $H$ detected by a root is
+`memLp_coefficient_of_chamber_bound` uses the sufficient condition
+for square integrability, as in IV.1.7, p. 77. A chamber vector $H$ detected by a root is
 nonzero. Strict positivity at $-H$ in the original chamber implies
 $\operatorname{Re}\mu(H)<0$, so the dominated exponent also satisfies the
-required strict inequality. The split component is trivial because the
+required strict inequality.
+
+`memLp_coefficient_of_strict_exponents` derives this sufficient condition
+from the full asymptotics hypothesis by specializing the integrability
+criterion to $p=2$. The split component is trivial because the
 zero group is the whole group, giving the unitary central transformation
 law with character $1$.

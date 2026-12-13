@@ -1,0 +1,5 @@
+# Pullback of a local stable sum
+
+Let $e:X\simeq Y$ be a topological group isomorphism intertwining the two twists. If a subset of $X$ is the preimage of a fibre in $Y$, `SimilitudeFibreRepresentatives.pullback` turns a list of representatives for that fibre into `ConjugacyRepresentatives` on the subset. The list retains its index set. Transport of the conjugator by $e$ or its inverse proves coverage and distinctness.
+
+Suppose $Y$ is locally compact and Hausdorff. Assume that the ambient measure and all centralizer measures push forward under the comparison to the given local measures, and that the twist on $Y$ is continuous. By `isCompatible_map_twistedOrbit` the pushforward quotient measure satisfies the quotient integral formula. The twisted centralizer is closed, so `IsCompatible.unique` identifies this measure with the prescribed one. The orbital change of variables from `TwistedOrbitalEquiv` now gives `value_map` for complex functions. Summing this identity gives `sum_eq_pullback` with every sign equal to one. The equality uses the integral as defined and does not assert integrability for arbitrary functions.

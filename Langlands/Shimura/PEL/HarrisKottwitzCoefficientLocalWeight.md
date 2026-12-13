@@ -1,0 +1,9 @@
+# Unramified Harris coefficient sections at a local point
+
+`HasGenericPointWeilWeight` requires each complex eigenvalue of generic Frobenius pullback on the coefficient limit at a specified embedding to have weight $w$ for the residue cardinality raised to the Frobenius exponent.
+
+`cmHarrisCoefficientPoint_hasWeilEigenvalues_of_unramified` treats a geometric point over the algebraic closure of a completion, fixed by the $j$th power of geometric Frobenius for $j>0$. Assume the coefficient prime is invertible in the residue field and local inertia fixes the point and acts trivially on the coefficient section diagram. If the rational scalar weight of the representation is $w$, the eigenvalues on the coefficient space after extension to $\mathbb C$ are Weil numbers of weight $w$ for $Q=q^j$, where $q$ is the residue cardinality.
+
+Pass to the connected component through the point. Its structure map is locally of finite type by smoothness of the level scheme and openness of the component. The component point is over the given field map, so `hasLocalSemistablePoint` applies to the abelian scheme of the framed representative. The local semistable filtration gives an inertia element. The unramified hypothesis gives its fixed point identity and trivial action on coefficient sections. Both this identity and the Frobenius fixed point identity pass to the component.
+
+On the inverse loops the residue actions have exponents $Q$ and $1$, respectively. Invertibility of the coefficient prime in the closure integers transfers those exponents to the Tate twist. Finally `HasUniformTateFiltration.filteredComparison` takes the first power in the semiabelian weight assertion for each embedding. With the two exponents and the trivial coefficient action this gives all hypotheses of `cmHarrisCoefficientPoint_hasWeilEigenvalues_of_filtered`.
