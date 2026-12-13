@@ -1,0 +1,9 @@
+# Proof of regularity and ellipticity for U(n−1,1)
+
+`Langlands.RealReductive.Bridge.clozelNoncompactRegularity` proves `ClozelNoncompactRegularityStatement`. The proof uses the connectedness of the zero group for `n ≥ 1` and its equality with U(n−1,1).
+
+For regularity, pass to the zero reductive group and compare the multiplicity of `1` for the real adjoint action with the multiplicity of `0` for the commutator on complex matrices. Complexification preserves the multiplicity, and `clozelMatrixLieEquiv` intertwines the complexified action with conjugation by the matrix. Conjugation minus the identity and the commutator have the same generalized kernel by `maxGenEigenspace_conj_one_eq`. Separable characteristic polynomial gives distinct roots, so `natTrailingDegree_charpoly_adjointEndomorphism_of_nodup` gives multiplicity `n`. This is the Lie algebra rank and hence the minimum possible multiplicity. Connectedness now allows `isRegular_of_rootMultiplicity_le` to identify a nonzero Weyl discriminant.
+
+For a compact centralizer and an eigenvector `v` of `γ`, maximize `‖x v‖` there. The maximum is positive since the identity belongs to the centralizer. Right multiplication by `γ` permutes the centralizer and scales the norms by the absolute value of the eigenvalue. Evaluating at a maximizer and at its right translate by `γ⁻¹` gives the two inequalities against `1`. Conversely, regularity of the matrix and unit absolute values give a conjugate torus point with nonzero Vandermonde. Its centralizer is the continuous image of a product of circles by `mem_pointCentralizer_torusPoint_iff`, and conjugating back preserves compactness.
+
+This comparison concerns the orbital integrals in Clozel (1991), §3.4, printed p. 118, (3.19) and Corollary 3.11. The paired statement records the source.

@@ -1,0 +1,9 @@
+# Finite components under restriction to the rational places
+
+Let $q$ be a rational finite place, $v$ a place of the real subfield $E$ above $q$, and $w$ a place of the CM field $F$ above $v$. `finiteDivisionFactors` identifies the units of $E_v\otimes_E A$ with the product of the division group points over the $F_w$ for $w\mid v$. The theorem `finiteDivisionFactors_atPlace` gives the component of an arbitrary adelic division point $x$. Applying `divisionRationalAdelicEquiv`, taking the $q$-component, then the $v$-factor via `placeFactorsEquiv` and the $w$-factor via `finiteDivisionFactors` gives $x_w$.
+
+For functions $\varphi_w$ on the finite local groups, `finiteDivisionProduct` multiplies their values over $w\mid v$. Its value on the $v$-factor just described is $\prod_{w\mid v}\varphi_w(x_w)$. At a split place the product is the pair of evaluations in `splitFactorContinuousEquiv` coordinates. At a nonsplit place `nonsplitDivisionFactor` gives the unique local coordinate and the product reduces to a single evaluation. These formulas require no support or smoothness assumptions on the functions.
+
+## Origin and proof
+
+The construction composes `PlaceTensor.placeUnitsContinuousEquiv` with the inverse affine charts for the division group. The compatibility of `PlaceTensor.placeTensorEquiv` with adelic scalar extension follows by tensor induction. For a pure tensor, the completion map defining the adele inclusion at the upper place acts on the first factor and the second factor is unchanged. Apply this twice, first to `rationalTensorAdelesEquiv` using `divisionRationalAdelicUnits_rcoord`, then to `divisionTensorAdelesEquiv` using `divisionAdelicTensorUnitsEquiv_atPlace_val`. Injectivity of the affine chart gives equality of group points. The two product formulas use `splitPlaceConjugatePair` and `eq_placeAbove_of_nonsplit` to enumerate the fibre.

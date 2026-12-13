@@ -1,0 +1,5 @@
+# The rank-two Whittaker residue from global continuation and local factorization
+
+`KPRankTwoWhittakerResidueLocalFactorizationReduction` gives a sufficient set of hypotheses for Theorem II.3.1 of Kazhdan and Patterson, *Metaplectic forms*, pp. 130–131. It uses compact-finite Eisenstein continuation, continuation and residue of the global Whittaker coefficient, the exceptional residue theorem and local factorization of the residue at finite places.
+
+`kpRankTwoWhittakerResidue_of_localFactorization` first applies the compact-finite deduction of Corollary II.2.4 from Theorem II.2.3 in `KPFiniteWhittakerContinuationKFiniteFromGlobal`. This gives the finite Whittaker continuation needed by `kpRankTwoWhittakerResidue_of_component_or_factorization`. The proof uses the local factorization alternative of that lemma. The rank-two residue formula singles out a section whose residue form either vanishes, giving equivariance immediately, or supplies the nonzero vector needed to deduce finite-place isotypy from local factorization. This case split avoids a separate hypothesis that the exceptional representation is nonzero.

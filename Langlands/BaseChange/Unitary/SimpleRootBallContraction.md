@@ -1,0 +1,7 @@
+# Evaluation of contracting orbits at a uniformizer
+
+The two-step translation in W. Casselman, *The unramified principal series of p-adic groups I. The spherical function*, Compositio Math. 40 (1980), §1, p. 390, (10), requires control of integral points in both directions. The first odd shell in §3, p. 399, also calls for a single scaling in the indexed root. We derive these properties directly from integral orbit extensions.
+
+For an orbit extending to the affine line with value one at zero, `orbit_value` evaluates the extension at an integral coordinate lifting the uniformizer $\pi$. Its reduction is the value at zero. On the generic fibre the same evaluation agrees with conjugation whenever the given torus parameter realizes the orbit at $\pi$. The comparison uses the base change equivalence for points and holds after further change of the test scheme.
+
+For `integralScaling`, an integral point on the generic root ray lifts to the integral root subgroup. Its defining orbit gives the required scaling into `levelOne`. For `contract`, the integral dynamic unipotent subgroup supplies the orbit of the lifted cocharacter $\nu$. Thus conjugation $C$ by $\nu(\pi)$ sends integral points of the intertwining radical into `levelOne`. Applying the argument to $-\nu$ shows that inverse conjugation preserves integral opposite points. Finally, powers of $\pi$ tend to zero. Continuity of the extended orbit gives convergence of $C^l x$ to the identity, hence eventual entry into the open hyperspecial subgroup.

@@ -1,0 +1,9 @@
+# Replacing the first Whittaker functional in adjacent ranks
+
+For the pair of ranks $r=m+1$ and $r+1$, assume the first representation is irreducible supercuspidal, both representations are smooth, and the first Whittaker functional and invariant positive form satisfy `IsStandardKirillovPairingNormalized`. The quotient measure is positive on nonempty open sets and finite on compact sets.
+
+`IsAdjacentKirillovTest` records two properties at level $j$. The first source vector is fixed by the rank $r$ principal subgroup. The test vector in that same representation has Whittaker coefficient on the upper-left copy of $G_m$ equal to the inverse orbit mass on the smaller principal subgroup and zero outside its unipotent saturation.
+
+Given a source section, its weak intertwining integral and a Levi-stabilized swapped Jacquet value $y$, `exists_adjacentKirillovReplacement` gives such a test $t$ at every sufficiently deep level. In the swapped integral the smooth functional $b(t,\cdot)$ in the first factor then gives $y$ on a cofinal family of product truncations. The second functional is arbitrary. The test is chosen before the column lattice, which can contain any prescribed compact set. The square lattice can then contain any further prescribed compact set.
+
+The proof uses `exists_adjacentExchangeTruncations` with the stabilizing Levi group. It applies `exists_adjacentSourceBlockFixed` to the Weyl translate of the section, so the inverse translation in `adjacentSwappedTruncation_replaceFunctional` recovers the original section. The image of the smaller level subgroup under `standardKirillovInclusion` preserves the truncation and the last row, and its determinant has norm one. The agreement on its fixed vectors follows from `exists_standardKirillovTest`. This derives the replacement on the actual weak integral without a stabilization hypothesis on the new functional.

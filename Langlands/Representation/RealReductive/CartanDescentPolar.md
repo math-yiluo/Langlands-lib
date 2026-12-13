@@ -1,0 +1,7 @@
+# Normality and the polar factors of a Cartan centralizer
+
+This is the polar decomposition step in descent to the connected centralizer. Write $a$ for the image of the Cartan element $s$ in the ambient algebra. By `CartanSubgroupPolar` the logarithm of $a^\dagger a$ belongs to the Cartan Lie algebra. Thus $a$ commutes with the logarithm and with its exponential. Cancelling $a$ on the right shows that $a$ is normal.
+
+For $x$ commuting with $a$, the commutator $z=[a^\dagger,x]$ also commutes with $a$. The adjoint identities for the positive trace form give $\langle z,z\rangle=\langle x,[a,z]\rangle=0$. Hence $x^\dagger$ commutes with $a$. Apply this to the nilpotent part $n$ in the additive Jordan decomposition from `SemisimpleElementCentralizer`. Its adjoint commutes with $a$, hence with every polynomial in $a$, including $n$. Thus $n^\dagger n$ is nilpotent and the trace of left multiplication by it vanishes. Positivity gives $n=0$, so left multiplication by $a$ is semisimple.
+
+The connected centralizer is closed by closedness of the centralizer and of its identity component. For an element $z$ of the full centralizer, write $z^{-1}=k\exp X$ by `CartanDecompositionProof`. Both $z^{-1}$ and its adjoint commute with $a$, so the logarithm of their Gram product commutes with $a$. This gives a path $\exp(tX)$ in the centralizer from the identity to $\exp X$. Consequently $zk$ belongs to the connected centralizer, and $k^{-1}$ is the required compact representative.

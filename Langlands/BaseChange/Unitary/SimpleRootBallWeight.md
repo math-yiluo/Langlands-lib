@@ -1,0 +1,7 @@
+# The common positive weight sum in a simple reflection
+
+This computes the character that occurs in the intersection determinant formula of `Langlands.GroupScheme.Dynamic.CommonTorusIntersectionDeterminants` for the two directions of `SimpleRootBallRay`. It supplies the root multiplicities for the change of variables in the rank-one integral of Casselman, *The unramified principal series of p-adic groups I* (1980), §1, p. 390, (13)–(15), and §3, Lemma 3.2, pp. 398–399.
+
+Choose a regular Borel direction $ν$ and write $w$ for the given simple reflection. A weight contributing to the sum must be positive on both $ν$ and $w(-ν)$. Its ambient weight space is nonzero, so it is a Borel root. By completeness of the root list, the weight or its double is an indexed positive root. `reflected_positive` forces that index to be the simple index in question. Injectivity of character coordinates gives uniqueness of a possible half.
+
+`common_weight_sum` reduces the finite-support sum to the long root $a$ and the base root $b$. Both have the required signs and the ambient and Borel dimensions agree by `finrank_weightSpace_borel`. In the reduced case the two entries coincide and yield $fa$. In the multipliable case they contribute $fa+2fb=2fa$. Here $f$ is the residue degree. `common_weight_eval` evaluates the resulting character at the cocharacter applied to a uniformizer. When the pairing with $a$ is two, the exponent is twice the weighted multiplicity.

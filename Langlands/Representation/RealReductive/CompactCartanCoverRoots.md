@@ -1,0 +1,9 @@
+# Roots under a finite central covering
+
+The descent in Knapp, *Representation Theory of Semisimple Groups* (1986), Theorem 9.20, printed pp. 310–311, motivates identifying the root data of compact Cartans across a covering. This module derives the identifications for the trace forms of the two linear realizations.
+
+For a compact Cartan cover with Cartan map $e$ from upstairs to downstairs, `complexLieEquiv` complexifies the real Lie equivalence induced by the covering. It intertwines the adjoint actions. Precomposition with $e$ defines `formEquiv` in the reverse direction. Applying the Lie equivalence to the defining bracket equations identifies corresponding root spaces. Its restriction to the compact Lie algebra, followed by complexification, identifies the compact subalgebras as well. This proves the equivalences for roots and compact roots. Linearity and injectivity give `rho_image` for any finite set of forms by mapping the sum.
+
+The trace forms can depend on the realizations. To compare their dual vectors for a root, choose a real root plane upstairs with rotation equations for a pair $X,Y$. For a compact root one can take $X$ in the compact algebra and for a noncompact root in the noncompact summand. In either case the trace pairing of $X$ with itself is nonzero. The images of $X,Y$ satisfy the corresponding rotation equations downstairs. In each group `imaginaryRootPlane_bracket` expresses the bracket as the trace pairing of the first vector with itself times the trace-dual vector. Comparing these two expressions proves proportionality. Positivity of the root self-pairings forces the proportionality factor to be positive.
+
+Consequently pullback preserves the sign of the pairing with each root. The module deduces the transport of positive roots defined by a form, compact positive roots and compact dominance.

@@ -1,0 +1,9 @@
+# The Haar factor for conjugation by a simple root step
+
+For the rank-one volume calculation in Casselman, *The unramified principal series of p-adic groups I* (1980), §1, p. 390, (13)–(15), and §3, Lemma 3.2, pp. 398–399, `exists_haar_step` gives a continuous group automorphism of the intertwining radical. It is conjugation by the point obtained from a regular cocharacter of the Borel at a uniformizer, with pairing two on the indexed root. Its inverse scales Haar measure by $q_{\rm root}^2 q_{\rm half}$ in the notation of `RankOneKind`.
+
+The factor is the reciprocal of Casselman’s rank-one modulus in (15), as used on p. 399. Here the calculation takes place directly on the common contracting subgroup in arbitrary rank.
+
+The proof uses `common_unipotent` to write the root subgroup as the intersection of two dynamic unipotent groups. The split torus centralizes both defining cocharacters, and the root subgroup has a closed representative. The topological group of rational points of this intersection maps onto the intertwining radical by `rootPts_map`. `exists_conjugation_transport` restricts the ambient homeomorphism to these subgroups and transfers conjugation and its forward Haar character.
+
+The theorem `unipotentIntersectionHaarDeterminant` in `Langlands.Aubert.General.RationalPointFamily` identifies the forward character with additive Haar scaling by the determinant of the split torus action. Restricting along the identity of the split torus in `Dynamic.centralizingUnipotentIntersectionAction_characterRestrict_determinant` gives the common positive weight sum. `SimpleRootBall.common_weight_eval` evaluates this sum at the specified point. Finally `inverse_distribHaarChar` uses the residue-normalized absolute value of a uniformizer, $q^{-1}$, and the two cases of the weighted multiplicity. Inverting the forward character therefore gives $q^{2f}$ in the reduced case and $q^{4f}$ in the multipliable case.

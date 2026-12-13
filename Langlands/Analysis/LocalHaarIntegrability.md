@@ -1,0 +1,7 @@
+# Local integrability in smooth Haar coordinates
+
+`integrableAtFilter_smooth_coordinates_iff` compares integrability on neighborhoods of corresponding points of a smooth open partial homeomorphism between finite-dimensional real normed spaces. Both directions of the homeomorphism are assumed smooth on their domains. The functions take values in a real normed space and agree under pullback on the source. The two additive Haar measures can have independent normalizations.
+
+This is a local consequence of the Jacobian formula. Given the chart $e$ and a fixed continuous linear equivalence $B$ between the spaces, `coordinateAbsJacobian` is the absolute determinant of the derivative of $B^{-1}\circ e$. It is continuous on the source. Shrink the neighborhood of integrability to a compact ball inside the source. Multiplication by this Jacobian preserves integrability on the ball, so the change of variables formula gives integrability on its image in the original vector space. Pushing forward by $B$ and using uniqueness of additive Haar measure up to a finite positive factor gives the result in the target space. Applying the same argument to the inverse proves the converse.
+
+`integrableAtFilter_comp_snd_iff` handles functions independent of the first factor of a product. In one direction use a product neighborhood and positivity of the first factor's measure to recover integrability on the second. In the other direction take a compact ball of finite measure in the first factor and apply the product integral criterion.

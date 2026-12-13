@@ -1,0 +1,9 @@
+# Lefschetz tests from scalar Casimir regularization
+
+The construction follows the multiplier normalization in Labesse, Proposition 12 (1991, pp. 615–616). It uses the scalar Casimir regularization hypothesis to cover compact actions which can permute infinitesimal characters.
+
+First consider the finite spectrum of the coefficient Casimir. For each spectral value $z$, factor the representation of the enveloping centre through its quotient by the kernel. This quotient embeds in a finite-dimensional endomorphism algebra. The difference $z-\Omega$ is a nonunit in the quotient, since its image is a nonunit. Take a maximal ideal containing it. The complex residue character, pulled back to the centre, takes $\Omega$ to $z$. Consequently (M4) supplies a profile of arbitrarily small radius normalized at $z$. Finite interpolation normalizes simultaneously on the coefficient spectrum, including when that spectrum is empty.
+
+The smooth twist and its invariant form give an adapted basis to which (M4) applies. Choose the common interpolation radius small enough for its Cartan tube to lie in the prescribed neighbourhood. Apply `CasimirDensityRegularizationStatement` to the compact Lefschetz density with that profile. This gives the support and bi-finiteness and specifies the action on all scalar Casimir modules.
+
+On an irreducible admissible Harish-Chandra module the Casimir commutes with the compact action by the adapted basis identity, and with the Lie algebra action by centrality. Schur's lemma therefore gives a scalar $c$. The twisted Euler–Poincaré principle gives the compact trace $e$, and the density trace comparison gives the whole-group trace $\widehat\alpha(c)e$. This equals $e$ by the interpolation if $c$ is in the coefficient spectrum, and by equivariant Wigner vanishing otherwise. Transfer the resulting agreement to finite length using `lefschetzTraceTransfer`, and use the principle for the given actions to identify the resulting trace.

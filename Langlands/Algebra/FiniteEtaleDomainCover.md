@@ -1,0 +1,5 @@
+# Common finite étale splitting domains
+
+`Langlands.Algebra.FiniteEtaleSplitCover.domainCover` chooses a finite étale normal domain over a normal domain $R$ splitting every member of a finite family of finite free étale $R$-algebras. The rings belong to a common universe. A splitting means an algebra isomorphism after scalar extension to a finite power of the new base ring.
+
+This construction derives from `Algebra.IsFiniteSplit.exists_tensorProduct_of_etale` and `EtaleNormalLocallyIrreducible.exists_isIdempotentElem_isDomain_isIntegrallyClosed`. Induct over finite sets of indices. For the new index, split its scalar extension over the previous cover using the constant rank of a free module. Earlier splittings persist up this tower by cancellation of base change and distribution of tensor product over a finite product. Faithful flatness at each step preserves nontriviality. Finally choose a maximal ideal and an idempotent away from it whose localization is a normal domain. Localization at an idempotent is surjective, so finiteness is preserved along with étaleness and all the splittings.

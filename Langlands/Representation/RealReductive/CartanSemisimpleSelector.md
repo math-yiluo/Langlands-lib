@@ -1,0 +1,5 @@
+# Uniform control on a semisimple slice
+
+`exists_compact_semisimple_conjugates` is an internal real-algebra version of the polynomial construction in `SemisimplePolynomialSelector`. Let $s$ be semisimple for left multiplication. For a compact set $K$, if $x$ is close enough to $s$ and commutes with it, every algebra automorphism taking $x$ into $K$ takes $s$ into one fixed compact set.
+
+Use the algebra defined by the characteristic polynomial of left multiplication by $s$. Take the semisimple part of its distinguished root and a separable polynomial annihilating that part. Evaluation at $s$ sends the semisimple part to $s$ because the difference is both semisimple and nilpotent. `separableCoefficientRoot` supplies polynomial representatives of roots of the same separable polynomial for all nearby characteristic coefficients. Evaluate these at $x$. The result commutes with $s$ and tends to $s$, so the isolation lemma of `CartanClosedOrbit` identifies it with $s$. The coefficients lie in a compact neighbourhood of their initial values after shrinking the domain. Evaluating with those coefficients on $K$ gives the required compact set.

@@ -1,0 +1,9 @@
+# A uniform bound off the exponential walls
+
+In the exponential coordinates motivated by Knapp, *Representation Theory of Semisimple Groups* (1986), pp. 435 and 462, regular points can be specified by finitely many exclusions $\exp(\alpha_i(x))\ne a_i$. Here the $\alpha_i$ are real-linear complex-valued forms on a finite-dimensional real normed space, and each $a_i$ is nonzero. This module gives an elementary way to use the estimate of `CartanExponentialGermBound` on the entire regular part of a tube. The definitions and proof use only convexity and the complex logarithm in addition to that estimate.
+
+Write $x=y+d$ with $y\in U$ and $d\in D$ for convex sets $U,D$, with all $\alpha_i(d)$ real. By continuity and finiteness, `exists_radius_cartan_exp_eq_iff` finds $r>0$ such that $\|y\|\le r$ implies $|\operatorname{Im}\alpha_i(y)|<\pi$ for every $i$. This persists on adding $d$. The principal logarithm therefore converts each excluded equation to $\alpha_i(x)=\log a_i$.
+
+`cartanWallHalfPlane` selects one of the four open half-planes given by comparing the real or imaginary coordinate to the corresponding coordinate of a point $w$. They are convex and cover exactly $\mathbb C\setminus\{w\}$. Choose one for each $w_i=\log a_i$, take the intersection of their linear preimages and restrict to $(U\cap\overline B(0,r))+D$. Each resulting set is convex, hence preconnected. These finitely many possibly overlapping sets cover every regular point in the restricted tube.
+
+`exists_bound_of_cartanExponentialTube` assumes at every regular $y+d$ an ambient exponential germ from a common finite list $L$, with $\operatorname{Re} L_j(d)\le 0$ at every nonzero coefficient. Thus $\operatorname{Re} L_j(y+d)\le\operatorname{Re} L_j(y)$ there. On each convex set, `exists_bound_of_cartanExponentialGerms` applies with compact starting set $\overline B(0,r)$. Summing the nonnegative bounds gives one bound, uniform even for unbounded $D$.

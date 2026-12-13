@@ -1,0 +1,13 @@
+# Uniform bounds and evaluation of exceptional Whittaker limits
+
+`HasKPExceptionalUniformBounds` isolates the part of `KPEisensteinUniformHolomorphyKFiniteProperties` used to integrate the exceptional limit. Fix the cover, rational lift and kernel character. For each inducing character, exponent, root power Hecke characters and their completed L-functions as specified in Lean, take the sections finite under the archimedean compact subgroup. Suppose the family `Eis` agrees with the flat Eisenstein series on the dominant region and is pointwise meromorphic with regular set `U` in the sense of `IsMeromorphicOn`.
+
+For every such section the predicate requires the following properties.
+
+* On `U` the series is continuous in the group variable and invariant under the rational lift. It is locally uniformly holomorphic in the parameter there.
+* At every parameter one nonzero analytic germ clears the poles locally uniformly in the group variable.
+* For exceptional inducing data with a specified `IsKPExceptionalResidue`, the series divided by the product of the completed L-functions at the **unshifted** arguments $n(\nu_i-\nu_j)$ for $i<j$ is locally uniformly holomorphic at zero relative to the intersection of `U` with the locus of analyticity of those factors.
+
+The predicate makes no assertion about shifted factors on the closed chamber. `kpExceptionalUniformBounds` establishes it for the Weil–Hilbert symbol cover with the stated Steinberg, splitting, topology and injectivity hypotheses. Following `KPEisensteinUniformHolomorphyKFiniteReduction`, the proof applies the cover Eisenstein theorem to obtain Fréchet continuation and derives ordinary regularity and a common denominator. At zero the exceptional normalizer and the given pointwise residue limit allow removal of the singularity locally uniformly.
+
+`translatedWhittakerLimit` uses the predicate on a general cover with compact additive adelic quotient. For any continuous adelic character trivial on the field, any exceptional data and residue as above, and every fixed group element $t$, the Whittaker coefficient evaluated at $t$ is meromorphic in the same sense on `U`. The residue of the section is continuous and rationally invariant. The normalized coefficient tends to the coefficient of this residue at $t$ along exactly the relative filter in the third property. As in `KPEisensteinWhittakerKFiniteUniformReduction`, the proof integrates the holomorphic representatives over a fundamental domain, now evaluating at the unipotent lift times $t$. The common denominator gives meromorphy after integration. The normalized representative at zero agrees pointwise with the residue and its integrated continuity yields the limit.

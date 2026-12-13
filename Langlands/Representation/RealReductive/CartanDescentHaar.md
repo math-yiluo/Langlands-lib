@@ -1,0 +1,7 @@
+# Haar measure and compact representatives for descent
+
+Realize the connected centralizer as a closed subgroup of the units in the ambient algebra. By the closed subgroup theorem, its Lie algebra consists of the elements of the zero group's Lie algebra commuting with $s$. Indeed, commutation of all exponentials implies infinitesimal commutation by differentiation (`CompactMaximalTorus`). Conversely a commuting vector gives a continuous exponential path in the full centralizer starting at the identity.
+
+For normal $s$ this Lie algebra is stable under the involution by `CartanDescentPolar` and stability for `ZeroReductive`. As in `ParabolicLeviSliceHaar`, restrict the regular trace pairing to this Lie algebra. Pairing with the adjoint proves nondegeneracy by positivity, and cyclicity proves invariance under conjugation. The criterion of `AdjointHaar` gives right invariance of left Haar measure, which transports back along the realization.
+
+For a Cartan through $s$, use the product homeomorphism of `CartanSubgroupPolar`. Setting the vector coordinate equal to zero gives a compact family of representatives. Scaling that coordinate along a line and dividing by the representative gives a path starting at the identity. The Cartan is abelian by `CartanRegularCurve`, so the path lies in the centralizer of $s$. This proves cocompactness of the intersection with the connected centralizer.

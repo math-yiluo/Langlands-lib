@@ -1,0 +1,5 @@
+# The prescribed representative and the opposite pair
+
+Casselman (1980), *The unramified principal series of p-adic groups I*, §1, pp. 390–391, uses the torus translation and representatives of Weyl elements in the maximal compact subgroup. Here the representative supplied with the simple reflection must be compared with the one furnished by a rank-one factorization.
+
+`lift_character_formula` dualizes the reflection formula on cocharacters using the model's injective character coordinates. It shows that the lift realizes a relative reflection for the indexed root or its half. The rank-one theorem `rootRankOneFactorization` identifies the class of a product $p_1 x p_2$ from an opposite factor pair as a relative reflection. Uniqueness in `relativeRootSystem` gives `pair_class`. Taking the ratio with the chosen lift therefore gives a point of the split torus centralizer. The rational Borel model identifies this centralizer with its torus, proving `pair_ratio` after transport to the ambient group.

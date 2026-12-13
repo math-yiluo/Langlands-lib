@@ -1,0 +1,7 @@
+# Detecting genuine Levi modules on regular powers
+
+`kpCoveredLeviStarDetection` proves `KPCoveredLeviStarDetectionStatement` for the concrete Kazhdan–Patterson family. For every nonzero finite-length genuine smooth module of the covered Levi of a nonempty block shape, there is a tuple $x$ for which each $x_i^n$ is regular semisimple and the module has a nonzero local character value at the blockwise star lift of $x$.
+
+The proof uses the character distribution on each full block cover. In `blockCharacterDensities`, `ProductDetection.ae_regular` gives conullity of the preimage of the regular semisimple locus. For each irreducible admissible representation, `coverCharacterFunction` supplies a character function whose values there represent local character values. Specializing its distribution identity and local integrability to the chosen Haar measure gives the density property used in product detection. The additional conditional bound involving the Weyl discriminant plays no role.
+
+The positive block count implies positive ambient rank, so `kpHilbertFamilyBlockMapData` provides the comparison of the family of block cocycles with the ambient one. With this comparison and the block densities, `ProductDetection.exists_levi_value` gives admissibility and a tuple of regular powers at which every lift has a nonzero character value. The projection of `kpLeviStar` is the required embedded tuple by definition. Applying the conclusion to this lift supplies the value and the admissibility witness in `HasKPLeviStarValue`.

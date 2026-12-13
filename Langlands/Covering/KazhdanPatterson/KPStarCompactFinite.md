@@ -1,0 +1,7 @@
+# Compact finiteness of a star average
+
+`kpStarCompactFinite` concerns a section in `kpEisensteinSections` whose right translates under the preimage of the standard infinite compact group span a finite-dimensional space. Take a local maximal abelian family and a star character extending the power-center character. For a finite invariant measure on the compact star quotient, the averaged function belongs to the smooth Borel induction from the same power-center character. It has the prescribed genuine coefficient action and remains compact-finite at infinity.
+
+The induced-function assertion is the identity-translate case of `kpStarArchimedeanGridSection`. On each injected coefficient the adelic projection is the identity, so the Borel half-modulus is one. Evaluating the power-center law there gives the genuine action since the inducing character restricts to the prescribed coefficient character.
+
+For compact finiteness let $W$ be the original compact orbit span. All its generators are Eisenstein sections by `kpEisensteinSections_comp_mul_right`, so $W$ can be viewed as a finite-dimensional subspace of the section space. Its image under `kpSectionAverageLinear` is finite-dimensional. By `kpSectionAverage_comp_mul_right`, that image contains each compact translate of the averaged function, hence their span. This argument uses linearity on the section space and does not require the averaged function to satisfy rational torus invariance.

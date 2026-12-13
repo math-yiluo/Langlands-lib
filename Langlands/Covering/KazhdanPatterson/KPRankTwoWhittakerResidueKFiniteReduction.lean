@@ -8,6 +8,8 @@ import Langlands.Covering.KazhdanPatterson.KPExceptionalResidueKFiniteStatement
 import Langlands.Covering.KazhdanPatterson.KPFiniteWhittakerContinuationKFiniteStatement
 import Langlands.Covering.KazhdanPatterson.KPExceptionalResidueKFiniteLinearity
 import Langlands.Covering.KazhdanPatterson.KPThetaFiniteComponentKFiniteStatement
+import Langlands.Covering.KazhdanPatterson.KPThetaFiniteComponentKFiniteReduction
+import Langlands.Covering.KazhdanPatterson.KPThetaWhittakerPlaceRelationsReduction
 import Langlands.Covering.GenuineEnvelopingRightTranslation
 
 /-! # Rank-two Whittaker residue from compact-finite continuation -/
@@ -36,10 +38,15 @@ def KPRankTwoWhittakerResidueKFiniteReduction : Prop :=
     KPFiniteWhittakerContinuationKFiniteStatement.{u} → KPExceptionalResidueKFiniteStatement.{u} →
     KPThetaFiniteComponentKFiniteStatement.{u} → KPRankTwoWhittakerResidueStatement.{u}
 
-set_option maxHeartbeats 4000000 in
-/-- The rank-two assertion follows from the Eisenstein product and compact-finite continuation,
-finite Whittaker continuation, and the residue and finite component theorems. -/
-theorem kpRankTwoWhittakerResidue_of_kFiniteContinuation : KPRankTwoWhittakerResidueKFiniteReduction.{u} := by
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 6000000 in
+/-- In the compact-finite reduction, local factorization alone can replace finite component
+isotypy because the chosen residue form supplies a witness whenever it is nonzero. -/
+theorem kpRankTwoWhittakerResidue_of_component_or_factorization :
+    KPEisensteinContinuationKFiniteStatement.{u} →
+    KPFiniteWhittakerContinuationKFiniteStatement.{u} → KPExceptionalResidueKFiniteStatement.{u} →
+    (KPThetaFiniteComponentKFiniteStatement.{u} ∨ KPExceptionalResidueLocalFactorizationKFiniteStatement.{u}) →
+    KPRankTwoWhittakerResidueStatement.{u} := by
   intro hEisenstein hContinue hResidue hComponent
     K _ _ _ n _ hζ hc ρ J hJ s hs hcoeff hTor
   have : CompactSpace (AdeleQuotient K) := compactSpace_adeleQuotient K
@@ -133,19 +140,41 @@ theorem kpRankTwoWhittakerResidue_of_kFiniteContinuation : KPRankTwoWhittakerRes
     μ hμ F hF y yh hyh hR
   refine ⟨R, hR, hasKPRankTwoWhittakerResidueProperties_of_eq_mul D σ.property S ω R hsupp C
     (borelWhittakerCoefficient U ψ φ) hformula ?_⟩
-  -- The span of the residues is isotypic at every finite place.
+  by_cases hzero : θ f = 0
+  · have hφ : φ = 0 := by unfold φ; rw [hzero]; rfl
+    refine ⟨fun _ => 1, fun _ => zero_lt_one, fun _ _ => rfl, ?_⟩
+    intro h₁ h₂ _ _ hd _
+    rw [hφ, borelWhittakerCoefficient_zero_fun, Pi.zero_apply, Pi.zero_apply, mul_zero]
+  -- The span of the residues is nonzero and isotypic at every finite place.
   let W := Submodule.span ℂ (θ '' (V : Set _))
   have hW : W ≤ continuousRationalInvariantFunctions σ.val := by
     apply Submodule.span_le.mpr
     rintro _ ⟨g, hg, rfl⟩
     exact hθinv g hg
-  have hiso := hComponent K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hω.1 ω l hω.2.1 hl
-    hωex χ hχ Λ (fun i j _ => hΛ i j) (Eis ω) (Ω ω) heq' hmer' θ hθ'
   have hmem : θ f ∈ W := Submodule.subset_span ⟨f, hf, rfl⟩
   have hisoW (v : FinitePlace K) :
       IsKPFinitePlaceExceptionalIsotypic hζ 0 hc ρ hJ s hs ε hω.1 ω v W := by
-    unfold IsKPFinitePlaceExceptionalIsotypic W V σ D
-    with_reducible exact hiso v
+    rcases hComponent with hiso | hfac
+    · have h := hiso K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hω.1 ω l hω.2.1 hl
+        hωex χ hχ Λ (fun i j _ => hΛ i j) (Eis ω) (Ω ω) heq' hmer' θ hθ'
+      unfold IsKPFinitePlaceExceptionalIsotypic W V σ D
+      with_reducible exact h v
+    intro Dv hDv P hP g hg U' μ' hμ' I hI'
+    have h := hfac K n hζ 2 0 hc ρ J hJ s hs hcoeff hTor hOpen hπ ε hω.1 ω l hω.2.1 hl
+      hωex χ hχ Λ (fun i j _ => hΛ i j) (Eis ω) (Ω ω) heq' hmer' θ hθ' v Dv hDv P hP g hg μ' hμ'
+    let _ := Dv.topology
+    refine isRightTranslationIsotypic_of_factorization _ _ I I.toLinearMap.rangeRestrict
+      (LinearMap.surjective_rangeRestrict _) ?_ ?_ V θ hlin.1 hlin.2 ?_ ?_ ⟨f, hf, hzero⟩
+    · exact fun g x => Subtype.ext (LinearMap.congr_fun (I.isIntertwining' g) x)
+    · exact fun x hx => congrArg Subtype.val hx
+    · intro a ha x
+      refine hθright a ha ⟨_, ?_⟩
+      change AdelicGL.infinite K 2 (kpNumberFieldAdelicProjection D
+        (WeilHilbertSymbol.kpFinitePlaceAdelicEmbedding hζ v 0 hc ρ hJ s hs x)) = 1
+      rw [kpFinitePlaceAdelicEmbedding_apply]
+      exact infinite_kpNumberFieldAdelicProjection_localEmbedding D v _
+    · unfold V σ D
+      with_reducible exact h I hI'
   let W' := W.map (Whittaker.rightTranslation ℂ _ e)
   have hW' : W' ≤ continuousRationalInvariantFunctions σ.val := by
     rintro _ ⟨g, hg, rfl⟩
@@ -185,5 +214,10 @@ theorem kpRankTwoWhittakerResidue_of_kFiniteContinuation : KPRankTwoWhittakerRes
     rw [mul_assoc, ← hc'.eq, ← mul_assoc]
     exact (congrFun (hθright f hf ⟨m, hm'⟩) (g * e)).symm.trans
       (congrArg (fun q => θ q (g * e)) (funext (hinv v hv x' hx)))
+
+/-- The rank-two assertion follows from the Eisenstein product and compact-finite continuation,
+finite Whittaker continuation, and the residue and finite component theorems. -/
+theorem kpRankTwoWhittakerResidue_of_kFiniteContinuation : KPRankTwoWhittakerResidueKFiniteReduction.{u} :=
+  fun hE hW hR hC => kpRankTwoWhittakerResidue_of_component_or_factorization hE hW hR (.inl hC)
 
 end Langlands.KazhdanPatterson

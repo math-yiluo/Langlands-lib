@@ -1,0 +1,9 @@
+# Real slices of a selected factor
+
+Fix a real place, a rotation plane indexed by $i$, and a parity $\varepsilon$. Suppose a smooth Borel-induced function factors as a joint function on finitely many places times normalized tails. Assume that along each lifted block rotation through any point with compact component at this real place the function satisfies `KPRealAngleAmplitude` for $n,\varepsilon$.
+
+`kpRealSelectedSliceLift` shows that when the real place is selected, every member of its one-place slice span is the restriction of a smooth Borel-induced function with the same rotation property. Only the original function needs to be factored. This supplies lifts to which the real continuation argument can be applied.
+
+The proof uses two linearity facts about `KPRealAngleAmplitude`. In degree one, take the larger of the two trigonometric degree bounds when adding, and use the linear half-turn identity. In degree two, add or scale the continuous functions on the double rotation circle. The translate span of the sum lies in the sum of the two finite-dimensional translate spans. Scaling preserves containment in the original span. Differentiability and the sign under translation by $2\pi$ pass through both operations.
+
+Consequently the smooth induced functions satisfying the rotation property form a submodule, with zero obtained by scaling the given function. Map this submodule to the local functions by restriction. By `kpSelectedSliceSpan_le` it suffices to include the restrictions of right translates by points with identity coordinate at this place. These translates remain induced by `rightTranslation_mem_borelInducedFunctions`. For the rotation property, the translating point has identity real projection by `kpAdelicGLEval_projection_coverMap`. Multiplication by it preserves the compact component condition on the base point of the rotation.
