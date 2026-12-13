@@ -1,0 +1,7 @@
+# Irreducibility of ordinary principal series in rank two
+
+`rankTwoLinearPrincipal_irreducible` proves irreducibility of normalized induction over a characteristic-zero nonarchimedean local field for a pair of characters with open kernels whose ratio avoids both the residue-normalized absolute value and its inverse. The argument specializes the unlinked segment socle product theorem to two one-term segments.
+
+`rankTwoLineObject` gives each character line as a supercuspidal representation of $\mathrm{GL}_1$. The open kernel supplies smoothness, the dimension gives admissibility and irreducibility, and there is no proper parabolic. `rankTwoLineDatum` records its class using the characteristic-zero realization as a $p$-adic field. Its scalar character is the original character. A unit step of the real twist multiplies that character by the residue-normalized absolute value, by the determinant formula on scalars in rank one and the comparison of the two normalizations.
+
+For linked singleton segments, the segment realizing the union must have length at least two. The first two members differ since the scalar norm at a uniformizer decreases strictly with the twist. They therefore give the two singletons in one of the two orders, as proved in `singleton_linked_twist`. Either order would force one of the excluded ratios. The two one-term socles thus form an unlinked product. The induction isomorphism for one-term segments identifies the resulting irreducible product with the given ordinary induction in the original order.

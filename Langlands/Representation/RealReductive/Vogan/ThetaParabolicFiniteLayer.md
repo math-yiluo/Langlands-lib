@@ -1,0 +1,7 @@
+# Lowering through a finite-dimensional Levi layer
+
+Let $S$ be a subspace of a parabolic Lie module and let $q:S\to V$ be equivariant for the action on a finite-dimensional Levi module through the parabolic projection. The intertwining condition includes stability of $S$. Suppose the kernel of $q$ lies in $T$. Fix a center projection $p$ satisfying the nilradical right ideal condition. `ThetaParabolicFiniteLayerStatement` assumes that $\chi$ differs from $\psi\circ p$ for each scalar infinitesimal character $\psi$ of a nonzero Lie quotient of an invariant subspace of $V$.
+
+The conclusion is `CoinductionCenterLowers` from $S$ to $T$. Thus a central element of $\chi$-value one takes every parabolic Lie map into $S$ to one into $T$ by precomposition with its action. This permits successive separation in the translation argument of Mœglin–Waldspurger I.7 without choosing compact actions on Lie subquotients.
+
+`thetaParabolicFiniteLayer` proves the assertion for the preimage of every invariant $U\subseteq V$ by induction on its dimension. At zero the kernel condition suffices. For nonzero $U$, `finiteLieCharacterQuotient` gives a nonzero quotient of scalar character. Its action pulled back to the parabolic kills the nilradical and restricts to the given Levi action. The theorem `thetaParabolicCoinductionFiltration` lowers the preimage of $U$ into the preimage of the kernel of this quotient. That kernel is strictly smaller. The induction hypothesis and `CoinductionCenterLowers.trans` complete the step, and taking $U=V$ proves the assertion.

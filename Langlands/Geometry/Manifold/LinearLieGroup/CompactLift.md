@@ -1,0 +1,7 @@
+# Lifting the exponential of a compact group
+
+`PreservesLieBracketOn K d` says that the real linear map $d$ between ambient Banach algebras preserves commutators on the Lie algebra of $K$. This is the infinitesimal compatibility needed to integrate a Lie algebra representation. The ambient formulation allows a linear extension off the subgroup Lie algebra.
+
+Suppose the source algebra is finite dimensional and $K$ is compact and connected with an invariant positive form. If $\exp(dX)=1$ whenever $\exp X=1$ on a maximal commutative Lie subspace, `exists_exp_lift` gives a function on ambient units carrying each $\exp X$ for $X$ in the Lie algebra to $\exp(dX)$. Values outside the subgroup are immaterial. This result leaves multiplicativity open.
+
+The argument uses the conjugation and surjectivity results of `CompactMaximalTorus`. Differentiating $\exp(-t dX)d(\operatorname{Ad}(\exp tX)Y)\exp(t dX)$ shows the expression is constant, giving conjugation covariance and hence the period property on the entire Lie algebra. If $Y$ commutes with $g=\exp X$, both $X$ and $Y$ lie in the Lie algebra of the identity component of the centralizer of $g$. Conjugate each into the same maximal commutative subspace there. The relative conjugator, itself an exponential, takes $X$ to a vector commuting with $Y$ and preserves both the exponential of $X$ and the exponential of its image under $d$. Adding $Y$ now gives `exists_log_mul`. Applying it to the difference of two logarithms in this manner reduces well-definedness to the period property.

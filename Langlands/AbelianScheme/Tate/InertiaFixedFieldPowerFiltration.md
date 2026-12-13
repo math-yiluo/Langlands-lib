@@ -1,0 +1,9 @@
+# A uniform Tate filtration for arithmetic residue powers
+
+Let $K$ be a nonarchimedean local field, $F$ its residue field, $q=|F|$ and $Ω$ an algebraically closed separable closure of $K$. `IsArithmeticResiduePower K Ω σ m` means that $σ$ induces $z\mapsto z^{q^m}$ on the algebraic closure of $F$.
+
+Suppose an abelian variety has a Néron model with geometric semiabelian reduction. Assume the invertibility conditions for the Tate prime $ℓ$ on the generic fields and the strict trait in the statement, and coprimality with the residue characteristic. `exists_uniformTateFiltration` gives a single inertia element $τ$ such that for every $m>0$ and every lift $σ$ of this residue power, the rational Tate actions of $σ,τ$ have `HasUniformTateFiltration` with parameter $q^m$. The geometric point is written through the inertia fixed field.
+
+This extends the argument of `InertiaFixedFieldFiltration`. Choose the inertia element whose difference from the identity has kernel the inertia invariants and image the toric part. Identify the invariants with the Tate module of the special identity component. Lift arithmetic Frobenius by surjectivity of the absolute residue map. Its action on these invariants corresponds to model Frobenius by equivariant specialization. Any lift of the degree $m$ residue power agrees there with the $m$-th power of the chosen lift, since their ratio lies in inertia. The restriction of the absolute action to inertia is identified first at the level of homomorphisms.
+
+The resulting intertwining identity for the component is raised to the positive power $n$ furnished by `exists_hasSemiabelianPowerWeights`. The weights required at any further power $r>0$ follow by taking the iterate $mr$ of the model action raised to $n$. This choice precedes extension of the coefficient field to the complex numbers.

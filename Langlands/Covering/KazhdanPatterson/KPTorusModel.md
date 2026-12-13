@@ -1,0 +1,7 @@
+# Genuine torus models and principal-series embeddings
+
+`IsKPTorusModel D τ P` means that the smooth representation underlying the genuine torus representation $τ$ is equivalent to the model induced from the character of a maximal commutative subgroup in $P$.
+
+`exists_kpTorusModel` realizes every irreducible smooth genuine representation of the covered diagonal torus in such a model when the covering degree is nonzero in the local field. The torus preimage is a closed subgroup of the locally compact, sigma-compact cover. Renard's central character theorem gives its scalar action on the representation. A nonzero vector has an open stabilizer, so this central character has open kernel. The Heisenberg property gives an open centre of finite index and a Lagrangian subgroup. Extend the central character to this subgroup. Its restriction to the coefficients is the prescribed faithful character, as follows by comparing the two actions on the nonzero vector. Stone–von Neumann uniqueness and the equivalence of the smooth and algebraic induction models give the desired equivalence.
+
+In rank two, `exists_rankTwo_principal_embedding` applies this result to an irreducible genuine quotient of the Borel Jacquet module of an irreducible nonquasicuspidal representation. Composing the quotient with the equivalence yields a quotient onto the concrete torus model. First adjunction embeds the original representation in the corresponding normalized principal series. No irreducibility of that principal series is assumed.

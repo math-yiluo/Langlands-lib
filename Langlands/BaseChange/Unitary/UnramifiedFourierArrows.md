@@ -1,0 +1,7 @@
+# Weyl operators in the fixed compact picture
+
+This is the interpolation step of the Fourier image reduction, motivated by Silberger, *Introduction to Harmonic Analysis on Reductive p-adic Groups* (1979), §5.5.3, pp. 348–349. The fixed spaces are identified with one reference space by their compact sections. `transport` takes an intertwiner to the resulting endomorphism, preserving identity and composition.
+
+Uniform limits for two arrows with the same endpoints and Weyl element agree by taking the same positive direction, representative and extensions of a compact section. Thus the groupoid arrows agree at unitary parameters with the polynomial family divided by the numerator of the normalizing factor. To check Laurent dependence after multiplication by this numerator, `regular_matrix` first reduces an arbitrary functional to evaluations on the level. The polynomial formula then gives a finite combination of monomials with coefficients determined by the original section. The numerator itself is Laurent and nowhere zero on these parameters.
+
+For an arrow fixing the reference parameter, uniqueness identifies it with the prescribed uniform self-intertwiner. The given operator therefore commutes with the transported stabilizer action. `equivariantInterpolation` extends its restriction to a Laurent family. Transport back gives the covariance of pairs of sections and the required value at the reference parameter.

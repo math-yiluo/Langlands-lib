@@ -1,0 +1,7 @@
+# Residue actions over an extension with spectral integers
+
+Let $K$ be a complete nontrivially normed ultrametric field and $L/K$ a finite extension equipped with a nonarchimedean local field structure satisfying `HasSpectralIntegers K L`. Let $Ω$ be an algebraically closed separable closure of $L$, algebraic over $K$, with compatible scalar maps.
+
+`HasSpectralIntegers.residueComparison` identifies the residue field of the spectral integers of $Ω$ over $K$ with an algebraic closure of the residue field of $L$. Its equivariance in `residueComparison_apply` compares the action `residueHom` of an automorphism restricted to $K$ with the absolute residue action over $L$. Consequently, acting by any given natural power is equivalent in these descriptions, and inertia over $L$ acts trivially on the first residue field.
+
+The comparison follows from integrality. The spectral integers in $Ω$ consist of elements integral over the integers of $K$. This is equivalent to integrality over the spectral integers in $L$, by ascent and transitivity of integrality. Identifying those with the valuation integers of $L$ gives `closureIntegers_eq`. Pass to residue fields and compose with `SepClosed.residueClosureEquiv`. To check equivariance, undo the latter equivalence and represent a residue class by an integer. The two actions apply the same field automorphism to this representative. The power assertion follows by bijectivity and preservation of powers, and the inertia assertion by the kernel description of inertia.

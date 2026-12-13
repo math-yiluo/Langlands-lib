@@ -1,5 +1,7 @@
 import Langlands.Algebra.WittCyclicDiagonal
 import Langlands.Geometry.FormalGroup.DieudonneCoordinateVerschiebung
+import Langlands.Geometry.FormalGroup.DieudonneCovectorVerschiebungKernel
+import Mathlib.RingTheory.WittVector.InitTail
 import Mathlib.Algebra.Category.CommAlgCat.Basic
 
 /-! # The coordinate recursion for primitive covectors -/
@@ -229,18 +231,18 @@ variable {A : Type u} [CommRing A] [Bialgebra k A] [CharP A p]
 private local instance nonzeroPrimeRecursion : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
 attribute [local instance] tensorPowerCharP
 
-private theorem conv_pow_primitive_coeff (x : primitives p k A) (ξ : WithConv (A →ₗ[k] k))
-    (i : ℕ) : (ξ ^ p) (x.val.coeff i) = (ξ (x.val.coeff (i + 1))) ^ p := by
+private theorem tensorFunctional_leg_sum_coeff (x : Full p A) (ξ : WithConv (A →ₗ[k] k))
+    (i : ℕ) : tensorFunctional ξ.ofConv p
+      ((∑ j : Fin p, Full.map (tensorLeg (k := k) p j) x).coeff i) = (ξ (x.coeff (i + 1))) ^ p := by
   let e := rowsEquiv p
-  let y (r : ZMod p) := Full.map (tensorLeg (k := k) p (e r)) x.val
-  have hsum : ∑ r : ZMod p, y r = Full.map (tensorComul (k := k) p) x.val := by
-    change (∑ r : ZMod p, Full.map (tensorLeg (k := k) p (e r)) x.val) = _
-    rw [Equiv.sum_comp e (fun j => Full.map (tensorLeg (k := k) p j) x.val)]
-    exact (map_tensorComul_primitive p x p).symm
+  let y (r : ZMod p) := Full.map (tensorLeg (k := k) p (e r)) x
+  have hsum : ∑ r : ZMod p, y r = ∑ j : Fin p, Full.map (tensorLeg (k := k) p j) x := by
+    change (∑ r : ZMod p, Full.map (tensorLeg (k := k) p (e r)) x) = _
+    rw [Equiv.sum_comp e (fun j => Full.map (tensorLeg (k := k) p j) x)]
   obtain ⟨N, hN, hw⟩ :=
     ((eventually_ge_atTop (i + 1)).and (eventually_coeff_sum_windows p k y i)).exists
-  rw [hsum, Full.map_coeff] at hw
-  let w (j : ℕ) := (window p N x.val.coeff).coeff j
+  rw [hsum] at hw
+  let w (j : ℕ) := (window p N x.coeff).coeff j
   have hrows : WittVector.map (rowAeval p e w).toRingHom (universalWittSum p k) =
       ∑ r : ZMod p, window p N (y r).coeff := by
     rw [map_universalWittSum]
@@ -250,34 +252,138 @@ private theorem conv_pow_primitive_coeff (x : primitives p k A) (ξ : WithConv (
     intro j
     change rowAeval p e w (X (r, j)) = _
     rw [rowAeval, aeval_X]
-    change tensorLeg p (e r) ((window p N x.val.coeff).coeff j) = _
+    change tensorLeg p (e r) ((window p N x.coeff).coeff j) = _
     rw [window_coeff, window_coeff]
     split
-    · exact (Full.map_coeff (tensorLeg p (e r)) x.val (N - j)).symm
+    · exact (Full.map_coeff (tensorLeg p (e r)) x (N - j)).symm
     · exact map_zero (tensorLeg p (e r))
   let m := N - (i + 1)
   have hm : m + 1 = N - i := by dsimp [m]; omega
   have hcoeff : rowAeval p e w ((universalWittSum p k).coeff (m + 1)) =
-      tensorComul p (x.val.coeff i) := by
+      ((∑ j : Fin p, Full.map (tensorLeg (k := k) p j) x).coeff i) := by
     change (rowAeval p e w).toRingHom ((universalWittSum p k).coeff (m + 1)) = _
     rw [← WittVector.map_coeff, hrows, hm, ← hw]
   have hprod : rowFunctional p ξ.ofConv e w (∏ r : ZMod p, X (r, m)) =
-      (ξ (x.val.coeff (i + 1))) ^ p := by
+      (ξ (x.coeff (i + 1))) ^ p := by
     change tensorFunctional ξ.ofConv p (rowAeval p e w (∏ r : ZMod p, X (r, m))) = _
     rw [map_prod]
     simp only [rowAeval, aeval_X]
     rw [tensorFunctional_prod_rows]
-    have hwm : w m = x.val.coeff (i + 1) := by
-      change (window p N x.val.coeff).coeff m = _
+    have hwm : w m = x.coeff (i + 1) := by
+      change (window p N x.coeff).coeff m = _
       rw [window_coeff, ite_eq_left (by dsimp [m]; omega), show N - m = i + 1 by dsimp [m]; omega]
     rw [hwm, Finset.prod_const, Finset.card_univ, ZMod.card]
   calc
-    (ξ ^ p) (x.val.coeff i) = rowFunctional p ξ.ofConv e w ((universalWittSum p k).coeff (m + 1)) := by
+    tensorFunctional ξ.ofConv p ((∑ j : Fin p, Full.map (tensorLeg (k := k) p j) x).coeff i) =
+        rowFunctional p ξ.ofConv e w ((universalWittSum p k).coeff (m + 1)) := by
       change _ = tensorFunctional ξ.ofConv p (rowAeval p e w ((universalWittSum p k).coeff (m + 1)))
-      rw [hcoeff, tensorFunctional_tensorComul]
+      rw [hcoeff]
     _ = rowFunctional p ξ.ofConv e w (∏ r : ZMod p, X (r, m)) :=
       linear_universalWittSum_coeff_succ p k _ (rowFunctional_rotate p ξ.ofConv e w) m
-    _ = (ξ (x.val.coeff (i + 1))) ^ p := hprod
+    _ = (ξ (x.coeff (i + 1))) ^ p := hprod
+
+private theorem conv_pow_primitive_coeff (x : primitives p k A) (ξ : WithConv (A →ₗ[k] k))
+    (i : ℕ) : (ξ ^ p) (x.val.coeff i) = (ξ (x.val.coeff (i + 1))) ^ p := by
+  rw [← tensorFunctional_leg_sum_coeff p k x.val ξ i, ← map_tensorComul_primitive,
+    Full.map_coeff, tensorFunctional_tensorComul]
+
+attribute [local instance] Full.residueModule tensorSquareCharP
+
+theorem eq_single_of_verschiebung_zero {R : Type u} [CommRing R] [CharP R p] [Algebra k R]
+    (z : Full p R) (hz : Full.verschiebung (k := k) z = 0) :
+    z = Full.single p k R (z.coeff 0) := by
+  apply Full.ext
+  rintro (_ | i)
+  · simp
+  · rw [Full.single_coeff, ite_eq_right (Nat.succ_ne_zero _), ← Full.verschiebung_coeff (k := k), hz,
+      Full.coeff_zero]
+
+theorem coeff_zero_add_single {R : Type u} [CommRing R] [CharP R p] [Algebra k R]
+    (z : Full p R) (hz : z.coeff 0 = 0) (a : R) :
+    (z + Full.single p k R a).coeff 0 = a := by
+  obtain ⟨n, hn⟩ := (Full.eventually_addWindow z (Full.single p k R a) 0).exists
+  rw [Full.add_def, ← hn, addWindow, Nat.sub_zero, WittVector.coeff_add_of_disjoint]
+  · simp [window_coeff, hz]
+  intro i
+  simp only [window_coeff, Full.single_coeff]
+  split
+  · by_cases hi : n - i = 0
+    · exact Or.inl (hi ▸ hz)
+    · exact Or.inr (ite_eq_right hi)
+  · exact Or.inl rfl
+
+/-- Evaluate a tensor against two functionals on the coordinate algebra. -/
+def tensorPair (ξ η : WithConv (A →ₗ[k] k)) : A ⊗[k] A →ₗ[k] k :=
+  (LinearMap.mul' k k).comp (TensorProduct.map ξ.ofConv η.ofConv)
+
+private theorem leg_sum_eq_add_single (z : Full p A)
+    (hz : Full.verschiebung (k := k) z ∈ primitives p k A) (n : ℕ) :
+    ∃ a : tensorPower k A n, ∑ j : Fin n, Full.map (tensorLeg (k := k) n j) z =
+      Full.map (tensorComul (k := k) n) z + Full.single p k _ a := by
+  let w := (∑ j : Fin n, Full.map (tensorLeg (k := k) n j) z) -
+    Full.map (tensorComul (k := k) n) z
+  have hw : Full.verschiebung (k := k) w = 0 := by
+    simp only [w, map_sub, map_sum, ← Full.map_verschiebung]
+    exact sub_eq_zero.mpr (map_tensorComul_primitive p ⟨_, hz⟩ n).symm
+  refine ⟨w.coeff 0, ?_⟩
+  rw [← eq_single_of_verschiebung_zero p k w hw, add_comm]
+  exact (sub_add_cancel _ _).symm
+
+local notation "Δ" => Bialgebra.comulAlgHom k A
+local notation "ι₁" => (includeLeft : A →ₐ[k] A ⊗[k] A)
+local notation "ι₂" => (includeRight : A →ₐ[k] A ⊗[k] A)
+
+private theorem tensorFunctional_map (ξ : WithConv (A →ₗ[k] k)) (n : ℕ) (d : A ⊗[k] A) :
+    tensorFunctional ξ.ofConv (n + 1)
+      (Algebra.TensorProduct.map (tensorComul (k := k) n) (AlgHom.id k A) d) =
+    tensorPair k (ξ ^ n) ξ d := by
+  have he : (tensorFunctional ξ.ofConv n).comp (tensorComul n).toLinearMap = (ξ ^ n).ofConv :=
+    LinearMap.ext (tensorFunctional_tensorComul ξ n)
+  change (LinearMap.mul' k k) (TensorProduct.map (tensorFunctional ξ.ofConv n) ξ.ofConv
+      (TensorProduct.map (tensorComul n).toLinearMap (LinearMap.id : A →ₗ[k] A) d)) = _
+  rw [← LinearMap.comp_apply (TensorProduct.map _ _) _ d, ← TensorProduct.map_comp, he, LinearMap.comp_id]
+  rfl
+
+private local instance tensorSuccCharP (n : ℕ) : CharP (tensorPower k A (n + 1)) p :=
+  tensorPowerCharP p (n + 1)
+
+private theorem tensorFunctional_leg_sum_succ (z : Full p A) (h0 : z.coeff 0 = 0)
+    (hz : Full.verschiebung (k := k) z ∈ primitives p k A) (d : A ⊗[k] A)
+    (hd : Full.map ι₁ z + Full.map ι₂ z = Full.map Δ z + Full.single p k _ d)
+    (ξ : WithConv (A →ₗ[k] k)) (hξ : ξ 1 = 0) (n : ℕ) :
+    tensorFunctional ξ.ofConv (n + 1)
+      ((∑ j : Fin (n + 1), Full.map (tensorLeg (k := k) (n + 1) j) z).coeff 0) =
+      tensorPair k (ξ ^ n) ξ d := by
+  let : CharP (tensorPower k A n ⊗[k] A) p := tensorPowerCharP p (n + 1)
+  let f := Algebra.TensorProduct.map (tensorComul (k := k) (A := A) n) (AlgHom.id k A)
+  have hf := congrArg (Full.map f) hd
+  rw [map_add, map_add, Full.map_single, ← LinearMap.comp_apply, ← LinearMap.comp_apply,
+    ← Full.map_comp, ← Full.map_comp, map_comp_includeLeft, map_comp_includeRight,
+    AlgHom.comp_id, Full.map_comp, LinearMap.comp_apply] at hf
+  obtain ⟨a, ha⟩ := leg_sum_eq_add_single p k z hz n
+  rw [Fin.sum_univ_castSucc]
+  simp only [tensorLeg, Fin.lastCases_castSucc, Fin.lastCases_last, Full.map_comp,
+    LinearMap.comp_apply, ← map_sum]
+  rw [ha, map_add, Full.map_single, add_right_comm, hf, add_assoc, ← map_add,
+    coeff_zero_add_single p k _ (by rw [Full.map_coeff, Full.map_coeff, h0, map_zero, map_zero]),
+    map_add, tensorFunctional_map]
+  change _ + (LinearMap.mul' k k) (TensorProduct.map (tensorFunctional ξ.ofConv n) ξ.ofConv
+    (a ⊗ₜ[k] (1 : A))) = _
+  rw [TensorProduct.map_tmul, LinearMap.mul'_apply, hξ, mul_zero, add_zero]
+
+/-- The first coordinate of the failure of primitivity of a lift with zero
+initial entry, paired against convolution powers of an augmented functional. -/
+theorem tensorPair_pow_of_defect (z : Full p A) (h0 : z.coeff 0 = 0)
+    (hz : Full.verschiebung (k := k) z ∈ primitives p k A) (d : A ⊗[k] A)
+    (hd : Full.map ι₁ z + Full.map ι₂ z = Full.map Δ z + Full.single p k _ d)
+    (ξ : WithConv (A →ₗ[k] k)) (hξ : ξ 1 = 0) :
+    tensorPair k (ξ ^ (p - 1)) ξ d = (ξ (z.coeff 1)) ^ p := by
+  have h (n : ℕ) (hn : n = p) : tensorFunctional ξ.ofConv n
+      ((∑ j : Fin n, Full.map (tensorLeg (k := k) n j) z).coeff 0) = (ξ (z.coeff 1)) ^ p := by
+    subst n
+    exact tensorFunctional_leg_sum_coeff p k z ξ 0
+  rw [← tensorFunctional_leg_sum_succ p k z h0 hz d hd ξ hξ]
+  exact h _ (Nat.sub_add_cancel (Fact.out : p.Prime).pos)
 
 variable [Coalgebra.IsCocomm k A] [Module.Finite k A]
 

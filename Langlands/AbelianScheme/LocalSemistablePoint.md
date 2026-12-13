@@ -1,0 +1,7 @@
+# Semistable reduction at an algebraic point
+
+For an abelian scheme $B/S$, `HasLocalSemistablePoint K s B` asks for a factorization of $s:\operatorname{Spec}Ω\to S$ through a point over a finite extension $E/K$ embedded in $Ω$. The extension must carry a local field structure with spectral integers, and the pullback of $B$ to this point must have a Néron model with geometric semiabelian reduction.
+
+Suppose $K$ is complete, nontrivially normed, ultrametric and proper as a metric space, and $Ω$ is algebraically closed. `hasLocalSemistablePoint_of_factorization` proves this property if $s$ already factors through a finite extension $L/K$ inside $Ω$. Choose a torsion order at least three invertible in the base integers. Apply rational torsion extension to the abelian variety over $L$ and extend the given embedding of $L$ to the resulting finite field extension $E$. Use the spectral local structure for $E/K$ as in `LocalSemistableExtension`. The torsion order remains invertible, so Raynaud's criterion gives the reduction assertion for a Néron model of the successive pullback. The comparison between direct and successive base change changes the generic isomorphism of this model and leaves the special fibre unchanged.
+
+`hasLocalSemistablePoint` obtains the initial factorization by `exists_finite_field_point_descent_over` when $Ω/K$ is algebraic and $S$ is locally of finite type over a field mapped into $K$, with compatible structure map at $s$.

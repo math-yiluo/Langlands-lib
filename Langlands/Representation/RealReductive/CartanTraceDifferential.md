@@ -1,0 +1,7 @@
+# Recovering the compact action from its differential
+
+For a connected real reductive group with compact Cartan, a finite-dimensional irreducible representation of the maximal compact subgroup with an `IsKTypeDifferential` has irreducible complex Lie algebra action (`IsKTypeDifferential.irreducible_lie`). A linear map intertwining two such differentials intertwines the compact actions (`IsKTypeDifferential.intertwine`). The latter assertion only requires finite dimension of the source and does not require irreducibility.
+
+These are auxiliary implications for comparing compact types in a character distribution with the highest weights of their differentials. By connectedness and the compact exponential theorem the group elements in question are values at time one of one-parameter subgroups. The tangent condition, applied after translation, differentiates every scalar matrix coefficient along such a subgroup.
+
+For uniqueness, suppose a family of covectors on a finite-dimensional complex space satisfies $f'_t(x)=f_t(Tx)$ for a fixed endomorphism $T$ and starts at zero. Induction on the order of a generalized eigenvector for eigenvalue $a$ shows $f_t((T-a)x)=0$. Thus $e^{-at} f_t(x)$ is constant and vanishes. The generalized eigenspaces span, so $f_1=0$. Apply this argument to the image of a Lie-stable subspace in its quotient under the compact action, evaluated by arbitrary covectors, and to the difference between the two compositions in the intertwining identity.

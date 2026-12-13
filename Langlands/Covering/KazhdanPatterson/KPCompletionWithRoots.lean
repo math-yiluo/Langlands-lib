@@ -1,7 +1,7 @@
 import Langlands.JacquetLanglands.TransferInputs.TwoPlaceCompletionModel
 import Langlands.Global.AdelicSpaceLocalFields
 import Langlands.Global.Arithmetic.HarrisPlaceFromEmbedding
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Completion.IntegerRingComparison
+import Langlands.ClassFieldTheory.Global.Artin.AdicComparison
 
 /-! # A totally complex completion model containing roots of unity -/
 
@@ -19,6 +19,7 @@ def KPCompletionWithRootsStatement : Prop :=
       (_ : (primitiveRoots n K).Nonempty) (v : HeightOneSpectrum (𝓞 K))
       (e : F ≃+* (HeightOneSpectrum.adicAbv K v).Completion), Continuous e ∧ Continuous e.symm
 
+open ClassFieldTheory.Global.Artin in
 theorem kpCompletionWithRoots : KPCompletionWithRootsStatement := by
   intro F _ _ _ _ _ n _ hζ
   obtain ⟨K, hK, hnK, hcK, v, _, _, e, _, _, _, he, he'⟩ :=
@@ -45,8 +46,8 @@ theorem kpCompletionWithRoots : KPCompletionWithRootsStatement := by
       (AdelicSpaceLocalFields.normedField (𝓞 K) K v) (AdelicSpaceLocalFields.isUltrametricDist (𝓞 K) K v)
       (AdelicSpaceLocalFields.completeSpace (𝓞 K) K v) j hj
   refine ⟨L, inferInstance, inferInstance, isTotallyComplex_of_algebra K L, hL, w,
-    (e.symm.trans φ.symm).trans (finitePlaceCompletionRingEquiv w).symm, ?_, ?_⟩
-  · exact (finitePlaceCompletionContinuousMulEquiv w).symm.continuous.comp (hφ'.comp he')
-  · exact (he.comp hφ).comp (finitePlaceCompletionContinuousMulEquiv w).continuous
+    (e.symm.trans φ.symm).trans (adicComparison w).symm, ?_, ?_⟩
+  · exact (continuous_adicComparison_symm w).comp (hφ'.comp he')
+  · exact (he.comp hφ).comp (continuous_adicComparison w)
 
 end Langlands.KazhdanPatterson

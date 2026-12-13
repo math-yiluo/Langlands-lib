@@ -1,0 +1,5 @@
+# The centre in split coordinates
+
+Suppose a partner projection splits the coefficient system and each shape has $m$ blocks. `PartnerProjection.range_blockScalar` proves that the range of the size-$m$ diagonal similitude group in the block group is the full centre as a subgroup functor.
+
+The tensor formula for the algebra inclusion gives `splitPoints_blockScalar` on arbitrary test schemes. It repeats the diagonal entries of the selected matrix along the blocks and preserves the multiplier. Thus every point in the image is central by `BlockPointModel.mem_center_iff`. Conversely, that criterion forces the selected matrix of a central point to be diagonal and constant within each block. `selectDiagonal` takes one entry per block and uses the corresponding entries of the inverse to make a diagonal unit. The split point equivalence lifts this unit and the original multiplier to a point of the smaller diagonal group. Surjectivity of the label map and constancy on its fibres show that repeating these entries recovers the central point.

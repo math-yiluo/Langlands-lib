@@ -1,0 +1,9 @@
+# Elliptic character values distinguishing discrete and induced lifts
+
+`HasKPEllipticWitness n π hπ` asks for a nonzero ordinary local character value at a regular elliptic element whose $n$th power is regular semisimple and whose root-sum discriminant is nonzero. These are precisely the extra regularity conditions used in `EllipticStar.common_value`.
+
+For an irreducible essentially square-integrable representation of positive rank over a characteristic-zero nonarchimedean local field, `hasKPEllipticWitness_of_discrete` gives such a witness for every nonzero $n$. Otherwise, in any elliptic neighborhood on which the distribution has a local value, density gives a point satisfying the two extra conditions. Local uniqueness forces this value to be zero. Thus the trace vanishes on all elliptically supported test functions, contradicting elliptic discrete trace separation applied to the empty comparison family.
+
+In rank two, a split matrix has a characteristic polynomial with two nonunit linear factors, so it cannot be regular elliptic. The split support of the ordinary principal-series character therefore gives `rankTwoLinearPrincipal_elliptic_zero` for smooth inducing characters.
+
+`IsKPCharacterLift.not_discrete_of_rankTwoLinearPrincipal` combines these observations for the zero determinant twist and the prescribed Hilbert-symbol diagonal formula. Suppose one genuine representation lifts both to an ordinary principal series and to an ordinary representation with the same scalar character, trivial on the $n$th roots of unity. If the second representation were essentially square-integrable, elliptic lift comparison would equate its nonzero witness value to the vanishing principal-series value. This argument uses only elliptic comparison and makes no uniqueness assertion for general ordinary lifts.

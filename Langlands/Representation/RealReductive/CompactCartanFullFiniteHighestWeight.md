@@ -1,0 +1,11 @@
+# Finite-dimensional highest-weight modules for the full Lie algebra
+
+`compactCartanFullWeights` collects the weights with nonzero simultaneous Cartan eigenspace in a representation of the full complex Lie algebra. It is the counterpart of `compactCartanKWeights` for the translation factors in `CompactCartanFundamentalSeriesStatement`.
+
+`compactCartanReflectWeight_mem_fullWeights_of_neg` uses the root string argument of `CompactCartanWeightReflection` for any root whose raising and lowering operators are locally nilpotent. Given a weight vector with negative coroot evaluation, lower it as far as possible. The resulting primitive vector for the reversed triple has a natural number as its reversed weight. Raising along this string yields the reflected weight with a nonzero vector.
+
+`finiteDimensional_of_cyclic_fullHighestWeight` adapts the ordered word argument of `CompactCartanFiniteHighestWeight` to the full root system. The negative root words on the generator span. Evaluation of their weights, by imaginary part at any Cartan element nonnegative on the positive roots, is bounded above by evaluation of the highest weight. The same holds for all occurring weights by independence of eigenspaces. Dominance on the simple roots implies dominance by induction on the number of positive roots at smaller height. Thus any nondominant imaginary weight can be reflected in a simple root with negative evaluation. Evaluation at the regular chamber element increases by at least the minimum of one and all the positive root heights. The upper bound forces termination at a dominant weight of the same squared norm.
+
+At the trace dual of this dominant weight the upper bound implies, by positivity of the squared norm of the difference, that the norm is bounded by the norm of the highest weight. This gives a lower bound for the grading eigenvalues on all nonzero word vectors, hence on the entire spectrum. The negative word length bound gives finite dimensionality.
+
+`exists_finiteDimensional_fullHighestWeightModule` applies this to the quotient of `CompactCartanFullHighestWeightQuotient` for a connected group, compact Cartan and dominant analytically integral weight. It supplies a cyclic highest-weight vector and a Lie algebra representation. Irreducibility and a compatible group action are separate questions.

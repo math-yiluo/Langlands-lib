@@ -1,0 +1,5 @@
+# Reference transport for a Levi with a middle similitude group
+
+A `SimilitudeModel.LinearFrame` conjugates two linear matrices over the coefficient algebra. On the regular commutant this computes transport by any ambient frame with the same source and target. The proof uses the matrix coordinate isomorphism and `conj_eq_on_regular`.
+
+`ordinaryMiddle_transport` and `twistedMiddle_transport` compute the images of the product reference centralizer in the two ambient groups. The leading components are given by `leadingBaseMap` and `leadingUpperMap`. The middle components are ordinary and twisted centralizer transport in the smaller similitude group, for arbitrary choices of its conjugators. Indeed, the middle projection has linear matrix equal to the corresponding Levi block. Extension respects this identity, and applying the matrix homomorphism to the ordered norm gives the norm of the block. The middle component of the block frame therefore supplies a linear frame, so the regular commutant argument applies. The results are derived from the product coordinates and regular block transport identities in the Library.

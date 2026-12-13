@@ -1,0 +1,7 @@
+# The geometric radical from a block splitting cover
+
+`BlockBorelCover` stores a surjective étale morphism of affine schemes together with `ClosedFactors` over its source. Its three maps downstairs are a torus inclusion, a triangular subgroup inclusion, and a homomorphism from the triangular group to the torus. The number of factors is finite. The relative Borel and reductive properties in `pair` follow by `ClosedFactors.descend`.
+
+For any field point, `geometricDiagram` lifts its algebraic closure point through the cover by `algClosedPointLift`. Étaleness supplies local finite type for this lifting. The lifted point and the original field point give a commuting square, so `Diagram.pullbackSquare` produces the coordinate diagram for the iterated field extension.
+
+`radical` concerns the actual kernel inclusion of the field fibre of the projection. The torus is affine over the field by its closed inclusion into the reductive group, so this kernel inclusion is closed. Over the algebraic closure its image agrees on all tests with that of the kernel of the new projection by `kernel_range_baseChange` and `SubgroupFunctor.range_baseChangeHom`. Hence it satisfies the unitriangular test of `BlockPointModel.radical`. This gives the radical property over the algebraic closure. Since the triangular subgroup is also affine, `IsUnipotentRadical.of_baseChange` gives the property over the original field. Together these prove `LeviSubgroup.IsGeometricUnipotentRadical`.

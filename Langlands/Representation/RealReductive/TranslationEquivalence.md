@@ -1,0 +1,9 @@
+# Equivalences and quotients of translations
+
+The descent argument for limits of discrete series in A. W. Knapp, *Representation Theory of Semisimple Groups* (1986), Theorem 12.26, pp. 460–462, involves translations and their irreducible constituents. The following algebraic facts allow one to pass between the abstract translation and concrete models of the modules involved. They are derived here for general Harish-Chandra modules.
+
+`GKModule.translationCongr` restricts the tensor product of two intertwining equivalences to the generalized central block at a fixed character. The compact and Lie intertwining identities follow by induction on tensors. The Lie identity extends to the enveloping algebra, so the tensor map carries each generalized eigenvector to a generalized eigenvector for the same character. Applying this also to the inverse proves equality of the subspaces under transport. The restricted map intertwines both actions, giving `IsEquivalent.translation`. For a tensoring image, `isEquivalent_translation_of_tensoringImage` instead uses the given embedding and its range equality.
+
+`exists_compactSection` chooses a compact-invariant complement of the kernel of a surjective intertwiner by semisimplicity of the compact representation. Restriction to this complement is bijective. Its inverse, followed by inclusion, is a compact-equivariant right inverse.
+
+In `character_eq_of_block_quotient`, suppose the center acts by a character on a nonzero quotient of a generalized block. Lift a nonzero vector to the block. For each central element, subtract its prescribed scalar on the block. Some power of this difference annihilates the lift, as seen under the block inclusion. In the quotient, the same power acts by the corresponding power of the difference of the two scalar values. The chosen vector is nonzero, forcing the values to agree.

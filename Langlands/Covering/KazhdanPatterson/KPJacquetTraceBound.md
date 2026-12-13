@@ -1,0 +1,7 @@
+# The normalized Jacquet trace in the positive chamber
+
+`PositiveBlockScalars F B` consists of tuples of nonzero scalars whose valuations in the multiplicative value group are nondecreasing along the blocks of $B$. For a locally split cover by the $n$th roots of unity, `kpPositiveBlockLift` takes the $n$th power of a lift of the block scalar matrix. By `coverBlockScalarPower_mem_center` it lies in the center of the covered Levi. `projection_kpPositiveBlockLift` identifies its projection with the matrix of the componentwise $n$th powers.
+
+For an irreducible genuine representation square integrable modulo the center, `hasFiniteCentralTraceBound_kpNormalizedJacquet` proves admissibility of its normalized Jacquet module and finite control of the central translates indexed by these scalars. Thus one finite subset of this chamber and one constant suffice for all test functions and Haar measures as in `HasFiniteCentralTraceBound`.
+
+The square-integrability bound `maximal_unitDisc_of_squareIntegrable` on maximal Jacquet rays and the unitary central character imply temperedness by `tempered_of_maximal_unitDisc`. Taking positive integral powers preserves the valuation inequalities. Consequently `kpTemperedJacquet_norm_le_one` bounds the eigenvalues on the normalized Jacquet module at every indicated lift. Jacquet admissibility and finite length for the irreducible input allow `hasFiniteCentralTraceBound_of_eigenvalues` to turn this spectral estimate into the assertion for character distributions.

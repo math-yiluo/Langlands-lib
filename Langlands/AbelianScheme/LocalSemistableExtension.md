@@ -1,0 +1,7 @@
+# Local semistable extension with spectral integers
+
+Let $K$ be a complete nontrivially normed ultrametric field and $L/K$ finite. For a valuative relation on $L$, `HasSpectralIntegers K L` identifies the subring of valuation integers with the integers for the spectral norm extending the given norm on $K$. This gives a ring homomorphism on integers. If $L$ is a nonarchimedean local field for this relation, its residue field is finite. Transporting the residue field extension for the spectral norm gives a field map from the residue field of $K$ to that of $L$, so the latter cardinality is a positive power of the former.
+
+`exists_local_semistable_extension` assumes in addition that $K$ is proper as a metric space. For any abelian variety over $K$ it supplies a finite extension $E$ equipped with a nonarchimedean local field structure satisfying `HasSpectralIntegers K E` and a Néron model over its valuation ring with geometric semiabelian reduction.
+
+The proof adapts `PotentialSemistableReductionFromRaynaud`. Choose $n=3$ or $4$ invertible in the base integer ring and pass to a finite field extension over which the geometric $n$-torsion becomes rational. Equip that extension with the spectral norm and its valuative relation as in `Langlands.LocalField.FiniteExtension`. Properness passes to this finite dimensional normed space. The valuation compatibility gives the required identity of subrings, so $n$ is still a unit. Apply Néron model existence and Raynaud's criterion to the base change over this local field.

@@ -1,0 +1,7 @@
+# Character quotients of representations with character factors
+
+`HasCharacterQuotient ρ η` means that a nonzero complex linear functional intertwines $ρ$ with the one-dimensional character $η$. For a commuting action in finite dimension, the condition is equivalent to nonvanishing of the simultaneous generalized weight space of $η$. This relates two descriptions of a Jacquet weight in Labesse's separation argument (1990, Propositions 8 and 9). The filtration gives character factors, while Frobenius reciprocity uses character quotients.
+
+For the forward implication the simultaneous generalized weight spaces span the whole representation. If a functional of character $η$ is nonzero on a vector of generalized weight $ψ$, applying it to powers of $ρ(g)-ψ(g)$ shows that $η(g)=ψ(g)$ for each $g$. For the converse `DualEigenfunctional.exists_dual_eigenvector` gives a functional from a joint generalized eigenvector.
+
+For a filtration by characters, `HasCharacterFactors.hasCharacterQuotient_iff` identifies the character quotients with the characters appearing in the filtration. A nonzero weight space yields a label by `HasCharacterFactors.exists_eq_of_weightSpace_ne_bot`. Conversely, projection to a given graded line is a character quotient of the upper step. The corresponding nonzero generalized weight space embeds into the ambient weight space by `mem_weightSpace_of_subrepresentation`. This argument allows repeated characters on distinct graded lines.

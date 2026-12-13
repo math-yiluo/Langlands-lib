@@ -1,0 +1,7 @@
+# A regular elliptic norm at the stabilizing place
+
+For a `SimilitudeStableBaseChangeGlobalDatum` the map `stabilizingWeilLift` is the Weil unit evaluated at the completion at the stabilizing place. It takes a point of the original group to the diagonal point of the restriction of scalars. Under the affine test identification the unit is tensor extension, fixed by coefficient conjugation. Each of the $l$ factors in its ordered norm therefore equals the original lift. Multiplicativity gives the lift of the $l$th power, and the identity conjugator proves `stabilizingWeilLift_norm`.
+
+The unique place above the stabilizing place in the CM extension makes the completed center a field. Indeed, the completed tensor comparison identifies it with a product of completions indexed by a singleton. The completed CM involution acts nontrivially by `exists_localConjugation_ne`. Consequently the given maximal-Witt chart satisfies the hypotheses of `exists_regularElliptic_power_baseChange`. The scalar isomorphism in that theorem witnesses regularity with ellipticity in `IsSimilitudeRegularAt`.
+
+Combining these arguments gives `exists_stabilizing_regularNorm`. Applying `exists_stabilizingWindow_of_regularNorm` then proves `exists_stabilizingWindow` under the stabilizing bump hypothesis. Its open set is in the upper group, and each point of the set has a regular elliptic stable norm. This is a deduction from the local hypotheses on the global datum and the indicated affine and scalar extension results.

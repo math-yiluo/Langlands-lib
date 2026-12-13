@@ -1,0 +1,5 @@
+# Finite Lie quotients of scalar infinitesimal character
+
+`FiniteLieCharacterQuotientStatement` asserts that a nonzero finite-dimensional representation of the complexified Lie algebra of a real reductive group has a nonzero finite-dimensional quotient on which the enveloping center acts by a character. This elementary Lie module assertion is useful for filtering coefficients before coinduction, where the factors need only carry a Lie action.
+
+The proof is the eigenvalue argument for Schur's lemma applied directly to a quotient of smallest positive dimension. Such a quotient exists because the identity map is eligible. For a central element acting by $T$, choose an eigenvalue $c$. The operator $T-c$ commutes with the Lie action and has proper image by finite dimensionality. Its image carries the restricted action `BGChase.restrictLie` and is a quotient of the original module. Minimality forces that image to be zero. Thus every central element acts by a scalar, and `exists_hasSpecifiedInfinitesimalCharacter` assembles these scalars into an algebra character.
