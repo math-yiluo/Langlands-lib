@@ -1,11 +1,13 @@
 import Langlands.Covering.KazhdanPatterson.KPAdelicTorusMaximalAbelianStatement
 import Langlands.Covering.KazhdanPatterson.KPAdelicTorusCommutator
 import Langlands.Covering.KazhdanPatterson.KPIdelicTorusIsotropy
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.ClassGroup.MathlibComparison
+import Langlands.ClassFieldTheory.Global.Artin.IdeleComparison
 
 /-! # Maximal abelianness of the Kazhdan–Patterson adelic torus subgroup -/
 
 noncomputable section
+
+open Langlands.ClassFieldTheory.Global.Artin (nyllIdeleEquiv nyllIdeleEquiv_principalIdele)
 
 set_option autoImplicit false
 
@@ -37,8 +39,8 @@ private theorem rational_diagonal_eq_kpIdelicDiagonal (r : ℕ) (t : Fin r → K
   intro i j
   change algebraMap K (AdeleRing (𝓞 K) K) (Matrix.diagonal (fun a => (t a : K)) i j) =
     Matrix.diagonal (fun a =>
-      (IdeleGroup.equivAdeleRingUnits (IdeleGroup.principalIdele K (t a))).val) i j
-  simp only [IdeleGroup.equivAdeleRingUnits_principalIdele]
+      (nyllIdeleEquiv (IdeleGroup.principalIdele K (t a))).val) i j
+  simp only [nyllIdeleEquiv_principalIdele]
   by_cases hij : i = j
   · subst j
     rw [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_eq]
@@ -72,14 +74,14 @@ private theorem kpAdelicTorusMaximalAbelian_of_commutator {n r : ℕ} [NeZero n]
   let diag : (Fin r → Ideles K) →* AdelicGL K r :=
     GroupScheme.GeneralLinear.diagonalMatrixUnits (AdeleRing (𝓞 K) K)
   let e : (Fin r → IdeleGroup K) ≃* (Fin r → Ideles K) :=
-    MulEquiv.piCongrRight fun _ => IdeleGroup.equivAdeleRingUnits
+    MulEquiv.piCongrRight fun _ => nyllIdeleEquiv
   have hdiag : δ = diag.comp e.toMonoidHom := rfl
   have hscalar : (torusScalarPowerSubgroup (U := IdeleGroup K) c n r).map e.toMonoidHom =
       torusScalarPowerSubgroup (U := Ideles K) c n r := by
     ext t
     obtain ⟨w, rfl⟩ := e.surjective t
     rw [Subgroup.mem_map_equiv, MulEquiv.symm_apply_apply]
-    exact (mem_torusScalarPowerSubgroup_piCongr_iff IdeleGroup.equivAdeleRingUnits c n r w).symm
+    exact (mem_torusScalarPowerSubgroup_piCongr_iff nyllIdeleEquiv c n r w).symm
   have hrat :
       π.comp (σ.comp (GroupScheme.GeneralLinear.diagonalMatrixUnits K)) =
         δ.comp (kpPrincipalIdeleTuple K r) := by

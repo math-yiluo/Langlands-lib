@@ -104,7 +104,9 @@ def CoverRegularConstantTermPolynomialStatement
     (hA : IsSplitTorus A.toGrp) (hT : IsSplitTorus r.data.T.toGrp)
     (hK : IsIwasawaCompact p K)
     (jV : AdelicSubgroupPoints.adelicPoints F G (SubgroupFunctor.range (iV ≫ q)) →* E)
-    (b : E) {Ix : Type w} (φ : Ix → E → ℂ) : Prop :=
+    (b : E) {Ix : Type w} [Fintype Ix] (φ : Ix → E → ℂ) : Prop :=
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   have := ‹IsAffine Q.X.left›;
   have := ‹IsAffine V.X.left›;
   have := ‹IsClosedImmersion q.hom.hom.left›;

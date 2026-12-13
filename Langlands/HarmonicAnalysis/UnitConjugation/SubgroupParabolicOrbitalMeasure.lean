@@ -58,8 +58,10 @@ variable [MeasurableSpace A] [BorelSpace A] [MeasurableSpace Aˣ]
 
 /-- Restricting the ambient orbital measure to a subgroup containing the
 commutators restricts the parabolic measure in its Levi and compact coordinates. -/
-def SubgroupParabolicOrbitalMeasureStatement (νM : Measure Q) (ν : Measure Upper)
+def SubgroupParabolicOrbitalMeasureStatement [CharZero F] (νM : Measure Q) (ν : Measure Upper)
     (μK : Measure K) (νG : Measure QG) (c : ℝ≥0∞) : Prop :=
+  have := ‹BorelSpace (LeftQuotient (conjugationCentralizer (X : A)))›;
+  have := ‹BorelSpace A›;
   IsOpen (Γ : Set Aˣ) → commutator Aˣ ≤ Γ →
   IsClosedEmbedding (orbitalPoint (X : A)) → Measurable (parabolicOrbitalPoint F X K) →
   (νM.prod (ν.prod μK)).map (parabolicOrbitalPoint F X K) =

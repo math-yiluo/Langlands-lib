@@ -25,6 +25,7 @@ local notation "absE" => LocalField.residueNormalizedAbsoluteValue E.Carrier
 /-- In the principal-unit shift, the transfer-factor ratio cancels the
 prescribed-slope orbital scaling factor. -/
 def CyclicPrincipalShiftFactorStatement : Prop :=
+  have := ‹IsScalarTower (Padic p) F.Carrier E.Carrier›;
   ∀ (_he : (TF).ramificationIndex = (TE).ramificationIndex) {r n : ℕ}
     (b : Module.Basis (Fin r) F.Carrier E.Carrier)
     (σ : E.Carrier ≃ₐ[F.Carrier] E.Carrier), IsCyclicAlgebra σ r →

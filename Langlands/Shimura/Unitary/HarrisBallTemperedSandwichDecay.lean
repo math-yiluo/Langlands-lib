@@ -33,7 +33,8 @@ local notation "op" => integratedCompactSupportAction π hc μ
 
 /-- Tempered diagonal coefficients on a dense subspace give exponential bounds
 for two fixed compact smoothings of the positive boost. -/
-def HarrisBallTemperedSandwichDecayStatement : Prop :=
+def HarrisBallTemperedSandwichDecayStatement
+    [SecondCountableTopology (HarrisUnitaryGroup (r + 2) I d)] [μ.IsMulRightInvariant] : Prop :=
   (∀ g x y, ⟪π g x, π g y⟫_ℂ = ⟪x, y⟫_ℂ) →
     ∀ (V : Submodule ℂ E), Dense (V : Set E) →
       (∀ v ∈ V, ∀ p : ℝ, 2 < p →

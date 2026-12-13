@@ -1,0 +1,7 @@
+# Recognition of a split Borel pair in block matrix coordinates
+
+`BlockPresentation t p` records a closed immersion of a group into a general linear group over an affine base. Its image is the block Levi determined by equal weights of `w`. A second weight function `e` is injective. The closed torus map composed with the immersion has the entire diagonal as image, and the closed subgroup map `p` has image cut out by triangularity for `e`. The hypotheses are equalities of subgroup functors on arbitrary tests.
+
+The criterion combines the general linear cocharacter calculations of `Dynamic.GeneralLinearOrbit` with the closed subgroup formulas of `Dynamic.ClosedSubgroup`. The centralizer for `w` is reductive. The diagonal image identifies the torus with the split torus of tuples of units. The cocharacter for `e` lifts through this image to `regularCocharacter`. Its centralizer inside the given group is precisely the torus. Thus the torus is self-centralizing, and base change of its centralizer gives fibrewise maximality. Its dynamic parabolic is represented by `p`, so `isRelativeBorelSubgroup_of_torusCentralizer` gives a relative Borel.
+
+Over a field, for a connected reductive ambient group, `radical` takes a closed subgroup of the Borel whose composite image is cut out by the unitriangular equations. The dynamic identity-limit formula and `dynamicGeometricUnipotentRadical` identify the geometric unipotent radical. The Borel is affine by closedness, so `IsGeometricUnipotentRadical.leviSubgroup` gives the predicate used for rational Levi subgroups.

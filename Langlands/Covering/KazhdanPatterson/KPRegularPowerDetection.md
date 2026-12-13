@@ -1,0 +1,7 @@
+# Detecting characters at regular powers in the block covers
+
+`regularPowerTuples` is the set of tuples in a product of covers of the linear blocks for which every projection is both regular semisimple and an $n$-th power in the corresponding general linear group. The power is taken in the linear group. No condition is imposed on the choice of lift.
+
+For a nonempty family of blocks over a nonarchimedean local field, with $n$ nonzero in the field, `detects_regularPowerTuples` assumes the factorwise character density property over the regular semisimple sets and proves `DetectsNearOne` on these tuples. Given an identity neighborhood in the product, choose a rectangle inside it. In each block intersect the specified neighborhood with the preimage of the power range. This is still an identity neighborhood by `localFieldPowerMapOpenAtOne_generalLinear` and continuity of the projection. The product character detection theorem now supplies a nonzero character value in this smaller rectangle over regular semisimple elements.
+
+The lemma `ae_regular` uses properness and surjectivity of the finite cover projection to push Haar measure to a Haar measure on the linear group. The regular locus there is conull by `BaseChange.regularSemisimpleOpenConull`, hence its preimage is conull. In characteristic zero, `densities` combines this fact with the **hypothesis** `KPCharacterLocalIntegrabilityStatement` for a positive-rank Kazhdan–Patterson block. It uses the integrability, distribution and local value parts of that statement. No discriminant bound is needed.

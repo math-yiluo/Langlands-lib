@@ -16,4 +16,6 @@ and the geometric Artin convention. At a real place, the quadratic symbol
 agrees with the action of complex conjugation when the first argument and the
 square of the radical are both negative. The complex-place symbol and Artin
 factor are trivial. The proof multiplies the local comparisons over the
-finitely many contributing places and uses multiplicativity of the character.
+finitely many contributing places and applies `character_product` from
+`Langlands.ClassFieldTheory.Global.Artin.CharacterProduct` to the Kummer
+character composed with inversion.

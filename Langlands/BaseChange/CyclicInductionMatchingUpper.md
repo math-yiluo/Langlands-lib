@@ -1,0 +1,7 @@
+# Pulling back matching at one inducing matrix
+
+`cyclicInductionMatchingUpper` proves `CyclicInductionMatchingUpperStatement`. Let \(e:E\to L\) be a bicontinuous algebra equivalence over the base field \(F\), and let \(c\) apply \(e\) to matrix entries. Matching at \(c(\gamma)\) with the transported basis, automorphism, scalar, and pushforward measure implies matching at \(\gamma\) with upper test \(f\circ c\). The lower measure and test stay fixed. All three fields have independent universe parameters.
+
+This is the pointwise form of the argument for `areKappaMatching_pullbackUpper`. It uses the restriction and transfer factor identities of `CyclicInductionMatchingRingEquiv` with the identity on the base field. In particular `restrictionEmbedding_upperEquiv` gives equality of the restricted matrices, which survives the common reindexing. The proof expresses matching as a predicate of that matrix to transport the lower centralizer and quotient measure types together.
+
+The isomorphisms `WeightedOrbitalEquiv.centralizerEquiv` and `WeightedOrbitalEquiv.quotientEquiv` push the inducing measures forward compatibly. Commutation of restriction with \(c\) gives equality of their required centralizer images in the base group. The resulting equality uses the same weighted integral on the base group. The ordinary orbital integral pulls back by `integrable_and_twistedOrbitalIntegral_map_equiv` with the identity twist.

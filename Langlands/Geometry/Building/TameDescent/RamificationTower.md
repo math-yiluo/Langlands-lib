@@ -7,7 +7,8 @@ comparisons needed to apply the two descent steps over general nonarchimedean
 local fields.
 
 `tameDescentIntermediateField` is the fixed field of the zero lower
-ramification group for the spectral valuation. This subgroup is normal, so
+ramification group for the spectral valuation. It is defined by `Langlands.Ramification.Wintenberger.inertiaField`.
+This subgroup is normal, so
 the fixed field is Galois over the base. The inertia fixed-field results in
 `FontaineWintenberger.Ramification.Fields.Inertia` give the DVR indices
 \(e(U/F)=1\) and \(e(L/U)=[L:U]\).

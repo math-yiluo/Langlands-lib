@@ -41,7 +41,9 @@ variable (hP : P.IsMinimal) {I : Type u} [Fintype I] (e : Module.Basis I ℝ P.c
 local notation "Δ" => P.simpleRestrictedRoots
 local notation "L" => (P.chamberLogarithmicCoordinates hP e)
 
-private theorem compactTranslateJetEvaluation_chamberLogarithmicJets
+/-- The compact-translate evaluation of the real logarithmic jets gives the
+original function at the indicated Cartan point. -/
+theorem compactTranslateJetEvaluation_chamberLogarithmicJets
     (hf : ContMDiff 𝓘(ℝ, R.lieAlgebra) 𝓘(ℝ, ℂ) ∞ f)
     {J : Type u} [Fintype J] (c : Module.Basis J ℂ (compactTranslateSpace R f)) (N : ℕ)
     (H : P.splitPart) (k : R.maximalCompact × R.maximalCompact) :

@@ -6,6 +6,10 @@ with \(K^\times(\mathbb A_K^\times)^n\). This is the self-orthogonality of the
 principal image modulo powers, as in Weil, *Basic Number Theory*, Chapter XIII,
 §5, Proposition 8.
 
+`hilbert_kummer_character` verifies `IsKummerArtinCharacter` for the pairing
+against principal idèles. The forward implication then applies
+`mem_principal_sup_powers_of_kummer` in
+`Langlands.ClassFieldTheory.Global.Artin.KummerPowerCriterion`.
 An idèle in the annihilator has inverse Artin automorphism fixing the generating
 radicals of every full S-unit Kummer extension. The Hilbert–Artin comparison gives
 this for each radical, and generation gives triviality of the Artin symbol.

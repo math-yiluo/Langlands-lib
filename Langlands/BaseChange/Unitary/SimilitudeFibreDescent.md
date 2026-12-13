@@ -1,0 +1,5 @@
+# Descent of conjugators
+
+Consider a group of geometric points with a coefficient action commuting with the twist, and let the rational group be the fixed points. Suppose each element of the fibre is a twisted conjugate of one fixed rational element, with a conjugator fixed by the kernel of a common finite quotient of the acting group. Suppose also that the centralizer over this intermediate field is abelian and satisfies the finite power-class and torsion conditions at the quotient order.
+
+For each chosen conjugator $c$, the difference $s(c)c^{-1}$ lies in the centralizer and is fixed by the kernel. These differences factor through the finite quotient and form a cocycle there. The finite code theorem reduces finiteness of rational orbits to the case where two cocycles differ by a coboundary. Multiplying the first conjugator on the left by the corresponding centralizer element makes their differences equal. The quotient of the adjusted conjugator and the second one is then fixed, so it comes from a rational conjugator.

@@ -1,5 +1,5 @@
 import Langlands.KTheory.NumberFieldHilbertProductStatement
-import Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.GlobalArtinCompatibility
+import Langlands.ClassFieldTheory.Global.Artin.CharacterProduct
 
 /-!
 # Proof of Hilbert reciprocity over a number field
@@ -10,7 +10,7 @@ containing a primitive `n`-th root of unity, it adjoins an `n`-th root `β` of `
 writes every local Hilbert symbol of `a` and `b` as the Kummer character of `β`
 evaluated at the inverse of the local Artin factor of the principal idèle of `a`.
 The global Artin product formula for principal idèles
-(`chosenLocalArtin_product_principalIdele`) then gives the product formula.
+(`character_product_principal`) then gives the product formula.
 -/
 
 noncomputable section
@@ -18,6 +18,8 @@ noncomputable section
 namespace Langlands.KTheory
 
 open NumberField IsDedekindDomain GlobalClassFieldTheory.Reciprocity
+open Langlands.ClassFieldTheory.Global.Artin (finiteFactors infiniteFactors finiteFactors_support
+  character_product_principal)
 open AlgebraicNumberTheory.Valuations HilbertRamification
 open Langlands.ClassFieldTheory.Local.Artin
 open Polynomial Langlands.ClassFieldTheory.Local.KummerNorm
@@ -241,11 +243,9 @@ theorem numberFieldHilbertProduct :
   let χ : Gal(L / K) →* rootsOfUnity n K :=
     (kummerCharacter hζ hβ).comp (MulEquiv.inv (Gal(L / K))).toMonoidHom
   let x := IdeleGroup.principalIdele K a
-  let finite (v : HeightOneSpectrum (𝓞 K)) :=
-    chosenFinitePlaceArtinMonoidHom (L := L) v (IdeleGroup.finiteComponent v x)
-  let infinite (v : InfinitePlace K) :=
-    chosenInfinitePlaceArtinMonoidHom (L := L) v (IdeleGroup.infiniteComponent v x)
-  have hs := finitePlaceArtinFactors_hasFiniteMulSupport (L := L) x
+  let finite := finiteFactors L x
+  let infinite := infiniteFactors L x
+  have hs : Function.HasFiniteMulSupport finite := finiteFactors_support (L := L) x
   have hfinite : (fun v => finiteHilbertSymbol hζ v a b) = χ ∘ finite := by
     funext v
     change _ = kummerCharacter hζ hβ (finite v)⁻¹
@@ -257,8 +257,6 @@ theorem numberFieldHilbertProduct :
   rw [hfinite, hinfinite]
   refine ⟨hs.fun_comp (map_one χ), ?_⟩
   change (∏ v, χ (infinite v)) * (∏ᶠ v, χ (finite v)) = 1
-  rw [← map_prod, ← χ.map_finprod hs, ← map_mul]
-  rw [show (∏ v, infinite v) * (∏ᶠ v, finite v) = 1 from
-    chosenLocalArtin_product_principalIdele (L := L) a, map_one]
+  exact character_product_principal χ a
 
 end Langlands.KTheory

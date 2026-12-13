@@ -1,6 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.KPNumberFieldAdelicCover
 import Langlands.KTheory.NumberFieldHilbertSymbol
-import Nyll.ClassFieldTheory.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.SupportedIdeleIndex
+import Langlands.ClassFieldTheory.Global.ArchimedeanPowerIndex
 
 /-! # Product of the local power-class masses at a simple-root divisor -/
 
@@ -11,7 +11,7 @@ set_option autoImplicit false
 namespace Langlands.KazhdanPatterson
 
 open NumberField IsDedekindDomain KummerTheory KTheory
-open GlobalClassFieldTheory.ClassFieldAxiom
+open Langlands.ClassFieldTheory.Global (archimedeanPowerIndex prod_archimedeanPowerIndex_mul_degree)
 
 universe u
 
@@ -55,21 +55,18 @@ theorem kpSimpleDivisorMassProduct : KPSimpleDivisorMassProductStatement (K := K
       abs_of_nonneg (by positivity : 0 ≤ (n.val : ℝ) ^ Module.finrank ℚ K)] at h
     rw [Finset.prod_coe_sort, ← finprod_eq_prod_of_mulSupport_subset A hsupport]
     exact h
-  let signIndex (w : InfinitePlace K) : ℕ := if w.IsReal ∧ Even (n : ℕ) then 2 else 1
-  let b : ℝ := ∏ w, (signIndex w : ℝ)
+  let b : ℝ := ∏ w : InfinitePlace K, (archimedeanPowerIndex n w : ℝ)
   have hb : b ≠ 0 := by
     apply Finset.prod_ne_zero_iff.mpr
     intro w _
-    simp only [signIndex]
+    simp only [archimedeanPowerIndex]
     split <;> norm_num
   have hsign : b * (n.val : ℝ) ^ Module.finrank ℚ K =
       (n.val : ℝ) ^ (2 * Fintype.card (InfinitePlace K)) := by
-    simpa only [Nat.cast_mul, Nat.cast_prod, Nat.cast_pow, b, signIndex] using
-      congrArg (fun x : ℕ => (x : ℝ))
-        (prod_infinitePlace_nthPowerIndex_mul_natDegree (K := K) n hζ)
+    exact prod_archimedeanPowerIndex_mul_degree n hζ
   have harch : (∏ w : InfinitePlace K, kpSimpleDivisorInfiniteClassMass (n : ℕ) w) =
       (n.val : ℝ) ^ Fintype.card (InfinitePlace K) / b := by
-    simp only [kpSimpleDivisorInfiniteClassMass, signIndex,
+    simp only [kpSimpleDivisorInfiniteClassMass, archimedeanPowerIndex,
       Finset.prod_div_distrib, Finset.prod_const, Finset.card_univ, b]
   rw [harch]
   change _ * (∏ v : S, A v.1 / (n.val : ℝ)) = _

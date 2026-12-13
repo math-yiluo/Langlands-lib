@@ -52,6 +52,10 @@ variable {F : Type u} [Field F] [NumberField F]
 /-- The regular family comparison passes between two presentations of the
 source parabolic with the same represented radical and compatible parameters. -/
 def CoverEisensteinFamilySourceRangeStatement : Prop :=
+  have := ‹IsClosedImmersion p₂.hom.hom.left›;
+  have := ‹IsClosedImmersion p₁.hom.hom.left›;
+  have := ‹IsAffine P₂.X.left›;
+  have := ‹IsAffine P₁.X.left›;
   f.hom ≫ p₁ = p₂ → SubgroupFunctor.range p₁ = SubgroupFunctor.range p₂ →
   SubgroupFunctor.range (iU₁ ≫ p₁) = SubgroupFunctor.range (iU₂ ≫ p₂) →
   parabolicCoverSubgroup σ iU₂ l₂ jU₂ ≤ parabolicCoverSubgroup σ iU₁ l₁ jU₁ →

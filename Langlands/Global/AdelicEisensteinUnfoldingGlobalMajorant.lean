@@ -131,6 +131,8 @@ theorem intertwiningRationalCoset_fiber_le_stabilizer
 polynomial-weighted integrable majorant on the full rational stabilizer
 quotient in the geometric unfolding. -/
 def EisensteinUnfoldingGlobalMajorantStatement (iU : U ⟶ P) (l : M ⟶ P) : Prop :=
+  have := ‹IsClosedImmersion p.hom.hom.left›;
+  have := ‹IsAffine P.X.left›;
   0 < N → Smooth V.X.hom → ConnectedSpace V.X.left → IsUnipotent V →
   IsRationalLeviSubgroup l → LeviSubgroup.IsGeometricUnipotentRadical iU →
   ∀ (φ : AdelicGroupPoints F G → ℂ),
@@ -150,5 +152,9 @@ theorem eisensteinUnfoldingGlobalMajorant :
   exact exists_integrable_unfolding_majorant hK j w rho hN hV hVc hVu
     (stabilizerRationalSubgroup F p j wA) (isDiscrete_stabilizerRationalSubgroup F p j wA)
     (intertwiningRationalCoset_fiber_le_stabilizer j w) hl hU φ hinv lam b hb hb0 d hd hbound
+
+theorem eisensteinUnfoldingGlobalMajorant_explicit (iU : U ⟶ P) (l : M ⟶ P) :
+    EisensteinUnfoldingGlobalMajorantStatement hK j w rho iU l :=
+  eisensteinUnfoldingGlobalMajorant hK j w rho
 
 end Langlands.Global.AdelicGroupPoints

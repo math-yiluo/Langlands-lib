@@ -148,7 +148,8 @@ set_option hygiene false in local notation "j" =>
 
 /-- One can choose the same radical and compact Haar measures in the
 compact-radical-Levi decomposition and in the explicit orbital descent. -/
-def ArchimedeanParabolicHaarDataStatement (μG : Measure G) (μM : Measure M) : Prop :=
+def ArchimedeanParabolicHaarDataStatement [CompactSpace K] (μG : Measure G) [μG.IsHaarMeasure]
+    (μM : Measure M) [μM.IsHaarMeasure] : Prop :=
   μG.IsMulRightInvariant ∧ μG.IsInvInvariant ∧
   ∃ (ν : Measure U) (κ : Measure K) (c : ℝ≥0),
     ν.IsHaarMeasure ∧ κ.IsHaarMeasure ∧ 0 < c ∧ μG = c • Measure.map j ((μM.prod ν).prod κ) ∧

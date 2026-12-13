@@ -122,8 +122,9 @@ variable {E : Type v} [NormedField E] [NormedAlgebra F E] [IsUltrametricDist E]
 /-- A uniformly bounded tuple of extension coefficients that yields a matrix
 unit with bounded inverse yields a base-field matrix unit in the same span.
 The new size is bounded by a constant times a power of the two size bounds. -/
-def FixedExtensionMatrixUnitDescentBoundStatement (F : Type u) [NormedField F] (E : Type v)
-    [NormedField E] [NormedAlgebra F E] (ι : Type w) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+def FixedExtensionMatrixUnitDescentBoundStatement (F : Type u) [NormedField F]
+    [IsUltrametricDist F] [Infinite F] (E : Type v) [NormedField E] [NormedAlgebra F E]
+    [IsUltrametricDist E] (ι : Type w) [Fintype ι] [DecidableEq ι] [Nonempty ι]
     (J : Type z) [Fintype J] : Prop :=
   ∀ B : ℝ, 0 ≤ B → ∃ C : ℝ, 1 ≤ C ∧
     ∀ (M : J → Matrix ι ι F) (x : J → E) (h : (Matrix ι ι E)ˣ) (r s : ℝ),
@@ -211,6 +212,12 @@ theorem fixedExtensionMatrixUnitDescentBound [Infinite F] : FixedExtensionMatrix
       _ = (C₀ * T ^ d) * (s * r) ^ d := by rw [mul_pow, mul_pow]; ring
       _ ≤ C * (s * r) ^ d := mul_le_mul_of_nonneg_right (le_max_right _ _)
         (pow_nonneg (zero_le_one.trans hsr) _)
+
+theorem fixedExtensionMatrixUnitDescentBound_explicit (F : Type u) [NormedField F]
+    [IsUltrametricDist F] [Infinite F] (E : Type v) [NormedField E] [NormedAlgebra F E]
+    [IsUltrametricDist E] (ι : Type w) [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    (J : Type z) [Fintype J] : FixedExtensionMatrixUnitDescentBoundStatement F E ι J :=
+  fixedExtensionMatrixUnitDescentBound
 
 end FixedExtension
 

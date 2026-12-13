@@ -1,9 +1,6 @@
 import Langlands.Geometry.Building.TameDescent.BuildingDescent
-import FontaineWintenberger.APF.BaseChange.EmbeddingComparison
+import Langlands.LocalFactor.Ramification.Wintenberger.InertiaField
 import Langlands.GaloisCohomology.Local.Arithmetic.SeparableClosure
-import Langlands.LocalFactor.Ramification.Wintenberger.FieldClass
-import FontaineWintenberger.Ramification.Fields.Inertia
-import FontaineWintenberger.Ramification.Upper.Transport
 import Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.FiniteExtensionCompleteDVF
 import Nyll.ValuedFieldTheory.LocalField.NonarchimedeanLocalField.SeparableNormValuation
 
@@ -65,73 +62,28 @@ variable (F L : Type u)
   [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
   [Algebra F L] [FiniteDimensional F L] [IsGalois F L]
 
-local instance baseNormedField : NontriviallyNormedField F := LocalGalois.localNormedField F
-
-local instance basePerfectResidueLocalField : FontaineWintenberger.IsPerfectResidueLocalField F :=
-  Ramification.Wintenberger.localField_isPerfectResidueLocalField F
-
-local notation "v" => FontaineWintenberger.spectralValuation F L
-local notation "B" => FontaineWintenberger.spectralIntegerRing F L
-local notation "I" => FontaineWintenberger.lowerRamificationGroup (L ≃ₐ[F] L)
-    (IsLocalRing.maximalIdeal B) 0
-
 /-- The maximal unramified intermediate field of the finite Galois extension. -/
-def tameDescentIntermediateField : IntermediateField F L := IntermediateField.fixedField I
+def tameDescentIntermediateField : IntermediateField F L :=
+  Ramification.Wintenberger.inertiaField F L
 
 local notation "U" => tameDescentIntermediateField F L
-local notation "w" => Valuation.comap (algebraMap U L) v
-local notation "A" => Valuation.valuationSubring w
-local notation "O" => Valuation.valuationSubring (NormedField.valuation (K := F))
 
-instance tameDescentIntermediateField_isGalois : IsGalois F U := by
-  unfold tameDescentIntermediateField
-  infer_instance
+instance tameDescentIntermediateField_isGalois : IsGalois F U :=
+  Ramification.Wintenberger.inertiaField_isGalois F L
 
 variable [ValuativeExtension F L]
 
-omit [TopologicalSpace L] [IsNonarchimedeanLocalField L] [FiniteDimensional F L] in
-private theorem spectral_le_iff (x y : L) : v x ≤ v y ↔ x ≤ᵥ y := by
-  change spectralNorm F L x ≤ spectralNorm F L y ↔ x ≤ᵥ y
-  exact (vle_iff_spectralNorm_le (K := F) x y).symm
-
-private def baseIntegerEquiv : O ≃+* 𝒪[F] :=
-  RingEquiv.subringCongr (LocalGalois.localNormedField_integer F)
-
-private def topIntegerEquiv : B ≃+* 𝒪[L] :=
-  RingEquiv.subringCongr (by
-    ext x
-    change v x ≤ 1 ↔ valuation L x ≤ 1
-    rw [← map_one v, ← map_one (valuation L), spectral_le_iff F L,
-      (valuation L).vle_iff_le])
-
-private def intermediateIntegerEquiv : A ≃+* 𝒪[U] :=
-  RingEquiv.subringCongr (by
-    ext x
-    change w x ≤ 1 ↔ valuation U x ≤ 1
-    rw [← map_one w, ← map_one (valuation U), Valuation.comap_apply,
-      Valuation.comap_apply, spectral_le_iff F L,
-      ValuativeExtension.vle_iff_vle, (valuation U).vle_iff_le])
-
 /-- The lower step of the inertia fixed-field tower has normalized index one. -/
 theorem tameDescentIntermediateField_index : IsRamificationIndex F U 1 := by
-  let : IsDiscreteValuationRing A :=
-    FontaineWintenberger.intermediate_spectral_isDiscreteValuationRing F L U
-  have h := FontaineWintenberger.local_ramificationIdx_ringEquiv (baseIntegerEquiv F)
-    (intermediateIntegerEquiv F L) (fun _ => Subtype.ext rfl)
-  have h := (FontaineWintenberger.inertia_fixedField_ramificationIdx F L).symm.trans h.symm
-  rw [h]
+  rw [← Ramification.Wintenberger.inertiaField_index F L]
   exact isRamificationIndex_integerRing F U
 
 /-- The upper step of the inertia fixed-field tower has normalized index equal to its degree. -/
 theorem tameDescentIntermediateField_topIndex :
     IsRamificationIndex U L (Module.finrank U L) := by
-  let : IsDiscreteValuationRing A :=
-    FontaineWintenberger.intermediate_spectral_isDiscreteValuationRing F L U
-  have h := FontaineWintenberger.local_ramificationIdx_ringEquiv (intermediateIntegerEquiv F L)
-    (topIntegerEquiv F L) (fun _ => Subtype.ext rfl)
-  have hdegree : Module.finrank U L = (𝓂[L] : Ideal 𝒪[L]).ramificationIdx 𝒪[U] :=
-    (FontaineWintenberger.inertia_fixedField_top_ramificationIdx_eq_field_finrank F L).symm.trans h.symm
-  rw [hdegree]
+  have h : (𝓂[L] : Ideal 𝒪[L]).ramificationIdx 𝒪[U] = Module.finrank U L :=
+    Ramification.Wintenberger.inertiaField_topIndex F L
+  rw [← h]
   exact isRamificationIndex_integerRing U L
 
 /-- The upper degree is the normalized index of the entire extension. -/

@@ -1,5 +1,5 @@
 import Langlands.LocalField.ResidueNormalization
-import Nyll.ClassFieldTheory.LocalClassFieldTheory.Finite.LocalReciprocity.SemilinearNaturality
+import Langlands.ClassFieldTheory.Local.Artin.ValuationCompatibility
 
 /-! # Valuations along homeomorphic ring isomorphisms of local fields
 
@@ -175,9 +175,8 @@ include he he' in
 /-- The valuation of `F` is the comap of the valuation of `F'`, up to equivalence: the
 hypothesis of the semilinear naturality of the local Artin map. -/
 theorem semilinearValuationCompatible :
-    LocalClassFieldTheory.SemilinearValuationCompatible F F' e := by
-  let _ : Algebra F F' := e.toRingHom.toAlgebra
-  exact ⟨fun x y => (valuation_le_map_iff e he he' x y).symm⟩
+    LocalClassFieldTheory.SemilinearValuationCompatible F F' e :=
+  ClassFieldTheory.Local.Artin.PreservesValuationOrder.semilinear (valuation_le_map_iff e he he')
 
 include he he' in
 /-- A homeomorphic ring isomorphism preserves the normalized valuation. -/

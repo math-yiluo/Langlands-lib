@@ -1,0 +1,7 @@
+# Local character values and finite multiplicities
+
+The structure `ProductDetection.Copies ι π ρ` records a complex linear equivalence from the space of π to an indexed family of vectors in the space of ρ. The action in each coordinate is ρ. This is a convenient presentation of a finite direct sum when ι is finite.
+
+For admissible representations, `Copies.distribution_eq` proves that the distribution of π is the cardinality of ι times that of ρ. Write the integrated operator as the sum of its projections followed by the corresponding coordinate inclusions. Cyclicity of the finite rank trace moves each inclusion to the other end. Equivariance of the projection then identifies each trace with the trace of the integrated operator for ρ. For a nonempty finite family, `Copies.value` divides the local distribution identity by this multiplicity to recover a local character value of ρ.
+
+The auxiliary lemma `admissible_comp_open` pulls back admissibility along a continuous open homomorphism by computing fixed spaces for images of open subgroups. For an open embedding with second countable domain, `restrict_value` uses extension by zero of test functions and the pulled back Haar measure to restrict a local character value. Independence from the Haar measure follows from the corresponding twisted character lemma at the identity intertwiner. These facts give a way to transfer values from a representation that splits into copies only upon restriction to an open subgroup.

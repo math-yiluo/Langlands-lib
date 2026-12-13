@@ -15,7 +15,7 @@ Eisenstein series on the cover of `GL_r(𝔸_K)` over a totally complex field
 Theorem II.2.3 (`KPEisensteinWhittakerContinuationProperties`).
 
 Fix the finite part `G` of the sections. For a reference tuple `F⁰` of flat families whose
-complex Jacquet integrals do not vanish at one parameter, with a section `f⁰` factoring through
+continued Jacquet integrals do not vanish at one parameter, with a section `f⁰` factoring through
 `G` and `F⁰`, the function
 
 `Φ(ν) = π^{N} · ∏_{i<j} Λ_{ij}(1 + n(ν_i - ν_j)) · W(Eis ν f⁰) / ∏_v N_v(s_v + ν) Jac(F⁰_v(s_v + ν))`
@@ -29,7 +29,7 @@ integrals, makes the representation independent of the reference section.
 * The factorization with the normalized complex Jacquet integrals holds on a dense open set,
   where the continuation `J_v` agrees with the entire continuation by the identity theorem.
 * Near a parameter `ν₀` in the closed positive chamber off the root hyperplanes, a second
-  reference family whose Jacquet integrals do not vanish at `s_v + ν₀` exhibits `Φ` as
+  reference family whose continued Jacquet integrals do not vanish at `s_v + ν₀` exhibits `Φ` as
   `π^{N} · h · ∏_v Γ^n_ℂ · ∏_v L-product⁻¹ / ∏_v Jac`, with `h` the holomorphic function of
   Theorem II.2.3; `Γ^n_ℂ` is holomorphic at `s_v + ν₀` because `Re(s_{v,i} - s_{v,j}) = l_i - l_j`.
 * At an exceptional character, `n(s_{v,i} - s_{v,j}) = j - i` and the angular weights are equal,
@@ -156,10 +156,188 @@ variable {K : Type u} [Field K] [NumberField K] [IsTotallyComplex K]
 
 local notation "Place" => NumberField.InfinitePlace K
 
-/-- **Corollary II.2.4 from Theorem II.2.3.** On the cover given by `D`, with continuous complex
-splittings `j` and a finite coefficient group, the first and third assertions of Theorem II.2.3
-imply the continuation, singularity bound and residue of the finite Whittaker coefficient. -/
-theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuationProperties
+open Langlands.Automorphic
+open scoped NNReal
+
+local notation "Parameters" => (Fin r → ℂ)
+local notation "ComplexFunctions" => (Langlands.GeneralLinear r ℂ → ℂ)
+
+/-- The two Whittaker assertions of II.2.3 tested throughout on the submodules `S ω`. -/
+def KPEisensteinWhittakerOnSections
+  {K : Type u} [Field K] [NumberField K] [CompactSpace (AdeleQuotient K)]
+  {n r : ℕ} [NeZero n] {A : Type w} [CommGroup A]
+  (D : RestrictedProductCocycleData (adelicTameLinearLevel (kpNumberFieldIntegralRings (K := K))
+    (kpNumberFieldTamePlaces (K := K) n) r) A) (c : ℤ)
+  [∀ v, TopologicalSpace (D.localCocycle v).Extension]
+  [∀ v, IsTopologicalGroup (D.localCocycle v).Extension]
+  (hOpen : ∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
+  (hπ : ∀ v, IsLocalHomeomorph (projection (D.localCocycle v)))
+  (hA : ∀ a : A, a ^ n = 1) (σ : RationalGL K r →* D.cocycle.Extension)
+  (hσ : ∀ γ, kpNumberFieldAdelicProjection D (σ γ) = AdelicGL.rational K r γ)
+  (ε : A →* ℂˣ)
+  (S : (kpPowerCenterPreimage D c →* ℂˣ) → Submodule ℂ (D.cocycle.Extension → ℂ)) : Prop :=
+  ∀ (ω : kpPowerCenterPreimage D c →* ℂˣ) (l : Fin r → ℝ),
+    IsKPEisensteinCharacter D c σ ε ω → IsKPEisensteinExponent D c ω l →
+    ∀ χ : Fin r → Fin r → HeckeCharacter K,
+      (∀ i j : Fin r, i < j → IsKPRootPowerHeckeCharacter D c ω i j (χ i j)) →
+    ∀ Λ : Fin r → Fin r → ℂ → ℂ, (∀ i j : Fin r, i < j → (χ i j).IsCompletedLFunction (Λ i j)) →
+    ∀ (Eis : (Fin r → ℂ) → (D.cocycle.Extension → ℂ) → D.cocycle.Extension → ℂ)
+      (U : Set (Fin r → ℂ)),
+      (∀ ν : Fin r → ℂ, IsKPEisensteinDominant (fun i => l i + (ν i).re) →
+        ∀ f ∈ S ω,
+        ∀ F : (Fin r → ℂ) → D.cocycle.Extension → ℂ,
+          IsFlatBorelFamily (kpNumberFieldAdelicProjection D) f F →
+          Eis ν f = kpEisensteinSeries D σ (F ν)) →
+      (∀ f ∈ S ω, ∀ g : D.cocycle.Extension,
+        IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν f g) U) →
+    ∀ ψ : AddChar (Adeles K) Circle, Continuous ψ →
+      (∀ a : K, ψ (algebraMap K (Adeles K) a) = 1) → (∃ x, ψ x ≠ 1) →
+    ∀ f ∈ S ω,
+      (IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ)
+          (fun ν => letI := D.adelicTopology;
+            borelWhittakerCoefficient (kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ) ψ
+              (Eis ν f) 1) U ∧
+        ∀ ν₀ : Fin r → ℂ,
+          (∀ i j : Fin r, i < j → l j + (ν₀ j).re ≤ l i + (ν₀ i).re) →
+          (∀ i j : Fin r, i < j → ¬ ∀ x : Ideles K,
+            ((χ i j).onIdeles x : ℂ) *
+                (((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) : ℂ) ^ ((n : ℂ) * (ν₀ i - ν₀ j)) =
+              (((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) : ℂ)) →
+          ∃ W ∈ 𝓝 ν₀, ∃ h : (Fin r → ℂ) → ℂ, DifferentiableOn ℂ h W ∧
+            ∀ ν ∈ W ∩ U,
+              (∀ i j : Fin r, i < j → AnalyticAt ℂ (Λ i j) (1 + n * (ν i - ν j))) →
+              (∏ p ∈ Finset.univ.filter (fun p : Fin r × Fin r => p.1 < p.2),
+                  Λ p.1 p.2 (1 + n * (ν p.1 - ν p.2))) *
+                (letI := D.adelicTopology;
+                  borelWhittakerCoefficient (kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ) ψ
+                    (Eis ν f) 1) = h ν) ∧
+      (IsKPAdelicExceptionalCharacter D c ω →
+        ∀ θ : (D.cocycle.Extension → ℂ) → D.cocycle.Extension → ℂ,
+          IsKPExceptionalResidue D (S ω) Λ Eis U θ →
+        ∃ a : ℝ, 0 < a ∧
+          Tendsto
+            (fun ν : Fin r → ℂ =>
+              ∏ p ∈ Finset.univ.filter (fun p : Fin r × Fin r => p.1 < p.2),
+                Λ p.1 p.2 (1 + n * (ν p.1 - ν p.2)))
+            (𝓝[{ν | ν ∈ U ∧ ∀ i j : Fin r, i < j →
+              AnalyticAt ℂ (Λ i j) (n * (ν i - ν j)) ∧
+                AnalyticAt ℂ (Λ i j) (1 + n * (ν i - ν j))}] 0)
+            (𝓝 (a : ℂ)) ∧
+          Tendsto
+            (fun ν : Fin r → ℂ =>
+              (∏ p ∈ Finset.univ.filter (fun p : Fin r × Fin r => p.1 < p.2),
+                  Λ p.1 p.2 (n * (ν p.1 - ν p.2)))⁻¹ *
+                ((∏ p ∈ Finset.univ.filter (fun p : Fin r × Fin r => p.1 < p.2),
+                    Λ p.1 p.2 (1 + n * (ν p.1 - ν p.2))) *
+                  (letI := D.adelicTopology;
+                    borelWhittakerCoefficient (kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ)
+                      ψ (Eis ν f) 1)))
+            (𝓝[{ν | ν ∈ U ∧ ∀ i j : Fin r, i < j →
+              AnalyticAt ℂ (Λ i j) (n * (ν i - ν j)) ∧
+                AnalyticAt ℂ (Λ i j) (1 + n * (ν i - ν j))}] 0)
+            (𝓝 ((a : ℂ) *
+              (letI := D.adelicTopology;
+                borelWhittakerCoefficient (kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ) ψ
+                  (θ f) 1))))
+
+/-- The assertions of II.2.4 with adelic section spaces `S ω` and local family tests `P k`.
+The same test is used for the supplied continuation, extension of the finite section and
+factorization of the normalized coefficient. -/
+def KPFiniteWhittakerOnSections
+  {K : Type u} [Field K] [NumberField K] [IsTotallyComplex K] [CompactSpace (AdeleQuotient K)]
+  {n r : ℕ} [NeZero n] {A : Type w} [CommGroup A]
+  (D : RestrictedProductCocycleData (adelicTameLinearLevel (kpNumberFieldIntegralRings (K := K))
+    (kpNumberFieldTamePlaces (K := K) n) r) A) (c : ℤ)
+  [∀ v, TopologicalSpace (D.localCocycle v).Extension]
+  [∀ v, IsTopologicalGroup (D.localCocycle v).Extension]
+  (hOpen : ∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
+  (hπ : ∀ v, IsLocalHomeomorph (projection (D.localCocycle v)))
+  (hA : ∀ a : A, a ^ n = 1) (σ : RationalGL K r →* D.cocycle.Extension)
+  (hσ : ∀ γ, kpNumberFieldAdelicProjection D (σ γ) = AdelicGL.rational K r γ)
+  (ε : A →* ℂˣ)
+  (S : (kpPowerCenterPreimage D c →* ℂˣ) → Submodule ℂ (D.cocycle.Extension → ℂ))
+  (P : (Fin r → ℤ) → ((Fin r → ℂ) → (Langlands.GeneralLinear r ℂ → ℂ)) → Prop)
+  (j : KPComplexPlaceLiftFamily D) : Prop :=
+  ∀ (ω : kpPowerCenterPreimage D c →* ℂˣ) (l : Fin r → ℝ),
+    let sections := S ω
+    IsKPEisensteinCharacter D c σ ε ω → IsKPEisensteinExponent D c ω l →
+    ∀ χ : Fin r → Fin r → HeckeCharacter K,
+      (∀ i j : Fin r, i < j → IsKPRootPowerHeckeCharacter D c ω i j (χ i j)) →
+    ∀ Λ : Fin r → Fin r → ℂ → ℂ,
+      (∀ i j : Fin r, i < j → (χ i j).IsCompletedLFunction (Λ i j)) →
+    ∀ (Eis : (Fin r → ℂ) → (D.cocycle.Extension → ℂ) → D.cocycle.Extension → ℂ)
+      (U : Set (Fin r → ℂ)),
+      (∀ ν : (Fin r → ℂ), IsKPEisensteinDominant (fun i => l i + (ν i).re) →
+        ∀ f ∈ sections, ∀ F : (Fin r → ℂ) → D.cocycle.Extension → ℂ,
+          IsFlatBorelFamily (kpNumberFieldAdelicProjection D) f F →
+          Eis ν f = kpEisensteinSeries D σ (F ν)) →
+      (∀ f ∈ sections, ∀ g : D.cocycle.Extension,
+        IsMeromorphicOn 𝓘(ℂ, (Fin r → ℂ)) (fun ν => Eis ν f g) U) →
+    ∀ ψ : AddChar (Adeles K) Circle, Continuous ψ →
+      (∀ a : K, ψ (algebraMap K (Adeles K) a) = 1) → (∃ x, ψ x ≠ 1) →
+      (∀ (v : NumberField.InfinitePlace K) (x : Langlands.Global.InfiniteCompletion K v),
+        ψ (HeckeFunctionalEquation.infiniteAdditiveInclusion K v x) =
+          complexStandardCharacter
+            (NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex
+              (IsTotallyComplex.isComplex v) x)) →
+    ∀ (k : NumberField.InfinitePlace K → Fin r → ℤ) (s : NumberField.InfinitePlace K → (Fin r → ℂ)),
+      (∀ i j : Fin r, i < j →
+        ∀ (v : NumberField.InfinitePlace K) (z : (Langlands.Global.InfiniteCompletion K v)ˣ),
+          ((χ i j).infiniteComponent v z : ℂ) =
+            kpComplexCharacter ((n : ℤ) * (k v i - k v j)) ((n : ℂ) * (s v i - s v j))
+              (Units.mapEquiv
+                (NumberField.InfinitePlace.Completion.ringEquivComplexOfIsComplex
+                  (IsTotallyComplex.isComplex v)).toMulEquiv z)) →
+    ∀ J : NumberField.InfinitePlace K → (Fin r → ℂ) → (Langlands.GeneralLinear r ℂ → ℂ) →ₗ[ℂ] ℂ,
+      (∀ v, ∀ F : (Fin r → ℂ) → (Langlands.GeneralLinear r ℂ → ℂ), P (k v) F →
+        ∃ R : Set (Fin r → ℂ),
+          IsMeromorphicOn 𝓘(ℂ, (Fin r → ℂ)) (fun t => J v t (F t)) R ∧
+          ∀ t ∈ R, t ∈ kpComplexDominantRegion r → J v t (F t) = kpComplexCoordinateJacquetIntegral (F t)) →
+    let roots := Finset.univ.filter (fun p : Fin r × Fin r => p.1 < p.2)
+    let W (f : D.cocycle.Extension → ℂ) := letI := D.adelicTopology
+      borelWhittakerCoefficient (kpNumberFieldUnipotentLiftFamily D hOpen hπ σ hA hσ) ψ f 1
+    let shift (ν : (Fin r → ℂ)) (i j : Fin r) := (n : ℂ) * (ν i - ν j)
+    ∃ a : ℝ, 0 < a ∧ ∀ G : kpFiniteAdelicCover D → ℂ,
+      let factors (F : NumberField.InfinitePlace K → (Fin r → ℂ) → (Langlands.GeneralLinear r ℂ → ℂ))
+          (f : D.cocycle.Extension → ℂ) :=
+        f ∈ sections ∧ IsKPComplexSectionFactorization D j f G (fun v => F v (s v))
+      (∀ F : NumberField.InfinitePlace K → (Fin r → ℂ) → (Langlands.GeneralLinear r ℂ → ℂ), (∀ v, P (k v) (F v)) →
+        ∃ f, factors F f) →
+      ∃ (Φ : (Fin r → ℂ) → ℂ) (V : Set (Fin r → ℂ)),
+        IsMeromorphicOn 𝓘(ℂ, (Fin r → ℂ)) Φ V ∧ V ⊆ U ∧
+        (∀ ν ∈ V, ∀ i j : Fin r, i < j →
+          AnalyticAt ℂ (Λ i j) (shift ν i j) ∧ AnalyticAt ℂ (Λ i j) (1 + shift ν i j)) ∧
+        (∀ ν₀ : (Fin r → ℂ),
+          (∀ i j : Fin r, i < j → l j + (ν₀ j).re ≤ l i + (ν₀ i).re) →
+          (∀ i j : Fin r, i < j → ¬ ∀ x : Ideles K,
+            ((χ i j).onIdeles x : ℂ) *
+                (((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) : ℂ) ^ shift ν₀ i j =
+              (((IdeleAbsoluteValue.full K x : ℝ≥0) : ℝ) : ℂ)) →
+          ∃ T ∈ 𝓝 ν₀, ∃ h : (Fin r → ℂ) → ℂ, DifferentiableOn ℂ h T ∧ Set.EqOn Φ h (T ∩ V)) ∧
+        ∀ (F : NumberField.InfinitePlace K → (Fin r → ℂ) → (Langlands.GeneralLinear r ℂ → ℂ))
+          (f : D.cocycle.Extension → ℂ),
+          (∀ v, P (k v) (F v)) → factors F f →
+          let archimedean (ν : (Fin r → ℂ)) :=
+            ∏ v : NumberField.InfinitePlace K, kpComplexNormalizedWhittakerFactor n (k v) (s v + ν) *
+              J v (s v + ν) (F v (s v + ν))
+          (∃ V' : Set (Fin r → ℂ), V' ⊆ V ∧ IsMeromorphicOn 𝓘(ℂ, (Fin r → ℂ)) archimedean V' ∧
+            ∀ ν ∈ V', Φ ν * archimedean ν =
+              (Real.pi : ℂ) ^ (Fintype.card (NumberField.InfinitePlace K) * roots.card) *
+                (∏ p ∈ roots, Λ p.1 p.2 (1 + shift ν p.1 p.2)) * W (Eis ν f)) ∧
+          (IsKPAdelicExceptionalCharacter D c ω →
+            ∀ θ : (D.cocycle.Extension → ℂ) → D.cocycle.Extension → ℂ,
+              IsKPExceptionalResidue D sections Λ Eis U θ →
+            Tendsto
+              (fun ν : (Fin r → ℂ) =>
+                Φ ν * (∏ p ∈ roots,
+                  kpFiniteRootLFunction n k s p.1 p.2 (Λ p.1 p.2) (shift ν p.1 p.2))⁻¹ *
+                ∏ v : NumberField.InfinitePlace K, kpComplexCoordinateJacquetIntegral (F v (s v)))
+              (𝓝[V] 0) (𝓝 ((a : ℂ) * W (θ f))))
+
+/-- The reduction works on subspaces of inducing sections as long as every admissible local
+family is flat and the continued Jacquet value at any given parameter is nonzero for some
+admissible family. -/
+theorem kpFiniteWhittakerOnSections_of_eisensteinWhittakerOnSections
     [Finite A]
     (D : RestrictedProductCocycleData (adelicTameLinearLevel (kpNumberFieldIntegralRings (K := K))
       (kpNumberFieldTamePlaces (K := K) n) r) A) (c : ℤ)
@@ -170,11 +348,18 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
     (hA : ∀ a : A, a ^ n = 1) (σ : RationalGL K r →* D.cocycle.Extension)
     (hσ : ∀ γ, kpNumberFieldAdelicProjection D (σ γ) = AdelicGL.rational K r γ)
     (ε : A →* ℂˣ)
-    (h23 : KPEisensteinWhittakerContinuationProperties D c hOpen hπ hA σ hσ ε)
+    (T : (kpPowerCenterPreimage D c →* ℂˣ) → Submodule ℂ (D.cocycle.Extension → ℂ))
+    (hT : ∀ ω, T ω ≤ kpEisensteinSections D c σ hOpen hπ hA hσ ω)
+    (P : (Fin r → ℤ) → (Parameters → ComplexFunctions) → Prop)
+    (hP : ∀ k F, P k F → IsKPComplexFlatFamily k F)
+    (hRef : ∀ k t, ∃ (F : Parameters → ComplexFunctions) (C : Parameters → ℂ),
+      P k F ∧ Differentiable ℂ C ∧
+      (∀ z ∈ kpComplexDominantRegion r, C z = kpComplexCoordinateJacquetIntegral (F z)) ∧ C t ≠ 0)
+    (h23 : KPEisensteinWhittakerOnSections D c hOpen hπ hA σ hσ ε T)
     (j : KPComplexPlaceLiftFamily D)
     (hsec : ∀ v g, kpComplexPlaceLinearEquiv (IsTotallyComplex.isComplex v) r
       (projection (D.localCocycle (.inr v)) (j v g)) = g) :
-    KPFiniteWhittakerContinuationProperties D c hOpen hπ hA σ hσ ε j := by
+    KPFiniteWhittakerOnSections D c hOpen hπ hA σ hσ ε T P j := by
   classical
   intro ω l sections hω hl χ hχ Λ hΛ Eis U hEis hmer ψ hψ hψK hψ1 hψC k s hk J hJ roots W shift
   have hn : 0 < n := NeZero.pos n
@@ -254,23 +439,22 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
   intro factors hG
   -- entire continuations and reference families
   have hent : ∀ F : Place → (Fin r → ℂ) → GeneralLinear r ℂ → ℂ,
-      (∀ v, IsKPComplexFlatFamily (k v) (F v)) →
+      (∀ v, P (k v) (F v)) →
       ∃ C : Place → (Fin r → ℂ) → ℂ, (∀ v, Differentiable ℂ (C v)) ∧
         ∀ v, ∀ t ∈ kpComplexDominantRegion r, C v t = kpComplexCoordinateJacquetIntegral (F v t) := by
     intro F hF
-    choose C hC hCJ using fun v => kpComplexJacquetEntireContinuation r (k v) (F v) (hF v)
+    choose C hC hCJ using fun v => kpComplexJacquetEntireContinuation r (k v) (F v) (hP _ _ (hF v))
     exact ⟨C, hC, hCJ⟩
-  have href : ∀ t : Place → Fin r → ℂ, ∃ F : Place → (Fin r → ℂ) → GeneralLinear r ℂ → ℂ,
-      (∀ v, IsKPComplexFlatFamily (k v) (F v)) ∧
-      (∀ v, Differentiable ℂ fun t => kpComplexCoordinateJacquetIntegral (F v t)) ∧
-      ∀ v, kpComplexCoordinateJacquetIntegral (F v (t v)) ≠ 0 := by
+  have href : ∀ t : Place → Parameters, ∃ (F : Place → Parameters → ComplexFunctions)
+      (C : Place → Parameters → ℂ), (∀ v, P (k v) (F v)) ∧ (∀ v, Differentiable ℂ (C v)) ∧
+      (∀ v, ∀ z ∈ kpComplexDominantRegion r, C v z = kpComplexCoordinateJacquetIntegral (F v z)) ∧
+      ∀ v, C v (t v) ≠ 0 := by
     intro t
-    choose F hF hFd hF0 using fun v =>
-      exists_isKPComplexFlatFamily_jacquetIntegral_ne_zero (k v) (t v)
-    exact ⟨F, hF, hFd, hF0⟩
+    choose F C hF hFd hFJ hF0 using fun v => hRef (k v) (t v)
+    exact ⟨F, C, hF, hFd, hFJ, hF0⟩
   have hcross : ∀ (F F' : Place → (Fin r → ℂ) → GeneralLinear r ℂ → ℂ)
       (f f' : D.cocycle.Extension → ℂ) (C C' : Place → (Fin r → ℂ) → ℂ),
-      (∀ v, IsKPComplexFlatFamily (k v) (F v)) → (∀ v, IsKPComplexFlatFamily (k v) (F' v)) →
+      (∀ v, P (k v) (F v)) → (∀ v, P (k v) (F' v)) →
       factors F f → factors F' f' →
       (∀ v, Differentiable ℂ (C v)) → (∀ v, Differentiable ℂ (C' v)) →
       (∀ v, ∀ t ∈ kpComplexDominantRegion r,
@@ -279,15 +463,38 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
         C' v t = kpComplexCoordinateJacquetIntegral (F' v t)) →
       ∀ ν ∈ U, W (Eis ν f) * ∏ v, C' v (s v + ν) = W (Eis ν f') * ∏ v, C v (s v + ν) := by
     intro F F' f f' C C' hF hF' hf hf' hC hC' hCJ hCJ'
-    exact kpEisensteinWhittaker_mul_prod_entire_comm c hOpen hπ hA σ hσ hω hl hsec hEis ψ hψ
-      hψK hψ1 hψC hf.1 hf'.1 (H f hf.1).1.1 (H f' hf'.1).1.1 hF hF' s hf.2 hf'.2 hC hC' hCJ hCJ'
+    -- Extend the convergence identity to all sections. Meromorphy is used only at f and f'.
+    let E (ν : Parameters) (g : D.cocycle.Extension → ℂ) :=
+      if g ∈ sections then Eis ν g else
+        kpEisensteinSeries D σ (flatBorelFamily (kpNumberFieldAdelicProjection D) g ν)
+    have he (ν : Parameters) (g : D.cocycle.Extension → ℂ) (hg : g ∈ sections) :
+        E ν g = Eis ν g := ite_eq_left hg
+    have heis : ∀ ν : Parameters, IsKPEisensteinDominant (fun i => l i + (ν i).re) →
+        ∀ g ∈ kpEisensteinSections D c σ hOpen hπ hA hσ ω,
+        ∀ B : Parameters → D.cocycle.Extension → ℂ,
+          IsFlatBorelFamily (kpNumberFieldAdelicProjection D) g B →
+          E ν g = kpEisensteinSeries D σ (B ν) := by
+      intro ν hν g _ B hB
+      by_cases hg : g ∈ sections
+      · exact (he ν g hg).trans (hEis ν hν g hg B hB)
+      · rw [hB.eq_flatBorelFamily]
+        exact ite_eq_right hg
+    have hw (g : D.cocycle.Extension → ℂ) (hg : g ∈ sections) :
+        IsMeromorphicOn 𝓘(ℂ, Parameters) (fun ν => W (E ν g)) U := by
+      simp only [fun ν => he ν g hg]
+      exact (H g hg).1.1
+    intro ν hν
+    rw [← he ν f hf.1, ← he ν f' hf'.1]
+    exact kpEisensteinWhittaker_mul_prod_entire_comm c hOpen hπ hA σ hσ hω hl hsec heis ψ hψ
+      hψK hψ1 hψC (hT ω hf.1) (hT ω hf'.1) (hw f hf.1) (hw f' hf'.1)
+      (fun v => hP _ _ (hF v)) (fun v => hP _ _ (hF' v)) s hf.2 hf'.2 hC hC' hCJ hCJ' ν hν
   obtain ⟨νs, -, hνs⟩ := exists_mem_kpEisensteinConvergenceSet_add_mem_kpComplexDominantRegion l s
-  obtain ⟨F₀, hF₀, hF₀d, hF₀0⟩ := href fun v => s v + νs
+  obtain ⟨F₀, B₀, hF₀, hF₀d, hF₀J, hF₀0⟩ := href fun v => s v + νs
   obtain ⟨f₀, hf₀⟩ := hG F₀ hF₀
   have hUo : IsOpen U := (hmer f₀ hf₀.1 1).1
   have hUd : Dense U := (hmer f₀ hf₀.1 1).2.1
   obtain ⟨C₀, hC₀⟩ : ∃ C₀ : (Fin r → ℂ) → ℂ,
-      ∀ ν, C₀ ν = ∏ v, kpComplexCoordinateJacquetIntegral (F₀ v (s v + ν)) := ⟨_, fun _ => rfl⟩
+      ∀ ν, C₀ ν = ∏ v, B₀ v (s v + ν) := ⟨_, fun _ => rfl⟩
   obtain ⟨G1, hG1⟩ : ∃ g : (Fin r → ℂ) → ℂ,
       ∀ ν, g ν = ∏ v, (kpComplexMetaplecticGammaFactor n (k v) (s v + ν))⁻¹ := ⟨_, fun _ => rfl⟩
   obtain ⟨E2, hE2⟩ : ∃ g : (Fin r → ℂ) → ℂ,
@@ -295,7 +502,7 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
   have hC₀d : Differentiable ℂ C₀ := by
     rw [show C₀ = _ from funext hC₀]
     exact differentiable_prod_comp_add
-      (C := fun v t => kpComplexCoordinateJacquetIntegral (F₀ v t)) hF₀d s
+      (C := B₀) hF₀d s
   have hG1d : Differentiable ℂ G1 := by
     rw [show G1 = _ from funext hG1]
     exact differentiable_prod_comp_add
@@ -373,7 +580,7 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
       IsKPExceptionalResidue D sections Λ Eis U θ →
       ∀ (F' : Place → (Fin r → ℂ) → GeneralLinear r ℂ → ℂ) (f' : D.cocycle.Extension → ℂ)
         (C' : Place → (Fin r → ℂ) → ℂ),
-      (∀ v, IsKPComplexFlatFamily (k v) (F' v)) → factors F' f' →
+      (∀ v, P (k v) (F' v)) → factors F' f' →
       (∀ v, Differentiable ℂ (C' v)) →
       (∀ v, ∀ t ∈ kpComplexDominantRegion r,
         C' v t = kpComplexCoordinateJacquetIntegral (F' v t)) →
@@ -415,8 +622,8 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
     have hC0 : C₀ ν * (C₀ ν)⁻¹ = 1 := mul_inv_cancel₀ (hVne ν hν).2.1
     have hx : W (Eis ν f₀) * ∏ v, C' v (s v + ν) = W (Eis ν f') * C₀ ν := by
       rw [hC₀]
-      exact hcross F₀ F' f₀ f' (fun v t => kpComplexCoordinateJacquetIntegral (F₀ v t)) C' hF₀ hF'
-        hf₀ hf' hF₀d hC' (fun _ _ _ => rfl) hC'J ν hU
+      exact hcross F₀ F' f₀ f' B₀ C' hF₀ hF'
+        hf₀ hf' hF₀d hC' hF₀J hC'J ν hU
     beta_reduce
     rw [hΦ]
     generalize W (Eis ν f₀) = w₀ at hx ⊢
@@ -463,16 +670,16 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
       have h2 := hν₀ i j hij
       simp only [Pi.add_apply, Complex.add_re, Complex.sub_re] at h1 ⊢
       linarith
-    obtain ⟨F₁, hF₁, hF₁d, hF₁0⟩ := href fun v => s v + ν₀
+    obtain ⟨F₁, B₁, hF₁, hF₁d, hF₁J, hF₁0⟩ := href fun v => s v + ν₀
     obtain ⟨f₁, hf₁⟩ := hG F₁ hF₁
     obtain ⟨T₀, hT₀, h, hhd, hheq⟩ := (H f₁ hf₁.1).1.2 ν₀ hν₀ hnot
     obtain ⟨C₁, hC₁⟩ : ∃ C₁ : (Fin r → ℂ) → ℂ,
-        ∀ ν, C₁ ν = ∏ v, kpComplexCoordinateJacquetIntegral (F₁ v (s v + ν)) :=
+        ∀ ν, C₁ ν = ∏ v, B₁ v (s v + ν) :=
       ⟨_, fun _ => rfl⟩
     have hC₁d : Differentiable ℂ C₁ := by
       rw [show C₁ = _ from funext hC₁]
       exact differentiable_prod_comp_add
-        (C := fun v t => kpComplexCoordinateJacquetIntegral (F₁ v t)) hF₁d s
+        (C := B₁) hF₁d s
     have hC₁0 : C₁ ν₀ ≠ 0 := by
       rw [hC₁]
       exact Finset.prod_ne_zero_iff.mpr fun v _ => hF₁0 v
@@ -507,9 +714,9 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
       have hC0 : C₀ ν * (C₀ ν)⁻¹ = 1 := mul_inv_cancel₀ (hVne ν hνV).2.1
       have hx : W (Eis ν f₀) * C₁ ν = W (Eis ν f₁) * C₀ ν := by
         rw [hC₁, hC₀]
-        exact hcross F₀ F₁ f₀ f₁ (fun v t => kpComplexCoordinateJacquetIntegral (F₀ v t))
-          (fun v t => kpComplexCoordinateJacquetIntegral (F₁ v t)) hF₀ hF₁ hf₀ hf₁ hF₀d hF₁d
-          (fun _ _ _ => rfl) (fun _ _ _ => rfl) ν hU
+        exact hcross F₀ F₁ f₀ f₁ B₀
+          B₁ hF₀ hF₁ hf₀ hf₁ hF₀d hF₁d
+          hF₀J hF₁J ν hU
       have hh : Lp ν * W (Eis ν f₁) = h ν := by
         rw [hLp]
         exact hheq ν ⟨hνT₀, hU⟩ hΩ1
@@ -563,8 +770,8 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
         have hC0 : C₀ ν * (C₀ ν)⁻¹ = 1 := mul_inv_cancel₀ (hVne ν hνV).2.1
         have hx : W (Eis ν f₀) * ∏ v, CF v (s v + ν) = W (Eis ν f) * C₀ ν := by
           rw [hC₀]
-          exact hcross F₀ F f₀ f (fun v t => kpComplexCoordinateJacquetIntegral (F₀ v t)) CF
-            hF₀ hF hf₀ hf hF₀d hCFd (fun _ _ _ => rfl) hCFJ ν hU
+          exact hcross F₀ F f₀ f B₀ CF
+            hF₀ hF hf₀ hf hF₀d hCFd hF₀J hCFJ ν hU
         rw [harch ν hν, hΦ]
         have hL := hLp ν
         generalize W (Eis ν f₀) = w₀ at hx ⊢
@@ -579,10 +786,10 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
     · -- the residue
       obtain ⟨hsd, hN0, hΓ0⟩ := hexcloc hex
       have hVnb : (𝓝[V] (0 : Fin r → ℂ)).NeBot := mem_closure_iff_nhdsWithin_neBot.mp (hVd 0)
-      obtain ⟨Fs, hFs, hFsd, hFs0⟩ := href s
+      obtain ⟨Fs, Bs, hFs, hFsd, hFsJ, hFs0⟩ := href s
       obtain ⟨fs, hfs⟩ := hG Fs hFs
-      have hXs := hXC hex θ hθ Fs fs (fun v t => kpComplexCoordinateJacquetIntegral (Fs v t))
-        hFs hfs hFsd (fun _ _ _ => rfl)
+      have hXs := hXC hex θ hθ Fs fs Bs
+        hFs hfs hFsd hFsJ
       have hXF := hXC hex θ hθ F f CF hF hf hCFd hCFJ
       have hcont : ∀ C : Place → (Fin r → ℂ) → ℂ, (∀ v, Differentiable ℂ (C v)) →
           Tendsto (fun ν => ∏ v, C v (s v + ν)) (𝓝[V] 0) (𝓝 (∏ v, C v (s v))) := by
@@ -590,22 +797,22 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
         have h := ((differentiable_prod_comp_add hC s).continuous.tendsto 0).mono_left
           (nhdsWithin_le_nhds (s := V))
         simpa only [add_zero] using h
-      have hCs0 : ∏ v, kpComplexCoordinateJacquetIntegral (Fs v (s v)) ≠ 0 :=
+      have hCs0 : ∏ v, Bs v (s v) ≠ 0 :=
         Finset.prod_ne_zero_iff.mpr fun v _ => hFs0 v
       -- the limit of `Φ · Λ⁻¹`
       have hX : Tendsto (fun ν => Φ ν * (Lm ν)⁻¹) (𝓝[V] 0)
           (𝓝 ((a : ℂ) * Γd 0 * W (θ fs) /
-            ∏ v, kpComplexCoordinateJacquetIntegral (Fs v (s v)))) := by
+            ∏ v, Bs v (s v))) := by
         have hd := hXs.div (hcont _ hFsd) hCs0
         refine hd.congr' ?_
         have hev : ∀ᶠ ν in 𝓝[V] (0 : Fin r → ℂ),
-            ∏ v, kpComplexCoordinateJacquetIntegral (Fs v (s v + ν)) ≠ 0 :=
+            ∏ v, Bs v (s v + ν) ≠ 0 :=
           (hcont _ hFsd).eventually_ne hCs0
         filter_upwards [hev] with ν hν
         exact mul_div_cancel_right₀ _ hν
       -- comparison of the limits for `F` and for the reference family
       have hcomp : (a : ℂ) * Γd 0 * W (θ fs) /
-          (∏ v, kpComplexCoordinateJacquetIntegral (Fs v (s v))) * ∏ v, CF v (s v) =
+          (∏ v, Bs v (s v)) * ∏ v, CF v (s v) =
           (a : ℂ) * Γd 0 * W (θ f) :=
         tendsto_nhds_unique (hX.mul (hcont CF hCFd)) hXF
       have hJF : ∏ v, kpComplexCoordinateJacquetIntegral (F v (s v)) = ∏ v, CF v (s v) :=
@@ -614,7 +821,7 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
         ((hΓdd.continuous.tendsto 0).mono_left nhdsWithin_le_nhds).inv₀ hΓ0.ne'
       have hfin := (hX.mul hΓt).mul (tendsto_const_nhds (x := ∏ v, CF v (s v)))
       have hval : (a : ℂ) * Γd 0 * W (θ fs) /
-          (∏ v, kpComplexCoordinateJacquetIntegral (Fs v (s v))) * (Γd 0)⁻¹ *
+          (∏ v, Bs v (s v)) * (Γd 0)⁻¹ *
           ∏ v, CF v (s v) = (a : ℂ) * W (θ f) := by
         have hΓ1 : Γd 0 * (Γd 0)⁻¹ = 1 := mul_inv_cancel₀ hΓ0.ne'
         linear_combination (Γd 0)⁻¹ * hcomp + ((a : ℂ) * W (θ f)) * hΓ1
@@ -622,6 +829,32 @@ theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuati
       refine hfin.congr fun ν => ?_
       rw [hFRL ν, hJF, mul_inv]
       ring
+
+/-- **Corollary II.2.4 from Theorem II.2.3.** On the cover given by `D`, with continuous complex
+splittings `j` and a finite coefficient group, the first and third assertions of Theorem II.2.3
+imply the continuation, singularity bound and residue of the finite Whittaker coefficient. -/
+theorem kpFiniteWhittakerContinuationProperties_of_eisensteinWhittakerContinuationProperties
+    [Finite A]
+    (D : RestrictedProductCocycleData (adelicTameLinearLevel (kpNumberFieldIntegralRings (K := K))
+      (kpNumberFieldTamePlaces (K := K) n) r) A) (c : ℤ)
+    [∀ v, TopologicalSpace (D.localCocycle v).Extension]
+    [∀ v, IsTopologicalGroup (D.localCocycle v).Extension]
+    (hOpen : ∀ᶠ v in cofinite, IsOpen (D.liftedLevel v : Set (D.localCocycle v).Extension))
+    (hπ : ∀ v, IsLocalHomeomorph (projection (D.localCocycle v)))
+    (hA : ∀ a : A, a ^ n = 1) (σ : RationalGL K r →* D.cocycle.Extension)
+    (hσ : ∀ γ, kpNumberFieldAdelicProjection D (σ γ) = AdelicGL.rational K r γ)
+    (ε : A →* ℂˣ)
+    (h23 : KPEisensteinWhittakerContinuationProperties D c hOpen hπ hA σ hσ ε)
+    (j : KPComplexPlaceLiftFamily D)
+    (hsec : ∀ v g, kpComplexPlaceLinearEquiv (IsTotallyComplex.isComplex v) r
+      (projection (D.localCocycle (.inr v)) (j v g)) = g) :
+    KPFiniteWhittakerContinuationProperties D c hOpen hπ hA σ hσ ε j := by
+  refine kpFiniteWhittakerOnSections_of_eisensteinWhittakerOnSections D c hOpen hπ hA σ hσ ε
+    (kpEisensteinSections D c σ hOpen hπ hA hσ) (fun _ => le_rfl) IsKPComplexFlatFamily
+    (fun _ _ h => h) ?_ h23 j hsec
+  intro k t
+  obtain ⟨F, hF, hd, hn⟩ := exists_isKPComplexFlatFamily_jacquetIntegral_ne_zero k t
+  exact ⟨F, _, hF, hd, fun _ _ => rfl, hn⟩
 
 /-- **Corollary II.2.4 of Kazhdan and Patterson from Theorem II.2.3.** The first and third
 assertions of Theorem II.2.3 for the number field covers of Kazhdan and Patterson imply the
@@ -638,3 +871,4 @@ theorem kpFiniteWhittakerContinuation_of_eisensteinWhittakerContinuation
 end Reduction
 
 end Langlands.KazhdanPatterson
+

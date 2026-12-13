@@ -172,6 +172,7 @@ private theorem liftEmbedding_apply {B : Type} [Field B] [Algebra F B] [FiniteDi
 /-- A number field inside `ℂ` admits paired matrix charts whose central characters are the
 embeddings indexed by the CM section and its conjugate. -/
 def CMNumberFieldSplitChartStatement : Prop :=
+  have := ‹IsScalarTower ℚ F A›;
   ∃ (K₀ : IntermediateField ℚ ℂ) (_ : NumberField K₀)
     (χ : AlgebraInvolution.SplitChart D.rationalInvolution K₀ ((E →+* ℝ) × Bool) n),
     (∀ p, χ.conj p = (p.1, !p.2)) ∧

@@ -23,7 +23,8 @@ Write `h = t · exp Y` with `t ∈ T`, `Y ∈ 𝔞 ∩ ⁰𝔤` (`exists_leviZer
   `G` is `1` (`rhoCoverNoncompactRegularSet`) there are an open neighbourhood `Ω` of `0` in the
   exponential chart and a function smooth on `Ω` agreeing with `Y ↦ F(x₀ · exp~ Y)` at the `Y`
   for which `x₀ · exp~ Y` is regular.
-- `ParabolicPair.exists_noncompactRegular_smooth_of_levi`: let `Φ` be adapted to `P`. Given the
+- `ParabolicPair.exists_noncompactRegular_smooth_of_levi`: let `Φ` be adapted to `P`. Given
+  integrability of the regular orbital weight (`RegularOrbitalWeightIntegrableStatement R`), the
   parametric regularity theorem on compact Cartan subgroups
   (`ParametricCompactCartanInvariantIntegralStatement`), the continuity of the constant term
   (`ConstantTermContinuityStatement`) and the Levi reduction
@@ -31,7 +32,7 @@ Write `h = t · exp Y` with `t ∈ T`, `Y ∈ 𝔞 ∩ ⁰𝔤` (`exists_leviZer
   function `f` agrees on the regular set with a function smooth on
   `rhoCoverNoncompactRegularSet`.
 - `RealReductiveGroup.exists_noncompactRegular_smooth_invariantIntegral`: the same for every
-  θ-stable Cartan subalgebra `𝔥` and every positive system `P` of its roots, under the same three
+  θ-stable Cartan subalgebra `𝔥` and every positive system `P` of its roots, under the same four
   inputs. This is the smoothness across the walls of the compact imaginary roots in clause (c)
   of `InvariantIntegralRegularityStatement` (Wallach 1988, 7.4.10; Bouaziz 1994, 3.3.1).
 - `RealReductiveGroup.rhoCoverImaginaryRegularSet_subset_noncompactRegularSet`: the set where
@@ -58,7 +59,10 @@ smoothness of `E` (`contDiffAt_mul_rhoCoverExp_prod`) composed with the linear m
 the inverse of a nowhere vanishing smooth function.
 
 **Smoothness.** Choose a Haar measure on `⁰L`, compatible measures on its compact Cartan
-subgroup (`exists_isCompatible_cartanSubgroup`) and a Haar measure on `N`. The Levi reduction
+subgroup (`exists_isCompatible_cartanSubgroup`) and a Haar measure on `N`. Smoothness of `f` implies continuity
+by `continuous_of_isSmoothOnZeroGroup`. At a regular point the orbital weight hypothesis
+gives absolute convergence by `integrable_centralizingOrbitFunction_of_mem_rhoCoverRegularSet`.
+The Levi reduction
 gives the constant `c` and the formula for `F_f` with `E = E^L`, the smooth family of the
 parametric theorem applied to `L` and to the family `Y ↦ (m ↦ f^{(P)}(m · exp Y))` of constant
 terms of the `K`-conjugation average of `f`; that family satisfies the hypotheses of the

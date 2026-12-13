@@ -5,7 +5,7 @@ import Langlands.Covering.KazhdanPatterson.KPSUnitPowerDetectionProof
 import Langlands.Topology.ComplexCharacterExtension
 import Langlands.GroupTheory.RestrictedProductLocalCharts
 import Langlands.GaloisCohomology.Local.Arithmetic.Powers
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.ClassGroup.MathlibComparison
+import Langlands.ClassFieldTheory.Global.Artin.IdeleComparison
 
 
 /-!
@@ -35,6 +35,8 @@ quasicharacters of `Ω_ε(𝔄) ∩ Ω` to the rank-two inducing torus `H̃_{*,�
 set_option autoImplicit false
 
 noncomputable section
+
+open Langlands.ClassFieldTheory.Global.Artin (nyllIdeleEquiv nyllIdeleEquiv_principalIdele)
 
 namespace Langlands.KazhdanPatterson.KPRankTwoWhittakerExtension
 
@@ -356,7 +358,7 @@ theorem mem_torusScalarPowerSubgroup_two_zero_iff {U : Type*} [CommGroup U] (t :
 /-- The local coordinate of an idèle in the restricted product of the completions. -/
 private theorem kpNumberFieldAdeleEquiv_symm_idele_apply (a : IdeleGroup K)
     (v : NumberFieldPlace K) :
-    kpNumberFieldAdeleEquiv.symm (IdeleGroup.equivAdeleRingUnits a).val v =
+    kpNumberFieldAdeleEquiv.symm (nyllIdeleEquiv a).val v =
       (idelePlaceComponent v a : placeCompletion K v) := by
   cases v <;> rfl
 
@@ -378,7 +380,7 @@ theorem right_apply_of_projection_eq_kpIdelicDiagonal
   change _ = Matrix.diagonal (fun a => (idelePlaceComponent v (t a) : placeCompletion K v)) i j
   rw [kpIdelicDiagonal, MonoidHom.comp_apply] at h
   change _ = kpNumberFieldAdeleEquiv.symm
-    (Matrix.diagonal (fun a => (IdeleGroup.equivAdeleRingUnits (t a)).val) i j) v at h
+    (Matrix.diagonal (fun a => (nyllIdeleEquiv (t a)).val) i j) v at h
   by_cases he : i = j
   · subst j
     rw [Matrix.diagonal_apply_eq, kpNumberFieldAdeleEquiv_symm_idele_apply] at h
@@ -392,7 +394,7 @@ theorem mem_kpPowerCenterPreimage_iff (x : D.cocycle.Extension) :
     x ∈ kpPowerCenterPreimage D 0 ↔
       ∃ t : Fin 2 → IdeleGroup K,
         kpNumberFieldAdelicProjection D x = kpIdelicDiagonal K 2 (t ^ n) := by
-  let e := IdeleGroup.equivAdeleRingUnits (K := K)
+  let e := nyllIdeleEquiv (K := K)
   change kpNumberFieldAdelicProjection D x ∈
       (torusScalarPowerSubgroup (U := Ideles K) (0 : ℤ) n 2).map
         (diagonalMatrixUnits (NumberField.AdeleRing (𝓞 K) K)) ↔ _
@@ -715,8 +717,8 @@ private theorem rational_diagonal_eq_kpIdelicDiagonal (t : Fin 2 → Kˣ) :
   intro i j
   change algebraMap K (NumberField.AdeleRing (𝓞 K) K) (Matrix.diagonal (fun a => (t a : K)) i j) =
     Matrix.diagonal (fun a =>
-      (IdeleGroup.equivAdeleRingUnits (IdeleGroup.principalIdele K (t a))).val) i j
-  simp only [IdeleGroup.equivAdeleRingUnits_principalIdele]
+      (nyllIdeleEquiv (IdeleGroup.principalIdele K (t a))).val) i j
+  simp only [nyllIdeleEquiv_principalIdele]
   by_cases hij : i = j
   · subst j
     rw [Matrix.diagonal_apply_eq, Matrix.diagonal_apply_eq]

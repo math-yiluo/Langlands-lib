@@ -11,7 +11,9 @@ The holomorphic chamber jets have a finite central exponential-polynomial
 expansion whose coefficient solutions admit absolute series in the root
 coordinates. The order-zero jet is evaluation on compact translates. Taking
 its linear functional for each pair of compact factors gives the original
-function on the open chamber.
+function on the open chamber. The theorem
+`compactTranslateJetEvaluation_chamberLogarithmicJets` gives that evaluation
+identity at every real split point.
 
 The natural shifts in the root coordinate weights are negatives of
 nonnegative integer combinations of simple roots. The support is thus

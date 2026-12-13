@@ -17,10 +17,10 @@ native restricted-product topology.
 
 `kpNumberFieldAdeleEquiv` is a ring isomorphism
 `KPNumberFieldRestrictedAdeles ≃+* Adeles K`. At a finite place it
-applies the canonical isomorphism `finitePlaceCompletionRingEquiv`
+applies the canonical isomorphism `adicComparison`
 from the absolute-value completion to the adic completion. That
 isomorphism maps the valuation subring onto the adic integers, by
-`finitePlaceCompletionRingEquiv_mem_integers_iff` together with the
+`adicComparison_mem_integers_iff` together with the
 description of both subrings by norm at most one. Hence the placewise
 map preserves the cofinite integrality conditions in both directions.
 At an infinite place both sides use the same completion and the map is
@@ -29,7 +29,7 @@ the identity.
 `kpNumberFieldAdeleEquiv_diagonal` shows that the isomorphism takes
 `kpNumberFieldAdeleDiagonal a` to the standard diagonal image
 `Langlands.Global.diagonal K a` of each \(a\in K\). At a finite place
-this is `finitePlaceCompletionRingEquiv_toCompletion`.
+this is `adicComparison_algebraMap`.
 
 `kpNumberFieldAdeleHomeomorph` is the same map as a homeomorphism.
 Continuity of the forward map follows from continuity of the infinite

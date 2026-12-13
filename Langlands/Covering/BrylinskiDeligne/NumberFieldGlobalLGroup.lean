@@ -2,7 +2,7 @@ import Langlands.Covering.BrylinskiDeligne.GlobalFundamentalExtension
 import Langlands.Covering.BrylinskiDeligne.DualGroup
 import Langlands.KTheory.NumberFieldIdelicHilbert
 import Langlands.ClassFieldTheory.Global.RelativeWeilTransfer
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.ClassGroup.MathlibComparison
+import Langlands.ClassFieldTheory.Global.Artin.IdeleClassComparison
 
 /-! # The global fundamental extension and L-group of a cover over a number field
 
@@ -105,17 +105,17 @@ section ClassGroup
 variable (K : Type u) [Field K] [NumberField K] (n : ℕ)
 
 /-- Mathlib's idèle class group `C_K` mapped onto `𝔸ˣ/Kˣ𝔸ˣⁿ`: the inverse of the comparison
-`IdeleGroup.ideleClassGroupEquivMathlib`, the quotient map by `n`-th powers, and
+`Langlands.ClassFieldTheory.Global.Artin.nyllIdeleClassEquiv`, the quotient map by `n`-th powers, and
 `ideleClassModPowEquiv`, which identifies `C_K/C_Kⁿ` with `𝔸ˣ/Kˣ𝔸ˣⁿ`. -/
 def ideleClassPowerClass : NumberField.IdeleClassGroup (𝓞 K) K →* IdelesModPrincipalPow K n :=
   (ideleClassModPowEquiv (K := K) (n := n)).toMonoidHom.comp
     ((QuotientGroup.mk' (powMonoidHom (α := _root_.IdeleClassGroup K) n).range).comp
-      (IdeleGroup.ideleClassGroupEquivMathlib K).symm.toMonoidHom)
+      (Langlands.ClassFieldTheory.Global.Artin.nyllIdeleClassEquiv K).symm.toMulEquiv.toMonoidHom)
 
 theorem ideleClassPowerClass_surjective : Function.Surjective (ideleClassPowerClass K n) :=
   (ideleClassModPowEquiv (K := K) (n := n)).surjective.comp
     ((QuotientGroup.mk'_surjective _).comp
-      (IdeleGroup.ideleClassGroupEquivMathlib K).symm.surjective)
+      (Langlands.ClassFieldTheory.Global.Artin.nyllIdeleClassEquiv K).symm.surjective)
 
 variable (c : FundamentalClass.ClassFamily.{u}) (L : Type u) [Field L] [NumberField L]
   [Algebra K L] [IsGalois K L]

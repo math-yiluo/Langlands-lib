@@ -41,7 +41,7 @@ is mapped into the centre of the complex dual group
 
 - `ideleClassPowerClass K n` maps Mathlib's idèle class group
   `NumberField.IdeleClassGroup (𝓞 K) K` onto `IdelesModPrincipalPow K n`. It is the composite
-  of the inverse of `IdeleGroup.ideleClassGroupEquivMathlib K`, which compares the idèle class
+  of the inverse of `Langlands.ClassFieldTheory.Global.Artin.nyllIdeleClassEquiv K`, which compares the idèle class
   group used by `NumberFieldIdelicHilbert` with Mathlib's, the quotient map by \(n\)-th
   powers, and `ideleClassModPowEquiv`, which identifies \(C_K/C_K^n\) with
   \(\mathbb A_K^\times/K^\times\mathbb A_K^{\times n}\).

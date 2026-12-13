@@ -1,3 +1,4 @@
+import Langlands.Representation.RealReductive.InvariantIntegralConvergence
 import Langlands.Representation.RealReductive.InvariantIntegralLeviChart
 import Langlands.Representation.RealReductive.InvariantIntegralLocalModel
 import Langlands.Representation.RealReductive.LeviConnectedRealPoints
@@ -187,13 +188,15 @@ theorem exists_localModel_of_levi (hR : R.IsConnectedRealPoints)
 
 /-- **Smoothness across the walls of the compact imaginary roots, from the Levi reduction.**
 Let `P` be a parabolic pair with split component `𝔥 ∩ 𝔭` and `Φ` a positive system adapted to
-`P`. Given the joint smooth extension of parametrized invariant integrals on compact Cartan
+`P`. Given integrability of the regular orbital weight, the joint smooth extension
+of parametrized invariant integrals on compact Cartan
 subgroups (`ParametricCompactCartanInvariantIntegralStatement`), the continuity of the
 constant term (`ConstantTermContinuityStatement`) and the reduction to the Levi factor
 (`InvariantIntegralLeviReductionStatement`), the invariant integral `F_f` of a Schwartz
 function extends from the regular set to a function smooth on the set where no noncompact
 imaginary root character is `1`. -/
 theorem exists_noncompactRegular_smooth_of_levi
+    (h0 : RegularOrbitalWeightIntegrableStatement R)
     (h1' : ParametricCompactCartanInvariantIntegralStatement.{u, v})
     (h2i : ConstantTermContinuityStatement.{u, v})
     (h2ii : InvariantIntegralLeviReductionStatement.{u, v})
@@ -229,7 +232,7 @@ theorem exists_noncompactRegular_smooth_of_levi
     exact P.toUnits_mem_contractUnits_iff.symm
   have : LocallyCompactSpace P.nilradicalSubgroup := hN.locallyCompactSpace
   let μN : Measure P.nilradicalSubgroup := Measure.haar
-  obtain ⟨c, -, hcF⟩ := h2ii 𝔸 G R 𝔥 h𝔥 P hSplit Φ hΦ hadapt d μ μH ν hc μL μT νL hcL μN
+  obtain ⟨c, -, hcF⟩ := h2ii 𝔸 G R 𝔥 h𝔥 P hSplit Φ hΦ hadapt μ μH ν hc μL μT νL hcL μN
   obtain ⟨hu1, hu2, hu3⟩ := P.constantTerm_family_hypotheses h2i d dL μN hf
   obtain ⟨EL, hELs, hELe⟩ := (h1' 𝔸 P.leviSubgroup P.leviGroup hRL (P.leviCartan 𝔥) hBe
     (P.fullLeviPositiveSystem Φ) hS dL μL μT νL hcL).2.2 P.splitZeroPart _ hu1 hu2 hu3
@@ -251,7 +254,10 @@ theorem exists_noncompactRegular_smooth_of_levi
         R.invariantIntegral 𝔥 Φ ν f x = (c : ℂ) * (((x : R.cartanSubgroup 𝔥 × ℂˣ).2 : ℂ) *
             (Real.exp (-P.rho (Y : P.splitPart)) : ℂ) / (w : ℂ)) * EL ⟨(t, w), hw⟩ Y := by
     intro x hx t Y he w hw
-    rw [hcF f hf x hx t Y he w hw,
+    have hfc := continuous_of_isSmoothOnZeroGroup (connectedRealPointsInnerType _ _ R hR) hf.1
+    have hint := integrable_centralizingOrbitFunction_of_mem_rhoCoverRegularSet hR h0 h𝔥 hΦ
+      d μ μH ν hc hf hx
+    rw [(hcF f hfc x hx hint t Y he).2 w hw,
       hELe0 _ (P.mem_leviRhoCoverRegularSet h𝔥 hSplit hR hx he hw)]
   have hU : R.rhoCoverRegularSet 𝔥 Φ ⊆ R.rhoCoverNoncompactRegularSet 𝔥 Φ :=
     fun x hx α hα _ => hx α hα
@@ -273,6 +279,7 @@ noncompact imaginary root character is `1`. The parabolic pair with split compon
 and a positive system adapted to it come from a split-regular element of `𝔥 ∩ 𝔭`; the result
 for that positive system is transferred to `P`. -/
 theorem exists_noncompactRegular_smooth_invariantIntegral
+    (h0 : RegularOrbitalWeightIntegrableStatement R)
     (h1' : ParametricCompactCartanInvariantIntegralStatement.{u, v})
     (h2i : ConstantTermContinuityStatement.{u, v})
     (h2ii : InvariantIntegralLeviReductionStatement.{u, v})
@@ -297,7 +304,7 @@ theorem exists_noncompactRegular_smooth_invariantIntegral
     exact hΦA α hα hni
   exact exists_isRhoCoverSmoothOn_transfer hR h𝔥 hΦ hP ν f
     (fun x hx => rhoCoverTransferMap_mem_rhoCoverNoncompactRegularSet h𝔥 hΦ hP hx)
-    (Q.exists_noncompactRegular_smooth_of_levi h1' h2i h2ii hR h𝔥 hQsplit hΦ hadapt d μ μH ν
+    (Q.exists_noncompactRegular_smooth_of_levi h0 h1' h2i h2ii hR h𝔥 hQsplit hΦ hadapt d μ μH ν
       hc hf)
 
 /-- The set where no imaginary root character is `1` lies in the set where no noncompact

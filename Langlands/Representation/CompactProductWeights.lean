@@ -91,16 +91,20 @@ theorem exists_productBump (μ : ∀ j, Measure (X j)) [∀ j, IsProbabilityMeas
     simp [(ha _).2.2]
 
 /-- **A product-span weight reproducing a finite-dimensional space.** Let `μ j` be probability
-measures charging every open set of compact Hausdorff second-countable spaces `X j`, let
+measures charging every open set of compact Hausdorff spaces `X j`, let
 `D j` be uniformly dense sets of continuous weights and let `x₀` be a point of the product.
 Let `act : Y → (∀ j, X j) → Y` satisfy `act y x₀ = y`, and let `𝒱` be a finite-dimensional
 space of complex functions on `Y` containing `y ↦ s (act y x)` for all `s ∈ 𝒱` and all `x`,
 such that each `x ↦ s (act y x)` is continuous. Then one element `b` of the span of products
 of weights from the `D j` satisfies `∫ b(x) s(act y x) d(∏ μ j)(x) = s(y)` for all `s ∈ 𝒱`
-and `y ∈ Y`. -/
+and `y ∈ Y`. The theorem `productWeightFiniteIdentity` assumes in addition that each factor
+is second countable. -/
 def ProductWeightFiniteIdentityStatement (μ : ∀ j, Measure (X j)) (D : ∀ j, Set C(X j, ℂ))
     (x₀ : ∀ j, X j) {Y : Type uY} (act : Y → (∀ j, X j) → Y) (𝒱 : Submodule ℂ (Y → ℂ)) :
     Prop :=
+  have := ‹∀ j, BorelSpace (X j)›;
+  have := ‹∀ j, T2Space (X j)›;
+  have := ‹∀ j, CompactSpace (X j)›;
   (∀ j, IsProbabilityMeasure (μ j)) → (∀ j, (μ j).IsOpenPosMeasure) → (∀ j, Dense (D j)) →
   (∀ y, act y x₀ = y) → FiniteDimensional ℂ 𝒱 →
   (∀ s ∈ 𝒱, ∀ x, (fun y => s (act y x)) ∈ 𝒱) →

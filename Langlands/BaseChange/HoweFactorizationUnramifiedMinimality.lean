@@ -49,6 +49,8 @@ theorem irreducible_extensionIntegerMap_of_unramified
 it generates after unramified extension of the base. The ramification index and order in
 that simple extension are those in the root-of-unity equation. -/
 def HoweFactorizationUnramifiedMinimalityStatement : Prop :=
+  have := ‹FiniteDimensional F.Carrier E.Carrier›;
+  have := ‹IsScalarTower (Padic p) F.Carrier E.Carrier›;
   ∀ (_hu : F.canonicalTopologicalData.ramificationIndex = E.canonicalTopologicalData.ramificationIndex)
     (A : Type w) [Field A] [Algebra K A] [Algebra L A] [IsScalarTower K L A]
     [FiniteDimensional L A] {π : 𝒪[K]}, Irreducible π →

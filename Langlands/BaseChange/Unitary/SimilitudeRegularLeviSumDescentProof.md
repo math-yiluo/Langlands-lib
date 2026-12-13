@@ -1,0 +1,3 @@
+# Descent of regular stable sums to the Levi
+
+`similitudeRegularLeviSumDescent` applies `similitudeRegularLeviSumDescentOfInputs` with the compatible ambient fibre measures supplied by `similitudeRegularFibreNormalization` and the right invariance of both Levi Haar measures supplied by `unramifiedSimilitudeStandardLeviHaarUnimodular`. These results provide the measure hypotheses needed to sum the ordinary and twisted constant term identities over corresponding representatives. The constant term descent hypotheses, the norm pair hypothesis for constant terms and the comparison of the two rational fibres remain as in `SimilitudeRegularLeviSumDescent`.

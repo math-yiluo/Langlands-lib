@@ -1,6 +1,6 @@
 import Langlands.KTheory.HilbertNormResidue
 import Langlands.KTheory.ArchimedeanHilbertSymbol
-import Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.FinitePlaceArtin.Construction
+import Langlands.ClassFieldTheory.Global.Artin.FiniteCompletion
 import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 
 /-!
@@ -38,11 +38,11 @@ noncomputable section
 
 namespace Langlands.KTheory
 
-open NumberField IsDedekindDomain GlobalClassFieldTheory.Reciprocity
+open NumberField IsDedekindDomain
 open Langlands.ClassFieldTheory.Local.Artin
 
-attribute [local instance] finitePlaceLocalArtinCompletionValuativeRel
-  finitePlaceLocalArtinCompletionIsNonarchimedeanLocalField
+attribute [local instance] Langlands.ClassFieldTheory.Global.Artin.completionValuativeRel
+  Langlands.ClassFieldTheory.Global.Artin.completionLocalField
 
 /-- A primitive `n`-th root of unity maps to a primitive `n`-th root of unity under an
 injective ring homomorphism. -/
@@ -147,24 +147,6 @@ theorem algebraMap_finiteHilbertSymbol_eq_div (hζ : (primitiveRoots n K).Nonemp
         β / β := by
   rw [algebraMap_finiteHilbertSymbol]
   exact algebraMap_hilbertNormResidue _ _ hβ
-
-/-- The local Artin input of the principal idèle component of `a` at `v` is the image
-of `a` in the completion used by `finiteHilbertSymbol`. -/
-theorem finitePlaceLocalArtinInput_units_map_algebraMap (v : HeightOneSpectrum (𝓞 K))
-    (a : Kˣ) :
-    finitePlaceLocalArtinInput v (Units.map (algebraMap K (v.adicCompletion K)).toMonoidHom a) =
-      Units.map (algebraMap K (HeightOneSpectrum.adicAbv K v).Completion).toMonoidHom a := by
-  change (finitePlaceCompletionUnitsContinuousMulEquiv v).symm _ = _
-  rw [ContinuousMulEquiv.symm_apply_eq]
-  apply Units.ext
-  change algebraMap K (v.adicCompletion K) (a : K) =
-    finitePlaceCompletionRingHom v
-      (((WithAbs.equiv (HeightOneSpectrum.adicAbv K v)).symm (a : K) :
-        WithAbs _) : (HeightOneSpectrum.adicAbv K v).Completion)
-  rw [finitePlaceCompletionRingHom_coe, finitePlaceCompletionBaseMap_apply,
-    RingEquiv.apply_symm_apply, FinitePlace.embedding_apply,
-    HeightOneSpectrum.algebraMap_adicCompletion]
-  rfl
 
 end Finite
 

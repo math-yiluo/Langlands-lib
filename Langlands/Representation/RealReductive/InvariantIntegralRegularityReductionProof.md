@@ -38,5 +38,9 @@ module:
 - (c) the two clauses on the normalizer of `H` and the imaginary signature:
   `RealReductiveGroup.invariantIntegral_normalizer_clauses`.
 
+The smooth extension and Schwartz bound both use the same regular orbital weight premise
+specialized to `R`. It supplies the absolute convergence required when applying the Levi
+reduction to a Schwartz function on the regular set.
+
 The premise `CompactCartanInvariantIntegralStatement` is not used: the parametric form covers
 what the proof needs.

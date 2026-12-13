@@ -33,6 +33,13 @@ def SphericalCoefficientBoundStatement
     [μ.IsMulRightInvariant] [μ.IsInvInvariant] [μ.IsOpenPosMeasure]
     (ν : Measure K) [IsProbabilityMeasure ν] [ν.IsMulLeftInvariant]
     [ν.IsMulRightInvariant] [ν.IsInvInvariant] [ν.IsOpenPosMeasure] (φ : G → ℝ) : Prop :=
+  have := ‹CompleteSpace E›;
+  have := ‹CompactSpace K›;
+  have := ‹BorelSpace G›;
+  have := ‹SecondCountableTopology G›;
+  have := ‹LocallyCompactSpace G›;
+  have := ‹T2Space G›;
+  have := ‹IsTopologicalGroup G›;
   (∀ (g : G) (v : E), ‖π g v‖ = ‖v‖) → (∀ v : E, Continuous (fun g => π g v)) →
   Continuous φ → HasSphericalProduct ν φ → (∀ x, 0 < φ x) →
   (∀ x, φ x⁻¹ = φ x) → (∀ (k : K) x, φ ((k : G) * x) = φ x) →
@@ -292,5 +299,12 @@ theorem sphericalCoefficientBound [ν.IsOpenPosMeasure] :
         (compactSubgroupDoubleAverage_norm_coefficient_le_spherical μ π hπnorm hπcont
           hφ hprod hpos hinv hφleft hφright v w hv x) hM
     _ = _ := by ring
+
+omit hπnorm hπcont in
+theorem sphericalCoefficientBound_explicit
+    (ν : Measure K) [IsProbabilityMeasure ν] [ν.IsMulLeftInvariant]
+    [ν.IsMulRightInvariant] [ν.IsInvInvariant] [ν.IsOpenPosMeasure] (φ : G → ℝ) :
+    SphericalCoefficientBoundStatement μ π ν φ :=
+  sphericalCoefficientBound μ π
 
 end Langlands.Analysis

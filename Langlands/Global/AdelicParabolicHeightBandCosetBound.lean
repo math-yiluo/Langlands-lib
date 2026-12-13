@@ -35,6 +35,9 @@ local notation "rep(" c ")" => ((Quotient.out c : rationalSubgroup F G) : A)
 a lower bound on the character height gives a summable majorant for the coset indicators
 times a polynomial in the external adelic argument. -/
 def ParabolicHeightBandCosetBoundStatement : Prop :=
+  have := ‹IsAffine G.X.left›;
+  have := ‹IsAffine P.X.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   ∃ χ : rationalCharacters P, ∀ L : ℝ,
     ∃ (d : ℝ) (b : C → ℝ), 0 ≤ d ∧ Summable b ∧ (∀ c, 0 ≤ b c) ∧
       ∀ (g : A) (c : C), L ≤ hK.height (rep(c) * g) χ → 1 ≤ b c * H g ^ d
@@ -82,7 +85,6 @@ theorem IsIwasawaCompact.parabolicHeightBandCosetBound
         (mul_le_mul_of_nonneg_left (hdecay c) (mul_nonneg hA₀.le hH)))) (Real.exp_pos _).le
     _ = b c * H g ^ d := by dsimp [b, B]; ring
 
-omit [IsAffine G.X.left] [IsAffine P.X.left] [IsClosedImmersion p.hom.hom.left] in
 /-- The summable indicator bound gives a polynomial estimate for the counting sum
 of all cosets in the character height band. -/
 theorem ParabolicHeightBandCosetBoundStatement.exists_tsum_indicator_le

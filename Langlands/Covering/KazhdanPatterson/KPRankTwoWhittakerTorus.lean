@@ -1,6 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.KPThetaWhittakerStatement
 import Langlands.ClassFieldTheory.Global.LocalPowerIndex
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.NormApproximation.FinitePlaces
+import Langlands.ClassFieldTheory.Global.Artin.AdicComparison
 
 /-! # The rank-two inducing torus of Kazhdan–Patterson §II.3 -/
 
@@ -32,7 +32,7 @@ def kpRankTwoWhittakerTorusCoordinates (n : ℕ) (S : Finset (FinitePlace K))
   exact match v with
   | .inl v =>
     let e : (placeCompletion K (.inl v))ˣ →* (FiniteCompletion K v)ˣ :=
-      Units.map (finitePlaceCompletionRingEquiv v).toMonoidHom
+      Units.map (Langlands.ClassFieldTheory.Global.Artin.adicComparison v).toMonoidHom
     if v ∈ S then
       (localPowers v n).comap (e.comp (Pi.evalMonoidHom
         (fun _ : Fin 2 => (placeCompletion K (.inl v))ˣ) 0))

@@ -26,13 +26,10 @@ an `F'`-algebra through `e.symm` followed by `algebraMap F R`. Then
 (`Module.Finite.of_restrictScalars_finite`) and abelian
 (`IsAbelianGalois.tower_top`), and `ρ ^ n = e b` in the `F'`-algebra `R`.
 
-The semilinear naturality of the NYLL Artin map,
-`LocalClassFieldTheory.Universe.abelianLocalArtinMonoidHom_semilinear_action`,
-applied with the identity of `R` over `e`, needs the valuation compatibility
-`LocalField.semilinearValuationCompatible`, and shows that the Artin
-automorphisms of `a⁻¹` over `F` and of `e a⁻¹` over `F'` agree on `ρ`. The
-arithmetic Artin map `arithmeticFiniteArtin` is the NYLL map at the inverse
-unit, so the arithmetic automorphisms `σ` of `a` and `σ'` of `e a` agree on `ρ`.
+Apply `arithmeticFiniteArtin_semilinear` with the identity on `R` over
+`e`. The valuation comparison `LocalField.valuation_le_map_iff` supplies
+its hypothesis. Thus the arithmetic Artin automorphisms `σ` of `a` and
+`σ'` of `e a` agree on `ρ`.
 
 By `hilbertNormResidue_eq_kummerCharacter` (any finite abelian extension
 containing an `n`-th root may be used) and `algebraMap_kummerCharacter`, both

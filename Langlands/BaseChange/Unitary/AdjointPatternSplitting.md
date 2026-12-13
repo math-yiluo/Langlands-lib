@@ -1,0 +1,9 @@
+# Splitting the adjoint on supported matrices
+
+`PartnerProjection` expresses the choice of a ground ring summand in a family of coefficient rings with partner conjugations. It consists of a coefficient projection from one index and an idempotent supported there. Multiplication by this element sees only the projected scalar, the projection sends it to one, and conjugation sends it to its complement. Idempotence follows by applying the scalar identity to the element itself.
+
+For every `AdjointPattern`, project the matrix at the chosen index entrywise. To lift a supported matrix over the ground ring, extend its coefficients to each component and multiply by the corresponding component of the idempotent. The support at the chosen index suffices because the other components vanish. The two composites are the identity on the selected algebra and multiplication by the central matrix projector on the original algebra. The adjoint exchanges this projector with its complement.
+
+This gives `AlgebraInvolution.CentralExchangeSplitting` directly. Its `similitudesEquiv` yields `PartnerProjection.equiv`, identifying a similitude with a matrix unit in the selected support and a scalar unit. The entry formula `reconstruct` adds the lifted matrix to the multiplier times the adjoint of the lifted inverse.
+
+The diagonal and upper triangular tests reduce to the selected matrix. Indeed the inverse belongs to the same general linear subgroup by the subgroup constructions of `Dynamic.GeneralLinear`, and reversal of both indices followed by transposition preserves these support conditions. For an upper triangular element with multiplier one, the same argument with the upper unitriangular subgroup shows that the diagonal entries are all one exactly when they are one in the selected matrix. Here the two contributions add to one by the exchange identity.

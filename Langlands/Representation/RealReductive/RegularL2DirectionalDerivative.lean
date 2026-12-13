@@ -30,6 +30,10 @@ variable [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [SigmaFinite μ]
 /-- If a square-integrable function has a continuous, square-integrable right derivative
 along an exponential orbit, that derivative is also the strong derivative in \(L^2\). -/
 def RegularL2DirectionalDerivativeStatement : Prop :=
+  have := ‹IsLocallyFiniteMeasure μ›;
+  have := ‹μ.InnerRegularCompactLTTop›;
+  have := ‹SigmaFinite μ›;
+  have := ‹R1Space G›;
   ∀ (X : R.lieAlgebra) (f : G → ℂ) (q : C(G, ℂ))
     (hf : MemLp f 2 μ) (hq : MemLp q 2 μ),
       (∀ g, HasDerivAt (fun t : ℝ => f (g * R.exp (t • X))) (q g) 0) →

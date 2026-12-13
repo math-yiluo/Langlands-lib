@@ -1,5 +1,5 @@
 import Langlands.KTheory.NumberFieldIdelicHilbert
-import Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.GlobalArtin
+import Langlands.ClassFieldTheory.Global.Artin.CharacterProduct
 
 /-!
 # The idelic Hilbert pairing and the Artin action on radicals
@@ -14,6 +14,7 @@ noncomputable section
 namespace Langlands.KTheory
 
 open NumberField IsDedekindDomain GlobalClassFieldTheory.Reciprocity
+open Langlands.ClassFieldTheory.Global.Artin (finiteFactors_support character_product)
 open AlgebraicNumberTheory.Valuations HilbertRamification
 open Langlands.ClassFieldTheory.Local.Artin
 open Polynomial Langlands.ClassFieldTheory.Local.KummerNorm
@@ -228,7 +229,7 @@ theorem ideleHilbertPairing_principalIdele_eq_kummerCharacter
     chosenFinitePlaceArtinMonoidHom (L := L) v (IdeleGroup.finiteComponent v a)
   let infinite (v : InfinitePlace K) :=
     chosenInfinitePlaceArtinMonoidHom (L := L) v (IdeleGroup.infiniteComponent v a)
-  have hs : (Function.mulSupport finite).Finite := finitePlaceArtinFactors_hasFiniteMulSupport a
+  have hs : (Function.mulSupport finite).Finite := finiteFactors_support (L := L) a
   have hfactor : ideleHilbertFactor hζ a (IdeleGroup.principalIdele K b) =
       Sum.elim (χ ∘ finite) (χ ∘ infinite) := by
     funext v
@@ -247,8 +248,10 @@ theorem ideleHilbertPairing_principalIdele_eq_kummerCharacter
     Finset.prod_disjSum]
   simp only [Sum.elim_inl, Sum.elim_inr, Function.comp_apply]
   change _ = χ (globalArtinMonoidHom a)
-  rw [← map_prod, ← map_prod, ← map_mul, ← finprod_eq_prod _ hs, mul_comm]
-  congr 1
-  exact (globalArtinMonoidHom_apply (L := L) a).symm
+  have hχ : Function.mulSupport (fun v => χ (finite v)) ⊆ ↑hs.toFinset := by
+    intro v hv
+    exact hs.mem_toFinset.mpr fun he => hv (show χ (finite v) = 1 by rw [he, map_one])
+  rw [mul_comm, ← finprod_eq_prod_of_mulSupport_subset _ hχ]
+  exact character_product χ a
 
 end Langlands.KTheory

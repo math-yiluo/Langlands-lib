@@ -34,9 +34,11 @@ regular element `H₀ ∈ 𝔞` of `P`, so that the roots of `𝔫` are the posi
 roots), and let `B = P.leviCartan 𝔥` and `S = P.fullLeviPositiveSystem Φ` be the Cartan
 subalgebra and the positive system (the positive imaginary roots) of the Levi group
 `L = P.leviGroup`. Fix compatible measures for `H\⁰G` and `T\⁰L`, `T = L.cartanSubgroup B`,
-and a Haar measure `dN` of `N`. Then there is `c > 0` such that for every Schwartz function
-`f` on `⁰G`, every regular `x = (h, z)` in the ρ-cover of `H`, every decomposition
-`h = t exp Y` with `t ∈ T` and `Y ∈ 𝔞 ∩ ⁰𝔤`, and every `w` with `(t, w)` in the ρ-cover of `T`,
+and a Haar measure `dN` of `N`. Then there is `c > 0` such that for every continuous function
+`f` on `⁰G` and every regular `x = (h, z)` in the ρ-cover of `H` with an integrable orbit
+function on `H\⁰G`, the decomposition `h = t exp Y` with `t ∈ T` and `Y ∈ 𝔞 ∩ ⁰𝔤` gives an
+integrable Levi orbit function at `t` for `u_Y`. For every `w` with `(t, w)` in the ρ-cover
+of `T`,
 
 `F_f^H(h, z) = c · (z e^{−ρ(Y)} / w) · F_{u_Y}^T(t, w)`,
 
@@ -52,7 +54,7 @@ def InvariantIntegralLeviReductionStatement : Prop :=
     ∀ Φ : Finset (𝔥 →ₗ[ℝ] ℂ), R.IsCartanPositiveSystem 𝔥 Φ →
       (∀ α ∈ Φ, ¬ R.IsImaginaryCartanRoot 𝔥 α → ∀ H₀ : 𝔥,
         ((H₀ : R.lieAlgebra) : 𝔸) = ((P.regularElement : P.splitPart) : 𝔸) → 0 < (α H₀).re) →
-    ∀ (d : R.IwasawaCoordinates) (μ : Measure R.zeroGroup) [μ.IsHaarMeasure]
+    ∀ (μ : Measure R.zeroGroup) [μ.IsHaarMeasure]
       (μH : Measure (R.cartanSubgroup 𝔥)) [μH.IsHaarMeasure] [IsMulRightInvariant μH]
       (ν : Measure (LeftQuotient (R.cartanSubgroup 𝔥))),
       IsCompatible (R.cartanSubgroup 𝔥) μ μH ν →
@@ -64,22 +66,25 @@ def InvariantIntegralLeviReductionStatement : Prop :=
     ∀ [MeasurableSpace P.nilradicalSubgroup] [BorelSpace P.nilradicalSubgroup]
       (μN : Measure P.nilradicalSubgroup) [μN.IsHaarMeasure],
     ∃ c : ℝ, 0 < c ∧
-      ∀ f : R.zeroGroup → ℂ, R.schwartzSpace d f →
+      ∀ f : R.zeroGroup → ℂ, Continuous f →
       ∀ x ∈ R.rhoCoverRegularSet 𝔥 Φ,
+        Integrable (centralizingOrbitFunction (R.cartanSubgroup 𝔥)
+          (((x : R.cartanSubgroup 𝔥 × ℂˣ).1 : R.cartanSubgroup 𝔥) : R.zeroGroup) f) ν →
       ∀ (t : P.leviGroup.cartanSubgroup (P.leviCartan 𝔥)) (Y : P.splitZeroPart),
         ((P.leviZeroToSlice (t : P.leviGroup.zeroGroup) * P.splitZeroExp Y : P.leviSlice) :
             R.zeroGroup) = (((x : R.cartanSubgroup 𝔥 × ℂˣ).1 : R.cartanSubgroup 𝔥) :
               R.zeroGroup) →
-      ∀ (w : ℂˣ) (hw : (t, w) ∈ P.leviGroup.rhoCover (P.leviCartan 𝔥)
-          (P.fullLeviPositiveSystem Φ)),
-        R.invariantIntegral 𝔥 Φ ν f x =
-          (c : ℂ) * (((x : R.cartanSubgroup 𝔥 × ℂˣ).2 : ℂ) *
-              (Real.exp (-P.rho (Y : P.splitPart)) : ℂ) / (w : ℂ)) *
-            P.leviGroup.invariantIntegral (P.leviCartan 𝔥) (P.fullLeviPositiveSystem Φ) νL
-              (fun m : P.leviGroup.zeroGroup =>
-                P.constantTerm μN (R.conjugationAverage f)
-                  (P.leviZeroToSlice m * P.splitZeroExp Y))
-              ⟨(t, w), hw⟩
+      let u_Y := fun m : P.leviGroup.zeroGroup =>
+        P.constantTerm μN (R.conjugationAverage f) (P.leviZeroToSlice m * P.splitZeroExp Y)
+      Integrable (centralizingOrbitFunction (P.leviGroup.cartanSubgroup (P.leviCartan 𝔥))
+        (t : P.leviGroup.zeroGroup) u_Y) νL ∧
+        ∀ (w : ℂˣ) (hw : (t, w) ∈ P.leviGroup.rhoCover (P.leviCartan 𝔥)
+            (P.fullLeviPositiveSystem Φ)),
+          R.invariantIntegral 𝔥 Φ ν f x =
+            (c : ℂ) * (((x : R.cartanSubgroup 𝔥 × ℂˣ).2 : ℂ) *
+                (Real.exp (-P.rho (Y : P.splitPart)) : ℂ) / (w : ℂ)) *
+              P.leviGroup.invariantIntegral (P.leviCartan 𝔥) (P.fullLeviPositiveSystem Φ) νL
+                u_Y ⟨(t, w), hw⟩
 
 end Langlands.RealReductive
 

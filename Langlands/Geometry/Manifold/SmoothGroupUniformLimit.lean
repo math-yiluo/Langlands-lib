@@ -197,6 +197,8 @@ invariant differentiation relations among the members of the family. -/
 def SmoothGroupLocalUniformLimitStatement (U : Set G)
     (step : GroupLieAlgebra 𝓘E G → A → A)
     (f : ι → A → G → ℂ) (g : A → G → ℂ) (l : Filter ι) : Prop :=
+  have := ‹LieGroup 𝓘(ℝ, E) ∞ G›;
+  have := ‹FiniteDimensional ℝ E›;
   IsOpen U → l.NeBot →
   (∀ i a, ContMDiffOn 𝓘E 𝓘(ℝ, ℂ) ∞ (f i a) U) →
   (∀ i a X, EqOn (groupDirectionalValue 𝓘E X (f i a)) (f i (step X a)) U) →
@@ -211,5 +213,11 @@ theorem smoothGroupLocalUniformLimit (U : Set G)
   fun hU hne hs hd hl =>
     letI := hne
     contMDiffOn_of_tendstoLocallyUniformlyOn_invariantDerivatives hU step hs hd hl
+
+theorem smoothGroupLocalUniformLimit_explicit (U : Set G)
+    (step : GroupLieAlgebra 𝓘E G → A → A)
+    (f : ι → A → G → ℂ) (g : A → G → ℂ) (l : Filter ι) :
+    SmoothGroupLocalUniformLimitStatement U step f g l :=
+  smoothGroupLocalUniformLimit U step
 
 end Langlands.Geometry.Manifold

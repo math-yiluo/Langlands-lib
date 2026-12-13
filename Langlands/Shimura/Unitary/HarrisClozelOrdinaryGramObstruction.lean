@@ -1,10 +1,12 @@
 import Langlands.Algebra.CentralSimple.UnitaryEmbeddingNormObstruction
 import Langlands.ClassFieldTheory.Global.QuadraticIdeleNormObstruction
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Idele.ClassGroup.MathlibComparison
+import Langlands.ClassFieldTheory.Global.Artin.IdeleComparison
 
 /-! # The norm obstruction of a symmetric Gram parameter -/
 
 noncomputable section
+
+open Langlands.ClassFieldTheory.Global.Artin (nyllIdeleEquiv nyllIdeleEquiv_principalIdele)
 
 set_option autoImplicit false
 set_option maxRecDepth 2048
@@ -38,12 +40,12 @@ def adelicGramFixedFieldUnit (ε : L →ₐ[F] A) (ι : K →ₐ[E] L) :
 
 private theorem ordinaryIdeles_norm_relativeUnits_val {M : Type u}
     [Field M] [NumberField M] [Algebra E M] [FiniteDimensional E M] (b : (R ⊗[E] M)ˣ) :
-    (IdeleGroup.equivAdeleRingUnits
+    (nyllIdeleEquiv
       (IdeleGroup.norm E M (relativeIdeleBaseChangeMulEquiv (K := E) (L := M) b))).val =
       Algebra.norm R (b : R ⊗[E] M) := by
   rw [IdeleGroup.norm_relativeIdeleBaseChangeMulEquiv]
-  change ((IdeleGroup.equivAdeleRingUnits (K := E))
-    ((IdeleGroup.equivAdeleRingUnits (K := E)).symm (Units.map (Algebra.norm R) b))).val = _
+  change ((nyllIdeleEquiv (K := E))
+    ((nyllIdeleEquiv (K := E)).symm (Units.map (Algebra.norm R) b))).val = _
   rw [MulEquiv.apply_symm_apply]
   rfl
 
@@ -71,9 +73,9 @@ theorem ordinaryGram_quadraticIdeleNormObstruction_eq_one
   let c := relativeIdeleBaseChangeMulEquiv (K := E) (L := F) z'
   have hnorm :
       IdeleGroup.norm E K a = IdeleGroup.principalIdele E d⁻¹ * IdeleGroup.norm E F c := by
-    apply (IdeleGroup.equivAdeleRingUnits (K := E)).injective
+    apply (nyllIdeleEquiv (K := E)).injective
     apply Units.ext
-    rw [map_mul, Units.val_mul, IdeleGroup.equivAdeleRingUnits_principalIdele]
+    rw [map_mul, Units.val_mul, nyllIdeleEquiv_principalIdele]
     rw [ordinaryIdeles_norm_relativeUnits_val b, ordinaryIdeles_norm_relativeUnits_val z']
     change Algebra.norm R (b : R ⊗[E] K) = algebraMap E R (↑d⁻¹ : E) *
       Langlands.Algebra.tensorNorm E F R z

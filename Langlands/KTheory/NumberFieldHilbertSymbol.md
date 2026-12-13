@@ -30,7 +30,8 @@ nonarchimedean local field structure is
 `finitePlaceLocalArtinCompletionIsNonarchimedeanLocalField v`. These are the
 structures used by the finite-place local Artin map in
 `Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.FinitePlaceArtin.Construction`,
-and the module makes them local instances. Since `K` embeds in the completion, the
+and `Langlands.ClassFieldTheory.Global.Artin.FiniteCompletion` supplies them
+as `completionValuativeRel` and `completionLocalField` for local use. Since `K` embeds in the completion, the
 completion also contains a primitive `n`-th root of unity
 (`primitiveRoots_finitePlaceCompletion_nonempty`).
 
@@ -50,7 +51,8 @@ character of the second argument at the arithmetic Artin symbol of the first.
   `arithmeticFiniteArtin _ E a β / β`, where `a` stands for its image in the
   completion. The proof rewrites by `algebraMap_finiteHilbertSymbol` and then
   applies `algebraMap_hilbertNormResidue`.
-- `finitePlaceLocalArtinInput_units_map_algebraMap` compares completions. The
+- In `Langlands.ClassFieldTheory.Global.Artin.FiniteCompletion`,
+  `finitePlaceLocalArtinInput_units_map_algebraMap` compares completions. The
   `v`-component of the principal idèle of `a` lies in Mathlib's
   `v.adicCompletion K`. The local Artin map moves it into
   `(adicAbv K v).Completion` by `finitePlaceLocalArtinInput v`, and the result is

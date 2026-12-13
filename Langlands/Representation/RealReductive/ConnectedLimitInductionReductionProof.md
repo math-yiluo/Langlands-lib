@@ -1,0 +1,13 @@
+# Realizing the translated module in a tempered induction
+
+`connectedLimitInductionReduction` proves `ConnectedLimitInductionReductionStatement`. It derives the full realization statement from simplicity of the translated module, integrability of bifinite coefficients of irreducible limits, and a nonzero morphism into imaginary induction from discrete series for an irreducible admissible representation satisfying that integrability condition.
+
+Let δ be the given limit and X its canonical Harish-Chandra module. The compact Cartan in the limit data gives \({}^0G=G\). Connectedness gives inner type. The tensor description of the limit supplies admissibility by `RealReductiveGroup.isAdmissibleLC_of_isLimitOfDiscreteSeries`. Apply the first input to X. The correspondence between closed invariant subspaces and Harish-Chandra submodules now gives topological irreducibility of δ by `isTopologicallyIrreducibleLC_iff_isIrreducibleGKModule`. This step works before choosing a unitary model.
+
+The second input gives the coefficient bounds at the specified Haar measure. The third gives a nonzero morphism T from X into the canonical module of a normalized induction. Its kernel is stable under both actions and proper since T is nonzero. Simplicity of X makes the kernel zero.
+
+The inducing discrete series σ comes with its own Borel Haar measure on the zero group of the zero Levi. By `ParabolicPair.zeroLevi_zeroGroup_eq_top` its unitarity there gives unitarity on the whole zero Levi. Square integrability gives temperedness by `isTempered_of_isDiscreteSeries`. The normalized induction is admissible by `ParabolicPair.isAdmissible_normalizedInduction_of_isIrreducible`. The imaginary parameter gives unitarity by `ParabolicPair.isUnitary_normalizedInduction` and temperedness for the original measure on \({}^0G\) by `unitaryInductionTempered`.
+
+Finally `temperedHarishChandraSubmoduleRealization` realizes the embedded X by an irreducible tempered representation with carrier in the original universe `w`, even though the induction uses `max v w`. Its output includes the required equivalence of canonical modules. Since \({}^0G=G\), the unitarity part of temperedness holds on all of G.
+
+The argument follows the implication from Theorem 12.26(a),(b) to Corollary 12.27 in A. W. Knapp, *Representation Theory of Semisimple Groups: An Overview Based on Examples* (1986), printed pp. 460–462. The correspondence of invariant subspaces is Corollaries 8.10–8.11, printed p. 212. The coefficient and induction inputs use Theorems 12.23 and 8.53(a),(c), printed pp. 456 and 260. The three inputs remain hypotheses of the theorem proved here.

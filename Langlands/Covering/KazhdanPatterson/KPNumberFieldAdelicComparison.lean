@@ -1,6 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.KPNumberFieldAdelicCover
 import Langlands.Global.Adelic
-import Nyll.ClassFieldTheory.AlgebraicNumberTheory.Completion.IntegerRingComparison
+import Langlands.ClassFieldTheory.Global.Artin.AdicComparison
 
 /-! # The number field adele ring in Hilbert-symbol coordinates -/
 
@@ -8,6 +8,8 @@ noncomputable section
 
 namespace Langlands.KazhdanPatterson
 
+open Langlands.ClassFieldTheory.Global.Artin (adicComparison continuous_adicComparison
+  continuous_adicComparison_symm adicComparison_mem_integers_iff adicComparison_algebraMap)
 open Filter IsDedekindDomain Langlands.Global NumberField ValuativeRel
 open KTheory (placeCompletion finitePlaceCompletion_vle_iff)
 open Langlands.ClassFieldTheory.Local (discreteLocalValuation)
@@ -38,15 +40,15 @@ abbrev KPNumberFieldRestrictedAdeles := Πʳ v : V, [E v, O v]
 /-- The canonical isomorphism of the two completions at a finite place. -/
 private def finiteComparison (v : Langlands.Global.FinitePlace K) :
     E (.inl v) ≃+* FiniteCompletion K v :=
-  finitePlaceCompletionRingEquiv v
+  adicComparison v
 
 private theorem continuous_finiteComparison (v : Langlands.Global.FinitePlace K) :
     Continuous (finiteComparison (K := K) v) :=
-  (finitePlaceCompletionContinuousMulEquiv v).continuous
+  continuous_adicComparison v
 
 private theorem continuous_finiteComparison_symm (v : Langlands.Global.FinitePlace K) :
     Continuous (finiteComparison (K := K) v).symm :=
-  (finitePlaceCompletionContinuousMulEquiv v).symm.continuous
+  continuous_adicComparison_symm v
 
 theorem mem_kpNumberFieldIntegralRings_iff_norm (v : Langlands.Global.FinitePlace K)
     (x : (HeightOneSpectrum.adicAbv K v).Completion) : x ∈ O (.inl v) ↔ ‖x‖ ≤ 1 := by
@@ -57,9 +59,7 @@ theorem mem_kpNumberFieldIntegralRings_iff_norm (v : Langlands.Global.FinitePlac
 
 private theorem finiteComparison_mem_iff (v : Langlands.Global.FinitePlace K) (x : E (.inl v)) :
     finiteComparison v x ∈ finiteIntegers v ↔ x ∈ O (.inl v) :=
-  (finitePlaceCompletionRingEquiv_mem_integers_iff v x).trans
-    ((finitePlaceCompletion_mem_integers_iff_norm_le_one (HeightOneSpectrum.adicAbv K v)
-      (HeightOneSpectrum.isNonarchimedean_adicAbv K v) x).trans (mem_kpNumberFieldIntegralRings_iff_norm v x).symm)
+  (adicComparison_mem_integers_iff v x).trans (mem_kpNumberFieldIntegralRings_iff_norm v x).symm
 
 private theorem map_finite_integral :
     ∀ᶠ v : Langlands.Global.FinitePlace K in cofinite,
@@ -122,10 +122,7 @@ def kpNumberFieldAdeleEquiv : KPNumberFieldRestrictedAdeles (K := K) ≃+* Adele
 theorem kpNumberFieldAdeleEquiv_diagonal (a : K) :
     kpNumberFieldAdeleEquiv (kpNumberFieldAdeleDiagonal a) = diagonal K a := by
   refine adeles_ext rfl fun v => ?_
-  change finitePlaceCompletionRingEquiv v (algebraMap K (HeightOneSpectrum.adicAbv K v).Completion a) =
-    algebraMap K (FiniteCompletion K v) a
-  rw [finitePlaceCompletionRingEquiv_toCompletion, FinitePlace.embedding_apply]
-  rfl
+  exact adicComparison_algebraMap v a
 
 private theorem continuous_finitePart : Continuous (finitePart (K := K)) := by
   change Continuous (RestrictedProduct.mapAlong E Efin Sum.inl Sum.inl_injective.tendsto_cofinite

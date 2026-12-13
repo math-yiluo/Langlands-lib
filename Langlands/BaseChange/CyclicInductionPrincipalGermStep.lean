@@ -87,6 +87,7 @@ theorem ord_determinant_restrictionEmbeddingAtRank {M N r : ℕ}
 /-- Waldspurger's principal-unit implication for the compact germ coefficients at
 a pair of points associated by unramified restriction of scalars. -/
 def CyclicInductionPrincipalGermStepStatement : Prop :=
+  have := ‹IsScalarTower (Padic p) F.Carrier E.Carrier›;
   ∀ [MeasurableSpace K] [BorelSpace K] [MeasurableSpace L] [BorelSpace L]
     (hu : (T).ramificationIndex = (U).ramificationIndex) {s m n r e : ℕ}
     (h : m + 1 = (n + 1) * r)

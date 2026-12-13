@@ -31,6 +31,31 @@ meromorphic on every open dense set where all factors are analytic),
 integral is entire and nonzero at a given point, from
 `KPComplexOpenCell.exists_jacquetIntegral_ne_zero`).
 
+## Scope of the reduction
+
+`KPEisensteinWhittakerOnSections` and `KPFiniteWhittakerOnSections` express
+these two assertions for a specified family of submodules of sections.
+The first uses each submodule for convergence, meromorphy, evaluation and
+the residue hypothesis. The second also takes a predicate on local
+families, used to test the given complex Jacquet continuation, the extension
+property of the finite section and the resulting coefficient identities.
+
+`kpFiniteWhittakerOnSections_of_eisensteinWhittakerOnSections` proves the
+implication for any such submodules contained in the inducing spaces,
+provided the local predicate implies flatness and at every parameter some
+allowed family has nonzero *continued* Jacquet value. In the proof below,
+Jacquet factors of reference families denote these entire continuations.
+For the smooth specialization the submodules are the full inducing spaces,
+the predicate is flatness and the witnesses have entire Jacquet integrals
+by `exists_isKPComplexFlatFamily_jacquetIntegral_ne_zero`.
+
+For the cross ratio, the proof extends the assignment `Eis` outside the
+submodule using the defining series of the canonical flat family. Uniqueness
+of flat deformation gives agreement with the series on the convergence
+chamber for every section. Only the two sections in the cross ratio need
+meromorphic Whittaker coefficients, and both are in the submodule. This
+argument makes no claim about meromorphy of the extension on other sections.
+
 ## Proof of the main theorem
 
 Fix \(\omega, l, \chi, \Lambda\), the continuation `Eis` on \(U\), \(\psi\), the archimedean data
@@ -51,7 +76,7 @@ of the reciprocal Tate factors, so that the product of the `kpFiniteRootLFunctio
    the limit \(a'\) is unique, so \(a\) does not depend on the section. Otherwise \(a = 1\).
 3. **Reference section.** Choose \(\nu_s\) in the range of convergence with every \(s_v + \nu_s\)
    dominant (`exists_mem_kpEisensteinConvergenceSet_add_mem_kpComplexDominantRegion`), flat families
-   \(F^0_v\) with entire Jacquet integrals nonzero at \(s_v + \nu_s\), and a section \(f^0\)
+   \(F^0_v\) with entire Jacquet continuations nonzero at \(s_v + \nu_s\), and a section \(f^0\)
    factoring through \(G\) and \(F^0\). Let \(C_0(\nu) = \prod_v \mathrm{Jac}(F^0_v(s_v + \nu))\) and
    \(N = G_1 / E_2\) with \(G_1 = \prod_v (\Gamma^n_{\mathbb C})^{-1}\) and
    \(E_2 = \prod_v (L\text{-product})^{-1}\), both entire. With \(Q = G_1 C_0 E_2\), entire and
@@ -69,7 +94,7 @@ of the reciprocal Tate factors, so that the product of the `kpFiniteRootLFunctio
    \(W(\mathrm{Eis}\ \nu\ f^0)\prod_v c_v(s_v+\nu) = W(\mathrm{Eis}\ \nu\ f)\, C_0(\nu)\) on \(U\).
 5. **Holomorphy near the chamber.** For \(\nu_0\) with \(l + \operatorname{Re}\nu_0\) in the closed
    positive chamber off the root hyperplanes, \(s_v + \nu_0\) is in the closed dominant region by
-   step 1. Choose flat families \(F^1\) with entire Jacquet integrals nonzero at \(s_v + \nu_0\) and a
+   step 1. Choose flat families \(F^1\) with entire Jacquet continuations nonzero at \(s_v + \nu_0\) and a
    section \(f^1\); the first assertion of II.2.3 gives a function \(h\) holomorphic near \(\nu_0\)
    with \(L^+ W(\mathrm{Eis}\ \nu\ f^1) = h\). By step 4, near \(\nu_0\) on \(V\),
    \(\Phi = \pi^N h \cdot \prod_v \Gamma^n_{\mathbb C}(s_v+\nu) \cdot E_2 \cdot C_1^{-1}\), with

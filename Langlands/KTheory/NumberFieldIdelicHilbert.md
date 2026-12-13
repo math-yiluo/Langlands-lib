@@ -5,7 +5,8 @@ For a number field \(K\) containing a primitive \(n\)-th root of unity with \(n>
 completions. Each factor is `placeSteinbergSymbol` evaluated on the components
 of the two idèles, with its value already transported to `rootsOfUnity n K`.
 
-At a finite place `idelePlaceComponent` uses
+In `Langlands.ClassFieldTheory.Global.Artin.IdeleComponents`,
+at a finite place `idelePlaceComponent` uses
 `finitePlaceLocalArtinInputMonoidHom` to carry the adic completion component
 to the absolute-value completion used by the Hilbert symbol. The comparison
 from the absolute-value completion to the adic completion is isometric.

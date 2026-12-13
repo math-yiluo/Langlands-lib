@@ -189,6 +189,8 @@ def IsIwasawaCompact.IntertwiningLeviKernelCompactTestsStatement
     (hw : IsWeylConjugation p l q l' w c) (hU : LeviSubgroup.IsGeometricUnipotentRadical iU)
     (hV : LeviSubgroup.IsGeometricUnipotentRadical iV) (hi : IsClosedSubgroup (iU ≫ p))
     (φ : AdelicGroupPoints F G → ℂ) (lam : ComplexCharacterParameter F P) : Prop :=
+  have := ‹IsClosedImmersion q.hom.hom.left›;
+  have := ‹IsClosedImmersion p.hom.hom.left›;
   Continuous φ → IsLeftInvariantUnder F G (parabolicUnipotentImage F p iU) φ →
     (∀ m, intertwiningLeviHaarFactor iU iV hw hU.1.isNormal hV.1.isNormal hi hV.1.isUnipotent m *
       parameterPower F P (halfModulusParameter F P) (mP m) =
@@ -259,5 +261,12 @@ theorem IsIwasawaCompact.intertwiningLeviKernelCompactTests
     _ < ∞ := by
       rw [lintegral_mul_const' _ _ hb.hasFiniteIntegral.ne]
       exact ENNReal.mul_lt_top hint.hasFiniteIntegral hb.hasFiniteIntegral
+
+theorem IsIwasawaCompact.intertwiningLeviKernelCompactTests_explicit
+    (hw : IsWeylConjugation p l q l' w c) (hU : LeviSubgroup.IsGeometricUnipotentRadical iU)
+    (hV : LeviSubgroup.IsGeometricUnipotentRadical iV) (hi : IsClosedSubgroup (iU ≫ p))
+    (φ : AdelicGroupPoints F G → ℂ) (lam : ComplexCharacterParameter F P) :
+    hK.IntertwiningLeviKernelCompactTestsStatement.{u, v} iU iV w hw hU hV hi φ lam :=
+  hK.intertwiningLeviKernelCompactTests iU iV w hU hw hV hi lam
 
 end Langlands.Global.AdelicGroupPoints

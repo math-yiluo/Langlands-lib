@@ -74,6 +74,7 @@ variable [Mono iS.hom.hom.left]
 def SpecialPointRootJumpDescentStatement
     (_hT : IsSplitTorus
       ((CommGroupScheme.baseChange (algebraBaseMap k K)).obj T).toGrp) : Prop :=
+  have := ‹LocallyOfFiniteType G.X.hom›;
   ∀ (hf : CommGroupScheme.groupHom f ≫ iT = iS)
     (x : D.Apartment) (w : DS.Apartment),
     AffineRootSystem.IsSpecialPoint D.affineRoots x →
@@ -148,6 +149,13 @@ theorem isSpecialPoint_of_rootJumpDescent :
     LinearMap.ker_smul _ _ (pow_ne_zero _ two_ne_zero)]
   apply ker_eq_of_comp_mkQ iS
   exact hk.trans hk₁.symm
+
+theorem isSpecialPoint_of_rootJumpDescent_explicit
+    (hT : IsSplitTorus
+      ((CommGroupScheme.baseChange (algebraBaseMap k K)).obj T).toGrp) :
+    SpecialPointRootJumpDescentStatement
+      (iS := iS) (iT := iT) (f := f) (hS := hS) (D := D) (DS := DS) hT :=
+  isSpecialPoint_of_rootJumpDescent iS iT f hS hT D DS
 
 end Geometry
 

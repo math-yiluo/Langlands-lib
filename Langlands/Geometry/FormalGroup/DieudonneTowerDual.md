@@ -1,0 +1,5 @@
+# Serre duality from Cartier duality
+
+The construction follows the duality passage in Fontaine, *Groupes p-divisibles sur les corps locaux*, III §§5–6, pp. 155–162. The tower uses the actual Cartier duals of the finite groups. Transfers become inclusions and inclusions become transfers, so the two summands in the index of each short exact sequence exchange roles. As in `PDivisibleCartierDual`, this gives a tower, here using exactness only for the finite groups of $p$-power exponent over the given field.
+
+Naturality for the transfers identifies the transition maps of the dual system with precomposition by the injections on finite Dieudonné modules. The equivalence `pairedEquiv` of `DieudonneResidues` therefore identifies the dual limit with the integral linear dual of the original limit. Evaluate each adjoint identity on a pair of sections and reduce to the torsion pairing at every level. The fraction Frobenius and its inverse fix $p^n$ and act on the numerator by the corresponding Witt automorphism. Separation then gives the two integral identities. Applying the same residue test to the pullback of a tower morphism gives naturality by finite naturality.

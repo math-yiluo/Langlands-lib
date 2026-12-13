@@ -1,0 +1,5 @@
+# Extension of scalars on towers
+
+This module derives the tower base change comparison from its finite version in the inverse-limit construction of Demazure, *Lectures on p-divisible groups*, III §8, printed pp. 70–72. For a perfect field extension $K/k$, extend each projection of the limit to $W(K)$ and compose with the given finite comparison. Naturality on the inclusions implies compatibility of these maps on pure tensors, hence on every tensor. This gives a map from the scalar extension of the limit into the new limit.
+
+Tensoring the right exact sequence of multiplication by $p$ followed by first projection shows that the extended projection remains surjective with kernel the multiples of $p$. The first finite comparison is invertible, so `DieudonneSystem.bijective_of_mod` gives an isomorphism on limits. Evaluating at each level proves the operator identities and naturality on tower morphisms. This argument works for arbitrary extensions of perfect fields and uses only the first quotient to prove bijectivity.

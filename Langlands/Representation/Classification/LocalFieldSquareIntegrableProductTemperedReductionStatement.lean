@@ -1,0 +1,16 @@
+import Langlands.Representation.Classification.LocalFieldSquareIntegrableProductTemperedStatement
+import Langlands.AllFieldBZ.Representation.Classification.SegmentHeadSquareIntegrableStatement
+import Langlands.AllFieldBZ.Representation.Classification.UnlinkedSegmentHeadProductIrreducibleStatement
+import Langlands.AllFieldBZ.Representation.Classification.TemperedProductPreservationStatement
+
+namespace Langlands.Classification
+
+/-- Jacquet's theorem from the segment description of discrete series,
+irreducibility for unlinked heads and preservation of temperedness. -/
+def LocalFieldSquareIntegrableProductTemperedReductionStatement : Prop :=
+  AllFieldBZ.SegmentHeadSquareIntegrableStatement →
+  AllFieldBZ.Classification.UnlinkedSegmentHeadProductIrreducibleStatement →
+  AllFieldBZ.Classification.TemperedProductPreservationStatement →
+  LocalFieldSquareIntegrableProductTemperedStatement
+
+end Langlands.Classification

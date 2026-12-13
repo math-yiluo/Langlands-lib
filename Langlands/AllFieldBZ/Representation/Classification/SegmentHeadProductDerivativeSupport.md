@@ -1,0 +1,7 @@
+# Support of derivatives of a product of special heads
+
+`HeadDerivative.product` applies to a labelled family of supplied segment heads, with any linkage relations. At every order up to the total degree the derivative of the normalized product has finite length. For each irreducible subquotient it gives a supercuspidal support multiset and a choice of one possibly empty terminal truncation per label. The underlying set of the multiset is the union of their supports.
+
+The proof adapts the induction in the all-field `SegmentProductDerivativeConstituentSupport` to the single-head calculation of `SegmentHeadDerivativeSupport`. The empty product is a line of rank zero, with only order zero and empty support. For a nonempty family the associativity isomorphism `nonempty_cons_iso_binary` exhibits the product as the binary induction of the first head and the tail product. The induction hypothesis and `HeadDerivative.single` give finite length for the derivatives of both factors. The binary derivative finite-length theorem then applies.
+
+An irreducible subquotient occurs in a piece of the Leibniz filtration. After transporting the ranks, this gives irreducible subquotients of derivatives of the first factor and the tail whose binary product contains the given subquotient. The two support multisets add by the support theorem for binary induction. Membership in that sum is membership in either summand, so adjoining the first truncation to the tail choices gives the required union. The argument does not require the Leibniz filtration to split.

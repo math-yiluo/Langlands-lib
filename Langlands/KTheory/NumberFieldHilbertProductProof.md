@@ -125,7 +125,8 @@ The finite Artin factors of an idèle have finite multiplicative support
 with the finite product and, by the finite support, with the finitary product
 (`MonoidHom.map_finprod`). So the product of the local Hilbert symbols is `χ` of
 `(∏ v, A_v(a)) * (∏ᶠ v, A_v(a))`. That product is `1` by the global Artin product formula
-for principal idèles, `chosenLocalArtin_product_principalIdele` in
+for principal idèles, applied by `character_product_principal` via
+`globalArtinMonoidHom_principalIdele` in
 `Nyll.ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.GlobalArtinCompatibility`.
 
 ## Sources

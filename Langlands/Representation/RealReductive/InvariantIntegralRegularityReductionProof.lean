@@ -44,14 +44,15 @@ Bouaziz 1994, 3.3.1). -/
 theorem invariantIntegralRegularityReduction :
     InvariantIntegralRegularityReductionStatement.{u, v} := by
   intro h0 _ h1' h2i h2ii 𝔸 _ _ _ _ _ G _ _ _ R hR 𝔥 h𝔥 P hP d μ _ μH _ _ ν hc
+  specialize h0 𝔸 G R
   obtain ⟨hn1, hn2⟩ := invariantIntegral_normalizer_clauses hR h𝔥 hP d μ μH ν hc
   refine ⟨fun f hf x hx => integrable_centralizingOrbitFunction_of_mem_rhoCoverRegularSet hR
-      (h0 𝔸 G R) h𝔥 hP d μ μH ν hc hf hx, fun f hf => ?_,
-    fun word r hr => invariantIntegral_schwartzBound h1' h2i h2ii hR h𝔥 hP d μ μH ν hc word hr,
+      h0 h𝔥 hP d μ μH ν hc hf hx, fun f hf => ?_,
+    fun word r hr => invariantIntegral_schwartzBound h0 h1' h2i h2ii hR h𝔥 hP d μ μH ν hc word hr,
     fun f _ hfc => hasCompactSupport_invariantIntegral R hR h𝔥 P ν hfc,
-    fun f hf => exists_noncompactRegular_smooth_invariantIntegral h1' h2i h2ii hR h𝔥 hP d μ μH
+    fun f hf => exists_noncompactRegular_smooth_invariantIntegral h0 h1' h2i h2ii hR h𝔥 hP d μ μH
       ν hc f hf, hn1, hn2⟩
-  obtain ⟨E, hEs, hEe⟩ := exists_noncompactRegular_smooth_invariantIntegral h1' h2i h2ii hR h𝔥
+  obtain ⟨E, hEs, hEe⟩ := exists_noncompactRegular_smooth_invariantIntegral h0 h1' h2i h2ii hR h𝔥
     hP d μ μH ν hc f hf
   exact ⟨E, fun x hx => hEs x (rhoCoverImaginaryRegularSet_subset_noncompactRegularSet P hx),
     hEe⟩

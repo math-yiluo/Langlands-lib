@@ -1,0 +1,7 @@
+# Extending the Steinberg data to every rank
+
+The classification of tempered representations involves products on blocks of different ranks. This auxiliary construction lets one use its family of covers starting from a single cover in `KPTemperedCorrespondenceStatement`. The field has characteristic zero, and the same Hilbert pairing (or its inverse), degree and determinant twist are used throughout.
+
+`exists_kpSteinbergKernelData` constructs the coefficient homomorphism in each rank. In rank zero there are no roots and hence no Steinberg generators. In rank one the symplectic symbol presentation `typeARankOneMatsumotoKernel` gives the map, with the defect law deduced from the simple root. In larger ranks the Milnor kernel is central and the inverse Hilbert symbol gives a homomorphism by the Steinberg relation. The relation holds for either choice of pairing by `hilbertNormResidue_steinberg`.
+
+`nonempty_kpLocalSplitData` uses the integral splitting and rewrites the cocycle with parameter $c$ as the product of the parameter-zero cocycle and the determinant twist. In `exists_kpSteinbergFamily_extending` we replace the coefficient map at the specified rank before choosing the splittings. We then replace the splitting at that rank by the given one, transported along equality of coefficient maps. Heterogeneous equality records this agreement since the type of the splitting depends on the map.

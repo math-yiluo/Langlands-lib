@@ -1,6 +1,6 @@
 import Langlands.KTheory.HilbertNormResiduePairing
 import Langlands.LocalField.RingEquivTransport
-import Nyll.ClassFieldTheory.LocalClassFieldTheory.Finite.LocalReciprocity.UniverseSemilinearNaturality
+import Langlands.ClassFieldTheory.Local.Artin.SemilinearNaturality
 
 /-! # The Hilbert symbol along homeomorphic ring isomorphisms of local fields
 
@@ -50,15 +50,10 @@ theorem hilbertNormResidue_ringEquiv (e : F ≃+* F') (he : Continuous e)
   have hcomm (x : F) : (RingEquiv.refl R) (algebraMap F R x) = algebraMap F' R (e x) := by
     rw [halg, e.symm_apply_apply]
     rfl
-  have hArtin := LocalClassFieldTheory.Universe.abelianLocalArtinMonoidHom_semilinear_action
-    F F' R R e (RingEquiv.refl R) hcomm
-    (Langlands.LocalField.semilinearValuationCompatible e he he') a⁻¹ ρ
-  simp only [RingEquiv.refl_apply] at hArtin
   have hσ : arithmeticFiniteArtin F' R (Units.map e.toMonoidHom a) ρ =
-      arithmeticFiniteArtin F R a ρ := by
-    rw [arithmeticFiniteArtin_apply, arithmeticFiniteArtin_apply, geometricFiniteArtin_apply,
-      geometricFiniteArtin_apply, ← map_inv]
-    exact hArtin.symm
+      arithmeticFiniteArtin F R a ρ :=
+    (arithmeticFiniteArtin_semilinear e (RingEquiv.refl R) hcomm
+      (Langlands.LocalField.valuation_le_map_iff e he he') a ρ).symm
   apply Subtype.ext
   apply Units.ext
   apply (algebraMap F' R).injective

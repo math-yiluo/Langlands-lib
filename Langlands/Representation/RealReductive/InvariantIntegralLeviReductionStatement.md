@@ -33,8 +33,7 @@ further hypothesis. The other data are:
   `Langlands.Representation.RealReductive.CartanFullLeviRoots`). `F^T = L.invariantIntegral B S νL`
   is the invariant integral of `L` on the ρ-cover `L.rhoCover B S`.
 - Compatible measures `(μ, μH, ν)` for `H\⁰G` and `(μL, μT, νL)` for `T\⁰L`
-  (`IsCompatible`), a Haar measure `μN` of `N`, and Iwasawa coordinates `d` of `R`, used only
-  through the Schwartz space `𝒞(⁰G) = R.schwartzSpace d`.
+  (`IsCompatible`) and a Haar measure `μN` of `N`.
 - For `f : ⁰G → ℂ` and `Y ∈ 𝔞₀ = P.splitZeroPart = 𝔞 ∩ ⁰𝔤`, the function
   `u_Y(m) = P.constantTerm μN (R.conjugationAverage f) (m · exp Y)` on `⁰L`: the slice at
   `exp Y` of the constant term `(f̄)^P(m) = e^{−ρ(H(m))} ∫_N f̄(nm) dn` of the average
@@ -43,17 +42,20 @@ further hypothesis. The other data are:
 ## Statement
 
 `InvariantIntegralLeviReductionStatement` says that for all such data there is a real
-`c > 0` such that for every `f ∈ 𝒞(⁰G)`, every regular `x = (h, z)` in the ρ-cover of `H`,
-every `t ∈ T` and `Y ∈ 𝔞₀` with `t · exp Y = h` in `⁰G`, and every `w ∈ ℂˣ` with
-`(t, w)` in the ρ-cover of `T`,
+`c > 0` fixed before the choice of the continuous test function `f : ⁰G → ℂ` and the regular
+point `x = (h, z)` in the ρ-cover of `H`. Assume that
+`centralizingOrbitFunction H h f` is integrable against `ν`. For every `t ∈ T` and `Y ∈ 𝔞₀`
+with `t · exp Y = h`, the statement gives integrability of
+`centralizingOrbitFunction T t u_Y` against `νL` and, for every `w ∈ ℂˣ` with `(t, w)` in
+the ρ-cover of `T`, the identity
 
 `F_f^H(h, z) = c · (z e^{−ρ(Y)} / w) · F^T_{u_Y}(t, w)`,
 
 with `ρ = P.rho` the half-sum of the positive roots of `(P, A)` with multiplicities.
 
-The constant `c` depends only on the measures. Every `h ∈ H` has a decomposition
-`h = t exp Y` of the kind quantified over, since `H ≤ MA = M × A` and `h ∈ ⁰G`; the statement
-does not assert this.
+The hypothesis at `h` specifies the absolute convergence under which Wallach defines
+the invariant integral in 7.4.8 (1), printed p. 249. Integrability of the Levi orbit
+function is a consequence of the quotient calculation and the change of variables on `N`.
 
 ## The factor `ζ`
 

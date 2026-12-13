@@ -1,6 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.KPSelectedEulerRectangle
-import Nyll.ClassFieldTheory.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.ArchimedeanPowerIndex
-import Nyll.ClassFieldTheory.GlobalClassFieldTheory.ClassFieldAxiom.IdeleClassPowerLocalUnitQuotient.FinitePlacePowerIndex
+import Langlands.ClassFieldTheory.Global.ArchimedeanPowerIndex
+import Langlands.ClassFieldTheory.Global.LocalPowerIndex
 
 /-! # Partition of the selected product by power-class tails -/
 
@@ -11,7 +11,7 @@ set_option autoImplicit false
 namespace Langlands.KazhdanPatterson
 
 open Function MeasureTheory Set ValuativeRel
-open GlobalClassFieldTheory.ClassFieldAxiom
+open Langlands.ClassFieldTheory.Global (finite_unitsModPow_infinitePlace localPowers_finiteIndex)
 open Langlands.GaloisCohomology (UnitsModPow unitsPow)
 open Langlands.Global Langlands.Global.CompletionPadic
 open Langlands.Global.RankinSelbergGlobal.RectangleTate
@@ -37,18 +37,11 @@ def kpSelectedCutRepresentatives {n : ℕ} (a : KPSelectedCutChoice S n) :
 
 theorem finite_kpSelectedLocalPowerClasses (n : ℕ+) (hζ : (primitiveRoots (n : ℕ) K).Nonempty)
     (j : I) : Finite (UnitsModPow (F j) n) := by
-  apply Nat.finite_of_card_ne_zero
+  -- The finite-index bound works even without a primitive root.
+  clear hζ
   rcases j with w | v
-  · change Nat.card (w.Completionˣ ⧸ (powMonoidHom (n : ℕ) : w.Completionˣ →* _).range) ≠ 0
-    rw [card_infinitePlace_nthPowerQuotient n w]
-    split <;> decide
-  · change Nat.card ((FiniteCompletion K v.1)ˣ ⧸
-      (powMonoidHom (n : ℕ) : (FiniteCompletion K v.1)ˣ →* _).range) ≠ 0
-    rw [card_finitePlace_nthPowerQuotient_eq_defect n hζ v.1]
-    refine mul_ne_zero n.ne_zero (mul_ne_zero n.ne_zero ?_)
-    let ν : Valuation (FiniteCompletion K v.1) (WithZero (Multiplicative ℤ)) := Valued.v
-    let L := LocalFieldTheory.DiscreteValuationField.LocalField.ofWithZeroValuation ν
-    exact pow_ne_zero _ L.residueCharacteristic_prime.ne_zero
+  · exact finite_unitsModPow_infinitePlace n w
+  · exact Subgroup.finiteIndex_iff_finite_quotient.mp (localPowers_finiteIndex v.1 n n.ne_zero)
 
 theorem finite_kpSelectedCutChoice (n : ℕ+) (hζ : (primitiveRoots (n : ℕ) K).Nonempty) :
     Finite (KPSelectedCutChoice S n) := by

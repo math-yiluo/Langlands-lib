@@ -17,7 +17,8 @@ iterated derivative along a word `u` in `𝔥 ∩ ⁰𝔤` (`rhoCoverIteratedDer
 
 ## Main results
 
-- `RealReductiveGroup.invariantIntegral_schwartzBound`: given the parametric regularity
+- `RealReductiveGroup.invariantIntegral_schwartzBound`: given integrability of the regular orbital
+  weight (`RegularOrbitalWeightIntegrableStatement R`), the parametric regularity
   theorem on compact Cartan subgroups (`ParametricCompactCartanInvariantIntegralStatement`), the
   continuity of the constant term (`ConstantTermContinuityStatement`) and the reduction to the
   Levi factor (`InvariantIntegralLeviReductionStatement`): for every θ-stable `𝔥`, every positive
@@ -41,6 +42,10 @@ iterated derivative along a word `u` in `𝔥 ∩ ⁰𝔤` (`rhoCoverIteratedDer
   in the Cartan subgroup of the Levi Cartan of `⁰L`, since `t ∈ K` (`cartanLength_mul_exp_mul`).
 
 ## Proof
+
+At each regular point of the chart, `continuous_of_isSmoothOnZeroGroup` supplies continuity
+of the Schwartz function. The orbital weight hypothesis gives absolute convergence at that
+point by `integrable_centralizingOrbitFunction_of_mem_rhoCoverRegularSet`.
 
 For `invariantIntegral_schwartzBound_of_levi`, the Levi reduction gives a constant `c` with
 `F_f(h, z) = c (z e^{−ρ_P(Y)} / w) E^L((t, w), Y)` at the regular points, `h = t exp Y`, where

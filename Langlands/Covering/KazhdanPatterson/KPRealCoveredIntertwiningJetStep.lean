@@ -52,6 +52,7 @@ set_option maxHeartbeats 800000 in
 /-- The lifted cotangent chart expresses a length-additive real Weyl integral through
 angular evaluations of the shorter integral. -/
 def KPRealCoveredCotangentStepStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots n K).Nonempty → IsCoveringMap p → ∀ (hA : ∀ a : A, a ^ n = 1),
   let W := (Pᵥ).coveredFactor p
   let q := (Pᵥ).coveredFactorProjection p
@@ -172,6 +173,7 @@ set_option maxHeartbeats 800000 in
 shorter integral yields the composite integral multiplied by the reciprocal gamma factor of
 the pulled-back simple root. -/
 def KPRealCoveredIntertwiningJetStepStatement : Prop :=
+  have := ‹IsTopologicalGroup D.cocycle.Extension›;
   (primitiveRoots n K).Nonempty → IsCoveringMap p → ∀ (hA : ∀ a : A, a ^ n = 1),
   let W := (Pᵥ).coveredFactor p
   let q := (Pᵥ).coveredFactorProjection p

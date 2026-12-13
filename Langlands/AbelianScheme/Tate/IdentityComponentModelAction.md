@@ -1,0 +1,9 @@
+# Model actions on geometric identity components
+
+Let $G$ be a smooth separated group scheme over a field $F$, and identify $X$ with the pullback of $G$ along $b:D\to\operatorname{Spec} F$. Suppose $i:J\to X$ represents the relative identity component. The proposition `HasIdentityComponentModel` asks for a representative $m:H\to G$ with $H$ smooth, quasi-compact and separated, and an identification of $J$ with the pullback of $H$ that commutes with the projections to $G$.
+
+`hasIdentityComponentModel` chooses the smooth geometrically connected representative given by `RelativeIdentityComponent.smoothExistence`. It is separated because the inclusion is open and $G$ is separated. A smooth connected group scheme over a field is quasi-compact by `quasiCompact_of_smooth_connected`. The representative remains an identity component after pullback. Uniqueness over the ambient group gives the desired identification, and the pullback square of the inclusion gives the projection formula.
+
+Two comparisons describe how to use this model. For an ambient group obtained by pulling back along the other two sides of a commutative square, `modelSquareIso` compares the two iterated pullbacks. Its projection formula `modelProjection_square` follows from the composition isomorphism for pullbacks.
+
+For the action, suppose a homomorphism $v$ takes sections $x$ of $J$ to points of a commutative group scheme on a test scheme $E$. Suppose its underlying map is the composite of $\theta:E\to D$, the section, the projection to $H$, and a fixed map of schemes to the target group. For commutative $J$, `modelTateAction_compare` proves that the induced map on rational Tate modules intertwines the model action from an endomorphism $\tau$ of $D$ over $F$ with precomposition by a test endomorphism $\sigma$ of $E$, provided $\theta\circ\sigma=\tau\circ\theta$. This follows first on points by the formula for the model action, then on Tate modules by functoriality.

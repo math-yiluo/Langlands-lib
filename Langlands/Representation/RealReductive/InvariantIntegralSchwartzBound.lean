@@ -7,7 +7,8 @@ import Langlands.Representation.RealReductive.InvariantIntegralRegularBound
 # Schwartz bounds for the invariant integral from the Levi reduction
 
 Let `𝔥` be a θ-stable Cartan subalgebra, `P = MAN` a parabolic pair with split component
-`𝔞 = 𝔥 ∩ 𝔭` and `Φ` a positive system adapted to `P`. Given the parametric regularity theorem
+`𝔞 = 𝔥 ∩ 𝔭` and `Φ` a positive system adapted to `P`. Given integrability of the regular
+orbital weight, the parametric regularity theorem
 on compact Cartan subgroups (`ParametricCompactCartanInvariantIntegralStatement`), the
 continuity of the constant term (`ConstantTermContinuityStatement`) and the reduction to the
 Levi factor (`InvariantIntegralLeviReductionStatement`), every weighted derivative
@@ -157,12 +158,14 @@ private theorem contDiff_linearMap' {E F : Type*} [NormedAddCommGroup E] [Normed
   (LinearMap.toContinuousLinearMap f).contDiff
 
 /-- **Schwartz bounds from the Levi reduction.** Let `P` be a parabolic pair with split
-component `𝔥 ∩ 𝔭` and `Φ` a positive system adapted to `P`. Given the parametric regularity
+component `𝔥 ∩ 𝔭` and `Φ` a positive system adapted to `P`. Given integrability of the regular
+orbital weight, the parametric regularity
 theorem on compact Cartan subgroups, the continuity of the constant term and the reduction to
 the Levi factor, for every word `u` and `r ≥ 0` finitely many Schwartz seminorms of `f` bound
 the Schwartz seminorm on `H̃''` of every smooth extension `E` of the invariant integral `F_f`
 from the regular set. -/
 theorem invariantIntegral_schwartzBound_of_levi
+    (h0 : RegularOrbitalWeightIntegrableStatement R)
     (h1' : ParametricCompactCartanInvariantIntegralStatement.{u, v})
     (h2i : ConstantTermContinuityStatement.{u, v})
     (h2ii : InvariantIntegralLeviReductionStatement.{u, v})
@@ -203,7 +206,7 @@ theorem invariantIntegral_schwartzBound_of_levi
     exact P.toUnits_mem_contractUnits_iff.symm
   have : LocallyCompactSpace P.nilradicalSubgroup := hN.locallyCompactSpace
   let μN : Measure P.nilradicalSubgroup := Measure.haar
-  obtain ⟨c, -, hcF⟩ := h2ii 𝔸 G R 𝔥 h𝔥 P hSplit Φ hΦ hadapt d μ μH ν hc μL μT νL hcL μN
+  obtain ⟨c, -, hcF⟩ := h2ii 𝔸 G R 𝔥 h𝔥 P hSplit Φ hΦ hadapt μ μH ν hc μL μT νL hcL μN
   obtain ⟨B, hB⟩ := P.exists_bound_levi_prefactor hR h𝔥 hSplit hΦ hadapt
   have h1L := h1' 𝔸 P.leviSubgroup P.leviGroup hRL (P.leviCartan 𝔥) hBe
     (P.fullLeviPositiveSystem Φ) hS dL μL μT νL hcL
@@ -348,7 +351,10 @@ theorem invariantIntegral_schwartzBound_of_levi
       have hxreg := (mul_rhoCoverExp_mem_regularSet_iff hR h𝔥 hΦ x₀ Y').2 hY'
       have hlreg := P.mem_leviRhoCoverRegularSet h𝔥 hSplit hR hxreg (he Y')
         (y₀ * P.leviGroup.rhoCoverExp hRL hBe.1 hS (kp Y')).2
-      have h := hcF f hf _ hxreg _ _ (he Y') _
+      have hfc := continuous_of_isSmoothOnZeroGroup (connectedRealPointsInnerType _ _ R hR) hf.1
+      have hint := integrable_centralizingOrbitFunction_of_mem_rhoCoverRegularSet hR h0 h𝔥 hΦ
+        d μ μH ν hc hf hxreg
+      have h := (hcF f hfc _ hxreg hint _ _ (he Y')).2 _
         (y₀ * P.leviGroup.rhoCoverExp hRL hBe.1 hS (kp Y')).2
       rw [← hELe0 _ hlreg] at h
       have hΘY : Θ (((0 : V), Y₀) + T Y') =
@@ -485,6 +491,7 @@ Schwartz function `f` are bounded by finitely many Schwartz seminorms of `f`. Th
 pair with split component `𝔥 ∩ 𝔭` and a positive system adapted to it come from a
 split-regular element of `𝔥 ∩ 𝔭`; the bound for that positive system is transferred to `P`. -/
 theorem invariantIntegral_schwartzBound
+    (h0 : RegularOrbitalWeightIntegrableStatement R)
     (h1' : ParametricCompactCartanInvariantIntegralStatement.{u, v})
     (h2i : ConstantTermContinuityStatement.{u, v})
     (h2ii : InvariantIntegralLeviReductionStatement.{u, v})
@@ -511,7 +518,7 @@ theorem invariantIntegral_schwartzBound
     have h : H₀ = A := Subtype.ext (Subtype.ext (hH₀.trans hQA))
     rw [h]
     exact hΦA α hα hni
-  obtain ⟨C, n, left, right, s, hb⟩ := Q.invariantIntegral_schwartzBound_of_levi h1' h2i h2ii
+  obtain ⟨C, n, left, right, s, hb⟩ := Q.invariantIntegral_schwartzBound_of_levi h0 h1' h2i h2ii
     hR h𝔥 hQsplit hΦ hadapt d μ μH ν hc word hr
   exact ⟨C, n, left, right, s, fun f hf E hEs hEe =>
     rhoCoverSchwartzSeminorm_le_transfer hR h𝔥 hΦ hP ν f

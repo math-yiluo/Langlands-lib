@@ -241,6 +241,7 @@ variable (f : letI := B.topology; (P.principalSeries hnᵥ).obj) (φ : E₀ → 
 /-- For opposite selected lifts, the forward finite continuation and the continuation of its
 untwisted value satisfy the selected integral comparisons and the inverse scale identity. -/
 def KPFiniteSelectedContinuationPairStatement : Prop :=
+  have := ‹μ.IsAddHaarMeasure›;
   projection Cᵥ (liftAt (a⁻¹)) = permutation (m + 1) Fᵥ w →
   P.centralCharacter = Zᵥ ω → (P').centralCharacter = Zᵥ ω' →
   IsKPRootPowerHeckeCharacter D₀ c ω i.castSucc i.succ χ →

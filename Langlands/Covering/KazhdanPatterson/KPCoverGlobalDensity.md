@@ -1,0 +1,10 @@
+# Global orbital density on a finite cover of the general linear group
+
+`kpDistribution_eq_zero_of_regularOrbitalVanishing` proves the distributional conclusion of the orbital density argument for a locally split central extension of the positive rank general linear group by roots of unity over a characteristic zero nonarchimedean local field. For a fixed Haar measure on the extension, it assumes orbital vanishing at every lift of every element regular in the matrix algebra, using `KPRegularOrbitalVanishing`. Every conjugation invariant distribution then annihilates the test function.
+
+This is the passage from semisimple descent to global density in W.-W. Li, *La formule des traces pour les revêtements de groupes réductifs connexes II*, §4.2, pp. 818–820. The argument does not require the test function to transform under the coefficient group.
+
+* `kpSemisimpleLifts` consists of points with semisimple projected adjoint action. Semisimplicity passes to the action on column vectors by `isSemisimple_toLin'_of_semisimple_adjoint`, then to left multiplication on the matrix algebra by `isSemisimple_mulLeft`.
+* Every conjugacy class closure meets this locus by `exists_semisimple_mem_cover_conjugacyClosure`. Through such a point the equivariant exponential chart and the semisimple slice give a principal window. Its conjugacy saturation is clopen and contains the point by the value of the lift at zero. Openness gives a conjugate of the original element in the saturation, so invariance puts the original element there too.
+* The modular character of the cover is trivial. The ambient Haar measure is therefore right invariant and hence also invariant under inversion. On tests supported in each saturation, `KPPrincipalWindow.localDensity` gives the conclusion.
+* `KPRegularOrbitalVanishing.cutoff` holds because on a single orbit the cutoff either preserves the integrand or makes it identically zero. This applies to the saturation and to its complement. The finite gluing argument `clopenDensityGluing_of_cutoffs` then removes the support restriction.
