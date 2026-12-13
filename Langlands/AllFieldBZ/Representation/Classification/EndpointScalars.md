@@ -1,0 +1,7 @@
+# Endpoint inequalities imply the strict spectral bound
+
+`Condition` writes the endpoint inequality using the normalized product induced representation. It compares $\log |\omega_i(\varpi)|/n_i$ at the first and last blocks of every inducing family of irreducibles giving an embedding. This formulation unfolds to the same test as the normalized induction functor.
+
+A block scalar acts on the tensor product by the product of the individual characters. Composing a normalized Jacquet intertwiner with the quotient projection introduces the half-modulus for the action upstairs. On a common scalar the modulus is one. Evaluating at a vector with nonzero image therefore gives `norm_total` when the original central character is unitary. A nonzero Jacquet intertwiner also yields an embedding by normalized Frobenius reciprocity. Evaluation at the identity proves the induced map nonzero, and irreducibility makes it injective.
+
+For `strict_of_condition`, the zero eigenvalue meets the bound by positivity. For any other eigenvalue $\mu$ in a fundamental direction, `EndpointEigen` gives a two-block tensor quotient with normalized scalar $\mu/\sqrt{w}$ for the step of weight $w$. Schur's lemma supplies both scalar characters. Their norms $r,s$ at the uniformizer have product one by `norm_total`. The endpoint inequality $\log r/k<\log s/(n-k)$ forces $r<1$, since $r\ge1$ would put the left side above or equal to zero and the right side below or equal to zero. The step uses the uniformizer only on the first block, so $|\mu|=\sqrt w\,r<\sqrt w$.

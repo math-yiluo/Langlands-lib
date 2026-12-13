@@ -1,0 +1,9 @@
+# Spherical averages on permutation representatives
+
+`CoverSphericalModel.eigenvalue_eq_of_perm` reduces the equality of individual basis eigenvalues in the Cartan comparison to equalities indexed by the Weyl group. It applies to two models with the same uniformizer of order one, the first of degree one, with compact open lifted integral group in the second, and with compatible central parameters in each. The averages must agree on permutation matrices at every normal finite-index level contained in the second Cartan stabilizer.
+
+For the ordinary integral group $K$ let $P$ be the kernel of reduction modulo the maximal ideal. With $U$ a normal subgroup of finite index in $K$, `congruenceAverage` averages the normalized spherical vector `cartanValue` at $pk$ over fixed representatives $p$ of $P/(P\cap U)$. This finite averaging implements the cell reduction in the comparison of Kazhdan–Patterson, *Towards a generalized Shimura correspondence* (1986), Proposition 3.6.
+
+When $U$ lies in the relevant Cartan stabilizer, the normalized function is constant on its cosets by `sphericalVector_cartan_eq_of_mk_eq`. The average descends to the residue group by `sphericalFiniteAverage.fiber`. It retains left integral upper unipotent invariance by normality of $P$ and compatibility of the upper splitting. It is right invariant under integral lower triangular matrices because the valuation bounds put each such matrix in the Cartan stabilizer. The opposite Bruhat decomposition `exists_reduction_upper_perm_lower` now reduces the comparison at any $k$ to the same comparison at a common permutation representative.
+
+The proof uses the normal core of the second Cartan stabilizer as a single finite level for both models, by `finite_cartanQuotient` and `cartanStabilizer_le`. `eigenvalue_eq_of_average` then supplies the equality of eigenvalues.

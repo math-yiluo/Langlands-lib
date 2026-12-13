@@ -21,3 +21,10 @@ continuation.
 This is the active-coordinate part of the expansion method of Casselman and
 Miličić, *Asymptotic behavior of matrix coefficients of admissible
 representations*, Duke Math. J. 49 (1982), §§5–6.
+
+`HasChamberFaceLogarithmicSeriesOn` specifies a collection of parameter
+sets on which the series admits summable majorants for every fixed
+active argument. The continuation theorem gives all compact subsets of
+the parameter domain. For each such subset apply `exists_normalSeries`
+to each block, take the absolute value of each majorant, and combine
+them using finiteness of the set of blocks.

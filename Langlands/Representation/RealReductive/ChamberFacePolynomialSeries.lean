@@ -77,12 +77,27 @@ def HasChamberFacePolynomialSeries (F : V → E) (s : S → ℝ)
           let term (η : S → ℂ) := eval w (q η k p) * Complex.exp (∑ i, η i * w i)
           Summable (fun η => ‖term η‖) ∧ HasSum term (ℓ k (F ⟨_, hz⟩))
 
+/-- The active polynomial series with a uniform summable majorant on each
+parameter set in a given collection at every fixed active argument and functional. -/
+def HasChamberFacePolynomialSeriesOn (F : V → E) (s : S → ℝ)
+    {X : Type x} (ℓ : X → E →L[ℂ] ℂ) (𝒦 : Set (Set (Params → ℂ))) : Prop :=
+    ∃ (q : (S → ℂ) → X → (Params → ℂ) → MvPolynomial S ℂ) (D : ℕ),
+      (∀ η k p, (q η k p).totalDegree ≤ D) ∧
+      HasLogarithmicExponentShiftCover {η | ∃ k p, q η k p ≠ 0} ∧
+      (∀ η k w, DifferentiableOn ℂ (fun p => eval w (q η k p)) U) ∧
+      (∀ p ∈ U, ∀ w ∈ logarithmicDomain s, ∀ k : X,
+        ∃ hz : (faceSplit).symm (p, w) ∈ V,
+          let term (η : S → ℂ) := eval w (q η k p) * Complex.exp (∑ i, η i * w i)
+          Summable (fun η => ‖term η‖) ∧ HasSum term (ℓ k (F ⟨_, hz⟩))) ∧
+      ∀ K ∈ 𝒦, ∀ w ∈ logarithmicDomain s, ∀ k : X,
+        HasSummableMajorantOn K (fun η p => eval w (q η k p) * Complex.exp (∑ i, η i * w i))
+
 /-- Group the monodromy series by its active exponents and apply the functionals. -/
-theorem hasChamberFacePolynomialSeries_of_logarithmicSeries [DecidableEq S]
-    {F : V → E} (hF : P.HasChamberFaceLogarithmicSeries S F s)
+theorem hasChamberFacePolynomialSeriesOn_of_logarithmicSeriesOn [DecidableEq S]
+    {𝒦 : Set (Set (Params → ℂ))} {F : V → E} (hF : P.HasChamberFaceLogarithmicSeriesOn S F s 𝒦)
     {X : Type x} (ℓ : X → E →L[ℂ] ℂ) :
-    P.HasChamberFacePolynomialSeries S F s ℓ := by
-  obtain ⟨J, m, d, c, _hχ, hc, hsum⟩ := hF
+    P.HasChamberFacePolynomialSeriesOn S F s ℓ 𝒦 := by
+  obtain ⟨J, m, d, c, _hχ, hc, hsum, hmaj⟩ := hF
   let base (χ : J) (i : S) := Complex.log (χ.val i) / (2 * Real.pi * Complex.I) - (m χ : ℂ)
   let freq (j : J × (S → ℕ)) (i : S) := base j.1 i + (j.2 i : ℂ)
   have hfiber (η : S → ℂ) : Finite {j // freq j = η} := by
@@ -116,7 +131,25 @@ theorem hasChamberFacePolynomialSeries_of_logarithmicSeries [DecidableEq S]
         ∑ t ∈ Fintype.piFinset (fun i => Finset.range (d j.1 i)),
           (ℓ k (c j.1 t j.2 p)) * ∏ i, Ring.choose (logarithmicPeriodParameter w i) (t i) := by
     simp only [q₀, map_sum, map_mul, eval_C, map_prod, eval_periodBinomial]
-  refine ⟨q, D, ?_, ?_, ?_, ?_⟩
+  let t (k : X) (w : S → ℂ) (p : Params → ℂ) (j : J × (S → ℕ)) := ℓ k (logarithmicSeriesTerm (base j.1) (d j.1)
+    (fun b n => c j.1 b n p) j.2 w)
+  have ht (k : X) (w : S → ℂ) (p : Params → ℂ) (j : J × (S → ℕ)) :
+      t k w p j = eval w (q₀ j k p) * Complex.exp (∑ i, freq j i * w i) := by
+    rw [heval]
+    simp only [t, logarithmicSeriesTerm, map_smul, map_sum, smul_eq_mul, freq]
+    rw [mul_comm, Finset.sum_congr rfl]
+    intro b _
+    exact mul_comm _ _
+  have hgroup (k : X) (w : S → ℂ) (p : Params → ℂ) (η : S → ℂ) :
+      eval w (q η k p) * Complex.exp (∑ i, η i * w i) =
+        ∑' j : {j // freq j = η}, t k w p j.val := by
+    let := hfiber η
+    let := Fintype.ofFinite {j // freq j = η}
+    rw [tsum_fintype]
+    change eval w (∑ j : {j // freq j = η}, q₀ j.val k p) * _ = _
+    simp only [map_sum, Finset.sum_mul, ht]
+    exact Finset.sum_congr rfl fun j _ => by rw [j.property]
+  refine ⟨q, D, ?_, ?_, ?_, ?_, ?_⟩
   · intro η k p
     let := hfiber η
     let := Fintype.ofFinite {j // freq j = η}
@@ -140,30 +173,34 @@ theorem hasChamberFacePolynomialSeries_of_logarithmicSeries [DecidableEq S]
   · intro p hp w hw k
     obtain ⟨hz, hst, habs⟩ := hsum p hp w hw
     refine ⟨hz, ?_⟩
-    let t (j : J × (S → ℕ)) := ℓ k (logarithmicSeriesTerm (base j.1) (d j.1)
-      (fun b n => c j.1 b n p) j.2 w)
-    have ht (j : J × (S → ℕ)) :
-        t j = eval w (q₀ j k p) * Complex.exp (∑ i, freq j i * w i) := by
-      rw [heval]
-      simp only [t, logarithmicSeriesTerm, map_smul, map_sum, smul_eq_mul, freq]
-      rw [mul_comm, Finset.sum_congr rfl]
-      intro b _
-      exact mul_comm _ _
-    have habs' : Summable fun j => ‖t j‖ :=
+    have habs' : Summable fun j => ‖t k w p j‖ :=
       (habs.mul_left ‖ℓ k‖).of_nonneg_of_le (fun _ => norm_nonneg _)
         (fun j => (ℓ k).le_opNorm _)
-    have hst' : HasSum t (ℓ k (F ⟨_, hz⟩)) := (ℓ k).hasSum hst
-    have hgroup (η : S → ℂ) :
-        eval w (q η k p) * Complex.exp (∑ i, η i * w i) =
-          ∑' j : {j // freq j = η}, t j.val := by
-      let := hfiber η
-      let := Fintype.ofFinite {j // freq j = η}
-      rw [tsum_fintype]
-      change eval w (∑ j : {j // freq j = η}, q₀ j.val k p) * _ = _
-      simp only [map_sum, Finset.sum_mul, ht]
-      exact Finset.sum_congr rfl fun j _ => by rw [j.property]
+    have hst' : HasSum (t k w p) (ℓ k (F ⟨_, hz⟩)) := (ℓ k).hasSum hst
     simp only [hgroup]
     exact ⟨CoefficientExpansion.summable_norm_tsum_fiberwise habs' freq,
       hst'.tsum_fiberwise freq⟩
+  · intro K hK w hw k
+    obtain ⟨b, hb, hbound⟩ := hmaj K hK w hw
+    have hb' := hb.mul_left ‖ℓ k‖
+    refine ⟨_, (hb'.hasSum.tsum_fiberwise freq).summable, fun η p hp => ?_⟩
+    simp only [hgroup]
+    have ht' (j : J × (S → ℕ)) : ‖t k w p j‖ ≤ ‖ℓ k‖ * b j :=
+      ((ℓ k).le_opNorm _).trans (mul_le_mul_of_nonneg_left (hbound j p hp) (norm_nonneg _))
+    have habs := hb'.of_nonneg_of_le (fun _ => norm_nonneg _) ht'
+    exact (norm_tsum_le_tsum_norm (habs.subtype (freq ⁻¹' {η}))).trans
+      ((habs.subtype (freq ⁻¹' {η})).tsum_le_tsum (fun j => ht' j.val) (hb'.subtype _))
+
+/-- Group the monodromy series by its active exponents and apply the functionals. -/
+theorem hasChamberFacePolynomialSeries_of_logarithmicSeries [DecidableEq S]
+    {F : V → E} (hF : P.HasChamberFaceLogarithmicSeries S F s)
+    {X : Type x} (ℓ : X → E →L[ℂ] ℂ) :
+    P.HasChamberFacePolynomialSeries S F s ℓ := by
+  obtain ⟨J, m, d, c, hχ, hc, hsum⟩ := hF
+  have h : P.HasChamberFaceLogarithmicSeriesOn S F s ∅ :=
+    ⟨J, m, d, c, hχ, hc, hsum, fun _ h => False.elim h⟩
+  obtain ⟨q, D, hD, hshift, hcont, hcs, _⟩ :=
+    P.hasChamberFacePolynomialSeriesOn_of_logarithmicSeriesOn S h ℓ
+  exact ⟨q, D, hD, hshift, hcont, hcs⟩
 
 end Langlands.RealReductive.ParabolicPair

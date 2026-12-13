@@ -11,11 +11,10 @@ namespace Langlands.RealReductive
 
 universe u v
 
-/-- The right compact average of the inverse square root of the absolute Weyl
-discriminant is bounded almost everywhere by a multiple of the spherical function.
-Derived from the Cartan-wise estimate of Harish-Chandra, *Two theorems on semi-simple
-Lie groups* (1966), Theorem 4 and Lemma 35, printed pp. 109–110, with the extension
-to the norm-one group in inner type included in the assertion. -/
+/-- The proposed compact average bound using the full Weyl discriminant.
+It fails for `glReal 2` as explained on the paired page. Harish-Chandra,
+*Two theorems on semi-simple Lie groups* (1966), §18, Lemma 35, printed p. 110,
+uses a determinant transverse to the centralizer of the split Cartan part. -/
 def WeylDiscriminantCompactAverageStatement
     {A : Type u} [Ring A] [Algebra ℝ A] [FiniteDimensional ℝ A]
     [TopologicalSpace A] [IsModuleTopology ℝ A]

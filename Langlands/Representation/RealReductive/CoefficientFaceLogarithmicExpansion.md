@@ -23,3 +23,12 @@ This produces the normalized series in signed simple-root coordinates for
 the standard-face expansion of Casselman and Miličić, *Asymptotic behavior
 of matrix coefficients of admissible representations*, Duke Mathematical
 Journal 49 (1982), §6.
+
+`exists_coefficientFaceLogarithmicExpansionWithBounds` gives one open
+neighborhood of the complementary parameter and one set of active
+thresholds. For each fixed deep argument, the norms of the joint terms
+are bounded by a summable family uniformly on any compact set of
+nonpositive parameters in this neighborhood. This follows by retaining
+the compact bounds from the Taylor expansion through the active
+polynomial expansion and the joint reconstruction. Evaluating at the
+original complementary parameter recovers the single point assertion.

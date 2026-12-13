@@ -1,4 +1,5 @@
 import Langlands.Analysis.LogarithmicCentralFibers
+import Langlands.Analysis.HolomorphicPolydiscVectorTaylor
 
 /-! # Joint logarithmic reconstruction at boundary parameters -/
 
@@ -22,11 +23,29 @@ def logarithmicJointPolynomialReconstruction (B : Finset (ι → ℂ))
     (θ : Joint → ℂ) (z : X) : MvPolynomial Joint ℂ :=
   if h : θ ∘ Sum.inl ∈ B then q ⟨θ ∘ Sum.inl, h⟩ (θ ∘ Sum.inr) z else 0
 
+/-- On a compact set of parameters, it suffices to check summability for every
+choice of a parameter depending on the index. -/
+theorem HasSummableMajorantOn.of_diagonal {I : Type*} {K : Set X}
+    {f : I → X → ℂ} (hK : IsCompact K) (hc : ∀ i, ContinuousOn (f i) K)
+    (h : ∀ z : I → X, (∀ i, z i ∈ K) → Summable fun i => ‖f i (z i)‖) :
+    HasSummableMajorantOn K f := by
+  rcases K.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨_, summable_zero, fun _ _ hp => False.elim hp⟩
+  choose z hz hm using fun i => hK.exists_isMaxOn hne (hc i).norm
+  exact ⟨_, h z hz, fun i _ hp => hm i hp⟩
+
+/-- Joint logarithmic polynomial terms admit a uniform summable bound over
+compact parameter sets for each fixed point below the active thresholds. -/
+def HasNormalLogarithmicPolynomialBounds (V : Set X) (r : κ → ℝ)
+    (p : (Joint → ℂ) → X → MvPolynomial Joint ℂ) : Prop :=
+  ∀ K ⊆ V, IsCompact K → ∀ x, (∀ i, x (Sum.inr i) < r i) →
+    HasSummableMajorantOn K (fun θ z => logarithmicPolynomialTerm (p θ z) θ x)
+
 set_option maxHeartbeats 600000 in
 /-- A finite reconstruction in the central frequencies extends the joint coefficients
 from a dense parameter subset. Absolute convergence holds below the active coordinates
 of the interpolation nodes. -/
-theorem exists_logarithmicJointReconstruction
+theorem exists_logarithmicJointReconstructionWithBounds
     (B : Finset (ι → ℂ)) (d : ℕ) (Q : Set (Joint → ℂ))
     (hQ : ∀ θ ∈ Q, θ ∘ Sum.inl ∈ B) {U V : Set X}
     (hUV : U ⊆ V) (hVU : V ⊆ closure U)
@@ -44,9 +63,12 @@ theorem exists_logarithmicJointReconstruction
     ∃ (r : κ → ℝ) (p : (Joint → ℂ) → X → MvPolynomial Joint ℂ),
       (∀ i, r i ≤ s i) ∧ (∀ θ z, (p θ z).totalDegree ≤ d) ∧
       (∀ z ∈ V, {θ | p θ z ≠ 0} ⊆ Q) ∧ (∀ z : U, ∀ θ, p θ z.val = p₀ z θ) ∧
-      ∀ z ∈ V, ∀ x, (∀ i, x (Sum.inr i) < r i) →
+      (∀ z ∈ V, ∀ x, (∀ i, x (Sum.inr i) < r i) →
         Summable (fun θ => ‖logarithmicPolynomialTerm (p θ z) θ x‖) ∧
-        HasSum (fun θ => logarithmicPolynomialTerm (p θ z) θ x) (g x z) := by
+        HasSum (fun θ => logarithmicPolynomialTerm (p θ z) θ x) (g x z)) ∧
+      ((∀ K ⊆ V, IsCompact K → ∀ x : Joint → ℝ, (∀ i, x (Sum.inr i) < s i) →
+        HasSummableMajorantOn K (fun η z => activeTerm[F, η, x, z])) →
+          HasNormalLogarithmicPolynomialBounds V r p) := by
   let c (j : B) : Joint → ℂ := Sum.elim j.val 0
   have hc : Function.Injective c := fun j l h =>
     Subtype.ext (funext fun i => congrFun h (Sum.inl i))
@@ -117,25 +139,56 @@ theorem exists_logarithmicJointReconstruction
     ((finite_range _).insert _).bddBelow
   choose r hr using hbdd
   have hrs (i : κ) : r i ≤ s i := hr i (mem_insert _ _)
-  refine ⟨r, p, hrs, hpdeg, hpsupp, he, ?_⟩
-  intro z hz x hx
-  have hbound (t : Fin n) (i : κ) : x (Sum.inr i) ≤ a t (Sum.inr i) :=
-    (hx i).le.trans (hr i (mem_insert_of_mem _ (mem_range_self t)))
-  have hab (t : Fin n) : Summable (fun η => ‖activeTerm[F, η, a t, z]‖) :=
-    (habs z hz (a t) (fun i => ha t (Sum.inr i))).1
   let weight (l : (κ → ℂ) × B) : Joint → ℂ := Sum.elim l.2.val l.1
   have hinj : Function.Injective weight := by
     intro l l' h
     exact Prod.ext (funext fun i => congrFun h (Sum.inr i))
       (Subtype.ext (funext fun i => congrFun h (Sum.inl i)))
-  let term (θ : Joint → ℂ) := logarithmicPolynomialTerm (p θ z) θ x
-  have hterm (θ : Joint → ℂ) (hθ : θ ∉ range weight) : term θ = 0 := by
+  have hout (θ : Joint → ℂ) (hθ : θ ∉ range weight) (z : X) : p θ z = 0 := by
     have h : θ ∘ Sum.inl ∉ B := by
       intro hB
       apply hθ
       refine ⟨(θ ∘ Sum.inr, ⟨θ ∘ Sum.inl, hB⟩), funext fun i => ?_⟩
       cases i <;> rfl
-    simp [term, p, logarithmicJointPolynomialReconstruction, h, logarithmicPolynomialTerm]
+    simp [p, logarithmicJointPolynomialReconstruction, h]
+  refine ⟨r, p, hrs, hpdeg, hpsupp, he, ?_, ?_⟩
+  swap
+  · intro hmaj K hK hcompact x hx
+    apply HasSummableMajorantOn.of_diagonal hcompact
+    · intro θ
+      exact ((hpc θ (fun i => (x i : ℂ))).mono hK).mul_const _
+    intro z hz
+    let T (θ : Joint → ℂ) := logarithmicPolynomialTerm (p θ (z θ)) θ x
+    have hzero (θ : Joint → ℂ) (hθ : θ ∉ range weight) : ‖T θ‖ = 0 := by
+      simp [T, hout θ hθ, logarithmicPolynomialTerm]
+    have hbound (t : Fin n) (i : κ) : x (Sum.inr i) ≤ a t (Sum.inr i) :=
+      (hx i).le.trans (hr i (mem_insert_of_mem _ (mem_range_self t)))
+    have hnorm : Summable (fun l : B × (κ → ℂ) => ‖T (weight l.swap)‖) := by
+      refine (summable_prod_of_nonneg fun _ => norm_nonneg _).2
+        ⟨fun j => ?_, (hasSum_fintype _).summable⟩
+      let G (η : κ → ℂ) (v : Joint → ℝ) (_ : Unit) := F η v (z (weight (η, j)))
+      have hab (t : Fin n) : Summable fun η => ‖activeTerm[G, η, a t, ()]‖ := by
+        obtain ⟨u, hu, hbound'⟩ := hmaj K hK hcompact (a t) (fun i => ha t (Sum.inr i))
+        exact hu.of_nonneg_of_le (fun _ => norm_nonneg _) (fun η => hbound' η _ (hz _))
+      have hcov : HasLogarithmicExponentShiftCover {η | ∃ t, G η (a t) () ≠ 0} := by
+        apply hcover.mono
+        rintro η ⟨t, ht⟩
+        exact ⟨a t, z (weight (η, j)), ht⟩
+      have hs := summable_norm_logarithmicPolynomialReconstruction (fun j : B => j.val)
+        a b G () hcov hab x hbound
+      simp only [T, Prod.swap_prod_mk, weight, hp]
+      have hsj := hs.comp_injective (show Function.Injective (fun η : κ → ℂ => (j, η)) from
+        fun _ _ e => congrArg Prod.snd e)
+      simpa only [Function.comp_def, q, G, weight, logarithmicPolynomialReconstruction] using hsj
+    exact ((hinj.hasSum_iff (f := fun θ => ‖T θ‖) hzero).mp hnorm.prod_symm.hasSum).summable
+  intro z hz x hx
+  have hbound (t : Fin n) (i : κ) : x (Sum.inr i) ≤ a t (Sum.inr i) :=
+    (hx i).le.trans (hr i (mem_insert_of_mem _ (mem_range_self t)))
+  have hab (t : Fin n) : Summable (fun η => ‖activeTerm[F, η, a t, z]‖) :=
+    (habs z hz (a t) (fun i => ha t (Sum.inr i))).1
+  let term (θ : Joint → ℂ) := logarithmicPolynomialTerm (p θ z) θ x
+  have hterm (θ : Joint → ℂ) (hθ : θ ∉ range weight) : term θ = 0 := by
+    simp [term, hout θ hθ, logarithmicPolynomialTerm]
   have hnorm : Summable (fun l => ‖term (weight l)‖) := by
     simp only [term, weight, hp]
     exact (summable_norm_logarithmicPolynomialReconstruction (fun j : B => j.val) a b F z
@@ -152,5 +205,34 @@ theorem exists_logarithmicJointReconstruction
   have hvalue : (∑' l, term (weight l)) = g x z := (htotal.prod_fiberwise hfiber).unique
     (habs z hz x (fun i => (hx i).trans_le (hrs i))).2
   exact (hinj.hasSum_iff (f := term) hterm).mp (hvalue ▸ htotal)
+
+set_option maxHeartbeats 600000 in
+/-- A finite reconstruction in the central frequencies extends the joint coefficients
+from a dense parameter subset. Absolute convergence holds below the active coordinates
+of the interpolation nodes. -/
+theorem exists_logarithmicJointReconstruction
+    (B : Finset (ι → ℂ)) (d : ℕ) (Q : Set (Joint → ℂ))
+    (hQ : ∀ θ ∈ Q, θ ∘ Sum.inl ∈ B) {U V : Set X}
+    (hUV : U ⊆ V) (hVU : V ⊆ closure U)
+    (F : (κ → ℂ) → (Joint → ℝ) → X → ℂ) (s : κ → ℝ) (g : (Joint → ℝ) → X → ℂ)
+    (hF : ∀ η x, ContinuousOn (F η x) V)
+    (hcover : HasLogarithmicExponentShiftCover {η | ∃ x z, F η x z ≠ 0})
+    (habs : ∀ z ∈ V, ∀ x, (∀ i, x (Sum.inr i) < s i) →
+      Summable (fun η => ‖activeTerm[F, η, x, z]‖) ∧
+      HasSum (fun η => activeTerm[F, η, x, z]) (g x z))
+    (p₀ : U → (Joint → ℂ) → MvPolynomial Joint ℂ)
+    (hdeg : ∀ z θ, (p₀ z θ).totalDegree ≤ d)
+    (hsupp : ∀ z, {θ | p₀ z θ ≠ 0} ⊆ Q)
+    (hrep : ∀ z : U, ∀ η x,
+      F η x z.val = ∑ c ∈ B, logarithmicPolynomialTerm (p₀ z (Sum.elim c η)) (Sum.elim c 0) x) :
+    ∃ (r : κ → ℝ) (p : (Joint → ℂ) → X → MvPolynomial Joint ℂ),
+      (∀ i, r i ≤ s i) ∧ (∀ θ z, (p θ z).totalDegree ≤ d) ∧
+      (∀ z ∈ V, {θ | p θ z ≠ 0} ⊆ Q) ∧ (∀ z : U, ∀ θ, p θ z.val = p₀ z θ) ∧
+      ∀ z ∈ V, ∀ x, (∀ i, x (Sum.inr i) < r i) →
+        Summable (fun θ => ‖logarithmicPolynomialTerm (p θ z) θ x‖) ∧
+        HasSum (fun θ => logarithmicPolynomialTerm (p θ z) θ x) (g x z) := by
+  obtain ⟨r, p, hr, hp, hs, he, hsum, _⟩ := exists_logarithmicJointReconstructionWithBounds
+    B d Q hQ hUV hVU F s g hF hcover habs p₀ hdeg hsupp hrep
+  exact ⟨r, p, hr, hp, hs, he, hsum⟩
 
 end Langlands.Analysis

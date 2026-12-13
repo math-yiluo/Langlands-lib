@@ -22,6 +22,10 @@ Eisenstein residue when the inducing character is exceptional. The result
 is `HasKPRankTwoGaussLocalComparison` for \(G\). Its exceptional case
 is precisely that the root-power character is the idele norm.
 
+The intermediate theorem `hasKPRankTwoGaussLocalComparison_of_rankTwoControl`
+uses only meromorphy, regularity and the exceptional limit for the coefficient.
+It also applies when the section space is restricted by compact finiteness.
+
 The proof uses \(HQ/M\) on the portion of the domain where \(M\ne0\).
 The affine pullbacks of the analytic locus of \(\Lambda\) are open and
 dense, and the holomorphic identity theorem gives density of the

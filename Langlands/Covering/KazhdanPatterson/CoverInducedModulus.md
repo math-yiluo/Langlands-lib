@@ -1,0 +1,7 @@
+# Comparing the half-moduli
+
+`CoverInduced.radical_modulus` compares conjugation on the split covered radical with the block Levi action. The argument uses the Haar comparison for a split radical as in `KPOppositeModulus`, here with the standard upper block parabolic alone. If \(e\) identifies the ordinary radical with a closed lifted subgroup and projects to the ordinary inclusion, then conjugation by a normalizer element over the block diagonal matrix of \(l\) transports through \(e\) to `B.leviAction F l`. This follows by applying the cover projection to the conjugation identity.
+
+`mulEquivHaarChar_trans_symm` preserves the Haar character under this change of coordinates. By `AllField.glBlockModulusHaar` the image of Haar measure under the ordinary action is its multiple by the inverse of `leviModulus`. Comparing with `mulEquivHaarChar_smul_map` on a compact neighborhood of the identity, whose mass is positive and finite, gives equality of the two moduli.
+
+For `half_modulus`, the continuous radical splitting yields the required equivalence via `unipotentAmbientEquivContinuous` and `radicalLiftContinuousEquiv`. The projected matrix of the covered Levi factor of \(p\) is the block diagonal matrix of the ordinary Levi projection of \(q(p)\). Indeed, `projection_eq_of_inv_mul_mem` removes `kpRadicalFactor` on the left and `blockUnipotentFactor_val` identifies its image. Taking the positive square roots in `halfModulus_apply` gives exactly the pullback of `parabolicHalfModulusNNReal` embedded in the complex numbers.

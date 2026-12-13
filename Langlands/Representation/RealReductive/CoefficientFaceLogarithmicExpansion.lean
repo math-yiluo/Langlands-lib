@@ -45,23 +45,25 @@ def chamberFaceBasepoint (y : Comp → ℝ) : Axes → ℝ :=
 set_option maxHeartbeats 1000000 in
 /-- At each nonpositive complementary coordinate, the scalar logarithmic jets give
 an absolute expansion in the central and active coordinates with the chamber degree
-bound and exact fibers at regular complementary coordinates. -/
-theorem exists_coefficientFaceLogarithmicExpansion {f : G → ℂ}
+bound and exact fibers at regular complementary coordinates. On compact sets in
+a common neighborhood the series has a summable majorant for each deep argument. -/
+theorem exists_coefficientFaceLogarithmicExpansionWithBounds {f : G → ℂ}
     (hR : R.IsInnerType) (hz : IsEnvelopingCenterFiniteFunction R f)
     (hK : IsKBifiniteFunction R f) {E₀ : CoefficientExpansion P K}
     (hE₀ : E₀.IsChamberExpansion f) (hlead : E₀.HasFiniteLeadingExponents)
     (k : K) (y : Comp → ℝ) (hy : ∀ j, y j ≤ 0) :
-    ∃ (r : S → ℝ) (p : (Joint → ℂ) → MvPolynomial Joint ℂ),
-      (∀ i, r i ≤ 0) ∧ (∀ θ, (p θ).totalDegree ≤ E₀.degreeBound) ∧
-      {θ | p θ ≠ 0} ⊆ affineLogarithmicWeight D '' E₀.exponents ∧
-      ((∀ j, y j < 0) → ∀ θ x,
+    ∃ (W : Set (Comp → ℝ)) (r : S → ℝ) (p : (Joint → ℂ) → (Comp → ℝ) → MvPolynomial Joint ℂ),
+      IsOpen W ∧ y ∈ W ∧ (∀ i, r i ≤ 0) ∧ (∀ θ z, (p θ z).totalDegree ≤ E₀.degreeBound) ∧
+      (∀ z ∈ W, (∀ j, z j ≤ 0) → {θ | p θ z ≠ 0} ⊆ affineLogarithmicWeight D '' E₀.exponents) ∧
+      (∀ z ∈ W, (∀ j, z j < 0) → ∀ θ x,
         HasSum (fun ν : {ν // affineLogarithmicWeight D ν = θ} =>
-          E₀.term ν.val k (D x + P.chamberFaceOffset S L y))
-          (logarithmicPolynomialTerm (p θ) θ x)) ∧
-      ∀ x, (∀ i, x (Sum.inr i) < r i) →
-        Summable (fun θ => ‖logarithmicPolynomialTerm (p θ) θ x‖) ∧
-        HasSum (fun θ => logarithmicPolynomialTerm (p θ) θ x)
-          (f (point[k, D x + P.chamberFaceOffset S L y])) := by
+          E₀.term ν.val k (D x + P.chamberFaceOffset S L z))
+          (logarithmicPolynomialTerm (p θ z) θ x)) ∧
+      (∀ z ∈ W, (∀ j, z j ≤ 0) → ∀ x, (∀ i, x (Sum.inr i) < r i) →
+        Summable (fun θ => ‖logarithmicPolynomialTerm (p θ z) θ x‖) ∧
+        HasSum (fun θ => logarithmicPolynomialTerm (p θ z) θ x)
+          (f (point[k, D x + P.chamberFaceOffset S L z]))) ∧
+      HasNormalLogarithmicPolynomialBounds (W ∩ {z | ∀ j, z j ≤ 0}) r p := by
   have hf : ContMDiff 𝓘(ℝ, R.lieAlgebra) 𝓘(ℝ, ℂ) ∞ f := by
     obtain ⟨V, d, w, hw, hs, hd, hc⟩ := hz
     exact hw ▸ hs w
@@ -87,15 +89,16 @@ theorem exists_coefficientFaceLogarithmicExpansion {f : G → ℂ}
       P.mem_complexLogarithmicChamber.mp hx j)
   have heq := P.eqOn_chamberFaceOverlap hδ ha hn hdiff hH hFr' hHr
   let F' := holomorphicSolutionContinuationOf hF hH heq
-  have hlog := P.hasChamberFaceLogarithmicSeries_of_continuation S hδ ha hn
+  have hlog := P.hasChamberFaceLogarithmicSeriesOn_of_continuation S hδ ha hn
     (fun i => (hA i).continuousOn.mono P.unitPolydisc_subset_radialRootRegularDomain) F' hs
-  have hpoly := P.hasChamberFacePolynomialSeries_of_logarithmicSeries S hlog
+  have hpoly := P.hasChamberFacePolynomialSeriesOn_of_logarithmicSeriesOn S hlog
     (compactTranslateJetEvaluation c N)
   have hagree (X : P.splitPart) (hx : realCoordinateInclusion (L X) ∈ P.chamberFaceGermTube S a δ) :
       compactTranslateJetEvaluation c N k (F'.val.2 ⟨_, hx⟩) = f (point[k, X]) := by
     change compactTranslateJetEvaluation c N k (H (realCoordinateInclusion (L X))) = _
     rw [hHr _ hx, P.compactTranslateJetEvaluation_chamberLogarithmicJets hmin e hf c N X k]
-  obtain ⟨r, p, hr, hD, hS, hFiber, hSum⟩ := P.exists_chamberFaceJointPolynomialSeries S hmin e hE₀ hlead
+  obtain ⟨r, p, hr, hD, hS, hFiber, hSum, hmaj⟩ :=
+    P.exists_chamberFaceJointPolynomialSeriesWithBounds S hmin e hE₀ hlead
     (fun i => (hs i).le.trans (neg_nonpos.mpr P.chamberFaceDepth_pos.le)) hpoly k hagree
   have hyW : y ∈ P.chamberFaceRealComplementaryDomain S a δ := by
     intro j
@@ -107,8 +110,39 @@ theorem exists_coefficientFaceLogarithmicExpansion {f : G → ℂ}
     · have ha' : a (Sum.inr j.val) = y j := by simp [a, chamberFaceBasepoint, hj]
       rw [Sum.elim_inr, ha', realCoordinateInclusion_apply]
       exact Metric.mem_ball_self hδ
-  refine ⟨r, fun θ => p θ y, fun i => (hr i).trans ?_, fun θ => hD θ y,
-    hS y hyW hy, hFiber y hyW, hSum y hyW hy⟩
-  exact (hs i).le.trans (neg_nonpos.mpr P.chamberFaceDepth_pos.le)
+  have hW : IsOpen (P.chamberFaceRealComplementaryDomain S a δ) := by
+    apply (P.isOpen_chamberFaceParameterDomain S a δ).preimage
+      (f := fun z : Comp → ℝ => Sum.elim (0 : I → ℂ) (realCoordinateInclusion z))
+    refine continuous_pi fun i => ?_
+    cases i with
+    | inl i => exact continuous_const
+    | inr j => exact (continuous_apply j).comp realCoordinateInclusion.continuous
+  exact ⟨_, r, p, hW, hyW, fun i => (hr i).trans ((hs i).le.trans
+    (neg_nonpos.mpr P.chamberFaceDepth_pos.le)), hD, hS, hFiber, hSum,
+    hmaj (fun _ hC hc => ⟨hC, hc⟩)⟩
+
+set_option maxHeartbeats 1000000 in
+/-- At each nonpositive complementary coordinate, the scalar logarithmic jets give
+an absolute expansion in the central and active coordinates with the chamber degree
+bound and exact fibers at regular complementary coordinates. -/
+theorem exists_coefficientFaceLogarithmicExpansion {f : G → ℂ}
+    (hR : R.IsInnerType) (hz : IsEnvelopingCenterFiniteFunction R f)
+    (hK : IsKBifiniteFunction R f) {E₀ : CoefficientExpansion P K}
+    (hE₀ : E₀.IsChamberExpansion f) (hlead : E₀.HasFiniteLeadingExponents)
+    (k : K) (y : Comp → ℝ) (hy : ∀ j, y j ≤ 0) :
+    ∃ (r : S → ℝ) (p : (Joint → ℂ) → MvPolynomial Joint ℂ),
+      (∀ i, r i ≤ 0) ∧ (∀ θ, (p θ).totalDegree ≤ E₀.degreeBound) ∧
+      {θ | p θ ≠ 0} ⊆ affineLogarithmicWeight D '' E₀.exponents ∧
+      ((∀ j, y j < 0) → ∀ θ x,
+        HasSum (fun ν : {ν // affineLogarithmicWeight D ν = θ} =>
+          E₀.term ν.val k (D x + P.chamberFaceOffset S L y))
+          (logarithmicPolynomialTerm (p θ) θ x)) ∧
+      ∀ x, (∀ i, x (Sum.inr i) < r i) →
+        Summable (fun θ => ‖logarithmicPolynomialTerm (p θ) θ x‖) ∧
+        HasSum (fun θ => logarithmicPolynomialTerm (p θ) θ x)
+          (f (point[k, D x + P.chamberFaceOffset S L y])) := by
+  obtain ⟨W, r, p, _, hyW, hr, hD, hS, hFiber, hSum, _⟩ :=
+    P.exists_coefficientFaceLogarithmicExpansionWithBounds S hmin e hR hz hK hE₀ hlead k y hy
+  exact ⟨r, fun θ => p θ y, hr, fun θ => hD θ y, hS y hyW hy, hFiber y hyW, hSum y hyW hy⟩
 
 end Langlands.RealReductive.ParabolicPair

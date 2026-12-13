@@ -1,0 +1,5 @@
+# Pullback of the map from a discrete level to its integral realization
+
+The map `integralLevelAbMap` compares the abelian sheaf of an étale level after pullback to the pro-étale site with the abelian sheaf of its integral realization. The theorem `integralLevelAbMap_pullback` identifies its compatibility with geometric inverse image through `integralLevelUpperStarIso` and `proEtaleFunctorUpperStar`.
+
+The proof identifies the map after universe lift with `levelTailToAb`, the mate of the identification of the underlying abelian sheaves of the right adjoints. To check the pullback square, it takes right mates of the two composites. The comparison of the right adjoints in `levelTailRightPushforwardIso` is the identity on the underlying sections. This uses the identification of base change of an étale scheme with its base change viewed on the pro-étale site. The equivalence of mates transfers the equality back to inverse image. The final step uses the mate of the universe-lift comparison to recover the square for the original étale level.

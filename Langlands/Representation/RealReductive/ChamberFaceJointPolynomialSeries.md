@@ -27,3 +27,11 @@ the standard-face expansion of Casselman and Miličić, *Asymptotic behavior
 of matrix coefficients of admissible representations*, Duke Mathematical
 Journal 49 (1982), §6, implemented using finite interpolation on the
 holomorphic parameter domain.
+
+`exists_chamberFaceJointPolynomialSeriesWithBounds` retains compact
+parameter bounds if the given active series has them on all compact
+subsets of its parameter domain. At each fixed central point the real
+complementary parameters map continuously into the complex parameter
+domain, so a compact set of them has compact image. Pulling back the
+active majorants along this map supplies the hypothesis of the joint
+reconstruction estimate.

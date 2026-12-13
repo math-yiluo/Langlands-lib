@@ -1,0 +1,7 @@
+# Smooth invariant approximations of regular orbital integrals
+
+This proves `RegularOrbitalApproximationStatement` for the untwisted case of Clozel–Labesse, *Orbital integrals and distributions* (2011), Theorem 2.2, pp. 109–110. The implemented proof uses the fixed Cartan of the regular element and smooth weights with shrinking Cartan support and unit mass against the absolute Weyl discriminant. Summing a weight over the local sheets of Cartan conjugation gives a smooth function on the ambient group.
+
+The local changes of variables express the ambient pairing as a weighted average of Cartan orbital integrals. It therefore annihilates tests with vanishing regular orbital integrals and converges by continuity at the chosen regular point. The compatible Haar measure on the full centralizer can differ from Cartan Haar measure through the finite-index inclusion. The positive factor comparing the two orbital integrals also compares the two Haar masses. The functions are scaled by its reciprocal to obtain the prescribed full-centralizer orbital integral.
+
+For a nonelliptic regular element, the fibre sums vanish on the maximal compact subgroup. For a regular element in that subgroup, the compact conjugation fibres and the ambient fibres coincide over regular compact points. The compact change of variables compares its Weyl denominator with the ambient one through the split Jacobian. The compact quotient Haar mass and the reciprocal scaling of the fibre sums give the inverse full-centralizer mass, and the split Jacobian is the determinant in the statement.

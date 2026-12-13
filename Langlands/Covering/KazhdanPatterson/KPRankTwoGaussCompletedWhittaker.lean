@@ -152,7 +152,9 @@ private theorem bounded_completedWhittaker_mul_rootGap
     field_simp [hn, hνne]
   exact ⟨‖L'‖ + 1, (hlim.norm.eventually (gt_mem_nhds (lt_add_one _))).mono fun _ h => h.le⟩
 
-private theorem hasKPRankTwoGaussLocalComparison_of_rankTwoControl
+/-- The rank-two regularity and exceptional limit for a completed coefficient suffice
+for local comparison, independently of the choice of section space. -/
+theorem hasKPRankTwoGaussLocalComparison_of_rankTwoControl
     [IsPrincipalIdealRing R[K, S]] {φ : KPGaussSeriesCharacter K S n} {χ : HeckeCharacter K}
     (hχ : φ.IsHeckeExtension χ) {σ : ℝ} (hφ : φ.HasAbsoluteExponent σ)
     {ω : kpPowerCenterPreimage D c →* ℂˣ} {l : Fin 2 → ℝ}

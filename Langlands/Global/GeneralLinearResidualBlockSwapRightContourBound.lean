@@ -56,10 +56,19 @@ def HasUniformBlockSwapRightLineBound (φ : AdelicGL F N → ℂ) (test : A → 
   ∃ D : ℝ, 0 ≤ D ∧ ∀ (y : ℝ) (k : K),
     ‖blockSwapLeviPairingOnLine F r t φ test k.val ((a : ℂ) + (y : ℂ) * Complex.I)‖ ≤ D
 
+/-- Uniform boundedness before integration over the norm-one Levi quotient,
+including the compact point and imaginary parameter. -/
+def HasUniformBlockSwapRightLineIntegrandBound
+    (φ : AdelicGL F N → ℂ) (test : A → ℂ) (a : ℝ) : Prop :=
+  ∃ D : ℝ, 0 ≤ D ∧ ∀ (y : ℝ) (k : K) (q : NormOneRationalQuotient F M),
+    ‖(fam).leviPairingIntegrand J
+      (blockSwapIntertwiningOperatorOnLine F r t φ ((a : ℂ) + (y : ℂ) * Complex.I))
+      k.val ((fam).leviFibre J test k.val) q‖ ≤ D
+
 set_option maxHeartbeats 4000000 in
-/-- On every sufficiently far right vertical line the two-block Levi pairing
-is uniformly bounded in the imaginary parameter and the compact point. -/
-theorem exists_hasUniformBlockSwapRightLineBound
+/-- On every sufficiently far right vertical line, one constant bounds the
+pairing integrand at all compact points and norm-one quotient classes. -/
+theorem exists_hasUniformBlockSwapRightLineIntegrandBound
     [Fintype (relativeWeylGroup (fam).i)] {d nρ : ℕ}
     (rho : MatrixRepresentation G (Fin nρ)) (hN : 0 < nρ)
     (hsmooth : SmoothOfRelativeDimension d (G).X.hom) (hρ : IsClosedSubgroup rho)
@@ -67,7 +76,7 @@ theorem exists_hasUniformBlockSwapRightLineBound
     (hφ : (fam).IsAutomorphicOn hsmooth Kinf rho I (blockSwapSchemeSection F r t φ))
     (hψ : (fam).IsAutomorphicOn hsmooth Kinf rho J test)
     (hψcusp : (fam).IsCuspidalAlong J test) :
-    ∃ a₀ : ℝ, ∀ a : ℝ, a₀ < a → HasUniformBlockSwapRightLineBound F r t φ test a := by
+    ∃ a₀ : ℝ, ∀ a : ℝ, a₀ < a → HasUniformBlockSwapRightLineIntegrandBound F r t φ test a := by
   let hI := isIwasawaCompact_p_blockIndex F N B
   let hJ := isIwasawaCompact_p_blockIndex F N C
   let φ₀ := blockSwapSchemeSection F r t φ
@@ -75,9 +84,6 @@ theorem exists_hasUniformBlockSwapRightLineBound
   let e' := (2 * Real.pi) • e
   let L := map F M G ((fam).l J ≫ (fam).p J)
   let H := adelicHeight F G rho
-  let dM := normOneRationalQuotientHaarMeasure F M
-  let : IsFiniteMeasure dM :=
-    connectedReductiveFiniteVolume F M ((fam).isCompatible J).levi.isConnectedReductive
   obtain ⟨c, ret, hw, _, hop⟩ := exists_blockSwapIntertwiningOperatorOnLine_eq_family F r t
   obtain ⟨R, hR⟩ := (fam).exists_shiftedIntertwiningIntegral_bounds (n := 1) I J hI rho hN hρ
     hφ.2.1.1 hφ.1 hφ.2.2.2.2
@@ -107,10 +113,11 @@ theorem exists_hasUniformBlockSwapRightLineBound
   have hKheight (k : K) : H k.val ≤ L₁ :=
     (hL₀ ⟨k.val, k.property, rfl⟩).trans (le_max_left _ _)
   have hH (g : A) : 0 ≤ H g := zero_le_one.trans (one_le_adelicHeight F G rho hN g)
-  have hPair (x : Fin 1 → ℝ) (k : K) :
-      blockSwapLeviPairingOnLine F r t φ test k.val
-        ((a : ℂ) + ((2 * Real.pi * x 0 : ℝ) : ℂ) * Complex.I) =
-      (fam).leviPairing J (E x) k.val ((fam).leviFibre J test k.val) := by
+  have hPair (x : Fin 1 → ℝ) (k : K) (q : NormOneRationalQuotient F M) :
+      (fam).leviPairingIntegrand J (blockSwapIntertwiningOperatorOnLine F r t φ
+        ((a : ℂ) + ((2 * Real.pi * x 0 : ℝ) : ℂ) * Complex.I))
+        k.val ((fam).leviFibre J test k.val) q =
+      (fam).leviPairingIntegrand J (E x) k.val ((fam).leviFibre J test k.val) q := by
     let ν := weylParameter ((fam).l I) c ret (lam x)
     have hOne : hJ.heightPower ν k.val = 1 := by
       simpa only [one_mul, hJ.heightPower_one] using hJ.heightPower_mul_right ν 1 k.property
@@ -120,17 +127,14 @@ theorem exists_hasUniformBlockSwapRightLineBound
       rw [← hop, ← hline x]
       exact hI.parameterTwist_intertwiningOperator hJ ((fam).iU I) ((fam).l I) ((fam).iU J)
         c ret w φ₀ (lam x) g
-    change (fam).leviPairing J _ _ _ = _
-    rw [← funext hTwist, (fam).leviPairing_parameterTwist J hJ, hOne, one_mul]
-    rfl
-  refine ⟨(D * L₁ ^ dE * S) * dM.real Set.univ, by positivity, fun y k => ?_⟩
+    rw [← funext hTwist]
+    simp only [StandardParabolicFamily.leviPairingIntegrand, IsIwasawaCompact.parameterTwist,
+      (fam).heightPower_normOneLevi_mul_self J hJ, hOne, mul_one]
+  refine ⟨D * L₁ ^ dE * S, by positivity, fun y k q => ?_⟩
   let x : Fin 1 → ℝ := fun _ => y / (2 * Real.pi)
   have hπ : 2 * Real.pi ≠ 0 := by positivity
   have hy : 2 * Real.pi * x 0 = y := mul_div_cancel₀ _ hπ
-  rw [← hy, hPair x k]
-  unfold StandardParabolicFamily.leviPairing
-  apply norm_integral_le_of_norm_le_const
-  refine Filter.Eventually.of_forall fun q => ?_
+  rw [← hy, hPair x k q]
   obtain ⟨m, hm, hmW⟩ := hRep q
   rw [← hm, (fam).leviPairingIntegrand_mk_of_leviInvariant J
     (fun v g => hInvE x _ ⟨v, rfl⟩ g) (hSlice k).1.1, norm_mul, Complex.norm_conj]
@@ -145,5 +149,27 @@ theorem exists_hasUniformBlockSwapRightLineBound
       mul_le_mul_of_nonneg_right ((hE x _).trans (mul_le_mul_of_nonneg_left hProd hD)) (norm_nonneg _)
     _ = D * L₁ ^ dE * (‖test (L m.val * k.val)‖ * H (L m.val) ^ dE) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left (hmW k) (by positivity)
+
+set_option maxHeartbeats 1500000 in
+/-- On every sufficiently far right vertical line the two-block Levi pairing
+is uniformly bounded in the imaginary parameter and the compact point. -/
+theorem exists_hasUniformBlockSwapRightLineBound
+    [Fintype (relativeWeylGroup (fam).i)] {d nρ : ℕ}
+    (rho : MatrixRepresentation G (Fin nρ)) (hN : 0 < nρ)
+    (hsmooth : SmoothOfRelativeDimension d (G).X.hom) (hρ : IsClosedSubgroup rho)
+    {φ : AdelicGL F N → ℂ} {test : A → ℂ}
+    (hφ : (fam).IsAutomorphicOn hsmooth Kinf rho I (blockSwapSchemeSection F r t φ))
+    (hψ : (fam).IsAutomorphicOn hsmooth Kinf rho J test)
+    (hψcusp : (fam).IsCuspidalAlong J test) :
+    ∃ a₀ : ℝ, ∀ a : ℝ, a₀ < a → HasUniformBlockSwapRightLineBound F r t φ test a := by
+  let dM := normOneRationalQuotientHaarMeasure F M
+  let : IsFiniteMeasure dM :=
+    connectedReductiveFiniteVolume F M ((fam).isCompatible J).levi.isConnectedReductive
+  obtain ⟨a₀, ha₀⟩ :=
+    exists_hasUniformBlockSwapRightLineIntegrandBound F r t rho hN hsmooth hρ hφ hψ hψcusp
+  refine ⟨a₀, fun a ha => ?_⟩
+  obtain ⟨D, hD, hbound⟩ := ha₀ a ha
+  refine ⟨D * dM.real Set.univ, mul_nonneg hD (by positivity), fun y k => ?_⟩
+  exact norm_integral_le_of_norm_le_const (Filter.Eventually.of_forall (hbound y k))
 
 end Langlands.Global.GeneralLinearResidual

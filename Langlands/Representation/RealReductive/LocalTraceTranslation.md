@@ -15,3 +15,18 @@ central projector formula supplies the local density of the image.
 Right central differentiation preserves smooth compact tests. The
 differentiated representative for one translation can therefore be used
 in the local trace calculation for a further translation.
+
+`TensoringCharacterProjector.primary` replaces the central element $z$ by
+$1-(1-z^n)^n$ for a positive integer $n$. The image of $z$ on the tensor
+Harish-Chandra space is already idempotent, so the operator does not change.
+The polynomial preserves the values zero and one on comparison characters.
+`exists_primaryLocalRegularTraceDensity` applies the local trace argument to
+this modified projector. Order one recovers `exists_localRegularTraceDensity`.
+
+`eqOn_regularSet_of_isLocalRegularTraceDensity` compares two continuous
+densities of the same representation. On the intersection of two local
+neighborhoods the integrated operators agree on each vector, so the trace
+pairings agree. Full slice tests distinguish the densities there.
+Consequently `exists_primaryDerivative` works for any prescribed density of
+the translated representation, allowing a different finite comparison family
+on each Cartan.

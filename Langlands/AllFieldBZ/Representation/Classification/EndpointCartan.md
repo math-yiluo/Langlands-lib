@@ -1,0 +1,7 @@
+# Counting translates in a Cartan double coset
+
+Let $K$ be the image of $\mathrm{GL}_n(\mathcal O_F)$ and $a_\lambda$ the diagonal matrix with entries $\varpi^{\lambda_i}$. For decreasing (weakly antitone) integral $\lambda$, set $\delta(\lambda)=q^{-\deg(\lambda)}$, where $q$ is the residue cardinality and $\deg(\lambda)=\sum_{i<j}(\lambda_i-\lambda_j)$. The theorem `cartanCellCount` covers $K a_\lambda K$ by at most $q^{n^2}\delta(\lambda)^{-1}$ translates $r a_\lambda K$.
+
+The proof adapts `CartanCellCountProof` using the discrete valuation and residue field of the given local field. For the subgroup `levelSubgroup`, the entries of both $g-1$ and $g^{-1}-1$ have valuation at least $1+\max(0,\lambda_i-\lambda_j)$. This suffices for $a_\lambda^{-1}g a_\lambda$ to belong to $K$. Thus coset representatives for the subgroup in $K$ give the cover.
+
+At level zero, reduction of integral matrices bounds the index by $q^{n^2}$. Adding the first $k$ coordinate units to $\lambda$ increases the required levels across the upper right $k$ by $n-k$ rectangle. The cross term in a product has one extra level of divisibility, so reducing the scaled entries of that rectangle gives an additive homomorphism `blockMap`. Its kernel is the next subgroup. This bounds the index of the step by $q^{k(n-k)}$, with $k(n-k)$ exactly the increase in degree. Induction on degree gives the claimed bound, including constant tuples.

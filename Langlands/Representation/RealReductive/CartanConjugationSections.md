@@ -1,0 +1,7 @@
+# Local sections of Cartan conjugation
+
+The local sections of the linear conjugation map transport along the topological group isomorphisms of the ambient group and the Cartan subgroup and the corresponding homeomorphism of left quotients. The Cartan coordinate, included into the algebra, is smooth in the exponential charts on the linear realization. This gives the local coordinates used for regular elements in Clozel and Labesse, *Orbital integrals and distributions* (2011), pp. 109–110.
+
+Each section through a regular point has regular Cartan coordinate near its base point. Thus the regular image is open. Transport by conjugacy identifies regularity of a value with regularity of the Cartan coordinate in its fibre. The regular fibre cardinality theorem then counts the whole fibre over the regular image. This cardinality is finite and constant there, so the local sections give properness over that image.
+
+The regular Cartan images partition the regular locus by conjugacy of Cartan subgroups and are therefore relatively closed as well. Properness makes the saturation of a compact set of regular Cartan elements closed in its regular Cartan image. The continuous Weyl discriminant takes values on the saturation in its compact image on the Cartan set. This compact set of values excludes zero. Its inverse image is closed in the ambient group and contained in the regular locus, so the saturation is closed in the ambient group.

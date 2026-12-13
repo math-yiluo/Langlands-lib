@@ -1,0 +1,7 @@
+# Pulling back a lift with prescribed scalar power actions
+
+`HasKPScalarPowerLift` packages the conclusion of the higher rank reduction at fixed local data. It requires a genuine smooth representation satisfying the character lift identity, essential square integrability modulo the center for every quotient Haar measure, and the prescribed action of the section on scalar $n$-th powers.
+
+`kpScalarPowerLiftTransport` proves `KPScalarPowerLiftTransportStatement`. Let $e:F\simeq E$ be a topological field isomorphism of characteristic-zero nonarchimedean local fields. Assume an algebraic isomorphism of the two covers above the induced general linear group isomorphism. Its action on the kernel must match a given isomorphism of the roots of unity identifying the pairings and faithful characters. Both cocycles must satisfy the diagonal torus formula with the same parameter. If the transported linear representation has a lift over $E$ for the transported scalar character, the original one has a lift over $F$.
+
+The proof uses uniqueness of the locally split topology under the open power map condition to make the algebraic isomorphism bicontinuous. It then applies `kpLiftRingEquiv` to the character identity. Admissibility allows us to choose a smooth twisting character for the image of each quotient Haar measure. Its pullback gives square integrability by change of variables on the central quotient. Finally, the section comparison on diagonal $n$-th powers applied to constant diagonals identifies the scalar actions.

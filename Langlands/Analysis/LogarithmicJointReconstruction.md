@@ -28,3 +28,15 @@ This interpolation and summability argument supplies the boundary-parameter
 step for the standard-face regrouping in Casselman and Miličić, *Asymptotic
 behavior of matrix coefficients of admissible representations*, Duke
 Mathematical Journal 49 (1982), §6.
+
+`exists_logarithmicJointReconstructionWithBounds` also carries summable
+majorants on compact parameter sets from the active series to the joint
+series. Each joint term is continuous in the parameter. On a nonempty
+compact set, maximize each term norm separately. It suffices to prove
+summability when the parameter can depend on the weight. Fix one of the
+finitely many central frequencies. The parameter now depends only on
+the active frequency. The bounds on the active series still give
+absolute summability at each interpolation point for this choice of
+parameters. Apply the reconstruction estimate to these selected values,
+restrict to the chosen central frequency, and combine the finite family
+of sums. Outside the central spectrum the terms vanish.

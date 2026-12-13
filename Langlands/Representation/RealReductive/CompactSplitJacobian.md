@@ -1,0 +1,5 @@
+# The transverse determinant on the split summand
+
+Clozel–Labesse, *Orbital integrals and distributions*, Theorem 2.2, printed pp. 109–110, uses the determinant of \(1-\operatorname{Ad}(k)\) on the split summand \(\mathfrak p\) in the limit on the maximal compact subgroup. The projection used in the statement extends this operator by the identity on \(\mathfrak k\). The determinant of that extension equals the determinant on \(\mathfrak p\).
+
+The invariant positive trace form on \(\mathfrak p\) identifies the operator at \(k^{-1}\) with the dual of the operator at \(k\), so the two determinants agree. Matrix coefficients in a fixed basis give continuity. When the fixed Lie algebra of \(k\) is contained in \(\mathfrak k\), the maps \(1-r\operatorname{Ad}(k)\) on \(\mathfrak p\) are injective throughout \(0\le r\le 1\). For \(r<1\) this follows by evaluating the positive form on a fixed vector of \(r\operatorname{Ad}(k)\). At \(r=1\) it follows from the trivial intersection of the compact and split summands. The continuous determinant therefore stays positive along the interval, starting from \(1\) at \(r=0\).

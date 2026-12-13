@@ -1,0 +1,7 @@
+# Fundamental directions and compact averaging
+
+This module adapts `UniformBlockIwahoriBasis` and `ProductLeviChamberBoundProof` to the local field package. Inside any identity neighborhood one can choose a compact open subgroup with block Iwahori factorization simultaneously for all standard block shapes. In positive rank take a sufficiently deep principal congruence subgroup. Its factorization comes from the principal level product theorem. The conjugation conditions follow because the relevant ratios of weakly contracting scalars preserve the entry ideal. In rank zero the group is trivial.
+
+For $1\le k<n$ the fundamental direction `step` is one on the first $k$ coordinates and zero elsewhere. Its representative is a strictly contracting two-block scalar with modulus `weight` equal to $q^{-k(n-k)}$. In particular the weight lies strictly between zero and one. The normalized antitone tuples are covered by `lattice`, taking successive differences as the nonnegative multiplicities of these steps. The modulus of the sum is the product of the corresponding powers of the weights.
+
+Viewed in the Borel, antitone tuples give weakly contracting scalars. The compressed action law there gives `compressedAction_rep_add` and hence the power formula `compressedAction_rep_nsmul` on fixed vectors. The module also identifies the integral subgroup used in the Cartan count with the compact open subgroup used for taking translates.

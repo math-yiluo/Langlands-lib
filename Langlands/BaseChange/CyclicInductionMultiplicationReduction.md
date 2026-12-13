@@ -1,0 +1,11 @@
+# Reduction to primitive multiplication in integral coordinates
+
+`CyclicInductionMultiplicationMatching` restricts spherical matching to the following case. The inducing field is an intermediate field \(S\) of a finite extension \(K/F\), and the matrix represents multiplication by a unit of the field \(K\) generating \(K/F\). The basis of \(K/S\) identifies the ring of integers with the vectors of integral coordinates. The restriction of the matrix is regular semisimple. All spherical hypotheses of `sphericalMatchingAtInducingRank` remain in force, including the integral basis of the inducing field, the rank bound and the normalized measures.
+
+`cyclicInductionMultiplicationReduction` proves `CyclicInductionMultiplicationReductionStatement`. The restricted assertion implies `CyclicInductionFundamentalLemmaStatement` with independent universes for the base and inducing fields. This is the coordinate reduction for applying the germ comparison of Waldspurger (1991), VIII.1, in the argument of VIII.4.
+
+First `cyclicInductionEllipticReduction` reduces to regular elliptic restriction. `cyclicInductionEllipticMultiplication` supplies the extension \(K\), a primitive element and conjugacy to its multiplication matrix in any basis over the original inducing field \(E\). Choose an integral basis and apply `cyclicInductionMatchingConjugationAtRank`.
+
+Identify \(E\) with its image \(S\) in \(K\). The equivalence preserves ramification index, the norm subgroup, the integral basis over \(F\) and the eigenunit equation. As in `cyclicInductionFundamentalLemma_of_upperUniverse`, pullback on spherical Hecke algebras transports the given homomorphism by the Satake character condition. The matrix equivalence carries normalized Haar measure to normalized Haar measure, and composing the transported test with it recovers the original test.
+
+Now `cyclicInductionMatchingUpper` reduces matching at the chosen matrix to matching over \(S\). Restriction is unchanged by the field equivalence, and conjugation preserves regular semisimplicity. Finally `howeFactorizationIntegralBasisTransport` carries both the basis condition and the multiplication matrix to \(S\). These data satisfy the restricted assertion.

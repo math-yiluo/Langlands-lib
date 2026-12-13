@@ -23,3 +23,8 @@ arguments in `HolomorphicSystemLogPolynomials` and
 amplitudes in the expansion method of Casselman and Miličić, *Asymptotic
 behavior of matrix coefficients of admissible representations*, Duke
 Math. J. 49 (1982), §5.
+
+`exists_normalSeries` also gives a summable majorant on each compact
+parameter set for each fixed logarithmic argument. At this argument
+the exponential and binomial factors are constants. Multiply the
+Taylor bounds by their norms and add over the finite binomial sum.

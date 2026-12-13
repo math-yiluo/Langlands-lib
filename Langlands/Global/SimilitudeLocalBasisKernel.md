@@ -1,0 +1,7 @@
+# Local basis Haar on the special unitary kernel
+
+Fix a finite place of the rationals, a rational basis of the special unitary Lie space, and a homomorphism on the local similitude group. `IsLocalSpecialUnitaryBasisHaar` specifies Haar measure on its kernel by comparison with additive Haar on the base changed Lie space. The latter gives volume one to vectors whose basis coordinates are integral. For all sufficiently small positive radii below one, the kernel congruence subgroup must have the same mass as the Lie space cut out by the ambient closed ball of that radius about zero.
+
+For an isometric norm-multiplier trace box, `isLocalSpecialUnitaryBasisHaar_smul` proves this condition for the kernel trace measure divided by the square root of the local norm of the rational trace Gram determinant. The proof applies the same rescaling to additive trace Haar. Base change of the determinant and the Gram normalization give unit mass on the coordinate lattice. The small congruence comparison follows from `measure_localSpecialUnitaryTraceHaar_le`.
+
+`IsLocalSpecialUnitaryBasisHaar.unique` assumes such a box exists. The coordinate lattice is compact open and has nonempty interior, so Haar uniqueness first identifies the two additive measures. Taking the minimum of the chart radius and the two bounds for the congruence comparison gives a compact open subgroup of equal mass for the two kernel Haar measures. Haar uniqueness on the kernel now identifies these measures as well.

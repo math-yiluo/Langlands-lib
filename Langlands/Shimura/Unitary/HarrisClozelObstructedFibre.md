@@ -2,6 +2,8 @@
 
 `canonicalExpansion_eq_sum_unitaryFibre_half` gives a formula for the geometric expansion of the canonical average of a factored division test. The representatives have regular twisted norms. On fibres with unitary norm it assumes real sign data at rational points as in `HarrisClozelRationalSignExpansion`. On each other fibre it assumes `HasObstructedRealFactor` at every rational point. Under these hypotheses the sum over the least fibre indices has terms equal to the centralizer volume times half the total fibre weight calculated with `unitaryFibreMeasure`.
 
+`canonicalExpansion_eq_sum_unitaryFibre_half_of_signInvariant` gives the same formula assuming `HasRealSignInvariantFibreIntegrals` on the unitary fibres directly. This hypothesis includes the choice of a real place and equality of orbital integrals under its sign translation.
+
 `unitaryFibreMeasure` retains the given quotient measure on fibres with unitary norm. It assigns zero elsewhere so that these indices contribute zero to the displayed sum. The proof uses the original compatible quotient measures throughout the calculation of orbital terms.
 
 ## Origin and proof

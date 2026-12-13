@@ -166,11 +166,11 @@ lift of `G(k)`, which is the situation of the cover `E` with the lift `σ`.
   is a topological additive group because `π` is a covering map
   (`UniformGrowthFrechetSpace.isTopologicalAddGroup`).
 
-- `kpEisensteinJetCuspidalComponent_of_section_continuation`. Fix a section `f` and its
+- `kpEisensteinModerateJetCuspidalComponent`. Fix a section `f` and its
   continued series `Eis` on the open dense set `U`. It equals `kpEisensteinSeries D σ (F ν)` in
   the dominant range for flat families `F` through `f`. Let `W` be open, with `d` and `G`
   holomorphic on `W` and `d ν * Eis ν g = G ν g` on `W ∩ U`. Assume all line jets
-  `lineJet G ν e j` (`ν ∈ W`) are smooth metaplectic forms.
+  `lineJet G ν e j` (`ν ∈ W`) are continuous and of moderate growth for the adelic matrix height. This is the hypothesis on the jets in `KPEisensteinModerateJetCuspidalComponentStatement`.
   Fix `ν₀ ∈ W`, a direction `e`, `j`, a shape `P` other than the Borel shape,
   `μ`, `F₀` and a test function `χ` with the weighted finiteness condition, and put
   `θ = genuineEisensteinSeries σ P χ`.
@@ -213,9 +213,12 @@ lift of `G(k)`, which is the situation of the cover `E` with the lift `σ`.
   9. Choose `ρ > 0` with the closed disc `ν₀ + t e`, `|t| ≤ ρ`, inside `V`.
      `integral_iteratedDeriv_mul_eq_zero`, with `h t g = G (ν₀ + t e) g`, the bound of step 7 and
      step 8, gives `∫_{F₀} lineJet G ν₀ e j · θ dμ = 0`. The jet is continuous, and its moderate
-     growth condition applied to the unit `1` of the enveloping algebra bounds it by `C · ht^k`:
-     the unit acts as the identity (`ArchimedeanGL.envelopingAction_one`, through
-     `envelopingDerivative_eq_of_slice`). So step 2 makes the product integrable on `F₀`.
+     growth bounds it by `C · ht^k`. Step 2 makes the product integrable on `F₀`.
+
+- `kpEisensteinJetCuspidalComponent_of_section_continuation` specializes this proof to smooth
+  metaplectic jets. Their uniform moderate growth applied to the unit of the enveloping algebra
+  gives ordinary moderate growth because the unit acts as the identity
+  (`ArchimedeanGL.envelopingAction_one` through `envelopingDerivative_eq_of_slice`).
 
 ## Sources
 

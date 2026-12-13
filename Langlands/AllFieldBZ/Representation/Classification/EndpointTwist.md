@@ -1,0 +1,7 @@
+# Common determinant twists and the unitary central character
+
+`normalizedProductDeterminantTwistEquiv` adapts `NormalizedProductCharacterTwist`. On a block parabolic the determinant equals the product of the diagonal block determinants. A twist by a smooth character of this determinant commutes with the half-modulus and distributes across the block tensor product. Combining the resulting equivalence of inducing representations with the smooth induction twist isomorphism gives the comparison on the full group.
+
+For a real power $s$, transport an embedding by twisting both sides and using this comparison. The twisted factors remain irreducible and their characters on scalar matrices acquire the factors $|a|^{n_i s}$. The normalized logarithms at the uniformizer therefore all increase by the same quantity $s\log|\varpi|$, preserving the inequality. `condition_of_twist` gives one implication and `condition_twist` uses cancellation with the opposite twist for the other. `determinant_norm_eq` identifies the analytic determinant norm with the one from the local field package.
+
+For `unitary_twist`, Schur's lemma gives a smooth central character of the irreducible admissible representation. Its restriction to scalars has norm $|a|^r$ by `smoothCharacterNormDecomposition`. In rank $n>0$, twisting by $|\det|^{-r/n}$ cancels this norm. All central elements are scalars, and the product character has open kernel since its kernel contains the intersection of the two open kernels.

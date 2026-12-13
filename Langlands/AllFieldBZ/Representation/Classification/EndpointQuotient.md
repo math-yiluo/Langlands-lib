@@ -1,0 +1,7 @@
+# Detecting a central eigenvalue on a simple quotient
+
+The first part adapts `NormalizedJacquetAdmissibilityProof`. Given a strictly contracting block scalar, `isAdmissible_normalizedJacquet` transfers admissibility to the normalized Jacquet module. For an open subgroup of the product Levi, choose a small compact open subgroup of the full group with block Iwahori factorization and Levi part inside the prescribed subgroup. The stable image theorem identifies the corresponding Jacquet fixed vectors with a subspace of a finite dimensional space of fixed vectors upstairs. The equivalence with Levi coinvariants gives the required injection for the prescribed subgroup. Twisting by the inverse half-modulus gives the normalized action.
+
+The second part gives an algebraic way to select an irreducible quotient. Finite generation over the group algebra makes the subrepresentation lattice coatomic. For a smooth admissible representation with this property and a basis of compact open subgroups, suppose the central element $z$ has eigenvalue $c$. The range of $z-c$ is proper. Otherwise averaging would make the shift surjective on the fixed space for a compact open subgroup fixing a nonzero eigenvector. Finite dimensionality would then imply injectivity there.
+
+In `simple_quotient`, take a maximal proper subrepresentation containing this range. On the resulting irreducible admissible quotient $z$ acts everywhere by $c$. This argument only needs the eigenvalue to survive. The image of the original eigenvector need not be nonzero.

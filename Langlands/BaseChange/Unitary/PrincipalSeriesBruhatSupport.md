@@ -1,0 +1,7 @@
+# Supports in the principal series Jacquet filtration
+
+The twisted trace calculation of Labesse (1990, Proposition 7′) needs control of the vectors representing the Weyl lines. `exists_bruhatSupportFiltration` refines `jacquetStatement_of_bruhat` in `PrincipalSeriesBruhatJacquet` under the same hypotheses. The geometric inputs include a classification of double cosets by normalizer representatives, the radical intersection condition and the modulus identity for each orbit.
+
+The proof orders the orbits with open initial unions and chooses the prescribed representatives in that order. It twists the Jacquet support filtration by the half modulus and transports it to the unnormalized Jacquet module. The orbit isomorphisms give the characters on the graded pieces. The transport acts on classes by taking the class of the same function in the other induction model. Thus a class belongs to a step exactly when it is the image under `principalClass` of a function supported over that initial union.
+
+`principalClass_ne_of_positive` detects a class outside the preceding step. If a function is supported over the earlier orbits, it vanishes on the whole radical orbit of the inverse representative. Subtracting it preserves positivity of the real part at that point and nonnegativity on the radical orbit. The compact averaging criterion `Jacquet.mk_ne_zero_of_re_nonneg_on_orbit` applied to evaluation there shows that the difference has nonzero class. Here every compact subset of the radical must lie in a compact subgroup.

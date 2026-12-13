@@ -1,0 +1,5 @@
+# The common trace and orbital test for a scalar Casimir
+
+The Casimir commutator relation applies to the compact Lefschetz density. Take a sequence of multiplier profiles normalized at the coefficient's Casimir scalar, and choose one term with radius small enough for the prescribed Cartan tube. Its regularization gives the trace identity because the scalar action on a representation with a specified infinitesimal character gives the multiplier factor. The coefficient Casimir spectrum lies in the single prescribed value, and the Casimir vanishing theorem gives zero Euler–Poincaré number at all other values.
+
+Every term in the sequence has the same regular orbital integral by the profile comparison. On a regular nonelliptic orbit this is zero because tests supported in sufficiently small tubes miss the orbit. On a regular elliptic orbit the weak limit determines the mass-normalized orbital integral. Cyclicity identifies the compact density with the real split determinant times the twisted coefficient character, and the Haar change of variables identifies the weak limits on the top subgroup and the matrix group.

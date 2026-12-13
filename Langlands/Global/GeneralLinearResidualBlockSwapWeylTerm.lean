@@ -1,6 +1,7 @@
 import Langlands.Global.GeneralLinearResidualBlockSwapGeneralPoint
 import Langlands.Global.AdelicCuspidalWeylIndex
 import Langlands.Global.AdelicStandardWeylSteps
+import Langlands.GroupScheme.Rational.GeneralLinearProof
 
 /-! # The block swap in the standard-family Weyl sum
 
@@ -196,5 +197,177 @@ theorem blockSwapIntertwiningOperatorOnLine_eq_family_of_class
   exact ((fam).intertwiningOperator_eq_of_eq_mul_levi (isIwasawaCompact_p F N)
     rfl hw₀ hw hret₀ hret m hn_eq (blockSwapSchemeSection F r t φ) hφ
     (z • blockSwapLineFamilyParameter F r t) g).symm
+
+section Classification
+
+omit [NumberField F] in
+private theorem adjacentRootPair_eq_of_permutationAction {p : Equiv.Perm (Fin N)} {i j : Fin (N - 1)}
+    (h : permutationAction (Fin N) F p (simpleRootCharacter F i) = simpleRootCharacter F j) :
+    p (adjacentRootPair i).val.1 = (adjacentRootPair j).val.1 ∧
+      p (adjacentRootPair i).val.2 = (adjacentRootPair j).val.2 := by
+  let e : {u : Fin N × Fin N // u.1 ≠ u.2} :=
+    ⟨(p (adjacentRootPair i).val.1, p (adjacentRootPair i).val.2),
+      fun h => (adjacentRootPair i).property (p.injective h)⟩
+  have he : characterCoordEquiv (Fin N) F
+      (permutationAction (Fin N) F p (simpleRootCharacter F i)) = rootCoord e.val := by
+    funext k
+    rw [characterCoordEquiv_permutationAction]
+    simp only [characterCoordEquiv_simpleRootCharacter, rootCoord, Pi.sub_apply,
+      Pi.single_apply, e, Equiv.Perm.inv_def, Equiv.symm_apply_eq]
+  rw [h, characterCoordEquiv_simpleRootCharacter] at he
+  have heq : adjacentRootPair j = e := rootCoord_injective he
+  exact ⟨(congrArg (fun u => u.val.1) heq).symm, (congrArg (fun u => u.val.2) heq).symm⟩
+
+private theorem blockSwap_or_one_of_adjacent (p : Equiv.Perm (Fin N))
+    (h : ∀ (i : ℕ) (hi : i + 1 < N), i ≠ t →
+      (p ⟨i + 1, hi⟩).val = (p ⟨i, by omega⟩).val + 1 ∧
+        (p ⟨i, by omega⟩).val ≠ r) :
+    p = τ ∨ (r = t ∧ p = 1) := by
+  let u := (p ⟨0, by omega⟩).val
+  let v := (p ⟨t + 1, by omega⟩).val
+  have hFirst (i : ℕ) (hi : i < t + 1) : (p ⟨i, by omega⟩).val = u + i := by
+    induction i with
+    | zero => exact (Nat.add_zero u).symm
+    | succ i ih =>
+      have hstep := (h i (by omega) (by omega)).1
+      exact hstep.trans (congrArg (· + 1) (ih (by omega)))
+  have hSecond (j : ℕ) (hj : j < r + 1) : (p ⟨t + 1 + j, by omega⟩).val = v + j := by
+    induction j with
+    | zero => exact (Nat.add_zero v).symm
+    | succ j ih =>
+      have hstep := (h (t + 1 + j) (by omega) (by omega)).1
+      exact hstep.trans (congrArg (· + 1) (ih (by omega)))
+  have hSecondAt (i : Fin N) (hi : t + 1 ≤ i.val) : (p i).val = v + (i.val - (t + 1)) := by
+    let j := i.val - (t + 1)
+    have hj : j < r + 1 := by dsimp [j]; omega
+    have he : i = ⟨t + 1 + j, by omega⟩ := Fin.ext (by dsimp [j]; omega)
+    exact (congrArg (fun x => (p x).val) he).trans (hSecond j hj)
+  have hStart : u = 0 ∨ v = 0 := by
+    obtain ⟨i, hi⟩ := p.surjective (0 : Fin N)
+    have h0 : (p i).val = 0 := by simpa only [Fin.val_zero] using congrArg Fin.val hi
+    by_cases hcut : i.val < t + 1
+    · have hEq := hFirst i.val hcut
+      change (p i).val = u + i.val at hEq
+      exact Or.inl (by omega)
+    · have hEq := hSecondAt i (by omega)
+      exact Or.inr (by omega)
+  rcases hStart with hu | hv
+  · have hvt : t < v := by
+      by_contra hn
+      have hv' := hFirst v (by omega)
+      rw [hu, zero_add] at hv'
+      have he : p ⟨v, by omega⟩ = p ⟨t + 1, by omega⟩ := Fin.ext hv'
+      have hve := congrArg Fin.val (p.injective he)
+      change v = t + 1 at hve
+      omega
+    have hvBound := (p ⟨t + 1 + r, by omega⟩).isLt
+    rw [hSecond r (by omega)] at hvBound
+    have hv : v = t + 1 := by omega
+    have hid : p = 1 := by
+      apply Equiv.ext
+      intro i
+      apply Fin.ext
+      change (p i).val = i.val
+      by_cases hi : i.val < t + 1
+      · exact (hFirst i.val hi).trans (by rw [hu, zero_add])
+      · have hh := hSecondAt i (by omega)
+        rw [hv] at hh
+        omega
+    right
+    refine ⟨?_, hid⟩
+    by_contra hne
+    have hcut := (h r (by omega) hne).2
+    let i : Fin N := ⟨r, by omega⟩
+    exact hcut (congrArg (fun q : Equiv.Perm (Fin N) => (q i).val) hid)
+  · have hur : r < u := by
+      by_contra hn
+      have hu' := hSecond u (by omega)
+      rw [hv, zero_add] at hu'
+      have he : p ⟨t + 1 + u, by omega⟩ = p ⟨0, by omega⟩ := Fin.ext hu'
+      have he' := congrArg Fin.val (p.injective he)
+      change t + 1 + u = 0 at he'
+      omega
+    have huBound := (p ⟨t, by omega⟩).isLt
+    rw [hFirst t (by omega)] at huBound
+    have hu : u = r + 1 := by omega
+    left
+    apply Equiv.ext
+    intro i
+    apply Fin.ext
+    rw [blockSwap_eq_openCellPermutation, openCellPermutation_val]
+    split_ifs with hi
+    · exact (hFirst i.val hi).trans (by rw [hu])
+    · exact (hSecondAt i (by omega)).trans (by rw [hv, zero_add])
+
+omit [NumberField F] in
+private theorem blockFamilyCharacterAction_injective :
+    Function.Injective (schemeWeylCharacterAction (fam).i) := by
+  apply (injective_iff_map_eq_one _).mpr
+  intro q hq
+  obtain ⟨n, rfl⟩ := QuotientGroup.mk_surjective q
+  rw [schemeWeylCharacterAction_mk] at hq
+  exact (QuotientGroup.eq_one_iff n).mpr (Subgroup.mem_subgroupOf.mpr
+    (mem_centralizerPoints_of_weylAction_eq_one F hq))
+
+omit [NumberField F] in
+theorem blockSwapTargetShape_eq_source_of_eq (hrt : r = t) : C = B := by
+  subst t
+  rfl
+
+/-- The identity Weyl class is a matching index when the block sizes coincide. -/
+def blockSwapIdentityMatchingWeylIndex (hrt : r = t) : (fam).LeviMatchingWeylIndex I J :=
+  ⟨1, by
+    change (schemeWeylCharacterAction (fam).i 1⁻¹) '' blockSimpleRoots F C =
+      blockSimpleRoots F B
+    rw [inv_one, map_one, blockSwapTargetShape_eq_source_of_eq r t hrt]
+    exact Set.image_id _⟩
+
+omit [NumberField F] in
+set_option maxHeartbeats 1500000 in
+/-- The swap is the only matching Weyl class if the block sizes differ.
+For equal sizes the other possible matching class is the identity. -/
+theorem blockSwapMatchingWeylIndex_eq_or_one (j : (fam).LeviMatchingWeylIndex I J) :
+    j = blockSwapMatchingWeylIndex F r t ∨ (r = t ∧ j.val = 1) := by
+  obtain ⟨n, hn⟩ := QuotientGroup.mk_surjective (j.val⁻¹)
+  obtain ⟨p, hp⟩ := exists_permutationAction_eq_weylAction F n
+  have hAct : schemeWeylCharacterAction (fam).i j.val⁻¹ = permutationAction (Fin N) F p := by
+    rw [← hn, schemeWeylCharacterAction_mk]
+    exact hp.symm
+  have hRoots := j.property
+  rw [hAct] at hRoots
+  change permutationAction (Fin N) F p '' blockSimpleRoots F C = blockSimpleRoots F B at hRoots
+  have hC : C = (Shahidi.twoBlocks (t + 1) (r + 1) (Nat.succ_pos _) (Nat.succ_pos _)).rankCast
+      (hba_blockSwap r t) := rfl
+  have hStep (i : ℕ) (hi : i + 1 < N) (hit : i ≠ t) :
+      (p ⟨i + 1, hi⟩).val = (p ⟨i, by omega⟩).val + 1 ∧ (p ⟨i, by omega⟩).val ≠ r := by
+    let a : Fin (N - 1) := ⟨i, by omega⟩
+    have ha : a ∈ (C).uncuts := by
+      rw [hC, mem_uncuts_twoBlocks_rankCast_iff]
+      change i + 1 ≠ t + 1
+      omega
+    have hh : permutationAction (Fin N) F p (simpleRootCharacter F a) ∈ blockSimpleRoots F B :=
+      hRoots ▸ ⟨simpleRootCharacter F a, ⟨a, ha, rfl⟩, rfl⟩
+    obtain ⟨b, hb, hab⟩ := hh
+    obtain ⟨h₁, h₂⟩ := adjacentRootPair_eq_of_permutationAction F r t hab.symm
+    have h₁' : (p ⟨i, by omega⟩).val = b.val := congrArg Fin.val h₁
+    have h₂' : (p ⟨i + 1, hi⟩).val = b.val + 1 := congrArg Fin.val h₂
+    change b ∈ ((Shahidi.twoBlocks (r + 1) (t + 1) (Nat.succ_pos _) (Nat.succ_pos _)).rankCast
+      (hab_blockSwap r t)).uncuts at hb
+    rw [mem_uncuts_twoBlocks_rankCast_iff] at hb
+    exact ⟨h₂'.trans (congrArg (· + 1) h₁'.symm), fun he => hb (by omega)⟩
+  rcases blockSwap_or_one_of_adjacent r t p hStep with hswap | ⟨hrt, hone⟩
+  · left
+    apply Subtype.ext
+    apply inv_injective
+    apply blockFamilyCharacterAction_injective F r t
+    rw [hAct, hswap]
+    exact (blockSwapNormalizer_inv_action F r t).symm
+  · right
+    refine ⟨hrt, ?_⟩
+    apply inv_injective
+    apply blockFamilyCharacterAction_injective F r t
+    rw [hAct, hone, map_one, inv_one, map_one]
+
+end Classification
 
 end Langlands.Global.GeneralLinearResidual

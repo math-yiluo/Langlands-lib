@@ -50,6 +50,24 @@ def HasChamberFaceLogarithmicSeries (F : V → E) (s : S → ℝ) : Prop :=
               (fun k n => c j.1 k n p) j.2 w
           HasSum term (F ⟨_, hz⟩) ∧ Summable (fun j => ‖term j‖)
 
+/-- The active series has a summable majorant at each fixed logarithmic point,
+uniform over each parameter set in the specified collection. -/
+def HasChamberFaceLogarithmicSeriesOn (F : V → E) (s : S → ℝ)
+    (𝒦 : Set (Set (Params → ℂ))) : Prop :=
+  ∃ (J : Finset (S → ℂ)) (m : J → ℕ) (d : J → S → ℕ)
+      (c : J → (S → ℕ) → (S → ℕ) → (Params → ℂ) → E),
+    (∀ χ : J, ∀ i, (χ : S → ℂ) i ≠ 0) ∧ (∀ χ k n, DifferentiableOn ℂ (c χ k n) U) ∧
+      (∀ (p : Params → ℂ), p ∈ U → ∀ (w : S → ℂ), w ∈ logarithmicDomain s →
+        ∃ hz : (faceSplit).symm (p, w) ∈ V,
+          let term (j : J × (S → ℕ)) :=
+            logarithmicSeriesTerm (activeWeight P S j.1 (m j.1)) (d j.1)
+              (fun k n => c j.1 k n p) j.2 w
+          HasSum term (F ⟨_, hz⟩) ∧ Summable (fun j => ‖term j‖)) ∧
+      ∀ K ∈ 𝒦, ∀ w ∈ logarithmicDomain s,
+        HasSummableMajorantOn K (fun (j : J × (S → ℕ)) p =>
+          logarithmicSeriesTerm (activeWeight P S j.1 (m j.1)) (d j.1)
+            (fun k n => c j.1 k n p) j.2 w)
+
 variable [NormedSpace ℝ E] [IsScalarTower ℝ ℂ E] [FiniteDimensional ℂ E]
 
 local instance faceSeriesSolutionAddCommGroup : AddCommGroup FaceSolutions :=
@@ -58,12 +76,12 @@ local instance faceSeriesSolutionAddCommGroup : AddCommGroup FaceSolutions :=
 set_option maxHeartbeats 800000 in
 /-- The continuation on a chamber face tube admits a series on every smaller
 active logarithmic domain, with coefficients holomorphic on the face parameter domain. -/
-theorem hasChamberFaceLogarithmicSeries_of_continuation (hδ : 0 < δ)
+theorem hasChamberFaceLogarithmicSeriesOn_of_continuation (hδ : 0 < δ)
     (ha : ∀ j ∈ S, a (Sum.inr j) < -P.chamberFaceDepth)
     (hn : ∀ j ∉ S, a (Sum.inr j) ≤ 0)
     (hA : ∀ i, ContinuousOn (A i) {z | ‖z‖ < 1}) (F : FaceSolutions)
     {s : S → ℝ} (hs : ∀ i, s i < -P.chamberFaceDepth) :
-    P.HasChamberFaceLogarithmicSeries S F.val.2 s := by
+    P.HasChamberFaceLogarithmicSeriesOn S F.val.2 s {K | K ⊆ U ∧ IsCompact K} := by
   let : CompleteSpace E := FiniteDimensional.complete ℂ E
   let : FiniteDimensional ℂ FaceSolutions :=
     P.finiteDimensional_chamberFaceContinuedSolutionSpace S hδ ha hn hA
@@ -77,18 +95,21 @@ theorem hasChamberFaceLogarithmicSeries_of_continuation (hδ : 0 < δ)
   have hblock (χ : f.support) :
       ∃ (m : ℕ) (d : S → ℕ) (c : (S → ℕ) → (S → ℕ) → (Params → ℂ) → E),
         (∀ k n, DifferentiableOn ℂ (c k n) U) ∧
-          ∀ p ∈ U, ∀ w ∈ logarithmicDomain s, ∀ hz : (faceSplit).symm (p, w) ∈ V,
+          (∀ p ∈ U, ∀ w ∈ logarithmicDomain s, ∀ hz : (faceSplit).symm (p, w) ∈ V,
             let term (n : S → ℕ) :=
               logarithmicSeriesTerm (activeWeight P S χ m) d (fun k j => c k j p) n w
-            HasSum term ((f χ).val.2 ⟨_, hz⟩) ∧ Summable (fun n => ‖term n‖) := by
+            HasSum term ((f χ).val.2 ⟨_, hz⟩) ∧ Summable (fun n => ‖term n‖)) ∧
+          ∀ K ⊆ U, IsCompact K → ∀ w ∈ logarithmicDomain s,
+            HasSummableMajorantOn K (fun n p =>
+              logarithmicSeriesTerm (activeWeight P S χ m) d (fun k j => c k j p) n w) := by
     obtain ⟨_, d, N, hc, v, φ, m, Q, hφ, hN, hQ, hclear⟩ :=
       P.exists_chamberFaceClearedMonodromyAmplitude S hδ hn hA (hne χ) ⟨f χ, hf χ⟩ hs
     let ev (q : (Params → ℂ) × (S → ℂ)) :=
       holomorphicContinuationEvaluation φ ((faceSplit).symm q)
     have hform := hasLogarithmicParameterExponentialPolynomialForm_of_clearedAmplitude
       hc hN v (ev := ev) hQ hclear
-    obtain ⟨c, hc', h⟩ := hform.exists_absoluteSeries (P.isOpen_chamberFaceParameterDomain S a δ)
-    refine ⟨m, d, c, hc', fun p hp w hw hz => ?_⟩
+    obtain ⟨c, hc', h, hmaj⟩ := hform.exists_normalSeries (P.isOpen_chamberFaceParameterDomain S a δ)
+    refine ⟨m, d, c, hc', (fun p hp w hw hz => ?_), hmaj⟩
     have hval : ev (p, w) v = (f χ).val.2 ⟨_, hz⟩ := by
       change holomorphicContinuationEvaluation φ ((faceSplit).symm (p, w)) v = _
       rw [holomorphicContinuationEvaluation_apply φ hz, hφ]
@@ -97,11 +118,19 @@ theorem hasChamberFaceLogarithmicSeries_of_continuation (hδ : 0 < δ)
         (fun i => Complex.log (χ.val i) / (2 * Real.pi * Complex.I) - (m : ℂ)) := rfl
     rw [hweight]
     simpa only [hval] using h p hp w hw
-  choose m d c hc hcs using hblock
-  refine ⟨f.support, m, d, c, ?_, hc, fun p hp w hw => ?_⟩
+  choose m d c hc hcs hmaj using hblock
+  refine ⟨f.support, m, d, c, ?_, hc, (fun p hp w hw => ?_), ?_⟩
   · intro χ i
     exact periodJointBlock_eigenvalue_ne_zero T χ
       (P.chamberFaceBasicPeriod_injective S hδ A i) (hne χ)
+  swap
+  ·
+    intro K hK w hw
+    choose b hb hbound using fun χ => hmaj χ K hK.1 hK.2 w hw
+    refine ⟨fun j => ‖b j.1 j.2‖, ?_, fun j p hp =>
+      (hbound j.1 j.2 p hp).trans (Real.le_norm_self _)⟩
+    exact (summable_prod_of_nonneg fun _ => norm_nonneg _).2
+      ⟨fun χ => (hb χ).norm, (hasSum_fintype _).summable⟩
   let z := (faceSplit).symm (p, w)
   have hz : z ∈ V := by
     rw [P.mem_chamberFaceGermTube_iff_logarithmicSplit S hδ, (faceSplit).apply_symm_apply]
@@ -126,5 +155,18 @@ theorem hasChamberFaceLogarithmicSeries_of_continuation (hδ : 0 < δ)
   change HasSum term (ev F)
   rw [← heq]
   exact hsum
+
+set_option maxHeartbeats 800000 in
+/-- The continuation on a chamber face tube admits a series on every smaller
+active logarithmic domain, with coefficients holomorphic on the face parameter domain. -/
+theorem hasChamberFaceLogarithmicSeries_of_continuation (hδ : 0 < δ)
+    (ha : ∀ j ∈ S, a (Sum.inr j) < -P.chamberFaceDepth)
+    (hn : ∀ j ∉ S, a (Sum.inr j) ≤ 0)
+    (hA : ∀ i, ContinuousOn (A i) {z | ‖z‖ < 1}) (F : FaceSolutions)
+    {s : S → ℝ} (hs : ∀ i, s i < -P.chamberFaceDepth) :
+    P.HasChamberFaceLogarithmicSeries S F.val.2 s := by
+  obtain ⟨J, m, d, c, hχ, hc, hcs, _⟩ :=
+    P.hasChamberFaceLogarithmicSeriesOn_of_continuation S hδ ha hn hA F hs
+  exact ⟨J, m, d, c, hχ, hc, hcs⟩
 
 end Langlands.RealReductive.ParabolicPair

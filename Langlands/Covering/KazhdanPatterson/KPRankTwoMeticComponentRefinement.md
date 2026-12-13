@@ -1,0 +1,11 @@
+# Irreducible witnesses for rank-two metic local components
+
+`KPRankTwoMeticComponentRefinementStatement` derives a refinement of the local hypothesis in `KPGlobalLiftStatement` from cuspidal local genericity and the rank-two generic quotient theorem.
+
+Let $K$ be a number field with compact `AdeleQuotient K`, $S$ a cuspidal operator realization for $\mathrm{GL}_2$, and $v$ a finite place. Fix a bicontinuous ring isomorphism $e_v$ from `FiniteCompletion K v` to the completion for `HeightOneSpectrum.adicAbv K v`. If `IsKPMeticLocalComponent n S v ev` holds, there exists an **irreducible** representation on the latter model that is metic for $n$ and whose pullback under $e_v$ is a local component of $S$. This supplies one witness with all three properties. The initial metic witness itself may be reducible.
+
+## Proof of `kpRankTwoMeticComponentRefinement`
+
+1. Choose an irreducible admissible finite slice and a spectral presentation of it. Its actual local component $\pi$ at $v$ is irreducible and admissible. It embeds into the local restriction of $S$, and `localComponent_isotypicPart_eq_top` shows that its intertwiner images span that restriction. The cuspidal Whittaker coefficient supplies a nonzero equivariant functional. Its character is nontrivial and trivial on the local integers. The local character comparison gives genericity, transported from the canonical p-adic topology to the completion topology by their equality. This step uses no unitary central character assumption on $S$.
+2. The given metic witness $\tau$ has a nonzero intertwiner from its pullback into the local restriction. In `map_to_type` we view it as a map of group-algebra modules into the $\pi$-isotypic component, which is the entire restriction. Since $\pi$ is simple, this component is semisimple and isomorphic to a direct sum of copies of $\pi$. If all the coordinate maps from the pullback of $\tau$ vanished, the original intertwiner would vanish. Hence we have a nonzero intertwiner to $\pi$.
+3. Pull $\pi$ back along $e_v^{-1}$ and transport its genericity and the nonzero intertwiner. The two induced maps on general linear groups are inverse. Apply `kpRankTwoMeticQuotient` to obtain meticity on the specified model. Genericity gives irreducibility there, and pulling back again recovers $\pi$ with its local component property.

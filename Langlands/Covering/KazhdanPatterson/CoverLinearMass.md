@@ -1,0 +1,12 @@
+# Local masses and parabolic conjugators on the linear group
+
+`CoverInduced.linear_mass` specializes the orbital integral argument of `BaseChange.TwistedLocalDescent` to the degree-one cyclic algebra with identity automorphism. Write \(P=MU\) for the standard block parabolic, \(K=\mathrm{GL}_n(\mathcal O_F)\), and \(\pi:P\to M\) for the block projection. Normalize Haar measures on the group, parabolic and compact subgroup by giving mass one to their intersections with \(K\).
+
+`parabolic_normalization` identifies the given parabolic measure with `TwistedVanDijk.parabolicHaar` for suitably normalized measures on \(M,U\). The integral block subgroup is a finite product of compact open subgroups, and the integral unipotent subgroup is the intersection with a closed subgroup. In product coordinates, `leviEmbedding_mul_mem_integralGL_iff` makes the inverse image of \(P\cap K\) exactly the product of those two sets. The resulting equality of masses gives equality of Haar measures.
+
+For regular semisimple \(\gamma\), a Levi class system \(m_j\) and \(g_j^{-1}\gamma g_j=m_j\) in the ambient group, `exists_windows` gives open neighborhoods of the representatives. Characteristic polynomials of distinct blocks are coprime across each neighborhood. Block characteristic coefficients separate different neighborhoods and are invariant under conjugacy, so their Levi conjugacy saturations \(S_j\) are pairwise disjoint and open.
+
+Two properties use the same sets \(S_j\).
+
+* If \(p=k\gamma k^{-1}\in P\), `exists_levi_twistedConj_of_parabolic` puts \(\pi(p)\) in one of the saturations. The element \(kg_j\) conjugates the corresponding block diagonal representative to \(p\). Both Levi parts belong to \(S_j\), so `mem_parabolic_of_twistedConj` proves \(kg_j\in P\) by the coprimality property.
+* `exists_nhds_integral_twistedOrbitalKernel` gives a neighborhood of \(\gamma\) for each index. Regularity of each embedded representative gives the required nonvanishing discriminant. The cyclic norm of length one equals base change along the identity. Thus `twistedRelativeParabolicDiscriminant_eq_of_cyclicNorm` identifies the resulting weight with `relativeDiscriminantWeight B (m j)`. On the finite intersection of these neighborhoods, the integral over \(K\) of the orbital kernel restricted by \(\pi(p)\in S_j\), with the positive half-modulus factor, equals that weight times the integral of the test.

@@ -1,0 +1,7 @@
+# Elementary trace weights for unramified similitude groups
+
+`unramifiedSimilitudeElementaryTraceWeights` proves the ordinary trace formula in the form of `UnramifiedSimilitudeElementaryTraceWeights`. The source is J.-P. Labesse, *Fonctions élémentaires et lemme fondamental pour le changement de base stable*, Duke Math. J. 61 (1990), Proposition 7, pp. 524–525, using the elementary trace calculation of Proposition 4, pp. 522–523.
+
+The proof treats the base and upper models with the same residue cardinality $q$ of the base field. Characteristic zero makes two invertible over the base field and hence in the extension algebra. The degrees `baseEntryDegrees` and `upperEntryDegrees` of `PrincipalSeriesResidueDegrees` express the component residue cardinalities as powers of this $q$. Applying `exists_full_matrixRootData` and `exists_levi_matrixRootData` gives the required existence of root coordinates for each model and each standard Levi.
+
+For arbitrary such coordinates, `SimilitudeModel.elementaryTraceWeights_of_exists` from `SimilitudeElementaryTraceWeightsAssembly` gives the trace identities. Its Jacquet filtration argument selects the Weyl labels for a subquotient independently of the torus point. At each regular point the elementary trace calculation evaluates the trace on the Jacquet module, and the density times the common half-modulus gives the elementary factor $q^{\rho(\tau)}$. The proof applies this argument to both models after writing the nonzero matrix size as a successor.

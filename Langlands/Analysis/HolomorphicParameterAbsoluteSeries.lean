@@ -69,6 +69,65 @@ theorem hasLogarithmicParameterExponentialPolynomialForm_of_clearedAmplitude
 
 /-- Taylor expansion gives an absolutely summable logarithmic series with coefficients
 holomorphic in the parameters. -/
+theorem HasLogarithmicParameterExponentialPolynomialForm.exists_normalSeries
+    [FiniteDimensional ℂ X] [FiniteDimensional ℂ E]
+    {U : Set X} (hU : IsOpen U) {r : ι → ℝ} {μ : ι → ℂ} {d : ι → ℕ}
+    {F : X × (ι → ℂ) → E} (h : HasLogarithmicParameterExponentialPolynomialForm U r μ d F) :
+    ∃ c : (ι → ℕ) → (ι → ℕ) → X → E,
+      (∀ k n, DifferentiableOn ℂ (c k n) U) ∧
+        (∀ p ∈ U, ∀ w ∈ logarithmicDomain r,
+          HasSum (fun n => logarithmicSeriesTerm μ d (fun k j => c k j p) n w) (F (p, w)) ∧
+            Summable (fun n => ‖logarithmicSeriesTerm μ d (fun k j => c k j p) n w‖)) ∧
+        ∀ K ⊆ U, IsCompact K → ∀ w ∈ logarithmicDomain r,
+          HasSummableMajorantOn K (fun n p =>
+            logarithmicSeriesTerm μ d (fun k j => c k j p) n w) := by
+  obtain ⟨Q, hQ, hF⟩ := h
+  have hTaylor (k : ι → ℕ) :=
+    hasNormallyConvergentPolydiscTaylorSeries hU (fun i => Real.exp_pos (r i)) (hQ k)
+  choose c hc hcs hmaj using hTaylor
+  suffices h : ∀ w ∈ logarithmicDomain r,
+      (∀ p ∈ U, HasSum (fun n => logarithmicSeriesTerm μ d (fun k j => c k j p) n w) (F (p, w)) ∧
+       Summable (fun n => ‖logarithmicSeriesTerm μ d (fun k j => c k j p) n w‖)) ∧
+      ∀ K ⊆ U, IsCompact K → HasSummableMajorantOn K (fun n p =>
+        logarithmicSeriesTerm μ d (fun k j => c k j p) n w) by
+    exact ⟨c, hc, fun p hp w hw => (h w hw).1 p hp,
+      fun K hK hcompact w hw => (h w hw).2 K hK hcompact⟩
+  intro w hw
+  have hz (i : ι) : ‖coordinateExp w i‖ < Real.exp (r i) :=
+    (mapsTo_coordinateExp r hw i).2
+  let e := Complex.exp (∑ i, μ i * w i)
+  let b (k : ι → ℕ) := ∏ i, Ring.choose (logarithmicPeriodParameter w i) (k i)
+  let t (k n : ι → ℕ) (p : X) := e • b k • (∏ i, coordinateExp w i ^ n i) • c k n p
+  let s := Fintype.piFinset (fun i => Finset.range (d i))
+  have hweight (n : ι → ℕ) :
+      Complex.exp (∑ i, (μ i + (n i : ℂ)) * w i) =
+        e * ∏ i, coordinateExp w i ^ n i := by
+    simp only [e, add_mul, Finset.sum_add_distrib, Complex.exp_add, Complex.exp_sum,
+      coordinateExp, Complex.exp_nat_mul]
+  have hterm (n : ι → ℕ) (p : X) :
+      logarithmicSeriesTerm μ d (fun k j => c k j p) n w = ∑ k ∈ s, t k n p := by
+    simp only [logarithmicSeriesTerm, hweight, s, b, t, Finset.smul_sum, smul_smul, mul_assoc]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [mul_comm (∏ i, coordinateExp w i ^ n i)]
+  refine ⟨fun p hp => ?_, fun K hK hcompact => ?_⟩
+  · have hsum (k : ι → ℕ) : HasSum (fun n => t k n p) (e • b k • Q k (p, coordinateExp w)) :=
+      (((hcs k p hp (coordinateExp w) hz).1.const_smul (b k)).const_smul e)
+    have habs (k : ι → ℕ) : Summable fun n => ‖t k n p‖ := by
+      simpa only [t, norm_smul] using
+        (((hcs k p hp (coordinateExp w) hz).2.mul_left ‖b k‖).mul_left ‖e‖)
+    refine ⟨?_, ?_⟩
+    · rw [hF p hp w hw, Finset.smul_sum]
+      simp only [hterm]
+      exact hasSum_sum (s := s) (fun k _ => hsum k)
+    · simp only [hterm]
+      exact (summable_sum (s := s) fun k _ => habs k).of_nonneg_of_le
+        (fun _ => norm_nonneg _) (fun _ => norm_sum_le _ _)
+  · simp only [hterm]
+    exact HasSummableMajorantOn.sum s (u := t) fun k _ =>
+      ((hmaj k K hK hcompact _ hz).smul (b k)).smul e
+
+/-- Taylor expansion gives an absolutely summable logarithmic series with coefficients
+holomorphic in the parameters. -/
 theorem HasLogarithmicParameterExponentialPolynomialForm.exists_absoluteSeries
     [FiniteDimensional ℂ X] [FiniteDimensional ℂ E]
     {U : Set X} (hU : IsOpen U) {r : ι → ℝ} {μ : ι → ℂ} {d : ι → ℕ}
@@ -78,38 +137,7 @@ theorem HasLogarithmicParameterExponentialPolynomialForm.exists_absoluteSeries
         ∀ p ∈ U, ∀ w ∈ logarithmicDomain r,
           HasSum (fun n => logarithmicSeriesTerm μ d (fun k j => c k j p) n w) (F (p, w)) ∧
             Summable (fun n => ‖logarithmicSeriesTerm μ d (fun k j => c k j p) n w‖) := by
-  obtain ⟨Q, hQ, hF⟩ := h
-  have hTaylor (k : ι → ℕ) :=
-    hasHolomorphicParameterPolydiscTaylorSeries hU (fun i => Real.exp_pos (r i)) (hQ k)
-  choose c hc hcs using hTaylor
-  refine ⟨c, hc, fun p hp w hw => ?_⟩
-  have hz (i : ι) : ‖coordinateExp w i‖ < Real.exp (r i) :=
-    (mapsTo_coordinateExp r hw i).2
-  let e := Complex.exp (∑ i, μ i * w i)
-  let b (k : ι → ℕ) := ∏ i, Ring.choose (logarithmicPeriodParameter w i) (k i)
-  let t (k n : ι → ℕ) := e • b k • (∏ i, coordinateExp w i ^ n i) • c k n p
-  let s := Fintype.piFinset (fun i => Finset.range (d i))
-  have hweight (n : ι → ℕ) :
-      Complex.exp (∑ i, (μ i + (n i : ℂ)) * w i) =
-        e * ∏ i, coordinateExp w i ^ n i := by
-    simp only [e, add_mul, Finset.sum_add_distrib, Complex.exp_add, Complex.exp_sum,
-      coordinateExp, Complex.exp_nat_mul]
-  have hterm (n : ι → ℕ) :
-      logarithmicSeriesTerm μ d (fun k j => c k j p) n w = ∑ k ∈ s, t k n := by
-    simp only [logarithmicSeriesTerm, hweight, s, b, t, Finset.smul_sum, smul_smul, mul_assoc]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [mul_comm (∏ i, coordinateExp w i ^ n i)]
-  have hsum (k : ι → ℕ) : HasSum (t k) (e • b k • Q k (p, coordinateExp w)) :=
-    (((hcs k p hp (coordinateExp w) hz).1.const_smul (b k)).const_smul e)
-  have habs (k : ι → ℕ) : Summable fun n => ‖t k n‖ := by
-    simpa only [t, norm_smul] using
-      (((hcs k p hp (coordinateExp w) hz).2.mul_left ‖b k‖).mul_left ‖e‖)
-  refine ⟨?_, ?_⟩
-  · rw [hF p hp w hw, Finset.smul_sum]
-    simp only [hterm]
-    exact hasSum_sum (s := s) (fun k _ => hsum k)
-  · simp only [hterm]
-    exact (summable_sum (s := s) fun k _ => habs k).of_nonneg_of_le
-      (fun _ => norm_nonneg _) (fun _ => norm_sum_le _ _)
+  obtain ⟨c, hc, hcs, _⟩ := h.exists_normalSeries hU
+  exact ⟨c, hc, hcs⟩
 
 end Langlands.Analysis

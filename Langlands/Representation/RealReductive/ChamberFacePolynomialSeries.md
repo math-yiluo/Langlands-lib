@@ -17,3 +17,11 @@ the resulting support by nonnegative integer shifts.
 This exponent indexing prepares the coefficient comparison in the face
 expansion of Casselman and Miličić, *Asymptotic behavior of matrix coefficients
 of admissible representations*, Duke Math. J. 49 (1982), §6.
+
+`HasChamberFacePolynomialSeriesOn` retains the collection of parameter
+sets with summable majorants. For fixed active argument and functional,
+multiply the original bound by the operator norm and sum on the fibers
+of the active exponent map. These bounds are summable by regrouping the
+absolutely convergent real series. The triangle inequality gives the
+required estimate, uniformly on the same parameter set. Taking the
+empty collection recovers the version with pointwise summability.

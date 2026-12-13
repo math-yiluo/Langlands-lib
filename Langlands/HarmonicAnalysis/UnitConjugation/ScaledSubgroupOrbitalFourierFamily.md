@@ -1,0 +1,11 @@
+# Uniform Fourier expansions for scaled subgroup orbitals
+
+Fix a finite-dimensional semisimple algebra over a characteristic-zero nonarchimedean local field, an open finite-index subgroup of units containing the commutator subgroup, and Fourier data from a symmetric nondegenerate pairing. For a regular element $x$, take a compatible quotient measure on its orbit with convergent orbital integrals. `normalizedDilatedSubgroupOrbital` dilates the distribution on the subgroup orbit by $s$ and multiplies by `adjointEtaWeight F` at $sx$.
+
+`exists_scaled_subgroup_orbital_fourier_expansion` proves `ScaledSubgroupOrbitalFourierExpansion`. For nonzero scalars in a compact set and tests supported in a fixed compact set, the Fourier transforms of these normalized distributions are linear combinations of finitely many of the same transforms. The coefficients have a common bound, even if the scalar set accumulates at zero.
+
+The proof adapts `NormalizedFourierFamily` and `ScaledOrbitalFourierFamily` in three steps.
+
+* `exists_uniform_subgroup_fourier_expansion` applies subgroup Howe finiteness to the lattice tests for the annihilator of the compact test region. Fourier transforms of tests in this region are invariant under that annihilator. On the finite-dimensional span of the restricted distributions, choose a basis from the family and realize the coordinate functionals by evaluations on lattice tests. Pointwise boundedness on tests bounds all coordinates.
+* `dilateDistribution_mem_regularSubgroupOrbitals` uses equality of the centralizers of $x$ and $sx$. The quotient homeomorphism identifies the subgroup cells, so transporting the compatible measures commutes with restricting the quotient measure. The dilated distribution belongs to the subgroup-invariant space for the singleton $\{sx\}$. All these singletons lie in the compact scalar image of $x$.
+* For a test $f$, its pointwise norm viewed as complex-valued is again a test. The norm of the integral of $f$ on the cell is at most the integral of this norm on the whole orbit. Apply `normalizedCartanOrbitalBound` to the latter on the Cartan algebra of $x$ at $sx$. This gives the pointwise boundedness needed in the first step.

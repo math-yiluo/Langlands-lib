@@ -1,0 +1,9 @@
+# From regular subgroup orbitals to invariant distributions
+
+`regularSubgroupOrbitals F Γ D` consists of regular orbital distributions with representative in $D$, restricted to the orbit cell for $\Gamma$. Here $\Gamma$ is a subgroup of the units of a finite-dimensional algebra. `SubgroupOrbitalBoundsBelow F n` expresses the weighted Fourier estimate on these distributions for semisimple algebras of dimension less than $n$ and open finite-index subgroups containing the commutator subgroup.
+
+`subgroupInvariantFourierBoundFor` uses the estimate on one algebra, with fixed subgroup and Fourier data. It deduces the same estimate, including local integrability, for the Fourier transform of any subgroup-invariant distribution supported in the closure of the conjugates of a compact set. The weight is `adjointEtaWeight F`, the square root of the normalized absolute value of the adjoint invariant.
+
+The proof combines the lattice argument of `SubgroupFourierRegularityReduction` with the weighted gluing argument of `FourierBoundReduction`. On each compact open additive coset, Fourier transforms of tests supported there are invariant under the annihilator of a compact open lattice containing the coset. For tests invariant under this annihilator, `exists_mem_span_regularSubgroupOrbitals_eq` gives a finite linear combination of regular subgroup orbitals agreeing with the given distribution. Indeed a clopen invariant conjugation domain allows cutoff, subgroup Howe finiteness makes the restricted span finite dimensional, and subgroup regular orbital density annihilates its preannihilator after cutoff. This yields membership by duality.
+
+`hasWeightedDensity_of_span` transports the bound to the linear combination by addition and scalar multiplication of the densities. Finally `exists_boundedDensity_of_cosets` glues these representatives. Every compact set meets only finitely many of the open cosets, giving the asserted bound.

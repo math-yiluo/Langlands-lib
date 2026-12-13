@@ -1,0 +1,5 @@
+# Comparison in a finite-dimensional family
+
+`eq_normalizedLimits_of_finiteFamily` compares the normalized values of a meromorphic expression on a varying vector and on its value at a fixed parameter. The hypothesis on the varying vector is pointwise complex differentiability with values in a finite-dimensional space of functions. The expressions must agree on a nonempty open set with the respective evaluations of the same family of linear forms. For fixed vectors the linear forms must have scalar meromorphic continuations with normalized limits.
+
+Choose a finite basis. By `InductionStages.exists_eval_sum`, its coordinate functionals are finite linear combinations of evaluations, so the coordinates of the varying vector are entire. Multiply each coordinate by the continuation of the corresponding basis value and add. The meromorphic identity theorem identifies this sum on the common dense open domain. Its normalized limit is the sum of the specialized coordinates times the normalized limits of the basis values. The same computation for the constant vector gives the identical sum. This argument uses linearity only on the initial open set.

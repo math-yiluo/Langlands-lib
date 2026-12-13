@@ -21,3 +21,15 @@ a polydisc, the scalar Cauchy coefficients are holomorphic in the
 parameters. The same finite basis sum gives holomorphic vector
 coefficients and an absolutely summable Taylor expansion at every
 point of the product.
+
+`HasSummableMajorantOn` expresses domination of the term norms by a
+single summable real family. It is preserved by fixed complex multiples
+and finite sums. For `HasNormallyConvergentPolydiscTaylorSeries`, fix
+one point of the polydisc and a compact parameter set. Choose a torus
+with radii strictly between the coordinate moduli and the disc radii.
+Continuity gives a common bound on the product of the parameter set and
+the torus. Independence of the Cauchy radii allows the coefficient
+estimate on this torus, giving a product of geometric series as majorant.
+For vector values sum the coordinate bounds weighted by the norms of the
+basis vectors. The estimate is uniform in the parameter for each fixed
+polydisc point.

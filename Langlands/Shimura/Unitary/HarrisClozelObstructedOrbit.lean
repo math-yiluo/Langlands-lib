@@ -57,23 +57,42 @@ def HasObstructedRealFactor (x : AG) : Prop :=
     ComplexPlaceTwistedData σ μG (e (atPlace F Gd (.inl v) x)) ∧
     ∀ u : σ.unitary, ¬ IsConj (σ.twistedNorm (e (atPlace F Gd (.inl v) x))) u.val
 
+/-- A designated real factor with a regular twisted norm and compatible measure data
+at which the local twisted orbital integral vanishes for every trace normalization. -/
+def HasVanishingRealFactor (x : AG) : Prop :=
+  ∃ (v : NumberField.InfinitePlace F) (e : PlaceGroupPoints F Gd (.inl v) ≃ₜ* ComplexGroup n)
+    (σ : AlgebraInvolution ℝ (MatrixAlgebra n)) (μG : Measure (ComplexGroup n))
+    (_ : μG.IsHaarMeasure),
+    (.inl v : Place F) ∈ S ∧ IsDivisionPlaceChart D v e σ ∧
+    ComplexPlaceTwistedData σ μG (e (atPlace F Gd (.inl v) x)) ∧
+    let a := e (atPlace F Gd (.inl v) x)
+    ∀ (c : ℝ) (O : OrbitMeasures μG (twistedCentralizer σ.inverseUnits a)
+      (fun z => (z : MatrixAlgebra n)) (twistedCentralizerLie σ a) c),
+      twistedOrbitalIntegral σ.inverseUnits a O.quotient (fLocal (.inl v) ∘ e.symm) = 0
+
+/-- The vanishing clause of association applies at an obstructed real factor. -/
+theorem HasObstructedRealFactor.vanishing {x : AG} (ho : HasObstructedRealFactor D S fLocal x) :
+    HasVanishingRealFactor D S fLocal x := by
+  obtain ⟨v, e, σ, μG, hμ, _, _, hi, he, hA, hd, hn⟩ := ho
+  exact ⟨v, e, σ, μG, hμ, hi, he, hd, hA.2.2.2 _ hd.1 hn⟩
+
 include hf in
-/-- The vanishing clause of real association annihilates the full adelic orbital integral. -/
-theorem twistedOrbitalIntegral_eq_zero_of_obstructedRealFactor (x : AG)
-    (ho : HasObstructedRealFactor D S fLocal x)
+/-- A zero real factor annihilates the adelic orbital integral. -/
+theorem twistedOrbitalIntegral_eq_zero_of_vanishingRealFactor (x : AG)
+    (ho : HasVanishingRealFactor D S fLocal x)
     (μG : Measure AG) [μG.IsHaarMeasure] [μG.IsMulRightInvariant]
     (μC : Measure (twistedCentralizer θ x)) [μC.IsHaarMeasure] [μC.IsMulRightInvariant]
     (ν : Measure (LeftQuotient (twistedCentralizer θ x)))
     (hν : IsCompatible (twistedCentralizer θ x) μG μC ν) :
     twistedOrbitalIntegral θ x ν φ = 0 := by
   classical
-  obtain ⟨v, e, σ, μG₁, _, ηH, f, hi, he, hA, ⟨hr, μC₁, _, _, ν₁, c, hν₁, hd⟩, hn⟩ := ho
+  obtain ⟨v, e, σ, μG₁, _, hi, he, ⟨_, μC₁, _, _, ν₁, c, hν₁, hd⟩, hzero⟩ := ho
   let a := e (atPlace F Gd (.inl v) x)
   let O : OrbitMeasures μG₁ (twistedCentralizer σ.inverseUnits a)
       (fun z => (z : MatrixAlgebra n)) (twistedCentralizerLie σ a) c :=
     { centralizer := μC₁, haar := ‹μC₁.IsHaarMeasure›, rightInvariant := ‹μC₁.IsMulRightInvariant›,
       quotient := ν₁, compatible := hν₁, density := hd }
-  have hz := hA.2.2.2 a hr hn c O
+  have hz := hzero c O
   let d := divisionRealMatrixPlaceProduct v e
   let θ₁ := matrixTwistHom σ
   let θ₂ := divisionRealComplementInvolution D v
@@ -118,6 +137,48 @@ theorem twistedOrbitalIntegral_eq_zero_of_obstructedRealFactor (x : AG)
   rw [hφ, hprod ψ g, hz', zero_mul]
 
 include hf in
+/-- The vanishing clause of real association annihilates the full adelic orbital integral. -/
+theorem twistedOrbitalIntegral_eq_zero_of_obstructedRealFactor (x : AG)
+    (ho : HasObstructedRealFactor D S fLocal x)
+    (μG : Measure AG) [μG.IsHaarMeasure] [μG.IsMulRightInvariant]
+    (μC : Measure (twistedCentralizer θ x)) [μC.IsHaarMeasure] [μC.IsMulRightInvariant]
+    (ν : Measure (LeftQuotient (twistedCentralizer θ x)))
+    (hν : IsCompatible (twistedCentralizer θ x) μG μC ν) :
+    twistedOrbitalIntegral θ x ν φ = 0 := by
+  exact twistedOrbitalIntegral_eq_zero_of_vanishingRealFactor D S fLocal U φ hf x
+    (HasObstructedRealFactor.vanishing D S fLocal ho) μG μC ν hν
+
+include hf in
+/-- On a closed twisted orbit vanishing descends to the canonical norm-one average. -/
+theorem divisionNormOneFibreOrbitalIntegral_eq_zero_of_vanishingRealFactor
+    (δ : Aˣ) [Fact (Langlands.JacquetLanglands.IsRegular F A (D.involution.twistedNorm δ))]
+    (hG : IsConnectedReductive Gd)
+    (μF : Measure (divisionNormOneFibreCentralizer D δ)) [μF.IsHaarMeasure] [μF.Regular]
+    [μF.IsMulRightInvariant] (νF : Measure (LeftQuotient (divisionNormOneFibreCentralizer D δ)))
+    (hνF : IsCompatible (divisionNormOneFibreCentralizer D δ) (Measure.haar : Measure Nd) μF νF)
+    (x : Nd) (hclosed : IsClosed (TwistedOrbit (divisionAdelicInvolutionContinuous D) x.val))
+    (hx : (s).twistedNorm (coord x.val) = (s).twistedNorm (baseChangeUnit (Adeles E) δ))
+    (ho : HasVanishingRealFactor D S fLocal x.val) :
+    divisionNormOneFibreOrbitalIntegral D δ νF (canonicalNormOneTest F Gd hG φ) x hx = 0 := by
+  have hdiv : D.IsDivision := fun _ hz => isUnit_iff_ne_zero.mpr hz
+  have : (Measure.haar : Measure AG).IsMulRightInvariant := adelicHaarUnimodularity.2 F Gd hG
+  have hC := divisionNormOne_twistedCentralizer_eq_fibreCentralizer D δ x hx
+  have : (transportOrbitSubgroupMeasure hC μF).IsHaarMeasure :=
+    transportOrbitSubgroupMeasure_isHaarMeasure hC μF
+  have : (transportOrbitSubgroupMeasure hC μF).IsMulRightInvariant :=
+    transportOrbitSubgroupMeasure_isMulRightInvariant hC μF
+  obtain ⟨μC, _, _, _, νG, hνG, hE⟩ := exists_divisionFibreAdelicMeasures D δ hdiv hG μF x hx
+  have : IsFiniteMeasureOnCompacts νG := hνG.regular.toIsFiniteMeasureOnCompacts
+  have hint := integrable_divisionTwistedOrbitFunction_of_isClosed D x.val
+    hclosed νG φ
+  have hνN := isCompatible_transportOrbitMeasures hC (Measure.haar : Measure Nd) μF νF hνF
+  have h1 := twistedOrbitalIntegral_eq_divisionCanonicalNormOne D hdiv hG x φ μC νG hνG
+    (transportOrbitSubgroupMeasure hC μF) hE _ hνN hint
+  rw [twistedOrbitalIntegral_eq_zero_of_vanishingRealFactor D S fLocal U φ hf x.val ho
+    Measure.haar μC νG hνG] at h1
+  exact (smul_eq_zero.mp h1.symm).resolve_left (by positivity)
+
+include hf in
 /-- At rational points the adelic vanishing descends to the canonical norm-one average. -/
 theorem divisionNormOneFibreOrbitalIntegral_eq_zero_of_obstructedRealFactor
     (δ : Aˣ) [Fact (Langlands.JacquetLanglands.IsRegular F A (D.involution.twistedNorm δ))]
@@ -130,21 +191,8 @@ theorem divisionNormOneFibreOrbitalIntegral_eq_zero_of_obstructedRealFactor
     (ho : HasObstructedRealFactor D S fLocal x.val) :
     divisionNormOneFibreOrbitalIntegral D δ νF (canonicalNormOneTest F Gd hG φ) x hx = 0 := by
   have hdiv : D.IsDivision := fun _ hz => isUnit_iff_ne_zero.mpr hz
-  have : (Measure.haar : Measure AG).IsMulRightInvariant := adelicHaarUnimodularity.2 F Gd hG
-  have hC := divisionNormOne_twistedCentralizer_eq_fibreCentralizer D δ x hx
-  have : (transportOrbitSubgroupMeasure hC μF).IsHaarMeasure :=
-    transportOrbitSubgroupMeasure_isHaarMeasure hC μF
-  have : (transportOrbitSubgroupMeasure hC μF).IsMulRightInvariant :=
-    transportOrbitSubgroupMeasure_isMulRightInvariant hC μF
-  obtain ⟨μC, _, _, _, νG, hνG, hE⟩ := exists_divisionFibreAdelicMeasures D δ hdiv hG μF x hx
-  have : IsFiniteMeasureOnCompacts νG := hνG.regular.toIsFiniteMeasureOnCompacts
-  have hint := integrable_divisionTwistedOrbitFunction_of_isClosed D x.val
-    (isClosed_divisionTwistedOrbit_of_rational D hdiv hG hxr) νG φ
-  have hνN := isCompatible_transportOrbitMeasures hC (Measure.haar : Measure Nd) μF νF hνF
-  have h1 := twistedOrbitalIntegral_eq_divisionCanonicalNormOne D hdiv hG x φ μC νG hνG
-    (transportOrbitSubgroupMeasure hC μF) hE _ hνN hint
-  rw [twistedOrbitalIntegral_eq_zero_of_obstructedRealFactor D S fLocal U φ hf x.val ho
-    Measure.haar μC νG hνG] at h1
-  exact (smul_eq_zero.mp h1.symm).resolve_left (by positivity)
+  exact divisionNormOneFibreOrbitalIntegral_eq_zero_of_vanishingRealFactor D S fLocal U φ hf
+    δ hG μF νF hνF x (isClosed_divisionTwistedOrbit_of_rational D hdiv hG hxr) hx
+    (HasObstructedRealFactor.vanishing D S fLocal ho)
 
 end Langlands.Shimura.HarrisClozel

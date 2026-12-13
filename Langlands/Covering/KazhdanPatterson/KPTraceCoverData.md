@@ -1,0 +1,9 @@
+# Extending prescribed local characters to an adelic cover
+
+`KPTraceCoverData` collects the Steinberg kernel characters, centrality proofs, torus quotient injectivity, level splittings, local topologies and faithful coefficient character used for the adelic cover in `KPTraceComparisonStatement`. The twist parameter is arbitrary. The fields give the adelic cocycle data `datum` and rational splitting `rationalLift`.
+
+`kpTraceCoverDataExistence` proves `KPTraceCoverDataExistenceStatement`. Suppose a number field contains a primitive $n$-th root of unity for $n>0$, and $r\ge 2$. At one finite place prescribe a Steinberg kernel character satisfying the defect law for the Weil convention, and a faithful complex character of the local roots of unity. Then both are obtained at that place from some `KPTraceCoverData`.
+
+First extend the kernel character using `kpFinitePlaceKernelGlobalization`. The Milnor kernel theorem supplies centrality locally and injectivity of the torus quotient projection globally. Starting with an integral local splitting at the chosen place, `kpNumberFieldCoverTopology` gives the level splittings and topologies with open levels almost everywhere and locally homeomorphic projections. Pull back the faithful coefficient character by the completion isomorphism on the roots of unity.
+
+At every finite place `exists_twistedSplitting` obtains a local splitting in determinant-twisted coordinates by pulling back the splitting for the adelic topology. For *any* such local splitting, `isHomeomorph_twisted` proves that comparison from the adelic factor to these coordinates is a homeomorphism. The proof uses `exists_kpFinitePlaceLocalSplitData_isHomeomorph` in the original coordinates and automatic bicontinuity of the change of coordinates by `continuous_cover_equiv_of_projection`.

@@ -1,0 +1,7 @@
+# Translation on smooth Cartan numerators
+
+`cartanRadialTranslation` acts on smooth sections on an open subset of a real vector space. A complex linear identification of its complexification with a Cartan subalgebra gives an exponential for each weight. The operator first multiplies by the sum of those exponentials with the given coefficients. It then applies the constant coefficient operator with symbol $1-(1-p^n)^n$.
+
+`cartanRadialTranslation_roundTrip` takes $n$ equal to the Weyl group order. Suppose a section satisfies the invariant eigenvalue equations for a parameter $\Lambda_0$. Translate by the negatives of the given weights to a regular orbit at $\Lambda_1$, then by the original weights back to the first orbit. The two symbols must take the indicated orbit characteristic values on the corresponding finite lists of shifts. Assume a unique indexed weight translates each regular orbit point to the first orbit, landing at the corresponding translate of $\Lambda_0$, and the two coefficients there multiply to one. The composite acts on the section by the stabilizer order of $\Lambda_0$.
+
+This is a specialization of `cartanPrimaryTranslation_roundTrip`. The exponential multiplication rule transports the annihilating powers to the shifted parameter, and opposite exponentials cancel. The evaluation formula for `cartanSliceWeylAction` supplies the inverse Weyl action on parameters. The argument permits singular parameters and requires no expansion into pure exponentials.
