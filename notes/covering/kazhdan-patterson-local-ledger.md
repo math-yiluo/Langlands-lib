@@ -642,8 +642,12 @@ The nonvanishing conclusion of the criteria gives a witness in
 \(F_\omega\). The rank-one conclusion
 extends the hypothesis at finite \(v\) with \(|n|_v=1\) to every
 finite place. For continuation and residue data on the full smooth
-space, [`kpThetaWhittakerCriteria_of_kFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerCriteriaKFiniteStatement.md)
-deduces `KPThetaWhittakerCriteriaStatement` by restriction to \(F_\omega\).
+space, [`kpThetaWhittakerCriteria`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerCriteriaProof.md)
+proves `KPThetaWhittakerCriteriaStatement` by applying
+[`kpThetaWhittakerCriteria_of_kFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerCriteriaKFiniteStatement.md)
+to `kpThetaWhittakerCriteriaKFinite`. The data restrict to \(F_\omega\),
+so the same section witnesses nonvanishing in the larger space. The
+rank-one assertion concerns only local representations at finite places.
 
 ### Whittaker coefficients of the Eisenstein series
 
@@ -673,11 +677,13 @@ first and third assertions). It applies
 `kpEisensteinUniformHolomorphyKFinite_of_holomorphy` to
 `kpEisensteinHolomorphyKFiniteStatement_holds`, then uses
 `kpEisensteinWhittakerContinuationKFiniteStatement_of_uniform`.
-The implication
+For Corollary II.2.4,
+[`kpFiniteWhittakerContinuationKFinite`](../../Langlands/Covering/KazhdanPatterson/KPFiniteWhittakerContinuationKFiniteProof.md)
+proves `KPFiniteWhittakerContinuationKFiniteStatement` by applying
 [`kpFiniteWhittakerContinuationKFinite_of_eisensteinWhittakerContinuationKFinite`](../../Langlands/Covering/KazhdanPatterson/KPFiniteWhittakerContinuationKFiniteFromGlobal.md)
-applied to this theorem yields
-`KPFiniteWhittakerContinuationKFiniteStatement` (Corollary II.2.4).
-Both use \(F_\omega\) for the chamber identity, meromorphy and residue
+to `kpEisensteinWhittakerContinuationKFinite`. The reduction separates the
+complex Jacquet factors from the global Whittaker coefficient.
+Both results use \(F_\omega\) for the chamber identity, meromorphy and residue
 limit. For the finite coefficient over a totally imaginary number field,
 `IsKPComplexKFiniteFlatFamily` requires each member of the local flat
 family to be finite under right translation by \(U(r)\).
