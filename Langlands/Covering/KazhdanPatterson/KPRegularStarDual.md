@@ -1,0 +1,7 @@
+# The dual of star pullback on regular tests
+
+`kpStarPullbackLinear` regards the weighted coefficient sum defining `kpStarPullback` as a linear map on all complex functions. For a distribution $\Theta$ on the linear group, extend the functional algebraically from Schwartz–Bruhat functions to all functions, compose with this map, and restrict to covering Schwartz–Bruhat functions. The result is `kpRegularStarDual`. Its value on any test whose pullback is Schwartz–Bruhat is independent of the extension by `kpRegularStarDual_apply`. No independence on the other tests is asserted.
+
+This construction permits comparison of distributions through their local values without first extending a regular character identity to singular elements. Reindexing the coefficient sum by left multiplication proves `kpStarPullbackLinear_translate` and hence `kpRegularStarDual_translate` with multiplier $\epsilon(a)$. `kpLocalValue_mul_left` passes any such translation law to local values by translating the test back and using left invariance of the measure, as in the scalar character translation argument in `Langlands.BaseChange.EllipticCharacterCentralProduct`.
+
+In characteristic zero, over a regular semisimple nonpower the root index set in `kpRegularPowerBranches` is empty. The resulting neighborhood has empty inverse image under the power map. Every test supported over that neighborhood therefore has zero pullback. This proves `kpRegularStarDual_nonpower` for any scalar multiple of the dual.

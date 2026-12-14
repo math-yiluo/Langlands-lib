@@ -1,0 +1,7 @@
+# Matching real factors positive at a chosen point
+
+`exists_similitudePositiveRealMatch` takes tensor tests and compatible real charts at their levels. It replaces the real components so that they match, leaves all finite components unchanged and makes the lower real component satisfy `SimilitudePositiveRealFactor` at a given point. This supplies real tests for the outside factors in the isolation argument of Clozel (1990), p. 295.
+
+Choose a continuous scalar function with compact support, values in $[0,1]$ and value one at both the identity and the scalar coordinate of the point. Its self-convolution is nonnegative, and at that coordinate the integrand is positive at the identity. Continuity and full support of Haar measure give a strictly positive integral.
+
+The cyclic product on scalar coordinates is an open surjective homomorphism. Use `exists_haarTestPushforward` to lift the chosen function to the upper scalar group. The pushforward identity persists after self-convolution by `integral_selfConvolution_pushforward`. The trivial one-dimensional representation in each compact factor gives the sector `SimilitudeArchimedeanSector.trivial`, whose compact projector is constantly one. Combining the scalar convolutions with these projectors gives chart tensors. The real norm integral formula `integral_chartTensor_norm` proves matching, and the chart tensor convolution identity gives the convolution presentations required by `withArchSelfConvolution`.

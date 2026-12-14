@@ -1,0 +1,5 @@
+# Orbital integrals of functions on centralizer quotients
+
+`kpTraceOrbitProduct` treats a topological group identified with a finite product of groups and a complementary group. It assumes compatible measures on the full group and each finite factor, with commutative centralizers in the finite factors. A single measure on the complementary centralizer quotient then works for every integrand that factors on representatives. In particular two products with the same complementary function have the same last integral.
+
+This is a consequence of `TraceFormula.piOrbitalProductConclusion_holds` and `TraceFormula.twistedOrbitalIntegral_product_of_prescribedHaar` with identity twists. Coordinatewise commutativity turns right invariance of the finite product centralizer measure into left invariance. To apply the two formulas to quotient functions, `kpTraceOrbitExtension` extends them by zero along the injective orbit map. Evaluation at a conjugate recovers the original quotient function. The equalities use the Bochner integral convention of the two product formulas and make no separate integrability assertion.

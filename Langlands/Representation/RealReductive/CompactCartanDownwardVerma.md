@@ -1,0 +1,7 @@
+# Downward translation by the dual finite factor
+
+`HasDownwardVermaSplitting` asserts a central splitting of the lowest Verma module $M(λ)$ from $M(λ+μ)\otimes F^*$, at the central character of $λ$. Here $M(λ)$ has generating weight $λ+ρ$ and $F^*$ is `GKModule.finiteDual`.
+
+`hasDownwardVermaSplitting` proves this for an imaginary dominant $λ$ and a finite factor $F$ cyclic on a full highest vector of weight $μ$. As in `CompactCartanUpwardVerma`, take a Cartan weight basis of $F$ containing the generating vector. The dual basis has the opposite weights. Its element dual to the generator has maximal grade for the opposite chamber, by the upper bound on the weights of $F$. Positive root operators for that chamber therefore kill it.
+
+For an original basis weight $γ$, the corresponding tensor character is the character of $λ+μ-γ$. The weight difference $μ-γ$ is a sum of positive roots. If the character agrees with that of $λ$, comparing the trace Casimir forces this sum to come from an empty list. The one-dimensional highest weight space then determines the basis index. The tensor of the two generating vectors in the opposite chamber has the weight of the generator of $M(λ)$. Simplicity and the scalar central action on this module allow `hasCentralLieSplitting_of_highest_tensor` to give the asserted splitting. This is an internal application of the tensor filtration and the compact Cartan Casimir comparison.

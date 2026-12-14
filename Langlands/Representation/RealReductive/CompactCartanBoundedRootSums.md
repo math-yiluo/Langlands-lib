@@ -1,0 +1,7 @@
+# Bounded displacements of minimal compact weights
+
+`boundedRootSums` consists of sums of lists of roots in $Δ$ whose imaginary evaluation at $X₀$ is at most $H$. It includes the empty sum when $H\ge 0$. The following internal lemmas control the compact spectrum as the parameter moves along a strictly dominant integral ray.
+
+* `finite_boundedRootSums` assumes a compact Cartan, a positive system and strict positivity at $X₀$. The roots have a uniform positive lower bound $ε$ on their heights, with any $ε>0$ allowed for the empty system. Choose $n$ such that $H<nε$ and induct on $n$. Each nonempty sum is the sum of its first root and a tail of height at most $H-ε$.
+* `exists_minimalCompactWeight_of_bound` assumes all occurring compact highest weights are positive root shifts from $b$ and some occur within height $H$ of $b$. Minimize over the finite set of such displacements. Every other occurring weight has greater height, so the resulting weight is minimal in the full spectrum.
+* `eventually_dominant_boundedRootSums` assumes $λ-ρ$ and $δ$ analytically integral and $δ$ strictly dominant. For all sufficiently large natural $n$, each bounded displacement $β$ gives a compact dominant integral weight $b(λ+nδ)+β$, where $b$ denotes `compactCartanLowestKTypeWeight`. The pairing with every positive root grows with positive slope for fixed $β$. Finiteness of the two sets of roots and displacements makes the threshold uniform. Integrality follows by addition from that of the roots, the two doubled half sums, $λ-ρ$ and $δ$.

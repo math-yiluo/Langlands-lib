@@ -1,0 +1,11 @@
+# Transfer of irreducibility for matching metic products
+
+`kpMeticProductIrreducibilityReduction` assumes the metaplectic correspondence, segment-head correspondence and the cuspidal lift exponent and twisting formula. It proves `KPMeticProductIrreducibilityStatement` under these assumptions.
+
+For each ordinary block choose a segment and a model of its head by the essentially square-integrable classification. The ordinary product is irreducible by transport along the given equivalence. In `unlinked_ordinary`, identify the entire size function of the block shape with the degrees of the segments. The block equivalences now induce an equivalence with the normalized product of the chosen heads. Hence `irreducibleSegmentHeadProductUnlinked` rules out linkage of every pair of ordinary segments.
+
+For each factor use `kpMeticSegmentRealization` with that same ordinary model. This step uses weak linear lift uniqueness, essential square-integrability of covered heads and the two-cuspidal product theorem. A weakly linked pair of covered segments would force linkage of the corresponding ordinary expansions by `isLinked_expand_of_weaklyLinked`, contradicting the preceding paragraph.
+
+In `covered_cosocle`, identify the block sizes with the degrees of the covered segments. Each matching head is then equal to the original genuine factor. The given tensor product, together with the inverse of the inducing isomorphism, exhibits the original product as a cosocle product in this ordering. `kpUnlinkedProductIrreducibility` proves its irreducibility.
+
+Two corollaries retain only `KPMetaplecticCorrespondenceStatement` as a hypothesis. For `kpMeticProductIrreducibility_of_correspondence`, use Jacquet tensor transfer and the ordinary segment theorem to obtain the maximal Jacquet formula. The formula gives the cuspidal exponent and twisting result via `kpCuspidalLiftExponentReduction`. Together with linear lift uniqueness these results supply the segment-head correspondence by `kpSegmentHeadCorrespondence_of_inputs`. Apply the product reduction above. Finally `kpIrreducibleMeticLocalComponentLift_of_correspondence` combines this product result and `kpInducedProductLift` in `kpIrreducibleMeticLocalComponentLiftReduction`.

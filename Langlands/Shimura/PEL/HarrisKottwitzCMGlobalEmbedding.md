@@ -1,0 +1,7 @@
+# The rational regular similitude of a CM Frobenius field
+
+Let $T/K$ be a CM Frobenius field of degree $n$ with Weil generator $\pi$ and rational multiplier $q$. Let $A$ be the degree $n$ central simple algebra of the unitary datum. `CMGlobalEmbedding` records a $K$-algebra embedding $i:T\to A$ carrying complex conjugation to the given involution.
+
+`CMFrobeniusField.globalEmbedding` derives such an embedding from the Harris signature charts, an unramified chart at $p$ and compatible embeddings at the finite places away from $p$. At every infinite place of $E$ the proof uses `infiniteEmbedding`. At each finite place it tests membership of $p$ in the prime below it in $\mathbf Q$. Membership identifies the prime below with the rational prime place at $p$, where `unramifiedEmbedding` applies. The other primes use the supplied embeddings. Both involutions restrict to the same nontrivial automorphism of $K/E$, and the dimension equality follows from the degrees. These are the inputs to `numberFieldUnitaryEmbedding`.
+
+`CMGlobalEmbedding.point` is the pair $(i(\pi),q)$. Its similitude relation follows by applying $i$ to $\pi\bar\pi=q$. The reduced characteristic polynomial annihilates $i(\pi)$, hence is divisible by the minimal polynomial of $\pi$. Both are monic of degree $n$ since $\pi$ generates $T$, giving `polynomial`. Separability in characteristic zero gives `regular`. This construction supplies the rational element for comparing regular Frobenius classes.

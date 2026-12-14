@@ -1,0 +1,9 @@
+# The auxiliary spectrum with the source adjoined
+
+In the two-place comparison of Flicker–Kazhdan, *Metaplectic correspondence* (1986), §§18, 20 and 28, one must evaluate the auxiliary tests on the source as well as on the competing representations. This module gives a local construction for that purpose in a fixed unitary central character. It assumes the source lift and makes no global trace assertion.
+
+For an index type $I$, `kpWithSourceSpace` and `kpWithSource` extend a family of representation spaces and actions to `Option I`. The index `none` gives the specified source and `some i` retains the given action at $i$. The construction works for $I$ empty and does not identify repeated isomorphic representations.
+
+`KPTraceCoverData.IsAuxiliaryModelFamily` requires that the covered and ordinary families extended in this way be related by character lifts with the prescribed central restriction. It also requires `HasKPFixedCentreTypeEquivalence`. Thus the ordinary representations are irreducible discrete series with one central character, and two of them are equivalent exactly when their covered models are equivalent.
+
+`KPTraceCoverData.exists_auxiliaryModelFamily` applies at either auxiliary place to any family with the component property from `KPFixedCentreComponents`. At that place the disjunction requiring a lift is true, and the ordinary condition specializes to essential square integrability. Choose the ordinary witnesses and combine each lift with the covered component's scalar action. The source supplies these two properties separately at `none`. Restriction of the unitary adelic character is unitary, so `hasKPFixedCentreTypeEquivalence_of_lifts` applies to the whole extended family. Its trace matrix therefore includes the source row and column in the same normalization as the spectral rows and columns.

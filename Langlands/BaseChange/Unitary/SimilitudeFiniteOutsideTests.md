@@ -1,0 +1,7 @@
+# Isolating tensor tests from finite components
+
+`SimilitudeFiniteOutsideTests D g` records two tensor levels with their measures and finite local functions. The levels contain the unit data off a finite set containing the three distinguished places. At the stabilizing place the two local measures are Haar in the specified normalization. At every other place the tests meet the local matching conditions, including the prescribed-place exception. Away from the prescribed and stabilizing places the ordinary stable sum at the rational element is nonzero for every choice of representatives.
+
+This is a derived step in the isolation argument of Clozel, Duke Math. J. 61 (1990), p. 295. The finite functions need no specified level of invariance at the retained places. `exists_outside` shrinks both levels at those places to fix the functions, using periodicity to keep the upper level invariant under the generator. It chooses real charts for the resulting levels and applies `exists_similitudePositiveRealMatch` at the infinite component of the rational element. The closed immersion of the scalar torus allows the positivity criterion to give a nonzero real factor. All finite functions and local measures are unchanged.
+
+`exists_isolating` assumes in addition an ordinary trace representative and an adelic norm lift. The lift supplies the local norm condition at the stabilizing place. Applying `SimilitudeOutsideTests.exists_isolating` replaces the tests there and preserves the two functions at the distinct prescribed place and all local measures.

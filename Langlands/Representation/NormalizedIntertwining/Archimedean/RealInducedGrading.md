@@ -1,0 +1,7 @@
+# The two-block grading in real induction
+
+`RealInducedGradingStatement` gives a sufficient condition for the second of two normalized real inductions on the same two-block shape to be a Harish-Chandra subquotient of the first tensored with a finite-dimensional pair module $F$. It implements the first-block center argument in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 630, in the proof of (12).
+
+The input is a linear injection $i$ from the second Levi coefficient to the first tensored with $F$. It must intertwine the compact Levi action and the normalized actions of diagonal blocks, and have image in degree zero for $D$, the action on the tensor factor of the matrix equal to the identity on the first block and zero elsewhere. Construction of $i$ and projection to the desired infinitesimal character are separate steps.
+
+`realInducedGrading` uses the relation $x-i(y)\in\sum_{n\geq 1}\ker(D-n)$. Independence of eigenspaces and injectivity give uniqueness of $y$. For an upper block matrix, its diagonal part commutes with the first projector, and the commutator of the projector with the strict upper part is that strict upper part. Thus the diagonal action preserves degrees and the remaining action raises degree by one. The latter sends even the section into the positive space. The evaluated parabolic derivative splits into those two actions by `realInducedEvaluationDerivative`, so the relation meets the hypotheses of `realInducedTensorGraph`.

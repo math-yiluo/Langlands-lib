@@ -1,0 +1,5 @@
+# Orbital products after splitting off an abelian group
+
+Let $G$ have two product decompositions, as $A\times Y$ with $A$ abelian and as a finite product times $J$. Suppose $\gamma$ corresponds to $(1,\delta)$ under the first decomposition. Then $A$ lies in its centralizer. `kpTraceFullOrbit` transports a function on the centralizer quotient of $\delta$ in $Y$ to the corresponding quotient in $G$. On representatives it discards the $A$ coordinate.
+
+`kpTraceSplitOrbit` derives the product integration formula on $Y$ when this transported function factors in the second coordinates. The proof takes Haar measure on $A$ and uses `TraceFormula.isCompatible_fullFactor` to transport the compatible system on $Y$. Both the group and centralizer measures upstairs are pushforwards of Haar products. `kpTraceOrbitProduct` then supplies the complementary measure, independently of the function. The final change of variables uses the quotient homeomorphism. The use of both decompositions allows the local factors to be read on a full adelic group even when the integration takes place on a norm-one subgroup.

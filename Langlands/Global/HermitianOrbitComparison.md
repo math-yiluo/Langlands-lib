@@ -1,0 +1,9 @@
+# The Hermitian mass comparison on a test orbit
+
+`masses_eq_of_hermitianOrbit` gives $m(a)=c$ and $m(0)=c$ for a simple rational algebra with involution of the second kind and an invertible symmetric coefficient $a$. It uses the lattice, Haar measure and polar trace Fourier transform of `HermitianFramePoisson`. The index of the phase series is the set of symmetric rational units.
+
+The hypotheses include the support and box mass conditions on the finite level measures, nonnegative multiplicities, a positive constant multiplicity with temperate growth, and two geometric identities. The punctured theta measure for the split action must equal the weighted sum of level measures. Integration with constant multiplicity on the test orbit must agree with the phase integral series multiplied by the mass of the parameter space. Each orbit test is continuous on the adelic triples. The family has local lattice box bounds and satisfies the specified cover, dilation, Fourier and rational modulation laws.
+
+The action `splitFrameAction` is formed from a real continuous linear automorphism and a finite continuous additive automorphism. Preservation of the two Hermitian values implies preservation of the polar character by expanding the value on a sum. The Fourier generator law gives continuity and lattice box bounds for the transform of every orbit test, since its scalar factor has norm one. The orbit at dilation one and zero modulation contains a box test taking value one at zero. Thus `measurePreserving_splitFrameEquiv` supplies Haar preservation for almost every parameter.
+
+Finally `hasSum_framePoisson_isometry` and `quadraticPhaseSeries_of_box` supply both Fourier identities of `masses_eq_of_thetaReduction`. Applying that theorem gives the two asserted equalities. The criterion leaves construction of the geometric measures and of the orbit with its reduction cover as hypotheses.

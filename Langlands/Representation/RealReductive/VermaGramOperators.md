@@ -1,0 +1,5 @@
+# Gram entries from adjoint operators
+
+`wordOp E v` is the product of the raising operators in list order. In `GramOperators` the vector $x$ has norm square one for a Hermitian form linear in the first variable. Each $F_i$ is adjoint to $E_i$ and kills $x$. These data vary over a topological space with a specified filter. The matching commutator $[F_i,E_i]$ acts on each raising word applied to $x$ by a continuous scalar whose real limit has sign $\varepsilon_i$. For distinct indices the commutator is a continuous scalar tending to zero times a raising or lowering operator.
+
+This is an internal criterion for the deformation of a lowest weight form. `GramOperators.recursion` uses the pairings of words and the pairings with one lowering operator inserted on the left. Hermitian symmetry transfers an operator on the right to its adjoint on the left. Expanding $F_i E_j$ as $E_j F_i + [F_i,E_j]$ under the prefix gives both commutator recursions by linearity. `GramOperators.entry` then applies `GramRecursion.entry`. Each pairing is continuous, with zero limit for different multisets of indices and real limit of the product sign for equal multisets.
