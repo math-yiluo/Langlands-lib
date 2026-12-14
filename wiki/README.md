@@ -13,6 +13,8 @@ results are its Lean declarations.
 
 - [The centre and the meticity witness in the global metaplectic correspondence](../notes/covering/kp-global-lift.md) — Compares the finite-place forms of Flicker–Kazhdan §28, the conditional twisting obstruction and the trace hypotheses needed for uniqueness.
 
+- [From the discrete metaplectic correspondence to segment heads, tempered representations and cuspidal lifts](../notes/covering/kp-correspondence-reductions.md) — Identifies the premises of the three deductions and explains how generic quotients supply an irreducible metic witness in Mezo's setting.
+
 - [Rosenlicht tensor units: sources and a possible finite-dimensional route](../notes/group-schemes/rosenlicht-tensor-units-routes.md) — Primary product-unit proofs, a proposed bounded-inverse-pair argument, verified projective and Nullstellensatz APIs, and the remaining formalization obligations.
 
 - [JPSS core over all local fields: module audit](../notes/local-factors/jpss-field-audit.md) — Pinned import closures, the nonparametric argument and topology inventory, parametric directory counts and a reproducible source scan for the three shared JPSS proofs.

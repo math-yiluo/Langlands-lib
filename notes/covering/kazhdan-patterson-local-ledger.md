@@ -504,13 +504,30 @@ any Eisenstein residue \(\theta\), each \(f\in F_\omega\) satisfies
 The reverse implication is what lets a map defined using \(\theta f\)
 descend to the image of the long operator.
 
-* `kpExceptionalResidueLocalFactorizationKFinite_of_inputs` takes this
-  kernel comparison and the continuation statement proved by
-  `kpEisensteinContinuationKFinite` to deduce local factorization.
-* `kpExceptionalResidueNonvanishingKFiniteReduction` takes the same two
-  hypotheses and the long-operator nonvanishing statement proved by
-  `kpExceptionalLongIntertwinerNonvanishingKFinite` to deduce
-  nonvanishing of the residue on \(F_\omega\).
+* [`kpExceptionalResidueLocalFactorizationKFiniteStatement_holds`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueLocalFactorizationKFiniteProof.md)
+  combines this comparison with `kpEisensteinContinuationKFinite`.
+  Fix a finite place and a local long intertwiner \(I\) as in
+  `KPExceptionalResidueLocalFactorizationKFiniteStatement`. The ranges
+  of equivariant maps \(T\) from the local principal series into
+  \(F_\omega\) satisfying \(Ix=0\Rightarrow\theta(Tx)=0\) span
+  \(F_\omega\). By linearity
+  (`IsKPExceptionalResidue.map_add_smul_kFinite`), each
+  \(\theta\circ T\) therefore factors through the image of \(I\).
+* [`kpExceptionalResidueNonvanishingKFinite`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueNonvanishingProof.md)
+  also uses `kpExceptionalLongIntertwinerNonvanishingKFinite`.
+  A section with \(\widetilde I f\ne0\) has \(\theta f\ne0\) by the
+  kernel comparison. In the same module,
+  `kpExceptionalResidueNonvanishingStatement` proves the smooth
+  assertion by restricting the given family and residue to \(F_\omega\).
+
+For the full smooth section space,
+[`kpExceptionalResidueLocalFactorizationViaAverages`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueLocalFactorizationViaAverages.md)
+deduces `KPExceptionalResidueLocalFactorizationStatement` from
+`KPExceptionalGlobalKernelKFiniteStatement`. Averaging at infinity
+allows one to test the vanishing of \(\theta(Tx)\) for fixed
+\(x\in\ker I\) using compact-finite sections. Both smooth conclusions
+assume the chamber formula, meromorphy and the residue limit on the
+full space.
 
 For Theorem II.2.1, p. 118,
 [`kpThetaFiniteComponent_of_kFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteComponentOfKFinite.md)
@@ -546,6 +563,16 @@ Corrections (1985), a consequence of the theorem without the relations
 | --- | --- |
 | Kazhdan–Patterson Theorem II.2.2, p. 120 (PDF p. 87), with \(e\), \(\lambda_{\mathbb A}\) and \(S\) on p. 118 (PDF p. 85), \(\tilde G_{\mathbb A}(S)\), \(\tilde H_{\mathbb A}(S)\), \(\tilde H_{*,\mathbb A}(S)\), \(c_S\), the relations \((*)\) and \(U^0(\omega)\) on p. 119 (PDF p. 86), \(\mathcal F_*(\omega_*)\), \(\omega_*\) and the map \(f_*\mapsto f_0\) on pp. 108–109 (PDF pp. 75–76), \(\lambda_\eta\) on p. 74. Kazhdan–Patterson, Corrections to: Metaplectic forms, Publ. Math. IHÉS 62 (1985), p. 419, DOI 10.1007/BF02698809: the factor \(T(S)\) and the corrected formula. | In `KPThetaWhittakerStatement`: `borelWhittakerCoefficient U ψ φ` iterates the averages `blockWhittakerAverage` along the radicals of shapes \((r-k,k)\), \(k=0,\dots,r-1\), twisted by \(\bar\psi\) of the simple root entry `blockSimpleRootEntry`, giving \(\int_{N(K)\backslash N(\mathbb A_K)}\varphi(n)\bar\psi(\sum_i n_{i,i+1})\,dn\) for the Haar probability measure; `kpPlaceSetWhittakerIntegral U μ ψ G f η` is the Bochner integral of \(f(\eta\,\sigma(P_{w_0})^{-1}\tilde n(Y))\bar\psi(\sum_i Y_{i,i+1})\) over the coordinates \(Y\) of \(N(\mathbb A_K)\) with \(\tilde n(Y)\in G\), for the product of copies of \(\mu\); `kpPlaceSetCover D S` is \(\tilde G_{\mathbb A}(S)\) (lifted level outside \(S\)); `kpAdelicLocalProduct D H` is the restricted product of local subgroups, with `IsKPLocalMaximalAbelianFamily` (maximal commutative in the torus preimages `kpLocalTorusPreimage`, containing the integral torus lift at almost all places); `kpWhittakerCorrection r S` is \(T(S)=\prod_{v\in S,\,v\nmid\infty}\prod_{k<r}\sum_{j\le k}q_v^{-j}\); `kpRationalPowerCenterTorus` is \(H^*_{n,k}Z^*_k\); `IsKPStarCharacter` (continuous, \(=\omega\) on \(\tilde H_{n,\mathbb A}\tilde Z_{\mathbb A}\), trivial on \(\sigma\) of rational diagonal matrices). `KPThetaWhittakerProperties` takes the data of `KPExceptionalResidueProperties` (exceptional \(\omega\), root characters, completed L-functions, `Eis`, `U`, a residue `θ`), a family `H` as above whose restricted product contains `kpPowerCenterPreimage D c` and lies in `borelPreimage`, a quasicharacter `ω'` with `IsKPStarCharacter`, and a continuous nontrivial \(\psi\) trivial on \(K\); it asserts a function `C` with \(C(h\eta)=(\omega'(h)\delta_B^{1/2}(h))^{-1}C(\eta)\) (\(h\in\tilde H_{*,\mathbb A}\), \(\eta\in\tilde H_{\mathbb A}\)) such that for \(f_0\in\mathcal F_0(\omega)\) and \(f\in\) `borelInducedFunctions` for `ω'` with \(f_0(g)=\sum'_t f(\sigma(t)g)\) over the rational torus modulo `kpRationalPowerCenterTorus` and \(f\) a pure tensor (\(f(\)`D.coverMap x`\()=\prod^f_v F_v(x_v)\) for all restricted families \(x\), with \(F_v=1\) on `D.liftedLevel v` for almost all \(v\)), \(T(S)^{-1}\sum^{f}_{\eta\in\tilde H_{*,\mathbb A}(S)\backslash\tilde H_{\mathbb A}(S)}C(\eta)\Lambda_S(\eta,f)\) tends along finite sets \(S\) to `borelWhittakerCoefficient` of `θ f₀` at \(1\). `KPThetaWhittakerStatement` asserts this for `WeilHilbertSymbol.kpNumberFieldAdelicCocycleData` with its rational lift, every injective \(\varepsilon\), every \(\mu\) with `IsCovolumeOneAdeleHaar μ`, under `CompactSpace (AdeleQuotient K)`. The relations \((*)\) defining \(U^0(\omega)\) are not asserted (\(C\) lies only in \(U(\omega)\)), so this is a consequence of Theorem II.2.2, not the theorem; constants from the lift of \(w_0\) and from the archimedean L-factors (\(\pi^{r_2 r(r-1)/2}\)) are absorbed in `C`. Number fields only. |
 | Kazhdan–Patterson Theorem II.2.5, p. 122 (PDF p. 89), and its proof, pp. 122–127 (PDF pp. 89–94), with the reformulation of (a) as the non-vanishing of the \(e\)-th Fourier coefficient on p. 125 (PDF p. 92); the function \(c\), the space \(U^0(\omega)\) and the remark after Theorem II.2.2 on pp. 119–120 (PDF pp. 86–87); \(V_0(\omega_v)\) and \(\mathrm{Wh}_v\) with Theorem II.2.1, p. 118 (PDF p. 85). | In `KPThetaWhittakerCriteriaStatement`: `KPFinitePlaceWhittakerRankSatisfies … ω v p` says that at a finite place \(v\), for every realization of \(V_0(\omega_v)\) with the data of `KPThetaFiniteComponentProperties` (local splitting data whose topology makes `WeilHilbertSymbol.kpFinitePlaceCoverEquiv` a homeomorphism, a `KPPrincipalSeriesCharacter` with coefficient character \(\varepsilon\circ\iota_v^{-1}\) and central character \(\omega\) through \(j_v\), a lift of \(w_0\) = `Fin.revPerm`, a Haar measure and an intertwiner with `HasKPIntertwiningIntegral`) and every `UnitaryAdditiveCharacter` \(\psi\) of \(K_v\), `Module.rank ℂ` of `kpWhittakerFunctionals` on `kpPrincipalSeriesIntertwinerImage` satisfies \(p\). `KPThetaWhittakerCriteriaProperties` takes the data of `KPExceptionalResidueProperties` (exceptional \(\omega\) with real exponent, root characters \(\chi_{ij}\), completed L-functions \(\Lambda_{ij}\), `Eis`, `U` and a residue `θ`) and asserts: (a) if the rank is positive at every finite \(v\) with `HeightOneSpectrum.adicAbv K v n = 1`, then for every continuous nontrivial \(\psi\) on \(\mathbb A_K\) trivial on \(K\) some \(f_0\in\mathcal F_0(\omega)\) has `borelWhittakerCoefficient` of `θ f₀` not identically zero; (b) if the rank is \(1\) at every finite \(v\) with \(|n|_v=1\), then it is \(1\) at every finite \(v\). `KPThetaWhittakerCriteriaStatement` asserts this for the cover `WeilHilbertSymbol.kpNumberFieldAdelicCocycleData` of \(\mathrm{GL}_{r+1}(\mathbb A_K)\) with its rational lift and every injective \(\varepsilon\), under `CompactSpace (AdeleQuotient K)`. The conclusion of (a) is the non-vanishing of the \(e\)-th Fourier coefficient proved on p. 125, which implies the printed \(c\ne0\) through Theorem II.2.2. The archimedean places are omitted from the hypotheses, which loses nothing (no archimedean place has \(|n|_v=1\) when \(n\ge2\); for \(n=1\) the hypotheses fail at every finite place for matrix size at least \(2\) and hold at every place for size \(1\)), and from the conclusion of (b). Number fields only. |
+
+For the compact-finite variant of Theorem II.2.5,
+[`kpThetaWhittakerCriteriaKFinite_of_inputs`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerCriteriaKFiniteReduction.md)
+deduces `KPThetaWhittakerCriteriaKFiniteStatement` from
+`KPThetaFiniteComponentKFiniteStatement`,
+`KPExceptionalResidueKFiniteStatement` and
+`KPThetaSemilocalWhittakerRankOneKFiniteStatement`. The nonvanishing
+conclusion gives a witness in \(F_\omega\). The rank-one conclusion
+extends the hypothesis at finite \(v\) with \(|n|_v=1\) to every
+finite place.
 
 ### Whittaker coefficients of the Eisenstein series
 
@@ -645,13 +672,14 @@ The statements of this section concern the Kazhdan–Patterson cover
 \(F\) of characteristic zero containing a primitive \(n\)-th root of
 unity. They are the local inputs of the simple trace formula of
 Flicker–Kazhdan. Li proves the first two, and derives the fourth, for
-finite central covers of connected reductive groups. Each module states
-its theorem and does not prove it.
+finite central covers of connected reductive groups. The four statement
+modules define the propositions below. Their proofs appear in separate
+modules.
 
 | Source locator | Library declarations and hypotheses |
 | --- | --- |
 | Li 2012, Théorème 4.3.2, printed pp. 820–821 (PDF pp. 35–36), and Corollaire 4.3.3, printed p. 821 (PDF p. 36). | `KPCharacterLocalIntegrabilityStatement`: the distribution character of an irreducible admissible representation of the cover is given by a locally integrable function; that function gives the character value at every element over a regular semisimple element of \(\mathrm{GL}_r(F)\), and its product with \(\lvert D\rvert^{1/2}\) is locally bounded. |
-| Li 2012, Théorème 5.8.10, printed p. 855 (PDF p. 70); Kazhdan 1986, Theorem 0, printed p. 2. | `IsGoodCoverElement` defines the good elements of a central extension. `KPKazhdanDensityStatement`: for an anti-genuine Schwartz–Bruhat function \(f\) on the cover, four conditions are equivalent: \(f\) is a combination of differences of functions and their conjugates; the orbital integrals of \(f\) at good regular semisimple elements vanish; the characters of the irreducible genuine representations vanish at \(f\); the characters of the irreducible genuine tempered representations vanish at \(f\). |
+| Li 2012, Théorème 5.8.10, printed p. 855 (PDF p. 70), and Kazhdan 1986, Theorem 0, printed p. 2 | [`kpKazhdanDensity`](../../Langlands/Covering/KazhdanPatterson/KPKazhdanDensityProof.md) proves `KPKazhdanDensityStatement` in positive rank over a nonarchimedean local field of characteristic zero, for either the Hilbert pairing or its inverse. An anti-genuine Schwartz–Bruhat function \(f\) on the cover lies in the complex span of anti-genuine conjugation differences exactly when its orbital integrals vanish at every good regular semisimple lift (`IsGoodCoverElement`) for all compatible quotient measures. Equivalently, every genuine irreducible admissible character vanishes at \(f\). It suffices to test the members of this family tempered modulo the centre. |
 | Flicker–Kazhdan 1986, formula (14.1), printed p. 73 (PDF p. 21), and its application in §15, printed pp. 73–74 (PDF pp. 21–22). | `KPWeylIntegrationFormulaStatement`: the integral over \(\tilde G\) of a product \(\chi f\) of a genuine conjugation-invariant function \(\chi\) and an anti-genuine function \(f\) is a sum, over the conjugacy classes of maximal tori \(T\) of \(\mathrm{GL}_r(F)\), of integrals over their preimages \(\tilde T\) in \(\tilde G\); only the good elements of \(\tilde T\) contribute. |
 | Flicker–Kazhdan 1986, §24, printed pp. 93–94 (PDF pp. 41–42), Proposition 25, printed p. 94 (PDF p. 42), and §25.1, printed p. 95 (PDF p. 43); Kazhdan 1986, Theorem K, printed p. 7; Li 2012, Remarque 5.8.11, printed p. 856 (PDF p. 71). | `KPEllipticOrthogonalityStatement`: for irreducible genuine square-integrable representations \(\rho\), \(\pi\) of the cover, the set of elliptic tori in a set of representatives is finite, the integrands \(\lvert D(t)\rvert\,\lvert W(T)\rvert^{-1}\,\Theta_\rho(t)\,\overline{\Theta_\pi(t)}\) on the good regular elements of \(\tilde T/\tilde Z\) exist and are integrable, and Flicker–Kazhdan's elliptic inner product \(\langle\chi_\rho,\chi_\pi\rangle\) is \(1\) if \(\rho\) and \(\pi\) are equivalent and \(0\) otherwise. |
 
