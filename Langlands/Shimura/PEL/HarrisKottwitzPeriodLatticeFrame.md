@@ -1,0 +1,7 @@
+# Isometric frames on the period lattice
+
+The prime-local PEL order generates `periodOrder` over the period integers. Its underlying module is the span of the given order, since that order contains one and is closed under products. It is also the extension of the completed order span. For the latter equality, `periodOrder_completed` uses that the embedding sends the base integers into the period integers.
+
+`periodReference_generator` gives a generator of the extended Harris lattice over this order. In the matrix charts of `completedOrderChart`, stability of the original lattice under the completed order allows `stableLatticeGenerator` from `RegularPadicLatticeIsometry` to express the lattice as a right translate of the product matrix order. Pulling back the translating unit gives a generator before extension. Right multiplication by its image carries the span of the extended order onto the extended lattice by linearity.
+
+For a second representation of the same dimension with a spanning lattice and a generator over `periodOrder`, `periodFrameOfGenerator` now applies `RegularLatticeFrame.ofGenerators`. Given any such equivariant frame and a nondegenerate alternating form for which the second lattice is self-dual and the action respects the PEL involution, `isometricPeriodFrame` produces an isometric frame. It pulls back the form, applies `referenceIsometry` to the two forms on the very same reference lattice with initial translating unit one, then precomposes by the resulting right multiplication. The generator on the second lattice is an input.

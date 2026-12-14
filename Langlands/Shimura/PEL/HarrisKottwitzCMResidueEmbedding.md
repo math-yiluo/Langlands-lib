@@ -1,0 +1,7 @@
+# Geometric residue embeddings of the center
+
+For a number field $K$ and $\theta:\mathbf C\to\overline{\mathbf Q}_p$, `cmIntegralEmbedding` restricts $\theta\circ i$ to $\mathcal O_K$ for each complex embedding $i$. The kernel of its reduction `cmResidueEmbedding` is precisely the prime associated to the label $i$ by `harrisPlace`. This is the criterion that an integer of the valued field is a nonunit exactly when its valuation is less than one.
+
+Suppose $K$ is unramified above $p$ in the sense of `KottwitzUnramified.IsUnramifiedAt`. If two reductions agree, both integral maps send the complement of the first kernel to units. The ramification index at that prime is one, so the localized extension is formally unramified over $\mathcal O_{\mathbf Q}$ and hence over $\mathbf Z$, since $\mathbf Z\to\mathcal O_{\mathbf Q}$ is surjective. Applying `unramifiedAt_separation` and passing to fractions proves `cmResidueEmbedding_injective`.
+
+Finally `span_cmResidueEmbedding` gives an interpolation criterion for the geometric decomposition of the center. In any field receiving the geometric residue field, the reduced embeddings are distinct multiplicative characters of the multiplicative monoid of $\mathcal O_K$. Their linear independence and Mathlib's `span_flip_eq_top_iff_linearIndependent` show that their simultaneous evaluations on integers span all scalar tuples indexed by the complex embeddings.

@@ -1,0 +1,7 @@
+# Spherical eigenfunctions on normalized two-block sections
+
+`IsSphericalHeckeEigenfunction` requires right invariance by the spherical subgroup and `HasSphericalHeckeEvaluation` for each function $g\mapsto b(xg)$. The Satake parameter is fixed as $x$ varies. The definition permits the zero function, so it applies to individual slices of sections. The lemma `standard` reads off the eigenvalue for each standard Hecke operator.
+
+These are local consequences of normalized parabolic induction and the spherical Hecke algebra. `determinant` multiplies the function by the unramified determinant character with parameter $z$. This character is trivial on the spherical subgroup. Moving its $g$ factor onto the test function in the integral and applying `IsSatakeCharacter.comp_determinantTwist` scales the eigenvalues by $z$.
+
+In `isSphericalHeckeEigenfunction_twoBlock` a right spherical function has parabolic restriction $\delta^{1/2}(L) C(L_0,L_1)$. Assume that each slice of $C$ in either argument is a spherical eigenfunction for the corresponding subtuple of an ambient tuple. Then the original function has the full tuple as Satake parameter. Indeed, write $x=qk$ by local Iwasawa decomposition. In parabolic coordinates, translating by $q$ yields two left translations of the slices of $C$ and a constant modulus factor. Thus `hasSphericalHeckeEvaluation_twoBlock` applies to the translated function. Left invariance of the Haar measure and of the test function under $k$ removes $k$ from the integral. Right spherical invariance removes it from the value at $x$.

@@ -1,0 +1,9 @@
+# Discriminant normalization of adjacent limit traces
+
+`RealCartanRootTriple.adjacentLimitWall_discriminant` computes the sum of two local regular trace densities of limits of discrete series, multiplied by the positive square root of the absolute Weyl discriminant. The limits have the same compact parameter and their positive systems differ by reversing one root. The group is connected and satisfies `IsConnectedRealPoints`. At a rank-one wall with compact logarithm $x$, the formula holds for all sufficiently small tangential coordinates $z$ and all positive normal coordinates.
+
+Write $d$ for the normal derivative of the symmetric compact denominator at $x$ for the first chamber, and $T$ for the compact tangent map. `compactWallPhase` is $i\lvert d\rvert/d$. The normalized trace sum is twice this phase times $(-1)^q$ times `compactWallJumpSum` at $x+Tz$, where $q$ is half the difference of the dimensions of the noncompact subspace and the Lie split component.
+
+The formula follows from `adjacentLimitWall_compact` by eliminating the split chamber data. To compare normal derivatives, `norm_wallDerivative_eq_of_discriminant` treats two smooth complex functions whose squared norms are the absolute values of a common smooth function $W$ at $(z,t^2)$ and $(z,-t^2)$. Vanishing on the wall allows smooth division of $W(z,s)$ by $s$ and of the two functions by $t$. After cancelling $t^2$ away from zero, continuity gives the same squared norm at zero for the two quotients. These values are the squared norms of the normal derivatives.
+
+`norm_splitWallDerivative_eq_symmetric` applies this comparison to the group discriminant on the two rays. Passing to the symmetric compact denominator multiplies the derivative by an exponential of modulus one. Finally, `splitWallDenominator_eq_phase` supplies the constant phase on the positive tube. Cancelling it replaces the split derivative by its norm, which the comparison identifies with $\lvert d\rvert$.

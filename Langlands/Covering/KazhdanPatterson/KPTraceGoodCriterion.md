@@ -16,7 +16,7 @@ these powers to the adic completions gives the hypothesis of
 `exists_pow_eq_of_eventually_pow`. The reverse inclusion is
 `kpTraceCentralScalars_le_rational`.
 
-For a matrix $g$ put $d=\det(g)^{2c+1}$. The function `kpTraceNormalize`
+For a matrix $g$ put $d=\det(g)^{2c+1}$. The function `kpTraceRationalNormalize`
 returns $d^{-1}g$. Under `KPGoodRegularSupportStatement`,
 `good_rational_iff_normalize_pow` gives the following reformulation of the
 good-class calculation of Flicker and Kazhdan, *Metaplectic correspondence*

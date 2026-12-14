@@ -1,0 +1,5 @@
+# Regular elementary functions as principal series tests
+
+For the regular elementary pairs in Labesse (1990), Proposition 9, pp. 526–528, the strictly decreasing base exponents force each block to be a singleton. The same holds for the upper blocks by scalar extension. The two standard Levi subgroups therefore equal the diagonal tori. At the hyperspecial levels the normalized Haar measures give the levels volume one. Replacing the Levi by the torus in the defining indicator functions identifies the ordinary and twisted elementary functions with their principal series tests whenever the supports are open.
+
+`PrincipalSeries.SameTorusCoset` expresses equality modulo the compact torus level. Multiplying the compact torus variable by the quotient of the two representatives identifies their saturated supports, so `testValues` agrees on these representatives for any test functional. This includes the case where the support fails the compact open condition and both values are defined to be zero.

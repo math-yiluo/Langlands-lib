@@ -22,7 +22,7 @@ $$
 for every pair of integrable adelic tests with the following properties. They
 factor over the rational places with the prescribed good levels outside $T$ and
 satisfy `IsMatchingAt` at each place of $T$. The division test also factors over
-$F$ and has regular twisted norm support in a finite division chart. Its real
+$F$ and has regular twisted norm support in a finite central simple algebra chart. Its real
 factors satisfy the association and distinguished elliptic conditions. The
 signature charts satisfy the rank or compact-place condition, and the group
 is quasi-split at the nonsplit finite places. All contributing unitary points

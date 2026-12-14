@@ -1,0 +1,9 @@
+# An integral CM model with its Frobenius action
+
+`CMTypeTrait θ Φ` retains an integral abelian scheme with action of the integers of a CM field $L$. Its base is a characteristic-zero discrete valuation ring with finite residue field of characteristic $p$, embedded in $\overline{\mathbb Q}_p$ with integral image. The relative dimension is the size of the type $\Phi$. After applying the embedding to coefficients, the characteristic polynomial of the Lie action of $x$ has roots $\theta(\sigma x)$ indexed with multiplicities by $\sigma\in\Phi$.
+
+`CM.nonempty_trait` follows the construction of `cmTypeIntegralModel` in `CMTypeIntegralModelProof`. It uses the finite model with prescribed polynomial, passes to good reduction, and compares characteristic polynomials over the extended fraction field. This retains the injection of the trait ring and the polynomial identity before taking Lie ranks.
+
+`CMTypeTrait.exists_frobenius` applies `fullDegreeFrobenius` to the special fibre. The resulting integer $\pi$ acts as the field Frobenius $F$. For residue field size $p^b$ it is a Weil number at all complex embeddings by the Frobenius minimal polynomial. As in `cmTypeReduction_of_model`, one applies `fieldFrobeniusLieRank` to a projector at each prime above $p$ and uses `CM.special_rank` with the retained polynomial identity. This gives the valuation formula with exponent equal to the number of selected embeddings above the prime.
+
+For an integer $x$ of Weil size $p^{a/2}$ at a specified embedding, assume the Weil number condition there and that the CM valuation formula implies the normalized valuation comparison with $x$ at every prime above $p$. Then `CMTypeTrait.exists_frobenius_power` applies `weilPowerComparison` to get $x^{bd}=\pi^{ad}$ for a positive $d$. In the given action on the special fibre, $x^{bd}$ therefore acts as $F^{ad}$.

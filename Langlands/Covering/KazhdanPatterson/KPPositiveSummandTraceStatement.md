@@ -1,0 +1,7 @@
+# Detecting trace class on an archimedean factor
+
+Work with a restricted product cover of adelic $\mathrm{GL}_r$ for $r>0$ over a number field, with finite coefficient group killed by $n$, locally homeomorphic local projections, and open lifted levels almost everywhere. Fix a rational lift of the diagonal embedding and a finite invariant measure on its quotient. In an irreducible closed summand $X$ of right translation let $H$ denote the action of the pure archimedean subgroup and $\pi$ the action of the restricted product through its finite part. Take any irreducible closed $H$-invariant subspace $W$.
+
+`KPPositiveSummandTraceStatement` gives joint continuity of $H$ and of its restriction $\tau$ to $W$, with $\tau$ unitary and topologically irreducible. Use any charts on the pure archimedean group with its adelic topology and any Borel measure finite on compact sets. For a smooth compactly supported test $t$, form $P=H(t)^*H(t)$ on $X$ and $Q=\tau(t)^*\tau(t)$ on $W$. Then $P$ commutes with $\pi$ and restricts to $Q$. If some nonzero bounded $Z$ on $X$ commutes with $H$ and $ZP$ is trace class, then $Q$ is trace class.
+
+The criterion supplies archimedean inputs for factoring a tested summand trace. It specializes the separating family in `KPPositiveOccurrenceTraceStatement` to the finite translates $Z\pi(b)$. Joint irreducibility forces these translates to separate vectors. There is no assumption that $Z$ acts nontrivially on $W$ itself.

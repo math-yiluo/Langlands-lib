@@ -1,0 +1,5 @@
+# Integral generators detected on a spanning family of operators
+
+Let an algebra over a field act on a vector space with a specified basis. Over a local domain inside that field, consider the lattice spanned by the basis and a subalgebra spanned as a module by a given family. If the operators from this family preserve the lattice, `stable_of_span` proves stability under the subalgebra by linearity. Restriction then gives `orderAction` on the lattice.
+
+`orderGenerator` assumes finite residue field and a local map to an algebraic extension of that residue field. Suppose the given integral matrices for the family have a vector whose orbit after scalar reduction spans the geometric vector space. In the restricted basis of the lattice, the action matrices agree with the given ones by injectivity of the coefficient inclusion and the basis coordinate formula. The geometric orbit under the whole subalgebra therefore spans as well. Applying `basisGenerator` from `HarrisKottwitzIntegralGenerator` yields a vector in the lattice whose orbit under the subalgebra equals the lattice, as a subset of the original vector space.

@@ -1,0 +1,9 @@
+# Rational intertwiners after projection
+
+`RationalTateIsomorphism T ℓ A C` consists of a rational homomorphism from $A$ to $C$ whose action on the rational Tate modules at $T$ and $\ell$ is bijective.
+
+Suppose a number field $M$ acts on $A,B,C$ and $q:B\to C$ is an equivariant rational homomorphism. Assume the source Tate space is finite dimensional and the scalar-extended Tate map from the rational Hom space of $A,B$ is injective. For one $a\in M$ assume its image contains every Tate intertwiner of the two actions of $a$. Given an $M$-equivariant Tate map from $A$ to $B$ which becomes invertible after composition with the action of $q$, `exists_intertwiner` produces an $M$-equivariant `RationalTateIsomorphism` from $A$ to $C$.
+
+Choose a primitive element $b$ of $M$. Since each field element is a polynomial in $b$, intertwining $b$ suffices for the range hypothesis and for equivariance. Use the equivalence `rationalTateIntertwinersEquivOfRange` to express the given map as a scalar extension of rational intertwiners for $b$. Postcompose the family by the Tate action of $q$ and apply `PadicTensor.exists_bijective` to specialize to a rational parameter preserving bijectivity. The rational morphism so obtained before projection intertwines every element of $M$ by polynomial evaluation on Tate modules and injectivity. Composing with $q$ preserves this property.
+
+Over an algebraically closed field with $\ell$ invertible, `toIso` gives an isomorphism in the rationalized category with the same forward map. Indeed, after clearing denominators the generalized inverse theorem `exists_comp_comp_eq_nsmul` supplies a reverse morphism up to a positive multiple. Rescaling produces $y$ with $xyx=x$ for the original rational morphism $x$. On Tate modules one can cancel the bijection on either side. Faithfulness at the identity test scheme gives both rational inverse identities.

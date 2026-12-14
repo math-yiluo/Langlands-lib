@@ -1,0 +1,5 @@
+# The two Frobenius operators in the virtual comparison
+
+`VirtualWitt.operators` specializes `Comparison` to the unramified field embedded in the rational Witt vectors by `unramified`. The inputs are a twisted entry, a virtual Dieudonné realization, an algebra action on the abelian scheme and a rational endomorphism. The period map and the action on the second space are their contravariant pullbacks.
+
+On the first space `phiLinear` bundles `virtualPhi` as a semilinear map. Coefficient change carries scalars through arithmetic Frobenius and fixes the left algebra action. Right multiplication by the inverse twisted entry commutes with this left action. To produce a preimage one multiplies on the right by the entry and undoes coefficient change. On the second space rational Verschiebung applied after division by the residue characteristic gives a Frobenius preimage. Functoriality supplies the commutation equations. Finally `pull_bijective` passes a rational automorphism through the rational tower functor and its realization as an isocrystal isomorphism.

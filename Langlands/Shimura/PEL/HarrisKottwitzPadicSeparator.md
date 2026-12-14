@@ -1,0 +1,5 @@
+# A central separator in the unramified reference lattice
+
+Let $K/E$ be the totally complex quadratic extension of a totally real number field in a unitary datum. Suppose $K$ is unramified at $p$ and a family of matrix charts is given over the completions at $p$. For a lattice stable under the full integral matrix order acting on the left, `padicSeparator` gives a central element in the right order whose difference from its conjugate under the given second-kind involution is an integral unit.
+
+The proof uses `hasFixedPlaceUnitDifference_of_isUnramifiedAt` and `exists_scalar_sub_involution_unit` to choose integral scalar families $t,s$ with $(t-\overline t)s=1$. The conjugate here permutes places and acts by the corresponding completion isomorphisms. `padicMatrixInvolution_scalars` identifies this action with the transported involution. Integral scalar matrices preserve the lattice on the left by hypothesis and on the right by centrality. Pulling back the families through the chart gives the separator and the inverse of its skew difference.

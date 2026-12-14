@@ -1,0 +1,7 @@
+# The descended representation on dual periods
+
+`PeriodPull` records a unital additive family of endomorphisms reversing multiplication and commuting with the semilinear Frobenius and the chosen period operator. These are the identities needed from contravariant rational realization. Precomposing a functional with such an endomorphism preserves the descended space by `comp_mem`. This second reversal of composition gives `PeriodPull.rational`, a representation by linear maps over the period field. `PeriodPull.representation` extends it by the tensor product universal property.
+
+Suppose the operator defining a `FixedForm` intertwines pullback with dual pullback through the rational involution. Then `PeriodPull.adjoint` gives the adjoint identity for the extended action. For a pure tensor the scalar comes out of the bilinear form on either side. The two remaining terms agree after embedding in the larger field and multiplying by the normalizing unit, by `FixedForm.eval` and the assumed intertwining. Additivity completes the proof.
+
+`periodIsometryOfGenerator` specializes this construction to the Harris setting. Given equal dimensions, a spanning lattice generated over the extended order by one vector, and a nondegenerate alternating form satisfying the adjoint and self-duality hypotheses, `periodFrameOfGenerator` and `isometricPeriodFrame` give coordinates. The formula at a tensor with first component one converts equivariance into the pullback identity of `PeriodIsometry`. The resulting frame identifies the reference lattice with the specified lattice.

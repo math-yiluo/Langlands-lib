@@ -48,11 +48,12 @@ local notation "H₀" => AdelicGroupPoints ℚ G₀
 open Langlands.Global.AdelicFunctoriality Langlands.Shimura.KottwitzLocal Langlands.HarmonicAnalysis
 open scoped PlaceFactor
 
+section General
 variable [FiniteDimensional E A] [IsCMField F] (q : Langlands.Global.FinitePlace ℚ) {m : ℕ}
   (σ : Fin m ≃ FinitePlacesAbove E q) (i : Fin m)
   (p : Langlands.Global.FinitePlace F) [hp : p.asIdeal.LiesOver (σ i).1.asIdeal]
   (hs : FiniteUnitary.IsSplitPlace E F (σ i).1)
-  {Δ : Type} [DivisionRing Δ] [Algebra (FiniteCompletion F p) Δ]
+  {Δ : Type} [Ring Δ] [IsSimpleRing Δ] [Algebra (FiniteCompletion F p) Δ]
   [FiniteDimensional (FiniteCompletion F p) Δ] [Algebra.IsCentral (FiniteCompletion F p) Δ]
   (t : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)
 
@@ -60,7 +61,7 @@ local notation "Kp" => FiniteCompletion F p
 local notation "chart" => (finiteAlgebraPlaceUnitEquiv F A p).trans
   (Units.mapEquiv t.toRingEquiv.toMulEquiv)
 
-/-- The projection of the unitary group at a rational prime onto the division group
+/-- The projection of the unitary group at a rational prime onto the unit group of the completion
 at a chosen place over a split factor. -/
 def splitUnitaryProjection : PlaceGroupPoints ℚ G₀ (.inr q) →* Δˣ where
   toFun x := chart ((splitUnitaryFactorEquiv D (σ i).1 p hs).symm
@@ -68,7 +69,7 @@ def splitUnitaryProjection : PlaceGroupPoints ℚ G₀ (.inr q) →* Δˣ where
   map_one' := by simp
   map_mul' x y := by simp
 
-omit [FiniteDimensional Kp Δ] [Algebra.IsCentral Kp Δ] in
+omit [IsSimpleRing Δ] [FiniteDimensional Kp Δ] [Algebra.IsCentral Kp Δ] in
 include hG₀ in
 /-- The projected principal point is the usual localization of the underlying division unit. -/
 theorem splitUnitaryProjection_principal (z : Γ₀) :
@@ -112,7 +113,7 @@ unitary point is regular. -/
 theorem isRegular_of_splitUnitarySupport {T : Finset (Place ℚ)} (hq : (.inr q : Place ℚ) ∈ T)
     (fT : ∀ j, PlaceGroupPoints ℚ G₀ j → ℂ) (U : ∀ j, Subgroup (PlaceGroupPoints ℚ G₀ j))
     (f : H₀ → ℂ) (hf : IsAdelicFactorization ℚ T fT U f)
-    (hr : ∀ y, fT (.inr q) y ≠ 0 → IsRegular Kp Δ (splitUnitaryProjection D q σ i p hs t y))
+    (hr : ∀ y, fT (.inr q) y ≠ 0 → IsRegularCompletionUnit Kp Δ (splitUnitaryProjection D q σ i p hs t y))
     (z : Γ₀) (hz : IsUnitaryContributingPoint D hG₀ f z) :
     IsRegular F A ((rationalNormOneEquiv D z).val : Aˣ) := by
   obtain ⟨x, hx⟩ := hz
@@ -128,6 +129,19 @@ theorem isRegular_of_splitUnitarySupport {T : Finset (Place ℚ)} (hq : (.inr q 
   simp only [c, inv_inv, mul_inv_cancel_left, mul_assoc, mul_inv_cancel, mul_one] at hc
   have hglobal := isRegular_of_isRegular_atPlace_rational p t _ hc
   rwa [MulEquiv.apply_symm_apply] at hglobal
+end General
+
+variable [FiniteDimensional E A] [IsCMField F] (q : Langlands.Global.FinitePlace ℚ) {m : ℕ}
+  (σ : Fin m ≃ FinitePlacesAbove E q) (i : Fin m)
+  (p : Langlands.Global.FinitePlace F) [hp : p.asIdeal.LiesOver (σ i).1.asIdeal]
+  (hs : FiniteUnitary.IsSplitPlace E F (σ i).1)
+  {Δ : Type} [DivisionRing Δ] [Algebra (FiniteCompletion F p) Δ]
+  [FiniteDimensional (FiniteCompletion F p) Δ] [Algebra.IsCentral (FiniteCompletion F p) Δ]
+  (t : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)
+
+local notation "Kp" => FiniteCompletion F p
+local notation "chart" => (finiteAlgebraPlaceUnitEquiv F A p).trans
+  (Units.mapEquiv t.toRingEquiv.toMulEquiv)
 
 variable [TopologicalSpace Δ] [IsTopologicalGroup Δˣ] [T2Space Δˣ] [LocallyCompactSpace Δˣ]
   [TotallyDisconnectedSpace Δˣ]

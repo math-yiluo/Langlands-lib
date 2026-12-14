@@ -1,0 +1,9 @@
+# Split regular support on a contracting ray
+
+This is a local geometric calculation for the extra regular place in the argument of Flicker–Kazhdan, *Metaplectic correspondence* (1986), §§19–20. We use the normalized double coset test of `KPFixedCentreContractingTest` and the singleton block ray of `KPFixedCentreCoverRay`.
+
+Let $J_d$ denote the principal congruence subgroup of depth $d>0$. For a block scalar with strictly increasing multiplicative valuations, `kpPrincipalRayFiltration` gives a strict Iwahori filtration by $J_{d+j}$. Indeed, each upper block ratio has valuation strictly below one, hence at most the valuation of a uniformizer by discreteness. Conjugation therefore moves the upper unipotent part one level deeper. Inverse conjugation does the same for the opposite part. The other filtration conditions follow from normality, principal level factorization and cofinality.
+
+For singleton blocks the untwisted case of the Levi saturation formula in `Jacquet.ContractingDoubleCoset` gives `kp_exists_diagonal_of_mem_principal_ray`. Every point of the principal double coset of a diagonal $a$ is conjugate by an element of $J_d$ to a diagonal $b$ with $a^{-1}b$ in $J_d$. The entries of this quotient have valuation one, so the ordered list of valuations is unchanged.
+
+Assume the covering degree $n$ is nonzero in the local field and the compact open subgroup of the cover projects into $J_d$. For every positive integer $k$, `kpContractingTest_diagonal` applies this result to the projection of each point where the test is nonzero. The diagonal defining the projected double coset is the ray scalar raised to $nk$, which still has strictly increasing valuations. Taking $d=1$, `kpContractingTest_regular` deduces regular semisimplicity of the projection from distinctness of the diagonal entries and conjugacy invariance.

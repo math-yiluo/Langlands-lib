@@ -1,0 +1,5 @@
+# Integral period bases over Witt vectors
+
+Let $W=W(k)$ for an algebraically closed field of characteristic $p$, and let `CrystalPeriod.sigma` be the $r$-fold Witt Frobenius $s$. For $r>0$, `CrystalPeriod.exists_basis` considers an $s$-semilinear map $f$ and a linear injection $g$ from a finite free $W$-module into a common $W$-module. If their ranges are equal, there is a basis $c$ of the source satisfying $f(c_i)=g(c_i)$ for all $i$.
+
+This is an integral form of the basis change needed to use an equality of Dieudonné lattice images as a period equation. The proof extends the matrix argument in `Langlands.Algebra.WittSemilinearGenerators` to the iterate $s$. Its reduction is the $p^r$ power map, so `langSurjective_lift_gl` applies. With families written as columns, start from a basis $b$ and express $f(b)=A g(b)$ and $g(b)=C f(b)$ by choosing preimages and expanding in $b$. Injectivity of $g$ gives $CA=1$, hence $C$ is invertible. Solve $s(Y)=YC$ in the general linear group. Then $c=Yb$ satisfies the required equation and spans by invertibility. The rank criterion gives the basis.

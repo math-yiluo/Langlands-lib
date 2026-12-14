@@ -1,0 +1,7 @@
+# Comparing a CM factor with field Frobenius
+
+`CMFrobeniusPowerFactor p r g` records $g^s=\pi t$ in a CM field $M$, with $s>0$, $\pi$ integral, $\pi\bar\pi=p^{rs}$ and $t$ a field unit whose inverse has a denominator prime to $p$. This isolates the arithmetic of the virtual generator needed for comparison with a finite model.
+
+Let $A$ be defined over a field of size $p^a$, and write $F$ for field Frobenius after base change. Suppose $M$ acts faithfully by rational endomorphisms after that base change, $z$ acts as $F^d$ with $d>0$, and $g^n$ acts as $c F^d$ with $c$ a prime-local endomorphism and $ad=rn$. Then `exists_power_eq` gives $m>0$ such that $\pi^{nm}$ acts as $F^{dsm}$.
+
+The argument adapts the character comparison of `FrobeniusCharacterPower` to a single field action. Its inverse character on the image gives $z\ne0$, integrality of $p^{ad}/z$, and the absolute value $p^{ad/2}$ at every complex embedding. Cancelling the action of $z$ identifies $c$ with the action of $g^n/z$, which is thus integral over the integers localized at $p$. The ratio $y=\pi^n/z^s=(g^n/z)^s t^{-n}$ is integral there too. Multiplication by $p^{ads}$ makes $y$ integral over $\mathbb Z$, so the coprime denominator argument gives integrality over $\mathbb Z$ itself. The norm calculation gives absolute value one at every embedding. Kronecker's theorem gives $y^m=1$ for some positive $m$, proving the claim.

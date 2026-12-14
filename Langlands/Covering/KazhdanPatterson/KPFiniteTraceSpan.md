@@ -1,0 +1,9 @@
+# Simultaneous regular replacement for characters of finite local span
+
+`kpLocalTraceSpan U χ` is the complex span of the restrictions of the distributions `χ i` to Schwartz–Bruhat tests supported in `U`. It records the part of the family visible on a prescribed set.
+
+`kpRegularInterpolation_of_finiteSpan` extends the finite-family interpolation argument of `KPRegularInterpolation`. Suppose the regular cutoffs of an anti-genuine test $f$ converge against each distribution and the local trace span on the support of $f$ is finite dimensional. There is a regular anti-genuine test supported in the same set with exactly the same evaluations as $f$ at every index.
+
+Indeed, put $S$ equal to the local trace span. Evaluation of a supported test on the family factors through the dual of $S$. Thus the joint image of the supported regular anti-genuine tests lies in a finite-dimensional subspace of the product of copies of $\mathbb C$. The image is itself a finite-dimensional subspace, hence closed for pointwise convergence. Each regular cutoff is supported in the prescribed set, so the vector of evaluations of $f$ belongs to this image.
+
+`kpFibre_hasSum_of_finiteSpan` applies this construction at each displayed finite place to the characters or zero distributions in `KPRegularFibre`. It assumes the sum identity for all regular anti-genuine tuples. For the given anti-genuine tuple, the finite-dimensionality condition at a place only concerns the indices on the chosen norm slice with nonzero weight, including the distinguished right-hand index if active. The cutoff convergence follows from `KPCharacterOrZero.tendsto`. Replacement preserves every term of the identity, so the regular identity gives the claimed unconditional sum. Finite dimensionality remains a hypothesis on the family.

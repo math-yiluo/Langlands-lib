@@ -1,0 +1,13 @@
+# Orbital identities for the Kazhdan–Patterson spherical transfer
+
+`kpHeckeIntegral` proves `Langlands.KazhdanPatterson.KPHeckeIntegralStatement`, the two assertions of Kazhdan and Patterson, *Towards a generalized Shimura correspondence* (1986), §5, Proposition 5.1 and Corollary 5.4, pp. 209–213. It uses the Steinberg cocycle with the determinant twist and the corrected `kpTwistedStarMap` of the statement. In both assertions the same regular right-invariant measure on the centralizer quotient is used for the two orbital integrals. Their Weyl factors are evaluated at the power on the covered side and at the original element on the ordinary side.
+
+## Split torus
+
+Fix a linear map with the prescribed values on the dominant spherical coset functions. The Steinberg defect identity and skew symmetry of the Hilbert pairing give the untwisted torus formula. The determinant twist then gives `torusPairing H c`. This calculation allows `kpSplitBasisConstantTerms` to compare the normalized constant terms for each matching pair of basis functions. Its proof recovers the coefficients from the permutation recursion for the spherical vectors and identifies the coefficients with radical integrals using the integral unipotent subgroup of volume one.
+
+For a diagonal element whose power is regular, the powered entries are distinct. Hence `kpTwistedStarMap_diagonalUnits` identifies the corrected lift with the section at the powered diagonal. The lift projects to that power and commutes with the lifts of the centralizer by `commute_kpTwistedStarMap_of_commute_projection`. The comparison therefore applies at the required lift. The covered basis elements exist by `kpSphericalHeckeTransfer`. Only this existence assertion is used from that theorem, so the argument applies to every linear map in the statement. Finally `kpHeckeIntegralIdentity_transfer_of_basisConstantTerms` extends the basis calculation by linearity and applies split orbital descent with the quotient measure normalization.
+
+## Unit elements
+
+Apply `kpUnitHeckeComposite` to the underlying homomorphism of the faithful coefficient character and its injectivity proof. Its coprimality assumption is exactly the one involving the least common multiple of the composite integers through the rank. The unit comparison uses integral Jordan decomposition, comparison on the centralizer of the powered torsion part and the prime block shift calculation. In even degree the coprimality hypothesis forces rank at most three, where the factor and shift signs are supplied by `kpSmallFactorStarSign`, `kpSmallPrimeShiftSign_two` and `kpSmallPrimeShiftSign_three`. This yields the identity for every element with regular semisimple power, without a split torus hypothesis.

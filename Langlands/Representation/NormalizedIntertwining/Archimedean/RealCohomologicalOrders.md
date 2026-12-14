@@ -1,0 +1,7 @@
+# Comparing the two cohomological realizations of a real product
+
+`RealCohomologicalOrdersStatement` gives a bijective intertwiner from the permuted induction to the original induction. It assumes that their compact-finite pair modules occur as cohomological inductions from isomorphic twisted coefficients on one theta-stable parabolic, in the same degree. This comparison is used for the large simultaneous shift in Mœglin–Waldspurger I.7, pp. 628–630, where the two orders may be realized with separate resolutions.
+
+The general lemma `IsCohomologicallyInducedFromTwist.compare` starts with inverse maps of the twisted coefficients. The right adjoint property lifts them to intertwiners of the coinduced representations. Each composite has the counit of the identity, so uniqueness implies that the maps are inverse. `DerivedPresentation.lifts` then gives maps in both directions on the prescribed cohomology objects. Their composites lift identities. Uniqueness of the induced endomorphism in `DerivedPresentation.Lifts.unique` makes these composites identities as well.
+
+`realCohomologicalOrders` applies the comparison and `realInducedPairModule_intertwines` to the actual induced function spaces. For two segments `realExteriorShiftAt_of_cohomologicalOrders` uses this bijection with individual shifts of degrees $k_i+1$ and an assumed irreducible projection at their sum to give `RealExteriorShiftAt`. The cohomological realizations and the coefficient isomorphism are hypotheses.

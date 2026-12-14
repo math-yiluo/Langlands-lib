@@ -1,0 +1,5 @@
+# Cutting off a product frame test
+
+`frameProductTest` is the product of a common real function in the three real coordinates and a finite adelic factor. Suppose the real function is continuous, nonnegative, compactly supported, and has nonnegative Fourier transform with respect to the chosen additive Haar measure.
+
+For each symmetric frequency, `norm_framePhaseIntegral_cutoff` shows that multiplying this test by a continuous function of the real middle coordinate taking values in [0,1] cannot increase the norm of the phase coefficient. Split the inverse phase into the line, the hyperbolic plane and the finite coordinates. The plane factor is continuous and is a character of the last coordinate for each fixed middle coordinate, by additivity of the trace and the split character. By uniqueness of Haar measure the frame integral is a common multiple of the corresponding product integral. The separated product integral factors into three integrals. The line and finite factors are unchanged, and the plane factor satisfies `HasNonnegativeFourier.norm_integral_cutoff`.

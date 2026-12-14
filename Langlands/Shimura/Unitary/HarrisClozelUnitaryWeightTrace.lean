@@ -105,7 +105,7 @@ def IsRepresentedTwistedNorm (φ : Nd → ℂ) (f : H₀ → ℂ) (δ : Aˣ) : P
       (rationalNormOneEquiv D q).val = D.involution.twistedNorm δ
 
 variable (hG : IsConnectedReductive Gd)
-  (p : Langlands.Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+  (p : Langlands.Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
   [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
   [Algebra.IsCentral (FiniteCompletion F p) Δ]
   (tp : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)

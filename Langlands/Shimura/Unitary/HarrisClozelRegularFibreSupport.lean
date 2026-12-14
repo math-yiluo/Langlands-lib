@@ -1,5 +1,5 @@
 import Langlands.Shimura.Unitary.HarrisClozelRationalSignExpansion
-import Langlands.TraceFormula.DivisionRationalOrbitSupport
+import Langlands.Shimura.Unitary.HarrisClozelRegularCompletion
 import Langlands.JacquetLanglands.TransportedEllipticCharacter
 
 /-! # Regular twisted norm fibres for tests with regular local twisted norm
@@ -106,7 +106,7 @@ end TwistedNorm
 
 section Support
 
-variable (p : Langlands.Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+variable (p : Langlands.Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
   [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
   [Algebra.IsCentral (FiniteCompletion F p) Δ]
   (t : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)
@@ -117,27 +117,28 @@ local notation "chart" => (finiteAlgebraPlaceUnitEquiv F A p).trans
 
 /-- **Regular local twisted norm support.** A function `f` on the adelic points of the Harris
 division group vanishes at every point `y` whose twisted norm `y θ(y)` has a component at the
-finite place `p` that is not regular. Regularity is read in the central division algebra `Δ`
+finite place `p` that is not regular. Regularity is read in the central simple algebra `Δ`
 over the completion at `p` through the chart `t : F_p ⊗ A ≃ Δ`. -/
 def HasRegularTwistedNormSupport (f : AG → ℂ) : Prop :=
   ∀ y : AG, f y ≠ 0 →
-    JacquetLanglands.IsRegular Kp Δ
+    IsRegularCompletionUnit Kp Δ
       (chart (atPlace F Gd (.inr p) (y * divisionAdelicInvolution D y)))
 
 omit [IsTotallyComplex F] in
 /-- A rational point is regular in the division algebra when its component at `p` is regular
 in `Δ`. -/
 theorem isRegular_of_isRegular_atPlace_rational (q : RationalGroupPoints F Gd)
-    (h : JacquetLanglands.IsRegular Kp Δ (chart (atPlace F Gd (.inr p) (rational F Gd q)))) :
+    (h : IsRegularCompletionUnit Kp Δ (chart (atPlace F Gd (.inr p) (rational F Gd q)))) :
     JacquetLanglands.IsRegular F A (divisionRationalUnitsEquiv A q) := by
-  unfold JacquetLanglands.IsRegular at h ⊢
+  unfold IsRegularCompletionUnit at h
+  unfold JacquetLanglands.IsRegular
   have hchar : CentralSimple.reducedCharpoly Kp Δ
       (chart (atPlace F Gd (.inr p) (rational F Gd q)) : Δ) =
       (CentralSimple.reducedCharpoly F A (divisionRationalUnitsEquiv A q : A)).map
         (algebraMap F Kp) := by
     change CentralSimple.reducedCharpoly Kp Δ (t (finiteAlgebraPlaceUnitEquiv F A p
       (atPlace F Gd (.inr p) (rational F Gd q)) : Kp ⊗[F] A)) = _
-    rw [finiteAlgebraPlaceUnitEquiv_rational, reducedCharpoly_in_completion_chart]
+    rw [finiteAlgebraPlaceUnitEquiv_rational, reducedCharpoly_completionChart]
     rfl
   rw [hchar] at h
   exact (Polynomial.separable_map (algebraMap F Kp)).mp h
@@ -170,7 +171,7 @@ theorem exists_regular_fibre_of_hasRegularTwistedNormSupport (hG : IsConnectedRe
   set c := chart (atPlace F Gd (.inr p) g.val)
   set w := chart (atPlace F Gd (.inr p) (rational F Gd ((divisionRationalUnitsEquiv A).symm
     (D.involution.twistedNorm (divisionRationalUnitsEquiv A q)))))
-  have hw : JacquetLanglands.IsRegular Kp Δ w := by
+  have hw : IsRegularCompletionUnit Kp Δ w := by
     have h := hreg.conjugate c⁻¹
     rwa [show c⁻¹⁻¹ * (c⁻¹ * w * c) * c⁻¹ = w by group] at h
   have h := isRegular_of_isRegular_atPlace_rational p t _ hw

@@ -1,0 +1,8 @@
+# Geometric reduction of the prime-local order
+
+Fix a geometric chart, an embedding of the geometric residue field into $k$, and a `CompletedOrderChart` for the prime-local datum. `orderReduction` is the ring homomorphism from the prime-local order to the product of $n$ by $n$ matrix rings over $k$ indexed by the complex embeddings of $K$. It uses the matrix coordinates of the completed order chart. The geometric chart supplies the embeddings of the local fields, which are independent inputs to this construction.
+
+This is a linear algebra step for the geometric generator criterion. `orderReduction_span` proves that when $K$ is unramified above $p$, the $k$-span of the image is the entire product. The proof proceeds in two steps.
+
+1. `matrixReduction` takes a tuple of integral local matrices to the entrywise reductions at every label. To span the product, fix one matrix entry and put a single algebraic integer there in every local factor. The resulting reductions are the simultaneous evaluations from `span_cmResidueEmbedding`, which span all tuples of values for this entry. Summing over the entries gives `matrixReduction_span`.
+2. `orderCoordinates` takes values in integral matrices by the defining property of the completed order chart. Conversely, every integral matrix tuple comes from an element of the $\mathbf Z_p$-span of the order. The proof inducts over this span and uses injectivity of the inclusion of integral matrix tuples. The scalar step uses `matrixReduction_smul`, since all local embeddings agree on the base field, so multiplication by a $p$-adic integer reduces to a common scalar across the labels.

@@ -138,7 +138,7 @@ theorem exists_signature_trace_multiplier (hG : IsConnectedReductive Gd)
     (_hf : ∀ q ∈ t, IsLocallyConstant (f q) ∧ HasCompactSupport (f q))
     (_hmatch : ∀ q ∈ t, IsMatchingAt D (.inr q) (mD q) (mU q)
       (fun y => ∏ i, finiteDivisionProduct (σ q i).1 φ (placeFactorsFinEquiv D q (σ q) y i)) (f q))
-    (p : Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+    (p : Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
     [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
     [Algebra.IsCentral (FiniteCompletion F p) Δ]
     (tp : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ),
@@ -161,7 +161,7 @@ theorem exists_signature_trace_multiplier (hG : IsConnectedReductive Gd)
     _ (attachRealMeasure_haar _ mD (realDivisionMeasure_haar D C s μG) hmD)
     _ (attachRealMeasure_haar _ mU (realUnitaryMeasure_haar D C s μU ν) hmU)
   refine ⟨c, hc, ?_⟩
-  intro W _ _ _ ξK ξ κ hξ tests φ f hφ hf hmatch p Δ _ _ _ _ tp ψ g hsupp hreg
+  intro W _ _ _ ξK ξ κ hξ tests φ f hφ hf hmatch p Δ _ _ _ _ _ tp ψ g hsupp hreg
   let S := divisionTestPlaces E F t
   let T : Finset (Place ℚ) := Finset.univ.disjSum t
   let φS := signatureDivisionTests D C tests hΦ φ

@@ -1,0 +1,7 @@
+# Restriction to unit determinants away from selected places
+
+The spherical tests used with a central character can have support on the product of the center with the integral group. To use the integral factors of `KPTraceRestrictedOrbit` on a fixed orbit, this module restricts the determinant at all places outside a selected set.
+
+`kpTraceUnitDetAt` tests whether a local determinant belongs to the unit subgroup of the integral ring. `kpTraceUnitDet` imposes this at the finite places outside $S$. The latter condition holds for a fixed adele after a finite enlargement, by restrictedness and `determinant_mem_unitSubgroup`. It persists under conjugation and taking powers. Normalization to determinant norm one preserves it, since `kpSplitCentreQuotientProjection_eval_finite` preserves every finite coordinate.
+
+`kpTraceCutLinear` and `kpTraceCutCover` replace the unselected local factors by the integral indicator and the inverse coefficient on integral lifts, respectively. Their product formulas assume that each replacement agrees with the original factor on the unit determinant locus. On that locus the products agree term by term. At any excluded determinant there is a zero in the new product. To infer vanishing of the `finprod`, the proof verifies that almost all factors equal one by restrictedness, using the lifted level for the covering product. Thus each replacement multiplies the original global product by the indicator of `kpTraceUnitDet` on the associated adelic matrix.

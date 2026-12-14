@@ -1,0 +1,9 @@
+# Local orbital functions in the fixed-centre comparison
+
+This reduction of the geometric comparison of Flicker–Kazhdan (1986, §§8 and 18) uses the linear centralizer quotient of the rational root on both sides. The factors are ordered with the covered function first.
+
+`KPTraceCoverData.HasLocalOrbitFactors` prescribes two local functions on each quotient. At a finite place their values on a representative are the covered test on the conjugated star lift and the ordinary test on the conjugated root. At an infinite place their integrals must agree after weighting by the respective Weyl factors for each common regular right invariant measure.
+
+`HasLocalOrbitFactors.factorization` chooses local quotient measures by `exists_kpRationalOrbitPair`. Their infinite-place integrals give the two families of weighted matching data. For compactly supported global functions satisfying the tensor condition, the proof enlarges the selected set to include all infinite places and the two finite Weyl supports. It splits the product and identifies the finite integrals, using the chosen coset representative in the covered integral and quotient induction in the ordinary one.
+
+`IsOrbitProduct` asks for measurable local factors and their pointwise product on normalized adelic representatives integral outside a sufficiently large set. `compare_of_orbit_products` derives equality of two finite geometric expansions assuming those products for the projected covered and linear central averages at regular elliptic powers, the local factor conditions above, finite matching, the designated support implication, anti-genuineness and compatibility of ambient measures. Compact support follows from `compact_projected` and `compact_linear`. The proof uses the compatible invariant orbital measures in the geometric terms and applies `compare_expansions` with the resulting factorizations.

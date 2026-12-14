@@ -16,7 +16,7 @@ open scoped Classical
 attribute [local instance] trivialCoefficientAction finitePlaceLocalArtinCompletionValuativeRel
 
 /-- Remove the scalar determined by the determinant from a rational matrix. -/
-def kpTraceNormalize {K : Type*} [Field K] {r : ℕ} (c : ℤ) (g : GeneralLinear r K) :
+def kpTraceRationalNormalize {K : Type*} [Field K] {r : ℕ} (c : ℤ) (g : GeneralLinear r K) :
     GeneralLinear r K := scalar (traceDeterminantScalar c g)⁻¹ * g
 
 variable {K : Type} [Field K] [NumberField K] {n : ℕ} [NeZero n] {r : ℕ}
@@ -106,7 +106,7 @@ theorem good_rational_iff_normalize_pow (hgood : KPGoodRegularSupportStatement)
     (hr : 0 < r) (σ : RationalGL K r →* E)
     (hσ : ∀ g, P (σ g) = AdelicGL.rational K r g) (g : GeneralLinear r K)
     (hg : IsRegularElliptic g) :
-    IsGoodCoverElement P (σ g) ↔ ∃ x : GeneralLinear r K, x ^ n = kpTraceNormalize c g := by
+    IsGoodCoverElement P (σ g) ↔ ∃ x : GeneralLinear r K, x ^ n = kpTraceRationalNormalize c g := by
   rw [good_rational_iff_central_mul_pow hζ c hc ρ hJ s hs hcoeff hgood hr σ hσ g hg,
     kpTraceRationalCentralScalars_eq hζ c hc ρ hJ s hs hcoeff hr σ hσ]
   constructor
@@ -116,7 +116,7 @@ theorem good_rational_iff_normalize_pow (hgood : KPGoodRegularSupportStatement)
   · rintro ⟨x, hx⟩
     refine ⟨⟨traceDeterminantScalar c g, mem_kpTraceCentralScalars.mpr
       (traceDeterminantScalar_center_condition c g hx)⟩, x, ?_, ?_⟩
-    · rw [hx, kpTraceNormalize, map_inv, mul_inv_cancel_left]
+    · rw [hx, kpTraceRationalNormalize, map_inv, mul_inv_cancel_left]
     · rw [hx]
       exact isRegularElliptic_center_mul hg (scalarToCenter (traceDeterminantScalar c g)⁻¹)
 

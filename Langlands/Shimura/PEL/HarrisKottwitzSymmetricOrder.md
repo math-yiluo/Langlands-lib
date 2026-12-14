@@ -1,0 +1,5 @@
+# Integral self-adjoint double centralizer
+
+Let $A$ be an associative algebra over a commutative ring $R$, with an $R$-linear involution $\sigma$, and $O$ an $R$-subalgebra. `symmetricOrder O σ s` consists of those self-adjoint elements of $O$ that commute with every element of $A$ commuting with $s$. Each such element commutes with $s$ itself, hence any two of them commute. This makes the self-adjoint condition stable under products. If $R$ is Noetherian and $O$ finite as a module, this commutative subalgebra is finite by inclusion.
+
+`symmetricOrder_unit` shows that an element with an inverse in $O$ already has its inverse in this subalgebra. Thus a self-adjoint unit $s$ and a central self-adjoint coefficient $d$ with $4d-1$ invertible in $O$ give admissible inputs to `quadraticNorm_finiteAlgebra`. For a compact Hausdorff Noetherian local base, `symmetricOrder_norm` obtains commuting integral self-adjoint coefficients $x,y$ satisfying $s(x^2+xy+dy^2)=1$. This is the commutative calculation needed to correct a pairing on a regular module by right multiplication.

@@ -1,0 +1,5 @@
+# Compact equivalence for permuted real inductions
+
+`RealInducedCompactPermutationStatement` asserts that for irreducible admissible blocks of real general linear groups the compact group representations on the two inductions before and after a block permutation are isomorphic. The exponents in the two orders may be chosen independently.
+
+`realInducedCompactPermutation` derives the assertion from `normalizedCocycle` and the compact transport of exponents. Choose normalized presentations for the permutation, its inverse on the reordered data, and the inverse of that inverse. Pull back the three open dense regular sets to the original parameter space and choose a point of their intersection. At this point `normalizedValue_bijective_of_inverse` gives a bijective intertwiner. Precompose and postcompose its compact restriction with `changeExponents` to reach the given exponents. The composition law for changes of exponents supplies their inverses. This argument makes no regularity assertion at the given exponents.

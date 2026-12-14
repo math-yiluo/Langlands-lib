@@ -1,0 +1,7 @@
+# Exterior translation criterion for the segment diagram at a point
+
+`RealExteriorPointReductionStatement` reduces the point assertions of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, Lemma I.8 (ii), pp. 634–638, to `RealUpperSingletonExteriorTranslation`. The criterion concerns the remaining real upper lattice cases with a singleton second segment. It is inspired by the common projection argument at I.7 (12)–(13), pp. 630–631.
+
+`RealExteriorSwapData` asks for a pair of initial blocks, embeddings of the desired blocks in their exterior tensor translates, and an injective intertwiner from the permuted initial induction to the original one. It also asks that a central projection of the tensor of the initial induction with the total exterior coefficient be irreducible, and that both desired inductions have the specified infinitesimal character. These are hypotheses. No identification of a particular cohomologically induced module is asserted here.
+
+`realExteriorSwapData_projection` applies `realExteriorTranslationOrders` to produce the two subquotients in one tensor module. Together with nontriviality and the specified characters this supplies `RealInducedCommonProjection`. To prove `realExteriorPointReduction`, the centered segment nontriviality lemma is applied in both orders, transporting the swapped result along equality of the inducing data by labels. The common projection then gives the point assertions by `realInducedProjection`.

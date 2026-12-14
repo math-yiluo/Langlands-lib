@@ -1,0 +1,5 @@
+# Similitude coordinates at an unramified finite place
+
+Suppose $k$ is totally real, $M/k$ is totally complex quadratic and $L/k$ is a number field extension with cyclic generator $\sigma$ of degree $l$. Let $v$ lie over a rational prime unramified in $M$ and $L$. `EtalePlace.datum` combines `RelativeCM.cmCoordinates` with the product of the completions $L_w$ over $v$, using `EtaleExtension.datum`.
+
+The multiplier coordinates `scalars` apply `finiteCompletion_discreteValuation` to the fields on both sides. The ramification index in the completion map is one by the tower law. `tensor` uses `completedTensorComparison` to identify $k_v\otimes_k L$ with the product. `generator_cyclic` applies `isCyclicAlgebra_tensorCongr` and transports the resulting cyclic action through this equivalence. `generator_tensor` specifies its action on arbitrary elements of the completed algebra. The scalar towers, inertia conditions and continuity on the factors come from the completion results of `KottwitzRelativeChart` and the continuous scalar action on each completion.

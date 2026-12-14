@@ -1,0 +1,9 @@
+# Cutting the discrete spectrum by level and a real label
+
+For an orthogonal family of closed invariant subspaces of a Hilbert space, a subgroup $U$ and a predicate on the family, `kpSelectedLevel` is the closed sum of the $U$-fixed spaces of the selected members. `kpSelectedProjection` is its orthogonal projection. The construction also makes sense without orthogonality.
+
+On an individual member $X$ of an orthogonal family, `kpSelectedLevel_projection` identifies the projection with the fixed-space projection inside $X$ if selected, and zero otherwise. In the first case the residual vector is perpendicular to the fixed space in $X$ by the projection theorem and to every other summand by orthogonality. In the second case all selected members are perpendicular to $X$. Taking inner products and using self-adjointness moves the projection to the output of any bounded operator, giving `kpSelectedLevel_compression` on each diagonal block.
+
+For the KP right action, `kpDiscreteTest` applies a bounded operator and projects its output onto the selected level. The predicate selects genuine irreducible discrete summands with a specified value of a real label $d$. The level action is pulled back along a group homomorphism $j$. `kpDiscreteTest_range` gives a discrete, genuine, level-fixed image by closedness of the three subspaces. For an orthogonal family of irreducibles, `kpDiscreteTraceWeight_test` computes the diagonal weight on each genuine member. At the specified label this is the operator trace of the compressed test with its output projected to the fixed space, and it is zero at all other labels.
+
+This Hilbert space construction allows the label to be chosen independently of the test. The trace identity uses the total function `operatorTrace`. Applying the absolute trace expansion requires a separate trace-class proof for the projected test.

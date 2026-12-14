@@ -1,0 +1,7 @@
+# From block translations to a real induced subquotient
+
+`RealInducedBlockTranslationStatement` implements a sufficient form of the reduction from (12) to (13) in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, pp. 630–631, before projecting to an infinitesimal character. It applies to two real inductions with the same block shape of length two and the same inducing parameter.
+
+`RealBlockTensorEmbedding` asks for a linear injection from a translated block into the original block tensored with a coefficient module, intertwining the compact action and real infinitesimal actions. This embedding hypothesis is stronger than subquotient occurrence in (13). `RealTranslationCoefficientEmbedding` asks for a compatible inclusion of the tensor of the two coefficients in the ambient finite-dimensional module, annihilated there by the first block projector. The conclusion is subquotient occurrence for the induced Harish-Chandra modules.
+
+`realInducedBlockTranslation` passes from each coefficient space to the binary tensor of compact-finite block spaces by `realLeviPairEquiv`. The normalized derivative becomes the sum of the two block derivatives plus a scalar trace term common to both inductions. The middle tensor permutation in `realLeviTensorInjection` now combines the block maps with the coefficient inclusion. Injectivity, degree zero and the compact and Lie identities for the combined map give the hypotheses of `realInducedGrading`.

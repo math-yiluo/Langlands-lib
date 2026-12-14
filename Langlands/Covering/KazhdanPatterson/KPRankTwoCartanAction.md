@@ -1,0 +1,7 @@
+# The Cartan quotient and the compact corner in rank two
+
+For a rank-two covering spherical model, let $I$ be the compact open image of the integral lift $\kappa$, and let $t$ be the lift attached to a dominant exponent. The equivalence `rankTwoCartanCornerEquiv` sends a class of integral matrices modulo the Cartan stabilizer to its lifted class modulo $I\cap tIt^{-1}$. The stabilizer condition ensures that the conjugated lift belongs to $I$. Conversely, equality modulo $I$ implies equality modulo the product of $I$ and the central image, so `cartan_mk_eq_iff` recovers the stabilizer condition. Surjectivity follows from the range of $\kappa$.
+
+`cornerAction_cartan` uses this equivalence to reindex the integrated action of the double coset indicator on fixed vectors. Changing a representative has no effect because the vector is fixed by $I$. The reciprocal Haar mass in the compact corner cancels the Haar mass contributed by each coset.
+
+For the first exponent $(1,0)$, assume the spherical recursion, a uniformizer of order one, a generator $x$ of the fixed line, and a functional nonzero at $x$ satisfying the semi-spherical and lattice transformation laws. `rankTwo_cornerAction` applies this functional to the operator on $x$. Uniqueness of the spherical vector turns the resulting sum into the Cartan sum times the functional at $x$. Cancelling the latter and applying `rankTwo_cartanSum` gives the trace of the power parameters after multiplication by the covering half modulus. This calculation uses no invariant positive form.

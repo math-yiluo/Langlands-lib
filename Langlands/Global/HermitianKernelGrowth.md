@@ -1,0 +1,9 @@
+# Growth from a geometric limit of level kernels
+
+`IsFrameKernelLimit` says that a measure on adelic triples integrates continuous compactly supported tests and that these integrals are limits of the level kernel integrals multiplied by a fixed scalar. One family of normalized kernels, indexed by neighborhoods of zero, works for all such tests. This condition makes no assertion about the Fourier transforms of the tests.
+
+For an invertible symmetric coefficient in a division algebra with involution of the second kind, `IsFrameKernelLimit.integral_eq_phase` identifies this geometric limit with the scaled phase series when both the test and its transform are continuous and dominated by Schwartz functions on finite lattice boxes. This uses uniqueness of limits and `tendsto_frameKernelIntegral`.
+
+`IsFrameKernelLimit.hasTemperateGrowth` assumes that on a single finite lattice box, all real Schwartz tests times the box indicator are continuous and have continuous box-dominated Fourier transforms. It proves temperate growth of the projection of the measure to the real triples after restriction to **any** finite lattice box.
+
+To see this, rescale a smooth compactly supported nonnegative real cutoff so that it majorizes the indicator of the open unit ball. Translating the test by a vector with finite component in the second lattice box preserves domination, using the sum of the two lattices. The transformed test changes by a factor of modulus one. The compact test identity and `HermitianPhaseGrowth` give a common bound for the integrals of these translates. Cover the second finite box by finitely many translates of the first. The real parts of the integrals then bound the mass of each real unit ball after the finite restriction, so the criterion of `UnitBallTemperateGrowth` applies.

@@ -148,7 +148,7 @@ the twisted norm fibre of `δ k`, and for all measures and archimedean data as i
 the least fibre indices `k` of the volume of `(Γ ∩ C_k) \ C_k` times half the total class weight
 of the fibre of `δ k`. -/
 theorem exists_canonicalSimpleTraceGeometricExpansion_eq_sum_fibre_half_of_regularSupport
-    (p : Langlands.Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+    (p : Langlands.Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
     [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
     [Algebra.IsCentral (FiniteCompletion F p) Δ]
     (tp : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)

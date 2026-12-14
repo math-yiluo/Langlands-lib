@@ -1,0 +1,10 @@
+# Block trace characters and exterior projection on real flags
+
+`RealFlagProjectionStatement` specializes the exterior translation argument of Mœglin–Waldspurger I.7, pp. 629–633, to the complex upper endpoints $b,b'$ of the two strings of segments. It uses lengths $r,s>0$, a shift $m$ and the pairing by basis reversal.
+
+* For the flag of sizes $r,s,s,r$, assume $0\le u\le t$ and $|\Re b-\Re b'|\le t-u$. The degree is $r$ when shifting just the outer pair and $r+s$ when shifting both pairs. The diagonal coefficients and projected parameter are `PairTranslation.diagonal` and `PairTranslation.parameter`.
+* For the flag of sizes $r,s,r$, assume $|\Re b-\Re b'|\le t$. The degree is $r$ and the corresponding data are `MixedTranslation.diagonal` and `MixedTranslation.parameter`.
+
+In each case `RealFlagRealizations` identifies the ambient rank and assumes a theta-stable parabolic with the given triangular Lie algebra and block-diagonal projection. It requires two cohomological realizations at the same degree. The first is the input module $X$, induced from a line whose Lie action is the prescribed sum of block traces. The other is irreducible and induced from the same line tensored with the extremal coefficient. The conclusion `RealExteriorProjectionAt` is an irreducible central summand of the tensor product of $X$ with the exterior translation representation. The existence of the realizations and the irreducibility hypothesis are separate issues.
+
+The proof constructs `realFlagLeviCharacter` on the Levi Lie algebra. The weighted trace kills brackets because the Levi matrices are block diagonal and the coefficients agree on each grade. Interchanging the summations in the product trace proves the cancellation. Projection preserves the diagonal, so the character reads off the prescribed coefficient on each diagonal matrix unit. The explicit grades distinguish the blocks on both flags. Taking real parts of the complex coefficients now verifies all diagonal hypotheses in `realPairSegmentTranslation` and `realMixedSegmentTranslation`, which give the required projections.

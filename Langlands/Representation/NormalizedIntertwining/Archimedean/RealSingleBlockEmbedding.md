@@ -1,0 +1,7 @@
+# Exterior tensor embedding for a translated real segment block
+
+This gives the embedding used for (13) in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 631, under simultaneous cohomological realization hypotheses. The coefficient is the full equal-half exterior tensor of `RealSingleSegmentTranslation`. The conclusion is an embedding of compact-finite spaces compatible with the compact group and all real matrix directions.
+
+`realBlockPairModule` uses `Block.isGKModule_comp` to put a block's compact-finite vectors in the real Harish-Chandra pair. In `realBlockTensorEmbedding_of_projection` the inclusion supplied by a split central projection is injective by its left inverse. Evaluating its two intertwining identities on `realCompactMap` and `realBlockDirection` gives the required identities in `RealBlockTensorEmbedding`.
+
+`SingleTranslation.RealSingleBlockRealizations` requires the initial block to be induced from a line and the target to be induced in the same degree from the line tensored with the extremal coefficient. It includes the parabolic, projection and diagonal character conditions of the single-segment calculation. `SingleTranslation.realSingleBlockEmbedding` applies that calculation to these two block modules and uses the resulting projection. `RealBlockExteriorShift.embedding` also handles an unchanged block by the degree-zero embedding, choosing a frame in either case. The existence of the cohomological realizations for a specified pair of segment quotients remains a separate question.

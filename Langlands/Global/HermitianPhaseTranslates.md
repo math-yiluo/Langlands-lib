@@ -1,0 +1,7 @@
+# Summable phase coefficients for translates and product majorants
+
+`HasSummableFramePhases` combines integrability of a frame test with absolute summability of its Hermitian phase coefficients. It is stable under scalar multiplication and finite sums. In the division algebra case assume a second-kind involution, an invertible level, and the Fourier bounds of `IsFrameFourierBox` for one lattice.
+
+`IsFrameFourierBox.summable_shift` applies to every translate of a box test on this lattice. Translation preserves the overlap integral, and its Fourier transform acquires a unitary factor, so the Fourier overlap is also unchanged. Fourier inversion for the translated test follows by combining the characters in the inversion integral. The overlap summability theorem then gives absolute summability.
+
+`IsFrameFourierBox.exists_product_majorant` dominates the norm of any compactly supported continuous test by the real part of an integrable product test with summable phase coefficients. Choose a smooth Fourier-positive bump positive on all three real coordinate projections of the closed support. The product of its three copies is a compactly supported Schwartz function. Over each point, translate the finite box to include the point's finite coordinate and scale by a natural number to obtain strict domination. This holds on an open neighborhood by continuity. Finitely many such neighborhoods cover the closed support, so the sum of the corresponding nonnegative tests suffices. They share the same real factors, which leaves a single product test.

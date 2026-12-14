@@ -1,0 +1,7 @@
+# Integral coordinates for the base level
+
+`similitudeIntegralVariables b σ v` is the set of local points whose element and inverse have integral coordinates in `b`, and whose multiplier and inverse multiplier are integral. The basis and involution are defined over the number field. `eventually_similitudeIntegralVariables` identifies this set with the projected compact open level at all but finitely many places.
+
+The proof uses an intrinsic characterization of the local factors. For an affine group locally of finite type, a family of points is adelic if and only if its components belong to `similitudeDefaultLevel` almost everywhere. One direction uses the adelic lift and uniform membership for a singleton. The other uses uniform integrality of finite local images. Any other family of sets giving this same test must agree with the levels almost everywhere. Indeed, wherever one inclusion fails, choose a point witnessing failure, and use the identity elsewhere. Applying the criterion to this family forces the exceptions to be finite.
+
+For similitudes the coordinate functions in `SimilitudeAffinePointTopology` are regular, so their values on an adelic family are integral almost everywhere. Conversely each regular function is represented by a polynomial in the coordinates. Induction on that polynomial and almost-everywhere integrality of each constant coefficient give the required adelic condition. This argument uses the explicit quotient presentation in `SimilitudeCoordinates`.

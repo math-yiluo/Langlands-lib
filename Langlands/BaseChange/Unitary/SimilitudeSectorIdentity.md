@@ -1,0 +1,7 @@
+# Spherical trace comparison in one archimedean sector
+
+`SimilitudeTensorTest.atLevelVariation` replaces one retained factor in a tensor. The condition `RespectsLevel` says that the inverse local chart sends the tensor level into the subgroup of bi-invariance. This gives invariance under the original level after replacement. The global test is the single-place variation by `vary_eq`.
+
+`similitudeSectorIdentity` derives the spherical equation from the elementary equations and `UnramifiedSimilitudeSphericalTraceReplacement`. The upper real factor must be a projection. The lower real factor may be a projection or the lower integrated operators may all vanish at the chosen local level. Both charts must be compatible with the respective tensor levels.
+
+The local comparison intertwines the generator with the adelic twist by naturality of projection to the prescribed place. Conjugation by the upper chart also gives continuity of the inverse generator. Thus `projected_cutFamily` applies to the ordinary and twisted actions. `exists_projected_spectrum` supplies normalized finite expansions of their traces. On the specified levels `cutFamily_eq` removes the extra orthogonal projections, and in the vanishing case the zero operator is unchanged by composition. This yields expansions of the actual traces, to which `similitudeFiniteSectorTraceReplacement` applies with the global comparison scalar.

@@ -1,0 +1,9 @@
+# The simple head when the upper singleton comes first
+
+For two centered real discrete series segments, assume the second is a singleton with real exponent at least the top real exponent of the first. `realDecreasingSegmentHead` proves that the induction of the two segment quotients with the singleton first has a simple head. Here `RealSegmentHasHead` means that there is a surjection to an irreducible Harish-Chandra module whose kernel contains every proper submodule.
+
+The underlying result is the Langlands quotient theorem in the form of Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, I.2 (1). For decreasing discrete series data, `realReversalImage_head` applies `langlandsQuotientImage` to the normalized reversal at additive parameter one. It gives the image its restricted pair actions and corestricts the reversal to this image. To use the maximal kernel assertion, the proof transfers stability from the real group pair to the matrix actions by identifying the compact groups and checking pure tensors in the complexified Lie algebra.
+
+`RealSegmentHeadMap.simple` proves simplicity of a nonzero head by taking inverse images of submodules. `RealSegmentHeadMap.descend` descends a head map through any surjection to a nonzero module. Its kernel is proper and hence killed by the head map. Composing with a linear section gives an intertwiner, and preimages of proper submodules prove the head property again. `realDecreasingQuotientHead` combines these arguments and records equality with the corestricted reversal after precomposition.
+
+For the pair, reorder the indices so that the singleton comes first. The endpoint bound makes the entire concatenation decreasing. The surjection `segmentConcatenationQuotient` from this concatenation and nonvanishing from `realCenteredPair_nontrivial` give the result by descent. Transport along the block label identification gives the stated permuted induction.

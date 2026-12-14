@@ -125,7 +125,7 @@ theorem divisionTwistedTrace_eq_scaled_unitaryTrace_of_placeMatching
     (hqs : ∀ w : Langlands.Global.FinitePlace E, ¬ IsSplitPlace E F w →
       IsQuasiSplitAt D.toSecondKindInvolution n w)
     (hG : IsConnectedReductive Gd)
-    (p : Langlands.Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+    (p : Langlands.Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
     [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
     [Algebra.IsCentral (FiniteCompletion F p) Δ]
     (tp : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)

@@ -1,0 +1,7 @@
+# Local commutation criterion for the rank-two residual spectrum
+
+`KPRankTwoLocalResidualStatement` asks that for each number field and each irreducible subrepresentation of the canonical quotient for the rank-two general linear group which is not contained in the full cuspidal subspace, the local commutators act trivially outside some finite set of places. This set may depend on the subrepresentation. The statement isolates the local information needed for a trace class argument.
+
+`kpRankTwoResidualCommutativity_of_local` deduces `KPRankTwoResidualCommutativityStatement` from this hypothesis. For each irreducible subrepresentation inside the residual space, orthogonality to the cusp space and nontriviality exclude containment in the cusp space. Hence `KPLocalCommutatorsTrivial.commute` gives commutation for every pair of adelic translations there.
+
+To pass to the entire residual space, `kpDiscrete_vanish` treats a bounded operator on a Hilbert space with an isometric group action. Inside a closed invariant subspace of the discrete part, the closed sum of its irreducible subrepresentations fills that subspace. Indeed, any nonzero orthogonal remainder would contain another irreducible subrepresentation by `exists_irreducible_le_of_le_discretePart`, contradicting orthogonality. Since the operator kernel is closed, vanishing on each of the summands gives vanishing on the subspace. Apply this to the difference between the two orders of right translation.

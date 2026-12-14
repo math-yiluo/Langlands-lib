@@ -1,0 +1,5 @@
+# Descent after correction by a cyclic norm
+
+Let $K$ be the Witt fraction field of a perfect algebraically closed field of characteristic $p$, with Witt Frobenius $\sigma$. Suppose a finite dimensional $K$-space $V$ carries an injective $\sigma$-semilinear operator $D$ and commuting linear actions of a $\mathbb Q_p$-algebra $C$ and a field $M$ over $\mathbb Q$. Both actions commute with $D$ and the $C$-action is faithful. The $M$-action is given by its extension $A$ over $K$.
+
+Suppose a finitely generated spanning Witt submodule $L$ satisfies $D^r(L)=A(1\otimes g)L$, where $g\in M^\times$ and $1\otimes g$ is a cyclic norm in $J\otimes_{\mathbb Q} M$ for the given degree-$r$ unramified Frobenius extension $J$. Then `VirtualWittNormStatement` gives a $\mathbb Q_p$-subspace of $V$ of dimension $\dim_K V$ on which the given $C$-action restricts faithfully. This criterion combines the comparison of unramified Frobenius orbits with periodic Witt descent. The norm allows one to modify $D$ to obtain a periodic lattice while keeping the commuting action.

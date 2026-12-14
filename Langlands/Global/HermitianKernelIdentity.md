@@ -1,0 +1,9 @@
+# Extending the Hermitian kernel identity
+
+`IsFrameFourierBox` requires continuity of the box tests associated to Schwartz functions on the real triples, continuity of their Fourier transforms, and domination of the latter by Schwartz functions on finite lattice boxes. Assume this condition for one lattice, the division algebra hypotheses for phase summability and an invertible level for the involution of the second kind.
+
+For a Schwartz function with nonnegative real part, `IsFrameFourierBox.kernelBound` gives an absolute kernel bound on the real part of its box test for any lattice. Cover the compact finite box by finitely many translates of the original open box. Finite translations preserve the real argument and only modulate the Fourier transform by a unitary character. The sum of the translated real parts dominates the desired test, so the bound follows from `hasKernelBound_frameKernelWeight`.
+
+Let `IsFrameKernelLimit` hold for a measure and a complex scalar. The projected measures on lattice boxes have temperate growth by `HermitianKernelGrowth`. Integrability of Schwartz functions for these projections implies `IsFrameKernelLimit.integrable_of_box` by domination.
+
+For a continuous test and its continuous Fourier transform both satisfying box domination, `IsFrameKernelLimit.integral_eq_phase_of_box` identifies the integral with the scalar times the phase series. If the original real-variable bound is the norm of φ, take a nonnegative Schwartz envelope ψ for (1 + ‖x‖)‖φ(x)‖. Outside the product of the closed ball of radius ε⁻¹ and the finite box, the test has norm bounded by ε times the box test for ψ. The latter is integrable and satisfies the absolute kernel bound. Apply `integral_eq_of_kernel_limit` with the analytic limit given by `tendsto_frameKernelIntegral`.

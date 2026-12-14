@@ -1,0 +1,7 @@
+# The standard Hecke equations on a given automorphic vector
+
+`HasStandardHeckeScalars` expresses that a given vector in canonical $L^2$ comes from the smooth spherical space at a specified finite place and satisfies the standard Hecke equations there. The zero vector is allowed. The application is to hold the vector fixed while varying the place.
+
+`HasStandardHeckeEigenvector.scalars` is derived from `generalLinearL2SphericalHeckeCharacter`. A nonzero spherical eigenvector in an irreducible summand supplies a witness for existence of the spherical Hecke character. On each standard operator, comparison on that vector and cancellation of the nonzero vector identify the character value with the prescribed Satake scalar. The character then gives the same equation on every spherical vector of the summand.
+
+Given a finite induced constituent and a realization $j$ of this summand, `IsCanonicalL2SummandRealization.eventually_hasStandardHeckeScalars` applies this argument to $j(x)$ for any vector $x$ of the form realization. The closure condition puts $j(x)$ in the summand. Finite adelic smoothness makes $x$ invariant under the local integral groups away from finitely many places, and the local intertwining condition transfers this invariance to $j(x)$. On the intersection with the cofinite set from `eventually_hasStandardHeckeEigenvector`, the resulting standard scalars belong to the sum of the given cuspidal Satake multisets. The exceptional places can depend on $x$.

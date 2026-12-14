@@ -9,7 +9,7 @@ adelic Haar factorizations `NE` and `NF`.
 `divisionTwistedTrace_eq_scaled_unitaryTrace_of_placeMatching` assumes the signature
 charts, rank or compact-place condition, quasi-split condition at nonsplit finite
 places, and reductivity hypotheses of the signature trace comparison. It requires
-regular twisted norm support at a finite division place, associated real factors,
+regular twisted norm support at a finite place, associated real factors,
 the distinguished elliptic condition and regularity of contributing unitary points.
 In addition to the division factorization over $F$, both tests must factor over
 $\mathbb Q$ with the prescribed good levels outside $T$, which contains all infinite

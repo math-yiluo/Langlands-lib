@@ -1,0 +1,7 @@
+# Hermitian level densities on the real unit chart
+
+`finiteLevelTuple` takes trace coordinates of the finite Hermitian frame value, and `finiteRationalTuple` embeds the trace coordinates of a rational level into the finite adeles. Together with the corresponding real coordinates these give the rational adelic row.
+
+`hasRowTestDensity_of_finite` assumes continuous fiber densities for the finite level map, a measure-preserving real level chart, and product normalizations for the source and level Haar measures. For a continuous compactly supported test with invertible real middle coordinate throughout its closed support, the real chart has compact preimage of the projected support. The product disintegration in `ChartFiberDensity` thus gives a continuous compact density in real and finite coordinates. Transport by `joinRow` gives the adelic density. At a rational row the real chart specializes to `frameChart`, identifying the density with integration against the corresponding product of fiber measures.
+
+`integrable_frameMeasure_prod` uses compactness of the preimage in the fixed real chart and of the projection to the finite coordinates. `unitChartKernelLimit_of_finite` applies the density formula to the test and its norm, then uses the rational sum limit in `RowFiberDensity` with a common nonnegative weight. The existence of the continuous finite disintegration remains a hypothesis.

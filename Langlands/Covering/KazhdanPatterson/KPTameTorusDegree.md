@@ -1,0 +1,7 @@
+# Tame torus degree and trace
+
+Assume $n>0$ and $\gcd(n,r(1+2c)-1)=1$. The equivalence `kpResiduesEquivWhittaker` identifies the $r$-fold product of $\mathbb Z/n$ with the quotient of the exponent lattice by the KP Whittaker lattice. Indeed, the congruences for a lattice vector $x$ assert $x_i\equiv (2c+1)\sum_j x_j$ modulo $n$. Summing shows that $n$ divides $(r(1+2c)-1)\sum_j x_j$. Coprimality forces the sum and then every coordinate to vanish modulo $n$. Conversely every vector divisible by $n$ satisfies the congruences. Taking least nonnegative representatives now gives the equivalence.
+
+For positive rank, `KPPrincipalSeriesCharacter.tame_torus_finrank` computes the degree of the genuine inducing representation when the inducing subgroup is `kpTameInducingSubgroup`. As in `KPRankTwoTorusDegree`, smooth induction from the maximal commutative subgroup is linearly equivalent to coinduction from its character, so the degree is the index of the subgroup. Here `kpWhittakerTameTorusQuotientEquiv` identifies the cosets directly with Whittaker classes. Their number is $n^r$ by the equivalence above.
+
+Central elements act by the central character, so `tame_torus_trace` multiplies this character by the degree. In particular `IsKPTameTupleSeries.torus_trace` evaluates the trace on the distinguished section of a diagonal power at $t$ as $n^r\prod_j\chi_j(t_j)$, where $\chi_j$ is the unramified character transported from the corresponding tuple entry.

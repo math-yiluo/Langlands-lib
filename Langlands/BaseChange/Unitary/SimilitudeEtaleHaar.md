@@ -1,0 +1,7 @@
+# Twisted centralizers at every finite place
+
+Let $k$ be a number field, $F$ a finite completion, $L/k$ a finite field extension and $B$ a finite-dimensional simple $k$-algebra with involution. For any $k$-automorphism of $L$, `finitePlace_etaleSimilitude_modularCharacter_eq_one` proves triviality of the modular character on the local points of the restricted similitude group and on the twisted centralizer of every local point.
+
+This extends the argument of `SimilitudeFinitePlaceHaar` by using $S=F\otimes_k L$ as the coefficient ring. `similitudeFiniteTensorAut` acts on the second tensor factor. The coefficient ring is reduced by separability and Artinian by finiteness, hence semisimple. The scalar extension $F\otimes_k B$ is semisimple by the étale center criterion. The finite reduced extension theorem then gives semisimplicity of $S\otimes_F(F\otimes_k B)$, identified with $S\otimes_k B$ by tensor cancellation. The proof uses the linear tensor cancellation equivalence and checks multiplicativity on pure tensors to accommodate noncommutative $B$.
+
+In the restricted tangent model the coefficient action agrees with the action on dual numbers. The nondegenerate pairing of `SimilitudeEtalePairing` is invariant under this action and all adjoint actions. The fixed subgroup criterion for twisted centralizers now applies. Taking the identity automorphism and the identity element in the same criterion gives the assertion for the ambient group.

@@ -1,0 +1,7 @@
+# Trace calculations for quadratic torsion blocks
+
+Two algebraic facts isolate the trace contribution in the rank-two shift of `KPSmallPrimeShiftSign`. They are internal consequences of the quadratic characteristic polynomial and the adjugate formula.
+
+`kpQuadraticScalarPower_trace` says that a two-dimensional matrix $S$ with irreducible characteristic polynomial and nonzero scalar $n$-th power has trace zero if $n>0$ and the base field contains a primitive $n$-th root of unity. In the field obtained by adjoining one root $\alpha$ of the characteristic polynomial, the other root is $\beta=\operatorname{tr}(S)-\alpha$. The characteristic polynomial divides the scalar binomial by irreducibility and the annihilating equation. Thus $\beta/\alpha$ is a power of the given root of unity, say $z$. If $z+1$ were nonzero, dividing the trace by $z+1$ would give a base-field root. Hence $z=-1$ and the trace vanishes.
+
+`KPQuadraticTorsionTrace`, proved by `kpQuadraticTorsionTrace`, states that over any field of characteristic different from two, an invertible traceless two-dimensional matrix $A$ and a commuting matrix $B$ of irreducible characteristic polynomial satisfy $\operatorname{tr}(AB)\ne 0$. Otherwise both $A$ and $AB$ have adjugate equal to their negative. By the product formula for adjugates and commutation, one can cancel $A$ to conclude $\operatorname{adj}(B)=B$. Entrywise this forces $B$ to be scalar, contradicting irreducibility.

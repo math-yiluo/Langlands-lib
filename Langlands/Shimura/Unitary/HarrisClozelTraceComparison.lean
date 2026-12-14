@@ -205,7 +205,7 @@ for rational classes without a partner. Then the
 trace of `R(φ) I_θ` on the canonical quotient of the division group is half the trace of `r(f)`
 on the canonical quotient of `G₀`. -/
 theorem divisionTwistedTrace_eq_half_unitaryTrace (hG : IsConnectedReductive Gd)
-    (p : Langlands.Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+    (p : Langlands.Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
     [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
     [Algebra.IsCentral (FiniteCompletion F p) Δ]
     (tp : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)

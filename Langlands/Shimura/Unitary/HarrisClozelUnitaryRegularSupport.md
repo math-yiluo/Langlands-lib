@@ -1,8 +1,8 @@
-# Regular unitary contributions at a split division place
+# Regular unitary contributions at a split place
 
 Let $q$ be a rational finite place and $v$ one of the places of $E$ above $q$,
 selected in an enumeration of these places. Suppose $v$ splits in $F$ and $p$
-above $v$ has a division chart $F_p\otimes_F A\simeq\Delta$.
+above $v$ has a central simple algebra chart $F_p\otimes_F A\simeq\Delta$.
 `splitUnitaryProjection` maps the rational local unitary group at $q$ to
 $\Delta^\times$ by taking the factor at $v$, using the inverse of the split
 graph isomorphism and applying the chart at $p$.
@@ -12,7 +12,7 @@ test retaining $q$ and regular projected support of its factor there. Every
 rational norm-one point contributing to the unitary trace then has regular
 coordinates in $A^\times$.
 
-`SplitDivisionExceptionalTests.regularSupport_pair` gives this conclusion and
+For a division chart, `SplitDivisionExceptionalTests.regularSupport_pair` gives this conclusion and
 regular twisted norm support of the division test. The division factors at $p$
 and its conjugate are the two exceptional tests in the chart, with the local
 involution on the conjugate factor. The unitary factor at $q$ must equal their

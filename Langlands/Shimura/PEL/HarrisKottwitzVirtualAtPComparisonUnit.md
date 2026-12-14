@@ -1,0 +1,5 @@
+# Local comparison unit of a descended form
+
+`returnedForm` writes a pairing after right multiplication by the inverse of the norm conjugator. In these coordinates the Hodge pairing has the expected right adjoint for the rational entry, because the conjugator intertwines the rational entry and the norm and their multipliers agree.
+
+`exists_local_unit` assumes a perfect alternating form with the specified adjoint identities, the one-step Frobenius law, and commutation of the twisted operator with the transported rational right action. It applies the regular centralizer comparison `VirtualForms.exists_fixed_unit` to the two transported forms over the unramified field. Transporting the resulting identity back, `comparison_fixed` shows the comparison element is fixed by coefficient Frobenius. Injectivity of the inclusion used here follows by tensoring the subfield inclusion over the rationals. Cyclic descent gives an involution-fixed unit over the base local field with the required comparison identity.

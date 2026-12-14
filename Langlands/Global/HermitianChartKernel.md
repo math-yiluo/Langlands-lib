@@ -1,0 +1,7 @@
+# Extension of the Hermitian kernel limit from a chart
+
+Assume every nonzero rational symmetric level is a unit. `HasFrameErrorMajorant` bounds the difference between a test and its approximants by the real parts of integrable functions tending to zero almost everywhere for the frame Haar measure. These functions have a common integrable bound and their phase coefficients have a common summable bound.
+
+Dominated convergence first in each integral and then in the frequency sum shows that the phase series tend to zero. For each approximant, periodizing the absolute value of the kernel gives a nonnegative real weight that dominates the norm of the original weight. Multiplying the majorant by this new weight and taking real parts gives the required integral bound. Absolute summability provides a continuous level density, so the limits of these bounds are precisely the real parts of the phase series. This proves `HasFrameErrorMajorant.kernelError`.
+
+`isFrameKernelLimit_of_chart` assumes a limit on continuous compactly supported tests with closed support in a given set. Suppose every compact test admits continuous compactly supported approximants there, starting at zero, dominated by its norm, converging almost everywhere for the target measure, and satisfying `HasFrameErrorMajorant`. The absolute values of the approximants also have closed support in the chart. Applying `HasVanishingKernelError.extend` proves the full compact-test limit and integrability.

@@ -1,0 +1,5 @@
+# Local determination and closedness of adelic fibre orbits
+
+Fix finite matching data and an ordinary rational trace representative $g$. Consider a norm-one adele in the ordinary stable fibre or in the twisted stable norm fibre over $g$. `SimilitudeFibreOrbitLocalGlobal` asserts that its full adelic orbit is closed. For any other norm-one adele in the same group, conjugacy by a norm-one adele is equivalent to conjugacy at every place. In the upper group the conjugacy in both assertions is twisted by the chosen cyclic generator.
+
+This is a consequence of rational approximation of fibre classes and compactness modulo the positive scalar torus. Rational approximation can leave an exceptional place for the twisted classes. In this case the extended CM algebra splits there, so the ordered norm identifies the local stable norm fibre with the preimage of a closed ordinary conjugacy class. The finite matching data give representatives of the twisted fibre, and regular local sections separate the classes inside that fibre.

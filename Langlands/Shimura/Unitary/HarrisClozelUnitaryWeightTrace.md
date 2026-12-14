@@ -2,7 +2,7 @@
 
 `IsRepresentedTwistedNorm` records that a given norm occurs either at a contributing rational point of the division test on the norm-one group or as the coordinates of a contributing principal point for the unitary test.
 
-`divisionTwistedTrace_eq_half_unitaryTrace_of_unitaryWeights` proves that the twisted trace of the division test is half the trace of the unitary test. The tests are integrable adelic test functions. The division test has a factorization and regular twisted norm support at a finite division place, and the contributing unitary points are regular. Besides the stated measure hypotheses the comparison requires the following data.
+`divisionTwistedTrace_eq_half_unitaryTrace_of_unitaryWeights` proves that the twisted trace of the division test is half the trace of the unitary test. The tests are integrable adelic test functions. The division test has a factorization and regular twisted norm support at a finite place, and the contributing unitary points are regular. Besides the stated measure hypotheses the comparison requires the following data.
 
 * For a regular unitary twisted norm represented on either side, `HasAlgebraChartTwistedData` gives a real sign place and chart data.
 * For a regular twisted norm with no rational unitary conjugate, each rational point of its fibre has an obstructed real factor.

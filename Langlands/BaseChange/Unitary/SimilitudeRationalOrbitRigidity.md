@@ -1,0 +1,5 @@
+# Local rigidity of rational orbits meeting a level
+
+Fix a group with a trace normalization, a twist fixing the positive scalar torus pointwise, an adelic reference point $x$, a finite tensor level, a place $w$, and a compact subset $K$ of the local group at $w$. The statement `SimilitudeRationalOrbitRigidity` holds for all but finitely many finite places $v$. Suppose a rational point has the same local twisted class as $x$ outside $w$ and $v$, and its local classes meet $K$ at $w$ and the level at $v$. Then its local class at $v$ also agrees with that of $x$.
+
+This is a compactness consequence of local detection of closed rational adelic orbits. Replacing the two components of $x$ by the allowed representatives keeps the resulting adeles in one compact set as $v$ varies outside a finite set. Only finitely many rational twisted classes can meet this set. A class that disagrees with $x$ somewhere outside $w$ can therefore account for at most one exceptional $v$. The reference point need not be rational.

@@ -1,0 +1,9 @@
+# Normalizing an upper cyclic term
+
+The reference for spherical trace replacement is J.-P. Labesse, *Fonctions élémentaires et lemme fondamental pour le changement de base stable*, Duke Math. J. 61 (1990), §5, Proposition 9, pp. 527–528. This module derives the normalization needed to use an irreducible twisted character in `SimilitudeFiniteTraceSpectrum`.
+
+`SimilitudeCyclicTerm` consists of a representation of the upper cyclic extension whose restriction is admissible and irreducible. The extension is irreducible and the distinguished generator fixes every hyperspecial vector. Its `distribution` uses the Haar measure of volume one on the upper hyperspecial subgroup.
+
+`finrank_upper_fixed_one` starts with a nonzero hyperspecial fixed space. The Iwahori subgroup fixes these same vectors, so Jacquet detection yields a principal series model. The principal series has a one-dimensional fixed space by the Iwasawa decomposition. The spherical constituent criterion and the equivalence with the model give dimension one for the original space of fixed vectors.
+
+`exists_similitudeCyclicTerm` first scales a twisting isomorphism by the cyclic normalization lemma so its power at the extension degree is the identity. If the hyperspecial space is zero, this already suffices. Otherwise the inverse intertwiner preserves the fixed line because the action preserves the hyperspecial subgroup. Its scalar on a nonzero vector rescales the forward intertwiner to fix that vector. Taking the degree power on the same vector shows that this scalar has degree power one, so the new intertwiner still defines a cyclic extension. The extension restricts to the given representation, which proves irreducibility. Linearity in the twisting endomorphism gives the original twisted distribution as a nonzero multiple of the normalized one.

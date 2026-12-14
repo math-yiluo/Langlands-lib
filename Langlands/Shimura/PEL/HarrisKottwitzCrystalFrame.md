@@ -1,0 +1,7 @@
+# Crystalline coordinates for the Frobenius algebra
+
+This is the linear algebra part of comparing the period in `VirtualDatum.IsVirtualFrame` with the ordered norm. `CrystalFrame` retains the injective semilinear coordinates whose image spans the dual isocrystal, the left action of the coefficient algebra and a right multiplier $N$ for the virtual Frobenius. The comparison presupposes this last equation.
+
+`CrystalFrame.rational` realizes every element of the Frobenius algebra by right multiplication. The center acts by its usual scalar tensors since these commute with the entire regular module. The generator acts by $N$. Pullback is contravariant, so multiplication reverses order, which has no effect in the commutative Frobenius algebra. Induction on the generated algebra gives existence, and evaluation at the identity followed by injectivity of the coordinates gives uniqueness.
+
+`CrystalFrame.realization` extends the action to the frame field $J$. Its restriction to the tensor product over the rationals with $\mathbf Q_p$ is injective by `CrystalFrame.padic_injective`. Indeed, equality on the frame gives equality of the pullbacks as tested against a spanning family of linear forms. These pullbacks factor through the rational tower map and rational Dieudonné realization, both faithful on the relevant Hom spaces. Flatness of $\mathbf Q_p$ preserves the injection into rational endomorphisms. This argument proves faithfulness on the $\mathbf Q_p$-subalgebra only.

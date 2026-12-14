@@ -1,0 +1,7 @@
+# Restriction at the second auxiliary place
+
+`kpTraceEllipticCut` restricts a Schwartz–Bruhat function supported over the regular semisimple locus to the inverse image of the regular elliptic locus under a continuous map to GL. The two parts of the regular locus are open by the local polynomial results used in `Langlands.BaseChange.EllipticTransfer`. Thus `BaseChange.cutOff` applies even though the elliptic locus need not be closed in the ambient group.
+
+`KPComparisonPair.ellipticCut_matching` proves that simultaneous restriction on GL and on the cover preserves matching for all compatible central characters. If $x^n$ is regular semisimple, then $x$ is regular semisimple too. Since they commute, the comparison of their regular algebras in `KPTraceCommutingEllipticity` makes their ellipticity equivalent. The same argument applies to scalar translation, which preserves regularity. A covering central translation projects to such a scalar translation. Thus every integrand contributing to either central average along the corresponding conjugacy orbit acquires the same factor, the ellipticity indicator of $x$. Move that constant outside both orbital integrals and apply the original matching identity.
+
+`KPComparisonPair.ellipticCut` assembles a pair at the second auxiliary place, assuming the two auxiliary places are distinct and the covering projection is continuous. Both tests now have elliptic support, giving vanishing at nonelliptic orbits directly. Preservation of character traces is a separate issue.

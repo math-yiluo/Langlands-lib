@@ -1,0 +1,9 @@
+# Separation by a central element above an ambient character
+
+Fix a real block shape and a character $χ$ of the ambient enveloping center. Write $f$ for `realInducedCenterProjection` into the center of the product of the complex matrix blocks. `RealDiagonalCenterSeparationStatement` gives an ideal criterion. Let $I$ be an ideal of the latter center. Suppose that for each diagonal parameter $μ$ with $ψ_μ\circ f=χ$, where $ψ_μ$ is `matrixLeviDiagonalCharacter`, there is some $y\in I$ with $ψ_μ(y)\ne 0$. Then a single ambient central element $z$ satisfies $χ(z)=1$ and $f(z)\in I$.
+
+This is a derived tool for bounding projected images in real parabolic induction. `realDiagonalCenterSeparation_image` applies it to the elements carrying a subspace $S$ into a subspace $T$. When $S$ is stable under the Levi center these elements form an ideal by commutativity, even if $T$ has no stability property. The element used for each diagonal parameter may depend on that parameter.
+
+The proof uses the finiteness theorems of `BlockEnvelopingCenterFiniteness` twice. First, the injective diagonal polynomial map is finite. A maximal ideal of the matrix product center lifts to a maximal ideal in the polynomial ring. The Nullstellensatz identifies it with evaluation at some tuple. Contracting gives `matrixLeviDiagonalCharacter_of_maximal`.
+
+Now pass to ordinary matrix coordinates in the ambient center. If no such $z$ exists then the contraction of $I$ is contained in the kernel of the ambient character, since any nonzero value could be scaled to one. The Levi center is finite over the ambient center by `blockCenter_moduleFinite`. Going up gives a prime containing $I$ with contraction equal to the character kernel. It is maximal by integrality. By the first step it is the kernel of some $ψ_μ$. Complex algebra characters with equal kernels agree, by subtracting the scalar value from each element. Thus $ψ_μ$ lies above $χ$, contradicting the hypothesis on $I$.

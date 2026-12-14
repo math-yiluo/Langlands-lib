@@ -1,0 +1,7 @@
+# Virtual frame from a period isometry
+
+`CrystalPeriod.PeriodIsometry.isVirtualFrame` gives the `VirtualDatum.IsVirtualFrame` comparison for the twisted point attached to a period isometry. Here the original space is the rational Dieudonné module of the abelian tower. The endomorphisms act through crystalline pullback, and the form is defined using `frameOperator` for a Weil duality isomorphism and a rational map to the dual abelian scheme.
+
+The hypotheses include compatibility of the coefficient embedding with the $p$-adic base and Frobenius, its fixed-field property, spanning by the descended dual, the commutation and polarization identities for Frobenius, and the normalized form and its equivariant isometry. The additive `coordinates` map is the isometry followed by inclusion into the full dual. Its range is precisely the descended dual, so it is injective with spanning image. The left-action equality follows from the isometry. The one-step and full-period identities follow from `frame_phi`, `dualF_eval` and `frame_period`.
+
+For the remaining integral comparison, `exists_scaled_dual` gives a nonzero scalar taking a prescribed dual vector to the base change of a Witt functional. Evaluating at simple tensors identifies its integral values. The identity `extendDualLift_baseChange` then transfers the same scalar through the Weil comparison and the polarization. Evaluating the normalized form and applying the isometry gives exactly the required factor times the Harris pairing.

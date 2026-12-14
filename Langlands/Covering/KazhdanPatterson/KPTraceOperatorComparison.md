@@ -1,0 +1,7 @@
+# Comparison of central test operators
+
+`kpTraceCentralTrace` records regular ellipticity on the rational support of a cut central test and the trace of its trace-class integrated action on the measured quotient by rational points. `kpTraceCentralTrace.expansion` obtains a finite expansion from `kpTraceOperatorTrace.expansion` using the continuity and compact support of the cutoff average.
+
+`kpTraceMatchedTests.operatorComparison` proves equality of such traces on the determinant norm-one group and on the cover modulo the lifted split centre. It assumes the linear Haar measure is the pushforward of the covering one, the initial covering test is anti-genuine and the full central averages satisfy `kpTraceMatchedTests`. In particular the full averages must factor, with matching at all places and exceptional vanishing at an auxiliary place. Both cut tests must satisfy `kpTraceCentralTrace`.
+
+For the ordinary group, the centralizer quotient is compact by `adelicRegularCentralizerCompactQuotient` and the orbit is closed by `isClosed_normOneRationalConjugacyOrbit`. The corresponding pair of properties on the cover follows from `kpSplitCentreRational_compact_closed`. Apply the expansion lemma with the inclusion into adelic GL and the covering projection followed by this inclusion, respectively. Then `kpGoodRegularSupport` supplies the arithmetic input to `kpTraceMatchedTests.compare`. The result compares integrated operators and does not identify their individual spectral constituents.

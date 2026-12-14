@@ -1,0 +1,7 @@
+# Cartan sums and compact corner characters
+
+Let the image of the integral lift in a spherical model be the compact open subgroup $I$. Suppose that the $I$-fixed space of an admissible representation is a line, and that a fixed vector $x$ and linear form $L$ with $L(x)=1$ realize the spherical vector as $g\mapsto L(\rho(g)x)$. Then `cornerCharacter_eq_cartanSum` computes the character of the ordinary compact double coset at a dominant Cartan representative $t$ as the model Cartan sum.
+
+This is an internal comparison of `CoverSphericalModel.cartanSum` with `kpSphericalCornerCharacter`. The map `integralInto` lifts integral matrices into $I$. It induces `cartanCornerEquiv` from the Cartan quotient to $I/(I\cap t I t^{-1})$. Indeed, equality modulo the latter subgroup implies equality of the translates modulo the integral and central images, so `cartan_mk_eq_iff` proves injectivity. Conversely `t_inv_mul_κ_mul_t_of_antitone` shows that the Cartan stabilizer lifts into the intersection. Surjectivity follows from the image condition.
+
+The translated vectors agree for representatives of the same coset since $x$ is fixed by $I$. Thus `cartanSum_eq_finsum` reindexes the sum through this equivalence. By `integratedAction_doubleCosetIndicator_of_mem_fixedVectors` the integral of the indicator is the sum of translates times the measure of $I$, which cancels against the normalization in the compact corner. Applying $L$ to `cornerAction_eq_distribution_smul` gives the scalar formula.

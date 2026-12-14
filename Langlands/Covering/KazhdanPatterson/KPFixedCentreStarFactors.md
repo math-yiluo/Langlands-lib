@@ -1,0 +1,9 @@
+# Geometric comparison for products with the local star corrections
+
+This module derives a sufficient product criterion for comparing the finite geometric expansions in the fixed-centre form of the Flicker–Kazhdan correspondence (1986, §§8 and 18). It uses the rational power lift and the finite twisted star coordinates of `KPTraceFiniteStar`.
+
+For each rational root with regular elliptic power, `KPTraceCoverData.HasInfiniteStarMatching` asks for coefficients at the infinite places completing the finite signs to a family of product one. At each infinite place the covered test on conjugates of the power lift corrected by the determinant factor and that coefficient must agree with the linear test on conjugates of the root after weighting by the respective Weyl factors.
+
+`compare_of_test_products` assumes this condition, finite matching with a designated place, continuous local tests whose products give the full central averages, anti-genuineness of the initial covered test, compatible ambient measures and finite expansions of the cutoff averages. It proves equality of the two expansions.
+
+The reciprocal family gives a restricted representative of the rational power with the specified local corrections. The power of a lift commutes with lifts of the base centralizer since the kernel is killed by the covering degree. Central corrections preserve commutation. The covered conjugacy function therefore descends to the quotient by the local centralizer of the root. Continuity follows from continuity upstairs by the open projection and the quotient map. At finite places the cover equivalence takes the corrected lift to the twisted star value, and conjugation is independent of the chosen lift of the conjugator. At infinity the pointwise identities give integral identities for the common measures. The two test products now yield the orbital products and the support implication needed by `compare_of_orbit_products`.

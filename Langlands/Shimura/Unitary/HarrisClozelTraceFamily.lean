@@ -123,7 +123,7 @@ theorem exists_trace_multiplier [IsCMField F] [FiniteDimensional E A]
     (_hn : 3 ≤ n ∨ ∃ ρ, ρ ≠ C.distinguished)
     (_hqs : ∀ w : Langlands.Global.FinitePlace E, ¬ IsSplitPlace E F w →
       IsQuasiSplitAt D.toSecondKindInvolution n w)
-    (p : Langlands.Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+    (p : Langlands.Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
     [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
     [Algebra.IsCentral (FiniteCompletion F p) Δ]
     (tp : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)
@@ -165,7 +165,7 @@ theorem exists_trace_multiplier [IsCMField F] [FiniteDimensional E A]
     (fun S => isOpen_forall_atPlace_mem_unitaryGoodLevels D S)
   refine ⟨fibreWeightConstant D NE NF / 2,
     div_ne_zero (fibreWeightConstant_ne_zero D NE NF) two_ne_zero, ?_⟩
-  intro Φ C hn hqs p Δ _ _ _ _ tp S fLocal U φ hφ hφI hfac hsupp μreal _ _ f hf hfI ha hep hreg
+  intro Φ C hn hqs p Δ _ _ _ _ _ tp S fLocal U φ hφ hφI hfac hsupp μreal _ _ f hf hfI ha hep hreg
     φS fS hloc hφT hfT
   have hgood : ∀ q : Global.FinitePlace ℚ, (.inr q : Place ℚ) ∉ T → IsDivisionGoodPlace D q := by
     intro q hq

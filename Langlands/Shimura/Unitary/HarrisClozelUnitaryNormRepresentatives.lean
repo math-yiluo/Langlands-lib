@@ -176,7 +176,7 @@ end Reselection
 
 section Expansion
 
-variable (p : Langlands.Global.FinitePlace F) {Δ : Type} [DivisionRing Δ]
+variable (p : Langlands.Global.FinitePlace F) {Δ : Type} [Ring Δ] [IsSimpleRing Δ]
   [Algebra (FiniteCompletion F p) Δ] [FiniteDimensional (FiniteCompletion F p) Δ]
   [Algebra.IsCentral (FiniteCompletion F p) Δ]
   (tp : FiniteCompletion F p ⊗[F] A ≃ₐ[FiniteCompletion F p] Δ)

@@ -1,0 +1,9 @@
+# Lowering through the first-block grading
+
+`RealInducedCenterGradesStatement` supplies both central lowering conditions of `RealInducedCenterLoweringStatement` from conditions on a representation $ρ$ of the diagonal blocks. The map $g$ injects the tensor coefficient space into that representation. `RealInducedDiagonalAction` requires it to intertwine the diagonal block units, with the normalization of induction included on the coefficient side.
+
+Write $D$ for the action of the first block projector on the finite tensor factor, and $H_n$ for `realGradeTail`, the sum of its integral eigenspaces of degrees at least $n$. Suppose $H_0$ is the whole space and $H_{m+1}=0$ for some natural number $m$. In degree zero assume the block projection of a central element sends the image of the degree into $g(U)$. In each positive integral degree assume the block projection of a central element kills the image of that degree. Each element must have value one under $χ$.
+
+The conclusion is lowering from the whole space to $U+H_1$ and from $H_1$ to zero. This argument derives a filtration version of the matrix projection formula in `RealInducedCenterProjection` for ordinary two-block induction. It does not require the coefficient itself to split as a parabolic representation.
+
+`realInducedCenterGrades` uses independence of eigenspaces to split off degree $n$ in $H_n$. The resulting projection commutes on $H_n$ with every operator commuting with $D$. Diagonal block units have this property. Strictly upper block units take $H_n$ to $H_{n+1}$ by the commutator calculation in `RealInducedGrading`. Consequently a parabolic evaluation with image in $H_n$, followed by projection to degree $n$ and then by $g$, satisfies the hypotheses of `projected_apply`. Injectivity of $g$ recovers the required inclusion modulo $H_{n+1}$. In positive degrees the proof composes these lowering steps by `RealInducedCenterLowers.trans` until the tail vanishes.

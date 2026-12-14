@@ -1,0 +1,7 @@
+# Trace equations with prescribed archimedean sectors
+
+`SimilitudeIsolatingTests.SectorPair` records projected adelic tests with the original finite factors and the trace equation for their integrated actions. The upper compact types repeat the given lower ones. If the upper scalar character descends through the norm, the lower projection uses the descended character. Otherwise the lower integrated action vanishes.
+
+`exists_sectorPair` derives this data for a spherical norm pair from global trace comparison, spherical trace replacement and fixed-level elementary matching. It assumes that the tensor levels at the prescribed place lie in the two chosen local levels under the charts, that the local Haar measures agree, and that the archimedean charts are compatible with the levels.
+
+The proof uses `exists_similitudeMatchingArchimedeanTests` to replace the real factors. For each regular elementary pair, `atLevelVariation` at the prescribed place leaves the real matching and stabilizing cutoff intact. The original finite matching away from that place combines with `SimilitudeRealizationCharts.localMatch` there. Global comparison now gives the elementary trace equations. When the character does not descend, `similitudeIntegratedAction_eq_zero_of_scalar` applies to every lower variation at the level since its real factor stays fixed. Finally `similitudeSectorIdentity` gives the equation on the spherical pair, which restores the given finite factors by `vary_self`.

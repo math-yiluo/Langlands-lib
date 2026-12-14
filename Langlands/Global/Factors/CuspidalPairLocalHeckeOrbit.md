@@ -1,0 +1,7 @@
+# Local Hecke equations for products of cusp forms
+
+For a cuspidal realization $T$, `sphericalLocalOrbitSpace` is the image of the vectors fixed by the local integral subgroup under evaluation along the right local orbit of a fixed adele. The space depends on both the place and the chosen adele.
+
+Take a function in `ArchimedeanJacquet.sphericalPairSpan T T' S`. At a place outside $S$, restrict it to a right local orbit in either block of the Levi, keeping the other argument fixed. `fst_mem_orbitSpace` and `snd_mem_orbitSpace` show that the result belongs to this image for $T$ and for `dualRealization T'`, respectively. Indeed, restriction is linear, so it suffices to check the product generators. The fixed argument contributes a scalar and the other vector is fixed by the local integral subgroup by the definition of the span.
+
+`sphericalPairSpan_localHecke` then gives the spherical Hecke equations in each variable separately, also after constant rescaling. It assumes spectral presentations of the two realizations, including the dual on the second block, and a place outside both exceptional sets with irreducible admissible components. The eigenvalues are those of these presentations. The proof applies `CuspidalSpectralPresentation.isSphericalHeckeEigenfunction_localOrbit` to the vectors representing the restrictions. These are the two equations needed for the untwisted Levi coefficient of a two-block induced section.

@@ -1,0 +1,5 @@
+# Uniform integrality of conjugates of a regular power
+
+Let $x$ be an invertible rational matrix over a number field and suppose $x^n$ is regular semisimple. `kpTrace_integral_pow_iff` proves that outside a finite set of places, for every local $g$, the conjugate $g^{-1}xg$ belongs to the integral general linear group exactly when its $n$th power does. The exceptional set is independent of $g$.
+
+The proof uses `BaseChange.regularMatrixCentralizerAlgebra` to write the matrices of $x$ and $x^{-1}$ as polynomials in the matrix of $x^n$. The ring homomorphism `kpTraceConjMatrix` combines scalar extension with conjugation by $g$. By polynomial induction it sends a polynomial in a matrix to an integral matrix whenever the image of the input matrix is integral, outside a finite set depending on the polynomial. For constants this follows from the restricted product condition for `kpNumberFieldAdeleDiagonal`, since conjugation fixes scalar matrices. The two polynomials therefore control both matrices required by `GeneralLinearGroup.integralSubgroup`. The opposite implication is closure under powers.

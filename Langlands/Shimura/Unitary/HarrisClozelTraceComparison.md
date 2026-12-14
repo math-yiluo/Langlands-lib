@@ -59,7 +59,7 @@ operator `r(f)` is `canonicalIntegratedAction ℚ G₀ hG₀ f hfI`, and
 - `isConj_coord_of_isTwistedConjugate`: conjugate points of `Γ₀` (twisted conjugacy for the
   identity) have conjugate coordinates in `Aˣ`.
 - `divisionTwistedTrace_eq_half_unitaryTrace`: let `p` be a finite place of `F` with an
-  identification `tp` of `F_p ⊗_F A` with a central division algebra `Δ` over `F_p`, let `φ` be a
+  identification `tp` of `F_p ⊗_F A` with a central simple algebra `Δ` over `F_p`, let `φ` be a
   smooth compactly supported integrable test on `AG`, factored over a finite set `S` of places as
   `fLocal` with levels `U` (`hfac`) and with regular twisted norm support at `p` (`hsupp`), let
   `μreal` be a Haar measure on the complex group, and let `f` be a smooth compactly supported

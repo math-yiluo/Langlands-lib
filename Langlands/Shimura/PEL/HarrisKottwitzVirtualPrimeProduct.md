@@ -1,0 +1,7 @@
+# Products of evaluations at a prime
+
+Let $M$ be a number field and let $e$ embed a characteristic-zero field $J$ into $\overline{\mathbb Q}_p$. Fix a map $\theta$ from the complex numbers into that closure. The multiplicative map `primeProduct` on $J\otimes_{\mathbb Q}M$ multiplies the evaluations $j\otimes m\mapsto e(j)\theta(i(m))$ over all complex embeddings $i$ of $M$ inducing a specified prime $w$ via $\theta$.
+
+For totally complex $M$, `primeProduct_galois` computes the action of a $\mathbb Q_p$-automorphism on this product by postcomposition on $e$. Indeed `GeometricChart.galoisCMEmbeddingPerm` permutes the factors, preserving the prime by invariance of the valuation. For $J$ supplied by `FrobeniusExtension`, every automorphism over $J$ thus fixes the product, so infinite Galois descent gives `primeProduct_mem_range`. Arithmetic Frobenius on the first tensor factor acts through the inverse geometric Frobenius on the product, as shown in `primeProduct_frobenius`.
+
+Consequently, if $1\otimes g$ is a cyclic norm of $b$ over $r$ iterates, `primeProduct_cyclic` expresses the valuation of its product as the $r$-th power of the valuation of an element of $J$. The proof takes that element to be the descended product of $b$ and uses valuation invariance again. This is the local norm calculation for a regular field, expressed through embeddings to avoid choosing a completion isomorphism.

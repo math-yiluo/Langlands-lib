@@ -1,0 +1,9 @@
+# The unit orbital identity in odd covering degree
+
+`KPUnitHeckeOdd` is the odd-degree case of the unit comparison in Kazhdan–Patterson, *Towards a generalized Shimura correspondence*, §5, Corollary 5.4. It uses `KPUnitHeckeComparison` for the precise Steinberg model, compatible characters on the scalar and covering centers, normalized integral splitting and unit spherical functions. In particular it applies at all elements whose $n$-th power is regular semisimple, in any rank $r$ over a characteristic-zero nonarchimedean local field $F$.
+
+The hypotheses are odd nonzero degree $n$ prime to the residue characteristic and coprime to the least common multiple of the composite integers through $r$, a primitive $n$-th root in $F$, either orientation of the Hilbert pairing and a faithful coefficient character. The valuation condition is written $|n|_F=1$.
+
+The proof `kpUnitHeckeOdd` specializes `kpUnitHeckeComparison_of_smallSigns`. The latter uses `kpUnitHeckeComparison_of_primeFactors`, transporting $|n|_F=1$ to the coefficient field of the prime block by compatibility of valuations. For each exceptional prime $d\mid n$, `kpPrimeJordanShift` supplies a shift $u=\eta(I+\pi^a b)$ and a comparison with signed slope factor. `kpPrimeShiftWeyl` cancels the positive part of this factor. If $n$ is odd, $d$ is odd and $(-1)^{(d-1)a}=1$. The odd-degree star map has no sign correction, proving the comparison.
+
+For even degree the reduction assumes `KPFactorStarSign` for the factorization of the star sign and `KPSmallPrimeShiftSign` for the equality of the prime block sign with $(-1)^{(d-1)a}$ in dimensions two or three. Coprimality with composites excludes $r\ge 4$ in that case. The proof uses faithfulness to send the sign root of $-1$ to $-1$ in the complex numbers. These two sign hypotheses are inputs to the even-degree implication only.

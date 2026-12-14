@@ -1,0 +1,7 @@
+# Compact support of full central averages on closed orbits
+
+The geometric comparison in Flicker–Kazhdan (1986, §§8 and 18) involves orbital integrals with a central character. The following support argument is derived for use with the cutoff convention of `KPTraceCentralTest`.
+
+`KPTraceCentralTest.CompactOnOrbit` means that the full central average, evaluated on conjugates of a fixed element, has compact support on the quotient by its centralizer. In `compactOnOrbit` the rational central subgroup is parametrized by a subgroup of rational scalars, and a continuous idele character takes the scalar corresponding to $a$ to the diagonal idele of $a^r$. The determinant condition and compact support of the cutoff average imply that only finitely many rational central translates of this average can meet the orbit. The central summation formula thus expresses the full orbital function as a finite sum. Each translate restricts to a compactly supported function on the closed orbit and pulls back by the orbit homeomorphism to a compactly supported function on the quotient.
+
+`compact_linear` applies this argument to a regular semisimple rational element in the determinant norm one group. For a regular elliptic power with good lift, `compact_projected` uses closedness of the covered orbit modulo the split centre and transports compact support to the linear orbit space of the root by `kpTraceOrbitHomeomorph`.

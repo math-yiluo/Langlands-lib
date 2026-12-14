@@ -1,0 +1,7 @@
+# The quadratic sign of an integral prime shift
+
+`kpSmallPrimeShiftSign_two` proves `KPSmallPrimeShiftSign F 2 n` for nonzero even degree with a primitive $n$th root in $F$ and $2$ a unit. `KPQuadraticShiftSign` packages the implication proved by `kpQuadraticShiftSign`. This is the quadratic case of the sign comparison for the integral shift in `KPUnitHeckeOdd`.
+
+Write $g=su$, with $u=\eta(1+\pi^a b)$ as in the shift hypotheses. Since the reduction of $g$ has irreducible characteristic polynomial, its centralizer contains no nontrivial unipotents. The convergence of the residue-characteristic powers of $u$ therefore gives $\bar u=1$. The torsion trace calculation `kpQuadraticScalarPower_trace` gives $\operatorname{tr}(s)=0$, so $\bar g=\bar s$ has characteristic polynomial $X^2+\det(\bar g)$. Any square root of $-\det(g)$ would be a unit and give a root after reduction.
+
+Cancelling the nonzero scalars in the commutation relation gives $sb=bs$. By `kpQuadraticTorsionTrace` applied after reduction, $\operatorname{tr}(sb)$ is a unit. Thus $\operatorname{tr}(g)=\eta\pi^a\operatorname{tr}(sb)$ is a uniformizer power times a unit. The quadratic Hilbert character of the nonsquare unit $-\det(g)$ is trivial on units and nontrivial by nondegeneracy. Decomposing a witness to nontriviality into a unit times a uniformizer power gives value $-1$ on $\pi$. Now `kpRankTwoTraceSign` gives the sign $(-1)^a$.

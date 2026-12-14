@@ -1,0 +1,5 @@
+# Lifting a cyclic vector to the integral module
+
+Consider an algebra acting by matrices over a commutative local ring with finite residue field. A local map to an algebraic extension of that residue field defines a geometric reduction of the action. If some vector there has spanning orbit, `integralGenerator` chooses a vector over the local ring whose orbit is the entire free module. `basisGenerator` expresses the result in any chosen basis.
+
+The residue action absorbs scalar multiples since the residue map is surjective. Thus `residueGenerator` descends the geometric cyclicity criterion. Lift the resulting vector entry by entry and choose operators sending its reduction to the standard basis vectors. Applying these operators to the lift gives the columns of a matrix congruent to the identity, so its determinant is a unit. The inverse expresses any target vector as a combination of the columns. The same combination of operators takes the lift to that target. This is the integral step in constructing an equivariant frame of a period lattice.

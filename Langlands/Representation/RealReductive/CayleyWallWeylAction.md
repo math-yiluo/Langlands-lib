@@ -1,0 +1,7 @@
+# Compact Weyl actions in the split parameter space
+
+`IsWallWeylAction` identifies a compact Weyl element $j$ with a split index $w$ when $w^{-1}$ acts on every transported compact parameter as $j$ does before transport. Given an inner-type group, a positive system on the compact inverse Cayley Cartan and one parameter whose transport is real and regular on the coroots, `existsUnique_wallWeylAction` supplies a unique such index for each $j$.
+
+The argument uses `compactCartanCentralCharacter_cartanConjForms` and `splitWallParameter_character`. The orbit criterion `cartanSliceParameterCharacter_eq_iff` then supplies an index for each parameter separately. For any direction $b$, consider the line $a+t b$ through the regular parameter $a$. The Weyl group is finite, so some index works at two distinct real values of $t$. Subtracting the linear identities gives agreement at $b$ and substituting back gives agreement at $a$. The regular orbit has no repetitions, so this index is the one determined by $a$, independently of $b$.
+
+`wallWeylFiber_iff` uses the inverse Cayley formula for the rates and injectivity of `compactWallWeight` at the regular parameter. It identifies membership in a compact coefficient fiber with agreement of actions on the full parameter space. Consequently `wallWeylSign_eq` replaces the determinant sum evaluated at any such seed by `wallActionSign`, which depends only on the two Weyl actions. This removes the seed from the sign in `limitWallCoefficient`.

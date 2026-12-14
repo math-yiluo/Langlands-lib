@@ -1,0 +1,7 @@
+# Signed integral degrees of the exterior translation tensor
+
+`RealExteriorSignedGradesStatement` verifies the two grading bounds of `RealInducedSignedGradesStatement` for every exterior translation tensor in a `TranslationFrame` and any real Levi coefficient. For the operator acting on the exterior factor by the first block projector, the sum of integral degrees at least $-n$ exhausts the tensor product for some natural number $n$. The sum of degrees at least $r+1$ is zero for some natural number $r$.
+
+The integer `realExteriorBlockDegree` sums first-block occurrences in all the exterior subsets and subtracts the corresponding sum for the dual subsets. `realExteriorBlockDegree_action` uses the ordinary exterior tensor basis transported by `TranslationFrame.chart`. The exponential of the real first block projector gives a diagonal flow in these coordinates by `TranslationFrame.action_chart`. The formula `realSegmentTranslationTensor` then gives an exponential with exponent equal to the flow parameter times the signed degree. Differentiation by `TranslationFrame.slope` gives the eigenvalue formula in any frame.
+
+`realExteriorSignedGrades` uses the sum of absolute values of these finitely many integer degrees as a common bound. Simple tensors with the transported basis in the second factor span the full coefficient space. They all lie above the lower cutoff. For any degree above the upper cutoff they lie in the sum of the other eigenspaces, so independence of eigenspaces forces that degree to vanish. This proof also covers an empty basis.

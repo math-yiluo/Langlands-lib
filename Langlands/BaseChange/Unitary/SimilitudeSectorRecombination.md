@@ -1,0 +1,7 @@
+# Recombining the projected trace equations
+
+`SimilitudeScalarTransfer` describes a pair of real tests in given charts. They are tensors with repeated compact types. Integration of the upper scalar factor against any continuous function of the scalar norm agrees with integration of the lower scalar factor against that function. This condition comes from the scalar pushforward construction of matching real tests.
+
+`SimilitudeIsolatingTests.trace_of_sectorPairs` assumes this transfer for the real components of isolating tests in charts compatible with their levels. If there are `SectorPair` witnesses for every choice of compact types and upper character, the original tests satisfy `SimilitudeTracePairIdentity`.
+
+Use `exists_traceCoefficients` with the identity below and the twist above. It gives continuous translated traces on the two scalar tori. For a character pulled back along the torus norm, scalar transfer and compatibility of the norms identify the moments multiplying the two projected traces. The projected trace equation therefore compares the two coefficients with the prescribed trace scalar. For every other character the projected lower action vanishes, so the upper coefficient vanishes as well. `eq_mul_pullback_of_character_integrals` compares the translated traces pointwise. Evaluation at the identity gives the claimed equation without any division by a scalar moment.
