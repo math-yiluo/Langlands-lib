@@ -488,6 +488,53 @@ shows that a nonzero witness in \(F_\omega\) suffices for nonvanishing on
 the larger space. This restriction argument gives neither continuation on
 arbitrary smooth sections nor a spanning result for their residue images.
 
+#### From the constant term to finite-place isotypy
+
+The kernel comparison on p. 114 explains how the two hypotheses of
+`kpThetaFiniteComponentKFiniteReduction` arise. For the continuations
+of the Eisenstein series and long intertwining integral in
+`KPExceptionalGlobalKernelKFiniteStatement`,
+[`kpExceptionalGlobalKernelKFinite`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalGlobalKernelKFiniteProof.md)
+gives a normalized long limit \(\widetilde I\). For any such limit and
+any Eisenstein residue \(\theta\), each \(f\in F_\omega\) satisfies
+\[
+  (\theta f)_B=\widetilde I f,\qquad
+  \theta f=0\ \Longleftrightarrow\ \widetilde I f=0.
+\]
+The reverse implication is what lets a map defined using \(\theta f\)
+descend to the image of the long operator.
+
+* `kpExceptionalResidueLocalFactorizationKFinite_of_inputs` takes this
+  kernel comparison and the continuation statement proved by
+  `kpEisensteinContinuationKFinite` to deduce local factorization.
+* `kpExceptionalResidueNonvanishingKFiniteReduction` takes the same two
+  hypotheses and the long-operator nonvanishing statement proved by
+  `kpExceptionalLongIntertwinerNonvanishingKFinite` to deduce
+  nonvanishing of the residue on \(F_\omega\).
+
+For Theorem II.2.1, p. 118,
+[`kpThetaFiniteComponent_of_kFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteComponentOfKFinite.md)
+deduces `KPThetaFiniteComponentStatement` from
+`KPThetaFiniteComponentKFiniteStatement`. The smooth assertion takes a
+continuation and residue map on the full section space as given. In
+matrix size greater than one the proof restricts them to \(F_\omega\).
+The finite-place action commutes with the compact group at infinity.
+[Averaging against finite weights](../../Langlands/Covering/KazhdanPatterson/KPResidueAverageIsotypy.md)
+produces sections in \(F_\omega\) and commutes with taking the residue.
+For the admissible irreducible local image, this transfers isotypy to
+the full smooth residue span. Sizes zero and one use a separate direct
+argument.
+
+Finally,
+[`kpThetaFiniteFactorizationFromLocal`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteFactorizationReduction.md)
+deduces `KPThetaFiniteFactorizationStatement` from single-place isotypy
+and `KPThetaFiniteLocalTypeStatement`. The latter follows from
+[`kpThetaFiniteLocalTypeStatement`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteLocalTypeProof.md).
+The bound of one on the dimension of the fixed space at almost every
+finite place gives uniqueness of a fixed line when it exists. The
+restricted tensor product assertion still takes nonzero reference
+vectors fixed outside a finite set as data.
+
 ### Whittaker coefficients of the exceptional forms
 
 The modules of this subsection state, over a number field, the limit

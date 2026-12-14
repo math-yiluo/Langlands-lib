@@ -9,7 +9,7 @@ results are its Lean declarations.
 
 ## Notes
 
-- [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covers, genuine local representations, multisegment classifications, exceptional representations, global Eisenstein series and their Whittaker coefficients, including the scope of the compact-finite continuation and residue theorems, and the local and global metaplectic correspondence.
+- [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covers, genuine local representations, multisegment classifications, exceptional representations, global Eisenstein series and their Whittaker coefficients, the scope of the compact-finite continuation and residue theorems, compact averaging for finite-place isotypy, and the local and global metaplectic correspondence.
 
 - [The centre and the meticity witness in the global metaplectic correspondence](../notes/covering/kp-global-lift.md) — Compares the finite-place forms of Flicker–Kazhdan §28, the conditional twisting obstruction and the trace hypotheses needed for uniqueness.
 
