@@ -1,0 +1,7 @@
+# Local support of the corrected star transform
+
+Over a characteristic-zero nonarchimedean local field, `kpRegularStarOpen` proves that at any matrix with regular semisimple power, the corrected star map sends the neighborhood filter onto the neighborhood filter of its value. This follows from `kpRegularStarContinuity` and the openness at the given matrix of the matrix power map proved in `KPRegularPowerBranches`. Indeed, restrict to a sheet on which projection is injective. Every nearby power in the projected image of the restricted neighborhood determines a unique point on this sheet, namely the corrected star of a root in that neighborhood.
+
+`kpRegularStarSupport` proves `KPRegularStarSupportStatement`. Suppose a linear distribution has local values throughout the fiber of such a power for a two-sided Haar measure, and their Weyl-weighted sum with the corrected lift ratios is nonzero. For every neighborhood of the chosen root, a compact open neighborhood of its star exists inside the star image of the given neighborhood such that any Schwartz–Bruhat function equal to the pullback of its indicator has nonzero distribution value.
+
+To see this, take a compact open sheet inside the star image using the neighborhood result. Shrink the sheet again to satisfy the projected neighborhood condition of `kpRegularStarDistribution`. The projected measure of this smaller sheet is positive and finite by openness, nonemptiness and compactness. Its product with the weighted sum is nonzero, proving the claim by the distribution identity.
