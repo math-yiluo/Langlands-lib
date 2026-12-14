@@ -1,0 +1,9 @@
+# From orbital systems to the geometric comparison
+
+`similitudeGeometricComparisonOfDisintegration` proves `SimilitudeGeometricComparisonOfDisintegration`. Its sole premise is `SimilitudeOrbitalDisintegration D`. In particular the product formula, the vanishing assertion and the constancy of twisted values away from the stabilizing place are analytic hypotheses here.
+
+Choose the two common orbital systems. `exists_geometricMeasures_of_orbital` in `SimilitudeGeometricVolume` extends each system at every point by choosing the quotient measure for the discrete rational intersection inside the centralizer. Restrict these choices to the trace representatives on each side before fixing the parameter. At a regular rational parameter take the reference measures from the same ordinary system. `reference_volume_pos_finite` gives positive finite rational quotient volume $V$.
+
+For this parameter `similitudeAdelicNormFibreCount` supplies the cohomology and lift count $q$. Applying `similitudeGeometricWeights` gives the two weighting identities. The helper `weighted_of_system` uses the transport of Haar measures on the whole fibre. At a trace representative its membership in the rational subgroup also gives the equivalence on rational intersections. Thus `weightedGeometricFibre_of_transport` identifies the orbital measures and rational volumes and applies the weighting identity. On the ordinary side its constancy condition is vacuous. On the twisted side the hypothesis on classes agreeing away from the stabilizing place implies the required constancy in even rank and even degree.
+
+The resulting coefficients are $qV$ and $qV/\gcd(2,n,l)$, as in the rational grouping argument of Clozel, *The fundamental lemma for stable base change*, Duke Math. J. 61 (1990), pp. 288–291, (6.14), (6.17) and (6.22). The two stable orbital sums are unchanged throughout, so their prescribed local factors and empty-fibre vanishing pass directly to the conclusion.

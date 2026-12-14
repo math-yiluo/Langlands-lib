@@ -1,0 +1,7 @@
+# Local vanishing at a singular power
+
+`kpTraceOrbitalZero` asks that the orbital integral vanish for every regular right invariant measure on the centralizer quotient. `kpTrace_singular_power` establishes this property for the linear central average at a regular elliptic element whose power is singular. It assumes matching of the two central averages at all regular powers for a lift projecting to the power map, local constancy and compact support of the two tests, continuity of the covering projection, and vanishing of the covering test over the singular set.
+
+The projected support of the covering test is compact and regular. By `kpTrace_avoid_singular`, sufficiently near the singular power every scalar multiple of every conjugate avoids that support. `exists_kpTraceShift` supplies a nearby shift of the root by a scalar matrix, with regular elliptic power and unchanged linear central averages at all conjugates. Since the center of the cover projects to scalar matrices, the covering central average vanishes on the lifted conjugacy orbit of the shifted power. Matching and positivity of the linear Weyl factor give a zero linear orbital integral at the shifted root.
+
+The shift preserves the centralizer. `kpTraceOrbitalZero.transport` uses `transportOrbitalMeasure` to identify the quotient measures and evaluates the orbital integrands at quotient representatives. Thus vanishing at the shifted root gives vanishing at the original one. This argument only uses matching on the regular power locus.

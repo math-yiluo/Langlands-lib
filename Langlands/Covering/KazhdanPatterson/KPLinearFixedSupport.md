@@ -1,0 +1,9 @@
+# Local fixed vectors and the exact exceptional set
+
+For a cuspidal operator realization $S$ of rank $r+1$ trivial on the split centre, `kpLinearSupport_iff_fixed` characterizes `KPLinearSupport` of its class. At each finite place outside the test set $V$, the local restriction of the full space must have a nonzero vector fixed by the integral subgroup. The vectors may depend on the place.
+
+The forward implication uses `hasSpectralSystem_iff` to present the given realization and `exists_spherical_ne_zero` on that presentation. In the other direction the construction starts with an irreducible admissible finite slice and the associated tensor presentation from `exists_presentation_of_finiteSlice`. The original presentation can have extra exceptional places.
+
+To remove them, `factor_fixed_ne_bot` transfers nonvanishing from the full restriction to each tensor factor via its embedded copy. If the copy had zero fixed space, the spherical unit would act by zero on its fixed space. The isotypic span is the whole local restriction, so the scalar would also be zero on the fixed space there. This contradicts the identity action on a nonzero vector.
+
+`exists_exact_level` keeps the references outside the original exceptional set. At each original exceptional place outside $V$ it takes a nonzero integral-fixed vector of the factor. At the intersection of the two exceptional sets it takes zero, which is permitted because every tensor stage includes $V$. The new references agree almost everywhere with the original ones. `FiniteTensorPresentation.changeReference` combines the linear equivalence `RestrictedTensor.change` with `map_intertwines` for identity maps on the factors. Thus the finite slice and all factors are retained. The irreducibility and admissibility of the factors give `unramifiedData` with exceptional set exactly $V$. Its spectral system witnesses the claimed support.

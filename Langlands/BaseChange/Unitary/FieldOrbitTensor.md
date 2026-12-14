@@ -1,0 +1,5 @@
+# Tensor coordinates on a generic field orbit
+
+`evalScalar` and `evalEntry` identify the test algebras of an integral orbit with its multiplier and coefficient fields by the generic fibre maps for the corresponding unramified tower. The pure tensor formulas show compatibility with scalars and, by tensor induction, conjugation. Integral entries are precisely those in the image of the coefficient order. A unit multiplier lifts to a unit in the multiplier order exactly when both it and its inverse are integral.
+
+`scalarTopology` pulls back the topology of the multiplier field. The pure tensor formula gives continuity of insertion of a variable ground field element. For the induced action of the scalar algebra on a coefficient field, scalar multiplication is continuous by continuity of the field embedding. Evaluation of entries is linear for this action and hence continuous for the module topology on the tensor product. These are the topological hypotheses and coordinate maps used with the restricted group points.

@@ -1,0 +1,9 @@
+# The shifted Gram formula for two-block compact-height wave packets
+
+`blockSwapPacketGramIntegrand` is the target packet times the complex conjugate of the source packet on the norm-one rational quotient. The source has the first-block spectral coordinate and the target has a relative spectral chart.
+
+`exists_blockSwapPacketGramIntegrand_shift` assumes a section for a pair with unitary central characters, an automorphic target test, cuspidality and split-component covariance at the two indices, the operator pole profile and the pointwise quotient continuations of the standard integral. A numbering of the relative simple roots of the target is supplied. The theorem chooses target coordinates and a target contour, a finite enumeration of the matching Weyl classes with real directions, a positive normalization, a common compact-pairing continuation and a source threshold. For every source contour farther to the right and every two smooth compactly supported profiles, the packet product is integrable. Its integral is the positive normalization times the sum of the imaginary-axis terms and a single possible residue at the swap, in the coordinates of `blockSwapGramWeylSum_shift`.
+
+## Derivation
+
+Use `exists_integral_compactHeightWavePacketGram_coordinates` with the first-block source direction. A relative regular target parameter exists by `relativeRegularParameters_nonempty`, and `exists_eq_of_relativeSplitDual` expresses it in the returned chart. On the source side `exists_isRegularParameter_blockSwapLineFamilyParameter` supplies a threshold, using `blockSwapLineCoordinates_vertical` at zero imaginary coordinate. Enlarge that threshold to include the starting lines for the compact-pairing shift and interchange. Then the original Gram identity and `blockSwapGramWeylSum_shift` give the result with the same target normalization for every profile pair.
