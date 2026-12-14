@@ -1,0 +1,7 @@
+# The Fourier generator for Hermitian frame measures
+
+`IsFrameBoxDominated` requires a measurable test $\Phi$ on the adelic triples and a finite lattice box on which the norm of $\Phi$ is bounded by the absolute value of a real Schwartz function, with $\Phi$ zero outside the box. A measurable member of a locally dominated family on the entire parameter space has this property. Multiplication by a constant of modulus one can be removed from the hypothesis.
+
+If the weighted real projections for all lattice boxes have temperate growth, `integrable_adelicFrameMeasure_of_box` gives integrability of each such test. Indeed the Schwartz majorant is integrable for the corresponding real projection. Pulling it back by `map_restrict_adelicFrameMeasure` and extending by zero produces an integrable majorant on adelic triples.
+
+`adelicFrameDiscrepancy_fourier` applies `integral_puncturedThetaMeasure_sub_series_fourier` to this situation. Assume that the weighted adelic measure is the punctured theta measure and that the constant-weight integrals of the test and its transform equal the corresponding phase integral series scaled by the total mass of the parameter space. Under the box bounds, growth, isometry, lattice Poisson and full quadratic series invariance hypotheses, the discrepancy is unchanged by Fourier transform. This gives the Fourier identity needed for the generator criterion of `HermitianFrameReduction`. The hypotheses include the two orbital identifications.

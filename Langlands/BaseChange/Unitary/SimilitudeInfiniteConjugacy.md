@@ -1,0 +1,5 @@
+# Real conjugacy in the adelic fibres
+
+For an ordinary adelic point in the stable class of a rational parameter, the infinite component is conjugate to the infinite component of the parameter. For an adelic norm lift, given real cyclic charts, one conjugator carries the diagonal image of the infinite parameter to the ordered norm and carries its diagonal centralizer isomorphically to the twisted centralizer. The centralizer isomorphism is continuous with continuous inverse.
+
+This is the real conjugacy input to `SimilitudePrescribedOrbitalFactorization`. Definite real conjugacy identifies the local stable classes using the multiplier and the conjugacy of algebra units. The decomposition into completions assembles these real conjugacies. In cyclic coordinates, projection to the initial coordinate identifies the twisted centralizer with the centralizer of the coordinate product. The other coordinates are recovered from the twisted centralizer equation. The statement concerns the groups and leaves measure transport separate.

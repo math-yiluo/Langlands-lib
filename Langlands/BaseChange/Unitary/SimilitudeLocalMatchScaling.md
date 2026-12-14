@@ -1,0 +1,5 @@
+# Simultaneous scaling of local orbital measures
+
+`Langlands.BaseChange.Unitary.SimilitudeLocalMatchScaling` gives the freedom to normalize a finite local stable sum while keeping the ambient Haar measures and both test functions fixed. Given `SimilitudeLocalTestsMatch` and a positive nonnegative real number $c$, there are matching measure families with each ordinary and twisted centralizer measure multiplied by $c$. The quotient measures and the individual orbital values are multiplied by $c^{-1}$. The comparison and stabilization flags are preserved, including at a place where no sum comparison is required.
+
+This is a consequence of the quotient integration convention in `Langlands.Analysis.Local.QuotientMeasure` and the homogeneous measure transport and sum equations of `Langlands.BaseChange.Unitary.SimilitudeGlobalTests`. It isolates the measure change used to normalize the finite factors in `SimilitudePrescribedOrbitalFactorization`. It makes no assertion about the positivity of a particular local sum.

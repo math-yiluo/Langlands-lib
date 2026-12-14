@@ -1,0 +1,7 @@
+# Adelic row coordinates for the Hermitian trace pairing
+
+`frameRow` identifies the additive topological group of adelic triples with an adelic row space. It uses the two scalar extensions of a rational basis from `HermitianFrameCoordinates` and then joins the real and finite entries at each index. The linear coordinate maps and their inverses are continuous for the module topologies. `frameRow_diagonal` identifies the rational triples with the rows of rational basis coordinates.
+
+The joining map `joinAdele` uses `RationalRealAdelicPoints.infiniteRealContinuousAlgEquiv` at infinity. It respects rational scalars, addition and multiplication. Under this map the standard complex character in the row Fourier transform is the split character of `HermitianAdelicModulation`. At the real place this follows first for rational numbers by the formula for the infinite trace, then for all real numbers by continuity. Additivity gives the formula including the finite component.
+
+For an invertible symmetric coefficient in a simple finite-dimensional rational algebra, `frameRow_pairing` expresses the adelic trace character against a rational triple as `pairingCharacter` against its row of polar dual coordinates. The proof joins the two scalar extensions of the polar coordinate formula term by term in the dot product. The dual coordinates give the frequency permutation required in the row Poisson identity.

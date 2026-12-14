@@ -1,0 +1,7 @@
+# The middle degree module and its Blattner spectrum
+
+`middleVermaModule` takes Zuckerman cohomology of the lowest Verma module relative to the complex Cartan in the compact algebra. Its degree is the number of positive compact roots. It is a module of the full Harish-Chandra pair. The central action at the given parameter follows from the central character calculation for the lowest Verma construction under the inner type hypothesis. For a connected group, admissibility follows from finite dimensionality of the Cartan weight spaces of the coefficient module.
+
+`middleVermaModule_spectrum` assumes that the chamber equals the positive roots of the parameter and that the relative cohomology tests with finite-dimensional compact modules of irreducible differential vanish in all other degrees. Under these assumptions it proves `HasBlattnerSpectrum` for the middle degree module.
+
+The Weyl action on weights is inverse pullback and the sign is the determinant on the Cartan. For weights outside the dominant integral set the highest space vanishes by compact highest weight theory. For each dominant integral weight, choose an irreducible compact test representation and a highest vector. Evaluation on this vector identifies compact intertwiners with the desired highest space. The cochain weight formula gives finite dimensionality of the intertwiner space. Applying the signed compact numerator identity in the orbit sum formula then yields the required multiplicity, with the half sum of noncompact positive roots in the shift.

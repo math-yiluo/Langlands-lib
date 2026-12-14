@@ -1,0 +1,7 @@
+# Vanishing of a factored orbital integral
+
+For a topological group decomposition $D:L\times A\to G$ with $L$ a general linear group over a nonarchimedean local field, `kpTracePlaceFactor D δ f φ` requires the restriction of $f$ to the conjugacy orbit of $δ$ to be a product with first factor $φ$. The factor on $A$ may depend on $δ$.
+
+`kpTracePlaceFactor.orbital_zero` assumes a commutative centralizer in $G$, a regular semisimple first coordinate and vanishing of the first orbital integral for all regular right invariant quotient measures. It proves vanishing of the full orbital integral for the given compatible geometric measures. Commutativity turns the right invariant centralizer measure into a Haar measure. The same commutativity for the local centralizer follows from regular semisimplicity. The proof chooses a compatible quotient measure there, applies `twistedOrbitalIntegral_product_of_prescribedHaar`, and uses equality on the orbit to replace the test by the product.
+
+`kpTraceExceptionalZero.global` applies this result to the determinant norm-one adelic group, given a decomposition with first coordinate equal to base change on rational elements and the indicated factorization on their orbits. For regular elliptic rational elements with powers failing to be regular elliptic, it gives the linear vanishing condition used in the trace comparison. Commutativity in the norm-one group follows from commutativity of the adelic centralizer of the regular rational element.

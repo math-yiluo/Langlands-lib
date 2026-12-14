@@ -1,0 +1,5 @@
+# Real orbital factors on adelic norm fibres
+
+Suppose the real tests match in a global archimedean chart and the positive diagonal measures satisfy `SimilitudeDiagonalHaarComparison`. Fix a rational parameter and an adelic norm lift. For every Haar measure on the ordinary real centralizer there are compatible ordinary and twisted real orbital measures extending that choice and its transport by a simultaneous conjugator. The twisted real orbital integral of the centrally averaged test is the corresponding ordinary integral divided by the cyclic degree.
+
+This statement isolates the real data required by `SimilitudePrescribedOrbitalFactorization`. It combines the conjugator from `SimilitudeInfiniteConjugacy` and the integral identity of `SimilitudeRealOrbitalComparison` with existence of quotient measures. In real coordinates the centralizers are closed subgroups of a product of an abelian group and a compact group, so their Haar measures are two-sided. The statement leaves the finite and global product identities separate.

@@ -1,0 +1,7 @@
+# Construction of a Cartan root frame
+
+`Langlands.RealReductive.cartanRootFrame` proves `CartanRootFrameStatement` by extracting a basis from the union of the joint eigenspaces. The spanning assertion is `iSup_cartanRootSpace_eq_top`. Reindexing by the complex dimension puts all choices of Cartan on the same index set.
+
+For each basis coordinate, composing that coordinate with the adjoint endomorphism of a Cartan element multiplies it by the corresponding weight. This follows by evaluating both sides on the basis. Thus every nonzero coordinate of a joint eigenvector has its weight. Conversely a vector supported on a single label belongs to that weight space by linearity. Each root has a nonzero vector, so it occurs. Two different basis vectors with the same nonzero label would contradict `finrank_cartanRootSpace_eq_one` by comparing a coordinate.
+
+A linear functional nonvanishing on all differences of distinct labels, with zero included, separates them. For any functional, the bracket grading follows by applying it to the addition of roots. The dagger takes each basis vector into the space with opposite label by `complexDagger_mem_neg_and_ne_zero`. Expanding a strictly negative vector and using conjugate linearity then gives the claimed inclusion. Finally the Cartan subgroup fixes the zero space pointwise and acts by the determinant character on each root line by `complexAdjoint_eq_self_of_mem_zeroRootSpace` and `complexAdjoint_eq_cartanRootCharacter_smul`.

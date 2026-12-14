@@ -1,0 +1,7 @@
+# The specified normalized character of real standard modules
+
+`realStandardPairedCharacter` proves that the real standard module for a list of real blocks has the specified character `realPairedNormalizedCharacter` with parameters `GramFormula.realPositionExponent` at the first $n$ positions. The Lie action is pulled back along `complexInclusion`. The result holds for every involutive pairing. This computes the standard-module character in the coordinates used by the projection argument of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, pp. 630–633.
+
+The proof uses the evaluation functional at the identity from `RealStandardJacquetExponent`. Strictly upper matrix units annihilate it, and its diagonal weight is the position exponent plus $\rho$. By `VermaShifted.character_apply_functional` it evaluates the center by the lower Verma polynomial at this shifted weight. The center already acts by scalars by `realStandardLie_hasInfinitesimalCharacter`. If the module is nonzero, evaluation at the identity is nonzero on some vector, so the two scalars agree. On a zero space the operator identity is automatic.
+
+The ordinary matrix chart followed by the Lie equivalence of the Jacquet calculation agrees with `complexInclusion` on pure tensors. Comparing the induced maps on enveloping algebra generators therefore transports the scalar identity to the real pair. Finally `realPairedCharacterCoordinates` identifies the result with the specified paired character.

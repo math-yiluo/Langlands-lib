@@ -1,0 +1,5 @@
+# Off-diagonal entries of the relative differential
+
+Take an ordered weight basis of the Lie algebra modulo the subalgebra and choose lifts of the basis vectors. `slotCochain` is the exterior coordinate functional of a subset of the basis times a vector of the corresponding weight. The weight equation makes this a relative cochain. `slotEntry` evaluates a cochain on an increasing tuple of lifts and then applies a linear functional to the value.
+
+`slotEntry_differential_ne_zero` computes the support of the differential when the functional kills the original coefficient vector. All bracket terms then vanish. Removing a position from the increasing tuple gives the increasing tuple for the subset with that slot erased. Consequently an action term survives only if the target subset is obtained from the source by adding the slot in question. In that case the position is unique, its sign is nonzero, and the entry is nonzero exactly when the corresponding action on the coefficient gives a nonzero value under the functional.

@@ -1,0 +1,9 @@
+# The two-block Satake family in Fourier coordinates
+
+For ordered ranks $R=r+1$ and $T=t+1$, `twoBlockDirection` is the vector
+$$u=(T/(R+T),-R/(R+T)).$$
+It satisfies $Ru_0+Tu_1=0$ and has coordinate difference one. The Fourier frequency $x_0$ used in `blockSwapGramLineValue` gives the imaginary part $2\pi x_0$. The map `twoBlockCentreEquiv` sends $x$ to $2\pi x_0 u$. The proof checks the central equation, uses positivity of $u_0$ for injectivity and computes that both spaces have real dimension one. This yields a continuous linear equivalence.
+
+`twoBlockLineEigenvalues` multiplies each local parameter $a_{ij}$ by $\exp(-(\log q)zu_i)$ at complex $z$. At $z=2\pi\mathrm i x_0$ the multiset is exactly `intervalEigenvalues` for two length-one intervals in the above coordinates. The pushforward of Lebesgue measure is additive Haar measure, so `ae_intervalEigenvalues_ne` excludes any fixed multiset almost everywhere for $q>1$. The product bound on the Euler coefficients is independent of $x$ by the interval bound.
+
+`twoBlockHeckeDifference` subtracts the prescribed standard Hecke scalar at $A$ from the scalar of this family. `satake_eq_of_twoBlockPacket_sum` assumes a diagonal Gram expansion for every word of operator differences. The densities are multiplied by squared absolute differences on the imaginary line and the separate coefficient by the squared absolute differences at $z=1$. With the stated adjoint and commutation hypotheses, a nonzero pairing with a joint eigenvector at $A$ implies a nonzero separate coefficient and equality of the local multiset at $1$ with $A$. The proof combines `scalarPacketMoments_of_sum` and `satake_eq_of_packet_moments` using the bound and null fibre results above. It does not assume equality of the two block ranks or assert existence of a pole.

@@ -1,0 +1,9 @@
+# Construction of the localized quadratic Weyl formula
+
+A normalized phase weight is a smooth complex function on the Lie algebra, invariant under the adjoint action and equal to one at zero. This condition preserves the value of the amplitude at the stationary point. The constant function one is an example.
+
+For a connected full group of inner type, fix a Weyl Cartan family, compatible measures, and a normalized phase weight. `exists_quadraticWeylFormula` constructs a `QuadraticWeylFormula` under the connected Weyl integration, exponential Haar pullback and local Cartan orbital continuity hypotheses. The closed support of each Cartan window can be confined to an arbitrary prescribed neighborhood of zero.
+
+First use the segment chart to choose the group density and additive measure. On each Cartan choose the radius from the approximation bound and a local exponential chart with additive Haar pullback. Intersect the prescribed neighborhood with the open ball of that radius. The Cartan window construction then gives an identity neighborhood on each subgroup. The simultaneous invariant cutoff theorem gives a single ambient function meeting these requirements on all Cartans. Its restrictions, together with the chart bumps, produce the windows.
+
+For a smooth compact test multiply by the localized invariant phase. The result is continuous and compactly supported. The absolute bound from the Weyl formula gives integrability of each complex Cartan term. Apply the Cartan changes of variables with the reciprocal Weyl orders. The group change of variables supplies the smooth compact amplitude with the correct value at zero. These identities give the test condition of the quadratic formula. Finally the weight on each Cartan is smooth and supported within the chosen radius. The error condition follows from the local Cartan approximation estimate for these fixed weights.

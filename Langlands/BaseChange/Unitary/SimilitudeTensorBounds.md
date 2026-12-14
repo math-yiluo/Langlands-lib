@@ -1,0 +1,7 @@
+# Tensor tests with uniform support
+
+`SimilitudeTensorTest.ofFactors` constructs the tensor test at a supplied level from an archimedean function and finite Schwartz–Bruhat factors. The data include bi-invariance, the unit conditions away from the retained places, and a finite convolution expansion at infinity. The integral tail contains the open product subgroup and is therefore clopen. `finiteSchwartzTensor` constructs the finite factor. Multiplication by the archimedean factor after splitting the adelic group gives a continuous test supported in the image of the product of the two compact supports under the inverse splitting. The tensor identity follows by `finiteSchwartzTensor_apply_finite`.
+
+For `SimilitudeTensorLevel.exists_compact_tensor_bound`, fix compact bounds at infinity and at the retained places, and a level bounding the allowed subgroups elsewhere. A nonzero value forces membership in the archimedean bound, in the integral tail and in every retained bound. The compact coordinate bound of `AdelicFiniteSchwartzTensor` then controls the finite part uniformly. The inverse splitting again produces a compact adelic bound, which is closed and hence contains the topological support.
+
+This implements the compactness needed when localizing a trace comparison as in Clozel, Duke Math. J. 61 (1990), p. 295. One can shrink the supports at the retained places and refine their levels after fixing the compact bound.

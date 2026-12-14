@@ -1,0 +1,9 @@
+# Stabilizing the integrand and extending a chart test
+
+`stabilize` is a compactness argument for functions $f_i$ of a space variable $z$. Assume a common compact support bound eventually holds, and for each $z_0$ the values $f_i(z)$ are eventually constant on the product of the index filter with the neighborhood filter of $z_0$. Then a single locally constant compactly supported function agrees with $f_i$ everywhere for all sufficiently late indices.
+
+For the bottom filter one may use zero. Otherwise the pointwise eventual values are unique. Product neighborhoods show that these values define a locally constant function, supported in the same compact set. Compactness combines the product neighborhoods into eventual agreement on the entire set, and the support bound handles the complement.
+
+`stable_test` applies this result to a locally constant compactly supported covering test supported where the projected upper right entry is nonzero. Joint eventual constancy follows from [convergence of the rescaled star orbit](KPRankTwoNonsplitLimit.md). The common support bound is the image of the test support under projection followed by `coord`, continuous there. In fact `scaled_coord` recovers the argument of the rescaled integrand. The support of a Schwartz–Bruhat function is compact since its zero fiber is open.
+
+`extend_test` transfers a Schwartz–Bruhat function $g$ on the [chart](KPRankTwoNonsplitChart.md) to the linear group. Use $g(\operatorname{coord}(x))$ on the inverse image of a compact clopen parameter neighborhood consisting of nonsplit pairs and zero elsewhere. Local constancy follows from continuity of the chart on this locus. The support is contained in the compact image of the parameter neighborhood times the support of $g$ under $(q,z)\mapsto R(z)^{-1}M(q)R(z)$.

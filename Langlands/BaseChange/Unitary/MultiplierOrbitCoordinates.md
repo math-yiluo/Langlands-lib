@@ -1,0 +1,7 @@
+# Orbit coordinates for a multiplier presentation
+
+For each factor of a multiplier presentation, `Copies.orbits` takes the integral model of its coefficient orbit with the blocks prescribed by the standard Levi shape. The reversal condition holds because conjugation on the fibre acts by the original partner map. The lifted indices and field copies put the data in a common universe.
+
+`Copies.coordinates` identifies the resulting tensor coordinates with the original coefficients. Forgetting the multiplier label is bijective by the partition into fibres. The multiplier identification evaluates each generic tensor, returns from its field copy and uses the product presentation. Each matrix coefficient is evaluated in the corresponding tower and returned to the original coefficient field. The scalar and conjugation identities follow from the tensor evaluation identities and the definitions of the transported maps.
+
+`Copies.localComparison` uses the topology induced by evaluation on the scalar tensors and the module topology on each coefficient tensor. Entry evaluation is continuous and detects integral entries by the integral criterion for the tower and invariance of the integer ring under continuous field isomorphisms. A scalar whose coefficient images are integral is integral already, by reflection along the embedding into one coefficient field. Applying this to a scalar unit and its inverse gives the required integral unit lift.

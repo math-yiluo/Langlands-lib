@@ -1,0 +1,7 @@
+# The exceptional orbital integrals of a global linear central average
+
+`kpTracePlaceScalar` maps a finite local unit to the scalar coordinate of the center under `kpTracePlaceSplit`. `kpTracePlaceScalar_val` identifies it with the normalized scalar of the corresponding one-place idele. This follows by evaluating the unnormalized insertions at every place and then applying determinant normalization.
+
+`kpTraceLinearCharacter_place` proves that a character trivial on the positive archimedean ideles has the expected value on this coordinate. The proof writes the normalizing scalar explicitly and cancels its character. `kpTraceLinearCharacter_local` specializes to the central character of a cuspidal realization trivial on the split center. It uses `eq_kpTraceLocalCharacter` and the compatibility of the two presentations of the finite completion to recover the scalar character of the prescribed local component.
+
+For a global product test whose central character agrees with the local one on this coordinate, `kpTrace_exceptional_orbit` proves vanishing of the orbital integrals of the full central average on regular elliptic rational elements with powers failing to be regular elliptic. The hypothesis on the local factor is `kpTraceExceptionalZero` for its scalar average, supplied for comparison pairs at the second auxiliary place by `kpFinitePlace_exceptionalZero`. The product formula for central averages supplies the factorization needed by `kpTracePlaceSplit_exceptional` for every compatible choice of geometric measures.

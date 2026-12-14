@@ -1,0 +1,7 @@
+# Finite support of rational star signs
+
+For a rational matrix $x$ with $x^n$ regular semisimple, `kpTraceFiniteSign_eventually` proves that its extra star sign is one outside a finite set of finite places. In odd degree this follows from the definition. In even degree `kpStarSignNonvanishing` gives a nonzero root-sum discriminant. Away from finitely many places this discriminant and two are units, and the entries of both $x$ and $x^{-1}$ are integral.
+
+The local argument in `kpStarSign_eq_one_of_unit_rootSum` diagonalizes the matrix over the splitting field of the characteristic polynomial of its power. In each column of the diagonalizing matrix, a coordinate of maximal norm gives a bound of one for the norm of the corresponding eigenvalue. Applying the same argument to the inverse gives equality. Every sum of two different indexed eigenvalues then has norm at most one. The product over unordered pairs is the root-sum discriminant, so every such norm equals one. Repeated indices use the unit condition on two. The split calculation of `KPCoprimePowerStarSign` now gives the local sign.
+
+`kpTraceSignFamily` joins these finite coefficients to any specified roots of unity at infinity. `kpTraceSignFamily_finite` proves finite multiplicative support because there are only finitely many infinite places. `kpTraceStarFamily_of_product` consequently needs just the product-one identity for this family to obtain the restricted representative from `kpTrace_exists_star_family`.

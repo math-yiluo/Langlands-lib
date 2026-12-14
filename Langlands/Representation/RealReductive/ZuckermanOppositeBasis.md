@@ -1,0 +1,7 @@
+# Opposite weight bases for the relative quotient
+
+`OppositeBasis` packages a quotient basis with lifts of nonzero weights in opposite pairs exchanged by the given conjugation. The ordered argument list uses consecutive pairs. The module derives the spanning and bracket conditions for the exterior pairing directly from these data.
+
+A lifted weight vector has zero coordinate in each quotient basis direction of different weight. This follows by applying that coordinate to the infinitesimal action of the relative subalgebra. A bracket of two lifts has weight equal to the sum of their weights. Neither summand vanishes, so the bracket has zero coordinate in both original directions. Lifting its basis expansion proves the bracket condition modulo the subalgebra.
+
+`OppositeBasis.positive` assumes finite-dimensional coefficient weight spaces and bounds on the positive dimensions of their forms for both signs. It also assumes concentration of cohomology in the degree equal to the number of pairs and a numerical comparison. The normalized Euler count of weight dimensions must be at most the iterated difference of the signed bounds. The unsigned recursion counts the total cochain dimension and the Euler recursion counts the total cohomology dimension. Applying the positive dimension bound for the reversed exterior pairing and then subtracting total boundaries proves strict positivity of the real diagonal on nonzero classes in the indicated degree after multiplication by the reversal sign.

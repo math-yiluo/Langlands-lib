@@ -1,0 +1,9 @@
+# The unshifted Gram expansion for a two-block packet paired with itself
+
+`blockSwapSourceGram` is the product of a first-block packet with its complex conjugate on representatives of the norm-one rational quotient. `blockSwapSourceGramTerm` describes one Weyl summand of the compact-height Gram formula. Its target shape is a separate argument to permit transport across an equality of block shapes.
+
+`exists_blockSwapSourceGram` takes an automorphic cuspidal inducing function with the specified split equivariance. For a target shape equal to the source shape it provides a single enumeration of matching Weyl classes with the conjugations and retractions, a nonzero coordinate scale, a positive measure normalization and a right-contour threshold. For every smooth compact height profile and every shift beyond the threshold, the diagonal product is integrable. Its integral equals the compact group integral of the sum of the Weyl terms, with the original profile on the source side and its rescaling on the target side.
+
+## Derivation
+
+After identifying the shapes, apply `exists_integral_compactHeightWavePacketGram_coordinates` with the same parabolic and inducing function on both sides. The target chart is dual to a surjective split height coordinate. This gives a point with nonzero character logarithm and a lift of the first-block direction. `exists_blockSwapSourcePacket_chart` then supplies a scale $a\ne0$ such that the source chart is $a$ times the target chart. Use the target shift $a\sigma$ and the rescaled profile $x\mapsto f(ax)$. The two shifted real parameters agree and both are regular for sufficiently large $\sigma_0$ by the regularity of the first-block line. The pointwise packet equality turns the Gram product into the desired diagonal one. The Weyl integrals in this result remain on the initial contour.

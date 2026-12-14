@@ -1,0 +1,5 @@
+# From central character values to power traces on fixed vectors
+
+`KPFixedTraceOfValuesStatement` uses the hypotheses of `KPCentralTraceDecayStatement`. If the central element $w$ differs from the translating element $z$ by an element of finite order, then each member of the finite family satisfies `HasPositiveFixedTraceDecay` for $w$.
+
+This connects local character decay to the fixed-space argument of Flicker–Kazhdan, *Metaplectic correspondence*, §21. By `kpCentralTraceDecay`, the individual distributions decay on translates of each test. The tests obtained by translating by powers of $z^{-1}w$ form a finite family, so their convergence suffices for the translates by powers of $w$. For the normalized indicator of a compact open subgroup, the integrated operator factors through the projection onto fixed vectors and the central power acting there. Cyclicity of the finite-rank trace gives precisely the power trace. Compact open subgroups are cofinal, and one summand of weight one satisfies the required positive trace condition.

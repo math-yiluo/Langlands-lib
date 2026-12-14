@@ -1,0 +1,13 @@
+# Equivalence classes of auxiliary components in a fixed sector
+
+Consider a family of character lifts for a local Kazhdan–Patterson cover, with the same unitary character of the whole centre on the covered side. Assume that the ordinary witnesses are essentially square-integrable. `hasKPFixedCentreTypeEquivalence_of_lifts` proves `HasKPFixedCentreTypeEquivalence`. The witnesses are irreducible discrete series with one central character, and two are equivalent if and only if their covered representations are equivalent. The result is local and is conditional on the given lifts. It applies to a family containing an extra distinguished member.
+
+## Proof
+
+The ordinary discrete series and common central character assertions, and the implication from ordinary to covered equivalence, follow from `isKPOrdinaryEllipticFamily_of_lifts` with `kpGoodRegularSupport`. For the reverse implication, choose ordinary scalar characters. Good regular support and character integrability give the scalar power relation by `IsKPCharacterLift.scalarPower_of_support`, so these characters are trivial on the roots of unity of order dividing the covering degree. Transport the second lift across the given equivalence of covered representations. The two ordinary witnesses now lift from the same genuine representation. Reflexivity gives weak equivalence, so `kpWeakLinearLiftUniqueness` identifies the ordinary witnesses. This step requires no hypothesis that the covered representations are essentially square-integrable.
+
+## Application to auxiliary functions
+
+In the notation of `HasKPFixedCentreTypeEquivalence`, `traceMatrix` identifies the matrix of ordinary pseudo-coefficient traces with the indicator of **covered** equivalence. Indeed, the previous construction of `HasKPAuxiliaryTraceMatrix` identifies the traces with the indicator of ordinary equivalence. Apply `equiv_iff` entry by entry. The lemma `first_iff` proves that this indicator for a selected member can be realized by a first-place test precisely when its ordinary witness is supercuspidal. The lemma `second` realizes the same indicator on any set of indices involving finitely many covered equivalence classes by an ordinary test supported on the regular elliptic locus. It transfers the finiteness hypothesis to the ordinary witnesses and uses `IsKPAuxiliaryPseudoFamily.exists_regularTraceRow`.
+
+These are local deductions for the pseudo-coefficient argument of Flicker–Kazhdan, *Metaplectic correspondence* (1986), §28, pp. 105–106. Neither finiteness of the global spectrum nor the global comparison is assumed in the local criterion or deduced from it.

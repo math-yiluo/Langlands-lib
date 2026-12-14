@@ -1,0 +1,7 @@
+# The exterior tensor under restriction to two coordinate blocks
+
+`TranslationSplit.RealTranslationTensorInclusionStatement` gives the matrix group calculation for the coefficient inclusion in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 630, in the argument for (12). The model uses tensor powers of an exterior power tensored with its dual.
+
+For two ordered coordinate blocks and a common tensor length $m$, `tensorInclusion` embeds the tensor of the block models of degrees $p,q$ into the ambient model of degree $p+q$. It joins the increasing exterior indices and the dual indices separately in every slot. `Restricts` specifies the two block matrices and their inverses by submatrices of the ambient matrix and its inverse. It also requires that the ambient matrix and the transpose of its inverse preserve both coordinate spaces. Under these conditions the inclusion intertwines the two matrix actions.
+
+`realTranslationTensorInclusion` first uses injectivity of the joined index map to identify the coefficients of the basis inclusion. On joined rows the products of minors factor into the two block coefficients. If a matrix coefficient in a joined column is nonzero, the support lemma for minors recovers both block indices in every slot, using the transposed inverse on the dual side. Hence the coefficient vanishes outside the image, giving equivariance on every basis vector and then by linearity.

@@ -1,0 +1,5 @@
+# The linear center in determinant norm one
+
+`kpTraceNormOneCenter` identifies the norm-one ideles with the center of the determinant-norm-one adelic general linear group in positive rank, as topological groups. It uses `kpTraceNormalizedScalar`, which agrees with the scalar matrix map on this subgroup. Injectivity follows from scalar injectivity, and `kpTrace_normOne_center_scalar` gives surjectivity. For continuity of the inverse, composing with the scalar embedding gives the continuous inclusion into the ambient matrix group. The embedding property follows from `GeneralLinear.scalarCenterContinuousEquiv`.
+
+`kpTraceLinearCharacter` restricts an idele character along the inverse equivalence. The restriction preserves continuity and evaluates at scalar matrices by the original character. If the character kills principal ideles, the restriction kills the rational intersection of the center. Indeed `kpTraceRationalScalarEquiv` identifies this intersection with the full rational scalar group, and the rational embedding takes these scalars to principal ideles.

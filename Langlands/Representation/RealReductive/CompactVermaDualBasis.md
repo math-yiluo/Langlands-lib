@@ -1,0 +1,5 @@
+# The dual weight basis of a lowest Verma module
+
+`vermaMonomialForm` records the ordered monomial weight on the real compact Cartan. Its complex extension to the Cartan in the compact algebra is `compactVermaWeight`. Each negative letter for the opposite ordering has a positive root as weight. Since the roots are imaginary on the compact Cartan, the monomial weight is imaginary whenever the generating weight is.
+
+`exists_compactVermaDual` assumes the parameter is imaginary and dominant. The half sum of positive roots is imaginary as well, so the normalized invariant Hermitian form exists. Simplicity of the lowest Verma module gives injectivity of the form. Invariance evaluated on a real Cartan element forces two monomials with nonzero pairing to have identical weights. The partition formula gives finite-dimensional weight spaces. Applying `Zuckerman.exists_weightDualBasis` now gives a basis with the original weights in which the action of a Lie algebra element has the transposed support of the conjugate element acting in the ordered basis.

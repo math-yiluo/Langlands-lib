@@ -1,0 +1,5 @@
+# The real paired character in ordinary matrix coordinates
+
+`realPairedCharacterCoordinates` evaluates `realPairedNormalizedCharacter` on an element of the enveloping center of the real general linear group. For parameter $\lambda$ this is the lower Verma character at $\lambda+\rho$ on the ordinary matrix image of the same element. In particular `realPairedNormalizedCharacter_changePairing` permits any other involutive pairing. This identifies the coordinate conventions needed to compare the character in the projection argument of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, pp. 630–633, with a principal-series calculation.
+
+For the permutation matrix $S$ of the involution, $P=(1-S)/2$ is idempotent and the inverse paired basis matrix equals $1+(-i-1)P$. The idempotent conjugation lemma of `ComplexGenericLargeReduction` therefore gives the identity on the enveloping center. The proof compares the two enveloping algebra maps on Lie generators, evaluates the resulting equality on central elements, then removes the one-place product using `singlePlaceDiagonalCharacter` from `BlockRealInfinitesimalParameter`.

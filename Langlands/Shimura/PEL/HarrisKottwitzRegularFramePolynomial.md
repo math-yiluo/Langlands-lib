@@ -1,0 +1,7 @@
+# Characteristic polynomial of a framed prime Tate operator
+
+`PrimeOperatorFrame` gives coordinates on the rational prime Tate module of an abelian scheme over a field. In the frame the prescribed algebra acts by the left regular action. The action of a specified element of a commuting algebra on the framed unit gives a prescribed local element, using the comparison from the completion of the rationals to the chosen $\ell$-adic field.
+
+Suppose the ground field is algebraically closed and $\ell$ is invertible there. If a commutative algebra embeds into the rational endomorphism algebra, its Tate action remains faithful after scalar extension. Indeed its underlying vector space embeds into rational homomorphisms. Flatness preserves that injection, and the scalar-extended rational Tate map on homomorphisms is injective at the identity test scheme.
+
+For `primeOperatorPolynomial` both actions agree on a number field $K$, and the specified element generates the finite-dimensional commutative algebra over $K$. Commutation and the regular frame turn its faithful Tate action into a centre-preserving embedding by `RegularFrame.centerMap`. Evaluating on the unit identifies the generator's image. If one chart matrix has separable characteristic polynomial, `CenterMap.regular_degree` gives dimension $n$ and `CenterMap.charpoly_eq` gives the image of the same global minimal polynomial at every place over $\ell$.

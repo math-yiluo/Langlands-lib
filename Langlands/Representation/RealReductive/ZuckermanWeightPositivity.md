@@ -1,0 +1,7 @@
+# Positive subspaces for compact multiplicity coefficients
+
+`PositiveBound Q n` says that a real-valued function $Q$ is strictly positive away from zero on some complex subspace $U$ with $2\dim U-\dim V\ge n$. The integer bound is suited to the middle-degree cohomology criterion. The coordinate lemma adds such bounds for a finite product when the product of the chosen subspaces has positive diagonal.
+
+Let $E$ be a finite compact module with cyclic vector $e$, and $B$ a sesquilinear form on $V$. Evaluate a linear map $p:E\to V$ as the representative function $k\mapsto p(ke)$. If $p$ is nonzero and the real diagonal of $B$ is strictly positive on nonzero vectors in its image, the integrated diagonal is positive. Indeed some $p(ke)$ is nonzero by cyclicity. The integrand is continuous and nonnegative, and Haar measure charges nonempty open sets.
+
+Suppose the weight spaces of $V$ are finite dimensional and pairwise orthogonal for $B$. Choose a positive subspace for each weight with bound $n(\psi)$. Their sum is positive, as seen by writing each vector as a finite sum and dropping the cross terms by orthogonality. For the linear-map weight $\chi$, impose that each basis vector of $E$ of weight $\beta_j$ maps into the chosen subspace of weight $\chi+\beta_j$. The image of every such map lies in the positive sum. By the coordinate identification of the linear-map weight space and the integral argument, `positiveBound_homWeight` obtains the bound $\sum_j n(\chi+\beta_j)$ for the integrated form.

@@ -1,0 +1,9 @@
+# Local occurrence in a fixed central character
+
+Flicker–Kazhdan, *Metaplectic correspondence* (1986), §28, identifies local components by their characters. The following criterion relates that step to the existential finite-place lift predicate for a subspace of the automorphic quotient. It is derived for a specified full central character and does not assume that the given place is elliptic.
+
+For data `C` and a finite place $v$, `KPTraceCoverData.IsFixedCentreTarget` packages an ordinary model of the local component of the given cuspidal realization and a covered model lifting to it. The covered model has scalar action through the restriction of the prescribed adelic character. The local splitting is fixed in the target.
+
+`globalLift_iff_target_isotypic` assumes this pair and a subspace with the prescribed central action. The subspace satisfies the lift predicate at $v$ exactly when it is isotypic for the covered model. For the forward direction, transport the witness to the chosen splitting using the common adelic topology. Its ordinary representation is equivalent to the target ordinary representation by uniqueness of the irreducible model of the cuspidal component. The adelic scalar action restricts to the local centre on the covered witness. Character determination on good regular elements now gives equivalence to the covered target, and transport along that equivalence preserves isotypy. Conversely the target pair itself supplies the lift witnesses.
+
+`globalLift_iff_target_equiv` applies this result to a subspace already isotypic for a given irreducible admissible representation. Uniqueness of the irreducible isotypic component identifies the lift condition with equivalence of this representation to the covered target. Thus an indicator of the covered type tests the full lift predicate on such subspaces.

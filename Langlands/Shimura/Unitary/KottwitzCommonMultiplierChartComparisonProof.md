@@ -1,0 +1,7 @@
+# The common multiplier comparison in Kottwitz coordinates
+
+`kottwitzCommonMultiplierChartComparison` proves `KottwitzCommonMultiplierChartComparison` for every unramified extension datum in positive matrix size. It realizes the local description by relative similitudes used for regular base change in Clozel (1990), §6.1, pp. 282–285 and Kottwitz (1986), §4, pp. 249–250.
+
+First descend finite dimensionality of the algebra from its geometric matrix coordinates by faithful flatness. Use `RelativeCM.chart` for the relative data over the places of the totally real field and `scalarEquiv` for the extension field with Frobenius. The two topological group equivalences identify the points with the common multiplier subgroups. The base coefficients are unchanged under `cmLabel`, which groups CM places by restriction and respects conjugation. Over the extension, `upperCoefficients` recovers the tensor algebra at each original place, and `evaluate_upperMatrix` gives the required matrix formula.
+
+The multiplier projections and Frobenius action agree by the component formulas for the equivalences. The base level comparison uses the completion integers, and the extension level comparison uses the geometric evaluations on the coefficient fields. Geometric regularity is equivalent to separability in each original CM component, hence in each regrouped component. Finally `ordinary_fibre` and `norm_fibre` identify both regular fibres by the multiplier and ambient conjugacy criteria, with the ordered norm computed componentwise.

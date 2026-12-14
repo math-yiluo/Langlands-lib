@@ -1,0 +1,7 @@
+# The complex strings of the retained extremal character
+
+`realExtremalComplexStrings` computes the multiset of the full complex entries of `realSegmentTranslationParameter` at the repeated extremal index of the real pair and mixed flags. This is the character comparison in the translation argument of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, pp. 629–633. The inputs $b,b'$ are complex upper endpoints including the imaginary parts of the discrete exponents. The formulas use the diagonal trace coefficients defined here in `PairTranslation.diagonal` and `MixedTranslation.diagonal`.
+
+For the pair flag of sizes $r,s,s,r$, the two outer strings of length $r$ have heads $b+t,b-t$ and the inner strings of length $s$ have heads $b'+u,b'-u$. This holds whether the exterior degree is $r$ or $r+s$. For the mixed flag of sizes $r,s,r$ the middle string has head $b'$ and length $s$. These identities hold at the level of multisets and require no separation hypothesis.
+
+`complex_string_sum` reindexes by the flag's string equivalence, allowing auxiliary positions with zero multiset contribution. The weight identities of `RealPairSegmentTranslation` and `RealMixedSegmentTranslation` give the correction on each block. The coordinate formulas for reversed positions then evaluate the ambient half-sum of roots. Adding the correction and subtracting the half-sum cancels all occurrences of the translation parameter, giving the stated strings.

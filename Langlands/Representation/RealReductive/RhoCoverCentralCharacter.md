@@ -1,0 +1,7 @@
+# The central character determined by an alternating Cartan expansion
+
+Suppose the group has full real points and the norm-one group is the whole group. On a compact Cartan take a Weyl alternating formula on the ρ-cover with regular differential $\lambda$. For an irreducible unitary representation with the given trace character, `hasSpecifiedInfinitesimalCharacter_of_weylAlternatingExpansion` identifies the infinitesimal character with the slice parameter character of $\lambda$ as soon as the trace has one nonzero regular value on this Cartan. Topological connectedness is unnecessary.
+
+The rates `coverWeylForm` are the complexifications of the differentials transported by full Cartan normalizer representatives. Compact Cartan central character invariance under conjugation shows that each has the same parameter character. At a regular point, restrict a local character test to the translated Cartan slice. The numerator identity of `CartanSliceWeylNumerator` and local invertibility of its denominator give a geometric expansion there. Central differentiation multiplies each normalized term by its shifted Verma scalar. The common scalar factors out, and evaluation at zero followed by cancellation of the nonzero root product gives the desired right derivative.
+
+Irreducible admissible character theory supplies a central character for the canonical Harish-Chandra module. Its right derivative on the local test agrees with the derivative just computed. Cancelling the specified nonzero character value identifies the two scalars for each central element.

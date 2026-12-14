@@ -1,0 +1,7 @@
+# The signed comparison on an embedded generic second factor
+
+`SelfDualLeviPairComparison` asks for the signed comparison for a fixed pair of smooth representations and every central character of the second factor. All three rectangles use products of the self-dual scalar measure.
+
+`symmetricGamma_of_generic_quotients` compares the symmetric JPSS gamma factor with that of a pair of generic quotients. In the rank order used by JPSS, choose nonzero standard and inverse Whittaker functionals from the gamma relation on the quotients. Their pullbacks along the surjections remain nonzero and have the same coefficient models. The comparison theorem `IsPairGammaFactor.eq_of_model_le` identifies the gamma factors. The existence of the gamma factor for the quotients follows from genericity.
+
+`selfDualLeviPairComparison_of_embedding` derives the signed comparison against a generic subrepresentation of an induced pair from the comparisons against each generic inducing factor. It uses the character of conductor zero and the representation universe `max uF uV`. The embedding becomes a surjection on smooth duals by compact open cofinality. Thus the product gamma factor of `CoefficientGammaProducts` passes to the smooth dual of the subrepresentation. The central character on the subrepresentation agrees with the product character by injectivity. Multiplication from `LeviEmbeddedProduct` and the product rule for the signs now give the required equality.

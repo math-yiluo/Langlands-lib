@@ -1,0 +1,7 @@
+# Rational polar duality and coordinates for Hermitian triples
+
+`framePolarMap` sends a triple to its linear functional under the regular trace polarization. Symmetry follows by exchanging the two summands in the trace. Scalar linearity in the second argument follows by linearity of the involution and trace, and symmetry gives linearity in the first argument.
+
+For a finite-dimensional simple rational algebra and a symmetric unit coefficient, `framePolarEquiv` identifies the space of triples with its rational dual. Indeed `frameTracePolar_separating` gives injectivity and the dimensions agree. For a finite basis $b$, `frameDualCoordinates` sends a rational frequency $y$ to the tuple of pairings with the $b_i$. These therefore range bijectively through all rational coordinate tuples.
+
+For a commutative rational algebra $R$, `frameTensorEquiv` distributes extension of scalars over the product of three copies, giving the extended basis `extendedFrameBasis`. Its coordinates on rational triples are the scalar extensions of their rational coordinates. `frameTracePolar_coordinates` expands an arbitrary extended triple in this basis. Pairing against a rational frequency then gives the dot product of those coordinates with the scalar extension of the dual coordinates, by `frameTracePolar_extension`. This is the coordinate identity needed to transport a Fourier sum over rational frequencies.

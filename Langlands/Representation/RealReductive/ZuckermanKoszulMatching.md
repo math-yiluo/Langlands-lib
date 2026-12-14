@@ -1,0 +1,7 @@
+# Matching leading Koszul terms
+
+`KoszulIndex` records a finite set of exterior slots, a family of natural polynomial exponents, and a coefficient label. Each direction has its own exterior slot and its own exponent. A `Step` adds an absent slot and raises the corresponding exponent by one, keeping the label fixed. This is the support rule for the Koszul cochain differential for multiplication by independent variables.
+
+Scan a linearly ordered set of directions, skipping the occupied slots with zero exponent. At the first remaining direction, the index is outgoing if the slot is absent and incoming if it is occupied. These cases are disjoint. They exhaust the indices whenever there are fewer occupied slots than directions and the directions form a finite set. Every step from an outgoing to an incoming index uses that first direction. In particular there is at most one such step at either endpoint.
+
+`koszul_rank_bound` applies this observation to a linear map with selected vectors and linear functionals. Suppose the selected pairs are outgoing to incoming steps with distinct sources or distinct targets. Assume each paired entry is nonzero and that any nonzero entry raising polynomial degree is a step. In a nontrivial linear relation among the images, choose an index of maximal source degree among the nonzero coefficients. Its paired functional kills every other term, by uniqueness of the step. This proves independence and hence the rank bound. No condition on entries of equal or lower degree is needed.

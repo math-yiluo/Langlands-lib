@@ -1,0 +1,7 @@
+# Twisted elementary expansions and spherical values
+
+`NormComparison.TwistedExpansion` gives a single character expansion for all regular upper torus points with regular norm, with coefficients whose evaluation against `sphericalCoefficient` yields a specified scalar. This is the twisted counterpart to the ordinary expansion in the argument for Labesse (1990), Proposition 9.
+
+For an irreducible spherical representation embedded at an antidominant pullback, twisted separation supplies a spherical model and an action of the generator fixing its spherical vectors. Ordinary separation identifies this model up to isomorphism with the given one. Normalization of the actions then transports the twisted distribution. The retained absolute stabilizer labels give the prescribed value at their embeddings, and summing the fixed multiplicities over the selected characters returns that value.
+
+For a principal series model without spherical vectors, a cyclic intertwiner gives stability of the orbit of the inducing weight by precomposition on Jacquet quotients. Given descent of stable orbits, the Weyl-labelled filtration can be reindexed relative to a pullback. The twisted trace formula under the elementary level and density hypotheses now applies to this filtration. A nonzero spherical coefficient on a fixed character would give an antidominant inducing weight. Ordinary separation would force a spherical vector. Consequently the selected sum and the prescribed spherical value are both zero.

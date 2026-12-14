@@ -1,0 +1,7 @@
+# Compatible measures for regular semisimple rational elements
+
+`kpTrace_rightInvariant_of_proper_commuting` gives a criterion for right invariance of a left Haar measure. For a proper homomorphism with commuting image, take the preimage of a compact neighborhood of the image of the identity. Its mass is finite and positive. The inverse images of this set by left and right translation by any given element agree, by commutativity in the image. Evaluating the modular character formula on the set therefore gives modular character one.
+
+`kpTraceRestrictToCentralizer` restricts the ambient homomorphism to a closed centralizer. The restriction remains proper. If the images of the centralizer elements commute, `kpTrace_regular_measures` applies the criterion to Haar measure on the centralizer. It then constructs the orbital quotient measure compatible with ambient Haar and the rational centralizer quotient measure compatible with counting on the discrete rational intersection.
+
+`kpTrace_linear_measures` uses the identity projection on the determinant-norm-one group. `kpTrace_cover_measures` uses the proper projection from the split quotient of the covering group. In both applications the projected centralizer elements commute with the rational regular semisimple matrix and hence with each other by `adelicGL_commute_of_regular_rational_centralizer`. This argument imposes no goodness condition on the lift.

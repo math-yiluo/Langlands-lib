@@ -1,0 +1,9 @@
+# The norm-one packet map for two-block cuspidal sections
+
+`blockSwapProfilePeriodization` is the incomplete Eisenstein series formed from a section multiplied by a smooth compact test of the centred first-block height. The series uses the rational parabolic cosets in the definition of the Eisenstein series. Under a compact-set majorant for the real shift, `blockSwapProfilePeriodization_eq_packet` identifies it pointwise with the compact height packet. Indeed the singleton majorant gives absolute summability at that point. The shifted packet periodization theorem applies, and the Mellin inversion formula for the compact profile identifies the summand.
+
+## The linear map
+
+`exists_blockSwapPacketL2` takes an automorphic cuspidal inducing function with the stated split equivariance. The two block sizes are arbitrary positive ranks. It provides a single complex linear map from `smoothHeightProfiles` to $L^2$ of the norm-one rational quotient. For each profile the map is represented almost everywhere by the incomplete series on the selected representatives. For every sufficiently far right shift, the incomplete series agrees pointwise on the group with the compact height packet, and the squared norm equals the integral of `blockSwapSourceGram` on that contour.
+
+The proof uses the shifted Eisenstein majorants and regularity of the first-block line to get a uniform threshold for periodization. Choose one shift beyond both this threshold and the unshifted diagonal Gram threshold. The compact height packets are rationally invariant by the invariance theorem for shifted packets. The unshifted Gram expansion supplies integrability of the diagonal product. `exists_compactHeightPacketL2` then gives the linear map at that shift. Pointwise periodization transfers its representative and diagonal integral to every shift beyond the majorant threshold.

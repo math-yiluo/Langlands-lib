@@ -1,0 +1,5 @@
+# Complex parameter strings for translated real segments
+
+This computes the full complex exponents of the real segment induction used in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, pp. 629–631. For a centered segment with offset $k$, twist $x$, and unitary discrete parameter of exponent $z$, put $b=z+x+k/2$. For a character the support is the descending string $b-j$ for $0\leq j\leq k$. For an induced parameter of positive weight $w$ the two strings have heads $b+w/2$ and $b-w/2$. `realSegmentComplexHead_re` records that the real part of $b$ is the upper endpoint.
+
+`realSegmentExponentSupport_sum` converts the expanded support of the twisted list to a multiset sum over positions, then uses `segmentPosition` to index the sum by segment and offset. The calculation for one block unfolds complex twisting and uses positivity of $w$ to remove the absolute value. `realSegmentComplexStrings` applies the resulting equality to the character theorem for arbitrary orders. It allows any parameter vector whose multiset of entries equals this sum, including repeated entries.

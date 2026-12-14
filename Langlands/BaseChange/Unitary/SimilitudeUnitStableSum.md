@@ -1,0 +1,5 @@
+# Positivity of ordinary unit stable sums
+
+`Langlands.BaseChange.Unitary.SimilitudeUnitStableSum` first asserts that every adelic point lies in the prescribed finite levels at all but finitely many places. Under `SimilitudeTraceNormalization`, for any rational point and any tensor test, the ordinary stable sum at its local image is a positive real number at all but finitely many finite places. The exceptional set can be chosen independently of the orbital measure families and of the complete lists of local representatives. This assertion applies whenever such families and representatives are supplied.
+
+The first assertion follows from convergence of adelic truncations and openness of the product level. For the second, the unit indicator gives nonnegative terms. The class containing the given point contributes positively by closedness of its orbit and full support of the compatible quotient measure. This is the positivity needed to rescale ordinary and twisted measures together in the finite part of `SimilitudePrescribedOrbitalFactorization`.

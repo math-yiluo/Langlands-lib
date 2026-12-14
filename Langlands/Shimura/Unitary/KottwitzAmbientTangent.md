@@ -1,0 +1,7 @@
+# Ambient conjugation on the centralizer tangent space
+
+The comparison of associated measures in regular base change (Kottwitz 1986, §4, pp. 249–250 and Clozel 1990, §6.1, pp. 282–285) involves two conjugations. One acts in the ambient unit algebra over the coefficient field. The other acts by a similitude over the geometric field. This module derives the compatibility of their actions on the reference tangent space.
+
+`AmbientConjugator` records an ambient unit carrying the reference unit to a target fixed under the twisted adjoint action. For ordinary conjugacy the automorphism is the identity and the target is the given point. For twisted conjugacy the target is the ordered norm. The tangent map conjugates the extended algebra coordinate and extends the scalar coordinate.
+
+Two conjugators agreeing on the regular reference unit agree on its commutant. Indeed their ratio belongs to the commutant, which is commutative by separability of the chart polynomials after scalar extension. Applying this argument to the twisted translate gives the twisted tangent equation. Over the geometric field, conjugating back by the geometric similitude recovers the original extended tangent. This also proves the linearized similitude equation, since geometric conjugation respects the involution and the coefficient embedding is injective. `AmbientConjugator.forward` packages the tangent equation and the geometric identity.

@@ -1,0 +1,7 @@
+# A coefficient relation for real block induction
+
+`RealInducedTensorGraphStatement` is a sufficient criterion for a second normalized induction on the same real block shape to occur as a Harish-Chandra subquotient of the first tensored with a finite-dimensional pair module. It isolates the compact picture argument for the tensor translation in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, pp. 630–631, equation (12).
+
+The relation on coefficient spaces is linear and single-valued from the tensor coefficient to the second coefficient. It must contain the pairs $(i(x),x)$ supplied by a compact Levi intertwiner $i$. Its pullback under evaluation at the identity must be stable under simultaneous derivatives in real block upper triangular directions. The criterion leaves construction and verification of this relation to the application.
+
+`realInducedTensorGraph` imposes the pullback relation at all compact translates. Evaluation separates translates, giving uniqueness of the second function. The compact tensor evaluation lemma lifts $i$ composed with evaluation of the second function, giving existence of a first vector for each second function. To apply `compactGraphSubquotient`, the proof splits each real matrix into a block upper triangular matrix and a skew-adjoint compact tangent, then extends the spanning result by complex linearity. This gives a stable graph and the required subquotient.

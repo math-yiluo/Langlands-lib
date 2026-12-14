@@ -1,0 +1,9 @@
+# Evaluation of the smooth compact Cartan integral
+
+The proof compares quadratic integrals on the group and on a compact Cartan, following the identity limit argument of Wallach, *Real Reductive Groups I*, §§7.6.1–9, printed pp. 254–259. Fix the given Cartan, the positive system, its enumeration and the Haar measure on the full zero group. Choose a Weyl family containing this Cartan. Every other member has positive split rank. The compatible measures are chosen with probability Haar measure on the compact representative, so the orbital integral on the quotient equals the full conjugation integral for the given group measure. Identifying the given Borel structure with the canonical one leaves that measure unchanged.
+
+Let $m$ be the length of the list. The dimension is the rank plus $2m$. The normalized weight from `exists_compactCartanWeight` converts the absolute discriminant on regular exponentials near zero to the linear root product times the exponential denominator with a fixed nonzero scalar. The linear product vanishes at singular exponentials there. Choose the Cartan window supported in this neighborhood when constructing the quadratic Weyl formula.
+
+For every smooth extension $E$ in the statement, `compactWeylAmplitude_limit` gives integrability on the compact Cartan algebra and a limit equal to $c$ times the indicated iterated derivative of $E$. This uses the reflection identity and stationary phase with the Cartan window identically one near zero. The coefficient $c$ includes the reciprocal Weyl order and the weight correction. The other Cartan amplitudes vanish by the split orbital hypothesis.
+
+Compact Schwartz approximation and the group comparison now give the same limit as $k f(1)$. Both $k$ and $c$ are nonzero and were chosen before the Iwasawa coordinates, $f$ and $E$. Uniqueness of the limit gives the claim with $k/c$.

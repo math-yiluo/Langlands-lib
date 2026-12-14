@@ -1,0 +1,7 @@
+# The Casimir obstruction to a higher minimum
+
+Write $b(\lambda)$ for the predicted lowest compact type and $c(\lambda)$ for the trace Casimir value. Consider a module with trace Casimir scalar $c(\lambda+\mu)$ and a lower bound on heights of compact highest weights given by $b(\lambda+\mu)+\beta$. Tensor with a module of bottom weight $-\mu$ satisfying the root shift, bottom line and Cartan involution hypotheses of `lift_traceCasimir_apply_of_minimalShift`.
+
+For imaginary parameters and shift, that theorem gives the trace Casimir scalar on the compact highest weight space of weight $b(\lambda)+\beta$. The calculation uses `lift_traceCasimir_apply_of_minimalTensor` and the noncompact Casimir on the second factor's bottom line. Expansion of the compact Casimir terms gives `minimalTensorCasimirValue`, equal to $c(\lambda)-2\langle \mu,\beta\rangle$. For strictly dominant $\mu$ and a nonempty sum $\beta$ of positive roots this has real part strictly below $c(\lambda)$.
+
+Conversely, `traceCasimir_re_ge_of_positiveRootShiftSpectrum` gives the lower bound $\operatorname{Re} c(\lambda)$ on the real part of any trace Casimir eigenvalue in a module with locally finite central action and positive root shift spectrum at the imaginary dominant parameter $\lambda$. Decompose its generalized Casimir eigenspace into joint generalized eigenspaces. On every occurring character, adding a nonempty sum of positive roots strictly increases the squared norm. These two estimates exclude a nonzero vector of the indicated tensor weight under the combined hypotheses.

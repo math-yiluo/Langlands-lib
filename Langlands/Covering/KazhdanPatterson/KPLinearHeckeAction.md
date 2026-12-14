@@ -1,0 +1,9 @@
+# Spherical tests on the full linear cuspidal realization
+
+`kpLinearHeckeAction S v f` integrates a spherical test at the finite place $v$ on the local restriction of the full space of a cuspidal operator realization $S$. The Haar measure is `sphericalHaar`. The endomorphism acts on the whole algebraic space.
+
+Suppose $S$ is trivial on the split centre and its class belongs to `KPLinearSupport r V`. For every $v$ outside $V$, `kpLinearHeckeAction_apply` identifies the action on the entire subspace fixed by the local integral subgroup with multiplication by the Satake character at `kpLinearParameters`. The argument applies to arbitrary elements of the spherical algebra.
+
+The proof uses `exists_exact_level` from `KPLinearFixedSupport` and an irreducible admissible finite slice to obtain a presentation with irreducible admissible components and exceptional set $V$. Its outside eigenvalues agree with `kpLinearParameters` by the independence of the presentation. On each component `exists_isSatakeCharacter_of_hasSphericalHeckeSpectrum` gives scalar action for the whole algebra. Uniqueness identifies this character with any supplied Satake character. The intertwiner images of the component span the full restriction, so `Hecke.cornerAction_scalar_of_isotypicPart_eq_top` extends the action formula to its fixed vectors.
+
+For an endomorphism $T$ with range fixed at every outside place, `kpLinearHeckeAction_prod` computes the composite of an ordered list of these tests with $T$. It is $T$ times the product of the corresponding character values. A nonzero $T$ forces support by `kpLinearSupport_of_range`, since its range gives nonzero fixed spaces. The zero case is immediate. The remaining argument is induction on the list and linearity. No summability or trace-class assertion is needed for this identity.
