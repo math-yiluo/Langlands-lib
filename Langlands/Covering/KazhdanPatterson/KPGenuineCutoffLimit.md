@@ -1,0 +1,7 @@
+# Removing a cutoff from genuine discrete word traces
+
+`KPTraceCoverData.genuineCutoffTrace` uses the normalization of `genuineLevelTrace`, with multiplication by the indicator of a measurable set $D$ applied on the left of the outside word operator. The finite tests still act on the compression of the bounded operator $B$ to the genuine discrete outside level. The cutoff acts on the full covering Hilbert space, and no invariance of $D$ is required.
+
+For a family of measurable sets with $\nu(D_i^c)\to 0$, `kpIndicator_stronglyTendsTo` proves strong convergence of the multiplication operators to the identity on $L^2$. For a vector $x$, the error is the indicator of $D_i^c$ times $-x$ almost everywhere. Absolute continuity of the $L^2$ norm gives convergence. These operators have norm at most one by pointwise domination. Hence `kpIndicator_trace_tendsto` follows by strong continuity of pairing with a fixed trace-class operator.
+
+`genuineCutoffTrace_tendsto` assumes commutation of embeddings at distinct inside places and between inside and outside, commutation of $B$ with the inside translations, and `KPGenuineLevelTraceClass`. Then `kpGenuineOutsideCompression_tests` gives trace class after applying the inside tests. Composition on the left with the outside word preserves trace class. Applying the preceding limit and multiplying by `tameScale` yields convergence to `genuineLevelTrace` for every word. This concerns the discrete contribution and gives no estimate on the continuous spectrum.

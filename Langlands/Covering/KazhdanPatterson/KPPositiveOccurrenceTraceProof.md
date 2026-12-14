@@ -1,0 +1,5 @@
+# Restriction of positive tests and trace class
+
+`kpPositiveOccurrenceTrace` proves `KPPositiveOccurrenceTraceStatement`. For a bounded intertwiner $j$ from $\tau$ to $\sigma$, continuity and compact support give integrability of each tested orbit. Moving $j$ through the integral gives $jB=Aj$. Unitarity makes $j^*$ an intertwiner in the reverse direction, so the adjoint of the analogous identity gives $A^*j=jB^*$. Their combination yields $Xj=jY$ for $X=A^*A$ and $Y=B^*B$. `PositiveOccurrence.positive` records this intertwining identity. This includes the commutation assertion upon taking the same representation twice.
+
+Choose $w$ with $jw\ne 0$ and use the separating hypothesis to find $D$ such that $T=Dj$ is nonzero and $Z=DX$ is trace class. Then $Zj=TY$. Since $T$ intertwines, $T^*T$ commutes with the irreducible unitary representation $\tau$. The scalar commutant theorem and the norm identity $\|T^*T\|=\|T\|^2$ give $T^*T=cI$ with $c\ne 0$. The trace-class ideal property applied to $T^*Zj=cY$ and scalar multiplication by $c^{-1}$ finish the proof.

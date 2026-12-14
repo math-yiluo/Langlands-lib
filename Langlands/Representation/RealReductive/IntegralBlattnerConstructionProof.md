@@ -1,0 +1,9 @@
+# Integral Blattner models for connected groups
+
+For a compact Cartan and a regular Harish-Chandra parameter `λ`, suppose the half-sum `ρ` of the positive roots determined by `λ` is analytically integral. The [construction theorem](IntegralBlattnerConstructionStatement.md) produces a module satisfying `IsBlattnerModel` in any carrier universe.
+
+Apply the [reduction](IntegralBlattnerConstructionReductionProof.md) with the compact Cartan fundamental series, the [unitary coinvariant bound](UnitaryCoinvariantBoundProof.md) and [Jacquet weight translation](JacquetWeightTranslationProof.md). The reduction first establishes dominance and integrality of the bottom compact weight. The [fundamental series](CompactCartanFundamentalSeriesProof.md) then supplies the irreducible admissible module, its invariant positive form, scalar central action and Blattner multiplicities. It also supplies the finite-dimensional factors and unitarizable translated blocks used below. These are the ingredients from Wallach, *Real Reductive Groups I* (1988), Proposition 6.5.4, pp. 192–193, §6.7.6, pp. 200–201, and §6.8.1, p. 202.
+
+The [strictness argument](BlattnerStrictness.md) adapts §§6.8.1–2, pp. 202–203. Finite generation gives the finite-dimensional coinvariant quotient needed for Jacquet weight translation. If strictness failed, the integrality of `λ − ρ` and `ρ` would allow a dominant integral shift making the real Jacquet exponent negative. The [Jacquet bound](BlattnerJacquetBound.md) deduced from the unitary coinvariant bound rules this out for the translated block.
+
+Both bounds and the translation argument apply to the fundamental series in universe `max u v`. The reduction uses countable rank to transport the model to universe `w`, so the construction imposes no relation between `w` and the universes of the ambient algebra and group.

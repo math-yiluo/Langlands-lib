@@ -1,0 +1,7 @@
+# A CM lift of the diagonal summand up to isogeny
+
+Fix a virtual reference $Z$, a division algebra as in the Harris datum, a splitting $I$ of the diagonal idempotent and an isomorphism $\theta$ from the complex numbers to an algebraic closure of the $p$-adic field. For an elliptic rational entry $\gamma$, `CMLift` consists of a virtual CM model for the generator of $K[\gamma]$, an embedding of the model's residue field in the geometric residue field, and a $K[\gamma]$-equivariant isomorphism up to isogeny from its geometric special fibre to the image of $I$.
+
+`nonempty_cmDiagonalIsogeny` works for any such CM model and residue field embedding when $\gamma$ is regular. The geometric residue field is also an algebraic closure of the model's residue field, by algebraicity over the prime field. Central endomorphisms of the reference commute with both Frobenius and the algebra action. The commutant condition on $Z$ puts them in the image of the field. The generator acts by virtual Frobenius, so the geometric CM comparison supplies the Tate range inclusion at a prime larger than $p$. The CM type has twice its cardinality equal to the field degree. This gives the dimension equality required by the diagonal isogeny theorem.
+
+`nonempty_cmLift` uses the rational conditions `VirtualReferenceConditions` to obtain the CM model and chooses a residue field embedding over the prime field by algebraic closedness. This derives the lift from the supplied reference without a hypothesis of compatibility with any particular polarization.

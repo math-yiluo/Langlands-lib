@@ -1,0 +1,7 @@
+# A one-block projection over each Levi parameter
+
+`RealDiagonalLocalProjectionStatement` concerns two distinct, exhaustive blocks \(p,q\) with normalized characters \(\chi,\psi\) specified by parameters \(a,b\) and involutive pairings. Let \(G\) be a representation of the product matrix Lie algebra, \(f\) a linear map into its space, and \(T\) a subspace. Assume the corrected center of \(q\) acts through \(\psi\) on the image of \(f\). Assume some corrected central operator from \(p\) with nonzero \(\chi\)-value sends that image into \(T\).
+
+For every Levi parameter \(\mu\) whose total normalized support is the multiset union of \(a+s_p\) and \(b+s_q\), there is a Levi central element with nonzero value at \(\mu\) that sends the image of \(f\) into \(T\). No invariance of \(T\) is needed.
+
+This supplies a criterion for the second image condition of `RealDiagonalFiberImage`. By `realDiagonalBlockCenter_character` and the permutation criterion for normalized characters, equality of a corrected character with the prescribed one is equivalent to equality of the corresponding block supports. Adding back the spectral twist is injective on multisets. If the character on \(q\) agrees, cancel its support from the total equality. This forces equality also on \(p\), so the given operator works. Otherwise choose a central element of \(q\) distinguishing the characters. Subtract its \(\psi\)-value from its corrected inclusion. The difference has nonzero value at \(\mu\) and kills the image of \(f\).

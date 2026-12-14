@@ -1,0 +1,5 @@
+# The period representation attached to a polarized tuple
+
+`CrystalPeriod.periodPullOfAction` takes a rational endomorphism action and a commuting period endomorphism on an abelian variety. Contravariant Dieudonné pullback reverses multiplication. Functoriality supplies Frobenius compatibility, and applying pullback to the commutation identity gives compatibility with the period. This works for noncommutative acting rings.
+
+For a Harris tuple with the CM section defined by the algebra map, `tupleGenerator` applies this construction to the tuple's rational action. The theorem assumes a commuting endomorphism, a Weil duality identification, the geometric and completed order charts, unramifiedness and the indicated compatibility of residue maps. The identity defining dual Frobenius gives the multiplier identity for the polarization operator via `frameOperator_frobenius`. Rational Rosati compatibility and `frameOperator_adjoint` give the adjunction identity on each order element. Hence `tupleBoundaryGenerator` gives a cyclic vector for the reduced dual in any Witt basis.

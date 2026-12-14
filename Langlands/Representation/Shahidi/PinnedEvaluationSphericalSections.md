@@ -1,0 +1,5 @@
+# Flat spherical sections of the balanced induction
+
+A tensor of two integral-compact fixed vectors gives a section of the balanced two-block induction with that tensor as its value at the identity. Iwasawa decomposition extends the section from the maximal compact. The inducing scalar is one on the intersection of the parabolic with the maximal compact, where the diagonal blocks fix the tensor. The sections for different complex parameters agree on the maximal compact, giving a flat family.
+
+For an element written as an upper block unipotent times a block diagonal times a compact element, the section is the tensor of the two translated vectors multiplied by the inducing scalar. On the determinant-norm-one locus, the two diagonal determinant norms are reciprocal. The balanced scalar there is the two-block modulus to the power \(1/2+s/(m+n+2)\). The calculation substitutes the reciprocal relation in the complex powers using positive real logarithms. This is the spherical specialization of the two-block induction in Shahidi, *Fourier transforms of intertwining operators and Plancherel measures for GL(n)*, printed pp. 70–71.

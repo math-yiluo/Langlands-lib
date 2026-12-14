@@ -41,9 +41,9 @@ identity to $2\lambda$ and dividing by two gives
 $$
 \operatorname{Re}\eta(a)=\rho_P(a)+\operatorname{Im}\lambda(T).
 $$
-If $\operatorname{Im}\lambda(T)\le 0$, apply `exists_dominant_translation`
-to $2\lambda$ with constant $\rho_P(a)-\operatorname{Im}\lambda(T)$.
-It gives a dominant integral shift $\mu$ satisfying
+For every integral dominant weight $\beta$, we prove
+$\operatorname{Im}\beta(T)\ge 0$. Otherwise, taking $\mu=n\beta$ for a sufficiently
+large natural number gives
 $$
 \rho_P(a)+\operatorname{Im}(\lambda+\mu)(T)<0.
 $$
@@ -58,6 +58,20 @@ eigenfunctional on the translation at $\lambda+\mu$. Its eigenvalue has the
 negative real part displayed above, contradicting the nonnegative bound
 `GKModule.jacquet_re_nonneg_of_coinvariant_bound` from `unitaryCoinvariantBound`
 for the unitarizable translation.
+
+If $\operatorname{Im}\lambda(T)\le 0$, `exists_dominant_translation` applied
+to $2\lambda$ and the root $\alpha$ above gives a dominant integral shift
+with negative imaginary part on $T$, contradicting the bound just proved.
+This proves the strict inequality.
+
+`HasDominantJacquetDirections` records the stronger conclusion for each
+Cartan weight functional annihilating the positive root spaces in the
+specified chamber. The same identification takes the regular parameter
+to its normalized weight, preserves parameter characters, transports finite
+weight bases in the fundamental series universe, and gives nonnegativity
+on all dominant integral forms and strict positivity on the parameter.
+`exists_blattnerModel_with_dominantJacquetDirections` retains this data
+on the original module before changing the carrier universe.
 
 ## Passage to discrete series
 

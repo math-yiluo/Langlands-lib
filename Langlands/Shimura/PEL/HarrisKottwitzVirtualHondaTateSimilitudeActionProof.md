@@ -1,0 +1,5 @@
+# From ordinary Honda–Tate existence to the similitude field
+
+`virtualSimilitudeAction` proves `VirtualSimilitudeActionStatement`. Following the virtual Weil number construction of Kottwitz (1992), pp. 408–409, `virtualReferencePower` writes a positive power of $g$ as the product of a Weil number and a unit at the primes above $p$. Embed the field into the complex numbers and transport the power relation and the integrality bounds on the unit and its inverse. Apply `virtualFiniteOccurrence` with `AbelianVariety.hondaTateExistence` over the field of size $p^r$.
+
+`virtualFiniteFactor` extracts a nonzero factor whose twisted Frobenius has the minimal polynomial of the image of $g$. Injectivity of the complex embedding identifies this polynomial with that of $g$. Apply `virtualFiniteFieldAction` over the same finite field to realize $K[g]$ on a power with $g$ acting as twisted Frobenius. Finally `virtualFiniteBaseChange` embeds the rational endomorphisms into those of a virtual twist at the prescribed place. Composition preserves injectivity and carries the chosen generator to the required Frobenius.
