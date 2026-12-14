@@ -482,6 +482,17 @@ Hilbert-symbol cover and rational lift of the preceding rows.
 | Exceptional limit, pp. 113–114, and action on the residue space, p. 118 | [`kpExceptionalResidueKFinite`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueKFiniteProof.md) proves `KPExceptionalResidueKFiniteStatement`. Given the chamber identity and meromorphy on \(F_\omega\) for an exceptional character, the normalized residue exists. Every such residue sends \(F_\omega\) into smooth metaplectic forms and commutes with right translation whenever both the section and its translate belong to \(F_\omega\). |
 | Constant term, p. 114, and Theorem II.2.1, p. 118 | [`kpThetaFiniteComponentKFiniteReduction`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteComponentKFiniteReduction.md) deduces `KPThetaFiniteComponentKFiniteStatement` from `KPExceptionalResidueLocalFactorizationKFiniteStatement` and `KPExceptionalResidueNonvanishingKFiniteStatement`. Factorization supplies spanning maps through the local intertwiner image. Nonvanishing ensures that one such map into the residue space is nonzero. |
 
+For normalized holomorphy,
+[`kpEisensteinHolomorphyKFiniteFromInputs`](../../Langlands/Covering/KazhdanPatterson/KPEisensteinHolomorphyKFiniteReduction.md)
+separates the Borel constant term calculation from the passage to the
+series. The two inputs are
+[`kpNormalizedConstantTermHolomorphyKFinite`](../../Langlands/Covering/KazhdanPatterson/KPNormalizedConstantTermHolomorphyKFinite.md)
+and
+[`kpEisensteinConstantTermPrincipleKFinite`](../../Langlands/Covering/KazhdanPatterson/KPEisensteinConstantTermPrincipleKFiniteProof.md).
+The first pairs Weyl terms to cancel possible poles of the normalized
+constant term. The second detects holomorphy from the constant term.
+Both apply on \(F_\omega\).
+
 The limit assertion contains no nonvanishing clause. For a residue already
 defined on all smooth sections, `kpExceptionalResidueNonvanishing_of_kFinite`
 shows that a nonzero witness in \(F_\omega\) suffices for nonvanishing on
@@ -523,7 +534,9 @@ descend to the image of the long operator.
 For the full smooth section space,
 [`kpExceptionalResidueLocalFactorizationViaAverages`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueLocalFactorizationViaAverages.md)
 deduces `KPExceptionalResidueLocalFactorizationStatement` from
-`KPExceptionalGlobalKernelKFiniteStatement`. Averaging at infinity
+`KPExceptionalGlobalKernelKFiniteStatement`.
+[`kpExceptionalResidueLocalFactorization`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueLocalFactorizationProof.md)
+applies this implication to `kpExceptionalGlobalKernelKFinite`. Averaging at infinity
 allows one to test the vanishing of \(\theta(Tx)\) for fixed
 \(x\in\ker I\) using compact-finite sections. Both smooth conclusions
 assume the chamber formula, meromorphy and the residue limit on the
@@ -569,8 +582,12 @@ For the compact-finite variant of Theorem II.2.5,
 deduces `KPThetaWhittakerCriteriaKFiniteStatement` from
 `KPThetaFiniteComponentKFiniteStatement`,
 `KPExceptionalResidueKFiniteStatement` and
-`KPThetaSemilocalWhittakerRankOneKFiniteStatement`. The nonvanishing
-conclusion gives a witness in \(F_\omega\). The rank-one conclusion
+`KPThetaSemilocalWhittakerRankOneKFiniteStatement`. For the third input,
+[`kpThetaSemilocalWhittakerRankOneKFinite_of_inputs`](../../Langlands/Covering/KazhdanPatterson/KPThetaSemilocalWhittakerRankOneKFiniteReduction.md)
+uses the first two together with the spherical rank-one result
+[`kpThetaSphericalWhittakerRankOneKFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaSphericalWhittakerRankOneKFiniteProof.md).
+The nonvanishing conclusion of the criteria gives a witness in
+\(F_\omega\). The rank-one conclusion
 extends the hypothesis at finite \(v\) with \(|n|_v=1\) to every
 finite place.
 

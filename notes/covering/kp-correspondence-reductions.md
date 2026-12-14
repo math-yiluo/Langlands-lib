@@ -12,7 +12,7 @@ in each row.
 | Conclusion | Additional hypotheses for this deduction |
 | --- | --- |
 | `KPSegmentHeadCorrespondenceStatement` | None |
-| `KPTemperedCorrespondenceStatement` | `KPCoverLiftUniquenessStatement` |
+| `KPTemperedCorrespondenceStatement` | None |
 | `KPCuspidalGlobalCorrespondenceStatement` | `KPMeticProductIrreducibilityStatement` and `KPCuspidalSpectralComparisonStatement` |
 
 Names starting with `KP` or `kp` are in `Langlands.KazhdanPatterson`.
@@ -37,8 +37,10 @@ central character. This distinction determines which premises survive.
    segment-head implication.
 3. Independently,
    [`kpTemperedCorrespondenceReduction`](../../Langlands/Covering/KazhdanPatterson/KPTemperedCorrespondenceReductionProof.md)
-   uses the common hypothesis and
-   [`KPCoverLiftUniquenessStatement`](../../Langlands/Covering/KazhdanPatterson/KPCoverLiftUniquenessStatement.md).
+   uses the common hypothesis and `KPCoverLiftUniquenessStatement`.
+   [`kpCoverLiftUniqueness`](../../Langlands/Covering/KazhdanPatterson/KPCoverLiftUniquenessProof.md)
+   supplies the latter by applying `kpStarCharacterDetermination` to
+   the character values at star lifts.
    Supply the other four inputs with `kpTemperedClassification`,
    `kpInducedProductLift`, `Langlands.Classification.localFieldSquareIntegrableProductTempered`
    and `Langlands.Classification.localFieldEssentiallyTemperedProductExponent`.
