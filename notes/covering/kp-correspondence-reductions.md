@@ -13,7 +13,7 @@ in each row.
 | --- | --- |
 | `KPSegmentHeadCorrespondenceStatement` | None |
 | `KPTemperedCorrespondenceStatement` | None |
-| `KPCuspidalGlobalCorrespondenceStatement` | `KPMeticProductIrreducibilityStatement` and `KPCuspidalSpectralComparisonStatement` |
+| `KPCuspidalGlobalCorrespondenceStatement` | `KPCuspidalSpectralComparisonStatement` |
 
 Names starting with `KP` or `kp` are in `Langlands.KazhdanPatterson`.
 The [source ledger](kazhdan-patterson-local-ledger.md) gives the hypotheses
@@ -70,11 +70,18 @@ The other two inputs to
 can be supplied as follows.
 
 * **Local lifting.**
+  [`kpIrreducibleMeticLocalComponentLift_of_correspondence`](../../Langlands/Covering/KazhdanPatterson/KPMeticProductIrreducibilityReductionProof.md)
+  gives `KPIrreducibleMeticLocalComponentLiftStatement` from the common
+  local hypothesis alone. In the same module,
+  `kpMeticProductIrreducibility_of_correspondence` derives the exponent
+  and segment-head formulas above and applies `kpMeticProductIrreducibilityReduction`.
+  Irreducibility of the linear product rules out linked linear segments.
+  Weak linkage of the matching genuine segments would give linkage of
+  those linear segments, so `kpUnlinkedProductIrreducibility` applies.
+  This supplies `KPMeticProductIrreducibilityStatement` to
   [`kpIrreducibleMeticLocalComponentLiftReduction`](../../Langlands/Covering/KazhdanPatterson/KPIrreducibleMeticLocalComponentLiftReductionProof.md)
-  uses the common local correspondence on the blocks, the hypothesis
-  `KPMeticProductIrreducibilityStatement` for their genuine product,
-  and `kpInducedProductLift` for the character relation of the product.
-  The result is `KPIrreducibleMeticLocalComponentLiftStatement`.
+  alongside the correspondence on the blocks and `kpInducedProductLift`
+  for the character relation of the product.
 * **Trace identity.**
   [`kpCuspidalSpectralReduction`](../../Langlands/Covering/KazhdanPatterson/KPCuspidalSpectralReductionProof.md)
   takes `KPCuspidalSpectralComparisonStatement` and gives
