@@ -478,7 +478,7 @@ Hilbert-symbol cover and rational lift of the preceding rows.
 | Source locator | Library declarations and hypotheses |
 | --- | --- |
 | Kazhdan–Patterson, Theorem II.1.3, p. 111, first part | [`kpEisensteinContinuationKFinite`](../../Langlands/Covering/KazhdanPatterson/KPEisensteinContinuationKFiniteProof.md) proves `KPEisensteinContinuationKFiniteStatement`. For each inducing character the series and normalized intertwining integrals on \(F_\omega\) have a common open dense domain of holomorphy. On this domain the normalized operator maps into \(F_{{}^w\omega}\). The Eisenstein functional equation and the composition law hold when the permuted parameter also lies in the domain for the conjugate character. |
-| Theorem II.1.3, last assertion, pp. 111–113 | `KPEisensteinHolomorphyKFiniteStatement` separately states the holomorphic extension of the series multiplied by the shifted completed root factors in the closed dominant chamber away from the specified root hyperplanes. |
+| Theorem II.1.3, last assertion, pp. 111–113 | [`kpEisensteinHolomorphyKFiniteStatement_holds`](../../Langlands/Covering/KazhdanPatterson/KPEisensteinHolomorphyKFiniteProof.md) proves `KPEisensteinHolomorphyKFiniteStatement`. Given the chamber formula and meromorphy on \(F_\omega\), the series multiplied by the shifted completed root factors extends holomorphically near each point of the closed dominant chamber away from the specified root hyperplanes. |
 | Exceptional limit, pp. 113–114, and action on the residue space, p. 118 | [`kpExceptionalResidueKFinite`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueKFiniteProof.md) proves `KPExceptionalResidueKFiniteStatement`. Given the chamber identity and meromorphy on \(F_\omega\) for an exceptional character, the normalized residue exists. Every such residue sends \(F_\omega\) into smooth metaplectic forms and commutes with right translation whenever both the section and its translate belong to \(F_\omega\). |
 | Constant term, p. 114, and Theorem II.2.1, p. 118 | [`kpThetaFiniteComponentKFiniteReduction`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteComponentKFiniteReduction.md) deduces `KPThetaFiniteComponentKFiniteStatement` from `KPExceptionalResidueLocalFactorizationKFiniteStatement` and `KPExceptionalResidueNonvanishingKFiniteStatement`. Factorization supplies spanning maps through the local intertwiner image. Nonvanishing ensures that one such map into the residue space is nonzero. |
 
@@ -531,6 +531,11 @@ descend to the image of the long operator.
   `kpExceptionalResidueNonvanishingStatement` proves the smooth
   assertion by restricting the given family and residue to \(F_\omega\).
 
+[`kpThetaFiniteComponentKFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteComponentKFiniteProof.md)
+applies the reduction to these two results. For each finite place the
+maps \(Ix\mapsto\theta(Tx)\) have images spanning the residue space
+of \(F_\omega\), and at least one of the maps is nonzero.
+
 For the full smooth section space,
 [`kpExceptionalResidueLocalFactorizationViaAverages`](../../Langlands/Covering/KazhdanPatterson/KPExceptionalResidueLocalFactorizationViaAverages.md)
 deduces `KPExceptionalResidueLocalFactorizationStatement` from
@@ -543,9 +548,10 @@ assume the chamber formula, meromorphy and the residue limit on the
 full space.
 
 For Theorem II.2.1, p. 118,
+[`kpThetaFiniteComponent`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteComponentProof.md)
+proves `KPThetaFiniteComponentStatement` by applying
 [`kpThetaFiniteComponent_of_kFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteComponentOfKFinite.md)
-deduces `KPThetaFiniteComponentStatement` from
-`KPThetaFiniteComponentKFiniteStatement`. The smooth assertion takes a
+to `kpThetaFiniteComponentKFinite`. The smooth assertion takes a
 continuation and residue map on the full section space as given. In
 matrix size greater than one the proof restricts them to \(F_\omega\).
 The finite-place action commutes with the compact group at infinity.
@@ -558,7 +564,8 @@ argument.
 Finally,
 [`kpThetaFiniteFactorizationFromLocal`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteFactorizationReduction.md)
 deduces `KPThetaFiniteFactorizationStatement` from single-place isotypy
-and `KPThetaFiniteLocalTypeStatement`. The latter follows from
+and `KPThetaFiniteLocalTypeStatement`. Its two inputs are supplied by
+`kpThetaFiniteComponent` and
 [`kpThetaFiniteLocalTypeStatement`](../../Langlands/Covering/KazhdanPatterson/KPThetaFiniteLocalTypeProof.md).
 The bound of one on the dimension of the fixed space at almost every
 finite place gives uniqueness of a fixed line when it exists. The
@@ -577,19 +584,63 @@ Corrections (1985), a consequence of the theorem without the relations
 | Kazhdan–Patterson Theorem II.2.2, p. 120 (PDF p. 87), with \(e\), \(\lambda_{\mathbb A}\) and \(S\) on p. 118 (PDF p. 85), \(\tilde G_{\mathbb A}(S)\), \(\tilde H_{\mathbb A}(S)\), \(\tilde H_{*,\mathbb A}(S)\), \(c_S\), the relations \((*)\) and \(U^0(\omega)\) on p. 119 (PDF p. 86), \(\mathcal F_*(\omega_*)\), \(\omega_*\) and the map \(f_*\mapsto f_0\) on pp. 108–109 (PDF pp. 75–76), \(\lambda_\eta\) on p. 74. Kazhdan–Patterson, Corrections to: Metaplectic forms, Publ. Math. IHÉS 62 (1985), p. 419, DOI 10.1007/BF02698809: the factor \(T(S)\) and the corrected formula. | In `KPThetaWhittakerStatement`: `borelWhittakerCoefficient U ψ φ` iterates the averages `blockWhittakerAverage` along the radicals of shapes \((r-k,k)\), \(k=0,\dots,r-1\), twisted by \(\bar\psi\) of the simple root entry `blockSimpleRootEntry`, giving \(\int_{N(K)\backslash N(\mathbb A_K)}\varphi(n)\bar\psi(\sum_i n_{i,i+1})\,dn\) for the Haar probability measure; `kpPlaceSetWhittakerIntegral U μ ψ G f η` is the Bochner integral of \(f(\eta\,\sigma(P_{w_0})^{-1}\tilde n(Y))\bar\psi(\sum_i Y_{i,i+1})\) over the coordinates \(Y\) of \(N(\mathbb A_K)\) with \(\tilde n(Y)\in G\), for the product of copies of \(\mu\); `kpPlaceSetCover D S` is \(\tilde G_{\mathbb A}(S)\) (lifted level outside \(S\)); `kpAdelicLocalProduct D H` is the restricted product of local subgroups, with `IsKPLocalMaximalAbelianFamily` (maximal commutative in the torus preimages `kpLocalTorusPreimage`, containing the integral torus lift at almost all places); `kpWhittakerCorrection r S` is \(T(S)=\prod_{v\in S,\,v\nmid\infty}\prod_{k<r}\sum_{j\le k}q_v^{-j}\); `kpRationalPowerCenterTorus` is \(H^*_{n,k}Z^*_k\); `IsKPStarCharacter` (continuous, \(=\omega\) on \(\tilde H_{n,\mathbb A}\tilde Z_{\mathbb A}\), trivial on \(\sigma\) of rational diagonal matrices). `KPThetaWhittakerProperties` takes the data of `KPExceptionalResidueProperties` (exceptional \(\omega\), root characters, completed L-functions, `Eis`, `U`, a residue `θ`), a family `H` as above whose restricted product contains `kpPowerCenterPreimage D c` and lies in `borelPreimage`, a quasicharacter `ω'` with `IsKPStarCharacter`, and a continuous nontrivial \(\psi\) trivial on \(K\); it asserts a function `C` with \(C(h\eta)=(\omega'(h)\delta_B^{1/2}(h))^{-1}C(\eta)\) (\(h\in\tilde H_{*,\mathbb A}\), \(\eta\in\tilde H_{\mathbb A}\)) such that for \(f_0\in\mathcal F_0(\omega)\) and \(f\in\) `borelInducedFunctions` for `ω'` with \(f_0(g)=\sum'_t f(\sigma(t)g)\) over the rational torus modulo `kpRationalPowerCenterTorus` and \(f\) a pure tensor (\(f(\)`D.coverMap x`\()=\prod^f_v F_v(x_v)\) for all restricted families \(x\), with \(F_v=1\) on `D.liftedLevel v` for almost all \(v\)), \(T(S)^{-1}\sum^{f}_{\eta\in\tilde H_{*,\mathbb A}(S)\backslash\tilde H_{\mathbb A}(S)}C(\eta)\Lambda_S(\eta,f)\) tends along finite sets \(S\) to `borelWhittakerCoefficient` of `θ f₀` at \(1\). `KPThetaWhittakerStatement` asserts this for `WeilHilbertSymbol.kpNumberFieldAdelicCocycleData` with its rational lift, every injective \(\varepsilon\), every \(\mu\) with `IsCovolumeOneAdeleHaar μ`, under `CompactSpace (AdeleQuotient K)`. The relations \((*)\) defining \(U^0(\omega)\) are not asserted (\(C\) lies only in \(U(\omega)\)), so this is a consequence of Theorem II.2.2, not the theorem; constants from the lift of \(w_0\) and from the archimedean L-factors (\(\pi^{r_2 r(r-1)/2}\)) are absorbed in `C`. Number fields only. |
 | Kazhdan–Patterson Theorem II.2.5, p. 122 (PDF p. 89), and its proof, pp. 122–127 (PDF pp. 89–94), with the reformulation of (a) as the non-vanishing of the \(e\)-th Fourier coefficient on p. 125 (PDF p. 92); the function \(c\), the space \(U^0(\omega)\) and the remark after Theorem II.2.2 on pp. 119–120 (PDF pp. 86–87); \(V_0(\omega_v)\) and \(\mathrm{Wh}_v\) with Theorem II.2.1, p. 118 (PDF p. 85). | In `KPThetaWhittakerCriteriaStatement`: `KPFinitePlaceWhittakerRankSatisfies … ω v p` says that at a finite place \(v\), for every realization of \(V_0(\omega_v)\) with the data of `KPThetaFiniteComponentProperties` (local splitting data whose topology makes `WeilHilbertSymbol.kpFinitePlaceCoverEquiv` a homeomorphism, a `KPPrincipalSeriesCharacter` with coefficient character \(\varepsilon\circ\iota_v^{-1}\) and central character \(\omega\) through \(j_v\), a lift of \(w_0\) = `Fin.revPerm`, a Haar measure and an intertwiner with `HasKPIntertwiningIntegral`) and every `UnitaryAdditiveCharacter` \(\psi\) of \(K_v\), `Module.rank ℂ` of `kpWhittakerFunctionals` on `kpPrincipalSeriesIntertwinerImage` satisfies \(p\). `KPThetaWhittakerCriteriaProperties` takes the data of `KPExceptionalResidueProperties` (exceptional \(\omega\) with real exponent, root characters \(\chi_{ij}\), completed L-functions \(\Lambda_{ij}\), `Eis`, `U` and a residue `θ`) and asserts: (a) if the rank is positive at every finite \(v\) with `HeightOneSpectrum.adicAbv K v n = 1`, then for every continuous nontrivial \(\psi\) on \(\mathbb A_K\) trivial on \(K\) some \(f_0\in\mathcal F_0(\omega)\) has `borelWhittakerCoefficient` of `θ f₀` not identically zero; (b) if the rank is \(1\) at every finite \(v\) with \(|n|_v=1\), then it is \(1\) at every finite \(v\). `KPThetaWhittakerCriteriaStatement` asserts this for the cover `WeilHilbertSymbol.kpNumberFieldAdelicCocycleData` of \(\mathrm{GL}_{r+1}(\mathbb A_K)\) with its rational lift and every injective \(\varepsilon\), under `CompactSpace (AdeleQuotient K)`. The conclusion of (a) is the non-vanishing of the \(e\)-th Fourier coefficient proved on p. 125, which implies the printed \(c\ne0\) through Theorem II.2.2. The archimedean places are omitted from the hypotheses, which loses nothing (no archimedean place has \(|n|_v=1\) when \(n\ge2\); for \(n=1\) the hypotheses fail at every finite place for matrix size at least \(2\) and hold at every place for size \(1\)), and from the conclusion of (b). Number fields only. |
 
+#### The correction at one place
+
+For the data of Theorem II.2.2, let \(S\) contain a sufficiently large
+finite set of places and take \(v\notin S\). Given a coefficient
+function \(c'\) at \(S\cup\{v\}\), write \(J_v(u)\) for the local
+Jacquet integral of the spherical vector with the measure normalized by
+`IsKPPlaceHaar`. For \(\eta\in\widetilde H_{\mathbb A}(S)\),
+[`kpThetaWhittakerPlaceCorrection`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerPlaceCorrectionProof.md)
+proves the identity of the *Corrections*, p. 419,
+\[
+  \sum_{u\in H_v\backslash\widetilde H_v}
+    c'(\eta\,\iota_v(u))J_v(u)=T_v\,c'(\eta),
+  \qquad T_v=T(\{v\}).
+\]
+Here \(H_v\) is the chosen maximal abelian subgroup of the local
+torus preimage. The proof tests the coefficients on the kernel of the
+long intertwiner and then evaluates the resulting Whittaker functional
+on the spherical vector.
+
+[`kpThetaWhittakerPlaceFibreStatement_of_splitting`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerPlaceFibreReduction.md)
+combines the splitting formula `kpThetaWhittakerPlaceSplittingStatement`
+with this identity. By
+[`kpThetaWhittakerPlaceStepStatement_of_fibre`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerPlaceStepReduction.md),
+restricting \(T_v c'\) to \(\widetilde H_{\mathbb A}(S)\) and extending
+by zero gives a coefficient function at \(S\). This explains the
+direction of the correction when removing a place.
+
+#### Whittaker criteria
+
 For the compact-finite variant of Theorem II.2.5,
 [`kpThetaWhittakerCriteriaKFinite_of_inputs`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerCriteriaKFiniteReduction.md)
 deduces `KPThetaWhittakerCriteriaKFiniteStatement` from
-`KPThetaFiniteComponentKFiniteStatement`,
-`KPExceptionalResidueKFiniteStatement` and
-`KPThetaSemilocalWhittakerRankOneKFiniteStatement`. For the third input,
+the three results `kpThetaFiniteComponentKFinite`,
+`kpExceptionalResidueKFinite` and
+[`kpThetaSemilocalWhittakerRankOneKFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaSemilocalWhittakerRankOneKFiniteProof.md).
+The third proves `KPThetaSemilocalWhittakerRankOneKFiniteStatement`
+by applying
 [`kpThetaSemilocalWhittakerRankOneKFinite_of_inputs`](../../Langlands/Covering/KazhdanPatterson/KPThetaSemilocalWhittakerRankOneKFiniteReduction.md)
-uses the first two together with the spherical rank-one result
+to finite-place isotypy, the residue theorem and the spherical rank-one result
 [`kpThetaSphericalWhittakerRankOneKFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaSphericalWhittakerRankOneKFiniteProof.md).
+
+Specifically, assume rank one at every finite \(v\) with \(|n|_v=1\).
+Take a finite set \(S\) of finite places containing all those dividing
+\(n\). Fix the local realizations at \(S\) and a nontrivial continuous
+adelic additive character \(\psi\) trivial on \(K\). One linear form
+\(L\) on the tensor product of these local images works for every
+intertwiner \(T\) into the compact-finite residue span and every adelic
+cover element \(e\) with trivial coordinates at \(S\). Each functional
+\(y\mapsto W_\psi(Ty)(e)\) is a scalar multiple of \(L\). The semilocal
+statement has no explicit nonvanishing clause for \(L\).
+
 The nonvanishing conclusion of the criteria gives a witness in
 \(F_\omega\). The rank-one conclusion
 extends the hypothesis at finite \(v\) with \(|n|_v=1\) to every
-finite place.
+finite place. For continuation and residue data on the full smooth
+space, [`kpThetaWhittakerCriteria_of_kFinite`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerCriteriaKFiniteStatement.md)
+deduces `KPThetaWhittakerCriteriaStatement` by restriction to \(F_\omega\).
 
 ### Whittaker coefficients of the Eisenstein series
 
