@@ -1,0 +1,7 @@
+# Local CM coefficients over each real-subfield completion
+
+`RelativeCM.cmCoordinates` gives quadratic unitary coordinates for the local product in the similitude comparison of Clozel §6.1, pp. 282–285. It adapts the arguments of `UnitaryCMCoefficients` and `UnitaryChartDatum` to number fields in independent universes. The construction uses the completed CM conjugation directly and is independent of the ambient algebra with involution.
+
+For a CM extension $K/E$ and a rational prime unramified in $K$, `cmLabel` identifies the places over the prime with pairs $v,w$ where $w$ lies over $v$. Conjugation preserves this partition. On each fibre `cmFibre` uses the fields $K_w$, completed conjugation and the antidiagonal form. At a fixed place the nontrivial involution gives a group of order two, so the completion has degree two over its fixed field. A uniformizer from the rational completion is fixed and has normalized valuation of exponent $-1$ by unramifiedness.
+
+The local degree sum gives dimension two for the product over $E_v$. The involution fixes the scalar field and is nontrivial on the embedded global field. Thus its fixed space is a proper subspace containing the scalar line and equals that line. This proves cyclicity for both inert and split fibres. The ramification index in the tower gives compatibility of the normalized valuations, and finite-dimensionality over the local field gives closedness of the scalar embedding.

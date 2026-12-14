@@ -1,0 +1,7 @@
+# Counting measure on the nonzero lattice points
+
+`puncturedThetaMeasure` is the pushforward of $\nu$ times counting measure on $\Gamma\setminus\{0\}$ under $(y,\gamma)\mapsto A_y\gamma$. Here $\Gamma$ is a countable subgroup of the ambient measurable abelian group, singletons are measurable and $\nu$ is finite. Measurability in $y$ for each lattice point suffices for joint measurability on this product. `puncturedThetaMeasure_apply` computes the mass of a measurable set as the sum over nonzero lattice points of the measures of their inverse images.
+
+This realizes `puncturedThetaIntegral` from `PhaseThetaIntegral` as integration against one positive measure. Given integrability for that measure, pull the function back to the product. Fubini gives integrability on almost every counting fiber, which means absolute summability over the nonzero points. Adding one term gives summability on the full lattice. The inner integrals are the punctured sums, hence these sums are integrable as functions of $y$. If the maps almost always fix zero, the full sums are integrable as well, by adding the constant $f(0)$.
+
+`integral_puncturedThetaMeasure_sub_series_fourier` applies the origin cancellation identity from `PhaseThetaIntegral` with these consequences of integrability. It assumes the test and its transform are integrable for the punctured measure, the isometry and lattice Poisson conditions, and invariance of the full quadratic phase expression.

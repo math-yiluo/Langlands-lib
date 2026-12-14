@@ -1,0 +1,5 @@
+# Weyl integration and power fibres in rank two
+
+`RankTwoMatching.integral_of_fibres` deduces an integral identity on the linear group from `KPWeylTorusPowerIntegralStatement` and a pointwise identity of weighted orbital integrals. The weights on the group side are squares of `kpWeylDiscriminantFactor`. Passing to each torus in `weylIntegrationFormula` contributes the same inverse rational Weyl group order on each side.
+
+If a power is regular semisimple, its root is regular semisimple in rank two. Its centralizer agrees with the centralizer of the power by `glCentralizer_pow_of_regular`. Thus each root belongs to the same torus. The measures on the two centralizers have identical pushforwards to the group by the Weyl integration data. After identifying the centralizers, injectivity for the closed subgroup inclusion identifies the subgroup measures, and uniqueness of compatible quotient measures identifies the orbital measures. This gives exactly the fibre sum for torus integration. Summing the resulting equalities introduces the common factor $|n|_F^2$.
