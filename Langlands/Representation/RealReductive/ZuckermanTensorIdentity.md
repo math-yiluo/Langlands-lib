@@ -1,0 +1,5 @@
+# Tensor identity for the Zuckerman construction
+
+For a Lie module $V$ and a finite-dimensional $(\mathfrak g,K)$-module $E$, `tensorEquiv` identifies the degree $q$ Zuckerman space for $V$, tensored with $E$, with the degree $q$ space for $V\otimes E$. Both use the same subalgebra of $\mathfrak k$ for relative cohomology. The theorem `isEquivalent_tensor_gkModule` gives equivariance for both actions.
+
+This is an internal application of the finite decomposition in `RelativeCohomologyTensor`. Use the coefficient map sending $f,x$ to $k\mapsto f(k)\otimes kx$. In the diagonal $\mathfrak k$ action, the derivative of $kx$ for left translation cancels the action on the second factor. Thus insertion intertwines the diagonal actions. Expanding in a basis by `sum_tensorInsert_extract` and using `tensorExtract_insert` proves the same for extraction. The cohomology map is therefore bijective. Multiplication in $K$ gives the transformation rule for right translation. Covariance of the Lie action on $E$ gives the Leibniz rule for the adjoint-twisted actions. Both rules descend through the cohomology tensor map.

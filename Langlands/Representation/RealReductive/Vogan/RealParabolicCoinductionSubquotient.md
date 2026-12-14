@@ -1,0 +1,7 @@
+# Real parabolic coinduction preserves subquotients
+
+`realParabolicCoinductionSubquotient` gives the step using exactness of induction in Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 630, in the proof of (12). Suppose the real parabolic coefficients $W,Z$ have right adjoint values $V,Y$ with counits $c,d$. If $Z$ is a quotient of a pair submodule of $W$, then $Y$ is a quotient of a pair submodule of $V$. Only the two indicated right adjoint values are required.
+
+Take an injection $i:U\to W$ and a surjection $q:U\to Z$ realizing `OccursAsSubquotient`. Compact semisimplicity gives a section $s$ of $q$ over the compact Levi. Apply `realParabolicCompactExtension` to $sd$ on the compact restriction of $Y$. This produces a parabolic map $f:T\to U$ on the module generated from that restriction by enveloping algebra induction. By adjunction, $if$ and $qf$ give pair maps $a:T\to V$ and $b:T\to Y$.
+
+On the kernel of $a$, the relation $ca=if$ implies that $f$ vanishes. Hence $db=qf$ vanishes there too. Uniqueness in the adjunction on this kernel shows that $b$ itself vanishes there. On the compact generators of $T$, the counit of $b$ is $qsd=d$, so uniqueness in `realParabolicCoinductionCompact` gives the identity of $Y$ on these generators. Thus $b$ is surjective. Finally `occursAsSubquotient_of_kernel` factors $b$ through the range of $a$ using the quotient by its kernel, with the restricted pair action on the range.

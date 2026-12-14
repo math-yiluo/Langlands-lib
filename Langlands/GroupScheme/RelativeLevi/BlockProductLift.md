@@ -1,0 +1,5 @@
+# Universal property of products detected on test schemes
+
+For projections exhibiting `IsPointProduct`, `lift` combines a family of homomorphisms to the factors into a homomorphism to the product. It uses `exists_lift` from `InducedCenterProduct`, which assembles the maps on test points and applies Yoneda. The projections of `lift` are the original maps by construction. Conversely, `hom_ext` proves uniqueness by testing on points and applying the injectivity of the coordinate map. Together these give the equivalence `homEquiv` between homomorphisms into the product and families of component homomorphisms.
+
+If the sources of a family of centre maps also form a product on test schemes, `center_lift` identifies the centre functor of the ambient product with the subgroup represented by the lift of the centre maps after the source projections. This follows by the projection identities and `center_represented`. It makes explicit the central inclusion used in the induced-centre construction of `InducedCenterProduct`.

@@ -1,0 +1,7 @@
+# Indexing the central average by rational scalars
+
+Let $\sigma$ embed $\mathrm{GL}_r(K)$ into $G$, with image $\Gamma$ and $r>0$. Suppose $A$ consists of the rational scalars that $\sigma$ maps to the center of $G$. Then `kpTraceRationalScalarEquiv` identifies $A$ with $\Gamma\cap Z(G)$. Indeed a rational matrix with central image commutes with every rational matrix by injectivity, so it is scalar. The scalar is unique since the rank is positive.
+
+For a discrete $\Gamma$ in a second countable locally compact Hausdorff group, `exists_kpTraceRationalCutoff` obtains a continuous compactly supported weight on the center from a compact set of representatives modulo the central rational intersection. The center is closed, so the part of that compact set in the center is compact. The rational intersection is discrete there, and `exists_kpTraceCutoff` applies.
+
+Assume also that $p:G\to\mathbb A_K^\times$ is a continuous homomorphism taking each rational scalar $a$ to the principal idele of $a^r$. `kpTrace_rational_average_sum` applies `kpTraceTranslatedOrbital_sum` on a closed orbit for a central character trivial on the rational intersection. It uses the inverse of the scalar bijection to label the translations by elements of $K^\times$ in the determinant calculation, then reindexes the series by $A$. The resulting sum of translated orbital integrals of the cutoff average is the orbital integral of the full character average.

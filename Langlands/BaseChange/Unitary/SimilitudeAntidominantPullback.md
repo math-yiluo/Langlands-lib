@@ -1,0 +1,7 @@
+# Antidominant descent through the torus norm
+
+`NonnegativeOnPositiveOrders` tests the logarithm of the absolute value of an unramified character on torus elements whose rows of orders have nonnegative partial sums and total zero. For matrix root data this test is equivalent to antidominance. The forward implication uses summation by parts from `SimilitudePositiveOrders`.
+
+For the converse, choose the cocharacter whose order at each position is its reversed index minus its index. All positive entry weights are strictly positive there. Subtracting any Weyl translate of this cocharacter gives nonnegative partial sums and total zero. Indeed, a permutation preserves the total and the sum of the positive parts above any threshold. Taking the threshold at the end of the given initial segment bounds the sum over that segment of the permuted row by the original sum. The test therefore makes the height cocharacter a maximum of the absolute parameter on its Weyl orbit. Reflection descent gives antidominance.
+
+Since the torus norm preserves the partial sum conditions, the test proves that pullback preserves antidominance. To descend a stable orbit, first use `exists_pullback_of_stable` to find a base character. Maximizing over the finite Weyl orbit of a regular cocharacter gives an antidominant translate over the base. Equivariance of the norm under the fixed Weyl group keeps its pullback inside the original orbit. This gives `exists_antidominant_pullback` for use in the spherical trace comparison of Labesse (1990), Proposition 9.

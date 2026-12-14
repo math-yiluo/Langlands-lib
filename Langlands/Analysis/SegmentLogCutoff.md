@@ -1,0 +1,7 @@
+# Invariant localization for the segment logarithm
+
+For a finite-dimensional real normed algebra $A$, let $c(x)$ be the vector of non-leading coefficients of the characteristic polynomial of left multiplication by $-x$. This choice of sign lets us test invertibility of $1+x$ by evaluation at one. Algebra automorphisms preserve $c$ by similarity. Each coordinate is smooth by the principal minor expansion, and has strictly positive degree of homogeneity. Consequently $\|c(tx)\|_\infty\leq\|c(x)\|_\infty$ for $0\leq t\leq 1$.
+
+The polynomial evaluated at one is close to one for sufficiently small $c(x)$. Applying the same test to every $tx$ on the segment proves that $1+x$ lies in `segmentLogDomain`. The zero set of the coefficient vector consists of nilpotents by Cayley–Hamilton applied to the regular representation.
+
+Suppose a closed cone $S$ contains no nonzero nilpotent. On its intersection with the sphere of radius $\varepsilon>0$, the norm of the coefficient vector has a positive lower bound by compactness, with any positive bound working for an empty intersection. Scaling down to this sphere gives the same bound everywhere in $S$ outside the open ball. Thus a smooth bump in $c(a-1)$ of sufficiently small radius gives an invariant cutoff equal to one near the identity. Its closed support lies in the logarithm domain and meets $1+S$ only within distance $\varepsilon$ of one. This construction allows localization on normal elements without requiring small norm on an entire conjugacy class.

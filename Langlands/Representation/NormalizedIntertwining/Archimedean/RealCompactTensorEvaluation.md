@@ -1,0 +1,5 @@
+# Compact evaluation with a finite tensor factor
+
+`realCompactTensorEvaluation` extends `realCompactEvaluation` to the finite tensor in the induction argument of Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, I.7, p. 630, equation (12). The map to be lifted now takes values in the compact-finite Levi product tensored with a finite-dimensional ambient pair module $F$. It intertwines the compact Levi with the diagonal action on this tensor. The lift takes values in the normalized induced functions tensored with $F$, intertwines the ambient compact group, and recovers the original map under normalized evaluation tensored with the identity.
+
+The proof pairs the output with $F^*$, moving the dual factor to the source. `evaluate_levi` checks equivariance by cancelling the action and its inverse in the dual pairing. The resulting map lifts by `realCompactEvaluation` applied to the source tensored with the finite dual module. The inverse of `tensorAdjunction` moves the factor back to the target. Testing against each dual vector proves compact equivariance and the identity after evaluation. The lift is only asserted to intertwine the compact action.

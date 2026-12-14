@@ -1,0 +1,5 @@
+# Point tests for a product of integral block groups
+
+`IntegralBlockProduct.points` identifies the points of the ambient product over a test scheme with the family of points in the restricted groups of the multiplier factors. Four tests are componentwise. `extends_iff` tests extension to a section over the base, `triangular_iff` and `diagonal_iff` test the images of the triangular and diagonal groups, and `unitriangular_iff` tests the image in the ambient group of the kernel of the diagonal projection.
+
+These facts follow from `GroupScheme.piPointsEquiv`. For a homomorphism commuting with the product projections, membership in the image amounts to choosing a preimage in every factor and assembling them by the inverse point equivalence. For the image of the kernel composite, the extra requirement is that the chosen preimage maps to the identity under the projection. This also holds componentwise by injectivity of the point equivalence. For extension to a section, use naturality along the unique test map to the base to assemble the extensions. The results apply to arbitrary test schemes and in particular to the generic point of a valuation ring.

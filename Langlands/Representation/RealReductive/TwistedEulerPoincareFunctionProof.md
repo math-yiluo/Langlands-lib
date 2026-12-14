@@ -1,0 +1,5 @@
+# Twisted Euler–Poincaré functions on the complex general linear group
+
+`twistedEulerPoincareFunction` applies `twistedEulerPoincareFunctionReduction` at the given matrix size. For each real reductive structure on `ComplexGroup n`, the two inputs are the Casimir multiplier theorem and `twistedEulerPoincarePrinciple`. The reduction combines the scalar tests by induction on the coefficient dimension. This gives one test satisfying the twisted trace formula, the vanishing for nonelliptic norms and the elliptic orbital formula with the stated measure normalization.
+
+For the construction by regularizing a compact density see J.-P. Labesse, *Pseudo-coefficients très cuspidaux et K-théorie*, Math. Ann. 291 (1991), Proposition 12, pp. 615–616. For the orbital comparison see L. Clozel and J.-P. Labesse, *Orbital integrals and distributions*, Clay Math. Proc. 13 (2011), §3, pp. 110–112. The reduction proves the regular orbital formulas using the compact density limit and the twisted Weyl formula.

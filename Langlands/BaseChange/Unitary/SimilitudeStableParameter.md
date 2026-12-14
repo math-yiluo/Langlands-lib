@@ -1,0 +1,7 @@
+# Descent of a stable unramified orbit
+
+`UnramifiedSimilitudeDatum.cyclicTranslate` precomposes a character of the upper torus with the generator. If this gives a Weyl translate of the character, `exists_invariant_weylCharacter` finds a Weyl representative whose translate is fixed by the generator. `exists_pullback_of_stable` then realizes this translate as the pullback of a base character through the torus norm, given torus coordinates over the base. This is the orbit descent step in the trace replacement argument for Labesse (1990), Proposition 9.
+
+The proof transports the graph on each conjugate pair along torus automorphisms. Inverse Weyl conjugation reorders the two rows by mirror permutations. The generator permutes the components and leaves the positions within each row unchanged. To see that the component map is a permutation, use surjectivity of the coefficient automorphism and separate the component orders by uniformizer powers. Compatibility with conjugation follows by applying the same separation argument to conjugate elements.
+
+Stability now identifies the sets of allowed reorderings on successive components. The compatible choices theorem for component parameters gives a mirror family making these graphs equal along the generator's orbits. Permutation matrices realize the family by a compact Weyl representative. The graphs determine the translated unramified character, proving invariance. The invariant character descent theorem supplies the base character.

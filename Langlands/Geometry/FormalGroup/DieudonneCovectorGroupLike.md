@@ -1,0 +1,7 @@
+# Fixed primitive covectors and group-like elements
+
+Let $A$ be a commutative bialgebra over a perfect field $k$ of characteristic $p$, and fix a coefficient map $a:\mathbb Z_p\to k$. Write $E$ for Artin–Hasse evaluation using this map followed by the structure map from $k$.
+
+`fixed_primitive_iff` says that a Verschiebung-fixed full covector $x$ is primitive precisely when $E(x_0)$ is group-like. Indeed, apply `value_fixed_add` and compatibility of evaluation with algebra maps to the two tensor inclusions. The primitive equation gives the coproduct equation, and `counit_coeff_eq_zero` gives the counit equation. In the reverse direction `fixed_ext` recovers the primitive equation from the coproduct equation. The constant covector `groupLikePrimitive` realizes the inverse for group-like elements $u$ with $u-1$ nilpotent. Products give sums by `unitCovector_mul`.
+
+Suppose all group-like elements satisfy this nilpotence condition. A Witt-linear map $g$ from primitive covectors to the full covectors of a test algebra $B$ commuting with Verschiebung then defines `groupLikeCharacter`, a monoid homomorphism from the group-like elements to $B$. It sends $u$ to the Artin–Hasse value of the initial coefficient of the image under $g$ of the corresponding fixed primitive. By the correspondence above and injectivity on fixed covectors, a $k$-algebra map $A\to B$ restricts to this character exactly when its action on all fixed primitives agrees with $g$ (`groupLikeCharacter_iff`).

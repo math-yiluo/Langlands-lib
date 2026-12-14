@@ -2,14 +2,17 @@
 
 `kpStarCharacterDeterminationReduction` proves the
 [reduction statement](KPStarCharacterDeterminationReductionStatement.md).
-The proof assumes the good regular support criterion and the local character
-theorem. It uses no choice of splitting beyond the local splitting data of
-the character determination statement.
+The comparison lemma `nonempty_iso_of_power_lift_values` works on a locally
+split cover by the group of $n$th roots of unity with $n$ nonzero in the
+field. It assumes good regular support and the existence of character
+functions realizing the values on the regular set. It allows any fixed lifts
+of the powers. The reduction specializes this lemma to `kpTwistedStarMap`
+using `projection_kpTwistedStarMap` and takes the character functions from
+`KPCharacterLocalIntegrabilityStatement`, discarding the weighted bound.
 
 ## Comparison on the regular set
 
-For each of the two irreducible admissible representations, use
-`KPCharacterLocalIntegrabilityStatement` to choose a density for its
+For each of the two irreducible admissible representations, choose a density for its
 distribution character that gives its value above each regular semisimple
 matrix. Write `p` for the cover projection.
 
@@ -24,7 +27,7 @@ imply `k = 1`, so `x` commutes with `g`. Thus at a regular lift which is
 not good, both chosen densities vanish.
 
 For a good regular lift `g`, the support hypothesis writes `p g = p z · xⁿ`
-with `z` central and `xⁿ` regular semisimple. Put `s = kpTwistedStarMap hn K H c x`.
+with `z` central and `xⁿ` regular semisimple. Let `s` be the chosen lift of `xⁿ`.
 Since `p s = xⁿ`, the element `g s⁻¹ z⁻¹` is in the central kernel, so
 `w = g s⁻¹` is central. Translate the common character value at `s` by `w`.
 Both representations multiply it by the same `ω(w)`. Uniqueness again

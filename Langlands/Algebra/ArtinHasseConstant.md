@@ -1,0 +1,7 @@
+# Artin–Hasse values of constant Witt vectors
+
+Write $[x]$ for the Teichmüller lift and $r(x)$ for `repeated p x`, the Witt vector all of whose coordinates equal $x$. Given a coefficient map $a:\mathbb Z_p\to R$, `value a x` evaluates the Artin–Hasse series $E_p$ at a nilpotent $x\in R$, by evaluating the polynomial $E_p(xT)$ at $T=1$. The definition uses truncation at the nilpotency index. `value_eq_sum` permits any bound $n$ such that $x^n=0$. The value commutes with coefficient maps and is a unit congruent to one modulo the nilradical.
+
+The identity `value_repeated_add` derives from `coeff_wittProduct_add` and the Witt decomposition into initial segment and tail. Suppose $w=r(x)+r(y)$ has constant coordinates starting at index $N$. Disjoint support gives $r(x)=[x]+Vr(x)$, hence $w=[x]+[y]+Vw$. The tails past index $N$ of $w$ and $Vw$ agree. Cancelling them gives the same equation with both vectors cut off through $N$. The product identity for Witt addition now applies to arbitrary degrees by extending the finite vectors by zeros. Thus the finite product for $w$ through index $N$ equals $E_p(xT)E_p(yT)$ times the corresponding product for $Vw$.
+
+If $x,y$ are nilpotent, so are all the coordinates of $w$, by reduction modulo the nilradical. The factors $E_p(w_i T^{p^i})$ are therefore polynomials. Injectivity of polynomial inclusion into power series allows evaluation of the identity at one. Cancelling the common unit factors with indices $0$ through $N-1$ gives $E_p(w_N)=E_p(x)E_p(y)$.

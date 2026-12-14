@@ -1,0 +1,9 @@
+# Local lift characters indexed by cuspidal class
+
+The linear coefficient in `KPInvariantSpectralExpansionStatement` uses a product of local distribution characters. At one finite place its data include a realization of a linear cuspidal class, a local component of that realization expressed through a completion isomorphism, and a genuine representation lifting to that component. This module isolates the dependence on these witnesses. It fixes the completion isomorphism, the cover and its split topology, the coefficient character and the Haar measure throughout the comparison.
+
+`kpLinearLiftCharacter` chooses one such distribution per fixed-rank cuspidal class when witnesses exist, and returns zero elsewhere. The choice need only involve representation spaces in the universe used by the expansion. No existence of lift witnesses is asserted.
+
+* `IsCuspidalRealizationLocalComponent.equiv_of_same_class` transports one local component along the equality of classes. The local restriction is nonzero by the nonzero intertwiner in the component predicate. The two irreducibles pulled back through the completion isomorphism both have full isotypic part in that restriction. The isotypic uniqueness lemma gives an equivalence, which intertwines the original representations by surjectivity on general linear groups.
+* `kpLinearLiftCharacter_apply` uses this equivalence on the linear targets to reduce to a common target. The distribution comparison in `KPLiftPowerTest` then identifies the chosen distribution with that of any witness on each test vanishing on `kpGoodRegularNonpowers`. With an actual witness the zero default is impossible.
+* `kpLinearLiftCharacter_eq` assumes `KPGoodRegularSupportStatement`, rank greater than one and `KPMezoAssumptionOne`. Under these hypotheses the exceptional set is empty by `kpGoodRegularNonpowers_eq_empty`, hence the distributions agree on all tests. The support statement remains a hypothesis of this last conclusion.

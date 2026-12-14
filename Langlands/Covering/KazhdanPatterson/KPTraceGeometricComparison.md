@@ -1,0 +1,7 @@
+# Comparison of the geometric class sums
+
+`KPTraceCentralTest` packages a continuous compactly supported test, a continuous central character trivial on the rational center, a left invariant central measure finite on compact sets, and a cutoff for the rational center. Its `cut` uses the cutoff in the central integral, and `full` omits it.
+
+`kpTrace_geometric_comparison` reduces equality of the two summable series of rational class terms to matching of unweighted orbital integrals of the full averages on the linear orbit space. It assumes that the two class functions give the terms of the cutoff tests at regular elliptic representatives, that the ambient measures correspond by projection and that the rational central scalars have the indicated description. The linear support must lie among roots of regular elliptic powers and the covering support among the corresponding central translates of powers. For each regular elliptic power one must supply goodness of its lift and matching for every compatible linear measure system.
+
+The proof uses `kpTrace_geometric_sum_of_scalar_sums` to reduce to a comparison for one regular elliptic power. Its root is also regular elliptic. The two formulas from `KPTraceAveragedTerms` replace the scalar sums by single terms of the full averages. `kpTrace_good_term` transfers the covering term to the orbit space of the root. `kpTrace_term_eq_integral` expresses the linear term using the same weighted measure. Scaling the assumed orbital integral identity by the common rational centralizer volume proves the required equality.

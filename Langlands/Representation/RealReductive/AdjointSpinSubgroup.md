@@ -1,0 +1,9 @@
+# The adjoint pullback as a real reductive group
+
+For the trace quadratic form on the Lie algebra, `adjointSpinSubgroup` is the subgroup of the product of the given group with the Clifford units consisting of pairs giving a spin lift of the adjoint action. This intermediate construction uses the paired spin subgroup in `CliffordSpinLift` and the adjoint lifting result of `AdjointSpinLift`.
+
+For a connected base the projection is onto. In particular every adjoint transformation preserves the quadratic form, so the remaining conditions on a pair are evenness, reversion norm one and intertwining on generators. Over the identity the even centralizer theorem gives a real scalar and its reversion norm forces this scalar to be a sign.
+
+Suppose a Clifford involution extends the given dagger on Lie algebra generators. Clifford induction shows it commutes with the grading and reversion. Applying it to the intertwining identity and using the adjoint action formula gives stability under the product dagger. For a positive involution we work in `productUnits`. Evenness and norm one extend to the polynomial envelope by the linear and product tests in `PolynomialEnvelopeConjugation`. Intertwining says precisely that conjugation preserves the graph of the map from the Lie algebra in the first ambient factor to the Clifford generators in the second. The conjugation test applied to each graph vector thus extends the last equation. This proves equality with the polynomial envelope and allows `reductiveOfOpenEnvelope` to supply the reductive structure.
+
+Finally the maximal compact of this full pullback is the preimage of the downstairs maximal compact. One implication follows by projecting the unitarity equation. In the converse direction the product of a pair's dagger with the pair lies over the identity, so its Clifford coordinate is a sign. Positivity of the trace form on the Clifford coordinate and on the unit excludes the negative sign.

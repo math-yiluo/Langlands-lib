@@ -1,0 +1,7 @@
+# Simultaneous invariant localization on Cartan subgroups
+
+For a linear real reductive group with positive involution $\dagger$ on its ambient algebra, `normalCone` consists of the $x$ commuting with $x^\dagger$. It is a closed cone. If such an $x$ is nilpotent, then so is $x^\dagger x$ by commutation. Its regular trace is therefore zero, which by positivity forces $x=0$.
+
+Suppose the group is connected and its zero group is the whole group. If $x$ belongs to the centralizer of a $\theta$-stable Cartan subalgebra, so does the element represented by $x^\dagger$. Indeed the involution preserves the Cartan subalgebra, so applying it to the commutation equations gives the required equations for $x^\dagger$. Commutativity of the Cartan subgroup now gives normality of $x$ and hence of $x-1$ in the ambient algebra.
+
+For any finite family of these Cartan subgroups and prescribed identity neighborhoods in them, their embeddings give one ambient ball about the identity restricting inside all the neighborhoods. Apply `exists_segmentLog_cutoff` to the normal cone and the radius of this ball. The resulting smooth function equals one near the identity and is invariant under all real algebra automorphisms. Its closed support lies in the segment logarithm domain and meets each of the Cartan subgroups only in the prescribed neighborhood. This permits simultaneous localization of the Cartan terms in Weyl integration.

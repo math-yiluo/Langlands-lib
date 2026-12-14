@@ -1,0 +1,9 @@
+# From integral CM models to Frobenius and its powers
+
+`Langlands.AbelianVariety.cmTypeReduction` proves `CMTypeReductionStatement` by applying `cmTypeReduction_of_model` to `Langlands.AbelianScheme.cmTypeIntegralModel`. The latter provides the integral model for the prescribed CM type and computes the ranks of the projectors on the Lie algebra of its closed fibre. The argument follows Tate, *Classes d’isogénie des variétés abéliennes sur un corps fini*, Exposé 352, §§4–5, especially (10) and the extension of the residue field (printed pp. 103–105, `tate-1968-classes-isogenie-bourbaki-352`).
+
+Take the closed fibre of the integral model and its induced order action. By `fullDegreeFrobenius` there is an integer \(\pi\) in the CM field acting as Frobenius, and its image under a rational field embedding into the endomorphism algebra is the rational Frobenius. Write the residue cardinality as \(p^b\) using its positive dimension over the prime field. Injectivity identifies the minimal polynomial of \(\pi\) with the one in the abelian variety formulation via `end0ToAbelianScheme`. Each complex conjugate is a root, so `abelianVarietyFrobeniusWeil` gives the Weil property.
+
+For each prime above \(p\), `exists_primeProjector` supplies an element idempotent modulo \(p\) and equal to one at precisely that prime. Substitution of the model's Lie rank into the finite-field formula gives the required valuation equality. The prime induced by each complex embedding contains \(p\), so the count agrees with the prescribed fibre of the prime map.
+
+For every positive \(m\), `exists_frobenius_power_minpoly` uses the degree-\(m\) finite field extension. Rational base change is faithful, hence the composite embedding is still injective. The field Frobenius on the new variety is the base change of the \(m\)-th power of the old one. Applying the same minimal polynomial comparison gives the polynomial of \(\pi^m\) even when that power generates a proper subfield.
