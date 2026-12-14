@@ -1,0 +1,5 @@
+# Topology of base points after scalar extension
+
+Let $G$ be an affine group scheme over a commutative ring $A$ and let $k$ be a commutative topological ring with an $A$-algebra structure. `baseChangeBasePointsHomeomorph` equips the multiplicative comparison from the base points of $G_k$ to the $k$-valued points of $G$ with the evaluation topologies. The two point conventions are identified using `rationalPointHomeomorph` and `affinePointsRingPointHomeomorph`. Between them one uses the inverse of the homeomorphism of `AffineBaseChangeTopologyProof`. Both underlying maps of schemes are given by the first projection from the pullback.
+
+Suppose further that $G$ is locally of finite type and $k$ is Hausdorff, locally compact and second countable. Then the original affine point group is locally compact and second countable, hence sigma-compact. The open mapping theorem makes any continuous multiplicative equivalence from it to a Hausdorff Baire group with continuous multiplication open. Composition gives `isHomeomorph_baseChangeBasePoints_trans`, a forward continuity criterion for comparisons on the scalar extension.

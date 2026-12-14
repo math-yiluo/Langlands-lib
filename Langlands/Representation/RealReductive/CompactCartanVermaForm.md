@@ -1,0 +1,7 @@
+# An invariant form on the lowest Verma module
+
+The internal predicate `IsNormalizedLowestVermaForm` specifies an invariant Hermitian pairing on the opposite-chamber Verma module with value one on the canonical generator paired with itself. `exists_normalizedLowestVermaForm` constructs it when the generating weight $\eta=\lambda+\rho$ is imaginary on the compact Cartan.
+
+First take any module spanned by weight spaces whose weights are sums of $\eta$ and positive roots. Independence of distinct weight spaces ensures that the given nonzero vector of weight $\eta$ survives after quotienting by the sum of all other weight spaces. Choose a linear functional on this quotient with value one on that vector and conjugate its values. This gives a vector of weight $\eta$ in the Hermitian dual since $-\overline\eta=\eta$. Negative root vectors kill it because their conjugates raise weights strictly above $\eta$ as measured on a defining element of the chamber.
+
+Apply this construction to the canonical generator of the lowest Verma module. The sorted weight basis converts the negative root conditions into annihilation by the positive root submodule of the opposite chamber. The Verma lifting property now gives an intertwiner into the Hermitian dual. Taking its Hermitian part preserves normalization and gives the required pairing. This argument makes no assertion about its radical or signature.

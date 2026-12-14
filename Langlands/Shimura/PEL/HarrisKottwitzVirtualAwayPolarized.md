@@ -1,0 +1,7 @@
+# The adelic form in a Tate frame
+
+Let $A$ be an abelian scheme over a field with a dual witness. Fix a geometric point, a comparison for away scalars, and the transition compatibility for Weil pairings. For a rational map from $A$ to its dual, `VirtualAway.framedForm` takes the associated away Weil pairing in a linear frame $\eta$ and applies an adelic coordinate $\tau$ to its values in the Tate twist.
+
+This construction places the form of a reference object in the same module as the Hodge form for the comparison in Kottwitz, *Points on some Shimura varieties over finite fields* (1992), Lemma 18.1. The proof of `framedForm_alt` takes a positive integral multiple of the rational polarization represented by a polarization. Its rational pairing is alternating by the finite alternation theorem and passage to the Tate module. Linearity in the map and cancellation of the positive factor give alternation of the original pairing.
+
+For `framedForm_perfect`, assume the field is algebraically closed, a relative dimension is specified, the omitted prime is $p$, and all positive integers prime to $p$ are invertible on the base. The integral polarization is an isogeny, hence induces an isomorphism on rational Tate modules, and so does its rational rescaling. Compose this with `rationalDuality` and transport the resulting duality through the two frames. This gives bijectivity in the second argument. Skew symmetry then gives bijectivity in the first.

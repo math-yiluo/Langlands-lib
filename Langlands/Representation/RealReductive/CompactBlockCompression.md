@@ -1,0 +1,7 @@
+# Diagonal compressions on an irreducible compact summand
+
+This is the finite dimensional part of a smoothing argument for the compact trace comparison of Knapp, *Representation Theory of Semisimple Groups* (1986), pp. 437–438, (12.20) and Lemma 12.8.
+
+Let $B$ be an irreducible finite dimensional summand of a unitary representation and $P$ the orthogonal projection onto it. If $T$ commutes with the action then the compression $PT|_B$ commutes with the restricted action, since $P$ is equivariant. An eigenspace for any eigenvalue of this compression has closed invariant image in the ambient space, so irreducibility makes it all of $B$. Thus the compression is scalar. This argument allows equivalent summands and only describes the diagonal compression.
+
+`exists_blockTrace_scalars` applies this computation to a sequence of contractions tending strongly to the identity. Evaluating at a unit vector bounds each scalar by one in modulus. Taking the inner product with that vector shows that the scalars converge to one. The trace of the compression is the scalar times the dimension, and the trace after translation by $k$ is the scalar times the restricted character at $k$. Both identities follow by computing the operator trace and the algebraic trace in the same orthonormal basis. The same basis and Cauchy–Schwarz bound the absolute value of the character by the dimension in `norm_blockTrace_le`.

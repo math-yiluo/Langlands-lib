@@ -1,0 +1,7 @@
+# Smooth approximate identities invariant under compact conjugation
+
+`exists_compactConjugationSequence` constructs the smoothing tests used in comparing the regular character with compact traces, as in Knapp, *Representation Theory of Semisimple Groups* (1986), pp. 437–438, (12.20) and Lemma 12.8. The construction is an elementary alternative to choosing particular smoothing coordinates.
+
+Suppose the zero group is the whole group and the split Lie component is zero. Inside any identity neighborhood choose a compact neighborhood invariant under conjugation by the maximal compact subgroup, using the tube argument of `CoefficientLocalAverages`. Choose a smooth function valued in $[0,1]$ supported in that compact neighborhood and equal to one at the identity. Average the function over compact conjugations. Smoothness follows from `CompactManifoldVectorIntegral.contMDiff_weightedIntegral` applied to the jointly smooth conjugation family. Right invariance of compact Haar measure gives conjugation invariance, and the averaged function still equals one at the identity.
+
+The integral of this nonnegative function against the given Haar measure on the zero group is strictly positive. Dividing by it normalizes both the integral and the integral of the norm to one. An antitone countable neighborhood basis gives a sequence, whose support shrinks also in the zero group by the full slice homeomorphism.

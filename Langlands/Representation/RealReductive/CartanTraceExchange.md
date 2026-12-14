@@ -1,0 +1,7 @@
+# Testing a uniformly smoothed block expansion
+
+`hasSum_of_compactTraceBlocks` is an analytic implication used for a compact Weyl numerator. It allows arbitrary index sets for the blocks and the frequencies. Let $D$ be continuous, $f$ continuous of compact support, and $\theta$ continuous on the support. Each block has a finite expansion $\chi_i D=\sum_\nu c_{i\nu} e_\nu$ in continuous functions. Write $a_\nu=\int f e_\nu$. Assume both $\sum_i c_{i\nu}=m_\nu$ and $\sum_i |c_{i\nu}|=|m_\nu|$, and assume summability of $m_\nu a_\nu$.
+
+The second coefficient identity implies absolute summability over pairs of indices since the sum of norms at each frequency is $|m_\nu a_\nu|$. Finite integration in each block and exchange of the two sums show that the numbers $d_i=\int f D\chi_i$ sum to $\sum_\nu m_\nu a_\nu$. Multipliers $b_{ni}$ of norm at most one tending to one for each $i$ preserve this limit by dominated convergence of series.
+
+Suppose $|\chi_i|\le r_i$ with $\sum_i |b_{ni}| r_i$ finite for each $n$, and the smoothed sums converge uniformly to $\theta$ on the support of $f$. For sufficiently large $n$, sufficiently large finite partial sums at that $n$ are uniformly within $\delta$ of $\theta$ there, by the two uniform estimates. Their integrals against $fD$ differ from the desired integral by at most $\delta\int |fD|$. Pass to the limit over finite subsets and then let $n$ tend to infinity. Uniqueness of the limit gives the claim without any convergence assumption on the unsmoothed series of characters.

@@ -1,0 +1,5 @@
+# Rational Borel models from integral block comparisons
+
+For a finite family of integral block orbits over the integers of a nonarchimedean local field, `IntegralBlockProduct.Comparison` records a continuous group equivalence from points of their product to a group with given Borel data. Its four tests use only the matrix entries and multipliers in the scalar extensions of the orbit algebras. The level requires integral entries and a multiplier lifting to a unit. The torus, Borel and radical require diagonal, upper triangular and upper unitriangular matrices respectively, with multiplier one for the radical.
+
+For a Hausdorff Baire target with continuous multiplication, `Comparison.modelPoints` uses the product splitting cover and the open mapping criterion of `BaseChangeBasePointsTopology`. The product tests reduce to the individual orbit tests in `IntegralBlockOrbitLevel` and `IntegralBlockOrbitMatrix`. For a nonempty family, `Comparison.exists_model` then applies the rational model construction of `BlockRationalModel` and the induced centre theorem of `IntegralBlockProduct`.

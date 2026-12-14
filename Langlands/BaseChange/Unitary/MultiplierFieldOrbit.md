@@ -1,0 +1,5 @@
+# Local field orbits attached to multiplier factors
+
+`MultiplierPresentation.Copies` supplies homeomorphic field copies in a common universe for the ground field, the multiplier fields and the coefficient fields. `copies` uses the ground field embedding into one multiplier field to bound its size independently of its original universe. The bound also includes the two index types.
+
+`Copies.fieldOrbit` takes the coefficient fibre of a multiplier factor and transports its structure to these copies. Conjugation preserves normalized valuations by continuity in both directions. At a fixed index the quadratic degree condition supplies a moved element by `UnramifiedUnitaryDatum.exists_fixedConj_ne`. At an exchanged pair one coordinate idempotent suffices. The compatibility, involution, fixed field and orbit statements of `MultiplierFibre` transfer by applying the field equivalences to the individual coordinates. The result can be used with `UnramifiedFieldOrbit.integral` for compatible block shapes.

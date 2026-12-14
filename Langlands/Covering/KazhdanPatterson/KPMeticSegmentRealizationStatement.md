@@ -1,0 +1,7 @@
+# Realizing a metic factor by a covered segment
+
+`KPMeticSegmentRealizationStatement` is a conditional comparison for a single pair of factors over a characteristic-zero nonarchimedean local field, with the Steinberg family and Hilbert pairing or its inverse. The premises are the ordinary square-integrable segment-head theorem, the metaplectic correspondence, weak linear lift uniqueness, segment-head correspondence, the cuspidal lift exponent and twisting formula, the two-cuspidal product theorem, and essential square-integrability of covered heads.
+
+Suppose a genuine irreducible essentially square-integrable factor $P$ lifts to an ordinary irreducible essentially square-integrable action $\rho$ whose scalar character is trivial on the $n$th roots of unity. Fix **any** realization of $\rho$ as the head of a segment $\Delta$ up to reindexing and equivalence. There exists a covered cuspidal segment $A$ satisfying `KPMeticSegmentMatch` for $P$ and $\Delta$. In particular $P$ itself is a head of $A$ after identifying the degree, and $\Delta$ is an expansion of an ordinary block describing the weak classes along the twist line of $A$.
+
+The formulation isolates the factorwise step in comparing induced products. It combines the compatible-character argument of `KPMeticFactor.compatible` with the cosocle and cuspidality clauses of `KPSegmentHeadCorrespondenceStatement`. Keeping the given ordinary segment makes it possible to use the same segments in the ordinary nonlinkage criterion.
