@@ -1,0 +1,7 @@
+# The ordinary Borel expansion on compact cutoffs
+
+`MinimalCutoffExpansion` requires a relative line coordinate dual to a specified simple coroot of the standard minimal parabolic and `CutoffExpansion` in that coordinate. The expansion uses a countable Hilbert basis represented by inducing forms and continuations of their Eisenstein series. The same data work for all pairs of compactly supported continuous convolution tests and all compact cutoffs. The integral on the cutoff is taken before the spectral integral and the sum over the basis. The sum of integrals of the absolute values is finite for each cutoff.
+
+`minimalCutoffExpansion` preserves the coroot coordinate from `MinimalPlancherel`. It uses the standard family's radical and Levi multiplication isomorphism to apply `lineExpansion` and then `cutoffExpansion` under the positive matrix size, closed embedding and maximal compact hypotheses.
+
+`borelCutoffExpansion` takes the standard family for $\mathrm{GL}_2$ and `borelRoot`. The standard representation has positive size and its underlying identity is a closed immersion. The standard compact is maximal, so `borelPlancherel` supplies the remaining input. Finally `exists_borelCutoffExpansion` takes the finite Weyl group instance and smooth differential data from `exists_borelPlancherel`. This gives the full continuous diagonal on each compact cutoff, without a limit in the cutoff parameter.
