@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 import Langlands.Analysis.OperatorAlgebraFiniteOrbit
 import Langlands.Representation.Compact.ProjectionProof
 import Langlands.Representation.Smooth.SmoothPart.Definitions

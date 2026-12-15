@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 open Module Module.End Polynomial
 
