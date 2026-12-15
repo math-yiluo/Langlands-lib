@@ -10,6 +10,14 @@ The target of [A, E.1, pp. 195–197] is [Ar, Theorem 2.2.4, (2.2.17) and part (
 
 Let $\phi$ be discrete for the identity component and assume its dual conjugacy class is $A$-stable. The centralizer $S^+_\phi$ in $\widehat G\rtimes A$ then maps onto $A$ with kernel $S_\phi$. Indeed a conjugacy carrying $\theta\phi$ back to $\phi$ supplies a lift of $\theta$. The superscript here denotes the disconnected ambient group as in [A]. In applying [KM, §5.2], one must also descend the refined component labels for the trivial twist through the relevant central kernel. The two uses of a superscript $+$ do not by themselves identify groups.
 
+### The standard image and the two centralizers
+
+Use an orthogonal space of dimension $2n$ with $n=m+1$. `Langlands.Endoscopy.Real.OrthogonalSectionStatement` compares sections for the action through the discriminant character with full orthogonal representations of that determinant. It keeps track of the component of a transporter. This matters even for equivalent standard images. A transporter of determinant $+1$ identifies the special classes, while one of determinant $-1$ identifies one class with the reflection of the other. If both exist, their ratio centralizes the image and has determinant $-1$.
+
+The linear conjugacy problem has an extra step. After transport along a general linear conjugacy there are two invariant nondegenerate symmetric forms on the same representation. `Langlands.Endoscopy.Real.invariant_symmetric_congruence` proves that they are congruent by an operator commuting with the representation. Indeed, the relative endomorphism of the two forms is invertible and self-adjoint. A polynomial square root over $\mathbf C$ still commutes with the action and is self-adjoint, so it realizes the required change of variables.
+
+For a **finite** special centralizer, the full one is finite since the determinant takes only two values. The Cayley argument in `Langlands.Endoscopy.Real.FiniteIsometryCentralizerStatement` would then make every element of the full centralizer an involution or the identity, giving commutativity without choosing a decomposition. This literal finiteness hypothesis deserves attention for $\mathrm{SO}_2$, whose connected complex dual is a torus. Finiteness modulo a central torus alone does not justify the argument.
+
 ### Why there is an extension
 
 1. In the full orthogonal group use the isotypic decomposition of the parameter representation with its invariant symmetric pairing. For the discrete situation of [A, pp. 196–197] the displayed factors on multiplicity spaces are orthogonal and symplectic. The action on a block $U\otimes M$ of an automorphism $b$ of $M$ has determinant $\det(b)^{\dim U}$. Thus only odd-dimensional $U$ can contribute a sign. Check this parity when translating the determinant product. Connected symplectic factors give no sign. Taking the determinant kernel leaves the identity component unchanged. On components one obtains an elementary abelian group $C$ with an onto sign $d$ and kernel $C_0$.
@@ -21,6 +29,14 @@ Let $\phi$ be discrete for the identity component and assume its dual conjugacy 
 ### The sign criterion
 
 Let $H$ have index two in a group $L$, let $\chi$ be its quotient sign, and let $R$ be an irreducible unitary representation of $L$ on a complex Hilbert space. If the restriction to $H$ is reducible, take a nonzero proper closed $H$-invariant subspace $W$. Every $r\notin H$ carries $W$ onto $W^\perp$ by `Langlands.Archimedean.map_eq_orthogonal_of_index_two`. Thus $2P_W-1$, for $P_W$ the orthogonal projection, commutes with $H$ and anticommutes with every $R(r)$ outside $H$. This involution identifies $R$ with $R\otimes\chi$. Conversely, if the restriction is irreducible, any bounded intertwiner to the sign twist commutes with $H$ and is scalar by Schur's lemma. Anticommutation forces that scalar to vanish. This proves the criterion formulated in `Langlands.Archimedean.IndexTwoSignRestrictionStatement` and gives the argument behind `Langlands.Endoscopy.Real.PacketStabilityStatement`.
+
+Given stability, `Langlands.Endoscopy.Real.stableExtensionFibre` proves the comparison on a fixed Hilbert space. Its hypotheses include a finite abelian label group mapping onto the order-two quotient, irreducible unitary representatives upstairs, isometric containment and compatibility with twists up to equivalence. Each label then gives a unique bounded extension of the fixed action, and conversely. For a test admitting the ordinary trace, the weighted twisted trace is unique. The sign criterion itself is proved by `Langlands.Archimedean.indexTwoSignRestriction`. Neither of these results constructs the disconnected correspondence.
+
+### Recognizing the Whittaker extension
+
+Let $\ell$ span the continuous Whittaker functionals on the smooth vectors of a stable generic representation. If $W$ is the extension fixing $\ell$, twisting $W$ by a character $\epsilon$ gives an extension $P$ satisfying $\ell(P(a)v)=\epsilon(a)\ell(v)$. `Langlands.Endoscopy.Real.WhittakerNormalizedExtensionStatement` formulates existence and the converse recognition test for a finite group acting smoothly and preserving the Whittaker pair. Uniqueness of the Whittaker line and stability are hypotheses.
+
+For the sign in [KM, §4.6], a permutation of a finite root set $X$ contributes $(-1)^{|X|-\#\mathrm{orbits}}$, with fixed points counted as orbits. In the type $D_n$ model `Langlands.Endoscopy.Real.OddHeightD`, the final-coordinate flip exchanges $e_i-e_n$ and $e_i+e_n$ exactly for the retained indices with $n-i$ odd. There are $\lfloor n/2\rfloor$ such transpositions. `Langlands.Endoscopy.Real.WhittakerSignStatement` isolates this calculation. Applying it to the normalization requires identifying the positive noncompact imaginary roots for the chosen stable datum and computing how the Duflo extension acts on the Whittaker line.
 
 ### Which trace is independent of the choices
 
@@ -90,7 +106,7 @@ Locators in the text refer to printed pages and numbered results in the followin
 * **A** — Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, arXiv:2410.13504v3, Appendices E and F. `agikms-2410-13504-v3-pdf`, `7aef44234d64dd4ba0099989d20ad945b4d692287da4d29cff289862b2945b23`.
 * **Ar** — Arthur, *The Endoscopic Classification of Representations. Orthogonal and Symplectic Groups*, §§2.2, 5.1, 5.4, 6.3 and 6.6. `arthur-2013-endoscopic-classification`, `a6a625b1141e05d401b423d04709a5d72c638d4e452c87b98796750a05bf9c6d`.
 * **K** — Kaletha, arXiv:2210.02519v2, pp. 26–27 and §§7.2–7.3. `kaletha-disconnected-2210-02519-v2`, `8222d475faaccf2df5f3b2e5ba29d35e575feb6558c5e5d5ca93b00719270986`.
-* **KM** — Kaletha and Mezo, arXiv:2605.06922v1, §§5.2 and 6.1. `kaletha-mezo-2605-06922-v1-pdf`, `30ef61d5cb8797556d41b801b90eb2ce0f7bc05b1f7c6ea03c39b378290b2a2e`.
+* **KM** — Kaletha and Mezo, arXiv:2605.06922v1, §§4.6, 5.2 and 6.1. `kaletha-mezo-2605-06922-v1-pdf`, `30ef61d5cb8797556d41b801b90eb2ce0f7bc05b1f7c6ea03c39b378290b2a2e`.
 * **S** — Shelstad, *On geometric transfer in real twisted endoscopy*, §2. `shelstad-geometric-transfer-2012-pdf`, `bb761039f921423ff2ee994a65489ec1dd3935179f4109875b397f7721832a4d`.
 * **M** — Mezo, *Tempered spectral transfer in the twisted endoscopy of real groups*, 2014 version, Theorem 6.7. `mezo-tempered-spectral-transfer-2014-pdf`, `456012d8a1108939d6d5bf029d7fa263a5936d84fe47468edead73e3947f9d50`.
 * **KS** — Kottwitz and Shelstad, arXiv:1201.5658v1, §§5.4–5.5. `kottwitz-shelstad-1201-5658-v1-pdf`, `eaa0a8ab1e182e0297dd9b4e46c296fa370060a5f0c2d90136b4d925700a0904`.
