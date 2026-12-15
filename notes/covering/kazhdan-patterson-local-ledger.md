@@ -612,6 +612,21 @@ restricting \(T_v c'\) to \(\widetilde H_{\mathbb A}(S)\) and extending
 by zero gives a coefficient function at \(S\). This explains the
 direction of the correction when removing a place.
 
+#### The corrected limit formula
+
+[`kpThetaWhittakerStatement`](../../Langlands/Covering/KazhdanPatterson/KPThetaWhittakerReduction.md)
+proves `KPThetaWhittakerStatement` from `kpThetaWhittakerExpansion` and
+`kpThetaWhittakerCompatibility`. For sufficiently large \(S\) and \(S'\),
+comparison with \(S\cup S'\) shows that \(T(S)c_S\) and \(T(S')c_{S'}\)
+agree on the overlap of their domains. They therefore define a single
+function \(C\). For each pure tensor, enlarge \(S\) to include the places
+where its factors fail to be one on the lifted level and those needed for
+right invariance away from \(S\). The factor \(T(S)^{-1}\) then cancels
+the correction in \(C\), so the normalized sums eventually equal the
+Whittaker coefficient of the residue. This proves the limit and the
+transformation law for \(C\) in \(U(\omega)\). Membership in
+\(U^0(\omega)\) would also require the relations \((*)\).
+
 #### Whittaker criteria
 
 For the compact-finite variant of Theorem II.2.5,
@@ -689,6 +704,22 @@ limit. For the finite coefficient over a totally imaginary number field,
 family to be finite under right translation by \(U(r)\).
 `IsKPComplexJacquetContinuation.kFinite` restricts a given Jacquet
 continuation to these families.
+
+For smooth sections,
+[`kpFiniteWhittakerContinuation`](../../Langlands/Covering/KazhdanPatterson/KPFiniteWhittakerContinuationProof.md)
+proves `KPFiniteWhittakerContinuationStatement` given an Eisenstein family
+with the prescribed chamber values and meromorphic continuation. For each
+finite factor it keeps the function \(\Phi\) and dense open set \(V\)
+obtained from the compact-finite case. The meromorphic identity theorem
+puts the compact-finite identities with entire Jacquet continuations on a
+common regular domain. Unitary averaging extends them to smooth factors.
+For the supplied Jacquet continuations the equality holds on a dense open
+\(V'\subseteq V\) that may depend on the family. At an exceptional
+character a compact-finite tuple with nonzero Jacquet product determines
+the limit of the finite L-normalized coefficient. In positive rank
+`kpThetaResidueContinuity` enables the averaging argument for the residue
+as well. The resulting limit formula along \(V\) also covers tuples with
+vanishing Jacquet product.
 
 ### Rank-two Whittaker inducing data
 
