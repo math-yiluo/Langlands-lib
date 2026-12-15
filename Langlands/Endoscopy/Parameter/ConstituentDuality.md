@@ -1,0 +1,9 @@
+# Conjugate duality on infinitesimal constituents
+
+AGIKMS, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, §4.1, pp. 80–81, uses a decomposition into conjugate-dual pairs and distinct remaining self-dual classes to define $r$. This module proves the existence of the corresponding labeling of Jordan–Hölder classes for finite families of common parity over the Weil subgroup of a quadratic extension of $p$-adic fields.
+
+Write $c$ for the Weil automorphism given by the chosen lift. For a nondegenerate pairing satisfying $B(\rho(cw)x,\rho(w)y)=B(x,y)$, `pairingEquiv` sends $y$ to the functional $x\mapsto B(x,y)$. Inserting $\rho(c(w^{-1}))x$ in the first slot proves the intertwining identity for the contragredient action. `diagonalWeil_pairing` restricts a parameter pairing to the infinitesimal homomorphism since $c$ preserves the Artin norm diagonal in both $\mathrm{SL}_2$ factors.
+
+`weilConstituents_stable` takes the resulting type of equivalence for a continuous Weil representation. Its class in the exact Grothendieck group is fixed by pullback along $c$ followed by duality. Injectivity of the realization of the irreducible coefficient lattice and its compatibility with both operations lift this equality to the lattice. Evaluating at each conjugate-dual class then gives equality of multiset counts.
+
+`infinitesimalClasses_stable` applies these facts to a parameter representative. The pairing suffices here, independently of its sign. In `infinitesimalPairs_of_parity`, parity supplies such a pairing on each summand. Mapping the sum of multisets thus leaves it invariant, so `infinitesimalPairs_exists` provides a labeling with exactly `infinitesimalPairs` pairs. This calculation concerns multiplicities and makes no assertion about a splitting of the representation or a comparison of intertwining operators.

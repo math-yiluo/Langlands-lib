@@ -1,0 +1,9 @@
+# Linearity and descent of the pair-count exponent
+
+AGIKMS, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, §1.5 and Theorem 5.4.1, uses the sign with exponent $r(\varphi)-r(\varphi_+)-r(\varphi_-)$ in the co-tempered pairing. Here is a finite calculation of its parity that is linear on the occurrence module and factors through the full quotient. In this calculation the exponent is represented by the intersection cardinality of `DualPairs.pairCount_union`, which applies when the multisets on both sides are stable under the duality involution.
+
+Let $M_i$ record the multiset of infinitesimal constituents contributed by occurrence $i$, and let $T=\sum_i M_i$. Keep a fixed set of classes throughout the calculation, namely `evenFixed`, the fixed points of the duality $D$ occurring with positive even multiplicity in $T$. The weight of a multiset is its total multiplicity on this set modulo two.
+
+For $T=P+N$, `overlapWeight_add` computes the weight of $N$. A fixed class with even total multiplicity contributes one precisely when it occurs an odd number of times in both $P$ and $N$. Summing the indicators gives the cardinality modulo two of the intersection of the two residual sets. The weight of the whole multiset vanishes.
+
+The linear form `overlapParity` has coefficient at $i$ equal to the weight of $M_i$. When a vector indicates the negative side of a partition, reindexing its value and using additivity of the weight gives exactly the intersection cardinality modulo two. Isomorphic occurrences with identical multisets have equal coefficients, so their generator sum lies in the kernel. The all-ones vector also lies in the kernel by the total weight calculation. Hence `GoodFamily.fullOverlapParity` is defined on the quotient by both kinds of relations. This is the algebra of the sign and does not use the character identities or the equality of Proposition 5.1.2.

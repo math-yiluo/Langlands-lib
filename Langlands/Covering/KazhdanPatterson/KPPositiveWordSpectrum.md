@@ -1,0 +1,7 @@
+# Positive trace detection for a prescribed tame system
+
+`KPTraceCoverData.tameSystem` collects the local `tameParameter` values on a subspace at places outside the selected finite set. It uses Haar measure in the topology of the tame splitting, as does `tameWordOperator`. The definition takes a family of local units in the multiplicative groups of the completions. In the standard application these are uniformizers.
+
+Take a nonzero finite invariant quotient measure, a complete orthogonal decomposition of its discrete part into irreducibles and a central labelling as in `TraceCentralLabels`. Suppose that the places outside the selected set are tame and that a genuine summand $X$ has a nonzero vector fixed by the outside level. Under the rank and arithmetic hypotheses of `exists_positiveTameExpansion`, there are anti-genuine finite tests and a smooth compact kernel at infinity for which the trace of every outside word against the resulting test expands as the sum over subspaces of their trace weights times the corresponding word of Hecke scalars. Each generator is bounded uniformly over the nonzero weights. All weights have nonnegative real part and the one at $X$ has positive real part.
+
+The proof obtains level smoothing at the label of $X$ from `traceLevelSmoothing_of_centralLabels` and chooses tests by `exists_traceTest_pos`. The range and trace class theorems for `traceTest` then give the hypotheses of `tameWordTrace`, yielding the simultaneous bounds and sums. This supplies the covering side of a positive trace comparison.

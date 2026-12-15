@@ -1,0 +1,9 @@
+# The sign twist of a paired packet
+
+AGIKMS, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, §§5.1 and 5.4, constructs the co-tempered packet by applying Aubert duality to the labels in the tempered packet and correcting the pairing by the sign of the extra conjugate-dual pairs. This module implements that operation on the full component quotient, identifying the two occurrence presentations by the same indices.
+
+The input consists of a good family, a multiset of infinitesimal classes at each occurrence, a duality on these classes, and equality of the multisets on isomorphic occurrences. `overlapCharacter` composes `fullOverlapParity` with the nontrivial complex character of $\mathbb Z/2$. Its square is trivial because the linear form takes values in characteristic two. For a partition represented by a vector $x$, `overlapCharacter_split` evaluates it as $(-1)^c$, where $c$ counts the common residual classes. When both sides are stable under the involution, `DualPairs.pairCount_union` gives $c=r(\varphi)-r(\varphi_+)-r(\varphi_-)$.
+
+Given a packet on the full quotient and a map on labels, `coTemperedPacket` keeps the occurrence type, applies the map to the labels, and multiplies each pairing by `overlapCharacter`. Thus the new characters are already defined on the quotient. `coTemperedPacket_pairing` gives the sign formula on representatives. When the map on labels is injective, each fiber over an image label is equivalent to the original fiber, so multiplicities are preserved. Relabeling back by a left inverse and using the same correction a second time recovers the original packet by the square identity.
+
+The label map is an input. The construction does not establish the Aubert duality theorem, the compatibility at the distinguished element from Proposition 5.1.2, or the endoscopic character identities of Theorem 5.4.1.

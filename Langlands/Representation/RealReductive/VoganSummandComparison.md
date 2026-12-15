@@ -1,0 +1,7 @@
+# Matching indecomposable summands using compact labels
+
+`ModuleRep.IsIndecomposable` requires a nonzero carrier and expresses indecomposability by the absence of idempotent intertwiners other than zero and the identity. A nonzero retract of such a module is equivalent to it. Indeed, given maps $f,g$ with $gf$ invertible, the endomorphism $f(gf)^{-1}g$ is idempotent and fixes the image of $f$. It must be the identity.
+
+Suppose two equivalent pair modules have finite decompositions into $F_a$ and $H_b$. Assume each $F_a$ is admissible and has a smallest nonzero submodule, and each $H_b$ is indecomposable. The composite from $F_a$ into the first module, across the equivalence, through the projection onto $H_b$, and back to $F_a$ sums over $b$ to the identity. On a fixed nonzero vector of the smallest submodule, some term acts nontrivially. That term is invertible by `SmallestSubmodule.exists_vector`, so $F_a$ is equivalent to the corresponding $H_b$.
+
+`IsPairModuleDirectSum.matching` further assumes each $H_b$ contains some compact type of multiplicity one in the whole. Transporting the first decomposition to the second module makes these multiplicities available in both decompositions. Two indices matching the same $H_b$ would both contain its distinguishing compact type, so they must coincide. Conversely, the type of any $H_b$ occurs in some $F_a$, and uniqueness of the summand containing it forces that $F_a$ to match $H_b$. This gives the index bijection without an a priori equality of the numbers of summands.

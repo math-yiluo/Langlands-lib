@@ -1,0 +1,7 @@
+# Spherical tame series with prescribed central character
+
+`IsKPTameTupleCentre` records compatibility of a character of the ambient centre with an unramified tuple transported along a field isomorphism. It requires the specified character on the coefficient subgroup, triviality on the intersection with the integral lift, and agreement on the section of each scalar $n$th power with the product of the transported characters on its root.
+
+`exists_kpTameTupleSeries_withCentre` assumes a normalized integral splitting in the tame local setting, a bicontinuous field isomorphism, the given Steinberg presentation with the Hilbert symbol or its inverse, and irreducibility of the ordinary principal series of the tuple. Under the compatibility condition it constructs a canonical genuine tuple series with the prescribed central action. The series is irreducible and admissible and has a one-dimensional space of vectors fixed by the lifted integral subgroup.
+
+This extends the construction in `KPTameTupleSeries`. The valuation formula for the transported characters proves triviality on units, so `exists_kpTameTupleCharacter_withCentre` supplies the inducing datum. The torus representation acts by the specified scalar on the ambient centre by `torusRepresentation_apply_center`. Normalized induction preserves this action by `kpNormalizedInduction_hasCentralCharacter`. The root criterion in `IsKPTameTupleSeries.isIrreducible` uses only the power values. Admissibility and the fixed dimension follow from the principal series results for canonical tame data.

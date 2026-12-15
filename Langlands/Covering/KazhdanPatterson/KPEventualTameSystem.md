@@ -1,0 +1,11 @@
+# Detection of isobaric systems after enlarging the exceptional set
+
+For a genuine discrete summand, `KPTraceCoverData.eventually_outsideFixed` gives a nonzero vector fixed by the finite action of the outside level whenever the selected set of finite places is sufficiently large. The proof uses `kpGenuineArchimedeanFactor` to find a nonzero subspace fixed away from a finite set of places. Retain its finite places. The map defining the finite action discards all infinite coordinates, so level translations outside any larger selected set act trivially on this subspace.
+
+`HasTameBlockComparison` is a hypothesis at one selected set and one choice of local elements outside it. It asks for local splittings, Haar measures and central labels such that each anti-genuine test with a smooth compact kernel admits a linear test. The scaled linear cuspidal word trace minus the covering word trace must have a `KPBlockWordExpansion` with lower systems in the family $R$. The linear label, tests and scale can depend on the entire covering test. There is no orbital matching requirement in this hypothesis.
+
+`KPComparedTameSystem` asks for a genuine discrete summand of rank greater than one in a decomposition of the discrete part, with such comparisons at a cofinal collection of finite sets. At each of those sets, the tame system of this summand must agree with the given system in its Euler polynomials at almost all places.
+
+The internal induction argument in `KPComparedTameSystem.isobaric` chooses a comparison where the fixed vector exists. The positive test of `exists_positiveTameExpansion` detects this summand. Assuming isobaricity for the strictly lower ranks of $R$, the block corrections become proper isobaric terms by `KPBlockWordExpansion.of_lower`. Subtracting the corrections from the scaled linear trace gives an isobaric word expansion. `kpDetectIsobaricParameter` then detects the summand's system in that expansion. `KPHasIsobaricParameters.of_eventually` reuses the same spectral system after discarding the additional exceptional places.
+
+By strong induction, `kpBlockTraceInduction_of_tame` obtains `KPBlockTraceInduction R` if each member of $R$ either has isobaric data or satisfies this comparison criterion. In particular, the rank-one case must have isobaric data. This argument leaves the trace comparison as a hypothesis.

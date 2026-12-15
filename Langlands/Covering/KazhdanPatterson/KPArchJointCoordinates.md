@@ -1,0 +1,5 @@
+# Spherical kernels in completion coordinates
+
+`jointCoordinates` separates the infinite adelic linear group by entrywise evaluation at the infinite places. It is the continuous multiplicative equivalence obtained by applying `GeneralLinear.generalLinearEquivPi` to the product of completions.
+
+`isJointSphericalTest_of_invariant` applies to a compactly supported continuous function invariant on the left and right under `standardInfiniteCompact`. Pulling it back along the inverse equivalence gives a joint spherical test. Indeed, varying just one matrix is a closed embedding into the product, so each slice is continuous and compactly supported. In a real or complex place model, insertion of a unitary matrix belongs to the standard compact subgroup. The component identities for `ArchimedeanPlaceModel.inclusion` show that multiplication by such insertions changes precisely the selected coordinate. Thus the two invariances of the function imply the required bi-unitary invariance of each slice.

@@ -1,0 +1,7 @@
+# Compact Levi equivariance for a real singleton
+
+`SingleTranslation.Singleton.lieFunctionalReduction` proves `LieFunctionalReduction` for a theta-stable parabolic of $GL_2(\mathbb R)$ whose Lie algebra is upper triangular in the paired basis. For any module $W$ of the parabolic pair and any real block $\delta$ of size two, a nonzero linear map from `descending 0 δ` to $W$ intertwining the parabolic Lie algebra supplies `Functional Q W δ`. In particular this applies to the coefficient line in `functionalReduction`.
+
+The compact Levi consists of the orthogonal transformations fixing the Lie element $H$ given by the paired diagonal $(1,-1)$. The matrix calculation `rotation_coord` identifies the complexified real rotation generator with $iH$. Fixing $H$ is therefore equivalent to commuting with the real rotation generator. The rotations commute with it, while the reflection in the two-component description `unitaryCompact_two_cases` does not. Thus each compact Levi element is a rotation through some angle $\theta$.
+
+`rotation_paths` lifts rotation through $t\theta$ to a one-parameter subgroup of the compact Levi. The derivative of the closed matrix formula at zero gives the tangent $\theta iH$ in the parabolic Lie algebra. Restricting the descending module along the two pair maps and applying `HarishChandraPair.intertwines_group_of_lie` gives the asserted equivariance. This argument derives the compact action condition and assumes the nonzero Lie intertwiner.

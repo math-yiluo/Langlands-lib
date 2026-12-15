@@ -1,0 +1,8 @@
+# Section norms of elements in the Harris algebra
+
+For the Harris algebra $A$ with center $K$, a subfield $L$ of $K$, and embeddings $\iota:J\to F$ and $\alpha:L\to F$, `sectionNorm` on $J\otimes_{\mathbf Q} A$ first takes the relative reduced norm. It identifies the resulting center with $J\otimes_{\mathbf Q} K$ and takes `componentNorm` at $\iota,\alpha$. This provides a multiplicative extension of the selected geometric determinant to algebra elements, needed to track changes of Frobenius frame.
+
+* `sectionNorm_involution` uses the conjugation law for the relative reduced norm and precomposition on the subfield component. It applies when the restriction of CM conjugation to $L$ is the specified automorphism.
+* `sectionNorm_map` and `sectionNorm_left` record extension of the value field and change of coefficients. The latter uses naturality of the relative reduced norm and checks the identification of centers on pure tensors.
+* For an imaginary quadratic $L$ and $\alpha=\theta\circ\tau_0$ in an algebraically closed field, `componentNorm_harris` indexes the product for $K$ by the real embeddings of $E$. The section recovers the real embedding by restriction, so the indexing is injective. The two quadratic degree formulas give equal cardinalities.
+* `sectionNorm_eq_sectionDeterminant` applies that indexing to the geometric chart. For each embedding $i$ of $K$, evaluation of the center at $\theta\circ i$ commutes with reduced norm. The reduced norm over the target field is determinant in the chart extended from the selected completion. On pure tensors this extension agrees with the geometric coordinates by `GeometricChart.extendsChart`. Additivity extends the matrix equality to arbitrary tensors before taking determinants.

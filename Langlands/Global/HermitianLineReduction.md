@@ -1,0 +1,7 @@
+# Compact reduction of line multipliers
+
+`HasCompactLineReduction` asks for compact subsets of the real and finite scalar extensions of the rational algebra. Each pair of units preserving the respective extensions of the Hermitian line form must admit a common rational line isometry whose right multiplication brings the pair into these sets. `hasCompactLineReduction` proves the property over a finite-dimensional rational division algebra with a unit line coefficient.
+
+The proof derives this from the frame action and the adelic short column estimate. Extend the two line isometries to frames by the identity on the hyperbolic plane. In two different orders of the coordinates, `IsFrameRestriction.paired_measurePreserving` shows that acting on either entry of a column preserves its adelic Haar measure. Compose the two actions and apply `exists_adelic_short_columns`. A nonzero entry of the first short column gives a rational unit $t$ whose two transformed images are in fixed compact sets. Here only the lower bound one on the scale is needed.
+
+The Hermitian values $\sigma(t)at$ lie in a finite set by `finite_rational_levels`, since each extended value can be computed on a transformed image. Choose a representative unit $d$ for each attained value. Then $td^{-1}$ preserves the line form, and the finitely many possible right factors $d^{-1}$ enlarge the original bounds to compact sets as required.
