@@ -1,0 +1,7 @@
+# Recovering a coefficient from tests on the spectral line
+
+`reflectedTest A v c` sums the two transports of a scalar test `c` times a fixed vector `v`, at the two arguments `x` and `−x`. Suppose the operators preserve inner products and the square-integrable row `R` satisfies both Weyl relations almost everywhere. Then `integral_inner_reflectedTest` pairs the row with the transported sum against half the spectral measure. It gives the integral of `c(x) ⟪R(x),v⟫` against the full spectral measure for continuous compactly supported `c`.
+
+Indeed, the two scalar summands after pairing agree up to reflection by the Weyl relations and preservation of the inner product. The full spectral measure is invariant under negation. Local integrability of the coefficient follows from square integrability, so the two compactly supported terms can be integrated separately. Their equal integrals cancel the factor of one half.
+
+`ae_lineCoefficient` applies this calculation to smooth compact tests. If the integrated pairing times a scalar agrees for every such test with integration against a locally integrable function, that function equals the scaled coefficient almost everywhere. The proof uses `ae_eq_of_integral_contDiff_smul_eq` on real tests cast to complex values. This provides a way to extract scalar coefficients from the packet identities without choosing pointwise representatives of the whole transform.

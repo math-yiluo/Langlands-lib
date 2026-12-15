@@ -1,0 +1,7 @@
+# Irreducible factors under restriction of scalars
+
+Let $E$ be an algebraically closed extension of $F$. For finitely many finite separable extensions $L_i/F$, take monic polynomials $Q_i$ over $L_i$. Suppose the image in $E[X]$ of $P$ over $F$ is the product of the images of all the $Q_i$ under all $F$-embeddings into $E$. Assume that for each fixed $i$ the images under distinct embeddings are coprime.
+
+`BlockStar.separatedFactorRestriction` proves `SeparatedFactorRestriction F E`. The multiset of normalized irreducible factors of $P$ is the sum of the multisets for $Q_i$, with each factor $p$ replaced by `restrictFactor F p`, the minimal polynomial over $F$ of the distinguished root in $L_i[X]/(p)$. This comparison keeps multiplicities, even when two different indices give the same polynomial over $F$.
+
+The motivation comes from the products over irreducible factors in `KPStarSpectralProducts`. To compare symbols across fields one needs to identify the root fields. In `restrictFactor_map` each conjugate of $p$ divides the image of the minimal polynomial over $F$. Coprimality gives divisibility by their product. Its degree is the dimension of the root field over $F$, an upper bound on the minimal polynomial degree. Monicity therefore gives equality, and the map between root fields sending root to root is an isomorphism by dimension. Multiplying over the normalized factors and using injectivity of scalar extension gives a factorization of $P$ into monic irreducibles. Uniqueness of normalized factors finishes the proof.

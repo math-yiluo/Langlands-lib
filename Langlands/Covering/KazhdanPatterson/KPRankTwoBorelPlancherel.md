@@ -1,0 +1,7 @@
+# Borel Plancherel realization for GL₂
+
+`MinimalPlancherel` asks for a real line chart in which the chosen simple coroot pairs to the coordinate itself, together with `LinePlancherel` for the corresponding simple reflection. In particular it describes the entire continuous diagonal of canonical rows as an iterated integral with the two-element Weyl normalization. The pairing with smooth families has the positive scale and Eisenstein hypotheses of `LinePlancherel`.
+
+`minimalPlancherel` proves this when the simple root is unique, the representation is closed with positive matrix size, the Iwasawa compact is maximal, and the minimal parabolic packets span the discrete orthogonal complement. The empty standard index gives a minimal parabolic by compatibility with the generic dynamic parabolic. The Levi retraction comes from the multiplication isomorphism with the unipotent radical. `minimal_lineChart` and `minimalReflection_parameter` then supply the coordinate and nonidentity action required by `linePlancherel`.
+
+`borelPlancherel` specializes to the upper triangular Borel of GL₂, the standard matrix representation and standard compact. The unique root is `borelRoot`, and `discrete_orthogonal_eq_borel` proves the span condition. Finally `exists_borelPlancherel` obtains the finite Weyl group enumeration from `ArthurRelative.finite_relativeWeylGroup` and the differential data from reductive smoothness and `adelicDifferentialCommutator_of_smooth`. Thus the existence theorem applies to any number field.

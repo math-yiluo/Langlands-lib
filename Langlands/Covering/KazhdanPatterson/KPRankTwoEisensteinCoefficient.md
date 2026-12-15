@@ -1,0 +1,9 @@
+# Eisenstein coefficients of the transformed row
+
+`convolvedEisenstein` evaluates the right convolution of a continued Eisenstein series at a group element, as a function of the relative imaginary parameter. For a square-integrable inducing form with the indicated continuation, `continuous_convolvedEisenstein` gives continuity in this parameter. Indeed `continuous_relative` restricts joint continuity on the full imaginary axis to the relative space by a linear map in finite-dimensional coordinates. Compact support of the convolution test then gives continuity of the integral.
+
+`ae_inner_row_eq_convolvedEisenstein` concerns a symmetric row $R$ on the relative line. Assume its pairing with every smooth compact family, multiplied by $2\kappa$, equals the convolved wave packet, with the pairing taken for half the spectral measure. Let $h$ represent the restriction of a square-integrable inducing form with continuation $E$. Then for almost every $x$ for the spectral measure,
+
+$$\kappa\langle R(x),h\rangle = \operatorname{convolvedEisenstein}(e_r,f,g,E,x).$$
+
+The proof uses `exists_reflectedPacket` to test against the Weyl sum of an arbitrary smooth compact scalar coefficient times $h$. The finite expansion of this packet has Eisenstein integral twice the original integral. `packet_identity` passes that equality through right convolution by `rightConvolution_packet_eq` on both sides. The representative of the symmetric family agrees with the Weyl sum almost everywhere also for the half measure by absolute continuity. Cancelling the common factor two gives the scalar tests of `ae_lineCoefficient`. Its application uses unitarity, row symmetry and local integrability from continuity. The auxiliary `ae_lineCoefficient_of_eq` transports the row from the singleton family's measure to the equal half measure.

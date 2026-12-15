@@ -1,0 +1,7 @@
+# Uniform transfer along the power shift
+
+Suppose $i:B\to A$ is an algebra homomorphism admitting `KPOrbitalDescent` over a characteristic-zero nonarchimedean local field, with $B$ semisimple and both algebras finite-dimensional. For positive $n$ put $P(X)=(1+X)^n-1$. Given Haar measure on $A^\times$, `KPOrbitalDescent.uniformPowerShift` gives Haar measure on $B^\times$, a rule $V$ transferring Schwartz–Bruhat tests from $A$ to $B$, and a neighborhood of zero in $B$. For every $X$ there with $i(P(X))$ regular, $X$ is regular and the normalized orbital integrals of every $g$ at $i(P(X))$ and $V(g)$ at $X$ match via $i$.
+
+This strengthens the neighborhood quantifier in `KPOrbitalDescent.powerShift`. In the root bound argument of `PowerShiftRootBound`, the conditions on the characteristic coefficients of two scaled elements involve only the exponent and a fixed small field element. On that common neighborhood, `powerShift_root_bound` bounds all conjugates whose power shifts lie in a bounded set. The bound can depend on that set. Thus the compact clopen cutoff used to pull back a test can depend on the test while the orbital identities hold on the common neighborhood. The same coefficient conditions give equality of centralizers.
+
+The discriminant comparison and quotient transport of `KPPowerShiftMatch` apply on a further fixed neighborhood. Composing with the simultaneous descent along $i$ proves the assertion. Regularity follows using the invertible power difference operator on the adjoint endomorphism.

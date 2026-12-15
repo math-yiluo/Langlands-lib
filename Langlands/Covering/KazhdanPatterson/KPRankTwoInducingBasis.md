@@ -1,0 +1,7 @@
+# A countable Hilbert basis of inducing forms
+
+`inducingRestrictions` is the set of classes in the weighted $L^2$ space on $K$ times the rational Levi quotient represented by restrictions of single square-integrable inducing forms. Its closed linear span is `inducedHilbertSpace` by definition. For Haar measure on the adelic Levi, `exists_inducingBasis` gives a Hilbert basis of that space indexed by a subset of the natural numbers, together with a square-integrable inducing form representing each vector. The index set can be finite or empty.
+
+The proof uses the second countability of the adelic groups and their rational quotients from `AdelicGroupPolish`. The quotient is Borel by `LeftCosetSpace.quotient_borelSpace`. Its quotient measure is locally finite by `LeftCosetSpace.isLocallyFiniteMeasure_discreteQuotientMeasure`. The product with compact Haar probability and the subsequent weighting give an s-finite measure, so the ambient $L^2$ space is second countable.
+
+For a submodule of a second-countable Hilbert space, `basis_in_submodule` takes a dense sequence in the submodule and includes it into its closure. Normalized Gram–Schmidt preserves the span. Omitting zero vectors preserves that span again and leaves an orthonormal family, which gives a Hilbert basis of the closure. Every vector constructed this way belongs to the original submodule. Apply this to the span of `inducingRestrictions`. Induction on the span using `squareIntegrableInducedForms` shows that each finite linear combination still has a single representative of the required kind.

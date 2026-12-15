@@ -1,0 +1,7 @@
+# Bi-averaging and the projected ordinary operator
+
+`BiInvariant` means continuous and invariant under both compact translations at the chosen infinite place. Against any such coefficient, integration with the original test agrees with integration with `biAverage`. For each averaging step the joint integrand has compact support, bounded using the support of the test and the compact group image. Fubini then reduces the claim to invariance of the coefficient and Haar invariance under the respective translation. Right translation here uses `integral_move` at shear parameter zero.
+
+`inner_integrated_biAverage` applies this to the coefficient $\langle y,\pi(g)x\rangle$ for two fixed vectors of the local compact subgroup. Unitarity gives left invariance and fixedness of $x$ gives right invariance. The equality for the integrated operator follows by taking the inner product inside its Bochner integral.
+
+`inner_ambient_biAverage` specializes this formula to `kpAmbientArchSquare` on the canonical rank-two quotient. The projections on the two sides put both vectors in the spherical space, using self-adjointness on the left. The local unitary group maps into the standard infinite compact by `ArchimedeanPlaceModel.inclusion_mem_standardCompact`. Thus the test in this matrix coefficient can be taken to be the bi-average of the correlation, the same function that occurs for split tests in `conjugate_shear_cancel`.

@@ -1,0 +1,5 @@
+# Fine realization of a Langlands standard module
+
+For the full real points of a connected reductive group, take Langlands data $(P,\sigma,\nu)$ with irreducible tempered inducing representation and real exponent in the open positive chamber. `LanglandsStandardFineStatement` asserts that the Harish-Chandra module of normalized induction is admissible and of finite length, that its enveloping centre acts through an algebra character, and that it is equivalent to the Harish-Chandra module of a normalized induction with fine basic data. The fine inducing space stays in the universe of the original inducing space. The parabolic may change.
+
+This is an internal step in integral generation by standard modules, motivated by Vogan, *Representations of Real Reductive Lie Groups* (1981), Proposition 6.6.7(c), pp. 415–416. The additional fine realization uses the tempered induction description on the full Levi followed by induction in stages. The single character condition ensures that passage to a quotient keeps the entire standard module in the same infinitesimal character block.

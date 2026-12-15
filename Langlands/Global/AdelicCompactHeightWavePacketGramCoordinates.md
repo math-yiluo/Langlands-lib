@@ -91,3 +91,7 @@ family, with compact smooth height profiles on the norm-one quotient in the Libr
 normalization and the Levi-matching Weyl elements, the cuspidal inducing functions being tested
 in the summands. The explicit dual coordinates `xJ` and the surjectivity statement belong to the
 Library formulation.
+
+## Target coordinates on coroots
+
+`exists_integral_compactHeightWavePacketGram_coroot` retains `IsCorootCoordinateMap` for the target spectral chart. It uses `exists_relativeSplitHeightTransform_coroot` for the split integral, so the very same chart computes the target Laplace coefficient and pairs with the ordered relative coroots to give the input coordinates. The version `exists_integral_compactHeightWavePacketGram_coordinates` follows by forgetting the latter property.

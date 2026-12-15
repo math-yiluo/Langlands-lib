@@ -95,7 +95,7 @@ absolutely pairable on the norm-one rational quotient. On sufficiently
 regular contours the pairing is a Weyl sum of actual intertwining
 pairings with Fourier–Laplace coefficients. The split measure
 normalization is a positive scalar, independent of both profiles. -/
-theorem exists_integral_compactHeightWavePacketGram_coordinates
+theorem exists_integral_compactHeightWavePacketGram_coroot
     [Fintype (relativeWeylGroup fam.i)]
     [∀ Q, Mono (CommGroupScheme.groupHom (fam.f Q)).hom.hom.left]
     (hK : IsIwasawaCompact (fam.p fam.bot) K) (hKmax : IsMaximalCompactSubgroup F G K)
@@ -116,6 +116,7 @@ theorem exists_integral_compactHeightWavePacketGram_coordinates
       (RI RJ : ℝ) (cJ : ℝ≥0),
       (∀ u, eJ u ∈ relativeParameterSpace (F := F) p) ∧
       fam.IsRelativeSplitDual J eJ xJ ∧
+      fam.IsCorootCoordinateMap J rJ eJ ∧
       (∃ e : Fin m ≃ fam.LeviMatchingWeylIndex I J,
         ∀ w, (e w).val = (QuotientGroup.mk (n w) : relativeWeylGroup fam.i)) ∧
       (∀ w, IsWeylConjugation (fam.p I) (fam.l I) p l (n w).val (c w)) ∧
@@ -155,7 +156,7 @@ theorem exists_integral_compactHeightWavePacketGram_coordinates
   let hJ := fam.isIwasawaCompact_of_minimal hK J
   obtain ⟨m, n, c, ret, RW, da, hIndex, hw, hRet, hHaar, hsf, hGram⟩ :=
     fam.exists_integral_cuspidalWeylPacketPairing I J hK hKmax hKlevi rho hsmooth hρ φ hφ hφcusp hφsplit
-  obtain ⟨eJ, xJ, hRel, hDual, hTransform⟩ := fam.exists_relativeSplitHeightTransform J rJ
+  obtain ⟨eJ, xJ, hRel, hDual, hCoroot, hTransform⟩ := fam.exists_relativeSplitHeightTransform_coroot J rJ
   obtain ⟨cJ, hcJ, hTransform⟩ := hTransform da hHaar
   let : da.IsHaarMeasure := hHaar
   let : SigmaFinite da := hsf
@@ -163,7 +164,7 @@ theorem exists_integral_compactHeightWavePacketGram_coordinates
   obtain ⟨RJ, hRJ⟩ := fam.exists_shiftedEisensteinMajorants J hJ rho hN hρ hψ.1 hψ.2.2.2.2
   obtain ⟨R₁, hR₁⟩ := fam.exists_shiftedIntertwiningIntegral_bounds (n := nI) I J hI rho hN hρ
     hφ.2.1.1 hφ.1 hφ.2.2.2.2
-  refine ⟨eJ, xJ, m, n, c, ret, max R₀ (max RW R₁), RJ, cJ, hRel, hDual, hIndex, hw, hRet, hcJ, ?_⟩
+  refine ⟨eJ, xJ, m, n, c, ret, max R₀ (max RW R₁), RJ, cJ, hRel, hDual, hCoroot, hIndex, hw, hRet, hcJ, ?_⟩
   intro σI σJ sI sJ hσI hσJ fI fJ hfI hsI hfJ hsJ hi hj lam ν op pair
   let eI' := (2 * Real.pi) • eI
   let eJ' := (2 * Real.pi) • eJ
@@ -291,6 +292,64 @@ theorem exists_integral_compactHeightWavePacketGram_coordinates
   simp only [hL] at h
   rw [hFEquiv] at h
   exact h
+
+/-- The Gram formula retaining only the duality description of the target chart. -/
+theorem exists_integral_compactHeightWavePacketGram_coordinates
+    [Fintype (relativeWeylGroup fam.i)]
+    [∀ Q, Mono (CommGroupScheme.groupHom (fam.f Q)).hom.hom.left]
+    (hK : IsIwasawaCompact (fam.p fam.bot) K) (hKmax : IsMaximalCompactSubgroup F G K)
+    (hKlevi : ∀ Q : StandardIndex F G fam.i fam.ν, IsMaximalCompactSubgroup F (fam.M Q)
+      (K.comap (map F (fam.M Q) G (fam.l Q ≫ fam.p Q)).toMonoidHom))
+    {N d : ℕ} (rho : MatrixRepresentation G (Fin N)) (hN : 0 < N)
+    (hsmooth : SmoothOfRelativeDimension d G.X.hom) (hρ : IsClosedSubgroup rho)
+    (φ ψ : A → ℂ)
+    (hφ : fam.IsAutomorphicOn hsmooth Kinf rho I φ) (hψ : fam.IsAutomorphicOn hsmooth Kinf rho J ψ)
+    (hφcusp : fam.IsCuspidalAlong I φ) (hψcusp : fam.IsCuspidalAlong J ψ)
+    (hφsplit : IsSplitComponentEquivariant (fam.p I) (fam.l I) φ)
+    (hψsplit : IsSplitComponentEquivariant p l ψ)
+    {nI nJ : ℕ} (eI : (Fin nI → ℝ) →ₗ[ℝ] RealCharacterParameter F (fam.P I))
+    (rJ : Fin nJ ≃ fam.relativeSimpleRoots J) :
+    ∃ (eJ : (Fin nJ → ℝ) →ₗ[ℝ] RealCharacterParameter F P)
+      (xJ : B ≃ₜ EuclideanSpace ℝ (Fin nJ)) (m : ℕ) (n : Fin m → normalizerPoints fam.i)
+      (c : Fin m → (fam.M J ⟶ fam.M I)) (ret : Fin m → (P ⟶ M))
+      (RI RJ : ℝ) (cJ : ℝ≥0),
+      (∀ u, eJ u ∈ relativeParameterSpace (F := F) p) ∧
+      fam.IsRelativeSplitDual J eJ xJ ∧
+      (∃ e : Fin m ≃ fam.LeviMatchingWeylIndex I J,
+        ∀ w, (e w).val = (QuotientGroup.mk (n w) : relativeWeylGroup fam.i)) ∧
+      (∀ w, IsWeylConjugation (fam.p I) (fam.l I) p l (n w).val (c w)) ∧
+      (∀ w, l ≫ ret w = 𝟙 M) ∧ 0 < cJ ∧
+      ∀ (σI : Fin nI → ℝ) (σJ : Fin nJ → ℝ),
+        let sI := realToComplexParameter (fam.P I) (eI σI)
+        let sJ := realToComplexParameter P (eJ σJ)
+        (fam.rootPresentation I).IsRegularParameter
+          (fam.isCompatible I).splitComponent.isCentralSplitTorus.1.1
+          fam.maximalSplit.isSplitSubtorus.1 RI sI →
+        (fam.rootPresentation J).IsRegularParameter
+          (fam.isCompatible J).splitComponent.isCentralSplitTorus.1.1
+          fam.maximalSplit.isSplitSubtorus.1 RJ sJ →
+        ∀ {fI : EuclideanSpace ℝ (Fin nI) → ℂ} {fJ : EuclideanSpace ℝ (Fin nJ) → ℂ},
+          ContDiff ℝ (⊤ : ℕ∞) fI → HasCompactSupport fI →
+          ContDiff ℝ (⊤ : ℕ∞) fJ → HasCompactSupport fJ →
+          let hI := fam.isIwasawaCompact_of_minimal hK I
+          let hJ := fam.isIwasawaCompact_of_minimal hK J
+          let lam (t : Fin nI → ℝ) := sI + imaginaryParameter F (fam.P I) (((2 * Real.pi) • eI) t)
+          let ν := fun w t => weylParameter (fam.l I) (c w) (ret w) (lam t)
+          let op := fun w t => hI.intertwiningOperator hJ (fam.iU I) (fam.l I) (fam.iU J)
+            (c w) (ret w) (n w).val φ (lam t)
+          let pair (q : NormOneRationalQuotient F G) := hJ.compactHeightWavePacket ψ eJ σJ fJ q.out.val *
+            conj (hI.compactHeightWavePacket φ eI σI fI q.out.val)
+          Integrable pair (normOneRationalQuotientHaarMeasure F G) ∧
+            (∫ q, pair q ∂normOneRationalQuotientHaarMeasure F G) =
+              ∫ k, ∑ w, ∫ t, conj (compactHeightSpectralCoefficient fI σI t) *
+                (((cJ : ℂ) * compactHeightLaplace fJ (fun j =>
+                    -conj (complexParameterPairing F P (ν w t) (fam.relativeCoroot J (rJ j))))) *
+                  conj (fam.inducingLeviPairingAt J (op w t) ψ k.val)) ∂volume
+                ∂(compactHaarProbability F G K hK.isCompact) := by
+  obtain ⟨e, x, m, w, c, ret, RI, RJ, scale, hrel, hdual, _, h⟩ :=
+    fam.exists_integral_compactHeightWavePacketGram_coroot I J hK hKmax hKlevi rho hN hsmooth hρ
+      φ ψ hφ hψ hφcusp hψcusp hφsplit hψsplit eI rJ
+  exact ⟨e, x, m, w, c, ret, RI, RJ, scale, hrel, hdual, h⟩
 
 end StandardParabolicFamily
 

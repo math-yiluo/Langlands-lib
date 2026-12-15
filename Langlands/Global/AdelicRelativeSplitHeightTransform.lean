@@ -32,16 +32,22 @@ local notation "C" => fam.relativeSimpleRoots J
 local notation "V" => EuclideanSpace ℝ (Fin n)
 local notation "relP" => fam.relativeParabolicSplitPoint J
 
+/-- The spectral chart reads off coordinates by pairing with the ordered relative coroots. -/
+def IsCorootCoordinateMap (r : Fin n ≃ C)
+    (e : (Fin n → ℝ) →ₗ[ℝ] RealCharacterParameter F P) : Prop :=
+  ∀ u j, realParameterPairing F P (e u) (fam.relativeCoroot J (r j)) = u j
+
 /-- Coroot coordinates on the relative split group are dual to the
 relative spectral coordinates. The split integral of a height profile
 against a conjugated parameter character is its Fourier–Laplace
 transform at the negative conjugate coordinates, with the scalar of the
 chosen split Haar measure. -/
-theorem exists_relativeSplitHeightTransform (r : Fin n ≃ C) :
+theorem exists_relativeSplitHeightTransform_coroot (r : Fin n ≃ C) :
     ∃ (e : (Fin n → ℝ) →ₗ[ℝ] RealCharacterParameter F P) (x : B ≃ₜ V),
       (∀ u, e u ∈ relativeParameterSpace (F := F) p) ∧
       (∀ b u, realParameterPairing F P (e u) (characterLog F P (relP b)) =
         inner ℝ (WithLp.toLp 2 u : V) (x b)) ∧
+      fam.IsCorootCoordinateMap J r e ∧
       ∀ da : Measure B, da.IsHaarMeasure → ∃ c > (0 : ℝ≥0),
         ∀ (f : V → ℂ) (lam : ComplexCharacterParameter F P),
           (∫ b, f (x b) * conj (parameterPower F P lam (relP b)) ∂da) =
@@ -77,7 +83,9 @@ theorem exists_relativeSplitHeightTransform (r : Fin n ≃ C) :
         simp [E, LinearEquiv.piCongrLeft]
       _ = _ := by
         simp [PiLp.inner_apply, RCLike.inner_apply, hcoord, mul_comm]
-  refine ⟨e, x, fun u => (e₀ (E u)).property, hcov, fun da hda => ?_⟩
+  refine ⟨e, x, fun u => (e₀ (E u)).property, hcov, ?_, fun da hda => ?_⟩
+  · intro u j
+    exact (he₀ (E u) (r j)).trans (by simp [E, LinearEquiv.piCongrLeft])
   obtain ⟨c, hc, hD⟩ := hHaar da hda
   have hL : MeasurePreserving L volume volume := by
     let m := MeasurableEquiv.piCongrLeft (fun _ : Fin n => ℝ) r.symm
@@ -113,6 +121,20 @@ theorem exists_relativeSplitHeightTransform (r : Fin n ≃ C) :
     _ = _ := by
       rw [integral_smul_nnreal_measure, NNReal.smul_def, Complex.real_smul]
       rfl
+
+/-- The split transform with the chart specified only by duality. -/
+theorem exists_relativeSplitHeightTransform (r : Fin n ≃ C) :
+    ∃ (e : (Fin n → ℝ) →ₗ[ℝ] RealCharacterParameter F P) (x : B ≃ₜ V),
+      (∀ u, e u ∈ relativeParameterSpace (F := F) p) ∧
+      (∀ b u, realParameterPairing F P (e u) (characterLog F P (relP b)) =
+        inner ℝ (WithLp.toLp 2 u : V) (x b)) ∧
+      ∀ da : Measure B, da.IsHaarMeasure → ∃ c > (0 : ℝ≥0),
+        ∀ (f : V → ℂ) (lam : ComplexCharacterParameter F P),
+          (∫ b, f (x b) * conj (parameterPower F P lam (relP b)) ∂da) =
+            (c : ℂ) * compactHeightLaplace f
+              (fun j => -conj (complexParameterPairing F P lam (fam.relativeCoroot J (r j)))) := by
+  obtain ⟨e, x, hrel, hdual, _, h⟩ := fam.exists_relativeSplitHeightTransform_coroot J r
+  exact ⟨e, x, hrel, hdual, h⟩
 
 attribute [local instance] StandardParabolicFamily.isClosedImmersion_p
 

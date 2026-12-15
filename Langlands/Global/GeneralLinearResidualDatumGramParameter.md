@@ -1,0 +1,7 @@
+# Determinant parameters on the Gram contour
+
+For the ordered block shape of the cuspidal datum, `pairing_datumBlockParameter` identifies evaluation on an Iwasawa height with the sum of the coefficients times the corresponding block heights. This follows by evaluating the character tensors in `datumBlockParameter_eq_sum` using `cuspidalDatumHeight_adelicHomeomorph`. Surjectivity of the block heights then gives injectivity of `datumBlockParameter` by testing each coordinate vector.
+
+For a `DatumGramContour` the vector `source` pulls the shifted Mellin parameter back along the lift of projected block heights. Its weighted sum with the block sizes is zero by `datumMellinExponent_centred`. The theorem `point_eq` identifies the actual source parameter with `datumBlockParameter` of this vector. Indeed the lift carries every block height to the Mellin coordinates, by injectivity of the height chart. The two pairings thus agree on every Iwasawa height by expanding the Euclidean inner products and using `sum_datumMellinExponent_mul`. Restriction to positive split points and `eisensteinPositiveParameters` give equality of the parameters.
+
+`DatumGramContour.exists_permutation` now uses `exists_permutation_weylParameter_datumBlockParameter` to show that each Weyl parameter on the contour has coefficients given by one fixed size-preserving permutation of `source`. This identifies the parameter before the target Laplace coefficient is formed.

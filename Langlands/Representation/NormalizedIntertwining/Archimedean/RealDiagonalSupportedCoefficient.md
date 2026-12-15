@@ -1,0 +1,7 @@
+# Supported basis vectors in a block coefficient inclusion
+
+`RealDiagonalSupportedCoefficientStatement` strengthens the two-block coefficient construction of `realExteriorCoefficientEmbedding`. For ordered blocks `i < j` with exterior degrees `p,q`, the inclusion is injective, is killed by the derivative of the first projector, and intertwines the compact actions and diagonal derivatives. If one degree is zero, every transported exterior basis vector with ordinary and dual indices supported on the other block belongs to the range.
+
+`realDiagonalSupportedCoefficient` uses `TranslationSplit.frameInclusion`. The diagonal exponential curve restricts to the two block exponential curves, so the frame derivative identity applies. On the first projector each block sees a scalar and the derivatives vanish. Compact equivariance follows by the same restriction for Levi group elements.
+
+For the range assertion, pull each supported subset back under the coordinate embedding of its block. Mapping this finite preimage forward recovers the subset, hence preserves its size. `TranslationSplit.mem_join` shows that joining the pulled-back subset with an empty subset in the other block gives the original index. Do this for both ordinary and dual indices in every slot. The frame inclusion sends the tensor of the two resulting basis vectors to the original basis vector by construction of `TranslationSplit.tensorInclusion` and cancellation of the changes of coordinates.

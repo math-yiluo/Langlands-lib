@@ -1,0 +1,7 @@
+# Orbital transfer near a root of the identity
+
+Let $R$ be a nonzero finite-dimensional semisimple algebra over a characteristic-zero nonarchimedean local field $F$ containing a primitive $n$th root of unity, with $n$ nonzero in $F$. Give the algebra its module topology, fix Haar measure on $R^\times$, and take a central cover with local splitting and kernel killed by $n$. Suppose $s^n=1$ in the unit group and $p$ lifts the $n$th power map. Assume that $p$ tends to some point over one at $s$ along units with regular $n$th power.
+
+For every covering test $\varphi$, `kpTorsionPowerGerm` gives a single Schwartz–Bruhat test $f$ on $R$ satisfying `KPCoverPowerMatch` near $s$. For each regular unit $z$ there with regular power, a test $g$ on the algebra takes the values of $\varphi$ on conjugates of $p(z)$ at the corresponding conjugates of $z^n$. The normalized orbital integrals of $g$ at $z^n$ and $f$ at $z$ agree via the identity on the stabilizers.
+
+The proof specializes the descent of `KPCoverPowerGerm` to roots of one. The cyclic projectors for $s$ form a commuting family of idempotents with joint centralizer equal to the centralizer of $s$. Thus `kpTorsionCentralizer_induction` reduces descent to successive idempotent steps. Separability of $X^n-1$ gives semisimplicity. An invariant section near one gives the auxiliary test $g$ at the limiting lift. The assumed limit allows its use on the regular power locus near $s$, where `kpPowerSliceGerm_of_descent` and its ambient version give the claimed equality.

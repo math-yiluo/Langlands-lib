@@ -26,3 +26,7 @@ These are the change of variables and the character pairing used in
 Mellin inversion and the inner product calculation of
 Mœglin–Waldspurger, *Le spectre résiduel de GL(n)*, §II.1, pp. 645–647
 (`moeglin-waldspurger-1989-residual-spectrum`).
+
+## Spectral coordinates
+
+`IsCorootCoordinateMap` says that evaluating the real spectral map on each enumerated relative coroot recovers the corresponding input coordinate. `exists_relativeSplitHeightTransform_coroot` includes this property in the split transform. It follows from `relativeSpectralCorootChart` by reindexing along the given enumeration. The version `exists_relativeSplitHeightTransform` forgets this additional equality.
