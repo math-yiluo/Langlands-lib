@@ -1,0 +1,9 @@
+# Parabolic pairs of the full Levi and its zero slice
+
+Let $P$ be a parabolic pair in $G$ with full Levi $L_P=M_PA_P$, and let $Q$ be a pair in $L_P$. The construction `ParabolicPair.sliceParabolic` gives a pair $T$ in $M_P$ that can be used for induction in stages. This is an internal construction from the matrix realization and the trace projection of `ZeroLeviMinimalPair`.
+
+Every element of $\mathfrak a_P$ centralizes the Lie algebra of $L_P$, so $\mathfrak a_P\subseteq\mathfrak a_Q$. Intersect $\mathfrak a_Q$ with the kernel of the trace projection $p$ onto $\mathfrak a_P$ and replace the regular element $H_Q$ by $H_Q-p(H_Q)$. To check the centralizer condition for the new split space, decompose each test vector into its projected part and its part in the Lie algebra of $M_P$. The projected part commutes with the whole Levi Lie algebra. The same decomposition shows that refinement of $P$ by $T$ recovers $\mathfrak a_Q$.
+
+The positive root spaces of $Q$ are trace orthogonal to $\mathfrak a_P$. Thus the positive eigenspaces of $\operatorname{ad} H_Q$ lie in the zero Levi Lie algebra, where subtraction of $p(H_Q)$ leaves the adjoint operator unchanged. This gives `sliceParabolic_nilradical`. Conjugating the split action on the nilradical and taking traces gives `sliceParabolic_rho`. The exponential charts identify the images of both nilradical groups in $G$.
+
+For any ambient pair with split space $\mathfrak a_Q$, its centralizer is already contained in $L_P$. The identification of centralizers transports continuous real characters in both directions. It therefore restricts to the zero Levis. Applying this to the refinement and using `refinementZeroLeviEquiv` yields `sliceParabolicZeroEquiv` over the identity on the underlying elements of $G$. Finally, for an inner type group, the Langlands decomposition and the product description of the refined nilradical imply containment of every refined parabolic subgroup in the outer one.

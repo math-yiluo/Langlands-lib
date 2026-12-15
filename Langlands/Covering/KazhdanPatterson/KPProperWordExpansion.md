@@ -1,0 +1,7 @@
+# Proper isobaric terms in a word trace difference
+
+`KPProperWordExpansion V r F` packages the conditions on the signed correction in `CoverWordSpectrum.compare_restricted`. One index set, coefficient function and system of outside Satake parameters must work for all words, including the empty word. For each word, the weighted products of Hecke letters have unordered sum $F(l)$, hence are absolutely summable over the complex numbers. Each standard Hecke scalar is bounded on the support of the coefficients. Every nonzero term has parameters given by an isobaric block product with block count different from one.
+
+The predicate is closed under addition by disjoint union of the index sets, taking the larger of the two bounds for each generator. Multiplying the coefficients by a common scalar can only shrink their support. These two operations also give closure under subtraction.
+
+`CoverWordSpectrum.compare_orbital` assumes the predicate for the difference between the linear word trace multiplied by `kpOrbitalWordScale` and the covering trace. Under the rank, first Mezo and tameness hypotheses, `kpLinearRestrictedWordTrace_orbital` expresses the first term as the linear trace with the individual local scales absorbed into the tests. The restricted comparison lemma then gives `SupportedWordComparison` for precisely the corresponding scaled linear weights. This implication leaves the expansion of the difference as an analytic hypothesis.

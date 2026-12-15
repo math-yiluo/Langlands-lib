@@ -1,0 +1,7 @@
+# The single-interval condition for the detecting datum
+
+`HasCommonDatumClass` says that every two blocks of the inducing family give the same `PositiveRankCuspidalClass`. This includes equality of ranks. `HasHigherDatumIntervalBounds` requires `HasIntervalHeightBound` for each projected packet in the range of `HasHigherDatumGramMajorants`, with this common-class condition whenever a chart has just one interval.
+
+The reason for this condition is the labelling of a single segment by one cuspidal representation. `HasCommonDatumClass.speh` takes a split-trivial inducing family with more than one block and uses the first block as representative. For any common determinant twist, the equality of ranks first puts both realizations at the same rank. `OperatorRealization.nonempty_equivalence_heckeDeterminantTwist` then transports their equivalence. The complex coercion of the real `intervalExponent` gives precisely the exponent defining `spehBlockCharacter`. Applying the transport separately for each slot and reindexing the multiset proves `HasResidualSpehShape` for every permutation of the exponents.
+
+Consequently `HasIntervalHeightBound.majorant` applies with the desired predicate on twists. `residualSpehDatum_of_datumIntervalBounds` invokes `residualSpehDatum_of_datumGramMajorants` with these majorants. Its conclusion is conditional on both the equal-pair continuation and the higher packet estimates.

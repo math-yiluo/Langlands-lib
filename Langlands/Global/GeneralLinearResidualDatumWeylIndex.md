@@ -1,0 +1,7 @@
+# Self-matching Weyl indices of a block parabolic
+
+`datumBlockNormalizer` is the permutation point of `BlockShape.blockPermutation` in the normalizer of the diagonal torus. The permutation $\sigma$ labels the source block occupying each target position. `exists_datumBlockNormalizer` proves that every standard-family Weyl index matching a block parabolic to itself is the class of such a point with $B_{\sigma(i)}=B_i$ for all $i$.
+
+The argument generalizes the adjacent-root calculation in `GeneralLinearResidualBlockSwapWeylTerm`. The inverse Weyl class acts on characters by some coordinate permutation $p$. Its action preserves the set of simple Levi roots. Injectivity of `rootCoord` therefore shows that $p$ takes every directed edge internal to a block to another such edge, preserving its orientation.
+
+`exists_blockPermutation_of_internal_edges` follows each block from its first coordinate by induction. Its image lies in one block and advances by one at every step. Surjectivity on coordinates gives a surjection on the finite set of blocks and hence a bijection. Each image fills its block, so the first coordinate maps to the first coordinate, positions are preserved and the sizes agree. Comparing the prefix sums for the two index maps identifies $p$ with the inverse block permutation. Finally the action of Weyl classes on characters is faithful since a point acting trivially centralizes the diagonal torus.

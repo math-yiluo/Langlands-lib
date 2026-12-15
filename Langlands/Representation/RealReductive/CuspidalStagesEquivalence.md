@@ -1,0 +1,9 @@
+# Isometric comparison of the two realizations of cuspidal induction
+
+For any `CuspidalInductionStages` data, `principalEquivalence` identifies the representation induced in stages with the specified principal series by a linear isometric equivalence. The intertwining lemma and `inStages_equivalent` express compatibility with the group actions. This comparison uses the internal refinement construction of `FullLeviRefinement` and allows all choices in the stage data.
+
+First refine the outer pair by the slice of the inner pair. Its split part equals that of the specified full pair. The product formula for the refined nilradical subgroup, together with the equality of nilradical images before and after slicing, gives equality of the nilradical subgroups. The Lie algebras then agree because the images in the group of units are the contracting subgroups, whose Lie algebras are the respective nilradicals. This permits `normalizedInductionCongr` to compare induction on the refined and full pairs.
+
+In the direct sum coordinates of the refined split Lie algebra, the inner exponent on the slice and the outer exponent agree with the corresponding restrictions of the original exponent. Their sum therefore gives the specified full exponent. The two isometries from the original coefficient space identify the transported coefficient with the specified full coefficient. Inducing this last isometry completes the comparison.
+
+Given `CuspidalInductionSummands`, `exists_induced_embeddings` applies preservation of finite orthogonal sums by normalized induction to the restricted intermediate summands. Composing with `principalEquivalence` gives orthogonal intertwining embeddings with algebraic sum the whole principal series. Finally `isUnitary` extends unitarity on the zero group, supplied by temperedness, to the full Levi using the trivial split action. These arguments assume the stage and summand data.

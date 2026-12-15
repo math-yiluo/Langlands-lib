@@ -1,0 +1,7 @@
+# The tangent image of a Harris tuple in a period frame
+
+This internal construction applies `periodRightImage` to `TupleFrame` by comparing the reference lattice and the descended lattice. The rational frame identifies the left order action with pullback on the fixed dual. `TupleFrame.act_apply` evaluates this conjugated action on integral vectors using `tuplePull_tmul`.
+
+Suppose a Witt basis satisfies the period equation, the fixed field and intersection conditions hold, and the basis has the dimension of the product of matrix algebras. Let $q,q'$ be spanning reductions of the reference lattice, semilinear for the period reduction and a second residue map respectively. Suppose $q$ takes scaled Frobenius on the lattice to $q'$ followed by right multiplication by $d$. Also suppose that $q$ takes the order action to left multiplication by a spanning family inducing the prescribed tangent action.
+
+`TupleFrame.rightImage` identifies the tangent module with the image of right multiplication by $d$ equivariantly. By `mem_fixedLattice_iff_extend`, `dual_baseChange_iff` and the integral property of the frame, its inverse restricts to a linear equivalence of lattices. Transporting both reductions along that equivalence gives two instances of `LatticeColumns` by `sum_fixedColumn`. The second one supplies the spanning family required by `periodRightImage`. The remaining column equations follow from the Frobenius identity of the frame and the definition of the conjugated action.

@@ -1,0 +1,7 @@
+# Ranks of the reduced right multiplier
+
+`tupleTangentAction` extends the action on the tangent space of the Harris tuple to the split order over the residue field, using `splitAction` in the given charts. This internal construction allows the determinant and lattice descriptions of the same tangent action to be compared.
+
+For a tuple frame with a Witt period basis and compatible period field and integer embeddings, suppose two spanning reductions of the reference lattice carry scaled Frobenius to right multiplication by a family of matrices $d$. The first reduction uses the period residue map and intertwines the order action with `orderReduction`. Suppose also that the residue map for the tuple agrees on the integers of the CM field with the prescribed geometric embedding.
+
+`TupleFrame.multiplier_rank` proves that at every complex embedding $s$, the rank of $d(s)$ equals the signature function at $s$. The height formula and the rational and reduced order bases give the dimension hypothesis of `TupleFrame.rightImage`. The tangent action agrees with pullback by `tangentLieAction_apply`, so this comparison applies with the reduced order as spanning family. `RightImage.corner` expresses the desired rank as the dimension of the image of a diagonal matrix unit. Finally `tangent_corner` computes that dimension from the tuple determinant condition transported by `tangentLieAction_det` and `fieldLieActionP_det`.

@@ -1,0 +1,5 @@
+# The operator on the second block
+
+In the application to a discrete summand one needs the same archimedean operator for varying finite sets of test places. For any finite set $S$, `kpSecondBlock` takes the tuple on $S$ into the global extension using identity coordinates elsewhere. It is continuous for the adelic topology and equals the restriction of `kpTestBlock` to this block for any disjoint selection and any local models. The construction uses the empty selection and the formula `kpBlockMap_second_eq`.
+
+The image commutes with the complementary action by `commute_coverMap_restrictIn_restrictIn_compl`. For a norm-preserving representation with almost everywhere strongly measurable orbits on this block and an integrable weight, `exists_kpSecondBlock_operator` gives a bounded operator on the whole Hilbert space commuting with the complementary action. If an operator on a subspace satisfies the same integral identity in the ambient space, inclusion intertwines it with this operator. The proof uses `RestrictedTensor.integrate` and `commute_integrate`, followed by evaluation on the subspace.

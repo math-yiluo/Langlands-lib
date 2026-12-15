@@ -1,0 +1,7 @@
+# The Hodge translate of a framed Harris tuple
+
+`TupleFrame.SignaturePosition` records a nonnegative arithmetic twist of the point in a tuple frame and a binary position at that twist whose labelled counts are the Harris signature. This is an internal way to pass from the tangent determinant condition to the local test function.
+
+`TupleFrame.signaturePosition` assumes the hyperspecial level agrees with the chart, the period embedding has the prescribed fixed field and intersection with the Witt integers, a Witt basis satisfies the period relation, and the geometric residue embedding agrees with that of the tuple on CM integers. It chooses the shift given by `exists_periodShift`. The two matrix bounds for the frame persist under this twist and give a binary position. By `BinaryPosition.rank` its counts are the ranks of the reduced scaled inverse. To compute those ranks, the proof uses the reductions of the reference lattice in generator coordinates at the chosen shift and at the next shift. The first uses the period residue map and the second uses its composite with arithmetic Frobenius. `ReferenceGenerator.shifted_phi` relates these reductions by precisely the scaled inverse of the twisted point. The left order action is compatible with the chart, so `TupleFrame.multiplier_rank` gives the required counts.
+
+`TupleFrame.hodgeTranslate` then applies `BinaryPosition.hodgeTranslate` and pulls the resulting translate back to the original point by twisted conjugacy using `hasHodgeTranslate_of_iterate`.
