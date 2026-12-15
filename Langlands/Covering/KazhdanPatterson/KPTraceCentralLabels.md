@@ -1,0 +1,7 @@
+# Central labels for trace smoothing on the KP cover
+
+`KPTraceCoverData.TraceCentralLabels` requires continuous orbits for the quotient right regular action and assigns a joint system of enveloping center eigenvalues to each real label. Every genuine discrete summand in the given family must lie in the weak joint eigenspace for its label. The labels serve as indices and carry no prescribed numerical normalization.
+
+`exists_traceCentralLabels` constructs such labels for a pairwise orthogonal family of irreducible subrepresentations with finite invariant quotient measure. The quotient has second countable $L^2$. Choosing a nonzero vector in each summand gives disjoint open balls with radii half the norms of their centers, so the family is countable. The quotient eigenvalue theorem supplies a system for each summand. The range of systems embeds into the natural numbers and hence into the reals. Extending the labeling and the inverse on its image gives the required functions.
+
+`traceLevelSmoothing_of_centralLabels` applies to any such labeling under the rank, first Mezo assumption, tame place and nonzero measure hypotheses of the smoothing argument. Closedness of the joint eigenspace puts the entire closed label space inside it. Pointwise recovery of the weak equations gives scalar action on smooth representatives, so the center finiteness criterion yields smoothing at every label. This is an internal application of `CentralCoverQuotientEigen` and `KPTraceCenterFinite`.

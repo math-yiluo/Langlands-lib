@@ -1,0 +1,9 @@
+# Central annihilation above the minimum translation weight
+
+Use the paired real translation tensor with the parabolic defined by the grading $e$, decreasing on successive blocks, and Levi projection given by the block diagonal part. Twist its Lie action by a scalar Levi action with diagonal values $c$. Let $S,T$ have size $p$, with all grades in $S$ strictly below the grades outside it and all grades in $T$ strictly above the grades outside it. The constant tensor index $v_0=(S,T)^m$ then has minimum height.
+
+`RealSegmentQuotientLoweringStatement` uses the four strings and padding of `RealSegmentTranslationLayerExclusion`. The positive lengths are $r,s$ and the real parameters satisfy $0\le u\le t$, $|b-b'|\le t-u$, $a'\in\{0,m\}$ and $mp\le rm+sa'$. Under the specified identification with the four strings centered at $b+t+m,b'+u+a',b'-u-a',b-t-m$, the weight at $v_0$ must give the prescribed four corrections. The first three strings satisfy `StringReversesBlock`.
+
+`realSegmentQuotientLowering` produces a central element $z$ taking value one at the paired normalized character indexed by $v_0$. For every left parabolic-covariant map $f$ from the enveloping algebra to the twisted tensor with zero $v_0$ coordinate throughout, $f(uz)=0$ for every $u$.
+
+The proof adapts `RealSegmentExtremalLowering` to a quotient. Negating the grading in the strict maximum estimate and using integrality identifies the kernel of the coordinate with the filtration step at height $h(v_0)+1$. In each higher layer `layerFactorProjectedCharacter` represents the projected character of a scalar-character factor by a weight weakly increasing in each block. Reversal gives the monotonicity on strings required by `realSegmentTranslationLayerExclusion`, so equality of characters would force height $h(v_0)$. `thetaParabolicCovariantLayer` now moves all covariant maps to the next step. Composing these translations up to one above the maximum height gives zero.

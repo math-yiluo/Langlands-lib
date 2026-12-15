@@ -1,0 +1,6 @@
+# Differential of the bottom quotient
+
+For the paired upper parabolic and block diagonal Levi projection, let $S,T$ be disjoint equal-size subsets. Suppose every grade in $S$ is strictly smaller than every grade outside $S$, and every grade in $T$ is strictly larger than every grade outside $T$. Then `realSegmentBottomScalar` gives a linear equivalence of the bottom layer with $\mathbb C$. In paired coordinates the action of a parabolic Lie element $X$ there is multiplication by
+$$m\left(\sum_{i\in S}X_{ii}-\sum_{i\in T}X_{ii}\right).$$
+
+By `realSegmentLowestCoefficient` the quotient has dimension one and the kernel of the quotient map is the kernel of evaluation at the constant index $(S,T)$. The image of the corresponding coordinate vector is therefore a basis. By `realSegmentTranslationLayer` the action on the quotient factors through the Levi projection. In the projected matrix a nonzero entry can only join equal grades. Membership in each subset is constant on these grades, so `realSegmentTranslationParabolicLine` computes the action on the coordinate vector for that matrix. Projection preserves diagonal entries. Intertwining with the quotient map now gives the asserted scalar on the basis and hence on every vector.

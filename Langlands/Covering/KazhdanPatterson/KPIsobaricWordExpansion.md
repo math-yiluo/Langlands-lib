@@ -1,0 +1,7 @@
+# Detecting isobaric parameters by positive weights
+
+`KPIsobaricWordExpansion V r F` expresses all values of a word trace $F$ as convergent sums with the same coefficients and parameters. On the support of the coefficients each standard Hecke scalar is bounded uniformly in the index, and each parameter agrees almost everywhere with some isobaric datum. Both singletons and products are allowed.
+
+`kpIsobaricWordExpansion_of_proper` starts from a proper expansion of the difference between a scalar multiple of the linear restricted word trace and $F$. Take the disjoint union of the linear cuspidal classes with the proper terms. Multiply the linear weights by the scalar and negate the proper weights. This gives the required sums and bounds, using `KPLinearRestrictedWord` and `KPIsobaricBlockProduct.isobaric` for the two supports.
+
+`kpDetectIsobaricParameter` compares an isobaric expansion with any other bounded expansion of the same trace. If one coefficient in the other expansion has positive real part and the real parts on its parameter fibre are all nonnegative, that parameter has isobaric data. Indeed, subtract the isobaric series from the other series and restrict to the nonzero coefficients. `BoundedWordMoments.fibre` and injectivity of `heckeLetters` give zero sum on the fibre. Taking real parts forces a negative term there, which must come from the subtracted series. This internal argument requires neither positivity away from the fibre nor a prescribed correspondence between the two index sets.

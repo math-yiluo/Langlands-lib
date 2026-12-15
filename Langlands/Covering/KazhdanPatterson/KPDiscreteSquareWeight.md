@@ -1,0 +1,5 @@
+# Trace weights of a positive square extended by zero
+
+Let $M$ be a closed subspace of a complex Hilbert space $H$, and let $T$ be bounded on $M$. The function `kpDiscreteSquareWeight` assigns to $X$ the discrete trace weight of $T^*T$ extended by zero to $H$, relative to a set $B$ of subspaces. As in `kpDiscreteTraceWeight` the weight vanishes unless $X$ is closed and belongs to $B$.
+
+For such an $X$, the diagonal at $x$ in a Hilbert basis of $X$ equals $\|T P_M x\|^2$ by the inner product identities for orthogonal projection and adjoint. Summing yields nonnegativity of the real part even with the totalized trace convention. If the extended square is trace class then its compression to $X$ is trace class, so the nonnegative diagonal is summable. A zero sum would force every term to vanish and, by density, force $T P_M$ to vanish on $X$. Thus a vector in $M\cap X$ with nonzero image under $T$ gives strictly positive real part. This argument applies to the labelled level tests without a multiplicity assumption.

@@ -1,0 +1,7 @@
+# Compact intertwiners with determinant twist
+
+`VoganThetaParabolic.IsTwistedIntertwiner` expresses the group equation from compact transfer, with the determinant scalar pulled outside the linear map. A nonzero such map is injective since its kernel is stable under the compact Levi and the source is irreducible there. Differentiating the group equation against each linear functional along real compact one-parameter subgroups gives the Lie algebra equation with the extra trace term. The real and imaginary compact coefficients extend it to all complex compact Levi directions.
+
+For a common Cartan, `shiftedCompactWeight` transports the sum of the original weight and that trace. The Lie algebra equation carries each joint eigenvector to a vector of the shifted weight.
+
+`isTransfer_of_positive_roots` gives a sufficient condition for `IsTransfer`. Assume each positive compact root vector lies in the nilradical or comes from the compact Levi, and the compact nilradical kills the image of a nonzero twisted intertwiner. A highest vector for the Levi type maps to a nonzero eigenvector. Positive root vectors from the compact Levi act there by scalars, since their preimages raise the original weight and hence kill the chosen vector. Their commutator with the regular element then kills its image. Positivity of the root forces the action itself to vanish, proving the highest weight assertion.

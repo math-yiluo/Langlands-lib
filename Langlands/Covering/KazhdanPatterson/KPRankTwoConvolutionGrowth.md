@@ -1,0 +1,7 @@
+# Convolution bounds and spectral growth
+
+`ConvolutionGrowth` concerns a family of continuous rationally invariant functions and a set $D$ in the adelic group. For every smooth adelic test supported in $D$ it requires joint measurability of the right convolutions on the spectral space times the norm-one group and a polynomial bound on their spectral $L^2$ norm. The exponent is common to all the tests, while the constant may depend on the test.
+
+`ConvolutionGrowth.spectralGrowth` deduces `SpectralGrowth` for the family convolved with any one of those tests. Left invariance of the kernel under an open finite subgroup gives right invariance of the outputs by the left-kernel integral formula. Intersecting with a compact open subgroup gives a common compact open level. The smooth convolution theorem supplies smooth rational functions, and `isNormOneCr_evaluate_of_level` restricts them to the norm-one group.
+
+For each norm-one differential, `exists_normOneDifferential_eq_envelopingRestriction` gives an ambient enveloping operator with the same norm after evaluation. The slice identity for the enveloping action and `adelicRightConvolutionEnveloping` replace this operator on the convolution by a single differentiated test independent of the spectral variable. Its support lies in the support of the original test. Applying the convolution hypothesis to that kernel supplies both measurability of the differential norm and the required estimate with the same exponent.

@@ -1,0 +1,7 @@
+# Compact transfer from a one-dimensional space of maps
+
+For a theta-stable parabolic $Q$, a compact Levi type $\mu$ and an ambient pair module $X$, `VoganThetaParabolic.compactBottom` is the complex vector space of linear maps from $\mu$ to $X$ intertwining the compact Levi action after twisting the source by `transferDeterminant`, whose images are killed by the compact part of the nilradical. This auxiliary space packages the two conditions used in `VoganCompactTransfer.isTransfer_of_intertwiner`.
+
+`VoganCompactTransfer.exists_transfer_of_compactBottom` assumes this space has dimension one. It produces an ambient compact type $\tau$ satisfying the transfer relation and occurring once in $X$. The same type occurs in every compact direct summand $Y$ of $X$ with a nonzero bottom map, where the splitting is given by compact group intertwiners between pair modules.
+
+Indeed, postcomposition by a compact intertwiner preserves the two conditions, using differentiation for the nilradical action. Project a nonzero value of a bottom map to an irreducible compact summand. This gives the desired transfer into $\tau$. Every nonzero intertwiner from $\tau$ to $X$ is injective, so composing with the projected map embeds the intertwiner space into the bottom space. The inclusion of the summand witnesses nonvanishing and hence multiplicity one. Finally a bottom map to $Y$ followed by inclusion is a scalar multiple of the bottom map through $\tau$. Projecting back shows the projection to $Y$ must be nonzero on that copy of $\tau$.

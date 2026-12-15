@@ -1,0 +1,5 @@
+# Separating coordinates for a locally finite operator
+
+`LocallyFiniteCoordinates` is an elementary interpolation criterion for use with the weights of a compact generator. Suppose the complex linear operator $H$ preserves a finite-dimensional subspace through every vector. Let the linear functionals $\varphi_i$ separate points and satisfy $\varphi_i H=\mu_i\varphi_i$ for pairwise distinct complex numbers $\mu_i$. If an $H$-stable subspace $U$ has nonzero projection to every coordinate, then $U$ is the entire space.
+
+For each vector, restrict the functionals to a finite-dimensional stable space containing it. Every nonzero restriction is an eigenvector of the dual map, so only finitely many coordinates can be nonzero by `Module.End.finite_hasEigenvalue`. For a chosen coordinate $i$, scale a vector in $U$ to attain the required entry and remove each other entry $j$ by applying $(H-\mu_j)/(\mu_i-\mu_j)$. Subtract the resulting vector and induct on a finite set containing the support. Separation gives the empty-support case. This argument needs no global finite dimension or choice of a weight basis.

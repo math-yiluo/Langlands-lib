@@ -1,0 +1,7 @@
+# Conjugated tensor factors and parity
+
+The pairwise terms of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets*, arXiv:2410.13504v3, Proposition 4.5.2, use $A\otimes{}^c B$. `QuadraticWeilLift.conjugateTensor` constructs this Arthur representative for a quadratic extension in the common-closure model. Precomposition by the action of the lift preserves semisimplicity and continuity on the Weil group. Its surjectivity leaves the Weil image unchanged, and the two algebraic factors are fixed. Conjugation commutes with interchanging the two special linear factors and with inflation of the diagonal restriction.
+
+The sign computations use Mok, *Endoscopic classification of representations of quasi-split unitary groups*, arXiv:1206.0882v5, §2.2, (2.2.4)–(2.2.6). The original form gives parity for the conjugate because the action fixes the lift square. It also gives parity for the Arthur inflation of the diagonal because this restriction preserves the square.
+
+`HasMatrixParity.tensor` proves that tensoring multiplies signs. The Kronecker product of the two invertible matrices satisfies both equations by multiplicativity, compatibility with transpose, and the rule for scalar multiplication in both factors. `HasParity.tensor` and `conjugateTensor_hasParity` take `ParityMatrixStatement` as a hypothesis to convert between forms and matrices in both directions.

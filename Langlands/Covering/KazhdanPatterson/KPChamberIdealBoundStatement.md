@@ -1,0 +1,5 @@
+# One bound for each cofinite central ideal in rank two
+
+`KPChamberIdealBoundStatement` asserts the existence of a single `TraceChamber` for a rank-two KP cover, with arbitrary twist. For any finite right invariant measure on the automorphic quotient and any cofinite ideal of the archimedean enveloping center, there is a continuous square-integrable real function $g\ge 1$ on that quotient. If $f$ is square-integrable, satisfies `TraceSmooth` for some degree and its smooth pullback is killed by the ideal, the selected constant term of $f$ is bounded in norm by $B_f g$ everywhere. Only the multiplicative constant can depend on $f$ once the measure and ideal have been chosen.
+
+The statement combines the rank-two singleton simple root calculation (`GeneralLinearStandardFamily.simpleRelativeRoots_eq`) with a compact factorization of chamber representatives. Removing that compact factor and using invariance under the lifted radical reduces the problem to a finite-dimensional span on the positive torus for a common central annihilator. This is the condition used in `KPChamberRadialSpanStatement`.

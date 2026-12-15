@@ -1,0 +1,7 @@
+# Proof of the archimedean test extension
+
+`kpArchimedeanTestExtension` uses the projection of the pure archimedean subgroup to the infinite general linear group. Transporting this projection to scheme points gives a local homeomorphism. The membership criterion `lift_mem_iff` identifies every lift of a purely infinite point with an element of this subgroup, with the specified projection. Thus `infiniteCoverPlot` gives one Lie group atlas together with local descent for all its smooth complex functions.
+
+Given the level and the Haar measures, `kpArchimedeanOpenProduct` supplies a smaller compact finite level whose product with the archimedean subgroup embeds openly by multiplication. `openProductTest` extends the test by zero, with the scalar required by the Haar measures. Its two invariances give the finite-level conditions. For every left translate, restriction to the archimedean subgroup is either zero or a real scalar times a left translate of the original test, according to membership in the image subgroup. Both restrictions are smooth. Applying local descent and expressing the subgroup neighborhood as the pullback of an ambient neighborhood gives precisely the smooth plot germs required for a cover test.
+
+Finally, right invariance of the integrand's vector factor under the original level makes it independent of the compact coordinate. The integral identity of `openProductTest` then applies with the chosen measures.

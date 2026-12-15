@@ -1,0 +1,9 @@
+# Finite stabilizer volume at nonzero levels
+
+`HasFrameStabilizerCover` specializes `LeftCosetSpace.HasDyadicCover` to the adelic stabilizer of the diagonal representative of a rational frame level, with rational subgroup given by the preimage of the diagonal group. The stabilizer is closed and the rational subgroup discrete. The dyadic mass estimate therefore gives `HasFiniteFrameStabilizerVolume` for any level admitting such a cover.
+
+`hasFiniteFrameStabilizerVolume_of_ne_zero` proves this finiteness at every nonzero level when the finite-dimensional rational simple algebra is a division algebra with involution of the second kind and the coefficient of the frame is a unit. This is a consequence of the adapted splitting, `IsAdaptedFrameSplitting.reduced_columns` and the compact bounds of `HermitianCompactFrame`.
+
+For the compact set of reduced columns, adjoin the fixed representative and project to the real and finite factors. Apply `IsFrameSplitting.compact_bound` in each factor, take the inverse of the resulting compact product and pull it back along the closed inclusion of the stabilizer. This places every group element whose inverse action bounds the two moving columns in a common compact set.
+
+At scale $2^n$ use a stabilizer element with trivial finite component acting on the two real splitting columns by $2^n$ and $2^{-n}$. Only scale one is needed outside the hyperbolic case. Each of the $2^n$ reduced pairs lifts to a rational stabilizer element by equality of Gram triples. Take the diagonal of its inverse as a left translate. These translates are distinct by their second moving columns. Inverse evaluation on the translated group element after removal of the scale acts successively by scaling, the lift and the original inverse evaluation. Real scaling commutes with both evaluations, so the reduced column bounds give exactly the required dyadic cover.

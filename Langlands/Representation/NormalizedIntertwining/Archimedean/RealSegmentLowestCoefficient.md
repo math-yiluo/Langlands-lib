@@ -1,0 +1,9 @@
+# The minimum-height quotient and its coinduced character
+
+Fix the paired real parabolic with grading $e$ and block diagonal Levi projection. Suppose $S,T$ are subsets of size $p$, with all members of $S$ strictly below its complement in grade and all members of $T$ strictly above its complement. For the translation tensor of multiplicity $m$, `realSegmentBottomLayer` is the height layer at the integer height of $v_0=(S,T)^m$.
+
+`realSegmentLowestCoefficient` proves that this layer has dimension one and admits a surjection of parabolic pair modules from the restricted tensor whose kernel is the kernel of evaluation at $v_0$. Indeed the strict maximum inequality applied to the negative grading gives strict minimality. Thus the coordinate description in `RealSegmentTranslationLayer` has one index, and the filtration space at the minimum is the whole tensor. Its quotient map intertwines by the definition of the quotient actions. `realSegmentLowestKernel` identifies the kernel.
+
+`realSegmentLowestCoinduction` computes the character for any coefficient admitting an injective Lie map into this layer twisted by a scalar Levi action $\alpha$. Assume the grades are constant precisely on the blocks and decrease in block order, and that $\alpha$ takes values $c$ on the corresponding projected diagonal units. Then any coinduction of this coefficient has the paired normalized character for `realSegmentTranslationParameter` evaluated at $v_0$ with those block values.
+
+As in `RealSegmentExtremalCoinduction`, the twisted Levi action on the line has scalar center by dimension. `layerFactorProjectedCharacter` identifies its projected character using the unique height index. The layer kills the nilradical, hence the injection transfers both the vanishing and the Levi character to the coefficient. The conclusion follows from `thetaParabolicCoinductionCharacter`.

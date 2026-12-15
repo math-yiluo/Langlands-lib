@@ -1,0 +1,7 @@
+# Pairwise gamma products on Arthur classes
+
+`Langlands.Endoscopy.Parameter.PairClasses` treats the expression on the right of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), Proposition 4.5.2, apart from the prefactor involving the rank. Its inputs are finite families of nonarchimedean GL Arthur classes with possibly different dimensions.
+
+`associatedArtinClass` uses the Artin norm in the associated parameter construction. `QuadraticWeilLift.conjugateAClass` acts by precomposition. A matrix intertwining the original representations also intertwines their precompositions. Applying the operation twice amounts to inner conjugation by the square of the lift, and translating the lift produces inner conjugation by the translating element. The corresponding representation matrices thus prove involutivity and independence of lift on classes.
+
+`classRatio` and `classExponent` use tensor product, diagonal inflation, interchange, associated parameters and the L-class functions on the quotients themselves. Their product `classProduct` and sum `classSum` recover the formulas on representatives by reduction. Choosing representatives in the proof therefore gives independence of order and lift, and also of additive character and measure for the product. Choosing tempered representatives yields continued value one and exponent zero. For representatives with common parity, `classProduct_order` gives the continued sign in terms of the exponent under the matrix comparison `ParityMatrixStatement`.

@@ -1,0 +1,9 @@
+# Component intertwiners of connected discrete series
+
+Let $H=G^\circ$, let $\mathfrak t$ be a compact Cartan, and assume the zero group of $H$ is all of $H$. Consider a discrete series $\sigma$ of $H$ with parameter transported from a form $\lambda$ on $\mathfrak t$. The condition `FixesCartanParameter` says that $\operatorname{Ad}(a)$ sends $\mathfrak t$ into itself and preserves $\lambda$. This is the stabilizer condition obtained by comparing the original and conjugated parameters in the connected discrete series classification.
+
+`intertwiner_eq_zero_of_fixesCartanParameter_mem` applies to any subgroup $U$ containing $H$ and every compact stabilizer of the parameter. Here compact means membership in the chosen maximal compact subgroup. For $g\notin U$, every bounded intertwiner from $\sigma$ to $h\mapsto\sigma(ghg^{-1})$ vanishes.
+
+* Choose a compact normalizer representative $k$ of the component of $g^{-1}$ using `exists_compactNormalizerRep`. A nonzero intertwiner gives a unitary equivalence by `exists_linearIsometryEquiv_of_nonzero_boundedIntertwiner`. Composing with the action of $k^{-1}g^{-1}\in H$ gives equivalence with the twist by $k^{-1}$.
+* `isDiscreteSeriesOfParameter_identityComponentConj` gives the transported parameter for that twist. The Haar measure can change under transport. `IsRegularCharacterFunction.of_isHaarMeasure` lets us compare regular characters for one common measure. Their equality on regular elements and `compactCartanFormulaOrbit` yield Weyl conjugacy.
+* The inverse of the resulting normalizer representative belongs to the maximal compact subgroup of $H$ by `mem_maximalCompact_of_compactCartan_normalizer`. Calling this inverse $n$, transport of the adjoint action back to the original Cartan shows that $nk$ fixes $\lambda$. Thus $nk\in U$ and $n\in H$ imply $k\in U$, forcing $g\in U$.

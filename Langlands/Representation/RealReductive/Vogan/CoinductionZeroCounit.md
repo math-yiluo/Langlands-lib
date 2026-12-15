@@ -1,0 +1,5 @@
+# A counit on degree-zero cohomological induction
+
+`CoinductionZeroCounit` concerns a pair of composable maps of Harish-Chandra pairs. Let $W$ be the already twisted coefficient, and let $X$ realize `IsCohomologicallyInducedFromTwist` in degree zero, in the same space universe as $W$. Then there is a linear map $X\to W$ making $X$ an ordinary right adjoint value for restriction along the composite. This internal form of the degree-zero calculation supplies a universal lifting property even when the cohomology is presented on a previously chosen space.
+
+`ModuleRep.counit_of_derived_zero` uses the first differential of the injective resolution and that of its termwise right adjoint. The augmentation identifies the input with the first kernel by exactness. The cohomology map identifies the other kernel with the output because the degree-zero boundaries vanish. Apply `coinductionKernels` to the square of counits and transport the resulting universal property across these two isomorphisms. Finally `coinductionZeroCounit` composes the counit so obtained with that of the first stage using `coinductionInStages`.

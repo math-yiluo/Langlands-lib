@@ -1,0 +1,10 @@
+# Common cutoff and truncation data in relative rank one
+
+`rankOneCutoffData` constructs `RankOneCutoffData` for the minimal standard parabolic when there is a unique simple root. It uses a closed matrix representation of positive size and the indicated smooth differential data. The two expansions share a maximal compact subgroup, Levi projections, the inducing measure and weight, and the relative spectral coordinate dual to the simple coroot.
+
+* `ScatteringBasis` provides a single countable inducing Hilbert basis and the absolutely convergent expansion of the continuous diagonal on compact cutoffs. The spectral measure has the factor $1/2$ from the two Weyl signs. The coefficient pair in `eisensteinPair` includes division by the square of the positive scale. Each left-finite convolution agrees throughout the imaginary axis with a family having a `StandardExpansion`.
+* `CompactPairings` applies to every pair of these standard expansions and every `CentreChart`. It gives the two Weyl sign enumerations and `CompactDiagonal` for the norm-one truncated pairing. The error is uniform on the nonzero points of each bounded parameter interval for the given pair. The formula includes the linear term, first partial derivatives and paired pole with its cancellation at zero.
+
+The proof takes the compact subgroup from `exists_truncationEstimate`. The Levi projections and the bijectivity of restriction for the minimal parabolic permit the use of `cutoffAtCoroot` and `cutoffScattering`. `extend_leviChart` preserves the chart from that basis at the source index. For an arbitrary central chart, its disintegration and the charts at every target now give the inputs of the truncation estimate. `corootPath_sub_mem` verifies the central frequency constraint, and `corootRay_positive` gives strict chamber positivity. Applying `TruncationEstimate.diagonal` finishes the construction.
+
+This does not identify characteristic cutoff integrals with Arthur truncated pairings or control the sum of the errors over an infinite basis.

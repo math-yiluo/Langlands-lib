@@ -1,0 +1,7 @@
+# The tempered case of the gamma product
+
+`Langlands.Endoscopy.Parameter.TemperedProduct` proves the gamma-factor step in the base case of the induction in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, [arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), Proposition 4.5.2. This is the nonarchimedean case. Identifying the scalar β in the tempered case requires the representation-theoretic comparison of Proposition 4.1.3 separately.
+
+For a parameter with trivial Arthur action, `diagonalA_eq_swap` identifies the Arthur inflation of the diagonal restriction with interchange of the two special linear groups. This immediately gives zero pairwise order difference between tempered summands. At an exceptional argument the two identical gamma representatives might both vanish, so cancellation needs an additional argument.
+
+`normalizedGamma_eventually_ne_zero` uses finite meromorphic order of both shifted L-functions and the unit-valued epsilon factor to obtain nonvanishing on a punctured neighborhood of each point. The intersection for all pairs is still a punctured neighborhood since there are finitely many summands. Hence the product defines a unit `pairGerm` in the ring of germs on punctured neighborhoods of zero, even for general summands. For tempered summands each ratio cancels on this neighborhood, so the product has the constant one as a holomorphic extension. No pairing hypothesis is used.

@@ -1,0 +1,7 @@
+# Simple quotient criterion for the positive first parameter
+
+`SingleTranslation.realPositiveSegmentCohomology` constructs the cohomological induction of the line in `RealPositiveSegmentInduction` in every degree, with its prescribed infinitesimal character. The character is obtained from the two entries of `positiveDiagonal k 0 d` by subtracting the ambient half sum. For this calculation only, replace the weight in `realSingleSegmentCohomology` by its negative and keep the exponent fixed. That theorem concerns the line differential for arbitrary character data. The original positive weight is used for the discrete series throughout.
+
+`RealPositiveSegmentHead k d δ` assumes that for an irreducible admissible rank-two block $\delta$ with unitary discrete parameter induced from $d$, every such cohomology module in degree `Q.degree` with the computed character is irreducible and receives a nonzero intertwiner from `descending k δ`. This source is the induction of the copies of $\delta$ at exponents $k/2,k/2-1,\ldots,-k/2$.
+
+`realPositiveSegmentInduction_of_head` constructs the cohomology module and applies this hypothesis. The simple quotient comparison `identify` from `RealSingleSegmentHead` identifies it with the given segment quotient via the head of the descending induction. Transport of cohomology across the resulting isomorphism gives the induction identification. `realPositiveSegmentHeadReduction` then applies `realPositiveSegmentReduction` to deduce the two point assertions. Irreducibility and the existence of the nonzero map remain hypotheses.

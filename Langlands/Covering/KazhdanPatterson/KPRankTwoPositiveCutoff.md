@@ -1,0 +1,7 @@
+# Positive expansions on compact cutoffs
+
+`PositiveCutoffIdentity` abstracts the expansion of a positive diagonal. A continuous complex density $d$ with nonnegative real part has the same integral on each compact subset of $Y$ as a countable spectral series of integrals. Each term $p_j(y,x)$ is measurable, is continuous in $y$ for fixed $x$, and has real part equal to its norm. The series is absolutely integrable on the product of each compact cutoff with the spectral space.
+
+`PositiveCutoffIdentity.pointwise` bounds the integral of $|p_j(y,x)|$ over counting measure times spectral measure by $\operatorname{Re}d(y)$ at **every** $y$. Taking real parts commutes with the integrals and the absolutely convergent sum. Tonelli's theorem thus gives the required integral comparison on each compact set.
+
+The auxiliary lemma `integral_le_of_compact_comparison` proves the pointwise implication. If the spectral integral exceeds the continuous bound at a point, choose two intermediate values in increasing order. Fatou's inequality and continuity in the spatial variable keep the integral above the larger value on a neighborhood, while continuity keeps the bound below the smaller one. A compact neighborhood inside it has positive finite measure, contradicting the comparison. This argument applies on a first countable locally compact Hausdorff space with a locally finite Borel measure positive on nonempty open sets.

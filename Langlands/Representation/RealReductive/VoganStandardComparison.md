@@ -1,0 +1,5 @@
+# Change of models and uniqueness of standard induction
+
+`IsCohomology.equiv` identifies the quotient of cycles by boundaries with any given realization of cohomology. The projection descends to a bijection because it is surjective and its kernel consists of the boundaries. Checking the actions on representatives proves that this equivalence intertwines them. Conversely, postcomposing the projection with an equivalence of pair modules gives a new realization of the same cohomology.
+
+Consequently one can replace the output of standard induction by an equivalent pair module, or choose the quotient realization in the universe of the input. The latter choice puts standard inductions of two equivalent Levi modules in a common universe when the inputs have the same carrier universe. An equivalence of the inputs exhibits the second input as a direct sum indexed by a singleton with the first as its unique summand. Applying `standard_directSum` gives a bijective intertwiner of the quotient realizations. Composing with the cohomology equivalences yields `IsStandardInduction.equivalent`, allowing the two original output universes to differ.

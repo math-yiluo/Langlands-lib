@@ -1,0 +1,7 @@
+# Conjugators at the Harris correspondence level
+
+`TripleConjugators U g T t` specializes the group-theoretic `HeckeOrbitRepresentative` to the ordinary away label $g$, away element of the triple $t$, and the twisted conjugacy problem defined by $T$ and $t.\delta$. This construction is derived from the two tests in `HarrisKottwitzTripleOrbitCount`.
+
+For an opposite label $u$ the ordinary label is $g=u_{\mathrm{unop}}^{-1}$. The projection `RegularTripleOrbitalData.orbitOf` is surjective onto `levelOrbits U u`. Its equality criterion is simultaneous translation by a single rational diagonal element, with equality of the two resulting coordinates modulo the inverse opposite of the Hecke source level and the extension level, respectively. This follows from `HeckeOrbitRepresentative.toLevelOrbits_eq_iff` and the computation of the inverse opposite level.
+
+`nonempty_tripleConjugators_iff` separates existence into meeting the away double coset and `HasHodgeTranslate`. Both properties transport along triple equivalence by composing conjugators. In `fixedPoint_tripleConjugators` the framed Frobenius of the fixed tuple lies in the away double coset and the primitive crystalline frame satisfies the position test. The characterization of the regular index then transports these properties to the chosen representative of that class. This establishes existence of conjugators for each such fixed point. It does not assert uniqueness of the resulting orbit.

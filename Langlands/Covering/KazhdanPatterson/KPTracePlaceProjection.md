@@ -1,0 +1,7 @@
+# Scalar power projection of summable trace products
+
+`KPTracePlace.ScalarProjectionStatement` restricts a normalized summable `Comparison` to a subset of the same indices on which every local covering central character takes the value $\omega_v(z)$ on the canonical lift of the scalar $z^n$. The restricted family still satisfies `Comparison`, including summability for every tuple of simultaneous matches.
+
+This is a product version of the character projection argument in `KPTraceScalarRestriction`. At a single place, `norm_scalar` identifies the prescribed scalar character with the restriction of a unitary central character supplied by square integrability. The lemma `shift` translates the linear test by the scalar $z$ and the covering test by the lift of $z^n$. Left invariance in the two central integrals multiplies both averages by the same scalar for each pair of compatible characters. Factoring that scalar out of the orbital integrals proves simultaneous matching. Translation multiplies each trace by the action of its central element.
+
+Include a complex multiplier with the tuple of test pairs. When translating at one place, multiply this extra coordinate by the inverse of the linear scalar value. The linear product is then unchanged and each covering product acquires the ratio of the two character values. These ratios have norm one. Apply `kpTraceCharacterProjection` for all choices of place and scalar, then take the extra coordinate equal to one. Summability passes to the subtype of indices where every ratio is one.

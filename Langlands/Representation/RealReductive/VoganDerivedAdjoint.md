@@ -1,0 +1,7 @@
+# Existence of derived coinduction
+
+For a cochain complex of modules of a Harish-Chandra pair, `ModuleCochainComplex.cohomologyModule` is the kernel of the differential modulo the preceding image, with zero boundaries in degree zero. The action preserves cycles because the differential intertwines both actions. It preserves boundaries by the same property of the preceding map. The quotient therefore carries both induced actions and satisfies `IsCohomology`.
+
+Given right adjoints term by term, lift each differential composed with the counit to a differential on the new terms. Successive lifts compose to zero by uniqueness applied to the zero map. This gives `exists_of_termwise`, and the word coefficient construction supplies the termwise right adjoints for a geometric pair map.
+
+For a geometric map $i:P\to Q$, `exists_derivedRightAdjointValue` takes an injective resolution, applies this construction, and forms its cohomology in the requested degree. The carrier universe is large enough for both pairs. For successive geometric maps $P\to Q\to S$, `exists_cohomologicallyInducedFromTwist` applies ordinary coinduction followed by this derived construction. Here the common module universe needs to contain the groups and Lie algebras of $Q$ and $S$. These existence results allow a given twisted input to be used in cohomological induction without assuming any concentration or nonvanishing of the resulting cohomology.

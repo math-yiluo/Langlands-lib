@@ -1,0 +1,7 @@
+# Smooth slices of a linear adelic tensor
+
+`kpTraceLinearArchSmooth` requires each infinite factor, pulled back to the group of infinite adelic matrices by evaluation at its place, to belong to `ArchimedeanGL.smoothFunctions`.
+
+`kpTraceLinearArchSmooth.slices` fixes a finite adele and proves plot smoothness of the resulting infinite slice in group scheme coordinates. The tensor factors equal one on the prescribed levels cofinitely, so the values at each restricted product point have finite multiplicative support. `KPRankTwoGaussExpansion.finprod_sum_type` separates the product over finite places from that over infinite places. Evaluation of the two embeddings of adelic factors shows that the finite part is constant on the slice and the infinite part is a finite product of the given smooth functions. Closure under products and scalar multiples gives smoothness in matrix coordinates. `isPlotSmooth_iff_mem_smoothFunctions` transports it to the group scheme.
+
+`kpTraceLinearArchSmooth.test` derives `IsAdelicTestFunction` for the pullback of a continuous compactly supported linear tensor. It assumes compact support of all local factors, local constancy at finite places, and equality with the level indicators cofinitely. The indicator condition implies the normalization used for slices. The two invariances come from `kpTrace_linearTensor_level`, and the adelic homeomorphism preserves continuity and compact support.

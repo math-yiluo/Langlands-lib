@@ -1,0 +1,7 @@
+# The initial unweighted coefficient
+
+`DatumGramContour.initialPlaneCoefficient` pulls `initialLeviAverage` back to the Euclidean centre of the singleton interval chart. This retains the chart scale and the compact average of the Levi pairing. The profile transforms are separate. The factorization `initialPlaneKernel_weighted` is `initialPlaneKernel_eq` expressed with `weightedPlaneKernel`.
+
+For a cuspidal datum section whose factors are trivial on the split centres, `exists_initialPlaneCoefficient_bounds` supplies one threshold for all Weyl representatives. On each real plane satisfying that threshold each coefficient is continuous and bounded on the full imaginary space. The bound may depend on the real plane and representative. Indeed, `exists_leviFactor_bounds` gives joint continuity and a uniform bound in the compact variable and imaginary parameter. Integrating against a probability measure preserves the bound before scaling. Dominated convergence gives continuity after the linear changes of variables. The resulting polynomial bound has degree zero.
+
+`HasHigherDatumContourExpansion.of_weightedEntries` reduces the higher contour expansion to moving the sum of weighted entries on some arbitrarily regular singleton plane into the interval Gram span. The proof increases the threshold in `of_initialPlanes` to include the bound just proved and substitutes the factorization. This supplies the initial bounds only. Continuation through the intervening strips and the deformation of the sum are separate hypotheses of the reduction.

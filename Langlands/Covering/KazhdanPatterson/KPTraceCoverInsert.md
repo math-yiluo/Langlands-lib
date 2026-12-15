@@ -1,0 +1,7 @@
+# Trace of a covering tensor with spherical insertions
+
+`kpTraceCoverInsert` applies a list of Hecke letters to a family of local factors. Each letter selects a place, a generator of the specified corner, and a Boolean flag for taking the involution. `kpTraceWordTest` gives the corresponding test function. `kpTraceInsertWordAt` performs the local convolutions in the order corresponding to the operator product, allowing repeated places.
+
+`kpTraceCoverInsert.trace` starts with an operator satisfying `kpTraceTensorOperator` for the split and cutoff integral of the original covering tensor. It identifies the operator trace for the modified test on the compatible quotient with the trace of `kpDiscreteWordOperator` composed with that original operator. The hypotheses include a nonzero finite invariant measure on the automorphic quotient, `kpTraceTensorFactors`, and continuous embeddings of the letter groups that factor through the indicated local embeddings.
+
+The proof uses `kpTraceTensorFactors.restrictedCover` for continuity and compact support before averaging. The composite operator has the integral formula for the modified tensor by `kpHeckeProduct.integral` applied to the alphabet of triples, and is trace class by the ideal property. The auxiliary `cover_integral_trace` transports a trace class integral through the isometry of `exists_kpSplitCentreQuotient_intertwiner`. Commuting the inverse isometry with integration and using the translation identity gives the quotient integral. Conjugation by the isometry preserves the trace.

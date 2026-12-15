@@ -1,0 +1,7 @@
+# Absolute integrability of truncated spectral products
+
+`UniformSquareMass` requires joint measurability of a complex family and a uniform bound on its spectral $L^2$ norm over a base space. The spectral space consists of a countable label with counting measure and a parameter with measure $\sigma$.
+
+For two such families, `UniformSquareMass.series` proves absolute integrability of their product with conjugation of the second factor and division by a fixed scalar, provided the base has finite measure and $\sigma$ is sigma-finite. At each base point, Cauchy–Schwarz in `lintegral_density_le_squareMass` bounds the spectral integral by the product of the two bounds times the norm of the inverse scalar. Tonelli's theorem writes this integral as a sum of parameter integrals. Interchanging the sum and the base integral gives a finite total, hence integrability for every label.
+
+`SpectralGrowth.truncated_series` applies this argument to the norm-one rational quotient with its finite Haar quotient measure. When there is a single simple root and it is positive on the direction $Y$, every sufficiently large $R$ makes $R Y$ regular enough for both applications of `SpectralGrowth.truncated`. Thus the products in `truncatedProduct`, divided by any fixed scalar, satisfy `SeriesIntegrable` for all such $R$. This conclusion assumes spectral growth for the two untruncated families. The bounds can depend on $R$.

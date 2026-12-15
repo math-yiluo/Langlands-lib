@@ -1,0 +1,7 @@
+# Products of matching factors on the pure archimedean cover
+
+`kpArchTensor D χ u` evaluates the character $χ$ on the single adelic coefficient, then multiplies by the product of $u_v$ evaluated at the sections of the infinite matrix coordinates. The formula has character $χ$ under multiplication by the adelic coefficient group. If the local factors each transform by $χ$, its pullback along `kpArchAssembly` is exactly the product of the factors, since each lift is its coefficient times the section of its matrix and the adelic coefficient is the product of these coefficients.
+
+The descent argument uses `isOpenQuotientMap_kpArchAssembly`. Continuity follows from that of the product on the local covers and does not require continuity of the coordinate sections. The support lies in the image under assembly of the product of the closed supports. This image is compact for compactly supported local tests, and the pure subgroup is Hausdorff for finite coefficients under the local homeomorphism and lifted level hypotheses.
+
+For even covering degree and rank two, `exists_matchingArchTensor` chooses the local lifts of a family of spherical tests by `exists_matchingTest`. Taking $χ$ to be the inverse coefficient character produces a continuous compactly supported tensor whose local factors simultaneously match all regular powers. This tensor is integrable for every Borel Haar measure on the pure subgroup.
