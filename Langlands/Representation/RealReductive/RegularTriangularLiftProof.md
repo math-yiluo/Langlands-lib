@@ -1,0 +1,5 @@
+# Constructing the triangular lift
+
+`regularTriangularLift` applies `regularFlagLift` with the grading and dagger compatibility of the root frame. Exponentiate the compact set of possible base logarithms in the unit group. Its union with the translates by the finite representatives is compact and contains both required base values.
+
+Compose the local logarithm $U$ with the product coordinates $\gamma$ and take $N=\exp(U\circ\gamma)$, $K=kN$ and $T=K^{-1}\operatorname{Ad}(\gamma)K$. The smoothness assertions follow from `productExponentialTangent` and the ordinary algebra exponential at both signs of the logarithm. The local flag identity expresses $T$ as an upper conjugate of a moving Cartan action. `cartanTriangularity` gives the filtration claims and identifies its graded action, which at zero comes from the specified element. Finally the logarithm is locally an inner derivation of strictly negative weight support. Its exponential fixes the center and preserves the bracket, and `positiveAdjointExp` applied to the reversed grading proves unitriangularity.

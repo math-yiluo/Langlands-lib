@@ -1,0 +1,7 @@
+# A singleton pole on the joined plane
+
+`joinedHeightIntervalChart` prepends interval $t$ to interval $j=t.\mathrm{succAbove}(h)$ and deletes the separate index $t$. It uses the rank of $j$ for the merged interval and transports the original block ordering by `intervalJoinSlotEquiv`.
+
+`poleEntry_eq_joinedPlaneEntry` applies when $m_t=1$, $d_t=d_j$ and the difference of coordinates $t,j$ increases along the unit line direction. It identifies the pole entry, for any coefficient $K$ and permutation, with the plane entry of the shorter chart. The new real base is `intervalCentreJoinBase` at the crossing and the coefficient is $K$ pulled back by `intervalCentreJoinIsometry` followed by inclusion of the crossing plane into the old space.
+
+For the proof, `singletonCrossingProjection_unitLine` reconstructs a point of the crossing plane from its transverse coordinate by `unitLineCoordinates_symm_snd_eq_singletonPole_im`. Change variables by the join isometry, which preserves Euclidean volume. At the reconstructed point `intervalCentreLine_singletonPole_join` gives the concatenation and the unchanged centres. Applying `intervalJoinSlotEquiv_array` identifies the full parameter arrays in the given block order, so both translation factors agree. This identity concerns the integral on the crossing plane. The scalar residue weight in `HeightIntervalChart.wallEntry_shift` remains outside that integral.

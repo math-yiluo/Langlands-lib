@@ -1,0 +1,7 @@
+# Factoring the initial plane coefficient
+
+`DatumGramContour.targetMatrix` gives the conjugate of the original target parameter as a complex-linear function of the singleton tuple. The permutation from `exists_permutation` expresses the Weyl transform in block coordinates. Since the permutation preserves ranks, the transformed tuple is still centred. The formula `pairing_datumBlockParameter_centred` then expresses the coroot pairings using a real matrix. Reindexing its rows into the original order and including the minus sign gives `targetMatrix_parameter`.
+
+`laplaceWeight` is the product of the source transform and the transform of the conjugated target profile, evaluated using `sourceMatrix` and `targetMatrix` respectively. Conjugation passes through the integral and conjugates both the exponential parameter and the profile. For smooth compactly supported input the Mellin profiles and the conjugate target profile are smooth and compactly supported. The two matrix maps and both Laplace transforms are entire, proving `differentiable_laplaceWeight`.
+
+`initialKernel_eq` isolates the weight in the original conjugated kernel by applying the two matrix identities. It is independent of the compact variable. Factoring it out of the integral gives `averagedKernel_eq`, with `initialLeviAverage` containing the positive scale and the unweighted Levi pairing. Changing to Euclidean singleton coordinates gives `initialPlaneKernel_eq`. These identities impose no continuation assumption on the Levi pairing.

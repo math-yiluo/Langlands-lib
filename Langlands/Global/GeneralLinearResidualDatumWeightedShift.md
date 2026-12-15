@@ -1,0 +1,9 @@
+# Moving the weighted Gram pairing across singleton poles
+
+`DatumGramContour.weightedEntry` is the plane pairing with the two original profile transforms included in the kernel. `poleWeight` evaluates the same product of transforms at the line pole corresponding to an imaginary point on the residue plane. These definitions combine the plane coefficients of `GeneralLinearResidualDatumWeightedPlane` with the line geometry of `GeneralLinearResidualIntervalWeylShift`.
+
+`weightedEntry_shift` moves the real coordinate from $r$ down to $l$ along a unit direction with a common positive crossing slope. It assumes a matching rank chart, a smooth compactly supported height test, and the singleton shift hypotheses. The listed equal-rank crossings are strictly interior, with the associated centres distinct and less than half a unit apart. The numerator after clearing the listed linear factors must be jointly measurable, holomorphic on almost every transverse slice on the closed strip, and polynomially bounded in the full imaginary variable.
+
+Multiplication by the profile transforms gives the decay for `wallEntry_shift` by `laplaceWeight_mul_strip`. The line and plane parameters coincide on both walls. At each pole the profile weight factors out of the quotient by the remaining linear factors. Thus the right pairing equals the left pairing plus the sum of the weighted pole pairings, each multiplied by $2\pi\sqrt{m_t m_h/(m_t+m_h)}$.
+
+`weightedPole_eq_joined` expresses each such pole pairing as a weighted entry with one fewer interval. It applies `poleEntry_eq_joinedPlaneEntry` and checks the profile arguments slot by slot using `intervalCentreLine_singletonPole_join`. Only the unweighted coefficient needs to be pulled back along the join isometry. These identities do not determine the poles or establish the analytic hypotheses for the intertwining operators.

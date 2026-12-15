@@ -1,0 +1,7 @@
+# Isolating a linear class from central traces
+
+Fix a finite set of finite places and use words in the standard letters and their adjoints outside this set. `HasKPSectorWordTraces` asks for each linear word sum to equal a common scalar times the trace of an ambient central product. At a finite set containing all letters, the local factors are the specified tests for the local subwords. Elsewhere they are unchanged. This condition is an input to the spectral argument. It does not assert a geometric matching theorem.
+
+Under the sector expansion and compatibility hypotheses, `HasKPSectorWordTraces.comparison` assumes a trace-class reference operator and an `IsKPTameWordSystem` at each outside place. It gives `kpTraceWordComparison` with the original diagonal weights scaled by the common scalar. For a nonzero scaled weight, apply the replacement property to the empty word to get local data and left invariance. `HasKPSectorWeights.liftedSupport` then puts the summand in the range of the uniform letter bound. For each word, `RealizesCut.wordMoment` gives the covering sum, which is multiplied by the common scalar.
+
+`HasKPSectorWordTraces.fiber` applies `kpTraceWordComparison.fiber` to compute the sum of these scaled weights on the summands with the outside Satake characters of a specified linear class. The sum equals its linear coefficient. No assertion of nonvanishing is needed for this identity.

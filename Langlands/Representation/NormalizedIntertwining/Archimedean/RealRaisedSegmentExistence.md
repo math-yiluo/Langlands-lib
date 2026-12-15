@@ -1,0 +1,7 @@
+# Raising a centered segment of a real discrete series
+
+In `SingleTranslation`, `RealRaisedSegmentExistence k m d` concerns a unitary rank-two discrete series datum induced from the complex character $d$ of positive integral weight. It gives an irreducible admissible real block of rank two and a centered segment quotient of length $k+1$ for the discrete series parameter increased by $m$. The integer $m$ can be any natural number, including zero.
+
+This is the existence step for the parameter change of Mœglin–Waldspurger, Lemma I.7, pp. 629–631. The definition `raisedData` uses `characterOfParams` to keep the exponent and add $2m$ to the weight. This preserves the unitary discrete condition and raises half the weight by $m$. In the two entries of `segmentDiagonal` these changes agree with the explicit translation by $-m$ and $m$.
+
+The proof `realRaisedSegmentExistence` uses `realTemperedStandardIrreducible` for the singleton parameter list. `realStandardAdmissible` and `exists_realBlock_of_irreducible` realize the module in a block of functions. The coefficient intertwiner is nonzero by surjectivity and transports the standard identity intertwiner to give the Langlands parameter. `realSegmentQuotientExistence` supplies the centered quotient, with the size transported along $(k+1)\cdot 2=(k+1)+(k+1)$. This argument makes no identification of the quotient with a cohomologically induced module.

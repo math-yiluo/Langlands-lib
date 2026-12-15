@@ -1,0 +1,7 @@
+# Split finiteness of standard constant terms from the enveloping center
+
+`CoverStandardRadicalLifts.HasFiniteSplitConstantTerm` means that the span of the lifted positive split translates of the indicated standard constant term is finite dimensional.
+
+`CoverStandardRadicalLifts.finite_splitTranslateSpan_of_centerFinite` applies to a smooth function on a finite central cover which is left invariant under the image of the rational homomorphism and finite under the adelic enveloping center. For each standard parabolic, the constant term defined by the chosen radical lifts has finite-dimensional span under left translation by lifts of the positive split component.
+
+The proof specializes the center argument of `CentralCoverConstantTermSplitFiniteness` and the subgroup restriction in `CentralCoverParabolicSplitExponents`. Rational invariance on the represented radical follows from compatibility of its lift with the rational homomorphism. The rational radical quotient is compact. Thus `coverConstantTerm_leviCenterAnnihilation` gives a smooth constant term annihilated by a finite-codimensional ideal of the Levi enveloping center. Applying `coverPositiveLeviTranslations` gives finite-dimensionality for the preimage of the positive torus points centralizing the Levi. The represented constant term agrees with the standard one. Each lifted positive split element projects into this torus and commutes with Levi lifts, giving the required inclusion of translation spans.

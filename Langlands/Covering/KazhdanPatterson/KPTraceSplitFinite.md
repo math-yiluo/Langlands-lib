@@ -1,0 +1,9 @@
+# Logarithmic decay from split finiteness on the KP quotient
+
+For a function on the KP automorphic quotient, `KPTraceCoverData.TraceSplitFinite` asks that for each standard parabolic family there are radical lifts such that each maximal constant term of the pullback spans a finite-dimensional space under left translation by the preimage of the corresponding positive split component.
+
+`traceSiegelDecay_of_splitFinite` derives `TraceSiegelDecay` for such a function when it represents a genuine square-integrable vector for a nonzero finite right-invariant quotient measure and satisfies `TraceSmooth` for some degree. Thus smoothness and a common polynomial growth degree for the derivatives are required. For every norm-one Siegel set with compact right enlargement and every natural $d$, the absolute value times the $d$-th power of adelic logarithmic height is bounded by a constant times the square root of the Siegel modulus.
+
+This is an application of `KPTraceChamberBound`. Given a Siegel setup, form its standard family and choose fundamental rays with simple-root log step at least two. Each ray lifts inside the corresponding split preimage, so the span of the translates by nonnegative powers is finite-dimensional. Rational invariance of the pullback supplies continuity of the constant terms. `chamberPoints_error` bounds the difference from the constant term in a largest direction. The properness of the projection allows `siegel_bound_of_chamberSum` to supply the estimates on bounded parts of the chamber and transfer the resulting bounds to the Siegel set.
+
+`traceLevelSmoothing_of_splitFinite` applies this criterion to every smooth representative of a fixed discrete label. The identity on the label extended by zero recovers each of its vectors, hence the range theorem for the extension supplies genuineness. The implication from logarithmic decay to smoothing is `traceLevelSmoothing_of_siegelDecay`.

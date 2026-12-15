@@ -1,0 +1,7 @@
+# Quadratic norms at the distinguished prime
+
+`rationalOrder p x` is the negative logarithm of the multiplicative valuation of a nonzero rational number in the completion at the rational prime $p$. For an imaginary quadratic field $L$ unramified there, `isRationalTensorNorm_padic_iff` says that $x$ is a norm from $\mathbb Q_p\otimes_{\mathbb Q} L$ precisely when Frobenius fixes the chosen embedding of $L$ or this order is even.
+
+This derives a local form of the tensor norm test used for polarization changes. The comparison `completedTensorComparison` identifies the tensor algebra with the product of completions. At a place of ramification index one the norm raises the valuation to the local degree. Indeed, divide by a scalar of equal valuation and apply integrality of the norm to the quotient and its inverse. Conversely, for a prescribed order divisible by the local degree, a scalar accounts for that order. The remaining unit is a norm by `FiniteExtension.exists_localNorm_eq_of_ramificationIdx_eq_one`. Setting the other components to one gives a preimage for the tensor norm.
+
+By `inertiaDegree_harrisPlace_quadratic` the selected place has degree one if its conjugate is distinct. Frobenius preserves the place, hence fixes the embedding in that case. Otherwise there is just one place of degree two, and the residue degree divisibility of Frobenius periods prevents a fixed embedding. The norm valuation calculation then gives the converse parity condition.

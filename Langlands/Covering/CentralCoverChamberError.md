@@ -1,0 +1,7 @@
+# Uniform error from a maximal constant term on a lifted chamber
+
+`HasBoundedChamberError` expresses the existence of one nonnegative bound for all lifted chamber points with right factor in a specified set and all maximizing roots.
+
+`CoverStandardRadicalLifts.chamberPoints_error` specializes `chamberRemainder_decay` to a positive torus times an arbitrary compact right factor. For a smooth rationally left-invariant function on a finite central cover, assume that all enveloping algebra derivatives have polynomial growth of a common nonnegative degree. At a lifted chamber point choose any simple root whose logarithmic coordinate is largest. The difference of the function and its constant term along the maximal parabolic omitting this root is bounded uniformly in the point and the choice of root, for each fixed compact right factor.
+
+The proof uses the full standard index and the singleton identity as the left factor. The restricted simple roots already span the rational character space of the Siegel torus, and there are no omitted coordinates to control for the full index. Given a lift of the torus element, removing it from the original point gives a member of the compact preimage of the right factor by properness. The torus has trivial finite component, so the finite projection stays in the compact image of the right factor. Nonnegativity ensures that the selected coordinate also dominates the zero option in the remainder theorem. Taking degree zero in that theorem gives the bound.

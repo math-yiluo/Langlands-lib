@@ -1,0 +1,7 @@
+# Recognition of a tame target at fixed centre
+
+At a tame finite place, `KPTraceCoverData.HasTameTarget` means that the ordinary cuspidal component has a covered character lift with the prescribed central character, a one-dimensional fixed space for the normalized splitting, and the given standard parameter. This packages the local input to the comparison. Existence of such a target is a hypothesis.
+
+`globalLift_iff_tameTarget` tests the local lift condition on a genuine discrete summand in that central sector with lifted support. Given a uniformizer satisfying the standard generation condition and a target as above, the lift condition is equivalent to equality of the summand's tame parameter and the given parameter.
+
+The proof first rewrites the lift condition as isotypy for the chosen target using `globalLift_iff_target_isotypic`. Lifted support supplies a spherical local model. The auxiliary lemma `tameFixed_of_line` embeds a nonzero vector on its fixed line through a nonzero intertwiner, which is injective by irreducibility. Thus `kpLocalSphericalParameter_eq` computes the ambient parameter from any such model. For the converse direction apply `equiv_of_kpCoverStandardParameter_fixedCentre` to the local model and the target. They have the same central character by the scalar action on the summand and the target hypothesis. Transport isotypy across the resulting equivalence. This argument uses the prescribed full centre and requires no coprimality condition on the centre degree.

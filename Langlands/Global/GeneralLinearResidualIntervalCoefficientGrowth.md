@@ -1,0 +1,7 @@
+# Polynomial control on walls and residue planes
+
+`IsPolynomiallyBoundedCoefficient` requires a measurable complex function bounded in norm by $M(1+\|y\|)^N$ with $M\geq0$ and $N$ natural. It is preserved by measurable norm-preserving changes of variables. The definition records the unweighted hypotheses useful for the plane estimate in `GeneralLinearResidualDatumWeightedPlane`.
+
+Suppose the cleared numerator is jointly measurable and satisfies `HasIntervalCentreStripGrowth`. On a vertical wall in the strip that avoids the listed real pole coordinates, `polynomial_wallCoefficient` proves the same type of bound after division by the singleton factors. By `singletonLineFactor_eq_mul_sub` each factor has norm at least the positive slope times the distance between the wall coordinate and the real part of its pole. The latter is independent of the transverse point. Taking the product gives a uniform positive lower bound, and the line coordinates recover the full imaginary variable.
+
+For `polynomial_planeResidue`, remove the crossed factor and use the preceding result on the wall through the pole. Distinct centres less than half a unit apart give distinct real pole coordinates via `singletonLinePole_injOn_of_close` at transverse zero. On the imaginary crossing plane, `unitLineCoordinates_symm_snd_eq_singletonPole_im` identifies the height with the imaginary part of the pole. Consequently the residue coefficient is exactly the restriction of this wall quotient and inherits its bound. No slice holomorphy is needed for either estimate.
