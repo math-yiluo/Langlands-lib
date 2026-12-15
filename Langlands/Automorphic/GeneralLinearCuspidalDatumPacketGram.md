@@ -202,3 +202,7 @@ The formulation on the norm-one rational quotient, with compact smooth profiles 
 height vector, the Mellin coordinates `ΦI`, `ΦJ` and the Levi-matching Weyl index, belongs to the
 Library. As stated above, the module does not compare the norm-one measure with the measure of
 `L²([GL_n])`.
+
+## Normalization of the target chart
+
+`exists_integral_cuspidalDatumPacketGram_coroot` also identifies the coordinates of `eJ u` on the enumerated relative simple coroots with `u`. The proof uses `exists_integral_compactHeightWavePacketGram_coroot` and keeps this identity when passing to projected heights via `exists_cuspidalDatumCoordinates`. Forgetting the identity gives `exists_integral_cuspidalDatumPacketGram`.

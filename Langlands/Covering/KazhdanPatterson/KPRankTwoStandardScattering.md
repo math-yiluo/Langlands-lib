@@ -1,0 +1,7 @@
+# Standard scattering of an induced convolution
+
+`HasStandardScattering` packages the finite sections used on both sides of an intertwining operator. Start with the expansion of the induced convolution in sections $u_i$ with coefficients $b_i(\lambda)$. For each standard target and each Weyl parameter from the source to that target, the same coefficients weight the intertwining operators on $u_i$. The resulting sum has a finite expansion in target sections, with coefficients meromorphic on one set containing the imaginary parameters. The expansion identities for the Eisenstein series and for the intertwining integrals hold in sufficiently regular regions. The regularity threshold for an intertwining integral may depend on the target and the Weyl parameter.
+
+`familyIndex` expresses an Arthur standard index in the standard parabolic family. In `standardThreshold`, the torus map used by truncation is the composite through the Levi by uniqueness of factorization through the parabolic. Thus the restrictions of characters agree, and `exists_isRegularParameter_of_coroot_lt` transfers a convergence threshold to the coroot inequalities used in truncation.
+
+`standardScattering` applies this transfer to `IsConvolvedFamily` from `KPRankTwoEisensteinFiniteSpan`. It uses `exists_allStandardWeightedIntertwiningExpansions` with a singleton family and `intertwiningSquareIntegrableExpansion` to produce the simultaneous expansions. The injectivity and surjectivity conditions concern the induced maps on parameters, so the enumerations count each such map exactly once.

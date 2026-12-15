@@ -1,0 +1,9 @@
+# Measurable class functions on contracting cosets
+
+Let $G$ be a second countable locally compact Hausdorff nonarchimedean group with its Borel measurable structure. Write `law` for the pushforward of probability Haar measure on a compact subgroup by a complex-valued function.
+
+Assume the hypotheses of `ContractingAverageStatement` on the compact open subgroup $K$, the closed Levi subgroup $M$, the two radical subgroups and the central Levi element $g$. The theorem `contractingMeasure` proves `ContractingMeasureStatement`. For a measurable complex function $f$ invariant under conjugation by $K$, the values of $x\mapsto f(xg)$ on $K$ and on $K\cap M$ have the same law. Consequently their Bochner integrals agree, using the convention of zero for a nonintegrable function. The equality of laws also allows integrability to be tested on either subgroup.
+
+This internal extension of `avg_eq_levi` uses the following argument, formalized in `law_eq_of_tests`. Suppose two compact subgroups $K,H$ give equal averages on their right translates by $g$ for every locally constant function invariant under conjugation by $K$. Conjugate each translated measure by an independent probability Haar element of $K$. These new measures agree against **all** locally constant functions. Indeed the conjugation average of such a test is locally constant by compactness of $K$, and invariant by right invariance of Haar measure. Fubini applies on the compact products.
+
+To see that the measures agree, put a compact set $C$ contained in an open set $U$ inside a clopen set $CL\subseteq U$ for an open subgroup $L$. This follows from the tube lemma at $C\times\{1\}$. The indicator of $CL$ is locally constant. Regularity now gives equality first on open sets and then on Borel sets. Pushing forward by $f$ removes the extra conjugation by invariance, proving equality of the original laws. Apply this to $H=K\cap M$.

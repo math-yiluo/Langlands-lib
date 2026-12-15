@@ -1,0 +1,7 @@
+# Regular-cell exponents under change of local field model
+
+Let $e:F\to E$ be a bicontinuous field isomorphism between nonarchimedean local fields. `kpCellMap` applies the isomorphism to each coordinate of a diagonal tuple. For a uniformizer of additive order one, `kpCellExponents_transport` identifies the entire regular-cell exponent multiset of an admissible representation over $E$ with that of any equivalent realization of its pullback over $F$. The uniformizer over $E$ is the image of the one over $F$.
+
+The argument compares the distribution characters on the regular cells. The subgroup with diagonal reduction is a product of integral diagonals and the principal subgroup of level one. The field isomorphism preserves diagonal units and the valuation inequalities for the differences from the identity in a matrix and its inverse. Applying this argument in both directions gives `kpCellLevel_map_iff`. Transport of the double coset follows by surjectivity and injectivity of the matrix group isomorphism. Its Weyl factor is unchanged by `kpWeylDiscriminantFactor_ringEquiv`, giving `kpRegularCellTest_map`.
+
+Push Haar measure forward along the matrix group isomorphism. The level has the same positive finite mass in both models. `BaseChange.distribution_comp_equiv` and invariance of the character under representation equivalence identify the two traces. Expanding by `kpRegularCell_expansion` and cancelling the level mass gives equality of character sums on all strict weights. `kpCellCharacterSum_injective` recovers the multisets with multiplicities.

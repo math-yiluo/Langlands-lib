@@ -1,0 +1,9 @@
+# Power transfer on normalized triangular slices
+
+For $g\in\mathrm{GL}_2(\mathbb k)$ put $s=\log\sqrt{|\det g|}$, where absolute value denotes ordinary norm, and let $t$ be `distanceParam`, obtained by applying `gapInv` to the excess of $e^{-s}g$. Write $D(t)=2\cosh t-2$. The representative `radialRep c g` is $e^{cs}$ times the shear with parameter $\sqrt{D(ct)}$. For $c\ge0$ it has coordinates $cs,ct$, so two such rescalings compose by multiplication. `radialRep_one` recovers $g$ up to unitary factors by `exists_shear_pair`.
+
+For $n>0$, `radialTransfer` evaluates $f$ on the representative for $c=1/n$ and divides by `powerJac n` at $t/n$. This defines a continuous function for continuous $f$. If $f$ has compact support, the new support is contained in the compact set obtained by applying `radialRep n` to the original closed support and multiplying on both sides by the unitary group. The central value at $e^{ns}I$ is $n^{-2} f(e^s I)$, by the value of the Jacobian at zero.
+
+The slice `triangle a b z` has diagonal $a,b$ and upper entry $\sqrt{|a||b|}\,z$. Its projected excess is $D(\log(|a|/|b|))+\|z\|^2$. Suppose $f$ is invariant by left and right unitary multiplication. Its values depend only on the central scale and projected excess by `eq_profile`. Passing from $a,b$ to $a^n,b^n$ multiplies both the log scale and the log ratio by $n$. Thus `integral_powerDensity` proves `integral_triangle_radialTransfer` in real dimension two. With $Tf$ the transferred function and any additive Haar measure,
+$$\int Tf(\operatorname{triangle}(a^n,b^n,z))\,d\nu(z)=\int f(\operatorname{triangle}(a,b,z))\,d\nu(z).$$
+For continuous compactly supported functions both integrals converge by `integrable_triangle`, since the slice parameter can be recovered continuously from the upper entry. This computes the normalized triangular integral. The result does not identify a quotient measure on a conjugacy class or address the real metaplectic cover.

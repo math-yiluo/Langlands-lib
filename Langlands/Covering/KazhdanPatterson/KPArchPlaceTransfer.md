@@ -1,0 +1,9 @@
+# Power transfer in a single infinite factor
+
+`putMatrix` and `getMatrix` are insertion and evaluation in an archimedean place chart. `away` deletes the whole local matrix by multiplying by the inverse of its insertion. Thus it retains exactly the complementary variables. In particular it commutes with the inserted compact group, by `factors_commute` and the identity of its selected coordinate.
+
+`placeTransfer` applies `radialTransfer` to a function on the infinite adelic group with the complementary variables held fixed. It preserves continuity and compact support for positive degree. To bound the support, take the selected factor of the original closed support, rescale its radial representative by the degree and multiply by the compact group on both sides. Multiply this compact set by the image of the original closed support under `away`. The inverse rescaling identity and `radialRep_one` put every nonzero point of the new test in that product.
+
+For a continuous test invariant on both sides by the selected unitary group, `placeTransfer_triangle` applies `integral_triangle_radialTransfer` on each slice when the local field has real dimension two. The transferred normalized triangular integral at $a^n,b^n$ agrees with the original at $a,b$ for every choice of the complementary variables.
+
+For `signedKernel`, suppose the two spectral masses cancel at this place with the given coefficient and compact law. `signed_transfer_triangle` gives vanishing of the transferred integral at $a^n,a^n$ for every positive real scalar $a$ viewed in the local field. Indeed, the original triangle at $a,a$ is a shear times a positive central matrix. Its central factor and the complementary variables are fixed by the map $q$ of `factors`, so `signedKernel_shear` applies. This argument concerns the selected factor of the linear infinite group.

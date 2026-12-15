@@ -1,0 +1,7 @@
+# Unit descent on a single compact open orbit
+
+`KPTameQuotientDescent` isolates the measure calculation for descent through a torsion centralizer. Let $Z\subseteq M\subseteq G$ be closed subgroups and $e:D\simeq M$ a topological group isomorphism identifying $U\subseteq D$ with $Z$. The ambient groups $G,D$ are second countable locally compact Hausdorff groups with two-sided Haar measures. Suppose a compact open subgroup $J\subseteq G$ and its inverse image in $D$ both have volume one.
+
+For each two-sided Haar measure on $U$, the theorem produces a two-sided Haar measure on $Z$ with the same pushforward to $G$, and compatible quotient measures on $Z\backslash G$ and $U\backslash D$. If a strongly measurable complex function on $Z\backslash G$ is right $J$-invariant and supported over the image of $J$ in $M\backslash G$, its integral equals the integral of its restriction along $e$ on $U\backslash D$.
+
+The proof `kpTameQuotientDescent` transports the subgroup and quotient measures by `QuotientIntegration.isCompatible_map_equiv`. Integration in stages by `QuotientIntegration.quotientIntegralSupport` gives the integral on the fiber at the identity times the mass of the image of $J$. By `QuotientIntegration.compactOpenOrbitMass` this mass is the ratio of the two given volumes. Both are one. Changing variables by the induced quotient homeomorphism identifies the fiber integral with the claimed integral on $U\backslash D$.

@@ -1,0 +1,7 @@
+# Lifting a triangular family to the incidence equations
+
+`CartanIncidenceLiftStatement` is an internal consequence of the incidence graph and product exponential differential. Fix a Cartan root frame, a gallery with a prescribed sequence of branch choices and a fixed flag representative $k$. There are polynomial equations $p$ and a polynomial parameter map $q$ in the group matrix, adjoint matrix, negative factor, triangular representative and gallery arguments.
+
+Suppose a local $C^1$ triangular family $K=kN,T$ intertwines the adjoint action along product exponential coordinates, with the bracket, center and filtration conditions in the statement. Assume the flag determinant is nonzero. For any run at the origin with the specified branches, the corresponding incidence point $y$ has $q(y)$ equal to the gallery parameters. There is a lift $u$ through $y$, continuously differentiable at zero, projecting locally to the group matrix and solving $p=0$. Every vector in $\ker dp_y$ lies in the image of $du_0$.
+
+Write $P$ for negative projection and $e=K(0)(1-T(0)^{-1}P)$. In the direction of the $j$-th basis vector, put $z=e^{-1}(1\otimes a_j)$. The group component of the variation is the initial matrix times $a_j$, the negative variation is $-N(0)\operatorname{ad}(Pz)$ and the triangular variation is $T(0)\operatorname{ad}(z-Pz)$. The parameter variation is a complex linear map $J$ of the triangular variation. Its matrix on the ordered positive directions translated by $T(0)$ has determinant equal to the product of the run's diagonal entries.

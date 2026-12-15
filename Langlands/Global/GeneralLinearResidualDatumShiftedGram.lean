@@ -91,6 +91,15 @@ structure DatumGramContour where
 namespace DatumGramContour
 variable {F a d hd} (C : DatumGramContour F a d hd)
 
+/-- The target height coordinates are dual to the parameter chart given by
+pairing with the enumerated relative simple coroots. -/
+def HasCorootChart : Prop :=
+  ∃ e' : X[C.m] →ₗ[ℝ] RealCharacterParameter F P,
+    (∀ u ∈ relativeParameterSpace (F := F) pJ, ∃ t, e' t = u) ∧
+    (fam).IsCorootCoordinateMap J C.roots e' ∧
+    ∀ g, cuspidalDatumCentreProjection d (cuspidalDatumHeight d hd (adelicHomeomorph F N g)) =
+      C.Ψ ((hK).mellinHeightCoordinates e' g)
+
 def Regular (σ : X[C.m]) : Prop :=
   ((fam).rootPresentation J).IsRegularParameter
     ((fam).isCompatible J).splitComponent.isCentralSplitTorus.1.1
@@ -141,16 +150,16 @@ private theorem projectedDatumPacket_ae (hS : ∀ i, IsTrivialOnSplitCentre (S i
   exact MemLp.coeFn_toLp _
 
 set_option maxHeartbeats 5600000 in
-theorem exists_datumGramContour (hS : ∀ i, IsTrivialOnSplitCentre (S i))
+theorem exists_datumGramContour_coroot (hS : ∀ i, IsTrivialOnSplitCentre (S i))
     (hφ : IsCuspidalDatumSection d hd S φ) :
-    ∃ C : DatumGramContour F a d hd, ∀ σ, C.Regular σ →
+    ∃ C : DatumGramContour F a d hd, C.HasCorootChart ∧ ∀ σ, C.Regular σ →
       ∀ {f : Y → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hs : HasCompactSupport f) (y z : Y),
       ⟪projectedDatumPacket F a d hd hS hφ hf hs y,
         projectedDatumPacket F a d hd hS hφ hf hs z⟫_ℂ = C.pairing φ f σ y z := by
   classical
   let r := (Fintype.equivFin ((fam).relativeSimpleRoots J)).symm
-  obtain ⟨e, e', Φ, Ψ, l, w, c, ret, R, R', u, hrel, _, ho, ho', hi, _, hΦ, hΨ, he, he',
-    hm, hw, hr, hu, hgram⟩ := exists_integral_cuspidalDatumPacketGram (Nat.succ_pos a)
+  obtain ⟨e, e', Φ, Ψ, l, w, c, ret, R, R', u, hrel, _, ho, ho', hi, _, hCoroot, hΦ, hΨ, he, he',
+    hm, hw, hr, hu, hgram⟩ := exists_integral_cuspidalDatumPacketGram_coroot (Nat.succ_pos a)
       hS hS hφ hφ hφ.isCuspidalAlong hφ.isCuspidalAlong r r
   obtain ⟨H, hH⟩ := exists_datumHeightLift d hd F Φ hΦ (by
     intro g
@@ -166,7 +175,7 @@ theorem exists_datumGramContour (hS : ∀ i, IsTrivialOnSplitCentre (S i))
     ((fam).isCompatible J).splitComponent.isCentralSplitTorus.1.1
     (fam).maximalSplit.isSplitSubtorus.1 R'
   obtain ⟨τ, rfl⟩ := ho' v hv
-  refine ⟨C, ?_⟩
+  refine ⟨C, ⟨e', ho', hCoroot, he'⟩, ?_⟩
   intro σ hσ f hf hs y z
   have hdiff (x : Y) : ContDiff ℝ (⊤ : ℕ∞) (fun t => f (t - cuspidalDatumCentreProjection d x)) :=
     hf.comp (contDiff_id.sub contDiff_const)
@@ -191,5 +200,15 @@ theorem exists_datumGramContour (hS : ∀ i, IsTrivialOnSplitCentre (S i))
     have alg (u v s t p q : ℂ) :
         u * v * (s * (t * p) * q) = v * (s * p * q) * (u * t) := by ring
     exact alg _ _ _ _ _ _
+
+set_option maxHeartbeats 5600000 in
+theorem exists_datumGramContour (hS : ∀ i, IsTrivialOnSplitCentre (S i))
+    (hφ : IsCuspidalDatumSection d hd S φ) :
+    ∃ C : DatumGramContour F a d hd, ∀ σ, C.Regular σ →
+      ∀ {f : Y → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hs : HasCompactSupport f) (y z : Y),
+      ⟪projectedDatumPacket F a d hd hS hφ hf hs y,
+        projectedDatumPacket F a d hd hS hφ hf hs z⟫_ℂ = C.pairing φ f σ y z := by
+  obtain ⟨C, _, h⟩ := exists_datumGramContour_coroot F a d hd hS hφ
+  exact ⟨C, h⟩
 
 end Langlands.Global.GeneralLinearResidual

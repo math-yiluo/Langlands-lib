@@ -1,13 +1,13 @@
 # Central averages of the spherical units
 
-`kpTraceLevelUnit U f` means that `f` is one on `U` and that each point
+`kpTraceCentralLevelUnit U f` means that `f` is one on `U` and that each point
 where it is nonzero has a central translate in `U`. This isolates the
 level and support conditions in `IsSphericalCosetFunction` at the identity.
 The condition pulls back along group isomorphisms identifying the levels.
 With inverse central equivariance it gives the spherical unit formula by
 commuting the central factor past the first level element. Conversely,
 the support condition gives a double coset expression using the identity
-as first level element. `kpTraceLevelUnit.spherical_average` applies this
+as first level element. `kpTraceCentralLevelUnit.spherical_average` applies this
 argument to the pullback of a central average using `centerAverage_mul`.
 
 For positive rank the average of `kpTraceLinearTailUnit` normalized to

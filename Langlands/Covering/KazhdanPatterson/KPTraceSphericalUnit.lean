@@ -18,19 +18,19 @@ section Unit
 variable {Y : Type*} [Group Y] {U : Subgroup Y} {f : Y → ℂ}
 
 /-- A function equal to one on the level and supported on its central translates. -/
-def kpTraceLevelUnit (U : Subgroup Y) (f : Y → ℂ) : Prop :=
+def kpTraceCentralLevelUnit (U : Subgroup Y) (f : Y → ℂ) : Prop :=
   (∀ k ∈ U, f k = 1) ∧ ∀ x, f x ≠ 0 → ∃ z : Subgroup.center Y, z.val * x ∈ U
 
-theorem kpTraceLevelUnit.pullback (h : kpTraceLevelUnit U f) {G : Type*} [Group G]
+theorem kpTraceCentralLevelUnit.pullback (h : kpTraceCentralLevelUnit U f) {G : Type*} [Group G]
     (e : G ≃* Y) (V : Subgroup G) (he : ∀ g, e g ∈ U ↔ g ∈ V) :
-    kpTraceLevelUnit V (f ∘ e) := by
+    kpTraceCentralLevelUnit V (f ∘ e) := by
   refine ⟨fun k hk => h.1 _ ((he k).mpr hk), fun x hx => ?_⟩
   obtain ⟨z,hz⟩ := h.2 (e x) hx
   refine ⟨Subgroup.centerCongr e.symm z, (he _).mp ?_⟩
   change e (e.symm z.val * x) ∈ U
   rwa [map_mul, MulEquiv.apply_symm_apply]
 
-theorem kpTraceLevelUnit.spherical (h : kpTraceLevelUnit U f) {C : Type*} [Group C]
+theorem kpTraceCentralLevelUnit.spherical (h : kpTraceCentralLevelUnit U f) {C : Type*} [Group C]
     (ζ : C →* Y) (e : C ≃* Subgroup.center Y) (he : ∀ z, (e z).val = ζ z)
     (ω : Subgroup.center Y →* ℂˣ) (χ : C →* ℂˣ) (hχ : ∀ z, ω (e z) = χ z)
     (heq : ∀ (z : Subgroup.center Y) x, f (z.val * x) = (ω z : ℂ)⁻¹ * f x) :
@@ -50,9 +50,9 @@ variable [MeasurableSpace (Subgroup.center Y)]
 
 /-- A normalized central average in equivalent coordinates has the spherical
 unit values for the transported central character. -/
-theorem kpTraceLevelUnit.spherical_average [MeasurableMul (Subgroup.center Y)]
+theorem kpTraceCentralLevelUnit.spherical_average [MeasurableMul (Subgroup.center Y)]
     (μ : Measure (Subgroup.center Y)) [IsMulRightInvariant μ]
-    (ω : Subgroup.center Y →* ℂˣ) (h : kpTraceLevelUnit U (centerAverage μ ω f))
+    (ω : Subgroup.center Y →* ℂˣ) (h : kpTraceCentralLevelUnit U (centerAverage μ ω f))
     {G : Type*} [Group G] (e : G ≃* Y) (V : Subgroup G) (he : ∀ g, e g ∈ U ↔ g ∈ V)
     (χ : Subgroup.center G →* ℂˣ) (hχ : ω.comp (Subgroup.centerCongr e).toMonoidHom = χ) :
     IsSphericalCosetFunction V (Subgroup.center G).subtype χ 1 1 (centerAverage μ ω f ∘ e) := by
@@ -63,7 +63,7 @@ theorem kpTraceLevelUnit.spherical_average [MeasurableMul (Subgroup.center Y)]
 
 private theorem unit_average (μ : Measure (Subgroup.center Y)) (ω : Subgroup.center Y →* ℂˣ)
     (hu : ∀ k ∈ U, centerAverage μ ω f k = f k)
-    (hf : kpTraceLevelUnit U f) : kpTraceLevelUnit U (centerAverage μ ω f) := by
+    (hf : kpTraceCentralLevelUnit U f) : kpTraceCentralLevelUnit U (centerAverage μ ω f) := by
   refine ⟨fun k hk => (hu k hk).trans (hf.1 _ hk), fun x hx => ?_⟩
   by_contra hn
   apply hx
@@ -85,7 +85,7 @@ local notation "L" => fun w => GeneralLinear r (KTheory.placeCompletion K w)
 theorem kpTraceLinearTailUnit_level (hr : r ≠ 0) (w : V)
     [MeasurableSpace (Subgroup.center ((L) w))] (μ : Measure (Subgroup.center ((L) w)))
     (ω : Subgroup.center ((L) w) →* ℂˣ) (h : centerAverage μ ω (kpTraceLinearTailUnit w) 1 = 1) :
-    kpTraceLevelUnit ((I) w) (centerAverage μ ω (kpTraceLinearTailUnit w)) := by
+    kpTraceCentralLevelUnit ((I) w) (centerAverage μ ω (kpTraceLinearTailUnit w)) := by
   apply unit_average μ ω (fun k hk => kpTraceLinearTailUnit_average hr w μ ω h k
     (determinant_mem_unitSubgroup (O w) hk))
   refine ⟨fun k hk => ite_eq_left hk, fun x hx => ⟨1,?_⟩⟩
@@ -102,7 +102,7 @@ theorem kpTraceTailUnit_level (hr : r ≠ 0) (ε : A →* ℂˣ) (w : V)
     (hw : w ∈ kpNumberFieldTamePlaces (K := K) n)
     [MeasurableSpace (Subgroup.center (E w))] (μ : Measure (Subgroup.center (E w)))
     (ω : Subgroup.center (E w) →* ℂˣ) (h : centerAverage μ ω (kpTraceTailUnit D ε w) 1 = 1) :
-    kpTraceLevelUnit (D.liftedLevel w) (centerAverage μ ω (kpTraceTailUnit D ε w)) := by
+    kpTraceCentralLevelUnit (D.liftedLevel w) (centerAverage μ ω (kpTraceTailUnit D ε w)) := by
   have he : J w = (I) w := ite_eq_left hw
   have hmem (k : E w) (hk : k ∈ D.liftedLevel w) : k.left = 1 ∧ k.right ∈ (I) w := by
     rw [D.mem_liftedLevel_iff,he] at hk

@@ -1,0 +1,7 @@
+# Fixed exterior counts on a Levi block
+
+`realDiagonalCountSpace B i u d m c` is the span in the frame $u$ of the exterior tensor basis vectors for which the total ordinary and dual counts in block $i$ are the two components of $c$. `realDiagonalCountSpace_mem` characterizes exactly which basis vectors belong. The theorem `realDiagonalCountSpace_action` proves stability under the real Levi, and `realDiagonalCountSpace_derivative` proves stability under differentiation along real block-diagonal matrices.
+
+The proof uses the matrix formula for `translationTensorRep` in `RealSegmentTranslationModule`. A nonzero minor has a nonzero determinant summand, so a permutation matches each selected column to a selected row in the same block. Summing the indicator of block $i$ over this permutation gives equality of the two counts for this minor. Apply this separately to ordinary minors and to dual minors of the inverse, then sum over the exterior slots. This proves `realDiagonalCounts_eq` for complex matrices when the matrix and inverse preserve blocks.
+
+The support criterion for a span of basis vectors transports the result to `realDiagonalCountSpace_complex` via the chart. Apply it to the complexification of a real Levi element using `TranslationFrame.action_chart`. For the last assertion the exponential curves stay in the Levi by `expCurve_blockLieMatrix`, and the finite-dimensional subspace is closed, so the derivative belongs to it by `TranslationFrame.slope`.

@@ -1,0 +1,7 @@
+# A signed smooth kernel with vanishing shear integral
+
+For a split pair of archimedean tests with common complementary factor, `signedKernel` is the sum of the compact bi-averages of the two correlations, weighting the second by the pair's complex coefficient. `biTest` makes this a smooth compactly supported kernel. It is bi-invariant under the unitary group at the chosen place.
+
+Suppose the two `placeMass` values cancel with that coefficient for the normalized compact law. Then `signedKernel_shear` gives zero integral over the upper unipotent at that place for every fixed complementary factor and every pair of left and right compact translates. The upper entry bounds the support of the integrand by the continuous image of a compact set. This permits termwise integration, after which `integral_biAverage` and `singular_cancel` give the claim.
+
+Independently of cancellation, `signedKernel_ambient` identifies the sum of the two weighted ordinary archimedean squares with the integrated signed kernel compressed on both sides by the ambient spherical projection at trivial central character. The proof pairs with arbitrary vectors. Self-adjointness moves the outer projection to the other vector. The integral formula for each square in `inner_ambient_biAverage` then combines by linearity into the matrix coefficient of the signed kernel. Compact support and continuity justify integrating the coefficients separately.

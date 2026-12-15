@@ -16,10 +16,10 @@ attribute [local instance] trivialCoefficientAction
 
 /-- A normalized central average taking the value one on a subgroup forces the
 character to be trivial on its intersection with the centre. -/
-theorem kpTraceLevelUnit.trivial {Y : Type} [Group Y] [MeasurableSpace (Subgroup.center Y)]
+theorem kpTraceCentralLevelUnit.trivial {Y : Type} [Group Y] [MeasurableSpace (Subgroup.center Y)]
     [MeasurableMul (Subgroup.center Y)] {U : Subgroup Y} {f : Y → ℂ}
     {μ : Measure (Subgroup.center Y)} [μ.IsMulRightInvariant] {ξ : Subgroup.center Y →* ℂˣ}
-    (h : kpTraceLevelUnit U (centerAverage μ ξ f)) (z : Subgroup.center Y) (hz : z.val ∈ U) :
+    (h : kpTraceCentralLevelUnit U (centerAverage μ ξ f)) (z : Subgroup.center Y) (hz : z.val ∈ U) :
     ξ z = 1 := by
   have he := centerAverage_mul μ ξ f z 1
   rw [mul_one,h.1 _ hz,h.1 _ U.one_mem,mul_one,eq_comm,inv_eq_one] at he

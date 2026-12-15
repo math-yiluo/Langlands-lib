@@ -1,0 +1,5 @@
+# Covariance of densities given by a weighted power fibre
+
+`kpStarDensityCovariance` proves `KPStarDensityCovarianceStatement`. Consider a covering function on the regular locus that transforms by the coefficient character, vanishes over nonpowers and, after multiplication by the Weyl factor, has values on corrected stars given by the weighted root sum in the statement. If the linear function in the sum is invariant under conjugation at regular semisimple elements, the covering function is invariant under conjugation there too. The conclusion combines this with its coefficient transformation law.
+
+This is the covariance needed for Weyl integration of a transferred density. Conjugation preserves nonpowers. Above a power one can factor off a coefficient and compare corrected stars. Reindex the root sum by the conjugation equivalence, using regularity of every root and invariance of the Weyl factors. The lift ratio is unchanged by simultaneous conjugation since it is the unique central coefficient translating one corrected star to the other. Cancel the nonzero Weyl factor at the power.

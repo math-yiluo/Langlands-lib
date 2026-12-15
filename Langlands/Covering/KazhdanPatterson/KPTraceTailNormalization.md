@@ -20,7 +20,7 @@ the covering character is trivial on the central part of the lifted level,
 and both reciprocal volumes in `KPTraceUnitScale` are one. Indeed, the
 spherical unit lemmas give the value one on each level. By `centerAverage_mul`
 this forces triviality on the central intersection, as proved in
-`kpTraceLevelUnit.trivial`. At kernel elements the unit determinant formula
+`kpTraceCentralLevelUnit.trivial`. At kernel elements the unit determinant formula
 `kpTraceTailUnit_average` also recovers the prescribed coefficient character.
 The volume assertions then follow from the two scale lemmas. The argument
 does not specify the finite exceptional set.

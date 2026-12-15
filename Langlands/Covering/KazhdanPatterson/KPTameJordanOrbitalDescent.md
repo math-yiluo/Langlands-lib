@@ -1,0 +1,7 @@
+# Ordinary unit orbital descent
+
+`kpTameJordanOrbitalDescent` proves `KPTameJordanOrbitalDescent F E r m` for nonarchimedean local fields. Suppose that $r>0$, that $g=su$ is a topological Jordan decomposition with both factors integral invertible, and that $C=Z(g)=Z(u)$. Suppose also that a topological group isomorphism $e$ from $\mathrm{GL}_m(E)$ onto $Z(s)$ identifies the standard compact subgroups by inverse image and carries $z$ to $u$.
+
+Normalize both ambient Haar measures to give the standard compact subgroups volume one. Given a two-sided Haar measure on $Z(z)$, the theorem constructs a two-sided Haar measure on $C$ and compatible left quotient measures. The stabilizer measures agree after mapping to $\mathrm{GL}_r(F)$. With these choices the ordinary orbital integral of the compact subgroup indicator at $g$ equals the analogous integral at $z$.
+
+This is an application of `kpTameQuotientDescent`. Commutation with $u$ identifies the inverse image of $C$ with $Z(z)$. The support bound `kpIntegralOrbitFunction_support` at exponent one places the orbital function over the compact orbit in the quotient by $Z(s)$. The function is continuous and right invariant under the integral subgroup. Its restriction to the centralizer coordinates evaluates the indicator at $s e(x^{-1}zx)$, where the integral factor $s$ can be removed. The inverse image hypothesis then gives the indicator over $E$.

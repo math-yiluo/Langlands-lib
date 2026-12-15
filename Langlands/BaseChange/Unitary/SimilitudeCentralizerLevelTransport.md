@@ -1,0 +1,5 @@
+# Transport of centralizer levels at almost all places
+
+`SimilitudeCentralizerLevelTransport` concerns continuous adelic twists acting componentwise at all places and a topological group isomorphism between their twisted centralizers. At each finite place, two centralizer elements agree in that coordinate exactly when their images agree there. For any two tensor levels with the same exceptional set, the isomorphism then preserves level membership in both directions outside a finite set of places. The exceptional places in the conclusion are independent of the centralizer element.
+
+This is a derived compactness assertion for transferring adelic boxes. Keeping only one integral finite component of a centralizer element produces another centralizer element. All such elements lie in a common compact set, whose image has uniformly integral coordinates at almost every finite place. The coordinate condition allows the conclusion to be read on the original elements. The inverse isomorphism gives the other direction.

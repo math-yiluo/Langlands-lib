@@ -1,0 +1,7 @@
+# Orbital integrals with a normalized compact open tail
+
+`SimilitudeSplitOrbitalProduct` concerns a topological group decomposed as a finite product of local factors times a further group $J$. The twist respects this decomposition. The point has commutative twisted centralizer, and its last component belongs to a compact open subgroup $U$ of $J$ preserved by the twist. The twisted coset condition means that every conjugator carrying this component into $U$ belongs to the product of its twisted centralizer and $U$.
+
+Suppose the ambient two-sided Haar measure of every measurable rectangle with last factor $U$ equals the product of the given local masses. Take local orbital measures and a compatible quotient measure for a two-sided Haar measure on the global centralizer. Multiply the orbital integral of the product test (with last factor the indicator of $U$) by the centralizer mass of a box with last factor $U$. This gives the product of the corresponding local centralizer masses times the product of the local orbital integrals. The centralizer boxes are cut out by arbitrary measurable subsets of the local ambient groups.
+
+This formulation follows from `massWeightedTwistedOrbitalIntegral_splitValueBox` by finite reindexing and `productHaarNormalization`. Comparing the ambient measures on one rectangle of positive finite volume fixes the tail volume at one. Commutativity supplies unimodularity for the tail centralizer.

@@ -1,0 +1,5 @@
+# Combining finitely many polynomial systems
+
+`PolynomialMatrixChart A d` records a finite-dimensional real ambient space with a linear projection to $A$, polynomial equations $p$ and $d$ complex polynomial coordinates $q$. Polynomiality is over the reals. In `Realizes x z D`, a lift through the equations near zero projects to the family $x$ in $A$, is continuously differentiable at zero and has differential covering the kernel of the linearized equations there. Its coordinate values at zero are $z$, and the determinant of the complex matrix of coordinate derivatives on the standard real basis is $D$.
+
+`PolynomialChartFamilyStatement` gives a single ambient space, polynomial map and projection to $A$ for any finite family of these charts. Linear maps on the polynomial output select each system of equations and its coordinates. Every realization for a member of the family persists with the same values and determinant. This internal construction puts several systems in the form used for uniform polynomial fibre estimates by placing each in its own factor of a product.
