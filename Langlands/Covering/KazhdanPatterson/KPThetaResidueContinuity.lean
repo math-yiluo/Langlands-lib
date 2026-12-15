@@ -58,14 +58,16 @@ private theorem sequential_of_complete_metric (X : Type*) [TopologicalSpace X]
     [IsCompletelyMetrizableSpace X] : SequentialSpace X := inferInstance
 
 set_option maxHeartbeats 3200000 in
-private theorem continuous_residue [Finite A] (hr : 0 < r)
+private theorem continuous_scaled_limit [Finite A] (hr : 0 < r)
     (hω : IsKPEisensteinCharacter D c σ ε ω) (hl : IsKPEisensteinExponent D c ω l)
     (Eis : (Fin r → ℂ) → (E → ℂ) → E → ℂ) (U : Set (Fin r → ℂ))
     (hdom : ∀ ν ∈ kpEisensteinConvergenceSet l, ∀ f ∈ 𝒮,
       Eis ν f = kpEisensteinSeries D σ (flatBorelFamily p f ν))
     (hmer : ∀ f ∈ 𝒮, ∀ g, IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν f g) U)
-    (Λ : Fin r → Fin r → ℂ → ℂ) (hΛ : ∀ i j : Fin r, i < j → MeromorphicOn (Λ i j) univ)
-    (θ : (E → ℂ) → E → ℂ) (hθ : IsKPExceptionalResidue D 𝒮 Λ Eis U θ)
+    (ν₀ : Fin r → ℂ) (𝓕 : Filter (Fin r → ℂ)) [𝓕.NeBot] [𝓕.IsCountablyGenerated]
+    (h𝓕 : 𝓕 ≤ 𝓝 ν₀) (hU : U ∈ 𝓕) (N : (Fin r → ℂ) → ℂ)
+    (θ : (E → ℂ) → E → ℂ) (hθ : ∀ a ∈ 𝒮, ∀ g,
+      Tendsto (fun ν => N ν * Eis ν a g) 𝓕 (𝓝 (θ a g)))
     (f : E → ℂ) (hf : f ∈ 𝒮) : Continuous (θ f) := by
   let := D.adelic_isTopologicalGroup hOpen
   let hsmooth := GroupScheme.GeneralLinear.smoothOfRelativeDimensionStatement (Fin r)
@@ -163,22 +165,16 @@ private theorem continuous_residue [Finite A] (hr : 0 < r)
   let T (g : E) := kpContinuedEisensteinEvaluation D c hOpen hπ hA σ hσ hω hl j hj heval
     g (fun s ν => Eis ν (j s) g) (fun s => hmer _ (hj s) g)
     (fun z hz s => congrFun (hdom z hz _ (hj s)) g)
-  let V : Set (Fin r → ℂ) := {ν | ν ∈ U ∧
-    ∀ i j : Fin r, i < j → AnalyticAt ℂ (Λ i j) (n * (ν i - ν j))}
-  let N (ν : Fin r → ℂ) :=
-    (∏ q ∈ Finset.univ.filter (fun q : Fin r × Fin r => q.1 < q.2),
-      Λ q.1 q.2 (n * (ν q.1 - ν q.2)))⁻¹
-  have : NeBot (𝓝[V] 0) := neBot_nhdsWithin_kpExceptionalResidueDomain n hΛ (hmer f hf 1).2.1
   classical
   let R (g : E) (ν : Fin r → ℂ) : S →L[ℂ] ℂ :=
     if h : ν ∈ U then N ν • (T g).val ⟨ν, h⟩ else 0
-  have hR (g : E) : Tendsto (fun ν (s : S) => R g ν s) (𝓝[V] 0) (𝓝 (fun s => θ (j s) g)) := by
+  have hR (g : E) : Tendsto (fun ν (s : S) => R g ν s) 𝓕 (𝓝 (fun s => θ (j s) g)) := by
     apply tendsto_pi_nhds.mpr
     intro s
     refine (hθ _ (hj s) g).congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with ν hν
-    simp only [R, dite_eq_left hν.1, smul_apply, smul_eq_mul]
-    exact congrArg (N ν * ·) ((T g).property ⟨ν, hν.1⟩ s).symm
+    filter_upwards [hU] with ν hν
+    simp only [R, dite_eq_left hν, smul_apply, smul_eq_mul]
+    exact congrArg (N ν * ·) ((T g).property ⟨ν, hν⟩ s).symm
   let residue (g : E) : S →L[ℂ] ℂ := continuousLinearMapOfTendsto (R g) (hR g)
   have he (g : E) (s : S) : residue g s = θ (j s) g := rfl
   let e (y : E) : S →L[ℂ] ℂ := ⟨(LinearMap.proj y).comp j, heval y⟩
@@ -206,17 +202,16 @@ private theorem continuous_residue [Finite A] (hr : 0 < r)
       rw [hT' g z hz.2, hdom z hz.1 _ (hj _), hdom z hz.1 f hf, hjv]
       simp only [F, flatBorelFamily_flatBorelRightTranslate, kpEisensteinSeries,
         genuineEisensteinSeries, mul_assoc]
-  have htrans (g : E) (x : s) : residue g (v (0, x)) = θ f (g * lift x) := by
-    have hvx : Tendsto (fun ν => v (ν, x)) (𝓝[V] 0) (𝓝 (v (0, x))) :=
-      (hv.comp (continuous_id.prodMk continuous_const)).continuousWithinAt
+  have htrans (g : E) (x : s) : residue g (v (ν₀, x)) = θ f (g * lift x) := by
+    have hvx : Tendsto (fun ν => v (ν, x)) 𝓕 (𝓝 (v (ν₀, x))) :=
+      (hv.comp (continuous_id.prodMk continuous_const)).continuousAt.mono_left h𝓕
     have hlim := tendsto_apply_varying (R := R g) (H := fun a => θ (j a) g)
       (tendsto_pi_nhds.mp (hR g)) hvx
     rw [he]
     refine tendsto_nhds_unique hlim ((hθ f hf (g * lift x)).congr' ?_)
-    filter_upwards [self_mem_nhdsWithin] with ν hν
-    rw [← show T' g ν (v (ν, x)) = Eis ν f (g * lift x) from ht g x hν.1]
-    simp only [R, T', dite_eq_left hν.1, smul_apply, smul_eq_mul]
-    rfl
+    filter_upwards [hU] with ν hν
+    rw [← show T' g ν (v (ν, x)) = Eis ν f (g * lift x) from ht g x hν]
+    simp only [R, T', dite_eq_left hν, smul_apply, smul_eq_mul]
   have harch (g : E) : ContinuousOn (fun x => θ f (g * lift x)) s := by
     rw [continuousOn_iff_continuous_domRestrict]
     exact ((residue g).continuous.comp (hv.comp (continuous_const.prodMk continuous_id))).congr
@@ -236,8 +231,8 @@ private theorem continuous_residue [Finite A] (hr : 0 < r)
       conv => rhs; rw [heq]
       simp only [kpEisensteinSeries, genuineEisensteinSeries, mul_assoc]
     refine tendsto_nhds_unique (hθ f hf (g * a)) ((hθ f hf g).congr' ?_)
-    filter_upwards [self_mem_nhdsWithin] with ν hν
-    rw [show Eis ν f (g * a) = Eis ν f g from hfin ⟨hν.1, hν.1⟩]
+    filter_upwards [hU] with ν hν
+    rw [show Eis ν f (g * a) = Eis ν f g from hfin ⟨hν, hν⟩]
   rw [continuous_iff_continuousAt]
   intro g
   let coord := kpRelativeArchimedeanCoordinate D hOpen hπ g
@@ -250,6 +245,44 @@ private theorem continuous_residue [Finite A] (hr : 0 < r)
     with y hy
   obtain ⟨_, a, ha, hainf, hay⟩ := hy
   exact (ha hainf _).symm.trans (congrArg (θ f) hay)
+
+/-- The given scalar continuation is continuous in the group variable throughout its
+common regular domain, for all smooth inducing sections. -/
+def KPContinuedEisensteinContinuity [Finite A] : Prop :=
+  0 < r → IsKPEisensteinCharacter D c σ ε ω → IsKPEisensteinExponent D c ω l →
+  ∀ (Eis : (Fin r → ℂ) → (E → ℂ) → E → ℂ) (U : Set (Fin r → ℂ)),
+    (∀ ν ∈ kpEisensteinConvergenceSet l, ∀ f ∈ 𝒮,
+      Eis ν f = kpEisensteinSeries D σ (flatBorelFamily p f ν)) →
+    (∀ f ∈ 𝒮, ∀ g, IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν f g) U) →
+    ∀ ν ∈ U, ∀ f ∈ 𝒮, Continuous (Eis ν f)
+
+/-- Use a constant net of evaluations in the translation argument. -/
+theorem kpContinuedEisensteinContinuity [Finite A] :
+    KPContinuedEisensteinContinuity D c hOpen hπ hA σ hσ (ε := ε) (ω := ω) (l := l) := by
+  intro hr hω hl Eis U hdom hmer ν hν f hf
+  exact continuous_scaled_limit D c hOpen hπ hA σ hσ hr hω hl Eis U hdom hmer
+    ν (pure ν) (pure_le_nhds _) hν (fun _ => 1) (Eis ν)
+    (fun a _ g => by simpa using (tendsto_pure_nhds (fun z => Eis z a g) ν)) f hf
+
+set_option maxHeartbeats 3200000 in
+private theorem continuous_residue [Finite A] (hr : 0 < r)
+    (hω : IsKPEisensteinCharacter D c σ ε ω) (hl : IsKPEisensteinExponent D c ω l)
+    (Eis : (Fin r → ℂ) → (E → ℂ) → E → ℂ) (U : Set (Fin r → ℂ))
+    (hdom : ∀ ν ∈ kpEisensteinConvergenceSet l, ∀ f ∈ 𝒮,
+      Eis ν f = kpEisensteinSeries D σ (flatBorelFamily p f ν))
+    (hmer : ∀ f ∈ 𝒮, ∀ g, IsMeromorphicOn 𝓘(ℂ, Fin r → ℂ) (fun ν => Eis ν f g) U)
+    (Λ : Fin r → Fin r → ℂ → ℂ) (hΛ : ∀ i j : Fin r, i < j → MeromorphicOn (Λ i j) univ)
+    (θ : (E → ℂ) → E → ℂ) (hθ : IsKPExceptionalResidue D 𝒮 Λ Eis U θ)
+    (f : E → ℂ) (hf : f ∈ 𝒮) : Continuous (θ f) := by
+  let V : Set (Fin r → ℂ) := {ν | ν ∈ U ∧
+    ∀ i j : Fin r, i < j → AnalyticAt ℂ (Λ i j) (n * (ν i - ν j))}
+  let N (ν : Fin r → ℂ) :=
+    (∏ q ∈ Finset.univ.filter (fun q : Fin r × Fin r => q.1 < q.2),
+      Λ q.1 q.2 (n * (ν q.1 - ν q.2)))⁻¹
+  have : NeBot (𝓝[V] 0) := neBot_nhdsWithin_kpExceptionalResidueDomain n hΛ (hmer f hf 1).2.1
+  exact continuous_scaled_limit D c hOpen hπ hA σ hσ hr hω hl Eis U hdom hmer
+    0 (𝓝[V] 0) nhdsWithin_le_nhds (mem_of_superset self_mem_nhdsWithin fun _ h => h.1)
+    N θ hθ f hf
 
 /-- The given exceptional residues are continuous on the adelic cover. -/
 theorem kpThetaResidueContinuity : KPThetaResidueContinuityStatement.{u} := by

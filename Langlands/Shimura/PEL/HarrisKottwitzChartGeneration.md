@@ -1,0 +1,5 @@
+# Generation of an antidiagonal matrix order
+
+`chartUnit e i j` is the pullback of the matrix unit $E_{ij}$ common to every factor of the given product of matrix rings. Assume the order $O$ is described by entrywise membership in the respective coefficient subrings, has a central trace-one element with invertible conjugate difference, and the involution sends each common matrix unit to $E_{j',i'}$ where the prime denotes reversal.
+
+`ContainsUnitary.matrix_le` proves that any subalgebra containing the ambient central elements in $O$ and its integral unitary elements contains $O$. In fact $E_{ij}$ for $i\ne j$ has square zero. At least one of $i,j$ is moved by reversal, so one product with the adjoint vanishes. Apply `ContainsUnitary.square_zero_mem_of_or`. Products of opposite matrix units give the diagonal units, with the identity covering the one-dimensional case. Finally expand each matrix as a sum of the common units multiplied by central integral coefficients varying over the factors.

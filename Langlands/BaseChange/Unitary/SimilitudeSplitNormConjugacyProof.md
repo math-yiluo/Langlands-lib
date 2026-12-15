@@ -1,0 +1,5 @@
+# Conjugating stable norms over a splitting field
+
+The proof of `similitudeSplitNormConjugacy` uses the regular centralizer fields $K$ and $P$ of the rational parameter $g$. In the algebra model for restriction of scalars, the diagonal image of $g$ is extension of scalars to $R=L\otimes_k F$. This follows by naturality first along $k\to F$ and then along $F\to R$. The Galois action in this model acts on coefficients, so the model also preserves the ordered norm.
+
+By `upperGramPoints_of_stablyConjugate` the two points have equal multipliers and conjugate underlying units. The resulting `TwistedGramWitness` records the Gram parameter of the conjugator in the fixed algebra $K\otimes_k R$. The embedding of $M$ into $R$ makes this algebra an $M$-algebra. Since $P$ is the pushout of $K$ and $M$ over $k$, `pushoutTensorNormSurjective` gives a preimage of the parameter under the norm from $P$ after scalar extension. The lemma `TwistedGramWitness.exists_normConjugator` uses this preimage to correct the conjugator by a centralizer element. Transporting the corrected conjugator back to group points gives the result.

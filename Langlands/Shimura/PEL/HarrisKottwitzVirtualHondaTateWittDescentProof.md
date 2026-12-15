@@ -1,0 +1,5 @@
+# A fixed basis and the descended action
+
+`virtualWittDescent` proves `VirtualWittDescentStatement`. First identify the Frobenius-fixed Witt vectors coefficient by coefficient. Each coefficient satisfies $a^p=a$ and thus comes from the prime field. The Witt vectors on the prime field identify with the $p$-adic integers. For a fixed fraction, write the denominator as a unit times a power of $p$. Clearing that power gives a fixed integral vector, so the fraction comes from $\mathbb Q_p$.
+
+Restrict the semilinearity law to Witt scalars and apply `virtualPeriodicSpan` to the given module. Extending the span to the fraction field yields the entire space. Choose a basis among the fixed vectors. A vector is fixed exactly when its coordinates in this basis are fixed scalars, so the same basis over $\mathbb Q_p$ gives the fixed space and its dimension. Commutation makes this subspace invariant. Restriction defines an algebra homomorphism, and equality of restrictions gives equality on a basis over the fraction field, proving faithfulness.

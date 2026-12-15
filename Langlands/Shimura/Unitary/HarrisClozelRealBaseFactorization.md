@@ -1,0 +1,13 @@
+# Twisted trace factorization over the totally real subfield
+
+For the division group of a CM datum, take a unique closed copy `T` in the canonical Hilbert space, stable up to equivalence under the involution. At each finite place of the totally real subfield, `RealBaseFactor` specifies an irreducible admissible representation, a nonzero occurrence in the regrouped action, and a bijective twisted intertwiner.
+
+`nonempty_realBaseFactorization` gives a `RealBaseFactorization` for a family of such factors. It assumes compact open CM levels that are uniformly integral and contain the components of each adele almost everywhere. The finite Haar measures over the real subfield give the product levels volume one almost everywhere. The infinite Haar measure is arbitrary.
+
+The result gives an irreducible continuous isometric archimedean action occurring in the summand, a bounded bijective archimedean intertwiner, and bijective finite intertwiners. Outside a finite set the product levels are twist invariant with volume one and the finite intertwiners act trivially on the one-dimensional fixed spaces. For any finite set containing the exceptional set, the trace formula applies to the pullback of a restricted product test with Schwartz–Bruhat finite factors. It requires integrability of the infinite and global tests and trace class of the infinite operator and the twisted global operator. The trace of the compression of the latter to `T` equals a fixed nonzero constant times the twisted infinite trace times the product of the finite twisted distributions in the chosen set.
+
+## Origin and proof
+
+Apply `RestrictedTensor.exists_summand_factorization` to `divisionRealBaseRightAction`. Compactness follows from `divisionAlgebraUnitsCompactQuotient` and `divisionRealBaseRightAction_compact`. Composing each local occurrence with the subspace inclusion gives an occurrence in the full Hilbert space with range in `T`. The identities for `divisionRealBaseTwist` and eventual invariance of `divisionRealBaseLevel` allow the theorem's twisted specialization with the restricted canonical twist. This supplies the normalized intertwiners, which may differ from the input ones.
+
+For the global measure use `divisionRealBaseHaar`. The finite product over the subtype and the indicator in the factorization theorem agree with `L2Factorization.restrictedTest` by reindexing and separating membership in the level condition. `divisionRealBase_integrated` then identifies the integrated operator with the CM operator, and `isTraceClass_compression` supplies trace class after compression. Since the restricted twist is the canonical twist on vectors of `T`, the resulting trace is `compressionWeight` for the original CM action.

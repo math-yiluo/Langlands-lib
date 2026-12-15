@@ -1,0 +1,9 @@
+# Separation of square norms with complex coefficients
+
+`IsKPSquareSystem q` describes functions $q_i$ on a common test space $T$ of the form
+$$q_i(t)=\|u_i(t)\|^2,\qquad u_i:T\longrightarrow \ell^2(\kappa_i,H_i).$$
+Each $u_i$ is nonzero and complex linear. A group acts isometrically on each Hilbert space $H_i$. For every group element and test there is a single translated test inducing the specified action on every column of every $u_i$. A nonzero bounded intertwiner from $H_i$ to $H_j$ must imply $q_i=q_j$.
+
+`IsKPSquareSystem.hasSum` assumes $\sum_i c_i q_i(t)=0$ with convergence over finite subsets for every test. Then $\sum_{i:q_i=q_j}c_i=0$ with the same mode of convergence for every $j$. The coefficients may be complex. The formulation abstracts the square tests of `KPDiscreteSquareComparison` to allow coefficients from a contracting trace. It uses the Hilbert sum argument of `ArchimedeanUnitaryCharacterSeparationReduction` with an arbitrary group so it also applies to covering groups under the stated hypotheses.
+
+Fix $j$ and write $J=\{i:q_i=q_j\}$. A test with $u_j(t)\ne 0$ proves summability of the coefficients on $J$. If their sum is $C$, the complementary sum equals $-Cq_j(t)$ for every test. Form the Hilbert sum over the pairs $(i,k)$ with $i\notin J$ and $k\in\kappa_i$, scaling each column by $\sqrt{|c_i|}$. Summing squared norms first in $k$ gives the absolute series of the complementary sum. Thus the squared norm of the resulting vector dominates $|C|\,\|u_j(t)\|^2$. If $C\ne0$, every column at $j$ is norm dominated by a constant times the Hilbert sum norm. No summand admits a nonzero bounded intertwiner to $H_j$ by the choice of $J$. Simultaneous translation now lets `hilbertSumIntertwinerDomination` force each column to vanish, contradicting the chosen test.

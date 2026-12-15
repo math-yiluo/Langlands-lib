@@ -1,0 +1,7 @@
+# Finiteness of single-place exceptions for rational orbits
+
+The lemma `finite_rational_orbit_cover` bounds the adelic twisted orbits of rational elements meeting a compact set. Intersect the set with the norm-one group and apply `nonempty_contributingTwistedClasses` to its indicator. The quotient by rational norm-one points is compact by the trace normalization. The positive scalar factor in any adelic conjugator cancels because the twist fixes it. Thus the finite list obtained in the norm-one group covers all the required adelic orbits.
+
+For `similitudeRationalOrbitRigidity`, take a finite place $v$ different from $w$ where the reference component lies in the level. Replace that component by the given level element and replace the component at $w$ by the given element of $K$. In the first replacement the ratio lies in the level, so the resulting adele belongs to the continuous image of $K$ times the compact product of all finite levels. Local conjugacy at every place puts it in the adelic orbit of the given rational point by `similitudeRationalOrbitClosed` and `adelicTwistedOrbitLocalGlobal`.
+
+For each member of the resulting finite cover that disagrees with the reference outside $w$, choose a place of disagreement. Exclude that place if it is finite. At every remaining $v$, agreement outside $w$ and $v$ forces agreement at $v$ for each member of the cover. Projecting an adelic conjugator to each place transfers this conclusion to the rational point.
