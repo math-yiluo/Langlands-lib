@@ -1,0 +1,7 @@
+# Compact bounds for a prescribed binary Hermitian Gram matrix
+
+`HasBinaryReduction q p w b u v` asks for compact sets of real and finite columns uniform over pairs of real linear and finite continuous additive equivalences. The pair must preserve the product measure `columnHaar b`, commute with right multiplication, and realize the rational pairing `q` on transformed rational columns via `p` and `w`. The conclusion supplies rational columns with the Gram triple of `u,v`. Their transformed finite columns lie in the finite compact set. At the real place the first column is multiplied by a real number $s\ge 1$ and the second by its inverse before imposing the compact bound. Only a hyperbolic reference allows $s>1$.
+
+`hasBinaryReduction` proves this for a nondegenerate Hermitian pairing over a finite dimensional simple rational algebra in which every nonzero element is a unit. It assumes a column reference, continuity of both local pairings, and real homogeneity in both variables at the real place.
+
+The argument combines `hasAdelicColumnGram` with `IsHermitianColumnPair.finite_changes`. At scale one the finitely many changes of columns preserve compact bounds by continuity. For an isotropic first column, the operations on the second are right multiplication from a finite list and addition of the first column times minus half the new self-pairing. The real correction commutes with reciprocal scaling because the self-pairing contributes $s^{-2}$ and the first column contributes $s$. Thus the corrected columns also belong to fixed compact images.

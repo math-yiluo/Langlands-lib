@@ -46,9 +46,10 @@ theorem parameter_injective : Function.Injective C.parameter := by
   change x.val (C.slots (C.slots.symm j)).1 = y.val (C.slots (C.slots.symm j)).1 at h
   simpa only [Equiv.apply_symm_apply, j] using h
 
-theorem parameter_reflection (x : C.Centre) : HasHeightReflection (C.parameter x) := by
+theorem exists_parameter_reflection : ∃ e : Equiv.Perm (Fin r), ∀ (x : C.Centre) i,
+    C.parameter x (e i) = -conj (C.parameter x i) := by
   let e := Equiv.sigmaCongrRight (fun i : Fin C.k => @Fin.revPerm (C.m i))
-  refine ⟨(C.slots.trans e).trans C.slots.symm, fun i => ?_⟩
+  refine ⟨(C.slots.trans e).trans C.slots.symm, fun x i => ?_⟩
   have hrev (m : ℕ) (j : Fin m) : intervalExponent m j.rev = -intervalExponent m j := by
     have h : (j.rev : ℕ) + (j : ℕ) + 1 = m := by rw [Fin.val_rev]; omega
     have hreal : (j.rev : ℝ) + (j : ℝ) + 1 = (m : ℝ) := by exact_mod_cast h
@@ -60,6 +61,10 @@ theorem parameter_reflection (x : C.Centre) : HasHeightReflection (C.parameter x
   apply Complex.ext
   · exact hrev _ _
   · simp [e, f]
+
+theorem parameter_reflection (x : C.Centre) : HasHeightReflection (C.parameter x) := by
+  obtain ⟨e, he⟩ := C.exists_parameter_reflection
+  exact ⟨e, he x⟩
 
 theorem parameter_re_bound (x : C.Centre) (a : Fin r) : |(C.parameter x a).re| ≤ (r : ℝ) := by
   have hm (i : Fin C.k) : C.m i ≤ r := by

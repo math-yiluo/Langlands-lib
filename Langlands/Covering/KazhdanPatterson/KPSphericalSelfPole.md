@@ -1,0 +1,7 @@
+# Spherical self-pair pole order
+
+`KPSphericalSelfPole` gives a lower bound for the multiplicity at $1$ of the Rankin–Selberg polynomial for an irreducible representation of $\mathrm{GL}_n(K)$ and its smooth contragredient. Here $K$ is a characteristic-zero nonarchimedean local field, $n>0$, the representation has a nonzero integral-subgroup fixed vector, and it is either square integrable or generic. The bound is $n$, independent of the additive character and Haar measure used for the polynomial.
+
+`kpSphericalSelfPole` derives the bound from the unramified Euler product. Passing to the associated p-adic field identifies the integral subgroup with the spherical subgroup. Square-integrable genericity or independence of the Whittaker character gives genericity for the specified character. The smooth dual is also generic. Its Hecke spectrum consists of the inverses of the original eigenvalues $z_i$, counted with multiplicity.
+
+The proof takes a Langlands pair polynomial for a self-dual measure and uses uniqueness across measures to identify it with the given polynomial. The unramified formula `isAutomorphicPairLPolynomial_eq_pairEulerPolynomial` then expresses it as the product of $1-z_i z_j^{-1}X$ over ordered pairs. Each factor has constant term one, so root multiplicities add. For each $i$ the term with $j=i$ contributes at least one, which proves the bound even when eigenvalues repeat.

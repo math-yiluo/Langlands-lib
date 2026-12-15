@@ -1,0 +1,5 @@
+# A common polynomial map for finitely many charts
+
+`polynomialChartFamily` takes the product of all ambient spaces and records both its input and every chart's pair of equations and coordinates on the corresponding component. Polynomiality of this dependent tuple follows by summing its components inserted by linear maps. The common projection is the sum of the original matrix projections.
+
+For index $i$, the selected equations require all components away from $i$ to vanish and impose the original equations at $i$. Insert the original lift into the $i$-th component with zeros elsewhere. The derivative of the common map has first component the identity and at index $i$ records the derivatives of the original equations and coordinates applied to the $i$-th variation. Thus a vector solving the selected linearized equations is supported at $i$, where the original tangent condition supplies a preimage. The selected coordinates and every column of their derivative matrix agree with the original ones, preserving the determinant.

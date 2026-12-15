@@ -1,0 +1,7 @@
+# Compact normalizer actions by components and the connected Weyl group
+
+Let $T$ denote the compact Cartan with Lie algebra $\mathfrak t$. Suppose $U$ is a normal subgroup of finite index containing the identity component and the pointwise stabilizer of $\mathfrak t$. Assume that on $\mathfrak t$ the adjoint action of each member of $U$ agrees with that of some element of the identity component. Choose representatives $r(q)$ of $G/U$ in the maximal compact subgroup normalizing $\mathfrak t$.
+
+`componentCompactAction` first applies the inverse adjoint action of $r(q)$ and then an inverse Weyl action from the identity component. `fullCompactCharacterSum_eq_sum` expresses the full sum over distinct compact normalizer actions as the sum of `compactCharacterWeylSum` at these inverse component translates.
+
+For injectivity, two equal actions give an element fixing the Cartan pointwise. Its membership in $U$ identifies the two component indices. Canceling the common translate then identifies the Weyl elements, since a normalizer acting trivially on $\mathfrak t$ centralizes $T$ by exponential surjectivity. Conversely, for the action of $g$ take $q$ to be the class of $g^{-1}$. Then $g r(q)$ belongs to $U$, and its action on the Cartan is represented by a normalizer in the identity component. Compact realization of the connected normalizer gives the other inclusion of ranges. Reindexing the resulting finite sum proves the formula.

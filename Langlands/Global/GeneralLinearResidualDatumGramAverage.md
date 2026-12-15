@@ -1,0 +1,5 @@
+# Compact averaging for the initial Weyl integrals
+
+`DatumGramContour.IntegrableInitialKernel` requires absolute integrability of each untranslated `initialKernel` in the product of compact Haar probability and additive Haar measure on the singleton centre space. Under that hypothesis `integrable_averagedKernel` gives integrability of each scalar compact average and `initialPairing_eq_averagedPairing` writes all pairings as finite sums of centre integrals with these averaged kernels.
+
+The proof applies `integral_weylHeightTest_swap`, a Fubini calculation valid for an arbitrary s-finite outer measure. Along the plane $u+ix$ the holomorphic translation factor is continuous and has constant norm by `norm_weylHeightTest_eq`. Multiplication by it preserves the given product integrability. Thus one can integrate the finite sum termwise, move complex conjugation through the integral, interchange integrations, and take the translation factor outside the inner integral. This calculation does not establish product integrability for the automorphic kernels.

@@ -1,0 +1,7 @@
+# Levi pairings on dominant contours
+
+`DatumGramContour.leviFactor` isolates the scalar inducing Levi pairing in `DatumGramContour.kernel`, before conjugation. `RegularAt R` uses the same root inequalities as `Regular` with the threshold replaced by $R$.
+
+For a section of a cuspidal datum with trivial split central characters, `exists_leviFactor_bounds` gives one threshold for all matching Weyl representatives. For each real part satisfying the inequalities and each representative, the pairing is jointly continuous and bounded over the standard compact subgroup and the full imaginary parameter space. The bound can depend on the real part and representative.
+
+This is a consequence of `StandardParabolicFamily.exists_shiftedIntertwiningIntegral_bounds` and `exists_uniformWeightedBound_of_cuspidalCompactSlices`. The parameter twist is trivial on products of norm-one Levi elements with compact elements. Thus the intertwining integral may replace the operator inside the pairing. Its polynomial height bound on these products is absorbed by the cuspidal estimate at a suitable representative of each quotient class, since the height is bounded on the compact subgroup. The resulting constant is integrable on the finite-volume norm-one Levi quotient. Continuity of the integral follows by dominated convergence, using rational invariance for measurability on the quotient and joint continuity before integration at each fixed representative.

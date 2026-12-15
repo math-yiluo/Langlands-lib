@@ -1,0 +1,9 @@
+# Central support of a tensor product after cohomological induction
+
+Suppose $X$ is cohomologically induced in degree $j$ from a line on a theta parabolic of a real general linear group. The line's Lie action factors through the Levi and takes the value $a_k$ on diagonal units in block $k$. Use a paired frame in which the parabolic is block upper triangular, with grading decreasing across blocks and projection given by the block diagonal part. Let $C$ have a `RealDiagonalWeightBasis` in that frame.
+
+`realDiagonalWeightSupport` shows that a character $χ$ vanishing on the central annihilator of $X\otimes C$ is the normalized character of a parameter $a_{B(i)}+w_i-ρ_i$. Here $w$ satisfies the bounds for the basis and is weakly increasing on each block. This gives a necessary condition on central support without a semisimplicity assumption.
+
+The argument derives this estimate from `realDiagonalWeightLowering` and `thetaParabolicTensor`. If every such weight is excluded, the lowering theorem produces a central element $z$ with $χ(z)=1$. The tensor identity realizes $X\otimes C$ using the original line tensored with the restricted coefficient. Identifying the line with the scalars turns the tensor action on this coefficient into the scalar twist used in lowering.
+
+The auxiliary `coinduced_zero` passes annihilation through both functors. First lowering kills the composite of the central action with the coinduction counit. The group is of inner type, so the central operator intertwines the pair actions. Uniqueness in the right adjunction makes it zero. Next `zuckerman_lifts_center` and uniqueness of the lift on cohomology compare $z$ with the zero element of the center. Thus $z$ annihilates the tensor product, contradicting $χ(z)=1$. Equality of the two tensor Lie actions used here is checked on pure tensors.

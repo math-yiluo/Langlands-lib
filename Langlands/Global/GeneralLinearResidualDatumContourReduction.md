@@ -1,0 +1,7 @@
+# Reduction to averaged Weyl integrals on a regular contour
+
+`HasHigherDatumContourExpansion` is an analytic hypothesis for ordered data with at least three blocks, trivial split-centre actions and cuspidal spectral presentations with irreducible admissible components. For each section, smooth compactly supported height profile and Gram contour with the target coroot property, it asks for one regular real centre. At that centre the untranslated kernels must be integrable on the compact group times the imaginary centre plane, and the sum of the resulting averaged Weyl integrals as a function of both shifts must lie in `intervalGramSpan`. Single-interval terms are allowed only if all blocks belong to a common positive-rank cuspidal class.
+
+`HasHigherDatumContourExpansion.intervalBounds` applies `exists_initialPairing` to choose a contour for the section. It uses the asserted regular centre in the Gram identity and invokes `initialPairing_eq_averagedPairing` to move the compact average inside. Closure of the span under scalar multiplication absorbs the Haar normalization. `hasIntervalGramExpansion_iff` and `HasIntervalGramExpansion.bound` give the height bound.
+
+`residualSpehDatum_of_averagedPairings` combines this implication with `residualSpehDatum_of_datumIntervalBounds`. The result is conditional on the higher contour expansion and on `HasEqualPairContinuation` for the equal-rank two-block case. Neither analytic hypothesis is proved here.

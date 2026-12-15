@@ -1,0 +1,5 @@
+# Transport through the positive diagonal
+
+`similitudeFullCentralizerTransport` extends the measured isomorphism on norm-one centralizers to an isomorphism on the full centralizers. The two specified splittings write a full point as a positive scalar times a norm-one point. Between the product groups use the identity on the scalar and the given isomorphism on the second component. The pushforward identity for a product measure and functoriality of pushforward give the claimed equality of measures. Second countability of the positive subgroup ensures measurability on the products. The norm-one centralizer is closed in a sigma compact group, so its Haar measure is sigma finite.
+
+For a coefficient map and a conjugator as in `SimilitudeFullCentralizerAction`, the image of the positive factor agrees on both sides by the diagonal hypothesis. Naturality identifies its scalar extension as a point in the image of the central torus. Commute it past the conjugator and apply the given conjugation identity on the norm-one factor. This argument needs only the action and measure identities from `SimilitudeMeasuredTransport`.

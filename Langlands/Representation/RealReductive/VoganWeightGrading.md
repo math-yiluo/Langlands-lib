@@ -1,0 +1,7 @@
+# The compact grading of a Vogan character
+
+Write $\lambda$ for the weight of `VoganCharacterData` and $Z$ for `gradingGenerator`, the real compact vector representing $\operatorname{Im}\lambda$ on the compact Cartan factor under the trace form. The internal construction `rootDegree` assigns $-\operatorname{Im}\alpha(Z)$ to a weight $\alpha$. For roots this equals $\alpha(iZ)$ by the reality properties of roots.
+
+The full Cartan subgroup is closed by its commutation equations, hence its intersection with the maximal compact subgroup is compact. The character therefore has modulus one on this intersection. Apply this at the exponential of a real compact vector. Taking norms in the differential formula shows that the corrected weight is purely imaginary there. The two half-sums of imaginary roots in the correction have purely imaginary values there as well, so $\lambda$ itself is purely imaginary there. On the split factor both corrections vanish, giving the formula `character_splitExp`.
+
+The compact projection fixes the compact vectors and kills the split ones. Thus on `rootDual` it yields $i$ times the compact trace representative of $\alpha$. By symmetry of the trace form, applying $\lambda$ gives exactly `rootDegree`. Since each coroot is a positive real multiple of `rootDual`, the compact weight evaluated on a coroot is real with the sign of this degree, as expressed in `compactWeight_coroot`.

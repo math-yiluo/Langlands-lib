@@ -1,0 +1,7 @@
+# The theta-stable parabolic of a Vogan character
+
+`VoganCharacterData.thetaParabolic` constructs the theta-stable parabolic attached to the compact part of the character weight. This internal application of the compact grading construction satisfies `HasRootGeometry` and has the real Cartan inside its Levi.
+
+Write $Z$ for the compact grading generator. On a root space the bracket with $iZ$ acts by the real value `rootDegree`, since the root takes purely imaginary values on the real compact factor. This also holds for the zero weight and vacuously for weights with zero space. Hence the real eigenspaces span. For any degree $c$, let $S$ contain all weight spaces of degree $c$. The intersection of $S$ with the $c$-eigenspace, together with the sum of all other eigenspaces, spans the full complex Lie algebra by the weight decomposition. Independence of eigenspaces then gives containment of the full $c$-eigenspace in $S$.
+
+Connected real points give the inner type hypothesis of the parabolic construction. The compact weight on each coroot is a positive real multiple of the corresponding degree. Thus the Levi, which is the zero eigenspace, is the complex Cartan plus the root spaces with vanishing compact coroot evaluation. The nilradical is precisely the sum of the positive-sign root spaces. Finally, whenever this Levi description holds, a real Cartan vector has a complex Levi preimage after complexification. Extracting the real coefficient of that preimage proves the real inclusion.

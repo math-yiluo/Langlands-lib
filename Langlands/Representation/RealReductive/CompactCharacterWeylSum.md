@@ -1,0 +1,7 @@
+# Normalization of the compact Cartan formula on the identity component
+
+For a compact Cartan with a finite positive system $S$, `compactCharacterWeylSum` sums `normalizedCompactCharacterTerm` at the inverse Weyl translates of a logarithm, with the usual common sign $(-1)^q$. The Weyl representatives here belong to the identity component. The group itself may be disconnected.
+
+`normalized_eq_compactCharacterWeylSum` assumes the norm-one subgroup is the full group and the given function satisfies `IsCompactCartanCharacterFormula` with positive system $S$. At a regular exponential the sum equals that function times the square root of the absolute Weyl discriminant. The positive system is a separate input, so the proof requires no regularity of the parameter.
+
+The proof uses the compact Cartan slice at the identity. The symmetric denominator $D$ has norm equal to the discriminant factor by `norm_cartanSliceDenominator`. Expressing the root factors through the slice basis and evaluating the character differentials gives a formula for $D$ times the character. Under a compact Weyl representative, $D$ changes by the determinant on the Cartan. This follows by changing positive systems as in `CompactDirectionalPhase` and applying the determinant identity of `EllipticCartanWeylSignProof` to the representative in the identity component of the norm-one group. Each normalized term therefore contributes the corresponding signed exponential multiplied by $\lVert D\rVert/D$. Regularity allows cancellation after summation.

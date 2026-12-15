@@ -1,0 +1,9 @@
+# Small values along lifted Siegel rays
+
+For the Kazhdan–Patterson covering of positive rank, `traceRayValues` divides the left translates of a function by the square root of a real normalizing factor. This construction serves to detect decay of constant terms from square integrability of the original function.
+
+`traceRayValues_small` applies to a continuous representative of a genuine square-integrable vector for a nonzero finite right-invariant measure on the automorphic quotient. Take powers of a positive torus element in the weak chamber at threshold one with some strictly positive simple-root logarithm. For any lifts to the cover and with the Siegel modulus as normalizing factor, these translates have local small values on the covering group.
+
+The projection removing the determinant norm is open. At the identity, its image of a neighborhood contains the intersection of the ordinary projection's image with the norm-one group. To compute the squared norm at a general point, choose a representative of the same quotient class above its normalized projection and apply `traceNormDensity_spec`. The normalized squared norms thus descend along the open map. Their integrals on compact sets tend to zero by `traceNormDensity_rayTail`, so `HasLocalSmallValues.of_integral` applies.
+
+`traceRayValues_tendstoUniformlyOn` treats a continuous main term whose translates belong to a fixed finite-dimensional space. It assumes local small values for the original normalized translates, divergence of the square-root factor to positive infinity and a uniform bound on the unnormalized error along translates of each compact set. Dividing the error by that factor makes it tend uniformly to zero there. The perturbation and finite-dimensional criteria then give uniform convergence of the normalized main term to zero on compact sets.

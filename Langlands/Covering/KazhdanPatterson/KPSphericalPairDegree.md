@@ -1,0 +1,5 @@
+# Degree of a spherical pair polynomial
+
+Let $K$ be a nonarchimedean local field of characteristic zero and $n>0$. For generic spherical representations $\pi$ and $\rho$ of $\mathrm{GL}_n(K)$, `KPSphericalPairDegree` asserts that the Rankin–Selberg polynomial for $\pi$ paired with the smooth dual of $\rho$ has degree $n^2$.
+
+`kpSphericalPairDegree` derives this from the unramified Euler formula. The proof passes to the p-adic field associated with $K$, identifies the integral subgroups, and changes the two Whittaker characters to the character in the polynomial data. It obtains Hecke spectra for both representations and uses the inverse spectrum for the dual of $\rho$. Uniqueness of the polynomial across measures identifies it with the Langlands pair polynomial for a self-dual measure. Then `isAutomorphicPairLPolynomial_eq_pairEulerPolynomial` writes it as a product indexed by two tuples of nonzero eigenvalues. Each of the $n^2$ factors has the form $1-uX$ for $u\ne0$, so all factors have degree one and their degrees add.
