@@ -57,7 +57,7 @@ converges absolutely. They use the identity
 
 ## The reduction
 
-`kpComplexJacquetEntireContinuation_succ` treats `GL_{r+1}(ℂ)`. Let `F` be a flat family, `Φ` the
+`kpComplexJacquetApproximation_succ` treats `GL_{r+1}(ℂ)`. Let `F` be a flat family, `Φ` the
 common restriction of the `F s` to `U(r+1)`, and `μ` the normalized Haar measure on `U(r+1)`.
 
 1. *Approximation.* Let `w_t` be the normalized polynomial peaks of `UnitaryNormalizedPeaks` at
@@ -84,3 +84,21 @@ common restriction of the `F s` to `U(r+1)`, and `μ` the normalized Haar measur
 
 `kpComplexJacquetEntireContinuation_of_seminormBound` handles `r = 0` directly: `ℂ^0` is a
 point, so the Jacquet integral itself is entire. For `r + 1` it applies the previous theorem.
+
+## Compatibility with right averages
+
+`KPComplexJacquetApproximation k F` records the approximating sequence itself.
+The normalized peaks $w_t$ approximate evaluation at the identity on every
+continuous function on the unitary group. This follows by evaluating the
+uniform convolution convergence at $1$ and using the right-average formula.
+The standard sections $H_t$ of the convolved profiles satisfy
+\[
+H_t(s)(x)=\int_{U(r+1)} w_t(y) F(s)(xy)\,d\mu(y)
+\]
+for normalized Haar measure $\mu$. To extend the profile identity to $x$,
+write $x$ as diagonal times upper unipotent times unitary. The principal
+series character is independent of $y$ and comes outside the integral.
+Flatness identifies the resulting unitary values with the profile at zero.
+Thus the same compact averages approximate the entire Jacquet values at
+every parameter. `kpComplexJacquetEntireContinuation_succ` retains just the
+limiting entire function and its agreement with the integral.

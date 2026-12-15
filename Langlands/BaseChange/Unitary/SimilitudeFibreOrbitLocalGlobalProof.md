@@ -1,0 +1,9 @@
+# Detecting adelic orbits by their local classes
+
+The proof of `similitudeFibreOrbitLocalGlobal` applies `similitudeFibreRationalApproximation` to a norm-one point of either fibre. A rational point has closed adelic orbit by `similitudeRationalOrbitClosed`, using compactness modulo the positive scalar torus. When the original point and the rational point are conjugate, `adelicTwistedOrbitLocalGlobal` with empty exceptional set gives the two conclusions for the full group. This covers the ordinary case and part of the twisted case.
+
+In the remaining case the twisted local classes agree outside the stabilizing place and the cyclic degree is even. The same adelic argument with a singleton exceptional set reduces the closedness problem to that one local orbit. At this place the even degree gives an embedding of the CM field in the extended coefficient algebra. By `similitudeSplitNormConjugacy` the stable norm fibre equals the preimage under the continuous ordered norm of the ordinary orbit of the diagonal rational parameter. This orbit is closed by `similitudeRationalOrbitClosed` applied to the upper group with identity twist.
+
+To see why each twisted class is relatively open in that closed fibre, take the representatives supplied by finite matching. Through each representative take a local section over a window in the ordinary centralizer. The twisted saturation of the section is open by `SimilitudeFibrePatch.isOpen_box`. If a point in this saturation is in the original fibre, uniqueness of the stable parameter up to stable conjugacy and separation on the window force the section parameter to equal one. Thus the saturation meets the fibre exactly in the chosen class. The criterion `isClosed_range_twistedConj_of_locally` now gives closedness.
+
+Finally `isConj_normOne_iff` and `twistedConjugate_normOne_iff` remove the positive scalar component of any adelic conjugator between norm-one points.

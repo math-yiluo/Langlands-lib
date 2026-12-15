@@ -1,4 +1,5 @@
 import Batteries.Tactic.OpenPrivate
+import Langlands.Representation.Archimedean.ComplexDuality.GramWeight
 import Langlands.Analysis.Meromorphic.SliceMeasurability
 import Langlands.Covering.KazhdanPatterson.KPComplexJacquetEntireContinuationStatement
 import Langlands.Covering.KazhdanPatterson.KPComplexJacquetContinuationSeminormBoundStatement
@@ -167,12 +168,29 @@ theorem integral_sub_mul_eq_leftConvolution_sub {n : ℕ} [MeasurableSpace (U n)
 
 /-! ## The reduction -/
 
-/-- The reduction in rank `r + 1`. -/
-theorem kpComplexJacquetEntireContinuation_succ
+/-- A smooth flat family is approximated by compact-finite right averages. The same
+kernels recover evaluation at the identity on every continuous function, and the
+entire continuations of the Jacquet integrals converge at every parameter. -/
+def KPComplexJacquetApproximation {n : ℕ} (k : Fin n → ℤ)
+    (F : (Fin n → ℂ) → G n → ℂ) : Prop :=
+  let μ := ComplexGodement.compactMatrixHaar n
+  ∃ (w : ℕ → C(U n, ℂ)) (H : ℕ → (Fin n → ℂ) → G n → ℂ)
+      (c : ℕ → (Fin n → ℂ) → ℂ) (c₀ : (Fin n → ℂ) → ℂ),
+    (∀ u : C(U n, ℂ), Tendsto (fun t => ∫ y, w t y * u y ∂μ) atTop (𝓝 (u 1))) ∧
+    (∀ t, IsKPComplexFlatFamily k (H t)) ∧
+    (∀ t s, H t s ∈ kFiniteFunctions (principalSeries ℂ n (kpComplexCharacterFamily k s))
+      (unitaryCompact ℂ n)) ∧
+    (∀ t s x, H t s x = ∫ y, w t y * F s (x * Unitary.toUnits y) ∂μ) ∧
+    (∀ t, Differentiable ℂ (c t)) ∧
+    (∀ t, ∀ s ∈ kpComplexDominantRegion n, c t s = kpComplexCoordinateJacquetIntegral (H t s)) ∧
+    (∀ s, Tendsto (fun t => c t s) atTop (𝓝 (c₀ s))) ∧ Differentiable ℂ c₀ ∧
+    ∀ s ∈ kpComplexDominantRegion n, c₀ s = kpComplexCoordinateJacquetIntegral (F s)
+
+/-- The normalized peaks give the approximation in positive rank. -/
+theorem kpComplexJacquetApproximation_succ
     (hSB : KPComplexJacquetContinuationSeminormBoundStatement) (k : Fin (r + 1) → ℤ)
     (F : (Fin (r + 1) → ℂ) → G (r + 1) → ℂ) (hF : IsKPComplexFlatFamily k F) :
-    ∃ c : (Fin (r + 1) → ℂ) → ℂ, Differentiable ℂ c ∧
-      ∀ s ∈ kpComplexDominantRegion (r + 1), c s = kpComplexCoordinateJacquetIntegral (F s) := by
+    KPComplexJacquetApproximation k F := by
   classical
   -- normalized Haar measure on `U(r+1)` and the normalized polynomial peaks
   let μ := ComplexGodement.compactMatrixHaar (r + 1)
@@ -289,7 +307,33 @@ theorem kpComplexJacquetEntireContinuation_succ
     rw [← differentiableOn_univ]
     exact differentiableOn_of_tendstoLocallyUniformlyOn_pi (r + 1) isOpen_univ hloc
       (Eventually.of_forall fun t => (hcd t).differentiableOn)
-  refine ⟨c₀, hdiff, fun s hs => ?_⟩
+  have hflat (t : ℕ) : IsKPComplexFlatFamily k (Gt t) := by
+    refine ⟨fun s => (hGmem t s).1, fun s s' κ hκ => ?_⟩
+    obtain ⟨y, rfl⟩ := hunit κ hκ
+    rw [hGunit, hGunit]
+  refine ⟨w, Gt, c, c₀, ?_, hflat, hGmem, ?_, hcd, hcJ, hc₀, hdiff, fun s hs => ?_⟩
+  · intro u
+    have hev : Continuous (fun f : C(U (r + 1), ℂ) => f 1) := by fun_prop
+    have ht := (hev.tendsto u).comp
+      (tendsto_leftConvolution μ hCp hPos hMass hMom' hRight u)
+    apply ht.congr'
+    filter_upwards with t
+    change leftConvolution μ (w t) u 1 = _
+    simp only [hRight, one_mul]
+    rfl
+  · intro t s x
+    obtain ⟨a, z, κ, hκ, rfl⟩ := ComplexDuality.exists_diagonalUnits_mul_upperUnipotent_mul_unitary x
+    obtain ⟨y, rfl⟩ := hunit κ hκ
+    rw [((hflat t).1 s).2 a z, hGunit]
+    change _ * leftConvolution μ (w t) Φ y = _
+    rw [hRight, ← integral_const_mul]
+    refine integral_congr_ae (Filter.Eventually.of_forall fun b => ?_)
+    dsimp only
+    have he : (Unitary.toUnits y : G (r + 1)) * Unitary.toUnits b = Unitary.toUnits (y * b) :=
+      Units.ext rfl
+    rw [mul_assoc (_ * (_ : G (r + 1))) _ _, (hF.1 s).2 a z, he,
+      hF.2 s 0 _ (show Unitary.toUnits (y * b) ∈ unitaryCompact ℂ (r + 1) from (y * b).2)]
+    exact mul_left_comm _ _ _
   -- identification with the Jacquet integral at dominant parameters
   have hconv : Tendsto (fun t => c t s) atTop
       (𝓝 (kpComplexCoordinateJacquetIntegral (F s))) := by
@@ -307,6 +351,16 @@ theorem kpComplexJacquetEntireContinuation_succ
     rw [Pi.sub_apply, hGunit, hF.2 s 0 _ hκ]
     exact ContinuousMap.norm_coe_le_norm (leftConvolution μ (w t) Φ - Φ) κ'
   exact tendsto_nhds_unique (hc₀ s) hconv
+
+/-- The reduction in rank `r + 1`. -/
+theorem kpComplexJacquetEntireContinuation_succ
+    (hSB : KPComplexJacquetContinuationSeminormBoundStatement) (k : Fin (r + 1) → ℤ)
+    (F : (Fin (r + 1) → ℂ) → G (r + 1) → ℂ) (hF : IsKPComplexFlatFamily k F) :
+    ∃ c : (Fin (r + 1) → ℂ) → ℂ, Differentiable ℂ c ∧
+      ∀ s ∈ kpComplexDominantRegion (r + 1), c s = kpComplexCoordinateJacquetIntegral (F s) := by
+  obtain ⟨_, _, _, c, _, _, _, _, _, _, _, hd, he⟩ :=
+    kpComplexJacquetApproximation_succ hSB k F hF
+  exact ⟨c, hd, he⟩
 
 /-- **Reduction.** The seminorm bound for the compact-finite flat families implies the entire
 continuation of the Jacquet integral in every flat family. -/

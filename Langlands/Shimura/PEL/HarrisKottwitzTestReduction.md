@@ -1,0 +1,5 @@
+# Reduction of the scaled inverse
+
+`CrystalPeriod.testEntries` restricts the geometric coordinates of an element of the matrix order to the geometric integers at one CM label. `testReduction` reduces all these entries into a field via a chosen residue embedding. These maps express the elementary divisor calculation for the Harris local test in the same kind of matrix product as the reduction of the prime-local order.
+
+For an extension point $\delta$ satisfying the two matrix bounds, `MatrixBounds.scaledInverse` is $p\delta^{-1}$ in the order. `BinaryPosition.rank` computes the rank in each factor of its reduction in characteristic $p$. Multiplication of $\delta$ by level elements on the two sides multiplies the scaled inverse by integral units in reverse order. Their reductions have unit determinant, so this preserves the rank. On the diagonal representative, a labelled exponent of zero contributes $p$ and a labelled exponent of one contributes $1$. Thus the number of nonzero entries on the reduced diagonal is precisely the corresponding binary count.

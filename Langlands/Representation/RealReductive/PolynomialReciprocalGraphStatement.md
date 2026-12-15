@@ -1,0 +1,7 @@
+# Polynomial graphs for successive reciprocal choices
+
+`ReciprocalSteps` models repeated left multiplication in a finite-dimensional complex normed algebra. This construction abstracts the two choices of argument in a root gallery. Each multiplier is polynomial in real coordinates and complex $C^1$. Starting from $T$, `op` recursively forms the partial products $T_{i+1}=M_i(a_i)T_i$. The parameter $s_i$ in `param` is a fixed complex affine functional of $T_i$. For each index a fixed Boolean selects one of the equations $a_i-s_i=0$ and $s_i a_i-1=0$. Their left sides form `residual`.
+
+`PolynomialReciprocalGraphStatement` says that the parameter and residual maps are polynomial in real coordinates and complex $C^1$ at every solution. Near a solution one can take the arguments to depend in a complex $C^1$ manner at the base point on the initial element. A tangent vector annihilating the residual differential with zero initial variation has zero argument variation. In general, the initial product variation is the initial component of the vector, and each parameter variation is the linear part of its affine functional applied to the current product variation. If that parameter variation is zero, the next product variation is just the current variation multiplied on the left by the current multiplier.
+
+The local section and propagation conclusions arise from the triangular dependence of the parameters on earlier arguments and the implicit function theorem.

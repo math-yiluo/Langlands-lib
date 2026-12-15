@@ -1,0 +1,5 @@
+# Replacing regular elementary traces by spherical traces
+
+J.-P. Labesse, *Fonctions élémentaires et lemme fondamental pour le changement de base stable*, Duke Math. J. 61 (1990), Proposition 9, pp. 527–528, passes from equality on regular elementary pairs to equality on spherical norm pairs.
+
+The proof supplies the elementary weights and ordinary spherical separation to `unramifiedSimilitudeSphericalTraceReplacement_of`. That reduction constructs twisted separation for the canonical cyclic action. It identifies the given regular elementary functions with torus tests using uniformizer representatives modulo the compact torus. The trace expansions and the vanishing terms are treated separately, including the zero twisted distribution for a reducible restriction. A jointly regular shift permits interpolation of the finite sums. The two spherical values use the same prescription on characters by the Satake norm pair condition. Applying the interpolation functional to the elementary equality therefore gives the stated equality of spherical traces.
