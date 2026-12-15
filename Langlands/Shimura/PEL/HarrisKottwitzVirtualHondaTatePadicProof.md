@@ -1,0 +1,7 @@
+# Realizing the field centralizer by descent and duality
+
+`virtualPadicCommutant` takes the integral realization of a finite Dieudonné source supplied by `finiteDieudonne` over the algebraically closed residue field. The geometric abelian scheme has dimension $d$, so its tower has height $2d$. An integral basis therefore gives a spanning Witt lattice in a rational space of dimension $2d$. The Verschiebung relation makes rational Frobenius injective.
+
+`virtualCrystalAction` gives a faithful action of the opposite of the full extension of the geometric endomorphism algebra to $\mathbb Q_p$. Restrict to the opposite of the extended field centralizer. This restriction is faithful by flatness. Extend the field action to Witt fractions, using commutativity of the field to interpret pullback as an action. The tensor product centralizer formula gives commutation of these two actions, and rational Frobenius commutes with both on rational endomorphisms.
+
+Since $\rho(g)$ is virtual Frobenius, `VirtualDieudonne.FiniteSource.period` identifies the $r$th Frobenius image of this lattice with its image under the pullback of $\rho(g)$. Apply `virtualWittNorm` with the given cyclic norm. The resulting $\mathbb Q_p$-space carries a faithful action of the opposite algebra and has dimension $2d$. Dualizing gives the desired left action. It remains faithful because evaluation into the double dual is injective.
