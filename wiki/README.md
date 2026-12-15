@@ -15,7 +15,7 @@ results are its Lean declarations.
 
 - [Real twisted character relations in Appendix E](../notes/endoscopy/real-character-relations.md) — Explains the outer coset trace for even special orthogonal groups, the two globalizations for tempered transfer and the effect of varying the principal L-embedding on both character and transfer factor.
 
-- [The weighted fundamental lemma from Lie algebras to twisted groups](../notes/endoscopy/weighted-fundamental-lemma.md) — Compares the two Lie algebra identities with twisted hyperspecial transfer, the germ arguments and the global uses in Mœglin–Waldspurger, recording the coefficient correction and the remaining comparison obligations.
+- [The weighted fundamental lemma from Lie algebras to twisted groups](../notes/endoscopy/weighted-fundamental-lemma.md) — Traces Waldspurger’s corrected descent from the two Lie algebra identities, compares the coefficient with the Library’s lattice formula and identifies the regular, germ and global inputs to Mœglin–Waldspurger.
 
 - [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covers, genuine local representations, multisegment classifications, exceptional representations, global Eisenstein series and their Whittaker coefficients, the scope of the compact-finite continuation and residue theorems, compact averaging for finite-place isotypy, and the local and global metaplectic correspondence.
 
