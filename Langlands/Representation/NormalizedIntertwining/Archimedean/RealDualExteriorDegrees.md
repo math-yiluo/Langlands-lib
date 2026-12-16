@@ -1,0 +1,9 @@
+# Central image bounds from the exterior bidegrees
+
+Let two ordered blocks $i<j$ exhaust the real Levi. Use the diagonal tensor action on the two inducing spaces tensored with the shifted dual exterior power of total degree $r$ and trace twist $c$. The map `dualExteriorAttach` groups the two block vectors and combines their exterior coefficients by `dualInclusionAt` for a bidegree $p+q=r$.
+
+`RealDualExteriorDegrees` fixes a character $\nu$ of the Levi enveloping center and a subspace $T$ of the diagonal tensor. Suppose that for every bidegree there is a Levi central element with nonzero value at $\nu$ that sends the attached image into $T$. Then one Levi central element with nonzero value at $\nu$ sends the whole diagonal tensor into $T$.
+
+`dualExteriorAttach_span` uses `TranslationSplit.dualInclusion_span` and the tensor interchange isomorphism to show that the attached images span. Each image is invariant under the Levi Lie algebra by `dualExterior_diagonal` and `realDiagonalAttach_action`, hence under its enveloping algebra by `lift_apply_mem`. In `realDualExteriorDegrees`, multiply the central elements over the $r+1$ possible first degrees. On each image, commute its particular factor to the left so that it acts last. All other factors preserve that image. Thus the product works without a stability assumption on $T$.
+
+The companion result `dualExterior_signed` concerns the grading on the tensor of the compact Levi product with the finite coefficient. For a two-block shape with first size $a$ and $ac=t$ a natural number, both ends of the integral grading are bounded. Indeed each dual basis index splits into two subsets by `join_eq` from `RealDualExteriorSplit`, giving eigenvalue $t-p$ by `dualExterior_grade`. The finite basis argument `finite_grades` in `RealExteriorSignedGrades` yields both tail bounds.

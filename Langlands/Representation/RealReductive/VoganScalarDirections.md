@@ -1,0 +1,7 @@
+# Scalar directions in derived coinduction
+
+`ScalarDirections F` consists of a linear map from a pair module $F$ to the Lie algebra, equivariant for both adjoint actions, and an invariant linear functional on $F$. `Acts` prescribes that each direction act on a module by the corresponding scalar. This formulation allows the split and nilpotent directions of a parabolic to be treated together.
+
+On any pair module $V$, `difference` maps $x\otimes y$ to the action of the direction of $y$ on $x$ minus the prescribed multiple of $x$. The bracket relation and the two invariance conditions make it an intertwiner. Naturality gives a comparison from the tensor complex to the original complex.
+
+Suppose the input of derived coinduction has the prescribed scalar action. Tensoring its resolution over the field with the direction module preserves exactness. On this tensor complex the difference kills the degree-zero cycles by naturality at the augmentation. Thus `Comparison.nullAt` gives a homotopy equation in every degree. For a direction module on the target pair and compatible directions and weights on its restriction, tensoring the counits by the identity gives the test map of `Comparison.NullAt.adjoint`. The differences commute with this map by the Lie intertwining property of the counits. Hence the output difference takes cycles tensored with directions to boundaries. Applying the cohomology projection proves `derived`.

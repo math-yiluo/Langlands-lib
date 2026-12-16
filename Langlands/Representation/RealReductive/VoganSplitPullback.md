@@ -1,0 +1,7 @@
+# Pullback of a split extension of pairs
+
+Given `D : SplitPairInduction P Q N` and a map $i:A\to P$, form the pair with the compact group of $A$ and Lie algebra consisting of pairs $(b,m)$ satisfying $i(b)=p(m)$, where $p$ is the projection in $D$. The compact Lie algebra and tangent curves are transported from $A$ along the section $b\mapsto (b,s(i(b)))$. The coordinatewise adjoint action preserves this relation. The map `pullMap` to $Q$ uses the second coordinate and the compact group map of $i$.
+
+For geometric $i$ and tangent curves starting at the identity in $A$, `pull` equips this pair with split induction data over $A$. The regular module of the kernel is simply restricted along `pullMap`. Consequently free induction on either side of the square uses the same tensor coordinates. `free_restrict` compares their actions on pure tensors.
+
+The purpose of this construction is `onSection_adjoint`. Given a counit for coinduction along `pullMap`, restrict its source and target to their sections. For a test module of $P$, extend the test map from its restriction to $A$ freely over the kernel. By `free_restrict`, the extended map is defined on the restriction of the free module over $Q$. Apply the given counit adjunction and restrict the lift to the generators. Conversely any lift on the section extends freely, and its composition with the counit agrees with the original extended test map on generators. Uniqueness in both universal properties proves the required uniqueness on the section.

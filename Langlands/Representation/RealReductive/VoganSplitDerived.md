@@ -1,0 +1,7 @@
+# Derived coinduction on the sections of a split pullback
+
+For the fiber product in `VoganSplitPullback`, `onSection_derived` identifies the restriction of any derived right adjoint value along the second projection as a derived right adjoint value along the original map. Restriction along the source section preserves injectives by free induction. The underlying vector spaces and linear maps stay fixed, so the resolution remains exact and the cohomology projection still represents cohomology after restriction. The termwise adjunction on the restricted complexes follows from `onSection_adjoint`.
+
+The intended application is to parabolic coefficients whose kernel directions include a split summand acting by scalars. `HasKernelCharacter` prescribes the action of each such kernel generator by a linear functional. If two modules have this same scalar action, an equivalence on the section respects the full actions by decomposing each Lie algebra element into a section part and a kernel part.
+
+`derived_of_section` gives a conditional converse. Suppose the proposed output has the prescribed action and all derived values of the given input in the common universe have that action too. Choose one such value by existence of derived coinduction. The first result and uniqueness on the section identify its restriction with the restriction of the proposed output. The preceding equivalence argument then identifies the full modules.

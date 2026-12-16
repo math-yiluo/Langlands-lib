@@ -1,0 +1,7 @@
+# Recovering parity on the first factor
+
+`GlobalGL.extremalPairing` pairs the first monomial column in the left input with the last in the right input. This gives a direct argument for the effect of an Arthur block on the sign of a conjugate self-dual representation, as used in [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, §§1.5 and 5.2](https://arxiv.org/abs/2410.13504v3).
+
+Suppose $B$ is nondegenerate and invariant in the conjugate sense on a tensor product $\phi\boxtimes S_n$, with trivial conjugation on the Arthur factor. Invariance under $\operatorname{diag}(2,1/2)$ forces the first column to pair to zero with each column $r\ne n-1$. Indeed the two weights have product $2^{n-1}2^{n-1-r}/2^r\ne 1$, by strict increase of the natural powers of two. Hence a vector in the left radical of the restricted form has first column orthogonal to every column. The column decomposition, nondegeneracy of $B$ and injectivity of the first column force the vector to vanish. This proves nondegeneracy in finite dimension. Invariance under the first factor follows from its action on individual columns.
+
+For `TensorFormula.parity_first`, exchange the arguments by the parity identity for $B$, which introduces $\varepsilon$ and the action of the square of the conjugating lift. The Weyl representative exchanges the last and first columns with scalars $(-1)^{n-1}$ and $1$. The square acts through $\phi$ on the first column, so the resulting pairing exhibits parity $\varepsilon(-1)^{n-1}$ for $\phi$. The argument includes $n=1$ and needs no irreducibility of $\phi$.

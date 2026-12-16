@@ -1,0 +1,8 @@
+# A common square-integrable bound on selected constant terms
+
+`kpChamberIdealBound` proves `KPChamberIdealBoundStatement`. The chamber is chosen before the measure and the ideal.
+
+1. Use the standard diagonal torus and upper triangular minimal parabolic for $\mathrm{GL}_2$. Apply `radialRemainderSet` and lift norm-one representatives to the tagged set, as in `nonempty_traceChamber`. By `GeneralLinearStandardFamily.simpleRelativeRoots_eq` the simple root set is a singleton. Every nonempty tag therefore selects the same minimal parabolic, indexed by $J=\varnothing$.
+2. Write the representative at $x$ as $u(x)a(x)t(x)$ with $u$ in the lifted radical, $a$ above the positive central torus and $t$ in one compact set. For a quotient function $f$, consider its translate by $t(x)^{-1}y$. The normalized radical integral commutes with this translation. The factor $t(x)$ cancels and `constantTerm_invariant` removes $u(x)$. The result on a nonempty tag is the constant term at $a(x)y$. On an empty tag the selected term vanishes.
+3. For a fixed measure and cofinite ideal, index the family by all square-integrable functions satisfying `TraceSmooth` in some degree whose pullbacks are annihilated by the ideal. Each pullback is invariant under the rational lift. By `standardRadialFamily`, the functions of $a$ given by the constant terms at $ay$, as $f$ and $y$ vary, span a finite-dimensional space. Evaluation at $a(x)$ on nonempty tags and zero elsewhere defines a linear map on this space. Its image contains all the selected terms with the compact right factor removed.
+4. Apply `kpChamberRadialSpan` to this family and the chosen compact set. It gives a single continuous square-integrable majorant at least one, with a separate nonnegative factor for each function.

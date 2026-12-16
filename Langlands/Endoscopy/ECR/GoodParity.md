@@ -1,0 +1,9 @@
+# Good parity determines the length parity
+
+This module explains the parity of the lengths in the generator calculation of [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Corollary 4.4.5 and §5.2](https://arxiv.org/abs/2410.13504v3). As in `WeilAubert`, the length is read on the Arthur side after interchange of the two copies of $\mathrm{SL}_2$.
+
+Take a tensor presentation $X=\phi\boxtimes S_n$ of conjugate parity $\varepsilon$. By restricting the pairing to extremal columns, $\phi$ has sign $\varepsilon(-1)^{n-1}$. `QuadraticWeilLift.wdWeil_hasParity` shows that this sign survives restriction along the graph of the Weil norm diagonal. Write $a$ for the norm diagonal of the chosen Weil lift. Its square is the norm diagonal of the square of the lift. We use the correction $(1,a^{-1})$ in `HasParity.pullback`, since it commutes with the graph and its square cancels the extra diagonal. This works also for lifts of nontrivial norm.
+
+Equality of base classes yields an equivalence of the underlying irreducible Weil representations. Pull back the second pairing through the equivalence. Uniqueness of parity then identifies $\varepsilon(-1)^{n-1}$ and $\varepsilon(-1)^{n'-1}$ for two blocks of common sign. Cancelling the nonzero sign and multiplying by $-1$ proves `WeilArthurBlock.even_iff_of_base_eq`.
+
+`WeilDecomposition.ofParity` obtains the invariant first-factor pairings from the common sign of the good tensor presentations. The realizations and dual equivalences for the paired part remain inputs. For the packet constructed from `WeilAubert`, `pairing_generator_of_parity` now derives the required length condition. The multiplier on a generator is $1$ for even length and $-(-1)^{m(\rho)}$ for odd length, where the multiplicity counts all lengths and the paired part. This calculation uses the supplied packet and Aubert data and does not establish their endoscopic transfer identities.

@@ -1,4 +1,4 @@
-import Langlands.Covering.KazhdanPatterson.KPArchMatchingOperator
+import Langlands.Covering.KazhdanPatterson.KPArchScalarTransfer
 import Langlands.Global.ArchimedeanPlaceModel
 
 /-! # Triangular integrals for the matching operators -/
@@ -51,7 +51,10 @@ structure TriangleMatching where
       ∀ a b, (∫ z, op.apply f (lift a b z) ∂ν) =
         ∫ z, f ((modelIso P).symm (triangle a b z)) ∂ν
 
-theorem nonempty_triangleMatching : Nonempty (TriangleMatching P C he) := by
+/-- A triangular matching whose operator also has the scalar normalization. -/
+abbrev TriangleMatching.WithCenter := {D : TriangleMatching P C he // MatchesCenter D.op}
+
+theorem nonempty_triangleMatchingWithCenter : Nonempty (TriangleMatching.WithCenter P C he) := by
   cases P with
   | @ofIsReal v hv =>
     have hn : n = 2 := (eq_one_or_eq_two_of_isReal hζ hv).resolve_left (by
@@ -76,10 +79,10 @@ theorem nonempty_triangleMatching : Nonempty (TriangleMatching P C he) := by
         σ.transfer χ B y * f (e.symm (d (p y))) = σ.transfer χ (f ∘ e.symm) y := by
       simp only [PolarSection.transfer, halfTransfer, B, d, Complex.real_smul, Function.comp_apply]
       split <;> simp [p, mul_assoc]
-    refine ⟨⟨⟨e.symm ∘ d ∘ e, e.symm.toHomeomorph.isProperMap.comp (hd.comp e.toHomeomorph.isProperMap),
+    refine ⟨⟨⟨⟨e.symm ∘ d ∘ e, e.symm.toHomeomorph.isProperMap.comp (hd.comp e.toHomeomorph.isProperMap),
       σ.transfer χ B, σ.continuous_transfer χ hp hχ continuous_const,
       anti_of_kernel C p hk _ (σ.transfer_mul χ B), ?_⟩,
-      fun a b z => σ.lift (triangle (a ^ 2) (b ^ 2) z), ?_, ?_, ?_⟩⟩
+      fun a b z => σ.lift (triangle (a ^ 2) (b ^ 2) z), ?_, ?_, ?_⟩, ?_⟩⟩
     · intro f hf x hx
       have h := real_regular_match C hv x (kpTrace_ne_zero_of_regular_even he x hx) hx χ
         (f ∘ e.symm) (hf.1.comp e.symm.continuous) (hf.2.2.1 hv) σ
@@ -94,6 +97,7 @@ theorem nonempty_triangleMatching : Nonempty (TriangleMatching P C he) := by
       apply integral_congr_ae
       filter_upwards with z
       exact hval f _
+    · exact MatchesCenter.of_real hv _ χ σ hval
   | @ofIsComplex v hv =>
     let := C.topology (.inr v)
     let := C.group (.inr v)
@@ -112,12 +116,12 @@ theorem nonempty_triangleMatching : Nonempty (TriangleMatching P C he) := by
         complexTransfer p j hj χ n B y * f (e.symm (d (p y))) =
           complexTransfer p j hj χ n (f ∘ e.symm) y := by
       simp [complexTransfer, radialTransfer, B, d, Complex.real_smul, mul_assoc]
-    refine ⟨⟨⟨e.symm ∘ d ∘ e, e.symm.toHomeomorph.isProperMap.comp (hd.comp e.toHomeomorph.isProperMap),
+    refine ⟨⟨⟨⟨e.symm ∘ d ∘ e, e.symm.toHomeomorph.isProperMap.comp (hd.comp e.toHomeomorph.isProperMap),
       complexTransfer p j hj χ n B,
       continuous_complexTransfer p j hj χ n hp (complexProjection_finite C hv) (NeZero.pos n)
         (continuous_complexLift C hv) continuous_const,
       anti_of_kernel C p hk _ (complexTransfer_mul p j hj χ n B), ?_⟩,
-      fun a b z => j (triangle (a ^ n) (b ^ n) z), ?_, ?_, ?_⟩⟩
+      fun a b z => j (triangle (a ^ n) (b ^ n) z), ?_, ?_, ?_⟩, ?_⟩⟩
     · intro f hf x hx
       have h := complex_regular_match C hv x hx χ (f ∘ e.symm)
         (hf.1.comp e.symm.continuous) (hf.2.2.2 hv)
@@ -135,5 +139,10 @@ theorem nonempty_triangleMatching : Nonempty (TriangleMatching P C he) := by
       apply integral_congr_ae
       filter_upwards with z
       exact hval f _
+
+    · exact MatchesCenter.of_complex hv _ χ hval
+
+theorem nonempty_triangleMatching : Nonempty (TriangleMatching P C he) :=
+  (nonempty_triangleMatchingWithCenter P C he).map Subtype.val
 
 end Langlands.KazhdanPatterson.KPArchRadial
