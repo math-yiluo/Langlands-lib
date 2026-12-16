@@ -1,0 +1,9 @@
+# Genuine discrete summands at a fixed type and finite levels
+
+Fix the cover, a finite set $V$ of places and local splitting data there. For any genuine discrete summand in the automorphic quotient with finite right invariant measure, `KPTraceCoverData.cellModel` chooses a local competitor at each selected place. The discrete finite component theorem gives an irreducible admissible isotypic model, and `kpTraceIsotypic` gives the scalar action of the local coefficient group. This packages the model in `KPCellCompetitor` with the topology of the specified splitting. `cellModel_isotypic` records its occurrence.
+
+Given a weight factorization `TraceWeightFactor` with infinite functional $z$, `cellModel_weight` evaluates the discrete trace weight of the summand at its label. It is the product of the local character distributions of these models times $z(g)$ for the kernel $g$ at infinity. The same models work for every test and choice of Haar measures.
+
+`coverFixedType` selects the genuine summands of a decomposition with the given label, nonzero fixed vectors at the indicated levels, and a weight factorization by the integrated trace of an irreducible unitary representation of the prescribed type at infinity.
+
+`finite_coverFixedType` assumes an orthogonal irreducible decomposition of the discrete part, tameness outside $V$, `traceLevelSmoothing` for this label, an irreducible unitary type and compact open levels. For each family of local tests and each infinite kernel, `traceTest_traceClass` and `traceTest_range` give the trace class and discrete range conditions for `hasSum_kpDiscreteTraceWeight`. Restricting the resulting summable family to genuine summands preserves summability. The local product evaluation then applies `finite_kpFixedTypeTerm`, giving finiteness of the selected set. Taking its image under `cellModel` therefore gives finite sets of genuine competitors for cell projection.

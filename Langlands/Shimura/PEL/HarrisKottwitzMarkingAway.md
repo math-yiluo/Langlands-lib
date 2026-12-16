@@ -1,0 +1,7 @@
+# Uniqueness of the away form classes of a virtual reference
+
+`VirtualReference.gramRelatedAt_of_matchesAway` considers a virtual reference of regular rational type in the division case. Suppose two families of units of its Frobenius field give matches with the same away entry by changing the polarization via the field action. The two families give Gram-related units in the ambient algebra at every away completion. No fixedness of the units is required.
+
+`AwayCoordinates` combines the two-sided frame supplied by `VirtualReference.tate` with a trivialization of the Tate twist. One can take the trivialization of either matching frame. In these coordinates a matching frame commutes with left multiplication by rational elements. `VirtualForms.exists_right_unit` extends this identity to all tensors and evaluates the resulting map at one to obtain a right multiplier. The twist coordinate changes by a scalar unit. Intertwining Frobenius gives the conjugation identity at one, and `VirtualAway.change_form` moves the change of polarization to the second argument of the pairing. This proves `AwayCoordinates.frameEquation`.
+
+The framed reference form is perfect by `VirtualAway.framedForm_perfect`, using the dimension and polarization of the reference and invertibility of the prime-to-$p$ indices. The prescribed adjoints for the field action give the right adjoint identity on the frame by Weil functoriality. Applying `VirtualForms.FrameEquation.gramRelatedAt` with evaluation at each place gives the claim.

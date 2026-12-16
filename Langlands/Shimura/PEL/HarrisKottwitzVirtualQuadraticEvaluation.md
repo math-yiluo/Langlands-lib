@@ -1,0 +1,7 @@
+# Evaluations on the two integral eigenspaces
+
+`CrystalPeriod.QuadraticEvaluation` records a family on $J\otimes_{\mathbb Q} M$ with values in Witt-linear functionals on a lattice $X$ taking values in the Witt fraction field. It requires compatibility with the embedding of $J$, the action of the integral generator of the quadratic field $L$, and separation of vectors by evaluations at $1\otimes m$.
+
+On either eigenspace of the generator action, `scalar` extends the generator law to all of $L$ by induction on the generated algebra. Consequently evaluation at an $L$-basis of $M$ gives an injective map of that eigenspace into a product of copies of the fraction field. The images of an integral basis remain linearly independent over the fraction field. This proves both `rank_le` and `det_ne_zero` for bases of the indicated sizes.
+
+For a quadratic operator with the two specified roots the eigenspaces are complementary. If the lattice has twice the rank of the field basis then each bound is an equality (`ranks`). `jointBasis` combines bases on these integral eigenspaces. Evaluating on `jointFamily`, which lists the field basis and its multiples by the generator, yields the two-block matrix of `matrix_jointBasis`. By the unit difference of the roots its determinant is nonzero and its order is the sum of the two component orders (`matrix_order`). These are the rank and determinant facts needed to compare an integral CM lattice with a family of rational functionals.

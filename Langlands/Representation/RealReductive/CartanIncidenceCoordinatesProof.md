@@ -1,0 +1,5 @@
+# Computing the incidence coordinate Jacobian
+
+`cartanIncidenceCoordinates` uses `centralMatrixCoordinates` for the matrix entries, their differential on central directions and the inverse-entry estimate. The separating weights determine the row choices in `cartanChartJacobian`. After choosing a row in each column, apply its linear coordinate map to the group matrix, negative factor, triangle and polynomial parameter output of `cartanIncidenceLift`. Projection, pairing and linear postcomposition preserve polynomiality.
+
+Keep the incidence equations and their lift. The coordinate value formula follows from evaluation of the linear map. The chain rule gives each derivative column by applying the same linear map to the four variations from the lift. The chart Jacobian identity now applies because the conjugating unit fixes the center. Substitute the product of the gallery diagonal entries for the positive determinant and use multiplicativity on the change of variables $K(1-T^{-1}P)$ to obtain the claimed equation.

@@ -1,0 +1,21 @@
+# Real orthogonal groups and the outer character sum
+
+This module specializes the representation-side comparison in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Appendix E.1, pp. 195–197, to a real group in the coordinates of `EvenOrthogonal`. Its source for the two versions of the packet sum is Kaletha–Mezo, arXiv:2605.06922v1, §5.2 and (6.1.1). It concerns the case of a **finite dual centralizer**.
+
+## Real points and centralizers
+
+The real quadratic space has dimension `2(m+1)` and discriminant represented by `d₀`. The full group has the topology induced by its embedding `realFullGL` in the general linear group in the given basis. The special group has the subgroup topology. The component group is the multiplicative form of `ZMod 2` with the discrete topology. These topology instances are scoped to `Langlands.Endoscopy.Real`. The isomorphism `σ` takes the nontrivial component to `-1`. Thus `realOuterAction` acts there by conjugation by the reflection in the trace-zero coordinate. Its continuity follows by composing continuous multiplication in the full group with the subgroup inclusion.
+
+For the real Weil section with discriminant character `realDiscriminant d₀ r hr`, the hypotheses are `IsL` on the standard image, finiteness of the centralizer in the dual special group and stability of the class under the outer action. In particular, finiteness modulo a positive-dimensional central torus would not suffice. The statement does not cover a split two-dimensional space with an infinite dual centralizer.
+
+`RealPacketProjection` gives the surjections `p` and `p₀` from the full and special centralizers to the two occurrence quotients. Every full centralizer element has unique block signs, and `p` projects these coordinates. The square for the inclusion of the special centralizer commutes via `κ`, the identification of the connected quotient with the determinant kernel. Consequently `connected_special` evaluates the transported character on an included element by applying the original pairing to `p₀`. The proof rewrites by the square and cancels `κ` with its inverse. The lemma `outer` computes the inverse component of a determinant-minus-one element using `σ`.
+
+## Scope of the sum comparison
+
+`RealOuterPacketStatement` asserts finiteness of the full centralizer, existence of an element in the outer component, and existence of a decomposition and projections as above with an odd-dimensional block and `HasComparison`. The latter quantifies over finite groups mapping onto the full centralizer, including the identity map. For a paired packet on the real special group and a containment correspondence as in `RefinedFibre.IsCorrespondence`, suppose the connected traces exist on the given subgroup, measure and test. Then the sum for arbitrary bounded extensions exists uniquely and agrees with the corrected refined sum, even if the latter uses a different lift of the same full pairing class. The correction character is a parameter. The construction of the normalized packets, identification of the Whittaker sign and the matching identity with the endoscopic stable character remain separate mathematical requirements.
+
+## Conditional proof
+
+`RealOuterPacketStatement.of_blocks` proves the reduction to six statements. `OrthogonalBlockExistenceStatement.realWeil` uses `OrthogonalSectionStatement` and `CommutingSemisimplicityStatement` to apply the block existence criterion. `OrthogonalBlockCentralizerStatement` then supplies finiteness and detects stability by an odd block. `OrthogonalBlockQuotientStatement` gives the two projections. The inclusion formula from `EvenOuterPacketStatement` converts the square into the one for `κ`. A preimage of the coordinate vector of an odd block has component `-1` since its dimension is one modulo two.
+
+Finally apply the even packet comparison to the composite of the refinement and `p`. Transfer uniqueness along the equivalence of the two sum predicates. For a second lift, its inverse component is unchanged, so apply the comparison again. The lemma `evenExtensionSum_eq` unfolds the weighted sum and rewrites the quotient element, the only dependence on the lift. This proves the comparison under the six stated inputs.

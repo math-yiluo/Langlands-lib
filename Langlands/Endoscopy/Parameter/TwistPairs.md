@@ -1,0 +1,9 @@
+# Character twists and the infinitesimal pair count
+
+This is a parameter-side compatibility for the statistic $r$ introduced after Lemma 4.1.2 of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, *Local intertwining relations and co-tempered A-packets* (arXiv:2410.13504v3, §4.1). The lemma itself concerns the representation-theoretic scalar $\beta$. Its assertion about the action on the twisted extension requires further comparison.
+
+For any equivalence $e$ intertwining two maps, `DualPairs.residual_map` identifies the fixed classes of odd multiplicity after reindexing. Surjectivity reduces the membership test to an image point, injectivity identifies the fixed-point equations, and the multiplicity at the image equals the original multiplicity. The resulting `pairCount_map` holds even without assuming stability of the multiset. For stable multisets under involutions it compares the numbers of pairs in the decompositions.
+
+`twistContinuous` is the ordinary twist by a continuous character with values in the complex units. `weilConstituents_twist` proves the corresponding multiset formula by applying injectivity of exact realization to the two coefficient vectors. The compatibility of realization with twisting identifies their images with the class of the twisted object. Evaluating at each twisted basis element then identifies the multiplicities. This argument also applies in the absence of a splitting into irreducibles.
+
+For a quadratic Weil lift, conjugate self-duality of the character makes the twist commute with conjugate duality on irreducible classes. `pairCount_twist` applies the reindexing formula. `infinitesimalPairs_of_twist` compares two families of nonarchimedean Arthur parameters when the diagonal Weil representations of the second family are isomorphic term by term to the twists of the first by this same character. The proof sums all constituents before counting pairs, so it includes pairs crossing summands.

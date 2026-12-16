@@ -1,0 +1,9 @@
+# Exponential germs of the Weyl-normalized character
+
+`HasExponentialGerm p f` means that on a neighborhood of zero, $f$ agrees with a finite complex linear combination of functions $x\mapsto\exp(l(x))$, where $l$ is a real-linear form with complex values satisfying $p$. The span description allows the zero function even for an empty set of forms. It gives closure under eventual equality, scalar multiplication and finite sums. Pullback along a continuous real-linear map $L$ replaces each form by $l\circ L$, as proved by induction on span membership.
+
+For a Cartan subalgebra $\mathfrak h$, `RepresentsCartanCharacter` selects forms whose complex extensions to the Cartan slice have a specified central character. If $\nu$ represents that character, `cartanSliceParameterCharacter_eq_iff` identifies the allowed exponentials with the range of the family indexed by the Weyl orbit map $w\mapsto w\nu$. The two spaces of linear combinations thus coincide. The map may have repetitions.
+
+`eventually_cartanSliceDenominator_eq_sqrt` applies the constant ratio theorem of `CartanSliceDenominatorSquare` to a small ball around zero. Regularity at the base point $b$ and continuity ensure that the discriminant stays nonzero throughout the ball. For a θ-stable Cartan and full zero group, the complex slice denominator on that ball therefore equals a constant nonzero multiple of $|D_G(b\exp x)|^{1/2}$.
+
+`hasExponentialGerm_iff_numerator` combines these two observations. For any choice of the weight bases defining the numerator, the normalized function $|D_G(b\exp x)|^{1/2}\theta(b\exp x)$ has such a germ exactly when the corresponding `HasCartanSliceNumerator` holds for some coefficients indexed by the Weyl group. The constant ratio is absorbed into the coefficients. Applying this at all regular points gives `hasSimpleCartanExpansions_of_exponentialGerm`, a criterion for the expansions of `SingularCartanSupport` suited to sums of pulled back characters.

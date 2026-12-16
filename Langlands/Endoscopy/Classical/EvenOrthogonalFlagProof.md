@@ -43,8 +43,9 @@ so the image is exactly the other completion.
 
 ## Why SO fixes each completion
 
-Let $g$ be in `borel`. Only $gU=U$ and the special isometry condition are
-needed. For a vector with $v=0$, pair its image with each left basis
+`stabilizes_completion` assumes $gU=U$ and the special isometry condition.
+For $g$ in `borel` these hold by definition. For a vector with $v=0$,
+pair its image with each left basis
 vector. Each such basis vector is the image under $g$ of an element of
 $U$, so every pairing vanishes. This proves preservation of $v=0$.
 

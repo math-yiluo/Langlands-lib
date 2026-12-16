@@ -1,0 +1,5 @@
+# Factoring the rapid remainder representatives
+
+`radialRemainderSet` proves `RadialRemainderSetStatement`. The construction follows `exists_rapidRemainderSet` in `CentralCoverNormOneRemainder`. To keep the given torus and cocharacter, first use `exists_siegelAlgebraicSetup_of_generic`, then construct the finite right Siegel cover for this setup. Intersect its preimage with the norm-one condition and tag lifted factorizations by a maximizing root log. The compact prefix lies in the minimal parabolic, and the finite projection lies in a fixed compact set. Thus `chamberRemainder_decay` gives the required rapid estimate.
+
+Project a tagged factorization to $n m a k$. The image of the intrinsic positive subgroup in the given torus remains positive. By `IsSiegelAlgebraicSetup.commute_torus_minimalLevi`, $a$ centralizes the entire minimal Levi and $n m a k=n a m k$. Use the prescribed lift of $n$ and the chosen lift of $a$. Removing their product on the left leaves a factor above $m k$. All such factors belong to the compact preimage of the compact Levi image times the compact subgroup and the finite set of right translations.

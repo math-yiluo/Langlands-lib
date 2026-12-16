@@ -1,0 +1,7 @@
+# CM determinant parity from Frobenius
+
+`WittQuadratic.cmEvaluationDet` evaluates the field basis and its multiples by the quadratic generator on a full integral basis of the Dieudonné module of the geometric CM fibre. The input `QuadraticEvaluation` specifies the functionals. For `evaluation_parity` the residue embedding must agree with the chosen Witt closure, and the Frobenius equation has a factor $z$ on the field side.
+
+Write $o(z)$ for the order of the component norm, $H$ for the sum of the Hodge multiplicities on the selected section, and $m$ for the corresponding sum of CM multiplicities. The input order relations are $o(z)=-H$ in the split case and $o(z)+H+q$ even in the inert case, where $q$ is the supplied pairing order. These are the relations supplied by `returned_field_order` for the two returned factors.
+
+The height of the geometric fibre gives twice the size of the field basis. Thus the two eigenspaces have the required ranks. The evaluation matrix identity and `cmComponent_order` express the difference of the source and target evaluation orders as $o(z)+m$. In the split case the same basis serves as source and target, so $H=m$. In the inert case Frobenius interchanges the two components, and modulo two this difference equals the sum of the orders. The block determinant calculation identifies the sum with the order of `cmEvaluationDet` in the combined integral basis. Its determinant is nonzero, and `RealParity` holds exactly when Frobenius fixes the quadratic embedding or the determinant order plus $q$ is even.

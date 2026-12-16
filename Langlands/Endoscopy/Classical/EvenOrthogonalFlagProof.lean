@@ -236,6 +236,18 @@ private theorem eps_completion (d : Fˣ) (r : F) :
     refine ⟨reflect m F w, ?_, (reflect m F).left_inv w⟩
     simpa using h (-r) w hw
 
+/-- In SO the stabilizer of the last common space fixes each split completion. -/
+theorem stabilizes_completion [CharZero F] {g : full m d} (hg : g ∈ special m d)
+    (hs : g ∈ (form m d).siegelParabolic (flag m F m)) {r : F} (hr : r ^ 2 = d.val) :
+    g ∈ (form m d).siegelParabolic (completion m r) := by
+  apply mem_siegelParabolic_of_le
+  intro v hv
+  obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.mp hv
+  obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hy
+  rw [map_add, map_smul]
+  exact Submodule.add_mem _ (Submodule.mem_sup_left (apply_mem_of_mem_siegelParabolic hs hx))
+    (Submodule.smul_mem _ a (mid_image (g := ⟨g, hg⟩) hs hr))
+
 /-- The common flag is fixed by the reflection. Over a split field the reflection
 interchanges the two completions, while the special flag stabilizer fixes each. -/
 theorem flagStatement : FlagStatement := by
@@ -273,12 +285,6 @@ theorem flagStatement : FlagStatement := by
   · intro g hg
     have hs : g.val ∈ (form m d).siegelParabolic (flag m F m) :=
       (borel_iff g).mp hg (Fin.last m)
-    apply mem_siegelParabolic_of_le
-    intro v hv
-    obtain ⟨x, hx, y, hy, rfl⟩ := Submodule.mem_sup.mp hv
-    obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hy
-    rw [map_add, map_smul]
-    exact Submodule.add_mem _ (Submodule.mem_sup_left (apply_mem_of_mem_siegelParabolic hs hx))
-      (Submodule.smul_mem _ a (mid_image hs hr))
+    exact stabilizes_completion g.property hs hr
 
 end Langlands.Endoscopy.EvenOrthogonal
