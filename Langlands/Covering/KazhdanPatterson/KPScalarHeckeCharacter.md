@@ -1,0 +1,7 @@
+# The scalar Hecke character of a genuine discrete summand
+
+`KPTraceCoverData.finiteScalarPower` embeds the corrected local scalar power lift into the adelic cover through the twisted finite-place model. Its agreement with the global scalar power map on an idele supported at that place follows from `adelicScalarPower_twisted`.
+
+For a genuine discrete summand `X` of the automorphic quotient of a positive-rank cover, `KPTraceCoverData.exists_scalarHeckeCharacter` constructs a Hecke character of the base field. It is trivial on positive real ideles. At every finite place, right translation on `X` by the adelic image of `scalarPowerLift` acts by the corresponding finite component of this character. The formula includes the ring equivalence from the absolute value completion used for the cover to the adic completion used for finite components.
+
+This is a consequence of the discrete central character theorem and the corrected scalar power map. Compose the continuous central character supplied by `nonempty_kpDiscreteCentralCharacter` with `WeilHilbertSymbol.adelicScalarPowerHom`. Principal and positive real ideles map into the automorphic subgroup by `adelicScalarPowerHom_principal_mem` and `adelicScalarPowerHom_positiveReal_mem`. Triviality there gives descent to idele classes and the positive real normalization. Finally `adelicScalarPower_twisted` identifies the local scalar power action and `kpPlaceIdeleInclusion_inl` converts the finite component to the stated completion.

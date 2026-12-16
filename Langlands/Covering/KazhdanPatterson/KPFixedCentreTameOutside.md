@@ -1,0 +1,10 @@
+# Simultaneous spherical targets outside a finite set
+
+Fix the cover data $C$, the field identifications $e$, a cuspidal realization $S$ and a character $\Omega$ of the full adelic centre. `KPTraceCoverData.HasTameTargetsOutside` imposes two conditions at a finite set $V$ of exceptional finite places.
+
+* The class of $S$ satisfies `KPLinearSupport` at $V$.
+* At every finite place outside $V$, the cover is tame and there is a uniformizer for which the standard spherical double cosets generate. For this uniformizer and every Haar measure on the local cover, there is an admissible spherical model with a one-dimensional fixed space for the lifted integral subgroup. Together with an ordinary representation it satisfies `IsFixedCentreTarget` for $S$ and $\Omega$, and its `tameModelParameter` is the value of `kpLinearParameters` for the class of $S$.
+
+`eventually_tameTargetsOutside` proves this for all finite $V$ containing a sufficiently large fixed finite set. It assumes the field identifications are bicontinuous and respect the base field, that $S$ is trivial on the split centre and spherical at infinity, that its finite components have irreducible metic witnesses, and that its central character and $\Omega$ satisfy `IsKPCompatibleCentralCharacter`.
+
+The proof chooses an attached system by `cuspidalSpectralAttachmentExistence` and includes its exceptional places in $V$. By `eventually_trivialOnTameCentre`, the remaining finite places can also be taken tame with the prescribed character trivial on the lifted integral centre. Forgetting irreducibility of the metic witnesses gives the membership data for `KPSphericalCuspidalFamily`. At each outside place `compatibleTameTuple` supplies the tuple. The characteristic-zero generation result `exists_kpStandardGenerators` supplies a uniformizer. `HasCompatibleTameTuple.target` gives the required pair for any Haar measure, and `kpLinearParameters_apply` identifies the parameter of the chosen system with the one used in the trace. The result constructs local targets and makes no assertion of their simultaneous occurrence in a global representation.

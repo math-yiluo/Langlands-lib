@@ -1,0 +1,7 @@
+# Component projections for a change of Jordan blocks
+
+The generator map of [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Proposition C.4.1, p. 172, and Theorem C.4.3](https://arxiv.org/abs/2410.13504v3) shortens each selected block of length greater than two, deletes each selected block of length two, and keeps the other blocks. A shortened block may become isomorphic to another one. This module gives the underlying linear algebra of the induced map on the common component quotients.
+
+Let $f$ index the new occurrences by a subset of the old occurrences. `BlockProjection.project` restricts the old coordinates along $f$. The new family supplies the isomorphism relation after changing the lengths. `Respects` requires that isomorphic old occurrences have equal images in the new quotient. This holds automatically for a multiplicity-free old family. Every deleted generator maps to zero, and each retained generator maps to the generator with its new label.
+
+`GoodFamily.descends` checks a linear map on the spanning relations between isomorphic occurrences and on the all-ones vector. Projection preserves the all-ones vector, so `Respects.quotient` follows by this criterion. It is surjective because `pad` inserts zeros in the missing coordinates before passing to the quotients. No descent of `pad` itself is used. These are facts about component presentations and do not assert the distributional derivative identity.

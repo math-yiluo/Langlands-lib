@@ -1,0 +1,9 @@
+# Matched cell projections on both fixed types
+
+`KPTraceCoverData.linearCellCompetitors` is the image of `kpLinearFixedType` at one place under `kpLinearLocalObject`. It records exactly the ordinary representations whose traces enter the local interpolation problem for that fixed type.
+
+`KPTraceCoverData.exists_simultaneousCellValues` gives a common choice of auxiliary tests for `kpLinearRestrictedWeight_cells` and `KPTraceCoverData.traceWeight_cells`. Fix an irreducible unitary representation at infinity, a real label and compact open levels at the finite places in `V`. The label functions may differ on the two sides. Assume tameness outside `V`, an orthogonal decomposition of the discrete part and `traceLevelSmoothing` at the specified label on the covering side.
+
+The auxiliary subset `U` lies outside the exceptional set of the spherical cuspidal family. At its places the splitting is the tame one, and the levels are the congruence subgroup for the singleton block shape and its lift. The theorem retains the prescribed bi-invariant tests on the complement. On `U` it supplies `AuxiliaryCellPair` for the local images of both fixed types. In particular the ordinary tuple has the prescribed eigenvalues, the covering test is anti-genuine, and the pair satisfies the star orbital matching condition. The ordinary and genuine trace identities hold simultaneously on those images, with bi-invariance at every specified level.
+
+This is an internal consequence of `finite_kpLinearFixedType`, `finite_coverFixedType` and `exists_auxiliaryCellPairs`. Take the images of the two finite sets under their local model maps. Apply the auxiliary construction to these images, then read off the two trace identities from the finite projections. On the covering side `Nat.card_eq_fintype_card` puts the order of the roots of unity in the normalization of `cellMass`. The bi-invariance assertions follow from the projections on `U` and from the given tests elsewhere.
