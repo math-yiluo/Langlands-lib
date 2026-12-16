@@ -1,0 +1,9 @@
+# Singleton segments and their local clearing products
+
+This is the geometric pole classification used in Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §III.6, p. 660. The order is the **excess count** `alignedPoleOrder` in the clearing product. Nonzero excess permits a pole. Analytic bounds, cancellation and nonvanishing of residues are separate issues.
+
+`exists_singletonSegments` chooses bases for arbitrary prefix and tail thresholds with positive tail threshold. By increasing the prefix threshold to bound every length and decreasing the tail threshold to at most one half, one gets `IsSingletonSegment` on every step raising a singleton when another interval exists. Differences vary linearly, and the real centre at displacement `a` equals `raiseCentre` with increment `a c` for common slope `c`.
+
+`IsSingletonSegment.pole_iff` identifies all pairs of positive order in the real alignment at each point of the closed segment. A prefix centre before `j` remains far ahead even at the far endpoint. Later centres keep their small mutual differences. The bounds of `realPairs_pole_bounds` exclude both cases. For a pair starting at `j` the singleton criterion gives the exact crossing time, and conversely at that time the real tops differ by one. Thus precisely the later intervals of the same label, recorded by `joinTargets`, contribute exceptional times. These times are interior by the endpoint inequalities and distinct by separation modulo half-integers.
+
+`zero_of_away` gives zero order elsewhere. `crossings_eq` and `isolatedMove` supply the singleton crossing set and the geometric strip data using the alignment at that time. The walls may be chosen arbitrarily close on either side. Finally `IsAdmissibleCentre.no_pole_half_step` excludes residual orders on the joined chart's half-step whenever the starting gap threshold exceeds each length by at least one half and the tail threshold is at most one half.

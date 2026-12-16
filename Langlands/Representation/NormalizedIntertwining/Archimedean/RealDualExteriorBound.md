@@ -1,0 +1,7 @@
+# Compact bound from one block projection
+
+`DualExteriorFirstIsolation` requires that in every supported splitting of the prescribed total character for an exterior tensor of degree $p$, the first block has degree $p$ and its specified character. The second degree is then zero.
+
+`RealDualExteriorBound` assumes this isolation, a central projection onto the desired first block, and equality of the starting and desired second blocks. There are two blocks, with $n_i c=p$ for the first block size $n_i$ and trace shift $c$. The conclusion is a `RealSegmentCompactBound` for the induced tensor against the desired induction, whose outer exponents are arbitrary. Explicitly, there is a compact-equivariant linear map from the tensor to that induction whose kernel lies in the kernel of a central operator with value one at the prescribed character.
+
+`realDualExteriorBound` specializes the compact part of `realDualExteriorProjection`. It combines the first block injection with the degree-zero isomorphism of `realDualExteriorZero` and the coefficient inclusion in bidegree $(p,0)$. The balance equation puts the image in grade zero. To apply `realInducedSignedGrades`, it remains to bound the image of a central operator on the diagonal tensor. By `realDualExteriorImage` this reduces to the supported splittings. On the first block use the projection operator, and on the second use the unit. Surjectivity of the degree-zero map then puts every resulting tensor in the required range. This argument uses no prescribed character on the second block.

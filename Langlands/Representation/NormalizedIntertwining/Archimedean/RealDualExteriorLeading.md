@@ -1,0 +1,7 @@
+# Separation at the largest upper exponent
+
+For a centered segment of length $k+1$ built from a real discrete series of rank two with parameter $d$, `exists_exteriorStepEntry` constructs a new discrete series of weight one higher and the same exponent, and a centered quotient on it. They satisfy `ExteriorStepEntry` for the given quotient. This combines `realDualExteriorTranslation` with the upper support bound on the raised segment from `realDualExteriorSegment`, using `realDualExteriorSingleton` and the discrete block itself in length one.
+
+`RealDualExteriorLeading` assumes such an entry and another desired spectrum from a unitary discrete series. The maximal real part of the second spectrum must be at most $\operatorname{Re}(x)+k/2+d.\mathrm{weight}/2$, the first segment's desired maximum. Then `DualExteriorSeparation` holds for the combined spectrum at degree $k+1$ and shift $1/2$. The other tensor block and its starting outer exponent can be arbitrary.
+
+In the proof `spectrum_le` bounds every element of either spectrum by the real part of its upper exponent using `ExteriorUpperBound.string_le`. Thus, after removing the twist $x$, every parameter of the translated block lies at least one step below the raised and shifted upper endpoint in real part. The second clause of `ExteriorUpperBound` forces degree at least $k+1$. The total degree forces equality, so the same clause computes both strings. They coincide with `centeredPairParameter_strings`, giving equality of characters by `realPairedNormalizedCharacter_eq_iff`.
