@@ -1,0 +1,7 @@
+# Central action on the linear cuspidal closure
+
+`kpTraceCuspidalCharacter` restricts an idele class character to the scalar centre of determinant norm one, using `kpTraceNormOneCenter`. If the character belongs to a cuspidal realization, `kpTraceLinearAction.central` identifies the action on its full canonical Hilbert closure.
+
+This identification follows from the definition of a canonical form class. On a continuous form, right translation by a scalar equals left translation by that scalar, so `OperatorRealization.centralCharacter_evaluate` gives the desired value. Right translation and scalar multiplication preserve the correspondence of forms with their classes on the positive quotient. Uniqueness of the class and the intertwining property of `canonicalL2Equiv` transport the identity to canonical classes. The kernel of the difference of two bounded operators is closed and contains the span of these classes.
+
+For a test with this central character, `kpTraceLinearOperator.cut_trace` computes the effect of averaging with a cutoff on a single cuspidal compression. If the unaveraged operator is $cU$, the compressed trace after averaging is $c$ times the mass of the cutoff times the compressed trace of $U$. Indeed, the central action on each orbit map permits `KPTraceCentralTest.integral_cut_smul`, whose scalar reduces to the mass by `cutScalar_self`. Projection to the summand and homogeneity of the operator trace give the formula.

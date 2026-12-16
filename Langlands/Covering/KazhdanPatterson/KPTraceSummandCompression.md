@@ -1,0 +1,9 @@
+# Finite character factors in a covering compression
+
+`HasKPArchBlockTrace` expresses that the product of the local functions over the indicated block is integrable and that its integrated action on the given subspace is represented by a trace-class operator of the specified trace. In `exists_kpSummandCompressionScale` this block consists of all the archimedean places.
+
+The theorem concerns the compression to one irreducible summand of the cut integral associated with a normalized split tensor. It assumes the scalar action of the centre, an irreducible archimedean subspace fixed by a level away from finitely many places, and admissible irreducible local models in the isotypic sense. Outside the selected and archimedean places the level must have a fixed line. The covering factors there must project into the level on their nonzero sets and take value one on its lift.
+
+Under these hypotheses the compression weight is a nonzero common scale times the product of the selected distribution characters times the archimedean trace. The scale is chosen before the test, the summand, and the local representations. The central measure and the block coordinates and Haar measures remain fixed. The trace-class representative for the archimedean integral is an input.
+
+The proof specializes `exists_kpCompressionScale` to the open block homomorphism `kpTestBlock`. Its kernel is finite. The tail support condition forces the restricted tensor to vanish off its range. Continuity of the quotient action follows by descent from the right action. Thus `IsKPCompressionScale.weight` converts the requested identity to the block integral, which `kpSummandBlockTrace` evaluates. This derives the formula from the split integration and fixed-centre block results for the normalization used by the trace comparison.

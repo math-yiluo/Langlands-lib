@@ -1,0 +1,9 @@
+# The involution determined by a simple derivative
+
+The calculation concerns the one-step derivative in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Appendix C.2–C.3 and the argument for $k=1$ in Corollary C.4.2. An irreducible admissible test of positive degree and an extension of a finite-length input are fixed. Suppose the ordinary selection is the class of a specified irreducible admissible representation $Y$ with multiplicity one and no other constituents.
+
+`derivativeExtension` chooses the involution on $Y$ supplied by `exists_extension_of_ordinary_simple`. Its trace is the twisted derivative for every Haar measure on the Levi product and every left invariant measure finite on compact sets on the middle group. For Haar measure on the middle group, `derivative_ne_zero_of_ordinary_simple` proves that this distribution is nonzero. `derivative_eq_iff` shows that any other extension on $Y$ with that trace at even one such pair of Haar measures has the same operator.
+
+The ingredient for an arbitrary continuous involution of a locally compact Hausdorff totally disconnected group is `TwistedExtension.trace_ne_zero`. It applies the linear independence of twisted characters for a finite-order automorphism to a singleton. The normalized order-two intertwiners on equivalent irreducibles agree up to a sign by Schur's lemma. Nonvanishing allows cancellation in the corresponding trace identity. Thus `trace_scale_iff` detects any proposed scalar at the level of operators, and `eq_of_trace` gives uniqueness on a fixed model.
+
+Finally `derivativeExtension_of_binary` assumes a comparison with a given extension with coefficient in $\{0,1\}$. It rules out zero by nonvanishing and then applies uniqueness to recover the given extension. Establishing the binary comparison for a Whittaker-normalized model is a separate mathematical input.

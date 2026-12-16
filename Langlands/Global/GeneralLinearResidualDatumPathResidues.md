@@ -24,8 +24,10 @@ records the entire double sum with these witnesses.
 The formula follows by applying `singleton_shift_of_tubes` on every segment.
 The parameter $q\in[0,r]$ corresponds to fraction $q/r$ of the segment.
 `IsJoinBase.admissible` and `IsJoinBase.separated` transfer the bounds.
-Summing the successive differences telescopes, and
-`groupedEntry_eq_of_regular_segment` replaces $E(X_0)$ by $E(0)$.
+Summing the successive differences telescopes.
+`groupedEntry_eq_path_residues_of_close` takes $E(X_0)=E(0)$ as a
+separate hypothesis. For `HasPathTubeBounds` this last equality follows
+from `groupedEntry_eq_of_regular_segment`.
 
 For the original singleton chart take $t=b-1$. The level has just one
 interval in the tail, so `HasHigherDatumContourExpansion.of_initialPath`

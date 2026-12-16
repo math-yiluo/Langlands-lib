@@ -1,0 +1,17 @@
+import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesSegmentDiagramReductionProof
+import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesHolomorphyProof
+import Langlands.Representation.NormalizedIntertwining.Archimedean.RestrictedCocycleProof
+import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesSegmentRealizationProof
+import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesSegmentQuotientFactorizationProof
+import Langlands.Representation.NormalizedIntertwining.Archimedean.DiscreteSeriesSegmentDiagramAtPointProof
+
+namespace Langlands.NormalizedIntertwining.Archimedean
+
+/-- The segment diagram of Mœglin–Waldspurger, Lemma I.8 (i)–(ii), for discrete series
+blocks over the real and complex fields. -/
+theorem discreteSeriesSegmentDiagram : DiscreteSeriesSegmentDiagramStatement :=
+  discreteSeriesSegmentDiagramReduction discreteSeriesHolomorphy restrictedCocycle
+    discreteSeriesSegmentRealization discreteSeriesSegmentQuotientFactorization
+    discreteSeriesSegmentDiagramAtPoint
+
+end Langlands.NormalizedIntertwining.Archimedean

@@ -60,6 +60,28 @@ private theorem path_step (hL : D.HasDatumLabels S L) (hf : ContDiff ℝ (⊤ : 
   exact ⟨u, c, r, M, B h, y h, i h, σ h, _, he, hlabel, hj, hcross,
     hj.admissible (hX.1 j.val).1, hj.separated M.hsep, rfl⟩
 
+/-- Telescope the moving steps when the last equality with the imaginary
+plane is known independently of any tube around that plane. -/
+theorem groupedEntry_eq_path_residues_of_close (hL : D.HasDatumLabels S L) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
+    (hs : HasCompactSupport f) (hX : D.IsSingletonPath X A η) (ht : t < D.k)
+    (hm : ∀ j : Fin t, D.m (j.castLE ht.le) = 1)
+    (hclose : D.groupedEntry (X 0) (C.blockSum hc f g) = D.groupedEntry 0 (C.blockSum hc f g))
+    (H : ∀ j : Fin t, ∀ z ∈ segment ℝ (X j.val) (X (j.val + 1)), C.HasRealTubeBounds hc g L z) :
+    ∃ J : ∀ j : Fin t, ↥(D.joinTargets L (j.castLE ht.le)) → Y → Y → ℂ,
+      (∀ j h, C.IsPathJump hc g L X S f A η (j.castLE ht.le) h (J j h)) ∧
+      D.groupedEntry (X t) (C.blockSum hc f g) = D.groupedEntry 0 (C.blockSum hc f g) +
+        ∑ j, ∑ h, J j h := by
+  have hother (j : Fin t) : ∃ h, h ≠ j.castLE ht.le :=
+    ⟨⟨t, ht⟩, fun he => j.isLt.ne (congrArg Fin.val he.symm)⟩
+  choose J hj hstep using fun j : Fin t => path_step hL hf hs hX _ (hm j) (hother j) (H j)
+  refine ⟨J, hj, ?_⟩
+  let E (n : ℕ) := D.groupedEntry (X n) (C.blockSum hc f g)
+  have htel : E t = E 0 + ∑ j : Fin t, (E (j.val + 1) - E j.val) := by
+    rw [Fin.sum_univ_eq_sum_range (fun i => E (i + 1) - E i), Finset.sum_range_sub, add_sub_cancel]
+  refine htel.trans (congrArg₂ (· + ·) hclose ?_)
+  refine Finset.sum_congr rfl fun j _ => ?_
+  exact sub_eq_iff_eq_add'.mpr (hstep j)
+
 /-- Move the singletons in the prefix into the cluster. The residue sum is
 kept together, before any further motion of its joined intervals. -/
 theorem groupedEntry_eq_path_residues (hL : D.HasDatumLabels S L) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -68,17 +90,9 @@ theorem groupedEntry_eq_path_residues (hL : D.HasDatumLabels S L) (hf : ContDiff
     ∃ J : ∀ j : Fin t, ↥(D.joinTargets L (j.castLE ht.le)) → Y → Y → ℂ,
       (∀ j h, C.IsPathJump hc g L X S f A η (j.castLE ht.le) h (J j h)) ∧
       D.groupedEntry (X t) (C.blockSum hc f g) = D.groupedEntry 0 (C.blockSum hc f g) +
-        ∑ j, ∑ h, J j h := by
-  have hother (j : Fin t) : ∃ h, h ≠ j.castLE ht.le :=
-    ⟨⟨t, ht⟩, fun he => j.isLt.ne (congrArg Fin.val he.symm)⟩
-  choose J hj hstep using fun j : Fin t => path_step hL hf hs hX _ (hm j) (hother j) (H.2 j)
-  refine ⟨J, hj, ?_⟩
-  let E (n : ℕ) := D.groupedEntry (X n) (C.blockSum hc f g)
-  have htel : E t = E 0 + ∑ j : Fin t, (E (j.val + 1) - E j.val) := by
-    rw [Fin.sum_univ_eq_sum_range (fun i => E (i + 1) - E i), Finset.sum_range_sub, add_sub_cancel]
-  refine htel.trans (congrArg₂ (· + ·) (groupedEntry_eq_of_regular_segment hL hf hs H.1) ?_)
-  refine Finset.sum_congr rfl fun j _ => ?_
-  exact sub_eq_iff_eq_add'.mpr (hstep j)
+        ∑ j, ∑ h, J j h :=
+  groupedEntry_eq_path_residues_of_close hL hf hs hX ht hm
+    (groupedEntry_eq_of_regular_segment hL hf hs H.1) H.2
 
 variable (C hc g L X S f) in
 /-- Total jump for a prefix with a nonempty tail. Each later interval of
