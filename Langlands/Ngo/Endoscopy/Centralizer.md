@@ -1,0 +1,9 @@
+# The connected centralizer of a dual torus element
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie* (2010), §1.8, pp. 17–18, defines the dual endoscopic group using the neutral component of the centralizer of $\kappa$ and takes its positive roots from the ambient dual group. `DualCentralizerStatement` expresses the identification as an isomorphism of complex group schemes with a prescribed map on the common torus. The statement allows every complex dual torus element.
+
+For a finite reduced based datum $D$ and a field $k$, `splitGroup` and `splitPinning` specialize the based Chevalley construction. `splitDatumEquiv` identifies the resulting root datum with $D$ and `splitDatumEquiv_base` records preservation of the base by applying the corresponding theorem for the Chevalley pinning. `endoscopicGroup` uses the datum with roots selected by $\kappa(\alpha^\vee)=1$. `complexDual` realizes the dual based datum over $\mathbb C$.
+
+`dualTorusSections` uses the global sections of $\operatorname{Spec}\mathbb C$ and the functor of points of the diagonalizable group with character lattice $D.Y$. Composing with the pinned torus inclusion gives `dualSection`, a homomorphism by compatibility of multiplication with group scheme maps. `dualCentralizer` is its point centralizer on all complex test schemes. The closed representability theorem for point centralizers applies because the ambient group is affine.
+
+For a base satisfying `IsKappaBase`, the statement requires any closed model $C$ of this functor to be smooth and affine with connected reductive identity component. It asks for an isomorphism from the complex dual of the selected datum to $C^\circ$ whose composite with the inclusions in $C$ and the ambient dual group restricts to `dualTorusInclusion D`. This condition fixes the identification of the character lattice. The isomorphism is asserted to exist, with no uniqueness condition on the root vectors.

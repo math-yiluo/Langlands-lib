@@ -1,0 +1,7 @@
+# Central ratios at a split integral level
+
+`kpLevelRatio D x hx` divides the coefficient of a covered element by the coefficient of the split lift of its projection. Multiplying that split lift on the left by the resulting central element recovers the original element.
+
+The parabolic Levi projection preserves the normalized split integral level. Indeed, the diagonal blocks of an integral parabolic matrix and their inverses occur in that matrix and its inverse, respectively. Its unipotent factor is therefore integral. The radical splitting restricts from the upper unipotent splitting, so normalization puts the lifted factor in the split level. Removing it gives `kpLeviProjection_mem_lift`.
+
+`IsKPBlockLevelMap.exists_ratios` gives a converse up to central factors to preservation of split levels by the power map. If the image of a tuple of power determinant blocks lies in the ambient split level, the projected blocks are integral. Replace each component by the split lift of its projection. Power determinant membership is unchanged, and preservation of levels puts the new image in the same split level. Injectivity of projection there makes the two images equal. Their cochain factors coincide, so the products of their coefficients agree. Thus the central ratios have product one. This is the cancellation needed to compare genuine characters in the level clause of `KPLeviPresentation.Compatible`.

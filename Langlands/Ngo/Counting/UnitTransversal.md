@@ -1,0 +1,7 @@
+# Finiteness of the double coset decomposition for one twist
+
+`Langlands.Ngo.Counting.UnitTransversalStatement` isolates a finiteness implication in Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.2.3 and the proof of Proposition 8.2.5, pp. 145–146. The count in §8.2.3 concerns a twisted quotient. On p. 146 the isomorphism classes with a prescribed twist class are described by double cosets. This implication explains how to pass from finite class number for the quotient to finite support for the double coset sum.
+
+Assume the twisted groupoid for \(P\) acting on \(M\) with compatible Frobenius maps \(\sigma,\tau\) has finite skeleton. Fix a twist \(p\in P\). Let \(G\) act on \(X\), let \(H\) stabilize \(x\), and take \(U\subseteq X\) stable under \(K\le G\). Suppose a homomorphism \(\rho:H\to P\) has image \(\{h\mid hp\sigma(h)^{-1}=p\}\). Assume a bijection from the points fixed by \(p\tau\) to the cosets \(gK\) with \(g^{-1}x\in U\), under which translation by \(\rho(a)\) corresponds exactly to translation by \(a\in H\).
+
+Then there is a finite set \(S\subseteq G\) such that the images of \(sK\) in \(H\backslash G\), for \(s\in S\), are pairwise disjoint and cover exactly the support of the inverse-action test. These are the two conditions in `IsUnitTransversal`. The result assumes finiteness of the skeleton and requires no measure or bound on the automorphism groups.

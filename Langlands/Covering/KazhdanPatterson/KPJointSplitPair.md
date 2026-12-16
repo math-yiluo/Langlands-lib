@@ -1,0 +1,7 @@
+# Spherical translates and matching of normalized scalar values
+
+`kpJointSplitPair` records the ordinary and covering quotient tests attached to a spherical source $a$ by using its integrated source `kpJointSplitSource`, together with `kpJointFiniteData` for the finite factors. The covering datum has rank two, even degree $n$ and cocycle parameter zero. For Borel Haar measure and a family satisfying `MatchesSplitScalar`, `kpJointFiniteData.splitPair` gives this relation for the actual normalized split averages with constants $1$ and $n$.
+
+`IsJointSphericalTest.splitTranslate` says that every translate by the positive scalar section is again a spherical test. Translation is a homeomorphism of the product group. Each one-place slice can be written as a translated slice with the other arguments fixed at their translated values. The translating matrix is central, so the two unitary invariances persist.
+
+Assume that the finite factors are Schwartz–Bruhat, that all finite places outside a given finite set are tame and that each infinite matching operator satisfies `MatchesCenter`. Then `kpJointSplitPair.scalar_value` identifies the covering quotient test at the rational lift of $(bI)^n$ with the ordinary test at $bI$ for every $b\in K^\times$. Apply `kpJointFiniteData.scalar_value` to every translate, then use the integral formulas for the two tests of the integrated source. This argument uses compact support of each translate separately and makes no compact support assumption about the integrated source.

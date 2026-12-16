@@ -1,0 +1,7 @@
+# Transport of quotient measures under conjugation
+
+In Ngô, *Le lemme fondamental pour les algèbres de Lie*, §1.7, p. 16, the orbital integral uses the left quotient by the centralizer. Definition 1.7.1 sums over rational conjugacy classes. Replacing a representative \(x\) by \(r\cdot x\) conjugates its centralizer \(H\) to \(J=rHr^{-1}\). The orbit maps agree under \(Hg\mapsto Jrg\), since \((rg)^{-1}\cdot(r\cdot x)=g^{-1}\cdot x\).
+
+`Langlands.QuotientIntegration.ConjugateMeasureStatement` isolates the measure argument implicit in this change of representative. In a locally compact topological group with Borel measures, assume that \(J\) is closed and that conjugation gives a topological group isomorphism from \(H\) onto \(J\). It must carry the right invariant measure on \(H\) to the specified right invariant Haar measure on \(J\). Fix a left invariant measure on the ambient group and a compatible measure on \(H\backslash G\) in the sense of `IsCompatible`.
+
+Then the indicated map is a homeomorphism and its pushforward measure is compatible on \(J\backslash G\). It preserves measure for every compatible choice on the target. The associated measurable equivalence supplies the measure condition in `Langlands.Endoscopy.StableOrbit.IsTransported` when these hypotheses hold for each pair of representatives. The identification of the two centralizer measures via the regular centralizer is a separate input.

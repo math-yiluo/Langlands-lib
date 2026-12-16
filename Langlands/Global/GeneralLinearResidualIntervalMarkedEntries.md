@@ -1,0 +1,7 @@
+# From local jump values to marked interval sums
+
+The inverse of the singleton move in Mœglin and Waldspurger, *Le spectre résiduel de GL(n)*, §III.6, p. 663, determines a unique source for each marked output. `MarkedIntervalList.previous` takes the source of the inverse under `singletonContourMoveEquiv` and removes the moving singleton. It deletes a marked singleton or shortens a longer marked interval. `labels_previous` and `previous_mem_intervalLists` show that the expanded multiset loses precisely the marked label, including when that label occurs several times.
+
+For one fixed source list `p`, `intervalMoveEntries` takes a common stationary value and a jump for each position of the moving label. It extends the jumps along the map marking and lengthening a position. This map is injective because lengthening is injective and the prefix length recovers the position. The default value is the stationary one, attained at every marked insertion by disjointness of the two branches. `isIntervalMove_entries` therefore converts an equality with the sum of the jumps to `IsIntervalMove`.
+
+`HasIntervalStep.of_previous` allows a separate marked function for each source. Given the local move equalities and the destination sum formula, it selects the function indexed by `previous` at each mark. Evaluating it on either branch recovers exactly the local formula. Thus values assigned outside the outputs of their source never enter the sum. The sum formula for the destination remains a hypothesis.

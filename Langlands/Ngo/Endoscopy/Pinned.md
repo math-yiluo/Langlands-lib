@@ -1,0 +1,9 @@
+# Pinned actions on the split group and its complex dual
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie* (2010), §1.8, pp. 17–18, uses the action of pinned outer automorphisms on the complex dual in forming the full centralizer. This construction relates that action to the lattice convention used to define the stabilizer of a dual torus element.
+
+For a based datum $D$ over a field $k$, `splitOuterEquiv` conjugates its based automorphisms by the inverse of `splitDatumEquiv D k`. The identification of the Chevalley simple indices with the original ones ensures preservation of both bases. The inverse conjugation cancels on the character lattice, which determines the full automorphism. `splitOuterAction` and `splitOuterTorus` compose this equivalence with the lifts on the pinned group and its torus from `Langlands.GroupScheme.Reductive.PinnedAutomorphismLift`.
+
+For a based automorphism $a$, precomposition by the inverse torus map sends the character of $x$ to the character of $a x$. `splitOuterTorus_char` follows by transporting the character formula for the pinned lift through the Chevalley identification. As characters separate maps into a split torus, the torus automorphism is `torusAut` applied to the inverse weight equivalence. `splitOuterAction_square` expresses this formula after the torus inclusion.
+
+`dualPinnedAction` applies this construction to the dual based datum over $\mathbb C$ via `flipBased`. Postcomposition gives `dualPointAction` on sections. The dual weight action is the inverse of the contravariant coweight map. Thus the torus map precomposes $\kappa$ with the contravariant coweight map itself. Evaluating `torusEnd` on sections and applying the inclusion square proves `dualPointAction_section`, the equality with `dualAction` inside the complex dual group.

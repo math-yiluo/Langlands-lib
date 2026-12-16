@@ -1,0 +1,7 @@
+# Matching on a dense family of regular star orbits
+
+For ordinary and covered tests, `HasKPSectionMatchedMeasure` asserts the Weyl-normalized identity for one nonzero regular right-invariant measure on the centralizer quotient. `kpHeckeIntegralIdentity_of_frequently` applies to Schwartz–Bruhat tests. If $x^n$ is regular semisimple and every neighborhood of $x$ contains a point where the tests satisfy this condition at the corrected star, then the orbital identity holds at $x$ for **every** regular right-invariant quotient measure.
+
+The proof uses `exists_kpSectionStarDifference` to replace the difference near $x$ by the orbital integral of one ordinary test. At a regular element the centralizer is commutative. Haar measures on it and on the ambient general linear group are right invariant and admit a compatible quotient measure. By uniqueness up to positive scalar, a nonzero regular invariant quotient measure gives the same vanishing criterion as this compatible measure.
+
+If the ordinary orbital integral were nonzero at $x$, `ordinaryOrbitalRegularNeighborhood` would keep it nonzero on a neighborhood for all compatible measures. At a matching point in that neighborhood the difference formula gives zero for the supplied nonzero measure, hence also for a compatible measure, a contradiction. The zero measure gives the identity directly. This extends the ordinary nonvanishing argument to star matching without requiring a common measure normalization across the dense family.

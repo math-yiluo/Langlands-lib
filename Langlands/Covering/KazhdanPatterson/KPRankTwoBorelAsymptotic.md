@@ -1,0 +1,9 @@
+# Ordinary Borel cutoff and Hecke words
+
+`borelAsymptotic` proves `BorelAsymptotic` over a number field. The common data for GL₂ include a maximal Iwasawa compact, central and Levi charts, the coroot coordinate, compact measurable height cutoffs with complement tending to zero in measure, and a countable Hilbert basis of pointwise Levi eigenforms giving the mixed Eisenstein expansion. For each finite exceptional set there is a choice of unitary parameter lines outside it, independent of both tests.
+
+The first test is adelic, left finite for the chosen compact at infinity, and left invariant by the outside spherical subgroups. It gives a family of adelic tests realizing every Hecke word, before the second left finite adelic test is chosen. The original two tests have convolved standard expansions with their Weyl indices labeled by the two actions on the parameter line.
+
+The asymptotic is conditional on `PoleLocal` for each of the two crossed Weyl coefficients on the diagonal. These hypotheses ask for summability of the values at zero and summable bounds on the first differences from zero divided by the absolute parameter on the unit interval. Under these hypotheses, subtracting `weylAtom` from the continuous diagonal gives `LineAsymptotic` in the height radius. The atom uses the false–true crossed coefficient, with the normalization denominator equal to the central Haar factor times $4\pi\kappa^2$. The assertion leaves both the local estimates and the evaluation of this atom open.
+
+The construction combines `exists_borelLeviExactData` with `chartL2` and the canonical height cutoff theorems on the positive coroot ray. The eigenbasis and the convolved expansions give `borelLineWords`. Applying `ExactPairings.word_asymptotic` to the two original expansions and this word action gives the conditional formula simultaneously for all words.
