@@ -1,0 +1,7 @@
+# Hecke insertions in restricted products of full central tests
+
+`IsKPFullTest.insert` proves that insertion against a continuous compactly supported kernel along a continuous map preserves the class of full tests for a specified central character. The kernel gives a common compact set for continuity under the integral. The central element commutes with each left translation in the integrand. If the original support lies in central translates of a compact set $S$, the new support lies in central translates of the product of the image of the kernel support closure with $S$. Induction yields `IsKPFullTest.insertWord`.
+
+`kpReplaceFactors` substitutes a family of factors at a finite set of places indexed by an embedding. Injectivity identifies the replacement at each selected coordinate. The other coordinates stay unchanged. If the original family satisfies `IsKPRestrictedTest` and each replacement is a full test for the same local central character, `IsKPRestrictedTest.replaceFactors` preserves the restricted test condition since the level requirements hold cofinitely.
+
+`linearWordFactor_full` uses successive compact Hecke insertions in the linear coordinates. `IsTameWordOperator.full` uses a single compact Hecke corner product in the twisted coordinates. Both preserve the full test condition. Finally `linearInsert_eq_replaceFactors` presents the global linear insertion as a finite replacement using `kpTraceInsertWordAt.place`, `kpWordAt_eq_placeWord`, and the identity away from the coordinates of the letters. The finite set can include further places.

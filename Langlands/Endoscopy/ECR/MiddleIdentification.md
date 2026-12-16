@@ -1,0 +1,9 @@
+# Ordinary identification of the middle representation
+
+This algebraic step in the twisted derivative of [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Appendix C.2, p. 169 and Corollary C.4.2](https://arxiv.org/abs/2410.13504v3) concerns a single tensor constituent. Let $e$ identify $\sigma\boxtimes\pi$ with $\rho$ as representations of $H\times K$. In the application $H$ collects the outer factors and $K$ is the middle group.
+
+`contraction` sends an $H$-intertwiner $f$ from $\tau$ into $\rho$ to the composition of $e^{-1}f$ with contraction against any functional on the space of $\pi$. This is an intertwiner from $\tau$ to $\sigma$. For inequivalent irreducible $\sigma$ and $\tau$ every such contraction vanishes. They separate tensors by `FiniteTensor.eq_zero_of_contractRight`, so `no_match` gives $f=0$.
+
+Now let $\tau=\sigma$ and assume $\sigma$ is admissible and irreducible. The map `insert` sends a vector $w$ of $\pi$ to $s\mapsto e(s\otimes w)$. This intertwines the $K$-action with the multiplicity action. Choose a nonzero vector $s_0$ and a linear functional $p$ taking value one there. Contracting $e^{-1}f(s_0)$ against $p$ recovers $w$ on the image, which proves injectivity. For arbitrary $f$, contraction of $e^{-1}f$ in the second slot against $l$ gives a scalar endomorphism by `admissibleSchur_scalarEndomorphism`. Applying $p$ at $s_0$ shows that the scalar is exactly $l(w)$ for the recovered vector. Thus $e^{-1}f(s)$ and $s\otimes w$ have identical contractions, proving surjectivity. This argument works for algebraic tensor products without finite-dimensionality assumptions.
+
+`equiv` is the resulting ordinary equivalence. It also transports admissibility of $\pi$. No intertwining of the chosen twisted extensions is required of $e$. The computation of the list of actual Jacquet constituents remains separate.

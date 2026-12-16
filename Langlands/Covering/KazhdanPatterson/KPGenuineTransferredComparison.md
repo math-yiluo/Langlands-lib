@@ -1,0 +1,9 @@
+# Extracting the block induction from matched comparisons
+
+`KPGenuineBlockIdentity hζ c V r a L T` means that the discrepancy $aL-T$ has a `KPBlockWordExpansion` with lower factors satisfying `KPGenuineBlockSystem hζ c`. Here $L$ and $T$ are functions of spherical Hecke words outside $V$, and $a$ is a complex number. The expansion permits proper ordinary isobaric products as well as products of genuine lower-rank systems.
+
+`KPGenuineTransferredComparisonStatement` specializes the comparison of `KPTransferredBlockComparisonStatement` to this identity with $L$ the restricted linear cuspidal word trace, $T$ the covering discrete word trace and $a$ the prescribed orbital scale. It keeps the central labels, the simultaneous character prescription at infinity and the matched finite tests. It asks for this comparison in all eligible ranks above one. The separate induction clause follows from the comparison itself.
+
+Indeed, `KPGenuineTransferredComparisonStatement.comparison` chooses a local splitting and Haar measure at every selected place. Every such splitting induces the prescribed topology by `isHomeomorph_twisted`. For each anti-genuine test, `kpLinearOrbitalWeight` supplies a matching linear test and the Haar scaling factors. Retaining the trace identity and the covering central labels gives `KPGenuineBlockComparison`. Its induction theorem uses genuine discrete blocks at the same cover degree and cocycle parameter, with the rank-one case supplied by a Hecke character. The theorem `KPGenuineTransferredComparisonStatement.transferred` inserts this induction into the original matched comparison. The reduction to the invariant expansion now follows from `kpInvariantSpectralExpansion_of_transferredBlocks`.
+
+This deduction is internal. The analytic comparison, including a convergent expansion of the discrepancy and a proper factorization for every supported parameter, remains a hypothesis.

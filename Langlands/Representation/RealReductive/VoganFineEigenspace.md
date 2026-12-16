@@ -1,0 +1,7 @@
+# The inducing character space in a fine compact type
+
+For a minimal parabolic pair, `inducingCharacterSpace` is the simultaneous eigenspace of the compact zero Levi with the given inducing character. `normalizerCharacter` describes conjugation of this character by the Weyl normalizer, and `action_normalizerCharacter` gives the corresponding transformation law for vectors.
+
+`IsFineCompactType.character_cyclic` proves that every nonzero vector in the character space generates that space under the stabilizer of the character. Indeed its full normalizer orbit spans the compact type by `normalizer_irreducible`. To extract the specified character, take a linear functional vanishing on the orbit vectors of that character. The matrix coefficients on the zero Levi for all vectors then lie in the span of the other characters. By Dedekind's linear independence of characters each such functional vanishes on the specified character space, proving the claim by duality.
+
+`IsFineCompactLabel.inducingCharacterSpace_finrank` deduces dimension one under a commutation hypothesis. For each stabilizer element choose an eigenvector in the nonzero character space. Commutation on the space puts every stabilizer translate of this vector in the same eigenspace. Cyclicity forces the element to act by a scalar. Applying cyclicity again shows that any nonzero vector spans the character space. This is a criterion for multiplicity one. Commutation of the stabilizer action is an explicit hypothesis.

@@ -1,0 +1,7 @@
+# Translation by the norm-one Levi
+
+For a Levi subgroup $M$ of a parabolic $P$ in $G$, write $j$ for the composite inclusion into $G$. On scalar functions on $G(\mathbb A)$, `leviShift` sends $\phi(g)$ to $\phi(j(a)g)$ for $a$ in $M(\mathbb A)^1$. This construction is used to separate inducing characters when $M$ is the diagonal torus. The lemmas apply whenever the adelic Levi group is commutative.
+
+* `leviShift_automorphic` proves that this operation preserves automorphy on the parabolic quotient. The Levi normalizes the unipotent radical and commutes with $M(F)$. The remaining conditions follow from automorphic left translation.
+* `leviShift_finite` proves finite dimensionality of the span of these translates of one parabolic automorphic form under the hypotheses of parabolic Harish-Chandra finiteness. Left translation preserves the open finite level, the annihilating ideal of the archimedean centre and the finite-dimensional space of right compact profiles. Hence a single application of finiteness covers the orbit.
+* `leviShift_squareIntegrable` preserves the square-integrable inducing condition for connected reductive $M$. Commutativity preserves split equivariance and changes the argument $mk$ to $(ma)k$. The inverse modulus weight is unchanged because $a$ has norm one. Invariance of the weighted squared norm under the split component and rational Levi makes the formula independent of quotient representatives. Right invariance of the canonical Levi measure now gives the required integrability.

@@ -1,0 +1,9 @@
+# Induction with genuine discrete blocks
+
+Fix a number field, a cover degree $n$ with the requisite roots of unity and a cocycle parameter $c$. `KPGenuineBlockSystem` records a family of rank $r+1$ whose Euler polynomials agree almost everywhere with the tame system of a genuine discrete summand for a cover with this degree and parameter. It requires Mezo's Assumption 1 in rank $r+1$, a finite nonzero invariant quotient measure, and uniformizers outside a finite set. The exceptional set for the given family may differ from the one used to realize it. The definition makes no choice of an orthogonal family containing the summand.
+
+`KPGenuineBlockComparison` asks for `HasTameBlockComparison` in each rank above one satisfying Assumption 1, for any such quotient measure and orthogonal decomposition, at all sufficiently large finite sets and every choice of tame uniformizers outside them. Here the genuine factors allowed in the correction are members of `KPGenuineBlockSystem`. This is a hypothesis on the trace comparison. In particular it requires a convergent correction expansion and a factorization for each supported term.
+
+`KPGenuineBlockSystem.compared` extends the prescribed summand to a full decomposition by `exists_orthogonal_irreducible_family_mem`. Enlarge the exceptional set by the threshold of the comparison and by an arbitrary prescribed finite set. Restricting the uniformizers preserves every remaining local parameter by the definition of `tameSystem`. This proves `KPComparedTameSystem`.
+
+`KPGenuineBlockComparison.induction` then gives `KPBlockTraceInduction` for this family. The base case is `rankOneTameSystem_isobaric`. For the higher ranks `kpBlockTraceInduction_of_tame` uses the preceding comparison and induction on strictly smaller ranks. This is an internal specialization of that induction, independent of any construction of the proper Levi trace terms.

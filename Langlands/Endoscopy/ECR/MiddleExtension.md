@@ -1,0 +1,9 @@
+# Recovering the middle extension
+
+The construction comes from the three-block Jacquet calculation in [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Appendix C.2, p. 169](https://arxiv.org/abs/2410.13504v3). Group the two outer factors together and place the middle factor last. `TwistedExtension.pullback` passes to coordinates through a homomorphism intertwining the automorphisms.
+
+For two copies of $H$ and an automorphism $\alpha$, the exchange is $(a,b)\mapsto(\alpha(b),\alpha^{-1}(a))$. It squares to the identity. For a representation $\tau$ of $H$, the outer representation is $\tau\boxtimes(\tau\circ\alpha)$. The flip on the tensor square gives its involutive extension, as one checks on pure tensors. For the pinned involution, the two automorphisms in the exchange agree. The identification of the second representation with the conjugate contragredient in the GL setting is separate.
+
+More generally take a representation $\rho$ of $H\times K$ with extension $T$ for a product automorphism, and an $H$-representation $\sigma$ with extension $A$ for the first automorphism. On the multiplicity space $\operatorname{Hom}_H(\sigma,\rho|_H)$ set $f\mapsto T f A$. This preserves intertwiners by applying the injective $T$ to both sides of the desired identity and using $T^2=1$. The new operator squares to one and intertwines the second-factor action by postcomposition. `middle` thus gives an extension of `ProductFactorization.multiplicityRepresentation`. The final lemma shows that evaluation intertwines the tensor product action with $T$, by checking $s\otimes f$ and using $A^2=1$.
+
+This construction applies to individual constituents. It makes no assertion that taking this Hom space is exact on all finite-length representations or that the selected constituents occur with any particular multiplicity.

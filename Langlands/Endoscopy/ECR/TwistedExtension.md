@@ -1,0 +1,11 @@
+# The sign from two twisted extensions
+
+This module gives a distributional version of the small-order sign argument in [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Appendix C.3 and Corollary C.4.2](https://arxiv.org/abs/2410.13504v3). The key distinction is between equivalence of the underlying representations and equality of their characters on the twisted component.
+
+`TwistedExtension` consists of a linear equivalence intertwining a complex representation with its twist and squaring to the identity. In the intended application the automorphism is the involution of §1.4. `ofWhittaker` constructs such data from a `WhittakerTwist` for an involution with injective Whittaker coefficient map. The general construction only needs the two operator equations.
+
+For a locally compact Hausdorff totally disconnected topological group with a Borel measure finite on compacts and invariant under left translation, `signed` compares two admissible representations. The first is irreducible and the two are equivalent on the group. The proof bundles each operator as a twisting equivalence and applies `BaseChange.exists_rootOfUnity_twistedDistribution_eq_smul_of_equiv` with exponent two. The scalar is therefore one or minus one. The result concerns the whole distribution defined by finite-rank traces of the integrated actions composed with the operators.
+
+`StableSubspace.top_of_extensions` assumes two identifications through one linear map from distributions to the twisted space. The transferred target packet is represented by the first extension, and the divided derivative of the transferred source by the second. The transferred target is killed by one more twisted derivative. The sign comparison thus gives vanishing in the next degree by `next_zero`, which cancels the nonzero factorial factor before taking the next power. The resulting `TwistedJacquet` has order at most one. For a nonempty multiplicity-free target, `positive_sign` forces the sign to be one. The conclusion is equality in the twisted space. Injectivity of the realization of distributions is unnecessary.
+
+The identification of the derivative with a single extension, the underlying equivalence, target reducedness and the transfer data are hypotheses. The module gives no formula for the Jacquet module of a general linear representation.
