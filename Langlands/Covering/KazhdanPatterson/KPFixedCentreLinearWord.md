@@ -1,0 +1,11 @@
+# Linear word traces with full central factors
+
+`HasKPLinearWordTraces` asks for a compact representative and an operator trace for each ordered word in standard Hecke letters and their adjoints outside a finite set. Its full central average has the inserted factors. The representative vanishes wherever this full average vanishes. The trace is the sum of the given cuspidal class weights multiplied by the corresponding products of letter eigenvalues.
+
+`kpTraceLinearOperator.wordTraces` derives this property from a restricted tuple for the prescribed central character, a compact representative for its full product and a trace class cutoff operator with cuspidal image. The central measure is Haar. The range of the operator must be fixed by the spherical subgroups outside the finite set. The linear group uses the pushforward of the canonical norm one Haar measure. The weights are `kpLinearTraceWeight` with the constant zero label, so the label imposes no further restriction.
+
+1. `IsLinearProduct.quotient` extends the full product identity to arbitrary tuples using split normalization. `exists_kpLinearWordTest` applies the translation identities of `KPFixedCentreTranslateWord` to the actual standard letters. The single-place identification is `kpTraceLinearCoordinate.single`. By `kpTraceLinearAction.split` the normalized translation gives the same action as the single-place matrix on the canonical automorphic space.
+2. `restricted_linearInsert` preserves the full restricted test conditions. `exists_kpTraceLinearProduct` therefore provides another compact representative supported inside the full average. Uniqueness on the split quotient identifies the two full functions. `kpTraceOperatorTrace.of_full_eq` transfers the trace between representatives by applying `integral_cut_eq_of_full_eq` to the right regular representation. Central rational elements act trivially on its quotient.
+3. The ordered word acts on the left of the original operator. This composition remains trace class. `kpTraceLinearWordTrace.eq_of_cuspidal` computes its trace from the cuspidal compressions, `kpTraceLinearUnitary.trace` transports the trace to the matrix quotient and `kpTraceLinearWord_hasSum` gives the weighted class sum.
+
+The operator hypotheses apply to the initial test. No trace class assertion for arbitrary restricted tuples is made.

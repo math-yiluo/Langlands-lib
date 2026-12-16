@@ -1,0 +1,11 @@
+# Adelic tests with a joint archimedean factor
+
+`kpJointLinearTest` evaluates a function of the entire archimedean tuple on the components of a determinant-norm-one matrix and multiplies by the finite factors. The function at infinity need not be a tensor. On the covering side `kpJointWeights` uses the given local covering factors at finite places and the weights of `KPArchRadial.MatchingOperator` at infinity. `kpJointFullCoverTest` multiplies their restricted tensor by a single evaluation of the archimedean function on the tuple of substituted matrices. `kpJointCoverTest` takes the representative with determinant norm one via the inverse of `kpTraceCoverSplit` at first coordinate one.
+
+`kpJointFiniteData` requires local matching and inverse coefficient covariance at each finite place. For almost all finite places it prescribes the ordinary integral subgroup indicator and the corresponding covering unit on the locus of unit determinant. These are internal hypotheses adapted to `kpJointFactoredPair`. The construction does not integrate over the split center.
+
+## Factorization
+
+On the lifted level the coefficient is one. Almost everywhere the underlying matrix is integral invertible and hence has unit determinant, so the prescribed covering unit is one there. Together with the local covariance, including that of the archimedean weights, this proves `kpJointFiniteData.weights`. The restricted tensor can therefore be evaluated on any family of local lifts. The proof of `fullCoverTest` splits its product over the two disjoint ranges in the place sum, uses finiteness of the infinite places, and applies `jointTransfer_assembly` to the resulting archimedean product.
+
+The embedded coefficient already has determinant norm one. Multiplicativity of the inverse splitting and covariance of the restricted tensor now give `antiGenuine` on the quotient. For `kpJointFiniteData.pair`, the ordinary norm splitting and the covering splitting both recover a given norm-one representative. Applying the preceding product formula gives precisely the two factorizations in `kpJointFactoredPair`. For a joint spherical test these factorizations and the matching component of `kpJointFiniteData` supply the data of `kpRankTwoJointPair`.

@@ -1,0 +1,9 @@
+# Reflections and fine limits for connected groups
+
+`IsRegularOnCompactRoots` requires a nonzero pairing with every compact root of the given Cartan. This condition implies `IsNondegenerateParameter` in any chamber, which tests only compact simple roots.
+
+For a compact Cartan in a connected group, `not_isRealizedReflection_of_not_isCompactRoot` excludes an element acting by the reflection of a noncompact root. Such an element would normalize the Cartan and hence belong to the maximal compact subgroup. `exists_adjacent_positiveSystems` and `exists_compactRegular_of_adjacent` give a point of the reflection hyperplane regular for all compact roots. The putative representative fixes this point. By `exists_cartan_exp_eq_of_compactRegular` it is a Cartan exponential and fixes the entire Cartan. This contradicts the sign reversal of the root on its normalized coroot generator.
+
+`not_isRealizedReflection_identityComponent` applies the same argument to the identity component, using connectedness to put every representative there. In a connected zero Levi of a group satisfying `IsConnectedRealPoints`, `hasReflectionLatticeObstruction_iff_not_isCompactRoot` combines this with the compact root representative and the obstruction criterion in `FineLimitSingularCorootData`.
+
+`IsRegularOnCompactRoots.isFineLimit` applies to an irreducible limit of a connected group. Transport to the identity component by its inclusion isomorphism preserves the limit, root pairings and compact roots, by `ReductiveRealizationLimitOfDiscreteSeries` and `ReductiveRealizationCartanParameters`. The whole Hilbert space gives a nonzero closed invariant subspace and the one-term internal direct sum. Each singular root of this same transported parameter is noncompact, so the reflection argument proves fineness. This reasoning allows any number of singular roots.

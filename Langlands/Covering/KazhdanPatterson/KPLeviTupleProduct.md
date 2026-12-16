@@ -1,0 +1,7 @@
+# Spherical lattice characters in Levi coordinates
+
+Given block sizes $m_i+1$ and a bijection $e$ from their disjoint union of coordinate sets onto the $r+1$ ambient coordinates, `kpLeviTuple e z` puts the value $z_{ij}$ in position $e(i,j)$. The bijection need not preserve order. The Euler polynomial of the resulting tuple is the product of the block Euler polynomials. Its lattice character at $b$ is the product of the block characters evaluated on the restrictions $j\mapsto b_{e(i,j)}$. Both identities follow by reindexing finite products in `Eigenvalues.eulerPolynomial_ofTuple` and `kpLatticeCharacter`.
+
+The basis element `kpLatticeBasis a` has exponent one at $a$ and zero elsewhere. The theorem `CoverSphericalModel.hasKPLatticeCoefficient_of_levi` applies to a normalized semi-spherical function $\Phi$. Assume that left translation in its argument by the power diagonal for coordinate $e(i,j)$ multiplies its value by $z_{ij}$ times the ambient half modulus on that diagonal. Then $\Phi$ has the full lattice transformation law of `KPLeviLatticeParameter` for `kpLeviTuple e z`. Indeed the exponents satisfying this law form a subgroup. The specified translations put every basis element in it, and every exponent is a finite product of their integral powers.
+
+This is an internal reduction for computing unramified parameters of induced representations. It requires the coordinate action as input and makes no assertion about the existence of a parabolic model.
