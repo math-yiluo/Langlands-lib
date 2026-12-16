@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 open MeasureTheory Topology
 

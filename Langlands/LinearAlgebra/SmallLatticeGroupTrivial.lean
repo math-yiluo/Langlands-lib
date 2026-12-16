@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 /-! # Finite groups without small-index subgroups acting on lattices of rank at most four
 

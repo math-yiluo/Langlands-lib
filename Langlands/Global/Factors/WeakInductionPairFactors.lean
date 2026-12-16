@@ -1,5 +1,5 @@
 import Langlands.Global.AdelicFunctoriality.Norm
-import Mathlib
+import Langlands.MathlibBase
 
 /-!
 # Degree-one places of the field factors of `E' ⊗_E E'`

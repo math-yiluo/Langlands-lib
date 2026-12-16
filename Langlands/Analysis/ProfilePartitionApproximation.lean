@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 /-! # Approximating shifted profiles by finite sums of separated profiles
 

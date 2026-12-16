@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 /-! # Equivariant sections over `ℤ[ζ₅]`
 
