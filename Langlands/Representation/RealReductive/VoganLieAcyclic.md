@@ -1,0 +1,12 @@
+# Character covariants along a flag of Lie subalgebras
+
+Fix a free resolution $C$ in `VoganLieResolution`. The condition `C.Acyclic A χ` says that the complex of scalar covariants for $A$ with character $\chi$ has zero cohomology in every degree. A nonzero covariant on the resolved module gives a degree zero cocycle via the augmentation. Surjectivity of the augmentation ensures that this cocycle is nonzero, so `not_acyclic_of_covariant` excludes acyclicity.
+
+For a step $A\subset B$ with quotient character $\alpha$, the translated derivative commutes with the differentials. The short exact sequence of `VoganLieStep` applies to each free term when the ambient Lie algebra is finite dimensional. The two consequences needed here follow by chasing cochains.
+
+* In `acyclic_step`, assume acyclicity for $A$ at $\chi$ and $\chi+\alpha$. A $B$-cocycle at $\chi+\alpha$ has an $A$-primitive. Its translated derivative is a cocycle at $\chi$. In positive degree, take a primitive for this derivative and lift that primitive through the translated derivative. Subtract the coboundary of the lift to obtain a $B$-primitive. In degree zero the original cocycle already vanishes.
+* In `not_acyclic_step`, assume acyclicity at $\chi+\alpha$ for both $A$ and $B$. Lift an $A$-cocycle at $\chi$ through the translated derivative. Its coboundary has zero translated derivative and is therefore a $B$-cocycle. Subtract a $B$-primitive of that coboundary from the lift. The resulting $A$-cocycle at $\chi+\alpha$ is a boundary, and applying the translated derivative shows that the original cocycle is a boundary.
+
+`Flag` records a sequence of such steps with an ordered list of quotient characters. Suppose $\chi$ and all the listed forms are characters on the largest subalgebra, and the smallest subalgebra gives acyclicity at $\chi$ shifted by the sum of every nonempty sublist. Then `flag_transfer` identifies acyclicity at $\chi$ on the smallest subalgebra with acyclicity at $\chi$ shifted by the full list sum on the largest. The induction treats sublists containing the first position and those omitting it separately. This retains multiplicities.
+
+This internal argument isolates the algebra behind comparisons of weights differing by sums of distinct root entries, as in Vogan, *Representations of Real Reductive Lie Groups* (1981), §5.4, pp. 284–287. The flag result assumes the shifted vanishings and does not require a choice of roots.

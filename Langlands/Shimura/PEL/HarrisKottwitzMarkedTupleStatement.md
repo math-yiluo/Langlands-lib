@@ -1,0 +1,7 @@
+# Realization of a crystalline coordinate
+
+`MarkedTuple` consists of a prime-local Harris PEL tuple at the geometric point, a rational isomorphism to the given virtual object, and a rational unit. The isomorphism conjugates the rational order action and pulls the given polarization back to the rational unit times the tuple polarization. A `MarkedTwist` realizes the conjugated Frobenius by an identification of the arithmetic twist in the prime-to-$p$ category.
+
+`MarkedTupleRealizationStatement` fixes the Harris place, a test datum with the indicated hyperspecial level, a finite Dieudonné source with coherent duality, and a crystal comparison of a virtual object at the geometric period. For every $y$ with $y^{-1}\delta\sigma(y)$ in the test double coset it asserts existence of a `MarkedTuple` with the following property. Let $s$ be `markingShift`, comparing the coefficient reduction to the geometric reduction, and let $z$ be the result of applying `markingBack` to $y$ exactly $s$ times. In the given frame, a vector $u$ pairs integrally with the entire source crystal pulled back by the inverse marking if and only if $uz$ belongs to the reference lattice.
+
+This is the integral local part of the lattice parametrization in Kottwitz, *Points on some Shimura varieties over finite fields*, §16. The shift uses the identification of the Frobenius cokernel with the cotangent space in the Dieudonné realization. It ensures the signature is tested with the reduction specified by the geometric trait. The statement leaves the level away from $p$ unspecified.
