@@ -1,0 +1,5 @@
+# Recovering the determinant from a shifted binary position
+
+`CrystalPeriod.ShiftedSignature` records the matrix bounds and binary position of the $s$-fold twist of a point together with the Hodge count at every embedding. `OrderPeriod.determinant_of_shift` assumes that the shift $s$ matches geometric reduction with reduction through the Witt coefficient embedding. It also assumes the integral period comparison, period basis, prescribed dimension and compatibility of the residue map on the reflex field.
+
+The proof uses the two reductions of the reference lattice at $s$ and $s+1$, as in `HarrisKottwitzTuplePosition`. The shift equation gives the scalar map of the first reduction. For the second it gives that map composed with integral Frobenius. The reductions span and respect the left action of the order. By `ReferenceGenerator.shifted_phi`, the reduction of $p\Phi$ is right multiplication by the reduction of the scaled inverse of the shifted point. `BinaryPosition.rank` identifies its ranks with the supplied Hodge counts. Applying `OrderPeriod.determinant_of_rank` therefore recovers the full Lie determinant for the original action.
