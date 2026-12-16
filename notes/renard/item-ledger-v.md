@@ -62,8 +62,10 @@ against Library `eab853d077ce9b9ee1b398332f8ddb9f461f2e47`, and the
 proof-status update of 2 December 2026 checks the V.1 rows, the V.2.1
 structural rows and the statements of the structural rows S05–S18 against Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`, and the
 proof-status update of 3 December 2026 records the V.1 matrix congruence basis and
-the V.5.3 support criterion against Library `b7ed1d3c8234cf385ca81604276d1bf47e947877`; all
-four are described at the end of this note. Other rows
+the V.5.3 support criterion against Library `b7ed1d3c8234cf385ca81604276d1bf47e947877`.
+The 16 December 2026 update checks the general V.2.1 finiteness theorem for
+maximal tori against Library `7b880ea08e242e38562403bc808a85816e61a319`.
+All five updates are described at the end of this note. Other rows
 retain their earlier audit status.
 
 The V.1 uniformizer, metric and ideal-power rows, the V.2.1 linear-topology
@@ -717,7 +719,7 @@ Status codes, as in the Chapter VI ledger:
 | V.2.1 for the standard `GL_n` (104 / 110) | `GS.GeneralLinear.IsConnectedReductiveStatement`; `GS.GeneralLinearCenterDerivedStatement` (the centre consists of the scalar points on every test scheme, and `SL_n` is the derived subgroup) | P: `GS.GeneralLinear.isConnectedReductiveStatement`, `generalLinearCenterDerived`. The solvable radical is in the next row. The 2 December 2026 update records the applications of the general theorems of these rows to `GL_n` |
 | V.2.1 geometric solvable radical and centre (104 / 110), with the torus assertion in V.2.2 (105 / 111) | `GS.ReductiveRadicalCenterStatement` asserts a central torus over the ground field and identifies its geometric subgroup functor with the reduced identity component of the geometric scheme centre. `GS.GeneralLinearSolvableRadicalStatement` uses the scalar embedding in positive size and the trivial torus in size zero | Rec (S02). P for both comparisons (29 November 2026 update): [`reductiveRadicalCenter`](../../Langlands/GroupScheme/Rational/ReductiveRadicalCenterProof.md) and [`generalLinearSolvableRadical`](../../Langlands/GroupScheme/Rational/GeneralLinearSolvableRadicalProof.md). [Radical and centre](../../Langlands/GroupScheme/Rational/ReductiveRadicalCenterStatement.md), [general linear radical](../../Langlands/GroupScheme/Rational/GeneralLinearSolvableRadicalStatement.md) |
 | V.2.1 generation by the solvable radical and derived subgroup and finiteness of their intersection (104 / 110) | `GS.ReductiveRadicalDerivedProductStatement` asserts scheme surjectivity of multiplication and finiteness of the scheme-theoretic pullback | Rec (S02). P (29 November 2026 update): [`reductiveRadicalDerivedProduct`](../../Langlands/GroupScheme/Rational/ReductiveRadicalDerivedProductProof.md). [Statement](../../Langlands/GroupScheme/Rational/ReductiveRadicalDerivedProductStatement.md) |
-| V.2.1 finiteness of rational conjugacy classes of maximal tori (104 / 110) | `GS.MaximalTorusRationalConjugacyFinitenessStatement`, using finitely many actual embedded maximal tori and `GS.SubgroupConjugate` over the original field, and its standard general linear specialization `GS.GeneralLinearMaximalTorusConjugacyFinitenessStatement` | Rec (S03). Both statements are in characteristic zero. S for the general statement. P for the general linear specialization (29 November 2026 update): [`generalLinearMaximalTorusConjugacyFiniteness`](../../Langlands/GroupScheme/Rational/GeneralLinearMaximalTorusConjugacyFinitenessProof.md). [General statement](../../Langlands/GroupScheme/Rational/MaximalTorusRationalConjugacyFinitenessStatement.md), [general linear statement](../../Langlands/GroupScheme/Rational/GeneralLinearMaximalTorusConjugacyFinitenessStatement.md) |
+| V.2.1 finiteness of rational conjugacy classes of maximal tori (104 / 110) | `GS.MaximalTorusRationalConjugacyFinitenessStatement`, using finitely many actual embedded maximal tori and `GS.SubgroupConjugate` over the original field, and its standard general linear specialization `GS.GeneralLinearMaximalTorusConjugacyFinitenessStatement` | Rec (S03). Both statements are in characteristic zero. P for the [general statement](../../Langlands/GroupScheme/Rational/MaximalTorusRationalConjugacyFinitenessStatement.md) by [`maximalTorusRationalConjugacyFiniteness`](../../Langlands/GroupScheme/Rational/MaximalTorusRationalConjugacyFinitenessProof.md) (16 December 2026 update). P for the [general linear specialization](../../Langlands/GroupScheme/Rational/GeneralLinearMaximalTorusConjugacyFinitenessStatement.md) by [`generalLinearMaximalTorusConjugacyFiniteness`](../../Langlands/GroupScheme/Rational/GeneralLinearMaximalTorusConjugacyFinitenessProof.md) (29 November 2026 update). |
 | V.2.1 split component and its uniqueness | `GS.IsSplitComponent`; `GS.SplitComponentStatement` (existence, uniqueness up to isomorphism over `G`) | D; P: `splitComponentStatement` |
 | V.2.1 topology independent of the embedding (104 / 110) | `Langlands.AlgebraicGeometry.PointTopology.rationalPointTopology` and `GS.LocalFieldLinearTopologyStatement` for finite-type affine groups over a nonarchimedean local field | Rec (S04). D for the canonical topology. P by `localFieldLinearTopology`, which gives a closed linear embedding, identifies the topology for every such embedding and proves the topological group properties. The unimodularity assertion is in V.5.4 below. [Proof](../../Langlands/GroupScheme/Rational/LocalFieldLinearTopologyProof.md) |
 | V.2.2 `X^*(G)`, triviality on `𝒟G`, finite-rank lattice, duals | `GroupScheme.rationalCharacters`; `GS.RationalCharacterLatticeStatement` | D; P: `rationalCharacterLattice` |
@@ -1688,3 +1690,36 @@ value there is a nonzero constant times the Haar measure of a nonempty open
 subset of `K p K`. The criterion does not refute
 `RenardIwahoriHeckeSubalgebraFinitenessStatement` by itself; I6 lists the
 remaining obligations.
+
+## Proof-status update, 16 December 2026
+
+At Library `7b880ea08e242e38562403bc808a85816e61a319`,
+[`GS.maximalTorusRationalConjugacyFiniteness`](../../Langlands/GroupScheme/Rational/MaximalTorusRationalConjugacyFinitenessProof.md)
+has exactly the type `GS.MaximalTorusRationalConjugacyFinitenessStatement.{u}`.
+The general finiteness assertion of V.2.1 in [S03](chapter-v-structural-inputs.md)
+therefore changes from S to P. Let \(F\) be a characteristic-zero
+nonarchimedean local field and \(G\) a connected reductive group over \(F\).
+Neither \(G\) nor its maximal tori need be split.
+
+Fix a maximal \(F\)-torus. Transporters over an algebraic closure give
+only finitely many Weyl cocycles by `GS.finite_realizedTorusWeylCocycles`.
+For each realized cocycle, choose a maximal torus \(S_0\) realizing it.
+`GS.maximalTorusWeylFibre_local` uses finiteness of \(H^1(F,S_0)\) to
+cover the fibre by finitely many rational conjugacy classes.
+`GS.hasFiniteMaximalTorusConjugacyClasses_of_weyl_fibres` combines these
+families and reindexes them by `Fin n`.
+
+With `hG : GS.IsConnectedReductive G` and the namespace
+`Langlands.GroupScheme` open, the Lean check extracted the family as follows.
+
+```lean
+obtain ⟨n, T, j, hj, hcover⟩ := maximalTorusRationalConjugacyFiniteness F G hG
+```
+
+Here `hj a` proves maximality of `j a`. For any maximal torus embedding
+`i : S.toGrp ⟶ G` with proof `hi`, `hcover S i hi` gives
+`∃ a, SubgroupConjugate i (j a)`. The general theorem depends only on
+`propext`, `Classical.choice` and `Quot.sound`. The same check recovered
+`GS.GeneralLinearMaximalTorusConjugacyFinitenessStatement.{u}` both by
+applying the general theorem with `GS.GeneralLinear.isConnectedReductiveStatement F (Fin n)`
+and by using `GS.generalLinearMaximalTorusConjugacyFiniteness` directly.

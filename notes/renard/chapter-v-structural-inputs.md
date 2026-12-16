@@ -86,13 +86,15 @@ the actual character lattice are not hidden inside S19–S23.
 
 ## Library theorems for S01–S04
 
-At Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef` the theorems below
-prove the S01–S04 assertions for the actual objects, with two exceptions
-stated in the rows: the general characteristic-zero finiteness in S03, and
-the matrix levels of V.1, which the S01 row describes in the forms the
-Library states. The S01 row also records the later proof, at Library
-`b7ed1d3c8234cf385ca81604276d1bf47e947877`, of the neighborhood basis of \(GL_n(F)\) formed by these matrix
-levels. Unqualified names are in `Langlands.GroupScheme`. A separate check module restated each general theorem
+The S01–S04 inventory at Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`
+had two exceptions. The S01 row records the later proof at Library
+`b7ed1d3c8234cf385ca81604276d1bf47e947877` that the matrix levels of V.1
+form a neighborhood basis of \(GL_n(F)\). The S03 row records the proof at
+Library `7b880ea08e242e38562403bc808a85816e61a319` of finiteness of rational
+conjugacy classes of maximal tori in characteristic zero.
+
+Unqualified names are in `Langlands.GroupScheme`. A separate check module
+restated each general theorem in the original inventory
 at its published statement, applied the two radical theorems over an
 algebraic closure as in the S02 row, and applied the general theorems to the
 standard general linear group `GeneralLinear.groupScheme (Fin n) (CommRingCat.of F)`. A Lake build
@@ -103,7 +105,7 @@ depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 | --- | --- | --- |
 | S01 | `Langlands.LocalField.finite_residueField` (finite residue field); `Langlands.FML.ord_surjective_nonzero` (every finite normalized order occurs at a nonzero element); `Langlands.LocalField.uniformizerUnitDecomposition`, `Langlands.LocalField.residueNormalizedMetric`, `Langlands.LocalField.maximalIdealNeighborhoodBasis` and `Langlands.HarmonicAnalysis.localFieldScalarHaarIntegral`, for either characteristic | For a positive depth \(a\), Renard's \(K_a=\mathrm{Id}_n+\mathfrak p_F^aM_n(\mathcal O_F)\), with the matrix size \(n\) and the depth kept apart. For the standard integral model `GeneralLinear.standardIntegralModel 𝒪[F] F (Fin n)`, `GeneralLinear.mem_standardIntegralModel_congruenceKernelAt_iff` characterizes the reduction kernel at depth \(a\) by the entries of the integral matrix alone. `GeneralLinear.standardCongruencePoint` and `GeneralLinear.standardCongruencePoint_matrix` send each invertible integral matrix congruent to the identity modulo \(\mathfrak p_F^a\) to a point of the congruence subgroup at depth \(a\) whose matrix is its image over \(F\). An integral matrix congruent to the identity modulo a positive power of \(\mathfrak p_F\) is invertible over \(\mathcal O_F\), since its determinant reduces to \(1\) and is therefore a unit. `LocalFieldIntegralModel.congruenceNeighborhoodBasis_proof`, applied to this model, makes every positive level of the tower compact, open and normal in the integral points, and these levels are cofinal among identity neighborhoods. `Langlands.Conductor.principalCongruenceBasis` and `Langlands.Conductor.isCompact_principalLevelOpenSubgroup` treat the matrix levels in sizes \(n+1\), defined by entry conditions on both the matrix and its inverse. Over an ultrametric normed field, `Langlands.GeneralLinear.normCongruenceSubgroup` and `Langlands.GeneralLinear.isOpen_normCongruence` give open subgroups defined by the one-sided entry condition in the supplied norm, for radii in \((0,1)\); `Langlands.GeneralLinear.isCompact_normCongruence` gives compactness when the normed field is proper. At Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef` no theorem stated directly that the sets \(\mathrm{Id}_n+\mathfrak p_F^aM_n(\mathcal O_F)\) form a basis of identity neighborhoods of \(GL_n(F)\). At Library `b7ed1d3c8234cf385ca81604276d1bf47e947877`, `Langlands.GeneralLinear.matrixCongruenceNeighborhoodBasis` proves `Langlands.GeneralLinear.MatrixCongruenceNeighborhoodBasisStatement`: for every \(a\ge 1\), \(K_a\) is the carrier of a compact open subgroup of `Langlands.GeneralLinear n F`, and the \(K_a\) form a basis of identity neighborhoods. Its proof transports the congruence tower of the standard model along `GeneralLinear.rationalPointsContinuousMulEquiv`, identifying the levels with the \(K_a\) by `GeneralLinear.standardCongruenceMatrixEntry` |
 | S02 | Renard identifies \(\mathbf G\) with its points over an algebraic closure and defines \(R(\mathbf G)\) and \(R_u(\mathbf G)\) there. For a smooth connected affine group over any field, its base change to an algebraic closure is smooth, affine and connected (`connectedSpace_baseChange_of_smooth_affine`), so `unipotentRadicalExistence` and `solvableRadicalExistence`, applied over the algebraic closure, give both radicals of the base change; the greatest-subgroup clauses of `IsUnipotentRadical` and `IsSolvableRadical` determine their ranges. `IsConnectedReductive` is triviality of the unipotent radical of that base change, Renard's definition of reductive. The first equivalence of `SemisimpleRadicalCharacterizationStatement` (`semisimpleRadicalCharacterization`) identifies `IsSemisimple` with triviality of the solvable radical of the base change, Renard's definition of semisimple. Separately, the same two theorems over the original field give the ground-field radicals, and `reductiveGeometricSolvableRadicalExists` gives, for a connected reductive group, a ground-field subgroup whose base change is the solvable radical over the algebraic closure, so \(R(\mathbf G)\) is defined over \(F\). `derivedSubgroupStructure` represents the derived subgroup by a closed subgroup over the field, compatible with field extension and smooth and connected when the group is; `derivedSubgroupSemisimple` makes it semisimple for connected reductive groups. `schemeTheoreticCenterExistence` and `schemeTheoreticCenterBaseChangeStatement` give the closed scheme-theoretic centre and its compatibility with field extension. `reductiveRadicalCenter` and `reductiveRadicalDerivedProduct` are the centrality, generation and finite-intersection assertions | `GeneralLinear.isConnectedReductiveStatement`; `generalLinearCenterDerived` (the centre consists of the scalar points on every test scheme, and \(SL_n\) is the derived subgroup); `generalLinearSolvableRadical` (the scalar torus in positive size and the trivial torus in size zero). The check derives that \(GL_n\) has trivial ground-field unipotent radical, that \(SL_n\) is semisimple, and that multiplication from the scalar torus and \(SL_{n+1}\) to \(GL_{n+1}\) is surjective with finite scheme-theoretic intersection |
-| S03 | `maximalTorusExistence` (a maximal torus over the original field of every smooth affine group); `maximalTorusCentralizer` (self-centralizing in a connected reductive group); `maximalSplitTorusConjugacy` (conjugacy of maximal split tori by a rational point). The general characteristic-zero finiteness statement `MaximalTorusRationalConjugacyFinitenessStatement` has no proof at this commit | The three general theorems apply to \(GL_n\) over any field. `generalLinearMaximalTorusConjugacyFiniteness` proves the finiteness of rational conjugacy classes of maximal tori over a nonarchimedean local field of characteristic zero |
+| S03 | `maximalTorusExistence` gives a maximal torus over the original field of every smooth affine group. `maximalTorusCentralizer` gives self-centralization in a connected reductive group. `maximalSplitTorusConjugacy` gives conjugacy of maximal split tori by a rational point. [`maximalTorusRationalConjugacyFiniteness`](../../Langlands/GroupScheme/Rational/MaximalTorusRationalConjugacyFinitenessProof.md) proves `MaximalTorusRationalConjugacyFinitenessStatement` for every connected reductive group over a characteristic-zero nonarchimedean local field \(F\). A finite family of embedded maximal \(F\)-tori meets every \(G(F)\)-conjugacy class, including for nonsplit groups and tori. | The first three theorems apply to \(GL_n\) over any field. Over a characteristic-zero nonarchimedean local field, the fourth applies by `GeneralLinear.isConnectedReductiveStatement`. The separate proof [`generalLinearMaximalTorusConjugacyFiniteness`](../../Langlands/GroupScheme/Rational/GeneralLinearMaximalTorusConjugacyFinitenessProof.md) gives the same specialization. |
 | S04 | `localFieldLinearTopology` gives a closed linear embedding, the agreement of the induced topology with `Langlands.AlgebraicGeometry.PointTopology.rationalPointTopology` for every such embedding, and the Hausdorff, locally compact, totally disconnected topological group structure. `Langlands.Aubert.General.RationalPointFamily.affineRationalPoint_nonarchimedeanGroup` gives the nonarchimedean group structure. `Langlands.Aubert.General.RationalPointFamily.pointTopology` is definitionally `Langlands.AlgebraicGeometry.PointTopology.rationalPointTopology`, so the check derives local compactness and nonarchimedeanness at that topology for every affine group locally of finite type | `GeneralLinear.rationalPointsContinuousMulEquiv` is an isomorphism of topological groups from the rational points with the canonical topology to the invertible matrices with Mathlib's topology on units, and it agrees with the algebraic equivalence `GeneralLinear.rationalPointsEquiv` |
 
 Over an imperfect field the base change of the ground-field unipotent radical
@@ -113,8 +115,8 @@ D07.
 
 ## Library theorems for S05–S18
 
-The table gives exported theorems on the actual objects for S05–S18 at the
-same commit. Unqualified names are in `Langlands.GroupScheme`. The
+The table gives exported theorems on the actual objects for S05–S18 at
+Library `ed928d2c6d0e541ed6e61d13d9de1593cd7d84ef`. Unqualified names are in `Langlands.GroupScheme`. The
 [Chapter V item ledger](item-ledger-v.md) gives the scopes and source
 corrections.
 
@@ -209,9 +211,11 @@ restated the propositions named in the table with their theorems. A Lake
 build compiled it without errors or warnings, and the conjunction of those
 propositions depends only on `propext`, `Classical.choice` and `Quot.sound`.
 The general characteristic-zero finiteness of rational maximal-torus
-conjugacy classes in V.2.1 is an external input in S03. Its general
-statement has no exact exported proof at this commit.
-`generalLinearMaximalTorusConjugacyFiniteness` proves the \(GL_n\) specialization.
+conjugacy classes in V.2.1 is an external input in S03. At the original
+inventory commit, `generalLinearMaximalTorusConjugacyFiniteness` proved the
+\(GL_n\) specialization and the general statement lacked an exact exported
+proof. The S03 row records the subsequent general theorem
+`maximalTorusRationalConjugacyFiniteness`.
 
 | Row | Statements and theorems |
 | --- | --- |
