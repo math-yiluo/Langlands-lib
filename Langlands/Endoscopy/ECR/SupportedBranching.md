@@ -1,0 +1,9 @@
+# Recovering a formal packet identity from supported tests
+
+[Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, (ECR2) in §1.6 and Proposition C.4.1](https://arxiv.org/abs/2410.13504v3) use two related conventions. The former shifts the pairing by the Arthur element and divides by the component index. The latter compares unnormalized sums at the indicated elements. `Parameter.det_sArthur` follows because every selected block has even Arthur dimension. Hence adding the Arthur element leaves the allowed component unchanged. `distribution_shift` expresses the unnormalized sum as the component index times the distribution at the shifted argument, since adding the shift twice cancels it.
+
+`SupportedIdentity` compares the unnormalized sums for an operation $D$ from source labels to formal target characters. The source argument is $x$ and the target argument is $U(x)$ on the occurrence spaces. The equation is assumed only for tests allowed at $U(x)$. It has no residual transfer factors.
+
+`SupportedIdentity.all_tests` extends this comparison to arbitrary tests when $U$ preserves determinant. For a target other than the full even orthogonal group the support condition is automatic. In the orthogonal case `TwistComparison` supplies the component restrictions and trace additivity, both packet actions and the commutation of $D$ with twisting. Split each test into its two components. The prescribed identity applies to one, and `DetTwist.PacketAction.vanish` kills both sides on the other.
+
+Finally, `SupportedIdentity.branching` assumes independence of the target characters on full tests and a map $q$ of component quotients induced by $U$. Surjectivity of the source quotient map lets us apply the test comparison at every source class. `Spectrum.branching_iff` gives the weighted equality in the free complex vector space. No separation of source pairings is used. Transfer, independence and the twist data for actual representations are outside this result.

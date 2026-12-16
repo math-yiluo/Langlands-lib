@@ -1,0 +1,9 @@
+# Weyl support and invariance of the profile factors
+
+Fix a datum Gram contour `C` with a coroot chart `hc`. The permutation $w$ in `C.weylSlots hc` takes a source position to its target position. The parameter at target position $k$ is therefore $s(w^{-1}k)$.
+
+`mem_weylSlots_iff` identifies this finite set with all permutations preserving the ranks $d_i+1$. In one direction use `weylSlot_size`. Conversely, the inverse of a rank-preserving permutation also preserves ranks, so `datumMatchingIndex` supplies a matching class with target ordering $w^{-1}$. The contour's matching equivalence and `weylOrder_eq_of_class` recover that ordering. In particular the support is closed under right multiplication by a transposition of equal ranks. This indexing concerns the full sum, including terms whose coefficients may vanish.
+
+`slotWeight` multiplies `laplaceWeight` at the corresponding index by the translation character `weylHeightTest` of the inverse permutation. Only its restriction to this support is used for permutation comparisons. It is entire in the block parameters for smooth compactly supported profiles, by differentiability of both factors.
+
+The matrix defining the target Laplace parameter has the same row at any two source positions that land at the same target position. This follows by substituting `weylOrder_eq_chosen` in `targetMatrix`. Reindexing each sum defining `blockHeightParameter` by its inverse permutation proves `laplaceWeight_eq_of_slot` whenever the ordered target parameters agree. On $s_i=s_j$, exchanging the two source positions leaves the ordered target parameters unchanged. The translation character then agrees as well, proving `slotWeight_swap` for equal ranks. This calculation concerns only the weight, leaving the signs of the intertwining coefficients separate.

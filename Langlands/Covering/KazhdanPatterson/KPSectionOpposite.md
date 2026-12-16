@@ -1,0 +1,9 @@
+# Duality for oppositely ordered section parameters
+
+`KPPrincipalSeriesCharacter.dualEquiv` identifies the smooth contragredient of a normalized principal series with the normalized principal series of any model for the inverse torus central character. The coefficient character is inverted as well. This is an internal consequence of `kpNormalizedInductionContragredientIso` and uniqueness of the irreducible torus representation with given central character. Indeed, the dual torus is irreducible by admissibility and compact open cofinality. Evaluating the dual action on a nonzero functional proves the inverse character formula. The equivalence uses a choice of torus isomorphism.
+
+`fixed_of_antitone` assumes the normalized integral splitting, the tame Hilbert pairing or its inverse on the diagonal with the prescribed cocycle formula, and a nonzero integral fixed vector of the inducing torus representation. If the norms of the uniformizer section parameters are nonincreasing, every smooth subrepresentation with a nonzero lifted upper Iwahori fixed vector has a nonzero integral fixed vector. Equal norms are allowed.
+
+The torus fixed vector forces its central character to be trivial on the integral central elements. `exists_canonical_inverse` uses this to realize the inverse character by a canonical tame model. Its parameter norms are nondecreasing, so `contains_iwahori_of_ordered` applies to the dual series.
+
+The final implication is `fixed_of_dual_generation`. If the subrepresentation has no integral invariants, the same holds for its smooth dual by compact fixed-vector duality. The kernel of restriction of functionals then contains all integral invariants and hence all Iwahori invariants by generation. Every Iwahori invariant functional on the subrepresentation extends to one on the ambient representation by `fixedVectorsMap_contragredient_surjective_of_injective`. This contradicts compact fixed-vector duality at Iwahori level.

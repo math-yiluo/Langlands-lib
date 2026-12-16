@@ -1,0 +1,9 @@
+# A family of standard modules from the inducing principal series
+
+`PrincipalFamily` packages the choices needed to compare two decompositions in the refined standard induction problem. It records an inducing decomposition of the canonical principal module in the theta-stable Levi, standard inductions of the entire module and of each constituent, and a direct sum exhibiting the induced total. This is an internal construction from `VoganPrincipalLine` and `VoganStandardDirectSum`.
+
+`principalFamily_nonempty` takes the finite decomposition of `principal_decomposition` and applies preservation of finite direct sums by standard induction. `principalFamily` chooses a witness. For every such witness, `PrincipalFamily.derived` uses `standard_principal_iff` to exhibit the total as the derived right adjoint applied to the mixed character line.
+
+`BottomConditions` requires a fine label on each inducing piece, multiplicity one of the compact bottom for each fine label in the total, nonvanishing in each corresponding induced piece and separation of fine labels by occurring compact types. `PrincipalFamily.refined` applies `refined_of_compactBottom` to these conditions and the direct sum.
+
+`cuspidalComparison_of_alignedFamily` is conditional. It assumes a change of polarization for the two derived lines and the existence of an aligned family satisfying the bottom conditions with indecomposable induced pieces. For cuspidal data the full parabolic provides the split exponent and its nonpositive chamber inequalities. `full_presentation` produces the real presentation of the full induction. The first hypothesis and uniqueness of the derived value identify it with the aligned total. The second hypothesis yields a refined decomposition, which `refined_of_equivalent` transfers to the given cuspidal summands. Neither hypothesis is proved here.

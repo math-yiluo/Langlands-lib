@@ -1,0 +1,7 @@
+# Outside words as global tests
+
+For the ordinary adelic group of rank two, `RealizesSectionWord V l u v` says that right convolution by $v$ acts on every continuous scalar function as right convolution by $u$ followed by `sectionWord V l`. The two descriptions are related by the group scheme to matrix group isomorphism.
+
+`exists_sectionWordTest` produces such a $v$ for each word if $u$ is an adelic test of finite left orbit span at infinity. Both properties hold for $v$ as well. The proof proceeds by induction on the list. At each step `exists_finiteInsert` integrates translates by matrices at the head place, with the local test `ordinaryTest` and the spherical Haar measure. The finite matrix embedding corresponds to `sectionPlace` under the adelic isomorphism. The order of the list is retained, even for repeated places.
+
+`RealizesSectionWord.operator` identifies the canonical integrated action of $v$ with the product of `ordinaryWordOperator V l` and the integrated action of $u$, on the full canonical $L^2$ space. For this internal consequence, the proof evaluates the defining identity at the identity element on continuous matrix coefficients of the right action. Linear functionals commute with the Bochner integrals of the compactly supported weighted orbits. For the local integrals the proof uses `kpLinearPlaceMap_adelic` and induction on the same word. Inner products then distinguish the two operators.

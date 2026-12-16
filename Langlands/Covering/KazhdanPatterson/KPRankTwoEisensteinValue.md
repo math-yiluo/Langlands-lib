@@ -1,0 +1,7 @@
+# Eigenvalues on the imaginary axis
+
+The internal lemma `LineWordAction.of_induced` transfers a Hecke word identity from induced convolution to right convolution of an Eisenstein family along the relative line. Its expansion hypothesis is the one in `LineBasis`, and both the initial test and each word test must be left finite. The scalar is allowed to depend on the basis index and the point of the line.
+
+`IsEisensteinValue` expresses evaluation at one imaginary parameter and one group element by a meromorphic function agreeing with the series of a fixed section in a sufficiently regular chamber. For proportional sections, `IsEisensteinValue.scalar` takes a common chamber, uses proportionality of the sums there, and applies the meromorphic identity theorem in linear coordinates. This works also for scalar zero.
+
+`StandardExpansion.value` takes the finite expansion of an induced convolution and freezes its coefficients at the point of evaluation. The continued series of the finitely many vectors, summed with those constant coefficients, gives the required meromorphic function. In a common chamber this follows by absolute convergence and linearity of the series. At the point of evaluation it follows by first continuing the expansion with its original variable coefficients, then evaluating those coefficients. Finally `LineWordAction.of_induced` takes the expansions for the two tests separately and applies proportionality to the two fixed sections so obtained. This argument requires no regularity of the word eigenvalue as a function of the parameter.

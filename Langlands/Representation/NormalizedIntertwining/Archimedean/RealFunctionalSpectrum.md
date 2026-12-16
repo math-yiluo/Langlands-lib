@@ -1,0 +1,9 @@
+# A triangular family of functionals detects a central character
+
+Let $\pi$ be a complex Lie algebra action for the real general linear group and let $p_i$ be a finite family of linear functionals with natural number degrees $d_i$. Assume the diagonal matrix units act on $p_i$ by precomposition with eigenvalues $\lambda_i+\rho$. Assume also that $p_i(E_{ab}w)=0$ for $a<b$ whenever every functional of strictly smaller degree vanishes on $w$.
+
+`RealFunctionalSpectrum` concerns a character $\chi$ of the enveloping center. Assume the family detects the image of every central $z$ with $\chi(z)=1$, meaning that for some $i,w$ one has $p_i(zw)\ne0$. Then $\chi$ is the normalized character of some $\lambda_i$. The theorem supplies a vector on which $p_i$ is nonzero and all smaller-degree functionals vanish, both on that vector and on its images under all matrix units. This detection assumption explicitly concerns the given family.
+
+The proof derives `functional_central` from `VermaShifted.character_apply_functional` and `realPairedCharacterCoordinates`, using the ordinary matrix identification as in `NormalizedFunctional.support`. Choose $z$ with $\chi(z)=1$ maximizing by inclusion the subset of functionals that vanish on its image. This uses only finiteness of the family. Choose $i$ of least degree among those remaining. Centrality lets $z$ commute past every matrix unit, so $p_i\circ z$ satisfies the upper triangular eigenfunctional conditions, and any vector in the image on which $p_i$ is nonzero has the stated vanishing property.
+
+If the two characters differed, `exists_normalizedCentralDifference` would give $t$ of value one at $\chi$ and zero at the normalized character of $\lambda_i$. The scalar formula would force $p_i$ to vanish on the image of $zt$, while that image is contained in the image of $z$. This contradicts maximality.

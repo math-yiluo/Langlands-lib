@@ -1,0 +1,9 @@
+# Supported identities for induction and a single derivative
+
+This is an application of the test comparison to the two operations in [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, §5.2 and Appendix C.4](https://arxiv.org/abs/2410.13504v3). In `SignOccurrence` the parameter stores the blocks after exchanging the two $\mathrm{SL}_2$ factors. The original tempered length is thus the Arthur dimension in this presentation. The operation on the old packet is read on the original tempered side.
+
+`SingleChange` has two cases corresponding to Proposition C.4.1 at multiplicity one. Shortening a length greater than two by two retains every occurrence. At length two the operation deletes that occurrence. In `BlockChange.lDim`, equality of the Weil bases gives an equivalence of their underlying representations, so taking finite dimensions identifies the first factor dimensions. This argument works even when the newly shortened block coincides with another block.
+
+`BlockChange.det` checks the projection on each generator. A retained dimension is unchanged modulo two by the preceding dimension calculation and `SingleChange.parity`. A missing generator has length two and hence contributes zero. Expanding an arbitrary vector in the occurrence basis finishes the proof.
+
+`PacketDerivative.ofSupported` now constructs a `PacketDerivative` using the projection of occurrence coordinates and its map of full quotients for a discrete parameter. `LeviPacket.ofSupported` uses the inclusion in the other direction and `LeviDeletion.det` for the induction comparison. Both follow from `Spectrum.SupportedIdentity.branching`. Their inputs include the scalar-free identities on supported tests, character independence on the target, twist data for even orthogonal targets and the respective assumptions on packet labels and pairings. The constructors do not establish these inputs for the actual representations.
