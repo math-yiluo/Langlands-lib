@@ -1,4 +1,4 @@
-import Mathlib
+import Langlands.MathlibBase
 
 /-! # Fixed-product spectral coordinates for a triangular complex matrix -/
 
