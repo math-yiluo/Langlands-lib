@@ -1,0 +1,11 @@
+# Ordinary Cartan traces from principal series
+
+Let $E$ be a `PadicField`, $G=\mathrm{GL}_{r+1}(E)$ and $K$ the integral subgroup. Fix a uniformizer $\varpi$. For a decreasing (weakly) integral tuple $b$ ending in zero, put $a_i=\varpi^{b_i}$ and $t=\operatorname{diag}(a)$. The compact test `kpSectionLinearCartanTest` is $d(a)1_{KtK}$, with $d$ the positive half modulus `kpDiagonalHalfModulus`.
+
+For an irreducible admissible object $A$, `kpSectionLinearCartanTrace` gives the distribution of this test for any Haar measure $\mu$. It is $\mu(K)$ times `kpSectionCartanSpectrum` at `kpCellLinearSpectrum E A`, using the identity field isomorphism. In particular it is zero in the absence of spherical vectors. This internal calculation relates the ordinary principal series of `Langlands.Unramified` to the Cartan sum used in `KPSectionCartanTrace`.
+
+On the principal series of an ordered tuple $z$, `kpSectionLinearEval` evaluates a vector at the identity and identifies the tensor of scalar lines with the base field. For a $K$-fixed vector $x$, `kpSectionLinearEval_translate` computes the evaluation of its translate by $g$. Write $g=u\varpi^\ell k$ by Iwasawa decomposition. Normalized induction covariance discards the radical $u$ and contributes the half modulus and the scalar $\prod_i z_i^{\ell_i}$. The resulting multiplier is precisely the linear model spherical vector at $g$ for the lattice character of $z$ times the lattice modulus.
+
+Evaluation detects zero on the fixed space. For a nonzero fixed vector, divide the functional by its value on that vector. The formula `CoverSphericalModel.cartanSum_eq_finsum` then identifies the evaluated sum over the right cosets of $K$ in $KtK$ with the Cartan sum. The integral action of $1_{KtK}/\mu(K)$ has exactly this coset expansion. This proves `kpSectionPrincipalCartanAction`. Lifting fixed vectors along a quotient and using equivariance of the corner action on both maps of a subquotient proves `kpSectionSubquotientCartanAction`.
+
+For a spherical $A$, existence and uniqueness of the spherical constituent allow the ordering chosen by `kpSectionCartanSpectrum`. The fixed line gives the scalar as the normalized trace, even when the ambient principal series is reducible. Multiplication by $d(a)\mu(K)$ restores the indicated test and measure. For a nonspherical $A$, bi-invariance gives zero directly.

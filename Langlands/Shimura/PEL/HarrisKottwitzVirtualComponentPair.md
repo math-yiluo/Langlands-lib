@@ -1,0 +1,7 @@
+# The full tensor norm from the two quadratic components
+
+Let $L$ be an imaginary quadratic field, $M/L$ a finite extension, and $J,F$ fields of characteristic zero. Given $\iota:J\to F$ and $\alpha:L\to F$, `componentPair` multiplies the norms on the components over $\alpha$ and $\alpha\circ c$, where $c$ is complex conjugation on $L$. The rational algebra structure on $M$ is an explicit parameter to allow for one inherited from a containing algebra.
+
+For $x\in J\otimes_{\mathbf Q} M$, `norm_componentPair` identifies this product with $\iota(N_{J\otimes M/J}(x))$. Uniqueness of the rational algebra structure reduces to the standard one. The proof passes to an algebraic closure of $F$ and expands the norm after scalar extension as a product over embeddings of $M$. Forgetting the $L$-structure gives injections of the two sets of extensions into the set of rational embeddings. Their images are disjoint since $c$ is nontrivial, and counting embeddings using the tower formula gives a bijection from the disjoint union. This splits the product. Naturality of component norms and injectivity of the embedding of $F$ in its closure give the result in $F$.
+
+In the regular field of a matching triple, `WittQuadratic.pair_norm_order` applies this formula to the returned factor whose image is $u u^*$ for the inverse norm conjugator $u$. The field component norms equal the section norms by regularity. The involution exchanges these sections and fixes $u u^*$, so both norms agree. Taking Witt order gives twice `fieldOrder` of the returned factor.

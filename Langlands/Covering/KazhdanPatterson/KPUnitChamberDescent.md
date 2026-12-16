@@ -1,0 +1,11 @@
+# Chamber sums of weighted unit integrals
+
+For a Levi with block shape $B$, take primary elements $x,y$ over a nonarchimedean local field of characteristic zero. Let $n$ be odd and prime to the residue characteristic, assume a primitive $n$-th root in the field, and impose `KPMezoAssumptionOne`. A `UnitDescentTerm` records two complementary groupings $D,E$ of $B$, a scalar coefficient, chamber data for $D$ with injective directions, and orbital data for the components of $y$ in $E$.
+
+On the linear side one translates both $x$ and $y$ by the same tuple $b$ of scalar roots, normalized at the distinguished small block. Multiply the chamber weight of the first translate by the product of the linear unit integrals for the second translate and by the coefficient. The covering term uses the chamber weight at $x^n$ and the product of the covering unit integrals at the components of $y$ with the same coefficient.
+
+`UnitDescentTerm.compare` proves that the sum over $b$ of the linear terms equals the covering term. For each inner tuple for $D$, `Grouping.Complementary.unit_product` evaluates the outer sum of the product for $E$ independently of that inner tuple. Then `Grouping.weighted_sum` collapses the remaining chamber sum. The identity passes to finite sums with no uniformity requirement on the data.
+
+`HasUnitDescent` describes two expressions given by such a common finite expansion with $y$ the scalar perturbation of $x$ at $t$. Suppose that eventually along a filter finer than the cofinite filter, this description holds whenever the perturbed power is separated. If the linear expressions converge for each $b$, `HasUnitDescent.tendsto` proves convergence of the covering expression to the sum of these limits. Indeed the power is eventually separated, and the relative scalar set is finite. `HasUnitDescent.compare_limits` identifies any given covering limit by uniqueness on a nontrivial filter.
+
+These are internal consequences of the unit product comparison and the chamber weight identities. The finite descent expansions and the linear limits are hypotheses. The integrals are total Bochner integrals as in `UnitOrbitData`, whose `integrable` theorem gives a separate criterion for absolute convergence.
