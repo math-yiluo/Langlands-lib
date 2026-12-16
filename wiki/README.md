@@ -9,6 +9,9 @@ results are its Lean declarations.
 
 ## Notes
 
+- [The Lie algebra fundamental lemmas and the Hitchin fibration](../notes/ngo/lie-fundamental-lemma.md) — Maps Ngô's local, support and stabilization results to their geometric inputs and identifies the elliptic comparisons used in weighted endoscopy.
+- [Conventions for Ngô's Lie algebra comparisons](../notes/ngo/conventions.md) — Tracks characteristic bounds, centralizer measures, discriminant orders, perverse indices and Frobenius factors through the mass identities.
+
 - [Source map for local intertwining and the Arthur–Mok classification](../notes/endoscopy/classification-sources.md) — Locates the AGIKMS v3 arguments, their hypotheses and the dependencies on transfer and stabilization.
 
 - [Interfaces for ordinary and twisted endoscopic classification](../notes/endoscopy/classification-interfaces.md) — Compares conventions, specifies local and global maps and separates the steps of induction on standard dimension.
@@ -16,6 +19,8 @@ results are its Lean declarations.
 - [Real twisted character relations in Appendix E](../notes/endoscopy/real-character-relations.md) — Explains the outer coset trace for even special orthogonal groups, the two globalizations for tempered transfer and the effect of varying the principal L-embedding on both character and transfer factor.
 
 - [The weighted fundamental lemma from Lie algebras to twisted groups](../notes/endoscopy/weighted-fundamental-lemma.md) — Traces Waldspurger’s corrected descent from the two Lie algebra identities, compares the coefficient with the Library’s lattice formula and identifies the regular, germ and global inputs to Mœglin–Waldspurger.
+
+- [Ngô’s nonstandard fundamental lemma and the paired elliptic comparison](../notes/endoscopy/ngo-nonstandard.md) — Explains the two lattice indices and the measure conventions, traces the local and global implications of Ngô §8.8 and describes the fine stable input in Halleck-Dubé §17.
 
 - [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covers, genuine local representations, multisegment classifications, exceptional representations, global Eisenstein series and their Whittaker coefficients, the scope of the compact-finite continuation and residue theorems, compact averaging for finite-place isotypy, and the local and global metaplectic correspondence.
 
@@ -250,6 +255,7 @@ results are its Lean declarations.
 - [Poitou–Tate duality, the global Euler characteristic and Selmer groups](../notes/galois-cohomology/poitou-tate.md) — The duality, nine-term sequence and Ш theorems for G_S without parity condition, Tate's global Euler characteristic formula and the formula of Greenberg and Wiles, with their conventions.
 - [Local Weil and Weil–Deligne statements: declaration coverage](../notes/weil/statement-coverage.md) — Find the statement targets for Weil and Weil–Deligne representations, blocks, Frobenius semisimplification and the actual local Weil group, and how to apply the generic targets locally.
 - [Weil and Weil–Deligne parameters: declaration coverage](../notes/weil/parameter-coverage.md) — Find the Library definitions of finite Weil representations, Weil–Deligne pairs, their operations, special blocks, finite-index induction and the actual local specialization, with the conventions they use.
+- [Constructible complexes, duality and weights over finite fields](../notes/geometry/constructible-complexes-and-weights.md) — Identifies the coefficient categories, six operations, Weil realization and weight bounds for Ngô §§6–8, with the scope of the curve density theorem.
 - [The λ-adic comparison and the Weil sheaves of weil-conjectures: design of the bridge](../notes/geometry/lambda-adic-weil-sheaf-bridge.md) — The Frobenius direction (`Fj = F^{(qʲ)} ≫ Frʲ`, checked on the Tate object), the Weil sheaf of a lisse reduction system on the geometric fibre with the Weil structure that the comparison data give, the cohomology comparison for such a Weil sheaf and the stalk compatibilities, the transport of purity and of weights, the independence of the geometric fibre, and which steps quote the package and which are new, with sizes.
 - [Finding formalized results](library.md) — Locate and reuse Library results.
 - [Literature collection](literature.md) — Find, acquire and cite project sources.
