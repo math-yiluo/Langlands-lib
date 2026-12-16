@@ -1,0 +1,13 @@
+# The Weyl homomorphism for endoscopic transfer
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, Lemma 1.9.1 and proof, pp. 18–19 (`ngo-2010-fundamental-lemma-published`, SHA-256 `63ca68fc7eb1cc3797faeec044869838da310248be7332c47a1fd19ffc809309`), constructs a homomorphism between two semidirect products with the same component group. Its action on the common torus is essential for passage to twisted forms. The version in `Langlands.Ngo` uses the subgroup of the extended Weyl stabilizer preserving the smaller base as the component model. It applies also after pullback to a group acting through this model.
+
+Fix a based root datum $D$ on paired lattices $X,Y$, a complex dual torus point $\kappa$, and a base $b$ of the subsystem $H$ cut out by $\kappa$. For the endoscopic application $b$ is the induced base. The algebraic construction works for any $b$. Write $C_b$ for `KappaPi0 D κ b` and $\theta$ for `kappaTheta`. Take a homomorphism $\rho:\Gamma\to C_b$. The identity on $C_b$ gives the full product. One can also take a subgroup inclusion or a monodromy homomorphism.
+
+For a based action $\sigma$, `WeylExtension` uses conjugation by $\sigma$ on the Weyl group. `extensionAut` is the action of this product on the datum. The source `EndoscopicExtension` uses $o_H\rho$ and the target `AmbientExtension` uses $o_G\rho$. If $\theta(\rho(a))=(w(a),o_G(\rho(a)))$, the formula for `kappaTransfer` is
+$$ F(u,a)=(i(u)w(a),a), \qquad i:W_H\hookrightarrow W_G. $$
+`kappaWeyl_twisted` gives equivariance of $i$ for conjugation through the full lift. `SemidirectCocycle.transfer` then changes coordinates from this action to the projected action. This construction keeps $w(a)$ even if the projection to the ambient based automorphisms has a kernel.
+
+The common split torus is `ChevalleyData.Tk` with character lattice $X$. `torusWeightAction` sends a left action $A$ on $X$ to the scheme automorphism whose character pullback is $A^{-1}$. The composition formula for `ChevalleyData.torusEnd` makes this a left action. `extensionTorus` composes it with the action of the Weyl extension on $X$.
+
+`KappaTransferStatement` asserts `KappaTransferLaws` for every such choice. These laws say $F$ is injective, restricts to $i$, induces the identity on $\Gamma$ and has the stated Weyl coordinate. The underlying character maps and contravariant cocharacter maps agree for $z$ and $F(z)$. Over every field in the universe of $X$, the two homomorphisms to the automorphism group of the split torus agree after composition with $F$. Comparison of $C_b$ with the algebraic centralizer quotient and descent of twisted forms are separate from this statement.

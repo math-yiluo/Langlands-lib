@@ -1,0 +1,142 @@
+import Langlands.Ngo.ComplementaryRoots
+import Mathlib.GroupTheory.GroupAction.ConjAct
+
+/-! # Weyl groups for root subdata on common lattices -/
+
+noncomputable section
+
+namespace Langlands.Ngo
+
+open RootPairing
+
+variable {I J X Y : Type*} [AddCommGroup X] [AddCommGroup Y]
+  {G : RootDatum I X Y} {H : RootDatum J X Y}
+
+/-- The Weyl subgroup is invariant under every automorphism of the full datum. -/
+theorem weylNormal (P : RootDatum I X Y) : P.weylGroup.Normal where
+  conj_mem w hw a := by
+    induction hw using RootPairing.weylGroup.induction with
+    | mem i =>
+      suffices a * RootPairing.Equiv.reflection P i * a⁻¹ =
+          RootPairing.Equiv.reflection P (a.indexEquiv i) by
+        rw [this]
+        exact P.reflection_mem_weylGroup _
+      apply RootPairing.Equiv.weightHom_injective P
+      ext x
+      change a.weightEquiv (P.reflection i (a.weightEquiv.symm x)) =
+        P.reflection (a.indexEquiv i) x
+      rw [a.weightEquiv_reflection, LinearEquiv.apply_symm_apply]
+    | one => simp
+    | mul x y _ _ hx hy =>
+      rw [show a * (x * y) * a⁻¹ = a * x * a⁻¹ * (a * y * a⁻¹) by group]
+      exact P.weylGroup.mul_mem hx hy
+
+/-- Left action on the Weyl group by conjugation. -/
+def weylConj (P : RootDatum I X Y) : P.Aut →* MulAut P.weylGroup :=
+  letI := weylNormal P
+  MulAut.conjNormal
+
+theorem weylConj_apply (a : G.Aut) (w : G.weylGroup) :
+    (weylConj G a w).val = a * w.val * a⁻¹ := rfl
+
+private theorem mul_weight (a b : G.Aut) :
+    (a * b).weightEquiv = a.weightEquiv * b.weightEquiv := by ext; rfl
+
+private theorem mul_coweight (a b : G.Aut) :
+    (a * b).coweightEquiv = b.coweightEquiv * a.coweightEquiv := by ext; rfl
+
+private theorem exists_weyl_lift (h : IsRootSubdatum G H) (w : H.Aut) (hw : w ∈ H.weylGroup) :
+    ∃ v : G.weylGroup, v.val.weightEquiv = w.weightEquiv ∧
+      v.val.coweightEquiv = w.coweightEquiv := by
+  induction hw using RootPairing.weylGroup.induction with
+  | mem j =>
+    obtain ⟨i, hi, hi'⟩ := h.2 j
+    refine ⟨weylGroup.ofIdx G i, ?_, ?_⟩
+    · ext x
+      change x - G.toLinearMap x (G.coroot i) • G.root i =
+        x - H.toLinearMap x (H.coroot j) • H.root j
+      rw [h.1, hi, hi']
+    · ext y
+      change y - G.toLinearMap (G.root i) y • G.coroot i =
+        y - H.toLinearMap (H.root j) y • H.coroot j
+      rw [h.1, hi, hi']
+  | one => exact ⟨1, rfl, rfl⟩
+  | mul a b _ _ ha hb =>
+    obtain ⟨x, hx, hx'⟩ := ha
+    obtain ⟨y, hy, hy'⟩ := hb
+    refine ⟨x * y, ?_, ?_⟩
+    · rw [Subgroup.coe_mul, mul_weight,
+        mul_weight, hx, hy]
+    · rw [Subgroup.coe_mul, mul_coweight,
+        mul_coweight, hx', hy']
+
+private theorem eq_of_weight {a b : G.weylGroup} (h : a.val.weightEquiv = b.val.weightEquiv) :
+    a = b := Subtype.ext (RootPairing.Equiv.weightHom_injective G h)
+
+variable (h : IsRootSubdatum G H)
+
+/-- The unique ambient Weyl element inducing the given character action. -/
+def weylInclusion : H.weylGroup →* G.weylGroup where
+  toFun w := (exists_weyl_lift h w.val w.property).choose
+  map_one' := eq_of_weight (exists_weyl_lift h _ (one_mem H.weylGroup)).choose_spec.1
+  map_mul' a b := by
+    apply eq_of_weight
+    rw [(exists_weyl_lift h _ (a * b).property).choose_spec.1, Subgroup.coe_mul,
+      Subgroup.coe_mul, mul_weight, mul_weight,
+      (exists_weyl_lift h _ a.property).choose_spec.1,
+      (exists_weyl_lift h _ b.property).choose_spec.1]
+
+theorem weylInclusion_weight (w : H.weylGroup) :
+    (weylInclusion h w).val.weightEquiv = w.val.weightEquiv :=
+  (exists_weyl_lift h _ w.property).choose_spec.1
+
+theorem weylInclusion_coweight (w : H.weylGroup) :
+    (weylInclusion h w).val.coweightEquiv = w.val.coweightEquiv :=
+  (exists_weyl_lift h _ w.property).choose_spec.2
+
+theorem weylInclusion_injective : Function.Injective (weylInclusion h) := by
+  intro v w hvw
+  apply eq_of_weight
+  rw [← weylInclusion_weight h v, hvw, weylInclusion_weight]
+
+theorem weylInclusion_ofIdx {i : I} {j : J} (hi : G.root i = H.root j)
+    (hi' : G.coroot i = H.coroot j) :
+    weylInclusion h (weylGroup.ofIdx H j) = weylGroup.ofIdx G i := by
+  apply eq_of_weight
+  rw [weylInclusion_weight]
+  ext x
+  change x - H.toLinearMap x (H.coroot j) • H.root j =
+    x - G.toLinearMap x (G.coroot i) • G.root i
+  rw [h.1, hi, hi']
+
+theorem weylInclusion_conj (a : G.Aut) (b : H.Aut) (hab : a.weightEquiv = b.weightEquiv)
+    (w : H.weylGroup) : weylInclusion h (weylConj H b w) = weylConj G a (weylInclusion h w) := by
+  apply eq_of_weight
+  simp only [weylInclusion_weight, weylConj_apply, mul_weight,
+    RootPairing.Equiv.weightEquiv_inv, hab]
+
+private theorem mem_of_ofIdx (U : Subgroup H.weylGroup)
+    (hu : ∀ j, weylGroup.ofIdx H j ∈ U) (w : H.weylGroup) : w ∈ U := by
+  obtain ⟨w, hw⟩ := w
+  induction hw using RootPairing.weylGroup.induction with
+  | mem j => exact hu j
+  | one => exact U.one_mem
+  | mul _ _ _ _ ia ib => exact U.mul_mem ia ib
+
+/-- For any simultaneous indexing of the ambient root and coroot pairs, the image
+is precisely the subgroup generated by the corresponding ambient reflections. -/
+theorem weylInclusion_range (f : J → I) (hr : ∀ j, G.root (f j) = H.root j)
+    (hc : ∀ j, G.coroot (f j) = H.coroot j) :
+    (weylInclusion h).range = Subgroup.closure (Set.range fun j => weylGroup.ofIdx G (f j)) := by
+  apply le_antisymm
+  · rintro _ ⟨w, rfl⟩
+    apply mem_of_ofIdx ((Subgroup.closure (Set.range fun j => weylGroup.ofIdx G (f j))).comap
+      (weylInclusion h)) _ w
+    intro j
+    rw [Subgroup.mem_comap, weylInclusion_ofIdx h (hr j) (hc j)]
+    exact Subgroup.subset_closure ⟨j, rfl⟩
+  · rw [Subgroup.closure_le]
+    rintro _ ⟨j, rfl⟩
+    exact ⟨weylGroup.ofIdx H j, weylInclusion_ofIdx h (hr j) (hc j)⟩
+
+end Langlands.Ngo

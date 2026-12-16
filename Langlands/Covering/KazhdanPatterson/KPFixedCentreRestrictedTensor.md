@@ -1,0 +1,7 @@
+# Tensor realization with prescribed local characters
+
+`KPTraceCoverData.RealizesRestrictedTensor` specializes `RealizesTensor` to the local restrictions of the norm-one linear character associated to $χ$ and of the full covered central character $Ω$. It retains the quotient character $ψ$ on the covered side. The restriction formulas hold at infinite places as well as finite places.
+
+`exists_realizesRestrictedTensor` fixes the Haar measures on the positive split factor and on the two quotient centres. It gives local Haar measures on the two families of centres and nonzero normalization scalars independent of the compatible character pair. The linear character must be trivial on the positive split factor. For each such pair the result gives a quotient character and the tensor realization, including the factorization of the two central averages for `kpTraceTensorFactors`.
+
+This is a consequence of `exists_kpTraceAdelicTensor` and `exists_kpTrace_quotient_character`. To identify the ordinary restrictions, `linear_tensor_restriction` writes a local central element as a scalar and applies `kpTrace_linear_restriction` with degrees $n$ and $1$. Both evaluations give the character on the same single-place idele. On the cover, `cover_tensor_restriction` applies the quotient character identity to the image of a single central coordinate. The formula `kpTrace_single_val` identifies that image with the local embedding. Substituting these identities into the adelic tensor formula gives the stated specialization.

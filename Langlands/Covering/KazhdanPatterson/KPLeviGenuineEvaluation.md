@@ -1,0 +1,9 @@
+# Weighted evaluation for a genuine metaplectic tensor product
+
+`kpLevelScalars π K` is the intersection of a level subgroup $K$ with the preimage of the centre of the linear group under $\pi$. Here the linear group is the Levi and the two projections come from its cover and from the product of the block covers. The corresponding level subgroups are a compact Levi level and the product of compact block levels.
+
+`IsGenuineMetaplecticTensorProduct.hasTensorMap` works with a local KP block comparison, the block torus law, skew pairing and Mezo's first assumption. Assume the genuine smooth block factors are irreducible and have nonzero vectors fixed by their respective levels. Suppose a parabolic presentation admits `ScalarFactorization` with respect to the two power maps and these level scalar subgroups. Given a weighted inducing evaluation into the genuine metaplectic tensor product whose value on the specified vector is nonzero and Levi-level fixed, the theorem gives `HasTensorMap` for that vector and the original block representations.
+
+The proof pulls back the morphism in `IsGenuineMetaplecticTensorProduct` along `blockCoverPowerProjection`. The formula `coveredLeviBlockPowerTensor_apply` identifies its source action with the external tensor action on power tuples. Scalar generation, centralization and finite index follow from `ambient_isKPLeviPowerMap` and `block_isKPLeviPowerMap`. The whole external tensor is irreducible by `isIrreducible_blockCoverExternal`.
+
+Smoothness gives finite orbits under the level scalars since the ambient levels are compact. The pure tensor of nonzero block fixed vectors is fixed by the product level. To see it is nonzero, contract against dual vectors taking the value one on those factors. The reversal and averaging theorem `ScalarFactorization.hasTensorMap` now applies. This argument requires the inducing evaluation and the scalar factorization as inputs.

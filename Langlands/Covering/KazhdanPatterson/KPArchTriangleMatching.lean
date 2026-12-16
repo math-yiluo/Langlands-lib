@@ -1,5 +1,6 @@
 import Langlands.Covering.KazhdanPatterson.KPArchScalarTransfer
 import Langlands.Global.ArchimedeanPlaceModel
+import Langlands.Covering.KazhdanPatterson.KPArchDilation
 
 /-! # Triangular integrals for the matching operators -/
 noncomputable section
@@ -54,7 +55,15 @@ structure TriangleMatching where
 /-- A triangular matching whose operator also has the scalar normalization. -/
 abbrev TriangleMatching.WithCenter := {D : TriangleMatching P C he // MatchesCenter D.op}
 
-theorem nonempty_triangleMatchingWithCenter : Nonempty (TriangleMatching.WithCenter P C he) := by
+variable {C he} in
+/-- Positive central compatibility in matrix coordinates, with finite weight image
+on the preimage of each ray. -/
+def MatchesDilation (T : MatchingOperator P.place C he) : Prop :=
+  DilationLaw n (fun y : E => modelIso P y.right)
+    (fun y => modelIso P (T.point y.right)) T.weight
+
+theorem nonempty_triangleMatchingWithDilation :
+    Nonempty {D : TriangleMatching P C he // MatchesCenter D.op ∧ MatchesDilation P D.op} := by
   cases P with
   | @ofIsReal v hv =>
     have hn : n = 2 := (eq_one_or_eq_two_of_isReal hζ hv).resolve_left (by
@@ -82,7 +91,7 @@ theorem nonempty_triangleMatchingWithCenter : Nonempty (TriangleMatching.WithCen
     refine ⟨⟨⟨⟨e.symm ∘ d ∘ e, e.symm.toHomeomorph.isProperMap.comp (hd.comp e.toHomeomorph.isProperMap),
       σ.transfer χ B, σ.continuous_transfer χ hp hχ continuous_const,
       anti_of_kernel C p hk _ (σ.transfer_mul χ B), ?_⟩,
-      fun a b z => σ.lift (triangle (a ^ 2) (b ^ 2) z), ?_, ?_, ?_⟩, ?_⟩⟩
+      fun a b z => σ.lift (triangle (a ^ 2) (b ^ 2) z), ?_, ?_, ?_⟩, ?_, ?_⟩⟩
     · intro f hf x hx
       have h := real_regular_match C hv x (kpTrace_ne_zero_of_regular_even he x hx) hx χ
         (f ∘ e.symm) (hf.1.comp e.symm.continuous) (hf.2.2.1 hv) σ
@@ -98,6 +107,13 @@ theorem nonempty_triangleMatchingWithCenter : Nonempty (TriangleMatching.WithCen
       filter_upwards with z
       exact hval f _
     · exact MatchesCenter.of_real hv _ χ σ hval
+    · have hfin : (Set.range χ).Finite := by
+        refine (Set.finite_range (fun a : rootsOfUnity 2 K => (C.ε.val⁻¹ a : ℂ))).subset ?_
+        rintro _ ⟨k,rfl⟩
+        exact ⟨k.val.left,rfl⟩
+      change DilationLaw 2 p (fun y => e (e.symm (d (p y)))) _
+      simp only [ContinuousMulEquiv.apply_symm_apply]
+      exact σ.transfer_dilation χ hfin
   | @ofIsComplex v hv =>
     let := C.topology (.inr v)
     let := C.group (.inr v)
@@ -121,7 +137,7 @@ theorem nonempty_triangleMatchingWithCenter : Nonempty (TriangleMatching.WithCen
       continuous_complexTransfer p j hj χ n hp (complexProjection_finite C hv) (NeZero.pos n)
         (continuous_complexLift C hv) continuous_const,
       anti_of_kernel C p hk _ (complexTransfer_mul p j hj χ n B), ?_⟩,
-      fun a b z => j (triangle (a ^ n) (b ^ n) z), ?_, ?_, ?_⟩, ?_⟩⟩
+      fun a b z => j (triangle (a ^ n) (b ^ n) z), ?_, ?_, ?_⟩, ?_, ?_⟩⟩
     · intro f hf x hx
       have h := complex_regular_match C hv x hx χ (f ∘ e.symm)
         (hf.1.comp e.symm.continuous) (hf.2.2.2 hv)
@@ -141,6 +157,16 @@ theorem nonempty_triangleMatchingWithCenter : Nonempty (TriangleMatching.WithCen
       exact hval f _
 
     · exact MatchesCenter.of_complex hv _ χ hval
+    · have hfin : (Set.range χ).Finite := by
+        refine (Set.finite_range (fun a : rootsOfUnity n K => (C.ε.val⁻¹ a : ℂ))).subset ?_
+        rintro _ ⟨k,rfl⟩
+        exact ⟨k.val.left,rfl⟩
+      change DilationLaw n p (fun y => e (e.symm (d (p y)))) _
+      simp only [ContinuousMulEquiv.apply_symm_apply]
+      exact complexTransfer_dilation p j hj χ hfin (NeZero.pos n)
+
+theorem nonempty_triangleMatchingWithCenter : Nonempty (TriangleMatching.WithCenter P C he) :=
+  (nonempty_triangleMatchingWithDilation P C he).map (fun D => ⟨D.val,D.property.1⟩)
 
 theorem nonempty_triangleMatching : Nonempty (TriangleMatching P C he) :=
   (nonempty_triangleMatchingWithCenter P C he).map Subtype.val

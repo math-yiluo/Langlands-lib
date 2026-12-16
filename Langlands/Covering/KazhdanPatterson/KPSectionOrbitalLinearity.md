@@ -1,0 +1,9 @@
+# Linearity of regular star matching on spherical tests
+
+`kpSphericalOrbitalSubmodule` is the complex submodule of functions on the ordinary group consisting of spherical Hecke functions whose images by a given linear map are spherical Hecke functions on the cover and satisfy `KPStarOrbitalMatch`. The two central characters are fixed. The ordinary subgroup is compact open and the covered subgroup is the compact image of a local splitting. This construction allows one to check orbital matching on a basis, provided the images of the basis functions are spherical.
+
+The analytic input for additivity is absolute convergence. Right invariance under an open subgroup implies continuity. Finite double-coset support modulo central translations implies that each nonzero argument projects into a scalar translate of a fixed compact set. Indeed, the possible representatives form a finite set, the left and right factors range over compact subgroups, and the remaining central factor projects to a scalar.
+
+On a regular semisimple orbit the inverse image of this compact set under the map from the centralizer quotient times the scalar group is compact by `kpTraceLocalScalarOrbit_proper`. Its projection to the quotient contains the support of the orbital integrand. For the covered orbit the projection is conjugation of the power, and `glCentralizer_pow_of_regular` identifies its centralizer with the original one. The lifted centralizer commutes with the corrected star, so the integrand descends continuously by `continuous_coverOrbitFunction`.
+
+Thus `IsSphericalHeckeFunction.integrable_orbit` and `IsSphericalHeckeFunction.integrable_coverOrbit` give integrability for every quotient measure finite on compact sets. Applying additivity of integration and pulling complex scalars through the two integrals proves the submodule laws. This is a local consequence of the scalar orbit properness and cover descent results for use in spherical transfer.

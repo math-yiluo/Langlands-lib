@@ -1,0 +1,10 @@
+# Restricted families from normalized local central averages
+
+`KPTraceCoverData.HasRestrictedAverages` asks that every pair of compact factors satisfying `kpTraceTensorFactors` give a `HasRestrictedPair` after averaging over the local centres with the stated measures. The characters are the local restrictions determined by the norm-one ordinary character and the full covered character.
+
+`RealizesRestrictedTensor.restrictedAverages` proves this property for local Haar measures realizing the tensor formula. There are two parts to the proof.
+
+* `isKPFullTest_average_of_continuous` works on any locally compact Hausdorff topological group. For a continuous character and a continuous compactly supported test $f$, the average is continuous. Indeed, over a compact neighbourhood $N$ the integrand vanishes outside the intersection of the centre with $\operatorname{tsupp}(f)N^{-1}$, a compact set. Continuity under the integral thus applies even at infinite places. Right invariance on the abelian centre gives inverse equivariance, and every nonzero value has a central translate in the support of $f$. For the two local characters continuity follows by insertion of one coordinate, composed on the linear side with norm normalization.
+* Away from finitely many places the ordinary test is the level indicator. On the cover, write each element as a coefficient times the section of its projection. Genuineness, the value one on the lifted level and the projection support bound give exactly `kpTraceTailUnit`. The lemma `TensorAverages.normalized` evaluates both averages at the identity. The level and support conclusions follow from `kpTraceLinearTailUnit_level` and `kpTraceTailUnit_level`, together with compactness of the levels off a finite set.
+
+`RealizesRestrictedTensor.exists_productCuts` applies the result to `RealizesTensor.exists_productCuts`. The separate restricted-pair hypothesis drops out. This operator construction retains `kpTraceLinearRegularity` and `CoverRegularity`, in particular their supercuspidal factors. The restriction result itself needs no such regularity.

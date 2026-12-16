@@ -1,0 +1,7 @@
+# Local norm comparison from a CM lift of the diagonal
+
+`WittQuadratic.ReturnedParity` expresses the two order conditions on the factors returned from a norm conjugator. Write $H$ for the sum of Hodge multiplicities on the chosen section and $o$ for the component order on the regular field. If Frobenius fixes the chosen quadratic embedding, the Frobenius factor has order $-H$. Otherwise the sum of the two orders and $H$ must be even.
+
+Suppose the degree $[E:\mathbf Q]n$ is even and the quadratic field is unramified at $p$. Given the geometric period index statement, a paired frame for the change $b$ at $p$, compatible CM and Witt data, and the returned parity conditions, `VirtualReference.exists_cmNormComparison` produces a change $b_0$ with a rational away frame. The norm test at $p$ for $b$ holds precisely when the tests at $p$ and infinity for $b_0$ agree.
+
+The proof chooses a nonzero translated diagonal functional and a trace basis, then applies `exists_indexedRow`. This supplies the real comparison and the period data for the same away change. The full tensor norm of the returned pairing factor is nonzero and has twice its component order by `pair_norm_order`. Regularity gives the required field degree. Complex embeddings identify CM conjugation on this field with the involution. The diagonal frame now supplies the action, separation, Frobenius and pairing identities for `periodEquation`. Applying `PeriodEquation.evenAt` gives the asserted comparison.
