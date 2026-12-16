@@ -1,0 +1,23 @@
+# The split real binary packet and its outer sum
+
+This is a direct specialization of the extension and weighting argument in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Appendix E.1, pp. 196–197. It treats the case of a split torus, where the special centralizer of a stable section is infinite. The right hand side of (ECR) is compared with the corrected coset expression of Kaletha–Mezo, arXiv:2605.06922v1, §§5.2 and 6.1. The argument evaluates a specified matching of labels and extensions. It leaves the correction character as a variable and does not identify a Whittaker normalization or compute geometric transfer.
+
+## Statement
+
+Write \(G=\mathrm{SO}(\langle 2,-2d_0\rangle)(\mathbb R)\) and fix a real square root \(r\) of the unit \(d_0\). A `BinaryChart` is a multiplicative equivalence \(e:\mathbb R^\times\simeq G\) with split matrix \(\operatorname{diag}(t,t^{-1})\) at \(e(t)\), taking the indicated reflection to inversion on torus coordinates. `SplitBinaryPacketStatement` includes existence of a chart and holds for each such chart.
+
+For every stable Weil section with trivial discriminant character, the statement gives a unique quadratic or trivial continuous character \(\xi\) of \(G\) matching its split matrix and realizing `HasBinaryComparison`. The first diagonal entry at \(w=zj^b\) is \(\xi(e((-1)^b|z|^2))\), and the second is its inverse. `BinaryChart.matches_unique` already gives uniqueness from this matrix condition alone.
+
+`binaryPacket` uses one occurrence, the Hilbert line of \(\xi\), with trivial connected pairing. The full component quotient is that of the two repeated lines. Its determinant identifies it with \(\Delta=\mathbb Z/2\) by `binaryComponent`. For **every** finite group surjecting onto this quotient, `HasBinaryComparison` asserts the containment and twist correspondence for `lineFibre`. For an element above the reflection \(\theta\) and correction character \(\epsilon\), both the refined coset sum and the sum defined using arbitrary extensions hold at precisely the value
+\[
+ \epsilon(\theta)\int_H f(h)\xi(h)\,d\mu(h).
+\]
+The latter sum includes existence of extensions and independence of the weighted value from all choices on the fixed space. The integral uses an arbitrary Borel measure and subgroup with the displayed scalar integrand integrable. The comparison is internal to the packet side of (ECR).
+
+## Proofs and dependencies
+
+* `binaryChart_exists` uses `EvenOrthogonal.binary`. Continuity of the split matrix entries follows from the induced general linear group topology and multiplication by the two fixed change of basis matrices. The first diagonal entry then proves continuity of the inverse torus coordinate. The reflection fixes the character because inversion fixes every value of square one.
+* `split_realDiscriminant` proves triviality of the action on the chosen real root. `BinaryChart.exists_section` constructs a stable Weil section for each quadratic or trivial torus character by pulling it back along the real abelian coordinate, applying the complex split torus embedding and adjoining the Weil coordinate. The square criterion `split_binary_stable` proves stability. This construction and the matrix tests use the group sections themselves.
+* In the other direction, `BinaryChart.exists_character` uses **two inputs**. `SplitBinaryCentralizerStatement` extracts the repeated Weil character. The quadratic corollary of `RealWeil.AbelianizationStatement` descends it continuously to the real units. Composing with the inverse chart gives the required character. Surjectivity of both coordinates and equality of the first entries give uniqueness.
+* `binaryComparison_of_line` takes **two further inputs**. `RankOneFibreStatement` gives the correspondence and the weighted trace of each label. The trivial label witnesses the refined trace in the singleton sum. The identity isometry witnesses stability, and `characterLine_trace` supplies the ordinary trace. `EvenOuterPacketStatement` gives uniqueness of the refined sum and its equivalence to the sum over arbitrary extensions. `SplitBinaryPacketStatement.of_line` combines these four inputs, leaving each as an explicit hypothesis.
+* `binaryComponent_projection` identifies the component sign of an actual centralizer element. Given the comparison, `HasBinaryComparison.compact` takes the identity refinement, projects a determinant minus one element, and uses integrability of a compactly supported continuous function times the character for a measure finite on compact sets. In this specialization both sums hold at the displayed value. The projection calculation uses only the determinant of the element.

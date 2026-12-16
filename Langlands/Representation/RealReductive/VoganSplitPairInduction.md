@@ -1,0 +1,7 @@
+# Induction along a section
+
+`SplitPairInduction P Q N` records a split extension of Harish-Chandra pairs with unchanged compact group. The given homomorphism from $N$ has image the kernel of the projection on Lie algebras. Included in the data is a module $F$ of the larger pair identified linearly with $U(N)$, on which $N$ acts by left multiplication. The image of $1$ is fixed by the compact group and killed by the section Lie algebra. This setup isolates the algebraic argument needed for restriction to a Levi section and to its inverse images.
+
+For a module $X$ of $P$, `free` is the tensor product of its inflation with $F$. Its generators are $x\otimes 1$. The induction principle `induction` follows from enveloping algebra induction applied to left multiplication on the second factor. For a map $f$ from $X$ into the restriction of $H$, `extend` sends $x\otimes a$ to $a f(x)$. This commutes with the $N$ action. When $f$ intertwines the section actions, `intertwines_of_unit` proves full equivariance by induction on the generators, using stability of the kernel under the adjoint action and the Lie bracket. The same generators give uniqueness in `free_ext`.
+
+For `onSection_injective`, extend a map into the restriction of an injective across a monomorphism by first applying `free` to the monomorphism. Tensoring with $F$ over the field preserves injectivity. Apply injectivity upstairs to the extended map and then restrict the result to the generators.
