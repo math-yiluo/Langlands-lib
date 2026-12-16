@@ -1,0 +1,9 @@
+# One symmetric derivative of a segment quotient
+
+Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Appendix C.2–C.3 and the proof of Corollary C.4.2, use twisted derivatives of general linear representations in computing packet derivatives. This module treats the one-step calculation on a single segment quotient over a $p$-adic field $E$. The input carries an extension for the pinned twist associated to a continuous involution $\sigma$ of $E$.
+
+Write $G_i=\mathrm{GL}_i(E)$. For $d>0$ and $m\geq 0$, a `JacquetPair` for $A$ on $G_{d+m+d}$ exhibits its normalized symmetric Jacquet module as an external tensor of two irreducible admissible representations, one on $G_d\times G_d$ and one on $G_m$. If $A$ has finite length and this Jacquet module is irreducible, `pair_of_simple` constructs such data using admissibility and factorization for products. The case $m=0$ uses the trivial middle group.
+
+For an irreducible admissible $\tau$ on $G_d$, `JacquetPair.ordinary` projects the class given by `exactClass` onto the outer type $\tau\boxtimes (\tau^\sigma)^\vee$. It returns the simple class of the middle representation if the outer types are equivalent, and zero otherwise. `SegmentModel.ordinary` applies this calculation to a segment quotient using the length bound of `SegmentModel.symmetric`. In the surviving case the cuspidal rank divides both $d$ and $m$.
+
+`SegmentModel.twisted` lifts the two alternatives to twisted distributions. If the ordinary class vanishes, the twisted derivative vanishes. In the other case the single occurrence gives an extension of the actual middle factor whose twisted distribution equals the derivative. One extension works simultaneously for every Levi Haar measure and every left-invariant middle measure finite on compact sets. This does not compare that extension with a Whittaker normalization or determine which segments survive.

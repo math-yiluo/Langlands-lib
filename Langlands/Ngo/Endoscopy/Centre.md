@@ -1,0 +1,7 @@
+# Complex sections of the dual centre
+
+The centre in Ngô, *Le lemme fondamental pour les algèbres de Lie* (2010), §§1.6 and 1.8, can be read from the coroots. `Langlands.Ngo.dualCentreSections` is the multiplicative equivalence from `Langlands.Endoscopy.dualCentre D` to the sections over $\operatorname{Spec}\mathbb C$ of the centre functor of `complexDual D`. Its underlying map is `dualSection D`. This identifies the groups of sections. No topology is asserted on the scheme side.
+
+The calculation uses the split pinning of the dual datum. For each index, the corresponding root character is the character associated to the original coroot. Evaluation of that character at `dualTorusSections D κ` gives the value of $\kappa$ on the coroot, transported through the identification of complex numbers with global functions on $\operatorname{Spec}\mathbb C$. The units equivalence reflects the identity, giving `dualTorusSections_root_eq_one`.
+
+The theorem `Langlands.GroupScheme.splitRootKernelCenter` tests membership in the centre functor by factorization through the torus and vanishing of every root character in multiplicative notation. This accounts for centrality after pullback to every test scheme. The pinning identifies the entire root set with the range of the indexed roots. Applying the evaluation calculation in both directions yields `dualCentre_map`. Injectivity of `dualSection D` then gives the equivalence. The formula `dualCentreSections_val` allows the pinned action on these sections to be computed using `dualPointAction_section`.

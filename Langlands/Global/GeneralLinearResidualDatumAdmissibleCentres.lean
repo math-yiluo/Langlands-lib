@@ -115,8 +115,9 @@ private theorem exists_offset (η : ℝ) (hη : 0 < η) :
 /-- A simultaneous choice of separated real bases. The segment from `X j` to
 `X (j+1)` raises just interval `j` relative to the others. All prospective
 singleton crossings with later intervals occur in its interior, at distinct times. -/
-theorem exists_admissibleCentres (R η : ℝ) (hη : 0 < η) :
+theorem exists_orderedAdmissibleCentres (R η : ℝ) (hη : 0 < η) :
     ∃ X : ℕ → D.Centre,
+      (∀ t, StrictAnti (X t).val) ∧
       (∀ t, D.IsAdmissibleCentre (X t) t R η ∧ D.SeparatedModHalf (X t) univ) ∧
       ∀ j : Fin D.k, (∃ h, h ≠ j) →
         ∃ (u : IntervalCentreEuclideanSpace D.m D.d) (c r : ℝ), ‖u‖ = 1 ∧ 0 < c ∧ 0 < r ∧
@@ -133,7 +134,17 @@ theorem exists_admissibleCentres (R η : ℝ) (hη : 0 < η) :
   let X := fun t => D.centreOfHeights (fun i => (D.level N t i : ℝ) - z i)
   have hsep (t : ℕ) : D.SeparatedModHalf (X t) univ :=
     D.separatedModHalf_centreOfHeights _ z hz.injective (fun i h => (lt_min_iff.mp (hzsmall i h)).2)
-  refine ⟨X, fun t => ⟨⟨?_, ?_⟩, hsep t⟩, ?_⟩
+  refine ⟨X, ?_, fun t => ⟨⟨?_, ?_⟩, hsep t⟩, ?_⟩
+  · intro t i h hih
+    have hle : D.level N t h ≤ D.level N t i := by
+      by_cases hi : i.val < t
+      · exact le_trans (Nat.le_add_right _ _) (D.level_gap N t i h hih hi)
+      · simp [level, show ¬h.val < t by omega]
+    apply sub_pos.mp
+    dsimp only [X]
+    rw [D.centreOfHeights_sub]
+    have hl : (D.level N t h : ℝ) ≤ D.level N t i := by exact_mod_cast hle
+    linarith [hz hih]
   · intro i h hih hi
     dsimp only [X]
     rw [D.centreOfHeights_sub]
@@ -171,5 +182,18 @@ theorem exists_admissibleCentres (R η : ℝ) (hη : 0 < η) :
   have hzlt := (abs_lt.mp (lt_min_iff.mp (hzsmall h j)).2).2
   rw [crossingTime, singletonLinePole_re, hg, mem_Ioo, div_lt_iff₀ hc]
   exact ⟨div_pos (by linarith [Nat.cast_nonneg (α := ℝ) (D.m h)]) hc, by linarith [hz hjh]⟩
+
+/-- The separated bases and segments without the ordering condition. -/
+theorem exists_admissibleCentres (R η : ℝ) (hη : 0 < η) :
+    ∃ X : ℕ → D.Centre,
+      (∀ t, D.IsAdmissibleCentre (X t) t R η ∧ D.SeparatedModHalf (X t) univ) ∧
+      ∀ j : Fin D.k, (∃ h, h ≠ j) →
+        ∃ (u : IntervalCentreEuclideanSpace D.m D.d) (c r : ℝ), ‖u‖ = 1 ∧ 0 < c ∧ 0 < r ∧
+          X (j.val + 1) = X j.val + r • (intervalCentreEuclideanEquiv D.m D.d D.hm).symm u ∧
+          (∀ h, h ≠ j → intervalCentreDifference D.hm j h u = c) ∧
+          (∀ h, j < h → D.crossingTime (X j.val) j c h ∈ Ioo 0 r) ∧
+          Function.Injective (D.crossingTime (X j.val) j c) := by
+  obtain ⟨X, _, hX⟩ := D.exists_orderedAdmissibleCentres R η hη
+  exact ⟨X, hX⟩
 
 end Langlands.Global.GeneralLinearResidual.HeightIntervalChart

@@ -1,0 +1,9 @@
+# Pointed endoscopic data
+
+`Langlands.Ngo.SchemePointedDatum x D ρG` specializes `PointedDatum` to the étale fundamental group at a geometric point with algebraically closed field. It expresses Definition 1.8.2 and the diagram on pp. 17–18 of Ngô, *Le lemme fondamental pour les algèbres de Lie* (2010), using the based datum models for the two outer groups and `KappaPi0` for the component group. It does not require a choice of a representative of a Weyl orbit. The torus point $\kappa$ itself is retained.
+
+For a group $\Gamma$ with a topology, the fields record $\kappa$, a base `b` of the subsystem satisfying `IsKappaBase`, and a locally constant homomorphism $\rho_\kappa$ above $\rho_G$. The extra base field specifies the positive system used to define the component model. Its existence and uniqueness are the content of `KappaBaseStatement`. Local constancy expresses continuity to a discrete target. `PointedDatum.H` is the endoscopic based datum. Its outer monodromy `ρH` is given by composition with `kappaOH`. The lift `θ` into the extended Weyl group fixes $\kappa$ and has right component $\rho_G$ by `overG`.
+
+The common monodromy subgroup `d.monodromy` is the image of $\rho_\kappa$. For compact $\Gamma$ this subgroup is finite, as are the images of both outer monodromies, by the finite range of locally constant maps from a compact space. This applies to `endoscopicPiOne x`, defined by the fibre functor on finite étale covers using `geometricFiberFinite`. Neither outer group is assumed finite.
+
+`restrict` precomposes the lift with a continuous homomorphism, preserving the base and torus point. Both `ρH` and `θ` restrict by precomposition. `SchemePointedDatum.pullback` applies this to the map of fundamental groups for a morphism of schemes with compatible geometric points over the same field.

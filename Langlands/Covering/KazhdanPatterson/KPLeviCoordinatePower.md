@@ -1,0 +1,7 @@
+# Coordinate powers in the Levi presentation
+
+The parabolic comparison requires equality of the lifted translations, including their central coordinates. Given the torus pairing formulas in the ambient group and all blocks, `kpLeviCoordinateRatio` restricts the comparison cochain to a character of the multiplicative group in one diagonal coordinate. Indeed, `blockLeviCocycle_single` identifies the source cocycle on the specified block. The torus pairing on two entries in the same coordinate gives only the determinant twist in both ranks. Cancelling that common factor in the comparison identity proves multiplicativity.
+
+The character takes values in the roots of unity of order dividing the covering degree, so its value on each power of that degree is one. In `exists_kpCoordinatePower`, take the tuple supported on the indicated block, with the canonical section of the single diagonal power there. The determinant condition holds, and the trivial cochain value gives the canonical ambient section under the common power map.
+
+`kpInducingDiagram_power` applies this construction at the common uniformizer for split models. The simultaneous pair has identity components in all other blocks. The weight is the covered parabolic half modulus, which `kpLeviHalfModulus_eq` identifies with the linear Levi half modulus. By `kpDiagonalHalfModulus_single` this is the ambient lattice modulus divided by that of the chosen block. This proves the power condition of `KPLeviPresentation.Compatible`.

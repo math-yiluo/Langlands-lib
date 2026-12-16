@@ -1,0 +1,7 @@
+# Determinant degrees of normalized standard Hecke words
+
+`kpJointLetterDegree` takes the class modulo integral units of the determinant of the standard diagonal representative with the specified number of initial entries equal to the chosen field unit \(\varpi\). It inverts that class for an adjoint.
+
+The lemmas `kpJointDegreeCut.linearUnit` and `kpJointDegreeCut.coverUnit` restrict spherical unit functions with central character to determinant degree one, using the projected determinant on the cover. They give `kpIntegralUnitFunction` and `kpCoveredIntegralUnitFunction`, respectively, in the indicated coordinates. On degree one this is `KPIntegralUnitNormalization`. Elsewhere the compact functions vanish since each element of the integral subgroup has unit determinant.
+
+`kpJointDegreeCut.standardLinear` and `kpJointDegreeCut.standardCover` compute how the restriction changes under an ordered list of normalized double cosets and their adjoints. Write \(a\) for the product of the letter degrees. On the linear side, applying the word after restricting to degree one gives the same result as applying it first and restricting to \(a\). On the cover the final degree is \(a^n\). Each standard covering representative projects to the diagonal of the componentwise \(n\)-th powers. The real ratio of half moduli leaves its degree unchanged, and passage to the adjoint commutes with taking the power. The word formulas follow from `kpJointDegreeCut.insertWord`.

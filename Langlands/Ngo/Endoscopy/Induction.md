@@ -1,0 +1,7 @@
+# Change of structure group on the étale site
+
+Definition 1.8.1 in Ngô, *Le lemme fondamental pour les algèbres de Lie* (2010), p. 17, uses two changes of structure group of the same torsor. `Langlands.Ngo.EtaleRightTorsor.InductionStatement` formulates the underlying existence and universal property for arbitrary discrete groups on the big étale site. It makes no finiteness assumption on the groups.
+
+Let $P$ be a right $D$-torsor, $Q$ a right $E$-torsor and $f:D\to E$ a homomorphism. A `ChangeOfGroup P Q f` is a map of sheaves of frames $a:P\to Q$ satisfying $a(pd)=a(p)f(d)$ for all locally constant sections $d$, including on disconnected test schemes. Given a local frame $p$, each frame of $Q$ has a unique expression $a(p)e$ by simple transitivity. Replacing $p$ with $pd$ changes the coordinate to $f(d)^{-1}e$. These are `existsUnique_translate` and `change_frame`, the local formulas for the contracted product. The file also constructs compositions and pullbacks of these maps.
+
+The statement requires existence of $Q$ and $a$ and unique factorization through any such $a$ of every equivariant map to an $F$-torsor for a composite $D\to E\to F$. Given the statement, `ChangeOfGroup.compare` specializes factorization to the identity of $E$. Applying uniqueness to composites in both orders gives `ChangeOfGroup.comparison`, an isomorphism of the presheaves of frames with equivariant maps in both directions.
