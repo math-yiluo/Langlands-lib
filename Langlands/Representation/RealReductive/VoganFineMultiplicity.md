@@ -1,0 +1,7 @@
+# Multiplicity one of the inducing character in a fine compact label
+
+`IsFineCompactLabel.inducingCharacterSpace_finrank_one` proves that the inducing character occurs with multiplicity one in the compact representation of a fine label. This is the compact normalizer argument of Vogan (1981), §4.3, in the setting of the theta-stable Levi attached to the label.
+
+A `SingularFactorization` expresses a compact normalizer element as a chosen singular rotation product followed by an element of the zero Levi. To construct it for $k$ fixing the even vector, the proof starts with $k^{-1}$. It processes the finite set of positive singular roots, multiplying on the right by the chosen reflection whenever a root has negative image. Each reflection fixes the even vector and preserves every other positive singular root by orthogonality. Thus all signs can be corrected at once. The resulting product $k^{-1}t$ lies in the zero Levi by `mem_zeroLevi_of_singular_positive` applied in the theta-stable Levi, which is of inner type. This gives $k=t(k^{-1}t)^{-1}$.
+
+On the inducing character space every character stabilizer element acts like one fixing the even vector, by `exists_evenSum_fixed` and trace duality. The factorization expresses this action as a scalar times a member of the commutative singular rotation subgroup. Applying the two factorizations to a vector and to its stabilizer translates proves pairwise commutation on the space. `inducingCharacterSpace_finrank` then gives dimension one by cyclicity of every nonzero vector.

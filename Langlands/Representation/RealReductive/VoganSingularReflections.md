@@ -1,0 +1,7 @@
+# Commuting lifts of the singular reflections
+
+For a minimal pair, `singularRotation` chooses one reflection lift from a normalized triple for each positive restricted root vanishing on the even chamber vector. `singularRotations` is the subgroup they generate. The choice of one triple per root avoids comparing distinct lifts over a single reflection.
+
+For a fine compact label, `singularRotations_commutative` proves this subgroup is commutative. The argument implements the strong orthogonality step in the study of fine types in Vogan (1981), §4.3. If the pairing of two singular roots is positive, symmetry of the trace form and positivity of the scale factors imply positivity in both orders. The two Cartan integers are even, hence at least two. The trace square of the difference of the coroots is then nonpositive. Positive definiteness gives equal coroots, and the pairing formulas give equal scales and equal roots. Negating one root rules out negative pairing unless the roots are opposite.
+
+For singular roots $\alpha,\beta$ distinct up to sign, $\alpha+\beta$ pairs to two with the coroot of $\beta$. If the sum were a root, it would be singular and hence equal to $\beta$, contradicting $\alpha\ne 0$. Applying this to all four sign choices makes the brackets between the two pairs of root spaces vanish. The compact generators therefore commute, as do their exponentials. Distinct positive roots cannot be opposite, so the chosen lifts commute pairwise, which gives the subgroup assertion.

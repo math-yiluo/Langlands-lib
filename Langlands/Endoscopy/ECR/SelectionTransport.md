@@ -1,0 +1,9 @@
+# Simultaneous transport of twisted traces and selected traces
+
+The twisted derivative in [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Appendices C.2–3](https://arxiv.org/abs/2410.13504v3) uses constituent selection on the level of characters. A change of the representative or extension must affect the original character and its selected value compatibly. This module establishes that compatibility for a tensor constituent.
+
+`TwistedExtension.transport` conjugates an extension through an ordinary equivalence $e$ of representations. When the target is irreducible and admissible, `op_scale` compares the conjugated extension with a given target extension using `BaseChange.exists_rootOfUnity_smul_twistingEquiv` at exponent two. It yields $eT=zDe$ for a sign $z$. `trace_scale` then applies invariance of the twisted distribution under an equivariant change of coordinates and linearity in the operator.
+
+For a product group and outer type $\tau$, postcomposition by $e$ gives an equivalence of the two multiplicity representations. Its inverse is postcomposition by the inverse of $e$. On this space the operator sends $f$ to $TfA$, where $A$ extends $\tau$. Evaluating at a vector shows $eTfA=zDefA$, with the very same scalar as on the original representation.
+
+`TensorPiece.simultaneous` combines the two calculations. It assumes admissibility of both product representations, irreducibility of the target, and an ordinary equivalence. For a fixed admissible irreducible outer type with extension, both the total and selected distributions scale by the same sign. The groups are locally compact Hausdorff and totally disconnected, and the measures on the product and on the middle group are left invariant Borel measures finite on compact sets. The comparisons use a fixed measure on each group and require no relation between the two measures.

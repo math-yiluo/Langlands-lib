@@ -1,0 +1,7 @@
+# Prime-local actions and Rosati compatibility under a rational marking
+
+Let $X$ be an abelian scheme, $O$ a $\mathbf Z_{(p)}$-subalgebra of a rational algebra $A$, and $\rho:A\to\operatorname{End}^0(X)$ a rational action. Suppose that each $\rho(b)$ for $b\in O$ lies in the image of the prime-local endomorphisms. `orderActionOfPrimeLocal` gives an algebra action of $O$ with precisely these rationalizations.
+
+The construction adapts the reflection argument of `HarrisKottwitzOrderReflection` to arbitrary bases. Multiplication by a positive integer is an isogeny, so `Tate.hom_nsmul_injective_of_pos` implies that integral homomorphism groups are torsion-free. Tensoring the injection of the local integers into the rationals with such a group remains injective by flatness. The algebra laws for any chosen lifts then follow by checking their rationalizations, including the scalar map through `PrimeLocalIntegers.toRat`.
+
+For a rational marking $e:X\to Y$, `rationalEndConj_intertwine` and its inverse version express that the marking intertwines the conjugated and original actions. Suppose $a,b$ are endomorphisms of $Y$ adjoint for a rational form $\mu$, so $\mu a=b^\vee\mu$. For any rational $r$, the pullback $e^\vee(r\mu)e$ makes $e^{-1}ae$ and $e^{-1}be$ adjoint. `rationalEndConj_rosati` proves this by linearity, the intertwining equation and its dual. `rosatiP_of_rational` descends the adjointness equation for any prime-local lifts using compatibility of rationalization with duality and composition and the same injectivity on homomorphisms.

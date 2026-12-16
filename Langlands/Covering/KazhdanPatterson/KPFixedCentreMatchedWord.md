@@ -1,0 +1,9 @@
+# Matching full adelic factors after insertion of a Hecke word
+
+`HasMatchingFactors` combines finite matching on a distinguished set $Y$ and its complement with `HasInfiniteStarMatching`. On $Y$ one has the pointwise power relation. At the other finite places one has the orbital identity on regular powers. The covered factors use the adelic local cocycle coordinates, so the definition pulls them back along `traceLocalEquiv` at the finite places.
+
+Fix a finite set $V$ containing $Y$. Suppose that at each finite place outside $V$ the two factors are spherical units with compatible characters as in `IsTameUnitPair`. The character on the twisted cover extends the prescribed coefficient character, is trivial on the centre in the lifted level and restricts along scalar power lifts to the linear character. Given spherical orbital transfer and rank at least two, `IsTameUnitPair.word` applies `IsTameWordOperator.match_of_transfer` to any ordered local word.
+
+`coverWordInsert` acts on a covered tuple just at the places which occur in a global word outside $V$, using the ordered subword at each place. `HasMatchingFactors.word` proves matching for this tuple and the corresponding `kpTraceLinearInsert`. By `linearInsert_eq_replaceFactors` the latter operation is also a replacement on the finite set of places in the word. At a place in that set use the local word result. Elsewhere both factors are unchanged, including all places in $Y$ and all infinite places. In particular the original family of correcting signs still works.
+
+`restricted_linearInsert` and `restricted_coverWordInsert` preserve the respective restricted test conditions by `IsKPRestrictedTest.replaceFactors` and preservation of the full local test conditions from `KPFixedCentreFullWord`. These assertions do not require orbital transfer.
