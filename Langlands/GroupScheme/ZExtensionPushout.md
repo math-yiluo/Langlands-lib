@@ -1,12 +1,13 @@
 # Pushing a central cover out along an embedding of its kernel into an induced torus
 
-This module proves `ZExtensionPushout.exists_zExtension_of_centralCover`, the general step of
-the construction of z-extensions. Throughout, `k` is a field. All groups are group schemes over
-`Spec k`, and points are morphisms from arbitrary test objects `T` over `Spec k`.
+`ZExtensionPushout.exists_zExtension_with_kernel_of_centralCover` constructs a
+z-extension with a prescribed induced torus as kernel. Throughout, `k` is a field. All groups are
+group schemes over `Spec k`, and points are morphisms from arbitrary test objects `T` over
+`Spec k`.
 
 ## Main theorem
 
-`exists_zExtension_of_centralCover` assumes the following data:
+The construction uses the following data.
 
 * `G` and `A₀` are connected reductive (`hG`, `hA₀`);
 * `m : A₀ ⟶ G` is a homomorphism whose underlying morphism of schemes is flat and surjective
@@ -19,8 +20,10 @@ the construction of z-extensions. Throughout, `k` is a field. All groups are gro
 * `Z` is an induced torus (`hZ : IsInducedTorus Z`);
 * `j : kernel m ⟶ Z.toGrp` is a homomorphism whose underlying morphism is a monomorphism.
 
-The conclusion is `Nonempty (ZExtension G)`: a z-extension `1 → Z → H → G → 1` in the sense of
-`Langlands.GroupScheme.IsZExtension`. The extension has the given induced torus `Z` as kernel.
+The conclusion `∃ z : ZExtension G, z.Z = Z` specifies the kernel of the resulting
+z-extension `1 → Z → H → G → 1` in the sense of `Langlands.GroupScheme.IsZExtension`.
+The corollary `exists_zExtension_of_centralCover` forgets this equality and gives
+`Nonempty (ZExtension G)`.
 
 ## Auxiliary results
 
@@ -111,7 +114,8 @@ Section `Embedding` (over `Spec k`, for `m : A₀ ⟶ G` and `j : kernel m ⟶ Z
    Hence `IsDerivedSubgroup c`, and with `hC` the source `H` has simply connected derived
    group.
 8. The structure `ZExtension G` is assembled from `Z`, `H`, `iS` and `p` with the fields
-   proved above.
+   proved above. Its `Z` field is the original induced torus by definition, so the kernel
+   equality follows by reflexivity.
 
 ## Provenance
 

@@ -1,0 +1,9 @@
+# The separable closure as base point
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie* (2010), §1.11, pp. 21–22, uses a separable closure of the fraction field for the local datum. `Langlands.Ngo.Unramified.separableDatumEquiv` compares pointed data for this choice with the algebraically closed point used by `SchemePointedDatum`. The comparison uses the inclusion of the separable closure in the algebraic closure and the factorization `point_eq`. It works for a field $K$ over a commutative ring $R$, in particular for a fraction field.
+
+More generally, take a point $s$ over a separably closed field $F$ and an extension $x=s\circ v$ to an algebraically closed field. A field is henselian, and its residue field is isomorphic to it. The strict local section equivalence applied to $F$ therefore gives a bijection on the fibres of each finite étale cover. The map sends a lift $a$ to its precomposition with $v$. This implies finiteness at $s$ from finiteness at $x$, and associativity makes the bijections natural in the cover (`extensionPath`).
+
+Conjugation by this natural isomorphism gives `extensionPiEquiv`. On each finite fibre it acts by conjugation by a fixed bijection. Continuity in each direction follows from the evaluation topology and discreteness of the finite automorphism groups. `extensionPath_smul` identifies the actions. For a morphism of base schemes with compatible points, `extensionPiEquiv_map` proves commutation with the induced homomorphisms by testing the actions on each lift and using the first projection of the pulled-back cover.
+
+`separablePath` and `separablePiEquiv` specialize these comparisons to the two closures. `pointedEquiv` precomposes the lift of the specified outer action with a continuous group isomorphism. Precomposition with its inverse recovers the lift, preserving the dual torus element and the base of the subsystem in both directions. Specializing gives the stated equivalence of pointed data.

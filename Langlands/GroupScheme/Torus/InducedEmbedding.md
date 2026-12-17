@@ -67,6 +67,6 @@ the Galois module `X^*(T)` is a quotient of a permutation module, so `T` embeds 
 induced torus. The same device appears in Kaletha–Prasad, *Bruhat–Tits Theory: A New
 Approach* (2023), Construction 11.4.1 (printed p. 428). There the character module of the
 finite kernel `μ` is presented as a quotient of a free `Gal(ℓ/k)`-module, giving an embedding
-of `μ` into an induced torus. Here the presentation is applied to a torus rather than to `μ`,
-because the Library has no finite Galois splitting theorem for groups of multiplicative type.
-The proof uses only the published results named above.
+of `μ` into an induced torus. Here the presentation is applied to a torus
+containing the kernel in the z-extension construction. Any finite Galois splitting field
+of that torus can be used, by [`IsSplitTorus.exists_mono_permTorus`](PermutationEmbedding.md).

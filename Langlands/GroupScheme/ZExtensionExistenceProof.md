@@ -14,9 +14,12 @@ See `Langlands/GroupScheme/ZExtension.md` and
 
 ## Proof
 
-The proof supplies the hypotheses of `ZExtensionPushout.exists_zExtension_of_centralCover`
-(module `Langlands.GroupScheme.ZExtensionPushout`). It takes `A₀ := R × C`, where `C` is the
-simply connected cover of the derived subgroup and `R` is a central torus.
+The lemma `exists_auxiliaryTorus_for_zExtension` gives a torus `T` such that for every
+induced torus `S` and homomorphism `φ : T ⟶ S` monic on underlying objects over `Spec k`,
+there is a `z : ZExtension G` with `z.Z = S`. It supplies the hypotheses of
+[`ZExtensionPushout.exists_zExtension_with_kernel_of_centralCover`](ZExtensionPushout.md)
+with `A₀ := R × C`, where `C` is the simply connected cover of the derived subgroup and `R`
+is a central torus.
 
 1. **Derived subgroup, simply connected cover, central torus.** The published
    `simplyConnectedDerivedCoverExistence` gives a derived subgroup `d : D ⟶ G` and a simply
@@ -44,7 +47,7 @@ simply connected cover of the derived subgroup and `R` is a central torus.
    `prodInr_hom_snd`. The first projections agree because the commutator of the first
    components is trivial in the commutative group `R`, and `prodInr_hom_fst` makes the first
    component of `w ≫ prodInr` trivial. `prodInr` is a monomorphism (`mono_prodInr`).
-5. **Embedding the kernel into an induced torus.**
+5. **The auxiliary torus.**
    * `R × C` is smooth and affine, so the published `maximalTorusExistence` gives a maximal
      torus `jT : T ⟶ R × C`. It is a closed subgroup, hence a monomorphism.
    * By the published `maximalTorusCentralizer`, the centralizer `torusCentralizer jT` equals
@@ -53,12 +56,12 @@ simply connected cover of the derived subgroup and `R` is a central torus.
      (`isCentral_iff_range_le_center`), and hence in `torusCentralizer jT`.
    * `SubgroupFunctor.IsRepresentedBy.liftOfLE` therefore gives `κ : kernel m ⟶ T` with
      `κ ≫ jT = kernelι m`. `κ` is a monomorphism because `kernelι m` is one.
-   * `IsTorus.exists_mono_inducedTorus` (module `Langlands.GroupScheme.Torus.InducedEmbedding`)
-     gives an induced torus `S` and `φ : T ⟶ S` whose underlying morphism is a monomorphism.
-   * Put `j := κ ≫ groupHom φ : kernel m ⟶ S`, a composite of monomorphisms.
-6. **Conclusion.** `exists_zExtension_of_centralCover hG hA₀ m hm (prodInr R C) hc₀ hC hS j`
-   gives the z-extension. Its kernel is the induced torus `S`, and its source is
-   `H = ((R × C) × S)/kernel m`.
+6. **Prescribed kernel.** For any `S` and `φ` as above, put `j := κ ≫ groupHom φ`. This is a
+   composite of monomorphisms. `exists_zExtension_with_kernel_of_centralCover` gives the
+   z-extension with kernel `S` and source `H = ((R × C) × S)/kernel m`.
+7. **Existence.** `zExtensionExistence` applies the lemma with the induced torus `S` and
+   monomorphism `φ` given by [`IsTorus.exists_mono_inducedTorus`](Torus/InducedEmbedding.md)
+   for `T`, and retains the resulting z-extension.
 
 The proof uses the standard axioms `propext`, `Classical.choice` and `Quot.sound` only.
 
@@ -73,10 +76,9 @@ The implemented route differs from KP in two inputs.
   torus `R` with `R × D → G` surjective (`reductiveCentralTorusSurjectivity`). Only centrality
   and the surjectivity are used.
 * KP embed `μ` into an induced torus by presenting the Galois module `X^*(μ)` as a quotient of
-  a free module. The Library has no Galois splitting theorem for groups of multiplicative
-  type. The proof instead places the central kernel inside a maximal torus of `R × C`, which is
-  self-centralizing, and embeds that torus into an induced torus by the dual lattice
-  presentation (module `InducedEmbedding`).
+  a free module. Here the self-centralizing maximal torus `T` of `R × C` contains the central
+  kernel. The dual lattice presentation in `InducedEmbedding` applies to `T` over any finite
+  Galois splitting field of `T`.
 
 The remaining steps of KP's construction are in `Langlands.GroupScheme.ZExtensionPushout`:
 `G̃` is connected reductive, `Z` is central with `G̃/Z ≅ G`, and the image of `G_sc` is the

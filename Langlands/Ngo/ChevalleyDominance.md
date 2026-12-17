@@ -1,0 +1,9 @@
+# Dominance of conjugation on the toral Lie algebra
+
+The lemma `Langlands.Ngo.Chevalley.dominance` is a step in the proof of Chevalley restriction for Ngô, *Le lemme fondamental pour les algèbres de Lie*, Théorème 1.1.1, p. 8. For a split pinned group over a field satisfying `GoodCharacteristic`, some field extension carries a conjugate of a toral Lie element at which evaluation on the full Lie function algebra is injective.
+
+The argument works over finite ground fields as well. Differentiate the sum of positive coroots to get a toral vector $Y$. Each root evaluates on $Y$ as twice its height. The heights of a root and its negative bound the absolute value of this integer strictly below the characteristic when positive. Thus every such value is nonzero, which also proves `discriminant_ne_zero` by evaluation at $Y$.
+
+Choose finite Lie coordinates and let the columns of a matrix be the images of a basis of the toral Lie algebra. They span the zero weight since the torus is its own centralizer. Every nonzero weight with nontrivial weight space is a root. On that space the adjoint differential of $Y$ acts by the corresponding nonzero root value. Consequently its range and the column space together span. The generic conjugation result `Lie.exists_adjoint_eq_genericLieElement` now gives a point conjugate to the generic Lie element after a field extension. Naturality of the coordinates identifies the vector given by the extended matrix with a toral vector.
+
+Finally the generic Lie element has algebraically independent coordinates. Evaluation at an element with such coordinates factors through evaluation at the formal coordinate variables followed by an injective polynomial evaluation. The first map has a left inverse obtained by specializing to the coordinates of the universal Lie vector. Extension to a larger field preserves injectivity.

@@ -22,11 +22,13 @@ set_option maxHeartbeats 800000
 namespace Langlands.GroupScheme
 
 open ZExtensionPushout CommutatorCoverImage in
-/-- **Existence of z-extensions** (KP Construction 11.4.1). Every connected reductive group
-over a field has a z-extension: a central extension by an induced torus whose source is
-connected reductive with simply connected derived group. -/
-theorem zExtensionExistence : ZExtensionExistenceStatement.{u} := by
-  intro k _ G hG
+/-- There is a torus `T` such that every induced torus admitting a monomorphism
+from `T` occurs as the kernel of a z-extension of `G`. -/
+theorem exists_auxiliaryTorus_for_zExtension {k : Type u} [Field k]
+    (G : GroupScheme (Spec (CommRingCat.of k))) (hG : IsConnectedReductive G) :
+    ∃ T : CommGroupScheme (Spec (CommRingCat.of k)), IsTorus T.toGrp ∧
+      ∀ (S : CommGroupScheme (Spec (CommRingCat.of k))) (φ : T ⟶ S), IsInducedTorus S →
+        Mono (CommGroupScheme.groupHom φ).hom.hom → ∃ z : ZExtension G, z.Z = S := by
   classical
   -- the derived subgroup, its simply connected cover, and a central torus
   obtain ⟨D, C, d, π, h⟩ := simplyConnectedDerivedCoverExistence k G hG
@@ -97,12 +99,22 @@ theorem zExtensionExistence : ZExtensionExistenceStatement.{u} := by
   have hκ : κ.hom.hom ≫ jT.hom.hom = (kernelι m).hom.hom := by
     rw [← Grp.comp_hom_hom, SubgroupFunctor.IsRepresentedBy.liftOfLE_comp]
   have : Mono κ.hom.hom := mono_of_mono_fac hκ
-  -- the maximal torus embeds into an induced torus
-  obtain ⟨S, φ, hS, hφ⟩ := IsTorus.exists_mono_inducedTorus T hjT.1
+  refine ⟨T, hjT.1, ?_⟩
+  intro S φ hS hφ
   let j : kernel m ⟶ S.toGrp := κ ≫ CommGroupScheme.groupHom φ
   have : Mono j.hom.hom := by
     change Mono (κ.hom.hom ≫ (CommGroupScheme.groupHom φ).hom.hom)
     infer_instance
-  exact exists_zExtension_of_centralCover hG hA₀ m hm (prodInr R.toGrp C) hc₀ hC hS j
+  exact exists_zExtension_with_kernel_of_centralCover hG hA₀ m hm (prodInr R.toGrp C) hc₀ hC hS j
+
+/-- **Existence of z-extensions** (KP Construction 11.4.1). Every connected reductive group
+over a field has a z-extension: a central extension by an induced torus whose source is
+connected reductive with simply connected derived group. -/
+theorem zExtensionExistence : ZExtensionExistenceStatement.{u} := by
+  intro k _ G hG
+  obtain ⟨T, hT, h⟩ := exists_auxiliaryTorus_for_zExtension G hG
+  obtain ⟨S, φ, hS, hφ⟩ := IsTorus.exists_mono_inducedTorus T hT
+  obtain ⟨z, -⟩ := h S φ hS hφ
+  exact ⟨z⟩
 
 end Langlands.GroupScheme

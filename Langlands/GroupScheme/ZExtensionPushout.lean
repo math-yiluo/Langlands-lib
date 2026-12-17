@@ -161,8 +161,8 @@ open RelativeRoot in
 Let `m : A₀ ⟶ G` be a flat surjective homomorphism of connected reductive groups whose kernel
 is central, let `c₀ : C ⟶ A₀` be a monic homomorphism from a simply connected group whose
 points contain every commutator of `A₀`, and let `j` be a monic homomorphism from the kernel
-of `m` into an induced torus `Z`. Then `G` has a z-extension. -/
-theorem exists_zExtension_of_centralCover
+of `m` into an induced torus `Z`. Then `G` has a z-extension with kernel `Z`. -/
+theorem exists_zExtension_with_kernel_of_centralCover
     {G A₀ C : GroupScheme (Spec (CommRingCat.of k))}
     {Z : CommGroupScheme (Spec (CommRingCat.of k))}
     (hG : IsConnectedReductive G) (hA₀ : IsConnectedReductive A₀)
@@ -173,7 +173,7 @@ theorem exists_zExtension_of_centralCover
       ∃ w : T ⟶ C.X, w ≫ c₀.hom.hom = x * y * x⁻¹ * y⁻¹)
     (hC : IsSimplyConnected C)
     (hZ : IsInducedTorus Z) (j : kernel m ⟶ Z.toGrp) [Mono j.hom.hom] :
-    Nonempty (ZExtension G) := by
+    ∃ z : ZExtension G, z.Z = Z := by
   classical
   -- the induced torus and the product `A₀ × Z`
   have hZt : IsTorus Z.toGrp := by
@@ -379,7 +379,23 @@ theorem exists_zExtension_of_centralCover
       quotient := hpq
       source_reductive := hHr
       target_reductive := hG
-      derived_simplyConnected := ⟨C, c, hder, hC⟩ } }⟩
+      derived_simplyConnected := ⟨C, c, hder, hC⟩ } }, rfl⟩
+
+/-- Existence of a z-extension by central pushout, forgetting the kernel identification. -/
+theorem exists_zExtension_of_centralCover
+    {G A₀ C : GroupScheme (Spec (CommRingCat.of k))}
+    {Z : CommGroupScheme (Spec (CommRingCat.of k))}
+    (hG : IsConnectedReductive G) (hA₀ : IsConnectedReductive A₀)
+    (m : A₀ ⟶ G) [Flat m.hom.hom.left] [Surjective m.hom.hom.left]
+    (hm : IsCentral (kernelι m))
+    (c₀ : C ⟶ A₀) [Mono c₀.hom.hom]
+    (hc₀ : ∀ (T : Over (Spec (CommRingCat.of k))) (x y : T ⟶ A₀.X),
+      ∃ w : T ⟶ C.X, w ≫ c₀.hom.hom = x * y * x⁻¹ * y⁻¹)
+    (hC : IsSimplyConnected C)
+    (hZ : IsInducedTorus Z) (j : kernel m ⟶ Z.toGrp) [Mono j.hom.hom] :
+    Nonempty (ZExtension G) := by
+  obtain ⟨z, -⟩ := exists_zExtension_with_kernel_of_centralCover hG hA₀ m hm c₀ hc₀ hC hZ j
+  exact ⟨z⟩
 
 end Main
 

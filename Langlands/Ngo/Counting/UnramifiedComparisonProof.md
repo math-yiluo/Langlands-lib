@@ -1,0 +1,9 @@
+# Proof of the unramified comparison
+
+`Langlands.Ngo.Counting.unramifiedComparison` proves `UnramifiedComparisonStatement`. This is the comparison on classes motivated by Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.2.4–5, pp. 143–144.
+
+Change a representative $z$ by $b$ to $g\mapsto b^{-1}z(g)(g\cdot b)$. Local constancy follows from that of $z$ and the orbit map of $b$. The hypothesis `TrivialOnInertia` supplies a choice making this cocycle trivial on $I$. Say that $a\in U$ represents $x$ if some such unramified cocycle of class $x$ takes the value $a$ at $F$. `cyclicCocycle` ensures that every class has a representative in this sense. It also supplies a positive cyclic norm equal to one, which transports along the inclusion into $A$ and the map $j$ into $T$ by `frobeniusNorm_map`. Thus `loopNorm` places the image in the torsion subgroup.
+
+Two unramified cocycles of the same class are related by a cochain $d$. Restriction to $I$ shows that $d\in U$, so their Frobenius values differ by $\rho(d)/d$. This disappears in the coinvariants. Multiplying cocycles multiplies their representing elements, giving the homomorphism on classes.
+
+For injectivity, a class mapping to one has $j(a)=d/\sigma(d)$ for a periodic $d$ by `loopNorm`. Pulling $d$ back through $j$ and changing cochain gives a cocycle trivial on inertia and at Frobenius. Uniqueness in `cyclicCocycle` makes it the unit cocycle. For surjectivity, `loopNorm` lifts a representative of any torsion class to a periodic element of norm one. Lift it through $j$, transport the norm back to $A$, and apply `cyclicCocycle` to construct the required class. The evaluation formula holds for every correction by the independence argument. Taking the unit correction on unramified representatives gives uniqueness of the isomorphism.
