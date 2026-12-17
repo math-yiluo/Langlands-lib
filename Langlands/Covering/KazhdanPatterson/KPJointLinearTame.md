@@ -1,0 +1,7 @@
+# Ordinary spherical operators for a mixed word
+
+`RankTwoMoments.ordinaryWordOperator.letters` expresses the ordinary moment operator followed on the right by an operator $T$ as the common scalar `jointMomentScale` times the ordered action `kpTraceAmbientWord` of the expanded list, again followed on the right by $T$. The hypothesis says every vector in the range of $T$ is fixed by the standard compact at each finite place outside $V$. The list can repeat places and the determinant exponents are integral.
+
+This is an internal comparison of two normalizations of the spherical action. `ordinaryWordScale` uses the residue cardinality of the completion in `CompletionPadic.padicField`. The equality `ordinaryWordScale_eq` identifies this with the scale on the covering side by computing both residue cardinalities as the absolute norm of the same prime ideal.
+
+In the canonical ordinary Hilbert space, the local spherical action is the integrated finite action of the image of the spherical corner. Convolution gives multiplicativity, and pulling a scalar out of the integral gives scalar compatibility. Actions at distinct places commute by commutation of the two place inclusions followed by integration twice. Finally the local spherical unit acts identically on the range of $T$. These are the hypotheses of `ordinaryProduct_letters`, so its ordered expansion applies with the common normalization.

@@ -1,0 +1,9 @@
+# Simultaneous projection and the case of no middle block
+
+In Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Appendix C.3 before Lemma C.3.1, the ordinary restriction of a twisted derivative is computed at the outer pair of a symmetric Levi. This module derives the boundary formula where both outer factors together use the full rank.
+
+Let $d>0$ and let $\tau$ be admissible and irreducible on $\mathrm{GL}_d(E)$. Write $\tau'$ for its conjugate dual for a continuous involutive field automorphism. For any $m$, `outerProjection` changes the Levi coordinates to put the outer factors together, then projects to $\tau\boxtimes\tau'$ and keeps the middle class. By `ordinaryDerivative_eq` the ordinary symmetric derivative is this map following normalized Jacquet restriction.
+
+When $m=0$, the parabolic has just two blocks. In symmetric coordinates its simple tensor $X\boxtimes Y$ has the trivial line as its middle factor. `emptyTensor` constructs the equivalence using the two-block tensor identification and contraction of the unit line. Uniqueness of admissible tensor factors and the tensor product of equivalences give `outer_pair_iff`. The simultaneous projection thus yields one line exactly when $X$ realizes $\tau$ and $Y$ realizes $\tau'$. If $\tau'$ realizes $\rho$, this is the same as selecting $\tau$ on the left and applying `lossAt` at $\rho$ from rank $d$ to zero. `cut_ext` extends this calculation to the whole exact Levi group via composition factors, proving `outerProjection_zero`.
+
+If $\tau$ and $\tau'$ realize the last and first members of a segment $\Delta$, `pairedLoss_terminal` identifies `pairedLoss` on **all** rank $2d$ classes with the rank-zero inclusion of their ordinary symmetric derivative. It uses `dualDeletion_jacquet` for the first selection and `lossAt_inclusion` for the second, under the binary product exactness and graded induction ring hypotheses of support deletion. This formula has no twisted sign in it.

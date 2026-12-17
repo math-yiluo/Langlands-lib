@@ -1,0 +1,11 @@
+# Trace products over totally complex fields
+
+`KPTraceCoverData.HasSectorCuspProducts` requires the identity of `HasCuspProducts` for all sufficiently large finite sets $Y$ of finite places, ordered by inclusion. The summands are indexed by a family of subspaces in the automorphic quotient, and the selection predicate requires a lift of the source at every finite place outside $Y$. For each $Y$ the weights are independent of the test tuple. They may depend on $Y$.
+
+`eventually_cuspProducts` proves this property over a totally complex field in rank at least two under the spherical orbital transfer statement. The source is spherical at infinity and trivial on the split centre and has the irreducible metic component property at every finite place. The theorem takes compatible central characters, a nonzero finite invariant quotient measure, a sector expansion with its local models, and fixed-centre targets. The covered local Haar measures in the conclusion are arbitrary. The product identities concern only tuples satisfying `IsCuspPowerTuple`, including its supercusp hypotheses on both sides.
+
+## Proof
+
+Lift the ordinary determinant-norm-one Haar measure to the covering group modulo the split centre. As in the measure argument in `KPSectionTraceReplacement`, properness and surjectivity give a Haar pushforward. Haar uniqueness fixes the scale, and the compact kernel gives right invariance upstairs. Both centres are closed centralizers, so their locally compact topologies give Haar measures.
+
+Use `exists_archRestrictedTensor` to choose local central measures and a restricted tensor realization with the matching normalization at infinity. The ordinary character is trivial on positive real ideles by split-centre triviality. The theorem `RealizesRestrictedTensor.exists_detectingOrbitalPair` gives one pair of archimedean factors of power index one. These factors give ordinary smoothness and a covered convolution. The theorem `HasDetectingOrbitalPair.eventually_data` supplies tame outside targets, unit identities and source detection on every sufficiently large $Y$. Apply `exists_cuspProducts` on each such $Y$, using admissibility of the ordinary target components from the character lift identities.
