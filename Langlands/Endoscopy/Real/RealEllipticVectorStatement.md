@@ -1,0 +1,23 @@
+# Twisted splitting from a real translate of the negative section
+
+`EllipticVector.borel` gives a conditional computation of the twisted splitting class in the type D vector representation. The motivation is Kaletha–Mezo, Lemma 6.10.5, in the real comparison of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, Appendix E.1. The computation uses the affine space in Kottwitz, *Transfer factors for Lie algebras*, Lemma 4.3 and Theorem 5.1, with a positive change of pinning as in Adams–Kaletha, arXiv:2409.13375v1, Lemma 5.5.1.
+
+## A fixed diagonalizer
+
+`RealEllipticVectorStatement` is the elementary matrix assertion used in this step. For the form pairing each signed axis with its opposite, let $Q$ be an isometry and let $P$ exchange just the two axes of the final plane. If a column of $Q$ is a $P$-eigenvector with eigenvalue $z$, then $z=1$. This includes the single-plane case. The assertion comes from the fact that the column is nonzero and isotropic, whereas the negative eigenspace is the anisotropic line spanned by the difference of the last two axes. The file states the assertion and uses it as a hypothesis.
+
+Write $A,F$ for the diagram actions on group and Lie elements. In `fixed_diagonalizer` the initial Lie element $Y$ has the specified frequency diagonal. Both $Y$ and $h\cdot Y$ are fixed by $F$. Regularity gives $A(h)=h\iota(w)$ for a spin torus point $w$. Since the vector matrix of $A(h)$ is $P\rho(h)P$, every ordinary positive column of $\rho(h)$ is an eigenvector of $P$ with eigenvalue the corresponding vector coordinate of $w$. The matrix assertion forces these coordinates to be one. The diagram coboundary criterion now permits an adjustment $g=h\iota(d)$ fixed by $A$. This changes neither $h\cdot Y$ nor the torus embedding given by conjugation by $h$.
+
+## Inputs to the computation
+
+For $m>0$, `Data` packages the faithful equivariant Lie realization, vector torus, injective spin torus chart, simple rank one homomorphisms with normalized positive coordinates and the conditions on the two radicals, including trivial kernel on each radical. `Actions` specifies the two commuting automorphisms on the group and their formulas on group and Lie matrices, together with stability of the radicals. Equivariance on Lie elements follows by reindexing matrix multiplication.
+
+`SectionData` requires strictly decreasing positive ordinary frequencies, the initial frequency diagonal, and a real, diagram-fixed section element $Z$ supported in grades at least $-1$. Its negative simple entries are inverses of positive real scales invariant under the diagram permutation. The orbit input consists of a group element $q$ fixed by real conjugation and a diagonalizer $h$ with $h\cdot Y=q\cdot Z$ and $F(q\cdot Z)=q\cdot Z$. Reality of $q$ is required in the group carrying the spin torus chart.
+
+`Lemmas` collects the auxiliary assertions used in the calculation. These are the Kostant cocycle formula, spin torus coordinates, the simple wall and opposition assertions, the normalizer and grade-preserving isometry assertions, the filtration and pinning identities, the diagram coboundary and pinning-scale lifting assertions, and the column assertion above. The module does not prove this collection or construct the realization or orbit input.
+
+## Computation and factor evaluation
+
+For a word enumerating the transported positive coroots and ending with empty remaining set, `twisted` uses `EllipticPinning.path_matrix` and `EllipticToral.rational` to obtain regularity and rationality. `Realization.normalize` applied to $q^{-1}h$ supplies the normalized diagonalizer from the opposite Bruhat decomposition. The pinning model gives the simple-coordinate calculation. The two actions on the spin torus follow from their vector formulas by `EllipticKernel`. The fixed representative and these inputs give `Trivial` by `EllipticDescent.twisted`. In particular the transported cocycle with constant phase $-i$ belongs to the diagram-fixed torus and has trivial cohomology class. `Trivial.factor` gives evaluation one for any character of that cohomology group.
+
+`borel` specializes to complex points of a connected reductive group with a Borel pair. It assumes the opposite-cover assertion `RealEllipticBigCellStatement` and the indicated factorization and longest-element properties of the radicals. It identifies the torus chart image with the image on points of the torus in the pair by hypothesis. Evaluating scheme conjugation and its inverse on these points gives the group normalizer inclusion. The word existence theorem then supplies a word and enumeration for the calculation. Identifying the given orbit and the character evaluation with the specific endoscopic data remains a separate step.

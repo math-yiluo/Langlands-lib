@@ -1,0 +1,7 @@
+# Joint adelic tests under product assembly
+
+`ProductAssembly.Factors` specifies the pullback of a function under a proper surjective homomorphism from a product. `Factors.test` proves that if this pullback separates into continuous compactly supported factors then the function is continuous and compactly supported. The map is closed and surjective, hence a quotient map. The image of the product of the two supports is compact and contains every point where the function is nonzero.
+
+`kpJointFullLinearTest.factors` separates the ordinary kernel into the source in `jointCoordinates` and `finiteLinearTensor`. This follows from the adelic coordinates of a pair. `kpJointFiniteData.cover_factors` gives `jointTransfer` and `finiteCoverTensor` on the two pure subgroups. The finite subgroup projects trivially at every infinite place, so it does not affect the tuple of substituted points. The coefficient weights separate by `restrictedTensor_split` applied to `kpJointFiniteData.weights`. This handles the shared central coefficient group in the two pure subgroups.
+
+`kpJointFiniteUnits.full` combines these factorizations with `kpJointFiniteUnits.tensors`. For a continuous compactly supported source and matching finite Schwartz–Bruhat data with the full units away from finitely many places, both adelic tests are continuous and compactly supported. At infinity the proof uses the homeomorphism `jointCoordinates` for the ordinary test and the continuity and compact support theorems for `jointTransfer` on the cover.
