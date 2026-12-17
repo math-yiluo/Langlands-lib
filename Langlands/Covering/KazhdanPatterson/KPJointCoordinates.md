@@ -1,0 +1,7 @@
+# Coordinates for the finite part of a restricted product
+
+For groups indexed by $I\sqcup J$ with distinguished subgroups $L_i$, fix a finite set $V\subset I$. The group `kpJointTail` is the full product of the levels over $I\setminus V$. The homomorphism `kpJointCoordinates` adjoins free entries at $V$, expressed through chosen group isomorphisms, and identity entries on $J$. This is a restricted product construction for use with `kpJointOpenProduct` when $I$ and $J$ index finite and infinite places.
+
+The coordinate formulas give the effect on a single insertion in either factor. Any family at level outside $V$ on the first summand can be reproduced there by using the inverse isomorphisms on $V$. If the isomorphisms are continuous, continuity of the homomorphism follows by first mapping into the restricted product for the principal filter of the complement of $V$ and then including into the usual restricted product.
+
+`kpJointOpenProduct.proper_of_coordinates` handles maps to a locally compact Hausdorff group or space after further composition. Suppose each free coordinate can be recovered up to a proper map by continuous evaluation on the target. Above a compact set the free coordinates belong to the compact preimages of its evaluation images. If the remaining factor is compact, the full preimage is a closed subset of a compact product. This uses Tychonoff's theorem and the compact preimage characterization of proper maps.
