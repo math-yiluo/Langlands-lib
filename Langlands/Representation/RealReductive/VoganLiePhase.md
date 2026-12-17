@@ -1,0 +1,5 @@
+# Split phases on the complexified compact Lie algebra
+
+`ParabolicPair.IntegralDirection.lieTwist` acts on the complexified Lie algebra by the adjoint exponential at $\pi i H$ for a split direction $H$ taking integral values under the restricted roots. The bracket on pure tensors and the exponential formula on eigenvectors give the scalar $(-1)^{\alpha(H)}$ on a restricted root space. This fixes the zero weight and gives the same sign on opposite roots, hence also on their compact generator.
+
+For a minimal pair, the compact generators in `VoganCompactGenerators` span the real compact Lie algebra. Their images belong to its complexification, including the brackets since the exponential acts by a Lie equivalence. Complex linearity then gives invariance of the entire complexified compact Lie algebra. The restriction is injective and hence surjective by finite dimensionality. This constructs `compactLieTwist`, the Lie algebra counterpart of the normalizer automorphism in `VoganPhaseNormalizer`.

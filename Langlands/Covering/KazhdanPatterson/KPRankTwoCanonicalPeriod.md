@@ -1,0 +1,9 @@
+# The period on the diagonal of an adelic convolution
+
+`HasContinuousDiagonal T d` expresses a property of a bounded operator on a complex $L^2$ space. There is a continuous family $k(x)$ of vectors such that $T v$ is represented almost everywhere by $x\mapsto\langle k(x),v\rangle$. Each $k(x)$ has a continuous representative $r_x$ and $d(x)=\overline{r_x(x)}$. These assumptions do not require joint continuity of the kernel.
+
+If every nonempty open set has positive measure, the diagonal is unique. Indeed, for each $v$ the continuous representatives of $T v$ agree everywhere, hence the vectors $k(x)$ agree by duality. Their continuous representatives then agree everywhere as well. Addition and scalar multiplication preserve the property, with conjugate scalars on the row vectors. For two operators with continuous row families $k,m$, the product of the first with the adjoint of the second has diagonal $\langle k(x),m(x)\rangle$. Its row at $x$ is the second operator applied to $k(x)$.
+
+For the canonical adelic quotient of a connected reductive group, `canonicalPeriod` at a point represented by $x$ integrates $f(x^{-1}\eta x)$ over the canonical subgroup $A_G G(F)$ with its canonical Haar measure. The theorem `canonicalPeriod_diagonal` proves that this is a diagonal of the integrated operator for the continuous compactly supported test $f$. It applies `quotientL2Unfolding` to $b\mapsto\overline{f(x^{-1}b)}$. By left invariance of Haar measure its unfolded pairing agrees with the pairing against `canonicalRow`, so its quotient average represents that row. Conjugating the value at $x$ gives the claimed period.
+
+`canonicalProduct_diagonal` gives the diagonal of a product of an integrated operator with the adjoint of another. Uniqueness thus permits the use of operator identities to compute periods without requiring the same test factorization on both sides.

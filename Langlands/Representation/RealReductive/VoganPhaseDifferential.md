@@ -1,0 +1,7 @@
+# Differential comparison of fine labels under a split phase
+
+Fix two fine compact labels for the same inducing character and a `NormalizerComparison` between them. Its linear equivalence intertwines the compact Weyl normalizer actions after twisting by an integral split direction. `comparisonAlgebra` consists of those directions in the complexified compact Lie algebra on which the same equivalence intertwines the differentials after the corresponding `compactLieTwist`. It is a Lie subalgebra since the differential takes brackets to commutators.
+
+`twist_pair` relates the two twists. If the restricted root takes the value $n$ on the split direction, the compact generator acquires the sign $(-1)^n$ and the lifted reflection $r$ goes to $(r^2)^n r$. Since $r^4=1$, this gives either the original generator and quarter turn, or the negative generator and inverse quarter turn. For a reduced root, `generator_quarter_turn` writes the differential as half the difference between the quarter turn and its inverse. Thus `reduced_mem` follows in both cases.
+
+Compact zero-weight directions exponentiate in the zero Levi, where the twist is trivial. Differentiating the intertwined matrix coefficients at zero proves `zeroWeight_mem`. By `span_compactGenerators` the two families and brackets of reduced generators span the real compact Lie algebra. Their complex span gives `comparisonAlgebra_eq_top`, hence the differential identity `NormalizerComparison.lie`. This argument derives the extension directly from the compact generator and quarter-turn formulas.

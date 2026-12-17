@@ -1,0 +1,5 @@
+# Alignment of imaginary compact directions
+
+`VoganLieResolution.Aligned D X` means that the two Lie algebra elements commute and that real eigenvalues on a simultaneous nonzero adjoint eigenvector have nonnegative product. For imaginary compact directions $iD,iX$, `RealReductiveGroup.exists_aligned_compact` finds an aligned translate of $iX$ in any nonempty compact set of translating elements stable under left multiplication by compact one-parameter subgroups. The set may be confined to a component of the maximal compact group.
+
+This is the compact counterpart of the maximum argument in `PositiveCartanChamber`. Maximize the involution trace pairing of the translate with $D$, and write $X$ for the resulting translate. The first variation along $[X,D]$ vanishes, so positivity of the pairing gives $[X,D]=0$. If $Y=Z+iW$ has eigenvalues $a,b$ for $iX,iD$, respectively, then $[X,Z]=aW$ and $[D,Z]=bW$. For $b$ nonzero, $W$ is nonzero since $[D,W]=-bZ$. The second variation along $Z$ equals $-ab$ times the positive squared length of $W$. Its nonpositivity gives the asserted sign condition.
