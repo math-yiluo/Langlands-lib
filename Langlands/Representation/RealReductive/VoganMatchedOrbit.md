@@ -1,0 +1,9 @@
+# Paired normalizer orbits of fine compact labels
+
+`exists_normalizerComparison` constructs a `NormalizerComparison` between two fine compact labels with the same inducing data. It gives an integral direction and a complex linear equivalence intertwining the two compact normalizer actions after precomposing the second with the associated phase involution. `MatchedLines.comparison` also arranges that the equivalence takes the first chosen inducing vector to the second and uses the given matching direction.
+
+Write $x,y$ for the matched nonzero vectors. Let $U$ be the span in the product space of all pairs $(\rho(k)x,\sigma(t(k))y)$ with $k$ in the compact normalizer and $t$ the phase involution. Every pair is a character vector for the diagonal zero Levi action because $k$ and $t(k)$ induce the same conjugation on that subgroup. For pairs of the inducing character, $k$ belongs to the stabilizer, so the matching condition makes the pair a scalar multiple of $(x,y)$. If $U$ were the entire product, `character_span` from `VoganFineEigenspace` would place $(0,y)$ in that same line. This contradicts nonvanishing of both original vectors.
+
+The proof of `equiv_of_proper_orbit` now identifies $U$ with a graph. The first projection is onto by irreducibility of the first action. Its kernel corresponds to an invariant subspace of the second space. This cannot be the full second space since then surjectivity onto the first would give the whole product. Thus the first projection is bijective. Compose its inverse with the second projection to obtain an intertwiner taking $x$ to $y$. The kernel and range are invariant, so it is bijective by irreducibility. In the application both normalizer actions are irreducible by fineness, including the twisted action since $t$ is onto.
+
+The comparison is an internal consequence of the stabilizer matching and character independence results.

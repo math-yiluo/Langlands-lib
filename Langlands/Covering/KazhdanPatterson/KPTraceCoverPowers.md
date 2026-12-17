@@ -1,0 +1,7 @@
+# Power traces on the covering summands
+
+`KPTraceCoverData.CoverPowers` concerns a family $U_j$ of local factors. On the product of the local covering groups over the infinite places, use the product test $b_j(y)=\prod_i U_{j,i}(y_i)$. The condition asks for inversion invariance of the measure, the scaled power law with positive scale $a$, and `KPTraceSmoothing` for $b_1$. These are hypotheses on the archimedean data for isolating a term in a spectral comparison as in Flicker–Kazhdan (1986), §20.
+
+For Borel Haar measure, `CoverPowers.values` gives one real bound for all genuine discrete summands on finite invariant quotient measures. Each summand has a power sequence $u$ and natural multiplicities satisfying `KPTracePowerValues` at that bound. For every $k$ and every tensor agreeing with $U_{2k+1}$ at infinity, its `ArchBlockValue` on the summand is $a u_k$ in the sense that the defining subspace and operator exist.
+
+The proof gets the bound from the scaled family and the local topology from `tensorTopology`. It chooses a closed irreducible subspace and a finite level using `kpGenuineArchimedeanFactor`. The product of the local covers acts irreducibly there by `kpSecondBlock_irreducible`. Norm preservation and continuity follow from the quotient right action and continuity of `kpSecondBlock`. Applying `KPTraceSmoothing.values` supplies the operators for the entire sequence on this one subspace. A finite product equality then permits arbitrary changes to the finite factors.

@@ -82,6 +82,19 @@ private theorem exists_rational_zero [IsAlgClosed k] [LocallyOfFiniteType C.hom]
   rw [hy]
   exact hz
 
+/-- Wall sections have rational zeros on surjective covers with a field of global
+functions. In particular the source may be a singular proper integral scheme. -/
+theorem wallSection_has_zero_of_isField [IsAlgClosed k] [SmoothOfRelativeDimension 1 X.hom]
+    [IsProper X.hom] [GeometricallyConnected X.hom] (D : LineBundle X.left)
+    (hd : 2 * (Curve.genus X : ℤ) < Curve.degree X D)
+    [LocallyOfFiniteType C.hom] (hΓ : IsField Γ(C.left, ⊤))
+    (f : C ⟶ X) [Surjective f.left] (s : WallSection f D) :
+    ∃ y : Spec (CommRingCat.of k) ⟶ C.left,
+      y ≫ C.hom = 𝟙 _ ∧ (Scheme.Modules.pullback y).map s = 0 := by
+  obtain ⟨t, hb, ht⟩ := exists_partial_frame D hd
+  exact exists_rational_zero (C := C) ((LineBundle.pullback f.left).obj D)
+    (pullback_nontrivial f.left hΓ D t hb ht) s
+
 /-- Every wall section has a rational zero. -/
 theorem wallSection_has_zero [IsAlgClosed k] [SmoothOfRelativeDimension 1 X.hom]
     [IsProper X.hom] [GeometricallyConnected X.hom] (D : LineBundle X.left)
@@ -90,14 +103,12 @@ theorem wallSection_has_zero [IsAlgClosed k] [SmoothOfRelativeDimension 1 X.hom]
     (f : C ⟶ X) [Surjective f.left] (s : WallSection f D) :
     ∃ y : Spec (CommRingCat.of k) ⟶ C.left,
       y ≫ C.hom = 𝟙 _ ∧ (Scheme.Modules.pullback y).map s = 0 := by
-  obtain ⟨t, hb, ht⟩ := exists_partial_frame D hd
   let : C.left.Over (Spec (.of k)) := ⟨C.hom⟩
   have hΓ : IsField Γ(C.left, ⊤) := by
     let e := RingEquiv.ofBijective (Scheme.globalSectionsRingHom k (X := C.left))
       (Curve.constants C).bijective_globalSectionsRingHom
     exact e.symm.toMulEquiv.isField (Field.toIsField k)
-  exact exists_rational_zero (C := C) ((LineBundle.pullback f.left).obj D)
-    (pullback_nontrivial f.left hΓ D t hb ht) s
+  exact wallSection_has_zero_of_isField D hd hΓ f s
 
 /-- Meeting the walls attains the inertia bound and the full stabilizer, and
 monotonicity then gives this pair on the greatest stratum. -/

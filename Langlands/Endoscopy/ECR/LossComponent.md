@@ -1,0 +1,7 @@
+# The order of a single support loss
+
+For the ordinary calculation preceding Lemma C.3.1 in Appendix C of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin (arXiv:2410.13504v3), one has to compare support selection with a Jacquet calculation at a fixed block size. This module derives the restriction on the order of the Bernstein–Zelevinsky derivative from the grading alone.
+
+Write $s(A)$ for the degree of the supercuspidal support of an irreducible $A$ in the free abelian group on cuspidal data. The endomorphism `lossPart` with parameters $c,\rho$ takes the coefficient of $e_\rho$ after twisting by the negative support and shifting by $c$. On an irreducible class $[B]$ it is the identity if $-s(B)+c=e_\rho$ and zero otherwise. The function `degreeRank` sends each basis vector to the rank of its datum. The sum of ranks in a supercuspidal support gives $\operatorname{degreeRank}(s(B))=m$ for $B$ on $\mathrm{GL}_m$, including $m=0$. By induction on the exact Grothendieck group, the entire rank $m$ summand is killed unless $\operatorname{degreeRank}(c)=m+\operatorname{rank}(\rho)$.
+
+For irreducible $A$ on $\mathrm{GL}_n$, the positive twist contributes just $s(A)$. Expanding the total derivative, the order $k$ term lands in rank $n-k$. Thus `supportDeletion_irreducible` identifies the single loss with `lossPart` at $c=s(A)$ applied to `derivativeComponent` of order $\operatorname{rank}(\rho)$. This component is zero when that rank exceeds $n$. No Jacquet projection identity is needed for the order calculation.

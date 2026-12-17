@@ -39,7 +39,12 @@ case contradicts the two properties of $U(t)$.
 
 ## A rational zero for every wall section
 
-`wallSection_has_zero` applies `exists_rational_zero` to $f^*D$. For an
+`wallSection_has_zero_of_isField` applies `exists_rational_zero` to $f^*D$.
+It only requires that the source of the surjection is locally of finite
+type over $k$ with a field of global functions. In particular this works
+for proper integral schemes by `isField_of_universallyClosed`. In the smooth
+curve setting `wallSection_has_zero` supplies the field condition using
+`Curve.constants` as above. For an
 arbitrary wall section $s$, its frame open has nonempty closed complement
 because a global frame would trivialize the bundle. The scheme $C$ is
 locally of finite type over a field and hence Jacobson. The complement

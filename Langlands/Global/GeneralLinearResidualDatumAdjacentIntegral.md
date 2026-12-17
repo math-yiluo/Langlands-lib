@@ -1,0 +1,9 @@
+# The adjacent operator as a two-block integral
+
+Take adjacent blocks $j,j+1$ of a shape $B$ of sizes $r+1,t+1$. Let $D$ be the shape obtained by interchanging them and $\iota$ the embedding of the merged block of $D$, identified by rank transport with $\mathrm{GL}_{r+t+2}$. For a function $v$ on the ambient adelic group and a standard compact element $k$, `adjacentDatumRestriction` is the function $x\mapsto v(\iota(x)k)$.
+
+For continuous $v$ invariant on the left under the adelic source radical, `datumPermutationOperator_adjacent_compact` identifies the value at $k$ of the adjacent permutation operator with the standard two-block integral at the identity. Its input is `adjacentDatumRestriction` and its parameter is $(s_j-s_{j+1})$ times `CuspidalPairEisenstein.lineParameter`.
+
+The derivation specializes `GeneralLinearIntertwiningLevi.intertwiningIntegral_adjacentSwap_eq_blockSwapStandardIntegral`. The parabolic isomorphism transports the family radical inclusion to the block parabolic. The two images are identified by `range_iU_comp_p_blockIndex`. The determinant parameter restricts to `datumBlockParameter`, so `intertwiningIntegral_eq_of_range_eq_of_twist` identifies the integrals. The output height contributes one at a compact element.
+
+For an automorphic input, `HasAdjacentValue.of_blockSwap` reduces the one-variable hypothesis at arbitrary points to `HasPairClearing` for these two-block integrals on all source Levi translates. It uses `datumLeviTranslate_regular` and `HasAdjacentValue.of_compact`. Independently of any continuation estimates, `datumPermutationOperator_adjacent_congr` deduces equality of the entire output functions whenever the two parameter tuples have the same adjacent difference. These identities concern the defined integrals and do not imply convergence for all parameters.
