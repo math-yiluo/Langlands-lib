@@ -1,0 +1,9 @@
+# Marking a fixed point from its integral frame
+
+Fix a regular triple and a virtual datum with reference comparisons to the two local components of the triple. `MarkedFrame.sourceFrames` packages the input at a fixed tuple. It consists of an integral `TupleFrame` over the Witt embedding of the reference crystal and a unit scaling the Weil pairing to the base change of the Harris form. It also requires a binary position with the prescribed Hodge counts after `markingShift` twists of the frame point.
+
+`MarkedFrame.exists_of_sourceFrames` constructs a pair of conjugators and a `MarkedFrame` of a given geometric point in the specified isogeny class from this input. The frame and the counts are hypotheses of this construction.
+
+The proof starts with the polarized rational isogeny witnessing membership in the class. `traitVirtualTwist_frobenius` identifies its source Frobenius with the one attached to the fixed tuple. The translated orbit equation `traitFrobenius_translatedOrbit` then lets `awayConjugatorOfLevel` recover the source level in the reference coordinates.
+
+For the other coordinate, the inverse isogeny intertwines the actions and Frobenius. The rational actions on the original tuple and its presentation over the reduction map agree by `rationalAction_unique`, since they restrict to the same order action. `TupleFrame.conjugator` uses the prescribed polarization scalar and the pairing of the source frame to give an unshifted conjugator. Its integral criterion tests all vectors of the source Dieudonné module against the pulled-back functionals. `markingForward_position` moves this conjugator to the test double coset using the binary position and its counts. `markingBack_forward` recovers the unshifted coordinate in the lattice test. Thus the two local conditions of the marking hold for the very same isogeny.

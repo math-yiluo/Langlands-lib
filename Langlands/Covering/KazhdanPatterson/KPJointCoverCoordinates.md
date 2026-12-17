@@ -1,0 +1,9 @@
+# Product coordinates on the rank-two finite adelic cover
+
+Fix a nonempty finite set $V$ of finite places with tame complement. For `KPTraceCoverData` of rank two and twist zero, `jointCoverCoordinates` gives a proper homomorphism with open image into `kpFiniteAdelicCover`. The inputs are a point of the product of the lifted levels at the other finite places and a tuple in the twisted covers at $V$. The latter carry the topologies from the specified local split data.
+
+`jointCoverMap` uses `kpJointCoordinates` with `traceLocalEquiv` and descends by `traceFiniteMap`. It agrees on a single selected input with `kpFinitePlaceTwistedAdelicEmbedding` and on a single outside input with the local embedding of the lifted level. All infinite entries are identity, so the descent is just the cover map.
+
+`jointCoverMap_range` identifies the image by integrality of the projected entries outside $V$. In the reverse direction the section family of `KPArchAdelicTensors` provides the required entries except for the global coefficient. Inserting that coefficient at one place of $V$ gives the original element because `localEmbedding_inl` identifies the local and global coefficient inclusions. This explains the nonempty hypothesis. The integrality condition defines an open box in the linear restricted product by openness of the integral subgroups. Its preimage is therefore open in the finite cover.
+
+Tychonoff compactness and `isCompact_kpLiftedLevel` give compactness of the outside product. Each free coordinate can be evaluated after descent up to its projection to the local linear group, which is proper by the finite kernel and openness of the projection. Transporting through the local homeomorphisms from `isHomeomorph_twisted` gives the hypotheses of `kpJointOpenProduct.proper_of_coordinates`.
