@@ -1,0 +1,16 @@
+# Pinned and ordinary truncation on the automorphic quotient for GL
+
+`PinnedApplicationStatement` combines the geometric and analytic statements at the standard Iwasawa compact of $G=\mathrm{GL}_n$ over a number field $F$ in `Type`. The universe matches `RestrictionSplitCentre.CanonicalQuotient`. It asserts existence both of relative root reflection data for the diagonal torus and of a pinned involution reversing the ordered blocks. For **every** such reflection datum, the involution acts compatibly on the standard pairs, heights and hatted cones by negative reversal. The remaining conclusions hold both for this action $(b,w)$ on adelic points and parameters and for $(1,1)$, the two identity maps.
+
+Write $A=G(\mathbb A_F)$, $\Gamma$ for its rational subgroup and $Z$ for `RestrictionSplitCentre.canonicalSubgroup`. For a continuous unitary character $\omega$ of $A$ trivial on $\Gamma$ and on the adelic standard unipotent radicals, put
+$$U\varphi(x)=\omega(b(xa))\varphi(b(xa)),\qquad R(t)\varphi(y)=\varphi(yt).$$
+For measurable $\Gamma$-invariant functions bounded on compact sets, `Equivariant` gives
+$$\Lambda^p U\varphi(x)=\omega(b(xa))\Lambda^{wp}(R(b a)\varphi)(b x).$$
+When $a$ belongs to the compact subgroup this is $U\Lambda^{wp}\varphi(x)$, giving commutation when $wp=p$. By `CentreAction`, truncation preserves the central law, while $U$ carries a continuous unitary character $\chi$ of $Z$ to $z\mapsto\omega(b z)\chi(b z)$. The trivial central law identifies scalar functions on the canonical quotient.
+
+Assume $\chi(z)=\omega(bz)\chi(bz)$. For a continuous test $f$ transforming under $Z$ by $\chi^{-1}$ and supported in $ZC$ for some compact $C$, let $K_f$ denote the ordinary rational kernel and $K^{b^{-1}}_{f\circ b}$ the twisted one. `KernelComparison` states that both sums are finite uniformly on compact sets of arguments. Truncate in the first variable with the second variable $y$ fixed. Then
+$$\Lambda^p\big[u\mapsto\omega(b(ua)) K^{b^{-1}}_{f\circ b}(ua,y)\big](x)
+=\omega(b(xa))\Lambda^{wp}\big[t\mapsto K_f(t\,b(a),y)\big](bx).$$
+This includes integrability of the constant terms and pointwise finiteness of the contributing cosets. Setting $y=x$ **after** truncation gives the same unique scalar function on the quotient on both sides. If $\chi$ is trivial on $Z\cap\Gamma$, the character and twist data also yield a `Central.Datum` with chart automorphism $b^{-1}$.
+
+This is a specialization of `PinnedTransportStatement`, `EquivarianceStatement`, `SplitCentreStatement` and `KernelComparisonStatement` using the signed inverse transpose of AGIKMS, §1.4, p. 18 with identity coefficient action. The operator and kernel conventions derive from Arthur, *An introduction to the trace formula*, §13, p. 68, (13.1), Mœglin–Waldspurger, *Stabilisation de la formule des traces tordue*, II, X.5.1, pp. 1203–1205, and Getz–Hahn, *An introduction to automorphic representations*, §18.5, p. 487, (18.33) and the following paragraph. The scalar function is input to regularization as detailed in `KernelComparison`. The result asserts no integrability over the full quotient or spectral trace identity. The discrete term in X.5.1 can include regular contributions from proper Levi subgroups beyond the trace on the discrete spectrum.

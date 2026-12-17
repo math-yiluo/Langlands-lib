@@ -1,0 +1,7 @@
+# The grading scalar on the inducing principal series and its summands
+
+`HasGradingScalar` means that every compact Levi lift $Y$ of the character grading point acts on the entire Levi module by `leviScalar` evaluated at $Y$. The theorems `gradingScalar` and `gradingScalar_piece` establish it on the principal series and on every piece of an inducing principal series decomposition.
+
+For a compact type occurring in the principal series, a nonzero intertwiner and evaluation at the identity provide a nonzero vector transforming by the inducing character on the zero Levi. For a central real compact direction, its one-parameter group lies in that subgroup by the compact Cartan condition of the theta-stable datum. Differentiation of the inducing character gives the scalar on this vector by `leviScalar_eq`. The inner type property of the Levi and irreducibility of the compact type extend the scalar to the whole compact type. This part of the central scalar argument uses only occurrence, so it applies even without any fineness assumption.
+
+A lift of the grading point is $i$ times such a real central direction by `imaginary_of_inclusion` and `lift_central`. Complex linearity now gives `compact_scalar`. If the scalar identity failed on a vector, a projection to an irreducible compact type would detect its nonzero difference. This contradicts `compact_scalar`, since every compact type in a summand also occurs in the full inducing module.

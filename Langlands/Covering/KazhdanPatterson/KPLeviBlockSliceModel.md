@@ -1,0 +1,9 @@
+# A block quotient criterion for proper Levi parameters
+
+For a KP trace cover and a block shape, `powerBlockTuple` includes the product of the covered determinant-power blocks in the product of the full covered blocks. Its companion `powerBlockProduct` takes values in the covered Levi. Each central coefficient has a lift through this pair of maps which acts in just one specified coordinate and maps to that same coefficient in the Levi. Indeed, its projected determinant is one, so the tuple supported at that coordinate belongs to the power blocks. The asserted images follow from the definitions and `powerBlockProduct_mulSingle`.
+
+`HasBlockSliceModel` asks for an invariant Levi subspace and a bounded linear map from it to the product L² space of the covered block automorphic quotients for some finite nonzero invariant measures. The map must intertwine the above pair of actions on the power blocks, and some image must be nonzero with discrete coordinate slices in the sense of `HasDiscreteBlockSlices`.
+
+For a positive number of blocks, an inner-product-preserving action and a complete genuine subspace, `HasBlockSliceModel.globalBlockMap` derives the existence of genuine discrete block summands and a `HasGlobalBlockMap` on them. Centrality of the cocycle coefficient inclusion passes to each block. Together with the separate lifts of the coefficients this verifies the hypotheses of `BlockQuotientMeasure.genuineBlockMap`.
+
+`KPLeviParameter.of_blockSliceModel` combines this with `KPLeviParameter.of_adelicInduction` for at least two blocks. In addition to the arithmetic hypotheses there, including Mezo's first assumption, it requires the local spherical induction condition almost everywhere. The slice model and this local condition are inputs to the criterion. The criterion does not assert their existence.

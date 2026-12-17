@@ -1,0 +1,9 @@
+# Local Picard points and the neutral model quotient
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §§3.8–3.9, especially Lemma 3.9.3, describes the group of components of a local Picard group for a connected model by quotienting the generic points by the integral points of the connected Néron model. The proof of Corollary 8.2.10 uses its kernel. This module constructs the corresponding map of point quotients for a torus over a nonarchimedean local field. The construction works over any valued extension. It makes no assertion about representability or connectedness of a Picard ind-scheme.
+
+Let $M$ be a smooth integral model with geometrically connected fibres and let $D$ specify a bounded model with its relative identity component $D^0$. By `baseChangeUnramified_integralPoints_le_characterValuationKernel`, every integral point of $M$ over the maximal unramified extension belongs to the bounded group for $D$. The smooth homomorphism extension criterion extends the generic identity to the full model. Geometric connectedness factors it through $D^0$, giving `toNeutralModel`. Changing coefficients now gives the inclusion of integral subgroups over any valued extension $L/F$.
+
+`neutralProjection` is the resulting surjection from the point quotient for $M$ to that for $D^0$. It commutes with automorphisms preserving the integer ring. Its kernel consists precisely of the classes represented by integral points of $D^0$. Restricting to $F$-points recovers the integral subgroup of $D^0$ over $F$ by reflection of integrality.
+
+If the chosen automorphism has fixed field $F$ and the Lang equation on the integral points of $M$ over $L$ is soluble, `componentOpen_index` computes the cardinality of the fixed kernel as $[D^0(\mathcal O_F):M(\mathcal O_F)]$. Compactness of the larger group and openness of the smaller give finiteness.

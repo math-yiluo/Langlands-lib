@@ -1,0 +1,9 @@
+# Detecting a block map by coordinate slices
+
+`HasDiscreteBlockSlices` asks that for each coordinate, at almost every full tuple of reference points, varying that coordinate in the chosen L² representative gives almost everywhere a vector of the discrete part for the corresponding block action. This condition is formulated for complex L² spaces with finitely many coordinates.
+
+The separation criterion here is derived from `Langlands.finiteProductL2SliceSeparation` and the definition of `Langlands.Analysis.discretePart`. For a positive number of coordinates and nonzero σ-finite measures, `HasDiscreteBlockSlices.pairing` detects any nonzero function satisfying this condition by a separated product of vectors, each belonging to some irreducible closed subrepresentation. Indeed, in each factor use the set of vectors belonging to one such subrepresentation as tests. Their closed span contains the discrete part by `discretePart_le_of_forall_le`.
+
+Splitting off one coordinate by the measure-preserving equivalence `piFinSuccAbove` and applying Fubini to the almost everywhere hypothesis gives a value of that coordinate for which the condition holds at almost every tuple of the remaining coordinates. Such a value exists since the measure of the factor is nonzero. Updating the split coordinate replaces this value, so the resulting slice is exactly the one used by the separation theorem. If every product pairing vanished, separation would force the original function to vanish.
+
+`HasDiscreteBlockSlices.blockMap` applies this to one nonzero image of an equivariant bounded map into product L². With the unitary action and invariant complete subspace of `HasEquivariantBlockMap.of_l2Pairing`, the detected summands therefore support an equivariant multilinear map nonzero on some tuple. Discreteness of the slices is a hypothesis.

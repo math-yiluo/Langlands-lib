@@ -1,0 +1,9 @@
+# Central characters detected by a block map
+
+`BlockQuotientMeasure` packages a finite nonzero measure on a left coset space invariant under every right translation. `BlockQuotientMeasure.translate` is the isometry on the product L² space induced by a tuple of these translations, using `blockL2Transport`. These definitions separate the measure data in `GenuineBlockSummand` from the choice of an irreducible subspace.
+
+The key point in `HasEquivariantBlockMap.scalar` is that a central element acting in one coordinate has a prescribed scalar on its detected irreducible summand if the corresponding group element acts by that scalar on the target subspace. Here the action on the chosen factor preserves norms. To see this, fix the other coordinates at a tuple where the multilinear map is nonzero. This gives a bounded linear map $L$ on the chosen factor. On the irreducible subspace $V$ the identity $L(\pi(a)y)=cL(y)$ follows by equivariance.
+
+Intersect $V$ with all the kernels of $L\pi(g)$. The intersection is closed by continuity, invariant by the group law, and proper by nonvanishing of $L$ on $V$. Thus it is zero. For $y\in V$, centrality puts $\pi(a)y-cy$ in every one of these kernels, proving the scalar identity.
+
+`BlockQuotientMeasure.genuineBlockMap` applies `HasDiscreteBlockSlices.blockMap` for a positive number of factors. It assumes a nonzero image with discrete slices under an equivariant bounded map out of a complete invariant subspace, with the common group acting unitarily there and on the ambient target space. For each factor and coefficient element it assumes a common group element realizing that coefficient in the factor alone and acting by the prescribed scalar on the target subspace. Applying the scalar identity to every such coefficient yields genuine irreducible summands on the original quotient measures and a block map for those summands.

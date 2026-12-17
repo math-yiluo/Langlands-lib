@@ -1,0 +1,7 @@
+# Compact tests for integrals of translated coefficients
+
+`HasCoefficientTests S f` requires that for every compact open finite level $J$ and representative weight $w$ on the standard infinite compact $K$, the joint average of $f$ lies in `projectedCoefficientSpan J S w`. This condition comes from testing a coordinate of an intertwining integral. Each translate in `translatedCoefficientSpan` satisfies it, and it is preserved by scalar multiplication.
+
+`HasCoefficientTests.integral` treats a family $u_x$ in the translated span over an $s$-finite measure space. Assume $S$ is trivial on the split centre and the functions $(l,k,x)\mapsto u_x(g l k)w(k)$ are product integrable for each $J,w,g$. Then the pointwise integral satisfies the compact tests. Indeed, Fubini's theorem expresses its joint average as the pointwise integral of the joint averages. By `finiteDimensional_projectedCoefficientSpan`, all these belong to one finite-dimensional subspace. `Langlands.Archimedean.InductionStages.integral_mem` now places their integral in the same subspace.
+
+`levelCompactAverage_eq_self` supplies the link to the original function. If a continuous function is right invariant under $J$ and its infinite compact average with $w$ reproduces it, the joint average also reproduces it, by Fubini and the probability normalization. Under these hypotheses the compact test puts the function itself in the tested span.
