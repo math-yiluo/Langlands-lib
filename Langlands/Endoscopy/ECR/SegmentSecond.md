@@ -1,0 +1,9 @@
+# The second derivative of a segment quotient vanishes
+
+This is a single-segment case of the vanishing mechanism in Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3, Appendix C.2–C.3, before Lemma C.3.1. Let $d>0$, fix an irreducible supercuspidal test $\tau$ of degree $d$, and start in degree $4d+m$, so two symmetric derivatives are defined. The same test is used twice.
+
+`SegmentModel.ordinary_twice` proves zero for the composite on the Grothendieck class of any segment quotient. `SegmentModel.twisted_twice` proves zero for the two successive linear derivatives of its twisted character for any extension to the pinned involution. The output measure of the first derivative is the input Haar measure for the second. The two auxiliary Levi measures are arbitrary Haar measures. `segmentSpan_le_ker` extends the twisted result to the complex span `segmentSpan` of these characters.
+
+If the original endpoints fail to match, the first derivative vanishes. Otherwise the intermediate degree $2d+m$ is positive, so the interior is a nonempty segment whose first member is the second member of the original segment. A second match would make the same conjugate dual realize both the first and second original members. `CuspidalRealization.datum_eq` compares the actual representatives after identifying their ranks and uses an equivalence to equate their isomorphism classes. Injectivity of the integral members of a cuspidal segment rules out the resulting equality. The ordinary and twisted interior formulas now reduce the second operation to the vanishing case. For the twisted computation the first output is the character of an actual extension, so the irreducible formula applies again without a sign choice.
+
+The span assertion uses linearity. It gives no vanishing assertion for a general parabolic product of segments.

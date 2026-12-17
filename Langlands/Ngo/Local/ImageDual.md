@@ -19,8 +19,9 @@ condition on $\kappa:M\to K^\times$ characterizes the existence of a
 character of $N$ restricting along $f$ to $\kappa$. The latter extension
 need not be unique.
 
-This is the general duality calculation behind the image in Ngô,
-*Le lemme fondamental pour les algèbres de Lie*, §3.9, p. 53, following
-Lemma 3.9.6. There $f$ is the map on inertia coinvariants arising from a
-connected-centre extension. The factorization and character criteria use
-only the underlying homomorphism of abelian groups.
+This is the general duality calculation used by Ngô in
+*Le lemme fondamental pour les algèbres de Lie*, §3.9. After Corollary 3.9.6
+on p. 52, Ngô describes the image of the map on inertia coinvariants arising
+from a connected-centre extension and computes the dual image on p. 53.
+Here $f$ denotes that map on coinvariants. The factorization and character
+criteria use only the underlying homomorphism of abelian groups.

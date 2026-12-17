@@ -1,0 +1,7 @@
+# The largest subspace satisfying the grading bound
+
+`VoganLieResolution.gradingSubspace j τ` is the sum of all invariant subspaces of the representation $τ$ of $Q$ that satisfy `HasGradingBound` for $j : Q → L$. This internal construction allows one to use a bound obtained on just one invariant subspace in a setting where disconnected group components may move that subspace.
+
+In a locally finite representation the sum itself satisfies the bound. For a tested direction $x$ and a scalar $z$ whose real part is too large, put $T = τ(x)-zI$. In each summand, every vector belongs to a finite dimensional invariant piece obtained by intersecting with a local finite dimensional subrepresentation. The bound makes $T$ injective on that piece, hence surjective onto it. The property of belonging to a finite dimensional subspace mapped onto itself by $T$ passes to sums by taking sums of the subspaces. On each such subspace $T$ is again injective, ruling out any nonzero eigenvector for $z$ in the sum.
+
+`gradingSubspace_map` takes compatible automorphisms of $Q$, $L$ and the representation space. The image of the sum is invariant. Pulling back the tested direction and the two adjoint eigenbases preserves the real eigenvalue lists, and the derived algebra is preserved under the inverse automorphism. Pulling back the eigenvector therefore proves the bound on the image. Maximality gives the required inclusion.
