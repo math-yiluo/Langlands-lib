@@ -1,0 +1,10 @@
+# Finite tensor pullback
+
+`kpJointTensorPullback` records the two pointwise conditions on the test in `kpJointOpenProduct.test_product`. Its nonzero values lie in the image of the coordinate map. In those coordinates it is the product of the selected local tests, independent of the outside coordinate.
+
+Let $V$ be a finite set of finite places of a number field, with every finite place away from $V$ tame for $n$. The following are internal consequences of the coordinate formulas and the definitions of the finite adelic tensors.
+
+* `kpJointTensorPullback.linear` applies to `finiteLinearTensor` with the extension `kpJointFiniteLinear`. At an arbitrary matrix the local values are eventually one, by the restricted product condition. Failure of integrality at any outside place thus forces the finite product to vanish. The range criterion from `kpJointLinearMap_range` gives the support assertion. After substitution in the coordinate map the outside indicators are all one, so the product reduces to $V$.
+* `kpJointTensorPullback.cover` applies to `finiteCoverTensor` with `kpJointFiniteCover` and the inverse coefficient character, for the rank-two data with twist parameter zero. Here $V$ is nonempty and the extended finite factors transform by the inverse character under local coefficient multiplication. Give the family auxiliary tail units at infinity to obtain genuine local factors. On the canonical section of any finite adelic element the values are eventually one. A failure of outside integrality kills a section factor, so `jointCoverMap_range` gives the support assertion. For the pullback, `finiteCoverExtension_eval` realizes the coefficient times the section product as the restricted tensor. Evaluation on `coverMap` then gives a product on the family of actual lifts. All infinite identity factors and all lifted outside levels contribute one. The selected coordinate changes cancel the ones in `kpJointFiniteCover`, leaving the original tests.
+
+Neither pointwise formula requires continuity of the selected tests.

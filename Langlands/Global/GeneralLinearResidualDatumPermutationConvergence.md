@@ -1,0 +1,9 @@
+# Convergence and automorphic output under block permutations
+
+`datumPermutationConverges F B w φ s` means that at every adelic point the integral defining the operator with block permutation $w$ and parameter $s$ is absolutely convergent. The measure and the integrand are those of `StandardParabolicFamily.IntertwiningConverges` with the canonical block permutation representative.
+
+For an automorphic vector $\varphi$ for the parabolic of $B$, `exists_datumPermutationConverges` gives a bound $A$ such that if $\Re(s_i-s_j)>A$ on all inversions $(i,j)$ of $w$, the integral converges and the output lies in `datumAutomorphicSpace` for $B.\mathrm{permute}(w^{-1})$. This follows from `exists_invertedGap` and the expansion of `exists_intertwiningTubeExpansion` on the entire inverted-root tube. At each parameter the expansion is a finite linear combination of automorphic vectors.
+
+`exists_datumAdjacent_sum_mul` applies this result to a finite list of automorphic vectors and an adjacent swap. Taking a common upper bound on the finitely many thresholds requires only a gap at the adjacent pair. Absolute convergence then permits `IsIwasawaCompact.intertwiningOperator_sum_mul` for arbitrary coefficients and every output point.
+
+`DatumGramContour.mem_datumAutomorphicSpace` extracts automorphy from the square-integrable induced form associated to a cuspidal datum section with trivial split-centre characters. `DatumGramContour.exists_permutationSpan_le` shows that for an automorphic input there is a threshold beyond which the entire span `permutationSpan` is automorphic for the permuted parabolic. Indeed the real parts of the singleton parameter are the centre coordinates, so the convergence result applies to each generator. These are internal consequences of the integral expansion and the definitions of the block parameters.

@@ -1,0 +1,7 @@
+# Uniform bounds and multiplicities for normalized archimedean powers
+
+This is a consequence of the scaled convolution law in `KPArchLevelOperator` and the trace expansion in `KPTracePowerValues`. It supplies the archimedean power traces used to isolate a coefficient in a comparison of the kind in Flicker–Kazhdan (1986), §20.
+
+Let $X_j$ denote the integrated action of $F_j$ for a scaled power family with positive scale $a$ in a measurable isometric representation on a complex Hilbert space. The definition `powerBound` is $|a^{-1}|\int |F_1|\,d\mu$. The integral triangle inequality applied to each vector bounds the operator norm of $T=a^{-1} X_1$ by this number. The bound thus works simultaneously in all such representations. `KPTracePowerValues.mono` allows enlargement to a common bound for different families.
+
+Suppose Haar measure is inversion invariant and $X_1$ is trace class. The operator $T$ is symmetric and trace class. By `levelOperator_moment` with both auxiliary operators equal to the identity, $X_{2k+1}=a T^{k+1}$. Hence `exists_powerValues` gives a sequence $u_k=\operatorname{tr}(T^{k+1})$ and natural multiplicities satisfying `KPTracePowerValues` at this bound. Each odd-indexed operator is trace class and its trace is $a u_k$. If $X_1\ne0$, then $u_1\ne0$ by `operatorTrace_star_mul_self_pow_ne_zero` applied with exponent one to $T^*T=T^2$. Finally, symmetry and $X_0^2=a X_1$ give $X_1\ne0$ whenever $X_0\ne0$.

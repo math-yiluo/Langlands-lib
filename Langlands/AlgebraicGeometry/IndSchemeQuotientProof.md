@@ -1,0 +1,7 @@
+# Proof of the quotient property on geometric points
+
+`geometricQuotient` proves `GeometricQuotientStatement`. The key observation is `SmoothLift.liftInOpen`. Given a morphism locally of finite type and a $K$-point of the target in the image of an open $V$, its fibre has a nonempty open lying over $V$. Since the fibre is Jacobson, this open contains a closed point. Algebraic closedness makes that point rational. Applied to the smooth cover of the base test $\operatorname{Spec} K$, this gives a section of the cover, so naturality gives surjectivity of $\alpha_K$.
+
+Let $U\subseteq G(K)$ have open preimage. At a point of a stage of $G$, choose an affine neighbourhood and apply smooth local lifting to its universal section. The resulting smooth chart $j:\operatorname{Spec} B\to G_n$ carries a lift to $F(B)$. Exhaustiveness puts this lift in some stage $F_m$, giving a morphism $l:\operatorname{Spec} B\to F_m$. On $F_m(K)$ the preimage of $U$ is cut out by an open $W$ of the scheme $F_m$. Naturality identifies membership in $l^{-1}(W)$ on rational points with membership in $U$ after mapping through $j$.
+
+The image $j(l^{-1}(W))$ is open because $j$ is smooth. The rational lifting observation applied first to the entire chart and then to $l^{-1}(W)$ shows that this image supplies the required open neighbourhood in the stage. The final topology gives openness in $G(K)$. The converse follows from `geometricContinuity`.

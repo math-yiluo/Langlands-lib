@@ -1,0 +1,13 @@
+# Dilation of the characteristic map and the Kostant slice
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, Publ. Math. IHÉS 111 (2010), pp. 9–10, describes the action induced by scalar multiplication on the characteristic base and its homogeneous coordinates from the Kostant section (1.2.2). This module proves the dilation identities on arbitrary affine tests for the characteristic map and coordinates of `Langlands.Ngo.KostantCoordinates`.
+
+## Dilation of invariant functions
+
+`IsCharacteristicMap.dilate` compares the two orders of applying the characteristic map and dilation. Pair their difference with a function on the toral quotient. This gives a scalar depending naturally on a unit and a Lie vector. It is invariant under the adjoint action because the characteristic map is invariant and each adjoint operator is linear. On toral tangents it vanishes by `IsCharacteristicMap.toral_eq` and equivariance of the toral cover. Here multiplication of a tangent by a scalar multiplies every character differential by that scalar, as seen by scaling the dual-number parameter.
+
+To test vanishing, use the universal unit over the Laurent polynomial ring with coefficients in the Lie function algebra, and the Lie point corresponding to the inclusion of the coefficients. Every pair of a unit and a Lie vector is a specialization. Applying a Lie evaluation to the coefficients gives the Laurent polynomial for that vector after extension to Laurent polynomials. Naturality of the adjoint action therefore makes each coefficient an adjoint invariant. The universal toral point is a toral tangent by `toralTangent`. Evaluating on it kills every coefficient, so their images under the given Chevalley restriction isomorphism are zero. This proves the identity over finite fields as well as infinite fields.
+
+## Weight shift
+
+Write $d$ for the positive integer `p.positiveScale`. In the injective extension `UnitPowerExtension.Ring` adjoining an invertible $s$ with $s^d=t$, conjugation by the value of `p.positiveGm` at $s$ acts on degree $n$ as $t^n$ by `principalGrade_eq_weightSpace_positiveGm`. The lowering vector belongs to degree $-1$ by the defining choice of `principalMinus`, including its fallback value zero. Thus conjugating the scalar multiple of `kostantVector` restores the lowering term and acts on each coefficient in degree $j$ by $t^{j+1}$. Adjoint invariance and the first dilation identity give `kostantPoint_dilate` over the extension. Naturality of the action and of `kostantPoint` identifies the two sides with the pullbacks of the required points. Injectivity on coefficients reflects equality of their algebra maps over the original test algebra.
