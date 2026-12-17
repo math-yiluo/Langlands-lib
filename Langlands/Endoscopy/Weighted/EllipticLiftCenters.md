@@ -1,0 +1,10 @@
+# Ellipticity of lifts and fixed centres
+
+`EllipticLiftCentersStatement` isolates the consequences of the Levi ellipticity assumption used by J.-L. Waldspurger, *À propos du lemme fondamental pondéré tordu*, §6.3, pp. 161–162, 165–166 and 168 (`waldspurger-2009-twisted-weighted-fl`, SHA-256 `dd496bd6ad951eae5585496abe3d46ecff353f4ba1888c4400ac5ad39cc9a647`).
+
+`B.FullRankIn A` requires inclusion of the placed dual groups, equality of their tori in the common coordinates and agreement of their actions on the centre of $A$. Then the fixed centre of $A$ lies in that of $B$. This uses the restriction of centrality from `InducedCenterIntersectionsStatement`.
+
+For the family of lifts, `StandardLevis` asks for standard Levi descriptions of both pairs of translation groups and induced fixed centres as in `IsLeviCenterPair`. The starting Levi datum is elliptic by `EndoscopicLifts.levi_elliptic`.
+
+* In the twisted case of `PlacedInduction.Twisted`, let $F_M,F_G$ denote the centres fixed by both the twist and the pinned action. The real directions and the neutral component of $F_M$ coincide with those of $Z(\widehat{M'})^\Gamma$. This neutral component has finite index in $Z(\widehat{M'})^\Gamma$. The real directions of $F_G$ lie in those of the fixed induced centre, with equality precisely for elliptic lifts. The index defining ellipticity still uses the full centre of $\widehat G$. The intersection identities on p. 168 explain why one can replace it by $F_G$ for this test.
+* `PlacedInduction.Ordinary` uses the identity twist, full endoscopic tori and agreement of the actions on the original centres. Its two comparison groups are already Galois fixed. Each lies in the corresponding endoscopic fixed centre. The fixed endoscopic Levi centre is the product of the induced fixed centre and the original fixed Levi centre. Indeed Levi ellipticity identifies the neutral components of the two Levi centres and the standard Levi product accounts for all remaining components. This is the barred product used on p. 165.
