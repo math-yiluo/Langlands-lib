@@ -1,0 +1,7 @@
+# Comparison by rational endpoints
+
+`Langlands.Ngo.Counting.rationalComparison` proves `RationalComparisonStatement` for two presentations of a rational orbit problem. The conventions are those of Ngô, [*Le lemme fondamental pour les algèbres de Lie*](https://doi.org/10.1007/s10240-010-0026-7), Publ. Math. IHÉS 111 (2010), §1.5.1, p. 14 and the proof of Proposition 8.2.5, pp. 144–145.
+
+Map each chosen rational endpoint across `f` and lift it to a transporter using the orbit membership hypothesis. Since `θ` fixes `y` and intertwines the actions, `θ (a • y) = a • y` is equivalent to `a⁻¹ σ(a)` stabilizing `y`. Thus `j c = (g c)⁻¹ σ(g c)` belongs to the stabilizer. In the notation of p. 145 the solution of `j c · σ(b) = b` is then `b = (g c)⁻¹`, so the endpoint `b⁻¹ • y` is exactly `g c • y`.
+
+Conversely, pull a fixed endpoint back across `f`. Its preimage is a rational point of the original orbit. The chosen representative of its class differs from that point by a rational group element, by exactness of the orbit quotient. Apply `E` to the group element and use the action comparison. For uniqueness of the class, lift any competing group element by surjectivity of `E` and use the reverse action comparison. The resulting orbit relation gives equality of the two classes. This argument compares only the rational actions and orbit membership. It needs no map between the two geometric groups.

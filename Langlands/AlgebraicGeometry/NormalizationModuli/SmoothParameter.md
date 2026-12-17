@@ -1,0 +1,9 @@
+# The open parameter for smooth bounded families
+
+For a proper flat scheme $X$ over a locally Noetherian scheme $S$ and an ideal $J$ on $X$, `exists_smoothParameter` assumes that $J$ and $J^2$ define finite relative effective Cartier divisors locally of finite presentation. It constructs a `SmoothParameter X J`. The parameter is separated, quasi-compact and locally of finite presentation over $S$. For an arbitrary $T$ over $S$, it classifies the ideals $I$ on $X_T$ containing $J_T$ with $I^2\subseteq J_T I$, flat and locally finitely presented closed subscheme over $T$, and smooth blowup over $T$.
+
+The argument combines the finite flat subscheme parameter from `GlobalParameter`, its transfer along the divisor immersion and the closed condition from `NumeratorParameter`. The universal blowup of the resulting numerator ideal is finite over the ambient family by finite generation on locally Noetherian schemes. It is thus proper and locally of finite presentation over the parameter, and flat there by the bounded map calculation in `FlatFamily`.
+
+For any proper flat morphism locally of finite presentation, `smoothBaseOpen` removes the closed image of the complement of the smooth locus. Smooth loci for such morphisms commute with arbitrary base change. The range description of a pullback projection then gives `smoothBaseOpen_iff`, which tests smoothness after base change by containment of the base map's range in this open.
+
+Here `NumeratorParameter.blowup_pullback` identifies each blowup of a pulled-back numerator ideal with the pulled-back blowup by uniqueness for bounded maps. This proves that the open just constructed classifies the specified ideals with smooth blowup. Restriction preserves quasi-compactness because the ambient parameter is locally Noetherian. Finally `IsBoundedMap.smooth_blowup` transports smoothness from any bounded realization of a numerator ideal to its blowup using their unique isomorphism.

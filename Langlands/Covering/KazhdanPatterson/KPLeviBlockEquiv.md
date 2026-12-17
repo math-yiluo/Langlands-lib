@@ -1,0 +1,7 @@
+# Identifying the adelic power subgroup of a covered block
+
+For KP trace cover data, `idelePower` is the subgroup of the adelic extension on which the determinant of the projection is an $n$th power in the idele group. Given a positive ambient rank, an ordered block shape and KP trace cover data in each block rank with the same degree, primitive root hypothesis and twist, `idelePowerBlockEquiv` gives a group isomorphism from this subgroup in a chosen block rank to `coveredBlockPowerSubgroup` inside the ambient covered Levi. It intertwines the linear projections, identifies the central coefficient embeddings and carries the lift of each rational matrix of power determinant to the restricted rational lift.
+
+The proof expresses the inclusion of `KPLeviAdelicBlock` in the coordinates of `GenuineBlockCovers`. An idelic power gives a power at each place by evaluation. The adelic projection identity follows by evaluating the matrix entries at every place, using the compatibility of single-block embeddings with change of rings. This gives a homomorphism into the covered block that restricts to the two subgroups in question.
+
+Injectivity is inherited from `adelicBlockInclusion`. To prove surjectivity, first lift the target's projected block matrix to the lower-rank cover. Its determinant already has the required property. The target differs from the image of this lift by a central coefficient, which can be corrected in the source since the inclusion fixes such coefficients. Finally, `adelicBlockInclusion_rationalPowerLift` identifies the rational lifts.
