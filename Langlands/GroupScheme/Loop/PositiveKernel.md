@@ -24,5 +24,7 @@ Smoothness of $\pi$ gives lifts of tangent vectors to the jet group.
 Lifting these points over the dual numbers to positive loops gives the
 remaining hypothesis of `Differential.lieColength_eq`. Hence the length
 of the cokernel of the integral Lie map equals the dimension of the Lie
-algebra of $Q$. Smoothness of $Q$ identifies the latter dimension with
-its topological Krull dimension.
+algebra of $Q$. This calculation works over any field $K$ and gives
+`Jets.exists_positiveQuotient_rank`. Over an algebraically closed field
+`Jets.exists_positiveQuotient` uses smoothness of $Q$ to identify the
+latter dimension with its topological Krull dimension.

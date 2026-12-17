@@ -1,0 +1,7 @@
+# Choosing adelic KP cover data in the block ranks
+
+`KPTraceCoverData.exists_with_character` constructs adelic cover data in every rank with a prescribed faithful character of the global roots of unity. At each place the KP pairing satisfies the Steinberg relation by the swap and Steinberg laws for `placeSteinbergSymbol`. The completion is infinite, so `exists_kpKernelCharacter_allRanks` gives centrality of the Steinberg kernel and a character taking each torus defect to the inverse pairing. This covers the symplectic kernel in rank one as well.
+
+Choose a finite place, obtain local splitting data by `exists_integral_localSplitData`, and use `kpNumberFieldCoverTopology` to obtain the family of splittings and topologies. The rational torus condition follows from `typeATorusQuotientProjection_injective`. The given faithful character completes the data.
+
+`KPTraceCoverData.inRank` chooses data with the same degree, primitive root hypothesis, twist and coefficient character as a given ambient cover. No local kernel character is prescribed in advance. Applying this choice separately to each block in `KPLeviParameter.of_globalBlockMap` gives `KPLeviParameter.of_adelicInduction`. The latter requires a global map of the discrete covered block spaces and local spherical induction almost everywhere, together with more than one positive block, the completion identifications, compactness of the additive adèle quotient and Mezo's Assumption 1. It yields the proper Levi parameter without supplementary choices of lower-rank covers in its hypotheses.

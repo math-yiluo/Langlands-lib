@@ -1,0 +1,9 @@
+# Block maps from pairings with separated functions
+
+This is a Hilbert space construction for `HasEquivariantBlockMap` from `KPLeviLocalTensor`. It uses `l2SeparatedProduct` and its almost everywhere formula in `Langlands.Analysis.FiniteProductL2SliceSeparation`.
+
+Take a finite family of σ-finite measure spaces. For measure-preserving maps of these spaces to themselves, `blockL2Transport` pulls back complex L² classes by the product map. The product map preserves the product measure by `measurePreserving_pi`. `blockL2Transport_product` identifies this isometry on separated products. Each coordinate projection preserves null sets under inverse image, so the finitely many almost everywhere pullback identities apply simultaneously.
+
+In `HasEquivariantBlockMap.of_l2Pairing`, a common group acts on the individual L² spaces by these pullbacks and through a representation on another inner product space. Suppose this last action preserves inner products. Let $Z$ be a complete subspace invariant under the whole target representation, and let $J$ be a continuous linear map from $Z$ to the product L² space, equivariant for the common group. Assume some $Jz$ pairs nontrivially with a separated product whose factors belong to the specified block spaces.
+
+Apply the adjoint of $J$ to the continuous multilinear separated product and include the result into the ambient space of $Z$. The given pairing proves nonvanishing. To check intertwining for an element acting by $g$ on the target, write an arbitrary test vector of $Z$ as $g w$ using invariance under $g^{-1}$. Move the adjoint across the inner product, apply equivariance of $J$, and cancel the product isometry. Moving the adjoint back and using unitarity gives the desired identity. The construction imposes no surjectivity requirement on $J$.

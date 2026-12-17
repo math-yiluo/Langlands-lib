@@ -94,13 +94,13 @@ private theorem tangent_lift (hn : 0 < n) (p : QuotientMap (hom n f) Q) (y : lie
   rw [hx]
   exact congrArg Subtype.val hz
 
-/-- A finite jet quotient gives the positive loop quotient, with dimension
-computed by differentiating over the dual numbers. -/
-theorem exists_positiveQuotient [IsAlgClosed K] [IsCommMonObj H.X] (f : G ⟶ H)
+/-- Over any coefficient field the Lie rank of the smooth jet quotient
+is the colength of the integral Lie map. -/
+theorem exists_positiveQuotient_rank [IsCommMonObj H.X] (f : G ⟶ H)
     (hf : IsIso ((baseChange (Spec.algebraMap (PowerSeries K) (LaurentSeries K))).map f)) :
-    ∃ Q : GroupScheme (Spec κ), IsCommMonObj Q.X ∧ IsAffineHom Q.X.hom ∧
+    ∃ (Q : GroupScheme (Spec κ)) (_ : IsCommMonObj Q.X) (_ : IsAffineHom Q.X.hom),
       Smooth Q.X.hom ∧ Nonempty (PositiveQuotient f Q) ∧
-      topologicalKrullDim Q.X.left = (↑(lieColength f) : WithBot ℕ∞) := by
+      lieColength f = (Module.finrank K (Additive (lieKernel Q K)) : ℕ∞) := by
   obtain ⟨d, hd⟩ := deepLifting f hf
   have hn : 0 < 1 + d := by omega
   obtain ⟨Q, hQ, hs, hc, ⟨p⟩⟩ := exists_quotient (hom (1 + d) f)
@@ -108,8 +108,18 @@ theorem exists_positiveQuotient [IsAlgClosed K] [IsCommMonObj H.X] (f : G ⟶ H)
     obtain ⟨x, hx, _⟩ := hd 1 A y hy
     exact ⟨x, hx⟩
   refine ⟨Q, hc, hQ, hs, ⟨P⟩, ?_⟩
-  rw [Lie.topologicalKrullDim_eq_finrank_kernel,
-    Differential.lieColength_eq P.q f (P.ker_iff hf _) (tangent_lift hn p)]
+  exact Differential.lieColength_eq P.q f (P.ker_iff hf _) (tangent_lift hn p)
+
+/-- A finite jet quotient gives the positive loop quotient, with dimension
+computed by differentiating over the dual numbers. -/
+theorem exists_positiveQuotient [IsAlgClosed K] [IsCommMonObj H.X] (f : G ⟶ H)
+    (hf : IsIso ((baseChange (Spec.algebraMap (PowerSeries K) (LaurentSeries K))).map f)) :
+    ∃ Q : GroupScheme (Spec κ), IsCommMonObj Q.X ∧ IsAffineHom Q.X.hom ∧
+      Smooth Q.X.hom ∧ Nonempty (PositiveQuotient f Q) ∧
+      topologicalKrullDim Q.X.left = (↑(lieColength f) : WithBot ℕ∞) := by
+  obtain ⟨Q, hc, hQ, hs, hP, hr⟩ := exists_positiveQuotient_rank f hf
+  refine ⟨Q, hc, hQ, hs, hP, ?_⟩
+  rw [Lie.topologicalKrullDim_eq_finrank_kernel, hr]
   simp
 
 end Langlands.GroupScheme.Loop.Jets

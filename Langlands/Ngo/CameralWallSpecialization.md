@@ -1,0 +1,11 @@
+# Regularity over the local ring of a root hyperplane
+
+The comparison in Ngô, *Le lemme fondamental pour les algèbres de Lie*, Proposition 2.4.7, pp. 36–37, involves the behaviour along the discriminant in codimension one. This module gives a local criterion for a translated toral point to land in the regular open of the Lie scheme. The criterion is derived using the linear equations of the root hyperplanes.
+
+For a split pinning $p$ of $G$ over $k$, a toral tangent $\xi$ over a $k$-algebra $A$, and a fixed Lie element $E$ over $k$, `Cameral.Wall.wallPoint` is the Lie scheme point of the sum of the image of $\xi$ in the ambient Lie algebra and the scalar extension of $E$. The lemma `wallPoint_map` proves that these points commute with change of coefficients. The proof combines naturality of the torus inclusion on Lie kernels, `Kostant.map_extend` and `Lie.vectorPoints_naturality`.
+
+Write $S$ for the toral coordinate ring and $r_i$ for the linear form of a root $\alpha_i$. Under `GoodCharacteristic`, `toral_primes` specializes `toralRootPrime` to the pinning by identifying both lattices with finite free abelian groups using a splitting of the torus. It gives primality of $r_i$ and the criterion that $r_i$ divides $r_j$ precisely when the indices coincide or the roots are opposite.
+
+`range_regular_atPrime` takes a fieldwise hypothesis for a fixed $E$, $i$ and action $b$. Over any field extension of $k$, whenever the toral point vanishes on $r_i$ and is nonzero on $r_j$ for every root outside $\{\alpha_i,-\alpha_i\}$, the translated point must land in `lieRegular p b`. The conclusion is that the translated tautological toral point over any presentation $L$ of $S_{(r_i)}$ has its whole range in that open.
+
+Indeed, the kernel of the map from $S$ to the residue field of $L$ is $(r_i)$. The divisibility criterion gives exactly the required vanishing and nonvanishing there. The natural equivalence `toralTangent` identifies the reduced tangent with the resulting coordinate point. Apply the field hypothesis and `wallPoint_map` for the residue map to obtain regularity at the closed point of $\operatorname{Spec}L$. Every point specializes to this closed point, so the inverse image of the regular open contains every point.

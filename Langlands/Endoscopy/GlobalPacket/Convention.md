@@ -1,0 +1,16 @@
+# Artin and Deligne conventions in the selection test
+
+AGIKMS Appendix F, Conjecture F.8.3(1) and Proposition F.8.4(1) on p. 216, distinguish two ways of comparing local labels. The proof on p. 218 uses inversion, and p. 220 gives the global product and root-number arguments. We implement the consequence for [character selection](Selection.md), conditional on the local comparisons and GL inputs. The equality of stable distributions and a comparison of discrete spectra are outside this calculation.
+
+## Which data correspond
+
+* For a fixed parameter $\psi$, use the Deligne label at $(\pi^\vee,x,\mathfrak w)$ and the Artin label at $(\pi,x^{-1},\mathfrak w^{-1})$. Thus the occurrences are paired by contragredience, and the Whittaker datum on the Artin side is **inverted**. `same_parameter` takes this local equality on the whole component group and uses the same global epsilon data on both sides.
+* For the same representation, compare the Deligne label at $\psi$ with the Artin label at $\psi^\vee$ using the Chevalley correspondence on components and the same Whittaker datum. In the sign model this matches each block to its dual. `DualBlock` asks for the same GL rank, the same Arthur length and contragredient cuspidal classes. The `Matching` index equivalence permits a permutation. The local comparison for these paired occurrences must be supplied. This is the comparison appearing in F.8.3(1), which requires the local duality identification in addition to the definition by inversion.
+
+For either matching `LocalComparison` compares values at the images of corresponding global sign vectors. It permits a further change of datum by scalars of finite multiplicative support and product one for each vector. `of_exact` takes all scalars equal to one. The minus sign on the second local component represents inversion. It is harmless for these elementary abelian groups, as the proof of `local_product` shows. No particular realization of irreducible labels or construction of local duality is assumed by the finite argument. For an application one must identify the occurrences with the indicated representations and establish the local identities for their packet normalizations.
+
+## Preservation of selection
+
+`size` checks rank times length and length separately, so the sign permutation `vector` preserves determinants. `local_product` uses the product formula for the correction factors and the [restricted product](Restricted.md). On the other side of the test, [the epsilon comparison](Epsilon.md) uses $r_{ij}r'_{f(i)f(j)}=1$ for every pair of different blocks. For the identity matching with unchanged inputs this is square one. For the dual matching this is the central functional equation for simultaneous duals. The same additive character is used for the two pair factors, with any global correction for its inversion included in that equation. The inverse Whittaker datum in the local packet identity is a separate issue.
+
+`test` now identifies the individual equations. `selected` uses bijectivity on all vectors. `selectedSp` uses bijectivity on determinant kernels, and `selectedEven` uses the same kernel test after central descent. These are equivalences for given restricted tuples, without any assumption that representation labels distinguish occurrences.
