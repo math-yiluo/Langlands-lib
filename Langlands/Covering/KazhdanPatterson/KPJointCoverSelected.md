@@ -1,0 +1,7 @@
+# Selected covering tests as a global convolution
+
+`KPTraceCoverData.jointCoverDiscrete` composes an operator on the full quotient with the orthogonal projection $P$ to genuine discrete vectors on its input. For the selected finite cover coordinates, `jointCoverNormalization` is the nonzero ratio of `jointCoverMass` to `jointCoverScale`. The denominator includes the degree normalization for the split central integral.
+
+`jointCoverOperator_selected` identifies the selected local test product following genuine outside compression of the archimedean transfer with this ratio times `jointCoverDiscrete` of `jointCoverOperator`. The theorem assumes finite matching data for the selected tests extended by units, integrability of the joint transfer, and continuity and compact support of the full test. It holds before taking traces.
+
+Indeed, `kpCommute_archimedean_finite` gives commutation of the archimedean kernel $B$ with finite translations by integration. The invariant genuine discrete subspace has projection commuting with all translations by `starProjection_map_comm`. Integrating again yields $P B P=B P$. Use `jointCoverProduct_finite` for the local product, with the integrability of the finite tensor supplied by `kpJointFiniteUnits.tensors`. Now `jointCoverOperator.product` identifies the same finite and archimedean factors, in that order, up to the split scale. Dividing out the scale proves the formula.

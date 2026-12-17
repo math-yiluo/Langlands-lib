@@ -14,6 +14,7 @@ open NormalizedTwoCocycle.Extension (inl inl_mul_sectionMap sectionMap)
 open scoped Classical Pointwise RestrictedProduct
 attribute [local instance] trivialCoefficientAction
 namespace KPTraceCoverData
+variable (matchKind : InfiniteMatchKind)
 variable {K : Type} [Field K] [NumberField K] {n r : ℕ} [NeZero n]
   {hζ : (primitiveRoots n K).Nonempty} {c : ℤ} (C : KPTraceCoverData hζ (r+1) c)
 set_option quotPrecheck false
@@ -80,22 +81,23 @@ theorem HasRestrictedAverages.eventually_units (h : C.HasRestrictedAverages m p 
 places. The two central averages match and share a selected elliptic place. -/
 def HasMatchingTensor (m : ∀ w : V, Measure (Subgroup.center ((L) w)))
     (p : ∀ w : V, Measure (Subgroup.center (B w))) (χ : IdeleClassGroup (𝓞 K) K →ₜ* ℂˣ)
-    (Ω : Z →* ℂˣ) (Y : Finset P) (f : ∀ w : V, (L) w → ℂ) (u : ∀ w : V, B w → ℂ) : Prop :=
+    (Ω : Z →* ℂˣ) (Y : Finset P) (f : ∀ w : V, (L) w → ℂ) (u : ∀ w : V, B w → ℂ)
+    (kind : InfiniteMatchKind := .pointwise) : Prop :=
   kpTraceTensorFactors D C.ε.val f u ∧
     (∀ v : P, IsLocallyConstant (f (.inl v)) ∧ IsLocallyConstant (u (.inl v))) ∧
     C.HasOutsideUnits Y (kpTensorCentralAverages m ((χ') χ) f)
       (kpTensorCentralAverages p (kpTraceCoverRestriction D Ω) u) ∧
     C.HasEllipticMatchingFactors Y (kpTensorCentralAverages m ((χ') χ) f)
-      (kpTensorCentralAverages p (kpTraceCoverRestriction D Ω) u)
+      (kpTensorCentralAverages p (kpTraceCoverRestriction D Ω) u) kind
 
 /-- Assemble the tensor from the local hypotheses at the selected places
 and at infinity, with ordinary and genuine unit functions elsewhere. -/
-theorem HasOutsideUnits.matchingTensor {Y : Finset P}
+theorem HasOutsideUnits.matchingTensorOfKind {Y : Finset P}
     (h : C.HasOutsideUnits Y ((fc) l₀) ((uc) u₀))
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1)
     {f : ∀ w : V, (L) w → ℂ} {u : ∀ w : V, B w → ℂ}
     (hinf : ∀ v : NumberField.InfinitePlace K, C.LocalTest (.inr v) (f (.inr v)) (u (.inr v)))
-    (hm : C.HasInfiniteStarMatching ((fc) f) ((uc) u))
+    (hm : C.MatchesAtInfinity matchKind ((fc) f) ((uc) u))
     (hs : ∀ v ∈ Y, C.LocalTest (.inl v) (f (.inl v)) (u (.inl v)) ∧
       IsLocallyConstant (f (.inl v)) ∧ IsLocallyConstant (u (.inl v)) ∧
       IsKPPowerMatch (kpFinitePlace_natCast_ne_zero (n := n) v)
@@ -105,7 +107,7 @@ theorem HasOutsideUnits.matchingTensor {Y : Finset P}
     (he : ∃ v ∈ Y, IsEllipticSupported ((fc) f (.inl v)) ∧
       ∀ y, (uc) u (.inl v) y ≠ 0 → IsRegularElliptic y.right)
     (ht : ∀ v ∉ Y, f (.inl v) = (l₀) (.inl v) ∧ u (.inl v) = u₀ (.inl v)) :
-    C.HasMatchingTensor m p χ Ω Y f u := by
+    C.HasMatchingTensor m p χ Ω Y f u matchKind := by
   have hout : C.HasOutsideUnits Y ((fc) f) ((uc) u) := by
     intro v
     unfold kpTensorCentralAverages
@@ -132,5 +134,12 @@ theorem HasOutsideUnits.matchingTensor {Y : Finset P}
   · intro v hv
     exact IsTameUnitPair.finiteMatch C v (hout ⟨v,hv⟩) ho hr
 
+end KPTraceCoverData
+
+namespace KPTraceCoverData
+/-- Specialization to pointwise matching at infinity. -/
+theorem HasOutsideUnits.matchingTensor :
+    type_of% (@HasOutsideUnits.matchingTensorOfKind .pointwise) :=
+  @HasOutsideUnits.matchingTensorOfKind .pointwise
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

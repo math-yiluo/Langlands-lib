@@ -1,0 +1,25 @@
+# Classical parameters, packet occurrences and fixed transfer data
+
+This is an interface for the nonarchimedean case of [Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, arXiv:2410.13504v3](https://arxiv.org/abs/2410.13504v3), §§1.2, 1.5–1.6 (pp. 16–17, 19–23). The indexing and the coherence requirements below are additional bookkeeping for applying §§1.10 and 5.1 (pp. 32–33 and 97).
+
+## One proposal per parameter
+
+For a Weil group $W$, a `Key K` consists of a classical `Index` $G$, the equality identifying its coefficient field tag with $K$, and an actual `G.Param` $\psi$. The tag is `some E` for a unitary group and `none` for the base field, including the nonsplit even orthogonal case. Thus each `PacketTable K` uses a single `ECR.Catalog`, with its own multiplicative group, conjugation, characters and twists. The group index in the catalog embeds in the classical indices. The chosen presentations `P` are injectively indexed by keys, have the specified group and standard dimension, and count both halves of the bad part. Character twists preserve total and Arthur dimensions of each block.
+
+`Presents x` checks the character of the proposed decomposition at every element of the parameter source against the matrix trace of a representative of the input class. It also requires temperedness to be equivalent to all Arthur dimensions being one. Interpreting the table requires realizing `block` by the actual irreducible blocks over the specified Weil group, consistently under transport of the field equality. The catalog's classes, good type, dimensions, duality, admissibility, determinants and twists must have their meanings of pp. 19–22. The trace comparison alone does not supply these identifications.
+
+`Points.group` supplies locally compact totally disconnected Hausdorff groups, Haar measures and open subgroups of points of the algebraic identity components. They must be realized by the classical groups at `index`. The index agrees with `ECR.Kind.index` in positive standard degree. The formulas throughout use the convention of `ECR.Distribution`, with index two for the full even orthogonal row and one elsewhere. At the formal split $\mathrm O_0$ endpoint this coefficient is still $1/2$. No equality with the subgroup index of the trivial group is imposed there. A realization at this endpoint needs a compatible normalization or separate boundary comparison.
+
+`Points.spectrum` uses all Schwartz–Bruhat tests and the actual Haar character `Character.distribution` on a chosen representative of each admissible irreducible smooth isomorphism class. A packet is `S.PacketAt (P x)`. Its finite occurrence type may have repeated labels. Its pairing takes values in the characters of the **full** component quotient, including for even orthogonal groups. `Paired` asks for `Presents` and sign values on all representatives. Unitarizability and temperedness modulo the center of the labels are separate predicates, as required when proving unitarity later. `Action` records an occurrence permutation for a supplied determinant twist. Neither this action, bijectivity of the pairing nor linear independence of the full characters is imposed by the table.
+
+## The comparisons
+
+`Transfers` supplies `PrincipalData` at every key and `Choice` at every key and every full representative $s$. The principal chart is intended to identify $g$ with $g\theta$. It uses the finite-rank trace of $\pi(\widetilde f)A$, where $A$ is an invertible operator intertwining the supplied automorphism. `Transfers.L` is an `ECR.Principal`. `ECR1` requires equality with the packet sum on every matching connected test, weighted by $s_\psi$ and divided by the component index.
+
+`Side` identifies the twisted factor with a presentation at another key of this very table. `endoscopic` transports the packet at that key along the equality, on each side in order. `Transfers.E` is thus an `ECR.Endoscopic` with the two specified characters and the specified induced embedding. `ECR2` requires, for every $s$, every full test satisfying `S.Support` and every matching ordered pair of connected tests, equality of the product of the two connected values with
+
+$$[G:G^\circ]^{-1}\sum_{j\in\mathrm{Occ}}\langle s+s_\psi,j\rangle\,\Theta_{\pi_j}(f).$$
+
+Here and on the two factors the index symbol denotes the coefficient convention above. On the even orthogonal row `Support` selects the identity component for $s\in A^+_\psi$ and its complement otherwise. The representatives enter the splitting before passing to the quotient for the pairing.
+
+These are predicates on proposed data. The principal chart must realize $\mathrm{GL}_N(E)$, the pinned twist, the representation attached to $\psi$ and its prescribed normalized extension. The embeddings and both matching relations must be realized by the corresponding orbital integral equations with compatible Haar measures and Whittaker normalization. Existence of transfers, in particular of matching decomposable tensors, is a further question. The definitions neither construct these data nor assert either character identity.

@@ -1,5 +1,5 @@
 import Langlands.Covering.KazhdanPatterson.KPFixedCentreFullWord
-import Langlands.Covering.KazhdanPatterson.KPFixedCentreStarFactors
+import Langlands.Covering.KazhdanPatterson.KPFixedCentreOrbitalStarFactors
 
 /-! # Matching full adelic factors after insertion of a Hecke word -/
 
@@ -63,12 +63,53 @@ local notation "i" => (⟨fun w : W => Sum.inl w.val, Sum.inl_injective.comp Sub
 local notation "X" => fun t => GeneralLinear (r+1) (KTheory.placeCompletion K t)
 local notation "M" => fun t => (C.datum.localCocycle t).Extension
 
+/-- Two sufficient hypotheses for the comparison at infinity. -/
+inductive InfiniteMatchKind
+  | pointwise
+  | orbital
+
+/-- Choose equality of weighted functions or equality of weighted orbital integrals. -/
+def MatchesAtInfinity (kind : InfiniteMatchKind)
+    (f : ∀ t : P, (X) t → ℂ) (u : ∀ t : P, (M) t → ℂ) : Prop :=
+  match kind with
+  | .pointwise => C.HasInfiniteStarMatching f u
+  | .orbital => C.HasOrbitalInfiniteStarMatching f u
+
+theorem MatchesAtInfinity.orbital {kind : InfiniteMatchKind}
+    {f : ∀ t : P, (X) t → ℂ} {u : ∀ t : P, (M) t → ℂ}
+    (h : C.MatchesAtInfinity kind f u) : C.HasOrbitalInfiniteStarMatching f u := by
+  cases kind with
+  | pointwise => exact HasPointwiseInfiniteStarMatching.orbital C h
+  | orbital => exact h
+
+/-- Finite substitutions leave the chosen matching condition unchanged. -/
+theorem MatchesAtInfinity.congr {kind : InfiniteMatchKind}
+    {f g : ∀ t : P, (X) t → ℂ} {u y : ∀ t : P, (M) t → ℂ}
+    (h : C.MatchesAtInfinity kind f u)
+    (he : ∀ v, g (.inr v) = f (.inr v) ∧ y (.inr v) = u (.inr v)) :
+    C.MatchesAtInfinity kind g y := by
+  cases kind with
+  | pointwise =>
+    intro x hx
+    obtain ⟨s,hs,hm⟩ := h x hx
+    refine ⟨s,hs,fun v => ?_⟩
+    dsimp only
+    rw [(he v).1,(he v).2]
+    exact hm v
+  | orbital =>
+    intro x hx
+    obtain ⟨s,hs,hm⟩ := h x hx
+    refine ⟨s,hs,fun v => ?_⟩
+    rw [(he v).1,(he v).2]
+    exact hm v
+
 /-- Matching at the distinguished finite places, the remaining finite places
 and infinity as required by the comparison of finite geometric expansions. -/
 def HasMatchingFactors (Y : Finset (Global.FinitePlace K))
-    (f : ∀ t : P, (X) t → ℂ) (u : ∀ t : P, (M) t → ℂ) : Prop :=
+    (f : ∀ t : P, (X) t → ℂ) (u : ∀ t : P, (M) t → ℂ)
+    (kind : InfiniteMatchKind := .pointwise) : Prop :=
   C.HasFiniteMatching Y (fun w => f (.inl w)) (fun w => u (.inl w) ∘ C.traceLocalEquiv w) ∧
-    C.HasInfiniteStarMatching f u
+    C.MatchesAtInfinity kind f u
 
 variable {f : ∀ t : KTheory.NumberFieldPlace K, GeneralLinear (r+1) (KTheory.placeCompletion K t) → ℂ}
   {u : ∀ t, (C.datum.localCocycle t).Extension → ℂ}
@@ -82,11 +123,12 @@ def coverWordInsert (T : ∀ w : W, List L → ((M) (i w) → ℂ) → (M) (i w)
 
 /-- Keep all pointwise conditions inside the exceptional set and use spherical
 orbital transfer just at the places occurring in the word. -/
-theorem HasMatchingFactors.word (hm : C.HasMatchingFactors Y f u) (hY : Y ⊆ V)
+theorem HasMatchingFactors.word {kind : InfiniteMatchKind}
+    (hm : C.HasMatchingFactors Y f u kind) (hY : Y ⊆ V)
     (h : ∀ w : W, C.IsTameUnitPair w.val (f (i w)) (u (i w)))
     (hT : ∀ w : W, C.IsTameWordOperator w.val (T w))
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1) (l : List (W × L)) :
-    C.HasMatchingFactors Y (kpTraceLinearInsert l f) (C.coverWordInsert T l u) := by
+    C.HasMatchingFactors Y (kpTraceLinearInsert l f) (C.coverWordInsert T l u) kind := by
   let S := (l.map Prod.fst).toFinset
   have hs : ∀ z ∈ l, z.1 ∈ S := fun z hz => List.mem_toFinset.mpr (List.mem_map.mpr ⟨z,hz,rfl⟩)
   rw [linearInsert_eq_replaceFactors l S hs]
@@ -110,16 +152,13 @@ theorem HasMatchingFactors.word (hm : C.HasMatchingFactors Y f u) (hY : Y ⊆ V)
     dsimp only
     erw [kpReplaceFactors.away i S _ _ ha, kpReplaceFactors.away i S _ _ ha]
     exact hm.1.2 w hw
-  · intro x hx
-    obtain ⟨s,hs',he⟩ := hm.2 x hx
-    refine ⟨s,hs',fun w g => ?_⟩
+  · apply MatchesAtInfinity.congr C hm.2
+    intro w
     have ha : Sum.inr w ∉ S.map i := by
       intro hw
       obtain ⟨_,_,heq⟩ := Finset.mem_map.mp hw
       cases heq
-    dsimp only
-    erw [kpReplaceFactors.away i S _ _ ha, kpReplaceFactors.away i S _ _ ha]
-    exact he w g
+    exact ⟨kpReplaceFactors.away i S _ _ ha, kpReplaceFactors.away i S _ _ ha⟩
 
 /-- The linear factors of an inserted word are again restricted tests. -/
 theorem restricted_linearInsert {U : ∀ t : P, Subgroup ((X) t)}

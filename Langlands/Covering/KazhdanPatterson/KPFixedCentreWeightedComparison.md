@@ -1,5 +1,7 @@
 # Weighted comparison with the local targets
 
+The final argument of `HasWeightedComparison` fixes the matching condition at infinity throughout both identities. `exists_weightedComparisonOfKind` allows either pointwise or orbital matching, with `exists_weightedComparison` giving the default pointwise case.
+
 Fix a finite set $Y$ of finite places. Write $\rho_v$ for the covered target
 of the ordinary source component $\pi^0_v$ and $\pi_{j,v}$ for the covered
 model of a summand $j$ of the full central sector $X$. For tests $f_v$ on
@@ -24,11 +26,11 @@ The sum uses `HasSum` on the entire sector with zero terms for the excluded
 indices. In particular there is no ellipticity condition on the summands
 at the selected places.
 
-`exists_weightedComparison` gives common coefficients $z$ and $d$ under
-the hypotheses of `exists_powerCompression`, the ordinary central Haar
+`exists_weightedComparisonOfKind` gives common coefficients $z$ and $d$ under
+the hypotheses of `exists_powerCompressionOfKind`, the ordinary central Haar
 measure hypotheses, and the specified admissible models with
 `IsFixedCentreTarget` for the source. It also gives `HasKPSourceFactor`
-with the same $z$. First apply `exists_powerCompression` for $d$ and
+with the same $z$. First apply `exists_powerCompressionOfKind` for $d$ and
 `kpSourceAction.exists_factor` for $z$. From `RealizesPowerTraces` extract
 the ordinary compact local factors. Their traces in $\pi^0_v$ equal the
 traces of $f_v$ in $\rho_v$ multiplied by $a_v$, by the character lift in

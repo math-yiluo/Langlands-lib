@@ -12,6 +12,7 @@ open NormalizedTwoCocycle.Extension (inl projection)
 open scoped Classical
 attribute [local instance] trivialCoefficientAction
 namespace KPTraceCoverData
+variable (matchKind : InfiniteMatchKind)
 variable {K : Type} [Field K] [NumberField K] {n r : ℕ} [NeZero n]
   {hζ : (primitiveRoots n K).Nonempty} {c : ℤ} (C : KPTraceCoverData hζ (r+1) c)
 set_option quotPrecheck false
@@ -118,7 +119,8 @@ def HasWeightedTensor (e : ∀ v : HeightOneSpectrum (𝓞 K),
     letI : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
     ∀ (μ : ∀ v : P, Measure ((G) v)) (ν : ∀ v : P, Measure ((W) v))
       [∀ v, (μ v).IsHaarMeasure] [∀ v, (ν v).IsHaarMeasure] (_ : ∀ j v, IsAdmissible (π j v))
-      (_ : ∀ v, IsAdmissible (ρ v)) (_ _ : P → ℂ) (_ : ℂ) (_ : X → ℂ), Prop := by
+      (_ : ∀ v, IsAdmissible (ρ v)) (_ _ : P → ℂ) (_ : ℂ) (_ : X → ℂ)
+      (_ : optParam InfiniteMatchKind .pointwise), Prop := by
   let : ∀ v : P, TopologicalSpace ((W) v) := fun v => (S v).topology
   let : ∀ v : P, MeasurableSpace ((G) v) := fun _ => borel _
   let : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
@@ -127,13 +129,13 @@ def HasWeightedTensor (e : ∀ v : HeightOneSpectrum (𝓞 K),
   have : ∀ v : P, LocallyCompactSpace ((W) v) := fun v => (S v).locallyCompactSpace
   have : ∀ v : P, TotallyDisconnectedSpace ((W) v) := fun v => (S v).totallyDisconnectedSpace
   have : ∀ v : P, BorelSpace ((W) v) := fun _ => ⟨rfl⟩
-  intro μ ν hμ hν hπ hρ a b z d
+  intro μ ν hμ hν hπ hρ a b z d kind
   let u := kpTensorCentralAverages p (kpTraceCoverRestriction D Ω)
   let av₀ := kpTensorCentralAverages m ((χ') χ)
   exact ∀ f : ∀ v : Y, SchwartzBruhat ((W) v.val),
     (∀ v, Function.support (f v) ⊆ kpRegularPowerLocus ((Tw) v.val)) →
     (∃ v, Function.support (f v) ⊆ kpEllipticPowerLocus ((Tw) v.val)) →
-    ∃ (l : ∀ w, (L) w → ℂ) (y : ∀ w, B w → ℂ), C.HasMatchingTensor m p χ Ω Y l y ∧
+    ∃ (l : ∀ w, (L) w → ℂ) (y : ∀ w, B w → ℂ), C.HasMatchingTensor m p χ Ω Y l y kind ∧
       (∀ v, l (.inr v) = fArch (.inr v) ∧ y (.inr v) = uArch (.inr v)) ∧
       (∀ v ∉ Y, l (.inl v) = (l₀) (.inl v) ∧ y (.inl v) = u₀ (.inl v)) ∧
       (∀ v : Y, C.RealizesPowerTraces v.val (S v.val) (l (.inl v.val)) (y (.inl v.val))
@@ -162,7 +164,7 @@ variable [∀ w, BorelSpace (C.datum.localCocycle w).Extension]
 
 /-- With fixed units outside `Y` and matching at infinity, choose the uniform
 weights together with an ordinary source factor certifying their scale. -/
-theorem exists_weightedTensor (e : ∀ v : HeightOneSpectrum (𝓞 K),
+theorem exists_weightedTensorOfKind (e : ∀ v : HeightOneSpectrum (𝓞 K),
       FiniteCompletion K v ≃+* (HeightOneSpectrum.adicAbv K v).Completion)
     (he : ∀ v, Continuous (e v)) (heK : ∀ v (x : K), e v (algebraMap K (FiniteCompletion K v) x) =
       algebraMap K (HeightOneSpectrum.adicAbv K v).Completion x)
@@ -179,7 +181,7 @@ theorem exists_weightedTensor (e : ∀ v : HeightOneSpectrum (𝓞 K),
     (fArch : ∀ w : V, (L) w → ℂ) (uArch : ∀ w : V, B w → ℂ)
     (hinf : ∀ v : NumberField.InfinitePlace K,
       C.LocalTest (.inr v) (fArch (.inr v)) (uArch (.inr v)))
-    (hstar : C.HasInfiniteStarMatching (kpTensorCentralAverages m ((χ') χ) fArch)
+    (hstar : C.MatchesAtInfinity matchKind (kpTensorCentralAverages m ((χ') χ) fArch)
       (kpTensorCentralAverages p (kpTraceCoverRestriction D Ω) uArch))
     (S : ∀ v : P, LocalSplitData (projection ((Tw) v)))
     (π : ∀ j v, Representation ℂ ((W) v) (U j v))
@@ -198,7 +200,7 @@ theorem exists_weightedTensor (e : ∀ v : HeightOneSpectrum (𝓞 K),
       ∃ (a b : P → ℂ) (z : ℂ) (d : X → ℂ), (∀ v, a v ≠ 0 ∧ b v ≠ 0) ∧
         HasKPSourceFactor R hR ((ω) χ) σ₀ m F₀ Y μ π₀ hπ₀ z ∧
         (z ≠ 0 → (∏ v : Y, a v.val) * z / (∏ v : Y, b v.val) ≠ 0) ∧
-        C.HasWeightedTensor hδ e R hR X dg σ₀ τ χ Ω m p fArch uArch Y S ρ π μ ν hπ hρ a b z d := by
+        C.HasWeightedTensor hδ e R hR X dg σ₀ τ χ Ω m p fArch uArch Y S ρ π μ ν hπ hρ a b z d matchKind := by
   let : ∀ v : P, TopologicalSpace ((W) v) := fun v => (S v).topology
   let : ∀ v : P, MeasurableSpace ((G) v) := fun _ => borel _
   let : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
@@ -214,8 +216,8 @@ theorem exists_weightedTensor (e : ∀ v : HeightOneSpectrum (𝓞 K),
   let F := kpTensorCentralAverages p (kpTraceCoverRestriction D Ω) (fun w => match w with
     | .inl v => u₀ (.inl v)
     | .inr v => uArch (.inr v))
-  obtain ⟨a,b,hab,hpow⟩ := HasOutsideUnits.exists_powerTensor C hunit ho hr hχ hΩ S μ ν
-  obtain ⟨z,d,hz,hcomp⟩ := C.exists_weightedComparison hδ e he heK R hR ho hr hμ hn hΩ hX
+  obtain ⟨a,b,hab,hpow⟩ := HasOutsideUnits.exists_powerTensorOfKind matchKind C hunit ho hr hχ hΩ S μ ν
+  obtain ⟨z,d,hz,hcomp⟩ := C.exists_weightedComparisonOfKind matchKind hδ e he heK R hR ho hr hμ hn hΩ hX
     σ₀ τ m p F₀ F Y ha S π h ρ π₀ ht μ ν hπ hρ hπ₀
   refine ⟨a,b,z,d,hab,hz,fun hnz => div_ne_zero (mul_ne_zero
     (Finset.prod_ne_zero_iff.mpr fun v _ => (hab v.val).1) hnz)
@@ -231,5 +233,12 @@ theorem exists_weightedTensor (e : ∀ v : HeightOneSpectrum (𝓞 K),
     (fun v => congrArg (centerAverage (m (.inr v)) ((χ') χ (.inr v))) (hi v).1)
     (fun v => (hab v.val).2) ht' hs hm hcut
 
+end KPTraceCoverData
+
+namespace KPTraceCoverData
+/-- Specialization to pointwise matching at infinity. -/
+theorem exists_weightedTensor :
+    type_of% (@exists_weightedTensorOfKind .pointwise) :=
+  @exists_weightedTensorOfKind .pointwise
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

@@ -18,6 +18,8 @@ convergence for series now identifies the limit of the constant totals.
 
 ## Matched test products
 
+The same choice of pointwise or orbital matching at infinity works for every enlargement of the finite exceptional set.
+
 `HasEllipticMatchingFactors.cofiniteTrace` applies this argument to the
 comparison in `KPFixedCentreIsolatedTrace`. It assumes the matching,
 transfer, measure, operator and sector hypotheses there, compatible central

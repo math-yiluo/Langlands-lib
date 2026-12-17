@@ -14,6 +14,8 @@ so one retains the other weights as well.
 
 ## Comparison
 
+Both pointwise and orbital matching at infinity suffice. The chosen condition is preserved under each finite word insertion.
+
 `HasEllipticMatchingFactors.isolatedTrace` derives this identity for a
 cuspidal source $S$ trivial on the split centre, with $z$ the trace of the
 compression of the ordinary operator to the closure of $S$. The covered

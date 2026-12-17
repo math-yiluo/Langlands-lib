@@ -14,6 +14,7 @@ open JacquetLanglands BaseChange KTheory Global
 open scoped NNReal Classical
 
 namespace KPTraceCoverData
+variable (matchKind : InfiniteMatchKind)
 set_option maxRecDepth 7000
 open NumberField IsDedekindDomain GlobalClassFieldTheory.Reciprocity Automorphic
 attribute [local instance] trivialCoefficientAction finitePlaceLocalArtinCompletionValuativeRel
@@ -118,7 +119,7 @@ private local instance (v : Global.FinitePlace K) :
 
 /-- Fix both trace multipliers at every finite place simultaneously, then
 realize any selection of regular power tests sharing an elliptic place. -/
-theorem HasOutsideUnits.exists_powerTensor {Y : Finset P}
+theorem HasOutsideUnits.exists_powerTensorOfKind {Y : Finset P}
     (h : C.HasOutsideUnits Y ((fc) l₀) ((uc) u₀))
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1)
     (hχ : ∀ t : ℝ≥0ˣ, centralIdeleCharacter K χ (PositiveRealIdeles.full K t) = 1)
@@ -134,11 +135,11 @@ theorem HasOutsideUnits.exists_powerTensor {Y : Finset P}
     ∃ a b : P → ℂ, (∀ v, a v ≠ 0 ∧ b v ≠ 0) ∧
     ∀ (fArch : ∀ w : V, (L) w → ℂ) (uArch : ∀ w : V, B w → ℂ),
       (∀ v : NumberField.InfinitePlace K, C.LocalTest (.inr v) (fArch (.inr v)) (uArch (.inr v))) →
-      C.HasInfiniteStarMatching ((fc) fArch) ((uc) uArch) →
+      C.MatchesAtInfinity matchKind ((fc) fArch) ((uc) uArch) →
     ∀ t : ∀ v : Y, SchwartzBruhat ((W) v.val),
       (∀ v, Function.support (t v) ⊆ kpRegularPowerLocus ((T) v.val)) →
       (∃ v, Function.support (t v) ⊆ kpEllipticPowerLocus ((T) v.val)) →
-    ∃ (f : ∀ w : V, (L) w → ℂ) (u : ∀ w : V, B w → ℂ), C.HasMatchingTensor m p χ Ω Y f u ∧
+    ∃ (f : ∀ w : V, (L) w → ℂ) (u : ∀ w : V, B w → ℂ), C.HasMatchingTensor m p χ Ω Y f u matchKind ∧
       (∀ v, f (.inr v) = fArch (.inr v) ∧ u (.inr v) = uArch (.inr v)) ∧
       (∀ v ∉ Y, f (.inl v) = (l₀) (.inl v) ∧ u (.inl v) = u₀ (.inl v)) ∧
       ∀ v : Y, C.RealizesPowerTraces v.val (S v.val) (f (.inl v.val)) (u (.inl v.val))
@@ -175,10 +176,8 @@ theorem HasOutsideUnits.exists_powerTensor {Y : Finset P}
     ⟨dite_eq_right hv,dite_eq_right hv⟩
   refine ⟨f,u,?_,fun _ => ⟨rfl,rfl⟩,hout,fun v => ⟨l v,y v,(hfin v).1,(hfin v).2,
     (hy v).2.2.2.2.2⟩⟩
-  refine h.matchingTensor C ho hr hinf ?_ ?_ ?_ hout
-  · intro x hx
-    obtain ⟨s,hs,hx'⟩ := hm x hx
-    exact ⟨s,hs,fun v g => hx' v g⟩
+  refine h.matchingTensorOfKind matchKind C (f := f) (u := u) ho hr hinf ?_ ?_ ?_ hout
+  · exact MatchesAtInfinity.congr C hm (fun _ => ⟨rfl,rfl⟩)
   · intro v hv
     let i : Y := ⟨v,hv⟩
     unfold kpTensorCentralAverages
@@ -190,5 +189,12 @@ theorem HasOutsideUnits.exists_powerTensor {Y : Finset P}
     rw [(hfin v).1,(hfin v).2]
     exact (hy v).2.2.2.2.1 hv
 
+end KPTraceCoverData
+
+namespace KPTraceCoverData
+/-- Specialization to pointwise matching at infinity. -/
+theorem HasOutsideUnits.exists_powerTensor :
+    type_of% (@HasOutsideUnits.exists_powerTensorOfKind .pointwise) :=
+  @HasOutsideUnits.exists_powerTensorOfKind .pointwise
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

@@ -32,6 +32,8 @@ specified automorphic space. The two central measures are retained.
 
 ## Comparison on a given sector
 
+The matching hypothesis allows either kind of matching at infinity in `HasEllipticMatchingFactors`.
+
 `HasProductCuts.cofiniteTrace` assumes rank at least two, spherical orbital
 transfer, compatible Haar measures by pushforward and matching of the
 factors with regular elliptic support at one common distinguished place.

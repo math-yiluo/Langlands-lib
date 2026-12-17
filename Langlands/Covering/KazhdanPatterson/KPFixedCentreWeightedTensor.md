@@ -1,7 +1,9 @@
 # Uniform weighted trace products on regular powers
 
-`KPTraceCoverData.exists_weightedTensor` combines the local test construction of
-`HasOutsideUnits.exists_powerTensor` with `exists_weightedComparison`. The finite set
+The last argument of `HasWeightedTensor` specifies pointwise matching at infinity by default. The orbital choice works by taking the same choice in tensor construction and comparison. `exists_weightedTensor` is the pointwise specialization.
+
+`KPTraceCoverData.exists_weightedTensorOfKind` combines the local test construction of
+`HasOutsideUnits.exists_powerTensorOfKind` with `exists_weightedComparisonOfKind`. The finite set
 $Y$ contains all exceptions to the tame targets and the outside spherical units.
 The ordinary and covered factors at infinity are fixed local tests satisfying
 infinite star matching after central averaging. The assumptions include spherical

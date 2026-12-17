@@ -63,6 +63,7 @@ theorem HasKPWeightedTraceProduct.exists_nonzero (h : HasKPWeightedTraceProduct 
 end Products
 
 namespace KPTraceCoverData
+variable (matchKind : InfiniteMatchKind)
 variable {K : Type} [Field K] [NumberField K] {n r : ℕ} [NeZero n]
   {hζ : (primitiveRoots n K).Nonempty} {c : ℤ} (C : KPTraceCoverData hζ (r+1) c)
 set_option quotPrecheck false
@@ -161,7 +162,7 @@ variable [∀ w, BorelSpace (C.datum.localCocycle w).Extension]
 
 /-- A detecting tuple yields normalized weights independent of all tests on
 `Y`. Each product identity applies when the matching pair admits the cuts. -/
-theorem exists_normalizedProducts (e : ∀ v : HeightOneSpectrum (𝓞 K),
+theorem exists_normalizedProductsOfKind (e : ∀ v : HeightOneSpectrum (𝓞 K),
       FiniteCompletion K v ≃+* (HeightOneSpectrum.adicAbv K v).Completion)
     (he : ∀ v, Continuous (e v)) (heK : ∀ v (x : K), e v (algebraMap K (FiniteCompletion K v) x) =
       algebraMap K (HeightOneSpectrum.adicAbv K v).Completion x)
@@ -178,7 +179,7 @@ theorem exists_normalizedProducts (e : ∀ v : HeightOneSpectrum (𝓞 K),
     (fArch : ∀ w : V, (L) w → ℂ) (uArch : ∀ w : V, B w → ℂ)
     (hinf : ∀ v : NumberField.InfinitePlace K,
       C.LocalTest (.inr v) (fArch (.inr v)) (uArch (.inr v)))
-    (hstar : C.HasInfiniteStarMatching (kpTensorCentralAverages m ((χ') χ) fArch)
+    (hstar : C.MatchesAtInfinity matchKind (kpTensorCentralAverages m ((χ') χ) fArch)
       (kpTensorCentralAverages p (kpTraceCoverRestriction D Ω) uArch))
     (hdet : HasKPSourceDetection R hR ((ω) χ) σ₀ m
       (kpTensorCentralAverages m ((χ') χ) (fun w => match w with
@@ -204,7 +205,7 @@ theorem exists_normalizedProducts (e : ∀ v : HeightOneSpectrum (𝓞 K),
         ∀ f : ∀ v : Y, SchwartzBruhat ((W) v.val),
           (∀ v, Function.support (f v) ⊆ kpRegularPowerLocus ((Tw) v.val)) →
           (∃ v, Function.support (f v) ⊆ kpEllipticPowerLocus ((Tw) v.val)) →
-          ∃ (l : ∀ w, (L) w → ℂ) (y : ∀ w, B w → ℂ), C.HasMatchingTensor m p χ Ω Y l y ∧
+          ∃ (l : ∀ w, (L) w → ℂ) (y : ∀ w, B w → ℂ), C.HasMatchingTensor m p χ Ω Y l y matchKind ∧
             (∀ v, l (.inr v) = fArch (.inr v) ∧ y (.inr v) = uArch (.inr v)) ∧
             (∀ v ∉ Y, l (.inl v) = (l₀) (.inl v) ∧ y (.inl v) = u₀ (.inl v)) ∧
             (∀ v : Y, C.RealizesPowerTraces v.val (S v.val) (l (.inl v.val)) (y (.inl v.val))
@@ -231,7 +232,7 @@ theorem exists_normalizedProducts (e : ∀ v : HeightOneSpectrum (𝓞 K),
   let : T2Space H := Topology.IsEmbedding.subtypeVal.t2Space
   obtain ⟨z,hz,hsrc⟩ := HasKPSourceDetection.exists_factor R hR e he heK ((ω) χ) σ₀ m F₀ Y μ π₀ hπ₀
     (fun v => (ht v).2.2.2.2.1) (fun v => (ht v).1) hdet
-  obtain ⟨a,b,z',d,hab,_,_,hcomp⟩ := C.exists_weightedTensor hδ e he heK R hR ho hr hμ hn hΩ hX
+  obtain ⟨a,b,z',d,hab,_,_,hcomp⟩ := C.exists_weightedTensorOfKind matchKind hδ e he heK R hR ho hr hμ hn hΩ hX
     σ₀ τ m p Y ha hunit hχ fArch uArch hinf hstar S π h ρ π₀ ht μ ν hπ hρ hπ₀
   let k := (∏ v : Y, a v.val) * z / (∏ v : Y, b v.val)
   have hk : k ≠ 0 := div_ne_zero (mul_ne_zero
@@ -257,5 +258,12 @@ theorem exists_normalizedProducts (e : ∀ v : HeightOneSpectrum (𝓞 K),
   rw [← mul_div_assoc, ← htrace, hval, mul_div_assoc] at hsum
   exact HasKPWeightedTraceProduct.of_scaled hk hsum
 
+end KPTraceCoverData
+
+namespace KPTraceCoverData
+/-- Specialization to pointwise matching at infinity. -/
+theorem exists_normalizedProducts :
+    type_of% (@exists_normalizedProductsOfKind .pointwise) :=
+  @exists_normalizedProductsOfKind .pointwise
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

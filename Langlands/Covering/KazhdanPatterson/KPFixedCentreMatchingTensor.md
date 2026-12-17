@@ -1,6 +1,8 @@
 # Matching tensors with a common exceptional set
 
-`KPTraceCoverData.HasMatchingTensor` records a pair of compact tensor families locally constant at the finite places. The central averages are spherical units off a finite set $Y$ of finite places. They match pointwise on regular powers at $Y$, satisfy the orbital identities at the remaining finite places, and satisfy `HasInfiniteStarMatching` at infinity. At some place of $Y$ both central averages have regular elliptic support under projection.
+`KPTraceCoverData.HasMatchingTensor` records a pair of compact tensor families locally constant at the finite places. The central averages are spherical units off a finite set $Y$ of finite places. They match pointwise on regular powers at $Y$, satisfy the orbital identities at the remaining finite places, and satisfy `MatchesAtInfinity` at infinity. At some place of $Y$ both central averages have regular elliptic support under projection.
+
+The default is pointwise matching at infinity. `HasOutsideUnits.matchingTensorOfKind` takes either pointwise or orbital matching of the averages and retains the same condition in `HasMatchingTensor`. The pointwise specialization is `HasOutsideUnits.matchingTensor`.
 
 ## Choice of the exceptional set
 

@@ -1,6 +1,8 @@
 # Matching full adelic factors after insertion of a Hecke word
 
-`HasMatchingFactors` combines finite matching on a distinguished set $Y$ and its complement with `HasInfiniteStarMatching`. On $Y$ one has the pointwise power relation. At the other finite places one has the orbital identity on regular powers. The covered factors use the adelic local cocycle coordinates, so the definition pulls them back along `traceLocalEquiv` at the finite places.
+`HasMatchingFactors` combines finite matching on a distinguished set $Y$ and its complement with `MatchesAtInfinity`. On $Y$ one has the pointwise power relation. At the other finite places one has the orbital identity on regular powers. The covered factors use the adelic local cocycle coordinates, so the definition pulls them back along `traceLocalEquiv` at the finite places.
+
+`InfiniteMatchKind.pointwise` selects `HasInfiniteStarMatching`, equality of the weighted functions on conjugates. `InfiniteMatchKind.orbital` selects `HasOrbitalInfiniteStarMatching`, equality of the weighted orbital integrals with the required star family. The former implies the latter by `HasPointwiseInfiniteStarMatching.orbital`. Thus `MatchesAtInfinity.orbital` gives the integral identity in either case. Both conditions depend only on the infinite components by `MatchesAtInfinity.congr`. The default in `HasMatchingFactors` is pointwise.
 
 Fix a finite set $V$ containing $Y$. Suppose that at each finite place outside $V$ the two factors are spherical units with compatible characters as in `IsTameUnitPair`. The character on the twisted cover extends the prescribed coefficient character, is trivial on the centre in the lifted level and restricts along scalar power lifts to the linear character. Given spherical orbital transfer and rank at least two, `IsTameUnitPair.word` applies `IsTameWordOperator.match_of_transfer` to any ordered local word.
 

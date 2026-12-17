@@ -76,8 +76,10 @@ multiplications as the two sums of rank-one maps.
 
 ## Objects and morphisms
 
-`effective` takes the $A$-submodule $P$ of matching pairs in $X\times Y$.
-The compatible dual bases give vectors in $P$ and, by the scalar pullback
+`Square.matchingPairs` applies to any $A$-module $P$ equipped with
+$A$-linear maps to the finite projective modules $X,Y$ that identify
+its elements bijectively with matching pairs. Lift the compatible dual
+basis vectors to $P$. Their forms give, by the scalar pullback
 property, $A$-linear forms on $P$ (`descendLinear`). The dual basis identity
 holds in both coordinates, proving $P$ finite projective. The two
 projections induce isomorphisms $B\otimes_A P\simeq X$ and
@@ -85,6 +87,17 @@ $C\otimes_A P\simeq Y$. In `proj_bijective` the inverse sends a vector to
 the combination of $1\otimes z_t$ with its local dual coordinates, where
 $z_t$ are the matching generators. The two dual basis identities verify
 the composites, checking the tensor side on $1\otimes z$.
+In `effective` the module $P$ is the submodule of matching pairs in
+$X\times Y$, with its coordinate projections.
+
+Conversely, take a finite projective $A$-module $N$ and a comparison
+between its two scalar extensions over $D$ that matches the images of
+every $z\in N$. In `Square.uniqueMatch`, evaluate the extended forms from
+a dual basis of $N$ on any matching pair. `dual_form` makes the values
+compatible, so the scalar pullback lifts them to $A$. Summing the basis
+vectors with these coefficients gives the desired element of $N$.
+Injectivity of the map to $B\otimes_A N$ gives uniqueness. Both results
+use the hypotheses of `Square` and apply beyond the completion case.
 
 `overlap_gen` uses `ModuleCat.extendScalarsComp_hom_app_one_tmul` on both
 sides and computes transport across the equality of ring maps. It shows

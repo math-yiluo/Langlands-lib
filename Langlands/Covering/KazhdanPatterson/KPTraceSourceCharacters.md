@@ -1,0 +1,7 @@
+# Central characters of the tensors at all places
+
+`KPTraceCoverData.PlaceCharacters` specifies the characters of the local centres on both sides of the comparison. On a scalar the linear value is the idèle class character evaluated on the idèle supported at that place. For the covering character one inserts the local central element into the covering group by the single-coordinate map. Both formulas apply to finite and infinite places.
+
+`exists_placeTensor` retains these formulas in the construction of `RealizesTensor`. It takes the measures and nonzero constants of `exists_kpTraceAdelicTensor` before the choice of characters. For each compatible pair with linear character trivial on the positive split factor, `kpTrace_linear_restriction` identifies all the linear values. The covering character descends to the quotient by `exists_kpTrace_quotient_character`. Its pullback agrees with the given character on every adelic central element, hence also on each single-coordinate element. The same descent provides the formula in twisted coordinates at finite places and genuineness for tensor factorization.
+
+`exists_sourceCharacters` applies `WeilHilbertSymbol.exists_trace_central_characters` to the given cuspidal representation with trivial split centre, spherical at infinity and outside the finite set, using the specified local components and triviality of their scalar characters on the roots of unity of the covering degree. The corrected scalar power identities give `IsKPCompatibleCentralCharacter` by `kpTrace_compatible_of_power`.

@@ -187,7 +187,8 @@ private local instance (R : CuspidalOperatorRealization K r) :
 
 /-- The ordinary compression trace equals the total on all almost-everywhere
 lifts, with one fixed test on each side. -/
-theorem HasEllipticMatchingFactors.cofiniteTrace (hm : C.HasEllipticMatchingFactors Y f F)
+theorem HasEllipticMatchingFactors.cofiniteTrace {kind : InfiniteMatchKind}
+    (hm : C.HasEllipticMatchingFactors Y f F kind)
     (hu : C.HasOutsideUnits V f F)
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1) (hμ : dg.map π = δ)
     (hf : IsKPRestrictedTest J (kpTraceLinearRestriction (Nat.succ_ne_zero r) s.ω) f)

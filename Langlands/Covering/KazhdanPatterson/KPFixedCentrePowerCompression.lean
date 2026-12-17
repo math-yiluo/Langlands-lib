@@ -13,6 +13,7 @@ open NormalizedTwoCocycle.Extension (inl projection)
 open scoped Classical
 attribute [local instance] trivialCoefficientAction
 namespace KPTraceCoverData
+variable (matchKind : InfiniteMatchKind)
 variable {K : Type} [Field K] [NumberField K] {n r : ℕ} [NeZero n]
   {hζ : (primitiveRoots n K).Nonempty} {c : ℤ} (C : KPTraceCoverData hζ (r+1) c)
 set_option quotPrecheck false
@@ -108,7 +109,8 @@ def HasPowerCompression (e : ∀ v : HeightOneSpectrum (𝓞 K),
     letI : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
     ∀ (μ : ∀ v : P, Measure ((G) v)) (ν : ∀ v : P, Measure ((W) v))
       [∀ v, (μ v).IsHaarMeasure] [∀ v, (ν v).IsHaarMeasure] (_ : ∀ j v, IsAdmissible (π j v))
-      (_ : X → ℂ), Prop := by
+      (_ : X → ℂ)
+      (_ : optParam InfiniteMatchKind .pointwise), Prop := by
   let : ∀ v : P, TopologicalSpace ((W) v) := fun v => (S v).topology
   let : ∀ v : P, MeasurableSpace ((G) v) := fun _ => borel _
   let : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
@@ -117,7 +119,7 @@ def HasPowerCompression (e : ∀ v : HeightOneSpectrum (𝓞 K),
   have : ∀ v : P, LocallyCompactSpace ((W) v) := fun v => (S v).locallyCompactSpace
   have : ∀ v : P, TotallyDisconnectedSpace ((W) v) := fun v => (S v).totallyDisconnectedSpace
   have : ∀ v : P, BorelSpace ((W) v) := fun _ => ⟨rfl⟩
-  intro μ ν hμ hν hπ d
+  intro μ ν hμ hν hπ d kind
   let u := kpTensorCentralAverages p (kpTraceCoverRestriction D Ω)
   exact ∀ (l : ∀ w, (L) w → ℂ) (y : ∀ w, B w → ℂ) (a b : P → ℂ)
       (f : ∀ v : Y, SchwartzBruhat ((W) v.val)) (s : KPTraceCentralTest Δ) (t : KPTraceCentralTest Γ)
@@ -126,7 +128,7 @@ def HasPowerCompression (e : ∀ v : HeightOneSpectrum (𝓞 K),
         (μ v.val) (ν v.val) (a v.val) (b v.val) (f v)) →
     (∀ v ∉ Y, u y (.inl v) = F (.inl v)) → (∀ v, u y (.inr v) = F (.inr v)) →
     (∀ v : Y, b v.val ≠ 0) → t.μ = τ → s.μ.IsHaarMeasure →
-    C.HasMatchingTensor m p χ Ω Y l y →
+    C.HasMatchingTensor m p χ Ω Y l y kind →
     C.HasProductCuts hδ χ Ω dg (kpTensorCentralAverages m ((χ') χ) l) (u y) s t A T →
     HasSum (fun j : X => if C.LiftsOutside e R hδ Y j.val then
         (∏ v : Y, Character.distribution (ν v.val) (π j v.val) (hπ j v.val) (f v)) * d j else 0)
@@ -144,7 +146,7 @@ variable [∀ w, BorelSpace (C.datum.localCocycle w).Extension]
 
 /-- Isolate the summands lifting the source outside `Y`, then remove the
 common product of nonzero local multipliers from the selected sum. -/
-theorem exists_powerCompression (e : ∀ v : HeightOneSpectrum (𝓞 K),
+theorem exists_powerCompressionOfKind (e : ∀ v : HeightOneSpectrum (𝓞 K),
       FiniteCompletion K v ≃+* (HeightOneSpectrum.adicAbv K v).Completion)
     (R : CuspidalOperatorRealization K r) (hR : CuspidalPairPoles.IsTrivialOnSplitCentre R)
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1) (hμ : dg.map projM = μG₀)
@@ -160,7 +162,7 @@ theorem exists_powerCompression (e : ∀ v : HeightOneSpectrum (𝓞 K),
     letI : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
     ∀ (μ : ∀ v : P, Measure ((G) v)) (ν : ∀ v : P, Measure ((W) v))
       [∀ v, (μ v).IsHaarMeasure] [∀ v, (ν v).IsHaarMeasure] (hπ : ∀ j v, IsAdmissible (π j v)),
-      ∃ d, C.HasPowerCompression hδ e R hR X dg τ χ Ω m p F Y S π μ ν hπ d := by
+      ∃ d, C.HasPowerCompression hδ e R hR X dg τ χ Ω m p F Y S π μ ν hπ d matchKind := by
   let : ∀ v : P, TopologicalSpace ((W) v) := fun v => (S v).topology
   let : ∀ v : P, MeasurableSpace ((G) v) := fun _ => borel _
   let : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
@@ -184,5 +186,12 @@ theorem exists_powerCompression (e : ∀ v : HeightOneSpectrum (𝓞 K),
   exact (hd l y a b f t _ htr hout hinf ht hτ hp.2 hh.1).2
     (Finset.prod_ne_zero_iff.mpr fun v _ => hb v) _ _ hh.2.2
 
+end KPTraceCoverData
+
+namespace KPTraceCoverData
+/-- Specialization to pointwise matching at infinity. -/
+theorem exists_powerCompression :
+    type_of% (@exists_powerCompressionOfKind .pointwise) :=
+  @exists_powerCompressionOfKind .pointwise
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

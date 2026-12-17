@@ -1,0 +1,7 @@
+# Stability of compact bottom spaces for the character grading
+
+`compactGradingPoint` is $Z=iD$, where $D$ is the real compact generator from `VoganWeightGrading`. The grading used to present a theta-stable parabolic $Q$ need not be specified by $D$. Assuming `HasRootGeometry` for the character, compare the Levi range and nilradical with those of the character's `thetaParabolic`. Their descriptions in terms of Cartan and root spaces agree. Hence the Levi range is the kernel of $\operatorname{ad}Z$, the nilradical is the positive part and their sum is the nonnegative part. The sum equals the Lie algebra of $Q$ by the decomposition using the Levi projection.
+
+In particular, any compact Lie algebra element commuting with $Z$ lifts to the compact Levi Lie algebra. The proof uses compatibility of the inclusion with the complex Cartan involution and injectivity of the inclusion. Any compact group element fixing $Z$ normalizes the nonnegative Lie algebra, so also lifts to the compact Levi subgroup.
+
+Consider the range of a twisted intertwiner as in `VoganTwistedIntertwiner`, annihilated by the compact nilradical. The differential formula on the compact Levi gives stability in degree zero, while positive grades act by zero. The group intertwining rule gives stability under the inverse of any compact element fixing $Z$. These are the two stability properties in `VoganCompactType.TopConditions`.

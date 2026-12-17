@@ -196,7 +196,8 @@ theorem HasProductCuts.cofiniteTrace {s : KPTraceCentralTest Δ} {t : KPTraceCen
     (hloc : ∀ v, IsKPIrreducibleMeticLocalComponent n S v (e v))
     (hχ : S.HasCentralCharacter χ)
     (hΩ : IsKPCompatibleCentralCharacter hζ c C.hc C.ρ C.hJ C.s C.hs C.rationalLift C.ε.val χ Ω)
-    {Y : Finset (Global.FinitePlace K)} (hm : C.HasEllipticMatchingFactors Y F U)
+    {Y : Finset (Global.FinitePlace K)} {kind : InfiniteMatchKind}
+    (hm : C.HasEllipticMatchingFactors Y F U kind)
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1) (hμ : μG.map P = μG₀)
     (hn : δ ≠ 0) {X : Set (Submodule ℂ (Lp ℂ 2 δ))} (hX : IsKPSectorExpansion hδ C.ε.val Ω X) :
     C.HasCofiniteTrace hδ e S X t μG U (fun i => kpDiscreteTraceWeight X T i.val)

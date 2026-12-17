@@ -117,7 +117,8 @@ private local instance (R : CuspidalOperatorRealization K r) :
 
 /-- Isolate the trace of the linear test on the cuspidal closure of `S`.
 The sum uses the entire fixed central sector and no local condition inside `V`. -/
-theorem HasEllipticMatchingFactors.isolatedTrace (hm : C.HasEllipticMatchingFactors Y f F)
+theorem HasEllipticMatchingFactors.isolatedTrace {kind : InfiniteMatchKind}
+    (hm : C.HasEllipticMatchingFactors Y f F kind)
     (hY : Y ⊆ V) (hu : C.HasOutsideUnits V f F)
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1) (hμ : dg.map π = δ)
     (hf : IsKPRestrictedTest J (kpTraceLinearRestriction (Nat.succ_ne_zero r) s.ω) f)

@@ -488,6 +488,31 @@ private lemma proj_bijective [Module A X] [IsScalarTower A B X]
   refine ⟨LinearMap.injective_of_comp_eq_id _ _ hid, fun x => ⟨r x, ?_⟩⟩
   simp only [hr, map_sum, map_smul, LinearMap.liftBaseChange_one_tmul, h, one_smul]
 
+include s in
+/-- Any module realizing the matching pairs for a square of scalars is finite projective
+and the two projections exhibit extension of scalars. -/
+theorem Square.matchingPairs [Module.Finite B X] [Module.Projective B X]
+    [Module.Finite C Y] [Module.Projective C Y]
+    [Module A X] [IsScalarTower A B X] [Module A Y] [IsScalarTower A C Y]
+    (p : M →ₗ[A] X) (q : M →ₗ[A] Y) (hw : ∀ w, Match e (p w) (q w))
+    (he : ∀ v w, p v = p w → q v = q w → v = w)
+    (hl : ∀ x y, Match e x y → ∃ w, p w = x ∧ q w = y) :
+    (Module.Finite A M ∧ Module.Projective A M) ∧
+      Function.Bijective (p.liftBaseChange B) ∧ Function.Bijective (q.liftBaseChange C) := by
+  obtain ⟨ι, hι, x, y, l, m, h⟩ := compatibleBasis s e
+  choose z hx hy using fun t => hl _ _ (h.vec t)
+  choose u hu hv using fun t => descendLinear s (((l t).restrictScalars A).comp p)
+    (((m t).restrictScalars A).comp q) (fun w => (h.covec t).eval (hw w))
+  change ∀ t w, i₀ (u t w) = l t (p w) at hu
+  change ∀ t w, j₀ (u t w) = m t (q w) at hv
+  have hz : ∀ w : M, ∑ t, u t w • z t = w := by
+    intro w
+    apply he
+    · simp only [map_sum, map_smul, hx, ← IsScalarTower.algebraMap_smul B (u _ w), hu, h.left, one_smul]
+    · simp only [map_sum, map_smul, hy, ← IsScalarTower.algebraMap_smul C (u _ w), hv, h.right, one_smul]
+  exact ⟨finite_of_dual hz, proj_bijective hz p l hu (by simp only [hx]; exact h.left),
+    proj_bijective hz q m hv (by simp only [hy]; exact h.right)⟩
+
 /- On the module of pairs, descend each dual vector by the cartesian
 property of the scalar square. The two projection maps recover the pieces. -/
 include s in
@@ -496,7 +521,6 @@ private theorem effective [Module.Finite B X] [Module.Projective B X]
     ∃ (M : ModuleCat.{u} A), finiteProjective A M ∧
       ∃ (a : B ⊗[A] M ≃ₗ[B] X) (b : C ⊗[A] M ≃ₗ[C] Y),
         ∀ z : M, Match e (a (1 ⊗ₜ[A] z)) (b (1 ⊗ₜ[A] z)) := by
-  obtain ⟨ι, hι, x, y, l, m, h⟩ := compatibleBasis s e
   let := Module.compHom X i₀
   let := Module.compHom Y j₀
   let := IsScalarTower.of_compHom A B X
@@ -519,30 +543,10 @@ private theorem effective [Module.Finite B X] [Module.Projective B X]
       rw [one_tmul_smul, one_tmul_smul, map_smul, s.eq, hv] }
   let p : P →ₗ[A] X := (LinearMap.fst A X Y).comp P.subtype
   let q : P →ₗ[A] Y := (LinearMap.snd A X Y).comp P.subtype
-  let z : ι → P := fun t => ⟨(x t, y t), h.vec t⟩
-  choose u hu hv using fun t => descendLinear s (((l t).restrictScalars A).comp p)
-    (((m t).restrictScalars A).comp q) (fun w => (h.covec t).eval w.property)
-  change ∀ t w, i₀ (u t w) = l t (p w) at hu
-  change ∀ t w, j₀ (u t w) = m t (q w) at hv
-  have hz : ∀ w : P, ∑ t, u t w • z t = w := by
-    intro w
-    apply Subtype.ext
-    apply Prod.ext
-    · change p (∑ t, u t w • z t) = p w
-      rw [map_sum]
-      simp only [map_smul]
-      change ∑ t, i₀ (u t w) • x t = p w
-      simp_rw [hu]
-      exact (h.left (p w)).trans (one_smul _ _)
-    · change q (∑ t, u t w • z t) = q w
-      rw [map_sum]
-      simp only [map_smul]
-      change ∑ t, j₀ (u t w) • y t = q w
-      simp_rw [hv]
-      exact (h.right (q w)).trans (one_smul _ _)
-  refine ⟨ModuleCat.of A P, finite_of_dual hz,
-    LinearEquiv.ofBijective _ (proj_bijective hz p l hu h.left),
-    LinearEquiv.ofBijective _ (proj_bijective hz q m hv h.right), ?_⟩
+  obtain ⟨hP, hp, hq⟩ := s.matchingPairs e p q (fun w => w.property)
+    (fun _ _ h₁ h₂ => Subtype.ext (Prod.ext h₁ h₂)) (fun x y h => ⟨⟨(x, y), h⟩, rfl, rfl⟩)
+  refine ⟨ModuleCat.of A P, hP,
+    LinearEquiv.ofBijective _ hp, LinearEquiv.ofBijective _ hq, ?_⟩
   intro w
   change Match e (p.liftBaseChange B (1 ⊗ₜ[A] (w : P))) (q.liftBaseChange C (1 ⊗ₜ[A] (w : P)))
   rw [LinearMap.liftBaseChange_one_tmul, LinearMap.liftBaseChange_one_tmul]
@@ -576,6 +580,21 @@ private lemma dual_form (r : N →ₗ[A] A) : Dual E (form B r) (form C r) := by
     simp only [form_one, s.eq]
   intro z
   exact DFunLike.congr_fun he z
+
+include s hE in
+/-- In the two scalar extensions of a finite projective module, each matching pair
+comes from a unique element of the module. -/
+theorem Square.uniqueMatch [Module.Finite A N] [Module.Projective A N]
+    (b : B ⊗[A] N) (c : C ⊗[A] N) (h : Match E b c) :
+    ∃! z : N, (1 : B) ⊗ₜ[A] z = b ∧ (1 : C) ⊗ₜ[A] z = c := by
+  obtain ⟨n, x, l, hl⟩ := dualBasis A N
+  choose u hu hv using fun t => s.lift _ _ ((dual_form s E hE (l t)).eval h)
+  have hb : (1 : B) ⊗ₜ[A] (∑ t, u t • x t) = b := by
+    simp only [tmul_sum, one_tmul_smul, hu]
+    exact expand hl b
+  refine ⟨∑ t, u t • x t, ⟨hb, ?_⟩, fun w hw => tensor_inj s.inj (hw.1.trans hb.symm)⟩
+  simp only [tmul_sum, one_tmul_smul, hv]
+  exact expand hl c
 
 private def coeff {R : Type u} [CommRing R] [Algebra A R]
     (g : R ⊗[A] M →ₗ[R] R ⊗[A] N) (r : N →ₗ[A] A) : M →ₗ[A] R :=

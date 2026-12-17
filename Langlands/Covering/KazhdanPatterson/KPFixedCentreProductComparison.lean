@@ -79,8 +79,9 @@ theorem IsCoverProduct.ellipticAt {s b : M → ℂ} {F : ∀ i, (C.datum.localCo
 /-- Matching with regular elliptic support on both sides at a common
 distinguished place. -/
 def HasEllipticMatchingFactors (Y : Finset (Global.FinitePlace K))
-    (f : ∀ w : P, (L) w → ℂ) (F : ∀ i, (C.datum.localCocycle i).Extension → ℂ) : Prop :=
-  C.HasMatchingFactors Y f F ∧ ∃ v ∈ Y, IsEllipticSupported (f (.inl v)) ∧
+    (f : ∀ w : P, (L) w → ℂ) (F : ∀ i, (C.datum.localCocycle i).Extension → ℂ)
+    (kind : InfiniteMatchKind := .pointwise) : Prop :=
+  C.HasMatchingFactors Y f F kind ∧ ∃ v ∈ Y, IsEllipticSupported (f (.inl v)) ∧
     ∀ y, F (.inl v) y ≠ 0 → IsRegularElliptic y.right
 
 variable {Y V : Finset (Global.FinitePlace K)}
@@ -92,13 +93,14 @@ local notation "i" => (⟨fun w : W => Sum.inl w.val, Sum.inl_injective.comp Sub
 local notation "J" => Fin (r+2) × Bool
 
 /-- The distinguished elliptic place is unchanged by outside insertion. -/
-theorem HasEllipticMatchingFactors.word (hm : C.HasEllipticMatchingFactors Y f F) (hY : Y ⊆ V)
+theorem HasEllipticMatchingFactors.word {kind : InfiniteMatchKind}
+    (hm : C.HasEllipticMatchingFactors Y f F kind) (hY : Y ⊆ V)
     (h : ∀ w : W, C.IsTameUnitPair w.val (f (i w)) (F (i w)))
     {U : ∀ w : W, List J → ((C.datum.localCocycle (.inl w.val)).Extension → ℂ) →
       (C.datum.localCocycle (.inl w.val)).Extension → ℂ}
     (hU : ∀ w : W, C.IsTameWordOperator w.val (U w))
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1) (l : List (W × J)) :
-    C.HasEllipticMatchingFactors Y (kpTraceLinearInsert l f) (C.coverWordInsert U l F) := by
+    C.HasEllipticMatchingFactors Y (kpTraceLinearInsert l f) (C.coverWordInsert U l F) kind := by
   obtain ⟨hm,v,hv,hel,hec⟩ := hm
   refine ⟨hm.word C hY h hU ho hr l, v, hv, ?_⟩
   let S := (l.map Prod.fst).toFinset
@@ -130,7 +132,8 @@ variable [T2Space (C.datum.cocycle.Extension ⧸ kpSplitCentreLift C.datum)]
 
 /-- Equal traces for matched full products with regular elliptic support at
 one distinguished place and compatible Haar measures on the two groups. -/
-theorem HasEllipticMatchingFactors.compare (hm : C.HasEllipticMatchingFactors Y f F)
+theorem HasEllipticMatchingFactors.compare {kind : InfiniteMatchKind}
+    (hm : C.HasEllipticMatchingFactors Y f F kind)
     (hf : ∀ w, Continuous (f w)) (hF : ∀ w, Continuous (F w))
     (hμ : dg.map π = dx) {s : KPTraceCentralTest Δ} {t : KPTraceCentralTest Γ} {z b : ℂ}
     (hs : IsLinearProduct s.full f) (ht : IsCoverProduct C.datum t.full F)
@@ -149,7 +152,8 @@ theorem HasEllipticMatchingFactors.compare (hm : C.HasEllipticMatchingFactors Y 
   have hb' : kpTraceCentralTrace Γ ((q).comp σ) dg t b :=
     ⟨(hc.cut (Nat.succ_ne_zero r) hq.surjective).rational _
       (kpSplitCentreQuotientProjection_rational D σ hσ (Nat.succ_ne_zero r)),hb⟩
-  refine C.compare_of_test_products (Nat.succ_pos r) hm.1 hv hm.2 hf hF hμ s t ?_ ?_ ha hs ht
+  refine C.compare_of_test_products_of_orbital_matching (Nat.succ_pos r) hm.1 hv
+    (MatchesAtInfinity.orbital C hm.2) hf hF hμ s t ?_ ?_ ha hs ht
   · refine hz'.expansion kpTraceNormOneEmbedding_injective kpTraceNormOneEmbedding_range
       (N).subtype continuous_subtype_val (fun _ => rfl) ?_
     intro x hx
@@ -172,7 +176,8 @@ local notation "H" => Lp ℂ 2 ν
 set_option maxHeartbeats 5000000 in
 /-- With pushforward Haar normalization the outside word sums have scalar one.
 The linear moments and a single covered trace-class operator suffice. -/
-theorem HasEllipticMatchingFactors.outsideWordTraces (hm : C.HasEllipticMatchingFactors Y f F)
+theorem HasEllipticMatchingFactors.outsideWordTraces {kind : InfiniteMatchKind}
+    (hm : C.HasEllipticMatchingFactors Y f F kind)
     (hY : Y ⊆ V) (h : ∀ w : W, C.IsTameUnitPair w.val (f (i w)) (F (i w)))
     (ho : KPSphericalOrbitalTransferStatement) (hr : 2 ≤ r+1) (hμ : dg.map π = dx)
     {B : ∀ w : P, Subgroup ((L) w)} {ω : ∀ w : P, Subgroup.center ((L) w) →* ℂˣ}

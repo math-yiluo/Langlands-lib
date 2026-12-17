@@ -13,6 +13,7 @@ open NormalizedTwoCocycle.Extension (inl projection)
 open scoped Classical
 attribute [local instance] trivialCoefficientAction
 namespace KPTraceCoverData
+variable (matchKind : InfiniteMatchKind)
 variable {K : Type} [Field K] [NumberField K] {n r : ℕ} [NeZero n]
   {hζ : (primitiveRoots n K).Nonempty} {c : ℤ} (C : KPTraceCoverData hζ (r+1) c)
 set_option quotPrecheck false
@@ -116,7 +117,8 @@ def HasWeightedComparison (e : ∀ v : HeightOneSpectrum (𝓞 K),
     letI : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
     ∀ (μ : ∀ v : P, Measure ((G) v)) (ν : ∀ v : P, Measure ((W) v))
       [∀ v, (μ v).IsHaarMeasure] [∀ v, (ν v).IsHaarMeasure] (_ : ∀ j v, IsAdmissible (π j v))
-      (_ : ∀ v, IsAdmissible (ρ v)) (_ : ℂ) (_ : X → ℂ), Prop := by
+      (_ : ∀ v, IsAdmissible (ρ v)) (_ : ℂ) (_ : X → ℂ)
+      (_ : optParam InfiniteMatchKind .pointwise), Prop := by
   let : ∀ v : P, TopologicalSpace ((W) v) := fun v => (S v).topology
   let : ∀ v : P, MeasurableSpace ((G) v) := fun _ => borel _
   let : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
@@ -125,7 +127,7 @@ def HasWeightedComparison (e : ∀ v : HeightOneSpectrum (𝓞 K),
   have : ∀ v : P, LocallyCompactSpace ((W) v) := fun v => (S v).locallyCompactSpace
   have : ∀ v : P, TotallyDisconnectedSpace ((W) v) := fun v => (S v).totallyDisconnectedSpace
   have : ∀ v : P, BorelSpace ((W) v) := fun _ => ⟨rfl⟩
-  intro μ ν hμ hν hπ hρ z d
+  intro μ ν hμ hν hπ hρ z d kind
   let u := kpTensorCentralAverages p (kpTraceCoverRestriction D Ω)
   let u₀ := kpTensorCentralAverages m ((χ') χ)
   exact ∀ (l : ∀ w, (L) w → ℂ) (y : ∀ w, B w → ℂ) (a b : P → ℂ)
@@ -136,7 +138,7 @@ def HasWeightedComparison (e : ∀ v : HeightOneSpectrum (𝓞 K),
     (∀ v ∉ Y, u y (.inl v) = F (.inl v)) → (∀ v, u y (.inr v) = F (.inr v)) →
     (∀ v ∉ Y, u₀ l (.inl v) = F₀ (.inl v)) → (∀ v, u₀ l (.inr v) = F₀ (.inr v)) →
     (∀ v : Y, b v.val ≠ 0) → t.μ = τ → s.μ = σ₀ →
-    C.HasMatchingTensor m p χ Ω Y l y →
+    C.HasMatchingTensor m p χ Ω Y l y kind →
     C.HasProductCuts hδ χ Ω dg (u₀ l) (u y) s t A T →
     let q₀ := ∏ v : Y, Character.distribution (ν v.val) (ρ v.val) (hρ v.val) (f v)
     let k := (∏ v : Y, a v.val) * z
@@ -159,7 +161,7 @@ variable [∀ w, BorelSpace (C.datum.localCocycle w).Extension]
 
 /-- For a family of fixed-centre local targets of the source, compare their
 trace products with those of the covered sector lifting outside `Y`. -/
-theorem exists_weightedComparison (e : ∀ v : HeightOneSpectrum (𝓞 K),
+theorem exists_weightedComparisonOfKind (e : ∀ v : HeightOneSpectrum (𝓞 K),
       FiniteCompletion K v ≃+* (HeightOneSpectrum.adicAbv K v).Completion)
     (he : ∀ v, Continuous (e v)) (heK : ∀ v (x : K), e v (algebraMap K (FiniteCompletion K v) x) =
       algebraMap K (HeightOneSpectrum.adicAbv K v).Completion x)
@@ -182,7 +184,7 @@ theorem exists_weightedComparison (e : ∀ v : HeightOneSpectrum (𝓞 K),
       [∀ v, (μ v).IsHaarMeasure] [∀ v, (ν v).IsHaarMeasure] (hπ : ∀ j v, IsAdmissible (π j v))
       (hρ : ∀ v, IsAdmissible (ρ v)) (hπ₀ : ∀ v, IsAdmissible (π₀ v)),
       ∃ z d, HasKPSourceFactor R hR ((ω) χ) σ₀ m F₀ Y μ π₀ hπ₀ z ∧
-        C.HasWeightedComparison hδ e R hR X dg σ₀ τ χ Ω m p F₀ F Y S ρ π μ ν hπ hρ z d := by
+        C.HasWeightedComparison hδ e R hR X dg σ₀ τ χ Ω m p F₀ F Y S ρ π μ ν hπ hρ z d matchKind := by
   let : ∀ v : P, TopologicalSpace ((W) v) := fun v => (S v).topology
   let : ∀ v : P, MeasurableSpace ((G) v) := fun _ => borel _
   let : ∀ v : P, MeasurableSpace ((W) v) := fun _ => borel _
@@ -192,7 +194,7 @@ theorem exists_weightedComparison (e : ∀ v : HeightOneSpectrum (𝓞 K),
   have : ∀ v : P, TotallyDisconnectedSpace ((W) v) := fun v => (S v).totallyDisconnectedSpace
   have : ∀ v : P, BorelSpace ((W) v) := fun _ => ⟨rfl⟩
   intro μ ν hμ₀ hν hπ hρ hπ₀
-  obtain ⟨d,hd⟩ := C.exists_powerCompression hδ e R hR ho hr hμ hn hΩ hX τ m p F Y ha S π h μ ν hπ
+  obtain ⟨d,hd⟩ := C.exists_powerCompressionOfKind matchKind hδ e R hR ho hr hμ hn hΩ hX τ m p F Y ha S π h μ ν hπ
   obtain ⟨_,_,_,_,_,_,h₂,hsc,_,hlc,_,_,_,htm,hkm,hsm⟩ := C.tensorTopology (Nat.succ_ne_zero r)
   let : SecondCountableTopology H := Topology.IsEmbedding.subtypeVal.secondCountableTopology
   let : T2Space H := Topology.IsEmbedding.subtypeVal.t2Space
@@ -215,5 +217,12 @@ theorem exists_weightedComparison (e : ∀ v : HeightOneSpectrum (𝓞 K),
   rw [hsrc, mul_div_assoc] at hsum
   exact hsum
 
+end KPTraceCoverData
+
+namespace KPTraceCoverData
+/-- Specialization to pointwise matching at infinity. -/
+theorem exists_weightedComparison :
+    type_of% (@exists_weightedComparisonOfKind .pointwise) :=
+  @exists_weightedComparisonOfKind .pointwise
 end KPTraceCoverData
 end Langlands.KazhdanPatterson

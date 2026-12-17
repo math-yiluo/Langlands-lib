@@ -1,5 +1,7 @@
 # Power trace sums for an isolated cuspidal compression
 
+The last argument of `HasPowerCompression` selects the condition at infinity in `HasMatchingTensor`. The argument defaults to pointwise matching. `exists_powerCompressionOfKind` also allows orbital matching, since the isolated trace identity holds in either case. Its pointwise specialization is `exists_powerCompression`.
+
 Fix a finite set $Y$ of finite places, a cuspidal source $R$ trivial on the
 split centre, a sector expansion $X$ for the full covered central character,
 and local models $\pi_{j,v}$ for its summands. Fix the averaged covered factors
@@ -22,7 +24,7 @@ for every such realization with the specified complement. The hypotheses
 include the Haar condition on the ordinary central measure of the cut test
 and a prescribed central measure on the covered side.
 
-`exists_powerCompression` derives these coefficients from `exists_powerSum`
+`exists_powerCompressionOfKind` derives these coefficients from `exists_powerSum`
 under its model and measure hypotheses. It assumes rank at least two,
 spherical orbital transfer, the specified pushforward of Haar measure,
 compatibility of the two central characters, a nonzero finite invariant

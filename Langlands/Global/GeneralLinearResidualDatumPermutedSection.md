@@ -1,0 +1,7 @@
+# Adjacent clearing on permuted cuspidal sections
+
+`DatumGramContour.HasPermutedSections` records the inducing data needed after a block permutation $w$. It asks for a real threshold for each $w$ such that the entire `permutationSpan` beyond it consists of cuspidal datum sections for the permuted tuple. Both the rank index and the realization at position $i$ come from position $w^{-1}i$. The identity `permutedSum` reindexes the sum of the block sizes.
+
+`HasAdjacentClearing.of_permutedSections` assumes this section property, triviality of the inducing characters on the split centre, and pointwise clearing for all two-block sections induced by source pairs $i<j$ with the second realization dualized in the pair convention. It proves `HasAdjacentClearing` for the labels combining rank and cuspidal class.
+
+Indeed, at a length-increasing adjacent step the two preimages are in increasing order. For each vector in the span, transport it back to the adelic general linear group. Fixing the complementary Levi coordinates and the compact argument gives a two-block section by `adjacentOuterSection_isSection`. The assumed clearing therefore gives `HasOuterClearing`. Its theorem `adjacent` gives the required value at every point with precisely the equality of source labels as the condition allowing a pole at one. Composing with the adelic homeomorphism recovers the original vector. This reduction leaves the two section and clearing hypotheses to be verified separately.

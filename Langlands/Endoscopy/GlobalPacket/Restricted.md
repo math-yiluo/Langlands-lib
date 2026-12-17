@@ -1,0 +1,11 @@
+# A restricted product of packet occurrences
+
+Arthur §1.5 p. 45 (1.5.3)–(1.5.4) and Mok §2.5 p. 34 (2.5.1)–(2.5.2) take the representation at each place from the local packet and require the corresponding character to be trivial almost everywhere. The global character is the product evaluated on the [diagonal](Localization.md). This construction implements the indexing and character part of those formulas. It does not construct a topological tensor product of representations.
+
+For local [paired packets](../Packet/Pairing.md) $P_v$ on local additive component groups $B_v$, `Restricted P` chooses one occurrence $i_v$ at every place. Its `finite` condition uses the support of the **local** characters $\chi_v$, before any pullback. `label` gives the family of underlying representation labels, which may use outer orbits. Equal labels need not give equal choices or equal pairings. There is no finiteness assumption on the set of places or on the set of global choices.
+
+For any additive maps $l_v:G\to B_v$, `factor` is $\chi_v\circ l_v$ and `pairing` is their product in the group of characters of $G$. `factor_support` and `finite_values` bound the support of the factors and their values by the given finite set. Thus the finite product operation `finprod` is used only in its finite support case. `pairing_eq_prod` computes the same character on every finite superset of the local support, with no ordering. Evaluating there gives `pairing_apply`.
+
+`transport` changes the place indexing by any equivalence and allows a simultaneous change of the local models when corresponding values agree. `change_datum` allows local values to differ by factors $a_v$ of finite multiplicative support with $\prod_v a_v=1$, by splitting the finite product. This isolates the product formula input for Whittaker changes used in AGIKMS Appendix F, p. 220. It does not prove that formula for particular Whittaker data.
+
+`Localization.pairing` specializes to the common component quotients. `pairing_sp` and `pairing_even` move evaluation on the connected presentation inside the product by the two commutative squares. They apply to local pairings on the common quotient by restriction. Packet data already given on connected presentations can use `Restricted.pairing` directly with the corresponding localization maps.
