@@ -1,0 +1,7 @@
+# Propagating pointed tests on the fixed curve
+
+This module applies `component_mono` to the finite étale tests of `EtaleInertiaTestStatement`. `test_square` describes the natural map between two pullbacks of the same test cover. Pasting this square with the comparison of the regular open and the normalized family gives `component_mono_etale`. The two sections are paired with the same chosen section of the test cover. The extra projections are finite étale, so they preserve smoothness and properness where needed.
+
+`component_at_field` identifies component membership of a section at a field-valued point with membership of the corresponding fibre point in the marked component, by base change and the one-point spectrum calculation. For `same_component_test`, the witnesses in `SameComponentOver` must be the canonical lifts to the pullback. This gives `test_iff` for the marked section and any group translate. `stabilizer_iff` gives the comparison without the test cover.
+
+`regular_square` uses the isomorphism on the regular open to identify its inverse image in the normalization as a cartesian pullback. The mark and its translates factor through the open, and equivariance makes their chosen lifts compatible. All have constant coordinate on the fixed curve, so a pointed test supplies compatible sections after pullback. `family_mono` concludes that both the stabilizer and each pointed test set can only increase in the frontier order when comparing rational parameters.

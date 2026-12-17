@@ -1,0 +1,7 @@
+# A continuous adelic block lift preserving the rational splitting
+
+For a block of a positive rank general linear group, `rationalAdelicBlock` lifts its linear inclusion from the KP adelic cover of the block to the KP adelic cover of the whole group, for the same degree and parameter. It intertwines the two rational splittings and acts identically on the central coefficients. On the subgroup where the determinant is an $n$th power of an idele, it agrees with `adelicBlockInclusion`.
+
+Start with `fullAdelicBlock`, constructed from tame-compatible place maps. The determinant of a rational lift projects to the principal idele of the rational determinant. Thus if the determinant belongs to the open subgroup `principalPowerLevel`, its rational generator is an $n$th power. In that case `adelicBlockInclusion_rationalPowerLift` and `fullAdelicBlock_eq` identify the given rational lift with the one in the ambient cover. Apply `exists_correctedLift` with the idelic determinant as abelian coordinate. This matches the rational lifts everywhere without changing the homomorphism over `principalPowerLevel`. The corrected homomorphism agrees with the original on an open neighborhood of the identity, which proves continuity.
+
+The correction preserves the projection at every place. Applying the place evaluation formula for the linear block inclusion and using injectivity of adelic coordinates gives `rationalAdelicBlock_projection`. The coefficient identity follows by restriction to idelic determinant powers.

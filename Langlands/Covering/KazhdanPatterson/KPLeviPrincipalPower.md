@@ -1,0 +1,7 @@
+# An open idelic subgroup detecting principal powers
+
+Let $K$ be a number field containing a primitive $n$th root of unity, with $n>0$. `principalPowerLevel` is an open subgroup of the idele group containing all $n$th powers. A principal idele belongs to it exactly when its generator is an $n$th power in $K^\times$. This gives a subgroup on which a determinant correction of the rational block lift can be required to vanish while allowing the correction to be continuous.
+
+The proof first works in a commutative topological group $G=PH$ with $H$ open, $P\cap H$ finitely generated and $H/H^n$ profinite. By `subgroupPowerClassImage_finite_of_fg`, the image of $P\cap H$ in this quotient is finite. Choose an open subgroup avoiding all its nonidentity elements and let $A$ be its preimage in $H$. Then $J=A G^n$ is open. If $x=a(pb)^n$ lies in $P$ with $a\in A$, $p\in P$ and $b\in H$, then $ab^n\in P\cap H$ has class in the chosen subgroup. Its class is trivial. This makes $ab^n$ a power in $H$ and $x$ a power in $G$.
+
+Use the principal ideles for $P$ and the open subgroup of $S$-unit ideles from `IdelePowerQuotientCover` for $H$. That module gives the required product decomposition and finite generation. `SUnitIdelePowerQuotient` gives profiniteness. The local-to-global result `exists_pow_eq_of_idele_pow_eq_principal` in `KPTraceIdeleKernel` supplies a rational root of every principal idele in $J$.

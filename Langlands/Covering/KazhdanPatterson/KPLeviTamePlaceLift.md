@@ -1,0 +1,7 @@
+# Place block inclusions compatible with tame splittings
+
+For a positive ambient rank, a block shape and KP cover data of the same degree and parameter for the ambient group and each block, `tamePlaceBlock` is a continuous homomorphism from the entire cover of a block at a place to the ambient place cover. Its projection is the ordinary block inclusion. It agrees with `placeBlockInclusion` over determinants that are $n$th powers. At every tame place it carries the lifted level into the ambient lifted level.
+
+This construction combines the determinant correction of `KPLeviLiftCorrection` with the integral splitting comparison of `KPLeviRestrictedBlock`. At a tame finite place, compare two lifts on the integral linear subgroup of the block. The first uses the block level section followed by `placeBlockInclusion`. The second uses the linear block inclusion followed by the ambient level section. For determinant powers, `placeBlockInclusion_tame` puts the first lift in the ambient lifted level. Its projection now determines it uniquely, since this level is the image of a section. The lifts agree there, so `exists_correctedLift` supplies the desired adjustment by a character of the determinant modulo powers. Outside the tame places one can use the original inclusion.
+
+Continuity follows from `continuous_lift_of_isLocalHomeomorph` using the power neighborhoods in the source, the central kernel of exponent dividing $n$ in the target and continuity of the linear block map. No continuous choice of character is required in the algebraic construction.
