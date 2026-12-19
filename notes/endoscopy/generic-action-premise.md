@@ -48,6 +48,17 @@ inputs.
      `P · w⁻¹ · U_w` and needs only `ω ∘ e = ω'` and `ω' ≠ 0` for the Levi
      functionals.
 
+   The modules `JacquetNaturalityProof`, `JacquetComparisonProof` and
+   `OpenCellComparisonProof` in `Langlands.Endoscopy.GenericIntertwining`
+   prove these three statements as the theorems `jacquetNaturality`,
+   `jacquetComparison` and `openCellComparison`. The proof of
+   `openCellComparison` uses a compact open subgroup `N₀` of `U_w` that lies in
+   both compact open subgroups and on which `χ` is trivial. It builds the
+   section of the induced representation that is supported on `P · w⁻¹ · N₀`
+   and takes a value `v` with `ω'(v) ≠ 0` at `w⁻¹`. It continues this section
+   flatly along both lines. Along each line the Jacquet integral is then the
+   constant `μ(N₀) · ω'(v)`, and the theorem `jacquetComparison` concludes.
+
 ## Inputs left as hypotheses
 
 These statements keep the following inputs explicit.
@@ -87,4 +98,14 @@ These statements keep the following inputs explicit.
   - the inflation of the inducing representation to `P` is smooth.
   The module `Langlands.Endoscopy.GenericIntertwining.BlockModels` gives the
   block parabolics `BlockModels.standard` of `GL_N` as instances of
-  `GenericIntertwining.Parabolic`.
+  `GenericIntertwining.Parabolic`. For split `Sp_{2n}` and `SO_{2n+1}` over a
+  p-adic field, the module `Langlands.Endoscopy.Classical.SplitBCJacquetCell`
+  defines the data `standardParabolic F c`, `jacquetCell F c` and
+  `integralModel F b n`. The module
+  `Langlands.Endoscopy.Classical.SplitBCOpenCellStatement` states the
+  geometric hypotheses above for these data, with
+  `integralModel F b n` as the compact open subgroup (its conjunction is
+  `Langlands.Endoscopy.SplitBC.OpenCellHypothesesStatement`). It gives the
+  continuity of the Levi projection `P → M` in place of the smoothness of the
+  inflation, which follows from it for a smooth inducing representation. That
+  module states these facts and does not prove them.
