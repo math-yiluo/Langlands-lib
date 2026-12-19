@@ -1,0 +1,36 @@
+# Weak existence from an orbitally matching supercusp pair
+
+`KPTraceCoverData.HasOrbitalCuspWitness` singles out the input to
+`HasDetectingLocalPair` at the supercusp place $a$. It requires a distinct
+auxiliary place $b$ and one irreducible admissible model of the ordinary
+component at $a$. For arbitrary Haar measures on the two centres the model
+must admit compact tests with nonzero ordinary trace, the two supercusp
+conditions and orbital matching after central averaging. No elliptic support
+condition is imposed at $a$. The lemma `HasOrbitalCuspWitness.localPair`
+transports the witness to another irreducible admissible model by uniqueness
+of the local component and invariance of the trace distribution.
+
+`IsDetectingTensor.exists_weakLift` uses a detecting tensor on a finite set
+$Y$ containing $a$. It extends the empty discrete family to a sector expansion
+and realizes both tests by product cuts. Source detection factors the ordinary
+trace as a nonzero constant times the nonzero local traces over $Y$.
+`isolatedTrace` uses pointwise matching only on $Y\setminus\{a\}$, with
+orbital matching at $a$ and spherical transfer in the tail. The resulting
+nonzero sum over the cover spectrum supplies a discrete genuine representation
+in the prescribed central sector matching the source off $Y$.
+
+`exists_weakLift_of_orbitalCusp` applies this argument in rank at least two
+over a totally complex number field. It assumes a cuspidal source trivial on
+the split centre and spherical at infinity, irreducible metic local components,
+a compatible pair of central characters with the prescribed source character,
+fixed-centre local targets, the witness at $a$ and an auxiliary discrete
+series component at $b$. It uses a finite nonzero invariant quotient measure
+and compatible bicontinuous identifications of completions. The archimedean
+construction gives one detecting pair and suitable measures. The proof takes
+$Y$ large enough for source detection, tame targets and outside units, with
+both designated places included. `detectingLocalPair_of_ne` fills every
+other finite factor, imposing elliptic support at $b$, and
+`HasOutsideUnits.exists_detectingTensor` assembles the tensor. The conclusion
+is `IsWeakFixedCentreLift`, which requires local matching at all but finitely
+many places. This argument neither constructs the supercusp witness nor proves
+uniqueness or matching at the exceptional places.

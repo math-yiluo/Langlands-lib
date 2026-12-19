@@ -1,0 +1,9 @@
+# Detecting the identity component by branch evaluation
+
+`Langlands.Ngo.Local.weilFibreComponents` proves `WeilFibreComponentsStatement`. Write $n=|W|$, let $p:C\to K$ be the chosen branch, and write $X_I$ for the character coinvariants of the action through $\pi:I\to W$. The stabilizer of $p$ is exactly the image of $\pi$.
+
+Suppose the evaluation of $z$ lies in the identity component. By `diagonalPoint_neutral_iff`, the corresponding character of $X_I$ kills every torsion element. In particular it kills the kernel of multiplication by $n$, since $n>0$. The field $K$ is algebraically closed, so `imageDual` gives a character $\psi$ of $X_I$ whose composite with multiplication by $n$ is the evaluated character. Under `coinvariantDualEquiv`, this says that the evaluation has an $n$th root fixed by $I$, hence by the stabilizer of $p$.
+
+The isomorphism $C\otimes_K K\simeq C$ intertwines the $W$-actions and identifies branch evaluation with composition by $p$. Since the branches form one orbit and $n$ is invertible in $K$, `FixedWeil.equivariantRoots` lifts the prescribed root to an equivariant character over $C$. Transporting it back gives $y$ with $y^n=z$. Now `FixedWeil.normComponents` gives $\varphi(z)=1$ for every group homomorphism constant on integral affine families.
+
+Conversely, let $x\in X$ have class killed by a positive integer $m$ in $X_I$. Evaluating at $p$ and then at $x$ defines a homomorphism to $K^\times$. For a family over a domain $A$, the same evaluation gives a unit $a$ satisfying $a^m=1$ because the character factors through $X_I$. The polynomial $Z^m-1$ splits over $K$, so one of its linear factors vanishes at $a$ in the domain $A$. Thus $a$ comes from $K$, and `neronEvaluation_naturality` shows that both specializations give the same value. Applying the hypothesis to each of these homomorphisms makes the branch evaluation trivial on all torsion classes. By `fixedTorusComponents` it lies in the identity component.
