@@ -22,6 +22,8 @@ results are its Lean declarations.
 
 - [Ngô’s nonstandard fundamental lemma and the paired elliptic comparison](../notes/endoscopy/ngo-nonstandard.md) — Explains the two lattice indices and the measure conventions, traces the local and global implications of Ngô §8.8 and describes the fine stable input in Halleck-Dubé §17.
 
+- [The generic-action premise of AGIKMS Theorem D.2.1](../notes/endoscopy/generic-action-premise.md) — Reduces the scalar of the paired intertwining operator on the generic constituent to Whittaker-functional and open-cell statements and lists the inputs they keep as hypotheses.
+
 - [Kazhdan–Patterson covers and local representations](../notes/covering/kazhdan-patterson-local-ledger.md) — Source locators and Lean declarations for the covers, genuine local representations, multisegment classifications, exceptional representations, global Eisenstein series and their Whittaker coefficients, the scope of the compact-finite continuation and residue theorems, compact averaging for finite-place isotypy, and the local and global metaplectic correspondence.
 
 - [The centre and the meticity witness in the global metaplectic correspondence](../notes/covering/kp-global-lift.md) — Compares the finite-place forms of Flicker–Kazhdan §28, the conditional twisting obstruction and the trace hypotheses needed for uniqueness.

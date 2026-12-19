@@ -1,0 +1,90 @@
+# The generic-action premise of AGIKMS Theorem D.2.1
+
+Source: Atobe, Gan, Ichino, Kaletha, Mínguez and Shin, *Local intertwining
+relations and co-tempered A-packets of classical groups*, arXiv:2410.13504v3,
+Appendix D.2 (the assumptions before Theorem D.2.1), §1.8 (Theorem 1.8.1) and
+§6.3 (the lemma computing `⟨ũ, π̃_M⟩ π̃_M(w_u)`).
+
+## The premise
+
+Let `P = MN` be a proper parabolic subgroup, `φ_M` a tempered parameter of
+`M`, and `π_{M,𝔴}` the unique `𝔴_M`-generic member of its packet. By
+Rodier's heredity, `I_P(π_{M,𝔴})` has a unique `𝔴`-generic constituent `π_𝔴`.
+The operator `⟨u, π̃_{M,𝔴}⟩ R_P(w_u, π̃_{M,𝔴}, φ_M)` preserves `π_𝔴` and acts
+on it by a scalar. Theorem D.2.1 assumes that this scalar is `1`. The paper
+derives this for classical groups from Theorem 1.8.1(1) and the lemma of §6.3.
+
+In the Library the premise is the predicate
+`Langlands.Endoscopy.Tempered.FixesGeneric`, which is a hypothesis of
+`Langlands.Endoscopy.Tempered.GenericCoefficientStatement`.
+
+## Reduction to Whittaker functionals
+
+The following statement modules break the premise into Whittaker-functional
+inputs.
+
+1. `Langlands.Endoscopy.Tempered.FixesGenericOfWhittakerStatement`. A family
+   of self-intertwiners `T b` gives `FixesGeneric T D U χ` if two conditions
+   hold wherever the `(U, χ)`-functionals of `R b` are nonzero. They must form
+   a line, and `T b` must preserve a nonzero one. Irreducibility of the
+   summands is the only other input. The module
+   `Langlands.Endoscopy.Tempered.FixesGenericOfWhittakerProof` proves it as
+   the theorem `fixesGenericOfWhittaker`.
+2. `Langlands.Endoscopy.Tempered.SelfMapFixesGenericStatement`. This case is
+   the paired operators `w.selfMap (π b) (R b) (A b)` on `P.ind (π b)`. Three
+   hypotheses together give `FixesGeneric`: the functionals form a line;
+   Theorem 1.8.1(1), as `Ωw ∘ R b = Ω` for some nonzero `Ω`; and the
+   compatibility `Ω ∘ P.map (A b) = Ωw` of the paired extension `A b` with the
+   functionals.
+3. The compatibility in 2 compares two Jacquet functionals, each continued to
+   zero along its own line of twists. The relevant statements are:
+   - `Langlands.Endoscopy.GenericIntertwining.JacquetNaturalityStatement`, for
+     a Levi equivalence constant along the line;
+   - `Langlands.Endoscopy.GenericIntertwining.JacquetComparisonStatement`, a
+     criterion by one flat test section on which both Jacquet integrals have the
+     same nonzero value;
+   - `Langlands.Endoscopy.GenericIntertwining.OpenCellComparisonStatement`.
+     This replaces the test section by the geometry of the open cell
+     `P · w⁻¹ · U_w` and needs only `ω ∘ e = ω'` and `ω' ≠ 0` for the Levi
+     functionals.
+
+## Inputs left as hypotheses
+
+These statements keep the following inputs explicit.
+
+- **Multiplicity one for the induced representation.** By definition,
+  `Parabolic.ind π` is
+  `Induction.normalizedSmoothInduced D.P D.half (π.comp D.split.projection)`.
+  This is the induced representation of
+  `Langlands.Whittaker.BruhatHeredityStatement` with `q = D.split.projection`
+  and `δ = D.half`. Under the hypotheses of that statement, there is a linear
+  equivalence `functionals Uₘ χₘ π ≃ₗ[ℂ] functionals U χ (D.ind π)`. Those
+  hypotheses are: `P` and `U` closed, `P \ G` compact, every compact subset
+  of `U` in a compact subgroup, `ker χ` open, the Bruhat geometry `HeredityGeometry` with the
+  Levi character `χₘ`, and a smooth inflation of `π`. So the finrank-one
+  hypothesis of 1 and 2 follows from uniqueness of Whittaker models for the
+  Levi, a product of general linear groups and a smaller classical group,
+  together with `HeredityGeometry` for the classical group. The module
+  `Langlands.Representation.Whittaker.BruhatHeredityProof` proves the heredity
+  as the theorem `Langlands.Whittaker.bruhatHeredity`.
+- **Theorem 1.8.1(1).** This is the equation
+  `Langlands.Endoscopy.GenericIntertwining.Lift.WhittakerEquation` in the
+  module `Langlands.Endoscopy.GenericIntertwining.Equations`.
+- **The paired extension.** The operator `A b` is
+  `⟨ũ, π̃_M⟩ π̃_M(w_u)` from the extension of `π_{M,𝔴}` to `M ⋊ ⟨w_u⟩`.
+  The lemma of §6.3 identifies it in two cases: as `⟨s₀, π₀⟩ π_M(w̃_u)` when
+  `u = s₀`, and as `𝒜_{w_u} ⊗ id_{π₀}` when `u = u₁`. The input needed
+  here is that `A b` preserves the Levi Whittaker functional `ω`.
+- **Open-cell geometry of the classical group.** These are the hypotheses of
+  `OpenCellComparisonStatement`, for the standard parabolic `P` of an
+  isotropic flag and the maximal unipotent subgroup `U` with its generic
+  character `χ`:
+  - `P` and `U_w` are closed;
+  - `(p, n) ↦ p · w⁻¹ · n` is an open embedding of `P × U_w` into `G`;
+  - the representative `w` lies in the compact open subgroups used for the
+    continuation;
+  - the kernel of `χ` on `U_w` is open;
+  - the inflation of the inducing representation to `P` is smooth.
+  The module `Langlands.Endoscopy.GenericIntertwining.BlockModels` gives the
+  block parabolics `BlockModels.standard` of `GL_N` as instances of
+  `GenericIntertwining.Parabolic`.
