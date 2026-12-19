@@ -98,14 +98,56 @@ These statements keep the following inputs explicit.
   - the inflation of the inducing representation to `P` is smooth.
   The module `Langlands.Endoscopy.GenericIntertwining.BlockModels` gives the
   block parabolics `BlockModels.standard` of `GL_N` as instances of
-  `GenericIntertwining.Parabolic`. For split `Sp_{2n}` and `SO_{2n+1}` over a
-  p-adic field, the module `Langlands.Endoscopy.Classical.SplitBCJacquetCell`
-  defines the data `standardParabolic F c`, `jacquetCell F c` and
-  `integralModel F b n`. The module
-  `Langlands.Endoscopy.Classical.SplitBCOpenCellStatement` states the
-  geometric hypotheses above for these data, with
-  `integralModel F b n` as the compact open subgroup (its conjunction is
-  `Langlands.Endoscopy.SplitBC.OpenCellHypothesesStatement`). It gives the
-  continuity of the Levi projection `P → M` in place of the smoothness of the
-  inflation, which follows from it for a smooth inducing representation. That
-  module states these facts and does not prove them.
+  `GenericIntertwining.Parabolic`. For the classical groups below, over a
+  p-adic field, `G` is a matrix subgroup of `GeneralLinear` with the subspace
+  topology. In place of the smoothness of the inflation, the statements give
+  the continuity of the Levi projection `P → M`, from which the smoothness
+  follows for a smooth inducing representation.
+  - *Split `Sp_{2n}` and `SO_{2n+1}`.* The module
+    `Langlands.Endoscopy.Classical.SplitBCJacquetCell` defines the data
+    `standardParabolic F c`, `jacquetCell F c` and the compact open subgroup
+    `integralModel F b n`. The module
+    `Langlands.Endoscopy.Classical.SplitBCOpenCellStatement` states the
+    hypotheses above for these data as
+    `Langlands.Endoscopy.SplitBC.OpenCellHypothesesStatement`, and the module
+    `Langlands.Endoscopy.Classical.SplitBCOpenCellProof` proves it as
+    `Langlands.Endoscopy.SplitBC.openCellHypothesesStatement`. The statement
+    `Langlands.Endoscopy.SplitBC.LeviHypothesesStatement` of the module
+    `Langlands.Endoscopy.Classical.SplitBCLeviStatement` identifies `P` with
+    the stabilizer of the isotropic flag and `M` with the product
+    `GL_{k₁} × … × GL_{k_t} × G₀`; the module
+    `Langlands.Endoscopy.Classical.SplitBCLeviProof` proves it as
+    `Langlands.Endoscopy.SplitBC.leviHypothesesStatement`.
+  - *Quasi-split `SO_{2m+2}`*, with a split or nonsplit binary plane of
+    discriminant `d`. The module
+    `Langlands.Endoscopy.Classical.EvenOrthogonalJacquetCell` defines the data
+    `standardParabolic F s`, `jacquetCell F s` and the compact open subgroup
+    `integralModel F s` on the matrix model
+    `EvenOrthogonal.MatrixModel.points m d`. The module
+    `Langlands.Endoscopy.Classical.EvenOrthogonalOpenCellStatement` states the
+    hypotheses above for these data as
+    `Langlands.Endoscopy.EvenOrthogonal.MatrixModel.OpenCellHypothesesStatement`,
+    and the module
+    `Langlands.Endoscopy.Classical.EvenOrthogonalOpenCellProof` proves it as
+    `Langlands.Endoscopy.EvenOrthogonal.MatrixModel.openCellHypothesesStatement`.
+    The statement
+    `Langlands.Endoscopy.EvenOrthogonal.MatrixModel.LeviHypothesesStatement` of
+    the module `Langlands.Endoscopy.Classical.EvenOrthogonalLeviStatement`
+    gives an isomorphism from the group `EvenOrthogonal.special m d` onto the
+    matrix model carrying `s.connectedP` onto `P` and `s.connectedM` onto `M`.
+    It identifies `M` with `s.cuts.Blocks F × special (m - s.cuts.last) d`
+    when `s` has no wing or `s.cuts.last = m`, and with `c.finish.Blocks F`
+    for the flag `⟨c, some r⟩` with a wing `r`, `r ^ 2 = d`. The module
+    `Langlands.Endoscopy.Classical.EvenOrthogonalLeviProof` proves it as
+    `Langlands.Endoscopy.EvenOrthogonal.MatrixModel.leviHypothesesStatement`.
+  - *Groups not covered.* These modules do not realize the quasi-split
+    unitary groups `U_N`. For the Siegel parabolic of a hyperbolic hermitian
+    space, the module `Langlands.Group.Unitary.Hyperbolic` defines
+    `siegelParabolic` and `weylElement`, and the module
+    `Langlands.Group.Unitary.BigCell` proves
+    `UnitaryGroup.isInBigCell_iff_det_ne_zero`. The statements above concern
+    the connected group `SO_{2m+2}`, not the disconnected group `O_{2m+2}` of
+    AGIKMS D.2.2. For the latter, the module
+    `Langlands.Endoscopy.Classical.EvenOrthogonalParabolic` defines the
+    parabolic `s.parabolic`, the Levi `s.levi` and the group
+    `EvenOrthogonal.pairNormalizer m d`, the group `T` of AGIKMS §1.2.
