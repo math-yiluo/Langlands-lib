@@ -1,0 +1,9 @@
+# Spherical projection of the normalized section comparison
+
+`KPTracePlace.symbolProjection` proves `SymbolProjectionStatement`. Assume normalized integral splitting, $n$ prime to the residue characteristic and $|n|_F=1$. Transport a spherical ordinary automorphic object along a topological field isomorphism from a $p$-adic field. Its distribution times `factor` has `HasRegularProjection`.
+
+This property assigns an exponent multiset to the ordinary source and to every genuine term. Their sizes have a common bound. There is a tuple $z$ at which `kpCellProjection` gives one on the source and a natural number on every genuine term. For every strict weight there is a single matching pair realizing all these cell character sums as traces up to a common nonzero factor independent of the weight. `RegularMatch` requires the $n$th powers on the ordinary nonzero locus to be regular semisimple. The covering nonzero locus must project to regular semisimple matrices whose determinants are $n$th powers.
+
+## Proof
+
+Choose a uniformizer with standard generators and an opposite ordering of the spherical spectrum. On the ordinary side `kpCellProjection_linear` gives one. On the covering side take the sum of the multisets indexed by a center-degree period of Hilbert symbol twists. Each twist is irreducible, so uniform admissibility at the lifted upper Iwahori bounds the sizes of the individual multisets. Add these bounds over the fixed period. By `kpSectionCellCount_eq`, each twist contributes the Weyl stabilizer size to the count of $z$ if its section spectrum agrees with the prescribed one and zero otherwise. Division by this stabilizer size gives precisely `symbolMultiplicity`, with each index counted separately. Finally `regularSection` supplies the support and matching assertions for the uniformizer diagonal and `symbolExpansion` gives the trace identities with the common nonzero factor.

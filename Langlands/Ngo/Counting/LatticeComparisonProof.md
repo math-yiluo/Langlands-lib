@@ -7,16 +7,25 @@ of their normalized character masses to every positive degree. Degree one
 recovers the conclusion of Ngô, *Le lemme fondamental pour les algèbres de
 Lie*, Corollary 8.1.14, pp. 140–141, in this scheme setting.
 
-The proof compares degree \(n\) with arbitrarily large prime multiples
-\(np\). It uses geometric points and the finite component average directly.
-The coefficient isomorphism gives characteristic zero, which permits the
-use of rational linear functionals. The argument needs neither a trace
-formula nor separatedness of the space quotient.
+The general argument is the theorem
+`Langlands.Ngo.Counting.degreeMassComparison`. It assumes the hypotheses
+of `LatticeComparisonStatement` on the two actions, with
+`HasFiniteTypeLatticeQuotients` from
+[`FiniteQuotientComparison`](FiniteQuotientComparison.md) in place of
+`HasFiniteLatticeQuotients`, so the space quotients need not be separated.
+It involves no prime \(\ell\): the coefficients lie in any field \(K\) of
+characteristic zero. Otherwise its conclusion is that of
+`LatticeComparisonStatement`. The proof compares degree \(n\) with
+arbitrarily large prime multiples \(np\). It uses geometric points and the
+finite component average directly. Characteristic zero permits the use of
+rational linear functionals. The argument needs neither a trace formula
+nor separatedness of the space quotient.
 
 ## Passing to a finite type quotient
 
-Consider one action and write \(A_n\) for `degreeMass`. Start with any of
-the given pairs of represented lattice quotients \(G\to Q\), \(X\to Y\).
+Consider one action and write \(A_n\) for `degreeMass`. Start with any
+pair of represented lattice quotients \(G\to Q\), \(X\to Y\) of finite
+type as in `HasFiniteTypeLatticeQuotients`.
 `latticeAction` gives the descended action. By `latticeGroup` and
 `latticeOrbit`, the two projections on geometric points are surjective and
 the kernel on the group acts simply transitively on the fibres of the
@@ -90,4 +99,13 @@ The other action supplies \(e,M'\) independently. By
 \(np\ge N\), so the masses at \(np\) coincide. Subtracting the two
 relations after clearing both denominators gives \(p\mid de\)
 (`prime_dvd`), impossible since \(0<de<p\). This proves equality at the
-arbitrary positive degree \(n\).
+arbitrary positive degree \(n\) and completes `degreeMassComparison`.
+
+## The statement with separated quotients
+
+`HasFiniteLatticeQuotients.finiteType` forgets the separatedness of the
+space quotient, so it converts `HasFiniteLatticeQuotients` into
+`HasFiniteTypeLatticeQuotients`. `latticeComparison` applies
+`degreeMassComparison` to the converted hypotheses. A field isomorphic to
+\(\overline{\mathbf Q}_\ell\) has characteristic zero, so the conclusion
+applies to the coefficient field of `LatticeComparisonStatement`.

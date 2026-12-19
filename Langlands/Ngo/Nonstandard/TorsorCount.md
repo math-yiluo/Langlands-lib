@@ -1,0 +1,9 @@
+# Stable products for simply transitive geometric actions
+
+Ngô, *Le lemme fondamental pour les algèbres de Lie*, §8.8.5 uses simple transitivity and the equality of point counts of isogenous abelian varieties. This is the calculation for **scheme actions** with a finite surjective homomorphism of neutral groups. It does not assert a presentation of the Picard stacks by schemes or a trace formula for them.
+
+Let $P$ act on a nonempty set $M$ so that for every $x,y$ there is a unique $p$ with $p x=y$. For any compatible automorphisms of $P$ and $M$, `stableCard_of_torsor` gives finiteness of the twisted groupoid and cardinality one. Indeed, project the group and the set to singletons. The simple transitivity condition is precisely the fibre condition in `freeQuotient`. The resulting equivalence transports the constant weight. On the trivial group acting on the unique twisted point the count is one by the finite action formula. A rational base point is unnecessary.
+
+For a commutative group scheme $G$ acting on $X$ over a finite field $k$, `IsGeometricTorsor` imposes this condition only on geometric points. `finite_of_geometricTorsor` applies the argument to all powers of geometric Frobenius. For $G$ locally of finite type and a degree $n>0$ extension $E/k$, `degreeMass_of_geometricTorsor` therefore computes the normalized stable product as $\#G^0(E)$ using `neutralOrder_eq`.
+
+`neutralOrder_eq_of_isogeny` compares these orders for a finite surjective homomorphism $G^0\to H^0$. Pull back the map to $E$. Its source is connected by geometric connectedness, commutative and of finite type. Apply `card_rationalPoints_of_commutative` and identify the rational points after pullback with coefficient points over $E$. Taking an extension of each positive degree now gives `degreeMass_eq_of_geometricTorsors` for two such actions.

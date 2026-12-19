@@ -1,4 +1,5 @@
 import Langlands.Ngo.Counting.LatticeComparison
+import Langlands.Ngo.Counting.FiniteQuotientComparison
 import Langlands.Ngo.Counting.LatticeChoiceProof
 import Langlands.Ngo.Counting.LatticeGroupProof
 import Langlands.Ngo.Counting.LatticeActionProof
@@ -406,14 +407,14 @@ variable (k : Type u) [Field k] [Finite k]
 /-- Intersect the given lattice with the character kernel and retain finite type
 quotient presentations. -/
 private theorem refine_lattice (ha : HasQuasiCompactGeometricStabilizers k G a)
-    (hl : HasFiniteLatticeQuotients k G a) {D : Type v} [CommGroup D]
+    (hl : HasFiniteTypeLatticeQuotients k G a) {D : Type v} [CommGroup D]
     (χ : geometricPoints k G →* D)
     (hχ : ∀ g, χ (geometricFrobeniusOnPoints k G.toGrp g) = χ g) (ho : IsOfFinOrder χ) :
     ∃ (L : DiscreteSubgroup k G) (Q : CommGroupScheme (Spec (.of k))) (q : G.toGrp ⟶ Q.toGrp)
       (Y : Over (Spec (.of k))) (π : X ⟶ Y),
       LocallyOfFiniteType Q.X.hom ∧ QuasiCompact Q.X.hom ∧ IsGroupQuotient L q ∧
       LocallyOfFiniteType Y.hom ∧ QuasiCompact Y.hom ∧ IsOrbitQuotient L a π ∧ L.points ≤ χ.ker := by
-  obtain ⟨L, Q, q, Y, π, _, hQ, hq, _, _, -, hπ⟩ := hl
+  obtain ⟨L, Q, q, Y, π, _, hQ, hq, _, _, hπ⟩ := hl
   have hL := (latticeGroup k G L Q q hq).2.2.2.2.2.2.mp hQ
   let σ := geometricFrobeniusOnPoints k G.toGrp
   obtain ⟨ξ, hξ, he⟩ := coinvariants σ χ hχ ho
@@ -466,7 +467,7 @@ private theorem mass_congr (k : Type u) [Field k] [Finite k]
     (G : CommGroupScheme (Spec (.of k))) [LocallyOfFiniteType G.X.hom]
     [Group.FG (componentGroup k G)] (X : Over (Spec (.of k))) [LocallyOfFiniteType X.hom]
     (a : SchemeAction G.toGrp X) (ha : HasQuasiCompactGeometricStabilizers k G a)
-    (hl : HasFiniteLatticeQuotients k G a) :
+    (hl : HasFiniteTypeLatticeQuotients k G a) :
     ∃ hf : ∀ n : ℕ, 0 < n → IsFinite (DegreeTwists k G a n),
       ∀ (K : Type v) [Field K] [CharZero K] (χ : geometricPoints k G →* Kˣ)
         (hχ : ∀ g, χ (geometricFrobeniusOnPoints k G.toGrp g) = χ g), IsOfFinOrder χ →
@@ -475,7 +476,7 @@ private theorem mass_congr (k : Type u) [Field k] [Finite k]
           (d : ℚ) * (φ (degreeMass k G a χ hχ (n * p) (hf _ (Nat.mul_pos hn hp.pos))) -
             φ (degreeMass k G a χ hχ n (hf _ hn))) = p * (z : ℚ) := by
   have hf : ∀ n : ℕ, 0 < n → IsFinite (DegreeTwists k G a n) := by
-    obtain ⟨L, Q, q, Y, π, _, _, hq, _, _, -, hπ⟩ := hl
+    obtain ⟨L, Q, q, Y, π, _, _, hq, _, _, hπ⟩ := hl
     exact (lattice_counts.{u, v} k G X a ha L Q q hq Y π hπ).choose
   refine ⟨hf, ?_⟩
   intro K _ _ χ hχ ho
@@ -502,15 +503,40 @@ end LatticeComparison
 
 open LatticeComparison
 
+/-- Forgetting separatedness of the space quotient. -/
+theorem HasFiniteLatticeQuotients.finiteType {k : Type u} [Field k]
+    {G : CommGroupScheme (Spec (.of k))} {X : Over (Spec (.of k))} {a : SchemeAction G.toGrp X}
+    (h : HasFiniteLatticeQuotients k G a) : HasFiniteTypeLatticeQuotients k G a := by
+  obtain ⟨L, Q, q, Y, π, h1, h2, h3, h4, h5, -, h6⟩ := h
+  exact ⟨L, Q, q, Y, π, h1, h2, h3, h4, h5, h6⟩
+
 /-- Equality of normalized character masses in all sufficiently large degrees
-implies equality in every positive degree. -/
-theorem latticeComparison : LatticeComparisonStatement.{u, v} := by
-  intro ℓ _ k _ _ _ _ _ _ G G' _ _ _ _ X X' _ _ a a' ha hl ha' hl' σ σ'
+implies equality in every positive degree, for represented finite type lattice
+quotients and coefficients in any field of characteristic zero. -/
+theorem degreeMassComparison (k : Type u) [Field k] [Finite k]
+    (G G' : CommGroupScheme (Spec (.of k)))
+    [LocallyOfFiniteType G.X.hom] [Group.FG (componentGroup k G)]
+    [LocallyOfFiniteType G'.X.hom] [Group.FG (componentGroup k G')]
+    (X X' : Over (Spec (.of k))) [LocallyOfFiniteType X.hom] [LocallyOfFiniteType X'.hom]
+    (a : SchemeAction G.toGrp X) (a' : SchemeAction G'.toGrp X')
+    (ha : HasQuasiCompactGeometricStabilizers k G a) (hl : HasFiniteTypeLatticeQuotients k G a)
+    (ha' : HasQuasiCompactGeometricStabilizers k G' a')
+    (hl' : HasFiniteTypeLatticeQuotients k G' a') :
+    ∃ (hf : ∀ n : ℕ, 0 < n → IsFinite (DegreeTwists k G a n))
+      (hf' : ∀ n : ℕ, 0 < n → IsFinite (DegreeTwists k G' a' n)),
+      ∀ (K : Type v) [Field K] [CharZero K]
+        (χ : geometricPoints k G →* Kˣ) (χ' : geometricPoints k G' →* Kˣ)
+        (hχ : ∀ p, χ (geometricFrobeniusOnPoints k G.toGrp p) = χ p)
+        (hχ' : ∀ p, χ' (geometricFrobeniusOnPoints k G'.toGrp p) = χ' p),
+        IsOfFinOrder χ → IsOfFinOrder χ' →
+        ∀ N : ℕ, (∀ (n : ℕ) (hn : 0 < n), N ≤ n →
+          degreeMass k G a χ hχ n (hf n hn) = degreeMass k G' a' χ' hχ' n (hf' n hn)) →
+        ∀ (n : ℕ) (hn : 0 < n),
+          degreeMass k G a χ hχ n (hf n hn) = degreeMass k G' a' χ' hχ' n (hf' n hn) := by
   obtain ⟨hf, h⟩ := mass_congr.{u, v} k G X a ha hl
   obtain ⟨hf', h'⟩ := mass_congr.{u, v} k G' X' a' ha' hl'
   refine ⟨hf, hf', ?_⟩
-  intro K _ eK χ χ' hχ hχ' ho ho' N heq n hn
-  have : CharZero K := eK.symm.toRingHom.charZero
+  intro K _ _ χ χ' hχ hχ' ho ho' N heq n hn
   by_contra hne
   obtain ⟨φ, hφ⟩ := Module.Projective.exists_dual_eq_one ℚ (sub_ne_zero.mpr hne)
   rw [map_sub] at hφ
@@ -524,5 +550,16 @@ theorem latticeComparison : LatticeComparisonStatement.{u, v} := by
   rw [heq _ (Nat.mul_pos hn hp.pos) hN] at hz
   exact (not_le_of_gt ((le_max_right N _).trans_lt hgt))
     (Nat.le_of_dvd (Nat.mul_pos hd he) (prime_dvd hφ hz ht))
+
+/-- Equality of normalized character masses in all sufficiently large degrees
+implies equality in every positive degree. -/
+theorem latticeComparison : LatticeComparisonStatement.{u, v} := by
+  intro ℓ _ k _ _ _ _ _ _ G G' _ _ _ _ X X' _ _ a a' ha hl ha' hl' σ σ'
+  obtain ⟨hf, hf', h⟩ :=
+    degreeMassComparison.{u, v} k G G' X X' a a' ha hl.finiteType ha' hl'.finiteType
+  refine ⟨hf, hf', ?_⟩
+  intro K _ eK
+  have : CharZero K := eK.symm.toRingHom.charZero
+  exact h K
 
 end Langlands.Ngo.Counting
