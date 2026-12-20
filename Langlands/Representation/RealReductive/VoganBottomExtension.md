@@ -1,0 +1,7 @@
+# Transfer of the compact Levi map to the full compact group
+
+`IsFineCompactLabel.exists_bottom_module` gives a module of the full compact pair and a nonzero compact Levi map to its compact nilradical invariants. The hypotheses are a fine compact label and the root geometry of the theta-stable parabolic. The source action `transferGroup` is the original Levi action multiplied by `transferDeterminant`. The target module is allowed to be reducible.
+
+The argument combines the internal constructions of `VoganMatchingHighest`, `VoganLeviHighest`, `VoganModelIntertwiner`, `VoganCosetExtension` and `VoganModelDifferential`. Choose matching highest vectors and the Lie intertwiner $f$ they determine. Its image is killed by the compact nilradical. The exponentiation theorem gives the required compatibility of the twisted action with the connected model action on the intersection of the compact Levi with the identity component $K^0$.
+
+Write $j$ for the compact Levi inclusion. The map to the coinduced space takes $x$ to the function with value $\tau(s)f(\rho(a)x)$ at $sj(a)$, for $s\in K^0$ and $\rho$ the twisted source action, and value zero elsewhere. Evaluation at the identity recovers $f$, and right translation intertwines the full compact Levi action. In the coinduced Lie action at $sj(a)$, the factor $j(a)$ preserves the compact nilradical by parabolic covariance. The factor $s$ passes through the model action by its adjoint identity. Thus the Lie action of the compact nilradical vanishes there, and off the support it vanishes by linearity.

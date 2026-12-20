@@ -1,0 +1,9 @@
+# The terminal degree for standard quotients
+
+This is a support calculation for the standard modules and their quotients in AGIKMS, Proposition 4.5.2, printed pp. 94–95. In the cut complex on $\mathrm{GL}_n$, a supporting Levi of length $k$ gives terminal degree $k-1$ with truncated subtraction. Define `supportDegree M` by taking $k$ to be the cardinality of the cuspidal content of the multisegment $M$, including multiplicities.
+
+For $n>0$, suppose that the underlying representation of `Y` is a quotient of an ordered standard module for $M$. The construction `segmentHeadProductCuspidalQuotient` gives a product of actual supercuspidal representatives mapping onto the product of segment heads of the standard module. Their external tensor product is irreducible and cuspidal by `glCuspidalTensor`, so has finite length and is quasicuspidal. Composing the two surjections exhibits the required smooth subquotient of its normalized induction. The list of supercuspidal representatives has multiset of labels equal to the cuspidal content of $M$. This gives the supporting shape and its length in `support_of_standard`.
+
+The cardinality of the cuspidal content is the sum of the segment lengths. In `speh_card` all $k$ twists of a segment of length $d$ have this same length, giving $kd$ cuspidal occurrences. For the two half-twists `supportDegree_pair` gives $2d-1$. Adjoining a multisegment $P$ with $c$ cuspidal occurrences gives $c+2d-1$ by `supportDegree_family`.
+
+`Sequence.signedOfStandard` uses `Sequence.signedOfComparisons` at the resulting supporting shape. Thus the scalar endomorphism condition and the signed extension use the calculated degree. This applies to any positive-rank standard quotient in the middle, with the irreducibility, twist and two terminal comparisons required by that construction.

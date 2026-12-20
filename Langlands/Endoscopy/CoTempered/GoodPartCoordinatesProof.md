@@ -1,0 +1,7 @@
+# Transport and restriction of the matrix parameters
+
+For [the coordinate statement](GoodPartCoordinates.md), all the group indices have the same extension. Inspecting the families gives Weil identifications over the same ground map. Precompose each matrix representative with the inverse Weil isomorphism and the identities on the two special linear factors. Continuity passes to the composite, the Weil range is unchanged, and the polynomial formulas at the identity of the Weil group are unchanged.
+
+For the inducing key use the representative furnished by the definition of a parameter. For the tempered key take a representative trivial on the Arthur factor. Restrict its transported representative to the Weil and Deligne variables. The [restriction calculation](../Parameter/TemperedSpecialization.md) gives algebraicity, and trivial Arthur action gives the required trace identity at every Arthur argument.
+
+The retained GL label gives the same dimensions and, by the catalog hypothesis, the same traces in common coordinates. If the length is odd and the GL block is good, use the [bijection of good indices](GoodPartProof.md) to lift the old residual generator to the smaller packet. Its block is unchanged, so its dimension agrees with the dimension from the original marked equation. Apply the trace criterion again to identify the Deligne parameter. In all remaining cases choose the empty optional index.

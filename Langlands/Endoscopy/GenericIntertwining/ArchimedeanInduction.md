@@ -1,0 +1,9 @@
+# Complex induction and the Weyl constant over the reals
+
+The normalization of AGIKMS, arXiv:2410.13504v3, §1.7, pp. 24–25 and §2.6, pp. 51–52, uses an extension factor for every reduced inversion root. This module specializes that comparison to a real ground field, using the complex induction formula and phase in `ArchimedeanProductStatement` as hypotheses.
+
+`RootField` labels the two field extensions of the real ground field up to isomorphism. Their constants are $1$ and $\lambda(\mathbb C/\mathbb R,\psi_a)$, respectively. The latter has phase $i\,\mathrm{sgn}(a)$ in the Library convention. `constants_neg` changes the additive character scalar from $a$ to $-a$ and gets factors $1$ and $-1$. The unitary root over $\mathbb R$ has constant $\lambda^2=-1$. The two changes of sign on that root cancel. By `ArthurLine.mixed_iff`, on a test whose source is frequently nonzero, (S1′) implies that (S2′) holds precisely when the product `weyl sign` equals one. Both formulas in this comparison use the same gamma list at the opposite character.
+
+Let $X$ be a complex list of length $n$ as in `ArchimedeanGrades`. `upstairs` uses the trace character, of scalar `realToComplex a`, and the measure scale $c^2$ for real scale $c>0$. `downstairs` uses the real induction of each complex block. The direct and dual $L$-factors are equal to their complex counterparts by the induced block formula and the compatibility of induction with inversion of characters. For epsilon factors, `epsilon_eq` multiplies the single-character induction formula along the list, giving the correction $\lambda^n$. `gamma_eq` substitutes these identities into the gamma expression, yielding the same correction. This equality uses the reciprocal entire functions and the totalized division convention of `GradedFactor.gamma`.
+
+These are calculations for arithmetic factors. They do not assert an integral identity or the local Langlands correspondence for an inducing representation.

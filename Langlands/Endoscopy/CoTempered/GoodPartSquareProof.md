@@ -1,0 +1,5 @@
+# Lifting a marked summand
+
+The proof of [the induction square statement](GoodPartSquare.md) uses natural multiplicities on the route through the larger residual group. A finite sum of natural numbers in $\mathbb C$ is nonzero if one term is nonzero. Applying this to the coefficient of the marked label in the larger induction first counts the marked summand itself. The given residual induction has nonzero multiplicity at its inducing class, so `InductionSquare.lift` applies the same argument to the product of coefficients in the composite.
+
+Evaluate the class identity at the marked label. At least one term on the smaller route now has nonzero coefficient. The occurrence correspondences preserve labels, so ambient compatibility gives agreement on good generators for that term. Restrict this agreement by the two realization laws using `SamePairing.restrict` from [the component comparison](GoodPartProof.md). Finally the inclusion of this summand is injective because the corresponding projection is a left inverse.

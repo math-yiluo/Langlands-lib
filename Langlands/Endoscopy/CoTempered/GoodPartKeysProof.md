@@ -1,0 +1,9 @@
+# Constructing the residual and ambient presentations
+
+`goodPartKeys` proves [GoodPartKeysStatement](GoodPartKeys.md).
+
+Suppose the original multiset is $A+R+{}^cR^\vee$, with $A=L+J+{}^cJ^\vee$, where $L$ consists of good summands and both halves of the removed pairs have other types. The dimension drops by twice the dimension of $R$. `smaller_index` subtracts this even difference within the same family. For the even orthogonal family there is a condition at rank zero. If the new degree is zero, positivity of block dimensions forces $A$ to be empty. The determinant of the original sum is then trivial, so its discriminant is split. This gives a valid index in every case. `realize_subsum` applies the range assumption at that index and verifies the deletion property.
+
+Apply this construction first with $L$ the good part of the inducing parameter, $J=0$ and $R$ its paired half. Every block of the resulting parameter is good, so its paired half is empty. Next keep the same $L$ and $R$ and take $J$ to be the distinguished singleton. The original presentation gives the required multiset equation. The sign is unchanged between the original two levels because the degree difference is even.
+
+To construct the new presentation, use [the equivalences on indices](GoodPartProof.md) supplied by the two deletions. Reindex the residual family, keep the same GL indices with the equivalent good-type test, apply the original placement map, then invert the ambient reindexing. This gives both the retained and the inserted labels with their required multiplicities. The block multiset gives the degree balance. If the boundary condition would fail, the added block has dimension one and hence both its dimensions are one. The ambient group is then in the split even family and has degree two, as claimed.
